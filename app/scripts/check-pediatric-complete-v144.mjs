@@ -10,7 +10,7 @@ const fixtures = JSON.parse(readFileSync(new URL('../../clinical/qa/V1.44_PEDIAT
 const catalog = JSON.parse(readFileSync(new URL('../src/data/generatedPediatricOutpatient.json', import.meta.url), 'utf8'));
 const only = process.env.PEDIATRIC_CASE_FILTER;
 const target = new URL(`../../clinical/qa/V1.44_PEDIATRIC_${only ? 'FILTERED' : 'COMPLETE'}_BROWSER_RESULTS.json`, import.meta.url);
-const source = readFileSync(new URL('../../clinical/qa/pediatric-outpatient-medications.json', import.meta.url));
+const source = readFileSync(new URL('../../clinical/qa/pediatric-outpatient-medications.json', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 assert.equal(createHash('sha256').update(source).digest('hex'), fixtures.source_sha256, 'Regenerate stale pediatric fixtures');
 assert.deepEqual([...new Set(fixtures.cases.map(c => c.regimen_id))].sort(), catalog.regimens.map(r => r.id).sort(), 'Fixtures must cover the entire catalog');
 const norm = s => String(s).replace(/\s+/g, ' ').trim();
