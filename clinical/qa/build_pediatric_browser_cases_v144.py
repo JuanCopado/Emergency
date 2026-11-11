@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 QA = ROOT / 'clinical' / 'qa'
-registry_bytes = (QA / 'pediatric-outpatient-medications.json').read_bytes()
+registry_bytes = (QA / 'pediatric-outpatient-medications.json').read_bytes().replace(b'\r\n', b'\n')
 entries = json.loads(registry_bytes)['entries']
 previous = json.loads((QA / 'V1.44_PHARMACOLOGY_BROWSER_RESULTS.json').read_text(encoding='utf-8'))
 covered = {c['regimen_id'] for c in previous['pediatric']}
