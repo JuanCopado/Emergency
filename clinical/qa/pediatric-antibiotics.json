@@ -46,7 +46,8 @@
     },
     {
       "id": "pyelonephritis-ceftriaxone",
-      "syndrome": "acute pyelonephritis, age >=3 months",
+      "syndrome": "acute pyelonephritis, age 3 months to 15 years, IV regimen",
+      "fixed_dose_range_mg": [1000, 2000],
       "drug": "ceftriaxone",
       "dose_per_kg_min": 50,
       "dose_per_kg_max": 80,
@@ -55,7 +56,7 @@
       "max_dose_unit": "mg/day",
       "route": "IV",
       "frequency": "once daily",
-      "source": "NICE NG111: age 3 months to 11 years up to 50 kg, 50-80 mg/kg once daily, max 4 g/day",
+      "source": "NICE NG111 table 3: 3 months to 11 years up to 50 kg, 50-80 mg/kg once daily (max 4 g/day); 9-11 years at 50 kg and above or 12-15 years, 1-2 g once daily. Overlap at exactly 50 kg at ages 9-11 requires review.",
       "status": "source_verified_range_only"
     },
     {
