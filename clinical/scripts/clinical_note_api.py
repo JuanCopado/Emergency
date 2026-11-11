@@ -429,6 +429,12 @@ def export_note_bytes(note, fmt):
 def dispatch(path, payload):
     if not isinstance(payload, dict):
         raise ValueError("request payload must be an object")
+    if path == "/api/pediatric-calculators/catalog":
+        from pediatric_calculators_api import catalog
+        return HTTPStatus.OK, catalog()
+    if path == "/api/pediatric-calculators/calculate":
+        from pediatric_calculators_api import calculate_request
+        return HTTPStatus.OK, calculate_request(payload)
     if path == "/api/acute-medications/catalog":
         from acute_medication_api import catalog
         return HTTPStatus.OK, catalog()
