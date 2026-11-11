@@ -61,7 +61,9 @@ for(const [engine,file] of [['antibiotic','pediatric-antibiotics'],['bolus','ped
       if(item.status==='age_band_only'){
         const rejection=engine==='antibiotic'?/no arithmetic dose stored/:/unsupported registry shape/;
         add(engine,'calculate',inputs,rejection);
-        if(engine==='bolus') add(engine,'calculate_with_selected_concentration',{...inputs,concentration_per_ml:2},rejection);
+        if(engine==='bolus' && item.dose_unit==='mL/kg'){
+        cases.push({engine,operation:'calculate_with_selected_concentration',inputs:{...inputs,concentration_per_ml:2},unavailableEntry:true,expected:/opción no válida/i});
+      } else if(engine==='bolus') add(engine,'calculate_with_selected_concentration',{...inputs,concentration_per_ml:2},rejection);
         continue;
       }
       if(item.dose_automation===false || ['agent_verified_dose_external','source_verified_selection_dose_external'].includes(item.status)){
@@ -70,13 +72,16 @@ for(const [engine,file] of [['antibiotic','pediatric-antibiotics'],['bolus','ped
       const doseAt=rate=>Math.min(rate*weight_kg,item.max_dose??Infinity);
       const dose=item.fixed_dose??(item.dose_per_kg!=null?doseAt(item.dose_per_kg):null);
       const expected={id:item.id,dose_unit:item.fixed_dose_unit??item.dose_unit};
+      if(engine==='bolus' && !item.fixed_dose_unit) expected.dose_unit=item.dose_unit.replace('/kg','');
       if(dose!==null) expected.dose=dose;
       else expected.dose_range=[doseAt(item.dose_per_kg_min),doseAt(item.dose_per_kg_max)];
       if(dose!==null && item.source_concentration_per_ml) expected.volume_ml=dose/item.source_concentration_per_ml;
       if(item.dose_unit==='mL/kg') expected.volume_ml=dose;
       if(engine==='antibiotic') expected.frequency=item.frequency??null;
       add(engine,'calculate',inputs,expected);
-      if(engine==='bolus') add(engine,'calculate_with_selected_concentration',{...inputs,concentration_per_ml:2},dose===null?/single numeric dose/:{...expected,volume_ml:dose/2});
+      if(engine==='bolus' && item.dose_unit==='mL/kg'){
+        cases.push({engine,operation:'calculate_with_selected_concentration',inputs:{...inputs,concentration_per_ml:2},unavailableEntry:true,expected:/opción no válida/i});
+      } else if(engine==='bolus') add(engine,'calculate_with_selected_concentration',{...inputs,concentration_per_ml:2},dose===null?/single numeric dose/:{...expected,volume_ml:dose/2});
     }
   }
 }

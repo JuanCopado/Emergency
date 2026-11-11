@@ -57,6 +57,8 @@ function CalculatorForm({engine, operation}: {engine: Engine; operation: Operati
     }
   }
   return <form className="space-y-4" onSubmit={submit}>
+    {engine.id === 'bolus' && operation.name === 'calculate_with_selected_concentration' &&
+      <p>Para las pautas expresadas en mL/kg, selecciona «Cálculo por pauta». El resultado ya incluye el volumen total en mL.</p>}
     {operation.fields.map(f => {
       const props = {'aria-label': label(f.name), name: f.name, required: f.required || f.default != null, className: 'input', value: values[f.name] ?? String(f.default ?? ''),
         onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
