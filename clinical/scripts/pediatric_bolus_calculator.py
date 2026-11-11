@@ -64,6 +64,11 @@ def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY):
 
     raise ValueError(f"{entry_id}: unsupported registry shape")
 
+def excludes_volume_conversion(unit):
+    """A volume or inhaler actuation count cannot be divided by concentration."""
+    return unit in {"mL", "mL/kg", "inhalations"}
+
+
 @finite_result
 def calculate_with_selected_concentration(entry_id, weight_kg, concentration_per_ml, path=DEFAULT_REGISTRY):
     """Convert a source-verified dose to mL using the actual selected product concentration.
@@ -75,8 +80,8 @@ def calculate_with_selected_concentration(entry_id, weight_kg, concentration_per
     if concentration <= 0:
         raise ValueError("concentration_per_ml must be > 0")
     result = calculate(entry_id, weight_kg, path)
-    if result.get("dose_unit") == "mL":
-        raise ValueError("El resultado ya está en mL; no admite conversión por concentración.")
+    if excludes_volume_conversion(result.get("dose_unit")):
+        raise ValueError(f"La dosis en {result['dose_unit']} no admite conversión a mL por concentración.")
     if "dose" not in result:
         raise ValueError(f"{entry_id}: a single numeric dose is required for mL conversion")
     result = dict(result)

@@ -83,6 +83,16 @@ class OralRehydrationVolume(unittest.TestCase):
             bolus.calculate_with_selected_concentration(self.entry, 20, 2)
 
 
+class SalbutamolInhalations(unittest.TestCase):
+    def test_device_count_is_preserved_and_cannot_be_converted_to_ml(self):
+        entry = 'asthma-discharge-salbutamol-pmdi'
+        result = bolus.calculate(entry, 20)
+        self.assertEqual((result['dose'], result['dose_unit']), (2, 'inhalations'))
+        self.assertNotIn('volume_ml', result)
+        with self.assertRaises(ValueError):
+            bolus.calculate_with_selected_concentration(entry, 20, 2)
+
+
 class PediatricFiniteNumbers(unittest.TestCase):
     def test_emergency_rejects_bad_divisors_and_weights(self):
         for value in BAD + [0, -1]:

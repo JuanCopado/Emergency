@@ -31,7 +31,8 @@ def fields_for(module, function):
             entries = module.load_registry()
             if function.__name__ == "calculate_with_selected_concentration":
                 entries = {key: item for key, item in entries.items()
-                           if item.get("dose_unit") != "mL/kg" and item.get("fixed_dose_unit") != "mL"}
+                           if not module.excludes_volume_conversion(
+                               item.get("fixed_dose_unit") or item.get("dose_unit"))}
             field.update(kind="choice", options=sorted(entries))
         elif name in ("had_shock", "shocked"):
             field["kind"] = "boolean"
