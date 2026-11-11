@@ -70,6 +70,10 @@ await withClinicalApp(async({page,base})=>{
       }else{
         assert.equal(record.http,200,JSON.stringify(await response.json()));
         compare(JSON.parse(await result.locator('pre').innerText()),expected);
+        if(engine==='antibiotic'){
+          const amount=expected.dose_range?.join('–') ?? expected.dose;
+          assert.equal(await result.locator('output').innerText(),amount+' '+expected.dose_unit);
+        }
       }
       record.status='PASS';
     }catch(error){record.status='FAIL';record.reason=String(error);console.error(engine,operation,JSON.stringify(inputs),record.reason);}
