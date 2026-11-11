@@ -126,9 +126,23 @@ jobs:
           PY
       - name: Upload outpatient pediatric case report
         if: ${{ !cancelled() && steps.outpatient.outcome != 'skipped' }}
+        id: upload_report
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: pediatria-ambulatoria-informe
           path: clinical/qa/V1.44_PEDIATRIC_COMPLETE_BROWSER_RESULTS.json
           if-no-files-found: error
           retention-days: 30
+      - name: Preserve downloadable report in job log if artifact upload fails
+        if: ${{ !cancelled() && steps.upload_report.outcome == 'failure' }}
+        run: |
+          python scripts/pediatric-report-log.py publish ../clinical/qa/V1.44_PEDIATRIC_COMPLETE_BROWSER_RESULTS.json
+          cat >> "$GITHUB_STEP_SUMMARY" <<'REPORT'
+          **Informe pediátrico disponible en el registro descargable.** Falló la subida del artefacto.
+          En el menú de esta ejecución, elige **Download log archive**. Desde la copia del repositorio, recupera el JSON y verifica su huella con:
+
+          ```sh
+          python app/scripts/pediatric-report-log.py recover logs.zip
+          ```
+          REPORT
