@@ -28,7 +28,11 @@ def fields_for(module, function):
         if param.default is not Parameter.empty:
             field["default"] = param.default
         if name in ("entry_id", "drug"):
-            field.update(kind="choice", options=sorted(module.load_registry()))
+            entries = module.load_registry()
+            if function.__name__ == "calculate_with_selected_concentration":
+                entries = {key: item for key, item in entries.items()
+                           if item.get("dose_unit") != "mL/kg" and item.get("fixed_dose_unit") != "mL"}
+            field.update(kind="choice", options=sorted(entries))
         elif name in ("had_shock", "shocked"):
             field["kind"] = "boolean"
         fields.append(field)

@@ -34,13 +34,25 @@ await withClinicalApp(async({page,base})=>{
       }
     }
   }
-  for(const {engine,operation,inputs,expected} of cases){
+  for(const {engine,operation,inputs,expected,unavailableEntry} of cases){
     const record={engine,operation,inputs,expected:expected instanceof RegExp?String(expected):expected};
     try {
       if(await page.getByLabel('Calculadora',{exact:true}).inputValue()!==engine)
         await page.getByLabel('Calculadora',{exact:true}).selectOption(engine);
       const select=page.getByLabel('Operación',{exact:true});
       await select.selectOption('');await select.selectOption(operation);
+      if(unavailableEntry){
+        const choices=page.locator('select[name="entry_id"] option');
+        assert.ok(await choices.count()>1);
+        assert.ok(!(await choices.evaluateAll(options=>options.map(o=>o.value))).includes(inputs.entry_id));
+        const rejected=await page.request.post(base+'/api/pediatric-calculators/calculate',{data:{calculator:engine,operation,inputs}});
+        record.http=rejected.status();
+        assert.equal(record.http,422);
+        record.message=(await rejected.json()).error;
+        assert.match(record.message,expected);
+        results.push({...record,status:'PASS'});
+        continue;
+      }
       for(const [key,value] of Object.entries(inputs)){
         const field=page.locator('[name="'+key+'"]');
         if(typeof value==='number') await field.fill(String(value));

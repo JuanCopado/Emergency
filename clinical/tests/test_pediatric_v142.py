@@ -70,6 +70,19 @@ class PediatricSafetyCases(unittest.TestCase):
         self.assertEqual(evaluate('rizatriptan-migraine-rch', patient, ['propranolol'])['prescription_status'], 'REVIEW_REQUIRED')
 
 
+class OralRehydrationVolume(unittest.TestCase):
+    entry = 'gastroenteritis-ors-rehydration'
+
+    def test_final_volume_has_absolute_units(self):
+        result = bolus.calculate(self.entry, 20)
+        self.assertEqual((result['dose'], result['dose_unit'], result['volume_ml']),
+                         (1000, 'mL', 1000))
+
+    def test_volume_cannot_be_converted_again(self):
+        with self.assertRaisesRegex(ValueError, 'mL'):
+            bolus.calculate_with_selected_concentration(self.entry, 20, 2)
+
+
 class PediatricFiniteNumbers(unittest.TestCase):
     def test_emergency_rejects_bad_divisors_and_weights(self):
         for value in BAD + [0, -1]:

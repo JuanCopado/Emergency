@@ -35,7 +35,7 @@ def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY):
         if max_dose is not None:
             dose = min(dose, positive("max_dose", max_dose))
         result["dose"] = dose
-        result["dose_unit"] = item["dose_unit"]
+        result["dose_unit"] = item["dose_unit"].replace("/kg", "", 1)
 
         if item["dose_unit"] == "mL/kg":
             result["volume_ml"] = dose
@@ -56,7 +56,7 @@ def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY):
             low = min(low, positive("max_dose", max_dose))
             high = min(high, positive("max_dose", max_dose))
         result["dose_range"] = [low, high]
-        result["dose_unit"] = item["dose_unit"]
+        result["dose_unit"] = item["dose_unit"].replace("/kg", "", 1)
         concentration = item.get("source_concentration_per_ml")
         if concentration is not None:
             result["volume_range_ml"] = [low / positive("source_concentration_per_ml", concentration), high / positive("source_concentration_per_ml", concentration)]
@@ -75,6 +75,8 @@ def calculate_with_selected_concentration(entry_id, weight_kg, concentration_per
     if concentration <= 0:
         raise ValueError("concentration_per_ml must be > 0")
     result = calculate(entry_id, weight_kg, path)
+    if result.get("dose_unit") == "mL":
+        raise ValueError("El resultado ya está en mL; no admite conversión por concentración.")
     if "dose" not in result:
         raise ValueError(f"{entry_id}: a single numeric dose is required for mL conversion")
     result = dict(result)
