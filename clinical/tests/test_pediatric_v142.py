@@ -93,6 +93,19 @@ class SalbutamolInhalations(unittest.TestCase):
             bolus.calculate_with_selected_concentration(entry, 20, 2)
 
 
+class AntibioticDoseUnits(unittest.TestCase):
+    def test_absolute_unit_for_every_calculable_regimen(self):
+        entries = set(antibiotics.load_registry()) - {
+            'cap-nonsevere-amoxicillin-age-bands', 'cellulitis-clarithromycin-po'
+        }
+        self.assertEqual(len(entries), 21)
+        for entry in sorted(entries):
+            with self.subTest(entry=entry):
+                result = antibiotics.calculate(entry, 20)
+                expected = 'mg de piperacilina por toma' if entry == 'febrile-neutropenia-piptazo' else 'mg por toma'
+                self.assertEqual(result['dose_unit'], expected)
+
+
 class PediatricFiniteNumbers(unittest.TestCase):
     def test_emergency_rejects_bad_divisors_and_weights(self):
         for value in BAD + [0, -1]:

@@ -16,6 +16,19 @@ def load_registry(path=DEFAULT_REGISTRY):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     return {x["id"]: x for x in data["entries"]}
 
+FINAL_DOSE_UNITS = {
+    "mg/kg": "mg por toma",
+    "mg/kg piperacillin component": "mg de piperacilina por toma",
+}
+
+
+def final_dose_unit(item):
+    unit = item.get("dose_unit")
+    if unit not in FINAL_DOSE_UNITS:
+        raise ValueError(f"unsupported weight-based antibiotic dose unit: {unit}")
+    return FINAL_DOSE_UNITS[unit]
+
+
 @finite_result
 def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY):
     weight = positive("weight_kg", weight_kg)
@@ -37,7 +50,7 @@ def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY):
         if item.get("max_dose") is not None:
             dose = min(dose, positive("max_dose", item["max_dose"]))
         result["dose"] = dose
-        result["dose_unit"] = item.get("dose_unit")
+        result["dose_unit"] = final_dose_unit(item)
         conc = item.get("source_concentration_per_ml")
         if conc is not None:
             result["volume_ml"] = dose / positive("source_concentration_per_ml", conc)
@@ -50,7 +63,7 @@ def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY):
             low = min(low, cap)
             high = min(high, cap)
         result["dose_range"] = [low, high]
-        result["dose_unit"] = item.get("dose_unit")
+        result["dose_unit"] = final_dose_unit(item)
         return result
     raise ValueError(f"{entry_id}: no arithmetic dose stored")
 

@@ -77,7 +77,10 @@ for(const [engine,file] of [['antibiotic','pediatric-antibiotics'],['bolus','ped
       else expected.dose_range=[doseAt(item.dose_per_kg_min),doseAt(item.dose_per_kg_max)];
       if(dose!==null && item.source_concentration_per_ml) expected.volume_ml=dose/item.source_concentration_per_ml;
       if(item.dose_unit==='mL/kg') expected.volume_ml=dose;
-      if(engine==='antibiotic') expected.frequency=item.frequency??null;
+      if(engine==='antibiotic'){
+        expected.frequency=item.frequency??null;
+        expected.dose_unit=item.id==='febrile-neutropenia-piptazo' ? 'mg de piperacilina por toma' : 'mg por toma';
+      }
       add(engine,'calculate',inputs,expected);
       if(engine==='bolus' && (item.dose_unit==='mL/kg' || item.fixed_dose_unit==='inhalations')){
         cases.push({engine,operation:'calculate_with_selected_concentration',inputs:{...inputs,concentration_per_ml:2},unavailableEntry:true,expected:/opción no válida/i});

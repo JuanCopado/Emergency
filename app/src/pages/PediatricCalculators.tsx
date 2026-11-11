@@ -24,6 +24,13 @@ async function post(path: string, body: unknown, signal?: AbortSignal) {
   return data;
 }
 
+type AntibioticResult = {dose?: number; dose_range?: number[]; dose_unit: string};
+
+function AntibioticDose({result}: {result: AntibioticResult}) {
+  const amount = result.dose_range?.join('–') ?? result.dose;
+  return <p><strong>Dosis por administración</strong> <output>{amount} {result.dose_unit}</output></p>;
+}
+
 function CalculatorForm({engine, operation}: {engine: Engine; operation: Operation}) {
   const [values, setValues] = useState<Record<string, string>>({});
   const [result, setResult] = useState<unknown>();
@@ -75,6 +82,7 @@ function CalculatorForm({engine, operation}: {engine: Engine; operation: Operati
     {error && <p role="alert">{error}</p>}
     {result !== undefined && <section aria-label="Resultado" className="card p-4">
       <h2>Resultado · {label(operation.name)}</h2>
+      {engine.id === 'antibiotic' && <AntibioticDose result={result as AntibioticResult} />}
       <pre className="whitespace-pre-wrap break-words">{JSON.stringify(result, null, 2)}</pre>
     </section>}
   </form>;
