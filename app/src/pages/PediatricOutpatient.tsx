@@ -1,6 +1,6 @@
 import PediatricExport from '../pediatrics/PediatricExport';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { calculatePediatric, findRegimen, numericInput, pediatricCatalog, regimensForDrug,
   type Calculation, type Fields, type Gate, type Regimen, type Value } from '../pediatrics/catalog';
 
@@ -176,6 +176,7 @@ export default function PediatricOutpatient() {
   const regimens = drug ? regimensForDrug(drug) : pediatricCatalog.regimens;
   return <div className="space-y-5">
     <header><h1 className="text-2xl font-bold">Pediatría ambulatoria</h1>
+      <Link className="underline" to="/pediatrics/calculators">Calculadoras pediátricas</Link>
       <p>{pediatricCatalog.inventory.regimens} regímenes · {pediatricCatalog.inventory.drug_groups} fármacos o combinaciones · {pediatricCatalog.inventory.diagnoses} diagnósticos. YELLOW: revisión pediátrica/farmacéutica pendiente.</p>
       <p>El catálogo general conserva todas las pautas; edad y peso se comprueban al calcular. Datos de referencia en el idioma de la fuente.</p>
     </header>
