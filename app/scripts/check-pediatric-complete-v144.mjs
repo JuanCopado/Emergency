@@ -15,8 +15,8 @@ assert.equal(createHash('sha256').update(source).digest('hex'), fixtures.source_
 assert.deepEqual([...new Set(fixtures.cases.map(c => c.regimen_id))].sort(), catalog.regimens.map(r => r.id).sort(), 'Fixtures must cover the entire catalog');
 const norm = s => String(s).replace(/\s+/g, ' ').trim();
 const at = (obj, path) => path.split('.').reduce((value, key) => value?.[key], obj);
-const labels = {age_months:'Edad (meses)', actual_weight_kg:'Peso real (kg)', ideal_weight_kg:'Peso ideal (kg)', adjusted_weight_kg:'Peso ajustado (kg)', egfr_mL_min:'Filtrado renal (mL/min)', known_renal_impairment:'Insuficiencia renal conocida', known_hepatic_impairment:'Insuficiencia hepÃ¡tica conocida'};
-const selectedLabels = {selected_duration_days:'DuraciÃ³n elegida', selected_dose_per_kg:'Dosis elegida dentro', selected_volume_ml:'Volumen elegido dentro'};
+const labels = {age_months:'Edad (meses)', actual_weight_kg:'Peso real (kg)', ideal_weight_kg:'Peso ideal (kg)', adjusted_weight_kg:'Peso ajustado (kg)', egfr_mL_min:'Filtrado renal (mL/min)', known_renal_impairment:'Insuficiencia renal conocida', known_hepatic_impairment:'Insuficiencia hepática conocida'};
+const selectedLabels = {selected_duration_days:'Duración elegida', selected_dose_per_kg:'Dosis elegida dentro', selected_volume_ml:'Volumen elegido dentro'};
 const results = {started_at:new Date().toISOString(), clinical_status:'CLINICALLY_PENDING', source_sha256:fixtures.source_sha256, source_revision:catalog.source_revision, oracle:fixtures.oracle, cases:[], page_errors:[]};
 const repository = new URL('../../', import.meta.url);
 const sourcePaths = [
@@ -47,15 +47,15 @@ await withClinicalApp(async ({page, base, browser}) => {
     try {
       const regimen = catalog.regimens.find(e => e.id === c.regimen_id);
       await page.goto(`${base}/pediatrics`);
-      await page.getByLabel('FÃ¡rmaco o combinaciÃ³n').selectOption(regimen.drug_id);
-      await page.getByLabel('DiagnÃ³stico y rÃ©gimen').selectOption(c.regimen_id);
+      await page.getByLabel('Fármaco o combinación').selectOption(regimen.drug_id);
+      await page.getByLabel('Diagnóstico y régimen').selectOption(c.regimen_id);
       for (const [key, value] of Object.entries(c.patient)) {
         if (key === 'allergies' || key === 'active_medications') {
           if (value === null) continue;
           await page.getByLabel(key === 'allergies' ? 'Alergias: sustancias o clases, separadas por comas' : 'Medicamentos actuales, separados por comas', {exact:true}).fill(value.join(','));
-          await page.getByLabel(key === 'allergies' ? 'Estado de alergias revisado' : 'MedicaciÃ³n actual revisada').check();
+          await page.getByLabel(key === 'allergies' ? 'Estado de alergias revisado' : 'Medicación actual revisada').check();
         } else {
-          const field = key === 'hepatic_severity' ? page.getByLabel(/^Gravedad de insuficiencia hepÃ¡tica/) : page.getByLabel(labels[key] || key.replaceAll('_', ' '), {exact:true});
+          const field = key === 'hepatic_severity' ? page.getByLabel(/^Gravedad de insuficiencia hepática/) : page.getByLabel(labels[key] || key.replaceAll('_', ' '), {exact:true});
           if (typeof value === 'boolean') await field.selectOption(value ? 'yes' : 'no');
           else if (key === 'hepatic_severity') await field.selectOption(value);
           else await field.fill(String(value));
@@ -63,15 +63,15 @@ await withClinicalApp(async ({page, base, browser}) => {
       }
       for (const [key, title] of Object.entries(selectedLabels)) if (c[key] !== undefined) await page.getByLabel(title).fill(String(c[key]));
       if (c.product) {
-        await page.getByLabel('ConcentraciÃ³n verificada (mg/mL)', {exact:true}).fill(String(c.product.concentration_mg_per_ml));
-        await page.getByLabel('He verificado la concentraciÃ³n del producto exacto', {exact:true}).check();
+        await page.getByLabel('Concentración verificada (mg/mL)', {exact:true}).fill(String(c.product.concentration_mg_per_ml));
+        await page.getByLabel('He verificado la concentración del producto exacto', {exact:true}).check();
       }
       const responsePromise = c.local_error ? null : page.waitForResponse(r => r.url().endsWith('/api/pediatric-outpatient/calculate'));
       await page.getByRole('button', {name:'Comprobar y calcular'}).click();
       if (c.local_error) {
         await page.getByRole('alert').waitFor();
         record.error = await page.getByRole('alert').innerText();
-        assert.equal(await page.getByRole('region', {name:'Resultado pediÃ¡trico'}).count(), 0);
+        assert.equal(await page.getByRole('region', {name:'Resultado pediátrico'}).count(), 0);
       } else {
         const response = await responsePromise;
         const data = await response.json();
@@ -82,13 +82,13 @@ await withClinicalApp(async ({page, base, browser}) => {
         for (const code of c.expect_alerts) assert.ok(data.safety?.alerts.some(a=>a.code===code), `Missing ${code}`);
         if (c.expect_rejection) {
           assert.ok(data.blocked || !response.ok(), `Expected rejection; ${JSON.stringify(data.result)}`);
-          if (data.blocked) await page.getByRole('heading', {name:'CÃ¡lculo bloqueado', exact:true}).waitFor();
+          if (data.blocked) await page.getByRole('heading', {name:'Cálculo bloqueado', exact:true}).waitFor();
           else await page.getByRole('alert').waitFor();
           assert.equal(await page.getByRole('button', {name:'Exportar JSON', exact:true}).count(), 0);
         } else {
           assert.equal(response.status(), 200, JSON.stringify(data));
           assert.equal(data.blocked, false, JSON.stringify(data));
-          const region = page.getByRole('region', {name:'Resultado pediÃ¡trico'});
+          const region = page.getByRole('region', {name:'Resultado pediátrico'});
           await region.waitFor();
           const visible = norm(await region.innerText());
           record.actual = {};
@@ -101,9 +101,9 @@ await withClinicalApp(async ({page, base, browser}) => {
           for (const [path, label] of Object.entries({dose_mg:'Dosis por toma (mg)', dose_mg_per_kg:'Dosis (mg/kg)', 'volume_per_dose.exact_ml':'Volumen exacto (mL)', total_rehydration_ml:'total rehydration ml', dose_unit:'dose unit'})) {
             if (path in c.expect) assert.ok(visible.includes(label), `Missing visible unit label ${label}`);
           }
-          const reference = norm(await page.getByRole('region', {name:'Ficha canÃ³nica'}).innerText());
+          const reference = norm(await page.getByRole('region', {name:'Ficha canónica'}).innerText());
           for (const text of [...(regimen.cautions || []), ...(regimen.contraindications || []), regimen.administration, regimen.frequency].filter(Boolean)) assert.ok(reference.includes(norm(text)), `Missing reference ${text}`);
-          assert.ok(visible.includes('requiere revisiÃ³n clÃ­nica'));
+          assert.ok(visible.includes('requiere revisión clínica'));
           record.visible_result_sha256 = createHash('sha256').update(visible).digest('hex');
           if (c.scenario === 'nominal') {
             const pending = page.waitForEvent('download');
@@ -117,12 +117,12 @@ await withClinicalApp(async ({page, base, browser}) => {
           }
         }
         if (data.safety) {
-          const visible = norm(await page.getByRole('region', {name:'Resultado pediÃ¡trico'}).innerText());
+          const visible = norm(await page.getByRole('region', {name:'Resultado pediátrico'}).innerText());
           for (const alert of data.safety.alerts) for (const text of [alert.message, alert.action].filter(Boolean)) assert.ok(visible.includes(norm(text)), `Missing alert ${alert.code}`);
         }
       }
       await page.getByLabel('Edad (meses)', {exact:true}).fill('');
-      assert.equal(await page.getByRole('region', {name:'Resultado pediÃ¡trico'}).count(), 0, 'Stale result after edit');
+      assert.equal(await page.getByRole('region', {name:'Resultado pediátrico'}).count(), 0, 'Stale result after edit');
       assert.equal(await page.getByRole('button', {name:'Exportar JSON', exact:true}).count(), 0);
       record.status = 'PASS';
     } catch (error) {
