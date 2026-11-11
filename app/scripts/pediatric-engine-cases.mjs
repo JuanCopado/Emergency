@@ -58,6 +58,13 @@ for(const [engine,file] of [['antibiotic','pediatric-antibiotics'],['bolus','ped
     if(item.max_dose) for(const rate of rates) for(const factor of [0.99,1,1.01]) testWeights.add(item.max_dose/rate*factor);
     for(const weight_kg of testWeights){
       const inputs={weight_kg,entry_id:item.id};
+      if(item.id==='pyelonephritis-ceftriaxone'){
+        inputs.age_months=60;
+        if(weight_kg>50){
+          add(engine,'calculate',inputs,/Peso superior a 50 kg/);
+          continue;
+        }
+      }
       if(item.status==='age_band_only'){
         const rejection=engine==='antibiotic'?/no arithmetic dose stored/:/unsupported registry shape/;
         add(engine,'calculate',inputs,rejection);
@@ -114,3 +121,15 @@ for (const [engine,operation,inputs] of [
   ['dka','cerebral_injury_rescue',{weight_kg:1e308}],
   ['hypertension','hydralazine_ml_h',{weight_kg:1e308,dose_mcg_kg_min:10}],
 ]) add(engine,operation,inputs,/finite/);
+
+const pyeloBoundaries = [
+  [2, 5, /Edad fuera/], [3, 5, [250,400]], [107, 50, [2500,4000]],
+  [107, 50.01, /Peso superior/], [108, 49, [2450,3920]], [108, 50, /coinciden dos bandas/],
+  [108, 50.01, [1000,2000]], [143, 55, [1000,2000]], [144, 20, [1000,2000]],
+  [191, 55, [1000,2000]], [192, 55, /Edad fuera/],
+];
+for(const [age_months,weight_kg,range] of pyeloBoundaries){
+  const inputs={entry_id:'pyelonephritis-ceftriaxone',age_months,weight_kg};
+  const expected=Array.isArray(range)?{dose_range:range,dose_unit:'mg por toma'}:range;
+  add('antibiotic','calculate',inputs,expected);
+}

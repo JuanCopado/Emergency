@@ -36,6 +36,8 @@ def fields_for(module, function):
             field.update(kind="choice", options=sorted(entries))
         elif name in ("had_shock", "shocked"):
             field["kind"] = "boolean"
+        if name == "age_months" and module.__name__ == "pediatric_antibiotic_calculator":
+            field["required_for_entry"] = module.PYELONEPHRITIS_CEFTRIAXONE
         fields.append(field)
     return fields
 

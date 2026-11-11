@@ -27,7 +27,7 @@ await withClinicalApp(async({page,base})=>{
     const nominal=matching.find(c=>!(c.expected instanceof RegExp));
     for(const field of op.fields){
       if(field.kind==='choice') for(const option of field.options) assert.ok(matching.some(c=>c.inputs[field.name]===option),option);
-      if(field.kind!=='number') continue;
+      if(field.kind!=='number' || field.required_for_entry) continue;
       const nonnegative=['age_years','hours_since_burn'].includes(field.name);
       for(const v of nonnegative?[-1]:[-1,0]){
         cases.push({engine:engine.id,operation:op.name,inputs:{...nominal.inputs,[field.name]:v},expected:new RegExp(field.name==='concentration_per_ml'?'concentration':field.name,'i')});

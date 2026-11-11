@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 
-type Field = {name: string; kind: 'boolean' | 'choice' | 'number'; required: boolean; default?: number | null; options?: string[]};
+type Field = {name: string; kind: 'boolean' | 'choice' | 'number'; required: boolean; default?: number | null; required_for_entry?: string; options?: string[]};
 type Operation = {name: string; fields: Field[]};
 type Engine = {id: string; label: string; operations: Operation[]};
 const base = (import.meta.env.VITE_CLINICAL_NOTE_API_BASE ?? '').replace(/\/$/, '');
 const names: Record<string, string> = {
-  weight_kg: 'Peso (kg)', entry_id: 'Pauta del registro', drug: 'Fármaco', tbsa_percent: 'Superficie quemada (%)',
+  age_months: 'Edad en meses cumplidos', weight_kg: 'Peso (kg)', entry_id: 'Pauta del registro', drug: 'Fármaco', tbsa_percent: 'Superficie quemada (%)',
   hours_since_burn: 'Tiempo desde la quemadura (h)', age_years: 'Edad (años)', volume_for_dose: 'Volumen para una dosis (mL)',
   hfno_flow_l_min: 'Flujo de alto flujo (L/min)', burn_plan: 'Plan de fluidos para quemaduras',
   calculate: 'Cálculo por pauta', pump_table: 'Tabla de perfusión', corrected_sodium: 'Sodio corregido (mmol/L)',
@@ -24,15 +24,18 @@ async function post(path: string, body: unknown, signal?: AbortSignal) {
   return data;
 }
 
-type AntibioticResult = {dose?: number; dose_range?: number[]; dose_unit: string};
+type AntibioticResult = {dose?: number; dose_range?: number[]; dose_unit: string; dose_band?: 'fixed' | 'weight'};
 
 function AntibioticDose({result}: {result: AntibioticResult}) {
   const amount = result.dose_range?.join('–') ?? result.dose;
-  return <p><strong>Dosis por administración</strong> <output>{amount} {result.dose_unit}</output></p>;
+  return <p><strong>Dosis por administración</strong> <output>{amount} {result.dose_unit}</output>
+    {result.dose_band && <span> · {result.dose_band === 'fixed' ? 'Pauta fija por banda' : 'Pauta calculada por peso'}</span>}
+  </p>;
 }
 
 function CalculatorForm({engine, operation}: {engine: Engine; operation: Operation}) {
   const [values, setValues] = useState<Record<string, string>>({});
+  const fields = operation.fields.filter(f => !f.required_for_entry || f.required_for_entry === values.entry_id);
   const [result, setResult] = useState<unknown>();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -49,7 +52,7 @@ function CalculatorForm({engine, operation}: {engine: Engine; operation: Operati
     setBusy(true);
     try {
       const inputs: Record<string, number | boolean | string> = {};
-      for (const field of operation.fields) {
+      for (const field of fields) {
         const raw = values[field.name] ?? String(field.default ?? '');
         if (!raw) continue;
         if (field.kind === 'number' && !Number.isFinite(Number(raw))) throw new Error(label(field.name) + ': número no válido');
@@ -66,13 +69,13 @@ function CalculatorForm({engine, operation}: {engine: Engine; operation: Operati
   return <form className="space-y-4" onSubmit={submit}>
     {engine.id === 'bolus' && operation.name === 'calculate_with_selected_concentration' &&
       <p>Para las pautas en mL/kg o en inhalaciones, selecciona «Cálculo por pauta». Verás el volumen total en mL o el número de inhalaciones, respectivamente.</p>}
-    {operation.fields.map(f => {
-      const props = {'aria-label': label(f.name), name: f.name, required: f.required || f.default != null, className: 'input', value: values[f.name] ?? String(f.default ?? ''),
+    {fields.map(f => {
+      const props = {'aria-label': label(f.name), name: f.name, required: Boolean(f.required_for_entry) || f.required || f.default != null, className: 'input', value: values[f.name] ?? String(f.default ?? ''),
         onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
           clear(); setValues({...values, [f.name]: event.target.value});
         }};
       return <label className="block" key={f.name}>{label(f.name)}
-        {f.kind === 'number' ? <input {...props} type="number" step="any" placeholder={f.default != null ? String(f.default) : undefined} /> :
+        {f.kind === 'number' ? <input {...props} type="number" step={f.name === 'age_months' ? 1 : 'any'} placeholder={f.default != null ? String(f.default) : undefined} /> :
           <select {...props}><option value="">Selecciona</option>{f.kind === 'boolean' ?
             <><option value="true">Sí</option><option value="false">No</option></> :
             f.options?.map(x => <option key={x} value={x}>{x}</option>)}</select>}

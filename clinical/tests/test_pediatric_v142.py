@@ -93,6 +93,32 @@ class SalbutamolInhalations(unittest.TestCase):
             bolus.calculate_with_selected_concentration(entry, 20, 2)
 
 
+class PyelonephritisCeftriaxoneBands(unittest.TestCase):
+    entry = 'pyelonephritis-ceftriaxone'
+
+    def test_missing_age_blocks_weight_only_calculation(self):
+        with self.assertRaises(ValueError):
+            antibiotics.calculate(self.entry, 55)
+
+    def test_age_weight_boundaries(self):
+        for months, kg, expected in [
+            (2, 5, None), (3, 5, [250, 400]), (107, 50, [2500, 4000]),
+            (107, 50.01, None), (108, 49.99, [2499.5, 3999.2]),
+            (108, 50, None), (108, 50.01, [1000, 2000]), (143, 55, [1000, 2000]),
+            (144, 20, [1000, 2000]), (191, 55, [1000, 2000]), (192, 55, None),
+            (108.5, 55, None), (True, 55, None),
+        ]:
+            with self.subTest(months=months, kg=kg):
+                if expected is None:
+                    with self.assertRaises(ValueError):
+                        antibiotics.calculate(self.entry, kg, age_months=months)
+                else:
+                    result = antibiotics.calculate(self.entry, kg, age_months=months)
+                    for actual, target in zip(result['dose_range'], expected, strict=True):
+                        self.assertAlmostEqual(actual, target)
+                    self.assertEqual(result['dose_unit'], 'mg por toma')
+
+
 class AntibioticDoseUnits(unittest.TestCase):
     def test_absolute_unit_for_every_calculable_regimen(self):
         entries = set(antibiotics.load_registry()) - {
@@ -101,7 +127,7 @@ class AntibioticDoseUnits(unittest.TestCase):
         self.assertEqual(len(entries), 21)
         for entry in sorted(entries):
             with self.subTest(entry=entry):
-                result = antibiotics.calculate(entry, 20)
+                result = antibiotics.calculate(entry, 20, age_months=60)
                 expected = 'mg de piperacilina por toma' if entry == 'febrile-neutropenia-piptazo' else 'mg por toma'
                 self.assertEqual(result['dose_unit'], expected)
 
