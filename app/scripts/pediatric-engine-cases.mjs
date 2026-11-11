@@ -61,7 +61,7 @@ for(const [engine,file] of [['antibiotic','pediatric-antibiotics'],['bolus','ped
       if(item.status==='age_band_only'){
         const rejection=engine==='antibiotic'?/no arithmetic dose stored/:/unsupported registry shape/;
         add(engine,'calculate',inputs,rejection);
-        if(engine==='bolus' && item.dose_unit==='mL/kg'){
+        if(engine==='bolus' && (item.dose_unit==='mL/kg' || item.fixed_dose_unit==='inhalations')){
         cases.push({engine,operation:'calculate_with_selected_concentration',inputs:{...inputs,concentration_per_ml:2},unavailableEntry:true,expected:/opción no válida/i});
       } else if(engine==='bolus') add(engine,'calculate_with_selected_concentration',{...inputs,concentration_per_ml:2},rejection);
         continue;
@@ -79,7 +79,7 @@ for(const [engine,file] of [['antibiotic','pediatric-antibiotics'],['bolus','ped
       if(item.dose_unit==='mL/kg') expected.volume_ml=dose;
       if(engine==='antibiotic') expected.frequency=item.frequency??null;
       add(engine,'calculate',inputs,expected);
-      if(engine==='bolus' && item.dose_unit==='mL/kg'){
+      if(engine==='bolus' && (item.dose_unit==='mL/kg' || item.fixed_dose_unit==='inhalations')){
         cases.push({engine,operation:'calculate_with_selected_concentration',inputs:{...inputs,concentration_per_ml:2},unavailableEntry:true,expected:/opción no válida/i});
       } else if(engine==='bolus') add(engine,'calculate_with_selected_concentration',{...inputs,concentration_per_ml:2},dose===null?/single numeric dose/:{...expected,volume_ml:dose/2});
     }
