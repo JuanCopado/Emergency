@@ -58,6 +58,9 @@ for(const [engine,file] of [['antibiotic','pediatric-antibiotics'],['bolus','ped
     if(item.max_dose) for(const rate of rates) for(const factor of [0.99,1,1.01]) testWeights.add(item.max_dose/rate*factor);
     for(const weight_kg of testWeights){
       const inputs={weight_kg,entry_id:item.id};
+      if(item.id==='sepsis-newborn-community-ceftriaxone'){
+        Object.assign(inputs,{postnatal_days:12,corrected_weeks:41,corrected_extra_days:0,receiving_iv_calcium:false});
+      }
       if(item.id==='pyelonephritis-ceftriaxone'){
         inputs.age_months=60;
         if(weight_kg>50){
@@ -132,4 +135,21 @@ for(const [age_months,weight_kg,range] of pyeloBoundaries){
   const inputs={entry_id:'pyelonephritis-ceftriaxone',age_months,weight_kg};
   const expected=Array.isArray(range)?{dose_range:range,dose_unit:'mg por toma'}:range;
   add('antibiotic','calculate',inputs,expected);
+}
+
+const neonatalInputs = {entry_id:'sepsis-newborn-community-ceftriaxone',weight_kg:3,
+  postnatal_days:27,corrected_weeks:40,corrected_extra_days:1,receiving_iv_calcium:false};
+for(const [change, rejection] of [
+  [{}, null], [{postnatal_days:0}, null], [{corrected_weeks:41,corrected_extra_days:0}, null],
+  [{postnatal_days:28}, /inferior a 28/], [{postnatal_days:-1}, /entero no negativo/],
+  [{corrected_weeks:39,corrected_extra_days:6}, /superar 40/], [{corrected_extra_days:0}, /superar 40/],
+  [{corrected_extra_days:7}, /0 a 6/], [{receiving_iv_calcium:true}, /perfusión IV de calcio/],
+]){
+  add('antibiotic','calculate',{...neonatalInputs,...change},rejection ?? {dose:150,dose_unit:'mg por toma'});
+}
+
+for(const missingField of ['postnatal_days','corrected_weeks','corrected_extra_days','receiving_iv_calcium']){
+  const inputs={...neonatalInputs};
+  delete inputs[missingField];
+  cases.push({engine:'antibiotic',operation:'calculate',inputs,missingField,expected:'required'});
 }

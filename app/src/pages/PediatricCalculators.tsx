@@ -5,6 +5,8 @@ type Operation = {name: string; fields: Field[]};
 type Engine = {id: string; label: string; operations: Operation[]};
 const base = (import.meta.env.VITE_CLINICAL_NOTE_API_BASE ?? '').replace(/\/$/, '');
 const names: Record<string, string> = {
+  postnatal_days: 'Edad posnatal (días cumplidos)', corrected_weeks: 'Edad gestacional corregida (semanas completas)',
+  corrected_extra_days: 'Días adicionales a las semanas corregidas (0–6)', receiving_iv_calcium: '¿Recibe actualmente una perfusión IV de calcio?',
   age_months: 'Edad en meses cumplidos', weight_kg: 'Peso (kg)', entry_id: 'Pauta del registro', drug: 'Fármaco', tbsa_percent: 'Superficie quemada (%)',
   hours_since_burn: 'Tiempo desde la quemadura (h)', age_years: 'Edad (años)', volume_for_dose: 'Volumen para una dosis (mL)',
   hfno_flow_l_min: 'Flujo de alto flujo (L/min)', burn_plan: 'Plan de fluidos para quemaduras',
@@ -72,10 +74,17 @@ function CalculatorForm({engine, operation}: {engine: Engine; operation: Operati
     {fields.map(f => {
       const props = {'aria-label': label(f.name), name: f.name, required: Boolean(f.required_for_entry) || f.required || f.default != null, className: 'input', value: values[f.name] ?? String(f.default ?? ''),
         onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-          clear(); setValues({...values, [f.name]: event.target.value});
+          clear();
+          const next = {...values, [f.name]: event.target.value};
+          if (f.name === 'entry_id') {
+            for (const dependent of operation.fields) {
+              if (dependent.required_for_entry) delete next[dependent.name];
+            }
+          }
+          setValues(next);
         }};
       return <label className="block" key={f.name}>{label(f.name)}
-        {f.kind === 'number' ? <input {...props} type="number" step={f.name === 'age_months' ? 1 : 'any'} placeholder={f.default != null ? String(f.default) : undefined} /> :
+        {f.kind === 'number' ? <input {...props} type="number" step={['age_months','postnatal_days','corrected_weeks','corrected_extra_days'].includes(f.name) ? 1 : 'any'} placeholder={f.default != null ? String(f.default) : undefined} /> :
           <select {...props}><option value="">Selecciona</option>{f.kind === 'boolean' ?
             <><option value="true">Sí</option><option value="false">No</option></> :
             f.options?.map(x => <option key={x} value={x}>{x}</option>)}</select>}

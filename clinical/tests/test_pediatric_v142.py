@@ -119,6 +119,35 @@ class PyelonephritisCeftriaxoneBands(unittest.TestCase):
                     self.assertEqual(result['dose_unit'], 'mg por toma')
 
 
+class NeonatalCeftriaxoneEligibility(unittest.TestCase):
+    entry = 'sepsis-newborn-community-ceftriaxone'
+    eligible = dict(postnatal_days=27, corrected_weeks=40, corrected_extra_days=1, receiving_iv_calcium=False)
+
+    def test_weight_alone_and_missing_fields_are_rejected(self):
+        with self.assertRaises(ValueError):
+            antibiotics.calculate(self.entry, 3)
+        for field in self.eligible:
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                antibiotics.calculate(self.entry, 3, **{k:v for k,v in self.eligible.items() if k != field})
+
+    def test_boundaries_and_invalid_types(self):
+        for changes in [
+            {'postnatal_days':28}, {'postnatal_days':-1}, {'postnatal_days':1.5},
+            {'corrected_weeks':39, 'corrected_extra_days':6}, {'corrected_extra_days':0},
+            {'corrected_extra_days':7}, {'corrected_extra_days':-1}, {'corrected_weeks':40.5},
+            {'receiving_iv_calcium':True}, {'receiving_iv_calcium':0}, {'receiving_iv_calcium':'false'},
+            {'postnatal_days':True}, {'corrected_extra_days':None},
+        ]:
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                antibiotics.calculate(self.entry, 3, **(self.eligible | changes))
+
+    def test_eligible_boundaries_keep_the_original_dose(self):
+        for changes in [{}, {'postnatal_days':0}, {'corrected_weeks':41, 'corrected_extra_days':0}]:
+            with self.subTest(changes=changes):
+                result = antibiotics.calculate(self.entry, 3, **(self.eligible | changes))
+                self.assertEqual((result['dose'], result['dose_unit']), (150, 'mg por toma'))
+
+
 class AntibioticDoseUnits(unittest.TestCase):
     def test_absolute_unit_for_every_calculable_regimen(self):
         entries = set(antibiotics.load_registry()) - {
@@ -127,7 +156,8 @@ class AntibioticDoseUnits(unittest.TestCase):
         self.assertEqual(len(entries), 21)
         for entry in sorted(entries):
             with self.subTest(entry=entry):
-                result = antibiotics.calculate(entry, 20, age_months=60)
+                criteria = NeonatalCeftriaxoneEligibility.eligible if entry == NeonatalCeftriaxoneEligibility.entry else {}
+                result = antibiotics.calculate(entry, 20, age_months=60, **criteria)
                 expected = 'mg de piperacilina por toma' if entry == 'febrile-neutropenia-piptazo' else 'mg por toma'
                 self.assertEqual(result['dose_unit'], expected)
 

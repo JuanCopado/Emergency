@@ -32,6 +32,30 @@ def final_dose_unit(item):
 PYELONEPHRITIS_CEFTRIAXONE = "pyelonephritis-ceftriaxone"
 
 
+NEONATAL_CEFTRIAXONE = "sepsis-newborn-community-ceftriaxone"
+
+
+def whole_number(label, value):
+    number = finite_number(label, value)
+    if not number.is_integer() or number < 0:
+        raise ValueError(f"{label}: introduce un entero no negativo")
+    return int(number)
+
+
+def check_neonatal_ceftriaxone(postnatal_days, corrected_weeks, corrected_extra_days, receiving_iv_calcium):
+    days = whole_number("Edad posnatal", postnatal_days)
+    if days >= 28:
+        raise ValueError("La pauta neonatal requiere una edad posnatal inferior a 28 días")
+    weeks = whole_number("Semanas corregidas", corrected_weeks)
+    extra = whole_number("Días adicionales", corrected_extra_days)
+    if extra > 6:
+        raise ValueError("Días adicionales: introduce un valor de 0 a 6")
+    if (weeks, extra) <= (40, 0):
+        raise ValueError("La edad gestacional corregida debe superar 40 semanas exactas")
+    if receiving_iv_calcium is not False:
+        raise ValueError("Se requiere confirmar la ausencia de perfusión IV de calcio en curso")
+
+
 def ceftriaxone_band(age_months, weight):
     if age_months is None:
         raise ValueError("Se requiere la edad en meses cumplidos")
@@ -50,7 +74,8 @@ def ceftriaxone_band(age_months, weight):
 
 
 @finite_result
-def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY, *, age_months=None):
+def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY, *, age_months=None, postnatal_days=None,
+              corrected_weeks=None, corrected_extra_days=None, receiving_iv_calcium=None):
     weight = positive("weight_kg", weight_kg)
     item = load_registry(path).get(entry_id)
     if not item:
@@ -65,6 +90,8 @@ def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY, *, age_months=None):
         "route": item.get("route"),
         "frequency": item.get("frequency"),
     }
+    if entry_id == NEONATAL_CEFTRIAXONE:
+        check_neonatal_ceftriaxone(postnatal_days, corrected_weeks, corrected_extra_days, receiving_iv_calcium)
     if entry_id == PYELONEPHRITIS_CEFTRIAXONE:
         band = ceftriaxone_band(age_months, weight)
         result["age_months"] = age_months
@@ -102,5 +129,11 @@ if __name__ == "__main__":
     p.add_argument("weight_kg", type=float)
     p.add_argument("--registry", default=str(DEFAULT_REGISTRY))
     p.add_argument("--age-months", type=int)
+    p.add_argument("--postnatal-days", type=int)
+    p.add_argument("--corrected-weeks", type=int)
+    p.add_argument("--corrected-extra-days", type=int)
+    p.add_argument("--receiving-iv-calcium", action=argparse.BooleanOptionalAction, default=None)
     args=p.parse_args()
-    print(json.dumps(calculate(args.entry_id,args.weight_kg,args.registry,age_months=args.age_months), indent=2))
+    print(json.dumps(calculate(args.entry_id,args.weight_kg,args.registry,age_months=args.age_months,
+                               postnatal_days=args.postnatal_days, corrected_weeks=args.corrected_weeks,
+                               corrected_extra_days=args.corrected_extra_days, receiving_iv_calcium=args.receiving_iv_calcium), indent=2))
