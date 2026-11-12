@@ -1607,7 +1607,7 @@ class ModularCoreTests(unittest.TestCase):
     def test_v136_pediatric_meningitis_antibiotic_registry(self):
         c = pediatric_antibiotic_calculate('meningitis-ceftriaxone-ge2mo', 20)
         self.assertAlmostEqual(c['dose'], 2000.0)
-        v = pediatric_antibiotic_calculate('meningitis-vancomycin-pneumococcal-risk', 60)
+        v = pediatric_antibiotic_calculate('meningitis-vancomycin-pneumococcal-risk', 60, postnatal_days=5000)
         self.assertAlmostEqual(v['dose'], 750.0)
 
     def test_v136_croup_current_rch_maximum(self):

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 
-type Field = {name: string; kind: 'boolean' | 'choice' | 'number'; required: boolean; default?: number | null; required_for_entry?: string; options?: string[]};
+type Field = {name: string; kind: 'boolean' | 'choice' | 'number'; required: boolean; default?: number | null; required_for_entry?: string; required_for_entries?: string[]; options?: string[]};
 type Operation = {name: string; fields: Field[]};
 type Engine = {id: string; label: string; operations: Operation[]};
 const base = (import.meta.env.VITE_CLINICAL_NOTE_API_BASE ?? '').replace(/\/$/, '');
@@ -37,7 +37,7 @@ function AntibioticDose({result}: {result: AntibioticResult}) {
 
 function CalculatorForm({engine, operation}: {engine: Engine; operation: Operation}) {
   const [values, setValues] = useState<Record<string, string>>({});
-  const fields = operation.fields.filter(f => !f.required_for_entry || f.required_for_entry === values.entry_id);
+  const fields = operation.fields.filter(f => f.required_for_entries?.includes(values.entry_id ?? '') ?? (!f.required_for_entry || f.required_for_entry === values.entry_id));
   const [result, setResult] = useState<unknown>();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);

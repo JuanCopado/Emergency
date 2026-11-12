@@ -58,6 +58,7 @@ for(const [engine,file] of [['antibiotic','pediatric-antibiotics'],['bolus','ped
     if(item.max_dose) for(const rate of rates) for(const factor of [0.99,1,1.01]) testWeights.add(item.max_dose/rate*factor);
     for(const weight_kg of testWeights){
       const inputs={weight_kg,entry_id:item.id};
+      if(item.id==='meningitis-vancomycin-pneumococcal-risk') inputs.postnatal_days=365;
       if(item.id==='sepsis-newborn-community-ceftriaxone'){
         Object.assign(inputs,{postnatal_days:12,corrected_weeks:41,corrected_extra_days:0,receiving_iv_calcium:false});
       }
@@ -153,3 +154,11 @@ for(const missingField of ['postnatal_days','corrected_weeks','corrected_extra_d
   delete inputs[missingField];
   cases.push({engine:'antibiotic',operation:'calculate',inputs,missingField,expected:'required'});
 }
+
+const meningitisVancomycin = {entry_id:'meningitis-vancomycin-pneumococcal-risk',weight_kg:5};
+for(const postnatal_days of [0,89,90,91]){
+  const expected = postnatal_days===91 ? {dose:75,dose_unit:'mg por toma'} : /pauta individualizada/;
+  add('antibiotic','calculate',{...meningitisVancomycin,postnatal_days},expected);
+}
+cases.push({engine:'antibiotic',operation:'calculate',inputs:meningitisVancomycin,
+  missingField:'postnatal_days',expected:'required'});

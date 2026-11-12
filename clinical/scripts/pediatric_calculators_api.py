@@ -40,6 +40,8 @@ def fields_for(module, function):
             field["required_for_entry"] = module.PYELONEPHRITIS_CEFTRIAXONE
         if name in ("postnatal_days", "corrected_weeks", "corrected_extra_days", "receiving_iv_calcium"):
             field["required_for_entry"] = module.NEONATAL_CEFTRIAXONE
+        if name == "postnatal_days":
+            field["required_for_entries"] = [module.NEONATAL_CEFTRIAXONE, module.MENINGITIS_VANCOMYCIN]
         fields.append(field)
     return fields
 
