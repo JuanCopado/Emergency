@@ -1,0 +1,150 @@
+[
+  {
+    "type": "SAME_ID_DIFFERENT_SOURCE",
+    "id": "fentanyl",
+    "records": [
+      "adult:fentanyl",
+      "pump:fentanyl"
+    ],
+    "resolution": "KEEP_BOTH_VARIANTS; not two confirmed unique clinical regimens"
+  },
+  {
+    "type": "SAME_ID_DIFFERENT_SOURCE",
+    "id": "propofol",
+    "records": [
+      "adult:propofol",
+      "pump:propofol"
+    ],
+    "resolution": "KEEP_BOTH_VARIANTS; not two confirmed unique clinical regimens"
+  },
+  {
+    "type": "SAME_ID_DIFFERENT_SOURCE",
+    "id": "dobutamine",
+    "records": [
+      "adult:dobutamine",
+      "pump:dobutamine"
+    ],
+    "resolution": "KEEP_BOTH_VARIANTS; not two confirmed unique clinical regimens"
+  },
+  {
+    "type": "SAME_ID_DIFFERENT_SOURCE",
+    "id": "cellulitis-flucloxacillin-iv",
+    "records": [
+      "antibiotic:cellulitis-flucloxacillin-iv",
+      "antibiotic-syndrome:cellulitis-flucloxacillin-iv"
+    ],
+    "resolution": "KEEP_BOTH_VARIANTS; not two confirmed unique clinical regimens"
+  },
+  {
+    "type": "SAME_ID_DIFFERENT_SOURCE",
+    "id": "norepinephrine",
+    "records": [
+      "adult:norepinephrine",
+      "pump:norepinephrine"
+    ],
+    "resolution": "KEEP_BOTH_VARIANTS; not two confirmed unique clinical regimens"
+  },
+  {
+    "type": "SAME_ID_DIFFERENT_SOURCE",
+    "id": "dexmedetomidine",
+    "records": [
+      "adult:dexmedetomidine",
+      "pump:dexmedetomidine"
+    ],
+    "resolution": "KEEP_BOTH_VARIANTS; not two confirmed unique clinical regimens"
+  },
+  {
+    "type": "SAME_ID_DIFFERENT_SOURCE",
+    "id": "ketamine",
+    "records": [
+      "adult:ketamine",
+      "pump:ketamine"
+    ],
+    "resolution": "KEEP_BOTH_VARIANTS; not two confirmed unique clinical regimens"
+  },
+  {
+    "type": "SAME_ID_DIFFERENT_SOURCE",
+    "id": "midazolam",
+    "records": [
+      "adult:midazolam",
+      "pump:midazolam"
+    ],
+    "resolution": "KEEP_BOTH_VARIANTS; not two confirmed unique clinical regimens"
+  },
+  {
+    "type": "SAME_ID_DIFFERENT_SOURCE",
+    "id": "dopamine",
+    "records": [
+      "adult:dopamine",
+      "pump:dopamine"
+    ],
+    "resolution": "KEEP_BOTH_VARIANTS; not two confirmed unique clinical regimens"
+  },
+  {
+    "type": "SAME_ID_DIFFERENT_SOURCE",
+    "id": "epinephrine",
+    "records": [
+      "adult:epinephrine",
+      "pump:epinephrine"
+    ],
+    "resolution": "KEEP_BOTH_VARIANTS; not two confirmed unique clinical regimens"
+  },
+  {
+    "type": "SAME_ID_DIFFERENT_SOURCE",
+    "id": "milrinone",
+    "records": [
+      "adult:milrinone",
+      "pump:milrinone"
+    ],
+    "resolution": "KEEP_BOTH_VARIANTS; not two confirmed unique clinical regimens"
+  },
+  {
+    "type": "SAME_ID_DIFFERENT_SOURCE",
+    "id": "sepsis-community-ceftriaxone",
+    "records": [
+      "antibiotic:sepsis-community-ceftriaxone",
+      "antibiotic-syndrome:sepsis-community-ceftriaxone"
+    ],
+    "resolution": "KEEP_BOTH_VARIANTS; not two confirmed unique clinical regimens"
+  },
+  {
+    "type": "SEMANTIC_DUPLICATE_CANDIDATE",
+    "records": [
+      "antibiotic-syndrome:cap-severe-coamoxiclav-iv-3m-17y",
+      "antibiotic:cap-severe-coamoxiclav-iv-ge3mo"
+    ],
+    "resolution": "REVIEW_AGE_DURATION_AND_DOSE_BASIS; not included as proven disjoint regimens"
+  },
+  {
+    "type": "SEMANTIC_DUPLICATE_CANDIDATE",
+    "records": [
+      "antibiotic-syndrome:cap-severe-clarithromycin-iv-1m-11y",
+      "antibiotic:cap-severe-clarithromycin-iv-1mto11y"
+    ],
+    "resolution": "REVIEW_AGE_DURATION_AND_DOSE_BASIS; not included as proven disjoint regimens"
+  },
+  {
+    "type": "SEMANTIC_DUPLICATE_CANDIDATE",
+    "records": [
+      "antibiotic-syndrome:lower-uti-trimethoprim-3m-11y",
+      "antibiotic:lower-uti-trimethoprim"
+    ],
+    "resolution": "REVIEW_AGE_DURATION_AND_DOSE_BASIS; not included as proven disjoint regimens"
+  },
+  {
+    "type": "SEMANTIC_DUPLICATE_CANDIDATE",
+    "records": [
+      "antibiotic-syndrome:lower-uti-nitrofurantoin-3m-11y",
+      "antibiotic:lower-uti-nitrofurantoin"
+    ],
+    "resolution": "REVIEW_AGE_DURATION_AND_DOSE_BASIS; not included as proven disjoint regimens"
+  },
+  {
+    "type": "SEMANTIC_DUPLICATE_CANDIDATE",
+    "records": [
+      "antibiotic-syndrome:pyelonephritis-ceftriaxone-3m-11y",
+      "antibiotic:pyelonephritis-ceftriaxone"
+    ],
+    "resolution": "REVIEW_AGE_DURATION_AND_DOSE_BASIS; not included as proven disjoint regimens"
+  }
+]

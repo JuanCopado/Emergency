@@ -1,0 +1,159 @@
+{
+  "recorded_at": "2026-10-18T09:35:46.295Z",
+  "synthetic_boundary_probes_not_clinical_validation": true,
+  "probes": [
+    {
+      "id": "forward-normal",
+      "method": "doseToRate",
+      "input": {
+        "dose": 1,
+        "doseUnit": "mcg/kg/min",
+        "concentration": {
+          "value": 10,
+          "unit": "mcg/mL"
+        },
+        "weightKg": 10
+      },
+      "returned": {
+        "status": "ok",
+        "mlPerHour": 60,
+        "mlPerHourDisplay": 60,
+        "amountPerHour": 600,
+        "amountUnit": "mcg",
+        "steps": [
+          {
+            "kind": "weight-multiply",
+            "dose": 1,
+            "doseUnit": "mcg/kg/min",
+            "weightKg": 10,
+            "result": 10,
+            "resultUnit": "mcg/min"
+          },
+          {
+            "kind": "per-min-to-per-hour",
+            "value": 10,
+            "valueUnit": "mcg/min",
+            "result": 600,
+            "resultUnit": "mcg/h"
+          },
+          {
+            "kind": "divide-concentration",
+            "amountPerHour": 600,
+            "amountUnit": "mcg",
+            "concentration": 10,
+            "concentrationUnit": "mcg/mL",
+            "result": 60
+          }
+        ],
+        "formula": "mL/h = dose (mcg/kg/min) × weight (kg) × 60 ÷ concentration (mcg/mL)"
+      }
+    },
+    {
+      "id": "forward-overflow",
+      "method": "doseToRate",
+      "input": {
+        "dose": 1e+308,
+        "doseUnit": "mcg/kg/min",
+        "concentration": {
+          "value": 10,
+          "unit": "mcg/mL"
+        },
+        "weightKg": 10
+      },
+      "returned": {
+        "status": "ok",
+        "mlPerHour": "Infinity",
+        "mlPerHourDisplay": "Infinity",
+        "amountPerHour": "Infinity",
+        "amountUnit": "mcg",
+        "steps": [
+          {
+            "kind": "weight-multiply",
+            "dose": 1e+308,
+            "doseUnit": "mcg/kg/min",
+            "weightKg": 10,
+            "result": "Infinity",
+            "resultUnit": "mcg/min"
+          },
+          {
+            "kind": "per-min-to-per-hour",
+            "value": "Infinity",
+            "valueUnit": "mcg/min",
+            "result": "Infinity",
+            "resultUnit": "mcg/h"
+          },
+          {
+            "kind": "divide-concentration",
+            "amountPerHour": "Infinity",
+            "amountUnit": "mcg",
+            "concentration": 10,
+            "concentrationUnit": "mcg/mL",
+            "result": "Infinity"
+          }
+        ],
+        "formula": "mL/h = dose (mcg/kg/min) × weight (kg) × 60 ÷ concentration (mcg/mL)"
+      }
+    },
+    {
+      "id": "reverse-overflow",
+      "method": "rateToDose",
+      "input": {
+        "mlPerHour": 1e+308,
+        "doseUnit": "mg/h",
+        "concentration": {
+          "value": 100,
+          "unit": "mg/mL"
+        }
+      },
+      "returned": {
+        "status": "ok",
+        "dose": "Infinity",
+        "doseUnit": "mg/h",
+        "amountPerHour": "Infinity",
+        "amountUnit": "mg"
+      }
+    },
+    {
+      "id": "zero-concentration",
+      "method": "doseToRate",
+      "input": {
+        "dose": 1,
+        "doseUnit": "mg/h",
+        "concentration": {
+          "value": 0,
+          "unit": "mg/mL"
+        }
+      },
+      "error": "Concentration must be > 0",
+      "code": "invalid-concentration"
+    },
+    {
+      "id": "incompatible-units",
+      "method": "doseToRate",
+      "input": {
+        "dose": 1,
+        "doseUnit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "mg/mL"
+        }
+      },
+      "error": "units/h is incompatible with mg/mL",
+      "code": "incompatible-units"
+    },
+    {
+      "id": "negative-dose",
+      "method": "doseToRate",
+      "input": {
+        "dose": -1,
+        "doseUnit": "mg/h",
+        "concentration": {
+          "value": 1,
+          "unit": "mg/mL"
+        }
+      },
+      "error": "Dose must be > 0",
+      "code": "invalid-dose"
+    }
+  ]
+}

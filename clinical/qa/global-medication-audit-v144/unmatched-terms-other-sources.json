@@ -1,0 +1,204 @@
+{
+  "acute-asthma-ipratropium": [
+    "clinical/tests/test_skill.py"
+  ],
+  "antihistamine": [
+    "clinical/qa/PEDIATRIC_OUTPATIENT_PHARMACY_REVIEW.json",
+    "clinical/qa/V1.44_ACUTE_PEDIATRIC_INTERRUPTED.partial.txt",
+    "clinical/qa/V1.44_ACUTE_PEDIATRIC_RETRY_INTERRUPTED.partial.txt",
+    "clinical/qa/V1.44_PEDIATRIC_COMPLETE_BROWSER_RESULTS.json",
+    "clinical/qa/V1.44_RECONCILIATION_INTERRUPTED_BROWSER.json",
+    "clinical/qa/product-reconciliation-v144/V1.44_PEDIATRIC_COMPLETE_BROWSER_RESULTS.json",
+    "clinical/tests/test_skill.py"
+  ],
+  "april": [
+    "clinical/references/evidence-registry.json"
+  ],
+  "asthma-dexamethasone": [
+    "clinical/tests/test_skill.py"
+  ],
+  "benzimidazole": [
+    "clinical/qa/V1.44_PEDIATRIC_COMPLETE_BROWSER_RESULTS.json",
+    "clinical/qa/product-reconciliation-v144/V1.44_PEDIATRIC_COMPLETE_BROWSER_RESULTS.json"
+  ],
+  "benzodiacepina": [
+    "clinical/qa/V1.44_ACUTE_ALL_BROWSER_RESULTS.json",
+    "clinical/qa/V1.44_ACUTE_STATUS_BROWSER_RESULTS.json",
+    "clinical/qa/product-reconciliation-v144/V1.44_ACUTE_ALL_BROWSER_RESULTS.json",
+    "clinical/scripts/acute_medication_contracts.py",
+    "clinical/updates/pediatric-pathways-review-2026-09-28.md"
+  ],
+  "benzodiazepina": [
+    "clinical/qa/clinical-note-diagnostic-rules.json"
+  ],
+  "benzodiazepine": [
+    "clinical/CHANGELOG.md",
+    "clinical/CONSOLIDATION_V1.36.md",
+    "clinical/VALIDATION.md",
+    "clinical/qa/TOXICOLOGY_HIGH_RISK_QA_2026-10-03.md",
+    "clinical/qa/V1.44_ACUTE_ALL_BROWSER_RESULTS.json",
+    "clinical/qa/V1.44_ACUTE_STATUS_BROWSER_RESULTS.json",
+    "clinical/qa/product-reconciliation-v144/V1.44_ACUTE_ALL_BROWSER_RESULTS.json",
+    "clinical/references/evidence-registry.json",
+    "clinical/updates/pending-updates.json",
+    "clinical/updates/v136-pediatric-status-epilepticus-2026-10-02.md"
+  ],
+  "betamethasone": [
+    "clinical/references/verified-oral-drop-products.json"
+  ],
+  "c-spine": [
+    "clinical/qa/V1.37_SCORES_VALIDATION_STATE.md",
+    "clinical/scripts/core_scores_block10_trauma.py"
+  ],
+  "canadian-cspine": [
+    "clinical/scripts/clinical_calculator.py",
+    "clinical/scripts/core_scores_block10_trauma.py",
+    "clinical/tests/test_skill.py"
+  ],
+  "cervical-spine": [
+    "clinical/qa/V1.44_ACUTE_ALL_BROWSER_RESULTS.json",
+    "clinical/qa/V1.44_ACUTE_SODIUM_BROWSER_RESULTS.json",
+    "clinical/qa/product-reconciliation-v144/V1.44_ACUTE_ALL_BROWSER_RESULTS.json",
+    "clinical/references/evidence-registry.json",
+    "clinical/scripts/core_scores_block10_trauma.py",
+    "clinical/updates/v136-horta-tce-reconciliation-2026-10-02.md"
+  ],
+  "cetamina": [
+    "app/src/i18n/locales/pt.json"
+  ],
+  "clarithromycin-simvastatin": [
+    "app/scripts/check-pharmacology-v144.mjs",
+    "clinical/qa/V1.44_FUNCTIONAL_VALIDATION_MATRIX.md",
+    "clinical/qa/V1.44_PHARMACOLOGY_BROWSER_RESULTS.json",
+    "clinical/qa/product-reconciliation-v144/QA_RESULTS.json",
+    "clinical/qa/product-reconciliation-v144/V1.44_PHARMACOLOGY_BROWSER_RESULTS.json"
+  ],
+  "cocaine": [
+    "clinical/VALIDATION.md",
+    "clinical/qa/TOXICOLOGY_HIGH_RISK_QA_2026-10-03.md",
+    "clinical/updates/toxicology-expansion-2026-10-03.md"
+  ],
+  "critical-bleeding-apixaban": [
+    "clinical/tests/clinical-validation-cases.json"
+  ],
+  "gas-immediate-azithromycin": [
+    "clinical/qa/V1.44_FUNCTIONAL_VALIDATION_MATRIX.md",
+    "clinical/qa/V1.44_PHARMACOLOGY_BROWSER_RESULTS.json",
+    "clinical/qa/pediatric-outpatient-regression-cases.json",
+    "clinical/qa/product-reconciliation-v144/QA_RESULTS.json",
+    "clinical/qa/product-reconciliation-v144/V1.44_PHARMACOLOGY_BROWSER_RESULTS.json"
+  ],
+  "methamphetamine": [
+    "clinical/updates/toxicology-expansion-2026-10-03.md"
+  ],
+  "nexus-cspine": [
+    "clinical/scripts/clinical_calculator.py",
+    "clinical/scripts/core_scores_block10_trauma.py",
+    "clinical/tests/test_skill.py"
+  ],
+  "pyelonephritis-ceftriaxone": [
+    "clinical/tests/test_skill.py"
+  ],
+  "quinolone": [
+    "clinical/qa/V1.44_PEDIATRIC_COMPLETE_BROWSER_RESULTS.json",
+    "clinical/qa/product-reconciliation-v144/V1.44_PEDIATRIC_COMPLETE_BROWSER_RESULTS.json"
+  ],
+  "reversal-apixaban": [
+    "clinical/qa/V1.44_ACUTE_ALL_BROWSER_RESULTS.json",
+    "clinical/qa/V1.44_ACUTE_COVERAGE.csv",
+    "clinical/qa/V1.44_ACUTE_MEDICATION_CASES.json",
+    "clinical/qa/V1.44_ACUTE_REVERSAL_BROWSER_RESULTS.json",
+    "clinical/qa/V1.44_PHARMACOLOGY_INVENTORY.json",
+    "clinical/qa/product-reconciliation-v144/QA_RESULTS.json",
+    "clinical/qa/product-reconciliation-v144/V1.44_ACUTE_ALL_BROWSER_RESULTS.json"
+  ],
+  "reversal-betrixaban": [
+    "clinical/qa/V1.44_ACUTE_ALL_BROWSER_RESULTS.json",
+    "clinical/qa/V1.44_ACUTE_COVERAGE.csv",
+    "clinical/qa/V1.44_ACUTE_MEDICATION_CASES.json",
+    "clinical/qa/V1.44_ACUTE_REVERSAL_BROWSER_RESULTS.json",
+    "clinical/qa/V1.44_MEDICATION_PRODUCT_PROTOCOL_RECONCILIATION.json",
+    "clinical/qa/V1.44_MEDICATION_PRODUCT_PROTOCOL_RECONCILIATION.md",
+    "clinical/qa/V1.44_PHARMACOLOGY_INVENTORY.json",
+    "clinical/qa/product-reconciliation-v144/QA_RESULTS.json",
+    "clinical/qa/product-reconciliation-v144/V1.44_ACUTE_ALL_BROWSER_RESULTS.json"
+  ],
+  "reversal-edoxaban": [
+    "clinical/qa/V1.44_ACUTE_ALL_BROWSER_RESULTS.json",
+    "clinical/qa/V1.44_ACUTE_COVERAGE.csv",
+    "clinical/qa/V1.44_ACUTE_MEDICATION_CASES.json",
+    "clinical/qa/V1.44_ACUTE_REVERSAL_BROWSER_RESULTS.json",
+    "clinical/qa/V1.44_MEDICATION_PRODUCT_PROTOCOL_RECONCILIATION.json",
+    "clinical/qa/V1.44_MEDICATION_PRODUCT_PROTOCOL_RECONCILIATION.md",
+    "clinical/qa/V1.44_PHARMACOLOGY_INVENTORY.json",
+    "clinical/qa/product-reconciliation-v144/QA_RESULTS.json",
+    "clinical/qa/product-reconciliation-v144/V1.44_ACUTE_ALL_BROWSER_RESULTS.json"
+  ],
+  "reversal-rivaroxaban": [
+    "clinical/qa/V1.44_ACUTE_ALL_BROWSER_RESULTS.json",
+    "clinical/qa/V1.44_ACUTE_COVERAGE.csv",
+    "clinical/qa/V1.44_ACUTE_MEDICATION_CASES.json",
+    "clinical/qa/V1.44_ACUTE_REVERSAL_BROWSER_RESULTS.json",
+    "clinical/qa/V1.44_PHARMACOLOGY_INVENTORY.json",
+    "clinical/qa/product-reconciliation-v144/QA_RESULTS.json",
+    "clinical/qa/product-reconciliation-v144/V1.44_ACUTE_ALL_BROWSER_RESULTS.json"
+  ],
+  "rsi-ketamine": [
+    "clinical/tests/test_skill.py"
+  ],
+  "sepsis-community-ceftriaxone": [
+    "clinical/tests/test_skill.py"
+  ],
+  "servir": [
+    "clinical/qa/PREBRANCH_AUDIT_V1.36.md",
+    "clinical/qa/procedure-migration-baseline-v1.42.json"
+  ],
+  "spine": [
+    "clinical/references/evidence-registry.json",
+    "clinical/scripts/build_ptbxl_blinded_benchmark.py"
+  ],
+  "statin": [
+    "clinical/scripts/core_scores_block12_mixed.py"
+  ],
+  "status-diazepam": [
+    "clinical/qa/V1.44_ACUTE_ALL_BROWSER_RESULTS.json",
+    "clinical/qa/V1.44_ACUTE_COVERAGE.csv",
+    "clinical/qa/V1.44_ACUTE_MEDICATION_CASES.json",
+    "clinical/qa/V1.44_ACUTE_STATUS_BROWSER_RESULTS.json",
+    "clinical/qa/V1.44_PHARMACOLOGY_INVENTORY.json",
+    "clinical/qa/product-reconciliation-v144/QA_RESULTS.json",
+    "clinical/qa/product-reconciliation-v144/V1.44_ACUTE_ALL_BROWSER_RESULTS.json"
+  ],
+  "status-lorazepam": [
+    "clinical/qa/V1.44_ACUTE_ALL_BROWSER_RESULTS.json",
+    "clinical/qa/V1.44_ACUTE_COVERAGE.csv",
+    "clinical/qa/V1.44_ACUTE_MEDICATION_CASES.json",
+    "clinical/qa/V1.44_ACUTE_STATUS_BROWSER_RESULTS.json",
+    "clinical/qa/V1.44_PHARMACOLOGY_INVENTORY.json",
+    "clinical/qa/product-reconciliation-v144/QA_RESULTS.json",
+    "clinical/qa/product-reconciliation-v144/V1.44_ACUTE_ALL_BROWSER_RESULTS.json"
+  ],
+  "status-midazolam": [
+    "clinical/qa/V1.44_ACUTE_ALL_BROWSER_RESULTS.json",
+    "clinical/qa/V1.44_ACUTE_COVERAGE.csv",
+    "clinical/qa/V1.44_ACUTE_MEDICATION_CASES.json",
+    "clinical/qa/V1.44_ACUTE_STATUS_BROWSER_RESULTS.json",
+    "clinical/qa/V1.44_PHARMACOLOGY_INVENTORY.json",
+    "clinical/qa/product-reconciliation-v144/QA_RESULTS.json",
+    "clinical/qa/product-reconciliation-v144/V1.44_ACUTE_ALL_BROWSER_RESULTS.json"
+  ],
+  "stemi-on-apixaban": [
+    "clinical/tests/clinical-validation-cases.json"
+  ],
+  "sulfonamide": [
+    "clinical/qa/V1.44_ACUTE_PEDIATRIC_RETRY_INTERRUPTED.partial.txt",
+    "clinical/qa/V1.44_PEDIATRIC_COMPLETE_BROWSER_RESULTS.json",
+    "clinical/qa/product-reconciliation-v144/V1.44_PEDIATRIC_COMPLETE_BROWSER_RESULTS.json"
+  ],
+  "tionamida": [
+    "clinical/updates/endocrine-consensus-review-2026-09-27.md"
+  ],
+  "unavailable-nicardipine": [
+    "clinical/VALIDATION.md"
+  ]
+}

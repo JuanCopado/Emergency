@@ -1,0 +1,281 @@
+# canonical English identity | exact language aliases. Salts with different clinical products remain separate where documented.
+acetylcysteine|n-acetylcysteine|acetilcisteína|NAC
+betamethasone|betametasona
+amikacin|amikacina
+cefepime|cefepima
+flucloxacillin|flucloxacilina
+gentamicin|gentamicina
+aluminium hydroxide
+amiloride
+candesartan
+captopril
+cisapride
+citalopram
+desvenlafaxine
+dihydroergotamine
+domperidone
+duloxetine
+enalapril
+eplerenone
+ergotamine
+escitalopram
+fluconazole
+fluoxetine
+fluvoxamine
+hydrochlorothiazide
+indapamide
+irbesartan
+ivabradine
+ketoconazole
+linezolid
+lisinopril
+losartan
+lovastatin
+magaldrate
+magnesium hydroxide
+moclobemide
+naratriptan
+paroxetine
+perindopril
+phenelzine
+pimozide
+ramipril
+ranolazine
+sertraline
+simvastatin
+sotalol
+spironolactone
+sumatriptan
+terfenadine
+tramadol
+tranylcypromine
+valsartan
+venlafaxine
+zolmitriptan
+apomorphine|apomorfina
+hydroxyzine|hidroxizina
+folinic acid|leucovorina|leucovorin
+lincomycin|lincomicina
+piperazine|piperazina
+valaciclovir|valacyclovir
+aciclovir|acyclovir
+adenosine|adenosina
+albendazole|albendazol
+albumin|albúmina
+alteplase|alteplasa
+amiodarone|amiodarona
+aminophylline|aminofilina
+amoxicillin|amoxicilina
+amphetamine|anfetamina
+ampicillin|ampicilina
+andexanet alfa|andexanet|andexanet-alfa
+angiotensin II|angiotensin-ii
+apixaban|apixabán
+argatroban|argatrobán
+aspirin|aspirina|acetylsalicylic acid|ácido acetilsalicílico
+atropine|atropina
+azelastine|azelastina
+azithromycin|azitromicina
+benzylpenicillin|bencilpenicilina
+betrixaban|betrixabán
+bivalirudin|bivalirudina
+budesonide|budesonida
+bupivacaine|bupivacaína
+calcium chloride|cloruro cálcico|cloruro de calcio
+calcium gluconate|gluconato cálcico|gluconato de calcio
+calcium disodium edetate|CaNa2EDTA
+carbimazole|carbimazol
+cefalexin|cephalexin|cefalexina
+cefotaxime|cefotaxima
+ceftriaxone|ceftriaxona
+cetirizine|cetirizina
+charcoal, activated|activated charcoal|carbón activado
+chloramphenicol|cloranfenicol
+chlorhexidine|clorhexidina
+cholestyramine|colestiramina
+ciclesonide|ciclesonida
+ciprofloxacin|ciprofloxacino
+clarithromycin|claritromicina
+clavulanic acid|clavulanate|clavulánico
+clevidipine|clevidipino
+clindamycin|clindamicina
+clonidine|clonidina
+clopidogrel
+clotrimazole|clotrimazol
+colchicine|colchicina
+cyproheptadine|ciproheptadina
+dabigatran|dabigatrán
+dalteparin|dalteparina
+danaparoid|danaparoide
+dantrolene|dantroleno
+deferoxamine|deferoxamina|desferrioxamine
+desirudin|desirudina
+desloratadine|desloratadina
+desmopressin|desmopresina
+dexamethasone|dexametasona
+dexmedetomidine|dexmedetomidina
+diazepam
+digoxin|digoxina
+dimercaprol
+dimeticone|dimethicone|dimeticona
+diphenhydramine|difenhidramina
+dobutamine|dobutamina
+docusate sodium|docusato sódico
+dopamine|dopamina
+edoxaban|edoxabán
+enoxaparin|enoxaparina
+epinephrine|adrenaline|adrenalina|epinefrina|l-epinephrine
+erythromycin|eritromicina
+esmolol
+ethanol|etanol
+etomidate|etomidato
+fentanyl|fentanilo
+fexofenadine|fexofenadina
+fludrocortisone|fludrocortisona
+flumazenil|flumazenilo
+fluticasone propionate|fluticasona
+fomepizole|fomepizol
+fondaparinux
+formoterol
+fosphenytoin|fosfenitoína|fosfenitoina
+furosemide|furosemida
+glucagon|glucagón
+glucarpidase|glucarpidasa
+glucose|dextrose|dextrosa|glucosa
+heparin|heparina|UFH|unfractionated heparin
+hydralazine|hidralazina
+hydrocortisone|hidrocortisona
+hydromorphone|hidromorfona
+hydroxocobalamin|hidroxocobalamina
+ibuprofen|ibuprofeno
+idarucizumab
+insulin|insulina|soluble insulin|regular insulin|short-acting insulin
+iodine|ioduro|iodine/iodide
+ipratropium|ipratropio
+isoniazid|isoniazida
+isoprenaline|isoproterenol
+ivermectin|ivermectina
+ketamine|ketamina|cetamina
+ketotifen|ketotifeno
+labetalol
+lacosamide|lacosamida
+lactulose|lactulosa
+lepirudin|lepirudina
+levetiracetam
+levocarnitine|L-carnitina|L-carnitine
+levosimendan|levosimendán
+levothyroxine|levotiroxina
+lidocaine|lignocaine|lidocaína|lidocaina
+liothyronine|liotironina
+lithium|litio
+loratadine|loratadina
+lorazepam
+macrogol 3350|macrogol|polyethylene glycol
+magnesium sulfate|magnesium sulphate|sulfato de magnesio|sulfato magnésico
+mannitol|manitol
+mebendazole|mebendazol
+metformin|metformina
+methimazole|thiamazole|metimazol|tiamazol
+methotrexate|metotrexato
+methylene blue|azul de metileno
+methylprednisolone aceponate|aceponato de metilprednisolona
+methylprednisolone|metilprednisolona
+metoclopramide|metoclopramida
+midazolam
+milrinone|milrinona
+mometasone furoate|mometasona
+montelukast
+morphine|morfina
+mupirocin|mupirocina
+nadroparin|nadroparina
+naloxone|naloxona
+nicardipine|nicardipino
+nifedipine|nifedipino
+nimodipine|nimodipino
+nitrofurantoin|nitrofurantoína
+nitroglycerin|glyceryl trinitrate|nitroglicerina
+nitroprusside|nitroprusiato|sodium nitroprusside
+nitrous oxide|óxido nitroso
+norepinephrine|noradrenaline|noradrenalina
+octreotide|octreótido
+olopatadine|olopatadina
+ondansetron|ondansetrón
+oseltamivir
+oxygen|oxígeno|oxigeno
+oxytocin|oxitocina
+paracetamol|acetaminophen
+permethrin|permetrina
+phenazone|fenazona
+phenobarbital|phenobarbitone|fenobarbital
+phenoxymethylpenicillin|phenoxymethyl penicillin|penicillin V
+phentolamine|fentolamina
+phenylephrine|fenilefrina
+phenytoin|fenitoína|fenitoina
+phytomenadione|vitamin K1|vitamina K1|vitamin K|vitamina K
+physostigmine|fisostigmina
+pimecrolimus
+piperacillin|piperacilina
+potassium chloride|KCl|cloruro potásico|cloruro de potasio
+povidone iodine|povidone-iodine|povidona yodada
+pralidoxime|pralidoxima
+prasugrel
+praziquantel
+prednisolone|prednisolona
+prednisone|prednisona
+procainamide|procainamida
+propofol
+propranolol
+propylthiouracil|propiltiouracilo|PTU
+protamine|protamina
+prussian blue|azul de Prusia
+pyrantel pamoate|pyrantel|pirantel
+pyridoxine|piridoxina
+remifentanil|remifentanilo
+reteplase|reteplasa
+rivaroxaban|rivaroxabán
+rizatriptan|rizatriptán
+rocuronium|rocuronio
+ropivacaine|ropivacaína
+salbutamol|albuterol
+selepressin|selepresina
+silibinin|silibinina
+sodium bicarbonate|bicarbonato sódico|bicarbonato de sodio
+sodium chloride|NaCl|cloruro sódico|cloruro de sodio|normal saline|isotonic saline
+sodium valproate|valproate|valproato sódico|valproato|valproic acid
+somatostatin|somatostatina
+succinylcholine|suxamethonium|succinilcolina
+succimer|succímero
+sulfamethoxazole|sulfametoxazol
+tacrolimus
+tazobactam
+tenecteplase|tenecteplasa
+terbutaline|terbutalina
+terlipressin|terlipresina
+thiamine|tiamina
+ticagrelor
+tinzaparin|tinzaparina
+tranexamic acid|ácido tranexámico|TXA
+trimethoprim|trimetoprim
+vancomycin|vancomicina
+verapamil|verapamilo
+warfarin|warfarina
+vasopressin|argipressin|vasopresina
+# Complex biological products and formulations are not counted as identifiable individual active ingredients.
+@digoxin immune fab|digoxin-specific antibody|digoxin immune|Fab antidigoxina|fragmentos Fab
+@4-factor prothrombin complex concentrate|4F-PCC|4-factor PCC|four-factor PCC|PCC
+@activated prothrombin complex concentrate|aPCC|activated PCC|FEIBA
+@fibrinogen|fibrinógeno
+@factor VIIa, recombinant|rFVIIa|factor VIIa
+@lipid emulsion|emulsión lipídica|lipid emulsion
+@oral rehydration solution|low-osmolarity oral rehydration solution|ORS|solución de rehidratación oral
+@macrogol with electrolytes|macrogol 3350 + electrolytes paediatric sachet
+@antivenom|antiveneno|antivenom
+@botulism antitoxin|antitoxina botulínica
+@immunoglobulin|inmunoglobulina|immunoglobulin
+@Hartmann solution|Hartmann
+@Ringer solution|Ringer
+@fluticasone, unspecified ester|fluticasone
+@mometasone, unspecified ester|mometasone
+@penicillin, unspecified|penicillin|penicilina
+@amoxicillin-clavulanate|co-amoxiclav
+@trimethoprim-sulfamethoxazole|co-trimoxazole|cotrimoxazole

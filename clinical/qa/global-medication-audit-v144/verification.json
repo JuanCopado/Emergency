@@ -1,0 +1,63 @@
+{
+  "audit_date": "2026-10-18",
+  "clinical_status": "CLINICALLY_PENDING",
+  "clinical_validation": false,
+  "fresh_checks": [
+    {
+      "command": ".qa-tmp/product-qa-venv/Scripts/python.exe -m unittest discover -s clinical/tests -p test_pharmacology_v144.py",
+      "unittest_methods": 1,
+      "result": "PASS",
+      "scope": "Existing aggregate source-example/preparation coverage test; not a global pharmacology clinical validation."
+    },
+    {
+      "command": ".qa-tmp/product-qa-venv/Scripts/python.exe -m unittest discover -s clinical/tests -p test_acute_medication_v144.py",
+      "unittest_methods": 10,
+      "result": "PASS_ON_RETRY",
+      "first_attempt": "1 PermissionError creating DOCX in the sandbox temporary directory; no automatic approval rejection.",
+      "retry_change": "Only TEMP and TMP redirected to .qa-tmp/global-medication-audit/temp within the writable workspace; no application source changed.",
+      "retry_elapsed_seconds": 49.43
+    },
+    {
+      "artifact": "probes.json",
+      "cases": 56,
+      "result": "AUDIT_FINDINGS_REPRODUCED",
+      "unit_discrepancies": 44,
+      "scope": "23 bolus and 21 antibiotic source records return a total labeled per kg; boundary probes also expose invalid input handling. Not 56 passing clinical scenarios."
+    },
+    {
+      "artifact": "probes-ts.json",
+      "cases": 6,
+      "result": "AUDIT_FINDINGS_REPRODUCED",
+      "scope": "Two overflow results return status ok with Infinity; baseline calculation and zero/negative/incompatible-unit rejection checked separately."
+    }
+  ],
+  "prior_browser_evidence": {
+    "date": "2026-10-17",
+    "fresh_browser_run_during_this_audit": false,
+    "acute": "clinical/qa/product-reconciliation-v144/V1.44_ACUTE_ALL_BROWSER_RESULTS.json",
+    "pediatric": "clinical/qa/product-reconciliation-v144/V1.44_PEDIATRIC_COMPLETE_BROWSER_RESULTS.json",
+    "adult": "clinical/qa/product-reconciliation-v144/V1.44_PHARMACOLOGY_BROWSER_RESULTS.json",
+    "source_revisions": "Current acute and pediatric revisions matched recorded evidence; see probes.json."
+  },
+  "graphify_update": {
+    "date": "2026-10-18",
+    "command": "graphify update .",
+    "exit_code": 0,
+    "nodes": 5020,
+    "edges": 7327,
+    "communities": 445,
+    "scope": "Local ignored AST graph only; no clinical source update.",
+    "warning": "Community labels changed; no LLM relabel performed."
+  },
+  "audit_completion": {
+    "source_file_manifest_complete": true,
+    "semantic_global_inventory_certified_exhaustive": false,
+    "professional_approval_obtained": false,
+    "release_closed": false,
+    "remaining": [
+      "Normalize narrative alternatives, stages and overlapping regimens without inference.",
+      "Reconcile narrative product/preparation candidates and residual vocabulary.",
+      "Complete current primary-source verification and named, dated pharmacy/medical review."
+    ]
+  }
+}

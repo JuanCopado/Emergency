@@ -1,0 +1,194 @@
+{
+  "recorded_at_utc": "2026-10-18T16:47:21.878195+00:00",
+  "clinical_status": "CLINICALLY_PENDING",
+  "checks": [
+    {
+      "check": "branch_and_head",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "protected_refs_unchanged",
+      "pass": true,
+      "details": {
+        "refs/remotes/origin/main": "4f37263f581c41874fd3253147e6679b0b0685d8",
+        "refs/heads/v1.42-rc1": "0fa17bf16864bb7b371b323b8557c63bc29ca4c2",
+        "refs/heads/v1.42-codex-consolidation": "0fa17bf16864bb7b371b323b8557c63bc29ca4c2",
+        "refs/heads/v1.43-clinical-ui-validation": "737bb1b8dce5ffbdb296bb0c99d134ea318c8298"
+      }
+    },
+    {
+      "check": "evidence_registry_unchanged",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "no_existing_runtime_or_catalog_change",
+      "pass": true,
+      "details": [
+        "clinical/CHANGELOG.md",
+        "clinical/CURRENT_STATE.md"
+      ]
+    },
+    {
+      "check": "historical_document_preserved:clinical/CHANGELOG.md",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "historical_document_preserved:clinical/CURRENT_STATE.md",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "unique_ids:entities",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "unique_ids:regimens",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "unique_ids:products",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "unique_ids:preparations",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "unique_ids:review_queue",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "all_regimen_entity_links_resolve",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "all_product_and_preparation_links_resolve",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "all_queue_regimen_links_resolve",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "all_sources_exist",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "combination_components_named",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "all_records_clinically_pending",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "47_preparation_references_not_47_local_recipes",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "counts_reproduce_from_ledgers",
+      "pass": true,
+      "details": {
+        "named_active_substances": 252,
+        "all_named_entities": 270,
+        "unresolved_or_complex_entities": 18,
+        "explicit_fixed_combinations": 7,
+        "source_regimen_records": 222,
+        "adult_source_records": 59,
+        "pediatric_source_records": 163,
+        "product_records": 93,
+        "named_regulatory_product_profiles": 19,
+        "product_descriptors_without_exact_identity": 74,
+        "preparation_source_records": 47,
+        "source_records_with_functional_ui_evidence": 133,
+        "source_records_with_functional_export_evidence": 116,
+        "source_records_with_individual_automated_evidence": 201,
+        "source_records_with_stop_case_evidence": 135,
+        "entities_queued_pharmacy_review": 270,
+        "entities_queued_medical_review": 270,
+        "source_file_count": 812,
+        "binary_files": 65,
+        "clinical_modules_md": 31,
+        "procedure_json": 196,
+        "narrative_statements": 364,
+        "narrative_product_preparation_candidates": 102,
+        "calculator_entry_files": 16,
+        "generic_pharmacology_formula_ids": 5,
+        "findings_by_priority": {
+          "P0": 0,
+          "P1": 3,
+          "P2": 8,
+          "P3": 2
+        },
+        "regimen_records_reproducing_unit_discrepancy": 44,
+        "adult_preparation_arithmetic_pass": 23,
+        "adult_preparation_arithmetic_not_determined": 3
+      }
+    },
+    {
+      "check": "unknown_atomic_total_not_fabricated",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "no_local_approval_claim",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "source_revisions_match_previous_browser_evidence",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "browser_dependency_trees_unchanged_since_evidence_baseline",
+      "pass": true,
+      "details": {
+        "app/src": {
+          "evidence_head": "4347e1f9b262bd628cce4699ee38d6797c89dbe8",
+          "audit_head": "4347e1f9b262bd628cce4699ee38d6797c89dbe8"
+        },
+        "clinical/scripts": {
+          "evidence_head": "779c79a684b85bc3e57ffe4fdacbc2dfcde99002",
+          "audit_head": "779c79a684b85bc3e57ffe4fdacbc2dfcde99002"
+        },
+        "app/scripts": {
+          "evidence_head": "d02579104b5d9662ac216ca4da7b96bd50bd51df",
+          "audit_head": "d02579104b5d9662ac216ca4da7b96bd50bd51df"
+        }
+      }
+    },
+    {
+      "check": "five_required_reports_exist",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "no_original_requested_report_overwritten",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "audit_method_python_syntax",
+      "pass": true,
+      "details": null
+    }
+  ],
+  "passed": 26,
+  "failed": 0
+}

@@ -1,0 +1,1374 @@
+[
+  {
+    "file": "clinical/modules/cardiovascular.md",
+    "line": 79,
+    "section": "iv-antihypertensive-selection",
+    "text": "- **Labetalol** is a practical alternative for many neurologic hypertensive emergencies when bradycardia, high-grade AV block, decompensated systolic failure and active bronchospasm are absent. Give 20 mg IV slowly over 2 minutes; if needed, use protocol-based additional 40--80 mg doses at about 10-minute intervals to a usual cumulative ceiling of 300 mg. For a continuous infusion, the labelled preparation 200 mg/200 mL = 1 mg/mL; 0.5 mg/min = 30 mL/h, 1 mg/min = 60 mL/h and 2 mg/min = 120 mL/h. A 100 mg/100 mL bag gives the same concentration and rates only when pharmacy/local compatibility is confirmed. Monitor ECG/BP and hold for hypotension, bradycardia, block, bronchospasm or worsening pump failure.",
+    "id": "NAR-4eee76c1348c",
+    "entities": [
+      "labetalol"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/cardiovascular.md:79 #iv-antihypertensive-selection"
+  },
+  {
+    "file": "clinical/modules/cardiovascular.md",
+    "line": 80,
+    "section": "iv-antihypertensive-selection",
+    "text": "- **Clevidipine** is a short-acting arterial alternative when available. Use the ready-to-use 0.5 mg/mL lipid emulsion without dilution: 1 mg/h = 2 mL/h and 2 mg/h = 4 mL/h. The product label permits initial doubling at 90-second intervals; as BP approaches target, use smaller increases and extend adjustments to every 5--10 minutes. Most patients in trials received no more than 16 mg/h = 32 mL/h; the label limits 24-hour exposure because of lipid load (no more than 1,000 mL or an average 21 mg/h). Do not use with soy/egg allergy, defective lipid metabolism or severe aortic stenosis; use strict asepsis, discard an opened vial according to the label, and account for lipid calories.",
+    "id": "NAR-bae72937aca1",
+    "entities": [
+      "clevidipine",
+      "lipid emulsion"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/cardiovascular.md:80 #iv-antihypertensive-selection"
+  },
+  {
+    "file": "clinical/modules/cardiovascular.md",
+    "line": 82,
+    "section": "iv-antihypertensive-selection",
+    "text": "- **Hypertensive pulmonary edema or ACS:** a titratable nitrate is usually more syndrome-concordant than nicardipine. If a pharmacy-approved concentration is 20 mg/100 mL or 40 mg/200 mL = 200 micrograms/mL, 5 micrograms/min = 1.5 mL/h and 10 micrograms/min = 3 mL/h; titrate every 3--5 minutes to symptoms, BP and local ceiling. Do not use with hypotension, preload-dependent/right-ventricular infarction, recent PDE-5 inhibitor or critical stenotic/preload-dependent physiology. Higher-dose pulmonary-edema strategies require the local protocol and continuous monitoring.",
+    "id": "NAR-15060ebc7749",
+    "entities": [
+      "nicardipine"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/cardiovascular.md:82 #iv-antihypertensive-selection"
+  },
+  {
+    "file": "clinical/modules/cardiovascular.md",
+    "line": 107,
+    "section": "cardiogenic-shock",
+    "text": "- When hypotension threatens perfusion, norepinephrine is a reasonable first inopressor while the cause is treated. Example preparation: norepinephrine 8 mg to a final volume of 100 mL = 80 micrograms/mL (or 8 mg/200 mL = 40 micrograms/mL). A local starting range of 0.02--0.1 micrograms/kg/min must be individualized. Pump rate = dose (micrograms/kg/min) x weight (kg) x 60 / concentration (micrograms/mL). At 80 kg and 0.05 micrograms/kg/min: 3 mL/h with 8 mg/100 mL or 6 mL/h with 8 mg/200 mL. Titrate every 2--5 minutes to an individualized MAP/perfusion target (often initially MAP at least 65 mm Hg), recording rhythm, extremity perfusion, urine output and lactate; use the local maximum and central/peripheral-line policy.",
+    "id": "NAR-6b966098cdab",
+    "entities": [
+      "norepinephrine"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/cardiovascular.md:107 #cardiogenic-shock"
+  },
+  {
+    "file": "clinical/modules/cardiovascular.md",
+    "line": 108,
+    "section": "cardiogenic-shock",
+    "text": "- Add an inotrope only for persistent low-output hypoperfusion after pressure, rhythm, preload and reversible cause have been addressed. Example dobutamine: 250 mg/100 mL = 2,500 micrograms/mL (or 250 mg/200 mL = 1,250 micrograms/mL); 2.5--5 micrograms/kg/min is a common starting range. At 80 kg, 2.5 micrograms/kg/min = 4.8 mL/h with 250 mg/100 mL or 9.6 mL/h with 250 mg/200 mL. Titrate to perfusion/cardiac output and stop or reduce for tachyarrhythmia, ischemia or worsening hypotension. Milrinone is not a default substitute in hypotensive or renally impaired patients because vasodilation and accumulation can be harmful.",
+    "id": "NAR-022de7a987a7",
+    "entities": [
+      "dobutamine",
+      "milrinone"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/cardiovascular.md:108 #cardiogenic-shock"
+  },
+  {
+    "file": "clinical/modules/cardiovascular.md",
+    "line": 114,
+    "section": "vasoactive-inotrope-infusions",
+    "text": "- Scope: adult continuous vasopressor/inotrope reference (draft v1.35, human review pending). Pediatric infusions are out of scope. Choose the agent from the shock phenotype and cause using `undifferentiated-shock`, `sepsis-shock`, `cardiogenic-shock` or `acute-heart-failure`; this module supplies drug position, preparation, arithmetic and safety only and does not replace those pathways. Always apply `medication-selection-safety`.",
+    "id": "NAR-f85811ee48d9",
+    "entities": [],
+    "classification": "GENERIC_CONTEXT_OR_UNRESOLVED_SUBJECT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/cardiovascular.md:114 #vasoactive-inotrope-infusions"
+  },
+  {
+    "file": "clinical/modules/cardiovascular.md",
+    "line": 115,
+    "section": "vasoactive-inotrope-infusions",
+    "text": "- Universal rules: confirm the ampoule strength and whether it is expressed as base or salt, diluent, final volume and concentration before every calculation. Rate formula: `mL/h = dose (micrograms/kg/min) x weight (kg) x 60 / concentration (micrograms/mL)`; for fixed doses `mL/h = dose per hour / concentration per mL`. Use a dedicated lumen/line, a smart pump with the local drug library, arterial pressure monitoring when escalating, and double-check preparation. Worked examples below use 70 kg and are arithmetic references, not a patient's prescription. Where a local/pharmacy standard concentration exists, it overrides these examples.",
+    "id": "NAR-78cc2944be0d",
+    "entities": [],
+    "classification": "WORKED_EXAMPLE_EXCLUDED_FROM_REGIMEN_COUNT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/cardiovascular.md:115 #vasoactive-inotrope-infusions"
+  },
+  {
+    "file": "clinical/modules/cardiovascular.md",
+    "line": 117,
+    "section": "vasoactive-inotrope-infusions",
+    "text": "- Extravasation of a catecholamine vasopressor: stop the infusion at that site, restart via another line without interrupting support, and per US norepinephrine/dopamine labelling infiltrate phentolamine 5--10 mg in 10--15 mL sodium chloride 0.9% as soon as possible (most effective within 12 hours). Mark the area, escalate to plastic surgery/local extravasation protocol, and document.",
+    "id": "NAR-aa652b284d79",
+    "entities": [
+      "dopamine",
+      "norepinephrine",
+      "phentolamine",
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/cardiovascular.md:117 #vasoactive-inotrope-infusions"
+  },
+  {
+    "file": "clinical/modules/cardiovascular.md",
+    "line": 119,
+    "section": "vasoactive-inotrope-infusions",
+    "text": "- **Norepinephrine (noradrenaline)**, position: SSC 2026 recommends it first-line in septic shock over dopamine, epinephrine or selepressin (strong; high certainty versus dopamine) and suggests it over vasopressin or angiotensin II (conditional). It is also the usual first vasopressor when hypotension threatens perfusion in cardiogenic shock (see `cardiogenic-shock`). Starting dose varies by source: US label 8--12 micrograms/min then 2--4 micrograms/min maintenance; UK SmPC 0.4--0.8 mg/h base initially; ESC 2021 heart-failure table 0.2--1.0 micrograms/kg/min, a starting dose criticised as unnecessarily high, with AHA-cited 0.05 micrograms/kg/min for cardiogenic shock. Draft reference start 0.05--0.1 micrograms/kg/min, individualized. Preparation: **8 mg norepinephrine base to a final volume of 200 mL = 40 micrograms/mL** (the UK SmPC standard concentration is 40 mg/L base, in glucose 5%, sodium chloride 0.9% or glucose-saline; US labelling uses dextrose-containing diluents). Fluid-restricted alternative 8 mg/100 mL = 80 micrograms/mL. **Critical check: never infer a base/salt conversion from the word bitartrate/tartrate alone. Use the product label's declared norepinephrine-equivalent amount/concentration. Some current products are explicitly labelled as milligrams equivalent of norepinephrine even though supplied as norepinephrine bitartrate. Portugal/Azores presentation remains a local QA gate.** 70 kg at 0.05 micrograms/kg/min: 0.05 x 70 x 60 = 210 micrograms/h; 210 / 40 = 5.25 mL/h (2.6 mL/h at 80 micrograms/mL). 70 kg at 0.1 micrograms/kg/min = 10.5 mL/h at 40 micrograms/mL. Titration: BP every 2 minutes until target, then every 5 minutes (US label); adjust in small steps (for example 0.02--0.05 micrograms/kg/min) every 2--5 minutes to an initial MAP 65 mm Hg in septic shock (60--65 mm Hg is suggested at age 65 years or older). No absolute labelled maximum: at about 0.25--0.5 micrograms/kg/min SSC 2021 describes adding vasopressin rather than escalating alone, and rising requirements should prompt reassessment of cause, volume, cardiac function, adrenal insufficiency and source control. Wean gradually, never abrupt stop (label/SmPC).",
+    "id": "NAR-a09cf4418dd5",
+    "entities": [
+      "angiotensin II",
+      "dopamine",
+      "epinephrine",
+      "glucose",
+      "norepinephrine",
+      "selepressin",
+      "sodium chloride",
+      "vasopressin"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/cardiovascular.md:119 #vasoactive-inotrope-infusions"
+  },
+  {
+    "file": "clinical/modules/cardiovascular.md",
+    "line": 120,
+    "section": "vasoactive-inotrope-infusions",
+    "text": "- **Vasopressin (argipressin)**, position: add in septic shock on escalating norepinephrine rather than escalating norepinephrine alone (SSC 2026 conditional, moderate certainty; SSC 2021: usually started at norepinephrine 0.25--0.5 micrograms/kg/min). Not first-line. Fixed dose, not weight-based. Doses differ: the US Vasostrict label starts septic shock at 0.01 units/min and titrates by 0.005 units/min every 10--15 minutes to a maximum of 0.07 units/min (post-cardiotomy start 0.03 units/min, maximum 0.1 units/min), while guideline practice and trials commonly use a fixed 0.03 units/min. Preparation (label): **100 units to a final volume of 100 mL = 1 unit/mL** (fluid restriction) or 50 units/500 mL = 0.1 unit/mL, in sodium chloride 0.9% or glucose 5%. At 1 unit/mL: 0.03 units/min x 60 = 1.8 units/h = 1.8 mL/h; 0.01 units/min = 0.6 mL/h; each 0.005 units/min step = 0.3 mL/h; 0.07 units/min = 4.2 mL/h. At 0.1 unit/mL, 0.03 units/min = 18 mL/h. Watch digital/mesenteric ischemia, hyponatremia and reduced cardiac output; label taper after 8 hours at target without catecholamines: reduce 0.005 units/min every hour as tolerated. Diluted solution: discard after 18 hours at room temperature or 24 hours refrigerated (label).",
+    "id": "NAR-a7b9ed74867d",
+    "entities": [
+      "glucose",
+      "norepinephrine",
+      "sodium chloride",
+      "vasopressin"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/cardiovascular.md:120 #vasoactive-inotrope-infusions"
+  },
+  {
+    "file": "clinical/modules/cardiovascular.md",
+    "line": 121,
+    "section": "vasoactive-inotrope-infusions",
+    "text": "- **Epinephrine (adrenaline)**, position: third agent when MAP is inadequate despite norepinephrine plus vasopressin in septic shock (SSC 2026 conditional, very low certainty); in septic shock with cardiac dysfunction norepinephrine or epinephrine may be first-line (SSC 2026 new, very low certainty), and epinephrine alone is an alternative to norepinephrine plus dobutamine for persistent hypoperfusion. In cardiogenic shock do not use it reflexively (see `cardiogenic-shock`). Label: 0.05--2 micrograms/kg/min, titrated every 10--15 minutes in steps of 0.05--0.2 micrograms/kg/min; after stability wean incrementally, e.g. every 30 minutes over 12--24 hours. Preparation: **4 mg to a final volume of 100 mL = 40 micrograms/mL** (or 8 mg/200 mL; US label uses glucose 5% and a 1 microgram/mL dilution, so confirm local diluent/concentration). 70 kg at 0.05 micrograms/kg/min: 0.05 x 70 x 60 = 210 micrograms/h; 210 / 40 = 5.25 mL/h; each 0.05 micrograms/kg/min step = 5.25 mL/h. Monitor tachyarrhythmia, myocardial ischemia, hyperglycemia and a beta-2-mediated lactate rise that must not be misread in isolation as worsening perfusion.",
+    "id": "NAR-4dfbd98e8c5d",
+    "entities": [
+      "dobutamine",
+      "epinephrine",
+      "glucose",
+      "norepinephrine",
+      "vasopressin"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/cardiovascular.md:121 #vasoactive-inotrope-infusions"
+  },
+  {
+    "file": "clinical/modules/cardiovascular.md",
+    "line": 122,
+    "section": "vasoactive-inotrope-infusions",
+    "text": "- **Dopamine**, position: not first-line in septic shock (SSC 2026 recommends norepinephrine over dopamine, strong, high certainty); consider only as an alternative when norepinephrine is unavailable, in selected patients at low tachyarrhythmia risk, or as a chronotropic bridge in bradycardia per the adult bradyarrhythmia pathway. Do not use low-dose dopamine as renal protection. Label: start 2--5 micrograms/kg/min, titrate in 5--10 micrograms/kg/min steps to response, not more than 50 micrograms/kg/min; into a large vein; wean gradually. Preparation: premixed **400 mg/250 mL = 1,600 micrograms/mL** (labelled premix; 250 mL is the common standard). 70 kg at 5 micrograms/kg/min: 5 x 70 x 60 = 21,000 micrograms/h; 21,000 / 1,600 = 13.1 mL/h. Stop for tachyarrhythmia or ischemia; extravasation as above.",
+    "id": "NAR-da3de372f1d8",
+    "entities": [
+      "dopamine",
+      "norepinephrine"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/cardiovascular.md:122 #vasoactive-inotrope-infusions"
+  },
+  {
+    "file": "clinical/modules/cardiovascular.md",
+    "line": 123,
+    "section": "vasoactive-inotrope-infusions",
+    "text": "- **Dobutamine**, position: inotrope for persistent hypoperfusion with cardiac dysfunction after MAP, rhythm, preload and cause are addressed (SSC 2026 conditional; ESC 2021 advises against routine inotropes without cardiogenic shock). It can lower BP; add or increase norepinephrine rather than accept hypotension. Label: start 0.5--1 micrograms/kg/min, usual 2--20 micrograms/kg/min, maximum 40 micrograms/kg/min; the label does not fix a titration interval, so use small steps (e.g. 2.5 micrograms/kg/min) with perfusion/cardiac-output reassessment per local protocol. Preparation: **250 mg to a final volume of 100 mL = 2,500 micrograms/mL** (or 250 mg/200 mL = 1,250 micrograms/mL). 70 kg at 2.5 micrograms/kg/min: 2.5 x 70 x 60 = 10,500 micrograms/h; 10,500 / 2,500 = 4.2 mL/h (8.4 mL/h at 1,250 micrograms/mL). Reduce or stop for tachyarrhythmia, ischemia or worsening hypotension.",
+    "id": "NAR-99685921aa7b",
+    "entities": [
+      "dobutamine",
+      "norepinephrine"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/cardiovascular.md:123 #vasoactive-inotrope-infusions"
+  },
+  {
+    "file": "clinical/modules/cardiovascular.md",
+    "line": 124,
+    "section": "vasoactive-inotrope-infusions",
+    "text": "- **Milrinone**, position: PDE-3 inodilator for low-output states, e.g. beta-blocked patients or right-ventricular/pulmonary-vascular load under specialist guidance; not a default substitute in hypotension or renal impairment (vasodilation and renal accumulation). Label: optional loading 50 micrograms/kg over 10 minutes, maintenance 0.375--0.75 micrograms/kg/min; in shock or hypotension the loading dose is commonly omitted (practice, not label). Renal adjustment (label, CrCl mL/min/1.73 m2): 50 -> 0.43, 40 -> 0.38, 30 -> 0.33, 20 -> 0.28, 10 -> 0.23, 5 -> 0.2 micrograms/kg/min. Preparation (label): **20 mg to a final volume of 100 mL = 200 micrograms/mL** in sodium chloride 0.45%/0.9% or glucose 5%. 70 kg at 0.375 micrograms/kg/min: 0.375 x 70 x 60 = 1,575 micrograms/h; 1,575 / 200 = 7.9 mL/h; loading 50 x 70 = 3,500 micrograms = 17.5 mL over 10 minutes if used. Long half-life: a rate change takes hours to reach steady state; monitor BP, arrhythmia, renal function and platelets.",
+    "id": "NAR-c0afe000ad4f",
+    "entities": [
+      "glucose",
+      "milrinone",
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/cardiovascular.md:124 #vasoactive-inotrope-infusions"
+  },
+  {
+    "file": "clinical/modules/cardiovascular.md",
+    "line": 125,
+    "section": "vasoactive-inotrope-infusions",
+    "text": "- **Levosimendan**, position: calcium sensitizer for selected low-output heart failure under cardiology/ICU direction; SSC 2026 suggests against it in septic shock with cardiac dysfunction (conditional, low certainty). EU SmPC (Simdax): loading 6--12 micrograms/kg over 10 minutes (6 micrograms/kg or omit when already on IV inotropes/vasodilators or BP is low, per SmPC caution), then 0.1 micrograms/kg/min (range 0.05--0.2) for a recommended 24 hours. Contraindicated with severe hypotension/tachycardia, CrCl below 30 mL/min or severe hepatic impairment; active metabolites peak about 48 hours after stopping, so monitor for at least 3 days (5 days with mild-moderate renal/hepatic impairment). Preparation (SmPC): **12.5 mg (5 mL) in 500 mL glucose 5% = 25 micrograms/mL** (500 mL is the labelled volume; 0.05 mg/mL is the alternative). 70 kg at 0.1 micrograms/kg/min: 0.1 x 70 x 60 = 420 micrograms/h; 420 / 25 = 16.8 mL/h. Optional 6 micrograms/kg load = 420 micrograms = 16.8 mL over 10 minutes (100.8 mL/h for 10 minutes).",
+    "id": "NAR-0df36949a561",
+    "entities": [
+      "glucose",
+      "levosimendan"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/cardiovascular.md:125 #vasoactive-inotrope-infusions"
+  },
+  {
+    "file": "clinical/modules/cardiovascular.md",
+    "line": 126,
+    "section": "vasoactive-inotrope-infusions",
+    "text": "- **Phenylephrine**, position: pure alpha-agonist with limited role; not a first-line shock vasopressor in SSC; may be considered when tachyarrhythmia limits beta-agonists or for dynamic outflow obstruction under specialist direction. It can reduce cardiac output and cause reflex bradycardia. US label (hypotension from vasodilation during anesthesia): infusion start 10--35 micrograms/min, titrate to effect, not above 200 micrograms/min. Preparation (label): **10 mg in 500 mL = 20 micrograms/mL** (proportionally 2 mg/100 mL gives the same concentration); diluted solution use within 4 hours at room temperature or 24 hours refrigerated. 20 micrograms/min x 60 = 1,200 micrograms/h; 1,200 / 20 = 60 mL/h. This dilute concentration is volume-heavy; higher concentrations only per pharmacy/local protocol.",
+    "id": "NAR-d26ac4c9a025",
+    "entities": [
+      "phenylephrine"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/cardiovascular.md:126 #vasoactive-inotrope-infusions"
+  },
+  {
+    "file": "clinical/modules/cardiovascular.md",
+    "line": 127,
+    "section": "vasoactive-inotrope-infusions",
+    "text": "- **Angiotensin II** (only if authorised, supplied and in local protocol; EU/Portuguese availability not verified here): SSC 2026 suggests norepinephrine over angiotensin II (conditional, very low certainty). Label (Giapreza): start 20 ng/kg/min, titrate every 5 minutes by up to 15 ng/kg/min, maximum 80 ng/kg/min in the first 3 hours then 40 ng/kg/min; down-titrate every 5--15 minutes by up to 15 ng/kg/min; central line recommended; give concurrent VTE prophylaxis (thrombosis excess in trial). Preparation: **2.5 mg in 250 mL sodium chloride 0.9% = 10,000 ng/mL** (or 2.5 mg/500 mL = 5,000 ng/mL). 70 kg at 20 ng/kg/min: 20 x 70 x 60 = 84,000 ng/h; 84,000 / 10,000 = 8.4 mL/h.",
+    "id": "NAR-d81d9ed97d9a",
+    "entities": [
+      "angiotensin II",
+      "norepinephrine",
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/cardiovascular.md:127 #vasoactive-inotrope-infusions"
+  },
+  {
+    "file": "clinical/modules/cardiovascular.md",
+    "line": 136,
+    "section": "acute-aortic-syndrome",
+    "text": "- Esmolol reference preparation: 2 g to a final volume of 100 mL = 20 mg/mL. A cautious infusion may start at 50 micrograms/kg/min and be titrated every 4--5 minutes; a 500 micrograms/kg loading dose over 1 minute is optional and should be omitted when hemodynamics are tenuous. Pump rate = dose (micrograms/kg/min) x weight x 60 / 20,000. At 80 kg: 50 micrograms/kg/min = 12 mL/h; 100 micrograms/kg/min = 24 mL/h. Verify the local ceiling (commonly 200--300 micrograms/kg/min), formulation and contraindications.",
+    "id": "NAR-e3a00a04f7b0",
+    "entities": [
+      "esmolol"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/cardiovascular.md:136 #acute-aortic-syndrome"
+  },
+  {
+    "file": "clinical/modules/cardiovascular.md",
+    "line": 137,
+    "section": "acute-aortic-syndrome",
+    "text": "- Labetalol alternative when appropriate: 10--20 mg IV over 2 minutes, repeated according to response, or the labelled 200 mg/200 mL = 1 mg/mL infused at 0.5--2 mg/min = 30--120 mL/h. Avoid in bradycardia, high-grade block, decompensated pump failure or active bronchospasm. If BP remains above target only after rate/impulse control, add a titratable vasodilator. Nicardipine 20 mg/100 mL = 0.2 mg/mL: start 5 mg/h = 25 mL/h, increase by 2.5 mg/h = 12.5 mL/h every 5--15 minutes to a usual maximum 15 mg/h = 75 mL/h; follow local formulation and stop for hypoperfusion. If nicardipine is unavailable, clevidipine may be used with the `iv-antihypertensive-selection` ready-to-use concentration and safety gates. Never start a pure vasodilator before impulse control when tachycardia is present.",
+    "id": "NAR-c603595d0c58",
+    "entities": [
+      "clevidipine",
+      "labetalol",
+      "nicardipine"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/cardiovascular.md:137 #acute-aortic-syndrome"
+  },
+  {
+    "file": "clinical/modules/cardiovascular.md",
+    "line": 146,
+    "section": "cardiac-tamponade-pericardial-emergency",
+    "text": "- Bridge only while drainage is being assembled: keep the patient supine if tolerated, give oxygen for hypoxemia and consider 250 mL isotonic crystalloid aliquots only for hypotension without pulmonary congestion, with reassessment after each aliquot. Norepinephrine may support perfusion using the `cardiogenic-shock` preparation and calculation, but fluids and vasoactive drugs must not delay decompression.",
+    "id": "NAR-b846644f709f",
+    "entities": [
+      "norepinephrine",
+      "oxygen"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/cardiovascular.md:146 #cardiac-tamponade-pericardial-emergency"
+  },
+  {
+    "file": "clinical/modules/infection-respiratory.md",
+    "line": 12,
+    "section": "sepsis-shock",
+    "text": "- Start norepinephrine first-line for persistent or unstable hypotension, including through a short, well-sited, frequently checked peripheral line rather than delaying for central access. Initially target MAP 65 mm Hg; in adults aged 65 years or older, 60--65 mm Hg is a reasonable initial range when clinically appropriate. Verify preparation and show infusion arithmetic.",
+    "id": "NAR-f66bfef3aefa",
+    "entities": [
+      "norepinephrine"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/infection-respiratory.md:12 #sepsis-shock"
+  },
+  {
+    "file": "clinical/modules/infection-respiratory.md",
+    "line": 18,
+    "section": "anaphylaxis",
+    "text": "- **Adrenaline (epinephrine) IM is first-line.** Inject into the anterolateral thigh using **1 mg/mL (1:1000)** solution. RCUK/ERC 2025 adult dose: **500 micrograms IM (0.5 mL)**. Repeat after **5 min** if airway/breathing/circulation problems persist.",
+    "id": "NAR-cf5c86e863b5",
+    "entities": [
+      "epinephrine"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/infection-respiratory.md:18 #anaphylaxis"
+  },
+  {
+    "file": "clinical/modules/infection-respiratory.md",
+    "line": 46,
+    "section": "acute-severe-asthma",
+    "text": "- For severe obstruction with inadequate initial response, give magnesium sulfate 2 g IV over 20 minutes. Example: 2 g diluted to 100 mL = 20 mg/mL, run at 300 mL/h for 20 minutes; this is a timed intermittent infusion, not continuous therapy. Check hypotension, renal failure and neuromuscular risk; routine repeated magnesium is not established.",
+    "id": "NAR-e5de942b9526",
+    "entities": [
+      "magnesium sulfate"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/infection-respiratory.md:46 #acute-severe-asthma"
+  },
+  {
+    "file": "clinical/modules/neurologic.md",
+    "line": 20,
+    "section": "spontaneous-intracerebral-hemorrhage",
+    "text": "- If nicardipine is locally compatible, 20 mg to a final volume of 100 mL = 0.2 mg/mL: 5 mg/h = 25 mL/h; increase by 2.5 mg/h = 12.5 mL/h every 5--15 minutes to a usual maximum 15 mg/h = 75 mL/h. The alternative 20 mg/200 mL = 0.1 mg/mL uses 50, 25 and 150 mL/h respectively. Use continuous BP monitoring, state the target and lower bound, and hold/reduce for hypotension, malperfusion or neurologic worsening. Verify formulation, access, contraindications and local protocol.",
+    "id": "NAR-47dfd88c3324",
+    "entities": [
+      "nicardipine"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/neurologic.md:20 #spontaneous-intracerebral-hemorrhage"
+  },
+  {
+    "file": "clinical/modules/neurologic.md",
+    "line": 31,
+    "section": "status-epilepticus",
+    "text": "- **First-line benzodiazepine — give a full effective dose promptly, not repeated small fractions.** If IV access and resuscitation facilities are available: lorazepam **0.1 mg/kg IV (max 4 mg)**, may repeat once if seizure persists. Alternative: diazepam **0.15--0.2 mg/kg IV (max 10 mg)**, may repeat once. If no IV access: IM midazolam **0.2 mg/kg (max 10 mg when >40 kg)** is an evidence-based option. Prepare airway support before/while giving benzodiazepines; respiratory depression risk is real but undertreatment of status is also dangerous.",
+    "id": "NAR-b05c64884284",
+    "entities": [
+      "diazepam",
+      "lorazepam",
+      "midazolam"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/neurologic.md:31 #status-epilepticus"
+  },
+  {
+    "file": "clinical/modules/neurologic.md",
+    "line": 78,
+    "section": "traumatic-intracranial-mass-effect",
+    "text": "- If severe hypertension persists after analgesia/sedation and hyperosmolar rescue, and controlled lowering is judged necessary, use a short-acting titratable IV agent with continuous BP monitoring and an explicit lower safety bound. For a compatible ready-to-use nicardipine concentration of 20 mg in 200 mL (0.1 mg/mL), start 5 mg/h = 50 mL/h; increase by 2.5 mg/h = 25 mL/h every 5--15 minutes; maximum 15 mg/h = 150 mL/h. Reduce promptly when the individualized target is reached and hold/reduce for hypotension or neurologic worsening. Verify formulation, contraindications and local protocol.",
+    "id": "NAR-5cf7ad59434c",
+    "entities": [
+      "nicardipine"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/neurologic.md:78 #traumatic-intracranial-mass-effect"
+  },
+  {
+    "file": "clinical/modules/neurologic.md",
+    "line": 79,
+    "section": "traumatic-intracranial-mass-effect",
+    "text": "- For adult clinical herniation or acute ICP crisis, ENLS 6.0 lists 3% sodium chloride 5 mL/kg IV over 5--20 minutes. Show the weight calculation and order it as a bolus volume plus administration time, not as a continuous infusion. It lists 23.4% sodium chloride 30 mL over 10--20 minutes as a concentrated specialist/refractory option; verify the local neurocritical-care protocol because concentrations and repeat-dose rules vary.",
+    "id": "NAR-0bb9d33aee76",
+    "entities": [
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/neurologic.md:79 #traumatic-intracranial-mass-effect"
+  },
+  {
+    "file": "clinical/modules/procedures-pharmacology.md",
+    "line": 37,
+    "section": "sedoanalgesia",
+    "text": "- Prepare naloxone and flumazenil but prioritize airway/ventilation. Titrate naloxone in 0.1--0.2 mg IV increments to ventilation; flumazenil 0.1--0.2 mg IV every minute to a maximum 1 mg is conditional and may precipitate seizure/withdrawal.",
+    "id": "NAR-2e941fab822c",
+    "entities": [
+      "flumazenil",
+      "naloxone"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/procedures-pharmacology.md:37 #sedoanalgesia"
+  },
+  {
+    "file": "clinical/modules/procedures-pharmacology.md",
+    "line": 47,
+    "section": "icu-sedation-analgesia-infusions",
+    "text": "- Arithmetic rules: state total drug, diluent, final volume and concentration; show `mL/h = dose (micrograms/kg/min) x kg x 60 / concentration (micrograms/mL)`, or for per-hour doses `mL/h = (dose per kg per hour x kg) / concentration`. Worked 70 kg examples are arithmetic references only; local standard concentrations override. Before a bolus, check BP; in shock reduce or avoid boluses and titrate slowly. Before stopping infusions of several days, taper to limit withdrawal.",
+    "id": "NAR-da05aafd25e8",
+    "entities": [],
+    "classification": "GENERIC_CONTEXT_OR_UNRESOLVED_SUBJECT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/procedures-pharmacology.md:47 #icu-sedation-analgesia-infusions"
+  },
+  {
+    "file": "clinical/modules/procedures-pharmacology.md",
+    "line": 48,
+    "section": "icu-sedation-analgesia-infusions",
+    "text": "- **Fentanyl** (preferred opioid for hemodynamic instability/renal impairment in many ICUs): infusion range 0.7--10 micrograms/kg/h (KSCCM 2021 PADIS table; start low after titrated boluses to CPOT/BPS). The UK SmPC infusion of about 0.1 micrograms/kg/min is written for operative anaesthesia and is not an ICU starting dose. Preparation: **1,000 micrograms (20 mL of 50 micrograms/mL) to a final volume of 100 mL = 10 micrograms/mL** in glucose 5% or sodium chloride 0.9% (SmPC). 70 kg at 0.7 micrograms/kg/h: 0.7 x 70 = 49 micrograms/h; 49 / 10 = 4.9 mL/h; at 1.5 micrograms/kg/h = 105 micrograms/h = 10.5 mL/h. Lipophilic accumulation with prolonged infusion; CYP3A4 inhibitors increase exposure; serotonergic co-medication risk.",
+    "id": "NAR-32c976db7915",
+    "entities": [
+      "fentanyl",
+      "glucose",
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/procedures-pharmacology.md:48 #icu-sedation-analgesia-infusions"
+  },
+  {
+    "file": "clinical/modules/procedures-pharmacology.md",
+    "line": 49,
+    "section": "icu-sedation-analgesia-infusions",
+    "text": "- **Remifentanil**: UK SmPC ICU start 0.1--0.15 micrograms/kg/min, adjust by 0.025 micrograms/kg/min at intervals of at least 5 minutes; if analgesia is inadequate at 0.2 micrograms/kg/min add a sedative; SmPC range 0.006--0.74 micrograms/kg/min; boluses not recommended in ICU; studied up to 3 days. Before stopping, establish alternative analgesia and reduce by 25% decrements at least 10 minutes apart (rapid offset causes abrupt pain). Preparation: **5 mg to a final volume of 100 mL = 50 micrograms/mL** (SmPC range 20--50 micrograms/mL). 70 kg at 0.1 micrograms/kg/min: 0.1 x 70 x 60 = 420 micrograms/h; 420 / 50 = 8.4 mL/h; each 0.025 step = 2.1 mL/h.",
+    "id": "NAR-fc51bb68b175",
+    "entities": [
+      "remifentanil"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/procedures-pharmacology.md:49 #icu-sedation-analgesia-infusions"
+  },
+  {
+    "file": "clinical/modules/procedures-pharmacology.md",
+    "line": 50,
+    "section": "icu-sedation-analgesia-infusions",
+    "text": "- **Morphine and hydromorphone**: less suitable for continuous ICU infusion when renal/hepatic function is impaired or unstable because active metabolites/parent drug accumulate (KSCCM 2021 notes accumulation in organ dysfunction); morphine also releases histamine. Reference ranges (KSCCM 2021): morphine 2--30 mg/h, hydromorphone 0.5--3 mg/h; not weight-based. Preparation: morphine **100 mg to 100 mL = 1 mg/mL**: 2 mg/h = 2 mL/h. Hydromorphone **10 mg to 100 mL = 0.1 mg/mL**: 0.5 mg/h = 5 mL/h. Verify the product strength (high-potency hydromorphone presentations exist) and local restrictions before use.",
+    "id": "NAR-cc3add3af8aa",
+    "entities": [
+      "hydromorphone",
+      "morphine"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/procedures-pharmacology.md:50 #icu-sedation-analgesia-infusions"
+  },
+  {
+    "file": "clinical/modules/procedures-pharmacology.md",
+    "line": 51,
+    "section": "icu-sedation-analgesia-infusions",
+    "text": "- **Propofol**: US label ICU sedation start 5 micrograms/kg/min (0.3 mg/kg/h), increase by 5--10 micrograms/kg/min with at least 5 minutes between adjustments; most patients need 5--50 micrograms/kg/min (0.3--3 mg/kg/h); do not exceed 4 mg/kg/h without careful risk-benefit review. Preparation: **undiluted 10 mg/mL (1%; 1,000 mg in a 100 mL vial)**; 20 mg/mL presentations halve the mL/h. 70 kg at 5 micrograms/kg/min: 5 x 70 x 60 = 21,000 micrograms/h = 21 mg/h; 21 / 10 = 2.1 mL/h; at 25 micrograms/kg/min = 10.5 mL/h; at 50 micrograms/kg/min = 21 mL/h; 4 mg/kg/h = 280 mg/h = 28 mL/h. Not analgesic; causes hypotension and respiratory depression. Lipid 0.1 g/mL, about 1.1 kcal/mL: include in nutrition. Check triglycerides at baseline/early and periodically during prolonged or high-dose use (no universal threshold verified in this review). **PRIS**: suspect with unexplained metabolic acidosis, hyperkalemia, rhabdomyolysis/rising CK, arrhythmia, AKI or rising triglycerides, especially with high doses (label highlights more than 5 mg/kg/h for more than 48 hours) or concurrent catecholamines/steroids; stop propofol and switch sedative. Strict asepsis; discard tubing and product per label interval (12 hours).",
+    "id": "NAR-d97a2cd614af",
+    "entities": [
+      "propofol"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/procedures-pharmacology.md:51 #icu-sedation-analgesia-infusions"
+  },
+  {
+    "file": "clinical/modules/procedures-pharmacology.md",
+    "line": 52,
+    "section": "icu-sedation-analgesia-infusions",
+    "text": "- **Dexmedetomidine**: EU SmPC (Dexdor) start 0.7 micrograms/kg/h, adjust stepwise within 0.2--1.4 micrograms/kg/h (do not exceed 1.4); a loading dose is not recommended (more adverse reactions); a new level may take up to 1 hour. Intended for sedation no deeper than RASS 0 to -3; not suitable alone when deep sedation is required. Preparation: **400 micrograms (4 mL of 100 micrograms/mL) to a final volume of 100 mL = 4 micrograms/mL** (SmPC allows 4 or 8 micrograms/mL). 70 kg at 0.7 micrograms/kg/h: 0.7 x 70 = 49 micrograms/h; 49 / 4 = 12.25 mL/h; 0.2 micrograms/kg/h = 3.5 mL/h; 1.4 micrograms/kg/h = 24.5 mL/h. Bradycardia (about 25%) and hypotension (about 13%) are common; contraindicated with second/third-degree AV block without pacing, uncontrolled hypotension and acute cerebrovascular conditions. The SmPC warns of increased mortality with dexmedetomidine in patients aged 65 years or younger versus alternative sedatives (SPICE III signal); weigh this in younger patients. Reduce in hepatic impairment; experience beyond 14 days is limited.",
+    "id": "NAR-a25d60ac3ae2",
+    "entities": [
+      "dexmedetomidine"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/procedures-pharmacology.md:52 #icu-sedation-analgesia-infusions"
+  },
+  {
+    "file": "clinical/modules/procedures-pharmacology.md",
+    "line": 53,
+    "section": "icu-sedation-analgesia-infusions",
+    "text": "- **Midazolam**: third-line for continuous sedation; reserve for specific indications (e.g. seizures, alcohol withdrawal, need for deep sedation when propofol is unsuitable) because benzodiazepine infusions are associated with accumulation, prolonged ventilation and delirium. UK SmPC: maintenance 0.03--0.2 mg/kg/h; loading 0.03--0.3 mg/kg in small increments only if hemodynamically appropriate (reduce/omit in hypovolemia, vasoconstriction, hypothermia, older or debilitated patients). Preparation: **100 mg to a final volume of 100 mL = 1 mg/mL** in sodium chloride 0.9% or glucose 5% (confirm local standard; SmPC lists compatible diluents). 70 kg at 0.03 mg/kg/h: 0.03 x 70 = 2.1 mg/h = 2.1 mL/h; 0.1 mg/kg/h = 7 mL/h; 0.2 mg/kg/h = 14 mL/h. Accumulates with renal impairment (active glucuronide), hepatic dysfunction, obesity and CYP3A4 inhibitors; taper to avoid withdrawal.",
+    "id": "NAR-735de917c48a",
+    "entities": [
+      "glucose",
+      "midazolam",
+      "propofol",
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/procedures-pharmacology.md:53 #icu-sedation-analgesia-infusions"
+  },
+  {
+    "file": "clinical/modules/procedures-pharmacology.md",
+    "line": 54,
+    "section": "icu-sedation-analgesia-infusions",
+    "text": "- **Ketamine infusion (adjunct)**: PADIS 2018 suggests low-dose ketamine as an opioid-sparing adjunct in post-surgical ICU adults (conditional, very low quality): 0.5 mg/kg IV once, then 1--2 micrograms/kg/min. It is not a stand-alone long-term sedative in this module; the SmPC warns it is not for long-term use (cystitis, hepatotoxicity reported with prolonged use). Preparation: **100 mg to a final volume of 100 mL = 1 mg/mL** in glucose 5% or sodium chloride 0.9% (SmPC). 70 kg at 1 microgram/kg/min: 1 x 70 x 60 = 4,200 micrograms/h = 4.2 mg/h = 4.2 mL/h; 2 micrograms/kg/min = 8.4 mL/h; bolus 0.5 mg/kg = 35 mg. Watch hypertension/tachycardia, emergence phenomena and secretions.",
+    "id": "NAR-4af567afe5e5",
+    "entities": [
+      "glucose",
+      "ketamine",
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/procedures-pharmacology.md:54 #icu-sedation-analgesia-infusions"
+  },
+  {
+    "file": "clinical/modules/procedures-pharmacology.md",
+    "line": 160,
+    "section": "medication-selection-safety",
+    "text": "- Do not force bolus or intermittent medication into mL/h. For those, state the dose, stock strength, dilution when needed, final volume in mL and administration time/rate.",
+    "id": "NAR-f72f3d6eca99",
+    "entities": [],
+    "classification": "GENERIC_CONTEXT_OR_UNRESOLVED_SUBJECT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/procedures-pharmacology.md:160 #medication-selection-safety"
+  },
+  {
+    "file": "clinical/modules/renal-metabolic.md",
+    "line": 20,
+    "section": "sodium-emergencies",
+    "text": "- **Severe or moderately severe neurologic symptoms attributable to hyponatraemia:** European guidance supports **150 mL sodium chloride 3% IV over 20 min**, then reassess symptoms and sodium. Repeat boluses according to the current protocol until clinical improvement or approximately a **5 mmol/L initial rise** is achieved. Treat the symptomatic emergency, not the sodium number in isolation.",
+    "id": "NAR-bd5c1b23d16f",
+    "entities": [
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/renal-metabolic.md:20 #sodium-emergencies"
+  },
+  {
+    "file": "clinical/modules/renal-metabolic.md",
+    "line": 29,
+    "section": "potassium-emergencies",
+    "text": "- For hyperkalemic ECG toxicity outside cardiac arrest, give calcium gluconate 10% 30 mL IV over 10 minutes; in cardiac arrest/peri-arrest, give calcium chloride 10% 10 mL IV over 5 minutes. Reassess the ECG and repeat calcium according to response/protocol. Calcium stabilizes myocardium but does not lower potassium.",
+    "id": "NAR-de3511581928",
+    "entities": [
+      "calcium chloride",
+      "calcium gluconate"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/renal-metabolic.md:29 #potassium-emergencies"
+  },
+  {
+    "file": "clinical/modules/renal-metabolic.md",
+    "line": 30,
+    "section": "potassium-emergencies",
+    "text": "- Shift potassium with soluble insulin 10 units IV plus glucose 25 g over 5--15 minutes. State the available glucose concentration and volume: 50 mL of 50%, 125 mL of 20%, or 250 mL of 10% each provides 25 g. If pretreatment glucose is below 7 mmol/L, UKKA recommends glucose 10% at 50 mL/h for 5 hours after the initial regimen. Monitor glucose for at least 6 hours and potassium for rebound.",
+    "id": "NAR-d8b843907751",
+    "entities": [
+      "glucose",
+      "insulin"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/renal-metabolic.md:30 #potassium-emergencies"
+  },
+  {
+    "file": "clinical/modules/renal-metabolic.md",
+    "line": 32,
+    "section": "potassium-emergencies",
+    "text": "- For hypokalemia, identify symptoms, ECG change, magnesium deficiency, renal function and ongoing losses. Prefer oral replacement when safe. For IV potassium, use a ready-prepared solution when possible; a usual monitored rate is 10 mmol/h and a short emergency rate up to 20 mmol/h requires continuous ECG, a controlled pump and protocol-approved concentration/access. Never IV-push potassium and never write potassium only in mL without mmol and final concentration.",
+    "id": "NAR-29d37360fcf0",
+    "entities": [],
+    "classification": "GENERIC_CONTEXT_OR_UNRESOLVED_SUBJECT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/renal-metabolic.md:32 #potassium-emergencies"
+  },
+  {
+    "file": "clinical/modules/renal-metabolic.md",
+    "line": 37,
+    "section": "calcium-magnesium-emergencies",
+    "text": "- **Severe symptomatic hypocalcaemia:** Society for Endocrinology emergency guidance supports **10--20 mL of 10% calcium gluconate IV**, diluted in **50--100 mL** of glucose 5% or sodium chloride 0.9%, given over about **10 min** with ECG monitoring; repeat if symptoms persist, then continue a pharmacy/protocol-verified calcium infusion while treating the cause.",
+    "id": "NAR-c15cc5741ca8",
+    "entities": [
+      "calcium gluconate",
+      "glucose",
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/renal-metabolic.md:37 #calcium-magnesium-emergencies"
+  },
+  {
+    "file": "clinical/modules/renal-metabolic.md",
+    "line": 38,
+    "section": "calcium-magnesium-emergencies",
+    "text": "- Calcium chloride contains substantially more elemental calcium than calcium gluconate and is more damaging with extravasation. RCUK equipment guidance notes **10 mL 10% calcium chloride ≈ 6.8 mmol Ca2+** versus **10 mL 10% calcium gluconate ≈ 2.26 mmol Ca2+**. Do not substitute equal volumes as though they were equivalent.",
+    "id": "NAR-cdc58f3dc0a1",
+    "entities": [
+      "calcium chloride",
+      "calcium gluconate"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/renal-metabolic.md:38 #calcium-magnesium-emergencies"
+  },
+  {
+    "file": "clinical/modules/renal-metabolic.md",
+    "line": 41,
+    "section": "calcium-magnesium-emergencies",
+    "text": "- **Symptomatic hypermagnesaemia:** stop magnesium, support airway/ventilation/circulation, give calcium gluconate 10% **10--20 mL IV** for membrane stabilization, and obtain urgent renal/dialysis input when severe or clearance is impaired.",
+    "id": "NAR-aad792d28a29",
+    "entities": [
+      "calcium gluconate"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/renal-metabolic.md:41 #calcium-magnesium-emergencies"
+  },
+  {
+    "file": "clinical/modules/renal-metabolic.md",
+    "line": 90,
+    "section": "toxicology",
+    "text": "- **Metahemoglobinemia:** **azul de metileno 1–2 mg/kg IV** de solución 1% durante ~5 min; puede repetirse una dosis menor si persiste tras 30–60 min. Evitar dosis acumuladas altas; precaución/alternativas en deficiencia G6PD y con fármacos serotoninérgicos.",
+    "id": "NAR-e143a5b9f359",
+    "entities": [
+      "methylene blue"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/renal-metabolic.md:90 #toxicology"
+  },
+  {
+    "file": "clinical/modules/renal-metabolic.md",
+    "line": 135,
+    "section": "toxicology",
+    "text": "| LAST | Emulsión lipídica 20% | <70 kg: 1.5 mL/kg bolo + 0.25 mL/kg/min; máximo total 12 mL/kg |",
+    "id": "NAR-d6ae21733e45",
+    "entities": [
+      "lipid emulsion"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/renal-metabolic.md:135 #toxicology"
+  },
+  {
+    "file": "clinical/modules/renal-metabolic.md",
+    "line": 141,
+    "section": "toxicology",
+    "text": "| HF/fluoruro | Gluconato cálcico | Gel 2.5% cutáneo; terapia IV/local según ECG, Ca/Mg/K y experto |",
+    "id": "NAR-cdd8386624cd",
+    "entities": [
+      "calcium gluconate"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/renal-metabolic.md:141 #toxicology"
+  },
+  {
+    "file": "clinical/modules/renal-metabolic.md",
+    "line": 168,
+    "section": "adrenal-crisis",
+    "text": "- Adult treatment: hydrocortisone 100 mg IV immediately (IM if IV access is delayed), then 200 mg over 24 hours or 50 mg IV/IM every 6 hours. If pharmacy confirms the product/diluent and stability, 200 mg to a final 100 mL = 2 mg/mL, delivering 8.33 mg/h at 4.17 mL/h; 200 mg/200 mL = 1 mg/mL at 8.33 mL/h. Confirm bag replacement interval; never assume 24-hour stability from this arithmetic.",
+    "id": "NAR-388b96f1be45",
+    "entities": [
+      "hydrocortisone"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/renal-metabolic.md:168 #adrenal-crisis"
+  },
+  {
+    "file": "clinical/modules/renal-metabolic.md",
+    "line": 185,
+    "section": "myxedema-coma",
+    "text": "- Adult ATA reference: levothyroxine 200--400 micrograms IV ONCE as a loading dose, reduced for older/smaller patients, coronary disease or arrhythmia. Subsequent daily IV replacement is approximately 75% of an oral 1.6 micrograms/kg/day reference, individualized with specialist monitoring. Never repeat the loading dose as daily maintenance or confuse micrograms with milligrams.",
+    "id": "NAR-e00e5d6c155a",
+    "entities": [
+      "levothyroxine"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/renal-metabolic.md:185 #myxedema-coma"
+  },
+  {
+    "file": "clinical/modules/renal-metabolic.md",
+    "line": 196,
+    "section": "diabetic-ketoacidosis-hhs",
+    "text": "- Check potassium before insulin. If potassium is below 3.5 mmol/L, replace potassium at 10 mmol/h and delay insulin until potassium is above 3.5 mmol/L. One conditional reference preparation is potassium chloride 20 mmol in a compatible final volume of 100 mL = 0.2 mmol/mL, delivered at 50 mL/h = 10 mmol/h; use only when the local protocol permits that concentration for the verified access, with a controlled pump and ECG/electrolyte monitoring. Once potassium falls below 5.0 mmol/L, usually add 20--30 mmol potassium per litre of IV fluid to target 4--5 mmol/L; withhold initial potassium when elevated and monitor closely. Never IV-push potassium.",
+    "id": "NAR-62fe40fc011f",
+    "entities": [
+      "insulin",
+      "potassium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/renal-metabolic.md:196 #diabetic-ketoacidosis-hhs"
+  },
+  {
+    "file": "clinical/modules/renal-metabolic.md",
+    "line": 197,
+    "section": "diabetic-ketoacidosis-hhs",
+    "text": "- For DKA or mixed DKA/HHS, use soluble/regular insulin IV at 0.1 units/kg/h after the potassium safety gate. A practical pump preparation is 100 units in a final volume of 100 mL compatible 0.9% saline = 1 unit/mL: the numeric units/h equals mL/h. Prime tubing according to local protocol. Do not routinely give an insulin bolus when the infusion can start promptly.",
+    "id": "NAR-b66850669efa",
+    "entities": [
+      "insulin"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/renal-metabolic.md:197 #diabetic-ketoacidosis-hhs"
+  },
+  {
+    "file": "clinical/modules/renal-metabolic.md",
+    "line": 198,
+    "section": "diabetic-ketoacidosis-hhs",
+    "text": "- When glucose falls below 250 mg/dL (13.9 mmol/L) in DKA, add 5--10% dextrose and reduce insulin to 0.05 units/kg/h, targeting glucose near 200 mg/dL while continuing insulin until ketoacidosis resolves. In euglycemic DKA, begin dextrose with the insulin pathway rather than withholding insulin because glucose is near normal.",
+    "id": "NAR-91c3f7cf1985",
+    "entities": [
+      "glucose",
+      "insulin"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/renal-metabolic.md:198 #diabetic-ketoacidosis-hhs"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 24,
+    "section": "pediatric-procedural-sedation",
+    "text": "- **Intranasal fentanyl:** for children **>=12 months** with moderate/severe pain and no IV access, RCH: first dose **1.5 micrograms/kg IN**; repeat **0.75--1.5 micrograms/kg after 5--10 min** if needed. Product/concentration matters: RCH currently describes **300 micrograms/mL** hospital nasal solution for lower-volume delivery; do not automatically use an older 50 micrograms/mL IV presentation intranasally without verifying the product.",
+    "id": "NAR-3eb1a37eb9f5",
+    "entities": [
+      "fentanyl"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:24 #pediatric-procedural-sedation"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 63,
+    "section": "pediatric-iv-fluid-therapy",
+    "text": "- **Fluid types:** for resuscitation use a **glucose-free isotonic crystalloid with sodium 131--154 mmol/L**. Examples include 0.9% sodium chloride and balanced solutions such as Hartmann/lactated Ringer or other balanced buffered crystalloids. For routine maintenance, start with an **isotonic crystalloid**; glucose-containing isotonic fluid is appropriate when glucose supply is needed. Add potassium only after potassium/renal function and urine output are known and replacement is indicated.",
+    "id": "NAR-ea8d00d61d4e",
+    "entities": [
+      "Hartmann solution",
+      "Ringer solution",
+      "glucose",
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:63 #pediatric-iv-fluid-therapy"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 65,
+    "section": "pediatric-iv-fluid-therapy",
+    "text": "- **Septic shock (SSC 2026):** when ICU capability is available, use **10--20 mL/kg per bolus**, reassessing after every bolus, up to **40--60 mL/kg during the first hour** if shock persists and no fluid overload develops. Prefer balanced/buffered crystalloid over 0.9% saline when appropriate; 0.9% saline remains acceptable and may be preferred with selected electrolyte abnormalities or concern for raised ICP. Start vasoactive therapy early when perfusion remains abnormal or further fluid is unsafe.",
+    "id": "NAR-09d8dbfbdf8b",
+    "entities": [],
+    "classification": "GENERIC_CONTEXT_OR_UNRESOLVED_SUBJECT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:65 #pediatric-iv-fluid-therapy"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 69,
+    "section": "pediatric-iv-fluid-therapy",
+    "text": "- **Gastroenteritis with shock:** give **0.9% sodium chloride 10 mL/kg rapidly**, reassess, and if still shocked give another **10 mL/kg**. If shock persists after the second rapid infusion, reassess for another cause and obtain PICU input. When shock resolves, move from resuscitation to deficit + maintenance rather than continuing rapid boluses.",
+    "id": "NAR-f6ba871300c6",
+    "entities": [
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:69 #pediatric-iv-fluid-therapy"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 70,
+    "section": "pediatric-iv-fluid-therapy",
+    "text": "- **IV rehydration after gastroenteritis, not hypernatraemic:** use an isotonic solution such as **0.9% sodium chloride or 0.9% sodium chloride + 5% glucose**. If shock boluses were required, add **100 mL/kg deficit replacement** to maintenance; if the child was not shocked but requires IV rehydration, add **50 mL/kg deficit replacement** to maintenance. Reassess clinical response and labs; transition back to enteral rehydration as soon as tolerated.",
+    "id": "NAR-16b11aabcc8b",
+    "entities": [
+      "glucose",
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:70 #pediatric-iv-fluid-therapy"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 71,
+    "section": "pediatric-iv-fluid-therapy",
+    "text": "- **Generic dehydration by estimated percentage:** approximate deficit as **% dehydration x 10 mL/kg** (for example 5% = 50 mL/kg; 10% = 100 mL/kg). RCH guidance advises that when dehydration is >5%, a practical general approach is to replace **up to the first 5% (50 mL/kg) during the first 24 h**, then replace the remaining deficit over the following 24 h, unless a syndrome-specific pathway requires a different pace. Do not use this generic schedule for shock, DKA or hypernatraemia.",
+    "id": "NAR-0019e59a7bc6",
+    "entities": [],
+    "classification": "GENERIC_CONTEXT_OR_UNRESOLVED_SUBJECT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:71 #pediatric-iv-fluid-therapy"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 72,
+    "section": "pediatric-iv-fluid-therapy",
+    "text": "- **Hypernatraemic dehydration:** after any immediate shock resuscitation, use **0.9% sodium chloride with glucose 5%** initially and replace the water deficit **over 48 h**, plus maintenance and ongoing losses. Target sodium fall **<=0.5 mmol/L/h and <=10--12 mmol/L/24 h**; check sodium frequently (NICE: every 4--6 h initially). If sodium fails to fall appropriately, reassess fluid composition rather than accelerating blindly.",
+    "id": "NAR-07aa80349b00",
+    "entities": [
+      "glucose",
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:72 #pediatric-iv-fluid-therapy"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 73,
+    "section": "pediatric-iv-fluid-therapy",
+    "text": "- **Acute symptomatic hyponatraemia during IV therapy (NICE NG29):** consider **2.7% sodium chloride 2 mL/kg, max 100 mL, over 10--15 min**; repeat once if symptoms persist and consider a third bolus after checking sodium if still symptomatic. Measure sodium at least hourly during acute correction. Do not use fluid restriction alone for hyponatraemic encephalopathy.",
+    "id": "NAR-56214130ca44",
+    "entities": [
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:73 #pediatric-iv-fluid-therapy"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 74,
+    "section": "pediatric-iv-fluid-therapy",
+    "text": "- **DKA:** use the DKA pathway, not generic dehydration replacement. ISPAD supports **0.9% saline 10--20 mL/kg over 20--30 min** for volume depletion without shock; in the rare child with DKA and shock, **20 mL/kg 0.9% saline rapidly**, reassessing after each bolus. Replace estimated deficit plus maintenance over **24--48 h** using **0.45--0.9% saline or balanced crystalloid** according to sodium/osmolality/clinical status. Add glucose as glycaemia falls according to the DKA protocol; RCH uses 0.9% saline for at least the first 6 h and adds 5% glucose when BGL is <=15 mmol/L, escalating glucose concentration if needed while acidosis persists.",
+    "id": "NAR-130733879276",
+    "entities": [
+      "glucose"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:74 #pediatric-iv-fluid-therapy"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 75,
+    "section": "pediatric-iv-fluid-therapy",
+    "text": "- **Routine maintenance:** Holliday-Segar **100/50/20 mL/kg/day**. Full-maintenance hourly approximation is **4/2/1 mL/kg/h**. NICE recommends isotonic crystalloid for routine maintenance. In many unwell children with non-osmotic ADH secretion, consider **50--80% of calculated maintenance** (RCH commonly uses about **2/3 maintenance**) rather than automatically giving 100%.",
+    "id": "NAR-05f0826d47f4",
+    "entities": [],
+    "classification": "GENERIC_CONTEXT_OR_UNRESOLVED_SUBJECT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:75 #pediatric-iv-fluid-therapy"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 77,
+    "section": "pediatric-iv-fluid-therapy",
+    "text": "- **Worked examples:** 12 kg shock bolus at 10 mL/kg = **120 mL over <10 min**. 18 kg clinical dehydration treated enterally = **900 mL ORS over 4 h plus maintenance**. 25 kg full maintenance = **1,600 mL/day = 66.7 mL/h**; 2/3 maintenance ~= **44.4 mL/h**. A 20 kg estimated 7% deficit = **1,400 mL total deficit**; generic non-special-syndrome replacement would give the first 1,000 mL (5%) across the first 24 h and the remaining 400 mL across the next 24 h, in addition to the individually adjusted maintenance/ongoing-loss plan.",
+    "id": "NAR-ca14c9225799",
+    "entities": [
+      "oral rehydration solution"
+    ],
+    "classification": "WORKED_EXAMPLE_EXCLUDED_FROM_REGIMEN_COUNT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:77 #pediatric-iv-fluid-therapy"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 85,
+    "section": "pediatric-electrolyte-emergencies",
+    "text": "- **Membrane stabilization in life-threatening hyperkalaemia/ECG change:** calcium gluconate 10% **0.68 mL/kg (0.15 mmol/kg), max 30 mL** IV/IO; or calcium chloride 10% **0.2 mL/kg (0.14 mmol/kg), max 10 mL**. Give over **2--5 min if unstable** or **15--20 min if stable**, with continuous cardiac monitoring. Calcium does not lower serum potassium.",
+    "id": "NAR-1cd814ac54c3",
+    "entities": [
+      "calcium chloride",
+      "calcium gluconate"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:85 #pediatric-electrolyte-emergencies"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 86,
+    "section": "pediatric-electrolyte-emergencies",
+    "text": "- **Shift potassium intracellularly:** severe hyperkalaemia: glucose 10% **5 mL/kg IV** plus short-acting insulin **0.1 unit/kg IV, max 10 units**; monitor glucose every 30--60 min. Nebulized salbutamol: **2.5 mg if <=25 kg**, **5 mg if >25 kg**; severe cases may require higher total doses under senior monitoring. Sodium bicarbonate is reserved for concurrent metabolic acidosis, not routine hyperkalaemia.",
+    "id": "NAR-1ca477180522",
+    "entities": [
+      "glucose",
+      "insulin",
+      "salbutamol",
+      "sodium bicarbonate"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:86 #pediatric-electrolyte-emergencies"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 90,
+    "section": "pediatric-electrolyte-emergencies",
+    "text": "- **Acute symptomatic hypocalcaemia (>28 days):** calcium gluconate 10% **0.3--0.6 mL/kg IV (0.07--0.13 mmol calcium/kg) over 5--10 min** with ECG monitoring. For a simple emergency reference, **0.5 mL/kg = about 0.11 mmol/kg** is within the licensed pediatric range. Avoid extravasation; use a large vein/central access when possible. Do not run calcium through the same line as ceftriaxone where precipitation risk applies.",
+    "id": "NAR-b4f17104242c",
+    "entities": [
+      "calcium gluconate",
+      "ceftriaxone"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:90 #pediatric-electrolyte-emergencies"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 91,
+    "section": "pediatric-electrolyte-emergencies",
+    "text": "- **Hypernatraemia:** route to `pediatric-iv-fluid-therapy`. Moderate hypernatraemic water deficit is typically corrected with 0.9% sodium chloride + glucose 5% over **48 h**, targeting sodium fall **<=0.5 mmol/L/h and <=10--12 mmol/L/24 h**. Severe hypernatraemia (>=170 mmol/L) needs expert/ICU input and may require slower correction.",
+    "id": "NAR-678757432318",
+    "entities": [
+      "glucose",
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:91 #pediatric-electrolyte-emergencies"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 92,
+    "section": "pediatric-electrolyte-emergencies",
+    "text": "- **Acute symptomatic hyponatraemia:** NICE pediatric IV-fluid guidance supports **2.7% sodium chloride 2 mL/kg, max 100 mL, over 10--15 min**; repeat once if symptoms persist and consider a third bolus after checking sodium if still symptomatic. Measure sodium at least hourly during acute correction. Do not treat hyponatraemic encephalopathy with fluid restriction alone.",
+    "id": "NAR-6452ededc5a5",
+    "entities": [
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:92 #pediatric-electrolyte-emergencies"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 93,
+    "section": "pediatric-electrolyte-emergencies",
+    "text": "- **Severe hypoglycaemia:** if enteral correction is unsafe/impossible, glucose 10% **2 mL/kg IV/IO**; recheck promptly and follow with slow-release carbohydrate or glucose-containing maintenance fluid while treating the cause. The pediatric status-epilepticus pathway retains its separate HSE 10% glucose 3 mL/kg rule and must not be silently merged.",
+    "id": "NAR-9dbb0f869d05",
+    "entities": [
+      "glucose"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:93 #pediatric-electrolyte-emergencies"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 127,
+    "section": "pediatric-emergency-medications",
+    "text": "- **Hypoglycaemia boundary:** ERC 2025 general PLS uses **0.2 g/kg IV glucose = 2 mL/kg of 10% glucose** when oral treatment is not possible. The HSE 2025 pediatric status-epilepticus pathway uses **10% glucose 3 mL/kg when glucose <2.6 mmol/L**. Do not merge these into one universal dose: when treating status epilepticus, follow `pediatric-status-epilepticus`; otherwise use the syndrome-specific current pediatric hypoglycaemia guidance.",
+    "id": "NAR-39dcc4642982",
+    "entities": [
+      "glucose"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:127 #pediatric-emergency-medications"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 130,
+    "section": "pediatric-emergency-medications",
+    "text": "- **Discharge/home-use pediatric layer:** condition-specific entries include salbutamol pMDI via spacer after an improving asthma exacerbation, single-dose dexamethasone for severe croup, low-osmolarity ORS 50 mL/kg over 4 h for gastroenteritis with clinical dehydration, cetirizine for isolated acute urticaria and selected single-dose ondansetron for gastroenteritis-related vomiting. These are diagnosis-linked entries, not a generic home-medication list. Urticaria with airway/respiratory/cardiovascular/GI involvement is anaphylaxis until proven otherwise and requires the anaphylaxis pathway/adrenaline. Ondansetron is an adjunct to rehydration, not a replacement for it, and does not make bilious vomiting or another red-flag diagnosis benign. Intranasal fentanyl includes a source concentration of 50 micrograms/mL and can therefore produce a source-based volume; monitor for opioid adverse effects and reassess pain.",
+    "id": "NAR-43dbe8313bc3",
+    "entities": [
+      "cetirizine",
+      "dexamethasone",
+      "epinephrine",
+      "fentanyl",
+      "ondansetron",
+      "oral rehydration solution",
+      "salbutamol"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:130 #pediatric-emergency-medications"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 133,
+    "section": "pediatric-emergency-medications",
+    "text": "- **Canonical pediatric infusion registry:** source-verified continuous-infusion ranges, preparation modes, concentrations, restrictions and source notes live in `qa/pediatric-infusion-localization.json`. `scripts/pediatric_pump_table.py` is the only automatic mL/h table generator; it fails closed for insufficiently verified, off-label/product-restricted or out-of-range entries.",
+    "id": "NAR-481fc3309737",
+    "entities": [],
+    "classification": "GENERIC_CONTEXT_OR_UNRESOLVED_SUBJECT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:133 #pediatric-emergency-medications"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 134,
+    "section": "pediatric-emergency-medications",
+    "text": "- **Worked arithmetic examples are not prescriptions:** 20 kg at 10 micrograms/kg adrenaline = 200 micrograms total; if and only if a verified preparation were 100 micrograms/mL, the arithmetic volume would be 2 mL. A 25 kg child has Holliday-Segar maintenance 1,600 mL/day = 66.7 mL/h. A 20 kg 10 mL/kg bolus = 200 mL. These examples exist to test arithmetic, not to define a universal stock/concentration.",
+    "id": "NAR-cd5811671954",
+    "entities": [
+      "epinephrine"
+    ],
+    "classification": "WORKED_EXAMPLE_EXCLUDED_FROM_REGIMEN_COUNT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:134 #pediatric-emergency-medications"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 145,
+    "section": "obstetric-emergencies",
+    "text": "- Monitor respiration, deep-tendon reflexes, urine output and renal function during magnesium therapy. With clinically significant magnesium toxicity/respiratory depression, stop magnesium, support ventilation and give **calcium gluconate 1 g IV (10 mL of 10%) slowly** as antidotal therapy.",
+    "id": "NAR-2ff59c7dcb2f",
+    "entities": [
+      "calcium gluconate"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:145 #obstetric-emergencies"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 194,
+    "section": "bronchiolitis",
+    "text": "- Supportive treatment: nasal saline/superficial suction only when secretions impair breathing or feeding; small frequent feeds or NG/IV hydration if intake inadequate. Give supplemental oxygen for persistent SpO₂ <90% in most infants aged ≥6 weeks without underlying disease, or <92% if age <6 weeks or underlying condition, following NICE persistent-hypoxemia thresholds and accounting for measurement quality and clinical state. Escalate respiratory support and PICU consultation for apnea, exhaustion, worsening hypoxemia or impending failure; route HFNO/CPAP/NIV to pediatric-acute-respiratory-support.",
+    "id": "NAR-b802122e47ba",
+    "entities": [
+      "oxygen"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:194 #bronchiolitis"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 202,
+    "section": "croup",
+    "text": "- Give one oral dexamethasone dose 0.6 mg/kg (maximum 12 mg per current RCH guidance); use IM if persistent vomiting or severe distress prevents oral administration. Lower doses (0.15–0.3 mg/kg) appear in studies but equivalence is less certain; use a consistent local protocol. Nebulized epinephrine for moderate/severe croup or stridor at rest: L-epinephrine 1 mg/mL, 5 mL nebulized (or racemic epinephrine 0.5 mL per formulation); this is a bridge, not definitive airway care.",
+    "id": "NAR-6e1c3d6eb3a9",
+    "entities": [
+      "dexamethasone",
+      "epinephrine"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:202 #croup"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 222,
+    "section": "pediatric-hematology-oncology-emergencies",
+    "text": "- In febrile neutropenic sepsis, RCH uses an initial **0.9% saline 20 mL/kg IV over <=10 min**, reassessing after each bolus; additional boluses may be used to a cumulative **40 mL/kg**, with senior review before larger volumes and early vasoactive support if perfusion does not improve. Reconcile this older oncology-specific fluid approach with `pediatric-sepsis`/SSC 2026 rather than automatically giving 40 mL/kg.",
+    "id": "NAR-8d4f7ac658d0",
+    "entities": [],
+    "classification": "GENERIC_CONTEXT_OR_UNRESOLVED_SUBJECT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:222 #pediatric-hematology-oncology-emergencies"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 224,
+    "section": "pediatric-hematology-oncology-emergencies",
+    "text": "- Hyperleukocytosis supportive care (RCH 2025): hyperhydrate at **125 mL/m2/h or about double maintenance** using **0.9% sodium chloride + 5% glucose without added potassium**; monitor FBE/electrolytes/calcium-magnesium-phosphate/uric acid frequently. Maintain platelets **>50 x10^9/L**, correct coagulopathy and avoid routine red-cell transfusion because increasing viscosity can worsen leukostasis.",
+    "id": "NAR-e206f4bafda5",
+    "entities": [
+      "glucose",
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:224 #pediatric-hematology-oncology-emergencies"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 272,
+    "section": "pediatric-hypertensive-emergency",
+    "text": "- PCH source concentrations for labetalol infusion: **1 mg/mL** via peripheral IV (30 mg final 30 mL) or **5 mg/mL** via central access (250 mg final 50 mL). Continuous cardiac monitoring is required; check BP/HR **5--10 min** after an IV bolus or rate increase.",
+    "id": "NAR-5cb2fc311fdf",
+    "entities": [
+      "labetalol"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:272 #pediatric-hypertensive-emergency"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 275,
+    "section": "pediatric-hypertensive-emergency",
+    "text": "- PCH hydralazine infusion reference for children <=50 kg: **1--6 micrograms/kg/min, max 300 micrograms/min**; for hypertensive emergency the monograph suggests starting **4--6 micrograms/kg/min** then reducing as tolerated. Source preparation: **20 mg in final 50 mL = 400 micrograms/mL**.",
+    "id": "NAR-b107089f74ec",
+    "entities": [
+      "hydralazine"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:275 #pediatric-hypertensive-emergency"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 289,
+    "section": "pediatric-major-trauma",
+    "text": "- If circulation is inadequate and haemorrhage is not yet established, RCH uses **0.9% sodium chloride 10 mL/kg** while reassessing. With ongoing visible bleeding or suspected occult haemorrhage, give packed red cells **10 mL/kg** as soon as available and transition to `pediatric-blood-transfusion-major-hemorrhage`; do not continue a crystalloid-only strategy.",
+    "id": "NAR-30c2e4e670cd",
+    "entities": [
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:289 #pediatric-major-trauma"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 331,
+    "section": "pediatric-sepsis",
+    "text": "- Fluids (SSC 2026, ICU-capable setting): use **10--20 mL/kg per bolus**, reassessing after each bolus, up to **40--60 mL/kg in the first hour** if shock persists and there are no signs of overload. Prefer balanced/buffered crystalloid when appropriate; 0.9% saline is acceptable and may be preferred in selected sodium/CNS situations.",
+    "id": "NAR-7c6cf21f83ff",
+    "entities": [],
+    "classification": "GENERIC_CONTEXT_OR_UNRESOLVED_SUBJECT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:331 #pediatric-sepsis"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 344,
+    "section": "pediatric-adrenal-crisis",
+    "text": "- Shock/moderate-severe dehydration: give **0.9% sodium chloride 10 mL/kg IV**, reassess and repeat only as required to restore circulation. Then replace remaining deficit + maintenance evenly over **24 h** with **0.9% sodium chloride + 5% glucose**, adjusting to electrolytes, glucose and clinical state.",
+    "id": "NAR-f37982b211c5",
+    "entities": [
+      "glucose",
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:344 #pediatric-adrenal-crisis"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 345,
+    "section": "pediatric-adrenal-crisis",
+    "text": "- Treat hypoglycaemia immediately using the pediatric hypoglycaemia pathway (10% glucose dosing is stored in pediatric-emergency-medications). Monitor potassium/ECG; severe hyperkalaemia usually improves with fluids and hydrocortisone but needs emergency treatment if K >7 mmol/L with ECG changes.",
+    "id": "NAR-95f87902a762",
+    "entities": [
+      "glucose",
+      "hydrocortisone"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:345 #pediatric-adrenal-crisis"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 354,
+    "section": "pediatric-dka",
+    "text": "- Fluids: RCH 2025 starts with 0.9% sodium chloride. In a tachycardic child with delayed central capillary refill, give **10 mL/kg 0.9% sodium chloride over 30 min** and reassess. Rare shock requires cause-directed resuscitation and senior/PICU input; avoid reflex repeated rapid boluses.",
+    "id": "NAR-17865367557a",
+    "entities": [
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:354 #pediatric-dka"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 357,
+    "section": "pediatric-dka",
+    "text": "- Source-supported pump preparations: **1 unit/mL** (50 units in final 50 mL) or **0.1 unit/mL** (50 units in final 500 mL). The calculator reports mL/h for both concentrations; use one clearly labelled concentration and avoid decimal/concentration switching.",
+    "id": "NAR-e501ed79a8b2",
+    "entities": [],
+    "classification": "GENERIC_CONTEXT_OR_UNRESOLVED_SUBJECT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:357 #pediatric-dka"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 358,
+    "section": "pediatric-dka",
+    "text": "- Glucose: when BGL <=15 mmol/L, change to 0.9% sodium chloride with **5% glucose** plus potassium as indicated. If glucose falls <5 mmol/L or is dropping >5 mmol/L/h while acidosis persists, increase glucose to **10%** before reducing insulin. Aim BGL about 5--10 mmol/L while ketosis/acidosis resolves.",
+    "id": "NAR-1591464c2473",
+    "entities": [
+      "glucose",
+      "insulin",
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:358 #pediatric-dka"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 359,
+    "section": "pediatric-dka",
+    "text": "- Hypoglycaemia <4 mmol/L: give **10% glucose 2 mL/kg IV**, repeat if needed, and continue insulin while increasing glucose delivery. If glucose continues to fall despite 10% glucose, step insulin down (for example 0.1 -> 0.05 units/kg/h) under the pediatric DKA pathway.",
+    "id": "NAR-281374202580",
+    "entities": [
+      "glucose",
+      "insulin"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:359 #pediatric-dka"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 361,
+    "section": "pediatric-dka",
+    "text": "- Cerebral injury: do not wait for imaging. Elevate head, reduce fluid rate by about one-third and give either **mannitol 20% 0.5 g/kg IV over 20 min** or **3% sodium chloride 3 mL/kg IV over 15 min**; if no response within 15 min, escalate urgently to PICU/critical care.",
+    "id": "NAR-ec011a2e81b9",
+    "entities": [
+      "mannitol",
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:361 #pediatric-dka"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 396,
+    "section": "pediatric-toxicology",
+    "text": "- Paracetamol: immediate-release single ingestion requires a timed concentration, typically at **4 h** after tablet ingestion. RCH recommends assessment for acute ingestion **>200 mg/kg or >10 g, whichever is less**. Do not use the nomogram for repeated supratherapeutic ingestion.",
+    "id": "NAR-06b43ba18aae",
+    "entities": [
+      "paracetamol"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:396 #pediatric-toxicology"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 406,
+    "section": "pediatric-status-epilepticus",
+    "text": "- **HSE 2025 glucose gate:** if bedside glucose is **<2.6 mmol/L**, give **10% glucose 3 mL/kg** and recheck glucose in **10 min**, while continuing seizure management.",
+    "id": "NAR-6346aa9fb180",
+    "entities": [
+      "glucose"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:406 #pediatric-status-epilepticus"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 409,
+    "section": "pediatric-status-epilepticus",
+    "text": "  - IV lorazepam **0.1 mg/kg (max 4 mg)**, diluted with an equal volume of 0.9% sodium chloride and given slowly;",
+    "id": "NAR-af97f9c5c3a2",
+    "entities": [
+      "lorazepam",
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:409 #pediatric-status-epilepticus"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 412,
+    "section": "pediatric-status-epilepticus",
+    "text": "- If seizure persists after 2 benzodiazepine doses / around **15 min from onset**, urgently involve senior pediatrics, anesthesia/PICU and give IV levetiracetam **40 mg/kg (max 3 g)**, diluted to **50 mg/mL** and infused over **5 min**, following HSE 2025 and local drug policy. A loading dose may be given even if the child is already taking maintenance levetiracetam.",
+    "id": "NAR-e78c932ea4ed",
+    "entities": [
+      "levetiracetam"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:412 #pediatric-status-epilepticus"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 415,
+    "section": "pediatric-status-epilepticus",
+    "text": "- Refractory status requires PICU/critical-care management, airway control when indicated and EEG-guided therapy. Do not stack repeated benzodiazepines or allow medication preparation/access attempts to delay time-critical treatment.",
+    "id": "NAR-22457176e405",
+    "entities": [],
+    "classification": "GENERIC_CONTEXT_OR_UNRESOLVED_SUBJECT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:415 #pediatric-status-epilepticus"
+  },
+  {
+    "file": "clinical/modules/special-populations.md",
+    "line": 423,
+    "section": "pediatric-shock",
+    "text": "- **Fluid bolus (ERC 2025):** for hypovolaemic, obstructive or distributive shock, give balanced isotonic crystalloid **10 mL/kg** and reassess after each bolus. If balanced crystalloid is unavailable, 0.9% saline is an alternative and may be preferred in DKA or severe traumatic brain injury. Reassess for crackles, increasing liver edge/JVP, worsening work of breathing or other overload after every bolus.",
+    "id": "NAR-1081b4e8814d",
+    "entities": [],
+    "classification": "GENERIC_CONTEXT_OR_UNRESOLVED_SUBJECT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/special-populations.md:423 #pediatric-shock"
+  },
+  {
+    "file": "clinical/modules/trauma-surgical.md",
+    "line": 12,
+    "section": "major-burns",
+    "text": "- For adults with at least 20% TBSA burns, the ABA 2024 guideline recommends an initial estimate of 2 mL/kg/%TBSA over the first 24 hours. Use lactated Ringer's/balanced crystalloid and the burn-center protocol. In a modified Brooke schedule, half is allocated to the first 8 hours FROM INJURY and half to the next 16 hours. Subtract fluids already given and account for time elapsed; never give a blind catch-up bolus or restart the clock at admission.",
+    "id": "NAR-26310fd3abe7",
+    "entities": [
+      "Ringer solution"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/trauma-surgical.md:12 #major-burns"
+  },
+  {
+    "file": "clinical/modules/trauma-surgical.md",
+    "line": 13,
+    "section": "major-burns",
+    "text": "- Example only: 80 kg, 30% TBSA, immediately after injury: 2 x 80 x 30 = 4,800 mL/24 h; 2,400/8 = 300 mL/h initially and 2,400/16 = 150 mL/h subsequently, subject to hourly titration. This is an initial estimate, not a fixed prescription. Do not apply this adult formula alone to children, electrical rhabdomyolysis or small burns.",
+    "id": "NAR-343e01aae4ba",
+    "entities": [],
+    "classification": "WORKED_EXAMPLE_EXCLUDED_FROM_REGIMEN_COUNT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/trauma-surgical.md:13 #major-burns"
+  },
+  {
+    "file": "clinical/modules/trauma-surgical.md",
+    "line": 26,
+    "section": "smoke-inhalation-toxic-injury",
+    "text": "- Adult hydroxocobalamin: 5 g IV, reconstituted with 200 mL sodium chloride 0.9% as specified by the product (25 mg/mL), over 15 minutes. If a pump is used, 200 mL/0.25 h = 800 mL/h for that 15-minute dose only; this is not a maintenance infusion. A second 5 g may be given according to severity/response over 15 minutes to 2 hours; adult total maximum 10 g. Pediatric dosing needs the separate weight-based product protocol.",
+    "id": "NAR-26a0b6c60b1c",
+    "entities": [
+      "hydroxocobalamin",
+      "sodium chloride"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/trauma-surgical.md:26 #smoke-inhalation-toxic-injury"
+  },
+  {
+    "file": "clinical/modules/trauma-surgical.md",
+    "line": 38,
+    "section": "trauma-major-hemorrhage",
+    "text": "- **Calcium:** monitor ionised calcium during major trauma/massive transfusion and maintain it in the normal range (approximately **1.1--1.3 mmol/L**). Correct hypocalcaemia promptly; the European guideline prefers calcium chloride for this setting. Remember that **10 mL 10% calcium chloride contains substantially more elemental calcium than 10 mL 10% calcium gluconate**; do not substitute equal volumes.",
+    "id": "NAR-cf26c0887693",
+    "entities": [
+      "calcium chloride",
+      "calcium gluconate"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/trauma-surgical.md:38 #trauma-major-hemorrhage"
+  },
+  {
+    "file": "clinical/modules/trauma-surgical.md",
+    "line": 51,
+    "section": "upper-gi-bleeding",
+    "text": "- Airway/endoscopy preparation: do not intubate prophylactically in every case. Consider airway protection selectively for active hematemesis, agitation or encephalopathy with inability to protect the airway. Do not routinely place/aspirate a nasogastric tube. In clinically severe or ongoing active bleeding with likely retained blood/clot, give erythromycin 250 mg IV once 30–120 minutes before endoscopy if no contraindication; it improves visualization, not proven survival. If IV erythromycin is unavailable, ESGE 2026 conditionally suggests IV metoclopramide in selected patients (low-quality evidence); assess QT/arrhythmia, interactions and extrapyramidal/serotonergic risks, and do not delay endoscopy. No routine capsule/blood-sensing capsule for acute risk stratification.",
+    "id": "NAR-577b3c05b9bd",
+    "entities": [
+      "erythromycin",
+      "metoclopramide"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/trauma-surgical.md:51 #upper-gi-bleeding"
+  },
+  {
+    "file": "clinical/modules/trauma-surgical.md",
+    "line": 53,
+    "section": "upper-gi-bleeding",
+    "text": "- At endoscopy, treat peptic-ulcer Forrest Ia/Ib/IIa stigmata. Use an accepted mechanical or thermal modality; dilute epinephrine injection must not be the sole hemostasis method. For IIb adherent clot, irrigate and individualize endoscopic therapy versus high-dose PPI; IIc/III generally need no endoscopic hemostasis. For high-risk ulcers after hemostasis (and selected untreated adherent clot), high-dose PPI for 72 h: 80 mg IV loading then 8 mg/h, or a guideline-supported high-dose intermittent IV/oral regimen. If pharmacy verifies the selected PPI's compatibility/stability at 80 mg/100 mL (0.8 mg/mL), 8 mg/h = 10 mL/h; 80 mg/200 mL gives 20 mL/h. Verify loading administration time, diluent and bag replacement interval; never assume a 72-hour bag stability.",
+    "id": "NAR-574c70f5c27e",
+    "entities": [
+      "epinephrine"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/trauma-surgical.md:53 #upper-gi-bleeding"
+  },
+  {
+    "file": "clinical/modules/trauma-surgical.md",
+    "line": 79,
+    "section": "acute-mesenteric-ischemia",
+    "text": "- Neither ESVS 2025 nor WSES 2022 provides a universal UFH loading dose, infusion rate or monitoring nomogram for this emergency pathway. Use the institution's therapeutic weight-based protocol, actual patient weight, baseline bleeding/coagulation context, renal function, platelet/HIT history, planned intervention and local aPTT/anti-Xa monitoring. State the preparation, concentration, arithmetic, mL/h and monitoring when enough patient/formulary data exist; otherwise do not invent a pump rate. For NOMI, prioritize correction of low flow and cause; specialist intra-arterial vasodilator with protective heparinization is a separate conditional intervention, not the routine MVT regimen.",
+    "id": "NAR-8821f16d48da",
+    "entities": [
+      "heparin"
+    ],
+    "classification": "DRUG_OR_FORMULATION_SOURCE_STATEMENT",
+    "atomic_regimen_count": "NOT_DETERMINABLE_WITHOUT_SEMANTIC_RECONCILIATION",
+    "source": "clinical/modules/trauma-surgical.md:79 #acute-mesenteric-ischemia"
+  }
+]

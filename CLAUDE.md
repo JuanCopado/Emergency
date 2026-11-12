@@ -15,6 +15,8 @@ Idioma: español. Respuestas breves, sin introducción ni resumen final.
 - Sin subagentes ni listas de tareas salvo petición expresa o trabajo clínico de alto riesgo.
 - Web solo para dosis/guías cambiantes; nunca para lo que ya está en el repo.
 - Editar con Edit; nunca reescribir archivos completos. Mostrar solo fragmentos cambiados.
+- Ponytail activo (global): escalera YAGNI, diff mínimo.
+- Headroom: si una salida de herramienta o archivo es grande (logs, CSV/JSON de `clinical/qa/`, tests largos), comprimir con `mcp__headroom__headroom_compress` y recuperar con `headroom_retrieve` solo lo necesario. Nunca comprimir/resumir dosis, unidades ni avisos clínicos al citarlos.
 - No leer: `node_modules/`, `dist/`, `package-lock.json`, `*.zip`, `screenshots/`, `SOURCE_SHA256.json`, `evidence-registry.json` completo (usar grep/jq).
 
 ## Seguridad clínica (no se recorta nunca)
