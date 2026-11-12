@@ -216,7 +216,7 @@
     },
     {
       "id": "meningitis-vancomycin-pneumococcal-risk",
-      "syndrome": "suspected bacterial meningitis with resistant pneumococcal concern",
+      "syndrome": "suspected bacterial meningitis with resistant pneumococcal concern, age >90 days; initial intermittent regimen",
       "drug": "vancomycin",
       "dose_per_kg": 15,
       "dose_unit": "mg/kg",

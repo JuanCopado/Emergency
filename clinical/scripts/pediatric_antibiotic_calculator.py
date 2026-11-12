@@ -32,6 +32,7 @@ def final_dose_unit(item):
 PYELONEPHRITIS_CEFTRIAXONE = "pyelonephritis-ceftriaxone"
 
 
+MENINGITIS_VANCOMYCIN = "meningitis-vancomycin-pneumococcal-risk"
 NEONATAL_CEFTRIAXONE = "sepsis-newborn-community-ceftriaxone"
 
 
@@ -90,6 +91,9 @@ def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY, *, age_months=None, po
         "route": item.get("route"),
         "frequency": item.get("frequency"),
     }
+    if entry_id == MENINGITIS_VANCOMYCIN:
+        if whole_number("Edad posnatal", postnatal_days) <= 90:
+            raise ValueError("Hasta los 90 días inclusive, la vancomicina requiere una pauta individualizada.")
     if entry_id == NEONATAL_CEFTRIAXONE:
         check_neonatal_ceftriaxone(postnatal_days, corrected_weeks, corrected_extra_days, receiving_iv_calcium)
     if entry_id == PYELONEPHRITIS_CEFTRIAXONE:

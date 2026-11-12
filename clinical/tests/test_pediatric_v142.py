@@ -148,6 +148,16 @@ class NeonatalCeftriaxoneEligibility(unittest.TestCase):
                 self.assertEqual((result['dose'], result['dose_unit']), (150, 'mg por toma'))
 
 
+class MeningitisVancomycinAge(unittest.TestCase):
+    entry = 'meningitis-vancomycin-pneumococcal-risk'
+
+    def test_requires_age_above_ninety_completed_days(self):
+        for age in [None, False, '91', -1, 0, 89, 90, 90.5]:
+            with self.subTest(age=age), self.assertRaises(ValueError):
+                antibiotics.calculate(self.entry, 5, postnatal_days=age)
+        self.assertEqual(antibiotics.calculate(self.entry, 5, postnatal_days=91)['dose'], 75)
+
+
 class AntibioticDoseUnits(unittest.TestCase):
     def test_absolute_unit_for_every_calculable_regimen(self):
         entries = set(antibiotics.load_registry()) - {
@@ -157,6 +167,8 @@ class AntibioticDoseUnits(unittest.TestCase):
         for entry in sorted(entries):
             with self.subTest(entry=entry):
                 criteria = NeonatalCeftriaxoneEligibility.eligible if entry == NeonatalCeftriaxoneEligibility.entry else {}
+                if entry == MeningitisVancomycinAge.entry:
+                    criteria = {'postnatal_days': 1000}
                 result = antibiotics.calculate(entry, 20, age_months=60, **criteria)
                 expected = 'mg de piperacilina por toma' if entry == 'febrile-neutropenia-piptazo' else 'mg por toma'
                 self.assertEqual(result['dose_unit'], expected)
