@@ -34,10 +34,12 @@ def fields_for(module, function):
                            if not module.excludes_volume_conversion(
                                item.get("fixed_dose_unit") or item.get("dose_unit"))}
             field.update(kind="choice", options=sorted(entries))
-        elif name in ("had_shock", "shocked"):
+        elif name in ("had_shock", "shocked", "receiving_iv_calcium"):
             field["kind"] = "boolean"
         if name == "age_months" and module.__name__ == "pediatric_antibiotic_calculator":
             field["required_for_entry"] = module.PYELONEPHRITIS_CEFTRIAXONE
+        if name in ("postnatal_days", "corrected_weeks", "corrected_extra_days", "receiving_iv_calcium"):
+            field["required_for_entry"] = module.NEONATAL_CEFTRIAXONE
         fields.append(field)
     return fields
 
