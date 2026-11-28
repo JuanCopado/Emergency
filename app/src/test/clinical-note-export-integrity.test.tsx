@@ -54,7 +54,7 @@ describe('Synthetic note export and privacy contracts', () => {
     change('Hora', 'synthetic-t0'); change('TA', '120/80'); change('FC', '80'); change('T °C', '36.5');
     await user.click(screen.getByRole('button', { name: 'Adicionar constantes' }));
     change('Exploração', 'Exploração sintética');
-    await user.click(screen.getByRole('button', { name: 'Plano' }));
+    await user.click(screen.getByRole('button', { name: THERAPY_COPY.pt.navigationTreatment }));
     change('Plano médico', 'Plano sintético preservado');
     change(THERAPY_COPY.pt.diagnosis,'SYNTHETIC_DIAGNOSIS');
     await user.click(screen.getByRole('checkbox',{name:THERAPY_COPY.pt.privacy}));
