@@ -9,7 +9,10 @@ export type TherapyPreview = { revision: number; snapshot: string; text: string;
 
 type Props = {
   flow: FlowControls;
+  /** The case or context changed after the alerts were computed: they must be re-evaluated. */
   alertsStale: boolean;
+  /** Only the plan text was edited freely: alerts stay as computed for the generated text. */
+  alertsEdited: boolean;
   preview: TherapyPreview | null; previewCurrent: boolean; onPreview: () => void;
   selection: TherapySelection; catalog: TherapyCatalogEntry[]; catalogError: boolean;
   onSelection: (selection: TherapySelection) => void;
@@ -76,6 +79,8 @@ export default function TherapeuticPlanPanel(props: Props) {
       <p className="text-sm font-semibold" data-testid="therapy-completeness" data-completeness={props.plan.flow?.completeness ?? 'unknown'}>{completenessText(props.plan.flow, c)}</p>
       {props.needsRegeneration && <p role="status" className="rounded-xl border border-danger p-3 text-sm font-semibold text-danger">{c.sourceChanged}</p>}
       {props.alertsStale && <p role="status" data-testid="therapy-alerts-stale" className="rounded-xl border border-warn p-3 text-sm font-semibold text-warn">{c.alertsStaleBanner}</p>}
+      {/* Free-text edits leave the automatic coverage as it was computed: shown as such, never as a new verdict. */}
+      {props.alertsEdited && !props.alertsStale && <p role="note" data-testid="therapy-alerts-edited" className="rounded-xl border border-border p-3 text-sm">{c.alertsEditedTextBanner}</p>}
       {summaryAlerts.length > 0 && <div className="space-y-2"><FlowAlertList alerts={summaryAlerts} c={c} stale={props.alertsStale}/></div>}
       <FlowTests tests={plan?.flow?.tests ?? []} c={c}/>
       <div className="space-y-4">{THERAPEUTIC_SECTION_KEYS.map(key => <div key={key} className="space-y-2">

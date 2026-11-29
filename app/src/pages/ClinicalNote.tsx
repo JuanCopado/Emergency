@@ -8,7 +8,8 @@ import { useFormat } from '../lib/useFormat';
 import TherapeuticPlanPanel from '../clinical-note/TherapeuticPlanPanel';
 import { EMPTY_FLOW_PREP, flowPrepCheck, type FlowDiagnosisStatus, type FlowPrep, type FlowResult } from '../clinical-note/TherapeuticFlowPanel';
 import type { TherapyPreview } from '../clinical-note/TherapeuticPlanPanel';
-import { applyFlowProposal, flowRequestSnapshot, isCurrentFlowResponse } from '../clinical-note/therapeuticFlow';
+import TestsCalculationPanel, { type TestsCalcState } from '../clinical-note/TestsCalculationPanel';
+import { applyFlowProposal, applyReviewedTestNote, flowRequestSnapshot, isCurrentFlowResponse, noteRequestSnapshot } from '../clinical-note/therapeuticFlow';
 import FreeTextWorkspace from '../clinical-note/FreeTextWorkspace';
 import { useTextWorkspaceCopy } from '../clinical-note/textWorkspaceCopy';
 import type { NoteField } from '../clinical-note/textStructuring';
@@ -30,6 +31,8 @@ import {
   getTherapyCatalog,
   generateTherapeuticFlow,
   previewTherapeuticFlow,
+  prepareTestCalculation,
+  calculateReviewedTest,
   validateTherapeuticPlan,
   ClinicalApiResponseError,
 } from '../clinical-note/api';
@@ -44,6 +47,9 @@ import type {
   TherapyContext,
   FlowDiagnosis,
   FlowFacts,
+  ReviewedTestResult,
+  ReviewedTestValues,
+  TestReportReference,
   TherapeuticFlowRequest,
   TherapySelection,
 } from '../clinical-note/types';
@@ -158,6 +164,16 @@ function ClinicalNoteEditor(){
  // The server preview is bound to the note snapshot it was requested for; it is kept, marked obsolete, after edits.
  const [therapyPreview,setTherapyPreview]=useState<TherapyPreview|null>(null);
  const latestPreviewSnapshot=useRef<()=>string|null>(()=>null);
+ // TESTS → anion-gap state. Transient: a prepared candidate is bound to the note snapshot it came from.
+ const [testsSelected,setTestsSelected]=useState<TestReportReference|null>(null);
+ const [testsCandidate,setTestsCandidate]=useState<TestsCalcState|null>(null);
+ const [testsResult,setTestsResult]=useState<ReviewedTestResult|null>(null);
+ const [testsResultRevision,setTestsResultRevision]=useState(-1);
+ const [testsIssues,setTestsIssues]=useState<string[]>([]);
+ const [testsError,setTestsError]=useState<string|null>(null);
+ const [testsBusy,setTestsBusy]=useState(false);
+ const testsRequestId=useRef(0);
+ const latestNoteSnapshot=useRef<()=>string|null>(()=>null);
  const [therapyCatalog,setTherapyCatalog]=useState<TherapyCatalogEntry[]>([]);
  const [therapyCatalogRequested,setTherapyCatalogRequested]=useState(false);
  const [therapyCatalogError,setTherapyCatalogError]=useState(false);
@@ -331,9 +347,11 @@ function ClinicalNoteEditor(){
    // A diagnosis is sent only with its catalogue module; a free label alone is not a referenced diagnosis.
    const diagnosis:FlowDiagnosis|undefined=selection.label.trim()&&selection.module_id?{label:selection.label.trim(),module_id:selection.module_id,status:flowDiagnosisStatus,origin:selection.selection==='diagnostic'?'episode':'direct'}:undefined;
    const prepFacts=prepVisibleFor(query)?flowPrepCheck(flowPrep).facts:undefined;
+   // P1: the physician's explicit status and the entry origin are always sent; the module is resolved by the service.
+   const diagnosisOrigin:'direct'|'episode'=selection.selection==='diagnostic'?'episode':'direct';
    // Only what the physician already recorded. An empty allergy list is "reviewed_none" only after the review checkbox.
    const recordedFacts:FlowFacts={allergy_status:lines(allergies).length?'documented':therapyAllergiesReviewed?'reviewed_none':'unknown',medication_status:lines(meds).length?'documented':'unknown'};
-   return {note:buildNote(),intent:{query:query.trim()||undefined,diagnosis},context:therapyContext,facts:{...recordedFacts,...(prepFacts??{})}};
+   return {note:buildNote(),intent:{query:query.trim()||undefined,diagnosis,diagnosis_status:flowDiagnosisStatus,diagnosis_origin:diagnosisOrigin},context:therapyContext,facts:{...recordedFacts,...(prepFacts??{})}};
  }
  // Responses are compared with the request as it is now, not with a closure captured when the request was sent.
  latestFlowRequest.current=(query:string)=>{try{return buildFlowRequest(query);}catch{return null;}};
@@ -346,7 +364,56 @@ function ClinicalNoteEditor(){
  const flowCanApply=Boolean(flowResult&&!flowStale&&!flowResult.response.blocked&&flowResult.response.plan&&therapyBusy===null);
  // Alerts were computed for one case and one text: any later change makes them need re-evaluation.
  const therapyEdited=Boolean(therapeuticPlan&&THERAPEUTIC_SECTION_KEYS.some(key=>therapeuticPlan.sections[key]!==therapyOriginalSections?.[key]));
- const therapyAlertsStale=Boolean(therapeuticPlan&&(!therapyCaseCurrent||therapyEdited));
+ // P2: alerts are stale only when the case/context changed. A free-text edit leaves them as computed for the generated text,
+ // and a current manual review of this version is never presented as missing.
+ const therapyAlertsStale=Boolean(therapeuticPlan&&!therapyCaseCurrent);
+ const therapyAlertsEdited=Boolean(therapeuticPlan&&therapyCaseCurrent&&therapyEdited);
+ latestNoteSnapshot.current=()=>{try{return noteRequestSnapshot(buildNote());}catch{return null;}};
+ const testsCandidateCurrent=Boolean(testsCandidate&&testsCandidate.snapshot===latestNoteSnapshot.current());
+ const testsResultCurrent=Boolean(testsResult&&testsResultRevision===noteRevision.current);
+ // Prepare: the service reads the chosen report of this note; the result is bound to the note snapshot it came from.
+ async function prepareTests(report:TestReportReference){
+   const requestId=++testsRequestId.current;
+   setTestsSelected(report);setTestsCandidate(null);setTestsResult(null);setTestsIssues([]);setTestsError(null);
+   let note:ClinicalNotePayload;
+   try{note=buildNote();}catch(error){setTestsError(error instanceof Error?error.message:therapyCopy.errorValidate);return;}
+   const snapshot=noteRequestSnapshot(note);
+   const stillCurrent=()=>active.current&&requestId===testsRequestId.current&&latestNoteSnapshot.current()===snapshot;
+   setTestsBusy(true);
+   try{
+     const response=await prepareTestCalculation(note,report);
+     if(!stillCurrent()) return;
+     if(response.blocked||!response.candidate){setTestsIssues(response.issues.map(issue=>issue.message));return;}
+     setTestsCandidate({report,candidate:response.candidate,snapshot});
+   }catch(error){if(stillCurrent())setTestsError(connectionErrorMessage(error,ui)??(error instanceof Error?error.message:therapyCopy.errorValidate));}
+   finally{if(requestId===testsRequestId.current)setTestsBusy(false);}
+ }
+ // Calculate: applied only if the note is still the one the candidate was prepared from. Only complementary_tests may change.
+ async function calculateTests(values:ReviewedTestValues|undefined){
+   const state=testsCandidate;
+   if(!state) return;
+   const requestId=++testsRequestId.current;
+   let note:ClinicalNotePayload;
+   try{note=buildNote();}catch(error){setTestsError(error instanceof Error?error.message:therapyCopy.errorValidate);return;}
+   const snapshot=noteRequestSnapshot(note);
+   if(snapshot!==state.snapshot){setTestsError(therapyCopy.testsCalcStale);return;}
+   const stillCurrent=()=>active.current&&requestId===testsRequestId.current&&latestNoteSnapshot.current()===snapshot;
+   setTestsBusy(true);setTestsError(null);setTestsIssues([]);
+   try{
+     const response=await calculateReviewedTest(note,state.candidate,{confirmed:true,...(values?{values}:{})});
+     if(!stillCurrent()) return;
+     const applied=applyReviewedTestNote(note,snapshot,response);
+     if(!applied||!response.result){setTestsIssues(response.issues.map(issue=>issue.message));return;}
+     if(noteRequestSnapshot({...applied,complementary_tests:note.complementary_tests})!==snapshot){setTestsError(therapyCopy.flowIncompatible);return;}
+     setReports(applied.complementary_tests);
+     // The new report changes the context: the previous receipt is revoked; the edited treatment is kept.
+     touch();
+     setTestsResult(response.result);
+     setTestsResultRevision(noteRevision.current);
+     setTestsCandidate(null);
+   }catch(error){if(stillCurrent())setTestsError(connectionErrorMessage(error,ui)??(error instanceof Error?error.message:therapyCopy.errorValidate));}
+   finally{if(requestId===testsRequestId.current)setTestsBusy(false);}
+ }
  latestPreviewSnapshot.current=()=>{try{return therapyReviewSnapshot(buildNote());}catch{return null;}};
  const previewCurrent=Boolean(therapyPreview&&!therapyPreview.error&&therapyPreview.snapshot===latestPreviewSnapshot.current());
  // Server preview: the same note-to-sections source as Word/PDF. The client never composes or serialises the text.
@@ -648,6 +715,9 @@ function ClinicalNoteEditor(){
    </section>}
 
    {tab==='mcdt'&&<section className="space-y-4">
+    <TestsCalculationPanel reports={reports} selected={testsSelected} onSelect={report=>void prepareTests(report)}
+      state={testsCandidate} stateCurrent={testsCandidateCurrent} busy={testsBusy} issues={testsIssues} error={testsError}
+      onCalculate={values=>void calculateTests(values)} result={testsResult} resultCurrent={testsResultCurrent}/>
     <div className={card}><h2 className="text-lg font-bold">{ui("Adicionar MCDT")}</h2><div className="mt-3 flex flex-wrap gap-2">{mcdtKinds.map(k=><button key={k} aria-pressed={draftKind===k} className={`btn ${draftKind===k?'btn-primary':'btn-ghost'}`} onClick={()=>setDraftKind(k)}>+ {ui(k)}</button>)}</div>
       <div className="mt-4 grid gap-3">
       {r51PrototypeEnabled()?(EntryOverride?<Suspense fallback={null}><EntryOverride busy={busy} ui={ui} language={i18n.resolvedLanguage ?? 'es'} onConfirm={(file,kind)=>void onUpload(file,kind)}/></Suspense>:<ModalityEntry busy={busy} ui={ui} language={i18n.resolvedLanguage ?? 'es'} onConfirm={(file,kind)=>void onUpload(file,kind)}/>):<label className="min-w-0 rounded-xl border border-dashed border-border p-4"><span className="label">{ui("Upload clínico")}</span><input aria-label={ui("Upload clínico")} className="w-full max-w-full" type="file" disabled={busy} accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.csv,.json,.xml,.dcm" onChange={e=>void onUpload(e.target.files?.[0])}/><span className="mt-2 block text-xs text-muted">{uploadName?ui("Ficheiro selecionado: ")+uploadName:ui("O original não é guardado nem incorporado no relatório por defeito.")}</span></label>}
@@ -722,7 +792,7 @@ function ClinicalNoteEditor(){
         prep:flowPrep,onPrep:setFlowPrep,prepVisible:prepVisibleFor(flowQuery),
         result:flowResult,stale:flowStale,currentPlan:therapeuticPlan,canApply:flowCanApply,applyReplaces:Boolean(therapeuticPlan),
         onApply:()=>{if(flowResult)applyFlowResult(flowResult);}}}
-      alertsStale={therapyAlertsStale}
+      alertsStale={therapyAlertsStale} alertsEdited={therapyAlertsEdited}
       preview={therapyPreview} previewCurrent={previewCurrent} onPreview={()=>void previewExport()}
       selection={therapySelection} catalog={therapyCatalog} catalogError={therapyCatalogError}
       onSelection={changeTherapySelection} weight={therapyWeight} weightInvalid={therapyWeightInvalid}
