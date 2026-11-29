@@ -1,3 +1,4 @@
+import referencesChrome from '../pages/referencesChrome.locales.json';
 import { fireEvent, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { useLocation } from 'react-router-dom';
@@ -33,8 +34,9 @@ it.each([
 ])('restores all procedure filters and focus in %s while preserving canonical Spanish context', async (lang, heading, reset) => {
   await renderAt('/procedures', [{ path: '/procedures', element: <Procedures /> }], lang);
   const input = screen.getByRole('searchbox');
-  const family = screen.getByRole('combobox', { name: 'Familia' });
-  const level = screen.getByRole('combobox', { name: 'Nivel' });
+  const chrome = referencesChrome[lang as 'en' | 'pt' | 'zh'].procedures;
+  const family = screen.getByRole('combobox', { name: chrome.family });
+  const level = screen.getByRole('combobox', { name: chrome.level });
   const procedure = canonicalProcedures[0];
   if (!procedure) throw new Error('The canonical procedure catalog must not be empty');
   fireEvent.change(family, { target: { value: procedure.family } });
@@ -46,7 +48,8 @@ it.each([
   expect(input).toHaveValue('');
   expect(family).toHaveValue('');
   expect(level).toHaveValue('');
-  expect(screen.getByRole('status')).toHaveTextContent(`${canonicalProcedures.length} procedimientos`);
-  expect(screen.getByRole('heading', { level: 1 }).closest('[lang]')).toHaveAttribute('lang', 'es');
-  expect(screen.getByText(/YELLOW: revisión clínica pendiente/)).toBeVisible();
+  expect(screen.getByRole('status')).toHaveTextContent(`${canonicalProcedures.length} ${chrome.count}`);
+  expect(screen.getByRole('heading', { level: 1, name: chrome.title }).closest('[lang]')).toHaveAttribute('lang', document.documentElement.lang);
+  expect(screen.getByText(chrome.summary)).toBeVisible();
+  expect(screen.getAllByRole('link').find(link => link.getAttribute('href')?.startsWith('/procedures/PROC-'))?.closest('[lang]')).toHaveAttribute('lang', 'es');
 });

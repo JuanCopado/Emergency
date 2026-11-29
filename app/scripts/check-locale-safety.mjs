@@ -82,8 +82,12 @@ try {
   assert.ok((await page.getByRole('alert').innerText()).includes('Canonical STOP'));
   assert.equal(await page.getByTestId('acute-export').count(),0);passed();
   await page.goto(`${url}procedures`);
-  await page.getByRole('heading',{level:1,name:'Procedimientos',exact:true}).waitFor();
-  assert.equal(await page.getByRole('heading',{level:1,name:'Procedimientos',exact:true}).evaluate(node=>node.closest('[lang]')?.lang),'es');passed();
+  const procChrome=JSON.parse(readFileSync(new URL('../src/pages/referencesChrome.locales.json',import.meta.url)))[lang].procedures;
+  // Labels follow the interface language; the canonical procedure rows stay Spanish and are marked lang="es".
+  const procHeading=page.getByRole('heading',{level:1,name:procChrome.title,exact:true});
+  await procHeading.waitFor();
+  assert.equal(await procHeading.evaluate(node=>node.closest('[lang]')?.lang===document.documentElement.lang),true);passed();
+  assert.equal(await page.locator('a[href^="/procedures/PROC-"]').first().evaluate(node=>node.closest('[lang]')?.lang),'es');passed();
   assert.deepEqual(errors,[]);passed();
   await context.close();console.log(`PASS ${lang}: canonical input, localized output, live language switch, privacy, age, acute result and export guards`);
  }
