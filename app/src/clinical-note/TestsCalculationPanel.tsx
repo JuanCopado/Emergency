@@ -9,7 +9,7 @@ import { useFormat } from '../lib/useFormat';
 /** A prepared candidate bound to the note snapshot it was prepared from. Its metadata is signed: it is never edited here. */
 export type TestsCalcState = { report: TestReportReference; candidate: TestCalculationCandidate; snapshot: string };
 export type TestFieldKey = string;
-export const TEST_CALCULATORS: TestCalculatorId[] = ['anion-gap', 'albumin-corrected-anion-gap', 'delta-ratio', 'corrected-sodium-glucose', 'corrected-calcium', 'effective-osmolality', 'calculated-osmolality', 'winter-pco2', 'cockcroft-gault', 'ckd-epi-2021', 'qtc-bazett', 'qtc-fridericia', 'free-water-deficit', 'bedside-schwartz', 'pao2-fio2', 'maddrey-formula'];
+export const TEST_CALCULATORS: TestCalculatorId[] = ['anion-gap', 'albumin-corrected-anion-gap', 'delta-ratio', 'corrected-sodium-glucose', 'corrected-calcium', 'effective-osmolality', 'calculated-osmolality', 'winter-pco2', 'cockcroft-gault', 'ckd-epi-2021', 'qtc-bazett', 'qtc-fridericia', 'free-water-deficit', 'bedside-schwartz', 'pao2-fio2', 'maddrey-formula', 'fena', 'feurea', 'aa-gradient', 'meld-na-formula'];
 const FIELD_COPY: Record<'es' | 'en' | 'pt' | 'zh', typeof fieldCopy.es> = fieldCopy;
 type Draft = { token: string; values: Partial<Record<TestFieldKey, string>>; confirmed: boolean };
 const fieldUnit = (field: TestFieldCandidate) => field.unit === undefined ? 'mmol/L' : field.unit;

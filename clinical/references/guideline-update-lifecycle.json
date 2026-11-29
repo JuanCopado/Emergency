@@ -1,0 +1,189 @@
+{
+  "schema": "emergency.guideline-update-lifecycle.v1",
+  "source": "Gemini delivery guideline_update_lifecycle_rules_v1 (A12), adopted as a registry of rules and states; it contains no detected publication and no monitoring result.",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "lifecycle_states": [
+    {
+      "state": "publication_detected",
+      "label_es": "Publicación nueva detectada",
+      "badge_tone": "info_warning",
+      "mutates_clinical_content": false,
+      "mutates_last_checked": false,
+      "invalidates_validated_plans": false,
+      "allowed_next_states": [
+        "pertinent_change_under_review",
+        "no_change_required_archived"
+      ],
+      "required_metadata": [
+        "source_id",
+        "detected_publication_title",
+        "publication_date",
+        "persistent_id_or_url",
+        "detection_method",
+        "affected_modules"
+      ]
+    },
+    {
+      "state": "pertinent_change_under_review",
+      "label_es": "Cambio pertinente pendiente de revisión",
+      "badge_tone": "warning_action_required",
+      "mutates_clinical_content": false,
+      "mutates_last_checked": false,
+      "invalidates_validated_plans": false,
+      "flags_active_proposals_for_review": true,
+      "allowed_next_states": [
+        "update_incorporated",
+        "no_change_required_archived"
+      ],
+      "required_metadata": [
+        "source_id",
+        "reviewer_role",
+        "verified_locator",
+        "delta_summary_es",
+        "affected_modules",
+        "affected_rules",
+        "requires_owner_clinical_decision"
+      ]
+    },
+    {
+      "state": "update_incorporated",
+      "label_es": "Actualización incorporada",
+      "badge_tone": "incorporated_versioned",
+      "mutates_clinical_content": true,
+      "mutates_last_checked": true,
+      "requires_human_owner_approval_for_material_clinical_change": true,
+      "preserves_prior_validated_versions": true,
+      "invalidates_dependent_active_proposals": true,
+      "preserves_clinician_edits_on_invalidation": true,
+      "required_metadata": [
+        "source_id",
+        "new_version",
+        "incorporated_utc",
+        "owner_decision_ref",
+        "previous_version_id",
+        "diff_summary_es"
+      ]
+    },
+    {
+      "state": "no_change_required_archived",
+      "label_es": "Revisada sin cambio operativo",
+      "badge_tone": "neutral",
+      "mutates_clinical_content": false,
+      "mutates_last_checked": false,
+      "required_metadata": [
+        "source_id",
+        "reviewed_utc",
+        "rationale_es"
+      ]
+    },
+    {
+      "state": "monitoring_unavailable_or_not_run",
+      "label_es": "Vigilancia automática no activa / no ejecutada",
+      "badge_tone": "neutral_explicit_limit",
+      "mutates_clinical_content": false,
+      "mutates_last_checked": false,
+      "ui_rule_es": "Mostrar siempre la última fecha de comprobación realmente registrada junto con el aviso explícito de que no existe un monitor automático periódico activo."
+    }
+  ],
+  "hard_governance_rules": [
+    "Detectar una publicación (publication_detected) NUNCA altera automáticamente dosis, contratos, reglas de alerta ni la fecha last_checked.",
+    "Ningún tratamiento ya validado en pantalla cambia silenciosamente ante una novedad de fuente; el plan anterior permanece íntegro y trazable con su versión de fuente original.",
+    "Solo cuando un cambio pertinente se confirma (pertinent_change_under_review o update_incorporated), el sistema identifica las propuestas activas dependientes y solicita nueva revisión conservando clinician_edits.",
+    "Prohibido inventar fechas de comprobación o mostrar un indicador de 'vigilancia al día' cuando no se haya ejecutado ninguna comprobación real.",
+    "Los 5 residuales históricos (ACEP 2023, AAD 2019, IFEM 2014 Tabla I 25 glifos, y 2 contextos del consenso único HRS 2026) y las 6 incidencias CDC/WSES en cuarentena mantienen sus bloqueos explícitos; una fuente equivalente no marca como leído el original exacto."
+  ],
+  "source_dependency_registry": [
+    {
+      "source_id": "ESC-HF-2021-2023",
+      "current_status": "DRAFT_SELF_REVIEW_NOT_ADMITTED",
+      "affected_modules": [
+        "tx-eap-acute-pulmonary-edema-adult"
+      ],
+      "affected_rules": [
+        "CONF-01",
+        "ALR-EAP-VASODILATOR-SBP-CONTRA",
+        "ALR-EAP-FURO-RATE-RENAL"
+      ]
+    },
+    {
+      "source_id": "ESC-ACS-2023",
+      "current_status": "DRAFT_SELF_REVIEW_NOT_ADMITTED",
+      "affected_modules": [
+        "tx-stemi-acute-phase-adult"
+      ],
+      "affected_rules": [
+        "CONF-01",
+        "CONF-03",
+        "ALR-STEMI-PRASUGREL-STROKE-AGE-WEIGHT",
+        "ALR-STEMI-ELDERLY-FIBRINOLYSIS",
+        "ALR-STEMI-OAC-PARENTERAL-CHECK"
+      ]
+    },
+    {
+      "source_id": "CIMA-AEMPS-ISOPRENALINE-47131-91119",
+      "current_status": "OWNER_DECISION_CONSTRAINED",
+      "affected_modules": [
+        "FAM-01-BRADYCARDIA-ISOPRENALINE"
+      ],
+      "affected_rules": [
+        "CONF-04",
+        "ALR-ISO-SALT-MIX",
+        "ALR-ISO-CONTRA-ISCHEMIA-ARRHYTHMIA"
+      ]
+    },
+    {
+      "source_id": "CIMA-AEMPS-GTN-57127-INFOMED-PT",
+      "current_status": "PENDING_INFOMED_PT_VALIDITY",
+      "affected_modules": [
+        "FAM-05-HYPERTENSIVE-IV",
+        "tx-eap-acute-pulmonary-edema-adult"
+      ],
+      "affected_rules": [
+        "CONF-02"
+      ]
+    },
+    {
+      "source_id": "HISTORICAL-RESIDUALS-ACEP-AAD-IFEM-HRS2026",
+      "current_status": "BLOCKED_NO_NEW_AUTHORIZED_SOURCE",
+      "affected_modules": [
+        "pocus",
+        "dermatology-ethics",
+        "device-complications (/module_lots/7/cases/1 y 3)"
+      ],
+      "affected_rules": [
+        "NO_SILENT_SUBSTITUTION_FOR_ORIGINAL_READ"
+      ]
+    },
+    {
+      "source_id": "QUARANTINED-CDC-TETANUS-WSES-SSTI",
+      "current_status": "DOCUMENTED_EDITORIAL_QUARANTINE",
+      "affected_modules": [
+        "FAM-06-SEPSIS-SSTI-TETANUS"
+      ],
+      "affected_rules": [
+        "CONF-06",
+        "NO_SILENT_DOSE_MUTATION"
+      ]
+    }
+  ],
+  "ui_contract": {
+    "banner_placement": "Resumen no intrusivo en cabecera de módulo/plan afectado + detalle completo en el cajón desplegable de procedencia.",
+    "required_actions_when_pertinent_change": [
+      "Ver diferencias de fuente",
+      "Mantener versión validada actual (con trazabilidad de fuente previa)",
+      "Reevaluar propuesta conservando ediciones del médico"
+    ],
+    "forbidden_ui_behaviors": [
+      "Auto-aplicar nueva pauta sobre borrador/plan validado",
+      "Mostrar 'Monitorización activa' sin backend de monitorización real",
+      "Renovar fecha last_checked al editar textos UI"
+    ]
+  },
+  "events": [],
+  "monitoring": {
+    "automatic_monitor_active": false,
+    "last_automatic_run": null,
+    "note_es": "No existe un monitor automático periódico de fuentes. Las fechas mostradas son las comprobaciones documentadas en el registro de evidencia; ninguna es una ejecución de vigilancia."
+  }
+}

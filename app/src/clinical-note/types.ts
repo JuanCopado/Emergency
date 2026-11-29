@@ -128,7 +128,7 @@ export type TherapeuticFlowRequest = {note:ClinicalNotePayload;intent:{query?:st
 export type TherapeuticFlowResponse = {blocked:boolean;issues:TherapyIssue[];plan:TherapeuticPlan|null;flow:TherapeuticFlow;context_note?:ClinicalNotePayload};
 export type TestReportReference={bucket:'laboratory'|'blood_gas'|'other';index:number};
 export type TestCandidateMatch={raw:string;value:number|null;unit:string|null;start:number;end:number};
-export type TestCalculatorId='anion-gap'|'albumin-corrected-anion-gap'|'delta-ratio'|'corrected-sodium-glucose'|'corrected-calcium'|'effective-osmolality'|'calculated-osmolality'|'winter-pco2'|'cockcroft-gault'|'ckd-epi-2021'|'qtc-bazett'|'qtc-fridericia'|'free-water-deficit'|'bedside-schwartz'|'pao2-fio2'|'maddrey-formula';
+export type TestCalculatorId='anion-gap'|'albumin-corrected-anion-gap'|'delta-ratio'|'corrected-sodium-glucose'|'corrected-calcium'|'effective-osmolality'|'calculated-osmolality'|'winter-pco2'|'cockcroft-gault'|'ckd-epi-2021'|'qtc-bazett'|'qtc-fridericia'|'free-water-deficit'|'bedside-schwartz'|'pao2-fio2'|'maddrey-formula'|'fena'|'feurea'|'aa-gradient'|'meld-na-formula';
 /** unit/kind/options come from the service; a candidate without them is read as a number in mmol/L (anion gap). */
 export type TestFieldCandidate={state:'single'|'missing'|'ambiguous'|'unsupported_unit';matches:TestCandidateMatch[];unit?:string|null;kind?:'number'|'choice';options?:string[]|null};
 export type TestCalculationCandidate={schema_version:'1.0';calculator:TestCalculatorId;report:TestReportReference;

@@ -17,7 +17,11 @@
       "free-water-deficit": "Déficit de agua libre",
       "bedside-schwartz": "Filtrado pediátrico (Schwartz a pie de cama)",
       "pao2-fio2": "Cociente PaO₂/FiO₂",
-      "maddrey-formula": "Función discriminante de Maddrey"
+      "maddrey-formula": "Función discriminante de Maddrey",
+      "fena": "Excreción fraccional de sodio (FENa)",
+      "feurea": "Excreción fraccional de urea (FEurea)",
+      "aa-gradient": "Gradiente alveolo-arterial de O₂",
+      "meld-na-formula": "MELD-Na (ecuación heredada)"
     },
     "fields": {
       "Na": "Sodio",
@@ -40,14 +44,30 @@
       "FiO2": "FiO₂ (fracción 0,21 a 1)",
       "bilirubin": "Bilirrubina",
       "PT_patient": "Tiempo de protrombina del paciente (s)",
-      "PT_control": "Tiempo de protrombina control del laboratorio (s)"
+      "PT_control": "Tiempo de protrombina control del laboratorio (s)",
+      "UNa": "Sodio urinario (mmol/L)",
+      "PNa": "Sodio plasmático (mmol/L)",
+      "UCr": "Creatinina urinaria (mg/dL)",
+      "PCr": "Creatinina plasmática (mg/dL)",
+      "UUrea": "Urea urinaria (mg/dL)",
+      "PUrea": "Urea plasmática (mg/dL)",
+      "PaCO2": "PaCO₂ (mmHg)",
+      "Patm": "Presión barométrica (mmHg)",
+      "PH2O": "Presión de vapor de agua (mmHg)",
+      "RQ": "Cociente respiratorio",
+      "INR": "INR",
+      "dialysis_last_7_days": "Diálisis en los últimos 7 días",
+      "legacy_acknowledged": "Ecuación heredada (vigente: MELD 3.0)"
     },
     "choices": {
       "female": "Mujer",
       "male": "Hombre",
       "arterial": "Arterial",
       "venous": "Venosa",
-      "": "Selecciona"
+      "": "Selecciona",
+      "no": "No",
+      "yes": "Sí",
+      "acknowledged": "Entiendo que es la ecuación heredada"
     },
     "reviewerOnly": "Lo introduce el médico; no se lee del informe ni se deduce de la nota.",
     "unit": "unidad",
@@ -72,7 +92,11 @@
       "free-water-deficit": "Free water deficit",
       "bedside-schwartz": "Pediatric eGFR (bedside Schwartz)",
       "pao2-fio2": "PaO₂/FiO₂ ratio",
-      "maddrey-formula": "Maddrey discriminant function"
+      "maddrey-formula": "Maddrey discriminant function",
+      "fena": "Fractional excretion of sodium (FENa)",
+      "feurea": "Fractional excretion of urea (FEurea)",
+      "aa-gradient": "Alveolar-arterial O₂ gradient",
+      "meld-na-formula": "MELD-Na (legacy equation)"
     },
     "fields": {
       "Na": "Sodium",
@@ -95,14 +119,30 @@
       "FiO2": "FiO₂ (fraction 0.21 to 1)",
       "bilirubin": "Bilirubin",
       "PT_patient": "Patient prothrombin time (s)",
-      "PT_control": "Laboratory control prothrombin time (s)"
+      "PT_control": "Laboratory control prothrombin time (s)",
+      "UNa": "Urine sodium (mmol/L)",
+      "PNa": "Plasma sodium (mmol/L)",
+      "UCr": "Urine creatinine (mg/dL)",
+      "PCr": "Plasma creatinine (mg/dL)",
+      "UUrea": "Urine urea (mg/dL)",
+      "PUrea": "Plasma urea (mg/dL)",
+      "PaCO2": "PaCO₂ (mmHg)",
+      "Patm": "Barometric pressure (mmHg)",
+      "PH2O": "Water vapour pressure (mmHg)",
+      "RQ": "Respiratory quotient",
+      "INR": "INR",
+      "dialysis_last_7_days": "Dialysis in the last 7 days",
+      "legacy_acknowledged": "Legacy equation (current: MELD 3.0)"
     },
     "choices": {
       "female": "Female",
       "male": "Male",
       "arterial": "Arterial",
       "venous": "Venous",
-      "": "Select"
+      "": "Select",
+      "no": "No",
+      "yes": "Yes",
+      "acknowledged": "I understand this is the legacy equation"
     },
     "reviewerOnly": "Entered by the physician; not read from the report nor inferred from the note.",
     "unit": "unit",
@@ -127,7 +167,11 @@
       "free-water-deficit": "Défice de água livre",
       "bedside-schwartz": "Filtrado pediátrico (Schwartz à cabeceira)",
       "pao2-fio2": "Rácio PaO₂/FiO₂",
-      "maddrey-formula": "Função discriminante de Maddrey"
+      "maddrey-formula": "Função discriminante de Maddrey",
+      "fena": "Excreção fracionada de sódio (FENa)",
+      "feurea": "Excreção fracionada de ureia (FEureia)",
+      "aa-gradient": "Gradiente alvéolo-arterial de O₂",
+      "meld-na-formula": "MELD-Na (equação legada)"
     },
     "fields": {
       "Na": "Sódio",
@@ -150,14 +194,30 @@
       "FiO2": "FiO₂ (fração 0,21 a 1)",
       "bilirubin": "Bilirrubina",
       "PT_patient": "Tempo de protrombina do doente (s)",
-      "PT_control": "Tempo de protrombina controlo do laboratório (s)"
+      "PT_control": "Tempo de protrombina controlo do laboratório (s)",
+      "UNa": "Sódio urinário (mmol/L)",
+      "PNa": "Sódio plasmático (mmol/L)",
+      "UCr": "Creatinina urinária (mg/dL)",
+      "PCr": "Creatinina plasmática (mg/dL)",
+      "UUrea": "Ureia urinária (mg/dL)",
+      "PUrea": "Ureia plasmática (mg/dL)",
+      "PaCO2": "PaCO₂ (mmHg)",
+      "Patm": "Pressão barométrica (mmHg)",
+      "PH2O": "Pressão de vapor de água (mmHg)",
+      "RQ": "Quociente respiratório",
+      "INR": "INR",
+      "dialysis_last_7_days": "Diálise nos últimos 7 dias",
+      "legacy_acknowledged": "Equação legada (atual: MELD 3.0)"
     },
     "choices": {
       "female": "Mulher",
       "male": "Homem",
       "arterial": "Arterial",
       "venous": "Venosa",
-      "": "Selecione"
+      "": "Selecione",
+      "no": "Não",
+      "yes": "Sim",
+      "acknowledged": "Compreendo que é a equação legada"
     },
     "reviewerOnly": "Introduzido pelo médico; não é lido do relatório nem deduzido da nota.",
     "unit": "unidade",
@@ -182,7 +242,11 @@
       "free-water-deficit": "自由水缺失量",
       "bedside-schwartz": "儿童 eGFR（床旁 Schwartz）",
       "pao2-fio2": "PaO₂/FiO₂ 比值",
-      "maddrey-formula": "Maddrey 判别函数"
+      "maddrey-formula": "Maddrey 判别函数",
+      "fena": "钠排泄分数 (FENa)",
+      "feurea": "尿素排泄分数 (FEurea)",
+      "aa-gradient": "肺泡-动脉氧梯度",
+      "meld-na-formula": "MELD-Na（旧版公式）"
     },
     "fields": {
       "Na": "钠",
@@ -205,14 +269,30 @@
       "FiO2": "FiO₂（0.21 至 1 的分数）",
       "bilirubin": "胆红素",
       "PT_patient": "患者凝血酶原时间（s）",
-      "PT_control": "实验室对照凝血酶原时间（s）"
+      "PT_control": "实验室对照凝血酶原时间（s）",
+      "UNa": "尿钠 (mmol/L)",
+      "PNa": "血浆钠 (mmol/L)",
+      "UCr": "尿肌酐 (mg/dL)",
+      "PCr": "血浆肌酐 (mg/dL)",
+      "UUrea": "尿尿素 (mg/dL)",
+      "PUrea": "血浆尿素 (mg/dL)",
+      "PaCO2": "PaCO₂ (mmHg)",
+      "Patm": "大气压 (mmHg)",
+      "PH2O": "水蒸气压 (mmHg)",
+      "RQ": "呼吸商",
+      "INR": "INR",
+      "dialysis_last_7_days": "近 7 天内透析",
+      "legacy_acknowledged": "旧版公式（现行：MELD 3.0）"
     },
     "choices": {
       "female": "女",
       "male": "男",
       "arterial": "动脉",
       "venous": "静脉",
-      "": "请选择"
+      "": "请选择",
+      "no": "否",
+      "yes": "是",
+      "acknowledged": "我了解这是旧版公式"
     },
     "reviewerOnly": "由医生填写；不从报告读取，也不从记录推断。",
     "unit": "单位",

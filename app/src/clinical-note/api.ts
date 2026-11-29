@@ -172,3 +172,10 @@ export function downloadBlob(filename:string,blob:Blob){
   a.href=url;a.download=filename;a.click();
   setTimeout(()=>URL.revokeObjectURL(url),0);
 }
+
+export type GuidelineLifecycle={schema:string;monitoring:{automatic_monitor_active:boolean;state:string;documented_checks:{last_global_review:string|null;latest_module_check:string|null}};
+  events:unknown[];pending_review_events:unknown[];dependencies:{source_id:string;current_status:string;affected_modules:string[];affected_rules:string[]}[];
+  clinical_content_mutated:boolean;last_checked_mutated:boolean};
+export async function getGuidelineLifecycle(language:'es'|'en'|'pt'|'zh'){
+  return postJson<GuidelineLifecycle>('/api/clinical-note/guidelines/lifecycle',{language});
+}

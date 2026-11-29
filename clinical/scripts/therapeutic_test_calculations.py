@@ -2,7 +2,7 @@
 
 Connected formulas (all from clinical/calculators/registry.json, evaluated by clinical_calculator.calculate):
 anion-gap, albumin-corrected-anion-gap, delta-ratio, corrected-sodium-glucose, corrected-calcium,
-effective-osmolality, calculated-osmolality, winter-pco2, cockcroft-gault, ckd-epi-2021, qtc-bazett, qtc-fridericia, free-water-deficit, bedside-schwartz, pao2-fio2, maddrey-formula.
+effective-osmolality, calculated-osmolality, winter-pco2, cockcroft-gault, ckd-epi-2021, qtc-bazett, qtc-fridericia, free-water-deficit, bedside-schwartz, pao2-fio2, maddrey-formula, fena, feurea, aa-gradient, meld-na-formula.
 Input contracts (accepted units, literal zero, reviewer-only fields) are declared in SPECS; the formulas are untouched.
 
 No OCR, clinical inference, unit guessing, remote service or new formula.
@@ -71,6 +71,23 @@ SPECS={
     "notes":["Requires an arterial sample confirmed by the reviewer; FiO2 is entered as a fraction (0.21 to 1)."]},
  "maddrey-formula":{"fields":[_f("bilirubin","mg/dL",nonzero=True),_f("PT_patient","s",nonzero=True,pattern=False),_f("PT_control","s",nonzero=True,pattern=False)],"compute":lambda x:canonical_calculate("maddrey-formula",{"PT_patient":x["PT_patient"],"PT_control":x["PT_control"],"bilirubin_mg_dL":x["bilirubin"]}),
     "notes":["The control prothrombin time must be the one stated by the originating laboratory; it is never assumed."]},
+ "fena":{"fields":[_f("UNa","mmol/L",nonzero=True,pattern=False),_f("PNa","mmol/L",nonzero=True,pattern=False),_f("UCr","mg/dL",nonzero=True,pattern=False),_f("PCr","mg/dL",nonzero=True,pattern=False)],
+    "compute":lambda x:canonical_calculate("fena",{"UNa":x["UNa"],"PNa":x["PNa"],"UCr":x["UCr"],"PCr":x["PCr"]}),
+    "notes":["Urine and plasma values are entered by the reviewer from the same paired samples, never read from one report where they could be confused; numerator and denominator share units by contract.","Diuretics and chronic kidney disease interfere with the interpretation; it is not evaluated here."]},
+ "feurea":{"fields":[_f("UUrea","mg/dL",nonzero=True,pattern=False),_f("PUrea","mg/dL",nonzero=True,pattern=False),_f("UCr","mg/dL",nonzero=True,pattern=False),_f("PCr","mg/dL",nonzero=True,pattern=False)],
+    "compute":lambda x:canonical_calculate("feurea",{"UUrea":x["UUrea"],"PUrea":x["PUrea"],"UCr":x["UCr"],"PCr":x["PCr"]}),
+    "notes":["Urine and plasma values are entered by the reviewer from the same paired samples; urea is accepted as urea in mg/dL, never as BUN.","Preferable to FENa when diuretics were given; interpretation is not evaluated here."]},
+ "aa-gradient":{"fields":[_f("PaO2","mmHg",nonzero=True),_f("PaCO2","mmHg",nonzero=True,pattern=False),_f("FiO2","fraction",nonzero=True,pattern=False),
+        _f("Patm","mmHg",nonzero=True,pattern=False),_f("PH2O","mmHg",pattern=False),_f("RQ","ratio",nonzero=True,pattern=False),_f("sample_type",kind="choice",options=("arterial",),pattern=False)],
+    "compute":lambda x:canonical_calculate("aa-gradient",{"PaO2_mmHg":x["PaO2"],"PaCO2_mmHg":x["PaCO2"],"FiO2_fraction":x["FiO2"],"Patm_mmHg":x["Patm"],"PH2O_mmHg":x["PH2O"],"RQ":x["RQ"]}),
+    "validate":lambda x:None if 0.21<=x["FiO2"]<=1 else (_ for _ in ()).throw(ValueError("FiO2 must be a fraction from 0.21 to 1; a percentage is never converted silently")),
+    "intermediate":lambda x:f"Alveolar PAO2 = {canonical_calculate('alveolar-o2',{'FiO2_fraction':x['FiO2'],'PaCO2_mmHg':x['PaCO2'],'Patm_mmHg':x['Patm'],'PH2O_mmHg':x['PH2O'],'RQ':x['RQ']})[0]:g} mmHg",
+    "notes":["Requires an arterial gas confirmed by the reviewer. Barometric pressure, water vapour pressure and respiratory quotient are entered explicitly; no default is assumed."]},
+ "meld-na-formula":{"fields":[_f("bilirubin","mg/dL",nonzero=True),_f("INR","ratio",nonzero=True,pattern=False),_f("Scr","mg/dL",nonzero=True),_f("Na","mmol/L",nonzero=True),
+        _f("dialysis_last_7_days",kind="choice",options=("no","yes"),pattern=False),_f("legacy_acknowledged",kind="choice",options=("acknowledged",),pattern=False)],
+    "compute":lambda x:canonical_calculate("meld-na-formula",{"bilirubin_mg_dL":x["bilirubin"],"INR":x["INR"],"creatinine_mg_dL":x["Scr"],"sodium_mmol_L":x["Na"],
+        "dialysis_twice_last_7_days":x["dialysis_last_7_days"]=="yes","legacy_meld_na_acknowledged":x["legacy_acknowledged"]=="acknowledged"}),
+    "notes":["Legacy MELD-Na equation (OPTN 9.1.D), calculated only after the reviewer acknowledges it is legacy; current OPTN adult allocation uses MELD 3.0, which this path does not calculate.","Dialysis status is declared by the reviewer; it is never inferred from the report."]},
  "qtc-bazett":{"fields":[_f("QT","ms",nonzero=True),_f("HR","bpm",nonzero=True)],"compute":lambda x:canonical_calculate("qtc-bazett",{"QT_s":x["QT"]/1000,"RR_s":60/x["HR"]}),
     "intermediate":lambda x:f"Declared conversions: QT {x['QT']:g} ms = {x['QT']/1000:g} s; RR = 60 / {x['HR']:g} bpm = {60/x['HR']:g} s","notes":["Manual or reviewed ECG measurement only; no automatic reading of an ECG image. A wide QRS limits the standard formula."]},
  "qtc-fridericia":{"fields":[_f("QT","ms",nonzero=True),_f("HR","bpm",nonzero=True)],"compute":lambda x:canonical_calculate("qtc-fridericia",{"QT_s":x["QT"]/1000,"RR_s":60/x["HR"]}),

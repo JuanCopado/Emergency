@@ -798,7 +798,11 @@
                 "free-water-deficit",
                 "bedside-schwartz",
                 "pao2-fio2",
-                "maddrey-formula"
+                "maddrey-formula",
+                "fena",
+                "feurea",
+                "aa-gradient",
+                "meld-na-formula"
               ]
             },
             "value": {
@@ -817,7 +821,9 @@
                 "ratio",
                 "L",
                 "points",
-                "mmHg"
+                "mmHg",
+                "percent",
+                "points (legacy MELD-Na; not current OPTN MELD 3.0)"
               ]
             },
             "inputs": {
@@ -886,6 +892,45 @@
                 },
                 "PT_control": {
                   "type": "number"
+                },
+                "UNa": {
+                  "type": "number"
+                },
+                "PNa": {
+                  "type": "number"
+                },
+                "UCr": {
+                  "type": "number"
+                },
+                "PCr": {
+                  "type": "number"
+                },
+                "UUrea": {
+                  "type": "number"
+                },
+                "PUrea": {
+                  "type": "number"
+                },
+                "PaCO2": {
+                  "type": "number"
+                },
+                "Patm": {
+                  "type": "number"
+                },
+                "PH2O": {
+                  "type": "number"
+                },
+                "RQ": {
+                  "type": "number"
+                },
+                "INR": {
+                  "type": "number"
+                },
+                "dialysis_last_7_days": {
+                  "type": "string"
+                },
+                "legacy_acknowledged": {
+                  "type": "string"
                 }
               },
               "additionalProperties": false
@@ -947,7 +992,20 @@
                   "FiO2",
                   "bilirubin",
                   "PT_patient",
-                  "PT_control"
+                  "PT_control",
+                  "UNa",
+                  "PNa",
+                  "UCr",
+                  "PCr",
+                  "UUrea",
+                  "PUrea",
+                  "PaCO2",
+                  "Patm",
+                  "PH2O",
+                  "RQ",
+                  "INR",
+                  "dialysis_last_7_days",
+                  "legacy_acknowledged"
                 ]
               },
               "maxItems": 200

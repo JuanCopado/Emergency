@@ -110,6 +110,33 @@ class ConnectedFormulaTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             attempt("pao2-fio2",{"FiO2":{"value":0.4,"unit":"fraction"},"sample_type":{"value":"venous","unit":None}})
 
+    def test_urinary_alveolar_and_legacy_meld_formulas_keep_their_canonical_restrictions(self):
+        n=lambda v,u:{"value":v,"unit":u}
+        vals=full("fena",UNa=n(20,"mmol/L"),PNa=n(140,"mmol/L"),UCr=n(100,"mg/dL"),PCr=n(1.0,"mg/dL"))
+        request=payload("fena");prepared=prepare(request)
+        self.assertTrue(all(row["state"]=="missing" for row in prepared["candidate"]["fields"].values()),"urine and plasma values are reviewer-only")
+        out=calculate({"note":request["note"],"candidate":prepared["candidate"],"review":{"confirmed":True,"values":vals}})
+        self.assertAlmostEqual(out["result"]["value"],canonical("fena",{"UNa":20,"PNa":140,"UCr":100,"PCr":1.0})[0])
+        zero=dict(vals,UCr=n(0,"mg/dL"))
+        with self.assertRaises(ValueError):calculate({"note":request["note"],"candidate":prepared["candidate"],"review":{"confirmed":True,"values":zero}})
+        with self.assertRaises(ValueError):calculate({"note":request["note"],"candidate":prepared["candidate"],"review":{"confirmed":True,"values":dict(vals,UNa=n(20,"mEq/L"))}})
+        request=payload("feurea");prepared=prepare(request)
+        values={"UUrea":n(300,"mg/dL"),"PUrea":n(30,"mg/dL"),"UCr":n(100,"mg/dL"),"PCr":n(1.0,"mg/dL")}
+        out=calculate({"note":request["note"],"candidate":prepared["candidate"],"review":{"confirmed":True,"values":values}})
+        self.assertAlmostEqual(out["result"]["value"],canonical("feurea",{"UUrea":300,"PUrea":30,"UCr":100,"PCr":1.0})[0])
+        request=payload("aa-gradient");prepared=prepare(request)
+        base={"PaO2":n(80,"mmHg"),"PaCO2":n(40,"mmHg"),"FiO2":n(0.21,"fraction"),"Patm":n(760,"mmHg"),"PH2O":n(47,"mmHg"),"RQ":n(0.8,"ratio"),"sample_type":n("arterial",None)}
+        out=calculate({"note":request["note"],"candidate":prepared["candidate"],"review":{"confirmed":True,"values":base}})
+        self.assertAlmostEqual(out["result"]["value"],canonical("aa-gradient",{"PaO2_mmHg":80,"PaCO2_mmHg":40,"FiO2_fraction":0.21,"Patm_mmHg":760,"PH2O_mmHg":47,"RQ":0.8})[0])
+        self.assertIn("Alveolar PAO2",out["note"]["complementary_tests"]["other"][-1]["findings"] if out["note"]["complementary_tests"]["other"] else str(out["note"]))
+        with self.assertRaises(ValueError):calculate({"note":request["note"],"candidate":prepared["candidate"],"review":{"confirmed":True,"values":dict(base,FiO2=n(21,"fraction"))}})
+        request=payload("meld-na-formula");prepared=prepare(request)
+        meld={"bilirubin":n(2,"mg/dL"),"INR":n(1.5,"ratio"),"Scr":n(1.2,"mg/dL"),"Na":n(130,"mmol/L"),"dialysis_last_7_days":n("no",None),"legacy_acknowledged":n("acknowledged",None)}
+        out=calculate({"note":request["note"],"candidate":prepared["candidate"],"review":{"confirmed":True,"values":meld}})
+        self.assertEqual(out["result"]["value"],21)
+        self.assertIn("legacy",out["result"]["unit"])
+        with self.assertRaises(ValueError):calculate({"note":request["note"],"candidate":prepared["candidate"],"review":{"confirmed":True,"values":dict(meld,legacy_acknowledged=n("no",None))}})
+
     def test_units_are_never_converted_or_guessed(self):
         text=TEXT.replace("Glucose 500 mg/dL","Glucose 27.7 mmol/L")
         prepared=prepare(payload("corrected-sodium-glucose",text))
