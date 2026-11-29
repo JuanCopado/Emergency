@@ -34,7 +34,7 @@ class TherapeuticFlowTests(unittest.TestCase):
 
     def test_fast_negated_and_conflicting_entities_are_not_applied(self):
         negated=recognize("perfusión de adrenalina, sin isoprenalina, BAV completo, 80 años")
-        self.assertIsNone(negated["drug"]);self.assertTrue(negated["unknown_drug_request"])
+        self.assertEqual(negated["drug"],"adrenaline");self.assertFalse(negated["supported_flow"])
         unknown_weight=recognize("perfusión de isoprenalina, BAV completo, 80 años, peso desconocido, no 80 kg")
         self.assertIsNone(unknown_weight["weight_kg"])
         self.assertEqual(unknown_weight["age_years"],80)
@@ -45,6 +45,14 @@ class TherapeuticFlowTests(unittest.TestCase):
             r=request("adult-arrhythmias");r["intent"]["query"]=query
             result=generate(r);self.assertTrue(result["blocked"])
             self.assertEqual(result["issues"][0]["code"],"FLOW_ENTITIES_AMBIGUOUS")
+
+    def test_known_medication_catalog_is_not_hidden_as_unrecognized_or_substituted(self):
+        r=request("adult-arrhythmias");r["intent"]["query"]="perfusión de adrenalina, sin isoprenalina, BAV completo, 80 años"
+        result=generate(r);self.assertTrue(result["blocked"])
+        self.assertEqual(result["issues"][0]["code"],"FLOW_KNOWN_DRUG_NOT_CONNECTED")
+        self.assertEqual(result["flow"]["recognized"]["drug"],"adrenaline")
+        self.assertIn("anaphylaxis-adult",result["flow"]["recognized"]["matched_contracts"])
+        self.assertIsNone(result["plan"])
 
     def test_direct_and_later_diagnosis_same_plan_source_without_full_history(self):
         direct, later = generate(request()), generate(request(origin="episode"))
@@ -96,7 +104,8 @@ class TherapeuticFlowTests(unittest.TestCase):
         alerts = {a["code"]:a for a in result["flow"]["alerts"]}
         self.assertEqual(alerts["ALLERGY_COVERAGE"]["state"], "not_evaluable")
         self.assertEqual(alerts["INTERACTION_COVERAGE"]["state"], "not_evaluable")
-        self.assertEqual(result["flow"]["source_updates"][0]["state"], "monitor_not_available")
+        self.assertEqual(result["flow"]["source_updates"][-1]["state"], "monitor_not_available")
+        self.assertEqual(result["flow"]["source_updates"][0]["state"], "incorporated")
 
     def test_test_context_preserves_source_units_time_and_invalidates_after_change(self):
         r=request();report=add_report(r["note"],"laboratory_report","clinician_entry",
