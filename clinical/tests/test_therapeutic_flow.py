@@ -135,5 +135,12 @@ class TherapeuticFlowTests(unittest.TestCase):
         self.assertEqual(code,200);self.assertFalse(result["blocked"])
         r=request();r["facts"]={"allergy_status":"not known negative"}
         with self.assertRaises(ValueError):generate(r)
+        for value in (None,[],{},True):
+            r=request();r["intent"]["diagnosis"]["module_id"]=value
+            self.assertTrue(generate(r)["blocked"])
+        r=request();r["intent"]["diagnosis"]["status"]=[]
+        self.assertTrue(generate(r)["blocked"])
+        r=request();r["note"]={}
+        self.assertTrue(generate(r)["blocked"])
 
 if __name__=="__main__":unittest.main()

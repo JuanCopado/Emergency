@@ -197,6 +197,9 @@ def _explicit_sections(module_id, population):
 
 def generate(payload):
     from therapeutic_plan_workflow import suggest, _sign, _metadata, _digest
+    from clinical_note_support import validate_for_analysis
+    if not isinstance(payload, dict) or not isinstance(payload.get("note"), dict):
+        raise ValueError("flow requires a structured note")
     note = deepcopy(payload.get("note") or {})
     intent = payload.get("intent")
     context = payload.get("context")
@@ -204,7 +207,7 @@ def generate(payload):
     if not isinstance(facts, dict) or set(facts) - {"allergy_status", "medication_status", "coexisting_diagnoses", "infusion_preparation"}:
         raise ValueError("invalid facts")
     for field in ("allergy_status", "medication_status"):
-        if facts.get(field, "unknown") not in {"unknown", "reviewed_none", "documented"}:
+        if not isinstance(facts.get(field, "unknown"), str) or facts.get(field, "unknown") not in {"unknown", "reviewed_none", "documented"}:
             raise ValueError("invalid confirmed/unknown fact state")
     coexist = facts.get("coexisting_diagnoses", [])
     if not isinstance(coexist, list) or len(coexist) > 20 or any(not isinstance(v, str) or not 0 < len(v) <= 200 for v in coexist):
@@ -212,6 +215,10 @@ def generate(payload):
     if not isinstance(intent, dict) or set(intent) - {"query", "diagnosis"}:
         raise ValueError("invalid flow intent")
     entities = recognize(intent.get("query", ""))
+    note_issues = validate_for_analysis(note)
+    if any(i.get("severity") == "STOP" for i in note_issues):
+        return {"blocked": True, "issues": note_issues, "plan": None,
+                "flow": {"recognized": entities, "completeness": "missing_data"}}
     if entities["ambiguities"]:
         return {"blocked": True, "issues": [{"code": "FLOW_ENTITIES_AMBIGUOUS", "severity": "REVIEW", "message": "Clarify conflicting age, weight or medicine entities before using this request."}], "plan": None, "flow": {"recognized": entities, "completeness": "missing_data"}}
     diagnosis = intent.get("diagnosis")
@@ -220,6 +227,9 @@ def generate(payload):
         # requested condition, but must remain a reference until established.
         diagnosis = {**entities["diagnosis"], "status": "hypothesis", "origin": "direct"}
     if (not isinstance(diagnosis, dict) or set(diagnosis) != {"label", "module_id", "status", "origin"}
+            or not isinstance(diagnosis["label"], str) or not 0 < len(diagnosis["label"].strip()) <= 200
+            or not isinstance(diagnosis["module_id"], str) or not re.fullmatch(r"[a-z0-9][a-z0-9:-]{0,100}", diagnosis["module_id"])
+            or not isinstance(diagnosis["status"], str) or not isinstance(diagnosis["origin"], str)
             or diagnosis["status"] not in {"established", "hypothesis"}
             or diagnosis["origin"] not in {"direct", "episode"}):
         return {"blocked": True, "issues": [{"code": "FLOW_DIAGNOSIS_REQUIRED", "severity": "REVIEW", "message": "Establish or select the intended diagnosis; an unrecognized drug is not substituted."}], "plan": None, "flow": {"recognized": entities, "completeness": "reference"}}
@@ -276,7 +286,6 @@ def generate(payload):
     plan["sections"]["monitoring"] = (plan["sections"]["monitoring"] + "\n\n" + alert_text).strip()
     plan["suggested_content_digest"] = _digest(plan["sections"])
     plan["generation_token"] = _sign("therapy-draft-v1", _metadata(plan))
-    from clinical_note_support import validate_for_analysis
     proposed = deepcopy(note)
     proposed["therapeutic_plan"] = plan
     issues = validate_for_analysis(proposed)
