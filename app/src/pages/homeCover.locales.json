@@ -3,24 +3,120 @@
     "noteHint": "Pega, ordena, revisa",
     "calcHint": "mL/h · dosis · diluyente",
     "drugsHint": "Fichas y dosis",
-    "more": "Más herramientas"
+    "more": "Más herramientas",
+    "flowTitle": "Flujo de guardia",
+    "flowNote": "Estado de las funciones de la aplicación; no es validación clínica.",
+    "available": "Disponible",
+    "partial": "Parcial",
+    "fast": [
+      "Consulta rápida",
+      "Buscar fármaco y calcular perfusión"
+    ],
+    "note": [
+      "Nota",
+      "Texto libre, estructura y exportación"
+    ],
+    "treatment": [
+      "Tratamiento",
+      "Medicación urgente y planes revisables"
+    ],
+    "discharge": [
+      "Alta",
+      "Solo pediatría ambulatoria"
+    ],
+    "tests": [
+      "Pruebas",
+      "Gasometría y laboratorio sintético"
+    ]
   },
   "en": {
     "noteHint": "Paste, structure, review",
     "calcHint": "mL/h · dose · diluent",
     "drugsHint": "Sheets and doses",
-    "more": "More tools"
+    "more": "More tools",
+    "flowTitle": "Shift workflow",
+    "flowNote": "Status of app features; this is not clinical validation.",
+    "available": "Available",
+    "partial": "Partial",
+    "fast": [
+      "Quick lookup",
+      "Find a drug and calculate an infusion"
+    ],
+    "note": [
+      "Note",
+      "Free text, structure and export"
+    ],
+    "treatment": [
+      "Treatment",
+      "Urgent medication and reviewable plans"
+    ],
+    "discharge": [
+      "Discharge",
+      "Outpatient paediatrics only"
+    ],
+    "tests": [
+      "Tests",
+      "Blood gas and synthetic laboratory"
+    ]
   },
   "pt": {
     "noteHint": "Cole, organize, reveja",
     "calcHint": "mL/h · dose · diluente",
     "drugsHint": "Fichas e doses",
-    "more": "Mais ferramentas"
+    "more": "Mais ferramentas",
+    "flowTitle": "Fluxo de turno",
+    "flowNote": "Estado das funções da aplicação; não é validação clínica.",
+    "available": "Disponível",
+    "partial": "Parcial",
+    "fast": [
+      "Consulta rápida",
+      "Procurar fármaco e calcular perfusão"
+    ],
+    "note": [
+      "Nota",
+      "Texto livre, estrutura e exportação"
+    ],
+    "treatment": [
+      "Tratamento",
+      "Medicação urgente e planos revisáveis"
+    ],
+    "discharge": [
+      "Alta",
+      "Apenas pediatria ambulatória"
+    ],
+    "tests": [
+      "Exames",
+      "Gasometria e laboratório sintético"
+    ]
   },
   "zh": {
     "noteHint": "粘贴、整理、复核",
     "calcHint": "mL/h · 剂量 · 稀释液",
     "drugsHint": "资料与剂量",
-    "more": "更多工具"
+    "more": "更多工具",
+    "flowTitle": "值班流程",
+    "flowNote": "应用功能状态；并非临床验证。",
+    "available": "可用",
+    "partial": "部分",
+    "fast": [
+      "快速查询",
+      "查找药物并计算输注"
+    ],
+    "note": [
+      "记录",
+      "自由文本、结构化与导出"
+    ],
+    "treatment": [
+      "治疗",
+      "紧急用药与可审核方案"
+    ],
+    "discharge": [
+      "出院",
+      "仅限门诊儿科"
+    ],
+    "tests": [
+      "检查",
+      "血气与合成实验室"
+    ]
   }
 }

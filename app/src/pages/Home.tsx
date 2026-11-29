@@ -126,6 +126,26 @@ export default function Home() {
         </div>
       </section>
 
+      <section aria-labelledby="flow-title" data-testid="shift-flow">
+        <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="flow-title" className="text-lg font-bold">{cover.flowTitle}</h2>
+          <span className="text-xs text-muted">{cover.flowNote}</span>
+        </div>
+        <ol className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+          {([['fast', '/drugs', 'partial'], ['note', '/clinical-note', 'available'], ['treatment', '/acute-medications', 'partial'], ['discharge', '/pediatrics', 'partial'], ['tests', '/blood-gas', 'partial']] as const).map(([key, to, status], index) => (
+            <li key={key}>
+              <Link to={to} data-testid={`flow-${key}`} className="flex h-full min-h-[88px] flex-col justify-between gap-2 rounded-2xl border border-border bg-surface p-3.5 transition hover:border-primary">
+                <span className="flex items-center justify-between gap-2">
+                  <span className="font-bold"><span className="mr-1.5 text-muted">{index + 1}</span>{cover[key][0]}</span>
+                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${status === 'available' ? 'bg-primary/15 text-primary' : 'bg-surface-2 text-muted'}`}>{status === 'available' ? cover.available : cover.partial}</span>
+                </span>
+                <span className="text-xs text-muted">{cover[key][1]}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <DraftBanner compact />
 
       <section aria-labelledby="cat-title">
