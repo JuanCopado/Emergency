@@ -45,6 +45,13 @@ class Readiness(unittest.TestCase):
         self.assertTrue(any(p.startswith("DECISION_NOT_CONFIRMED") for p in readiness.assess(decisions=decisions)[0]["structural_problems"]))
         self.assertTrue(any(p.startswith("UNKNOWN_CALCULATOR_IDS") for item in readiness.assess(registry_ids=set()) for p in item["structural_problems"]))
 
+    def test_file_names_are_fixed_in_code_and_a_missing_index_entry_is_reported(self):
+        index = json.loads(readiness.INDEX.read_text(encoding="utf-8"))
+        index["profiles_candidate_for_independent_adjudication"][0]["file"] = "../../../etc/passwd"
+        self.assertEqual(readiness.assess(index=index)[0]["structural_problems"], [])
+        index["profiles_candidate_for_independent_adjudication"] = index["profiles_candidate_for_independent_adjudication"][1:]
+        self.assertEqual(readiness.assess(index=index)[0]["structural_problems"], ["MISSING_FROM_INDEX"])
+
     def test_the_module_is_not_imported_by_any_runtime_script(self):
         for path in (ROOT / "scripts").glob("*.py"):
             if path.name != "profile_integration_readiness.py":

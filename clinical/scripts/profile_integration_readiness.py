@@ -11,6 +11,15 @@ CANDIDATES = ROOT / "references/profile-candidates-v3"
 INDEX = ROOT / "references/profile-admission-ready-index-20261129.json"
 DECISIONS = ROOT / "references/owner-decisions-2026-11-29.json"
 REGISTRY = ROOT / "calculators/registry.json"
+# File names are fixed here and never read from the index: the index only supplies hashes and linked decisions.
+CANDIDATE_FILES = (
+    ("tx-cap-adult", "profile_admission_ready_tx_cap_adult_v1.json"),
+    ("tx-pediatric-croup", "profile_admission_ready_tx_pediatric_croup_v1.json"),
+    ("tx-acute-asthma-exacerbation-adult", "profile_admission_ready_tx_acute_asthma_adult_v1.json"),
+    ("tx-copd-exacerbation-adult", "profile_admission_ready_tx_copd_exacerbation_adult_v1.json"),
+    ("tx-stemi-acute-phase-adult", "profile_admission_ready_tx_stemi_adult_v1.json"),
+    ("tx-eap-acute-pulmonary-edema-adult", "profile_admission_ready_tx_eap_adult_v1.json"),
+)
 REQUIRED_SECTIONS = ("required_inputs", "treatment_and_pharmacological_preparation",
                      "monitoring_reassessment_and_disposition", "discharge_patient_instructions", "test_cases")
 
@@ -40,9 +49,14 @@ def assess(index=None, decisions=None, registry_ids=None, directory=CANDIDATES):
     for item in index.get("contradictions_not_adopted", []):
         findings_by_profile.setdefault(item["profile_id"], []).append(item.get("topic") or item.get("where"))
     report = []
-    for entry in index["profiles_candidate_for_independent_adjudication"]:
-        path = Path(directory) / entry["file"]
-        raw = path.read_bytes()
+    entries = {item.get("profile_id"): item for item in index["profiles_candidate_for_independent_adjudication"]}
+    for profile_id, filename in CANDIDATE_FILES:
+        entry = entries.get(profile_id)
+        if entry is None:
+            report.append({"profile_id": profile_id, "structural_problems": ["MISSING_FROM_INDEX"], "open_gates": [],
+                           "decisions_confirmed": [], "structurally_consistent": False, "ready_for_activation": False})
+            continue
+        raw = (Path(directory) / filename).read_bytes()
         profile = json.loads(raw.decode("utf-8"))
         problems = []
         if hashlib.sha256(raw).hexdigest() != entry["sha256"]:
