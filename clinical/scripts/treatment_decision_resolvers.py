@@ -44,3 +44,24 @@ def cap_duration(severe, clinical_stability_documented, immunocompromised_or_com
     if clinical_stability_documented is not True:
         return {"status": "STABILITY_NOT_DOCUMENTED_NO_SHORTENING", "days": None}
     return {"status": "NON_SEVERE_STABLE_3_TO_5_DAYS", "days": {"min": 3, "max": 5}}
+
+
+def cap_clinical_stability(temperature_c, heart_rate, respiratory_rate, systolic_bp, mental_normal,
+                           spo2_room_air=None, pao2_room_air=None, baseline_oxygen_requirement=False):
+    """ATS 2025 clinical stability (Table 6 of the guideline): all criteria must hold; a missing value is not stability.
+
+    Temperature <= 37.8 C, heart rate < 100, respiratory rate < 24, systolic BP >= 90, normal mental status and
+    SpO2 >= 90 % or PaO2 >= 60 mmHg on room air, or a baseline oxygen requirement. There is no oral-intake criterion.
+    """
+    def num(value):
+        return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) and value == value else None
+    t, hr, rr, sbp = num(temperature_c), num(heart_rate), num(respiratory_rate), num(systolic_bp)
+    spo2, pao2 = num(spo2_room_air), num(pao2_room_air)
+    if None in (t, hr, rr, sbp) or mental_normal not in (True, False) or baseline_oxygen_requirement not in (True, False):
+        return {"status": "NOT_EVALUABLE_MISSING_DATA", "stable": None}
+    oxygenation = baseline_oxygen_requirement or (spo2 is not None and spo2 >= 90) or (pao2 is not None and pao2 >= 60)
+    if not baseline_oxygen_requirement and spo2 is None and pao2 is None:
+        return {"status": "NOT_EVALUABLE_MISSING_DATA", "stable": None}
+    failed = [name for name, ok in (("temperature", t <= 37.8), ("heart_rate", hr < 100), ("respiratory_rate", rr < 24),
+              ("systolic_bp", sbp >= 90), ("mental_status", mental_normal is True), ("oxygenation", oxygenation)) if not ok]
+    return {"status": "STABLE" if not failed else "NOT_STABLE", "stable": not failed, "failed": failed}

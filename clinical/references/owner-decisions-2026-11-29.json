@@ -124,5 +124,60 @@
       "indication_rule": "Dexametasona solo cuando esté indicada: no se administra sistemáticamente ante tos perruna aislada sin estridor actual ni antecedente de estridor ni tiraje; leve con estridor (actual o referido) y moderado 0,15 mg/kg VO; grave 0,6 mg/kg VO/IM/IV con techo de 12 mg (indicación del propietario del 29/11/2026; matiz del antecedente de estridor tomado del borrador de Gemini, RCH 2024, no recontrastado)"
     }
   ],
-  "not_decided": []
+  "not_decided": [],
+  "open_decisions": [
+    {
+      "decision_id": "DEC-PED-CROUP-ADR-NEB-01",
+      "profile_id": "tx-pediatric-croup",
+      "title_es": "Dosis de adrenalina nebulizada 1:1000 (1 mg/mL) en crup pediátrico grave (< 10 kg)",
+      "approval_status": "OPEN_NOT_ANSWERED",
+      "priority": 1,
+      "runtime_enabled": false,
+      "why_material": "Divergencia directa entre guías pediátricas primarias en niños < 10 kg: RCH Croup (Sept 2024) y NSW ECAT (Dic 2023) pautan dosis fija `5 mL` (`5 mg`) de adrenalina 1:1000 sin diluir, mientras el NSW Emergency Resuscitation Cue Poster (Mayo 2025) y protocolos pediátricos ponderales (AEP/SEUP) pautan `0,5 mL/kg` (máx `5 mL` = `5 mg`). En un lactante de 6 kg la diferencia es `3 mL` vs `5 mL`.",
+      "alternatives_and_risks": [
+        {
+          "option": "SÍ — Adoptar `0,5 mL/kg` de adrenalina 1:1000 (1 mg/mL) nebulizada con techo máximo `5 mL` (`5 mg`), completando volumen con SF hasta 4–5 mL si volumen pequeño",
+          "benefit": "Ajuste ponderal estricto en lactantes < 10 kg alineado con NSW Cue Poster 2025 y práctica pediátrica española/europea; coincide con `5 mL` desde los 10 kg.",
+          "risk": "Exige peso confirmado (`A07`) y un paso de dilución con SF en lactantes pequeños."
+        },
+        {
+          "option": "NO — Adoptar dosis fija `5 mL` (`5 mg`) de adrenalina 1:1000 sin diluir para cualquier peso (RCH Sept 2024 / NSW ECAT Dic 2023)",
+          "benefit": "Cero aritmética ni dilución en emergencia de vía aérea y volumen óptimo de nebulización inmediato.",
+          "risk": "Mayor exposición nominal en lactantes muy pequeños (< 10 kg) respecto a protocolos ponderales europeos."
+        }
+      ],
+      "concrete_yes_no_question": "En `tx-pediatric-croup` (crup grave/riesgo vital), ¿autorizas pautar adrenalina nebulizada `1:1000 (1 mg/mL)` a **`0,5 mL/kg` (máximo `5 mL` = `5 mg`)** (frente a `5 mL` fijos de RCH 2024), con observación hospitalaria obligatoria `>= 3–4 h` y alerta de sulfitos/prohibición de vía IV directa? (SÍ / NO).",
+      "contract": "clinical/scripts/pending_decision_resolvers.py",
+      "activation_gate": "Respuesta explícita del propietario; incluso confirmada, no activa el perfil"
+    },
+    {
+      "decision_id": "DEC-CAP-LEVO-EU-US-01",
+      "profile_id": "tx-cap-adult",
+      "title_es": "Pauta de levofloxacino en NAC adulta: ficha técnica ES/PT (`500 mg c/12–24 h`) vs ATS/IDSA EE. UU. (`750 mg/24 h`)",
+      "approval_status": "OPEN_NOT_ANSWERED",
+      "priority": 1,
+      "runtime_enabled": false,
+      "why_material": "ATS/IDSA 2019 pauta `levofloxacino 750 mg cada 24 h` (comprimido comercial de 750 mg en EE. UU.), pero en España (`CIMA 75614/72904`) y Portugal (`DGS 045/2011`) solo existen comprimidos de **`500 mg`** (divisibles a 250 mg) y la ficha técnica AEMPS §4.2 fija para NAC **`500 mg una o dos veces al día`** (500 mg c/12–24 h).",
+      "alternatives_and_risks": [
+        {
+          "option": "SÍ — Pauta condicionada a presentación/jurisdicción: en ES/PT (`CIMA 75614`, comprimidos 500 mg) mostrar `500 mg c/12 h` (o `500 mg c/24 h` según gravedad/protocolo local, conforme a §4.2) y en jurisdicciones con presentación `750 mg` mostrar `750 mg c/24 h` (ATS/IDSA), siempre con ajuste renal `CrCl < 50 mL/min`",
+          "benefit": "Evita prescribir `750 mg` (1,5 comprimidos) fuera de la posología autorizada en fichas técnicas ES/PT y mantiene compatibilidad internacional.",
+          "risk": "Introduce bifurcación según presentación disponible (500 mg vs 750 mg)."
+        },
+        {
+          "option": "NO — Fijar `750 mg c/24 h` (1,5 comprimidos de 500 mg ranurados) en todas las jurisdicciones siguiendo ATS/IDSA 2019",
+          "benefit": "Pauta única internacional de alta concentración pico/CMI en dosis única diaria.",
+          "risk": "Diverge de la posología literal §4.2 de las fichas técnicas ES/PT (`500 mg` una o dos veces al día) y exige partir comprimidos en cada toma."
+        }
+      ],
+      "concrete_yes_no_question": "En `tx-cap-adult` (cuando se seleccione levofloxacino como alternativa), ¿autorizas condicionar la pauta a la presentación/ficha técnica aplicable (**`500 mg` c/12–24 h** conforme a `CIMA 75614` en ES/PT frente a **`750 mg/24 h`** donde exista comprimido de 750 mg, siempre con ajuste si `CrCl < 50 mL/min`)? (SÍ / NO).",
+      "contract": "clinical/scripts/pending_decision_resolvers.py",
+      "activation_gate": "Respuesta explícita del propietario; incluso confirmada, no activa el perfil"
+    }
+  ],
+  "open_decisions_source": {
+    "pack": "EMERGENCY_JSON_PACK_PR152_20261129_v2.zip",
+    "file": "owner_new_material_decisions_priority1_v1.json",
+    "sha256": "7af4b793748debea88767a21dcaed38b406adcaefb2e96dd078a2d42873a9f85"
+  }
 }

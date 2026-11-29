@@ -282,7 +282,8 @@
       ],
       "complete_blocks": {
         "tx": "Estratificar `curb65`/`psi-port`; pauta empírica por comorbilidad/gravedad; sin corticoides en hospitalizada no grave (ATS 2025 fuerte); duración ATS 2025 incorporada.",
-        "discharge": "5 bloques completos: pauta 3-5 d condicionada a estabilidad + control obligado 48-72 h, hidratación, signos de alarma respiratorios/fiebre persistente."
+        "discharge": "5 bloques completos: pauta 3-5 d condicionada a estabilidad + control obligado 48-72 h, hidratación, signos de alarma respiratorios/fiebre persistente.",
+        "tx_correction": "Criterios de estabilidad corregidos conforme a ATS 2025 (FC <100, FR <24, necesidad basal de oxígeno; sin ingesta oral)."
       },
       "linked_alerts_and_coexistence": [
         "ALR-ALLERGY-BETALACTAM-R1",
@@ -338,37 +339,33 @@
       "iv_to_home_promotion_allowed": false,
       "documentary_stability_criteria": {
         "data": {
-          "source": "ATS 2025 Table 6 / ATS-IDSA 2007 Table 10 / Halm 1998",
+          "source": "ATS 2025 clinical stability table (Table 6 of the guideline), read in the Medscape guideline summary (CC BY 4.0)",
           "temperature_c": {
             "operator": "<=",
             "value": 37.8
           },
           "heart_rate_bpm": {
-            "operator": "<=",
+            "operator": "<",
             "value": 100
           },
           "respiratory_rate_min": {
-            "operator": "<=",
+            "operator": "<",
             "value": 24
           },
           "systolic_bp_mmhg": {
             "operator": ">=",
             "value": 90
           },
-          "oxygenation_room_air": {
-            "spo2_percent_gte": 90,
-            "or_pao2_mmhg_gte": 60
+          "oxygenation": {
+            "spo2_room_air_percent_gte": 90,
+            "or_pao2_room_air_mmhg_gte": 60,
+            "or": "baseline oxygen requirement"
           },
-          "mental_status": "normal_or_baseline",
-          "oral_intake": "maintained",
-          "short_course_exclusions": [
-            "immunocompromised_host",
-            "severe_cap",
-            "empyema_abscess_necrotizing_bacteremia_extrapulmonary_or_mrsa_pseudomonas_legionella"
-          ]
+          "mental_status": "normal"
         },
         "status": "DOCUMENTARY_NOT_WIRED",
-        "source_check": "Gemini cites ATS 2025 Table 6, ATS/IDSA 2007 Table 10 and Halm 1998; not re-read in this session. The documented stability remains a physician-confirmed fact in the resolver, never computed from these numbers."
+        "repository_correction": "The V3 file used heart rate <= 100, respiratory rate <= 24, no baseline oxygen requirement and an oral-intake criterion that ATS 2025 does not list; corrected on 29/11/2026.",
+        "evaluator": "treatment_decision_resolvers.cap_clinical_stability (not wired)"
       }
     },
     {

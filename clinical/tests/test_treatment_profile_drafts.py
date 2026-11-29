@@ -118,7 +118,7 @@ class IntegratedPack(unittest.TestCase):
         self.assertEqual(colchicine["approval_provenance_claim"]["status"], "SUPERSEDED_BY_EXPLICIT_OWNER_CONFIRMATION_17_44_UTC")
         cap = next(p for p in drafts.load()["profiles"] if p["profile_id"] == "tx-cap-adult")
         self.assertEqual(cap["documentary_stability_criteria"]["status"], "DOCUMENTARY_NOT_WIRED")
-        self.assertEqual(cap["documentary_stability_criteria"]["data"]["heart_rate_bpm"], {"operator": "<=", "value": 100})
+        self.assertEqual(cap["documentary_stability_criteria"]["data"]["heart_rate_bpm"], {"operator": "<", "value": 100})
         self.assertTrue(all("gemini_status" in r for p in drafts.load()["profiles"] for r in p["linked_references"]))
 
 
