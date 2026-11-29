@@ -6,6 +6,10 @@ import { FAST_MAX_LENGTH, resolveFast } from '../lib/fastResolver';
 import { dictateOnce, localSpeechAvailable, type DictationOutcome } from '../lib/localSpeech';
 import { fastFlowRequest } from '../lib/fastDirect';
 import AcuteMedications from './AcuteMedications';
+import ClinicalScores from './ClinicalScores';
+import PediatricOutpatient from './PediatricOutpatient';
+import Calculator from './Calculator';
+import { matchPediatricDrugs, matchScores } from '../lib/fastInline';
 import { matchFastFamilies } from '../lib/fastFamilies';
 import { fetchAcuteCatalog, matchAcuteRegimens, type AcuteCatalogRef } from '../lib/fastAcute';
 import { generateTherapeuticFlow } from '../clinical-note/api';
@@ -29,6 +33,7 @@ export default function Fast() {
     return () => { alive = false; };
   }, []);
   const [openRegimen, setOpenRegimen] = useState<string | null>(null);
+  const [openInline, setOpenInline] = useState<string | null>(null);
   const [privacyAck, setPrivacyAck] = useState(false);
   const [engineBusy, setEngineBusy] = useState(false);
   const [engineError, setEngineError] = useState(false);
@@ -65,11 +70,19 @@ export default function Fast() {
     e.preventDefault();
     if (!canSubmit) return;
     setOpenRegimen(null);
+    setOpenInline(null);
     setParams(draft.trim() ? { q: draft.trim() } : {}, { replace: true });
     setFromVoice(false);
     setVoiceConfirmed(false);
   };
   const acuteMatches = useMemo(() => (acuteCatalog ? matchAcuteRegimens(submitted, acuteCatalog.regimens) : []), [acuteCatalog, submitted]);
+  const inlineItems = useMemo(() => {
+    const items: { key: string; kind: 'kindScore' | 'kindPediatric' | 'kindCalculator'; name: string }[] = [];
+    if (resolution.drug) items.push({ key: `calc:${resolution.drug.id}`, kind: 'kindCalculator', name: resolution.drug.name });
+    for (const score of matchScores(submitted)) items.push({ key: `score:${score.id}`, kind: 'kindScore', name: score.name });
+    for (const drug of matchPediatricDrugs(submitted)) items.push({ key: `ped:${drug.id}`, kind: 'kindPediatric', name: drug.name });
+    return items;
+  }, [resolution.drug, submitted]);
   const families = useMemo(() => matchFastFamilies(submitted), [submitted]);
   const askEngine = async () => {
     const query = submitted;
@@ -149,6 +162,26 @@ export default function Fast() {
                 </li>))}
               </ul>
               {openRegimen && <div data-testid="fast-acute-inline"><AcuteMedications key={openRegimen} initialRegimen={openRegimen} embedded /></div>}
+            </section>
+          )}
+          {inlineItems.length > 0 && (
+            <section aria-labelledby="fast-inline" className="space-y-2 rounded-2xl border border-border p-4" data-testid="fast-inline">
+              <h2 id="fast-inline" className="text-sm font-bold uppercase text-muted">{c.inlineTitle}</h2>
+              <p className="text-sm">{c.inlineLead}</p>
+              <ul className="grid gap-2 sm:grid-cols-2">{inlineItems.map(item => (
+                <li key={item.key} className="rounded-2xl border border-border bg-surface-2 p-3">
+                  <span className="block font-semibold" lang="es">{item.name}</span>
+                  <span className="block text-xs text-muted">{c[item.kind]}</span>
+                  <button type="button" className="btn-ghost mt-2 min-h-[44px]" aria-expanded={openInline === item.key} onClick={() => setOpenInline(openInline === item.key ? null : item.key)} data-testid={`fast-inline-${item.key}`}>{openInline === item.key ? c.acuteClose : c.acuteInline}</button>
+                </li>))}
+              </ul>
+              {openInline && (
+                <div data-testid="fast-inline-open">
+                  {openInline.startsWith('score:') && <ClinicalScores key={openInline} scoreId={openInline.slice(6)} embedded />}
+                  {openInline.startsWith('ped:') && <PediatricOutpatient key={openInline} drugId={openInline.slice(4)} embedded />}
+                  {openInline.startsWith('calc:') && <Calculator key={openInline} initial={{ drug: openInline.slice(5), ...(resolution.weightKg !== null && !resolution.ambiguities.includes('weight') ? { weight: String(resolution.weightKg) } : {}) }} embedded />}
+                </div>
+              )}
             </section>
           )}
           {families.length > 0 && (

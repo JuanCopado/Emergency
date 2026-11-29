@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useScopedSearchParams } from '../lib/useScopedSearchParams';
 import { ClinicalText } from '../components/ClinicalText';
 import { DraftBanner } from '../components/DraftBanner';
 import { Icon } from '../components/Icon';
@@ -37,10 +38,10 @@ function initialDose(drug: Drug): string {
   return v !== undefined && v !== null ? String(v) : '';
 }
 
-export default function Calculator() {
+export default function Calculator({ initial, embedded = false }: { initial?: { drug?: string; weight?: string }; embedded?: boolean } = {}) {
   const { t } = useTranslation();
   const f = useFormat();
-  const [params, setParams] = useSearchParams();
+  const [params, setParams] = useScopedSearchParams(embedded, { ...(initial?.drug ? { drug: initial.drug } : {}), ...(initial?.weight ? { weight: initial.weight } : {}) });
 
   const initialDrug = getDrug(params.get('drug')) ?? getDrug('norepinephrine') ?? (drugs[0] as Drug);
   const [drugId, setDrugId] = useState(initialDrug.id);
@@ -208,7 +209,7 @@ export default function Calculator() {
   return (
     <div className="space-y-4">
       <header>
-        <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{t('calc.title')}</h1>
+        {embedded ? <h2 className="text-xl font-bold">{t('calc.title')}</h2> : <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{t('calc.title')}</h1>}
         <p className="mt-1 text-muted">{t('calc.subtitle')}</p>
       </header>
       <DraftBanner compact />

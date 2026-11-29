@@ -81,7 +81,12 @@
     "familyTitle": "Familias clínicas reconocidas",
     "familyReference": "Sin contrato de cálculo conectado: se muestra solo la referencia canónica. No se calcula ni se inventa ninguna dosis.",
     "familyBlocked": "Borrador científico no admitido por el propietario: bloqueado en el uso operativo (FAST_FAMILY_DRAFT_NOT_ADMITTED).",
-    "familyModule": "Referencia canónica"
+    "familyModule": "Referencia canónica",
+    "inlineTitle": "Calculadoras y escalas que nombra el texto",
+    "inlineLead": "Se abren aquí con sus propios datos, confirmaciones y bloqueos. El texto no rellena dosis ni decide la indicación.",
+    "kindScore": "Escala",
+    "kindPediatric": "Pediatría ambulatoria",
+    "kindCalculator": "Calculadora de perfusión"
   },
   "en": {
     "title": "Quick lookup",
@@ -165,7 +170,12 @@
     "familyTitle": "Recognised clinical families",
     "familyReference": "No calculation contract connected: only the canonical reference is shown. No dose is calculated or invented.",
     "familyBlocked": "Scientific draft not admitted by the owner: blocked from operational use (FAST_FAMILY_DRAFT_NOT_ADMITTED).",
-    "familyModule": "Canonical reference"
+    "familyModule": "Canonical reference",
+    "inlineTitle": "Calculators and scores named by the text",
+    "inlineLead": "They open here with their own inputs, confirmations and blocks. The text does not fill any dose or decide the indication.",
+    "kindScore": "Score",
+    "kindPediatric": "Outpatient pediatrics",
+    "kindCalculator": "Infusion calculator"
   },
   "pt": {
     "title": "Consulta rápida",
@@ -249,7 +259,12 @@
     "familyTitle": "Famílias clínicas reconhecidas",
     "familyReference": "Sem contrato de cálculo ligado: mostra-se apenas a referência canónica. Nenhuma dose é calculada nem inventada.",
     "familyBlocked": "Rascunho científico não admitido pelo proprietário: bloqueado no uso operacional (FAST_FAMILY_DRAFT_NOT_ADMITTED).",
-    "familyModule": "Referência canónica"
+    "familyModule": "Referência canónica",
+    "inlineTitle": "Calculadoras e escalas que o texto nomeia",
+    "inlineLead": "Abrem-se aqui com os seus próprios dados, confirmações e bloqueios. O texto não preenche doses nem decide a indicação.",
+    "kindScore": "Escala",
+    "kindPediatric": "Pediatria ambulatória",
+    "kindCalculator": "Calculadora de perfusão"
   },
   "zh": {
     "title": "快速查询",
@@ -333,6 +348,11 @@
     "familyTitle": "识别到的临床类别",
     "familyReference": "未连接计算合约：仅显示规范参考。不计算也不编造任何剂量。",
     "familyBlocked": "所有者未采纳的科学草案：禁止用于实际操作（FAST_FAMILY_DRAFT_NOT_ADMITTED）。",
-    "familyModule": "规范参考"
+    "familyModule": "规范参考",
+    "inlineTitle": "文本提到的计算器和评分",
+    "inlineLead": "在此使用其自身的输入、确认和拦截打开。文本不会填入剂量或决定适应证。",
+    "kindScore": "评分",
+    "kindPediatric": "儿科门诊",
+    "kindCalculator": "输注计算器"
   }
 }
