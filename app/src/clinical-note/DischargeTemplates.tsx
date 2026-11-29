@@ -31,6 +31,8 @@ export default function DischargeTemplates({ moduleId, onInsert }: { moduleId: s
   };
   const ordered = [...(templates ?? [])].sort((a, b) => Number(b.suggested) - Number(a.suggested));
   const chosen = ordered.flatMap(template => template.lines.filter(line => picked[line.line_id]).map(line => ({ field: line.field, text: line.text })));
+  // Coherence with the validated plan: lines from a template for another diagnosis are flagged, not blocked.
+  const mismatch = moduleId !== null && ordered.some(template => !template.suggested && template.lines.some(line => picked[line.line_id]));
   return <section className="space-y-3 rounded-xl border border-border p-3 text-sm" aria-label={c.title} data-testid="discharge-templates">
     <p className="font-semibold">{c.title}</p>
     <p>{c.lead}</p>
@@ -44,6 +46,7 @@ export default function DischargeTemplates({ moduleId, onInsert }: { moduleId: s
       </label>)}
       {template.excluded_line_ids.length > 0 && <p className="text-xs text-muted" data-testid="discharge-template-excluded">{c.excluded.replace('{{count}}', String(template.excluded_line_ids.length))}</p>}
     </fieldset>)}
+    {mismatch && <p role="alert" className="font-semibold" data-testid="discharge-template-mismatch">{c.mismatch}</p>}
     {templates && <>
       <p className="text-xs text-muted">{c.placeholders}</p>
       <button type="button" className="btn-primary min-h-[44px]" disabled={!chosen.length} onClick={() => { onInsert(chosen); setPicked({}); }} data-testid="discharge-templates-insert">{c.insert}</button>

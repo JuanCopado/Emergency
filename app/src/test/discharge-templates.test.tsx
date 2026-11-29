@@ -33,6 +33,20 @@ describe('discharge templates component', () => {
     expect(api.getDischargeTemplates).toHaveBeenCalledWith('es', 'anaphylaxis');
   });
 
+  it('flags, without blocking, lines taken from a template that does not match the validated plan', async () => {
+    vi.spyOn(api, 'getDischargeTemplates').mockResolvedValue({ templates });
+    render(<DischargeTemplates moduleId="anaphylaxis" onInsert={vi.fn()} />);
+    fireEvent.click(screen.getByTestId('discharge-templates-load'));
+    await screen.findByTestId('discharge-template-tpl-b');
+    fireEvent.click(screen.getByTestId('discharge-line-b2'));
+    expect(screen.queryByTestId('discharge-template-mismatch')).toBeNull();
+    const other = templates.find(template => !template.suggested);
+    expect(other).toBeTruthy();
+    fireEvent.click(screen.getByTestId(`discharge-line-${other!.lines[0]!.line_id}`));
+    expect(screen.getByTestId('discharge-template-mismatch')).toBeTruthy();
+    expect((screen.getByTestId('discharge-templates-insert') as HTMLButtonElement).disabled).toBe(false);
+  });
+
   it('says so and offers nothing when the templates cannot be loaded', async () => {
     vi.spyOn(api, 'getDischargeTemplates').mockImplementation(async () => { throw new Error('offline'); });
     render(<DischargeTemplates moduleId={null} onInsert={vi.fn()} />);

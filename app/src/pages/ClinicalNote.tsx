@@ -7,6 +7,7 @@ import { parseFiniteDecimal, formatCanonicalNumber } from '../lib/format';
 import { useFormat } from '../lib/useFormat';
 import TherapeuticPlanPanel from '../clinical-note/TherapeuticPlanPanel';
 import GuidelineLifecycle from '../clinical-note/GuidelineLifecycle';
+import { readNoteHandoff } from '../lib/fastHandoff';
 import { EMPTY_FLOW_PREP, flowPrepCheck, type FlowDiagnosisStatus, type FlowPrep, type FlowResult, type InfusionPatch, mergeInfusionPatch } from '../clinical-note/TherapeuticFlowPanel';
 import type { TherapyPreview } from '../clinical-note/TherapeuticPlanPanel';
 import TestsCalculationPanel, { type TestsCalcState } from '../clinical-note/TestsCalculationPanel';
@@ -138,7 +139,16 @@ function ClinicalNoteEditor(){
  // Deep link from the home (?tab=mcdt): opens the requested tab once, only for known tabs.
  useEffect(()=>{const wanted=searchParams.get('tab');if(wanted&&tabs.some(([id])=>id===wanted)) setTab(wanted as NoteTab);},[]); // eslint-disable-line react-hooks/exhaustive-deps
  // FAST hand-off (?fast=): only pre-fills the editable request; it never runs the flow or sets a diagnosis.
- useEffect(()=>{const fast=searchParams.get('fast');if(fast) setFlowQuery(fast.slice(0,400));},[]); // eslint-disable-line react-hooks/exhaustive-deps
+ useEffect(()=>{
+   const fast=searchParams.get('fast');
+   if(!fast) return;
+   setFlowQuery(fast.slice(0,400));
+   // Written in FAST: fills only empty fields; allergens stay marked as unconfirmed and the allergy review stays with the physician.
+   const handoff=readNoteHandoff(searchParams);
+   if(handoff.age&&!age.trim()){setAge(String(handoff.age.value));setAgeUnit(handoff.age.unit);}
+   if(handoff.weightKg!==undefined&&!therapyWeight.trim()) setTherapyWeight(String(handoff.weightKg));
+   if(handoff.allergens.length&&!allergies.trim()) setAllergies(handoff.allergens.map(allergen=>`${allergen} [?]`).join('\n'));
+ },[]); // eslint-disable-line react-hooks/exhaustive-deps
  const workspaceCopy=useTextWorkspaceCopy();
  const [workspaceText]=useNoteDraftField('workspaceText'); const [workspaceFinal]=useNoteDraftField('workspaceFinal');
  const [age,setAge]=useNoteDraftField('age'); const [sex,setSex]=useNoteDraftField('sex');

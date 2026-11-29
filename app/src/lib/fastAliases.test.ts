@@ -113,3 +113,26 @@ describe('age shorthand and allergy mentions', () => {
     expect(resolveFast('dolor torácico').allergyMentions).toEqual([]);
   });
 });
+
+describe('new synthetic emergency cases, text and dictation', () => {
+  it.each([
+    ['varón de 70 años 80 kilos noradrenalina 0,1 microgramos por kilo por minuto', 'norepinephrine', 80, 70, 'mcg/kg/min'],
+    ['mulher de 45 anos, 60 quilos, adrenalina 2 miligramas por hora', 'epinephrine', 60, 45, 'mg/h'],
+    ['70-year-old male, 75 kg, norepinephrine 0.05 mcg/kg/min, allergic to latex', 'norepinephrine', 75, 70, 'mcg/kg/min'],
+    ['患者 65 岁 70公斤 去甲肾上腺素 0.1 微克/公斤/分钟', 'norepinephrine', 70, 65, 'mcg/kg/min'],
+    ['72 y/o, 80 kg, dobutamine 5 mcg/kg/min', 'dobutamine', 80, 72, 'mcg/kg/min'],
+  ])('reads %s', (text, drug, weight, age, unit) => {
+    const result = resolveFast(text);
+    expect([result.drug?.id, result.weightKg, result.ageYears, result.dose?.unit]).toEqual([drug, weight, age, unit]);
+  });
+  it('reads a toddler age in months with a hyphenated English phrase', () => {
+    expect(resolveFast('18-month-old, 11 kg, anaphylaxis').ageMonths).toBe(18);
+    expect(resolveFast('niño de 18 meses 11 kg anafilaxia').ageMonths).toBe(18);
+  });
+  it('keeps a conflicting weight, a negated allergy and an unwritten number out of the answer', () => {
+    expect(resolveFast('adulto 70 kg o 80 kg noradrenalina').ambiguities).toContain('weight');
+    expect(resolveFast('no alérgico a penicilina, 70 años').allergyMentions).toEqual([]);
+    expect(resolveFast('sin alergias conocidas, 70 años').allergyMentions).toEqual([]);
+    expect(resolveFast('setenta kilos noradrenalina').weightKg).toBeNull();
+  });
+});

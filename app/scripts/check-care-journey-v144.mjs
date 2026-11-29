@@ -24,20 +24,23 @@ await withClinicalApp(async ({ page, base, browser }) => {
   page.on('pageerror', error => report.errors.push(error.message));
 
   // 1. FAST: direct answer from the existing engine, then continue into the note without retyping.
-  await page.goto(`${base}/fast?q=${encodeURIComponent('70 años perfusión de isoprenalina bloqueo av completo')}`);
+  await page.goto(`${base}/fast?q=${encodeURIComponent('70 años 80 kg alérgico a penicilina perfusión de isoprenalina bloqueo av completo')}`);
   await page.getByRole('checkbox', { name: /no contiene datos identificativos/ }).check();
   await page.getByTestId('fast-engine-run').click();
   await page.getByTestId('fast-engine-continue').waitFor().catch(async () => { console.log((await page.locator('main').innerText()).slice(0, 1200)); throw new Error('no continue link'); });
   await page.getByTestId('fast-engine-continue').click();
   await page.waitForURL(/clinical-note/);
   report.journeys.push({ id: 'fast-to-note', url: new URL(page.url()).search });
-  assert.equal(await page.getByLabel(copy.flowQuery).inputValue(), '70 años perfusión de isoprenalina bloqueo av completo', 'FAST text reaches the note without retyping');
+  assert.equal(await page.getByLabel(copy.flowQuery).inputValue(), '70 años 80 kg alérgico a penicilina perfusión de isoprenalina bloqueo av completo', 'FAST text reaches the note without retyping');
 
   // 2. NOTE: demographics and history typed by the physician are kept through every later step.
+  // Data written in FAST is not typed again: age, weight and the named allergen arrive in the empty fields.
+  assert.equal(await page.getByLabel('Edad', { exact: true }).first().inputValue(), '70', 'age handed over from FAST');
+  assert.equal(await page.getByLabel('Peso (kg)', { exact: true }).inputValue(), '80', 'weight handed over from FAST');
   await page.getByTestId('note-tab-history').click();
-  await page.getByLabel('Edad', { exact: true }).first().fill('70');
+  assert.match(await page.getByLabel('Alergias', { exact: false }).first().inputValue(), /penicilina \[\?\]/, 'named allergen handed over, marked unconfirmed');
   await page.getByLabel('Motivo de consulta', { exact: true }).fill(MARK.chief);
-  report.journeys.push({ id: 'note-demographics', chief_complaint: 'entered' });
+  report.journeys.push({ id: 'fast-data-not-retyped', age: '70', weight: '80', allergen: 'penicilina [?]' });
 
   // 3. TESTS: analytic report -> reviewed calculation recorded as a derived result.
   await page.getByTestId('note-tab-mcdt').click();
@@ -84,6 +87,13 @@ await withClinicalApp(async ({ page, base, browser }) => {
 
   // 5. DISCHARGE: physician-written documents.
   await page.getByTestId('note-tab-discharge').click();
+  // Coherence with the validated diagnosis: a canon line for another diagnosis is flagged, not silently accepted.
+  await page.getByTestId('discharge-templates-load').click();
+  await page.getByTestId('discharge-line-ana-trigger').check();
+  await page.getByTestId('discharge-template-mismatch').waitFor();
+  await page.getByTestId('discharge-line-ana-trigger').uncheck();
+  assert.equal(await page.getByTestId('discharge-template-mismatch').count(), 0);
+  report.journeys.push({ id: 'discharge-template-coherence', mismatch_flagged: 'PASS' });
   await page.getByRole('textbox', { name: 'Informe de alta', exact: true }).fill(MARK.rep);
   await page.getByLabel('Instrucciones para el paciente').fill(MARK.instr);
   await page.getByRole('textbox', { name: 'Tratamiento al alta', exact: true }).fill(MARK.treat);

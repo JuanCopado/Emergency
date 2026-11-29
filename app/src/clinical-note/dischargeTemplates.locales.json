@@ -13,7 +13,8 @@
       "instructions": "Instrucciones",
       "follow_up": "Seguimiento",
       "warning_signs": "Signos de alarma"
-    }
+    },
+    "mismatch": "Hay líneas de una plantilla que no corresponde al diagnóstico del plan validado: compruebe que las instrucciones se ajustan a este paciente antes de insertarlas."
   },
   "en": {
     "title": "Individualisable templates (only lines backed by the canon)",
@@ -29,7 +30,8 @@
       "instructions": "Instructions",
       "follow_up": "Follow-up",
       "warning_signs": "Warning signs"
-    }
+    },
+    "mismatch": "Some lines come from a template that does not match the diagnosis of the validated plan: check that the instructions fit this patient before inserting them."
   },
   "pt": {
     "title": "Modelos individualizáveis (só linhas apoiadas pelo cânone)",
@@ -45,7 +47,8 @@
       "instructions": "Instruções",
       "follow_up": "Seguimento",
       "warning_signs": "Sinais de alarme"
-    }
+    },
+    "mismatch": "Há linhas de um modelo que não corresponde ao diagnóstico do plano validado: confirme que as instruções se adequam a este doente antes de as inserir."
   },
   "zh": {
     "title": "可个体化的模板（仅含规范支持的条目）",
@@ -61,6 +64,7 @@
       "instructions": "须知",
       "follow_up": "随访",
       "warning_signs": "警示症状"
-    }
+    },
+    "mismatch": "所选部分行来自与已验证方案诊断不符的模板：插入前请确认这些说明适合该患者。"
   }
 }
