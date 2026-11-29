@@ -27,7 +27,7 @@ async function openExport() {
 
 describe('Synthetic note export and privacy contracts', () => {
   it.each(['json', 'pdf', 'docx'] as const)('preserves all entered fields through preflight and %s export, then invalidates review after editing', async (format) => {
-    vi.spyOn(api,'suggestTherapeuticPlan').mockImplementation(async(note,selection,context)=>({blocked:false,issues:[],plan:syntheticTherapeuticPlan(note,selection,context)}));
+    vi.spyOn(api,'generateTherapeuticFlow').mockImplementation(async request=>({blocked:false,issues:[],plan:syntheticTherapeuticPlan(request.note,{label:request.intent.diagnosis?.label??'',module_id:request.intent.diagnosis?.module_id??null,selection:request.intent.diagnosis?.origin==='episode'?'diagnostic':'manual'},request.context),flow:{completeness:'partial_coverage',recognized:{query:'',drug:null,age_years:null,weight_kg:null,diagnosis:null,unknown_drug_request:false}},context_note:request.note}));
     vi.spyOn(api,'validateTherapeuticPlan').mockResolvedValue({blocked:false,issues:[],review:syntheticTherapeuticReview('edited')});
     const requests: { path: string; body: Record<string, unknown> }[] = [];
     const mime = { json: 'application/json', pdf: 'application/pdf', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }[format];

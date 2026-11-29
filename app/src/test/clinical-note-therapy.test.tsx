@@ -4,13 +4,25 @@ import ClinicalNote from '../pages/ClinicalNote';
 import * as api from '../clinical-note/api';
 import i18n from '../i18n';
 import { THERAPY_COPY } from '../clinical-note/therapyCopy';
+import type { TherapeuticFlowRequest, TherapeuticFlowResponse, TherapySelection } from '../clinical-note/types';
 import { renderAt } from './render';
 import { syntheticTherapeuticPlan, syntheticTherapeuticReview } from './fixtures/therapeuticPlan';
+
+/** Synthetic backend answer for the flow endpoint: the plan from the request, and the normalised note it was built on. */
+function flowResponse(request: TherapeuticFlowRequest): TherapeuticFlowResponse {
+  const diagnosis = request.intent.diagnosis;
+  const selection: TherapySelection = { label: diagnosis?.label ?? '', module_id: diagnosis?.module_id ?? null, selection: diagnosis?.origin === 'episode' ? 'diagnostic' : 'manual' };
+  return {
+    blocked: false, issues: [], plan: syntheticTherapeuticPlan(request.note, selection, request.context),
+    flow: { completeness: 'partial_coverage', recognized: { query: '', drug: null, age_years: null, weight_kg: null, diagnosis: null, unknown_drug_request: false } },
+    context_note: request.note,
+  };
+}
 
 beforeEach(() => {
   vi.restoreAllMocks(); localStorage.clear(); sessionStorage.clear();
   vi.spyOn(api, 'getTherapyCatalog').mockResolvedValue({ modules: [{ id: 'synthetic-module', title: 'SYNTHETIC_REFERENCE', populations: ['adult','pediatric'], source_language: 'original' }] });
-  vi.spyOn(api, 'suggestTherapeuticPlan').mockImplementation(async (note, selection, context) => ({ blocked: false, issues: [], plan: syntheticTherapeuticPlan(note, selection, context) }));
+  vi.spyOn(api, 'generateTherapeuticFlow').mockImplementation(async request => flowResponse(request));
   vi.spyOn(api, 'validateTherapeuticPlan').mockResolvedValue({ blocked: false, issues: [], review: syntheticTherapeuticReview() });
   vi.spyOn(api, 'preflightClinicalNote').mockResolvedValue({ blocked: false, findings: [] });
   vi.spyOn(api, 'exportClinicalNote').mockResolvedValue({ filename: 'synthetic.pdf', blob: new Blob(['SYNTHETIC'], { type: 'application/pdf' }) });
@@ -41,8 +53,9 @@ function confirm() {
   fireEvent.click(screen.getByRole('checkbox', { name: THERAPY_COPY.es.individualized }));
   fireEvent.click(screen.getByRole('checkbox', { name: THERAPY_COPY.es.safety }));
 }
+// After an edit the same control is labelled «Validar cambios» (spec item 4); it is still the validation action.
 async function validate() {
-  confirm(); fireEvent.click(screen.getByRole('button', { name: 'Validar pauta' }));
+  confirm(); fireEvent.click(screen.getByRole('button', { name: /^Validar (pauta|cambios)$/ }));
   await screen.findByRole('button', { name: 'Pauta validada' });
 }
 function reviewForExport() {
@@ -87,6 +100,7 @@ describe('Exact therapeutic plan review', () => {
     change('Medicación y pauta completa', 'SYNTHETIC_PHYSICIAN_EDIT');
     expect(screen.queryByRole('button', { name: 'Pauta validada' })).not.toBeInTheDocument();
     expect(screen.queryByText(THERAPY_COPY.es.sourceChanged)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Validar cambios' })).toBeInTheDocument();
     vi.mocked(api.validateTherapeuticPlan).mockResolvedValue({ blocked: false, issues: [], review: syntheticTherapeuticReview('edited') });
     await validate();
     const sent = vi.mocked(api.validateTherapeuticPlan).mock.calls[1]![0].therapeutic_plan!;
@@ -94,33 +108,36 @@ describe('Exact therapeutic plan review', () => {
     expect(sent.reference_text).toBe('SYNTHETIC_CANONICAL_REFERENCE_UNCHANGED');
     expect(sent.source_refs[0]?.sha256).toBe('a'.repeat(64));
     expect(sent.generation_token).toBe('synthetic-generation-token');
-    expect(api.suggestTherapeuticPlan).toHaveBeenCalledTimes(1);
+    expect(api.generateTherapeuticFlow).toHaveBeenCalledTimes(1);
   });
 
   it('sends pediatric age in months exclusively, uses explicit weight and requires regeneration after a context change', async () => {
     await openPlan(true); await generate(); await validate();
-    const request = vi.mocked(api.suggestTherapeuticPlan).mock.calls[0]!;
-    expect(request[0].encounter.age).toEqual({ years: null, months: 8 });
-    expect(request[2]).toEqual({ weight_kg: 8.2, allergies_reviewed: true });
+    const request = vi.mocked(api.generateTherapeuticFlow).mock.calls[0]![0];
+    expect(request.note.encounter.age).toEqual({ years: null, months: 8 });
+    expect(request.context).toEqual({ weight_kg: 8.2, allergies_reviewed: true });
     expect(screen.getByText('Pediatría')).toBeInTheDocument();
     change('Peso (kg)', '9');
     expect(screen.getByText(THERAPY_COPY.es.sourceChanged)).toBeInTheDocument();
     confirm(); expect(screen.getByRole('button', { name: 'Validar pauta' })).toBeDisabled();
     fireEvent.click(screen.getByRole('button', { name: 'Actualizar propuesta' }));
-    await waitFor(() => expect(api.suggestTherapeuticPlan).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(api.generateTherapeuticFlow).toHaveBeenCalledTimes(2));
+    // A proposal over an existing plan waits for an explicit apply; the physician's plan is not replaced silently.
+    expect(screen.getByRole('button', { name: 'Usar esta propuesta' })).toBeEnabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Usar esta propuesta' }));
     await waitFor(() => expect(screen.queryByText(THERAPY_COPY.es.sourceChanged)).not.toBeInTheDocument());
-    expect(vi.mocked(api.suggestTherapeuticPlan).mock.calls[1]![2].weight_kg).toBe(9);
+    expect(vi.mocked(api.generateTherapeuticFlow).mock.calls[1]![0].context.weight_kg).toBe(9);
   });
 
   it('discards a suggestion arriving after the case changes', async () => {
-    let resolve!: (value: Awaited<ReturnType<typeof api.suggestTherapeuticPlan>>) => void;
-    const delayed = new Promise<Awaited<ReturnType<typeof api.suggestTherapeuticPlan>>>(done => { resolve = done; });
-    vi.mocked(api.suggestTherapeuticPlan).mockReturnValueOnce(delayed);
+    let resolve!: (value: TherapeuticFlowResponse) => void;
+    const delayed = new Promise<TherapeuticFlowResponse>(done => { resolve = done; });
+    vi.mocked(api.generateTherapeuticFlow).mockReturnValueOnce(delayed);
     await openPlan();
     fireEvent.click(screen.getByRole('button', { name: 'Preparar pauta' }));
-    const [note, selection, context] = vi.mocked(api.suggestTherapeuticPlan).mock.calls[0]!;
+    const request = vi.mocked(api.generateTherapeuticFlow).mock.calls[0]![0];
     change('Peso (kg)', '72');
-    await act(async () => { resolve({ blocked: false, issues: [], plan: syntheticTherapeuticPlan(note, selection, context) }); await delayed; });
+    await act(async () => { resolve(flowResponse(request)); await delayed; });
     expect(screen.queryByLabelText('Medicación y pauta completa')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Preparar pauta' })).toBeEnabled();
   });
@@ -133,26 +150,29 @@ describe('Exact therapeutic plan review', () => {
         {diagnosis:'SYNTHETIC_SELECTED_DIAGNOSIS',confidence:'moderate',evidence_for:[],evidence_against:[],missing_discriminating_data:[],source_modules:['synthetic-module']},
       ],differential_diagnoses:[],must_not_miss:[],suggested_tests:[],treatment_suggestions:[],disposition:[],reassessment:[],contradictions_to_clarify:[],limitations:[]},
     }));
-    await openPlan(); tab('diagnostic');
+    await openPlan();
+    // The diagnosis is established explicitly by the physician; a candidate alone is not a confirmed diagnosis.
+    fireEvent.click(screen.getByRole('radio', { name: THERAPY_COPY.es.statusEstablished }));
+    tab('diagnostic');
     fireEvent.click(screen.getByRole('button',{name:'Actualizar apoyo diagnóstico'}));
     await screen.findByText('SYNTHETIC_SELECTED_DIAGNOSIS');
-    expect(api.suggestTherapeuticPlan).not.toHaveBeenCalled();
+    expect(api.generateTherapeuticFlow).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button',{name:'Preparar pauta'}));
     await screen.findByDisplayValue('SYNTHETIC_MEDICATION_REGIMEN');
-    expect(vi.mocked(api.suggestTherapeuticPlan).mock.calls[0]![1]).toEqual({label:'SYNTHETIC_SELECTED_DIAGNOSIS',module_id:'synthetic-module',selection:'diagnostic'});
+    expect(vi.mocked(api.generateTherapeuticFlow).mock.calls[0]![0].intent.diagnosis).toEqual({label:'SYNTHETIC_SELECTED_DIAGNOSIS',module_id:'synthetic-module',status:'established',origin:'episode'});
   });
 
   it('keeps a late proposal out of a new episode and clears its review context', async () => {
-    let resolve!: (value: Awaited<ReturnType<typeof api.suggestTherapeuticPlan>>) => void;
-    const delayed=new Promise<Awaited<ReturnType<typeof api.suggestTherapeuticPlan>>>(done=>{resolve=done;});
-    vi.mocked(api.suggestTherapeuticPlan).mockReturnValueOnce(delayed);
+    let resolve!: (value: TherapeuticFlowResponse) => void;
+    const delayed=new Promise<TherapeuticFlowResponse>(done=>{resolve=done;});
+    vi.mocked(api.generateTherapeuticFlow).mockReturnValueOnce(delayed);
     vi.spyOn(window,'confirm').mockReturnValue(true);
     await openPlan();
     const encounter=screen.getByTestId('note-encounter').textContent;
     fireEvent.click(screen.getByRole('button',{name:'Preparar pauta'}));
-    const [note,selection,context]=vi.mocked(api.suggestTherapeuticPlan).mock.calls[0]!;
+    const request=vi.mocked(api.generateTherapeuticFlow).mock.calls[0]![0];
     fireEvent.click(screen.getByRole('button',{name:'Nueva nota'}));
-    await act(async()=>{resolve({blocked:false,issues:[],plan:syntheticTherapeuticPlan(note,selection,context)});await delayed;});
+    await act(async()=>{resolve(flowResponse(request));await delayed;});
     expect(screen.getByTestId('note-encounter').textContent).not.toBe(encounter);
     tab('plan');
     expect(screen.getByLabelText('Diagnóstico o patología')).toHaveValue('');
@@ -229,10 +249,10 @@ describe('Exact therapeutic plan review', () => {
   });
 
   it('does not mistake unchanged canonical text for patient identifiers but screens every clinical edit', async () => {
-    vi.mocked(api.suggestTherapeuticPlan).mockImplementationOnce(async(note,selection,context)=>{
-      const plan=syntheticTherapeuticPlan(note,selection,context);
-      plan.sections.initial_actions='Use patient-specific assessment and address barriers to care.';
-      return {blocked:false,issues:[],plan};
+    vi.mocked(api.generateTherapeuticFlow).mockImplementationOnce(async request=>{
+      const response=flowResponse(request);
+      response.plan!.sections.initial_actions='Use patient-specific assessment and address barriers to care.';
+      return response;
     });
     await openPlan(); await generate();
     expect(screen.queryByText(/STOP: posible identificador/)).not.toBeInTheDocument();
@@ -240,7 +260,7 @@ describe('Exact therapeutic plan review', () => {
     fireEvent.click(screen.getByRole('button',{name:'Editar pauta'}));
     change('Actuaciones iniciales','Use patient-specific assessment. Nombre: Juan Perez');
     confirm();
-    expect(screen.getByRole('button',{name:'Validar pauta'})).toBeDisabled();
+    expect(screen.getByRole('button',{name:/^Validar (pauta|cambios)$/})).toBeDisabled();
     expect(screen.getByRole('alert')).toHaveTextContent('STOP');
     expect(api.validateTherapeuticPlan).toHaveBeenCalledTimes(1);
   });

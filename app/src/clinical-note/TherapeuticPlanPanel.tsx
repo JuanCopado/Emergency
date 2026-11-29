@@ -2,8 +2,12 @@ import { Link } from 'react-router-dom';
 import { THERAPEUTIC_SECTION_KEYS } from './therapeuticReview';
 import { useTherapyCopy } from './therapyCopy';
 import type { TherapeuticConfirmations, TherapeuticPlan, TherapeuticSections, TherapyCatalogEntry, TherapySelection } from './types';
+import TherapeuticFlowPanel, { alertAffectsSection, completenessText, FlowAlertList, type FlowControls } from './TherapeuticFlowPanel';
 
 type Props = {
+  flow: FlowControls;
+  alertsStale: boolean;
+  exportPreview: string | null; exportPreviewCurrent: boolean; onExportPreview: () => void;
   selection: TherapySelection; catalog: TherapyCatalogEntry[]; catalogError: boolean;
   onSelection: (selection: TherapySelection) => void;
   weight: string; weightInvalid: boolean; onWeight: (value: string) => void;
@@ -28,6 +32,9 @@ export default function TherapeuticPlanPanel(props: Props) {
   const currentModuleKnown = props.catalog.some(entry => entry.id === props.selection.module_id);
   const plan = props.plan;
   const completedSections = plan ? THERAPEUTIC_SECTION_KEYS.filter(key => plan.sections[key].trim()).length : 0;
+  const alerts = plan?.flow?.alerts ?? [];
+  // Detected alerts are always summarised at the top; the rest of the alerts stay beside the section they affect.
+  const summaryAlerts = alerts.filter(alert => alert.state === 'detected' || !THERAPEUTIC_SECTION_KEYS.some(key => alertAffectsSection(alert, key)));
   return <section id="treatment" className="card space-y-4 p-4 sm:p-5" aria-labelledby="therapy-title" data-testid="therapeutic-plan-panel">
     <div className="flex flex-wrap items-start justify-between gap-3">
       <h2 id="therapy-title" className="text-lg font-bold">{c.title}</h2>
@@ -37,8 +44,10 @@ export default function TherapeuticPlanPanel(props: Props) {
     </div>
     <div role="note" aria-label={c.summaryTitle} className="space-y-2 rounded-xl border border-border bg-surface-2 p-3 text-sm" data-testid="therapy-scope-summary">
       <h3 className="font-semibold">{c.summaryTitle}</h3>
+      <p data-testid="therapy-mode" className="font-semibold">{props.selection.selection === 'diagnostic' ? c.modeEpisode : c.modeIsolated}</p>
       <p>{props.plan ? c.summaryPlan : c.summaryReference}</p>
       <p>{c.summarySelection}</p>
+      <p data-testid="therapy-data-used" className="text-sm">{c.dataUsed}: {props.selection.label.trim() || '—'} · {props.selection.selection === 'diagnostic' ? c.originDiagnostic : c.originManual} · {c.weight} {props.weight.trim() || '—'} · {props.allergiesReviewed ? c.allergiesReviewed : c.allergiesNotReviewed}</p>
       {props.plan && <p data-testid="therapy-section-progress">{c.summarySections.replace('{count}', String(completedSections))}</p>}
       {props.plan && <p className="break-all text-xs text-muted">{c.sourceRevision}: <code>{props.plan.source_revision}</code></p>}
       <p className="text-muted">{c.summarySafety}</p>
@@ -56,20 +65,35 @@ export default function TherapeuticPlanPanel(props: Props) {
     <label className="flex min-h-[44px] items-center gap-3 text-sm"><input type="checkbox" checked={props.privacyReviewed} onChange={event => props.onPrivacyReviewed(event.target.checked)}/>{c.privacy}</label>
     <p className="text-sm text-muted">{c.prerequisites}</p>
     {props.previousPlan.trim() && <details className="rounded-xl border border-border p-3"><summary className="cursor-pointer font-semibold">{c.previous}</summary><p className="mt-2 whitespace-pre-wrap break-words text-sm">{props.previousPlan}</p><p className="mt-2 text-sm text-muted">{c.previousHelp}</p>{!props.plan && <label className="mt-3 flex items-center gap-3 text-sm"><input type="checkbox" checked={props.includePrevious} onChange={event => props.onIncludePrevious(event.target.checked)}/>{c.includePrevious}</label>}</details>}
+    <TherapeuticFlowPanel {...props.flow}/>
     <button type="button" className="btn-primary" disabled={!props.canSuggest || props.busy !== null} onClick={props.onSuggest}>{props.busy === 'suggest' ? c.preparing : props.plan ? c.regenerate : c.suggest}</button>
     {!props.plan && <p className="text-sm text-muted">{c.empty}</p>}
     {props.plan && <>
       <div className="flex flex-wrap gap-2 text-sm"><strong>{props.plan.diagnosis.label}</strong><span className="chip">{props.plan.population === 'pediatric' ? c.pediatric : c.adult}</span></div>
+      <p className="text-sm font-semibold" data-testid="therapy-completeness" data-completeness={props.plan.flow?.completeness ?? 'unknown'}>{completenessText(props.plan.flow, c)}</p>
       {props.needsRegeneration && <p role="status" className="rounded-xl border border-danger p-3 text-sm font-semibold text-danger">{c.sourceChanged}</p>}
-      <div className="space-y-4">{THERAPEUTIC_SECTION_KEYS.map(key => <label key={key} className="block"><span className="label">{c[key]}</span><textarea className={`input min-h-28 ${!props.editing ? 'bg-surface-2' : ''}`} readOnly={!props.editing} value={props.plan!.sections[key]} onChange={event => props.onSection(key, event.target.value)}/></label>)}</div>
+      {props.alertsStale && <p role="status" data-testid="therapy-alerts-stale" className="rounded-xl border border-warn p-3 text-sm font-semibold text-warn">{c.alertsStaleBanner}</p>}
+      {summaryAlerts.length > 0 && <div className="space-y-2"><FlowAlertList alerts={summaryAlerts} c={c} stale={props.alertsStale}/></div>}
+      <div className="space-y-4">{THERAPEUTIC_SECTION_KEYS.map(key => <div key={key} className="space-y-2">
+        <label className="block"><span className="label">{c[key]}</span><textarea className={`input min-h-28 ${!props.editing ? 'bg-surface-2' : ''}`} readOnly={!props.editing} value={props.plan!.sections[key]} onChange={event => props.onSection(key, event.target.value)}/></label>
+        <FlowAlertList alerts={alerts.filter(alert => alertAffectsSection(alert, key))} c={c} compact stale={props.alertsStale}/>
+      </div>)}</div>
+      <details className="rounded-xl border border-border p-3" data-testid="therapy-preview" onToggle={event => { if ((event.currentTarget as HTMLDetailsElement).open) props.onExportPreview(); }}>
+        <summary className="cursor-pointer font-semibold">{c.previewTitle}</summary>
+        <p className="mt-2 text-sm">{props.reviewValid ? c.previewValidated : c.previewPending}</p>
+        <p className="mt-1 text-sm text-muted">{c.previewHelp}</p>
+        {props.exportPreview === null ? <p className="mt-2 text-sm text-muted">{c.previewNone}</p>
+          : props.exportPreviewCurrent ? <pre className="mt-3 max-h-96 overflow-auto whitespace-pre-wrap break-words font-mono text-xs" data-testid="therapy-preview-text">{props.exportPreview}</pre>
+          : <p role="status" className="mt-2 text-sm font-semibold text-warn">{c.previewStale}</p>}
+      </details>
       <button type="button" className="btn-ghost" onClick={props.onEdit} disabled={props.editing}>{c.edit}</button>
       <div className="space-y-3 rounded-xl border border-border p-3">
         <label className="flex items-start gap-3 text-sm"><input className="mt-1" type="checkbox" checked={props.confirmations.individualized} onChange={event => props.onConfirmation('individualized', event.target.checked)}/><span>{c.individualized}</span></label>
         <label className="flex items-start gap-3 text-sm"><input className="mt-1" type="checkbox" checked={props.confirmations.medication_safety_reviewed} onChange={event => props.onConfirmation('medication_safety_reviewed', event.target.checked)}/><span>{c.safety}</span></label>
         <div className="flex flex-wrap gap-3"><Link className="text-sm font-semibold text-primary underline" to="/clinical/medication-selection-safety">{c.safetyLink}</Link><Link className="text-sm font-semibold text-primary underline" to="/acute-medications">{c.pharmacology}</Link></div>
       </div>
-      <button type="button" aria-describedby="therapy-review-help" className={`btn text-white ${props.reviewValid ? 'bg-emerald-700 disabled:opacity-100' : 'bg-red-700 hover:bg-red-800'}`} disabled={props.reviewValid || !props.canValidate || props.busy !== null} onClick={props.onValidate}><ReviewIcon valid={props.reviewValid}/>{props.busy === 'validate' ? c.validating : props.reviewValid ? c.validated : c.validate}</button>
-      <p id="therapy-review-help" className="text-sm text-muted">{props.reviewValid ? c.scope : c.completedSections}</p>
+      <button type="button" aria-describedby="therapy-review-help" className={`btn text-white ${props.reviewValid ? 'bg-emerald-700 disabled:opacity-100' : 'bg-red-700 hover:bg-red-800'}`} disabled={props.reviewValid || !props.canValidate || props.busy !== null} onClick={props.onValidate}><ReviewIcon valid={props.reviewValid}/>{props.busy === 'validate' ? c.validating : props.reviewValid ? c.validated : props.editing ? c.validateChanges : c.validate}</button>
+      <p id="therapy-review-help" className="text-sm text-muted">{props.reviewValid ? c.scope : props.editing ? c.editNotValidated : c.completedSections}</p>
       <details className="rounded-xl border border-border p-3"><summary className="cursor-pointer font-semibold">{c.reference}</summary><p className="mt-3 text-sm text-muted">{c.sourceHelp}</p><ul className="mt-3 space-y-2 text-sm">{props.plan.source_refs.map((source, index) => <li key={`${source.module_id}-${index}`}><Link className="font-semibold text-primary underline" to={`/clinical/${encodeURIComponent(source.module_id)}`}>{source.module_id}</Link> · {c.sourceLanguage}: {source.language}</li>)}</ul><pre className="mt-4 whitespace-pre-wrap break-words font-sans text-sm">{props.plan.reference_text}</pre>{props.plan.missing_requirements.length > 0 && <div className="mt-3 text-sm"><p className="font-semibold">{c.sourceMissing}</p><ul className="mt-1 list-disc pl-5">{props.plan.missing_requirements.map((requirement, index) => <li key={index}>{requirement in c ? c[requirement as keyof typeof c] : requirement}</li>)}</ul></div>}</details>
     </>}
   </section>;

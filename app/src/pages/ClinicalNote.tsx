@@ -6,6 +6,8 @@ import { hasLocalIdentifierLabel } from '../clinical-note/privacy';
 import { parseFiniteDecimal, formatCanonicalNumber } from '../lib/format';
 import { useFormat } from '../lib/useFormat';
 import TherapeuticPlanPanel from '../clinical-note/TherapeuticPlanPanel';
+import { EMPTY_FLOW_PREP, flowPrepFacts, type FlowDiagnosisStatus, type FlowPrep, type FlowResult } from '../clinical-note/TherapeuticFlowPanel';
+import { applyFlowProposal, flowRequestSnapshot, isCurrentFlowResponse } from '../clinical-note/therapeuticFlow';
 import FreeTextWorkspace from '../clinical-note/FreeTextWorkspace';
 import { useTextWorkspaceCopy } from '../clinical-note/textWorkspaceCopy';
 import type { NoteField } from '../clinical-note/textStructuring';
@@ -25,7 +27,7 @@ import {
   preflightClinicalNote,
   prepareClinicalUpload,
   getTherapyCatalog,
-  suggestTherapeuticPlan,
+  generateTherapeuticFlow,
   validateTherapeuticPlan,
   ClinicalApiResponseError,
 } from '../clinical-note/api';
@@ -38,6 +40,8 @@ import type {
   TherapeuticSections,
   TherapyCatalogEntry,
   TherapyContext,
+  FlowDiagnosis,
+  TherapeuticFlowRequest,
   TherapySelection,
 } from '../clinical-note/types';
 
@@ -142,6 +146,14 @@ function ClinicalNoteEditor(){
  const [therapyEditing,setTherapyEditing]=useNoteDraftField('therapyEditing');
  const [therapyIncludePrevious,setTherapyIncludePrevious]=useNoteDraftField('therapyIncludePrevious');
  const [therapyBusy,setTherapyBusy]=useState<'suggest'|'validate'|null>(null);
+ // Transient: the FAST query and the diagnosis status are part of each request, not of the saved draft.
+ const [flowQuery,setFlowQuery]=useState('');
+ const [flowDiagnosisStatus,setFlowDiagnosisStatus]=useState<FlowDiagnosisStatus>('hypothesis');
+ const [flowResult,setFlowResult]=useState<FlowResult|null>(null);
+ const latestFlowRequest=useRef<(query:string)=>TherapeuticFlowRequest|null>(()=>null);
+ const [flowPrep,setFlowPrep]=useState<FlowPrep>(EMPTY_FLOW_PREP);
+ // The exact export preview is tied to the note revision it was generated from.
+ const [flowExportPreview,setFlowExportPreview]=useState<{revision:number;text:string;error?:string}|null>(null);
  const [therapyCatalog,setTherapyCatalog]=useState<TherapyCatalogEntry[]>([]);
  const [therapyCatalogRequested,setTherapyCatalogRequested]=useState(false);
  const [therapyCatalogError,setTherapyCatalogError]=useState(false);
@@ -304,30 +316,103 @@ function ClinicalNoteEditor(){
    setTherapyConfirmations(current=>({...current,[key]:checked}));
    setClinicianReviewed(false);
  }
- async function requestTherapy(selection:TherapySelection=therapySelection){
+ function flowReady(query:string,selection:TherapySelection){
+   return Boolean(privacyAck&&!numericStop&&!privacyStop&&!therapyWeightInvalid&&!busy&&(query.trim()||selection.label.trim()));
+ }
+ // The isoprenaline preparation form appears only for isoprenaline requests; its facts are sent only when complete.
+ function prepVisibleFor(query:string){
+   return /isoprenal/i.test(query)||flowResult?.response.flow.recognized.drug==='isoprenaline';
+ }
+ function buildFlowRequest(query:string,selection:TherapySelection=therapySelection):TherapeuticFlowRequest{
+   // A diagnosis is sent only with its catalogue module; a free label alone is not a referenced diagnosis.
+   const diagnosis:FlowDiagnosis|undefined=selection.label.trim()&&selection.module_id?{label:selection.label.trim(),module_id:selection.module_id,status:flowDiagnosisStatus,origin:selection.selection==='diagnostic'?'episode':'direct'}:undefined;
+   const facts=prepVisibleFor(query)?flowPrepFacts(flowPrep):undefined;
+   return {note:buildNote(),intent:{query:query.trim()||undefined,diagnosis},context:therapyContext,...(facts?{facts}:{})};
+ }
+ // Responses are compared with the request as it is now, not with a closure captured when the request was sent.
+ latestFlowRequest.current=(query:string)=>{try{return buildFlowRequest(query);}catch{return null;}};
+ function flowIsCurrent(result:FlowResult){
+   const now=latestFlowRequest.current(result.query);
+   return Boolean(now&&isCurrentFlowResponse(now,result.snapshot));
+ }
+ const flowStale=Boolean(flowResult&&!flowIsCurrent(flowResult));
+ const flowCanRun=flowReady(flowQuery,therapySelection);
+ const flowCanApply=Boolean(flowResult&&!flowStale&&!flowResult.response.blocked&&flowResult.response.plan&&therapyBusy===null);
+ // Alerts were computed for one case and one text: any later change makes them need re-evaluation.
+ const therapyEdited=Boolean(therapeuticPlan&&THERAPEUTIC_SECTION_KEYS.some(key=>therapeuticPlan.sections[key]!==therapyOriginalSections?.[key]));
+ const therapyAlertsStale=Boolean(therapeuticPlan&&(!therapyCaseCurrent||therapyEdited));
+ async function previewExport(){
+   if(!therapeuticPlan) return;
+   const revision=noteRevision.current;
+   if(exportBlocked){setFlowExportPreview({revision,text:'',error:ui("Exportação bloqueada até cumprir privacidade, revisão médica e resolução dos MCDT pendentes.")});return;}
+   let note:ClinicalNotePayload;
+   try{note=buildNote(true);}catch(error){setFlowExportPreview({revision,text:'',error:error instanceof Error?error.message:therapyCopy.errorSuggest});return;}
+   setFlowExportPreview({revision,text:''});
+   try{
+     // The preview uses the same preflight and canonical JSON export as the real export; nothing is re-derived here.
+     const preflight=await preflightClinicalNote(note);
+     if(revision!==noteRevision.current) return;
+     if(preflight.blocked){setFlowExportPreview({revision,text:'',error:preflight.findings.map(finding=>finding.message).join(' · ')});return;}
+     const out=await exportClinicalNote(note,'json');
+     if(revision!==noteRevision.current) return;
+     setFlowExportPreview({revision,text:await out.blob.text()});
+   }catch(error){
+     if(revision===noteRevision.current) setFlowExportPreview({revision,text:'',error:connectionErrorMessage(error,ui)??(error instanceof Error?error.message:therapyCopy.errorValidate)});
+   }
+ }
+ async function runFlow(query:string,selection:TherapySelection=therapySelection){
    setTab('plan');
-   if(!canSuggestTherapy||!selection.label.trim()) return;
+   if(!flowReady(query,selection)) return;
    touch();
    const revision=noteRevision.current;
    const requestId=++therapyRequestId.current;
+   let request:TherapeuticFlowRequest;
+   try{request=buildFlowRequest(query,selection);}catch(error){setApiError(error instanceof Error?error.message:therapyCopy.errorSuggest);return;}
+   const snapshot=flowRequestSnapshot(request);
    const isCurrent=()=>active.current&&revision===noteRevision.current&&requestId===therapyRequestId.current;
-   const note=buildNote();
-   const contextSnapshot=therapyContextSnapshot(note,selection,therapyContext);
    setApiError('');setTherapyBusy('suggest');
    try{
-     const result=await suggestTherapeuticPlan(note,selection,therapyContext);
+     const response=await generateTherapeuticFlow(request);
      if(!isCurrent()) return;
-     if(result.blocked||!result.plan){setApiError(result.issues.map(issue=>issue.message).join(' · ')||therapyCopy.errorSuggest);return;}
-     const includePrior=!therapeuticPlan&&therapyIncludePrevious&&Boolean(plan.trim());
-     setTherapyOriginalSections({...result.plan.sections});
-     setTherapyOriginalMetadata(therapySourceSnapshot(result.plan));
-     const proposal=includePrior?{...result.plan,sections:{...result.plan.sections,medications:[result.plan.sections.medications,plan.trim()].filter(Boolean).join('\n\n')}}:result.plan;
-     setTherapeuticPlan(proposal);
-     setTherapyGeneratedContext(contextSnapshot);
-     setTherapyEditing(includePrior);
-     setTherapySelection(selection);
+     const pending:FlowResult={query,response,request,snapshot,selection};
+     // Without an existing plan nothing is overwritten: the first complete proposal is shown as the plan at once.
+     // With a plan, the proposal waits for an explicit «Usar esta propuesta» and shows its differences first.
+     setFlowResult(pending);
+     if(!therapeuticPlan&&!response.blocked&&response.plan) applyFlowResult(pending);
    }catch(error){if(isCurrent())setApiError(connectionErrorMessage(error,ui)??(error instanceof Error?error.message:therapyCopy.errorSuggest));}
    finally{if(requestId===therapyRequestId.current)setTherapyBusy(null);}
+ }
+ function requestTherapy(selection:TherapySelection=therapySelection){return runFlow('',selection);}
+ function applyFlowResult(result:FlowResult){
+   if(!flowIsCurrent(result)) return;
+   // The service returns the normalised note. Only encounter.age may differ from what was sent, and only when none was sent.
+   const applied=applyFlowProposal(result.request,result.snapshot,result.response);
+   if(!applied){setApiError(therapyCopy.flowUnavailable);return;}
+   const proposed=applied.therapeutic_plan;
+   if(!proposed){setApiError(therapyCopy.errorSuggest);return;}
+   const sentAge=result.request.note.encounter.age;
+   const noAgeSent=sentAge.years===null&&sentAge.months===null;
+   const expected={...result.request.note,encounter:{...result.request.note.encounter,age:noAgeSent?applied.encounter.age:sentAge}};
+   if(therapyContextSnapshot(expected,result.selection,result.request.context)!==therapyContextSnapshot(applied,result.selection,result.request.context)){
+     setApiError(therapyCopy.flowIncompatible);return;
+   }
+   if(noAgeSent){
+     if(applied.encounter.age.years!==null){setAgeUnit('years');setAge(String(applied.encounter.age.years));}
+     else if(applied.encounter.age.months!==null){setAgeUnit('months');setAge(String(applied.encounter.age.months));}
+   }
+   const includePrior=!therapeuticPlan&&therapyIncludePrevious&&Boolean(plan.trim());
+   const next=includePrior?{...proposed,sections:{...proposed.sections,medications:[proposed.sections.medications,plan.trim()].filter(Boolean).join('\n\n')}}:proposed;
+   // The generated context is taken from the applied note itself, so the age it carries matches the form.
+   const contextSnapshot=therapyContextSnapshot(applied,result.selection,result.request.context);
+   setTherapyOriginalSections({...proposed.sections});
+   setTherapyOriginalMetadata(therapySourceSnapshot(proposed));
+   setTherapeuticPlan(next);
+   setTherapyGeneratedContext(contextSnapshot);
+   setTherapyEditing(includePrior);
+   setTherapeuticReview(null);
+   setTherapyValidatedSnapshot(null);
+   setTherapyConfirmations({individualized:false,medication_safety_reviewed:false});
+   setFlowResult(null);
  }
  async function validateTherapy(){
    if(!canValidateTherapy||!therapeuticPlan) return;
@@ -626,7 +711,17 @@ function ClinicalNoteEditor(){
    </section>}
 
    {tab==='plan'&&<section className="space-y-4">
-    <TherapeuticPlanPanel selection={therapySelection} catalog={therapyCatalog} catalogError={therapyCatalogError}
+    <TherapeuticPlanPanel
+      flow={{query:flowQuery,onQuery:setFlowQuery,canRun:flowCanRun,busy:therapyBusy!==null,onRun:()=>void runFlow(flowQuery),
+        diagnosisStatus:flowDiagnosisStatus,onDiagnosisStatus:status=>{setFlowDiagnosisStatus(status);touch();},
+        prep:flowPrep,onPrep:setFlowPrep,prepVisible:prepVisibleFor(flowQuery),
+        result:flowResult,stale:flowStale,currentPlan:therapeuticPlan,canApply:flowCanApply,applyReplaces:Boolean(therapeuticPlan),
+        onApply:()=>{if(flowResult)applyFlowResult(flowResult);}}}
+      alertsStale={therapyAlertsStale}
+      exportPreview={flowExportPreview===null?null:(flowExportPreview.error??flowExportPreview.text)}
+      exportPreviewCurrent={Boolean(flowExportPreview&&flowExportPreview.revision===noteRevision.current)}
+      onExportPreview={()=>void previewExport()}
+      selection={therapySelection} catalog={therapyCatalog} catalogError={therapyCatalogError}
       onSelection={changeTherapySelection} weight={therapyWeight} weightInvalid={therapyWeightInvalid}
       onWeight={value=>{setTherapyWeight(value);touch();}} allergiesReviewed={therapyAllergiesReviewed}
       onAllergiesReviewed={checked=>{setTherapyAllergiesReviewed(checked);touch();}}

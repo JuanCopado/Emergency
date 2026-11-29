@@ -8,6 +8,7 @@ import Home from '../pages/Home';
 import ClinicalNote from '../pages/ClinicalNote';
 import * as api from '../clinical-note/api';
 import { THERAPY_COPY } from '../clinical-note/therapyCopy';
+import type { TherapeuticFlowRequest, TherapeuticFlowResponse, TherapySelection } from '../clinical-note/types';
 import { syntheticTherapeuticPlan, syntheticTherapeuticReview } from './fixtures/therapeuticPlan';
 import { renderAt } from './render';
 
@@ -17,11 +18,21 @@ const routes = [
 ];
 function tab(name: string) { fireEvent.click(screen.getByTestId(`note-tab-${name}`)); }
 function change(label: string, value: string) { fireEvent.change(screen.getByLabelText(label), { target: { value } }); }
+/** Synthetic backend answer for the flow endpoint: the plan from the request, and the normalised note it was built on. */
+function flowResponse(request: TherapeuticFlowRequest): TherapeuticFlowResponse {
+  const diagnosis = request.intent.diagnosis;
+  const selection: TherapySelection = { label: diagnosis?.label ?? '', module_id: diagnosis?.module_id ?? null, selection: diagnosis?.origin === 'episode' ? 'diagnostic' : 'manual' };
+  return {
+    blocked: false, issues: [], plan: syntheticTherapeuticPlan(request.note, selection, request.context),
+    flow: { completeness: 'partial_coverage', recognized: { query: '', drug: null, age_years: null, weight_kg: null, diagnosis: null, unknown_drug_request: false } },
+    context_note: request.note,
+  };
+}
 
 beforeEach(() => {
   vi.restoreAllMocks(); localStorage.clear(); sessionStorage.clear();
   vi.spyOn(api, 'getTherapyCatalog').mockResolvedValue({ modules: [{ id: 'synthetic-module', title: 'SYNTHETIC_REFERENCE', populations: ['adult'], source_language: 'original' }] });
-  vi.spyOn(api, 'suggestTherapeuticPlan').mockImplementation(async (note, selection, context) => ({ blocked: false, issues: [], plan: syntheticTherapeuticPlan(note, selection, context) }));
+  vi.spyOn(api, 'generateTherapeuticFlow').mockImplementation(async request => flowResponse(request));
   vi.spyOn(api, 'validateTherapeuticPlan').mockResolvedValue({ blocked: false, issues: [], review: syntheticTherapeuticReview() });
 });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
@@ -39,7 +50,7 @@ describe('Existing TREATMENT panel entry and scope', () => {
     expect(screen.getByTestId('therapy-scope-summary')).toHaveTextContent(copy.summaryReference);
     expect(screen.getByTestId('therapy-scope-summary')).toHaveTextContent(copy.summarySelection);
     expect(screen.getByTestId('therapy-review-state')).toHaveTextContent(copy.pending);
-    expect(api.suggestTherapeuticPlan).not.toHaveBeenCalled();
+    expect(api.generateTherapeuticFlow).not.toHaveBeenCalled();
     expect(api.validateTherapeuticPlan).not.toHaveBeenCalled();
   });
 
@@ -57,7 +68,7 @@ describe('Existing TREATMENT panel entry and scope', () => {
     fireEvent.click(screen.getByRole('link', { name: THERAPY_COPY.es.navigationTreatment }));
     await screen.findByTestId('therapeutic-plan-panel');
     expect(screen.getByTestId('note-encounter')).toHaveTextContent(encounter!);
-    expect(api.suggestTherapeuticPlan).not.toHaveBeenCalled();
+    expect(api.generateTherapeuticFlow).not.toHaveBeenCalled();
     tab('text');
     expect(screen.getByTestId('free-text-original')).toHaveValue('Antecedentes: SYNTHETIC_ORIGINAL');
     expect(screen.getByTestId('free-text-sections')).toHaveTextContent('Antecedentes');
@@ -65,15 +76,16 @@ describe('Existing TREATMENT panel entry and scope', () => {
   });
 
   it('keeps completeness, case review and source version distinct and revokes review after a context edit', async () => {
-    vi.mocked(api.suggestTherapeuticPlan).mockImplementation(async (note, selection, context) => {
-      const plan = syntheticTherapeuticPlan(note, selection, context);
-      plan.sections.monitoring = '';
-      return { blocked: false, issues: [], plan };
+    vi.mocked(api.generateTherapeuticFlow).mockImplementation(async request => {
+      const response = flowResponse(request);
+      response.plan!.sections.monitoring = '';
+      return response;
     });
     await renderAt('/clinical-note#treatment', routes, 'es');
     await screen.findByRole('option', { name: 'SYNTHETIC_REFERENCE' });
-    change('Edad', '44'); change('Diagnóstico o patología', 'SYNTHETIC_HYPOTHESIS');
+    change('Edad', '44'); change('Diagnóstico o patología', 'SYNTHETIC_ESTABLISHED');
     change('Referencia clínica', 'synthetic-module'); change('Peso (kg)', '70');
+    fireEvent.click(screen.getByRole('radio', { name: THERAPY_COPY.es.statusEstablished }));
     fireEvent.click(screen.getByRole('checkbox', { name: THERAPY_COPY.es.privacy }));
     fireEvent.click(screen.getByRole('button', { name: THERAPY_COPY.es.suggest }));
     await screen.findByDisplayValue('SYNTHETIC_MEDICATION_REGIMEN');
@@ -86,7 +98,8 @@ describe('Existing TREATMENT panel entry and scope', () => {
     expect(screen.getByTestId('therapy-section-progress')).toHaveTextContent('5/5');
     fireEvent.click(screen.getByRole('checkbox', { name: THERAPY_COPY.es.individualized }));
     fireEvent.click(screen.getByRole('checkbox', { name: THERAPY_COPY.es.safety }));
-    fireEvent.click(screen.getByRole('button', { name: THERAPY_COPY.es.validate }));
+    // Editing does not validate: after an edit the action is «Validar cambios».
+    fireEvent.click(screen.getByRole('button', { name: THERAPY_COPY.es.validateChanges }));
     await screen.findByRole('button', { name: THERAPY_COPY.es.validated });
     expect(screen.getByTestId('therapy-scope-summary')).toHaveTextContent(THERAPY_COPY.es.summarySafety);
     change('Peso (kg)', '71');
@@ -103,7 +116,7 @@ describe('Existing TREATMENT panel entry and scope', () => {
     tab('plan');
     expect(await screen.findByText(THERAPY_COPY.es.errorCatalog)).toBeInTheDocument();
     expect(screen.getByTestId('therapy-scope-summary')).toHaveTextContent(THERAPY_COPY.es.summaryReference);
-    expect(api.suggestTherapeuticPlan).not.toHaveBeenCalled();
+    expect(api.generateTherapeuticFlow).not.toHaveBeenCalled();
     tab('history');
     expect(screen.getByLabelText('Motivo de consulta')).toHaveValue('SYNTHETIC_PRESERVED_NOTE');
   });
