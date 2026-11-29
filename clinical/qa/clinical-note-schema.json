@@ -1153,6 +1153,17 @@
                     "maxLength": 50000
                   },
                   "maxItems": 200
+                },
+                "supported_flow": {
+                  "type": "boolean"
+                },
+                "matched_contracts": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "maxItems": 200
                 }
               },
               "additionalProperties": false

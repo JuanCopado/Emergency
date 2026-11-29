@@ -5,6 +5,7 @@ therapy review/export gates. Missing clinical coverage is an explicit result.
 """
 from copy import deepcopy
 import hashlib
+import json
 from pathlib import Path
 import re
 import unicodedata
@@ -12,6 +13,7 @@ import unicodedata
 from infusion_calculator import fixed_dose_ml_h
 from pediatric_numbers import positive
 from therapeutic_flow_profiles import compile_profile, registry_revision
+from acute_medication_contracts import regimens
 
 
 def revision():
@@ -51,8 +53,13 @@ def recognize(query):
     drug_patterns = {"isoprenaline":r"\b(?:isoprenalina|isoprenaline|isoproterenol)\b",
                      "adrenaline":r"\b(?:adrenalina|adrenaline|epinephrine)\b",
                      "noradrenaline":r"\b(?:noradrenalina|noradrenaline|norepinephrine)\b"}
+    catalog=regimens()
+    for row in catalog:
+        name=_normal(row["drug"])
+        if name not in {"adrenalina","adrenaline","epinephrine"}:
+            drug_patterns.setdefault(name,r"\b"+re.escape(name)+r"\b")
     drugs = [name for name,pattern in drug_patterns.items() if any(not _negated(text,m.start()) for m in re.finditer(pattern,text))]
-    drug = drugs[0] if len(drugs)==1 and drugs[0]=="isoprenaline" else None
+    drug = drugs[0] if len(drugs)==1 else None
     ambiguities = [name for name,conflict in (("age",age_conflict),("weight",weight_conflict),("drug",len(drugs)>1)) if conflict]
     diagnosis = None
     def present(pattern):
@@ -67,6 +74,8 @@ def recognize(query):
     return {"query": query, "drug": drug, "age_years": age_years,
             "weight_kg": weight_kg, "diagnosis": diagnosis,
             "ambiguities": ambiguities,
+            "supported_flow":drug=="isoprenaline",
+            "matched_contracts":[r["id"] for r in catalog if _normal(r["drug"]) == drug or (drug=="adrenaline" and _normal(r["drug"])=="adrenalina")],
             "unknown_drug_request": drug_request and drug is None}
 
 
@@ -77,8 +86,17 @@ def _alert(code, state, message, action, *, severity="REVIEW", affected="plan", 
 
 def _source_updates(module_id):
     """Read documented states, not an invented periodic monitoring service."""
-    return [{"state": "monitor_not_available", "module_id": module_id,
-             "message": "No live periodic source monitor is connected to this request. Canonical source hashes are rechecked at validation."}]
+    registry=Path(__file__).resolve().parents[1]/"references/evidence-registry.json"
+    evidence=json.loads(registry.read_text(encoding="utf8"))["modules"].get(module_id,{})
+    result=[]
+    if evidence.get("stored_version"):
+        result.append({"state":"incorporated","module_id":module_id,
+            "message":"Stored canonical bibliography: "+str(evidence["stored_version"])+
+                "; last documented check: "+str(evidence.get("last_checked") or "not available")+
+                ". This is the recorded incorporated source scope, not a new full-text reading or clinical release."})
+    result.append({"state": "monitor_not_available", "module_id": module_id,
+             "message": "No live periodic source monitor is connected to this request. A newly detected publication is not silently incorporated; canonical content hashes are rechecked at validation."})
+    return result
 
 
 def test_context(note):
@@ -212,6 +230,10 @@ def generate(payload):
                 "flow": {"recognized": entities, "completeness": "missing_data"}}
     if entities["ambiguities"]:
         return {"blocked": True, "issues": [{"code": "FLOW_ENTITIES_AMBIGUOUS", "severity": "REVIEW", "message": "Clarify conflicting age, weight or medicine entities before using this request."}], "plan": None, "flow": {"recognized": entities, "completeness": "missing_data"}}
+    if entities["drug"] and not entities["supported_flow"]:
+        return {"blocked":True,"issues":[{"code":"FLOW_KNOWN_DRUG_NOT_CONNECTED","severity":"REVIEW",
+            "message":"The medicine is recognized, but this FAST therapeutic route is not connected to its indication-specific contract. Existing matched contracts are identified separately; none has been automatically substituted or applied to this indication."}],
+            "plan":None,"flow":{"recognized":entities,"completeness":"partial_coverage"}}
     diagnosis = intent.get("diagnosis")
     if diagnosis is None and entities["diagnosis"]:
         # Parsing is not physician confirmation. A FAST reference may show the

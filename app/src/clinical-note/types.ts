@@ -105,7 +105,7 @@ export type FlowDiagnosis = {label:string;module_id:string;status:'established'|
 export type FlowInfusionPreparation = {drug:'isoprenaline';amount_mg:number;final_volume_ml:number;diluent:string;product_reference:string;product_verified:boolean;compatibility_verified:boolean};
 export type FlowFacts = {allergy_status?:'unknown'|'reviewed_none'|'documented';medication_status?:'unknown'|'reviewed_none'|'documented';coexisting_diagnoses?:string[];infusion_preparation?:FlowInfusionPreparation;parameters?:Record<string,{state:'confirmed'|'unknown';value:string|number|boolean|null;unit:string|null;source:string|null}>};
 export type FlowAlert = {code:string;state:'detected'|'clear_within_coverage'|'not_evaluable';severity:string;affected:string;message:string;action:string;source_refs:TherapeuticPlan['source_refs']};
-export type FlowRecognition = {query:string;drug:string|null;age_years:number|null;weight_kg:number|null;diagnosis:{label:string;module_id:string}|null;unknown_drug_request:boolean;ambiguities?:string[]};
+export type FlowRecognition = {query:string;drug:string|null;age_years:number|null;weight_kg:number|null;diagnosis:{label:string;module_id:string}|null;unknown_drug_request:boolean;ambiguities?:string[];supported_flow?:boolean;matched_contracts?:string[]};
 export type TherapeuticFlow = {
   flow_revision?:string;
   infusion?:{drug:'isoprenaline';dose_mcg_min:number;concentration_mcg_ml:number;rate_ml_h:number;preparation:FlowInfusionPreparation;weight_required:false;scope:string};
