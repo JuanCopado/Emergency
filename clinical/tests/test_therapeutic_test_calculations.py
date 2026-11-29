@@ -8,7 +8,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from clinical_note_support import new_note,add_report
 from clinical_note_api import dispatch
 from therapeutic_plan_workflow import export_findings
-from therapeutic_test_calculations import prepare,calculate
+from therapeutic_test_calculations import prepare,calculate,trusted_calculation
+from therapeutic_flow import test_context as project_test_context
 from test_therapeutic_flow import request
 from therapeutic_flow import generate
 from therapeutic_plan_workflow import validate
@@ -38,6 +39,11 @@ class TestCalculationTests(unittest.TestCase):
         self.assertEqual(derived["kind"],"calculated_result");self.assertIsNone(derived["official_report"])
         self.assertIn("DERIVED",derived["findings"]);self.assertEqual(derived["time_label"],"SYNTHETIC-T0")
         self.assertEqual(derived["routed_modules"],["clinical-scores-calculators"])
+        self.assertTrue(trusted_calculation(derived))
+        self.assertEqual(project_test_context(result["note"])[-1]["review_state"],"recorded_calculation")
+        derived["findings"]+=" SYNTHETIC_LATER_EDIT"
+        self.assertFalse(trusted_calculation(derived))
+        self.assertEqual(project_test_context(result["note"])[-1]["review_state"],"pending_review")
         self.assertEqual(original["note"],before)
 
     def test_duplicates_missing_and_unknown_units_do_not_calculate_silently(self):
