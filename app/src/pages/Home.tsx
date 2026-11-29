@@ -7,11 +7,13 @@ import { AVAILABLE_GROUPS, REFERENCE_GROUPS } from '../data/moduleGroups';
 import { DraftBanner } from '../components/DraftBanner';
 import { ClinicalMinimalIntro } from './ClinicalMinimalIntro';
 import './clinical-minimal.css';
+import { useTherapyCopy } from '../clinical-note/therapyCopy';
 
 const GROUP_ICON: Record<string, IconName> = { vasoactive: 'heart', sedation: 'moon' };
 
 export default function Home() {
   const { t } = useTranslation();
+  const therapyCopy = useTherapyCopy();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const clinicalMinimal = searchParams.get('design') === 'clinical-minimal';
@@ -42,6 +44,7 @@ export default function Home() {
     <div className={`space-y-8${clinicalMinimal ? ' clinical-minimal-preview' : ''}`}>
       <nav aria-label={t('home.clinicalShortcuts')} className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
         <Link to="/clinical-note" className="btn-primary">{t('nav.clinicalNote')}</Link>
+        <Link to="/clinical-note#treatment" className="btn-ghost">{therapyCopy.navigationTreatment}</Link>
         <Link to="/calculator" className="btn-ghost">{t('home.openCalculator')}</Link>
         <Link to="/procedures" className="btn-ghost">{t('home.procedures')}</Link>
         <Link to="/pediatrics" className="btn-ghost">{t('home.pediatrics')}</Link>
