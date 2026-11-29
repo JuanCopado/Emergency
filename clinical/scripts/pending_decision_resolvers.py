@@ -1,7 +1,8 @@
-"""Contracts for the two open owner decisions of 29/11/2026. Nothing is returned until the owner confirms them.
+"""Contracts for the three decisions confirmed by the owner on 29/11/2026 at 22:01 UTC, each inside its exact scope.
 
-DEC-PED-CROUP-ADR-NEB-01 and DEC-CAP-LEVO-EU-US-01 are OPEN: both resolvers answer PENDING_OWNER_CONFIRMATION
-unless the record in owner-decisions-2026-11-29.json says CONFIRMED_BY_OWNER. Not wired to any route or profile.
+DEC-PED-CROUP-ADR-NEB-01, DEC-CAP-LEVO-EU-US-01 and DEC-STEMI-TNK-HALFDOSE-75-01: every resolver answers
+PENDING_OWNER_CONFIRMATION unless the record in owner-decisions-2026-11-29.json says CONFIRMED_BY_OWNER.
+Confirmation does not activate any profile: nothing here is wired to a route, profile or screen.
 """
 import json
 import math
@@ -11,6 +12,7 @@ from pediatric_numbers import MAX_PATIENT_WEIGHT_KG, MIN_PATIENT_WEIGHT_KG
 
 RECORD = Path(__file__).resolve().parents[1] / "references/owner-decisions-2026-11-29.json"
 ADR_ID, LEVO_ID = "DEC-PED-CROUP-ADR-NEB-01", "DEC-CAP-LEVO-EU-US-01"
+TNK_ID = "DEC-STEMI-TNK-HALFDOSE-75-01"
 PENDING = {"status": "PENDING_OWNER_CONFIRMATION"}
 
 
@@ -68,3 +70,40 @@ def cap_levofloxacin(presentation, crcl_cg, confirmed=None):
             return {"status": "NOT_EVALUABLE_RENAL_ADJUSTMENT_750", "regimen": None}
         return {"status": "RESOLVED", "regimen": {"dose_mg": 750, "interval_h_options": [24]}}
     return {"status": "NOT_EVALUABLE_PRESENTATION", "regimen": None}
+
+
+# Metalyse (EMA, section 4.2, read 29/11/2026): full dose by weight band; 1 mL of reconstituted solution = 5 mg.
+TNK_FULL_DOSE_BANDS_MG = ((60, 30.0), (70, 35.0), (80, 40.0), (90, 45.0), (float("inf"), 50.0))
+TNK_MG_PER_ML = 5.0
+TNK_AGE_YEARS = 75
+TNK_SMPC_ONSET_WINDOW_H = 6
+
+
+def _tnk_full_dose_mg(weight):
+    return next(dose for ceiling, dose in TNK_FULL_DOSE_BANDS_MG if weight < ceiling)
+
+
+def tenecteplase_stemi_elderly(age_years, weight_kg, product="metalyse", confirmed=None):
+    """Option SI of DEC-STEMI-TNK-HALFDOSE-75-01: Metalyse in STEMI fibrinolysis at age >= 75 years, 50 % of the weight band.
+
+    The result always carries the label full dose and the discrepancy notice; below 75 years nothing is proposed here.
+    """
+    if not (decision_confirmed(TNK_ID) if confirmed is None else confirmed):
+        return dict(PENDING, dose_mg=None)
+    age, weight = _num(age_years), _num(weight_kg)
+    if age is None or age <= 0 or weight is None or weight <= 0:
+        return {"status": "MISSING_OR_INVALID_INPUT", "dose_mg": None}
+    if product != "metalyse":
+        return {"status": "PRODUCT_NOT_COVERED", "dose_mg": None}
+    if not MIN_PATIENT_WEIGHT_KG <= weight <= MAX_PATIENT_WEIGHT_KG:
+        return {"status": "WEIGHT_OUT_OF_APPROVED_RANGE", "dose_mg": None}
+    if age < TNK_AGE_YEARS:
+        return {"status": "OUT_OF_CONFIRMED_STRATUM", "dose_mg": None}
+    full = _tnk_full_dose_mg(weight)
+    half = full / 2
+    return {"status": "OWNER_CONFIRMED_STRATUM", "dose_mg": half, "volume_ml": half / TNK_MG_PER_ML,
+            "reference_full_dose_mg": full, "full_dose_volume_ml": full / TNK_MG_PER_ML,
+            "basis": "ESC 2023 class IIa B (STREAM)", "smpc_onset_window_hours": TNK_SMPC_ONSET_WINDOW_H,
+            "alerts": [{"code": "DISCREPANCY_SMPC_EMA_METALYSE_4_2", "kind": "discrepancy",
+                        "text": "Mitad de dosis fuera de la tabla literal de la ficha EMA de Metalyse (4.2); la ficha indica precaucion en >= 75 anos y no recoge dosis reducida."},
+                       {"code": "WINDOW_SMPC_6H_FROM_ONSET", "kind": "precaution"}]}

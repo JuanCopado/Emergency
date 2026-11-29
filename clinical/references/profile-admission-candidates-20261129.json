@@ -799,5 +799,6 @@
         "Validación clínica independiente humana de la ficha completa antes de cambiar `runtime_allowed_in_pr152` a `true`."
       ]
     }
-  }
+  },
+  "owner_decisions_update_2026_11_29_22_01": "DEC-PED-CROUP-ADR-NEB-01, DEC-CAP-LEVO-EU-US-01 y DEC-STEMI-TNK-HALFDOSE-75-01 confirmadas (SÍ); los textos 'pendiente' de este archivo son anteriores. Resolvedores en scripts/pending_decision_resolvers.py; perfiles sin activar."
 }

@@ -659,7 +659,10 @@
       "DEC-ENOX-STEMI-75-RENAL-01",
       "DEC-CAP-DURATION-ATS2025-01",
       "DEC-PED-CROUP-DEXA-01",
-      "DEC-COLCHICINE-EU-US-01"
+      "DEC-COLCHICINE-EU-US-01",
+      "DEC-PED-CROUP-ADR-NEB-01",
+      "DEC-CAP-LEVO-EU-US-01",
+      "DEC-STEMI-TNK-HALFDOSE-75-01"
     ],
     "pending_owner_explicit_approval": []
   },

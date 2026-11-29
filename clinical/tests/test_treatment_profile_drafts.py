@@ -64,11 +64,12 @@ class Drafts(unittest.TestCase):
         self.assertEqual(len(ids), 8)
         self.assertEqual(drafts.load()["reference_reconciliation"]["activated_by_this_reconciliation"], 0)
 
-    def test_the_four_confirmed_decisions_stay_locked_and_nothing_is_pending(self):
+    def test_the_seven_confirmed_decisions_stay_locked_and_nothing_is_pending(self):
         boundary = drafts.load()["owner_decisions_boundary"]
         self.assertEqual(boundary["pending_owner_explicit_approval"], [])
         self.assertEqual(set(boundary["confirmed_locked_not_activated_in_runtime"]),
-                         {"DEC-ENOX-STEMI-75-RENAL-01", "DEC-CAP-DURATION-ATS2025-01", "DEC-PED-CROUP-DEXA-01", "DEC-COLCHICINE-EU-US-01"})
+                         {"DEC-ENOX-STEMI-75-RENAL-01", "DEC-CAP-DURATION-ATS2025-01", "DEC-PED-CROUP-DEXA-01", "DEC-COLCHICINE-EU-US-01",
+                          "DEC-PED-CROUP-ADR-NEB-01", "DEC-CAP-LEVO-EU-US-01", "DEC-STEMI-TNK-HALFDOSE-75-01"})
 
     def test_duplicated_reference_is_rejected(self):
         document = copy.deepcopy(drafts.load())

@@ -1,14 +1,17 @@
 {
   "schema_version": "1.0",
   "recorded_on": "2026-11-29",
-  "decision_source": "Mensajes del propietario (Dr. Juan Copado Ceballos) del 29/11/2026: confirmación inicial, corrección prioritaria y confirmación explícita de colchicina de las 17:44 UTC; texto de las preguntas en owner_decisions_update_20261129_v3.json",
+  "decision_source": "Mensajes del propietario (Dr. Juan Copado Ceballos) del 29/11/2026: confirmación inicial, corrección prioritaria y confirmación explícita de colchicina de las 17:44 UTC; texto de las preguntas en owner_decisions_update_20261129_v3.json · 22:01 UTC: confirmación de DEC-PED-CROUP-ADR-NEB-01, DEC-CAP-LEVO-EU-US-01 y DEC-STEMI-TNK-HALFDOSE-75-01 (siete confirmadas).",
   "clinical_status": "CLINICALLY_PENDING",
   "release_status": "NO_GO_CLINICAL_RELEASE",
   "do_not_ask_again": [
     "DEC-ENOX-STEMI-75-RENAL-01",
     "DEC-CAP-DURATION-ATS2025-01",
     "DEC-PED-CROUP-DEXA-01",
-    "DEC-COLCHICINE-EU-US-01"
+    "DEC-COLCHICINE-EU-US-01",
+    "DEC-PED-CROUP-ADR-NEB-01",
+    "DEC-CAP-LEVO-EU-US-01",
+    "DEC-STEMI-TNK-HALFDOSE-75-01"
   ],
   "decisions": [
     {
@@ -122,15 +125,12 @@
       "runtime_enabled": false,
       "activation_gate": "Admisión de tx-pediatric-croup y clasificación de gravedad (westley-croup)",
       "indication_rule": "Dexametasona solo cuando esté indicada: no se administra sistemáticamente ante tos perruna aislada sin estridor actual ni antecedente de estridor ni tiraje; leve con estridor (actual o referido) y moderado 0,15 mg/kg VO; grave 0,6 mg/kg VO/IM/IV con techo de 12 mg (indicación del propietario del 29/11/2026; matiz del antecedente de estridor tomado del borrador de Gemini, RCH 2024, no recontrastado)"
-    }
-  ],
-  "not_decided": [],
-  "open_decisions": [
+    },
     {
       "decision_id": "DEC-PED-CROUP-ADR-NEB-01",
       "profile_id": "tx-pediatric-croup",
       "title_es": "Dosis de adrenalina nebulizada 1:1000 (1 mg/mL) en crup pediátrico grave (< 10 kg)",
-      "approval_status": "OPEN_NOT_ANSWERED",
+      "approval_status": "CONFIRMED_BY_OWNER",
       "priority": 1,
       "runtime_enabled": false,
       "why_material": "Divergencia directa entre guías pediátricas primarias en niños < 10 kg: RCH Croup (Sept 2024) y NSW ECAT (Dic 2023) pautan dosis fija `5 mL` (`5 mg`) de adrenalina 1:1000 sin diluir, mientras el NSW Emergency Resuscitation Cue Poster (Mayo 2025) y protocolos pediátricos ponderales (AEP/SEUP) pautan `0,5 mL/kg` (máx `5 mL` = `5 mg`). En un lactante de 6 kg la diferencia es `3 mL` vs `5 mL`.",
@@ -148,13 +148,18 @@
       ],
       "concrete_yes_no_question": "En `tx-pediatric-croup` (crup grave/riesgo vital), ¿autorizas pautar adrenalina nebulizada `1:1000 (1 mg/mL)` a **`0,5 mL/kg` (máximo `5 mL` = `5 mg`)** (frente a `5 mL` fijos de RCH 2024), con observación hospitalaria obligatoria `>= 3–4 h` y alerta de sulfitos/prohibición de vía IV directa? (SÍ / NO).",
       "contract": "clinical/scripts/pending_decision_resolvers.py",
-      "activation_gate": "Respuesta explícita del propietario; incluso confirmada, no activa el perfil"
+      "activation_gate": "Admisión del perfil por el propietario; la confirmación no activa el perfil ni libera nada",
+      "response": "SÍ (explícito)",
+      "confirmed_at_utc": "2026-11-29T22:01:00Z",
+      "confirmation_source": "Mensaje del propietario del 29/11/2026, 22:01 UTC: confirmación médica definitiva (SÍ expreso)",
+      "confirmed_scope": "tx-pediatric-croup, crup grave: adrenalina 1:1000 (1 mg/mL) nebulizada a 0,5 mL/kg con techo de 5 mL (5 mg), completando con suero fisiológico hasta 4-5 mL si el volumen es pequeño; sustituye la dosis fija de 5 mL",
+      "implementation_status": "RESOLVER_PREPARED_PROFILE_NOT_ADMITTED"
     },
     {
       "decision_id": "DEC-CAP-LEVO-EU-US-01",
       "profile_id": "tx-cap-adult",
       "title_es": "Pauta de levofloxacino en NAC adulta: ficha técnica ES/PT (`500 mg c/12–24 h`) vs ATS/IDSA EE. UU. (`750 mg/24 h`)",
-      "approval_status": "OPEN_NOT_ANSWERED",
+      "approval_status": "CONFIRMED_BY_OWNER",
       "priority": 1,
       "runtime_enabled": false,
       "why_material": "ATS/IDSA 2019 pauta `levofloxacino 750 mg cada 24 h` (comprimido comercial de 750 mg en EE. UU.), pero en España (`CIMA 75614/72904`) y Portugal (`DGS 045/2011`) solo existen comprimidos de **`500 mg`** (divisibles a 250 mg) y la ficha técnica AEMPS §4.2 fija para NAC **`500 mg una o dos veces al día`** (500 mg c/12–24 h).",
@@ -172,13 +177,18 @@
       ],
       "concrete_yes_no_question": "En `tx-cap-adult` (cuando se seleccione levofloxacino como alternativa), ¿autorizas condicionar la pauta a la presentación/ficha técnica aplicable (**`500 mg` c/12–24 h** conforme a `CIMA 75614` en ES/PT frente a **`750 mg/24 h`** donde exista comprimido de 750 mg, siempre con ajuste si `CrCl < 50 mL/min`)? (SÍ / NO).",
       "contract": "clinical/scripts/pending_decision_resolvers.py",
-      "activation_gate": "Respuesta explícita del propietario; incluso confirmada, no activa el perfil"
+      "activation_gate": "Admisión del perfil por el propietario; la confirmación no activa el perfil ni libera nada",
+      "response": "SÍ (explícito)",
+      "confirmed_at_utc": "2026-11-29T22:01:00Z",
+      "confirmation_source": "Mensaje del propietario del 29/11/2026, 22:01 UTC: confirmación médica definitiva (SÍ expreso)",
+      "confirmed_scope": "tx-cap-adult, levofloxacino como alternativa: pauta condicionada a la presentación y ficha aplicables (500 mg cada 12-24 h con CIMA 75614 en ES/PT; 750 mg/24 h donde exista comprimido de 750 mg), siempre con ajuste si ClCr < 50 mL/min",
+      "implementation_status": "RESOLVER_PREPARED_PROFILE_NOT_ADMITTED"
     },
     {
       "decision_id": "DEC-STEMI-TNK-HALFDOSE-75-01",
       "profile_id": "tx-stemi-acute-phase-adult",
       "title_es": "Tenecteplasa (Metalyse) en IAMCEST con edad >= 75 años: mitad de dosis (ESC 2023) vs. dosis completa ponderal (SmPC EMA)",
-      "approval_status": "OPEN_NOT_ANSWERED",
+      "approval_status": "CONFIRMED_BY_OWNER",
       "priority": 3,
       "runtime_enabled": false,
       "why_material": "En IAMCEST con fibrinólisis en >= 75 años (alto riesgo de hemorragia intracraneal), ESC 2023 recomienda considerar mitad de dosis de tenecteplasa (Clase IIa B, ensayos STREAM/STREAM-2), mientras la ficha técnica centralizada EMA de Metalyse (§4.2, ES y PT, act. 21/07/2026) recoge únicamente la tabla de dosis ponderal completa (30–50 mg), haciendo la reducción al 50 % un uso fuera de posología literal de ficha técnica.",
@@ -195,10 +205,18 @@
         }
       ],
       "concrete_yes_no_question": "En `tx-stemi-acute-phase-adult` (IAMCEST con fibrinólisis con `Metalyse` en edad `>= 75 años`), ¿autorizas proponer directamente la **mitad de dosis ponderal (50 %)** conforme a `ESC 2023` (Clase IIa B) con aviso visible de uso fuera de tabla literal `EMA Metalyse §4.2`, o prefieres NO automatizarla y exigir selección manual entre mitad de dosis y dosis completa? (SÍ = proponer 50 % con aviso; NO = bloquear cálculo automático y exigir selección manual).",
-      "contract": "Ninguno todavía: no se codifica hasta la respuesta expresa del propietario",
-      "activation_gate": "Respuesta explícita del propietario; incluso confirmada, no activa el perfil"
+      "contract": "clinical/scripts/pending_decision_resolvers.py",
+      "activation_gate": "Admisión del perfil por el propietario; la confirmación no activa el perfil ni libera nada",
+      "response": "SÍ (explícito)",
+      "confirmed_at_utc": "2026-11-29T22:01:00Z",
+      "confirmation_source": "Mensaje del propietario del 29/11/2026, 22:01 UTC: confirmación médica definitiva (SÍ expreso)",
+      "confirmed_scope": "tx-stemi-acute-phase-adult, IAMCEST con fibrinólisis con Metalyse y edad >= 75 años: proponer directamente la mitad de la dosis ponderal (50 %; 15-25 mg) conforme a ESC 2023 (Clase IIa B), con aviso visible de uso fuera de la tabla literal de la ficha EMA de Metalyse (apartado 4.2)",
+      "implementation_status": "RESOLVER_PREPARED_PROFILE_NOT_ADMITTED",
+      "mandatory_notice": "Posología fuera de la tabla literal de la ficha EMA de Metalyse 4.2 (que indica precaución en >= 75 años y no recoge dosis reducida); mostrar ambas referencias y la ventana de la ficha de 6 h desde el inicio de síntomas"
     }
   ],
+  "not_decided": [],
+  "open_decisions": [],
   "open_decisions_source": [
     {
       "pack": "EMERGENCY_JSON_PACK_PR152_20261129_v2.zip",
@@ -210,5 +228,6 @@
       "file": "owner_new_material_decisions_priority3_v1.json",
       "sha256": "c623753238dd34fa153f48a47dd1c062cd7142313753af25370cc884cf81524f"
     }
-  ]
+  ],
+  "open_decisions_closed_on": "2026-11-29T22:01:00Z"
 }

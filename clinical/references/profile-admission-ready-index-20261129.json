@@ -13,7 +13,7 @@
       "sha256": "0eb43ae9b36695c20321dab921a1c0b0f6a02843b3d8025ec0f98c357f9d7b4c",
       "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
       "runtime_enabled": false,
-      "open_decisions_referenced": [
+      "decisions_referenced_now_confirmed": [
         "DEC-CAP-LEVO-EU-US-01"
       ]
     },
@@ -23,7 +23,7 @@
       "sha256": "4c1b73f7e37cfde27b2b427253e2f25a5dc5c3914494ec02efe5e9c9407bacd3",
       "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
       "runtime_enabled": false,
-      "open_decisions_referenced": [
+      "decisions_referenced_now_confirmed": [
         "DEC-PED-CROUP-ADR-NEB-01"
       ]
     },
@@ -33,7 +33,7 @@
       "sha256": "fcba5232701a0359c25495a22a1077dba99367d8dc5081377fcc63d557ccc209",
       "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
       "runtime_enabled": false,
-      "open_decisions_referenced": []
+      "decisions_referenced_now_confirmed": []
     },
     {
       "profile_id": "tx-copd-exacerbation-adult",
@@ -41,7 +41,7 @@
       "sha256": "e9bc1690cf4af83f09cdd2f10d7e5773572f2f1283e3779a7cd96ae0711161ef",
       "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
       "runtime_enabled": false,
-      "open_decisions_referenced": []
+      "decisions_referenced_now_confirmed": []
     },
     {
       "profile_id": "tx-stemi-acute-phase-adult",
@@ -49,7 +49,7 @@
       "sha256": "76169939d5c09870bb27f26534df7512d791d843ad6db9268cfb09498811863e",
       "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
       "runtime_enabled": false,
-      "open_decisions_referenced": [
+      "decisions_referenced_now_confirmed": [
         "DEC-STEMI-TNK-HALFDOSE-75-01"
       ]
     },
@@ -59,7 +59,7 @@
       "sha256": "007ea25b7604aa61540ed960b450c2a2db90c27156cf497d144a79ef025d6516",
       "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
       "runtime_enabled": false,
-      "open_decisions_referenced": []
+      "decisions_referenced_now_confirmed": []
     }
   ],
   "verified_against_repo": [
@@ -71,13 +71,13 @@
       "DEC-ENOX-STEMI-75-RENAL-01",
       "DEC-CAP-DURATION-ATS2025-01",
       "DEC-PED-CROUP-DEXA-01",
-      "DEC-COLCHICINE-EU-US-01"
-    ],
-    "open_not_answered": [
+      "DEC-COLCHICINE-EU-US-01",
       "DEC-PED-CROUP-ADR-NEB-01",
       "DEC-CAP-LEVO-EU-US-01",
       "DEC-STEMI-TNK-HALFDOSE-75-01"
-    ]
+    ],
+    "open_not_answered": [],
+    "seven_confirmed_on": "2026-11-29T22:01:00Z"
   },
   "not_integrated": {
     "emergency_pending_gaps_closure_batch3_20261129.json": "lote regulatorio no verificado contra fuentes primarias",

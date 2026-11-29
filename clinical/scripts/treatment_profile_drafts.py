@@ -4,7 +4,8 @@ from pathlib import Path
 
 REFERENCE = Path(__file__).resolve().parents[1] / "references/treatment-profile-drafts-20261129.json"
 EXPECTED_PROFILES = 11
-CONFIRMED_DECISIONS = {"DEC-ENOX-STEMI-75-RENAL-01", "DEC-CAP-DURATION-ATS2025-01", "DEC-PED-CROUP-DEXA-01", "DEC-COLCHICINE-EU-US-01"}
+CONFIRMED_DECISIONS = {"DEC-ENOX-STEMI-75-RENAL-01", "DEC-CAP-DURATION-ATS2025-01", "DEC-PED-CROUP-DEXA-01", "DEC-COLCHICINE-EU-US-01",
+                       "DEC-PED-CROUP-ADR-NEB-01", "DEC-CAP-LEVO-EU-US-01", "DEC-STEMI-TNK-HALFDOSE-75-01"}
 
 
 def validate(document):
@@ -32,7 +33,7 @@ def validate(document):
         errors.append("reconciliation activated a rule")
     boundary = document.get("owner_decisions_boundary", {})
     if boundary.get("pending_owner_explicit_approval") != [] or set(boundary.get("confirmed_locked_not_activated_in_runtime", [])) != CONFIRMED_DECISIONS:
-        errors.append("the four confirmed decisions changed")
+        errors.append("the seven confirmed decisions changed")
     invariants = " ".join(document.get("global_discharge_invariants", []))
     for needle in ("automatic_discharge_allowed = false", "A14", "plan_version"):
         if needle not in invariants:

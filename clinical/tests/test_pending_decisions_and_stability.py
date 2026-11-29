@@ -1,4 +1,4 @@
-"""Three open owner decisions stay pending and unwired; ATS 2025 stability boundaries; candidate packs review-only."""
+"""Seven confirmed owner decisions (three of them confirmed at 22:01 UTC) stay unwired; ATS 2025 stability boundaries; candidate packs review-only."""
 import json
 import sys
 import unittest
@@ -7,38 +7,78 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import pending_decision_resolvers as pend
+from pediatric_numbers import MAX_PATIENT_WEIGHT_KG as MAX_W, MIN_PATIENT_WEIGHT_KG as MIN_W
 import treatment_decision_resolvers as rules
 
 RECORD = json.loads((ROOT / "references/owner-decisions-2026-11-29.json").read_text(encoding="utf-8"))
-OPEN = {d["decision_id"]: d for d in RECORD["open_decisions"]}
 CANDIDATES = json.loads((ROOT / "references/profile-admission-candidates-20261129.json").read_text(encoding="utf-8"))
 
 
-class OpenDecisions(unittest.TestCase):
-    def test_both_are_open_unanswered_and_unwired(self):
-        self.assertEqual(set(OPEN), {pend.ADR_ID, pend.LEVO_ID, "DEC-STEMI-TNK-HALFDOSE-75-01"})
-        for decision in OPEN.values():
-            self.assertEqual(decision["approval_status"], "OPEN_NOT_ANSWERED")
+class ConfirmedDecisions(unittest.TestCase):
+    NEW = {pend.ADR_ID, pend.LEVO_ID, pend.TNK_ID}
+
+    def test_the_three_are_confirmed_closed_and_not_runtime(self):
+        self.assertEqual(RECORD["open_decisions"], [])
+        by_id = {d["decision_id"]: d for d in RECORD["decisions"]}
+        for decision_id in self.NEW:
+            decision = by_id[decision_id]
+            self.assertEqual(decision["approval_status"], "CONFIRMED_BY_OWNER")
+            self.assertEqual(decision["response"], "S\u00cd (expl\u00edcito)")
+            self.assertEqual(decision["confirmed_at_utc"], "2026-11-29T22:01:00Z")
             self.assertIs(decision["runtime_enabled"], False)
-            question = decision["concrete_yes_no_question"]
-            self.assertTrue("(SÍ / NO)" in question or ("SÍ =" in question and "NO =" in question))
+            self.assertIn(decision_id, RECORD["do_not_ask_again"])
+            self.assertTrue(pend.decision_confirmed(decision_id))
+        self.assertEqual(len(RECORD["do_not_ask_again"]), 7)
+        self.assertEqual(RECORD["clinical_status"], "CLINICALLY_PENDING")
+        self.assertEqual(RECORD["release_status"], "NO_GO_CLINICAL_RELEASE")
+        self.assertIn("aviso visible", by_id[pend.TNK_ID]["confirmed_scope"])
+        self.assertIn("ficha EMA", by_id[pend.TNK_ID]["mandatory_notice"])
+
+    def test_resolvers_stay_unwired(self):
         for path in (ROOT / "scripts").glob("*.py"):
             if path.name != "pending_decision_resolvers.py":
                 self.assertNotIn("pending_decision_resolvers", path.read_text(encoding="utf-8"), path.name)
 
-    def test_nothing_is_returned_while_pending(self):
-        self.assertFalse(pend.decision_confirmed(pend.ADR_ID))
-        self.assertFalse(pend.decision_confirmed(pend.LEVO_ID))
-        self.assertEqual(pend.croup_adrenaline_nebulized("severe", 6)["status"], "PENDING_OWNER_CONFIRMATION")
-        self.assertIsNone(pend.croup_adrenaline_nebulized("severe", 6)["dose_ml"])
-        self.assertIsNone(pend.cap_levofloxacin("ES_PT_500MG", 80)["regimen"])
+    def test_without_confirmation_nothing_is_returned(self):
+        self.assertEqual(pend.croup_adrenaline_nebulized("severe", 6, confirmed=False)["status"], "PENDING_OWNER_CONFIRMATION")
+        self.assertIsNone(pend.cap_levofloxacin("ES_PT_500MG", 80, confirmed=False)["regimen"])
+        self.assertIsNone(pend.tenecteplase_stemi_elderly(80, 70, confirmed=False)["dose_mg"])
 
-    def test_the_four_confirmed_decisions_are_untouched(self):
-        ids = {d["decision_id"]: d.get("response") for d in RECORD["decisions"]}
-        self.assertEqual(set(ids), {"DEC-ENOX-STEMI-75-RENAL-01", "DEC-CAP-DURATION-ATS2025-01", "DEC-PED-CROUP-DEXA-01", "DEC-COLCHICINE-EU-US-01"})
+    def test_the_seven_decisions_are_the_full_set(self):
+        ids = {d["decision_id"] for d in RECORD["decisions"]}
+        self.assertEqual(ids, set(RECORD["do_not_ask_again"]))
         self.assertEqual(RECORD["not_decided"], [])
-        for key in ids:
-            self.assertNotIn(key, OPEN)
+
+
+class TenecteplaseHalfDoseContract(unittest.TestCase):
+    def dose(self, age, weight, product="metalyse"):
+        return pend.tenecteplase_stemi_elderly(age, weight, product)
+
+    def test_half_of_each_weight_band_with_label_dose_alongside(self):
+        for weight, full in ((59.9, 30), (60, 35), (69.9, 35), (70, 40), (79.9, 40), (80, 45), (89.9, 45), (90, 50), (150, 50)):
+            out = self.dose(75, weight)
+            self.assertEqual(out["status"], "OWNER_CONFIRMED_STRATUM")
+            self.assertEqual(out["reference_full_dose_mg"], full)
+            self.assertEqual(out["dose_mg"], full / 2)
+            self.assertEqual(out["volume_ml"], full / 10)
+
+    def test_age_boundary_is_75_inclusive(self):
+        self.assertEqual(self.dose(74.9, 80)["status"], "OUT_OF_CONFIRMED_STRATUM")
+        self.assertIsNone(self.dose(74.9, 80)["dose_mg"])
+        self.assertEqual(self.dose(75, 80)["status"], "OWNER_CONFIRMED_STRATUM")
+
+    def test_discrepancy_notice_and_window_are_always_present(self):
+        out = self.dose(80, 72)
+        codes = {a["code"]: a["kind"] for a in out["alerts"]}
+        self.assertEqual(codes["DISCREPANCY_SMPC_EMA_METALYSE_4_2"], "discrepancy")
+        self.assertEqual(out["smpc_onset_window_hours"], 6)
+
+    def test_scope_limits(self):
+        self.assertEqual(self.dose(80, 72, "alteplase")["status"], "PRODUCT_NOT_COVERED")
+        self.assertEqual(self.dose(80, MIN_W - 0.1)["status"], "WEIGHT_OUT_OF_APPROVED_RANGE")
+        self.assertEqual(self.dose(80, MAX_W + 0.1)["status"], "WEIGHT_OUT_OF_APPROVED_RANGE")
+        for args in ((None, 70), (80, None), (80, 0), (True, 70), (80, float("nan")), ("80", 70)):
+            self.assertEqual(pend.tenecteplase_stemi_elderly(*args)["status"], "MISSING_OR_INVALID_INPUT")
 
 
 class CroupAdrenalineContract(unittest.TestCase):
@@ -144,10 +184,10 @@ class AdmissionReadyIndex(unittest.TestCase):
             self.assertIs(profile["runtime_enabled"], False)
             self.assertEqual(len(profile["sha256"]), 64)
 
-    def test_open_decisions_match_the_record_and_confirmed_ones_are_not_reopened(self):
+    def test_boundary_matches_the_seven_confirmed_decisions(self):
         boundary = self.INDEX["owner_decisions_boundary"]
-        self.assertEqual(set(boundary["open_not_answered"]), set(OPEN))
-        self.assertFalse(set(boundary["confirmed_do_not_reask"]) & set(OPEN))
+        self.assertEqual(boundary["open_not_answered"], [])
+        self.assertEqual(set(boundary["confirmed_do_not_reask"]), set(RECORD["do_not_ask_again"]))
 
     def test_stability_contradiction_is_recorded_not_adopted(self):
         self.assertEqual(self.INDEX["contradictions_not_adopted"][0]["profile_id"], "tx-cap-adult")
