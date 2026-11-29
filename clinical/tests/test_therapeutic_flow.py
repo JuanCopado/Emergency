@@ -18,7 +18,7 @@ def request(module="acute-heart-failure", origin="direct", status="established")
     note = new_note(age_years=80, language="en")
     note["privacy"].update(direct_identifiers_removed=True, free_text_screened=True,
                            source_metadata_checked=True, burned_in_identifiers_checked=True)
-    return {"note": note, "intent": {"diagnosis": {"label": module, "module_id": module,
+    return {"note": note, "intent": {"diagnosis": {"label": "Complete AV block" if module=="adult-arrhythmias" else module, "module_id": module,
              "status": status, "origin": origin}}, "context": {"weight_kg": None, "allergies_reviewed": True}}
 
 
@@ -64,7 +64,7 @@ class TherapeuticFlowTests(unittest.TestCase):
         self.assertEqual(direct["flow"]["completeness"], "partial_coverage")
 
     def test_fast_explicit_diagnosis_status_survives_without_catalog_selection(self):
-        for status,expected in (("established","partial_coverage"),("hypothesis","reference")):
+        for status,expected in (("established","missing_data"),("hypothesis","reference")):
             r=request();r["intent"]={"query":"perfusión de isoprenalina, BAV completo, 80 años","diagnosis_status":status,"diagnosis_origin":"direct"}
             result=generate(r)
             self.assertFalse(result["blocked"],result.get("issues"))
@@ -73,14 +73,27 @@ class TherapeuticFlowTests(unittest.TestCase):
         r["intent"].pop("diagnosis_status")
         self.assertEqual(generate(r)["flow"]["diagnosis"]["status"],"hypothesis")
 
-    def test_isoprenaline_keeps_real_clinical_preparation_gap_open(self):
+    def test_isoprenaline_asks_only_decisive_final_volume_without_claiming_stock(self):
         r = request("adult-arrhythmias");r["intent"]["query"] = "perfusión de isoprenalina, BAV completo, 80 años"
         result = generate(r)
         self.assertFalse(result["blocked"], result.get("issues"))
         self.assertIn("5 micrograms/min", result["plan"]["sections"]["medications"])
         self.assertNotIn("Amiodarone", result["plan"]["sections"]["medications"])
         self.assertIsNone(result["plan"]["context"]["weight_kg"])
-        self.assertIn("ISOPRENALINE_PREPARATION_REQUIRED", [x["code"] for x in result["flow"]["missing"]])
+        self.assertEqual([x["code"] for x in result["flow"]["missing"]],["ISOPRENALINE_FINAL_VOLUME_REQUIRED"])
+        proposal=result["flow"]["infusion_proposal"]
+        self.assertEqual(proposal["amount_mg"],1)
+        self.assertEqual([o["rate_ml_h"] for o in proposal["options"]],[30,75,150])
+        self.assertFalse(proposal["weight_required"]);self.assertFalse(proposal["stock_assumed"])
+        self.assertEqual(proposal["owner_decision"]["id"],"OWNER-ISOPRENALINE-FIXED-20261129")
+
+    def test_broad_arrhythmia_module_does_not_apply_bradycardia_regimen_to_tachycardia(self):
+        r=request("adult-arrhythmias");r["intent"]["diagnosis"]["label"]="Ventricular tachycardia"
+        result=generate(r)
+        self.assertFalse(result["blocked"],result.get("issues"))
+        self.assertNotIn("atropine",result["plan"]["sections"]["medications"])
+        self.assertNotIn("Pacing",result["plan"]["sections"]["initial_actions"])
+        self.assertEqual(result["flow"]["completeness"],"partial_coverage")
 
     def test_isoprenaline_explicit_case_preparation_uses_fixed_engine_without_weight(self):
         for volume,expected in ((500,75),(50,7.5)):
@@ -95,12 +108,41 @@ class TherapeuticFlowTests(unittest.TestCase):
             self.assertFalse(result["flow"]["infusion"]["weight_required"])
             self.assertEqual(result["flow"]["recognized"]["age_years"],80)
             self.assertIsNone(result["plan"]["context"]["weight_kg"])
-            self.assertEqual(result["flow"]["completeness"],"partial_coverage")
+            self.assertEqual(result["flow"]["completeness"],"complete_for_scope")
             r["facts"]["infusion_preparation"]["product_verified"]=False
             self.assertNotIn("infusion",generate(r)["flow"])
         for invalid in (True,0,-1,"2",float("inf"),float("nan")):
             r["facts"]["infusion_preparation"]["amount_mg"]=invalid
             with self.assertRaises(ValueError):generate(r)
+
+    def test_owner_fixed_proposal_one_mg_volume_choices_and_edited_target(self):
+        for origin in ("direct","episode"):
+            for volume,expected in ((100,30),(250,75),(500,150)):
+                r=request("adult-arrhythmias",origin=origin);r["intent"]["query"]="perfusión de isoprenalina, BAV completo, 80 años"
+                r["facts"]={"infusion_proposal":{"final_volume_ml":volume}}
+                result=generate(r)
+                self.assertFalse(result["blocked"],result.get("issues"))
+                self.assertEqual(result["flow"]["completeness"],"complete_for_scope")
+                proposal=result["flow"]["infusion_proposal"]
+                self.assertEqual(proposal["dose_mcg_min"],5);self.assertEqual(proposal["amount_mg"],1)
+                self.assertEqual(next(o["rate_ml_h"] for o in proposal["options"] if o["final_volume_ml"]==volume),expected)
+                self.assertNotIn("atropine",result["plan"]["sections"]["medications"])
+                self.assertFalse(proposal["stock_assumed"])
+                note=result["context_note"];note["therapeutic_plan"]=result["plan"]
+                reviewed=validate({"note":note,"confirmations":{"individualized":True,"medication_safety_reviewed":True}})
+                self.assertFalse(reviewed["blocked"],reviewed.get("issues"))
+                note["therapeutic_plan"]["sections"]["medications"]+=" Physician free-text dose edit to10."
+                denied=validate({"note":note,"confirmations":{"individualized":True,"medication_safety_reviewed":True}})
+                self.assertIn("THERAPY_INFUSION_RECALCULATION_REQUIRED",[i["code"] for i in denied["issues"]])
+        r["facts"]["infusion_proposal"].update(final_volume_ml=250,dose_mcg_min=10)
+        result=generate(r)
+        self.assertEqual(next(o["rate_ml_h"] for o in result["flow"]["infusion_proposal"]["options"] if o["final_volume_ml"]==250),150)
+        self.assertIn("physician-selected fixed target",result["plan"]["sections"]["medications"])
+        self.assertEqual(result["flow"]["infusion_proposal"]["initial_dose_mcg_min"],5)
+        r["intent"]["query"]="Aleudrina, BAV completo, 80 años"
+        self.assertEqual(generate(r)["flow"]["recognized"]["drug"],"isoprenaline")
+        r["intent"]["query"]="isoprenalina 0.01 mcg/kg/min, BAV completo, 80 años"
+        self.assertEqual(generate(r)["issues"][0]["code"],"ISOPRENALINE_FIXED_ONLY")
 
     def test_hypotheses_not_summed_and_coexisting_conflict_visible(self):
         result = generate(request(status="hypothesis"))

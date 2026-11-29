@@ -8,6 +8,7 @@ before an incorporated profile may declare its applicable components covered.
 import hashlib
 import json
 from pathlib import Path
+import unicodedata
 
 import load_module
 from therapeutic_plan_sources import ROOT, _paragraphs, build_reference
@@ -43,10 +44,14 @@ def coverage_status(coverage, required_facts, facts):
     return status,missing+missing_facts
 
 
-def compile_profile(module_id, population, parameters=None):
+def compile_profile(module_id, population, parameters=None, diagnosis_label=None):
     registry=json.loads(REGISTRY.read_text(encoding="utf8"))
     profile=registry["profiles"].get(module_id)
     if not profile or population not in profile["populations"]:
+        return None
+    def normalized(value):
+        return " ".join("".join(c for c in unicodedata.normalize("NFKD",value).casefold() if not unicodedata.combining(c)).split())
+    if profile.get("diagnosis_labels") and (not isinstance(diagnosis_label,str) or normalized(diagnosis_label) not in {normalized(v) for v in profile["diagnosis_labels"]}):
         return None
     if profile["source_module"]!=module_id:
         raise ValueError("projection must identify its canonical diagnosis module")

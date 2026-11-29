@@ -326,7 +326,76 @@
           ]
         }
       },
-      "required_facts": []
+      "required_facts": [],
+      "diagnosis_labels": [
+        "Complete AV block",
+        "Complete heart block",
+        "BAV completo",
+        "Bloqueo AV completo",
+        "Bloqueo auriculoventricular completo",
+        "Bradycardia",
+        "Bradicardia",
+        "Bradicardia sintomática",
+        "Symptomatic bradycardia"
+      ]
+    }
+  },
+  "owner_decisions": {
+    "OWNER-ISOPRENALINE-FIXED-20261129": {
+      "id": "OWNER-ISOPRENALINE-FIXED-20261129",
+      "version": 1,
+      "source": "Current human reply to request_user_input_async",
+      "question_item_id": "[\"request_user_input_async\",\"call_d17704e952be442abfe8292f3d5a97f1\",0]",
+      "recorded_utc": "2026-11-29T02:14:33.429Z",
+      "source_reply_timestamp_available": false,
+      "transcription_method": "Literal text transcribed from the human chat reply; not a provider-native byte export",
+      "owner_answer": "primerto no se usara nunca por peso , solo por mcg / min inicio 5 si, independientemente de 100 250 o 500 ml , normalmente 1mg (5 ampollas) [https://www.vademecum.es/mx/medicamentos/sustancias-activas/isoprenalina/VTMV-00001533](https://www.vademecum.es/mx/medicamentos/sustancias-activas/isoprenalina/VTMV-00001533)  [https://www.vademecum.es/es/medicamentos/sustancias-activas/isoprenalina/VTMV-00001533](https://www.vademecum.es/es/medicamentos/sustancias-activas/isoprenalina/VTMV-00001533)",
+      "disposition": "ACCEPTED_WITH_OWNER_CORRECTION_NOT_A_YES_TO_OLD_2MG_500ML_PROPOSAL",
+      "scope": {
+        "case": "A06 adult complete AVblock,80years; no pediatric initial dose extrapolated",
+        "dose_unit": "microgram/min",
+        "initial_dose": 5,
+        "weight_based_isoprenaline_regimen_in_Emergency": false,
+        "weight_required_for_fixed_operation": false,
+        "usual_total_amount_mg": 1,
+        "total_amount_editable": true,
+        "final_volume_options_mL": [
+          100,
+          250,
+          500
+        ],
+        "custom_final_volume_allowed": true,
+        "volume_not_declared_universal_preference": true,
+        "publisher_stock_not_assumed": true,
+        "ampoule_count": "Five only for a verified presentation of0.2mg per ampoule, not universal",
+        "source_discrepancies": "Retain SmPC weight-based regimen as documentary contrast, never selectable Emergency alternative",
+        "previous_decisions_preserved": true
+      },
+      "independent_dimensional_expectations": [
+        {
+          "amount_mg": 1,
+          "final_volume_mL": 100,
+          "dose_microgram_min": 5,
+          "rate_mL_h": 30
+        },
+        {
+          "amount_mg": 1,
+          "final_volume_mL": 250,
+          "dose_microgram_min": 5,
+          "rate_mL_h": 75
+        },
+        {
+          "amount_mg": 1,
+          "final_volume_mL": 500,
+          "dose_microgram_min": 5,
+          "rate_mL_h": 150
+        }
+      ],
+      "clinical": "CLINICALLY_PENDING",
+      "release": "NO_GO_CLINICAL_RELEASE",
+      "protected_merge_authorized": false,
+      "public_deploy_authorized": false,
+      "other_profiles_admitted": false
     }
   }
 }

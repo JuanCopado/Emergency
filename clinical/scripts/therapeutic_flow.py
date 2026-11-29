@@ -11,8 +11,8 @@ import re
 import unicodedata
 
 from infusion_calculator import fixed_dose_ml_h
-from pediatric_numbers import positive
-from therapeutic_flow_profiles import compile_profile, registry_revision
+from pediatric_numbers import positive,nonnegative
+from therapeutic_flow_profiles import compile_profile, registry_revision,REGISTRY,coverage_status
 from acute_medication_contracts import regimens
 from therapeutic_source_events import read_events, review_revision
 
@@ -53,7 +53,7 @@ def recognize(query):
         raise ValueError("age outside supported range")
     if weight_kg is not None and not 0 < weight_kg <= 1000:
         raise ValueError("weight outside supported range")
-    drug_patterns = {"isoprenaline":r"\b(?:isoprenalina|isoprenaline|isoproterenol)\b",
+    drug_patterns = {"isoprenaline":r"\b(?:isoprenalina|isoprenaline|isoproterenol|aleudrina)\b",
                      "adrenaline":r"\b(?:adrenalina|adrenaline|epinephrine)\b",
                      "noradrenaline":r"\b(?:noradrenalina|noradrenaline|norepinephrine)\b"}
     catalog=regimens()
@@ -74,11 +74,17 @@ def recognize(query):
     elif present(r"\b(?:stemi|iam (?:con )?elevacion|iamcest)\b"):
         diagnosis = {"label": "ST-elevation myocardial infarction", "module_id": "acute-coronary-syndrome"}
     drug_request = bool(re.search(r"\b(?:perfusion|infusion|dose|dosis)\b", text))
+    weighted_pattern=r"(?:\d+(?:[.,]\d+)?\s*)?(?:mcg|[uμ]g|micrograms?|microgramos?)\s*/\s*kg\b"
+    weight_based=any(not _negated(text,m.start()) for m in re.finditer(weighted_pattern,text))
+    requested_dose,dose_conflict=_number_entity(text,r"\b(\d+(?:[.,]\d+)?)\s*(?:mcg|[uμ]g|micrograms?|microgramos?)\s*/\s*min\b")
+    if dose_conflict:ambiguities.append("dose")
     return {"query": query, "drug": drug, "age_years": age_years,
             "weight_kg": weight_kg, "diagnosis": diagnosis,
             "ambiguities": ambiguities,
             "supported_flow":drug=="isoprenaline",
             "matched_contracts":[r["id"] for r in catalog if _normal(r["drug"]) == drug or (drug=="adrenaline" and _normal(r["drug"])=="adrenalina")],
+            "weight_based_request":weight_based,"requested_dose_mcg_min":requested_dose,
+            "presentation_reference":"https://cima.aemps.es/cima/dochtml/ft/47131/FT_47131.html" if re.search(r"\baleudrina\b",text) else None,
             "unknown_drug_request": drug_request and drug is None}
 
 
@@ -127,7 +133,7 @@ def test_context(note):
     return result
 
 
-def _infusion(proposed, canonical_text):
+def _infusion(proposed, canonical_text, dose=5):
     """Reuse admitted dimensional engine; preparation is explicitly provided.
 
     Confirmation records the physician's review of that case/product; it is
@@ -151,10 +157,46 @@ def _infusion(proposed, canonical_text):
         return None
     if "isoprenaline starting at 5 micrograms/min" not in canonical_text:
         raise ValueError("canonical initial isoprenaline dose changed; reconcile source")
-    rate = fixed_dose_ml_h(5 * 60, concentration)
-    return {"drug": "isoprenaline", "dose_mcg_min": 5, "concentration_mcg_ml": concentration,
+    dose=nonnegative("dose_mcg_min",dose)
+    rate = fixed_dose_ml_h(dose * 60, concentration)
+    return {"drug": "isoprenaline", "dose_mcg_min": dose, "concentration_mcg_ml": concentration,
             "rate_ml_h": rate, "preparation": deepcopy(proposed), "weight_required": False,
             "scope": "Canonical initial reference plus physician-confirmed preparation; not autonomous administration clearance."}
+
+
+def _isoprenaline_proposal(facts,entities):
+    decision=json.loads(REGISTRY.read_text(encoding="utf8"))["owner_decisions"]["OWNER-ISOPRENALINE-FIXED-20261129"]
+    scope=decision["scope"]
+    if decision["disposition"]!="ACCEPTED_WITH_OWNER_CORRECTION_NOT_A_YES_TO_OLD_2MG_500ML_PROPOSAL" or scope["weight_based_isoprenaline_regimen_in_Emergency"] is not False or scope["dose_unit"]!="microgram/min":
+        raise ValueError("fixed-dose owner scope is not incorporated")
+    selected=facts.get("infusion_proposal",{})
+    if not isinstance(selected,dict) or set(selected)-{"amount_mg","final_volume_ml","dose_mcg_min"}:
+        raise ValueError("invalid fixed infusion proposal")
+    preparation=facts.get("infusion_preparation") or {}
+    amount=positive("amount_mg",selected.get("amount_mg",preparation.get("amount_mg",scope["usual_total_amount_mg"])))
+    volume=selected.get("final_volume_ml",preparation.get("final_volume_ml"))
+    if volume is not None:volume=positive("final_volume_ml",volume)
+    dose=nonnegative("dose_mcg_min",selected.get("dose_mcg_min",entities.get("requested_dose_mcg_min") if entities.get("requested_dose_mcg_min") is not None else scope["initial_dose"]))
+    if entities.get("requested_dose_mcg_min") is not None and "dose_mcg_min" in selected and entities["requested_dose_mcg_min"]!=dose:
+        raise ValueError("query dose conflicts with selected fixed dose")
+    if preparation and (amount!=preparation.get("amount_mg") or volume!=preparation.get("final_volume_ml")):
+        raise ValueError("proposed and operational preparations disagree")
+    volumes=list(scope["final_volume_options_mL"])
+    if volume is not None and volume not in volumes:volumes.append(volume)
+    options=[]
+    for final_volume in volumes:
+        concentration=positive("concentration_mcg_ml",amount*1000/final_volume)
+        options.append({"final_volume_ml":final_volume,"concentration_mcg_ml":concentration,
+                        "rate_ml_h":fixed_dose_ml_h(dose*60,concentration)})
+    return {"drug":"isoprenaline","dose_unit":"microgram/min","initial_dose_mcg_min":scope["initial_dose"],
+        "dose_mcg_min":dose,"amount_mg":amount,"selected_final_volume_ml":volume,"options":options,
+        "weight_required":False,"stock_assumed":False,"operational_preparation_confirmed":False,
+        "ampoule_message":"Five ampoules only for a verified 0.2 mg per ampoule presentation. Do not infer interchangeable salts, dose bases or stock.",
+        "owner_decision":{"id":decision["id"],"version":decision["version"],"path":"clinical/references/therapeutic-flow-projections.json#owner_decisions","record_digest":_digest_decision(decision)}}
+
+
+def _digest_decision(value):
+    return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(",",":"),allow_nan=False).encode()).hexdigest()
 
 
 def evaluate_alerts(note, plan, facts):
@@ -204,7 +246,7 @@ def generate(payload):
     intent = payload.get("intent")
     context = payload.get("context")
     facts = payload.get("facts", {})
-    if not isinstance(facts, dict) or set(facts) - {"allergy_status", "medication_status", "coexisting_diagnoses", "infusion_preparation", "parameters"}:
+    if not isinstance(facts, dict) or set(facts) - {"allergy_status", "medication_status", "coexisting_diagnoses", "infusion_preparation", "infusion_proposal", "parameters"}:
         raise ValueError("invalid facts")
     for field in ("allergy_status", "medication_status"):
         if not isinstance(facts.get(field, "unknown"), str) or facts.get(field, "unknown") not in {"unknown", "reviewed_none", "documented"}:
@@ -239,6 +281,8 @@ def generate(payload):
                 "flow": {"recognized": entities, "completeness": "missing_data"}}
     if entities["ambiguities"]:
         return {"blocked": True, "issues": [{"code": "FLOW_ENTITIES_AMBIGUOUS", "severity": "REVIEW", "message": "Clarify conflicting age, weight or medicine entities before using this request."}], "plan": None, "flow": {"recognized": entities, "completeness": "missing_data"}}
+    if entities["drug"]=="isoprenaline" and entities["weight_based_request"]:
+        return {"blocked":True,"issues":[{"code":"ISOPRENALINE_FIXED_ONLY","severity":"REVIEW","message":"Emergency uses fixed micrograms/min for isoprenaline, initially 5 micrograms/min. A weight-based request is not applied; age is never used as weight."}],"plan":None,"flow":{"recognized":entities,"completeness":"reference"}}
     if entities["drug"] and not entities["supported_flow"]:
         return {"blocked":True,"issues":[{"code":"FLOW_KNOWN_DRUG_NOT_CONNECTED","severity":"REVIEW",
             "message":"The medicine is recognized, but this FAST therapeutic route is not connected to its indication-specific contract. Existing matched contracts are identified separately; none has been automatically substituted or applied to this indication."}],
@@ -278,25 +322,42 @@ def generate(payload):
     if result["blocked"]:
         return {**result, "flow": {"recognized": entities, "completeness": "missing_data"}}
     plan = result["plan"]
-    profile = compile_profile(diagnosis["module_id"], plan["population"], parameters)
+    profile = compile_profile(diagnosis["module_id"], plan["population"], parameters, diagnosis["label"])
+    if entities["drug"]=="isoprenaline" and (not profile or diagnosis["module_id"]!="adult-arrhythmias" or plan["population"]!="adult"):
+        return {"blocked":True,"issues":[{"code":"ISOPRENALINE_INDICATION_NOT_COVERED","severity":"REVIEW","message":"The fixed isoprenaline proposal is scoped to the adult bradycardia/complete AV-block pathway; it is not substituted for a different selected diagnosis."}],"plan":None,"flow":{"recognized":entities,"completeness":"partial_coverage"}}
     selected = profile["sections"] if profile else plan["sections"]
     if any(selected.values()):
         plan["sections"] = selected
     missing = deepcopy(profile["missing"]) if profile else [{"code": "CLINICAL_PROFILE_INCOMPLETE", "field": "coverage", "message": "No explicit complete source-bound component profile is incorporated for this case."}]
-    if entities["drug"] == "isoprenaline":
-        missing.append({"code": "ISOPRENALINE_PREPARATION_REQUIRED", "field": "preparation", "message": "The canonical bradycardia source supports an initial reference dose of 5 micrograms/min; a supported product, compatible preparation and final concentration remain required before a pump rate can be proposed."})
-    infusion = _infusion(facts.get("infusion_preparation"), plan["reference_text"]) if entities["drug"] == "isoprenaline" else None
-    if infusion:
-        missing = [m for m in missing if m["code"] != "ISOPRENALINE_PREPARATION_REQUIRED"]
-        plan["sections"]["medications"] += (f"\n\nPhysician-confirmed preparation: {infusion['preparation']['amount_mg']:g} mg "
-            f"in a FINAL volume of {infusion['preparation']['final_volume_ml']:g} mL, "
-            f"{infusion['preparation']['diluent']}; {infusion['concentration_mcg_ml']:g} micrograms/mL. "
-            f"Canonical initial reference 5 micrograms/min = {infusion['rate_ml_h']:g} mL/h for THIS preparation only. "
-            f"Product source: {infusion['preparation']['product_reference']}. "
-            "Bridge while arranging pacing in the source's conditional bradycardia pathway; not an unconditional treatment order.")
+    proposal=_isoprenaline_proposal(facts,entities) if entities["drug"]=="isoprenaline" else None
+    infusion=_infusion(facts.get("infusion_preparation"),plan["reference_text"],proposal["dose_mcg_min"]) if proposal else None
+    completeness=profile["completeness"] if profile else "partial_coverage"
+    if proposal:
+        # The owner-admitted fixed operation resolves these components only
+        # for the selected isoprenaline scope, never for every arrhythmia.
+        coverage=deepcopy(profile["coverage"])
+        for key in ("medication_selection","medication_dose_unit_route","medication_frequency_duration_or_stop","preparation_administration"):
+            coverage[key]={"state":"source_bound","reason":"Fixed adult isoprenaline initial-infusion proposal; canonical bridge-to-pacing scope and recorded owner decision apply.","source_entries":["p4","p5"],"owner_decision":proposal["owner_decision"]["id"]}
+        completeness,missing=coverage_status(coverage,[],{})
+        volume=proposal["selected_final_volume_ml"]
+        if volume is None:
+            completeness="missing_data"
+            missing.append({"code":"ISOPRENALINE_FINAL_VOLUME_REQUIRED","field":"final_volume_ml","message":"Choose the FINAL infusion volume; the proposed amount and fixed dose are already supplied, and weight is not needed."})
+        selected=next((o for o in proposal["options"] if o["final_volume_ml"]==volume),None)
+        rate_text=(f"Selected FINAL volume {volume:g} mL; concentration {selected['concentration_mcg_ml']:g} micrograms/mL; rate {selected['rate_ml_h']:g} mL/h." if selected else
+            "Choose a FINAL volume: "+"; ".join(f"{o['final_volume_ml']:g} mL -> {o['rate_ml_h']:g} mL/h" for o in proposal["options"])+". No volume is inferred as universally preferred.")
+        plan["sections"]["medications"]=("Isoprenaline IV infusion. Canonical/owner initial FIXED reference: 5 micrograms/min. "
+            f"Current {'initial proposal' if proposal['dose_mcg_min']==5 else 'physician-selected fixed target'}: {proposal['dose_mcg_min']:g} micrograms/min. "
+            f"Proposed total labelled amount {proposal['amount_mg']:g} mg (usual owner proposal 1 mg, editable). "+rate_text+
+            " Dose is independent of weight. Bridge in the bradycardia pathway while arranging pacing; no new automatic titration interval, target or maximum has been invented. "+
+            proposal["ampoule_message"]+" Verify actual product/dose basis, diluent, compatibility, route and monitoring before administration.")
+        if infusion:
+            proposal["operational_preparation_confirmed"]=True
+            plan["sections"]["medications"]+=f" Physician-confirmed case preparation: {infusion['preparation']['diluent']}; product reference {infusion['preparation']['product_reference']}."
+        proposal["medication_text_digest"]=_digest(plan["sections"]["medications"])
     flow = {"diagnosis": diagnosis, "recognized": entities, "facts": facts, "flow_revision": revision(),
             "source_review_revision": review_revision(diagnosis["module_id"]),
-            "completeness": "reference" if diagnosis["status"] == "hypothesis" else (profile["completeness"] if profile else "partial_coverage"),
+            "completeness": "reference" if diagnosis["status"] == "hypothesis" else completeness,
             "missing": missing, "alerts": evaluate_alerts(note, plan, facts),
             "source_updates": _source_updates(diagnosis["module_id"]), "tests": test_context(note)}
     if any(t["review_state"] == "pending_review" for t in flow["tests"]):
@@ -305,6 +366,12 @@ def generate(payload):
             "Review original, source, units and time/sample before using a dependent result.", sources=plan["source_refs"]))
     if infusion:
         flow["infusion"] = infusion
+    if proposal:
+        flow["scope"]="adult_fixed_isoprenaline_initial_infusion_proposal"
+        flow["infusion_proposal"]=proposal
+        flow["alerts"].append(_alert("ISOPRENALINE_PRODUCT_REVIEW","not_evaluable",
+            "The amount/volume is a proposed labelled preparation, not proof of local stock, interchangeable salts, or automated compatibility/contraindication clearance.",
+            "Review the actual presentation, amount basis, diluent, line, monitoring and relevant patient risks. Physician validation applies to this version only.",sources=plan["source_refs"]))
     if missing and flow["completeness"] == "complete_for_scope":
         flow["completeness"] = "missing_data"
     plan["flow"] = flow

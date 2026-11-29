@@ -27,6 +27,7 @@ _KEY = (os.environ.get("CLINICAL_NOTE_THERAPY_HMAC_KEY") or "").encode() or secr
 
 # Error text is static: never echo a rejected clinical field into an HTTP error.
 MESSAGES = {
+    "THERAPY_INFUSION_RECALCULATION_REQUIRED": ("La pauta de perfusión editada no coincide con el cálculo ligado a esta versión. Actualiza dosis/preparación y revisa las diferencias; se conserva tu texto.", "O plano de perfusão editado não corresponde ao cálculo desta versão. Atualize dose/preparação e reveja as diferenças; o texto é preservado.", "The edited infusion plan no longer matches this version's calculation. Update dose/preparation and review the differences; your text is preserved.", "编辑后的输注方案与此版本的计算不一致。请更新剂量或配制并复核差异；原有文本会保留。"),
     "THERAPY_AGE_REQUIRED": ("Indica la edad en años o meses para elegir adulto o pediatría.", "Indique a idade em anos ou meses para selecionar adulto ou pediatria.", "Enter age in years or months to select adult or pediatric care.", "请输入年龄（岁或月龄），以选择成人或儿科路径。"),
     "THERAPY_AGE_AMBIGUOUS": ("Utiliza años o meses, no ambos; la edad debe ser válida.", "Utilize anos ou meses, não ambos; a idade deve ser válida.", "Use years or months, not both; age must be valid.", "请使用岁或月龄，不能同时填写；年龄必须有效。"),
     "THERAPY_SELECTION_INVALID": ("Selecciona una patología y un módulo compatible, o completa una pauta manual.", "Selecione uma patologia e um módulo compatível, ou complete um plano manual.", "Select a condition and a compatible module, or complete a manual plan.", "请选择疾病及适用模块，或填写手工治疗方案。"),
@@ -196,6 +197,9 @@ def _completion_issues(note):
     plan = note["therapeutic_plan"]
     sections = plan["sections"]
     issues = []
+    proposal=plan.get("flow",{}).get("infusion_proposal")
+    if proposal and _digest(sections["medications"])!=proposal["medication_text_digest"]:
+        issues.append(_issue(note,"THERAPY_INFUSION_RECALCULATION_REQUIRED"))
     missing = [key for key in SECTION_KEYS if not sections[key].strip() or len(sections[key]) > 50000]
     if missing:
         issues.append(_issue(note, "THERAPY_SECTIONS_INCOMPLETE", sections=missing))

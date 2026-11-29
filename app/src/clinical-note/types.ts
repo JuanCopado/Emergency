@@ -104,12 +104,16 @@ export type TherapeuticPlan = {
 };
 export type FlowDiagnosis = {label:string;module_id:string;status:'established'|'hypothesis';origin:'direct'|'episode'};
 export type FlowInfusionPreparation = {drug:'isoprenaline';amount_mg:number;final_volume_ml:number;diluent:string;product_reference:string;product_verified:boolean;compatibility_verified:boolean};
-export type FlowFacts = {allergy_status?:'unknown'|'reviewed_none'|'documented';medication_status?:'unknown'|'reviewed_none'|'documented';coexisting_diagnoses?:string[];infusion_preparation?:FlowInfusionPreparation;parameters?:Record<string,{state:'confirmed'|'unknown';value:string|number|boolean|null;unit:string|null;source:string|null}>};
+export type FlowFacts = {allergy_status?:'unknown'|'reviewed_none'|'documented';medication_status?:'unknown'|'reviewed_none'|'documented';coexisting_diagnoses?:string[];infusion_preparation?:FlowInfusionPreparation;infusion_proposal?:{amount_mg?:number;final_volume_ml?:number;dose_mcg_min?:number};parameters?:Record<string,{state:'confirmed'|'unknown';value:string|number|boolean|null;unit:string|null;source:string|null}>};
 export type FlowAlert = {code:string;state:'detected'|'clear_within_coverage'|'not_evaluable';severity:string;affected:string;message:string;action:string;source_refs:TherapeuticPlan['source_refs']};
-export type FlowRecognition = {query:string;drug:string|null;age_years:number|null;weight_kg:number|null;diagnosis:{label:string;module_id:string}|null;unknown_drug_request:boolean;ambiguities?:string[];supported_flow?:boolean;matched_contracts?:string[]};
+export type FlowRecognition = {query:string;drug:string|null;age_years:number|null;weight_kg:number|null;diagnosis:{label:string;module_id:string}|null;unknown_drug_request:boolean;ambiguities?:string[];supported_flow?:boolean;matched_contracts?:string[];weight_based_request?:boolean;requested_dose_mcg_min?:number|null;presentation_reference?:string|null};
 export type TherapeuticFlow = {
   flow_revision?:string;
   source_review_revision?:string;
+  scope?:string;
+  infusion_proposal?:{drug:'isoprenaline';dose_unit:'microgram/min';initial_dose_mcg_min:number;dose_mcg_min:number;amount_mg:number;selected_final_volume_ml:number|null;
+    options:{final_volume_ml:number;concentration_mcg_ml:number;rate_ml_h:number}[];weight_required:false;stock_assumed:false;operational_preparation_confirmed:boolean;ampoule_message:string;
+    owner_decision:{id:string;version:number;path:string;record_digest:string};medication_text_digest:string};
   infusion?:{drug:'isoprenaline';dose_mcg_min:number;concentration_mcg_ml:number;rate_ml_h:number;preparation:FlowInfusionPreparation;weight_required:false;scope:string};
   tests?:{bucket:string;index:number;kind:string;source_reference:string|null;time_label:string|null;provenance:string;content:InterpretationFields;review_state:'recorded_acceptance'|'recorded_calculation'|'pending_review';numeric_extraction:'not_performed';final_note_attestation:false}[];
   diagnosis?:FlowDiagnosis; recognized:FlowRecognition;facts?:FlowFacts;
