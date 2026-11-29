@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "recorded_on": "2026-11-29",
+  "decision_source": "Mensaje del propietario (Dr. Juan Copado Ceballos) del 29/11/2026; texto de las preguntas en owner_decisions_update_20261129_v3.json (v2 idéntico para estas tres)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "do_not_ask_again": ["DEC-ENOX-STEMI-75-RENAL-01", "DEC-CAP-DURATION-ATS2025-01", "DEC-COLCHICINE-EU-US-01"],
+  "decisions": [
+    {
+      "decision_id": "DEC-ENOX-STEMI-75-RENAL-01",
+      "response": "EXPLICIT_OWNER_INSTRUCTION",
+      "scope": "IAMCEST agudo, edad >= 75 años (75 exactos incluidos) y CrCl 15-30 mL/min por Cockcroft-Gault (nunca eGFR)",
+      "confirmed_regimen": {"dose_mg_per_kg": 1.0, "route": "SC", "interval_h": 24, "iv_bolus": false},
+      "supersedes": "Lectura geriátrica de 0,75 mg/kg SC c/24 h sin bolo IV, solo en el estrato indicado",
+      "primary_reference": "ACC/AHA/ACEP/NAEMSP/SCAI 2025 ACS (Rao et al.), tabla de enoxaparina: con fibrinolisis, edad >= 75 años sin bolo y 0,75 mg/kg c/12 h; independientemente de la edad, si CrCl <30 mL/min, 1 mg/kg SC c/24 h",
+      "concordant_sources": ["ESC 2023 ACS (tabla renal)", "CIMA 62472 (Clexane) 4.2, tabla CrCl [15-30]: >75 años sin bolo IV inicial, 1 mg/kg SC y después 1 mg/kg c/24 h"],
+      "verified_on": "2026-11-29",
+      "verified_limits": [
+        "Sin bolo IV en el estrato.",
+        "CrCl obligatorio por Cockcroft-Gault; con eGFR, ausente o inválido: sin pauta.",
+        "CrCl <15 mL/min: enoxaparina no recomendada (CIMA 4.2); sin pauta.",
+        "Frontera 30: ACC/AHA dice '<30', CIMA y la decisión dicen '15-30'; se aplica la decisión (30 incluido) y se conserva la discrepancia.",
+        "Edad <75 con CrCl 15-30: CIMA incluye bolo IV de 30 mg; fuera de esta decisión, sin pauta.",
+        "Edad >= 75 con CrCl >30: pauta de 0,75 mg/kg c/12 h sin bolo, fuera de esta decisión, sin pauta.",
+        "La tabla ACC/AHA citada corresponde a fibrinolisis; el uso junto a ICP primaria sigue la fila de ICP y no está cubierto.",
+        "Sin tope de dosis definido para 1 mg/kg c/24 h en las fuentes verificadas; no se inventa."
+      ],
+      "national_presentations": {
+        "source": "CIMA 62472 (Clexane, ES)",
+        "syringes_mg": [20, 40, 60, 80, 100],
+        "rounding_rule": "NO DEFINIDA: dosis de 1 mg/kg no coincide con jeringas fijas; el redondeo y el peso >100 kg requieren regla del médico y farmacia consultiva",
+        "other_jurisdictions": "No verificado: presentaciones de otros países no revisadas"
+      },
+      "implementation_status": "RECORDED_RESOLVER_NOT_WIRED",
+      "runtime_enabled": false,
+      "activation_gate": "Admisión del perfil IAMCEST por el propietario y de la regla de redondeo; hasta entonces no hay pauta visible en la aplicación"
+    },
+    {
+      "decision_id": "DEC-CAP-DURATION-ATS2025-01",
+      "response": "SÍ (inferencia: el mensaje confirma las tres decisiones sin detallar las dos restantes; se registra la opción SÍ de la pregunta)",
+      "scope": "tx-cap-adult: proponer 3-5 días condicionados a estabilidad clínica documentada en NAC no grave; mantener >= 5 días en NAC grave",
+      "primary_reference": "ATS 2025 Focused Update (AJRCCM 2025;212(1):24), recomendación condicional",
+      "implementation_status": "RECORDED_PROFILE_NOT_ADMITTED",
+      "runtime_enabled": false,
+      "activation_gate": "Admisión de tx-cap-adult"
+    },
+    {
+      "decision_id": "DEC-COLCHICINE-EU-US-01",
+      "response": "SÍ (inferencia: igual que la anterior)",
+      "scope": "tx-acute-gout-flare-adult: pauta condicionada a la presentación confirmada (1 mg + 0,5 mg con 0,5/1 mg UE; 1,2 mg + 0,6 mg con 0,6 mg EE. UU.), sin asumir stock nacional",
+      "primary_reference": "CIMA 78947 y ACR 2020 Gout Guideline",
+      "implementation_status": "RECORDED_PROFILE_NOT_ADMITTED",
+      "runtime_enabled": false,
+      "activation_gate": "Admisión de tx-acute-gout-flare-adult"
+    }
+  ],
+  "not_decided": [
+    {"decision_id": "DEC-PED-CROUP-DEXA-01", "reason": "Aparece como NEW_MATERIAL_DECISION en owner_decisions_update_20261129_v3.json y no está entre las tres confirmadas; sin respuesta registrada"}
+  ]
+}
