@@ -34,7 +34,8 @@ await withClinicalApp(async({page,base})=>{
       assert.ok(Math.abs(shown-c.expected_ml_h)<=0.051,`${c.id}: ${shown} != ${c.expected_ml_h}`);
       assert.equal(await page.getByTestId('dose-unit').inputValue(),c.unit);
       const prep=page.locator(`input[value="${c.preparation}"]`).locator('..');
-      const concentration=new Intl.NumberFormat('es-ES',{maximumFractionDigits:3}).format(c.concentration.value);
+      // The app shows canonical numbers without thousands separators (e.g. 10000, never 10.000): decimal comma only.
+      const concentration=String(c.concentration.value).replace('.',',');
       assert.ok((await prep.innerText()).includes(concentration));
       results.adult.push({id:c.id,drug:drug.id,preparation:c.preparation,expected_ml_h:c.expected_ml_h,displayed_ml_h:shown,status:'PASS',alerts_and_source:'visible',python_crosscheck:'PASS',export:'not available'});
     }
