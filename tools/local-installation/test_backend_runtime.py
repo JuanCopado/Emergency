@@ -101,7 +101,7 @@ print(json.dumps(results))
         self.assertIn('/api/clinical-note/export',runtime.ALLOWED_ROUTES)
         self.assertIn('/api/clinical-note/upload/prepare',runtime.ALLOWED_ROUTES)
         self.assertNotIn('/api/clinical-note/upload/interpret',runtime.ALLOWED_ROUTES)
-        for route in ('therapy/flow','therapy/preview','therapy/tests/prepare','therapy/tests/calculate','discharge/templates','guidelines/lifecycle'):
+        for route in ('therapy/flow','therapy/preview','therapy/tests/prepare','therapy/tests/calculate','discharge/templates','guidelines/lifecycle','alerts/registry'):
             self.assertIn('/api/clinical-note/'+route,runtime.ALLOWED_ROUTES)
         self.assertFalse(any('blood-gas' in p for p in runtime.ALLOWED_ROUTES))
         self.assertEqual(runtime.MAX_INPUT,26_165_824)

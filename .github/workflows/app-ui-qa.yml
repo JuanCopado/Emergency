@@ -161,6 +161,10 @@ jobs:
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
         run: node scripts/check-mobile-a11y-v144.mjs
+      - name: Verify API journeys (FAST direct answer, coexistence, source status, strict inputs, discharge templates)
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: node scripts/check-a-journeys-v144.mjs
       - name: Verify clinical note API, UI and exact synthetic exports
         id: note_browser
         env:
