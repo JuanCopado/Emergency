@@ -283,6 +283,42 @@ def writer(root):
         os.close(descriptor)
 
 
+UNINSTALL_KNOWN = {"active.json", "releases", "used-ports.json", "writer.guard", "writer.lock"}
+
+
+def uninstall(root, confirmed):
+    """Remove one static installation directory and nothing else. Refuses a directory that is not exactly this
+    installation layout, any symbolic link or reparse point inside it, and an installation another writer holds.
+    Clinical notes are never stored here; browser data of the served origin is not touched."""
+    require(confirmed is True, "Explicit confirmation is required to remove an installation")
+    root = no_links(root)
+    require(root.is_dir(), "Installation directory not found")
+    names = {entry.name for entry in root.iterdir()}
+    require("releases" in names and names <= UNINSTALL_KNOWN, "Not an Emergency static installation; nothing was removed")
+    releases = no_links(root / "releases")
+    removed = 0
+    with writer(root):
+        for current, directories, files in os.walk(releases):
+            for name in [*directories, *files]:
+                no_links(Path(current) / name)
+        for current, directories, files in os.walk(releases, topdown=False):
+            for name in files:
+                (Path(current) / name).unlink(); removed += 1
+            for name in directories:
+                (Path(current) / name).rmdir()
+        releases.rmdir()
+        for name in ("active.json", "used-ports.json"):
+            target = no_links(root / name)
+            if target.exists():
+                target.unlink(); removed += 1
+    for name in ("writer.guard", "writer.lock"):
+        target = no_links(root / name)
+        if target.exists():
+            target.unlink(); removed += 1
+    root.rmdir()
+    return {"uninstalled": str(root), "files_removed": removed, "clinical_data_touched": False}
+
+
 def atomic_json(path, value):
     no_links(path)
     temporary = path.parent / f"pending-{uuid.uuid4().hex}.json"
@@ -573,6 +609,7 @@ def main():
         sub = commands.add_parser(name)
         sub.add_argument("version")
     commands.add_parser("serve")
+    commands.add_parser("uninstall").add_argument("--confirm", action="store_true")
     for name, sub in commands.choices.items():
         if name != "package":
             sub.add_argument("--root", required=True)
@@ -584,6 +621,8 @@ def main():
             result = package(args.dist, args.source_root, args.output)
         elif args.command == "install":
             result = install(args.archive, args.root, args.expected_manifest_sha256)
+        elif args.command == "uninstall":
+            result = uninstall(args.root, args.confirm)
         elif args.command in {"activate", "rollback"}:
             result = select(args.root, args.version, args.expected_manifest_sha256, expected_schema=SCHEMA)
         else:

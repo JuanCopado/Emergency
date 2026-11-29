@@ -48,6 +48,46 @@ class LocalReleaseTests(unittest.TestCase):
                 target.writestr(info, value)
         return archive, local.digest(raw), local.version_id(manifest, local.digest(raw))
 
+    def test_uninstall_removes_only_the_installation_and_refuses_anything_else(self):
+        expected, version = self.receive()
+        local.select(self.root, version, expected, expected_schema=local.SCHEMA)
+        unrelated = self.base / "keep.txt"
+        unrelated.write_text("unrelated user file")
+        with self.assertRaises(local.ReleaseError):
+            local.uninstall(self.root, False)
+        self.assertTrue(self.root.exists(), "no removal without explicit confirmation")
+        result = local.uninstall(self.root, True)
+        self.assertFalse(self.root.exists())
+        self.assertGreater(result["files_removed"], 0)
+        self.assertFalse(result["clinical_data_touched"])
+        self.assertTrue(unrelated.exists(), "nothing outside the installation is touched")
+
+    def test_uninstall_refuses_a_directory_that_is_not_an_installation(self):
+        other = self.base / "documents"
+        other.mkdir()
+        (other / "patient-notes.txt").write_text("not ours")
+        with self.assertRaises(local.ReleaseError):
+            local.uninstall(other, True)
+        self.assertTrue((other / "patient-notes.txt").exists())
+        (self.root / "releases").mkdir(parents=True)
+        (self.root / "extra.docx").write_text("user data")
+        with self.assertRaises(local.ReleaseError):
+            local.uninstall(self.root, True)
+        self.assertTrue((self.root / "extra.docx").exists())
+
+    def test_uninstall_refuses_a_symbolic_link_inside_the_installation(self):
+        expected, version = self.receive()
+        outside = self.base / "outside.txt"
+        outside.write_text("must survive")
+        link = self.root / "releases" / version / "link.txt"
+        try:
+            os.symlink(outside, link)
+        except (OSError, NotImplementedError):
+            self.skipTest("symlinks unavailable")
+        with self.assertRaises(local.ReleaseError):
+            local.uninstall(self.root, True)
+        self.assertTrue(outside.exists())
+
     def receive(self, source="a" * 40):
         archive, expected, version = self.archive(source)
         local.install(archive, self.root, expected)

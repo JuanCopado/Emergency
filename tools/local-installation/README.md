@@ -48,6 +48,14 @@ python tools/local-installation/local_installation.py serve --root C:\laboratori
 
 Rollback y activate comparten la misma selección revalidada. No borran versiones anteriores ni cambian el contenido bajo un servidor ya abierto. No incluyen rollback de base de datos o datos clínicos: no existe esa persistencia en este incremento.
 
+## Desinstalación
+
+```powershell
+python tools/local-installation/local_installation.py uninstall --root C:\laboratorio\instalacion --confirm
+```
+
+Elimina solo el directorio de esa instalación y únicamente si contiene exactamente su estructura (`releases`, `active.json`, `used-ports.json` y las guardas de escritura); rechaza cualquier otro contenido, enlaces simbólicos y una instalación en uso por otro proceso. No toca archivos fuera de ella ni datos del navegador del origen servido (marcadores, PWA instalada, caché): esos se retiran desde el navegador. No se almacenan notas clínicas en el directorio.
+
 ## PWA, cachés y alcance del rollback
 
 Cada arranque usa un puerto efímero no usado antes **según `used-ports.json` de esta instalación**. El origen permanece fijo durante ese proceso y su snapshot no cambia al seleccionar otra versión. Si no consigue un puerto nuevo o el ledger es inválido, falla cerrado. No acepta elegir un puerto manual que pueda reemplazar una PWA anterior. No borra caches, cookies, preferencias o borradores.

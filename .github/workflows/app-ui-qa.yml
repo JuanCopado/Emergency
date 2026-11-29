@@ -165,6 +165,10 @@ jobs:
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
         run: node scripts/check-a-journeys-v144.mjs
+      - name: Verify isoprenaline x1/x2/x4, dose change, validation and invalidation in Chromium
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: node scripts/check-isoprenaline-v144.mjs
       - name: Verify clinical note API, UI and exact synthetic exports
         id: note_browser
         env:
