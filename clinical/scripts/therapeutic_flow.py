@@ -28,7 +28,7 @@ def _negated(text, start):
     # Deliberately bounded recognition, not a claim of general clinical NLP.
     # If a supported entity occurs under an explicit nearby negation, it must
     # never become a positive dose/context input. Preserve original query.
-    prefix = re.split(r"[,;.\n]", text[:start])[-1]
+    prefix = re.split(r"[,;.\n]|\bsino\b", text[:start])[-1]
     return re.search(r"\b(?:no|sin|sem|nao|not|without|niega|denies|deny)(?:\s+\w+){0,3}\s*$", prefix) is not None
 
 
