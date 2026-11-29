@@ -144,6 +144,22 @@ class TherapeuticFlowTests(unittest.TestCase):
         r["intent"]["query"]="isoprenalina 0.01 mcg/kg/min, BAV completo, 80 años"
         self.assertEqual(generate(r)["issues"][0]["code"],"ISOPRENALINE_FIXED_ONLY")
 
+    def test_concentration_multiplier_uses_explicit_base_without_multiplying_clinical_dose(self):
+        r=request("adult-arrhythmias");r["intent"]["query"]="isoprenalina, BAV completo, 80 años"
+        r["facts"]={"infusion_proposal":{"base_amount_mg":1,"concentration_multiplier":1,"final_volume_ml":250}}
+        for factor,amount,rate in ((1,1,75),(2,2,37.5),(4,4,18.75),(1,1,75)):
+            r["facts"]["infusion_proposal"]["concentration_multiplier"]=factor
+            result=generate(r);self.assertFalse(result["blocked"],result.get("issues"))
+            proposal=result["flow"]["infusion_proposal"]
+            self.assertEqual(proposal["dose_mcg_min"],5);self.assertEqual(proposal["amount_mg"],amount)
+            self.assertEqual(proposal["base_amount_mg"],1)
+            option=next(o for o in proposal["options"] if o["final_volume_ml"]==250)
+            self.assertEqual(option["rate_ml_h"],rate);self.assertEqual(option["base_rate_ml_h"],75)
+        r["facts"]["infusion_proposal"]["concentration_multiplier"]=3
+        with self.assertRaises(ValueError):generate(r)
+        r["facts"]["infusion_proposal"].update(concentration_multiplier=2,amount_mg=1)
+        with self.assertRaises(ValueError):generate(r)
+
     def test_hypotheses_not_summed_and_coexisting_conflict_visible(self):
         result = generate(request(status="hypothesis"))
         self.assertEqual(result["flow"]["completeness"], "reference")
