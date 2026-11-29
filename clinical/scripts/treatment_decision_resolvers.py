@@ -54,7 +54,7 @@ def cap_clinical_stability(temperature_c, heart_rate, respiratory_rate, systolic
     SpO2 >= 90 % or PaO2 >= 60 mmHg on room air, or a baseline oxygen requirement. There is no oral-intake criterion.
     """
     def num(value):
-        return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) and value == value else None
+        return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) else None
     t, hr, rr, sbp = num(temperature_c), num(heart_rate), num(respiratory_rate), num(systolic_bp)
     spo2, pao2 = num(spo2_room_air), num(pao2_room_air)
     if None in (t, hr, rr, sbp) or mental_normal not in (True, False) or baseline_oxygen_requirement not in (True, False):

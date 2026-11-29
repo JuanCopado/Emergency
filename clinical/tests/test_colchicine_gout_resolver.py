@@ -90,6 +90,15 @@ class MissingDataAndGates(unittest.TestCase):
             self.assertEqual(out["status"], "NOT_EVALUABLE_MISSING_DATA", kw)
             self.assertIsNone(out["regimen"])
 
+    def test_non_finite_numbers_are_missing_data(self):
+        for value in (float("nan"), float("inf")):
+            self.assertEqual(run(crcl_cg=value)["status"], "NOT_EVALUABLE_MISSING_DATA")
+            self.assertEqual(run(age_years=value)["status"], "NOT_EVALUABLE_MISSING_DATA")
+
+    def test_requested_quarter_milligram_is_matched_without_float_equality(self):
+        self.assertIn("BLOCK_SPLIT_025_CIMA78947", run(requested_dose_mg=0.25)["blocks"])
+        self.assertNotIn("BLOCK_SPLIT_025_CIMA78947", run(requested_dose_mg=0.5)["blocks"])
+
     def test_portugal_stays_not_evaluable(self):
         out = run(jurisdiction="PT", product="Colchicine 1 mg Jaba Recordati")
         self.assertEqual(out["status"], "NOT_EVALUABLE_PT_RCM_PENDING")

@@ -3,6 +3,7 @@
 Sources read on 2026-11-29: CIMA 78947 (Colchicina SEID 0,5 mg, revision December 2025) sections 3, 4.2, 4.3, 4.4,
 4.5, 4.6 and 4.8. Portugal stays not evaluable until the current RCM (Infomed med_id=2073) is read directly.
 """
+import math
 
 CYP3A4_PGP_INHIBITORS = {"claritromicina", "eritromicina", "telitromicina", "itraconazol", "ketoconazol",
                          "indinavir", "nelfinavir", "ritonavir", "saquinavir"}
@@ -19,7 +20,7 @@ ES_PRODUCT, US_PRODUCT, COMBO, AGEPHA = "CIMA-78947", "US-0.6MG", "CIMA-47797", 
 
 
 def _num(value):
-    return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) and value == value else None
+    return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) else None
 
 
 def _normal(name):
@@ -53,7 +54,7 @@ def resolve(jurisdiction, product, age_years, crcl_cg, flags, inhibitor_days, co
         blocks.append("BLOCK_SEVERE_RENAL_OR_HD")
     if (exposure != "none" and exposure <= 14) or drugs & CYP3A4_PGP_INHIBITORS:
         blocks.append("BLOCK_CYP3A4_PGP_14D_GENERAL")
-    if product == ES_PRODUCT and requested_dose_mg == 0.25:
+    if product == ES_PRODUCT and (_num(requested_dose_mg) is not None and math.isclose(_num(requested_dose_mg), 0.25)):
         blocks.append("BLOCK_SPLIT_025_CIMA78947")
     if flags["breastfeeding"]:
         blocks.append("BLOCK_BREASTFEEDING_NOT_RECOMMENDED")
