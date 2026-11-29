@@ -76,3 +76,17 @@ class Record(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ExtraGuards(unittest.TestCase):
+    def test_past_stridor_makes_mild_croup_indicated(self):
+        out = rules.croup_dexamethasone("mild", False, 14, stridor_history=True)
+        self.assertEqual(out["status"], "INDICATED_MILD_MODERATE")
+        self.assertEqual(rules.croup_dexamethasone("mild", False, 14, stridor_history=False)["status"],
+                         "NOT_INDICATED_ISOLATED_BARKING_COUGH")
+        self.assertEqual(rules.croup_dexamethasone("mild", False, 14, stridor_history=None)["status"], "MISSING_STRIDOR_HISTORY")
+
+    def test_cap_exclusions_block_shortening(self):
+        for flag in (True, None):
+            self.assertEqual(rules.cap_duration(False, True, flag)["status"], "EXCLUDED_IMMUNOCOMPROMISED_OR_COMPLICATED")
+        self.assertEqual(rules.cap_duration(False, True, False)["days"], {"min": 3, "max": 5})

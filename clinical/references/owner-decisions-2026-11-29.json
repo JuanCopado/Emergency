@@ -70,7 +70,8 @@
       "primary_reference": "ATS 2025 Focused Update (AJRCCM 2025;212(1):24), recomendación condicional",
       "implementation_status": "RESOLVER_PREPARED_PROFILE_NOT_ADMITTED",
       "runtime_enabled": false,
-      "activation_gate": "Admisión de tx-cap-adult"
+      "activation_gate": "Admisión de tx-cap-adult",
+      "exclusions": "Sin acortamiento en NAC grave, inmunodeprimidos ni NAC complicada (empiema, absceso, necrosante, bacteriemia complicada); exclusiones tomadas del borrador de Gemini, ATS 2025, no recontrastadas"
     },
     {
       "decision_id": "DEC-COLCHICINE-EU-US-01",
@@ -90,7 +91,7 @@
       "implementation_status": "RESOLVER_PREPARED_PROFILE_NOT_ADMITTED",
       "runtime_enabled": false,
       "activation_gate": "Admisión de tx-pediatric-croup y clasificación de gravedad (westley-croup)",
-      "indication_rule": "Dexametasona solo cuando esté indicada: en crup leve no se administra sistemáticamente ante tos perruna aislada sin estridor; leve con estridor y moderado 0,15 mg/kg VO; grave 0,6 mg/kg VO/IM/IV con techo de 12 mg (indicación del propietario del 29/11/2026)"
+      "indication_rule": "Dexametasona solo cuando esté indicada: no se administra sistemáticamente ante tos perruna aislada sin estridor actual ni antecedente de estridor ni tiraje; leve con estridor (actual o referido) y moderado 0,15 mg/kg VO; grave 0,6 mg/kg VO/IM/IV con techo de 12 mg (indicación del propietario del 29/11/2026; matiz del antecedente de estridor tomado del borrador de Gemini, RCH 2024, no recontrastado)"
     }
   ],
   "not_decided": [
