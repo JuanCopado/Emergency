@@ -68,15 +68,14 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   const [tTo, setTTo] = useState(String(defaults.to));
   const [tStep, setTStep] = useState(String(defaults.step));
 
-  // Keep a shareable URL (drug, prep, weight, dose) in sync without adding history entries.
+  // The URL keeps only the drug and the preparation; the weight and the dose typed for a patient stay in this screen's
+  // state (a legacy link that still carries them is read once and rewritten without them).
   useEffect(() => {
     const next = new URLSearchParams();
     next.set('drug', drugId);
     if (prepId !== CUSTOM) next.set('prep', prepId);
-    if (weight) next.set('weight', weight);
-    if (dose && direction === 'forward') next.set('dose', dose);
     if (next.toString() !== params.toString()) setParams(next, { replace: true });
-  }, [drugId, prepId, weight, dose, direction, params, setParams]);
+  }, [drugId, prepId, params, setParams]);
 
   const selectDrug = (id: string) => {
     const d = getDrug(id);

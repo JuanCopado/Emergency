@@ -68,7 +68,7 @@
       "response": "SÍ (explícito)",
       "scope": "tx-cap-adult: proponer 3-5 días condicionados a estabilidad clínica documentada en NAC no grave; mantener >= 5 días en NAC grave",
       "primary_reference": "ATS 2025 Focused Update (AJRCCM 2025;212(1):24), recomendación condicional",
-      "implementation_status": "RECORDED_PROFILE_NOT_ADMITTED",
+      "implementation_status": "RESOLVER_PREPARED_PROFILE_NOT_ADMITTED",
       "runtime_enabled": false,
       "activation_gate": "Admisión de tx-cap-adult"
     },
@@ -87,9 +87,10 @@
       "response": "SÍ (explícito)",
       "scope": "tx-pediatric-croup: dexametasona estratificada por gravedad, 0,15 mg/kg VO en leve-moderado y 0,6 mg/kg VO/IM/IV en grave, techo 12 mg, frente a 0,6 mg/kg universal",
       "primary_reference": "RCH Clinical Practice Guideline Croup (sept 2024) y NSW ECAT Paediatric Croup (dic 2023), según el texto de la pregunta; fuentes no recontrastadas en esta sesión",
-      "implementation_status": "RECORDED_PROFILE_NOT_ADMITTED",
+      "implementation_status": "RESOLVER_PREPARED_PROFILE_NOT_ADMITTED",
       "runtime_enabled": false,
-      "activation_gate": "Admisión de tx-pediatric-croup y clasificación de gravedad (westley-croup)"
+      "activation_gate": "Admisión de tx-pediatric-croup y clasificación de gravedad (westley-croup)",
+      "indication_rule": "Dexametasona solo cuando esté indicada: en crup leve no se administra sistemáticamente ante tos perruna aislada sin estridor; leve con estridor y moderado 0,15 mg/kg VO; grave 0,6 mg/kg VO/IM/IV con techo de 12 mg (indicación del propietario del 29/11/2026)"
     }
   ],
   "not_decided": [
