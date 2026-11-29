@@ -283,34 +283,38 @@ def writer(root):
         os.close(descriptor)
 
 
-UNINSTALL_KNOWN = {"active.json", "releases", "used-ports.json", "writer.guard", "writer.lock"}
+UNINSTALL_FILES = {"active.json", "used-ports.json", "writer.guard", "writer.lock", "stable-origin.json", "publisher-trust.json", "release-sequence.json"}
+UNINSTALL_DIRECTORIES = {"releases", "signatures", "signed-intake", "runtimes", "bootstrap-verifiers"}
 
 
 def uninstall(root, confirmed):
-    """Remove one static installation directory and nothing else. Refuses a directory that is not exactly this
-    installation layout, any symbolic link or reparse point inside it, and an installation another writer holds.
-    Clinical notes are never stored here; browser data of the served origin is not touched."""
+    """Remove one installation directory (static or authenticated individual layout) and nothing else. Refuses a
+    directory that is not exactly an installation layout, any symbolic link or reparse point inside it, and an
+    installation another writer holds. Clinical notes are never stored here; browser data of the served origin is
+    not touched. If a process still holds a file the operating system refuses and the application must be closed."""
     require(confirmed is True, "Explicit confirmation is required to remove an installation")
     root = no_links(root)
     require(root.is_dir(), "Installation directory not found")
     names = {entry.name for entry in root.iterdir()}
-    require("releases" in names and names <= UNINSTALL_KNOWN, "Not an Emergency static installation; nothing was removed")
-    releases = no_links(root / "releases")
+    require("releases" in names and names <= UNINSTALL_FILES | UNINSTALL_DIRECTORIES, "Not an Emergency installation; nothing was removed")
+    for name in names & UNINSTALL_DIRECTORIES:
+        require(no_links(root / name).is_dir(), "Unexpected installation layout; nothing was removed")
+        for current, directories, files in os.walk(root / name):
+            for entry in [*directories, *files]:
+                no_links(Path(current) / entry)
+    for name in names & UNINSTALL_FILES:
+        require(no_links(root / name).is_file(), "Unexpected installation layout; nothing was removed")
     removed = 0
     with writer(root):
-        for current, directories, files in os.walk(releases):
-            for name in [*directories, *files]:
-                no_links(Path(current) / name)
-        for current, directories, files in os.walk(releases, topdown=False):
-            for name in files:
-                (Path(current) / name).unlink(); removed += 1
-            for name in directories:
-                (Path(current) / name).rmdir()
-        releases.rmdir()
-        for name in ("active.json", "used-ports.json"):
-            target = no_links(root / name)
-            if target.exists():
-                target.unlink(); removed += 1
+        for name in sorted(names & UNINSTALL_DIRECTORIES):
+            for current, directories, files in os.walk(root / name, topdown=False):
+                for entry in files:
+                    (Path(current) / entry).unlink(); removed += 1
+                for entry in directories:
+                    (Path(current) / entry).rmdir()
+            (root / name).rmdir()
+        for name in sorted(names & UNINSTALL_FILES - {"writer.guard", "writer.lock"}):
+            (root / name).unlink(); removed += 1
     for name in ("writer.guard", "writer.lock"):
         target = no_links(root / name)
         if target.exists():

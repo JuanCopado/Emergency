@@ -62,6 +62,16 @@ class LocalReleaseTests(unittest.TestCase):
         self.assertFalse(result["clinical_data_touched"])
         self.assertTrue(unrelated.exists(), "nothing outside the installation is touched")
 
+    def test_uninstall_removes_an_authenticated_individual_layout_including_runtime_directories(self):
+        expected, version = self.receive()
+        for name in ("signatures", "signed-intake", "runtimes/abc/Scripts", "bootstrap-verifiers/def"):
+            (self.root / name).mkdir(parents=True)
+        for name in ("publisher-trust.json", "release-sequence.json", "stable-origin.json", "signatures/v.json", "runtimes/abc/Scripts/python.exe"):
+            (self.root / name).write_text("x")
+        result = local.uninstall(self.root, True)
+        self.assertFalse(self.root.exists())
+        self.assertGreater(result["files_removed"], 5)
+
     def test_uninstall_refuses_a_directory_that_is_not_an_installation(self):
         other = self.base / "documents"
         other.mkdir()

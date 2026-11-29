@@ -54,7 +54,7 @@ Rollback y activate comparten la misma selección revalidada. No borran versione
 python tools/local-installation/local_installation.py uninstall --root C:\laboratorio\instalacion --confirm
 ```
 
-Elimina solo el directorio de esa instalación y únicamente si contiene exactamente su estructura (`releases`, `active.json`, `used-ports.json` y las guardas de escritura); rechaza cualquier otro contenido, enlaces simbólicos y una instalación en uso por otro proceso. No toca archivos fuera de ella ni datos del navegador del origen servido (marcadores, PWA instalada, caché): esos se retiran desde el navegador. No se almacenan notas clínicas en el directorio.
+En la instalación individual autenticada se usa `.\UNINSTALL_INDIVIDUAL.ps1 -Python 'C:\Python312\python.exe' -InstallRoot "$env:LOCALAPPDATA\Emergency\Individual"` (cierre antes la aplicación). Elimina solo el directorio de esa instalación y únicamente si contiene exactamente su estructura (`releases`, `signatures`, `signed-intake`, `runtimes`, `bootstrap-verifiers`, los registros `active.json`, `used-ports.json`, `stable-origin.json`, `publisher-trust.json`, `release-sequence.json` y las guardas de escritura); rechaza cualquier otro contenido, enlaces simbólicos y una instalación en uso por otro proceso. No toca archivos fuera de ella ni datos del navegador del origen servido (marcadores, PWA instalada, caché): esos se retiran desde el navegador. No se almacenan notas clínicas en el directorio.
 
 ## PWA, cachés y alcance del rollback
 
