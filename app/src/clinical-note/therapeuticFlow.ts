@@ -34,5 +34,19 @@ export function noteRequestSnapshot(note:ClinicalNotePayload):string{return stab
 
 /** Includes treatment edits/reviews, not just report fields, to reject a late calculation. */
 export function applyReviewedTestNote(current:ClinicalNotePayload,snapshot:string,response:{blocked:boolean;note:ClinicalNotePayload|null}):ClinicalNotePayload|null{
-  return response.blocked||!response.note||noteRequestSnapshot(current)!==snapshot?null:structuredClone(response.note);
+  if(response.blocked||!response.note||noteRequestSnapshot(current)!==snapshot)return null;
+  const next=response.note;
+  const expectedReview={...current.clinician_validation,reviewed:false,reviewed_at:null,
+    changes_made:'Reviewed derived calculation added; prior therapeutic context requires review again.'};
+  if(stable(next.clinician_validation)!==stable(expectedReview))return null;
+  const before=current.complementary_tests;const after=next.complementary_tests;
+  if(!before||!after)return null;
+  for(const key of Object.keys(before) as (keyof typeof before)[]){
+    if(key!=='other'&&stable(before[key])!==stable(after[key]))return null;
+  }
+  if(after.other.length!==before.other.length+1||stable(after.other.slice(0,-1))!==stable(before.other))return null;
+  const derived=after.other.at(-1)!;
+  if(derived.kind!=='calculated_result'||derived.provenance!=='clinician_entry'||derived.official_report!==null)return null;
+  const restored={...next,complementary_tests:before,clinician_validation:current.clinician_validation};
+  return stable(restored)!==stable(current)?null:structuredClone(next);
 }
