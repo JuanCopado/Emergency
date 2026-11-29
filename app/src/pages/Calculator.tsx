@@ -530,7 +530,7 @@ export default function Calculator() {
             ) : table.length === 0 ? (
               <p className="mt-3 text-sm text-muted">{t('titration.invalid')}</p>
             ) : (
-              <div className="mt-3 max-h-[420px] overflow-auto rounded-xl border border-border" tabIndex={0} role="region" aria-label={t('titration.title')}>
+              <div className="mt-3 max-h-[420px] overflow-auto rounded-xl border border-border" tabIndex={0} /* NOSONAR S6845: scrollable region must be keyboard reachable (WCAG 2.1.1; axe scrollable-region-focusable) */ role="region" aria-label={t('titration.title')}>
                 <table className="w-full text-sm" data-testid="titration-table">
                   <caption className="sr-only">{t('titration.title')}</caption>
                   <thead className="sticky top-0 bg-surface-2 text-xs uppercase tracking-wide text-muted">
