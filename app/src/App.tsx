@@ -12,6 +12,7 @@ const Calculator = lazy(() => import('./pages/Calculator'));
 const Settings = lazy(() => import('./pages/Settings'));
 const About = lazy(() => import('./pages/About'));
 const ClinicalNote = lazy(() => import('./pages/ClinicalNote'));
+const Fast = lazy(() => import('./pages/Fast'));
 const ClinicalGuides = lazy(() => import('./pages/ClinicalGuides'));
 const ClinicalLibrary = lazy(() => import('./pages/ClinicalLibrary'));
 const PediatricOutpatient = lazy(() => import('./pages/PediatricOutpatient'));
@@ -39,6 +40,7 @@ export default function App() {
           <Route path="pediatrics" element={<PediatricOutpatient />} />
           <Route path="procedures" element={<Procedures />} />
           <Route path="procedures/:id" element={<Procedures />} />
+          <Route path="fast" element={<Fast />} />
           <Route path="clinical-note" element={<ClinicalNote />} />
           <Route path="blood-gas" element={<BloodGas />} />
           <Route path="t06-lab" element={<T06Lab />} />
