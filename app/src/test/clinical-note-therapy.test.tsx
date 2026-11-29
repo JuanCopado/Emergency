@@ -329,12 +329,12 @@ describe('Exact therapeutic plan review', () => {
 
   it('renders the service infusion proposal with its own rates and sends only the chosen volume, never a weight', async () => {
     const proposal: NonNullable<TherapeuticFlow['infusion_proposal']> = {
-      drug: 'isoprenaline', dose_unit: 'microgram/min', initial_dose_mcg_min: 5, dose_mcg_min: 5, amount_mg: 1,
+      drug: 'isoprenaline', dose_unit: 'microgram/min', initial_dose_mcg_min: 5, dose_mcg_min: 5, amount_mg: 1, base_amount_mg: 1, concentration_multiplier: 1,
       selected_final_volume_ml: null,
       options: [
-        { final_volume_ml: 100, concentration_mcg_ml: 10, rate_ml_h: 30 },
-        { final_volume_ml: 250, concentration_mcg_ml: 4, rate_ml_h: 75 },
-        { final_volume_ml: 500, concentration_mcg_ml: 2, rate_ml_h: 150 },
+        { final_volume_ml: 100, concentration_mcg_ml: 10, rate_ml_h: 30, base_concentration_mcg_ml: 10, base_rate_ml_h: 30 },
+        { final_volume_ml: 250, concentration_mcg_ml: 4, rate_ml_h: 75, base_concentration_mcg_ml: 4, base_rate_ml_h: 75 },
+        { final_volume_ml: 500, concentration_mcg_ml: 2, rate_ml_h: 150, base_concentration_mcg_ml: 2, base_rate_ml_h: 150 },
       ],
       weight_required: false, stock_assumed: false, operational_preparation_confirmed: false,
       ampoule_message: 'SYNTHETIC_AMPOULE_MESSAGE',
