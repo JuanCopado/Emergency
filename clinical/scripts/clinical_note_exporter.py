@@ -302,6 +302,17 @@ def note_to_sections(note):
     disposition = [] if note.get("therapeutic_plan") else _suggestion_lines(a.get("disposition")) + _suggestion_lines(a.get("reassessment"))
     if disposition:
         sections.append((L["disposition"], disposition))
+    discharge = note.get("discharge")
+    if discharge:
+        for key, title in (
+            ("report", "Informe de alta"),
+            ("instructions", "Instrucciones para el paciente"),
+            ("treatment", "Tratamiento al alta"),
+            ("follow_up", "Seguimiento"),
+            ("warning_signs", "Signos de alarma"),
+        ):
+            if discharge[key].strip():
+                sections.append((title, [discharge[key]]))
     if a.get("contradictions_to_clarify"):
         sections.append((L["clarify"], [f"- {x}" for x in a["contradictions_to_clarify"]]))
     if a.get("limitations"):

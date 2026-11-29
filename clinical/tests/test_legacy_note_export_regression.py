@@ -29,6 +29,24 @@ class LegacyNoteExportRegressionTests(unittest.TestCase):
             with self.subTest(format=fmt):
                 self.assertTrue(export_note_bytes(note, fmt).startswith(magic))
 
+    def test_reviewed_discharge_uses_existing_note_export_gates(self):
+        note = self.legacy_note()
+        note['discharge'] = {
+            'report': 'SYNTHETIC_REPORT', 'instructions': 'SYNTHETIC_INSTRUCTIONS',
+            'treatment': 'SYNTHETIC_TREATMENT', 'follow_up': 'SYNTHETIC_FOLLOWUP',
+            'warning_signs': 'SYNTHETIC_WARNINGS',
+        }
+        self.assertFalse(validate_for_export(note)['blocked'])
+        self.assertEqual(json.loads(export_note_bytes(note, 'json'))['discharge'], note['discharge'])
+        from clinical_note_exporter import note_to_sections
+        rendered = str(note_to_sections(note))
+        for value in note['discharge'].values():
+            self.assertIn(value, rendered)
+        for fmt, magic in (('pdf', b'%PDF'), ('docx', b'PK')):
+            self.assertTrue(export_note_bytes(note, fmt).startswith(magic))
+        note['clinician_validation']['reviewed'] = False
+        self.assertTrue(validate_for_export(note)['blocked'])
+
     def test_all_historical_therapeutic_cases_require_real_review(self):
         bank = json.loads((QA / 'V1.44_DEMO_CASES.json').read_text())
         for case in bank['cases']:
