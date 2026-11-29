@@ -195,7 +195,12 @@
     "reconDraft": "Borrador no admitido (fuera del uso operativo)",
     "reconNotEvaluable": "No evaluable: faltan los datos que activan cada regla.",
     "coexistingLabel": "Otras patologías confirmadas (una por línea; no incluya hipótesis del diagnóstico diferencial)",
-    "coexistingHint": "Se declaran para reconciliar; no se suman sus pautas."
+    "coexistingHint": "Se declaran para reconciliar; no se suman sus pautas.",
+    "alertKindContraindication": "Contraindicación",
+    "alertKindPrecaution": "Precaución",
+    "alertKindInteraction": "Interacción",
+    "alertKindInsufficient": "Datos insuficientes",
+    "flowTestsFacts": "Resultados revisados de TESTS incorporados sin transcripción"
   },
   "en": {
     "title": "Therapeutic plan",
@@ -393,7 +398,12 @@
     "reconDraft": "Draft not admitted (outside operational use)",
     "reconNotEvaluable": "Not evaluable: the data that trigger each rule are missing.",
     "coexistingLabel": "Other confirmed conditions (one per line; do not include differential-diagnosis hypotheses)",
-    "coexistingHint": "Declared for reconciliation; their regimens are not added together."
+    "coexistingHint": "Declared for reconciliation; their regimens are not added together.",
+    "alertKindContraindication": "Contraindication",
+    "alertKindPrecaution": "Precaution",
+    "alertKindInteraction": "Interaction",
+    "alertKindInsufficient": "Insufficient data",
+    "flowTestsFacts": "Reviewed TESTS results included without retyping"
   },
   "pt": {
     "title": "Plano terapêutico",
@@ -591,7 +601,12 @@
     "reconDraft": "Rascunho não admitido (fora de uso operacional)",
     "reconNotEvaluable": "Não avaliável: faltam os dados que ativam cada regra.",
     "coexistingLabel": "Outras patologias confirmadas (uma por linha; não inclua hipóteses do diagnóstico diferencial)",
-    "coexistingHint": "Declaram-se para reconciliar; os seus esquemas não se somam."
+    "coexistingHint": "Declaram-se para reconciliar; os seus esquemas não se somam.",
+    "alertKindContraindication": "Contraindicação",
+    "alertKindPrecaution": "Precaução",
+    "alertKindInteraction": "Interação",
+    "alertKindInsufficient": "Dados insuficientes",
+    "flowTestsFacts": "Resultados revistos de TESTS incorporados sem transcrição"
   },
   "zh": {
     "title": "治疗方案",
@@ -789,6 +804,11 @@
     "reconDraft": "未采纳的草案（不用于实际操作）",
     "reconNotEvaluable": "无法评估：缺少触发各规则的数据。",
     "coexistingLabel": "其他已确诊疾病（每行一个；不要填写鉴别诊断假设）",
-    "coexistingHint": "仅用于核对并存情况；各自方案不会叠加。"
+    "coexistingHint": "仅用于核对并存情况；各自方案不会叠加。",
+    "alertKindContraindication": "禁忌症",
+    "alertKindPrecaution": "注意事项",
+    "alertKindInteraction": "相互作用",
+    "alertKindInsufficient": "数据不足",
+    "flowTestsFacts": "已复核的 TESTS 结果已直接纳入，无需重新录入"
   }
 }

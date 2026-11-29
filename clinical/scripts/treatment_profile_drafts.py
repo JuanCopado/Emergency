@@ -21,8 +21,16 @@ def validate(document):
             errors.append(name + ": activated")
         if "NOT_ADMITTED" not in str(profile.get("admission_tier")):
             errors.append(name + ": admission tier no longer states not admitted")
+        if profile.get("automatic_discharge_allowed") is not False or profile.get("iv_to_home_promotion_allowed") is not False:
+            errors.append(name + ": discharge guard flag changed")
+        if len({r.get("id") for r in profile.get("linked_references", [])}) != len(profile.get("linked_references", [])):
+            errors.append(name + ": duplicated reference")
         if not profile.get("complete_blocks", {}).get("tx") or not profile.get("complete_blocks", {}).get("discharge"):
             errors.append(name + ": treatment or discharge block missing")
+    if document.get("reference_reconciliation", {}).get("activated_by_this_reconciliation") != 0:
+        errors.append("reconciliation activated a rule")
+    if document.get("owner_decisions_boundary", {}).get("pending_owner_explicit_approval") != ["DEC-COLCHICINE-EU-US-01"]:
+        errors.append("colchicine is no longer pending")
     invariants = " ".join(document.get("global_discharge_invariants", []))
     for needle in ("automatic_discharge_allowed = false", "A14", "plan_version"):
         if needle not in invariants:

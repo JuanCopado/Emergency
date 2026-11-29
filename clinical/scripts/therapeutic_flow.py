@@ -88,8 +88,21 @@ def recognize(query):
             "unknown_drug_request": drug_request and drug is None}
 
 
+def _alert_kind(code, state):
+    """contraindication, precaution, interaction or insufficient_data; a clear result carries no kind."""
+    if state == "not_evaluable":
+        return "insufficient_data"
+    if state == "clear_within_coverage":
+        return "none"
+    if code.startswith("CONTRA"):
+        return "contraindication"
+    if code.startswith(("INTER", "EXACT_MEDICATION_DUPLICATE", "DUP")):
+        return "interaction"
+    return "precaution"
+
+
 def _alert(code, state, message, action, *, severity="REVIEW", affected="plan", sources=None):
-    return {"code": code, "state": state, "severity": severity, "affected": affected,
+    return {"code": code, "state": state, "kind": _alert_kind(code, state), "severity": severity, "affected": affected,
             "message": message, "action": action, "source_refs": sources or []}
 
 

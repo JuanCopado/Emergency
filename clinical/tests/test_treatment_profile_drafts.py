@@ -35,15 +35,46 @@ class Drafts(unittest.TestCase):
         for key in ("DEC-ENOX-STEMI-75-RENAL-01", "DEC-CAP-DURATION-ATS2025-01", "DEC-PED-CROUP-DEXA-01"):
             self.assertIs(DECISIONS[key]["runtime_enabled"], False)
 
-    def test_unresolved_links_are_declared_not_invented(self):
+    def test_every_reference_is_located_in_the_real_registries_or_declared_absent(self):
         document = drafts.load()
-        known = (ROOT / "references/safety-alert-rules-v4.json").read_text(encoding="utf-8") + (ROOT / "references/coexistence-rules.json").read_text(encoding="utf-8")
-        counted = 0
+        coexistence = {rule["conflict_id"] for rule in json.loads((ROOT / "references/coexistence-rules.json").read_text(encoding="utf-8"))["rules"]}
+        alerts = {rule["rule_id"] for rule in json.loads((ROOT / "references/safety-alert-rules-v4.json").read_text(encoding="utf-8"))["rules"]}
+        unique = {}
         for profile in document["profiles"]:
-            for link in profile["linked_alerts_and_coexistence"]:
-                self.assertEqual(link in known, link not in profile["unresolved_links"], link)
-            counted += len(profile["unresolved_links"])
-        self.assertEqual(counted, document["unresolved_link_count"])
+            self.assertEqual([r["id"] for r in profile["linked_references"]], profile["linked_alerts_and_coexistence"])
+            for ref in profile["linked_references"]:
+                located = ref["id"] in coexistence or ref["id"] in alerts
+                self.assertEqual(ref["repo_location"] is not None, located, ref["id"])
+                unique[ref["id"]] = located
+        summary = document["reference_reconciliation"]
+        self.assertEqual(len(unique), summary["unique_references"])
+        self.assertEqual(sum(unique.values()), summary["in_repo_registries"])
+        self.assertEqual(len(unique) - sum(unique.values()), summary["absent_from_repo"])
+
+    def test_v2_claims_that_the_repository_contradicts_are_recorded_not_adopted(self):
+        ids = {c["id"] for c in drafts.load()["reference_reconciliation"]["v2_claims_not_confirmed"]}
+        self.assertEqual(ids, {"CONF-01-EAP-PLUS-STEMI-HEMODYNAMIC", "CONF-02-EAP-GTN-PLUS-STEMI-UFH", "CONF-03-STEMI-PLUS-CHRONIC-OAC",
+                               "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT", "INTER-QT-PROLONGING-STACK",
+                               "DUP-01-PARACETAMOL-IV-STRATIFIED-AND-FLUCLOX-HAGMA"})
+
+    def test_no_duplicate_rule_was_created_and_nothing_was_activated(self):
+        coexistence = json.loads((ROOT / "references/coexistence-rules.json").read_text(encoding="utf-8"))["rules"]
+        ids = [rule["conflict_id"] for rule in coexistence]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(len(ids), 8)
+        self.assertEqual(drafts.load()["reference_reconciliation"]["activated_by_this_reconciliation"], 0)
+
+    def test_colchicine_stays_pending_and_the_three_decisions_stay_locked(self):
+        boundary = drafts.load()["owner_decisions_boundary"]
+        self.assertEqual(boundary["pending_owner_explicit_approval"], ["DEC-COLCHICINE-EU-US-01"])
+        self.assertEqual(set(boundary["confirmed_locked_not_activated_in_runtime"]),
+                         {"DEC-ENOX-STEMI-75-RENAL-01", "DEC-CAP-DURATION-ATS2025-01", "DEC-PED-CROUP-DEXA-01"})
+
+    def test_duplicated_reference_is_rejected(self):
+        document = copy.deepcopy(drafts.load())
+        first = document["profiles"][0]
+        first["linked_references"].append(dict(first["linked_references"][0]))
+        self.assertTrue(any("duplicated" in e for e in drafts.validate(document)))
 
 
 class CoexistenceContrast(unittest.TestCase):

@@ -24,6 +24,8 @@ export function flowPrepCheck(prep: FlowPrep): FlowPrepCheck {
 /** A response is kept as a proposal until applied; `snapshot` binds it to the request sent and `selection` to its diagnosis state. */
 export type FlowResult = { query: string; response: TherapeuticFlowResponse; request: TherapeuticFlowRequest; snapshot: string; selection: TherapySelection };
 export type FlowControls = {
+  /** Reviewed TESTS results already sent to the flow, shown so nothing is retyped. */
+  testsFacts?: string[];
   query: string; onQuery: (value: string) => void;
   /** Additional confirmed diagnoses, one per line. Optional: absent when the host does not collect them. */
   coexisting?: string; onCoexisting?: (value: string) => void;
@@ -60,6 +62,17 @@ export function alertStateText(state: FlowAlert['state'], c: Copy): string {
   return c.alertNotEvaluable;
 }
 
+/** What kind of finding it is; a clear result has none and an old response without the field falls back to the state. */
+export function alertKindText(alert: FlowAlert, c: Copy): string | null {
+  switch (alert.kind) {
+    case 'contraindication': return c.alertKindContraindication;
+    case 'interaction': return c.alertKindInteraction;
+    case 'precaution': return c.alertKindPrecaution;
+    case 'insufficient_data': return c.alertKindInsufficient;
+    default: return alert.kind === undefined && alert.state === 'not_evaluable' ? c.alertKindInsufficient : null;
+  }
+}
+
 export function completenessText(flow: TherapeuticFlow | undefined, c: Copy): string {
   switch (flow?.completeness) {
     case 'complete_for_scope': return c.completeComplete;
@@ -75,8 +88,12 @@ export function alertAffectsSection(alert: FlowAlert, sectionKey: string): boole
   return alert.affected.toLowerCase().includes(sectionKey.toLowerCase());
 }
 
+const KIND_ORDER: NonNullable<FlowAlert['kind']>[] = ['contraindication', 'interaction', 'precaution', 'insufficient_data', 'none'];
+const kindRank = (alert: FlowAlert) => { const index = KIND_ORDER.indexOf(alert.kind ?? 'none'); return index < 0 ? KIND_ORDER.length : index; };
+
+/** Detected before not evaluable before clear; within a state, contraindications first. */
 export function sortAlerts(alerts: FlowAlert[]): FlowAlert[] {
-  return [...alerts].sort((left, right) => STATE_ORDER.indexOf(left.state) - STATE_ORDER.indexOf(right.state));
+  return [...alerts].sort((left, right) => STATE_ORDER.indexOf(left.state) - STATE_ORDER.indexOf(right.state) || kindRank(left) - kindRank(right));
 }
 
 function StateIcon({ state }: { state: FlowAlert['state'] }) {
@@ -94,8 +111,8 @@ export function FlowAlertList({ alerts, c, compact = false, stale = false }: { a
       // Green is never used for alerts: a clear result only means "no issue within the checked coverage".
       // When the case or the text changed, no result is presented as current: all alerts need re-evaluation.
       const tone = stale ? 'border-warn text-warn' : alert.state === 'detected' ? 'border-danger text-danger' : alert.state === 'not_evaluable' ? 'border-warn text-warn' : 'border-border';
-      return <li key={`${alert.code}-${index}`} className={`rounded-xl border bg-surface-2 p-3 text-sm ${tone}`} data-testid="flow-alert" data-state={alert.state} data-stale={stale || undefined}>
-        <p className="flex items-center gap-2 font-semibold"><StateIcon state={alert.state}/>{stale ? c.alertReevaluate : alertStateText(alert.state, c)} · {alert.severity} · <code className="text-xs">{alert.code}</code></p>
+      return <li key={`${alert.code}-${index}`} className={`rounded-xl border bg-surface-2 p-3 text-sm ${tone}`} data-testid="flow-alert" data-state={alert.state} data-kind={alert.kind} data-stale={stale || undefined}>
+        <p className="flex items-center gap-2 font-semibold"><StateIcon state={alert.state}/>{alertKindText(alert, c) ? <span data-testid="flow-alert-kind">{alertKindText(alert, c)} · </span> : null}{stale ? c.alertReevaluate : alertStateText(alert.state, c)} · {alert.severity} · <code className="text-xs">{alert.code}</code></p>
         <p className="mt-1 text-current">{alert.message}</p>
         <p className="mt-1 text-current"><span className="font-semibold">{c.alertAction}:</span> {alert.action}</p>
         <p className="mt-1 text-xs text-muted"><span className="font-semibold">{c.alertAffected}:</span> {alert.affected}{alert.source_refs.length ? ` · ${c.alertSource}: ${alert.source_refs.map(source => source.module_id).join(', ')}` : ''}</p>

@@ -1675,6 +1675,16 @@
                       "not_evaluable"
                     ]
                   },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "contraindication",
+                      "precaution",
+                      "interaction",
+                      "insufficient_data",
+                      "none"
+                    ]
+                  },
                   "severity": {
                     "type": "string",
                     "maxLength": 50000

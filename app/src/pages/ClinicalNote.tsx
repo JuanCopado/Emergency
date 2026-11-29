@@ -11,6 +11,7 @@ import { clearCaseHandoff, peekCaseHandoff } from '../lib/caseMemory';
 import { EMPTY_FLOW_PREP, flowPrepCheck, type FlowDiagnosisStatus, type FlowPrep, type FlowResult, type InfusionPatch, mergeInfusionPatch } from '../clinical-note/TherapeuticFlowPanel';
 import type { TherapyPreview } from '../clinical-note/TherapeuticPlanPanel';
 import TestsCalculationPanel, { type TestsCalcState } from '../clinical-note/TestsCalculationPanel';
+import { testsFlowParameters } from '../clinical-note/testsFlowFacts';
 import { applyFlowProposal, applyReviewedTestNote, flowRequestSnapshot, isCurrentFlowResponse, noteRequestSnapshot } from '../clinical-note/therapeuticFlow';
 import FreeTextWorkspace from '../clinical-note/FreeTextWorkspace';
 import { useTextWorkspaceCopy } from '../clinical-note/textWorkspaceCopy';
@@ -395,6 +396,8 @@ function ClinicalNoteEditor(){
    // A diagnosis is sent only with its catalogue module; a free label alone is not a referenced diagnosis.
    const diagnosis:FlowDiagnosis|undefined=selection.label.trim()&&selection.module_id?{label:selection.label.trim(),module_id:selection.module_id,status:flowDiagnosisStatus,origin:selection.selection==='diagnostic'?'episode':'direct'}:undefined;
    const prepFacts=prepVisibleFor(query)?flowPrepCheck(flowPrep).facts:undefined;
+   // A reviewed TESTS result of this note goes to the treatment flow as a confirmed, sourced parameter (no retyping).
+   const testsParameters=testsFlowParameters(testsResult,Boolean(testsResult&&testsResultRevision===noteRevision.current));
    // P1: the physician's explicit status and the entry origin are always sent; the module is resolved by the service.
    const diagnosisOrigin:'direct'|'episode'=selection.selection==='diagnostic'?'episode':'direct';
    // Only what the physician already recorded. An empty allergy list is "reviewed_none" only after the review checkbox.
@@ -406,7 +409,7 @@ function ClinicalNoteEditor(){
    // Structured infusion inputs are sent only in the isoprenaline context, and only the numbers the physician changed.
    const infusionContext=prepVisibleFor(query)||Boolean(therapeuticPlan?.flow?.infusion_proposal)||Boolean(flowResult?.response.flow.infusion_proposal);
    const infusionFacts=infusionContext&&Object.keys(infusion).length?{infusion_proposal:{...infusion}}:undefined;
-   return {note:buildNote(),intent:{query:queryText||undefined,diagnosis,diagnosis_status:flowDiagnosisStatus,diagnosis_origin:diagnosisOrigin},context:therapyContext,facts:{...recordedFacts,...(prepFacts??{}),...(infusionFacts??{})}};
+   return {note:buildNote(),intent:{query:queryText||undefined,diagnosis,diagnosis_status:flowDiagnosisStatus,diagnosis_origin:diagnosisOrigin},context:therapyContext,facts:{...recordedFacts,...(prepFacts??{}),...(infusionFacts??{}),...(testsParameters?{parameters:testsParameters}:{})}};
  }
  // Responses are compared with the request as it is now, not with a closure captured when the request was sent.
  latestFlowRequest.current=(query:string)=>{try{return buildFlowRequest(query);}catch{return null;}};
@@ -848,7 +851,7 @@ function ClinicalNoteEditor(){
 
    {tab==='plan'&&<section className="space-y-4">
     <TherapeuticPlanPanel
-      flow={{query:flowQuery,onQuery:setFlowQuery,coexisting:flowCoexisting,onCoexisting:setFlowCoexisting,canRun:flowCanRun,busy:therapyBusy!==null,onRun:()=>void runFlow(flowQuery),
+      flow={{testsFacts:testsResult&&testsResultCurrent?[`${testsResult.calculator}: ${testsResult.value} ${testsResult.unit}`]:[],query:flowQuery,onQuery:setFlowQuery,coexisting:flowCoexisting,onCoexisting:setFlowCoexisting,canRun:flowCanRun,busy:therapyBusy!==null,onRun:()=>void runFlow(flowQuery),
         diagnosisStatus:flowDiagnosisStatus,onDiagnosisStatus:status=>{setFlowDiagnosisStatus(status);touch();},
         prep:flowPrep,onPrep:setFlowPrep,prepVisible:prepVisibleFor(flowQuery),
         onInfusion:patch=>{const next=mergeInfusionPatch(infusionInputs,patch);setInfusionInputs(next);void runFlow(flowQuery,therapySelection,next);},

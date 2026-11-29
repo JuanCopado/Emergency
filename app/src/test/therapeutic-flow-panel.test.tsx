@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { EMPTY_FLOW_PREP, FlowAlertList, FlowTests, InfusionProposal, PlanDiff, ReconciliationRules, mergeInfusionPatch, alertAffectsSection, alertStateText, completenessText, flowPrepCheck, sortAlerts } from '../clinical-note/TherapeuticFlowPanel';
+import { alertKindText } from '../clinical-note/TherapeuticFlowPanel';
 import { THERAPY_COPY } from '../clinical-note/therapyCopy';
 import type { FlowAlert, TherapeuticFlow, TherapeuticPlan } from '../clinical-note/types';
 
@@ -147,5 +148,30 @@ describe('coexistence rules block', () => {
     expect(items[2]!.textContent).toContain(c.reconDraft);
     expect(items[1]!.textContent).toContain('SYNTHETIC_REASON_CONF-04');
     expect(screen.getByRole('status').textContent).toBe(c.reconNotEvaluable);
+  });
+});
+
+describe('alert kinds', () => {
+  const kinded = (kind: NonNullable<FlowAlert['kind']>, state: FlowAlert['state'], code: string): FlowAlert => ({ ...alert(state, code), kind });
+
+  it('names the four kinds distinctly in every language and gives a clear result no kind', () => {
+    for (const language of ['es', 'en', 'pt', 'zh'] as const) {
+      const copy = THERAPY_COPY[language];
+      const names = (['contraindication', 'precaution', 'interaction', 'insufficient_data'] as const).map(kind => alertKindText(kinded(kind, 'detected', 'K'), copy));
+      expect(new Set(names).size).toBe(4);
+      expect(names.every(Boolean)).toBe(true);
+    }
+    expect(alertKindText(kinded('none', 'clear_within_coverage', 'C'), c)).toBeNull();
+    expect(alertKindText(alert('not_evaluable', 'LEGACY'), c)).toBe(c.alertKindInsufficient);
+  });
+
+  it('shows the kind next to the state and orders contraindications before interactions and precautions', () => {
+    const input = [kinded('precaution', 'detected', 'P'), kinded('insufficient_data', 'not_evaluable', 'N'), kinded('contraindication', 'detected', 'X'), kinded('interaction', 'detected', 'I')];
+    expect(sortAlerts(input).map(a => a.code)).toEqual(['X', 'I', 'P', 'N']);
+    render(<FlowAlertList alerts={input} c={c} />);
+    const items = screen.getAllByTestId('flow-alert');
+    expect(items.map(item => item.getAttribute('data-kind'))).toEqual(['contraindication', 'interaction', 'precaution', 'insufficient_data']);
+    expect(within(items[0] as HTMLElement).getByTestId('flow-alert-kind')).toHaveTextContent('Contraindicación');
+    expect(within(items[3] as HTMLElement).getByTestId('flow-alert-kind')).toHaveTextContent('Datos insuficientes');
   });
 });
