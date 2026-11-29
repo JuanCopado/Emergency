@@ -1,4 +1,5 @@
 29/11/2026 - DISCHARGE: aviso visible de que el tratamiento del episodio y las perfusiones intravenosas no se trasladan al alta; sin autocompletado; es/en/pt/zh. Sin cambios clínicos.
+29/11/2026 - FAST por texto: resolvedor único de enrutado (/fast) con datos detectados, faltantes, negación, ambigüedad y destinos; no calcula dosis ni abre destinos solos; voz pendiente sobre el mismo resolvedor. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.
 
 29/11/2026 - i18n: traducciones pt/en/zh de las etiquetas de Pruebas desde documento, Informe de alta y límites de peso (PR147 y avisos de farmacología aguda/pediatría); sin cambios clínicos.
 
