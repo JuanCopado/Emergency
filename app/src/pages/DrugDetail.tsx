@@ -52,7 +52,7 @@ function DrugDetailView({ drug }: { drug: Drug }) {
   return (
     <article className="space-y-4" aria-labelledby="drug-title">
       <nav aria-label={t('a11y.breadcrumb')} className="text-sm">
-        <Link to="/drugs" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
+        <Link to="/drugs" className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary hover:underline">
           <Icon name="chevronLeft" size={16} /> {t('nav.drugs')}
         </Link>
       </nav>
@@ -206,7 +206,7 @@ function DrugDetailView({ drug }: { drug: Drug }) {
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="font-semibold">
                       {p.label}
-                      {p.isDefault && <span className="ml-1.5 rounded bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-primary">{t('prep.default')}</span>}
+                      {p.isDefault && <span className="ml-1.5 rounded border border-primary/40 bg-primary/10 px-1.5 py-0.5 text-[10px] font-bold uppercase text-fg">{t('prep.default')}</span>}
                     </span>
                     <span className="num font-bold">{f.num(p.concentration.value)} {f.unit(p.concentration.unit)}</span>
                   </div>
@@ -315,14 +315,12 @@ function DrugDetailView({ drug }: { drug: Drug }) {
                   <dt className="text-xs text-muted">{t('source.review')}</dt>
                   <dd className="text-xs font-semibold text-warn">{t(`review.${drug.reviewStatus}`)}</dd>
                 </div>
-                {mod.evidence.primarySourceUrl && (
-                  <div>
-                    <a href={mod.evidence.primarySourceUrl} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
-                      {t('source.open')} <Icon name="external" size={14} />
-                    </a>
-                  </div>
-                )}
               </dl>
+              {mod.evidence.primarySourceUrl && (
+                <a href={mod.evidence.primarySourceUrl} target="_blank" rel="noreferrer noopener" className="mt-2 inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-primary hover:underline">
+                  {t('source.open')} <Icon name="external" size={14} />
+                </a>
+              )}
             </Section>
           )}
 

@@ -136,3 +136,15 @@ it('discards an obsolete calculation after any patient edit', async () => {
   await act(async () => finish(answer({ blocked: false, safety: { prescription_status: 'OK', alerts: [] }, result: { dose_mg: 525 } })));
   expect(screen.queryByRole('region', { name: 'Resultado pediátrico' })).not.toBeInTheDocument();
 });
+
+it('frames a failed calculation with a localized explanation, keeps the original message and offers the drug sheets', async () => {
+  vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Local API session is not configured.'));
+  await mount(paracetamol);
+  enter('Edad (meses)', '36'); enter('Peso real (kg)', '14');
+  fireEvent.click(screen.getByRole('button', { name: 'Comprobar y calcular' }));
+  const alert = await screen.findByRole('alert');
+  expect(alert).toHaveTextContent('No se pudo completar el cálculo.');
+  expect(alert).toHaveTextContent('Detalle técnico: Local API session is not configured.');
+  expect(within(alert).getByRole('link', { name: 'Ver fármacos' })).toHaveAttribute('href', '/drugs');
+  expect(screen.getAllByRole('alert')).toHaveLength(1);
+});

@@ -1,3 +1,4 @@
+import referencesChrome from '../pages/referencesChrome.locales.json';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -86,11 +87,14 @@ it('uses native direction radios with arrow focus, wraparound and unchanged calc
 });
 
 describe('T07 canonical procedure language', () => {
-  it.each(['en', 'pt', 'zh'])('marks the Spanish directory under UI %s', async lang => {
+  it.each(['en', 'pt', 'zh'] as const)('translates the directory labels but keeps the Spanish procedure rows marked under UI %s', async lang => {
     await renderAt('/procedures', [{ path: '/procedures', element: <Procedures /> }], lang);
+    const chrome = referencesChrome[lang].procedures;
     expect(document.documentElement.lang).not.toBe('es');
-    expect(screen.getByRole('heading', { level: 1, name: 'Procedimientos' }).closest('[lang]')).toHaveAttribute('lang', 'es');
-    expect(screen.getByRole('searchbox', { name: 'Nombre o PROC-ID' }).closest('[lang]')).toHaveAttribute('lang', 'es');
+    expect(screen.getByRole('heading', { level: 1, name: chrome.title }).closest('[lang]')).toHaveAttribute('lang', document.documentElement.lang);
+    expect(screen.getByRole('searchbox', { name: chrome.name }).closest('[lang]')).toHaveAttribute('lang', document.documentElement.lang);
+    const firstRow = screen.getAllByRole('link').find(link => link.getAttribute('href')?.startsWith('/procedures/PROC-'));
+    expect(firstRow?.closest('[lang]')).toHaveAttribute('lang', 'es');
   });
 
   it.each(['en', 'pt', 'zh'])('keeps the canonical sheet Spanish and country UI in %s', async lang => {

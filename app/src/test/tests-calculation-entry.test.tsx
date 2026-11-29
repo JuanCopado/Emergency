@@ -7,6 +7,7 @@ import TestsCalculationPanel, { type TestsCalcProps, type TestsCalcState } from 
 import { THERAPY_COPY } from '../clinical-note/therapyCopy';
 import type { ClinicalNotePayload, ReportItem, ReviewedTestResult, TestCalculationCandidate, TestCandidateMatch } from '../clinical-note/types';
 import { renderAt } from './render';
+import { SettingsProvider } from '../state/settings';
 
 // Synthetic data only. The anion-gap expectation below is written from the calculator's definition
 // (Na − (Cl + HCO₃)), not copied from the panel or from the mocked service output.
@@ -51,7 +52,7 @@ const calculateButton = () => screen.getByRole('button', { name: copy.testsCalcR
 describe('TESTS → anion-gap focal entry', () => {
   it('uses three unique candidates without re-entry; only the explicit confirmation enables the calculation', () => {
     const onCalculate = vi.fn();
-    render(<TestsCalculationPanel {...props({ onCalculate })}/>);
+    render(<SettingsProvider><TestsCalculationPanel {...props({ onCalculate })}/></SettingsProvider>);
     expect(calculateButton()).toBeDisabled();
     fireEvent.click(screen.getByRole('checkbox', { name: copy.testsCalcConfirm }));
     expect(calculateButton()).toBeEnabled();
@@ -63,11 +64,14 @@ describe('TESTS → anion-gap focal entry', () => {
   it('never chooses one of several matches silently; an explicit selection sends all three values', () => {
     const onCalculate = vi.fn();
     const ambiguous = candidate({ Na: { state: 'ambiguous', matches: [match('Na 140', 140), match('Na 14', 14)] } });
-    render(<TestsCalculationPanel {...props({ state: state(ambiguous), onCalculate })}/>);
+    render(<SettingsProvider><TestsCalculationPanel {...props({ state: state(ambiguous), onCalculate })}/></SettingsProvider>);
     fireEvent.click(screen.getByRole('checkbox', { name: copy.testsCalcConfirm }));
     expect(calculateButton()).toBeDisabled();
     expect(screen.getByText(new RegExp(`${copy.testsCalcMissingField.replace('{field}', '').trim()}`))).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole('button', { name: copy.testsCalcUse })[0]!);
+    // Choosing a value is an edit: the earlier confirmation is revoked and must be given again.
+    expect(calculateButton()).toBeDisabled();
+    fireEvent.click(screen.getByRole('checkbox', { name: copy.testsCalcConfirm }));
     expect(calculateButton()).toBeEnabled();
     fireEvent.click(calculateButton());
     expect(onCalculate).toHaveBeenCalledWith({ Na: { value: 140, unit: 'mmol/L' }, Cl: { value: 104, unit: 'mmol/L' }, HCO3: { value: 24, unit: 'mmol/L' } });
@@ -75,7 +79,7 @@ describe('TESTS → anion-gap focal entry', () => {
 
   it('rejects a comma decimal visibly instead of coercing it, and keeps the calculation disabled', () => {
     const onCalculate = vi.fn();
-    render(<TestsCalculationPanel {...props({ onCalculate })}/>);
+    render(<SettingsProvider><TestsCalculationPanel {...props({ onCalculate })}/></SettingsProvider>);
     fireEvent.click(screen.getByRole('checkbox', { name: copy.testsCalcConfirm }));
     fireEvent.change(screen.getByLabelText(/Sodio \(Na\)/), { target: { value: '1,4' } });
     expect(screen.getByText(copy.prepInvalid)).toBeInTheDocument();
@@ -84,7 +88,7 @@ describe('TESTS → anion-gap focal entry', () => {
   });
 
   it('does not offer a calculation for a candidate prepared from a note that has since changed', () => {
-    render(<TestsCalculationPanel {...props({ stateCurrent: false })}/>);
+    render(<SettingsProvider><TestsCalculationPanel {...props({ stateCurrent: false })}/></SettingsProvider>);
     fireEvent.click(screen.getByRole('checkbox', { name: copy.testsCalcConfirm }));
     expect(calculateButton()).toBeDisabled();
     expect(screen.getByText(copy.testsCalcStale)).toBeInTheDocument();
@@ -97,7 +101,7 @@ describe('TESTS → anion-gap focal entry', () => {
       edited_fields: [], context_digest: 'synthetic-context', calculator_revision: 'synthetic-revision',
       reviewed_at: '2026-11-29T00:00:00Z', calculation_token: 'synthetic-token',
     };
-    render(<TestsCalculationPanel {...props({ state: null, result, resultCurrent: false })}/>);
+    render(<SettingsProvider><TestsCalculationPanel {...props({ state: null, result, resultCurrent: false })}/></SettingsProvider>);
     expect(screen.getByTestId('tests-calc-result')).toHaveTextContent(`${copy.testsCalcResultTitle}: 12 mmol/L`);
     expect(screen.getByTestId('tests-calc-result')).toHaveTextContent(copy.testsCalcResultNote);
     expect(screen.getByTestId('tests-calc-result')).toHaveTextContent('synthetic-revision');
@@ -107,7 +111,7 @@ describe('TESTS → anion-gap focal entry', () => {
   it('treats an explicit zero as a value and an emptied entry as missing, never as zero', () => {
     const onCalculate = vi.fn();
     const zero = candidate({ Na: { state: 'single', matches: [match('Na 0', 0)] } });
-    render(<TestsCalculationPanel {...props({ state: state(zero), onCalculate })}/>);
+    render(<SettingsProvider><TestsCalculationPanel {...props({ state: state(zero), onCalculate })}/></SettingsProvider>);
     fireEvent.click(screen.getByRole('checkbox', { name: copy.testsCalcConfirm }));
     expect(calculateButton()).toBeEnabled();
     fireEvent.click(calculateButton());
@@ -145,7 +149,7 @@ async function addAcceptedLabReport() {
   fireEvent.click(screen.getByTestId('note-tab-mcdt'));
   fireEvent.click(screen.getByRole('button', { name: '+ Analítica' }));
   fireEvent.change(screen.getByLabelText('Nome do exame'), { target: { value: 'SYNTHETIC_LAB' } });
-  fireEvent.change(screen.getByLabelText('Informe oficial / dados extraídos'), { target: { value: 'SYNTHETIC Na 140 Cl 104 HCO3 24' } });
+  fireEvent.change(screen.getByLabelText('Relatório oficial / dados extraídos'), { target: { value: 'SYNTHETIC Na 140 Cl 104 HCO3 24' } });
   fireEvent.click(screen.getByRole('button', { name: 'Criar cartão para revisão' }));
   fireEvent.click(await screen.findByRole('button', { name: 'Aceitar' }));
 }

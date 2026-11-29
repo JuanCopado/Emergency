@@ -143,3 +143,12 @@ it.each(['resolve', 'reject'] as const)('ignores late clipboard %s feedback for 
   expect(screen.getByTestId('free-text-status')).not.toHaveTextContent(TEXT_WORKSPACE_COPY.es.copyFailed);
   expect(screen.getByTestId('free-text-final')).toHaveValue('Copia sintética 2');
 });
+
+it('opens the requested tab from the home deep link and ignores unknown values', async () => {
+  await i18n.changeLanguage('es');
+  const { unmount } = render(<MemoryRouter initialEntries={['/clinical-note?tab=mcdt']}><SettingsProvider><App /></SettingsProvider></MemoryRouter>);
+  expect((await screen.findByTestId('note-tab-mcdt')).getAttribute('aria-current')).toBe('page');
+  unmount();
+  render(<MemoryRouter initialEntries={['/clinical-note?tab=desconocida']}><SettingsProvider><App /></SettingsProvider></MemoryRouter>);
+  expect((await screen.findByTestId('note-tab-history')).getAttribute('aria-current')).toBe('page');
+});
