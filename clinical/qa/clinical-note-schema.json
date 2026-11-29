@@ -412,6 +412,18 @@
         "zh"
       ]
     },
+    "discharge": {
+      "type": "object",
+      "required": ["report", "instructions", "treatment", "follow_up", "warning_signs"],
+      "properties": {
+        "report": {"type": "string"},
+        "instructions": {"type": "string"},
+        "treatment": {"type": "string"},
+        "follow_up": {"type": "string"},
+        "warning_signs": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
     "therapeutic_plan": {
       "$ref": "#/$defs/therapeutic_plan"
     },
