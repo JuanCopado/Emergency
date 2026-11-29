@@ -32,8 +32,8 @@ describe('Existing TREATMENT panel entry and scope', () => {
     tab('history');
     change('Motivo de consulta', 'SYNTHETIC_COMPLAINT');
     tab('discharge');
-    fireEvent.click(screen.getByRole('button', { name: 'Copiar datos de la nota para revisión' }));
-    expect(screen.getByLabelText('Informe de alta')).toHaveValue('SYNTHETIC_COMPLAINT');
+    expect(screen.getByRole('button', { name: 'Copiar datos revisados de la nota' })).toBeDisabled();
+    change('Informe de alta', 'SYNTHETIC_COMPLAINT');
     change('Instrucciones para el paciente', 'SYNTHETIC_PATIENT_TEXT');
     tab('history');
     tab('discharge');
