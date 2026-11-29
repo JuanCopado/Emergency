@@ -4,6 +4,12 @@ import { Link, useSearchParams } from 'react-router-dom';
 import copy from './fastCopy.locales.json';
 import { FAST_MAX_LENGTH, resolveFast } from '../lib/fastResolver';
 import { dictateOnce, localSpeechAvailable, type DictationOutcome } from '../lib/localSpeech';
+import { fastFlowRequest } from '../lib/fastDirect';
+import { generateTherapeuticFlow } from '../clinical-note/api';
+import { FlowAlertList } from '../clinical-note/TherapeuticFlowPanel';
+import { useTherapyCopy } from '../clinical-note/therapyCopy';
+import { formatCanonicalNumber } from '../lib/format';
+import type { TherapeuticFlowResponse } from '../clinical-note/types';
 
 type Copy = typeof copy.es;
 const COPY: Record<'es' | 'en' | 'pt' | 'zh', Copy> = copy;
@@ -11,6 +17,11 @@ const COPY: Record<'es' | 'en' | 'pt' | 'zh', Copy> = copy;
 export default function Fast() {
   const { i18n } = useTranslation();
   const c = COPY[i18n.resolvedLanguage as keyof typeof COPY] ?? COPY.en;
+  const therapyCopy = useTherapyCopy();
+  const [privacyAck, setPrivacyAck] = useState(false);
+  const [engineBusy, setEngineBusy] = useState(false);
+  const [engineError, setEngineError] = useState(false);
+  const [engine, setEngine] = useState<{ query: string; response: TherapeuticFlowResponse } | null>(null);
   const [params, setParams] = useSearchParams();
   const submitted = params.get('q') ?? '';
   const [draft, setDraft] = useState(submitted);
@@ -45,6 +56,16 @@ export default function Fast() {
     setParams(draft.trim() ? { q: draft.trim() } : {}, { replace: true });
     setFromVoice(false);
     setVoiceConfirmed(false);
+  };
+  const askEngine = async () => {
+    const query = submitted;
+    setEngineBusy(true); setEngineError(false);
+    try {
+      const request = fastFlowRequest(query, resolution.ageYears, resolution.weightKg, i18n.resolvedLanguage ?? 'es', privacyAck);
+      const response = await generateTherapeuticFlow(request);
+      setEngine({ query, response });
+    } catch { setEngine(null); setEngineError(true); }
+    finally { setEngineBusy(false); }
   };
   const detected: [string, string][] = [];
   if (resolution.drug) detected.push([c.drug, resolution.drug.name]);
@@ -97,6 +118,14 @@ export default function Fast() {
               <ul className="mt-2 list-disc pl-5 text-sm">{resolution.missing.map(key => <li key={key}>{c.missing[key]}</li>)}</ul>
             </section>
           )}
+          <section aria-labelledby="fast-engine" className="space-y-3 rounded-2xl border border-border p-4" data-testid="fast-engine">
+            <h2 id="fast-engine" className="text-sm font-bold uppercase text-muted">{c.engineTitle}</h2>
+            <p className="text-sm">{c.engineLead}</p>
+            <label className="flex min-h-[44px] items-center gap-2 text-sm"><input type="checkbox" checked={privacyAck} onChange={e => setPrivacyAck(e.target.checked)} data-testid="fast-privacy" /><span>{c.privacyAck}</span></label>
+            <button type="button" className="btn-primary min-h-[44px] px-4" disabled={!privacyAck || engineBusy || (fromVoice && !voiceConfirmed)} onClick={() => void askEngine()} data-testid="fast-engine-run">{engineBusy ? c.engineRunning : c.engineRun}</button>
+            {engineError && <p className="text-sm font-semibold" role="alert">{c.engineError}</p>}
+            {engine && engine.query === submitted && <EngineResult response={engine.response} c={c} therapyCopy={therapyCopy} locale={i18n.resolvedLanguage ?? 'es'} query={submitted} />}
+          </section>
           <section aria-labelledby="fast-destinations">
             <h2 id="fast-destinations" className="text-sm font-bold uppercase text-muted">{c.destinations}</h2>
             {resolution.destinations.length > 1 && <p className="mt-1 text-sm">{c.several}</p>}
@@ -114,6 +143,39 @@ export default function Fast() {
         </div>
       )}
       <Link to="/" className="inline-block text-sm underline">{c.back}</Link>
+    </div>
+  );
+}
+
+function EngineResult({ response, c, therapyCopy, locale, query }: { response: TherapeuticFlowResponse; c: Copy; therapyCopy: ReturnType<typeof useTherapyCopy>; locale: string; query: string }) {
+  const { flow } = response;
+  const proposal = flow.infusion_proposal;
+  return (
+    <div className="space-y-3 text-sm" data-testid="fast-engine-result" aria-live="polite">
+      {response.blocked && (
+        <div role="alert" className="rounded-xl border border-warn p-3 font-semibold" data-testid="fast-engine-blocked">
+          <p>{c.engineBlocked}</p>
+          <ul className="mt-1 list-disc pl-5 font-normal">{response.issues.map(issue => <li key={issue.code}><code className="text-xs">{issue.code}</code> {issue.message}</li>)}</ul>
+        </div>
+      )}
+      {proposal && (
+        <section className="space-y-2" data-testid="fast-engine-proposal">
+          <p className="font-semibold">{c.engineProposal}</p>
+          <p>{c.engineDose}: <strong>{formatCanonicalNumber(proposal.dose_mcg_min, locale)} mcg/min</strong> · {c.engineBase}: {formatCanonicalNumber(proposal.base_amount_mg, locale)} mg · {c.engineNoWeight}</p>
+          <ul className="grid gap-2 sm:grid-cols-3">{proposal.options.map(option => (
+            <li key={option.final_volume_ml} className="rounded-xl border border-border p-2">
+              <span className="block font-semibold">{c.engineVolume}: {formatCanonicalNumber(option.final_volume_ml, locale)} mL</span>
+              <span className="block text-xs">{c.engineRate}: {formatCanonicalNumber(option.rate_ml_h, locale)} mL/h · {c.engineConcentration}: {formatCanonicalNumber(option.concentration_mcg_ml, locale)} mcg/mL</span>
+            </li>))}
+          </ul>
+          <p>{proposal.ampoule_message}</p>
+        </section>
+      )}
+      {flow.completeness && <p>{c.engineCompleteness}: {c.engineCompletenessValues[flow.completeness]}</p>}
+      {(flow.missing?.length ?? 0) > 0 && (<div><p className="font-semibold">{c.engineMissing}</p><ul className="list-disc pl-5">{flow.missing?.map(item => <li key={`${item.code}-${item.field}`}>{item.message}</li>)}</ul></div>)}
+      {(flow.alerts?.length ?? 0) > 0 && (<div><p className="font-semibold">{c.engineAlerts}</p><FlowAlertList alerts={flow.alerts ?? []} c={therapyCopy} /></div>)}
+      <p className="text-xs text-muted">{c.engineTesting}</p>
+      {!response.blocked && <Link to={`/clinical-note?tab=plan&fast=${encodeURIComponent(query)}`} className="inline-block underline" data-testid="fast-engine-continue">{c.engineContinue}</Link>}
     </div>
   );
 }

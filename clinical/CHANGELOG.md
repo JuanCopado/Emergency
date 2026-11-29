@@ -1,3 +1,4 @@
+29/11/2026 - FAST: respuesta directa del motor terapéutico existente (/therapy/flow) con confirmación explícita de privacidad; muestra propuesta del servicio, avisos, datos que faltan y bloqueos codificados; sin cálculo, dosis ni diagnóstico propios en la pantalla.
 29/11/2026 - Candidato consolidado: PR148-151 en una rama, delta 601f313 (concentración x2/x4 desde base explícita, dosis fija sin cambios) y selector x1/x2/x4 en la propuesta de perfusión; el servicio recalcula, la interfaz no calcula mL/h.
 29/11/2026 - DISCHARGE: aviso visible de que el tratamiento del episodio y las perfusiones intravenosas no se trasladan al alta; sin autocompletado; es/en/pt/zh. Sin cambios clínicos.
 29/11/2026 - FAST por voz: dictado solo en el dispositivo (processLocally), sin servicios externos; transcripción editable y confirmación obligatoria de números, unidades y negaciones antes de usar el mismo resolvedor; sin captura ni almacenamiento de audio.

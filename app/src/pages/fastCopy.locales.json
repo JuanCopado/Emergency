@@ -47,7 +47,32 @@
       "empty": "No se oyó nada; repite o escribe la petición."
     },
     "voiceReview": "Texto dictado: revísalo y corrígelo antes de interpretarlo.",
-    "voiceConfirm": "He comprobado números, unidades, decimales y negaciones transcritos"
+    "voiceConfirm": "He comprobado números, unidades, decimales y negaciones transcritos",
+    "engineTitle": "Respuesta del motor terapéutico",
+    "engineLead": "Consulta el motor terapéutico existente con este texto. No se calcula nada en esta pantalla; el servicio devuelve la propuesta, los avisos y lo que falta.",
+    "privacyAck": "Confirmo que el texto no contiene datos identificativos del paciente.",
+    "engineRun": "Consultar al motor",
+    "engineRunning": "Consultando…",
+    "engineError": "No se pudo consultar al motor. No se muestra ninguna propuesta.",
+    "engineBlocked": "El motor no genera propuesta para esta consulta",
+    "engineProposal": "Propuesta de perfusión (valores del servicio)",
+    "engineDose": "Dosis",
+    "engineBase": "Cantidad base",
+    "engineVolume": "Volumen final",
+    "engineRate": "Velocidad",
+    "engineConcentration": "Concentración",
+    "engineCompleteness": "Cobertura",
+    "engineCompletenessValues": {
+      "complete_for_scope": "completa para el alcance",
+      "missing_data": "faltan datos",
+      "partial_coverage": "cobertura parcial",
+      "reference": "solo referencia"
+    },
+    "engineMissing": "Datos que faltan",
+    "engineAlerts": "Avisos",
+    "engineContinue": "Continuar en Nota clínica para editar, validar y exportar",
+    "engineNoWeight": "La dosis no depende del peso.",
+    "engineTesting": "Esta propuesta no está validada clínicamente; requiere revisión del médico."
   },
   "en": {
     "title": "Quick lookup",
@@ -97,7 +122,32 @@
       "empty": "Nothing was heard; repeat or type the request."
     },
     "voiceReview": "Dictated text: review and correct it before interpreting.",
-    "voiceConfirm": "I checked the transcribed numbers, units, decimals and negations"
+    "voiceConfirm": "I checked the transcribed numbers, units, decimals and negations",
+    "engineTitle": "Therapeutic engine response",
+    "engineLead": "Queries the existing therapeutic engine with this text. Nothing is calculated on this screen; the service returns the proposal, alerts and what is missing.",
+    "privacyAck": "I confirm the text contains no patient-identifying data.",
+    "engineRun": "Ask the engine",
+    "engineRunning": "Querying…",
+    "engineError": "The engine could not be queried. No proposal is shown.",
+    "engineBlocked": "The engine does not generate a proposal for this query",
+    "engineProposal": "Infusion proposal (service values)",
+    "engineDose": "Dose",
+    "engineBase": "Base amount",
+    "engineVolume": "Final volume",
+    "engineRate": "Rate",
+    "engineConcentration": "Concentration",
+    "engineCompleteness": "Coverage",
+    "engineCompletenessValues": {
+      "complete_for_scope": "complete for scope",
+      "missing_data": "data missing",
+      "partial_coverage": "partial coverage",
+      "reference": "reference only"
+    },
+    "engineMissing": "Missing data",
+    "engineAlerts": "Alerts",
+    "engineContinue": "Continue in Clinical note to edit, validate and export",
+    "engineNoWeight": "The dose does not depend on weight.",
+    "engineTesting": "This proposal is not clinically validated; it requires physician review."
   },
   "pt": {
     "title": "Consulta rápida",
@@ -147,7 +197,32 @@
       "empty": "Nada foi ouvido; repita ou escreva o pedido."
     },
     "voiceReview": "Texto ditado: reveja e corrija antes de interpretar.",
-    "voiceConfirm": "Verifiquei os números, unidades, decimais e negações transcritos"
+    "voiceConfirm": "Verifiquei os números, unidades, decimais e negações transcritos",
+    "engineTitle": "Resposta do motor terapêutico",
+    "engineLead": "Consulta o motor terapêutico existente com este texto. Nada é calculado neste ecrã; o serviço devolve a proposta, os avisos e o que falta.",
+    "privacyAck": "Confirmo que o texto não contém dados identificativos do doente.",
+    "engineRun": "Consultar o motor",
+    "engineRunning": "A consultar…",
+    "engineError": "Não foi possível consultar o motor. Nenhuma proposta é mostrada.",
+    "engineBlocked": "O motor não gera proposta para esta consulta",
+    "engineProposal": "Proposta de perfusão (valores do serviço)",
+    "engineDose": "Dose",
+    "engineBase": "Quantidade base",
+    "engineVolume": "Volume final",
+    "engineRate": "Velocidade",
+    "engineConcentration": "Concentração",
+    "engineCompleteness": "Cobertura",
+    "engineCompletenessValues": {
+      "complete_for_scope": "completa para o âmbito",
+      "missing_data": "faltam dados",
+      "partial_coverage": "cobertura parcial",
+      "reference": "apenas referência"
+    },
+    "engineMissing": "Dados em falta",
+    "engineAlerts": "Avisos",
+    "engineContinue": "Continuar na Nota clínica para editar, validar e exportar",
+    "engineNoWeight": "A dose não depende do peso.",
+    "engineTesting": "Esta proposta não está validada clinicamente; requer revisão do médico."
   },
   "zh": {
     "title": "快速查询",
@@ -197,6 +272,31 @@
       "empty": "未听到内容；请重试或键入请求。"
     },
     "voiceReview": "语音转写文本：解析前请复核并更正。",
-    "voiceConfirm": "我已核对转写的数字、单位、小数和否定"
+    "voiceConfirm": "我已核对转写的数字、单位、小数和否定",
+    "engineTitle": "治疗引擎回复",
+    "engineLead": "用此文本查询现有治疗引擎。本页面不做任何计算；服务返回建议、提示和缺失项。",
+    "privacyAck": "我确认文本不含可识别患者的信息。",
+    "engineRun": "询问引擎",
+    "engineRunning": "查询中…",
+    "engineError": "无法查询引擎。不显示任何建议。",
+    "engineBlocked": "引擎不为此查询生成建议",
+    "engineProposal": "输注建议（服务数值）",
+    "engineDose": "剂量",
+    "engineBase": "基础量",
+    "engineVolume": "最终体积",
+    "engineRate": "速度",
+    "engineConcentration": "浓度",
+    "engineCompleteness": "覆盖范围",
+    "engineCompletenessValues": {
+      "complete_for_scope": "范围内完整",
+      "missing_data": "缺少数据",
+      "partial_coverage": "部分覆盖",
+      "reference": "仅供参考"
+    },
+    "engineMissing": "缺失数据",
+    "engineAlerts": "提示",
+    "engineContinue": "在临床记录中继续编辑、验证和导出",
+    "engineNoWeight": "剂量与体重无关。",
+    "engineTesting": "此建议未经临床验证；需医生复核。"
   }
 }
