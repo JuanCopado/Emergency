@@ -27,7 +27,8 @@
     "tests": [
       "Pruebas",
       "Analítica, gasometría, ECG e imagen"
-    ]
+    ],
+    "acuteByIndication": "Farmacología aguda por indicación"
   },
   "en": {
     "noteHint": "Paste, structure, review",
@@ -57,7 +58,8 @@
     "tests": [
       "Tests",
       "Labs, blood gas, ECG and imaging"
-    ]
+    ],
+    "acuteByIndication": "Acute pharmacology by indication"
   },
   "pt": {
     "noteHint": "Cole, organize, reveja",
@@ -87,7 +89,8 @@
     "tests": [
       "Exames",
       "Análises, gasometria, ECG e imagem"
-    ]
+    ],
+    "acuteByIndication": "Farmacologia aguda por indicação"
   },
   "zh": {
     "noteHint": "粘贴、整理、复核",
@@ -117,6 +120,7 @@
     "tests": [
       "检查",
       "化验、血气、心电图与影像"
-    ]
+    ],
+    "acuteByIndication": "按适应证的急性药理"
   }
 }

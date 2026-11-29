@@ -9,9 +9,11 @@ import { CATEGORIES } from '../data/schema';
 import { filterDrugs, type DoseFilter } from '../lib/filter';
 import { SearchEmptyState } from '../components/SearchEmptyState';
 import { useClinicalUi } from '../i18n/useClinicalUi';
+import homeCoverCopy from './homeCover.locales.json';
 
 export default function DrugList() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const acuteLabel = (homeCoverCopy[i18n.resolvedLanguage as keyof typeof homeCoverCopy] ?? homeCoverCopy.en).acuteByIndication;
   const ui = useClinicalUi();
   const searchRef = useRef<HTMLInputElement>(null);
   const [params, setParams] = useSearchParams();
@@ -41,7 +43,7 @@ export default function DrugList() {
       <header>
         <h1 className="catalog-title">{t('list.title')}</h1>
         <p className="mt-1 text-muted">{t('list.subtitle')}</p>
-        <Link className="btn-ghost mt-3 inline-block" to="/acute-medications">Farmacología aguda por indicación</Link>
+        <Link className="btn-ghost mt-3 inline-block" to="/acute-medications">{acuteLabel}</Link>
       </header>
 
       <div className="card space-y-4 p-4">
@@ -70,7 +72,7 @@ export default function DrugList() {
                 type="button"
                 aria-pressed={category === c}
                 onClick={() => update('category', c)}
-                className={`chip ${category === c ? 'border-primary bg-primary text-primary-fg' : 'bg-surface text-fg hover:bg-surface-2'}`}
+                className={`chip !min-h-[44px] ${category === c ? 'border-primary bg-primary text-primary-fg' : 'bg-surface text-fg hover:bg-surface-2'}`}
               >
                 {c === 'all' ? t('common.all') : t(`categories.${c}`)}
               </button>
@@ -86,7 +88,7 @@ export default function DrugList() {
                 type="button"
                 aria-pressed={dose === c}
                 onClick={() => update('dose', c)}
-                className={`chip ${dose === c ? 'border-primary bg-primary text-primary-fg' : 'bg-surface text-fg hover:bg-surface-2'}`}
+                className={`chip !min-h-[44px] ${dose === c ? 'border-primary bg-primary text-primary-fg' : 'bg-surface text-fg hover:bg-surface-2'}`}
               >
                 {c === 'all' ? t('common.all') : c === 'weight' ? t('drug.weightBased') : t('drug.fixedDose')}
               </button>

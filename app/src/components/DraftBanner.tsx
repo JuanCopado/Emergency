@@ -15,7 +15,7 @@ export function DraftBanner({ compact = false }: { compact?: boolean }) {
       <div className="text-sm leading-relaxed">
         <p className="font-bold">{t('draft.title')}</p>
         {!compact && <p className="mt-0.5">{t('draft.body')}</p>}
-        <Link to="/about" className="mt-1 inline-block font-semibold underline underline-offset-2">
+        <Link to="/about" className="mt-1 inline-flex min-h-11 items-center font-semibold underline underline-offset-2">
           {t('draft.more')}
         </Link>
       </div>
