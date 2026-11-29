@@ -74,7 +74,7 @@ def recognize(query):
     elif present(r"\b(?:stemi|iam (?:con )?elevacion|iamcest)\b"):
         diagnosis = {"label": "ST-elevation myocardial infarction", "module_id": "acute-coronary-syndrome"}
     drug_request = bool(re.search(r"\b(?:perfusion|infusion|dose|dosis)\b", text))
-    weighted_pattern=r"(?:\d+(?:[.,]\d+)?\s*)?(?:mcg|[uμ]g|micrograms?|microgramos?)\s*(?:/|per\s+|por\s+)\s*(?:kg|kilograms?|kilogramos?)\b|(?:dosis\s+)?(?:por\s+peso|basada\s+en\s+peso|weight[- ]based)"
+    weighted_pattern=r"(?:\d{1,12}(?:[.,]\d{1,12})?\s{0,3})?(?:mcg|[uμ]g|micrograms?|microgramos?)\s{0,3}(?:/|per\s|por\s)\s{0,3}(?:kg|kilograms?|kilogramos?)\b|(?:dosis\s{1,3})?(?:por\s{1,3}peso|basada\s{1,3}en\s{1,3}peso|weight[- ]based)"
     weight_based=any(not _negated(text,m.start()) for m in re.finditer(weighted_pattern,text))
     requested_dose,dose_conflict=_number_entity(text,r"\b(\d+(?:[.,]\d+)?)\s*(?:mcg|[uμ]g|micrograms?|microgramos?)\s*/\s*min\b")
     if dose_conflict:ambiguities.append("dose")

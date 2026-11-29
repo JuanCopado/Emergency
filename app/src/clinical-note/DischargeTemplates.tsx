@@ -8,7 +8,7 @@ export type DischargeField = 'instructions' | 'follow_up' | 'warning_signs';
 export type InsertedLine = { field: DischargeField; text: string };
 
 /** A bracketed placeholder is something the physician must still decide (dose, duration, appointment). */
-export const PLACEHOLDER = /\[[^\]]+\]/;
+export const PLACEHOLDER = /\[[^\]]{1,200}\]/;
 
 /**
  * Individualisable discharge lines. Only lines whose text the repository canon states are offered; the physician picks

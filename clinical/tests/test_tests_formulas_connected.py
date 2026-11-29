@@ -137,6 +137,15 @@ class ConnectedFormulaTests(unittest.TestCase):
         self.assertIn("legacy",out["result"]["unit"])
         with self.assertRaises(ValueError):calculate({"note":request["note"],"candidate":prepared["candidate"],"review":{"confirmed":True,"values":dict(meld,legacy_acknowledged=n("no",None))}})
 
+    def test_unit_capture_keeps_spaced_known_units_and_stops_before_punctuation(self):
+        text="Na 140 mmol / L, Cl 100 mmol/L; HCO3 20 mmol/L\nQT 400 ms, HR 60 bpm\nGlucose 100 mg / dL"
+        for calculator,key,unit in (("anion-gap","Na","mmol/L"),("qtc-bazett","QT","ms"),("qtc-bazett","HR","bpm"),("corrected-sodium-glucose","glucose","mg/dL")):
+            fields=prepare(payload(calculator,text))["candidate"]["fields"]
+            self.assertEqual(fields[key]["state"],"single",(calculator,key))
+            self.assertEqual(fields[key]["matches"][0]["unit"],unit)
+        odd=prepare(payload("anion-gap","Na 140 furlongs"))["candidate"]["fields"]["Na"]
+        self.assertEqual(odd["state"],"unsupported_unit")
+
     def test_units_are_never_converted_or_guessed(self):
         text=TEXT.replace("Glucose 500 mg/dL","Glucose 27.7 mmol/L")
         prepared=prepare(payload("corrected-sodium-glucose",text))

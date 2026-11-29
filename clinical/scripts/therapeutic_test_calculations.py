@@ -143,7 +143,9 @@ def _fields(text,spec):
                 value=None if ambiguous_number else float(exact)
                 if value is not None and (not math.isfinite(value) or (value==0 and exact!=0)):value=None
             except (InvalidOperation,ValueError,OverflowError):value=None
-            unit_match=re.match(r"\s*[,;]?\s*(?P<unit>mmol\s*/\s*l|mEq\s*/\s*l|mg\s*/\s*d[lL]|g\s*/\s*d[lL]|ms\b|bpm|lpm|/\s*min|\S+)",text[match.end():match.end()+25],re.I)
+            tail=text[match.end():match.end()+25]
+            # Known units first (they may contain spaces); any other token is kept as written so it is rejected later.
+            unit_match=re.match(r"[\s,;]{0,4}(?P<unit>(?:mmol|mEq|mg|g)[ \t]{0,3}/[ \t]{0,3}d?l\b|(?:ms|bpm|lpm)\b|/[ \t]{0,3}min\b)",tail,re.I) or re.match(r"[\s,;]{0,4}(?P<unit>\S{1,25})",tail)
             raw_unit=unit_match["unit"] if unit_match else None
             unit=_UNIT_ALIASES.get(re.sub(r"\s+","",raw_unit).lower(),raw_unit) if raw_unit else raw_unit
             end=match.end()+(unit_match.end() if unit_match else 0)
