@@ -65,9 +65,9 @@ function ResultDetails({ value }: { value: Fields }) {
   </>;
 }
 
-function RegimenForm({ regimen }: { regimen: Regimen }) {
+function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValues?: Record<string, string> }) {
   const ui = useClinicalUi();
-  const [values, setValues] = useState<Record<string, string>>({});
+  const [values, setValues] = useState<Record<string, string>>(initialValues ?? {});
   const [response, setResponse] = useState<Calculation>();
   const [calculation, setCalculation] = useState<Fields>();
   const [error, setError] = useState('');
@@ -199,7 +199,7 @@ function RegimenForm({ regimen }: { regimen: Regimen }) {
   </div>;
 }
 
-export default function PediatricOutpatient({ drugId, embedded = false }: { drugId?: string; embedded?: boolean } = {}) {
+export default function PediatricOutpatient({ drugId, embedded = false, initialPatient }: { drugId?: string; embedded?: boolean; initialPatient?: Record<string, string> } = {}) {
   const ui = useClinicalUi();
   const [params, setParams] = useScopedSearchParams(embedded, drugId ? { drug: drugId } : {});
   const selected = findRegimen(params.get('regimen') || '');
@@ -232,6 +232,6 @@ export default function PediatricOutpatient({ drugId, embedded = false }: { drug
     <label className="block">{ui("Diagnóstico y régimen")} <select className="input" value={selected?.id || ''} onChange={(e) => changeRegimen(e.target.value)}>
         <option value="">{ui("Selecciona una pauta por indicación")}</option>{regimens.map((r) => <option key={r.id} value={r.id}>{r.drug} — {r.diagnosis} ({r.id})</option>)}
       </select></label>
-    {selected && <RegimenForm key={selected.id} regimen={selected} />}
+    {selected && <RegimenForm key={selected.id} regimen={selected} initialValues={initialPatient} />}
   </div>;
 }

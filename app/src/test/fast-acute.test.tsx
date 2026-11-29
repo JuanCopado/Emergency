@@ -7,8 +7,9 @@ import Fast from '../pages/Fast';
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 const field = { key: 'weight_kg', label: 'Peso (kg)', kind: 'number' };
+const confirm = { key: 'indication_confirmed', label: 'Indicación confirmada', kind: 'boolean' };
 const catalog = { source_revision: 'rev-a', regimens: [
-  { id: 'insulin-dka', label: 'DKA — fase inicial', group: 'insulin', group_label: 'Insulina', drug: 'Insulina soluble/regular', route: 'IV', dose_unit: 'units/kg/h', fields: [field], source: { body: '', preamble: '' }, limitations: [] },
+  { id: 'insulin-dka', label: 'DKA — fase inicial', group: 'insulin', group_label: 'Insulina', drug: 'Insulina soluble/regular', route: 'IV', dose_unit: 'units/kg/h', fields: [field, confirm], source: { body: '', preamble: '' }, limitations: [] },
   { id: 'insulin-hhs', label: 'HHS sin cetosis', group: 'insulin', group_label: 'Insulina', drug: 'Insulina soluble/regular', route: 'IV', dose_unit: 'units/kg/h', fields: [field], source: { body: '', preamble: '' }, limitations: [] },
 ] };
 const ok = (value: unknown) => ({ ok: true, json: async () => value }) as Response;
@@ -51,5 +52,16 @@ describe('FAST accepted acute contracts and families', () => {
     expect(blocked.getAttribute('data-status')).toBe('blocked_draft');
     expect(blocked.textContent).toContain('FAST_FAMILY_DRAFT_NOT_ADMITTED');
     expect(screen.queryByTestId('fast-acute-inline')).toBeNull();
+  });
+
+  it('pre-fills the detected weight in the contract numeric input and leaves every confirmation unchecked', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(ok(catalog));
+    const user = userEvent.setup();
+    await open('cetoacidosis 70 kg');
+    await user.click(await screen.findByTestId('fast-acute-insulin-dka'));
+    const inline = await screen.findByTestId('fast-acute-inline');
+    await waitFor(() => expect((within(inline).getByLabelText('Peso (kg)') as HTMLInputElement).value).toBe('70'));
+    expect((within(inline).getByLabelText('Indicación confirmada') as HTMLSelectElement).value).toBe('');
+    expect(screen.getByTestId('fast-acute-prefill-note')).toBeTruthy();
   });
 });

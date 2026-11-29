@@ -99,6 +99,18 @@ export default function Fast() {
   };
   const drugEntry = resolution.drug ? drugs.find(d => d.id === resolution.drug?.id) : undefined;
   const doseUsable = Boolean(resolution.dose && drugEntry && resolution.dose.unit === drugEntry.doseUnit && !resolution.ambiguities.includes('dose'));
+  // Recognised data that may pre-fill the numeric inputs of the opened screen; ambiguous or negated data never does.
+  const prefill = useMemo(() => {
+    const weight = resolution.weightKg !== null && !resolution.ambiguities.includes('weight') && !resolution.negated.includes('weight') ? String(resolution.weightKg) : null;
+    const ageBlocked = resolution.ambiguities.includes('age') || resolution.negated.includes('age');
+    const years = !ageBlocked && resolution.ageYears !== null ? resolution.ageYears : null;
+    const exactMonths = years !== null && Number.isInteger(years * 12) ? years * 12 : null;
+    const months = !ageBlocked ? (resolution.ageMonths ?? exactMonths) : null;
+    return {
+      pediatric: { ...(weight ? { actual_weight_kg: weight } : {}), ...(months !== null ? { age_months: String(months) } : {}) },
+      acute: { ...(weight ? { weight_kg: weight } : {}), ...(years !== null ? { age_years: String(years) } : {}), ...(months !== null ? { age_months: String(months) } : {}) },
+    };
+  }, [resolution]);
   const detected: [string, string][] = [];
   if (resolution.drug) detected.push([c.drug, resolution.drug.name]);
   if (resolution.weightKg !== null) detected.push([c.weight, `${resolution.weightKg} kg`]);
@@ -161,6 +173,7 @@ export default function Fast() {
             <section aria-labelledby="fast-acute" className="space-y-2 rounded-2xl border border-border p-4" data-testid="fast-acute">
               <h2 id="fast-acute" className="text-sm font-bold uppercase text-muted">{c.acuteTitle}</h2>
               <p className="text-sm">{c.acuteLead}</p>
+              {Object.keys(prefill.acute).length > 0 && <p className="text-sm" data-testid="fast-acute-prefill-note">{c.prefillNote}</p>}
               <ul className="grid gap-2 sm:grid-cols-2">{acuteMatches.map(regimen => (
                 <li key={regimen.id} className="space-y-2">
                   <div className="flex min-h-[56px] flex-col justify-center rounded-2xl border border-border bg-surface-2 p-3">
@@ -173,13 +186,14 @@ export default function Fast() {
                   </div>
                 </li>))}
               </ul>
-              {openRegimen && <div data-testid="fast-acute-inline"><AcuteMedications key={openRegimen} initialRegimen={openRegimen} embedded /></div>}
+              {openRegimen && <div data-testid="fast-acute-inline"><AcuteMedications key={openRegimen} initialRegimen={openRegimen} initialValues={prefill.acute} embedded /></div>}
             </section>
           )}
           {inlineItems.length > 0 && (
             <section aria-labelledby="fast-inline" className="space-y-2 rounded-2xl border border-border p-4" data-testid="fast-inline">
               <h2 id="fast-inline" className="text-sm font-bold uppercase text-muted">{c.inlineTitle}</h2>
               <p className="text-sm">{c.inlineLead}</p>
+              {Object.keys(prefill.pediatric).length > 0 && <p className="text-sm" data-testid="fast-prefill-note">{c.prefillNote}</p>}
               <ul className="grid gap-2 sm:grid-cols-2">{inlineItems.map(item => (
                 <li key={item.key} className="rounded-2xl border border-border bg-surface-2 p-3">
                   <span className="block font-semibold" lang="es">{item.name}</span>
@@ -190,7 +204,7 @@ export default function Fast() {
               {openInline && (
                 <div data-testid="fast-inline-open">
                   {openInline.startsWith('score:') && <ClinicalScores key={openInline} scoreId={openInline.slice(6)} embedded />}
-                  {openInline.startsWith('ped:') && <PediatricOutpatient key={openInline} drugId={openInline.slice(4)} embedded />}
+                  {openInline.startsWith('ped:') && <PediatricOutpatient key={openInline} drugId={openInline.slice(4)} initialPatient={prefill.pediatric} embedded />}
                   {openInline.startsWith('calc:') && <Calculator key={`${openInline}:${doseConfirmed && doseUsable}`} initial={{ drug: openInline.slice(5), ...(resolution.weightKg !== null && !resolution.ambiguities.includes('weight') ? { weight: String(resolution.weightKg) } : {}), ...(doseConfirmed && doseUsable && resolution.dose ? { dose: String(resolution.dose.value) } : {}) }} embedded />}
                 </div>
               )}

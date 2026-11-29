@@ -92,4 +92,20 @@ describe('FAST inline existing calculators', () => {
     expect(note.textContent).toContain('mg/h');
     expect(screen.queryByTestId('fast-dose-confirm')).toBeNull();
   });
+
+  it('pre-fills age and weight in the pediatric form without ticking any confirmation', async () => {
+    stubFetch();
+    const user = userEvent.setup();
+    await open('amoxicilina 18 meses 11 kg');
+    await user.click(await screen.findByTestId('fast-inline-ped:amoxicillin'));
+    const opened = await screen.findByTestId('fast-inline-open');
+    expect(screen.getByTestId('fast-prefill-note')).toBeTruthy();
+    // The regimen is chosen by the physician; the data then appears in the numeric boxes.
+    const regimenSelect = within(opened).getAllByRole('combobox')[1] as HTMLSelectElement;
+    const firstRegimen = [...regimenSelect.options].find(o => o.value)!.value;
+    await user.selectOptions(regimenSelect, firstRegimen);
+    await waitFor(() => expect(within(opened).getAllByRole('textbox').some(el => (el as HTMLInputElement).value === '11')).toBe(true));
+    expect(within(opened).getAllByRole('textbox').some(el => (el as HTMLInputElement).value === '18')).toBe(true);
+    for (const box of within(opened).queryAllByRole('checkbox')) expect((box as HTMLInputElement).checked).toBe(false);
+  });
 });

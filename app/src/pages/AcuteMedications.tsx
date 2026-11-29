@@ -28,7 +28,7 @@ const calculationFields = {indication:'Indicación', drug:'Fármaco', route:'Ví
 const decisionFields = {indication:'Situación evaluada', decision_support:'Orientación clínica', next_actions:'Siguientes pasos', limitations:'Alcance y límites'};
 const fieldActive = (field:Field, values:Record<string,string>) => !field.required_if || values[field.required_if.key] === field.required_if.equals;
 
-export default function AcuteMedications({initialRegimen, embedded = false}:{initialRegimen?:string; embedded?:boolean} = {}) {
+export default function AcuteMedications({initialRegimen, embedded = false, initialValues}:{initialRegimen?:string; embedded?:boolean; initialValues?:Record<string,string>} = {}) {
   const ui = useClinicalUi();
   const display = (value: unknown) => value == null ? ui("No especificado en la fuente; requiere verificación profesional") : <ClinicalValue value={value} />;
   const [catalog, setCatalog] = useState<Catalog>();
@@ -53,8 +53,12 @@ export default function AcuteMedications({initialRegimen, embedded = false}:{ini
   const requested = initialRegimen ?? searchParams.get('regimen');
   useEffect(() => {
     const match = requested ? catalog?.regimens.find(r => r.id === requested) : undefined;
-    if (match) {setGroup(match.group); setId(match.id);}
-  }, [catalog, requested]);
+    if (!match) return;
+    setGroup(match.group); setId(match.id);
+    // Detected data only fills the numeric inputs this contract defines; every confirmation stays unchecked.
+    const keys = new Set(match.fields.filter(f => f.kind === 'number').map(f => f.key));
+    setValues(Object.fromEntries(Object.entries(initialValues ?? {}).filter(([key]) => keys.has(key))));
+  }, [catalog, requested]); // eslint-disable-line react-hooks/exhaustive-deps
   const clear = () => {revision.current++; setOutcome(undefined); setConfirmed(false); setCalculation(undefined); setError(''); setBusy(false);};
   const regimen = catalog?.regimens.find(r => r.id === id);
   async function calculate(event:FormEvent) {

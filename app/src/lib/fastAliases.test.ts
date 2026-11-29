@@ -67,3 +67,17 @@ describe('FAST written dose candidate', () => {
     expect(conflict.ambiguities).toContain('dose');
   });
 });
+
+describe('FAST age in months', () => {
+  it('reads an age written in months without deriving it from years', () => {
+    expect(resolveFast('amoxicilina 18 meses 11 kg')).toMatchObject({ ageMonths: 18, ageYears: null, weightKg: 11 });
+    expect(resolveFast('amoxicillin 18 months').ageMonths).toBe(18);
+    expect(resolveFast('布洛芬 6个月').ageMonths).toBe(6);
+    expect(resolveFast('amoxicilina 3 años').ageMonths).toBeNull();
+  });
+  it('marks two different ages in months as ambiguous', () => {
+    const r = resolveFast('paracetamol 6 meses y 8 meses');
+    expect(r.ageMonths).toBeNull();
+    expect(r.ambiguities).toContain('age');
+  });
+});

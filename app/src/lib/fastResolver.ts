@@ -19,6 +19,8 @@ export type FastResolution = {
   drug: { id: string; name: string } | null;
   weightKg: number | null;
   ageYears: number | null;
+  /** Age written in months ("6 meses"); never derived from years. */
+  ageMonths: number | null;
   /** True when a dose-like quantity is written. It is shown but never applied. */
   doseMentioned: boolean;
   dose: FastDose | null;
@@ -111,19 +113,21 @@ function procedureMatches(text: string): ProcedureRow[] {
 export function resolveFast(input: string): FastResolution {
   const query = input.trim().slice(0, FAST_MAX_LENGTH);
   const text = normalizeFast(query);
-  const base: FastResolution = { query, empty: !text, drug: null, weightKg: null, ageYears: null, doseMentioned: false, dose: null, negated: [], ambiguities: [], missing: [], destinations: [] };
+  const base: FastResolution = { query, empty: !text, drug: null, weightKg: null, ageYears: null, ageMonths: null, doseMentioned: false, dose: null, negated: [], ambiguities: [], missing: [], destinations: [] };
   if (!text) return base;
 
   const negated: string[] = [];
   const weight = singleNumber(text, /(?<![\p{L}\p{N}.,])(\d{1,3}(?:[.,]\d+)?)\s*(?:kg(?![\p{L}\p{N}])|公斤)/u);
   const age = singleNumber(text, /(?<![\p{L}\p{N}.,])(\d{1,3}(?:[.,]\d+)?)\s*(?:anos|years?|yrs?|岁)/u);
+  const ageMonthsRead = singleNumber(text, /(?<![\p{L}\p{N}.,])(\d{1,4}(?:[.,]\d+)?)\s*(?:meses|mes|months?|mos?|个月)(?![\p{L}\p{N}])/u);
+  const ageMonthsValue = ageMonthsRead.value !== null && ageMonthsRead.value >= 0 && ageMonthsRead.value <= 1560 && !ageMonthsRead.conflict ? ageMonthsRead.value : null;
   const ageValue = age.value !== null && age.value >= 0 && age.value <= 130 ? age.value : null;
   const weightValue = weight.value !== null && weight.value > 0 && weight.value <= 1000 ? weight.value : null;
   if (weight.negated) negated.push('weight');
   if (age.negated) negated.push('age');
   const ambiguities: FastAmbiguity[] = [];
   if (weight.conflict) ambiguities.push('weight');
-  if (age.conflict) ambiguities.push('age');
+  if (age.conflict || ageMonthsRead.conflict) ambiguities.push('age');
 
   const matched = findDrugs(text);
   if (matched.length > 1) ambiguities.push('drug');
@@ -154,5 +158,5 @@ export function resolveFast(input: string): FastResolution {
   }
   for (const row of procedureMatches(text)) destinations.push({ kind: 'procedure', to: `/procedures/${row.id}`, label: row.name });
   if (!destinations.length) destinations.push({ kind: 'search', to: `/drugs?q=${encodeURIComponent(query)}`, label: query });
-  return { ...base, drug: drug ? { id: drug.id, name: drug.name } : null, weightKg: weightValue, ageYears: ageValue, doseMentioned, dose: doseCandidate.dose, negated, ambiguities, missing, destinations };
+  return { ...base, drug: drug ? { id: drug.id, name: drug.name } : null, weightKg: weightValue, ageYears: ageValue, ageMonths: ageMonthsValue, doseMentioned, dose: doseCandidate.dose, negated, ambiguities, missing, destinations };
 }

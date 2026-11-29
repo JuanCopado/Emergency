@@ -90,7 +90,8 @@
     "kindCalculator": "Calculadora de perfusión",
     "doseCandidate": "Dosis escrita: {{value}} {{unit}}",
     "doseConfirm": "Confirmo el valor y la unidad ({{value}} {{unit}}) para calcular",
-    "doseUnitMismatch": "La unidad escrita ({{unit}}) no coincide con la de la calculadora ({{expected}}): no se aplica."
+    "doseUnitMismatch": "La unidad escrita ({{unit}}) no coincide con la de la calculadora ({{expected}}): no se aplica.",
+    "prefillNote": "Los datos reconocidos en el texto (edad y peso) se precargan solo en las casillas numéricas; revísalos. Las confirmaciones quedan sin marcar."
   },
   "en": {
     "title": "Quick lookup",
@@ -183,7 +184,8 @@
     "kindCalculator": "Infusion calculator",
     "doseCandidate": "Dose written: {{value}} {{unit}}",
     "doseConfirm": "I confirm the value and unit ({{value}} {{unit}}) for the calculation",
-    "doseUnitMismatch": "The written unit ({{unit}}) differs from the calculator unit ({{expected}}): not applied."
+    "doseUnitMismatch": "The written unit ({{unit}}) differs from the calculator unit ({{expected}}): not applied.",
+    "prefillNote": "Data recognised in the text (age and weight) only pre-fills the numeric boxes; check them. Confirmations stay unchecked."
   },
   "pt": {
     "title": "Consulta rápida",
@@ -276,7 +278,8 @@
     "kindCalculator": "Calculadora de perfusão",
     "doseCandidate": "Dose escrita: {{value}} {{unit}}",
     "doseConfirm": "Confirmo o valor e a unidade ({{value}} {{unit}}) para calcular",
-    "doseUnitMismatch": "A unidade escrita ({{unit}}) difere da da calculadora ({{expected}}): não é aplicada."
+    "doseUnitMismatch": "A unidade escrita ({{unit}}) difere da da calculadora ({{expected}}): não é aplicada.",
+    "prefillNote": "Os dados reconhecidos no texto (idade e peso) só preenchem as caixas numéricas; reveja-os. As confirmações ficam por marcar."
   },
   "zh": {
     "title": "快速查询",
@@ -369,6 +372,7 @@
     "kindCalculator": "输注计算器",
     "doseCandidate": "文本剂量：{{value}} {{unit}}",
     "doseConfirm": "我确认用于计算的数值和单位（{{value}} {{unit}}）",
-    "doseUnitMismatch": "文本单位（{{unit}}）与计算器单位（{{expected}}）不同：不采用。"
+    "doseUnitMismatch": "文本单位（{{unit}}）与计算器单位（{{expected}}）不同：不采用。",
+    "prefillNote": "文本中识别的数据（年龄和体重）仅预填数值框，请核对。确认项保持未勾选。"
   }
 }
