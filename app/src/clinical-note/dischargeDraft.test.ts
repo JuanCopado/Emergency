@@ -21,4 +21,11 @@ describe('discharge report draft', () => {
     const text = buildDischargeReportDraft({ ...empty, planDisposition: ' SYNTHETIC_DISPOSITION ', episodeTreatment: [{ title: 'Medication', text: 'SYNTHETIC_PLAN' }] }, labels);
     expect(text).toBe('EPISODE\nMedication: SYNTHETIC_PLAN\n\nDISPOSITION\nSYNTHETIC_DISPOSITION');
   });
+  it('adds the reviewed TESTS results in their own last block, only when there are any', () => {
+    const labelled = { ...labels, reviewedTests: 'TESTS' };
+    expect(buildDischargeReportDraft({ ...empty, reviewedTests: ['anion-gap: 18 mmol/L', ' '] }, labelled)).toBe('TESTS\nanion-gap: 18 mmol/L');
+    expect(buildDischargeReportDraft({ ...empty, planDisposition: 'D', reviewedTests: ['cockcroft-gault: 22 mL/min'] }, { ...labelled, planDisposition: 'DISPOSITION' }))
+      .toBe('DISPOSITION\nD\n\nTESTS\ncockcroft-gault: 22 mL/min');
+    expect(buildDischargeReportDraft({ ...empty, reviewedTests: [] }, labelled)).toBe('');
+  });
 });
