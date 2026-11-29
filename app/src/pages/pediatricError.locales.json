@@ -1,0 +1,6 @@
+{
+  "es": { "lead": "No se pudo completar el cálculo.", "hint": "Revisa los datos introducidos. Si el servicio local no responde, consulta la ficha del fármaco.", "link": "Ver fármacos", "detail": "Detalle técnico" },
+  "en": { "lead": "The calculation could not be completed.", "hint": "Check the data entered. If the local service does not respond, consult the drug sheet.", "link": "View drugs", "detail": "Technical detail" },
+  "pt": { "lead": "Não foi possível concluir o cálculo.", "hint": "Verifique os dados introduzidos. Se o serviço local não responder, consulte a ficha do fármaco.", "link": "Ver fármacos", "detail": "Detalhe técnico" },
+  "zh": { "lead": "无法完成计算。", "hint": "请检查所输入的数据。如本地服务无响应，请查阅药物资料。", "link": "查看药物", "detail": "技术详情" }
+}

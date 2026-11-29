@@ -4,7 +4,9 @@ import { formatCanonicalNumber } from '../lib/format';
 import { MAX_PATIENT_WEIGHT_KG, MIN_PATIENT_WEIGHT_KG, parsePatientWeight } from '../lib/patientWeight';
 import PediatricExport from '../pediatrics/PediatricExport';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import errorCopy from './pediatricError.locales.json';
 import { calculatePediatric, findRegimen, numericInput, pediatricCatalog, regimensForDrug,
   type Calculation, type Fields, type Gate, type Regimen, type Value } from '../pediatrics/catalog';
 
@@ -68,6 +70,8 @@ function RegimenForm({ regimen }: { regimen: Regimen }) {
   const [response, setResponse] = useState<Calculation>();
   const [calculation, setCalculation] = useState<Fields>();
   const [error, setError] = useState('');
+  const { i18n } = useTranslation();
+  const failure = errorCopy[i18n.resolvedLanguage as keyof typeof errorCopy] ?? errorCopy.en;
   const [busy, setBusy] = useState(false);
   const resultRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -177,7 +181,11 @@ function RegimenForm({ regimen }: { regimen: Regimen }) {
         <label className="block"><input type="checkbox" checked={values.external_verified === 'yes'} onChange={(e) => change('external_verified', e.target.checked ? 'yes' : '')} />{ui("Presentación externa al registro: ficha técnica comprobada")}</label>
       </div>}
       <button className="btn-primary" disabled={busy} type="submit">{busy ? ui("Calculando…") : ui("Comprobar y calcular")}</button>
-      {error && <p role="alert" className="rounded-xl border border-danger p-3 font-semibold text-danger">{error}</p>}
+      {error && <div role="alert" className="rounded-xl border border-danger p-3 text-danger" data-testid="pediatric-error">
+        <p className="font-semibold">{failure.lead}</p>
+        <p className="mt-1 text-sm">{failure.hint} <Link to="/drugs" className="inline-flex min-h-11 items-center font-semibold underline">{failure.link}</Link></p>
+        <p className="mt-1 text-xs font-normal text-muted">{failure.detail}: {error}</p>
+      </div>}
     </form>
     <div aria-live="polite" aria-atomic="true" className="sr-only">{response ? (response.blocked ? ui("Cálculo bloqueado. Revisa las alertas.") : ui("Resultado aritmético disponible. Requiere revisión clínica.")) : ''}</div>
     {response && <section ref={resultRef} tabIndex={-1} id="pediatric-result" className={`card p-4 space-y-3 ${response.blocked ? 'border-danger' : 'border-primary'}`} aria-label={ui("Resultado pediátrico")}>
