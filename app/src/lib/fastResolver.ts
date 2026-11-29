@@ -6,6 +6,7 @@ import { ADULT_DRUG_ALIASES, isCjk } from './fastAliases';
 import { drugs, isWeightBased } from '../data';
 import procedures from '../data/generatedProcedures.json';
 import type { Drug } from '../data/schema';
+import { spokenUnits } from './fastSpoken';
 
 export type FastKind = 'infusion' | 'drug' | 'therapy' | 'tests' | 'procedure' | 'search';
 export type FastMissing = 'weight' | 'drug' | 'diagnosis';
@@ -112,7 +113,7 @@ function procedureMatches(text: string): ProcedureRow[] {
 
 export function resolveFast(input: string): FastResolution {
   const query = input.trim().slice(0, FAST_MAX_LENGTH);
-  const text = normalizeFast(query);
+  const text = spokenUnits(normalizeFast(query));
   const base: FastResolution = { query, empty: !text, drug: null, weightKg: null, ageYears: null, ageMonths: null, doseMentioned: false, dose: null, negated: [], ambiguities: [], missing: [], destinations: [] };
   if (!text) return base;
 

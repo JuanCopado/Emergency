@@ -81,3 +81,22 @@ describe('FAST age in months', () => {
     expect(r.ambiguities).toContain('age');
   });
 });
+
+describe('dictated unit words', () => {
+  const cases: [string, number | null, string | null][] = [
+    ['noradrenalina 70 quilos 0,1 microgramas por quilo por minuto', 70, 'mcg/kg/min'],
+    ['noradrenaline 70 kilos 0.1 micrograms per kilogram per minute', 70, 'mcg/kg/min'],
+    ['perfusión de noradrenalina 70 kilogramos 0,1 microgramos por kilo por minuto', 70, 'mcg/kg/min'],
+    ['去甲肾上腺素 70公斤 0.1微克/公斤/分钟', 70, 'mcg/kg/min'],
+    ['adrenalina 2 miligramos por hora 80 kg', 80, 'mg/h'],
+  ];
+  it.each(cases)('reads %s', (text, weight, unit) => {
+    const result = resolveFast(text);
+    expect(result.weightKg).toBe(weight);
+    expect(result.dose?.unit ?? null).toBe(unit);
+  });
+  it('does not turn an unspoken or different unit into a dose', () => {
+    expect(resolveFast('noradrenalina 70 quilos 0,1 microgramas').dose).toBeNull();
+    expect(resolveFast('noradrenalina 5 mililitros por hora').dose).toBeNull();
+  });
+});

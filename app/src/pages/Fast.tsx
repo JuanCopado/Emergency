@@ -246,7 +246,7 @@ export default function Fast() {
           </section>
         </div>
       )}
-      <Link to="/" className="inline-block text-sm underline">{c.back}</Link>
+      <Link to="/" className="inline-flex min-h-[44px] items-center text-sm underline">{c.back}</Link>
     </div>
   );
 }
@@ -279,7 +279,7 @@ function EngineResult({ response, c, therapyCopy, locale, query }: { response: T
       {(flow.missing?.length ?? 0) > 0 && (<div><p className="font-semibold">{c.engineMissing}</p><ul className="list-disc pl-5">{flow.missing?.map(item => <li key={`${item.code}-${item.field}`}>{item.message}</li>)}</ul></div>)}
       {(flow.alerts?.length ?? 0) > 0 && (<div><p className="font-semibold">{c.engineAlerts}</p><FlowAlertList alerts={flow.alerts ?? []} c={therapyCopy} /></div>)}
       <p className="text-xs text-muted">{c.engineTesting}</p>
-      {!response.blocked && <Link to={`/clinical-note?tab=plan&fast=${encodeURIComponent(query)}`} className="inline-block underline" data-testid="fast-engine-continue">{c.engineContinue}</Link>}
+      {!response.blocked && <Link to={`/clinical-note?tab=plan&fast=${encodeURIComponent(query)}`} className="inline-flex min-h-[44px] items-center underline" data-testid="fast-engine-continue">{c.engineContinue}</Link>}
     </div>
   );
 }
