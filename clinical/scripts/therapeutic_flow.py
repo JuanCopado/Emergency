@@ -185,13 +185,13 @@ def _explicit_sections(module_id, population):
     elif module_id == "acute-coronary-syndrome" and len(paragraphs) == 5:
         sections.update(initial_actions="\n\n".join(paragraphs[:4]), medications=paragraphs[4],
                         monitoring=paragraphs[4], reassessment=paragraphs[4], disposition=paragraphs[4])
-    elif module_id == "adult-arrhythmias":
+    elif module_id == "adult-arrhythmias" and len(paragraphs) == 10:
         # Only the bradycardia/pacing bullets, never add unrelated tachycardia
         # medication regimens from this multi-indication source.
         brady = [p for p in paragraphs if p.startswith("- **Bradycardia") or p.startswith("- **Pacing:")]
         boundary = [p for p in paragraphs if p.startswith("- These are ERC/RCUK2025")]
-        sections.update(initial_actions="\n\n".join(brady[1:]), medications="\n\n".join(brady[:1]),
-                        monitoring="\n\n".join(boundary), reassessment="\n\n".join(brady[1:]), disposition="\n\n".join(brady[1:]))
+        sections.update(initial_actions="\n\n".join([paragraphs[0], *brady[1:]]), medications="\n\n".join(brady[:1]),
+                        monitoring="\n\n".join([paragraphs[0], *boundary]), reassessment="\n\n".join(brady[1:]), disposition=paragraphs[7])
     return sections
 
 
@@ -258,6 +258,16 @@ def generate(payload):
     if any(selected.values()):
         plan["sections"] = selected
     missing = [{"code": "CLINICAL_PROFILE_INCOMPLETE", "field": "coverage", "message": "Canonical source excerpts are available, but no admitted complete individualized regimen profile exists for this case yet."}]
+    if diagnosis["module_id"] == "acute-heart-failure":
+        missing.extend([
+            {"code":"AHF_LOOP_DIURETIC_REGIMEN","field":"medications","message":"The linked acute-heart-failure profile does not specify the initial loop-diuretic dose, adjustment for prior therapy, response-based repeat dosing or termination criteria."},
+            {"code":"AHF_HEMODYNAMIC_SELECTION","field":"context","message":"Blood pressure, congestion, perfusion/shock and preload-dependent conditions must determine the applicable branch; the diagnosis label alone cannot select all treatments."},
+            {"code":"AHF_INFUSION_LINK","field":"preparation","message":"Source-bound nitrate/vasopressor preparation and deterministic calculation must be connected for the selected indication/product; no unselected infusion has been calculated."}])
+    if diagnosis["module_id"] == "acute-coronary-syndrome":
+        missing.extend([
+            {"code":"ACS_REPERFUSION_STRATEGY","field":"context","message":"Confirm primary PCI versus fibrinolysis eligibility and timing, bleeding risk and contraindications before selecting an antithrombotic regimen."},
+            {"code":"ACS_ANTIPLATELET_REGIMEN","field":"medications","message":"A source-bound aspirin/P2Y12 loading and continuation regimen is not incorporated in this profile yet."},
+            {"code":"ACS_ANTICOAGULATION_REGIMEN","field":"medications","message":"An indication-, strategy-, age-, renal- and weight-appropriate anticoagulant/fibrinolytic contract is not incorporated in this profile yet."}])
     if entities["drug"] == "isoprenaline":
         missing.append({"code": "ISOPRENALINE_PREPARATION_REQUIRED", "field": "preparation", "message": "The canonical bradycardia source supports an initial reference dose of 5 micrograms/min; a supported product, compatible preparation and final concentration remain required before a pump rate can be proposed."})
     infusion = _infusion(facts.get("infusion_preparation"), plan["reference_text"]) if entities["drug"] == "isoprenaline" else None
