@@ -1,3 +1,19 @@
+## Continuidad manual autorizada — 29/11/2026
+
+Antigravity asume implementación pendiente; Gemini revisión independiente y ciencia, separando autorrevisión de contenido propio; ClaudeCode continúa UI; ChatGPT coordinación manual. Funcionalidad vigente FASTgeneral/TREATMENTcompleto/NOTE/TESTS/DISCHARGE/alertas no reducida a ejemplos.
+
+Checkpoints publicados: composiciónUI de9ea8e2ab8c2093a76d62d1ede8a10f35ad9c4c; backend 601f3138507f0b8cbde6a0a8c3511532acba99d7. Concentración601 no incorporada aún en composiciónUI. FASTgeneral yA14 son propuestas pendientes, no ejecución; PR145a92 es antecedente draft, sinPRnuevo niCIheredada. Evidencias previas porSHA preservadas, últimaUIrevisada1acc/backendb860, UI6/601sinaceptaciónindependiente. DoceIDs e historial intactos. Tresprompts preparados para entrega manual, no transmisión externa acreditada.
+
+CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE. Sin ramas protegidas/fusión/despliegue.
+
+## Alcance funcional vigente — 29/11/2026
+
+La especificación actual y los prompts de sección12 de la [misma Guía Maestra](https://drive.google.com/file/d/1ZRHIlDkEtYWV_0cEqUrbNg6mLDDAv28O/view) sustituyen el alcance reducido de acceso/resumen como definición de terminado. Tratamiento aconsejado completo desde diagnóstico directo o posterior, alertas, validar o editar y validar, y salida exacta de la versión revisada. FAST incluye isoprenalina/BAVcompleto/80años; TESTS y DISCHARGE reutilizan contexto revisado. No se interpreta el anexo histórico como requisito vigente.
+
+Se conserva IMPLEMENTACIÓNv0.7 y sus doce IDs. Receptor33a9; PR145a92 reutilizada como dependencia aislada, draft/sinfusionar. No es todavía demostración del nuevo alcance. Asignación y acuses reales en `functional_flow_20261129` de la misma ORQUESTACION: Codexbackend/contratos/conexiones; ClaudeUI; Geminicontenido/fuentes; Codexrevisor en sesión y checkout independientes; Workplan/CENTRAL. Ningún archivo puede tener dos escritores simultáneos. Los encargos externos no se consideran recibidos hasta evidencia de recepción.
+
+Criterios A01–A18 de la especificación se comprobarán sobre candidato exacto. Conservadas aceptaciones clínicas previas/19contratos/45fórmulas, sin firma general de farmacia ni nueva aprobación global. Solo decisiones clínicas materiales nuevas sustentadas. Sinmain/fusiónprotegida/despliegue ni pacientes reales. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.
+
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
 ID IMP-20261127 - v0.7 - 28/11/2026 - CANDIDATO INTEGRADO AISLADO, NO LIBERACION CLINICA.

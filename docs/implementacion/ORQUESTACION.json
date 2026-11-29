@@ -1193,5 +1193,265 @@
     ],
     "excluded_design_commit": "16270330afabdcd79f0e5cb39111c8abb36e138b",
     "scope_rule": "Only confirmed corrections selected; no new cover, logo, icons or broader UI design"
+  },
+  "functional_flow_20261129": {
+    "owner_scope": "Complete advised treatment, diagnosis direct or established later, alerts, validate or edit-and-validate, exact reviewed output; FAST including isoprenaline/completeAVblock/80years; TESTS/DISCHARGE continuity",
+    "recorded_utc": "2026-11-29T01:39:27.293065+00:00",
+    "specification_url": "https://drive.google.com/file/d/1ZRHIlDkEtYWV_0cEqUrbNg6mLDDAv28O/view",
+    "specification_sha256": "25c9954ad0a7c947ffeff572b2bf36b5182d4d0104d79728ab7ecd45832136c2",
+    "receiver": "33a9c0ee63e90bed693550f708350650c83635e0",
+    "reused_PR145": "a92b2fd23f232fc36da3cc5813a8d87127be0748",
+    "PR145_state": "DRAFT_UNMERGED_ACCESS_SUMMARY_ONLY_NOT_COMPLETE_TREATMENT",
+    "assignments": [
+      {
+        "role": "Codex implementer",
+        "session": "/root/flow_implementer",
+        "state": "IMPLEMENTED_CHECKPOINT_PARTIAL_CONTINUING",
+        "checkout": "C:\\Users\\juanc\\ChatGPT_Trabajo\\FLUJO_FUNCIONAL_20261129\\implementer",
+        "branch": "feat/clinical-treatment-flow-20261129",
+        "write_scope": [
+          "clinical/scripts/therapeutic_*",
+          "clinical_note_api.py",
+          "assigned schemas and backend tests",
+          "app/src/clinical-note/types.ts",
+          "app/src/clinical-note/api.ts",
+          "app/src/clinical-note/therapeuticFlow.ts"
+        ],
+        "checkpoint": "c4dbb85f4516c0395962395a9f9ae28e714164f3"
+      },
+      {
+        "role": "Claude Code",
+        "state": "DELIVERED_UI5_CHECKPOINT_KNOWN_P1_CORRECTION_PENDING",
+        "checkout": "C:\\Users\\juanc\\ChatGPT_Trabajo\\FLUJO_FUNCIONAL_20261129\\claude-ui",
+        "branch": "feat/clinical-treatment-screen-20261129",
+        "write_scope": [
+          "assigned TSX",
+          "CSS",
+          "interface locales"
+        ],
+        "operator": "/root/flow_external_agents",
+        "first_attempt": "REJECTED_GLOBAL_CONTEXT_SIZE_PRESERVED",
+        "checkpoint": "c919f75214d6e609193c88689c070f6a40546575",
+        "scope_files": "Seven assigned UI and affected tests; copied author types excluded from commit"
+      },
+      {
+        "role": "Gemini",
+        "state": "DELIVERED_CORRECTED_PROPOSALS_NOT_ADMITTED",
+        "scope": "Structured admitted content, primarysources and alert rules; no restrictedcopies/realpatients",
+        "operator": "/root/flow_external_agents",
+        "dispatch_receipt": "C:\\Users\\juanc\\ChatGPT_Trabajo\\FLUJO_FUNCIONAL_20261129\\EXTERNAL\\GEMINI_DISPATCH_RECEIPT.json",
+        "receipts": [
+          "C:\\Users\\juanc\\ChatGPT_Trabajo\\FLUJO_FUNCIONAL_20261129\\EXTERNAL\\GEMINI_DISPATCH_RECEIPT.json",
+          "C:\\Users\\juanc\\ChatGPT_Trabajo\\FLUJO_FUNCIONAL_20261129\\EXTERNAL\\GEMINI_CANONICAL_RECEIPT_AND_QUOTE_CHECK.json",
+          "C:\\Users\\juanc\\ChatGPT_Trabajo\\FLUJO_FUNCIONAL_20261129\\EXTERNAL\\GEMINI_EAP_STEMI_RECEIPT.json"
+        ]
+      },
+      {
+        "role": "Codex independent reviewer",
+        "session": "/root/flow_reviewer",
+        "state": "EARLY_INDEPENDENT_EXECUTION_AND_FINDINGS_FINAL_CANDIDATE_PENDING",
+        "checkout": "C:\\Users\\juanc\\ChatGPT_Trabajo\\FLUJO_FUNCIONAL_20261129\\reviewer",
+        "write_scope": [
+          "own test/review evidence only; no candidate edits"
+        ],
+        "criteria": "A01-A18"
+      },
+      {
+        "role": "Work",
+        "state": "IN_PROGRESS",
+        "write_scope": [
+          "docs/IMPLEMENTACION.md",
+          "docs/implementacion/ORQUESTACION.json",
+          "existing CENTRAL records"
+        ],
+        "checkout": "C:\\Users\\juanc\\ChatGPT_Trabajo\\FLUJO_FUNCIONAL_20261129\\coordination"
+      }
+    ],
+    "revision_independence": "Separate session and checkout; no author self-review as independent verification",
+    "clinical": "CLINICALLY_PENDING",
+    "release": "NO_GO_CLINICAL_RELEASE",
+    "protected_merge_authorized": false,
+    "public_deploy_authorized": false,
+    "reuse": "Existing19acceptedcontracts45formulas/catalog/generator/review/export; no duplicate clinicalengine",
+    "not_accepted_as_closure": [
+      "Unavailablemessage alone forA06",
+      "Five textboxes alone as complete treatment",
+      "CIalone as clinicalvalidation",
+      "Oldinstalledpackage as newflowproof"
+    ],
+    "criterion_results": "PENDING_CANDIDATE_EXECUTION; existingmatrix only, no secondprojectqueue",
+    "early_independent_review": "Four contract risks returned to implementer; no runtime verdict yet",
+    "verification_observed": {
+      "backend_independent_checkpoint": "Eight focal checks PASS on0cff; not full functional acceptance",
+      "FAST_negation": "FAIL0cff preserved; original two cases independently PASS_FIXED224b",
+      "output_alerts": "JSON versus Word/PDF divergence reproduced224b; fix pending",
+      "UI_operator": "25 affected tests14FAIL11PASS before grouped corrections; not clinical review",
+      "clinical_sources": "Gemini quotes14/14 matched canonical, new medication proposals have material corrections pending; zero automatic admissions",
+      "new_medical_question": "Isoprenaline preparation proposal pending explicit Juan response; existing accepted fixed initial regimen not reopened"
+    },
+    "owner_isoprenaline_decision": {
+      "id": "OWNER-ISOPRENALINE-FIXED-20261129",
+      "version": 1,
+      "source": "Current human reply to request_user_input_async",
+      "question_item_id": "[\"request_user_input_async\",\"call_d17704e952be442abfe8292f3d5a97f1\",0]",
+      "recorded_utc": "2026-11-29T02:14:33.429Z",
+      "source_reply_timestamp_available": false,
+      "transcription_method": "Literal text transcribed from the human chat reply; not a provider-native byte export",
+      "owner_answer": "primerto no se usara nunca por peso , solo por mcg / min inicio 5 si, independientemente de 100 250 o 500 ml , normalmente 1mg (5 ampollas) [https://www.vademecum.es/mx/medicamentos/sustancias-activas/isoprenalina/VTMV-00001533](https://www.vademecum.es/mx/medicamentos/sustancias-activas/isoprenalina/VTMV-00001533)  [https://www.vademecum.es/es/medicamentos/sustancias-activas/isoprenalina/VTMV-00001533](https://www.vademecum.es/es/medicamentos/sustancias-activas/isoprenalina/VTMV-00001533)",
+      "disposition": "ACCEPTED_WITH_OWNER_CORRECTION_NOT_A_YES_TO_OLD_2MG_500ML_PROPOSAL",
+      "scope": {
+        "case": "A06 adult complete AVblock,80years; no pediatric initial dose extrapolated",
+        "dose_unit": "microgram/min",
+        "initial_dose": 5,
+        "weight_based_isoprenaline_regimen_in_Emergency": false,
+        "weight_required_for_fixed_operation": false,
+        "usual_total_amount_mg": 1,
+        "total_amount_editable": true,
+        "final_volume_options_mL": [
+          100,
+          250,
+          500
+        ],
+        "custom_final_volume_allowed": true,
+        "volume_not_declared_universal_preference": true,
+        "publisher_stock_not_assumed": true,
+        "ampoule_count": "Five only for a verified presentation of0.2mg per ampoule, not universal",
+        "source_discrepancies": "Retain SmPC weight-based regimen as documentary contrast, never selectable Emergency alternative",
+        "previous_decisions_preserved": true
+      },
+      "independent_dimensional_expectations": [
+        {
+          "amount_mg": 1,
+          "final_volume_mL": 100,
+          "dose_microgram_min": 5,
+          "rate_mL_h": 30
+        },
+        {
+          "amount_mg": 1,
+          "final_volume_mL": 250,
+          "dose_microgram_min": 5,
+          "rate_mL_h": 75
+        },
+        {
+          "amount_mg": 1,
+          "final_volume_mL": 500,
+          "dose_microgram_min": 5,
+          "rate_mL_h": 150
+        }
+      ],
+      "clinical": "CLINICALLY_PENDING",
+      "release": "NO_GO_CLINICAL_RELEASE",
+      "protected_merge_authorized": false,
+      "public_deploy_authorized": false,
+      "other_profiles_admitted": false
+    },
+    "integration_checkpoint": "42f606d9d7384828a0dea9d6ffa51a57ed119d91",
+    "integration_scope": "Isolated only; UI5checkpoint2524944 has known legitimate-clinical-review-reset rejection pending stricthelper",
+    "independent_results": {
+      "A12": "8/8 separatechecks42fPASS, no real monitor invented",
+      "A13": "16/16 separate APIchecks42fPASS, own inputs/oracles; UIapply defect still pending",
+      "A15": "Commonpreview/JSON/DOCX/PDF preserve editedcontent+protectedalerts c528 independentPASS; no physicalprintingclaim",
+      "A16": "ActualUIlate APIresponse discarded aftercontextchange1accPASS",
+      "defensive": "28/28 separateAPIchecks1accPASS",
+      "clinical_capability": "Still partial; no EAP/STEMI content admission inferred"
+    },
+    "state": "CONTINUITY_MANUAL_TRANSFER_PUBLISHED_CHECKPOINTS_NOT_COMPLETE",
+    "owner_concentration_decision": {
+      "id": "OWNER-ISOPRENALINE-FIXED-20261129",
+      "version": 2,
+      "extends_version": 1,
+      "source": "Current human chat instruction",
+      "recorded_utc": "2026-11-29T02:32:55.596Z",
+      "source_reply_timestamp_available": false,
+      "owner_text": "Podemos pedir aumentar la dosis x 2 o  x4 en la concentración diluida para disminuir la dosis de la perfusion si necesario",
+      "normalized_interpretation_disclosed_to_user": "Concentración ×2 o ×4 a igual volumen final y misma dosis clínica en microgramos/min; aumentar cantidad total preparada, reducir caudal mL/h por2 o4. Nunca multiplicar automáticamente la dosis clínica.",
+      "unchanged": {
+        "initial_dose_microgram_min": 5,
+        "weight_based_isoprenaline": false,
+        "usual_base_amount_mg": 1,
+        "final_volume_editable": true
+      },
+      "controls": {
+        "multipliers": [
+          1,
+          2,
+          4
+        ],
+        "relative_to_stable_base_amount": true,
+        "cumulative_click_multiplication": false,
+        "previous_and_new_preparation_visible": true,
+        "review_invalidated_after_preparation_change": true,
+        "preserve_doctor_edits": true,
+        "compatibility_stability_stock_not_inferred": true,
+        "canonical_engine_reused_no_new_formula": true
+      },
+      "dimensional_expectations": [
+        {
+          "base_amount_mg": 1,
+          "factor": 1,
+          "effective_amount_mg": 1,
+          "final_volume_mL": 250,
+          "dose_microgram_min": 5,
+          "rate_mL_h": 75
+        },
+        {
+          "base_amount_mg": 1,
+          "factor": 2,
+          "effective_amount_mg": 2,
+          "final_volume_mL": 250,
+          "dose_microgram_min": 5,
+          "rate_mL_h": 37.5
+        },
+        {
+          "base_amount_mg": 1,
+          "factor": 4,
+          "effective_amount_mg": 4,
+          "final_volume_mL": 250,
+          "dose_microgram_min": 5,
+          "rate_mL_h": 18.75
+        }
+      ],
+      "scope": "Preparation proposal/calculation feature; not blanket clinical compatibility admission or automated administration",
+      "clinical": "CLINICALLY_PENDING",
+      "release": "NO_GO_CLINICAL_RELEASE",
+      "protected_merge_authorized": false,
+      "public_deploy_authorized": false
+    }
+  },
+  "continuity_transfer_20261129": {
+    "recorded_utc": "2026-11-29T02:45:24.211668+00:00",
+    "receiver": "33a9c0ee63e90bed693550f708350650c83635e0",
+    "integration": {
+      "head": "de9ea8e2ab8c2093a76d62d1ede8a10f35ad9c4c",
+      "tree": "6c21a0e1868d3df2bef489db120c11f6b9ba9fe6",
+      "branch": "feat/clinical-functional-integrated-20261129",
+      "checkout": "C:\\Users\\juanc\\ChatGPT_Trabajo\\FLUJO_FUNCIONAL_20261129\\integration"
+    },
+    "backend": {
+      "head": "601f3138507f0b8cbde6a0a8c3511532acba99d7",
+      "tree": "aab0447836f4db254e5d504f481fa00b88af6b50",
+      "branch": "feat/clinical-treatment-flow-20261129",
+      "checkout": "C:\\Users\\juanc\\ChatGPT_Trabajo\\FLUJO_FUNCIONAL_20261129\\implementer"
+    },
+    "existing_PR145": "a92b2fd23f232fc36da3cc5813a8d87127be0748 draft/unmerged baseline only",
+    "new_PR": "NONE_CREATED_BY_TRANSFER",
+    "new_CI": "NOT_OBSERVED_NOT_INHERITED",
+    "roles": {
+      "implementation": "Antigravity",
+      "review_and_science": "Gemini, own clinicalcontent selfreview explicitly separated",
+      "UI": "ClaudeCode",
+      "coordination": "ChatGPT manual"
+    },
+    "prompts_state": "PREPARED_FOR_MANUAL_DELIVERY_NOT_EXTERNALLY_TRANSMITTED",
+    "FAST_general": "ARCHITECTURE_ONLY_NOT_IMPLEMENTED",
+    "A14": "DESIGN_ONLY_NOT_IMPLEMENTED",
+    "clinical": "CLINICALLY_PENDING",
+    "release": "NO_GO_CLINICAL_RELEASE"
+  },
+  "continuity_roles_current": {
+    "implementation": "Antigravity",
+    "review_and_science": "Gemini, own clinicalcontent selfreview explicitly separated",
+    "UI": "ClaudeCode",
+    "coordination": "ChatGPT manual"
   }
 }
