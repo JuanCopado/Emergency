@@ -109,6 +109,7 @@ export type FlowRecognition = {query:string;drug:string|null;age_years:number|nu
 export type TherapeuticFlow = {
   flow_revision?:string;
   infusion?:{drug:'isoprenaline';dose_mcg_min:number;concentration_mcg_ml:number;rate_ml_h:number;preparation:FlowInfusionPreparation;weight_required:false;scope:string};
+  tests?:{bucket:string;index:number;kind:string;source_reference:string|null;time_label:string|null;provenance:string;content:InterpretationFields;review_state:'recorded_acceptance'|'pending_review';numeric_extraction:'not_performed';final_note_attestation:false}[];
   diagnosis?:FlowDiagnosis; recognized:FlowRecognition;facts?:FlowFacts;
   completeness:'complete_for_scope'|'missing_data'|'partial_coverage'|'reference';
   missing?:{code:string;field:string;message:string}[];alerts?:FlowAlert[];

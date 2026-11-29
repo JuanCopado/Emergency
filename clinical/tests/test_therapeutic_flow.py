@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from clinical_note_support import new_note
+from clinical_note_support import new_note, add_report
 from clinical_note_api import dispatch
 from therapeutic_flow import generate, recognize
 from therapeutic_plan_workflow import validate, export_findings, export_sections
@@ -95,6 +95,19 @@ class TherapeuticFlowTests(unittest.TestCase):
         self.assertEqual(alerts["ALLERGY_COVERAGE"]["state"], "not_evaluable")
         self.assertEqual(alerts["INTERACTION_COVERAGE"]["state"], "not_evaluable")
         self.assertEqual(result["flow"]["source_updates"][0]["state"], "monitor_not_available")
+
+    def test_test_context_preserves_source_units_time_and_invalidates_after_change(self):
+        r=request();report=add_report(r["note"],"laboratory_report","clinician_entry",
+            official_report="Synthetic potassium 4.1 mmol/L; sample time synthetic-T0",source_reference="sha256:"+"a"*64,time_label="synthetic-T0",privacy_checked=True)
+        result=generate(r)
+        self.assertFalse(result["blocked"],result.get("issues"))
+        self.assertEqual(result["flow"]["tests"][0]["review_state"],"pending_review")
+        self.assertEqual(result["flow"]["tests"][0]["content"]["official_report"],report["official_report"])
+        self.assertEqual(result["flow"]["tests"][0]["time_label"],"synthetic-T0")
+        self.assertEqual(result["flow"]["tests"][0]["numeric_extraction"],"not_performed")
+        note=result["context_note"];note["therapeutic_plan"]=result["plan"]
+        note["complementary_tests"]["laboratory"][0]["official_report"]="Synthetic updated result 5.0 mmol/L"
+        self.assertIn("THERAPY_CONTEXT_CHANGED",[i["code"] for i in validate({"note":note})["issues"]])
 
     def test_metadata_tamper_and_context_change_invalidate_review(self):
         r=request();result=generate(r);note=result["context_note"];note["therapeutic_plan"]=result["plan"]

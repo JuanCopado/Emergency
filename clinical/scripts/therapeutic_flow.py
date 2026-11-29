@@ -81,6 +81,28 @@ def _source_updates(module_id):
              "message": "No live periodic source monitor is connected to this request. Canonical source hashes are rechecked at validation."}]
 
 
+def test_context(note):
+    """Reuse the existing accepted-report model; do not reparse numbers/units.
+
+    A recorded acceptance is not a cryptographic attestation of the final note.
+    Editing an accepted report removes this projection's recorded-acceptance
+    state unless its existing accepted-field record is updated through review.
+    """
+    result = []
+    fields = ("official_report", "ai_interpretation", "findings", "impression", "limitations")
+    for bucket,reports in note.get("complementary_tests", {}).items():
+        for index,report in enumerate(reports):
+            receipt = report.get("acceptance_provenance") or {}
+            current = {k:deepcopy(report.get(k, [] if k=="limitations" else None)) for k in fields}
+            recorded = receipt.get("accepted") == current and bool(receipt.get("prepared_integrity_token"))
+            result.append({"bucket": bucket, "index": index, "kind": report.get("kind", ""),
+                "source_reference": report.get("source_reference"), "time_label": report.get("time_label"),
+                "provenance": report.get("provenance", ""), "content": current,
+                "review_state": "recorded_acceptance" if recorded else "pending_review",
+                "numeric_extraction": "not_performed", "final_note_attestation": False})
+    return result
+
+
 def _infusion(proposed, canonical_text):
     """Reuse admitted dimensional engine; preparation is explicitly provided.
 
@@ -240,7 +262,11 @@ def generate(payload):
     flow = {"diagnosis": diagnosis, "recognized": entities, "facts": facts, "flow_revision": revision(),
             "completeness": "reference" if diagnosis["status"] == "hypothesis" else "partial_coverage",
             "missing": missing, "alerts": evaluate_alerts(note, plan, facts),
-            "source_updates": _source_updates(diagnosis["module_id"])}
+            "source_updates": _source_updates(diagnosis["module_id"]), "tests": test_context(note)}
+    if any(t["review_state"] == "pending_review" for t in flow["tests"]):
+        flow["alerts"].append(_alert("TESTS_PENDING_REVIEW", "not_evaluable",
+            "One or more reports lack a matching recorded acceptance; their text has not been converted into numeric calculation inputs.",
+            "Review original, source, units and time/sample before using a dependent result.", sources=plan["source_refs"]))
     if infusion:
         flow["infusion"] = infusion
     plan["flow"] = flow

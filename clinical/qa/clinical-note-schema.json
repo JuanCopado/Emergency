@@ -1455,6 +1455,76 @@
                 }
               },
               "additionalProperties": false
+            },
+            "tests": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "bucket",
+                  "index",
+                  "kind",
+                  "source_reference",
+                  "time_label",
+                  "provenance",
+                  "content",
+                  "review_state",
+                  "numeric_extraction",
+                  "final_note_attestation"
+                ],
+                "properties": {
+                  "bucket": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "index": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "kind": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "source_reference": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "time_label": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "provenance": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "content": {
+                    "$ref": "#/$defs/interpretation_fields"
+                  },
+                  "review_state": {
+                    "type": "string",
+                    "enum": [
+                      "recorded_acceptance",
+                      "pending_review"
+                    ]
+                  },
+                  "numeric_extraction": {
+                    "type": "string",
+                    "enum": [
+                      "not_performed"
+                    ]
+                  },
+                  "final_note_attestation": {
+                    "type": "boolean",
+                    "const": false
+                  }
+                },
+                "additionalProperties": false
+              },
+              "maxItems": 200
             }
           },
           "additionalProperties": false
