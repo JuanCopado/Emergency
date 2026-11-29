@@ -6,7 +6,7 @@ import { parseFiniteDecimal } from '../lib/format';
 import { parsePatientWeight } from '../lib/patientWeight';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import unavailableCopy from './acuteUnavailable.locales.json';
 
@@ -28,7 +28,7 @@ const calculationFields = {indication:'Indicación', drug:'Fármaco', route:'Ví
 const decisionFields = {indication:'Situación evaluada', decision_support:'Orientación clínica', next_actions:'Siguientes pasos', limitations:'Alcance y límites'};
 const fieldActive = (field:Field, values:Record<string,string>) => !field.required_if || values[field.required_if.key] === field.required_if.equals;
 
-export default function AcuteMedications() {
+export default function AcuteMedications({initialRegimen, embedded = false}:{initialRegimen?:string; embedded?:boolean} = {}) {
   const ui = useClinicalUi();
   const display = (value: unknown) => value == null ? ui("No especificado en la fuente; requiere verificación profesional") : <ClinicalValue value={value} />;
   const [catalog, setCatalog] = useState<Catalog>();
@@ -41,6 +41,7 @@ export default function AcuteMedications() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const revision = useRef(0);
+  const [searchParams] = useSearchParams();
   const { i18n } = useTranslation();
   const unavailable = unavailableCopy[i18n.resolvedLanguage as keyof typeof unavailableCopy] ?? unavailableCopy.en;
   useEffect(() => {
@@ -48,6 +49,12 @@ export default function AcuteMedications() {
     post<Catalog>('catalog', {}).then(value => {if (alive) setCatalog(value);}).catch(e => {if (alive) setError(String(e));});
     return () => {alive = false; counter.current++;};
   }, []);
+  // FAST hand-off (?regimen=): only preselects an accepted contract; confirmations and inputs stay with the physician.
+  const requested = initialRegimen ?? searchParams.get('regimen');
+  useEffect(() => {
+    const match = requested ? catalog?.regimens.find(r => r.id === requested) : undefined;
+    if (match) {setGroup(match.group); setId(match.id);}
+  }, [catalog, requested]);
   const clear = () => {revision.current++; setOutcome(undefined); setConfirmed(false); setCalculation(undefined); setError(''); setBusy(false);};
   const regimen = catalog?.regimens.find(r => r.id === id);
   async function calculate(event:FormEvent) {
@@ -106,7 +113,7 @@ export default function AcuteMedications() {
       : <p className="whitespace-pre-wrap break-words" key={j}>{text}</p>;
   })}</section>);
   return <div className="space-y-5">
-    <header><h1 className="text-2xl font-bold">{ui("Farmacología aguda")}</h1><p>{ui("CLINICALLY_PENDING · Cálculos y apoyo de decisión según la guía aplicable y los datos del caso. Selecciona una indicación y una opción; las alternativas no se administran juntas por defecto.")}</p></header>
+    <header>{!embedded && <h1 className="text-2xl font-bold">{ui("Farmacología aguda")}</h1>}<p>{ui("CLINICALLY_PENDING · Cálculos y apoyo de decisión según la guía aplicable y los datos del caso. Selecciona una indicación y una opción; las alternativas no se administran juntas por defecto.")}</p></header>
     <p id="acute-number-policy" className="text-sm text-muted">{ui("Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.")}</p>
     <p className="text-sm text-muted">{ui("Contenido clínico y exportaciones canónicas en el idioma de la fuente; traducción clínica integral pendiente.")}</p>
     <Link className="btn-ghost" to="/insulin-uci">{ui("Insulinoterapia UCI · laboratorio de simulación")}</Link>

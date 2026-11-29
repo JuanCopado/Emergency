@@ -72,7 +72,16 @@
     "engineAlerts": "Avisos",
     "engineContinue": "Continuar en Nota clínica para editar, validar y exportar",
     "engineNoWeight": "La dosis no depende del peso.",
-    "engineTesting": "Esta propuesta no está validada clínicamente; requiere revisión del médico."
+    "engineTesting": "Esta propuesta no está validada clínicamente; requiere revisión del médico.",
+    "acuteTitle": "Pautas agudas aceptadas que nombra el texto",
+    "acuteLead": "Solo se listan los contratos ya aceptados. Las confirmaciones, los datos del caso y el cálculo se hacen en la pantalla de Farmacología aguda.",
+    "acuteOpen": "Abrir esta pauta",
+    "acuteInline": "Calcular aquí",
+    "acuteClose": "Cerrar",
+    "familyTitle": "Familias clínicas reconocidas",
+    "familyReference": "Sin contrato de cálculo conectado: se muestra solo la referencia canónica. No se calcula ni se inventa ninguna dosis.",
+    "familyBlocked": "Borrador científico no admitido por el propietario: bloqueado en el uso operativo (FAST_FAMILY_DRAFT_NOT_ADMITTED).",
+    "familyModule": "Referencia canónica"
   },
   "en": {
     "title": "Quick lookup",
@@ -147,7 +156,16 @@
     "engineAlerts": "Alerts",
     "engineContinue": "Continue in Clinical note to edit, validate and export",
     "engineNoWeight": "The dose does not depend on weight.",
-    "engineTesting": "This proposal is not clinically validated; it requires physician review."
+    "engineTesting": "This proposal is not clinically validated; it requires physician review.",
+    "acuteTitle": "Accepted acute regimens named by the text",
+    "acuteLead": "Only already accepted contracts are listed. Confirmations, case data and the calculation are done in the Acute pharmacology screen.",
+    "acuteOpen": "Open this regimen",
+    "acuteInline": "Calculate here",
+    "acuteClose": "Close",
+    "familyTitle": "Recognised clinical families",
+    "familyReference": "No calculation contract connected: only the canonical reference is shown. No dose is calculated or invented.",
+    "familyBlocked": "Scientific draft not admitted by the owner: blocked from operational use (FAST_FAMILY_DRAFT_NOT_ADMITTED).",
+    "familyModule": "Canonical reference"
   },
   "pt": {
     "title": "Consulta rápida",
@@ -222,7 +240,16 @@
     "engineAlerts": "Avisos",
     "engineContinue": "Continuar na Nota clínica para editar, validar e exportar",
     "engineNoWeight": "A dose não depende do peso.",
-    "engineTesting": "Esta proposta não está validada clinicamente; requer revisão do médico."
+    "engineTesting": "Esta proposta não está validada clinicamente; requer revisão do médico.",
+    "acuteTitle": "Esquemas agudos aceites que o texto nomeia",
+    "acuteLead": "Só se listam contratos já aceites. As confirmações, os dados do caso e o cálculo fazem-se no ecrã de Farmacologia aguda.",
+    "acuteOpen": "Abrir este esquema",
+    "acuteInline": "Calcular aqui",
+    "acuteClose": "Fechar",
+    "familyTitle": "Famílias clínicas reconhecidas",
+    "familyReference": "Sem contrato de cálculo ligado: mostra-se apenas a referência canónica. Nenhuma dose é calculada nem inventada.",
+    "familyBlocked": "Rascunho científico não admitido pelo proprietário: bloqueado no uso operacional (FAST_FAMILY_DRAFT_NOT_ADMITTED).",
+    "familyModule": "Referência canónica"
   },
   "zh": {
     "title": "快速查询",
@@ -297,6 +324,15 @@
     "engineAlerts": "提示",
     "engineContinue": "在临床记录中继续编辑、验证和导出",
     "engineNoWeight": "剂量与体重无关。",
-    "engineTesting": "此建议未经临床验证；需医生复核。"
+    "engineTesting": "此建议未经临床验证；需医生复核。",
+    "acuteTitle": "文本提到的已接受急性方案",
+    "acuteLead": "仅列出已接受的方案。确认、病例数据和计算在急性药理学页面完成。",
+    "acuteOpen": "打开此方案",
+    "acuteInline": "在此计算",
+    "acuteClose": "关闭",
+    "familyTitle": "识别到的临床类别",
+    "familyReference": "未连接计算合约：仅显示规范参考。不计算也不编造任何剂量。",
+    "familyBlocked": "所有者未采纳的科学草案：禁止用于实际操作（FAST_FAMILY_DRAFT_NOT_ADMITTED）。",
+    "familyModule": "规范参考"
   }
 }

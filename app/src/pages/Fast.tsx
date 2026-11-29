@@ -5,6 +5,9 @@ import copy from './fastCopy.locales.json';
 import { FAST_MAX_LENGTH, resolveFast } from '../lib/fastResolver';
 import { dictateOnce, localSpeechAvailable, type DictationOutcome } from '../lib/localSpeech';
 import { fastFlowRequest } from '../lib/fastDirect';
+import AcuteMedications from './AcuteMedications';
+import { matchFastFamilies } from '../lib/fastFamilies';
+import { fetchAcuteCatalog, matchAcuteRegimens, type AcuteCatalogRef } from '../lib/fastAcute';
 import { generateTherapeuticFlow } from '../clinical-note/api';
 import { FlowAlertList } from '../clinical-note/TherapeuticFlowPanel';
 import { useTherapyCopy } from '../clinical-note/therapyCopy';
@@ -18,6 +21,14 @@ export default function Fast() {
   const { i18n } = useTranslation();
   const c = COPY[i18n.resolvedLanguage as keyof typeof COPY] ?? COPY.en;
   const therapyCopy = useTherapyCopy();
+  const [acuteCatalog, setAcuteCatalog] = useState<AcuteCatalogRef | null>(null);
+  useEffect(() => {
+    let alive = true;
+    // Without the catalogue FAST simply lists no acute regimens; nothing is inferred locally.
+    fetchAcuteCatalog().then(value => { if (alive) setAcuteCatalog(value); }).catch(() => undefined);
+    return () => { alive = false; };
+  }, []);
+  const [openRegimen, setOpenRegimen] = useState<string | null>(null);
   const [privacyAck, setPrivacyAck] = useState(false);
   const [engineBusy, setEngineBusy] = useState(false);
   const [engineError, setEngineError] = useState(false);
@@ -53,10 +64,13 @@ export default function Fast() {
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!canSubmit) return;
+    setOpenRegimen(null);
     setParams(draft.trim() ? { q: draft.trim() } : {}, { replace: true });
     setFromVoice(false);
     setVoiceConfirmed(false);
   };
+  const acuteMatches = useMemo(() => (acuteCatalog ? matchAcuteRegimens(submitted, acuteCatalog.regimens) : []), [acuteCatalog, submitted]);
+  const families = useMemo(() => matchFastFamilies(submitted), [submitted]);
   const askEngine = async () => {
     const query = submitted;
     setEngineBusy(true); setEngineError(false);
@@ -116,6 +130,37 @@ export default function Fast() {
             <section aria-labelledby="fast-missing" className="rounded-2xl border border-border p-4">
               <h2 id="fast-missing" className="text-sm font-bold uppercase text-muted">{c.missingTitle}</h2>
               <ul className="mt-2 list-disc pl-5 text-sm">{resolution.missing.map(key => <li key={key}>{c.missing[key]}</li>)}</ul>
+            </section>
+          )}
+          {acuteMatches.length > 0 && (
+            <section aria-labelledby="fast-acute" className="space-y-2 rounded-2xl border border-border p-4" data-testid="fast-acute">
+              <h2 id="fast-acute" className="text-sm font-bold uppercase text-muted">{c.acuteTitle}</h2>
+              <p className="text-sm">{c.acuteLead}</p>
+              <ul className="grid gap-2 sm:grid-cols-2">{acuteMatches.map(regimen => (
+                <li key={regimen.id} className="space-y-2">
+                  <div className="flex min-h-[56px] flex-col justify-center rounded-2xl border border-border bg-surface-2 p-3">
+                    <span className="font-semibold" lang="es">{regimen.label}</span>
+                    <span className="text-xs text-muted" lang="es">{[regimen.drug, regimen.route].filter(Boolean).join(' · ')}</span>
+                    <span className="mt-2 flex flex-wrap gap-2">
+                      <button type="button" className="btn-ghost min-h-[44px]" aria-expanded={openRegimen === regimen.id} onClick={() => setOpenRegimen(openRegimen === regimen.id ? null : regimen.id)} data-testid={`fast-acute-${regimen.id}`}>{openRegimen === regimen.id ? c.acuteClose : c.acuteInline}</button>
+                      <Link to={`/acute-medications?regimen=${encodeURIComponent(regimen.id)}`} className="btn-ghost min-h-[44px]">{c.acuteOpen}</Link>
+                    </span>
+                  </div>
+                </li>))}
+              </ul>
+              {openRegimen && <div data-testid="fast-acute-inline"><AcuteMedications key={openRegimen} initialRegimen={openRegimen} embedded /></div>}
+            </section>
+          )}
+          {families.length > 0 && (
+            <section aria-labelledby="fast-families" className="space-y-2 rounded-2xl border border-border p-4" data-testid="fast-families">
+              <h2 id="fast-families" className="text-sm font-bold uppercase text-muted">{c.familyTitle}</h2>
+              <ul className="space-y-2 text-sm">{families.map(family => (
+                <li key={family.id} data-testid={`fast-family-${family.id}`} data-status={family.status} className={`rounded-xl border p-3 ${family.status === 'blocked_draft' ? 'border-warn' : 'border-border'}`}>
+                  <p className="font-semibold" lang="es">{family.name}</p>
+                  <p role={family.status === 'blocked_draft' ? 'alert' : undefined}>{family.status === 'blocked_draft' ? c.familyBlocked : c.familyReference}</p>
+                  {family.module && <p className="text-xs text-muted">{c.familyModule}: <code>{family.module}</code></p>}
+                </li>))}
+              </ul>
             </section>
           )}
           <section aria-labelledby="fast-engine" className="space-y-3 rounded-2xl border border-border p-4" data-testid="fast-engine">
