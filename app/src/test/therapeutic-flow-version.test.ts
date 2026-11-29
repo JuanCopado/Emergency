@@ -41,8 +41,12 @@ it('blocked or absent response preserves draft and does not manufacture a propos
 it('a late reviewed calculation cannot overwrite a treatment edit or changed episode',()=>{
   const {request,response}=fixture();const original=request.note;
   original.therapeutic_plan=response.plan!;
+  original.complementary_tests={laboratory:[],blood_gas:[],ecg:[],imaging:[],microbiology:[],other:[]};
   const snapshot=noteRequestSnapshot(original);
-  const calculated=structuredClone(original);calculated.clinician_validation.reviewed=false;
+  const calculated=structuredClone(original);calculated.clinician_validation={...original.clinician_validation,reviewed:false,reviewed_at:null,
+    changes_made:'Reviewed derived calculation added; prior therapeutic context requires review again.'};
+  calculated.complementary_tests.other.push({kind:'calculated_result',time_label:null,provenance:'clinician_entry',source_reference:'synthetic-derived',official_report:null,
+    ai_interpretation:null,findings:'DERIVED SYNTHETIC',impression:null,limitations:[],privacy_checked:false,burned_in_identifiers_checked:false});
   const edited=structuredClone(original);edited.therapeutic_plan!.sections.medications='SYNTHETIC_DOCTOR_EDIT';
   expect(applyReviewedTestNote(edited,snapshot,{blocked:false,note:calculated})).toBeNull();
   const moved=structuredClone(original);moved.encounter.encounter_id='OTHER_EPISODE';
@@ -50,4 +54,8 @@ it('a late reviewed calculation cannot overwrite a treatment edit or changed epi
   const accepted=applyReviewedTestNote(original,snapshot,{blocked:false,note:calculated})!;
   expect(accepted.clinician_validation.reviewed).toBe(false);
   expect(original.clinician_validation.reviewed).toBe(true);
+  const wrong=structuredClone(calculated);wrong.history.chief_complaint='SYNTHETIC_UNRELATED_CHANGE';
+  expect(applyReviewedTestNote(original,snapshot,{blocked:false,note:wrong})).toBeNull();
+  const wrongReset=structuredClone(calculated);wrongReset.clinician_validation.changes_made='Unrelated reset';
+  expect(applyReviewedTestNote(original,snapshot,{blocked:false,note:wrongReset})).toBeNull();
 });
