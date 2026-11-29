@@ -1,4 +1,5 @@
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import { rememberFastText } from '../lib/caseMemory';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -16,7 +17,8 @@ const ok = (value: unknown) => ({ ok: true, json: async () => value }) as Respon
 
 async function open(q: string) {
   await i18n.changeLanguage('es');
-  render(<MemoryRouter initialEntries={[`/fast?q=${encodeURIComponent(q)}`]}><Routes><Route path="/fast" element={<Fast />} /><Route path="*" element={<div />} /></Routes></MemoryRouter>);
+  rememberFastText(q);
+  render(<MemoryRouter initialEntries={['/fast']}><Routes><Route path="/fast" element={<Fast />} /><Route path="*" element={<div />} /></Routes></MemoryRouter>);
 }
 
 describe('FAST accepted acute contracts and families', () => {

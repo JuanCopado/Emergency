@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useScopedSearchParams } from '../lib/useScopedSearchParams';
+import { clearCaseHandoff, peekCaseHandoff } from '../lib/caseMemory';
 import { ClinicalText } from '../components/ClinicalText';
 import { DraftBanner } from '../components/DraftBanner';
 import { Icon } from '../components/Icon';
@@ -41,7 +42,11 @@ function initialDose(drug: Drug): string {
 export default function Calculator({ initial, embedded = false }: { initial?: { drug?: string; weight?: string; dose?: string }; embedded?: boolean } = {}) {
   const { t } = useTranslation();
   const f = useFormat();
-  const [params, setParams] = useScopedSearchParams(embedded, { ...(initial?.drug ? { drug: initial.drug } : {}), ...(initial?.weight ? { weight: initial.weight } : {}), ...(initial?.dose ? { dose: initial.dose } : {}) });
+  // Weight handed over from FAST arrives through memory and stays in this screen's own state, never in the URL.
+  const [handoff] = useState(() => (embedded ? null : peekCaseHandoff('calculator')));
+  useEffect(() => { if (handoff) clearCaseHandoff(); }, [handoff]);
+  const seed = handoff ? { ...(handoff.drug ? { drug: handoff.drug } : {}), ...(handoff.weightKg !== undefined ? { weight: String(handoff.weightKg) } : {}) } : { ...(initial?.drug ? { drug: initial.drug } : {}), ...(initial?.weight ? { weight: initial.weight } : {}), ...(initial?.dose ? { dose: initial.dose } : {}) };
+  const [params, setParams] = useScopedSearchParams(embedded || Boolean(handoff), seed);
 
   const initialDrug = getDrug(params.get('drug')) ?? getDrug('norepinephrine') ?? (drugs[0] as Drug);
   const [drugId, setDrugId] = useState(initialDrug.id);

@@ -1,4 +1,5 @@
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import { rememberFastText } from '../lib/caseMemory';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -19,7 +20,8 @@ const stubFetch = () => vi.spyOn(globalThis, 'fetch').mockImplementation(async (
 function Where() { const l = useLocation(); return <span data-testid="where">{l.pathname}{l.search}</span>; }
 async function open(q: string) {
   await i18n.changeLanguage('es');
-  render(<MemoryRouter initialEntries={[`/fast?q=${encodeURIComponent(q)}`]}><SettingsProvider><Where /><Routes><Route path="/fast" element={<Fast />} /><Route path="*" element={<div />} /></Routes></SettingsProvider></MemoryRouter>);
+  rememberFastText(q);
+  render(<MemoryRouter initialEntries={['/fast']}><SettingsProvider><Where /><Routes><Route path="/fast" element={<Fast />} /><Route path="*" element={<div />} /></Routes></SettingsProvider></MemoryRouter>);
 }
 
 describe('FAST inline existing calculators', () => {

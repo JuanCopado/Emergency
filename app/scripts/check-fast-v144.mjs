@@ -5,14 +5,19 @@ import { withClinicalApp } from './functional-harness.mjs';
 // the existing calculators named by the text open inline, detected data pre-fills only numeric boxes,
 // a written dose reaches the calculator only after explicit confirmation, and no screen touches the FAST URL.
 const report = { journeys: [], errors: [] };
-const fastUrl = (base, text) => `${base}/fast?q=${encodeURIComponent(text)}`;
+// The text is typed into the box, as a physician would: it never goes through the address bar.
+const openFast = async (page, base, text) => {
+  await page.goto(`${base}/fast`);
+  await page.getByTestId('fast-input').fill(text);
+  await page.getByTestId('fast-input').press('Enter');
+};
 
 await withClinicalApp(async ({ page, base, browser }) => {
   report.browser = browser.version();
   page.on('pageerror', error => report.errors.push(error.message));
 
   // 1. Infusion calculator: drug and weight from the text, dose only after confirmation, result from the engine.
-  await page.goto(fastUrl(base, 'perfusion de noradrenalina 70 kg 0.1 mcg/kg/min'));
+  await openFast(page, base, 'perfusion de noradrenalina 70 kg 0.1 mcg/kg/min');
   await page.getByTestId('fast-dose').waitFor();
   await page.getByTestId('fast-inline-calc:norepinephrine').click();
   const calculator = page.getByTestId('fast-inline-open');
@@ -23,12 +28,11 @@ await withClinicalApp(async ({ page, base, browser }) => {
   await calculator.locator('input[value="0.1"]').first().waitFor();
   const rate = await calculator.getByTestId('rate-display').innerText();
   assert.match(rate, /\d/);
-  assert.match(page.url(), /\/fast\?q=/);
-  assert.equal(page.url().includes('weight='), false, 'host URL untouched');
+  assert.equal(new URL(page.url()).search, '', 'the address bar carries no case data');
   report.journeys.push({ id: 'infusion-calculator', dose_confirmed: 'PASS', rate });
 
   // 2. Accepted acute contract opened inline with the detected weight; confirmations stay unset.
-  await page.goto(fastUrl(base, 'cetoacidosis 70 kg'));
+  await openFast(page, base, 'cetoacidosis 70 kg');
   await page.getByTestId('fast-acute').waitFor();
   await page.getByTestId('fast-acute-insulin-dka').click();
   const acute = page.getByTestId('fast-acute-inline');
@@ -41,17 +45,16 @@ await withClinicalApp(async ({ page, base, browser }) => {
   report.journeys.push({ id: 'acute-contract', weight_prefilled: 'PASS', confirmations_unset: 'PASS' });
 
   // 3. Clinical score opened inline from the real catalogue.
-  await page.goto(fastUrl(base, 'calcular CURB-65'));
+  await openFast(page, base, 'calcular CURB-65');
   await page.getByTestId('fast-inline-score:curb65').click();
   const score = page.getByTestId('fast-inline-open');
   await score.getByRole('heading', { name: 'CURB-65' }).waitFor();
   assert.equal(await score.locator('[data-field]').count() > 0, true);
-  assert.match(page.url(), /\/fast\?q=/);
-  assert.equal(page.url().includes('score='), false, 'host URL untouched');
+  assert.equal(new URL(page.url()).search, '', 'host URL untouched');
   report.journeys.push({ id: 'clinical-score', inline: 'PASS' });
 
   // 4. Pediatric catalogue: drug chosen from the text, age in months and weight pre-filled after the physician picks the regimen.
-  await page.goto(fastUrl(base, 'amoxicilina 18 meses 11 kg'));
+  await openFast(page, base, 'amoxicilina 18 meses 11 kg');
   await page.getByTestId('fast-inline-ped:amoxicillin').click();
   const pediatric = page.getByTestId('fast-inline-open');
   const regimen = pediatric.getByRole('combobox').nth(1);
@@ -65,10 +68,10 @@ await withClinicalApp(async ({ page, base, browser }) => {
 
   // 5. Aliases in four languages reach the same calculator; drafts stay blocked.
   for (const text of ['去甲肾上腺素输注', 'perfusão de noradrenalina', 'noradrenaline infusion']) {
-    await page.goto(fastUrl(base, text));
+    await openFast(page, base, text);
     await page.getByTestId('fast-inline-calc:norepinephrine').waitFor();
   }
-  await page.goto(fastUrl(base, 'EAP con disnea'));
+  await openFast(page, base, 'EAP con disnea');
   const blocked = page.getByTestId('fast-family-FAM-09-EAP-ACUTE-PULMONARY-EDEMA');
   await blocked.waitFor();
   assert.match(await blocked.innerText(), /FAST_FAMILY_DRAFT_NOT_ADMITTED/);

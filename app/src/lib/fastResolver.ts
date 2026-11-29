@@ -7,13 +7,15 @@ import { drugs, isWeightBased } from '../data';
 import procedures from '../data/generatedProcedures.json';
 import type { Drug } from '../data/schema';
 import { spokenUnits } from './fastSpoken';
+import { buildNoteHandoff } from './fastHandoff';
+import type { CaseHandoff } from './caseMemory';
 
 export type FastKind = 'infusion' | 'drug' | 'therapy' | 'tests' | 'procedure' | 'search';
 export type FastMissing = 'weight' | 'drug' | 'diagnosis';
 export type FastAmbiguity = 'drug' | 'weight' | 'age' | 'dose';
 /** A rate dose written in the text, with its unit as written (normalised). It is only a candidate until the physician confirms it. */
 export type FastDose = { value: number; unit: string };
-export type FastDestination = { kind: FastKind; to: string; label: string };
+export type FastDestination = { kind: FastKind; to: string; label: string; handoff?: CaseHandoff };
 export type FastResolution = {
   query: string;
   empty: boolean;
@@ -151,22 +153,22 @@ export function resolveFast(input: string): FastResolution {
 
   if (TESTS.test(text)) destinations.push({ kind: 'tests', to: '/clinical-note?tab=mcdt', label: 'anion-gap' });
   if (THERAPY.test(text) && positive(text, THERAPY).length > 0) {
-    destinations.push({ kind: 'therapy', to: `/clinical-note?tab=plan&fast=${encodeURIComponent(query)}`, label: 'therapy' });
+    // Patient data never goes in the address bar: the destination carries only the tab and the data travels in memory.
+    destinations.push({ kind: 'therapy', to: '/clinical-note?tab=plan', label: 'therapy', handoff: buildNoteHandoff(query, { ageYears: ageValue, ageMonths: ageMonthsValue, weightKg: weightValue, allergens: allergens(text), ambiguities, negated }) });
   }
   if (drug) {
-    const params = new URLSearchParams({ drug: drug.id });
-    if (weightValue !== null && !ambiguities.includes('weight')) params.set('weight', String(weightValue));
+    const calcHandoff: CaseHandoff = { target: 'calculator', drug: drug.id, ...(weightValue !== null && !ambiguities.includes('weight') && !negated.includes('weight') ? { weightKg: weightValue } : {}) };
     if (wantsInfusion) {
-      destinations.unshift({ kind: 'infusion', to: `/calculator?${params}`, label: drug.name });
+      destinations.unshift({ kind: 'infusion', to: `/calculator?drug=${encodeURIComponent(drug.id)}`, label: drug.name, handoff: calcHandoff });
       if (isWeightBased(drug) && (weightValue === null || ambiguities.includes('weight'))) missing.push('weight');
     } else {
       destinations.push({ kind: 'drug', to: `/drugs/${drug.id}`, label: drug.name });
-      destinations.push({ kind: 'infusion', to: `/calculator?${params}`, label: drug.name });
+      destinations.push({ kind: 'infusion', to: `/calculator?drug=${encodeURIComponent(drug.id)}`, label: drug.name, handoff: calcHandoff });
     }
   } else if (wantsInfusion && !matched.length) {
     missing.push('drug');
   }
   for (const row of procedureMatches(text)) destinations.push({ kind: 'procedure', to: `/procedures/${row.id}`, label: row.name });
-  if (!destinations.length) destinations.push({ kind: 'search', to: `/drugs?q=${encodeURIComponent(query)}`, label: query });
+  if (!destinations.length) destinations.push({ kind: 'search', to: '/drugs', label: query, handoff: { target: 'drugs', query } });
   return { ...base, drug: drug ? { id: drug.id, name: drug.name } : null, weightKg: weightValue, ageYears: ageValue, ageMonths: ageMonthsValue, doseMentioned, dose: doseCandidate.dose, allergyMentions: allergens(text), negated, ambiguities, missing, destinations };
 }

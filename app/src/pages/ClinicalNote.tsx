@@ -7,7 +7,7 @@ import { parseFiniteDecimal, formatCanonicalNumber } from '../lib/format';
 import { useFormat } from '../lib/useFormat';
 import TherapeuticPlanPanel from '../clinical-note/TherapeuticPlanPanel';
 import GuidelineLifecycle from '../clinical-note/GuidelineLifecycle';
-import { readNoteHandoff } from '../lib/fastHandoff';
+import { clearCaseHandoff, peekCaseHandoff } from '../lib/caseMemory';
 import { EMPTY_FLOW_PREP, flowPrepCheck, type FlowDiagnosisStatus, type FlowPrep, type FlowResult, type InfusionPatch, mergeInfusionPatch } from '../clinical-note/TherapeuticFlowPanel';
 import type { TherapyPreview } from '../clinical-note/TherapeuticPlanPanel';
 import TestsCalculationPanel, { type TestsCalcState } from '../clinical-note/TestsCalculationPanel';
@@ -135,19 +135,23 @@ function ClinicalNoteEditor(){
  const tabsNav=useRef<HTMLElement>(null);
  // Keep the active tab visible in the horizontally scrollable bar (small screens, deep links).
  useEffect(()=>{const active=tabsNav.current?.querySelector('[aria-current="page"]') as HTMLElement|null;active?.scrollIntoView?.({inline:'center',block:'nearest'});},[tab]);
- const [searchParams]=useSearchParams();
+ const [searchParams,setSearchParams]=useSearchParams();
  // Deep link from the home (?tab=mcdt): opens the requested tab once, only for known tabs.
  useEffect(()=>{const wanted=searchParams.get('tab');if(wanted&&tabs.some(([id])=>id===wanted)) setTab(wanted as NoteTab);},[]); // eslint-disable-line react-hooks/exhaustive-deps
  // FAST hand-off (?fast=): only pre-fills the editable request; it never runs the flow or sets a diagnosis.
  useEffect(()=>{
-   const fast=searchParams.get('fast');
-   if(!fast) return;
-   setFlowQuery(fast.slice(0,400));
-   // Written in FAST: fills only empty fields; allergens stay marked as unconfirmed and the allergy review stays with the physician.
-   const handoff=readNoteHandoff(searchParams);
-   if(handoff.age&&!age.trim()){setAge(String(handoff.age.value));setAgeUnit(handoff.age.unit);}
-   if(handoff.weightKg!==undefined&&!therapyWeight.trim()) setTherapyWeight(String(handoff.weightKg));
-   if(handoff.allergens.length&&!allergies.trim()) setAllergies(handoff.allergens.map(allergen=>`${allergen} [?]`).join('\n'));
+   // Written in FAST: arrives through memory, fills only empty fields; allergens stay marked as unconfirmed and the
+   // allergy review stays with the physician. Nothing patient-related is read from, or left in, the address bar.
+   const handoff=peekCaseHandoff('note');
+   if(handoff){
+     setFlowQuery(handoff.query.slice(0,400));
+     if(handoff.age&&!age.trim()){setAge(String(handoff.age.value));setAgeUnit(handoff.age.unit);}
+     if(handoff.weightKg!==undefined&&!therapyWeight.trim()) setTherapyWeight(String(handoff.weightKg));
+     if(handoff.allergens.length&&!allergies.trim()) setAllergies(handoff.allergens.map((allergen:string)=>`${allergen} [?]`).join('\n'));
+     clearCaseHandoff();
+   }
+   // An old link that still carries case data is neutralised: only the tab is kept.
+   if([...searchParams.keys()].some(key=>key!=='tab')){const tab=searchParams.get('tab');setSearchParams(tab?{tab}:{},{replace:true});}
  },[]); // eslint-disable-line react-hooks/exhaustive-deps
  const workspaceCopy=useTextWorkspaceCopy();
  const [workspaceText]=useNoteDraftField('workspaceText'); const [workspaceFinal]=useNoteDraftField('workspaceFinal');

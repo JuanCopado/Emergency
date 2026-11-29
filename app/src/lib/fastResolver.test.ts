@@ -18,7 +18,9 @@ describe('FAST resolver (routing only)', () => {
     expect(r.missing).toEqual([]);
     expect(r.destinations[0]).toMatchObject({ kind: 'infusion' });
     expect(r.destinations[0]?.to).toContain(`drug=${weightBased?.id}`);
-    expect(r.destinations[0]?.to).toContain('weight=80');
+    expect(r.destinations[0]?.to).toBe('/calculator?drug=norepinephrine');
+    expect(r.destinations[0]?.to).not.toContain('weight');
+    expect(r.destinations[0]?.handoff).toEqual({ target: 'calculator', drug: 'norepinephrine', weightKg: 80 });
     expect(r.destinations[0]?.to).not.toContain('dose=');
   });
 
@@ -53,13 +55,14 @@ describe('FAST resolver (routing only)', () => {
   it('routes the anion gap to the tests tab and a recognised condition to the therapy flow', () => {
     expect(resolveFast('calcular anion gap').destinations[0]).toMatchObject({ kind: 'tests', to: '/clinical-note?tab=mcdt' });
     const therapy = resolveFast('perfusión de isoprenalina en bav completo').destinations.find(d => d.kind === 'therapy');
-    expect(therapy?.to).toContain('/clinical-note?tab=plan&fast=');
+    expect(therapy?.to).toBe('/clinical-note?tab=plan');
+    expect(therapy?.handoff?.target).toBe('note');
     expect(resolveFast('no bav completo').destinations.some(d => d.kind === 'therapy')).toBe(false);
   });
 
   it('lists procedure matches as options and falls back to the drug search', () => {
     expect(resolveFast('cardioversión').destinations.some(d => d.kind === 'procedure')).toBe(true);
-    expect(resolveFast('zzzzzz').destinations).toEqual([{ kind: 'search', to: '/drugs?q=zzzzzz', label: 'zzzzzz' }]);
+    expect(resolveFast('zzzzzz').destinations).toEqual([{ kind: 'search', to: '/drugs', label: 'zzzzzz', handoff: { target: 'drugs', query: 'zzzzzz' } }]);
   });
 
   it('flags two different drugs as ambiguous and applies neither', () => {

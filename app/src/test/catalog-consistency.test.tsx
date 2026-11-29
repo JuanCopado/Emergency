@@ -1,3 +1,4 @@
+import { setCaseHandoff } from '../lib/caseMemory';
 import referencesChrome from '../pages/referencesChrome.locales.json';
 import { fireEvent, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
@@ -14,7 +15,8 @@ function LocationRecord() {
 }
 
 it('resets only drug search filters, preserves unrelated URL context and restores focus', async () => {
-  await renderAt('/drugs?q=zzzz-no-result-synthetic&category=icu-sedation-analgesia&dose=fixed&keep=1', [
+  setCaseHandoff({ target: 'drugs', query: 'zzzz-no-result-synthetic' });
+  await renderAt('/drugs?category=icu-sedation-analgesia&dose=fixed&keep=1', [
     { path: '/drugs', element: <><DrugList /><LocationRecord /></> },
   ], 'es');
   const input = screen.getByRole('searchbox');

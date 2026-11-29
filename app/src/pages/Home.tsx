@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { setCaseHandoff } from '../lib/caseMemory';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Icon, type IconName } from '../components/Icon';
@@ -40,7 +41,8 @@ export default function Home() {
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (composing.current) return;
-    navigate(q.trim() ? `/drugs?q=${encodeURIComponent(q.trim())}` : '/drugs');
+    setCaseHandoff(q.trim() ? { target: 'drugs', query: q.trim() } : undefined);
+    navigate('/drugs');
   };
   return (
     <div className={`space-y-8${clinicalMinimal ? ' clinical-minimal-preview' : ''}`}>

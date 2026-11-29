@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { noteHandoffQuery } from '../lib/fastHandoff';
+import { buildNoteHandoff } from '../lib/fastHandoff';
+import { recallFastText, rememberFastText, setCaseHandoff } from '../lib/caseMemory';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router-dom';
 import copy from './fastCopy.locales.json';
@@ -41,9 +42,11 @@ export default function Fast() {
   const [engineBusy, setEngineBusy] = useState(false);
   const [engineError, setEngineError] = useState(false);
   const [engine, setEngine] = useState<{ query: string; response: TherapeuticFlowResponse } | null>(null);
+  // The text written or dictated stays in memory: it is never put in the address bar (browser history).
   const [params, setParams] = useSearchParams();
-  const submitted = params.get('q') ?? '';
+  const [submitted, setSubmitted] = useState(() => recallFastText());
   const [draft, setDraft] = useState(submitted);
+  useEffect(() => { if (params.size > 0) setParams({}, { replace: true }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const resolution = useMemo(() => resolveFast(submitted), [submitted]);
   const fill = (template: string, values: Record<string, string | number>) => template.replace(/\{\{(\w+)\}\}/g, (_, key: string) => String(values[key] ?? ''));
   const items = (keys: string[]) => keys.map(key => c.fields[key as keyof Copy['fields']] ?? key).join(', ');
@@ -75,7 +78,9 @@ export default function Fast() {
     setOpenRegimen(null);
     setOpenInline(null);
     setDoseConfirmed(false);
-    setParams(draft.trim() ? { q: draft.trim() } : {}, { replace: true });
+    const text = draft.trim();
+    rememberFastText(text);
+    setSubmitted(text);
     setFromVoice(false);
     setVoiceConfirmed(false);
   };
@@ -238,7 +243,7 @@ export default function Fast() {
             <ul className="mt-2 grid gap-2 sm:grid-cols-2">
               {resolution.destinations.map(d => (
                 <li key={`${d.kind}:${d.to}`}>
-                  <Link to={d.to} className="flex min-h-[56px] flex-col justify-center rounded-2xl border border-border bg-surface-2 p-3 hover:border-primary" data-testid={`fast-dest-${d.kind}`}>
+                  <Link to={d.to} onClick={() => setCaseHandoff(d.handoff)} className="flex min-h-[56px] flex-col justify-center rounded-2xl border border-border bg-surface-2 p-3 hover:border-primary" data-testid={`fast-dest-${d.kind}`}>
                     <span className="font-semibold">{c.kind[d.kind]}</span>
                     {d.kind !== 'tests' && d.kind !== 'therapy' && <span className="text-xs text-muted" lang="es">{d.label}</span>}
                   </Link>
@@ -281,7 +286,7 @@ function EngineResult({ response, c, therapyCopy, locale, query }: { response: T
       {(flow.missing?.length ?? 0) > 0 && (<div><p className="font-semibold">{c.engineMissing}</p><ul className="list-disc pl-5">{flow.missing?.map(item => <li key={`${item.code}-${item.field}`}>{item.message}</li>)}</ul></div>)}
       {(flow.alerts?.length ?? 0) > 0 && (<div><p className="font-semibold">{c.engineAlerts}</p><FlowAlertList alerts={flow.alerts ?? []} c={therapyCopy} /></div>)}
       <p className="text-xs text-muted">{c.engineTesting}</p>
-      {!response.blocked && <Link to={noteHandoffQuery(query, resolveFast(query))} className="inline-flex min-h-[44px] items-center underline" data-testid="fast-engine-continue">{c.engineContinue}</Link>}
+      {!response.blocked && <Link to="/clinical-note?tab=plan" onClick={() => { const read = resolveFast(query); setCaseHandoff(buildNoteHandoff(query, { ageYears: read.ageYears, ageMonths: read.ageMonths, weightKg: read.weightKg, allergens: read.allergyMentions, ambiguities: read.ambiguities, negated: read.negated })); }} className="inline-flex min-h-[44px] items-center underline" data-testid="fast-engine-continue">{c.engineContinue}</Link>}
     </div>
   );
 }

@@ -1,7 +1,8 @@
+import { clearCaseHandoff, peekCaseHandoff } from '../lib/caseMemory';
 import { fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useLocation } from 'react-router-dom';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import Home from '../pages/Home';
 import { renderAt } from './render';
 
@@ -13,6 +14,8 @@ function SearchDestination() {
 beforeEach(() => {
   localStorage.clear();
 });
+
+afterEach(() => clearCaseHandoff());
 
 describe('Clinical Minimal home opt-in', () => {
   it('keeps the default home with one heading, its search and no scene illustration', async () => {
@@ -50,8 +53,8 @@ describe('Clinical Minimal home opt-in', () => {
     await user.keyboard('{Enter}');
     const destination = new URL((await screen.findByLabelText('Search destination')).textContent!, 'https://emergency.test');
     expect(destination.pathname).toBe('/drugs');
-    expect([...destination.searchParams.keys()]).toEqual(['q']);
-    expect(destination.searchParams.get('q')).toBe(query);
+    expect([...destination.searchParams.keys()]).toEqual([]);
+    expect(peekCaseHandoff('drugs')?.query).toBe(query);
     expect(destination.hash).toBe('');
     expect(within(screen.getByRole('main')).queryByRole('img')).not.toBeInTheDocument();
   });
@@ -119,8 +122,8 @@ describe('Accessible home search', () => {
     await user.keyboard('{Enter}');
     const destination = new URL(screen.getByLabelText('Search destination').textContent!, 'https://emergency.test');
     expect(destination.pathname).toBe('/drugs');
-    expect([...destination.searchParams.keys()]).toEqual(['q']);
-    expect(destination.searchParams.get('q')).toBe('reserved & / ?');
+    expect([...destination.searchParams.keys()]).toEqual([]);
+    expect(peekCaseHandoff('drugs')?.query).toBe('reserved & / ?');
   });
 
   it('does not clear or submit the Chinese input while IME composition is active', async () => {
@@ -140,7 +143,8 @@ describe('Accessible home search', () => {
     await user.keyboard('{Enter}');
     const destination = new URL(screen.getByLabelText('Search destination').textContent!, 'https://emergency.test');
     expect(destination.pathname).toBe('/drugs');
-    expect(destination.searchParams.get('q')).toBe('中文测试');
+    expect([...destination.searchParams.keys()]).toEqual([]);
+    expect(peekCaseHandoff('drugs')?.query).toBe('中文测试');
   });
 
   it('prevents the native isComposing and legacy229 Enter cases even without an active React composition ref', async () => {

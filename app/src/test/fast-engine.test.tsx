@@ -1,4 +1,5 @@
 import { render, screen, waitFor } from '@testing-library/react';
+import { rememberFastText } from '../lib/caseMemory';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -24,11 +25,12 @@ const blocked = { blocked: true, issues: [{ severity: 'STOP', code: 'FLOW_DIAGNO
 
 async function open(q: string) {
   await i18n.changeLanguage('es');
-  render(<MemoryRouter initialEntries={[`/fast?q=${encodeURIComponent(q)}`]}><Routes><Route path="/fast" element={<Fast />} /><Route path="*" element={<div />} /></Routes></MemoryRouter>);
+  rememberFastText(q);
+  render(<MemoryRouter initialEntries={['/fast']}><Routes><Route path="/fast" element={<Fast />} /><Route path="*" element={<div />} /></Routes></MemoryRouter>);
 }
 
 describe('FAST direct engine response', () => {
-  beforeEach(() => { calls.length = 0; });
+  beforeEach(() => { calls.length = 0; rememberFastText(''); });
 
   it('does not query the engine until privacy is confirmed, and sends no dose, weight or diagnosis of its own', async () => {
     generate.resolves(ok);
@@ -49,7 +51,7 @@ describe('FAST direct engine response', () => {
     expect(proposalView.textContent).toContain('SYNTHETIC_AMPOULE');
     expect(screen.getByText('SYNTHETIC_MISSING')).toBeTruthy();
     expect(screen.getByText('SYNTHETIC_ALERT')).toBeTruthy();
-    expect((screen.getByTestId('fast-engine-continue') as HTMLAnchorElement).getAttribute('href')).toContain('/clinical-note?tab=plan&fast=');
+    expect((screen.getByTestId('fast-engine-continue') as HTMLAnchorElement).getAttribute('href')).toBe('/clinical-note?tab=plan');
   });
 
   it('shows the coded block and no proposal when the service refuses', async () => {

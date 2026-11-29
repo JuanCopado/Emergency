@@ -1,4 +1,5 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { clearCaseHandoff, peekCaseHandoff } from '../lib/caseMemory';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import { Link } from 'react-router-dom';
@@ -17,7 +18,12 @@ export default function DrugList() {
   const ui = useClinicalUi();
   const searchRef = useRef<HTMLInputElement>(null);
   const [params, setParams] = useSearchParams();
-  const q = params.get('q') ?? '';
+  // The search text is the physician's own writing: it stays in memory, never in the address bar.
+  const [q, setQ] = useState(() => peekCaseHandoff('drugs')?.query ?? '');
+  useEffect(() => {
+    clearCaseHandoff();
+    if (params.has('q')) { const next = new URLSearchParams(params); next.delete('q'); setParams(next, { replace: true }); }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const categoryParam = params.get('category') ?? 'all';
   const category = (CATEGORIES as readonly string[]).includes(categoryParam) ? categoryParam : 'all';
   const doseParam = params.get('dose');
@@ -59,7 +65,7 @@ export default function DrugList() {
             className="input pl-10"
             value={q}
             placeholder={t('search.placeholder')}
-            onChange={(e) => update('q', e.target.value)}
+            onChange={(e) => setQ(e.target.value)}
             autoComplete="off"
           />
         </div>
@@ -108,6 +114,7 @@ export default function DrugList() {
           onReset={() => {
             const next = new URLSearchParams(params);
             ['q', 'category', 'dose'].forEach(key => next.delete(key));
+            setQ('');
             setParams(next, { replace: true });
             searchRef.current?.focus();
           }}

@@ -1,3 +1,4 @@
+import { rememberFastText } from '../lib/caseMemory';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -26,6 +27,7 @@ function install(mode: 'ok' | 'language' | 'silent', local = true) {
   return instances;
 }
 async function open(path = '/fast') {
+  rememberFastText('');
   await i18n.changeLanguage('es');
   return render(<MemoryRouter initialEntries={[path]}><Routes><Route path="/fast" element={<Fast />} /></Routes></MemoryRouter>);
 }

@@ -22,9 +22,14 @@ const textOf = (path, format) => {
 await withClinicalApp(async ({ page, base, browser }) => {
   report.browser = browser.version();
   page.on('pageerror', error => report.errors.push(error.message));
+  // Every address the browser visits (what reaches the history) is recorded and checked at the end.
+  const visited = [];
+  page.on('framenavigated', frame => { if (frame === page.mainFrame()) visited.push(frame.url()); });
 
   // 1. FAST: direct answer from the existing engine, then continue into the note without retyping.
-  await page.goto(`${base}/fast?q=${encodeURIComponent('70 años 80 kg alérgico a penicilina perfusión de isoprenalina bloqueo av completo')}`);
+  await page.goto(`${base}/fast`);
+  await page.getByTestId('fast-input').fill('70 años 80 kg alérgico a penicilina perfusión de isoprenalina bloqueo av completo');
+  await page.getByTestId('fast-input').press('Enter');
   await page.getByRole('checkbox', { name: /no contiene datos identificativos/ }).check();
   await page.getByTestId('fast-engine-run').click();
   await page.getByTestId('fast-engine-continue').waitFor().catch(async () => { console.log((await page.locator('main').innerText()).slice(0, 1200)); throw new Error('no continue link'); });
@@ -131,13 +136,20 @@ await withClinicalApp(async ({ page, base, browser }) => {
   report.journeys.push({ id: 'export-read-back', json: 'PASS', professional_docx: 'PASS', patient_pdf: 'PASS', full_docx: 'PASS' });
 
   // Second synthetic case: pediatric anaphylaxis, FAST opens the accepted age-band contract with the written age and weight.
-  await page.goto(`${base}/fast?q=${encodeURIComponent('anafilaxia niño de 8 años 26 kg')}`);
+  await page.goto(`${base}/fast`);
+  await page.getByTestId('fast-input').fill('anafilaxia niño de 8 años 26 kg');
+  await page.getByTestId('fast-input').press('Enter');
   await page.getByTestId('fast-acute').waitFor();
   await page.getByTestId('fast-acute-anaphylaxis-6to12').click();
   const acute = page.getByTestId('fast-acute-inline');
   await acute.locator('[data-field="age_months"]').waitFor();
   assert.equal(await acute.locator('[data-field="age_months"]').inputValue(), '', 'age in months is never derived from the age in years');
   assert.equal((await acute.locator('select[data-field]').evaluateAll(fields => fields.map(field => field.value))).every(value => value === ''), true, 'no confirmation pre-filled');
+  // Privacy: neither the text, nor age, weight or allergen reached the address bar at any step.
+  const leaks = visited.filter(url => /[?&](q|fast|weight|age|age_unit|allergy|dose)=/.test(url) || /penicilina|isoprenalina|alerg|anafilaxia|80%20kg|26/i.test(decodeURIComponent(new URL(url).search)));
+  assert.deepEqual(leaks, [], 'case data in the address bar');
+  assert.ok(visited.length >= 3, 'the journey navigated');
+  report.journeys.push({ id: 'no-case-data-in-urls', visited: visited.length, leaks: 0 });
   report.journeys.push({ id: 'fast-pediatric-anaphylaxis-contract', age_months_not_derived: 'PASS', confirmations_unset: 'PASS' });
 
   assert.deepEqual(report.errors, []);

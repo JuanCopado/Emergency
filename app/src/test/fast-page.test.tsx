@@ -1,3 +1,4 @@
+import { rememberFastText } from '../lib/caseMemory';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -8,28 +9,30 @@ import { drugs } from '../data';
 import Fast from '../pages/Fast';
 
 const weightBased = drugs.find(d => d.doseUnit.includes('/kg/'))!;
-async function open(path: string, lang = 'es') {
+async function open(text: string, lang = 'es') {
   await i18n.changeLanguage(lang);
-  return render(<MemoryRouter initialEntries={[path]}><Routes><Route path="/fast" element={<Fast />} /><Route path="*" element={<div>destination</div>} /></Routes></MemoryRouter>);
+  rememberFastText(text);
+  return render(<MemoryRouter initialEntries={['/fast']}><Routes><Route path="/fast" element={<Fast />} /><Route path="*" element={<div>destination</div>} /></Routes></MemoryRouter>);
 }
 
 describe('FAST page', () => {
   it('shows detected data and the calculator route without any dose', async () => {
-    await open(`/fast?q=${encodeURIComponent(`70 kg, perfusión de ${weightBased.name}`)}`);
+    await open(`70 kg, perfusión de ${weightBased.name}`);
     const result = screen.getByTestId('fast-result');
     expect(within(result).getByText('70 kg')).toBeTruthy();
     const link = within(result).getByTestId('fast-dest-infusion') as HTMLAnchorElement;
-    expect(link.getAttribute('href')).toContain('/calculator?');
+    expect(link.getAttribute('href')).toBe(`/calculator?drug=${weightBased.id}`);
+    expect(link.getAttribute('href')).not.toContain('weight=');
     expect(link.getAttribute('href')).not.toContain('dose=');
   });
 
   it('lists the missing weight instead of inventing one', async () => {
-    await open(`/fast?q=${encodeURIComponent(`perfusión de ${weightBased.name}`)}`);
+    await open(`perfusión de ${weightBased.name}`);
     expect(screen.getByText(/Peso en kg/)).toBeTruthy();
   });
 
   it('keeps a written dose out of the calculation and says so', async () => {
-    await open(`/fast?q=${encodeURIComponent(`${weightBased.name} 5 mcg/kg/min 70 kg perfusión`)}`);
+    await open(`${weightBased.name} 5 mcg/kg/min 70 kg perfusión`);
     expect(screen.getByRole('note').textContent).toMatch(/no se aplica/i);
   });
 
