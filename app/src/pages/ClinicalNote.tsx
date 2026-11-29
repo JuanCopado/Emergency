@@ -132,6 +132,8 @@ function ClinicalNoteEditor(){
  const [searchParams]=useSearchParams();
  // Deep link from the home (?tab=mcdt): opens the requested tab once, only for known tabs.
  useEffect(()=>{const wanted=searchParams.get('tab');if(wanted&&tabs.some(([id])=>id===wanted)) setTab(wanted as NoteTab);},[]); // eslint-disable-line react-hooks/exhaustive-deps
+ // FAST hand-off (?fast=): only pre-fills the editable request; it never runs the flow or sets a diagnosis.
+ useEffect(()=>{const fast=searchParams.get('fast');if(fast) setFlowQuery(fast.slice(0,400));},[]); // eslint-disable-line react-hooks/exhaustive-deps
  const workspaceCopy=useTextWorkspaceCopy();
  const [workspaceText]=useNoteDraftField('workspaceText'); const [workspaceFinal]=useNoteDraftField('workspaceFinal');
  const [age,setAge]=useNoteDraftField('age'); const [sex,setSex]=useNoteDraftField('sex');
