@@ -736,6 +736,122 @@
           "items": {
             "type": "string"
           }
+        },
+        "calculation_provenance": {
+          "type": "object",
+          "required": [
+            "calculator",
+            "value",
+            "unit",
+            "inputs",
+            "source",
+            "edited_fields",
+            "context_digest",
+            "calculator_revision",
+            "reviewed_at",
+            "calculation_token"
+          ],
+          "properties": {
+            "calculator": {
+              "type": "string",
+              "enum": [
+                "anion-gap"
+              ]
+            },
+            "value": {
+              "type": "number"
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "mmol/L"
+              ]
+            },
+            "inputs": {
+              "type": "object",
+              "required": [
+                "Na",
+                "Cl",
+                "HCO3"
+              ],
+              "properties": {
+                "Na": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "Cl": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "HCO3": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "additionalProperties": false
+            },
+            "source": {
+              "type": "object",
+              "required": [
+                "reference",
+                "time_label",
+                "provenance",
+                "sha256"
+              ],
+              "properties": {
+                "reference": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "time_label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "provenance": {
+                  "type": "string",
+                  "maxLength": 50000
+                },
+                "sha256": {
+                  "type": "string",
+                  "maxLength": 50000
+                }
+              },
+              "additionalProperties": false
+            },
+            "edited_fields": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Na",
+                  "Cl",
+                  "HCO3"
+                ]
+              },
+              "maxItems": 200
+            },
+            "context_digest": {
+              "type": "string",
+              "maxLength": 50000
+            },
+            "calculator_revision": {
+              "type": "string",
+              "maxLength": 50000
+            },
+            "reviewed_at": {
+              "type": "string",
+              "maxLength": 50000
+            },
+            "calculation_token": {
+              "type": "string",
+              "maxLength": 50000
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
@@ -1606,6 +1722,7 @@
                     "type": "string",
                     "enum": [
                       "recorded_acceptance",
+                      "recorded_calculation",
                       "pending_review"
                     ]
                   },

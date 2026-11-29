@@ -87,6 +87,35 @@ def prepare(payload):
     return {"blocked":False,"issues":issues,"candidate":candidate}
 
 
+def _findings(result):
+    return (f"DERIVED anion-gap = {result['value']:g} {result['unit']}. Reviewed inputs: "+
+        ", ".join(f"{k}={result['inputs'][k]:g} mmol/L" for k in KEYS)+
+        ". Canonical calculator revision: "+result["calculator_revision"]+". Edited/selected fields: "+(",".join(result["edited_fields"]) or "none"))
+
+
+def _source_reference(result):
+    return (result["source"]["reference"] or "sha256:"+result["source"]["sha256"])+";derived-sha256:"+_digest(result)
+
+
+def _limitations(result):
+    return ["Calculated arithmetic result, not a laboratory measurement or autonomous interpretation.",
+            "Original sample time not available." if result["source"]["time_label"] is None else "Original sample time label retained verbatim."]
+
+
+def trusted_calculation(report):
+    """Authenticate only this recorded calculation, never the final note."""
+    result=report.get("calculation_provenance")
+    if not isinstance(result,dict):return False
+    fields={"calculator","value","unit","inputs","source","edited_fields","context_digest","calculator_revision","reviewed_at","calculation_token"}
+    if set(result)!=fields or result.get("calculator")!="anion-gap":return False
+    unsigned={k:v for k,v in result.items() if k!="calculation_token"}
+    if not _valid_signature(result["calculation_token"],_sign("reviewed-test-result-v1",unsigned)) or result["calculator_revision"]!=revision():return False
+    return (report.get("kind")=="calculated_result" and report.get("provenance")=="clinician_entry"
+            and all(report.get(k) is None for k in ("official_report","ai_interpretation","impression"))
+            and report.get("findings")==_findings(result) and report.get("source_reference")==_source_reference(result)
+            and report.get("time_label")==result["source"]["time_label"] and report.get("limitations")==_limitations(result))
+
+
 def calculate(payload):
     note=payload.get("note");candidate=payload.get("candidate");review=payload.get("review")
     if not isinstance(note,dict) or not isinstance(candidate,dict):raise ValueError("structured note and signed candidates are required")
@@ -125,12 +154,10 @@ def calculate(payload):
     result["calculation_token"]=_sign("reviewed-test-result-v1",result)
     updated=deepcopy(note)
     source=candidate["source"]
-    result_ref=(source["reference"] or "sha256:"+source["sha256"])+";derived-sha256:"+_digest(result)
-    add_report(updated,"calculated_result","clinician_entry",official_report=None,
-        findings=f"DERIVED anion-gap = {value:g} {unit}. Reviewed inputs: "+", ".join(f"{k}={inputs[k]:g} mmol/L" for k in KEYS)+
-            ". Canonical calculator revision: "+candidate["calculator_revision"]+". Edited/selected fields: "+(",".join(edited) or "none"),
-        source_reference=result_ref,time_label=source["time_label"],privacy_checked=True,
-        limitations=["Calculated arithmetic result, not a laboratory measurement or autonomous interpretation.",
-            "Original sample time not available." if source["time_label"] is None else "Original sample time label retained verbatim."])
+    source_report=_report(note,candidate["report"])
+    report=add_report(updated,"calculated_result","clinician_entry",official_report=None,
+        findings=_findings(result),source_reference=_source_reference(result),time_label=source["time_label"],
+        privacy_checked=source_report.get("privacy_checked") is True,limitations=_limitations(result))
+    report["calculation_provenance"]=deepcopy(result)
     updated["clinician_validation"].update(reviewed=False,reviewed_at=None,changes_made="Reviewed derived calculation added; prior therapeutic context requires review again.")
     return {"blocked":False,"issues":[],"result":result,"note":updated}

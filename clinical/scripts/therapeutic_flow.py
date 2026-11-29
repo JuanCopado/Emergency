@@ -20,7 +20,7 @@ from therapeutic_source_events import read_events, review_revision
 def revision():
     dependencies = [Path(__file__), *(Path(__file__).with_name(name) for name in (
         "therapeutic_flow_profiles.py", "infusion_calculator.py", "pediatric_numbers.py",
-        "acute_medication_contracts.py", "therapeutic_source_events.py"))]
+        "acute_medication_contracts.py", "therapeutic_source_events.py", "therapeutic_test_calculations.py"))]
     return hashlib.sha256(b"\0".join(p.read_bytes() for p in dependencies) + registry_revision().encode()).hexdigest()
 
 
@@ -117,10 +117,12 @@ def test_context(note):
             receipt = report.get("acceptance_provenance") or {}
             current = {k:deepcopy(report.get(k, [] if k=="limitations" else None)) for k in fields}
             recorded = receipt.get("accepted") == current and bool(receipt.get("prepared_integrity_token"))
+            from therapeutic_test_calculations import trusted_calculation
+            calculation=trusted_calculation(report)
             result.append({"bucket": bucket, "index": index, "kind": report.get("kind", ""),
                 "source_reference": report.get("source_reference"), "time_label": report.get("time_label"),
                 "provenance": report.get("provenance", ""), "content": current,
-                "review_state": "recorded_acceptance" if recorded else "pending_review",
+                "review_state": "recorded_calculation" if calculation else ("recorded_acceptance" if recorded else "pending_review"),
                 "numeric_extraction": "not_performed", "final_note_attestation": False})
     return result
 
