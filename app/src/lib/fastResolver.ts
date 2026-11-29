@@ -25,6 +25,8 @@ export type FastResolution = {
   /** True when a dose-like quantity is written. It is shown but never applied. */
   doseMentioned: boolean;
   dose: FastDose | null;
+  /** Allergens named in the text ("alergico a salicilatos"); only shown for review, never recorded as a confirmed fact. */
+  allergyMentions: string[];
   negated: string[];
   ambiguities: FastAmbiguity[];
   missing: FastMissing[];
@@ -102,6 +104,13 @@ function singleDose(text: string): { dose: FastDose | null; conflict: boolean } 
   return doses.size === 1 ? { dose: [...doses.values()][0] ?? null, conflict: false } : { dose: null, conflict: doses.size > 1 };
 }
 
+const ALLERGY = /(?<![\p{L}\p{N}])(?:alergi[ac]\p{L}{0,3}|allerg\p{L}{1,4})\s{1,3}(?:(?:a|al|ao|aos|as|to|a la|a los|a las)\s{1,3})?(?:(?:el|la|los|las|o|a)\s{1,3})?(\p{L}[\p{L}-]{2,29})/gu;
+
+function allergens(text: string): string[] {
+  const found = [...text.matchAll(ALLERGY)].filter(m => !negatedAt(text, m.index ?? 0)).map(m => m[1] ?? '').filter(Boolean);
+  return [...new Set(found)];
+}
+
 function procedureMatches(text: string): ProcedureRow[] {
   const tokens = [...new Set(text.split(/[^\p{L}\p{N}]+/u).filter(token => token.length >= 6))];
   if (!tokens.length) return [];
@@ -114,12 +123,12 @@ function procedureMatches(text: string): ProcedureRow[] {
 export function resolveFast(input: string): FastResolution {
   const query = input.trim().slice(0, FAST_MAX_LENGTH);
   const text = spokenUnits(normalizeFast(query));
-  const base: FastResolution = { query, empty: !text, drug: null, weightKg: null, ageYears: null, ageMonths: null, doseMentioned: false, dose: null, negated: [], ambiguities: [], missing: [], destinations: [] };
+  const base: FastResolution = { query, empty: !text, drug: null, weightKg: null, ageYears: null, ageMonths: null, doseMentioned: false, dose: null, allergyMentions: [], negated: [], ambiguities: [], missing: [], destinations: [] };
   if (!text) return base;
 
   const negated: string[] = [];
   const weight = singleNumber(text, /(?<![\p{L}\p{N}.,])(\d{1,3}(?:[.,]\d+)?)\s*(?:kg(?![\p{L}\p{N}])|公斤)/u);
-  const age = singleNumber(text, /(?<![\p{L}\p{N}.,])(\d{1,3}(?:[.,]\d+)?)\s*(?:anos|years?|yrs?|岁)/u);
+  const age = singleNumber(text, /(?<![\p{L}\p{N}.,])(\d{1,3}(?:[.,]\d+)?)(?:\s*(?:anos|years?|yrs?|岁)|a(?![\p{L}\p{N}]))/u);
   const ageMonthsRead = singleNumber(text, /(?<![\p{L}\p{N}.,])(\d{1,4}(?:[.,]\d+)?)\s*(?:meses|mes|months?|mos?|个月)(?![\p{L}\p{N}])/u);
   const ageMonthsValue = ageMonthsRead.value !== null && ageMonthsRead.value >= 0 && ageMonthsRead.value <= 1560 && !ageMonthsRead.conflict ? ageMonthsRead.value : null;
   const ageValue = age.value !== null && age.value >= 0 && age.value <= 130 ? age.value : null;
@@ -159,5 +168,5 @@ export function resolveFast(input: string): FastResolution {
   }
   for (const row of procedureMatches(text)) destinations.push({ kind: 'procedure', to: `/procedures/${row.id}`, label: row.name });
   if (!destinations.length) destinations.push({ kind: 'search', to: `/drugs?q=${encodeURIComponent(query)}`, label: query });
-  return { ...base, drug: drug ? { id: drug.id, name: drug.name } : null, weightKg: weightValue, ageYears: ageValue, ageMonths: ageMonthsValue, doseMentioned, dose: doseCandidate.dose, negated, ambiguities, missing, destinations };
+  return { ...base, drug: drug ? { id: drug.id, name: drug.name } : null, weightKg: weightValue, ageYears: ageValue, ageMonths: ageMonthsValue, doseMentioned, dose: doseCandidate.dose, allergyMentions: allergens(text), negated, ambiguities, missing, destinations };
 }

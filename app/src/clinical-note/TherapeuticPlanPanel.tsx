@@ -3,6 +3,7 @@ import { THERAPEUTIC_SECTION_KEYS } from './therapeuticReview';
 import { useTherapyCopy } from './therapyCopy';
 import type { TherapeuticConfirmations, TherapeuticPlan, TherapeuticSections, TherapyCatalogEntry, TherapySelection } from './types';
 import DiagnosisContracts from './DiagnosisContracts';
+import DiagnosisTools from './DiagnosisTools';
 import TherapeuticFlowPanel, { alertAffectsSection, completenessText, FlowAlertList, FlowTests, InfusionProposal, ReconciliationRules, type FlowControls } from './TherapeuticFlowPanel';
 import { useFormat } from '../lib/useFormat';
 
@@ -83,6 +84,7 @@ export default function TherapeuticPlanPanel(props: Props) {
       <div className="flex flex-wrap gap-2 text-sm"><strong>{props.plan.diagnosis.label}</strong><span className="chip">{props.plan.population === 'pediatric' ? c.pediatric : c.adult}</span></div>
       <p className="text-sm font-semibold" data-testid="therapy-completeness" data-completeness={props.plan.flow?.completeness ?? 'unknown'}>{completenessText(props.plan.flow, c)}</p>
       {props.plan.diagnosis.module_id && <DiagnosisContracts moduleId={props.plan.diagnosis.module_id} prefill={props.contractPrefill ?? {}}/>}
+      {props.plan.diagnosis.module_id && <DiagnosisTools moduleId={props.plan.diagnosis.module_id} weightKg={props.contractPrefill?.weight_kg}/>}
       {props.plan.flow?.infusion_proposal && <InfusionProposal proposal={props.plan.flow.infusion_proposal} c={c} locale={locale} busy={props.flow.busy} onChange={props.flow.onInfusion}/>}
       {props.needsRegeneration && <p role="status" className="rounded-xl border border-danger p-3 text-sm font-semibold text-danger">{c.sourceChanged}</p>}
       {props.alertsStale && <p role="status" data-testid="therapy-alerts-stale" className="rounded-xl border border-warn p-3 text-sm font-semibold text-warn">{c.alertsStaleBanner}</p>}

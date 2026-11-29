@@ -100,3 +100,16 @@ describe('dictated unit words', () => {
     expect(resolveFast('noradrenalina 5 mililitros por hora').dose).toBeNull();
   });
 });
+
+describe('age shorthand and allergy mentions', () => {
+  it('reads "82a" as years only when attached to the number', () => {
+    expect(resolveFast('perf isoproterenol BAV 3er grado 82a').ageYears).toBe(82);
+    expect(resolveFast('administrar 70 a 80 mg').ageYears).toBeNull();
+  });
+  it('surfaces a named allergen for review and ignores a negated one', () => {
+    expect(resolveFast('no poner AAS, alérgico a salicilatos, dolor torácico').allergyMentions).toEqual(['salicilatos']);
+    expect(resolveFast('allergic to penicillin, 70 kg').allergyMentions).toEqual(['penicillin']);
+    expect(resolveFast('no alérgico a penicilina').allergyMentions).toEqual([]);
+    expect(resolveFast('dolor torácico').allergyMentions).toEqual([]);
+  });
+});

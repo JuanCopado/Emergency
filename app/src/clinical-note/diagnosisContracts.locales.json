@@ -5,7 +5,10 @@
     "prefill": "Edad y peso del caso solo precargan las casillas numéricas; las confirmaciones quedan sin marcar.",
     "open": "Calcular aquí",
     "close": "Cerrar",
-    "full": "Abrir completa"
+    "full": "Abrir completa",
+    "toolsTitle": "Herramientas existentes citadas por el canon",
+    "toolsLead": "El módulo del diagnóstico cita esta calculadora. No es una pauta ni sustituye la validación del plan.",
+    "toolNorepinephrine": "Calculadora de perfusión de noradrenalina"
   },
   "en": {
     "title": "Accepted contracts for this diagnosis",
@@ -13,7 +16,10 @@
     "prefill": "The case's age and weight only pre-fill the numeric boxes; confirmations stay unchecked.",
     "open": "Calculate here",
     "close": "Close",
-    "full": "Open full screen"
+    "full": "Open full screen",
+    "toolsTitle": "Existing tools cited by the canon",
+    "toolsLead": "The diagnosis module cites this calculator. It is not a regimen and does not replace plan validation.",
+    "toolNorepinephrine": "Norepinephrine infusion calculator"
   },
   "pt": {
     "title": "Contratos aceites para este diagnóstico",
@@ -21,7 +27,10 @@
     "prefill": "A idade e o peso do caso só preenchem as caixas numéricas; as confirmações ficam por marcar.",
     "open": "Calcular aqui",
     "close": "Fechar",
-    "full": "Abrir completa"
+    "full": "Abrir completa",
+    "toolsTitle": "Ferramentas existentes citadas pelo cânone",
+    "toolsLead": "O módulo do diagnóstico cita esta calculadora. Não é um esquema nem substitui a validação do plano.",
+    "toolNorepinephrine": "Calculadora de perfusão de noradrenalina"
   },
   "zh": {
     "title": "本诊断的已接受合约",
@@ -29,6 +38,9 @@
     "prefill": "病例的年龄和体重仅预填数值框；确认项保持未勾选。",
     "open": "在此计算",
     "close": "关闭",
-    "full": "打开完整页面"
+    "full": "打开完整页面",
+    "toolsTitle": "规范中引用的现有工具",
+    "toolsLead": "该诊断模块引用此计算器。它不是方案，也不能取代方案验证。",
+    "toolNorepinephrine": "去甲肾上腺素输注计算器"
   }
 }

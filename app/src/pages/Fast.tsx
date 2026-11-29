@@ -160,6 +160,7 @@ export default function Fast() {
                 <label className="mt-2 flex min-h-[44px] items-center gap-2"><input type="checkbox" checked={doseConfirmed} onChange={e => setDoseConfirmed(e.target.checked)} data-testid="fast-dose-confirm" /><span>{fill(c.doseConfirm, { value: resolution.dose.value, unit: resolution.dose.unit })}</span></label>
               </div>
             ) : <p className="mt-3 text-sm font-semibold" role="note" data-testid="fast-dose-mismatch">{fill(c.doseUnitMismatch, { unit: resolution.dose.unit, expected: drugEntry?.doseUnit ?? '' })}</p>)}
+            {resolution.allergyMentions.length > 0 && <p className="mt-2 text-sm font-semibold" role="alert" data-testid="fast-allergy-mention">{fill(c.allergyMention, { items: resolution.allergyMentions.join(', ') })}</p>}
             {resolution.negated.length > 0 && <p className="mt-2 text-sm" role="note">{fill(c.negated, { items: items(resolution.negated) })}</p>}
             {resolution.ambiguities.length > 0 && <p className="mt-2 text-sm font-semibold" role="alert">{fill(c.ambiguous, { items: items(resolution.ambiguities) })}</p>}
           </section>
