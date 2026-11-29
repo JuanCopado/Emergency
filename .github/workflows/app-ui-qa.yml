@@ -169,6 +169,10 @@ jobs:
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
         run: node scripts/check-isoprenaline-v144.mjs
+      - name: Verify the complete synthetic care journey FAST to export in Chromium
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: node scripts/check-care-journey-v144.mjs
       - name: Verify clinical note API, UI and exact synthetic exports
         id: note_browser
         env:

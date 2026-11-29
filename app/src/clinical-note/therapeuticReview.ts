@@ -18,12 +18,12 @@ function stable(value: unknown): string {
 }
 
 function clinicalContext(note: ClinicalNotePayload) {
-  // These are outputs or attestations, not inputs to the exact clinical version.
+  // These are outputs or attestations (the discharge documents are written after the plan), not inputs to the exact clinical version.
   // The server binds the same case fields; this string is never an authorization token.
-  const { therapeutic_plan: _plan, therapeutic_review: _review, clinician_validation: _validation, ...rest } = note;
+  const { therapeutic_plan: _plan, therapeutic_review: _review, clinician_validation: _validation, discharge: _discharge, ...rest } = note;
   const { export_allowed: _allowed, ...privacy } = rest.privacy;
   const { treatment_suggestions: _suggestions, disposition: _disposition, reassessment: _reassessment, ...assessment } = rest.assessment;
-  void _plan; void _review; void _validation; void _allowed; void _suggestions; void _disposition; void _reassessment;
+  void _plan; void _review; void _validation; void _discharge; void _allowed; void _suggestions; void _disposition; void _reassessment;
   return { ...rest, privacy, assessment };
 }
 

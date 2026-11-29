@@ -286,6 +286,8 @@ function ClinicalNoteEditor(){
    changed.forEach(field=>setters[field](next[field]));
    if(changed.length) touch();
  }
+ // Discharge documents are written after the plan: they need a new note review but do not change the clinical case.
+ function touchDischarge(){setClinicianReviewed(false);}
  function touch(){
    noteRevision.current+=1;
    // The previous request is obsolete; allow analysis of the edited note.
@@ -350,7 +352,7 @@ function ClinicalNoteEditor(){
      for(const line of lines){const field=key[line.field];if(!next[field].includes(line.text))next[field]=[next[field].trim(),line.text].filter(Boolean).join('\n');}
      return next;
    });
-   touch();
+   touchDischarge();
  }
  const patientPlaceholders=[discharge.instructions,discharge.followUp,discharge.warningSigns,discharge.treatment].some(text=>PLACEHOLDER.test(text));
  function changeTherapySelection(selection:TherapySelection){setTherapySelection(selection);touch();}
@@ -868,8 +870,8 @@ function ClinicalNoteEditor(){
     <div className="mt-4 grid gap-3">{([
       ['report','Informe de alta'],['instructions','Instrucciones para el paciente'],
       ['treatment','Tratamiento al alta'],['followUp','Seguimiento'],['warningSigns','Signos de alarma'],
-    ] as const).map(([key,label])=><label key={key}><span className="label">{ui(label)}</span><textarea className="input min-h-24" value={discharge[key]} onChange={event=>{setDischarge(current=>({...current,[key]:event.target.value}));touch()}}/></label>)}</div>
-    <button className="btn-ghost mt-4" disabled={!clinicianReviewed} onClick={()=>{setDischarge(current=>({...current,report:current.report||buildDischargeReportDraft({chief,hpi,pmh,allergies,chronicMedications:meds,exam,problems,episodeTreatment:therapeuticPlan&&therapyReviewValid?THERAPEUTIC_SECTION_KEYS.filter(key=>key!=='disposition').map(key=>({title:therapyCopy[key],text:therapeuticPlan.sections[key]})):[],planDisposition:therapeuticPlan&&therapyReviewValid?therapeuticPlan.sections.disposition:''},{chief:ui('Motivo de consulta'),hpi:ui('Enfermedad actual'),pmh:ui('Antecedentes'),allergies:ui('Alergias'),chronicMedications:ui('Medicación crónica'),exam:ui('Exploración'),problems:ui('Problemas activos'),episodeTreatment:ui('Tratamiento durante el episodio (no se traslada al alta)'),planDisposition:ui('Destino y seguimiento del plan validado (revise antes de usarlo en el alta)')})}));touch()}}>{ui('Copiar datos revisados de la nota')}</button>
+    ] as const).map(([key,label])=><label key={key}><span className="label">{ui(label)}</span><textarea className="input min-h-24" value={discharge[key]} onChange={event=>{setDischarge(current=>({...current,[key]:event.target.value}));touchDischarge()}}/></label>)}</div>
+    <button className="btn-ghost mt-4" disabled={!clinicianReviewed} onClick={()=>{setDischarge(current=>({...current,report:current.report||buildDischargeReportDraft({chief,hpi,pmh,allergies,chronicMedications:meds,exam,problems,episodeTreatment:therapeuticPlan&&therapyReviewValid?THERAPEUTIC_SECTION_KEYS.filter(key=>key!=='disposition').map(key=>({title:therapyCopy[key],text:therapeuticPlan.sections[key]})):[],planDisposition:therapeuticPlan&&therapyReviewValid?therapeuticPlan.sections.disposition:''},{chief:ui('Motivo de consulta'),hpi:ui('Enfermedad actual'),pmh:ui('Antecedentes'),allergies:ui('Alergias'),chronicMedications:ui('Medicación crónica'),exam:ui('Exploración'),problems:ui('Problemas activos'),episodeTreatment:ui('Tratamiento durante el episodio (no se traslada al alta)'),planDisposition:ui('Destino y seguimiento del plan validado (revise antes de usarlo en el alta)')})}));touchDischarge()}}>{ui('Copiar datos revisados de la nota')}</button>
     <button className="btn-primary ml-2 mt-4" onClick={()=>setTab('export')}>{ui('Revisar y exportar')}</button>
    </section>}
    {tab==='export'&&<section className={card}><h2 className="text-lg font-bold">{ui("Revisão e exportação")}</h2><div className="mt-4 grid gap-2 text-sm">

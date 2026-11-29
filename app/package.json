@@ -74,6 +74,8 @@
     "prejourneys:browser-check": "node scripts/picomatch-mitigation.mjs --check",
     "isoprenaline:browser-check": "node scripts/check-isoprenaline-v144.mjs",
     "preisoprenaline:browser-check": "node scripts/picomatch-mitigation.mjs --check",
+    "care:browser-check": "node scripts/check-care-journey-v144.mjs",
+    "precare:browser-check": "node scripts/picomatch-mitigation.mjs --check",
     "precorticosteroids:check": "node scripts/picomatch-mitigation.mjs --check"
   },
   "keywords": [],

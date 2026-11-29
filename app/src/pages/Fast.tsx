@@ -104,8 +104,8 @@ export default function Fast() {
     const weight = resolution.weightKg !== null && !resolution.ambiguities.includes('weight') && !resolution.negated.includes('weight') ? String(resolution.weightKg) : null;
     const ageBlocked = resolution.ambiguities.includes('age') || resolution.negated.includes('age');
     const years = !ageBlocked && resolution.ageYears !== null ? resolution.ageYears : null;
-    const exactMonths = years !== null && Number.isInteger(years * 12) ? years * 12 : null;
-    const months = !ageBlocked ? (resolution.ageMonths ?? exactMonths) : null;
+    // Months only when written as months: "8 años" spans 96 to 107 months and a band edge must not be decided by a guess.
+    const months = !ageBlocked ? resolution.ageMonths : null;
     return {
       pediatric: { ...(weight ? { actual_weight_kg: weight } : {}), ...(months !== null ? { age_months: String(months) } : {}) },
       acute: { ...(weight ? { weight_kg: weight } : {}), ...(years !== null ? { age_years: String(years) } : {}), ...(months !== null ? { age_months: String(months) } : {}) },

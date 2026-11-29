@@ -81,7 +81,8 @@ def _valid_signature(token, expected):
 
 def context_digest(note):
     context = deepcopy(note)
-    for key in ("therapeutic_plan", "therapeutic_review", "clinician_validation"):
+    # The discharge documents are outputs written after the plan, not inputs to it: editing them does not change the case.
+    for key in ("therapeutic_plan", "therapeutic_review", "clinician_validation", "discharge"):
         context.pop(key, None)
     context.get("privacy", {}).pop("export_allowed", None)
     # This former output is replaced by the selected, reviewed plan. All other
