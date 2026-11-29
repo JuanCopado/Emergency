@@ -1277,6 +1277,21 @@
                     "maxLength": 50000
                   },
                   "maxItems": 200
+                },
+                "weight_based_request": {
+                  "type": "boolean"
+                },
+                "requested_dose_mcg_min": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "presentation_reference": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               },
               "additionalProperties": false
@@ -1393,6 +1408,22 @@
                     },
                     "additionalProperties": false
                   }
+                },
+                "infusion_proposal": {
+                  "type": "object",
+                  "required": [],
+                  "properties": {
+                    "amount_mg": {
+                      "type": "number"
+                    },
+                    "final_volume_ml": {
+                      "type": "number"
+                    },
+                    "dose_mcg_min": {
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false
                 }
               },
               "additionalProperties": false
@@ -1741,6 +1772,128 @@
             "source_review_revision": {
               "type": "string",
               "maxLength": 50000
+            },
+            "scope": {
+              "type": "string",
+              "maxLength": 50000
+            },
+            "infusion_proposal": {
+              "type": "object",
+              "required": [
+                "drug",
+                "dose_unit",
+                "initial_dose_mcg_min",
+                "dose_mcg_min",
+                "amount_mg",
+                "selected_final_volume_ml",
+                "options",
+                "weight_required",
+                "stock_assumed",
+                "operational_preparation_confirmed",
+                "ampoule_message",
+                "owner_decision",
+                "medication_text_digest"
+              ],
+              "properties": {
+                "drug": {
+                  "type": "string",
+                  "enum": [
+                    "isoprenaline"
+                  ]
+                },
+                "dose_unit": {
+                  "type": "string",
+                  "enum": [
+                    "microgram/min"
+                  ]
+                },
+                "initial_dose_mcg_min": {
+                  "type": "number"
+                },
+                "dose_mcg_min": {
+                  "type": "number"
+                },
+                "amount_mg": {
+                  "type": "number"
+                },
+                "selected_final_volume_ml": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "final_volume_ml",
+                      "concentration_mcg_ml",
+                      "rate_ml_h"
+                    ],
+                    "properties": {
+                      "final_volume_ml": {
+                        "type": "number"
+                      },
+                      "concentration_mcg_ml": {
+                        "type": "number"
+                      },
+                      "rate_ml_h": {
+                        "type": "number"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "maxItems": 200
+                },
+                "weight_required": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "stock_assumed": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "operational_preparation_confirmed": {
+                  "type": "boolean"
+                },
+                "ampoule_message": {
+                  "type": "string",
+                  "maxLength": 50000
+                },
+                "owner_decision": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "version",
+                    "path",
+                    "record_digest"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 50000
+                    },
+                    "version": {
+                      "type": "integer"
+                    },
+                    "path": {
+                      "type": "string",
+                      "maxLength": 50000
+                    },
+                    "record_digest": {
+                      "type": "string",
+                      "maxLength": 50000
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "medication_text_digest": {
+                  "type": "string",
+                  "maxLength": 50000
+                }
+              },
+              "additionalProperties": false
             }
           },
           "additionalProperties": false
