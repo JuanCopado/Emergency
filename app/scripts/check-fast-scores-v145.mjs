@@ -1,3 +1,4 @@
+/* global document -- evaluated inside the browser page */
 import assert from 'node:assert/strict';
 import { withClinicalApp } from './functional-harness.mjs';
 

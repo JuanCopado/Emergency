@@ -67,6 +67,7 @@
     "discharge:browser-check": "node scripts/check-discharge-v144.mjs",
     "pretherapy:browser-check": "node scripts/picomatch-mitigation.mjs --check",
     "prefast:browser-check": "node scripts/picomatch-mitigation.mjs --check",
+    "prefast:scores-browser-check": "node scripts/picomatch-mitigation.mjs --check",
     "pretests:browser-check": "node scripts/picomatch-mitigation.mjs --check",
     "predischarge:browser-check": "node scripts/picomatch-mitigation.mjs --check",
     "premobile:browser-check": "node scripts/picomatch-mitigation.mjs --check",
