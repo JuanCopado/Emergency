@@ -30,6 +30,19 @@ class TherapeuticFlowTests(unittest.TestCase):
         r = request(); r["intent"]["query"] = "perfusión de fármaco-no-existente, 80 años"
         self.assertTrue(generate(r)["blocked"])
 
+    def test_fast_negated_and_conflicting_entities_are_not_applied(self):
+        negated=recognize("perfusión de adrenalina, sin isoprenalina, BAV completo, 80 años")
+        self.assertIsNone(negated["drug"]);self.assertTrue(negated["unknown_drug_request"])
+        unknown_weight=recognize("perfusión de isoprenalina, BAV completo, 80 años, peso desconocido, no 80 kg")
+        self.assertIsNone(unknown_weight["weight_kg"])
+        self.assertEqual(unknown_weight["age_years"],80)
+        self.assertEqual(recognize("80 años, no 80 kg, sino 70 kg")["weight_kg"],70)
+        self.assertIsNone(recognize("sin BAV completo, 80 años")["diagnosis"])
+        for query in ("isoprenalina y adrenalina", "80 años, 70 años", "80 kg, 70 kg"):
+            r=request("adult-arrhythmias");r["intent"]["query"]=query
+            result=generate(r);self.assertTrue(result["blocked"])
+            self.assertEqual(result["issues"][0]["code"],"FLOW_ENTITIES_AMBIGUOUS")
+
     def test_direct_and_later_diagnosis_same_plan_source_without_full_history(self):
         direct, later = generate(request()), generate(request(origin="episode"))
         self.assertFalse(direct["blocked"], direct.get("issues"))

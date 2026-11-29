@@ -24,30 +24,49 @@ def _normal(value):
     return " ".join("".join(c for c in text if not unicodedata.combining(c)).split())
 
 
+def _negated(text, start):
+    # Deliberately bounded recognition, not a claim of general clinical NLP.
+    # If a supported entity occurs under an explicit nearby negation, it must
+    # never become a positive dose/context input. Preserve original query.
+    prefix = re.split(r"[,;.\n]", text[:start])[-1]
+    return re.search(r"\b(?:no|sin|sem|nao|not|without|niega|denies|deny)(?:\s+\w+){0,3}\s*$", prefix) is not None
+
+
+def _number_entity(text, pattern):
+    values = {float(m[1].replace(",", ".")) for m in re.finditer(pattern, text) if not _negated(text, m.start())}
+    return (next(iter(values)) if len(values) == 1 else None), len(values) > 1
+
+
 def recognize(query):
     """Explicit finite vocabulary: never fall back from unknown drug to another."""
     if not isinstance(query, str) or len(query) > 2000:
         raise ValueError("query must be a bounded string")
     text = _normal(query)
-    age = re.search(r"\b(\d{1,3}(?:[.,]\d+)?)\s*(?:anos|years?|yrs?|岁)\b", text)
-    weight = re.search(r"\b(\d{1,3}(?:[.,]\d+)?)\s*kg\b", text)
-    age_years = float(age[1].replace(",", ".")) if age else None
-    weight_kg = float(weight[1].replace(",", ".")) if weight else None
+    age_years, age_conflict = _number_entity(text, r"\b(\d{1,3}(?:[.,]\d+)?)\s*(?:anos|years?|yrs?|岁)\b")
+    weight_kg, weight_conflict = _number_entity(text, r"\b(\d{1,3}(?:[.,]\d+)?)\s*kg\b")
     if age_years is not None and not 0 <= age_years <= 130:
         raise ValueError("age outside supported range")
     if weight_kg is not None and not 0 < weight_kg <= 1000:
         raise ValueError("weight outside supported range")
-    drug = "isoprenaline" if re.search(r"\b(?:isoprenalina|isoprenaline|isoproterenol)\b", text) else None
+    drug_patterns = {"isoprenaline":r"\b(?:isoprenalina|isoprenaline|isoproterenol)\b",
+                     "adrenaline":r"\b(?:adrenalina|adrenaline|epinephrine)\b",
+                     "noradrenaline":r"\b(?:noradrenalina|noradrenaline|norepinephrine)\b"}
+    drugs = [name for name,pattern in drug_patterns.items() if any(not _negated(text,m.start()) for m in re.finditer(pattern,text))]
+    drug = drugs[0] if len(drugs)==1 and drugs[0]=="isoprenaline" else None
+    ambiguities = [name for name,conflict in (("age",age_conflict),("weight",weight_conflict),("drug",len(drugs)>1)) if conflict]
     diagnosis = None
-    if re.search(r"\b(?:bav completo|bloqueo av completo|complete (?:av|heart) block)\b", text):
+    def present(pattern):
+        return any(not _negated(text,m.start()) for m in re.finditer(pattern,text))
+    if present(r"\b(?:bav completo|bloqueo av completo|complete (?:av|heart) block)\b"):
         diagnosis = {"label": "Complete AV block", "module_id": "adult-arrhythmias"}
-    elif re.search(r"\b(?:eap|edema agudo (?:de )?pulmon|pulmonary edema|acute heart failure)\b", text):
+    elif present(r"\b(?:eap|edema agudo (?:de )?pulmon|pulmonary edema|acute heart failure)\b"):
         diagnosis = {"label": "Acute pulmonary edema", "module_id": "acute-heart-failure"}
-    elif re.search(r"\b(?:stemi|iam (?:con )?elevacion|iamcest)\b", text):
+    elif present(r"\b(?:stemi|iam (?:con )?elevacion|iamcest)\b"):
         diagnosis = {"label": "ST-elevation myocardial infarction", "module_id": "acute-coronary-syndrome"}
     drug_request = bool(re.search(r"\b(?:perfusion|infusion|dose|dosis)\b", text))
     return {"query": query, "drug": drug, "age_years": age_years,
             "weight_kg": weight_kg, "diagnosis": diagnosis,
+            "ambiguities": ambiguities,
             "unknown_drug_request": drug_request and drug is None}
 
 
@@ -171,6 +190,8 @@ def generate(payload):
     if not isinstance(intent, dict) or set(intent) - {"query", "diagnosis"}:
         raise ValueError("invalid flow intent")
     entities = recognize(intent.get("query", ""))
+    if entities["ambiguities"]:
+        return {"blocked": True, "issues": [{"code": "FLOW_ENTITIES_AMBIGUOUS", "severity": "REVIEW", "message": "Clarify conflicting age, weight or medicine entities before using this request."}], "plan": None, "flow": {"recognized": entities, "completeness": "missing_data"}}
     diagnosis = intent.get("diagnosis")
     if diagnosis is None and entities["diagnosis"]:
         # Parsing is not physician confirmation. A FAST reference may show the

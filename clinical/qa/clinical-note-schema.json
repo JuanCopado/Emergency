@@ -1145,6 +1145,14 @@
                 },
                 "unknown_drug_request": {
                   "type": "boolean"
+                },
+                "ambiguities": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "maxItems": 200
                 }
               },
               "additionalProperties": false
