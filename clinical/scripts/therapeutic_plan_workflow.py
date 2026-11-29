@@ -180,6 +180,9 @@ def _check_draft(note):
         from therapeutic_flow import revision
         if plan["flow"]["flow_revision"] != revision():
             issues.append(_issue(note, "THERAPY_SOURCE_CHANGED"))
+        from therapeutic_source_events import review_revision
+        if plan["flow"].get("source_review_revision") != review_revision(plan["diagnosis"]["module_id"]):
+            issues.append(_issue(note, "THERAPY_SOURCE_CHANGED"))
     try:
         reference = build_reference(plan["diagnosis"]["module_id"], plan["population"])
         if any(plan[key] != reference[key] for key in ("source_revision", "source_refs", "reference_text")):
