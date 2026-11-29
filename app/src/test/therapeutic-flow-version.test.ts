@@ -1,5 +1,5 @@
 import {expect,it} from 'vitest';
-import {applyFlowProposal,flowRequestSnapshot,isCurrentFlowResponse} from '../clinical-note/therapeuticFlow';
+import {applyFlowProposal,flowRequestSnapshot,isCurrentFlowResponse,noteRequestSnapshot,applyReviewedTestNote} from '../clinical-note/therapeuticFlow';
 import type {ClinicalNotePayload,TherapeuticFlowRequest,TherapeuticFlowResponse} from '../clinical-note/types';
 import {syntheticTherapeuticPlan,SYNTHETIC_THERAPY_SELECTION,syntheticTherapeuticReview} from './fixtures/therapeuticPlan';
 
@@ -36,4 +36,18 @@ it('applying current proposal preserves source note, uses one plan and clears pr
 it('blocked or absent response preserves draft and does not manufacture a proposal',()=>{
   const {request,response}=fixture();expect(applyFlowProposal(request,flowRequestSnapshot(request),{...response,blocked:true})).toBeNull();
   expect(applyFlowProposal(request,flowRequestSnapshot(request),{...response,plan:null})).toBeNull();
+});
+
+it('a late reviewed calculation cannot overwrite a treatment edit or changed episode',()=>{
+  const {request,response}=fixture();const original=request.note;
+  original.therapeutic_plan=response.plan!;
+  const snapshot=noteRequestSnapshot(original);
+  const calculated=structuredClone(original);calculated.clinician_validation.reviewed=false;
+  const edited=structuredClone(original);edited.therapeutic_plan!.sections.medications='SYNTHETIC_DOCTOR_EDIT';
+  expect(applyReviewedTestNote(edited,snapshot,{blocked:false,note:calculated})).toBeNull();
+  const moved=structuredClone(original);moved.encounter.encounter_id='OTHER_EPISODE';
+  expect(applyReviewedTestNote(moved,snapshot,{blocked:false,note:calculated})).toBeNull();
+  const accepted=applyReviewedTestNote(original,snapshot,{blocked:false,note:calculated})!;
+  expect(accepted.clinician_validation.reviewed).toBe(false);
+  expect(original.clinician_validation.reviewed).toBe(true);
 });

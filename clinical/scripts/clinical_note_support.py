@@ -31,6 +31,7 @@ ATTACHMENT_ROUTES = {
     "skin_wound": ["skin-wound-image"],
     "ophthalmology": ["ophthalmology-image"],
     "laboratory_report": ["clinical-note-diagnostic-support", "clinical-scores-calculators"],
+    "calculated_result": ["clinical-scores-calculators"],
     "other_image": ["other-clinical-image"],
 }
 
@@ -53,6 +54,7 @@ REPORT_SECTIONS = {
     "skin_wound": "imaging",
     "ophthalmology": "imaging",
     "laboratory_report": "laboratory",
+    "calculated_result": "other",
     "other_image": "other",
 }
 
