@@ -40,6 +40,14 @@ await withClinicalApp(async ({ context, base, browser }) => {
   assert.equal(iso.body.plan.medication_safety.actionable, false);
   report.journeys.push({ id: 'A10-not-evaluable', safety_status: iso.body.plan.medication_safety.status });
 
+  // A09: allergy and interaction coverage never turns into a false clear, even with documented lists.
+  const state = (response, code) => response.body.flow.alerts.find(alert => alert.code === code)?.state;
+  for (const code of ['ALLERGY_COVERAGE', 'INTERACTION_COVERAGE']) assert.equal(state(iso, code), 'not_evaluable', code);
+  const documented = await flow('perfusion de isoprenalina bloqueo av completo', { allergy_status: 'documented', medication_status: 'documented' });
+  for (const code of ['ALLERGY_COVERAGE', 'INTERACTION_COVERAGE']) assert.equal(state(documented, code), 'not_evaluable', `${code} stays not evaluable with documented lists`);
+  assert.equal(documented.body.plan.medication_safety.actionable, false);
+  report.journeys.push({ id: 'A09-no-false-clear', allergy: state(documented, 'ALLERGY_COVERAGE'), interaction: state(documented, 'INTERACTION_COVERAGE') });
+
   // A11: coexisting diagnoses are reconciled by rule, never merged.
   const co = await flow('perfusion de isoprenalina bloqueo av completo', { coexisting_diagnoses: ['Diabetes mellitus'] });
   const reconciliation = co.body.flow.reconciliation;
