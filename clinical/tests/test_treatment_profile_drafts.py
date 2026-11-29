@@ -30,7 +30,7 @@ class Drafts(unittest.TestCase):
     def test_confirmed_decisions_are_consistent_with_the_drafts(self):
         by_id = {p["profile_id"]: p for p in drafts.load()["profiles"]}
         self.assertIn("1 mg/kg SC c/24 h", by_id["tx-stemi-acute-phase-adult"]["owner_decision_incorporated"].replace("SC q24h", "SC c/24 h"))
-        self.assertIn("3-5 d", by_id["tx-cap-adult"]["owner_decision_incorporated"])
+        self.assertIn("3\u20135 d", by_id["tx-cap-adult"]["owner_decision_incorporated"])
         self.assertIn("0,6 mg/kg máx 12 mg", by_id["tx-pediatric-croup"]["owner_decision_incorporated"])
         for key in ("DEC-ENOX-STEMI-75-RENAL-01", "DEC-CAP-DURATION-ATS2025-01", "DEC-PED-CROUP-DEXA-01"):
             self.assertIs(DECISIONS[key]["runtime_enabled"], False)
@@ -75,6 +75,51 @@ class Drafts(unittest.TestCase):
         first = document["profiles"][0]
         first["linked_references"].append(dict(first["linked_references"][0]))
         self.assertTrue(any("duplicated" in e for e in drafts.validate(document)))
+
+
+REGISTRY = json.loads((ROOT / "references/resolved-references-registry-20261129.json").read_text(encoding="utf-8"))
+EVIDENCE = json.loads((ROOT / "references/coexistence-evidence-conf04-06-08-20261129.json").read_text(encoding="utf-8"))
+
+
+class IntegratedPack(unittest.TestCase):
+    def test_registry_covers_exactly_the_29_references_of_the_drafts_and_activates_nothing(self):
+        used = {link for p in drafts.load()["profiles"] for link in p["linked_alerts_and_coexistence"]}
+        self.assertEqual(set(REGISTRY["references"]), used)
+        self.assertEqual(len(used), 29)
+        self.assertEqual(REGISTRY["runtime_activations"], 0)
+        self.assertEqual(REGISTRY["admission_status"], "REVIEW_ONLY_NOT_RUNTIME")
+        for key, ref in REGISTRY["references"].items():
+            self.assertIs(ref["runtime_allowed_in_pr152"], False, key)
+        for alert in REGISTRY["additional_alerts"]:
+            self.assertIs(alert["runtime_allowed_in_pr152"], False, alert["alert_id"])
+
+    def test_registry_location_matches_the_real_registries_and_extra_alerts_are_new(self):
+        coexistence = {r["conflict_id"] for r in json.loads((ROOT / "references/coexistence-rules.json").read_text(encoding="utf-8"))["rules"]}
+        alerts = {r["rule_id"] for r in json.loads((ROOT / "references/safety-alert-rules-v4.json").read_text(encoding="utf-8"))["rules"]}
+        for key, ref in REGISTRY["references"].items():
+            self.assertEqual(ref["repository_location"]["file"] is not None, key in coexistence or key in alerts, key)
+        self.assertEqual(len(REGISTRY["additional_alerts"]), 5)
+        for alert in REGISTRY["additional_alerts"]:
+            self.assertNotIn(alert["alert_id"], coexistence | alerts)
+            self.assertIsNone(alert["repository_location"]["file"])
+
+    def test_evidence_pack_is_on_file_but_the_three_rules_stay_isolated(self):
+        self.assertIs(EVIDENCE["activation_changed"], False)
+        ids = {r["conflict_id"][:7] for r in EVIDENCE["rules"]}
+        self.assertEqual(ids, {"CONF-04", "CONF-06", "CONF-08"})
+        for key in ids:
+            self.assertEqual(COEXISTENCE[key]["activation"], "isolated", key)
+        verified = [s["source_id"] for r in EVIDENCE["rules"] for s in r["primary_sources_verbatim"] if s["verified_here"].startswith("2026-11-29")]
+        self.assertEqual(sorted(verified), ["CIMA-47131-ES-SULFATE", "CIMA-91119-ES-HCL"])
+
+    def test_v3_delta_keeps_colchicine_pending_and_records_the_stability_criteria_unwired(self):
+        colchicine = DECISIONS["DEC-COLCHICINE-EU-US-01"]
+        self.assertEqual(colchicine["approval_status"], "NOT_APPROVED_PENDING")
+        self.assertEqual(colchicine["approval_provenance_claim"]["status"], "NOT_ACCREDITED_PENDING")
+        cap = next(p for p in drafts.load()["profiles"] if p["profile_id"] == "tx-cap-adult")
+        self.assertEqual(cap["documentary_stability_criteria"]["status"], "DOCUMENTARY_NOT_WIRED")
+        self.assertEqual(cap["documentary_stability_criteria"]["data"]["heart_rate_bpm"], {"operator": "<=", "value": 100})
+        self.assertTrue(all("gemini_status" in r for p in drafts.load()["profiles"] for r in p["linked_references"]))
 
 
 class CoexistenceContrast(unittest.TestCase):

@@ -81,7 +81,13 @@
       "primary_reference": "CIMA 78947 y ACR 2020 Gout Guideline",
       "implementation_status": "NOT_RECORDED_AS_DECIDED",
       "runtime_enabled": false,
-      "activation_gate": "Respuesta explícita del propietario y admisión de tx-acute-gout-flare-adult"
+      "activation_gate": "Respuesta explícita del propietario y admisión de tx-acute-gout-flare-adult",
+      "approval_provenance_claim": {
+        "claimed_by": "owner_4_decisions_locked_and_pt_rcm_20261129.json (Gemini, pack 20261129)",
+        "claimed_confirmation_utc": "2026-11-29T17:36:00Z",
+        "status": "NOT_ACCREDITED_PENDING",
+        "note": "The pack states that the owner confirmed it by editing the question; no such confirmation reached this session and the owner instruction of this session keeps colchicine pending. It stays unapproved until the owner accredits it."
+      }
     },
     {
       "decision_id": "DEC-PED-CROUP-DEXA-01",

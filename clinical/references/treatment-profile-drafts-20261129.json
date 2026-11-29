@@ -18,7 +18,7 @@
       "discharge_id": "NOT_APPLICABLE_INPATIENT_REPERFUSION_ONLY",
       "admission_tier": "DRAFT_WITH_ENOX_DECISION_CONFIRMED_NOT_ADMITTED",
       "runtime_allowed_in_pr152": false,
-      "owner_decision_incorporated": "DEC-ENOX-STEMI-75-RENAL-01 (ACC/AHA 2025: >=75 y + 15 <= CrCl < 30 -> 1 mg/kg SC q24h, SIN bolo IV; Cockcroft-Gault obligatorio)",
+      "owner_decision_incorporated": "DEC-ENOX-STEMI-75-RENAL-01 (ÁMBITO ESTRICTO DEL PROPIETARIO: únicamente IAMCEST con fibrinólisis, edad >=75 años [incl. 75 exactos] y 15 <= ClCr < 30 mL/min por Cockcroft–Gault -> 1 mg/kg SC c/24 h SIN bolo IV; referencia principal ACC/AHA 2025. Los estratos adyacentes NO son decisiones del propietario).",
       "primary_sources": [
         "ACC/AHA 2025 ACS (PMID 40014670)",
         "ESC 2023 ACS (ehad191)",
@@ -47,55 +47,64 @@
           "id": "ALR-ALLERGY-GENTAMICIN-METALYSE-ONLY",
           "repo_location": "clinical/references/safety-alert-rules-v4.json",
           "repo_status": "review_only",
-          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON"
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
         },
         {
           "id": "CONF-01-EAP-PLUS-STEMI-HEMODYNAMIC",
           "repo_location": "clinical/references/coexistence-rules.json",
           "repo_status": "isolated_draft_not_admitted",
-          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED"
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "CONF-02-EAP-GTN-PLUS-STEMI-UFH",
           "repo_location": "clinical/references/coexistence-rules.json",
           "repo_status": "isolated_draft_not_admitted",
-          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED"
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "CONF-03-STEMI-PLUS-CHRONIC-OAC",
           "repo_location": "clinical/references/coexistence-rules.json",
           "repo_status": "isolated_draft_not_admitted",
-          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED"
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "CONF-12-CAP-PLUS-STEMI-MACROLIDE-P2Y12",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED"
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "DUP-03-THERAPEUTIC-ANTICOAG-OVERLAP",
           "repo_location": "clinical/references/safety-alert-rules-v4.json",
           "repo_status": "review_only",
-          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON"
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
         },
         {
           "id": "DUP-04-SAME-CLASS-P2Y12-AND-LYTIC-SEPARATED",
           "repo_location": "clinical/references/safety-alert-rules-v4.json",
           "repo_status": "review_only",
-          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON"
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
         },
         {
           "id": "INTER-ENOXAPARIN-PHYSICAL-AND-PHARMACOLOGICAL",
           "repo_location": "clinical/references/safety-alert-rules-v4.json",
           "repo_status": "review_only",
-          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON"
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
         },
         {
           "id": "INTER-TENECTEPLASE-GLUCOSE-METALYSE-ONLY",
           "repo_location": "clinical/references/safety-alert-rules-v4.json",
           "repo_status": "review_only",
-          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON"
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
         }
       ],
       "owner_decision_refs": [
@@ -132,25 +141,29 @@
           "id": "ALR-EAP-FURO-RATE-RENAL",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "C1_NEW_DRAFT_ALERT_NOT_ADMITTED"
+          "gemini_bucket": "C1_NEW_DRAFT_ALERT_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "CONF-01-EAP-PLUS-STEMI-HEMODYNAMIC",
           "repo_location": "clinical/references/coexistence-rules.json",
           "repo_status": "isolated_draft_not_admitted",
-          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED"
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "CONF-02-EAP-GTN-PLUS-STEMI-UFH",
           "repo_location": "clinical/references/coexistence-rules.json",
           "repo_status": "isolated_draft_not_admitted",
-          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED"
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "CONF-11-EAP-PLUS-COPD-OXYGEN-TARGET",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED"
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         }
       ],
       "owner_decision_refs": [],
@@ -185,19 +198,22 @@
           "id": "CONF-09-ASTHMA-COPD-PLUS-AF-RVR",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED"
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "CONTRA-ASTHMA-SEDATIVES-AND-NONSELECTIVE-BB",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "C1_NEW_DRAFT_ALERT_NOT_ADMITTED"
+          "gemini_bucket": "C1_NEW_DRAFT_ALERT_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "INTER-STEROIDS-HYPERGLYCEMIA-INSULIN",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "C1_NEW_DRAFT_ALERT_NOT_ADMITTED"
+          "gemini_bucket": "C1_NEW_DRAFT_ALERT_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         }
       ],
       "owner_decision_refs": [],
@@ -229,19 +245,22 @@
           "id": "CONF-09-ASTHMA-COPD-PLUS-AF-RVR",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED"
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "CONF-11-EAP-PLUS-COPD-OXYGEN-TARGET",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED"
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "INTER-STEROIDS-HYPERGLYCEMIA-INSULIN",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "C1_NEW_DRAFT_ALERT_NOT_ADMITTED"
+          "gemini_bucket": "C1_NEW_DRAFT_ALERT_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         }
       ],
       "owner_decision_refs": [],
@@ -255,7 +274,7 @@
       "discharge_id": "disch-cap-outpatient-adult",
       "admission_tier": "DRAFT_WITH_ATS2025_DURATION_CONFIRMED_NOT_ADMITTED",
       "runtime_allowed_in_pr152": false,
-      "owner_decision_incorporated": "DEC-CAP-DURATION-ATS2025-01 (ATS 2025: 3-5 d condicionado a estabilidad clínica en NAC no grave inmunocompetente; >=5 d en NAC grave)",
+      "owner_decision_incorporated": "DEC-CAP-DURATION-ATS2025-01 (ATS 2025: 3–5 d condicionado a estabilidad clínica documentada en NAC adulta inmunocompetente no grave; >=5 d en NAC grave; excluidos inmunodeprimidos y casos complicados).",
       "primary_sources": [
         "ATS 2025 CAP (DOI 10.1164/rccm.202507-1692ST)",
         "ATS/IDSA 2019 CAP",
@@ -278,31 +297,36 @@
           "id": "ALR-ALLERGY-BETALACTAM-R1",
           "repo_location": "clinical/references/safety-alert-rules-v4.json",
           "repo_status": "review_only",
-          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON"
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
         },
         {
           "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
           "repo_location": "clinical/references/coexistence-rules.json",
           "repo_status": "isolated",
-          "gemini_bucket": "B1_CANONICAL_OR_REGISTRY_ANCHORED"
+          "gemini_bucket": "B1_CANONICAL_OR_REGISTRY_ANCHORED",
+          "gemini_status": "ISOLATED_PENDING_PRIMARY_EVIDENCE_INGESTION (ver blocker_3_coexistence_primary_evidence)"
         },
         {
           "id": "CONF-12-CAP-PLUS-STEMI-MACROLIDE-P2Y12",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED"
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "INTER-CEFTRIAXONE-CALCIUM-IV",
           "repo_location": "clinical/references/safety-alert-rules-v4.json",
           "repo_status": "review_only",
-          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON"
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
         },
         {
           "id": "INTER-QT-PROLONGING-STACK",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "B1_CANONICAL_OR_REGISTRY_ANCHORED"
+          "gemini_bucket": "B1_CANONICAL_OR_REGISTRY_ANCHORED",
+          "gemini_status": "DRAFT_RULE_LINKED_TO_EXISTING_CALCULATORS_NOT_ACTIVE"
         }
       ],
       "owner_decision_refs": [
@@ -311,7 +335,41 @@
       "acceptance_guard_refs": [],
       "pharmacological_discrepancy_refs": [],
       "automatic_discharge_allowed": false,
-      "iv_to_home_promotion_allowed": false
+      "iv_to_home_promotion_allowed": false,
+      "documentary_stability_criteria": {
+        "data": {
+          "source": "ATS 2025 Table 6 / ATS-IDSA 2007 Table 10 / Halm 1998",
+          "temperature_c": {
+            "operator": "<=",
+            "value": 37.8
+          },
+          "heart_rate_bpm": {
+            "operator": "<=",
+            "value": 100
+          },
+          "respiratory_rate_min": {
+            "operator": "<=",
+            "value": 24
+          },
+          "systolic_bp_mmhg": {
+            "operator": ">=",
+            "value": 90
+          },
+          "oxygenation_room_air": {
+            "spo2_percent_gte": 90,
+            "or_pao2_mmhg_gte": 60
+          },
+          "mental_status": "normal_or_baseline",
+          "oral_intake": "maintained",
+          "short_course_exclusions": [
+            "immunocompromised_host",
+            "severe_cap",
+            "empyema_abscess_necrotizing_bacteremia_extrapulmonary_or_mrsa_pseudomonas_legionella"
+          ]
+        },
+        "status": "DOCUMENTARY_NOT_WIRED",
+        "source_check": "Gemini cites ATS 2025 Table 6, ATS/IDSA 2007 Table 10 and Halm 1998; not re-read in this session. The documented stability remains a physician-confirmed fact in the resolver, never computed from these numbers."
+      }
     },
     {
       "profile_id": "tx-atrial-fibrillation-rvr-adult",
@@ -338,25 +396,29 @@
           "id": "CONF-09-ASTHMA-COPD-PLUS-AF-RVR",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED"
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "CONF-15-SYNCOPE-PLUS-BRADYCARDIA-AF-LONG-QT",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED"
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "CONTRA-AF-NDHP-CCB-HFrEF-OR-WPW",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "C1_NEW_DRAFT_ALERT_NOT_ADMITTED"
+          "gemini_bucket": "C1_NEW_DRAFT_ALERT_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "DUP-05-VERAPAMIL-BB-AND-MIDAZOLAM-OPIOID-SPLIT",
           "repo_location": "clinical/references/safety-alert-rules-v4.json",
           "repo_status": "review_only",
-          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON"
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
         }
       ],
       "owner_decision_refs": [],
@@ -391,25 +453,29 @@
           "id": "CONF-10-RENAL-COLIC-PLUS-URINARY-INFECTION-FEVER",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED"
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "CONTRA-NITROFURANTOIN-RENAL-PYELO-TERM",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "C1_NEW_DRAFT_ALERT_NOT_ADMITTED"
+          "gemini_bucket": "C1_NEW_DRAFT_ALERT_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "CONTRA-NSAID-HIGH-RISK",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "C1_NEW_DRAFT_ALERT_NOT_ADMITTED"
+          "gemini_bucket": "C1_NEW_DRAFT_ALERT_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "DUP-02-DUAL-NSAID-KETOROLAC-SCOPED",
           "repo_location": "clinical/references/safety-alert-rules-v4.json",
           "repo_status": "review_only",
-          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON"
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
         }
       ],
       "owner_decision_refs": [],
@@ -443,19 +509,22 @@
           "id": "CONF-13-PE-PLUS-ACTIVE-MAJOR-BLEED",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED"
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "CONF-14-PE-PLUS-SEVERE-RENAL-IMPAIRMENT",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED"
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "DUP-03-THERAPEUTIC-ANTICOAG-OVERLAP",
           "repo_location": "clinical/references/safety-alert-rules-v4.json",
           "repo_status": "review_only",
-          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON"
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
         }
       ],
       "owner_decision_refs": [],
@@ -486,13 +555,15 @@
           "id": "CONF-15-SYNCOPE-PLUS-BRADYCARDIA-AF-LONG-QT",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED"
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "INTER-QT-PROLONGING-STACK",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "B1_CANONICAL_OR_REGISTRY_ANCHORED"
+          "gemini_bucket": "B1_CANONICAL_OR_REGISTRY_ANCHORED",
+          "gemini_status": "DRAFT_RULE_LINKED_TO_EXISTING_CALCULATORS_NOT_ACTIVE"
         }
       ],
       "owner_decision_refs": [],
@@ -527,25 +598,29 @@
           "id": "ALR-ALLERGY-BETALACTAM-R1",
           "repo_location": "clinical/references/safety-alert-rules-v4.json",
           "repo_status": "review_only",
-          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON"
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
         },
         {
           "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
           "repo_location": "clinical/references/coexistence-rules.json",
           "repo_status": "isolated",
-          "gemini_bucket": "B1_CANONICAL_OR_REGISTRY_ANCHORED"
+          "gemini_bucket": "B1_CANONICAL_OR_REGISTRY_ANCHORED",
+          "gemini_status": "ISOLATED_PENDING_PRIMARY_EVIDENCE_INGESTION (ver blocker_3_coexistence_primary_evidence)"
         },
         {
           "id": "CONF-16-SSTI-CELLULITIS-PLUS-DIABETES-DKA-OR-FLUCLOX",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED"
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
         },
         {
           "id": "DUP-01-PARACETAMOL-IV-STRATIFIED-AND-FLUCLOX-HAGMA",
           "repo_location": null,
           "repo_status": null,
-          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON"
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
         }
       ],
       "owner_decision_refs": [],
@@ -559,7 +634,7 @@
       "discharge_id": "disch-pediatric-croup",
       "admission_tier": "DRAFT_WITH_CROUP_DECISION_CONFIRMED_NOT_ADMITTED",
       "runtime_allowed_in_pr152": false,
-      "owner_decision_incorporated": "DEC-PED-CROUP-DEXA-01 (estratificado: tos perruna aislada sin estridor ni historia de estridor = SIN corticoides de rutina; leve-mod 0,15 mg/kg VO; grave 0,6 mg/kg máx 12 mg + adrenalina neb + obs >=3-4 h)",
+      "owner_decision_incorporated": "DEC-PED-CROUP-DEXA-01 (RCH Sept 2024 / NSW ECAT Dic 2023: dexametasona estratificada — tos perruna aislada SIN estridor actual NI antecedente de estridor = SIN corticoides de rutina; leve con antecedente de estridor o moderado = 0,15 mg/kg VO; grave = 0,6 mg/kg máx 12 mg + adrenalina neb + observación >=3–4 h).",
       "primary_sources": [
         "RCH Croup Guideline (Sept 2024)",
         "NSW ECAT Paediatric Croup (Dic 2023)"
@@ -630,6 +705,16 @@
         "finding": "claimed present in the V4/V5 review-only registry; the repository V4 registry has a different identifier"
       }
     ],
-    "note": "Normalization of short aliases to full identifiers, owner decision references, guard references and the relocated paracetamol sodium discrepancy are taken from V2; bucket labels are kept only as Gemini claims. No rule was created or activated."
+    "note": "Normalization of short aliases to full identifiers, owner decision references, guard references and the relocated paracetamol sodium discrepancy are taken from V2; bucket labels are kept only as Gemini claims. No rule was created or activated.",
+    "v3_inconsistencies_resolved_locally": [
+      "V3 lists DEC-COLCHICINE-EU-US-01 among the confirmed decisions; the owner instruction of this session keeps it pending, so the repository keeps it pending (see owner-decisions-2026-11-29.json).",
+      "V3 still labels CONF-01, CONF-02 and CONF-03 as new drafts, but they already exist in coexistence-rules.json; no duplicate was created.",
+      "V3 states \"no repository canon active\" for all 29 references, consistent with the repository: none is active."
+    ]
+  },
+  "source_versions": {
+    "v3_file": "treatment-profile-drafts-20261129.json (pack EMERGENCY_JSON_PACK_PR152_20261129.zip)",
+    "sha256": "d4659b9128fb623fb2f72cc4bb09e9d351920538604320edbad28399d23cd450",
+    "manifest_sha256_checked": true
   }
 }
