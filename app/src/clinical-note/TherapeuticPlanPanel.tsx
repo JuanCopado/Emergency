@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { THERAPEUTIC_SECTION_KEYS } from './therapeuticReview';
 import { useTherapyCopy } from './therapyCopy';
 import type { TherapeuticConfirmations, TherapeuticPlan, TherapeuticSections, TherapyCatalogEntry, TherapySelection } from './types';
-import TherapeuticFlowPanel, { alertAffectsSection, completenessText, FlowAlertList, FlowTests, InfusionProposal, type FlowControls } from './TherapeuticFlowPanel';
+import TherapeuticFlowPanel, { alertAffectsSection, completenessText, FlowAlertList, FlowTests, InfusionProposal, ReconciliationRules, type FlowControls } from './TherapeuticFlowPanel';
 import { useFormat } from '../lib/useFormat';
 
 /** Server preview of the note, bound to the note snapshot it was requested for. `reviewed` is set only by the server. */
@@ -85,6 +85,7 @@ export default function TherapeuticPlanPanel(props: Props) {
       {/* Free-text edits leave the automatic coverage as it was computed: shown as such, never as a new verdict. */}
       {props.alertsEdited && !props.alertsStale && <p role="note" data-testid="therapy-alerts-edited" className="rounded-xl border border-border p-3 text-sm">{c.alertsEditedTextBanner}</p>}
       {summaryAlerts.length > 0 && <div className="space-y-2"><FlowAlertList alerts={summaryAlerts} c={c} stale={props.alertsStale}/></div>}
+      {plan?.flow?.reconciliation && <ReconciliationRules reconciliation={plan.flow.reconciliation} c={c}/>}
       <FlowTests tests={plan?.flow?.tests ?? []} c={c}/>
       <div className="space-y-4">{THERAPEUTIC_SECTION_KEYS.map(key => <div key={key} className="space-y-2">
         <label className="block"><span className="label">{c[key]}</span><textarea className={`input min-h-28 ${!props.editing ? 'bg-surface-2' : ''}`} readOnly={!props.editing} value={props.plan!.sections[key]} onChange={event => props.onSection(key, event.target.value)}/></label>

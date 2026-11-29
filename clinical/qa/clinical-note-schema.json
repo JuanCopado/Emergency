@@ -2007,6 +2007,99 @@
                 }
               },
               "additionalProperties": false
+            },
+            "reconciliation": {
+              "type": "object",
+              "required": [
+                "policy",
+                "confirmed_coexisting",
+                "differential_hypotheses_merged",
+                "evaluation_state",
+                "rules"
+              ],
+              "properties": {
+                "policy": {
+                  "type": "object"
+                },
+                "confirmed_coexisting": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "maxItems": 20
+                },
+                "differential_hypotheses_merged": {
+                  "type": "boolean"
+                },
+                "evaluation_state": {
+                  "type": "string",
+                  "enum": [
+                    "not_evaluable_missing_data"
+                  ]
+                },
+                "rules": {
+                  "type": "array",
+                  "maxItems": 50,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "conflict_id",
+                      "severity",
+                      "activation",
+                      "reason",
+                      "coexisting_pair",
+                      "clinical_conflict_es",
+                      "required_action_es",
+                      "evidence_paths",
+                      "evidence_checked_here"
+                    ],
+                    "properties": {
+                      "conflict_id": {
+                        "type": "string"
+                      },
+                      "severity": {
+                        "type": "string"
+                      },
+                      "activation": {
+                        "type": "string",
+                        "enum": [
+                          "active_in_acute_calculator",
+                          "active_as_reference_guard",
+                          "isolated",
+                          "isolated_draft_not_admitted"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "coexisting_pair": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "clinical_conflict_es": {
+                        "type": "string"
+                      },
+                      "required_action_es": {
+                        "type": "string"
+                      },
+                      "evidence_paths": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "evidence_checked_here": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
             }
           },
           "additionalProperties": false

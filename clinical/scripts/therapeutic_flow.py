@@ -20,8 +20,8 @@ from therapeutic_source_events import read_events, review_revision
 def revision():
     dependencies = [Path(__file__), *(Path(__file__).with_name(name) for name in (
         "therapeutic_flow_profiles.py", "infusion_calculator.py", "pediatric_numbers.py",
-        "acute_medication_contracts.py", "therapeutic_source_events.py", "therapeutic_test_calculations.py"))]
-    return hashlib.sha256(b"\0".join(p.read_bytes() for p in dependencies) + registry_revision().encode()).hexdigest()
+        "acute_medication_contracts.py", "therapeutic_source_events.py", "therapeutic_test_calculations.py", "therapeutic_coexistence.py"))]
+    return hashlib.sha256(b"\0".join(p.read_bytes() for p in dependencies) + registry_revision().encode() + (Path(__file__).resolve().parents[1] / "references/coexistence-rules.json").read_bytes()).hexdigest()
 
 
 def _normal(value):
@@ -368,6 +368,10 @@ def generate(payload):
             "completeness": "reference" if diagnosis["status"] == "hypothesis" else completeness,
             "missing": missing, "alerts": evaluate_alerts(note, plan, facts),
             "source_updates": _source_updates(diagnosis["module_id"]), "tests": test_context(note)}
+    from therapeutic_coexistence import reconciliation
+    coexistence=reconciliation(facts)
+    if coexistence:
+        flow["reconciliation"]=coexistence
     if any(t["review_state"] == "pending_review" for t in flow["tests"]):
         flow["alerts"].append(_alert("TESTS_PENDING_REVIEW", "not_evaluable",
             "One or more reports lack a matching recorded acceptance; their text has not been converted into numeric calculation inputs.",

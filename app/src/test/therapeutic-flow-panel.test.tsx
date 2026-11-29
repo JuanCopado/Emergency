@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { EMPTY_FLOW_PREP, FlowAlertList, FlowTests, InfusionProposal, PlanDiff, mergeInfusionPatch, alertAffectsSection, alertStateText, completenessText, flowPrepCheck, sortAlerts } from '../clinical-note/TherapeuticFlowPanel';
+import { EMPTY_FLOW_PREP, FlowAlertList, FlowTests, InfusionProposal, PlanDiff, ReconciliationRules, mergeInfusionPatch, alertAffectsSection, alertStateText, completenessText, flowPrepCheck, sortAlerts } from '../clinical-note/TherapeuticFlowPanel';
 import { THERAPY_COPY } from '../clinical-note/therapyCopy';
 import type { FlowAlert, TherapeuticFlow, TherapeuticPlan } from '../clinical-note/types';
 
@@ -130,5 +130,22 @@ describe('infusion proposal and recorded tests', () => {
     expect(item.getAttribute('data-review-state')).toBe('recorded_acceptance');
     expect(item.textContent).toContain(c.testsNumericNotPerformed);
     expect(item.textContent).toContain('limit one');
+  });
+});
+
+describe('coexistence rules block', () => {
+  const rule = (conflict_id: string, activation: 'active_in_acute_calculator' | 'isolated' | 'isolated_draft_not_admitted') => ({
+    conflict_id, severity: 'critical', activation, reason: `SYNTHETIC_REASON_${conflict_id}`, coexisting_pair: ['a', 'b'], clinical_conflict_es: 'x', required_action_es: 'y', evidence_paths: [], evidence_checked_here: false,
+  });
+  it('labels active, isolated and draft rules and never presents the data as evaluated', () => {
+    render(<ReconciliationRules c={c} reconciliation={{ policy: {}, confirmed_coexisting: ['SYNTHETIC'], differential_hypotheses_merged: false, evaluation_state: 'not_evaluable_missing_data',
+      rules: [rule('CONF-05', 'active_in_acute_calculator'), rule('CONF-04', 'isolated'), rule('CONF-01', 'isolated_draft_not_admitted')] }} />);
+    const items = screen.getAllByTestId('flow-reconciliation-rule');
+    expect(items.map(item => item.getAttribute('data-activation'))).toEqual(['active_in_acute_calculator', 'isolated', 'isolated_draft_not_admitted']);
+    expect(items[0]!.textContent).toContain(c.reconActive);
+    expect(items[1]!.textContent).toContain(c.reconIsolated);
+    expect(items[2]!.textContent).toContain(c.reconDraft);
+    expect(items[1]!.textContent).toContain('SYNTHETIC_REASON_CONF-04');
+    expect(screen.getByRole('status').textContent).toBe(c.reconNotEvaluable);
   });
 });

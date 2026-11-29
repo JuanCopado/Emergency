@@ -19,7 +19,7 @@ PACKAGES = {"reportlab": "5.0.1", "pillow": "13.0.0", "charset-normalizer": "3.5
 DATA = {
     "clinical/calculators/registry.json",
     "clinical/references/module-index.md", "clinical/references/evidence-registry.json",
-    "clinical/references/therapeutic-flow-projections.json", "clinical/updates/pending-updates.json",
+    "clinical/references/therapeutic-flow-projections.json", "clinical/updates/pending-updates.json", "clinical/references/coexistence-rules.json",
     "clinical/references/acute-contract-owner-acceptance-2026-11-16.json",
     *('clinical/qa/' + n + '.json' for n in (
         'clinical-note-privacy-policy', 'clinical-note-schema', 'clinical-note-diagnostic-rules',

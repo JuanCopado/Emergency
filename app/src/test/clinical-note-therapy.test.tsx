@@ -4,7 +4,7 @@ import ClinicalNote from '../pages/ClinicalNote';
 import * as api from '../clinical-note/api';
 import i18n from '../i18n';
 import { THERAPY_COPY } from '../clinical-note/therapyCopy';
-import type { TherapeuticFlow, TherapeuticFlowRequest, TherapeuticFlowResponse, TherapySelection } from '../clinical-note/types';
+import type { FlowReconciliation, TherapeuticFlow, TherapeuticFlowRequest, TherapeuticFlowResponse, TherapySelection } from '../clinical-note/types';
 import { renderAt } from './render';
 import { syntheticTherapeuticPlan, syntheticTherapeuticReview } from './fixtures/therapeuticPlan';
 
@@ -110,6 +110,27 @@ describe('Exact therapeutic plan review', () => {
     expect(sent.source_refs[0]?.sha256).toBe('a'.repeat(64));
     expect(sent.generation_token).toBe('synthetic-generation-token');
     expect(api.generateTherapeuticFlow).toHaveBeenCalledTimes(1);
+  });
+
+  it('sends the declared coexisting diagnoses, shows the rule status block and marks the proposal obsolete after editing them', async () => {
+    const withRules = (request: TherapeuticFlowRequest): TherapeuticFlowResponse => {
+      const base = flowResponse(request);
+      const reconciliation: FlowReconciliation = { policy: {}, confirmed_coexisting: request.facts?.coexisting_diagnoses ?? [], differential_hypotheses_merged: false, evaluation_state: 'not_evaluable_missing_data',
+        rules: [{ conflict_id: 'CONF-05-SYNTHETIC', severity: 'critical', activation: 'active_in_acute_calculator', reason: 'SYNTHETIC_RULE_REASON', coexisting_pair: ['a', 'b'], clinical_conflict_es: 'x', required_action_es: 'y', evidence_paths: [], evidence_checked_here: false }] };
+      const flow = { ...base.flow, reconciliation };
+      // As in the service, the plan carries the same flow block, so the status survives applying the proposal.
+      return { ...base, plan: base.plan && { ...base.plan, flow }, flow };
+    };
+    vi.mocked(api.generateTherapeuticFlow).mockImplementation(async request => withRules(request));
+    await openPlan();
+    fireEvent.change(screen.getByTestId('flow-coexisting'), { target: { value: ' SYNTHETIC_CKD \n\nSYNTHETIC_DM2 ' } });
+    await generate();
+    const request = vi.mocked(api.generateTherapeuticFlow).mock.calls[0]![0];
+    expect(request.facts?.coexisting_diagnoses).toEqual(['SYNTHETIC_CKD', 'SYNTHETIC_DM2']);
+    expect(await screen.findByTestId('flow-reconciliation')).toBeInTheDocument();
+    expect(screen.getByTestId('flow-reconciliation-rule').textContent).toContain('SYNTHETIC_RULE_REASON');
+    fireEvent.change(screen.getByTestId('flow-coexisting'), { target: { value: 'SYNTHETIC_CKD' } });
+    expect(screen.getByText(THERAPY_COPY.es.sourceChanged)).toBeInTheDocument();
   });
 
   it('sends pediatric age in months exclusively, uses explicit weight and requires regeneration after a context change', async () => {

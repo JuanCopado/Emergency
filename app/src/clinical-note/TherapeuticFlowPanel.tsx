@@ -1,4 +1,4 @@
-import type { FlowAlert, FlowFacts, TherapeuticFlow, TherapeuticFlowRequest, TherapeuticFlowResponse, TherapeuticPlan, TherapySelection } from './types';
+import type { FlowAlert, FlowFacts, FlowReconciliation, FlowReconciliationRule, TherapeuticFlow, TherapeuticFlowRequest, TherapeuticFlowResponse, TherapeuticPlan, TherapySelection } from './types';
 import { useTherapyCopy } from './therapyCopy';
 import { THERAPEUTIC_SECTION_KEYS } from './therapeuticReview';
 import { formatCanonicalNumber, parseDecimal, parseFiniteDecimal } from '../lib/format';
@@ -25,6 +25,8 @@ export function flowPrepCheck(prep: FlowPrep): FlowPrepCheck {
 export type FlowResult = { query: string; response: TherapeuticFlowResponse; request: TherapeuticFlowRequest; snapshot: string; selection: TherapySelection };
 export type FlowControls = {
   query: string; onQuery: (value: string) => void;
+  /** Additional confirmed diagnoses, one per line. Optional: absent when the host does not collect them. */
+  coexisting?: string; onCoexisting?: (value: string) => void;
   canRun: boolean; busy: boolean; onRun: () => void;
   diagnosisStatus: FlowDiagnosisStatus; onDiagnosisStatus: (value: FlowDiagnosisStatus) => void;
   prep: FlowPrep; onPrep: (next: FlowPrep) => void; prepVisible: boolean;
@@ -201,8 +203,23 @@ function FlowSummary({ flow, c, sources, locale, busy, onInfusion }: { flow: The
     {flow.infusion_proposal && <InfusionProposal proposal={flow.infusion_proposal} c={c} locale={locale} busy={busy} onChange={onInfusion}/>}
     {!infusion && !flow.infusion_proposal && recognized.drug === 'isoprenaline' && <p className="font-semibold text-warn" data-testid="flow-infusion-pending">{c.infusionPending}</p>}
     {flow.missing?.length ? <div><p className="font-semibold">{c.flowMissing}</p><ul className="mt-1 list-disc pl-5">{flow.missing.map((item, index) => <li key={`${item.code}-${index}`}>{item.message}</li>)}</ul></div> : null}
+    {flow.reconciliation && <ReconciliationRules reconciliation={flow.reconciliation} c={c}/>}
     {flow.source_updates?.length ? <div><p className="font-semibold">{c.sourceUpdatesTitle}</p><ul className="mt-1 space-y-1">{flow.source_updates.map((update, index) => <li key={`${update.module_id}-${index}`}>{sourceUpdateText(update.state, c)} · {update.module_id}: {update.message}</li>)}</ul></div> : null}
   </div>;
+}
+
+/** Status of every coexistence rule against the approved canon; never a clearance, never a merged plan. */
+export function ReconciliationRules({ reconciliation, c }: { reconciliation: FlowReconciliation; c: Copy }) {
+  const label = (activation: FlowReconciliationRule['activation']) => activation.startsWith('active') ? c.reconActive : activation === 'isolated' ? c.reconIsolated : c.reconDraft;
+  return <section className="space-y-2 rounded-xl border border-border p-3 text-sm" aria-label={c.reconTitle} data-testid="flow-reconciliation">
+    <p className="font-semibold">{c.reconTitle}</p>
+    <p>{c.reconLead}</p>
+    <p className="font-semibold text-warn" role="status">{c.reconNotEvaluable}</p>
+    <ul className="space-y-2">{reconciliation.rules.map(rule => <li key={rule.conflict_id} className="rounded-lg border border-border p-2" data-testid="flow-reconciliation-rule" data-activation={rule.activation}>
+      <p><code className="text-xs">{rule.conflict_id}</code> · <strong>{label(rule.activation)}</strong></p>
+      <p className="text-xs text-muted">{rule.reason}</p>
+    </li>)}</ul>
+  </section>;
 }
 
 export default function TherapeuticFlowPanel(props: FlowControls) {
@@ -216,6 +233,7 @@ export default function TherapeuticFlowPanel(props: FlowControls) {
       <label className="block min-w-0 flex-1"><span className="label">{c.flowQuery}</span><input className="input" value={props.query} placeholder={c.flowPlaceholder} onChange={event => props.onQuery(event.target.value)}/></label>
       <button type="submit" className="btn-primary" disabled={!props.canRun || props.busy}>{props.busy ? c.preparing : c.flowRun}</button>
     </form>
+    {props.onCoexisting && <label className="block text-sm"><span className="label">{c.coexistingLabel}</span><textarea className="input min-h-20" value={props.coexisting ?? ''} onChange={event => props.onCoexisting?.(event.target.value)} data-testid="flow-coexisting"/><span className="block text-xs text-muted">{c.coexistingHint}</span></label>}
     <fieldset className="space-y-1 text-sm"><legend className="label">{c.statusTitle}</legend>
       <label className="flex min-h-[44px] items-center gap-3"><input type="radio" name="therapy-diagnosis-status" value="established" checked={props.diagnosisStatus === 'established'} onChange={() => props.onDiagnosisStatus('established')}/>{c.statusEstablished}</label>
       <label className="flex min-h-[44px] items-center gap-3"><input type="radio" name="therapy-diagnosis-status" value="hypothesis" checked={props.diagnosisStatus === 'hypothesis'} onChange={() => props.onDiagnosisStatus('hypothesis')}/>{c.statusHypothesis}</label>

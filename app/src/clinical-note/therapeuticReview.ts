@@ -27,8 +27,9 @@ function clinicalContext(note: ClinicalNotePayload) {
   return { ...rest, privacy, assessment };
 }
 
-export function therapyContextSnapshot(note: ClinicalNotePayload, selection: TherapySelection, context: TherapyContext): string {
-  return stable({ note: clinicalContext(note), selection, context });
+/** `coexisting` are the additional confirmed diagnoses declared for the request: changing them changes the case. */
+export function therapyContextSnapshot(note: ClinicalNotePayload, selection: TherapySelection, context: TherapyContext, coexisting: string[] = []): string {
+  return stable({ note: clinicalContext(note), selection, context, ...(coexisting.length ? { coexisting } : {}) });
 }
 
 export function therapyReviewSnapshot(note: ClinicalNotePayload): string {

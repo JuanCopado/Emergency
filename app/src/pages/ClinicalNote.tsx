@@ -170,6 +170,7 @@ function ClinicalNoteEditor(){
  const [therapyBusy,setTherapyBusy]=useState<'suggest'|'validate'|null>(null);
  // Transient: the FAST query and the diagnosis status are part of each request, not of the saved draft.
  const [flowQuery,setFlowQuery]=useState('');
+ const [flowCoexisting,setFlowCoexisting]=useState('');
  const [flowDiagnosisStatus,setFlowDiagnosisStatus]=useState<FlowDiagnosisStatus>('hypothesis');
  const [flowResult,setFlowResult]=useState<FlowResult|null>(null);
  const latestFlowRequest=useRef<(query:string)=>TherapeuticFlowRequest|null>(()=>null);
@@ -255,7 +256,7 @@ function ClinicalNoteEditor(){
  const weightNumber=numberOrNull(therapyWeight);
  const therapyWeightInvalid=Boolean(therapyWeight.trim())&&(weightNumber===null||weightNumber<=0);
  const therapyContext:TherapyContext={weight_kg:weightNumber,allergies_reviewed:therapyAllergiesReviewed};
- const therapyCaseCurrent=Boolean(therapeuticPlan&&!numericStop&&therapyGeneratedContext===therapyContextSnapshot(buildNote(),therapySelection,therapyContext));
+ const therapyCaseCurrent=Boolean(therapeuticPlan&&!numericStop&&therapyGeneratedContext===therapyContextSnapshot(buildNote(),therapySelection,therapyContext,lines(flowCoexisting).map(x=>x.slice(0,200)).slice(0,20)));
  const therapyReviewValid=Boolean(therapyCaseCurrent&&hasTherapeuticReceipt(therapeuticReview)&&therapyValidatedSnapshot===therapyReviewSnapshot(buildNote()));
  const therapyRequired=Boolean(therapeuticPlan||plan.trim()||assessment?.treatment_suggestions.length);
  const exportBlocked=baseExportBlocked||(therapyRequired&&!therapyReviewValid);
@@ -368,7 +369,8 @@ function ClinicalNoteEditor(){
    // P1: the physician's explicit status and the entry origin are always sent; the module is resolved by the service.
    const diagnosisOrigin:'direct'|'episode'=selection.selection==='diagnostic'?'episode':'direct';
    // Only what the physician already recorded. An empty allergy list is "reviewed_none" only after the review checkbox.
-   const recordedFacts:FlowFacts={allergy_status:lines(allergies).length?'documented':therapyAllergiesReviewed?'reviewed_none':'unknown',medication_status:lines(meds).length?'documented':'unknown'};
+   const coexistingDiagnoses=lines(flowCoexisting).map(x=>x.slice(0,200)).slice(0,20);
+   const recordedFacts:FlowFacts={...(coexistingDiagnoses.length?{coexisting_diagnoses:coexistingDiagnoses}:{}),allergy_status:lines(allergies).length?'documented':therapyAllergiesReviewed?'reviewed_none':'unknown',medication_status:lines(meds).length?'documented':'unknown'};
    // A manual label without a catalogue module travels as the canonical query when no query was typed (no local parser, no guessed ID).
    const manualLabel=!selection.module_id&&selection.label.trim()?selection.label.trim():'';
    const queryText=query.trim()||manualLabel;
@@ -491,7 +493,8 @@ function ClinicalNoteEditor(){
    const sentAge=result.request.note.encounter.age;
    const noAgeSent=sentAge.years===null&&sentAge.months===null;
    const expected={...result.request.note,encounter:{...result.request.note.encounter,age:noAgeSent?applied.encounter.age:sentAge}};
-   if(therapyContextSnapshot(expected,result.selection,result.request.context)!==therapyContextSnapshot(applied,result.selection,result.request.context)){
+   const requestCoexisting=result.request.facts?.coexisting_diagnoses??[];
+   if(therapyContextSnapshot(expected,result.selection,result.request.context,requestCoexisting)!==therapyContextSnapshot(applied,result.selection,result.request.context,requestCoexisting)){
      setApiError(therapyCopy.flowIncompatible);return;
    }
    if(noAgeSent){
@@ -501,7 +504,7 @@ function ClinicalNoteEditor(){
    const includePrior=!therapeuticPlan&&therapyIncludePrevious&&Boolean(plan.trim());
    const next=includePrior?{...proposed,sections:{...proposed.sections,medications:[proposed.sections.medications,plan.trim()].filter(Boolean).join('\n\n')}}:proposed;
    // The generated context is taken from the applied note itself, so the age it carries matches the form.
-   const contextSnapshot=therapyContextSnapshot(applied,result.selection,result.request.context);
+   const contextSnapshot=therapyContextSnapshot(applied,result.selection,result.request.context,requestCoexisting);
    setTherapyOriginalSections({...proposed.sections});
    setTherapyOriginalMetadata(therapySourceSnapshot(proposed));
    setTherapeuticPlan(next);
@@ -816,7 +819,7 @@ function ClinicalNoteEditor(){
 
    {tab==='plan'&&<section className="space-y-4">
     <TherapeuticPlanPanel
-      flow={{query:flowQuery,onQuery:setFlowQuery,canRun:flowCanRun,busy:therapyBusy!==null,onRun:()=>void runFlow(flowQuery),
+      flow={{query:flowQuery,onQuery:setFlowQuery,coexisting:flowCoexisting,onCoexisting:setFlowCoexisting,canRun:flowCanRun,busy:therapyBusy!==null,onRun:()=>void runFlow(flowQuery),
         diagnosisStatus:flowDiagnosisStatus,onDiagnosisStatus:status=>{setFlowDiagnosisStatus(status);touch();},
         prep:flowPrep,onPrep:setFlowPrep,prepVisible:prepVisibleFor(flowQuery),
         onInfusion:patch=>{const next=mergeInfusionPatch(infusionInputs,patch);setInfusionInputs(next);void runFlow(flowQuery,therapySelection,next);},
