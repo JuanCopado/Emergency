@@ -106,6 +106,40 @@
       "pack_says": "FC <= 100, FR <= 24, tolerancia oral en el criterio de estabilidad; caso límite FC 101 inestable",
       "repository_keeps": "ATS 2025 Tabla 6 ya corregida en profile-admission-candidates-20261129.json y treatment_decision_resolvers.cap_clinical_stability: T <= 37,8; FC < 100; FR < 24; PAS >= 90; SpO2 >= 90 o PaO2 >= 60; estado mental normal; sin criterio de ingesta oral",
       "action": "v3 no sobrescribe; el perfil CAP de v3 requiere corrección del paquete antes de adjudicación"
+    },
+    {
+      "profile_id": "tx-stemi-acute-phase-adult",
+      "topic": "wellens_not_a_fibrinolysis_trigger",
+      "pack_says": "required_inputs agrupa Wellens con los equivalentes OMI (de Winter, IAM posterior, VD) que activan la vía de reperfusión",
+      "repository_keeps": "modules/cardiovascular.md: Wellens es marcador de estenosis proximal crítica de la DA con evaluación coronaria urgente; no es elevación diagnóstica del ST ni indicación de fibrinólisis; se desaconseja la prueba de esfuerzo",
+      "action": "No adoptado como desencadenante de reperfusión. Ninguna regla del repositorio deriva fibrinólisis de un patrón de Wellens; la fibrinólisis exige elevación diagnóstica del ST o equivalente confirmado por el médico, sin contraindicaciones y con ICP primaria no alcanzable"
     }
-  ]
+  ],
+  "stemi_time_windows": {
+    "status": "REVIEW_ONLY_NOT_ADMITTED",
+    "metalyse_smpc_ema_verified_2026_11_29": {
+      "source": "EMA Metalyse información del producto, sección 4.2 (lectura del PDF oficial)",
+      "onset_window": "indicado en las 6 horas siguientes a la aparición de los síntomas; iniciar lo antes posible",
+      "indication": "elevación persistente del ST o bloqueo de rama izquierda reciente",
+      "dose_table_kg_to_mg": {
+        "<60": 30,
+        "60-<70": 35,
+        "70-<80": 40,
+        "80-<90": 45,
+        ">=90": 50
+      },
+      "age_75_or_more": "administrar con precaución por mayor riesgo hemorrágico (secciones 4.4 y 5.1, estudio STREAM); la ficha no recoge una dosis reducida"
+    },
+    "guideline_windows": {
+      "onset_to_fibrinolysis": "No verificado en esta sesión; el perfil v3 no declara ventana desde el inicio de síntomas",
+      "fmc_to_pci_120_min_and_door_to_needle_30_min": "presentes en el perfil v3 (ESC 2023 / ACC/AHA 2025); no contrastadas de nuevo aquí",
+      "inhixa_anticoagulation_window": "15 min antes a 30 min después del inicio del fibrinolítico (ficha de Inhixa citada por el perfil); no es una ventana de inicio de síntomas"
+    },
+    "differences_to_keep_separate": [
+      "ventana de inicio de síntomas de la ficha (6 h) frente a la de las guías (No verificado)",
+      "tiempos de proceso (puerta-aguja, FMC-ICP) frente a ventana de síntomas",
+      "ventana de anticoagulación de enoxaparina frente a ventana del fibrinolítico"
+    ],
+    "required_before_adjudication": "el perfil debe declarar ambas ventanas por separado y avisar cuando el inicio de síntomas supere la de la ficha; la discrepancia con la mitad de dosis de ESC permanece en DEC-STEMI-TNK-HALFDOSE-75-01"
+  }
 }

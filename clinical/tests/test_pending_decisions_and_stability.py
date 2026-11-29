@@ -153,6 +153,13 @@ class AdmissionReadyIndex(unittest.TestCase):
         self.assertEqual(self.INDEX["contradictions_not_adopted"][0]["profile_id"], "tx-cap-adult")
         self.assertEqual(rules.cap_clinical_stability(37.8, 100, 20, 120, True, spo2_room_air=95)["stable"], False)
 
+    def test_wellens_is_not_a_fibrinolysis_trigger_and_windows_stay_separate(self):
+        topics = {c.get("topic") for c in self.INDEX["contradictions_not_adopted"]}
+        self.assertIn("wellens_not_a_fibrinolysis_trigger", topics)
+        windows = self.INDEX["stemi_time_windows"]
+        self.assertIn("6 horas", windows["metalyse_smpc_ema_verified_2026_11_29"]["onset_window"])
+        self.assertEqual(len(windows["differences_to_keep_separate"]), 3)
+
 
 if __name__ == "__main__":
     unittest.main()
