@@ -516,8 +516,12 @@ def medication_preflight(payload):
     }
 
 
-def export_note_bytes(note, fmt):
+def export_note_bytes(note, fmt, document="full"):
     fmt = str(fmt or "").lower()
+    if document not in ("full", "professional", "patient"):
+        raise ValueError("document must be full, professional or patient")
+    if document != "full" and fmt not in ("docx", "pdf"):
+        raise ValueError("separate discharge documents are exported as docx or pdf")
     gate = validate_for_export(note)
     if gate["blocked"]:
         raise ValueError("export blocked: " + " | ".join(
@@ -532,9 +536,9 @@ def export_note_bytes(note, fmt):
     with tempfile.TemporaryDirectory() as directory:
         out = Path(directory) / {"docx": "clinical-note.docx", "pdf": "clinical-note.pdf"}[fmt]
         if fmt == "docx":
-            export_docx(note, out)
+            export_docx(note, out, document)
         elif fmt == "pdf":
-            export_pdf(note, out)
+            export_pdf(note, out, document)
         return out.read_bytes()
 
 
@@ -635,7 +639,8 @@ def dispatch(path, payload):
         return HTTPStatus.OK, medication_preflight(payload)
     if path == "/api/clinical-note/export":
         fmt = payload.get("format")
-        data = export_note_bytes(payload.get("note") or {}, fmt)
+        document = payload.get("document", "full")
+        data = export_note_bytes(payload.get("note") or {}, fmt, document)
         ext = {"docx": "docx", "pdf": "pdf", "json": "json"}[str(fmt).lower()]
         mime = {
             "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -643,7 +648,7 @@ def dispatch(path, payload):
             "json": "application/json",
         }[ext]
         return HTTPStatus.OK, {
-            "filename": f"clinical-note.{ext}",
+            "filename": f"clinical-note.{ext}" if document == "full" else f"clinical-note-{document}.{ext}",
             "mime_type": mime,
             "content_base64": base64.b64encode(data).decode("ascii"),
         }

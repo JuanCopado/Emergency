@@ -28,3 +28,15 @@ it.each(operations)('%s preserves authoritative review error status and code', a
   expect(failure.code).toBe('THERAPY_REVIEW_INVALID');
   expect(failure.message).toBe('Synthetic stale review');
 });
+
+it('sends the discharge document selector only for the separate documents', async () => {
+  const bodies: unknown[] = [];
+  vi.stubGlobal('fetch', vi.fn(async (_url: string, init: RequestInit) => {
+    bodies.push(JSON.parse(String(init.body)));
+    return new Response(JSON.stringify({ filename: 'x.docx', mime_type: 'application/octet-stream', content_base64: 'QQ==' }), { status: 200 });
+  }));
+  await exportClinicalNote(note, 'docx');
+  await exportClinicalNote(note, 'docx', 'patient');
+  await exportClinicalNote(note, 'pdf', 'professional');
+  expect(bodies).toEqual([{ note, format: 'docx' }, { note, format: 'docx', document: 'patient' }, { note, format: 'pdf', document: 'professional' }]);
+});

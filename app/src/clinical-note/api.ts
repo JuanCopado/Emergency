@@ -153,8 +153,10 @@ function base64ToBlob(content:string,mime:string){
   return new Blob([bytes],{type:mime});
 }
 
-export async function exportClinicalNote(note:ClinicalNotePayload,format:'docx'|'pdf'|'json'){
-  const result=await postJson<{filename:string;mime_type:string;content_base64:string}>('/api/clinical-note/export',{note,format});
+export type ExportDocument='full'|'professional'|'patient';
+export async function exportClinicalNote(note:ClinicalNotePayload,format:'docx'|'pdf'|'json',document:ExportDocument='full'){
+  const body=document==='full'?{note,format}:{note,format,document};
+  const result=await postJson<{filename:string;mime_type:string;content_base64:string}>('/api/clinical-note/export',body);
   return {filename:result.filename,blob:base64ToBlob(result.content_base64,result.mime_type)};
 }
 

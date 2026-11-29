@@ -125,7 +125,15 @@ def _report_lines(reports, language):
     return out
 
 
-def note_to_sections(note):
+DISCHARGE_DOCUMENTS = ("full", "professional", "patient")
+PATIENT_INSTRUCTIONS_TITLE = "Instrucciones para el paciente"
+PATIENT_DOCUMENT_TITLES = (PATIENT_INSTRUCTIONS_TITLE, "Tratamiento al alta", "Seguimiento", "Signos de alarma")
+
+
+def note_to_sections(note, document="full"):
+    """document: full (default, unchanged), professional (no patient instructions) or patient (physician-authored discharge text only)."""
+    if document not in DISCHARGE_DOCUMENTS:
+        raise ValueError("document must be one of: " + ", ".join(DISCHARGE_DOCUMENTS))
     L = _labels(note)
     language = note.get("language")
     es = language == "es-ES"
@@ -341,15 +349,23 @@ def note_to_sections(note):
         ]
     sections.append((X["validation"], validation_lines))
 
-    return [(heading, [p for p in paragraphs if p]) for heading, paragraphs in sections if heading and (paragraphs or heading == L["title"])]
+    sections = [(heading, [p for p in paragraphs if p]) for heading, paragraphs in sections if heading and (paragraphs or heading == L["title"])]
+    if document == "professional":
+        return [(heading, lines) for heading, lines in sections if heading != PATIENT_INSTRUCTIONS_TITLE]
+    if document == "patient":
+        selected = [(heading, lines) for heading, lines in sections if heading in PATIENT_DOCUMENT_TITLES]
+        if not any(heading == PATIENT_INSTRUCTIONS_TITLE for heading, _ in selected):
+            raise ValueError("patient document requires physician-authored instructions")
+        return [sections[0]] + selected
+    return sections
 
 
 def _xml_escape(s): return html.escape(str(s), quote=False)
 
-def export_docx(note, out_path):
+def export_docx(note, out_path, document="full"):
     gate=validate_for_export(note)
     if gate["blocked"]: raise ValueError("export blocked: "+" | ".join(x["message"] for x in gate["findings"] if x["severity"]=="STOP"))
-    return export_sections_docx(note_to_sections(note), out_path)
+    return export_sections_docx(note_to_sections(note, document), out_path)
 
 
 def export_sections_docx(sections, out_path):
@@ -396,12 +412,12 @@ def _pdf_fonts(cjk=False):
     return fonts
 
 
-def export_pdf(note, out_path):
+def export_pdf(note, out_path, document="full"):
     gate = validate_for_export(note)
     if gate["blocked"]:
         raise ValueError("export blocked: " + " | ".join(
             x["message"] for x in gate["findings"] if x["severity"] == "STOP"))
-    return export_sections_pdf(note_to_sections(note), out_path)
+    return export_sections_pdf(note_to_sections(note, document), out_path)
 
 
 

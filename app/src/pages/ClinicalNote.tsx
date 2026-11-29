@@ -25,6 +25,7 @@ import {
   analyzeClinicalNote,
   downloadBlob,
   exportClinicalNote,
+  type ExportDocument,
   interpretClinicalUpload,
   preflightClinicalNote,
   prepareClinicalUpload,
@@ -689,7 +690,7 @@ function ClinicalNoteEditor(){
      if(requestId===diagnosticRequestId.current) setDiagnosticBusy(false);
    }
  }
- async function doExport(format:'docx'|'pdf'|'json'){
+ async function doExport(format:'docx'|'pdf'|'json',part:ExportDocument='full'){
    if (exportBlocked) return;
    const revision=noteRevision.current;
    const isCurrent=()=>active.current&&revision===noteRevision.current;
@@ -699,7 +700,7 @@ function ClinicalNoteEditor(){
      const preflight=await preflightClinicalNote(note);
      if(!isCurrent()) return;
      if(preflight.blocked){revokeTherapyAuthorization();setApiError(preflight.findings.map(x=>x.message).join(' · '));return;}
-     const out=await exportClinicalNote(note,format);
+     const out=await exportClinicalNote(note,format,part);
      if(!isCurrent()) return;
      downloadBlob(out.filename,out.blob);
    }catch(e){
@@ -855,7 +856,11 @@ function ClinicalNoteEditor(){
     <p>{pending===0?ui("✓ Sem cartões MCDT pendentes"):ui("STOP: {{count}} MCDT pendente(s) de aceitar/editar/rejeitar.", {count:pending})}</p>
     {assessmentLanguageChanged&&<p className="text-warn">{ui("O idioma mudou; atualize o apoio diagnóstico antes de exportar.")}</p>}
     {diagnosticStale&&assessment&&!assessmentLanguageChanged&&<p className="text-warn">{ui("A análise diagnóstica está desatualizada; pode exportar apenas se o médico aceitar explicitamente o estado atual.")}</p>}
-   </div><div className="mt-4 flex flex-wrap gap-2"><button disabled={exportBlocked} className="btn-primary" onClick={()=>void doExport('docx')}>Word (.docx)</button><button disabled={exportBlocked} className="btn-primary" onClick={()=>void doExport('pdf')}>PDF</button><button disabled={exportBlocked} className="btn-ghost" onClick={()=>void doExport('json')}>JSON</button></div>{exportBlocked&&<p role="status" className="mt-3 text-sm font-semibold text-danger">{ui("Exportação bloqueada até cumprir privacidade, revisão médica e resolução dos MCDT pendentes.")}</p>}</section>}
+   </div><div className="mt-4 flex flex-wrap gap-2"><button disabled={exportBlocked} className="btn-primary" onClick={()=>void doExport('docx')}>Word (.docx)</button><button disabled={exportBlocked} className="btn-primary" onClick={()=>void doExport('pdf')}>PDF</button><button disabled={exportBlocked} className="btn-ghost" onClick={()=>void doExport('json')}>JSON</button></div>
+    <div className="mt-4 space-y-2" role="group" aria-label={ui('Documentos de alta (se exportan por separado)')} data-testid="discharge-documents"><p className="text-sm font-semibold">{ui('Documentos de alta (se exportan por separado)')}</p>
+     <div className="flex flex-wrap items-center gap-2"><span className="text-sm">{ui('Informe profesional')}</span><button disabled={exportBlocked} className="btn-ghost" data-testid="export-professional-docx" aria-label={`${ui('Informe profesional')} · Word (.docx)`} onClick={()=>void doExport('docx','professional')}>Word (.docx)</button><button disabled={exportBlocked} className="btn-ghost" data-testid="export-professional-pdf" aria-label={`${ui('Informe profesional')} · PDF`} onClick={()=>void doExport('pdf','professional')}>PDF</button></div>
+     <div className="flex flex-wrap items-center gap-2"><span className="text-sm">{ui('Instrucciones para el paciente (documento aparte)')}</span><button disabled={exportBlocked||!discharge.instructions.trim()} className="btn-ghost" data-testid="export-patient-docx" aria-label={`${ui('Instrucciones para el paciente (documento aparte)')} · Word (.docx)`} onClick={()=>void doExport('docx','patient')}>Word (.docx)</button><button disabled={exportBlocked||!discharge.instructions.trim()} className="btn-ghost" data-testid="export-patient-pdf" aria-label={`${ui('Instrucciones para el paciente (documento aparte)')} · PDF`} onClick={()=>void doExport('pdf','patient')}>PDF</button></div>
+     <p className="text-xs text-muted">{ui('El documento del paciente contiene solo el texto que usted escribió en Alta; no se genera ningún contenido clínico.')}</p>{!discharge.instructions.trim()&&<p className="text-xs text-muted" data-testid="patient-document-hint">{ui('Escriba las instrucciones en Alta para habilitar el documento del paciente.')}</p>}</div>{exportBlocked&&<p role="status" className="mt-3 text-sm font-semibold text-danger">{ui("Exportação bloqueada até cumprir privacidade, revisão médica e resolução dos MCDT pendentes.")}</p>}</section>}
  </>;
 
  return <div className="space-y-4" data-testid="clinical-note-workspace">

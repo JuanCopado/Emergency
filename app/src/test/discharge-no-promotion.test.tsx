@@ -24,4 +24,24 @@ describe('discharge tab', () => {
     fireEvent.click(screen.getByTestId('note-tab-discharge'));
     expect((screen.getByLabelText('Tratamiento al alta') as HTMLTextAreaElement).value).toBe('');
   });
+
+  it('offers the professional report and the patient instructions as separate exports, patient only with written instructions', async () => {
+    await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote/> }], 'es');
+    fireEvent.click(screen.getByTestId('note-tab-discharge'));
+    fireEvent.change(screen.getByLabelText('Instrucciones para el paciente'), { target: { value: 'SYNTHETIC_INSTRUCTIONS' } });
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    const group = screen.getByTestId('discharge-documents');
+    expect(group.textContent).toContain('Informe profesional');
+    expect(screen.queryByTestId('patient-document-hint')).toBeNull();
+    for (const id of ['export-professional-docx', 'export-professional-pdf', 'export-patient-docx', 'export-patient-pdf']) {
+      expect(screen.getByTestId(id)).toBeTruthy();
+    }
+  });
+
+  it('explains in the export tab why the patient document is unavailable without instructions', async () => {
+    await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote/> }], 'en');
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    expect(screen.getByTestId('patient-document-hint').textContent).toMatch(/Write the instructions in Discharge/);
+    expect((screen.getByTestId('export-patient-docx') as HTMLButtonElement).disabled).toBe(true);
+  });
 });
