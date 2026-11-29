@@ -120,6 +120,7 @@ export default function Home() {
             <Link to="/pediatrics" className="btn-ghost">{t('home.outpatientPediatrics')}</Link>
             <Link to="/corticosteroids" className="btn-ghost">{t('home.corticosteroids')}</Link>
             <Link to="/insulin-uci" className="btn-ghost">{t('home.insulinSimulation')}</Link>
+            <Link to="/blood-gas" className="btn-ghost">{t('home.bloodGasReview')}</Link>
             <Link to="/t06-lab" className="btn-ghost">{t('home.t06Lab')}</Link>
           </div>
         </div>
@@ -131,7 +132,7 @@ export default function Home() {
           <span className="text-xs text-muted">{cover.flowNote}</span>
         </div>
         <ol className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
-          {([['fast', '/drugs', 'partial'], ['note', '/clinical-note', 'available'], ['treatment', '/acute-medications', 'partial'], ['discharge', '/pediatrics', 'partial'], ['tests', '/blood-gas', 'partial']] as const).map(([key, to, status], index) => (
+          {([['fast', '/drugs', 'partial'], ['note', '/clinical-note', 'available'], ['treatment', '/acute-medications', 'partial'], ['discharge', '/pediatrics', 'partial'], ['tests', '/clinical-note?tab=mcdt', 'partial']] as const).map(([key, to, status], index) => (
             <li key={key}>
               <Link to={to} data-testid={`flow-${key}`} className="flex h-full min-h-[88px] flex-col justify-between gap-2 rounded-2xl border border-border bg-surface p-3.5 transition hover:border-primary">
                 <span className="flex items-center justify-between gap-2">

@@ -13,7 +13,7 @@ import { useTherapyCopy } from '../clinical-note/therapyCopy';
 import { hasTherapeuticReceipt, THERAPEUTIC_SECTION_KEYS, therapyContextSnapshot, therapyReviewSnapshot, therapySourceSnapshot } from '../clinical-note/therapeuticReview';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { connectionErrorMessage, effectiveCategoryLabel, excludedContainer, kindSourceMessage, mediaPrivacyMessages, mediaQualityMessages, reviewMessage, uploadError } from '../clinical-note/imageReview';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ClinicalNoteDraftScope, useClinicalNoteDraft, useNoteDraftField, type NoteTab, type McdtCard } from '../clinical-note/draft';
 import { useTranslation } from 'react-i18next';
 import {
@@ -104,6 +104,9 @@ function ClinicalNoteEditor(){
   const therapyCopy = useTherapyCopy();
   const noteLanguage = noteLanguages[i18n.resolvedLanguage as LangCode] ?? 'en';
  const [tab,setTab]=useNoteDraftField('tab');
+ const [searchParams]=useSearchParams();
+ // Deep link from the home (?tab=mcdt): opens the requested tab once, only for known tabs.
+ useEffect(()=>{const wanted=searchParams.get('tab');if(wanted&&tabs.some(([id])=>id===wanted)) setTab(wanted as NoteTab);},[]); // eslint-disable-line react-hooks/exhaustive-deps
  const workspaceCopy=useTextWorkspaceCopy();
  const [workspaceText]=useNoteDraftField('workspaceText'); const [workspaceFinal]=useNoteDraftField('workspaceFinal');
  const [age,setAge]=useNoteDraftField('age'); const [sex,setSex]=useNoteDraftField('sex');

@@ -26,7 +26,7 @@
     ],
     "tests": [
       "Pruebas",
-      "Gasometría y laboratorio sintético"
+      "Analítica, gasometría, ECG e imagen"
     ]
   },
   "en": {
@@ -56,7 +56,7 @@
     ],
     "tests": [
       "Tests",
-      "Blood gas and synthetic laboratory"
+      "Labs, blood gas, ECG and imaging"
     ]
   },
   "pt": {
@@ -86,7 +86,7 @@
     ],
     "tests": [
       "Exames",
-      "Gasometria e laboratório sintético"
+      "Análises, gasometria, ECG e imagem"
     ]
   },
   "zh": {
@@ -116,7 +116,7 @@
     ],
     "tests": [
       "检查",
-      "血气与合成实验室"
+      "化验、血气、心电图与影像"
     ]
   }
 }
