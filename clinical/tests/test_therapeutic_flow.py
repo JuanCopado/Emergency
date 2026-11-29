@@ -3,6 +3,7 @@ from copy import deepcopy
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from clinical_note_support import new_note, add_report
@@ -127,6 +128,16 @@ class TherapeuticFlowTests(unittest.TestCase):
         note["therapeutic_plan"]=deepcopy(generate(r)["plan"])
         note["encounter"]["age"]["years"]=81
         self.assertIn("THERAPY_CONTEXT_CHANGED",[x["code"] for x in validate({"note":note})["issues"]])
+
+    def test_changed_calculation_dependency_requires_review_without_modifying_source(self):
+        result=generate(request());note=result["context_note"];note["therapeutic_plan"]=result["plan"]
+        original=Path.read_bytes
+        def changed(path):
+            data=original(path)
+            return data+b"\n# synthetic changed dependency fixture\n" if path.name=="infusion_calculator.py" else data
+        with patch.object(Path,"read_bytes",changed):
+            response=validate({"note":note})
+        self.assertIn("THERAPY_SOURCE_CHANGED",[i["code"] for i in response["issues"]])
 
     def test_reviewed_edited_sections_are_only_exported_plan(self):
         r=request();result=generate(r);note=result["context_note"];note["therapeutic_plan"]=result["plan"]
