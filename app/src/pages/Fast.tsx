@@ -1,8 +1,9 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router-dom';
 import copy from './fastCopy.locales.json';
 import { FAST_MAX_LENGTH, resolveFast } from '../lib/fastResolver';
+import { dictateOnce, localSpeechAvailable, type DictationOutcome } from '../lib/localSpeech';
 
 type Copy = typeof copy.es;
 const COPY: Record<'es' | 'en' | 'pt' | 'zh', Copy> = copy;
@@ -16,7 +17,35 @@ export default function Fast() {
   const resolution = useMemo(() => resolveFast(submitted), [submitted]);
   const fill = (template: string, values: Record<string, string | number>) => template.replace(/\{\{(\w+)\}\}/g, (_, key: string) => String(values[key] ?? ''));
   const items = (keys: string[]) => keys.map(key => c.fields[key as keyof Copy['fields']] ?? key).join(', ');
-  const onSubmit = (e: FormEvent) => { e.preventDefault(); setParams(draft.trim() ? { q: draft.trim() } : {}, { replace: true }); };
+  const speechAvailable = useMemo(() => localSpeechAvailable(), []);
+  const [listening, setListening] = useState(false);
+  const [voiceError, setVoiceError] = useState<keyof Copy['voiceErrors'] | null>(null);
+  // Dictated text is never interpreted before the physician confirms numbers, units, decimals and negations.
+  const [fromVoice, setFromVoice] = useState(false);
+  const [voiceConfirmed, setVoiceConfirmed] = useState(false);
+  const stopDictation = useRef<() => void>(() => undefined);
+  useEffect(() => () => stopDictation.current(), []);
+  const dictate = async () => {
+    if (listening) { stopDictation.current(); return; }
+    setVoiceError(null);
+    const session = dictateOnce(i18n.resolvedLanguage ?? 'es');
+    stopDictation.current = session.stop;
+    setListening(true);
+    const outcome: DictationOutcome = await session.result;
+    setListening(false);
+    if ('error' in outcome) { setVoiceError(outcome.error); return; }
+    setDraft(outcome.transcript.slice(0, FAST_MAX_LENGTH));
+    setFromVoice(true);
+    setVoiceConfirmed(false);
+  };
+  const canSubmit = !fromVoice || voiceConfirmed;
+  const onSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!canSubmit) return;
+    setParams(draft.trim() ? { q: draft.trim() } : {}, { replace: true });
+    setFromVoice(false);
+    setVoiceConfirmed(false);
+  };
   const detected: [string, string][] = [];
   if (resolution.drug) detected.push([c.drug, resolution.drug.name]);
   if (resolution.weightKg !== null) detected.push([c.weight, `${resolution.weightKg} kg`]);
@@ -30,8 +59,24 @@ export default function Fast() {
           <span className="sr-only">{c.label}</span>
           <input className="input w-full" value={draft} maxLength={FAST_MAX_LENGTH} placeholder={c.placeholder} onChange={e => setDraft(e.target.value)} data-testid="fast-input" />
         </label>
-        <button type="submit" className="btn-primary min-h-[44px] px-4">{c.submit}</button>
+        {speechAvailable && (
+          <button type="button" className="btn min-h-[44px] px-4" aria-pressed={listening} onClick={() => void dictate()} data-testid="fast-dictate">
+            {listening ? c.dictating : c.dictate}
+          </button>
+        )}
+        <button type="submit" className="btn-primary min-h-[44px] px-4" disabled={!canSubmit}>{c.submit}</button>
       </form>
+      {!speechAvailable && <p className="text-xs text-muted" data-testid="fast-voice-unavailable">{c.voiceUnavailable}</p>}
+      {voiceError && <p className="text-sm font-semibold" role="alert">{c.voiceErrors[voiceError]}</p>}
+      {fromVoice && (
+        <div className="max-w-2xl rounded-2xl border border-border p-3 text-sm" data-testid="fast-voice-review">
+          <p>{c.voiceReview}</p>
+          <label className="mt-2 flex min-h-[44px] items-center gap-2">
+            <input type="checkbox" checked={voiceConfirmed} onChange={e => setVoiceConfirmed(e.target.checked)} />
+            <span>{c.voiceConfirm}</span>
+          </label>
+        </div>
+      )}
       {!resolution.empty && (
         <div className="space-y-4" data-testid="fast-result" aria-live="polite">
           {submitted.length > FAST_MAX_LENGTH && <p className="text-sm">{fill(c.tooLong, { max: FAST_MAX_LENGTH })}</p>}
