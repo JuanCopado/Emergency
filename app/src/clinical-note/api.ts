@@ -1,4 +1,4 @@
-import type { ClinicalNotePayload, DiagnosticApiResponse, InterpretationFields, PreparedUpload, TherapeuticConfirmations, TherapeuticPlan, TherapeuticReview, TherapyCatalogEntry, TherapyContext, TherapyIssue, TherapySelection } from './types';
+import type { ClinicalNotePayload, DiagnosticApiResponse, InterpretationFields, PreparedUpload, TherapeuticConfirmations, TherapeuticPlan, TherapeuticReview, TherapyCatalogEntry, TherapyContext, TherapyIssue, TherapySelection, TherapeuticFlowRequest, TherapeuticFlowResponse } from './types';
 import { localRevisionHeaders } from '../lib/individualTransport';
 
 const API_BASE=(import.meta.env.VITE_CLINICAL_NOTE_API_BASE ?? '').replace(/\/$/,'');
@@ -125,6 +125,10 @@ export async function suggestTherapeuticPlan(note: ClinicalNotePayload, selectio
 export async function validateTherapeuticPlan(note: ClinicalNotePayload, confirmations: TherapeuticConfirmations) {
   return postJson<{ blocked: boolean; issues: TherapyIssue[]; review: TherapeuticReview | null }>(
     '/api/clinical-note/therapy/validate', { note, confirmations });
+}
+
+export async function generateTherapeuticFlow(request:TherapeuticFlowRequest){
+  return postJson<TherapeuticFlowResponse>('/api/clinical-note/therapy/flow',request);
 }
 
 function base64ToBlob(content:string,mime:string){

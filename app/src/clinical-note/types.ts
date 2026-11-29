@@ -99,7 +99,23 @@ export type TherapeuticPlan = {
   suggested_content_digest: string;
   missing_requirements: string[];
   medication_safety: { status: 'REVIEW_REQUIRED'; actionable: false; required_module: 'medication-selection-safety' };
+  flow?: TherapeuticFlow;
 };
+export type FlowDiagnosis = {label:string;module_id:string;status:'established'|'hypothesis';origin:'direct'|'episode'};
+export type FlowInfusionPreparation = {drug:'isoprenaline';amount_mg:number;final_volume_ml:number;diluent:string;product_reference:string;product_verified:boolean;compatibility_verified:boolean};
+export type FlowFacts = {allergy_status?:'unknown'|'reviewed_none'|'documented';medication_status?:'unknown'|'reviewed_none'|'documented';coexisting_diagnoses?:string[];infusion_preparation?:FlowInfusionPreparation};
+export type FlowAlert = {code:string;state:'detected'|'clear_within_coverage'|'not_evaluable';severity:string;affected:string;message:string;action:string;source_refs:TherapeuticPlan['source_refs']};
+export type FlowRecognition = {query:string;drug:string|null;age_years:number|null;weight_kg:number|null;diagnosis:{label:string;module_id:string}|null;unknown_drug_request:boolean};
+export type TherapeuticFlow = {
+  flow_revision?:string;
+  infusion?:{drug:'isoprenaline';dose_mcg_min:number;concentration_mcg_ml:number;rate_ml_h:number;preparation:FlowInfusionPreparation;weight_required:false;scope:string};
+  diagnosis?:FlowDiagnosis; recognized:FlowRecognition;facts?:FlowFacts;
+  completeness:'complete_for_scope'|'missing_data'|'partial_coverage'|'reference';
+  missing?:{code:string;field:string;message:string}[];alerts?:FlowAlert[];
+  source_updates?:{state:'monitor_not_available'|'publication_detected'|'change_reviewed'|'incorporated';module_id:string;message:string}[];
+};
+export type TherapeuticFlowRequest = {note:ClinicalNotePayload;intent:{query?:string;diagnosis?:FlowDiagnosis};context:TherapyContext;facts?:FlowFacts};
+export type TherapeuticFlowResponse = {blocked:boolean;issues:TherapyIssue[];plan:TherapeuticPlan|null;flow:TherapeuticFlow;context_note?:ClinicalNotePayload};
 export type TherapeuticReview = {
   status: 'validated';
   mode: 'as_suggested' | 'edited';

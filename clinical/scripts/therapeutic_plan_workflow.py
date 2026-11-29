@@ -176,6 +176,10 @@ def _check_draft(note):
         return [_issue(note, "THERAPY_DRAFT_INVALID")]
     if context_digest(note) != plan["generated_from_digest"]:
         issues.append(_issue(note, "THERAPY_CONTEXT_CHANGED"))
+    if plan.get("flow"):
+        from therapeutic_flow import revision
+        if plan["flow"]["flow_revision"] != revision():
+            issues.append(_issue(note, "THERAPY_SOURCE_CHANGED"))
     try:
         reference = build_reference(plan["diagnosis"]["module_id"], plan["population"])
         if any(plan[key] != reference[key] for key in ("source_revision", "source_refs", "reference_text")):
