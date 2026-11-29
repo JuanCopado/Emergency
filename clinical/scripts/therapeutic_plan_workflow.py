@@ -27,6 +27,7 @@ _KEY = (os.environ.get("CLINICAL_NOTE_THERAPY_HMAC_KEY") or "").encode() or secr
 
 # Error text is static: never echo a rejected clinical field into an HTTP error.
 MESSAGES = {
+    "THERAPY_INFUSION_RECALCULATION_REQUIRED": ("La pauta de perfusión editada no coincide con el cálculo ligado a esta versión. Actualiza dosis/preparación y revisa las diferencias; se conserva tu texto.", "O plano de perfusão editado não corresponde ao cálculo desta versão. Atualize dose/preparação e reveja as diferenças; o texto é preservado.", "The edited infusion plan no longer matches this version's calculation. Update dose/preparation and review the differences; your text is preserved.", "编辑后的输注方案与此版本的计算不一致。请更新剂量或配制并复核差异；原有文本会保留。"),
     "THERAPY_AGE_REQUIRED": ("Indica la edad en años o meses para elegir adulto o pediatría.", "Indique a idade em anos ou meses para selecionar adulto ou pediatria.", "Enter age in years or months to select adult or pediatric care.", "请输入年龄（岁或月龄），以选择成人或儿科路径。"),
     "THERAPY_AGE_AMBIGUOUS": ("Utiliza años o meses, no ambos; la edad debe ser válida.", "Utilize anos ou meses, não ambos; a idade deve ser válida.", "Use years or months, not both; age must be valid.", "请使用岁或月龄，不能同时填写；年龄必须有效。"),
     "THERAPY_SELECTION_INVALID": ("Selecciona una patología y un módulo compatible, o completa una pauta manual.", "Selecione uma patologia e um módulo compatível, ou complete um plano manual.", "Select a condition and a compatible module, or complete a manual plan.", "请选择疾病及适用模块，或填写手工治疗方案。"),
@@ -176,6 +177,13 @@ def _check_draft(note):
         return [_issue(note, "THERAPY_DRAFT_INVALID")]
     if context_digest(note) != plan["generated_from_digest"]:
         issues.append(_issue(note, "THERAPY_CONTEXT_CHANGED"))
+    if plan.get("flow"):
+        from therapeutic_flow import revision
+        if plan["flow"]["flow_revision"] != revision():
+            issues.append(_issue(note, "THERAPY_SOURCE_CHANGED"))
+        from therapeutic_source_events import review_revision
+        if plan["flow"].get("source_review_revision") != review_revision(plan["diagnosis"]["module_id"]):
+            issues.append(_issue(note, "THERAPY_SOURCE_CHANGED"))
     try:
         reference = build_reference(plan["diagnosis"]["module_id"], plan["population"])
         if any(plan[key] != reference[key] for key in ("source_revision", "source_refs", "reference_text")):
@@ -189,6 +197,9 @@ def _completion_issues(note):
     plan = note["therapeutic_plan"]
     sections = plan["sections"]
     issues = []
+    proposal=plan.get("flow",{}).get("infusion_proposal")
+    if proposal and _digest(sections["medications"])!=proposal["medication_text_digest"]:
+        issues.append(_issue(note,"THERAPY_INFUSION_RECALCULATION_REQUIRED"))
     missing = [key for key in SECTION_KEYS if not sections[key].strip() or len(sections[key]) > 50000]
     if missing:
         issues.append(_issue(note, "THERAPY_SECTIONS_INCOMPLETE", sections=missing))
@@ -266,7 +277,8 @@ def export_payload(note):
 
 def export_sections(note):
     """Render the same single plan in all document formats, with its provenance."""
-    plan, review = note["therapeutic_plan"], note["therapeutic_review"]
+    plan, review = note["therapeutic_plan"], note.get("therapeutic_review") or {}
+    review_current = not export_findings(note)
     position = {"es-ES": 0, "pt-PT": 1, "en": 2, "zh": 3}.get(note.get("language"), 2)
     words = [
         ("Pauta terapéutica revisada por el médico", "Plano terapêutico revisto pelo médico", "Physician-reviewed therapeutic plan", "医生已复核的治疗方案"),
@@ -278,14 +290,22 @@ def export_sections(note):
         ("Trazabilidad de la pauta", "Rastreabilidade do plano", "Plan traceability", "方案溯源"),
     ]
     labels = [word[position] for word in words]
-    sections = [(labels[0], [plan["diagnosis"]["label"], f'{plan["population"]} | {review["reviewed_at"]} | {review["mode"]}'])]
+    if not review_current:
+        labels[0] = ("BORRADOR: tratamiento pendiente de revisión", "RASCUNHO: tratamento por rever", "DRAFT: treatment awaiting review", "草稿：治疗方案尚待复核")[position]
+    sections = [(labels[0], [plan["diagnosis"]["label"], f'{plan["population"]} | {review.get("reviewed_at", "")} | {review.get("mode", "pending")}'])]
     sections.extend((labels[index + 1], [plan["sections"][key]]) for index, key in enumerate(SECTION_KEYS))
+    if plan.get("flow", {}).get("alerts"):
+        alert_label = ("Alertas de esta versión", "Alertas desta versão", "Alerts for this version", "此版本的警示")[position]
+        sections.append((alert_label, [f"[{a['state']}] {a['code']}: {a['message']} {a['action']}" for a in plan["flow"]["alerts"]]))
     scope = (
         "La revisión médica corresponde a esta versión. No constituye autorización farmacológica automática ni validación clínica global. Referencias canónicas en su idioma original.",
         "A revisão médica corresponde a esta versão. Não constitui autorização farmacológica automática nem validação clínica global. Referências canónicas no idioma original.",
         "Physician review applies to this version. It is not automated medication clearance or global clinical validation. Canonical references remain in their original language.",
         "医生复核仅适用于此版本，并不代表自动用药许可或整体临床验证。规范参考内容保留原始语言。",
     )[position]
+    if not review_current:
+        scope = ("Borrador: no constituye una pauta validada.", "Rascunho: não constitui um plano validado.", "Draft: this is not a validated treatment plan.", "草稿：这不是已验证的治疗方案。")[position]
     source_lines = [f'{source["module_id"]} | {source["path"]} | SHA-256 {source["sha256"]}' for source in plan["source_refs"]]
-    sections.append((labels[6], [scope, f'Plan: {plan["plan_id"]}', f'SHA-256: {review["plan_digest"]}', f'Source revision: {plan["source_revision"]}', *source_lines]))
+    source_lines.extend(f"[{update['state']}] {update['message']}" for update in plan.get("flow", {}).get("source_updates", []))
+    sections.append((labels[6], [scope, f'Plan: {plan["plan_id"]}', f'SHA-256: {review.get("plan_digest", "not-reviewed")}', f'Source revision: {plan["source_revision"]}', *source_lines]))
     return sections

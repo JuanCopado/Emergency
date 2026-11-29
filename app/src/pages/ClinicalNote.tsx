@@ -6,6 +6,10 @@ import { hasLocalIdentifierLabel } from '../clinical-note/privacy';
 import { parseFiniteDecimal, formatCanonicalNumber } from '../lib/format';
 import { useFormat } from '../lib/useFormat';
 import TherapeuticPlanPanel from '../clinical-note/TherapeuticPlanPanel';
+import { EMPTY_FLOW_PREP, flowPrepCheck, type FlowDiagnosisStatus, type FlowPrep, type FlowResult, type InfusionPatch } from '../clinical-note/TherapeuticFlowPanel';
+import type { TherapyPreview } from '../clinical-note/TherapeuticPlanPanel';
+import TestsCalculationPanel, { type TestsCalcState } from '../clinical-note/TestsCalculationPanel';
+import { applyFlowProposal, applyReviewedTestNote, flowRequestSnapshot, isCurrentFlowResponse, noteRequestSnapshot } from '../clinical-note/therapeuticFlow';
 import FreeTextWorkspace from '../clinical-note/FreeTextWorkspace';
 import { useTextWorkspaceCopy } from '../clinical-note/textWorkspaceCopy';
 import type { NoteField } from '../clinical-note/textStructuring';
@@ -13,7 +17,7 @@ import { useTherapyCopy } from '../clinical-note/therapyCopy';
 import { hasTherapeuticReceipt, THERAPEUTIC_SECTION_KEYS, therapyContextSnapshot, therapyReviewSnapshot, therapySourceSnapshot } from '../clinical-note/therapeuticReview';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { connectionErrorMessage, effectiveCategoryLabel, excludedContainer, kindSourceMessage, mediaPrivacyMessages, mediaQualityMessages, reviewMessage, uploadError } from '../clinical-note/imageReview';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { ClinicalNoteDraftScope, useClinicalNoteDraft, useNoteDraftField, type NoteTab, type McdtCard } from '../clinical-note/draft';
 import { useTranslation } from 'react-i18next';
 import {
@@ -25,7 +29,10 @@ import {
   preflightClinicalNote,
   prepareClinicalUpload,
   getTherapyCatalog,
-  suggestTherapeuticPlan,
+  generateTherapeuticFlow,
+  previewTherapeuticFlow,
+  prepareTestCalculation,
+  calculateReviewedTest,
   validateTherapeuticPlan,
   ClinicalApiResponseError,
 } from '../clinical-note/api';
@@ -38,6 +45,12 @@ import type {
   TherapeuticSections,
   TherapyCatalogEntry,
   TherapyContext,
+  FlowDiagnosis,
+  FlowFacts,
+  ReviewedTestResult,
+  ReviewedTestValues,
+  TestReportReference,
+  TherapeuticFlowRequest,
   TherapySelection,
 } from '../clinical-note/types';
 
@@ -63,8 +76,10 @@ function CandidateHeading({ candidate }: { candidate: DiagnosticCandidate }) {
 
 const tabs:[NoteTab,string][]=[
  ['text','Texto livre'],['history','História'],['exam','Exame'],['mcdt','MCDT'],['problems','Problemas'],
- ['diagnostic','Apoio diagnóstico'],['plan','Plano'],['export','Exportar'],
+ ['diagnostic','Apoio diagnóstico'],['plan','Plano'],['discharge','Alta'],['export','Exportar'],
 ];
+// Stored value stays as-is (it travels with the card); only its display is localised.
+const MANUAL_PROVENANCE='entrada manual → revisão médica';
 const mcdtKinds=['Analítica','Gasometria','ECG','Rx','TC/RM','Ecografia/POCUS','Microbiologia','Pele/ferida','Outro'];
 const kindMap:Record<string,string>={
   'Analítica':'laboratory_report','Gasometria':'blood_gas','ECG':'ecg','Rx':'xray',
@@ -102,8 +117,21 @@ function ClinicalNoteEditor(){
   const ui = useClinicalUi();
   const f = useFormat();
   const therapyCopy = useTherapyCopy();
+  const location = useLocation();
   const noteLanguage = noteLanguages[i18n.resolvedLanguage as LangCode] ?? 'en';
  const [tab,setTab]=useNoteDraftField('tab');
+ const treatmentEntry = useRef<string|null>(null);
+ useEffect(()=>{
+   if(location.hash!=='#treatment'||treatmentEntry.current===location.key) return;
+   treatmentEntry.current=location.key;
+   setTab('plan');
+ },[location.hash,location.key,setTab]);
+ const tabsNav=useRef<HTMLElement>(null);
+ // Keep the active tab visible in the horizontally scrollable bar (small screens, deep links).
+ useEffect(()=>{const active=tabsNav.current?.querySelector('[aria-current="page"]') as HTMLElement|null;active?.scrollIntoView?.({inline:'center',block:'nearest'});},[tab]);
+ const [searchParams]=useSearchParams();
+ // Deep link from the home (?tab=mcdt): opens the requested tab once, only for known tabs.
+ useEffect(()=>{const wanted=searchParams.get('tab');if(wanted&&tabs.some(([id])=>id===wanted)) setTab(wanted as NoteTab);},[]); // eslint-disable-line react-hooks/exhaustive-deps
  const workspaceCopy=useTextWorkspaceCopy();
  const [workspaceText]=useNoteDraftField('workspaceText'); const [workspaceFinal]=useNoteDraftField('workspaceFinal');
  const [age,setAge]=useNoteDraftField('age'); const [sex,setSex]=useNoteDraftField('sex');
@@ -135,6 +163,27 @@ function ClinicalNoteEditor(){
  const [therapyEditing,setTherapyEditing]=useNoteDraftField('therapyEditing');
  const [therapyIncludePrevious,setTherapyIncludePrevious]=useNoteDraftField('therapyIncludePrevious');
  const [therapyBusy,setTherapyBusy]=useState<'suggest'|'validate'|null>(null);
+ // Transient: the FAST query and the diagnosis status are part of each request, not of the saved draft.
+ const [flowQuery,setFlowQuery]=useState('');
+ const [flowDiagnosisStatus,setFlowDiagnosisStatus]=useState<FlowDiagnosisStatus>('hypothesis');
+ const [flowResult,setFlowResult]=useState<FlowResult|null>(null);
+ const latestFlowRequest=useRef<(query:string)=>TherapeuticFlowRequest|null>(()=>null);
+ const [flowPrep,setFlowPrep]=useState<FlowPrep>(EMPTY_FLOW_PREP);
+ // Structured isoprenaline inputs the physician changed (dose, amount, volume). The service derives every other number.
+ const [infusionInputs,setInfusionInputs]=useState<InfusionPatch>({});
+ // The server preview is bound to the note snapshot it was requested for; it is kept, marked obsolete, after edits.
+ const [therapyPreview,setTherapyPreview]=useState<TherapyPreview|null>(null);
+ const latestPreviewSnapshot=useRef<()=>string|null>(()=>null);
+ // TESTS → anion-gap state. Transient: a prepared candidate is bound to the note snapshot it came from.
+ const [testsSelected,setTestsSelected]=useState<TestReportReference|null>(null);
+ const [testsCandidate,setTestsCandidate]=useState<TestsCalcState|null>(null);
+ const [testsResult,setTestsResult]=useState<ReviewedTestResult|null>(null);
+ const [testsResultRevision,setTestsResultRevision]=useState(-1);
+ const [testsIssues,setTestsIssues]=useState<string[]>([]);
+ const [testsError,setTestsError]=useState<string|null>(null);
+ const [testsBusy,setTestsBusy]=useState(false);
+ const testsRequestId=useRef(0);
+ const latestNoteSnapshot=useRef<()=>string|null>(()=>null);
  const [therapyCatalog,setTherapyCatalog]=useState<TherapyCatalogEntry[]>([]);
  const [therapyCatalogRequested,setTherapyCatalogRequested]=useState(false);
  const [therapyCatalogError,setTherapyCatalogError]=useState(false);
@@ -167,6 +216,7 @@ function ClinicalNoteEditor(){
    }).catch(()=>{if(active.current) setTherapyCatalogError(true);});
  },[tab,therapyCatalogRequested]);
  const [mcdt,setMcdt]=useNoteDraftField('mcdt'); const [privacyAck,setPrivacyAck]=useNoteDraftField('privacyAck');
+ const [discharge,setDischarge]=useNoteDraftField('discharge');
  const [draftKind,setDraftKind]=useNoteDraftField('draftKind'); const [draftName,setDraftName]=useNoteDraftField('draftName');
  const [draftOfficial,setDraftOfficial]=useNoteDraftField('draftOfficial'); const [draftAi,setDraftAi]=useNoteDraftField('draftAi');
  const [uploadName,setUploadName]=useNoteDraftField('uploadName'); const [apiBusy,setApiBusy]=useState(false);
@@ -186,7 +236,7 @@ function ClinicalNoteEditor(){
  // Only exact source strings returned by the service avoid the local free-text
  // heuristic. Edits are scanned normally; the server re-verifies source/token.
  const therapyTextToScreen=therapeuticPlan?THERAPEUTIC_SECTION_KEYS.filter(key=>!therapySourceUnchanged||therapeuticPlan.sections[key]!==therapyOriginalSections?.[key]).map(key=>therapeuticPlan.sections[key]):[];
- const freeText=[origin,chief,hpi,pmh,meds,allergies,exam,problems,plan,therapySelection.label,workspaceText,workspaceFinal,
+ const freeText=[origin,chief,hpi,pmh,meds,allergies,exam,problems,plan,...Object.values(discharge),therapySelection.label,workspaceText,workspaceFinal,
    ...therapyTextToScreen,
    ...allAccepted.flatMap(x=>[x.official_report||'',x.ai_interpretation||'',x.findings||'',x.impression||'']),
    ...mcdt.flatMap(x=>[x.official,x.ai,x.findings,x.impression])].join('\n');
@@ -254,6 +304,7 @@ function ClinicalNoteEditor(){
    const years=numberOrNull(age);
    return {
      schema_version:'1.0',language:noteLanguage,
+     ...(Object.values(discharge).some(value=>value.trim())?{discharge:{report:discharge.report,instructions:discharge.instructions,treatment:discharge.treatment,follow_up:discharge.followUp,warning_signs:discharge.warningSigns}}:{}),
      encounter:{encounter_id:encounter,age:{years:ageUnit==='years'?years:null,months:ageUnit==='months'?years:null},sex,origin:origin||null,transfer_status:null,functional_status:null,cognitive_status:null,living_context:null},
      history:{
        chief_complaint:chief||null,present_illness:hpi||null,past_medical_history:lines(pmh),past_surgical_history:[],
@@ -297,30 +348,163 @@ function ClinicalNoteEditor(){
    setTherapyConfirmations(current=>({...current,[key]:checked}));
    setClinicianReviewed(false);
  }
- async function requestTherapy(selection:TherapySelection=therapySelection){
+ function flowReady(query:string,selection:TherapySelection){
+   return Boolean(privacyAck&&!numericStop&&!privacyStop&&!therapyWeightInvalid&&!busy&&(query.trim()||selection.label.trim()));
+ }
+ // The isoprenaline preparation form appears only for isoprenaline requests; its facts are sent only when complete.
+ function prepVisibleFor(query:string){
+   return /isoprenal/i.test(query)||flowResult?.response.flow.recognized.drug==='isoprenaline';
+ }
+ function buildFlowRequest(query:string,selection:TherapySelection=therapySelection,infusion:InfusionPatch=infusionInputs):TherapeuticFlowRequest{
+   // A diagnosis is sent only with its catalogue module; a free label alone is not a referenced diagnosis.
+   const diagnosis:FlowDiagnosis|undefined=selection.label.trim()&&selection.module_id?{label:selection.label.trim(),module_id:selection.module_id,status:flowDiagnosisStatus,origin:selection.selection==='diagnostic'?'episode':'direct'}:undefined;
+   const prepFacts=prepVisibleFor(query)?flowPrepCheck(flowPrep).facts:undefined;
+   // P1: the physician's explicit status and the entry origin are always sent; the module is resolved by the service.
+   const diagnosisOrigin:'direct'|'episode'=selection.selection==='diagnostic'?'episode':'direct';
+   // Only what the physician already recorded. An empty allergy list is "reviewed_none" only after the review checkbox.
+   const recordedFacts:FlowFacts={allergy_status:lines(allergies).length?'documented':therapyAllergiesReviewed?'reviewed_none':'unknown',medication_status:lines(meds).length?'documented':'unknown'};
+   // A manual label without a catalogue module travels as the canonical query when no query was typed (no local parser, no guessed ID).
+   const manualLabel=!selection.module_id&&selection.label.trim()?selection.label.trim():'';
+   const queryText=query.trim()||manualLabel;
+   // Structured infusion inputs are sent only in the isoprenaline context, and only the numbers the physician changed.
+   const infusionContext=prepVisibleFor(query)||Boolean(therapeuticPlan?.flow?.infusion_proposal)||Boolean(flowResult?.response.flow.infusion_proposal);
+   const infusionFacts=infusionContext&&Object.keys(infusion).length?{infusion_proposal:{...infusion}}:undefined;
+   return {note:buildNote(),intent:{query:queryText||undefined,diagnosis,diagnosis_status:flowDiagnosisStatus,diagnosis_origin:diagnosisOrigin},context:therapyContext,facts:{...recordedFacts,...(prepFacts??{}),...(infusionFacts??{})}};
+ }
+ // Responses are compared with the request as it is now, not with a closure captured when the request was sent.
+ latestFlowRequest.current=(query:string)=>{try{return buildFlowRequest(query);}catch{return null;}};
+ function flowIsCurrent(result:FlowResult){
+   const now=latestFlowRequest.current(result.query);
+   return Boolean(now&&isCurrentFlowResponse(now,result.snapshot));
+ }
+ const flowStale=Boolean(flowResult&&!flowIsCurrent(flowResult));
+ const flowCanRun=flowReady(flowQuery,therapySelection);
+ const flowCanApply=Boolean(flowResult&&!flowStale&&!flowResult.response.blocked&&flowResult.response.plan&&therapyBusy===null);
+ // Alerts were computed for one case and one text: any later change makes them need re-evaluation.
+ const therapyEdited=Boolean(therapeuticPlan&&THERAPEUTIC_SECTION_KEYS.some(key=>therapeuticPlan.sections[key]!==therapyOriginalSections?.[key]));
+ // P2: alerts are stale only when the case/context changed. A free-text edit leaves them as computed for the generated text,
+ // and a current manual review of this version is never presented as missing.
+ const therapyAlertsStale=Boolean(therapeuticPlan&&!therapyCaseCurrent);
+ const therapyAlertsEdited=Boolean(therapeuticPlan&&therapyCaseCurrent&&therapyEdited);
+ latestNoteSnapshot.current=()=>{try{return noteRequestSnapshot(buildNote());}catch{return null;}};
+ const testsCandidateCurrent=Boolean(testsCandidate&&testsCandidate.snapshot===latestNoteSnapshot.current());
+ const testsResultCurrent=Boolean(testsResult&&testsResultRevision===noteRevision.current);
+ // Prepare: the service reads the chosen report of this note; the result is bound to the note snapshot it came from.
+ async function prepareTests(report:TestReportReference){
+   const requestId=++testsRequestId.current;
+   setTestsSelected(report);setTestsCandidate(null);setTestsResult(null);setTestsIssues([]);setTestsError(null);
+   let note:ClinicalNotePayload;
+   try{note=buildNote();}catch(error){setTestsError(error instanceof Error?error.message:therapyCopy.errorValidate);return;}
+   const snapshot=noteRequestSnapshot(note);
+   const stillCurrent=()=>active.current&&requestId===testsRequestId.current&&latestNoteSnapshot.current()===snapshot;
+   setTestsBusy(true);
+   try{
+     const response=await prepareTestCalculation(note,report);
+     if(!stillCurrent()) return;
+     if(response.blocked||!response.candidate){setTestsIssues(response.issues.map(issue=>issue.message));return;}
+     setTestsCandidate({report,candidate:response.candidate,snapshot});
+   }catch(error){if(stillCurrent())setTestsError(connectionErrorMessage(error,ui)??(error instanceof Error?error.message:therapyCopy.errorValidate));}
+   finally{if(requestId===testsRequestId.current)setTestsBusy(false);}
+ }
+ // Calculate: applied only if the note is still the one the candidate was prepared from. Only complementary_tests may change.
+ async function calculateTests(values:ReviewedTestValues|undefined){
+   const state=testsCandidate;
+   if(!state) return;
+   const requestId=++testsRequestId.current;
+   let note:ClinicalNotePayload;
+   try{note=buildNote();}catch(error){setTestsError(error instanceof Error?error.message:therapyCopy.errorValidate);return;}
+   const snapshot=noteRequestSnapshot(note);
+   if(snapshot!==state.snapshot){setTestsError(therapyCopy.testsCalcStale);return;}
+   const stillCurrent=()=>active.current&&requestId===testsRequestId.current&&latestNoteSnapshot.current()===snapshot;
+   setTestsBusy(true);setTestsError(null);setTestsIssues([]);
+   try{
+     const response=await calculateReviewedTest(note,state.candidate,{confirmed:true,...(values?{values}:{})});
+     if(!stillCurrent()) return;
+     if(response.blocked){setTestsIssues(response.issues.map(issue=>issue.message));return;}
+     // Strict helper: only one derived report appended under `other`, the exact review revocation, everything else unchanged.
+     // The server's own revocation of clinician_validation is expected here; no parallel comparison is made.
+     const applied=applyReviewedTestNote(note,snapshot,response);
+     if(!applied||!response.result){setTestsError(therapyCopy.flowIncompatible);return;}
+     setReports(applied.complementary_tests);
+     // The new report changes the context: the previous receipt is revoked; the edited treatment is kept.
+     touch();
+     setTestsResult(response.result);
+     setTestsResultRevision(noteRevision.current);
+     setTestsCandidate(null);
+   }catch(error){if(stillCurrent())setTestsError(connectionErrorMessage(error,ui)??(error instanceof Error?error.message:therapyCopy.errorValidate));}
+   finally{if(requestId===testsRequestId.current)setTestsBusy(false);}
+ }
+ latestPreviewSnapshot.current=()=>{try{return therapyReviewSnapshot(buildNote());}catch{return null;}};
+ const previewCurrent=Boolean(therapyPreview&&!therapyPreview.error&&therapyPreview.snapshot===latestPreviewSnapshot.current());
+ // Server preview: the same note-to-sections source as Word/PDF. The client never composes or serialises the text.
+ // The note is built without export_allowed; any response for a note that has since changed is discarded.
+ async function previewExport(){
+   const revision=noteRevision.current;
+   let note:ClinicalNotePayload;
+   try{note=buildNote();}catch(error){setTherapyPreview({revision,snapshot:'',text:'',reviewed:false,blocked:false,issues:[],error:error instanceof Error?error.message:therapyCopy.errorValidate});return;}
+   const snapshot=therapyReviewSnapshot(note);
+   const stillCurrent=()=>revision===noteRevision.current&&latestPreviewSnapshot.current()===snapshot;
+   try{
+     const result=await previewTherapeuticFlow(note);
+     if(!stillCurrent()) return;
+     setTherapyPreview({revision,snapshot,text:result.text,reviewed:result.reviewed,blocked:result.blocked,issues:result.issues.map(issue=>issue.message)});
+   }catch(error){
+     if(stillCurrent()) setTherapyPreview({revision,snapshot,text:'',reviewed:false,blocked:false,issues:[],error:connectionErrorMessage(error,ui)??(error instanceof Error?error.message:therapyCopy.errorValidate)});
+   }
+ }
+ async function runFlow(query:string,selection:TherapySelection=therapySelection,infusion:InfusionPatch=infusionInputs){
    setTab('plan');
-   if(!canSuggestTherapy||!selection.label.trim()) return;
+   if(!flowReady(query,selection)) return;
    touch();
    const revision=noteRevision.current;
    const requestId=++therapyRequestId.current;
+   let request:TherapeuticFlowRequest;
+   try{request=buildFlowRequest(query,selection,infusion);}catch(error){setApiError(error instanceof Error?error.message:therapyCopy.errorSuggest);return;}
+   const snapshot=flowRequestSnapshot(request);
    const isCurrent=()=>active.current&&revision===noteRevision.current&&requestId===therapyRequestId.current;
-   const note=buildNote();
-   const contextSnapshot=therapyContextSnapshot(note,selection,therapyContext);
    setApiError('');setTherapyBusy('suggest');
    try{
-     const result=await suggestTherapeuticPlan(note,selection,therapyContext);
+     const response=await generateTherapeuticFlow(request);
      if(!isCurrent()) return;
-     if(result.blocked||!result.plan){setApiError(result.issues.map(issue=>issue.message).join(' · ')||therapyCopy.errorSuggest);return;}
-     const includePrior=!therapeuticPlan&&therapyIncludePrevious&&Boolean(plan.trim());
-     setTherapyOriginalSections({...result.plan.sections});
-     setTherapyOriginalMetadata(therapySourceSnapshot(result.plan));
-     const proposal=includePrior?{...result.plan,sections:{...result.plan.sections,medications:[result.plan.sections.medications,plan.trim()].filter(Boolean).join('\n\n')}}:result.plan;
-     setTherapeuticPlan(proposal);
-     setTherapyGeneratedContext(contextSnapshot);
-     setTherapyEditing(includePrior);
-     setTherapySelection(selection);
+     const pending:FlowResult={query,response,request,snapshot,selection};
+     // Without an existing plan nothing is overwritten: the first complete proposal is shown as the plan at once.
+     // With a plan, the proposal waits for an explicit «Usar esta propuesta» and shows its differences first.
+     setFlowResult(pending);
+     if(!therapeuticPlan&&!response.blocked&&response.plan) applyFlowResult(pending);
    }catch(error){if(isCurrent())setApiError(connectionErrorMessage(error,ui)??(error instanceof Error?error.message:therapyCopy.errorSuggest));}
    finally{if(requestId===therapyRequestId.current)setTherapyBusy(null);}
+ }
+ function requestTherapy(selection:TherapySelection=therapySelection){return runFlow('',selection);}
+ function applyFlowResult(result:FlowResult){
+   if(!flowIsCurrent(result)) return;
+   // The service returns the normalised note. Only encounter.age may differ from what was sent, and only when none was sent.
+   const applied=applyFlowProposal(result.request,result.snapshot,result.response);
+   if(!applied){setApiError(therapyCopy.flowUnavailable);return;}
+   const proposed=applied.therapeutic_plan;
+   if(!proposed){setApiError(therapyCopy.errorSuggest);return;}
+   const sentAge=result.request.note.encounter.age;
+   const noAgeSent=sentAge.years===null&&sentAge.months===null;
+   const expected={...result.request.note,encounter:{...result.request.note.encounter,age:noAgeSent?applied.encounter.age:sentAge}};
+   if(therapyContextSnapshot(expected,result.selection,result.request.context)!==therapyContextSnapshot(applied,result.selection,result.request.context)){
+     setApiError(therapyCopy.flowIncompatible);return;
+   }
+   if(noAgeSent){
+     if(applied.encounter.age.years!==null){setAgeUnit('years');setAge(String(applied.encounter.age.years));}
+     else if(applied.encounter.age.months!==null){setAgeUnit('months');setAge(String(applied.encounter.age.months));}
+   }
+   const includePrior=!therapeuticPlan&&therapyIncludePrevious&&Boolean(plan.trim());
+   const next=includePrior?{...proposed,sections:{...proposed.sections,medications:[proposed.sections.medications,plan.trim()].filter(Boolean).join('\n\n')}}:proposed;
+   // The generated context is taken from the applied note itself, so the age it carries matches the form.
+   const contextSnapshot=therapyContextSnapshot(applied,result.selection,result.request.context);
+   setTherapyOriginalSections({...proposed.sections});
+   setTherapyOriginalMetadata(therapySourceSnapshot(proposed));
+   setTherapeuticPlan(next);
+   setTherapyGeneratedContext(contextSnapshot);
+   setTherapyEditing(includePrior);
+   setTherapeuticReview(null);
+   setTherapyValidatedSnapshot(null);
+   setTherapyConfirmations({individualized:false,medication_safety_reviewed:false});
+   setFlowResult(null);
  }
  async function validateTherapy(){
    if(!canValidateTherapy||!therapeuticPlan) return;
@@ -428,8 +612,9 @@ function ClinicalNoteEditor(){
    if(!draftName.trim()&&!draftOfficial.trim()&&!draftAi.trim()) return;
    const id=`${Date.now()}-${mcdt.length}`;
    setMcdt(x=>[...x,{id,kind:draftKind,name:draftName||draftKind,official:draftOfficial,ai:draftAi,state:'pending',
-     provenance:'entrada manual → revisão médica',privacyChecked:true,burnedChecked:true,sourceReference:`ui:${id}`}]);
+     provenance:MANUAL_PROVENANCE,privacyChecked:true,burnedChecked:true,sourceReference:`ui:${id}`}]);
    setDraftName('');setDraftOfficial('');setDraftAi('');touch();
+   setReviewFocus({id}); // same focus path as uploaded files: the new card is announced and brought into view
  }
  async function acceptCard(id:string){
    if(numericStop){setApiError(ui('{{label}}: introduce un número finito con punto decimal.', {label:ui('Idade')}));return;}
@@ -527,6 +712,11 @@ function ClinicalNoteEditor(){
  }
  const card='rounded-2xl border border-border bg-surface p-4 shadow-card';
  const timelineItems=timeline.slice().reverse();
+ function tabLabel(id:NoteTab,label:string){
+   if(id==='text') return workspaceCopy.tab;
+   if(id==='plan') return therapyCopy.navigationTreatment;
+   return ui(label);
+ }
 
  const content=<>
    {tab==='text'&&<FreeTextWorkspace current={{chief,hpi,pmh,meds,allergies,exam,problems,plan}} onApply={applyWorkspace} onGoExport={()=>setTab('export')} hasIdentifier={hasLocalIdentifierLabel}/>}
@@ -546,6 +736,10 @@ function ClinicalNoteEditor(){
    </section>}
 
    {tab==='mcdt'&&<section className="space-y-4">
+    <TestsCalculationPanel reports={reports} selected={testsSelected} onSelect={report=>void prepareTests(report)}
+      state={testsCandidate} stateCurrent={testsCandidateCurrent} busy={testsBusy} issues={testsIssues} error={testsError}
+      onCalculate={values=>void calculateTests(values)} result={testsResult} resultCurrent={testsResultCurrent}/>
+    <div className={card}><h2 className="font-bold">{ui("Pruebas desde documento")}</h2><p className="mt-1 text-sm text-muted">{ui("Entrada textual PDF/TXT existente en Escalas. Los valores extraídos son candidatos que debe revisar antes de usarlos.")}</p><Link className="btn-ghost mt-3 inline-flex" to="/scores?mode=document">{ui("Abrir entrada de documento")}</Link></div>
     <div className={card}><h2 className="text-lg font-bold">{ui("Adicionar MCDT")}</h2><div className="mt-3 flex flex-wrap gap-2">{mcdtKinds.map(k=><button key={k} aria-pressed={draftKind===k} className={`btn ${draftKind===k?'btn-primary':'btn-ghost'}`} onClick={()=>setDraftKind(k)}>+ {ui(k)}</button>)}</div>
       <div className="mt-4 grid gap-3">
       {r51PrototypeEnabled()?(EntryOverride?<Suspense fallback={null}><EntryOverride busy={busy} ui={ui} language={i18n.resolvedLanguage ?? 'es'} onConfirm={(file,kind)=>void onUpload(file,kind)}/></Suspense>:<ModalityEntry busy={busy} ui={ui} language={i18n.resolvedLanguage ?? 'es'} onConfirm={(file,kind)=>void onUpload(file,kind)}/>):<label className="min-w-0 rounded-xl border border-dashed border-border p-4"><span className="label">{ui("Upload clínico")}</span><input aria-label={ui("Upload clínico")} className="w-full max-w-full" type="file" disabled={busy} accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.csv,.json,.xml,.dcm" onChange={e=>void onUpload(e.target.files?.[0])}/><span className="mt-2 block text-xs text-muted">{uploadName?ui("Ficheiro selecionado: ")+uploadName:ui("O original não é guardado nem incorporado no relatório por defeito.")}</span></label>}
@@ -563,7 +757,7 @@ function ClinicalNoteEditor(){
       {x.prepared&&kindSourceMessage(x.prepared.kind_source,ui)&&<p className="mt-1 text-xs text-muted">{ui("Categoria efetiva:")} {ui(effectiveCategoryLabel(x.prepared.kind,x.kind))} — {kindSourceMessage(x.prepared.kind_source,ui)}</p>}
       {qualityMessages.length > 0 && <p role="status" className="mt-2 rounded-xl border border-warn p-3 text-sm">{qualityMessages.join(' · ')}</p>}
       <p className="mt-3 text-xs font-semibold uppercase text-muted">{ui("Informe oficial / extraído")}</p><textarea aria-label={`${ui("Informe oficial / extraído")} ${x.name}`} className="input mt-1 min-h-20" value={x.official} onChange={e=>editCard(x.id,{official:e.target.value})}/>
-      <p className="mt-3 text-xs font-semibold uppercase text-primary">{ui("Interpretação IA")}</p><textarea aria-label={`${ui("Interpretação IA")} ${x.name}`} className="input mt-1 min-h-20" value={x.ai} onChange={e=>editCard(x.id,{ai:e.target.value})}/><p className="mt-2 text-xs text-muted">{ui("Proveniência:")} {x.provenance}</p>
+      <p className="mt-3 text-xs font-semibold uppercase text-primary">{ui("Interpretação IA")}</p><textarea aria-label={`${ui("Interpretação IA")} ${x.name}`} className="input mt-1 min-h-20" value={x.ai} onChange={e=>editCard(x.id,{ai:e.target.value})}/><p className="mt-2 text-xs text-muted">{ui("Proveniência:")} {x.provenance===MANUAL_PROVENANCE?ui(MANUAL_PROVENANCE):x.provenance}</p>
       {x.prepared?.privacy.manual_file_privacy_review_required&&<label className="mt-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={x.privacyChecked} onChange={e=>editCard(x.id,{privacyChecked:e.target.checked})}/>{ui("Metadados/identificadores do ficheiro revistos.")}</label>}
       {x.prepared?.privacy.burned_in_identifier_review_required&&<label className="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" checked={x.burnedChecked} onChange={e=>editCard(x.id,{burnedChecked:e.target.checked})}/>{ui("Identificadores visíveis/burned-in revistos.")}</label>}
       {x.prepared?.privacy.status==='STOP'&&<p className="mt-2 text-sm font-semibold text-danger">{ui("STOP: o backend detetou possível identificador direto no conteúdo.")}</p>}
@@ -614,7 +808,16 @@ function ClinicalNoteEditor(){
    </section>}
 
    {tab==='plan'&&<section className="space-y-4">
-    <TherapeuticPlanPanel selection={therapySelection} catalog={therapyCatalog} catalogError={therapyCatalogError}
+    <TherapeuticPlanPanel
+      flow={{query:flowQuery,onQuery:setFlowQuery,canRun:flowCanRun,busy:therapyBusy!==null,onRun:()=>void runFlow(flowQuery),
+        diagnosisStatus:flowDiagnosisStatus,onDiagnosisStatus:status=>{setFlowDiagnosisStatus(status);touch();},
+        prep:flowPrep,onPrep:setFlowPrep,prepVisible:prepVisibleFor(flowQuery),
+        onInfusion:patch=>{const next={...infusionInputs,...patch};setInfusionInputs(next);void runFlow(flowQuery,therapySelection,next);},
+        result:flowResult,stale:flowStale,currentPlan:therapeuticPlan,canApply:flowCanApply,applyReplaces:Boolean(therapeuticPlan),
+        onApply:()=>{if(flowResult)applyFlowResult(flowResult);}}}
+      alertsStale={therapyAlertsStale} alertsEdited={therapyAlertsEdited}
+      preview={therapyPreview} previewCurrent={previewCurrent} onPreview={()=>void previewExport()}
+      selection={therapySelection} catalog={therapyCatalog} catalogError={therapyCatalogError}
       onSelection={changeTherapySelection} weight={therapyWeight} weightInvalid={therapyWeightInvalid}
       onWeight={value=>{setTherapyWeight(value);touch();}} allergiesReviewed={therapyAllergiesReviewed}
       onAllergiesReviewed={checked=>{setTherapyAllergiesReviewed(checked);touch();}}
@@ -631,6 +834,17 @@ function ClinicalNoteEditor(){
     {!therapeuticPlan&&<div className="grid gap-4 md:grid-cols-2"><div className={card}><h2 className="font-bold">{ui("Destino")}</h2>{assessment?.disposition.map((x,i)=><p className="mt-2 text-sm" key={i}>{x.action}</p>)}</div><div className={card}><h2 className="font-bold">{ui("Reavaliação")}</h2>{assessment?.reassessment.map((x,i)=><p className="mt-2 text-sm" key={i}>{x.action}</p>)}</div></div>}
    </section>}
 
+   {tab==='discharge'&&<section className={card} data-testid="discharge-editor"><h2 className="text-lg font-bold">{ui('Informe de alta')}</h2>
+    <p className="mt-2 text-sm text-muted">{ui('Documentación profesional de esta nota. Las instrucciones para el paciente se revisan aparte; el módulo pediátrico existente está disponible como herramienta independiente.')}</p>
+    <Link className="btn-ghost mt-2 inline-flex" to="/pediatrics">{ui('Abrir módulo pediátrico ambulatorio')}</Link>
+    <p className="mt-2 text-sm text-muted">{ui('Revise el destino, el tratamiento y las instrucciones para este paciente. No se generan recomendaciones automáticamente.')}</p>
+    <div className="mt-4 grid gap-3">{([
+      ['report','Informe de alta'],['instructions','Instrucciones para el paciente'],
+      ['treatment','Tratamiento al alta'],['followUp','Seguimiento'],['warningSigns','Signos de alarma'],
+    ] as const).map(([key,label])=><label key={key}><span className="label">{ui(label)}</span><textarea className="input min-h-24" value={discharge[key]} onChange={event=>{setDischarge(current=>({...current,[key]:event.target.value}));touch()}}/></label>)}</div>
+    <button className="btn-ghost mt-4" disabled={!clinicianReviewed} onClick={()=>{setDischarge(current=>({...current,report:current.report||[chief,hpi,exam,problems].filter(Boolean).join('\n\n')}));touch()}}>{ui('Copiar datos revisados de la nota')}</button>
+    <button className="btn-primary ml-2 mt-4" onClick={()=>setTab('export')}>{ui('Revisar y exportar')}</button>
+   </section>}
    {tab==='export'&&<section className={card}><h2 className="text-lg font-bold">{ui("Revisão e exportação")}</h2><div className="mt-4 grid gap-2 text-sm">
     <label className="flex items-center gap-2"><input type="checkbox" checked={privacyAck} onChange={e=>changePrivacy(e.target.checked)}/>{ui("Identificadores diretos removidos; texto livre, metadados e privacidade revistos.")}</label>
     <label className="flex items-center gap-2"><input type="checkbox" checked={clinicianReviewed} onChange={e=>{setClinicianReviewed(e.target.checked);noteRevision.current+=1;}}/>{ui("Médico reviu e valida o conteúdo clínico atual.")}</label>
@@ -670,8 +884,8 @@ function ClinicalNoteEditor(){
    {privacyStop&&<div role="alert" className="rounded-xl border border-danger bg-surface p-4 text-sm font-semibold text-danger">{ui("STOP: possível identificador direto no texto. Remova-o antes de análise/exportação.")}</div>}
    {apiError&&<div ref={errorElement} tabIndex={-1} role="alert" className="rounded-xl border border-danger bg-surface p-4 text-sm text-danger">{apiError}</div>}
 
-   <nav className="overflow-x-auto" aria-label={ui("Secções da nota")}><div className="flex min-w-max gap-1 rounded-xl border border-border bg-surface p-1">
-    {tabs.map(([id,label])=><button key={id} data-testid={`note-tab-${id}`} onClick={()=>setTab(id)} className={`min-h-[44px] rounded-lg px-3 py-2 text-sm font-semibold ${tab===id?'bg-primary text-primary-fg':'text-muted hover:bg-surface-2'}`} aria-current={tab===id?'page':undefined}>{id==='text'?workspaceCopy.tab:ui(label)}{id==='mcdt'&&pending>0?` (${pending})`:''}</button>)}
+   <nav ref={tabsNav} className="overflow-x-auto" aria-label={ui("Secções da nota")}><div className="flex min-w-max gap-1 rounded-xl border border-border bg-surface p-1">
+    {tabs.map(([id,label])=><button key={id} data-testid={`note-tab-${id}`} onClick={()=>setTab(id)} className={`min-h-[44px] rounded-lg px-3 py-2 text-sm font-semibold ${tab===id?'bg-primary text-primary-fg':'text-muted hover:bg-surface-2'}`} aria-current={tab===id?'page':undefined}>{tabLabel(id,label)}{id==='mcdt'&&pending>0?` (${pending})`:''}</button>)}
    </div></nav>
 
    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">

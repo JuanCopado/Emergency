@@ -616,6 +616,18 @@ def dispatch(path, payload):
     if path == "/api/clinical-note/therapy/suggest":
         from therapeutic_plan_workflow import suggest
         return HTTPStatus.OK, suggest(payload)
+    if path == "/api/clinical-note/therapy/flow":
+        from therapeutic_flow import generate
+        return HTTPStatus.OK, generate(payload)
+    if path == "/api/clinical-note/therapy/preview":
+        from therapeutic_flow import preview
+        return HTTPStatus.OK, preview(payload)
+    if path == "/api/clinical-note/therapy/tests/prepare":
+        from therapeutic_test_calculations import prepare
+        return HTTPStatus.OK, prepare(payload)
+    if path == "/api/clinical-note/therapy/tests/calculate":
+        from therapeutic_test_calculations import calculate
+        return HTTPStatus.OK, calculate(payload)
     if path == "/api/clinical-note/therapy/validate":
         from therapeutic_plan_workflow import validate
         return HTTPStatus.OK, validate(payload)

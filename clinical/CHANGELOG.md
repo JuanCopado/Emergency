@@ -1,3 +1,7 @@
+29/11/2026 - i18n: traducciones pt/en/zh de las etiquetas de Pruebas desde documento, Informe de alta y límites de peso (PR147 y avisos de farmacología aguda/pediatría); sin cambios clínicos.
+
+29/11/2026 - UI/UX: portada con accesos rápidos, logotipo e iconos PWA, menú sin solapes; sin cambios clínicos; STATE.md no se modifica en esta rama porque está fijado por hash en tools/emergency-mcp/source-pins.json. CLINICALLY_PENDING.
+
 28/11/2026 - Evaluación de imágenes: rechazar cálculo de métricas cuando el gate devuelve `metrics_eligible=false`, también con solicitud omitida/falsa. Regresión sintética RED→GREEN y controles focales; sin alterar fórmulas, motores, referencias, aprobación o estados. qa/IMAGE_METRIC_ELIGIBILITY_20261128.md. CLINICALLY_PENDING.
 
 28/11/2026 - UI/UX: pestaña Texto libre (original inmutable, propuesta por encabezados, documento final editable, aplicar sin sobrescribir); sin cambios clínicos. CLINICALLY_PENDING.

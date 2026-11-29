@@ -104,3 +104,14 @@ it('omits inactive preparation data after changing to a dose-only mode',async ()
   calculate(); await screen.findByRole('region',{name:'Resultado farmacológico'});
   expect(JSON.parse(String(fetcher.mock.calls[1]?.[1]?.body)).inputs).toEqual({scope:'dose_only'});
 });
+
+it('shows a localized unavailable state with working alternatives when the catalogue cannot load', async () => {
+  vi.spyOn(globalThis,'fetch').mockRejectedValue(new Error('Local API session is not configured.'));
+  renderAt('/acute-medications',[{path:'/acute-medications',element:<AcuteMedications/>}], 'es');
+  const state = await screen.findByTestId('acute-unavailable');
+  expect(state).toHaveTextContent('Medicación urgente no disponible ahora');
+  expect(screen.getByRole('link',{name:'Calculadora de perfusiones'})).toHaveAttribute('href','/calculator');
+  expect(screen.getByRole('link',{name:'Fichas de fármacos'})).toHaveAttribute('href','/drugs');
+  expect(screen.getAllByRole('alert')).toHaveLength(1);
+  expect(screen.getByRole('alert')).toHaveTextContent('Local API session is not configured.');
+});

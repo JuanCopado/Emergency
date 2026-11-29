@@ -1,0 +1,407 @@
+"""Case orchestration over canonical therapeutic sources and signed note plans.
+
+This module does not invent doses, approve a product, or replace the existing
+therapy review/export gates. Missing clinical coverage is an explicit result.
+"""
+from copy import deepcopy
+import hashlib
+import json
+from pathlib import Path
+import re
+import unicodedata
+
+from infusion_calculator import fixed_dose_ml_h
+from pediatric_numbers import positive,nonnegative
+from therapeutic_flow_profiles import compile_profile, registry_revision,REGISTRY,coverage_status
+from acute_medication_contracts import regimens
+from therapeutic_source_events import read_events, review_revision
+
+
+def revision():
+    dependencies = [Path(__file__), *(Path(__file__).with_name(name) for name in (
+        "therapeutic_flow_profiles.py", "infusion_calculator.py", "pediatric_numbers.py",
+        "acute_medication_contracts.py", "therapeutic_source_events.py", "therapeutic_test_calculations.py"))]
+    return hashlib.sha256(b"\0".join(p.read_bytes() for p in dependencies) + registry_revision().encode()).hexdigest()
+
+
+def _normal(value):
+    text = unicodedata.normalize("NFKD", value).casefold()
+    return " ".join("".join(c for c in text if not unicodedata.combining(c)).split())
+
+
+def _negated(text, start):
+    # Deliberately bounded recognition, not a claim of general clinical NLP.
+    # If a supported entity occurs under an explicit nearby negation, it must
+    # never become a positive dose/context input. Preserve original query.
+    prefix = re.split(r"[,;.\n]|\bsino\b", text[:start])[-1]
+    return re.search(r"\b(?:no|sin|sem|nao|not|without|niega|denies|deny)(?:\s+\w+){0,3}\s*$", prefix) is not None
+
+
+def _number_entity(text, pattern):
+    values = {float(m[1].replace(",", ".")) for m in re.finditer(pattern, text) if not _negated(text, m.start())}
+    return (next(iter(values)) if len(values) == 1 else None), len(values) > 1
+
+
+def recognize(query):
+    """Explicit finite vocabulary: never fall back from unknown drug to another."""
+    if not isinstance(query, str) or len(query) > 2000:
+        raise ValueError("query must be a bounded string")
+    text = _normal(query)
+    age_years, age_conflict = _number_entity(text, r"\b(\d{1,3}(?:[.,]\d+)?)\s*(?:anos|years?|yrs?|岁)\b")
+    weight_kg, weight_conflict = _number_entity(text, r"\b(\d{1,3}(?:[.,]\d+)?)\s*kg\b")
+    if age_years is not None and not 0 <= age_years <= 130:
+        raise ValueError("age outside supported range")
+    if weight_kg is not None and not 0 < weight_kg <= 1000:
+        raise ValueError("weight outside supported range")
+    drug_patterns = {"isoprenaline":r"\b(?:isoprenalina|isoprenaline|isoproterenol|aleudrina)\b",
+                     "adrenaline":r"\b(?:adrenalina|adrenaline|epinephrine)\b",
+                     "noradrenaline":r"\b(?:noradrenalina|noradrenaline|norepinephrine)\b"}
+    catalog=regimens()
+    for row in catalog:
+        name=_normal(row["drug"])
+        if name not in {"adrenalina","adrenaline","epinephrine"}:
+            drug_patterns.setdefault(name,r"\b"+re.escape(name)+r"\b")
+    drugs = [name for name,pattern in drug_patterns.items() if any(not _negated(text,m.start()) for m in re.finditer(pattern,text))]
+    drug = drugs[0] if len(drugs)==1 else None
+    ambiguities = [name for name,conflict in (("age",age_conflict),("weight",weight_conflict),("drug",len(drugs)>1)) if conflict]
+    diagnosis = None
+    def present(pattern):
+        return any(not _negated(text,m.start()) for m in re.finditer(pattern,text))
+    if present(r"\b(?:bav completo|bloqueo av completo|complete (?:av|heart) block)\b"):
+        diagnosis = {"label": "Complete AV block", "module_id": "adult-arrhythmias"}
+    elif present(r"\b(?:eap|edema agudo (?:de )?pulmon|pulmonary edema|acute heart failure)\b"):
+        diagnosis = {"label": "Acute pulmonary edema", "module_id": "acute-heart-failure"}
+    elif present(r"\b(?:stemi|iam (?:con )?elevacion|iamcest)\b"):
+        diagnosis = {"label": "ST-elevation myocardial infarction", "module_id": "acute-coronary-syndrome"}
+    drug_request = bool(re.search(r"\b(?:perfusion|infusion|dose|dosis)\b", text))
+    weighted_pattern=r"(?:\d+(?:[.,]\d+)?\s*)?(?:mcg|[uμ]g|micrograms?|microgramos?)\s*/\s*kg\b"
+    weight_based=any(not _negated(text,m.start()) for m in re.finditer(weighted_pattern,text))
+    requested_dose,dose_conflict=_number_entity(text,r"\b(\d+(?:[.,]\d+)?)\s*(?:mcg|[uμ]g|micrograms?|microgramos?)\s*/\s*min\b")
+    if dose_conflict:ambiguities.append("dose")
+    return {"query": query, "drug": drug, "age_years": age_years,
+            "weight_kg": weight_kg, "diagnosis": diagnosis,
+            "ambiguities": ambiguities,
+            "supported_flow":drug=="isoprenaline",
+            "matched_contracts":[r["id"] for r in catalog if _normal(r["drug"]) == drug or (drug=="adrenaline" and _normal(r["drug"])=="adrenalina")],
+            "weight_based_request":weight_based,"requested_dose_mcg_min":requested_dose,
+            "presentation_reference":"https://cima.aemps.es/cima/dochtml/ft/47131/FT_47131.html" if re.search(r"\baleudrina\b",text) else None,
+            "unknown_drug_request": drug_request and drug is None}
+
+
+def _alert(code, state, message, action, *, severity="REVIEW", affected="plan", sources=None):
+    return {"code": code, "state": state, "severity": severity, "affected": affected,
+            "message": message, "action": action, "source_refs": sources or []}
+
+
+def _source_updates(module_id):
+    """Read documented states, not an invented periodic monitoring service."""
+    registry=Path(__file__).resolve().parents[1]/"references/evidence-registry.json"
+    evidence=json.loads(registry.read_text(encoding="utf8"))["modules"].get(module_id,{})
+    result=[]
+    if evidence.get("stored_version"):
+        result.append({"state":"incorporated","module_id":module_id,
+            "message":"Stored canonical bibliography: "+str(evidence["stored_version"])+
+                "; last documented check: "+str(evidence.get("last_checked") or "not available")+
+                ". This is the recorded incorporated source scope, not a new full-text reading or clinical release."})
+    result.extend(read_events(module_id)["events"])
+    result.append({"state": "monitor_not_available", "module_id": module_id,
+             "message": "No live periodic source monitor is connected to this request. A newly detected publication is not silently incorporated; canonical content hashes are rechecked at validation."})
+    return result
+
+
+def test_context(note):
+    """Reuse the existing accepted-report model; do not reparse numbers/units.
+
+    A recorded acceptance is not a cryptographic attestation of the final note.
+    Editing an accepted report removes this projection's recorded-acceptance
+    state unless its existing accepted-field record is updated through review.
+    """
+    result = []
+    fields = ("official_report", "ai_interpretation", "findings", "impression", "limitations")
+    for bucket,reports in note.get("complementary_tests", {}).items():
+        for index,report in enumerate(reports):
+            receipt = report.get("acceptance_provenance") or {}
+            current = {k:deepcopy(report.get(k, [] if k=="limitations" else None)) for k in fields}
+            recorded = receipt.get("accepted") == current and bool(receipt.get("prepared_integrity_token"))
+            from therapeutic_test_calculations import trusted_calculation
+            calculation=trusted_calculation(report)
+            result.append({"bucket": bucket, "index": index, "kind": report.get("kind", ""),
+                "source_reference": report.get("source_reference"), "time_label": report.get("time_label"),
+                "provenance": report.get("provenance", ""), "content": current,
+                "review_state": "recorded_calculation" if calculation else ("recorded_acceptance" if recorded else "pending_review"),
+                "numeric_extraction": "not_performed", "final_note_attestation": False})
+    return result
+
+
+def _infusion(proposed, canonical_text, dose=5):
+    """Reuse admitted dimensional engine; preparation is explicitly provided.
+
+    Confirmation records the physician's review of that case/product; it is
+    never represented as product authorization or a stock/compatibility lookup.
+    """
+    if proposed is None:
+        return None
+    required = {"drug", "amount_mg", "final_volume_ml", "diluent", "product_reference", "product_verified", "compatibility_verified"}
+    if not isinstance(proposed, dict) or set(proposed) != required or proposed["drug"] != "isoprenaline":
+        raise ValueError("invalid infusion preparation")
+    for key in ("product_verified", "compatibility_verified"):
+        if type(proposed[key]) is not bool:
+            raise ValueError("preparation confirmation must be boolean")
+    for key in ("diluent", "product_reference"):
+        if not isinstance(proposed[key], str) or not 0 < len(proposed[key].strip()) <= 500:
+            raise ValueError("preparation requires diluent and product source")
+    amount = positive("amount_mg", proposed["amount_mg"])
+    volume = positive("final_volume_ml", proposed["final_volume_ml"])
+    concentration = positive("concentration_mcg_ml", amount * 1000 / volume)
+    if not proposed["product_verified"] or not proposed["compatibility_verified"]:
+        return None
+    if "isoprenaline starting at 5 micrograms/min" not in canonical_text:
+        raise ValueError("canonical initial isoprenaline dose changed; reconcile source")
+    dose=nonnegative("dose_mcg_min",dose)
+    rate = fixed_dose_ml_h(dose * 60, concentration)
+    return {"drug": "isoprenaline", "dose_mcg_min": dose, "concentration_mcg_ml": concentration,
+            "rate_ml_h": rate, "preparation": deepcopy(proposed), "weight_required": False,
+            "scope": "Canonical initial reference plus physician-confirmed preparation; not autonomous administration clearance."}
+
+
+def _isoprenaline_proposal(facts,entities):
+    decision=json.loads(REGISTRY.read_text(encoding="utf8"))["owner_decisions"]["OWNER-ISOPRENALINE-FIXED-20261129"]
+    scope=decision["scope"]
+    if decision["disposition"]!="ACCEPTED_WITH_OWNER_CORRECTION_NOT_A_YES_TO_OLD_2MG_500ML_PROPOSAL" or scope["weight_based_isoprenaline_regimen_in_Emergency"] is not False or scope["dose_unit"]!="microgram/min":
+        raise ValueError("fixed-dose owner scope is not incorporated")
+    selected=facts.get("infusion_proposal",{})
+    if not isinstance(selected,dict) or set(selected)-{"amount_mg","final_volume_ml","dose_mcg_min"}:
+        raise ValueError("invalid fixed infusion proposal")
+    preparation=facts.get("infusion_preparation") or {}
+    amount=positive("amount_mg",selected.get("amount_mg",preparation.get("amount_mg",scope["usual_total_amount_mg"])))
+    volume=selected.get("final_volume_ml",preparation.get("final_volume_ml"))
+    if volume is not None:volume=positive("final_volume_ml",volume)
+    dose=nonnegative("dose_mcg_min",selected.get("dose_mcg_min",entities.get("requested_dose_mcg_min") if entities.get("requested_dose_mcg_min") is not None else scope["initial_dose"]))
+    if entities.get("requested_dose_mcg_min") is not None and "dose_mcg_min" in selected and entities["requested_dose_mcg_min"]!=dose:
+        raise ValueError("query dose conflicts with selected fixed dose")
+    if preparation and (amount!=preparation.get("amount_mg") or volume!=preparation.get("final_volume_ml")):
+        raise ValueError("proposed and operational preparations disagree")
+    volumes=list(scope["final_volume_options_mL"])
+    if volume is not None and volume not in volumes:volumes.append(volume)
+    options=[]
+    for final_volume in volumes:
+        concentration=positive("concentration_mcg_ml",amount*1000/final_volume)
+        options.append({"final_volume_ml":final_volume,"concentration_mcg_ml":concentration,
+                        "rate_ml_h":fixed_dose_ml_h(dose*60,concentration)})
+    return {"drug":"isoprenaline","dose_unit":"microgram/min","initial_dose_mcg_min":scope["initial_dose"],
+        "dose_mcg_min":dose,"amount_mg":amount,"selected_final_volume_ml":volume,"options":options,
+        "weight_required":False,"stock_assumed":False,"operational_preparation_confirmed":False,
+        "ampoule_message":"Five ampoules only for a verified 0.2 mg per ampoule presentation. Do not infer interchangeable salts, dose bases or stock.",
+        "owner_decision":{"id":decision["id"],"version":decision["version"],"path":"clinical/references/therapeutic-flow-projections.json#owner_decisions","record_digest":_digest_decision(decision)}}
+
+
+def _digest_decision(value):
+    return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(",",":"),allow_nan=False).encode()).hexdigest()
+
+
+def evaluate_alerts(note, plan, facts):
+    sources = plan["source_refs"]
+    allergies = note.get("history", {}).get("allergies", [])
+    medications = note.get("history", {}).get("chronic_medications", [])
+    alerts = []
+    # An empty list is not a documented negative history.
+    alerts.append(_alert("ALLERGY_COVERAGE", "not_evaluable",
+        "No automatic class/cross-reactivity allergy rule is implemented for this selected regimen.",
+        "Review known allergies and each proposed medicine; empty history is not a negative finding.", sources=sources))
+    alerts.append(_alert("INTERACTION_COVERAGE", "not_evaluable",
+        "The complete medication-interaction set is not evaluated by this flow.",
+        "Reconcile concomitant medicines and obtain an appropriate interaction review.", sources=sources))
+    # Exact duplicate entries are data reconciliation, not a claim to detect all
+    # pharmacological duplications or all aliases of an active ingredient.
+    names = [_normal(m.get("name", "")) for m in medications if isinstance(m.get("name"), str)]
+    duplicates = sorted({n for n in names if n and names.count(n) > 1})
+    duplicate_state = "detected" if duplicates else ("not_evaluable" if facts.get("medication_status", "unknown") == "unknown" else "clear_within_coverage")
+    alerts.append(_alert("EXACT_MEDICATION_DUPLICATE", duplicate_state,
+        "Repeated exact medication names in the documented list: " + ", ".join(duplicates) if duplicates else "No repeated exact medication names in the supplied list; the medication history is unknown unless explicitly reviewed, and therapeutic duplication and aliases remain unevaluated.",
+        "Reconcile duplicate records; do not stop medicines automatically.", sources=sources))
+    if allergies:
+        alerts.append(_alert("ALLERGIES_DOCUMENTED", "detected", "Allergy entries are present; this flow does not clear them against every proposed medicine.",
+                             "Review the documented substance, reaction and uncertainty.", sources=sources))
+    if facts.get("coexisting_diagnoses"):
+        alerts.append(_alert("COEXISTING_RECONCILIATION_REQUIRED", "not_evaluable",
+            "Additional established diagnoses require a reconciled plan; their separate reference regimens have not been added together.",
+            "Reconcile priorities, current treatments and conflicts before validating a combined plan.", sources=sources))
+    if plan["diagnosis"]["module_id"] == "acute-heart-failure":
+        alerts.append(_alert("AHF_PHENOTYPE_REQUIRED", "not_evaluable",
+            "Choice of nitrate, diuresis and positive pressure depends on blood pressure, perfusion, congestion and preload-dependent conditions.",
+            "Review BP/perfusion, critical aortic stenosis, right-ventricular infarction and obstructive shock before selection.", sources=sources))
+    if plan["diagnosis"]["module_id"] == "acute-coronary-syndrome":
+        alerts.append(_alert("ACS_REPERFUSION_SELECTION", "not_evaluable",
+            "Antiplatelet, anticoagulant and fibrinolysis selection is not resolved by a generic ACS diagnosis.",
+            "Confirm reperfusion strategy, bleeding risk, current antithrombotics and contraindications.", sources=sources))
+    return alerts
+
+
+def generate(payload):
+    from therapeutic_plan_workflow import suggest, _sign, _metadata, _digest
+    from clinical_note_support import validate_for_analysis
+    if not isinstance(payload, dict) or not isinstance(payload.get("note"), dict):
+        raise ValueError("flow requires a structured note")
+    note = deepcopy(payload.get("note") or {})
+    intent = payload.get("intent")
+    context = payload.get("context")
+    facts = payload.get("facts", {})
+    if not isinstance(facts, dict) or set(facts) - {"allergy_status", "medication_status", "coexisting_diagnoses", "infusion_preparation", "infusion_proposal", "parameters"}:
+        raise ValueError("invalid facts")
+    for field in ("allergy_status", "medication_status"):
+        if not isinstance(facts.get(field, "unknown"), str) or facts.get(field, "unknown") not in {"unknown", "reviewed_none", "documented"}:
+            raise ValueError("invalid confirmed/unknown fact state")
+    coexist = facts.get("coexisting_diagnoses", [])
+    if not isinstance(coexist, list) or len(coexist) > 20 or any(not isinstance(v, str) or not 0 < len(v) <= 200 for v in coexist):
+        raise ValueError("invalid coexisting diagnoses")
+    parameters=facts.get("parameters",{})
+    if not isinstance(parameters,dict) or len(parameters)>50:
+        raise ValueError("invalid clinical parameter map")
+    for key,fact in parameters.items():
+        if not re.fullmatch(r"[a-z][a-z0-9_]{0,79}",key) or not isinstance(fact,dict) or set(fact)!={"state","value","unit","source"}:
+            raise ValueError("invalid clinical parameter")
+        if fact["state"] not in ("confirmed","unknown") or (fact["state"]=="unknown" and fact["value"] is not None):
+            raise ValueError("unknown parameter is not a confirmed value")
+        if type(fact["value"]) not in (str,int,float,bool,type(None)) or (isinstance(fact["value"],str) and len(fact["value"])>500):
+            raise ValueError("invalid clinical parameter value")
+        for name in ("unit","source"):
+            if fact[name] is not None and (not isinstance(fact[name],str) or len(fact[name])>500):
+                raise ValueError("invalid clinical parameter provenance")
+        if fact["state"]=="confirmed" and (fact["value"] is None or not fact["source"]):
+            raise ValueError("confirmed parameter requires value and provenance")
+    if not isinstance(intent, dict) or set(intent) - {"query", "diagnosis", "diagnosis_status", "diagnosis_origin"}:
+        raise ValueError("invalid flow intent")
+    if (not isinstance(intent.get("diagnosis_status","hypothesis"),str) or intent.get("diagnosis_status","hypothesis") not in {"established","hypothesis"}
+            or not isinstance(intent.get("diagnosis_origin","direct"),str) or intent.get("diagnosis_origin","direct") not in {"direct","episode"}):
+        raise ValueError("invalid explicit diagnosis confirmation")
+    entities = recognize(intent.get("query", ""))
+    note_issues = validate_for_analysis(note)
+    if any(i.get("severity") == "STOP" for i in note_issues):
+        return {"blocked": True, "issues": note_issues, "plan": None,
+                "flow": {"recognized": entities, "completeness": "missing_data"}}
+    if entities["ambiguities"]:
+        return {"blocked": True, "issues": [{"code": "FLOW_ENTITIES_AMBIGUOUS", "severity": "REVIEW", "message": "Clarify conflicting age, weight or medicine entities before using this request."}], "plan": None, "flow": {"recognized": entities, "completeness": "missing_data"}}
+    if entities["drug"]=="isoprenaline" and entities["weight_based_request"]:
+        return {"blocked":True,"issues":[{"code":"ISOPRENALINE_FIXED_ONLY","severity":"REVIEW","message":"Emergency uses fixed micrograms/min for isoprenaline, initially 5 micrograms/min. A weight-based request is not applied; age is never used as weight."}],"plan":None,"flow":{"recognized":entities,"completeness":"reference"}}
+    if entities["drug"] and not entities["supported_flow"]:
+        return {"blocked":True,"issues":[{"code":"FLOW_KNOWN_DRUG_NOT_CONNECTED","severity":"REVIEW",
+            "message":"The medicine is recognized, but this FAST therapeutic route is not connected to its indication-specific contract. Existing matched contracts are identified separately; none has been automatically substituted or applied to this indication."}],
+            "plan":None,"flow":{"recognized":entities,"completeness":"partial_coverage"}}
+    diagnosis = intent.get("diagnosis")
+    if diagnosis is None and entities["diagnosis"]:
+        # Parsing is not physician confirmation. A FAST reference may show the
+        # requested condition, but must remain a reference until established.
+        diagnosis = {**entities["diagnosis"], "status": intent.get("diagnosis_status","hypothesis"), "origin": intent.get("diagnosis_origin","direct")}
+    if (not isinstance(diagnosis, dict) or set(diagnosis) != {"label", "module_id", "status", "origin"}
+            or not isinstance(diagnosis["label"], str) or not 0 < len(diagnosis["label"].strip()) <= 200
+            or not isinstance(diagnosis["module_id"], str) or not re.fullmatch(r"[a-z0-9][a-z0-9:-]{0,100}", diagnosis["module_id"])
+            or not isinstance(diagnosis["status"], str) or not isinstance(diagnosis["origin"], str)
+            or diagnosis["status"] not in {"established", "hypothesis"}
+            or diagnosis["origin"] not in {"direct", "episode"}):
+        return {"blocked": True, "issues": [{"code": "FLOW_DIAGNOSIS_REQUIRED", "severity": "REVIEW", "message": "Establish or select the intended diagnosis; an unrecognized drug is not substituted."}], "plan": None, "flow": {"recognized": entities, "completeness": "reference"}}
+    if entities["unknown_drug_request"]:
+        return {"blocked": True, "issues": [{"code": "FLOW_DRUG_UNRECOGNIZED", "severity": "REVIEW", "message": "The requested drug has no recognized flow contract; no alternative medicine was selected."}], "plan": None, "flow": {"recognized": entities, "completeness": "partial_coverage"}}
+    if ("diagnosis_status" in intent and intent["diagnosis_status"]!=diagnosis["status"]) or ("diagnosis_origin" in intent and intent["diagnosis_origin"]!=diagnosis["origin"]):
+        raise ValueError("explicit diagnosis confirmation conflicts with selection")
+    if entities["diagnosis"] and entities["diagnosis"]["module_id"] != diagnosis["module_id"]:
+        raise ValueError("query diagnosis conflicts with selected diagnosis")
+    if entities["age_years"] is not None:
+        existing_age = note.get("encounter", {}).get("age", {})
+        if existing_age.get("years") not in (None, entities["age_years"]) or existing_age.get("months") is not None:
+            raise ValueError("query age conflicts with episode age")
+        note["encounter"]["age"] = {"years": entities["age_years"], "months": None}
+    if not isinstance(context, dict):
+        raise ValueError("invalid context")
+    context = deepcopy(context)
+    if entities["weight_kg"] is not None:
+        if context.get("weight_kg") not in (None, entities["weight_kg"]):
+            raise ValueError("query weight conflicts with verified weight")
+        context["weight_kg"] = entities["weight_kg"]
+    selection = {"label": diagnosis["label"], "module_id": diagnosis["module_id"], "selection": "manual"}
+    result = suggest({"note": note, "selection": selection, "context": context})
+    if result["blocked"]:
+        return {**result, "flow": {"recognized": entities, "completeness": "missing_data"}}
+    plan = result["plan"]
+    profile = compile_profile(diagnosis["module_id"], plan["population"], parameters, diagnosis["label"])
+    if entities["drug"]=="isoprenaline" and (not profile or diagnosis["module_id"]!="adult-arrhythmias" or plan["population"]!="adult"):
+        return {"blocked":True,"issues":[{"code":"ISOPRENALINE_INDICATION_NOT_COVERED","severity":"REVIEW","message":"The fixed isoprenaline proposal is scoped to the adult bradycardia/complete AV-block pathway; it is not substituted for a different selected diagnosis."}],"plan":None,"flow":{"recognized":entities,"completeness":"partial_coverage"}}
+    selected = profile["sections"] if profile else plan["sections"]
+    if any(selected.values()):
+        plan["sections"] = selected
+    missing = deepcopy(profile["missing"]) if profile else [{"code": "CLINICAL_PROFILE_INCOMPLETE", "field": "coverage", "message": "No explicit complete source-bound component profile is incorporated for this case."}]
+    proposal=_isoprenaline_proposal(facts,entities) if entities["drug"]=="isoprenaline" else None
+    infusion=_infusion(facts.get("infusion_preparation"),plan["reference_text"],proposal["dose_mcg_min"]) if proposal else None
+    completeness=profile["completeness"] if profile else "partial_coverage"
+    if proposal:
+        # The owner-admitted fixed operation resolves these components only
+        # for the selected isoprenaline scope, never for every arrhythmia.
+        coverage=deepcopy(profile["coverage"])
+        for key in ("medication_selection","medication_dose_unit_route","medication_frequency_duration_or_stop","preparation_administration"):
+            coverage[key]={"state":"source_bound","reason":"Fixed adult isoprenaline initial-infusion proposal; canonical bridge-to-pacing scope and recorded owner decision apply.","source_entries":["p4","p5"],"owner_decision":proposal["owner_decision"]["id"]}
+        completeness,missing=coverage_status(coverage,[],{})
+        volume=proposal["selected_final_volume_ml"]
+        if volume is None:
+            completeness="missing_data"
+            missing.append({"code":"ISOPRENALINE_FINAL_VOLUME_REQUIRED","field":"final_volume_ml","message":"Choose the FINAL infusion volume; the proposed amount and fixed dose are already supplied, and weight is not needed."})
+        selected=next((o for o in proposal["options"] if o["final_volume_ml"]==volume),None)
+        rate_text=(f"Selected FINAL volume {volume:g} mL; concentration {selected['concentration_mcg_ml']:g} micrograms/mL; rate {selected['rate_ml_h']:g} mL/h." if selected else
+            "Choose a FINAL volume: "+"; ".join(f"{o['final_volume_ml']:g} mL -> {o['rate_ml_h']:g} mL/h" for o in proposal["options"])+". No volume is inferred as universally preferred.")
+        plan["sections"]["medications"]=("Isoprenaline IV infusion. Canonical/owner initial FIXED reference: 5 micrograms/min. "
+            f"Current {'initial proposal' if proposal['dose_mcg_min']==5 else 'physician-selected fixed target'}: {proposal['dose_mcg_min']:g} micrograms/min. "
+            f"Proposed total labelled amount {proposal['amount_mg']:g} mg (usual owner proposal 1 mg, editable). "+rate_text+
+            " Dose is independent of weight. Bridge in the bradycardia pathway while arranging pacing; no new automatic titration interval, target or maximum has been invented. "+
+            proposal["ampoule_message"]+" Verify actual product/dose basis, diluent, compatibility, route and monitoring before administration.")
+        if infusion:
+            proposal["operational_preparation_confirmed"]=True
+            plan["sections"]["medications"]+=f" Physician-confirmed case preparation: {infusion['preparation']['diluent']}; product reference {infusion['preparation']['product_reference']}."
+        proposal["medication_text_digest"]=_digest(plan["sections"]["medications"])
+    flow = {"diagnosis": diagnosis, "recognized": entities, "facts": facts, "flow_revision": revision(),
+            "source_review_revision": review_revision(diagnosis["module_id"]),
+            "completeness": "reference" if diagnosis["status"] == "hypothesis" else completeness,
+            "missing": missing, "alerts": evaluate_alerts(note, plan, facts),
+            "source_updates": _source_updates(diagnosis["module_id"]), "tests": test_context(note)}
+    if any(t["review_state"] == "pending_review" for t in flow["tests"]):
+        flow["alerts"].append(_alert("TESTS_PENDING_REVIEW", "not_evaluable",
+            "One or more reports lack a matching recorded acceptance; their text has not been converted into numeric calculation inputs.",
+            "Review original, source, units and time/sample before using a dependent result.", sources=plan["source_refs"]))
+    if infusion:
+        flow["infusion"] = infusion
+    if proposal:
+        flow["scope"]="adult_fixed_isoprenaline_initial_infusion_proposal"
+        flow["infusion_proposal"]=proposal
+        flow["alerts"].append(_alert("ISOPRENALINE_PRODUCT_REVIEW","not_evaluable",
+            "The amount/volume is a proposed labelled preparation, not proof of local stock, interchangeable salts, or automated compatibility/contraindication clearance.",
+            "Review the actual presentation, amount basis, diluent, line, monitoring and relevant patient risks. Physician validation applies to this version only.",sources=plan["source_refs"]))
+    if missing and flow["completeness"] == "complete_for_scope":
+        flow["completeness"] = "missing_data"
+    plan["flow"] = flow
+    plan["suggested_content_digest"] = _digest(plan["sections"])
+    plan["generation_token"] = _sign("therapy-draft-v1", _metadata(plan))
+    proposed = deepcopy(note)
+    proposed["therapeutic_plan"] = plan
+    issues = validate_for_analysis(proposed)
+    if any(i.get("severity") == "STOP" for i in issues):
+        return {"blocked": True, "issues": issues, "plan": None, "flow": {"recognized": entities, "completeness": "missing_data"}}
+    return {**result, "plan": plan, "flow": flow, "context_note": note}
+
+
+def preview(payload):
+    """Render the same canonical note sections as PDF/Word; no export override."""
+    from clinical_note_support import validate_for_analysis
+    from therapeutic_plan_workflow import _check_draft, export_findings
+    from clinical_note_exporter import note_to_sections
+    note=payload.get("note")
+    if not isinstance(note,dict):
+        raise ValueError("preview requires a structured note")
+    issues=validate_for_analysis(note)
+    if any(i.get("severity")=="STOP" for i in issues):
+        return {"blocked":True,"reviewed":False,"issues":issues,"sections":[],"text":""}
+    draft_issues=_check_draft(note)
+    if any(i["code"] in {"THERAPY_REQUIRED","THERAPY_DRAFT_INVALID"} for i in draft_issues):
+        return {"blocked":True,"reviewed":False,"issues":draft_issues,"sections":[],"text":""}
+    review_issues=export_findings(note)
+    sections=note_to_sections(note)
+    return {"blocked":False,"reviewed":not review_issues,"issues":issues+review_issues,
+            "current_source_updates":_source_updates(note["therapeutic_plan"]["diagnosis"]["module_id"]),
+            "sections":[{"title":title,"lines":lines} for title,lines in sections],
+            "text":"\n\n".join(title+"\n"+"\n".join(lines) for title,lines in sections)}

@@ -1,0 +1,22 @@
+{
+  "es": {
+    "library": { "eyebrow": "Biblioteca clínica", "title": "Patologías y módulos", "intro": "Acceso directo al contenido clínico canónico con botones de algoritmo, pantalla completa, PDF y procedimientos relacionados.", "search": "Buscar patología o módulo" },
+    "guides": { "eyebrow": "Guías clínicas exportables", "title": "Pantalla completa · impresión · PDF", "intro": "Cobertura automática de los {{count}} módulos clínicos del manifiesto, conservando el contenido canónico y su estado de evidencia. Los algoritmos rápidos seleccionados disponen además de una vista resumida específica.", "quick": "Algoritmos rápidos" },
+    "procedures": { "title": "Procedimientos", "summary": "196 canónicos · 4 alias · 16 familias · YELLOW: revisión clínica pendiente.", "note": "196 fichas completas desde la fuente canónica; imágenes sujetas a revisión separada.", "name": "Nombre o PROC-ID", "family": "Familia", "level": "Nivel", "allFamilies": "Todas", "allLevels": "Todos", "count": "procedimientos" }
+  },
+  "en": {
+    "library": { "eyebrow": "Clinical library", "title": "Conditions and modules", "intro": "Direct access to canonical clinical content with algorithm buttons, full screen, PDF and related procedures.", "search": "Search condition or module" },
+    "guides": { "eyebrow": "Exportable clinical guides", "title": "Full screen · print · PDF", "intro": "Automatic coverage of the {{count}} clinical modules in the manifest, preserving the canonical content and its evidence status. Selected quick algorithms also have a specific summary view.", "quick": "Quick algorithms" },
+    "procedures": { "title": "Procedures", "summary": "196 canonical · 4 aliases · 16 families · YELLOW: clinical review pending.", "note": "196 complete sheets from the canonical source; images are subject to separate review.", "name": "Name or PROC-ID", "family": "Family", "level": "Level", "allFamilies": "All", "allLevels": "All", "count": "procedures" }
+  },
+  "pt": {
+    "library": { "eyebrow": "Biblioteca clínica", "title": "Patologias e módulos", "intro": "Acesso direto ao conteúdo clínico canónico com botões de algoritmo, ecrã completo, PDF e procedimentos relacionados.", "search": "Pesquisar patologia ou módulo" },
+    "guides": { "eyebrow": "Guias clínicos exportáveis", "title": "Ecrã completo · impressão · PDF", "intro": "Cobertura automática dos {{count}} módulos clínicos do manifesto, preservando o conteúdo canónico e o seu estado de evidência. Os algoritmos rápidos selecionados dispõem ainda de uma vista resumida específica.", "quick": "Algoritmos rápidos" },
+    "procedures": { "title": "Procedimentos", "summary": "196 canónicos · 4 alias · 16 famílias · YELLOW: revisão clínica pendente.", "note": "196 fichas completas da fonte canónica; imagens sujeitas a revisão separada.", "name": "Nome ou PROC-ID", "family": "Família", "level": "Nível", "allFamilies": "Todas", "allLevels": "Todos", "count": "procedimentos" }
+  },
+  "zh": {
+    "library": { "eyebrow": "临床资料库", "title": "疾病与模块", "intro": "直接访问规范临床内容，含算法按钮、全屏、PDF 和相关操作。", "search": "搜索疾病或模块" },
+    "guides": { "eyebrow": "可导出的临床指南", "title": "全屏 · 打印 · PDF", "intro": "自动覆盖清单中的 {{count}} 个临床模块，保留规范内容及其证据状态。所选快速算法另有专用摘要视图。", "quick": "快速算法" },
+    "procedures": { "title": "操作流程", "summary": "196 项规范 · 4 个别名 · 16 个类别 · YELLOW：临床审核待定。", "note": "来自规范来源的 196 份完整资料；图像另行审核。", "name": "名称或 PROC-ID", "family": "类别", "level": "级别", "allFamilies": "全部", "allLevels": "全部", "count": "项操作" }
+  }
+}
