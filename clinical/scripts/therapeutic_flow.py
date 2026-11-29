@@ -74,7 +74,7 @@ def recognize(query):
     elif present(r"\b(?:stemi|iam (?:con )?elevacion|iamcest)\b"):
         diagnosis = {"label": "ST-elevation myocardial infarction", "module_id": "acute-coronary-syndrome"}
     drug_request = bool(re.search(r"\b(?:perfusion|infusion|dose|dosis)\b", text))
-    weighted_pattern=r"(?:\d+(?:[.,]\d+)?\s*)?(?:mcg|[uμ]g|micrograms?|microgramos?)\s*/\s*kg\b"
+    weighted_pattern=r"(?:\d+(?:[.,]\d+)?\s*)?(?:mcg|[uμ]g|micrograms?|microgramos?)\s*(?:/|per\s+|por\s+)\s*(?:kg|kilograms?|kilogramos?)\b|(?:dosis\s+)?(?:por\s+peso|basada\s+en\s+peso|weight[- ]based)"
     weight_based=any(not _negated(text,m.start()) for m in re.finditer(weighted_pattern,text))
     requested_dose,dose_conflict=_number_entity(text,r"\b(\d+(?:[.,]\d+)?)\s*(?:mcg|[uμ]g|micrograms?|microgramos?)\s*/\s*min\b")
     if dose_conflict:ambiguities.append("dose")
@@ -170,10 +170,16 @@ def _isoprenaline_proposal(facts,entities):
     if decision["disposition"]!="ACCEPTED_WITH_OWNER_CORRECTION_NOT_A_YES_TO_OLD_2MG_500ML_PROPOSAL" or scope["weight_based_isoprenaline_regimen_in_Emergency"] is not False or scope["dose_unit"]!="microgram/min":
         raise ValueError("fixed-dose owner scope is not incorporated")
     selected=facts.get("infusion_proposal",{})
-    if not isinstance(selected,dict) or set(selected)-{"amount_mg","final_volume_ml","dose_mcg_min"}:
+    if not isinstance(selected,dict) or set(selected)-{"amount_mg","base_amount_mg","concentration_multiplier","final_volume_ml","dose_mcg_min"}:
         raise ValueError("invalid fixed infusion proposal")
     preparation=facts.get("infusion_preparation") or {}
-    amount=positive("amount_mg",selected.get("amount_mg",preparation.get("amount_mg",scope["usual_total_amount_mg"])))
+    factor=selected.get("concentration_multiplier",1)
+    if type(factor) not in (int,float) or factor not in (1,2,4):raise ValueError("concentration multiplier must be 1, 2 or 4")
+    if factor!=1 and "base_amount_mg" not in selected:raise ValueError("a concentration multiplier requires an explicit base amount")
+    base=positive("base_amount_mg",selected.get("base_amount_mg",selected.get("amount_mg",preparation.get("amount_mg",scope["usual_total_amount_mg"]))))
+    amount=positive("amount_mg",base*factor)
+    if "base_amount_mg" in selected and "amount_mg" in selected and selected["amount_mg"]!=amount:
+        raise ValueError("effective amount does not match base amount and multiplier")
     volume=selected.get("final_volume_ml",preparation.get("final_volume_ml"))
     if volume is not None:volume=positive("final_volume_ml",volume)
     dose=nonnegative("dose_mcg_min",selected.get("dose_mcg_min",entities.get("requested_dose_mcg_min") if entities.get("requested_dose_mcg_min") is not None else scope["initial_dose"]))
@@ -187,9 +193,11 @@ def _isoprenaline_proposal(facts,entities):
     for final_volume in volumes:
         concentration=positive("concentration_mcg_ml",amount*1000/final_volume)
         options.append({"final_volume_ml":final_volume,"concentration_mcg_ml":concentration,
-                        "rate_ml_h":fixed_dose_ml_h(dose*60,concentration)})
+                        "rate_ml_h":fixed_dose_ml_h(dose*60,concentration),
+                        "base_concentration_mcg_ml":positive("base_concentration_mcg_ml",base*1000/final_volume),
+                        "base_rate_ml_h":fixed_dose_ml_h(dose*60,positive("base_concentration_mcg_ml",base*1000/final_volume))})
     return {"drug":"isoprenaline","dose_unit":"microgram/min","initial_dose_mcg_min":scope["initial_dose"],
-        "dose_mcg_min":dose,"amount_mg":amount,"selected_final_volume_ml":volume,"options":options,
+        "dose_mcg_min":dose,"base_amount_mg":base,"concentration_multiplier":factor,"amount_mg":amount,"selected_final_volume_ml":volume,"options":options,
         "weight_required":False,"stock_assumed":False,"operational_preparation_confirmed":False,
         "ampoule_message":"Five ampoules only for a verified 0.2 mg per ampoule presentation. Do not infer interchangeable salts, dose bases or stock.",
         "owner_decision":{"id":decision["id"],"version":decision["version"],"path":"clinical/references/therapeutic-flow-projections.json#owner_decisions","record_digest":_digest_decision(decision)}}
@@ -348,7 +356,7 @@ def generate(payload):
             "Choose a FINAL volume: "+"; ".join(f"{o['final_volume_ml']:g} mL -> {o['rate_ml_h']:g} mL/h" for o in proposal["options"])+". No volume is inferred as universally preferred.")
         plan["sections"]["medications"]=("Isoprenaline IV infusion. Canonical/owner initial FIXED reference: 5 micrograms/min. "
             f"Current {'initial proposal' if proposal['dose_mcg_min']==5 else 'physician-selected fixed target'}: {proposal['dose_mcg_min']:g} micrograms/min. "
-            f"Proposed total labelled amount {proposal['amount_mg']:g} mg (usual owner proposal 1 mg, editable). "+rate_text+
+            f"Proposed total labelled amount {proposal['amount_mg']:g} mg (base {proposal['base_amount_mg']:g} mg x concentration factor {proposal['concentration_multiplier']:g}; usual owner base 1 mg, editable). "+rate_text+
             " Dose is independent of weight. Bridge in the bradycardia pathway while arranging pacing; no new automatic titration interval, target or maximum has been invented. "+
             proposal["ampoule_message"]+" Verify actual product/dose basis, diluent, compatibility, route and monitoring before administration.")
         if infusion:

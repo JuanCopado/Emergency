@@ -1416,6 +1416,12 @@
                     "amount_mg": {
                       "type": "number"
                     },
+                    "base_amount_mg": {
+                      "type": "number"
+                    },
+                    "concentration_multiplier": {
+                      "type": "number"
+                    },
                     "final_volume_ml": {
                       "type": "number"
                     },
@@ -1785,6 +1791,8 @@
                 "initial_dose_mcg_min",
                 "dose_mcg_min",
                 "amount_mg",
+                "base_amount_mg",
+                "concentration_multiplier",
                 "selected_final_volume_ml",
                 "options",
                 "weight_required",
@@ -1816,6 +1824,17 @@
                 "amount_mg": {
                   "type": "number"
                 },
+                "base_amount_mg": {
+                  "type": "number"
+                },
+                "concentration_multiplier": {
+                  "type": "number",
+                  "enum": [
+                    1,
+                    2,
+                    4
+                  ]
+                },
                 "selected_final_volume_ml": {
                   "type": [
                     "number",
@@ -1829,7 +1848,9 @@
                     "required": [
                       "final_volume_ml",
                       "concentration_mcg_ml",
-                      "rate_ml_h"
+                      "rate_ml_h",
+                      "base_concentration_mcg_ml",
+                      "base_rate_ml_h"
                     ],
                     "properties": {
                       "final_volume_ml": {
@@ -1839,6 +1860,12 @@
                         "type": "number"
                       },
                       "rate_ml_h": {
+                        "type": "number"
+                      },
+                      "base_concentration_mcg_ml": {
+                        "type": "number"
+                      },
+                      "base_rate_ml_h": {
                         "type": "number"
                       }
                     },
