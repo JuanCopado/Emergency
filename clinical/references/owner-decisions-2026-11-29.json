@@ -1,43 +1,71 @@
 {
   "schema_version": "1.0",
   "recorded_on": "2026-11-29",
-  "decision_source": "Mensaje del propietario (Dr. Juan Copado Ceballos) del 29/11/2026; texto de las preguntas en owner_decisions_update_20261129_v3.json (v2 idéntico para estas tres)",
+  "decision_source": "Mensajes del propietario (Dr. Juan Copado Ceballos) del 29/11/2026: confirmación inicial y corrección prioritaria posterior; texto de las preguntas en owner_decisions_update_20261129_v3.json",
   "clinical_status": "CLINICALLY_PENDING",
   "release_status": "NO_GO_CLINICAL_RELEASE",
-  "do_not_ask_again": ["DEC-ENOX-STEMI-75-RENAL-01", "DEC-CAP-DURATION-ATS2025-01", "DEC-COLCHICINE-EU-US-01"],
+  "do_not_ask_again": [
+    "DEC-ENOX-STEMI-75-RENAL-01",
+    "DEC-CAP-DURATION-ATS2025-01",
+    "DEC-PED-CROUP-DEXA-01"
+  ],
   "decisions": [
     {
       "decision_id": "DEC-ENOX-STEMI-75-RENAL-01",
-      "response": "EXPLICIT_OWNER_INSTRUCTION",
-      "scope": "IAMCEST agudo, edad >= 75 años (75 exactos incluidos) y CrCl 15-30 mL/min por Cockcroft-Gault (nunca eGFR)",
-      "confirmed_regimen": {"dose_mg_per_kg": 1.0, "route": "SC", "interval_h": 24, "iv_bolus": false},
+      "response": "EXPLICIT_OWNER_INSTRUCTION_CORRECTED",
+      "scope": "IAMCEST con fibrinólisis, edad >= 75 años (75 exactos incluidos) y ClCr >= 15 y < 30 mL/min por Cockcroft-Gault (nunca eGFR)",
+      "confirmed_regimen": {
+        "dose_mg_per_kg": 1.0,
+        "route": "SC",
+        "interval_h": 24,
+        "iv_bolus": false
+      },
       "supersedes": "Lectura geriátrica de 0,75 mg/kg SC c/24 h sin bolo IV, solo en el estrato indicado",
       "primary_reference": "ACC/AHA/ACEP/NAEMSP/SCAI 2025 ACS (Rao et al.), tabla de enoxaparina: con fibrinolisis, edad >= 75 años sin bolo y 0,75 mg/kg c/12 h; independientemente de la edad, si CrCl <30 mL/min, 1 mg/kg SC c/24 h",
-      "concordant_sources": ["ESC 2023 ACS (tabla renal)", "CIMA 62472 (Clexane) 4.2, tabla CrCl [15-30]: >75 años sin bolo IV inicial, 1 mg/kg SC y después 1 mg/kg c/24 h"],
+      "concordant_sources": [
+        "ESC 2023 ACS (tabla renal)",
+        "CIMA 62472 (Clexane) 4.2, tabla CrCl [15-30]: >75 años sin bolo IV inicial, 1 mg/kg SC y después 1 mg/kg c/24 h"
+      ],
       "verified_on": "2026-11-29",
       "verified_limits": [
         "Sin bolo IV en el estrato.",
         "CrCl obligatorio por Cockcroft-Gault; con eGFR, ausente o inválido: sin pauta.",
         "CrCl <15 mL/min: enoxaparina no recomendada (CIMA 4.2); sin pauta.",
-        "Frontera 30: ACC/AHA dice '<30', CIMA y la decisión dicen '15-30'; se aplica la decisión (30 incluido) y se conserva la discrepancia.",
         "Edad <75 con CrCl 15-30: CIMA incluye bolo IV de 30 mg; fuera de esta decisión, sin pauta.",
         "Edad >= 75 con CrCl >30: pauta de 0,75 mg/kg c/12 h sin bolo, fuera de esta decisión, sin pauta.",
-        "La tabla ACC/AHA citada corresponde a fibrinolisis; el uso junto a ICP primaria sigue la fila de ICP y no está cubierto.",
-        "Sin tope de dosis definido para 1 mg/kg c/24 h en las fuentes verificadas; no se inventa."
+        "Sin tope de dosis definido para 1 mg/kg c/24 h en las fuentes verificadas; no se inventa.",
+        "Rango de ClCr corregido por el propietario: >= 15 y < 30 mL/min; 30 queda fuera (coincide con '<30' de ACC/AHA; CIMA escribe '15-30', discrepancia conservada en la frontera).",
+        "Contexto obligatorio: IAMCEST con fibrinólisis (fila de fibrinólisis de la tabla ACC/AHA 2025); sin ese contexto, o junto a ICP primaria, no hay pauta."
       ],
       "national_presentations": {
         "source": "CIMA 62472 (Clexane, ES)",
-        "syringes_mg": [20, 40, 60, 80, 100],
+        "syringes_mg": [
+          20,
+          40,
+          60,
+          80,
+          100
+        ],
         "rounding_rule": "NO DEFINIDA: dosis de 1 mg/kg no coincide con jeringas fijas; el redondeo y el peso >100 kg requieren regla del médico y farmacia consultiva",
         "other_jurisdictions": "No verificado: presentaciones de otros países no revisadas"
       },
       "implementation_status": "RECORDED_RESOLVER_NOT_WIRED",
       "runtime_enabled": false,
-      "activation_gate": "Admisión del perfil IAMCEST por el propietario y de la regla de redondeo; hasta entonces no hay pauta visible en la aplicación"
+      "activation_gate": "Admisión del perfil IAMCEST por el propietario y de la regla de redondeo; hasta entonces no hay pauta visible en la aplicación",
+      "context_required": "fibrinolysis",
+      "crcl_range_ml_min": {
+        "min_inclusive": 15,
+        "max_exclusive": 30
+      },
+      "weight_range_kg": {
+        "min_inclusive": 1.0,
+        "max_inclusive": 180.0,
+        "source": "Rango global ya aprobado y vigente en el repositorio (pediatric_numbers.MIN/MAX_PATIENT_WEIGHT_KG, aplicado a todos los contratos con peso); no se crea un rango propio de enoxaparina. Inferencia: el mensaje no cita cifras."
+      }
     },
     {
       "decision_id": "DEC-CAP-DURATION-ATS2025-01",
-      "response": "SÍ (inferencia: el mensaje confirma las tres decisiones sin detallar las dos restantes; se registra la opción SÍ de la pregunta)",
+      "response": "SÍ (explícito)",
       "scope": "tx-cap-adult: proponer 3-5 días condicionados a estabilidad clínica documentada en NAC no grave; mantener >= 5 días en NAC grave",
       "primary_reference": "ATS 2025 Focused Update (AJRCCM 2025;212(1):24), recomendación condicional",
       "implementation_status": "RECORDED_PROFILE_NOT_ADMITTED",
@@ -46,15 +74,28 @@
     },
     {
       "decision_id": "DEC-COLCHICINE-EU-US-01",
-      "response": "SÍ (inferencia: igual que la anterior)",
-      "scope": "tx-acute-gout-flare-adult: pauta condicionada a la presentación confirmada (1 mg + 0,5 mg con 0,5/1 mg UE; 1,2 mg + 0,6 mg con 0,6 mg EE. UU.), sin asumir stock nacional",
+      "response": "PENDIENTE",
+      "approval_status": "NOT_APPROVED_PENDING",
+      "scope": "tx-acute-gout-flare-adult: pauta de colchicina según presentación (1 mg + 0,5 mg UE; 1,2 mg + 0,6 mg EE. UU.)",
       "primary_reference": "CIMA 78947 y ACR 2020 Gout Guideline",
+      "implementation_status": "NOT_RECORDED_AS_DECIDED",
+      "runtime_enabled": false,
+      "activation_gate": "Respuesta explícita del propietario y admisión de tx-acute-gout-flare-adult"
+    },
+    {
+      "decision_id": "DEC-PED-CROUP-DEXA-01",
+      "response": "SÍ (explícito)",
+      "scope": "tx-pediatric-croup: dexametasona estratificada por gravedad, 0,15 mg/kg VO en leve-moderado y 0,6 mg/kg VO/IM/IV en grave, techo 12 mg, frente a 0,6 mg/kg universal",
+      "primary_reference": "RCH Clinical Practice Guideline Croup (sept 2024) y NSW ECAT Paediatric Croup (dic 2023), según el texto de la pregunta; fuentes no recontrastadas en esta sesión",
       "implementation_status": "RECORDED_PROFILE_NOT_ADMITTED",
       "runtime_enabled": false,
-      "activation_gate": "Admisión de tx-acute-gout-flare-adult"
+      "activation_gate": "Admisión de tx-pediatric-croup y clasificación de gravedad (westley-croup)"
     }
   ],
   "not_decided": [
-    {"decision_id": "DEC-PED-CROUP-DEXA-01", "reason": "Aparece como NEW_MATERIAL_DECISION en owner_decisions_update_20261129_v3.json y no está entre las tres confirmadas; sin respuesta registrada"}
+    {
+      "decision_id": "DEC-COLCHICINE-EU-US-01",
+      "reason": "Pendiente, no aprobada, por indicación expresa del propietario"
+    }
   ]
 }
