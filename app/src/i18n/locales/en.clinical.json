@@ -409,5 +409,6 @@
   "{{label}}: introduce un peso finito entre {{minimum}} y {{maximum}} kg, ambos incluidos.": "{{label}}: enter a finite weight between {{minimum}} and {{maximum}} kg, both included.",
   "Peso introducido: de {{minimum}} a {{maximum}} kg, ambos incluidos; se conservan los límites propios de cada pauta.": "Weight entered: from {{minimum}} to {{maximum}} kg, both included; each regimen keeps its own limits.",
   "El peso debe estar entre 1 y 180 kg, ambos incluidos.": "Weight must be between 1 and 180 kg, both included.",
-  "El peso no cumple los límites específicos de esta pauta.": "The weight does not meet the specific limits of this regimen."
+  "El peso no cumple los límites específicos de esta pauta.": "The weight does not meet the specific limits of this regimen.",
+  "El tratamiento del episodio no se traslada automáticamente al alta. Una perfusión intravenosa no se convierte en tratamiento domiciliario: indique el tratamiento al alta de forma explícita.": "Episode treatment is not carried over to discharge automatically. An intravenous infusion does not become home treatment: state the discharge treatment explicitly."
 }

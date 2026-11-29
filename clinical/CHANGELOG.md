@@ -1,3 +1,5 @@
+29/11/2026 - DISCHARGE: aviso visible de que el tratamiento del episodio y las perfusiones intravenosas no se trasladan al alta; sin autocompletado; es/en/pt/zh. Sin cambios clínicos.
+
 29/11/2026 - i18n: traducciones pt/en/zh de las etiquetas de Pruebas desde documento, Informe de alta y límites de peso (PR147 y avisos de farmacología aguda/pediatría); sin cambios clínicos.
 
 29/11/2026 - UI/UX: portada con accesos rápidos, logotipo e iconos PWA, menú sin solapes; sin cambios clínicos; STATE.md no se modifica en esta rama porque está fijado por hash en tools/emergency-mcp/source-pins.json. CLINICALLY_PENDING.
