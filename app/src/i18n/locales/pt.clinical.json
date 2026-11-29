@@ -415,5 +415,12 @@
   "Informe profesional": "Relatório profissional",
   "Instrucciones para el paciente (documento aparte)": "Instruções para o doente (documento separado)",
   "El documento del paciente contiene solo el texto que usted escribió en Alta; no se genera ningún contenido clínico.": "O documento do doente contém apenas o texto que escreveu em Alta; não é gerado nenhum conteúdo clínico.",
-  "Escriba las instrucciones en Alta para habilitar el documento del paciente.": "Escreva as instruções em Alta para ativar o documento do doente."
+  "Escriba las instrucciones en Alta para habilitar el documento del paciente.": "Escreva as instruções em Alta para ativar o documento do doente.",
+  "Enfermedad actual": "Doença atual",
+  "Antecedentes": "Antecedentes",
+  "Alergias": "Alergias",
+  "Medicación crónica": "Medicação crónica",
+  "Exploración": "Exploração",
+  "Problemas activos": "Problemas ativos",
+  "Tratamiento durante el episodio (no se traslada al alta)": "Tratamento durante o episódio (não se transfere para a alta)"
 }

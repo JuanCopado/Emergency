@@ -415,5 +415,12 @@
   "Informe profesional": "专业报告",
   "Instrucciones para el paciente (documento aparte)": "患者须知（单独文件）",
   "El documento del paciente contiene solo el texto que usted escribió en Alta; no se genera ningún contenido clínico.": "患者文件仅包含您在出院页填写的文字；不生成任何临床内容。",
-  "Escriba las instrucciones en Alta para habilitar el documento del paciente.": "请在出院页填写须知以启用患者文件。"
+  "Escriba las instrucciones en Alta para habilitar el documento del paciente.": "请在出院页填写须知以启用患者文件。",
+  "Enfermedad actual": "现病史",
+  "Antecedentes": "既往史",
+  "Alergias": "过敏",
+  "Medicación crónica": "长期用药",
+  "Exploración": "检查",
+  "Problemas activos": "活动性问题",
+  "Tratamiento durante el episodio (no se traslada al alta)": "本次就诊期间的治疗（不带入出院）"
 }

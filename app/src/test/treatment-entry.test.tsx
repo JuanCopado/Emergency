@@ -53,6 +53,24 @@ describe('Existing TREATMENT panel entry and scope', () => {
     expect(screen.getByTestId('note-tab-export')).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('button', { name: 'PDF' })).toBeDisabled();
   });
+  it('prepares the professional report from reviewed data without carrying episode treatment or touching the patient instructions', async () => {
+    await renderAt('/clinical-note', routes, 'es');
+    tab('history');
+    change('Motivo de consulta', 'SYNTHETIC_COMPLAINT');
+    change('Historia de la enfermedad actual', 'SYNTHETIC_HPI');
+    tab('export');
+    fireEvent.click(screen.getByLabelText('El médico ha revisado y valida el contenido clínico actual.'));
+    tab('discharge');
+    fireEvent.click(screen.getByRole('button', { name: 'Copiar datos revisados de la nota' }));
+    const report = screen.getByLabelText('Informe de alta') as HTMLTextAreaElement;
+    expect(report.value).toBe('Motivo de consulta\nSYNTHETIC_COMPLAINT\n\nEnfermedad actual\nSYNTHETIC_HPI');
+    expect((screen.getByLabelText('Instrucciones para el paciente') as HTMLTextAreaElement).value).toBe('');
+    expect((screen.getByLabelText('Tratamiento al alta') as HTMLTextAreaElement).value).toBe('');
+    // A report the physician already wrote is never overwritten.
+    change('Informe de alta', 'SYNTHETIC_OWN_REPORT');
+    fireEvent.click(screen.getByRole('button', { name: 'Copiar datos revisados de la nota' }));
+    expect(report.value).toBe('SYNTHETIC_OWN_REPORT');
+  });
   it.each(['es', 'pt', 'en', 'zh'] as const)('opens the single existing panel from Home in %s without generating a plan', async language => {
     await renderAt('/', routes, language);
     const copy = THERAPY_COPY[language];
