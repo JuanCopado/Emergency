@@ -79,7 +79,7 @@ async function fillSyntheticPlan(page) {
 async function confirmAndReview(page) {
   await page.getByLabel('He revisado el caso actual y la pauta completa', { exact: false }).check();
   await page.getByLabel('He aplicado la seguridad farmacológica central', { exact: false }).check();
-  const response = await realApi(page, '/api/clinical-note/therapy/validate', () => page.getByRole('button', { name: 'Validar pauta', exact: true }).click());
+  const response = await realApi(page, '/api/clinical-note/therapy/validate', () => page.getByRole('button', { name: /^(?:Validar pauta|Validar cambios)$/ }).click());
   assert.equal(response.data.review.scope, 'physician_review_of_this_version');
   await page.getByRole('button', { name: 'Pauta validada', exact: true }).waitFor();
   assert.match(await page.getByTestId('therapy-review-state').innerText(), /Revisión médica vigente/);
@@ -108,7 +108,9 @@ async function prepareCase(page, { age, unit, weight, moduleId, label }) {
   await page.getByLabel('Peso (kg)', { exact: true }).fill(weight);
   await page.getByLabel('He revisado las alergias de este caso', { exact: true }).check();
   await page.getByLabel('He retirado identificadores y revisado la privacidad del texto y de los archivos', { exact: true }).check();
-  return realApi(page, '/api/clinical-note/therapy/suggest', () => page.getByRole('button', { name: 'Preparar pauta', exact: true }).click());
+  // The unified flow prepares a plan only for a diagnosis the physician explicitly establishes.
+  await page.getByRole('radio', { name: 'Establecido por el médico', exact: true }).check();
+  return realApi(page, '/api/clinical-note/therapy/flow', () => page.getByRole('button', { name: 'Preparar pauta', exact: true }).click());
 }
 
 try {
@@ -155,7 +157,7 @@ try {
   assert.equal(suggested.data.plan.population, 'adult');
   assert.equal(suggested.data.plan.medication_safety.actionable, false);
   await fillSyntheticPlan(adult);
-  const redButton = adult.getByRole('button', { name: 'Validar pauta', exact: true });
+  const redButton = adult.getByRole('button', { name: /^(?:Validar pauta|Validar cambios)$/ });
   const red = await redButton.evaluate(element => globalThis.getComputedStyle(element).backgroundColor);
   const redRgb = red.match(/\d+/g)?.map(Number);
   assert.ok(redRgb && redRgb[0] > redRgb[1], `Unreviewed button is not red: ${red}`);
