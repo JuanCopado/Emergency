@@ -71,7 +71,7 @@ function findDrugs(text: string): { drug: Drug; start: number }[] {
 const TESTS = /\b(?:anion gap|hiato anionico|brecha anionica|anion-gap)\b|阴离子间隙/;
 const INFUSION = /\b(?:perfusion|perfusao|infusion|infusao|ml\/h)\b|输注|泵注/;
 const THERAPY = /\b(?:eap|edema agudo (?:de )?pulmon|pulmonary edema|acute heart failure|stemi|iamcest|iam (?:con )?elevacion|bav completo|bloqueo av completo|complete (?:av|heart) block|isoprenalina|isoprenaline|isoproterenol|aleudrina)\b/;
-const DOSE = /\d+(?:[.,]\d+)?\s*(?:mcg|µg|μg|ug|mg|g|ml|u|ui)\s*\/\s*(?:kg|min|h|hora)|\d+(?:[.,]\d+)?\s*(?:mcg|µg|μg|mg)\b/;
+const DOSE = /\d{1,6}(?:[.,]\d{1,6})?\s{0,3}(?:(?:mcg|µg|μg|mg)\b|(?:ug|g|ml|ui|u)\s{0,3}\/\s{0,3}(?:kg|min|hora|h)\b)/;
 
 function procedureMatches(text: string): ProcedureRow[] {
   const tokens = [...new Set(text.split(/[^\p{L}\p{N}]+/u).filter(token => token.length >= 6))];
