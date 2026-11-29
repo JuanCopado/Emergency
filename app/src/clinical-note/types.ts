@@ -125,12 +125,15 @@ export type TherapeuticFlowRequest = {note:ClinicalNotePayload;intent:{query?:st
 export type TherapeuticFlowResponse = {blocked:boolean;issues:TherapyIssue[];plan:TherapeuticPlan|null;flow:TherapeuticFlow;context_note?:ClinicalNotePayload};
 export type TestReportReference={bucket:'laboratory'|'blood_gas'|'other';index:number};
 export type TestCandidateMatch={raw:string;value:number|null;unit:string|null;start:number;end:number};
-export type TestCalculationCandidate={schema_version:'1.0';calculator:'anion-gap';report:TestReportReference;
+export type TestCalculatorId='anion-gap'|'albumin-corrected-anion-gap'|'delta-ratio'|'corrected-sodium-glucose'|'corrected-calcium'|'effective-osmolality'|'calculated-osmolality'|'winter-pco2'|'cockcroft-gault'|'ckd-epi-2021'|'qtc-bazett'|'qtc-fridericia';
+/** unit/kind/options come from the service; a candidate without them is read as a number in mmol/L (anion gap). */
+export type TestFieldCandidate={state:'single'|'missing'|'ambiguous'|'unsupported_unit';matches:TestCandidateMatch[];unit?:string|null;kind?:'number'|'choice';options?:string[]|null};
+export type TestCalculationCandidate={schema_version:'1.0';calculator:TestCalculatorId;report:TestReportReference;
   source:{reference:string|null;time_label:string|null;provenance:string;sha256:string};
-  fields:Record<'Na'|'Cl'|'HCO3',{state:'single'|'missing'|'ambiguous'|'unsupported_unit';matches:TestCandidateMatch[]}>;
+  fields:Record<string,TestFieldCandidate>;
   context_digest:string;calculator_revision:string;generation_token:string};
-export type ReviewedTestValues=Record<'Na'|'Cl'|'HCO3',{value:number;unit:'mmol/L'}>;
-export type ReviewedTestResult={calculator:'anion-gap';value:number;unit:string;inputs:Record<'Na'|'Cl'|'HCO3',number>;
+export type ReviewedTestValues=Record<string,{value:number|string;unit:string|null}>;
+export type ReviewedTestResult={calculator:TestCalculatorId;value:number;unit:string;inputs:Record<string,number|string>;
   source:TestCalculationCandidate['source'];edited_fields:string[];context_digest:string;calculator_revision:string;reviewed_at:string;calculation_token:string};
 export type TherapeuticReview = {
   status: 'validated';

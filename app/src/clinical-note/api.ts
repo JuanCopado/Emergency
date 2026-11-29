@@ -1,4 +1,4 @@
-import type { ClinicalNotePayload, DiagnosticApiResponse, InterpretationFields, PreparedUpload, TherapeuticConfirmations, TherapeuticPlan, TherapeuticReview, TherapyCatalogEntry, TherapyContext, TherapyIssue, TherapySelection, TherapeuticFlowRequest, TherapeuticFlowResponse, TherapeuticFlow, TestReportReference, TestCalculationCandidate, ReviewedTestValues, ReviewedTestResult } from './types';
+import type { ClinicalNotePayload, DiagnosticApiResponse, InterpretationFields, PreparedUpload, TherapeuticConfirmations, TherapeuticPlan, TherapeuticReview, TherapyCatalogEntry, TherapyContext, TherapyIssue, TherapySelection, TherapeuticFlowRequest, TherapeuticFlowResponse, TherapeuticFlow, TestReportReference, TestCalculatorId, TestCalculationCandidate, ReviewedTestValues, ReviewedTestResult } from './types';
 import { localRevisionHeaders } from '../lib/individualTransport';
 
 const API_BASE=(import.meta.env.VITE_CLINICAL_NOTE_API_BASE ?? '').replace(/\/$/,'');
@@ -136,9 +136,9 @@ export async function previewTherapeuticFlow(note:ClinicalNotePayload){
     '/api/clinical-note/therapy/preview',{note});
 }
 
-export async function prepareTestCalculation(note:ClinicalNotePayload,report:TestReportReference){
+export async function prepareTestCalculation(note:ClinicalNotePayload,report:TestReportReference,calculator:TestCalculatorId='anion-gap'){
   return postJson<{blocked:boolean;issues:TherapyIssue[];candidate:TestCalculationCandidate|null}>(
-    '/api/clinical-note/therapy/tests/prepare',{note,report,calculator:'anion-gap'});
+    '/api/clinical-note/therapy/tests/prepare',{note,report,calculator});
 }
 
 export async function calculateReviewedTest(note:ClinicalNotePayload,candidate:TestCalculationCandidate,review:{confirmed:true;values?:ReviewedTestValues}){

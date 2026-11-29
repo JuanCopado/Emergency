@@ -52,6 +52,7 @@ import type {
   ReviewedTestResult,
   ReviewedTestValues,
   TestReportReference,
+  TestCalculatorId,
   TherapeuticFlowRequest,
   TherapySelection,
 } from '../clinical-note/types';
@@ -180,6 +181,7 @@ function ClinicalNoteEditor(){
  const latestPreviewSnapshot=useRef<()=>string|null>(()=>null);
  // TESTS → anion-gap state. Transient: a prepared candidate is bound to the note snapshot it came from.
  const [testsSelected,setTestsSelected]=useState<TestReportReference|null>(null);
+ const [testsCalculator,setTestsCalculator]=useState<TestCalculatorId>('anion-gap');
  const [testsCandidate,setTestsCandidate]=useState<TestsCalcState|null>(null);
  const [testsResult,setTestsResult]=useState<ReviewedTestResult|null>(null);
  const [testsResultRevision,setTestsResultRevision]=useState(-1);
@@ -394,7 +396,7 @@ function ClinicalNoteEditor(){
  const testsCandidateCurrent=Boolean(testsCandidate&&testsCandidate.snapshot===latestNoteSnapshot.current());
  const testsResultCurrent=Boolean(testsResult&&testsResultRevision===noteRevision.current);
  // Prepare: the service reads the chosen report of this note; the result is bound to the note snapshot it came from.
- async function prepareTests(report:TestReportReference){
+ async function prepareTests(report:TestReportReference,calculator:TestCalculatorId=testsCalculator){
    const requestId=++testsRequestId.current;
    setTestsSelected(report);setTestsCandidate(null);setTestsResult(null);setTestsIssues([]);setTestsError(null);
    let note:ClinicalNotePayload;
@@ -403,7 +405,7 @@ function ClinicalNoteEditor(){
    const stillCurrent=()=>active.current&&requestId===testsRequestId.current&&latestNoteSnapshot.current()===snapshot;
    setTestsBusy(true);
    try{
-     const response=await prepareTestCalculation(note,report);
+     const response=await prepareTestCalculation(note,report,calculator);
      if(!stillCurrent()) return;
      if(response.blocked||!response.candidate){setTestsIssues(response.issues.map(issue=>issue.message));return;}
      setTestsCandidate({report,candidate:response.candidate,snapshot});
@@ -740,7 +742,8 @@ function ClinicalNoteEditor(){
    </section>}
 
    {tab==='mcdt'&&<section className="space-y-4">
-    <TestsCalculationPanel reports={reports} selected={testsSelected} onSelect={report=>void prepareTests(report)}
+    <TestsCalculationPanel reports={reports} selected={testsSelected} onSelect={report=>void prepareTests(report)} calculator={testsCalculator}
+      onCalculatorChange={id=>{setTestsCalculator(id);setTestsCandidate(null);setTestsResult(null);setTestsIssues([]);setTestsError(null);if(testsSelected)void prepareTests(testsSelected,id);}}
       state={testsCandidate} stateCurrent={testsCandidateCurrent} busy={testsBusy} issues={testsIssues} error={testsError}
       onCalculate={values=>void calculateTests(values)} result={testsResult} resultCurrent={testsResultCurrent}/>
     <div className={card}><h2 className="font-bold">{ui("Pruebas desde documento")}</h2><p className="mt-1 text-sm text-muted">{ui("Entrada textual PDF/TXT existente en Escalas. Los valores extraídos son candidatos que debe revisar antes de usarlos.")}</p><Link className="btn-ghost mt-3 inline-flex" to="/scores?mode=document">{ui("Abrir entrada de documento")}</Link></div>

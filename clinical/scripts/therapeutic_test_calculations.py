@@ -1,4 +1,9 @@
-"""Reviewed plain-text report candidates -> existing anion-gap calculator.
+"""Reviewed plain-text report candidates -> existing canonical calculators.
+
+Connected formulas (all from clinical/calculators/registry.json, evaluated by clinical_calculator.calculate):
+anion-gap, albumin-corrected-anion-gap, delta-ratio, corrected-sodium-glucose, corrected-calcium,
+effective-osmolality, calculated-osmolality, winter-pco2, cockcroft-gault, ckd-epi-2021, qtc-bazett, qtc-fridericia.
+Input contracts (accepted units, literal zero, reviewer-only fields) are declared in SPECS; the formulas are untouched.
 
 No OCR, clinical inference, unit guessing, remote service or new formula.
 Candidates cannot calculate until a physician explicitly reviews the values,
@@ -18,8 +23,52 @@ from clinical_note_support import validate_for_analysis,add_report
 from pediatric_numbers import finite_number
 from therapeutic_plan_workflow import context_digest,_digest,_sign,_valid_signature
 
-KEYS=("Na","Cl","HCO3")
-PATTERNS={"Na":r"(?:Na|sodium|sodio)","Cl":r"(?:Cl|chloride|cloro|cloruro)","HCO3":r"(?:HCO3|bicarbonate|bicarbonato)"}
+PATTERNS={"Na":r"(?:Na|sodium|sodio)","Cl":r"(?:Cl|chloride|cloro|cloruro)","HCO3":r"(?:HCO3|bicarbonate|bicarbonato)",
+    "glucose":r"(?:glucose|glucosa|glicemia|glucemia|glicose|Glu)","albumin":r"(?:albumin|albumina|Alb)",
+    "Ca":r"(?:total\s+calcium|calcio\s+total|calcium|calcio|Ca)(?!\s*(?:2\+|\+\+|ioniz|i[oó]nic))",
+    "BUN":r"(?:BUN|urea\s+nitrogen|nitr[oó]geno\s+ureico)","Scr":r"(?:creatinine|creatinina|Cr|Scr|SCr)",
+    "QT":r"(?:intervalo\s+QT|QT(?![cC]))","HR":r"(?:HR|FC|heart\s+rate|frecuencia\s+card[ií]aca)"}
+IONIZED_CALCIUM=re.compile(r"(?:ioniz|i[oó]nic|Ca\s*2\+|Ca\s*\+\+|\biCa\b)",re.I)
+_UNIT_ALIASES={"mmol/l":"mmol/L","mg/dl":"mg/dL","g/dl":"g/dL","ms":"ms","bpm":"bpm","lpm":"bpm","/min":"bpm"}
+SEXES=("female","male");SAMPLES=("arterial","venous")
+
+
+def _f(key,unit=None,kind="number",options=None,nonzero=False,pattern=True):
+    """One input of a connected calculator. pattern=False: entered only by the reviewing physician."""
+    return {"key":key,"unit":unit,"kind":kind,"options":options,"nonzero":nonzero,"pattern":pattern}
+
+
+def _ag(x):return canonical_calculate("anion-gap",{"Na":x["Na"],"Cl":x["Cl"],"HCO3":x["HCO3"]})[0]
+def _agc(x):return canonical_calculate("albumin-corrected-anion-gap",{"AG":_ag(x),"albumin_g_dL":x["albumin"]})[0]
+_ELECTROLYTES=lambda:[_f("Na","mmol/L"),_f("Cl","mmol/L"),_f("HCO3","mmol/L")]
+_NOTE_RENAL="Not valid when kidney function is not in a steady state (acute or rapidly changing); age, weight and sex are entered by the reviewer, never inferred."
+SPECS={
+ "anion-gap":{"fields":_ELECTROLYTES(),"compute":lambda x:canonical_calculate("anion-gap",{"Na":x["Na"],"Cl":x["Cl"],"HCO3":x["HCO3"]}),"notes":[]},
+ "albumin-corrected-anion-gap":{"fields":_ELECTROLYTES()+[_f("albumin","g/dL")],"compute":lambda x:canonical_calculate("albumin-corrected-anion-gap",{"AG":_ag(x),"albumin_g_dL":x["albumin"]}),
+    "intermediate":lambda x:f"Intermediate anion-gap = {_ag(x):g} mmol/L (Na - (Cl + HCO3))","notes":["Albumin must be the serum value in g/dL; a literal 0 is kept as a value, never as missing."]},
+ "delta-ratio":{"fields":_ELECTROLYTES()+[_f("albumin","g/dL")],"compute":lambda x:canonical_calculate("delta-ratio",{"AGcorr":_agc(x),"HCO3":x["HCO3"]}),
+    "intermediate":lambda x:f"Intermediate anion-gap = {_ag(x):g} mmol/L; albumin-corrected anion-gap = {_agc(x):g} mmol/L","notes":["Uses the albumin-corrected anion gap; interpretation of the ratio is not evaluated."]},
+ "corrected-sodium-glucose":{"fields":[_f("Na","mmol/L",nonzero=True),_f("glucose","mg/dL",nonzero=True)],"compute":lambda x:canonical_calculate("corrected-sodium-glucose",{"Na":x["Na"],"glucose_mg_dL":x["glucose"]}),
+    "notes":["Glucose accepted only in mg/dL as written; mmol/L is rejected, never converted or guessed from its magnitude."]},
+ "corrected-calcium":{"fields":[_f("Ca","mg/dL",nonzero=True),_f("albumin","g/dL",nonzero=True)],"compute":lambda x:canonical_calculate("corrected-calcium",{"Ca_mg_dL":x["Ca"],"albumin_g_dL":x["albumin"]}),
+    "ionized_guard":True,"notes":["Total calcium only; a report mentioning ionized calcium needs explicit review. Measured ionized calcium is preferred when available."]},
+ "effective-osmolality":{"fields":[_f("Na","mmol/L",nonzero=True),_f("glucose","mg/dL",nonzero=True)],"compute":lambda x:canonical_calculate("effective-osmolality",{"Na":x["Na"],"glucose_mg_dL":x["glucose"]}),"notes":[]},
+ "calculated-osmolality":{"fields":[_f("Na","mmol/L",nonzero=True),_f("glucose","mg/dL",nonzero=True),_f("BUN","mg/dL",nonzero=True)],"compute":lambda x:canonical_calculate("calculated-osmolality",{"Na":x["Na"],"glucose_mg_dL":x["glucose"],"BUN_mg_dL":x["BUN"]}),
+    "notes":["BUN nitrogen in mg/dL only; urea values are not accepted as BUN."]},
+ "winter-pco2":{"fields":[_f("HCO3","mmol/L"),_f("sample_type",kind="choice",options=SAMPLES,pattern=False)],"compute":lambda x:canonical_calculate("winter-pco2",{"HCO3":x["HCO3"]}),
+    "notes":["Expected PaCO2 for metabolic acidosis; the sample type is recorded as entered and a venous sample is never converted into an arterial one. FiO2 is not required."]},
+ "cockcroft-gault":{"fields":[_f("Scr","mg/dL",nonzero=True),_f("age","years",nonzero=True,pattern=False),_f("weight_kg","kg",nonzero=True,pattern=False),_f("sex",kind="choice",options=SEXES,pattern=False)],
+    "compute":lambda x:canonical_calculate("cockcroft-gault",{"age":x["age"],"weight_kg":x["weight_kg"],"Scr_mg_dL":x["Scr"],"sex":x["sex"]}),"notes":[_NOTE_RENAL]},
+ "ckd-epi-2021":{"fields":[_f("Scr","mg/dL",nonzero=True),_f("age","years",nonzero=True,pattern=False),_f("sex",kind="choice",options=SEXES,pattern=False)],
+    "compute":lambda x:canonical_calculate("ckd-epi-2021",{"age":x["age"],"Scr_mg_dL":x["Scr"],"sex":x["sex"]}),"notes":[_NOTE_RENAL]},
+ "qtc-bazett":{"fields":[_f("QT","ms",nonzero=True),_f("HR","bpm",nonzero=True)],"compute":lambda x:canonical_calculate("qtc-bazett",{"QT_s":x["QT"]/1000,"RR_s":60/x["HR"]}),
+    "intermediate":lambda x:f"Declared conversions: QT {x['QT']:g} ms = {x['QT']/1000:g} s; RR = 60 / {x['HR']:g} bpm = {60/x['HR']:g} s","notes":["Manual or reviewed ECG measurement only; no automatic reading of an ECG image. A wide QRS limits the standard formula."]},
+ "qtc-fridericia":{"fields":[_f("QT","ms",nonzero=True),_f("HR","bpm",nonzero=True)],"compute":lambda x:canonical_calculate("qtc-fridericia",{"QT_s":x["QT"]/1000,"RR_s":60/x["HR"]}),
+    "intermediate":lambda x:f"Declared conversions: QT {x['QT']:g} ms = {x['QT']/1000:g} s; RR = 60 / {x['HR']:g} bpm = {60/x['HR']:g} s","notes":["Manual or reviewed ECG measurement only; no automatic reading of an ECG image. A wide QRS limits the standard formula."]},
+}
+for _name,_spec in SPECS.items():
+    _spec["keys"]=tuple(row["key"] for row in _spec["fields"]);_spec["by_key"]={row["key"]:row for row in _spec["fields"]}
+KEYS=SPECS["anion-gap"]["keys"]
 ROOT=Path(__file__).resolve().parents[1]
 
 
@@ -44,11 +93,20 @@ def _report(note,reference):
     return reports[reference["index"]]
 
 
-def _fields(text):
+def _meta(row):
+    return {"unit":row["unit"],"kind":row["kind"],"options":list(row["options"]) if row["options"] else None}
+
+
+def _fields(text,spec):
     fields={}
-    for key,alias in PATTERNS.items():
+    for row in spec["fields"]:
+        key=row["key"]
+        if not row["pattern"]:
+            # Entered only by the reviewing physician: never read from the report, never inferred from the note.
+            fields[key]={"state":"missing","matches":[],**_meta(row)}
+            continue
         matches=[]
-        pattern=rf"(?<![\w]){alias}\s*[:=;,]?\s*(?P<number>[+-]?\d+(?:[.,]\d+)?)"
+        pattern=rf"(?<![\w]){PATTERNS[key]}\s*[:=;,]?\s*(?P<number>[+-]?\d+(?:[.,]\d+)?)"
         for match in re.finditer(pattern,text,re.I):
             number=match["number"]
             # Grouping versus three-decimal notation needs human resolution.
@@ -58,13 +116,16 @@ def _fields(text):
                 value=None if ambiguous_number else float(exact)
                 if value is not None and (not math.isfinite(value) or (value==0 and exact!=0)):value=None
             except (InvalidOperation,ValueError,OverflowError):value=None
-            unit_match=re.match(r"\s*[,;]?\s*(?P<unit>mmol\s*/\s*l|mEq\s*/\s*l|mg\s*/\s*d[lL]|\S+)",text[match.end():match.end()+25],re.I)
+            unit_match=re.match(r"\s*[,;]?\s*(?P<unit>mmol\s*/\s*l|mEq\s*/\s*l|mg\s*/\s*d[lL]|g\s*/\s*d[lL]|ms\b|bpm|lpm|/\s*min|\S+)",text[match.end():match.end()+25],re.I)
             raw_unit=unit_match["unit"] if unit_match else None
-            unit="mmol/L" if raw_unit and re.fullmatch(r"mmol\s*/\s*l",raw_unit,re.I) else raw_unit
+            unit=_UNIT_ALIASES.get(re.sub(r"\s+","",raw_unit).lower(),raw_unit) if raw_unit else raw_unit
             end=match.end()+(unit_match.end() if unit_match else 0)
             matches.append({"raw":text[match.start():end],"value":value,"unit":unit,"start":match.start(),"end":end})
-        state="missing" if not matches else ("ambiguous" if len(matches)>1 or matches[0]["value"] is None else ("single" if matches[0]["unit"]=="mmol/L" else "unsupported_unit"))
-        fields[key]={"state":state,"matches":matches}
+        state="missing" if not matches else ("ambiguous" if len(matches)>1 or matches[0]["value"] is None else ("single" if matches[0]["unit"]==row["unit"] else "unsupported_unit"))
+        fields[key]={"state":state,"matches":matches,**_meta(row)}
+    if spec.get("ionized_guard") and IONIZED_CALCIUM.search(text) and "Ca" in fields:
+        # A mention of ionized calcium may be the number found: the physician must choose, nothing is picked silently.
+        fields["Ca"]["state"]="ambiguous"
     return fields
 
 
@@ -73,14 +134,16 @@ def prepare(payload):
     if not isinstance(note,dict):raise ValueError("test calculation requires a structured note")
     issues=validate_for_analysis(note)
     if any(i.get("severity")=="STOP" for i in issues):return {"blocked":True,"issues":issues,"candidate":None}
-    if payload.get("calculator")!="anion-gap":raise ValueError("only the existing anion-gap calculation is connected")
+    calculator=payload.get("calculator")
+    spec=SPECS.get(calculator) if isinstance(calculator,str) else None
+    if spec is None:raise ValueError("calculator is not connected: "+", ".join(SPECS))
     reference=payload.get("report");report=_report(note,reference)
     text=report.get("official_report")
     if not isinstance(text,str) or not text.strip() or len(text)>50000:
         return {"blocked":True,"issues":[_issue("TEST_PLAIN_TEXT_REQUIRED","A bounded original plain-text report is required; this path does not perform OCR or image interpretation.")],"candidate":None}
-    fields=_fields(text)
-    issues.extend(_issue("TEST_VALUE_REVIEW_REQUIRED","Review the original value and unit; this field is missing, ambiguous or not in supported mmol/L units.",key) for key,row in fields.items() if row["state"]!="single")
-    candidate={"schema_version":"1.0","calculator":"anion-gap","report":deepcopy(reference),
+    fields=_fields(text,spec)
+    issues.extend(_issue("TEST_VALUE_REVIEW_REQUIRED","Review the original value and unit; this field is missing, ambiguous, not in the supported unit or entered only by the reviewer.",key) for key,row in fields.items() if row["state"]!="single")
+    candidate={"schema_version":"1.0","calculator":calculator,"report":deepcopy(reference),
         "source":{"reference":report.get("source_reference"),"time_label":report.get("time_label"),"provenance":report["provenance"],"sha256":_digest(report)},
         "fields":fields,"context_digest":context_digest(note),"calculator_revision":revision()}
     candidate["generation_token"]=_sign("reviewed-test-candidates-v1",candidate)
@@ -88,8 +151,10 @@ def prepare(payload):
 
 
 def _findings(result):
-    return (f"DERIVED anion-gap = {result['value']:g} {result['unit']}. Reviewed inputs: "+
-        ", ".join(f"{k}={result['inputs'][k]:g} mmol/L" for k in KEYS)+
+    spec=SPECS[result["calculator"]]
+    shown=", ".join((f"{k}={result['inputs'][k]:g} {spec['by_key'][k]['unit']}" if spec["by_key"][k]["kind"]=="number" else f"{k}={result['inputs'][k]}") for k in spec["keys"])
+    middle=(". "+spec["intermediate"](result["inputs"])) if spec.get("intermediate") else ""
+    return (f"DERIVED {result['calculator']} = {result['value']:g} {result['unit']}. Reviewed inputs: "+shown+middle+
         ". Canonical calculator revision: "+result["calculator_revision"]+". Edited/selected fields: "+(",".join(result["edited_fields"]) or "none"))
 
 
@@ -100,7 +165,8 @@ def _source_reference(result):
 def _limitations(result):
     return ["Calculated arithmetic result, not a laboratory measurement or autonomous interpretation.",
             "Physiological plausibility and clinical interpretation are not automatically evaluated.",
-            "Original sample time not available." if result["source"]["time_label"] is None else "Original sample time label retained verbatim."]
+            "Original sample time not available." if result["source"]["time_label"] is None else "Original sample time label retained verbatim.",
+            *SPECS[result["calculator"]]["notes"]]
 
 
 def trusted_calculation(report):
@@ -108,7 +174,8 @@ def trusted_calculation(report):
     result=report.get("calculation_provenance")
     if not isinstance(result,dict):return False
     fields={"calculator","value","unit","inputs","source","edited_fields","context_digest","calculator_revision","reviewed_at","calculation_token"}
-    if set(result)!=fields or result.get("calculator")!="anion-gap":return False
+    spec=SPECS.get(result.get("calculator")) if isinstance(result.get("calculator"),str) else None
+    if set(result)!=fields or spec is None or not isinstance(result.get("inputs"),dict) or set(result["inputs"])!=set(spec["keys"]):return False
     unsigned={k:v for k,v in result.items() if k!="calculation_token"}
     if not _valid_signature(result["calculation_token"],_sign("reviewed-test-result-v1",unsigned)) or result["calculator_revision"]!=revision():return False
     return (report.get("kind")=="calculated_result" and report.get("provenance")=="clinician_entry"
@@ -134,22 +201,28 @@ def calculate(payload):
         return {"blocked":True,"issues":[_issue("TEST_SOURCE_CHANGED","Original report candidates no longer match the current source.")],"result":None,"note":None}
     if not isinstance(review,dict) or set(review)-{"confirmed","values"} or review.get("confirmed") is not True:
         return {"blocked":True,"issues":[_issue("TEST_REVIEW_REQUIRED","Explicitly review values, units and that the measurements belong to the same sample; unknown dates remain unknown.")],"result":None,"note":None}
+    spec=SPECS[candidate["calculator"]]
     supplied=review.get("values")
     if supplied is None:
         if any(row["state"]!="single" for row in candidate["fields"].values()):
             return {"blocked":True,"issues":[_issue("TEST_AMBIGUOUS_VALUES","Select or explicitly edit the ambiguous/missing values and units before calculating.")],"result":None,"note":None}
         supplied={key:{"value":row["matches"][0]["value"],"unit":row["matches"][0]["unit"]} for key,row in candidate["fields"].items()}
-    if not isinstance(supplied,dict) or set(supplied)!=set(KEYS):raise ValueError("review requires exactly Na, Cl and HCO3")
+    if not isinstance(supplied,dict) or set(supplied)!=set(spec["keys"]):raise ValueError("review requires exactly: "+", ".join(spec["keys"]))
     inputs={};edited=[]
-    for key in KEYS:
-        value=supplied[key]
-        if not isinstance(value,dict) or set(value)!={"value","unit"} or value["unit"]!="mmol/L":
-            raise ValueError("each reviewed value requires explicit mmol/L units")
-        inputs[key]=finite_number(key,value["value"])
+    for key in spec["keys"]:
+        row_spec=spec["by_key"][key];value=supplied[key]
+        if not isinstance(value,dict) or set(value)!={"value","unit"}:raise ValueError("each reviewed value requires value and unit")
         row=candidate["fields"][key]
-        if row["state"]!="single" or inputs[key]!=row["matches"][0]["value"] or value["unit"]!=row["matches"][0]["unit"]:edited.append(key)
-    value,unit=canonical_calculate("anion-gap",inputs)
-    result={"calculator":"anion-gap","value":value,"unit":unit,"inputs":inputs,
+        if row_spec["kind"]=="choice":
+            if value["unit"] is not None or type(value["value"]) is not str or value["value"] not in row_spec["options"]:
+                raise ValueError(f"{key} must be one of: "+", ".join(row_spec["options"]))
+            inputs[key]=value["value"];edited.append(key);continue
+        if value["unit"]!=row_spec["unit"]:raise ValueError(f"each reviewed value requires explicit {row_spec['unit']} units")
+        inputs[key]=finite_number(key,value["value"])
+        if row_spec["nonzero"] and inputs[key]==0:raise ValueError(f"{key} must not be zero")
+        if not row_spec["pattern"] or row["state"]!="single" or inputs[key]!=row["matches"][0]["value"] or value["unit"]!=row["matches"][0]["unit"]:edited.append(key)
+    value,unit=spec["compute"](inputs)
+    result={"calculator":candidate["calculator"],"value":value,"unit":unit,"inputs":inputs,
         "source":deepcopy(candidate["source"]),"edited_fields":edited,"context_digest":candidate["context_digest"],
         "calculator_revision":candidate["calculator_revision"],"reviewed_at":datetime.now(timezone.utc).isoformat()}
     result["calculation_token"]=_sign("reviewed-test-result-v1",result)

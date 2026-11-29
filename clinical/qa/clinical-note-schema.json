@@ -414,13 +414,29 @@
     },
     "discharge": {
       "type": "object",
-      "required": ["report", "instructions", "treatment", "follow_up", "warning_signs"],
+      "required": [
+        "report",
+        "instructions",
+        "treatment",
+        "follow_up",
+        "warning_signs"
+      ],
       "properties": {
-        "report": {"type": "string"},
-        "instructions": {"type": "string"},
-        "treatment": {"type": "string"},
-        "follow_up": {"type": "string"},
-        "warning_signs": {"type": "string"}
+        "report": {
+          "type": "string"
+        },
+        "instructions": {
+          "type": "string"
+        },
+        "treatment": {
+          "type": "string"
+        },
+        "follow_up": {
+          "type": "string"
+        },
+        "warning_signs": {
+          "type": "string"
+        }
       },
       "additionalProperties": false
     },
@@ -767,7 +783,18 @@
             "calculator": {
               "type": "string",
               "enum": [
-                "anion-gap"
+                "anion-gap",
+                "albumin-corrected-anion-gap",
+                "delta-ratio",
+                "corrected-sodium-glucose",
+                "corrected-calcium",
+                "effective-osmolality",
+                "calculated-osmolality",
+                "winter-pco2",
+                "cockcroft-gault",
+                "ckd-epi-2021",
+                "qtc-bazett",
+                "qtc-fridericia"
               ]
             },
             "value": {
@@ -776,16 +803,19 @@
             "unit": {
               "type": "string",
               "enum": [
-                "mmol/L"
+                "mmol/L",
+                "mg/dL",
+                "mOsm/kg",
+                "mmHg (expected ±2)",
+                "mL/min",
+                "mL/min/1.73m2",
+                "s",
+                "ratio"
               ]
             },
             "inputs": {
               "type": "object",
-              "required": [
-                "Na",
-                "Cl",
-                "HCO3"
-              ],
+              "required": [],
               "properties": {
                 "Na": {
                   "type": "number"
@@ -795,6 +825,39 @@
                 },
                 "HCO3": {
                   "type": "number"
+                },
+                "glucose": {
+                  "type": "number"
+                },
+                "albumin": {
+                  "type": "number"
+                },
+                "Ca": {
+                  "type": "number"
+                },
+                "BUN": {
+                  "type": "number"
+                },
+                "Scr": {
+                  "type": "number"
+                },
+                "QT": {
+                  "type": "number"
+                },
+                "HR": {
+                  "type": "number"
+                },
+                "age": {
+                  "type": "number"
+                },
+                "weight_kg": {
+                  "type": "number"
+                },
+                "sex": {
+                  "type": "string"
+                },
+                "sample_type": {
+                  "type": "string"
                 }
               },
               "additionalProperties": false
@@ -838,7 +901,18 @@
                 "enum": [
                   "Na",
                   "Cl",
-                  "HCO3"
+                  "HCO3",
+                  "glucose",
+                  "albumin",
+                  "Ca",
+                  "BUN",
+                  "Scr",
+                  "QT",
+                  "HR",
+                  "age",
+                  "weight_kg",
+                  "sex",
+                  "sample_type"
                 ]
               },
               "maxItems": 200

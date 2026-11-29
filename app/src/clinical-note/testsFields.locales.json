@@ -1,0 +1,170 @@
+{
+  "es": {
+    "calculatorLabel": "Cálculo",
+    "calculators": {
+      "anion-gap": "Anión gap",
+      "albumin-corrected-anion-gap": "Anión gap corregido por albúmina",
+      "delta-ratio": "Relación delta (con anión gap corregido)",
+      "corrected-sodium-glucose": "Sodio corregido por glucosa",
+      "corrected-calcium": "Calcio total corregido por albúmina",
+      "effective-osmolality": "Osmolalidad efectiva",
+      "calculated-osmolality": "Osmolalidad calculada",
+      "winter-pco2": "Compensación de Winter (pCO₂ esperada)",
+      "cockcroft-gault": "Aclaramiento de creatinina (Cockcroft-Gault)",
+      "ckd-epi-2021": "eGFR (CKD-EPI 2021)",
+      "qtc-bazett": "QTc (Bazett)",
+      "qtc-fridericia": "QTc (Fridericia)"
+    },
+    "fields": {
+      "Na": "Sodio",
+      "Cl": "Cloro",
+      "HCO3": "Bicarbonato",
+      "glucose": "Glucosa",
+      "albumin": "Albúmina",
+      "Ca": "Calcio total",
+      "BUN": "BUN (nitrógeno ureico)",
+      "Scr": "Creatinina sérica",
+      "QT": "QT",
+      "HR": "Frecuencia cardiaca",
+      "age": "Edad (años)",
+      "weight_kg": "Peso (kg), separado de la edad",
+      "sex": "Sexo para la fórmula",
+      "sample_type": "Tipo de muestra"
+    },
+    "choices": {
+      "female": "Mujer",
+      "male": "Hombre",
+      "arterial": "Arterial",
+      "venous": "Venosa",
+      "": "Selecciona"
+    },
+    "reviewerOnly": "Lo introduce el médico; no se lee del informe ni se deduce de la nota.",
+    "unit": "unidad"
+  },
+  "en": {
+    "calculatorLabel": "Calculation",
+    "calculators": {
+      "anion-gap": "Anion gap",
+      "albumin-corrected-anion-gap": "Albumin-corrected anion gap",
+      "delta-ratio": "Delta ratio (with corrected anion gap)",
+      "corrected-sodium-glucose": "Glucose-corrected sodium",
+      "corrected-calcium": "Albumin-corrected total calcium",
+      "effective-osmolality": "Effective osmolality",
+      "calculated-osmolality": "Calculated osmolality",
+      "winter-pco2": "Winter's formula (expected pCO₂)",
+      "cockcroft-gault": "Creatinine clearance (Cockcroft-Gault)",
+      "ckd-epi-2021": "eGFR (CKD-EPI 2021)",
+      "qtc-bazett": "QTc (Bazett)",
+      "qtc-fridericia": "QTc (Fridericia)"
+    },
+    "fields": {
+      "Na": "Sodium",
+      "Cl": "Chloride",
+      "HCO3": "Bicarbonate",
+      "glucose": "Glucose",
+      "albumin": "Albumin",
+      "Ca": "Total calcium",
+      "BUN": "BUN (urea nitrogen)",
+      "Scr": "Serum creatinine",
+      "QT": "QT",
+      "HR": "Heart rate",
+      "age": "Age (years)",
+      "weight_kg": "Weight (kg), separate from age",
+      "sex": "Sex for the formula",
+      "sample_type": "Sample type"
+    },
+    "choices": {
+      "female": "Female",
+      "male": "Male",
+      "arterial": "Arterial",
+      "venous": "Venous",
+      "": "Select"
+    },
+    "reviewerOnly": "Entered by the physician; not read from the report nor inferred from the note.",
+    "unit": "unit"
+  },
+  "pt": {
+    "calculatorLabel": "Cálculo",
+    "calculators": {
+      "anion-gap": "Anion gap",
+      "albumin-corrected-anion-gap": "Anion gap corrigido pela albumina",
+      "delta-ratio": "Relação delta (com anion gap corrigido)",
+      "corrected-sodium-glucose": "Sódio corrigido pela glicose",
+      "corrected-calcium": "Cálcio total corrigido pela albumina",
+      "effective-osmolality": "Osmolalidade efetiva",
+      "calculated-osmolality": "Osmolalidade calculada",
+      "winter-pco2": "Compensação de Winter (pCO₂ esperada)",
+      "cockcroft-gault": "Clearance de creatinina (Cockcroft-Gault)",
+      "ckd-epi-2021": "TFGe (CKD-EPI 2021)",
+      "qtc-bazett": "QTc (Bazett)",
+      "qtc-fridericia": "QTc (Fridericia)"
+    },
+    "fields": {
+      "Na": "Sódio",
+      "Cl": "Cloro",
+      "HCO3": "Bicarbonato",
+      "glucose": "Glicose",
+      "albumin": "Albumina",
+      "Ca": "Cálcio total",
+      "BUN": "BUN (azoto ureico)",
+      "Scr": "Creatinina sérica",
+      "QT": "QT",
+      "HR": "Frequência cardíaca",
+      "age": "Idade (anos)",
+      "weight_kg": "Peso (kg), separado da idade",
+      "sex": "Sexo para a fórmula",
+      "sample_type": "Tipo de amostra"
+    },
+    "choices": {
+      "female": "Mulher",
+      "male": "Homem",
+      "arterial": "Arterial",
+      "venous": "Venosa",
+      "": "Selecione"
+    },
+    "reviewerOnly": "Introduzido pelo médico; não é lido do relatório nem deduzido da nota.",
+    "unit": "unidade"
+  },
+  "zh": {
+    "calculatorLabel": "计算项目",
+    "calculators": {
+      "anion-gap": "阴离子间隙",
+      "albumin-corrected-anion-gap": "白蛋白校正阴离子间隙",
+      "delta-ratio": "Delta 比值（使用校正阴离子间隙）",
+      "corrected-sodium-glucose": "血糖校正钠",
+      "corrected-calcium": "白蛋白校正总钙",
+      "effective-osmolality": "有效渗透压",
+      "calculated-osmolality": "计算渗透压",
+      "winter-pco2": "Winter 公式（预期 pCO₂）",
+      "cockcroft-gault": "肌酐清除率（Cockcroft-Gault）",
+      "ckd-epi-2021": "eGFR（CKD-EPI 2021）",
+      "qtc-bazett": "QTc（Bazett）",
+      "qtc-fridericia": "QTc（Fridericia）"
+    },
+    "fields": {
+      "Na": "钠",
+      "Cl": "氯",
+      "HCO3": "碳酸氢盐",
+      "glucose": "葡萄糖",
+      "albumin": "白蛋白",
+      "Ca": "总钙",
+      "BUN": "BUN（尿素氮）",
+      "Scr": "血清肌酐",
+      "QT": "QT",
+      "HR": "心率",
+      "age": "年龄（岁）",
+      "weight_kg": "体重（kg），与年龄分开",
+      "sex": "公式所用性别",
+      "sample_type": "样本类型"
+    },
+    "choices": {
+      "female": "女",
+      "male": "男",
+      "arterial": "动脉",
+      "venous": "静脉",
+      "": "请选择"
+    },
+    "reviewerOnly": "由医生填写；不从报告读取，也不从记录推断。",
+    "unit": "单位"
+  }
+}

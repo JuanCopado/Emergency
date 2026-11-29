@@ -40,3 +40,14 @@ it('sends the discharge document selector only for the separate documents', asyn
   await exportClinicalNote(note, 'pdf', 'professional');
   expect(bodies).toEqual([{ note, format: 'docx' }, { note, format: 'docx', document: 'patient' }, { note, format: 'pdf', document: 'professional' }]);
 });
+
+it('sends the chosen calculator to tests/prepare and defaults to the anion gap', async () => {
+  const bodies: Record<string, unknown>[] = [];
+  vi.stubGlobal('fetch', vi.fn(async (_url: string, init: RequestInit) => {
+    bodies.push(JSON.parse(String(init.body)));
+    return new Response(JSON.stringify({ blocked: true, issues: [], candidate: null }), { status: 200 });
+  }));
+  await prepareTestCalculation(note, { bucket: 'laboratory', index: 0 });
+  await prepareTestCalculation(note, { bucket: 'laboratory', index: 0 }, 'corrected-calcium');
+  expect(bodies.map(body => body.calculator)).toEqual(['anion-gap', 'corrected-calcium']);
+});
