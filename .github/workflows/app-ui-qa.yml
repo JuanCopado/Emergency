@@ -157,6 +157,10 @@ jobs:
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
         run: node scripts/check-fast-v144.mjs
+      - name: Verify FAST direct score answers in four languages in Chromium
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: node scripts/check-fast-scores-v145.mjs
       - name: Verify 360 px layout, accessible names, targets, keyboard and four languages in Chromium
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome

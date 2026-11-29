@@ -62,6 +62,7 @@
     "corticosteroids:check": "python ../clinical/scripts/build_corticosteroid_catalog.py --check",
     "therapy:browser-check": "node scripts/check-therapeutic-review.mjs",
     "fast:browser-check": "node scripts/check-fast-v144.mjs",
+    "fast:scores-browser-check": "node scripts/check-fast-scores-v145.mjs",
     "tests:browser-check": "node scripts/check-tests-v144.mjs",
     "discharge:browser-check": "node scripts/check-discharge-v144.mjs",
     "pretherapy:browser-check": "node scripts/picomatch-mitigation.mjs --check",

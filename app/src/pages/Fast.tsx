@@ -13,6 +13,8 @@ import PediatricOutpatient from './PediatricOutpatient';
 import Calculator from './Calculator';
 import { matchPediatricDrugs, matchScores } from '../lib/fastInline';
 import { matchFastFamilies } from '../lib/fastFamilies';
+import { detectAnswerScores } from '../lib/fastScoreText';
+import FastScoreAnswer from './FastScoreAnswer';
 import { fetchAcuteCatalog, matchAcuteRegimens, type AcuteCatalogRef } from '../lib/fastAcute';
 import { generateTherapeuticFlow } from '../clinical-note/api';
 import { FlowAlertList } from '../clinical-note/TherapeuticFlowPanel';
@@ -93,6 +95,7 @@ export default function Fast() {
     return items;
   }, [resolution.drug, submitted]);
   const families = useMemo(() => matchFastFamilies(submitted), [submitted]);
+  const answerScores = useMemo(() => detectAnswerScores(submitted), [submitted]);
   const askEngine = async () => {
     const query = submitted;
     setEngineBusy(true); setEngineError(false);
@@ -170,6 +173,7 @@ export default function Fast() {
             {resolution.negated.length > 0 && <p className="mt-2 text-sm" role="note">{fill(c.negated, { items: items(resolution.negated) })}</p>}
             {resolution.ambiguities.length > 0 && <p className="mt-2 text-sm font-semibold" role="alert">{fill(c.ambiguous, { items: items(resolution.ambiguities) })}</p>}
           </section>
+          {answerScores.map(id => <FastScoreAnswer key={`${id}:${submitted}`} scoreId={id} text={submitted} />)}
           {resolution.missing.length > 0 && (
             <section aria-labelledby="fast-missing" className="rounded-2xl border border-border p-4">
               <h2 id="fast-missing" className="text-sm font-bold uppercase text-muted">{c.missingTitle}</h2>
