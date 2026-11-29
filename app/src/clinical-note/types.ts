@@ -108,12 +108,13 @@ export type FlowAlert = {code:string;state:'detected'|'clear_within_coverage'|'n
 export type FlowRecognition = {query:string;drug:string|null;age_years:number|null;weight_kg:number|null;diagnosis:{label:string;module_id:string}|null;unknown_drug_request:boolean;ambiguities?:string[];supported_flow?:boolean;matched_contracts?:string[]};
 export type TherapeuticFlow = {
   flow_revision?:string;
+  source_review_revision?:string;
   infusion?:{drug:'isoprenaline';dose_mcg_min:number;concentration_mcg_ml:number;rate_ml_h:number;preparation:FlowInfusionPreparation;weight_required:false;scope:string};
   tests?:{bucket:string;index:number;kind:string;source_reference:string|null;time_label:string|null;provenance:string;content:InterpretationFields;review_state:'recorded_acceptance'|'pending_review';numeric_extraction:'not_performed';final_note_attestation:false}[];
   diagnosis?:FlowDiagnosis; recognized:FlowRecognition;facts?:FlowFacts;
   completeness:'complete_for_scope'|'missing_data'|'partial_coverage'|'reference';
   missing?:{code:string;field:string;message:string}[];alerts?:FlowAlert[];
-  source_updates?:{state:'monitor_not_available'|'publication_detected'|'change_reviewed'|'incorporated';module_id:string;message:string}[];
+  source_updates?:{state:'monitor_not_available'|'publication_detected'|'change_reviewed'|'incorporated';module_id:string;message:string;source_id?:string;source_version?:string|null;event_date?:string|null;scope?:string|null;record_status?:string;record_sha256?:string;queue_path?:string;queue_sha256?:string;requires_review?:boolean;event_id?:string}[];
 };
 export type TherapeuticFlowRequest = {note:ClinicalNotePayload;intent:{query?:string;diagnosis?:FlowDiagnosis};context:TherapyContext;facts?:FlowFacts};
 export type TherapeuticFlowResponse = {blocked:boolean;issues:TherapyIssue[];plan:TherapeuticPlan|null;flow:TherapeuticFlow;context_note?:ClinicalNotePayload};

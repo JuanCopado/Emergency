@@ -14,12 +14,13 @@ from infusion_calculator import fixed_dose_ml_h
 from pediatric_numbers import positive
 from therapeutic_flow_profiles import compile_profile, registry_revision
 from acute_medication_contracts import regimens
+from therapeutic_source_events import read_events, review_revision
 
 
 def revision():
     dependencies = [Path(__file__), *(Path(__file__).with_name(name) for name in (
         "therapeutic_flow_profiles.py", "infusion_calculator.py", "pediatric_numbers.py",
-        "acute_medication_contracts.py"))]
+        "acute_medication_contracts.py", "therapeutic_source_events.py"))]
     return hashlib.sha256(b"\0".join(p.read_bytes() for p in dependencies) + registry_revision().encode()).hexdigest()
 
 
@@ -96,6 +97,7 @@ def _source_updates(module_id):
             "message":"Stored canonical bibliography: "+str(evidence["stored_version"])+
                 "; last documented check: "+str(evidence.get("last_checked") or "not available")+
                 ". This is the recorded incorporated source scope, not a new full-text reading or clinical release."})
+    result.extend(read_events(module_id)["events"])
     result.append({"state": "monitor_not_available", "module_id": module_id,
              "message": "No live periodic source monitor is connected to this request. A newly detected publication is not silently incorporated; canonical content hashes are rechecked at validation."})
     return result
@@ -286,6 +288,7 @@ def generate(payload):
             f"Product source: {infusion['preparation']['product_reference']}. "
             "Bridge while arranging pacing in the source's conditional bradycardia pathway; not an unconditional treatment order.")
     flow = {"diagnosis": diagnosis, "recognized": entities, "facts": facts, "flow_revision": revision(),
+            "source_review_revision": review_revision(diagnosis["module_id"]),
             "completeness": "reference" if diagnosis["status"] == "hypothesis" else (profile["completeness"] if profile else "partial_coverage"),
             "missing": missing, "alerts": evaluate_alerts(note, plan, facts),
             "source_updates": _source_updates(diagnosis["module_id"]), "tests": test_context(note)}
@@ -325,5 +328,6 @@ def preview(payload):
     review_issues=export_findings(note)
     sections=note_to_sections(note)
     return {"blocked":False,"reviewed":not review_issues,"issues":issues+review_issues,
+            "current_source_updates":_source_updates(note["therapeutic_plan"]["diagnosis"]["module_id"]),
             "sections":[{"title":title,"lines":lines} for title,lines in sections],
             "text":"\n\n".join(title+"\n"+"\n".join(lines) for title,lines in sections)}
