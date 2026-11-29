@@ -118,6 +118,15 @@ export type TherapeuticFlow = {
 };
 export type TherapeuticFlowRequest = {note:ClinicalNotePayload;intent:{query?:string;diagnosis?:FlowDiagnosis;diagnosis_status?:'established'|'hypothesis';diagnosis_origin?:'direct'|'episode'};context:TherapyContext;facts?:FlowFacts};
 export type TherapeuticFlowResponse = {blocked:boolean;issues:TherapyIssue[];plan:TherapeuticPlan|null;flow:TherapeuticFlow;context_note?:ClinicalNotePayload};
+export type TestReportReference={bucket:'laboratory'|'blood_gas'|'other';index:number};
+export type TestCandidateMatch={raw:string;value:number|null;unit:string|null;start:number;end:number};
+export type TestCalculationCandidate={schema_version:'1.0';calculator:'anion-gap';report:TestReportReference;
+  source:{reference:string|null;time_label:string|null;provenance:string;sha256:string};
+  fields:Record<'Na'|'Cl'|'HCO3',{state:'single'|'missing'|'ambiguous'|'unsupported_unit';matches:TestCandidateMatch[]}>;
+  context_digest:string;calculator_revision:string;generation_token:string};
+export type ReviewedTestValues=Record<'Na'|'Cl'|'HCO3',{value:number;unit:'mmol/L'}>;
+export type ReviewedTestResult={calculator:'anion-gap';value:number;unit:string;inputs:Record<'Na'|'Cl'|'HCO3',number>;
+  source:TestCalculationCandidate['source'];edited_fields:string[];context_digest:string;calculator_revision:string;reviewed_at:string;calculation_token:string};
 export type TherapeuticReview = {
   status: 'validated';
   mode: 'as_suggested' | 'edited';

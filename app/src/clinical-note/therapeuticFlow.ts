@@ -29,3 +29,10 @@ export function applyFlowProposal(current:TherapeuticFlowRequest,snapshot:string
 export function flowAlertsText(response:TherapeuticFlowResponse):string{
   return (response.flow.alerts??[]).map(a=>`[${a.state}] ${a.code}: ${a.message} ${a.action}`).join('\n');
 }
+
+export function noteRequestSnapshot(note:ClinicalNotePayload):string{return stable(note);}
+
+/** Includes treatment edits/reviews, not just report fields, to reject a late calculation. */
+export function applyReviewedTestNote(current:ClinicalNotePayload,snapshot:string,response:{blocked:boolean;note:ClinicalNotePayload|null}):ClinicalNotePayload|null{
+  return response.blocked||!response.note||noteRequestSnapshot(current)!==snapshot?null:structuredClone(response.note);
+}
