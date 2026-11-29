@@ -13,7 +13,7 @@ import { useTherapyCopy } from '../clinical-note/therapyCopy';
 import { hasTherapeuticReceipt, THERAPEUTIC_SECTION_KEYS, therapyContextSnapshot, therapyReviewSnapshot, therapySourceSnapshot } from '../clinical-note/therapeuticReview';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { connectionErrorMessage, effectiveCategoryLabel, excludedContainer, kindSourceMessage, mediaPrivacyMessages, mediaQualityMessages, reviewMessage, uploadError } from '../clinical-note/imageReview';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ClinicalNoteDraftScope, useClinicalNoteDraft, useNoteDraftField, type NoteTab, type McdtCard } from '../clinical-note/draft';
 import { useTranslation } from 'react-i18next';
 import {
@@ -65,6 +65,8 @@ const tabs:[NoteTab,string][]=[
  ['text','Texto livre'],['history','História'],['exam','Exame'],['mcdt','MCDT'],['problems','Problemas'],
  ['diagnostic','Apoio diagnóstico'],['plan','Plano'],['export','Exportar'],
 ];
+// Stored value stays as-is (it travels with the card); only its display is localised.
+const MANUAL_PROVENANCE='entrada manual → revisão médica';
 const mcdtKinds=['Analítica','Gasometria','ECG','Rx','TC/RM','Ecografia/POCUS','Microbiologia','Pele/ferida','Outro'];
 const kindMap:Record<string,string>={
   'Analítica':'laboratory_report','Gasometria':'blood_gas','ECG':'ecg','Rx':'xray',
@@ -104,6 +106,12 @@ function ClinicalNoteEditor(){
   const therapyCopy = useTherapyCopy();
   const noteLanguage = noteLanguages[i18n.resolvedLanguage as LangCode] ?? 'en';
  const [tab,setTab]=useNoteDraftField('tab');
+ const tabsNav=useRef<HTMLElement>(null);
+ // Keep the active tab visible in the horizontally scrollable bar (small screens, deep links).
+ useEffect(()=>{const active=tabsNav.current?.querySelector('[aria-current="page"]') as HTMLElement|null;active?.scrollIntoView?.({inline:'center',block:'nearest'});},[tab]);
+ const [searchParams]=useSearchParams();
+ // Deep link from the home (?tab=mcdt): opens the requested tab once, only for known tabs.
+ useEffect(()=>{const wanted=searchParams.get('tab');if(wanted&&tabs.some(([id])=>id===wanted)) setTab(wanted as NoteTab);},[]); // eslint-disable-line react-hooks/exhaustive-deps
  const workspaceCopy=useTextWorkspaceCopy();
  const [workspaceText]=useNoteDraftField('workspaceText'); const [workspaceFinal]=useNoteDraftField('workspaceFinal');
  const [age,setAge]=useNoteDraftField('age'); const [sex,setSex]=useNoteDraftField('sex');
@@ -428,8 +436,9 @@ function ClinicalNoteEditor(){
    if(!draftName.trim()&&!draftOfficial.trim()&&!draftAi.trim()) return;
    const id=`${Date.now()}-${mcdt.length}`;
    setMcdt(x=>[...x,{id,kind:draftKind,name:draftName||draftKind,official:draftOfficial,ai:draftAi,state:'pending',
-     provenance:'entrada manual → revisão médica',privacyChecked:true,burnedChecked:true,sourceReference:`ui:${id}`}]);
+     provenance:MANUAL_PROVENANCE,privacyChecked:true,burnedChecked:true,sourceReference:`ui:${id}`}]);
    setDraftName('');setDraftOfficial('');setDraftAi('');touch();
+   setReviewFocus({id}); // same focus path as uploaded files: the new card is announced and brought into view
  }
  async function acceptCard(id:string){
    if(numericStop){setApiError(ui('{{label}}: introduce un número finito con punto decimal.', {label:ui('Idade')}));return;}
@@ -563,7 +572,7 @@ function ClinicalNoteEditor(){
       {x.prepared&&kindSourceMessage(x.prepared.kind_source,ui)&&<p className="mt-1 text-xs text-muted">{ui("Categoria efetiva:")} {ui(effectiveCategoryLabel(x.prepared.kind,x.kind))} — {kindSourceMessage(x.prepared.kind_source,ui)}</p>}
       {qualityMessages.length > 0 && <p role="status" className="mt-2 rounded-xl border border-warn p-3 text-sm">{qualityMessages.join(' · ')}</p>}
       <p className="mt-3 text-xs font-semibold uppercase text-muted">{ui("Informe oficial / extraído")}</p><textarea aria-label={`${ui("Informe oficial / extraído")} ${x.name}`} className="input mt-1 min-h-20" value={x.official} onChange={e=>editCard(x.id,{official:e.target.value})}/>
-      <p className="mt-3 text-xs font-semibold uppercase text-primary">{ui("Interpretação IA")}</p><textarea aria-label={`${ui("Interpretação IA")} ${x.name}`} className="input mt-1 min-h-20" value={x.ai} onChange={e=>editCard(x.id,{ai:e.target.value})}/><p className="mt-2 text-xs text-muted">{ui("Proveniência:")} {x.provenance}</p>
+      <p className="mt-3 text-xs font-semibold uppercase text-primary">{ui("Interpretação IA")}</p><textarea aria-label={`${ui("Interpretação IA")} ${x.name}`} className="input mt-1 min-h-20" value={x.ai} onChange={e=>editCard(x.id,{ai:e.target.value})}/><p className="mt-2 text-xs text-muted">{ui("Proveniência:")} {x.provenance===MANUAL_PROVENANCE?ui(MANUAL_PROVENANCE):x.provenance}</p>
       {x.prepared?.privacy.manual_file_privacy_review_required&&<label className="mt-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={x.privacyChecked} onChange={e=>editCard(x.id,{privacyChecked:e.target.checked})}/>{ui("Metadados/identificadores do ficheiro revistos.")}</label>}
       {x.prepared?.privacy.burned_in_identifier_review_required&&<label className="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" checked={x.burnedChecked} onChange={e=>editCard(x.id,{burnedChecked:e.target.checked})}/>{ui("Identificadores visíveis/burned-in revistos.")}</label>}
       {x.prepared?.privacy.status==='STOP'&&<p className="mt-2 text-sm font-semibold text-danger">{ui("STOP: o backend detetou possível identificador direto no conteúdo.")}</p>}
@@ -670,7 +679,7 @@ function ClinicalNoteEditor(){
    {privacyStop&&<div role="alert" className="rounded-xl border border-danger bg-surface p-4 text-sm font-semibold text-danger">{ui("STOP: possível identificador direto no texto. Remova-o antes de análise/exportação.")}</div>}
    {apiError&&<div ref={errorElement} tabIndex={-1} role="alert" className="rounded-xl border border-danger bg-surface p-4 text-sm text-danger">{apiError}</div>}
 
-   <nav className="overflow-x-auto" aria-label={ui("Secções da nota")}><div className="flex min-w-max gap-1 rounded-xl border border-border bg-surface p-1">
+   <nav ref={tabsNav} className="overflow-x-auto" aria-label={ui("Secções da nota")}><div className="flex min-w-max gap-1 rounded-xl border border-border bg-surface p-1">
     {tabs.map(([id,label])=><button key={id} data-testid={`note-tab-${id}`} onClick={()=>setTab(id)} className={`min-h-[44px] rounded-lg px-3 py-2 text-sm font-semibold ${tab===id?'bg-primary text-primary-fg':'text-muted hover:bg-surface-2'}`} aria-current={tab===id?'page':undefined}>{id==='text'?workspaceCopy.tab:ui(label)}{id==='mcdt'&&pending>0?` (${pending})`:''}</button>)}
    </div></nav>
 

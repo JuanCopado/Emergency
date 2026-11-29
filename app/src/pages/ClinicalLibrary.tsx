@@ -1,6 +1,7 @@
 import { EvidenceStatusPill as StatusPill } from '../components/EvidenceStatusPill';
 import { CatalogEmptyState } from '../components/CatalogEmptyState';
 import { useClinicalUi } from '../i18n/useClinicalUi';
+import { useReferencesChrome } from './referencesChrome';
 import CountryReferences from '../components/CountryReferences';
 import { useTranslation } from 'react-i18next';
 import { useMemo, useRef, useState } from 'react';
@@ -29,6 +30,7 @@ function CanonicalContent({ guide }: { guide: CanonicalGuide }) {
 export default function ClinicalLibrary() {
   const { id } = useParams();
   const ui = useClinicalUi();
+  const chrome = useReferencesChrome().library;
   const searchRef = useRef<HTMLInputElement>(null);
   const { t } = useTranslation();
   const [params] = useSearchParams();
@@ -55,12 +57,12 @@ export default function ClinicalLibrary() {
     return (
       <div className="space-y-6">
         <div>
-          <p className="section-title">Biblioteca clínica</p>
-          <h1 className="catalog-title mt-2">Patologías y módulos</h1>
-          <p className="mt-2 max-w-3xl text-muted">Acceso directo al contenido clínico canónico con botones de algoritmo, pantalla completa, PDF y procedimientos relacionados.</p>
+          <p className="section-title">{chrome.eyebrow}</p>
+          <h1 className="catalog-title mt-2">{chrome.title}</h1>
+          <p className="mt-2 max-w-3xl text-muted">{chrome.intro}</p>
         </div>
         {bundle && <Link to="/clinical" className="btn-ghost">{t('home.allReferenceGuides')}</Link>}
-        <input ref={searchRef} aria-label="Buscar patología o módulo" className="input max-w-xl" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar patología o módulo…" />
+        <input ref={searchRef} aria-label={chrome.search} className="input max-w-xl" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={`${chrome.search}…`} />
         <p role="status" aria-live="polite" aria-atomic="true" className="text-sm text-muted">{ui('{{count}} de {{total}} módulos', { count: filtered.length, total: canonicalGuides.length })}</p>
         {filtered.length === 0 && <CatalogEmptyState onReset={() => { setQuery(''); searchRef.current?.focus(); }} />}
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">

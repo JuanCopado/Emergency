@@ -6,12 +6,14 @@ import { drugs } from '../data';
 import { AVAILABLE_GROUPS, REFERENCE_GROUPS } from '../data/moduleGroups';
 import { DraftBanner } from '../components/DraftBanner';
 import { ClinicalMinimalIntro } from './ClinicalMinimalIntro';
+import homeCoverCopy from './homeCover.locales.json';
 import './clinical-minimal.css';
 
 const GROUP_ICON: Record<string, IconName> = { vasoactive: 'heart', sedation: 'moon' };
 
 export default function Home() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const cover = homeCoverCopy[i18n.resolvedLanguage as keyof typeof homeCoverCopy] ?? homeCoverCopy.en;
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const clinicalMinimal = searchParams.get('design') === 'clinical-minimal';
@@ -40,14 +42,30 @@ export default function Home() {
   };
   return (
     <div className={`space-y-8${clinicalMinimal ? ' clinical-minimal-preview' : ''}`}>
-      <nav aria-label={t('home.clinicalShortcuts')} className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-        <Link to="/clinical-note" className="btn-primary">{t('nav.clinicalNote')}</Link>
-        <Link to="/calculator" className="btn-ghost">{t('home.openCalculator')}</Link>
-        <Link to="/procedures" className="btn-ghost">{t('home.procedures')}</Link>
-        <Link to="/pediatrics" className="btn-ghost">{t('home.pediatrics')}</Link>
-        <Link to="/drugs" className="btn-ghost">{t('nav.drugs')}</Link>
-        <Link to="/scores" className="btn-ghost">{t('home.scores')}</Link>
-        <Link to="/guides" className="btn-ghost">{t('home.guides')}</Link>
+      <nav aria-label={t('home.clinicalShortcuts')} className="space-y-2">
+        <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+          <Link to="/clinical-note" data-testid="quick-note" className="flex min-h-[104px] flex-col justify-between rounded-2xl bg-fg p-4 text-bg shadow-card transition hover:opacity-90">
+            <span className="font-bold">{t('nav.clinicalNote')}</span>
+            <span className="text-xs opacity-75">{cover.noteHint}</span>
+          </Link>
+          <Link to="/calculator" data-testid="quick-calculator" aria-label={t('home.openCalculator')} aria-describedby="quick-calculator-hint" className="flex min-h-[104px] flex-col justify-between rounded-2xl border border-border bg-surface-2 p-4 transition hover:border-primary">
+            <span className="font-bold">{t('home.openCalculator')}</span>
+            <span id="quick-calculator-hint" className="text-xs text-muted">{cover.calcHint}</span>
+          </Link>
+          <Link to="/drugs" data-testid="quick-drugs" className="flex min-h-[104px] flex-col justify-between rounded-2xl border border-border bg-surface-2 p-4 transition hover:border-primary">
+            <span className="font-bold">{t('nav.drugs')}</span>
+            <span className="text-xs text-muted">{cover.drugsHint}</span>
+          </Link>
+          <Link to="/scores" data-testid="quick-scores" className="flex min-h-[104px] flex-col justify-between rounded-2xl border-2 border-fg p-4 transition hover:border-primary">
+            <span className="font-bold">{t('home.scores')}</span>
+          </Link>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold uppercase tracking-wide text-muted">{cover.more}</span>
+          <Link to="/procedures" className="btn-ghost">{t('home.procedures')}</Link>
+          <Link to="/pediatrics" className="btn-ghost">{t('home.pediatrics')}</Link>
+          <Link to="/guides" className="btn-ghost">{t('home.guides')}</Link>
+        </div>
       </nav>
       <section aria-labelledby="home-title" className="relative overflow-hidden rounded-3xl border border-border bg-surface p-5 shadow-card sm:p-8">
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
@@ -106,6 +124,26 @@ export default function Home() {
             <Link to="/t06-lab" className="btn-ghost">{t('home.t06Lab')}</Link>
           </div>
         </div>
+      </section>
+
+      <section aria-labelledby="flow-title" data-testid="shift-flow">
+        <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="flow-title" className="text-lg font-bold">{cover.flowTitle}</h2>
+          <span className="text-xs text-muted">{cover.flowNote}</span>
+        </div>
+        <ol className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+          {([['fast', '/drugs', 'partial'], ['note', '/clinical-note', 'available'], ['treatment', '/acute-medications', 'partial'], ['discharge', '/pediatrics', 'partial'], ['tests', '/clinical-note?tab=mcdt', 'partial']] as const).map(([key, to, status], index) => (
+            <li key={key}>
+              <Link to={to} data-testid={`flow-${key}`} className="flex h-full min-h-[88px] flex-col justify-between gap-2 rounded-2xl border border-border bg-surface p-3.5 transition hover:border-primary">
+                <span className="flex items-center justify-between gap-2">
+                  <span className="font-bold"><span className="mr-1.5 text-muted">{index + 1}</span>{cover[key][0]}</span>
+                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${status === 'available' ? 'bg-primary/15 text-primary' : 'bg-surface-2 text-muted'}`}>{status === 'available' ? cover.available : cover.partial}</span>
+                </span>
+                <span className="text-xs text-muted">{cover[key][1]}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <DraftBanner compact />

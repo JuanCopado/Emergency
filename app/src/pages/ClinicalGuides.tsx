@@ -1,6 +1,7 @@
 import { EvidenceStatusPill as StatusPill } from '../components/EvidenceStatusPill';
 import { CatalogEmptyState } from '../components/CatalogEmptyState';
 import { useClinicalUi } from '../i18n/useClinicalUi';
+import { useReferencesChrome } from './referencesChrome';
 import CountryReferences from '../components/CountryReferences';
 import { useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -38,6 +39,7 @@ function CanonicalBody({ guide }: { guide: CanonicalGuide }) {
 export default function ClinicalGuides() {
   const { id } = useParams();
   const ui = useClinicalUi();
+  const chrome = useReferencesChrome().guides;
   const searchRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
   const [formatFilter, setFormatFilter] = useState<'all' | 'algorithm' | 'guide' | 'procedure'>('all');
@@ -70,15 +72,15 @@ export default function ClinicalGuides() {
     return (
       <div className="space-y-8">
         <div>
-          <p className="section-title">Guías clínicas exportables</p>
-          <h1 className="catalog-title mt-2">Pantalla completa · impresión · PDF</h1>
+          <p className="section-title">{chrome.eyebrow}</p>
+          <h1 className="catalog-title mt-2">{chrome.title}</h1>
           <p className="mt-2 max-w-3xl text-muted">
-            Cobertura automática de los {canonicalGuides.length} módulos clínicos del manifiesto, conservando el contenido canónico y su estado de evidencia. Los algoritmos rápidos seleccionados disponen además de una vista resumida específica.
+            {chrome.intro.replace('{{count}}', String(canonicalGuides.length))}
           </p>
         </div>
 
         <section>
-          <h2 className="mb-3 text-xl font-bold">Algoritmos rápidos</h2>
+          <h2 className="mb-3 text-xl font-bold">{chrome.quick}</h2>
           <p className="mb-3 text-sm text-muted">{ui('La búsqueda y el filtro se aplican a «Todos los módulos clínicos».')}</p>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {clinicalGuides.map((g) => (

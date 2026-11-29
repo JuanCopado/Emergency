@@ -7,6 +7,8 @@ import { parsePatientWeight } from '../lib/patientWeight';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import unavailableCopy from './acuteUnavailable.locales.json';
 
 type Field = {key:string; label:string; kind:'number'|'boolean'|'choice'; integer?:boolean; expected?:unknown; options?:string[]; option_labels?:Record<string,string>; required_if?:{key:string; equals:string}; minimum?:number; maximum?:number; exclusive_minimum?:number; exclusive_maximum?:number};
 type Regimen = {id:string; label:string; group:string; group_label:string; drug:string; route:string|null; dose_unit:string|null; fields:Field[]; source:{body:string; preamble:string; contract_review?:{body:string}}; limitations:string[]};
@@ -39,6 +41,8 @@ export default function AcuteMedications() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const revision = useRef(0);
+  const { i18n } = useTranslation();
+  const unavailable = unavailableCopy[i18n.resolvedLanguage as keyof typeof unavailableCopy] ?? unavailableCopy.en;
   useEffect(() => {
     let alive = true; const counter = revision;
     post<Catalog>('catalog', {}).then(value => {if (alive) setCatalog(value);}).catch(e => {if (alive) setError(String(e));});
@@ -116,7 +120,12 @@ export default function AcuteMedications() {
         <button type="submit" className="btn-primary" disabled={busy}>{ui("Comprobar y calcular")}</button>
       </form>
     </>}
-    {error && <p role="alert" className="text-danger">{error}</p>}
+    {error && (!catalog ? <section className="card space-y-3 border-danger p-4" aria-label={unavailable.title} data-testid="acute-unavailable">
+      <h2 className="font-bold">{unavailable.title}</h2>
+      <p className="text-sm">{unavailable.body}</p>
+      <div className="flex flex-wrap gap-2"><Link to="/calculator" className="btn-primary min-h-11">{unavailable.calculator}</Link><Link to="/drugs" className="btn-ghost min-h-11">{unavailable.drugs}</Link></div>
+      <p role="alert" className="text-xs text-muted">{unavailable.detail}: {error}</p>
+    </section> : <p role="alert" className="text-danger">{error}</p>)}
     {outcome && <section className="card p-4 space-y-3" aria-label={ui("Resultado farmacológico")}>
       <h2 className="text-xl font-bold">{outcome.blocked ? ui("Cálculo bloqueado") : outcome.result?.result_kind === 'decision_support' ? ui("Orientación clínica y siguientes pasos") : ui("Resultado del cálculo")}</h2>
       {outcome.alerts.map(a => <p role="alert" key={a.code}>STOP: {a.message}</p>)}
