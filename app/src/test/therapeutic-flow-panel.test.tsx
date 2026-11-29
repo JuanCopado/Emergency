@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { EMPTY_FLOW_PREP, FlowAlertList, FlowTests, InfusionProposal, PlanDiff, alertAffectsSection, alertStateText, completenessText, flowPrepCheck, sortAlerts } from '../clinical-note/TherapeuticFlowPanel';
+import { EMPTY_FLOW_PREP, FlowAlertList, FlowTests, InfusionProposal, PlanDiff, mergeInfusionPatch, alertAffectsSection, alertStateText, completenessText, flowPrepCheck, sortAlerts } from '../clinical-note/TherapeuticFlowPanel';
 import { THERAPY_COPY } from '../clinical-note/therapyCopy';
 import type { FlowAlert, TherapeuticFlow, TherapeuticPlan } from '../clinical-note/types';
 
@@ -75,7 +75,7 @@ describe('therapeutic flow panel helpers', () => {
 });
 
 const proposal = {
-  drug: 'isoprenaline', dose_unit: 'microgram/min', initial_dose_mcg_min: 5, dose_mcg_min: 5, amount_mg: 1, selected_final_volume_ml: null,
+  drug: 'isoprenaline', dose_unit: 'microgram/min', initial_dose_mcg_min: 5, dose_mcg_min: 5, amount_mg: 1, base_amount_mg: 1, concentration_multiplier: 1, selected_final_volume_ml: null,
   options: [{ final_volume_ml: 100, rate_ml_h: 30, concentration_mcg_ml: 10 }, { final_volume_ml: 250, rate_ml_h: 75, concentration_mcg_ml: 4 }],
   ampoule_message: 'synthetic ampoule message', owner_decision: { id: 'OD-SYN', version: '1' }, operational_preparation_confirmed: false,
 } as unknown as NonNullable<TherapeuticFlow['infusion_proposal']>;
@@ -87,8 +87,23 @@ describe('infusion proposal and recorded tests', () => {
     expect(screen.getByTestId('flow-infusion-proposal').textContent).toContain('30 mL/h');
     expect(screen.getByTestId('flow-infusion-not-evaluable')).toBeTruthy();
     expect(screen.getByText(c.infusionChooseVolume)).toBeTruthy();
-    fireEvent.click(screen.getAllByRole('button', { pressed: false })[0] as HTMLElement);
+    fireEvent.click(screen.getByRole('button', { name: /^100 mL/ }));
     expect(changes).toEqual([{ final_volume_ml: 100 }]);
+  });
+
+  it('offers x1, x2 and x4 from an explicit base amount and never sends a computed amount', () => {
+    const changes: unknown[] = [];
+    render(<InfusionProposal proposal={proposal} c={c} locale="es" busy={false} onChange={patch => changes.push(patch)} />);
+    const group = screen.getByTestId('flow-infusion-multiplier');
+    expect(within(group).getAllByRole('button').map(b => b.textContent)).toEqual(['×1', '×2', '×4']);
+    fireEvent.click(within(group).getByRole('button', { name: '×4' }));
+    expect(changes).toEqual([{ base_amount_mg: 1, concentration_multiplier: 4 }]);
+  });
+
+  it('merges multiplier and explicit amount patches without conflicting fields', () => {
+    expect(mergeInfusionPatch({ amount_mg: 2, dose_mcg_min: 5 }, { base_amount_mg: 1, concentration_multiplier: 2 })).toEqual({ base_amount_mg: 1, concentration_multiplier: 2, dose_mcg_min: 5 });
+    expect(mergeInfusionPatch({ base_amount_mg: 1, concentration_multiplier: 4 }, { amount_mg: 3 })).toEqual({ amount_mg: 3 });
+    expect(mergeInfusionPatch({ final_volume_ml: 100, base_amount_mg: 1, concentration_multiplier: 2 }, { dose_mcg_min: 6 })).toEqual({ final_volume_ml: 100, base_amount_mg: 1, concentration_multiplier: 2, dose_mcg_min: 6 });
   });
 
   it('blocks a non-positive or non-numeric dose, amount or custom volume', () => {

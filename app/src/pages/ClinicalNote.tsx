@@ -6,7 +6,7 @@ import { hasLocalIdentifierLabel } from '../clinical-note/privacy';
 import { parseFiniteDecimal, formatCanonicalNumber } from '../lib/format';
 import { useFormat } from '../lib/useFormat';
 import TherapeuticPlanPanel from '../clinical-note/TherapeuticPlanPanel';
-import { EMPTY_FLOW_PREP, flowPrepCheck, type FlowDiagnosisStatus, type FlowPrep, type FlowResult, type InfusionPatch } from '../clinical-note/TherapeuticFlowPanel';
+import { EMPTY_FLOW_PREP, flowPrepCheck, type FlowDiagnosisStatus, type FlowPrep, type FlowResult, type InfusionPatch, mergeInfusionPatch } from '../clinical-note/TherapeuticFlowPanel';
 import type { TherapyPreview } from '../clinical-note/TherapeuticPlanPanel';
 import TestsCalculationPanel, { type TestsCalcState } from '../clinical-note/TestsCalculationPanel';
 import { applyFlowProposal, applyReviewedTestNote, flowRequestSnapshot, isCurrentFlowResponse, noteRequestSnapshot } from '../clinical-note/therapeuticFlow';
@@ -814,7 +814,7 @@ function ClinicalNoteEditor(){
       flow={{query:flowQuery,onQuery:setFlowQuery,canRun:flowCanRun,busy:therapyBusy!==null,onRun:()=>void runFlow(flowQuery),
         diagnosisStatus:flowDiagnosisStatus,onDiagnosisStatus:status=>{setFlowDiagnosisStatus(status);touch();},
         prep:flowPrep,onPrep:setFlowPrep,prepVisible:prepVisibleFor(flowQuery),
-        onInfusion:patch=>{const next={...infusionInputs,...patch};setInfusionInputs(next);void runFlow(flowQuery,therapySelection,next);},
+        onInfusion:patch=>{const next=mergeInfusionPatch(infusionInputs,patch);setInfusionInputs(next);void runFlow(flowQuery,therapySelection,next);},
         result:flowResult,stale:flowStale,currentPlan:therapeuticPlan,canApply:flowCanApply,applyReplaces:Boolean(therapeuticPlan),
         onApply:()=>{if(flowResult)applyFlowResult(flowResult);}}}
       alertsStale={therapyAlertsStale} alertsEdited={therapyAlertsEdited}

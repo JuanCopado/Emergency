@@ -110,7 +110,15 @@ function sourceUpdateText(state: 'monitor_not_available' | 'publication_detected
 }
 
 /** Structured inputs the physician may change; the service recalculates every derived number. */
-export type InfusionPatch = { amount_mg?: number; final_volume_ml?: number; dose_mcg_min?: number };
+export type InfusionPatch = { amount_mg?: number; base_amount_mg?: number; concentration_multiplier?: 1 | 2 | 4; final_volume_ml?: number; dose_mcg_min?: number };
+
+/** An explicit amount replaces any base/multiplier pair; a multiplier replaces the effective amount. The service recomputes both. */
+export function mergeInfusionPatch(current: InfusionPatch, patch: InfusionPatch): InfusionPatch {
+  const next: InfusionPatch = { ...current, ...patch };
+  if (patch.amount_mg !== undefined) { delete next.base_amount_mg; delete next.concentration_multiplier; }
+  else if (patch.concentration_multiplier !== undefined) delete next.amount_mg;
+  return next;
+}
 type InfusionProposalView = NonNullable<TherapeuticFlow['infusion_proposal']>;
 
 /**
@@ -136,6 +144,10 @@ export function InfusionProposal({ proposal, c, locale, busy, onChange }: { prop
       <label><span className="label">{c.infusionAmountInput}</span><input className="input" inputMode="decimal" lang="en" aria-invalid={!amountValid || undefined} value={amountShown} disabled={busy} onChange={event => setAmountText(event.target.value)}/>{!amountValid && <span role="alert" className="mt-1 block text-danger">{c.prepInvalid}</span>}</label>
     </div>
     <button type="button" className="btn-ghost" disabled={busy || !amountValid || !doseValid} onClick={() => { const amount = positive(amountShown); const dose = positive(doseShown); if (amount !== null && dose !== null) { setAmountText(null); setDoseText(null); choose({ amount_mg: amount, dose_mcg_min: dose }); } }}>{c.infusionApplyInputs}</button>
+    <div role="group" aria-label={c.infusionConcentration} data-testid="flow-infusion-multiplier" className="flex flex-wrap items-center gap-2">
+      <span className="label">{c.infusionConcentration} · {c.infusionBaseAmount}: {formatCanonicalNumber(proposal.base_amount_mg, locale)} mg</span>
+      {([1, 2, 4] as const).map(factor => <button key={factor} type="button" aria-pressed={proposal.concentration_multiplier === factor} className={`btn ${proposal.concentration_multiplier === factor ? 'btn-primary' : 'btn-ghost'}`} disabled={busy} onClick={() => choose({ base_amount_mg: proposal.base_amount_mg, concentration_multiplier: factor })}>×{factor}</button>)}
+    </div>
     <p className="font-semibold">{c.infusionVolumeTitle}</p>
     {proposal.selected_final_volume_ml === null && <p className="text-warn">{c.infusionChooseVolume}</p>}
     <ul className="grid gap-2 sm:grid-cols-3">{proposal.options.map(option => <li key={option.final_volume_ml}><button type="button" aria-pressed={proposal.selected_final_volume_ml === option.final_volume_ml} className={`btn w-full ${proposal.selected_final_volume_ml === option.final_volume_ml ? 'btn-primary' : 'btn-ghost'}`} disabled={busy} onClick={() => choose({ final_volume_ml: option.final_volume_ml })}>
