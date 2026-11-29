@@ -131,6 +131,11 @@ export async function generateTherapeuticFlow(request:TherapeuticFlowRequest){
   return postJson<TherapeuticFlowResponse>('/api/clinical-note/therapy/flow',request);
 }
 
+export async function previewTherapeuticFlow(note:ClinicalNotePayload){
+  return postJson<{blocked:boolean;reviewed:boolean;issues:TherapyIssue[];sections:{title:string;lines:string[]}[];text:string}>(
+    '/api/clinical-note/therapy/preview',{note});
+}
+
 function base64ToBlob(content:string,mime:string){
   const binary=atob(content);
   const bytes=new Uint8Array(binary.length);

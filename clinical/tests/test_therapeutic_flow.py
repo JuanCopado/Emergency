@@ -6,9 +6,11 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from clinical_note_support import new_note, add_report
-from clinical_note_api import dispatch
+from clinical_note_api import dispatch, export_note_bytes
 from therapeutic_flow import generate, recognize
 from therapeutic_plan_workflow import validate, export_findings, export_sections
+from therapeutic_flow_profiles import coverage_status, FIELDS
+from clinical_note_exporter import note_to_sections
 
 
 def request(module="acute-heart-failure", origin="direct", status="established"):
@@ -129,6 +131,36 @@ class TherapeuticFlowTests(unittest.TestCase):
         self.assertNotIn("Give oxygen for hypoxemia",text)
         note["therapeutic_plan"]["sections"]["medications"]+=" changed"
         self.assertTrue(export_findings(note))
+
+    def test_component_completeness_is_not_hardcoded_or_five_nonempty_boxes(self):
+        # Abstract metadata fixture only: no fabricated accepted clinical plan.
+        coverage={key:{"state":"source_bound","reason":"Synthetic component metadata fixture"} for key in FIELDS}
+        self.assertEqual(coverage_status(coverage,[],{})[0],"complete_for_scope")
+        self.assertEqual(coverage_status(coverage,["required_fact"],{})[0],"missing_data")
+        fact={"required_fact":{"state":"confirmed","value":1,"unit":"synthetic","source":"synthetic source"}}
+        self.assertEqual(coverage_status(coverage,["required_fact"],fact)[0],"complete_for_scope")
+        coverage["preparation_administration"]["state"]="pending"
+        self.assertEqual(coverage_status(coverage,[],{})[0],"partial_coverage")
+
+    def test_alerts_survive_monitoring_edit_in_canonical_preview_word_pdf_and_json(self):
+        import io,json,zipfile
+        from pypdf import PdfReader
+        r=request();result=generate(r);note=result["context_note"];note["therapeutic_plan"]=result["plan"]
+        note["therapeutic_plan"]["sections"]["monitoring"]="SYNTHETIC_REVIEWED_MONITORING_EDIT"
+        _,draft=dispatch("/api/clinical-note/therapy/preview",{"note":note})
+        self.assertFalse(draft["reviewed"]);self.assertIn("DRAFT",draft["text"])
+        reviewed=validate({"note":note,"confirmations":{"individualized":True,"medication_safety_reviewed":True}})
+        self.assertFalse(reviewed["blocked"],reviewed.get("issues"))
+        note["therapeutic_review"]=reviewed["review"];note["clinician_validation"]["reviewed"]=True
+        _,preview=dispatch("/api/clinical-note/therapy/preview",{"note":note})
+        self.assertTrue(preview["reviewed"])
+        self.assertEqual(preview["sections"],[{"title":title,"lines":lines} for title,lines in note_to_sections(note)])
+        pdf_text="\n".join(p.extract_text() for p in PdfReader(io.BytesIO(export_note_bytes(note,"pdf"))).pages)
+        with zipfile.ZipFile(io.BytesIO(export_note_bytes(note,"docx"))) as z:docx=z.read("word/document.xml").decode()
+        as_json=json.loads(export_note_bytes(note,"json"))
+        for alert in note["therapeutic_plan"]["flow"]["alerts"]:
+            for text in (preview["text"],pdf_text,docx):self.assertIn(alert["code"],text)
+        self.assertEqual(as_json["therapeutic_plan"]["flow"]["alerts"],note["therapeutic_plan"]["flow"]["alerts"])
 
     def test_route_and_untrusted_extra_facts_fail_closed(self):
         code,result=dispatch("/api/clinical-note/therapy/flow",request())

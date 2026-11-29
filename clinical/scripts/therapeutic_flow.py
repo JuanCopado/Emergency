@@ -9,14 +9,14 @@ from pathlib import Path
 import re
 import unicodedata
 
-import load_module
-from therapeutic_plan_sources import ROOT, _paragraphs
 from infusion_calculator import fixed_dose_ml_h
 from pediatric_numbers import positive
+from therapeutic_flow_profiles import compile_profile, registry_revision
 
 
 def revision():
-    return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    dependencies = [Path(__file__), Path(__file__).with_name("therapeutic_flow_profiles.py")]
+    return hashlib.sha256(b"\0".join(p.read_bytes() for p in dependencies) + registry_revision().encode()).hexdigest()
 
 
 def _normal(value):
@@ -171,30 +171,6 @@ def evaluate_alerts(note, plan, facts):
     return alerts
 
 
-def _explicit_sections(module_id, population):
-    """Explicit source paragraph selection; NEVER label this complete care."""
-    source = load_module.load(ROOT, module_id)
-    body = source.split("\n## " + module_id + "\n", 1)[1]
-    paragraphs = [p for p in _paragraphs(body) if p.startswith("- ")]
-    sections = {k: "" for k in ("initial_actions", "medications", "monitoring", "reassessment", "disposition")}
-    if population != "adult":
-        return sections
-    if module_id == "acute-heart-failure" and len(paragraphs) == 5:
-        sections.update(initial_actions="\n\n".join(paragraphs[:2]), medications="\n\n".join(paragraphs[2:4]),
-                        monitoring=paragraphs[4], reassessment=paragraphs[4], disposition=paragraphs[4])
-    elif module_id == "acute-coronary-syndrome" and len(paragraphs) == 5:
-        sections.update(initial_actions="\n\n".join(paragraphs[:4]), medications=paragraphs[4],
-                        monitoring=paragraphs[4], reassessment=paragraphs[4], disposition=paragraphs[4])
-    elif module_id == "adult-arrhythmias" and len(paragraphs) == 10:
-        # Only the bradycardia/pacing bullets, never add unrelated tachycardia
-        # medication regimens from this multi-indication source.
-        brady = [p for p in paragraphs if p.startswith("- **Bradycardia") or p.startswith("- **Pacing:")]
-        boundary = [p for p in paragraphs if p.startswith("- These are ERC/RCUK2025")]
-        sections.update(initial_actions="\n\n".join([paragraphs[0], *brady[1:]]), medications="\n\n".join(brady[:1]),
-                        monitoring="\n\n".join([paragraphs[0], *boundary]), reassessment="\n\n".join(brady[1:]), disposition=paragraphs[7])
-    return sections
-
-
 def generate(payload):
     from therapeutic_plan_workflow import suggest, _sign, _metadata, _digest
     from clinical_note_support import validate_for_analysis
@@ -204,7 +180,7 @@ def generate(payload):
     intent = payload.get("intent")
     context = payload.get("context")
     facts = payload.get("facts", {})
-    if not isinstance(facts, dict) or set(facts) - {"allergy_status", "medication_status", "coexisting_diagnoses", "infusion_preparation"}:
+    if not isinstance(facts, dict) or set(facts) - {"allergy_status", "medication_status", "coexisting_diagnoses", "infusion_preparation", "parameters"}:
         raise ValueError("invalid facts")
     for field in ("allergy_status", "medication_status"):
         if not isinstance(facts.get(field, "unknown"), str) or facts.get(field, "unknown") not in {"unknown", "reviewed_none", "documented"}:
@@ -212,6 +188,21 @@ def generate(payload):
     coexist = facts.get("coexisting_diagnoses", [])
     if not isinstance(coexist, list) or len(coexist) > 20 or any(not isinstance(v, str) or not 0 < len(v) <= 200 for v in coexist):
         raise ValueError("invalid coexisting diagnoses")
+    parameters=facts.get("parameters",{})
+    if not isinstance(parameters,dict) or len(parameters)>50:
+        raise ValueError("invalid clinical parameter map")
+    for key,fact in parameters.items():
+        if not re.fullmatch(r"[a-z][a-z0-9_]{0,79}",key) or not isinstance(fact,dict) or set(fact)!={"state","value","unit","source"}:
+            raise ValueError("invalid clinical parameter")
+        if fact["state"] not in ("confirmed","unknown") or (fact["state"]=="unknown" and fact["value"] is not None):
+            raise ValueError("unknown parameter is not a confirmed value")
+        if type(fact["value"]) not in (str,int,float,bool,type(None)) or (isinstance(fact["value"],str) and len(fact["value"])>500):
+            raise ValueError("invalid clinical parameter value")
+        for name in ("unit","source"):
+            if fact[name] is not None and (not isinstance(fact[name],str) or len(fact[name])>500):
+                raise ValueError("invalid clinical parameter provenance")
+        if fact["state"]=="confirmed" and (fact["value"] is None or not fact["source"]):
+            raise ValueError("confirmed parameter requires value and provenance")
     if not isinstance(intent, dict) or set(intent) - {"query", "diagnosis"}:
         raise ValueError("invalid flow intent")
     entities = recognize(intent.get("query", ""))
@@ -254,20 +245,11 @@ def generate(payload):
     if result["blocked"]:
         return {**result, "flow": {"recognized": entities, "completeness": "missing_data"}}
     plan = result["plan"]
-    selected = _explicit_sections(diagnosis["module_id"], plan["population"])
+    profile = compile_profile(diagnosis["module_id"], plan["population"], parameters)
+    selected = profile["sections"] if profile else plan["sections"]
     if any(selected.values()):
         plan["sections"] = selected
-    missing = [{"code": "CLINICAL_PROFILE_INCOMPLETE", "field": "coverage", "message": "Canonical source excerpts are available, but no admitted complete individualized regimen profile exists for this case yet."}]
-    if diagnosis["module_id"] == "acute-heart-failure":
-        missing.extend([
-            {"code":"AHF_LOOP_DIURETIC_REGIMEN","field":"medications","message":"The linked acute-heart-failure profile does not specify the initial loop-diuretic dose, adjustment for prior therapy, response-based repeat dosing or termination criteria."},
-            {"code":"AHF_HEMODYNAMIC_SELECTION","field":"context","message":"Blood pressure, congestion, perfusion/shock and preload-dependent conditions must determine the applicable branch; the diagnosis label alone cannot select all treatments."},
-            {"code":"AHF_INFUSION_LINK","field":"preparation","message":"Source-bound nitrate/vasopressor preparation and deterministic calculation must be connected for the selected indication/product; no unselected infusion has been calculated."}])
-    if diagnosis["module_id"] == "acute-coronary-syndrome":
-        missing.extend([
-            {"code":"ACS_REPERFUSION_STRATEGY","field":"context","message":"Confirm primary PCI versus fibrinolysis eligibility and timing, bleeding risk and contraindications before selecting an antithrombotic regimen."},
-            {"code":"ACS_ANTIPLATELET_REGIMEN","field":"medications","message":"A source-bound aspirin/P2Y12 loading and continuation regimen is not incorporated in this profile yet."},
-            {"code":"ACS_ANTICOAGULATION_REGIMEN","field":"medications","message":"An indication-, strategy-, age-, renal- and weight-appropriate anticoagulant/fibrinolytic contract is not incorporated in this profile yet."}])
+    missing = deepcopy(profile["missing"]) if profile else [{"code": "CLINICAL_PROFILE_INCOMPLETE", "field": "coverage", "message": "No explicit complete source-bound component profile is incorporated for this case."}]
     if entities["drug"] == "isoprenaline":
         missing.append({"code": "ISOPRENALINE_PREPARATION_REQUIRED", "field": "preparation", "message": "The canonical bradycardia source supports an initial reference dose of 5 micrograms/min; a supported product, compatible preparation and final concentration remain required before a pump rate can be proposed."})
     infusion = _infusion(facts.get("infusion_preparation"), plan["reference_text"]) if entities["drug"] == "isoprenaline" else None
@@ -280,7 +262,7 @@ def generate(payload):
             f"Product source: {infusion['preparation']['product_reference']}. "
             "Bridge while arranging pacing in the source's conditional bradycardia pathway; not an unconditional treatment order.")
     flow = {"diagnosis": diagnosis, "recognized": entities, "facts": facts, "flow_revision": revision(),
-            "completeness": "reference" if diagnosis["status"] == "hypothesis" else "partial_coverage",
+            "completeness": "reference" if diagnosis["status"] == "hypothesis" else (profile["completeness"] if profile else "partial_coverage"),
             "missing": missing, "alerts": evaluate_alerts(note, plan, facts),
             "source_updates": _source_updates(diagnosis["module_id"]), "tests": test_context(note)}
     if any(t["review_state"] == "pending_review" for t in flow["tests"]):
@@ -289,11 +271,9 @@ def generate(payload):
             "Review original, source, units and time/sample before using a dependent result.", sources=plan["source_refs"]))
     if infusion:
         flow["infusion"] = infusion
+    if missing and flow["completeness"] == "complete_for_scope":
+        flow["completeness"] = "missing_data"
     plan["flow"] = flow
-    # The visible alert snapshot is part of the same editable content exported
-    # by the existing formatter; metadata is independently generation-signed.
-    alert_text = "\n".join(f"[{a['state']}] {a['code']}: {a['message']} {a['action']}" for a in flow["alerts"])
-    plan["sections"]["monitoring"] = (plan["sections"]["monitoring"] + "\n\n" + alert_text).strip()
     plan["suggested_content_digest"] = _digest(plan["sections"])
     plan["generation_token"] = _sign("therapy-draft-v1", _metadata(plan))
     proposed = deepcopy(note)
@@ -302,3 +282,24 @@ def generate(payload):
     if any(i.get("severity") == "STOP" for i in issues):
         return {"blocked": True, "issues": issues, "plan": None, "flow": {"recognized": entities, "completeness": "missing_data"}}
     return {**result, "plan": plan, "flow": flow, "context_note": note}
+
+
+def preview(payload):
+    """Render the same canonical note sections as PDF/Word; no export override."""
+    from clinical_note_support import validate_for_analysis
+    from therapeutic_plan_workflow import _check_draft, export_findings
+    from clinical_note_exporter import note_to_sections
+    note=payload.get("note")
+    if not isinstance(note,dict):
+        raise ValueError("preview requires a structured note")
+    issues=validate_for_analysis(note)
+    if any(i.get("severity")=="STOP" for i in issues):
+        return {"blocked":True,"reviewed":False,"issues":issues,"sections":[],"text":""}
+    draft_issues=_check_draft(note)
+    if any(i["code"] in {"THERAPY_REQUIRED","THERAPY_DRAFT_INVALID"} for i in draft_issues):
+        return {"blocked":True,"reviewed":False,"issues":draft_issues,"sections":[],"text":""}
+    review_issues=export_findings(note)
+    sections=note_to_sections(note)
+    return {"blocked":False,"reviewed":not review_issues,"issues":issues+review_issues,
+            "sections":[{"title":title,"lines":lines} for title,lines in sections],
+            "text":"\n\n".join(title+"\n"+"\n".join(lines) for title,lines in sections)}

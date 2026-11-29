@@ -270,7 +270,8 @@ def export_payload(note):
 
 def export_sections(note):
     """Render the same single plan in all document formats, with its provenance."""
-    plan, review = note["therapeutic_plan"], note["therapeutic_review"]
+    plan, review = note["therapeutic_plan"], note.get("therapeutic_review") or {}
+    review_current = not export_findings(note)
     position = {"es-ES": 0, "pt-PT": 1, "en": 2, "zh": 3}.get(note.get("language"), 2)
     words = [
         ("Pauta terapéutica revisada por el médico", "Plano terapêutico revisto pelo médico", "Physician-reviewed therapeutic plan", "医生已复核的治疗方案"),
@@ -282,14 +283,21 @@ def export_sections(note):
         ("Trazabilidad de la pauta", "Rastreabilidade do plano", "Plan traceability", "方案溯源"),
     ]
     labels = [word[position] for word in words]
-    sections = [(labels[0], [plan["diagnosis"]["label"], f'{plan["population"]} | {review["reviewed_at"]} | {review["mode"]}'])]
+    if not review_current:
+        labels[0] = ("BORRADOR: tratamiento pendiente de revisión", "RASCUNHO: tratamento por rever", "DRAFT: treatment awaiting review", "草稿：治疗方案尚待复核")[position]
+    sections = [(labels[0], [plan["diagnosis"]["label"], f'{plan["population"]} | {review.get("reviewed_at", "")} | {review.get("mode", "pending")}'])]
     sections.extend((labels[index + 1], [plan["sections"][key]]) for index, key in enumerate(SECTION_KEYS))
+    if plan.get("flow", {}).get("alerts"):
+        alert_label = ("Alertas de esta versión", "Alertas desta versão", "Alerts for this version", "此版本的警示")[position]
+        sections.append((alert_label, [f"[{a['state']}] {a['code']}: {a['message']} {a['action']}" for a in plan["flow"]["alerts"]]))
     scope = (
         "La revisión médica corresponde a esta versión. No constituye autorización farmacológica automática ni validación clínica global. Referencias canónicas en su idioma original.",
         "A revisão médica corresponde a esta versão. Não constitui autorização farmacológica automática nem validação clínica global. Referências canónicas no idioma original.",
         "Physician review applies to this version. It is not automated medication clearance or global clinical validation. Canonical references remain in their original language.",
         "医生复核仅适用于此版本，并不代表自动用药许可或整体临床验证。规范参考内容保留原始语言。",
     )[position]
+    if not review_current:
+        scope = ("Borrador: no constituye una pauta validada.", "Rascunho: não constitui um plano validado.", "Draft: this is not a validated treatment plan.", "草稿：这不是已验证的治疗方案。")[position]
     source_lines = [f'{source["module_id"]} | {source["path"]} | SHA-256 {source["sha256"]}' for source in plan["source_refs"]]
-    sections.append((labels[6], [scope, f'Plan: {plan["plan_id"]}', f'SHA-256: {review["plan_digest"]}', f'Source revision: {plan["source_revision"]}', *source_lines]))
+    sections.append((labels[6], [scope, f'Plan: {plan["plan_id"]}', f'SHA-256: {review.get("plan_digest", "not-reviewed")}', f'Source revision: {plan["source_revision"]}', *source_lines]))
     return sections

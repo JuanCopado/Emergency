@@ -1,0 +1,332 @@
+{
+  "schema": "canonical-therapy-projections/1",
+  "clinical": "CLINICALLY_PENDING",
+  "profiles": {
+    "acute-heart-failure": {
+      "source_module": "acute-heart-failure",
+      "source_file_sha256": "0d3ca9f237d8e1f9c9ac435e62dc3892be337aeab8c5a8dbb6702f34088d60ff",
+      "populations": [
+        "adult"
+      ],
+      "clinical_scope": "incorporated_canonical",
+      "entries": {
+        "p0": {
+          "paragraph_index": 0,
+          "paragraph_sha256": "91b918a013d1072dcb3049d1737c3d7d09a871fda3f5de0d7b44c41d4358d194",
+          "localizer": "## acute-heart-failure; paragraph 0"
+        },
+        "p1": {
+          "paragraph_index": 1,
+          "paragraph_sha256": "65bc2978f0bb87cc03fb8036909ae2e3e5640c1e312ae442453bd80b4d4a85c4",
+          "localizer": "## acute-heart-failure; paragraph 1"
+        },
+        "p2": {
+          "paragraph_index": 2,
+          "paragraph_sha256": "63db31ab26a763247789395bcda3bbc257e9854ac98166e7fd3432fbc9fb8023",
+          "localizer": "## acute-heart-failure; paragraph 2"
+        },
+        "p3": {
+          "paragraph_index": 3,
+          "paragraph_sha256": "a9f9c17b3b5e6d64de9fb6b6db71e38478d5558f1ed986372a88ba6cc79854fb",
+          "localizer": "## acute-heart-failure; paragraph 3"
+        },
+        "p4": {
+          "paragraph_index": 4,
+          "paragraph_sha256": "8a7cb3e58b44a286cb799f0bfee43cf77ac75b3a4555cd08af0b2eaebe99bcc4",
+          "localizer": "## acute-heart-failure; paragraph 4"
+        }
+      },
+      "sections": {
+        "initial_actions": [
+          "p0",
+          "p1"
+        ],
+        "medications": [
+          "p2",
+          "p3"
+        ],
+        "monitoring": [
+          "p4"
+        ],
+        "reassessment": [
+          "p4"
+        ],
+        "disposition": [
+          "p4"
+        ]
+      },
+      "coverage": {
+        "initial_actions": {
+          "state": "source_bound",
+          "reason": "Canonical scope and conditions remain attached; no broader clinical clearance.",
+          "source_entries": [
+            "p0",
+            "p1"
+          ]
+        },
+        "medication_selection": {
+          "state": "pending",
+          "reason": "A complete source-bound case component is not incorporated for medication_selection.",
+          "source_entries": []
+        },
+        "medication_dose_unit_route": {
+          "state": "pending",
+          "reason": "A complete source-bound case component is not incorporated for medication_dose_unit_route.",
+          "source_entries": []
+        },
+        "medication_frequency_duration_or_stop": {
+          "state": "pending",
+          "reason": "A complete source-bound case component is not incorporated for medication_frequency_duration_or_stop.",
+          "source_entries": []
+        },
+        "preparation_administration": {
+          "state": "pending",
+          "reason": "A complete source-bound case component is not incorporated for preparation_administration.",
+          "source_entries": []
+        },
+        "monitoring": {
+          "state": "source_bound",
+          "reason": "Canonical scope and conditions remain attached; no broader clinical clearance.",
+          "source_entries": [
+            "p4"
+          ]
+        },
+        "reassessment_escalation": {
+          "state": "source_bound",
+          "reason": "Canonical scope and conditions remain attached; no broader clinical clearance.",
+          "source_entries": [
+            "p4"
+          ]
+        },
+        "disposition_followup": {
+          "state": "source_bound",
+          "reason": "Canonical scope and conditions remain attached; no broader clinical clearance.",
+          "source_entries": [
+            "p4"
+          ]
+        }
+      },
+      "required_facts": []
+    },
+    "acute-coronary-syndrome": {
+      "source_module": "acute-coronary-syndrome",
+      "source_file_sha256": "0d3ca9f237d8e1f9c9ac435e62dc3892be337aeab8c5a8dbb6702f34088d60ff",
+      "populations": [
+        "adult"
+      ],
+      "clinical_scope": "incorporated_canonical",
+      "entries": {
+        "p0": {
+          "paragraph_index": 0,
+          "paragraph_sha256": "4c5d1b2c523545f48454e869a1152cc8a24b797199b4f09c58e7ed35675f18f8",
+          "localizer": "## acute-coronary-syndrome; paragraph 0"
+        },
+        "p1": {
+          "paragraph_index": 1,
+          "paragraph_sha256": "d121644dc38198477929438baf99b51a61db96d8a23c2bcfd38ae60d52aa4c6c",
+          "localizer": "## acute-coronary-syndrome; paragraph 1"
+        },
+        "p2": {
+          "paragraph_index": 2,
+          "paragraph_sha256": "e1a28702fb1e212152e84ef3bf74eafa233b43f1980ade42f0f4a1c0388579ea",
+          "localizer": "## acute-coronary-syndrome; paragraph 2"
+        },
+        "p3": {
+          "paragraph_index": 3,
+          "paragraph_sha256": "4e248e85b76c22dd39535b7fcf2c1d3050980fb3cb3e6c92c76ddb3cfbd3e195",
+          "localizer": "## acute-coronary-syndrome; paragraph 3"
+        },
+        "p4": {
+          "paragraph_index": 4,
+          "paragraph_sha256": "044468bf65a3642acebbc5f6549f7981b8414cbd56f9af0cae37d3c31e21f0ec",
+          "localizer": "## acute-coronary-syndrome; paragraph 4"
+        }
+      },
+      "sections": {
+        "initial_actions": [
+          "p0",
+          "p1",
+          "p2",
+          "p3"
+        ],
+        "medications": [
+          "p4"
+        ],
+        "monitoring": [
+          "p4"
+        ],
+        "reassessment": [
+          "p1",
+          "p3",
+          "p4"
+        ],
+        "disposition": [
+          "p4"
+        ]
+      },
+      "coverage": {
+        "initial_actions": {
+          "state": "source_bound",
+          "reason": "Canonical scope and conditions remain attached; no broader clinical clearance.",
+          "source_entries": [
+            "p0",
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        "medication_selection": {
+          "state": "pending",
+          "reason": "A complete source-bound case component is not incorporated for medication_selection.",
+          "source_entries": []
+        },
+        "medication_dose_unit_route": {
+          "state": "pending",
+          "reason": "A complete source-bound case component is not incorporated for medication_dose_unit_route.",
+          "source_entries": []
+        },
+        "medication_frequency_duration_or_stop": {
+          "state": "pending",
+          "reason": "A complete source-bound case component is not incorporated for medication_frequency_duration_or_stop.",
+          "source_entries": []
+        },
+        "preparation_administration": {
+          "state": "pending",
+          "reason": "A complete source-bound case component is not incorporated for preparation_administration.",
+          "source_entries": []
+        },
+        "monitoring": {
+          "state": "source_bound",
+          "reason": "Canonical scope and conditions remain attached; no broader clinical clearance.",
+          "source_entries": [
+            "p4"
+          ]
+        },
+        "reassessment_escalation": {
+          "state": "source_bound",
+          "reason": "Canonical scope and conditions remain attached; no broader clinical clearance.",
+          "source_entries": [
+            "p1",
+            "p3",
+            "p4"
+          ]
+        },
+        "disposition_followup": {
+          "state": "source_bound",
+          "reason": "Canonical scope and conditions remain attached; no broader clinical clearance.",
+          "source_entries": [
+            "p4"
+          ]
+        }
+      },
+      "required_facts": []
+    },
+    "adult-arrhythmias": {
+      "source_module": "adult-arrhythmias",
+      "source_file_sha256": "0d3ca9f237d8e1f9c9ac435e62dc3892be337aeab8c5a8dbb6702f34088d60ff",
+      "populations": [
+        "adult"
+      ],
+      "clinical_scope": "incorporated_canonical",
+      "entries": {
+        "p0": {
+          "paragraph_index": 0,
+          "paragraph_sha256": "9e0b0713147c5226ec6a159b0b0e132fa0863630162205f869c6c5d150f604a3",
+          "localizer": "## adult-arrhythmias; paragraph 0"
+        },
+        "p4": {
+          "paragraph_index": 4,
+          "paragraph_sha256": "77b7c9edefaabc3a378613f8cc12f42f65a0a63cbaed7140c22a8337ba841140",
+          "localizer": "## adult-arrhythmias; paragraph 4"
+        },
+        "p5": {
+          "paragraph_index": 5,
+          "paragraph_sha256": "9e31bd9753ee5f5379fdc71e12bbc5ed37d4efd0d1cabb6c5d8bc9625d27bcd5",
+          "localizer": "## adult-arrhythmias; paragraph 5"
+        },
+        "p7": {
+          "paragraph_index": 7,
+          "paragraph_sha256": "85f6ea901d7d26b8f591ba161c1819d70fbe7cdc7badcfec7a6e9d004387cb3c",
+          "localizer": "## adult-arrhythmias; paragraph 7"
+        },
+        "p9": {
+          "paragraph_index": 9,
+          "paragraph_sha256": "68c99dc3c9ec88f47c8e84df0392a33c6ba198ee0b226967ea8002e0a6b62259",
+          "localizer": "## adult-arrhythmias; paragraph 9"
+        }
+      },
+      "sections": {
+        "initial_actions": [
+          "p0",
+          "p5"
+        ],
+        "medications": [
+          "p4"
+        ],
+        "monitoring": [
+          "p0",
+          "p9"
+        ],
+        "reassessment": [
+          "p5"
+        ],
+        "disposition": [
+          "p7"
+        ]
+      },
+      "coverage": {
+        "initial_actions": {
+          "state": "source_bound",
+          "reason": "Canonical scope and conditions remain attached; no broader clinical clearance.",
+          "source_entries": [
+            "p0",
+            "p5"
+          ]
+        },
+        "medication_selection": {
+          "state": "pending",
+          "reason": "A complete source-bound case component is not incorporated for medication_selection.",
+          "source_entries": []
+        },
+        "medication_dose_unit_route": {
+          "state": "pending",
+          "reason": "A complete source-bound case component is not incorporated for medication_dose_unit_route.",
+          "source_entries": []
+        },
+        "medication_frequency_duration_or_stop": {
+          "state": "pending",
+          "reason": "A complete source-bound case component is not incorporated for medication_frequency_duration_or_stop.",
+          "source_entries": []
+        },
+        "preparation_administration": {
+          "state": "pending",
+          "reason": "A complete source-bound case component is not incorporated for preparation_administration.",
+          "source_entries": []
+        },
+        "monitoring": {
+          "state": "source_bound",
+          "reason": "Canonical scope and conditions remain attached; no broader clinical clearance.",
+          "source_entries": [
+            "p0",
+            "p9"
+          ]
+        },
+        "reassessment_escalation": {
+          "state": "source_bound",
+          "reason": "Canonical scope and conditions remain attached; no broader clinical clearance.",
+          "source_entries": [
+            "p5"
+          ]
+        },
+        "disposition_followup": {
+          "state": "source_bound",
+          "reason": "Canonical scope and conditions remain attached; no broader clinical clearance.",
+          "source_entries": [
+            "p7"
+          ]
+        }
+      },
+      "required_facts": []
+    }
+  }
+}
