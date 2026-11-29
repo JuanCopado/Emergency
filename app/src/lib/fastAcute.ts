@@ -1,4 +1,5 @@
 import { localRevisionHeaders } from './individualTransport';
+import { ACUTE_DRUG_ALIASES as DRUG_ALIASES, isCjk } from './fastAliases';
 
 export type AcuteRegimenRef = { id: string; label: string; group: string; group_label: string; drug: string; route: string | null; dose_unit: string | null };
 export type AcuteCatalogRef = { source_revision: string; regimens: AcuteRegimenRef[] };
@@ -16,18 +17,6 @@ export async function fetchAcuteCatalog(): Promise<AcuteCatalogRef> {
 const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const NEGATION = /(?:^|[\s,;:(])(?:sin|no|not|without|sem|ni)\s+(?:\S+\s+){0,2}$/;
 
-// Extra names for drugs of the catalogue and clinical situations that map to a whole contract group.
-const DRUG_ALIASES: Record<string, string[]> = {
-  adrenalina: ['epinefrina', 'epinephrine', 'adrenaline'],
-  amiodarona: ['amiodarone'],
-  insulina: ['insulin'],
-  protamina: ['protamine'],
-  idarucizumab: ['praxbind'],
-  fenitoina: ['phenytoin'],
-  fosfenitoina: ['fosphenytoin'],
-  valproato: ['valproate', 'valproico'],
-  levetiracetam: ['keppra'],
-};
 const GROUP_TERMS: Record<string, string[]> = {
   anaphylaxis: ['anafilaxia', 'anafilaxis', 'anaphylaxis', 'anafilatico'],
   insulin: ['cetoacidosis', 'ketoacidosis', 'dka', 'hhs', 'hiperosmolar'],
@@ -58,7 +47,7 @@ export function matchAcuteRegimens(query: string, regimens: AcuteRegimenRef[]): 
   const hits = new Map<string, AcuteRegimenRef>();
   for (const regimen of regimens) {
     const first = fold(regimen.drug).split(/[\s/]+/)[0] ?? '';
-    const names = first.length >= 5 ? [first, ...(DRUG_ALIASES[first] ?? [])] : [];
+    const names = [...(first.length >= 5 ? [first] : []), ...(DRUG_ALIASES[first] ?? [])].filter(name => name.length >= (isCjk(name) ? 2 : 5) || name === first);
     const groupTerms = GROUP_TERMS[regimen.group] ?? [];
     if (names.some(name => present(text, name)) || groupTerms.some(term => present(text, term))) hits.set(regimen.id, regimen);
   }

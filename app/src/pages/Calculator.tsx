@@ -38,10 +38,10 @@ function initialDose(drug: Drug): string {
   return v !== undefined && v !== null ? String(v) : '';
 }
 
-export default function Calculator({ initial, embedded = false }: { initial?: { drug?: string; weight?: string }; embedded?: boolean } = {}) {
+export default function Calculator({ initial, embedded = false }: { initial?: { drug?: string; weight?: string; dose?: string }; embedded?: boolean } = {}) {
   const { t } = useTranslation();
   const f = useFormat();
-  const [params, setParams] = useScopedSearchParams(embedded, { ...(initial?.drug ? { drug: initial.drug } : {}), ...(initial?.weight ? { weight: initial.weight } : {}) });
+  const [params, setParams] = useScopedSearchParams(embedded, { ...(initial?.drug ? { drug: initial.drug } : {}), ...(initial?.weight ? { weight: initial.weight } : {}), ...(initial?.dose ? { dose: initial.dose } : {}) });
 
   const initialDrug = getDrug(params.get('drug')) ?? getDrug('norepinephrine') ?? (drugs[0] as Drug);
   const [drugId, setDrugId] = useState(initialDrug.id);

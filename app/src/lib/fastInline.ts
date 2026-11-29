@@ -1,4 +1,7 @@
 import { pediatricCatalog } from '../pediatrics/catalog';
+import { isCjk, PEDIATRIC_ALIASES } from './fastAliases';
+
+export { PEDIATRIC_ALIASES };
 
 /**
  * Existing calculators that FAST can open inline, matched by name only. A match never fills a dose and never
@@ -47,28 +50,12 @@ export function matchScores(query: string): InlineScore[] {
   return hits.filter(score => !(score.id === 'sofa' && hits.some(other => other.id === 'sofa-2'))).map(({ id, name }) => ({ id, name }));
 }
 
-// Spanish/Portuguese international non-proprietary names of the bundled pediatric catalogue (English ids).
-export const PEDIATRIC_ALIASES: Record<string, string[]> = {
-  albendazole: ['albendazol'], amoxicillin: ['amoxicilina'], 'amoxicillin-clavulanate': ['amoxicilina clavulanico', 'amoxicilina-clavulanico', 'amoxicilina clavulanato', 'amoxicilina e acido clavulanico'],
-  azithromycin: ['azitromicina'], 'budesonide-formoterol': ['budesonida formoterol'], cefalexin: ['cefalexina'], cetirizine: ['cetirizina'], chloramphenicol: ['cloranfenicol'],
-  ciclesonide: ['ciclesonida'], ciprofloxacin: ['ciprofloxacino'], 'ciprofloxacin-dexamethasone': ['ciprofloxacino dexametasona'], clarithromycin: ['claritromicina'],
-  clindamycin: ['clindamicina'], clotrimazole: ['clotrimazol'], desloratadine: ['desloratadina'], dexamethasone: ['dexametasona'], dimeticone: ['dimeticona'],
-  'docusate-sodium': ['docusato'], epinephrine: ['adrenalina', 'epinefrina'], fexofenadine: ['fexofenadina'], 'fluticasone-propionate': ['fluticasona'],
-  hydrocortisone: ['hidrocortisona'], ibuprofen: ['ibuprofeno'], ivermectin: ['ivermectina'], ketotifen: ['ketotifeno'], lactulose: ['lactulosa'], loratadine: ['loratadina'],
-  'low-osmolarity-oral-rehydration-solution': ['rehidratacion oral', 'solucion de rehidratacion oral', 'reidratacao oral'], 'macrogol-3350-electrolytes': ['macrogol'],
-  mebendazole: ['mebendazol'], 'methylprednisolone-aceponate': ['metilprednisolona aceponato'], 'mometasone-furoate': ['mometasona'], mupirocin: ['mupirocina'],
-  nitrofurantoin: ['nitrofurantoina'], olopatadine: ['olopatadina'], permethrin: ['permetrina'], 'phenazone-lidocaine': ['fenazona lidocaina'],
-  phenoxymethylpenicillin: ['fenoximetilpenicilina', 'penicilina v'], praziquantel: ['prazicuantel'], prednisolone: ['prednisolona'], 'pyrantel-pamoate': ['pirantel'],
-  trimethoprim: ['trimetoprima', 'trimetoprim'], 'trimethoprim-sulfamethoxazole': ['cotrimoxazol', 'trimetoprima sulfametoxazol', 'trimetoprim sulfametoxazol'],
-  'azelastine-fluticasone-propionate': ['azelastina fluticasona'],
-};
-
 export function matchPediatricDrugs(query: string): InlinePediatric[] {
   const text = fold(query);
   if (!text.trim()) return [];
   const hits = pediatricCatalog.drugs.filter(drug => {
     const terms = [drug.id.replace(/-/g, ' '), fold(drug.name), ...(PEDIATRIC_ALIASES[drug.id] ?? [])];
-    return terms.some(term => term.length >= 5 && termPresent(text, term));
+    return terms.some(term => term.length >= (isCjk(term) ? 2 : 5) && termPresent(text, term));
   });
   // A combination that matched replaces its single component ("amoxicilina clavulanico" vs "amoxicilina").
   return hits.filter(drug => !hits.some(other => other.id !== drug.id && other.id.startsWith(`${drug.id}-`)))

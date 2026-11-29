@@ -1,0 +1,69 @@
+import { describe, expect, it } from 'vitest';
+import { drugs } from '../data';
+import { pediatricCatalog } from '../pediatrics/catalog';
+import { ACUTE_DRUG_ALIASES, ADULT_DRUG_ALIASES, PEDIATRIC_ALIASES } from './fastAliases';
+import { matchAcuteRegimens, type AcuteRegimenRef } from './fastAcute';
+import { matchPediatricDrugs } from './fastInline';
+import { resolveFast } from './fastResolver';
+
+const drugOf = (q: string) => resolveFast(q).drug?.id ?? null;
+
+describe('FAST alias map', () => {
+  it('only names drugs that exist in the canonical catalogues', () => {
+    const adult = new Set(drugs.map(d => d.id));
+    expect(Object.keys(ADULT_DRUG_ALIASES).every(id => adult.has(id))).toBe(true);
+    const pediatric = new Set(pediatricCatalog.drugs.map(d => d.id));
+    expect(Object.keys(PEDIATRIC_ALIASES).every(id => pediatric.has(id))).toBe(true);
+    expect(Object.keys(ACUTE_DRUG_ALIASES).length).toBeGreaterThan(0);
+  });
+
+  it.each([
+    ['perfusión de noradrenalina', 'norepinephrine'], ['perfusão de noradrenalina', 'norepinephrine'], ['noradrenaline infusion', 'norepinephrine'], ['去甲肾上腺素输注', 'norepinephrine'],
+    ['perfusión de adrenalina', 'epinephrine'], ['输注肾上腺素', 'epinephrine'], ['dopamina perfusión', 'dopamine'], ['fentanilo', 'fentanyl'], ['propofol 丙泊酚', 'propofol'],
+    ['ketamina', 'ketamine'], ['注射吗啡', 'morphine'],
+  ])('recognises %s as %s', (query, id) => {
+    expect(drugOf(query)).toBe(id);
+  });
+
+  it('does not recognise a negated name in Spanish, English or Chinese', () => {
+    expect(drugOf('sin noradrenalina')).toBeNull();
+    expect(drugOf('without noradrenaline')).toBeNull();
+    expect(drugOf('无去甲肾上腺素')).toBeNull();
+  });
+
+  it('reads a Chinese weight and still ignores a dose written in the text', () => {
+    const r = resolveFast('70公斤 去甲肾上腺素输注 5 mcg/kg/min');
+    expect(r.weightKg).toBe(70);
+    expect(r.doseMentioned).toBe(true);
+    expect(r.drug?.id).toBe('norepinephrine');
+  });
+
+  it('keeps two different drugs ambiguous instead of choosing one', () => {
+    const r = resolveFast('noradrenalina y adrenalina');
+    expect(r.drug).toBeNull();
+    expect(r.ambiguities).toContain('drug');
+  });
+
+  it('reaches the pediatric catalogue and the acute contracts with Chinese names', () => {
+    expect(matchPediatricDrugs('布洛芬').map(d => d.id)).toEqual(['ibuprofen']);
+    expect(matchPediatricDrugs('对乙酰氨基酚').map(d => d.id)).toEqual(['paracetamol']);
+    const acute: AcuteRegimenRef[] = [{ id: 'status-lorazepam', label: 'l', group: 'status', group_label: 's', drug: 'Lorazepam', route: null, dose_unit: null }];
+    expect(matchAcuteRegimens('劳拉西泮', acute).map(r => r.id)).toEqual(['status-lorazepam']);
+  });
+});
+
+describe('FAST written dose candidate', () => {
+  it('extracts one rate dose with its unit and nothing else', () => {
+    expect(resolveFast('norepinephrine 0.1 mcg/kg/min 70 kg').dose).toEqual({ value: 0.1, unit: 'mcg/kg/min' });
+    expect(resolveFast('noradrenalina 0,2 µg/kg/min').dose).toEqual({ value: 0.2, unit: 'mcg/kg/min' });
+    expect(resolveFast('vasopressin 0.03 ui/min').dose).toEqual({ value: 0.03, unit: 'units/min' });
+    expect(resolveFast('morphine 2 mg/hora').dose).toEqual({ value: 2, unit: 'mg/h' });
+  });
+  it('proposes nothing for a plain amount, a negated dose or two different doses', () => {
+    expect(resolveFast('norepinephrine 5 mg').dose).toBeNull();
+    expect(resolveFast('norepinephrine sin 0.1 mcg/kg/min').dose).toBeNull();
+    const conflict = resolveFast('norepinephrine 0.1 mcg/kg/min o 0.2 mcg/kg/min');
+    expect(conflict.dose).toBeNull();
+    expect(conflict.ambiguities).toContain('dose');
+  });
+});

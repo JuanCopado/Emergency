@@ -10,7 +10,7 @@
     "drug": "Fármaco",
     "weight": "Peso",
     "age": "Edad",
-    "doseNotApplied": "La dosis escrita no se aplica: introdúcela y confírmala en la herramienta.",
+    "doseNotApplied": "La dosis escrita no se aplica hasta que la confirmes: revisa el valor y la unidad antes de calcular.",
     "negated": "Dato negado en la petición; no se usa como entrada: {{items}}.",
     "ambiguous": "Dato ambiguo o repetido; no se usa hasta aclararlo: {{items}}.",
     "missingTitle": "Falta para calcular",
@@ -22,7 +22,8 @@
     "fields": {
       "weight": "peso",
       "age": "edad",
-      "drug": "fármaco"
+      "drug": "fármaco",
+      "dose": "dosis"
     },
     "destinations": "Dónde continuar",
     "kind": {
@@ -86,7 +87,10 @@
     "inlineLead": "Se abren aquí con sus propios datos, confirmaciones y bloqueos. El texto no rellena dosis ni decide la indicación.",
     "kindScore": "Escala",
     "kindPediatric": "Pediatría ambulatoria",
-    "kindCalculator": "Calculadora de perfusión"
+    "kindCalculator": "Calculadora de perfusión",
+    "doseCandidate": "Dosis escrita: {{value}} {{unit}}",
+    "doseConfirm": "Confirmo el valor y la unidad ({{value}} {{unit}}) para calcular",
+    "doseUnitMismatch": "La unidad escrita ({{unit}}) no coincide con la de la calculadora ({{expected}}): no se aplica."
   },
   "en": {
     "title": "Quick lookup",
@@ -99,7 +103,7 @@
     "drug": "Drug",
     "weight": "Weight",
     "age": "Age",
-    "doseNotApplied": "A dose written in the request is not applied: enter and confirm it in the tool.",
+    "doseNotApplied": "A dose written in the request is not applied until you confirm it: check the value and unit before calculating.",
     "negated": "Negated in the request; not used as input: {{items}}.",
     "ambiguous": "Ambiguous or repeated; not used until clarified: {{items}}.",
     "missingTitle": "Missing to calculate",
@@ -111,7 +115,8 @@
     "fields": {
       "weight": "weight",
       "age": "age",
-      "drug": "drug"
+      "drug": "drug",
+      "dose": "dose"
     },
     "destinations": "Where to continue",
     "kind": {
@@ -175,7 +180,10 @@
     "inlineLead": "They open here with their own inputs, confirmations and blocks. The text does not fill any dose or decide the indication.",
     "kindScore": "Score",
     "kindPediatric": "Outpatient pediatrics",
-    "kindCalculator": "Infusion calculator"
+    "kindCalculator": "Infusion calculator",
+    "doseCandidate": "Dose written: {{value}} {{unit}}",
+    "doseConfirm": "I confirm the value and unit ({{value}} {{unit}}) for the calculation",
+    "doseUnitMismatch": "The written unit ({{unit}}) differs from the calculator unit ({{expected}}): not applied."
   },
   "pt": {
     "title": "Consulta rápida",
@@ -188,7 +196,7 @@
     "drug": "Fármaco",
     "weight": "Peso",
     "age": "Idade",
-    "doseNotApplied": "A dose escrita não é aplicada: introduza-a e confirme-a na ferramenta.",
+    "doseNotApplied": "A dose escrita não é aplicada até a confirmar: reveja o valor e a unidade antes de calcular.",
     "negated": "Dado negado no pedido; não é usado como entrada: {{items}}.",
     "ambiguous": "Dado ambíguo ou repetido; não é usado até ser esclarecido: {{items}}.",
     "missingTitle": "Falta para calcular",
@@ -200,7 +208,8 @@
     "fields": {
       "weight": "peso",
       "age": "idade",
-      "drug": "fármaco"
+      "drug": "fármaco",
+      "dose": "dose"
     },
     "destinations": "Onde continuar",
     "kind": {
@@ -264,7 +273,10 @@
     "inlineLead": "Abrem-se aqui com os seus próprios dados, confirmações e bloqueios. O texto não preenche doses nem decide a indicação.",
     "kindScore": "Escala",
     "kindPediatric": "Pediatria ambulatória",
-    "kindCalculator": "Calculadora de perfusão"
+    "kindCalculator": "Calculadora de perfusão",
+    "doseCandidate": "Dose escrita: {{value}} {{unit}}",
+    "doseConfirm": "Confirmo o valor e a unidade ({{value}} {{unit}}) para calcular",
+    "doseUnitMismatch": "A unidade escrita ({{unit}}) difere da da calculadora ({{expected}}): não é aplicada."
   },
   "zh": {
     "title": "快速查询",
@@ -277,7 +289,7 @@
     "drug": "药物",
     "weight": "体重",
     "age": "年龄",
-    "doseNotApplied": "请求中写出的剂量不会被应用：请在工具中输入并确认。",
+    "doseNotApplied": "文本中的剂量在您确认前不会被采用：计算前请核对数值和单位。",
     "negated": "请求中被否定，不作为输入：{{items}}。",
     "ambiguous": "含糊或重复，澄清前不使用：{{items}}。",
     "missingTitle": "计算所缺信息",
@@ -289,7 +301,8 @@
     "fields": {
       "weight": "体重",
       "age": "年龄",
-      "drug": "药物"
+      "drug": "药物",
+      "dose": "剂量"
     },
     "destinations": "继续前往",
     "kind": {
@@ -353,6 +366,9 @@
     "inlineLead": "在此使用其自身的输入、确认和拦截打开。文本不会填入剂量或决定适应证。",
     "kindScore": "评分",
     "kindPediatric": "儿科门诊",
-    "kindCalculator": "输注计算器"
+    "kindCalculator": "输注计算器",
+    "doseCandidate": "文本剂量：{{value}} {{unit}}",
+    "doseConfirm": "我确认用于计算的数值和单位（{{value}} {{unit}}）",
+    "doseUnitMismatch": "文本单位（{{unit}}）与计算器单位（{{expected}}）不同：不采用。"
   }
 }

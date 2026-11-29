@@ -70,4 +70,26 @@ describe('FAST inline existing calculators', () => {
     await screen.findByTestId('fast-result');
     expect(screen.queryByTestId('fast-inline')).toBeNull();
   });
+
+  it('applies a written dose only after the physician confirms value and unit, then shows the engine result', async () => {
+    stubFetch();
+    const user = userEvent.setup();
+    await open('perfusión de norepinephrine 70 kg 0.1 mcg/kg/min');
+    expect(await screen.findByTestId('fast-dose')).toBeTruthy();
+    await user.click(await screen.findByTestId('fast-inline-calc:norepinephrine'));
+    let opened = await screen.findByTestId('fast-inline-open');
+    expect(within(opened).getAllByRole('textbox').some(el => (el as HTMLInputElement).value === '0.1')).toBe(false);
+    await user.click(screen.getByTestId('fast-dose-confirm'));
+    opened = await screen.findByTestId('fast-inline-open');
+    await waitFor(() => expect(within(opened).getAllByRole('textbox').some(el => (el as HTMLInputElement).value === '0.1')).toBe(true));
+    expect(within(opened).getByTestId('rate-display').textContent).toMatch(/\d/);
+  });
+
+  it('does not apply a written dose whose unit differs from the calculator unit', async () => {
+    stubFetch();
+    await open('norepinephrine 5 mg/h 70 kg');
+    const note = await screen.findByTestId('fast-dose-mismatch');
+    expect(note.textContent).toContain('mg/h');
+    expect(screen.queryByTestId('fast-dose-confirm')).toBeNull();
+  });
 });

@@ -15,6 +15,7 @@ import { fetchAcuteCatalog, matchAcuteRegimens, type AcuteCatalogRef } from '../
 import { generateTherapeuticFlow } from '../clinical-note/api';
 import { FlowAlertList } from '../clinical-note/TherapeuticFlowPanel';
 import { useTherapyCopy } from '../clinical-note/therapyCopy';
+import { drugs } from '../data';
 import { formatCanonicalNumber } from '../lib/format';
 import type { TherapeuticFlowResponse } from '../clinical-note/types';
 
@@ -34,6 +35,7 @@ export default function Fast() {
   }, []);
   const [openRegimen, setOpenRegimen] = useState<string | null>(null);
   const [openInline, setOpenInline] = useState<string | null>(null);
+  const [doseConfirmed, setDoseConfirmed] = useState(false);
   const [privacyAck, setPrivacyAck] = useState(false);
   const [engineBusy, setEngineBusy] = useState(false);
   const [engineError, setEngineError] = useState(false);
@@ -71,6 +73,7 @@ export default function Fast() {
     if (!canSubmit) return;
     setOpenRegimen(null);
     setOpenInline(null);
+    setDoseConfirmed(false);
     setParams(draft.trim() ? { q: draft.trim() } : {}, { replace: true });
     setFromVoice(false);
     setVoiceConfirmed(false);
@@ -94,6 +97,8 @@ export default function Fast() {
     } catch { setEngine(null); setEngineError(true); }
     finally { setEngineBusy(false); }
   };
+  const drugEntry = resolution.drug ? drugs.find(d => d.id === resolution.drug?.id) : undefined;
+  const doseUsable = Boolean(resolution.dose && drugEntry && resolution.dose.unit === drugEntry.doseUnit && !resolution.ambiguities.includes('dose'));
   const detected: [string, string][] = [];
   if (resolution.drug) detected.push([c.drug, resolution.drug.name]);
   if (resolution.weightKg !== null) detected.push([c.weight, `${resolution.weightKg} kg`]);
@@ -135,7 +140,14 @@ export default function Fast() {
                 {detected.map(([label, value]) => (<div key={label} className="contents"><dt className="text-muted">{label}</dt><dd className="font-semibold">{value}</dd></div>))}
               </dl>
             ) : <p className="mt-2 text-sm">{c.none}</p>}
-            {resolution.doseMentioned && <p className="mt-3 text-sm font-semibold" role="note">{c.doseNotApplied}</p>}
+            {resolution.doseMentioned && !doseUsable && <p className="mt-3 text-sm font-semibold" role="note">{c.doseNotApplied}</p>}
+            {resolution.dose && resolution.drug && (doseUsable ? (
+              <div className="mt-3 rounded-xl border border-border p-3 text-sm" data-testid="fast-dose">
+                <p className="font-semibold">{fill(c.doseCandidate, { value: resolution.dose.value, unit: resolution.dose.unit })}</p>
+                <p role="note">{c.doseNotApplied}</p>
+                <label className="mt-2 flex min-h-[44px] items-center gap-2"><input type="checkbox" checked={doseConfirmed} onChange={e => setDoseConfirmed(e.target.checked)} data-testid="fast-dose-confirm" /><span>{fill(c.doseConfirm, { value: resolution.dose.value, unit: resolution.dose.unit })}</span></label>
+              </div>
+            ) : <p className="mt-3 text-sm font-semibold" role="note" data-testid="fast-dose-mismatch">{fill(c.doseUnitMismatch, { unit: resolution.dose.unit, expected: drugEntry?.doseUnit ?? '' })}</p>)}
             {resolution.negated.length > 0 && <p className="mt-2 text-sm" role="note">{fill(c.negated, { items: items(resolution.negated) })}</p>}
             {resolution.ambiguities.length > 0 && <p className="mt-2 text-sm font-semibold" role="alert">{fill(c.ambiguous, { items: items(resolution.ambiguities) })}</p>}
           </section>
@@ -179,7 +191,7 @@ export default function Fast() {
                 <div data-testid="fast-inline-open">
                   {openInline.startsWith('score:') && <ClinicalScores key={openInline} scoreId={openInline.slice(6)} embedded />}
                   {openInline.startsWith('ped:') && <PediatricOutpatient key={openInline} drugId={openInline.slice(4)} embedded />}
-                  {openInline.startsWith('calc:') && <Calculator key={openInline} initial={{ drug: openInline.slice(5), ...(resolution.weightKg !== null && !resolution.ambiguities.includes('weight') ? { weight: String(resolution.weightKg) } : {}) }} embedded />}
+                  {openInline.startsWith('calc:') && <Calculator key={`${openInline}:${doseConfirmed && doseUsable}`} initial={{ drug: openInline.slice(5), ...(resolution.weightKg !== null && !resolution.ambiguities.includes('weight') ? { weight: String(resolution.weightKg) } : {}), ...(doseConfirmed && doseUsable && resolution.dose ? { dose: String(resolution.dose.value) } : {}) }} embedded />}
                 </div>
               )}
             </section>
