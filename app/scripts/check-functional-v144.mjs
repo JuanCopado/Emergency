@@ -131,7 +131,7 @@ try {
       await page.getByText(ui('Apoio atualizado'), { exact: true }).waitFor();
       const visible = await page.locator('main').innerText();
       for (const d of [...a.likely_diagnoses, ...a.must_not_miss]) assert(visible.includes(d.diagnosis), `UI omitted ${d.diagnosis}`);
-      await page.getByRole('button', { name: ui('Plano'), exact: true }).click();
+      await page.getByTestId('note-tab-plan').click();
       const plan = await page.locator('main').innerText();
       for (const suggestion of [...a.suggested_tests, ...a.treatment_suggestions]) assert(plan.includes(suggestion.action), 'UI omitted action');
       await page.getByRole('button', { name: 'Exportar', exact: true }).click();
