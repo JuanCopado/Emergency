@@ -1,9 +1,12 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import i18n from '../i18n';
+import ClinicalNote from '../pages/ClinicalNote';
+import * as api from '../clinical-note/api';
 import TestsCalculationPanel, { type TestsCalcProps, type TestsCalcState } from '../clinical-note/TestsCalculationPanel';
 import { THERAPY_COPY } from '../clinical-note/therapyCopy';
 import type { ClinicalNotePayload, ReportItem, ReviewedTestResult, TestCalculationCandidate, TestCandidateMatch } from '../clinical-note/types';
+import { renderAt } from './render';
 
 // Synthetic data only. The anion-gap expectation below is written from the calculator's definition
 // (Na − (Cl + HCO₃)), not copied from the panel or from the mocked service output.
@@ -99,5 +102,91 @@ describe('TESTS → anion-gap focal entry', () => {
     expect(screen.getByTestId('tests-calc-result')).toHaveTextContent(copy.testsCalcResultNote);
     expect(screen.getByTestId('tests-calc-result')).toHaveTextContent('synthetic-revision');
     expect(screen.getByText(copy.testsCalcResultStale)).toBeInTheDocument();
+  });
+
+  it('treats an explicit zero as a value and an emptied entry as missing, never as zero', () => {
+    const onCalculate = vi.fn();
+    const zero = candidate({ Na: { state: 'single', matches: [match('Na 0', 0)] } });
+    render(<TestsCalculationPanel {...props({ state: state(zero), onCalculate })}/>);
+    fireEvent.click(screen.getByRole('checkbox', { name: copy.testsCalcConfirm }));
+    expect(calculateButton()).toBeEnabled();
+    fireEvent.click(calculateButton());
+    expect(onCalculate).toHaveBeenLastCalledWith(undefined);
+    fireEvent.change(screen.getByLabelText(/Sodio \(Na\)/), { target: { value: '' } });
+    fireEvent.click(screen.getByRole('checkbox', { name: copy.testsCalcConfirm }));
+    expect(calculateButton()).toBeDisabled();
+    expect(screen.getByText(new RegExp(copy.testsCalcMissingField.replace('{field}', '').trim()))).toBeInTheDocument();
+    expect(onCalculate).toHaveBeenCalledTimes(1);
+  });
+});
+
+// ---- Page-level: the real TESTS path inside the note, with the report accepted through the MCDT card ----
+
+const pt = THERAPY_COPY.pt;
+function derivedResult(): ReviewedTestResult {
+  return { calculator: 'anion-gap', value: EXPECTED_ANION_GAP, unit: 'mmol/L', inputs: { Na: 140, Cl: 104, HCO3: 24 },
+    source: { reference: 'SYNTHETIC_LAB_REPORT', time_label: null, provenance: 'clinician_entry', sha256: '0'.repeat(64) },
+    edited_fields: [], context_digest: 'synthetic-context', calculator_revision: 'synthetic-revision',
+    reviewed_at: '2026-11-29T00:00:00Z', calculation_token: 'synthetic-token' };
+}
+/** The service's contract for this calculation: one derived item appended under `other`, and the exact review revocation. */
+function withDerived(note: ClinicalNotePayload): ClinicalNotePayload {
+  return {
+    ...note,
+    complementary_tests: { ...note.complementary_tests, other: [...note.complementary_tests.other, {
+      kind: 'calculated_result', time_label: null, provenance: 'clinician_entry', source_reference: 'SYNTHETIC_LAB_REPORT',
+      official_report: null, ai_interpretation: null, findings: 'DERIVED: anion gap from reviewed Na, Cl and HCO3 of the same report; not a new measurement.',
+      impression: null, limitations: [], privacy_checked: true, burned_in_identifiers_checked: true }] },
+    clinician_validation: { ...note.clinician_validation, reviewed: false, reviewed_at: null,
+      changes_made: 'Reviewed derived calculation added; prior therapeutic context requires review again.' },
+  };
+}
+async function addAcceptedLabReport() {
+  fireEvent.click(screen.getByTestId('note-tab-mcdt'));
+  fireEvent.click(screen.getByRole('button', { name: '+ Analítica' }));
+  fireEvent.change(screen.getByLabelText('Nome do exame'), { target: { value: 'SYNTHETIC_LAB' } });
+  fireEvent.change(screen.getByLabelText('Informe oficial / dados extraídos'), { target: { value: 'SYNTHETIC Na 140 Cl 104 HCO3 24' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Criar cartão para revisão' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Aceitar' }));
+}
+const openPage = () => renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote/> }], 'pt');
+
+describe('TESTS → anion-gap in the note page', () => {
+  beforeEach(() => { vi.spyOn(api, 'getTherapyCatalog').mockResolvedValue({ modules: [] }); });
+
+  it('prepares from the accepted report, calculates with three unique candidates without re-entry, and shows the derived result on the page', async () => {
+    vi.spyOn(api, 'prepareTestCalculation').mockResolvedValue({ blocked: false, issues: [], candidate: candidate() });
+    vi.spyOn(api, 'calculateReviewedTest').mockImplementation(async note => ({ blocked: false, issues: [], result: derivedResult(), note: withDerived(note) }));
+    await openPage();
+    await addAcceptedLabReport();
+    fireEvent.click(await screen.findByRole('button', { name: pt.testsCalcOriginal }));
+    await screen.findByTestId('tests-calc-review');
+    expect(vi.mocked(api.prepareTestCalculation).mock.calls[0]![1]).toEqual({ bucket: 'laboratory', index: 0 });
+    fireEvent.click(screen.getByRole('checkbox', { name: pt.testsCalcConfirm }));
+    fireEvent.click(screen.getByRole('button', { name: pt.testsCalcRun }));
+    const result = await screen.findByTestId('tests-calc-result');
+    expect(result).toHaveTextContent(`${pt.testsCalcResultTitle}: ${EXPECTED_ANION_GAP} mmol/L`);
+    // No value was re-entered: the unique candidates are used as they are.
+    expect(vi.mocked(api.calculateReviewedTest).mock.calls[0]![2]).toEqual({ confirmed: true });
+  });
+
+  it('discards a calculation that returns after the note changed, and refuses to calculate a stale candidate', async () => {
+    vi.spyOn(api, 'prepareTestCalculation').mockResolvedValue({ blocked: false, issues: [], candidate: candidate() });
+    let release!: () => void;
+    const delayed = new Promise<void>(done => { release = done; });
+    vi.spyOn(api, 'calculateReviewedTest').mockImplementation(async note => { await delayed; return { blocked: false, issues: [], result: derivedResult(), note: withDerived(note) }; });
+    await openPage();
+    await addAcceptedLabReport();
+    fireEvent.click(await screen.findByRole('button', { name: pt.testsCalcOriginal }));
+    await screen.findByTestId('tests-calc-review');
+    fireEvent.click(screen.getByRole('checkbox', { name: pt.testsCalcConfirm }));
+    fireEvent.click(screen.getByRole('button', { name: pt.testsCalcRun }));
+    fireEvent.click(screen.getByTestId('note-tab-history'));
+    fireEvent.change(screen.getByLabelText('Motivo de consulta'), { target: { value: 'SYNTHETIC_CHANGED_DURING_CALCULATION' } });
+    await act(async () => { release(); await delayed; });
+    fireEvent.click(screen.getByTestId('note-tab-mcdt'));
+    expect(screen.queryByTestId('tests-calc-result')).not.toBeInTheDocument();
+    expect(screen.getByText(pt.testsCalcStale)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: pt.testsCalcRun })).toBeDisabled();
   });
 });

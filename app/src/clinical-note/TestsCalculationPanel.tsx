@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ClinicalNotePayload, ReviewedTestResult, ReviewedTestValues, TestCalculationCandidate, TestCandidateMatch, TestReportReference } from './types';
 import { useTherapyCopy } from './therapyCopy';
-import { formatCanonicalNumber, parseDecimal } from '../lib/format';
+import { formatCanonicalNumber, parseFiniteDecimal } from '../lib/format';
 import { useFormat } from '../lib/useFormat';
 
 /** A prepared candidate bound to the note snapshot it was prepared from. Its metadata is signed: it is never edited here. */
@@ -36,13 +36,15 @@ export function resolveTestValues(candidate: TestCalculationCandidate, values: P
   let explicit = false;
   for (const key of TEST_FIELD_KEYS) {
     const text = values[key];
-    if (text !== undefined) {
+    // Canonical finite decimal: an explicit 0 is a value; an empty entry is missing, never coerced to 0.
+    if (text !== undefined && text.trim() !== '') {
       explicit = true;
-      const value = text.trim() ? parseDecimal(text) : null;
-      if (value === null || value <= 0) invalid.push(key);
+      const value = parseFiniteDecimal(text.trim());
+      if (value === null) invalid.push(key);
       else resolved[key] = { value, unit: 'mmol/L' };
       continue;
     }
+    if (text !== undefined) { explicit = true; missing.push(key); continue; }
     const field = candidate.fields[key];
     const only = field.state === 'single' ? field.matches[0] : undefined;
     if (only && only.value !== null && only.unit === 'mmol/L') resolved[key] = { value: only.value, unit: 'mmol/L' };

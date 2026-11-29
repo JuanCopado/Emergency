@@ -4,7 +4,7 @@ import ClinicalNote from '../pages/ClinicalNote';
 import * as api from '../clinical-note/api';
 import i18n from '../i18n';
 import { THERAPY_COPY } from '../clinical-note/therapyCopy';
-import type { TherapeuticFlowRequest, TherapeuticFlowResponse, TherapySelection } from '../clinical-note/types';
+import type { TherapeuticFlow, TherapeuticFlowRequest, TherapeuticFlowResponse, TherapySelection } from '../clinical-note/types';
 import { renderAt } from './render';
 import { syntheticTherapeuticPlan, syntheticTherapeuticReview } from './fixtures/therapeuticPlan';
 
@@ -293,6 +293,73 @@ describe('Exact therapeutic plan review', () => {
     const request = vi.mocked(api.generateTherapeuticFlow).mock.calls[0]![0];
     expect(request.facts?.infusion_preparation).toBeUndefined();
     expect(request.intent.query).toBe('perfusión de isoprenalina, BAV completo, 80 años');
+  });
+
+  it('sends a manual label without a catalogue module as the canonical query, with the explicit status and origin', async () => {
+    await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote/> }], 'es');
+    change('Edad', '44'); change('Motivo de consulta', 'SYNTHETIC_CASE');
+    tab('plan');
+    change('Diagnóstico o patología', 'EAP');
+    fireEvent.click(screen.getByRole('checkbox', { name: THERAPY_COPY.es.allergies }));
+    fireEvent.click(screen.getByRole('checkbox', { name: THERAPY_COPY.es.privacy }));
+    fireEvent.click(screen.getByRole('button', { name: 'Preparar pauta' }));
+    await waitFor(() => expect(api.generateTherapeuticFlow).toHaveBeenCalledTimes(1));
+    const request = vi.mocked(api.generateTherapeuticFlow).mock.calls[0]![0];
+    expect(request.intent.query).toBe('EAP');
+    expect(request.intent.diagnosis).toBeUndefined();
+    expect(request.intent.diagnosis_status).toBe('hypothesis');
+    expect(request.intent.diagnosis_origin).toBe('direct');
+  });
+
+  it('sends the established status from the radio with the isoprenaline query and no preparation the physician did not enter', async () => {
+    await openPlan();
+    fireEvent.click(screen.getByRole('radio', { name: THERAPY_COPY.es.statusEstablished }));
+    change('Consulta o petición', 'perfusión de isoprenalina, BAV completo, 80 años');
+    fireEvent.click(screen.getByRole('button', { name: 'Consultar' }));
+    await waitFor(() => expect(api.generateTherapeuticFlow).toHaveBeenCalledTimes(1));
+    const request = vi.mocked(api.generateTherapeuticFlow).mock.calls[0]![0];
+    expect(request.intent.query).toBe('perfusión de isoprenalina, BAV completo, 80 años');
+    expect(request.intent.diagnosis_status).toBe('established');
+    expect(request.intent.diagnosis_origin).toBe('direct');
+    expect(request.facts?.infusion_preparation).toBeUndefined();
+    expect(request.facts?.infusion_proposal).toBeUndefined();
+    // The age is never read as weight: no weight is sent for the fixed dose.
+    expect(request.context.weight_kg).toBe(70);
+  });
+
+  it('renders the service infusion proposal with its own rates and sends only the chosen volume, never a weight', async () => {
+    const proposal: NonNullable<TherapeuticFlow['infusion_proposal']> = {
+      drug: 'isoprenaline', dose_unit: 'microgram/min', initial_dose_mcg_min: 5, dose_mcg_min: 5, amount_mg: 1,
+      selected_final_volume_ml: null,
+      options: [
+        { final_volume_ml: 100, concentration_mcg_ml: 10, rate_ml_h: 30 },
+        { final_volume_ml: 250, concentration_mcg_ml: 4, rate_ml_h: 75 },
+        { final_volume_ml: 500, concentration_mcg_ml: 2, rate_ml_h: 150 },
+      ],
+      weight_required: false, stock_assumed: false, operational_preparation_confirmed: false,
+      ampoule_message: 'SYNTHETIC_AMPOULE_MESSAGE',
+      owner_decision: { id: 'OWNER-ISOPRENALINE-FIXED-20261129', version: 1, path: 'SYNTHETIC_PATH', record_digest: '0'.repeat(64) },
+      medication_text_digest: '0'.repeat(64),
+    };
+    vi.mocked(api.generateTherapeuticFlow).mockImplementation(async request => {
+      const response = flowResponse(request);
+      const volume = request.facts?.infusion_proposal?.final_volume_ml ?? null;
+      const flow: TherapeuticFlow = { ...response.flow, infusion_proposal: { ...proposal, selected_final_volume_ml: volume } };
+      if (response.plan) response.plan.flow = flow;
+      return { ...response, flow };
+    });
+    await openPlan();
+    change('Consulta o petición', 'perfusión de isoprenalina, BAV completo, 80 años');
+    fireEvent.click(screen.getByRole('button', { name: 'Consultar' }));
+    await screen.findByTestId('flow-infusion-proposal');
+    expect(api.generateTherapeuticFlow).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('flow-infusion-not-evaluable')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /250 mL/ }));
+    await waitFor(() => expect(api.generateTherapeuticFlow).toHaveBeenCalledTimes(2));
+    const second = vi.mocked(api.generateTherapeuticFlow).mock.calls[1]![0];
+    expect(second.facts?.infusion_proposal).toEqual({ final_volume_ml: 250 });
+    expect(second.facts?.infusion_proposal).not.toHaveProperty('weight_kg');
+    expect(second.facts?.infusion_preparation).toBeUndefined();
   });
 
   it.each(['es','en','pt','zh'] as const)('provides a complete %s interface without changing canonical source text', async lang => {

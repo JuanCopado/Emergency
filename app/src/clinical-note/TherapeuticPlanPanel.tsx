@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import { THERAPEUTIC_SECTION_KEYS } from './therapeuticReview';
 import { useTherapyCopy } from './therapyCopy';
 import type { TherapeuticConfirmations, TherapeuticPlan, TherapeuticSections, TherapyCatalogEntry, TherapySelection } from './types';
-import TherapeuticFlowPanel, { alertAffectsSection, completenessText, FlowAlertList, FlowTests, type FlowControls } from './TherapeuticFlowPanel';
+import TherapeuticFlowPanel, { alertAffectsSection, completenessText, FlowAlertList, FlowTests, InfusionProposal, type FlowControls } from './TherapeuticFlowPanel';
+import { useFormat } from '../lib/useFormat';
 
 /** Server preview of the note, bound to the note snapshot it was requested for. `reviewed` is set only by the server. */
 export type TherapyPreview = { revision: number; snapshot: string; text: string; reviewed: boolean; blocked: boolean; issues: string[]; error?: string };
@@ -35,6 +36,7 @@ function ReviewIcon({ valid }: { valid: boolean }) {
 
 export default function TherapeuticPlanPanel(props: Props) {
   const c = useTherapyCopy();
+  const { locale } = useFormat();
   const currentModuleKnown = props.catalog.some(entry => entry.id === props.selection.module_id);
   const plan = props.plan;
   const completedSections = plan ? THERAPEUTIC_SECTION_KEYS.filter(key => plan.sections[key].trim()).length : 0;
@@ -77,6 +79,7 @@ export default function TherapeuticPlanPanel(props: Props) {
     {props.plan && <>
       <div className="flex flex-wrap gap-2 text-sm"><strong>{props.plan.diagnosis.label}</strong><span className="chip">{props.plan.population === 'pediatric' ? c.pediatric : c.adult}</span></div>
       <p className="text-sm font-semibold" data-testid="therapy-completeness" data-completeness={props.plan.flow?.completeness ?? 'unknown'}>{completenessText(props.plan.flow, c)}</p>
+      {props.plan.flow?.infusion_proposal && <InfusionProposal proposal={props.plan.flow.infusion_proposal} c={c} locale={locale} busy={props.flow.busy} onChange={props.flow.onInfusion}/>}
       {props.needsRegeneration && <p role="status" className="rounded-xl border border-danger p-3 text-sm font-semibold text-danger">{c.sourceChanged}</p>}
       {props.alertsStale && <p role="status" data-testid="therapy-alerts-stale" className="rounded-xl border border-warn p-3 text-sm font-semibold text-warn">{c.alertsStaleBanner}</p>}
       {/* Free-text edits leave the automatic coverage as it was computed: shown as such, never as a new verdict. */}

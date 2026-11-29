@@ -6,7 +6,7 @@ import { hasLocalIdentifierLabel } from '../clinical-note/privacy';
 import { parseFiniteDecimal, formatCanonicalNumber } from '../lib/format';
 import { useFormat } from '../lib/useFormat';
 import TherapeuticPlanPanel from '../clinical-note/TherapeuticPlanPanel';
-import { EMPTY_FLOW_PREP, flowPrepCheck, type FlowDiagnosisStatus, type FlowPrep, type FlowResult } from '../clinical-note/TherapeuticFlowPanel';
+import { EMPTY_FLOW_PREP, flowPrepCheck, type FlowDiagnosisStatus, type FlowPrep, type FlowResult, type InfusionPatch } from '../clinical-note/TherapeuticFlowPanel';
 import type { TherapyPreview } from '../clinical-note/TherapeuticPlanPanel';
 import TestsCalculationPanel, { type TestsCalcState } from '../clinical-note/TestsCalculationPanel';
 import { applyFlowProposal, applyReviewedTestNote, flowRequestSnapshot, isCurrentFlowResponse, noteRequestSnapshot } from '../clinical-note/therapeuticFlow';
@@ -161,6 +161,8 @@ function ClinicalNoteEditor(){
  const [flowResult,setFlowResult]=useState<FlowResult|null>(null);
  const latestFlowRequest=useRef<(query:string)=>TherapeuticFlowRequest|null>(()=>null);
  const [flowPrep,setFlowPrep]=useState<FlowPrep>(EMPTY_FLOW_PREP);
+ // Structured isoprenaline inputs the physician changed (dose, amount, volume). The service derives every other number.
+ const [infusionInputs,setInfusionInputs]=useState<InfusionPatch>({});
  // The server preview is bound to the note snapshot it was requested for; it is kept, marked obsolete, after edits.
  const [therapyPreview,setTherapyPreview]=useState<TherapyPreview|null>(null);
  const latestPreviewSnapshot=useRef<()=>string|null>(()=>null);
@@ -343,7 +345,7 @@ function ClinicalNoteEditor(){
  function prepVisibleFor(query:string){
    return /isoprenal/i.test(query)||flowResult?.response.flow.recognized.drug==='isoprenaline';
  }
- function buildFlowRequest(query:string,selection:TherapySelection=therapySelection):TherapeuticFlowRequest{
+ function buildFlowRequest(query:string,selection:TherapySelection=therapySelection,infusion:InfusionPatch=infusionInputs):TherapeuticFlowRequest{
    // A diagnosis is sent only with its catalogue module; a free label alone is not a referenced diagnosis.
    const diagnosis:FlowDiagnosis|undefined=selection.label.trim()&&selection.module_id?{label:selection.label.trim(),module_id:selection.module_id,status:flowDiagnosisStatus,origin:selection.selection==='diagnostic'?'episode':'direct'}:undefined;
    const prepFacts=prepVisibleFor(query)?flowPrepCheck(flowPrep).facts:undefined;
@@ -351,7 +353,13 @@ function ClinicalNoteEditor(){
    const diagnosisOrigin:'direct'|'episode'=selection.selection==='diagnostic'?'episode':'direct';
    // Only what the physician already recorded. An empty allergy list is "reviewed_none" only after the review checkbox.
    const recordedFacts:FlowFacts={allergy_status:lines(allergies).length?'documented':therapyAllergiesReviewed?'reviewed_none':'unknown',medication_status:lines(meds).length?'documented':'unknown'};
-   return {note:buildNote(),intent:{query:query.trim()||undefined,diagnosis,diagnosis_status:flowDiagnosisStatus,diagnosis_origin:diagnosisOrigin},context:therapyContext,facts:{...recordedFacts,...(prepFacts??{})}};
+   // A manual label without a catalogue module travels as the canonical query when no query was typed (no local parser, no guessed ID).
+   const manualLabel=!selection.module_id&&selection.label.trim()?selection.label.trim():'';
+   const queryText=query.trim()||manualLabel;
+   // Structured infusion inputs are sent only in the isoprenaline context, and only the numbers the physician changed.
+   const infusionContext=prepVisibleFor(query)||Boolean(therapeuticPlan?.flow?.infusion_proposal)||Boolean(flowResult?.response.flow.infusion_proposal);
+   const infusionFacts=infusionContext&&Object.keys(infusion).length?{infusion_proposal:{...infusion}}:undefined;
+   return {note:buildNote(),intent:{query:queryText||undefined,diagnosis,diagnosis_status:flowDiagnosisStatus,diagnosis_origin:diagnosisOrigin},context:therapyContext,facts:{...recordedFacts,...(prepFacts??{}),...(infusionFacts??{})}};
  }
  // Responses are compared with the request as it is now, not with a closure captured when the request was sent.
  latestFlowRequest.current=(query:string)=>{try{return buildFlowRequest(query);}catch{return null;}};
@@ -402,9 +410,11 @@ function ClinicalNoteEditor(){
    try{
      const response=await calculateReviewedTest(note,state.candidate,{confirmed:true,...(values?{values}:{})});
      if(!stillCurrent()) return;
+     if(response.blocked){setTestsIssues(response.issues.map(issue=>issue.message));return;}
+     // Strict helper: only one derived report appended under `other`, the exact review revocation, everything else unchanged.
+     // The server's own revocation of clinician_validation is expected here; no parallel comparison is made.
      const applied=applyReviewedTestNote(note,snapshot,response);
-     if(!applied||!response.result){setTestsIssues(response.issues.map(issue=>issue.message));return;}
-     if(noteRequestSnapshot({...applied,complementary_tests:note.complementary_tests})!==snapshot){setTestsError(therapyCopy.flowIncompatible);return;}
+     if(!applied||!response.result){setTestsError(therapyCopy.flowIncompatible);return;}
      setReports(applied.complementary_tests);
      // The new report changes the context: the previous receipt is revoked; the edited treatment is kept.
      touch();
@@ -432,14 +442,14 @@ function ClinicalNoteEditor(){
      if(stillCurrent()) setTherapyPreview({revision,snapshot,text:'',reviewed:false,blocked:false,issues:[],error:connectionErrorMessage(error,ui)??(error instanceof Error?error.message:therapyCopy.errorValidate)});
    }
  }
- async function runFlow(query:string,selection:TherapySelection=therapySelection){
+ async function runFlow(query:string,selection:TherapySelection=therapySelection,infusion:InfusionPatch=infusionInputs){
    setTab('plan');
    if(!flowReady(query,selection)) return;
    touch();
    const revision=noteRevision.current;
    const requestId=++therapyRequestId.current;
    let request:TherapeuticFlowRequest;
-   try{request=buildFlowRequest(query,selection);}catch(error){setApiError(error instanceof Error?error.message:therapyCopy.errorSuggest);return;}
+   try{request=buildFlowRequest(query,selection,infusion);}catch(error){setApiError(error instanceof Error?error.message:therapyCopy.errorSuggest);return;}
    const snapshot=flowRequestSnapshot(request);
    const isCurrent=()=>active.current&&revision===noteRevision.current&&requestId===therapyRequestId.current;
    setApiError('');setTherapyBusy('suggest');
@@ -790,6 +800,7 @@ function ClinicalNoteEditor(){
       flow={{query:flowQuery,onQuery:setFlowQuery,canRun:flowCanRun,busy:therapyBusy!==null,onRun:()=>void runFlow(flowQuery),
         diagnosisStatus:flowDiagnosisStatus,onDiagnosisStatus:status=>{setFlowDiagnosisStatus(status);touch();},
         prep:flowPrep,onPrep:setFlowPrep,prepVisible:prepVisibleFor(flowQuery),
+        onInfusion:patch=>{const next={...infusionInputs,...patch};setInfusionInputs(next);void runFlow(flowQuery,therapySelection,next);},
         result:flowResult,stale:flowStale,currentPlan:therapeuticPlan,canApply:flowCanApply,applyReplaces:Boolean(therapeuticPlan),
         onApply:()=>{if(flowResult)applyFlowResult(flowResult);}}}
       alertsStale={therapyAlertsStale} alertsEdited={therapyAlertsEdited}
