@@ -65,6 +65,8 @@ const tabs:[NoteTab,string][]=[
  ['text','Texto livre'],['history','História'],['exam','Exame'],['mcdt','MCDT'],['problems','Problemas'],
  ['diagnostic','Apoio diagnóstico'],['plan','Plano'],['export','Exportar'],
 ];
+// Stored value stays as-is (it travels with the card); only its display is localised.
+const MANUAL_PROVENANCE='entrada manual → revisão médica';
 const mcdtKinds=['Analítica','Gasometria','ECG','Rx','TC/RM','Ecografia/POCUS','Microbiologia','Pele/ferida','Outro'];
 const kindMap:Record<string,string>={
   'Analítica':'laboratory_report','Gasometria':'blood_gas','ECG':'ecg','Rx':'xray',
@@ -434,8 +436,9 @@ function ClinicalNoteEditor(){
    if(!draftName.trim()&&!draftOfficial.trim()&&!draftAi.trim()) return;
    const id=`${Date.now()}-${mcdt.length}`;
    setMcdt(x=>[...x,{id,kind:draftKind,name:draftName||draftKind,official:draftOfficial,ai:draftAi,state:'pending',
-     provenance:'entrada manual → revisão médica',privacyChecked:true,burnedChecked:true,sourceReference:`ui:${id}`}]);
+     provenance:MANUAL_PROVENANCE,privacyChecked:true,burnedChecked:true,sourceReference:`ui:${id}`}]);
    setDraftName('');setDraftOfficial('');setDraftAi('');touch();
+   setReviewFocus({id}); // same focus path as uploaded files: the new card is announced and brought into view
  }
  async function acceptCard(id:string){
    if(numericStop){setApiError(ui('{{label}}: introduce un número finito con punto decimal.', {label:ui('Idade')}));return;}
@@ -569,7 +572,7 @@ function ClinicalNoteEditor(){
       {x.prepared&&kindSourceMessage(x.prepared.kind_source,ui)&&<p className="mt-1 text-xs text-muted">{ui("Categoria efetiva:")} {ui(effectiveCategoryLabel(x.prepared.kind,x.kind))} — {kindSourceMessage(x.prepared.kind_source,ui)}</p>}
       {qualityMessages.length > 0 && <p role="status" className="mt-2 rounded-xl border border-warn p-3 text-sm">{qualityMessages.join(' · ')}</p>}
       <p className="mt-3 text-xs font-semibold uppercase text-muted">{ui("Informe oficial / extraído")}</p><textarea aria-label={`${ui("Informe oficial / extraído")} ${x.name}`} className="input mt-1 min-h-20" value={x.official} onChange={e=>editCard(x.id,{official:e.target.value})}/>
-      <p className="mt-3 text-xs font-semibold uppercase text-primary">{ui("Interpretação IA")}</p><textarea aria-label={`${ui("Interpretação IA")} ${x.name}`} className="input mt-1 min-h-20" value={x.ai} onChange={e=>editCard(x.id,{ai:e.target.value})}/><p className="mt-2 text-xs text-muted">{ui("Proveniência:")} {x.provenance}</p>
+      <p className="mt-3 text-xs font-semibold uppercase text-primary">{ui("Interpretação IA")}</p><textarea aria-label={`${ui("Interpretação IA")} ${x.name}`} className="input mt-1 min-h-20" value={x.ai} onChange={e=>editCard(x.id,{ai:e.target.value})}/><p className="mt-2 text-xs text-muted">{ui("Proveniência:")} {x.provenance===MANUAL_PROVENANCE?ui(MANUAL_PROVENANCE):x.provenance}</p>
       {x.prepared?.privacy.manual_file_privacy_review_required&&<label className="mt-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={x.privacyChecked} onChange={e=>editCard(x.id,{privacyChecked:e.target.checked})}/>{ui("Metadados/identificadores do ficheiro revistos.")}</label>}
       {x.prepared?.privacy.burned_in_identifier_review_required&&<label className="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" checked={x.burnedChecked} onChange={e=>editCard(x.id,{burnedChecked:e.target.checked})}/>{ui("Identificadores visíveis/burned-in revistos.")}</label>}
       {x.prepared?.privacy.status==='STOP'&&<p className="mt-2 text-sm font-semibold text-danger">{ui("STOP: o backend detetou possível identificador direto no conteúdo.")}</p>}
