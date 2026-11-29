@@ -396,5 +396,18 @@
   "Identidad en el catálogo del fabricante; RCM individual vigente pendiente. No identifica el producto original de la fuente compuesta.": "Identity in the manufacturer catalogue; current individual SmPC pending. This does not identify the original product in the composite source.",
   "Identidad histórica INFARMED; RCM individual vigente pendiente. La notificación de escasez de EMA no acredita existencias locales.": "Historical INFARMED identity; current individual SmPC pending. The EMA shortage notice does not establish local stock.",
   "RCM portugués publicado por el titular recuperado; revisión vigente en Infomed pendiente.": "Portuguese SmPC published by the authorization holder recovered; current Infomed revision pending.",
-  "Las secciones 4.2 y 4.3 difieren sobre niños y personas mayores; no resolver esta discrepancia como una regla clínica automática.": "Sections 4.2 and 4.3 differ regarding children and older people; do not resolve this discrepancy as an automatic clinical rule."
+  "Las secciones 4.2 y 4.3 difieren sobre niños y personas mayores; no resolver esta discrepancia como una regla clínica automática.": "Sections 4.2 and 4.3 differ regarding children and older people; do not resolve this discrepancy as an automatic clinical rule.",
+  "Pruebas desde documento": "Tests from a document",
+  "Entrada textual PDF/TXT existente en Escalas. Los valores extraídos son candidatos que debe revisar antes de usarlos.": "Existing PDF/TXT text input in Scores. Extracted values are candidates that you must review before using them.",
+  "Abrir entrada de documento": "Open document input",
+  "Informe de alta": "Discharge report",
+  "Documentación profesional de esta nota. Las instrucciones para el paciente se revisan aparte; el módulo pediátrico existente está disponible como herramienta independiente.": "Professional documentation for this note. Patient instructions are reviewed separately; the existing pediatric module is available as an independent tool.",
+  "Abrir módulo pediátrico ambulatorio": "Open outpatient pediatrics module",
+  "Revise el destino, el tratamiento y las instrucciones para este paciente. No se generan recomendaciones automáticamente.": "Review the disposition, treatment and instructions for this patient. No recommendations are generated automatically.",
+  "Copiar datos revisados de la nota": "Copy reviewed data from the note",
+  "Revisar y exportar": "Review and export",
+  "{{label}}: introduce un peso finito entre {{minimum}} y {{maximum}} kg, ambos incluidos.": "{{label}}: enter a finite weight between {{minimum}} and {{maximum}} kg, both included.",
+  "Peso introducido: de {{minimum}} a {{maximum}} kg, ambos incluidos; se conservan los límites propios de cada pauta.": "Weight entered: from {{minimum}} to {{maximum}} kg, both included; each regimen keeps its own limits.",
+  "El peso debe estar entre 1 y 180 kg, ambos incluidos.": "Weight must be between 1 and 180 kg, both included.",
+  "El peso no cumple los límites específicos de esta pauta.": "The weight does not meet the specific limits of this regimen."
 }

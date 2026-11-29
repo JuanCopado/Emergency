@@ -396,5 +396,18 @@
   "Identidad en el catálogo del fabricante; RCM individual vigente pendiente. No identifica el producto original de la fuente compuesta.": "Identidade no catálogo do fabricante; RCM individual atual pendente. Não identifica o produto original da fonte composta.",
   "Identidad histórica INFARMED; RCM individual vigente pendiente. La notificación de escasez de EMA no acredita existencias locales.": "Identidade histórica INFARMED; RCM individual atual pendente. A notificação de escassez da EMA não comprova existências locais.",
   "RCM portugués publicado por el titular recuperado; revisión vigente en Infomed pendiente.": "RCM português publicado pelo titular recuperado; revisão atual no Infomed pendente.",
-  "Las secciones 4.2 y 4.3 difieren sobre niños y personas mayores; no resolver esta discrepancia como una regla clínica automática.": "As secções 4.2 e 4.3 divergem quanto a crianças e idosos; não resolver esta discrepância como uma regra clínica automática."
+  "Las secciones 4.2 y 4.3 difieren sobre niños y personas mayores; no resolver esta discrepancia como una regla clínica automática.": "As secções 4.2 e 4.3 divergem quanto a crianças e idosos; não resolver esta discrepância como uma regra clínica automática.",
+  "Pruebas desde documento": "Exames a partir de documento",
+  "Entrada textual PDF/TXT existente en Escalas. Los valores extraídos son candidatos que debe revisar antes de usarlos.": "Entrada textual PDF/TXT existente em Escalas. Os valores extraídos são candidatos que deve rever antes de os usar.",
+  "Abrir entrada de documento": "Abrir entrada de documento",
+  "Informe de alta": "Relatório de alta",
+  "Documentación profesional de esta nota. Las instrucciones para el paciente se revisan aparte; el módulo pediátrico existente está disponible como herramienta independiente.": "Documentação profissional desta nota. As instruções para o doente são revistas à parte; o módulo pediátrico existente está disponível como ferramenta independente.",
+  "Abrir módulo pediátrico ambulatorio": "Abrir módulo pediátrico ambulatório",
+  "Revise el destino, el tratamiento y las instrucciones para este paciente. No se generan recomendaciones automáticamente.": "Reveja o destino, o tratamento e as instruções para este doente. Não são geradas recomendações automaticamente.",
+  "Copiar datos revisados de la nota": "Copiar dados revistos da nota",
+  "Revisar y exportar": "Rever e exportar",
+  "{{label}}: introduce un peso finito entre {{minimum}} y {{maximum}} kg, ambos incluidos.": "{{label}}: introduza um peso finito entre {{minimum}} e {{maximum}} kg, ambos incluídos.",
+  "Peso introducido: de {{minimum}} a {{maximum}} kg, ambos incluidos; se conservan los límites propios de cada pauta.": "Peso introduzido: de {{minimum}} a {{maximum}} kg, ambos incluídos; mantêm-se os limites próprios de cada regime.",
+  "El peso debe estar entre 1 y 180 kg, ambos incluidos.": "O peso deve estar entre 1 e 180 kg, ambos incluídos.",
+  "El peso no cumple los límites específicos de esta pauta.": "O peso não cumpre os limites específicos deste regime."
 }
