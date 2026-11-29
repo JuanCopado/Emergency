@@ -15,7 +15,7 @@ import re
 
 from clinical_calculator import calculate as canonical_calculate
 from clinical_note_support import validate_for_analysis,add_report
-from pediatric_numbers import positive
+from pediatric_numbers import finite_number
 from therapeutic_plan_workflow import context_digest,_digest,_sign,_valid_signature
 
 KEYS=("Na","Cl","HCO3")
@@ -99,6 +99,7 @@ def _source_reference(result):
 
 def _limitations(result):
     return ["Calculated arithmetic result, not a laboratory measurement or autonomous interpretation.",
+            "Physiological plausibility and clinical interpretation are not automatically evaluated.",
             "Original sample time not available." if result["source"]["time_label"] is None else "Original sample time label retained verbatim."]
 
 
@@ -144,7 +145,7 @@ def calculate(payload):
         value=supplied[key]
         if not isinstance(value,dict) or set(value)!={"value","unit"} or value["unit"]!="mmol/L":
             raise ValueError("each reviewed value requires explicit mmol/L units")
-        inputs[key]=positive(key,value["value"])
+        inputs[key]=finite_number(key,value["value"])
         row=candidate["fields"][key]
         if row["state"]!="single" or inputs[key]!=row["matches"][0]["value"] or value["unit"]!=row["matches"][0]["unit"]:edited.append(key)
     value,unit=canonical_calculate("anion-gap",inputs)

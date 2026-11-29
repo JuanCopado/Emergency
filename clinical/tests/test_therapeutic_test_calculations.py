@@ -96,8 +96,16 @@ class TestCalculationTests(unittest.TestCase):
         self.assertEqual(code,200)
         code,calculated=dispatch("/api/clinical-note/therapy/tests/calculate",{"note":p["note"],"candidate":result["candidate"],"review":{"confirmed":True}})
         self.assertEqual(code,200);self.assertEqual(calculated["result"]["value"],20)
-        for invalid in (True,"140",0,-1,float("inf")):
+        for invalid in (True,"140",float("inf"),float("nan")):
             with self.assertRaises(ValueError):calculate({"note":p["note"],"candidate":result["candidate"],"review":{"confirmed":True,"values":{
                 "Na":{"value":invalid,"unit":"mmol/L"},"Cl":{"value":100,"unit":"mmol/L"},"HCO3":{"value":20,"unit":"mmol/L"}}}})
+
+    def test_explicit_zero_is_a_number_not_missing_and_uses_canonical_domain(self):
+        p=payload("Na 0 mmol/L\nCl 0 mmol/L\nHCO3 0 mmol/L")
+        c=prepare(p)["candidate"]
+        self.assertTrue(all(row["state"]=="single" for row in c["fields"].values()))
+        calculated=calculate({"note":p["note"],"candidate":c,"review":{"confirmed":True}})
+        self.assertFalse(calculated["blocked"]);self.assertEqual(calculated["result"]["value"],0)
+        self.assertIn("Physiological plausibility",str(calculated["note"]["complementary_tests"]["other"][0]["limitations"]))
 
 if __name__=="__main__":unittest.main()
