@@ -17,7 +17,9 @@ from acute_medication_contracts import regimens
 
 
 def revision():
-    dependencies = [Path(__file__), Path(__file__).with_name("therapeutic_flow_profiles.py")]
+    dependencies = [Path(__file__), *(Path(__file__).with_name(name) for name in (
+        "therapeutic_flow_profiles.py", "infusion_calculator.py", "pediatric_numbers.py",
+        "acute_medication_contracts.py"))]
     return hashlib.sha256(b"\0".join(p.read_bytes() for p in dependencies) + registry_revision().encode()).hexdigest()
 
 
