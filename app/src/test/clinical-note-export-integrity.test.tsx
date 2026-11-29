@@ -64,7 +64,7 @@ describe('Synthetic note export and privacy contracts', () => {
     expect(await screen.findByLabelText(THERAPY_COPY.pt.medications)).toHaveValue('SYNTHETIC_MEDICATION_REGIMEN\n\nPlano sintético preservado');
     await user.click(screen.getByRole('checkbox',{name:THERAPY_COPY.pt.individualized}));
     await user.click(screen.getByRole('checkbox',{name:THERAPY_COPY.pt.safety}));
-    await user.click(screen.getByRole('button',{name:THERAPY_COPY.pt.validate}));
+    await user.click(screen.getByRole('button',{name:THERAPY_COPY.pt.validateChanges}));
     await screen.findByRole('button',{name:THERAPY_COPY.pt.validated});
     await user.click(screen.getByRole('button', { name: 'Exportar' }));
     const label = { json: 'JSON', pdf: 'PDF', docx: 'Word (.docx)' }[format];
