@@ -65,6 +65,9 @@
     "tests:browser-check": "node scripts/check-tests-v144.mjs",
     "discharge:browser-check": "node scripts/check-discharge-v144.mjs",
     "pretherapy:browser-check": "node scripts/picomatch-mitigation.mjs --check",
+    "prefast:browser-check": "node scripts/picomatch-mitigation.mjs --check",
+    "pretests:browser-check": "node scripts/picomatch-mitigation.mjs --check",
+    "predischarge:browser-check": "node scripts/picomatch-mitigation.mjs --check",
     "precorticosteroids:check": "node scripts/picomatch-mitigation.mjs --check"
   },
   "keywords": [],

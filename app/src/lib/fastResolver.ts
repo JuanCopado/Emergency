@@ -95,7 +95,7 @@ function singleDose(text: string): { dose: FastDose | null; conflict: boolean } 
   for (const m of live) {
     const value = Number((m[1] ?? '').replace(',', '.'));
     const amount = /^(?:units?|ui|u)$/.test(m[2] ?? '') ? 'units' : (m[2] === 'ng' ? 'ng' : m[2] === 'mg' ? 'mg' : 'mcg');
-    const per = (m[3] ?? '').replace(/\s+/g, '').replace(/hora|hr$/, 'h');
+    const per = (m[3] ?? '').replace(/\s+/g, '').replace(/(?:hora|hr)$/, 'h');
     if (Number.isFinite(value) && value > 0) doses.set(`${value}|${amount}/${per}`, { value, unit: `${amount}/${per}` });
   }
   return doses.size === 1 ? { dose: [...doses.values()][0] ?? null, conflict: false } : { dose: null, conflict: doses.size > 1 };
