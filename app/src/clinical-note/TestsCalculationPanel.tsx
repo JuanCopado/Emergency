@@ -143,7 +143,7 @@ export default function TestsCalculationPanel(props: TestsCalcProps) {
         </div>;
       })}
       {resolved && resolved.missing.length > 0 && <p className="text-sm text-warn">{c.testsCalcMissingField.replace('{field}', resolved.missing.map(key => fieldName(key, c, f)).join(', '))}</p>}
-      <label className="flex min-h-[44px] items-start gap-3 text-sm"><input className="mt-1" type="checkbox" checked={current.confirmed} onChange={event => patch(base => ({ ...base, confirmed: event.target.checked }))}/><span>{c.testsCalcConfirm}</span></label>
+      <label className="flex min-h-[44px] items-start gap-3 text-sm"><input className="mt-1" type="checkbox" checked={current.confirmed} onChange={event => patch(base => ({ ...base, confirmed: event.target.checked }))}/><span>{calculator === 'anion-gap' ? c.testsCalcConfirm : f.confirm}</span></label>
       {/* Without any physician entry the unique candidates are used as they are; with entries all three values are sent. */}
       <button type="button" className="btn-primary" disabled={!ready} onClick={() => props.onCalculate(resolved?.explicit ? (resolved.resolved as ReviewedTestValues) : undefined)}>{props.busy ? c.preparing : c.testsCalcRun}</button>
     </div>}
@@ -152,7 +152,7 @@ export default function TestsCalculationPanel(props: TestsCalcProps) {
     {props.error && <p role="alert" className="text-sm font-semibold text-danger">{props.error}</p>}
 
     {props.result && <section className="space-y-1 rounded-xl border border-border p-3 text-sm" data-testid="tests-calc-result">
-      <p className="font-semibold">{c.testsCalcResultTitle}: {formatCanonicalNumber(props.result.value, locale)} {props.result.unit}</p>
+      <p className="font-semibold">{props.result.calculator === 'anion-gap' ? c.testsCalcResultTitle : `${f.resultTitle} (${(f.calculators as Record<string, string>)[props.result.calculator] ?? props.result.calculator})`}: {formatCanonicalNumber(props.result.value, locale)} {props.result.unit}</p>
       {props.result.calculator === 'anion-gap'
         ? <p>{c.testsCalcInputs}: Na {formatCanonicalNumber(Number(props.result.inputs.Na), locale)} · Cl {formatCanonicalNumber(Number(props.result.inputs.Cl), locale)} · HCO₃ {formatCanonicalNumber(Number(props.result.inputs.HCO3), locale)} mmol/L</p>
         : <p>{c.testsCalcInputs}: {Object.entries(props.result.inputs).map(([key, value]) => `${fieldName(key, c, f)} ${typeof value === 'number' ? formatCanonicalNumber(value, locale) : ((f.choices as Record<string, string>)[value] ?? value)}`).join(' · ')}</p>}

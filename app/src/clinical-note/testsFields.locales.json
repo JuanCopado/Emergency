@@ -39,7 +39,9 @@
       "": "Selecciona"
     },
     "reviewerOnly": "Lo introduce el médico; no se lee del informe ni se deduce de la nota.",
-    "unit": "unidad"
+    "unit": "unidad",
+    "confirm": "Confirmo que los valores proceden de la misma muestra y que cada unidad es la indicada junto a su campo; los que he introducido yo son correctos.",
+    "resultTitle": "Resultado derivado"
   },
   "en": {
     "calculatorLabel": "Calculation",
@@ -81,7 +83,9 @@
       "": "Select"
     },
     "reviewerOnly": "Entered by the physician; not read from the report nor inferred from the note.",
-    "unit": "unit"
+    "unit": "unit",
+    "confirm": "I confirm the values come from the same sample, each unit is the one shown next to its field, and the values I entered myself are correct.",
+    "resultTitle": "Derived result"
   },
   "pt": {
     "calculatorLabel": "Cálculo",
@@ -123,7 +127,9 @@
       "": "Selecione"
     },
     "reviewerOnly": "Introduzido pelo médico; não é lido do relatório nem deduzido da nota.",
-    "unit": "unidade"
+    "unit": "unidade",
+    "confirm": "Confirmo que os valores provêm da mesma amostra, que cada unidade é a indicada junto ao campo e que os valores que introduzi estão corretos.",
+    "resultTitle": "Resultado derivado"
   },
   "zh": {
     "calculatorLabel": "计算项目",
@@ -165,6 +171,8 @@
       "": "请选择"
     },
     "reviewerOnly": "由医生填写；不从报告读取，也不从记录推断。",
-    "unit": "单位"
+    "unit": "单位",
+    "confirm": "我确认这些数值来自同一份样本，各单位与字段旁所示一致，且我自行填写的数值正确。",
+    "resultTitle": "派生结果"
   }
 }

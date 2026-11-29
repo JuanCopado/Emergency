@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict';
+import { withClinicalApp } from './functional-harness.mjs';
+
+// Real browser journeys of the FAST screen against the real clinical backend (synthetic text only):
+// the existing calculators named by the text open inline, detected data pre-fills only numeric boxes,
+// a written dose reaches the calculator only after explicit confirmation, and no screen touches the FAST URL.
+const report = { journeys: [], errors: [] };
+const fastUrl = (base, text) => `${base}/fast?q=${encodeURIComponent(text)}`;
+
+await withClinicalApp(async ({ page, base, browser }) => {
+  report.browser = browser.version();
+  page.on('pageerror', error => report.errors.push(error.message));
+
+  // 1. Infusion calculator: drug and weight from the text, dose only after confirmation, result from the engine.
+  await page.goto(fastUrl(base, 'perfusion de noradrenalina 70 kg 0.1 mcg/kg/min'));
+  await page.getByTestId('fast-dose').waitFor();
+  await page.getByTestId('fast-inline-calc:norepinephrine').click();
+  const calculator = page.getByTestId('fast-inline-open');
+  await calculator.waitFor();
+  assert.equal(await calculator.locator('input[value="70"]').count() > 0, true, 'weight 70 pre-filled');
+  assert.equal(await calculator.locator('input[value="0.1"]').count(), 0, 'dose not applied before confirmation');
+  await page.getByTestId('fast-dose-confirm').check();
+  await calculator.locator('input[value="0.1"]').first().waitFor();
+  const rate = await calculator.getByTestId('rate-display').innerText();
+  assert.match(rate, /\d/);
+  assert.match(page.url(), /\/fast\?q=/);
+  assert.equal(page.url().includes('weight='), false, 'host URL untouched');
+  report.journeys.push({ id: 'infusion-calculator', dose_confirmed: 'PASS', rate });
+
+  // 2. Accepted acute contract opened inline with the detected weight; confirmations stay unset.
+  await page.goto(fastUrl(base, 'cetoacidosis 70 kg'));
+  await page.getByTestId('fast-acute').waitFor();
+  await page.getByTestId('fast-acute-insulin-dka').click();
+  const acute = page.getByTestId('fast-acute-inline');
+  await acute.waitFor();
+  await acute.locator('[data-field="weight_kg"]').waitFor();
+  const weight = await acute.locator('[data-field="weight_kg"]').inputValue();
+  assert.equal(weight, '70');
+  const confirmations = await acute.locator('select[data-field]').evaluateAll(fields => fields.map(field => field.value));
+  assert.equal(confirmations.every(value => value === ''), true, 'no confirmation pre-filled');
+  report.journeys.push({ id: 'acute-contract', weight_prefilled: 'PASS', confirmations_unset: 'PASS' });
+
+  // 3. Clinical score opened inline from the real catalogue.
+  await page.goto(fastUrl(base, 'calcular CURB-65'));
+  await page.getByTestId('fast-inline-score:curb65').click();
+  const score = page.getByTestId('fast-inline-open');
+  await score.getByRole('heading', { name: 'CURB-65' }).waitFor();
+  assert.equal(await score.locator('[data-field]').count() > 0, true);
+  assert.match(page.url(), /\/fast\?q=/);
+  assert.equal(page.url().includes('score='), false, 'host URL untouched');
+  report.journeys.push({ id: 'clinical-score', inline: 'PASS' });
+
+  // 4. Pediatric catalogue: drug chosen from the text, age in months and weight pre-filled after the physician picks the regimen.
+  await page.goto(fastUrl(base, 'amoxicilina 18 meses 11 kg'));
+  await page.getByTestId('fast-inline-ped:amoxicillin').click();
+  const pediatric = page.getByTestId('fast-inline-open');
+  const regimen = pediatric.getByRole('combobox').nth(1);
+  await regimen.waitFor();
+  const firstRegimen = await regimen.locator('option').evaluateAll(options => options.map(option => option.value).find(Boolean));
+  await regimen.selectOption(firstRegimen);
+  await pediatric.locator('input[value="11"]').first().waitFor();
+  assert.equal(await pediatric.locator('input[value="18"]').count() > 0, true);
+  assert.equal(await pediatric.locator('input[type="checkbox"]:checked').count(), 0, 'no confirmation pre-checked');
+  report.journeys.push({ id: 'pediatric', age_months_and_weight_prefilled: 'PASS' });
+
+  // 5. Aliases in four languages reach the same calculator; drafts stay blocked.
+  for (const text of ['去甲肾上腺素输注', 'perfusão de noradrenalina', 'noradrenaline infusion']) {
+    await page.goto(fastUrl(base, text));
+    await page.getByTestId('fast-inline-calc:norepinephrine').waitFor();
+  }
+  await page.goto(fastUrl(base, 'EAP con disnea'));
+  const blocked = page.getByTestId('fast-family-FAM-09-EAP-ACUTE-PULMONARY-EDEMA');
+  await blocked.waitFor();
+  assert.match(await blocked.innerText(), /FAST_FAMILY_DRAFT_NOT_ADMITTED/);
+  report.journeys.push({ id: 'aliases-and-blocked-drafts', result: 'PASS' });
+
+  assert.deepEqual(report.errors, []);
+});
+
+console.log(JSON.stringify(report, null, 2));

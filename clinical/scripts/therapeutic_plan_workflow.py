@@ -51,8 +51,19 @@ def _issue(note, code, **extra):
     return {"severity": "STOP", "code": code, "message": MESSAGES[code][position], **extra}
 
 
+def _canonical_numbers(value):
+    """A signed value must hash identically after a JavaScript client round trip, which turns 25.0 into 25."""
+    if isinstance(value, float) and value.is_integer() and abs(value) < 2 ** 53:
+        return int(value)
+    if isinstance(value, dict):
+        return {key: _canonical_numbers(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_canonical_numbers(item) for item in value]
+    return value
+
+
 def _json(value):
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    return json.dumps(_canonical_numbers(value), ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
 
 
 def _digest(value):

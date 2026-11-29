@@ -134,6 +134,21 @@ class ConnectedFormulaTests(unittest.TestCase):
         findings=result["note"]["complementary_tests"]["other"][-1]["findings"]
         self.assertIn("QT 400 ms = 0.4 s",findings);self.assertIn("RR = 60 / 60 bpm = 1 s",findings)
 
+    def test_signed_values_survive_a_javascript_client_round_trip(self):
+        def js(value):
+            # JSON.parse/stringify in the browser writes 140.0 as 140.
+            if isinstance(value,float) and value.is_integer():return int(value)
+            if isinstance(value,dict):return {k:js(v) for k,v in value.items()}
+            if isinstance(value,list):return [js(v) for v in value]
+            return value
+        for name in ("anion-gap","albumin-corrected-anion-gap","corrected-calcium"):
+            with self.subTest(calculator=name):
+                request=payload(name);candidate=js(prepare(request)["candidate"])
+                result=calculate({"note":js(request["note"]),"candidate":candidate,"review":{"confirmed":True}})
+                self.assertFalse(result["blocked"],result["issues"])
+                derived=js(result["note"]["complementary_tests"]["other"][-1])
+                self.assertTrue(trusted_calculation(derived))
+
 
 if __name__=="__main__":
     unittest.main()
