@@ -661,11 +661,10 @@
     "confirmed_locked_not_activated_in_runtime": [
       "DEC-ENOX-STEMI-75-RENAL-01",
       "DEC-CAP-DURATION-ATS2025-01",
-      "DEC-PED-CROUP-DEXA-01"
-    ],
-    "pending_owner_explicit_approval": [
+      "DEC-PED-CROUP-DEXA-01",
       "DEC-COLCHICINE-EU-US-01"
-    ]
+    ],
+    "pending_owner_explicit_approval": []
   },
   "reference_reconciliation": {
     "source": "treatment-profile-drafts V2 (Gemini, normalized) checked against clinical/references/coexistence-rules.json and safety-alert-rules-v4.json on 2026-11-29",
@@ -707,7 +706,7 @@
     ],
     "note": "Normalization of short aliases to full identifiers, owner decision references, guard references and the relocated paracetamol sodium discrepancy are taken from V2; bucket labels are kept only as Gemini claims. No rule was created or activated.",
     "v3_inconsistencies_resolved_locally": [
-      "V3 lists DEC-COLCHICINE-EU-US-01 among the confirmed decisions; the owner instruction of this session keeps it pending, so the repository keeps it pending (see owner-decisions-2026-11-29.json).",
+      "V3 lists DEC-COLCHICINE-EU-US-01 among the confirmed decisions; the explicit owner confirmation of 29/11/2026 17:44 UTC now agrees, so colchicine is recorded as confirmed (owner-decisions-2026-11-29.json) and not activated.",
       "V3 still labels CONF-01, CONF-02 and CONF-03 as new drafts, but they already exist in coexistence-rules.json; no duplicate was created.",
       "V3 states \"no repository canon active\" for all 29 references, consistent with the repository: none is active."
     ]

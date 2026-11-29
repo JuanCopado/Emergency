@@ -1,13 +1,14 @@
 {
   "schema_version": "1.0",
   "recorded_on": "2026-11-29",
-  "decision_source": "Mensajes del propietario (Dr. Juan Copado Ceballos) del 29/11/2026: confirmación inicial y corrección prioritaria posterior; texto de las preguntas en owner_decisions_update_20261129_v3.json",
+  "decision_source": "Mensajes del propietario (Dr. Juan Copado Ceballos) del 29/11/2026: confirmación inicial, corrección prioritaria y confirmación explícita de colchicina de las 17:44 UTC; texto de las preguntas en owner_decisions_update_20261129_v3.json",
   "clinical_status": "CLINICALLY_PENDING",
   "release_status": "NO_GO_CLINICAL_RELEASE",
   "do_not_ask_again": [
     "DEC-ENOX-STEMI-75-RENAL-01",
     "DEC-CAP-DURATION-ATS2025-01",
-    "DEC-PED-CROUP-DEXA-01"
+    "DEC-PED-CROUP-DEXA-01",
+    "DEC-COLCHICINE-EU-US-01"
   ],
   "decisions": [
     {
@@ -75,19 +76,42 @@
     },
     {
       "decision_id": "DEC-COLCHICINE-EU-US-01",
-      "response": "PENDIENTE",
-      "approval_status": "NOT_APPROVED_PENDING",
-      "scope": "tx-acute-gout-flare-adult: pauta de colchicina según presentación (1 mg + 0,5 mg UE; 1,2 mg + 0,6 mg EE. UU.)",
+      "scope": "tx-acute-gout-flare-adult, brote agudo de gota en adultos con artritis séptica excluida: pauta condicionada a la presentación pura confirmada, sin asumir stock nacional",
       "primary_reference": "CIMA 78947 y ACR 2020 Gout Guideline",
-      "implementation_status": "NOT_RECORDED_AS_DECIDED",
       "runtime_enabled": false,
-      "activation_gate": "Respuesta explícita del propietario y admisión de tx-acute-gout-flare-adult",
       "approval_provenance_claim": {
         "claimed_by": "owner_4_decisions_locked_and_pt_rcm_20261129.json (Gemini, pack 20261129)",
         "claimed_confirmation_utc": "2026-11-29T17:36:00Z",
-        "status": "NOT_ACCREDITED_PENDING",
+        "status": "SUPERSEDED_BY_EXPLICIT_OWNER_CONFIRMATION_17_44_UTC",
         "note": "The pack states that the owner confirmed it by editing the question; no such confirmation reached this session and the owner instruction of this session keeps colchicine pending. It stays unapproved until the owner accredits it."
-      }
+      },
+      "response": "SÍ (explícito)",
+      "approval_status": "CONFIRMED_BY_OWNER",
+      "confirmed_at_utc": "2026-11-29T17:44:00Z",
+      "confirmation_source": "Mensaje del propietario del 29/11/2026, 17:44 UTC: SÍ EXPLÍCITO; sustituye el estado pendiente",
+      "confirmed_regimens": {
+        "ES_CIMA_78947_0_5mg": "1 mg (2 comp.) al primer signo + 0,5 mg (1 comp.) 1 h después; CIMA admite 0,5-1 mg a 1-2 h",
+        "US_0_6mg": "1,2 mg (2 comp.) + 0,6 mg (1 comp.) a 1 h"
+      },
+      "restrictions_kept": [
+        "Topes CIMA 78947: 2 mg/24 h, 6 mg/4 días (3 mg/4 días en >70 años y en insuficiencia renal), lavado de al menos 3 días.",
+        "Contraindicaciones de 4.3: hipersensibilidad, embarazo, ClCr <30 mL/min o hemodiálisis, insuficiencia hepática grave, trastorno gastrointestinal grave, úlcera gástrica, trastorno cardiaco, discrasia sanguínea y los 14 días posteriores a inhibidores de CYP3A4 o P-gp (el día 14 incluido).",
+        "Lactancia: no administrar (4.6).",
+        "Ranura de CIMA 78947 solo para fraccionar y tragar: prohibido pautar 0,25 mg (3).",
+        "Interacciones de 4.5 y 4.4: macrólidos incluida azitromicina, verapamilo y diltiazem, ciclosporina, estatinas y fibratos, digoxina, pomelo, vitamina B12.",
+        "Colchimax (CIMA 47797) no es monofármaco: alerta anticolinérgica, sin pauta.",
+        "Colquicina AGEPHA 0,5 mg: excluida de la gota aguda (afirmación del paquete, no verificada aquí)."
+      ],
+      "jurisdiction_gates": {
+        "PT": "NOT_EVALUABLE hasta leer directamente el RCM vigente (Infomed med_id=2073); no se extrapola desde España"
+      },
+      "verified_here": {
+        "date": "2026-11-29",
+        "source": "CIMA 78947 (Colchicina SEID 0,5 mg, revisión diciembre 2025), apartados 3, 4.2, 4.3, 4.4, 4.5, 4.6 y 4.8, leídos en la fuente",
+        "local_additions": "Digoxina añadida a las interacciones (apartado 4.4); la insuficiencia renal limita a 3 mg/4 días (apartado 4.2), que el contrato del paquete solo daba para >70 años; frontera de ClCr 50 tratada como moderada por prudencia."
+      },
+      "implementation_status": "RESOLVER_PREPARED_PROFILE_NOT_ADMITTED",
+      "activation_gate": "Admisión de tx-acute-gout-flare-adult por el propietario; la confirmación no activa el perfil ni libera nada"
     },
     {
       "decision_id": "DEC-PED-CROUP-DEXA-01",
@@ -100,10 +124,5 @@
       "indication_rule": "Dexametasona solo cuando esté indicada: no se administra sistemáticamente ante tos perruna aislada sin estridor actual ni antecedente de estridor ni tiraje; leve con estridor (actual o referido) y moderado 0,15 mg/kg VO; grave 0,6 mg/kg VO/IM/IV con techo de 12 mg (indicación del propietario del 29/11/2026; matiz del antecedente de estridor tomado del borrador de Gemini, RCH 2024, no recontrastado)"
     }
   ],
-  "not_decided": [
-    {
-      "decision_id": "DEC-COLCHICINE-EU-US-01",
-      "reason": "Pendiente, no aprobada, por indicación expresa del propietario"
-    }
-  ]
+  "not_decided": []
 }

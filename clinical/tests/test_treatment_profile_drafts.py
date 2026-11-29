@@ -64,11 +64,11 @@ class Drafts(unittest.TestCase):
         self.assertEqual(len(ids), 8)
         self.assertEqual(drafts.load()["reference_reconciliation"]["activated_by_this_reconciliation"], 0)
 
-    def test_colchicine_stays_pending_and_the_three_decisions_stay_locked(self):
+    def test_the_four_confirmed_decisions_stay_locked_and_nothing_is_pending(self):
         boundary = drafts.load()["owner_decisions_boundary"]
-        self.assertEqual(boundary["pending_owner_explicit_approval"], ["DEC-COLCHICINE-EU-US-01"])
+        self.assertEqual(boundary["pending_owner_explicit_approval"], [])
         self.assertEqual(set(boundary["confirmed_locked_not_activated_in_runtime"]),
-                         {"DEC-ENOX-STEMI-75-RENAL-01", "DEC-CAP-DURATION-ATS2025-01", "DEC-PED-CROUP-DEXA-01"})
+                         {"DEC-ENOX-STEMI-75-RENAL-01", "DEC-CAP-DURATION-ATS2025-01", "DEC-PED-CROUP-DEXA-01", "DEC-COLCHICINE-EU-US-01"})
 
     def test_duplicated_reference_is_rejected(self):
         document = copy.deepcopy(drafts.load())
@@ -112,10 +112,10 @@ class IntegratedPack(unittest.TestCase):
         verified = [s["source_id"] for r in EVIDENCE["rules"] for s in r["primary_sources_verbatim"] if s["verified_here"].startswith("2026-11-29")]
         self.assertEqual(sorted(verified), ["CIMA-47131-ES-SULFATE", "CIMA-91119-ES-HCL"])
 
-    def test_v3_delta_keeps_colchicine_pending_and_records_the_stability_criteria_unwired(self):
+    def test_v3_delta_records_the_confirmed_colchicine_provenance_and_the_stability_criteria_unwired(self):
         colchicine = DECISIONS["DEC-COLCHICINE-EU-US-01"]
-        self.assertEqual(colchicine["approval_status"], "NOT_APPROVED_PENDING")
-        self.assertEqual(colchicine["approval_provenance_claim"]["status"], "NOT_ACCREDITED_PENDING")
+        self.assertEqual(colchicine["approval_status"], "CONFIRMED_BY_OWNER")
+        self.assertEqual(colchicine["approval_provenance_claim"]["status"], "SUPERSEDED_BY_EXPLICIT_OWNER_CONFIRMATION_17_44_UTC")
         cap = next(p for p in drafts.load()["profiles"] if p["profile_id"] == "tx-cap-adult")
         self.assertEqual(cap["documentary_stability_criteria"]["status"], "DOCUMENTARY_NOT_WIRED")
         self.assertEqual(cap["documentary_stability_criteria"]["data"]["heart_rate_bpm"], {"operator": "<=", "value": 100})

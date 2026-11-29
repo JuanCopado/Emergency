@@ -75,13 +75,14 @@ class DecisionRecord(unittest.TestCase):
         self.assertEqual(BY_ID["DEC-PED-CROUP-DEXA-01"]["response"], "SÍ (explícito)")
         self.assertEqual(BY_ID["DEC-ENOX-STEMI-75-RENAL-01"]["response"], "EXPLICIT_OWNER_INSTRUCTION_CORRECTED")
 
-    def test_colchicine_pending_not_approved_and_not_asked_again(self):
+    def test_colchicine_is_confirmed_not_pending_and_not_asked_again(self):
         colchicine = BY_ID["DEC-COLCHICINE-EU-US-01"]
-        self.assertEqual(colchicine["response"], "PENDIENTE")
-        self.assertEqual(colchicine["approval_status"], "NOT_APPROVED_PENDING")
-        self.assertEqual(colchicine["implementation_status"], "NOT_RECORDED_AS_DECIDED")
-        self.assertEqual(RECORD["not_decided"][0]["decision_id"], "DEC-COLCHICINE-EU-US-01")
-        self.assertNotIn("DEC-COLCHICINE-EU-US-01", RECORD["do_not_ask_again"])
+        self.assertEqual(colchicine["response"], "S\u00cd (expl\u00edcito)")
+        self.assertEqual(colchicine["approval_status"], "CONFIRMED_BY_OWNER")
+        self.assertIs(colchicine["runtime_enabled"], False)
+        self.assertEqual(RECORD["not_decided"], [])
+        self.assertIn("DEC-COLCHICINE-EU-US-01", RECORD["do_not_ask_again"])
+        self.assertIn("NOT_EVALUABLE", colchicine["jurisdiction_gates"]["PT"])
 
     def test_enoxaparin_record_matches_resolver(self):
         record = BY_ID["DEC-ENOX-STEMI-75-RENAL-01"]
