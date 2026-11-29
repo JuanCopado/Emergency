@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from clinical_note_support import new_note,add_report
+from clinical_note_support import new_note,add_report,validate_for_analysis
 from clinical_note_api import dispatch
 from therapeutic_plan_workflow import export_findings
 from therapeutic_test_calculations import prepare,calculate,trusted_calculation
@@ -106,6 +106,7 @@ class TestCalculationTests(unittest.TestCase):
         self.assertTrue(all(row["state"]=="single" for row in c["fields"].values()))
         calculated=calculate({"note":p["note"],"candidate":c,"review":{"confirmed":True}})
         self.assertFalse(calculated["blocked"]);self.assertEqual(calculated["result"]["value"],0)
+        self.assertFalse(any(i.get("severity")=="STOP" for i in validate_for_analysis(calculated["note"])))
         self.assertIn("Physiological plausibility",str(calculated["note"]["complementary_tests"]["other"][0]["limitations"]))
 
 if __name__=="__main__":unittest.main()

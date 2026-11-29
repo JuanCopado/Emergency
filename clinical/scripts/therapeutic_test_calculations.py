@@ -161,4 +161,7 @@ def calculate(payload):
         privacy_checked=source_report.get("privacy_checked") is True,limitations=_limitations(result))
     report["calculation_provenance"]=deepcopy(result)
     updated["clinician_validation"].update(reviewed=False,reviewed_at=None,changes_made="Reviewed derived calculation added; prior therapeutic context requires review again.")
+    findings=validate_for_analysis(updated)
+    if any(i.get("severity")=="STOP" for i in findings):
+        return {"blocked":True,"issues":findings,"result":None,"note":None}
     return {"blocked":False,"issues":[],"result":result,"note":updated}

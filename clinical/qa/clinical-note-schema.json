@@ -776,16 +776,13 @@
               ],
               "properties": {
                 "Na": {
-                  "type": "number",
-                  "exclusiveMinimum": 0
+                  "type": "number"
                 },
                 "Cl": {
-                  "type": "number",
-                  "exclusiveMinimum": 0
+                  "type": "number"
                 },
                 "HCO3": {
-                  "type": "number",
-                  "exclusiveMinimum": 0
+                  "type": "number"
                 }
               },
               "additionalProperties": false
