@@ -794,7 +794,11 @@
                 "cockcroft-gault",
                 "ckd-epi-2021",
                 "qtc-bazett",
-                "qtc-fridericia"
+                "qtc-fridericia",
+                "free-water-deficit",
+                "bedside-schwartz",
+                "pao2-fio2",
+                "maddrey-formula"
               ]
             },
             "value": {
@@ -810,7 +814,10 @@
                 "mL/min",
                 "mL/min/1.73m2",
                 "s",
-                "ratio"
+                "ratio",
+                "L",
+                "points",
+                "mmHg"
               ]
             },
             "inputs": {
@@ -858,6 +865,27 @@
                 },
                 "sample_type": {
                   "type": "string"
+                },
+                "tbw": {
+                  "type": "number"
+                },
+                "height_cm": {
+                  "type": "number"
+                },
+                "PaO2": {
+                  "type": "number"
+                },
+                "FiO2": {
+                  "type": "number"
+                },
+                "bilirubin": {
+                  "type": "number"
+                },
+                "PT_patient": {
+                  "type": "number"
+                },
+                "PT_control": {
+                  "type": "number"
                 }
               },
               "additionalProperties": false
@@ -912,7 +940,14 @@
                   "age",
                   "weight_kg",
                   "sex",
-                  "sample_type"
+                  "sample_type",
+                  "tbw",
+                  "height_cm",
+                  "PaO2",
+                  "FiO2",
+                  "bilirubin",
+                  "PT_patient",
+                  "PT_control"
                 ]
               },
               "maxItems": 200

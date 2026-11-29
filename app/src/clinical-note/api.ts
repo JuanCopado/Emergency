@@ -153,6 +153,12 @@ function base64ToBlob(content:string,mime:string){
   return new Blob([bytes],{type:mime});
 }
 
+export type DischargeTemplate={template_id:string;label:string;module_ids:string[];suggested:boolean;excluded_line_ids:string[];
+  lines:{line_id:string;field:'instructions'|'follow_up'|'warning_signs';text:string;evidence_path:string}[]};
+export async function getDischargeTemplates(language:'es'|'en'|'pt'|'zh',moduleId:string|null){
+  return postJson<{templates:DischargeTemplate[]}>('/api/clinical-note/discharge/templates',{language,...(moduleId?{module_id:moduleId}:{})});
+}
+
 export type ExportDocument='full'|'professional'|'patient';
 export async function exportClinicalNote(note:ClinicalNotePayload,format:'docx'|'pdf'|'json',document:ExportDocument='full'){
   const body=document==='full'?{note,format}:{note,format,document};

@@ -15,6 +15,7 @@ import { useTextWorkspaceCopy } from '../clinical-note/textWorkspaceCopy';
 import type { NoteField } from '../clinical-note/textStructuring';
 import { useTherapyCopy } from '../clinical-note/therapyCopy';
 import { buildDischargeReportDraft } from '../clinical-note/dischargeDraft';
+import DischargeTemplates, { PLACEHOLDER, type InsertedLine } from '../clinical-note/DischargeTemplates';
 import { hasTherapeuticReceipt, THERAPEUTIC_SECTION_KEYS, therapyContextSnapshot, therapyReviewSnapshot, therapySourceSnapshot } from '../clinical-note/therapeuticReview';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { connectionErrorMessage, effectiveCategoryLabel, excludedContainer, kindSourceMessage, mediaPrivacyMessages, mediaQualityMessages, reviewMessage, uploadError } from '../clinical-note/imageReview';
@@ -340,6 +341,17 @@ function ClinicalNoteEditor(){
    };
  }
 
+ // Lines are appended to the physician's own text and never repeated; nothing already written is overwritten.
+ function insertDischargeLines(lines:InsertedLine[]){
+   const key:Record<InsertedLine['field'],'instructions'|'followUp'|'warningSigns'>={instructions:'instructions',follow_up:'followUp',warning_signs:'warningSigns'};
+   setDischarge(current=>{
+     const next={...current};
+     for(const line of lines){const field=key[line.field];if(!next[field].includes(line.text))next[field]=[next[field].trim(),line.text].filter(Boolean).join('\n');}
+     return next;
+   });
+   touch();
+ }
+ const patientPlaceholders=[discharge.instructions,discharge.followUp,discharge.warningSigns,discharge.treatment].some(text=>PLACEHOLDER.test(text));
  function changeTherapySelection(selection:TherapySelection){setTherapySelection(selection);touch();}
  function changePrivacy(checked:boolean){setPrivacyAck(checked);touch();}
  function changeTherapySection(key:keyof TherapeuticSections,value:string){
@@ -825,6 +837,7 @@ function ClinicalNoteEditor(){
         onInfusion:patch=>{const next=mergeInfusionPatch(infusionInputs,patch);setInfusionInputs(next);void runFlow(flowQuery,therapySelection,next);},
         result:flowResult,stale:flowStale,currentPlan:therapeuticPlan,canApply:flowCanApply,applyReplaces:Boolean(therapeuticPlan),
         onApply:()=>{if(flowResult)applyFlowResult(flowResult);}}}
+      contractPrefill={{...(weightNumber!==null&&!therapyWeightInvalid?{weight_kg:String(weightNumber)}:{}),...(numberOrNull(age)!==null?(ageUnit==='years'?{age_years:String(numberOrNull(age))}:{age_months:String(numberOrNull(age))}):{})}}
       alertsStale={therapyAlertsStale} alertsEdited={therapyAlertsEdited}
       preview={therapyPreview} previewCurrent={previewCurrent} onPreview={()=>void previewExport()}
       selection={therapySelection} catalog={therapyCatalog} catalogError={therapyCatalogError}
@@ -849,6 +862,7 @@ function ClinicalNoteEditor(){
     <Link className="btn-ghost mt-2 inline-flex" to="/pediatrics">{ui('Abrir módulo pediátrico ambulatorio')}</Link>
     <p className="mt-2 text-sm text-muted">{ui('Revise el destino, el tratamiento y las instrucciones para este paciente. No se generan recomendaciones automáticamente.')}</p>
     <p className="mt-2 text-sm font-semibold" role="note" data-testid="discharge-no-promotion">{ui('El tratamiento del episodio no se traslada automáticamente al alta. Una perfusión intravenosa no se convierte en tratamiento domiciliario: indique el tratamiento al alta de forma explícita.')}</p>
+    <DischargeTemplates moduleId={therapeuticPlan?.diagnosis.module_id??null} onInsert={insertDischargeLines}/>
     <div className="mt-4 grid gap-3">{([
       ['report','Informe de alta'],['instructions','Instrucciones para el paciente'],
       ['treatment','Tratamiento al alta'],['followUp','Seguimiento'],['warningSigns','Signos de alarma'],
@@ -866,8 +880,8 @@ function ClinicalNoteEditor(){
    </div><div className="mt-4 flex flex-wrap gap-2"><button disabled={exportBlocked} className="btn-primary" onClick={()=>void doExport('docx')}>Word (.docx)</button><button disabled={exportBlocked} className="btn-primary" onClick={()=>void doExport('pdf')}>PDF</button><button disabled={exportBlocked} className="btn-ghost" onClick={()=>void doExport('json')}>JSON</button></div>
     <div className="mt-4 space-y-2" role="group" aria-label={ui('Documentos de alta (se exportan por separado)')} data-testid="discharge-documents"><p className="text-sm font-semibold">{ui('Documentos de alta (se exportan por separado)')}</p>
      <div className="flex flex-wrap items-center gap-2"><span className="text-sm">{ui('Informe profesional')}</span><button disabled={exportBlocked} className="btn-ghost" data-testid="export-professional-docx" aria-label={`${ui('Informe profesional')} · Word (.docx)`} onClick={()=>void doExport('docx','professional')}>Word (.docx)</button><button disabled={exportBlocked} className="btn-ghost" data-testid="export-professional-pdf" aria-label={`${ui('Informe profesional')} · PDF`} onClick={()=>void doExport('pdf','professional')}>PDF</button></div>
-     <div className="flex flex-wrap items-center gap-2"><span className="text-sm">{ui('Instrucciones para el paciente (documento aparte)')}</span><button disabled={exportBlocked||!discharge.instructions.trim()} className="btn-ghost" data-testid="export-patient-docx" aria-label={`${ui('Instrucciones para el paciente (documento aparte)')} · Word (.docx)`} onClick={()=>void doExport('docx','patient')}>Word (.docx)</button><button disabled={exportBlocked||!discharge.instructions.trim()} className="btn-ghost" data-testid="export-patient-pdf" aria-label={`${ui('Instrucciones para el paciente (documento aparte)')} · PDF`} onClick={()=>void doExport('pdf','patient')}>PDF</button></div>
-     <p className="text-xs text-muted">{ui('El documento del paciente contiene solo el texto que usted escribió en Alta; no se genera ningún contenido clínico.')}</p>{!discharge.instructions.trim()&&<p className="text-xs text-muted" data-testid="patient-document-hint">{ui('Escriba las instrucciones en Alta para habilitar el documento del paciente.')}</p>}</div>{exportBlocked&&<p role="status" className="mt-3 text-sm font-semibold text-danger">{ui("Exportação bloqueada até cumprir privacidade, revisão médica e resolução dos MCDT pendentes.")}</p>}</section>}
+     <div className="flex flex-wrap items-center gap-2"><span className="text-sm">{ui('Instrucciones para el paciente (documento aparte)')}</span><button disabled={exportBlocked||!discharge.instructions.trim()||patientPlaceholders} className="btn-ghost" data-testid="export-patient-docx" aria-label={`${ui('Instrucciones para el paciente (documento aparte)')} · Word (.docx)`} onClick={()=>void doExport('docx','patient')}>Word (.docx)</button><button disabled={exportBlocked||!discharge.instructions.trim()||patientPlaceholders} className="btn-ghost" data-testid="export-patient-pdf" aria-label={`${ui('Instrucciones para el paciente (documento aparte)')} · PDF`} onClick={()=>void doExport('pdf','patient')}>PDF</button></div>
+     <p className="text-xs text-muted">{ui('El documento del paciente contiene solo el texto que usted escribió en Alta; no se genera ningún contenido clínico.')}</p>{patientPlaceholders&&<p role="alert" className="text-xs font-semibold text-danger" data-testid="patient-placeholders">{ui('Hay textos entre corchetes [ ] sin completar en el documento del paciente: complételos o elimínelos para exportarlo.')}</p>}{!discharge.instructions.trim()&&<p className="text-xs text-muted" data-testid="patient-document-hint">{ui('Escriba las instrucciones en Alta para habilitar el documento del paciente.')}</p>}</div>{exportBlocked&&<p role="status" className="mt-3 text-sm font-semibold text-danger">{ui("Exportação bloqueada até cumprir privacidade, revisão médica e resolução dos MCDT pendentes.")}</p>}</section>}
  </>;
 
  return <div className="space-y-4" data-testid="clinical-note-workspace">

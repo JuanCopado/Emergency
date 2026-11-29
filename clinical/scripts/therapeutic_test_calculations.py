@@ -2,7 +2,7 @@
 
 Connected formulas (all from clinical/calculators/registry.json, evaluated by clinical_calculator.calculate):
 anion-gap, albumin-corrected-anion-gap, delta-ratio, corrected-sodium-glucose, corrected-calcium,
-effective-osmolality, calculated-osmolality, winter-pco2, cockcroft-gault, ckd-epi-2021, qtc-bazett, qtc-fridericia.
+effective-osmolality, calculated-osmolality, winter-pco2, cockcroft-gault, ckd-epi-2021, qtc-bazett, qtc-fridericia, free-water-deficit, bedside-schwartz, pao2-fio2, maddrey-formula.
 Input contracts (accepted units, literal zero, reviewer-only fields) are declared in SPECS; the formulas are untouched.
 
 No OCR, clinical inference, unit guessing, remote service or new formula.
@@ -27,9 +27,9 @@ PATTERNS={"Na":r"(?:Na|sodium|sodio)","Cl":r"(?:Cl|chloride|cloro|cloruro)","HCO
     "glucose":r"(?:glucose|glucosa|glicemia|glucemia|glicose|Glu)","albumin":r"(?:albumin|albumina|Alb)",
     "Ca":r"(?:total\s+calcium|calcio\s+total|calcium|calcio|Ca)(?!\s*(?:2\+|\+\+|ioniz|i[oó]nic))",
     "BUN":r"(?:BUN|urea\s+nitrogen|nitr[oó]geno\s+ureico)","Scr":r"(?:creatinine|creatinina|Cr|Scr|SCr)",
-    "QT":r"(?:intervalo\s+QT|QT(?![cC]))","HR":r"(?:HR|FC|heart\s+rate|frecuencia\s+card[ií]aca)"}
+    "PaO2":r"(?:PaO2|pO2\s+arterial)","bilirubin":r"(?:bilirubin|bilirrubina|BT)","QT":r"(?:intervalo\s+QT|QT(?![cC]))","HR":r"(?:HR|FC|heart\s+rate|frecuencia\s+card[ií]aca)"}
 IONIZED_CALCIUM=re.compile(r"(?:ioniz|i[oó]nic|Ca\s*2\+|Ca\s*\+\+|\biCa\b)",re.I)
-_UNIT_ALIASES={"mmol/l":"mmol/L","mg/dl":"mg/dL","g/dl":"g/dL","ms":"ms","bpm":"bpm","lpm":"bpm","/min":"bpm"}
+_UNIT_ALIASES={"mmol/l":"mmol/L","mg/dl":"mg/dL","g/dl":"g/dL","ms":"ms","bpm":"bpm","lpm":"bpm","/min":"bpm","mmhg":"mmHg"}
 SEXES=("female","male");SAMPLES=("arterial","venous")
 
 
@@ -61,6 +61,16 @@ SPECS={
     "compute":lambda x:canonical_calculate("cockcroft-gault",{"age":x["age"],"weight_kg":x["weight_kg"],"Scr_mg_dL":x["Scr"],"sex":x["sex"]}),"notes":[_NOTE_RENAL]},
  "ckd-epi-2021":{"fields":[_f("Scr","mg/dL",nonzero=True),_f("age","years",nonzero=True,pattern=False),_f("sex",kind="choice",options=SEXES,pattern=False)],
     "compute":lambda x:canonical_calculate("ckd-epi-2021",{"age":x["age"],"Scr_mg_dL":x["Scr"],"sex":x["sex"]}),"notes":[_NOTE_RENAL]},
+ "free-water-deficit":{"fields":[_f("Na","mmol/L",nonzero=True),_f("tbw","L",nonzero=True,pattern=False)],"compute":lambda x:canonical_calculate("free-water-deficit",{"TBW_L":x["tbw"],"Na":x["Na"]}),
+    "notes":["Total body water is entered by the reviewer, never estimated. The result does not determine the correction rate, and a sodium of 140 mmol/L or less gives no deficit."]},
+ "bedside-schwartz":{"fields":[_f("Scr","mg/dL",nonzero=True),_f("height_cm","cm",nonzero=True,pattern=False),_f("age","years",nonzero=True,pattern=False)],"compute":lambda x:canonical_calculate("bedside-schwartz",{"height_cm":x["height_cm"],"Scr_mg_dL":x["Scr"]}),
+    "validate":lambda x:None if 1<=x["age"]<=16 else (_ for _ in ()).throw(ValueError("bedside Schwartz is only accepted for ages 1 to 16 years")),
+    "notes":["Pediatric equation (1 to 16 years); height and age are entered by the reviewer. Not valid when kidney function is not in a steady state."]},
+ "pao2-fio2":{"fields":[_f("PaO2","mmHg",nonzero=True),_f("FiO2","fraction",nonzero=True,pattern=False),_f("sample_type",kind="choice",options=("arterial",),pattern=False)],"compute":lambda x:canonical_calculate("pao2-fio2",{"PaO2_mmHg":x["PaO2"],"FiO2_fraction":x["FiO2"]}),
+    "validate":lambda x:None if 0.21<=x["FiO2"]<=1 else (_ for _ in ()).throw(ValueError("FiO2 must be a fraction from 0.21 to 1; a percentage is never converted silently")),
+    "notes":["Requires an arterial sample confirmed by the reviewer; FiO2 is entered as a fraction (0.21 to 1)."]},
+ "maddrey-formula":{"fields":[_f("bilirubin","mg/dL",nonzero=True),_f("PT_patient","s",nonzero=True,pattern=False),_f("PT_control","s",nonzero=True,pattern=False)],"compute":lambda x:canonical_calculate("maddrey-formula",{"PT_patient":x["PT_patient"],"PT_control":x["PT_control"],"bilirubin_mg_dL":x["bilirubin"]}),
+    "notes":["The control prothrombin time must be the one stated by the originating laboratory; it is never assumed."]},
  "qtc-bazett":{"fields":[_f("QT","ms",nonzero=True),_f("HR","bpm",nonzero=True)],"compute":lambda x:canonical_calculate("qtc-bazett",{"QT_s":x["QT"]/1000,"RR_s":60/x["HR"]}),
     "intermediate":lambda x:f"Declared conversions: QT {x['QT']:g} ms = {x['QT']/1000:g} s; RR = 60 / {x['HR']:g} bpm = {60/x['HR']:g} s","notes":["Manual or reviewed ECG measurement only; no automatic reading of an ECG image. A wide QRS limits the standard formula."]},
  "qtc-fridericia":{"fields":[_f("QT","ms",nonzero=True),_f("HR","bpm",nonzero=True)],"compute":lambda x:canonical_calculate("qtc-fridericia",{"QT_s":x["QT"]/1000,"RR_s":60/x["HR"]}),
@@ -221,6 +231,7 @@ def calculate(payload):
         inputs[key]=finite_number(key,value["value"])
         if row_spec["nonzero"] and inputs[key]==0:raise ValueError(f"{key} must not be zero")
         if not row_spec["pattern"] or row["state"]!="single" or inputs[key]!=row["matches"][0]["value"] or value["unit"]!=row["matches"][0]["unit"]:edited.append(key)
+    if spec.get("validate"):spec["validate"](inputs)
     value,unit=spec["compute"](inputs)
     result={"calculator":candidate["calculator"],"value":value,"unit":unit,"inputs":inputs,
         "source":deepcopy(candidate["source"]),"edited_fields":edited,"context_digest":candidate["context_digest"],

@@ -13,7 +13,11 @@
       "cockcroft-gault": "Aclaramiento de creatinina (Cockcroft-Gault)",
       "ckd-epi-2021": "eGFR (CKD-EPI 2021)",
       "qtc-bazett": "QTc (Bazett)",
-      "qtc-fridericia": "QTc (Fridericia)"
+      "qtc-fridericia": "QTc (Fridericia)",
+      "free-water-deficit": "Déficit de agua libre",
+      "bedside-schwartz": "Filtrado pediátrico (Schwartz a pie de cama)",
+      "pao2-fio2": "Cociente PaO₂/FiO₂",
+      "maddrey-formula": "Función discriminante de Maddrey"
     },
     "fields": {
       "Na": "Sodio",
@@ -29,7 +33,14 @@
       "age": "Edad (años)",
       "weight_kg": "Peso (kg), separado de la edad",
       "sex": "Sexo para la fórmula",
-      "sample_type": "Tipo de muestra"
+      "sample_type": "Tipo de muestra",
+      "tbw": "Agua corporal total (L)",
+      "height_cm": "Talla (cm)",
+      "PaO2": "PaO₂",
+      "FiO2": "FiO₂ (fracción 0,21 a 1)",
+      "bilirubin": "Bilirrubina",
+      "PT_patient": "Tiempo de protrombina del paciente (s)",
+      "PT_control": "Tiempo de protrombina control del laboratorio (s)"
     },
     "choices": {
       "female": "Mujer",
@@ -57,7 +68,11 @@
       "cockcroft-gault": "Creatinine clearance (Cockcroft-Gault)",
       "ckd-epi-2021": "eGFR (CKD-EPI 2021)",
       "qtc-bazett": "QTc (Bazett)",
-      "qtc-fridericia": "QTc (Fridericia)"
+      "qtc-fridericia": "QTc (Fridericia)",
+      "free-water-deficit": "Free water deficit",
+      "bedside-schwartz": "Pediatric eGFR (bedside Schwartz)",
+      "pao2-fio2": "PaO₂/FiO₂ ratio",
+      "maddrey-formula": "Maddrey discriminant function"
     },
     "fields": {
       "Na": "Sodium",
@@ -73,7 +88,14 @@
       "age": "Age (years)",
       "weight_kg": "Weight (kg), separate from age",
       "sex": "Sex for the formula",
-      "sample_type": "Sample type"
+      "sample_type": "Sample type",
+      "tbw": "Total body water (L)",
+      "height_cm": "Height (cm)",
+      "PaO2": "PaO₂",
+      "FiO2": "FiO₂ (fraction 0.21 to 1)",
+      "bilirubin": "Bilirubin",
+      "PT_patient": "Patient prothrombin time (s)",
+      "PT_control": "Laboratory control prothrombin time (s)"
     },
     "choices": {
       "female": "Female",
@@ -101,7 +123,11 @@
       "cockcroft-gault": "Clearance de creatinina (Cockcroft-Gault)",
       "ckd-epi-2021": "TFGe (CKD-EPI 2021)",
       "qtc-bazett": "QTc (Bazett)",
-      "qtc-fridericia": "QTc (Fridericia)"
+      "qtc-fridericia": "QTc (Fridericia)",
+      "free-water-deficit": "Défice de água livre",
+      "bedside-schwartz": "Filtrado pediátrico (Schwartz à cabeceira)",
+      "pao2-fio2": "Rácio PaO₂/FiO₂",
+      "maddrey-formula": "Função discriminante de Maddrey"
     },
     "fields": {
       "Na": "Sódio",
@@ -117,7 +143,14 @@
       "age": "Idade (anos)",
       "weight_kg": "Peso (kg), separado da idade",
       "sex": "Sexo para a fórmula",
-      "sample_type": "Tipo de amostra"
+      "sample_type": "Tipo de amostra",
+      "tbw": "Água corporal total (L)",
+      "height_cm": "Altura (cm)",
+      "PaO2": "PaO₂",
+      "FiO2": "FiO₂ (fração 0,21 a 1)",
+      "bilirubin": "Bilirrubina",
+      "PT_patient": "Tempo de protrombina do doente (s)",
+      "PT_control": "Tempo de protrombina controlo do laboratório (s)"
     },
     "choices": {
       "female": "Mulher",
@@ -145,7 +178,11 @@
       "cockcroft-gault": "肌酐清除率（Cockcroft-Gault）",
       "ckd-epi-2021": "eGFR（CKD-EPI 2021）",
       "qtc-bazett": "QTc（Bazett）",
-      "qtc-fridericia": "QTc（Fridericia）"
+      "qtc-fridericia": "QTc（Fridericia）",
+      "free-water-deficit": "自由水缺失量",
+      "bedside-schwartz": "儿童 eGFR（床旁 Schwartz）",
+      "pao2-fio2": "PaO₂/FiO₂ 比值",
+      "maddrey-formula": "Maddrey 判别函数"
     },
     "fields": {
       "Na": "钠",
@@ -161,7 +198,14 @@
       "age": "年龄（岁）",
       "weight_kg": "体重（kg），与年龄分开",
       "sex": "公式所用性别",
-      "sample_type": "样本类型"
+      "sample_type": "样本类型",
+      "tbw": "体内总水量（L）",
+      "height_cm": "身高（cm）",
+      "PaO2": "PaO₂",
+      "FiO2": "FiO₂（0.21 至 1 的分数）",
+      "bilirubin": "胆红素",
+      "PT_patient": "患者凝血酶原时间（s）",
+      "PT_control": "实验室对照凝血酶原时间（s）"
     },
     "choices": {
       "female": "女",

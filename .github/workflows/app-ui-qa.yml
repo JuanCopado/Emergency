@@ -149,6 +149,10 @@ jobs:
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
         run: node scripts/check-tests-v144.mjs
+      - name: Verify discharge templates, placeholders and patient document gate in Chromium
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: node scripts/check-discharge-v144.mjs
       - name: Verify FAST inline calculators, pre-fill and confirmed dose in Chromium
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome

@@ -423,5 +423,6 @@
   "Exploración": "检查",
   "Problemas activos": "活动性问题",
   "Tratamiento durante el episodio (no se traslada al alta)": "本次就诊期间的治疗（不带入出院）",
-  "Destino y seguimiento del plan validado (revise antes de usarlo en el alta)": "已验证方案的去向与随访（用于出院前请复核）"
+  "Destino y seguimiento del plan validado (revise antes de usarlo en el alta)": "已验证方案的去向与随访（用于出院前请复核）",
+  "Hay textos entre corchetes [ ] sin completar en el documento del paciente: complételos o elimínelos para exportarlo.": "患者文件中仍有方括号 [ ] 内的文字未补全：请补全或删除后再导出。"
 }

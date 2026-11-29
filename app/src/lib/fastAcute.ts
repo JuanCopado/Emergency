@@ -1,7 +1,7 @@
 import { localRevisionHeaders } from './individualTransport';
 import { ACUTE_DRUG_ALIASES as DRUG_ALIASES, isCjk } from './fastAliases';
 
-export type AcuteRegimenRef = { id: string; label: string; group: string; group_label: string; drug: string; route: string | null; dose_unit: string | null };
+export type AcuteRegimenRef = { id: string; label: string; group: string; group_label: string; drug: string; route: string | null; dose_unit: string | null; source?: { module?: string } };
 export type AcuteCatalogRef = { source_revision: string; regimens: AcuteRegimenRef[] };
 
 const base = (import.meta.env.VITE_CLINICAL_NOTE_API_BASE ?? '').replace(/\/$/, '');

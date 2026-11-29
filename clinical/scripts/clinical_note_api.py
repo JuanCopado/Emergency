@@ -614,6 +614,9 @@ def dispatch(path, payload):
         )
     if path == "/api/clinical-note/analyze":
         return HTTPStatus.OK, run_diagnostic_support(payload.get("note") or {})
+    if path == "/api/clinical-note/discharge/templates":
+        from discharge_templates import templates
+        return HTTPStatus.OK, templates(payload.get("language", "es"), payload.get("module_id"))
     if path == "/api/clinical-note/therapy/catalog":
         from therapeutic_plan_sources import catalog
         return HTTPStatus.OK, catalog()

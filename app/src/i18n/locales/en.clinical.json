@@ -423,5 +423,6 @@
   "Exploración": "Examination",
   "Problemas activos": "Active problems",
   "Tratamiento durante el episodio (no se traslada al alta)": "Treatment during the episode (not carried over to discharge)",
-  "Destino y seguimiento del plan validado (revise antes de usarlo en el alta)": "Destination and follow-up of the validated plan (review before using it for discharge)"
+  "Destino y seguimiento del plan validado (revise antes de usarlo en el alta)": "Destination and follow-up of the validated plan (review before using it for discharge)",
+  "Hay textos entre corchetes [ ] sin completar en el documento del paciente: complételos o elimínelos para exportarlo.": "The patient document still has bracketed texts [ ] to complete: complete or remove them to export it."
 }

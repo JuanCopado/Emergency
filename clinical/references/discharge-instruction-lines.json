@@ -1,0 +1,213 @@
+{
+  "schema": "emergency.discharge-instruction-lines.v1",
+  "policy": {
+    "source": "Lines proposed by Gemini (discharge_patient_instructions_v1.json), kept only where the repository canon states the same content; every line re-checks its evidence text at runtime and is dropped when it no longer matches.",
+    "never_inferred": "dose, duration, commercial product, appointment, time windows and symptom thresholds are never written by the template; the physician enters them",
+    "automatic_discharge_allowed": false,
+    "iv_to_home_conversion_forbidden": true
+  },
+  "templates": [
+    {
+      "template_id": "disch-anaphylaxis-post-observation",
+      "module_ids": [
+        "anaphylaxis"
+      ],
+      "label": {
+        "es": "Anafilaxia resuelta tras observación",
+        "en": "Anaphylaxis resolved after observation",
+        "pt": "Anafilaxia resolvida após observação",
+        "zh": "观察后缓解的过敏性休克"
+      },
+      "lines": [
+        {
+          "line_id": "ana-autoinjectors",
+          "field": "instructions",
+          "evidence": {
+            "path": "clinical/modules/infection-respiratory.md",
+            "section": "anaphylaxis",
+            "contains": [
+              "two appropriate adrenaline auto-injectors with training when indicated"
+            ]
+          },
+          "text": {
+            "es": "Lleve dos autoinyectores de adrenalina adecuados; el médico confirmará la prescripción y le enseñará a usarlos cuando esté indicado.",
+            "en": "Carry two suitable adrenaline auto-injectors; the physician will confirm the prescription and train you to use them when indicated.",
+            "pt": "Leve consigo dois autoinjetores de adrenalina adequados; o médico confirmará a prescrição e ensinará a usá-los quando indicado.",
+            "zh": "请随身携带两支合适的肾上腺素自动注射器；医生会在需要时确认处方并教您使用。"
+          }
+        },
+        {
+          "line_id": "ana-trigger",
+          "field": "instructions",
+          "evidence": {
+            "path": "clinical/modules/infection-respiratory.md",
+            "section": "anaphylaxis",
+            "contains": [
+              "trigger avoidance"
+            ]
+          },
+          "text": {
+            "es": "Evite el desencadenante de la reacción.",
+            "en": "Avoid the trigger of the reaction.",
+            "pt": "Evite o desencadeante da reação.",
+            "zh": "避免引发此次反应的诱因。"
+          }
+        },
+        {
+          "line_id": "ana-written-advice",
+          "field": "instructions",
+          "evidence": {
+            "path": "clinical/modules/infection-respiratory.md",
+            "section": "anaphylaxis",
+            "contains": [
+              "written recurrence/emergency advice"
+            ]
+          },
+          "text": {
+            "es": "Conserve las indicaciones escritas sobre qué hacer si la reacción reaparece o hay una emergencia.",
+            "en": "Keep the written advice on what to do if the reaction recurs or in an emergency.",
+            "pt": "Guarde as indicações escritas sobre o que fazer se a reação reaparecer ou em caso de emergência.",
+            "zh": "请保存关于反应复发或紧急情况时该怎么做的书面说明。"
+          }
+        },
+        {
+          "line_id": "ana-allergy-referral",
+          "field": "follow_up",
+          "evidence": {
+            "path": "clinical/modules/infection-respiratory.md",
+            "section": "anaphylaxis",
+            "contains": [
+              "specialist allergy referral"
+            ]
+          },
+          "text": {
+            "es": "Derivación a Alergología: [fecha o circuito de cita: lo confirma el médico].",
+            "en": "Referral to allergy specialists: [date or appointment route: confirmed by the physician].",
+            "pt": "Referenciação a Alergologia: [data ou circuito de marcação: confirmado pelo médico].",
+            "zh": "转诊至过敏专科：[日期或预约方式：由医生确认]。"
+          }
+        }
+      ]
+    },
+    {
+      "template_id": "disch-pediatric-fever-pain",
+      "module_ids": [],
+      "label": {
+        "es": "Fiebre o dolor en pediatría (paracetamol)",
+        "en": "Pediatric fever or pain (paracetamol)",
+        "pt": "Febre ou dor em pediatria (paracetamol)",
+        "zh": "儿童发热或疼痛（对乙酰氨基酚）"
+      },
+      "lines": [
+        {
+          "line_id": "fever-no-duplicate-paracetamol",
+          "field": "instructions",
+          "evidence": {
+            "path": "clinical/qa/pediatric-outpatient-medications.json",
+            "contains": [
+              "Avoid all other paracetamol/acetaminophen-containing products."
+            ]
+          },
+          "text": {
+            "es": "Evite cualquier otro producto que contenga paracetamol.",
+            "en": "Avoid any other product containing paracetamol.",
+            "pt": "Evite qualquer outro produto que contenha paracetamol.",
+            "zh": "避免使用任何其他含对乙酰氨基酚的产品。"
+          }
+        },
+        {
+          "line_id": "fever-administration",
+          "field": "instructions",
+          "evidence": {
+            "path": "clinical/qa/pediatric-outpatient-medications.json",
+            "contains": [
+              "May be taken with or without food. Shake suspension."
+            ]
+          },
+          "text": {
+            "es": "Puede tomarse con o sin comida; agite la suspensión antes de usarla. Dosis y duración: [las confirma el médico].",
+            "en": "It may be taken with or without food; shake the suspension before use. Dose and duration: [confirmed by the physician].",
+            "pt": "Pode ser tomado com ou sem comida; agite a suspensão antes de usar. Dose e duração: [confirmadas pelo médico].",
+            "zh": "可与食物同服或空腹服用；使用前摇匀混悬液。剂量和疗程：[由医生确认]。"
+          }
+        },
+        {
+          "line_id": "fever-infant-under-3-months",
+          "field": "warning_signs",
+          "evidence": {
+            "path": "clinical/qa/pediatric-outpatient-medications.json",
+            "contains": [
+              "fever in an infant under 3 months requires age-specific febrile-infant assessment"
+            ]
+          },
+          "text": {
+            "es": "La fiebre en un lactante menor de 3 meses requiere valoración médica específica del lactante febril: no se trata solo en casa.",
+            "en": "Fever in an infant under 3 months needs specific medical assessment of the febrile infant: it is not managed at home alone.",
+            "pt": "A febre num lactente com menos de 3 meses requer avaliação médica específica do lactente febril: não se trata só em casa.",
+            "zh": "3 个月以下婴儿发热需要医生进行专门评估：不能仅在家处理。"
+          }
+        }
+      ]
+    },
+    {
+      "template_id": "disch-pediatric-gastroenteritis",
+      "module_ids": [],
+      "label": {
+        "es": "Gastroenteritis aguda en pediatría",
+        "en": "Acute pediatric gastroenteritis",
+        "pt": "Gastroenterite aguda em pediatria",
+        "zh": "儿童急性胃肠炎"
+      },
+      "lines": [
+        {
+          "line_id": "gastro-ors",
+          "field": "instructions",
+          "evidence": {
+            "path": "clinical/modules/special-populations.md",
+            "contains": [
+              "low-osmolarity ORS"
+            ]
+          },
+          "text": {
+            "es": "La base del tratamiento es la solución de rehidratación oral de baja osmolaridad. Cantidad y duración: [las confirma el médico].",
+            "en": "The basis of treatment is low-osmolarity oral rehydration solution. Amount and duration: [confirmed by the physician].",
+            "pt": "A base do tratamento é a solução de reidratação oral de baixa osmolaridade. Quantidade e duração: [confirmadas pelo médico].",
+            "zh": "治疗的基础是低渗口服补液盐。用量和疗程：[由医生确认]。"
+          }
+        },
+        {
+          "line_id": "gastro-ondansetron-adjunct",
+          "field": "instructions",
+          "evidence": {
+            "path": "clinical/modules/special-populations.md",
+            "contains": [
+              "Ondansetron is an adjunct to rehydration, not a replacement for it"
+            ]
+          },
+          "text": {
+            "es": "Si se ha pautado ondansetrón, es un complemento de la rehidratación y no la sustituye.",
+            "en": "If ondansetron was prescribed, it is an adjunct to rehydration and does not replace it.",
+            "pt": "Se foi prescrito ondansetrona, é um complemento da reidratação e não a substitui.",
+            "zh": "如已开具昂丹司琼，它只是补液的辅助药物，不能替代补液。"
+          }
+        },
+        {
+          "line_id": "gastro-bilious-vomiting",
+          "field": "warning_signs",
+          "evidence": {
+            "path": "clinical/modules/special-populations.md",
+            "contains": [
+              "does not make bilious vomiting or another red-flag diagnosis benign"
+            ]
+          },
+          "text": {
+            "es": "Vómitos biliosos (verdes) u otros signos de alarma: consulte de inmediato; el ondansetrón no los vuelve benignos.",
+            "en": "Bilious (green) vomiting or other warning signs: seek care immediately; ondansetron does not make them benign.",
+            "pt": "Vómitos biliosos (verdes) ou outros sinais de alarme: consulte de imediato; a ondansetrona não os torna benignos.",
+            "zh": "胆汁性（绿色）呕吐或其他警示症状：请立即就诊；昂丹司琼不会使其变得无害。"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -80,6 +80,36 @@ class ConnectedFormulaTests(unittest.TestCase):
         request,prepared,result=run("winter-pco2",values)
         self.assertEqual(result["result"]["value"],38.0);self.assertEqual(result["result"]["inputs"]["sample_type"],"venous")
 
+    def test_additional_formulas_with_reviewer_entered_inputs(self):
+        text=TEXT+"\nPaO2 90 mmHg"
+        cases=[("free-water-deficit",{"tbw":{"value":42,"unit":"L"}},canonical("free-water-deficit",{"TBW_L":42,"Na":140})),
+               ("bedside-schwartz",{"height_cm":{"value":120,"unit":"cm"},"age":{"value":8,"unit":"years"}},canonical("bedside-schwartz",{"height_cm":120,"Scr_mg_dL":1.2})),
+               ("pao2-fio2",{"FiO2":{"value":0.4,"unit":"fraction"},"sample_type":{"value":"arterial","unit":None}},canonical("pao2-fio2",{"PaO2_mmHg":90,"FiO2_fraction":0.4})),
+               ("maddrey-formula",{"PT_patient":{"value":24,"unit":"s"},"PT_control":{"value":12,"unit":"s"}},canonical("maddrey-formula",{"PT_patient":24,"PT_control":12,"bilirubin_mg_dL":5}))]
+        text=text+"\nBilirrubina 5 mg/dL"
+        for name,extra,expected in cases:
+            with self.subTest(calculator=name):
+                request=payload(name,text);prepared=prepare(request)
+                fields=prepared["candidate"]["fields"]
+                values={k:(extra[k] if k in extra else {"value":row["matches"][0]["value"],"unit":row["matches"][0]["unit"]}) for k,row in fields.items()}
+                result=calculate({"note":request["note"],"candidate":prepared["candidate"],"review":{"confirmed":True,"values":values}})
+                self.assertFalse(result["blocked"],result["issues"])
+                self.assertEqual((result["result"]["value"],result["result"]["unit"]),expected)
+                self.assertTrue(trusted_calculation(result["note"]["complementary_tests"]["other"][-1]))
+
+    def test_age_range_fio2_fraction_and_sample_type_guards(self):
+        text=TEXT+"\nPaO2 90 mmHg"
+        def attempt(name,extra):
+            request=payload(name,text);prepared=prepare(request);fields=prepared["candidate"]["fields"]
+            values={k:(extra[k] if k in extra else {"value":row["matches"][0]["value"],"unit":row["matches"][0]["unit"]}) for k,row in fields.items()}
+            return calculate({"note":request["note"],"candidate":prepared["candidate"],"review":{"confirmed":True,"values":values}})
+        with self.assertRaises(ValueError):
+            attempt("bedside-schwartz",{"height_cm":{"value":120,"unit":"cm"},"age":{"value":30,"unit":"years"}})
+        with self.assertRaises(ValueError):
+            attempt("pao2-fio2",{"FiO2":{"value":40,"unit":"fraction"},"sample_type":{"value":"arterial","unit":None}})
+        with self.assertRaises(ValueError):
+            attempt("pao2-fio2",{"FiO2":{"value":0.4,"unit":"fraction"},"sample_type":{"value":"venous","unit":None}})
+
     def test_units_are_never_converted_or_guessed(self):
         text=TEXT.replace("Glucose 500 mg/dL","Glucose 27.7 mmol/L")
         prepared=prepare(payload("corrected-sodium-glucose",text))

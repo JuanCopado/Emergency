@@ -1,0 +1,34 @@
+{
+  "es": {
+    "title": "Contratos aceptados para este diagnóstico",
+    "lead": "Vinculados por el canon a este módulo; se abren con la calculadora existente y sus confirmaciones. No sustituyen la validación de la pauta.",
+    "prefill": "Edad y peso del caso solo precargan las casillas numéricas; las confirmaciones quedan sin marcar.",
+    "open": "Calcular aquí",
+    "close": "Cerrar",
+    "full": "Abrir completa"
+  },
+  "en": {
+    "title": "Accepted contracts for this diagnosis",
+    "lead": "Bound by the canon to this module; they open in the existing calculator with its confirmations. They do not replace validation of the regimen.",
+    "prefill": "The case's age and weight only pre-fill the numeric boxes; confirmations stay unchecked.",
+    "open": "Calculate here",
+    "close": "Close",
+    "full": "Open full screen"
+  },
+  "pt": {
+    "title": "Contratos aceites para este diagnóstico",
+    "lead": "Ligados pelo cânone a este módulo; abrem-se na calculadora existente com as suas confirmações. Não substituem a validação do esquema.",
+    "prefill": "A idade e o peso do caso só preenchem as caixas numéricas; as confirmações ficam por marcar.",
+    "open": "Calcular aqui",
+    "close": "Fechar",
+    "full": "Abrir completa"
+  },
+  "zh": {
+    "title": "本诊断的已接受合约",
+    "lead": "由规范绑定到此模块；在现有计算器中打开并保留其确认项。不替代对方案的验证。",
+    "prefill": "病例的年龄和体重仅预填数值框；确认项保持未勾选。",
+    "open": "在此计算",
+    "close": "关闭",
+    "full": "打开完整页面"
+  }
+}
