@@ -24,6 +24,7 @@ beforeEach(() => {
   vi.spyOn(api, 'getTherapyCatalog').mockResolvedValue({ modules: [{ id: 'synthetic-module', title: 'SYNTHETIC_REFERENCE', populations: ['adult','pediatric'], source_language: 'original' }] });
   vi.spyOn(api, 'generateTherapeuticFlow').mockImplementation(async request => flowResponse(request));
   vi.spyOn(api, 'validateTherapeuticPlan').mockResolvedValue({ blocked: false, issues: [], review: syntheticTherapeuticReview() });
+  vi.spyOn(api, 'previewTherapeuticFlow').mockResolvedValue({ blocked: false, reviewed: false, issues: [], sections: [], text: 'SYNTHETIC_SERVER_PREVIEW' });
   vi.spyOn(api, 'preflightClinicalNote').mockResolvedValue({ blocked: false, findings: [] });
   vi.spyOn(api, 'exportClinicalNote').mockResolvedValue({ filename: 'synthetic.pdf', blob: new Blob(['SYNTHETIC'], { type: 'application/pdf' }) });
   vi.spyOn(api, 'downloadBlob').mockImplementation(() => {});
@@ -116,6 +117,8 @@ describe('Exact therapeutic plan review', () => {
     const request = vi.mocked(api.generateTherapeuticFlow).mock.calls[0]![0];
     expect(request.note.encounter.age).toEqual({ years: null, months: 8 });
     expect(request.context).toEqual({ weight_kg: 8.2, allergies_reviewed: true });
+    // Only what the physician recorded: reviewed allergies with none listed, medication not recorded (never a negative).
+    expect(request.facts).toMatchObject({ allergy_status: 'reviewed_none', medication_status: 'unknown' });
     expect(screen.getByText('Pediatría')).toBeInTheDocument();
     change('Peso (kg)', '9');
     expect(screen.getByText(THERAPY_COPY.es.sourceChanged)).toBeInTheDocument();
@@ -263,6 +266,33 @@ describe('Exact therapeutic plan review', () => {
     expect(screen.getByRole('button',{name:/^Validar (pauta|cambios)$/})).toBeDisabled();
     expect(screen.getByRole('alert')).toHaveTextContent('STOP');
     expect(api.validateTherapeuticPlan).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows the server preview as recorded, marks it obsolete after an edit and does not allow copying the obsolete text', async () => {
+    await openPlan(); await generate();
+    const details = screen.getByTestId('therapy-preview') as HTMLDetailsElement;
+    details.open = true;
+    fireEvent(details, new Event('toggle'));
+    await waitFor(() => expect(screen.getByTestId('therapy-preview-text').textContent).toBe('SYNTHETIC_SERVER_PREVIEW'));
+    expect(screen.getByTestId('therapy-preview-state')).toHaveTextContent(THERAPY_COPY.es.previewPending);
+    expect(screen.getByRole('button', { name: THERAPY_COPY.es.previewCopy })).toBeEnabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Editar pauta' }));
+    change('Monitorización', 'SYNTHETIC_EDIT_AFTER_PREVIEW');
+    expect(screen.getByText(THERAPY_COPY.es.previewStale)).toBeInTheDocument();
+    expect(screen.getByTestId('therapy-preview-text').textContent).toBe('SYNTHETIC_SERVER_PREVIEW');
+    expect(screen.getByRole('button', { name: THERAPY_COPY.es.previewCopy })).toBeDisabled();
+  });
+
+  it('rejects a non-canonical isoprenaline amount visibly and never sends the preparation facts', async () => {
+    await openPlan();
+    change('Consulta o petición', 'perfusión de isoprenalina, BAV completo, 80 años');
+    change('Cantidad (mg)', '2,5');
+    expect(screen.getByText(THERAPY_COPY.es.prepInvalid)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Consultar' }));
+    await waitFor(() => expect(api.generateTherapeuticFlow).toHaveBeenCalledTimes(1));
+    const request = vi.mocked(api.generateTherapeuticFlow).mock.calls[0]![0];
+    expect(request.facts?.infusion_preparation).toBeUndefined();
+    expect(request.intent.query).toBe('perfusión de isoprenalina, BAV completo, 80 años');
   });
 
   it.each(['es','en','pt','zh'] as const)('provides a complete %s interface without changing canonical source text', async lang => {

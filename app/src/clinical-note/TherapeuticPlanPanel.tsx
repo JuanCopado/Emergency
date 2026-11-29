@@ -2,12 +2,15 @@ import { Link } from 'react-router-dom';
 import { THERAPEUTIC_SECTION_KEYS } from './therapeuticReview';
 import { useTherapyCopy } from './therapyCopy';
 import type { TherapeuticConfirmations, TherapeuticPlan, TherapeuticSections, TherapyCatalogEntry, TherapySelection } from './types';
-import TherapeuticFlowPanel, { alertAffectsSection, completenessText, FlowAlertList, type FlowControls } from './TherapeuticFlowPanel';
+import TherapeuticFlowPanel, { alertAffectsSection, completenessText, FlowAlertList, FlowTests, type FlowControls } from './TherapeuticFlowPanel';
+
+/** Server preview of the note, bound to the note snapshot it was requested for. `reviewed` is set only by the server. */
+export type TherapyPreview = { revision: number; snapshot: string; text: string; reviewed: boolean; blocked: boolean; issues: string[]; error?: string };
 
 type Props = {
   flow: FlowControls;
   alertsStale: boolean;
-  exportPreview: string | null; exportPreviewCurrent: boolean; onExportPreview: () => void;
+  preview: TherapyPreview | null; previewCurrent: boolean; onPreview: () => void;
   selection: TherapySelection; catalog: TherapyCatalogEntry[]; catalogError: boolean;
   onSelection: (selection: TherapySelection) => void;
   weight: string; weightInvalid: boolean; onWeight: (value: string) => void;
@@ -74,17 +77,24 @@ export default function TherapeuticPlanPanel(props: Props) {
       {props.needsRegeneration && <p role="status" className="rounded-xl border border-danger p-3 text-sm font-semibold text-danger">{c.sourceChanged}</p>}
       {props.alertsStale && <p role="status" data-testid="therapy-alerts-stale" className="rounded-xl border border-warn p-3 text-sm font-semibold text-warn">{c.alertsStaleBanner}</p>}
       {summaryAlerts.length > 0 && <div className="space-y-2"><FlowAlertList alerts={summaryAlerts} c={c} stale={props.alertsStale}/></div>}
+      <FlowTests tests={plan?.flow?.tests ?? []} c={c}/>
       <div className="space-y-4">{THERAPEUTIC_SECTION_KEYS.map(key => <div key={key} className="space-y-2">
         <label className="block"><span className="label">{c[key]}</span><textarea className={`input min-h-28 ${!props.editing ? 'bg-surface-2' : ''}`} readOnly={!props.editing} value={props.plan!.sections[key]} onChange={event => props.onSection(key, event.target.value)}/></label>
         <FlowAlertList alerts={alerts.filter(alert => alertAffectsSection(alert, key))} c={c} compact stale={props.alertsStale}/>
       </div>)}</div>
-      <details className="rounded-xl border border-border p-3" data-testid="therapy-preview" onToggle={event => { if ((event.currentTarget as HTMLDetailsElement).open) props.onExportPreview(); }}>
+      <details className="rounded-xl border border-border p-3" data-testid="therapy-preview" onToggle={event => { if ((event.currentTarget as HTMLDetailsElement).open) props.onPreview(); }}>
         <summary className="cursor-pointer font-semibold">{c.previewTitle}</summary>
-        <p className="mt-2 text-sm">{props.reviewValid ? c.previewValidated : c.previewPending}</p>
+        {/* The text is the server's own output (the same note-to-sections source as Word/PDF). The client never composes it. */}
+        <p className="mt-2 text-sm font-semibold" data-testid="therapy-preview-state">{props.preview?.reviewed ? c.previewValidated : c.previewPending}</p>
         <p className="mt-1 text-sm text-muted">{c.previewHelp}</p>
-        {props.exportPreview === null ? <p className="mt-2 text-sm text-muted">{c.previewNone}</p>
-          : props.exportPreviewCurrent ? <pre className="mt-3 max-h-96 overflow-auto whitespace-pre-wrap break-words font-mono text-xs" data-testid="therapy-preview-text">{props.exportPreview}</pre>
-          : <p role="status" className="mt-2 text-sm font-semibold text-warn">{c.previewStale}</p>}
+        {!props.preview && <p className="mt-2 text-sm text-muted">{c.previewNone}</p>}
+        {props.preview?.error && <p role="alert" className="mt-2 text-sm font-semibold text-danger">{props.preview.error}</p>}
+        {props.preview && !props.preview.error && <div className="mt-3 space-y-2">
+          {props.preview.blocked && <ul className="space-y-1 text-sm text-danger">{props.preview.issues.map((issue, index) => <li key={index}>{issue}</li>)}</ul>}
+          {!props.previewCurrent && <p role="status" className="text-sm font-semibold text-warn">{c.previewStale}</p>}
+          <pre className={`max-h-96 overflow-auto whitespace-pre-wrap break-words font-mono text-xs ${props.previewCurrent ? '' : 'opacity-60'}`} data-testid="therapy-preview-text" data-current={props.previewCurrent || undefined}>{props.preview.text}</pre>
+          <button type="button" className="btn-ghost" disabled={!props.previewCurrent || !props.preview.text} onClick={() => { void navigator.clipboard?.writeText(props.preview!.text).catch(() => undefined); }}>{c.previewCopy}</button>
+        </div>}
       </details>
       <button type="button" className="btn-ghost" onClick={props.onEdit} disabled={props.editing}>{c.edit}</button>
       <div className="space-y-3 rounded-xl border border-border p-3">

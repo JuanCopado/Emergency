@@ -1,18 +1,24 @@
 import type { FlowAlert, FlowFacts, TherapeuticFlow, TherapeuticFlowRequest, TherapeuticFlowResponse, TherapeuticPlan, TherapySelection } from './types';
 import { useTherapyCopy } from './therapyCopy';
 import { THERAPEUTIC_SECTION_KEYS } from './therapeuticReview';
+import { formatCanonicalNumber, parseDecimal } from '../lib/format';
+import { useFormat } from '../lib/useFormat';
 
 export type FlowDiagnosisStatus = 'established' | 'hypothesis';
 /** Physician-entered isoprenaline preparation (A06). Empty by default; nothing is pre-verified. */
 export type FlowPrep = { amount_mg: string; final_volume_ml: string; diluent: string; product_reference: string; product_verified: boolean; compatibility_verified: boolean };
 export const EMPTY_FLOW_PREP: FlowPrep = { amount_mg: '', final_volume_ml: '', diluent: '', product_reference: '', product_verified: false, compatibility_verified: false };
-/** Facts are sent only when the preparation is complete; a partial form stays pending on the server side. */
-export function flowPrepFacts(prep: FlowPrep): FlowFacts | undefined {
-  const amount = Number(prep.amount_mg.trim());
-  const volume = Number(prep.final_volume_ml.trim());
-  if (!prep.amount_mg.trim() || !prep.final_volume_ml.trim() || !prep.diluent.trim() || !prep.product_reference.trim()) return undefined;
-  if (!Number.isFinite(amount) || amount <= 0 || !Number.isFinite(volume) || volume <= 0) return undefined;
-  return { infusion_preparation: { drug: 'isoprenaline', amount_mg: amount, final_volume_ml: volume, diluent: prep.diluent.trim(), product_reference: prep.product_reference.trim(), product_verified: prep.product_verified, compatibility_verified: prep.compatibility_verified } };
+export type FlowPrepCheck = { facts: FlowFacts | undefined; invalid: { amount: boolean; volume: boolean } };
+/** Canonical decimal parsing (project rule: decimal point, finite, positive). Invalid entries are reported, never coerced to NaN. */
+export function flowPrepCheck(prep: FlowPrep): FlowPrepCheck {
+  const amountText = prep.amount_mg.trim();
+  const volumeText = prep.final_volume_ml.trim();
+  const amount = amountText ? parseDecimal(amountText) : null;
+  const volume = volumeText ? parseDecimal(volumeText) : null;
+  const invalid = { amount: Boolean(amountText) && !(amount !== null && amount > 0), volume: Boolean(volumeText) && !(volume !== null && volume > 0) };
+  // Facts are sent only when every field is complete and valid; a partial form stays pending on the server side.
+  if (invalid.amount || invalid.volume || amount === null || volume === null || !prep.diluent.trim() || !prep.product_reference.trim()) return { facts: undefined, invalid };
+  return { facts: { infusion_preparation: { drug: 'isoprenaline', amount_mg: amount, final_volume_ml: volume, diluent: prep.diluent.trim(), product_reference: prep.product_reference.trim(), product_verified: prep.product_verified, compatibility_verified: prep.compatibility_verified } }, invalid };
 }
 /** A response is kept as a proposal until applied; `snapshot` binds it to the request sent and `selection` to its diagnosis state. */
 export type FlowResult = { query: string; response: TherapeuticFlowResponse; request: TherapeuticFlowRequest; snapshot: string; selection: TherapySelection };
@@ -101,7 +107,26 @@ function sourceUpdateText(state: 'monitor_not_available' | 'publication_detected
   return c.srcIncorporated;
 }
 
-function FlowSummary({ flow, c, sources }: { flow: TherapeuticFlow; c: Copy; sources: string[] }) {
+/** Registered tests, shown as recorded: no reinterpretation, no numeric extraction, not a note attestation. */
+export function FlowTests({ tests, c }: { tests: NonNullable<TherapeuticFlow['tests']>; c: Copy }) {
+  if (!tests.length) return null;
+  return <section className="space-y-2 text-sm" aria-label={c.testsTitle} data-testid="flow-tests">
+    <h4 className="font-semibold">{c.testsTitle}</h4>
+    <p className="text-muted">{c.testsNoReinterpretation}</p>
+    <ul className="space-y-2">{tests.map(test => <li key={`${test.bucket}-${test.index}`} className="rounded-xl border border-border p-3" data-testid="flow-test" data-review-state={test.review_state}>
+      <p className="font-semibold">{test.kind}{test.time_label ? ` · ${test.time_label}` : ''}</p>
+      <p className="text-xs text-muted">{test.provenance}{test.source_reference ? ` · ${c.alertSource}: ${test.source_reference}` : ''}</p>
+      <p className="mt-1">{test.review_state === 'recorded_acceptance' ? c.testsRecordedAcceptance : c.testsPendingReview} · {c.testsNumericNotPerformed} · {c.testsNotFinalAttestation}</p>
+      {test.content.official_report && <p className="mt-1"><span className="font-semibold">{c.testsOfficialReport}:</span> <span className="whitespace-pre-wrap">{test.content.official_report}</span></p>}
+      {test.content.ai_interpretation && <p className="mt-1"><span className="font-semibold">{c.testsAiInterpretation}:</span> <span className="whitespace-pre-wrap">{test.content.ai_interpretation}</span></p>}
+      {test.content.findings && <p className="mt-1"><span className="font-semibold">{c.testsFindings}:</span> <span className="whitespace-pre-wrap">{test.content.findings}</span></p>}
+      {test.content.impression && <p className="mt-1"><span className="font-semibold">{c.testsImpression}:</span> <span className="whitespace-pre-wrap">{test.content.impression}</span></p>}
+      {test.content.limitations.length > 0 && <div className="mt-1"><p className="font-semibold">{c.testsLimitations}:</p><ul className="list-disc pl-5">{test.content.limitations.map((line, index) => <li key={index}>{line}</li>)}</ul></div>}
+    </li>)}</ul>
+  </section>;
+}
+
+function FlowSummary({ flow, c, sources, locale }: { flow: TherapeuticFlow; c: Copy; sources: string[]; locale: string }) {
   const { recognized } = flow;
   const infusion = flow.infusion;
   return <div className="space-y-2 text-sm">
@@ -110,8 +135,8 @@ function FlowSummary({ flow, c, sources }: { flow: TherapeuticFlow; c: Copy; sou
     {recognized.unknown_drug_request && <p role="alert" className="font-semibold text-danger">{c.flowUnknownDrug}</p>}
     {infusion && <div className="space-y-1 rounded-xl border border-border p-3" data-testid="flow-infusion">
       <p className="font-semibold">{c.infusionTitle}</p>
-      <p>{c.infusionDose}: <strong>{infusion.dose_mcg_min} mcg/min</strong> · {c.infusionConcentration}: {infusion.concentration_mcg_ml} mcg/mL · {c.infusionRate}: <strong>{infusion.rate_ml_h} mL/h</strong></p>
-      <p>{c.infusionPreparation}: {infusion.preparation.amount_mg} mg en {infusion.preparation.final_volume_ml} mL de {infusion.preparation.diluent} · {infusion.preparation.product_reference} · {infusion.preparation.product_verified ? c.prepVerifiedYes : c.prepVerifiedNo} · {infusion.preparation.compatibility_verified ? c.prepCompatYes : c.prepCompatNo}</p>
+      <p>{c.infusionDose}: <strong>{formatCanonicalNumber(infusion.dose_mcg_min, locale)} mcg/min</strong> · {c.infusionConcentration}: {formatCanonicalNumber(infusion.concentration_mcg_ml, locale)} mcg/mL · {c.infusionRate}: <strong>{formatCanonicalNumber(infusion.rate_ml_h, locale)} mL/h</strong></p>
+      <p>{c.infusionPreparation}: {formatCanonicalNumber(infusion.preparation.amount_mg, locale)} mg en {formatCanonicalNumber(infusion.preparation.final_volume_ml, locale)} mL de {infusion.preparation.diluent} · {infusion.preparation.product_reference} · {infusion.preparation.product_verified ? c.prepVerifiedYes : c.prepVerifiedNo} · {infusion.preparation.compatibility_verified ? c.prepCompatYes : c.prepCompatNo}</p>
       <p>{infusion.weight_required ? c.infusionWeightRequired : c.infusionNoWeight} · {infusion.scope}</p>
       {sources.length > 0 && <p className="text-xs text-muted">{c.alertSource}: {sources.join(', ')}</p>}
     </div>}
@@ -123,7 +148,9 @@ function FlowSummary({ flow, c, sources }: { flow: TherapeuticFlow; c: Copy; sou
 
 export default function TherapeuticFlowPanel(props: FlowControls) {
   const c = useTherapyCopy();
+  const { locale } = useFormat();
   const result = props.result;
+  const prepInvalid = flowPrepCheck(props.prep).invalid;
   return <section aria-labelledby="flow-title" className="space-y-3 rounded-xl border border-border p-3" data-testid="therapy-flow">
     <h3 id="flow-title" className="font-semibold">{c.flowTitle}</h3>
     <form className="flex flex-wrap items-end gap-2" onSubmit={event => { event.preventDefault(); if (props.canRun && !props.busy) props.onRun(); }}>
@@ -138,8 +165,8 @@ export default function TherapeuticFlowPanel(props: FlowControls) {
       <legend className="label">{c.prepTitle}</legend>
       <p className="text-muted">{c.prepHelp}</p>
       <div className="grid gap-2 sm:grid-cols-2">
-        <label><span className="label">{c.prepAmount}</span><input className="input" inputMode="decimal" lang="en" value={props.prep.amount_mg} onChange={event => props.onPrep({ ...props.prep, amount_mg: event.target.value })}/></label>
-        <label><span className="label">{c.prepVolume}</span><input className="input" inputMode="decimal" lang="en" value={props.prep.final_volume_ml} onChange={event => props.onPrep({ ...props.prep, final_volume_ml: event.target.value })}/></label>
+        <label><span className="label">{c.prepAmount}</span><input className="input" inputMode="decimal" lang="en" aria-invalid={prepInvalid.amount || undefined} value={props.prep.amount_mg} onChange={event => props.onPrep({ ...props.prep, amount_mg: event.target.value })}/>{prepInvalid.amount && <span role="alert" className="mt-1 block text-sm text-danger">{c.prepInvalid}</span>}</label>
+        <label><span className="label">{c.prepVolume}</span><input className="input" inputMode="decimal" lang="en" aria-invalid={prepInvalid.volume || undefined} value={props.prep.final_volume_ml} onChange={event => props.onPrep({ ...props.prep, final_volume_ml: event.target.value })}/>{prepInvalid.volume && <span role="alert" className="mt-1 block text-sm text-danger">{c.prepInvalid}</span>}</label>
         <label><span className="label">{c.prepDiluent}</span><input className="input" value={props.prep.diluent} onChange={event => props.onPrep({ ...props.prep, diluent: event.target.value })}/></label>
         <label><span className="label">{c.prepProduct}</span><input className="input" value={props.prep.product_reference} onChange={event => props.onPrep({ ...props.prep, product_reference: event.target.value })}/></label>
       </div>
@@ -148,9 +175,10 @@ export default function TherapeuticFlowPanel(props: FlowControls) {
     </fieldset>}
     {props.stale && <p role="status" className="rounded-xl border border-warn p-3 text-sm font-semibold text-warn">{c.flowStale}</p>}
     {result && <div className="space-y-3" data-testid="flow-result">
-      <FlowSummary flow={result.response.flow} c={c} sources={(result.response.plan?.source_refs ?? []).map(source => source.module_id)}/>
+      <FlowSummary flow={result.response.flow} c={c} locale={locale} sources={(result.response.plan?.source_refs ?? []).map(source => source.module_id)}/>
       {result.response.blocked && <ul className="space-y-1 text-sm text-danger">{result.response.issues.map((issue, index) => <li key={`${issue.code}-${index}`}>{issue.message}</li>)}</ul>}
       <FlowAlertList alerts={result.response.flow.alerts ?? []} c={c}/>
+      <FlowTests tests={result.response.flow.tests ?? []} c={c}/>
       {result.response.plan && !result.response.blocked && <div className="space-y-2 rounded-xl border border-border p-3 text-sm">
         {props.currentPlan && <PlanDiff current={props.currentPlan} proposed={result.response.plan} c={c}/>}
         <p>{props.applyReplaces ? c.flowApplyReplaces : c.flowApplyHelp}</p>
