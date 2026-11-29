@@ -1,13 +1,17 @@
 // Integration of PR114 transport failures with PR116's typed review refusals.
 import { afterEach, expect, it, vi } from 'vitest';
-import { ClinicalApiResponseError, exportClinicalNote, suggestTherapeuticPlan, validateTherapeuticPlan } from '../clinical-note/api';
-import type { ClinicalNotePayload } from '../clinical-note/types';
+import { calculateReviewedTest, ClinicalApiResponseError, exportClinicalNote, generateTherapeuticFlow, prepareTestCalculation, previewTherapeuticFlow, suggestTherapeuticPlan, validateTherapeuticPlan } from '../clinical-note/api';
+import type { ClinicalNotePayload, TestCalculationCandidate, TestReportReference, TherapeuticFlowRequest } from '../clinical-note/types';
 
 const note = {} as ClinicalNotePayload;
 const operations = [
   ['suggest', () => suggestTherapeuticPlan(note, { label: 'Synthetic QA', module_id: null, selection: 'manual' }, { weight_kg: null, allergies_reviewed: true })],
   ['validate', () => validateTherapeuticPlan(note, { individualized: true, medication_safety_reviewed: true })],
   ['export', () => exportClinicalNote(note, 'json')],
+  ['flow', () => generateTherapeuticFlow({} as TherapeuticFlowRequest)],
+  ['preview', () => previewTherapeuticFlow(note)],
+  ['tests prepare', () => prepareTestCalculation(note, {} as TestReportReference)],
+  ['tests calculate', () => calculateReviewedTest(note, {} as TestCalculationCandidate, { confirmed: true })],
 ] as const;
 afterEach(() => vi.unstubAllGlobals());
 
