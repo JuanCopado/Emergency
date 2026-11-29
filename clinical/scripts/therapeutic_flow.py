@@ -225,8 +225,11 @@ def generate(payload):
                 raise ValueError("invalid clinical parameter provenance")
         if fact["state"]=="confirmed" and (fact["value"] is None or not fact["source"]):
             raise ValueError("confirmed parameter requires value and provenance")
-    if not isinstance(intent, dict) or set(intent) - {"query", "diagnosis"}:
+    if not isinstance(intent, dict) or set(intent) - {"query", "diagnosis", "diagnosis_status", "diagnosis_origin"}:
         raise ValueError("invalid flow intent")
+    if (not isinstance(intent.get("diagnosis_status","hypothesis"),str) or intent.get("diagnosis_status","hypothesis") not in {"established","hypothesis"}
+            or not isinstance(intent.get("diagnosis_origin","direct"),str) or intent.get("diagnosis_origin","direct") not in {"direct","episode"}):
+        raise ValueError("invalid explicit diagnosis confirmation")
     entities = recognize(intent.get("query", ""))
     note_issues = validate_for_analysis(note)
     if any(i.get("severity") == "STOP" for i in note_issues):
@@ -242,7 +245,7 @@ def generate(payload):
     if diagnosis is None and entities["diagnosis"]:
         # Parsing is not physician confirmation. A FAST reference may show the
         # requested condition, but must remain a reference until established.
-        diagnosis = {**entities["diagnosis"], "status": "hypothesis", "origin": "direct"}
+        diagnosis = {**entities["diagnosis"], "status": intent.get("diagnosis_status","hypothesis"), "origin": intent.get("diagnosis_origin","direct")}
     if (not isinstance(diagnosis, dict) or set(diagnosis) != {"label", "module_id", "status", "origin"}
             or not isinstance(diagnosis["label"], str) or not 0 < len(diagnosis["label"].strip()) <= 200
             or not isinstance(diagnosis["module_id"], str) or not re.fullmatch(r"[a-z0-9][a-z0-9:-]{0,100}", diagnosis["module_id"])
@@ -252,6 +255,8 @@ def generate(payload):
         return {"blocked": True, "issues": [{"code": "FLOW_DIAGNOSIS_REQUIRED", "severity": "REVIEW", "message": "Establish or select the intended diagnosis; an unrecognized drug is not substituted."}], "plan": None, "flow": {"recognized": entities, "completeness": "reference"}}
     if entities["unknown_drug_request"]:
         return {"blocked": True, "issues": [{"code": "FLOW_DRUG_UNRECOGNIZED", "severity": "REVIEW", "message": "The requested drug has no recognized flow contract; no alternative medicine was selected."}], "plan": None, "flow": {"recognized": entities, "completeness": "partial_coverage"}}
+    if ("diagnosis_status" in intent and intent["diagnosis_status"]!=diagnosis["status"]) or ("diagnosis_origin" in intent and intent["diagnosis_origin"]!=diagnosis["origin"]):
+        raise ValueError("explicit diagnosis confirmation conflicts with selection")
     if entities["diagnosis"] and entities["diagnosis"]["module_id"] != diagnosis["module_id"]:
         raise ValueError("query diagnosis conflicts with selected diagnosis")
     if entities["age_years"] is not None:

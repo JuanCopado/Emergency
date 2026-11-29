@@ -63,6 +63,16 @@ class TherapeuticFlowTests(unittest.TestCase):
         self.assertNotEqual(direct["flow"]["diagnosis"]["origin"], later["flow"]["diagnosis"]["origin"])
         self.assertEqual(direct["flow"]["completeness"], "partial_coverage")
 
+    def test_fast_explicit_diagnosis_status_survives_without_catalog_selection(self):
+        for status,expected in (("established","partial_coverage"),("hypothesis","reference")):
+            r=request();r["intent"]={"query":"perfusión de isoprenalina, BAV completo, 80 años","diagnosis_status":status,"diagnosis_origin":"direct"}
+            result=generate(r)
+            self.assertFalse(result["blocked"],result.get("issues"))
+            self.assertEqual(result["flow"]["diagnosis"]["status"],status)
+            self.assertEqual(result["flow"]["completeness"],expected)
+        r["intent"].pop("diagnosis_status")
+        self.assertEqual(generate(r)["flow"]["diagnosis"]["status"],"hypothesis")
+
     def test_isoprenaline_keeps_real_clinical_preparation_gap_open(self):
         r = request("adult-arrhythmias");r["intent"]["query"] = "perfusión de isoprenalina, BAV completo, 80 años"
         result = generate(r)

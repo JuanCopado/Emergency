@@ -116,7 +116,7 @@ export type TherapeuticFlow = {
   missing?:{code:string;field:string;message:string}[];alerts?:FlowAlert[];
   source_updates?:{state:'monitor_not_available'|'publication_detected'|'change_reviewed'|'incorporated';module_id:string;message:string;source_id?:string;source_version?:string|null;event_date?:string|null;scope?:string|null;record_status?:string;record_sha256?:string;queue_path?:string;queue_sha256?:string;requires_review?:boolean;event_id?:string}[];
 };
-export type TherapeuticFlowRequest = {note:ClinicalNotePayload;intent:{query?:string;diagnosis?:FlowDiagnosis};context:TherapyContext;facts?:FlowFacts};
+export type TherapeuticFlowRequest = {note:ClinicalNotePayload;intent:{query?:string;diagnosis?:FlowDiagnosis;diagnosis_status?:'established'|'hypothesis';diagnosis_origin?:'direct'|'episode'};context:TherapyContext;facts?:FlowFacts};
 export type TherapeuticFlowResponse = {blocked:boolean;issues:TherapyIssue[];plan:TherapeuticPlan|null;flow:TherapeuticFlow;context_note?:ClinicalNotePayload};
 export type TherapeuticReview = {
   status: 'validated';
