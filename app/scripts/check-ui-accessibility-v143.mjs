@@ -27,8 +27,8 @@ try {
   assert.equal(await page.evaluate(() => document.activeElement?.textContent), 'Nota clínica');
   await page.keyboard.press('Enter');
   await page.getByLabel('Idade', { exact: true }).waitFor();
-  for (const [tab, field] of [['Exame','Exploração'],['Problemas','Problemas'],['Plano','Plano médico']]) {
-    const button = page.getByRole('button', { name: tab, exact: true });
+  for (const [tab, field, testId] of [['Exame','Exploração'],['Problemas','Problemas'],['Tratamiento y plan','Plano médico','note-tab-plan']]) {
+    const button = testId ? page.getByTestId(testId) : page.getByRole('button', { name: tab, exact: true });
     await button.focus(); await page.keyboard.press('Enter');
     assert.equal(await page.getByLabel(field, { exact: true }).count(), 1);
     report.keyboard.push({ tab, field, result: 'PASS' });

@@ -26,12 +26,22 @@ function ReviewIcon({ valid }: { valid: boolean }) {
 export default function TherapeuticPlanPanel(props: Props) {
   const c = useTherapyCopy();
   const currentModuleKnown = props.catalog.some(entry => entry.id === props.selection.module_id);
-  return <section className="card space-y-4 p-4 sm:p-5" aria-labelledby="therapy-title" data-testid="therapeutic-plan-panel">
+  const plan = props.plan;
+  const completedSections = plan ? THERAPEUTIC_SECTION_KEYS.filter(key => plan.sections[key].trim()).length : 0;
+  return <section id="treatment" className="card space-y-4 p-4 sm:p-5" aria-labelledby="therapy-title" data-testid="therapeutic-plan-panel">
     <div className="flex flex-wrap items-start justify-between gap-3">
       <h2 id="therapy-title" className="text-lg font-bold">{c.title}</h2>
       <span role="status" aria-live="polite" data-testid="therapy-review-state" className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold ${props.reviewValid ? 'border-ok text-ok' : 'border-danger text-danger'}`}>
         <ReviewIcon valid={props.reviewValid}/>{props.reviewValid ? c.reviewed : c.pending}
       </span>
+    </div>
+    <div role="note" aria-label={c.summaryTitle} className="space-y-2 rounded-xl border border-border bg-surface-2 p-3 text-sm" data-testid="therapy-scope-summary">
+      <h3 className="font-semibold">{c.summaryTitle}</h3>
+      <p>{props.plan ? c.summaryPlan : c.summaryReference}</p>
+      <p>{c.summarySelection}</p>
+      {props.plan && <p data-testid="therapy-section-progress">{c.summarySections.replace('{count}', String(completedSections))}</p>}
+      {props.plan && <p className="break-all text-xs text-muted">{c.sourceRevision}: <code>{props.plan.source_revision}</code></p>}
+      <p className="text-muted">{c.summarySafety}</p>
     </div>
     <div className="grid gap-3 sm:grid-cols-2">
       <label><span className="label">{c.diagnosis}</span><input className="input" value={props.selection.label} onChange={event => props.onSelection({ ...props.selection, label: event.target.value, selection: 'manual' })}/></label>

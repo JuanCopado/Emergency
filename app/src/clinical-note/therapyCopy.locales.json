@@ -48,7 +48,15 @@
     "errorCatalog": "No se pudieron cargar las referencias. Puedes indicar la patología manualmente.",
     "ageUnit": "Unidad de edad",
     "years": "Años",
-    "months": "Meses"
+    "months": "Meses",
+    "navigationTreatment": "Tratamiento y plan",
+    "summaryTitle": "Alcance de la pauta",
+    "summaryReference": "Consulta y preparación; todavía no hay pauta preparada.",
+    "summaryPlan": "Plan parcial de la referencia elegida, limitado a este caso y esta versión.",
+    "summarySelection": "Una selección de catálogo o hipótesis no confirma un diagnóstico.",
+    "summarySections": "{count}/5 secciones con texto; esto no acredita una pauta completa.",
+    "summarySafety": "Este resumen no evalúa interacciones. Se mantienen la revisión y los bloqueos de seguridad.",
+    "sourceRevision": "Versión de la fuente"
   },
   "en": {
     "title": "Therapeutic plan",
@@ -99,7 +107,15 @@
     "errorCatalog": "References could not be loaded. You can enter the condition manually.",
     "ageUnit": "Age unit",
     "years": "Years",
-    "months": "Months"
+    "months": "Months",
+    "navigationTreatment": "Treatment and plan",
+    "summaryTitle": "Treatment scope",
+    "summaryReference": "Reference and preparation; no treatment plan has been prepared yet.",
+    "summaryPlan": "Partial plan from the selected reference, limited to this case and version.",
+    "summarySelection": "A catalogue selection or hypothesis does not confirm a diagnosis.",
+    "summarySections": "{count}/5 sections contain text; this does not establish a complete plan.",
+    "summarySafety": "This summary does not assess interactions. Review and safety blocks remain in place.",
+    "sourceRevision": "Source version"
   },
   "pt": {
     "title": "Plano terapêutico",
@@ -150,7 +166,15 @@
     "errorCatalog": "Não foi possível carregar as referências. Pode introduzir a patologia manualmente.",
     "ageUnit": "Unidade da idade",
     "years": "Anos",
-    "months": "Meses"
+    "months": "Meses",
+    "navigationTreatment": "Tratamento e plano",
+    "summaryTitle": "Âmbito da pauta",
+    "summaryReference": "Consulta e preparação; ainda não há pauta preparada.",
+    "summaryPlan": "Plano parcial da referência escolhida, limitado a este caso e a esta versão.",
+    "summarySelection": "Uma seleção do catálogo ou hipótese não confirma um diagnóstico.",
+    "summarySections": "{count}/5 secções com texto; isto não comprova uma pauta completa.",
+    "summarySafety": "Este resumo não avalia interações. Mantêm-se a revisão e os bloqueios de segurança.",
+    "sourceRevision": "Versão da fonte"
   },
   "zh": {
     "title": "治疗方案",
@@ -201,6 +225,14 @@
     "errorCatalog": "无法加载参考资料。您可以手动输入疾病。",
     "ageUnit": "年龄单位",
     "years": "岁",
-    "months": "月"
+    "months": "月",
+    "navigationTreatment": "治疗与计划",
+    "summaryTitle": "治疗方案范围",
+    "summaryReference": "参考与准备；尚未生成治疗方案。",
+    "summaryPlan": "基于所选参考资料的部分方案，仅适用于本病例和当前版本。",
+    "summarySelection": "选择目录项目或假设并不能确认诊断。",
+    "summarySections": "{count}/5 个部分包含文字；这不代表方案完整。",
+    "summarySafety": "此摘要不评估相互作用。审核和安全限制仍然有效。",
+    "sourceRevision": "来源版本"
   }
 }
