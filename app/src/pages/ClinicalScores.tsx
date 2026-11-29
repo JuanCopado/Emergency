@@ -30,7 +30,7 @@ export default function ClinicalScores() {
   const [error,setError] = useState('');
   const [sourceError,setSourceError] = useState(false);
   const [busy,setBusy] = useState(false);
-  const [mode,setMode] = useState<'manual'|'document'>('manual');
+  const [mode,setMode] = useState<'manual'|'document'>(() => params.get('mode') === 'document' ? 'document' : 'manual');
   const [resetId,setResetId] = useState(0);
   const serial = useRef(0);
   const resultRef = useRef<HTMLElement>(null);
