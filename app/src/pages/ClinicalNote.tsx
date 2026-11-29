@@ -838,6 +838,7 @@ function ClinicalNoteEditor(){
     <p className="mt-2 text-sm text-muted">{ui('Documentación profesional de esta nota. Las instrucciones para el paciente se revisan aparte; el módulo pediátrico existente está disponible como herramienta independiente.')}</p>
     <Link className="btn-ghost mt-2 inline-flex" to="/pediatrics">{ui('Abrir módulo pediátrico ambulatorio')}</Link>
     <p className="mt-2 text-sm text-muted">{ui('Revise el destino, el tratamiento y las instrucciones para este paciente. No se generan recomendaciones automáticamente.')}</p>
+    <p className="mt-2 text-sm font-semibold" role="note" data-testid="discharge-no-promotion">{ui('El tratamiento del episodio no se traslada automáticamente al alta. Una perfusión intravenosa no se convierte en tratamiento domiciliario: indique el tratamiento al alta de forma explícita.')}</p>
     <div className="mt-4 grid gap-3">{([
       ['report','Informe de alta'],['instructions','Instrucciones para el paciente'],
       ['treatment','Tratamiento al alta'],['followUp','Seguimiento'],['warningSigns','Signos de alarma'],
