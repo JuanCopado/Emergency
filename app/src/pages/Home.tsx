@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Icon, type IconName } from '../components/Icon';
@@ -18,8 +18,26 @@ export default function Home() {
   const [searchParams] = useSearchParams();
   const clinicalMinimal = searchParams.get('design') === 'clinical-minimal';
   const [q, setQ] = useState('');
+  const searchInput = useRef<HTMLInputElement>(null);
+  const composing = useRef(false);
+  const clearSearch = () => {
+    setQ('');
+    searchInput.current?.focus();
+  };
+  const onSearchKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    // IME uses Enter/Escape to confirm or cancel a candidate, not to navigate.
+    if (composing.current || e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) {
+      if (e.key === 'Enter') e.preventDefault();
+      return;
+    }
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      clearSearch();
+    }
+  };
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
+    if (composing.current) return;
     navigate(q.trim() ? `/drugs?q=${encodeURIComponent(q.trim())}` : '/drugs');
   };
   return (
@@ -30,9 +48,9 @@ export default function Home() {
             <span className="font-bold">{t('nav.clinicalNote')}</span>
             <span className="text-xs opacity-75">{cover.noteHint}</span>
           </Link>
-          <Link to="/calculator" data-testid="quick-calculator" className="flex min-h-[104px] flex-col justify-between rounded-2xl border border-border bg-surface-2 p-4 transition hover:border-primary">
-            <span className="font-bold">{t('nav.calculator')}</span>
-            <span className="text-xs text-muted">{cover.calcHint}</span>
+          <Link to="/calculator" data-testid="quick-calculator" aria-label={t('home.openCalculator')} aria-describedby="quick-calculator-hint" className="flex min-h-[104px] flex-col justify-between rounded-2xl border border-border bg-surface-2 p-4 transition hover:border-primary">
+            <span className="font-bold">{t('home.openCalculator')}</span>
+            <span id="quick-calculator-hint" className="text-xs text-muted">{cover.calcHint}</span>
           </Link>
           <Link to="/drugs" data-testid="quick-drugs" className="flex min-h-[104px] flex-col justify-between rounded-2xl border border-border bg-surface-2 p-4 transition hover:border-primary">
             <span className="font-bold">{t('nav.drugs')}</span>
@@ -60,30 +78,36 @@ export default function Home() {
             </h1>
             <p className="mt-2 max-w-2xl text-muted sm:text-lg">{t('home.subtitle')}</p>
           </>}
-          <form role="search" onSubmit={onSubmit} className="mt-5 flex max-w-2xl gap-2">
+          <p id="home-search-hint" className="mt-5 text-sm text-muted">{t('search.hint')}</p>
+          <form role="search" aria-label={t('search.label')} onSubmit={onSubmit} className="mt-5 flex max-w-2xl gap-2">
             <label htmlFor="home-search" className="sr-only">
               {t('search.label')}
             </label>
-            <div className="relative flex-1">
+            <div className="relative min-w-0 flex-1">
               <Icon name="search" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
               <input
                 id="home-search"
+                ref={searchInput}
                 type="search"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
+                onCompositionStart={() => { composing.current = true; }}
+                onCompositionEnd={() => { composing.current = false; }}
+                onKeyDown={onSearchKeyDown}
+                aria-describedby="home-search-hint"
                 placeholder={t('search.placeholder')}
                 className="input pl-10"
                 autoComplete="off"
               />
             </div>
+            {q.length > 0 && <button type="button" onClick={clearSearch} className="btn-ghost min-w-[44px]" aria-label={t('search.clear')}>
+              <Icon name="x" size={18} />
+            </button>}
             <button type="submit" className="btn-primary">
               {t('search.submit')}
             </button>
           </form>
           <div className="mt-5 flex flex-wrap gap-2">
-            <Link to="/calculator" className="btn-primary">
-              <Icon name="calc" size={18} /> {t('home.openCalculator')}
-            </Link>
             <Link to="/drugs" className="btn-ghost">
               <Icon name="pill" size={18} /> {t('home.browseDrugs', { count: drugs.length })}
             </Link>
