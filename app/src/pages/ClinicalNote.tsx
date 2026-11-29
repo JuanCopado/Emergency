@@ -76,7 +76,7 @@ function CandidateHeading({ candidate }: { candidate: DiagnosticCandidate }) {
 
 const tabs:[NoteTab,string][]=[
  ['text','Texto livre'],['history','História'],['exam','Exame'],['mcdt','MCDT'],['problems','Problemas'],
- ['diagnostic','Apoio diagnóstico'],['plan','Plano'],['export','Exportar'],
+ ['diagnostic','Apoio diagnóstico'],['plan','Plano'],['discharge','Alta'],['export','Exportar'],
 ];
 const mcdtKinds=['Analítica','Gasometria','ECG','Rx','TC/RM','Ecografia/POCUS','Microbiologia','Pele/ferida','Outro'];
 const kindMap:Record<string,string>={
@@ -208,6 +208,7 @@ function ClinicalNoteEditor(){
    }).catch(()=>{if(active.current) setTherapyCatalogError(true);});
  },[tab,therapyCatalogRequested]);
  const [mcdt,setMcdt]=useNoteDraftField('mcdt'); const [privacyAck,setPrivacyAck]=useNoteDraftField('privacyAck');
+ const [discharge,setDischarge]=useNoteDraftField('discharge');
  const [draftKind,setDraftKind]=useNoteDraftField('draftKind'); const [draftName,setDraftName]=useNoteDraftField('draftName');
  const [draftOfficial,setDraftOfficial]=useNoteDraftField('draftOfficial'); const [draftAi,setDraftAi]=useNoteDraftField('draftAi');
  const [uploadName,setUploadName]=useNoteDraftField('uploadName'); const [apiBusy,setApiBusy]=useState(false);
@@ -227,7 +228,7 @@ function ClinicalNoteEditor(){
  // Only exact source strings returned by the service avoid the local free-text
  // heuristic. Edits are scanned normally; the server re-verifies source/token.
  const therapyTextToScreen=therapeuticPlan?THERAPEUTIC_SECTION_KEYS.filter(key=>!therapySourceUnchanged||therapeuticPlan.sections[key]!==therapyOriginalSections?.[key]).map(key=>therapeuticPlan.sections[key]):[];
- const freeText=[origin,chief,hpi,pmh,meds,allergies,exam,problems,plan,therapySelection.label,workspaceText,workspaceFinal,
+ const freeText=[origin,chief,hpi,pmh,meds,allergies,exam,problems,plan,...Object.values(discharge),therapySelection.label,workspaceText,workspaceFinal,
    ...therapyTextToScreen,
    ...allAccepted.flatMap(x=>[x.official_report||'',x.ai_interpretation||'',x.findings||'',x.impression||'']),
    ...mcdt.flatMap(x=>[x.official,x.ai,x.findings,x.impression])].join('\n');
@@ -295,6 +296,7 @@ function ClinicalNoteEditor(){
    const years=numberOrNull(age);
    return {
      schema_version:'1.0',language:noteLanguage,
+     ...(Object.values(discharge).some(value=>value.trim())?{discharge:{report:discharge.report,instructions:discharge.instructions,treatment:discharge.treatment,follow_up:discharge.followUp,warning_signs:discharge.warningSigns}}:{}),
      encounter:{encounter_id:encounter,age:{years:ageUnit==='years'?years:null,months:ageUnit==='months'?years:null},sex,origin:origin||null,transfer_status:null,functional_status:null,cognitive_status:null,living_context:null},
      history:{
        chief_complaint:chief||null,present_illness:hpi||null,past_medical_history:lines(pmh),past_surgical_history:[],
@@ -822,6 +824,15 @@ function ClinicalNoteEditor(){
     {!therapeuticPlan&&<div className="grid gap-4 md:grid-cols-2"><div className={card}><h2 className="font-bold">{ui("Destino")}</h2>{assessment?.disposition.map((x,i)=><p className="mt-2 text-sm" key={i}>{x.action}</p>)}</div><div className={card}><h2 className="font-bold">{ui("Reavaliação")}</h2>{assessment?.reassessment.map((x,i)=><p className="mt-2 text-sm" key={i}>{x.action}</p>)}</div></div>}
    </section>}
 
+   {tab==='discharge'&&<section className={card} data-testid="discharge-editor"><h2 className="text-lg font-bold">{ui('Informe de alta')}</h2>
+    <p className="mt-2 text-sm text-muted">{ui('Revise el destino, el tratamiento y las instrucciones para este paciente. No se generan recomendaciones automáticamente.')}</p>
+    <div className="mt-4 grid gap-3">{([
+      ['report','Informe de alta'],['instructions','Instrucciones para el paciente'],
+      ['treatment','Tratamiento al alta'],['followUp','Seguimiento'],['warningSigns','Signos de alarma'],
+    ] as const).map(([key,label])=><label key={key}><span className="label">{ui(label)}</span><textarea className="input min-h-24" value={discharge[key]} onChange={event=>{setDischarge(current=>({...current,[key]:event.target.value}));touch()}}/></label>)}</div>
+    <button className="btn-ghost mt-4" disabled={!clinicianReviewed} onClick={()=>{setDischarge(current=>({...current,report:current.report||[chief,hpi,exam,problems].filter(Boolean).join('\n\n')}));touch()}}>{ui('Copiar datos revisados de la nota')}</button>
+    <button className="btn-primary ml-2 mt-4" onClick={()=>setTab('export')}>{ui('Revisar y exportar')}</button>
+   </section>}
    {tab==='export'&&<section className={card}><h2 className="text-lg font-bold">{ui("Revisão e exportação")}</h2><div className="mt-4 grid gap-2 text-sm">
     <label className="flex items-center gap-2"><input type="checkbox" checked={privacyAck} onChange={e=>changePrivacy(e.target.checked)}/>{ui("Identificadores diretos removidos; texto livre, metadados e privacidade revistos.")}</label>
     <label className="flex items-center gap-2"><input type="checkbox" checked={clinicianReviewed} onChange={e=>{setClinicianReviewed(e.target.checked);noteRevision.current+=1;}}/>{ui("Médico reviu e valida o conteúdo clínico atual.")}</label>

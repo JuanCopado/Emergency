@@ -38,6 +38,21 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe('Existing TREATMENT panel entry and scope', () => {
+  it('keeps discharge edits in the episode and offers the existing export', async () => {
+    await renderAt('/clinical-note', routes, 'es');
+    tab('history');
+    change('Motivo de consulta', 'SYNTHETIC_COMPLAINT');
+    tab('discharge');
+    expect(screen.getByRole('button', { name: 'Copiar datos revisados de la nota' })).toBeDisabled();
+    change('Informe de alta', 'SYNTHETIC_COMPLAINT');
+    change('Instrucciones para el paciente', 'SYNTHETIC_PATIENT_TEXT');
+    tab('history');
+    tab('discharge');
+    expect(screen.getByLabelText('Instrucciones para el paciente')).toHaveValue('SYNTHETIC_PATIENT_TEXT');
+    fireEvent.click(screen.getByRole('button', { name: 'Revisar y exportar' }));
+    expect(screen.getByTestId('note-tab-export')).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('button', { name: 'PDF' })).toBeDisabled();
+  });
   it.each(['es', 'pt', 'en', 'zh'] as const)('opens the single existing panel from Home in %s without generating a plan', async language => {
     await renderAt('/', routes, language);
     const copy = THERAPY_COPY[language];
