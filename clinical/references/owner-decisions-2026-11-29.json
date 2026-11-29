@@ -173,11 +173,42 @@
       "concrete_yes_no_question": "En `tx-cap-adult` (cuando se seleccione levofloxacino como alternativa), ¿autorizas condicionar la pauta a la presentación/ficha técnica aplicable (**`500 mg` c/12–24 h** conforme a `CIMA 75614` en ES/PT frente a **`750 mg/24 h`** donde exista comprimido de 750 mg, siempre con ajuste si `CrCl < 50 mL/min`)? (SÍ / NO).",
       "contract": "clinical/scripts/pending_decision_resolvers.py",
       "activation_gate": "Respuesta explícita del propietario; incluso confirmada, no activa el perfil"
+    },
+    {
+      "decision_id": "DEC-STEMI-TNK-HALFDOSE-75-01",
+      "profile_id": "tx-stemi-acute-phase-adult",
+      "title_es": "Tenecteplasa (Metalyse) en IAMCEST con edad >= 75 años: mitad de dosis (ESC 2023) vs. dosis completa ponderal (SmPC EMA)",
+      "approval_status": "OPEN_NOT_ANSWERED",
+      "priority": 3,
+      "runtime_enabled": false,
+      "why_material": "En IAMCEST con fibrinólisis en >= 75 años (alto riesgo de hemorragia intracraneal), ESC 2023 recomienda considerar mitad de dosis de tenecteplasa (Clase IIa B, ensayos STREAM/STREAM-2), mientras la ficha técnica centralizada EMA de Metalyse (§4.2, ES y PT, act. 21/07/2026) recoge únicamente la tabla de dosis ponderal completa (30–50 mg), haciendo la reducción al 50 % un uso fuera de posología literal de ficha técnica.",
+      "alternatives_and_risks": [
+        {
+          "option": "SÍ — Proponer mitad de dosis (50 % de la banda de peso: 15–25 mg) en edad >= 75 años conforme a ESC 2023 Clase IIa B con aviso explícito de desviación respecto a la tabla completa de EMA Metalyse §4.2",
+          "benefit": "Reduce el riesgo de hemorragia intracraneal en >= 75 años siguiendo la evidencia STREAM y la guía europea ESC 2023.",
+          "risk": "Posología fuera de tabla literal del SmPC EMA; requiere conformidad médica explícita."
+        },
+        {
+          "option": "NO — Bloquear el cálculo automático en >= 75 años para Metalyse, mostrando ambas referencias (mitad de dosis ESC 2023 vs. dosis completa EMA §4.2) y exigiendo selección manual del médico (o priorizar ICP primaria)",
+          "benefit": "Cero automatización en decisión off-label de altísimo riesgo hemorrágico.",
+          "risk": "Añade un paso de selección manual cuando la fibrinólisis en >= 75 años es inevitable."
+        }
+      ],
+      "concrete_yes_no_question": "En `tx-stemi-acute-phase-adult` (IAMCEST con fibrinólisis con `Metalyse` en edad `>= 75 años`), ¿autorizas proponer directamente la **mitad de dosis ponderal (50 %)** conforme a `ESC 2023` (Clase IIa B) con aviso visible de uso fuera de tabla literal `EMA Metalyse §4.2`, o prefieres NO automatizarla y exigir selección manual entre mitad de dosis y dosis completa? (SÍ = proponer 50 % con aviso; NO = bloquear cálculo automático y exigir selección manual).",
+      "contract": "Ninguno todavía: no se codifica hasta la respuesta expresa del propietario",
+      "activation_gate": "Respuesta explícita del propietario; incluso confirmada, no activa el perfil"
     }
   ],
-  "open_decisions_source": {
-    "pack": "EMERGENCY_JSON_PACK_PR152_20261129_v2.zip",
-    "file": "owner_new_material_decisions_priority1_v1.json",
-    "sha256": "7af4b793748debea88767a21dcaed38b406adcaefb2e96dd078a2d42873a9f85"
-  }
+  "open_decisions_source": [
+    {
+      "pack": "EMERGENCY_JSON_PACK_PR152_20261129_v2.zip",
+      "file": "owner_new_material_decisions_priority1_v1.json",
+      "sha256": "7af4b793748debea88767a21dcaed38b406adcaefb2e96dd078a2d42873a9f85"
+    },
+    {
+      "pack": "EMERGENCY_JSON_PACK_PR152_20261129_v3.zip",
+      "file": "owner_new_material_decisions_priority3_v1.json",
+      "sha256": "c623753238dd34fa153f48a47dd1c062cd7142313753af25370cc884cf81524f"
+    }
+  ]
 }

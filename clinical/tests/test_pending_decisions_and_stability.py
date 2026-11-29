@@ -1,4 +1,4 @@
-"""Two open owner decisions stay pending and unwired; ATS 2025 stability boundaries; candidate packs review-only."""
+"""Three open owner decisions stay pending and unwired; ATS 2025 stability boundaries; candidate packs review-only."""
 import json
 import sys
 import unittest
@@ -16,11 +16,12 @@ CANDIDATES = json.loads((ROOT / "references/profile-admission-candidates-2026112
 
 class OpenDecisions(unittest.TestCase):
     def test_both_are_open_unanswered_and_unwired(self):
-        self.assertEqual(set(OPEN), {pend.ADR_ID, pend.LEVO_ID})
+        self.assertEqual(set(OPEN), {pend.ADR_ID, pend.LEVO_ID, "DEC-STEMI-TNK-HALFDOSE-75-01"})
         for decision in OPEN.values():
             self.assertEqual(decision["approval_status"], "OPEN_NOT_ANSWERED")
             self.assertIs(decision["runtime_enabled"], False)
-            self.assertIn("(SÍ / NO)", decision["concrete_yes_no_question"])
+            question = decision["concrete_yes_no_question"]
+            self.assertTrue("(SÍ / NO)" in question or ("SÍ =" in question and "NO =" in question))
         for path in (ROOT / "scripts").glob("*.py"):
             if path.name != "pending_decision_resolvers.py":
                 self.assertNotIn("pending_decision_resolvers", path.read_text(encoding="utf-8"), path.name)
@@ -130,6 +131,27 @@ class Candidates(unittest.TestCase):
         cases = {c["case_id"]: c for c in cap["test_cases"]}
         self.assertIn("repository_correction", cases["CAP-BND-01"])
         self.assertIn("FC 100", cases["CAP-BND-02"]["expected"])
+
+
+class AdmissionReadyIndex(unittest.TestCase):
+    INDEX = json.loads((ROOT / "references/profile-admission-ready-index-20261129.json").read_text(encoding="utf-8"))
+
+    def test_six_profiles_review_only(self):
+        self.assertIs(self.INDEX["runtime_enabled"], False)
+        self.assertEqual(self.INDEX["status"], "REVIEW_ONLY_NOT_ADMITTED")
+        self.assertEqual(len(self.INDEX["profiles_candidate_for_independent_adjudication"]), 6)
+        for profile in self.INDEX["profiles_candidate_for_independent_adjudication"]:
+            self.assertIs(profile["runtime_enabled"], False)
+            self.assertEqual(len(profile["sha256"]), 64)
+
+    def test_open_decisions_match_the_record_and_confirmed_ones_are_not_reopened(self):
+        boundary = self.INDEX["owner_decisions_boundary"]
+        self.assertEqual(set(boundary["open_not_answered"]), set(OPEN))
+        self.assertFalse(set(boundary["confirmed_do_not_reask"]) & set(OPEN))
+
+    def test_stability_contradiction_is_recorded_not_adopted(self):
+        self.assertEqual(self.INDEX["contradictions_not_adopted"][0]["profile_id"], "tx-cap-adult")
+        self.assertEqual(rules.cap_clinical_stability(37.8, 100, 20, 120, True, spo2_room_air=95)["stable"], False)
 
 
 if __name__ == "__main__":

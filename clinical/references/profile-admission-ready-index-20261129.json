@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "recorded_on": "2026-11-29",
+  "pack": "EMERGENCY_JSON_PACK_PR152_20261129_v3.zip",
+  "status": "REVIEW_ONLY_NOT_ADMITTED",
+  "runtime_enabled": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "profiles_candidate_for_independent_adjudication": [
+    {
+      "profile_id": "tx-cap-adult",
+      "file": "profile_admission_ready_tx_cap_adult_v1.json",
+      "sha256": "0eb43ae9b36695c20321dab921a1c0b0f6a02843b3d8025ec0f98c357f9d7b4c",
+      "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+      "runtime_enabled": false,
+      "open_decisions_referenced": [
+        "DEC-CAP-LEVO-EU-US-01"
+      ]
+    },
+    {
+      "profile_id": "tx-pediatric-croup",
+      "file": "profile_admission_ready_tx_pediatric_croup_v1.json",
+      "sha256": "4c1b73f7e37cfde27b2b427253e2f25a5dc5c3914494ec02efe5e9c9407bacd3",
+      "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+      "runtime_enabled": false,
+      "open_decisions_referenced": [
+        "DEC-PED-CROUP-ADR-NEB-01"
+      ]
+    },
+    {
+      "profile_id": "tx-acute-asthma-exacerbation-adult",
+      "file": "profile_admission_ready_tx_acute_asthma_adult_v1.json",
+      "sha256": "fcba5232701a0359c25495a22a1077dba99367d8dc5081377fcc63d557ccc209",
+      "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+      "runtime_enabled": false,
+      "open_decisions_referenced": []
+    },
+    {
+      "profile_id": "tx-copd-exacerbation-adult",
+      "file": "profile_admission_ready_tx_copd_exacerbation_adult_v1.json",
+      "sha256": "e9bc1690cf4af83f09cdd2f10d7e5773572f2f1283e3779a7cd96ae0711161ef",
+      "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+      "runtime_enabled": false,
+      "open_decisions_referenced": []
+    },
+    {
+      "profile_id": "tx-stemi-acute-phase-adult",
+      "file": "profile_admission_ready_tx_stemi_adult_v1.json",
+      "sha256": "76169939d5c09870bb27f26534df7512d791d843ad6db9268cfb09498811863e",
+      "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+      "runtime_enabled": false,
+      "open_decisions_referenced": [
+        "DEC-STEMI-TNK-HALFDOSE-75-01"
+      ]
+    },
+    {
+      "profile_id": "tx-eap-acute-pulmonary-edema-adult",
+      "file": "profile_admission_ready_tx_eap_adult_v1.json",
+      "sha256": "007ea25b7604aa61540ed960b450c2a2db90c27156cf497d144a79ef025d6516",
+      "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+      "runtime_enabled": false,
+      "open_decisions_referenced": []
+    }
+  ],
+  "verified_against_repo": [
+    "Las 45+ IDs canónicas de tests_canonical_formula_reconciliation_v2 existen en clinical/calculators/registry.json.",
+    "qtc-bazett y qtc-fridericia operan en segundos (QT_s, RR_s) en scripts/clinical_calculator.py; el adaptador de TESTS debe convertir ms a s."
+  ],
+  "owner_decisions_boundary": {
+    "confirmed_do_not_reask": [
+      "DEC-ENOX-STEMI-75-RENAL-01",
+      "DEC-CAP-DURATION-ATS2025-01",
+      "DEC-PED-CROUP-DEXA-01",
+      "DEC-COLCHICINE-EU-US-01"
+    ],
+    "open_not_answered": [
+      "DEC-PED-CROUP-ADR-NEB-01",
+      "DEC-CAP-LEVO-EU-US-01",
+      "DEC-STEMI-TNK-HALFDOSE-75-01"
+    ]
+  },
+  "not_integrated": {
+    "emergency_pending_gaps_closure_batch3_20261129.json": "lote regulatorio no verificado contra fuentes primarias",
+    "adjudication_dossier_11_profiles_real_gaps_v2.json": "dossier no verificado",
+    "decision_colchicine_locked_pr152.json": "contrato ya cubierto por colchicine_gout_resolver.py; sin sustituir",
+    "owner_4_decisions_locked_and_pt_rcm_20261129.json": "decisiones ya registradas; documentos PT no verificados",
+    "coexistence_conf04_06_08_canonical_evidence_pack_v1.json": "CONF-04/06/08 siguen aisladas",
+    "guideline_update_lifecycle_rules_v1.json": "ya existe guideline-update-lifecycle.json; sin sobrescribir",
+    "opencode_image_intake_manifest_v2_3ef8538.json": "destinatario OpenCode",
+    "treatment-profile-drafts-20261129.json": "ya integrado y reconciliado; sin sobrescribir",
+    "resolved_29_clinical_references_registry_v1.json": "ya integrado; sin sobrescribir"
+  },
+  "hashes_not_integrated": {
+    "emergency_pending_gaps_closure_batch3_20261129.json": "47add7fb8e1bae2a2c673c3990f748ec0056db4d97c580c344ada76ab698b463",
+    "adjudication_dossier_11_profiles_real_gaps_v2.json": "8ee4040917a4df7f7b0761ec61f0cc3f298a5a89d45d692a588a90a8b7b7d4ef",
+    "decision_colchicine_locked_pr152.json": "af2b4f402ff1f28e039f882852dbb043bf599fea1863329d3aaa06c006978285",
+    "owner_4_decisions_locked_and_pt_rcm_20261129.json": "a50feaef8dd5185b5e0f944782312db17b4f544809362db34042af6a0a980be7",
+    "coexistence_conf04_06_08_canonical_evidence_pack_v1.json": "c667bbb7edeb8832a7a87d5e9071cf1fc28ed616961e45526e1c6464345965c7",
+    "guideline_update_lifecycle_rules_v1.json": "290cfe2bf969f7a157d5fb59bb43bdd46656ce9ca5dc1cacdeacb1f1b14d21b6",
+    "historical_residuals_authorized_pathways_v1.json": "4540971aed24f0c23eab07f8f238b3a99dd9084378289b6283b9ed0c23bb6faf"
+  },
+  "contradictions_not_adopted": [
+    {
+      "profile_id": "tx-cap-adult",
+      "where": "treatment_and_pharmacological_preparation.duration_and_clinical_stability_rule.verified_stability_thresholds y test_cases CAP-BND-01/02",
+      "pack_says": "FC <= 100, FR <= 24, tolerancia oral en el criterio de estabilidad; caso límite FC 101 inestable",
+      "repository_keeps": "ATS 2025 Tabla 6 ya corregida en profile-admission-candidates-20261129.json y treatment_decision_resolvers.cap_clinical_stability: T <= 37,8; FC < 100; FR < 24; PAS >= 90; SpO2 >= 90 o PaO2 >= 60; estado mental normal; sin criterio de ingesta oral",
+      "action": "v3 no sobrescribe; el perfil CAP de v3 requiere corrección del paquete antes de adjudicación"
+    }
+  ]
+}
