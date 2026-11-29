@@ -14,13 +14,40 @@
     "negated": "Dato negado en la petición; no se usa como entrada: {{items}}.",
     "ambiguous": "Dato ambiguo o repetido; no se usa hasta aclararlo: {{items}}.",
     "missingTitle": "Falta para calcular",
-    "missing": { "weight": "Peso en kg (obligatorio para este fármaco)", "drug": "Fármaco de la perfusión", "diagnosis": "Diagnóstico" },
-    "fields": { "weight": "peso", "age": "edad", "drug": "fármaco" },
+    "missing": {
+      "weight": "Peso en kg (obligatorio para este fármaco)",
+      "drug": "Fármaco de la perfusión",
+      "diagnosis": "Diagnóstico"
+    },
+    "fields": {
+      "weight": "peso",
+      "age": "edad",
+      "drug": "fármaco"
+    },
     "destinations": "Dónde continuar",
-    "kind": { "infusion": "Calculadora de perfusión", "drug": "Ficha del fármaco", "therapy": "Tratamiento (diagnóstico a establecer por el médico)", "tests": "Pruebas: anion gap desde el informe", "procedure": "Procedimiento", "search": "Buscar en fármacos" },
+    "kind": {
+      "infusion": "Calculadora de perfusión",
+      "drug": "Ficha del fármaco",
+      "therapy": "Tratamiento (diagnóstico a establecer por el médico)",
+      "tests": "Pruebas: anion gap desde el informe",
+      "procedure": "Procedimiento",
+      "search": "Buscar en fármacos"
+    },
     "several": "Hay varias opciones: elige la que corresponde. Ninguna se abre automáticamente.",
     "back": "Volver al inicio",
-    "tooLong": "Petición recortada a {{max}} caracteres."
+    "tooLong": "Petición recortada a {{max}} caracteres.",
+    "dictate": "Dictar",
+    "dictating": "Escuchando… pulsa para parar",
+    "voiceUnavailable": "Dictado en el dispositivo no disponible en este navegador: escribe la petición. No se usa ningún servicio de voz externo.",
+    "voiceErrors": {
+      "unavailable": "Dictado no disponible; escribe la petición.",
+      "language": "Este navegador no tiene el modelo de voz local para este idioma; escribe la petición.",
+      "denied": "Permiso de micrófono denegado; escribe la petición.",
+      "failed": "No se pudo dictar; escribe la petición.",
+      "empty": "No se oyó nada; repite o escribe la petición."
+    },
+    "voiceReview": "Texto dictado: revísalo y corrígelo antes de interpretarlo.",
+    "voiceConfirm": "He comprobado números, unidades, decimales y negaciones transcritos"
   },
   "en": {
     "title": "Quick lookup",
@@ -37,13 +64,40 @@
     "negated": "Negated in the request; not used as input: {{items}}.",
     "ambiguous": "Ambiguous or repeated; not used until clarified: {{items}}.",
     "missingTitle": "Missing to calculate",
-    "missing": { "weight": "Weight in kg (required for this drug)", "drug": "Infusion drug", "diagnosis": "Diagnosis" },
-    "fields": { "weight": "weight", "age": "age", "drug": "drug" },
+    "missing": {
+      "weight": "Weight in kg (required for this drug)",
+      "drug": "Infusion drug",
+      "diagnosis": "Diagnosis"
+    },
+    "fields": {
+      "weight": "weight",
+      "age": "age",
+      "drug": "drug"
+    },
     "destinations": "Where to continue",
-    "kind": { "infusion": "Infusion calculator", "drug": "Drug sheet", "therapy": "Treatment (diagnosis to be established by the physician)", "tests": "Tests: anion gap from the report", "procedure": "Procedure", "search": "Search drugs" },
+    "kind": {
+      "infusion": "Infusion calculator",
+      "drug": "Drug sheet",
+      "therapy": "Treatment (diagnosis to be established by the physician)",
+      "tests": "Tests: anion gap from the report",
+      "procedure": "Procedure",
+      "search": "Search drugs"
+    },
     "several": "There are several options: choose the right one. None is opened automatically.",
     "back": "Back to home",
-    "tooLong": "Request trimmed to {{max}} characters."
+    "tooLong": "Request trimmed to {{max}} characters.",
+    "dictate": "Dictate",
+    "dictating": "Listening… press to stop",
+    "voiceUnavailable": "On-device dictation is not available in this browser: type the request. No external voice service is used.",
+    "voiceErrors": {
+      "unavailable": "Dictation unavailable; type the request.",
+      "language": "This browser has no local voice model for this language; type the request.",
+      "denied": "Microphone permission denied; type the request.",
+      "failed": "Dictation failed; type the request.",
+      "empty": "Nothing was heard; repeat or type the request."
+    },
+    "voiceReview": "Dictated text: review and correct it before interpreting.",
+    "voiceConfirm": "I checked the transcribed numbers, units, decimals and negations"
   },
   "pt": {
     "title": "Consulta rápida",
@@ -60,13 +114,40 @@
     "negated": "Dado negado no pedido; não é usado como entrada: {{items}}.",
     "ambiguous": "Dado ambíguo ou repetido; não é usado até ser esclarecido: {{items}}.",
     "missingTitle": "Falta para calcular",
-    "missing": { "weight": "Peso em kg (obrigatório para este fármaco)", "drug": "Fármaco da perfusão", "diagnosis": "Diagnóstico" },
-    "fields": { "weight": "peso", "age": "idade", "drug": "fármaco" },
+    "missing": {
+      "weight": "Peso em kg (obrigatório para este fármaco)",
+      "drug": "Fármaco da perfusão",
+      "diagnosis": "Diagnóstico"
+    },
+    "fields": {
+      "weight": "peso",
+      "age": "idade",
+      "drug": "fármaco"
+    },
     "destinations": "Onde continuar",
-    "kind": { "infusion": "Calculadora de perfusão", "drug": "Ficha do fármaco", "therapy": "Tratamento (diagnóstico a estabelecer pelo médico)", "tests": "Exames: anion gap a partir do relatório", "procedure": "Procedimento", "search": "Pesquisar fármacos" },
+    "kind": {
+      "infusion": "Calculadora de perfusão",
+      "drug": "Ficha do fármaco",
+      "therapy": "Tratamento (diagnóstico a estabelecer pelo médico)",
+      "tests": "Exames: anion gap a partir do relatório",
+      "procedure": "Procedimento",
+      "search": "Pesquisar fármacos"
+    },
     "several": "Há várias opções: escolha a correta. Nenhuma abre automaticamente.",
     "back": "Voltar ao início",
-    "tooLong": "Pedido reduzido a {{max}} caracteres."
+    "tooLong": "Pedido reduzido a {{max}} caracteres.",
+    "dictate": "Ditar",
+    "dictating": "A ouvir… prima para parar",
+    "voiceUnavailable": "Ditado no dispositivo indisponível neste navegador: escreva o pedido. Não se usa nenhum serviço de voz externo.",
+    "voiceErrors": {
+      "unavailable": "Ditado indisponível; escreva o pedido.",
+      "language": "Este navegador não tem o modelo de voz local para este idioma; escreva o pedido.",
+      "denied": "Permissão de microfone negada; escreva o pedido.",
+      "failed": "Não foi possível ditar; escreva o pedido.",
+      "empty": "Nada foi ouvido; repita ou escreva o pedido."
+    },
+    "voiceReview": "Texto ditado: reveja e corrija antes de interpretar.",
+    "voiceConfirm": "Verifiquei os números, unidades, decimais e negações transcritos"
   },
   "zh": {
     "title": "快速查询",
@@ -83,12 +164,39 @@
     "negated": "请求中被否定，不作为输入：{{items}}。",
     "ambiguous": "含糊或重复，澄清前不使用：{{items}}。",
     "missingTitle": "计算所缺信息",
-    "missing": { "weight": "体重（kg，该药物必需）", "drug": "输注药物", "diagnosis": "诊断" },
-    "fields": { "weight": "体重", "age": "年龄", "drug": "药物" },
+    "missing": {
+      "weight": "体重（kg，该药物必需）",
+      "drug": "输注药物",
+      "diagnosis": "诊断"
+    },
+    "fields": {
+      "weight": "体重",
+      "age": "年龄",
+      "drug": "药物"
+    },
     "destinations": "继续前往",
-    "kind": { "infusion": "输注计算器", "drug": "药物说明", "therapy": "治疗（诊断须由医生确立）", "tests": "检查：根据报告计算阴离子间隙", "procedure": "操作", "search": "搜索药物" },
+    "kind": {
+      "infusion": "输注计算器",
+      "drug": "药物说明",
+      "therapy": "治疗（诊断须由医生确立）",
+      "tests": "检查：根据报告计算阴离子间隙",
+      "procedure": "操作",
+      "search": "搜索药物"
+    },
     "several": "有多个选项：请选择正确的一项。不会自动打开。",
     "back": "返回首页",
-    "tooLong": "请求已截断为 {{max}} 个字符。"
+    "tooLong": "请求已截断为 {{max}} 个字符。",
+    "dictate": "语音输入",
+    "dictating": "正在聆听…点击停止",
+    "voiceUnavailable": "此浏览器不支持设备端语音输入：请键入请求。不使用任何外部语音服务。",
+    "voiceErrors": {
+      "unavailable": "语音输入不可用；请键入请求。",
+      "language": "此浏览器没有该语言的本地语音模型；请键入请求。",
+      "denied": "麦克风权限被拒绝；请键入请求。",
+      "failed": "语音输入失败；请键入请求。",
+      "empty": "未听到内容；请重试或键入请求。"
+    },
+    "voiceReview": "语音转写文本：解析前请复核并更正。",
+    "voiceConfirm": "我已核对转写的数字、单位、小数和否定"
   }
 }
