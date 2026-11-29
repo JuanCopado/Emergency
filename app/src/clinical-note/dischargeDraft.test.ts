@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildDischargeReportDraft, type DischargeDraftLabels, type DischargeDraftSource } from './dischargeDraft';
 
-const labels: DischargeDraftLabels = { chief: 'CHIEF', hpi: 'HPI', pmh: 'PMH', allergies: 'ALLERGIES', chronicMedications: 'CHRONIC', exam: 'EXAM', problems: 'PROBLEMS', episodeTreatment: 'EPISODE' };
+const labels: DischargeDraftLabels = { chief: 'CHIEF', hpi: 'HPI', pmh: 'PMH', allergies: 'ALLERGIES', chronicMedications: 'CHRONIC', exam: 'EXAM', problems: 'PROBLEMS', episodeTreatment: 'EPISODE', planDisposition: 'DISPOSITION' };
 const empty: DischargeDraftSource = { chief: '', hpi: '', pmh: '', allergies: '', chronicMedications: '', exam: '', problems: '', episodeTreatment: [] };
 
 describe('discharge report draft', () => {
@@ -16,5 +16,9 @@ describe('discharge report draft', () => {
     const text = buildDischargeReportDraft({ ...empty, episodeTreatment: [{ title: 'Medication', text: 'SYNTHETIC_PLAN' }, { title: 'Monitoring', text: ' ' }] }, labels);
     expect(text).toBe('EPISODE\nMedication: SYNTHETIC_PLAN');
     expect(text).not.toContain('Monitoring');
+  });
+  it('keeps the validated plan disposition in its own block, after the episode treatment', () => {
+    const text = buildDischargeReportDraft({ ...empty, planDisposition: ' SYNTHETIC_DISPOSITION ', episodeTreatment: [{ title: 'Medication', text: 'SYNTHETIC_PLAN' }] }, labels);
+    expect(text).toBe('EPISODE\nMedication: SYNTHETIC_PLAN\n\nDISPOSITION\nSYNTHETIC_DISPOSITION');
   });
 });

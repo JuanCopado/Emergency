@@ -6,9 +6,11 @@
 export type DischargeDraftSource = {
   chief: string; hpi: string; pmh: string; allergies: string; chronicMedications: string; exam: string; problems: string;
   episodeTreatment: { title: string; text: string }[];
+  /** Destination and follow-up of the validated plan, kept apart from episode treatment. */
+  planDisposition?: string;
 };
 export type DischargeDraftLabels = {
-  chief: string; hpi: string; pmh: string; allergies: string; chronicMedications: string; exam: string; problems: string; episodeTreatment: string;
+  chief: string; hpi: string; pmh: string; allergies: string; chronicMedications: string; exam: string; problems: string; episodeTreatment: string; planDisposition?: string;
 };
 
 export function buildDischargeReportDraft(source: DischargeDraftSource, labels: DischargeDraftLabels): string {
@@ -18,5 +20,6 @@ export function buildDischargeReportDraft(source: DischargeDraftSource, labels: 
     block(labels.chief, source.chief), block(labels.hpi, source.hpi), block(labels.pmh, source.pmh),
     block(labels.allergies, source.allergies), block(labels.chronicMedications, source.chronicMedications),
     block(labels.exam, source.exam), block(labels.problems, source.problems), block(labels.episodeTreatment, episode),
+    block(labels.planDisposition ?? '', source.planDisposition ?? ''),
   ].filter(Boolean).join('\n\n');
 }

@@ -422,5 +422,6 @@
   "Medicación crónica": "Chronic medication",
   "Exploración": "Examination",
   "Problemas activos": "Active problems",
-  "Tratamiento durante el episodio (no se traslada al alta)": "Treatment during the episode (not carried over to discharge)"
+  "Tratamiento durante el episodio (no se traslada al alta)": "Treatment during the episode (not carried over to discharge)",
+  "Destino y seguimiento del plan validado (revise antes de usarlo en el alta)": "Destination and follow-up of the validated plan (review before using it for discharge)"
 }

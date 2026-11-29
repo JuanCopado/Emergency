@@ -422,5 +422,6 @@
   "Medicación crónica": "长期用药",
   "Exploración": "检查",
   "Problemas activos": "活动性问题",
-  "Tratamiento durante el episodio (no se traslada al alta)": "本次就诊期间的治疗（不带入出院）"
+  "Tratamiento durante el episodio (no se traslada al alta)": "本次就诊期间的治疗（不带入出院）",
+  "Destino y seguimiento del plan validado (revise antes de usarlo en el alta)": "已验证方案的去向与随访（用于出院前请复核）"
 }
