@@ -355,7 +355,12 @@
       "unknown": "未知",
       "declared-present": "声明可用（未验证）",
       "declared-unavailable": "声明不可用（未验证）"
-    }
+    },
+    "noNationalAdapter": "暂无已核实的国家适配",
+    "suggestionLabel": "国家建议",
+    "suggestion": "根据此设备的时区，您可能在{{country}}执业。这仅是建议：不会更改语言，未经您确认不会生效。",
+    "suggestionConfirm": "确认{{country}}",
+    "suggestionDismiss": "忽略"
   },
   "countryNotes": {
     "noDifference": "已审核 · 无实质差异",
