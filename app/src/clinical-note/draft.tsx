@@ -1,3 +1,4 @@
+import { parsePatientWeight } from '../lib/patientWeight';
 import { createContext, Fragment, useCallback, useContext, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import type { ClinicalAssessment, ClinicalNotePayload, PreparedUpload, ReviewState, TherapeuticConfirmations, TherapeuticPlan, TherapeuticReview, TherapeuticSections, TherapySelection } from './types';
 
@@ -84,6 +85,14 @@ export function useClinicalNoteDraft() {
   const session = useContext(DraftContext);
   if (!session) throw new Error('Clinical note draft requires its episode provider');
   return session;
+}
+
+/** Weight the physician already wrote in the current episode (null outside an episode or if invalid). Read-only: other tools never write into the episode. */
+// eslint-disable-next-line react-refresh/only-export-components
+export function useEpisodeWeight():string|null {
+  const session = useContext(DraftContext);
+  const text = session?.draft.therapyWeight ?? '';
+  return parsePatientWeight(text)!==null ? text.trim() : null;
 }
 
 // eslint-disable-next-line react-refresh/only-export-components
