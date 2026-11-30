@@ -61,8 +61,8 @@ def discharge_matrix_report():
     return {"problems": problems, "profiles": per_profile, "outpatient": outpatient, "inpatient_only": len(rows) - outpatient}
 
 
-def alerts_closure_report():
-    closure = _json(PACK / "coexistence_and_alerts_primary_evidence_closure_v4.json")
+def alerts_closure_report(filename="coexistence_and_alerts_primary_evidence_closure_v4.json"):
+    closure = _json(PACK / filename)
     problems = []
     if closure.get("runtime_allowed_in_pr152") is not False or closure.get("new_rule_activations_authorized") != 0:
         problems.append("ACTIVATION_AUTHORIZED")

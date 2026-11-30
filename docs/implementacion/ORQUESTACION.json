@@ -936,6 +936,18 @@
     }
   ],
   "coordination_observations": {
+    "claude_relay_20261130": {
+      "source_pr": 152,
+      "source_sha": "7cf9a0ad2a52bb4d6014f5b97726dc4ae4b43d75",
+      "owner_decisions_pack": "clinical/references/closure-pack-20261130/MANIFEST_11_DECISIONS_LOCKED_7bb4924a_20261130_v2.json",
+      "candidate_readiness": "clinical/references/profile-adjudication-prep-20261130-v6.json",
+      "owner_decisions_confirmed": 11,
+      "profiles_review_only": 11,
+      "intl06_adapter_gaps": 21,
+      "runtime_activated": false,
+      "independent_human_clinical_validation": "PENDING",
+      "status": "CANDIDATE_REVIEW_ONLY_CLINICALLY_PENDING"
+    },
     "antigravity_pr134": {
       "source_receipt": "https://drive.google.com/file/d/1I8rs16scEyPfFkWUBFvPv-SDjoiNt8j5/view",
       "sha256": "ec78bafb11f32afcfe4192b8594576d536028301c02436438ed2ed73c13634d9",

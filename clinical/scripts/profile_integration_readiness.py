@@ -197,7 +197,8 @@ def detect_defects(profile):
     return found
 
 
-def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5):
+def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5, candidate_files=CANDIDATE_FILES_V5,
+              approved_decisions=frozenset()):
     prep = prep or _json(PREP_V5)
     registry_ids = registry_ids if registry_ids is not None else _ids(_json(REGISTRY), set())
     entries = {item["profile_id"]: item for item in prep["profiles"]}
@@ -205,7 +206,7 @@ def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5):
     from intl03_layers import derive
     known_templates = {t["template_id"] for t in discharge_registry()["templates"]}
     report = []
-    for profile_id, filename in CANDIDATE_FILES_V5:
+    for profile_id, filename in candidate_files:
         entry = entries.get(profile_id)
         if entry is None:
             report.append({"profile_id": profile_id, "structural_problems": ["MISSING_FROM_PREP"], "material_blockers": [],
@@ -236,7 +237,7 @@ def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5):
         wanted = [t.strip() for t in str(profile.get("discharge_template_id", "")).split("+") if t.strip().startswith("disch-")]
         blockers = [UNIVERSAL_BLOCKER] + detect_defects(profile) + ["OWNER_DECISION_PENDING:" + d for d in entry.get("owner_questions_pending", [])]
         derived = derive(profile)
-        decision_issues = decision_field_issues(profile, entry.get("owner_questions_pending", []))
+        decision_issues = decision_field_issues(profile, entry.get("owner_questions_pending", []), approved_decisions)
         report.append({"profile_id": profile_id, "file": filename, "structural_problems": problems, "decision_field_issues": decision_issues,
                        "file_name_version_vs_declared": (filename.rsplit("_", 1)[-1][:-5], declared),
                        "intl03_core_pending": derived["core_pending"], "material_blockers": blockers,
@@ -247,12 +248,28 @@ def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5):
     return report
 
 
+PREP_V6 = ROOT / "references/profile-adjudication-prep-20261130-v6.json"
+CANDIDATE_FILES_V6 = tuple(
+    (profile_id, {
+        "tx-ssti-cellulitis-abscess-adult": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v4.json",
+        "tx-acute-asthma-exacerbation-adult": "profile_admission_ready_tx_acute_asthma_adult_v3.json",
+        "tx-renal-colic-and-uti-adult": "profile_admission_ready_tx_renal_colic_uti_adult_v5.json",
+        "tx-syncope-ed-adult": "profile_admission_ready_tx_syncope_ed_adult_v4.json",
+    }.get(profile_id, filename)) for profile_id, filename in CANDIDATE_FILES_V5
+)
+
+
+def assess_v6():
+    """Assess the eleven latest review-only candidates without changing their runtime admission."""
+    return assess_v5(prep=_json(PREP_V6), candidate_files=CANDIDATE_FILES_V6, approved_decisions=frozenset(PENDING_FOUR))
+
+
 PENDING_FOUR = ("DEC-SSTI-ABSCESS-ABX-01", "DEC-ASTHMA-MGSO4-OFFLABEL-01", "DEC-RENAL-TAMSULOSIN-OFFLABEL-01", "DEC-SYNCOPE-BRADY-THRESHOLD-01")
 LOCKED_SEVEN = ("DEC-ENOX-STEMI-75-RENAL-01", "DEC-CAP-DURATION-ATS2025-01", "DEC-PED-CROUP-DEXA-01", "DEC-COLCHICINE-EU-US-01",
                 "DEC-PED-CROUP-ADR-NEB-01", "DEC-CAP-LEVO-EU-US-01", "DEC-STEMI-TNK-HALFDOSE-75-01")
 
 
-def decision_field_issues(profile, expected_pending):
+def decision_field_issues(profile, expected_pending, approved_decisions=frozenset()):
     """Inconsistencies between the decision fields of one profile and the decisions the owner dossier says are pending for it.
 
     The authority is the dossier (owner_questions_proposed): the profile files are kept byte for byte, so the disagreement is
@@ -261,7 +278,7 @@ def decision_field_issues(profile, expected_pending):
     issues = []
     declared = set(profile.get("pending_owner_medical_decisions", []))
     blob = json.dumps(profile, ensure_ascii=False)
-    mentioned = {d for d in PENDING_FOUR if d in blob}
+    mentioned = {d for d in PENDING_FOUR if d in blob} - approved_decisions
     expected = set(expected_pending)
     if declared != expected:
         issues.append("PENDING_FIELD_DIFFERS_FROM_DOSSIER:" + ",".join(sorted(declared ^ expected)))
