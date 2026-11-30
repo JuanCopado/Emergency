@@ -254,6 +254,14 @@ const QTHR: Rule[] = [
 const FIO2 = num1('FiO2', any(L('fio2', 'fraccion inspirada de oxigeno', 'fraction of inspired oxygen'), H('吸入氧浓度')), ['fraction', 'fraccion'], { bare: true, min: 0.21, max: 1 });
 const PAO2 = num1('PaO2', any(L('pao2', 'po2 arterial'), H('动脉血氧分压')), ['mmhg']);
 
+const MAP_RULE = num1('MAP', any(L('pam', 'tam', 'map', 'presion arterial media', 'mean arterial pressure', 'pressao arterial media'), H('平均动脉压')), ['mmhg'], { bare: true, min: 20, max: 200 });
+const RR_RULE = num1('RR', any(L('fr', 'rr', 'frecuencia respiratoria', 'respiratory rate', 'frequencia respiratoria'), H('呼吸频率')), ['rpm', '/min', 'resp/min', 'breaths/min', 'irpm'], { bare: true, min: 4, max: 80 });
+const PACO2 = num1('PaCO2', any(L('paco2', 'pco2'), H('二氧化碳分压')), ['mmhg']);
+const TIDAL = any(L('vt', 'vc', 'volumen corriente', 'tidal volume', 'volume corrente'), H('潮气量'));
+const PPLAT = num1('Pplat', any(L('pplat', 'presion meseta', 'presion plateau', 'plateau pressure', 'pressao de plato', 'pressao plato'), H('平台压')), ['cmh2o'], { min: 1, max: 80 });
+const PEEP_RULE = num1('PEEP', any(L('peep'), H('呼气末正压')), ['cmh2o'], { min: 0, max: 40 });
+const CARDIAC_OUTPUT = num1('CO_L_min', any(L('gc', 'co', 'gasto cardiaco', 'cardiac output', 'debito cardiaco'), H('心输出量')), ['l/min', 'lpm'], { min: 0.5, max: 25 });
+
 export const FORMULA_RULES: Record<string, Rule[]> = {
   'anion-gap': ELECTROLYTES(),
   'albumin-corrected-anion-gap': [...ELECTROLYTES(), ALBUMIN],
@@ -281,4 +289,13 @@ export const FORMULA_RULES: Record<string, Rule[]> = {
   cao2: [num1('Hb', any(L('hemoglobina', 'hemoglobin', 'haemoglobin', 'hb', 'hgb'), H('血红蛋白')), ['g/dl']), num1('SaO2', any(L('sao2', 'saturacion arterial de oxigeno'), H('动脉血氧饱和度')), ['%'], { min: 1, max: 100 }), PAO2, SAMPLE(['arterial'])],
   'free-water-deficit': [ELECTROLYTES()[0] as Rule, num1('tbw', any(L('agua corporal total', 'tbw', 'total body water', 'agua corporal'), H('全身水')), ['l'])],
   'bedside-schwartz': [SCR, { kind: 'age', key: 'age' }, num1('height_cm', any(L('talla', 'altura', 'height'), H('身高')), ['cm'])],
+  'modified-shock-index-formula': [num1('HR', HR_LABELS, ['bpm', 'lpm', '/min'], { bare: true, min: 20, max: 300 }), MAP_RULE],
+  rox: [num1('SpO2', SPO2_LABELS, ['%'], { bare: true, min: 50, max: 100 }), FIO2, RR_RULE],
+  'alveolar-o2': [FIO2, PACO2],
+  'static-compliance': [num1('VT_mL', TIDAL, ['ml'], { min: 50, max: 2000 }), PPLAT, PEEP_RULE],
+  'driving-pressure': [PPLAT, PEEP_RULE],
+  'minute-ventilation': [num1('VT_L', TIDAL, ['l'], { min: 0.05, max: 2 }), RR_RULE],
+  do2: [CARDIAC_OUTPUT, num1('CaO2_mL_dL', any(L('cao2', 'contenido arterial de oxigeno', 'arterial oxygen content'), H('动脉血氧含量')), ['ml/dl'], { min: 1, max: 30 })],
+  'cardiac-index': [CARDIAC_OUTPUT, num1('BSA_m2', any(L('superficie corporal', 'bsa', 'body surface area'), H('体表面积')), ['m2', 'm²'], { min: 0.1, max: 4 })],
+  svr: [MAP_RULE, num1('CVP', any(L('pvc', 'cvp', 'presion venosa central', 'central venous pressure'), H('中心静脉压')), ['mmhg'], { min: 0, max: 40 }), CARDIAC_OUTPUT],
 };

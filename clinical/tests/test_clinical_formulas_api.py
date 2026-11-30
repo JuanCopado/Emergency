@@ -118,5 +118,41 @@ class Routes(unittest.TestCase):
         self.assertEqual(body["result"]["value"], 20.0)
 
 
+
+class RespiratoryAndHaemodynamic(unittest.TestCase):
+    """Nine bedside formulas added to the direct contract; each equals the canonical engine and keeps its unit guard."""
+    CASES = {
+        "modified-shock-index-formula": ({"HR": 110, "MAP": 65}, {"HR": 110, "MAP": 65}),
+        "rox": ({"SpO2": 94, "FiO2": 0.4, "RR": 22}, {"SpO2_percent": 94, "FiO2_fraction": 0.4, "RR": 22}),
+        "alveolar-o2": ({"FiO2": 0.21, "PaCO2": 40}, {"FiO2_fraction": 0.21, "PaCO2_mmHg": 40}),
+        "static-compliance": ({"VT_mL": 450, "Pplat": 22, "PEEP": 8}, {"VT_mL": 450, "Pplat": 22, "PEEP": 8}),
+        "driving-pressure": ({"Pplat": 22, "PEEP": 8}, {"Pplat": 22, "PEEP": 8}),
+        "minute-ventilation": ({"VT_L": 0.5, "RR": 14}, {"VT_L": 0.5, "RR": 14}),
+        "do2": ({"CO_L_min": 5, "CaO2_mL_dL": 20}, {"CO_L_min": 5, "CaO2_mL_dL": 20}),
+        "cardiac-index": ({"CO_L_min": 5, "BSA_m2": 1.9}, {"CO_L_min": 5, "BSA_m2": 1.9}),
+        "svr": ({"MAP": 70, "CVP": 5, "CO_L_min": 5}, {"MAP": 70, "CVP": 5, "CO_L_min": 5}),
+    }
+
+    def test_each_equals_the_canonical_engine(self):
+        for name, (values, engine_inputs) in self.CASES.items():
+            result = ask(name, values)["result"]
+            value, unit = canonical(name, engine_inputs)
+            self.assertEqual((result["value"], result["unit"]), (value, unit), name)
+        self.assertEqual(ask("svr", {"MAP": 70, "CVP": 5, "CO_L_min": 5})["result"]["value"], 1040)
+        self.assertAlmostEqual(ask("rox", {"SpO2": 94, "FiO2": 0.4, "RR": 22})["result"]["value"], 10.6818, places=3)
+        self.assertEqual(len(api.FORMULA_IDS), 32)
+
+    def test_unit_guards_reject_instead_of_converting(self):
+        for name, values in (("minute-ventilation", {"VT_L": 500, "RR": 14}), ("rox", {"SpO2": 94, "FiO2": 40, "RR": 22}),
+                             ("alveolar-o2", {"FiO2": 21, "PaCO2": 40}), ("static-compliance", {"VT_mL": 450, "Pplat": 8, "PEEP": 8}),
+                             ("driving-pressure", {"Pplat": 5, "PEEP": 8}), ("cardiac-index", {"CO_L_min": 5, "BSA_m2": 19}),
+                             ("svr", {"MAP": 70, "CVP": 5, "CO_L_min": 0})):
+            with self.assertRaises(ValueError, msg=name):
+                ask(name, values)
+
+    def test_zero_is_a_value_where_it_is_physiological(self):
+        self.assertEqual(ask("driving-pressure", {"Pplat": 20, "PEEP": 0})["result"]["value"], 20)
+        self.assertEqual(ask("svr", {"MAP": 70, "CVP": 0, "CO_L_min": 5})["result"]["value"], 1120)
+
 if __name__ == "__main__":
     unittest.main()

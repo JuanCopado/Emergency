@@ -195,6 +195,31 @@ await withClinicalApp(async ({ page, base, browser }) => {
   assert.ok(cao2Shown.replace(',', '.').includes(String(cao2Expected).slice(0, 6)), `CaO2 ${cao2Expected}: ${cao2Shown}`);
   report.journeys.push({ id: 'blood-gas-es', winter: winterExpected, cao2: cao2Expected });
 
+  // Respiratory and haemodynamic formulas in the four languages: the shown value equals the engine for the values written.
+  const RESP = [
+    ['es', 'índice ROX: SpO2 94 %, FiO2 0,4, FR 22 rpm'],
+    ['pt', 'índice ROX: SpO2 94 %, FiO2 0,4, frequência respiratória 22 /min'],
+    ['en', 'ROX index: SpO2 94 %, FiO2 0.4, respiratory rate 22 /min'],
+    ['zh', 'ROX指数：血氧饱和度 94 %，吸入氧浓度 0.4，呼吸频率 22'],
+  ];
+  const roxExpected = await engineFormula(page, 'rox', { SpO2: 94, FiO2: 0.4, RR: 22 });
+  for (const [language, text] of RESP) {
+    await openFast(page, base, language, text);
+    const rox = page.getByTestId('fast-score-answer-rox');
+    const shown = await rox.getByTestId('fast-formula-value').innerText();
+    assert.ok(shown.replace(',', '.').includes(String(Math.round(roxExpected * 100) / 100).slice(0, 5)), `${language}: ROX ${roxExpected}, got ${shown}`);
+    report.journeys.push({ id: `rox-${language}`, value: roxExpected });
+  }
+  await openFast(page, base, 'es', 'resistencia vascular sistémica: PAM 70 mmHg, PVC 5 mmHg, gasto cardíaco 5 L/min');
+  const svrShown = await page.getByTestId('fast-score-answer-svr').getByTestId('fast-formula-value').innerText();
+  const svrExpected = await engineFormula(page, 'svr', { MAP: 70, CVP: 5, CO_L_min: 5 });
+  assert.ok(svrShown.replace(/[.,\s]/g, '').includes(String(svrExpected)), `SVR ${svrExpected}: ${svrShown}`);
+  report.journeys.push({ id: 'svr-es', value: svrExpected });
+  // Millilitres are never converted for a litre contract: the value is asked for again, not guessed.
+  await openFast(page, base, 'es', 'ventilación minuto: volumen corriente 500 mL, FR 14');
+  assert.ok(await page.getByTestId('fast-score-missing').count() > 0 || await page.getByTestId('fast-score-answer-minute-ventilation').getByTestId('fast-formula-value').count() === 0, 'millilitres were not converted');
+  report.journeys.push({ id: 'minute-ventilation-ml-not-converted' });
+
   // Transfer: an explicit action carries the result to the note (memory only), where it is listed and can be removed.
   await openFast(page, base, 'es', 'función renal: varón, 70 años, 80 kg, creatinina 1,2 mg/dL');
   const renal = page.getByTestId('fast-score-answer-cockcroft-gault');

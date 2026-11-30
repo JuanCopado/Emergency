@@ -135,7 +135,17 @@
       "SpO2": "SpO₂",
       "height_m": "Talla (m)",
       "Hb": "Hemoglobina",
-      "SaO2": "SaO₂"
+      "SaO2": "SaO₂",
+      "MAP": "Presión arterial media (mmHg)",
+      "RR": "Frecuencia respiratoria (/min)",
+      "VT_mL": "Volumen corriente (mL)",
+      "VT_L": "Volumen corriente (L)",
+      "Pplat": "Presión meseta (cmH₂O)",
+      "PEEP": "PEEP (cmH₂O)",
+      "CO_L_min": "Gasto cardíaco (L/min)",
+      "CaO2_mL_dL": "CaO₂ (mL O₂/dL)",
+      "BSA_m2": "Superficie corporal (m²)",
+      "CVP": "Presión venosa central (mmHg)"
     },
     "cons": {
       "alert": "Alerta",
@@ -308,7 +318,17 @@
       "SpO2": "SpO₂",
       "height_m": "Altura (m)",
       "Hb": "Hemoglobina",
-      "SaO2": "SaO₂"
+      "SaO2": "SaO₂",
+      "MAP": "Pressão arterial média (mmHg)",
+      "RR": "Frequência respiratória (/min)",
+      "VT_mL": "Volume corrente (mL)",
+      "VT_L": "Volume corrente (L)",
+      "Pplat": "Pressão de plateau (cmH₂O)",
+      "PEEP": "PEEP (cmH₂O)",
+      "CO_L_min": "Débito cardíaco (L/min)",
+      "CaO2_mL_dL": "CaO₂ (mL O₂/dL)",
+      "BSA_m2": "Superfície corporal (m²)",
+      "CVP": "Pressão venosa central (mmHg)"
     },
     "cons": {
       "alert": "Alerta",
@@ -481,7 +501,17 @@
       "SpO2": "SpO₂",
       "height_m": "Height (m)",
       "Hb": "Hemoglobin",
-      "SaO2": "SaO₂"
+      "SaO2": "SaO₂",
+      "MAP": "Mean arterial pressure (mmHg)",
+      "RR": "Respiratory rate (/min)",
+      "VT_mL": "Tidal volume (mL)",
+      "VT_L": "Tidal volume (L)",
+      "Pplat": "Plateau pressure (cmH₂O)",
+      "PEEP": "PEEP (cmH₂O)",
+      "CO_L_min": "Cardiac output (L/min)",
+      "CaO2_mL_dL": "CaO₂ (mL O₂/dL)",
+      "BSA_m2": "Body surface area (m²)",
+      "CVP": "Central venous pressure (mmHg)"
     },
     "cons": {
       "alert": "Alert",
@@ -654,7 +684,17 @@
       "SpO2": "SpO₂",
       "height_m": "身高（米）",
       "Hb": "血红蛋白",
-      "SaO2": "SaO₂"
+      "SaO2": "SaO₂",
+      "MAP": "平均动脉压 (mmHg)",
+      "RR": "呼吸频率 (次/分)",
+      "VT_mL": "潮气量 (mL)",
+      "VT_L": "潮气量 (L)",
+      "Pplat": "平台压 (cmH₂O)",
+      "PEEP": "PEEP (cmH₂O)",
+      "CO_L_min": "心输出量 (L/min)",
+      "CaO2_mL_dL": "CaO₂ (mL O₂/dL)",
+      "BSA_m2": "体表面积 (m²)",
+      "CVP": "中心静脉压 (mmHg)"
     },
     "cons": {
       "alert": "清醒",

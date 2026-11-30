@@ -46,6 +46,15 @@ const FORMULA_NAMES: Record<string, string[]> = {
   'ibw-devine': ['peso ideal', 'ideal body weight', 'peso ideal devine', 'devine', '理想体重'],
   'bsa-mosteller': ['superficie corporal', 'body surface area', 'mosteller', '体表面积'],
   cao2: ['cao2', 'contenido arterial de oxigeno', 'contenido de oxigeno', 'arterial oxygen content', 'conteudo arterial de oxigenio', '动脉血氧含量'],
+  'modified-shock-index-formula': ['indice de shock modificado', 'indice de choque modificado', 'modified shock index', '改良休克指数'],
+  rox: ['rox', 'indice rox', 'rox index', 'ROX指数'],
+  'alveolar-o2': ['o2 alveolar', 'oxigeno alveolar', 'presion alveolar de oxigeno', 'alveolar oxygen', 'alveolar o2', 'oxigenio alveolar', '肺泡氧分压'],
+  'static-compliance': ['compliance estatica', 'complacencia estatica', 'distensibilidad estatica', 'static compliance', '静态顺应性'],
+  'driving-pressure': ['driving pressure', 'presion de distension', 'presion de conduccion', 'pressao de distensao', 'pressao de conducao', '驱动压'],
+  'minute-ventilation': ['ventilacion minuto', 'volumen minuto', 'minute ventilation', 'minute volume', 'ventilacao minuto', 'volume minuto', '分钟通气量'],
+  do2: ['do2', 'transporte de oxigeno', 'aporte de oxigeno', 'oxygen delivery', 'transporte de oxigenio', '氧输送'],
+  'cardiac-index': ['indice cardiaco', 'cardiac index', '心脏指数'],
+  svr: ['rvs', 'resistencia vascular sistemica', 'systemic vascular resistance', 'svr', '全身血管阻力'],
 };
 
 function named(text: string, terms: string[]): boolean {
@@ -69,6 +78,8 @@ function formulaHits(text: string): string[] {
   const hits = Object.keys(FORMULA_NAMES).filter(id => named(text, FORMULA_NAMES[id] ?? []));
   const drop = new Set<string>();
   if (hits.includes('albumin-corrected-anion-gap')) drop.add('anion-gap');
+  if (hits.includes('modified-shock-index-formula')) drop.add('shock-index-formula');
+  if (hits.includes('aa-gradient')) drop.add('alveolar-o2');
   if (hits.includes('effective-osmolality')) drop.add('calculated-osmolality');
   if (named(text, ['bazett']) && !named(text, ['fridericia'])) drop.add('qtc-fridericia');
   if (named(text, ['fridericia']) && !named(text, ['bazett'])) drop.add('qtc-bazett');
