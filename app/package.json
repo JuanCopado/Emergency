@@ -70,6 +70,7 @@
     "pretherapy:browser-check": "node scripts/picomatch-mitigation.mjs --check",
     "prefast:browser-check": "node scripts/picomatch-mitigation.mjs --check",
     "prefast:scores-browser-check": "node scripts/picomatch-mitigation.mjs --check",
+    "prei18n:languages-browser-check": "node scripts/picomatch-mitigation.mjs --check",
     "prea-gaps:browser-check": "node scripts/picomatch-mitigation.mjs --check",
     "pretests:browser-check": "node scripts/picomatch-mitigation.mjs --check",
     "predischarge:browser-check": "node scripts/picomatch-mitigation.mjs --check",

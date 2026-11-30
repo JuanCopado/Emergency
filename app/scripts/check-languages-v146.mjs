@@ -1,6 +1,6 @@
 // Real-browser check of the 14 interface languages: document lang/dir, no horizontal overflow, named controls, tap targets,
 // draft notice only for unreviewed languages, Latin digits in clinical output, no console errors. Synthetic data only.
-import assert from 'node:assert/strict';
+/* global document */
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { preview } from 'vite';
