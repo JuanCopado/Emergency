@@ -72,6 +72,18 @@ describe('TESTS connected calculators', () => {
     expect(resolveTestValues(c, {}).missing).toContain('Scr');
   });
 
+  it('keeps a non-finite extracted value out of the confirmed calculation', () => {
+    for (const value of [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY]) {
+      const c = renal();
+      c.fields.Scr = { state: 'single', matches: [m('Cr invalid', value, 'mg/dL')], unit: 'mg/dL', kind: 'number', options: null };
+      expect(resolveTestValues(c, {}).missing).toContain('Scr');
+      const view = wrap(props({ state: { report: { bucket: 'laboratory', index: 0 }, candidate: c, snapshot: 's' } }));
+      expect(screen.getByTestId('tests-calc-review').textContent).not.toContain(String(value));
+      expect(screen.getByRole('button', { name: /calcular/i })).toBeDisabled();
+      view.unmount();
+    }
+  });
+
   it('renders a choice as a labelled select, a reviewer-only note and the declared unit', () => {
     wrap(props({ calculator: 'cockcroft-gault' }));
     const review = screen.getByTestId('tests-calc-review');

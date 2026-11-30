@@ -14,6 +14,7 @@ const FIELD_COPY: Record<'es' | 'en' | 'pt' | 'zh', typeof fieldCopy.es> = field
 type Draft = { token: string; values: Partial<Record<TestFieldKey, string>>; confirmed: boolean };
 const fieldUnit = (field: TestFieldCandidate) => field.unit === undefined ? 'mmol/L' : field.unit;
 const isChoice = (field: TestFieldCandidate) => field.kind === 'choice';
+const finiteMatch = (value: number | null): value is number => value !== null && Number.isFinite(value);
 type Copy = ReturnType<typeof useTherapyCopy>;
 
 export type TestsCalcProps = {
@@ -63,7 +64,7 @@ export function resolveTestValues(candidate: TestCalculationCandidate, values: P
     }
     if (text !== undefined) { explicit = true; missing.push(key); continue; }
     const only = field.state === 'single' ? field.matches[0] : undefined;
-    if (only && only.value !== null && only.unit === unit) resolved[key] = { value: only.value, unit };
+    if (only && finiteMatch(only.value) && only.unit === unit) resolved[key] = { value: only.value, unit };
     else missing.push(key);
   }
   return { resolved, explicit, missing, invalid };
@@ -126,7 +127,7 @@ export default function TestsCalculationPanel(props: TestsCalcProps) {
       {Object.entries(props.state.candidate.fields).map(([key, field]) => {
         const text = current.values[key];
         const single = field.state === 'single' ? field.matches[0] : undefined;
-        const shown = text ?? (single?.value != null ? String(single.value) : '');
+        const shown = text ?? (single && finiteMatch(single.value) ? String(single.value) : '');
         const invalid = text !== undefined && resolved?.invalid.includes(key);
         return <div key={key} className="space-y-2">
           <label className="block"><span className="label">{fieldName(key, c, f)} · {fieldStateText(field.state, c)}</span>
@@ -137,8 +138,8 @@ export default function TestsCalculationPanel(props: TestsCalcProps) {
             {invalid && <span role="alert" className="mt-1 block text-sm text-danger">{c.prepInvalid}</span>}
           </label>
           {field.matches.length > 0 && <ul className="space-y-1 text-sm">{field.matches.map((match: TestCandidateMatch, index) => <li key={index} className="flex flex-wrap items-center gap-2">
-            <span>“{match.raw}” → {match.value === null ? '—' : formatCanonicalNumber(match.value, locale)} {match.unit ?? ''}</span>
-            {match.value !== null && <button type="button" className="btn-ghost" onClick={() => patch(base => ({ ...base, values: { ...base.values, [key]: String(match.value) }, confirmed: false }))}>{c.testsCalcUse}</button>}
+            <span>“{match.raw}” → {!finiteMatch(match.value) ? '—' : formatCanonicalNumber(match.value, locale)} {match.unit ?? ''}</span>
+            {finiteMatch(match.value) && <button type="button" className="btn-ghost" onClick={() => patch(base => ({ ...base, values: { ...base.values, [key]: String(match.value) }, confirmed: false }))}>{c.testsCalcUse}</button>}
           </li>)}</ul>}
         </div>;
       })}
