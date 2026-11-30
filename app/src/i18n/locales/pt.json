@@ -371,7 +371,8 @@
     "suggestion": "Pelo fuso horário deste dispositivo poderá exercer em {{country}}. É apenas uma sugestão: não altera o idioma nem se aplica sem a sua confirmação.",
     "suggestionConfirm": "Confirmar {{country}}",
     "suggestionDismiss": "Ignorar",
-    "eeaCentral": "Apenas autorização centralizada UE/EEE"
+    "eeaCentral": "Apenas autorização centralizada UE/EEE",
+    "directoryOnly": "Apenas diretório regulatório; RCM por verificar"
   },
   "countryNotes": {
     "noDifference": "Revisto · sem diferenças materiais",

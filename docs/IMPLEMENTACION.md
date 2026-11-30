@@ -1,5 +1,14 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Evidencia por campo en los 132 módulos · 30/11/2026
+- `clinical/scripts/module_field_evidence.py` → `references/module-field-evidence-20261130.json`: por módulo, cada afirmación con dosis/ritmo/umbral y si lleva referencia primaria en la propia viñeta; si no, si el módulo tiene fuente primaria en el registro de evidencia. Resultado: 380 afirmaciones de dosis en 82 módulos; 60 citadas en la viñeta, 320 sin cita en la viñeta (80 módulos con fuente primaria solo a nivel de módulo, 2 totalmente citados, 49 sin afirmaciones de dosis, 1 sin texto). Es heurística de revisión, no un error probado; ningún módulo se bloquea entero: solo se listan los campos.
+- Uso: el protocolo se construye sobre los campos citados y se marcan pendientes solo los campos sin cita (cola para Gemini con la fuente por campo).
+
+## Adaptadores farmacológicos nacionales reutilizables · 30/11/2026
+- `clinical/scripts/national_adapter_registry.py` + contratos `clinical/references/national-adapters/{ES,PT,EEA}.json`: un país nuevo = un fichero de contrato (validado: sin extrapolación, sin fuentes de otro país, sin verificación nacional declarada en el nivel UE/EEE); ningún protocolo ni resolvedor se edita. `resolve(país, fuente)` → `verified_national` / `eea_central_only` / `not_evaluable`; el idioma nunca selecciona país.
+- Probado con los datos existentes: ES y PT con sus fuentes de producto (derivadas de los perfiles de revisión), UE/EEE (30 miembros) con las fuentes EMA; 5 ids que nombran dos jurisdicciones (p. ej. `CIMA-34388-PT-FURADANTINA`) quedan sin asignar en `national-adapters-unassigned-sources.json` hasta verificarlos (la derivación anterior los contaba en ES y PT).
+- App: el nivel del selector de país sale de esos contratos (producto verificado / solo directorio regulatorio / autorización central UE/EEE / ninguno).
+
 ## Corrección técnica: 19 errores de gasometría · 30/11/2026
 - Causa raíz: no eran regresiones clínicas. En local faltaban `BG_OCR_MODEL`, `NODE_PATH` y `BG_TEST_FONT` (la CI los fija); el modelo OCR verificado (SHA-256 fijado en `tools/blood-gas-ocr/MODEL.json`) y `node_modules` ya estaban en el repositorio.
 - Corrección: `clinical/tests/bg_env.py` apunta una ejecución local no configurada a esos ficheros solo si el hash coincide; el código de producto sigue sin modelo → falla cerrado. Ninguna fórmula ni prueba relajada. Resultado: 81/81 pruebas de gasometría OK (3 omitidas).

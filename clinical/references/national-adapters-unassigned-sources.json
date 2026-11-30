@@ -1,0 +1,10 @@
+{
+  "sources": [
+    "CIMA-34388-PT-FURADANTINA",
+    "CIMA-67217-INFARMED-TANSULOSINA",
+    "CIMA-76799-INFARMED-MONURIL",
+    "CIMA-80066-INFARMED-AMOXCLAV",
+    "CIMA-84357-TORADOL-PT"
+  ],
+  "note": "Source ids that name two jurisdictions; assigned to none until verified"
+}
