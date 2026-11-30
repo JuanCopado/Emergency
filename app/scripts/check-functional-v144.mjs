@@ -170,9 +170,16 @@ try {
       if (c.id === 'acs-st-elevation') {
         row.binary_downloads = [];
         for (const [label, format] of [['PDF', 'pdf'], ['Word (.docx)', 'docx']]) {
-          const binaryPromise = page.waitForEvent('download');
+          // A rejected render never emits a download: assert the export response first
+          // so a backend failure reports its status instead of an opaque download timeout.
+          const responsePromise = page.waitForResponse(r => r.url().endsWith('/api/clinical-note/export'));
+          const downloadPromise = page.waitForEvent('download');
+          downloadPromise.catch(() => {});
           await page.getByRole('button', { name: label, exact: true }).click();
-          const binary = await binaryPromise;
+          const response = await responsePromise;
+          const body = await response.json().catch(() => null);
+          assert.equal(response.status(), 200, `${format} export failed: ${JSON.stringify(body)}`);
+          const binary = await downloadPromise;
           assert.equal(await binary.failure(), null);
           if (process.env.FUNCTIONAL_QA_DOWNLOAD_DIR) {
             mkdirSync(process.env.FUNCTIONAL_QA_DOWNLOAD_DIR, { recursive: true });
