@@ -99,10 +99,28 @@ class MissingDataAndGates(unittest.TestCase):
         self.assertIn("BLOCK_SPLIT_025_CIMA78947", run(requested_dose_mg=0.25)["blocks"])
         self.assertNotIn("BLOCK_SPLIT_025_CIMA78947", run(requested_dose_mg=0.5)["blocks"])
 
-    def test_portugal_stays_not_evaluable(self):
+    def test_portugal_unknown_product_is_not_evaluable(self):
         out = run(jurisdiction="PT", product="Colchicine 1 mg Jaba Recordati")
-        self.assertEqual(out["status"], "NOT_EVALUABLE_PT_RCM_PENDING")
+        self.assertEqual(out["status"], "NOT_EVALUABLE_PRODUCT")
         self.assertIsNone(out["regimen"])
+
+    def test_portugal_renal_block_below_30_and_half_dose_below_50(self):
+        # DEC-PT-RCM-03: hard block at CrCl < 30; 30 to < 50 halves the dose; never a Portuguese regimen.
+        pt = lambda crcl: run(jurisdiction="PT", product=col.PT_PRODUCT, crcl_cg=crcl)
+        self.assertEqual(pt(29.9)["blocks"], ["BLOCK_SEVERE_RENAL_OR_HD"])
+        for crcl, halved in ((30, True), (49.9, True), (50, False), (90, False)):
+            out = pt(crcl)
+            self.assertEqual(out["status"], "NOT_EVALUABLE_PT_REGIMEN_NOT_DECIDED", crcl)
+            self.assertEqual(out["blocks"], [], crcl)
+            self.assertIsNone(out["regimen"], crcl)
+            self.assertEqual("ALERT_PT_RENAL_HALVE_DOSE" in [a["code"] for a in out["alerts"]], halved, crcl)
+        for value in (None, float("nan"), 0):
+            self.assertEqual(pt(value)["status"], "NOT_EVALUABLE_MISSING_DATA")
+
+    def test_portugal_diarrhea_rule_never_suggests_antidiarrheals(self):
+        # DEC-PT-RCM-04: reduce or stop colchicine; the RCM PT §4.4 antidiarrhoeal sentence is not followed.
+        out = run(jurisdiction="PT", product=col.PT_PRODUCT, crcl_cg=80)
+        self.assertIn("ALERT_DIARRHEA_REDUCE_OR_STOP_NO_ANTIDIARRHEAL", [a["code"] for a in out["alerts"]])
 
     def test_agepha_and_colchimax(self):
         self.assertEqual(run(product=col.AGEPHA)["blocks"], ["BLOCK_AGEPHA_WRONG_INDICATION"])

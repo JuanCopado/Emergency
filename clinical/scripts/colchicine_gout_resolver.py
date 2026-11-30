@@ -1,7 +1,10 @@
 """Owner-confirmed acute gout colchicine rules (DEC-COLCHICINE-EU-US-01). Not wired to any route or profile.
 
 Sources read on 2026-11-29: CIMA 78947 (Colchicina SEID 0,5 mg, revision December 2025) sections 3, 4.2, 4.3, 4.4,
-4.5, 4.6 and 4.8. Portugal stays not evaluable until the current RCM (Infomed med_id=2073) is read directly.
+4.5, 4.6 and 4.8. Portugal (Infomed med_id=2073 RCM, approved 30-09-2022, read 2026-11-30) applies only the
+owner's DEC-PT-RCM-03 (hard block at CrCl < 30 mL/min Cockcroft-Gault; halve the dose from 30 to < 50) and
+DEC-PT-RCM-04 (never antidiarrhoeals for colchicine diarrhoea: reduce or stop colchicine). The Portuguese regimen and
+the remaining RCM PT guards are not decided, so no Portuguese regimen is returned.
 """
 import math
 
@@ -27,6 +30,26 @@ def _normal(name):
     return str(name).strip().lower().replace("á", "a").replace("é", "e").replace("í", "i").replace("ó", "o").replace("ú", "u")
 
 
+PT_PRODUCT = "INFOMED-2073"
+PT_DIARRHEA_RULE = {"code": "ALERT_DIARRHEA_REDUCE_OR_STOP_NO_ANTIDIARRHEAL", "kind": "precaution"}
+
+
+def _resolve_pt(product, crcl_cg):
+    """DEC-PT-RCM-03/04 only: renal block or 50 % reduction and the diarrhoea rule; never a Portuguese regimen."""
+    if product != PT_PRODUCT:
+        return {"status": "NOT_EVALUABLE_PRODUCT", "blocks": [], "regimen": None, "alerts": []}
+    crcl = _num(crcl_cg)
+    if crcl is None or crcl <= 0:
+        return {"status": "NOT_EVALUABLE_MISSING_DATA", "blocks": [], "regimen": None, "alerts": [],
+                "missing": ["crcl_cg"]}
+    if crcl < 30:
+        return {"status": "BLOCKED", "blocks": ["BLOCK_SEVERE_RENAL_OR_HD"], "regimen": None, "alerts": []}
+    alerts = [PT_DIARRHEA_RULE]
+    if crcl < 50:
+        alerts.append({"code": "ALERT_PT_RENAL_HALVE_DOSE", "kind": "precaution"})
+    return {"status": "NOT_EVALUABLE_PT_REGIMEN_NOT_DECIDED", "blocks": [], "regimen": None, "alerts": alerts}
+
+
 def resolve(jurisdiction, product, age_years, crcl_cg, flags, inhibitor_days, concomitant=(), requested_dose_mg=None,
             indication="acute_gout"):
     """Return a structured outcome; never assumes a missing safety fact is negative.
@@ -39,7 +62,7 @@ def resolve(jurisdiction, product, age_years, crcl_cg, flags, inhibitor_days, co
         return {"status": "NOT_PURE_PRODUCT", "blocks": [], "regimen": None,
                 "alerts": [{"code": "ALERT_COLCHIMAX_ANTICHOLINERGIC", "kind": "precaution"}]}
     if jurisdiction == "PT":
-        return {"status": "NOT_EVALUABLE_PT_RCM_PENDING", "blocks": [], "regimen": None, "alerts": []}
+        return _resolve_pt(product, crcl_cg)
     if (jurisdiction, product) not in (("ES", ES_PRODUCT), ("US", US_PRODUCT)):
         return {"status": "NOT_EVALUABLE_PRODUCT", "blocks": [], "regimen": None, "alerts": []}
     age, crcl = _num(age_years), _num(crcl_cg)
