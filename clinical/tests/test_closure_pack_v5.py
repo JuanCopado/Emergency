@@ -39,15 +39,13 @@ class LatestCandidates(unittest.TestCase):
 
     def test_known_defects_stay_reported_until_the_text_stops_showing_them(self):
         blockers = {pid: " | ".join(item["material_blockers"]) for pid, item in REPORT.items()}
-        for pid in ("tx-cap-adult", "tx-pediatric-croup", "tx-acute-asthma-exacerbation-adult", "tx-copd-exacerbation-adult",
-                    "tx-atrial-fibrillation-rvr-adult", "tx-pulmonary-embolism-dvt-adult", "tx-syncope-ed-adult"):
-            self.assertIn("EMERGENCY_NUMBER_HARDCODED_112", blockers[pid], pid)
-        self.assertNotIn("EMERGENCY_NUMBER_HARDCODED_112", blockers["tx-ssti-cellulitis-abscess-adult"])
-        self.assertIn("PE_RIVAROXABAN_MISSED_DOSE_ABSENT_FROM_DISCHARGE", blockers["tx-pulmonary-embolism-dvt-adult"])
+        for pid, text in blockers.items():
+            self.assertNotIn("EMERGENCY_NUMBER_HARDCODED_112", text, pid)  # corrected: reconsultation wording, no phone number
+        self.assertNotIn("PE_RIVAROXABAN_MISSED_DOSE_ABSENT_FROM_DISCHARGE", blockers["tx-pulmonary-embolism-dvt-adult"])
         self.assertIn("PE_AHA_ACC_SUBCATEGORY_CLAIM_UNVERIFIED", blockers["tx-pulmonary-embolism-dvt-adult"])
         self.assertNotIn("PE_AHA_ACC_C_AND_D_FUSED", blockers["tx-pulmonary-embolism-dvt-adult"])  # fixed in the new version
-        self.assertIn("WELLENS_GROUPED_WITH_REPERFUSION_EQUIVALENTS", blockers["tx-stemi-acute-phase-adult"])
-        self.assertIn("CAP_STABILITY", blockers["tx-cap-adult"])
+        self.assertNotIn("WELLENS_GROUPED_WITH_REPERFUSION_EQUIVALENTS", blockers["tx-stemi-acute-phase-adult"])
+        self.assertNotIn("CAP_STABILITY", blockers["tx-cap-adult"])
 
     def test_detectors_fire_on_synthetic_text_and_stay_quiet_on_clean_text(self):
         pe = {"profile_id": "tx-pulmonary-embolism-dvt-adult", "discharge_patient_instructions": {"x": ["Llamar al 112. Si olvida una dosis tome la siguiente."]}}
@@ -196,16 +194,13 @@ class DecisionFields(unittest.TestCase):
 class DischargeConnection(unittest.TestCase):
     DIGEST = "a" * 64
 
-    def test_payload_is_bound_to_the_digest_and_the_number_follows_the_declared_country(self):
-        us = closure.discharge_for_treatment("tx-cap-adult", self.DIGEST, "US")
-        self.assertEqual(us["bound_plan_digest"], self.DIGEST)
-        text = json.dumps(us["payload"], ensure_ascii=False)
-        self.assertIn("911", text)
-        self.assertNotRegex(text, r"(?<!\d)112(?!\d)")
-        undeclared = json.dumps(closure.discharge_for_treatment("tx-cap-adult", self.DIGEST)["payload"], ensure_ascii=False)
-        self.assertNotRegex(undeclared, r"(?<!\d)(112|911|999)(?!\d)")
-        self.assertIn("número de emergencias local", undeclared)
-        self.assertIn("112", json.dumps(closure.discharge_for_treatment("tx-cap-adult", self.DIGEST, "ES")["payload"], ensure_ascii=False))
+    def test_payload_is_bound_to_the_digest_and_carries_no_phone_number_for_any_country(self):
+        for country in (None, "US", "ES", "GB", "JP"):
+            result = closure.discharge_for_treatment("tx-cap-adult", self.DIGEST, country)
+            self.assertEqual(result["bound_plan_digest"], self.DIGEST)
+            text = json.dumps(result["payload"], ensure_ascii=False)
+            self.assertNotRegex(text, r"(?<!\d)(112|911|999)(?!\d)")
+            self.assertIn("reconsultar", text.lower())
 
     def test_it_never_decides_the_discharge_and_inpatient_only_profiles_stay_not_applicable(self):
         for pid, _ in readiness.CANDIDATE_FILES_V5:

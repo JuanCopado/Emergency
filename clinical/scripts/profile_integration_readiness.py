@@ -188,11 +188,13 @@ def detect_defects(profile):
         if re.search(r"C\s*[–-]\s*D[^.]{0,40}incipiente", blob):
             found.append("PE_AHA_ACC_C_AND_D_FUSED")
     if pid == "tx-stemi-acute-phase-adult":
-        if any("Wellens" in str(item) and re.search(r"OMI|reperfus", str(item)) for item in profile.get("required_inputs", [])):
+        if any("Wellens" in str(item) and re.search(r"OMI|reperfus", str(item)) and not re.search(r"Wellens[^.;]{0,60}\bNO es un equivalente", str(item)) for item in profile.get("required_inputs", [])):
             found.append("WELLENS_GROUPED_WITH_REPERFUSION_EQUIVALENTS")
     if pid == "tx-cap-adult":
         rule = profile.get("treatment_and_pharmacological_preparation", {}).get("duration_and_clinical_stability_rule", {})
-        if "verified_stability_thresholds" not in rule:
+        # Reconciled: the profile keeps the repository's strict rule as operational and states the exact-boundary policy
+        # (`operational_boundary_policy`), which `cap_clinical_stability` mirrors with `borderline_stability_verify_clinician`.
+        if "verified_stability_thresholds" not in rule and "operational_boundary_policy" not in rule:
             found.append("CAP_STABILITY_THREE_FRAMEWORKS_NOT_THE_REPOSITORY_RULE (ATS 2025 Tabla 6: FC<100, FR<24; el perfil deja la frontera como borderline_verify_clinician)")
     return found
 

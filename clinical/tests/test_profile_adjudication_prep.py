@@ -127,8 +127,8 @@ class Corrections(unittest.TestCase):
         self.assertFalse(hasattr(r, "EMERGENCY_NUMBERS"))
 
     def test_no_current_profile_discharge_instruction_cites_a_phone_number(self):
-        for _, name in readiness.CANDIDATE_FILES_V4:
-            blob = json.dumps(profile(name)["discharge_patient_instructions"], ensure_ascii=False)
+        for _, name in readiness.CANDIDATE_FILES_V6:
+            blob = json.dumps(json.loads((readiness.CANDIDATES_V5 / name).read_text(encoding="utf-8"))["discharge_patient_instructions"], ensure_ascii=False)
             self.assertNotRegex(blob, r"(?<!\d)(112|911|999)(?!\d)", name)
             self.assertRegex(blob.lower(), r"reconsult|urgencias|atención urgente", name)
 

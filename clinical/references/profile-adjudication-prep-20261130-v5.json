@@ -1,151 +1,151 @@
 {
-  "schema_version": "1.0",
-  "recorded_on": "2026-11-30",
-  "status": "REVIEW_ONLY_NOT_ADMITTED",
-  "runtime_enabled": false,
-  "clinical_status": "CLINICALLY_PENDING",
-  "release_status": "NO_GO_CLINICAL_RELEASE",
-  "pack": "EMERGENCY_CIERRE_CIENTIFICO_OPERATIVO_7bb4924a_20261130.zip",
-  "supersedes": "profile-adjudication-prep-20261130.json (v4 candidates)",
-  "blockers_policy": "Los bloqueos materiales se calculan en profile_integration_readiness.assess_v5 a partir del contenido de cada perfil (detectores) más las decisiones del propietario pendientes; no se escriben a mano.",
-  "profiles": [
-    {
-      "profile_id": "tx-acute-asthma-exacerbation-adult",
-      "file": "profile_admission_ready_tx_acute_asthma_adult_v2.json",
-      "sha256": "e84bb4701306d94267c39e508b99cffbfd48f459c8158dcf5513a0198f54ad6d",
-      "profile_version_declared": "v2",
-      "owner_questions_pending": [
-        "DEC-ASTHMA-MGSO4-OFFLABEL-01"
-      ],
-      "ready_for_activation": false
-    },
-    {
-      "profile_id": "tx-atrial-fibrillation-rvr-adult",
-      "file": "profile_admission_ready_tx_atrial_fibrillation_rvr_adult_v3.json",
-      "sha256": "771fb6ff0c59af390177062362dfb80b7688ad632d759855c5c27326fc884efc",
-      "profile_version_declared": "v3",
-      "owner_questions_pending": [],
-      "ready_for_activation": false
-    },
-    {
-      "profile_id": "tx-cap-adult",
-      "file": "profile_admission_ready_tx_cap_adult_v4.json",
-      "sha256": "4a6eebb31ec1fe346836c7d3e950167c8be02e90d72b0409ac0ad9597ecb0735",
-      "profile_version_declared": "v4",
-      "owner_questions_pending": [],
-      "ready_for_activation": false
-    },
-    {
-      "profile_id": "tx-copd-exacerbation-adult",
-      "file": "profile_admission_ready_tx_copd_exacerbation_adult_v2.json",
-      "sha256": "1a63a2431f34ee99847dab199d24e44dc736f50d107cd60b32e4ebc824b12130",
-      "profile_version_declared": "v2",
-      "owner_questions_pending": [],
-      "ready_for_activation": false
-    },
-    {
-      "profile_id": "tx-eap-acute-pulmonary-edema-adult",
-      "file": "profile_admission_ready_tx_eap_adult_v3.json",
-      "sha256": "7eb9f36f1710711a264d0b500b06ef1c107e708f7db967a41813952531f651fc",
-      "profile_version_declared": "v3",
-      "owner_questions_pending": [],
-      "ready_for_activation": false
-    },
-    {
-      "profile_id": "tx-pediatric-croup",
-      "file": "profile_admission_ready_tx_pediatric_croup_v3.json",
-      "sha256": "86be2223eeef33341f910b588dac246bdd2f34fea78bf8e40ccbacb5c111573f",
-      "profile_version_declared": "v3",
-      "owner_questions_pending": [],
-      "ready_for_activation": false
-    },
-    {
-      "profile_id": "tx-pulmonary-embolism-dvt-adult",
-      "file": "profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v4.json",
-      "sha256": "bfb7812ab54c3c458c62aa06eb544aa1acc7d1b6a3d9a9641d7bf6faf6f37f96",
-      "profile_version_declared": "v3",
-      "owner_questions_pending": [],
-      "ready_for_activation": false
-    },
-    {
-      "profile_id": "tx-renal-colic-and-uti-adult",
-      "file": "profile_admission_ready_tx_renal_colic_uti_adult_v4.json",
-      "sha256": "59c6876d95d30a5e73e9967c68f1a52536a79cb74464246771dc7e1bef78a43e",
-      "profile_version_declared": "v4",
-      "owner_questions_pending": [
-        "DEC-RENAL-TAMSULOSIN-OFFLABEL-01"
-      ],
-      "ready_for_activation": false
-    },
-    {
-      "profile_id": "tx-ssti-cellulitis-abscess-adult",
-      "file": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v3.json",
-      "sha256": "b5ed9fef010c0b9e3d396663b13e0f7d8493a6d3354a0bdc90a7665818cc1f4d",
-      "profile_version_declared": "v3",
-      "owner_questions_pending": [
-        "DEC-SSTI-ABSCESS-ABX-01"
-      ],
-      "ready_for_activation": false
-    },
-    {
-      "profile_id": "tx-stemi-acute-phase-adult",
-      "file": "profile_admission_ready_tx_stemi_adult_v4.json",
-      "sha256": "39bbe04056bf6d7e3d92b23d1d6a81984eb01a7af80b73ac10dd4edc7020789b",
-      "profile_version_declared": "v4",
-      "owner_questions_pending": [],
-      "ready_for_activation": false
-    },
-    {
-      "profile_id": "tx-syncope-ed-adult",
-      "file": "profile_admission_ready_tx_syncope_ed_adult_v3.json",
-      "sha256": "55ad7d3c4d42401c77bbc216268bec537017c1a52d7e25038576236d4be4c29a",
-      "profile_version_declared": "v3",
-      "owner_questions_pending": [
-        "DEC-SYNCOPE-BRADY-THRESHOLD-01"
-      ],
-      "ready_for_activation": false
-    }
-  ],
-  "owner_questions_proposed": [
-    {
-      "id": "DEC-SSTI-ABSCESS-ABX-01",
-      "profile_id": "tx-ssti-cellulitis-abscess-adult",
-      "status": "PENDING_OWNER_EXPLICIT_DECISION",
-      "question_es": "¿Apruebas la Opción A para absceso cutáneo simple tras incisión y drenaje: incisión y drenaje obligatorios y antibiótico adyuvante condicional o por decisión compartida (preferir TMP-SMX o doxiciclina antes que clindamicina; nunca cefalosporina), sin prescripción antibiótica rutinaria automática? SÍ/NO",
-      "source": "closure-pack-20261130/owner_4_new_medical_decisions_7bb4924a.json (opción A recomendada por Gemini; sin respuesta del propietario)",
-      "source_check_note": "Cotejo 2026-11-30: BMJ 2018 verificado para TMP-SMX o clindamicina; doxiciclina (incluida en la opción A) no figura en esa recomendación.",
-      "source_check": "decision-source-check-20261130.json"
-    },
-    {
-      "id": "DEC-ASTHMA-MGSO4-OFFLABEL-01",
-      "profile_id": "tx-acute-asthma-exacerbation-adult",
-      "status": "PENDING_OWNER_EXPLICIT_DECISION",
-      "question_es": "¿Autorizas incluir MgSO4 2 g IV en 20 min en asma grave o refractaria con aviso OFF-LABEL obligatorio, validación de concentración ES/PT y bloqueo con ClCr < 30 mL/min, bloqueo AV o miastenia gravis? SÍ/NO",
-      "source": "closure-pack-20261130/owner_4_new_medical_decisions_7bb4924a.json (opción A recomendada por Gemini; sin respuesta del propietario)",
-      "source_check_note": "Cotejo 2026-11-30: 1,2–2 g en 20 min verificado (BTS/SIGN, Cochrane); la opción fija 2 g; GINA primario no verificado.",
-      "source_check": "decision-source-check-20261130.json"
-    },
-    {
-      "id": "DEC-RENAL-TAMSULOSIN-OFFLABEL-01",
-      "profile_id": "tx-renal-colic-and-uti-adult",
-      "status": "PENDING_OWNER_EXPLICIT_DECISION",
-      "question_es": "¿Apruebas ofrecer tamsulosina 0,4 mg/24 h (máx. 4 semanas) solo en litiasis ureteral distal confirmada de 5–10 mm, con aviso OFF-LABEL (y aviso específico en mujeres), advertencia de IFIS y bloqueo con dutasterida? SÍ/NO",
-      "source": "closure-pack-20261130/owner_4_new_medical_decisions_7bb4924a.json (opción A recomendada por Gemini; sin respuesta del propietario)",
-      "source_check_note": "Cotejo 2026-11-30: EAU 5–10 mm verificado; AUA 2026 recomienda ≤10 mm (la opción A es más restrictiva que AUA).",
-      "source_check": "decision-source-check-20261130.json"
-    },
-    {
-      "id": "DEC-SYNCOPE-BRADY-THRESHOLD-01",
-      "profile_id": "tx-syncope-ed-adult",
-      "status": "PENDING_OWNER_EXPLICIT_DECISION",
-      "question_es": "¿Apruebas la estratificación ESC 2018 en síncope: FC < 40 lpm bloqueo duro del alta con telemetría o ingreso; 40–49 lpm alerta y observación, con exención motivada solo en deportista con síncope vasovagal inequívoco y ECG sin trastorno de conducción? SÍ/NO",
-      "source": "closure-pack-20261130/owner_4_new_medical_decisions_7bb4924a.json (opción A recomendada por Gemini; sin respuesta del propietario)",
-      "source_check_note": "Cotejo 2026-11-30: <40 lpm/pausas >3 s y 40–50 lpm verificados en ESC 2018 (la fuente dice 40–50, no 40–49); exención del atleta no verificada.",
-      "source_check": "decision-source-check-20261130.json"
-    }
-  ],
-  "not_changed": {
-    "owner_decisions_confirmed": 7,
-    "pt_rcm_decisions": "sin cambios (registradas por OpenCode como SÍ; confirmar con el propietario)"
+ "schema_version": "1.0",
+ "recorded_on": "2026-11-30",
+ "status": "REVIEW_ONLY_NOT_ADMITTED",
+ "runtime_enabled": false,
+ "clinical_status": "CLINICALLY_PENDING",
+ "release_status": "NO_GO_CLINICAL_RELEASE",
+ "pack": "EMERGENCY_CIERRE_CIENTIFICO_OPERATIVO_7bb4924a_20261130.zip",
+ "supersedes": "profile-adjudication-prep-20261130.json (v4 candidates)",
+ "blockers_policy": "Los bloqueos materiales se calculan en profile_integration_readiness.assess_v5 a partir del contenido de cada perfil (detectores) más las decisiones del propietario pendientes; no se escriben a mano.",
+ "profiles": [
+  {
+   "profile_id": "tx-acute-asthma-exacerbation-adult",
+   "file": "profile_admission_ready_tx_acute_asthma_adult_v2.json",
+   "sha256": "b87b610c0761940956ca6d04472a27920a5f7129d10d56cf0968823530a53d03",
+   "profile_version_declared": "v2",
+   "owner_questions_pending": [
+    "DEC-ASTHMA-MGSO4-OFFLABEL-01"
+   ],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-atrial-fibrillation-rvr-adult",
+   "file": "profile_admission_ready_tx_atrial_fibrillation_rvr_adult_v3.json",
+   "sha256": "4b51c4183abae8490db527015b185d070caeb0bcc882807344d11353b723a0a5",
+   "profile_version_declared": "v3",
+   "owner_questions_pending": [],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-cap-adult",
+   "file": "profile_admission_ready_tx_cap_adult_v4.json",
+   "sha256": "2ca650716ebeb5223e1696dbb05e3360a800b301cd27dbe3b3215cba71ce835c",
+   "profile_version_declared": "v4",
+   "owner_questions_pending": [],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-copd-exacerbation-adult",
+   "file": "profile_admission_ready_tx_copd_exacerbation_adult_v2.json",
+   "sha256": "3ab27045e6ddd432169e3c13702682a3d94cc88005747570f6f592d92a8b657f",
+   "profile_version_declared": "v2",
+   "owner_questions_pending": [],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-eap-acute-pulmonary-edema-adult",
+   "file": "profile_admission_ready_tx_eap_adult_v3.json",
+   "sha256": "a4310bdbe1ce9b7bdfedbd78e5aa1002779273e1eb3b61210a183e1181ef5820",
+   "profile_version_declared": "v3",
+   "owner_questions_pending": [],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-pediatric-croup",
+   "file": "profile_admission_ready_tx_pediatric_croup_v3.json",
+   "sha256": "fe5747443974145b03bb70f11bbd09121de71fbe1c26453e015501e341796b65",
+   "profile_version_declared": "v3",
+   "owner_questions_pending": [],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-pulmonary-embolism-dvt-adult",
+   "file": "profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v4.json",
+   "sha256": "206a3841a59d24161cd9cdcde4c121fa390cb9ff3b54986a24ccf25b73a0e4fd",
+   "profile_version_declared": "v3",
+   "owner_questions_pending": [],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-renal-colic-and-uti-adult",
+   "file": "profile_admission_ready_tx_renal_colic_uti_adult_v4.json",
+   "sha256": "59c6876d95d30a5e73e9967c68f1a52536a79cb74464246771dc7e1bef78a43e",
+   "profile_version_declared": "v4",
+   "owner_questions_pending": [
+    "DEC-RENAL-TAMSULOSIN-OFFLABEL-01"
+   ],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-ssti-cellulitis-abscess-adult",
+   "file": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v3.json",
+   "sha256": "b5ed9fef010c0b9e3d396663b13e0f7d8493a6d3354a0bdc90a7665818cc1f4d",
+   "profile_version_declared": "v3",
+   "owner_questions_pending": [
+    "DEC-SSTI-ABSCESS-ABX-01"
+   ],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-stemi-acute-phase-adult",
+   "file": "profile_admission_ready_tx_stemi_adult_v4.json",
+   "sha256": "c7990f0547c27ba7df72c8103afc89ce299d3aaf92fcceffc68478530abfc1a2",
+   "profile_version_declared": "v4",
+   "owner_questions_pending": [],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-syncope-ed-adult",
+   "file": "profile_admission_ready_tx_syncope_ed_adult_v3.json",
+   "sha256": "5ba5b0b6d89c85577326ac3a14420a7632b70034220de72f9578ca4f518525fa",
+   "profile_version_declared": "v3",
+   "owner_questions_pending": [
+    "DEC-SYNCOPE-BRADY-THRESHOLD-01"
+   ],
+   "ready_for_activation": false
   }
+ ],
+ "owner_questions_proposed": [
+  {
+   "id": "DEC-SSTI-ABSCESS-ABX-01",
+   "profile_id": "tx-ssti-cellulitis-abscess-adult",
+   "status": "PENDING_OWNER_EXPLICIT_DECISION",
+   "question_es": "¿Apruebas la Opción A para absceso cutáneo simple tras incisión y drenaje: incisión y drenaje obligatorios y antibiótico adyuvante condicional o por decisión compartida (preferir TMP-SMX o doxiciclina antes que clindamicina; nunca cefalosporina), sin prescripción antibiótica rutinaria automática? SÍ/NO",
+   "source": "closure-pack-20261130/owner_4_new_medical_decisions_7bb4924a.json (opción A recomendada por Gemini; sin respuesta del propietario)",
+   "source_check_note": "Cotejo 2026-11-30: BMJ 2018 verificado para TMP-SMX o clindamicina; doxiciclina (incluida en la opción A) no figura en esa recomendación.",
+   "source_check": "decision-source-check-20261130.json"
+  },
+  {
+   "id": "DEC-ASTHMA-MGSO4-OFFLABEL-01",
+   "profile_id": "tx-acute-asthma-exacerbation-adult",
+   "status": "PENDING_OWNER_EXPLICIT_DECISION",
+   "question_es": "¿Autorizas incluir MgSO4 2 g IV en 20 min en asma grave o refractaria con aviso OFF-LABEL obligatorio, validación de concentración ES/PT y bloqueo con ClCr < 30 mL/min, bloqueo AV o miastenia gravis? SÍ/NO",
+   "source": "closure-pack-20261130/owner_4_new_medical_decisions_7bb4924a.json (opción A recomendada por Gemini; sin respuesta del propietario)",
+   "source_check_note": "Cotejo 2026-11-30: 1,2–2 g en 20 min verificado (BTS/SIGN, Cochrane); la opción fija 2 g; GINA primario no verificado.",
+   "source_check": "decision-source-check-20261130.json"
+  },
+  {
+   "id": "DEC-RENAL-TAMSULOSIN-OFFLABEL-01",
+   "profile_id": "tx-renal-colic-and-uti-adult",
+   "status": "PENDING_OWNER_EXPLICIT_DECISION",
+   "question_es": "¿Apruebas ofrecer tamsulosina 0,4 mg/24 h (máx. 4 semanas) solo en litiasis ureteral distal confirmada de 5–10 mm, con aviso OFF-LABEL (y aviso específico en mujeres), advertencia de IFIS y bloqueo con dutasterida? SÍ/NO",
+   "source": "closure-pack-20261130/owner_4_new_medical_decisions_7bb4924a.json (opción A recomendada por Gemini; sin respuesta del propietario)",
+   "source_check_note": "Cotejo 2026-11-30: EAU 5–10 mm verificado; AUA 2026 recomienda ≤10 mm (la opción A es más restrictiva que AUA).",
+   "source_check": "decision-source-check-20261130.json"
+  },
+  {
+   "id": "DEC-SYNCOPE-BRADY-THRESHOLD-01",
+   "profile_id": "tx-syncope-ed-adult",
+   "status": "PENDING_OWNER_EXPLICIT_DECISION",
+   "question_es": "¿Apruebas la estratificación ESC 2018 en síncope: FC < 40 lpm bloqueo duro del alta con telemetría o ingreso; 40–49 lpm alerta y observación, con exención motivada solo en deportista con síncope vasovagal inequívoco y ECG sin trastorno de conducción? SÍ/NO",
+   "source": "closure-pack-20261130/owner_4_new_medical_decisions_7bb4924a.json (opción A recomendada por Gemini; sin respuesta del propietario)",
+   "source_check_note": "Cotejo 2026-11-30: <40 lpm/pausas >3 s y 40–50 lpm verificados en ESC 2018 (la fuente dice 40–50, no 40–49); exención del atleta no verificada.",
+   "source_check": "decision-source-check-20261130.json"
+  }
+ ],
+ "not_changed": {
+  "owner_decisions_confirmed": 7,
+  "pt_rcm_decisions": "sin cambios (registradas por OpenCode como SÍ; confirmar con el propietario)"
+ }
 }

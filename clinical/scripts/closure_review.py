@@ -20,7 +20,9 @@ def _json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def discharge_matrix_report(directory=CANDIDATES_V5, files=CANDIDATE_FILES_V5):
+def discharge_matrix_report(directory=CANDIDATES_V5, files=None):
+    from profile_integration_readiness import CANDIDATE_FILES_V6
+    files = CANDIDATE_FILES_V6 if files is None else files  # current versions; the matrix follows them (rev2)
     matrix = _json(PACK / "individualized_discharge_matrix_11_profiles_v1.json")
     problems = []
     inv = matrix["global_invariants"]
