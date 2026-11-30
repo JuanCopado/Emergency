@@ -1,19 +1,19 @@
 /** Presentation only: never add grouping separators to clinical values. */
 export function formatNumber(value: number, locale: string, maxDecimals = 3): string {
   if (!Number.isFinite(value)) return '—';
-  return new Intl.NumberFormat(locale, { useGrouping: false, maximumFractionDigits: maxDecimals, minimumFractionDigits: 0 }).format(value);
+  return new Intl.NumberFormat(locale, { useGrouping: false, numberingSystem: 'latn', maximumFractionDigits: maxDecimals, minimumFractionDigits: 0 }).format(value);
 }
 
 /** Fixed 1-decimal mL/h display (pump setting); arithmetic precision is unchanged. */
 export function formatRate(value: number, locale: string): string {
   if (!Number.isFinite(value)) return '—';
-  return new Intl.NumberFormat(locale, { useGrouping: false, minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value);
+  return new Intl.NumberFormat(locale, { useGrouping: false, numberingSystem: 'latn', minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value);
 }
 
 /** Localize a canonical numeric result without rounding or reparsing its display. */
 export function formatCanonicalNumber(value: number, locale: string): string {
   if (!Number.isFinite(value)) return '—';
-  const decimal = new Intl.NumberFormat(locale).formatToParts(1.1).find(p => p.type === 'decimal')?.value ?? '.';
+  const decimal = new Intl.NumberFormat(locale, { numberingSystem: 'latn' }).formatToParts(1.1).find(p => p.type === 'decimal')?.value ?? '.';
   return String(value).replace('.', decimal);
 }
 

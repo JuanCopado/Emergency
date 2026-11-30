@@ -1,5 +1,10 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Ampliación multilingüe global · 30/11/2026
+- 14 idiomas (4 mantenidos + fr, de, it, ru, ja, ko, hi, tr, id, ar) con registro por ficheros (`locales/languages.json`); detalle y límites en `docs/MULTILINGUAL.md`.
+- Añadidos = borrador automático solo de interfaz (54 claves); contenido clínico, notas, alta, PDF/DOCX y voz no se activan sin revisión (Gemini terminología, OpenCode pruebas).
+- RTL árabe, dígitos latinos, comprobaciones automáticas (claves, variables, cifras, unidades, negaciones).
+
 ## Relevo Claude Code de Codex · 30/11/2026 · PR157
 
 Claude Code asume los trabajos de Codex sobre una rama aislada (`claude/relevo-codex-20261130`, PR157) que fusiona PR152 con la cadena PR153–156 sin duplicar contenido: se conserva la versión de Codex en resolvedores, `assess_v6` y el índice de perfiles vigentes, y se retira el directorio `profile-candidates-v6` repetido. Cobertura clínica: el [catálogo de cobertura](../clinical/references/protocol-coverage-catalog-20261130.json) cruza los 132 módulos con calculadoras, fármacos, proyecciones de flujo, perfiles de revisión y plantillas de alta (8 de procedimientos, 59 solo de referencia, 3 con proyección, 13 con perfil candidato y 63 sin protocolo); la [cola para Gemini](coordination/COLA_PROTOCOLOS_GEMINI_20261130.md) deriva de él y se regenera con el script. Internacionalización: los 249 códigos ISO 3166-1 son contexto declarado válido; solo los de la matriz territorial tienen directorio nacional revisado y el resto indica «sin adaptador nacional verificado»; el país del ejercicio se sugiere por la zona horaria del dispositivo, nunca por el idioma, y no se aplica sin confirmación del médico. Sin protocolo activado ni decisión nueva. La cola `ORQUESTACION.json` mantiene sus 12 IDs. `CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE`.

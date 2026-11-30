@@ -1,0 +1,78 @@
+{
+  "brand": {
+    "tagline": "급성기 진료 국제 지원"
+  },
+  "nav": {
+    "home": "홈",
+    "drugs": "약물",
+    "calculator": "계산기",
+    "settings": "설정",
+    "about": "정보",
+    "clinicalNote": "임상 노트",
+    "clinical": "임상"
+  },
+  "a11y": {
+    "skip": "본문으로 건너뛰기",
+    "mainNav": "주 탐색",
+    "breadcrumb": "이동 경로"
+  },
+  "theme": {
+    "system": "시스템",
+    "light": "밝게",
+    "dark": "어둡게",
+    "switchToDark": "어두운 테마로 전환",
+    "switchToLight": "밝은 테마로 전환"
+  },
+  "common": {
+    "all": "전체",
+    "comingSoon": "곧 제공"
+  },
+  "search": {
+    "label": "약물 검색",
+    "placeholder": "약물 검색(예: 노르에피네프린, 프로포폴)…",
+    "submit": "검색",
+    "hint": "약물 이름을 입력하고 검색을 선택하세요. Esc 키로 지웁니다.",
+    "clear": "검색 지우기"
+  },
+  "home": {
+    "eyebrow": "국제 프로젝트 · 임상 참고자료 및 도구",
+    "openCalculator": "주입 계산기",
+    "categories": "범주",
+    "clinicalShortcuts": "임상 바로가기",
+    "procedures": "시술",
+    "pediatrics": "소아과",
+    "scores": "임상 점수",
+    "guides": "지침 / PDF",
+    "openReferences": "지침 보기",
+    "allReferenceGuides": "모든 지침 보기"
+  },
+  "settings": {
+    "title": "설정",
+    "subtitle": "이 기기에만 저장됩니다.",
+    "language": "언어",
+    "theme": "테마",
+    "dataTitle": "데이터 및 버전",
+    "appVersion": "앱"
+  },
+  "notFound": {
+    "title": "페이지를 찾을 수 없음",
+    "body": "찾는 페이지가 존재하지 않습니다."
+  },
+  "referenceContext": {
+    "title": "선택적 참조 맥락",
+    "mode": "참조 모드",
+    "international": "국제 참조",
+    "declared": "신고된 맥락",
+    "country": "국가(선택)",
+    "unspecified": "지정 안 됨",
+    "noNationalAdapter": "검증된 국가별 어댑터 없음",
+    "suggestionLabel": "국가 제안",
+    "suggestion": "이 기기의 시간대로 보아 {{country}}에서 근무하실 수 있습니다. 이는 제안일 뿐이며 언어를 바꾸지 않고 사용자의 확인 없이는 적용되지 않습니다.",
+    "suggestionConfirm": "{{country}} 확인",
+    "suggestionDismiss": "무시"
+  },
+  "languageStatus": {
+    "title": "인터페이스 번역 초안",
+    "body": "인터페이스는 기계 번역되었으며 임상의의 검토를 받지 않았습니다. 임상 내용, 용량, 계산기 및 경고는 계속 검토된 언어(영어)로 표시됩니다. 의존하기 전에 용어를 확인하세요."
+  }
+}

@@ -447,5 +447,9 @@
     "label": "Compilación",
     "unknown": "Identidad no disponible",
     "localChanges": "cambios locales sin confirmar"
+  },
+  "languageStatus": {
+    "title": "Traducción de la interfaz en borrador",
+    "body": "La interfaz está traducida automáticamente y no ha sido revisada por un clínico. El contenido clínico, las dosis, las calculadoras y las alertas se muestran en el idioma revisado (inglés). Verifique la terminología antes de fiarse de ella."
   }
 }

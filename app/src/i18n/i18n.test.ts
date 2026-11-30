@@ -24,9 +24,9 @@ const locales = { en, es, pt, zh } as Record<string, Tree>;
 const enKeys = new Set(Object.keys(flatten(en as Tree)).map(base));
 
 describe('locales', () => {
-  it('default UI language is Spanish and four languages are offered', () => {
+  it('default UI language is Spanish and the four maintained languages stay first', () => {
     expect(DEFAULT_LANG).toBe('es');
-    expect(LANGUAGES.map((l) => l.code)).toEqual(['es', 'en', 'pt', 'zh']);
+    expect(LANGUAGES.slice(0, 4).map((l) => l.code)).toEqual(['es', 'en', 'pt', 'zh']);
   });
 
   it.each(Object.keys(locales))('%s has exactly the English key set, no empty strings', (code) => {

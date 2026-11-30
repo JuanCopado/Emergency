@@ -37,7 +37,7 @@ export default function Settings() {
           {LANGUAGES.map((l) => (
             <Radio key={l.code} name="lang" value={l.code} current={s.lang} onChange={s.setLang}>
               <span lang={l.htmlLang}>{l.label}</span>
-              {l.code === 'en' && <span className="ml-auto text-xs font-normal text-muted">{t('settings.master')}</span>}
+              {l.code === 'en' && <span className="ms-auto text-xs font-normal text-muted">{t('settings.master')}</span>}
             </Radio>
           ))}
         </div>

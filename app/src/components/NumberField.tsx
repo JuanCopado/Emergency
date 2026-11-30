@@ -42,10 +42,10 @@ export function NumberField({ label, value, onChange, suffix, hint, error, id, t
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           data-testid={testId}
-          className={`input num ${suffix ? 'rounded-r-none' : ''} ${large ? 'text-lg font-semibold' : ''} ${error ? 'border-danger focus:border-danger focus:ring-danger/30' : ''}`}
+          className={`input num ${suffix ? 'rounded-e-none' : ''} ${large ? 'text-lg font-semibold' : ''} ${error ? 'border-danger focus:border-danger focus:ring-danger/30' : ''}`}
         />
         {suffix && (
-          <span id={suffixId} className="inline-flex shrink-0 items-center rounded-r-xl border border-l-0 border-border bg-surface-2 px-3 text-sm font-semibold text-muted">
+          <span id={suffixId} className="inline-flex shrink-0 items-center rounded-e-xl border border-s-0 border-border bg-surface-2 px-3 text-sm font-semibold text-muted">
             {suffix}
           </span>
         )}

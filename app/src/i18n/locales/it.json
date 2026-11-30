@@ -1,0 +1,78 @@
+{
+  "brand": {
+    "tagline": "Supporto internazionale per le cure acute"
+  },
+  "nav": {
+    "home": "Home",
+    "drugs": "Farmaci",
+    "calculator": "Calcolatore",
+    "settings": "Impostazioni",
+    "about": "Informazioni",
+    "clinicalNote": "Nota clinica",
+    "clinical": "Clinica"
+  },
+  "a11y": {
+    "skip": "Vai al contenuto principale",
+    "mainNav": "Navigazione principale",
+    "breadcrumb": "Percorso di navigazione"
+  },
+  "theme": {
+    "system": "Sistema",
+    "light": "Chiaro",
+    "dark": "Scuro",
+    "switchToDark": "Passa al tema scuro",
+    "switchToLight": "Passa al tema chiaro"
+  },
+  "common": {
+    "all": "Tutti",
+    "comingSoon": "Prossimamente"
+  },
+  "search": {
+    "label": "Cerca farmaci",
+    "placeholder": "Cerca un farmaco (es. noradrenalina, propofol)…",
+    "submit": "Cerca",
+    "hint": "Inserisci il nome di un farmaco e seleziona Cerca. Premi Esc per cancellare.",
+    "clear": "Cancella ricerca"
+  },
+  "home": {
+    "eyebrow": "Progetto internazionale · riferimento clinico e strumenti",
+    "openCalculator": "Calcolatore di infusione",
+    "categories": "Categorie",
+    "clinicalShortcuts": "Scorciatoie cliniche",
+    "procedures": "Procedure",
+    "pediatrics": "Pediatria",
+    "scores": "Punteggi clinici",
+    "guides": "Linee guida / PDF",
+    "openReferences": "Vedi le guide",
+    "allReferenceGuides": "Vedi tutte le guide"
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "subtitle": "Salvate solo su questo dispositivo.",
+    "language": "Lingua",
+    "theme": "Tema",
+    "dataTitle": "Dati e versione",
+    "appVersion": "App"
+  },
+  "notFound": {
+    "title": "Pagina non trovata",
+    "body": "La pagina cercata non esiste."
+  },
+  "referenceContext": {
+    "title": "Contesto di riferimento facoltativo",
+    "mode": "Modalità di riferimento",
+    "international": "Riferimento internazionale",
+    "declared": "Contesto dichiarato",
+    "country": "Paese (facoltativo)",
+    "unspecified": "Non specificato",
+    "noNationalAdapter": "Nessun adattatore nazionale verificato",
+    "suggestionLabel": "Suggerimento del paese",
+    "suggestion": "Il fuso orario di questo dispositivo suggerisce che potresti esercitare in {{country}}. È solo un suggerimento: non modifica la lingua e non viene applicato senza la tua conferma.",
+    "suggestionConfirm": "Conferma {{country}}",
+    "suggestionDismiss": "Ignora"
+  },
+  "languageStatus": {
+    "title": "Traduzione dell’interfaccia in bozza",
+    "body": "L’interfaccia è stata tradotta automaticamente e non è stata revisionata da un clinico. Contenuti clinici, dosi, calcolatori e avvisi restano mostrati nella lingua revisionata (inglese). Verifica la terminologia prima di farvi affidamento."
+  }
+}

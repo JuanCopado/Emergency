@@ -9,6 +9,7 @@ import { LogoMark } from './Logo';
 import { ThemeToggle } from './ThemeToggle';
 import { BuildIdentity } from './BuildIdentity';
 import { LocalUpdateNotice } from './LocalUpdateNotice';
+import { LanguageStatusNotice } from './LanguageStatusNotice';
 
 const NAV: { to: string; key: string; icon: IconName; end?: boolean; desktopOnly?: boolean }[] = [
   { to: '/', key: 'nav.home', icon: 'home', end: true },
@@ -35,7 +36,7 @@ export function Layout() {
     <div className="min-h-dvh">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-fg"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-fg"
       >
         {t('a11y.skip')}
       </a>
@@ -51,7 +52,7 @@ export function Layout() {
           <span className="hidden shrink-0 sm:inline-flex lg:hidden xl:inline-flex">
             <DraftPill />
           </span>
-          <nav aria-label={t('a11y.mainNav')} className="ml-2 hidden min-w-0 flex-1 overflow-x-auto lg:block">
+          <nav aria-label={t('a11y.mainNav')} className="ms-2 hidden min-w-0 flex-1 overflow-x-auto lg:block">
             <ul className="flex items-center gap-1">
               {NAV.map((n) => (
                 <li key={n.to}>
@@ -68,7 +69,7 @@ export function Layout() {
               ))}
             </ul>
           </nav>
-          <div className="ml-auto flex shrink-0 items-center gap-2">
+          <div className="ms-auto flex shrink-0 items-center gap-2">
             <LanguageSwitcher />
             <ThemeToggle />
           </div>
@@ -78,6 +79,7 @@ export function Layout() {
       {import.meta.env.VITE_INDIVIDUAL_INSTALLATION === '1' && <LocalUpdateNotice />}
 
       <main id="main" ref={mainRef} tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-28 pt-5 outline-none sm:px-6 lg:pb-12 lg:pt-8">
+        <LanguageStatusNotice />
         <Outlet />
       </main>
 
