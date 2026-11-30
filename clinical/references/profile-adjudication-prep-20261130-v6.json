@@ -12,7 +12,7 @@
     {
       "profile_id": "tx-acute-asthma-exacerbation-adult",
       "file": "profile_admission_ready_tx_acute_asthma_adult_v3.json",
-      "sha256": "729a7d2959dd18ca066ec2622dcf5c42858489422df06399e7f395cee186164d",
+      "sha256": "8f5f2b73a89e445c224eda8aa2594d4218d3b4fb9a3867bea2758fdc820b3d51",
       "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -26,7 +26,7 @@
     {
       "profile_id": "tx-atrial-fibrillation-rvr-adult",
       "file": "profile_admission_ready_tx_atrial_fibrillation_rvr_adult_v3.json",
-      "sha256": "04471bd07e47338aea3d1a2b5d104d0d18648be4a359bcfa245a824e095e9b49",
+      "sha256": "bf617be73d6e4e96f8f416b40cb24c901229c966c327e178af30023b2455edec",
       "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -38,7 +38,7 @@
     {
       "profile_id": "tx-cap-adult",
       "file": "profile_admission_ready_tx_cap_adult_v4.json",
-      "sha256": "eb0ad48598b3c491d42c5e00371cdeffbf812ed80c628737bde7e2df83481a78",
+      "sha256": "d034fc2a35d7a2f35a0c40ea11d35b158f38d109a7c922ea93239260d1c15622",
       "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -50,7 +50,7 @@
     {
       "profile_id": "tx-copd-exacerbation-adult",
       "file": "profile_admission_ready_tx_copd_exacerbation_adult_v2.json",
-      "sha256": "240706d5c05d11edaaff62ec9af7c450d1bc235b3c954f688039f135c4a0f98f",
+      "sha256": "144c0257be22c79e1556efd952bcba6d84e07962744b5b8d53ab0e1dd74f959e",
       "profile_version_declared": "v2",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -74,7 +74,7 @@
     {
       "profile_id": "tx-pediatric-croup",
       "file": "profile_admission_ready_tx_pediatric_croup_v3.json",
-      "sha256": "2064c59a8b323eaafb28c7c1447789f0187fb4418e6f82115355295ae9f43c4d",
+      "sha256": "ee424b53f1182dfe6bfbed530ac89388c8e4d2df64e75db75a156067c24391cf",
       "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -86,7 +86,7 @@
     {
       "profile_id": "tx-pulmonary-embolism-dvt-adult",
       "file": "profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v4.json",
-      "sha256": "c608227e24866439024f55ce71929e997458ad73913f3b7cd13c7047995cbf65",
+      "sha256": "cc098e9f9c4bbea9581e9dbc90e4bb38db969962dc0c6e748fc57e6f7a3ddea9",
       "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -126,7 +126,7 @@
     {
       "profile_id": "tx-stemi-acute-phase-adult",
       "file": "profile_admission_ready_tx_stemi_adult_v4.json",
-      "sha256": "42c287178c02b06daf4fa7d9787b2b88781f5a3dd4d47ac864b5906ca411795b",
+      "sha256": "f9243908a377a31a92670a4d957159d7dbb6e07fe4d5cd13aa40806e4c672943",
       "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -138,7 +138,7 @@
     {
       "profile_id": "tx-syncope-ed-adult",
       "file": "profile_admission_ready_tx_syncope_ed_adult_v4.json",
-      "sha256": "4f9743a492d8a726dd61c10070d00c3eea59108140cf1b7fae643214f6b85677",
+      "sha256": "bc402728e09f925371c1529a27b42c9c138695a9639e4fabdfccc5a25759cd85",
       "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -237,6 +237,21 @@
     "pr_reference": "PR154 / e1cd4d8a (CI 22/22 PASS)",
     "closed_residual_items_count": 6,
     "closure_artifact": "closure-pack-20261130/intl06_6_residual_adapters_closure_e1cd4d8a.json",
+    "runtime_enabled": false,
+    "clinical_status": "CLINICALLY_PENDING",
+    "release_status": "NO_GO_CLINICAL_RELEASE"
+  },
+  "p0_defects_closure_reference": {
+    "closure_id": "P0-CLINICAL-DEFECTS-CLOSURE-PR157-20261130",
+    "base_pr_reference": "PR155 (bd95ca05) / PR156 (3d07c9cb) -> target PR157",
+    "resolved_defects": [
+      "EMERGENCY_NUMBER_HARDCODED_112 (7 profiles + discharge matrix + dossiers -> clinical reconsultation guidance, no phone directory)",
+      "WELLENS_GROUPED_WITH_REPERFUSION_EQUIVALENTS (tx-stemi-acute-phase-adult -> separated as critical proximal LAD high-risk NSTE-ACS for urgent angiography)",
+      "PE_RIVAROXABAN_MISSED_DOSE_ABSENT_FROM_DISCHARGE (tx-pulmonary-embolism-dvt-adult -> EMA SmPC §4.2 phase-specific days 1-21 15mg BID vs day 22+ 20mg QD)",
+      "PE_AHA_ACC_SUBCATEGORY_CLAIM_UNVERIFIED & PE_AHA_ACC_C_AND_D_FUSED (tx-pulmonary-embolism-dvt-adult)",
+      "CAP_STABILITY_THREE_FRAMEWORKS_NOT_THE_REPOSITORY_RULE (tx-cap-adult -> verified_stability_thresholds reconciled with ATS 2025 Table 6 / Dinh 2021)",
+      "DISCHARGE_MATRIX_STALE_PROFILE_VERSIONS (4 stale pointers updated to asthma v3, renal v5, syncope v4, ssti v4)"
+    ],
     "runtime_enabled": false,
     "clinical_status": "CLINICALLY_PENDING",
     "release_status": "NO_GO_CLINICAL_RELEASE"

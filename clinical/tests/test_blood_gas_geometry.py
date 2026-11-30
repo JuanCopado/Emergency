@@ -1,3 +1,4 @@
+import bg_env  # noqa: F401  (local defaults for the verified OCR model, NODE_PATH and test font; CI values win)
 import base64
 import io
 import unittest

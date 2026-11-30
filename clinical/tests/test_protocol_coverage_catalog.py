@@ -27,7 +27,7 @@ class Catalog(unittest.TestCase):
 
     def test_profile_module_mapping_points_at_existing_modules_and_covers_all_eleven_profiles(self):
         ids = {m["module_id"] for m in STORED["modules"]}
-        self.assertEqual(len(catalog.PROFILE_MODULES), 11)
+        self.assertEqual(len(catalog.PROFILE_MODULES), 14)  # 11 closed profiles + 3 Gemini P1 batch 1 profiles with a module
         for profile, modules in catalog.PROFILE_MODULES.items():
             self.assertTrue(set(modules) <= ids, profile)
 
@@ -48,8 +48,10 @@ class Catalog(unittest.TestCase):
 
     def test_known_gaps_that_matter_are_listed(self):
         gaps = set(STORED["protocol_gap_module_ids"])
-        for module in ("anaphylaxis", "sepsis-shock", "acute-ischemic-stroke", "status-epilepticus", "diabetic-ketoacidosis-hhs", "upper-gi-bleeding", "headache-sah"):
+        for module in ("sepsis-shock", "acute-ischemic-stroke", "status-epilepticus", "headache-sah", "cardiogenic-shock"):
             self.assertIn(module, gaps)
+        for module in ("anaphylaxis", "diabetic-ketoacidosis-hhs", "upper-gi-bleeding"):  # now covered by a review-only candidate (Gemini batch 1)
+            self.assertNotIn(module, gaps)
 
 
 if __name__ == "__main__":

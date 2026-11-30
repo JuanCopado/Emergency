@@ -360,7 +360,8 @@
     "suggestionLabel": "国家建议",
     "suggestion": "根据此设备的时区，您可能在{{country}}执业。这仅是建议：不会更改语言，未经您确认不会生效。",
     "suggestionConfirm": "确认{{country}}",
-    "suggestionDismiss": "忽略"
+    "suggestionDismiss": "忽略",
+    "eeaCentral": "仅欧盟/欧洲经济区集中批准"
   },
   "countryNotes": {
     "noDifference": "已审核 · 无实质差异",

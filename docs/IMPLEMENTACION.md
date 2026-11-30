@@ -1,5 +1,24 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Corrección técnica: 19 errores de gasometría · 30/11/2026
+- Causa raíz: no eran regresiones clínicas. En local faltaban `BG_OCR_MODEL`, `NODE_PATH` y `BG_TEST_FONT` (la CI los fija); el modelo OCR verificado (SHA-256 fijado en `tools/blood-gas-ocr/MODEL.json`) y `node_modules` ya estaban en el repositorio.
+- Corrección: `clinical/tests/bg_env.py` apunta una ejecución local no configurada a esos ficheros solo si el hash coincide; el código de producto sigue sin modelo → falla cerrado. Ninguna fórmula ni prueba relajada. Resultado: 81/81 pruebas de gasometría OK (3 omitidas).
+
+## Entrega Gemini P0 cierre + P1 lote 1 · 30/11/2026
+- 16/16 hashes del manifiesto verificados e incorporados: 8 perfiles v5, matriz de alta, prep v6, dossiers, intl06 residual y P1 lote 1. Validadores reales: 11/11 perfiles sin problema estructural, ninguno listo. Mis correcciones P0 previas quedan subsumidas (sin duplicar); se conservan mis tests, adaptados.
+- Nuevos detectores sobre lo que sigue sin fuente: `CAP_ORAL_INTAKE_CRITERION_UNVERIFIED`, `WELLENS_URGENT_ANGIOGRAPHY_CLAIM_UNVERIFIED`.
+- P1 lote 1 (gota, HDA, anafilaxia, CAD/SHH + 4 alertas): solo revisión (`closure_review.p1_batch1_report`), calculadoras reutilizadas por alias del registro. Contradicciones registradas, no adoptadas: pauta colchicina PT (bloqueo aprobado intacto) y potasio en CAD 20–40 mEq/h frente a 10 mmol/h de ADA 2024. Retorno a Gemini en `docs/coordination/RETORNO_A_GEMINI_P1_LOTE1_20261130.md`.
+- Cobertura: 60 módulos sin protocolo (antes 63); 16 con candidato de revisión.
+
+## Continuidad asistencial · P0 y adaptadores · 30/11/2026
+- 112: eliminado de los 9 textos de alta de los perfiles vigentes (v5) y de la matriz de alta; sustituido por recomendación de reconsulta/atención urgente. Se retira el diccionario de números de emergencia (`EMERGENCY_NUMBERS`); `localize_emergency_text` ya no usa país. El detector marca cualquier 112/911/999.
+- Wellens (IAMCEST v4): ya no figura como equivalente OMI de reperfusión inmediata; patrón de T bifásica/invertida V2–V3 que alerta de estenosis crítica probable de DA (PubMed 28341793, no exclusivo de DA 37228569), valoración cardiológica urgente. Tiempos de angiografía y contraindicación de prueba de esfuerzo: NO VERIFICADO (originales no leídos).
+- TEP v4: añadida `dosis_olvidada_rivaroxaban` por fase (15 mg c/12 h días 1–21 / 20 mg c/24 h desde día 22; EMA Xarelto 4.2); apixabán y otros: NO VERIFICADO.
+- NAC: `cap_clinical_stability` mantiene la regla estricta (FC<100, FR<24) y marca `borderline_stability_verify_clinician` cuando solo fallan FC=100 o FR=24 (cumple Halm 1998), conciliando perfil y evaluador.
+- Matriz de alta rev2 alineada con asma v3, cólico v5, síncope v4 y SSTI v4; hashes del prep v5/v6 refrescados.
+- Adaptadores: nivel por país en el selector (directorio nacional / solo autorización centralizada UE/EEE / ninguno) sin extrapolar fichas nacionales (INTL-06).
+- No hecho (requiere contenido/revisión externa): 63 protocolos (cola Gemini), idiomas añadidos más allá de interfaz (terminología, FAST, voz, informes, PDF/DOCX/impresión).
+
 ## Relevo Claude Code de Codex · 30/11/2026 · PR157
 
 Claude Code asume los trabajos de Codex sobre una rama aislada (`claude/relevo-codex-20261130`, PR157) que fusiona PR152 con la cadena PR153–156 sin duplicar contenido: se conserva la versión de Codex en resolvedores, `assess_v6` y el índice de perfiles vigentes, y se retira el directorio `profile-candidates-v6` repetido. Cobertura clínica: el [catálogo de cobertura](../clinical/references/protocol-coverage-catalog-20261130.json) cruza los 132 módulos con calculadoras, fármacos, proyecciones de flujo, perfiles de revisión y plantillas de alta (8 de procedimientos, 59 solo de referencia, 3 con proyección, 13 con perfil candidato y 63 sin protocolo); la [cola para Gemini](coordination/COLA_PROTOCOLOS_GEMINI_20261130.md) deriva de él y se regenera con el script. Internacionalización: los 249 códigos ISO 3166-1 son contexto declarado válido; solo los de la matriz territorial tienen directorio nacional revisado y el resto indica «sin adaptador nacional verificado»; el país del ejercicio se sugiere por la zona horaria del dispositivo, nunca por el idioma, y no se aplica sin confirmación del médico. Sin protocolo activado ni decisión nueva. La cola `ORQUESTACION.json` mantiene sus 12 IDs. `CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE`.

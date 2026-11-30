@@ -217,12 +217,14 @@ class LatestCandidatesV6(unittest.TestCase):
             self.assertEqual(entry["intl06_remaining_findings"], findings)
             self.assertIs(entry["intl06_national_adapters_closed"], not bool(findings))
 
-    def test_remaining_defects_are_still_reported(self):
+    def test_corrected_defects_are_gone_and_the_remaining_unverified_claims_stay_reported(self):
         blockers = {pid: " | ".join(item["material_blockers"]) for pid, item in REPORT6.items()}
-        for pid in ("tx-acute-asthma-exacerbation-adult", "tx-syncope-ed-adult", "tx-cap-adult"):
-            self.assertIn("EMERGENCY_NUMBER_HARDCODED_112", blockers[pid], pid)
-        self.assertIn("WELLENS_GROUPED_WITH_REPERFUSION_EQUIVALENTS", blockers["tx-stemi-acute-phase-adult"])
-        self.assertIn("PE_RIVAROXABAN_MISSED_DOSE_ABSENT_FROM_DISCHARGE", blockers["tx-pulmonary-embolism-dvt-adult"])
+        for blocker in blockers.values():
+            self.assertNotIn("EMERGENCY_NUMBER_HARDCODED_112", blocker)
+        self.assertNotIn("WELLENS_GROUPED_WITH_REPERFUSION_EQUIVALENTS", blockers["tx-stemi-acute-phase-adult"])
+        self.assertNotIn("PE_RIVAROXABAN_MISSED_DOSE_ABSENT_FROM_DISCHARGE", blockers["tx-pulmonary-embolism-dvt-adult"])
+        self.assertNotIn("PE_AHA_ACC_SUBCATEGORY_CLAIM_UNVERIFIED", blockers["tx-pulmonary-embolism-dvt-adult"])  # removed in the Gemini closure
+        self.assertIn("CAP_ORAL_INTAKE_CRITERION_UNVERIFIED", blockers["tx-cap-adult"])
         self.assertEqual(REPORT6["tx-renal-colic-and-uti-adult"]["material_blockers"], [readiness.UNIVERSAL_BLOCKER])
         self.assertEqual(REPORT6["tx-ssti-cellulitis-abscess-adult"]["material_blockers"], [readiness.UNIVERSAL_BLOCKER])
 
@@ -247,11 +249,10 @@ class ClosureV5AndMatrix(unittest.TestCase):
         report = closure.alerts_closure_report("coexistence_and_alerts_primary_evidence_closure_v5.json")
         self.assertEqual((report["problems"], report["references"], len(report["new_candidates"])), ([], 29, 20))
 
-    def test_the_discharge_matrix_still_points_to_the_previous_versions_of_four_profiles(self):
+    def test_the_discharge_matrix_points_to_the_current_versions_of_the_eleven_profiles(self):
         report = closure.discharge_matrix_report(readiness.CANDIDATES_V5, readiness.CANDIDATE_FILES_V6)
         self.assertEqual(report["problems"], [])
-        stale = {item["profile_id"] for item in report["profiles"] if "MATRIX_POINTS_TO_ANOTHER_PROFILE_VERSION" in item["problems"]}
-        self.assertEqual(stale, {"tx-acute-asthma-exacerbation-adult", "tx-renal-colic-and-uti-adult", "tx-syncope-ed-adult", "tx-ssti-cellulitis-abscess-adult"})
+        self.assertEqual([item["profile_id"] for item in report["profiles"] if item["problems"]], [])
 
 
 class Isolation(unittest.TestCase):

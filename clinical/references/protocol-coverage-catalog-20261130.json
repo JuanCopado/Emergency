@@ -9,10 +9,10 @@
   "modules": 132,
   "procedures": 8,
   "with_flow_projection": 3,
-  "with_review_only_candidate_profile": 13,
+  "with_review_only_candidate_profile": 16,
   "reference_only": 59,
   "reachable_by_fast": 35,
-  "protocol_gaps": 63
+  "protocol_gaps": 60
  },
  "protocol_gap_module_ids": [
   "abdominal-aortic-aneurysm",
@@ -27,14 +27,12 @@
   "adult-cardiac-arrest",
   "alcohol-withdrawal",
   "altered-consciousness",
-  "anaphylaxis",
   "bronchiolitis",
   "cardiac-tamponade-pericardial-emergency",
   "cardiogenic-shock",
   "cauda-equina-conus-emergency",
   "cns-infection",
   "delirium",
-  "diabetic-ketoacidosis-hhs",
   "ent-emergencies:bell-palsy",
   "febrile-infant-0-90-days",
   "headache-sah",
@@ -76,8 +74,7 @@
   "thyroid-storm",
   "trauma-major-hemorrhage",
   "traumatic-intracranial-mass-effect",
-  "undifferentiated-shock",
-  "upper-gi-bleeding"
+  "undifferentiated-shock"
  ],
  "modules": [
   {
@@ -605,10 +602,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-anaphylaxis-adult-pediatric"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -619,7 +618,7 @@
     "epinephrine"
    ],
    "discharge_template_in_repo": true,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "anticoagulation-reversal",
@@ -1190,10 +1189,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-dka-hhs-adult"
+   ],
    "calculators_named": {
     "scales": [
      "heart"
@@ -1214,7 +1215,7 @@
    ],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "dvt",
@@ -3394,10 +3395,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-upper-gi-bleeding-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -3408,7 +3411,7 @@
     "epinephrine"
    ],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "urologic-emergencies",

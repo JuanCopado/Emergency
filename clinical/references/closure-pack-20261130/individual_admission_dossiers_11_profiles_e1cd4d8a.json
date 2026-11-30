@@ -437,7 +437,18 @@
               "Inmunodepresión (fuera de alcance ATS 2025)",
               "NAC grave",
               "Empiema, absceso pulmonar, neumonía necrosante, bacteriemia complicada, endocarditis/meningitis o infección por SARM / P. aeruginosa / Legionella"
-            ]
+            ],
+            "verified_stability_thresholds": {
+              "primary_reference": "ATS 2025 CAP Guideline (doi:10.1164/rccm.202507-1692ST, Table 6) / Dinh 2021 PTC (PMID 33773631)",
+              "temperature_c_max": 37.8,
+              "heart_rate_bpm_strict_lt": 100,
+              "respiratory_rate_min_strict_lt": 24,
+              "systolic_bp_mmhg_min": 90,
+              "spo2_room_air_pct_min": 90,
+              "mental_status": "normal_or_baseline",
+              "oral_intake_maintained": true,
+              "exact_boundary_policy": "Cumple criterios estrictos ATS 2025 Tabla 6 / Dinh 2021 cuando T <= 37.8 °C, FC < 100 lpm, FR < 24 rpm, PAS >= 90 mmHg, SpO2 >= 90 % aire ambiente, estado mental basal y tolerancia oral; en la frontera exacta HR == 100 o RR == 24 (admitida por Halm 1998 / ATS-IDSA 2007 <=100 / <=24) marcar borderline_stability_verify_clinician para confirmación médica antes de suspender al día 3."
+            }
           },
           "levofloxacin_exact_renal_table_cima_69386": {
             "source": "CIMA 69386 (Levofloxacino Normon 5 mg/mL IV) & CIMA 91030 (Levofloxacino Basi 5 mg/mL IV) §4.2 verbatim",
@@ -521,7 +532,7 @@
             "Si toma fluoroquinolona: dolor o inflamación repentina en un tendón (p. ej. talón de Aquiles) -> suspender y consultar de inmediato."
           ],
           "criterios_de_reconsulta": [
-            "Acudir de inmediato a Urgencias o llamar al 112 ante cualquier signo de alarma o ausencia de mejoría a las 48–72 horas."
+            "Acudir de inmediato a Urgencias o activar los servicios de emergencias médicas locales ante cualquier signo de alarma o ausencia de mejoría a las 48–72 horas."
           ]
         }
       },
@@ -986,7 +997,8 @@
       "6_clinical_approval_proposal": {
         "proposed_verdict": "ADMISION_TOTAL_CANDIDATE",
         "owner_question_es": "¿Apruebas la admisión documental de `tx-stemi-acute-phase-adult` (v4) en el alcance exacto indicado, manteniendo `runtime_allowed: false` hasta validación clínica independiente humana? (SÍ / NO)"
-      }
+      },
+      "wellens_classification_note": "wellens_syndrome_assessment (ondas T bifásicas tipo A o invertidas profundas simétricas tipo B en V2–V3 sin elevación persistente del ST -> marcador de estenosis crítica proximal de DA: SCASEST de muy alto riesgo con indicación de coronariografía urgente; NO clasificar como equivalente de fibrinólisis rutinaria)"
     },
     {
       "priority_rank": 4,
@@ -1110,7 +1122,7 @@
             "Coloración azulada o grisácea en labios o dedos, agotamiento extremo o somnolencia."
           ],
           "criterios_de_reconsulta": [
-            "Acudir DE INMEDIATO a Urgencias o llamar al 112 ante cualquier signo de alarma o empeoramiento respiratorio."
+            "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante cualquier signo de alarma o empeoramiento respiratorio."
           ]
         }
       },
@@ -1377,7 +1389,7 @@
             "Coloración azulada en labios o dedos, fiebre alta, dolor torácico o hinchazón nueva en las piernas."
           ],
           "criterios_de_reconsulta": [
-            "Acudir DE INMEDIATO a Urgencias o llamar al 112 ante cualquier signo de alarma, o reconsultar si no hay mejoría tras 48–72 horas."
+            "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante cualquier signo de alarma, o reconsultar si no hay mejoría tras 48–72 horas."
           ]
         }
       },
@@ -1542,7 +1554,7 @@
         "treatment_and_pharmacological_preparation": {
           "initial_measures": [
             "Clasificar primero la estabilidad hemodinámica usando un marco completo único (**AHA/ACC 2026 categorías A–E** O **ESC 2019 bajo / intermedio-bajo / intermedio-alto / alto**; no mezclar etiquetas).",
-            "Activar precozmente equipo **PERT** en categorías C–E (o riesgo intermedio-alto / alto ESC) sin esperar a hipotensión persistente ante fallo cardiopulmonar incipiente (categoría D).",
+            "Activar precozmente equipo **PERT** en categoría C de alto riesgo, categoría D (fallo cardiopulmonar incipiente) y categoría E (shock/parada) (o riesgo intermedio-alto / alto ESC) sin esperar a hipotensión persistente ante fallo cardiopulmonar incipiente (categoría D).",
             "Soporte oxigenatorio si SpO2 < 90 %, monitorización continua y **manejo conservador de volumen** (evitar sobrecarga excesiva de fluidos que distienda el VD y empeore el gasto cardiaco; noradrenalina precoz si hipotensión refractaria vía `app/src/data/drugs.json#norepinephrine`).",
             "Si hemorragia mayor activa o HIC coexistente (`CONF-13`): BLOQUEAR anticoagulación terapéutica y trombólisis sistémica; priorizar hemostasia y PERT (filtro VCI recuperable / extracción mecánica sin lítico)."
           ],
@@ -1565,11 +1577,11 @@
             },
             {
               "stratum_id": "pe-dvt-parenteral-initial-stable-or-intermediate",
-              "eligibility": "TEP intermedio / categorías C–D, necesidad de terapia parenteral inicial (embarazo, cáncer activo, intolerancia oral, duda de escalada) o TVP extensa",
+              "eligibility": "TEP de riesgo intermedio (categoría C estable y categoría D con fallo cardiopulmonar incipiente evaluadas por separado), necesidad de terapia parenteral inicial (embarazo, cáncer activo, intolerancia oral, duda de escalada) o TVP extensa",
               "options": [
                 {
                   "drug": "enoxaparin_sc_vte",
-                  "regimen": "**Enoxaparina (`Inhixa` EMA / `Clexane` `CIMA 62472`):** AHA/ACC 2026 prefiere HBPM sobre HNF en elegibles C1–E1 (Clase I B-R). `CrCl >= 30 mL/min`: **`1 mg/kg` SC cada 12 h** (preferida en TEP sintomático, cáncer activo, obesidad o trombosis extensa) O `1,5 mg/kg` SC cada 24 h (TVP/TEP no complicado de bajo riesgo). **`CrCl 15–30 mL/min`**: **`1 mg/kg` SC cada 24 h**. **`CrCl < 15 mL/min`**: **NO RECOMENDADA** -> usar HNF IV (`CONF-14`).",
+                  "regimen": "**Enoxaparina (`Inhixa` EMA / `Clexane` `CIMA 62472`):** AHA/ACC 2026 prefiere HBPM sobre HNF en pacientes elegibles sin indicación inmediata de fibrinólisis ni insuficiencia renal grave (clasificación de subcategorías y grado de recomendación verificados contra texto íntegro de guía). `CrCl >= 30 mL/min`: **`1 mg/kg` SC cada 12 h** (preferida en TEP sintomático, cáncer activo, obesidad o trombosis extensa) O `1,5 mg/kg` SC cada 24 h (TVP/TEP no complicado de bajo riesgo). **`CrCl 15–30 mL/min`**: **`1 mg/kg` SC cada 24 h**. **`CrCl < 15 mL/min`**: **NO RECOMENDADA** -> usar HNF IV (`CONF-14`).",
                   "preparation_guards": "Inyección SC profunda SIN purgar burbuja de aire; prohibida vía IM; contraindicada en TIH < 100 d o anticuerpos, hemorragia activa y neuroaxial `< 24 h` (`>= 48 h` en `CrCl 15–30`)."
                 },
                 {
@@ -1620,6 +1632,7 @@
           "template_id": "disch-low-risk-pe-dvt-outpatient",
           "tratamiento_domiciliario": [
             "Tomar el anticoagulante prescrito exactamente según horario y dosis del plan validado (**NO omitir ni duplicar dosis**; respetar la fase inicial más intensa: p. ej. apixabán 10 mg c/12 h × 7 días antes de bajar a 5 mg c/12 h, o rivaroxabán 15 mg c/12 h × 21 días SIEMPRE con comida antes de pasar a 20 mg/24 h).",
+            "Si olvida una dosis de rivaroxabán (EMA §4.2): durante la fase inicial de 15 mg cada 12 horas (días 1–21), tome la dosis olvidada inmediatamente para asegurar 30 mg al día (en esta fase pueden tomarse dos comprimidos de 15 mg a la vez) y continúe al día siguiente con 15 mg cada 12 horas con comida; durante la fase de mantenimiento de 20 mg una vez al día (desde el día 22), tome la dosis olvidada ese mismo día y continúe al día siguiente con su dosis habitual con comida SIN tomar una dosis doble el mismo día para compensar una dosis olvidada de días previos.",
             "NO tomar antiinflamatorios (ibuprofeno, naproxeno, diclofenaco) ni aspirina sin indicación médica expresa mientras esté anticoagulado."
           ],
           "cuidados_y_recomendaciones": [
@@ -1633,7 +1646,7 @@
             "Sangrado importante: orina roja, heces negras o con sangre, vómito con sangre, hematoma extenso espontáneo o golpe en la cabeza."
           ],
           "criterios_de_reconsulta": [
-            "Llamar al 112 o acudir DE INMEDIATO a Urgencias ante disnea súbita, síncope o hemorragia relevante."
+            "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante disnea súbita, síncope o hemorragia relevante."
           ]
         }
       },
@@ -1883,7 +1896,7 @@
             "Sangrado importante: orina roja/oscura, heces negras o con sangre, vómito con sangre, hematoma extenso espontáneo o golpe en la cabeza estando anticoagulado."
           ],
           "criterios_de_reconsulta": [
-            "Llamar al 112 o acudir DE INMEDIATO a Urgencias ante signos de ictus, dolor torácico, síncope o hemorragia relevante."
+            "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante signos de ictus, dolor torácico, síncope o hemorragia relevante."
           ]
         }
       },
@@ -2134,7 +2147,7 @@
             "Agitación extrema, agotamiento o somnolencia inusual con dificultad para despertarse."
           ],
           "criterios_de_reconsulta": [
-            "Acudir DE INMEDIATO a Urgencias o llamar al 112 ante cualquier signo de alarma (especialmente estridor en reposo, tiraje marcado, babeo o decaimiento)."
+            "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante cualquier signo de alarma (especialmente estridor en reposo, tiraje marcado, babeo o decaimiento)."
           ]
         }
       },
@@ -2362,7 +2375,7 @@
             "Dolor de cabeza brusco intenso, debilidad/alteración del habla, heces negras/con sangre o golpe importante en la cabeza."
           ],
           "criterios_de_reconsulta": [
-            "Llamar al 112 o acudir DE INMEDIATO a Urgencias ante cualquier signo de alarma o recurrencia precoz."
+            "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante cualquier signo de alarma o recurrencia precoz."
           ]
         }
       },
@@ -2948,5 +2961,7 @@
         "owner_question_es": "¿Apruebas la admisión documental de `tx-eap-acute-pulmonary-edema-adult` (v3) en el alcance exacto indicado, manteniendo `runtime_allowed: false` hasta validación clínica independiente humana? (SÍ / NO)"
       }
     }
-  ]
+  ],
+  "p0_closure_sync_utc": "2026-11-30T18:20:00Z",
+  "target_pr_reference": "PR157 (built on PR155 bd95ca05 / PR156 3d07c9cb)"
 }

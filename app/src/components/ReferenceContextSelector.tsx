@@ -44,7 +44,7 @@ export default function ReferenceContextSelector() {
         <label className="block text-sm font-semibold">{t('referenceContext.country')}
           <select className={selectClass} disabled={disabled} value={context.countryCode ?? ''} onChange={event => update({ ...defaultContext, mode: 'declared', countryCode: event.target.value || null })}>
             <option value="">{t('referenceContext.unspecified')}</option>
-            {options.map(country => <option key={country.code} value={country.code}>{country.name}{country.hasNationalDirectoryEntry ? '' : ` · ${t('referenceContext.noNationalAdapter')}`}</option>)}
+            {options.map(country => <option key={country.code} value={country.code}>{country.name}{country.tier === 'national_directory' ? '' : ` · ${t(country.tier === 'eea_central_authorisation' ? 'referenceContext.eeaCentral' : 'referenceContext.noNationalAdapter')}`}</option>)}
           </select>
         </label>
         <label className="block text-sm font-semibold">{t('referenceContext.organization')}

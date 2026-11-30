@@ -370,7 +370,8 @@
     "suggestionLabel": "Sugerencia de país",
     "suggestion": "Según la zona horaria de este dispositivo podría ejercer en {{country}}. Es solo una sugerencia: no cambia el idioma ni se aplica sin su confirmación.",
     "suggestionConfirm": "Confirmar {{country}}",
-    "suggestionDismiss": "Ignorar"
+    "suggestionDismiss": "Ignorar",
+    "eeaCentral": "Solo autorización centralizada UE/EEE"
   },
   "countryNotes": {
     "noDifference": "Revisado · sin diferencias materiales",
