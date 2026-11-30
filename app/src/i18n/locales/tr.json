@@ -44,7 +44,23 @@
     "scores": "Klinik skorlar",
     "guides": "Kılavuzlar / PDF",
     "openReferences": "Kılavuzları gör",
-    "allReferenceGuides": "Tüm kılavuzları gör"
+    "allReferenceGuides": "Tüm kılavuzları gör",
+    "title": "Acil ve akut bakım için klinik destek",
+    "subtitle": "Kılavuzlar, prosedürler, pediatri, ilaçlar, hesaplayıcılar ve klinik belgeler tek bir genişletilebilir projede. Her aracın kapsamını ve doğrulama durumunu kontrol edin.",
+    "conditions": "Klinik durumlar",
+    "outpatientPediatrics": "Ayaktan pediatri",
+    "referenceGuides": "Mevcut başvuru kılavuzları",
+    "referenceScope": "Kılavuzları okumak yeni araçları etkinleştirmez ve klinik doğrulamalarını değiştirmez.",
+    "comingSoonTitle": "Diğer modül grupları",
+    "comingSoonHint": "Başvuru kataloğundaki gruplar",
+    "browseDrugs_one": "{{count}} ilaç göster",
+    "browseDrugs_other": "{{count}} ilaç göster",
+    "drugCount_one": "{{count}} ilaç",
+    "drugCount_other": "{{count}} ilaç",
+    "moduleCount_one": "{{count}} modül",
+    "moduleCount_other": "{{count}} modül",
+    "referenceCount_one": "{{count}} kılavuz",
+    "referenceCount_other": "{{count}} kılavuz"
   },
   "settings": {
     "title": "Ayarlar",
@@ -52,7 +68,9 @@
     "language": "Dil",
     "theme": "Tema",
     "dataTitle": "Veri ve sürüm",
-    "appVersion": "Uygulama"
+    "appVersion": "Uygulama",
+    "languageHelp": "Arayüz dili. Klinik içerik İngilizce (ana sürüm) olarak tutulur.",
+    "master": "Ana sürüm"
   },
   "notFound": {
     "title": "Sayfa bulunamadı",
@@ -74,5 +92,17 @@
   "languageStatus": {
     "title": "Arayüz çevirisi taslak",
     "body": "Arayüz makine çevirisiyle hazırlandı ve bir klinisyen tarafından gözden geçirilmedi. Klinik içerik, dozlar, hesaplayıcılar ve uyarılar gözden geçirilmiş dilde (İngilizce) gösterilmeye devam eder. Güvenmeden önce terminolojiyi doğrulayın."
+  },
+  "list": {
+    "title": "İlaçlar",
+    "subtitle": "v1.35 modüllerinden yetişkin sürekli infüzyonları.",
+    "filterCategory": "Kategori",
+    "filterDose": "Dozlama",
+    "empty": "Filtrelerinizle eşleşen ilaç yok.",
+    "results_one": "{{count}} sonuç",
+    "results_other": "{{count}} sonuç"
+  },
+  "footer": {
+    "content": "içerik {{version}}"
   }
 }

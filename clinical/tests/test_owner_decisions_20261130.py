@@ -257,7 +257,7 @@ class ClosureV5AndMatrix(unittest.TestCase):
 
 class Isolation(unittest.TestCase):
     def test_no_runtime_script_imports_the_resolvers(self):
-        allowed = {"owner_decision_resolvers_20261130.py", "intl_profile_case_resolvers.py"}
+        allowed = {"owner_decision_resolvers_20261130.py", "intl_profile_case_resolvers.py", "care_pathway_review.py"}  # review-only pathway
         for path in (ROOT / "scripts").glob("*.py"):
             if path.name not in allowed:
                 self.assertNotIn("owner_decision_resolvers_20261130", path.read_text(encoding="utf-8"), path.name)

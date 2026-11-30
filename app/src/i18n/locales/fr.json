@@ -44,7 +44,27 @@
     "scores": "Scores cliniques",
     "guides": "Guides / PDF",
     "openReferences": "Voir les guides",
-    "allReferenceGuides": "Voir tous les guides"
+    "allReferenceGuides": "Voir tous les guides",
+    "title": "Aide clinique pour les urgences et les soins aigus",
+    "subtitle": "Recommandations, procédures, pédiatrie, médicaments, calculateurs et documentation clinique dans un seul projet extensible. Vérifiez le périmètre et l’état de validation de chaque outil.",
+    "conditions": "Situations cliniques",
+    "outpatientPediatrics": "Pédiatrie ambulatoire",
+    "referenceGuides": "Guides de référence disponibles",
+    "referenceScope": "La lecture des guides n’active aucun nouvel outil et ne modifie pas leur validation clinique.",
+    "comingSoonTitle": "Autres groupes de modules",
+    "comingSoonHint": "Groupes du catalogue de référence",
+    "browseDrugs_one": "Parcourir {{count}} médicament",
+    "browseDrugs_many": "Parcourir {{count}} de médicaments",
+    "browseDrugs_other": "Parcourir {{count}} médicaments",
+    "drugCount_one": "{{count}} médicament",
+    "drugCount_many": "{{count}} de médicaments",
+    "drugCount_other": "{{count}} médicaments",
+    "moduleCount_one": "{{count}} module",
+    "moduleCount_many": "{{count}} de modules",
+    "moduleCount_other": "{{count}} modules",
+    "referenceCount_one": "{{count}} guide",
+    "referenceCount_many": "{{count}} de guides",
+    "referenceCount_other": "{{count}} guides"
   },
   "settings": {
     "title": "Paramètres",
@@ -52,7 +72,9 @@
     "language": "Langue",
     "theme": "Thème",
     "dataTitle": "Données et version",
-    "appVersion": "Application"
+    "appVersion": "Application",
+    "languageHelp": "Langue de l’interface. Le contenu clinique est maintenu en anglais (version de référence).",
+    "master": "Référence"
   },
   "notFound": {
     "title": "Page introuvable",
@@ -74,5 +96,18 @@
   "languageStatus": {
     "title": "Traduction de l’interface en brouillon",
     "body": "L’interface a été traduite automatiquement et n’a pas été relue par un clinicien. Le contenu clinique, les doses, les calculateurs et les alertes restent affichés dans la langue révisée (anglais). Vérifiez la terminologie avant de vous y fier."
+  },
+  "list": {
+    "title": "Médicaments",
+    "subtitle": "Perfusions continues chez l’adulte issues des modules v1.35.",
+    "filterCategory": "Catégorie",
+    "filterDose": "Posologie",
+    "empty": "Aucun médicament ne correspond à vos filtres.",
+    "results_one": "{{count}} résultat",
+    "results_many": "{{count}} de résultats",
+    "results_other": "{{count}} résultats"
+  },
+  "footer": {
+    "content": "contenu {{version}}"
   }
 }

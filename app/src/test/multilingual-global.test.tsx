@@ -80,4 +80,17 @@ describe('global multilingual interface', () => {
     expect(i18n.language).toBe('ar');
     expect(JSON.parse(localStorage.getItem(contextStorageKey) ?? '{}')).toMatchObject({ countryCode: 'JP' });
   });
+
+  it('plural forms follow each language rules and keep the number as ASCII digits', async () => {
+    await i18n.changeLanguage('ru');
+    expect(i18n.t('list.results', { count: 1 })).toBe('1 результат');
+    expect(i18n.t('list.results', { count: 3 })).toBe('3 результата');
+    expect(i18n.t('list.results', { count: 5 })).toBe('5 результатов');
+    await i18n.changeLanguage('ar');
+    expect(i18n.t('home.drugCount', { count: 5 })).toBe('5 أدوية');
+    await i18n.changeLanguage('ja');
+    expect(i18n.t('home.browseDrugs', { count: 12 })).toBe('12 件の薬剤を表示');
+    await i18n.changeLanguage('fr');
+    expect(i18n.t('home.drugCount', { count: 1 })).toBe('1 médicament');
+  });
 });

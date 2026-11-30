@@ -44,7 +44,27 @@
     "scores": "Punteggi clinici",
     "guides": "Linee guida / PDF",
     "openReferences": "Vedi le guide",
-    "allReferenceGuides": "Vedi tutte le guide"
+    "allReferenceGuides": "Vedi tutte le guide",
+    "title": "Supporto clinico per emergenza e cure acute",
+    "subtitle": "Linee guida, procedure, pediatria, farmaci, calcolatori e documentazione clinica in un unico progetto estensibile. Verifica l’ambito e lo stato di validazione di ogni strumento.",
+    "conditions": "Quadri clinici",
+    "outpatientPediatrics": "Pediatria ambulatoriale",
+    "referenceGuides": "Guide di riferimento disponibili",
+    "referenceScope": "La lettura delle guide non attiva nuovi strumenti e non modifica la loro validazione clinica.",
+    "comingSoonTitle": "Altri gruppi di moduli",
+    "comingSoonHint": "Gruppi del catalogo di riferimento",
+    "browseDrugs_one": "Sfoglia {{count}} farmaco",
+    "browseDrugs_many": "Sfoglia {{count}} di farmaci",
+    "browseDrugs_other": "Sfoglia {{count}} farmaci",
+    "drugCount_one": "{{count}} farmaco",
+    "drugCount_many": "{{count}} di farmaci",
+    "drugCount_other": "{{count}} farmaci",
+    "moduleCount_one": "{{count}} modulo",
+    "moduleCount_many": "{{count}} di moduli",
+    "moduleCount_other": "{{count}} moduli",
+    "referenceCount_one": "{{count}} guida",
+    "referenceCount_many": "{{count}} di guide",
+    "referenceCount_other": "{{count}} guide"
   },
   "settings": {
     "title": "Impostazioni",
@@ -52,7 +72,9 @@
     "language": "Lingua",
     "theme": "Tema",
     "dataTitle": "Dati e versione",
-    "appVersion": "App"
+    "appVersion": "App",
+    "languageHelp": "Lingua dell’interfaccia. Il contenuto clinico è mantenuto in inglese (versione di riferimento).",
+    "master": "Riferimento"
   },
   "notFound": {
     "title": "Pagina non trovata",
@@ -74,5 +96,18 @@
   "languageStatus": {
     "title": "Traduzione dell’interfaccia in bozza",
     "body": "L’interfaccia è stata tradotta automaticamente e non è stata revisionata da un clinico. Contenuti clinici, dosi, calcolatori e avvisi restano mostrati nella lingua revisionata (inglese). Verifica la terminologia prima di farvi affidamento."
+  },
+  "list": {
+    "title": "Farmaci",
+    "subtitle": "Infusioni continue per adulti dai moduli v1.35.",
+    "filterCategory": "Categoria",
+    "filterDose": "Dosaggio",
+    "empty": "Nessun farmaco corrisponde ai filtri.",
+    "results_one": "{{count}} risultato",
+    "results_many": "{{count}} di risultati",
+    "results_other": "{{count}} risultati"
+  },
+  "footer": {
+    "content": "contenuto {{version}}"
   }
 }

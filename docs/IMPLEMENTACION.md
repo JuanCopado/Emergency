@@ -1,5 +1,10 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Candidato único + traducciones ampliadas + recorrido asistencial sintético · 30/11/2026
+- Rama `claude/candidato-unico-20261130`: PR157 + PR158 (idiomas) + PR159 (P0/Gemini/gasometría) + PR160 (adaptadores, evidencia por campo) fusionados sin conflictos de código (solo uniones de CHANGELOG/IMPLEMENTACION).
+- Traducciones: de 54 a 75 claves por idioma (portada, listado de fármacos solo etiquetas, ayuda de idioma, formas plurales según las categorías CLDR de cada idioma: ru 4, ar 6, fr/it 3…); pruebas automáticas ampliadas (categorías de plural, variables, cifras, negaciones). Siguen fuera: dosis, calculadoras, alertas, avisos de seguridad, notas, alta/PDF/DOCX y voz.
+- `care_pathway_review.py`: recorrido de revisión FAST → tratamiento → alertas → alta para los 7 perfiles con resolvedor (síncope, TEP, SSTI, asma Mg, tamsulosina, crup, NAC), reutilizando catálogo de cobertura, resolvedores y `discharge_for_treatment`; cualquier acción bloqueada mantiene cerrado el documento de alta; 16 casos sintéticos completos (QTc largo, sangrado en TEP, banderas rojas de SSTI, FC=100 en NAC, estridor sin valorar en crup…). Solo revisión.
+
 ## Evidencia por campo en los 132 módulos · 30/11/2026
 - `clinical/scripts/module_field_evidence.py` → `references/module-field-evidence-20261130.json`: por módulo, cada afirmación con dosis/ritmo/umbral y si lleva referencia primaria en la propia viñeta; si no, si el módulo tiene fuente primaria en el registro de evidencia. Resultado: 380 afirmaciones de dosis en 82 módulos; 60 citadas en la viñeta, 320 sin cita en la viñeta (80 módulos con fuente primaria solo a nivel de módulo, 2 totalmente citados, 49 sin afirmaciones de dosis, 1 sin texto). Es heurística de revisión, no un error probado; ningún módulo se bloquea entero: solo se listan los campos.
 - Uso: el protocolo se construye sobre los campos citados y se marcan pendientes solo los campos sin cita (cola para Gemini con la fuente por campo).

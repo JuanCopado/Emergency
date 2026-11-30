@@ -44,7 +44,23 @@
     "scores": "Klinische Scores",
     "guides": "Leitlinien / PDF",
     "openReferences": "Leitfäden ansehen",
-    "allReferenceGuides": "Alle Leitfäden ansehen"
+    "allReferenceGuides": "Alle Leitfäden ansehen",
+    "title": "Klinische Unterstützung für Notfall- und Akutversorgung",
+    "subtitle": "Leitlinien, Verfahren, Pädiatrie, Arzneimittel, Rechner und klinische Dokumentation in einem erweiterbaren Projekt. Prüfen Sie Umfang und Validierungsstatus jedes Werkzeugs.",
+    "conditions": "Klinische Krankheitsbilder",
+    "outpatientPediatrics": "Ambulante Pädiatrie",
+    "referenceGuides": "Verfügbare Referenzleitfäden",
+    "referenceScope": "Das Lesen der Leitfäden aktiviert keine neuen Werkzeuge und ändert deren klinische Validierung nicht.",
+    "comingSoonTitle": "Weitere Modulgruppen",
+    "comingSoonHint": "Gruppen aus dem Referenzkatalog",
+    "browseDrugs_one": "{{count}} Arzneimittel ansehen",
+    "browseDrugs_other": "{{count}} Arzneimittel ansehen",
+    "drugCount_one": "{{count}} Arzneimittel",
+    "drugCount_other": "{{count}} Arzneimittel",
+    "moduleCount_one": "{{count}} Modul",
+    "moduleCount_other": "{{count}} Module",
+    "referenceCount_one": "{{count}} Leitfaden",
+    "referenceCount_other": "{{count}} Leitfäden"
   },
   "settings": {
     "title": "Einstellungen",
@@ -52,7 +68,9 @@
     "language": "Sprache",
     "theme": "Design",
     "dataTitle": "Daten und Version",
-    "appVersion": "App"
+    "appVersion": "App",
+    "languageHelp": "Sprache der Oberfläche. Klinische Inhalte werden auf Englisch (Referenzfassung) geführt.",
+    "master": "Referenz"
   },
   "notFound": {
     "title": "Seite nicht gefunden",
@@ -74,5 +92,17 @@
   "languageStatus": {
     "title": "Übersetzung der Oberfläche als Entwurf",
     "body": "Die Oberfläche wurde maschinell übersetzt und nicht von einer klinischen Fachperson geprüft. Klinische Inhalte, Dosen, Rechner und Warnhinweise werden weiterhin in der geprüften Sprache (Englisch) angezeigt. Prüfen Sie die Terminologie, bevor Sie sich darauf verlassen."
+  },
+  "list": {
+    "title": "Arzneimittel",
+    "subtitle": "Kontinuierliche Infusionen für Erwachsene aus den Modulen v1.35.",
+    "filterCategory": "Kategorie",
+    "filterDose": "Dosierung",
+    "empty": "Keine Arzneimittel entsprechen Ihren Filtern.",
+    "results_one": "{{count}} Ergebnis",
+    "results_other": "{{count}} Ergebnisse"
+  },
+  "footer": {
+    "content": "Inhalt {{version}}"
   }
 }

@@ -7,7 +7,7 @@ Estado: CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE. Idioma y país son indepen
 - Añadidos (`scope: ui_subset`, `review: machine_draft_unreviewed`): fr, de, it, ru, ja, ko, hi, tr, id, ar.
 
 ## Qué se traduce y qué no
-- Traducido en los idiomas añadidos: solo el cromo de la interfaz (54 claves de `locales/ui-subset-keys.json`: navegación, accesibilidad, tema, búsqueda, ajustes, contexto de referencia, aviso de estado). Es traducción automática, sin revisión clínica ni lingüística.
+- Traducido en los idiomas añadidos: solo el cromo de la interfaz (75 claves de `locales/ui-subset-keys.json` (formas plurales por idioma incluidas): navegación, accesibilidad, tema, búsqueda, ajustes, portada, listado de fármacos (solo etiquetas), contexto de referencia, aviso de estado). Es traducción automática, sin revisión clínica ni lingüística.
 - No traducido (cae al maestro inglés revisado por `fallbackLng: en`): dosis, calculadoras, escalas, procedimientos, alertas, contenido clínico, avisos de seguridad, notas clínicas, informes de alta, PDF, DOCX e impresión. Motivo: la regla del proyecto prohíbe activar traducciones clínicas no revisadas; el núcleo clínico y farmacológico es único y no se duplica.
 - Dictado por voz: solo para es, pt, en, zh (léxico FAST revisado). Para el resto `dictateOnce` devuelve `language` y no transcribe. FAST por texto acepta la terminología ya soportada; no hay sinónimos nuevos sin revisión.
 - Números clínicos: siempre dígitos latinos (`numberingSystem: latn`), también en árabe e hindi.

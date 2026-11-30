@@ -19,7 +19,13 @@ const res = (code: string) => {
   return r;
 };
 const flatEn = flatten(en as Tree);
-const enText = (k: string): string => flatEn[k] ?? '';
+const PLURAL_SUFFIX = /_(zero|one|two|few|many|other)$/;
+const enText = (k: string): string => flatEn[k] ?? flatEn[k.replace(PLURAL_SUFFIX, '_other')] ?? '';
+/** Required keys for a language: plural groups expand to that language's own CLDR categories. */
+const requiredFor = (code: string): string[] =>
+  (requiredKeys as string[]).flatMap((k) => k.endsWith('_other')
+    ? new Intl.PluralRules(code).resolvedOptions().pluralCategories.map((c) => k.replace(/_other$/, `_${c}`))
+    : [k]);
 const subset = LANGUAGES.filter((l) => l.scope === 'ui_subset');
 const vars = (s: string) => (s.match(/\{\{\w+\}\}/g) ?? []).sort().join(',');
 const digits = (s: string) => (s.match(/\d+/g) ?? []).join(',');
@@ -31,7 +37,8 @@ const NEGATION_EN = /\b(not|no|never|without|cannot|isn't|doesn't|unspecified|un
 const expand = (p: string) => new RegExp(p.replace(/</g, '(?<![\\p{L}\\p{M}])').replace(/>/g, '(?![\\p{L}\\p{M}])'), 'iu');
 const negated = (code: string, s: string) => ((lexicon as Record<string, string[]>)[code] ?? []).some((p) => expand(p).test(s));
 /** International loanwords that legitimately match the English master. */
-const SAME_AS_ENGLISH = new Set(['it:nav.home', 'de:theme.system', 'ru:nav.home', 'tr:nav.home', 'id:nav.home', 'fr:theme.system', 'de:nav.home', 'tr:theme.system', 'de:settings.appVersion', 'it:settings.appVersion']);
+const SAME_AS_ENGLISH = new Set(['it:nav.home', 'de:theme.system', 'ru:nav.home', 'tr:nav.home', 'id:nav.home', 'fr:theme.system', 'de:nav.home', 'tr:theme.system', 'de:settings.appVersion', 'it:settings.appVersion',
+  'fr:home.moduleCount_one', 'fr:home.moduleCount_other', 'fr:home.referenceCount_one', 'fr:home.referenceCount_other']);
 
 describe('language registry', () => {
   it('offers the 4 maintained and 10 added languages with unique codes', () => {
@@ -62,12 +69,13 @@ describe('language registry', () => {
 describe.each(subset.map((l) => l.code))('added language %s: automated translation checks', (code) => {
   const flat = flatten(res(code).translation as Tree);
   it('has every required interface key, no extras and no empty values', () => {
-    expect((requiredKeys as string[]).filter((k) => !(k in flat))).toEqual([]);
-    expect(Object.keys(flat).filter((k) => !(k in flatEn))).toEqual([]);
+    expect(requiredFor(code).filter((k) => !(k in flat))).toEqual([]);
+    expect(Object.keys(flat).filter((k) => !(requiredFor(code).includes(k)))).toEqual([]);
+    expect(Object.keys(flat).filter((k) => enText(k) === '')).toEqual([]);
     expect(Object.entries(flat).filter(([, v]) => !v.trim())).toEqual([]);
   });
   it('translates (does not copy) the English text', () => {
-    const copied = Object.entries(flat).filter(([k, v]) => v === flatEn[k] && !SAME_AS_ENGLISH.has(`${code}:${k}`));
+    const copied = Object.entries(flat).filter(([k, v]) => v === enText(k) && !SAME_AS_ENGLISH.has(`${code}:${k}`));
     expect(copied).toEqual([]);
   });
   it('keeps interpolation variables identical', () => {

@@ -44,7 +44,19 @@
     "scores": "臨床スコア",
     "guides": "ガイドライン / PDF",
     "openReferences": "ガイドを見る",
-    "allReferenceGuides": "すべてのガイドを見る"
+    "allReferenceGuides": "すべてのガイドを見る",
+    "title": "救急・急性期ケアのための臨床支援",
+    "subtitle": "ガイドライン、手技、小児科、薬剤、計算機、臨床文書をひとつの拡張可能なプロジェクトにまとめています。各ツールの対象範囲と検証状況を確認してください。",
+    "conditions": "臨床病態",
+    "outpatientPediatrics": "外来小児科",
+    "referenceGuides": "利用可能な参照ガイド",
+    "referenceScope": "ガイドを読んでも、新しいツールは有効にならず、その臨床的検証も変更されません。",
+    "comingSoonTitle": "その他のモジュールグループ",
+    "comingSoonHint": "参照カタログのグループ",
+    "browseDrugs_other": "{{count}} 件の薬剤を表示",
+    "drugCount_other": "{{count}} 薬剤",
+    "moduleCount_other": "{{count}} モジュール",
+    "referenceCount_other": "{{count}} ガイド"
   },
   "settings": {
     "title": "設定",
@@ -52,7 +64,9 @@
     "language": "言語",
     "theme": "テーマ",
     "dataTitle": "データとバージョン",
-    "appVersion": "アプリ"
+    "appVersion": "アプリ",
+    "languageHelp": "インターフェース言語。臨床内容は英語（基準版）で維持されます。",
+    "master": "基準版"
   },
   "notFound": {
     "title": "ページが見つかりません",
@@ -74,5 +88,16 @@
   "languageStatus": {
     "title": "インターフェース翻訳（下書き）",
     "body": "インターフェースは機械翻訳であり、臨床医による確認を受けていません。臨床内容、用量、計算機、警告は、引き続き確認済みの言語（英語）で表示されます。頼る前に用語を確認してください。"
+  },
+  "list": {
+    "title": "薬剤",
+    "subtitle": "v1.35 モジュールの成人向け持続点滴。",
+    "filterCategory": "カテゴリ",
+    "filterDose": "投与量",
+    "empty": "条件に一致する薬剤はありません。",
+    "results_other": "{{count}} 結果"
+  },
+  "footer": {
+    "content": "内容 {{version}}"
   }
 }

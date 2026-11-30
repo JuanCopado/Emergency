@@ -44,7 +44,19 @@
     "scores": "Skor klinis",
     "guides": "Pedoman / PDF",
     "openReferences": "Lihat panduan",
-    "allReferenceGuides": "Lihat semua panduan"
+    "allReferenceGuides": "Lihat semua panduan",
+    "title": "Dukungan klinis untuk gawat darurat dan perawatan akut",
+    "subtitle": "Pedoman, prosedur, pediatri, obat, kalkulator, dan dokumentasi klinis dalam satu proyek yang dapat diperluas. Periksa cakupan dan status validasi setiap alat.",
+    "conditions": "Kondisi klinis",
+    "outpatientPediatrics": "Pediatri rawat jalan",
+    "referenceGuides": "Panduan rujukan yang tersedia",
+    "referenceScope": "Membaca panduan tidak mengaktifkan alat baru dan tidak mengubah validasi kliniknya.",
+    "comingSoonTitle": "Kelompok modul lainnya",
+    "comingSoonHint": "Kelompok dari katalog rujukan",
+    "browseDrugs_other": "Lihat {{count}} obat",
+    "drugCount_other": "{{count}} obat",
+    "moduleCount_other": "{{count}} modul",
+    "referenceCount_other": "{{count}} panduan"
   },
   "settings": {
     "title": "Pengaturan",
@@ -52,7 +64,9 @@
     "language": "Bahasa",
     "theme": "Tema",
     "dataTitle": "Data dan versi",
-    "appVersion": "Aplikasi"
+    "appVersion": "Aplikasi",
+    "languageHelp": "Bahasa antarmuka. Konten klinis dipertahankan dalam bahasa Inggris (versi induk).",
+    "master": "Induk"
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",
@@ -74,5 +88,16 @@
   "languageStatus": {
     "title": "Terjemahan antarmuka berupa draf",
     "body": "Antarmuka diterjemahkan secara otomatis dan belum ditinjau oleh klinisi. Konten klinis, dosis, kalkulator, dan peringatan tetap ditampilkan dalam bahasa yang sudah ditinjau (Inggris). Verifikasi terminologi sebelum mengandalkannya."
+  },
+  "list": {
+    "title": "Obat",
+    "subtitle": "Infus kontinu dewasa dari modul v1.35.",
+    "filterCategory": "Kategori",
+    "filterDose": "Dosis",
+    "empty": "Tidak ada obat yang cocok dengan filter Anda.",
+    "results_other": "{{count}} hasil"
+  },
+  "footer": {
+    "content": "konten {{version}}"
   }
 }
