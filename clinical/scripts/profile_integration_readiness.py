@@ -197,7 +197,7 @@ def detect_defects(profile):
     return found
 
 
-def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5):
+def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5, candidate_files=CANDIDATE_FILES_V5):
     prep = prep or _json(PREP_V5)
     registry_ids = registry_ids if registry_ids is not None else _ids(_json(REGISTRY), set())
     entries = {item["profile_id"]: item for item in prep["profiles"]}
@@ -205,7 +205,7 @@ def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5):
     from intl03_layers import derive
     known_templates = {t["template_id"] for t in discharge_registry()["templates"]}
     report = []
-    for profile_id, filename in CANDIDATE_FILES_V5:
+    for profile_id, filename in candidate_files:
         entry = entries.get(profile_id)
         if entry is None:
             report.append({"profile_id": profile_id, "structural_problems": ["MISSING_FROM_PREP"], "material_blockers": [],
@@ -247,6 +247,22 @@ def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5):
     return report
 
 
+PREP_V6 = ROOT / "references/profile-adjudication-prep-20261130-v6.json"
+CANDIDATE_FILES_V6 = tuple(
+    (profile_id, {
+        "tx-ssti-cellulitis-abscess-adult": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v4.json",
+        "tx-acute-asthma-exacerbation-adult": "profile_admission_ready_tx_acute_asthma_adult_v3.json",
+        "tx-renal-colic-and-uti-adult": "profile_admission_ready_tx_renal_colic_uti_adult_v5.json",
+        "tx-syncope-ed-adult": "profile_admission_ready_tx_syncope_ed_adult_v4.json",
+    }.get(profile_id, filename)) for profile_id, filename in CANDIDATE_FILES_V5
+)
+
+
+def assess_v6():
+    """Assess the eleven latest review-only candidates without changing their runtime admission."""
+    return assess_v5(prep=_json(PREP_V6), candidate_files=CANDIDATE_FILES_V6)
+
+
 PENDING_FOUR = ("DEC-SSTI-ABSCESS-ABX-01", "DEC-ASTHMA-MGSO4-OFFLABEL-01", "DEC-RENAL-TAMSULOSIN-OFFLABEL-01", "DEC-SYNCOPE-BRADY-THRESHOLD-01")
 LOCKED_SEVEN = ("DEC-ENOX-STEMI-75-RENAL-01", "DEC-CAP-DURATION-ATS2025-01", "DEC-PED-CROUP-DEXA-01", "DEC-COLCHICINE-EU-US-01",
                 "DEC-PED-CROUP-ADR-NEB-01", "DEC-CAP-LEVO-EU-US-01", "DEC-STEMI-TNK-HALFDOSE-75-01")
@@ -260,8 +276,9 @@ def decision_field_issues(profile, expected_pending):
     """
     issues = []
     declared = set(profile.get("pending_owner_medical_decisions", []))
-    blob = json.dumps(profile, ensure_ascii=False)
-    mentioned = {d for d in PENDING_FOUR if d in blob}
+    open_fields = list(profile.get("pending_owner_medical_decisions", [])) + list(profile.get("new_material_decisions_required") or [])
+    gates_text = " ".join(profile.get("remaining_external_gates", []))
+    mentioned = {d for d in PENDING_FOUR if d in json.dumps(open_fields, ensure_ascii=False) or d in gates_text}
     expected = set(expected_pending)
     if declared != expected:
         issues.append("PENDING_FIELD_DIFFERS_FROM_DOSSIER:" + ",".join(sorted(declared ^ expected)))
@@ -269,11 +286,9 @@ def decision_field_issues(profile, expected_pending):
         issues.append("PENDING_DECISION_MENTIONED_BUT_NOT_THIS_PROFILE'S:" + ",".join(sorted(mentioned - expected - declared)))
     if expected and profile.get("new_material_decisions_required") == []:
         issues.append("NEW_MATERIAL_DECISIONS_FIELD_EMPTY_WHILE_DECISION_PENDING")
-    gates_text = " ".join(profile.get("remaining_external_gates", []))
     for decision in expected:
         if decision not in gates_text:
             issues.append("REMAINING_GATES_DO_NOT_MENTION:" + decision)
-    open_fields = list(profile.get("pending_owner_medical_decisions", [])) + list(profile.get("new_material_decisions_required") or [])
     for locked in LOCKED_SEVEN:
         if any(locked in str(item) for item in open_fields):
             issues.append("LOCKED_DECISION_LISTED_AS_OPEN:" + locked)

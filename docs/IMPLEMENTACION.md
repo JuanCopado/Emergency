@@ -1,5 +1,9 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Relevo Codex · 30/11/2026 · PR152
+
+Sobre el candidato aislado `7cf9a0ad2a52bb4d6014f5b97726dc4ae4b43d75`, el paquete del propietario de once decisiones se incorpora con seis JSON originales y un manifiesto de hashes verificado. Cuatro perfiles avanzan de versión y los siete restantes se conservan. `profile-adjudication-prep-20261130-v6.json` referencia los once candidatos vigentes y las decisiones aprobadas, sin repetir preguntas. La comprobación `assess_v6` mantiene los once fuera de runtime y exige validación clínica independiente. INTL-01–05 y 07 pasan estructuralmente; INTL-06 conserva 21 faltas de guardia o estado contractual en adaptadores nacionales. El cierre de alertas es documental y no activa reglas. Las plantillas de alta y el resto del desarrollo funcional siguen por su circuito de revisión y CI de SHA propio. `CLINICALLY_PENDING` · `NOT_FROZEN_NOT_VALIDATED` · `NO_GO_CLINICAL_RELEASE`.
+
 ID IMP-20261127 - v0.7 - 28/11/2026 - CANDIDATO INTEGRADO AISLADO, NO LIBERACION CLINICA.
 
 [Composicion, funciones y criterios exactos](implementacion/INTEGRACION_TOTAL_V07.md). Se conservan los doce IDs y todas las decisiones anteriores. La referencia v0.4 del encargo y los cortes v0.5/v0.6 siguientes son antecedentes; la version vigente se lee en ORQUESTACION.json. La nueva aceptacion instalada y CI deben acreditarse sobre sus SHA, sin heredar PASS.

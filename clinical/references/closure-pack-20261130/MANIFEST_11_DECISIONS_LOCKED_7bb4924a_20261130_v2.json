@@ -1,0 +1,60 @@
+{
+  "schema": "emergency.11-decisions-locked-and-4-profiles-manifest.7bb4924a.v2",
+  "generated_utc": "2026-11-30T11:44:00Z",
+  "pr_reference": "PR152 / 7bb4924a (CI 20/20 PASS)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed_in_pr152": false,
+  "last_checked_modified": false,
+  "confirmed_owner_decisions_total": 11,
+  "preserved_7_previous_decisions_count": 7,
+  "newly_confirmed_4_decisions_count": 4,
+  "remaining_open_owner_decisions_count": 0,
+  "do_not_reask_decision_ids": [
+    "DEC-ENOX-STEMI-75-RENAL-01",
+    "DEC-CAP-DURATION-ATS2025-01",
+    "DEC-PED-CROUP-DEXA-01",
+    "DEC-COLCHICINE-EU-US-01",
+    "DEC-PED-CROUP-ADR-NEB-01",
+    "DEC-CAP-LEVO-EU-US-01",
+    "DEC-STEMI-TNK-HALFDOSE-75-01",
+    "DEC-SSTI-ABSCESS-ABX-01",
+    "DEC-ASTHMA-MGSO4-OFFLABEL-01",
+    "DEC-RENAL-TAMSULOSIN-OFFLABEL-01",
+    "DEC-SYNCOPE-BRADY-THRESHOLD-01"
+  ],
+  "fix_note": "Corregida clave de extracción (`confirmed_owner_decisions_locked`) para incrustar los 7 objetos completos de decisiones previas dentro de `owner_11_decisions_locked_7bb4924a_20261130_v2.json`.",
+  "files_count": 6,
+  "files": [
+    {
+      "filename": "owner_11_decisions_locked_7bb4924a_20261130_v2.json",
+      "bytes": 24005,
+      "sha256": "08a7c09b209516d3303fe7383c9f16863febd89a8d787a8519f4c0b612d3d276"
+    },
+    {
+      "filename": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v4.json",
+      "bytes": 23712,
+      "sha256": "5d9af9398be00c81529d3691d718d052b8ed86a0a08cdd6df126b0222500daaf"
+    },
+    {
+      "filename": "profile_admission_ready_tx_acute_asthma_adult_v3.json",
+      "bytes": 30623,
+      "sha256": "711d11066b0c3f36c419805abc8cea50a1a0676bb7a4b1a5a94d18a9970662e8"
+    },
+    {
+      "filename": "profile_admission_ready_tx_renal_colic_uti_adult_v5.json",
+      "bytes": 33920,
+      "sha256": "181bfb0fccca64f18cbd5a9033bd6348e2024a225753d9032323f0988888c039"
+    },
+    {
+      "filename": "profile_admission_ready_tx_syncope_ed_adult_v4.json",
+      "bytes": 21860,
+      "sha256": "138cef5d1b1edb1903031aaa3604f49383cd9d38ba330519bb65762e79a7d64f"
+    },
+    {
+      "filename": "coexistence_and_alerts_primary_evidence_closure_v5.json",
+      "bytes": 39407,
+      "sha256": "a2b05e0a5d26c18120ea1f667690368ebcb323247eaea4f3b97fe7a3f467a422"
+    }
+  ]
+}
