@@ -161,6 +161,10 @@ jobs:
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
         run: node scripts/check-fast-scores-v145.mjs
+      - name: Verify A-gap journeys (A01, A02, A05, A15-A18) against the canonical API in Chromium
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: node scripts/check-a-gaps-v144.mjs
       - name: Verify 360 px layout, accessible names, targets, keyboard and four languages in Chromium
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
