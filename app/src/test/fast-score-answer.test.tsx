@@ -28,11 +28,29 @@ const catalog = {
       { key: 'motor', label: 'Motor', type: 'choice', optional: false, options: [{ value: 6, label: '6' }, { value: 5, label: '5' }] }] },
   ],
 };
+const fnum = (key: string, unit: string) => ({ key, label: key, type: 'number', unit, minimum: null, maximum: null, integer: false, optional: false, nonzero: true });
+const formulaCatalog = {
+  revision: 'rev-formulas', clinical_status: 'CLINICALLY_PENDING',
+  scores: [
+    { id: 'anion-gap', name: 'Anion Gap', measures: 'm', use: 'u', source_url: 'https://example.invalid/', fields: [fnum('Na', 'mmol/L'), fnum('Cl', 'mmol/L'), fnum('HCO3', 'mmol/L')] },
+    { id: 'cockcroft-gault', name: 'Cockcroft-Gault CrCl', measures: 'm', use: 'u', source_url: 'https://example.invalid/', fields: [fnum('Scr', 'mg/dL'), fnum('age', 'years'), fnum('weight_kg', 'kg'),
+      { key: 'sex', label: 'sex', type: 'choice', optional: false, options: [{ value: 'female', label: 'female' }, { value: 'male', label: 'male' }] }] },
+    { id: 'wells-pe', name: 'Wells PE', group: 'r', measures: 'm', use: 'u', version: 'v', source_url: 'https://example.invalid/', fields: [
+      { key: 'hemoptysis', label: 'Hemoptisis', type: 'choice', options: yesNo, optional: false }, { key: 'active_cancer', label: 'Cáncer activo', type: 'choice', options: yesNo, optional: false },
+      { key: 'previous_dvt_pe', label: 'TVP/TEP previo', type: 'choice', options: yesNo, optional: false }, num('heart_rate_bpm', 'FC', 'lpm')] },
+  ],
+};
 const json = (value: unknown, ok = true) => ({ ok, json: async () => value }) as Response;
 const posted: Record<string, unknown>[] = [];
 const stubFetch = () => vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
   const url = String(input);
-  if (url.includes('clinical-scores/catalog')) return json(catalog);
+  if (url.includes('clinical-scores/formulas/catalog')) return json(formulaCatalog);
+  if (url.includes('clinical-scores/formulas/calculate')) {
+    const body = JSON.parse(String(init?.body)) as { score_id: string; revision: string; values: Record<string, unknown> };
+    posted.push(body.values);
+    return json({ score_id: body.score_id, revision: body.revision, inputs: body.values, result: { id: body.score_id, status: 'complete', value: 20, unit: 'mmol/L', intermediate: 'Na - (Cl + HCO3)' }, clinical_status: 'CLINICALLY_PENDING' });
+  }
+  if (url.includes('clinical-scores/catalog')) return json({ ...catalog, scores: [...catalog.scores, formulaCatalog.scores[2]] });
   if (url.includes('clinical-scores/calculate')) {
     const body = JSON.parse(String(init?.body)) as { score_id: string; revision: string; values: Record<string, unknown> };
     posted.push(body.values);
@@ -53,6 +71,60 @@ const CASES: [string, string, Record<string, unknown>][] = [
   ['en', 'pneumonia severity: 72 years, confusion, urea 8 mmol/L, RR 32, BP 85/60', { confusion: true, urea_mmol_L: 8, respiratory_rate: 32, systolic_bp_mmHg: 85, diastolic_bp_mmHg: 60, age: 72 }],
   ['zh', '肺炎严重程度：72岁，意识模糊，尿素 8 mmol/L，呼吸频率 32，血压 85/60', { confusion: true, urea_mmol_L: 8, respiratory_rate: 32, systolic_bp_mmHg: 85, diastolic_bp_mmHg: 60, age: 72 }],
 ];
+
+const FORMULA_CASES: [string, string][] = [
+  ['es', 'hiato aniónico: Na 140 mmol/L, Cl 100 mmol/L, HCO3 20 mmol/L'],
+  ['pt', 'hiato aniónico: sódio 140 mmol/L, cloro 100 mmol/L, bicarbonato 20 mmol/L'],
+  ['en', 'anion gap: sodium 140 mmol/L, chloride 100 mmol/L, bicarbonate 20 mmol/L'],
+  ['zh', '阴离子间隙：钠 140 mmol/L，氯 100 mmol/L，碳酸氢盐 20 mmol/L'],
+];
+
+describe('FAST direct formula answers', () => {
+  for (const [language, text] of FORMULA_CASES) {
+    it(`answers the anion gap from natural ${language} text with value, unit and intermediate step`, async () => {
+      posted.length = 0; stubFetch();
+      await open(language, text);
+      const answer = await screen.findByTestId('fast-score-answer-anion-gap');
+      const value = await within(answer).findByTestId('fast-formula-value');
+      expect(value.textContent).toMatch(/20.*mmol\/L/);
+      expect(within(answer).getByTestId('fast-formula-intermediate').textContent).toContain('Na - (Cl + HCO3)');
+      expect(posted[0]).toEqual({ Na: 140, Cl: 100, HCO3: 20 });
+    });
+  }
+
+  it('asks only for the missing sex and never converts a different unit', async () => {
+    posted.length = 0; stubFetch();
+    const user = userEvent.setup();
+    await open('es', 'Cockcroft: 70 años, 80 kg, creatinina 1,2 mg/dL');
+    const answer = await screen.findByTestId('fast-score-answer-cockcroft-gault');
+    expect((await within(answer).findByTestId('fast-score-missing')).textContent).toBe('Falta: Sexo');
+    expect(posted).toHaveLength(0);
+    await user.selectOptions(within(answer).getByTestId('fast-score-field-sex'), '"male"');
+    await within(answer).findByTestId('fast-formula-value');
+    expect(posted[0]).toEqual({ Scr: 1.2, age: 70, weight_kg: 80, sex: 'male' });
+  });
+
+  it('holds back a creatinine written in umol/L', async () => {
+    posted.length = 0; stubFetch();
+    await open('en', 'Cockcroft: male, 70 years, 80 kg, creatinine 106 umol/L');
+    const answer = await screen.findByTestId('fast-score-answer-cockcroft-gault');
+    expect(await within(answer).findByTestId('fast-score-ambiguity-unit_unsupported')).toBeTruthy();
+    expect((within(answer).getByTestId('fast-score-field-Scr') as HTMLInputElement).value).toBe('');
+    expect(posted).toHaveLength(0);
+  });
+});
+
+describe('FAST direct answers for a checklist score', () => {
+  it('turns stated findings into yes or no and asks only for the rest', async () => {
+    posted.length = 0; stubFetch();
+    await open('es', 'Wells TEP: FC 110, hemoptisis, sin cáncer activo');
+    const answer = await screen.findByTestId('fast-score-answer-wells-pe');
+    expect((await within(answer).findByTestId('fast-score-missing')).textContent).toBe('Falta: TVP/TEP previo');
+    expect((within(answer).getByTestId('fast-score-field-hemoptysis') as HTMLSelectElement).value).toBe('true');
+    expect((within(answer).getByTestId('fast-score-field-active_cancer') as HTMLSelectElement).value).toBe('false');
+    expect(posted).toHaveLength(0);
+  });
+});
 
 describe('FAST direct score answers', () => {
   for (const [language, text, expected] of CASES) {

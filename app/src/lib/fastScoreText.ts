@@ -6,23 +6,23 @@ import { normalizeFast } from './fastResolver';
 import { spokenUnits } from './fastSpoken';
 
 export type AnswerScoreId = 'news2' | 'curb65' | 'glasgow-coma';
-export type AmbiguityReason = 'conflict' | 'unit_temperature' | 'unit_urea' | 'confusion_new' | 'oxygen_conflict' | 'gcs_total_only';
+export type AmbiguityReason = 'conflict' | 'unit_temperature' | 'unit_urea' | 'confusion_new' | 'oxygen_conflict' | 'gcs_total_only' | 'unit_missing' | 'unit_unsupported' | 'out_of_range' | 'ionized_calcium';
 export type Ambiguity = { field: string; reason: AmbiguityReason };
 export type Extraction = { values: Record<string, string>; ambiguities: Ambiguity[]; unitNotes: string[] };
 
 const LETTER = String.raw`(?<![\p{L}\p{N}])`;
 const NEGATION = /(?:^|[\s(])(?:no|sin|sem|nao|not|without|niega|denies|deny|ni)(?:\s+\S+){0,3}\s*$|(?:不|无|没有|未|否认)\p{Script=Han}{0,6}\s*$/u;
 
-function negatedAt(text: string, start: number): boolean {
+export function negatedAt(text: string, start: number): boolean {
   const prefix = text.slice(0, start).split(/[,;.\n]/).pop() ?? '';
   return NEGATION.test(prefix);
 }
 
-function live(text: string, pattern: string): RegExpMatchArray[] {
+export function live(text: string, pattern: string): RegExpMatchArray[] {
   return [...text.matchAll(new RegExp(pattern, 'gu'))].filter(match => !negatedAt(text, match.index ?? 0));
 }
 
-const num = (raw: string) => Number(raw.replace(',', '.'));
+export const num = (raw: string) => Number(raw.replace(',', '.'));
 const labelled = (labels: string, value: string) => `${LETTER}(?:${labels})\\s*(?:de|del|of|es|is|:|=|a)?\\s*${value}`;
 
 type Read = { value: string | null; conflict: boolean };
@@ -50,7 +50,7 @@ const BP_UNIT = String.raw`(?<![\d/.,])(\d{2,3})\s*/\s*(\d{2,3})\s*mmhg`;
 const SBP = labelled('pas|sbp|sistolica|systolic|收缩压', String.raw`(\d{2,3})(?![\d/])`);
 const TEMP_LABEL = labelled('temperatura|temp|temperature|体温', String.raw`(\d{2,3}(?:[.,]\d)?)\s*(?:°|º|o)?\s*([cf])?(?![\p{L}\p{N}])`);
 const TEMP_UNIT = String.raw`(?<![\d/.,])(\d{2,3}(?:[.,]\d)?)\s*(?:°|º|o)\s*([cf])(?![\p{L}])`;
-const AGE = String.raw`(?<![\p{L}\p{N}.,])(\d{1,3})[\s-]*(?:anos|ano|years?|yrs?|岁)(?![\p{L}])|(?<![\p{L}\p{N}.,])(\d{1,3})\s*(?:y/o|yo)(?![\p{L}])`;
+export const AGE = String.raw`(?<![\p{L}\p{N}])(?<![\p{N}][.,])(\d{1,3})[\s-]*(?:anos|ano|years?|yrs?|岁)(?![\p{L}])|(?<![\p{L}\p{N}])(?<![\p{N}][.,])(\d{1,3})\s*(?:y/o|yo)(?![\p{L}])`;
 const UREA = labelled('urea|ureia|尿素|bun|nitrogeno ureico', String.raw`(\d+(?:[.,]\d+)?)\s*(mmol/l|mmol|mg/dl)?`);
 
 const CONFUSION = String.raw`${LETTER}(?:confusion|confuso|confusa|desorientad[oa]|disorientation|disoriented|confused|confusao|意识模糊|意识混乱|定向障碍|神志不清)`;

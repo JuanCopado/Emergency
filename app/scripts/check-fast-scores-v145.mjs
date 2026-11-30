@@ -19,6 +19,24 @@ const engineTotal = (page, scoreId, values) => page.evaluate(async ([id, inputs]
   return (await post('calculate', { score_id: id, revision: catalog.revision, values: inputs })).result.total;
 }, [scoreId, values]);
 
+const engineFormula = (page, id, inputs) => page.evaluate(async ([name, values]) => {
+  const post = async (path, body) => (await fetch(`/api/clinical-scores/formulas/${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })).json();
+  const catalog = await post('catalog', {});
+  return (await post('calculate', { score_id: name, revision: catalog.revision, values })).result.value;
+}, [id, inputs]);
+const openFast = async (page, base, language, text) => {
+  await page.goto(`${base}/fast`);
+  await page.getByTestId('language-switcher').selectOption(language);
+  await page.getByTestId('fast-input').fill(text);
+  await page.getByTestId('fast-input').press('Enter');
+};
+const FORMULA_CASES = [
+  ['es', 'hiato aniónico: Na 140 mmol/L, Cl 100 mmol/L, HCO3 20 mmol/L'],
+  ['pt', 'hiato aniónico: sódio 140 mmol/L, cloro 100 mmol/L, bicarbonato 20 mmol/L'],
+  ['en', 'anion gap: sodium 140 mmol/L, chloride 100 mmol/L, bicarbonate 20 mmol/L'],
+  ['zh', '阴离子间隙：钠 140 mmol/L，氯 100 mmol/L，碳酸氢盐 20 mmol/L'],
+];
+
 await withClinicalApp(async ({ page, base, browser }) => {
   report.browser = browser.version();
   page.on('pageerror', error => report.errors.push(error.message));
@@ -75,6 +93,48 @@ await withClinicalApp(async ({ page, base, browser }) => {
   const newsExpected = await engineTotal(page, 'news2', { respiratory_rate: 24, spo2_percent: 90, supplemental_oxygen: true, systolic_bp_mmHg: 95, pulse_bpm: 120, consciousness: 'voice', temperature_c: 39, spo2_scale: 1 });
   assert.match(newsTotal, new RegExp(String(newsExpected)));
   report.journeys.push({ id: 'news2-en', total: newsExpected });
+
+  // Formulas already connected to TESTS: value and unit from the same engine, in the four languages.
+  for (const [language, text] of FORMULA_CASES) {
+    await openFast(page, base, language, text);
+    const gap = page.getByTestId('fast-score-answer-anion-gap');
+    const shown = await gap.getByTestId('fast-formula-value').innerText();
+    const expected = await engineFormula(page, 'anion-gap', { Na: 140, Cl: 100, HCO3: 20 });
+    assert.equal(expected, 20);
+    assert.match(shown, /20.*mmol\/L/, `${language}: anion gap value and unit`);
+    report.journeys.push({ id: `anion-gap-${language}`, value: expected });
+  }
+
+  // Renal function: the missing sex is the only question, then both equations answer from the same inputs.
+  await openFast(page, base, 'es', 'función renal: 70 años, 80 kg, creatinina 1,2 mg/dL');
+  const cg = page.getByTestId('fast-score-answer-cockcroft-gault');
+  assert.match(await cg.getByTestId('fast-score-missing').innerText(), /Sexo/);
+  assert.equal(await cg.getByTestId('fast-formula-value').count(), 0, 'no result before the sex is chosen');
+  await cg.getByTestId('fast-score-field-sex').selectOption('"male"');
+  const cgShown = await cg.getByTestId('fast-formula-value').innerText();
+  const cgExpected = await engineFormula(page, 'cockcroft-gault', { Scr: 1.2, age: 70, weight_kg: 80, sex: 'male' });
+  assert.ok(cgShown.includes(String(cgExpected).replace('.', ',')), `Cockcroft-Gault shows the engine value ${cgExpected}: ${cgShown}`);
+  assert.match(cgShown, /mL\/min/);
+  const ckd = page.getByTestId('fast-score-answer-ckd-epi-2021');
+  await ckd.getByTestId('fast-score-field-sex').selectOption('"male"');
+  await ckd.getByTestId('fast-formula-value').waitFor();
+  report.journeys.push({ id: 'renal-function', cockcroft_gault: cgExpected });
+
+  // Wells PE from a checklist written in natural language (real admitted catalogue and engine).
+  await openFast(page, base, 'es', 'Wells TEP: FC 110, sin signos de TVP, TEP más probable que otro diagnóstico, sin inmovilización, sin TVP previa, hemoptisis, sin cáncer activo');
+  const wells = page.getByTestId('fast-score-answer-wells-pe');
+  const wellsShown = await wells.getByTestId('fast-score-total').innerText();
+  const wellsExpected = await engineTotal(page, 'wells-pe', { clinical_signs_dvt: false, pe_more_likely_than_alternative: true, heart_rate_bpm: 110, immobilization_ge3d_or_surgery_4w: false, previous_dvt_pe: false, hemoptysis: true, active_cancer: false });
+  assert.match(wellsShown, new RegExp(String(wellsExpected)));
+  report.journeys.push({ id: 'wells-pe', total: wellsExpected });
+
+  // SOFA: every organ value with its unit, vasopressors written even when zero.
+  await openFast(page, base, 'en', 'SOFA: PaO2/FiO2 180, mechanical ventilation, platelets 90 x10^9/L, bilirubin 2.4 mg/dL, MAP 60 mmHg, dopamine 0 mcg/kg/min, epinephrine 0 mcg/kg/min, norepinephrine 0.2 mcg/kg/min, no dobutamine, Glasgow 12, creatinine 2.1 mg/dL');
+  const sofa = page.getByTestId('fast-score-answer-sofa');
+  const sofaShown = await sofa.getByTestId('fast-score-total').innerText();
+  const sofaExpected = await engineTotal(page, 'sofa', { pao2_fio2_mmHg: 180, respiratory_support: true, platelets_10e3_uL: 90, bilirubin_mg_dL: 2.4, map_mmHg: 60, 'vasoactive_mcg_kg_min.dopamine': 0, 'vasoactive_mcg_kg_min.epinephrine': 0, 'vasoactive_mcg_kg_min.norepinephrine': 0.2, 'vasoactive_mcg_kg_min.dobutamine_any_dose': false, gcs: 12, creatinine_mg_dL: 2.1 });
+  assert.match(sofaShown, new RegExp(String(sofaExpected)));
+  report.journeys.push({ id: 'sofa-en', total: sofaExpected });
 
   assert.equal(visited.every(url => new URL(url).search === ''), true, 'no case data in any visited address');
   assert.deepEqual(report.errors, []);

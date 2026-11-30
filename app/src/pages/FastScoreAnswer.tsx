@@ -2,25 +2,26 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import copy from './fastScoreAnswer.locales.json';
 import ClinicalValue from '../components/ClinicalValue';
-import { calculateScore, fetchScoreCatalog, scoreInputs, type ScoreCalculation, type ScoreCatalog } from '../lib/clinicalScoresApi';
-import { extractParams, type AnswerScoreId } from '../lib/fastScoreText';
+import { calculateScore, fetchScoreCatalog, scoreInputs, type AnswerSource, type ScoreCalculation, type ScoreCatalog } from '../lib/clinicalScoresApi';
+import { extractAnswer } from '../lib/fastAnswers';
+import { formatCanonicalNumber } from '../lib/format';
 
 type Copy = typeof copy.es;
 const COPY: Record<'es' | 'en' | 'pt' | 'zh', Copy> = copy;
 const fill = (template: string, values: Record<string, string | number>) => template.replace(/\{\{(\w+)\}\}/g, (_, key: string) => String(values[key] ?? ''));
 
-let catalogPromise: Promise<ScoreCatalog> | null = null;
-const loadCatalog = () => (catalogPromise ??= fetchScoreCatalog().catch(error => { catalogPromise = null; throw error; }));
+const catalogs: Partial<Record<AnswerSource, Promise<ScoreCatalog>>> = {};
+const loadCatalog = (source: AnswerSource) => (catalogs[source] ??= fetchScoreCatalog(source).catch(error => { delete catalogs[source]; throw error; }));
 
 /**
  * Direct answer for a score named or described in FAST. Values read from the text are only proposals: each one is
  * shown with its unit, can be edited, and the canonical engine is asked only when every required value is valid.
  */
-export default function FastScoreAnswer({ scoreId, text }: { scoreId: AnswerScoreId; text: string }) {
+export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { scoreId: string; text: string; source?: AnswerSource }) {
   const { i18n } = useTranslation();
   const c = COPY[i18n.resolvedLanguage as keyof typeof COPY] ?? COPY.en;
   const prefix = useId();
-  const extraction = useMemo(() => extractParams(scoreId, text), [scoreId, text]);
+  const extraction = useMemo(() => extractAnswer({ kind: source, id: scoreId }, text), [source, scoreId, text]);
   const [catalog, setCatalog] = useState<ScoreCatalog | null>(null);
   const [loadError, setLoadError] = useState('');
   const [values, setValues] = useState<Record<string, string>>(extraction.values);
@@ -33,9 +34,9 @@ export default function FastScoreAnswer({ scoreId, text }: { scoreId: AnswerScor
 
   useEffect(() => {
     let alive = true;
-    loadCatalog().then(value => { if (alive) setCatalog(value); }).catch(e => { if (alive) setLoadError(e instanceof Error ? e.message : String(e)); });
+    loadCatalog(source).then(value => { if (alive) setCatalog(value); }).catch(e => { if (alive) setLoadError(e instanceof Error ? e.message : String(e)); });
     return () => { alive = false; };
-  }, []);
+  }, [source]);
 
   const score = catalog?.scores.find(s => s.id === scoreId);
   const checked = useMemo(() => (score ? scoreInputs(score.fields, values) : null), [score, values]);
@@ -47,14 +48,14 @@ export default function FastScoreAnswer({ scoreId, text }: { scoreId: AnswerScor
     const controller = new AbortController();
     setBusy(true); setError('');
     const timer = window.setTimeout(() => {
-      calculateScore(score.id, catalog.revision, checked.inputs, controller.signal).then(response => {
+      calculateScore(score.id, catalog.revision, checked.inputs, controller.signal, source).then(response => {
         if (version !== serial.current) return;
         if (response.score_id !== score.id || response.revision !== catalog.revision) throw new Error('wrong result');
         setResult(response); setBusy(false);
       }).catch(e => { if (version === serial.current && !controller.signal.aborted) { setResult(null); setBusy(false); setError(e instanceof Error ? e.message : String(e)); } });
     }, 200);
     return () => { window.clearTimeout(timer); controller.abort(); };
-  }, [catalog, score, checked, ready]);
+  }, [catalog, score, checked, ready, source]);
 
   useEffect(() => { if (result) resultRef.current?.focus(); }, [result]);
 
@@ -65,6 +66,8 @@ export default function FastScoreAnswer({ scoreId, text }: { scoreId: AnswerScor
   const optionLabel = (key: string, value: unknown, fallback: string) => {
     if (typeof value === 'boolean') return value ? c.yes : c.no;
     if (key === 'consciousness') return (c.cons as Record<string, string>)[String(value)] ?? fallback;
+    const known = (c.opts as Record<string, string>)[String(value)];
+    if (known) return known;
     return fallback;
   };
   const edit = (key: string, value: string) => {
@@ -73,6 +76,9 @@ export default function FastScoreAnswer({ scoreId, text }: { scoreId: AnswerScor
   };
   const blocked = new Set(extraction.ambiguities.map(a => a.field));
   const total = result?.result.total;
+  const formulaValue = typeof result?.result.value === 'number' ? result.result.value : null;
+  const formulaUnit = typeof result?.result.unit === 'string' ? result.result.unit : '';
+  const intermediate = typeof result?.result.intermediate === 'string' ? result.result.intermediate : null;
 
   return (
     <section className="card p-4 space-y-3" data-testid={`fast-score-answer-${scoreId}`} aria-label={`${c.title}: ${score.name}`}>
@@ -112,6 +118,8 @@ export default function FastScoreAnswer({ scoreId, text }: { scoreId: AnswerScor
         <section ref={resultRef} tabIndex={-1} aria-label={c.result} aria-live="polite" data-testid="fast-score-result" className="space-y-2 border-t border-border pt-3">
           <h3 className="font-bold">{c.result}</h3>
           {total != null && <p className="text-3xl font-bold" data-testid="fast-score-total">{fill(c.points, { value: String(total) })}</p>}
+          {formulaValue !== null && <p className="text-3xl font-bold" data-testid="fast-formula-value">{c.valueLabel}: {formatCanonicalNumber(formulaValue, i18n.resolvedLanguage ?? 'es')} {formulaUnit}</p>}
+          {intermediate && <p className="text-sm" data-testid="fast-formula-intermediate">{c.intermediateLabel}: {intermediate}</p>}
           <ClinicalValue value={result.result} sourceLanguage="es" />
           <p className="text-sm">{c.limits}</p>
           <p className="text-sm">{result.clinical_status}</p>

@@ -20,6 +20,7 @@ import uuid
 ALLOWED_ROUTES = frozenset({
     '/api/acute-medications/catalog', '/api/acute-medications/calculate', '/api/acute-medications/export',
     '/api/clinical-scores/catalog', '/api/clinical-scores/calculate',
+    '/api/clinical-scores/formulas/catalog', '/api/clinical-scores/formulas/calculate',
     '/api/pediatric-outpatient/calculate', '/api/pediatric-outpatient/export',
     '/api/clinical-note/new', '/api/clinical-note/preflight', '/api/clinical-note/analyze',
     '/api/clinical-note/upload/prepare', '/api/clinical-note/upload/accept',

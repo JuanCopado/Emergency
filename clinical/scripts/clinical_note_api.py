@@ -560,6 +560,12 @@ def dispatch(path, payload):
     if path == "/api/clinical-scores/calculate":
         from clinical_scores_api import calculate_request
         return HTTPStatus.OK, calculate_request(payload)
+    if path == "/api/clinical-scores/formulas/catalog":
+        from clinical_formulas_api import catalog as formulas_catalog
+        return HTTPStatus.OK, formulas_catalog()
+    if path == "/api/clinical-scores/formulas/calculate":
+        from clinical_formulas_api import calculate_request as formulas_calculate
+        return HTTPStatus.OK, formulas_calculate(payload)
     if path == "/api/pediatric-outpatient/export":
         from pediatric_result_exporter import export_request
         return HTTPStatus.OK, export_request(payload)
