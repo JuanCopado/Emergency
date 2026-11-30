@@ -1,10 +1,10 @@
+/* global document */
 // Verifies an ALREADY SERVED static installation (tools/local-installation `serve`) in Chromium: the service worker controls the page,
 // the chosen language (and RTL direction) persists across reloads, and routes keep rendering offline, including the infusion calculator.
 // Usage: node scripts/check-installed-static-offline.mjs http://127.0.0.1:<port>/   Synthetic data only.
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { chromiumPath } from './chromium.mjs';
-/* global navigator, document, localStorage */
 const url = process.argv[2];
 assert.ok(url && /^http:\/\/127\.0\.0\.1:\d+\/$/.test(url), 'Pass the 127.0.0.1 URL printed by serve, with a trailing slash');
 const browser = await chromium.launch({ executablePath: chromiumPath(), headless: true, args: ['--no-sandbox'] });
