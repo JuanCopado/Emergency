@@ -59,6 +59,10 @@ PROFILE_MODULES = {
     "tx-major-burns-and-smoke-inhalation-adult": ("major-burns",),
     "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult": ("rhabdomyolysis",),
     "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric": ("urologic-emergencies",),
+    # Gemini P1 batch 8 (review-only, PR157; registry v5). Cirrhosis decompensation maps to no module on purpose: acute-liver-failure is a different condition.
+    "tx-severe-agitation-serotonin-syndrome-and-nms-adult": ("psychiatric-emergencies",),
+    "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult": ("dermatology-severe", "soft-tissue-infections"),
+    "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult": ("acute-mesenteric-ischemia",),
 }
 PROCEDURE_BUNDLES = ("procedures-pharmacology.md", "emergency-procedures-index.md", "emergency-procedures-visual.md", "emergency-procedures-physician-visual-index.md")
 

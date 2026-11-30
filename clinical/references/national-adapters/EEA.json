@@ -4,6 +4,7 @@
   "status": "eea_central_authorisation",
   "sources": [
     "EMA-ACTRAPID-02230003",
+    "EMA-AGILUS-DANTROLENE",
     "EMA-ARIXTRA",
     "EMA-ARIXTRA-2_5MG",
     "EMA-CYANOKIT-HYDROXOCOBALAMIN",
@@ -16,8 +17,10 @@
     "EMA-METALYSE",
     "EMA-METALYSE-25MG-AIS",
     "EMA-NYXOID-FDA-NARCAN",
+    "EMA-PRAC-CMDH-2022-TERLIPRESSIN-HRS1",
     "EMA-RIVAROXABAN",
-    "EMA-XGEVA-DENOSUMAB"
+    "EMA-XGEVA-DENOSUMAB",
+    "EMA-ZYPREXA-OLANZAPINE-IM"
   ],
   "members": [
     "AT",

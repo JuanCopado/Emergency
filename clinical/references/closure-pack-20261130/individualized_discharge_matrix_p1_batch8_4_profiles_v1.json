@@ -1,0 +1,104 @@
+{
+  "schema": "emergency.individualized-discharge-matrix-p1-batch8-4-profiles.v1",
+  "generated_utc": "2026-11-30T22:02:00Z",
+  "pr_reference": "PR157 (P1 Batch 8)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed_in_pr152": false,
+  "last_checked_modified": false,
+  "global_invariants": {
+    "automatic_discharge_allowed": false,
+    "iv_to_home_promotion_allowed": false,
+    "separate_patient_document_linked_to_plan_digest": true,
+    "profiles_covered_count": 4,
+    "outpatient_capable_profiles_count": 0,
+    "inpatient_transfer_only_profiles_count": 4,
+    "hardcoded_emergency_phone_numbers": 0
+  },
+  "profiles": [
+    {
+      "profile_id": "tx-severe-agitation-serotonin-syndrome-and-nms-adult",
+      "profile_file": "profile_admission_ready_tx_severe_agitation_serotonin_syndrome_and_nms_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_TOX_PSYCH_OR_ICU_MONITORING_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_TOX_PSYCH_OR_ICU_MONITORING_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en síndrome serotoninérgico moderado-grave, SNM y fase activa de sedación parenteral por agitación grave. Destino obligatorio: Observación monitorizada / UCI / Psiquiatría tras aclaramiento médico (A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: retirada documentada del fármaco desencadenante y alerta en historia clínica (SNM / síndrome serotoninérgico).",
+          "cuidados_y_recomendaciones": "Transferencia con hora exacta de sedantes/antipsicóticos administrados (confirmando separación >= 1 h si olanzapina IM), QTc, temperatura máxima, CK y creatinina.",
+          "seguimiento": "Seguimiento por Psiquiatría / Toxicología / Neurología tras resolución médica.",
+          "signos_de_alarma": "Reaparición de rigidez muscular, temblor/sacudidas (clonus), fiebre alta, sudoración profusa, confusión o respiración lenta.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante fiebre alta con rigidez, temblores intensos o confusión."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
+      "profile_file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_BURN_UNIT_OR_EMERGENT_SURGERY_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_BURN_UNIT_OR_EMERGENT_SURGERY_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en SSJ/NET y en fascitis necrosante / gangrena de Fournier. Destino obligatorio: Unidad de Quemados / Quirófano emergente / UCI (A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior en SSJ/NET: tarjeta de alerta de alergia medicamentosa grave (SCAR) prohibiendo de por vida el fármaco culpable y análogos con reactividad cruzada.",
+          "cuidados_y_recomendaciones": "Transferencia con listado exacto de fármacos suspendidos y fechas (SSJ/NET), `SCORTEN`, valoración oftalmológica solicitada, o hora exacta de 1.ª dosis antibiótica triple y activación quirúrgica (NSTI/Fournier).",
+          "seguimiento": "Seguimiento multidisciplinar (Unidad de Quemados, Dermatología, Oftalmología y Alergología en SSJ/NET; Cirugía/Urología/Plástica en NSTI/Fournier).",
+          "signos_de_alarma": "Progresión rápida de necrosis/ampollas, dolor desproporcionado, fiebre/hipotensión o síntomas oculares agudos.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante fiebre, nueva erupción dolorosa con ampollas o enrojecimiento ocular agudo."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult",
+      "profile_file": "profile_admission_ready_tx_cirrhosis_decompensation_sbp_he_and_hrs_aki_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_HEPATOLOGY_OR_ICU_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_HEPATOLOGY_OR_ICU_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en PBE, encefalopatía hepática manifiesta aguda y SHR-AKI. Destino obligatorio: Hepatología / Medicina Interna / UCI (A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: profilaxis secundaria de PBE (norfloxacino/ciprofloxacino según guía), lactulosa titulada a 2–3 deposiciones/día + `Tixtar 550 mg` c/12 h en EH recurrente y prohibición estricta de alcohol y AINEs.",
+          "cuidados_y_recomendaciones": "Transferencia con recuento PMN de ascitis y hora de 1.ª dosis antibiótica, dosis de `Albiomin 20 %` día 1 (y recordatorio Día 3), balance de deposiciones y monitorización SpO2/creatinina bajo terlipresina.",
+          "seguimiento": "Seguimiento estrecho en Hepatología / Unidad de Trasplante Hepático.",
+          "signos_de_alarma": "Somnolencia/confusión, inversión del sueño, fiebre/dolor abdominal, disminución de orina, disnea súbita o sangrado digestivo.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante confusión, fiebre, falta de orina o vómitos/heces con sangre."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult",
+      "profile_file": "profile_admission_ready_tx_acute_limb_ischemia_and_acute_mesenteric_ischemia_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_VASCULAR_SURGERY_OR_ICU_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_VASCULAR_SURGERY_OR_ICU_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en isquemia arterial aguda de extremidad e isquemia mesentérica aguda. Destino obligatorio: Cirugía Vascular / Cirugía General / UCI (A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: prevención secundaria intensiva (anticoagulación si origen cardioembólico/FA o antiagregación + estatina alta intensidad + abandono tabaco).",
+          "cuidados_y_recomendaciones": "Transferencia con hora de inicio de síntomas, grado Rutherford exacto (IAA) o resultado de angio-TC bifásica (IMA), dosis/hora de bolo HNF IV y antibióticos IV administrados.",
+          "seguimiento": "Seguimiento por Cirugía Vascular, Cardiología (estudio cardioembólico) y Cirugía General.",
+          "signos_de_alarma": "Pérdida de fuerza/sensibilidad o frialdad brusca en una extremidad, dolor abdominal agudo intenso o distensión/fiebre.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante reaparición de dolor frío/pálido en una pierna o brazo o dolor abdominal súbito intenso."
+        }
+      }
+    }
+  ]
+}

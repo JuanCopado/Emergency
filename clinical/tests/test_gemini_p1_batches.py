@@ -20,14 +20,15 @@ EXPECTED = {
     5: ["tx-hypertensive-emergency-and-aortic-dissection-adult", "tx-acute-pancreatitis-and-cholangitis-adult", "tx-thyroid-storm-and-myxedema-coma-adult", "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis"],
     6: ["tx-obstetric-emergencies-preeclampsia-eclampsia-pph", "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult", "tx-high-risk-acute-headache-gca-and-cvt-adult", "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult"],
     7: ["tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult", "tx-major-burns-and-smoke-inhalation-adult", "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult", "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric"],
+    8: ["tx-severe-agitation-serotonin-syndrome-and-nms-adult", "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult", "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult", "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult"],
 }
 
 
 class Batches(unittest.TestCase):
-    def test_twenty_eight_profiles_in_seven_batches_hash_pinned_and_structurally_clean(self):
+    def test_thirty_two_profiles_in_eight_batches_hash_pinned_and_structurally_clean(self):
         self.assertIs(REPORT["runtime_enabled"], False)
         self.assertEqual(len(REPORT["profiles"]), sum(len(v) for v in EXPECTED.values()), "a delivered batch is missing from EXPECTED")
-        self.assertEqual(len(REPORT["profiles"]), 28)
+        self.assertEqual(len(REPORT["profiles"]), 32)
         for batch, ids in EXPECTED.items():
             self.assertEqual([r["profile_id"] for r in REPORT["profiles"] if r["batch"] == batch], ids)
         for pid, row in ROWS.items():
