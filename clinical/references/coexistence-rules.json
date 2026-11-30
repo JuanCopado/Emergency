@@ -1,0 +1,169 @@
+{
+  "schema": "emergency.coexistence-rules-registry.v1",
+  "source": "Gemini coexistence_reconciliation_rules_v1.json, contrasted with the repository canon before activation",
+  "policy": {
+    "differential_hypotheses": "never summed or merged into the active plan",
+    "missing_trigger_data": "not_evaluable, never assumed safe",
+    "automatic_deduplication": "never across clinically distinct regimens; exact duplicate names are flagged only",
+    "edits": "clinician edits are preserved"
+  },
+  "rules": [
+    {
+      "conflict_id": "CONF-01-EAP-PLUS-STEMI-HEMODYNAMIC",
+      "severity": "critical",
+      "coexisting_pair": [
+        "tx-eap-acute-pulmonary-edema-adult",
+        "tx-stemi-acute-phase-adult"
+      ],
+      "clinical_conflict_es": "Los vasodilatadores IV (nitratos) y diuréticos de asa del perfil EAP pueden precipitar hipotensión grave o shock cardiogénico si el IAMCEST afecta al ventrículo derecho o cursa con PAS <= 110 mmHg.",
+      "required_action_es": "Registrar V3R–V4R y PAS antes de iniciar nitratos o bolos repetidos de furosemida; priorizar reperfusión inmediata.",
+      "source_refs": [
+        "ESC-HF-2021 (ehab368)",
+        "ESC-ACS-2023 (ehad191)",
+        "CIMA-57127"
+      ],
+      "gemini_admission_tier": "DRAFT_SELF_REVIEW_NOT_ADMITTED",
+      "activation": "isolated_draft_not_admitted",
+      "evidence": [],
+      "reason": "Draft self-review not admitted by the owner; stays out of the operational runtime."
+    },
+    {
+      "conflict_id": "CONF-02-EAP-GTN-PLUS-STEMI-UFH",
+      "severity": "warning",
+      "coexisting_pair": [
+        "tx-eap-acute-pulmonary-edema-adult",
+        "tx-stemi-acute-phase-adult"
+      ],
+      "clinical_conflict_es": "La nitroglicerina IV puede disminuir el efecto anticoagulante de la heparina no fraccionada (FT CIMA 57127 §4.5).",
+      "required_action_es": "Monitorizar estrechamente ACT/aPTT y comunicar la perfusión de nitroglicerina a sala de Hemodinámica.",
+      "source_refs": [
+        "CIMA-57127 §4.5"
+      ],
+      "gemini_admission_tier": "DRAFT_SELF_REVIEW_NOT_ADMITTED",
+      "activation": "isolated_draft_not_admitted",
+      "evidence": [],
+      "reason": "Draft self-review not admitted by the owner; stays out of the operational runtime."
+    },
+    {
+      "conflict_id": "CONF-03-STEMI-PLUS-CHRONIC-OAC",
+      "severity": "critical",
+      "coexisting_pair": [
+        "tx-stemi-acute-phase-adult",
+        "chronic-oral-anticoagulation"
+      ],
+      "clinical_conflict_es": "Riesgo hemorrágico mayor al combinar ACO crónica con P2Y12 potentes, fibrinólisis o anticoagulación parenteral duplicada.",
+      "required_action_es": "Confirmar tipo de ACO e INR; si faltan datos, marcar reconciliación antitrombótica como no evaluable antes de validar.",
+      "source_refs": [
+        "ESC-ACS-2023 (ehad191 §6.5 Fig. 12)"
+      ],
+      "gemini_admission_tier": "DRAFT_SELF_REVIEW_NOT_ADMITTED",
+      "activation": "isolated_draft_not_admitted",
+      "evidence": [],
+      "reason": "Draft self-review not admitted by the owner; stays out of the operational runtime."
+    },
+    {
+      "conflict_id": "CONF-04-BRADYCARDIA-ISO-PLUS-ACS-ARRHYTHMIA",
+      "severity": "critical",
+      "coexisting_pair": [
+        "FAM-01-BRADYCARDIA-ISOPRENALINE",
+        "acute-coronary-syndrome-or-ventricular-arrhythmia"
+      ],
+      "clinical_conflict_es": "La isoprenalina aumenta el consumo miocárdico de O2 y la excitabilidad ventricular; está contraindicada en IAM reciente, angina, taquiarritmias ventriculares o toxicidad digitálica (FT CIMA 47131/91119 §4.3).",
+      "required_action_es": "Priorizar estimulación con marcapasos y reevaluar indicación de isoprenalina; si estado isquémico desconocido, mostrar precaución explícita.",
+      "source_refs": [
+        "OWNER-ISOPRENALINE-FIXED-20261129 v1/v2",
+        "CIMA-47131 §4.3",
+        "CIMA-91119 §4.3"
+      ],
+      "gemini_admission_tier": "OWNER_DECISION_CONSTRAINED",
+      "activation": "isolated",
+      "evidence": [],
+      "reason": "The contraindication text (CIMA 47131/91119 section 4.3) is not in the approved repository canon or in the owner decision record; not activated until the source is incorporated."
+    },
+    {
+      "conflict_id": "CONF-05-DKA-HHS-INSULIN-PLUS-HYPOKALEMIA",
+      "severity": "critical",
+      "coexisting_pair": [
+        "FAM-02-HYPERGLYCEMIA-DKA-HHS",
+        "FAM-03-ELECTROLYTES"
+      ],
+      "clinical_conflict_es": "Iniciar insulina IV con potasio <= 3,5 mmol/L o desconocido puede precipitar hipopotasemia grave y arritmias letales (guarda STOP canónica de acute_medication_contracts.py).",
+      "required_action_es": "Corregir potasio y verificar K+ > 3,5 mmol/L + concentración 1 UI/mL + preparation_verified=true antes de calcular insulina.",
+      "source_refs": [
+        "clinical/scripts/acute_medication_contracts.py",
+        "INSULIN_CONTROL.json"
+      ],
+      "gemini_admission_tier": "ADMITTED_CANON_REUSE",
+      "activation": "active_in_acute_calculator",
+      "evidence": [
+        {
+          "path": "clinical/scripts/acute_medication_contracts.py",
+          "contains": [
+            "exclusive_minimum=3.5",
+            "potassium_mmol_l"
+          ]
+        }
+      ],
+      "reason": "Potassium must exceed 3.5 mmol/L before insulin: already a blocking input of the four accepted generic insulin contracts."
+    },
+    {
+      "conflict_id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+      "severity": "warning",
+      "coexisting_pair": [
+        "FAM-06-SEPSIS-SSTI-TETANUS",
+        "aki-nephrology"
+      ],
+      "clinical_conflict_es": "La disfunción renal altera la eliminación de antimicrobianos y aumenta nefrotoxicidad, pero no debe retrasar la dosis inicial en sepsis grave.",
+      "required_action_es": "Conservar las 6 incidencias editoriales WSES/CDC sin mutar dosis silenciosamente; calcular CrCl/eGFR vía TESTS (A13) antes de pautar mantenimiento y marcar no evaluable si falta creatinina.",
+      "source_refs": [
+        "clinical/modules/aki-nephrology",
+        "WORK_C_VIAS_LEGITIMAS_Y_PENDIENTES.md"
+      ],
+      "gemini_admission_tier": "ADMITTED_CANON_REUSE",
+      "activation": "isolated",
+      "evidence": [],
+      "reason": "No approved canon statement on loading versus maintenance dosing in sepsis with renal impairment was found; module aki-nephrology exists but does not carry this rule."
+    },
+    {
+      "conflict_id": "CONF-07-HYPERTENSIVE-IV-PLUS-BRADYCARDIA-OR-ASTHMA",
+      "severity": "critical",
+      "coexisting_pair": [
+        "FAM-05-HYPERTENSIVE-IV",
+        "bradycardia-av-block-or-severe-asthma"
+      ],
+      "clinical_conflict_es": "Los betabloqueantes IV están contraindicados en bradicardia grave, BAV de 2.º–3.º grado o broncoespasmo activo.",
+      "required_action_es": "Seleccionar alternativa IV autorizada para el órgano diana y confirmar concentración validada.",
+      "source_refs": [
+        "app/src/clinical-guides/iv-antihypertensive-reference.json",
+        "CARDIO01-06"
+      ],
+      "gemini_admission_tier": "ADMITTED_CANON_REUSE",
+      "activation": "active_as_reference_guard",
+      "evidence": [
+        {
+          "path": "app/src/clinical-guides/iv-antihypertensive-reference.json",
+          "contains": [
+            "Bradycardia, AV block, bronchospasm, decompensated heart failure"
+          ]
+        }
+      ],
+      "reason": "The approved IV antihypertensive reference records this guard for labetalol only; it is shown as a guard, not generalised to every beta-blocker."
+    },
+    {
+      "conflict_id": "CONF-08-GLOBAL-SUBSTANCE-DEDUPLICATION",
+      "severity": "critical",
+      "coexisting_pair": [
+        "ANY_COEXISTING_PAIR"
+      ],
+      "clinical_conflict_es": "Duplicidad terapéutica o superposición de clases excluyentes al combinar planes de patologías coexistentes.",
+      "required_action_es": "Mostrar fila unificada con origen de ambos diagnósticos y solicitar validación explícita del médico.",
+      "source_refs": [
+        "GUIA_MAESTRA_V1_PROPUESTA.md §2, §6.1"
+      ],
+      "gemini_admission_tier": "ADMITTED_CANON_REUSE",
+      "activation": "isolated",
+      "evidence": [],
+      "reason": "No multi-plan data model exists; exact duplicate medication names are already flagged (EXACT_MEDICATION_DUPLICATE). Class-level deduplication is not activated and would never merge clinically distinct regimens."
+    }
+  ]
+}

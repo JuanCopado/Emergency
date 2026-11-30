@@ -145,6 +145,42 @@ jobs:
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
         run: npm run pediatrics:browser-check
+      - name: Verify connected TESTS formulas, review gate and unit rules in Chromium
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: node scripts/check-tests-v144.mjs
+      - name: Verify discharge templates, placeholders and patient document gate in Chromium
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: node scripts/check-discharge-v144.mjs
+      - name: Verify FAST inline calculators, pre-fill and confirmed dose in Chromium
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: node scripts/check-fast-v144.mjs
+      - name: Verify FAST direct score answers in four languages in Chromium
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: node scripts/check-fast-scores-v145.mjs
+      - name: Verify contract regression journeys (CTR-01,02,05,15-18) against the canonical API in Chromium
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: node scripts/check-a-gaps-v144.mjs
+      - name: Verify 360 px layout, accessible names, targets, keyboard and four languages in Chromium
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: node scripts/check-mobile-a11y-v144.mjs
+      - name: Verify API journeys (FAST direct answer, coexistence, source status, strict inputs, discharge templates)
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: node scripts/check-a-journeys-v144.mjs
+      - name: Verify isoprenaline x1/x2/x4, dose change, validation and invalidation in Chromium
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: node scripts/check-isoprenaline-v144.mjs
+      - name: Verify the complete synthetic care journey FAST to export in Chromium
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: node scripts/check-care-journey-v144.mjs
       - name: Verify clinical note API, UI and exact synthetic exports
         id: note_browser
         env:

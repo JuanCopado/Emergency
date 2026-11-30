@@ -1,0 +1,108 @@
+{
+  "schema": "emergency.operational-scientific-closure-pack.7bb4924a.v1",
+  "generated_utc": "2026-11-30T11:15:00Z",
+  "pr_reference": "PR152 / 7bb4924a (CI 20/20 PASS)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed_in_pr152": false,
+  "last_checked_modified": false,
+  "self_review_vs_independent_validation_boundary": "Todo este paquete constituye autorrevisión científica estructurada (Gemini); NO equivale a validación clínica independiente humana.",
+  "unseen_external_files_explicitly_blocked": [
+    "docs/coordination/ADJUDICACION_11_PERFILES_20261130.md (no adjunto ni presente en Drive -> cualquier discrepancia exclusiva de ese documento no enumerada en el prompt queda PENDING_FILE_ATTACHMENT)",
+    "Binarios de las 13 imágenes recuperadas por OpenCode (no adjuntos ni presentes en Drive -> inspección visual/EXIF/cabeceras queda BLOCKED_BINARIES_NOT_ATTACHED)"
+  ],
+  "preserved_7_owner_decisions_locked": [
+    "DEC-ENOX-STEMI-75-RENAL-01",
+    "DEC-CAP-DURATION-ATS2025-01",
+    "DEC-PED-CROUP-DEXA-01",
+    "DEC-COLCHICINE-EU-US-01",
+    "DEC-PED-CROUP-ADR-NEB-01",
+    "DEC-CAP-LEVO-EU-US-01",
+    "DEC-STEMI-TNK-HALFDOSE-75-01"
+  ],
+  "new_4_owner_decisions_prepared": [
+    "DEC-SSTI-ABSCESS-ABX-01",
+    "DEC-ASTHMA-MGSO4-OFFLABEL-01",
+    "DEC-RENAL-TAMSULOSIN-OFFLABEL-01",
+    "DEC-SYNCOPE-BRADY-THRESHOLD-01"
+  ],
+  "all_11_profiles_intl03_completed": true,
+  "files_count": 15,
+  "files": [
+    {
+      "filename": "owner_4_new_medical_decisions_7bb4924a.json",
+      "bytes": 17274,
+      "sha256": "8de033b46b643abff044637e9f4377e2ed1eac0926479ade9a8a308bab18425c"
+    },
+    {
+      "filename": "coexistence_and_alerts_primary_evidence_closure_v4.json",
+      "bytes": 39176,
+      "sha256": "5ffcb9063419999aff9ff26a97adbfa1acfa0f20eb5e775a5eb4aa5c5d0a60d5"
+    },
+    {
+      "filename": "individualized_discharge_matrix_11_profiles_v1.json",
+      "bytes": 28326,
+      "sha256": "de10d4d6817df161c36dae55f9c6ac11d169419f41781874c4873b2f436231ec"
+    },
+    {
+      "filename": "opencode_images_scientific_eligibility_audit_v3.json",
+      "bytes": 16276,
+      "sha256": "14e3d7284c5457040022ffd81157e204069f2bdcf174602d086ad336c59c44e2"
+    },
+    {
+      "filename": "profile_admission_ready_tx_cap_adult_v4.json",
+      "bytes": 34569,
+      "sha256": "2ca650716ebeb5223e1696dbb05e3360a800b301cd27dbe3b3215cba71ce835c"
+    },
+    {
+      "filename": "profile_admission_ready_tx_pediatric_croup_v3.json",
+      "bytes": 22916,
+      "sha256": "fe5747443974145b03bb70f11bbd09121de71fbe1c26453e015501e341796b65"
+    },
+    {
+      "filename": "profile_admission_ready_tx_acute_asthma_adult_v2.json",
+      "bytes": 29461,
+      "sha256": "b87b610c0761940956ca6d04472a27920a5f7129d10d56cf0968823530a53d03"
+    },
+    {
+      "filename": "profile_admission_ready_tx_copd_exacerbation_adult_v2.json",
+      "bytes": 21812,
+      "sha256": "3ab27045e6ddd432169e3c13702682a3d94cc88005747570f6f592d92a8b657f"
+    },
+    {
+      "filename": "profile_admission_ready_tx_stemi_adult_v4.json",
+      "bytes": 31900,
+      "sha256": "c7990f0547c27ba7df72c8103afc89ce299d3aaf92fcceffc68478530abfc1a2"
+    },
+    {
+      "filename": "profile_admission_ready_tx_eap_adult_v3.json",
+      "bytes": 24315,
+      "sha256": "a4310bdbe1ce9b7bdfedbd78e5aa1002779273e1eb3b61210a183e1181ef5820"
+    },
+    {
+      "filename": "profile_admission_ready_tx_atrial_fibrillation_rvr_adult_v3.json",
+      "bytes": 27530,
+      "sha256": "4b51c4183abae8490db527015b185d070caeb0bcc882807344d11353b723a0a5"
+    },
+    {
+      "filename": "profile_admission_ready_tx_renal_colic_uti_adult_v4.json",
+      "bytes": 32163,
+      "sha256": "59c6876d95d30a5e73e9967c68f1a52536a79cb74464246771dc7e1bef78a43e"
+    },
+    {
+      "filename": "profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v4.json",
+      "bytes": 25013,
+      "sha256": "206a3841a59d24161cd9cdcde4c121fa390cb9ff3b54986a24ccf25b73a0e4fd"
+    },
+    {
+      "filename": "profile_admission_ready_tx_syncope_ed_adult_v3.json",
+      "bytes": 19768,
+      "sha256": "5ba5b0b6d89c85577326ac3a14420a7632b70034220de72f9578ca4f518525fa"
+    },
+    {
+      "filename": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v3.json",
+      "bytes": 22477,
+      "sha256": "b5ed9fef010c0b9e3d396663b13e0f7d8493a6d3354a0bdc90a7665818cc1f4d"
+    }
+  ]
+}

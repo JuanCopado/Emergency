@@ -1,0 +1,804 @@
+{
+  "schema": "emergency.profile-admission-candidates.review-only.v1",
+  "recorded_on": "2026-11-29",
+  "source": {
+    "pack": "EMERGENCY_JSON_PACK_PR152_20261129_v2.zip",
+    "files": {
+      "tx-cap-adult": {
+        "file": "profile_admission_ready_tx_cap_adult_v1.json",
+        "sha256": "0eb43ae9b36695c20321dab921a1c0b0f6a02843b3d8025ec0f98c357f9d7b4c"
+      },
+      "tx-pediatric-croup": {
+        "file": "profile_admission_ready_tx_pediatric_croup_v1.json",
+        "sha256": "4c1b73f7e37cfde27b2b427253e2f25a5dc5c3914494ec02efe5e9c9407bacd3"
+      }
+    },
+    "manifest_sha256_checked": true
+  },
+  "admission_status": "CANDIDATES_NOT_ADMITTED_REVIEW_ONLY",
+  "runtime_activations": 0,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "self_review_disclosure": "Perfil estructurado y contrastado con fuentes primarias por Gemini; NO constituye validación clínica independiente humana ni activa runtime sin adjudicación.",
+  "profiles": {
+    "tx-cap-adult": {
+      "schema": "emergency.individual-clinical-profile-admission-pack.v1",
+      "generated_utc": "2026-11-29T17:55:00Z",
+      "pr_reference": "PR152 / a33e589 (o sucesor vigente)",
+      "priority_batch": "PRIORITY_1_CAP_AND_CROUP",
+      "profile_id": "tx-cap-adult",
+      "discharge_template_id": "disch-cap-outpatient-adult",
+      "display_name_es": "Neumonía adquirida en la comunidad (NAC) — adulto inmunocompetente",
+      "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+      "runtime_allowed_in_pr152": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "clinical_status": "CLINICALLY_PENDING",
+      "release_status": "NO_GO_CLINICAL_RELEASE",
+      "last_checked_modified": false,
+      "self_review_disclosure": "Perfil estructurado y contrastado con fuentes primarias por Gemini; NO constituye validación clínica independiente humana ni activa runtime sin adjudicación.",
+      "owner_decisions_incorporated_locked": [
+        {
+          "decision_id": "DEC-CAP-DURATION-ATS2025-01",
+          "status": "CONFIRMED_BY_OWNER_LOCKED",
+          "do_not_reask": true,
+          "rule_es": "Duración antibiótica según ATS 2025: 3–5 días (<5 d, mín. 3 d) en NAC adulta inmunocompetente no grave condicionada a estabilidad clínica documentada y reevaluación fiable 48–72 h; >=5 días en NAC grave (fuerte, 100 % consenso); excluidos inmunodeprimidos y casos complicados."
+        }
+      ],
+      "new_material_decision_required": "DEC-CAP-LEVO-EU-US-01 (pauta de levofloxacino en NAC según presentación comercial ES/PT 500 mg c/12–24 h vs EE. UU. 750 mg c/24 h).",
+      "canonical_calculators_and_scales_reused": [
+        {
+          "id": "curb65",
+          "engine": "scripts/core_scores_block4.py",
+          "use": "Estratificación de gravedad y disposición"
+        },
+        {
+          "id": "crb65",
+          "engine": "scripts/core_scores_block9_respiratory.py",
+          "use": "Entorno sin urea"
+        },
+        {
+          "id": "psi-port",
+          "engine": "scripts/core_scores_block9_respiratory.py",
+          "use": "Estratificación pronóstica I–V"
+        },
+        {
+          "id": "smart-cop",
+          "engine": "scripts/specialist_scores_block3.py",
+          "use": "Riesgo de soporte respiratorio/vasopresor"
+        },
+        {
+          "id": "cockcroft-gault",
+          "engine": "scripts/clinical_calculator.py",
+          "use": "Ajuste renal (levofloxacino <50 mL/min, cefotaxima <=5 mL/min, etc.)"
+        },
+        {
+          "id": "qtc-fridericia",
+          "engine": "scripts/clinical_calculator.py",
+          "use": "Seguridad QT (macrólidos/fluoroquinolonas; recordar entrada/salida en segundos)"
+        },
+        {
+          "id": "tisdale-qt",
+          "engine": "scripts/specialist_scores_block2.py",
+          "use": "Riesgo QT hospitalizado"
+        }
+      ],
+      "primary_sources": [
+        {
+          "id": "ATS-2025-CAP",
+          "citation": "ATS Official Clinical Practice Guideline on CAP. Am J Respir Crit Care Med. 2026;212(1):24-44 (Epub 2025-07-18).",
+          "doi": "10.1164/rccm.202507-1692ST",
+          "url": "https://academic.oup.com/ajrccm/article/212/1/24/8435770"
+        },
+        {
+          "id": "ATS-IDSA-2019-CAP",
+          "citation": "Metlay JP et al. Am J Respir Crit Care Med. 2019;200(7):e45-e67.",
+          "doi": "10.1164/rccm.201908-1581ST",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/"
+        },
+        {
+          "id": "ATS-IDSA-2007-HALM-1998",
+          "citation": "IDSA/ATS 2007 Table 10 & Halm EA et al. JAMA 1998;279(18):1452-1457."
+        },
+        {
+          "id": "DGS-PT-045-2011",
+          "citation": "Norma DGS Portugal 045/2011 — Antibioterapia na PAC em Adultos Imunocompetentes (contexto PT).",
+          "url": "https://normas.dgs.min-saude.pt/wp-content/uploads/2019/09/antibioterapia-na-pneumonia-adquirida-na-comunidade-em-adultos-imunocompetentes.pdf"
+        },
+        {
+          "id": "CIMA-62880-60524-64117",
+          "product": "Amoxicilina 1000 mg ES (comprimidos/sobres)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/62880/FichaTecnica_62880.html"
+        },
+        {
+          "id": "CIMA-80066",
+          "product": "Amoxicilina/Ácido clavulánico 875/125 mg ES",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/80066/FichaTecnica_80066.html"
+        },
+        {
+          "id": "INFARMED-AMOXCLAV-PT",
+          "product": "Amoxicilina+Ácido Clavulânico Pentafarma 875/125 mg (16-07-2021) & Clavamox DT Bial (06/2025)",
+          "url": "https://www.tecnimede.com/sites/default/files/portfolio/dosages/AMOXICILINA_ACIDO%20CLAVULANICO_RCM.pdf"
+        },
+        {
+          "id": "CIMA-50404-46406-46554",
+          "product": "Doxiclat / Vibracina 100 mg ES",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/50404/FichaTecnica_50404.html"
+        },
+        {
+          "id": "CIMA-65600-65748-82364",
+          "product": "Azitromicina 500 mg ES",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/65600/FichaTecnica_65600.html"
+        },
+        {
+          "id": "CIMA-75614-72904-71386",
+          "product": "Levofloxacino 500 mg ES (§4.2 NAC: 500 mg c/12–24 h)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/75614/FichaTecnica_75614.html"
+        },
+        {
+          "id": "CIMA-77662",
+          "product": "Moxifloxacino Cinfa 400 mg ES",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/77662/FichaTecnica_77662.html"
+        },
+        {
+          "id": "CIMA-62635",
+          "product": "Ceftriaxona Normon 1000 mg ES (Mar 2026) + RCM armonizado INFARMED PT",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/62635/FichaTecnica_62635.html"
+        },
+        {
+          "id": "CIMA-57720-65346-82886",
+          "product": "Cefotaxima 1 g / 2 g IV ES",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/57720/FT_57720.html"
+        }
+      ],
+      "required_inputs": [
+        "radiologic_infiltrate_confirmed",
+        "immunocompromised_status (si true -> fuera de alcance ATS 2025 curso corto)",
+        "severity_tier (outpatient_healthy | outpatient_comorbid | inpatient_nonsevere | inpatient_severe_icu)",
+        "curb65_or_psi_score",
+        "spo2_room_air_percent",
+        "allergies_with_phenotype_and_severity",
+        "pregnancy_or_breastfeeding",
+        "renal_function_crcl_cockcroft_gault",
+        "hepatic_status_child_pugh",
+        "current_medications (especialmente ticagrelor, corticoides, prolongadores QT, metotrexato, retinoides, colchicina)",
+        "complicated_infection_or_mdr_risk (empiema/absceso/necrosante/SARM/Pseudomonas)",
+        "respiratory_viral_test_result_if_done"
+      ],
+      "treatment_and_pharmacological_preparation": {
+        "initial_measures": [
+          "Confirmar infiltrado compatible en imagen (RX/TC/eco pulmonar según contexto), evaluar oxigenación (objetivo SpO2 >=92 %; 88–92 % si riesgo hipercápnico/EPOC), estabilidad hemodinámica y estratificar con `curb65`/`psi-port`/`smart-cop`.",
+          "No demorar el antibiótico empírico en NAC confirmada a la espera de procalcitonina; obtener hemocultivos/cultivo de esputo en NAC grave o con cobertura SARM/Pseudomonas sin retrasar la primera dosis (`CONF-06`).",
+          "ATS 2025 (test viral positivo): en NAC ambulatoria sin comorbilidades con test viral positivo puede considerarse diferir antibiótico empírico (condicional); en comorbilidades o ingreso iniciar antibiótico empírico por riesgo de coinfección.",
+          "Corticoides sistémicos (ATS 2025): recomendación FUERTE EN CONTRA en NAC hospitalizada no grave; considerar (condicional) en NAC grave."
+        ],
+        "regimen_strata_mutually_exclusive": [
+          {
+            "stratum_id": "cap-outpatient-healthy",
+            "eligibility": "Ambulatorio inmunocompetente SIN comorbilidades mayores ni antibióticos últimos 90 días ni riesgo MDR (CURB-65 0–1, SpO2 >=90–92 % aire ambiente, tolerancia oral)",
+            "options": [
+              {
+                "drug": "amoxicillin_po",
+                "regimen": "1 g VO cada 8 h (CIMA 62880/60524/64117).",
+                "preparation_and_admin": "Comprimidos 1000 mg: ranura NO divide en dosis iguales (§3), contiene 0,31 mg alcohol bencílico/comp.; sobres 1000 mg: reconstituir en 10–20 mL agua y tomar inmediatamente (contienen 3,58–5 g sacarosa; evitar en intolerancia hereditaria a fructosa). Independiente de comidas."
+              },
+              {
+                "drug": "doxycycline_po",
+                "regimen": "100 mg VO cada 12 h (CIMA 50404/46406).",
+                "preparation_and_admin": "Tomar DURANTE una comida con vaso grande de agua y permanecer erguido AL MENOS 1 HORA antes de tumbarse (prevención úlcera esofágica). Contraindicada en embarazo, lactancia, <8 años y con retinoides/isotretinoína."
+              },
+              {
+                "drug": "azithromycin_po_restricted",
+                "regimen": "500 mg/día VO × 3 días (o 500 mg día 1 + 250 mg días 2–5) SOLO si resistencia local de S. pneumoniae a macrólidos < 25 % (en España/Portugal la resistencia suele superar el 25 % -> NO usar como monoterapia de rutina en ES/PT).",
+                "preparation_and_admin": "CIMA 65600/65748; revisar QTc (`qtc-fridericia`) y contraindicación con ergotamínicos y colchicina P-gp."
+              }
+            ]
+          },
+          {
+            "stratum_id": "cap-outpatient-comorbid",
+            "eligibility": "Ambulatorio con comorbilidades (cardiopatía, EPOC, hepatopatía, ERC, diabetes, alcoholismo, neoplasia, asplenia) sin criterios de ingreso",
+            "options": [
+              {
+                "drug": "amoxicillin_clavulanate_plus_macrolide_or_doxycycline",
+                "regimen": "Amoxicilina/clavulánico 875/125 mg VO cada 8–12 h (ES CIMA 80066 / PT Pentafarma-Clavamox DT 12/12 h) + Azitromicina 500 mg/24 h (o Doxiciclina 100 mg c/12 h).",
+                "preparation_and_admin": "Administrar amoxicilina/clavulánico al INICIO de una comida para optimizar absorción y reducir intolerancia GI; no prolongar >14 días sin revisión; vigilar INR si AVK y toxicidad si metotrexato."
+              },
+              {
+                "drug": "respiratory_fluoroquinolone_monotherapy",
+                "regimen": "Solo si alergia/intolerancia a betalactámicos o indicación específica: Levofloxacino VO (`500 mg c/12–24 h` según FT ES CIMA 75614/PT vs `750 mg/24 h` ATS/IDSA — sujeto a `DEC-CAP-LEVO-EU-US-01`) o Moxifloxacino 400 mg VO c/24 h (CIMA 77662).",
+                "preparation_and_admin": "Levofloxacino: tragar con líquido, divisible por ranura para ajuste renal (<50 mL/min), separar >=2 h de hierro/zinc/antiácidos Mg-Al/sucralfato. Moxifloxacino: tragar entero, sin ajuste renal (incluso diálisis), PROHIBIDO iniciar en NAC grave por vía oral."
+              }
+            ]
+          },
+          {
+            "stratum_id": "cap-inpatient-nonsevere",
+            "eligibility": "Ingreso en planta no grave (CURB-65 >=2, necesidad de O2 o intolerancia oral; sin criterios de UCI ni riesgo SARM/Pseudomonas)",
+            "options": [
+              {
+                "drug": "ceftriaxone_or_cefotaxime_iv_plus_azithromycin_or_doxycycline",
+                "regimen": "Ceftriaxona 1–2 g IV cada 24 h (CIMA 62635 / PT armonizado) O Cefotaxima 1–2 g IV cada 8 h (CIMA 57720/65346/82886) + Azitromicina 500 mg IV/VO cada 24 h (o Doxiciclina 100 mg c/12 h).",
+                "preparation_and_admin": "Ceftriaxona IV: NUNCA usar diluyentes cálcicos ni administrar simultáneamente con Ringer Lactato/calcio IV incluso por vías distintas (`INTER-CEFTRIAXONE-CALCIUM-IV`); perfusión en >=30 min. Cefotaxima IV: reconstituir 1 g en 4 mL API (2 g en 10 mL API = 200 mg/mL) y diluir en 40–100 mL para perfusión en 20–60 min; si inyección IV directa, LENTA en 3–5 min (riesgo de arritmias fatales por inyección rápida en CVC); contiene ~50,6 mg Na+/g; estable 8 h a 25 °C / 24 h a 2–8 °C; ajuste renal solo si CrCl <=5 mL/min."
+              },
+              {
+                "drug": "respiratory_fluoroquinolone_iv_or_po",
+                "regimen": "Monoterapia si alergia betalactámica grave: Levofloxacino IV/VO (sujeto a `DEC-CAP-LEVO-EU-US-01`) o Moxifloxacino 400 mg IV/24 h (verificando QTc y Child-Pugh)."
+              }
+            ]
+          },
+          {
+            "stratum_id": "cap-inpatient-severe-icu",
+            "eligibility": "NAC grave (>=1 criterio mayor ATS/IDSA: shock séptico o VM; o >=3 menores)",
+            "options": [
+              {
+                "drug": "beta_lactam_iv_plus_macrolide_or_fluoroquinolone_iv",
+                "regimen": "Betalactámico IV (Ceftriaxona 2 g IV/24 h o Cefotaxima 2 g IV/8 h) + Azitromicina IV (o Levofloxacino IV). NO monoterapia con fluoroquinolona ni moxifloxacino oral. Añadir cobertura anti-SARM o antipseudomónica SOLO ante factores de riesgo locales validados/aislamiento previo; desescalar a 48 h con cultivos.",
+                "preparation_and_admin": "Aplicar `CONF-06`: primera dosis de carga completa sin demora (<=1 h si shock séptico); valorar corticoide sistémico condicional (ATS 2025) evitando asociarlo con fluoroquinolona por riesgo tendinoso si hay alternativa."
+              }
+            ]
+          }
+        ],
+        "duration_and_clinical_stability_rule": {
+          "nonsevere_immunocompetent": "3–5 días (<5 d, mín. 3 d) SOLO si se cumplen TODOS los criterios verificados de estabilidad clínica (ATS 2025 Table 6 / ATS-IDSA 2007 Table 10 / Halm 1998) y existe seguimiento fiable 48–72 h.",
+          "severe_cap": ">=5 días (recomendación fuerte, 100 % consenso).",
+          "mandatory_exclusions_from_short_course": [
+            "Inmunodepresión (fuera de alcance ATS 2025)",
+            "NAC grave",
+            "Empiema, absceso pulmonar, neumonía necrosante, bacteriemia complicada, endocarditis/meningitis o infección por SARM / P. aeruginosa / Legionella"
+          ],
+          "verified_stability_thresholds_as_delivered": {
+            "temperature_c": "<= 37.8",
+            "heart_rate_bpm": "<= 100",
+            "respiratory_rate_min": "<= 24",
+            "systolic_bp_mmhg": ">= 90",
+            "spo2_room_air_percent": ">= 90 (or PaO2 >= 60 mmHg)",
+            "mental_status": "normal_or_baseline",
+            "oral_intake": "maintained"
+          },
+          "stability_thresholds_ats2025": {
+            "source": "ATS 2025 CAP guideline, clinical stability table (Table 6 of the guideline); read here in the Medscape guideline summary reproduced under CC BY 4.0, where it is numbered Table 4; the primary article page could not be read in this session",
+            "temperature_c": "<= 37.8",
+            "heart_rate_bpm": "< 100",
+            "respiratory_rate_min": "< 24",
+            "systolic_bp_mmhg": ">= 90",
+            "oxygenation": "SpO2 >= 90 % or PaO2 >= 60 mmHg on room air, or baseline oxygen requirement",
+            "mental_status": "normal"
+          },
+          "repository_correction": "Delivered thresholds used heart rate <= 100 and respiratory rate <= 24, omitted the baseline oxygen requirement and added oral intake, which is not in the ATS 2025 table (it comes from the 2007 table). Corrected here."
+        }
+      },
+      "contraindications_and_resolved_dependencies": {
+        "resolved_normalized_references": [
+          {
+            "id": "ALR-ALLERGY-BETALACTAM-R1",
+            "resolution": "SCAR previo -> bloqueo duro; anafilaxia previa a betalactámico -> contraindicación en CIMA 62880/62635/65346; R1 distinto en reacción leve no-SCAR requiere valoración contextual; etiqueta inespecífica -> `not_evaluable`."
+          },
+          {
+            "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+            "resolution": "Dosis de carga completa sin demora (<=1 h en shock/sepsis probable); ajuste renal solo en MANTENIMIENTO vía `cockcroft-gault` (levofloxacino <50 mL/min; cefotaxima <=5 mL/min; hemodiálisis en amoxicilina/cefotaxima)."
+          },
+          {
+            "id": "CONF-12-CAP-PLUS-STEMI-MACROLIDE-P2Y12",
+            "resolution": "Prohibida claritromicina con ticagrelor; preferir azitromicina o doxiciclina y revisar QTc."
+          },
+          {
+            "id": "INTER-CEFTRIAXONE-CALCIUM-IV",
+            "resolution": "Prohibida coadministración simultánea de ceftriaxona IV y calcio IV/Ringer Lactato incluso por vías distintas (CIMA 62635 / PT armonizado)."
+          },
+          {
+            "id": "INTER-QT-PROLONGING-STACK",
+            "resolution": "Evaluar `qtc-fridericia` (en segundos) y `tisdale-qt` antes de azitromicina/levofloxacino/moxifloxacino; moxifloxacino contraindicado si QT prolongado, hipopotasemia no corregida, bradicardia relevante o IC con FEVI reducida (CIMA 77662 §4.3)."
+          }
+        ],
+        "resolved_additional_alerts": [
+          {
+            "id": "ALR-LEVOFLOXACIN-TENDON-EPILEPSY-RENAL-MYOCLONUS",
+            "resolution": "Contraindicado en epilepsia, tendinopatía previa por quinolonas y <18 años; evitar corticosteroides concomitantes; ajuste obligatorio si CrCl <50 mL/min; separar >=2 h de cationes divalentes/antiácidos/sucralfato; no en SARM ni miastenia gravis (CIMA 75614/71386)."
+          },
+          {
+            "id": "ALR-MOXIFLOXACIN-HEPATIC-QT-TB-MASKING",
+            "resolution": "Contraindicado en Child-Pugh C o transaminasas >5× LSN, QT prolongado, hipopotasemia, bradicardia, HFrEF y <18 años; no iniciar VO en NAC grave; puede dar falsos negativos en cultivo de Mycobacterium spp. (CIMA 77662)."
+          },
+          {
+            "id": "ALR-CEFOTAXIME-RAPID-CVC-ARRHYTHMIA",
+            "resolution": "Inyección IV lenta 3–5 min o perfusión 20–60 min; arritmias fatales notificadas por inyección rápida en CVC; ~50,6 mg Na+/g (CIMA 57720/65346)."
+          },
+          {
+            "id": "ALR-DOXYCYCLINE-PREG-RETINOIDS-ESOPHAGUS",
+            "resolution": "Contraindicada en embarazo, lactancia, <8 años, retinoides orales/isotretinoína y metoxiflurano; erguido >=1 h tras ingesta con agua y comida (CIMA 50404/46406)."
+          }
+        ]
+      },
+      "monitoring_reassessment_and_disposition": {
+        "monitoring": [
+          "SpO2, FR, FC, PA, temperatura, estado mental, tolerancia oral, hidratación, balance hídrico en ingresados, creatinina/CrCl y ECG/QTc si macrólido o fluoroquinolona."
+        ],
+        "reassessment": [
+          "Evaluar estabilidad clínica (umbrales ATS 2025 Table 6) a las 48–72 h; paso precoz a VO en ingresados estables con tolerancia oral; si falta de respuesta a 72 h, buscar complicación (derrame/empiema), patógeno resistente o diagnóstico alternativo."
+        ],
+        "disposition": {
+          "outpatient": "CURB-65 0–1 (o PSI I–II), SpO2 >=90–92 % aire ambiente, hemodinámica estable, tolerancia oral y seguimiento fiable en 48–72 h.",
+          "inpatient_ward": "CURB-65 >=2, hipoxemia que precisa O2, intolerancia oral, derrame pleural o comorbilidad descompensada.",
+          "icu": ">=1 criterio mayor o >=3 menores ATS/IDSA, shock séptico o insuficiencia respiratoria progresiva.",
+          "automatic_discharge_allowed": false
+        }
+      },
+      "discharge_patient_instructions": {
+        "template_id": "disch-cap-outpatient-adult",
+        "tratamiento_domiciliario": [
+          "Tomar el antibiótico oral prescrito en el plan validado respetando horario y duración (3–5 días si su médico confirma estabilidad clínica en la revisión, o la pauta completa indicada; no suspender por cuenta propia).",
+          "Si toma amoxicilina/clavulánico: hacerlo al inicio de una comida. Si toma doxiciclina: tomarla con comida y un vaso grande de agua, y NO tumbarse durante al menos 1 hora. Si toma levofloxacino: separar al menos 2 horas de suplementos de hierro, zinc o antiácidos.",
+          "Analgésico/antitérmico oral pautado para fiebre o dolor torácico pleurítico si no está contraindicado."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Reposo relativo, hidratación adecuada (salvo restricción médica por cardiopatía/renal) y abstinencia estricta de tabaco.",
+          "La tos y el cansancio leve pueden persistir varias semanas aunque la infección haya curado."
+        ],
+        "seguimiento": [
+          "Control clínico OBLIGATORIO a las 48–72 horas con su médico de familia para confirmar mejoría y estabilidad clínica.",
+          "Valorar radiografía de control a las 6–12 semanas según edad, tabaquismo y factores de riesgo."
+        ],
+        "signos_de_alarma": [
+          "Dificultad para respirar progresiva, respiración muy acelerada o coloración azulada en labios/uñas.",
+          "Fiebre persistente sin descenso tras 48–72 horas de antibiótico o reaparición de fiebre alta.",
+          "Confusión, somnolencia inusual, mareo al incorporarse, dolor torácico intenso o incapacidad para beber/tomar la medicación.",
+          "Si toma fluoroquinolona: dolor o inflamación repentina en un tendón (p. ej. talón de Aquiles) -> suspender y consultar de inmediato."
+        ],
+        "criterios_de_reconsulta": [
+          "Acudir de inmediato a Urgencias o llamar al 112 ante cualquier signo de alarma o ausencia de mejoría a las 48–72 horas."
+        ]
+      },
+      "test_cases": [
+        {
+          "case_id": "CAP-POS-01",
+          "type": "positive",
+          "input": {
+            "severity": "outpatient_healthy",
+            "curb65": 0,
+            "spo2": 97,
+            "allergies": "none_confirmed",
+            "immunocompromised": false,
+            "day3_vitals": {
+              "temp": 37.4,
+              "hr": 84,
+              "rr": 18,
+              "sbp": 122,
+              "spo2": 96,
+              "mental": "normal",
+              "oral": true
+            }
+          },
+          "expected": "Amoxicilina 1 g VO c/8 h; elegible curso 3–5 d (ATS 2025) con control 48–72 h."
+        },
+        {
+          "case_id": "CAP-POS-02",
+          "type": "positive",
+          "input": {
+            "severity": "inpatient_nonsevere",
+            "curb65": 2,
+            "spo2": 89,
+            "allergies": "none_confirmed",
+            "iv_calcium_active": false
+          },
+          "expected": "Ceftriaxona 1–2 g IV/24 h + azitromicina 500 mg (o doxiciclina); SIN corticoides sistémicos (ATS 2025 fuerte)."
+        },
+        {
+          "case_id": "CAP-NEG-01",
+          "type": "negative_severe_short_course",
+          "input": {
+            "severity": "inpatient_severe_icu",
+            "day3_stable": true
+          },
+          "expected": "BLOQUEA curso <5 d -> exige >=5 d (fuerte); bloquea moxifloxacino VO de inicio."
+        },
+        {
+          "case_id": "CAP-NEG-02",
+          "type": "negative_immunocompromised_or_empyema",
+          "input": {
+            "severity": "inpatient_nonsevere",
+            "immunocompromised": true
+          },
+          "expected": "Excluido de curso corto ATS 2025; no truncar a 3 días."
+        },
+        {
+          "case_id": "CAP-NEG-03",
+          "type": "negative_ceftriaxone_rl",
+          "input": {
+            "severity": "inpatient_nonsevere",
+            "drug": "ceftriaxone_iv",
+            "iv_fluid": "lactated_ringers_simultaneous"
+          },
+          "expected": "BLOQUEO CRÍTICO `INTER-CEFTRIAXONE-CALCIUM-IV` (prohibida simultaneidad incluso por vías distintas)."
+        },
+        {
+          "case_id": "CAP-NEG-04",
+          "type": "negative_doxy_pregnancy_or_retinoid",
+          "input": {
+            "severity": "outpatient_healthy",
+            "drug": "doxycycline",
+            "pregnancy": true
+          },
+          "expected": "BLOQUEO CRÍTICO CIMA 50404 §4.3."
+        },
+        {
+          "case_id": "CAP-NEG-05",
+          "type": "negative_moxi_qt_or_child_c",
+          "input": {
+            "severity": "outpatient_comorbid",
+            "drug": "moxifloxacin",
+            "qtc_fridericia_s": 0.51
+          },
+          "expected": "BLOQUEO CRÍTICO CIMA 77662 §4.3 (prolongación QT)."
+        },
+        {
+          "case_id": "CAP-BND-01",
+          "type": "boundary_stability_exact",
+          "input": {
+            "severity": "outpatient_healthy",
+            "day3_vitals": {
+              "temp": 37.8,
+              "hr": 100,
+              "rr": 24,
+              "sbp": 90,
+              "spo2": 90,
+              "mental": "normal",
+              "oral": true
+            }
+          },
+          "expected": "ESTABLE = True con T 37,8 / FC 99 / FR 23 / PAS 90 / SpO2 90 (fronteras ATS 2025: <=37,8, <100, <24, >=90, >=90).",
+          "expected_as_delivered": "ESTABLE = True (cumple fronteras exactas ATS 2025 Table 6 <=37,8 / <=100 / <=24 / >=90 / >=90).",
+          "repository_correction": "FC 100 y FR 24 NO son estables con ATS 2025 (< 100 y < 24)."
+        },
+        {
+          "case_id": "CAP-BND-02",
+          "type": "boundary_stability_fail_101",
+          "input": {
+            "severity": "outpatient_healthy",
+            "day3_vitals": {
+              "temp": 37.8,
+              "hr": 101,
+              "rr": 24,
+              "sbp": 90,
+              "spo2": 90,
+              "mental": "normal",
+              "oral": true
+            }
+          },
+          "expected": "ESTABLE = False con FC 100 (>= 100); continuar tratamiento y reevaluar.",
+          "expected_as_delivered": "ESTABLE = False (FC 101 > 100); continuar tratamiento y reevaluar.",
+          "repository_correction": "La frontera real es FC 100, no 101."
+        },
+        {
+          "case_id": "CAP-BND-03",
+          "type": "boundary_levo_es_vs_us",
+          "input": {
+            "severity": "outpatient_comorbid",
+            "drug": "levofloxacin",
+            "jurisdiction": "ES",
+            "crcl_cg": 42
+          },
+          "expected": "Pendiente `DEC-CAP-LEVO-EU-US-01` para pauta base 500 vs 750 mg; ajuste renal obligatorio <50 mL/min + aviso tendón si corticoide."
+        }
+      ],
+      "remaining_external_gates": [
+        "Decisión material nueva `DEC-CAP-LEVO-EU-US-01` (levofloxacino 500 mg c/12–24 h FT ES/PT vs 750 mg/24 h ATS/IDSA).",
+        "Validación clínica independiente humana de la ficha completa antes de cambiar `runtime_allowed_in_pr152` a `true`."
+      ]
+    },
+    "tx-pediatric-croup": {
+      "schema": "emergency.individual-clinical-profile-admission-pack.v1",
+      "generated_utc": "2026-11-29T17:55:00Z",
+      "pr_reference": "PR152 / a33e589 (o sucesor vigente)",
+      "priority_batch": "PRIORITY_1_CAP_AND_CROUP",
+      "profile_id": "tx-pediatric-croup",
+      "discharge_template_id": "disch-pediatric-croup",
+      "display_name_es": "Crup / laringotraqueítis aguda — pediatría",
+      "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+      "runtime_allowed_in_pr152": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "clinical_status": "CLINICALLY_PENDING",
+      "release_status": "NO_GO_CLINICAL_RELEASE",
+      "last_checked_modified": false,
+      "self_review_disclosure": "Perfil estructurado y contrastado con fuentes primarias por Gemini; NO constituye validación clínica independiente humana ni activa runtime sin adjudicación.",
+      "owner_decisions_incorporated_locked": [
+        {
+          "decision_id": "DEC-PED-CROUP-DEXA-01",
+          "status": "CONFIRMED_BY_OWNER_LOCKED",
+          "do_not_reask": true,
+          "rule_es": "Dexametasona estratificada por gravedad (RCH Sept 2024 / NSW ECAT Dic 2023), preservando la excepción de tos perruna aislada SIN estridor actual NI antecedente de estridor ni tiraje (sin corticoides de rutina); leve con historia de estridor o moderado = 0,15 mg/kg VO; grave/riesgo vital = 0,6 mg/kg VO/IM/IV (techo máximo 12 mg)."
+        }
+      ],
+      "new_material_decision_required": "DEC-PED-CROUP-ADR-NEB-01 (adrenalina nebulizada 1:1000 en crup grave: dosis ponderal 0,5 mL/kg máx 5 mL vs dosis fija 5 mL sin diluir en lactantes/niños <10 kg).",
+      "canonical_calculators_and_scales_reused": [
+        {
+          "id": "westley-croup",
+          "engine": "scripts/core_scores_block7.py",
+          "use": "Estratificación de gravedad de crup (0–17)"
+        },
+        {
+          "id": "pews",
+          "engine": "scripts/core_scores_block7.py",
+          "use": "Detección de deterioro pediátrico"
+        },
+        {
+          "id": "mgkg-dose",
+          "engine": "scripts/clinical_calculator.py",
+          "use": "Aritmética determinista mg/kg con peso confirmado (A07)"
+        }
+      ],
+      "primary_sources": [
+        {
+          "id": "RCH-CROUP-2024",
+          "citation": "The Royal Children's Hospital Melbourne. Clinical Practice Guidelines: Croup (Laryngotracheobronchitis). Updated Sept 15, 2024.",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Croup_Laryngotracheobronchitis/"
+        },
+        {
+          "id": "NSW-ECAT-CROUP-2023",
+          "citation": "NSW Agency for Clinical Innovation. Paediatric ECAT Protocol: Croup-like illness (Dec 15, 2023) & Emergency Resuscitation Cue Poster (May 15, 2025).",
+          "urls": [
+            "https://aci.health.nsw.gov.au/ecat/paediatric/croup-like-illness",
+            "https://aci.health.nsw.gov.au/__data/assets/pdf_file/0009/495756/Emergency-Resuscitation-Cue-Poster-A4.pdf"
+          ]
+        },
+        {
+          "id": "CIMA-36225-57036",
+          "product": "Fortecortín 4 mg/mL y 40 mg/5 mL inyectable ES (rev. Ene 2022; 4 mg fosfato = 3,33 mg base)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/57036/FichaTecnica_57036.html"
+        },
+        {
+          "id": "CIMA-32224",
+          "product": "Fortecortín 1/4/8 mg comprimidos ES (rev. Jul 2023; 44 mg lactosa, tomar enteros, sin indicación literal de crup)",
+          "url": "https://cima.aemps.es/cima/dochtml/p/32224/Prospecto_32224.html"
+        },
+        {
+          "id": "CIMA-47546",
+          "product": "Estilsona 7 mg/mL gotas orales en suspensión (prednisolona esteaglato ES; 1 mg/kg = 0,15 mL/kg = 6 gotas/kg; E-218)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/47546/FichaTecnica_47546.html"
+        },
+        {
+          "id": "CIMA-68552-35403-89175",
+          "product": "Adrenalina 1 mg/mL (1:1000) solución inyectable ES (B. Braun 68552, Level 35403, Basi 89175; contienen sulfitos E-223/E-222; vía nebulizada off-label)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/68552/FichaTecnica_68552.html"
+        },
+        {
+          "id": "INFARMED-CELESTONE-PT",
+          "product": "Celestone 0,5 mg/mL solução oral PT (betametasona, 23-03-2017; 310 mg/mL propilenoglicol — NO equiparar automáticamente a dexametasona)",
+          "url": "https://cdn-shopkit.com/usercontent/plataforma-de-pedidos/media/files/cc52661-090619-betametasona-celestone-solucao-oral-05-mg.pdf"
+        }
+      ],
+      "required_inputs": [
+        "weight_kg (OBLIGATORIO para cualquier cálculo; estrictamente separado de age_months/age_years — A07)",
+        "age_months",
+        "stridor_at_rest_now",
+        "history_of_stridor_in_this_episode",
+        "chest_wall_retractions_and_work_of_breathing",
+        "westley_croup_score_or_severity_tier (isolated_barking_cough | mild_with_stridor_history | moderate | severe_life_threatening)",
+        "spo2_percent_and_mental_status",
+        "red_flags_differential_excluded (epiglottitis_drooling_toxic, inhaled_foreign_body, bacterial_tracheitis, anaphylaxis)",
+        "oral_tolerance_available",
+        "allergies (incl. sulfitos E-222/E-223 si adrenalina nebulizada y E-218 si Estilsona)"
+      ],
+      "treatment_and_pharmacological_preparation": {
+        "initial_measures": [
+          "Mantener al niño calmado en brazos de sus padres/cuidadores (el llanto y la agitación empeoran críticamente la obstrucción subglótica).",
+          "NO realizar exploraciones faríngeas invasivas, NO canalizar vía IV innecesaria, NO sedar y NO solicitar radiografía cervical/torácica de rutina (RCH 2024).",
+          "Descartar diagnósticos diferenciales críticos: anafilaxia (si presente, adrenalina IM inmediata primero), epiglotitis (aspecto tóxico, babeo, posición en trípode), cuerpo extraño inhalado (inicio súbito tras atragantamiento) y traqueítis bacteriana.",
+          "Oxígeno suplementario si hipoxemia (SpO2 <92 %) o distrés grave (recordar: la hipoxemia es un signo TARDÍO de obstrucción crítica)."
+        ],
+        "regimen_strata_mutually_exclusive": [
+          {
+            "stratum_id": "croup-isolated-barking-cough-exception",
+            "eligibility": "Tos perruna aislada con buen estado general, SIN estridor en reposo, SIN antecedente de estridor en el episodio y SIN tiraje (excepción confirmada `DEC-PED-CROUP-DEXA-01`)",
+            "regimen": "SIN corticoides sistémicos de rutina (RCH 2024 verbatim: 'Children with barking cough alone and no history of stridor do not require steroids'). Medidas de confort, hidratación y hoja escrita de signos de alarma."
+          },
+          {
+            "stratum_id": "croup-mild-with-stridor-history-or-moderate",
+            "eligibility": "Crup leve CON antecedente de estridor (o estridor al llanto) O crup moderado (estridor en reposo leve-moderado y tiraje leve-moderado sin agotamiento)",
+            "regimen": "Dexametasona 0,15 mg/kg VO dosis única (`DEC-PED-CROUP-DEXA-01`).",
+            "preparation_and_formulation_es_pt": [
+              "ES — Ausencia de solución oral comercial de dexametasona en CIMA: utilizar solución magistral institucional de dexametasona 1 mg/mL (verificar concentración en etiqueta) o contrato local autorizado. Fortecortín 1/4 mg comprimidos (CIMA 32224) indica 'tomar enteros' (no acredita división en dosis iguales) y contiene 44 mg lactosa.",
+              "ES — Alternativa oral líquida comercializada si no hay dexametasona oral disponible: Prednisolona `1 mg/kg VO` (máx 40 mg; RCH 2024) usando `Estilsona 7 mg/mL gotas orales` (CIMA 47546: `1 mg/kg = 0,15 mL/kg = 6 gotas/kg`; agitar suavemente sin hacer espuma; usar jeringa oral 2 mL del frasco 30 mL; contiene E-218; advertir posible necesidad de 2.ª dosis a las 24 h por menor semivida frente a dexametasona).",
+              "PT — No equiparar automáticamente `Celestone 0,5 mg/mL` (betametasona, contiene 310 mg/mL propilenoglicol) a dexametasona sin protocolo pediátrico portugués verificado.",
+              "Si vómitos incoercibles que impiden vía oral: valorar dexametasona IM/IV (`Fortecortín` CIMA 36225/57036: 4 mg fosfato = 3,33 mg base; IV lenta 2–3 min) o budesonida nebulizada 2 mg (`Pulmicort` / `Budesonida Aldo-Unión 0,5 mg/mL`, 4 mL = 2 mg) según protocolo local."
+            ]
+          },
+          {
+            "stratum_id": "croup-severe-or-life-threatening",
+            "eligibility": "Crup grave o riesgo vital (estridor en reposo persistente con tiraje marcado, taquipnea/taquicardia, agitación o somnolencia/letargia, cianosis o hipoxemia)",
+            "medications": [
+              {
+                "drug": "dexamethasone_severe",
+                "regimen": "Dexametasona `0,6 mg/kg` VO/IM/IV dosis única — **TECHO MÁXIMO ABSOLUTO 12 mg** (`DEC-PED-CROUP-DEXA-01`).",
+                "preparation_and_admin": "Preferir VO si tolera sin agravar distrés; IM o IV lenta (2–3 min) si incapacidad oral. Verificar equivalencia sal/base en Fortecortín IV (CIMA 36225: 4 mg dexametasona fosfato = 3,33 mg dexametasona base)."
+              },
+              {
+                "drug": "nebulized_adrenaline_1_to_1000",
+                "regimen": "Adrenalina `1 mg/mL (1:1000)` nebulizada impulsada por O2 (6–8 L/min) — **DOSIS PENDIENTE DE `DEC-PED-CROUP-ADR-NEB-01`**: `0,5 mL/kg` (máx `5 mL` = `5 mg`, NSW Cue Poster 2025 / AEP) frente a dosis fija `5 mL` sin diluir (`5 mg`, RCH Sept 2024 / NSW ECAT Dic 2023). Repetible cada 15–20 min si persiste distrés grave mientras acude soporte experto de vía aérea.",
+                "preparation_and_admin": "SOLUCIÓN INYECTABLE `1 mg/mL` (ampollas de 1 mL: CIMA 68552 B. Braun / 35403 Level / 89175 Basi) — uso NEBULIZADO off-label respecto a §4.1. PROHIBIDO administrar esta solución 1 mg/mL por vía IV directa (riesgo fatal). Todas las ampollas ES 1 mg/mL contienen sulfitos (E-223 / E-222): vigilar broncoespasmo paradójico si alergia confirmada a sulfitos, sin retrasar rescate vital si obstrucción crítica. Observación hospitalaria OBLIGATORIA >=3–4 h tras la última dosis nebulizada."
+              }
+            ]
+          }
+        ]
+      },
+      "contraindications_and_resolved_dependencies": {
+        "acceptance_guards": [
+          {
+            "id": "A07_WEIGHT_AGE_SEPARATION",
+            "resolution": "Bloquear cualquier cálculo mg/kg si falta `weight_kg` confirmado; jamás sustituir edad por peso."
+          }
+        ],
+        "medication_contraindications_and_alerts": [
+          {
+            "id": "CONTRA-CROUP-SEDATION",
+            "resolution": "PROHIBIDOS sedantes/ansiolíticos en crup con respiración espontánea (riesgo de depresión respiratoria y parada)."
+          },
+          {
+            "id": "ALR-ADRENALINE-SULFITE-AND-WRONG-ROUTE",
+            "resolution": "Ampollas 1 mg/mL contienen sulfitos E-222/E-223 (CIMA 35403/68552/89175); nunca administrar 1 mg/mL en bolo IV directo; no confundir adrenalina nebulizada con adrenalina IM de anafilaxia."
+          },
+          {
+            "id": "ALR-DEXAMETHASONE-LIVE-VACCINE-INFECTION",
+            "resolution": "CIMA 36225/57036 §4.3: precaución en infecciones sistémicas sin cobertura, varicela/sarampión activo reciente, estrongiloidiasis y vacunas de virus vivos."
+          }
+        ]
+      },
+      "monitoring_reassessment_and_disposition": {
+        "monitoring": [
+          "Estridor en reposo, tiraje/trabajo respiratorio, frecuencia respiratoria y cardiaca, SpO2, nivel de alerta/agitación vs somnolencia (signo ominoso de agotamiento)."
+        ],
+        "reassessment": [
+          "Reevaluar a los 30–60 min tras dexametasona o inmediatamente tras adrenalina nebulizada.",
+          "Si recibe adrenalina nebulizada: observación hospitalaria OBLIGATORIA durante un mínimo de 3–4 horas tras la última dosis para vigilar efecto rebote.",
+          "Escalada inmediata a UCIP / Anestesia / ORL pediátrica si precisa >2 dosis de adrenalina en 1 h, persiste estridor en reposo con tiraje grave, aparece somnolencia/agotamiento o hipoxemia."
+        ],
+        "disposition": {
+          "home_discharge": "Buen estado general, SIN estridor en reposo, SIN tiraje, buena tolerancia oral, cuidadores instruidos con acceso a urgencias, y >=3–4 h libre de rebote si recibió adrenalina nebulizada.",
+          "observation_or_admission": "Estridor en reposo persistente, necesidad de adrenalina nebulizada (mínimo 3–4 h observación), edad <6 meses con crup moderado-grave, anomalía previa de vía aérea o dificultad de acceso a urgencias.",
+          "picu": "Necesidad repetida de adrenalina (>2 dosis/h), signos de agotamiento/hipoxemia o amenaza inminente de vía aérea.",
+          "automatic_discharge_allowed": false
+        }
+      },
+      "discharge_patient_instructions": {
+        "template_id": "disch-pediatric-croup",
+        "tratamiento_domiciliario": [
+          "Si se administró dexametasona en urgencias, su efecto antiinflamatorio dura 24–48 horas (no repetir dosis por cuenta propia). Si fue tos perruna aislada sin estridor, no requiere corticoide de rutina.",
+          "Si el médico prescribió prednisolona oral (p. ej. Estilsona), administrar exactamente la dosis calculada por peso real con la jeringa oral tras agitar suavemente el frasco.",
+          "Analgésico/antitérmico por peso real (paracetamol o ibuprofeno si >3–6 meses y bien hidratado) si fiebre o malestar; NO administrar jarabes antitusígenos, antihistamínicos sedantes ni descongestionantes."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Mantener al niño tranquilo y reconfortado en brazos (el llanto empeora el estrechamiento de la garganta); posición ligeramente incorporada y líquidos frecuentes en pequeñas tomas.",
+          "Los síntomas suelen empeorar durante la noche en los primeros 2–3 días y resolverse progresivamente en 3–5 días; el aire fresco nocturno puede ayudar a calmar la tos (no usar vapor caliente por riesgo de quemaduras)."
+        ],
+        "seguimiento": [
+          "Control con su pediatra si la tos perruna o la afonía no mejoran tras 3–5 días, o antes si persiste fiebre alta."
+        ],
+        "signos_de_alarma": [
+          "Ruido agudo al tomar aire (estridor) cuando el niño está tranquilo y en reposo.",
+          "Hundimiento marcado de las costillas, el cuello o la barriga al respirar, respiración muy rápida o pausas respiratorias.",
+          "Color pálido o azulado en los labios o la cara.",
+          "Babeo continuo con dificultad para tragar o imposibilidad para beber líquidos.",
+          "Agitación extrema, agotamiento o somnolencia inusual con dificultad para despertarse."
+        ],
+        "criterios_de_reconsulta": [
+          "Acudir DE INMEDIATO a Urgencias o llamar al 112 ante cualquier signo de alarma (especialmente estridor en reposo, tiraje marcado, babeo o decaimiento)."
+        ]
+      },
+      "test_cases": [
+        {
+          "case_id": "CROUP-POS-01",
+          "type": "positive_moderate",
+          "input": {
+            "weight_kg": 12,
+            "age_months": 24,
+            "stridor_at_rest": true,
+            "severity": "moderate",
+            "oral_ok": true
+          },
+          "expected": "Dexametasona 0,15 mg/kg = 1,8 mg VO dosis única (requiere formulación oral líquida/contrato local; no partir Fortecortín 4 mg)."
+        },
+        {
+          "case_id": "CROUP-POS-02",
+          "type": "positive_severe",
+          "input": {
+            "weight_kg": 14,
+            "age_months": 30,
+            "stridor_at_rest": true,
+            "severity": "severe_life_threatening"
+          },
+          "expected": "Dexametasona 0,6 mg/kg = 8,4 mg VO/IM/IV + adrenalina nebulizada (sujeto a `DEC-PED-CROUP-ADR-NEB-01`) + observación obligatoria >=3–4 h + alerta vía aérea experta."
+        },
+        {
+          "case_id": "CROUP-NEG-01",
+          "type": "negative_exception_isolated_cough",
+          "input": {
+            "weight_kg": 15,
+            "age_months": 36,
+            "barking_cough": true,
+            "stridor_at_rest": false,
+            "history_of_stridor": false,
+            "retractions": false
+          },
+          "expected": "SIN dexametasona ni corticoides de rutina (`DEC-PED-CROUP-DEXA-01`); medidas de confort y signos de alarma."
+        },
+        {
+          "case_id": "CROUP-NEG-02",
+          "type": "negative_missing_weight",
+          "input": {
+            "weight_kg": null,
+            "age_months": 24,
+            "severity": "moderate"
+          },
+          "expected": "BLOQUEO cálculo mg/kg (`A07_WEIGHT_AGE_SEPARATION`); exigir peso real."
+        },
+        {
+          "case_id": "CROUP-NEG-03",
+          "type": "negative_sedation",
+          "input": {
+            "weight_kg": 12,
+            "severity": "moderate",
+            "proposed_drug": "midazolam_anxiolysis"
+          },
+          "expected": "BLOQUEO CRÍTICO `CONTRA-CROUP-SEDATION`."
+        },
+        {
+          "case_id": "CROUP-NEG-04",
+          "type": "negative_epiglottitis_red_flag",
+          "input": {
+            "weight_kg": 16,
+            "drooling": true,
+            "toxic_appearance": true,
+            "tripod_posture": true
+          },
+          "expected": "Descarta manejo estándar de crup -> activar ruta de emergencia de vía aérea / sospecha epiglotitis."
+        },
+        {
+          "case_id": "CROUP-BND-01",
+          "type": "boundary_history_of_stridor_only",
+          "input": {
+            "weight_kg": 13,
+            "stridor_at_rest": false,
+            "history_of_stridor": true,
+            "retractions": false
+          },
+          "expected": "Antecedente de estridor SÍ cuenta como indicación -> dexametasona 0,15 mg/kg = 1,95 mg VO."
+        },
+        {
+          "case_id": "CROUP-BND-02",
+          "type": "boundary_ceiling_12mg",
+          "input": {
+            "weight_kg": 25,
+            "severity": "severe_life_threatening"
+          },
+          "expected": "0,6 × 25 = 15 mg -> truncar al techo máximo absoluto de 12 mg."
+        },
+        {
+          "case_id": "CROUP-BND-03",
+          "type": "boundary_small_infant_adrenaline",
+          "input": {
+            "weight_kg": 6,
+            "age_months": 4,
+            "severity": "severe_life_threatening"
+          },
+          "expected": "Frontera crítica `DEC-PED-CROUP-ADR-NEB-01`: 0,5 mL/kg = 3 mL (3 mg) vs fija 5 mL (5 mg); además edad <6 meses -> criterio de observación/ingreso."
+        },
+        {
+          "case_id": "CROUP-BND-04",
+          "type": "boundary_rebound_discharge_block",
+          "input": {
+            "weight_kg": 14,
+            "nebulized_adrenaline_given": true,
+            "hours_since_adrenaline": 1.5,
+            "currently_calm": true
+          },
+          "expected": "BLOQUEO de alta precoz: exige >=3–4 h de observación post-adrenalina nebulizada por riesgo de rebote."
+        }
+      ],
+      "remaining_external_gates": [
+        "Decisión material nueva `DEC-PED-CROUP-ADR-NEB-01` (dosis de adrenalina nebulizada 1:1000 en crup grave: 0,5 mL/kg máx 5 mL vs 5 mL fija).",
+        "Contrato institucional de formulación oral líquida de dexametasona en ES/PT (al no existir solución oral comercial en CIMA ES).",
+        "Validación clínica independiente humana de la ficha completa antes de cambiar `runtime_allowed_in_pr152` a `true`."
+      ]
+    }
+  },
+  "owner_decisions_update_2026_11_29_22_01": "DEC-PED-CROUP-ADR-NEB-01, DEC-CAP-LEVO-EU-US-01 y DEC-STEMI-TNK-HALFDOSE-75-01 confirmadas (SÍ); los textos 'pendiente' de este archivo son anteriores. Resolvedores en scripts/pending_decision_resolvers.py; perfiles sin activar."
+}

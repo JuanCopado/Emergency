@@ -1,0 +1,26 @@
+{
+  "es": {
+    "title": "Cálculos traídos de FAST",
+    "lead": "Valores escritos por el médico y revisados en pantalla. Pasan al flujo terapéutico como parámetros con su procedencia y al borrador del alta.",
+    "remove": "Quitar",
+    "none": "Ninguno"
+  },
+  "pt": {
+    "title": "Cálculos trazidos do FAST",
+    "lead": "Valores escritos pelo médico e revistos no ecrã. Passam ao fluxo terapêutico como parâmetros com a sua proveniência e ao rascunho da alta.",
+    "remove": "Remover",
+    "none": "Nenhum"
+  },
+  "en": {
+    "title": "Calculations carried from FAST",
+    "lead": "Values written by the physician and reviewed on screen. They reach the treatment flow as parameters with their provenance and the discharge draft.",
+    "remove": "Remove",
+    "none": "None"
+  },
+  "zh": {
+    "title": "从 FAST 带来的计算",
+    "lead": "由医生书写并在屏幕上核对的数值。它们作为带来源的参数进入治疗流程和出院草稿。",
+    "remove": "移除",
+    "none": "无"
+  }
+}

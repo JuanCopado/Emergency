@@ -1,0 +1,9 @@
+{
+  "_note": "Correspondencia por nombre de ruta; NO verificada contra los esquemas de petición/respuesta del ejecutor. server_identity no existe en el candidato (se omite a propósito: el ejecutor informará NO EJECUTADO).",
+  "fast_resolve": "/api/clinical-note/therapy/flow",
+  "isoprenaline_calc": "/api/clinical-note/therapy/flow",
+  "anion_gap_calc": "/api/clinical-note/therapy/tests/prepare",
+  "tests_apply_reviewed": "/api/clinical-note/therapy/tests/calculate",
+  "therapy_validate": "/api/clinical-note/therapy/validate",
+  "clinical_note_export": "/api/clinical-note/export"
+}

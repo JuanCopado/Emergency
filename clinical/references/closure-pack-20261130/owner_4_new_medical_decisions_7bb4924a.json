@@ -1,0 +1,194 @@
+{
+  "schema": "emergency.owner-4-new-medical-decisions-dossier.v1",
+  "generated_utc": "2026-11-30T11:15:00Z",
+  "pr_reference": "PR152 / 7bb4924a (CI 20/20 PASS)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed_in_pr152": false,
+  "last_checked_modified": false,
+  "self_review_disclosure": "Dossier técnico-científico preparado por Gemini (autorrevisión científica con fuentes primarias). NO sustituye la decisión clínica humana del propietario ni la validación clínica independiente.",
+  "preserved_7_locked_owner_decisions_do_not_reask": [
+    "DEC-ENOX-STEMI-75-RENAL-01",
+    "DEC-CAP-DURATION-ATS2025-01",
+    "DEC-PED-CROUP-DEXA-01",
+    "DEC-COLCHICINE-EU-US-01",
+    "DEC-PED-CROUP-ADR-NEB-01",
+    "DEC-CAP-LEVO-EU-US-01",
+    "DEC-STEMI-TNK-HALFDOSE-75-01"
+  ],
+  "new_medical_decisions": [
+    {
+      "decision_id": "DEC-SSTI-ABSCESS-ABX-01",
+      "profile_id": "tx-ssti-cellulitis-abscess-adult",
+      "status": "PENDING_OWNER_EXPLICIT_DECISION",
+      "title_es": "Antibiótico sistémico adyuvante tras incisión y drenaje (I+D) en absceso cutáneo simple no complicado",
+      "primary_sources": [
+        {
+          "id": "IDSA-2014-SSTI",
+          "citation": "Stevens DL et al. Practice Guidelines for the Diagnosis and Management of Skin and Soft Tissue Infections: 2014 Update by IDSA. Clin Infect Dis. 2014;59(2):e10-e52.",
+          "finding": "I+D sola en absceso cutáneo leve no complicado; reservar antibiótico con actividad anti-SARM para SIRS/signos sistémicos, inmunosupresión, abscesos múltiples, celulitis extensa o fracaso de I+D."
+        },
+        {
+          "id": "BMJ-2018-RAPID-REC-ABSCESS",
+          "citation": "Vermandere M, Aertgeerts B, Agoritsas T, et al. Antibiotics after incision and drainage for uncomplicated skin abscesses: a clinical practice guideline. BMJ. 2018;360:k243 (revisión Wang W et al. BMJ Open 2018;8:e020991; ECA Talan 2016 NEJM y Daum 2017 NEJM).",
+          "doi": "10.1136/bmj.k243",
+          "finding": "Recomendación débil/condicional (decisiones compartidas) a favor de TMP-SMX o clindamicina tras I+D: ~5 % menos fracaso terapéutico y ~6,3 % menos recurrencia (~13 % combinado), SIN reducción de sepsis ni mortalidad, con aumento de diarrea (mayor con clindamicina); recomendación fuerte de TMP-SMX o clindamicina frente a cefalosporinas."
+        },
+        {
+          "id": "CIMA-48671-50404",
+          "citation": "Septrin Forte 160/800 mg (CIMA 48671: mitad dosis ClCr 15–30, evitar <15, alergia sulfamidas) & Doxiciclina 100 mg (CIMA 50404: contraindicada embarazo/lactancia/<8 a).",
+          "finding": "Restricciones nacionales verificadas para la opción oral si se prescribe."
+        }
+      ],
+      "evidence_based_recommendation": {
+        "recommended_option": "OPCIÓN A (Recomendada) — I+D como pilar obligatorio + decisión compartida/condicional (NO prescripción antibiótica rutinaria automática) en absceso simple no complicado: omitir antibiótico por defecto en entorno de baja prevalencia de CA-MRSA o absceso pequeño drenado completamente, y habilitar TMP-SMX (preferido frente a clindamicina por menor diarrea/C. difficile, respetando ClCr/alergia/embarazo) o doxiciclina/clindamicina cuando exista celulitis circundante, comorbilidad, tamaño relevante, alta prevalencia local de CA-MRSA o preferencia informada del paciente.",
+        "rationale_es": "Integra la evidencia de los ECA posteriores a 2014 (Talan/Daum, BMJ 2018) sin sobretratar en regiones europeas con menor prevalencia de CA-MRSA que las cohortes estadounidenses (49–88 % en EE. UU.), preservando el uso prudente de antimicrobianos (WHO AWaRe) y evitando toxicidad GI/C. difficile innecesaria."
+      },
+      "alternatives_and_consequences": [
+        {
+          "option": "A — I+D obligatoria + antibiótico condicional / decisión compartida (preferir TMP-SMX o doxiciclina frente a clindamicina; nunca cefalosporina)",
+          "benefits": "Equilibra reducción modesta de recurrencia (~5–6 %) con stewardhip antimicrobiano y adaptación epidemiológica EU vs US.",
+          "risks_and_consequences": "Requiere valoración clínica del contexto local (CA-MRSA) y diálogo breve con el paciente."
+        },
+        {
+          "option": "B — IDSA 2014 estricto (I+D sola en todo absceso simple no complicado; antibiótico solo si SIRS/inmunosupresión/extenso/fracaso)",
+          "benefits": "Mínima exposición antibiótica, menor diarrea y cero riesgo de C. difficile o reacciones por sulfamidas.",
+          "risks_and_consequences": "Tasa ligeramente mayor (~5–6 %) de fracaso local o recurrencia precoz en zonas con alta carga de CA-MRSA."
+        },
+        {
+          "option": "C — Prescripción sistemática de TMP-SMX o clindamicina tras toda I+D",
+          "benefits": "Máxima tasa de curación local en cohortes de alta prevalencia de CA-MRSA.",
+          "risks_and_consequences": "Sobretratamiento en Europa, mayor tasa de diarrea/C. difficile (clindamicina) y eventos adversos renales/hiperpotasemia/cutáneos (TMP-SMX) sin beneficio en sepsis ni mortalidad."
+        }
+      ],
+      "question_yes_no_or_choice": "¿Apruebas la Opción A (I+D obligatoria + antibiótico adyuvante condicional/decisión compartida, prefiriendo TMP-SMX/doxiciclina sobre clindamicina y nunca cefalosporinas) para `tx-ssti-cellulitis-abscess-adult`? (A / B / C)."
+    },
+    {
+      "decision_id": "DEC-ASTHMA-MGSO4-OFFLABEL-01",
+      "profile_id": "tx-acute-asthma-exacerbation-adult",
+      "status": "PENDING_OWNER_EXPLICIT_DECISION",
+      "title_es": "Uso fuera de ficha técnica (off-label) de sulfato de magnesio 2 g IV en exacerbación de asma grave/refractaria",
+      "primary_sources": [
+        {
+          "id": "GINA-2026-BTS-SIGN-158",
+          "citation": "GINA 2026 Global Strategy for Asthma Management and Prevention & BTS/SIGN 158 British Guideline on the Management of Asthma.",
+          "finding": "No recomendado de rutina en todas las crisis; considerar dosis única de 2 g IV en perfusión de 20 min en exacerbación grave/riesgo vital o sin respuesta tras 1 h de tratamiento inicial (SABA + ipratropio + corticoide sistémico)."
+        },
+        {
+          "id": "CIMA-78350-23622",
+          "citation": "Sulfato de magnesio Altan / Genfarma 150 mg/mL (1,5 g/10 mL, 15 %) ES (CIMA 78350 / 23622).",
+          "finding": "§4.1 NO incluye asma aguda (indicaciones: eclampsia/preeclampsia, hipomagnesemia, torsades de pointes). Para 2 g se requieren exactamente 13,33 mL (1,33 ampollas de 1,5 g/10 mL)."
+        },
+        {
+          "id": "INFARMED-MGSO4-LABESFAL-PT",
+          "citation": "Sulfato de Magnésio Labesfal PT (INFARMED: 6 concentraciones comerciales 10 %, 20 %, 25 % y 50 %).",
+          "finding": "§4.1 sin indicación de asma; §4.3 contraindicado en ClCr < 30 mL/min, arritmias/bloqueo AV y miastenia gravis; riesgo crítico de error de cálculo 5× si no se valida concentración exacta."
+        }
+      ],
+      "evidence_based_recommendation": {
+        "recommended_option": "OPCIÓN A (Recomendada) — Mantener MgSO4 2 g IV en 20 min (dosis única) en asma grave/refractaria conforme a GINA 2026 / BTS-SIGN 158, CON etiqueta obligatoria `OFF-LABEL`, doble verificación de concentración/volumen por país (`13,33 mL` en ES `15 %`; exigir selección explícita de concentración `10/20/25/50 %` en PT) y bloqueo duro en `ClCr < 30 mL/min`, bloqueo AV/arritmia grave o miastenia gravis.",
+        "rationale_es": "Estándar internacional consolidado en asma refractaria para reducir ingresos y progresión a ventilación mecánica; el riesgo real es el error de dilución/concentración y la omisión de contraindicaciones renales/neuromusculares, ambos mitigables por contrato de seguridad."
+      },
+      "alternatives_and_consequences": [
+        {
+          "option": "A — Mantener MgSO4 2 g IV en 20 min en asma grave/refractaria con banner OFF-LABEL + validación estricta de concentración ES/PT + bloqueos §4.3",
+          "benefits": "Alinea el soporte clínico con GINA 2026 / BTS-SIGN 158 y elimina el error de volumen 1,5 g vs 2 g (ES) y 10–50 % (PT).",
+          "risks_and_consequences": "Prescripción fuera de §4.1 nacional (debe quedar documentada como uso basado en guía internacional)."
+        },
+        {
+          "option": "B — Omitir MgSO4 IV de la propuesta automática y mostrar solo recordatorio textual sin cálculo de volumen",
+          "benefits": "Evita proponer dosis off-label automatizada.",
+          "risks_and_consequences": "Pierde la barrera de seguridad contra errores de concentración (5× en PT / 13,33 mL en ES) precisamente en el escenario crítico."
+        }
+      ],
+      "question_yes_no_or_choice": "¿Autorizas la Opción A (incluir MgSO4 2 g IV en 20 min en asma grave/refractaria con aviso OFF-LABEL obligatorio, validación de concentración ES/PT y bloqueos en ClCr < 30 / BAV / miastenia)? (SÍ / NO)."
+    },
+    {
+      "decision_id": "DEC-RENAL-TAMSULOSIN-OFFLABEL-01",
+      "profile_id": "tx-renal-colic-and-uti-adult",
+      "status": "PENDING_OWNER_EXPLICIT_DECISION",
+      "title_es": "Uso fuera de ficha técnica (off-label) de tamsulosina 0,4 mg/24 h como terapia médica expulsiva (MET) en litiasis ureteral",
+      "primary_sources": [
+        {
+          "id": "EAU-UROLITHIASIS-2025-2026",
+          "citation": "EAU Guidelines on Urolithiasis (2025/2026).",
+          "finding": "Recomienda terapia médica expulsiva con alfabloqueantes en litiasis ureteral distal > 5 mm (hasta 4 semanas), advirtiendo uso off-label y efectos adversos."
+        },
+        {
+          "id": "AUA-STONES-2026",
+          "citation": "Surgical Management of Kidney and Ureteral Stones: AUA Guideline (2026), Recommendations 7–8.",
+          "url": "https://www.auanet.org/documents/Guidelines/PDF/2025%20Guidelines/Surgical%20Stones%20Unabridged%202026.pdf",
+          "finding": "Rec. 7: litiasis ureteral distal <= 10 mm -> ofrecer MET con alfabloqueantes ~30 días (Fuerte, Grado A); Rec. 8: uréter medio/proximal <= 10 mm -> condicional (Grado B). Metanálisis de 56 ECA (n=9.395) y ECA Furyk/Ye/SUSPEND/Meltzer muestran el mayor beneficio absoluto en cálculos distales de 5–10 mm y beneficio nulo/marginal en <= 5 mm."
+        },
+        {
+          "id": "CIMA-67217-INFARMED-TANSULOSINA",
+          "citation": "Tamsulosina 0,4 mg ES (CIMA 67217, May 2024) & Tansulosina Farmoz PT (INFARMED 20-04-2018).",
+          "finding": "§4.1 autorizada EXCLUSIVAMENTE para síntomas de tracto urinario inferior por HBP en varones; explícitamente NO indicada en mujeres; riesgo de hipotensión ortostática y síndrome del iris flácido intraoperatorio (IFIS); prohibidas combinaciones con dutasterida en mujeres/gestantes."
+        }
+      ],
+      "evidence_based_recommendation": {
+        "recommended_option": "OPCIÓN A (Recomendada) — Ofrecer tamsulosina 0,4 mg VO c/24 h (máx. 4 semanas) de forma SELECTIVA únicamente en litiasis ureteral distal confirmada de `5–10 mm` sin signos de alarma (`CONF-10` negativo, sin embarazo ni hipotensión ortostática grave), con etiqueta obligatoria `OFF-LABEL` (y aviso específico en mujeres), advertencia de IFIS en cirugía ocular y bloqueo duro de combinaciones con dutasterida.",
+        "rationale_es": "Resuelve la divergencia entre EAU (`> 5 mm`), AUA 2026 (`<= 10 mm`) y los grandes ECA negativos en cálculos pequeños (`<= 5 mm` tienen alta tasa de expulsión espontánea), concentrando el beneficio real en el estrato `5–10 mm` distal con todas las guardas regulatorias ES/PT."
+      },
+      "alternatives_and_consequences": [
+        {
+          "option": "A — Selectiva en litiasis ureteral distal 5–10 mm (máx. 4 sem) con etiqueta OFF-LABEL, aviso en mujeres, IFIS y bloqueo de combinaciones con dutasterida",
+          "benefits": "Alineada con la evidencia de mayor rendimiento clínico (EAU + ECA estratificados) y transparente frente a §4.1 ES/PT.",
+          "risks_and_consequences": "Exige confirmación de tamaño/localización por imagen (si no hay imagen -> no proponer automáticamente)."
+        },
+        {
+          "option": "B — Amplia según AUA 2026 (toda litiasis distal <= 10 mm, incluso <= 5 mm)",
+          "benefits": "Simplicidad y alineación literal con AUA 2026 Rec. 7.",
+          "risks_and_consequences": "Mayor prescripción off-label en cálculos <= 5 mm donde los ECA SUSPEND/Meltzer/Ye no demostraron beneficio adicional."
+        },
+        {
+          "option": "C — No proponer tamsulosina desde Urgencias (solo analgesia + derivación a Urología)",
+          "benefits": "Cero prescripción off-label desde Urgencias.",
+          "risks_and_consequences": "Se aparta de recomendaciones fuertes de EAU y AUA para cálculos distales de 5–10 mm."
+        }
+      ],
+      "question_yes_no_or_choice": "¿Apruebas la Opción A (tamsulosina 0,4 mg/24 h máx. 4 sem solo en litiasis ureteral distal confirmada de 5–10 mm, con etiqueta OFF-LABEL, aviso en mujeres, IFIS y bloqueo de combinaciones con dutasterida)? (A / B / C)."
+    },
+    {
+      "decision_id": "DEC-SYNCOPE-BRADY-THRESHOLD-01",
+      "profile_id": "tx-syncope-ed-adult",
+      "status": "PENDING_OWNER_EXPLICIT_DECISION",
+      "title_es": "Umbral de bradicardia en síncope para bloqueo de alta y coexistencia `CONF-15` (`< 40 lpm` vs. `40–50 lpm`)",
+      "primary_sources": [
+        {
+          "id": "ESC-2018-SYNCOPE",
+          "citation": "Brignole M et al. 2018 ESC Guidelines for the diagnosis and management of syncope. Eur Heart J. 2018;39(21):1883-1948 (doi:10.1093/eurheartj/ehy037).",
+          "url": "https://academic.oup.com/eurheartj/article/39/21/1883/4939241",
+          "finding": "Distingue dos niveles literales: (1) ALTO RIESGO MAYOR (red flag): bradicardia sinusal persistente `< 40 lpm` o FA lenta `< 40 lpm` o pausas sinusales `> 3 s` en vigilia en ausencia de entrenamiento físico -> ingreso/telemetría; (2) ALTO RIESGO MENOR: bradicardia sinusal leve inapropiada `40–50 lpm` o FA lenta `40–50 lpm` -> alto riesgo SOLO si la historia es compatible con síncope arrítmico."
+        },
+        {
+          "id": "ACC-AHA-HRS-2017-2018",
+          "citation": "2017 ACC/AHA/HRS Syncope Guideline (doi:10.1161/CIR.0000000000000499) & 2018 ACC/AHA/HRS Bradycardia Guideline.",
+          "finding": "Define bradicardia sinusal en adultos como `< 50 lpm` en vigilia; la evaluación de síncope exige correlacionar la bradicardia con los síntomas y excluir conducción AV anómala o fármacos frenadores."
+        }
+      ],
+      "evidence_based_recommendation": {
+        "recommended_option": "OPCIÓN A (Recomendada — Estratificada fiel a ESC 2018) — Dos escalones exactos en `tx-syncope-ed-adult` y `CONF-15`: (1) `FC < 40 lpm` (o pausas `> 3 s` o BAV 2.º Mobitz II / 3.º) = **BLOQUEO DURO de alta + telemetría/ingreso obligatorio** (Alto Riesgo Mayor ESC 2018); (2) `40 <= FC < 50 lpm` en vigilia = **bloqueo de alta directa automática + alerta de Alto Riesgo Menor** que exige telemetría/observación si historia sugestiva de síncope arrítmico, edad avanzada o uso de frenadores AV, permitiendo exención motivada por el clínico ÚNICAMENTE en deportista entrenado con síncope vasovagal inequívoco y ECG sin trastornos de conducción.",
+        "rationale_es": "Elimina la contradicción literal entre `< 40 lpm` (texto del perfil ESC 2018) y `< 50 lpm` (condición previa de `CONF-15`) sin relajar la seguridad en pacientes con disfunción sinusal incipiente (40–49 lpm) ni forzar ingresos innecesarios en jóvenes deportistas con síncope vasovagal típico (concordante con ACEP 60)."
+      },
+      "alternatives_and_consequences": [
+        {
+          "option": "A — Estratificada ESC 2018 (`< 40 lpm` bloqueo duro/ingreso; `40–49 lpm` alerta/observación salvo atleta con vasovagal inequívoco documentado)",
+          "benefits": "Fidelidad 100 % a ESC 2018 Mayor vs Menor y seguridad frente a bradicardia 40–49 lpm sintomática/farmacológica.",
+          "risks_and_consequences": "Requiere capturar explícitamente `athlete_trained` y `arrhythmic_history_suspected` en la franja 40–49 lpm."
+        },
+        {
+          "option": "B — Umbral único duro `< 50 lpm` en todo síncope",
+          "benefits": "Regla binaria simple de máxima sensibilidad.",
+          "risks_and_consequences": "Aumenta ingresos u observaciones innecesarias en adultos jóvenes deportistas con FC basal 44–49 lpm (choca con ESC 2018 y ACEP 60)."
+        },
+        {
+          "option": "C — Umbral único duro `< 40 lpm` (sin alerta operativa en 40–49 lpm)",
+          "benefits": "Evita falsos positivos en deportistas.",
+          "risks_and_consequences": "Puede pasar por alto disfunción del nodo sinusal o toxicidad por betabloqueantes/calcioantagonistas en ancianos con FC 42–48 lpm."
+        }
+      ],
+      "question_yes_no_or_choice": "¿Apruebas la Opción A (estratificación ESC 2018: `< 40 lpm` bloqueo duro + ingreso; `40–49 lpm` alerta/observación con exención médica motivada solo en atleta con vasovagal inequívoco) para `tx-syncope-ed-adult` y `CONF-15`? (A / B / C)."
+    }
+  ]
+}

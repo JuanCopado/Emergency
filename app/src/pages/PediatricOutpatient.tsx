@@ -4,7 +4,10 @@ import { formatCanonicalNumber } from '../lib/format';
 import { MAX_PATIENT_WEIGHT_KG, MIN_PATIENT_WEIGHT_KG, parsePatientWeight } from '../lib/patientWeight';
 import PediatricExport from '../pediatrics/PediatricExport';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useScopedSearchParams } from '../lib/useScopedSearchParams';
+import { useTranslation } from 'react-i18next';
+import errorCopy from './pediatricError.locales.json';
 import { calculatePediatric, findRegimen, numericInput, pediatricCatalog, regimensForDrug,
   type Calculation, type Fields, type Gate, type Regimen, type Value } from '../pediatrics/catalog';
 
@@ -62,12 +65,14 @@ function ResultDetails({ value }: { value: Fields }) {
   </>;
 }
 
-function RegimenForm({ regimen }: { regimen: Regimen }) {
+function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValues?: Record<string, string> }) {
   const ui = useClinicalUi();
-  const [values, setValues] = useState<Record<string, string>>({});
+  const [values, setValues] = useState<Record<string, string>>(initialValues ?? {});
   const [response, setResponse] = useState<Calculation>();
   const [calculation, setCalculation] = useState<Fields>();
   const [error, setError] = useState('');
+  const { i18n } = useTranslation();
+  const failure = errorCopy[i18n.resolvedLanguage as keyof typeof errorCopy] ?? errorCopy.en;
   const [busy, setBusy] = useState(false);
   const resultRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -177,7 +182,11 @@ function RegimenForm({ regimen }: { regimen: Regimen }) {
         <label className="block"><input type="checkbox" checked={values.external_verified === 'yes'} onChange={(e) => change('external_verified', e.target.checked ? 'yes' : '')} />{ui("Presentación externa al registro: ficha técnica comprobada")}</label>
       </div>}
       <button className="btn-primary" disabled={busy} type="submit">{busy ? ui("Calculando…") : ui("Comprobar y calcular")}</button>
-      {error && <p role="alert" className="rounded-xl border border-danger p-3 font-semibold text-danger">{error}</p>}
+      {error && <div role="alert" className="rounded-xl border border-danger p-3 text-danger" data-testid="pediatric-error">
+        <p className="font-semibold">{failure.lead}</p>
+        <p className="mt-1 text-sm">{failure.hint} <Link to="/drugs" className="inline-flex min-h-11 items-center font-semibold underline">{failure.link}</Link></p>
+        <p className="mt-1 text-xs font-normal text-muted">{failure.detail}: {error}</p>
+      </div>}
     </form>
     <div aria-live="polite" aria-atomic="true" className="sr-only">{response ? (response.blocked ? ui("Cálculo bloqueado. Revisa las alertas.") : ui("Resultado aritmético disponible. Requiere revisión clínica.")) : ''}</div>
     {response && <section ref={resultRef} tabIndex={-1} id="pediatric-result" className={`card p-4 space-y-3 ${response.blocked ? 'border-danger' : 'border-primary'}`} aria-label={ui("Resultado pediátrico")}>
@@ -190,9 +199,9 @@ function RegimenForm({ regimen }: { regimen: Regimen }) {
   </div>;
 }
 
-export default function PediatricOutpatient() {
+export default function PediatricOutpatient({ drugId, embedded = false, initialPatient }: { drugId?: string; embedded?: boolean; initialPatient?: Record<string, string> } = {}) {
   const ui = useClinicalUi();
-  const [params, setParams] = useSearchParams();
+  const [params, setParams] = useScopedSearchParams(embedded, drugId ? { drug: drugId } : {});
   const selected = findRegimen(params.get('regimen') || '');
   const requestedDrug = params.get('drug');
   const drug = selected && requestedDrug !== '' ? selected.drug_id
@@ -212,7 +221,7 @@ export default function PediatricOutpatient() {
   };
   const regimens = drug ? regimensForDrug(drug) : pediatricCatalog.regimens;
   return <div className="space-y-5">
-    <header><h1 className="text-2xl font-bold">{ui("Pediatría ambulatoria")}</h1>
+    <header>{embedded ? <h2 className="text-xl font-bold">{ui("Pediatría ambulatoria")}</h2> : <h1 className="text-2xl font-bold">{ui("Pediatría ambulatoria")}</h1>}
       <p className="text-sm text-muted">{ui("Contenido clínico y exportaciones canónicas en el idioma de la fuente; traducción clínica integral pendiente.")}</p>
       <p>{pediatricCatalog.inventory.regimens} {ui("regímenes ·")} {pediatricCatalog.inventory.drug_groups} {ui("fármacos o combinaciones ·")} {pediatricCatalog.inventory.diagnoses} {ui("diagnósticos. YELLOW: revisión pediátrica/farmacéutica pendiente.")}</p>
       <p>{ui("El catálogo general conserva todas las pautas; edad y peso se comprueban al calcular. Datos de referencia en el idioma de la fuente.")}</p>
@@ -223,6 +232,6 @@ export default function PediatricOutpatient() {
     <label className="block">{ui("Diagnóstico y régimen")} <select className="input" value={selected?.id || ''} onChange={(e) => changeRegimen(e.target.value)}>
         <option value="">{ui("Selecciona una pauta por indicación")}</option>{regimens.map((r) => <option key={r.id} value={r.id}>{r.drug} — {r.diagnosis} ({r.id})</option>)}
       </select></label>
-    {selected && <RegimenForm key={selected.id} regimen={selected} />}
+    {selected && <RegimenForm key={selected.id} regimen={selected} initialValues={initialPatient} />}
   </div>;
 }

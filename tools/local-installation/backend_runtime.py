@@ -20,11 +20,15 @@ import uuid
 ALLOWED_ROUTES = frozenset({
     '/api/acute-medications/catalog', '/api/acute-medications/calculate', '/api/acute-medications/export',
     '/api/clinical-scores/catalog', '/api/clinical-scores/calculate',
+    '/api/clinical-scores/formulas/catalog', '/api/clinical-scores/formulas/calculate',
     '/api/pediatric-outpatient/calculate', '/api/pediatric-outpatient/export',
     '/api/clinical-note/new', '/api/clinical-note/preflight', '/api/clinical-note/analyze',
     '/api/clinical-note/upload/prepare', '/api/clinical-note/upload/accept',
     '/api/clinical-note/therapy/catalog', '/api/clinical-note/therapy/suggest',
     '/api/clinical-note/therapy/validate', '/api/clinical-note/medication/preflight',
+    '/api/clinical-note/therapy/flow', '/api/clinical-note/therapy/preview',
+    '/api/clinical-note/therapy/tests/prepare', '/api/clinical-note/therapy/tests/calculate',
+    '/api/clinical-note/discharge/templates', '/api/clinical-note/guidelines/lifecycle', '/api/clinical-note/alerts/registry',
     '/api/clinical-note/export',
 })
 MAX_INPUT = 26_165_824  # Canonical 12 MiB binary upload plus base64/metadata envelope.

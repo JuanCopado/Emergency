@@ -1,0 +1,70 @@
+{
+  "es": {
+    "title": "Plantillas individualizables (solo líneas respaldadas por el canon)",
+    "lead": "Elija las líneas que correspondan a este paciente. Se añaden al texto sin sobrescribir lo escrito. Dosis, duración, producto y cita nunca se rellenan: quedan entre corchetes para que usted los decida.",
+    "load": "Cargar plantillas verificadas",
+    "loading": "Cargando…",
+    "failed": "No se pudieron cargar las plantillas. Escriba las instrucciones manualmente.",
+    "suggested": "sugerida por el diagnóstico del plan",
+    "excluded": "{{count}} línea(s) de esta plantilla no se muestran porque su texto no consta en el canon aprobado.",
+    "placeholders": "Complete o elimine cada texto entre corchetes [ ] antes de exportar el documento del paciente.",
+    "insert": "Añadir las líneas seleccionadas",
+    "fields": {
+      "instructions": "Instrucciones",
+      "follow_up": "Seguimiento",
+      "warning_signs": "Signos de alarma"
+    },
+    "mismatch": "Hay líneas de una plantilla que no corresponde al diagnóstico del plan validado: compruebe que las instrucciones se ajustan a este paciente antes de insertarlas."
+  },
+  "en": {
+    "title": "Individualisable templates (only lines backed by the canon)",
+    "lead": "Pick the lines that apply to this patient. They are appended without overwriting what is written. Dose, duration, product and appointment are never filled in: they stay in brackets for you to decide.",
+    "load": "Load verified templates",
+    "loading": "Loading…",
+    "failed": "The templates could not be loaded. Write the instructions manually.",
+    "suggested": "suggested by the plan diagnosis",
+    "excluded": "{{count}} line(s) of this template are not shown because their text is not in the approved canon.",
+    "placeholders": "Complete or remove every bracketed text [ ] before exporting the patient document.",
+    "insert": "Add the selected lines",
+    "fields": {
+      "instructions": "Instructions",
+      "follow_up": "Follow-up",
+      "warning_signs": "Warning signs"
+    },
+    "mismatch": "Some lines come from a template that does not match the diagnosis of the validated plan: check that the instructions fit this patient before inserting them."
+  },
+  "pt": {
+    "title": "Modelos individualizáveis (só linhas apoiadas pelo cânone)",
+    "lead": "Escolha as linhas que se aplicam a este doente. São acrescentadas sem sobrescrever o que foi escrito. Dose, duração, produto e marcação nunca são preenchidos: ficam entre parênteses retos para o médico decidir.",
+    "load": "Carregar modelos verificados",
+    "loading": "A carregar…",
+    "failed": "Não foi possível carregar os modelos. Escreva as instruções manualmente.",
+    "suggested": "sugerido pelo diagnóstico do plano",
+    "excluded": "{{count}} linha(s) deste modelo não se mostram porque o seu texto não consta do cânone aprovado.",
+    "placeholders": "Complete ou elimine cada texto entre parênteses retos [ ] antes de exportar o documento do doente.",
+    "insert": "Acrescentar as linhas selecionadas",
+    "fields": {
+      "instructions": "Instruções",
+      "follow_up": "Seguimento",
+      "warning_signs": "Sinais de alarme"
+    },
+    "mismatch": "Há linhas de um modelo que não corresponde ao diagnóstico do plano validado: confirme que as instruções se adequam a este doente antes de as inserir."
+  },
+  "zh": {
+    "title": "可个体化的模板（仅含规范支持的条目）",
+    "lead": "请选择适用于该患者的条目。它们会追加到文本中，不覆盖已写内容。剂量、疗程、产品和预约绝不自动填写：以方括号保留，由您决定。",
+    "load": "加载已核实的模板",
+    "loading": "加载中…",
+    "failed": "无法加载模板。请手动填写须知。",
+    "suggested": "由方案诊断推荐",
+    "excluded": "此模板有 {{count}} 条未显示，因其文字不在已批准的规范中。",
+    "placeholders": "导出患者文件前，请补全或删除每处方括号 [ ] 内的文字。",
+    "insert": "添加所选条目",
+    "fields": {
+      "instructions": "须知",
+      "follow_up": "随访",
+      "warning_signs": "警示症状"
+    },
+    "mismatch": "所选部分行来自与已验证方案诊断不符的模板：插入前请确认这些说明适合该患者。"
+  }
+}

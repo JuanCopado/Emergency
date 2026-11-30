@@ -1,0 +1,162 @@
+"""Review-only validation of the discharge matrix and of the coexistence/alerts closure (pack 2026-11-30). Nothing is activated.
+
+Both files are candidates from Gemini (self-review). This module only checks that they are internally consistent, that they
+agree with the candidate profiles and the repository registries, and reports what is new; it emits no alert and edits no registry.
+"""
+import json
+from pathlib import Path
+
+from alert_taxonomy import kinds_for_category
+from profile_integration_readiness import CANDIDATES_V5, CANDIDATE_FILES_V5, CANDIDATES_V6, CANDIDATE_FILES_V6
+
+ROOT = Path(__file__).resolve().parents[1]
+PACK = ROOT / "references/closure-pack-20261130"
+ALERT_REGISTRY = ROOT / "references/safety-alert-rules-v4.json"
+COEXISTENCE = ROOT / "references/coexistence-rules.json"
+DISCHARGE_FIELDS = ("tratamiento_domiciliario", "cuidados_y_recomendaciones", "seguimiento", "signos_de_alarma", "criterios_de_reconsulta")
+
+
+def _json(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def discharge_matrix_report(directory=CANDIDATES_V5, files=CANDIDATE_FILES_V5):
+    matrix = _json(PACK / "individualized_discharge_matrix_11_profiles_v1.json")
+    problems = []
+    inv = matrix["global_invariants"]
+    if inv.get("automatic_discharge_allowed") is not False or inv.get("iv_to_home_promotion_allowed") is not False:
+        problems.append("GLOBAL_DISCHARGE_GUARD_CHANGED")
+    if matrix.get("runtime_allowed_in_pr152") is not False:
+        problems.append("RUNTIME_FLAG_NOT_FALSE")
+    rows = {row["profile_id"]: row for row in matrix["profiles"]}
+    expected = {pid for pid, _ in files}
+    if set(rows) != expected:
+        problems.append("PROFILE_SET_MISMATCH")
+    per_profile = []
+    for pid, filename in files:
+        row = rows.get(pid)
+        if row is None:
+            continue
+        profile = _json(Path(directory) / filename)
+        item = {"profile_id": pid, "outpatient": row["direct_ed_discharge_allowed"], "problems": []}
+        if row.get("profile_file") != filename:
+            item["problems"].append("MATRIX_POINTS_TO_ANOTHER_PROFILE_VERSION")
+        if row.get("automatic_discharge_allowed") is not False or row.get("iv_to_home_promotion_allowed") is not False:
+            item["problems"].append("ROW_DISCHARGE_GUARD_CHANGED")
+        payload = row.get("discharge_payload") or {}
+        profile_block = profile.get("discharge_patient_instructions", {})
+        if row["direct_ed_discharge_allowed"]:
+            if not payload:
+                item["problems"].append("OUTPATIENT_WITHOUT_PAYLOAD")
+            else:
+                for field in DISCHARGE_FIELDS:
+                    if payload.get(field) != profile_block.get(field):
+                        item["problems"].append("PAYLOAD_DIFFERS_FROM_PROFILE:" + field)
+        elif payload.get("direct_ed_discharge_allowed") is not False or not str(payload.get("template_id", "")).startswith("NOT_APPLICABLE"):
+            item["problems"].append("INPATIENT_ONLY_PAYLOAD_NOT_MARKED_NOT_APPLICABLE")
+        per_profile.append(item)
+    outpatient = sum(1 for r in rows.values() if r["direct_ed_discharge_allowed"])
+    if (outpatient, len(rows) - outpatient) != (inv.get("outpatient_capable_profiles_count"), inv.get("inpatient_transfer_only_profiles_count")):
+        problems.append("OUTPATIENT_COUNTS_DISAGREE")
+    return {"problems": problems, "profiles": per_profile, "outpatient": outpatient, "inpatient_only": len(rows) - outpatient}
+
+
+def alerts_closure_report(closure_file="coexistence_and_alerts_primary_evidence_closure_v4.json"):
+    closure = _json(PACK / closure_file)
+    problems = []
+    if closure.get("runtime_allowed_in_pr152") is not False or closure.get("new_rule_activations_authorized") != 0:
+        problems.append("ACTIVATION_AUTHORIZED")
+    registry_ids = {r["rule_id"] for r in _json(ALERT_REGISTRY)["rules"]}
+    conflict_ids = {r["conflict_id"] for r in _json(COEXISTENCE)["rules"]}
+    refs = closure["references"]
+    kinds = {}
+    for rule_id, rule in refs.items():
+        if rule.get("runtime_allowed_in_pr152") is not False:
+            problems.append("RUNTIME_NOT_FALSE:" + rule_id)
+        if not rule.get("missing_data_policy"):
+            problems.append("NO_MISSING_DATA_POLICY:" + rule_id)
+        if not rule.get("sources"):
+            problems.append("NO_SOURCES:" + rule_id)
+        kinds[rule_id] = list(kinds_for_category(rule["category"]))
+    extra = closure["additional_pending_alerts_completed_from_cima_audit"]
+    for alert in extra:
+        if alert.get("runtime_allowed_in_pr152") is not False:
+            problems.append("RUNTIME_NOT_FALSE:" + alert["alert_id"])
+    closed = closure["canonical_backed_coexistence_rules_closed"]
+    return {"problems": problems, "references": len(refs), "already_in_alert_registry": sorted(set(refs) & registry_ids),
+            "new_candidates": sorted(set(refs) - registry_ids), "kinds": kinds, "additional_alerts": [a["alert_id"] for a in extra],
+            "coexistence_closed_ids": [c["id"] for c in closed], "coexistence_closed_not_in_repo": sorted(c["id"] for c in closed if c["id"] not in conflict_ids)}
+
+
+def discharge_for_treatment(profile_id, plan_digest, country_code=None):
+    """Review-only connection of the individualised discharge payload to a reviewed treatment version.
+
+    The payload is bound to the digest of the plan the physician reviewed; the emergency number follows the declared country and
+    is never guessed. It returns a document candidate, never a discharge decision: automatic_discharge_allowed stays False and an
+    inpatient-only profile returns its hand-over block marked not applicable. Nothing here is called by a route.
+    """
+    from intl_profile_case_resolvers import localize_emergency_text
+    matrix = _json(PACK / "individualized_discharge_matrix_11_profiles_v1.json")
+    row = next((r for r in matrix["profiles"] if r["profile_id"] == profile_id), None)
+    if row is None:
+        raise ValueError("unknown profile")
+    if not isinstance(plan_digest, str) or len(plan_digest) != 64 or any(c not in "0123456789abcdef" for c in plan_digest):
+        raise ValueError("plan_digest must be the lowercase sha256 of the reviewed plan")
+    payload = json.loads(localize_emergency_text(json.dumps(row["discharge_payload"], ensure_ascii=False), country_code))
+    return {"profile_id": profile_id, "bound_plan_digest": plan_digest, "country_code": country_code, "review_only": True,
+            "direct_ed_discharge_allowed": row["direct_ed_discharge_allowed"], "automatic_discharge_allowed": False,
+            "iv_to_home_promotion_allowed": False, "payload": payload, "physician_decides_discharge": True}
+
+
+# ---- contrast of the five additional alerts and the four closed coexistence rules with the repository canon (English text) ----
+_CANON_FILES = ("clinical/modules/*.md", "app/src/clinical-guides/*.json", "app/src/data/drugs.json")
+# Tokens are the product-specific facts each rule asserts. A rule is canon_backed only when every token is in the canon; otherwise
+# the evidence is the product label alone and the rule stays review-only (activation needs the canon sentence first).
+_ALERT_TOKENS = {
+    "ALR-SALBUTAMOL-BENZALKONIUM-HYPOKALEMIA": ("benzalkonium", "salbutamol", "hypokal", "lactic acidosis"),
+    "ALR-IPRATROPIUM-GLAUCOMA-AND-MONOTHERAPY": ("ipratropium", "glaucoma"),
+    "ALR-LEVOFLOXACIN-TENDON-EPILEPSY-RENAL-MYOCLONUS": ("levofloxacin", "tendon", "epilep", "myoclon"),
+    "ALR-METOPROLOL-BELOKEN-AMI-AND-DIGOXIN-EXCIPIENTS": ("metoprolol", "digoxin", "excipient", "sorbitol"),
+    "ALR-PREDNISONE-DIVISIBILITY-AND-PPT": ("prednisone", "scored", "divisib"),
+}
+_CONF_TOKENS = {"CONF-04-BRADYCARDIA-ISO-PLUS-ACS-ARRHYTHMIA": ("isoprenaline", "bradycardia", "arrhythmia"),
+                "CONF-08-GLOBAL-SUBSTANCE-DEDUPLICATION": ("deduplicat", "same active substance")}
+
+
+def _canon_texts():
+    import glob
+    texts = {}
+    for pattern in _CANON_FILES:
+        for path in glob.glob(str(ROOT.parent / pattern)):
+            texts[Path(path).name] = Path(path).read_text(encoding="utf-8", errors="ignore").lower()
+    return texts
+
+
+def canon_contrast():
+    texts = _canon_texts()
+
+    def where(token):
+        return sorted(name for name, text in texts.items() if token in text)
+
+    alerts = {}
+    for rule_id, tokens in _ALERT_TOKENS.items():
+        found = {token: where(token) for token in tokens}
+        same_file = set.intersection(*(set(v) for v in found.values())) if all(found.values()) else set()
+        # All the tokens must sit in one canonical file: the same words scattered over unrelated modules are not the rule.
+        alerts[rule_id] = {"tokens_missing_in_canon": [t for t, v in found.items() if not v], "files_with_all_tokens": sorted(same_file),
+                           "status": "canon_backed" if same_file else "label_evidence_only_not_canon_backed"}
+    coexistence = {}
+    registry = {r["conflict_id"]: r for r in _json(COEXISTENCE)["rules"]}
+    for rule_id in ("CONF-04-BRADYCARDIA-ISO-PLUS-ACS-ARRHYTHMIA", "CONF-05-DKA-HHS-INSULIN-PLUS-HYPOKALEMIA",
+                    "CONF-07-HYPERTENSIVE-IV-PLUS-BRADYCARDIA-OR-ASTHMA", "CONF-08-GLOBAL-SUBSTANCE-DEDUPLICATION"):
+        repo = registry[rule_id]["activation"]
+        entry = {"repository_activation": repo}
+        if rule_id in _CONF_TOKENS:
+            missing = [t for t in _CONF_TOKENS[rule_id] if not where(t)]
+            entry["tokens_missing_in_canon"] = missing
+            entry["status"] = "anchor_outside_repository" if rule_id.startswith("CONF-08") else (
+                "partially_in_canon_not_activated" if missing or repo == "isolated" else "canon_backed")
+        else:
+            entry["status"] = "already_active_in_repository"
+        coexistence[rule_id] = entry
+    return {"alerts": alerts, "coexistence": coexistence}

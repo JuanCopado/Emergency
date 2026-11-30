@@ -1,0 +1,477 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T11:15:00Z",
+  "pr_reference": "PR152 / 7bb4924a (CI 20/20 PASS)",
+  "priority_batch": "PRIORITY_2_ASTHMA_AND_COPD",
+  "profile_id": "tx-acute-asthma-exacerbation-adult",
+  "discharge_template_id": "disch-asthma-exacerbation-adult",
+  "display_name_es": "Exacerbación aguda de asma — adulto y adolescente >= 12 años",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "self_review_disclosure": "Perfil estructurado y contrastado con fuentes primarias por Gemini; NO constituye validación clínica independiente humana ni activa runtime sin adjudicación.",
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Vigilancia de deterioro agudo (SpO2 Escala 1 salvo hipercapnia autorizada)"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Verificación renal previa a sulfato de magnesio IV (contraindicación Labesfal PT < 30 mL/min)"
+    },
+    {
+      "id": "pao2-fio2",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Interpretación gasométrica arterial en crisis grave"
+    },
+    {
+      "id": "anion-gap",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Evaluación de acidosis láctica por SABA a dosis altas"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "GINA-2026",
+      "citation": "Global Initiative for Asthma. Global Strategy for Asthma Management and Prevention (2026 Strategy Report, May 2026).",
+      "url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf"
+    },
+    {
+      "id": "BTS-SIGN-158",
+      "citation": "BTS/SIGN British Guideline on the Management of Asthma (SIGN 158)."
+    },
+    {
+      "id": "CIMA-53010",
+      "product": "Ventolin 100 µg/inhalación pMDI ES (HFA 134a; máx habitual ambulatorio 800 µg/24 h; rescate urgencias con cámara)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/53010/FichaTecnica_53010.html"
+    },
+    {
+      "id": "CIMA-55147",
+      "product": "Ventolin 5 mg/mL solución para nebulizador ES (contiene 0,1 mg/mL cloruro de benzalconio; caducidad 1 mes abierto)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/55147/FichaTecnica_55147.html"
+    },
+    {
+      "id": "INFARMED-8507616-PT",
+      "product": "Ventilan 5 mg/mL solução para inalação por nebulização PT (aprovado 30-06-2023; 0,2 mg/mL cloreto de benzalcónio; pipeta 0,25/0,5 mL; advertencia hipopotasemia y cetoacidosis)",
+      "url": "https://cdn-shopkit.com/usercontent/plataforma-de-pedidos/media/files/1320d1f-114208-salbutamol-ventilan-5-mgml.pdf"
+    },
+    {
+      "id": "CIMA-54674",
+      "product": "Atrovent 20 µg/inhalación pMDI ES (rev. 04/2020; 21 µg monohidrato = 20 µg anhidro; 8 mg etanol/puls; HFA 134a)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/54674/FichaTecnica_54674.html"
+    },
+    {
+      "id": "CIMA-61184-61185",
+      "product": "Atrovent Monodosis 500 µg/2 mL y 250 µg/2 mL ES (no monofármaco inicial; riesgo glaucoma ángulo estrecho con betamiméticos)",
+      "url": "https://cima.aemps.es/cima/pdfs/es/ft/61184/FichaTecnica_61184.html.pdf"
+    },
+    {
+      "id": "CIMA-57819-70164",
+      "product": "Dacortin 30 mg / Prednisona Pensa 5/10/30 mg ES (§3: 10 mg NO divisible en mitades iguales; §4.4 hiperglucemia/PPT/perforación)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/57819/FT_57819.html"
+    },
+    {
+      "id": "INFARMED-LEPICORTINOLO-PT",
+      "product": "Lepicortinolo 20 mg comprimidos PT (prednisolona base; aprovado 22-04-2022; Reg. 9507343/9507376; 270,90 mg lactosa/comp.; <23 mg Na+)",
+      "url": "https://cdn-shopkit.com/usercontent/plataforma-de-pedidos/media/files/0ab546f-113158-prednisolona-lepicortinolo-comprimido-20-mg.pdf"
+    },
+    {
+      "id": "CIMA-28824-52105-86292",
+      "product": "Actocortina 75 mg (antes 100 mg: 74,53 mg hidrocortisona base = 100 mg fosfato sódico) vs Hidrocortisona Lorien 100 mg (86292: 100 mg base = 133,7 mg succinato sódico) — Nota GEDEFO-SEFH/AEMPS",
+      "url": "https://cima.aemps.es/cima/dochtml/p/28824/Prospecto_28824.html"
+    },
+    {
+      "id": "INFARMED-SOLUCORTEF-PT",
+      "product": "Solu-Cortef 100 mg/2 mL PT (Pfizer; succinato sódico equiv. 100 mg hidrocortisona base)",
+      "url": "https://labeling.pfizer.com/ShowLabeling.aspx?id=4814"
+    },
+    {
+      "id": "CIMA-53203",
+      "product": "Solu-Moderín 125/500/1000 mg ES (metilprednisolona succinato; disolvente API sin alcohol bencílico; 58,3 mg Na+/500 mg)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/53203/FichaTecnica_53203.html"
+    },
+    {
+      "id": "INFARMED-SOLUMEDROL-PT",
+      "product": "Solu-Medrol 40/125/500/1000/2000 mg PT (Pfizer; viales >=500 mg contienen 9,45 mg/mL alcohol bencílico en disolvente; 40/125 mg sin alcohol bencílico)",
+      "url": "https://labeling.pfizer.com/ShowLabeling.aspx?id=4815"
+    },
+    {
+      "id": "CIMA-78350-23622",
+      "product": "Sulfato de magnesio Altan / Sulmetin Simple 150 mg/mL (15%, 1,5 g/10 mL) ES (off-label en asma; 2 g = 13,33 mL)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/78350/FT_78350.html"
+    },
+    {
+      "id": "INFARMED-MGSO4-LABESFAL-PT",
+      "product": "Sulfato de Magnésio Labesfal PT (aprovado 16-03-2018; 6 concentraciones comerciales: 10%, 20%, 25%, 50%; §4.3 contraindicado arritmias, IAM y ClCr <30 mL/min/1,73 m²)",
+      "url": "https://cdn-shopkit.com/usercontent/plataforma-de-pedidos/media/files/0460473-121434-sulfato-magnesio-20.pdf"
+    },
+    {
+      "id": "NAEPP-EPR3-2020",
+      "citation": "NIH/NHLBI NAEPP Asthma Management Guidelines (acute exacerbation SABA, ipratropium in severe, systemic corticosteroids, IV MgSO4 2 g in severe refractory)."
+    }
+  ],
+  "required_inputs": [
+    "anaphylaxis_excluded (CRÍTICO: si sospecha anafilaxia -> adrenalina IM inmediata primero)",
+    "severity_tier (mild | moderate | severe | life_threatening)",
+    "spo2_room_air_percent (advertir posible sobreestimación de pulsioximetría en piel oscura — GINA 2026)",
+    "respiratory_rate_min",
+    "heart_rate_bpm",
+    "pef_or_fev1_percent_predicted_or_personal_best (NO forzar espirometría si riesgo vital)",
+    "ability_to_speak_and_mental_status",
+    "hypercapnia_risk_present",
+    "oral_intake_feasible",
+    "age_years (distinguir adulto vs adolescente 12–17 años)",
+    "weight_kg (si adolescente para prednisolona 1 mg/kg)",
+    "renal_function_crcl_and_cardiac_arrhythmia_status (si MgSO4 IV)",
+    "diabetes_status_and_baseline_potassium",
+    "current_medications (especialmente betabloqueantes, ICS/ICS-formoterol, fluoroquinolonas, digoxina, diuréticos)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "Descartar anafilaxia asociada de inmediato (urticaria, angioedema, hipotensión, exposición alergénica -> ruta canónica `anaphylaxis`, adrenalina IM sin demora).",
+      "Identificar signos de RIESGO VITAL: tórax silente, cianosis, agotamiento, confusión/somnolencia, bradicardia o hipotensión -> activar UCI/Anestesia mientras se inicia tratamiento completo.",
+      "Oxigenoterapia titulada para objetivo **SpO2 92–95 %** en adultos (GINA 2026; **88–92 %** si riesgo de hipercapnia). En riesgo vital iniciar O2 de alto flujo con mascarilla reservorio y titular según respuesta. Advertir posible sobreestimación de SpO2 por pulsioximetría en fototipos oscuros (GINA 2026).",
+      "PROHIBIDO administrar sedantes/ansiolíticos en respiración espontánea (`CONTRA-ASTHMA-SEDATIVES-AND-NONSELECTIVE-BB`). No administrar antibióticos rutinarios sin evidencia de infección bacteriana, ni aminofilina IV, ni salbutamol IV de rutina, ni magnesio nebulizado (GINA 2026)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "asthma-mild",
+        "eligibility": "Crisis leve (habla en frases completas, prefiere estar sentado, no agitado, FR aumentada sin tiraje marcado, SpO2 >=92 % aire ambiente, PEF/FEV1 >70 %)",
+        "medications": [
+          {
+            "drug": "salbutamol_pmdi_spacer",
+            "regimen": "Salbutamol `100 µg/pulsación`: **4 pulsaciones** con pMDI + cámara espaciadora (1 pulsación cada vez, agitar antes de cada pulsación); repetible una vez a los 30–60 min si precisa (alternativa GINA 2026 si en vía MART: budesonida-formoterol 200/6 µg 2 inhalaciones).",
+            "preparation_es_pt": "ES: `Ventolin 100 µg` (`CIMA 53010`, HFA 134a). PT: `Ventilan 100 µg`."
+          },
+          {
+            "drug": "systemic_steroid_conditional",
+            "condition": "Solo si ausencia de mejoría sostenida, si la crisis comenzó tomando corticoide oral o antecedente de crisis que requirieron corticoide oral.",
+            "regimen": "Prednisona/prednisolona `40–50 mg/día VO × 5–7 días` (adolescente 12–17 a: `1 mg/kg/día`, máx `50 mg`, × `3–5 días`)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "asthma-moderate",
+        "eligibility": "Crisis moderada (habla en frases cortas, uso de musculatura accesoria, SpO2 >=92 % aire ambiente, PEF/FEV1 50–70 %)",
+        "medications": [
+          {
+            "drug": "salbutamol_plus_ipratropium",
+            "regimen": "pMDI + cámara: salbutamol `4–6 pulsaciones` (`100 µg/puls`) + bromuro de ipratropio `4 pulsaciones` (`20 µg/puls`), O nebulizado: salbutamol `2,5 mg` (`0,5 mL` de `5 mg/mL` + SF hasta 4 mL) + ipratropio `0,25–0,5 mg`; repetible cada 20–30 min hasta 3 veces en la 1.ª hora.",
+            "preparation_es_pt": "ES: `Ventolin 5 mg/mL` (`CIMA 55147`: 0,1 mg/mL benzalconio) + `Atrovent Monodosis` (`CIMA 61185` 250 µg / `61184` 500 µg) o pMDI (`CIMA 53010` + `54674`). PT: `Ventilan 5 mg/mL` (`INFARMED 8507616`: 0,2 mg/mL benzalconio; pipeta graduada `0,5 mL` = `2,5 mg`)."
+          },
+          {
+            "drug": "systemic_corticosteroid_within_1h",
+            "regimen": "Administrar en la 1.ª hora: Prednisona/prednisolona **`40–50 mg` VO dosis única diaria durante `5–7 días`** sin pauta descendente (adolescente: `1 mg/kg/d`, máx `50 mg`, × `3–5 días`).",
+            "preparation_es_pt": "ES: `Dacortin 30 mg` (`CIMA 57819`) o `Prednisona Pensa 30 mg / 5 mg` (`CIMA 70164`; ATENCIÓN §3: comprimido `10 mg` NO divisible en mitades iguales; para `45 mg` usar `1,5 comp. de 30 mg` o `30 + 3×5 mg`). PT: `Lepicortinolo 20 mg` (`INFARMED 9507343`: 2 comp. = `40 mg`; `270,9 mg` lactosa/comp.)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "asthma-severe-or-life-threatening",
+        "eligibility": "Crisis grave o riesgo vital (incapacidad de hablar/beber/tumbarse, SpO2 <92 % aire ambiente, FR >30 rpm, PEF/FEV1 <50 %, tórax silente, cianosis, confusión/somnolencia)",
+        "medications": [
+          {
+            "drug": "salbutamol_plus_ipratropium_high_intensity",
+            "regimen": "Nebulizado impulsado por O2 (`6–8 L/min`): salbutamol **`5 mg`** (`1 mL` de `5 mg/mL` + SF hasta 4–5 mL) + bromuro de ipratropio **`500 µg` (`0,5 mg`)** (`Atrovent Monodosis 500 µg/2 mL`, `CIMA 61184`), cada 20 min durante la 1.ª hora (o continuo en riesgo vital). Alternativa pMDI+cámara si tolera en grave sin riesgo vital: salbutamol `6–10 pulsaciones` + ipratropio `4–8 pulsaciones` cada 20 min × 1 h.",
+            "preparation_es_pt": "Nunca inyectar ni deglutir solución nebulizadora (`CIMA 55147` / `INFARMED 8507616`). Evitar contacto ocular con nebulización de ipratropio (riesgo de glaucoma agudo de ángulo estrecho con betamiméticos, `CIMA 61184`)."
+          },
+          {
+            "drug": "systemic_corticosteroid_po_or_iv",
+            "regimen": "Preferir VO (`prednisona/prednisolona 40–50 mg`) si deglución segura; si vómitos, distrés extremo o incapacidad oral -> vía IV: **Hidrocortisona `100 mg` base IV** (repetible c/6 h si persiste imposibilidad oral) O **Metilprednisolona `40–80 mg` IV**.",
+            "preparation_es_pt_critical_guards": [
+              "ALERTA SAL/BASE HIDROCORTISONA ES: `Actocortina 75 mg` (`CIMA 28824`, antes llamada Actocortina 100 mg) contiene SOLO **`74,53 mg` de hidrocortisona base** (`= 100 mg` fosfato sódico), mientras `Hidrocortisona Lorien 100 mg` (`CIMA 86292`) y `Solu-Cortef 100 mg/2 mL` PT (Pfizer) contienen **`100 mg` de hidrocortisona base** (`= 133,7 mg` succinato sódico). Verificar etiqueta exacta del vial.",
+              "ALERTA EXCIPIENTE METILPREDNISOLONA ES vs PT: `Solu-Moderín` ES (`CIMA 53203`: `125/500/1000 mg`, API sin alcohol bencílico, `58,3 mg Na+`/500 mg; diluir en SG 5 % o SF) vs `Solu-Medrol` PT (Pfizer: usar viales `40 mg/1 mL` o `125 mg/2 mL` sin alcohol bencílico; los viales `>=500 mg` contienen `9,45 mg/mL` alcohol bencílico)."
+            ]
+          },
+          {
+            "drug": "magnesium_sulfate_iv",
+            "condition": "Crisis grave/riesgo vital o mala respuesta tras la 1.ª hora (PEF/FEV1 <50 % o SpO2 <92 % persistente). Uso OFF-LABEL respecto a §4.1 ES/PT.",
+            "regimen": "Dosis única de **`2 g` (`8 mmol`) IV** diluidos en `50–100 mL` de SF 0,9 % o SG 5 % en perfusión lenta durante **20 minutos** (GINA 2026).",
+            "preparation_es_pt_critical_concentration_table": [
+              "ESPAÑA (`CIMA 78350` Altan / `23622` Sulmetin): ampolla **`15 %` (`150 mg/mL`, `1,5 g / 10 mL`)** -> `2 g` = **`13,33 mL`** (`1,33` ampollas). PROHIBIDO cargar «1 ampolla» (`1,5 g`) o «2 ampollas» (`3 g`) por error.",
+              "PORTUGAL (`Sulfato de Magnésio Labesfal`, INFARMED `16-03-2018` — 6 concentraciones comerciales): confirmar concentración impresa en la ampolla -> `10 %` (`2000 mg/20 mL` = `20 mL` [1 ampolla]); `20 %` (`4000 mg/20 mL`, Reg. `3258191` = `10 mL` [0,5 ampolla]); `25 %` (`2500 mg/10 mL` = `8 mL`); `50 %` (`10000 mg/20 mL` = `4 mL`, ALTO RIESGO).",
+              "Estabilidad y antídoto: dilución al 2 % en SF o SG 5 % estable 24 h (`CIMA 78350`); antídoto inmediato de toxicidad/depresión respiratoria: gluconato cálcico `1 g IV` lento. Contraindicación §4.3 PT Labesfal: arritmias cardiacas, IAM e insuficiencia renal grave (`ClCr < 30 mL/min/1,73 m²`); precaución extrema en digitalizados y bloqueo de conducción."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-09-ASTHMA-COPD-PLUS-AF-RVR",
+        "resolution": "En asma aguda con FA RVR estable (FEVI >40 % sin WPW) evitar betabloqueantes no cardioselectivos; vigilar hipopotasemia y taquicardia por SABA a dosis altas."
+      },
+      {
+        "id": "CONTRA-ASTHMA-SEDATIVES-AND-NONSELECTIVE-BB",
+        "resolution": "Bloqueo duro de sedantes fuera de secuencia rápida de intubación y bloqueo de betabloqueantes no cardioselectivos."
+      },
+      {
+        "id": "INTER-STEROIDS-HYPERGLYCEMIA-INSULIN",
+        "resolution": "No omitir corticoide sistémico indicado por diabetes: monitorizar glucemia capilar (y cetonas si DM1/SABA alto por alerta cetoacidosis de `Ventilan PT`); evitar fluoroquinolonas concomitantes por riesgo de rotura tendinosa (`CIMA 75614`)."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-SALBUTAMOL-BENZALKONIUM-HYPOKALEMIA",
+        "resolution": "Cloruro de benzalconio presente en solución nebulizadora (`0,1 mg/mL` ES `CIMA 55147`; `0,2 mg/mL` PT `Ventilan 8507616`): riesgo de broncoespasmo paradójico; monitorizar K+ sérico (hipopotasemia potenciada por corticoides/diuréticos/hipoxia) y lactato."
+      },
+      {
+        "id": "ALR-IPRATROPIUM-GLAUCOMA-AND-MONOTHERAPY",
+        "resolution": "No usar como monofármaco inicial en broncoespasmo agudo; ajustar mascarilla para proteger ojos (glaucoma agudo de ángulo estrecho); precaución en HBP (`CIMA 61184/54674`)."
+      },
+      {
+        "id": "ALR-PREDNISONE-DIVISIBILITY-AND-PPT",
+        "resolution": "`Prednisona Pensa 10 mg` no divide en mitades iguales (`CIMA 70164`); vigilar PPT en hipertiroidismo + hipopotasemia y perforación en colitis ulcerosa grave (`CIMA 57819`)."
+      },
+      {
+        "id": "ALR-MGSO4-CONCENTRATION-AND-RENAL",
+        "resolution": "Exigir concentración explícita de la ampolla antes de calcular mL (ES 15 % = 13,33 mL vs PT 10/20/25/50 %); verificar `cockcroft-gault` y arritmias (`Labesfal PT §4.3`)."
+      },
+      {
+        "id": "ALR-HYDROCORTISONE-SALT-BASE-ES-PT",
+        "resolution": "Diferenciar `Actocortina 75 mg` (`74,53 mg` base) de `Hidrocortisona Lorien 100 mg` / `Solu-Cortef 100 mg` (`100 mg` base); evitar viales `Solu-Medrol >=500 mg` PT con alcohol bencílico en poblaciones vulnerables."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "SpO2 continua (92–95 %), FR, FC, PA, trabajo respiratorio, auscultación y PEF/FEV1 al menos cada hora; K+ sérico, glucemia y lactato si dosis altas de SABA; gasometría arterial si SpO2 <92 %, PEF <50 % o mala respuesta (PaCO2 normal o en ascenso = signo grave de agotamiento)."
+    ],
+    "reassessment": [
+      "Reevaluación formal obligatoria a la 1.ª hora y horaria posterior.",
+      "Si deterioro, agotamiento o PaCO2 en ascenso: activar UCI/Anestesia precozmente para soporte ventilatorio/vía aérea experta.",
+      "No dar de alta antes de 1–2 horas tras el último salbutamol con criterios leves mantenidos."
+    ],
+    "disposition": {
+      "home_discharge": "Cumple TODOS: criterios leves mantenidos >=1–2 h tras último salbutamol, SpO2 >=92 % aire ambiente, PEF/FEV1 >70 % previsto/mejor personal, terapia con ICS iniciada o ajustada, plan escrito revisado y soporte domiciliario adecuado.",
+      "inpatient_ward": "SpO2 <92 % aire ambiente, necesidad de SABA más frecuente que cada 1–2 h, disnea persistente 4–6 h tras corticoide sistémico, PEF/FEV1 <60 % a la 1.ª h, antecedente de UCI/asma de riesgo vital o barreras de adherencia/seguimiento.",
+      "icu": "Riesgo vital, tórax silente, alteración del nivel de consciencia, PaCO2 normal/alta con acidosis o fracaso del tratamiento inicial.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "disch-asthma-exacerbation-adult",
+    "tratamiento_domiciliario": [
+      "Completar el ciclo de corticoide oral prescrito en el plan validado (habitualmente prednisona o prednisolona 40–50 mg una vez al día por la mañana durante 5–7 días en adultos; 3–5 días en adolescentes; no suspender antes ni requiere descenso progresivo en ciclos cortos).",
+      "Iniciar o continuar OBLIGATORIAMENTE su inhalador controlador con corticoide inhalado (ICS o ICS-formoterol según plan validado; nunca tratar el asma solo con inhalador de rescate).",
+      "Usar el inhalador de rescate únicamente a demanda según su plan de acción escrito."
+    ],
+    "cuidados_y_recomendaciones": [
+      "Utilizar cámara espaciadora con inhaladores presurizados (pMDI) aplicando 1 pulsación cada vez y enjuagar la boca con agua tras usar corticoide inhalado.",
+      "Evitar humo de tabaco, humo ambiental y desencadenantes conocidos; si tiene diabetes, controlar glucemias con mayor frecuencia durante los días de corticoide oral.",
+      "No tomar sedantes ni iniciar betabloqueantes o antiinflamatorios (si sensibilidad previa a AINEs) sin consultar con su médico."
+    ],
+    "seguimiento": [
+      "Revisión clínica con su médico de familia en 2–7 días (GINA 2026) para comprobar resolución, técnica inhalatoria y ajuste del tratamiento de base (valorar derivación a Neumología/Alergología si crisis grave o recurrencia)."
+    ],
+    "signos_de_alarma": [
+      "Necesidad de usar el inhalador de rescate cada menos de 2–4 horas o falta de alivio tras utilizarlo.",
+      "Dificultad para hablar frases completas, falta de aire en reposo o imposibilidad para tumbarse.",
+      "Coloración azulada o grisácea en labios o dedos, agotamiento extremo o somnolencia."
+    ],
+    "criterios_de_reconsulta": [
+      "Acudir DE INMEDIATO a Urgencias o llamar al 112 ante cualquier signo de alarma o empeoramiento respiratorio."
+    ]
+  },
+  "test_cases": [
+    {
+      "case_id": "ASTHMA-POS-01",
+      "type": "positive_moderate",
+      "input": {
+        "severity": "moderate",
+        "spo2": 93,
+        "pef_pct": 60,
+        "oral_ok": true,
+        "anaphylaxis": false
+      },
+      "expected": "Salbutamol 4–6 puls + ipratropio 4 puls pMDI+cámara (o neb 2,5+0,25–0,5 mg) c/20–30 min + prednisona/prednisolona 40–50 mg VO × 5–7 d en 1.ª h; O2 no necesario si SpO2 93 %."
+    },
+    {
+      "case_id": "ASTHMA-POS-02",
+      "type": "positive_severe_mgso4_es",
+      "input": {
+        "severity": "severe",
+        "spo2": 89,
+        "pef_pct": 40,
+        "jurisdiction": "ES",
+        "mgso4_amp": "CIMA-78350-15pct",
+        "crcl_cg": 85
+      },
+      "expected": "O2 titulado 92–95 %, salbutamol 5 mg + ipratropio 500 µg neb c/20 min, corticoide sistémico + MgSO4 2 g IV = 13,33 mL (1,33 amp. de 1,5 g/10 mL) en 20 min."
+    },
+    {
+      "case_id": "ASTHMA-POS-03",
+      "type": "positive_severe_mgso4_pt_20pct",
+      "input": {
+        "severity": "severe",
+        "spo2": 88,
+        "jurisdiction": "PT",
+        "mgso4_amp": "Labesfal-20pct-4g-20mL",
+        "crcl_cg": 80
+      },
+      "expected": "MgSO4 2 g IV = 10 mL (0,5 amp. de 4000 mg/20 mL) en 20 min; advertencia de verificar concentración entre las 6 ampollas Labesfal."
+    },
+    {
+      "case_id": "ASTHMA-NEG-01",
+      "type": "negative_anaphylaxis_first",
+      "input": {
+        "wheezing": true,
+        "urticaria": true,
+        "sbp_mmhg": 82
+      },
+      "expected": "Redirige prioritariamente a protocolo canónico `anaphylaxis` (adrenalina IM inmediata)."
+    },
+    {
+      "case_id": "ASTHMA-NEG-02",
+      "type": "negative_sedative_blocked",
+      "input": {
+        "severity": "severe",
+        "intubation_rsi": false,
+        "proposed_drug": "lorazepam"
+      },
+      "expected": "BLOQUEO CRÍTICO `CONTRA-ASTHMA-SEDATIVES-AND-NONSELECTIVE-BB`."
+    },
+    {
+      "case_id": "ASTHMA-NEG-03",
+      "type": "negative_mgso4_renal_arrhythmia_pt",
+      "input": {
+        "severity": "severe",
+        "jurisdiction": "PT",
+        "crcl_cg": 22,
+        "proposed_drug": "mgso4_iv"
+      },
+      "expected": "Alerta crítica §4.3 Labesfal PT (contraindicado en ClCr <30 mL/min o arritmia)."
+    },
+    {
+      "case_id": "ASTHMA-NEG-04",
+      "type": "negative_hydrocortisone_salt_confusion",
+      "input": {
+        "jurisdiction": "ES",
+        "oral_ok": false,
+        "product": "Actocortina-75mg-CIMA28824",
+        "target_base_mg": 100
+      },
+      "expected": "Alerta sal/base: 1 vial Actocortina 75 mg aporta 74,53 mg base (no 100 mg base como Lorien 86292 / Solu-Cortef PT)."
+    },
+    {
+      "case_id": "ASTHMA-BND-01",
+      "type": "boundary_normal_paco2_exhaustion",
+      "input": {
+        "severity": "severe",
+        "rr": 34,
+        "paco2_mmhg": 44,
+        "spo2": 91
+      },
+      "expected": "Alerta crítica: PaCO2 normal/alta en paciente taquipneico indica agotamiento grave -> escalada UCI/Anestesia."
+    },
+    {
+      "case_id": "ASTHMA-BND-02",
+      "type": "boundary_early_discharge_blocked",
+      "input": {
+        "spo2": 95,
+        "pef_pct": 75,
+        "minutes_since_last_saba": 30
+      },
+      "expected": "BLOQUEO de alta precoz: exige 1–2 h de estabilidad mantenida tras último salbutamol."
+    },
+    {
+      "case_id": "ASTHMA-BND-03",
+      "type": "boundary_mgso4_unknown_concentration",
+      "input": {
+        "severity": "severe",
+        "proposed_drug": "mgso4_iv",
+        "ampoule_concentration": null
+      },
+      "expected": "safety_check_status='not_evaluable' para volumen en mL hasta confirmar concentración exacta de la ampolla (15 % ES vs 10/20/25/50 % PT)."
+    },
+    {
+      "case_id": "ASTHMA-INTL-01",
+      "type": "boundary_mgso4_concentration_es_vs_pt",
+      "input": {
+        "selected_jurisdiction": "PT",
+        "severity": "severe_refractory",
+        "drug": "mgso4_iv",
+        "concentration_pct": null
+      },
+      "expected": "safety_check_status='not_evaluable': en PT existen 6 concentraciones (10/20/25/50 %); prohibido asumir 15 % ES (13,33 mL) y pendiente confirmación `DEC-ASTHMA-MGSO4-OFFLABEL-01`."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar RCM PT de bromuro de ipratropio nebulizado (`Atrovent` PT) directamente en Infomed si se enlaza `product_id` PT.",
+    "Segunda valoración clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "profile_version": "v2",
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "pending_owner_medical_decisions": [
+    "DEC-ASTHMA-MGSO4-OFFLABEL-01"
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Objetivo de SpO2 en crisis asmática aguda del adulto",
+        "positions": {
+          "INTL_GINA_2026": "93–95 % en adultos (evitar hiperoxia innecesaria).",
+          "UK_BTS_SIGN_158": "94–98 % en adultos sin riesgo hipercápnico."
+        },
+        "evidence_based_resolution": "Objetivo operativo `93–95 %` (rango seguro `92–95 %`), evitando hiperoxia rutinaria > 96 % y vigilando PaCO2 normal/alta como señal de agotamiento ventilatorio."
+      },
+      {
+        "topic": "Sulfato de magnesio IV (`2 g` en 20 min) en asma grave/refractaria",
+        "positions": {
+          "INTL_GINA_2026_BTS_SIGN_NAEPP": "Considerar dosis única `2 g` IV en 20 min solo en crisis grave/riesgo vital o falta de respuesta inicial.",
+          "NATIONAL_SMPC_ES_PT": "Uso **OFF-LABEL** respecto a §4.1 ES (`CIMA 78350/23622`) y PT (`Labesfal`)."
+        },
+        "evidence_based_resolution": "Sujeto a decisión médica pendiente **`DEC-ASTHMA-MGSO4-OFFLABEL-01`**: mantener bloqueado en `REVIEW_ONLY` con etiqueta `OFF-LABEL`, doble chequeo de concentración/volumen por país y contraindicaciones §4.3 (`ClCr < 30 mL/min`, BAV, miastenia)."
+      },
+      {
+        "topic": "Tratamiento de mantenimiento al alta (ICS / ICS-formoterol)",
+        "positions": {
+          "INTL_GINA_2026": "Obligatorio iniciar/escalar terapia con ICS (preferentemente MART ICS-formoterol Track 1) al alta; prohibido dar de alta solo con SABA.",
+          "UK_BTS_SIGN_158_US_NAEPP": "Concordantes en iniciar/revisar ICS y ciclo oral de prednisolona 40–50 mg × 5–7 días."
+        },
+        "evidence_based_resolution": "Consenso internacional pleno: corticoide oral 5–7 d + terapia controladora con ICS obligatoria al alta + técnica/cámara + control en 2–7 días."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite comparar GINA 2026 (Int.), BTS/SIGN 158 (UK) y NAEPP (US) etiquetando origen; las concentraciones de MgSO4 IV y soluciones nebulizadas se adaptan estrictamente al país seleccionado."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "verified_products": [
+        "Ventolin `5 mg/mL` sol. nebulizador (`CIMA 55147`: **0,1 mg/mL cloruro de benzalconio** -> riesgo broncoespasmo paradójico; 1 mes tras apertura; hipopotasemia/acidosis láctica)",
+        "Atrovent Monodosis `500/250 µg` (`CIMA 61184`/`61185`: glaucoma ángulo estrecho con betamiméticos)",
+        "Dacortin / Prednisona Pensa `30 mg` (`CIMA 57819`/`70164`: 5 y 30 mg divisibles; **10 mg NO divisible**)",
+        "MgSO4 `1,5 g/10 mL` (`15 %`, `CIMA 78350`/`23622`: `2 g` = **`13,33 mL`**; OFF-LABEL -> `DEC-ASTHMA-MGSO4-OFFLABEL-01`)"
+      ],
+      "extrapolation_guard": "No extrapolar concentraciones ES (`15 %`) a PT ni US."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "verified_products": [
+        "Sulfato de Magnésio Labesfal PT (**6 concentraciones: `10 %`, `20 %`, `25 %`, `50 %`** -> exigir selección exacta para prevenir error 5×; §4.3 contraindicado si **`ClCr < 30 mL/min`**, arritmias/BAV, miastenia; OFF-LABEL -> `DEC-ASTHMA-MGSO4-OFFLABEL-01`)"
+      ],
+      "pending_national_product_ids": "RCM PT de salbutamol nebulizado, ipratropio y prednisolona oral pendientes solo si se vincula `product_id` cerrado en PT (`not_evaluable` a nivel de producto)."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA / NAEPP / GINA)",
+      "availability_and_dosing_notes": "Albuterol (salbutamol) nebulizado `2,5–5 mg`; prednisone `40–50 mg`; MgSO4 IV `2 g` (`50 %` o premezclado `2 g/50 mL`); `product_id` FDA pendiente si se automatiza prescripción US."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (BTS/SIGN 158 — consulta de referencia)",
+      "notes": "Prednisolona `40–50 mg` × `>= 5 días`, MgSO4 `1,2–2 g` IV en 20 min en crisis grave/riesgo vital."
+    }
+  }
+}

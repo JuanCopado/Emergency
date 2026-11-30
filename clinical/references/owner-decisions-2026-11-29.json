@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0",
+  "recorded_on": "2026-11-29",
+  "decision_source": "Mensajes del propietario (Dr. Juan Copado Ceballos) del 29/11/2026: confirmación inicial, corrección prioritaria y confirmación explícita de colchicina de las 17:44 UTC; texto de las preguntas en owner_decisions_update_20261129_v3.json · 22:01 UTC: confirmación de DEC-PED-CROUP-ADR-NEB-01, DEC-CAP-LEVO-EU-US-01 y DEC-STEMI-TNK-HALFDOSE-75-01 (siete confirmadas).",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "do_not_ask_again": [
+    "DEC-ENOX-STEMI-75-RENAL-01",
+    "DEC-CAP-DURATION-ATS2025-01",
+    "DEC-PED-CROUP-DEXA-01",
+    "DEC-COLCHICINE-EU-US-01",
+    "DEC-PED-CROUP-ADR-NEB-01",
+    "DEC-CAP-LEVO-EU-US-01",
+    "DEC-STEMI-TNK-HALFDOSE-75-01"
+  ],
+  "decisions": [
+    {
+      "decision_id": "DEC-ENOX-STEMI-75-RENAL-01",
+      "response": "EXPLICIT_OWNER_INSTRUCTION_CORRECTED",
+      "scope": "IAMCEST con fibrinólisis, edad >= 75 años (75 exactos incluidos) y ClCr >= 15 y < 30 mL/min por Cockcroft-Gault (nunca eGFR)",
+      "confirmed_regimen": {
+        "dose_mg_per_kg": 1.0,
+        "route": "SC",
+        "interval_h": 24,
+        "iv_bolus": false
+      },
+      "supersedes": "Lectura geriátrica de 0,75 mg/kg SC c/24 h sin bolo IV, solo en el estrato indicado",
+      "primary_reference": "ACC/AHA/ACEP/NAEMSP/SCAI 2025 ACS (Rao et al.), tabla de enoxaparina: con fibrinolisis, edad >= 75 años sin bolo y 0,75 mg/kg c/12 h; independientemente de la edad, si CrCl <30 mL/min, 1 mg/kg SC c/24 h",
+      "concordant_sources": [
+        "ESC 2023 ACS (tabla renal)",
+        "CIMA 62472 (Clexane) 4.2, tabla CrCl [15-30]: >75 años sin bolo IV inicial, 1 mg/kg SC y después 1 mg/kg c/24 h"
+      ],
+      "verified_on": "2026-11-29",
+      "verified_limits": [
+        "Sin bolo IV en el estrato.",
+        "CrCl obligatorio por Cockcroft-Gault; con eGFR, ausente o inválido: sin pauta.",
+        "CrCl <15 mL/min: enoxaparina no recomendada (CIMA 4.2); sin pauta.",
+        "Edad <75 con CrCl 15-30: CIMA incluye bolo IV de 30 mg; fuera de esta decisión, sin pauta.",
+        "Edad >= 75 con CrCl >30: pauta de 0,75 mg/kg c/12 h sin bolo, fuera de esta decisión, sin pauta.",
+        "Sin tope de dosis definido para 1 mg/kg c/24 h en las fuentes verificadas; no se inventa.",
+        "Rango de ClCr corregido por el propietario: >= 15 y < 30 mL/min; 30 queda fuera (coincide con '<30' de ACC/AHA; CIMA escribe '15-30', discrepancia conservada en la frontera).",
+        "Contexto obligatorio: IAMCEST con fibrinólisis (fila de fibrinólisis de la tabla ACC/AHA 2025); sin ese contexto, o junto a ICP primaria, no hay pauta."
+      ],
+      "national_presentations": {
+        "source": "CIMA 62472 (Clexane, ES)",
+        "syringes_mg": [
+          20,
+          40,
+          60,
+          80,
+          100
+        ],
+        "rounding_rule": "NO DEFINIDA: dosis de 1 mg/kg no coincide con jeringas fijas; el redondeo y el peso >100 kg requieren regla del médico y farmacia consultiva",
+        "other_jurisdictions": "No verificado: presentaciones de otros países no revisadas"
+      },
+      "implementation_status": "RECORDED_RESOLVER_NOT_WIRED",
+      "runtime_enabled": false,
+      "activation_gate": "Admisión del perfil IAMCEST por el propietario y de la regla de redondeo; hasta entonces no hay pauta visible en la aplicación",
+      "context_required": "fibrinolysis",
+      "crcl_range_ml_min": {
+        "min_inclusive": 15,
+        "max_exclusive": 30
+      },
+      "weight_range_kg": {
+        "min_inclusive": 1.0,
+        "max_inclusive": 180.0,
+        "source": "Rango global ya aprobado y vigente en el repositorio (pediatric_numbers.MIN/MAX_PATIENT_WEIGHT_KG, aplicado a todos los contratos con peso); no se crea un rango propio de enoxaparina. Inferencia: el mensaje no cita cifras."
+      }
+    },
+    {
+      "decision_id": "DEC-CAP-DURATION-ATS2025-01",
+      "response": "SÍ (explícito)",
+      "scope": "tx-cap-adult: proponer 3-5 días condicionados a estabilidad clínica documentada en NAC no grave; mantener >= 5 días en NAC grave",
+      "primary_reference": "ATS 2025 Focused Update (AJRCCM 2025;212(1):24), recomendación condicional",
+      "implementation_status": "RESOLVER_PREPARED_PROFILE_NOT_ADMITTED",
+      "runtime_enabled": false,
+      "activation_gate": "Admisión de tx-cap-adult",
+      "exclusions": "Sin acortamiento en NAC grave, inmunodeprimidos ni NAC complicada (empiema, absceso, necrosante, bacteriemia complicada); exclusiones tomadas del borrador de Gemini, ATS 2025, no recontrastadas"
+    },
+    {
+      "decision_id": "DEC-COLCHICINE-EU-US-01",
+      "scope": "tx-acute-gout-flare-adult, brote agudo de gota en adultos con artritis séptica excluida: pauta condicionada a la presentación pura confirmada, sin asumir stock nacional",
+      "primary_reference": "CIMA 78947 y ACR 2020 Gout Guideline",
+      "runtime_enabled": false,
+      "approval_provenance_claim": {
+        "claimed_by": "owner_4_decisions_locked_and_pt_rcm_20261129.json (Gemini, pack 20261129)",
+        "claimed_confirmation_utc": "2026-11-29T17:36:00Z",
+        "status": "SUPERSEDED_BY_EXPLICIT_OWNER_CONFIRMATION_17_44_UTC",
+        "note": "The pack states that the owner confirmed it by editing the question; no such confirmation reached this session and the owner instruction of this session keeps colchicine pending. It stays unapproved until the owner accredits it."
+      },
+      "response": "SÍ (explícito)",
+      "approval_status": "CONFIRMED_BY_OWNER",
+      "confirmed_at_utc": "2026-11-29T17:44:00Z",
+      "confirmation_source": "Mensaje del propietario del 29/11/2026, 17:44 UTC: SÍ EXPLÍCITO; sustituye el estado pendiente",
+      "confirmed_regimens": {
+        "ES_CIMA_78947_0_5mg": "1 mg (2 comp.) al primer signo + 0,5 mg (1 comp.) 1 h después; CIMA admite 0,5-1 mg a 1-2 h",
+        "US_0_6mg": "1,2 mg (2 comp.) + 0,6 mg (1 comp.) a 1 h"
+      },
+      "restrictions_kept": [
+        "Topes CIMA 78947: 2 mg/24 h, 6 mg/4 días (3 mg/4 días en >70 años y en insuficiencia renal), lavado de al menos 3 días.",
+        "Contraindicaciones de 4.3: hipersensibilidad, embarazo, ClCr <30 mL/min o hemodiálisis, insuficiencia hepática grave, trastorno gastrointestinal grave, úlcera gástrica, trastorno cardiaco, discrasia sanguínea y los 14 días posteriores a inhibidores de CYP3A4 o P-gp (el día 14 incluido).",
+        "Lactancia: no administrar (4.6).",
+        "Ranura de CIMA 78947 solo para fraccionar y tragar: prohibido pautar 0,25 mg (3).",
+        "Interacciones de 4.5 y 4.4: macrólidos incluida azitromicina, verapamilo y diltiazem, ciclosporina, estatinas y fibratos, digoxina, pomelo, vitamina B12.",
+        "Colchimax (CIMA 47797) no es monofármaco: alerta anticolinérgica, sin pauta.",
+        "Colquicina AGEPHA 0,5 mg: excluida de la gota aguda (afirmación del paquete, no verificada aquí)."
+      ],
+      "jurisdiction_gates": {
+        "PT": "NOT_EVALUABLE hasta leer directamente el RCM vigente (Infomed med_id=2073); no se extrapola desde España"
+      },
+      "verified_here": {
+        "date": "2026-11-29",
+        "source": "CIMA 78947 (Colchicina SEID 0,5 mg, revisión diciembre 2025), apartados 3, 4.2, 4.3, 4.4, 4.5, 4.6 y 4.8, leídos en la fuente",
+        "local_additions": "Digoxina añadida a las interacciones (apartado 4.4); la insuficiencia renal limita a 3 mg/4 días (apartado 4.2), que el contrato del paquete solo daba para >70 años; frontera de ClCr 50 tratada como moderada por prudencia."
+      },
+      "implementation_status": "RESOLVER_PREPARED_PROFILE_NOT_ADMITTED",
+      "activation_gate": "Admisión de tx-acute-gout-flare-adult por el propietario; la confirmación no activa el perfil ni libera nada"
+    },
+    {
+      "decision_id": "DEC-PED-CROUP-DEXA-01",
+      "response": "SÍ (explícito)",
+      "scope": "tx-pediatric-croup: dexametasona estratificada por gravedad, 0,15 mg/kg VO en leve-moderado y 0,6 mg/kg VO/IM/IV en grave, techo 12 mg, frente a 0,6 mg/kg universal",
+      "primary_reference": "RCH Clinical Practice Guideline Croup (sept 2024) y NSW ECAT Paediatric Croup (dic 2023), según el texto de la pregunta; fuentes no recontrastadas en esta sesión",
+      "implementation_status": "RESOLVER_PREPARED_PROFILE_NOT_ADMITTED",
+      "runtime_enabled": false,
+      "activation_gate": "Admisión de tx-pediatric-croup y clasificación de gravedad (westley-croup)",
+      "indication_rule": "Dexametasona solo cuando esté indicada: no se administra sistemáticamente ante tos perruna aislada sin estridor actual ni antecedente de estridor ni tiraje; leve con estridor (actual o referido) y moderado 0,15 mg/kg VO; grave 0,6 mg/kg VO/IM/IV con techo de 12 mg (indicación del propietario del 29/11/2026; matiz del antecedente de estridor tomado del borrador de Gemini, RCH 2024, no recontrastado)"
+    },
+    {
+      "decision_id": "DEC-PED-CROUP-ADR-NEB-01",
+      "profile_id": "tx-pediatric-croup",
+      "title_es": "Dosis de adrenalina nebulizada 1:1000 (1 mg/mL) en crup pediátrico grave (< 10 kg)",
+      "approval_status": "CONFIRMED_BY_OWNER",
+      "priority": 1,
+      "runtime_enabled": false,
+      "why_material": "Divergencia directa entre guías pediátricas primarias en niños < 10 kg: RCH Croup (Sept 2024) y NSW ECAT (Dic 2023) pautan dosis fija `5 mL` (`5 mg`) de adrenalina 1:1000 sin diluir, mientras el NSW Emergency Resuscitation Cue Poster (Mayo 2025) y protocolos pediátricos ponderales (AEP/SEUP) pautan `0,5 mL/kg` (máx `5 mL` = `5 mg`). En un lactante de 6 kg la diferencia es `3 mL` vs `5 mL`.",
+      "alternatives_and_risks": [
+        {
+          "option": "SÍ — Adoptar `0,5 mL/kg` de adrenalina 1:1000 (1 mg/mL) nebulizada con techo máximo `5 mL` (`5 mg`), completando volumen con SF hasta 4–5 mL si volumen pequeño",
+          "benefit": "Ajuste ponderal estricto en lactantes < 10 kg alineado con NSW Cue Poster 2025 y práctica pediátrica española/europea; coincide con `5 mL` desde los 10 kg.",
+          "risk": "Exige peso confirmado (`A07`) y un paso de dilución con SF en lactantes pequeños."
+        },
+        {
+          "option": "NO — Adoptar dosis fija `5 mL` (`5 mg`) de adrenalina 1:1000 sin diluir para cualquier peso (RCH Sept 2024 / NSW ECAT Dic 2023)",
+          "benefit": "Cero aritmética ni dilución en emergencia de vía aérea y volumen óptimo de nebulización inmediato.",
+          "risk": "Mayor exposición nominal en lactantes muy pequeños (< 10 kg) respecto a protocolos ponderales europeos."
+        }
+      ],
+      "concrete_yes_no_question": "En `tx-pediatric-croup` (crup grave/riesgo vital), ¿autorizas pautar adrenalina nebulizada `1:1000 (1 mg/mL)` a **`0,5 mL/kg` (máximo `5 mL` = `5 mg`)** (frente a `5 mL` fijos de RCH 2024), con observación hospitalaria obligatoria `>= 3–4 h` y alerta de sulfitos/prohibición de vía IV directa? (SÍ / NO).",
+      "contract": "clinical/scripts/pending_decision_resolvers.py",
+      "activation_gate": "Admisión del perfil por el propietario; la confirmación no activa el perfil ni libera nada",
+      "response": "SÍ (explícito)",
+      "confirmed_at_utc": "2026-11-29T22:01:00Z",
+      "confirmation_source": "Mensaje del propietario del 29/11/2026, 22:01 UTC: confirmación médica definitiva (SÍ expreso)",
+      "confirmed_scope": "tx-pediatric-croup, crup grave: adrenalina 1:1000 (1 mg/mL) nebulizada a 0,5 mL/kg con techo de 5 mL (5 mg), completando con suero fisiológico hasta 4-5 mL si el volumen es pequeño; sustituye la dosis fija de 5 mL",
+      "implementation_status": "RESOLVER_PREPARED_PROFILE_NOT_ADMITTED"
+    },
+    {
+      "decision_id": "DEC-CAP-LEVO-EU-US-01",
+      "profile_id": "tx-cap-adult",
+      "title_es": "Pauta de levofloxacino en NAC adulta: ficha técnica ES/PT (`500 mg c/12–24 h`) vs ATS/IDSA EE. UU. (`750 mg/24 h`)",
+      "approval_status": "CONFIRMED_BY_OWNER",
+      "priority": 1,
+      "runtime_enabled": false,
+      "why_material": "ATS/IDSA 2019 pauta `levofloxacino 750 mg cada 24 h` (comprimido comercial de 750 mg en EE. UU.), pero en España (`CIMA 75614/72904`) y Portugal (`DGS 045/2011`) solo existen comprimidos de **`500 mg`** (divisibles a 250 mg) y la ficha técnica AEMPS §4.2 fija para NAC **`500 mg una o dos veces al día`** (500 mg c/12–24 h).",
+      "alternatives_and_risks": [
+        {
+          "option": "SÍ — Pauta condicionada a presentación/jurisdicción: en ES/PT (`CIMA 75614`, comprimidos 500 mg) mostrar `500 mg c/12 h` (o `500 mg c/24 h` según gravedad/protocolo local, conforme a §4.2) y en jurisdicciones con presentación `750 mg` mostrar `750 mg c/24 h` (ATS/IDSA), siempre con ajuste renal `CrCl < 50 mL/min`",
+          "benefit": "Evita prescribir `750 mg` (1,5 comprimidos) fuera de la posología autorizada en fichas técnicas ES/PT y mantiene compatibilidad internacional.",
+          "risk": "Introduce bifurcación según presentación disponible (500 mg vs 750 mg)."
+        },
+        {
+          "option": "NO — Fijar `750 mg c/24 h` (1,5 comprimidos de 500 mg ranurados) en todas las jurisdicciones siguiendo ATS/IDSA 2019",
+          "benefit": "Pauta única internacional de alta concentración pico/CMI en dosis única diaria.",
+          "risk": "Diverge de la posología literal §4.2 de las fichas técnicas ES/PT (`500 mg` una o dos veces al día) y exige partir comprimidos en cada toma."
+        }
+      ],
+      "concrete_yes_no_question": "En `tx-cap-adult` (cuando se seleccione levofloxacino como alternativa), ¿autorizas condicionar la pauta a la presentación/ficha técnica aplicable (**`500 mg` c/12–24 h** conforme a `CIMA 75614` en ES/PT frente a **`750 mg/24 h`** donde exista comprimido de 750 mg, siempre con ajuste si `CrCl < 50 mL/min`)? (SÍ / NO).",
+      "contract": "clinical/scripts/pending_decision_resolvers.py",
+      "activation_gate": "Admisión del perfil por el propietario; la confirmación no activa el perfil ni libera nada",
+      "response": "SÍ (explícito)",
+      "confirmed_at_utc": "2026-11-29T22:01:00Z",
+      "confirmation_source": "Mensaje del propietario del 29/11/2026, 22:01 UTC: confirmación médica definitiva (SÍ expreso)",
+      "confirmed_scope": "tx-cap-adult, levofloxacino como alternativa: pauta condicionada a la presentación y ficha aplicables (500 mg cada 12-24 h con CIMA 75614 en ES/PT; 750 mg/24 h donde exista comprimido de 750 mg), siempre con ajuste si ClCr < 50 mL/min",
+      "implementation_status": "RESOLVER_PREPARED_PROFILE_NOT_ADMITTED"
+    },
+    {
+      "decision_id": "DEC-STEMI-TNK-HALFDOSE-75-01",
+      "profile_id": "tx-stemi-acute-phase-adult",
+      "title_es": "Tenecteplasa (Metalyse) en IAMCEST con edad >= 75 años: mitad de dosis (ESC 2023) vs. dosis completa ponderal (SmPC EMA)",
+      "approval_status": "CONFIRMED_BY_OWNER",
+      "priority": 3,
+      "runtime_enabled": false,
+      "why_material": "En IAMCEST con fibrinólisis en >= 75 años (alto riesgo de hemorragia intracraneal), ESC 2023 recomienda considerar mitad de dosis de tenecteplasa (Clase IIa B, ensayos STREAM/STREAM-2), mientras la ficha técnica centralizada EMA de Metalyse (§4.2, ES y PT, act. 21/07/2026) recoge únicamente la tabla de dosis ponderal completa (30–50 mg), haciendo la reducción al 50 % un uso fuera de posología literal de ficha técnica.",
+      "alternatives_and_risks": [
+        {
+          "option": "SÍ — Proponer mitad de dosis (50 % de la banda de peso: 15–25 mg) en edad >= 75 años conforme a ESC 2023 Clase IIa B con aviso explícito de desviación respecto a la tabla completa de EMA Metalyse §4.2",
+          "benefit": "Reduce el riesgo de hemorragia intracraneal en >= 75 años siguiendo la evidencia STREAM y la guía europea ESC 2023.",
+          "risk": "Posología fuera de tabla literal del SmPC EMA; requiere conformidad médica explícita."
+        },
+        {
+          "option": "NO — Bloquear el cálculo automático en >= 75 años para Metalyse, mostrando ambas referencias (mitad de dosis ESC 2023 vs. dosis completa EMA §4.2) y exigiendo selección manual del médico (o priorizar ICP primaria)",
+          "benefit": "Cero automatización en decisión off-label de altísimo riesgo hemorrágico.",
+          "risk": "Añade un paso de selección manual cuando la fibrinólisis en >= 75 años es inevitable."
+        }
+      ],
+      "concrete_yes_no_question": "En `tx-stemi-acute-phase-adult` (IAMCEST con fibrinólisis con `Metalyse` en edad `>= 75 años`), ¿autorizas proponer directamente la **mitad de dosis ponderal (50 %)** conforme a `ESC 2023` (Clase IIa B) con aviso visible de uso fuera de tabla literal `EMA Metalyse §4.2`, o prefieres NO automatizarla y exigir selección manual entre mitad de dosis y dosis completa? (SÍ = proponer 50 % con aviso; NO = bloquear cálculo automático y exigir selección manual).",
+      "contract": "clinical/scripts/pending_decision_resolvers.py",
+      "activation_gate": "Admisión del perfil por el propietario; la confirmación no activa el perfil ni libera nada",
+      "response": "SÍ (explícito)",
+      "confirmed_at_utc": "2026-11-29T22:01:00Z",
+      "confirmation_source": "Mensaje del propietario del 29/11/2026, 22:01 UTC: confirmación médica definitiva (SÍ expreso)",
+      "confirmed_scope": "tx-stemi-acute-phase-adult, IAMCEST con fibrinólisis con Metalyse y edad >= 75 años: proponer directamente la mitad de la dosis ponderal (50 %; 15-25 mg) conforme a ESC 2023 (Clase IIa B), con aviso visible de uso fuera de la tabla literal de la ficha EMA de Metalyse (apartado 4.2)",
+      "implementation_status": "RESOLVER_PREPARED_PROFILE_NOT_ADMITTED",
+      "mandatory_notice": "Posología fuera de la tabla literal de la ficha EMA de Metalyse 4.2 (que indica precaución en >= 75 años y no recoge dosis reducida); mostrar ambas referencias y la ventana de la ficha de 6 h desde el inicio de síntomas"
+    }
+  ],
+  "not_decided": [],
+  "open_decisions": [],
+  "open_decisions_source": [
+    {
+      "pack": "EMERGENCY_JSON_PACK_PR152_20261129_v2.zip",
+      "file": "owner_new_material_decisions_priority1_v1.json",
+      "sha256": "7af4b793748debea88767a21dcaed38b406adcaefb2e96dd078a2d42873a9f85"
+    },
+    {
+      "pack": "EMERGENCY_JSON_PACK_PR152_20261129_v3.zip",
+      "file": "owner_new_material_decisions_priority3_v1.json",
+      "sha256": "c623753238dd34fa153f48a47dd1c062cd7142313753af25370cc884cf81524f"
+    }
+  ],
+  "open_decisions_closed_on": "2026-11-29T22:01:00Z"
+}

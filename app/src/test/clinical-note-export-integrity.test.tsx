@@ -27,7 +27,7 @@ async function openExport() {
 
 describe('Synthetic note export and privacy contracts', () => {
   it.each(['json', 'pdf', 'docx'] as const)('preserves all entered fields through preflight and %s export, then invalidates review after editing', async (format) => {
-    vi.spyOn(api,'suggestTherapeuticPlan').mockImplementation(async(note,selection,context)=>({blocked:false,issues:[],plan:syntheticTherapeuticPlan(note,selection,context)}));
+    vi.spyOn(api,'generateTherapeuticFlow').mockImplementation(async request=>({blocked:false,issues:[],plan:syntheticTherapeuticPlan(request.note,{label:request.intent.diagnosis?.label??'',module_id:request.intent.diagnosis?.module_id??null,selection:request.intent.diagnosis?.origin==='episode'?'diagnostic':'manual'},request.context),flow:{completeness:'partial_coverage',recognized:{query:'',drug:null,age_years:null,weight_kg:null,diagnosis:null,unknown_drug_request:false}},context_note:request.note}));
     vi.spyOn(api,'validateTherapeuticPlan').mockResolvedValue({blocked:false,issues:[],review:syntheticTherapeuticReview('edited')});
     const requests: { path: string; body: Record<string, unknown> }[] = [];
     const mime = { json: 'application/json', pdf: 'application/pdf', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }[format];
@@ -54,7 +54,7 @@ describe('Synthetic note export and privacy contracts', () => {
     change('Hora', 'synthetic-t0'); change('TA', '120/80'); change('FC', '80'); change('T °C', '36.5');
     await user.click(screen.getByRole('button', { name: 'Adicionar constantes' }));
     change('Exploração', 'Exploração sintética');
-    await user.click(screen.getByRole('button', { name: 'Plano' }));
+    await user.click(screen.getByRole('button', { name: THERAPY_COPY.pt.navigationTreatment }));
     change('Plano médico', 'Plano sintético preservado');
     change(THERAPY_COPY.pt.diagnosis,'SYNTHETIC_DIAGNOSIS');
     await user.click(screen.getByRole('checkbox',{name:THERAPY_COPY.pt.privacy}));
@@ -64,7 +64,7 @@ describe('Synthetic note export and privacy contracts', () => {
     expect(await screen.findByLabelText(THERAPY_COPY.pt.medications)).toHaveValue('SYNTHETIC_MEDICATION_REGIMEN\n\nPlano sintético preservado');
     await user.click(screen.getByRole('checkbox',{name:THERAPY_COPY.pt.individualized}));
     await user.click(screen.getByRole('checkbox',{name:THERAPY_COPY.pt.safety}));
-    await user.click(screen.getByRole('button',{name:THERAPY_COPY.pt.validate}));
+    await user.click(screen.getByRole('button',{name:THERAPY_COPY.pt.validateChanges}));
     await screen.findByRole('button',{name:THERAPY_COPY.pt.validated});
     await user.click(screen.getByRole('button', { name: 'Exportar' }));
     const label = { json: 'JSON', pdf: 'PDF', docx: 'Word (.docx)' }[format];

@@ -1,0 +1,253 @@
+{
+ "schema_version": "1.0",
+ "recorded_on": "2026-11-30",
+ "status": "REVIEW_ONLY_NOT_ADMITTED",
+ "runtime_enabled": false,
+ "clinical_status": "CLINICALLY_PENDING",
+ "release_status": "NO_GO_CLINICAL_RELEASE",
+ "packs": [
+  "EMERGENCY_INTERNATIONAL_SCOPE_AND_P6_V2_20261130.zip",
+  "EMERGENCY_PT_RCM_CLOSURE_d0f741a5_20261130.zip",
+  "EMERGENCY_JSON_PACK_PR152_20261129_v4.zip"
+ ],
+ "version_policy": "Para cada perfil se toma la versión más reciente entregada (PE v3, síncope v2, SSTI v2 del paquete de alcance; STEMI v3, EAP v2, renal v3 del cierre RCM; resto del paquete v4). Los ficheros se conservan byte a byte; las correcciones viven en profile-corrections-20261130.json. profile-candidates-v3 no se modifica.",
+ "classification_note": "Inferencia: 'bloqueo material' = impide prescribir/activar el perfil en el ámbito ES/internacional sin decisión o corrección; los ítems condicionados a PT o a vincular product_id no bloquean.",
+ "profiles": [
+  {
+   "profile_id": "tx-cap-adult",
+   "file": "profile_admission_ready_tx_cap_adult_v2.json",
+   "sha256": "79e393c9a2405c44d6b8c5270375b0f42968caf060d0cab2996cf1b160666639",
+   "material_blockers": [
+    "INDEPENDENT_HUMAN_CLINICAL_VALIDATION",
+    "CAP_STABILITY_THRESHOLDS_CONTRADICT_REPOSITORY (v2 conserva FC<=100, FR<=24 y tolerancia oral; el repositorio mantiene ATS 2025 Tabla 6: T<=37,8; FC<100; FR<24; PAS>=90; SpO2>=90 o PaO2>=60; estado mental normal; sin criterio de ingesta oral)",
+    "INTL-03_CORE_PENDING (adaptadores nacionales y evidencia derivados de las fuentes del perfil en intl03_layers.py; faltan guideline_discrepancy_resolution_matrix y cross_jurisdiction_consultation, a cargo de Gemini)"
+   ],
+   "owner_questions_proposed": [],
+   "conditional_items_not_blocking_es_scope": [
+    "Equivalentes RCM PT de amoxicilina 1000 mg y doxiciclina 100 mg solo si se exige product_id cerrado en Portugal."
+   ],
+   "ready_for_activation": false,
+   "supersedes_v3_sha256": "0eb43ae9b36695c20321dab921a1c0b0f6a02843b3d8025ec0f98c357f9d7b4c"
+  },
+  {
+   "profile_id": "tx-pediatric-croup",
+   "file": "profile_admission_ready_tx_pediatric_croup_v2.json",
+   "sha256": "c365d34174f8f639e4de76423cd872e51913f537f1e1397cf87072d02aeafc26",
+   "material_blockers": [
+    "INDEPENDENT_HUMAN_CLINICAL_VALIDATION",
+    "CROUP_ORAL_DEXAMETHASONE_LOCAL_FORMULATION_CONTRACT_MISSING (sin solución oral comercial pediátrica en CIMA ES)",
+    "INTL-03_CORE_PENDING (adaptadores nacionales y evidencia derivados de las fuentes del perfil en intl03_layers.py; faltan guideline_discrepancy_resolution_matrix y cross_jurisdiction_consultation, a cargo de Gemini)"
+   ],
+   "owner_questions_proposed": [],
+   "conditional_items_not_blocking_es_scope": [],
+   "ready_for_activation": false,
+   "supersedes_v3_sha256": "4c1b73f7e37cfde27b2b427253e2f25a5dc5c3914494ec02efe5e9c9407bacd3"
+  },
+  {
+   "profile_id": "tx-acute-asthma-exacerbation-adult",
+   "file": "profile_admission_ready_tx_acute_asthma_adult_v1.json",
+   "sha256": "fcba5232701a0359c25495a22a1077dba99367d8dc5081377fcc63d557ccc209",
+   "material_blockers": [
+    "INDEPENDENT_HUMAN_CLINICAL_VALIDATION",
+    "ASTHMA_MGSO4_2G_IV_OFF_LABEL_ADJUDICATION (13,33 mL de ampolla ES 1,5 g/10 mL)",
+    "INTL-03_CORE_PENDING (adaptadores nacionales y evidencia derivados de las fuentes del perfil en intl03_layers.py; faltan guideline_discrepancy_resolution_matrix y cross_jurisdiction_consultation, a cargo de Gemini)"
+   ],
+   "owner_questions_proposed": [
+    "DEC-ASTHMA-MGSO4-OFFLABEL-01"
+   ],
+   "conditional_items_not_blocking_es_scope": [
+    "Cotejar RCM PT de salbutamol, ipratropio, prednisolona y MgSO4 si se activa jurisdicción PT."
+   ],
+   "ready_for_activation": false,
+   "supersedes_v3_sha256": "fcba5232701a0359c25495a22a1077dba99367d8dc5081377fcc63d557ccc209"
+  },
+  {
+   "profile_id": "tx-copd-exacerbation-adult",
+   "file": "profile_admission_ready_tx_copd_exacerbation_adult_v1.json",
+   "sha256": "e9bc1690cf4af83f09cdd2f10d7e5773572f2f1283e3779a7cd96ae0711161ef",
+   "material_blockers": [
+    "INDEPENDENT_HUMAN_CLINICAL_VALIDATION",
+    "INTL-03_CORE_PENDING (adaptadores nacionales y evidencia derivados de las fuentes del perfil en intl03_layers.py; faltan guideline_discrepancy_resolution_matrix y cross_jurisdiction_consultation, a cargo de Gemini)"
+   ],
+   "owner_questions_proposed": [],
+   "conditional_items_not_blocking_es_scope": [
+    "Cotejar RCM PT de broncodilatadores y prednisona oral si se vincula product_id PT."
+   ],
+   "ready_for_activation": false,
+   "supersedes_v3_sha256": "e9bc1690cf4af83f09cdd2f10d7e5773572f2f1283e3779a7cd96ae0711161ef"
+  },
+  {
+   "profile_id": "tx-stemi-acute-phase-adult",
+   "file": "profile_admission_ready_tx_stemi_adult_v3.json",
+   "sha256": "9e9105178fd65f0df1e41ff824043b3dda5fd650a1a5418f174b045c4ded1cea",
+   "material_blockers": [
+    "INDEPENDENT_HUMAN_CLINICAL_VALIDATION",
+    "WELLENS_GROUPED_WITH_REPERFUSION_EQUIVALENTS (v3 sigue agrupando Wellens con equivalentes OMI; el repositorio no deriva fibrinólisis de Wellens)",
+    "STEMI_ONSET_WINDOW_NOT_DECLARED_SEPARATELY (Metalyse EMA 6 h; ventana de guías No verificada)",
+    "ENOXAPARIN_ADJACENT_STRATA_VALIDATION (estratos no cubiertos por DEC-ENOX-STEMI-75-RENAL-01)",
+    "INTL-03_CORE_PENDING (adaptadores nacionales y evidencia derivados de las fuentes del perfil en intl03_layers.py; faltan guideline_discrepancy_resolution_matrix y cross_jurisdiction_consultation, a cargo de Gemini)"
+   ],
+   "owner_questions_proposed": [],
+   "conditional_items_not_blocking_es_scope": [],
+   "ready_for_activation": false,
+   "supersedes_v3_sha256": "76169939d5c09870bb27f26534df7512d791d843ad6db9268cfb09498811863e"
+  },
+  {
+   "profile_id": "tx-eap-acute-pulmonary-edema-adult",
+   "file": "profile_admission_ready_tx_eap_adult_v2.json",
+   "sha256": "bd795a0e577e17bbc750ffc80fa957971db364c21cab3c893046e2a337b977b5",
+   "material_blockers": [
+    "INDEPENDENT_HUMAN_CLINICAL_VALIDATION",
+    "EAP_TORASEMIDE_IV_AND_ISOSORBIDE_DINITRATE_IV_NO_ACTIVE_IV_FT_IN_ES (local_preparation_contract: null; fail-closed, no prescribir)",
+    "INTL-03_CORE_PENDING (adaptadores nacionales y evidencia derivados de las fuentes del perfil en intl03_layers.py; faltan guideline_discrepancy_resolution_matrix y cross_jurisdiction_consultation, a cargo de Gemini)"
+   ],
+   "owner_questions_proposed": [],
+   "conditional_items_not_blocking_es_scope": [
+    "Descargar PDF RCM directo de Gtn Pfizer 2585081 (revisión posterior a 11/2022): relevante solo para contrato PT."
+   ],
+   "ready_for_activation": false,
+   "supersedes_v3_sha256": "007ea25b7604aa61540ed960b450c2a2db90c27156cf497d144a79ef025d6516"
+  },
+  {
+   "profile_id": "tx-atrial-fibrillation-rvr-adult",
+   "file": "profile_admission_ready_tx_atrial_fibrillation_rvr_adult_v1.json",
+   "sha256": "3d601866d800f667a59b661e5fc77deecafb6a4f895a4c3f6706ba7f00e03e86",
+   "material_blockers": [
+    "INDEPENDENT_HUMAN_CLINICAL_VALIDATION",
+    "AF_DILTIAZEM_IV_SMPC_UNVERIFIED (sin FT IV comercializada verificada en CIMA ES; mantener product_smpc_iv_unverified)",
+    "INTL-03_CORE_PENDING (adaptadores nacionales y evidencia derivados de las fuentes del perfil en intl03_layers.py; faltan guideline_discrepancy_resolution_matrix y cross_jurisdiction_consultation, a cargo de Gemini)"
+   ],
+   "owner_questions_proposed": [],
+   "conditional_items_not_blocking_es_scope": [
+    "Abrir PDF §10 de Manidón IV (CIMA 39784) para confirmar fecha de revisión.",
+    "Añadir contraste ACC/AHA AF cuando se abra la próxima revisión del perfil."
+   ],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-renal-colic-and-uti-adult",
+   "file": "profile_admission_ready_tx_renal_colic_uti_adult_v3.json",
+   "sha256": "e18dbb618fcef758841ca7b773780d10106840c345cdca933a9e665a62910278",
+   "material_blockers": [
+    "INDEPENDENT_HUMAN_CLINICAL_VALIDATION",
+    "RENAL_TAMSULOSIN_OFF_LABEL_ADJUDICATION (CIMA 67217 no indicada en mujeres)",
+    "INTL-03_CORE_PENDING (adaptadores nacionales y evidencia derivados de las fuentes del perfil en intl03_layers.py; faltan guideline_discrepancy_resolution_matrix y cross_jurisdiction_consultation, a cargo de Gemini)"
+   ],
+   "owner_questions_proposed": [
+    "DEC-RENAL-TAMSULOSIN-OFFLABEL-01"
+   ],
+   "conditional_items_not_blocking_es_scope": [],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-pulmonary-embolism-dvt-adult",
+   "file": "profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v3.json",
+   "sha256": "84d6caa037c4c9f396503e0018ac3285dfe44bdadb3eb8208242cf92617bf998",
+   "material_blockers": [
+    "INDEPENDENT_HUMAN_CLINICAL_VALIDATION",
+    "PE_AHA_ACC_CATEGORY_TAXONOMY_ERROR (C y D fusionados; equivalencia con ESC no verificada; subcategorías y 'parada' en E No verificadas)",
+    "PE_RIVAROXABAN_MISSED_DOSE_ABSENT_FROM_DISCHARGE",
+    "EMERGENCY_NUMBER_HARDCODED_112"
+   ],
+   "owner_questions_proposed": [],
+   "conditional_items_not_blocking_es_scope": [],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-syncope-ed-adult",
+   "file": "profile_admission_ready_tx_syncope_ed_adult_v2.json",
+   "sha256": "0f39aad159ab9ac1d4d7b6d7d49e5d31a1aaa2379b7c64e3a5de62bd5e745ff6",
+   "material_blockers": [
+    "INDEPENDENT_HUMAN_CLINICAL_VALIDATION",
+    "SYNCOPE_BRADYCARDIA_THRESHOLD_INCONSISTENT (alto riesgo ESC <40 lpm despierto; CONF-15 y caso BND-02 <50 lpm)",
+    "EMERGENCY_NUMBER_HARDCODED_112"
+   ],
+   "owner_questions_proposed": [
+    "DEC-SYNCOPE-BRADY-THRESHOLD-01"
+   ],
+   "conditional_items_not_blocking_es_scope": [
+    "Plazo numérico de conducción PT: solo si se automatiza (lectura íntegra del Anexo V DL 151/2017)."
+   ],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-ssti-cellulitis-abscess-adult",
+   "file": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v2.json",
+   "sha256": "e81a3aa4ce0f400fc27d26282f9b8c54335049cb0c2025189d2b352b8cfd4e44",
+   "material_blockers": [
+    "INDEPENDENT_HUMAN_CLINICAL_VALIDATION",
+    "SSTI_ABSCESS_ANTIBIOTIC_AFTER_DRAINAGE_CONTRADICTION (IDSA 2014 vs decisión compartida BMJ 2018 dentro del mismo perfil)",
+    "SSTI_CONF16_NO_NUMERIC_HYPERGLYCEMIA_THRESHOLD (caso BND-02 usa glucemia 430 sin umbral definido)"
+   ],
+   "owner_questions_proposed": [
+    "DEC-SSTI-ABSCESS-ABX-01"
+   ],
+   "conditional_items_not_blocking_es_scope": [
+    "Cotejar FT ES de cefalexina, cloxacilina y clindamicina solo si se vinculan product_id cerrados en ES.",
+    "Conservar visibles las 6 incidencias editoriales CDC/WSES en cuarentena."
+   ],
+   "ready_for_activation": false
+  }
+ ],
+ "global_findings": [
+  {
+   "id": "GF-INTL03-LAYERS",
+   "finding": "8 de 11 perfiles no tienen international_clinical_core ni national_pharmacological_and_regulatory_adapters redactados (INTL-03), aunque la auditoría de Gemini los declara 'COMPLIANT'. La capa de adaptadores nacionales y evidencia se deriva ahora de sus fuentes (intl03_layers.py); falta la matriz de discrepancias y la consulta multi-jurisdicción.",
+   "profiles": [
+    "tx-cap-adult",
+    "tx-pediatric-croup",
+    "tx-acute-asthma-exacerbation-adult",
+    "tx-copd-exacerbation-adult",
+    "tx-stemi-acute-phase-adult",
+    "tx-eap-acute-pulmonary-edema-adult",
+    "tx-atrial-fibrillation-rvr-adult",
+    "tx-renal-colic-and-uti-adult"
+   ]
+  },
+  {
+   "id": "GF-CAP-NOT-OVERWRITTEN",
+   "finding": "CAP v2 no corrige los umbrales de estabilidad; se conserva la corrección ATS 2025 Tabla 6 del repositorio."
+  },
+  {
+   "id": "GF-PT-RCM-DECISIONS",
+   "finding": "El repositorio registra DEC-PT-RCM-01..04 como SÍ del propietario (commit cdcc656, autoría OpenCode, 30/11/2026); el encargo actual las da por pendientes. Sin cambios; requiere confirmación del propietario."
+  }
+ ],
+ "owner_questions_proposed": [
+  {
+   "id": "DEC-SSTI-ABSCESS-ABX-01",
+   "question_es": "En absceso cutáneo simple tras incisión y drenaje, sin celulitis extensa, signos sistémicos, inmunosupresión ni fracaso previo: ¿Emergency NO recomienda antibiótico sistémico de forma automática (IDSA 2014) y muestra la decisión compartida con TMP-SMX/clindamicina (BMJ Rapid Recommendations 2018) solo como consulta etiquetada, sin pauta por defecto?",
+   "evidence": [
+    "IDSA 2014",
+    "BMJ 2018;360:k243",
+    "profile SSTI v2"
+   ]
+  },
+  {
+   "id": "DEC-ASTHMA-MGSO4-OFFLABEL-01",
+   "question_es": "¿Se admite en el asma aguda grave la pauta de sulfato de magnesio 2 g IV (13,33 mL de la ampolla ES 1,5 g/10 mL) a pesar de no figurar así en la ficha técnica?",
+   "evidence": [
+    "dossier v4 tx-acute-asthma",
+    "CIMA 78350/23622"
+   ]
+  },
+  {
+   "id": "DEC-RENAL-TAMSULOSIN-OFFLABEL-01",
+   "question_es": "¿Se admite tamsulosina como terapia expulsiva en cólico nefrítico a pesar de que CIMA 67217 no la indica para esa indicación ni en mujeres?",
+   "evidence": [
+    "dossier v4 tx-renal-colic-and-uti"
+   ]
+  },
+  {
+   "id": "DEC-SYNCOPE-BRADY-THRESHOLD-01",
+   "question_es": "En síncope, ¿se fija 50 lpm como umbral de bradicardia que bloquea el alta (CONF-15 y caso BND-02), manteniendo <40 lpm despierto como criterio ESC de alto riesgo?",
+   "evidence": [
+    "profile syncope v2: required_inputs vs CONF-15"
+   ]
+  }
+ ],
+ "not_changed": {
+  "owner_decisions_confirmed": 7,
+  "pt_proposals": "sin cambios (ver GF-PT-RCM-DECISIONS)"
+ }
+}

@@ -412,6 +412,34 @@
         "zh"
       ]
     },
+    "discharge": {
+      "type": "object",
+      "required": [
+        "report",
+        "instructions",
+        "treatment",
+        "follow_up",
+        "warning_signs"
+      ],
+      "properties": {
+        "report": {
+          "type": "string"
+        },
+        "instructions": {
+          "type": "string"
+        },
+        "treatment": {
+          "type": "string"
+        },
+        "follow_up": {
+          "type": "string"
+        },
+        "warning_signs": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
     "therapeutic_plan": {
       "$ref": "#/$defs/therapeutic_plan"
     },
@@ -736,6 +764,280 @@
           "items": {
             "type": "string"
           }
+        },
+        "calculation_provenance": {
+          "type": "object",
+          "required": [
+            "calculator",
+            "value",
+            "unit",
+            "inputs",
+            "source",
+            "edited_fields",
+            "context_digest",
+            "calculator_revision",
+            "reviewed_at",
+            "calculation_token"
+          ],
+          "properties": {
+            "calculator": {
+              "type": "string",
+              "enum": [
+                "anion-gap",
+                "albumin-corrected-anion-gap",
+                "delta-ratio",
+                "corrected-sodium-glucose",
+                "corrected-calcium",
+                "effective-osmolality",
+                "calculated-osmolality",
+                "winter-pco2",
+                "cockcroft-gault",
+                "ckd-epi-2021",
+                "qtc-bazett",
+                "qtc-fridericia",
+                "free-water-deficit",
+                "bedside-schwartz",
+                "pao2-fio2",
+                "maddrey-formula",
+                "fena",
+                "feurea",
+                "aa-gradient",
+                "cao2",
+                "meld-na-formula"
+              ]
+            },
+            "value": {
+              "type": "number"
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "mmol/L",
+                "mg/dL",
+                "mOsm/kg",
+                "mmHg (expected ±2)",
+                "mL/min",
+                "mL/min/1.73m2",
+                "s",
+                "ratio",
+                "L",
+                "points",
+                "mmHg",
+                "mL O2/dL",
+                "percent",
+                "points (legacy MELD-Na; not current OPTN MELD 3.0)"
+              ]
+            },
+            "inputs": {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "Na": {
+                  "type": "number"
+                },
+                "Cl": {
+                  "type": "number"
+                },
+                "HCO3": {
+                  "type": "number"
+                },
+                "glucose": {
+                  "type": "number"
+                },
+                "albumin": {
+                  "type": "number"
+                },
+                "Ca": {
+                  "type": "number"
+                },
+                "BUN": {
+                  "type": "number"
+                },
+                "Scr": {
+                  "type": "number"
+                },
+                "QT": {
+                  "type": "number"
+                },
+                "HR": {
+                  "type": "number"
+                },
+                "age": {
+                  "type": "number"
+                },
+                "weight_kg": {
+                  "type": "number"
+                },
+                "sex": {
+                  "type": "string"
+                },
+                "sample_type": {
+                  "type": "string"
+                },
+                "tbw": {
+                  "type": "number"
+                },
+                "height_cm": {
+                  "type": "number"
+                },
+                "PaO2": {
+                  "type": "number"
+                },
+                "FiO2": {
+                  "type": "number"
+                },
+                "bilirubin": {
+                  "type": "number"
+                },
+                "PT_patient": {
+                  "type": "number"
+                },
+                "PT_control": {
+                  "type": "number"
+                },
+                "UNa": {
+                  "type": "number"
+                },
+                "PNa": {
+                  "type": "number"
+                },
+                "UCr": {
+                  "type": "number"
+                },
+                "PCr": {
+                  "type": "number"
+                },
+                "UUrea": {
+                  "type": "number"
+                },
+                "PUrea": {
+                  "type": "number"
+                },
+                "PaCO2": {
+                  "type": "number"
+                },
+                "Patm": {
+                  "type": "number"
+                },
+                "PH2O": {
+                  "type": "number"
+                },
+                "RQ": {
+                  "type": "number"
+                },
+                "INR": {
+                  "type": "number"
+                },
+                "dialysis_last_7_days": {
+                  "type": "string"
+                },
+                "legacy_acknowledged": {
+                  "type": "string"
+                },
+                "Hb": {
+                  "type": "number"
+                },
+                "SaO2": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            },
+            "source": {
+              "type": "object",
+              "required": [
+                "reference",
+                "time_label",
+                "provenance",
+                "sha256"
+              ],
+              "properties": {
+                "reference": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "time_label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "provenance": {
+                  "type": "string",
+                  "maxLength": 50000
+                },
+                "sha256": {
+                  "type": "string",
+                  "maxLength": 50000
+                }
+              },
+              "additionalProperties": false
+            },
+            "edited_fields": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Na",
+                  "Cl",
+                  "HCO3",
+                  "glucose",
+                  "albumin",
+                  "Ca",
+                  "BUN",
+                  "Scr",
+                  "QT",
+                  "HR",
+                  "age",
+                  "weight_kg",
+                  "sex",
+                  "sample_type",
+                  "tbw",
+                  "height_cm",
+                  "PaO2",
+                  "FiO2",
+                  "bilirubin",
+                  "PT_patient",
+                  "PT_control",
+                  "UNa",
+                  "PNa",
+                  "UCr",
+                  "PCr",
+                  "UUrea",
+                  "PUrea",
+                  "PaCO2",
+                  "Patm",
+                  "PH2O",
+                  "RQ",
+                  "INR",
+                  "dialysis_last_7_days",
+                  "legacy_acknowledged",
+                  "Hb",
+                  "SaO2"
+                ]
+              },
+              "maxItems": 200
+            },
+            "context_digest": {
+              "type": "string",
+              "maxLength": 50000
+            },
+            "calculator_revision": {
+              "type": "string",
+              "maxLength": 50000
+            },
+            "reviewed_at": {
+              "type": "string",
+              "maxLength": 50000
+            },
+            "calculation_token": {
+              "type": "string",
+              "maxLength": 50000
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
@@ -1030,6 +1332,887 @@
             "required_module": {
               "type": "string",
               "const": "medication-selection-safety"
+            }
+          },
+          "additionalProperties": false
+        },
+        "flow": {
+          "type": "object",
+          "required": [
+            "flow_revision",
+            "diagnosis",
+            "recognized",
+            "facts",
+            "completeness",
+            "missing",
+            "alerts",
+            "source_updates"
+          ],
+          "properties": {
+            "flow_revision": {
+              "type": "string",
+              "maxLength": 50000
+            },
+            "diagnosis": {
+              "type": "object",
+              "required": [
+                "label",
+                "module_id",
+                "status",
+                "origin"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "maxLength": 50000
+                },
+                "module_id": {
+                  "type": "string",
+                  "maxLength": 50000
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "established",
+                    "hypothesis"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "direct",
+                    "episode"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "recognized": {
+              "type": "object",
+              "required": [
+                "query",
+                "drug",
+                "age_years",
+                "weight_kg",
+                "diagnosis",
+                "unknown_drug_request"
+              ],
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "maxLength": 50000
+                },
+                "drug": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "age_years": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "weight_kg": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "diagnosis": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "label",
+                        "module_id"
+                      ],
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "maxLength": 50000
+                        },
+                        "module_id": {
+                          "type": "string",
+                          "maxLength": 50000
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unknown_drug_request": {
+                  "type": "boolean"
+                },
+                "ambiguities": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "maxItems": 200
+                },
+                "supported_flow": {
+                  "type": "boolean"
+                },
+                "matched_contracts": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "maxItems": 200
+                },
+                "weight_based_request": {
+                  "type": "boolean"
+                },
+                "requested_dose_mcg_min": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "presentation_reference": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "facts": {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "allergy_status": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "reviewed_none",
+                    "documented"
+                  ]
+                },
+                "medication_status": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "reviewed_none",
+                    "documented"
+                  ]
+                },
+                "coexisting_diagnoses": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "maxItems": 200
+                },
+                "infusion_preparation": {
+                  "type": "object",
+                  "required": [
+                    "drug",
+                    "amount_mg",
+                    "final_volume_ml",
+                    "diluent",
+                    "product_reference",
+                    "product_verified",
+                    "compatibility_verified"
+                  ],
+                  "properties": {
+                    "drug": {
+                      "type": "string",
+                      "enum": [
+                        "isoprenaline"
+                      ]
+                    },
+                    "amount_mg": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "final_volume_ml": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "diluent": {
+                      "type": "string",
+                      "maxLength": 50000
+                    },
+                    "product_reference": {
+                      "type": "string",
+                      "maxLength": 50000
+                    },
+                    "product_verified": {
+                      "type": "boolean"
+                    },
+                    "compatibility_verified": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "parameters": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "required": [
+                      "state",
+                      "value",
+                      "unit",
+                      "source"
+                    ],
+                    "properties": {
+                      "state": {
+                        "type": "string",
+                        "enum": [
+                          "confirmed",
+                          "unknown"
+                        ]
+                      },
+                      "value": {
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "unit": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "source": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "infusion_proposal": {
+                  "type": "object",
+                  "required": [],
+                  "properties": {
+                    "amount_mg": {
+                      "type": "number"
+                    },
+                    "base_amount_mg": {
+                      "type": "number"
+                    },
+                    "concentration_multiplier": {
+                      "type": "number"
+                    },
+                    "final_volume_ml": {
+                      "type": "number"
+                    },
+                    "dose_mcg_min": {
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            },
+            "completeness": {
+              "type": "string",
+              "enum": [
+                "complete_for_scope",
+                "missing_data",
+                "partial_coverage",
+                "reference"
+              ]
+            },
+            "missing": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "code",
+                  "field",
+                  "message"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "field": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "message": {
+                    "type": "string",
+                    "maxLength": 50000
+                  }
+                },
+                "additionalProperties": false
+              },
+              "maxItems": 200
+            },
+            "alerts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "code",
+                  "state",
+                  "severity",
+                  "affected",
+                  "message",
+                  "action",
+                  "source_refs"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "state": {
+                    "type": "string",
+                    "enum": [
+                      "detected",
+                      "clear_within_coverage",
+                      "not_evaluable"
+                    ]
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "contraindication",
+                      "precaution",
+                      "interaction",
+                      "insufficient_data",
+                      "none"
+                    ]
+                  },
+                  "severity": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "affected": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "message": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "action": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "source_refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "module_id",
+                        "path",
+                        "sha256",
+                        "language"
+                      ],
+                      "properties": {
+                        "module_id": {
+                          "type": "string"
+                        },
+                        "path": {
+                          "type": "string"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "minLength": 64
+                        },
+                        "language": {
+                          "type": "string",
+                          "const": "original"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "additionalProperties": false
+              },
+              "maxItems": 200
+            },
+            "source_updates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "state",
+                  "module_id",
+                  "message"
+                ],
+                "properties": {
+                  "state": {
+                    "type": "string",
+                    "enum": [
+                      "monitor_not_available",
+                      "publication_detected",
+                      "change_reviewed",
+                      "incorporated"
+                    ]
+                  },
+                  "module_id": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "message": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "source_id": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "record_status": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "record_sha256": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "queue_path": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "queue_sha256": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "event_id": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "source_version": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "event_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "scope": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "requires_review": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "maxItems": 200
+            },
+            "infusion": {
+              "type": "object",
+              "required": [
+                "drug",
+                "dose_mcg_min",
+                "concentration_mcg_ml",
+                "rate_ml_h",
+                "preparation",
+                "weight_required",
+                "scope"
+              ],
+              "properties": {
+                "drug": {
+                  "type": "string",
+                  "enum": [
+                    "isoprenaline"
+                  ]
+                },
+                "dose_mcg_min": {
+                  "type": "number"
+                },
+                "concentration_mcg_ml": {
+                  "type": "number"
+                },
+                "rate_ml_h": {
+                  "type": "number"
+                },
+                "preparation": {
+                  "type": "object",
+                  "required": [
+                    "drug",
+                    "amount_mg",
+                    "final_volume_ml",
+                    "diluent",
+                    "product_reference",
+                    "product_verified",
+                    "compatibility_verified"
+                  ],
+                  "properties": {
+                    "drug": {
+                      "type": "string",
+                      "enum": [
+                        "isoprenaline"
+                      ]
+                    },
+                    "amount_mg": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "final_volume_ml": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "diluent": {
+                      "type": "string",
+                      "maxLength": 50000
+                    },
+                    "product_reference": {
+                      "type": "string",
+                      "maxLength": 50000
+                    },
+                    "product_verified": {
+                      "type": "boolean"
+                    },
+                    "compatibility_verified": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "weight_required": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "scope": {
+                  "type": "string",
+                  "maxLength": 50000
+                }
+              },
+              "additionalProperties": false
+            },
+            "tests": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "bucket",
+                  "index",
+                  "kind",
+                  "source_reference",
+                  "time_label",
+                  "provenance",
+                  "content",
+                  "review_state",
+                  "numeric_extraction",
+                  "final_note_attestation"
+                ],
+                "properties": {
+                  "bucket": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "index": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "kind": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "source_reference": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "time_label": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "provenance": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  "content": {
+                    "$ref": "#/$defs/interpretation_fields"
+                  },
+                  "review_state": {
+                    "type": "string",
+                    "enum": [
+                      "recorded_acceptance",
+                      "recorded_calculation",
+                      "pending_review"
+                    ]
+                  },
+                  "numeric_extraction": {
+                    "type": "string",
+                    "enum": [
+                      "not_performed"
+                    ]
+                  },
+                  "final_note_attestation": {
+                    "type": "boolean",
+                    "const": false
+                  }
+                },
+                "additionalProperties": false
+              },
+              "maxItems": 200
+            },
+            "source_review_revision": {
+              "type": "string",
+              "maxLength": 50000
+            },
+            "scope": {
+              "type": "string",
+              "maxLength": 50000
+            },
+            "infusion_proposal": {
+              "type": "object",
+              "required": [
+                "drug",
+                "dose_unit",
+                "initial_dose_mcg_min",
+                "dose_mcg_min",
+                "amount_mg",
+                "base_amount_mg",
+                "concentration_multiplier",
+                "selected_final_volume_ml",
+                "options",
+                "weight_required",
+                "stock_assumed",
+                "operational_preparation_confirmed",
+                "ampoule_message",
+                "owner_decision",
+                "medication_text_digest"
+              ],
+              "properties": {
+                "drug": {
+                  "type": "string",
+                  "enum": [
+                    "isoprenaline"
+                  ]
+                },
+                "dose_unit": {
+                  "type": "string",
+                  "enum": [
+                    "microgram/min"
+                  ]
+                },
+                "initial_dose_mcg_min": {
+                  "type": "number"
+                },
+                "dose_mcg_min": {
+                  "type": "number"
+                },
+                "amount_mg": {
+                  "type": "number"
+                },
+                "base_amount_mg": {
+                  "type": "number"
+                },
+                "concentration_multiplier": {
+                  "type": "number",
+                  "enum": [
+                    1,
+                    2,
+                    4
+                  ]
+                },
+                "selected_final_volume_ml": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "final_volume_ml",
+                      "concentration_mcg_ml",
+                      "rate_ml_h",
+                      "base_concentration_mcg_ml",
+                      "base_rate_ml_h"
+                    ],
+                    "properties": {
+                      "final_volume_ml": {
+                        "type": "number"
+                      },
+                      "concentration_mcg_ml": {
+                        "type": "number"
+                      },
+                      "rate_ml_h": {
+                        "type": "number"
+                      },
+                      "base_concentration_mcg_ml": {
+                        "type": "number"
+                      },
+                      "base_rate_ml_h": {
+                        "type": "number"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "maxItems": 200
+                },
+                "weight_required": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "stock_assumed": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "operational_preparation_confirmed": {
+                  "type": "boolean"
+                },
+                "ampoule_message": {
+                  "type": "string",
+                  "maxLength": 50000
+                },
+                "owner_decision": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "version",
+                    "path",
+                    "record_digest"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 50000
+                    },
+                    "version": {
+                      "type": "integer"
+                    },
+                    "path": {
+                      "type": "string",
+                      "maxLength": 50000
+                    },
+                    "record_digest": {
+                      "type": "string",
+                      "maxLength": 50000
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "medication_text_digest": {
+                  "type": "string",
+                  "maxLength": 50000
+                }
+              },
+              "additionalProperties": false
+            },
+            "reconciliation": {
+              "type": "object",
+              "required": [
+                "policy",
+                "confirmed_coexisting",
+                "differential_hypotheses_merged",
+                "evaluation_state",
+                "rules"
+              ],
+              "properties": {
+                "policy": {
+                  "type": "object"
+                },
+                "confirmed_coexisting": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "maxItems": 20
+                },
+                "differential_hypotheses_merged": {
+                  "type": "boolean"
+                },
+                "evaluation_state": {
+                  "type": "string",
+                  "enum": [
+                    "not_evaluable_missing_data"
+                  ]
+                },
+                "rules": {
+                  "type": "array",
+                  "maxItems": 50,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "conflict_id",
+                      "severity",
+                      "activation",
+                      "reason",
+                      "coexisting_pair",
+                      "clinical_conflict_es",
+                      "required_action_es",
+                      "evidence_paths",
+                      "evidence_checked_here"
+                    ],
+                    "properties": {
+                      "conflict_id": {
+                        "type": "string"
+                      },
+                      "severity": {
+                        "type": "string"
+                      },
+                      "activation": {
+                        "type": "string",
+                        "enum": [
+                          "active_in_acute_calculator",
+                          "active_as_reference_guard",
+                          "isolated",
+                          "isolated_draft_not_admitted"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "coexisting_pair": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "clinical_conflict_es": {
+                        "type": "string"
+                      },
+                      "required_action_es": {
+                        "type": "string"
+                      },
+                      "evidence_paths": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "evidence_checked_here": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
             }
           },
           "additionalProperties": false

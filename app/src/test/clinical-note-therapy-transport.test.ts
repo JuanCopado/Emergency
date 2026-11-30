@@ -1,13 +1,17 @@
 // Integration of PR114 transport failures with PR116's typed review refusals.
 import { afterEach, expect, it, vi } from 'vitest';
-import { ClinicalApiResponseError, exportClinicalNote, suggestTherapeuticPlan, validateTherapeuticPlan } from '../clinical-note/api';
-import type { ClinicalNotePayload } from '../clinical-note/types';
+import { calculateReviewedTest, ClinicalApiResponseError, exportClinicalNote, generateTherapeuticFlow, prepareTestCalculation, previewTherapeuticFlow, suggestTherapeuticPlan, validateTherapeuticPlan } from '../clinical-note/api';
+import type { ClinicalNotePayload, TestCalculationCandidate, TestReportReference, TherapeuticFlowRequest } from '../clinical-note/types';
 
 const note = {} as ClinicalNotePayload;
 const operations = [
   ['suggest', () => suggestTherapeuticPlan(note, { label: 'Synthetic QA', module_id: null, selection: 'manual' }, { weight_kg: null, allergies_reviewed: true })],
   ['validate', () => validateTherapeuticPlan(note, { individualized: true, medication_safety_reviewed: true })],
   ['export', () => exportClinicalNote(note, 'json')],
+  ['flow', () => generateTherapeuticFlow({} as TherapeuticFlowRequest)],
+  ['preview', () => previewTherapeuticFlow(note)],
+  ['tests prepare', () => prepareTestCalculation(note, {} as TestReportReference)],
+  ['tests calculate', () => calculateReviewedTest(note, {} as TestCalculationCandidate, { confirmed: true })],
 ] as const;
 afterEach(() => vi.unstubAllGlobals());
 
@@ -23,4 +27,27 @@ it.each(operations)('%s preserves authoritative review error status and code', a
   expect(failure.status).toBe(409);
   expect(failure.code).toBe('THERAPY_REVIEW_INVALID');
   expect(failure.message).toBe('Synthetic stale review');
+});
+
+it('sends the discharge document selector only for the separate documents', async () => {
+  const bodies: unknown[] = [];
+  vi.stubGlobal('fetch', vi.fn(async (_url: string, init: RequestInit) => {
+    bodies.push(JSON.parse(String(init.body)));
+    return new Response(JSON.stringify({ filename: 'x.docx', mime_type: 'application/octet-stream', content_base64: 'QQ==' }), { status: 200 });
+  }));
+  await exportClinicalNote(note, 'docx');
+  await exportClinicalNote(note, 'docx', 'patient');
+  await exportClinicalNote(note, 'pdf', 'professional');
+  expect(bodies).toEqual([{ note, format: 'docx' }, { note, format: 'docx', document: 'patient' }, { note, format: 'pdf', document: 'professional' }]);
+});
+
+it('sends the chosen calculator to tests/prepare and defaults to the anion gap', async () => {
+  const bodies: Record<string, unknown>[] = [];
+  vi.stubGlobal('fetch', vi.fn(async (_url: string, init: RequestInit) => {
+    bodies.push(JSON.parse(String(init.body)));
+    return new Response(JSON.stringify({ blocked: true, issues: [], candidate: null }), { status: 200 });
+  }));
+  await prepareTestCalculation(note, { bucket: 'laboratory', index: 0 });
+  await prepareTestCalculation(note, { bucket: 'laboratory', index: 0 }, 'corrected-calcium');
+  expect(bodies.map(body => body.calculator)).toEqual(['anion-gap', 'corrected-calcium']);
 });

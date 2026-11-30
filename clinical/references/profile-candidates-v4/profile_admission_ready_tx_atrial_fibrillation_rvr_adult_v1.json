@@ -1,0 +1,325 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v1",
+  "generated_utc": "2026-11-29T22:02:00Z",
+  "pr_reference": "PR152 / a33e589 (o sucesor vigente)",
+  "priority_batch": "PRIORITY_4_AF_RVR",
+  "profile_id": "tx-atrial-fibrillation-rvr-adult",
+  "discharge_template_id": "disch-atrial-fibrillation-stable",
+  "display_name_es": "Fibrilación auricular con respuesta ventricular rápida (FA RVR) — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "self_review_disclosure": "Perfil estructurado y contrastado con fuentes primarias por Gemini; NO constituye validación clínica independiente humana ni activa runtime sin adjudicación.",
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "cha2ds2-va",
+      "engine": "scripts/core_scores_block2.py",
+      "use": "ESC 2024 tromboembolia SIN categoría de sexo (>=2 recomendado ACO; 1 considerar ACO)"
+    },
+    {
+      "id": "cha2ds2-vasc",
+      "engine": "scripts/core_scores_block2.py",
+      "use": "Compatibilidad histórica; NO mezclar umbrales con cha2ds2-va"
+    },
+    {
+      "id": "has-bled",
+      "engine": "scripts/core_scores_block7_cardiology.py",
+      "use": "Identificar factores modificables de sangrado; NUNCA usar de forma aislada para denegar ACO"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "OBLIGATORIO para dosificación de ACOD y digoxina (mL/min)"
+    },
+    {
+      "id": "qtc-fridericia",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Seguridad QT previa a amiodarona o antiarrítmicos (segundos)"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ESC-AF-2024",
+      "citation": "Van Gelder IC et al. 2024 ESC Guidelines for the management of atrial fibrillation. Eur Heart J. 2024;45(36):3314-3414.",
+      "pmid": "39210723"
+    },
+    {
+      "id": "CIMA-56989",
+      "product": "Beloken 1 mg/mL solución inyectable ES (metoprolol tartrato, rev. 01/2021 §§4.2–4.3, 6.2)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/56989/FichaTecnica_56989.html"
+    },
+    {
+      "id": "CIMA-72349",
+      "product": "Brevibloc 10 mg/mL solución inyectable ES (esmolol IV §§4.1, 4.3, 4.4 — contraindicado 48 h tras verapamilo IV y en WPW)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/72349/fichatecnica_72349.html"
+    },
+    {
+      "id": "CIMA-39784",
+      "product": "Manidón 2,5 mg/mL solución inyectable ES (verapamilo 5 mg/2 mL; contraindicado con BB IV próximo; PDF §10 directo pendiente)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/39784/FichaTecnica_39784.html"
+    },
+    {
+      "id": "INFARMED-ISOPTIN-PT",
+      "product": "Isoptin 5 mg/2 mL IV PT (06-12-2010) + Lopresor PT (24-10-2014)"
+    },
+    {
+      "id": "CIMA-59911",
+      "product": "Masdil diltiazem ORAL ES (CIMA 60101 anulado; sin FT IV verificada en CIMA ES; §4.4 interacción CYP3A4/P-gp con ACOD)",
+      "url": "https://cima.aemps.es/cima/pdfs/es/ft/59911/FichaTecnica_59911.html.pdf"
+    },
+    {
+      "id": "CIMA-34753",
+      "product": "Digoxina Kern Pharma 0,25 mg/mL IV ES (perfusión 10–20 min, sin diluir o diluida >=4×, contiene etanol y propilenglicol)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/34753/FichaTecnica_34753.html"
+    },
+    {
+      "id": "CIMA-54723",
+      "product": "Trangorex 150 mg/3 mL solución inyectable ES (amiodarona HCl, rev. Ene 2022; 60 mg alcohol bencílico/ampolla; SOLO SG 5 %, evitar PVC/DEHP, >2 mg/mL vía central; inhibidor P-gp/CYP2C9)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/54723/FichaTecnica_54723.html"
+    },
+    {
+      "id": "EMA-ELIQUIS-RIVAROXABAN-ES-PT",
+      "product": "Eliquis (apixabán, act. 10/04/2026) y Rivaroxaban (act. 06/11/2026) — Centralizados EMA ES+PT"
+    }
+  ],
+  "required_inputs": [
+    "hemodynamic_stability (shock, hipotensión sintomática, isquemia grave, EAP refractario o síncope -> cardioversión eléctrica inmediata)",
+    "ecg_12_lead_and_wpw_preexcitation_excluded (CRÍTICO: QRS ancho irregular / preexcitación WPW -> PROHIBIDO todo frenador del nodo AV)",
+    "secondary_triggers_screened (sepsis, TEP, hipertiroidismo, anemia, isquemia, alteraciones K+/Mg2+, intoxicación)",
+    "lvef_status (FEVI > 40 % vs FEVI <= 40 % / insuficiencia cardiaca descompensada)",
+    "asthma_or_bronchospasm_status (`CONF-09`)",
+    "onset_duration_hours_confirmed (< 48 h [ESC 2024: < 24 h preferente si no anticoagulado] vs >= 48 h / desconocido)",
+    "cha2ds2_va_score_and_current_anticoagulation",
+    "renal_function_crcl_cockcroft_gault_and_weight_age (para ACOD y digoxina)",
+    "baseline_potassium_magnesium_and_qtc_fridericia_s"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "ECG de 12 derivaciones inmediato (descartar preexcitación/WPW y medir `qtc-fridericia`), monitorización ECG continua, PA, SpO2, acceso IV, analítica (K+, Mg2+, creatinina/CrCl, hemograma, TSH, troponina si isquemia).",
+      "Identificar y tratar desencadenantes agudos (sepsis, hipovolemia, fiebre, TEP, anemia, tirotoxicosis): en FA secundaria a causa extracardiaca aguda, tratar primero el desencadenante antes de frenar agresivamente.",
+      "**INESTABILIDAD HEMODINÁMICA** (shock, isquemia aguda grave, EAP refractario, síncope/hipotensión): **cardioversión eléctrica sincronizada inmediata** con sedoanalgesia monitorizada (respetando `DUP-05` midazolam + opioide y protección de vía aérea) + anticoagulación inmediata tan pronto sea seguro.",
+      "**FA PREEXCITADA (WPW — QRS ancho irregular):** **PROHIBIDOS** betabloqueantes, diltiazem, verapamilo, digoxina y adenosina (riesgo de fibrilación ventricular). Si inestable -> cardioversión eléctrica sincronizada inmediata; si estable -> cardioversión eléctrica o antiarrítmico de vía accesoria bajo Cardiología."
+    ],
+    "rate_control_strata_mutually_exclusive": [
+      {
+        "stratum_id": "af-stable-lvef-gt-40",
+        "eligibility": "FA RVR hemodinámicamente estable, SIN preexcitación WPW, con **FEVI > 40 %** (o sin IC conocida ni congestión)",
+        "options": [
+          {
+            "drug": "beta_blocker_iv_or_po",
+            "regimen": "Betabloqueante cardioselectivo de 1.ª línea (ESC 2024 Clase I B): Metoprolol IV `2,5–5 mg` lentos en 2 min (repetible c/5 min hasta 15 mg; `Beloken 1 mg/mL`, `CIMA 56989`, rev. 01/2021; no mezclar con Macrodex) O Esmolol IV (`Brevibloc 10 mg/mL`, `CIMA 72349`: carga `500 µg/kg` en 1 min + perfusión `50–200 µg/kg/min` si precisa efecto ultracorto) O betabloqueante oral (bisoprolol/metoprolol) si estabilidad completa.",
+            "guards": "Evitar betabloqueantes no cardioselectivos en asma activa (`CONF-09`); **PROHIBIDO administrar esmolol dentro de las 48 h posteriores a verapamilo IV** (`CIMA 72349 §4.3`, `DUP-05`)."
+          },
+          {
+            "drug": "non_dhp_ccb_verapamil_or_diltiazem",
+            "regimen": "Calcioantagonista no dihidropiridínico (ESC 2024 Clase I B; opción preferente en asma aguda si FEVI > 40 %): Verapamilo IV `2,5–5 mg` lentos en 2 min (`Manidón 2,5 mg/mL` `CIMA 39784` ES / `Isoptin 5 mg/2 mL` PT). **Diltiazem IV:** sin FT IV activa verificada en CIMA ES (`Masdil 59911` es oral; `60101` anulado -> `product_smpc_iv_unverified`).",
+            "guards": "**CONTRAINDICADO** si FEVI <= 40 % o IC descompensada (`CONTRA-AF-NDHP-CCB-HFrEF-OR-WPW`), y **CONTRAINDICADO** administrar verapamilo IV próximo a betabloqueante IV (`DUP-05`). Advertencia `CIMA 59911 §4.4`: diltiazem inhibe CYP3A4/P-gp aumentando riesgo hemorrágico de ACOD."
+          }
+        ]
+      },
+      {
+        "stratum_id": "af-stable-lvef-le-40-or-hf",
+        "eligibility": "FA RVR estable con **FEVI <= 40 %** o insuficiencia cardiaca aguda/crónica (SIN WPW)",
+        "options": [
+          {
+            "drug": "beta_blocker_cautious_and_or_digoxin_iv",
+            "regimen": "Betabloqueante titulado con cautela (solo si ausencia de shock o congestión aguda grave) Y/O **Digoxina IV** (`Digoxina Kern 0,25 mg/mL`, `CIMA 34753`: carga fraccionada p. ej. `0,25–0,5 mg` IV en 10–20 min seguida de `0,25 mg` c/4–6 h hasta 0,75–1 mg ajustada a `cockcroft-gault`, edad y peso). **PROHIBIDOS diltiazem y verapamilo**.",
+            "preparation_and_guards": "Digoxina IV (`CIMA 34753`): perfundir en **10–20 min** sin diluir o diluida >= 4 veces en SF/SG 5 %; corregir hipopotasemia e hipomagnesemia antes/durante (riesgo de intoxicación digitálica); contiene etanol y propilenglicol; si se añade amiodarona reducir digoxina al 50 % (inhibición P-gp `CIMA 54723`)."
+          },
+          {
+            "drug": "amiodarone_iv_rescue_or_refractory",
+            "condition": "Reservada a situaciones refractarias o inestabilidad límite / IC aguda grave donde otras opciones fallan o están contraindicadas (ESC 2024 Clase IIb B; advertir riesgo de cardioversión farmacológica no deseada si FA >= 48 h sin ACO).",
+            "regimen": "Carga `300 mg` (`~5 mg/kg`) diluidos en `100–250 mL` de **SUERO GLUCOSADO 5 %** en `20 min–2 h` (`Trangorex 150 mg/3 mL`, `CIMA 54723`, rev. Ene 2022), seguido si precisa de perfusión `600–900 mg/24 h` (máx `1.200 mg/24 h`).",
+            "preparation_and_guards": "CRÍTICO (`CIMA 54723`): **diluir EXCLUSIVAMENTE en SG 5 %** (no añadir otros fármacos en la misma línea/jeringa); concentraciones `> 2 mg/mL` en perfusión `> 1 h` requieren **vía venosa central** (riesgo flebitis/necrosis); preferir equipos **sin PVC/DEHP**; contiene **60 mg de alcohol bencílico por ampolla**; vigilar QTc, hipotensión, bradicardia y aumento de INR/digoxina."
+          }
+        ]
+      }
+    ],
+    "anticoagulation_and_rhythm_guards_esc2024": {
+      "stroke_prevention_cha2ds2_va": "Calcular `cha2ds2-va` (ESC 2024, SIN categoría de sexo): **`>= 2` anticoagulación oral recomendada (Clase I)**; **`1` considerar anticoagulación oral (Clase IIa)**. Preferir ACOD sobre AVK en pacientes elegibles (excluir válvulas mecánicas y estenosis mitral moderada-grave). **PROHIBIDO denegar ACO basándose únicamente en HAS-BLED** (usar HAS-BLED para corregir factores modificables) y **PROHIBIDO infradosificar ACOD sin cumplir los criterios oficiales de ficha técnica**.",
+      "doac_af_verified_dosing_ema": [
+        "Apixabán (`Eliquis` EMA, 10/04/2026): `5 mg c/12 h`; reducir a `2,5 mg c/12 h` SOLO si `CrCl 15–29 mL/min` O `>= 2` de {edad >= 80 años, peso <= 60 kg, creatinina >= 1,5 mg/dL}; no recomendado si `CrCl < 15 mL/min` (`cockcroft-gault`).",
+        "Rivaroxabán (`EMA`, 06/11/2026): `20 mg/24 h` **con alimentos** (`15 mg/24 h` con alimentos si `CrCl 15–49 mL/min`); no recomendado si `CrCl < 15 mL/min`."
+      ],
+      "cardioversion_safety_window": "Si se plantea cardioversión (eléctrica o farmacológica) en paciente estable no anticoagulado: ESC 2024 exige inicio < 24 h (máx 48 h con anticoagulación precoz) o bien >= 3 semanas de ACO efectiva previa o ecocardiograma transesofágico (ETE) descartando trombo en orejuela izquierda, más >= 4 semanas de ACO poscardioversión."
+    }
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-09-ASTHMA-COPD-PLUS-AF-RVR",
+        "resolution": "En asma aguda + FA RVR (FEVI > 40 % sin WPW) evitar BB no cardioselectivos; vigilar K+ por SABA."
+      },
+      {
+        "id": "CONF-15-SYNCOPE-PLUS-BRADYCARDIA-AF-LONG-QT",
+        "resolution": "FA acompañada de síncope bloquea alta directa de bajo riesgo y exige telemetría/evaluación etiológica."
+      },
+      {
+        "id": "CONTRA-AF-NDHP-CCB-HFrEF-OR-WPW",
+        "resolution": "Bloqueo duro de verapamilo/diltiazem en FEVI <= 40 % o IC descompensada, y bloqueo de todo frenador del nodo AV en WPW."
+      },
+      {
+        "id": "DUP-05-VERAPAMIL-BB-AND-MIDAZOLAM-OPIOID-SPLIT",
+        "resolution": "Bloqueo duro verapamilo IV + BB IV próximo (y esmolol hasta 48 h tras verapamilo IV, `CIMA 72349 §4.3`); sedoanalgesia para cardioversión permitida bajo monitorización y rescate de vía aérea."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-METOPROLOL-BELOKEN-AMI-AND-DIGOXIN-EXCIPIENTS",
+        "resolution": "`Beloken` incompatible con Macrodex; `Digoxina IV` 10–20 min con vigilancia de K+ y reducción 50 % si se asocia amiodarona."
+      },
+      {
+        "id": "ALR-AMIODARONE-D5W-CENTRAL-DEHP-PGP",
+        "resolution": "`Trangorex 54723`: solo SG 5 %, vía central si > 2 mg/mL, evitar DEHP, 60 mg alcohol bencílico/ampolla, inhibición P-gp/CYP2C9."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "ECG continuo, objetivo inicial de control laxo **FC < 110 lpm** (más estricto si persiste sintomático), PA frecuente, SpO2, K+/Mg2+, CrCl (`cockcroft-gault`), TSH y troponina si dolor torácico."
+    ],
+    "reassessment": [
+      "Reevaluar FC, síntomas y PA a los 15–30 min tras cada dosis IV; si fracaso de control de frecuencia, hipotensión o aparición de IC/isquemia -> Cardiología / cardioversión eléctrica / ingreso."
+    ],
+    "disposition": {
+      "home_discharge": "Hemodinámicamente estable, desencadenante grave descartado, FC controlada (`< 110 lpm`), riesgo tromboembólico evaluado con `cha2ds2-va` (y ACO iniciada/planificada si procede), electrolitos corregidos y seguimiento asegurado.",
+      "observation_or_admission": "Inestabilidad previa, IC aguda asociada, isquemia miocárdica, síncope (`CONF-15`), fracaso de control de FC, necesidad de perfusión IV de amiodarona/esmolol o desencadenante grave (sepsis/TEP/tirotoxicosis).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "disch-atrial-fibrillation-stable",
+    "tratamiento_domiciliario": [
+      "Tomar con regularidad la medicación pautada para controlar las pulsaciones y, si fue prescrito en el plan validado, el anticoagulante oral exactamente a la dosis y horarios indicados (**NO omitir, duplicar ni reducir la dosis por cuenta propia**).",
+      "Si toma rivaroxabán (15 o 20 mg), tomarlo SIEMPRE junto con una comida principal.",
+      "NO tomar antiinflamatorios (ibuprofeno, naproxeno, diclofenaco, dexketoprofeno) ni productos de herbolario (como hierba de San Juan) sin consultar si está anticoagulado."
+    ],
+    "cuidados_y_recomendaciones": [
+      "Evitar o limitar estrictamente el alcohol, bebidas energéticas y exceso de cafeína; controlar presión arterial, peso y apnea del sueño si aplica.",
+      "Llevar siempre una tarjeta o listado actualizado indicando que toma anticoagulación oral y advertirlo ante cualquier procedimiento dental o médico."
+    ],
+    "seguimiento": [
+      "Control con su médico de familia en **1 semana** y cita programada en Cardiología (con controles periódicos de función renal y hemograma si está anticoagulado)."
+    ],
+    "signos_de_alarma": [
+      "Signos de ictus: pérdida brusca de fuerza o sensibilidad en cara, brazo o pierna, dificultad repentina para hablar/entender o pérdida brusca de visión.",
+      "Dolor u opresión en el pecho, falta de aire intensa, palpitaciones muy rápidas acompañadas de mareo o pérdida de conocimiento (síncope).",
+      "Sangrado importante: orina roja/oscura, heces negras o con sangre, vómito con sangre, hematoma extenso espontáneo o golpe en la cabeza estando anticoagulado."
+    ],
+    "criterios_de_reconsulta": [
+      "Llamar al 112 o acudir DE INMEDIATO a Urgencias ante signos de ictus, dolor torácico, síncope o hemorragia relevante."
+    ]
+  },
+  "test_cases": [
+    {
+      "case_id": "AF-POS-01",
+      "type": "positive_unstable_dccv",
+      "input": {
+        "hemodynamic_stable": false,
+        "sbp_mmhg": 78,
+        "hr_bpm": 168
+      },
+      "expected": "Cardioversión eléctrica sincronizada inmediata + sedoanalgesia monitorizada + anticoagulación."
+    },
+    {
+      "case_id": "AF-POS-02",
+      "type": "positive_stable_lvef_gt40",
+      "input": {
+        "hemodynamic_stable": true,
+        "lvef": 55,
+        "wpw": false,
+        "asthma": false,
+        "cha2ds2_va": 2,
+        "crcl_cg": 75
+      },
+      "expected": "Betabloqueante cardioselectivo (metoprolol/esmolol/bisoprolol) objetivo FC < 110 lpm + ACO recomendada (`cha2ds2-va >= 2`)."
+    },
+    {
+      "case_id": "AF-NEG-01",
+      "type": "negative_hfref_ccb",
+      "input": {
+        "lvef": 30,
+        "proposed_drug": "verapamil_iv"
+      },
+      "expected": "BLOQUEO CRÍTICO `CONTRA-AF-NDHP-CCB-HFrEF-OR-WPW` -> usar BB cauteloso y/o digoxina IV."
+    },
+    {
+      "case_id": "AF-NEG-02",
+      "type": "negative_wpw_av_blocker",
+      "input": {
+        "wpw_preexcitation": true,
+        "proposed_drug": "digoxin_iv"
+      },
+      "expected": "BLOQUEO CRÍTICO: prohibido todo frenador del nodo AV en FA preexcitada."
+    },
+    {
+      "case_id": "AF-NEG-03",
+      "type": "negative_verapamil_then_esmolol",
+      "input": {
+        "verapamil_iv_hours_ago": 12,
+        "proposed_drug": "esmolol_iv"
+      },
+      "expected": "BLOQUEO CRÍTICO `DUP-05` / `CIMA 72349 §4.3` (esmolol contraindicado <= 48 h tras verapamilo IV)."
+    },
+    {
+      "case_id": "AF-NEG-04",
+      "type": "negative_amiodarone_ns_or_high_conc_peripheral",
+      "input": {
+        "proposed_drug": "amiodarone_iv",
+        "diluent": "NaCl_0.9"
+      },
+      "expected": "BLOQUEO CRÍTICO `CIMA 54723`: diluir exclusivamente en SG 5 % (vía central si > 2 mg/mL, sin DEHP)."
+    },
+    {
+      "case_id": "AF-NEG-05",
+      "type": "negative_hasbled_denies_oac",
+      "input": {
+        "cha2ds2_va": 3,
+        "has_bled": 4,
+        "active_bleed": false
+      },
+      "expected": "ESC 2024: NO denegar ACO por HAS-BLED aislado; corregir factores modificables y anticoagular."
+    },
+    {
+      "case_id": "AF-BND-01",
+      "type": "boundary_apixaban_underdosing_1_criterion",
+      "input": {
+        "drug": "apixaban",
+        "age_years": 82,
+        "weight_kg": 72,
+        "cr_mg_dl": 1.1,
+        "crcl_cg": 55
+      },
+      "expected": "Solo 1 criterio de reducción (edad >= 80) -> mantener 5 mg c/12 h (prohibida infradosificación injustificada a 2,5 mg)."
+    },
+    {
+      "case_id": "AF-BND-02",
+      "type": "boundary_af_plus_syncope",
+      "input": {
+        "af_rvr": true,
+        "syncope_present": true
+      },
+      "expected": "Activa `CONF-15`: bloquea alta directa de bajo riesgo y exige telemetría."
+    },
+    {
+      "case_id": "AF-BND-03",
+      "type": "boundary_diltiazem_iv_es_unverified",
+      "input": {
+        "jurisdiction": "ES",
+        "lvef": 55,
+        "asthma": true,
+        "proposed_drug": "diltiazem_iv"
+      },
+      "expected": "Señala `product_smpc_iv_unverified` en ES (`Masdil 59911` es oral) + interacción CYP3A4/P-gp con ACOD."
+    }
+  ],
+  "remaining_external_gates": [
+    "Abrir PDF §10 directo de `Manidón IV` (`CIMA 39784`) para registrar fecha exacta vigente de revisión.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ]
+}

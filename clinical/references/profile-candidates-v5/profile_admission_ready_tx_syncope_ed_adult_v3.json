@@ -1,0 +1,342 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T11:15:00Z",
+  "pr_reference": "PR152 / 7bb4924a (CI 20/20 PASS)",
+  "priority_batch": "PRIORITY_6_PE_SYNCOPE_SSTI",
+  "profile_id": "tx-syncope-ed-adult",
+  "discharge_template_id": "disch-low-risk-syncope-adult",
+  "display_name_es": "Síncope en urgencias — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "self_review_disclosure": "Perfil estructurado y contrastado con fuentes primarias por Gemini; NO constituye validación clínica independiente humana ni activa runtime sin adjudicación.",
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "canadian-syncope",
+      "engine": "scripts/core_scores_block7_cardiology.py",
+      "use": "Estratificación de riesgo a 30 días en urgencias"
+    },
+    {
+      "id": "qtc-fridericia",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Medición obligatoria de QTc en ECG de 12 derivaciones (segundos)"
+    },
+    {
+      "id": "tisdale-qt",
+      "engine": "scripts/specialist_scores_block2.py",
+      "use": "Riesgo de prolongación QT si medicación sospechosa"
+    },
+    {
+      "id": "shock-index-formula",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Cribado de hipovolemia/hemorragia oculta"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ESC-2018-SYNCOPE",
+      "citation": "Brignole M, Moya A, de Lange FJ, et al. 2018 ESC Guidelines for the diagnosis and management of syncope. Eur Heart J. 2018;39(21):1883-1948.",
+      "url": "https://academic.oup.com/eurheartj/article/39/21/1883/4939241"
+    },
+    {
+      "id": "DGT-ES-PRA-375-2018",
+      "citation": "España: Real Decreto 818/2009 Anexo IV modificado por Orden PRA/375/2018 (BOE-A-2018-4958) y Guía DGT 2018 (epígrafe 4: 6 meses sin recurrencias; inaptitud en síncope reflejo recurrente salvo circunstancias imposibles al volante).",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2018-4958"
+    },
+    {
+      "id": "IMT-PT-DL-151-2017",
+      "citation": "Portugal: Decreto-Lei n.º 138/2012 Anexo V modificado por Decreto-Lei n.º 151/2017 (Directiva 2016/1106/UE, §§4.1–4.2: inaptitud en síncope, muerte súbita abortada o arritmias con síncope).",
+      "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/151-2017-114315241"
+    },
+    {
+      "id": "ACC-AHA-HRS-2017-SYNCOPE",
+      "citation": "Shen WK et al. 2017 ACC/AHA/HRS Guideline for Syncope. Circulation. 2017;136(5):e60-e122.",
+      "doi": "10.1161/CIR.0000000000000499"
+    },
+    {
+      "id": "ACEP-SYNCOPE-AND-ACEP60",
+      "citation": "ACEP Clinical Policy on Syncope & ACEP CEDR Measure ACEP 60 (avoidance of admission in low-risk syncope)."
+    },
+    {
+      "id": "NICE-CG109-2023",
+      "citation": "NICE CG109 Transient loss of consciousness in over 16s (updated Nov 2023).",
+      "url": "https://www.nice.org.uk/guidance/cg109"
+    }
+  ],
+  "required_inputs": [
+    "true_tloc_syncope_confirmed (diferenciar de crisis epiléptica, caída mecánica, hipoglucemia, ictus/AIT vertebrobasilar o pseudosíncope psicógeno)",
+    "ecg_12_lead_performed_and_qtc_fridericia_s (OBLIGATORIO antes de cualquier decisión de alta)",
+    "orthostatic_bp_test (decúbito y bipedestación a 1 y 3 min: caída sostenida PAS >=20 mmHg, PAD >=10 mmHg o PAS <90 mmHg)",
+    "esc_2018_high_risk_features_screened (dolor torácico/disnea/abdominal/cefalea nueva, síncope en esfuerzo o decúbito, palpitaciones súbitas previas, ausencia de pródromos, historia familiar muerte súbita joven <40 a, cardiopatía estructural/FEVI reducida, PAS <90 mmHg no explicada, Hb/sangrado GI, bradicardia <40 lpm despierto, ECG anómalo/Brugada/QT largo/preexcitación/bloqueo bifascicular)",
+    "esc_2018_low_risk_features (pródromos vegetativos típicos, desencadenante vasovagal/situacional claro, bipedestación prolongada, sin cardiopatía, ECG normal)",
+    "current_medications (antihipertensivos, diuréticos, vasodilatadores, alfabloqueantes, antipsicóticos/antidepresivos, prolongadores QT)",
+    "driving_profession_or_high_risk_occupation (Grupo 1 particular vs Grupo 2 profesional)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "Tríada diagnóstica inicial OBLIGATORIA (ESC 2018 Clase I B): (1) historia detallada incluyendo testigos, (2) exploración física con prueba de bipedestación/ortostatismo y glucemia capilar, y (3) **ECG de 12 derivaciones** con cálculo de `qtc-fridericia`.",
+      "Descartar causas graves urgentes en paralelo: SCA/IAMCEST, TEP, disección aórtica, hemorragia digestiva o rotura de embarazo ectópico/AAA (realizar test de embarazo si mujer en edad fértil con hipotensión/dolor abdominal), taponamiento y arritmias malignas.",
+      "Si presencia de cualquier rasgo de **ALTO RIESGO (ESC 2018)** -> telemetría ECG inmediata continua y hospitalización/Unidad de Síncope; NO dar de alta desde urgencias."
+    ],
+    "management_strata_mutually_exclusive": [
+      {
+        "stratum_id": "syncope-low-risk-reflex-or-orthostatic",
+        "eligibility": "SOLO rasgos de bajo riesgo (síncope reflejo/vasovagal/situacional típico o hipotensión ortostática no complicada), ECG 12 derivaciones normal, sin cardiopatía estructural ni lesiones traumáticas relevantes",
+        "interventions": [
+          "Educación y tranquilidad sobre naturaleza benigna y reconocimiento precoz de pródromos (ESC 2018 Clase I B).",
+          "**Maniobras de contrapresión física (PCM)** en pacientes < 60 años con pródromos (cruce de piernas con tensión muscular, cuclillas, tracción de manos entrelazadas — ESC 2018 Clase IIa B).",
+          "**Revisión y reducción/retirada de fármacos hipotensores o prolongadores de QT** (ESC 2018 Clase IIa B) y evitar fármacos prolongadores de QT (`CONF-15`).",
+          "En hipotensión ortostática aguda: ingesta rápida de **`>= 240–500 mL` de agua** y reposición de volumen oral/IV si deshidratación; medias de compresión y elevación de cabecera nocturna; evitar sobrecarga de sal/líquidos si HTA, IC o ERC.",
+          "No iniciar fludrocortisona ni midodrina de rutina desde urgencias sin estudio ambulatorio de Unidad de Síncope / Cardiología."
+        ]
+      },
+      {
+        "stratum_id": "syncope-intermediate-risk",
+        "eligibility": "Ausencia de rasgos claros de alto riesgo pero SIN perfil inequívoco de bajo riesgo (p. ej. edad avanzada sin pródromos claros, comorbilidad estable, `canadian-syncope` intermedio)",
+        "interventions": [
+          "Observación monitorizada en urgencias / Unidad de Síncope (telemetría ECG) en lugar de alta inmediata sin observación, o derivación rápida a Unidad de Síncope según criterio ESC 2018 Clase I B."
+        ]
+      },
+      {
+        "stratum_id": "syncope-high-risk-or-cardiac",
+        "eligibility": "Cualquier rasgo de ALTO RIESGO ESC 2018, QTc prolongado (`> 470 ms` / `> 0,470 s`), bradicardia `< 40–50 lpm`, FA con síncope (`CONF-15`), traumatismo grave o sospecha de causa estructural/arrítmica",
+        "interventions": [
+          "Telemetría ECG continua inmediata, corrección de electrolitos (K+/Mg2+), suspensión de fármacos culpables (prolongadores QT/frenadores AV) y enrutamiento al protocolo específico de la causa (BAV/bradicardia -> marcapasos / `FAM-01` isoprenalina con `CONF-04`; SCA -> `tx-stemi`; TEP -> `tx-pulmonary-embolism`; HDA -> `tx-upper-gi-bleeding`).",
+          "**NO iniciar antiarrítmicos ni cronotrópicos empíricos sin diagnóstico ECG definido.**"
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-15-SYNCOPE-PLUS-BRADYCARDIA-AF-LONG-QT",
+        "resolution": "Síncope con QTc > 0,470 s, FC < 50 lpm o FA -> bloquea alta de bajo riesgo, exige telemetría y bloquea fármacos prolongadores de QT o frenadores AV sin diagnóstico ECG."
+      },
+      {
+        "id": "INTER-QT-PROLONGING-STACK",
+        "resolution": "Calcular `qtc-fridericia` (conversión explícita ms -> s) y `tisdale-qt`; evitar ondansetrón/macrólidos/fluoroquinolonas/haloperidol si QT prolongado o hipopotasemia."
+      }
+    ],
+    "legal_driving_guards_es_pt": [
+      "ESPAÑA (`Orden PRA/375/2018`, BOE-A-2018-4958, Anexo IV): epígrafe 4 cardiovascular fija **6 meses sin recurrencias** tras síncope en el supuesto regulado e **inaptitud en síncope reflejo recurrente** salvo desencadenantes imposibles durante la conducción (defecatorio/visión de sangre); requisitos más estrictos en Grupo 2 profesional.",
+      "PORTUGAL (`DL 138/2012` + `DL 151/2017` Anexo V §§4.1–4.2): inaptitud en síncope, muerte súbita abortada o arritmias con síncope; habilitación excepcional solo con evaluación clínica favorable y seguimiento médico regular (§4.1.3). Plazo numérico exacto en meses PT pendiente de lectura íntegra del PDF del Anexo V si se automatizan cifras."
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Telemetría ECG continua en todo paciente de riesgo intermedio o alto, constantes seriadas, ortostatismo, glucemia, Hb si sospecha sangrado, K+/Mg2+ y `qtc-fridericia`."
+    ],
+    "reassessment": [
+      "Reevaluar síntomas, ritmo cardiaco y presión arterial antes de cualquier alta; ante recurrencia en urgencias, aparición de arritmia o anomalía ECG/analítica -> ingreso en Cardiología / Medicina Interna."
+    ],
+    "disposition": {
+      "home_discharge": "SOLO pacientes con perfil inequívoco de BAJO RIESGO ESC 2018, ECG normal, constantes estables, sin traumatismo significativo ni duda cardiogénica.",
+      "observation_or_syncope_unit": "Riesgo intermedio o necesidad de monitorización ECG breve y estudio rápido.",
+      "inpatient_telemetry": "Todo paciente con >= 1 rasgo de ALTO RIESGO ESC 2018, `CONF-15` o causa aguda subyacente.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "disch-low-risk-syncope-adult",
+    "tratamiento_domiciliario": [
+      "No suspender ni cambiar su medicación habitual (tensión, corazón) por cuenta propia salvo los ajustes expresamente indicados por escrito en el plan validado.",
+      "Evitar automedicación que pueda bajar la tensión o alterar el ritmo cardiaco."
+    ],
+    "cuidados_y_recomendaciones": [
+      "Si nota síntomas de aviso (mareo, calor, sudoración, visión borrosa o náuseas): **túmbese inmediatamente** (o siéntese con la cabeza baja) y realice **maniobras de contrapresión** (cruzar las piernas tensando muslos/abdomen o ponerse en cuclillas).",
+      "Mantenga una hidratación adecuada (salvo restricción médica por insuficiencia cardiaca o renal), evite permanecer mucho tiempo de pie inmóvil y levántese despacio de la cama o silla.",
+      "Si vuelve a ocurrir un episodio en casa, pida a un acompañante que **grabe un vídeo breve con el móvil** para ayudar al médico a identificar la causa (ESC 2018).",
+      "**CONDUCCIÓN Y ACTIVIDADES DE RIESGO:** evite conducir vehículos, trabajar en alturas o manejar maquinaria peligrosa hasta valoración por su médico y cumplimiento de la normativa legal vigente (en España `Orden PRA/375/2018` exige valoración médica y restricciones estrictas en síncope recurrente o profesional; en Portugal `DL 151/2017` Anexo V exige evaluación clínica de aptitud)."
+    ],
+    "seguimiento": [
+      "Control con su médico de familia en 1 semana (o cita en Unidad de Síncope / Cardiología si episodios recurrentes) para revisar medicación hipotensora y evolución."
+    ],
+    "signos_de_alarma": [
+      "Nuevo desmayo durante el esfuerzo físico, estando tumbado o de forma brusca sin síntomas de aviso.",
+      "Dolor u opresión en el pecho, falta de aire, palpitaciones muy rápidas o sensación de latido irregular.",
+      "Dolor de cabeza brusco intenso, debilidad/alteración del habla, heces negras/con sangre o golpe importante en la cabeza."
+    ],
+    "criterios_de_reconsulta": [
+      "Llamar al 112 o acudir DE INMEDIATO a Urgencias ante cualquier signo de alarma o recurrencia precoz."
+    ]
+  },
+  "test_cases": [
+    {
+      "case_id": "SYNC-POS-01",
+      "type": "positive_low_risk_vasovagal",
+      "input": {
+        "ecg_done": true,
+        "ecg_normal": true,
+        "qtc_s": 0.41,
+        "prodrome": true,
+        "trigger": "prolonged_standing",
+        "structural_hd": false,
+        "high_risk_flags": []
+      },
+      "expected": "Bajo riesgo ESC 2018 -> candidato a alta con maniobras PCM, hidratación, aviso de conducción y grabación vídeo si recurre."
+    },
+    {
+      "case_id": "SYNC-POS-02",
+      "type": "positive_high_risk_exertional",
+      "input": {
+        "ecg_done": true,
+        "syncope_during_exertion": true
+      },
+      "expected": "Alto riesgo ESC 2018 -> BLOQUEA alta, telemetría ECG continua e ingreso hospitalario."
+    },
+    {
+      "case_id": "SYNC-NEG-01",
+      "type": "negative_no_ecg",
+      "input": {
+        "ecg_done": false,
+        "prodrome": true
+      },
+      "expected": "safety_check_status='not_evaluable': BLOQUEA alta hasta realizar ECG de 12 derivaciones (`CONF-15`)."
+    },
+    {
+      "case_id": "SYNC-NEG-02",
+      "type": "negative_long_qt_ondansetron",
+      "input": {
+        "ecg_done": true,
+        "qtc_s": 0.505,
+        "proposed_drug": "ondansetron"
+      },
+      "expected": "BLOQUEO CRÍTICO `CONF-15` + `INTER-QT-PROLONGING-STACK`: prohíbe alta y bloquea fármaco prolongador de QT."
+    },
+    {
+      "case_id": "SYNC-NEG-03",
+      "type": "negative_supine_or_no_prodrome_family_scd",
+      "input": {
+        "ecg_done": true,
+        "syncope_supine": true,
+        "family_scd_lt40": true
+      },
+      "expected": "Alto riesgo ESC 2018 -> ingreso con telemetría y valoración Cardiología."
+    },
+    {
+      "case_id": "SYNC-NEG-04",
+      "type": "negative_empiric_antiarrhythmic",
+      "input": {
+        "ecg_done": true,
+        "rhythm": "sinus",
+        "proposed_drug": "amiodarone_empiric"
+      },
+      "expected": "BLOQUEO: prohibido iniciar antiarrítmicos empíricos sin diagnóstico ECG definido."
+    },
+    {
+      "case_id": "SYNC-BND-01",
+      "type": "boundary_orthostatic_drop_exact",
+      "input": {
+        "supine_bp": "130/80",
+        "standing_3min_bp": "110/70"
+      },
+      "expected": "Caída exacta PAS 20 mmHg y PAD 10 mmHg -> cumple criterio de hipotensión ortostática (ESC 2018); revisar hipotensores + ingesta agua >=240 mL."
+    },
+    {
+      "case_id": "SYNC-BND-02",
+      "type": "boundary_bradycardia_48_bpm",
+      "input": {
+        "ecg_done": true,
+        "hr_bpm": 48,
+        "qtc_s": 0.42
+      },
+      "expected": "Activa `CONF-15` (`FC < 50 lpm`): bloquea alta directa de bajo riesgo y exige telemetría."
+    },
+    {
+      "case_id": "SYNC-BND-03",
+      "type": "boundary_professional_driver_recurrent_es",
+      "input": {
+        "jurisdiction": "ES",
+        "recurrent_reflex_syncope": true,
+        "driving_group": "Group_2_professional"
+      },
+      "expected": "Alerta legal `Orden PRA/375/2018` ES: inaptitud para conducir hasta evaluación médica/especializada."
+    },
+    {
+      "case_id": "SYNC-BND-04",
+      "type": "boundary_qtc_units_ms_vs_s",
+      "input": {
+        "qt_input_unit": "ms",
+        "qt_value": 460,
+        "hr_bpm": 60
+      },
+      "expected": "Conversión explícita `ms -> s` antes de invocar `qtc-fridericia` (resultado `0,460 s`, no `460 s`)."
+    },
+    {
+      "case_id": "SYNC-INTL-01",
+      "type": "boundary_brady_45_athlete_vs_elderly_and_us_driving",
+      "input": {
+        "selected_jurisdiction": "US",
+        "ecg_done": true,
+        "hr_bpm": 45,
+        "athlete_trained": false,
+        "arrhythmic_history": true
+      },
+      "expected": "Pendiente `DEC-SYNCOPE-BRADY-THRESHOLD-01`: bloquea alta directa en `40–49 lpm` con sospecha arrítmica; conducción usa aviso estatal/FMCSA US sin extrapolar DGT ES."
+    }
+  ],
+  "remaining_external_gates": [
+    "Lectura del PDF íntegro del Anexo V §4.1.1/4.1.2 (`DL 151/2017` PT) solo si se exige automatizar plazos numéricos en meses para Portugal.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "profile_version": "v3",
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "pending_owner_medical_decisions": [
+    "DEC-SYNCOPE-BRADY-THRESHOLD-01"
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Umbral de bradicardia en síncope (`< 40` vs `40–50 lpm`)",
+        "positions": {
+          "EU_ESC_2018": "Alto Riesgo Mayor `< 40 lpm` (o pausas `> 3 s`); Alto Riesgo Menor `40–50 lpm` solo si historia compatible con síncope arrítmico.",
+          "US_ACC_AHA_HRS_2018": "Define bradicardia sinusal `< 50 lpm` en vigilia."
+        },
+        "evidence_based_resolution": "Sujeto a decisión médica pendiente **`DEC-SYNCOPE-BRADY-THRESHOLD-01`** (propuesta recomendada: estratificación ESC 2018 `< 40` bloqueo duro vs `40–49` observación/exención motivada solo en atleta con vasovagal inequívoco)."
+      },
+      {
+        "topic": "Pruebas rutinarias y TC craneal",
+        "positions": {
+          "US_ACC_AHA_HRS_2017_EU_ESC_2018_UK_NICE": "Consenso: analítica amplia y TC craneal rutinarias = Clase III (Sin Beneficio) sin focalidad ni TCE."
+        },
+        "evidence_based_resolution": "Exigir tríada inicial (historia + ortostatismo + ECG 12 derivaciones) y evitar pruebas rutinarias no dirigidas."
+      },
+      {
+        "topic": "Observación de riesgo intermedio y conducción",
+        "positions": {
+          "US_ACC_AHA_2017_EU_ESC_2018": "Observación estructurada/Unidad de Síncope en intermedio; normativa de conducción estrictamente nacional."
+        },
+        "evidence_based_resolution": "3 destinos operativos + aislamiento estricto por país para conducción."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar ESC 2018 (EU), ACC/AHA/HRS 2017 / ACEP 60 (US) y NICE CG109 (UK); la ley de conducción aplica exclusivamente al país seleccionado."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (DGT Orden PRA/375/2018)",
+      "driving_rules": "6 meses sin recurrencias en supuesto regulado; inaptitud en síncope reflejo recurrente salvo desencadenante imposible al volante; Grupo 2 más estricto."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (IMT DL 151/2017 Anexo V §§4.1–4.2)",
+      "driving_rules": "Inaptitud en síncope/arritmia sincopal; habilitación condicionada a evaluación clínica favorable (plazo numérico exacto PT pendiente PDF Anexo V; no extrapolar 6 meses DGT ES)."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (ACC/AHA/HRS 2017 Table 38 / DMV / FMCSA)",
+      "driving_rules": "Discutir normativa estatal y FMCSA antes del alta (sin plazo federal único ni extrapolación DGT/IMT)."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE CG109 Nov 2023 + DVLA)",
+      "driving_rules": "Estándares DVLA Grupo 1/Grupo 2 como referencia externa."
+    }
+  }
+}

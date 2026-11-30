@@ -1,0 +1,124 @@
+{
+  "schema": "emergency.international-scientific-scope-governance.v1",
+  "generated_utc": "2026-11-30T10:22:00Z",
+  "pr_reference": "PR152 / a33e589 (o sucesor vigente) + d0f741a5",
+  "applies_to": "ALL_EMERGENCY_CLINICAL_MODULES_PROFILES_ALERTS_AND_FUTURE_DEVELOPMENTS",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed_in_pr152": false,
+  "last_checked_modified": false,
+  "mandatory_principles": [
+    {
+      "rule_id": "INTL-01",
+      "title": "Base primaria europea, estadounidense e internacional vigente",
+      "requirement": "Todo perfil clínico, protocolo, alerta o módulo futuro debe construirse contrastando las principales guías vigentes europeas (ESC, ERS, EAU, EULAR, NICE, etc.), estadounidenses (ACC/AHA, ATS/IDSA, ACEP, ASH, CHEST, ACR, HRS) e internacionales (GINA, GOLD, SSC, KDIGO, WHO AWaRe, WSES, BMJ Rapid Recommendations, RCH)."
+    },
+    {
+      "rule_id": "INTL-02",
+      "title": "Resolución transparente de discrepancias entre guías",
+      "requirement": "Las discrepancias entre guías se documentan en `guideline_discrepancy_resolution_matrix` y se resuelven explícitamente según calidad de evidencia (ECA/metanálisis/GRADE/Clase-LoE), rigor metodológico y aplicabilidad clínica en Urgencias. PROHIBIDO mezclar silenciosamente taxonomías o umbrales incompatibles (p. ej. categorías A–E AHA/ACC con grupos ESC, o ventana 24 h ESC con 48 h ACC/AHA)."
+    },
+    {
+      "rule_id": "INTL-03",
+      "title": "Separación estricta entre núcleo clínico internacional y adaptadores nacionales",
+      "requirement": "Todo perfil debe estructurarse en dos capas separadas: (a) `international_clinical_core` (diagnóstico, estratificación, clases terapéuticas, monitorización, reevaluación, destino y seguridad general de alta) y (b) `national_pharmacological_and_regulatory_adapters` (presentaciones comerciales, posología autorizada, excipientes, diluciones, disponibilidad, normativa legal de conducción y contraindicaciones regulatorias específicas por país)."
+    },
+    {
+      "rule_id": "INTL-04",
+      "title": "Adaptación al país seleccionado",
+      "requirement": "El motor clínico y la UI deben adaptar presentaciones comerciales, posología autorizada, disponibilidad y restricciones estrictamente al valor de `selected_jurisdiction` (p. ej. `ES`, `PT`, `US`, `UK`)."
+    },
+    {
+      "rule_id": "INTL-05",
+      "title": "Consulta explícita de otras jurisdicciones sin mezcla silenciosa",
+      "requirement": "Se habilita `cross_jurisdiction_consultation` para que el médico consulte recomendaciones o pautas de otras jurisdicciones/guías, mostrándolas SIEMPRE etiquetadas con país/sociedad emisora, estado de autorización local y aviso de no sustitución automática de la ficha técnica vigente del país seleccionado."
+    },
+    {
+      "rule_id": "INTL-06",
+      "title": "Prohibición de extrapolación automática de fichas técnicas nacionales",
+      "requirement": "`cross_country_smpc_extrapolation_allowed: false`. Una ficha técnica nacional (CIMA ES, Infomed PT, FDA US, MHRA/BNF UK) NUNCA se extrapola automáticamente a otro país. Si el país seleccionado no tiene ficha técnica o presentación verificada para un fármaco, el contrato de producto devuelve `not_evaluable` o `local_preparation_contract: null` sin inventar equivalencias."
+    },
+    {
+      "rule_id": "INTL-07",
+      "title": "Conservación íntegra de las 7 decisiones médicas confirmadas y salvaguardas",
+      "requirement": "Mantener intactas y bloqueadas las 7 decisiones del propietario clínico (`DEC-ENOX-STEMI-75-RENAL-01`, `DEC-CAP-DURATION-ATS2025-01`, `DEC-PED-CROUP-DEXA-01`, `DEC-COLCHICINE-EU-US-01`, `DEC-PED-CROUP-ADR-NEB-01`, `DEC-CAP-LEVO-EU-US-01`, `DEC-STEMI-TNK-HALFDOSE-75-01`), `automatic_discharge_allowed: false`, `iv_to_home_promotion_allowed: false`, cuarentena de 6 incidencias CDC/WSES y estado `CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE`."
+    }
+  ],
+  "preserved_7_owner_decisions_locked": [
+    "DEC-ENOX-STEMI-75-RENAL-01",
+    "DEC-CAP-DURATION-ATS2025-01",
+    "DEC-PED-CROUP-DEXA-01",
+    "DEC-COLCHICINE-EU-US-01",
+    "DEC-PED-CROUP-ADR-NEB-01",
+    "DEC-CAP-LEVO-EU-US-01",
+    "DEC-STEMI-TNK-HALFDOSE-75-01"
+  ],
+  "ui_and_backend_contract_for_claude_code": {
+    "required_request_context_fields": [
+      "selected_jurisdiction (ES | PT | US | UK | INTERNATIONAL_CORE_ONLY)",
+      "consulted_external_jurisdictions (optional list for read-only side-by-side comparison)"
+    ],
+    "hard_invariants": [
+      "cross_country_smpc_extrapolation_allowed == false",
+      "Every external-jurisdiction recommendation rendered MUST include `origin_jurisdiction`, `primary_source_id`, and `not_locally_verified_for_selected_country` badge when different from `selected_jurisdiction`.",
+      "Missing national SmPC/presentation for `selected_jurisdiction` MUST fail-closed to `not_evaluable` for product-level dosing while preserving the `international_clinical_core` guidance."
+    ]
+  },
+  "compliance_audit_across_all_11_profiles_no_repeated_research": [
+    {
+      "profile_id": "tx-pulmonary-embolism-dvt-adult",
+      "status": "UPGRADED_NOW_V3",
+      "coverage": "EU (ESC 2019/ACVC 2025) + US (AHA/ACC 2026, CHEST 2021, ASH 2020) + UK/Int (NICE NG158 2023) + Adapters ES/PT/US/UK"
+    },
+    {
+      "profile_id": "tx-syncope-ed-adult",
+      "status": "UPGRADED_NOW_V2",
+      "coverage": "EU (ESC 2018) + US (ACC/AHA/HRS 2017, ACEP/ACEP60, AHA/ARC 2019) + UK (NICE CG109 Nov 2023) + Adapters ES/PT/US/UK"
+    },
+    {
+      "profile_id": "tx-ssti-cellulitis-abscess-adult",
+      "status": "UPGRADED_NOW_V2",
+      "coverage": "US (IDSA 2014) + UK/EU (NICE NG141) + Int (WSES 2022, BMJ Rapid Rec 2018, WHO AWaRe 2022) + Adapters ES/PT/US/UK"
+    },
+    {
+      "profile_id": "tx-stemi-acute-phase-adult",
+      "status": "ALREADY_COMPLIANT_V3_NO_REPEAT",
+      "coverage": "US (ACC/AHA 2025) + EU (ESC 2023) + Int (Angiolillo 2017) + Adapters ES/PT/EMA"
+    },
+    {
+      "profile_id": "tx-cap-adult",
+      "status": "ALREADY_COMPLIANT_V3_NO_REPEAT",
+      "coverage": "US/Int (ATS 2025, ATS/IDSA 2019/2007, Dinh 2021, Uranga 2016) + PT (DGS) + Adapters ES/PT/US (incl. DEC-CAP-LEVO-EU-US-01)"
+    },
+    {
+      "profile_id": "tx-pediatric-croup",
+      "status": "ALREADY_COMPLIANT_V2_NO_REPEAT",
+      "coverage": "Int (RCH Sept 2024, NSW ECAT 2023/Cue 2025) + Adapters ES/PT (incl. Estilsona/Fortecortín/Adrenalina)"
+    },
+    {
+      "profile_id": "tx-acute-asthma-exacerbation-adult",
+      "status": "ALREADY_COMPLIANT_V1_NO_REPEAT",
+      "coverage": "Int (GINA 2026) + UK/EU (BTS/SIGN 158) + Adapters ES/PT (MgSO4, hidrocortisona, metilprednisolona, salbutamol)"
+    },
+    {
+      "profile_id": "tx-copd-exacerbation-adult",
+      "status": "ALREADY_COMPLIANT_V1_NO_REPEAT",
+      "coverage": "Int (GOLD 2026) + Adapters ES/PT"
+    },
+    {
+      "profile_id": "tx-eap-acute-pulmonary-edema-adult",
+      "status": "COMPLIANT_EU_ES_PT_ADD_US_ACC_AHA_HF_WHEN_TOUCHED",
+      "coverage": "EU (ESC 2021/2023 STRONG-HF) + Adapters ES/PT; añadir contraste AHA/ACC/HFSA 2022 HF solo cuando se abra próxima revisión del perfil"
+    },
+    {
+      "profile_id": "tx-atrial-fibrillation-rvr-adult",
+      "status": "COMPLIANT_EU_ES_PT_ADD_US_ACC_AHA_AF_WHEN_TOUCHED",
+      "coverage": "EU (ESC 2024; nota explícita de diferencia 24 h vs 48 h ACC/AHA 2023 ya incluida) + Adapters ES/PT"
+    },
+    {
+      "profile_id": "tx-renal-colic-and-uti-adult",
+      "status": "COMPLIANT_EU_ES_PT_US_ADAPTER_ALREADY_SEPARATED",
+      "coverage": "EU (EAU 2025/2026) + Adapters ES/PT/US-UK (nitrofurantoína c/8 h ES vs c/6–8 h PT vs c/12 h Macrobid US/UK ya separados)"
+    }
+  ]
+}

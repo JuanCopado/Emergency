@@ -1,0 +1,123 @@
+{
+  "schema": "emergency.coexistence-conf04-06-08-evidence.review-only.v1",
+  "recorded_on": "2026-11-29",
+  "source": {
+    "pack": "EMERGENCY_JSON_PACK_PR152_20261129.zip",
+    "file": "coexistence_conf04_06_08_canonical_evidence_pack_v1.json",
+    "sha256": "c667bbb7edeb8832a7a87d5e9071cf1fc28ed616961e45526e1c6464345965c7",
+    "manifest_sha256_checked": true
+  },
+  "admission_status": "EVIDENCE_ON_FILE_NOT_ACTIVATED",
+  "activation_changed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "integration_note": "The evidence is now in the repository. CONF-04, CONF-06 and CONF-08 stay isolated in coexistence-rules.json until the owner admits them; having the text does not activate a rule.",
+  "rules": [
+    {
+      "conflict_id": "CONF-04-BRADYCARDIA-ISO-PLUS-ACS-ARRHYTHMIA",
+      "primary_sources_verbatim": [
+        {
+          "source_id": "CIMA-91119-ES-HCL",
+          "product": "Aleudrina 0,2 mg/mL concentrado para solución para perfusión (clorhidrato de isoprenalina)",
+          "jurisdiction": "ES (AEMPS CIMA)",
+          "revision_date": "Marzo 2026 (§10)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/91119/FT_91119.html",
+          "section_4_3_verbatim": "Hipersensibilidad a clorhidrato de isoprenalina o a alguno de los excipientes incluidos en la sección 6.1. Angina de pecho. Arritmias cardíacas ventriculares pre-existentes. Taquiarritmias. Infarto de miocardio reciente. Taquicardia o bloqueo cardiaco inducido por digitálicos. Debido al riesgo de arritmias, no debe usarse Aleudrina con otros agonistas beta-1-potentes como la adrenalina (ver secciones 4.2 y 4.5).",
+          "section_4_4_key_excerpt": "Administrar con precaución en enfermedades cardiovasculares (cardiopatía isquémica, arritmia, taquicardia o hipertensión), pacientes en tratamiento con digitálicos, dosis suficientes para alcanzar FC > 130 lpm; evitar en hipertiroidismo descontrolado; contiene metabisulfito de sodio (E-223).",
+          "verified_here": "2026-11-29: section 4.3 read on the live CIMA page (Aleudrina 0,2 mg/ml concentrado, revision Marzo 2026)"
+        },
+        {
+          "source_id": "CIMA-47131-ES-SULFATE",
+          "product": "Aleudrina 0,2 mg/mL solución inyectable (sulfato de isoprenalina)",
+          "jurisdiction": "ES (AEMPS CIMA)",
+          "revision_date": "Septiembre 2011 (§10)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/47131/FichaTecnica_47131.html",
+          "section_4_3_verbatim": "Hipersensibilidad a isoprenalina o a alguno de los excipientes de este medicamento. Hipertiroidismo. Angina de pecho. Arritmias cardíacas taquicardizantes. Cardiopatía descompensada. Estenosis aórtica. Infarto de miocardio reciente. Taquicardia o bloqueo cardiaco inducido por digitálicos. Debido al riesgo de arritmias, no debe usarse Aleudrina con otros agonistas beta-1 potentes como la adrenalina (ver sección 4.5).",
+          "verified_here": "2026-11-29: section 4.3 read on the live CIMA page; the text is the September 2011 revision"
+        },
+        {
+          "source_id": "INFARMED-ISOPRENALINA-MACURE-PT",
+          "product": "Isoprenalina Macure 1 mg/5 mL concentrado para solução para perfusão (cloridrato)",
+          "jurisdiction": "PT (INFARMED AIM 5824842)",
+          "revision_date": "29-09-2022 (Aprovado INFARMED; actualización sobre 06-11-2021)",
+          "url": "https://cdn-shopkit.com/usercontent/plataforma-de-pedidos/media/files/fde00b7-094521-isoprenalina-1mg-5ml.pdf",
+          "section_4_3_verbatim": "Isoprenalina Macure está contraindicado no caso de: Hipersensibilidade à substância ativa ou a qualquer um dos excipientes mencionados na secção 6.1. Utilização concomitante com adrenalina (ver secções 4.2 e 4.5). Arritmias ventriculares pré-existentes. Taquiarritmias. Intoxicação por glicosídeo cardíaco. Enfarte do miocárdio. Angina do peito.",
+          "section_4_5_note": "A isoprenalina não deve ser administrada ao mesmo tempo que a adrenalina, mas pode ser utilizada simultaneamente com dopamina ou fenilefrina. (Contiene 16 mg Na+/ampolla; sin E-223).",
+          "verified_here": "NOT verified in this session"
+        }
+      ],
+      "exact_trigger_conditions": "isoprenaline_proposed AND (angina == true OR recent_mi == true OR ventricular_arrhythmia == true OR tachyarrhythmia == true OR digitalis_toxicity == true OR concomitant_epinephrine == true)",
+      "exceptions": [
+        "En parada cardiaca o anafilaxia concomitante nunca bloquear adrenalina salvadora.",
+        "Dopamina/fenilefrina simultáneas están permitidas en sal HCl (CIMA 91119 / Macure PT), pero NO extrapolar a sal sulfato (CIMA 47131)."
+      ],
+      "boundary_and_missing_data": "Si el estado isquémico/ECG o la sal exacta faltan -> `not_evaluable` con precaución explícita."
+    },
+    {
+      "conflict_id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+      "primary_sources_verbatim": [
+        {
+          "source_id": "SSC-2021-EVANS",
+          "citation": "Evans L, Rhodes A, Alhazzani W, et al. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021. Intensive Care Med. 2021;47:1181-1247 / Crit Care Med. 2021;49:e1063-e1143.",
+          "doi": "10.1007/s00134-021-06506-y",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8486643/",
+          "recommendations_verbatim": [
+            "Rec. 12 (Strong): For adults with possible septic shock or a high likelihood for sepsis, we recommend administering antimicrobials immediately, ideally within 1 hr of recognition.",
+            "Rec. 25 (Weak): For adults with sepsis or septic shock, we suggest using prolonged infusion of beta-lactams for maintenance (after an initial bolus) over conventional bolus infusion. Rationale verbatim: 'Administration of a loading dose of antibiotic before prolonged infusion is essential to avoid delays to achieving effective beta-lactam concentrations [234].'",
+            "Rec. 26 (Best Practice Statement): For adults with sepsis or septic shock, we recommend optimizing dosing strategies of antimicrobials based on accepted pharmacokinetic/pharmacodynamic (PK/PD) principles and specific drug properties."
+          ],
+          "verified_here": "NOT verified in this session"
+        },
+        {
+          "source_id": "KDIGO-DRUG-DOSING-REPORT",
+          "citation": "Matzke GR, Aronoff GR, Atkinson AJ Jr, et al. Drug dosing consideration in patients with acute and chronic kidney disease—a clinical update from Kidney Disease: Improving Global Outcomes (KDIGO). Kidney Int. 2011;80(11):1122-1137.",
+          "url": "https://kdigo.org/wp-content/uploads/2017/02/KDIGO-DrugDosingReportFinal.pdf",
+          "pk_principle_verbatim": "Loading dose depends on volume of distribution (Vd): Patient's loading dose = Usual loading dose * (Patient's Vd / Normal Vd). Maintenance dose is adjusted for reduced renal clearance (CL).",
+          "verified_here": "NOT verified in this session"
+        },
+        {
+          "source_id": "SARAN-2020-AKI-SEPSIS-PK",
+          "citation": "Saran S, Rao NS, Azim A. Drug Dosing in Critically Ill Patients with Acute Kidney Injury and on Renal Replacement Therapy. Indian J Crit Care Med. 2020;24(Suppl 3):S129-S134.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7347056/",
+          "table_2_evidence": "Table 2 (Hydrophilic antimicrobials — beta-lactams, glycopeptides, aminoglycosides): In sepsis -> FULL/adequate Loading dose (increased Vd from capillary leak/fluid resuscitation); In renal failure (AKI) -> reduce MAINTENANCE dose (not the initial loading dose). Corroborated by clinical AKI bacteremia cohort PMC9311788 (serum creatinine changes in dynamic AKI lag 24–36 h; early full initial dosing avoids subtherapeutic exposure).",
+          "verified_here": "NOT verified in this session"
+        }
+      ],
+      "exact_trigger_conditions": "confirmed(sepsis_or_septic_shock) AND (aki_present == true OR ckd_present == true OR renal_function == 'unknown')",
+      "operational_rule": "1) NUNCA retrasar ni reducir por falta de creatinina o por AKI la primera dosis de carga antimicrobiana (<=1 h en shock/sepsis probable). 2) Aplicar el ajuste renal exclusivamente a las dosis/intervalos de MANTENIMIENTO según la propiedad PK/PD del agente y la ficha técnica tras estimar CrCl/eGFR y reevaluar evolución de AKI a 24–48 h.",
+      "exceptions": [
+        "Conservar intactas las 6 incidencias editoriales CDC/WSES en cuarentena sin mutar dosis.",
+        "Fármacos lipofílicos de eliminación predominantemente hepática (p. ej. linezolid, clindamicina, macrólidos) no requieren reducción renal de mantenimiento por AKI aislado."
+      ]
+    },
+    {
+      "conflict_id": "CONF-08-GLOBAL-SUBSTANCE-DEDUPLICATION",
+      "primary_sources_verbatim": [
+        {
+          "source_id": "WHO-UHC-SDS-2019-9",
+          "citation": "World Health Organization. Medication Safety in Transitions of Care. Technical Report. Geneva: WHO; 2019 (WHO/UHC/SDS/2019.9).",
+          "url": "https://www.who.int/docs/default-source/patient-safety/who-uhc-sds-2019-9-eng.pdf",
+          "locator": "Section 1.1–1.2 (pp. 13–14) & Medication Reconciliation at Care Transitions",
+          "verbatim_evidence": "Distinguishes 'Intentional discrepancies' ('the result of conscious decision-making by a patient or health care professional leading to the change in medication history') from 'Undocumented intentional discrepancies' and 'Unintentional discrepancies' (including omission, duplication, wrong dose/route/frequency). Prescribes formal Medication Reconciliation (WHO High 5s Project) at every care transition to detect and resolve unintended discrepancies with the prescriber.",
+          "verified_here": "NOT verified in this session"
+        },
+        {
+          "source_id": "WHO-UHC-SDS-2019-11-AND-HIGH5S",
+          "citation": "World Health Organization. Medication Safety in Polypharmacy (WHO/UHC/SDS/2019.11) & WHO High 5s Project SOP: Assuring Medication Accuracy at Transitions in Care (summarized in Textbook of Patient Safety and Clinical Risk Management, Ch. 31, NBK585602).",
+          "urls": [
+            "https://www.who.int/docs/default-source/patient-safety/who-uhc-sds-2019-11-eng.pdf",
+            "https://www.ncbi.nlm.nih.gov/books/NBK585602/"
+          ],
+          "operational_evidence": "Defines Medication Reconciliation as the formal structured process to obtain Best Possible Medication History (BPMH), compare against current orders, identify discrepancies (including therapeutic duplication), and escalate to the prescriber for intentional resolution — NEVER silently deleting or auto-merging orders because distinct phases (loading, maintenance, rescue) or routes may be clinically intentional.",
+          "verified_here": "NOT verified in this session"
+        }
+      ],
+      "exact_trigger_conditions": "same normalized_active_substance OR same mutually_exclusive_class appears in >=2 active orders with overlapping time_window and same clinical phase/intent.",
+      "exceptions": [
+        "PROHIBIDO fusionar o suprimir órdenes automáticamente (carga + mantenimiento + rescate o vías distintas deben conservarse y mostrarse con trazabilidad).",
+        "Las hipótesis de diagnóstico diferencial NUNCA se suman al plan activo.",
+        "Si `current_medications` está vacía sin atestación explícita de ausencia -> ejecutar solo detección interna entre planes activos y marcar el cotejo domiciliario como `not_evaluable`."
+      ]
+    }
+  ]
+}

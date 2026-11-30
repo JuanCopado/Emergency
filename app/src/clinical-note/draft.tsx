@@ -3,7 +3,7 @@ import type { ClinicalAssessment, ClinicalNotePayload, PreparedUpload, ReviewSta
 
 import type { WorkspaceSection } from './textStructuring';
 
-export type NoteTab = 'text'|'history'|'exam'|'mcdt'|'problems'|'diagnostic'|'plan'|'export';
+export type NoteTab = 'text'|'history'|'exam'|'mcdt'|'problems'|'diagnostic'|'plan'|'discharge'|'export';
 export type McdtCard = {
   id:string;kind:string;name:string;official:string;ai:string;state:ReviewState;
   provenance:string;prepared?:PreparedUpload;sourceFile?:File;privacyChecked:boolean;burnedChecked:boolean;
@@ -13,6 +13,7 @@ type Draft = {
   encounter: string; tab: NoteTab; language:ClinicalNotePayload['language']|null; age: string; ageUnit: 'years'|'months'; sex: ClinicalNotePayload['encounter']['sex'];
   origin: string; chief: string; hpi: string; pmh: string; meds: string; allergies: string;
   exam: string; problems: string; plan: string;
+  discharge: {report:string;instructions:string;treatment:string;followUp:string;warningSigns:string};
   vitalDraft: {time:string;bp:string;hr:string;rr:string;spo2:string;oxygen:string;temp:string;gcs:string};
   vitalSets: ClinicalNotePayload['exam']['vitals']; timeline: ClinicalNotePayload['timeline'];
   reports: ClinicalNotePayload['complementary_tests']; assessment: ClinicalAssessment|null;
@@ -35,6 +36,7 @@ function emptyDraft(): Draft {
   return {
     encounter: globalThis.crypto.randomUUID?.() ?? `enc-${Date.now()}-${++sequence}`,
     tab:'history',language:null,age:'',ageUnit:'years',sex:'unknown',origin:'',chief:'',hpi:'',pmh:'',meds:'',allergies:'',exam:'',problems:'',plan:'',
+    discharge:{report:'',instructions:'',treatment:'',followUp:'',warningSigns:''},
     vitalDraft:{time:'',bp:'',hr:'',rr:'',spo2:'',oxygen:'',temp:'',gcs:''},vitalSets:[],timeline:[],
     reports:{laboratory:[],blood_gas:[],ecg:[],imaging:[],microbiology:[],other:[]},assessment:null,
     assessmentLanguage:null,diagnosticAlerts:[],medicationGate:null,diagnosticStale:true,
@@ -48,7 +50,7 @@ function emptyDraft(): Draft {
 }
 function hasContent(draft: Draft) {
   return [draft.age,draft.origin,draft.chief,draft.hpi,draft.pmh,draft.meds,draft.allergies,draft.exam,
-    draft.problems,draft.plan,draft.draftName,draft.draftOfficial,draft.draftAi,draft.workspaceText,draft.workspaceFinal,...Object.values(draft.vitalDraft)]
+    draft.problems,draft.plan,...Object.values(draft.discharge),draft.draftName,draft.draftOfficial,draft.draftAi,draft.workspaceText,draft.workspaceFinal,...Object.values(draft.vitalDraft)]
     .some(Boolean) || draft.sex!=='unknown' || draft.vitalSets.length>0 || draft.mcdt.length>0 || draft.assessment!==null ||
     draft.therapySelection.label.trim()!=='' || draft.therapyWeight!=='' || draft.therapeuticPlan!==null;
 }

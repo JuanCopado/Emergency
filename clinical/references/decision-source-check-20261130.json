@@ -1,0 +1,115 @@
+{
+ "schema_version": "1.0",
+ "checked_on": "2026-11-30",
+ "status": "REVIEW_ONLY_NOT_ADMITTED",
+ "clinical_status": "CLINICALLY_PENDING",
+ "release_status": "NO_GO_CLINICAL_RELEASE",
+ "method": "Lectura de fragmentos de las fuentes primarias o de sociedades indicadas (búsqueda web 2026-11-30). 'verified' = el texto leído lo dice; 'not_verified' = no se pudo leer el texto completo; 'not_supported' = la fuente leída no lo recoge.",
+ "decisions": [
+  {
+   "decision_id": "DEC-SYNCOPE-BRADY-THRESHOLD-01",
+   "claims": [
+    {
+     "claim": "ESC 2018: bradicardia sinusal persistente <40 lpm o pausas sinusales >3 s en vigilia y sin entrenamiento físico = síncope arrítmico muy probable (alto riesgo mayor)",
+     "verdict": "verified",
+     "source": "2018 ESC Guidelines for the diagnosis and management of syncope (texto en rightdecisions.scot.nhs.uk y heartuniversity.org)"
+    },
+    {
+     "claim": "ESC 2018: bradicardia sinusal leve inapropiada asintomática de 40–50 lpm figura como rasgo de alto riesgo menor",
+     "verdict": "verified",
+     "note": "la fuente escribe 40–50 lpm; el dossier escribe 40–49: el límite superior exacto (50) debe fijarlo el propietario",
+     "source": "2018 ESC syncope guidelines; Reed MJ, Emerg Med J 2019"
+    },
+    {
+     "claim": "Alto riesgo menor solo si la historia es compatible con síncope arrítmico; exención en deportista",
+     "verdict": "not_verified",
+     "note": "el fragmento leído no incluye la condición ni la exención del atleta; la ESC cita 'ausencia de entrenamiento físico' solo para el criterio mayor"
+    },
+    {
+     "claim": "ACC/AHA/HRS define bradicardia sinusal <50 lpm en vigilia",
+     "verdict": "not_verified",
+     "note": "no leído en esta sesión"
+    }
+   ]
+  },
+  {
+   "decision_id": "DEC-SSTI-ABSCESS-ABX-01",
+   "claims": [
+    {
+     "claim": "BMJ Rapid Recommendation 2018: recomendación débil a favor de TMP-SMX o clindamicina además de incisión y drenaje en absceso no complicado",
+     "verdict": "verified",
+     "source": "Vermandere M et al. BMJ 2018;360:k243"
+    },
+    {
+     "claim": "BMJ 2018: TMP-SMX o clindamicina antes que cefalosporinas",
+     "verdict": "verified",
+     "source": "BMJ 2018;360:k243"
+    },
+    {
+     "claim": "La opción A permite doxiciclina como alternativa tras drenaje",
+     "verdict": "not_supported",
+     "note": "la recomendación BMJ leída nombra solo TMP-SMX o clindamicina; doxiciclina no figura en ese texto"
+    },
+    {
+     "claim": "IDSA 2014: incisión y drenaje sola en absceso leve; antibiótico solo con criterios de gravedad",
+     "verdict": "not_verified",
+     "note": "no releído en esta sesión; consta en el módulo canónico"
+    }
+   ]
+  },
+  {
+   "decision_id": "DEC-ASTHMA-MGSO4-OFFLABEL-01",
+   "claims": [
+    {
+     "claim": "Una infusión única de 1,2 g o 2 g de MgSO4 IV durante 15–30 min reduce ingresos en adultos con asma aguda que no responden al tratamiento inicial",
+     "verdict": "verified",
+     "source": "Cochrane, IV magnesium sulfate for adults with acute asthma in the ED (PMC10892514)"
+    },
+    {
+     "claim": "BTS/SIGN: 1,2–2 g IV en 20 min (rango, no solo 2 g)",
+     "verdict": "verified",
+     "note": "el rango de la fuente es 1,2–2 g; la opción A fija 2 g",
+     "source": "Cochrane (cita BTS/SIGN 2012); Adult Therapeutics Handbook NHS GGC"
+    },
+    {
+     "claim": "GINA 2026: MgSO4 2 g IV en 20 min en exacerbación grave",
+     "verdict": "not_verified",
+     "note": "solo se leyó una publicación secundaria sobre GINA 2025; el texto primario no se abrió"
+    },
+    {
+     "claim": "Bloqueos con ClCr <30, BAV o miastenia; 13,33 mL en ampolla ES 1,5 g/10 mL",
+     "verdict": "not_verified",
+     "note": "nivel de ficha técnica; no contrastado en esta sesión (2 g = 13,33 mL de 1,5 g/10 mL es aritmética correcta)"
+    }
+   ]
+  },
+  {
+   "decision_id": "DEC-RENAL-TAMSULOSIN-OFFLABEL-01",
+   "claims": [
+    {
+     "claim": "EAU: ofrecer alfabloqueantes como terapia expulsiva en litiasis ureteral distal de 5–10 mm (recomendación fuerte)",
+     "verdict": "verified",
+     "source": "EAU Guidelines on Urolithiasis (uroweb.org)"
+    },
+    {
+     "claim": "AUA 2026: ofrecer terapia expulsiva con alfabloqueantes unos 30 días en litiasis distal ≤10 mm (recomendación fuerte, nivel A)",
+     "verdict": "verified",
+     "source": "AUA Surgical Management of Kidney and Ureteral Stones 2026, declaración 7"
+    },
+    {
+     "claim": "La opción A (solo 5–10 mm) coincide con EAU y es más restrictiva que AUA (≤10 mm)",
+     "verdict": "verified"
+    },
+    {
+     "claim": "Las guías nombran la clase alfabloqueante, no tamsulosina en concreto",
+     "verdict": "verified"
+    },
+    {
+     "claim": "Tamsulosina CIMA 67217 no indicada en mujeres ni para cólico",
+     "verdict": "not_verified",
+     "note": "ficha técnica no releída en esta sesión; consta en el dossier de Gemini"
+    }
+   ]
+  }
+ ]
+}

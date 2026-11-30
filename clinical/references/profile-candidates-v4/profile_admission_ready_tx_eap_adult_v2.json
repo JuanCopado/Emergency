@@ -1,0 +1,309 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v1",
+  "generated_utc": "2026-11-30T09:12:00Z",
+  "pr_reference": "PR152 / a33e589 (o sucesor vigente)",
+  "priority_batch": "PRIORITY_3_STEMI_AND_EAP",
+  "profile_id": "tx-eap-acute-pulmonary-edema-adult",
+  "discharge_template_id": "NOT_APPLICABLE_MONITORED_OR_STRONG_HF_CONTINUITY_ONLY",
+  "display_name_es": "Edema agudo de pulmón cardiogénico (EAP) — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "self_review_disclosure": "Perfil estructurado y contrastado con fuentes primarias por Gemini; NO constituye validación clínica independiente humana ni activa runtime sin adjudicación.",
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "map",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Perfusión sistémica"
+    },
+    {
+      "id": "scai-shock",
+      "engine": "scripts/core_scores_block7_cardiology.py",
+      "use": "Descartar/clasificar shock cardiogénico asociado"
+    },
+    {
+      "id": "hacor",
+      "engine": "scripts/specialist_scores_block3.py",
+      "use": "Seguimiento de respuesta a VNI"
+    },
+    {
+      "id": "mcgkgmin-to-mlh",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Aritmética determinista para nitroprusiato (0,5–8 µg/kg/min) o inotropos si shock"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Función renal basal y velocidad de furosemida / aclaramiento de tiocianato"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ESC-HF-2021",
+      "citation": "McDonagh TA et al. 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure. Eur Heart J. 2021;42:3599-3726.",
+      "doi": "10.1093/eurheartj/ehab368"
+    },
+    {
+      "id": "ESC-HF-2023-UPDATE",
+      "citation": "McDonagh TA et al. 2023 Focused Update of the 2021 ESC Guidelines for Heart Failure (STRONG-HF Class I B). Eur Heart J. 2023;44:3627-3639.",
+      "doi": "10.1093/eurheartj/ehad195"
+    },
+    {
+      "id": "CIMA-69097",
+      "product": "Furosemida Fresenius Kabi 20 mg/2 mL IV ES (§4.2 <=4 mg/min; <=2,5 mg/min si Cr >5 mg/dL; excluido revocado CIMA 82722)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/69097/FichaTecnica_69097.html"
+    },
+    {
+      "id": "INFARMED-LASIX-PT",
+      "product": "Lasix 20 mg/2 mL solução injetável PT (aprovado 27-05-2019; 5,98 mg Na+/ampolla 2 mL; máx 1500 mg/d)",
+      "url": "https://diluir.me/files/Furosemida.pdf"
+    },
+    {
+      "id": "CIMA-57127-35534",
+      "product": "Solinitrina Fuerte 5 mg/mL (50 mg/10 mL, etanol 789 mg/mL, máx excepcional 10 mg/h ~167 µg/min, §4.5 interacción heparina, incompatible PVC) & Solinitrina 5 mg/5 mL ES",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/57127/FT_57127.html"
+    },
+    {
+      "id": "INFARMED-2585081-GTN-PT",
+      "product": "Gtn 5 mg/mL (25 mg/5 mL) Pfizer PT — Infomed d0f741a5 (2026-11-29): Autorizado (28/10/1997), Ampola 5×5 mL, **Comercializado**; RCM titular Pfizer rev. 11/2022 (PDF RCM directo Infomed no descargado -> rcm_infomed_pdf_pending)",
+      "url": "https://labeling.pfizer.com/ShowLabeling.aspx?id=6583"
+    },
+    {
+      "id": "CIMA-54575",
+      "product": "Nitroprussiat Fides 50 mg/vial polvo liofilizado ES (reconstituido ~10 mg/mL; SOLO infusión en SG 4,7–5 %; totalmente incompatible con otros fármacos; proteger inmediatamente de luz con papel aluminio; 0,5–8 µg/kg/min)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/54575/FichaTecnica_54575.html"
+    }
+  ],
+  "required_inputs": [
+    "champit_precipitants_screened (SCA/IAMCEST -> `CONF-01`, emergencia HTA, arritmia/FA RVR, causa mecánica, TEP, infección, taponamiento)",
+    "sbp_mmhg_and_perfusion_status (distinguir EAP hipertensivo PAS >110 vs normotenso vs shock cardiogénico PAS <90)",
+    "spo2_percent_and_respiratory_rate_min",
+    "chronic_loop_diuretic_oral_dose_mg_day (naive vs usuario crónico de furosemida)",
+    "serum_creatinine_mg_dl_and_potassium",
+    "pde5_inhibitor_or_riociguat_use_last_24_48h (sildenafilo/vardenafilo <24 h; tadalafilo <48 h -> contraindicación absoluta de nitratos)",
+    "copd_hypercapnic_risk (`CONF-11`)",
+    "severe_aortic_or_mitral_stenosis_and_rv_infarct_excluded",
+    "ufh_concomitant (`CONF-02`)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "Descartar de inmediato causas tiempo-dependientes **CHAMPIT** (en particular IAMCEST -> `CONF-01`, arritmia grave, insuficiencia valvular aguda/rotura, TEP, taponamiento). Posición sentada/incorporada, ECG 12 derivaciones, monitorización continua (ECG, SpO2, PA frecuente, diuresis).",
+      "Oxigenoterapia: administrar ÚNICAMENTE si **SpO2 < 90 %** o PaO2 < 60 mmHg (evitar hiperoxia rutinaria; si EPOC retenedor de CO2 aplicar `CONF-11`: objetivo estricto SpO2 88–92 %).",
+      "Ventilación no invasiva (**CPAP o BiPAP**, ESC 2021 Clase IIa B): iniciar precozmente si distrés respiratorio (**`FR > 25 rpm` y `SpO2 < 90 %`**) en ausencia de contraindicaciones (parada, incapacidad de proteger vía aérea, vómitos incoercibles, neumotórax no drenado o shock refractario).",
+      "**NO administrar opioides/morfina de rutina** (ESC 2021 Clase III: asociados a mayor necesidad de ventilación mecánica, ingreso en UCI y mortalidad; reservar únicamente para dolor/ansiedad intratable muy seleccionados bajo vigilancia estrecha)."
+    ],
+    "medications": [
+      {
+        "med_id": "eap-furosemide-iv",
+        "drug": "furosemide_iv",
+        "regimen": "Diurético de asa IV en todo EAP con sobrecarga de volumen (ESC 2021 Clase I C): paciente **naive** -> bolo inicial **`20–40 mg` IV**; usuario **crónico de diurético oral** -> dosis IV inicial **`1–2×` su dosis oral diaria habitual** (ESC 2021).",
+        "preparation_and_rate_es_pt": [
+          "ES (`CIMA 69097`, Fresenius Kabi `20 mg/2 mL`; excluido el revocado `CIMA 82722`): velocidad máxima **`<= 4 mg/min`**; si insuficiencia renal grave (**`Cr > 5 mg/dL`**) reducir a **`<= 2,5 mg/min`** para prevenir ototoxicidad (`ALR-EAP-FURO-RATE-RENAL`).",
+          "PT (`Lasix 20 mg/2 mL`, INFARMED `27-05-2019`): `5,98 mg Na+`/ampolla de 2 mL; estable 24 h diluida en SF 0,9 % o Ringer protegida de la luz.",
+          "Evaluación precoz de respuesta diurética (ESC 2021): sodio urinario spot a las 2 h (`< 50–70 mEq/L` = respuesta insuficiente) y/o diuresis horaria a las 6 h (`< 100–150 mL/h`) -> doblar dosis IV o valorar bloqueo secuencial de nefrona (tiazida/acetazolamida según protocolo hospitalario).",
+          "Disponibilidad ES/PT: **Torasemida IV** carece de FT IV verificada en ES (`local_preparation_contract: null`)."
+        ]
+      },
+      {
+        "med_id": "eap-nitroglycerin-iv",
+        "drug": "nitroglycerin_iv",
+        "condition": "EAP con **`PAS > 110 mmHg`** (ESC 2021 Clase IIb B; especialmente fenotipo hipertensivo/vascular), habiendo descartado IAM de VD (`CONF-01`), estenosis aórtica/mitral grave y uso reciente de iPDE-5/riociguat.",
+        "regimen": "Iniciar a `10–20 µg/min` en perfusión continua IV y titular cada 3–5 min según PA y disnea (rango ESC 2021 y Pfizer PT: hasta `200 µg/min`; **techo FT ES `CIMA 57127` Solinitrina Fuerte: máximo excepcional `10 mg/h` ≈ `167 µg/min`**).",
+        "preparation_and_line_safety_es_pt": [
+          "INCOMPATIBLE CON PVC (absorción del 40–80 %): preparar y administrar EXCLUSIVAMENTE en envases/sistemas de **vidrio, polietileno o polipropileno/policarbonato** (nunca bolsas ni equipos de PVC).",
+          "ES (`Solinitrina Fuerte 50 mg/10 mL`, `CIMA 57127`): `5 mg/mL`, contiene `789 mg/mL` etanol; §4.5 puede reducir el efecto anticoagulante de heparina (`CONF-02`).",
+          "PT (`Gtn 25 mg/5 mL` Pfizer, Reg. `2585081`, rev. `11/2022`): `5 mg/mL`, contiene `527,84 mg/mL` etanol + **`44,72 mg/mL` propilenoglicol** (riesgo hiperosmolaridad/hemólisis/acidosis láctica -> **NO prolongar > 3 días consecutivos**); estable 72 h a `< 25 °C` en SG 5 % protegida de la luz; disponibilidad comercial vigente en farmacia hospitalaria PT pendiente de confirmar en Infomed (`CARDIO05`).",
+          "Disponibilidad ES/PT: **Dinitrato de isosorbida (ISDN) IV** carece de FT IV verificada en ES (`local_preparation_contract: null`)."
+        ]
+      },
+      {
+        "med_id": "eap-nitroprusside-iv-selected",
+        "drug": "sodium_nitroprusside_iv",
+        "condition": "EAP hipertensivo grave refractario o insuficiencia mitral/aórtica aguda con poscarga muy elevada bajo monitorización arterial continua en UCI/críticos.",
+        "regimen": "Iniciar a `0,3–0,5 µg/kg/min` y titular con prudencia (rango FT `CIMA 54575`: `0,5–8 µg/kg/min`; ancianos más sensibles; evitar dosis altas/prolongadas por toxicidad cianuro/tiocianato).",
+        "preparation_and_line_safety_es": "ES (`Nitroprussiat Fides 50 mg`, `CIMA 54575`): reconstituir vial (`~10 mg/mL`) y diluir **EXCLUSIVAMENTE en suero glucosado estéril 4,7–5 %** (PROHIBIDA inyección directa y prohibido SF como diluyente en FT); **TOTALMENTE INCOMPATIBLE con cualquier otro medicamento** -> **lumen/vía dedicada aislada**; **proteger inmediatamente de la luz** envolviendo frasco/bolsa con el papel de aluminio incluido; vigilar toxicidad por cianuro y tiocianato (semivida tiocianato hasta 9 días en IR; dializable) y metahemoglobinemia."
+      },
+      {
+        "med_id": "eap-inotrope-vasopressor-shock-only",
+        "drug": "norepinephrine_and_or_dobutamine",
+        "condition": "ÚNICAMENTE si shock cardiogénico / hipoperfusión con hipotensión (`PAS < 90 mmHg`, `SCAI C–E`); NO usar inotropos en EAP normotenso/hipertenso.",
+        "regimen": "Enrutar a contratos deterministas canónicos de `app/src/data/drugs.json` (`norepinephrine`, `dobutamine`) y soporte de UCI/Cardiología."
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "ALR-EAP-FURO-RATE-RENAL",
+        "resolution": "Furosemida IV `<= 4 mg/min` (`<= 2,5 mg/min` si `Cr > 5 mg/dL`, `CIMA 69097`); producto revocado `CIMA 82722` excluido."
+      },
+      {
+        "id": "CONF-01-EAP-PLUS-STEMI-HEMODYNAMIC",
+        "resolution": "En EAP + IAMCEST inferior/VD o `PAS <= 110 mmHg`: bloquear nitratos IV, exigir V3R–V4R y priorizar reperfusión."
+      },
+      {
+        "id": "CONF-02-EAP-GTN-PLUS-STEMI-UFH",
+        "resolution": "GTN IV + HNF IV: advertencia de monitorización ACT/TTPa (`CIMA 57127 §4.5`)."
+      },
+      {
+        "id": "CONF-11-EAP-PLUS-COPD-OXYGEN-TARGET",
+        "resolution": "En EAP + EPOC hipercápnico: SpO2 controlada `88–92 %`, priorizar VNI y gasometría a los 30–60 min."
+      }
+    ],
+    "pharmacological_discrepancy_refs": [
+      {
+        "id": "DISC-PARACETAMOL-IV-SODIUM-LOAD",
+        "resolution": "Si el paciente en EAP requiere paracetamol IV concomitante, verificar especialidad comercial: `CIMA 71530` (Normon) aporta `241 mg Na+/100 mL` frente a `CIMA 80682` (Combino Pharm) `< 23 mg Na+/100 mL`."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "CONTRA-GTN-PDE5-RIOCIGUAT",
+        "resolution": "Contraindicación absoluta de nitratos tras sildenafilo/vardenafilo (<24 h), tadalafilo (<48 h) o riociguat (`CIMA 57127` / `Pfizer PT §4.5`)."
+      },
+      {
+        "id": "ALR-GTN-PVC-AND-PROPYLENE-GLYCOL",
+        "resolution": "Prohibido PVC; en PT `Gtn Pfizer` límite <= 3 días por propilenoglicol (`44,72 mg/mL`)."
+      },
+      {
+        "id": "ALR-NITROPRUSSIDE-D5W-LIGHT-DEDICATED",
+        "resolution": "Solo SG 5 %, vía dedicada aislada, protección lumínica inmediata con aluminio y vigilancia de cianuro/tiocianato (`CIMA 54575`)."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "ECG continuo, SpO2, FR, PA frecuente (arterial invasiva si nitroprusiato o shock), diuresis horaria y balance hídrico, sodio urinario a 2 h si disponible, creatinina/K+/Na+ seriados, gasometría a 30–60 min tras VNI y `hacor`."
+    ],
+    "reassessment": [
+      "Evaluar disnea, trabajo respiratorio y PA cada 15–30 min durante la 1.ª hora; reevaluar respuesta diurética a las 2 h y 6 h; escalar a UCI/intubación si fracaso de VNI, hipoxemia refractaria, acidosis progresiva o evolución a shock cardiogénico (`SCAI C–E`)."
+    ],
+    "disposition": {
+      "primary_destination": "Ingreso hospitalario monitorizado (Cardiología / Medicina Interna / Unidad de Semicríticos) o UCI si requiere VNI prolongada, nitroprusiato, inotropos/vasopresores o shock cardiogénico.",
+      "home_discharge": "NO aplicable alta domiciliaria directa en fase aguda de EAP. Al alta hospitalaria posterior aplicar continuidad rápida pre/postalta `STRONG-HF` (ESC 2023 Clase I B) sin convertir nunca perfusiones IV en órdenes domiciliarias.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_MONITORED_OR_STRONG_HF_CONTINUITY_ONLY",
+    "rule_es": "Alta directa desde Urgencias NO aplicable en fase aguda de EAP. Si se prepara plan de continuidad al alta hospitalaria posterior (tras estabilización completa y descongestión), seguir marco STRONG-HF (ESC 2023 Clase I B) con control estrecho en 1–2 semanas, peso diario y signos de congestión, prohibiendo estrictamente promover perfusiones IV a domicilio (A14)."
+  },
+  "test_cases": [
+    {
+      "case_id": "EAP-POS-01",
+      "type": "positive_hypertensive_eap",
+      "input": {
+        "sbp_mmhg": 175,
+        "spo2": 86,
+        "rr": 30,
+        "chronic_furosemide_mg": 40,
+        "cr_mg_dl": 1.3,
+        "pde5_recent": false,
+        "stemi_inferior": false
+      },
+      "expected": "O2 (SpO2 >=90 %), VNI (CPAP/BiPAP), furosemida IV 40–80 mg (1–2× dosis oral, <=4 mg/min) + considerar GTN IV 10–20 µg/min en vía SIN PVC."
+    },
+    {
+      "case_id": "EAP-POS-02",
+      "type": "positive_naive_normotensive",
+      "input": {
+        "sbp_mmhg": 105,
+        "spo2": 88,
+        "rr": 28,
+        "chronic_furosemide_mg": 0,
+        "cr_mg_dl": 1.1
+      },
+      "expected": "O2 + VNI + furosemida IV 20–40 mg (<=4 mg/min); OMITE GTN IV (PAS <=110 mmHg)."
+    },
+    {
+      "case_id": "EAP-NEG-01",
+      "type": "negative_gtn_pde5",
+      "input": {
+        "sbp_mmhg": 180,
+        "tadalafil_hours_ago": 24,
+        "proposed_drug": "nitroglycerin_iv"
+      },
+      "expected": "BLOQUEO CRÍTICO `CONTRA-GTN-PDE5-RIOCIGUAT` (tadalafilo <48 h)."
+    },
+    {
+      "case_id": "EAP-NEG-02",
+      "type": "negative_routine_morphine",
+      "input": {
+        "sbp_mmhg": 160,
+        "spo2": 88,
+        "proposed_drug": "morphine_routine"
+      },
+      "expected": "Alerta ESC 2021 Clase III: evitar morfina rutinaria en EAP (mayor riesgo de VM/UCI/mortalidad)."
+    },
+    {
+      "case_id": "EAP-NEG-03",
+      "type": "negative_nitroprusside_ns_or_shared_line",
+      "input": {
+        "proposed_drug": "nitroprusside_iv",
+        "diluent": "NaCl_0.9",
+        "shared_lumen": true
+      },
+      "expected": "BLOQUEO CRÍTICO `CIMA 54575`: solo SG 5 %, vía dedicada aislada y protección lumínica con aluminio."
+    },
+    {
+      "case_id": "EAP-NEG-04",
+      "type": "negative_torasemide_isdn_iv_es",
+      "input": {
+        "jurisdiction": "ES",
+        "proposed_drug": "torasemide_iv"
+      },
+      "expected": "`local_preparation_contract: null` (sin FT IV verificada en CIMA ES)."
+    },
+    {
+      "case_id": "EAP-BND-01",
+      "type": "boundary_furosemide_cr_gt_5",
+      "input": {
+        "cr_mg_dl": 5.4,
+        "furosemide_rate_mg_min": 4.0
+      },
+      "expected": "Activa `ALR-EAP-FURO-RATE-RENAL`: reducir velocidad a <= 2,5 mg/min (`CIMA 69097`)."
+    },
+    {
+      "case_id": "EAP-BND-02",
+      "type": "boundary_gtn_rate_es_vs_pt",
+      "input": {
+        "jurisdiction": "ES",
+        "product": "CIMA-57127",
+        "gtn_rate_mcg_min": 185
+      },
+      "expected": "Supera techo excepcional de FT ES `10 mg/h` (~167 µg/min) aunque <200 µg/min ESC/Pfizer PT -> alerta de techo de ficha técnica."
+    },
+    {
+      "case_id": "EAP-BND-03",
+      "type": "boundary_gtn_pt_day_4",
+      "input": {
+        "jurisdiction": "PT",
+        "product": "INFARMED-2585081",
+        "infusion_days": 4
+      },
+      "expected": "Alerta `ALR-GTN-PVC-AND-PROPYLENE-GLYCOL`: propilenoglicol en Gtn Pfizer PT no debe prolongarse >3 días consecutivos."
+    },
+    {
+      "case_id": "EAP-BND-04",
+      "type": "boundary_eap_plus_copd_hypercapnic",
+      "input": {
+        "spo2": 87,
+        "copd_hypercapnic": true
+      },
+      "expected": "Activa `CONF-11`: objetivo SpO2 88–92 %, VNI prioritaria y gasometría 30–60 min."
+    }
+  ],
+  "remaining_external_gates": [
+    "Descargar PDF RCM directo de `Gtn 5 mg/mL` (Reg. `2585081`) en Infomed PT para confirmar si existe revisión posterior a `11/2022` y cerrar la discrepancia §4.2/§4.3 (niños/mayores) de `PR128`/`CARDIO05`.",
+    "Segunda valoración clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "profile_version": "v2",
+  "pt_rcm_d0f741a5_updates": [
+    "Reconciliado `Gtn 5 mg/mL` Pfizer PT (`Reg. 2585081`): estado comercial verificado en Infomed (`d0f741a5`, `2026-11-29`) como **`Comercializado`** (`Ampola 5 × 5 mL`, Autorizado `28/10/1997`). Se mantiene bloqueada la certificación de paridad del texto del RCM (`rcm_infomed_pdf_pending`, `operationalVerified: false`) porque OpenCode no descargó el PDF del RCM de Gtn desde Infomed."
+  ]
+}

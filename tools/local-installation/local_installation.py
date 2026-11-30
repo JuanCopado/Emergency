@@ -283,6 +283,46 @@ def writer(root):
         os.close(descriptor)
 
 
+UNINSTALL_FILES = {"active.json", "used-ports.json", "writer.guard", "writer.lock", "stable-origin.json", "publisher-trust.json", "release-sequence.json"}
+UNINSTALL_DIRECTORIES = {"releases", "signatures", "signed-intake", "runtimes", "bootstrap-verifiers"}
+
+
+def uninstall(root, confirmed):
+    """Remove one installation directory (static or authenticated individual layout) and nothing else. Refuses a
+    directory that is not exactly an installation layout, any symbolic link or reparse point inside it, and an
+    installation another writer holds. Clinical notes are never stored here; browser data of the served origin is
+    not touched. If a process still holds a file the operating system refuses and the application must be closed."""
+    require(confirmed is True, "Explicit confirmation is required to remove an installation")
+    root = no_links(root)
+    require(root.is_dir(), "Installation directory not found")
+    names = {entry.name for entry in root.iterdir()}
+    require("releases" in names and names <= UNINSTALL_FILES | UNINSTALL_DIRECTORIES, "Not an Emergency installation; nothing was removed")
+    for name in names & UNINSTALL_DIRECTORIES:
+        require(no_links(root / name).is_dir(), "Unexpected installation layout; nothing was removed")
+        for current, directories, files in os.walk(root / name):
+            for entry in [*directories, *files]:
+                no_links(Path(current) / entry)
+    for name in names & UNINSTALL_FILES:
+        require(no_links(root / name).is_file(), "Unexpected installation layout; nothing was removed")
+    removed = 0
+    with writer(root):
+        for name in sorted(names & UNINSTALL_DIRECTORIES):
+            for current, directories, files in os.walk(root / name, topdown=False):
+                for entry in files:
+                    (Path(current) / entry).unlink(); removed += 1
+                for entry in directories:
+                    (Path(current) / entry).rmdir()
+            (root / name).rmdir()
+        for name in sorted(names & UNINSTALL_FILES - {"writer.guard", "writer.lock"}):
+            (root / name).unlink(); removed += 1
+    for name in ("writer.guard", "writer.lock"):
+        target = no_links(root / name)
+        if target.exists():
+            target.unlink(); removed += 1
+    root.rmdir()
+    return {"uninstalled": str(root), "files_removed": removed, "clinical_data_touched": False}
+
+
 def atomic_json(path, value):
     no_links(path)
     temporary = path.parent / f"pending-{uuid.uuid4().hex}.json"
@@ -573,6 +613,7 @@ def main():
         sub = commands.add_parser(name)
         sub.add_argument("version")
     commands.add_parser("serve")
+    commands.add_parser("uninstall").add_argument("--confirm", action="store_true")
     for name, sub in commands.choices.items():
         if name != "package":
             sub.add_argument("--root", required=True)
@@ -584,6 +625,8 @@ def main():
             result = package(args.dist, args.source_root, args.output)
         elif args.command == "install":
             result = install(args.archive, args.root, args.expected_manifest_sha256)
+        elif args.command == "uninstall":
+            result = uninstall(args.root, args.confirm)
         elif args.command in {"activate", "rollback"}:
             result = select(args.root, args.version, args.expected_manifest_sha256, expected_schema=SCHEMA)
         else:

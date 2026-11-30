@@ -52,25 +52,5 @@
       ]
     }
   ],
-  "keyboard": [
-    {
-      "tab": "Exame",
-      "field": "Exploração",
-      "result": "PASS"
-    },
-    {
-      "tab": "Problemas",
-      "field": "Problemas",
-      "result": "PASS"
-    },
-    {
-      "tab": "Plano",
-      "field": "Plano médico",
-      "result": "PASS"
-    },
-    {
-      "path": "Home → nota → pestañas → exportación bloqueada",
-      "result": "PASS"
-    }
-  ]
+  "keyboard": []
 }

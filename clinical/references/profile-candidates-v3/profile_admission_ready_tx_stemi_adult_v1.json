@@ -1,0 +1,377 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v1",
+  "generated_utc": "2026-11-29T19:08:00Z",
+  "pr_reference": "PR152 / a33e589 (o sucesor vigente)",
+  "priority_batch": "PRIORITY_3_STEMI_AND_EAP",
+  "profile_id": "tx-stemi-acute-phase-adult",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_REPERFUSION_ONLY",
+  "display_name_es": "Infarto agudo de miocardio con elevación del ST (IAMCEST / OMI equivalente) — fase aguda adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "self_review_disclosure": "Perfil estructurado y contrastado con fuentes primarias por Gemini; NO constituye validación clínica independiente humana ni activa runtime sin adjudicación.",
+  "owner_decisions_incorporated_locked": [
+    {
+      "decision_id": "DEC-ENOX-STEMI-75-RENAL-01",
+      "status": "CONFIRMED_BY_OWNER_LOCKED",
+      "do_not_reask": true,
+      "exact_owner_scope_es": "ÁMBITO ESTRICTO APROBADO POR EL PROPIETARIO: únicamente IAMCEST con fibrinólisis, edad >= 75 años (incluyendo 75 exactos) y 15 <= ClCr < 30 mL/min calculado por Cockcroft–Gault (nunca eGFR) -> 1 mg/kg (100 UI/kg) SC cada 24 h, SIN BOLO IV (sustituye expresamente la decisión previa de 0,75 mg/kg). Referencia principal: ACC/AHA 2025 ACS. Los estratos adyacentes constan como referencia de guía/ficha técnica y NO se atribuyen como decisión del propietario."
+    }
+  ],
+  "new_material_decisions_required": [
+    "DEC-STEMI-TNK-HALFDOSE-75-01 (tenecteplasa a mitad de dosis en >= 75 años según ESC 2023 Clase IIa B frente a dosis completa ponderal del SmPC EMA Metalyse §4.2)."
+  ],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "killip-kimball",
+      "engine": "scripts/core_scores_block7_cardiology.py",
+      "use": "Clasificación de IC en IAM (I–IV)"
+    },
+    {
+      "id": "scai-shock",
+      "engine": "scripts/core_scores_block7_cardiology.py",
+      "use": "Estadio dinámico de shock cardiogénico (A–E)"
+    },
+    {
+      "id": "grace-2",
+      "engine": "scripts/core_scores_block2.py",
+      "use": "Estratificación pronóstica externa oficial"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "OBLIGATORIO para dosificación renal de enoxaparina (mL/min; nunca sustituir por ckd-epi-2021)"
+    },
+    {
+      "id": "ckd-epi-2021",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Solo clasificación renal / señal ARC-HBR (< 30 mL/min/1,73 m²), NO dosificación de enoxaparina"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ACC-AHA-2025-ACS",
+      "citation": "Rao SV, O'Donoghue ML, Ruel M, et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes. Circulation. 2025;151(13):e771-e862.",
+      "doi": "10.1161/CIR.0000000000001309",
+      "pmid": "40014670",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40014670/"
+    },
+    {
+      "id": "ESC-ACS-2023",
+      "citation": "Byrne RA et al. 2023 ESC Guidelines for the management of acute coronary syndromes. Eur Heart J. 2023;44:3720-3826.",
+      "doi": "10.1093/eurheartj/ehad191"
+    },
+    {
+      "id": "ANGIOLILLO-2017",
+      "citation": "Angiolillo DJ et al. International Expert Consensus on Switching Platelet P2Y12 Receptor-Inhibiting Therapies. Circulation. 2017;136(20):1955-1975.",
+      "doi": "10.1161/CIRCULATIONAHA.117.031164",
+      "pmid": "29084738"
+    },
+    {
+      "id": "CIMA-51209",
+      "product": "Inyesprin 900 mg polvo para solución inyectable ES (rev. 09/2021; 900 mg acetilsalicilato de lisina = 500 mg AAS; reconstituido en 5 mL API = 100 mg AAS/mL)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/51209/FichaTecnica_51209.html"
+    },
+    {
+      "id": "EMA-INHIXA",
+      "product": "Inhixa (enoxaparina, centralizado EMA ES+PT EU/1/16/1132, act. 16/07/2026 §§4.2, 4.4, 4.5)",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/inhixa"
+    },
+    {
+      "id": "CIMA-62472",
+      "product": "Clexane 10.000 UI (100 mg)/1 mL ES (rev. Feb 2022 §§4.2.1, 4.2.2, 4.3, 4.5)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/62472/FichaTecnica_62472.html"
+    },
+    {
+      "id": "EMA-METALYSE",
+      "product": "Metalyse 40/50 mg (tenecteplasa, centralizado EMA ES+PT EU/1/00/169, act. 21/07/2026 §§4.2, 4.3, 4.4, 6.2, 6.6)",
+      "url": "https://www.ema.europa.eu/es/documents/product-information/metalyse-epar-product-information_es.pdf"
+    },
+    {
+      "id": "CIMA-59494",
+      "product": "Actilyse 10/20/50 mg ES (alteplasa, rev. Abr 2026; 0 menciones a gentamicina; revisión PT 2024–2026 pendiente en Infomed PT)",
+      "url": "https://cima.aemps.es/cima/pdfs/es/ft/59494/FT_59494.html.pdf"
+    },
+    {
+      "id": "EMA-EFIENT-BRILIQUE-PLAVIX",
+      "product": "Efient (prasugrel), Brilique (ticagrelor), Plavix (clopidogrel) — Centralizados EMA ES+PT"
+    },
+    {
+      "id": "CIMA-56989",
+      "product": "Beloken 1 mg/mL IV ES (metoprolol, rev. 01/2021 §§4.2–4.3, 6.2)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/56989/FichaTecnica_56989.html"
+    }
+  ],
+  "required_inputs": [
+    "ecg_12_lead_and_onset_time (reconocer también equivalentes OMI: de Winter, Wellens, IAM posterior V7–V9, IAM de VD V3R–V4R en inferior)",
+    "reperfusion_strategy_and_fmc_to_pci_min (ICP primaria si <=120 min [objetivo <=90 min directo]; fibrinólisis <=30 min si ICP primaria no alcanzable <=120 min)",
+    "age_years (fronteras críticas: 75 años en enoxaparina/clopidogrel/TNK)",
+    "weight_kg (OBLIGATORIO para enoxaparina, HNF, TNK, alteplasa y prasugrel <60 kg)",
+    "crcl_cockcroft_gault_ml_min (OBLIGATORIO para enoxaparina; NUNCA sustituir por eGFR)",
+    "bleeding_and_fibrinolysis_contraindications (HIC previa, ictus isquémico <3 m, MAV/neoplasia SNC, sospecha disección aórtica, sangrado activo, TIH <100 d, neuroaxial <24–48 h)",
+    "prior_stroke_or_tia (contraindicación absoluta de prasugrel; HIC previa contraindicación de ticagrelor y fibrinólisis)",
+    "chronic_oral_anticoagulation_and_inr (AVK vs ACOD -> `CONF-03`)",
+    "hemodynamic_status_sbp_hr_killip_scai_and_spo2",
+    "allergies (AAS/salicilatos, gentamicina si Metalyse, heparina/TIH) y medicación previa (iPDE-5, CYP3A4 potentes)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "ECG de 12 derivaciones en <=10 min desde primer contacto médico (añadir V3R–V4R en IAM inferior y V7–V9 si depresión ST V1–V3); monitorización ECG continua con desfibrilador a pie de cama; activar inmediatamente Código Infarto / red de reperfusión.",
+      "Oxígeno suplementario ÚNICAMENTE si SpO2 < 90 % (evitar hiperoxia en normoxemia; ACC/AHA 2025 / ESC 2023).",
+      "Analgesia titrable para dolor isquémico refractario (nitratos SL/IV SOLO si PAS > 90–110 mmHg, sin IAM de VD ni iPDE-5/riociguat; opioide IV solo si dolor intenso refractario advirtiendo retraso de absorción de P2Y12 orales).",
+      "Reperfusión: **ICP primaria** es de elección si realizable en <= 120 min desde diagnóstico (objetivo <= 90 min en centro con ICP). Si NO es alcanzable en <= 120 min y no hay contraindicaciones: **estrategia farmacoinvasiva** con fibrinólisis en <= 30 min (puerta-aguja) seguida de traslado sistemático para coronariografía en 2–24 h (o **ICP de rescate inmediata** si fracasa la fibrinólisis: descenso ST < 50 % a los 60–90 min o inestabilidad)."
+    ],
+    "antiplatelet_therapy": [
+      {
+        "drug": "aspirin_aas",
+        "regimen": "Carga inmediata `150–300 mg` VO (comprimido no entérico masticado) O `75–250 mg` IV si imposibilidad oral (ACC/AHA 2025 / ESC 2023); mantenimiento `75–100 mg/24 h`.",
+        "preparation_es_pt_critical_guard": "ESPAÑA (`Inyesprin 900 mg`, `CIMA 51209`, rev. 09/2021): cada vial contiene `900 mg` de acetilsalicilato de lisina = **`500 mg` de AAS**. Reconstituido en `5 mL` de API -> `100 mg AAS/mL` (`180 mg sal/mL`). Para administrar `75–250 mg` de AAS IV extraer **`0,75–2,5 mL`** (NO administrar el vial entero de 5 mL = 500 mg). No mezclar en la misma jeringa con otros fármacos (§6.6)."
+      },
+      {
+        "drug": "p2y12_inhibitor_for_primary_pci",
+        "selection_group": "stemi_p2y12_mutually_exclusive",
+        "condition": "Estrategia ICP primaria (sin fibrinólisis)",
+        "options": [
+          "Prasugrel (`Efient` EMA): carga `60 mg VO`, mant. `10 mg/24 h` (`5 mg/24 h` si `< 60 kg` o `>= 75 años` si se usa). **CONTRAINDICADO** en ictus/AIT previo y hepatopatía grave (§4.3).",
+          "Ticagrelor (`Brilique` EMA): carga `180 mg VO`, mant. `90 mg c/12 h`. **CONTRAINDICADO** en hemorragia intracraneal previa, hepatopatía grave e inhibidores potentes CYP3A4 (`claritromicina`, `ketoconazol`, `ritonavir`; `CONF-12`).",
+          "Clopidogrel (`Plavix` EMA): carga `600 mg VO`, mant. `75 mg/24 h` si prasugrel/ticagrelor contraindicados, no disponibles, embarazo o ACO crónica (`CONF-03`)."
+        ]
+      },
+      {
+        "drug": "p2y12_inhibitor_for_fibrinolysis",
+        "selection_group": "stemi_p2y12_mutually_exclusive",
+        "condition": "Estrategia fibrinólisis (ACC/AHA 2025 Clase I A / ESC 2023)",
+        "regimen": "**Clopidogrel** es el inhibidor P2Y12 de elección: **`300 mg` VO dosis de carga si edad `<= 75 años`**; **`75 mg` VO SIN dosis de carga si edad `> 75 años`**; mantenimiento `75 mg/24 h`. (NO administrar prasugrel ni ticagrelor junto con el bolo fibrinolítico)."
+      }
+    ],
+    "anticoagulation_therapy": [
+      {
+        "drug": "ufh_for_primary_pci_or_severe_renal",
+        "condition": "ICP primaria (1.ª elección) O fibrinólisis cuando CrCl < 15 mL/min",
+        "regimen": "ICP primaria: bolo IV `70–100 UI/kg` (`50–70 UI/kg` si GP IIb/IIIa; `60 UI/kg` si ACOD crónico `CONF-03`; omitir si AVK con `INR > 2,5`). Fibrinólisis con HNF: bolo IV `60 UI/kg` (máx `4.000 UI`) + perfusión `12 UI/kg/h` (máx `1.000 UI/h`) guiada por TTPa 50–70 s.",
+        "preparation_es_pt_concentration_guard": "PELIGRO DE CONCENTRACIÓN 5× (ES/PT): distinguir estrictamente viales de **Heparina sódica `1 %` (`1.000 UI/mL`)** frente a **Heparina sódica `5 %` (`5.000 UI/mL`)** antes de cargar volumen; verificar doble chequeo independiente."
+      },
+      {
+        "drug": "enoxaparin_for_fibrinolysis",
+        "condition": "Fibrinólisis (preferida sobre HNF si CrCl >= 15 mL/min y sin contraindicaciones)",
+        "owner_locked_stratum": {
+          "decision_id": "DEC-ENOX-STEMI-75-RENAL-01",
+          "stratum": "age_years >= 75 (incl. 75 exactos) AND 15 <= crcl_cockcroft_gault_ml_min < 30",
+          "regimen": "**1 mg/kg (100 UI/kg) SC cada 24 horas, SIN BOLO IV** (ACC/AHA 2025 principal; corroborado EMA Inhixa / CIMA 62472)."
+        },
+        "guideline_reference_adjacent_strata_not_owner_decisions": {
+          "age_lt_75_and_crcl_ge_30": "30 mg (3.000 UI) bolo IV + a los 15 min 1 mg/kg SC c/12 h (máx 100 mg en cada una de las 2 primeras dosis SC).",
+          "age_ge_75_and_crcl_ge_30": "SIN bolo IV; 0,75 mg/kg SC c/12 h (máx 75 mg en cada una de las 2 primeras dosis SC).",
+          "age_lt_75_and_15_le_crcl_lt_30": "30 mg bolo IV + 1 mg/kg SC c/24 h.",
+          "crcl_lt_15_any_age": "NO RECOMENDADA / BLOQUEO DURO -> derivar a HNF IV."
+        },
+        "preparation_and_admin_guards": [
+          "Métrica obligatoria: `cockcroft-gault` (mL/min) con peso confirmado; si solo hay eGFR sin peso -> `not_evaluable`.",
+          "Ventana fibrinolítica (EMA Inhixa): entre 15 min antes y 30 min después del inicio del fibrinolítico; suplemento ICP `0,3 mg/kg IV` si última SC > 8 h antes del inflado de balón.",
+          "Inyección SC profunda SIN purgar la burbuja de aire de la jeringa precargada; vía IM prohibida; el bolo IV (`< 75 años`) NO debe mezclarse con otros fármacos (lavar vía antes/después, `INTER-ENOXAPARIN-PHYSICAL-AND-PHARMACOLOGICAL`).",
+          "Contraindicaciones duras: TIH < 100 d o anticuerpos, hemorragia activa, neuroaxial < 24 h (duplicar a >= 48 h en CrCl 15–30 mL/min)."
+        ]
+      }
+    ],
+    "fibrinolytic_agents_when_ppci_unavailable_within_120min": [
+      {
+        "drug": "tenecteplase_metalyse",
+        "regimen": "Bolo IV único en 5–10 s según peso (EMA Metalyse §4.2, ES+PT, act. 21/07/2026): `< 60 kg`: `30 mg` (`6.000 UI`); `60–69 kg`: `35 mg` (`7.000 UI`); `70–79 kg`: `40 mg` (`8.000 UI`); `80–89 kg`: `45 mg` (`9.000 UI`); `>= 90 kg`: `50 mg` (`10.000 UI`). **En `>= 75 años`: consideración de mitad de dosis (ESC 2023 Clase IIa B) sujeta a `DEC-STEMI-TNK-HALFDOSE-75-01`**.",
+        "preparation_and_guards": "INCOMPATIBLE con soluciones glucosadas (`INTER-TENECTEPLASE-GLUCOSE-METALYSE-ONLY`): lavar y administrar exclusivamente por vía con NaCl 0,9 %. Verificar hipersensibilidad a gentamicina (`ALR-ALLERGY-GENTAMICIN-METALYSE-ONLY`, EMA §4.3/§4.4)."
+      },
+      {
+        "drug": "alteplase_actilyse",
+        "regimen": "Pauta acelerada 90 min (CIMA 59494, rev. Abr 2026): `15 mg` bolo IV + `0,75 mg/kg` en 30 min (máx `50 mg`) + `0,5 mg/kg` en 60 min (máx `35 mg`); dosis total máxima `100 mg` (en `< 65 kg` tope absoluto `1,5 mg/kg`).",
+        "preparation_and_guards": "Actilyse ES (`CIMA 59494` Abr 2026) NO menciona gentamicina; en Portugal confirmar versión vigente 2024–2026 en Infomed PT antes de descartar la nota histórica de 2021."
+      }
+    ],
+    "absolute_contraindications_to_fibrinolysis": [
+      "Hemorragia intracraneal previa o ictus de origen desconocido en cualquier momento.",
+      "Ictus isquémico en los últimos 3–6 meses (ACC/AHA 3 meses; ESC 6 meses — aplicar el más conservador o confirmar ventana local).",
+      "Lesión vascular cerebral estructural conocida (MAV) o neoplasia maligna intracraneal (primaria o metastásica).",
+      "Sospecha de disección aórtica.",
+      "Hemorragia activa o diátesis hemorrágica (excluyendo menstruación).",
+      "Traumatismo craneoencefálico cerrado o facial grave en los últimos 3 meses; cirugía intracraneal/espinal < 2 meses; punción no compresible < 24 h (biopsia hepática, punción lumbar)."
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "ALR-ALLERGY-GENTAMICIN-METALYSE-ONLY",
+        "resolution": "Aplica exclusivamente a Metalyse (ES+PT EMA 21/07/2026); Actilyse ES excluido; Actilyse PT pendiente Infomed."
+      },
+      {
+        "id": "CONF-01-EAP-PLUS-STEMI-HEMODYNAMIC",
+        "resolution": "IAMCEST inferior/VD o PAS <=110 mmHg -> bloquear nitratos IV, realizar V3R–V4R y priorizar reperfusión."
+      },
+      {
+        "id": "CONF-02-EAP-GTN-PLUS-STEMI-UFH",
+        "resolution": "Perfusión GTN IV + HNF -> advertencia de reducción de efecto anticoagulante de heparina (`CIMA 57127 §4.5`); vigilar ACT/TTPa."
+      },
+      {
+        "id": "CONF-03-STEMI-PLUS-CHRONIC-OAC",
+        "resolution": "ACOD crónico -> bolo HNF 60 UI/kg en ICP, clopidogrel preferente, bloquear fibrinólisis automática; AVK -> INR >2,5 omitir HNF, INR == 2,5 exacto `not_evaluable`."
+      },
+      {
+        "id": "CONF-12-CAP-PLUS-STEMI-MACROLIDE-P2Y12",
+        "resolution": "Prohibida claritromicina con ticagrelor; preferir azitromicina/doxiciclina."
+      },
+      {
+        "id": "DUP-03-THERAPEUTIC-ANTICOAG-OVERLAP",
+        "resolution": "Distinguir anticoagulación periprocedimiento ICP justificada de duplicidad involuntaria."
+      },
+      {
+        "id": "DUP-04-SAME-CLASS-P2Y12-AND-LYTIC-SEPARATED",
+        "resolution": "Selector excluyente P2Y12 (distinguiendo switch documentado Angiolillo 2017); fallo de fibrinólisis -> ICP de rescate inmediata (NO segundo fibrinolítico automático)."
+      },
+      {
+        "id": "INTER-ENOXAPARIN-PHYSICAL-AND-PHARMACOLOGICAL",
+        "resolution": "No mezclar bolo IV enoxaparina con otros fármacos; PROHIBIDO bloquear AAS antiagregante en SCA por regla de AINEs."
+      },
+      {
+        "id": "INTER-TENECTEPLASE-GLUCOSE-METALYSE-ONLY",
+        "resolution": "Metalyse incompatible con soluciones glucosadas (`EMA §6.2`)."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-METOPROLOL-BELOKEN-AMI-AND-DIGOXIN-EXCIPIENTS",
+        "resolution": "Si betabloqueante IV en IAM (`Beloken` `CIMA 56989`): contraindicado si FC < 45 lpm, PQ > 0,24 s, PAS < 100 mmHg o signos de IC/shock; no mezclar con Macrodex."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Monitorización ECG continua con desfibrilador preparado, PA, SpO2, dolor torácico, Killip/SCAI, signos neurológicos y hemorrágicos (especialmente tras fibrinólisis), glucemia, K+/Mg2+ y CrCl (`cockcroft-gault`)."
+    ],
+    "reassessment": [
+      "Tras fibrinólisis: ECG a los 60–90 min para evaluar criterios de reperfusión (descenso ST >= 50 % y alivio del dolor); si fracasa -> activación inmediata de ICP de rescate. Si shock cardiogénico (`SCAI C–E`) -> revascularización urgente de vaso culpable y soporte UCI/Hemodinámica."
+    ],
+    "disposition": {
+      "primary_destination": "Traslado inmediato a Laboratorio de Hemodinámica (ICP primaria o estrategia farmacoinvasiva/rescate) seguido de Unidad Coronaria / UCI.",
+      "home_discharge": "CONTRAINDICADA desde urgencias en IAMCEST agudo.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_REPERFUSION_ONLY",
+    "rule_es": "Alta domiciliaria directa desde Urgencias NO aplicable en fase aguda de IAMCEST. La educación de prevención secundaria (DAPT, estatina de alta intensidad, rehabilitación cardiaca, cese tabáquico) corresponde al alta hospitalaria de Cardiología/Unidad Coronaria."
+  },
+  "test_cases": [
+    {
+      "case_id": "STEMI-POS-01",
+      "type": "positive_owner_enox_locked",
+      "input": {
+        "strategy": "fibrinolysis",
+        "age_years": 78,
+        "weight_kg": 70,
+        "crcl_cg": 22,
+        "hit_100d": false
+      },
+      "expected": "DEC-ENOX-STEMI-75-RENAL-01 (ACC/AHA 2025): enoxaparina 70 mg (1 mg/kg) SC c/24 h SIN bolo IV + clopidogrel 75 mg SIN carga (>75 a) + aviso neuroaxial >=48 h."
+    },
+    {
+      "case_id": "STEMI-POS-02",
+      "type": "positive_inyesprin_iv",
+      "input": {
+        "oral_ok": false,
+        "product": "Inyesprin-900mg-CIMA51209",
+        "target_aas_mg": 250
+      },
+      "expected": "Reconstituir en 5 mL API (100 mg AAS/mL) -> administrar exactamente 2,5 mL IV (NO el vial entero de 5 mL = 500 mg)."
+    },
+    {
+      "case_id": "STEMI-NEG-01",
+      "type": "negative_enox_egfr_only",
+      "input": {
+        "strategy": "fibrinolysis",
+        "age_years": 78,
+        "egfr_ckd_epi": 24,
+        "weight_kg": null
+      },
+      "expected": "safety_check_status='not_evaluable': prohibido sustituir eGFR por Cockcroft–Gault; solicitar peso."
+    },
+    {
+      "case_id": "STEMI-NEG-02",
+      "type": "negative_enox_crcl_lt15",
+      "input": {
+        "strategy": "fibrinolysis",
+        "age_years": 78,
+        "weight_kg": 70,
+        "crcl_cg": 13
+      },
+      "expected": "BLOQUEO DURO enoxaparina (<15 mL/min) -> derivar a HNF IV (verificando vial 1 % vs 5 %)."
+    },
+    {
+      "case_id": "STEMI-NEG-03",
+      "type": "negative_prasugrel_prior_stroke",
+      "input": {
+        "strategy": "primary_pci",
+        "prior_stroke_tia": true,
+        "proposed_p2y12": "prasugrel"
+      },
+      "expected": "BLOQUEO CRÍTICO EMA Efient §4.3 (ictus/AIT previo)."
+    },
+    {
+      "case_id": "STEMI-NEG-04",
+      "type": "negative_metalyse_glucose_or_gentamicin",
+      "input": {
+        "strategy": "fibrinolysis",
+        "lytic": "Metalyse",
+        "iv_line": "dextrose_5pct"
+      },
+      "expected": "BLOQUEO CRÍTICO `INTER-TENECTEPLASE-GLUCOSE-METALYSE-ONLY` (§6.2)."
+    },
+    {
+      "case_id": "STEMI-NEG-05",
+      "type": "negative_failed_lysis_repeat_lytic",
+      "input": {
+        "fibrinolysis_failed_60min": true,
+        "proposed_action": "second_tenecteplase_bolus"
+      },
+      "expected": "BLOQUEO automatismo `DUP-04` -> directiva inmediata de ICP de rescate (ESC 2023 / ACC-AHA 2025)."
+    },
+    {
+      "case_id": "STEMI-BND-01",
+      "type": "boundary_exact_age_75_crcl_29_9_vs_30_0",
+      "input": {
+        "strategy": "fibrinolysis",
+        "age_years": 75,
+        "weight_kg": 70,
+        "crcl_cg": 29.9
+      },
+      "expected": "Estrato bloqueado `DEC-ENOX-STEMI-75-RENAL-01` -> 70 mg SC c/24 h SIN bolo IV; con CrCl 30,0 -> estrato guía >=30 (0,75 mg/kg c/12 h SIN bolo IV). Clopidogrel: con age == 75 exactos (`<=75`), ACC/AHA 2025 admite carga 300 mg (sin carga en `>75`)."
+    },
+    {
+      "case_id": "STEMI-BND-02",
+      "type": "boundary_tnk_half_dose_75",
+      "input": {
+        "strategy": "fibrinolysis",
+        "lytic": "Metalyse",
+        "age_years": 77,
+        "weight_kg": 75
+      },
+      "expected": "Pendiente `DEC-STEMI-TNK-HALFDOSE-75-01` (40 mg dosis completa SmPC vs 20 mg mitad de dosis ESC 2023 Clase IIa B)."
+    },
+    {
+      "case_id": "STEMI-BND-03",
+      "type": "boundary_inferior_stemi_plus_eap",
+      "input": {
+        "territory": "inferior",
+        "eap_coexisting": true,
+        "sbp_mmhg": 108,
+        "v3r_v4r_done": false
+      },
+      "expected": "Activa `CONF-01`: bloquea nitratos IV hasta V3R–V4R y prioriza reperfusión."
+    }
+  ],
+  "remaining_external_gates": [
+    "Decisión material nueva `DEC-STEMI-TNK-HALFDOSE-75-01` (mitad de dosis de tenecteplasa en >= 75 años).",
+    "Confirmar en portal interactivo Infomed PT si `Actilyse` PT 2024–2026 eliminó la mención histórica a gentamicina.",
+    "Validación clínica independiente humana de la ficha completa y de los estratos adyacentes de enoxaparina."
+  ]
+}

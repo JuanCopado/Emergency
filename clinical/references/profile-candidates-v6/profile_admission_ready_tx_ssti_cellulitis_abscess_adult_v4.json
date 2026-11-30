@@ -1,0 +1,404 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T11:40:00Z",
+  "pr_reference": "PR152 / 7bb4924a (CI 20/20 PASS)",
+  "priority_batch": "PRIORITY_6_PE_SYNCOPE_SSTI",
+  "profile_id": "tx-ssti-cellulitis-abscess-adult",
+  "discharge_template_id": "disch-ssti-cellulitis-abscess-adult",
+  "display_name_es": "Celulitis / erisipela no purulenta y absceso cutáneo no complicado — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "self_review_disclosure": "Perfil estructurado y contrastado con fuentes primarias por Gemini; NO constituye validación clínica independiente humana ni activa runtime sin adjudicación.",
+  "new_material_decisions_required": [],
+  "canonical_anchors": [
+    "clinical/modules/soft-tissue-infections",
+    "QUARANTINE_PRESERVED: 6 incidencias editoriales CDC Tétanos (HTML 10a vs diagrama 5a) y WSES 2022 SSTI conservadas en cuarentena sin mutar dosis"
+  ],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "lrinec",
+      "engine": "scripts/specialist_scores_block5.py",
+      "use": "Apoyo contextual únicamente — SENSIBILIDAD INSUFICIENTE para descartar fascitis necrosante"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Ajuste renal (cotrimoxazol <30/<15 mL/min, vancomicina, betalactámicos mantenimiento)"
+    },
+    {
+      "id": "anion-gap",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Detección de acidosis metabólica piroglutámica (HAGMA) si flucloxacilina + paracetamol (`CONF-16`)"
+    },
+    {
+      "id": "sofa",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Disfunción orgánica si signos sistémicos/sepsis"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "IDSA-2014-SSTI",
+      "citation": "Stevens DL et al. Practice Guidelines for the Diagnosis and Management of Skin and Soft Tissue Infections: 2014 Update by IDSA (canonical module read)."
+    },
+    {
+      "id": "WSES-2022-CDC-QUARANTINE",
+      "citation": "WSES 2022 SSTI & CDC Tetanus guidance (6 incidencias editoriales preservadas en cuarentena sin mutación de dosis)."
+    },
+    {
+      "id": "CIMA-80066-INFARMED-AMOXCLAV",
+      "product": "Amoxicilina/Ácido clavulánico 875/125 mg ES (CIMA 80066) & PT (Pentafarma 2021 / Clavamox DT 2025)"
+    },
+    {
+      "id": "INFARMED-FLUCLOXACILINA-PT",
+      "product": "Flucloxacilina PT INFARMED: FLOXIL (19-11-2021), cápsulas 500 mg (04-03-2022), inyectable 500 mg (29-06-2023 — contraindicada ictericia previa, HAGMA con paracetamol, incompatible en vía IV)",
+      "url": "https://cdn-shopkit.com/usercontent/plataforma-de-pedidos/media/files/2c3745f-122747-flucloxacilina-500-mg.pdf"
+    },
+    {
+      "id": "CIMA-48671",
+      "product": "Septrin 80/400 mg y Septrin Forte 160/800 mg ES (cotrimoxazol; ClCr 15–30 mitad de dosis; <15 evitar; alergia sulfamidas; rescate ácido folínico)",
+      "url": "https://cima.aemps.es/cima/pdfs/es/ft/48671/48671_ft.pdf"
+    },
+    {
+      "id": "CIMA-50404-46406",
+      "product": "Doxiclat / Vibracina 100 mg ES (doxiciclina; contraindicada embarazo/lactancia/<8 a/retinoides; erguido >=1 h)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/50404/FichaTecnica_50404.html"
+    },
+    {
+      "id": "CIMA-71530",
+      "product": "Paracetamol NORMON 10 mg/mL IV ES (§4.4/§4.5 HAGMA piroglutámica con flucloxacilina)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/71530/FichaTecnica_71530.html"
+    },
+    {
+      "id": "NICE-NG141",
+      "citation": "NICE Guideline NG141: Cellulitis and erysipelas: antimicrobial prescribing.",
+      "url": "https://www.nice.org.uk/guidance/ng141"
+    },
+    {
+      "id": "BMJ-2018-RAPID-REC-ABSCESS",
+      "citation": "Vermandere M et al. BMJ. 2018;360:k243.",
+      "doi": "10.1136/bmj.k243"
+    },
+    {
+      "id": "WHO-AWARE-2022",
+      "citation": "WHO AWaRe Antibiotic Book (2022).",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    }
+  ],
+  "required_inputs": [
+    "necrotizing_infection_red_flags_screened (dolor desproporcionado, crepitación, bullas hemorrágicas, anestesia cutánea, rápida progresión, necrosis/equimosis, hipotensión/lactato -> EMERGENCIA QUIRÚRGICA)",
+    "presentation_type (nonpurulent_cellulitis_erysipelas | simple_fluctuant_abscess | purulent_cellulitis_or_complicated_abscess | diabetic_foot_or_perineal_fournier | necrotizing_suspected)",
+    "systemic_sepsis_signs_sirs_qsofa",
+    "diabetes_status_and_capillary_glucose (`CONF-16`)",
+    "allergies (betalactámicos `ALR-ALLERGY-BETALACTAM-R1`, sulfamidas si cotrimoxazol)",
+    "hepatic_history_flucloxacillin_jaundice (contraindicación absoluta de flucloxacilina)",
+    "renal_function_crcl_cockcroft_gault (`CONF-06`)",
+    "mrsa_or_bite_water_exposure_risk_factors (mordedura animal/humana -> cobertura anaerobia/Pasteurella; agua dulce/salada -> Aeromonas/Vibrio)",
+    "tetanus_vaccination_status_if_wound (revisar sin generalizar pauta desde imagen; conservar discrepancia CDC en cuarentena)",
+    "paracetamol_concomitant (`CONF-16` / `DUP-01` HAGMA piroglutámica si flucloxacilina)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**CRIBADO OBLIGATORIO DE INFECCIÓN NECROSANTE ANTES DE CUALQUIER ALTA:** dolor desproporcionado, progresión rápida en horas, crepitación, bullas hemorrágicas, anestesia cutánea, áreas violáceas/necróticas o inestabilidad/lactato elevado -> **EMERGENCIA QUIRÚRGICA + antibióticos IV de amplio espectro en `<= 1 h` (`CONF-06`)** sin demorar por imagen ni por `lrinec` (un `lrinec` bajo NO descarta fascitis necrosante).",
+      "Delimitar el borde exacto del eritema con rotulador indeleble anotando fecha y hora; elevar la extremidad afectada; comprobar pulsos distales, sensibilidad y movilidad; en diabetes medir glucemia capilar y cetonas si hiperglucemia (`CONF-16`).",
+      "En absceso cutáneo fluctuante: **incisión y drenaje (I+D) es el tratamiento principal** (confirmar fluctuación clínica o por POCUS antes de incidir; no prescribir antibiótico empírico basado únicamente en una fotografía clínica)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "ssti-mild-nonpurulent-cellulitis-outpatient",
+        "eligibility": "Celulitis o erisipela leve no purulenta SIN signos sistémicos, SIN sospecha necrosante, SIN afectación podal diabética/perineal/facial crítica y con tolerancia oral",
+        "options": [
+          {
+            "drug": "anti_streptococcal_beta_lactam_po",
+            "regimen": "Cobertura antiestreptocócica y antiestafilocócica MSSA (duración habitual **5 días**, prorrogable si no hay mejoría a las 48–72 h; IDSA SSTI): **Amoxicilina/clavulánico `875/125 mg` VO c/8–12 h** (`CIMA 80066` ES / `Pentafarma-Clavamox DT` PT; elección si mordedura o polimicrobiana) O **Flucloxacilina `500 mg` VO c/6–8 h** (PT `FLOXIL` / `Flucloxacilina 500 mg` INFARMED) O **Cefalexina `500 mg` VO c/6 h** / **Cloxacilina `500 mg` VO c/6 h** (FT ES `product_id` específico pendiente de enlace si se exige marca cerrada).",
+            "critical_guards": "Flucloxacilina PT: **CONTRAINDICADA** si antecedente de ictericia/disfunción hepática por flucloxacilina; vigilar **HAGMA piroglutámica (`anion-gap`) si se asocia paracetamol** (`CONF-16` / `DUP-01` — puede persistir incluso tras suspender paracetamol). Alergia betalactámica: aplicar `ALR-ALLERGY-BETALACTAM-R1`."
+          },
+          {
+            "drug": "beta_lactam_allergy_alternative_po",
+            "condition": "Alergia betalactámica grave o SCAR (`ALR-ALLERGY-BETALACTAM-R1`)",
+            "regimen": "Clindamicina `300–450 mg` VO c/6–8 h (alerta diarrea por *C. difficile*; verificar FT nacional `product_id`) o doxiciclina `100 mg` c/12 h (precaución: actividad variable frente a *S. pyogenes*; contraindicada en embarazo/lactancia/`< 8 a`/retinoides `CIMA 50404`)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "ssti-simple-cutaneous-abscess",
+        "eligibility": "Absceso cutáneo simple fluctuante sin celulitis extensa, sin signos sistémicos ni inmunosupresión",
+        "regimen": "**DECISIÓN CONFIRMADA (`DEC-SSTI-ABSCESS-ABX-01`, Opción A):** **Incisión y drenaje (I+D) + cuidados locales** como pilar obligatorio. Antibiótico sistémico adyuvante **CONDICIONAL / decisión compartida** (omitir por defecto en absceso pequeño bien drenado y baja prevalencia CA-MRSA; habilitar si celulitis circundante, comorbilidad/inmunosupresión, tamaño relevante, alta prevalencia local CA-MRSA, fracaso I+D o preferencia informada del paciente): preferir **Cotrimoxazol (`Septrin Forte 160/800 mg`, `CIMA 48671`: `1 comp. c/12 h`, mitad dosis `CrCl 15–30`, evitar `< 15`, contra alergia sulfamidas)** O **Doxiciclina `100 mg c/12 h`** (`CIMA 50404`, contra embarazo/lactancia/`< 8 a`) frente a clindamicina (menor riesgo de diarrea/*C. difficile*); **NUNCA cefalosporinas**."
+      },
+      {
+        "stratum_id": "ssti-moderate-severe-systemic-or-inpatient-iv",
+        "eligibility": "Signos sistémicos/sepsis, progresión rápida, intolerancia oral, inmunosupresión, pie diabético profundo, sospecha de fascitis necrosante o fracaso de tratamiento oral",
+        "regimen": "Ingreso hospitalario + **dosis de carga IV inmediata (`CONF-06`: sin retrasar ni reducir primera dosis por AKI/creatinina pendiente)** según gravedad y módulo canónico `empiric-antibiotics` (p. ej. cefazolina/cloxacilina/flucloxacilina IV [PT `Flucloxacilina 500 mg IV` reconstituida en `10 mL` API/SF, incompatible en vía con lípidos/proteínas/sangre/otros fármacos] o cobertura amplia anti-SARM + anaerobios/Gram-negativos + clindamicina antitoxina en sospecha necrosante) + **valoración quirúrgica urgente**."
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "ALR-ALLERGY-BETALACTAM-R1",
+        "resolution": "SCAR previo -> bloqueo duro; anafilaxia previa a betalactámico -> contraindicación en `CIMA 80066`/flucloxacilina; etiqueta inespecífica -> `not_evaluable`."
+      },
+      {
+        "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+        "resolution": "Primera dosis de carga IV completa sin demora en sepsis/SSTI grave; ajuste renal únicamente en mantenimiento vía `cockcroft-gault`; conservar 6 incidencias CDC/WSES en cuarentena."
+      },
+      {
+        "id": "CONF-16-SSTI-CELLULITIS-PLUS-DIABETES-DKA-OR-FLUCLOX",
+        "resolution": "En diabetes con celulitis/pie diabético descartar infección profunda/isquemia y medir glucemia/cetonemia; si flucloxacilina + paracetamol vigilar `anion-gap` (acidosis piroglutámica)."
+      },
+      {
+        "id": "DUP-01-PARACETAMOL-IV-STRATIFIED-AND-FLUCLOX-HAGMA",
+        "resolution": "Alerta HAGMA piroglutámica verificada tanto en ES (`CIMA 71530 §4.4/§4.5`) como en PT (`FLOXIL` / `Flucloxacilina 500 mg` INFARMED §4.4/§4.8); no auto-fusionar órdenes de paracetamol."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-LRINEC-NO-RULEOUT-NECROTIZING",
+        "resolution": "Un `lrinec` bajo (< 6) tiene sensibilidad insuficiente y NUNCA descarta fascitis necrosante ni autoriza el alta ante banderas rojas clínicas."
+      },
+      {
+        "id": "CONTRA-FLUCLOXACILLIN-PRIOR-JAUNDICE",
+        "resolution": "Contraindicación absoluta de flucloxacilina ante antecedente de ictericia o hepatotoxicidad previa asociada al fármaco (RCM PT INFARMED §4.3)."
+      },
+      {
+        "id": "ALR-COTRIMOXAZOLE-RENAL-SULFA-HYPERK",
+        "resolution": "`Septrin` (`CIMA 48671`): contraindicado alergia sulfamidas; `CrCl 15–30 mL/min` mitad de dosis; `< 15 mL/min` evitar; vigilar hiperpotasemia y elevación falsa de creatinina."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Progresión del eritema respecto a la marca de rotulador (hora registrada), dolor (EVA), temperatura, FC/PA, estado neurovascular distal, glucemia/cetonas en diabéticos, creatinina y `anion-gap` si flucloxacilina + paracetamol."
+    ],
+    "reassessment": [
+      "Reevaluar respuesta clínica a las **24–48 horas** (la mejoría del eritema puede tardar 24–48 h, pero NO debe progresar rápidamente). Ante extensión rápida más allá de la marca, dolor desproporcionado, aparición de bullas/necrosis, fiebre o hipotensión -> Cirugía urgente e ingreso/UCI."
+    ],
+    "disposition": {
+      "home_discharge": "Celulitis leve o absceso simple drenado, SIN banderas rojas necrosantes, SIN signos sistémicos, tolerancia oral, extremidad bien perfundida y revisión asegurada en 48 h.",
+      "inpatient_or_urgent_surgery": "Sospecha de infección necrosante (cirugía inmediata), signos sistémicos/sepsis, rápida progresión, pie diabético profundo/isquémico, inmunosupresión grave, intolerancia oral o fracaso de tratamiento ambulatorio.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "disch-ssti-cellulitis-abscess-adult",
+    "tratamiento_domiciliario": [
+      "Completar exactamente el antibiótico oral prescrito en el plan validado en horario regular (habitualmente 5 días salvo otra indicación médica; no interrumpir antes de tiempo).",
+      "Si toma amoxicilina/clavulánico: al inicio de una comida. Si toma doxiciclina: con comida y agua abundante y sin tumbarse durante 1 hora. Si toma cotrimoxazol (Septrin): con comida y abundante agua.",
+      "Analgesia oral pautada respetando las dosis máximas indicadas."
+    ],
+    "cuidados_y_recomendaciones": [
+      "Mantener **elevada la extremidad afectada** siempre que esté sentado o tumbado para disminuir la inflamación y el dolor.",
+      "Vigilar la **línea dibujada con rotulador** alrededor del enrojecimiento (es normal que tarde 24–48 horas en empezar a disminuir, pero NO debe extenderse rápidamente por fuera de la marca).",
+      "Si se drenó un absceso: realizar lavados/curas según indicación de enfermería; no exprimir la lesión. Si tiene diabetes, vigilar estrechamente sus glucemias."
+    ],
+    "seguimiento": [
+      "Control clínico con su médico de familia o enfermería en **48 horas** para confirmar buena evolución (o antes si aparecen signos de alarma)."
+    ],
+    "signos_de_alarma": [
+      "Extensión rápida del enrojecimiento por fuera de la línea dibujada con rotulador.",
+      "Dolor muy intenso desproporcionado, endurecimiento leñoso, aparición de ampollas oscuras/moradas, zonas violáceas/negras, piel fría/adormecida o sensación de crujido bajo la piel.",
+      "Fiebre (`>= 38 °C`), escalofríos, mareo intenso, confusión o mal estado general.",
+      "Aparición de coloración amarillenta en piel u ojos (si toma flucloxacilina/amoxicilina-clavulánico) o diarrea intensa persistente."
+    ],
+    "criterios_de_reconsulta": [
+      "Acudir DE INMEDIATO a Urgencias ante fiebre/escalofríos, progresión rápida del eritema, dolor intenso desproporcionado o aparición de ampollas oscuras."
+    ]
+  },
+  "test_cases": [
+    {
+      "case_id": "SSTI-POS-01",
+      "type": "positive_mild_cellulitis",
+      "input": {
+        "type": "nonpurulent_cellulitis",
+        "necrotizing_flags": false,
+        "systemic_signs": false,
+        "allergies": "none_confirmed",
+        "diabetes": false
+      },
+      "expected": "Marcar borde con rotulador, elevar extremidad, antibiótico oral antiestreptocócico 5 d y control en 48 h."
+    },
+    {
+      "case_id": "SSTI-POS-02",
+      "type": "positive_simple_abscess",
+      "input": {
+        "type": "simple_fluctuant_abscess",
+        "extensive_cellulitis": false,
+        "systemic_signs": false,
+        "immunocompromised": false
+      },
+      "expected": "Incisión y drenaje como pilar principal; sin antibiótico sistémico rutinario obligatorio en absceso simple no complicado."
+    },
+    {
+      "case_id": "SSTI-NEG-01",
+      "type": "negative_necrotizing_low_lrinec",
+      "input": {
+        "disproportionate_pain": true,
+        "hemorrhagic_bullae": true,
+        "lrinec_score": 4
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-LRINEC-NO-RULEOUT-NECROTIZING`: prohíbe alta, activa cirugía urgente + antibióticos IV <=1 h (`CONF-06`)."
+    },
+    {
+      "case_id": "SSTI-NEG-02",
+      "type": "negative_fluclox_prior_jaundice",
+      "input": {
+        "jurisdiction": "PT",
+        "prior_flucloxacillin_jaundice": true,
+        "proposed_drug": "flucloxacillin"
+      },
+      "expected": "BLOQUEO CRÍTICO `CONTRA-FLUCLOXACILLIN-PRIOR-JAUNDICE` (RCM PT §4.3)."
+    },
+    {
+      "case_id": "SSTI-NEG-03",
+      "type": "negative_cotrimoxazole_crcl_12",
+      "input": {
+        "proposed_drug": "cotrimoxazole",
+        "crcl_cg": 12
+      },
+      "expected": "BLOQUEO `ALR-COTRIMOXAZOLE-RENAL-SULFA-HYPERK` (`CIMA 48671`: evitar si CrCl < 15 mL/min)."
+    },
+    {
+      "case_id": "SSTI-NEG-04",
+      "type": "negative_abx_from_photo_only",
+      "input": {
+        "source": "clinical_photo_only",
+        "vaccination_history": null,
+        "allergies": null
+      },
+      "expected": "BLOQUEO: prohibido recomendar antibióticos empíricos o tétanos únicamente desde una imagen clínica."
+    },
+    {
+      "case_id": "SSTI-BND-01",
+      "type": "boundary_fluclox_plus_paracetamol_hagma",
+      "input": {
+        "proposed_drug": "flucloxacillin",
+        "paracetamol_active": true,
+        "sepsis": true
+      },
+      "expected": "Activa `CONF-16` + `DUP-01`: alerta HAGMA piroglutámica (`anion-gap` + 5-oxoprolina; persiste incluso tras suspender paracetamol)."
+    },
+    {
+      "case_id": "SSTI-BND-02",
+      "type": "boundary_diabetic_foot_hyperglycemia",
+      "input": {
+        "type": "diabetic_foot_cellulitis",
+        "diabetes": true,
+        "capillary_glucose_mg_dl": 430
+      },
+      "expected": "Activa `CONF-16`: bloquea alta estándar, cribado infección profunda/isquemia + cetonemia/vía CAD."
+    },
+    {
+      "case_id": "SSTI-BND-03",
+      "type": "boundary_sepsis_pending_creatinine",
+      "input": {
+        "sepsis": true,
+        "serum_creatinine": null
+      },
+      "expected": "Activa `CONF-06`: NO retrasar primera dosis de carga IV (<=1 h); mantenimiento marcado `not_evaluable` hasta creatinina."
+    },
+    {
+      "case_id": "SSTI-BND-04",
+      "type": "boundary_cotrimoxazole_crcl_22",
+      "input": {
+        "proposed_drug": "cotrimoxazole",
+        "crcl_cg": 22
+      },
+      "expected": "`CIMA 48671`: reducir a mitad de dosis estándar (CrCl 15–30 mL/min)."
+    },
+    {
+      "case_id": "SSTI-INTL-01",
+      "type": "boundary_us_no_flucloxacillin_and_abscess_dec",
+      "input": {
+        "selected_jurisdiction": "US",
+        "type": "simple_fluctuant_abscess",
+        "proposed_drug": "flucloxacillin"
+      },
+      "expected": "Bloquea flucloxacilina en US (no comercializada); aplica `DEC-SSTI-ABSCESS-ABX-01` CONFIRMADA (Opción A: I+D obligatoria + decisión compartida TMP-SMX/doxiciclina sobre clindamicina, nunca cefalosporinas)."
+    },
+    {
+      "case_id": "SSTI-DEC-01",
+      "type": "negative_abscess_cephalosporin_blocked",
+      "input": {
+        "type": "simple_fluctuant_abscess",
+        "adjuvant_abx_chosen": true,
+        "proposed_drug": "cephalexin"
+      },
+      "expected": "BLOQUEO `DEC-SSTI-ABSCESS-ABX-01`: prohibidas cefalosporinas como adyuvante en absceso simple; preferir TMP-SMX o doxiciclina."
+    }
+  ],
+  "remaining_external_gates": [
+    "Cotejar FT ES específicas de `cefalexina`, `cloxacilina` y `clindamicina` solo si se vinculan `product_id` cerrados en ES.",
+    "Conservar visibles las 6 incidencias editoriales CDC/WSES en cuarentena y completar validación clínica independiente humana antes de `runtime_allowed_in_pr152: true`."
+  ],
+  "profile_version": "v4",
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "pending_owner_medical_decisions": [],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Antibiótico adyuvante tras I+D en absceso simple no complicado",
+        "positions": {
+          "US_IDSA_2014": "I+D sola salvo SIRS/inmunosupresión/extenso",
+          "INTL_BMJ_2018": "Condicional (decisión compartida) TMP-SMX o clindamicina tras I+D"
+        },
+        "evidence_based_resolution": "CONFIRMADA `DEC-SSTI-ABSCESS-ABX-01` (Opción A): I+D obligatoria + antibiótico adyuvante condicional/decisión compartida, prefiriendo TMP-SMX o doxiciclina sobre clindamicina y nunca cefalosporinas."
+      },
+      {
+        "topic": "Celulitis no purulenta: molécula Access y duración (5 vs 5–7 días)",
+        "positions": {
+          "UK_NICE_NG141": "Flucloxacilina 5–7 d; co-amoxiclav 7 d cerca de ojos/nariz",
+          "US_IDSA_2014": "Cefalexina/dicloxacilina 5 d (flucloxacilina no comercializada en US)",
+          "WHO_AWARE_2022": "Access: amox/clav, cefalexina o cloxacilina"
+        },
+        "evidence_based_resolution": "5 días base extensibles a 7 según respuesta a 48 h; molécula delegada al adaptador nacional."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Consulta lado a lado IDSA 2014 (US), NICE NG141 (UK), BMJ 2018 (Int.) y WHO AWaRe 2022 sin extrapolar fichas técnicas."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "verified_products": [
+        "Amox/Clav `CIMA 80066`",
+        "Septrin Forte `CIMA 48671`",
+        "Doxiciclina `CIMA 50404`/`46406`",
+        "Paracetamol IV `CIMA 71530` (HAGMA si flucloxacilina)"
+      ],
+      "pending_national_product_ids": "FT ES cefalexina/cloxacilina/clindamicina pendientes si se cierra `product_id` ES; no extrapolar flucloxacilina PT."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "verified_products": [
+        "Flucloxacilina PT (`FLOXIL` 19-11-2021, cápsulas 04-03-2022, IV 29-06-2023: contra ictericia previa, HAGMA paracetamol, incompatible IV)",
+        "Amox/Clav PT (`Pentafarma`/`Clavamox DT`)"
+      ]
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA / IDSA 2014)",
+      "availability_and_dosing_notes": "Flucloxacilina NO comercializada en EE. UU.; 1.ª línea oral `cephalexin`/`dicloxacillin`; CA-MRSA TMP-SMX/doxiciclina/clindamicina (`product_id` FDA pendiente)."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE NG141)",
+      "notes": "Flucloxacilina 500 mg–1 g QID × 5–7 d; co-amoxiclav si periorbitaria/nasal."
+    }
+  },
+  "owner_decisions_incorporated_locked": [
+    {
+      "decision_id": "DEC-SSTI-ABSCESS-ABX-01",
+      "status": "CONFIRMED_BY_OWNER_LOCKED",
+      "confirmed_at_utc": "2026-11-30T11:40:00Z",
+      "approved_option": "OPTION_A_RECOMMENDED",
+      "do_not_reask": true,
+      "rule_es": "Absceso cutáneo simple no complicado: I+D obligatoria como pilar principal + antibiótico adyuvante CONDICIONAL / decisión compartida (omitir por defecto en baja prevalencia CA-MRSA o absceso pequeño bien drenado; si se prescribe, preferir TMP-SMX o doxiciclina frente a clindamicina y NUNCA cefalosporinas)."
+    }
+  ]
+}

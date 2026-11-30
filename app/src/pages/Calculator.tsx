@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useScopedSearchParams } from '../lib/useScopedSearchParams';
+import { clearCaseHandoff, peekCaseHandoff } from '../lib/caseMemory';
 import { ClinicalText } from '../components/ClinicalText';
 import { DraftBanner } from '../components/DraftBanner';
 import { Icon } from '../components/Icon';
@@ -37,10 +39,14 @@ function initialDose(drug: Drug): string {
   return v !== undefined && v !== null ? String(v) : '';
 }
 
-export default function Calculator() {
+export default function Calculator({ initial, embedded = false }: { initial?: { drug?: string; weight?: string; dose?: string }; embedded?: boolean } = {}) {
   const { t } = useTranslation();
   const f = useFormat();
-  const [params, setParams] = useSearchParams();
+  // Weight handed over from FAST arrives through memory and stays in this screen's own state, never in the URL.
+  const [handoff] = useState(() => (embedded ? null : peekCaseHandoff('calculator')));
+  useEffect(() => { if (handoff) clearCaseHandoff(); }, [handoff]);
+  const seed = handoff ? { ...(handoff.drug ? { drug: handoff.drug } : {}), ...(handoff.weightKg !== undefined ? { weight: String(handoff.weightKg) } : {}) } : { ...(initial?.drug ? { drug: initial.drug } : {}), ...(initial?.weight ? { weight: initial.weight } : {}), ...(initial?.dose ? { dose: initial.dose } : {}) };
+  const [params, setParams] = useScopedSearchParams(embedded || Boolean(handoff), seed);
 
   const initialDrug = getDrug(params.get('drug')) ?? getDrug('norepinephrine') ?? (drugs[0] as Drug);
   const [drugId, setDrugId] = useState(initialDrug.id);
@@ -62,15 +68,14 @@ export default function Calculator() {
   const [tTo, setTTo] = useState(String(defaults.to));
   const [tStep, setTStep] = useState(String(defaults.step));
 
-  // Keep a shareable URL (drug, prep, weight, dose) in sync without adding history entries.
+  // The URL keeps only the drug and the preparation; the weight and the dose typed for a patient stay in this screen's
+  // state (a legacy link that still carries them is read once and rewritten without them).
   useEffect(() => {
     const next = new URLSearchParams();
     next.set('drug', drugId);
     if (prepId !== CUSTOM) next.set('prep', prepId);
-    if (weight) next.set('weight', weight);
-    if (dose && direction === 'forward') next.set('dose', dose);
     if (next.toString() !== params.toString()) setParams(next, { replace: true });
-  }, [drugId, prepId, weight, dose, direction, params, setParams]);
+  }, [drugId, prepId, params, setParams]);
 
   const selectDrug = (id: string) => {
     const d = getDrug(id);
@@ -208,7 +213,7 @@ export default function Calculator() {
   return (
     <div className="space-y-4">
       <header>
-        <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{t('calc.title')}</h1>
+        {embedded ? <h2 className="text-xl font-bold">{t('calc.title')}</h2> : <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{t('calc.title')}</h1>}
         <p className="mt-1 text-muted">{t('calc.subtitle')}</p>
       </header>
       <DraftBanner compact />
@@ -235,7 +240,7 @@ export default function Calculator() {
               ))}
             </select>
             <p className="mt-1.5 text-xs">
-              <Link to={`/drugs/${drug.id}`} className="font-semibold text-primary hover:underline">
+              <Link to={`/drugs/${drug.id}`} className="inline-flex min-h-11 items-center font-semibold text-primary hover:underline">
                 {t('calc.viewMonograph')}
               </Link>
             </p>
@@ -530,7 +535,7 @@ export default function Calculator() {
             ) : table.length === 0 ? (
               <p className="mt-3 text-sm text-muted">{t('titration.invalid')}</p>
             ) : (
-              <div className="mt-3 max-h-[420px] overflow-auto rounded-xl border border-border">
+              <div className="mt-3 max-h-[420px] overflow-auto rounded-xl border border-border" tabIndex={0} /* NOSONAR S6845: scrollable region must be keyboard reachable (WCAG 2.1.1; axe scrollable-region-focusable) */ role="region" aria-label={t('titration.title')}>
                 <table className="w-full text-sm" data-testid="titration-table">
                   <caption className="sr-only">{t('titration.title')}</caption>
                   <thead className="sticky top-0 bg-surface-2 text-xs uppercase tracking-wide text-muted">

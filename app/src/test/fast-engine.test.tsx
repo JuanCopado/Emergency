@@ -1,0 +1,78 @@
+import { render, screen, waitFor } from '@testing-library/react';
+import { rememberFastText } from '../lib/caseMemory';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import i18n from '../i18n';
+import Fast from '../pages/Fast';
+import * as api from '../clinical-note/api';
+import type { TherapeuticFlowResponse } from '../clinical-note/types';
+
+// A plain function, not vi.fn: the spy would report a deliberately rejected promise as an unhandled rejection.
+type Flow = typeof api.generateTherapeuticFlow;
+const calls: Parameters<Flow>[0][] = [];
+let behaviour: () => Promise<TherapeuticFlowResponse> = () => Promise.reject(new Error('unset'));
+vi.mock('../clinical-note/api', async importOriginal => ({ ...(await importOriginal<typeof api>()), generateTherapeuticFlow: (request: Parameters<Flow>[0]) => { calls.push(request); return behaviour(); } }));
+const generate = { resolves: (value: TherapeuticFlowResponse) => { behaviour = () => Promise.resolve(value); }, fails: () => { behaviour = () => Promise.reject(new Error('offline')); } };
+
+const proposal = {
+  drug: 'isoprenaline', dose_unit: 'microgram/min', initial_dose_mcg_min: 5, dose_mcg_min: 5, amount_mg: 1, base_amount_mg: 1, concentration_multiplier: 1, selected_final_volume_ml: null,
+  options: [{ final_volume_ml: 100, concentration_mcg_ml: 10, rate_ml_h: 30, base_concentration_mcg_ml: 10, base_rate_ml_h: 30 }],
+  ampoule_message: 'SYNTHETIC_AMPOULE', owner_decision: { id: 'OD', version: 1 },
+};
+const ok = { blocked: false, issues: [], plan: null, flow: { completeness: 'missing_data', missing: [{ code: 'M', field: 'allergies', message: 'SYNTHETIC_MISSING' }], alerts: [{ code: 'ALLERGY_COVERAGE', state: 'not_evaluable', severity: 'WARN', affected: 'x', message: 'SYNTHETIC_ALERT', action: 'act', source_refs: [] }], infusion_proposal: proposal } } as unknown as TherapeuticFlowResponse;
+const blocked = { blocked: true, issues: [{ severity: 'STOP', code: 'FLOW_DIAGNOSIS_REQUIRED', message: 'SYNTHETIC_BLOCK' }], plan: null, flow: { completeness: 'missing_data' } } as unknown as TherapeuticFlowResponse;
+
+async function open(q: string) {
+  await i18n.changeLanguage('es');
+  rememberFastText(q);
+  render(<MemoryRouter initialEntries={['/fast']}><Routes><Route path="/fast" element={<Fast />} /><Route path="*" element={<div />} /></Routes></MemoryRouter>);
+}
+
+describe('FAST direct engine response', () => {
+  beforeEach(() => { calls.length = 0; rememberFastText(''); });
+
+  it('does not query the engine until privacy is confirmed, and sends no dose, weight or diagnosis of its own', async () => {
+    generate.resolves(ok);
+    const user = userEvent.setup();
+    await open('perfusión de isoprenalina, BAV completo, 80 años');
+    const run = screen.getByTestId('fast-engine-run') as HTMLButtonElement;
+    expect(run.disabled).toBe(true);
+    await user.click(screen.getByTestId('fast-privacy'));
+    await user.click(run);
+    await waitFor(() => expect(screen.getByTestId('fast-engine-result')).toBeTruthy());
+    const request = calls[0]!;
+    expect(request.intent).toEqual({ query: 'perfusión de isoprenalina, BAV completo, 80 años' });
+    expect(request.note.encounter.age.years).toBe(80);
+    expect(request.context).toEqual({ weight_kg: null, allergies_reviewed: false });
+    expect(request.facts).toEqual({ allergy_status: 'unknown', medication_status: 'unknown' });
+    const proposalView = screen.getByTestId('fast-engine-proposal');
+    expect(proposalView.textContent).toContain('30');
+    expect(proposalView.textContent).toContain('SYNTHETIC_AMPOULE');
+    expect(screen.getByText('SYNTHETIC_MISSING')).toBeTruthy();
+    expect(screen.getByText('SYNTHETIC_ALERT')).toBeTruthy();
+    expect((screen.getByTestId('fast-engine-continue') as HTMLAnchorElement).getAttribute('href')).toBe('/clinical-note?tab=plan');
+  });
+
+  it('shows the coded block and no proposal when the service refuses', async () => {
+    generate.resolves(blocked);
+    const user = userEvent.setup();
+    await open('perfusión de isoprenalina');
+    await user.click(screen.getByTestId('fast-privacy'));
+    await user.click(screen.getByTestId('fast-engine-run'));
+    await waitFor(() => expect(screen.getByTestId('fast-engine-blocked')).toBeTruthy());
+    expect(screen.getByTestId('fast-engine-blocked').textContent).toContain('FLOW_DIAGNOSIS_REQUIRED');
+    expect(screen.queryByTestId('fast-engine-proposal')).toBeNull();
+    expect(screen.queryByTestId('fast-engine-continue')).toBeNull();
+  });
+
+  it('shows no proposal when the service cannot be reached', async () => {
+    generate.fails();
+    const user = userEvent.setup();
+    await open('perfusión de isoprenalina, BAV completo, 80 años');
+    await user.click(screen.getByTestId('fast-privacy'));
+    await user.click(screen.getByTestId('fast-engine-run'));
+    expect(await screen.findByText(/No se pudo consultar al motor/)).toBeTruthy();
+    expect(screen.queryByTestId('fast-engine-proposal')).toBeNull();
+  });
+});

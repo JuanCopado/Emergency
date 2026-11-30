@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useScopedSearchParams } from '../lib/useScopedSearchParams';
 import ClinicalValue from '../components/ClinicalValue';
 import { localRevisionHeaders } from '../lib/individualTransport';
 
@@ -21,16 +22,16 @@ async function post<T>(path:string, body:unknown, signal?:AbortSignal):Promise<T
   } catch (error) { throw new ScoreServiceError(error instanceof Error ? error.message : String(error)); }
 }
 
-export default function ClinicalScores() {
+export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?: string; embedded?: boolean } = {}) {
   const { t, i18n } = useTranslation();
-  const [params,setParams] = useSearchParams();
+  const [params,setParams] = useScopedSearchParams(embedded, scoreId ? { score: scoreId } : {});
   const [catalog,setCatalog] = useState<Catalog>();
   const [values,setValues] = useState<Record<string,string>>({});
   const [result,setResult] = useState<Response>();
   const [error,setError] = useState('');
   const [sourceError,setSourceError] = useState(false);
   const [busy,setBusy] = useState(false);
-  const [mode,setMode] = useState<'manual'|'document'>('manual');
+  const [mode,setMode] = useState<'manual'|'document'>(() => params.get('mode') === 'document' ? 'document' : 'manual');
   const [resetId,setResetId] = useState(0);
   const serial = useRef(0);
   const resultRef = useRef<HTMLElement>(null);
@@ -81,7 +82,7 @@ export default function ClinicalScores() {
     finally {if(version===serial.current)setBusy(false);}
   }
   return <div className="space-y-5">
-    <h1 className="text-2xl font-bold">{t('scores.title')}</h1>
+    {!embedded&&<h1 className="text-2xl font-bold">{t('scores.title')}</h1>}
     <p>{t('scores.scope')}</p>
     <p className="text-sm text-muted">{t('scores.sourceNotice')}</p>
     <Link className="underline" to="/clinical/clinical-scores-calculators">{t('scores.reference')}</Link>
@@ -89,11 +90,11 @@ export default function ClinicalScores() {
     {!catalog&&!error&&<p role="status">{t('scores.loading')}</p>}
     {catalog&&<>
       <p>{t('scores.summary',{forms:catalog.scores.length,scales:catalog.total_scales,formulas:catalog.total_formulas,status:catalog.evidence.status.toUpperCase()})}</p>
-      <label className="block">{t('scores.score')}<select className="input mt-1" value={id} onChange={e=>{clear();setParams({score:e.target.value});}}>{catalog.scores.map(s=><option key={s.id} value={s.id} lang="es">{s.name}</option>)}</select></label>
+      {!embedded&&<label className="block">{t('scores.score')}<select className="input mt-1" value={id} onChange={e=>{clear();setParams({score:e.target.value});}}>{catalog.scores.map(s=><option key={s.id} value={s.id} lang="es">{s.name}</option>)}</select></label>}
       {!score?<p role="alert">{t('scores.unavailable')}</p>:<>
         <section className="card p-4 space-y-2" lang="es"><h2 className="text-xl font-bold">{score.name}</h2><p>{score.measures}</p><p>{score.use}</p><p>{score.version}</p>{score.execution_note&&<p className="text-warn">{score.execution_note}</p>}<a className="underline" href={score.source_url} target="_blank" rel="noreferrer" lang={i18n.language}>{t('scores.source')}</a></section>
         <fieldset className="card p-4"><legend>{t('scores.entry')}</legend>
-          {(['manual','document'] as const).map(m=><label key={m} className="mr-4"><input type="radio" name="entry" checked={mode===m} onChange={()=>{clear();setMode(m);}}/> {t(m==='manual'?'scores.manual':'scores.document')}</label>)}
+          {(['manual','document'] as const).map(m=><label key={m} className="mr-4 inline-flex min-h-[44px] items-center gap-2"><input type="radio" name="entry" checked={mode===m} onChange={()=>{clear();setMode(m);}}/> {t(m==='manual'?'scores.manual':'scores.document')}</label>)}
         </fieldset>
         {mode==='document'&&<ScoreDocumentInput key={id+resetId} fields={score.fields} onPick={edit} onValues={v=>{serial.current++;setValues(v);setResult(undefined);setError('');setBusy(false);}}/>}
         <form noValidate onSubmit={e=>void calculate(e)} className="card p-4 space-y-4">

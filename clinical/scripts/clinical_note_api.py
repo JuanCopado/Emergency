@@ -516,8 +516,12 @@ def medication_preflight(payload):
     }
 
 
-def export_note_bytes(note, fmt):
+def export_note_bytes(note, fmt, document="full"):
     fmt = str(fmt or "").lower()
+    if document not in ("full", "professional", "patient"):
+        raise ValueError("document must be full, professional or patient")
+    if document != "full" and fmt not in ("docx", "pdf"):
+        raise ValueError("separate discharge documents are exported as docx or pdf")
     gate = validate_for_export(note)
     if gate["blocked"]:
         raise ValueError("export blocked: " + " | ".join(
@@ -532,9 +536,9 @@ def export_note_bytes(note, fmt):
     with tempfile.TemporaryDirectory() as directory:
         out = Path(directory) / {"docx": "clinical-note.docx", "pdf": "clinical-note.pdf"}[fmt]
         if fmt == "docx":
-            export_docx(note, out)
+            export_docx(note, out, document)
         elif fmt == "pdf":
-            export_pdf(note, out)
+            export_pdf(note, out, document)
         return out.read_bytes()
 
 
@@ -556,6 +560,12 @@ def dispatch(path, payload):
     if path == "/api/clinical-scores/calculate":
         from clinical_scores_api import calculate_request
         return HTTPStatus.OK, calculate_request(payload)
+    if path == "/api/clinical-scores/formulas/catalog":
+        from clinical_formulas_api import catalog as formulas_catalog
+        return HTTPStatus.OK, formulas_catalog()
+    if path == "/api/clinical-scores/formulas/calculate":
+        from clinical_formulas_api import calculate_request as formulas_calculate
+        return HTTPStatus.OK, formulas_calculate(payload)
     if path == "/api/pediatric-outpatient/export":
         from pediatric_result_exporter import export_request
         return HTTPStatus.OK, export_request(payload)
@@ -610,12 +620,33 @@ def dispatch(path, payload):
         )
     if path == "/api/clinical-note/analyze":
         return HTTPStatus.OK, run_diagnostic_support(payload.get("note") or {})
+    if path == "/api/clinical-note/discharge/templates":
+        from discharge_templates import templates
+        return HTTPStatus.OK, templates(payload.get("language", "es"), payload.get("module_id"))
+    if path == "/api/clinical-note/alerts/registry":
+        from safety_alert_rules import status
+        return HTTPStatus.OK, status()
+    if path == "/api/clinical-note/guidelines/lifecycle":
+        from guideline_update_lifecycle import status
+        return HTTPStatus.OK, status(payload.get("language", "es"))
     if path == "/api/clinical-note/therapy/catalog":
         from therapeutic_plan_sources import catalog
         return HTTPStatus.OK, catalog()
     if path == "/api/clinical-note/therapy/suggest":
         from therapeutic_plan_workflow import suggest
         return HTTPStatus.OK, suggest(payload)
+    if path == "/api/clinical-note/therapy/flow":
+        from therapeutic_flow import generate
+        return HTTPStatus.OK, generate(payload)
+    if path == "/api/clinical-note/therapy/preview":
+        from therapeutic_flow import preview
+        return HTTPStatus.OK, preview(payload)
+    if path == "/api/clinical-note/therapy/tests/prepare":
+        from therapeutic_test_calculations import prepare
+        return HTTPStatus.OK, prepare(payload)
+    if path == "/api/clinical-note/therapy/tests/calculate":
+        from therapeutic_test_calculations import calculate
+        return HTTPStatus.OK, calculate(payload)
     if path == "/api/clinical-note/therapy/validate":
         from therapeutic_plan_workflow import validate
         return HTTPStatus.OK, validate(payload)
@@ -623,7 +654,8 @@ def dispatch(path, payload):
         return HTTPStatus.OK, medication_preflight(payload)
     if path == "/api/clinical-note/export":
         fmt = payload.get("format")
-        data = export_note_bytes(payload.get("note") or {}, fmt)
+        document = payload.get("document", "full")
+        data = export_note_bytes(payload.get("note") or {}, fmt, document)
         ext = {"docx": "docx", "pdf": "pdf", "json": "json"}[str(fmt).lower()]
         mime = {
             "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -631,7 +663,7 @@ def dispatch(path, payload):
             "json": "application/json",
         }[ext]
         return HTTPStatus.OK, {
-            "filename": f"clinical-note.{ext}",
+            "filename": f"clinical-note.{ext}" if document == "full" else f"clinical-note-{document}.{ext}",
             "mime_type": mime,
             "content_base64": base64.b64encode(data).decode("ascii"),
         }

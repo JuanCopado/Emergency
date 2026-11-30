@@ -1,0 +1,877 @@
+{
+  "schema": "emergency.resolved-references-registry.review-only.v1",
+  "recorded_on": "2026-11-29",
+  "source": {
+    "pack": "EMERGENCY_JSON_PACK_PR152_20261129.zip",
+    "file": "resolved_29_clinical_references_registry_v1.json",
+    "sha256": "75ecb9dd5d18760cd3bd103181b83a5a5874245c3c79568f08efbbd8709bb678",
+    "manifest_sha256_checked": true
+  },
+  "admission_status": "REVIEW_ONLY_NOT_RUNTIME",
+  "runtime_activations": 0,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "self_review_disclosure": "Registro estructurado preparado por Gemini mediante fuentes primarias verificadas; NO constituye validación clínica independiente ni activa reglas en runtime.",
+  "integration_note": "Documentary reference catalogue. It creates no rule, does not replace coexistence-rules.json or safety-alert-rules-v4.json, and the sources listed were not re-read here except where verified_here says so.",
+  "references": {
+    "ALR-ALLERGY-BETALACTAM-R1": {
+      "bucket": "B2_V4_V5_REVIEW_ONLY",
+      "category": "allergy",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "K22",
+          "citation": "Khan DA et al. JACI 2022;150(6):1333-1393, p. 1340",
+          "doi": "10.1016/j.jaci.2022.08.028"
+        },
+        {
+          "id": "CIMA-62635",
+          "product": "Ceftriaxona Normon 1000 mg (rev. Mar 2026 §4.3)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/62635/FichaTecnica_62635.html"
+        },
+        {
+          "id": "CIMA-80066",
+          "product": "Amoxicilina/Ácido clavulánico TAD 875/125 mg (§4.8 anafilaxia, síndrome de Kounis)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/80066/FichaTecnica_80066.html"
+        }
+      ],
+      "condition": "allergies contiene betalactámico AND proposed_drug es betalactámico AND (phenotype == 'SCAR' OR r1_shared_verified == true OR product_smpc_4_3_triggered == true)",
+      "exceptions": [
+        "Reacción cutánea leve no-SCAR a penicilina con cefalosporina de cadena lateral R1 distinta no activa bloqueo universal, salvo contraindicación expresa de la FT del producto."
+      ],
+      "missing_data_policy": "Etiqueta inespecífica o R1 no verificado -> safety_check_status='not_evaluable'.",
+      "repository_location": {
+        "file": "clinical/references/safety-alert-rules-v4.json",
+        "status": "review_only"
+      }
+    },
+    "ALR-ALLERGY-GENTAMICIN-METALYSE-ONLY": {
+      "bucket": "B2_V4_V5_REVIEW_ONLY",
+      "category": "allergy",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "EMA-METALYSE",
+          "product": "Metalyse 40/50 mg (EMA EU/1/00/169, act. 21/07/2026 §§4.3–4.4, ES+PT)",
+          "url": "https://www.ema.europa.eu/es/documents/product-information/metalyse-epar-product-information_es.pdf"
+        },
+        {
+          "id": "CIMA-59494",
+          "product": "Actilyse ES (Abr 2026 — 0 menciones a gentamicina; excluido)",
+          "url": "https://cima.aemps.es/cima/pdfs/es/ft/59494/FT_59494.html.pdf"
+        }
+      ],
+      "condition": "lytic_exact_product == 'Metalyse' AND gentamicin_allergy_status == 'confirmed'",
+      "exceptions": [
+        "Actilyse ES excluido; en PT Actilyse permanece `not_evaluable` hasta verificación Infomed 2024–2026."
+      ],
+      "missing_data_policy": "Producto fibrinolítico exacto desconocido -> `not_evaluable`.",
+      "repository_location": {
+        "file": "clinical/references/safety-alert-rules-v4.json",
+        "status": "review_only"
+      }
+    },
+    "ALR-EAP-FURO-RATE-RENAL": {
+      "bucket": "C1_NEW_DRAFT_ALERT",
+      "category": "administration_safety",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "CIMA-69097",
+          "product": "Furosemida Fresenius Kabi 20 mg/2 mL (§4.2)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/69097/FichaTecnica_69097.html"
+        }
+      ],
+      "condition": "furosemide_iv_rate_mg_min > 4.0 OR (serum_creatinine_mg_dl > 5.0 AND furosemide_iv_rate_mg_min > 2.5)",
+      "exceptions": [
+        "Aumento moderado de creatinina con congestión persistente no es contraindicación universal; producto revocado CIMA 82722 excluido."
+      ],
+      "missing_data_policy": "Velocidad o creatinina desconocidas -> `not_evaluable` sin bloquear descongestión urgente.",
+      "repository_location": {
+        "file": null,
+        "status": null
+      }
+    },
+    "CONF-01-EAP-PLUS-STEMI-HEMODYNAMIC": {
+      "bucket": "C2_NEW_DRAFT_COEXISTENCE",
+      "category": "coexistence",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "ESC-HF-2021",
+          "doi": "10.1093/eurheartj/ehab368"
+        },
+        {
+          "id": "ESC-ACS-2023",
+          "doi": "10.1093/eurheartj/ehad191"
+        },
+        {
+          "id": "CIMA-57127",
+          "product": "Solinitrina Fuerte 5 mg/mL (§4.3)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/57127/FT_57127.html"
+        }
+      ],
+      "condition": "confirmed(EAP) AND confirmed(IAMCEST) AND (territory in ('inferior','rv') OR sbp_mmhg <= 110 OR rv_v3r_v4r_status == 'unknown')",
+      "exceptions": [
+        "IAMCEST anterior sin afectación de VD con PAS >110 mmHg confirmada permite considerar vasodilatador IV titulado tras activar reperfusión."
+      ],
+      "missing_data_policy": "V3R–V4R o PAS desconocidas -> `not_evaluable` + bloqueo preventivo de nitratos.",
+      "repository_location": {
+        "file": "clinical/references/coexistence-rules.json",
+        "status": "isolated_draft_not_admitted"
+      }
+    },
+    "CONF-02-EAP-GTN-PLUS-STEMI-UFH": {
+      "bucket": "C2_NEW_DRAFT_COEXISTENCE",
+      "category": "coexistence",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "CIMA-57127",
+          "product": "Solinitrina Fuerte 5 mg/mL (§4.5 interacción heparina)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/57127/FT_57127.html"
+        },
+        {
+          "id": "INFARMED-2585081",
+          "product": "Gtn 25 mg/5 mL Pfizer PT (rev. 11/2022 §§4.2, 4.5, 6.2 PVC incompatible, propilenoglicol <=3 d)",
+          "url": "https://labeling.pfizer.com/ShowLabeling.aspx?id=6583"
+        }
+      ],
+      "condition": "selected_vasodilator == 'nitroglycerin_iv' AND selected_anticoagulant == 'ufh_iv'",
+      "exceptions": [
+        "No aplica a nitratos sublinguales aislados ni a enoxaparina/bivalirudina."
+      ],
+      "missing_data_policy": "Anticoagulación concomitante no documentada -> `not_evaluable`.",
+      "repository_location": {
+        "file": "clinical/references/coexistence-rules.json",
+        "status": "isolated_draft_not_admitted"
+      }
+    },
+    "CONF-03-STEMI-PLUS-CHRONIC-OAC": {
+      "bucket": "C2_NEW_DRAFT_COEXISTENCE",
+      "category": "coexistence",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "ESC-ACS-2023",
+          "doi": "10.1093/eurheartj/ehad191",
+          "section": "§6.5 Fig. 12 notas a–c (Clase I C)"
+        }
+      ],
+      "condition": "confirmed(IAMCEST) AND chronic_oac_type in ('VKA','DOAC','unknown')",
+      "exceptions": [
+        "AVK INR >2,5: omitir HNF en ICP; AVK INR <2,5: bolo HNF; ACOD: bolo HNF 60 UI/kg IV o enoxaparina 0,5 mg/kg IV independientemente de última toma; preferir clopidogrel."
+      ],
+      "missing_data_policy": "INR == 2,5 exacto o estado ACO desconocido -> `not_evaluable` y revisión experta.",
+      "repository_location": {
+        "file": "clinical/references/coexistence-rules.json",
+        "status": "isolated_draft_not_admitted"
+      }
+    },
+    "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT": {
+      "bucket": "B1_CANONICAL_OR_REGISTRY_ANCHORED",
+      "category": "coexistence",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "SSC-2021",
+          "doi": "10.1007/s00134-021-06506-y",
+          "section": "Rec. 12, Rec. 25, Rec. 26",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8486643/"
+        },
+        {
+          "id": "KDIGO-2011",
+          "citation": "Matzke GR et al. Kidney Int. 2011;80(11):1122-1137",
+          "url": "https://kdigo.org/wp-content/uploads/2017/02/KDIGO-DrugDosingReportFinal.pdf"
+        },
+        {
+          "id": "SARAN-2020",
+          "citation": "Saran S et al. Indian J Crit Care Med. 2020;24(Suppl 3):S129-S134 Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7347056/"
+        }
+      ],
+      "condition": "confirmed(sepsis_or_septic_shock) AND (aki_present == true OR ckd_present == true OR renal_function == 'unknown')",
+      "exceptions": [
+        "NUNCA retrasar ni reducir la primera dosis de carga antimicrobiana por AKI ni por creatinina pendiente; ajustar únicamente el MANTENIMIENTO; conservar 6 incidencias CDC/WSES en cuarentena."
+      ],
+      "missing_data_policy": "Creatinina pendiente -> permitir dosis de carga completa y marcar ajuste de mantenimiento `not_evaluable`.",
+      "repository_location": {
+        "file": "clinical/references/coexistence-rules.json",
+        "status": "isolated"
+      }
+    },
+    "CONF-09-ASTHMA-COPD-PLUS-AF-RVR": {
+      "bucket": "C2_NEW_DRAFT_COEXISTENCE",
+      "category": "coexistence",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "GINA-2026",
+          "url": "https://ginasthma.org/2026-gina-strategy-report/"
+        },
+        {
+          "id": "GOLD-2026",
+          "url": "https://goldcopd.org/wp-content/uploads/2026/01/GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf"
+        },
+        {
+          "id": "ESC-AF-2024",
+          "pmid": "39210723"
+        },
+        {
+          "id": "CIMA-72349",
+          "product": "Brevibloc 10 mg/mL (§4.4 precaución asma/sibilancias y revisión dosis beta-2 agonista)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/72349/fichatecnica_72349.html"
+        }
+      ],
+      "condition": "confirmed(asthma_or_copd_exacerbation) AND confirmed(af_rvr)",
+      "exceptions": [
+        "En asma aguda con FEVI >40 % sin WPW priorizar calcioantagonista no DHP (guarda falta FT IV diltiazem ES); en EPOC sin broncoespasmo asmático los BB cardioselectivos pueden valorarse con precaución; vigilar hipopotasemia por SABA (CIMA 55147)."
+      ],
+      "missing_data_policy": "FEVI o fenotipo asma/EPOC no documentados -> `not_evaluable`.",
+      "repository_location": {
+        "file": null,
+        "status": null
+      }
+    },
+    "CONF-10-RENAL-COLIC-PLUS-URINARY-INFECTION-FEVER": {
+      "bucket": "C2_NEW_DRAFT_COEXISTENCE",
+      "category": "coexistence",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "EAU-UROLITHIASIS-2025-2026",
+          "url": "https://uroweb.org/guidelines/urolithiasis/chapter/guidelines"
+        },
+        {
+          "id": "EAU-URO-INFECTIONS-2026",
+          "url": "https://uroweb.org/guidelines/urological-infections/chapter/the-guideline"
+        }
+      ],
+      "condition": "confirmed(renal_colic_or_obstructing_stone) AND (temperature_c >= 38.0 OR chills == true OR sepsis_signs == true OR pyuria_with_systemic_signs == true)",
+      "exceptions": [
+        "Sin excepciones para alta ambulatoria: emergencia urológica (descompresión urgente + antibióticos IV tras cultivos)."
+      ],
+      "missing_data_policy": "Temperatura o signos de obstrucción desconocidos -> `not_evaluable`, no autorizar alta.",
+      "repository_location": {
+        "file": null,
+        "status": null
+      }
+    },
+    "CONF-11-EAP-PLUS-COPD-OXYGEN-TARGET": {
+      "bucket": "C2_NEW_DRAFT_COEXISTENCE",
+      "category": "coexistence",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "ESC-HF-2021",
+          "doi": "10.1093/eurheartj/ehab368"
+        },
+        {
+          "id": "GOLD-2026",
+          "url": "https://goldcopd.org/wp-content/uploads/2026/01/GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf"
+        }
+      ],
+      "condition": "confirmed(EAP) AND confirmed(COPD_with_hypercapnic_risk)",
+      "exceptions": [
+        "Objetivo SpO2 controlado 88–92 % (Escala 2 NEWS2 solo con autorización clínica explícita), priorizar VNI y gasometría a 30–60 min."
+      ],
+      "missing_data_policy": "Retención basal de CO2 desconocida -> alerta de vigilancia gasométrica.",
+      "repository_location": {
+        "file": null,
+        "status": null
+      }
+    },
+    "CONF-12-CAP-PLUS-STEMI-MACROLIDE-P2Y12": {
+      "bucket": "C2_NEW_DRAFT_COEXISTENCE",
+      "category": "coexistence",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "EMA-BRILIQUE",
+          "product": "Brilique (ticagrelor — contraindicado con inhibidores potentes CYP3A4 como claritromicina)"
+        },
+        {
+          "id": "CIMA-65600",
+          "product": "Azitromicina Cinfa 500 mg (§4.4 QT/Torsades)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/65600/FichaTecnica_65600.html"
+        }
+      ],
+      "condition": "confirmed(CAP) AND confirmed(IAMCEST) AND selected_p2y12 == 'ticagrelor' AND selected_macrolide == 'clarithromycin'",
+      "exceptions": [
+        "Sustituir claritromicina por azitromicina o doxiciclina (si no gestante) y verificar QTc (`qtc-fridericia`)."
+      ],
+      "missing_data_policy": "P2Y12 o antibiótico no especificados -> `not_evaluable`.",
+      "repository_location": {
+        "file": null,
+        "status": null
+      }
+    },
+    "CONF-13-PE-PLUS-ACTIVE-MAJOR-BLEED": {
+      "bucket": "C2_NEW_DRAFT_COEXISTENCE",
+      "category": "coexistence",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "AHA-ACC-2026-PE",
+          "url": "https://www.jacc.org/doi/10.1016/j.jacc.2025.11.005"
+        },
+        {
+          "id": "ESGE-2021-NVUGIH",
+          "url": "https://www.esge.com/assets/downloads/pdfs/guidelines/2021_a_1369_5274.pdf"
+        }
+      ],
+      "condition": "confirmed(PE_or_DVT) AND active_major_bleed_or_ICH == true",
+      "exceptions": [
+        "Sangrado menor autolimitado sin repercusión hemodinámica requiere valoración beneficio/riesgo individualizada."
+      ],
+      "missing_data_policy": "Gravedad del sangrado no confirmada -> `not_evaluable` + bloqueo preventivo de trombólisis.",
+      "repository_location": {
+        "file": null,
+        "status": null
+      }
+    },
+    "CONF-14-PE-PLUS-SEVERE-RENAL-IMPAIRMENT": {
+      "bucket": "C2_NEW_DRAFT_COEXISTENCE",
+      "category": "coexistence",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "AHA-ACC-2026-PE",
+          "url": "https://www.jacc.org/doi/10.1016/j.jacc.2025.11.005"
+        },
+        {
+          "id": "EMA-INHIXA",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/inhixa"
+        }
+      ],
+      "condition": "confirmed(PE_or_DVT) AND (crcl_cockcroft_gault_ml_min < 30 OR crcl_status == 'unknown')",
+      "exceptions": [
+        "Priorizar HNF IV guiada por TTPa; prohibida sustitución silenciosa de `cockcroft-gault` por `ckd-epi-2021`."
+      ],
+      "missing_data_policy": "Solo eGFR sin peso -> `not_evaluable`, solicitar peso para `cockcroft-gault`.",
+      "repository_location": {
+        "file": null,
+        "status": null
+      }
+    },
+    "CONF-15-SYNCOPE-PLUS-BRADYCARDIA-AF-LONG-QT": {
+      "bucket": "C2_NEW_DRAFT_COEXISTENCE",
+      "category": "coexistence",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "ESC-2018-SYNCOPE",
+          "url": "https://academic.oup.com/eurheartj/article/39/21/1883/4939241"
+        }
+      ],
+      "condition": "confirmed(syncope) AND (qtc_fridericia_s > 0.470 OR heart_rate_bpm < 50 OR proposed_drug in ('qt_prolonger','av_nodal_blocker'))",
+      "exceptions": [
+        "En FA RVR con síncope prima manejo de FA inestable/telemetría, bloqueando alta de bajo riesgo."
+      ],
+      "missing_data_policy": "Sin ECG 12 derivaciones -> `not_evaluable`, bloquear alta.",
+      "repository_location": {
+        "file": null,
+        "status": null
+      }
+    },
+    "CONF-16-SSTI-CELLULITIS-PLUS-DIABETES-DKA-OR-FLUCLOX": {
+      "bucket": "C2_NEW_DRAFT_COEXISTENCE",
+      "category": "coexistence",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "CIMA-71530",
+          "product": "Paracetamol NORMON 10 mg/mL (§4.4/§4.5 HAGMA piroglutámica con flucloxacilina)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/71530/FichaTecnica_71530.html"
+        },
+        {
+          "id": "CANONICAL-SSTI",
+          "product": "clinical/modules/soft-tissue-infections + acute_medication_contracts.py"
+        }
+      ],
+      "condition": "confirmed(SSTI) AND (diabetes_or_dka_hhs == true OR (proposed_antibiotic == 'flucloxacillin' AND paracetamol_active == true))",
+      "exceptions": [
+        "Celulitis leve superficial en diabético bien controlado sin afectación podal/perineal ni cetosis puede valorarse con control estrecho 24–48 h."
+      ],
+      "missing_data_policy": "Glucemia/cetonas desconocidas en diabético con celulitis -> solicitar antes de alta.",
+      "repository_location": {
+        "file": null,
+        "status": null
+      }
+    },
+    "CONTRA-AF-NDHP-CCB-HFrEF-OR-WPW": {
+      "bucket": "C1_NEW_DRAFT_ALERT",
+      "category": "contraindication",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "ESC-AF-2024",
+          "pmid": "39210723"
+        },
+        {
+          "id": "CIMA-72349",
+          "product": "Brevibloc 10 mg/mL (§4.1 excluye síndromes de preexcitación; §4.3 IC descompensada/shock/BAV 2.º–3.º)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/72349/fichatecnica_72349.html"
+        },
+        {
+          "id": "CIMA-59911",
+          "product": "Masdil diltiazem (§4.3 IVI con congestión pulmonar, BAV 2.º–3.º, bradicardia <40)",
+          "url": "https://cima.aemps.es/cima/pdfs/es/ft/59911/FichaTecnica_59911.html.pdf"
+        }
+      ],
+      "condition": "(proposed_drug in ('diltiazem','verapamil') AND (lvef_le_40 == true OR decompensated_hf == true)) OR (wpw_preexcitation == true AND proposed_drug in ('diltiazem','verapamil','beta_blocker','digoxin','adenosine'))",
+      "exceptions": [
+        "En FA con FEVI <=40 % sin WPW usar betabloqueante cauteloso (si no shock/descompensación aguda grave) o digoxina IV (CIMA 34753: 10–20 min, vigilar K+, contiene etanol/propilenglicol)."
+      ],
+      "missing_data_policy": "FEVI o ECG preexcitación desconocidos -> `not_evaluable`.",
+      "repository_location": {
+        "file": null,
+        "status": null
+      }
+    },
+    "CONTRA-ASTHMA-SEDATIVES-AND-NONSELECTIVE-BB": {
+      "bucket": "C1_NEW_DRAFT_ALERT",
+      "category": "contraindication",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "GINA-2026",
+          "url": "https://ginasthma.org/2026-gina-strategy-report/"
+        },
+        {
+          "id": "CIMA-55147",
+          "product": "Ventolin 5 mg/mL neb (contiene 0,1 mg/mL cloruro de benzalconio -> riesgo broncoespasmo paradójico en asma)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/55147/FichaTecnica_55147.html"
+        },
+        {
+          "id": "CIMA-61184",
+          "product": "Atrovent Monodosis 500 µg/2 mL (§4.3 contraindicado alergia atropina/derivados; no monofármaco inicial; glaucoma ángulo estrecho con betamiméticos)",
+          "url": "https://cima.aemps.es/cima/pdfs/es/ft/61184/FichaTecnica_61184.html.pdf"
+        }
+      ],
+      "condition": "active_acute_asthma AND ((sedative_proposed == true AND intubation_rsi_active == false) OR nonselective_beta_blocker_proposed == true)",
+      "exceptions": [
+        "Sedantes permitidos exclusivamente dentro de secuencia rápida de intubación (RSI) con soporte experto de vía aérea."
+      ],
+      "missing_data_policy": "Plan de intubación no especificado -> bloqueo de sedantes.",
+      "repository_location": {
+        "file": null,
+        "status": null
+      }
+    },
+    "CONTRA-NITROFURANTOIN-RENAL-PYELO-TERM": {
+      "bucket": "C1_NEW_DRAFT_ALERT",
+      "category": "contraindication",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "CIMA-34388",
+          "product": "Furantoína 10 mg/mL ES (§4.1–§4.4: ClCr <45 mL/min, >7 días, varones, ITU altas, G6PD, porfiria, <3 meses, últimas 2 sem embarazo)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/34388/FichaTecnica_34388.html"
+        },
+        {
+          "id": "EAU-URO-INFECTIONS-2026",
+          "url": "https://uroweb.org/guidelines/urological-infections/chapter/the-guideline"
+        },
+        {
+          "id": "PT-FURADANTINA-MC-PIL",
+          "url": "https://medikamio.com/pt-pt/medicamentos/furadantina-mc/pil"
+        }
+      ],
+      "condition": "nitrofurantoin_proposed AND (crcl_cockcroft_gault_ml_min < 45 [ES CIMA 34388] OR (jurisdiction == 'PT' AND egfr_ml_min < 45) [RCM PT Furadantina MC §4.3, DEC-PT-RCM-02] OR suspected_pyelonephritis == true OR duration_days > 7 OR sex == 'male' [CIMA 34388] OR pregnancy_term_last_2w == true OR g6pd_deficiency == true OR acute_porphyria == true OR age_months < 3)",
+      "exceptions": [
+        "CIMA 34388 admite ClCr 30–44 mL/min solo de forma excepcional en multirresistentes bajo valoración experta; en PT el RCM de Furadantina MC (Infomed, rev. 09-2025) §4.3 contraindica eGFR < 45 mL/min: contraindicación dura (DEC-PT-RCM-02: SÍ; 45,0 no dispara, 44,9 sí), sin excepción 30–44."
+      ],
+      "missing_data_policy": "CrCl o fiebre/sospecha pielonefritis desconocidos -> `not_evaluable`.",
+      "repository_location": {
+        "file": null,
+        "status": null
+      }
+    },
+    "CONTRA-NSAID-HIGH-RISK": {
+      "bucket": "C1_NEW_DRAFT_ALERT",
+      "category": "contraindication",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "ESC-ACS-2023",
+          "doi": "10.1093/eurheartj/ehad191"
+        },
+        {
+          "id": "CIMA-84357",
+          "product": "Ketorolaco Kabi 30 mg/mL (rev. Ene 2024 §§4.3–4.5)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/84357/FT_84357.html"
+        },
+        {
+          "id": "INFARMED-TORADOL-PT",
+          "product": "Toradol IV/IM PT (24-05-2018 §4.3)",
+          "url": "https://cdn-shopkit.com/usercontent/plataforma-de-pedidos/media/files/0fec263-120902-cetorolac-iv-im-injetavel.pdf"
+        }
+      ],
+      "condition": "systemic_nsaid_proposed AND (aki_or_severe_ckd == true OR active_gi_bleed_ulcer == true OR pregnancy_ge_20_24w == true OR active_stemi == true OR therapeutic_anticoagulation == true)",
+      "exceptions": [
+        "NO bloquear AAS a dosis antiagregante (75–300 mg) indicado en SCA por esta regla."
+      ],
+      "missing_data_policy": "Función renal, embarazo o anticoagulación desconocidos -> `not_evaluable`.",
+      "repository_location": {
+        "file": null,
+        "status": null
+      }
+    },
+    "DUP-01-PARACETAMOL-IV-STRATIFIED-AND-FLUCLOX-HAGMA": {
+      "bucket": "B2_V4_V5_REVIEW_ONLY",
+      "category": "duplication_and_interaction",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "CIMA-71530",
+          "product": "Paracetamol NORMON 10 mg/mL IV (Feb 2025 §§2, 4.2.1, 4.4, 4.5 — 241 mg Na+/100 mL, HAGMA flucloxacilina)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/71530/FichaTecnica_71530.html"
+        },
+        {
+          "id": "CIMA-80682",
+          "product": "Paracetamol Combino Pharm 10 mg/mL IV (Abr 2024 — <23 mg Na+/100 mL)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/80682/FT_80682.html"
+        },
+        {
+          "id": "CIMA-85110-81873-PT-BENURON",
+          "product": "Oral ES/PT: techos dependientes de producto, peso y hepatopatía"
+        }
+      ],
+      "condition": "paracetamol_cumulative_24h_mg > stratum_product_max_mg OR (paracetamol_iv AND (interval_h < (6 if crcl<=30 else 4) OR infusion_min < 15)) OR (paracetamol_active AND flucloxacillin_active)",
+      "exceptions": [
+        "NUNCA fusionar ni borrar automáticamente órdenes de distinta vía/fase; sin peso o estado hepático -> `not_evaluable`."
+      ],
+      "missing_data_policy": "Peso, estado hepático o ventana temporal ausentes -> `not_evaluable`.",
+      "repository_location": {
+        "file": null,
+        "status": null
+      }
+    },
+    "DUP-02-DUAL-NSAID-KETOROLAC-SCOPED": {
+      "bucket": "B2_V4_V5_REVIEW_ONLY",
+      "category": "duplication_contraindication",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "CIMA-84357",
+          "product": "Ketorolaco Kabi ES (Ene 2024 §§4.3, 4.5)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/84357/FT_84357.html"
+        },
+        {
+          "id": "INFARMED-TORADOL-PT",
+          "product": "Toradol IV/IM PT (24-05-2018 §§4.3, 4.5)"
+        }
+      ],
+      "condition": "active_drug == 'ketorolac' AND concomitant_active_drug in ('NSAID','AAS') AND overlapping_time_window == true",
+      "exceptions": [
+        "Sustitución secuencial tras suspensión del previo no activa alerta; otros pares de AINE sin FT cotejada se señalan como revisión pendiente."
+      ],
+      "missing_data_policy": "Cronología desconocida -> `not_evaluable`.",
+      "repository_location": {
+        "file": "clinical/references/safety-alert-rules-v4.json",
+        "status": "review_only"
+      }
+    },
+    "DUP-03-THERAPEUTIC-ANTICOAG-OVERLAP": {
+      "bucket": "B2_V4_V5_REVIEW_ONLY",
+      "category": "duplication",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "CIMA-62472",
+          "product": "Clexane ES (Feb 2022 §§4.2, 4.5)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/62472/FichaTecnica_62472.html"
+        },
+        {
+          "id": "EMA-INHIXA",
+          "product": "Inhixa ES+PT (16/07/2026 §§4.2, 4.5)",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/inhixa"
+        },
+        {
+          "id": "ESC-ACS-2023",
+          "doi": "10.1093/eurheartj/ehad191"
+        }
+      ],
+      "condition": "count(active_therapeutic_anticoagulants) >= 2 AND documented_transition_or_periprocedural_protocol == false",
+      "exceptions": [
+        "Puentes AVK documentados y anticoagulación periprocedimiento ICP justificada quedan excluidos del bloqueo automático."
+      ],
+      "missing_data_policy": "Última dosis o estado anticoagulante desconocidos -> `not_evaluable`.",
+      "repository_location": {
+        "file": "clinical/references/safety-alert-rules-v4.json",
+        "status": "review_only"
+      }
+    },
+    "DUP-04-SAME-CLASS-P2Y12-AND-LYTIC-SEPARATED": {
+      "bucket": "B2_V4_V5_REVIEW_ONLY",
+      "category": "duplication",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "ANGIOLILLO-2017",
+          "doi": "10.1161/CIRCULATIONAHA.117.031164",
+          "pmid": "29084738"
+        },
+        {
+          "id": "ESC-ACS-2023",
+          "doi": "10.1093/eurheartj/ehad191",
+          "section": "Fig. 10 & Rescue PCI for failed fibrinolysis"
+        },
+        {
+          "id": "EMA-METALYSE",
+          "url": "https://www.ema.europa.eu/es/documents/product-information/metalyse-epar-product-information_es.pdf"
+        }
+      ],
+      "condition": "(count(simultaneous_p2y12_orders) >= 2 AND documented_switch_protocol == false) OR count(fibrinolytic_orders) >= 2",
+      "exceptions": [
+        "Switch secuencial documentado de P2Y12 con suspensión del agente previo no es duplicidad; ante fallo de fibrinólisis, directiva de ICP de rescate (no segundo fibrinolítico automático)."
+      ],
+      "missing_data_policy": "Cronología o estado de suspensión ausentes -> `not_evaluable`.",
+      "repository_location": {
+        "file": "clinical/references/safety-alert-rules-v4.json",
+        "status": "review_only"
+      }
+    },
+    "DUP-05-VERAPAMIL-BB-AND-MIDAZOLAM-OPIOID-SPLIT": {
+      "bucket": "B2_V4_V5_REVIEW_ONLY",
+      "category": "contraindication_and_interaction",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "CIMA-72349",
+          "product": "Brevibloc 10 mg/mL (Esmolol IV §4.3: contraindicado en las 48 h posteriores a interrupción de verapamilo IV)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/72349/fichatecnica_72349.html"
+        },
+        {
+          "id": "CIMA-39784",
+          "product": "Manidón 2,5 mg/mL ES (§4.3; fecha §10 PDF aún pendiente de apertura interactiva)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/39784/FichaTecnica_39784.html"
+        },
+        {
+          "id": "INFARMED-ISOPTIN-PT",
+          "product": "Isoptin 5 mg/2 mL PT (06-12-2010) + Lopresor PT (24-10-2014)"
+        },
+        {
+          "id": "CIMA-90993",
+          "product": "Midazolam Troikaa 5 mg/mL ES (Feb 2025; sustituye CIMA 84339 ANULADO)",
+          "url": "https://cima.aemps.es/cima/pdfs/ft/90993/FT_90993.pdf"
+        },
+        {
+          "id": "INFARMED-MIDAZOLAM-LABESFAL",
+          "product": "Midazolam Labesfal 15 mg/3 mL PT (04-02-2022: 31,2 mg alcohol bencílico/ampolla, prohibido neonatos)"
+        }
+      ],
+      "condition": "Subregla A: verapamil_iv AND (beta_blocker_iv_proximal OR (esmolol_iv AND hours_since_verapamil_iv <= 48)). Subregla B: midazolam_active AND opioid_active.",
+      "exceptions": [
+        "NO equiparar diltiazem IV a verapamilo sin FT IV verificada; sedoanalgesia procedimental monitorizada con soporte respiratorio disponible NO se bloquea como duplicidad."
+      ],
+      "missing_data_policy": "Horas desde verapamilo IV o estado de monitorización desconocidos -> `not_evaluable`.",
+      "repository_location": {
+        "file": "clinical/references/safety-alert-rules-v4.json",
+        "status": "review_only"
+      }
+    },
+    "INTER-CEFTRIAXONE-CALCIUM-IV": {
+      "bucket": "B2_V4_V5_REVIEW_ONLY",
+      "category": "interaction_incompatibility",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "CIMA-62635",
+          "product": "Ceftriaxona Normon 1000 mg ES (Mar 2026 §§4.2–4.4)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/62635/FichaTecnica_62635.html"
+        },
+        {
+          "id": "INFARMED-CEFTRIAXONA-PT",
+          "product": "RCM armonizado INFARMED v2 + Betasporina PIL 04-02-2022 + Kabi PIL Oct 2026"
+        }
+      ],
+      "condition": "(age_days <= 28 AND (iv_calcium_active OR iv_calcium_expected)) OR (prematurity AND postmenstrual_age_weeks <= 41) OR (age_days > 28 AND iv_calcium_simultaneous) OR diluent_contains_calcium",
+      "exceptions": [
+        "En >28 días se admite administración SECUENCIAL cambiando sitio/vía o con lavado exhaustivo; excepción documentada §4.4 para NPT continua por sitios/catéteres distintos bajo valoración experta; no elegir cefotaxima automáticamente."
+      ],
+      "missing_data_policy": "Simultaneidad o edad neonatal desconocidas -> `not_evaluable`.",
+      "repository_location": {
+        "file": "clinical/references/safety-alert-rules-v4.json",
+        "status": "review_only"
+      }
+    },
+    "INTER-ENOXAPARIN-PHYSICAL-AND-PHARMACOLOGICAL": {
+      "bucket": "B2_V4_V5_REVIEW_ONLY",
+      "category": "incompatibility_and_interaction",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "CIMA-62472",
+          "product": "Clexane ES (Feb 2022 §§4.2.2, 4.5)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/62472/FichaTecnica_62472.html"
+        },
+        {
+          "id": "EMA-INHIXA",
+          "product": "Inhixa ES+PT (16/07/2026 §§4.2, 4.5)",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/inhixa"
+        }
+      ],
+      "condition": "(route == 'IV_bolus' AND other_drug_same_line) OR (enoxaparin_active AND concomitant_drug in ('NSAID_systemic','salicylate_antiinflammatory_dose'))",
+      "exceptions": [
+        "PROHIBIDO bloquear o retirar AAS a dosis antiagregante (75–300 mg) indicado en SCA/IAMCEST."
+      ],
+      "missing_data_policy": "Finalidad de dosis de AAS o contenido de vía desconocidos -> `not_evaluable`.",
+      "repository_location": {
+        "file": "clinical/references/safety-alert-rules-v4.json",
+        "status": "review_only"
+      }
+    },
+    "INTER-QT-PROLONGING-STACK": {
+      "bucket": "B1_CANONICAL_OR_REGISTRY_ANCHORED",
+      "category": "interaction",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "CANONICAL-REGISTRY",
+          "product": "clinical/calculators/registry.json (qtc-fridericia [en segundos], tisdale-qt)"
+        },
+        {
+          "id": "CIMA-65600-65748",
+          "product": "Azitromicina 500 mg (§4.4 prolongación QT/Torsades especialmente ancianos; contraindicación ergotamínicos)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/65748/FichaTecnica_65748.html"
+        },
+        {
+          "id": "CIMA-71386",
+          "product": "Levofloxacino Sandoz 500 mg (§4.4 prolongación QT)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/71386/FichaTecnica_71386.html"
+        }
+      ],
+      "condition": "count(qt_prolonging_drugs) >= 2 OR (qt_prolonging_drug AND (qtc_fridericia_s > 0.470 OR hypokalemia OR hypomagnesemia))",
+      "exceptions": [
+        "Usar `qtc-fridericia` recordando conversión explícita ms -> s; no afirmar lectura automática de ECG."
+      ],
+      "missing_data_policy": "Sin ECG/QTc ni medicación previa -> `not_evaluable`.",
+      "repository_location": {
+        "file": null,
+        "status": null
+      }
+    },
+    "INTER-STEROIDS-HYPERGLYCEMIA-INSULIN": {
+      "bucket": "C1_NEW_DRAFT_ALERT",
+      "category": "interaction",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "CIMA-57819-70164",
+          "product": "Dacortin / Prednisona Pensa 30 mg (§4.4 hiperglucemia, hipopotasemia y parálisis periódica tirotóxica en hipertiroidismo; perforación en colitis ulcerosa grave/diverticulitis)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/57819/FT_57819.html"
+        },
+        {
+          "id": "CIMA-75614",
+          "product": "Levofloxacino Cinfa 500 mg (§4.4 EVITAR uso concomitante con corticosteroides por riesgo aumentado de tendinitis y rotura de tendones)",
+          "url": "https://cima.aemps.es/cima/dochtml/ft/75614/FichaTecnica_75614.html"
+        }
+      ],
+      "condition": "systemic_corticosteroid_active AND (diabetes_or_dka_hhs == true OR hyperthyroidism_with_hypokalemia == true OR concomitant_fluoroquinolone == true)",
+      "exceptions": [
+        "En exacerbación de asma/EPOC no omitir corticoide sistémico indicado por diabetes: monitorizar glucemia; SÍ evitar asociación con fluoroquinolona (tendinopatía/rotura tendinosa CIMA 75614 §4.4)."
+      ],
+      "missing_data_policy": "Estado glucémico o medicación concomitante desconocidos -> `not_evaluable`.",
+      "repository_location": {
+        "file": null,
+        "status": null
+      }
+    },
+    "INTER-TENECTEPLASE-GLUCOSE-METALYSE-ONLY": {
+      "bucket": "B2_V4_V5_REVIEW_ONLY",
+      "category": "incompatibility",
+      "runtime_allowed_in_pr152": false,
+      "sources": [
+        {
+          "id": "EMA-METALYSE",
+          "product": "Metalyse ES+PT (act. 21/07/2026 §§6.2, 6.6)",
+          "url": "https://www.ema.europa.eu/es/documents/product-information/metalyse-epar-product-information_es.pdf"
+        }
+      ],
+      "condition": "exact_product == 'Metalyse' AND (line_carrier == 'glucose_dextrose' OR unflushed_glucose_line == true)",
+      "exceptions": [
+        "No extrapolar a Actilyse ni atribuir mecanismo no documentado en §6.2."
+      ],
+      "missing_data_policy": "Vehículo de línea desconocido -> `not_evaluable`.",
+      "repository_location": {
+        "file": "clinical/references/safety-alert-rules-v4.json",
+        "status": "review_only"
+      }
+    }
+  },
+  "additional_alerts": [
+    {
+      "alert_id": "ALR-SALBUTAMOL-BENZALKONIUM-HYPOKALEMIA",
+      "profile_scope": [
+        "tx-acute-asthma-exacerbation-adult",
+        "tx-copd-exacerbation-adult"
+      ],
+      "runtime_allowed_in_pr152": false,
+      "source": "CIMA 55147 (Ventolin 5 mg/mL solución nebulizador §§2.2.1, 4.4, 4.8)",
+      "rule_es": "Ventolin 5 mg/mL frasco contiene 0,1 mg/mL de cloruro de benzalconio (riesgo de broncoespasmo paradójico en asma; caducidad 1 mes tras apertura; no inyectar/tragar) y puede provocar hipopotasemia seria y acidosis láctica.",
+      "repository_location": {
+        "file": null,
+        "status": null
+      }
+    },
+    {
+      "alert_id": "ALR-IPRATROPIUM-GLAUCOMA-AND-MONOTHERAPY",
+      "profile_scope": [
+        "tx-acute-asthma-exacerbation-adult",
+        "tx-copd-exacerbation-adult"
+      ],
+      "runtime_allowed_in_pr152": false,
+      "source": "CIMA 61184 / 61185 (Atrovent Monodosis 500 y 250 µg/2 mL §§4.2–4.5)",
+      "rule_es": "No indicado como monofármaco inicial en broncoespasmo agudo; la coadministración nebulizada con betamiméticos incrementa el riesgo de glaucoma agudo en ángulo estrecho; precaución en HBP/obstrucción urinaria.",
+      "repository_location": {
+        "file": null,
+        "status": null
+      }
+    },
+    {
+      "alert_id": "ALR-LEVOFLOXACIN-TENDON-EPILEPSY-RENAL-MYOCLONUS",
+      "profile_scope": [
+        "tx-cap-adult",
+        "tx-copd-exacerbation-adult",
+        "tx-renal-colic-and-uti-adult"
+      ],
+      "runtime_allowed_in_pr152": false,
+      "source": "CIMA 75614 (Cinfa 500 mg) & CIMA 71386 (Sandoz 500 mg) §§4.2–4.4",
+      "rule_es": "Contraindicado en epilepsia, tendinopatía previa por quinolonas y niños/adolescentes en desarrollo; evitar corticosteroides concomitantes (rotura tendinosa); ajuste obligatorio si ClCr <50 mL/min (riesgo de mioclonía en ancianos/IR); separar >=2 h de hierro/zinc/antiácidos Mg-Al/sucralfato; no recomendado en miastenia gravis ni SARM.",
+      "repository_location": {
+        "file": null,
+        "status": null
+      }
+    },
+    {
+      "alert_id": "ALR-METOPROLOL-BELOKEN-AMI-AND-DIGOXIN-EXCIPIENTS",
+      "profile_scope": [
+        "tx-atrial-fibrillation-rvr-adult",
+        "tx-stemi-acute-phase-adult"
+      ],
+      "runtime_allowed_in_pr152": false,
+      "source": "CIMA 56989 (Beloken 1 mg/mL, rev. 01/2021 §§4.2–4.3, 6.2) & CIMA 34753 (Digoxina Kern 0,25 mg/mL §§4.2, 4.4, 6.6)",
+      "rule_es": "Beloken IV: en sospecha IAM contraindicado si FC <45 lpm, PQ >0,24 s o PAS <100 mmHg; no mezclar con Macrodex. Digoxina IV: perfusión 10–20 min (sin diluir o diluida >=4x), evitar hipopotasemia, contiene alcohol y propilenglicol.",
+      "repository_location": {
+        "file": null,
+        "status": null
+      }
+    },
+    {
+      "alert_id": "ALR-PREDNISONE-DIVISIBILITY-AND-PPT",
+      "profile_scope": [
+        "tx-acute-asthma-exacerbation-adult",
+        "tx-copd-exacerbation-adult"
+      ],
+      "runtime_allowed_in_pr152": false,
+      "source": "CIMA 70164 (Prednisona Pensa §3) & CIMA 57819 (Dacortin 30 mg §4.4)",
+      "rule_es": "Prednisona Pensa 5 mg y 30 mg son divisibles en mitades iguales, pero 10 mg NO divide en dosis iguales (§3); vigilar parálisis periódica tirotóxica (PPT) en hipertiroidismo + hipopotasemia y perforación en colitis ulcerosa grave/diverticulitis.",
+      "repository_location": {
+        "file": null,
+        "status": null
+      }
+    }
+  ]
+}

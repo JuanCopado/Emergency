@@ -35,13 +35,26 @@ const session = clinicalTestSession(4177);
 async function reviewSyntheticPlan(page) {
   await page.getByTestId('note-tab-plan').click();
   await page.getByRole('textbox', { name: 'Diagnóstico o patología', exact: true }).fill('Synthetic QA workflow');
-  await page.getByRole('combobox', { name: 'Referencia clínica', exact: true }).selectOption('');
   await page.getByRole('checkbox', { name: 'He revisado las alergias de este caso', exact: true }).check();
-  const generation = page.waitForResponse(r => r.url().endsWith('/api/clinical-note/therapy/suggest'));
-  await page.getByRole('button', { name: 'Preparar pauta', exact: true }).click();
-  const draft = await generation;
-  assert.equal(draft.status(), 200);
-  assert.equal((await draft.json()).blocked, false);
+  // The flow requires the diagnosis to be explicitly established by the physician before it prepares a plan.
+  await page.getByRole('radio', { name: 'Establecido por el médico', exact: true }).check();
+  // The reference list is filtered by the case context, so try the compatible references in order
+  // until the flow prepares a plan; a blocked response is never bypassed.
+  const reference = page.getByRole('combobox', { name: 'Referencia clínica', exact: true });
+  // The catalogue loads asynchronously: wait until references are listed instead of counting too early.
+  await reference.locator('option').nth(1).waitFor({ state: 'attached', timeout: 15000 });
+  const optionCount = await reference.locator('option').count();
+  let drafted;
+  for (let index = 1; index < optionCount; index += 1) {
+    await reference.selectOption({ index });
+    const generation = page.waitForResponse(r => r.url().endsWith('/api/clinical-note/therapy/flow'));
+    await page.getByRole('button', { name: 'Preparar pauta', exact: true }).click();
+    const draft = await generation;
+    assert.equal(draft.status(), 200);
+    drafted = await draft.json();
+    if (!drafted.blocked) break;
+  }
+  assert.ok(drafted && drafted.blocked === false, JSON.stringify(drafted && drafted.issues));
   await page.getByRole('button', { name: 'Editar pauta', exact: true }).click();
   for (const label of ['Actuaciones iniciales', 'Medicación y pauta completa', 'Monitorización', 'Reevaluación', 'Destino y seguimiento']) {
     await page.getByRole('textbox', { name: label, exact: true }).fill(`Synthetic QA ${label}; no prescription or real patient.`);
@@ -49,7 +62,7 @@ async function reviewSyntheticPlan(page) {
   await page.getByRole('checkbox', { name: 'He revisado el caso actual y la pauta completa', exact: false }).check();
   await page.getByRole('checkbox', { name: 'He aplicado la seguridad farmacológica central', exact: false }).check();
   const validation = page.waitForResponse(r => r.url().endsWith('/api/clinical-note/therapy/validate'));
-  await page.getByRole('button', { name: 'Validar pauta', exact: true }).click();
+  await page.getByRole('button', { name: 'Validar cambios', exact: true }).click();
   const response = await validation;
   assert.equal(response.status(), 200);
   const reviewed = await response.json();
@@ -131,7 +144,7 @@ try {
       await page.getByText(ui('Apoio atualizado'), { exact: true }).waitFor();
       const visible = await page.locator('main').innerText();
       for (const d of [...a.likely_diagnoses, ...a.must_not_miss]) assert(visible.includes(d.diagnosis), `UI omitted ${d.diagnosis}`);
-      await page.getByRole('button', { name: ui('Plano'), exact: true }).click();
+      await page.getByTestId('note-tab-plan').click();
       const plan = await page.locator('main').innerText();
       for (const suggestion of [...a.suggested_tests, ...a.treatment_suggestions]) assert(plan.includes(suggestion.action), 'UI omitted action');
       await page.getByRole('button', { name: 'Exportar', exact: true }).click();
@@ -157,9 +170,16 @@ try {
       if (c.id === 'acs-st-elevation') {
         row.binary_downloads = [];
         for (const [label, format] of [['PDF', 'pdf'], ['Word (.docx)', 'docx']]) {
-          const binaryPromise = page.waitForEvent('download');
+          // A rejected render never emits a download: assert the export response first
+          // so a backend failure reports its status instead of an opaque download timeout.
+          const responsePromise = page.waitForResponse(r => r.url().endsWith('/api/clinical-note/export'));
+          const downloadPromise = page.waitForEvent('download');
+          downloadPromise.catch(() => {});
           await page.getByRole('button', { name: label, exact: true }).click();
-          const binary = await binaryPromise;
+          const response = await responsePromise;
+          const body = await response.json().catch(() => null);
+          assert.equal(response.status(), 200, `${format} export failed: ${JSON.stringify(body)}`);
+          const binary = await downloadPromise;
           assert.equal(await binary.failure(), null);
           if (process.env.FUNCTIONAL_QA_DOWNLOAD_DIR) {
             mkdirSync(process.env.FUNCTIONAL_QA_DOWNLOAD_DIR, { recursive: true });

@@ -1,0 +1,346 @@
+{
+  "schema": "emergency.verifiable-safety-alerts.v4-reconciled",
+  "generated_utc": "2026-11-29T12:05:00Z",
+  "reconciled_from": {
+    "original_v3": "verifiable_safety_alerts_v3.json",
+    "original_v3_sha256": "9ed93df74caa48b2653ba609e7a480c2fe671de3512911e9c931ee6f91b2b834",
+    "audit_overlay": "VERIFICACION_ALERTAS_EMERGENCY_20261129.json"
+  },
+  "admission_status": "REVIEW_ONLY_NOT_RUNTIME",
+  "not_drop_in_runtime_schema": true,
+  "new_rule_activations_authorized": 0,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "global_guards": {
+    "allergies_and_meds": "Distinguir estrictamente: (1) desconocido/no documentado, (2) ausencia explícitamente confirmada con procedencia, y (3) lista revisada. Una lista vacía sin atestación no equivale a ausencia; sin datos suficientes emitir safety_check_status='not_evaluable'. Ausencia de conflicto detectado no equivale a seguridad global.",
+    "no_auto_merge": "Prohibido fusionar o suprimir órdenes automáticamente; preservar fase (carga/mantenimiento/rescate), indicación, vía y ventana temporal.",
+    "runtime_activation_gate": "Ninguna de las 14 familias de reglas tiene runtime_allowed_in_pr152=true. Toda activación requiere: vinculación al canon vigente, identidad exacta de producto y jurisdicción (incl. verificación Infomed PT), fecha/versión de ficha técnica, pruebas positivas/negativas/frontera y adjudicación clínica material."
+  },
+  "rules": [
+    {
+      "rule_id": "ALR-ALLERGY-BETALACTAM-R1",
+      "category": "allergy",
+      "runtime_allowed_in_pr152": false,
+      "audit_disposition": "REWRITTEN_WITH_SOURCE",
+      "sources": [
+        "K22 (Khan et al. JACI 2022;150(6):1333-1393, p. 1340)",
+        "CTX (CIMA 62635 §4.3)"
+      ],
+      "required_facts": [
+        "culprit",
+        "reaction_phenotype",
+        "severity",
+        "proposed_drug",
+        "exact_product",
+        "r1_mapping_verified"
+      ],
+      "rule_es": "Evaluar fármaco culpable, fenotipo, gravedad, tiempo y cadena lateral R1 (sin porcentajes no trazados ni bloqueo indiscriminado de toda la clase). Ante SCAR atribuible a betalactámico, evitar reexposición y elevar a especialista; no automatizar alternativas ni pruebas de provocación. Respetar contraindicaciones más restrictivas de la FT concreta (p. ej. ceftriaxona CIMA 62635 §4.3 ante reacción grave previa a otros betalactámicos).",
+      "missing_fact_behavior": "Etiqueta inespecífica o R1 no verificado -> not_evaluable."
+    },
+    {
+      "rule_id": "ALR-ALLERGY-SULFITE-E223",
+      "category": "allergy",
+      "runtime_allowed_in_pr152": false,
+      "audit_disposition": "REWRITTEN_WITH_SOURCE",
+      "sources": [
+        "ISO-S (CIMA 47131 §2, §4.4)",
+        "ISO-H (CIMA 91119 rev. marzo 2026 §2, §4.4, §6.1)"
+      ],
+      "required_facts": [
+        "product_id",
+        "excipient_verified",
+        "sulfite_allergy_status",
+        "asthma_history"
+      ],
+      "rule_es": "Separar hipersensibilidad confirmada al excipiente E-223 (contraindicación de la presentación que lo contiene) de antecedente de asma (que NO equivale a alergia a sulfitos). Verificar composición del producto exacto; no generalizar a todos los inyectables ni alterar decisiones de pauta ISO.",
+      "missing_fact_behavior": "Producto no identificado o composición no verificada -> not_evaluable."
+    },
+    {
+      "rule_id": "ALR-ALLERGY-SALICYLATE-NSAID",
+      "category": "allergy",
+      "runtime_allowed_in_pr152": false,
+      "audit_disposition": "REWRITTEN_WITH_SOURCE",
+      "sources": [
+        "K22 (p. 1340)",
+        "KET (CIMA 84357 §4.3)"
+      ],
+      "required_facts": [
+        "culprit",
+        "phenotype",
+        "severity",
+        "drug",
+        "indication",
+        "product"
+      ],
+      "rule_es": "Distinguir reacción cruzada COX-1 de reacción selectiva, intolerancia y etiquetas inespecíficas; no extrapolar automáticamente a todos los AINE y respetar la FT de cada agente. En SCA, no omitir AAS por una etiqueta inespecífica sin valoración experta; no automatizar provocación ni desensibilización.",
+      "missing_fact_behavior": "Fenotipo/etiqueta incierta en SCA -> valoración especializada y not_evaluable."
+    },
+    {
+      "rule_id": "ALR-ALLERGY-GENTAMICIN-METALYSE-ONLY",
+      "replaces": "ALR-ALLERGY-GENTAMICIN-TRACE-LYTICS",
+      "category": "allergy",
+      "runtime_allowed_in_pr152": false,
+      "audit_disposition": "SPLIT_ACTILYSE_CLAIM_RETRACTED",
+      "sources": [
+        "TNK (Metalyse CIMA 00169005 §4.3, §4.4)",
+        "ALT (Actilyse CIMA 59494 §4.3, §4.4 — sin mención a gentamicina)",
+        "ALT PT (Actilyse 10/20/50 mg, RCM Infomed rev. 24/06/2026 — 0 menciones de gentamicina; DEC-PT-RCM-01: SÍ, no not_evaluable en Portugal)"
+      ],
+      "required_facts": [
+        "lytic_exact_product",
+        "allergen",
+        "reaction_severity",
+        "indication"
+      ],
+      "rule_es": "Aplica EXCLUSIVAMENTE a Metalyse (tenecteplasa, CIMA 00169005): §4.3 contempla hipersensibilidad a gentamicina y §4.4 diferencia precaución no anafiláctica con disponibilidad de reanimación. RETIRADA la afirmación para Actilyse (alteplasa, CIMA 59494 no menciona gentamicina). Mantener IAMCEST en borrador.",
+      "missing_fact_behavior": "Producto fibrinolítico exacto desconocido -> not_evaluable; Actilyse no dispara esta regla."
+    },
+    {
+      "rule_id": "INTER-COLCHICINE-CYP3A4-PGP",
+      "replaces": "INTER-COLCHICINE-CYP3A4-PGP-FATAL",
+      "category": "interaction",
+      "runtime_allowed_in_pr152": false,
+      "audit_disposition": "REWRITTEN_WITH_SOURCE",
+      "sources": [
+        "COL (Colchicina SEID 0,5 mg, CIMA 78947 §4.2, §4.3, §4.5)"
+      ],
+      "required_facts": [
+        "product",
+        "inhibitor",
+        "last_exposure",
+        "renal_function",
+        "hepatic_function",
+        "indication"
+      ],
+      "rule_es": "Para Colchicina SEID 0,5 mg (CIMA 78947), §4.3 recoge contraindicación durante 14 días tras inhibidores de CYP3A4/P-gp y §4.5 detalla interacciones (sin etiquetar automáticamente verapamilo/diltiazem como inhibidores potentes). No extrapolar a otras fichas ni seleccionar automáticamente AINE/corticoide.",
+      "missing_fact_behavior": "Fecha de última exposición o producto desconocidos -> not_evaluable."
+    },
+    {
+      "rule_id": "INTER-CEFTRIAXONE-CALCIUM-IV",
+      "replaces": "INTER-CEFTRIAXONE-CALCIUM-IV-LINE",
+      "category": "interaction_incompatibility",
+      "runtime_allowed_in_pr152": false,
+      "audit_disposition": "CRITICALLY_CORRECTED",
+      "sources": [
+        "CTX (Ceftriaxona Normon 1000 mg, CIMA 62635 §4.2, §4.3, §4.4)"
+      ],
+      "required_facts": [
+        "age_days",
+        "prematurity",
+        "postmenstrual_age",
+        "expected_iv_calcium",
+        "calcium_solution_type",
+        "simultaneous_vs_sequential",
+        "line_configuration",
+        "npT_continuous"
+      ],
+      "rule_es": "PROHIBIDO mezclar o administrar SIMULTÁNEAMENTE calcio IV y ceftriaxona, INCLUSO POR VÍAS DISTINTAS; no usar diluyentes cálcicos. En >28 días se admite administración SECUENCIAL cambiando sitio/vía o con lavado exhaustivo. Excepción documentada en §4.4 para NPT continua bajo valoración experta y sitios/catéteres distintos. Contraindicación en neonatos (<=28 días) que requieran o puedan requerir calcio IV, añadiendo restricciones de prematuridad y bilirrubina. No sustituir automáticamente por cefotaxima.",
+      "missing_fact_behavior": "Edad neonatal, simultaneidad o configuración de vía desconocidas -> not_evaluable / alerta preventiva."
+    },
+    {
+      "rule_id": "INTER-ISOPRENALINE-BY-SALT-AND-MECHANISM",
+      "replaces": "INTER-ISOPRENALINE-EPINEPHRINE-IMAO-BB",
+      "category": "interaction",
+      "runtime_allowed_in_pr152": false,
+      "audit_disposition": "SPLIT_BY_PRODUCT_AND_MECHANISM",
+      "sources": [
+        "ISO-S (CIMA 47131 §4.4, §4.5)",
+        "ISO-H (CIMA 91119 rev. marzo 2026 §4.3, §4.5)"
+      ],
+      "required_facts": [
+        "exact_salt_product",
+        "co_medication",
+        "route",
+        "timing",
+        "indication"
+      ],
+      "subrules": [
+        {
+          "sub_id": "ISO-EPINEPHRINE-SIMULTANEOUS",
+          "severity": "critical",
+          "rule_es": "Prohibida coadministración simultánea con adrenalina (no bloquear automáticamente adrenalina IM salvadora en anafilaxia)."
+        },
+        {
+          "sub_id": "ISO-IMAO-TCA-DOXAPRAM-ANESTHETICS",
+          "severity": "warning_or_critical",
+          "rule_es": "Evaluar IMAO/tricíclicos, riesgo hipertensivo con doxapram y anestésicos halogenados según FT de la sal exacta (CIMA 91119 HCl distingue excepciones para dopamina/fenilefrina; no extrapolar entre sales ni intervalos alternos)."
+        },
+        {
+          "sub_id": "ISO-BETA-BLOCKER-ANTAGONISM",
+          "severity": "warning",
+          "rule_es": "Antagonismo farmacodinámico con betabloqueantes (interacción, no contraindicación absoluta)."
+        }
+      ],
+      "missing_fact_behavior": "Sal exacta (sulfato vs HCl) no confirmada -> not_evaluable."
+    },
+    {
+      "rule_id": "INTER-TENECTEPLASE-GLUCOSE-METALYSE-ONLY",
+      "replaces": "INTER-TENECTEPLASE-DEXTROSE-INCOMPATIBLE",
+      "category": "incompatibility",
+      "runtime_allowed_in_pr152": false,
+      "audit_disposition": "NARROWED_TO_VERIFIED_PRODUCT",
+      "sources": [
+        "TNK (Metalyse CIMA 00169005 §6.2, §6.6)"
+      ],
+      "required_facts": [
+        "exact_product",
+        "line_carrier",
+        "line_history",
+        "indication"
+      ],
+      "rule_es": "Metalyse (CIMA 00169005) es incompatible con soluciones glucosadas para perfusión; verificar vía/vehículo y aplicar las condiciones de la ficha concreta sin atribuir mecanismo no documentado ni extrapolar a alteplasa. Mantener fibrinólisis fuera de runtime.",
+      "missing_fact_behavior": "Vehículo de línea desconocido -> not_evaluable."
+    },
+    {
+      "rule_id": "INTER-ENOXAPARIN-PHYSICAL-AND-PHARMACOLOGICAL",
+      "replaces": "INTER-ENOXAPARIN-IV-COINFUSION-AND-NSAID",
+      "category": "incompatibility_and_interaction",
+      "runtime_allowed_in_pr152": false,
+      "audit_disposition": "SPLIT_PHYSICAL_AND_PHARMACOLOGICAL",
+      "sources": [
+        "ENOX (Clexane CIMA 62472 rev. febrero 2022 §4.2.2, §4.5)"
+      ],
+      "required_facts": [
+        "route",
+        "line_contents",
+        "other_drugs",
+        "dose_purpose",
+        "indication"
+      ],
+      "subrules": [
+        {
+          "sub_id": "ENOX-IV-BOLUS-LINE",
+          "severity": "critical",
+          "rule_es": "Incompatibilidad física del bolo IV (§4.2.2): no mezclar con otros fármacos; limpiar acceso venoso con solución salina o dextrosa antes y después."
+        },
+        {
+          "sub_id": "ENOX-NSAID-ANTIINFLAMMATORY",
+          "severity": "warning",
+          "rule_es": "Interacción hemorrágica (§4.5) con AINE o salicilatos a dosis antiinflamatorias (combinación no recomendada salvo indicación estricta y vigilancia). PROHIBIDO retirar o bloquear AAS a dosis antiagregante prescrito en SCA."
+        }
+      ],
+      "missing_fact_behavior": "Finalidad de dosis o vía desconocidas -> not_evaluable."
+    },
+    {
+      "rule_id": "DUP-01-SAME-ACTIVE-SUBSTANCE",
+      "category": "duplication",
+      "runtime_allowed_in_pr152": false,
+      "audit_disposition": "CRITICALLY_CORRECTED_NO_AUTO_MERGE",
+      "sources": [
+        "PAR3 (Paracetamol GSNfarma 1 g, CIMA 85110 §4.4/§4.2)",
+        "PAR4 (Paracetamol VIR 500 mg, CIMA 81873 §4.4)"
+      ],
+      "required_facts": [
+        "normalized_ingredient",
+        "product",
+        "route",
+        "dose",
+        "frequency",
+        "time_window",
+        "intent",
+        "weight",
+        "hepatic_renal_status"
+      ],
+      "rule_es": "Detectar duplicidades y exposición acumulada por principio activo SIN fusionar ni suprimir órdenes automáticamente (carga, mantenimiento, rescate o vías distintas pueden coexistir legítimamente). No fijar un techo genérico universal de paracetamol: los máximos dependen de producto, peso/edad, indicación y comorbilidad según ficha técnica.",
+      "missing_fact_behavior": "Dosis o ventana temporal desconocidas -> not_evaluable."
+    },
+    {
+      "rule_id": "DUP-02-DUAL-NSAID-KETOROLAC-SCOPED",
+      "replaces": "DUP-02-DUAL-NSAID",
+      "category": "duplication_contraindication",
+      "runtime_allowed_in_pr152": false,
+      "audit_disposition": "NARROWED_TO_VERIFIED_PRODUCT",
+      "sources": [
+        "KET (Ketorolaco Kabi 30 mg/mL, CIMA 84357 §4.3, §4.5)"
+      ],
+      "required_facts": [
+        "active_substances",
+        "product",
+        "route",
+        "timing",
+        "intent"
+      ],
+      "rule_es": "Ketorolaco Kabi (CIMA 84357 §4.3/§4.5) contraindica administración concomitante con AAS u otros AINE. Para otros pares de AINE, verificar FT exacta e intervalo (distinguir sustituciones no simultáneas) antes de definir bloqueo de clase.",
+      "missing_fact_behavior": "Pares sin FT cotejada o intervalo desconocido -> revisión pendiente / not_evaluable."
+    },
+    {
+      "rule_id": "DUP-03-THERAPEUTIC-ANTICOAG-OVERLAP",
+      "category": "duplication",
+      "runtime_allowed_in_pr152": false,
+      "audit_disposition": "REWRITTEN_WITH_EXCEPTIONS",
+      "sources": [
+        "ENOX (CIMA 62472 §4.2, §4.5)",
+        "ESC (2023 ACS §6.2, §6.5)"
+      ],
+      "required_facts": [
+        "agents",
+        "indication",
+        "route",
+        "last_dose",
+        "transition_protocol",
+        "renal_function",
+        "inr_if_vka"
+      ],
+      "rule_es": "Alertar solapamiento anticoagulante no explicado, excluyendo de bloqueo automático transiciones/puentes documentados y anticoagulación periprocedimiento justificada según ficha y protocolo. No activar borrador CONF-03 ni umbrales de INR no adjudicados.",
+      "missing_fact_behavior": "Estado de anticoagulación o última dosis desconocidos -> not_evaluable."
+    },
+    {
+      "rule_id": "DUP-04-SAME-CLASS-P2Y12-AND-LYTIC-SEPARATED",
+      "replaces": "DUP-04-SAME-CLASS-P2Y12-OR-LYTIC",
+      "category": "duplication",
+      "runtime_allowed_in_pr152": false,
+      "audit_disposition": "KEPT_DRAFT_SEPARATED",
+      "sources": [
+        "ESC (2023 ACS Fig. 10)",
+        "TNK (CIMA 00169005)"
+      ],
+      "required_facts": [
+        "agents",
+        "timing",
+        "switch_protocol",
+        "indication"
+      ],
+      "rule_es": "Separar P2Y12 de fibrinolíticos y mantener ambos no operativos: distinguir prescripción simultánea involuntaria de dos P2Y12 frente a cambio/carga secuencial documentada; no emitir regla automática de doble fibrinolítico sin fuente primaria específica.",
+      "missing_fact_behavior": "Protocolo de cambio o cronología ausentes -> revisión manual."
+    },
+    {
+      "rule_id": "DUP-05-VERAPAMIL-BB-AND-MIDAZOLAM-OPIOID-SPLIT",
+      "replaces": "DUP-05-AV-NODAL-OR-CNS-DEPRESSANT-STACK",
+      "category": "contraindication_and_interaction",
+      "runtime_allowed_in_pr152": false,
+      "audit_disposition": "SPLIT_BY_PAIR",
+      "sources": [
+        "VER (Manidón 2,5 mg/mL, CIMA 39784 §4.2, §4.3, §4.4)",
+        "MID (Midazolam SUN 1 mg/mL, CIMA 84339 §4.4, §4.5)"
+      ],
+      "required_facts": [
+        "drug_pair",
+        "route",
+        "timing",
+        "indication",
+        "monitoring",
+        "respiratory_support_available"
+      ],
+      "subrules": [
+        {
+          "sub_id": "VERAPAMIL-IV-PLUS-BB-IV",
+          "severity": "critical",
+          "rule_es": "Manidón IV (verapamilo, CIMA 39784 §4.3) contraindica administración IV próxima con betabloqueantes IV; no equiparar automáticamente diltiazem sin FT específica."
+        },
+        {
+          "sub_id": "MIDAZOLAM-PLUS-OPIOID",
+          "severity": "warning",
+          "rule_es": "Midazolam SUN (CIMA 84339 §4.4/§4.5) + opioides incrementa sedación y depresión cardiorrespiratoria: exigir monitorización y capacidad de rescate, nunca prohibir de forma universal la sedoanalgesia indicada."
+        }
+      ],
+      "missing_fact_behavior": "Monitorización o soporte respiratorio no documentados -> alerta de riesgo / not_evaluable."
+    }
+  ],
+  "enoxaparin_audit_correction_note": {
+    "source": "CIMA 62472 (Clexane 100 mg/1 mL, rev. febrero 2022 §4.2.1)",
+    "boundary_correction": "La tabla de ClCr 15–30 mL/min en §4.2.1 usa 'por encima de 75 años' (>75 años: 1 mg/kg SC c/24 h sin bolo IV), mientras el apartado general usa '>=75 años'. La frontera exacta de 75 años y el cotejo independiente del suplemento ESC 2023 siguen abiertos; prohibido extrapolar ClCr a eGFR o preseleccionar pauta.",
+    "status": "SOURCE_CIMA_CONFIRMED_ESC_SIDE_PENDING_NO_ADMISSION"
+  },
+  "source": "Gemini delivery verifiable_safety_alerts_v4_reconciled, stored verbatim as a review-only registry. No rule is active in any runtime."
+}

@@ -1,0 +1,719 @@
+{
+  "schema": "emergency.treatment-profile-drafts.review-only.v1",
+  "recorded_on": "2026-11-29",
+  "source_schema": "emergency.clinical-content-closure-11-profiles.v1",
+  "admission_status": "REVIEW_ONLY_NOT_RUNTIME",
+  "self_review_disclosure": "Consolidación estructurada de 11 pares TREATMENT+DISCHARGE preparada por Gemini; mantiene runtime_allowed_in_pr152=false hasta revisión clínica independiente humana y admisión operativa del perfil completo.",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_profiles_activated": 0,
+  "global_discharge_invariants": [
+    "automatic_discharge_allowed = false en el 100 % de los perfiles.",
+    "Prohibido promover perfusiones IV o bolos parenterales de urgencias a pauta domiciliaria (A14).",
+    "Documento paciente separado del informe profesional y ligado a `plan_version` + `context_digest`."
+  ],
+  "profiles": [
+    {
+      "profile_id": "tx-stemi-acute-phase-adult",
+      "discharge_id": "NOT_APPLICABLE_INPATIENT_REPERFUSION_ONLY",
+      "admission_tier": "DRAFT_WITH_ENOX_DECISION_CONFIRMED_NOT_ADMITTED",
+      "runtime_allowed_in_pr152": false,
+      "owner_decision_incorporated": "DEC-ENOX-STEMI-75-RENAL-01 (ÁMBITO ESTRICTO DEL PROPIETARIO: únicamente IAMCEST con fibrinólisis, edad >=75 años [incl. 75 exactos] y 15 <= ClCr < 30 mL/min por Cockcroft–Gault -> 1 mg/kg SC c/24 h SIN bolo IV; referencia principal ACC/AHA 2025. Los estratos adyacentes NO son decisiones del propietario).",
+      "primary_sources": [
+        "ACC/AHA 2025 ACS (PMID 40014670)",
+        "ESC 2023 ACS (ehad191)",
+        "EMA Inhixa (16/07/2026)",
+        "EMA Metalyse (21/07/2026)",
+        "CIMA 62472/59494/51209"
+      ],
+      "complete_blocks": {
+        "tx": "AAS 150-300 VO / 75-250 IV (guarda Inyesprin 900 mg sal = 500 mg AAS -> 0,75-2,5 mL); P2Y12 excluyente; HNF 70-100 UI/kg ICP o enoxaparina matriz ACC/AHA 2025 en fibrinólisis; TNK bandas peso (1/2 dosis >75a, incompatible glucosa, gentamicina solo Metalyse) o alteplasa (tope <65 kg = 1,5 mg/kg); ICP rescate si falla fibrinólisis.",
+        "discharge": "Alta directa desde urgencias NO aplicable; traslado a Hemodinámica / Unidad Coronaria / UCI."
+      },
+      "linked_alerts_and_coexistence": [
+        "ALR-ALLERGY-GENTAMICIN-METALYSE-ONLY",
+        "CONF-01-EAP-PLUS-STEMI-HEMODYNAMIC",
+        "CONF-02-EAP-GTN-PLUS-STEMI-UFH",
+        "CONF-03-STEMI-PLUS-CHRONIC-OAC",
+        "CONF-12-CAP-PLUS-STEMI-MACROLIDE-P2Y12",
+        "DUP-03-THERAPEUTIC-ANTICOAG-OVERLAP",
+        "DUP-04-SAME-CLASS-P2Y12-AND-LYTIC-SEPARATED",
+        "INTER-ENOXAPARIN-PHYSICAL-AND-PHARMACOLOGICAL",
+        "INTER-TENECTEPLASE-GLUCOSE-METALYSE-ONLY"
+      ],
+      "repository_status": "DRAFT_REVIEW_ONLY",
+      "linked_references": [
+        {
+          "id": "ALR-ALLERGY-GENTAMICIN-METALYSE-ONLY",
+          "repo_location": "clinical/references/safety-alert-rules-v4.json",
+          "repo_status": "review_only",
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
+        },
+        {
+          "id": "CONF-01-EAP-PLUS-STEMI-HEMODYNAMIC",
+          "repo_location": "clinical/references/coexistence-rules.json",
+          "repo_status": "isolated_draft_not_admitted",
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "CONF-02-EAP-GTN-PLUS-STEMI-UFH",
+          "repo_location": "clinical/references/coexistence-rules.json",
+          "repo_status": "isolated_draft_not_admitted",
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "CONF-03-STEMI-PLUS-CHRONIC-OAC",
+          "repo_location": "clinical/references/coexistence-rules.json",
+          "repo_status": "isolated_draft_not_admitted",
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "CONF-12-CAP-PLUS-STEMI-MACROLIDE-P2Y12",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "DUP-03-THERAPEUTIC-ANTICOAG-OVERLAP",
+          "repo_location": "clinical/references/safety-alert-rules-v4.json",
+          "repo_status": "review_only",
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
+        },
+        {
+          "id": "DUP-04-SAME-CLASS-P2Y12-AND-LYTIC-SEPARATED",
+          "repo_location": "clinical/references/safety-alert-rules-v4.json",
+          "repo_status": "review_only",
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
+        },
+        {
+          "id": "INTER-ENOXAPARIN-PHYSICAL-AND-PHARMACOLOGICAL",
+          "repo_location": "clinical/references/safety-alert-rules-v4.json",
+          "repo_status": "review_only",
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
+        },
+        {
+          "id": "INTER-TENECTEPLASE-GLUCOSE-METALYSE-ONLY",
+          "repo_location": "clinical/references/safety-alert-rules-v4.json",
+          "repo_status": "review_only",
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
+        }
+      ],
+      "owner_decision_refs": [
+        "DEC-ENOX-STEMI-75-RENAL-01"
+      ],
+      "acceptance_guard_refs": [],
+      "pharmacological_discrepancy_refs": [],
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false
+    },
+    {
+      "profile_id": "tx-eap-acute-pulmonary-edema-adult",
+      "discharge_id": "NOT_APPLICABLE_MONITORED_OR_STRONG_HF_CONTINUITY_ONLY",
+      "admission_tier": "DRAFT_SELF_REVIEW_NOT_ADMITTED",
+      "runtime_allowed_in_pr152": false,
+      "primary_sources": [
+        "ESC 2021 HF (ehab368)",
+        "ESC 2023 Focused Update (ehad195 STRONG-HF)",
+        "CIMA 69097/57127/35534/54575"
+      ],
+      "complete_blocks": {
+        "tx": "O2 solo si SpO2 <90%; VNI (CPAP/BiPAP) si FR >25 y SpO2 <90%; furosemida IV 20-40 mg naive o 1-2x oral (<=4 mg/min; <=2,5 mg/min si Cr >5; excluir revocado CIMA 82722); GTN IV si PAS >110 mmHg (10-20 hasta 200 µg/min ESC / ~167 µg/min FT 57127; reserva Infomed PT CARDIO05; contraindicada iPDE-5/riociguat; evitar morfina rutinaria). Torasemida IV / ISDN IV sin FT IV verificada en ES (`local_preparation_contract: null`).",
+        "discharge": "No alta directa en fase aguda; continuidad hospitalaria prealta según STRONG-HF (ESC 2023 Clase I B) sin pasar perfusiones IV a domicilio."
+      },
+      "linked_alerts_and_coexistence": [
+        "ALR-EAP-FURO-RATE-RENAL",
+        "CONF-01-EAP-PLUS-STEMI-HEMODYNAMIC",
+        "CONF-02-EAP-GTN-PLUS-STEMI-UFH",
+        "CONF-11-EAP-PLUS-COPD-OXYGEN-TARGET"
+      ],
+      "repository_status": "DRAFT_REVIEW_ONLY",
+      "linked_references": [
+        {
+          "id": "ALR-EAP-FURO-RATE-RENAL",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "C1_NEW_DRAFT_ALERT_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "CONF-01-EAP-PLUS-STEMI-HEMODYNAMIC",
+          "repo_location": "clinical/references/coexistence-rules.json",
+          "repo_status": "isolated_draft_not_admitted",
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "CONF-02-EAP-GTN-PLUS-STEMI-UFH",
+          "repo_location": "clinical/references/coexistence-rules.json",
+          "repo_status": "isolated_draft_not_admitted",
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "CONF-11-EAP-PLUS-COPD-OXYGEN-TARGET",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        }
+      ],
+      "owner_decision_refs": [],
+      "acceptance_guard_refs": [],
+      "pharmacological_discrepancy_refs": [
+        "DISC-PARACETAMOL-IV-SODIUM-LOAD"
+      ],
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false
+    },
+    {
+      "profile_id": "tx-acute-asthma-exacerbation-adult",
+      "discharge_id": "disch-asthma-exacerbation-adult",
+      "admission_tier": "PROPOSED_NEW_CLINICAL_CONTENT_NOT_ADMITTED",
+      "runtime_allowed_in_pr152": false,
+      "primary_sources": [
+        "GINA 2026",
+        "BTS/SIGN 158"
+      ],
+      "complete_blocks": {
+        "tx": "Descartar anafilaxia primero; O2 SpO2 92-95%; salbutamol + ipratropio 500 µg neb en moderada-grave; prednisolona 40-50 mg × 5-7 d; MgSO4 2 g IV/20 min si grave/refractaria; PROHIBIDO sedar en respiración espontánea.",
+        "discharge": "5 bloques completos: corticoide oral 5-7 d + ICS/ICS-formoterol obligatorio, cámara espaciadora, control 2-7 d, alarma rescate <2-4 h/disnea reposo."
+      },
+      "linked_alerts_and_coexistence": [
+        "CONF-09-ASTHMA-COPD-PLUS-AF-RVR",
+        "CONTRA-ASTHMA-SEDATIVES-AND-NONSELECTIVE-BB",
+        "INTER-STEROIDS-HYPERGLYCEMIA-INSULIN"
+      ],
+      "repository_status": "DRAFT_REVIEW_ONLY",
+      "linked_references": [
+        {
+          "id": "CONF-09-ASTHMA-COPD-PLUS-AF-RVR",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "CONTRA-ASTHMA-SEDATIVES-AND-NONSELECTIVE-BB",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "C1_NEW_DRAFT_ALERT_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "INTER-STEROIDS-HYPERGLYCEMIA-INSULIN",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "C1_NEW_DRAFT_ALERT_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        }
+      ],
+      "owner_decision_refs": [],
+      "acceptance_guard_refs": [],
+      "pharmacological_discrepancy_refs": [],
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false
+    },
+    {
+      "profile_id": "tx-copd-exacerbation-adult",
+      "discharge_id": "disch-copd-exacerbation-adult",
+      "admission_tier": "PROPOSED_NEW_CLINICAL_CONTENT_NOT_ADMITTED",
+      "runtime_allowed_in_pr152": false,
+      "primary_sources": [
+        "GOLD 2026"
+      ],
+      "complete_blocks": {
+        "tx": "O2 Venturi estricto SpO2 88-92%; VNI precoz si pH <=7,35 y PaCO2 >=45; SABA/SAMA; prednisona 40 mg × 5 d; antibiótico 5 d solo si purulencia/3 cardinales o VNI; gasometría a 30-60 min.",
+        "discharge": "5 bloques completos: no aumentar flujo O2 domiciliario por cuenta propia, ciclo 5 d, control 1-2 sem (o 48-72 h), signos de hipercapnia/somnolencia."
+      },
+      "linked_alerts_and_coexistence": [
+        "CONF-09-ASTHMA-COPD-PLUS-AF-RVR",
+        "CONF-11-EAP-PLUS-COPD-OXYGEN-TARGET",
+        "INTER-STEROIDS-HYPERGLYCEMIA-INSULIN"
+      ],
+      "repository_status": "DRAFT_REVIEW_ONLY",
+      "linked_references": [
+        {
+          "id": "CONF-09-ASTHMA-COPD-PLUS-AF-RVR",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "CONF-11-EAP-PLUS-COPD-OXYGEN-TARGET",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "INTER-STEROIDS-HYPERGLYCEMIA-INSULIN",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "C1_NEW_DRAFT_ALERT_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        }
+      ],
+      "owner_decision_refs": [],
+      "acceptance_guard_refs": [],
+      "pharmacological_discrepancy_refs": [],
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false
+    },
+    {
+      "profile_id": "tx-cap-adult",
+      "discharge_id": "disch-cap-outpatient-adult",
+      "admission_tier": "DRAFT_WITH_ATS2025_DURATION_CONFIRMED_NOT_ADMITTED",
+      "runtime_allowed_in_pr152": false,
+      "owner_decision_incorporated": "DEC-CAP-DURATION-ATS2025-01 (ATS 2025: 3–5 d condicionado a estabilidad clínica documentada en NAC adulta inmunocompetente no grave; >=5 d en NAC grave; excluidos inmunodeprimidos y casos complicados).",
+      "primary_sources": [
+        "ATS 2025 CAP (DOI 10.1164/rccm.202507-1692ST)",
+        "ATS/IDSA 2019 CAP",
+        "CIMA 62635"
+      ],
+      "complete_blocks": {
+        "tx": "Estratificar `curb65`/`psi-port`; pauta empírica por comorbilidad/gravedad; sin corticoides en hospitalizada no grave (ATS 2025 fuerte); duración ATS 2025 incorporada.",
+        "discharge": "5 bloques completos: pauta 3-5 d condicionada a estabilidad + control obligado 48-72 h, hidratación, signos de alarma respiratorios/fiebre persistente.",
+        "tx_correction": "Criterios de estabilidad corregidos conforme a ATS 2025 (FC <100, FR <24, necesidad basal de oxígeno; sin ingesta oral)."
+      },
+      "linked_alerts_and_coexistence": [
+        "ALR-ALLERGY-BETALACTAM-R1",
+        "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+        "CONF-12-CAP-PLUS-STEMI-MACROLIDE-P2Y12",
+        "INTER-CEFTRIAXONE-CALCIUM-IV",
+        "INTER-QT-PROLONGING-STACK"
+      ],
+      "repository_status": "DRAFT_REVIEW_ONLY",
+      "linked_references": [
+        {
+          "id": "ALR-ALLERGY-BETALACTAM-R1",
+          "repo_location": "clinical/references/safety-alert-rules-v4.json",
+          "repo_status": "review_only",
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
+        },
+        {
+          "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+          "repo_location": "clinical/references/coexistence-rules.json",
+          "repo_status": "isolated",
+          "gemini_bucket": "B1_CANONICAL_OR_REGISTRY_ANCHORED",
+          "gemini_status": "ISOLATED_PENDING_PRIMARY_EVIDENCE_INGESTION (ver blocker_3_coexistence_primary_evidence)"
+        },
+        {
+          "id": "CONF-12-CAP-PLUS-STEMI-MACROLIDE-P2Y12",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "INTER-CEFTRIAXONE-CALCIUM-IV",
+          "repo_location": "clinical/references/safety-alert-rules-v4.json",
+          "repo_status": "review_only",
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
+        },
+        {
+          "id": "INTER-QT-PROLONGING-STACK",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "B1_CANONICAL_OR_REGISTRY_ANCHORED",
+          "gemini_status": "DRAFT_RULE_LINKED_TO_EXISTING_CALCULATORS_NOT_ACTIVE"
+        }
+      ],
+      "owner_decision_refs": [
+        "DEC-CAP-DURATION-ATS2025-01"
+      ],
+      "acceptance_guard_refs": [],
+      "pharmacological_discrepancy_refs": [],
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "documentary_stability_criteria": {
+        "data": {
+          "source": "ATS 2025 clinical stability table (Table 6 of the guideline), read in the Medscape guideline summary (CC BY 4.0)",
+          "temperature_c": {
+            "operator": "<=",
+            "value": 37.8
+          },
+          "heart_rate_bpm": {
+            "operator": "<",
+            "value": 100
+          },
+          "respiratory_rate_min": {
+            "operator": "<",
+            "value": 24
+          },
+          "systolic_bp_mmhg": {
+            "operator": ">=",
+            "value": 90
+          },
+          "oxygenation": {
+            "spo2_room_air_percent_gte": 90,
+            "or_pao2_room_air_mmhg_gte": 60,
+            "or": "baseline oxygen requirement"
+          },
+          "mental_status": "normal"
+        },
+        "status": "DOCUMENTARY_NOT_WIRED",
+        "repository_correction": "The V3 file used heart rate <= 100, respiratory rate <= 24, no baseline oxygen requirement and an oral-intake criterion that ATS 2025 does not list; corrected on 29/11/2026.",
+        "evaluator": "treatment_decision_resolvers.cap_clinical_stability (not wired)"
+      }
+    },
+    {
+      "profile_id": "tx-atrial-fibrillation-rvr-adult",
+      "discharge_id": "disch-atrial-fibrillation-stable",
+      "admission_tier": "PROPOSED_NEW_CLINICAL_CONTENT_NOT_ADMITTED",
+      "runtime_allowed_in_pr152": false,
+      "primary_sources": [
+        "2024 ESC AF Guidelines (PMID 39210723)",
+        "CIMA 39784/59911"
+      ],
+      "complete_blocks": {
+        "tx": "Cardioversión eléctrica si inestable; estable FEVI >40% BB o calcioantagonista no DHP (guarda Manidón/BB IV + falta FT IV diltiazem ES + CYP3A4 ACOD); FEVI <=40% BB/digoxina (prohibido diltiazem/verapamilo); WPW prohibido frenador AV; `cha2ds2-va`.",
+        "discharge": "5 bloques completos: adherencia a control FC y ACOD sin infradosificar, evitar AINEs, control 1 sem + Cardiología, signos de ictus/hemorragia."
+      },
+      "linked_alerts_and_coexistence": [
+        "CONF-09-ASTHMA-COPD-PLUS-AF-RVR",
+        "CONF-15-SYNCOPE-PLUS-BRADYCARDIA-AF-LONG-QT",
+        "CONTRA-AF-NDHP-CCB-HFrEF-OR-WPW",
+        "DUP-05-VERAPAMIL-BB-AND-MIDAZOLAM-OPIOID-SPLIT"
+      ],
+      "repository_status": "DRAFT_REVIEW_ONLY",
+      "linked_references": [
+        {
+          "id": "CONF-09-ASTHMA-COPD-PLUS-AF-RVR",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "CONF-15-SYNCOPE-PLUS-BRADYCARDIA-AF-LONG-QT",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "CONTRA-AF-NDHP-CCB-HFrEF-OR-WPW",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "C1_NEW_DRAFT_ALERT_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "DUP-05-VERAPAMIL-BB-AND-MIDAZOLAM-OPIOID-SPLIT",
+          "repo_location": "clinical/references/safety-alert-rules-v4.json",
+          "repo_status": "review_only",
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
+        }
+      ],
+      "owner_decision_refs": [],
+      "acceptance_guard_refs": [],
+      "pharmacological_discrepancy_refs": [],
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false
+    },
+    {
+      "profile_id": "tx-renal-colic-and-uti-adult",
+      "discharge_id": "disch-renal-colic-uncomplicated + disch-uncomplicated-cystitis-adult",
+      "admission_tier": "PROPOSED_NEW_CLINICAL_CONTENT_NOT_ADMITTED",
+      "runtime_allowed_in_pr152": false,
+      "primary_sources": [
+        "EAU Urolithiasis 2025/2026",
+        "EAU Urological Infections 2026",
+        "CIMA 84357"
+      ],
+      "complete_blocks": {
+        "tx": "Descartar obstrucción infectada/riñón único/anuria (emergencia urológica); AINE 1.ª línea (respetando DUP-02 ketorolaco); sin antiespasmódicos rutinarios; tamsulosina >5 mm distal máx 4 sem + aviso IFIS; cistitis fosfomicina/nitrofurantoína (CrCl >=30); pielonefritis prohibidas nitrofurantoína/fosfomicina oral/pivmecilinam.",
+        "discharge": "2 plantillas completas de 5 bloques (cólico + cistitis) con emergencia absoluta ante fiebre >=38 °C/anuria/dolor lumbar."
+      },
+      "linked_alerts_and_coexistence": [
+        "CONF-10-RENAL-COLIC-PLUS-URINARY-INFECTION-FEVER",
+        "CONTRA-NITROFURANTOIN-RENAL-PYELO-TERM",
+        "CONTRA-NSAID-HIGH-RISK",
+        "DUP-02-DUAL-NSAID-KETOROLAC-SCOPED"
+      ],
+      "repository_status": "DRAFT_REVIEW_ONLY",
+      "linked_references": [
+        {
+          "id": "CONF-10-RENAL-COLIC-PLUS-URINARY-INFECTION-FEVER",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "CONTRA-NITROFURANTOIN-RENAL-PYELO-TERM",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "C1_NEW_DRAFT_ALERT_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "CONTRA-NSAID-HIGH-RISK",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "C1_NEW_DRAFT_ALERT_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "DUP-02-DUAL-NSAID-KETOROLAC-SCOPED",
+          "repo_location": "clinical/references/safety-alert-rules-v4.json",
+          "repo_status": "review_only",
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
+        }
+      ],
+      "owner_decision_refs": [],
+      "acceptance_guard_refs": [],
+      "pharmacological_discrepancy_refs": [],
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false
+    },
+    {
+      "profile_id": "tx-pulmonary-embolism-dvt-adult",
+      "discharge_id": "disch-low-risk-pe-dvt-outpatient",
+      "admission_tier": "CANONICAL_MODULE_BACKED_DRAFT_TX_NOT_ADMITTED",
+      "runtime_allowed_in_pr152": false,
+      "primary_sources": [
+        "AHA/ACC 2026 Acute PE",
+        "ESC/ERS 2019 PE",
+        "ACVC 2025 Toolkit"
+      ],
+      "complete_blocks": {
+        "tx": "Reutiliza módulo `pulmonary-embolism` + 9 escalas canónicas; no mezclar AHA A–E con ESC; HBPM preferida en elegibles C1–E1 o HNF si CrCl <30/inestable; reperfusión urgente/PERT en alto riesgo; prohibida trombólisis rutinaria en intermedio estable.",
+        "discharge": "5 bloques completos SOLO si `hestia == 0` / `spesi == 0` sin disfunción VD ni sangrado, control 24–72 h."
+      },
+      "linked_alerts_and_coexistence": [
+        "CONF-13-PE-PLUS-ACTIVE-MAJOR-BLEED",
+        "CONF-14-PE-PLUS-SEVERE-RENAL-IMPAIRMENT",
+        "DUP-03-THERAPEUTIC-ANTICOAG-OVERLAP"
+      ],
+      "repository_status": "DRAFT_REVIEW_ONLY",
+      "linked_references": [
+        {
+          "id": "CONF-13-PE-PLUS-ACTIVE-MAJOR-BLEED",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "CONF-14-PE-PLUS-SEVERE-RENAL-IMPAIRMENT",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "DUP-03-THERAPEUTIC-ANTICOAG-OVERLAP",
+          "repo_location": "clinical/references/safety-alert-rules-v4.json",
+          "repo_status": "review_only",
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
+        }
+      ],
+      "owner_decision_refs": [],
+      "acceptance_guard_refs": [],
+      "pharmacological_discrepancy_refs": [],
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false
+    },
+    {
+      "profile_id": "tx-syncope-ed-adult",
+      "discharge_id": "disch-low-risk-syncope-adult",
+      "admission_tier": "PROPOSED_NEW_CLINICAL_CONTENT_NOT_ADMITTED",
+      "runtime_allowed_in_pr152": false,
+      "primary_sources": [
+        "2018 ESC Guidelines on Syncope"
+      ],
+      "complete_blocks": {
+        "tx": "Reutiliza `canadian-syncope` + `qtc-fridericia`; prueba ortostática + ECG 12 derivaciones obligatorios; alto riesgo -> telemetría/ingreso; reflejo/ortostático -> revisión hipotensores/QT + maniobras contrapresión.",
+        "discharge": "5 bloques completos SOLO si bajo riesgo: contrapresión física, grabación vídeo de recurrencia (ESC Clase IIa C) y aviso estricto sobre conducción/maquinaria."
+      },
+      "linked_alerts_and_coexistence": [
+        "CONF-15-SYNCOPE-PLUS-BRADYCARDIA-AF-LONG-QT",
+        "INTER-QT-PROLONGING-STACK"
+      ],
+      "repository_status": "DRAFT_REVIEW_ONLY",
+      "linked_references": [
+        {
+          "id": "CONF-15-SYNCOPE-PLUS-BRADYCARDIA-AF-LONG-QT",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "INTER-QT-PROLONGING-STACK",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "B1_CANONICAL_OR_REGISTRY_ANCHORED",
+          "gemini_status": "DRAFT_RULE_LINKED_TO_EXISTING_CALCULATORS_NOT_ACTIVE"
+        }
+      ],
+      "owner_decision_refs": [],
+      "acceptance_guard_refs": [],
+      "pharmacological_discrepancy_refs": [],
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false
+    },
+    {
+      "profile_id": "tx-ssti-cellulitis-abscess-adult",
+      "discharge_id": "disch-ssti-cellulitis-abscess-adult",
+      "admission_tier": "CANONICAL_MODULE_BACKED_DRAFT_TX_NOT_ADMITTED",
+      "runtime_allowed_in_pr152": false,
+      "primary_sources": [
+        "IDSA SSTI (canonical)",
+        "WSES 2022 / CDC Tetanus (6 editorial incidents preserved in quarantine)",
+        "CIMA 71530"
+      ],
+      "complete_blocks": {
+        "tx": "Reutiliza `soft-tissue-infections` + `lrinec` (no excluye fascitis necrosante); cribado necrosante obligatorio; marcar borde con rotulador; I+D en absceso; alerta piroglutámica si flucloxacilina + paracetamol.",
+        "discharge": "5 bloques completos: control de línea dibujada, elevación, revisión 48 h, alarma por avance rápido/dolor desproporcionado/bullas/fiebre."
+      },
+      "linked_alerts_and_coexistence": [
+        "ALR-ALLERGY-BETALACTAM-R1",
+        "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+        "CONF-16-SSTI-CELLULITIS-PLUS-DIABETES-DKA-OR-FLUCLOX",
+        "DUP-01-PARACETAMOL-IV-STRATIFIED-AND-FLUCLOX-HAGMA"
+      ],
+      "repository_status": "DRAFT_REVIEW_ONLY",
+      "linked_references": [
+        {
+          "id": "ALR-ALLERGY-BETALACTAM-R1",
+          "repo_location": "clinical/references/safety-alert-rules-v4.json",
+          "repo_status": "review_only",
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
+        },
+        {
+          "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+          "repo_location": "clinical/references/coexistence-rules.json",
+          "repo_status": "isolated",
+          "gemini_bucket": "B1_CANONICAL_OR_REGISTRY_ANCHORED",
+          "gemini_status": "ISOLATED_PENDING_PRIMARY_EVIDENCE_INGESTION (ver blocker_3_coexistence_primary_evidence)"
+        },
+        {
+          "id": "CONF-16-SSTI-CELLULITIS-PLUS-DIABETES-DKA-OR-FLUCLOX",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+          "gemini_status": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "id": "DUP-01-PARACETAMOL-IV-STRATIFIED-AND-FLUCLOX-HAGMA",
+          "repo_location": null,
+          "repo_status": null,
+          "gemini_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+          "gemini_status": "REVIEW_ONLY_NOT_RUNTIME"
+        }
+      ],
+      "owner_decision_refs": [],
+      "acceptance_guard_refs": [],
+      "pharmacological_discrepancy_refs": [],
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false
+    },
+    {
+      "profile_id": "tx-pediatric-croup",
+      "discharge_id": "disch-pediatric-croup",
+      "admission_tier": "DRAFT_WITH_CROUP_DECISION_CONFIRMED_NOT_ADMITTED",
+      "runtime_allowed_in_pr152": false,
+      "owner_decision_incorporated": "DEC-PED-CROUP-DEXA-01 (RCH Sept 2024 / NSW ECAT Dic 2023: dexametasona estratificada — tos perruna aislada SIN estridor actual NI antecedente de estridor = SIN corticoides de rutina; leve con antecedente de estridor o moderado = 0,15 mg/kg VO; grave = 0,6 mg/kg máx 12 mg + adrenalina neb + observación >=3–4 h).",
+      "primary_sources": [
+        "RCH Croup Guideline (Sept 2024)",
+        "NSW ECAT Paediatric Croup (Dic 2023)"
+      ],
+      "complete_blocks": {
+        "tx": "Reutiliza `westley-croup`; peso obligatorio separado de edad (A07); calma en brazos sin sedación ni RX rutinaria; pauta estratificada confirmada preservando excepción de tos perruna aislada.",
+        "discharge": "5 bloques completos: acción 24-48 h de dexametasona (o sin corticoides si tos perruna aislada), empeoramiento nocturno 2-3 d, alarma estridor en reposo/tiraje/babeo/decaimiento."
+      },
+      "linked_alerts_and_coexistence": [],
+      "repository_status": "DRAFT_REVIEW_ONLY",
+      "linked_references": [],
+      "owner_decision_refs": [
+        "DEC-PED-CROUP-DEXA-01"
+      ],
+      "acceptance_guard_refs": [
+        "A07_WEIGHT_AGE_SEPARATION"
+      ],
+      "pharmacological_discrepancy_refs": [],
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false
+    }
+  ],
+  "owner_decisions_boundary": {
+    "confirmed_locked_not_activated_in_runtime": [
+      "DEC-ENOX-STEMI-75-RENAL-01",
+      "DEC-CAP-DURATION-ATS2025-01",
+      "DEC-PED-CROUP-DEXA-01",
+      "DEC-COLCHICINE-EU-US-01",
+      "DEC-PED-CROUP-ADR-NEB-01",
+      "DEC-CAP-LEVO-EU-US-01",
+      "DEC-STEMI-TNK-HALFDOSE-75-01"
+    ],
+    "pending_owner_explicit_approval": []
+  },
+  "reference_reconciliation": {
+    "source": "treatment-profile-drafts V2 (Gemini, normalized) checked against clinical/references/coexistence-rules.json and safety-alert-rules-v4.json on 2026-11-29",
+    "unique_references": 29,
+    "in_repo_registries": 13,
+    "absent_from_repo": 16,
+    "activated_by_this_reconciliation": 0,
+    "v2_claims_not_confirmed": [
+      {
+        "id": "CONF-01-EAP-PLUS-STEMI-HEMODYNAMIC",
+        "v2_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+        "finding": "claimed new draft; it already exists in coexistence-rules.json (no duplicate created)"
+      },
+      {
+        "id": "CONF-02-EAP-GTN-PLUS-STEMI-UFH",
+        "v2_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+        "finding": "claimed new draft; it already exists in coexistence-rules.json (no duplicate created)"
+      },
+      {
+        "id": "CONF-03-STEMI-PLUS-CHRONIC-OAC",
+        "v2_bucket": "C2_NEW_DRAFT_COEXISTENCE_NOT_ADMITTED",
+        "finding": "claimed new draft; it already exists in coexistence-rules.json (no duplicate created)"
+      },
+      {
+        "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+        "v2_bucket": "B1_CANONICAL_OR_REGISTRY_ANCHORED",
+        "finding": "claimed canonical anchored; in the repository it is an isolated rule without evidence"
+      },
+      {
+        "id": "INTER-QT-PROLONGING-STACK",
+        "v2_bucket": "B1_CANONICAL_OR_REGISTRY_ANCHORED",
+        "finding": "claimed canonical or registry anchored; absent from both repository registries"
+      },
+      {
+        "id": "DUP-01-PARACETAMOL-IV-STRATIFIED-AND-FLUCLOX-HAGMA",
+        "v2_bucket": "B2_V4_V5_REVIEW_ONLY_NOT_IN_CANON",
+        "finding": "claimed present in the V4/V5 review-only registry; the repository V4 registry has a different identifier"
+      }
+    ],
+    "note": "Normalization of short aliases to full identifiers, owner decision references, guard references and the relocated paracetamol sodium discrepancy are taken from V2; bucket labels are kept only as Gemini claims. No rule was created or activated.",
+    "v3_inconsistencies_resolved_locally": [
+      "V3 lists DEC-COLCHICINE-EU-US-01 among the confirmed decisions; the explicit owner confirmation of 29/11/2026 17:44 UTC now agrees, so colchicine is recorded as confirmed (owner-decisions-2026-11-29.json) and not activated.",
+      "V3 still labels CONF-01, CONF-02 and CONF-03 as new drafts, but they already exist in coexistence-rules.json; no duplicate was created.",
+      "V3 states \"no repository canon active\" for all 29 references, consistent with the repository: none is active."
+    ]
+  },
+  "source_versions": {
+    "v3_file": "treatment-profile-drafts-20261129.json (pack EMERGENCY_JSON_PACK_PR152_20261129.zip)",
+    "sha256": "d4659b9128fb623fb2f72cc4bb09e9d351920538604320edbad28399d23cd450",
+    "manifest_sha256_checked": true
+  }
+}

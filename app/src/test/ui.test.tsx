@@ -1,3 +1,4 @@
+import { setCaseHandoff } from '../lib/caseMemory';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -103,7 +104,8 @@ describe('Drug list & home', () => {
   });
 
   it('Spanish search matches localized name (noradrenalina)', async () => {
-    await renderAt('/drugs?q=noradrenalina', [{ path: '/drugs', element: <DrugList /> }], 'es');
+    setCaseHandoff({ target: 'drugs', query: 'noradrenalina' });
+    await renderAt('/drugs', [{ path: '/drugs', element: <DrugList /> }], 'es');
     expect(await screen.findByTestId('result-count')).toHaveTextContent('1 resultado');
     expect(screen.getByTestId('drug-card-norepinephrine')).toBeInTheDocument();
   });

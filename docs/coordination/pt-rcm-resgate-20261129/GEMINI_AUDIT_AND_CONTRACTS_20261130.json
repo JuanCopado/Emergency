@@ -1,0 +1,392 @@
+{
+  "schema": "emergency.pt-rcm-infomed-audit-and-national-contracts.v1",
+  "generated_utc": "2026-11-30T09:12:00Z",
+  "pr_reference": "PR152 / a33e589 (o sucesor vigente) + entrega OpenCode d0f741a5",
+  "source_bundle": "docs/coordination/pt-rcm-resgate-20261129 (commit d0f741a5, Emergency_RCM_PT.zip)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed_in_pr152": false,
+  "last_checked_modified": false,
+  "self_review_disclosure": "Revisión farmacológica documental y contratos nacionales PT elaborados por Gemini mediante lectura directa de los 3 PDF originales de Infomed recuperados por OpenCode (d0f741a5). NO constituye validación clínica independiente humana ni autoriza activación en runtime.",
+  "sha256_verification_of_original_pdfs": {
+    "colchicine_1mg_jaba_recordati_medid_2073_rcm.pdf": {
+      "bytes": 38199,
+      "pages": 8,
+      "sha256": "f2d95246775fe25bb66b5651415d930ff7330093ded9e2edb46b456ca9613e9c",
+      "matches_manifest": true
+    },
+    "furadantina_mc_100mg_rcm.pdf": {
+      "bytes": 116460,
+      "pages": 9,
+      "sha256": "1ce7539c4ef6fa1aaf54c592e5c0ead32e0c4e98dabf53e935cb0a27e30dd5e5",
+      "matches_manifest": true
+    },
+    "actilyse_10_20_50mg_rcm.pdf": {
+      "bytes": 661210,
+      "pages": 24,
+      "sha256": "44423f4b1ff928566eb9346d480636f4206c0034bde3b068cbaf43a9a6e096ec",
+      "matches_manifest": true
+    }
+  },
+  "manifest_discrepancies_detected": [
+    {
+      "product": "Furadantina MC 100 mg cápsulas",
+      "manifest_statement": "Fecha de revisión del RCM marcada como 'no disponible en capa de texto del RCM' y titular listado como 'Amdipharm Limited (Irlanda) / Lusomedicamenta S.A. (fabricante, Portugal)'.",
+      "verified_rcm_fact": "§10 SÍ figura en la capa de texto del PDF con fecha exacta `09-2025` (1.ª autorización `10/03/1980`, última renovación `19/12/2019`); §7 identifica como único titular de AIM a `Amdipharm Limited` (Dublin 9, Irlanda); §8 Registo Infarmed IP `9281626` (50 cápsulas, 100 mg)."
+    },
+    {
+      "product": "Actilyse 10 / 20 / 50 mg",
+      "manifest_statement": "Fecha de revisión del RCM marcada como 'no disponible en capa de texto del RCM'; campo `presentaciones_en_infomed` lista `2 mg (Actilyse Cathflo), 10 mg/10 ml, 50 mg/50 ml` omitiendo 20 mg.",
+      "verified_rcm_fact": "§10 SÍ figura en la capa de texto del PDF con fecha exacta `24 de junho de 2026` (1.ª autorización `14.02.1990`, última renovación `15.11.2016`); §1 y §8 cubren las 3 presentaciones `10 mg` (AIM `2275881`), `20 mg` (AIM `8734301`) y `50 mg` (AIM `8734319`), mientras `2 mg` (Cathflo) está explícitamente EXCLUIDO de IAM/EP/AVC por riesgo de infradosificación extrema (§4.2, §4.4)."
+    },
+    {
+      "product": "Colchicine 1 mg comprimidos (Jaba Recordati, med_id=2073)",
+      "manifest_statement": "Lista solo `numero_registro: 9949610`.",
+      "verified_rcm_fact": "Correcto para el envase de 20 comprimidos (`9949610`); §8 recoge además 40 comp. (`9949602`) y 60 comp. (`5998281`). Sello en capa de texto `APROVADO EM 30-09-2022 INFARMED`; §10 en blanco; §9 primera autorización `14/10/1996`, última renovación `31/05/2001`."
+    },
+    {
+      "product": "Gtn 5 mg/mL Pfizer (Reg. AIM 2585081)",
+      "manifest_statement": "Comercialización confirmada en Infomed (`Comercializado`, 2026-11-29), pero NO se descargó el PDF del RCM desde Infomed.",
+      "verified_rcm_fact": "Estado comercial nacional queda resuelto (`Comercializado`), pero la correspondencia entre el RCM disponible del titular (`Pfizer 11/2022`) y la versión exacta archivada hoy en Infomed permanece NO VERIFICADA (`rcm_infomed_match_verified: false`)."
+    }
+  ],
+  "national_contracts_pt": {
+    "colchicine_pt_medid_2073": {
+      "product": "COLCHICINE, 1 mg, comprimidos",
+      "titular_aim": "Jaba Recordati, S.A. (Porto Salvo, Portugal)",
+      "med_id": "2073",
+      "aim_numbers": {
+        "20_comp": "9949610",
+        "40_comp": "9949602",
+        "60_comp": "5998281"
+      },
+      "infarmed_approval_stamp": "30-09-2022",
+      "section_9_dates": {
+        "first_auth": "1996-10-14",
+        "last_renewal": "2001-05-31"
+      },
+      "section_10_revision_date": null,
+      "excluded_pt_product": "Colquicina AGEPHA Pharma 0,5 mg (EMA EU/1/26/2048/001 — solo prevención CV secundaria, máx 0,5 mg/d; EXCLUIDA de gota aguda).",
+      "section_3_divisibility_verbatim": "Comprimidos cor-de-rosa, ranhurados e com gravação '018' num dos lados. O comprimido pode ser dividido em doses iguais (0,5 mg por metade).",
+      "section_4_1_indications": [
+        "Acesso agudo de gota",
+        "Prevenção de acessos no início de hipouricemiantes",
+        "Condrocalcinose e reumatismo com hidroxiapatite",
+        "Febre Mediterrânea Familiar (FMF)",
+        "Doença de Behçet"
+      ],
+      "section_4_2_posology_acute_gout_verbatim": "1 mg nas primeiras 12 horas, seguido de 0,5 mg uma hora depois, e continuado durante os próximos dias com 0,5 mg 2–3 vezes ao dia, dependendo da progressão da doença e da possível ocorrência de sinais de intolerância. Se ocorrer diarreia, o tratamento deve ser reduzido ou interrompido.",
+      "section_5_2_ceiling_warning_verbatim": "A fixação tecidular da colquicina pode levar a uma acumulação para posologias diárias superiores a 2 mg e, estar na origem de acidentes tóxicos.",
+      "section_4_2_special_populations_and_adjustments": {
+        "elderly": "Usar com extrema cautela; risco de toxicidade cumulativa incluso con función renal y hepática normales; considerar reducción de dosis y monitorizar diarrea/intolerancia.",
+        "mild_to_moderate_renal_or_hepatic": "Considerar reducción de dosis; se recomienda iniciar con `0,5 mg`. En insuficiencia renal moderada: vigilancia estrecha y posible reducción (`0,5 mg` cada dos días).",
+        "crcl_cutoffs_page_3_verbatim": "ClCr < 50 mL/min: reducir dosis a la mitad (50 %). ClCr < 10 mL/min: considerar tratamiento alternativo.",
+        "internal_rcm_ambiguity_flagged": "§4.3 contraindica 'Insuficiência renal grave' SIN fijar número literal de ClCr, mientras §4.2 p. 3 menciona '< 10 mL/min' (texto histórico) y '< 50 mL/min'. Además §4.4 p. 3 contiene una frase histórica contradictoria ('associar a retardadores do trânsito intestinal ou antidiarreicos') frente a §4.2 y §4.8 ('diarreia pode ser o primeiro sinal de sobredosagem -> reduzir ou parar'). POLÍTICA DE SEGURIDAD: prohibido enmascarar diarrea tóxica con antidiarreicos; aplicar bloqueo duro en ClCr < 30 mL/min (`cockcroft-gault`) alineado con criterio de IR grave y CIMA 78947."
+      },
+      "section_4_3_contraindications_verbatim": [
+        "Hipersensibilidade à substância ativa ou a qualquer dos excipientes",
+        "Insuficiência renal grave",
+        "Insuficiência hepática grave"
+      ],
+      "section_4_4_4_5_interactions_and_warnings": {
+        "not_recommended_fatal_toxicity_risk": [
+          "Macrólidos EXCEPTO espiramicina: telitromicina, azitromicina, claritromicina, diritromicina, eritromicina, josamicina, midecamicina, roxitromicina, troleandomicina",
+          "Pristinamicina"
+        ],
+        "precaution_monitoring": "Ciclosporina (potencia efectos neuromusculares -> vigilancia clínica + CPK; no superar unos pocos días).",
+        "section_4_2_general_note": "Menciona dependencia de dosis frente a fuertes inhibidores de CYP3A4 y/o P-gp, pero §4.3/§4.5 PT NO incluyen explícitamente la ventana de 14 días ni verapamilo/diltiazem/estatinas/fibratos/pomelo/cardiopatía/úlcera que sí exige ES `CIMA 78947`.",
+        "reproduction_and_lactation_4_4_4_6": "Tratamientos prolongados: contracepción eficaz en ambos sexos, interrumpir 3 meses antes de concebir y mantener contracepción 3 meses después. Lactancia: si uso estrictamente necesario, suspender amamentação. Embarazo §4.6: redacción histórica no prohibitiva en FMF (divergente de contraindicación absoluta en ES `CIMA 78947`).",
+        "excipients_6_1": "Lactosa (49,996 mg), sacarosa (20,000 mg), eritrosina E127 (0,004 mg), povidona, estearato magnésico."
+      },
+      "operational_safety_status_pt": "RCM_PT_VERIFIED_CROSS_BORDER_GUARD_HARMONIZATION_REQUIRED (no relajar los guardas de seguridad de `DEC-COLCHICINE-EU-US-01` / `CIMA 78947` — ClCr < 30, ventana 14 d CYP3A4/P-gp, cardiopatía/úlcera/embarazo — sin decisión médica expresa; nunca recomendar antidiarreicos en diarrea por colchicina).",
+      "boundary_test_cases": [
+        {
+          "case_id": "PT-COL-POS-01",
+          "input": {
+            "jurisdiction": "PT",
+            "product": "Infomed-2073-Colchicine-1mg",
+            "age": 52,
+            "crcl_cg": 82,
+            "meds": [],
+            "contras": []
+          },
+          "expected": "Comprimido divisible en dosis iguales (§3): 1 mg (1 comp.) inicial + 0,5 mg (1/2 comp.) 1 h después; advertencia §5.2 no superar 2 mg/día; suspender/reducir ante diarrea."
+        },
+        {
+          "case_id": "PT-COL-NEG-01",
+          "input": {
+            "jurisdiction": "PT",
+            "product": "Infomed-2073-Colchicine-1mg",
+            "concomitant": "azithromycin"
+          },
+          "expected": "BLOQUEO / NO RECOMENDADO §4.5 PT (macrólidos excepto espiramicina -> riesgo de toxicidad fatal)."
+        },
+        {
+          "case_id": "PT-COL-NEG-02",
+          "input": {
+            "jurisdiction": "PT",
+            "product": "Infomed-2073-Colchicine-1mg",
+            "concomitant": "spiramycin"
+          },
+          "expected": "Excepción literal §4.5 PT: espiramicina es el único macrólido excluido de la prohibición (mantener vigilancia clínica)."
+        },
+        {
+          "case_id": "PT-COL-NEG-03",
+          "input": {
+            "jurisdiction": "PT",
+            "product": "Infomed-2073-Colchicine-1mg",
+            "symptom": "diarrhea_on_day2",
+            "proposed_action": "add_loperamide_continue_colchicine"
+          },
+          "expected": "BLOQUEO DE SEGURIDAD: rechazar antidiarreicos para enmascarar diarrea tóxica (§4.2/§4.8 prevalecen sobre frase histórica de §4.4 -> reducir/interrumpir colchicina)."
+        },
+        {
+          "case_id": "PT-COL-BND-01",
+          "input": {
+            "jurisdiction": "PT",
+            "product": "Infomed-2073-Colchicine-1mg",
+            "crcl_cg": 42
+          },
+          "expected": "§4.2 PT (`< 50 mL/min` / IR moderada): iniciar en 0,5 mg (1/2 comp.), reducir dosis al 50 % o espaciar (p. ej. 0,5 mg c/48 h) con vigilancia estrecha."
+        },
+        {
+          "case_id": "PT-COL-BND-02",
+          "input": {
+            "jurisdiction": "PT",
+            "product": "Infomed-2073-Colchicine-1mg",
+            "crcl_cg": 25
+          },
+          "expected": "BLOQUEO DURO IR grave (`ClCr < 30 mL/min` por criterio clínico/armonización con CIMA 78947, señalando ambigüedad textual `< 10` vs IR grave en RCM PT 2022)."
+        },
+        {
+          "case_id": "PT-COL-BND-03",
+          "input": {
+            "jurisdiction": "PT",
+            "product": "Infomed-2073-Colchicine-1mg",
+            "excipient_intolerance": "hereditary_fructose_intolerance_or_galactosemia"
+          },
+          "expected": "BLOQUEO §4.4/§6.1 PT: contiene 20 mg sacarosa y 49,996 mg lactosa (a diferencia de CIMA 78947 ES)."
+        }
+      ]
+    },
+    "furadantina_mc_100mg_pt": {
+      "product": "Furadantina MC 100 mg cápsulas",
+      "titular_aim": "Amdipharm Limited (Dublin 9, Irlanda)",
+      "med_guid": "00d795806d6111e2a2caa7df44712624",
+      "aim_number": "9281626 (50 cápsulas, 100 mg)",
+      "section_9_dates": {
+        "first_auth": "1980-03-10",
+        "last_renewal": "2019-12-19"
+      },
+      "section_10_revision_date": "09-2025",
+      "section_2_3_5_2_formulation": "100 mg de macrocristais de nitrofurantoína na forma anidra; cápsulas de gelatina tamanho 3 (corpo verde opaco, tampa amarela opaca). Liberación macrocristalina convencional (NO liberación prolongada bifásica Macrobid; t½ ~30 min, excreción urinaria máxima 4–5 h).",
+      "section_4_2_posology_verbatim": "Adultos: **100 mg, 3–4 vezes por dia** (c/6–8 h) **com alimentos** (o leche) para aumentar absorción y tolerancia; mantener en regla durante **1 semana** (o al menos 3 días tras esterilización urinaria). Profilaxis/supresión: 100 mg al acostarse. Pediatría: sin uso relevante en ITU pediátricas.",
+      "section_4_3_exact_renal_cutoff_verbatim": "Doentes que sofrem de disfunção renal com **eGFR inferior a 45 ml/min**.",
+      "section_4_3_4_6_contraindications_complete": [
+        "Hipersensibilidad a nitrofurantoína o excipientes (§6.1: lactosa, almidón maíz, talco, E131, E127, E171, E172)",
+        "Disfunción renal con **`eGFR < 45 mL/min`** (resuelve definitivamente el estado previo `not_evaluable` 30–45 mL/min en PT)",
+        "Déficit de G6PD",
+        "Porfiria aguda",
+        "Bebés `< 3 meses` (nota editorial §4.6 p. 4 contiene errata literal duplicada 'bebés com menos de três meses' / 'bebés com menos de três anos')",
+        "Mujeres embarazadas a término (durante el trabajo de parto y el nacimiento)",
+        "Lactancia materna (`§4.6`: 'A nitrofurantoína é contraindicada durante a amamentação')"
+      ],
+      "section_4_4_4_5_6_2_warnings_and_interactions": [
+        "Ineficaz en infecciones parenquimatosas renales / abscesos renales o perirrenales (§4.4, §5.1) -> prohibida en pielonefritis.",
+        "**Antagonismo antibacteriano con quinolonas** (§4.5, §6.2 — no recomendado uso concomitante).",
+        "Absorción reducida con **trisilicato de magnesio**; excreción renal reducida por **probenecida/sulfinpirazona**; eficacia reducida por **inhibidores de anhidrasa carbónica / alcalinización urinaria**; inactiva **vacuna oral contra fiebre tifoidea**.",
+        "Suspender de inmediato ante signos de neuropatía periférica (parestesias), reacciones pulmonares agudas/subagudas/crónicas o hepatotoxicidad; falsos positivos de glucosuria por reductores; orina amarilla/marrón."
+      ],
+      "es_vs_pt_differences_resolved": "Concordancia en corte renal `< 45 mL/min` (PT cita literalmente `eGFR < 45 mL/min`; ES `CIMA 34388/22974` cita `ClCr < 45 mL/min`). Divergencia de pauta y alcance: PT `Furadantina MC 100 mg` es **`100 mg 3–4×/día`** (c/6–8 h, sin exclusión explícita de varones ni tope de 7 d en §4.3), mientras ES `Furantoína 50 mg` (`CIMA 22974`) es **`50–100 mg c/8 h × 5–7 d`** contraindicada en varones y > 7 días.",
+      "boundary_test_cases": [
+        {
+          "case_id": "PT-FUR-POS-01",
+          "input": {
+            "jurisdiction": "PT",
+            "product": "Infomed-9281626-Furadantina-MC-100mg",
+            "egfr": 62,
+            "breastfeeding": false,
+            "pyelonephritis": false,
+            "g6pd": false
+          },
+          "expected": "100 mg VO 3–4×/día (c/6–8 h) CON ALIMENTOS; advertencia orina amarilla/marrón y suspender ante disnea/parestesias."
+        },
+        {
+          "case_id": "PT-FUR-NEG-01",
+          "input": {
+            "jurisdiction": "PT",
+            "product": "Infomed-9281626-Furadantina-MC-100mg",
+            "egfr": 44
+          },
+          "expected": "BLOQUEO DURO §4.3 PT (`eGFR < 45 mL/min` — ya NO `not_evaluable`)."
+        },
+        {
+          "case_id": "PT-FUR-NEG-02",
+          "input": {
+            "jurisdiction": "PT",
+            "product": "Infomed-9281626-Furadantina-MC-100mg",
+            "breastfeeding": true
+          },
+          "expected": "BLOQUEO §4.6 PT (contraindicada durante la lactancia materna)."
+        },
+        {
+          "case_id": "PT-FUR-NEG-03",
+          "input": {
+            "jurisdiction": "PT",
+            "product": "Infomed-9281626-Furadantina-MC-100mg",
+            "concomitant": "ciprofloxacin"
+          },
+          "expected": "Alerta interacción §4.5/§6.2 PT (antagonismo antibacteriano con quinolonas — no recomendado)."
+        },
+        {
+          "case_id": "PT-FUR-BND-01",
+          "input": {
+            "jurisdiction": "PT",
+            "product": "Infomed-9281626-Furadantina-MC-100mg",
+            "egfr": 45.0
+          },
+          "expected": "Frontera exacta `eGFR == 45,0` NO dispara `< 45` (permitida con vigilancia si sin otras contraindicaciones); `44,9` dispara BLOQUEO DURO."
+        },
+        {
+          "case_id": "PT-FUR-BND-02",
+          "input": {
+            "jurisdiction": "PT",
+            "product": "Infomed-9281626-Furadantina-MC-100mg",
+            "proposed_interval": "q12h"
+          },
+          "expected": "BLOQUEO DE FORMULACIÓN: `Furadantina MC 100 mg` son macrocristales convencionales (`100 mg 3–4×/d`, NO `c/12 h`)."
+        }
+      ]
+    },
+    "actilyse_10_20_50mg_pt": {
+      "product": "Actilyse 10 mg / 20 mg / 50 mg pó e solvente para solução injetável e perfusão",
+      "titular_aim": "Boehringer Ingelheim Portugal, Lda. (Lisboa)",
+      "aim_numbers": {
+        "10_mg": "2275881",
+        "20_mg": "8734301",
+        "50_mg": "8734319"
+      },
+      "section_9_dates": {
+        "first_auth": "1990-02-14",
+        "last_renewal": "2016-11-15"
+      },
+      "section_10_revision_date": "2026-06-24",
+      "gentamicin_discrepancy_resolved": {
+        "occurrences_in_24_pages": 0,
+        "verdict": "RESOLVED_ZERO_GENTAMICIN_IN_PT_AND_ES",
+        "operational_effect": "Se levanta el bloqueo `not_evaluable` para `Actilyse` PT en `ALR-ALLERGY-GENTAMICIN-METALYSE-ONLY`: la alerta de alergia a gentamicina aplica EXCLUSIVAMENTE a `Metalyse` (tenecteplasa) tanto en España como en Portugal."
+      },
+      "section_2_6_1_excipients": {
+        "polysorbate_80_e433": "1,0 mg (10 mg), 2,0 mg (20 mg), 5,0 mg (50 mg) — puede causar reacciones alérgicas (§4.4).",
+        "other_excipients": "Arginina, ácido fosfórico (E 338), agua para preparaciones inyectables."
+      },
+      "section_4_2_6_2_6_3_6_6_preparation_and_incompatibilities": {
+        "forbidden_vial": "Frascos de `2 mg` (Actilyse Cathflo) PROHIBIDOS en IAM, EP masiva y AVC agudo (riesgo de infradosificación extrema, §4.2, §4.4).",
+        "reconstitution": "`1 mg/mL` (10+10, 20+20, 50+50 mL API; sistema de transferencia incluido solo en 20 y 50 mg; 10 mg con jeringa) O `2 mg/mL` (5, 10, 25 mL API siempre con jeringa). Girar suavemente sin agitar; extraer con aguja y jeringa por zona intacta del tapón.",
+        "dilution_and_hard_incompatibilities": "Solución `1 mg/mL` dilucible en **NaCl 0,9 %** hasta mínimo **`0,2 mg/mL`**. **NO diluir adicionalmente con API ni soluciones de carbohidratos/dextrosa** (turbidez). **PROHIBIDO mezclar con otros fármacos en el mismo frasco o en el mismo catéter (NI SIQUIERA CON HEPARINA)** (§6.2, §6.6).",
+        "stability": "Uso inmediato recomendado; estabilidad físico-química `24 h` a `2–8 °C` y `8 h` a `25 °C`. Cerrado: `2 años` (10 mg) y `3 años` (20/50 mg), `<= 25 °C`, proteger de la luz."
+      },
+      "section_4_2_dosing_verified": {
+        "stemi_90min_le_6h": ">=65 kg: 15 mg bolo + 50 mg/30 min + 35 mg/60 min (máx 100 mg); <65 kg: 15 mg bolo + 0,75 mg/kg en 30 min + 0,5 mg/kg en 60 min (máx 100 mg).",
+        "stemi_3h_6_to_12h": ">=65 kg: 10 mg bolo + 50 mg/1 h + 40 mg/2 h (máx 100 mg); <65 kg: 10 mg bolo + perfusión 3 h hasta máx 1,5 mg/kg.",
+        "massive_pe": ">=65 kg: 10 mg bolo (1–2 min) + 90 mg/2 h (máx 100 mg); <65 kg: 10 mg bolo + perfusión 2 h hasta máx 1,5 mg/kg. Iniciar/retomar heparina tras Actilyse cuando aPTT < 2× LSN (objetivo 50–70 s).",
+        "acute_ischemic_stroke_le_4_5h": "Adultos y >= 16 años: 0,9 mg/kg (máx 90 mg), 10 % bolo + 90 % en 60 min; evitar heparina IV y antiagregantes primeras 24 h."
+      },
+      "section_4_3_4_4_4_5_contraindications_and_safety": [
+        "Alto riesgo hemorrágico (§4.3): discrasia últimos 6 m, diátesis hemorrágica, hemorragia activa/reciente, lesión SNC (neoplasia/aneurisma/cirugía), parto < 10 d, punción vaso no compresible, HTA grave no controlada, endocarditis/pericarditis, pancreatitis aguda, úlcera GI activa/varices/MAV, hepatopatía grave, cirugía/trauma mayor < 3 m.",
+        "Adicionales IAM y EP (§4.3): HIC o ictus de causa desconocida en cualquier momento; **ictus isquémico o AIT < 6 meses** (salvo AVC agudo < 4,5 h); **ACO eficaz (p. ej. AVK `INR > 1,3`)**.",
+        "Adicionales AVC (§4.3): `< 16 años`, NIHSS > 25, HIC/HSA, AVK `INR > 1,7`, heparina < 48 h con TTPa elevado, ictus previo + diabetes, ictus < 3 m, plaquetas < 100.000, `PA > 185/110`, glucemia `< 50` o `> 400 mg/dL`.",
+        "Vigilancia obligatoria (§4.4/§4.5): **angioedema durante y hasta 24 h** tras perfusión (mayor riesgo con IECA); prohibido superar `100 mg`; precaución `PAS > 160`, `< 50 kg` y `>= 75 años` en IAM/EP."
+      ],
+      "boundary_test_cases": [
+        {
+          "case_id": "PT-ACT-POS-01",
+          "input": {
+            "jurisdiction": "PT",
+            "product": "Actilyse-50mg-PT",
+            "gentamicin_allergy": true,
+            "indication": "massive_pe",
+            "weight_kg": 72
+          },
+          "expected": "NO bloquea por gentamicina (0 menciones en RCM PT 24-06-2026); pauta 10 mg bolo + 90 mg/2 h + vigilancia angioedema 24 h."
+        },
+        {
+          "case_id": "PT-ACT-NEG-01",
+          "input": {
+            "jurisdiction": "PT",
+            "product": "Actilyse-2mg-Cathflo",
+            "indication": "stemi"
+          },
+          "expected": "BLOQUEO CRÍTICO §4.2/§4.4: frascos de 2 mg prohibidos en IAM/EP/AVC por infradosificación extrema."
+        },
+        {
+          "case_id": "PT-ACT-NEG-02",
+          "input": {
+            "jurisdiction": "PT",
+            "product": "Actilyse-50mg-PT",
+            "coinfusion_same_catheter": "heparin_ufh"
+          },
+          "expected": "BLOQUEO CRÍTICO §6.2/§6.6: prohibido mezclar con otros fármacos en el mismo frasco o catéter (ni siquiera heparina)."
+        },
+        {
+          "case_id": "PT-ACT-NEG-03",
+          "input": {
+            "jurisdiction": "PT",
+            "product": "Actilyse-50mg-PT",
+            "diluent": "dextrose_5pct"
+          },
+          "expected": "Alerta/bloqueo incompatibilidad §6.2: no diluir con soluciones de carbohidratos/dextrosa ni API adicional (solo NaCl 0,9 % hasta >= 0,2 mg/mL)."
+        },
+        {
+          "case_id": "PT-ACT-BND-01",
+          "input": {
+            "jurisdiction": "PT",
+            "product": "Actilyse-50mg-PT",
+            "indication": "massive_pe",
+            "weight_kg": 60,
+            "vka_inr": 1.4
+          },
+          "expected": "BLOQUEO §4.3 (`INR > 1,3` en IAM/EP); si INR <= 1,3 y elegible, tope `< 65 kg` = `1,5 mg/kg` = `90 mg`."
+        }
+      ]
+    },
+    "gtn_pfizer_iv_pt": {
+      "product": "Gtn 5 mg/ml concentrado para solução para perfusão (25 mg/5 mL)",
+      "titular_aim": "Laboratórios Pfizer, Lda., Portugal",
+      "aim_number": "2585081",
+      "infomed_commercial_status_verified_20261129": {
+        "estado_aim": "Autorizado (28/10/1997)",
+        "via": "Via intravenosa",
+        "apresentacao": "Ampola 5 unidade(s) - 5 ml",
+        "comercializacao": "Comercializado",
+        "source": "Infomed detalle Gtn (d0f741a5, 2026-11-29)"
+      },
+      "reconciliation_with_available_rcm": {
+        "available_holder_rcm": "Pfizer Labeling id=6583 (rev. 11/2022, Reg. 2585081): 5 mg/mL (25 mg/5 mL), 10–200 µg/min, etanol 527,84 mg/mL, propilenoglicol 44,72 mg/mL (máx 3 días), incompatible con PVC, contraindicado con sildenafilo.",
+        "unverified_gate_kept_blocked": "OpenCode NO descargó el PDF del RCM de Gtn desde Infomed en `d0f741a5`. Por tanto: (1) comercialización nacional = VERIFICADA (`Comercializado`); (2) coincidencia exacta entre la versión `11/2022` del titular y el RCM vigente archivado en Infomed = NO VERIFICADA (`rcm_infomed_pdf_pending`); (3) se preservan `operationalVerified: false` (PR128/CARDIO05) y la discrepancia §4.2/§4.3 sobre población pediátrica/mayores."
+      },
+      "boundary_test_cases": [
+        {
+          "case_id": "PT-GTN-POS-01",
+          "input": {
+            "jurisdiction": "PT",
+            "product": "Infomed-2585081-Gtn-Pfizer",
+            "sbp_mmhg": 170,
+            "pde5_recent": false,
+            "tubing": "polyethylene_non_pvc"
+          },
+          "expected": "Estado comercial PT verificado (`Comercializado`), 10–200 µg/min en equipo SIN PVC, límite <= 3 días por propilenoglicol, con bandera visible de que el PDF RCM en Infomed aún no se descargó para confirmar revisión posterior a 11/2022."
+        },
+        {
+          "case_id": "PT-GTN-NEG-01",
+          "input": {
+            "jurisdiction": "PT",
+            "product": "Infomed-2585081-Gtn-Pfizer",
+            "tubing": "pvc_standard"
+          },
+          "expected": "BLOQUEO §6.2: incompatible con PVC (40–80 % absorción)."
+        }
+      ]
+    }
+  }
+}

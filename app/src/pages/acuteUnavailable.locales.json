@@ -1,0 +1,6 @@
+{
+  "es": { "title": "Medicación urgente no disponible ahora", "body": "No se pudo cargar el catálogo de esta pantalla. Sigue disponible la calculadora de perfusiones y las fichas de fármacos.", "calculator": "Calculadora de perfusiones", "drugs": "Fichas de fármacos", "detail": "Detalle técnico" },
+  "en": { "title": "Urgent medication is unavailable right now", "body": "The catalogue for this screen could not be loaded. The infusion calculator and the drug sheets remain available.", "calculator": "Infusion calculator", "drugs": "Drug sheets", "detail": "Technical detail" },
+  "pt": { "title": "Medicação urgente indisponível neste momento", "body": "Não foi possível carregar o catálogo deste ecrã. A calculadora de perfusões e as fichas de fármacos continuam disponíveis.", "calculator": "Calculadora de perfusões", "drugs": "Fichas de fármacos", "detail": "Detalhe técnico" },
+  "zh": { "title": "紧急用药目前不可用", "body": "无法加载此页面的目录。输注计算器和药物资料仍可使用。", "calculator": "输注计算器", "drugs": "药物资料", "detail": "技术详情" }
+}

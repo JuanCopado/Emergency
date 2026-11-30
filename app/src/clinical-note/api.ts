@@ -1,4 +1,4 @@
-import type { ClinicalNotePayload, DiagnosticApiResponse, InterpretationFields, PreparedUpload, TherapeuticConfirmations, TherapeuticPlan, TherapeuticReview, TherapyCatalogEntry, TherapyContext, TherapyIssue, TherapySelection } from './types';
+import type { ClinicalNotePayload, DiagnosticApiResponse, InterpretationFields, PreparedUpload, TherapeuticConfirmations, TherapeuticPlan, TherapeuticReview, TherapyCatalogEntry, TherapyContext, TherapyIssue, TherapySelection, TherapeuticFlowRequest, TherapeuticFlowResponse, TherapeuticFlow, TestReportReference, TestCalculatorId, TestCalculationCandidate, ReviewedTestValues, ReviewedTestResult } from './types';
 import { localRevisionHeaders } from '../lib/individualTransport';
 
 const API_BASE=(import.meta.env.VITE_CLINICAL_NOTE_API_BASE ?? '').replace(/\/$/,'');
@@ -127,6 +127,25 @@ export async function validateTherapeuticPlan(note: ClinicalNotePayload, confirm
     '/api/clinical-note/therapy/validate', { note, confirmations });
 }
 
+export async function generateTherapeuticFlow(request:TherapeuticFlowRequest){
+  return postJson<TherapeuticFlowResponse>('/api/clinical-note/therapy/flow',request);
+}
+
+export async function previewTherapeuticFlow(note:ClinicalNotePayload){
+  return postJson<{blocked:boolean;reviewed:boolean;issues:TherapyIssue[];sections:{title:string;lines:string[]}[];text:string;current_source_updates?:TherapeuticFlow['source_updates']}>(
+    '/api/clinical-note/therapy/preview',{note});
+}
+
+export async function prepareTestCalculation(note:ClinicalNotePayload,report:TestReportReference,calculator:TestCalculatorId='anion-gap'){
+  return postJson<{blocked:boolean;issues:TherapyIssue[];candidate:TestCalculationCandidate|null}>(
+    '/api/clinical-note/therapy/tests/prepare',{note,report,calculator});
+}
+
+export async function calculateReviewedTest(note:ClinicalNotePayload,candidate:TestCalculationCandidate,review:{confirmed:true;values?:ReviewedTestValues}){
+  return postJson<{blocked:boolean;issues:TherapyIssue[];result:ReviewedTestResult|null;note:ClinicalNotePayload|null}>(
+    '/api/clinical-note/therapy/tests/calculate',{note,candidate,review});
+}
+
 function base64ToBlob(content:string,mime:string){
   const binary=atob(content);
   const bytes=new Uint8Array(binary.length);
@@ -134,8 +153,16 @@ function base64ToBlob(content:string,mime:string){
   return new Blob([bytes],{type:mime});
 }
 
-export async function exportClinicalNote(note:ClinicalNotePayload,format:'docx'|'pdf'|'json'){
-  const result=await postJson<{filename:string;mime_type:string;content_base64:string}>('/api/clinical-note/export',{note,format});
+export type DischargeTemplate={template_id:string;label:string;module_ids:string[];suggested:boolean;excluded_line_ids:string[];
+  lines:{line_id:string;field:'instructions'|'follow_up'|'warning_signs';text:string;evidence_path:string}[]};
+export async function getDischargeTemplates(language:'es'|'en'|'pt'|'zh',moduleId:string|null){
+  return postJson<{templates:DischargeTemplate[]}>('/api/clinical-note/discharge/templates',{language,...(moduleId?{module_id:moduleId}:{})});
+}
+
+export type ExportDocument='full'|'professional'|'patient';
+export async function exportClinicalNote(note:ClinicalNotePayload,format:'docx'|'pdf'|'json',document:ExportDocument='full'){
+  const body=document==='full'?{note,format}:{note,format,document};
+  const result=await postJson<{filename:string;mime_type:string;content_base64:string}>('/api/clinical-note/export',body);
   return {filename:result.filename,blob:base64ToBlob(result.content_base64,result.mime_type)};
 }
 
@@ -144,4 +171,11 @@ export function downloadBlob(filename:string,blob:Blob){
   const a=document.createElement('a');
   a.href=url;a.download=filename;a.click();
   setTimeout(()=>URL.revokeObjectURL(url),0);
+}
+
+export type GuidelineLifecycle={schema:string;monitoring:{automatic_monitor_active:boolean;state:string;documented_checks:{last_global_review:string|null;latest_module_check:string|null}};
+  events:unknown[];pending_review_events:unknown[];dependencies:{source_id:string;current_status:string;affected_modules:string[];affected_rules:string[]}[];
+  clinical_content_mutated:boolean;last_checked_mutated:boolean};
+export async function getGuidelineLifecycle(language:'es'|'en'|'pt'|'zh'){
+  return postJson<GuidelineLifecycle>('/api/clinical-note/guidelines/lifecycle',{language});
 }
