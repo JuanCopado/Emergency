@@ -34,7 +34,8 @@ try {
           const visible = el => !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
           const controls = [...document.querySelectorAll('input, select, textarea, button')].filter(visible);
           const unnamed = controls.filter(el => !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby') && !el.labels?.length && !(el.innerText || '').trim() && !el.getAttribute('title')).length;
-          const small = [...document.querySelectorAll('button,a[href],select')].filter(visible).filter(el => {
+          // WCAG 2.5.8: the skip link is visually hidden until focused, and a link inside a sentence is exempt (inline).
+          const small = [...document.querySelectorAll('button,a[href],select')].filter(visible).filter(el => !el.classList.contains('sr-only') && !(el.tagName === 'A' && el.closest('p'))).filter(el => {
             const b = el.getBoundingClientRect(); return b.width < 24 || b.height < 24;
           }).length;
           return { lang: document.documentElement.lang, dir: document.documentElement.dir, over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
