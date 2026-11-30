@@ -1,0 +1,103 @@
+{
+  "schema": "emergency.p1-batch7-new-clinical-alerts-non-duplicated.v1",
+  "generated_utc": "2026-11-30T21:38:00Z",
+  "pr_reference": "PR157 (P1 Batch 7)",
+  "runtime_allowed": false,
+  "new_rule_activations_authorized": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "alerts": [
+    {
+      "alert_id": "ALR-FN-60MIN-DOOR-TO-NEEDLE-NO-RECTAL-EXAM-CEFEPIME-NEUROTOX",
+      "category": "oncologic_sepsis_and_neurotoxicity",
+      "profiles": [
+        "tx-oncologic-emergencies-febrile-neutropenia-and-tls-adult"
+      ],
+      "sources": [
+        "IDSA-ASCO-ESMO-FEBRILE-NEUTROPENIA",
+        "CIMA-72751"
+      ],
+      "rule_es": "Neutropenia febril: antibiótico IV antipseudomónico en <= 60 min sin esperar hemograma si quimioterapia reciente + fiebre; prohibido tacto rectal; ajustar mantenimiento de cefepima por función renal para prevenir neurotoxicidad/estatus no convulsivo."
+    },
+    {
+      "alert_id": "ALR-RASBURICASE-G6PD-AND-ICE-SAMPLE",
+      "category": "pharmacogenetics_and_preanalytical_tls",
+      "profiles": [
+        "tx-oncologic-emergencies-febrile-neutropenia-and-tls-adult"
+      ],
+      "sources": [
+        "EMA-FASTURTEC-RASBURICASE",
+        "BSH-CAIRO-BISHOP-TLS"
+      ],
+      "rule_es": "Fasturtec (EMA): contraindicado absolutamente en déficit de G6PD (hemólisis/metahemoglobinemia); enviar muestras de ácido úrico en hielo; en SLT prohibido calcio IV en hipocalcemia asintomática y prohibida alcalinización urinaria rutinaria."
+    },
+    {
+      "alert_id": "ALR-BURN-ABA-2ML-FROM-INJURY-TIME-NO-PROPHYLACTIC-ABX",
+      "category": "burn_resuscitation_fluid_creep",
+      "profiles": [
+        "tx-major-burns-and-inhalation-injury-adult"
+      ],
+      "sources": [
+        "ABA-2023-2024-BURN-RESUSCITATION"
+      ],
+      "rule_es": "ABA 2023/2024: iniciar en adultos con 2 mL/kg/%SCQ desde la hora de la quemadura (excluyendo 1.er grado) titulando cada hora a diuresis 0,5 mL/kg/h; prohibidos antibióticos sistémicos profilácticos y hielo."
+    },
+    {
+      "alert_id": "ALR-CYANOKIT-LAB-AND-HEMODIALYSIS-INTERFERENCE",
+      "category": "antidote_diagnostic_and_dialysis_safety",
+      "profiles": [
+        "tx-major-burns-and-inhalation-injury-adult"
+      ],
+      "sources": [
+        "EMA-CYANOKIT-HYDROXOCOBALAMIN"
+      ],
+      "rule_es": "Cyanokit (5 g IV en 15 min, EMA): extraer sangre antes; interfiere con cooximetría/analítica colorimétrica >= 48 h, colorea piel/orina de rojo y puede detener máquinas de hemodiálisis por falsa alarma 'blood leak'."
+    },
+    {
+      "alert_id": "ALR-ZOLEDRONIC-MIN-15MIN-RENAL-ADJUST-AND-NO-ROUTINE-FUROSEMIDE",
+      "category": "nephrotoxicity_and_hypercalcemia_safety",
+      "profiles": [
+        "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult"
+      ],
+      "sources": [
+        "ENDOCRINE-SOCIETY-2023-HCM",
+        "CIMA-78126"
+      ],
+      "rule_es": "Ácido zoledrónico (CIMA 78126/76600): perfusión >= 15 min en vía separada y ajuste renal obligado en ClCr <= 60 mL/min (evitar < 30 -> denosumab); prohibida furosemida rutinaria sin sobrecarga hídrica en hipercalcemia."
+    },
+    {
+      "alert_id": "ALR-RHABDO-NO-ROUTINE-BICARB-MANNITOL-CA",
+      "category": "rhabdomyolysis_avoid_harm",
+      "profiles": [
+        "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult"
+      ],
+      "sources": [
+        "ENDOCRINE-SOCIETY-2023-HCM"
+      ],
+      "rule_es": "En rabdomiólisis: evitar bicarbonato y manitol de rutina; no corregir hipocalcemia precoz asintomática; descartar síndrome compartimental."
+    },
+    {
+      "alert_id": "ALR-TORSION-NO-DOPPLER-DELAY-AND-BILATERAL-PEXY",
+      "category": "organ_salvage_time_critical",
+      "profiles": [
+        "tx-urologic-emergencies-testicular-torsion-and-aur-adult"
+      ],
+      "sources": [
+        "EAU-ACUTE-SCROTUM-TESTICULAR-TORSION"
+      ],
+      "rule_es": "En torsión testicular de alta sospecha (TWIST >= 5): prohibido retrasar quirófano esperando ecografía Doppler (ventana 4–6 h); la detorsión manual exitosa nunca sustituye la orquidopexia bilateral."
+    },
+    {
+      "alert_id": "ALR-AUR-URETHRAL-TRAUMA-BLOCK-AND-POSTOBSTRUCTIVE-DIURESIS",
+      "category": "urologic_procedure_and_renal_safety",
+      "profiles": [
+        "tx-urologic-emergencies-testicular-torsion-and-aur-adult"
+      ],
+      "sources": [
+        "EAU-MALE-LUTS-AUR",
+        "CIMA-67308"
+      ],
+      "rule_es": "Prohibido sondaje uretral a ciegas si sangre en meato/hematoma perineal/trauma pélvico (-> cistostomía suprapúbica); drenaje continuo sin pinzamiento intermitente; ingresar si AKI obstructiva o diuresis postobstructiva > 200 mL/h x 2 h."
+    }
+  ]
+}

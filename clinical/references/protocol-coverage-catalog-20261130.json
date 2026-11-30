@@ -9,10 +9,10 @@
   "modules": 132,
   "procedures": 8,
   "with_flow_projection": 3,
-  "with_review_only_candidate_profile": 40,
+  "with_review_only_candidate_profile": 43,
   "reference_only": 59,
   "reachable_by_fast": 35,
-  "protocol_gaps": 43
+  "protocol_gaps": 41
  },
  "protocol_gap_module_ids": [
   "abdominal-aortic-aneurysm",
@@ -32,7 +32,6 @@
   "infective-endocarditis",
   "life-threatening-hemoptysis",
   "lower-gi-bleeding",
-  "major-burns",
   "noninvasive-ventilation",
   "observation-discharge",
   "oxygen-therapy-emergency",
@@ -52,7 +51,6 @@
   "pediatric-major-trauma",
   "pediatric-procedural-sedation",
   "pediatric-shock",
-  "rhabdomyolysis",
   "smoke-inhalation-toxic-injury",
   "suicide-risk",
   "tension-pneumothorax",
@@ -1582,10 +1580,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": true
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-oncologic-emergencies-febrile-neutropenia-and-tls-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -1798,10 +1798,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-major-burns-and-inhalation-injury-adult"
+   ],
    "calculators_named": {
     "scales": [
      "lund-browder"
@@ -1812,7 +1814,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "medication-selection-safety",
@@ -2976,10 +2978,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -2988,7 +2992,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "sedoanalgesia",
@@ -3460,7 +3464,8 @@
     "reference_only": true
    },
    "candidate_profile_ids": [
-    "tx-renal-colic-and-uti-adult"
+    "tx-renal-colic-and-uti-adult",
+    "tx-urologic-emergencies-testicular-torsion-and-aur-adult"
    ],
    "calculators_named": {
     "scales": [],

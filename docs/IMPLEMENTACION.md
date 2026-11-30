@@ -2,6 +2,10 @@
 
 ## Comprobación en navegador real de los 14 idiomas · 30/11/2026
 - `app/scripts/check-languages-v146.mjs` (npm `i18n:languages-browser-check`, añadido a `app-ui-qa.yml`): 14 idiomas × 5 rutas × 2 anchos (375 y 1280 px) = 1064 comprobaciones: `lang`/`dir` del documento (árabe RTL), sin desbordamiento horizontal, controles con nombre, objetivos táctiles ≥ 24 px (WCAG 2.5.8; exentos el enlace de salto y los enlaces en línea), aviso de borrador solo en los idiomas sin revisar, dígitos latinos en la salida clínica, persistencia del idioma, sin errores de consola. Resultado local: OK, sin defectos.
+## Lote 7 Gemini (registro v4, 39 perfiles) · 30/11/2026
+- Integrada la versión registrada del lote 7: 38.130 bytes, SHA-256 `ca6b64db…37c0c` (8/8 por manifiesto): neutropenia febril/SLT, grandes quemados e inhalación, rabdomiólisis/hipercalcemia maligna, torsión testicular/RUA. Solo revisión; 0 problemas estructurales; INTL-01 en los 4 e INTL-02 en quemados (Parkland).
+- Detectado un segundo depósito de lote 7 (38.191 bytes, SHA-256 `4ebe0e01…c901`, 20:44) con otros identificadores de perfil que **no figura en el registro v4**: no se integra; se señala a Gemini para registro (la versión registrada se sustituirá cuando conste).
+- 28 perfiles P1 revisados; 43 con candidato; 41 módulos sin protocolo. Ciclo Gemini↔Claude Code incorporado a CLAUDE.md y GEMINI.md.
 
 ## Lote 6 revisado por Gemini (reemplaza al anterior) · 30/11/2026
 - Gemini sustituyó el ZIP del lote 6 (registro v3 rectificado): 38.881 bytes, SHA-256 `0d406f3f…983fc1` coincide; 8/8 por manifiesto. Perfiles nuevos: infección intraabdominal, cefalea de alto riesgo ACG/TVC, glaucoma agudo/epistaxis grave; obstetricia reemitida (ya sin INTL-01). Se retiran los tres ficheros del lote anterior (37.645 bytes) y se sustituyen; el resto (matriz de alta, alertas, adaptadores y prep) se actualiza. 0 problemas estructurales; INTL-01 pendiente en 3 de 4.

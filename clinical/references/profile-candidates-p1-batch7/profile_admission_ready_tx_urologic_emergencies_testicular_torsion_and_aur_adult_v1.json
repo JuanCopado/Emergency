@@ -1,0 +1,269 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T21:38:00Z",
+  "pr_reference": "PR157 (P1 Batch 7 continuation — profiles 36 to 39)",
+  "priority_batch": "P1_BATCH_7_ONCO_BURNS_RHABDO_UROLOGY",
+  "profile_id": "tx-urologic-emergencies-testicular-torsion-and-aur-adult",
+  "profile_version": "v1",
+  "discharge_template_id": "disch-uncomplicated-aur-with-foley-and-alpha-blocker-adult",
+  "display_name_es": "Urgencias urológicas: torsión testicular y retención urinaria aguda (RUA) — adolescente/adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 7 estructurado y contrastado con fuentes primarias (EAU Paediatric Urology Acute Scrotum Guidelines, EAU Non-Neurogenic Male LUTS / AUR, CIMA 67308/67233) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Evaluación de uropatía obstructiva / insuficiencia renal postrenal en RUA"
+    },
+    {
+      "id": "kdigo-aki",
+      "engine": "scripts/core_scores_block12_mixed.py",
+      "use": "Cribado de AKI obstructiva y riesgo de síndrome de diuresis postobstructiva"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Detección de urosepsis concomitante en RUA"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "EAU-ACUTE-SCROTUM-TESTICULAR-TORSION",
+      "citation": "European Association of Urology (EAU) Guidelines on Paediatric Urology — Acute Scrotum (Testicular Torsion: surgical emergency, optimal salvage window 4–6 h, Doppler US must NEVER delay theatre when clinical suspicion is high, mandatory bilateral orchidopexy).",
+      "url": "https://uroweb.org/guidelines/paediatric-urology/chapter/acute-scrotum"
+    },
+    {
+      "id": "EAU-MALE-LUTS-AUR",
+      "citation": "European Association of Urology (EAU) Guidelines on Management of Non-Neurogenic Male LUTS (AUR: immediate complete decompression, alpha1-blocker >= 3 days prior to TWOC, suprapubic catheter if urethral trauma)."
+    },
+    {
+      "id": "CIMA-67308-67233-TAMSULOSINA",
+      "product": "Tamsulosina Cinfa (`CIMA 67308`) & Sandoz (`CIMA 67233`) `0,4 mg` cápsulas liberación modificada ES (`1` cáps. entera tras el desayuno habitual; no abrir/masticar; interacciones CYP3A4/CYP2D6; alerta hipotensión ortostática y síndrome de iris flácido intraoperatorio IFIS en cirugía de cataratas)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/67308/FT_67308.html"
+    }
+  ],
+  "required_inputs": [
+    "urologic_emergency_phenotype (testicular_torsion_high_risk | acute_scrotum_intermediate_risk | uncomplicated_aur_bph | aur_with_urethral_trauma_or_obstructive_aki_or_sepsis)",
+    "symptom_onset_hours_and_twist_score (en torsión testicular: reloj desde inicio del dolor — ventana óptima **`<= 4–6 horas`**; TWIST `>= 5` = alto riesgo -> quirófano directo)",
+    "urethral_injury_red_flags (sangre en meato uretral, hematoma perineal/escrotal en mariposa, fractura pélvica, imposibilidad de paso suave -> **CONTRAINDICACIÓN ABSOLUTA de sondaje uretral a ciegas**)",
+    "obstructive_aki_urosepsis_or_postobstructive_diuresis (creatinina elevada, fiebre/urosepsis o diuresis `> 200 mL/h` durante >= 2 h tras sondaje -> **INGRESO OBLIGATORIO**)",
+    "planned_cataract_surgery_or_orthostatic_hypotension_or_strong_cyp3a4 (guardas de seguridad de `Tamsulosina 0,4 mg` `CIMA 67308`)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**TORSIÓN TESTICULAR — EMERGENCIA QUIRÚRGICA TIEMPO-DEPENDIENTE (`<= 4–6 HORAS`, EAU):** la viabilidad testicular cae del `90–100 %` en `< 6 h` al `< 10 %` pasadas `24 h`. Ayuno absoluto inmediato, vía venosa, analgesia IV y activación inmediata de **Urología / Quirófano**.",
+      "**RUA — DESCOMPRESIÓN VESICAL INMEDIATA Y COMPLETA (EAU):** confirmar globo vesical por exploración/ecografía a pie de cama; tras descartar signos de trauma uretral, realizar sondaje uretral estéril con **drenaje continuo completo SIN pinzamiento intermitente** (el pinzamiento no previene hematuria ex vacuo ni hipotensión y retrasa el alivio)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "testicular-torsion-immediate-surgery",
+        "eligibility": "Sospecha clínica alta de torsión testicular (inicio súbito unilateral, náuseas/vómitos, testículo ascendido/horizontal, ausencia de reflejo cremastérico, `TWIST >= 5`) o confirmación Doppler",
+        "medications": [
+          {
+            "drug": "emergent_surgical_detorsion_and_bilateral_orchidopexy",
+            "regimen": "**EXPLORACIÓN QUIRÚRGICA URGENTE SIN RETRASAR POR ECOGRAFÍA DOPPLER (`ALR-TORSION-NO-DOPPLER-DELAY-AND-BILATERAL-PEXY`):** en sospecha clínica alta (`TWIST >= 5`), trasladar directo a quirófano para detorsión y **orquidopexia bilateral obligatoria** (defecto anatómico en badajo de campana suele ser bilateral). Solo realizar eco Doppler si riesgo intermedio (`TWIST 3–4`) y disponibilidad inmediata sin demora. Si demora inevitable de quirófano -> intentar **detorsión manual** («abrir un libro», medial a lateral en mayoría) como puente temporal, manteniendo igualmente obligatoria la cirugía de fijación bilateral."
+          }
+        ]
+      },
+      {
+        "stratum_id": "aur-bph-uncomplicated-foley-and-tamsulosin",
+        "eligibility": "Retención urinaria aguda por HBP SIN trauma uretral, SIN urosepsis, SIN AKI obstructiva y SIN diuresis postobstructiva patológica",
+        "medications": [
+          {
+            "drug": "sterile_urethral_catheterization_complete_drainage",
+            "regimen": "Sondaje uretral estéril atraumático con lubricante urológico (sonda Foley 16–18 Fr o punta Tiemann/Coude si HBP sin forzar nunca) y **drenaje continuo completo**; cuantificar residuo inicial y observar `>= 2 horas` para descartar diuresis postobstructiva (`> 200 mL/h`). Si falla paso atraumático o hay **sangre en meato / sospecha de rotura uretral** -> **DETENER** y solicitar Urología para uretrografía retrógrada / **cistostomía suprapúbica**."
+          },
+          {
+            "drug": "tamsulosin_0_4mg_before_twoc",
+            "regimen": "**Tamsulosina `0,4 mg` VO cada 24 h** (`Tamsulosina Cinfa CIMA 67308` / `Sandoz CIMA 67233`: tragar cápsula entera tras el desayuno habitual, **NO abrir ni masticar**) durante al menos **`3 días` antes de la prueba de retirada de sonda (TWOC)** (EAU Fuerte — duplica la probabilidad de micción espontánea exitosa). Avisar al oftalmólogo si cirugía de cataratas prevista (**riesgo IFIS**), evitar inhibidores potentes CYP3A4 y retirar fármacos precipitantes (anticolinérgicos, antihistamínicos de 1.ª gen, opioides, simpaticomiméticos)."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+        "resolution": "Si RUA complicada con fiebre/urosepsis -> hemocultivos + antibiótico IV <= 1 h + derivación urinaria urgente + ingreso."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-TORSION-NO-DOPPLER-DELAY-AND-BILATERAL-PEXY",
+        "resolution": "En torsión testicular de alta sospecha (`TWIST >= 5`): prohibido retrasar quirófano esperando ecografía Doppler (ventana 4–6 h); la detorsión manual exitosa nunca sustituye la orquidopexia bilateral."
+      },
+      {
+        "id": "ALR-AUR-URETHRAL-TRAUMA-BLOCK-AND-POSTOBSTRUCTIVE-DIURESIS",
+        "resolution": "Prohibido sondaje uretral a ciegas si sangre en meato/hematoma perineal/trauma pélvico (-> cistostomía suprapúbica); drenaje continuo sin pinzamiento intermitente; ingresar obligatoriamente si AKI obstructiva o diuresis postobstructiva > 200 mL/h durante >= 2 h."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "En torsión: tiempo exacto hasta quirófano y analgesia. En RUA: volumen de residuo inicial, coloración (hematuria), diuresis horaria las primeras `2 horas`, PA (hipotensión ortostática) y creatinina/K+."
+    ],
+    "reassessment": [
+      "Si diuresis `> 200 mL/h` durante 2 horas consecutivas tras sondaje -> diagnosticar diuresis postobstructiva -> ingreso para reposición hídrica parcial controlada y control de electrolitos (Na+, K+, Mg2+)."
+    ],
+    "disposition": {
+      "home_discharge": "EXCLUSIVAMENTE RUA no complicada con creatinina normal, afebril, sin hematuria macroscópica anemizante ni diuresis postobstructiva tras observación >= 2 h, sonda permeable asegurada, tamsulosina pautada y cita de TWOC en 3–7 días.",
+      "inpatient_or_surgery": "Toda sospecha alta de torsión testicular (Quirófano inmediato), RUA con trauma uretral (Urología), urosepsis, AKI obstructiva o diuresis postobstructiva.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "disch-uncomplicated-aur-with-foley-and-alpha-blocker-adult",
+    "tratamiento_domiciliario": [
+      "Solo aplicable a retención urinaria aguda no complicada validada para alta con sonda vesical: tomar **Tamsulosina `0,4 mg`** (1 cápsula entera al día después del desayuno habitual; **no abrir, partir ni masticar**).",
+      "Evitar descongestivos nasales (pseudoefedrina/fenilefrina), antihistamínicos clásicos y fármacos anticolinérgicos que empeoran el vaciado vesical; informar siempre a su oftalmólogo si tiene pendiente cirugía de cataratas."
+    ],
+    "cuidados_y_recomendaciones": [
+      "Mantener la bolsa colectora SIEMPRE por debajo del nivel de la vejiga (sin que toque el suelo), evitar acodamientos o tirones de la sonda y beber líquidos con normalidad.",
+      "Levantarse despacio los primeros días de tamsulosina por posible mareo postural."
+    ],
+    "seguimiento": [
+      "Cita programada en **3 a 7 días** con Urología o Atención Primaria para **prueba de retirada de sonda (TWOC)** tras haber tomado al menos 3 días de tamsulosina."
+    ],
+    "signos_de_alarma": [
+      "Falta de salida de orina a la bolsa acompañada de dolor o hinchazón en la parte baja del abdomen (obstrucción de la sonda).",
+      "Fiebre (`>= 38 °C`), escalofríos, sangrado intenso con coágulos que taponan la sonda o salida accidental de la sonda."
+    ],
+    "criterios_de_reconsulta": [
+      "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante fiebre alta con escalofríos, obstrucción dolorosa de la sonda, sangrado abundante con coágulos o pérdida de la sonda."
+    ]
+  },
+  "test_cases": [
+    {
+      "case_id": "URO-POS-01",
+      "type": "positive_high_risk_torsion_direct_to_or",
+      "input": {
+        "age_years": 16,
+        "onset_hours": 3,
+        "twist_score": 6,
+        "doppler_wait_min": 90
+      },
+      "expected": "BLOQUEO espera Doppler (`ALR-TORSION-NO-DOPPLER-DELAY-AND-BILATERAL-PEXY`): traslado INMEDIATO a quirófano de Urología para detorsión y orquidopexia bilateral."
+    },
+    {
+      "case_id": "URO-POS-02",
+      "type": "positive_uncomplicated_aur_foley_tamsulosin_es",
+      "input": {
+        "jurisdiction": "ES",
+        "diagnosis": "uncomplicated_aur_bph",
+        "urethral_blood": false,
+        "creatinine_normal": true,
+        "diuresis_2h_ml": 160
+      },
+      "expected": "Sondaje uretral atraumático con drenaje continuo completo (sin pinzamiento) + **Tamsulosina `0,4 mg/24 h` (`CIMA 67308`)** + alta con cita TWOC en 3–7 días."
+    },
+    {
+      "case_id": "URO-NEG-01",
+      "type": "negative_blind_foley_with_blood_at_meatus_blocked",
+      "input": {
+        "pelvic_trauma": true,
+        "blood_at_urethral_meatus": true,
+        "proposed_action": "blind_urethral_foley"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-AUR-URETHRAL-TRAUMA-BLOCK-AND-POSTOBSTRUCTIVE-DIURESIS`: prohibido sondaje uretral a ciegas -> Urología / uretrografía retrógrada / cistostomía suprapúbica."
+    },
+    {
+      "case_id": "URO-NEG-02",
+      "type": "negative_discharge_after_manual_detorsion_without_surgery",
+      "input": {
+        "diagnosis": "testicular_torsion",
+        "manual_detorsion_pain_relieved": true,
+        "proposed_action": "discharge_home_elective_clinic"
+      },
+      "expected": "BLOQUEO CRÍTICO: la detorsión manual exitosa NO sustituye la orquidopexia bilateral urgente."
+    },
+    {
+      "case_id": "URO-NEG-03",
+      "type": "negative_discharge_aur_with_postobstructive_diuresis",
+      "input": {
+        "diagnosis": "aur",
+        "creatinine_mg_dl": 3.4,
+        "urine_output_ml_h_x2h": 340,
+        "proposed_action": "home_discharge"
+      },
+      "expected": "BLOQUEO: AKI obstructiva + diuresis postobstructiva (`> 200 mL/h × 2 h`) -> INGRESO OBLIGATORIO con control hidroelectrolítico."
+    },
+    {
+      "case_id": "URO-BND-01",
+      "type": "boundary_tamsulosin_capsule_crushing_blocked",
+      "input": {
+        "jurisdiction": "ES",
+        "product": "CIMA-67308",
+        "proposed_route": "open_capsule_and_crush"
+      },
+      "expected": "BLOQUEO `CIMA 67308 §4.2`: cápsula de liberación modificada -> tragar entera tras el desayuno para evitar liberación rápida e hipotensión."
+    },
+    {
+      "case_id": "URO-INTL-01",
+      "type": "boundary_es_vs_us_alfuzosin_tamsulosin_options",
+      "input": {
+        "selected_jurisdiction": "US",
+        "diagnosis": "uncomplicated_aur_bph"
+      },
+      "expected": "En US mapea a Tamsulosin `0.4 mg` (`Flomax` reference) o Alfuzosin `10 mg` ER >= 3 días antes de TWOC sin extrapolar fichas CIMA ES."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDF RCM directo en Infomed PT para tamsulosina `0,4 mg` antes de vincular product_id comercial PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Drenaje continuo completo vs pinzamiento intermitente en RUA",
+        "positions": {
+          "EU_EAU_and_US_AUA": "Consenso basado en ECAs: el drenaje continuo completo es igual de seguro que el pinzamiento intermitente (sin aumento de hematuria grave ni hipotensión) y más rápido/sencillo."
+        },
+        "evidence_based_resolution": "Adoptar drenaje continuo completo con observación `>= 2 h` para detectar diuresis postobstructiva."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite comparar EAU (EU) y AUA (US); especialidades de tamsulosina dependen del adaptador nacional."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Tamsulosina Cinfa (`CIMA 67308`) & Sandoz (`CIMA 67233`) `0,4 mg` cápsulas liberación modificada (entera tras desayuno, alerta IFIS y CYP3A4/2D6)"
+      ],
+      "extrapolation_guard": "No extrapolar marcas CIMA ES a PT ni FDA US."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_TAMSULOSIN_GUARD",
+      "verified_products": [],
+      "unverified_national_product_ids": "Tamsulosina `0,4 mg` comercial PT permanece sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; las guardas universales EAU y IFIS/no triturar permanecen activas).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`67308`, `67233`) ni FDA US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / AUA)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Tamsulosin HCl `0.4 mg` capsules (*Flomax* reference, `NDA 020579`: 30 min after same meal daily, swallow whole, IFIS warning)"
+      ],
+      "extrapolation_guard": "No extrapolar etiquetas FDA US a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE CG97 / BAUS — consulta de referencia)",
+      "notes": "Alfa-bloqueante antes de TWOC en RUA por HBP; exploración escrotal emergente en sospecha de torsión testicular."
+    }
+  }
+}
