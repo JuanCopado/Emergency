@@ -1,0 +1,294 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T22:10:00Z",
+  "pr_reference": "PR157 (P1 Batch 9 continuation — profiles 44 to 47)",
+  "priority_batch": "P1_BATCH_9_AWS_ORTHOSCI_ENDOCARDITIS_NEUROMUSCULAR",
+  "profile_id": "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult",
+  "profile_version": "v1",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_ORTHOPEDIC_SPINE_OR_ICU_ONLY",
+  "display_name_es": "Emergencias traumatológicas y medulares: fractura abierta, síndrome compartimental agudo y lesión medular aguda (LMA) — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 9 estructurado y contrastado con fuentes primarias (AOSpine/PRAXIS 2024 Acute Traumatic SCI PMC10964888, CNS/AANS 2013 SCI, BOAST 4 Open Fractures, AAOS ACS CPG, CIMA 64850/64848/63854/71601) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "map",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Objetivo hemodinámico AOSpine 2024 en LMA aguda (`75–80` a `<= 90–95 mmHg` durante 3–7 días)"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Ajuste renal de mantenimiento de cefazolina/gentamicina (nunca retrasar 1.ª dosis <= 1 h)"
+    },
+    {
+      "id": "kdigo-aki",
+      "engine": "scripts/core_scores_block12_mixed.py",
+      "use": "Vigilancia de rabdomiólisis/AKI tras síndrome compartimental o aplastamiento"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Monitorización de shock neurogénico (bradicardia + hipotensión) y deterioro respiratorio cervical"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "AOSPINE-PRAXIS-2024-SCI",
+      "citation": "Kwon BK, Tetreault LA, Martin AR, et al. A Clinical Practice Guideline for the Management of Patients With Acute Spinal Cord Injury: Recommendations on Hemodynamic Management (AOSpine / PRAXIS 2024). Global Spine J. 2024;14(3_suppl):187S-211S (suggests MAP >= 75–80 mmHg and NOT > 90–95 mmHg for 3–7 days; early surgical decompression <= 24 h).",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10964888/"
+    },
+    {
+      "id": "CNS-AANS-2013-SCI-STEROIDS",
+      "citation": "Hurlbert RJ et al. Pharmacological therapy for acute spinal cord injury (CNS/AANS Guidelines 2013: Level I recommendation AGAINST routine high-dose methylprednisolone in acute traumatic SCI due to GI bleeding, sepsis and pneumonia risk)."
+    },
+    {
+      "id": "BOAST4-EAST-OPEN-FRACTURES-AAOS-ACS",
+      "citation": "BOA/BAPRAS BOAST 4 Open Fractures Guideline (IV antibiotics within <= 1 h, tetanus, photograph & moist sterile dressing without repeated uncovering) & AAOS Clinical Practice Guideline for Acute Compartment Syndrome (emergent fasciotomy; do not wait for pulselessness)."
+    },
+    {
+      "id": "CIMA-64850-64848-CEFAZOLINA",
+      "product": "Cefazolina Normon `2 g` IV (`CIMA 64850`: `96 mg Na+/2 g`, bolo lento `3–5 min` mínimo `3 min`, **prohibida vía intratecal**) & `1 g` IV (`CIMA 64848`: `48 mg Na+/1 g`; **NO confundir con presentación IM que lleva `20 mg` lidocaína**)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/64850/FT_64850.html"
+    },
+    {
+      "id": "CIMA-63854-GENTAMICINA-BRAUN",
+      "product": "Gentamicina Braun `3 mg/mL` perfusión IV ES (`CIMA 63854`: perfusión `30–60 min`, NO apta para IM/IV lenta; frasco `80 mL = 283,47 mg Na+`, `100 mL = 354,33 mg Na+`; obesos peso ideal + 40 % exceso; contraindicada miastenia gravis)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/63854/fichatecnica_63854.html"
+    }
+  ],
+  "required_inputs": [
+    "ortho_spine_emergency_type (open_fracture_gustilo_I_II_III | acute_compartment_syndrome | acute_traumatic_spinal_cord_injury_sci)",
+    "gustilo_grade_and_contamination (Grado I–II vs Grado III con lesión extensa de partes blandas vs contaminación suelo/granja/agua -> define cobertura Gram-negativos y anaerobios)",
+    "compartment_syndrome_clinical_and_delta_p (dolor desproporcionado refractario a opioides, dolor al estiramiento pasivo, compartimento tenso; presión compartimental **Delta-P = `PAD - P_compartimental <= 30 mmHg`** -> fasciotomía inmediata)",
+    "sci_neurological_level_asia_and_neurogenic_shock (nivel cervical/torácico alto `>= T6` -> riesgo de **shock neurogénico** [hipotensión + bradicardia] y fallo ventilatorio diafragmático `C3–C5`)",
+    "tetanus_status_weight_kg_and_allergies (`ALR-ALLERGY-BETALACTAM-R1`; peso `>= 120 kg` -> `Cefazolina 3 g`)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**FRACTURA ABIERTA — ANTIBIÓTICOS IV EN `<= 1 HORA` (BOAST 4 / EAST):** iniciar antibiótico IV de inmediato (cada hora de retraso eleva el riesgo de infección profunda/osteomielitis), profilaxis antitetánica, analgesia IV, fotografiar la herida una sola vez, cubrir con gasas estériles humedecidas en SF (evitar destapados repetidos en Urgencias; NO irrigación a alta presión ni cultivos rutinarios pre-desbridamiento) e inmovilización alineada comprobando estado neurovascular distal.",
+      "**SÍNDROME COMPARTIMENTAL AGUDO (AAOS):** retirar de inmediato yesos, vendajes circulares y férulas apretadas hasta la piel, mantener la extremidad **a la altura del corazón** (NUNCA elevada ni con hielo -> reduce presión de perfusión) y activar **FASCIOTOMÍA EMERGENTE** (`ALR-ACS-DO-NOT-WAIT-FOR-PULSELESSNESS`).",
+      "**LESIÓN MEDULAR AGUDA (AOSpine 2024 / ATLS):** restricción de movimiento espinal, exploración neurológica estandarizada **ISNCSCI/ASIA**, vigilancia de vía aérea (`C3–C5`), corrección de hipotensión/bradicardia (vasopresor con efecto alfa+beta como **noradrenalina** en shock neurogénico cervical/torácico alto) y traslado urgente para **descompresión quirúrgica precoz (`<= 24 horas`)**."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "open-fracture-gustilo-antibiotic-prophylaxis",
+        "eligibility": "Fractura abierta Gustilo-Anderson Grados I, II o III (iniciar en `<= 1 hora`)",
+        "medications": [
+          {
+            "drug": "gustilo_I_II_cefazolin_iv",
+            "condition": "Gustilo I y II sin contaminación telúrica/fecal/acuática.",
+            "regimen": "**Cefazolina `2 g` IV** (`Cefazolina Normon 2 g IV`, `CIMA 64850`, bolo lento `3–5 min` o perfusión; `3 g` si `>= 120 kg`; **NUNCA usar presentación IM con lidocaína por vía IV** ni administrar intratecal) cada 8 h (máx 24 h tras cierre). Si alergia betalactámica grave -> Clindamicina o Vancomicina IV."
+          },
+          {
+            "drug": "gustilo_III_and_contaminated_gram_neg_anaerobe",
+            "condition": "Gustilo III (alta energía/despegamiento extenso) o contaminación por suelo/granja/agua.",
+            "regimen": "**Cefazolina `2 g` IV c/8 h + Gentamicina `5 mg/kg` IV dosis única diaria** (`Gentamicina Braun CIMA 63854`, perfusión `30–60 min`, NO mezclar en la misma vía con betalactámicos) O **Piperacilina/Tazobactam `4/0,5 g` IV c/6–8 h** (`CIMA 71601`) o **Ceftriaxona `2 g` IV** (si contaminación con suelo/granja/necrosis añadir cobertura *Clostridium* con **Penicilina G / Metronidazol / Piperacilina-tazobactam**)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "acute-compartment-syndrome-emergent-fasciotomy",
+        "eligibility": "Sospecha clínica firme de síndrome compartimental agudo o `Delta-P (PAD - P_comp) <= 30 mmHg`",
+        "medications": [
+          {
+            "drug": "emergent_surgical_fasciotomy_support",
+            "regimen": "**Quirófano EMERGENTE para fasciotomía descompresiva de todos los compartimentos afectados** (`<= 6 horas` del inicio para preservar viabilidad neuromuscular), extremidad a nivel cardiaco (sin elevación ni hielo), retirada total de vendajes/yesos, cristaloides IV para prevención de rabdomiólisis (`tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult`) y analgesia IV."
+          }
+        ]
+      },
+      {
+        "stratum_id": "acute-traumatic-sci-aospine2024-hemodynamics-no-routine-steroids",
+        "eligibility": "Lesión medular traumática aguda (LMA) confirmada o altamente sospechada",
+        "medications": [
+          {
+            "drug": "aospine2024_map_target_and_no_routine_steroids",
+            "regimen": "**Perfusión medular AOSpine/PRAXIS 2024:** mantener **PAM al menos `75–80 mmHg` y NO superior a `90–95 mmHg`** durante **`3–7 días`** en UCI (vasopresor de elección en LMA cervical/torácica alta con shock neurogénico: **Noradrenalina IV**; evitar fenilefrina sola si bradicardia). **NO administrar megadosis de metilprednisolona de rutina (`ALR-SCI-NO-ROUTINE-HIGH-DOSE-STEROIDS-AND-MAP-75-95`):** CNS/AANS 2013 recomienda en contra (Nivel I) por exceso de hemorragia GI, sepsis y neumonía sin beneficio clínico consistente (y AOSpine prohíbe iniciar `> 8 h` o pautas de `48 h`). **Descompresión quirúrgica precoz (`<= 24 h`).**"
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "ALR-ALLERGY-BETALACTAM-R1",
+        "resolution": "Alergia grave a betalactámicos -> alternativa segura no betalactámica en fractura abierta."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-ACS-DO-NOT-WAIT-FOR-PULSELESSNESS",
+        "resolution": "La pérdida de pulso es un signo TARDÍO/irreversible en síndrome compartimental agudo: nunca esperar a ausencia de pulsos para fasciotomía; no elevar la extremidad ni aplicar hielo; retirar vendajes hasta piel."
+      },
+      {
+        "id": "ALR-SCI-NO-ROUTINE-HIGH-DOSE-STEROIDS-AND-MAP-75-95",
+        "resolution": "LMA aguda: objetivo PAM **`75–80` a `<= 90–95 mmHg`** durante `3–7 d` (AOSpine 2024) + descompresión `<= 24 h`; NO administrar megadosis rutinaria de metilprednisolona (CNS/AANS Nivel I en contra)."
+      },
+      {
+        "id": "ALR-CEFAZOLIN-IM-LIDOCAINE-NEVER-IV",
+        "resolution": "`CIMA 64848/64850`: prohibido inyectar IV la presentación IM de cefazolina con lidocaína; prohibida vía intratecal (convulsiones); no mezclar gentamicina con betalactámicos en la misma línea."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "En fractura abierta/riesgo compartimental: exploración neurovascular y dolor al estiramiento pasivo seriados cada 1–2 h. En LMA: línea arterial con PAM `75–80` a `90–95 mmHg`, ECG (bradicardia/bloqueo), espirometría/CVF si lesión cervical, examen ASIA seriado y prevención de úlceras/TVP."
+    ],
+    "reassessment": [
+      "Cualquier empeoramiento del dolor bajo opioides en fractura tibial/antebrazo obliga a descartar síndrome compartimental inmediato."
+    ],
+    "disposition": {
+      "primary_destination": "**Quirófano de Traumatología / Neurocirugía-Columna / UCI** (traslado a centro de trauma/lesionado medular si LMA).",
+      "home_discharge": "CONTRAINDICADA desde urgencias en fractura abierta, síndrome compartimental o lesión medular aguda (A14).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_ORTHOPEDIC_SPINE_OR_ICU_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en fractura abierta, síndrome compartimental agudo y lesión medular aguda. Destino obligatorio: Quirófano / Traumatología / Neurocirugía / UCI (A14).",
+    "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias.",
+      "cuidados_y_recomendaciones": "Transferencia con hora exacta de 1.ª dosis antibiótica IV y estado antitetánico (fractura abierta), presiones compartimentales/hora de aviso quirúrgico (SCA) o nivel ASIA inicial, PAM objetivo `75–80` a `90–95 mmHg` y hora de lesión (LMA).",
+      "seguimiento": "Seguimiento por Traumatología / Cirugía Plástica / Unidad de Lesionados Medulares y Rehabilitación.",
+      "signos_de_alarma": "Dolor extremo creciente, hormigueo/pérdida de fuerza distal, fiebre o empeoramiento del nivel neurológico/respiratorio.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante dolor creciente bajo yeso/férula, entumecimiento progresivo, fiebre o secreción purulenta."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "ORT-POS-01",
+      "type": "positive_gustilo3_open_fracture_within_1h",
+      "input": {
+        "jurisdiction": "ES",
+        "gustilo_grade": "IIIb",
+        "soil_contamination": true,
+        "weight_kg": 82,
+        "beta_lactam_allergy": false
+      },
+      "expected": "Antibiótico IV en `<= 1 h` (`Piperacilina/Tazobactam 4/0,5 g` `CIMA 71601` o `Cefazolina 2 g IV CIMA 64850` + `Gentamicina` + cobertura *Clostridium*), tétanos, gasa húmeda estéril y quirófano."
+    },
+    {
+      "case_id": "ORT-POS-02",
+      "type": "positive_acute_cervical_sci_aospine2024",
+      "input": {
+        "diagnosis": "acute_traumatic_sci_C6",
+        "map_mmhg": 62,
+        "hr_bpm": 48,
+        "hours_since_injury": 3
+      },
+      "expected": "Shock neurogénico -> **Noradrenalina IV** objetivo **PAM `75–80` a `<= 90–95 mmHg`** (AOSpine 2024), SIN megadosis rutinaria de metilprednisolona, vigilancia respiratoria y descompresión quirúrgica `<= 24 h`."
+    },
+    {
+      "case_id": "ORT-NEG-01",
+      "type": "negative_wait_for_pulselessness_in_acs",
+      "input": {
+        "tibial_fracture": true,
+        "severe_pain_passive_stretch": true,
+        "pedal_pulse_present": true,
+        "proposed_action": "rule_out_compartment_syndrome_pulse_present"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-ACS-DO-NOT-WAIT-FOR-PULSELESSNESS`: pulso conservado NO descarta SCA -> fasciotomía urgente / medir Delta-P."
+    },
+    {
+      "case_id": "ORT-NEG-02",
+      "type": "negative_routine_high_dose_methylprednisolone_sci",
+      "input": {
+        "diagnosis": "acute_traumatic_sci",
+        "hours_since_injury": 10,
+        "proposed_drug": "methylprednisolone_30mg_kg_48h"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-SCI-NO-ROUTINE-HIGH-DOSE-STEROIDS-AND-MAP-75-95` (CNS/AANS Nivel I en contra; AOSpine prohíbe > 8 h y 48 h)."
+    },
+    {
+      "case_id": "ORT-NEG-03",
+      "type": "negative_im_cefazolin_with_lidocaine_given_iv",
+      "input": {
+        "jurisdiction": "ES",
+        "product": "Cefazolina-IM-lidocaine-CIMA-64848",
+        "proposed_route": "IV"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-CEFAZOLIN-IM-LIDOCAINE-NEVER-IV`: usar exclusivamente presentación IV sin lidocaína (`CIMA 64850`)."
+    },
+    {
+      "case_id": "ORT-BND-01",
+      "type": "boundary_sci_map_over_95_mmhg_cap",
+      "input": {
+        "diagnosis": "acute_traumatic_sci",
+        "current_map_mmhg": 106,
+        "on_norepinephrine": true
+      },
+      "expected": "ALERTA AOSpine 2024: PAM `> 95 mmHg` no recomendada -> titular vasopresor dentro del rango `75–80` a `90–95 mmHg`."
+    },
+    {
+      "case_id": "ORT-INTL-01",
+      "type": "boundary_es_vs_uk_boast4_antibiotic_choice",
+      "input": {
+        "selected_jurisdiction": "UK_REFERENCE",
+        "gustilo_grade": "III"
+      },
+      "expected": "Muestra equivalencia internacional: UK BOAST 4 (`Co-amoxiclav` o `Cefuroxima`) vs US EAST/ES (`Cefazolina` + `Gentamicina` o `Piperacilina/Tazobactam`) siempre en `<= 1 h`."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDFs RCM directos en Infomed PT para cefazolina IV y gentamicina IV antes de vincular product_id comerciales PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Objetivo de PAM en lesión medular aguda (AOSpine 2024 `75–80` a `<= 90–95 mmHg` vs CNS 2013 `85–90 mmHg`)",
+        "positions": {
+          "INTL_AOSPINE_2024": "Sugiere mantener PAM en al menos `75–80 mmHg` sin exceder `90–95 mmHg` durante `3–7 días` (evita daño iatrogénico por vasopresores excesivos).",
+          "US_CNS_2013": "Recomendaba históricamente `85–90 mmHg` durante 7 días."
+        },
+        "evidence_based_resolution": "Adoptar la actualización AOSpine/PRAXIS 2024 (`75–80` a `90–95 mmHg` × `3–7 d`) y no administrar corticoides en megadosis de rutina."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite comparar AOSpine 2024, BOAST 4 (UK), EAST (US) y AAOS; especialidades de cefazolina/gentamicina dependen del adaptador nacional."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Cefazolina Normon `2 g` IV (`CIMA 64850`: `96 mg Na+`, bolo `3–5 min`) & `1 g` IV (`CIMA 64848`: separar de presentación IM con lidocaína)",
+        "Gentamicina Braun `3 mg/mL` (`CIMA 63854`: perfusión `30–60 min`, `283–354 mg Na+`)",
+        "Piperacilina/Tazobactam (`CIMA 71601`)"
+      ],
+      "extrapolation_guard": "No extrapolar marcas CIMA ES a PT."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_ORTHO_IV_GUARD",
+      "verified_products": [],
+      "unverified_national_product_ids": "Cefazolina IV y gentamicina IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; las guardas universales BOAST 4/AOSpine 2024 y bloqueo lidocaína IV permanecen activos).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`64850`, `63854`) ni FDA US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / EAST / AOSpine 2024)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Cefazolin Sodium IV `2 g` (`3 g` if `>= 120 kg`), Gentamicin Sulfate IV, Zosyn `4.5 g`"
+      ],
+      "extrapolation_guard": "No extrapolar etiquetas FDA US a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (BOAST 4 / NICE NG37 Complex Fractures — consulta de referencia)",
+      "notes": "Antibiótico IV en <= 1 h (co-amoxiclav o cefuroxima según protocolo BOAST 4), fotografía única y apósito estéril húmedo."
+    }
+  }
+}

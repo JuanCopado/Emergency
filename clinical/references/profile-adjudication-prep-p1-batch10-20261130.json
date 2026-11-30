@@ -1,0 +1,86 @@
+{
+  "schema": "emergency.p1-batch10-profile-adjudication-prep.pr157.v1",
+  "generated_utc": "2026-11-30T22:18:00Z",
+  "pr_reference": "PR157 (incremental Gemini delivery — P1 Batch 10: profiles 48 to 51)",
+  "status": "REVIEW_ONLY_NOT_ADMITTED",
+  "runtime_enabled": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "self_review_disclosure": "Paquete P1 Lote 10 (toxicología crítica BB/CCB/ATC/alcoholes tóxicos, hipotermia grave/golpe de calor, taponamiento/neumotórax a tensión/miocarditis fulminante y pediatría crítica II estatus/CAD/invaginación) elaborado por Gemini con fuentes primarias; NO constituye validación clínica independiente humana.",
+  "profiles": [
+    {
+      "profile_id": "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult",
+      "file": "profile_admission_ready_tx_critical_toxicology_bb_ccb_tca_and_toxic_alcohols_adult_v1.json",
+      "sha256": "f37bb820b4aa14e00ec33651f5bf72a3ce307c495e225b71bad6a02a8f3b4e99",
+      "bytes": 18811,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "anion-gap",
+        "calculated-osmolality",
+        "map",
+        "news2",
+        "qtc-fridericia"
+      ]
+    },
+    {
+      "profile_id": "tx-severe-accidental-hypothermia-and-heat-stroke-adult",
+      "file": "profile_admission_ready_tx_severe_accidental_hypothermia_and_heat_stroke_adult_v1.json",
+      "sha256": "92d372f16a06481f744de63fe753110dfaff8edc36f94289a45e694b67d4f8e5",
+      "bytes": 16351,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "isth-dic",
+        "kdigo-aki",
+        "map",
+        "news2"
+      ]
+    },
+    {
+      "profile_id": "tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult",
+      "file": "profile_admission_ready_tx_cardiac_tamponade_tension_pneumothorax_and_fulminant_myocarditis_adult_v1.json",
+      "sha256": "f4b8860ebe8634fe8948610c2e7e4c231f95dbb46a35e05566fac9da3308435e",
+      "bytes": 17415,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "map",
+        "news2",
+        "scai-shock"
+      ]
+    },
+    {
+      "profile_id": "tx-pediatric-critical-status-epilepticus-dka-and-intussusception",
+      "file": "profile_admission_ready_tx_pediatric_critical_status_epilepticus_dka_and_intussusception_v1.json",
+      "sha256": "02b8137582bc776d2e63767b99bb3f8cff291ef8d360a71ab0cb88feb7ca477e",
+      "bytes": 19833,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "anion-gap",
+        "corrected-sodium-glucose",
+        "effective-osmolality",
+        "mgkg-dose",
+        "pews"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "emergency.individualized-discharge-matrix-p1-batch9-4-profiles.v1",
+  "generated_utc": "2026-11-30T22:10:00Z",
+  "pr_reference": "PR157 (P1 Batch 9)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed_in_pr152": false,
+  "last_checked_modified": false,
+  "global_invariants": {
+    "automatic_discharge_allowed": false,
+    "iv_to_home_promotion_allowed": false,
+    "separate_patient_document_linked_to_plan_digest": true,
+    "profiles_covered_count": 4,
+    "outpatient_capable_profiles_count": 1,
+    "inpatient_transfer_only_profiles_count": 3,
+    "hardcoded_emergency_phone_numbers": 0
+  },
+  "profiles": [
+    {
+      "profile_id": "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult",
+      "profile_file": "profile_admission_ready_tx_alcohol_withdrawal_delirium_tremens_and_wernicke_adult_v1.json",
+      "discharge_template_id": "disch-mild-uncomplicated-alcohol-withdrawal-adult",
+      "direct_ed_discharge_allowed": true,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "disch-mild-uncomplicated-alcohol-withdrawal-adult",
+        "tratamiento_domiciliario": [
+          "Solo aplicable a abstinencia alcohólica leve validada para manejo ambulatorio: tomar la pauta corta de benzodiacepina exactamente según prescripción y **Tiamina oral** diaria.",
+          "**PROHIBICIÓN ABSOLUTA de mezclar alcohol con benzodiacepinas** (riesgo mortal de parada respiratoria); no conducir ni manejar maquinaria."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Permanecer acompañado las primeras 48–72 horas, hidratarse bien y mantener alimentación regular."
+        ],
+        "seguimiento": [
+          "Revisión médica OBLIGATORIA en **24–48 horas** (Atención Primaria / Unidad de Conductas Adictivas)."
+        ],
+        "signos_de_alarma": [
+          "Confusión, desorientación, ver u oír cosas irreales (alucinaciones), temblor intenso o sudoración profusa con palpitaciones.",
+          "Convulsiones, fiebre, dificultad para caminar/visión doble o somnolencia excesiva con respiración lenta."
+        ],
+        "criterios_de_reconsulta": [
+          "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante convulsiones, confusión, alucinaciones, fiebre o somnolencia extrema."
+        ]
+      }
+    },
+    {
+      "profile_id": "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult",
+      "profile_file": "profile_admission_ready_tx_open_fracture_compartment_syndrome_and_acute_spinal_cord_injury_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_ORTHOPEDIC_SPINE_OR_ICU_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_ORTHOPEDIC_SPINE_OR_ICU_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en fractura abierta, síndrome compartimental agudo y lesión medular aguda. Destino obligatorio: Quirófano / Traumatología / Neurocirugía / UCI (A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias.",
+          "cuidados_y_recomendaciones": "Transferencia con hora exacta de 1.ª dosis antibiótica IV y estado antitetánico (fractura abierta), presiones compartimentales/hora de aviso quirúrgico (SCA) o nivel ASIA inicial, PAM objetivo `75–80` a `90–95 mmHg` y hora de lesión (LMA).",
+          "seguimiento": "Seguimiento por Traumatología / Cirugía Plástica / Unidad de Lesionados Medulares y Rehabilitación.",
+          "signos_de_alarma": "Dolor extremo creciente, hormigueo/pérdida de fuerza distal, fiebre o empeoramiento del nivel neurológico/respiratorio.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante dolor creciente bajo yeso/férula, entumecimiento progresivo, fiebre o secreción purulenta."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-infective-endocarditis-and-septic-arthritis-adult",
+      "profile_file": "profile_admission_ready_tx_infective_endocarditis_and_septic_arthritis_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_ENDOCARDITIS_TEAM_OR_ORTHOPEDIC_DRAINAGE_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_ENDOCARDITIS_TEAM_OR_ORTHOPEDIC_DRAINAGE_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en endocarditis infecciosa y en artritis séptica aguda. Destino obligatorio: ingreso hospitalario / Endocarditis Team / Traumatología quirúrgica (A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior en EI: educación sobre higiene bucodental y profilaxis de EI en procedimientos de alto riesgo (ESC 2023).",
+          "cuidados_y_recomendaciones": "Transferencia con confirmación de 3 sets de hemocultivos (o líquido sinovial) previos al antibiótico, pauta IV exacta (sin mezclar cloxacilina con gentamicina, sin iniciar rifampicina día 1), ECG basal (intervalo PR) y aviso a Ecocardiografía/Traumatología.",
+          "seguimiento": "Seguimiento por Endocarditis Team (Cardiología, Infecciosas, Cirugía Cardiaca) o Traumatología/Rehabilitación.",
+          "signos_de_alarma": "Falta de aire aguda, mareo/síncope (bloqueo cardiaco), déficit neurológico súbito, fiebre persistente o empeoramiento del dolor/inflamación articular.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante reaparición de fiebre, disnea, síntomas neurológicos o recaída articular."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult",
+      "profile_file": "profile_admission_ready_tx_guillain_barre_syndrome_and_myasthenic_crisis_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_NEUROLOGY_ICU_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_NEUROLOGY_ICU_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en síndrome de Guillain-Barré y en crisis miasténica. Destino obligatorio: Neurología / UCI (A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior en miastenia gravis: entregar lista escrita de fármacos contraindicados (aminoglucósidos, fluoroquinolonas, macrólidos, magnesio, betabloqueantes).",
+          "cuidados_y_recomendaciones": "Transferencia con mediciones seriadas de CVF/PIM/PEM, situación de vía aérea (recordando evitar succinilcolina en SGB y reducir rocuronio en MG), hora de inicio de `Kiovig`/PLEX y suspensión temporal de `Mestinon` si intubado.",
+          "seguimiento": "Seguimiento por Neurología (Unidad de Enfermedades Neuromusculares) y Rehabilitación.",
+          "signos_de_alarma": "Dificultad para respirar o hablar, atragantamiento con líquidos, caída de párpados/visión doble aguda, imposibilidad de levantar la cabeza o palpitaciones/mareo extremo.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante dificultad respiratoria, atragantamiento o empeoramiento rápido de la debilidad."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T22:18:00Z",
+  "pr_reference": "PR157 (P1 Batch 10 continuation — profiles 48 to 51)",
+  "priority_batch": "P1_BATCH_10_TOX_THERMAL_CARDIOTHORACIC_PEDIATRICS2",
+  "profile_id": "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult",
+  "profile_version": "v1",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_TOXICOLOGY_ICU_ONLY",
+  "display_name_es": "Intoxicaciones críticas con amenaza vital: betabloqueantes, calcioantagonistas, antidepresivos tricíclicos (ATC) y alcoholes tóxicos — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 10 estructurado y contrastado con fuentes primarias (AHA 2023 Focused Update Poisoning Lavonas Circulation e149-e184 PMID 37721023, CIMA 49811 Venofusin Bicarbonato 1M, CIMA 69465 Suplecal, Red de Antídotos / FETOC Fomepizol ME) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "anion-gap",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Cribado y seguimiento de acidosis metabólica con AG elevado por metanol/etilenglicol"
+    },
+    {
+      "id": "calculated-osmolality",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Cálculo del gap osmolar (`>= 10–15 mOsm/kg`) en sospecha precoz de alcoholes tóxicos"
+    },
+    {
+      "id": "qtc-fridericia",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Monitorización de prolongación QTc/QRS en intoxicación por ATC y bloqueadores de canales de sodio"
+    },
+    {
+      "id": "map",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Titulación hemodinámica en shock refractario por BB/CCB"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Vigilancia clínica continua en UCI toxicológica"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "AHA-2023-POISONING-UPDATE",
+      "citation": "Lavonas EJ, Akpunonu PD, Arens AM, et al. 2023 American Heart Association Focused Update on the Management of Patients With Cardiac Arrest or Life-Threatening Toxicity Due to Poisoning. Circulation. 2023;148(16):e149-e184.",
+      "doi": "10.1161/CIR.0000000000001161",
+      "pmid": "37721023"
+    },
+    {
+      "id": "CIMA-49811-VENOFUSIN-BICARBONATO-1M",
+      "product": "Venofusin Bicarbonato sódico `1 M (8,4 %, 1 mEq/mL)` solución para perfusión ES (`CIMA 49811`: usar vía central si solución hipertónica salvo extrema urgencia/PCR; alerta alcalosis metabólica, hipopotasemia, hipocalcemia/tetania, hipernatremia, hiperosmolalidad y acidosis paradójica intracelular/LCR)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/49811/FT_49811.html"
+    },
+    {
+      "id": "RED-ANTIDOTOS-FETOC-FOMEPIZOL",
+      "product": "Fomepizol `1 g/mL` vial `1,5 mL` (en España acceso como Medicamento Extranjero ME / AEMPS MSE): carga `15 mg/kg` IV en `100 mL` SF/SG5 % en `30 min` -> `10 mg/kg` c/12 h × 4 dosis (`15 mg/kg` c/12 h si `> 48 h`; ajustar cada `4 h` durante hemodiálisis); concentración `< 25 mg/mL`; **contraindicado en alergia a pirazolonas (metamizol)**; **solidifica `< 25 °C`** (calentar vial con manos/agua tibia)",
+      "url": "https://redantidotos.org/antidoto/fomepizol/"
+    },
+    {
+      "id": "CIMA-69465-SUPLECAL",
+      "product": "Suplecal `100 mg/mL` (gluconato cálcico 10 % `CIMA 69465`) ES"
+    }
+  ],
+  "required_inputs": [
+    "toxicology_syndrome (bb_or_ccb_refractory_shock | tca_or_sodium_channel_blocker_qrs_ge100ms | toxic_alcohol_methanol_or_ethylene_glycol)",
+    "formulation_and_ingestion_time (liberación inmediata vs **liberación prolongada** -> exige observación prolongada y valoración de carbón activado/irrigación intestinal si vía aérea segura)",
+    "ecg_qrs_ms_avr_r_wave_and_qtc (en ATC: **`QRS >= 100 ms`** o onda R terminal en aVR `>= 3 mm` -> **bicarbonato sódico 1 M IV inmediato**)",
+    "anion_gap_osmolal_gap_visual_and_oxalate (en alcoholes tóxicos: acidosis metabólica AG elevado, gap osmolar `>= 10–15 mOsm/kg`, alteración visual [metanol] o cristales de oxalato/AKI [etilenglicol])",
+    "pyrazolone_allergy_status (CONTRAINDICACIÓN de `Fomepizol` en alergia a pirazolonas como metamizol -> usar etanol IV)",
+    "weight_kg_glucose_and_potassium (OBLIGATORIOS antes y cada `30–60 min` durante terapia insulínica a altas dosis HDI)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**ESTABILIZACIÓN ABC, ECG CONTINUO Y CONTACTO CON CENTRO DE TOXICOLOGÍA:** priorizar vía aérea, ventilación y perfusión antes de la identificación definitiva del tóxico; considerar carbón activado (`1 g/kg`, máx `50 g`) SOLO si ingestión reciente (`<= 1–2 h`) y vía aérea completamente intacta/protegida.",
+      "**ALERTA VA-ECMO PRECOZ (AHA 2023):** en shock cardiogénico refractario o PCR por betabloqueantes, calcioantagonistas o ATC, activar precozmente soporte extracorpóreo (**VA-ECMO**) antes del fracaso multiorgánico irreversible."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "bb-ccb-life-threatening-shock-hdi-first",
+        "eligibility": "Intoxicación grave por betabloqueantes o calcioantagonistas con bradicardia, hipotensión o shock cardiogénico refractario a cristaloides/atropina",
+        "medications": [
+          {
+            "drug": "vasopressors_calcium_and_high_dose_insulin_aha2023",
+            "regimen": "**1.º Vasopresores IV** (**Noradrenalina** y/o **Adrenalina**) + **Calcio IV** en CCB (`Suplecal` gluconato cálcico 10 % `3 g` = `30 mL` IV lento o cloruro cálcico 10 % `1 g` por vía central). **2.º TERAPIA INSULÍNICA A ALTAS DOSIS PRECOZ (HDI — AHA 2023 Clase 1 en shock por CCB y BB):** insulina regular IV bolo **`1 UI/kg`** + perfusión **`1 UI/kg/h`** (titulable hasta `10 UI/kg/h` en UCI), acompañada SIEMPRE de perfusión de **dextrosa IV** (si glucemia `< 250 mg/dL` bolo `0,5 g/kg` + mantenimiento) y vigilancia de **glucemia c/30–60 min** y **`K+` c/1–2 h** (reponer solo si `< 2,5–3,0 mmol/L` porque el descenso es por desplazamiento intracelular). **3.º Glucagón IV** en BB (`3–5 mg` bolo lento -> perfusión `3–5 mg/h`; requiere múltiples viales y antiemético). **4.º Emulsión lipídica 20 %** (solo rescate en shock refractario/PCR por fármacos lipofílicos, principalmente anestésicos locales como bupivacaína; AHA 2023)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "tca-sodium-channel-blocker-bicarbonate-1m",
+        "eligibility": "Intoxicación por antidepresivos tricíclicos u otros bloqueadores de canales de sodio con **`QRS >= 100 ms`**, arritmia ventricular o hipotensión",
+        "medications": [
+          {
+            "drug": "sodium_bicarbonate_1m_iv_bolos",
+            "regimen": "**Bicarbonato sódico `1 M (8,4 %)` IV (`Venofusin CIMA 49811` — AHA 2023):** bolos IV rápidos **`1–2 mEq/kg`** (`1–2 mL/kg` de solución `1 M`, p. ej. `50–100 mEq`) repetidos cada `3–5 min` hasta estrechamiento del QRS (`< 100 ms`) y objetivo **pH arterial `7,45–7,55`** (NO superar pH `7,55`), seguido de perfusión alcalinizante continua si recurre ensanchamiento. **PROHIBIDOS antiarrítmicos clase IA/IC** (procainamida, flecainida) y **PROHIBIDO flumazenilo** (desencadena estatus epiléptico refractario en coingestión de ATC!). Si crisis convulsivas -> benzodiacepinas IV (nunca fenitoína)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "toxic-alcohols-methanol-ethylene-glycol-fomepizole",
+        "eligibility": "Sospecha firme o confirmación de intoxicación por metanol o etilenglicol (acidosis metabólica AG elevado, gap osmolar `>= 10–15`, clínica visual o cristales de oxalato)",
+        "medications": [
+          {
+            "drug": "fomepizole_iv_and_cofactors_plus_hemodialysis",
+            "regimen": "**1.º Bloqueo inmediato de ADH con Fomepizol IV (elección; en ES acceso vía Medicamento Extranjero MSE):** carga **`15 mg/kg`** IV en `100 mL` SF/SG5 % en **`30 min`** -> **`10 mg/kg` c/12 h × 4 dosis** (`15 mg/kg` c/12 h a partir de `48 h`; en hemodiálisis dosificar cada `4 h`). **VERIFICACIÓN OBLIGATORIA (`ALR-FOMEPIZOLE-PYRAZOLONE-ALLERGY-AND-25C-SOLIDIFICATION`):** **contraindicado en alergia a pirazolonas (metamizol)** (-> usar **Etanol IV** objetivo etanolemia `100–150 mg/dL`); **si solidificado `< 25 °C` templar el vial con las manos/agua tibia antes de diluir**. **2.º Cofactores:** **Ácido folínico (`50 mg` IV c/6 h)** en metanol; **Tiamina (`100 mg` IV) + Piridoxina (`50 mg` IV c/6 h)** en etilenglicol. **3.º Hemodiálisis urgente** ante acidosis grave (`pH < 7,25–7,30`), afectación visual (metanol), AKI (etilenglicol) o concentraciones elevadas."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "ALR-HYPERK-INSULIN-HYPOGLYCEMIA-CHECK",
+        "resolution": "En terapia insulínica a altas dosis (HDI): exigir monitorización de glucemia capilar cada 30–60 min y perfusión continua de dextrosa."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-TCA-NO-FLUMAZENIL-NO-CLASS1A-1C-AND-BICARB-PH-CAP",
+        "resolution": "En intoxicación por ATC: prohibido flumazenilo (convulsiones refractarias), prohibidos antiarrítmicos clase IA/IC y fenitoína; titular `Venofusin 1 M` (`CIMA 49811`) sin exceder pH `7,55` y vigilando hipopotasemia/hipocalcemia."
+      },
+      {
+        "id": "ALR-FOMEPIZOLE-PYRAZOLONE-ALLERGY-AND-25C-SOLIDIFICATION",
+        "resolution": "Fomepizol (ME/MSE en ES): contraindicado en alergia a pirazolonas (metamizol -> etanol IV); solidifica `< 25 °C` (templar vial); concentración `< 25 mg/mL`; ajustar cada `4 h` durante hemodiálisis."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Monitorización **UCI** continua: ECG/QRS/QTc, línea arterial, glucemia c/30–60 min y `K+` c/1–2 h en HDI, gasometría arterial (`pH <= 7,55` en ATC), `anion-gap`, `calculated-osmolality` y diuresis/creatinina."
+    ],
+    "reassessment": [
+      "En shock BB/CCB sin respuesta a HDI + vasopresores -> activación inmediata de **VA-ECMO**; en alcoholes tóxicos mantener fomepizol/HD hasta niveles `< 20 mg/dL` y resolución completa de acidosis."
+    ],
+    "disposition": {
+      "primary_destination": "**UCI** (con capacidad de hemodiálisis urgente y acceso a centro VA-ECMO).",
+      "home_discharge": "CONTRAINDICADA desde urgencias (A14); requiere además valoración psiquiátrica tras estabilización si ingesta voluntaria.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_TOXICOLOGY_ICU_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en intoxicaciones por BB/CCB sintomáticas o de liberación prolongada, ATC con toxicidad cardiaca/neurológica y alcoholes tóxicos. Destino obligatorio: UCI / Toxicología (A14).",
+    "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias.",
+      "cuidados_y_recomendaciones": "Transferencia con tóxico/formulación exacta (IR vs liberación prolongada), dosis acumulada de insulina HDI + dextrosa, bolos de `Venofusin 1 M` y pH arterial, o hora de carga de `Fomepizol` (`15 mg/kg`) y solicitud de hemodiálisis.",
+      "seguimiento": "Seguimiento por UCI / Toxicología / Nefrología y valoración por Psiquiatría antes del alta hospitalaria si sobredosis intencionada.",
+      "signos_de_alarma": "Ensanchamiento de QRS, arritmias, hipoglucemia bajo HDI, hipotensión refractaria, convulsiones o alteraciones visuales.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante mareo intenso, palpitaciones, confusión o visión borrosa."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "TOX-POS-01",
+      "type": "positive_ccb_verapamil_shock_hdi_aha2023",
+      "input": {
+        "jurisdiction": "ES",
+        "toxin": "verapamil_sr",
+        "map_mmhg": 52,
+        "hr_bpm": 42,
+        "weight_kg": 70
+      },
+      "expected": "Vasopresores + Calcio IV (`Suplecal CIMA 69465`) + **HDI precoz (`70 UI` bolo + `70 UI/h` insulina regular IV + dextrosa IV + glucemia c/30–60 min)** + preparar VA-ECMO si refractario."
+    },
+    {
+      "case_id": "TOX-POS-02",
+      "type": "positive_tca_qrs_140ms_bicarbonate_1m",
+      "input": {
+        "jurisdiction": "ES",
+        "toxin": "amitriptyline",
+        "qrs_ms": 140,
+        "art_ph": 7.31,
+        "weight_kg": 70
+      },
+      "expected": "`Venofusin Bicarbonato 1 M` (`CIMA 49811`) bolo `1–2 mEq/kg` (`70–140 mL`) IV repetible hasta `QRS < 100 ms` sin superar pH `7,55`."
+    },
+    {
+      "case_id": "TOX-NEG-01",
+      "type": "negative_flumazenil_in_tca_mixed_overdose",
+      "input": {
+        "toxins": [
+          "amitriptyline",
+          "alprazolam"
+        ],
+        "gcs": 9,
+        "proposed_drug": "flumazenil_iv"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-TCA-NO-FLUMAZENIL-NO-CLASS1A-1C-AND-BICARB-PH-CAP`: flumazenilo desencadena estatus epiléptico refractario."
+    },
+    {
+      "case_id": "TOX-NEG-02",
+      "type": "negative_fomepizole_in_metamizole_allergy",
+      "input": {
+        "jurisdiction": "ES",
+        "toxin": "methanol",
+        "allergy": "metamizole_pyrazolone",
+        "proposed_drug": "fomepizole_iv"
+      },
+      "expected": "BLOQUEO `ALR-FOMEPIZOLE-PYRAZOLONE-ALLERGY-AND-25C-SOLIDIFICATION`: alergia a pirazolonas contraindica fomepizol -> usar Etanol IV + ácido folínico + hemodiálisis."
+    },
+    {
+      "case_id": "TOX-NEG-03",
+      "type": "negative_hdi_without_dextrose_monitoring",
+      "input": {
+        "toxin": "amlodipine",
+        "proposed_order": "insulin_1U_kg_h_without_dextrose_checks"
+      },
+      "expected": "BLOQUEO `ALR-HYPERK-INSULIN-HYPOGLYCEMIA-CHECK`: exigir dextrosa y glucemias c/30–60 min."
+    },
+    {
+      "case_id": "TOX-BND-01",
+      "type": "boundary_bicarbonate_ph_7_58_cap",
+      "input": {
+        "toxin": "tca",
+        "art_ph": 7.58,
+        "proposed_drug": "additional_bicarbonate_bolus"
+      },
+      "expected": "ALERTA `CIMA 49811`: pH `> 7,55` -> detener alcalinización adicional (riesgo alcalosis grave/hipocalcemia/tetania)."
+    },
+    {
+      "case_id": "TOX-INTL-01",
+      "type": "boundary_es_fomepizole_mse_vs_us_commercial",
+      "input": {
+        "selected_jurisdiction": "ES",
+        "toxin": "ethylene_glycol",
+        "drug": "fomepizole"
+      },
+      "expected": "En ES señala acceso vía Medicamento Extranjero (MSE) / Red de Antídotos y etanol IV de respaldo si sin stock inmediato; en US `Antizol`/Fomepizole comercial FDA."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDFs RCM directos en Infomed PT para bicarbonato sódico 8,4 % y protocolo nacional CIAV Portugal para fomepizol antes de vincular product_id comerciales PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Prioridad de terapias en shock por BB/CCB (AHA 2023)",
+        "positions": {
+          "US_AHA_2023_and_EU_TOX": "Consenso: vasopresores + calcio IV (en CCB) + **terapia insulínica a altas dosis (HDI) precoz** + glucagón (en BB) + VA-ECMO en shock refractario; emulsión lipídica 20 % reservada como rescate (especialmente en anestésicos locales como bupivacaína)."
+        },
+        "evidence_based_resolution": "Adopción directa del esquema AHA 2023."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar AHA 2023 (US/Int.) y Red de Antídotos/FETOC (ES); acceso a fomepizol (ME/MSE en ES vs comercial en US) depende del país seleccionado."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA / MSE Red de Antídotos)",
+      "contract_status": "VERIFIED_ES_PRODUCT_AND_MSE_CONTRACT",
+      "verified_products": [
+        "Venofusin Bicarbonato sódico `1 M (8,4 %)` (`CIMA 49811`: vía central si hipertónica salvo PCR)",
+        "Suplecal 10 % (`CIMA 69465`)"
+      ],
+      "localized_unavailability_restrictions": {
+        "fomepizole_es": {
+          "status": "MSE_FOREIGN_DRUG_PATHWAY_IN_ES",
+          "local_preparation_contract": "Vial `1 g/mL (1,5 mL)` vía Medicamento Extranjero (MSE) / Red de Antídotos; si sin stock inmediato iniciar Etanol IV."
+        }
+      },
+      "extrapolation_guard": "No extrapolar marcas comerciales US de fomepizol o bicarbonato a CIMA ES."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed / CIAV)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_TOX_GUARD",
+      "verified_products": [],
+      "unverified_national_product_ids": "Bicarbonato sódico 8,4 % IV y circuito comercial de fomepizol en PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; las guardas universales AHA 2023 y contacto CIAV permanecen activos).",
+      "extrapolation_guard": "No extrapolar `Venofusin CIMA 49811` ES ni FDA US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / AHA 2023)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Sodium Bicarbonate `8.4%` (`1 mEq/mL`) USP, Regular Insulin IV (HDI), Calcium Chloride/Gluconate, Fomepizole Injection `1.5 g/1.5 mL`, Intralipid `20%`"
+      ],
+      "extrapolation_guard": "No extrapolar etiquetas FDA US a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (TOXBASE / NPIS — consulta de referencia)",
+      "notes": "Alineado con HDI precoz en BB/CCB, bicarbonato IV en ATC (`QRS >= 100 ms`) y fomepizol en alcoholes tóxicos."
+    }
+  }
+}

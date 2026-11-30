@@ -9,26 +9,22 @@
   "modules": 132,
   "procedures": 8,
   "with_flow_projection": 3,
-  "with_review_only_candidate_profile": 46,
+  "with_review_only_candidate_profile": 54,
   "reference_only": 59,
   "reachable_by_fast": 35,
-  "protocol_gaps": 40
+  "protocol_gaps": 34
  },
  "protocol_gap_module_ids": [
   "abdominal-aortic-aneurysm",
   "acute-liver-failure",
   "acute-respiratory-failure",
-  "acute-spinal-cord-compression",
   "adult-cardiac-arrest",
-  "alcohol-withdrawal",
   "altered-consciousness",
-  "cardiac-tamponade-pericardial-emergency",
   "cardiogenic-shock",
   "cauda-equina-conus-emergency",
   "delirium",
   "ent-emergencies:bell-palsy",
   "high-flow-nasal-oxygen",
-  "infective-endocarditis",
   "life-threatening-hemoptysis",
   "lower-gi-bleeding",
   "noninvasive-ventilation",
@@ -42,7 +38,6 @@
   "pediatric-cardiac-arrest",
   "pediatric-cns-infection",
   "pediatric-dehydration-shock",
-  "pediatric-dka",
   "pediatric-drowning-hypothermia",
   "pediatric-head-injury",
   "pediatric-hypertensive-emergency",
@@ -52,7 +47,6 @@
   "pediatric-shock",
   "smoke-inhalation-toxic-injury",
   "suicide-risk",
-  "tension-pneumothorax",
   "traumatic-intracranial-mass-effect",
   "undifferentiated-shock"
  ],
@@ -384,10 +378,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": [
@@ -400,7 +396,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "adrenal-crisis",
@@ -540,10 +536,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult"
+   ],
    "calculators_named": {
     "scales": [
      "ciwa-ar",
@@ -557,7 +555,7 @@
     "dexmedetomidine"
    ],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "altered-consciousness",
@@ -744,10 +742,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -758,7 +758,7 @@
     "norepinephrine"
    ],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "cardiogenic-shock",
@@ -1463,10 +1463,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": true
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-severe-accidental-hypothermia-and-heat-stroke-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -1705,10 +1707,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-infective-endocarditis-and-septic-arthritis-adult"
+   ],
    "calculators_named": {
     "scales": [
      "heart"
@@ -1721,7 +1725,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "iv-antihypertensive-selection",
@@ -2053,10 +2057,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": true
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -2426,10 +2432,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-pediatric-critical-status-epilepticus-dka-and-intussusception"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -2438,7 +2446,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "pediatric-drowning-hypothermia",
@@ -2812,6 +2820,7 @@
     "reference_only": false
    },
    "candidate_profile_ids": [
+    "tx-pediatric-critical-status-epilepticus-dka-and-intussusception",
     "tx-status-epilepticus-adult-pediatric"
    ],
    "calculators_named": {
@@ -3277,10 +3286,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult"
+   ],
    "calculators_named": {
     "scales": [
      "heart"
@@ -3293,7 +3304,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "thyroid-storm",
@@ -3337,7 +3348,8 @@
     "reference_only": true
    },
    "candidate_profile_ids": [
-    "tx-acetaminophen-and-opioid-overdose-adult"
+    "tx-acetaminophen-and-opioid-overdose-adult",
+    "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult"
    ],
    "calculators_named": {
     "scales": [],

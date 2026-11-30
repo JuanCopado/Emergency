@@ -1,0 +1,82 @@
+{
+  "schema": "emergency.p1-batch9-profile-adjudication-prep.pr157.v1",
+  "generated_utc": "2026-11-30T22:10:00Z",
+  "pr_reference": "PR157 (incremental Gemini delivery — P1 Batch 9: profiles 44 to 47)",
+  "status": "REVIEW_ONLY_NOT_ADMITTED",
+  "runtime_enabled": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "self_review_disclosure": "Paquete P1 Lote 9 (abstinencia alcohólica grave/DTs/Wernicke, fractura abierta/SCA/lesión medular aguda, endocarditis/artritis séptica y SGB/crisis miasténica) elaborado por Gemini con fuentes primarias; NO constituye validación clínica independiente humana.",
+  "profiles": [
+    {
+      "profile_id": "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult",
+      "file": "profile_admission_ready_tx_alcohol_withdrawal_delirium_tremens_and_wernicke_adult_v1.json",
+      "sha256": "bf8e3641dea7fcca02781835c1fc918259d5f9a7708530788d98939941297235",
+      "bytes": 18630,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "anion-gap",
+        "news2",
+        "qtc-fridericia"
+      ]
+    },
+    {
+      "profile_id": "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult",
+      "file": "profile_admission_ready_tx_open_fracture_compartment_syndrome_and_acute_spinal_cord_injury_adult_v1.json",
+      "sha256": "1edce8434e5ef4b747d52ed10295a480479fb65de8b6bdbed5c43b37a29618fa",
+      "bytes": 19359,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "cockcroft-gault",
+        "kdigo-aki",
+        "map",
+        "news2"
+      ]
+    },
+    {
+      "profile_id": "tx-infective-endocarditis-and-septic-arthritis-adult",
+      "file": "profile_admission_ready_tx_infective_endocarditis_and_septic_arthritis_adult_v1.json",
+      "sha256": "67c7ed4ab5cf60ca86fc5a30539229c54912543fcd33705c50660ab5a18ea914",
+      "bytes": 18340,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "cockcroft-gault",
+        "kdigo-aki",
+        "news2",
+        "sofa"
+      ]
+    },
+    {
+      "profile_id": "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult",
+      "file": "profile_admission_ready_tx_guillain_barre_syndrome_and_myasthenic_crisis_adult_v1.json",
+      "sha256": "694bcd8409738e30db023dd9f20ebea230d98d0af3e6c06881c1940bb88e7f9d",
+      "bytes": 18426,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "cockcroft-gault",
+        "news2"
+      ]
+    }
+  ]
+}
