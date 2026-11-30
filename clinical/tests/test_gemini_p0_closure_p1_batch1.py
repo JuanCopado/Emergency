@@ -34,9 +34,12 @@ class P0Closure(unittest.TestCase):
     def test_discharge_matrix_follows_the_current_versions_with_no_stale_pointer(self):
         report = closure.discharge_matrix_report()
         self.assertEqual(report["problems"], [])
-        stale = {item["profile_id"]: item["problems"] for item in report["profiles"] if item["problems"]}
-        self.assertEqual(set(stale), set(closure.STALE_MATRIX_POINTERS_V9))
-        self.assertEqual(closure.unexpected_matrix_problems(report), [])
+        # Registry v11 reissued the matrix (v2) with the five P0 pointers updated: no stale pointer is tolerated any more.
+        self.assertEqual({item["profile_id"]: item["problems"] for item in report["profiles"] if item["problems"]}, {})
+        self.assertEqual(closure.STALE_MATRIX_POINTERS_V9, frozenset())
+        import hashlib
+        raw = (closure.PACK / "individualized_discharge_matrix_11_profiles_v2.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), "8526e618621dfbccebe404cc1a87c0429c7c7852b8ef2096ed9a630e13d7cccf")
 
     def test_rivaroxaban_missed_dose_is_phase_specific_in_the_pe_discharge(self):
         pe = json.loads((readiness.CANDIDATES_V5 / dict(readiness.CANDIDATE_FILES_V6)["tx-pulmonary-embolism-dvt-adult"]).read_text(encoding="utf-8"))

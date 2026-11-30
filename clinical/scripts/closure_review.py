@@ -20,10 +20,8 @@ def _json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-# Registry v9 reissued five P0 profiles but not the discharge matrix: its file pointer is stale for these ids (payloads are identical).
-# The gap is reported to Gemini; anything beyond this exact pointer problem on exactly these ids is still a failure.
-STALE_MATRIX_POINTERS_V9 = frozenset({"tx-cap-adult", "tx-copd-exacerbation-adult", "tx-stemi-acute-phase-adult",
-                                      "tx-renal-colic-and-uti-adult", "tx-ssti-cellulitis-abscess-adult"})
+# Registry v11 reissued the discharge matrix (v2, sha256 8526e618…cccf) with the five P0 pointers updated; the temporary v9 exception is closed.
+STALE_MATRIX_POINTERS_V9 = frozenset()
 
 
 def unexpected_matrix_problems(report):
@@ -41,7 +39,7 @@ def unexpected_matrix_problems(report):
 def discharge_matrix_report(directory=CANDIDATES_V5, files=None):
     from profile_integration_readiness import CANDIDATE_FILES_V6
     files = CANDIDATE_FILES_V6 if files is None else files  # current versions; the matrix follows them (rev2)
-    matrix = _json(PACK / "individualized_discharge_matrix_11_profiles_v1.json")
+    matrix = _json(PACK / "individualized_discharge_matrix_11_profiles_v2.json")
     problems = []
     inv = matrix["global_invariants"]
     if inv.get("automatic_discharge_allowed") is not False or inv.get("iv_to_home_promotion_allowed") is not False:
@@ -116,7 +114,7 @@ def discharge_for_treatment(profile_id, plan_digest, country_code=None):
     inpatient-only profile returns its hand-over block marked not applicable. Nothing here is called by a route.
     """
     from intl_profile_case_resolvers import localize_emergency_text
-    matrix = _json(PACK / "individualized_discharge_matrix_11_profiles_v1.json")
+    matrix = _json(PACK / "individualized_discharge_matrix_11_profiles_v2.json")
     row = next((r for r in matrix["profiles"] if r["profile_id"] == profile_id), None)
     if row is None:
         raise ValueError("unknown profile")
