@@ -200,3 +200,63 @@ def p1_batch1_report(path=P1_BATCH1):
         rows.append({"profile_id": profile["profile_id"], "problems": problems, "calculator_aliases": aliased, "runtime_enabled": False})
     return {"runtime_enabled": False, "findings": findings, "profiles": rows, "alerts": len(data["new_pharmacological_alerts_non_duplicated"]),
             "alerts_runtime_enabled": [a["alert_id"] for a in data["new_pharmacological_alerts_non_duplicated"] if a.get("runtime_allowed") is not False]}
+
+
+# ---- Gemini P1 profiles (PR157 batches 1-4): structural review, hash pins and unverified-claim detectors. Review-only. ----
+P1_BATCHES = tuple(sorted(int(p.name.split("batch")[1].split("-")[0]) for p in (ROOT / "references").glob("profile-adjudication-prep-p1-batch*-20261130.json")))  # every delivered batch is reviewed
+P1_REQUIRED_FLAGS = (("runtime_allowed_in_pr152", False), ("automatic_discharge_allowed", False), ("iv_to_home_promotion_allowed", False),
+                     ("cross_country_smpc_extrapolation_allowed", False))
+_PHONE = None
+
+
+def _p1_paths(batch):
+    return (ROOT / f"references/profile-adjudication-prep-p1-batch{batch}-20261130.json", ROOT / f"references/profile-candidates-p1-batch{batch}")
+
+
+def p1_profile_review(profile, registry):
+    """Problems and unverified claims read from one P1 profile; never edits and never adopts."""
+    import re
+    from intl03_layers import conformance
+    from profile_integration_readiness import REQUIRED_SECTIONS, detect_defects
+    problems = [f"FLAG_NOT_{expected}:{name}" for name, expected in P1_REQUIRED_FLAGS if profile.get(name, False) is not expected]
+    problems += [f"MISSING_SECTION:{name}" for name in REQUIRED_SECTIONS if not profile.get(name)]
+    reused = [CALCULATOR_ALIASES.get(c["id"], c["id"]) for c in profile.get("canonical_calculators_and_scales_reused", [])]
+    problems += [f"UNKNOWN_CALCULATOR:{c}" for c in reused if c not in registry]
+    blob = json.dumps(profile, ensure_ascii=False)
+    if re.search(r"(?<!\d)(112|911|999)(?!\d)|llamar al \d{3}", json.dumps(profile.get("discharge_patient_instructions", {}), ensure_ascii=False)):
+        problems.append("EMERGENCY_NUMBER_HARDCODED")
+    blockers = list(detect_defects(profile))
+    intl = {rule: found for rule, found in conformance(profile)["findings"].items() if found}
+    blockers += [f"{rule}:{item}" for rule, found in intl.items() for item in found]
+    pid = profile["profile_id"]
+    if pid == "tx-acute-gout-flare-adult" and re.search(r"PT\s*`?med_id=2073`?[^;\"]*`?1 mg`?", blob):
+        blockers.append("PT_COLCHICINE_REGIMEN_CONTRADICTS_APPROVED_BLOCK (DEC-PT-RCM-03/04)")
+    if pid == "tx-dka-hhs-adult" and re.search(r"K\+ ?< ?3,5[^\"]{0,160}\b(10|20)\s*[–-]\s*40\s*mEq/h", blob):
+        blockers.append("DKA_POTASSIUM_RATE_ABOVE_ADA_2024_START_RATE (ADA 2024 read: start 10 mmol/h with K+ < 3.5; citation of the primary table needed)")
+    return problems, blockers, intl
+
+
+def p1_batches_report(batches=P1_BATCHES):
+    import hashlib
+    from profile_integration_readiness import REGISTRY, UNIVERSAL_BLOCKER, _ids
+    registry = _ids(_json(REGISTRY), set())
+    rows = []
+    for batch in batches:
+        prep_path, directory = _p1_paths(batch)
+        prep = _json(prep_path)
+        if prep.get("runtime_enabled") is not False:
+            rows.append({"batch": batch, "profile_id": None, "structural_problems": ["PREP_RUNTIME_NOT_FALSE"]})
+        for entry in prep["profiles"]:
+            raw = (directory / entry["file"]).read_bytes()
+            problems = []
+            if hashlib.sha256(raw).hexdigest() != entry["sha256"] or len(raw) != entry["bytes"]:
+                problems.append("HASH_MISMATCH")
+            profile = json.loads(raw.decode("utf-8"))
+            if profile.get("profile_id") != entry["profile_id"]:
+                problems.append("PROFILE_ID_MISMATCH")
+            more, blockers, intl = p1_profile_review(profile, registry)
+            rows.append({"batch": batch, "profile_id": entry["profile_id"], "file": entry["file"], "structural_problems": problems + more,
+                         "material_blockers": [UNIVERSAL_BLOCKER] + blockers, "intl_findings": intl,
+                         "pending_owner_decisions": list(profile.get("pending_owner_medical_decisions", [])),
+                         "ready_for_activation": False, "runtime_enabled": False})
+    return {"runtime_enabled": False, "profiles": rows}

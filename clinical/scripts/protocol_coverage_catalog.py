@@ -31,6 +31,38 @@ PROFILE_MODULES = {
     "tx-upper-gi-bleeding-adult": ("upper-gi-bleeding",),
     "tx-anaphylaxis-adult-pediatric": ("anaphylaxis",),
     "tx-dka-hhs-adult": ("diabetic-ketoacidosis-hhs",),
+    # Gemini P1 batches 2-4 (review-only, PR157)
+    "tx-sepsis-septic-shock-adult": ("sepsis-shock",),
+    "tx-acute-ischemic-stroke-adult": ("acute-ischemic-stroke",),
+    "tx-status-epilepticus-adult-pediatric": ("status-epilepticus", "pediatric-status-epilepticus"),
+    "tx-acute-bacterial-meningitis-adult": ("cns-infection",),
+    "tx-severe-hyperkalemia-adult": ("potassium-emergencies",),
+    "tx-nste-acs-adult": ("acute-coronary-syndrome",),
+    "tx-ich-and-sah-adult": ("spontaneous-intracerebral-hemorrhage", "headache-sah"),
+    "tx-acute-adrenal-crisis-adult": ("adrenal-crisis",),
+    "tx-severe-symptomatic-hyponatremia-adult": ("sodium-emergencies",),
+    "tx-acetaminophen-and-opioid-overdose-adult": ("toxicology",),
+    "tx-bradyarrhythmia-and-tachyarrhythmia-adult": ("adult-arrhythmias",),
+    "tx-major-trauma-hemorrhagic-shock-adult": ("trauma-major-hemorrhage",),
+    # Gemini P1 batch 5 (review-only, PR157)
+    "tx-hypertensive-emergency-and-aortic-dissection-adult": ("hypertensive-emergencies", "acute-aortic-syndrome"),
+    "tx-acute-pancreatitis-and-cholangitis-adult": ("pancreatitis",),
+    "tx-thyroid-storm-and-myxedema-coma-adult": ("thyroid-storm", "myxedema-coma"),
+    "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis": ("bronchiolitis", "febrile-infant-0-90-days", "pediatric-sepsis"),
+    # Gemini P1 batch 6 (review-only, PR157)
+    "tx-obstetric-emergencies-preeclampsia-eclampsia-pph": ("obstetric-emergencies",),
+    "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult": ("acute-abdomen",),
+    "tx-high-risk-acute-headache-gca-and-cvt-adult": ("headache-sah",),
+    "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult": ("ophthalmology-emergencies", "ent-emergencies"),
+    # Gemini P1 batch 7 (review-only, PR157; registered version 38c7a8ed)
+    "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult": ("hematology-oncology",),
+    "tx-major-burns-and-smoke-inhalation-adult": ("major-burns",),
+    "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult": ("rhabdomyolysis",),
+    "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric": ("urologic-emergencies",),
+    # Gemini P1 batch 8 (review-only, PR157; registry v5). Cirrhosis decompensation maps to no module on purpose: acute-liver-failure is a different condition.
+    "tx-severe-agitation-serotonin-syndrome-and-nms-adult": ("psychiatric-emergencies",),
+    "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult": ("dermatology-severe", "soft-tissue-infections"),
+    "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult": ("acute-mesenteric-ischemia",),
 }
 PROCEDURE_BUNDLES = ("procedures-pharmacology.md", "emergency-procedures-index.md", "emergency-procedures-visual.md", "emergency-procedures-physician-visual-index.md")
 

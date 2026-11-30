@@ -1,0 +1,120 @@
+{
+  "schema": "emergency.reusable-national-pharmacological-adapter-contracts.p1-batch3.v1",
+  "generated_utc": "2026-11-30T20:59:00Z",
+  "pr_reference": "PR157 (P1 Batch 3 International Adaptation)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "architecture_invariants": {
+    "country_separated_from_ui_language": true,
+    "selectable_countries_territories_preserved": 249,
+    "protocol_duplication_by_country_prohibited": true,
+    "cross_country_smpc_extrapolation_allowed": false
+  },
+  "reusable_molecule_contracts": {
+    "calcium_iv_gluconate_vs_chloride": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "products": [
+          "Suplecal Mini-Plasco 94 mg/mL (CIMA 69465: 2,25 mmol/10 mL)",
+          "Cloruro de Calcio Braun 100 mg/mL (CIMA 49072: 6,8 mmol/10 mL)"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": []
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Calcium Gluconate 10% (2.3 mmol/10 mL)",
+          "Calcium Chloride 10% (6.8 mmol/10 mL)"
+        ]
+      }
+    },
+    "sodium_zirconium_cyclosilicate_oral": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Lokelma 5/10 g (EMA centralized: 10 g TID <= 48 h)"
+      },
+      "PT": {
+        "status": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "product": "Lokelma 5/10 g (EMA centralized: 10 g TID <= 48 h)"
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Lokelma 5/10 g (NDA 207078: 10 g TID <= 48 h)"
+      }
+    },
+    "fondaparinux_2_5mg_acs": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Arixtra 2,5 mg SC (EMA centralized; CrCl >= 20; UFH bolus in PCI)"
+      },
+      "PT": {
+        "status": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "product": "Arixtra 2,5 mg SC (EMA centralized; CrCl >= 20; UFH bolus in PCI)"
+      },
+      "US": {
+        "status": "NOT_FDA_APPROVED_FOR_ACS",
+        "product": null
+      }
+    },
+    "labetalol_and_urapidil_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "products": [
+          "Trandate 5 mg/mL (CIMA 55318)",
+          "Labetalol SALF 5 mg/mL (CIMA 89082)",
+          "Elgadil/Urapidil Accord 5 mg/mL (CIMA 60241/76741)"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": []
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Labetalol IV 5 mg/mL",
+          "Nicardipine IV",
+          "Clevidipine IV"
+        ],
+        "unavailable": [
+          "urapidil_not_fda_approved"
+        ]
+      }
+    },
+    "nimodipine_enteral_asah": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Nimotop 30 mg comp. (CIMA 58074: 60 mg enteral q4h x 21 d; NEVER IV)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Nimodipine 30 mg / Nymalize oral solution (FDA Boxed Warning NEVER IV)"
+      }
+    },
+    "hydrocortisone_iv_crisis": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "products": [
+          "Hidrocortisona Lorien 100 mg (CIMA 86292: 100 mg base)",
+          "Actocortina 75 mg (CIMA 28824: 74,53 mg base)"
+        ]
+      },
+      "PT": {
+        "status": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "product": "Solu-Cortef 100 mg/2 mL (Pfizer PT: 100 mg base)"
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Solu-Cortef 100 mg/2 mL Act-O-Vial (NDA 009866: 100 mg base)"
+      }
+    }
+  }
+}

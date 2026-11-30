@@ -10,8 +10,10 @@ Idioma: español. Respuestas breves, sin introducción ni resumen final.
 3. Índice de IDs: `grep -oE '^## [a-z0-9-]+' clinical/modules/*.md`.
 
 ## Intercambio entre agentes (ruta oficial)
-- Carpeta compartida oficial de EMERGENCY en Drive para todos los intercambios entre Claude Code, Gemini, OpenCode y ChatGPT: https://drive.google.com/drive/folders/1DUeujW5m2tVRiJxzg4mk1I4mOyAy86ah (ID `1DUeujW5m2tVRiJxzg4mk1I4mOyAy86ah`).
-- No crear carpetas alternativas. Verificar cada subida (tamaño y carpeta padre devueltos por Drive) y facilitar el enlace directo al archivo. Los ZIP llevan manifiesto SHA-256, rutas originales y commit exacto; sin datos de pacientes, imágenes restringidas ni credenciales.
+- Carpeta común autorizada de EMERGENCY en Drive (`03_GEMINI`) para todos los intercambios entre Claude Code, Gemini, OpenCode, ChatGPT, Codex y Antigravity: https://drive.google.com/drive/folders/16bzYgGHQ3n7qSXUZlScXwdsOIvdIyMWb (ID `16bzYgGHQ3n7qSXUZlScXwdsOIvdIyMWb`). La carpeta anterior `1DUeujW5m2tVRiJxzg4mk1I4mOyAy86ah` está dentro de ella y sigue siendo válida.
+- **Obligación de Claude Code:** depositar en esa carpeta todos sus entregables (informes, JSON, ZIP, resultados de QA, recibos) con nombre `CLAUDE_<tarea>_<fecha>_<versión>`, manifiesto SHA-256, rutas originales y commit exacto; conservar versiones anteriores; no crear carpetas alternativas.
+- **Ciclo con Gemini:** Gemini investiga y deposita; Claude Code recibe, coteja (tamaño, SHA-256 y manifiestos frente al último registro de entregas vigente), integra como solo revisión (`runtime_allowed=false`), prueba y deposita tras cada incremento material: resultado de integración, perfiles reconciliados, resultados QA, bloqueos residuales, `SHA256SUMS` y recibo de transferencia con HEAD exacto y estado de CI, en versiones sucesivas inequívocas (`_v2`, `_v3`…) conservando los históricos. Solo se integra la versión de un lote que figure en el registro de Gemini; un depósito posterior no registrado se señala y espera a su registro. Las discrepancias reales se devuelven a Gemini; no se repiten investigaciones cerradas.
+- Tras cada subida: comprobar existencia y acceso, tamaño en bytes y SHA-256 (los devueltos por Drive frente a los locales), y facilitar el enlace directo. Nunca declarar depositado lo que no se ha subido; declarar el bloqueo si lo hay. Sin datos de pacientes, imágenes restringidas ni credenciales.
 
 ## Mapa
 - `clinical/` competencia emergency-medicine (módulos .md, `references/`, `scripts/`, `tests/`).

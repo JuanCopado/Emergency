@@ -1,0 +1,96 @@
+{
+  "schema": "emergency.p1-batch1-profile-adjudication-prep.pr157.v1",
+  "generated_utc": "2026-11-30T19:40:00Z",
+  "pr_reference": "PR157 (incremental Gemini delivery — P1 Batch 1 of remaining clinical library)",
+  "status": "REVIEW_ONLY_NOT_ADMITTED",
+  "runtime_enabled": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "self_review_disclosure": "Paquete de 4 perfiles P1 completos elaborado por Gemini con fuentes primarias; NO constituye validación clínica independiente humana ni autoriza activación runtime.",
+  "profiles": [
+    {
+      "profile_id": "tx-acute-gout-flare-adult",
+      "file": "profile_admission_ready_tx_acute_gout_flare_adult_v1.json",
+      "sha256": "c3be09f859340be5535e7d6d38c2b531c327ec59051e3afd67e35f23ace7b7c6",
+      "bytes": 22718,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "cockcroft-gault",
+        "kdigo-aki"
+      ]
+    },
+    {
+      "profile_id": "tx-upper-gi-bleeding-adult",
+      "file": "profile_admission_ready_tx_upper_gi_bleeding_adult_v1.json",
+      "sha256": "e57eaf7001fe450fb5389bf273fb00c111e45fb78c5de0693b197a3671e2800e",
+      "bytes": 23752,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "cockcroft-gault",
+        "glasgow-blatchford",
+        "meld-na-formula",
+        "qtc-fridericia",
+        "shock-index-formula"
+      ]
+    },
+    {
+      "profile_id": "tx-anaphylaxis-adult-pediatric",
+      "file": "profile_admission_ready_tx_anaphylaxis_adult_pediatric_v1.json",
+      "sha256": "41162c1aadfdef11ea720872f9936cbcfe7fbb7d09cd9a5bfce99e85e9bd97e8",
+      "bytes": 20047,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "mgkg-dose",
+        "news2",
+        "pews",
+        "shock-index-formula"
+      ]
+    },
+    {
+      "profile_id": "tx-dka-hhs-adult",
+      "file": "profile_admission_ready_tx_dka_hhs_adult_v1.json",
+      "sha256": "30bab58d93aa6570e94bb45fcabac8cc41184a2fdff4f19a59acd9da51a1fe7c",
+      "bytes": 21835,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "albumin-corrected-anion-gap",
+        "anion-gap",
+        "calculated-osmolality",
+        "cockcroft-gault",
+        "corrected-sodium-glucose",
+        "effective-osmolality",
+        "free-water-deficit",
+        "winter-pco2"
+      ]
+    }
+  ],
+  "new_material_owner_decision_flagged": [
+    {
+      "id": "DEC-PT-COLCHICINE-RENAL-AMBIGUITY-01",
+      "profile_id": "tx-acute-gout-flare-adult",
+      "status": "OPEN_FOR_OWNER_ONLY_IF_PT_AUTOMATION_REQUESTED",
+      "note": "En PT (`Colchicine 1 mg Jaba Recordati med_id=2073`), el RCM presenta ambigüedad interna entre §4.3 ('insuficiencia renal grave' sin número) y §4.2 p. 3 (`< 50` / `< 10 mL/min`). Se conserva `NOT_EVALUABLE_PT_REGIMEN_NOT_DECIDED` como comportamiento fail-closed seguro."
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "schema": "emergency.individualized-discharge-matrix-p1-batch1-4-profiles.v1",
+  "generated_utc": "2026-11-30T19:40:00Z",
+  "pr_reference": "PR157 (P1 Batch 1)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed_in_pr152": false,
+  "last_checked_modified": false,
+  "global_invariants": {
+    "automatic_discharge_allowed": false,
+    "iv_to_home_promotion_allowed": false,
+    "separate_patient_document_linked_to_plan_digest": true,
+    "profiles_covered_count": 4,
+    "outpatient_capable_profiles_count": 3,
+    "inpatient_transfer_only_profiles_count": 1,
+    "hardcoded_emergency_phone_numbers": 0
+  },
+  "profiles": [
+    {
+      "profile_id": "tx-acute-gout-flare-adult",
+      "profile_file": "profile_admission_ready_tx_acute_gout_flare_adult_v1.json",
+      "discharge_template_id": "disch-acute-gout-flare-adult",
+      "direct_ed_discharge_allowed": true,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "disch-acute-gout-flare-adult",
+        "tratamiento_domiciliario": [
+          "Tomar únicamente el antiinflamatorio, corticoide oral o colchicina pautado en el plan validado respetando estrictamente la dosis máxima diaria.",
+          "Si su médico prescribió colchicina: **NO supere la dosis máxima indicada** y **SUSPENDA inmediatamente la colchicina** si aparece diarrea, náuseas o vómitos (NO tome medicamentos antidiarreicos para frenar esa diarrea y consulte con su médico); evite zumo de pomelo y nuevos antibióticos/fármacos sin consultar.",
+          "Si ya tomaba alopurinol o febuxostat de forma habitual: **NO lo suspenda** por el brote agudo salvo indicación expresa de su médico."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Reposo relativo de la articulación afectada y aplicación local de frío (hielo envuelto en paño 15–20 min varias veces al día).",
+          "Hidratación adecuada, evitar alcohol (especialmente cerveza y licores) y comidas ricas en purinas o bebidas azucaradas con fructosa."
+        ],
+        "seguimiento": [
+          "Control con su médico de familia o Reumatología en **1–2 semanas** para revisar resolución del brote, función renal y planificación/ajuste de tratamiento hipouricemiante de fondo (con profilaxis si procede)."
+        ],
+        "signos_de_alarma": [
+          "Fiebre (`>= 38 °C`), escalofríos o empeoramiento rápido con mal estado general (posible infección articular).",
+          "Diarrea intensa, vómitos persistentes, debilidad muscular marcada o sangrado digestivo (heces negras o vómito con sangre)."
+        ],
+        "criterios_de_reconsulta": [
+          "Acudir DE INMEDIATO a Urgencias ante fiebre, escalofríos, diarrea persistente tomando colchicina, hemorragia digestiva o ausencia de mejoría tras 48–72 horas."
+        ]
+      }
+    },
+    {
+      "profile_id": "tx-upper-gi-bleeding-adult",
+      "profile_file": "profile_admission_ready_tx_upper_gi_bleeding_adult_v1.json",
+      "discharge_template_id": "disch-very-low-risk-ugib-gbs-0-1",
+      "direct_ed_discharge_allowed": true,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "disch-very-low-risk-ugib-gbs-0-1",
+        "tratamiento_domiciliario": [
+          "Tomar exactamente la medicación gastroprotectora oral prescrita en el plan validado (habitualmente inhibidor de la bomba de protones antes del desayuno).",
+          "**NO tomar antiinflamatorios** (ibuprofeno, naproxeno, diclofenaco, dexketoprofeno, ketorolaco) ni aspirina o anticoagulantes sin valoración y autorización médica expresa."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Abstinencia estricta de alcohol y tabaco; dieta blanda según tolerancia y observación del color de las deposiciones."
+        ],
+        "seguimiento": [
+          "Acudir a la cita de endoscopia digestiva alta ambulatoria y control con su médico de familia o Digestivo según el plan entregado."
+        ],
+        "signos_de_alarma": [
+          "Nuevo vómito con sangre roja o aspecto oscuro similar a «posos de café».",
+          "Heces negras brillantes alquitranadas (melena) o con sangre roja abundante.",
+          "Mareo al incorporarse, sudoración fría, palidez intensa, palpitaciones, dolor torácico o pérdida de conocimiento (síncope)."
+        ],
+        "criterios_de_reconsulta": [
+          "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante cualquier signo de resangrado, mareo intenso o síncope."
+        ]
+      }
+    },
+    {
+      "profile_id": "tx-anaphylaxis-adult-pediatric",
+      "profile_file": "profile_admission_ready_tx_anaphylaxis_adult_pediatric_v1.json",
+      "discharge_template_id": "disch-anaphylaxis-post-observation",
+      "direct_ed_discharge_allowed": true,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "disch-anaphylaxis-post-observation",
+        "tratamiento_domiciliario": [
+          "Llevar SIEMPRE consigo **dos (2) autoinyectores de adrenalina** prescritos según su peso (`150 µg` en `15–30 kg`; `300 µg` en `> 30 kg` en ES/PT/US) y comprobar periódicamente la fecha de caducidad.",
+          "Si reaparecen síntomas graves (dificultad para respirar, inflamación de lengua/garganta, mareo o empeoramiento rápido): **inyectar el autoinyector en la cara externa del muslo inmediatamente** (mantener 3 segundos en `Altellus`/`EpiPen` o según dispositivo prescrito), recostarse con piernas elevadas (o sentado si le falta el aire) y solicitar asistencia médica urgente.",
+          "Completar únicamente la medicación sintomática adicional indicada en el plan validado (recordando que antihistamínicos o corticoides NUNCA sustituyen a la adrenalina)."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Evitar estrictamente el desencadenante sospechado (alimento, medicamento o picadura) hasta estudio alergológico completo; enseñar el uso del autoinyector a familiares, cuidadores o centro escolar.",
+          "No conducir ni manejar maquinaria pesada durante las horas siguientes a la reacción."
+        ],
+        "seguimiento": [
+          "Derivación preferente a consulta de **Alergología** para identificación definitiva del desencadenante, estudio de triptasa basal y plan de evitación/inmunoterapia."
+        ],
+        "signos_de_alarma": [
+          "Reaparición de ronchas generalizadas, hinchazón de labios/párpados/lengua, voz ronca o sensación de cierre de garganta (posible reacción bifásica en las primeras 24–72 h).",
+          "Dificultad para respirar, pitos en el pecho, tos persistente, dolor abdominal intenso con vómitos o mareo/desmayo."
+        ],
+        "criterios_de_reconsulta": [
+          "Aplicar el autoinyector de adrenalina si aparecen síntomas respiratorios, mareo o inflamación de garganta y acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales."
+        ]
+      }
+    },
+    {
+      "profile_id": "tx-dka-hhs-adult",
+      "profile_file": "profile_admission_ready_tx_dka_hhs_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_METABOLIC_MONITORING_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_METABOLIC_MONITORING_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias NO aplicable en CAD moderada-grave ni en SHH. Destino obligatorio: ingreso monitorizado o UCI hasta resolución metabólica completa y transición segura a insulina subcutánea con solapamiento de 1–2 horas (prohibido promover bombas IV a domicilio — A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: pauta subcutánea basal-bolo conciliada, retirada documentada de iSGLT2 si desencadenó CAD euglucémica y suministro de tiras de cetonemia/glucemia.",
+          "cuidados_y_recomendaciones": "Al alta hospitalaria posterior: plan escrito de «días de enfermedad» (sick-day rules: nunca suspender la insulina basal aunque coma menos, medir glucemia y cetonas cada 2–4 h e hidratarse).",
+          "seguimiento": "Revisión precoz en **1–2 semanas** con Endocrinología / Atención Primaria (pico de reingresos en las primeras 2 semanas — ADA 2024).",
+          "signos_de_alarma": "Vómitos persistentes con incapacidad para beber, cetonas elevadas (`>= 1,5 mmol/L` en sangre o moderadas-altas en orina), respiración rápida profunda, dolor abdominal o somnolencia/confusión.",
+          "criterios_de_reconsulta": "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante vómitos incoercibles, cetosis progresiva o alteración del nivel de consciencia."
+        }
+      }
+    }
+  ]
+}

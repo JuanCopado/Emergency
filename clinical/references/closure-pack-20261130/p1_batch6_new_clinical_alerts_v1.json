@@ -1,0 +1,94 @@
+{
+  "schema": "emergency.p1-batch6-new-clinical-alerts-non-duplicated.v1",
+  "generated_utc": "2026-11-30T21:27:00Z",
+  "pr_reference": "PR157 (P1 Batch 6)",
+  "runtime_allowed": false,
+  "new_rule_activations_authorized": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "alerts": [
+    {
+      "alert_id": "ALR-OXYTOCIN-NO-RAPID-IV-BOLUS-AND-METHYLERGOMETRINE-HTN",
+      "category": "obstetric_hemodynamic_safety",
+      "profiles": [
+        "tx-obstetric-emergencies-preeclampsia-eclampsia-pph"
+      ],
+      "sources": [
+        "CIMA-39393",
+        "WHO-PPH-2025"
+      ],
+      "rule_es": "Syntocinon (CIMA 39393): prohibido bolo IV directo rápido (hipotensión aguda/taquicardia refleja); metilergometrina contraindicada en HTA/preeclampsia; carboprost contraindicado en asma."
+    },
+    {
+      "alert_id": "ALR-HYDRALAZINE-NO-GLUCOSE-NO-METALS-AND-OBSTETRIC-TERATOGENS",
+      "category": "incompatibility_and_teratogen",
+      "profiles": [
+        "tx-obstetric-emergencies-preeclampsia-eclampsia-pph"
+      ],
+      "sources": [
+        "CIMA-56236",
+        "ACOG-PB222"
+      ],
+      "rule_es": "Hydrapres (CIMA 56236): incompatible con soluciones glucosadas y metales (filtro no metálico, uso inmediato); prohibidos IECA/ARA-II/nitroprusiato durante la gestación."
+    },
+    {
+      "alert_id": "ALR-IAI-STOP-IT-4D-AND-DIVERTICULITIS-NO-NSAIDS",
+      "category": "antimicrobial_stewardship_and_gi_perforation",
+      "profiles": [
+        "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult"
+      ],
+      "sources": [
+        "STOP-IT-2015-NEJM",
+        "WSES-2020"
+      ],
+      "rule_es": "Limitar antibióticos a 4 días fijos tras control adecuado del foco (STOP-IT); evitar AINEs en diverticulitis aguda por mayor riesgo de perforación/hemorragia."
+    },
+    {
+      "alert_id": "ALR-GCA-NEVER-DELAY-STEROIDS-FOR-BIOPSY",
+      "category": "vision_salvage_time_critical",
+      "profiles": [
+        "tx-high-risk-acute-headache-gca-and-cvt-adult"
+      ],
+      "sources": [
+        "EULAR-2018-GCA",
+        "BSR-2020-GCA"
+      ],
+      "rule_es": "Prohibido retrasar corticoides (metilprednisolona 500–1000 mg IV si síntomas visuales; prednisona 40–60 mg VO si no visuales) esperando biopsia temporal o ecografía."
+    },
+    {
+      "alert_id": "ALR-CVT-ANTICOAGULATE-EVEN-WITH-VENOUS-ICH",
+      "category": "neurovascular_anticoagulation_guard",
+      "profiles": [
+        "tx-high-risk-acute-headache-gca-and-cvt-adult"
+      ],
+      "sources": [
+        "AHA-ASA-2024-CVT"
+      ],
+      "rule_es": "En TVC confirmada: iniciar HBPM terapéutica incluso si coexiste hemorragia intracerebral venosa (excepción VITT/TIH -> no heparina); TC simple normal NO descarta TVC."
+    },
+    {
+      "alert_id": "ALR-AACG-NO-MYDRIATICS-AND-TIMOLOL-ASTHMA-BRADY",
+      "category": "ophthalmic_systemic_safety",
+      "profiles": [
+        "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult"
+      ],
+      "sources": [
+        "AAO-PACD-PPP-2026",
+        "CIMA-24408",
+        "CIMA-55236"
+      ],
+      "rule_es": "Prohibidos midriáticos/anticolinérgicos en cierre angular; Timolol tópico (CIMA 55236) contraindicado en asma/EPOC grave y BAV (ocluir punto lagrimal 2 min); Edemox (CIMA 24408) contraindicado en alergia a sulfamidas e IR/IH grave."
+    },
+    {
+      "alert_id": "ALR-EPISTAXIS-NO-BILATERAL-CAUTERY-AND-RESORBABLE-PACK-OAC",
+      "category": "ent_airway_and_septal_safety",
+      "profiles": [
+        "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult"
+      ],
+      "sources": [
+        "AAO-HNS-2020-EPISTAXIS"
+      ],
+      "rule_es": "Prohibida cauterización septal bilateral simultánea; usar taponamiento reabsorbible en pacientes anticoagulados; todo taponamiento posterior requiere ingreso monitorizado."
+    }
+  ]
+}

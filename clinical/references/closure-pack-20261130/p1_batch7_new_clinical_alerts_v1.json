@@ -1,0 +1,124 @@
+{
+  "schema": "emergency.p1-batch7-new-clinical-alerts-non-duplicated.v1",
+  "generated_utc": "2026-11-30T21:55:00Z",
+  "pr_reference": "PR157 (P1 Batch 7)",
+  "runtime_allowed": false,
+  "new_rule_activations_authorized": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "alerts": [
+    {
+      "alert_id": "ALR-RASBURICASE-G6PD-HEMOLYSIS-AND-ICE-TUBE",
+      "category": "hematologic_hemolysis_and_preanalytical",
+      "profiles": [
+        "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult"
+      ],
+      "sources": [
+        "EMA-FASTURTEC-RASBURICASE"
+      ],
+      "rule_es": "Fasturtec (EMA): contraindicación absoluta en déficit de G6PD (hemólisis aguda/metahemoglobinemia); no agitar; medir ácido úrico en tubo enfriado en hielo (< 4 h)."
+    },
+    {
+      "alert_id": "ALR-TLS-NO-BICARBONATE-NO-ASYMPTOMATIC-CALCIUM",
+      "category": "metabolic_nephrocalcinosis_guard",
+      "profiles": [
+        "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult"
+      ],
+      "sources": [
+        "IDSA-ESMO-NCCN-FEBRILE-NEUTROPENIA"
+      ],
+      "rule_es": "En SLT: prohibida alcalinización urinaria rutinaria con bicarbonato y prohibido calcio IV en hipocalcemia asintomática (precipitación de fosfato cálcico)."
+    },
+    {
+      "alert_id": "ALR-CEFEPIME-RENAL-NEUROTOXICITY",
+      "category": "renal_neurotoxicity_guard",
+      "profiles": [
+        "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult"
+      ],
+      "sources": [
+        "CIMA-80919-CEFEPIMA-SALA"
+      ],
+      "rule_es": "Cefepima (CIMA 80919): ajustar mantenimiento según Cockcroft-Gault para prevenir encefalopatía, mioclonías y estatus epiléptico no convulsivo."
+    },
+    {
+      "alert_id": "ALR-BURN-NO-FIRST-DEGREE-TBSA-TIME-FROM-INJURY-IVY-INDEX",
+      "category": "burn_resuscitation_fluid_creep",
+      "profiles": [
+        "tx-major-burns-and-smoke-inhalation-adult"
+      ],
+      "sources": [
+        "ABA-2023-BURN-RESUSCITATION-CPG"
+      ],
+      "rule_es": "Excluir 1.er grado del %TBSA; contar las 8 h iniciales desde la hora de la quemadura; titular por diuresis 0,5–1 mL/kg/h y vigilar Índice de Ivy (250 mL/kg)."
+    },
+    {
+      "alert_id": "ALR-SMOKE-CYANIDE-HYDROXOCOBALAMIN-NO-NITRITES",
+      "category": "antidote_and_lab_interference",
+      "profiles": [
+        "tx-major-burns-and-smoke-inhalation-adult"
+      ],
+      "sources": [
+        "EMA-CYANOKIT-HYDROXOCOBALAMIN"
+      ],
+      "rule_es": "Cyanokit 5 g IV en 15 min (200 mL NaCl 0,9 %); prohibidos nitritos en inhalación de humo con CO; advertir interferencia colorimétrica en laboratorio y cooximetría."
+    },
+    {
+      "alert_id": "ALR-RHABDO-NO-ROUTINE-BICARB-MANNITOL-OR-ASYMPT-CA",
+      "category": "avoid_harm_rhabdomyolysis",
+      "profiles": [
+        "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult"
+      ],
+      "sources": [
+        "EAST-2022-RHABDOMYOLYSIS-PMG",
+        "KDIGO-AKI-GUIDELINE"
+      ],
+      "rule_es": "No administrar bicarbonato ni manitol de rutina en rabdomiólisis (manitol contraindicado en anuria/IC); no administrar calcio IV en hipocalcemia asintomática."
+    },
+    {
+      "alert_id": "ALR-HCM-NO-ROUTINE-FUROSEMIDE-CALCITONIN-72H-ZOMETA-15MIN",
+      "category": "oncologic_metabolic_safety",
+      "profiles": [
+        "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult"
+      ],
+      "sources": [
+        "ENDOCRINE-SOCIETY-2023-HCM",
+        "CIMA-01176004-01176007-ZOMETA",
+        "EMA-XGEVA-DENOSUMAB"
+      ],
+      "rule_es": "En HCM: no usar furosemida de rutina antes de rehidratar; Zometa 4 mg infundir en >= 15 min en vía dedicada (evitar si CrCl < 30 mL/min); limitar calcitonina a 48–72 h (taquifilaxia); vigilar hipocalcemia grave por Xgeva en ERC."
+    },
+    {
+      "alert_id": "ALR-TESTICULAR-TORSION-NO-US-DELAY",
+      "category": "surgical_organ_salvage_time_critical",
+      "profiles": [
+        "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric"
+      ],
+      "sources": [
+        "EAU-2026-PAEDIATRIC-UROLOGY-TORSION"
+      ],
+      "rule_es": "En sospecha clínica alta de torsión testicular (ventana <= 6 h): prohibido retrasar quirófano esperando Doppler; detorsión manual nunca evita orquidopexia bilateral."
+    },
+    {
+      "alert_id": "ALR-AUR-URETHRAL-TRAUMA-SUPRAPUBIC-AND-POSTOBSTRUCTIVE-DIURESIS",
+      "category": "urologic_trauma_and_diuresis_safety",
+      "profiles": [
+        "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric"
+      ],
+      "sources": [
+        "EAU-MALE-LUTS-AUR"
+      ],
+      "rule_es": "Prohibido sondaje uretral a ciegas si sangre en meato/hematoma perineal/fractura pélvica (-> Urología/suprapúbica); drenaje continuo sin pinzamiento; ingreso si diuresis postobstructiva (> 200 mL/h x 2 h) o AKI."
+    },
+    {
+      "alert_id": "ALR-TAMSULOSIN-IFIS-CATARACT-AND-ORTHOSTATIC",
+      "category": "alpha_blocker_ophthalmic_and_syncope",
+      "profiles": [
+        "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric"
+      ],
+      "sources": [
+        "CIMA-67233-67308-67339-TAMSULOSINA"
+      ],
+      "rule_es": "Tamsulosina 0,4 mg (CIMA 67233/67308): contraindicada en hipotensión ortostática e IH grave; tragar entera tras desayuno; alerta IFIS en cirugía de cataratas/glaucoma."
+    }
+  ]
+}

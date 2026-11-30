@@ -1,5 +1,42 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## ESTADO ACUMULADO DE PERFILES GEMINI (se sustituye en cada incremento; las secciones fechadas posteriores son histórico)
+- Registro vigente: v5 (21:04). Recibidos 43 perfiles = 11 P0 + 32 P1 en 8 lotes; integrados como solo revisión 43; pendientes de integrar 0. (Los contadores «24» y «28» de secciones anteriores eran los totales P1 de los lotes 1–6 y 1–7 en su momento; el recuento vigente se calcula de los ficheros: `closure_review.p1_batches_report()`.)
+- Versiones canónicas por registro v5: lote 6 `0d406f3f…`, lote 7 `38c7a8ed…edd2` (39.227 bytes), lote 8 `08528af7…9548` (39.729 bytes). Depósitos homónimos no registrados (lote 7: 38.130, 38.191, 39.418 bytes) no se integran.
+- runtime_allowed=false en los 43; ninguno listo. Discrepancias devueltas a Gemini y aún sin respuesta: INTL-01/02, potasio CAD/SHH vs ADA 2024, estabilidad NAC, Wellens, 5 ids de fuente ambiguos.
+- Cobertura: 46 módulos con candidato de revisión, 40 sin protocolo (la descompensación cirrótica no se asigna a ningún módulo canónico).
+
+## Lote 8 Gemini (registro v5, 43 perfiles) · 30/11/2026
+- ZIP 39.729 bytes, SHA-256 `08528af7…129548` coincide; 8/8 por manifiesto. Perfiles: agitación grave/síndrome serotoninérgico/SNM, SSJ-NET y fascitis necrosante/Fournier, descompensación cirrótica (PBE/EH/SHR-AKI), isquemia arterial aguda de extremidad y mesentérica. Solo revisión; 0 problemas estructurales; INTL-01 en 2 de 4.
+
+## Lote 7 de Gemini reemitido (registro v4 vigente) · 30/11/2026
+- El registro v4 más reciente (20:58) fija el lote 7 en 39.227 bytes, SHA-256 `38c7a8ed…edd2` (8/8 por manifiesto). Sustituye a la versión integrada antes (`ca6b64db`); existen además dos depósitos homónimos no registrados (38.191 y 39.418 bytes). Perfiles vigentes: neutropenia febril/SLT, grandes quemados/inhalación de humo, rabdomiólisis/hipercalcemia maligna (sin bloqueos INTL), torsión testicular/RUA adulto-pediátrica. Solo revisión; 0 problemas estructurales; INTL-01/02 en tres de ellos.
+- Regla aplicada: se integra únicamente el SHA-256 que consta en el último registro de Gemini; los depósitos homónimos se señalan, no se integran.
+
+## Lote 7 Gemini (registro v4, 39 perfiles) · 30/11/2026
+- Integrada la versión registrada del lote 7: 38.130 bytes, SHA-256 `ca6b64db…37c0c` (8/8 por manifiesto): neutropenia febril/SLT, grandes quemados e inhalación, rabdomiólisis/hipercalcemia maligna, torsión testicular/RUA. Solo revisión; 0 problemas estructurales; INTL-01 en los 4 e INTL-02 en quemados (Parkland).
+- Detectado un segundo depósito de lote 7 (38.191 bytes, SHA-256 `4ebe0e01…c901`, 20:44) con otros identificadores de perfil que **no figura en el registro v4**: no se integra; se señala a Gemini para registro (la versión registrada se sustituirá cuando conste).
+- 28 perfiles P1 revisados; 43 con candidato; 41 módulos sin protocolo. Ciclo Gemini↔Claude Code incorporado a CLAUDE.md y GEMINI.md.
+
+## Lote 6 revisado por Gemini (reemplaza al anterior) · 30/11/2026
+- Gemini sustituyó el ZIP del lote 6 (registro v3 rectificado): 38.881 bytes, SHA-256 `0d406f3f…983fc1` coincide; 8/8 por manifiesto. Perfiles nuevos: infección intraabdominal, cefalea de alto riesgo ACG/TVC, glaucoma agudo/epistaxis grave; obstetricia reemitida (ya sin INTL-01). Se retiran los tres ficheros del lote anterior (37.645 bytes) y se sustituyen; el resto (matriz de alta, alertas, adaptadores y prep) se actualiza. 0 problemas estructurales; INTL-01 pendiente en 3 de 4.
+
+## Lote 6 Gemini (registro v3, 35 perfiles) · 30/11/2026
+- ZIP recuperado de la carpeta común: 37.645 bytes, SHA-256 `d0d51192…d12` coincide; 8/8 ficheros por manifiesto. Perfiles: urgencias obstétricas (preeclampsia/eclampsia/HPP), abdomen agudo infeccioso, cefalea crítica (ACG/TVC) y oftalmología/ORL (GAAC/epistaxis). Solo revisión; 0 problemas estructurales; INTL-01 pendiente en los 4.
+- El revisor y el registro de adaptadores descubren ahora cada lote entregado (`profile-adjudication-prep-p1-batch*`/`profile-candidates-p1-batch*`): un lote nuevo solo requiere copiar sus ficheros, el mapeo a módulo y su fila en la prueba. 24 perfiles P1 revisados; 43 módulos sin protocolo; 40 con candidato.
+
+## Lote 5 Gemini y causa de la interrupción · 30/11/2026
+- Interrupción: ninguna avería; el turno anterior terminó esperando la suite larga. Su resultado mostró 22 errores de gasometría por una causa reproducible: el entorno ya tenía un `NODE_PATH` ajeno y `tests/bg_env.py` solo lo fijaba si estaba vacío. Corregido (el módulo OCR del repositorio se antepone al `NODE_PATH`); 81/81 gasometría OK sin relajar pruebas.
+- Registro de entregas v2 (31 perfiles): recuperado el ZIP del lote 5 (37.954 bytes, SHA-256 `247d6f4e…2c8d3e` coincide; 8/8 ficheros por manifiesto): emergencia hipertensiva/disección aórtica, pancreatitis/colangitis, tormenta tiroidea/mixedema y bronquiolitis/lactante febril/sepsis pediátrica. Integrados como solo revisión (`profile-candidates-p1-batch5`): 0 problemas estructurales; INTL-01 en 3 de 4.
+- Cobertura: 44 módulos sin protocolo (antes 51); 36 con candidato de revisión; 20 perfiles P1 revisados con `closure_review.p1_batches_report()`.
+
+## Integración científica PR157: 27 perfiles Gemini · 30/11/2026
+- Recuperados de la carpeta común (16bz…) 5 ZIP y 2 MD; tamaños y SHA-256 coinciden con el registro de Gemini; 16/16 y 8/8 ficheros por manifiesto verificados. El ZIP P0 coincide byte a byte con lo ya integrado (sin repetir trabajo).
+- Los 16 perfiles P1 (gota, HDA, anafilaxia, CAD/SHH, sepsis, ictus, estatus, meningitis, hiperpotasemia, SCASEST, HIC/HSA, crisis suprarrenal, hiponatremia, paracetamol/opioides, arritmias, politrauma) con sus matrices de alta, alertas y adaptadores entran como solo revisión (`profile-candidates-p1-batch1..4`, hashes fijados en los prep): 0 problemas estructurales, 0 teléfonos fijos, 0 calculadoras desconocidas, INTL-03..07 sin hallazgos; ninguno listo para activar. Revisión: `closure_review.p1_batches_report()`.
+- Bloqueos residuales: INTL-01 (menos de dos familias emisoras en la matriz) en gota, CAD/SHH, sepsis, ictus, estatus y crisis suprarrenal; INTL-02 en ictus; potasio en CAD/SHH (10–40 mEq/h con K+ < 3,5 frente a 10 mmol/h de ADA 2024 leído); pauta PT de colchicina no decidida (bloqueo aprobado intacto; una posible decisión material registrada por Gemini).
+- Adaptadores nacionales: derivación ampliada a los perfiles P1 (ES, PT, UE/EEE). Cobertura: 51 módulos sin protocolo (antes 60), 28 con candidato de revisión.
+- `GEMINI.md`: adenda de almacenamiento incorporada; `CLAUDE.md`/`AGENTS.md`: carpeta común autorizada 16bz… y obligación de depósito de entregables de Claude Code con SHA-256.
+
 ## Entrega Gemini «4 discrepancias v4» y ampliación del recorrido · 30/11/2026
 - Paquete 08:05 UTC (JSON + 5 ficheros): trae versiones antiguas (NAC v3, cólico v2, FA v2, registro v2, 7 decisiones v2). No se importa: las cuatro correcciones ya están en NAC v4, cólico v5, FA v3 y en el resolvedor de levofloxacino (`< 10 mL/min` → 125 mg/24 h en ambas pautas). Verificado y blindado con `tests/test_gemini_v4_discrepancies.py` (casos CAP-BND-02/03/04 reproducidos); las 7 decisiones coinciden con las ya consignadas, sin abiertas.
 - Recorrido de revisión ampliado a los resolvedores de decisiones aprobadas: TNK ≥75 años (mitad de dosis con discrepancia de ficha), estrato de enoxaparina, levofloxacino, adrenalina nebulizada en crup grave y colchicina (el bloqueo PT aprobado se mantiene: sin pauta portuguesa). Aislamiento actualizado (herramienta de revisión, ninguna ruta la llama).

@@ -20,8 +20,11 @@ def configure():
         pinned = json.loads((TOOL / "MODEL.json").read_text(encoding="utf-8")).get("sha256")
         if hashlib.sha256(MODEL.read_bytes()).hexdigest() == pinned:  # an unverified file is never used
             os.environ["BG_OCR_MODEL"] = str(MODEL)
-    if (TOOL / "node_modules").is_dir():
-        os.environ.setdefault("NODE_PATH", str(TOOL / "node_modules"))
+    modules = TOOL / "node_modules"
+    if modules.is_dir():  # prepend (an unrelated NODE_PATH already in the environment must not hide the OCR dependencies)
+        parts = [p for p in os.environ.get("NODE_PATH", "").split(os.pathsep) if p]
+        if str(modules) not in parts:
+            os.environ["NODE_PATH"] = os.pathsep.join([str(modules), *parts])
     if "BG_TEST_FONT" not in os.environ:
         font = next((f for f in FONTS if Path(f).is_file()), None)
         if font:

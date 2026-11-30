@@ -1,0 +1,85 @@
+{
+  "schema": "emergency.p1-batch4-profile-adjudication-prep.pr157.v1",
+  "generated_utc": "2026-11-30T21:08:00Z",
+  "pr_reference": "PR157 (incremental Gemini delivery — P1 Batch 4: profiles 24 to 27)",
+  "status": "REVIEW_ONLY_NOT_ADMITTED",
+  "runtime_enabled": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "self_review_disclosure": "Paquete P1 Lote 4 (hiponatremia grave, intoxicación paracetamol/opioides, bradi/taquiarritmias y politrauma/shock hemorrágico) elaborado por Gemini con fuentes primarias; NO constituye validación clínica independiente humana ni autoriza activación runtime.",
+  "profiles": [
+    {
+      "profile_id": "tx-severe-symptomatic-hyponatremia-adult",
+      "file": "profile_admission_ready_tx_severe_symptomatic_hyponatremia_adult_v1.json",
+      "sha256": "618f89089b069f90631f80dc30577f03cc01a946c3e8ab3b0bed3279913f8de0",
+      "bytes": 15113,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "calculated-osmolality",
+        "corrected-sodium-glucose",
+        "effective-osmolality",
+        "news2"
+      ]
+    },
+    {
+      "profile_id": "tx-acetaminophen-and-opioid-overdose-adult",
+      "file": "profile_admission_ready_tx_acetaminophen_and_opioid_overdose_adult_v1.json",
+      "sha256": "a289edc006603f4e622ce7d7824ac7601b1db9c23ac2ed2ada9dd272baa32194",
+      "bytes": 17731,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "anion-gap",
+        "cockcroft-gault",
+        "mgkg-dose",
+        "news2"
+      ]
+    },
+    {
+      "profile_id": "tx-bradyarrhythmia-and-tachyarrhythmia-adult",
+      "file": "profile_admission_ready_tx_bradyarrhythmia_and_tachyarrhythmia_adult_v1.json",
+      "sha256": "eacc7405d5234e8b5db5cd488554b3a01068a360e3514d0d1c9cf6ffa6934527",
+      "bytes": 18807,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "map",
+        "news2",
+        "qtc-fridericia",
+        "tisdale-qt"
+      ]
+    },
+    {
+      "profile_id": "tx-major-trauma-hemorrhagic-shock-adult",
+      "file": "profile_admission_ready_tx_major_trauma_hemorrhagic_shock_adult_v1.json",
+      "sha256": "a5aa8e23c3fbb80f01320a64c6b6d1233f7a2b505e50b1feb8cc10455fe98a24",
+      "bytes": 16839,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "isth-dic",
+        "map",
+        "news2",
+        "shock-index-formula"
+      ]
+    }
+  ]
+}

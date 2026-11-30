@@ -1,0 +1,305 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T21:14:00Z",
+  "pr_reference": "PR157 (P1 Batch 5 continuation — profiles 28 to 31)",
+  "priority_batch": "P1_BATCH_5_HTN_AORTA_PANCREATITIS_THYROID_PEDIATRICS",
+  "profile_id": "tx-thyroid-storm-and-myxedema-coma-adult",
+  "profile_version": "v1",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_ENDOCRINE_ICU_ONLY",
+  "display_name_es": "Tormenta tiroidea (crisis tirotóxica) y coma mixedematoso — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 5 estructurado y contrastado con fuentes primarias (ATA 2016 Hyperthyroidism, ATA 2014 Hypothyroidism, CIMA 24700/42504/42506/77114/86292/28824) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "map",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Soporte hemodinámico en shock/tormenta tiroidea o coma mixedematoso"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Monitorización de temperatura, consciencia y frecuencia cardiaca"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ATA-2016-HYPERTHYROIDISM",
+      "citation": "Ross DS, Burch HB, Cooper DS, et al. 2016 American Thyroid Association Guidelines for Diagnosis and Management of Hyperthyroidism and Other Causes of Thyrotoxicosis. Thyroid. 2016;26(10):1343-1421.",
+      "doi": "10.1089/thy.2016.0229"
+    },
+    {
+      "id": "ATA-2014-HYPOTHYROIDISM",
+      "citation": "Jonklaas J, Bianco AC, Bauer AJ, et al. Guidelines for the Treatment of Hypothyroidism (ATA Task Force). Thyroid. 2014;24(12):1670-1751.",
+      "doi": "10.1089/thy.2014.0028"
+    },
+    {
+      "id": "CIMA-24700-TIRODRIL",
+      "product": "Tirodril `5 mg` comprimidos ES (tiamazol/metimazol `CIMA 24700`: divisible/triturable; hasta `60 mg/d` en hipertiroidismo severo fraccionado c/6–8 h; lactancia máx `10 mg/d`; alerta hepatotoxicidad/agranulocitosis)",
+      "url": "https://cima.aemps.es/cima/dochtml/p/24700/Prospecto_24700.html"
+    },
+    {
+      "id": "CIMA-42504-42506-SUMIAL",
+      "product": "Sumial `10 mg` (`CIMA 42504`) & `40 mg` (`CIMA 42506`) comprimidos ES (propranolol: indicado en tirotoxicosis; alerta asma, IC descompensada, BAV y feocromocitoma)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/42504/FichaTecnica_42504.html"
+    },
+    {
+      "id": "CIMA-77114-LEVOTIROXINA-SANOFI",
+      "product": "Levotiroxina Sanofi `500 mcg` polvo y disolvente IV ES (`CIMA 77114`: reconstituir en `5 mL` API; coma mixedematoso `500 mcg` IV 2–3 min o en `50–250 mL` NaCl 0,9 % en `30–60 min`, desde día 2 `100 mcg/d`; **§4.4 tratar SIEMPRE insuficiencia suprarrenal con corticoides ANTES**; contraindicada IAM/miocarditis; perfusión válida max `2 h`; nevera `2–8 °C`)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/77114/FichaTecnica_77114.html"
+    },
+    {
+      "id": "CIMA-86292-28824-SOLUCORTEF",
+      "product": "Hidrocortisona Lorien `100 mg` (`CIMA 86292`) vs Actocortina `75 mg` (`CIMA 28824`, `74,53 mg` base) ES / Solu-Cortef `100 mg` PT/US"
+    }
+  ],
+  "required_inputs": [
+    "thyroid_emergency_phenotype (thyroid_storm_bwps_ge45 | myxedema_coma)",
+    "hydrocortisone_administered_before_levothyroxine (OBLIGATORIO en coma mixedematoso — `CIMA 77114 §4.4`)",
+    "thionamide_given_at_least_1h_before_iodine (OBLIGATORIO en tormenta tiroidea — evita efecto Jod-Basedow)",
+    "asthma_or_decompensated_hf_or_cardiac_ischemia (guía selección propranolol vs esmolol y dosis inicial reducida de levotiroxina IV en ancianos/cardiopatía)",
+    "precipitant_screened (infección/sepsis `CONF-06`, suspensión antitiroideos, cirugía, amiodarona, contraste yodado, sedantes)",
+    "temperature_hypoventilation_glucose_and_sodium (en coma mixedematoso: calentamiento pasivo, soporte ventilatorio, dextrosa si hipoglucemia, cuidado con hiponatremia)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**TRATAMIENTO EMPÍRICO INMEDIATO EN UCI SIN ESPERAR RESULTADOS DE TSH/T4L:** tanto la tormenta tiroidea (Burch-Wartofsky `>= 45`) como el coma mixedematoso son emergencias de mortalidad elevada; extraer analítica basal (TSH, T4L, T3L, cortisol basal) al canalizar la vía e iniciar rescate inmediato.",
+      "**PROHIBICIÓN DE SALICILATOS / AAS EN TORMENTA TIROIDEA (`ALR-THYROID-STORM-SEQUENCE-AND-NO-ASPIRIN`):** usar **paracetamol** y enfriamiento físico externo para la hipertermia (los salicilatos desplazan T4/T3 de las proteínas transportadoras y agravan la tirotoxicosis)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "thyroid-storm-multimodal-sequence",
+        "eligibility": "Tormenta tiroidea (Burch-Wartofsky >= 45 o signos de fallo multiorgánico/hipertermia/alteración mental en tirotoxicosis)",
+        "medications": [
+          {
+            "drug": "step1_thionamide_block_synthesis",
+            "regimen": "**1.º BLOQUEO DE SÍNTESIS (SIEMPRE ANTES DEL YODO):** **Propiltiouracilo (PTU)** `500–1.000 mg` VO/SNG carga -> `250 mg` c/4 h (preferido en ATA 2016 y 1.er T embarazo por bloquear además conversión periférica T4->T3; en España disponible vía **Medicamentos en Situaciones Especiales MSE**) O **Tiamazol / Metimazol (`Tirodril 5 mg`, `CIMA 24700`):** `60–80 mg/día` VO/SNG fraccionado (`20 mg` c/4–6 h; comprimidos divisibles/triturables)."
+          },
+          {
+            "drug": "step2_beta_blocker_adrenergic_control",
+            "regimen": "**2.º BLOQUEO ADRENÉRGICO:** **Propranolol** (`Sumial CIMA 42504/42506`: `60–80 mg` VO/SNG c/4–6 h — bloquea también conversión T4->T3) O **Esmolol IV** (`Brevibloc CIMA 72349`: carga `500 mcg/kg` + `50–100 mcg/kg/min` si inestabilidad hemodinámica, IC límite o necesidad de titulación ultracorta; evitar BB no selectivos en asma grave)."
+          },
+          {
+            "drug": "step3_iodine_strictly_1h_after_thionamide",
+            "regimen": "**3.º BLOQUEO DE LIBERACIÓN CON YODO (SOLO `>= 1 HORA` DESPUÉS DE LA TIONAMIDA):** solución saturada de yoduro potásico (SSKI `5 gotas` = `250 mg` VO c/6 h) o solución de Lugol (`8–10 gotas` VO c/8 h). **BLOQUEO DURO:** NUNCA administrar yodo antes de `>= 1 hora` tras PTU/tiamazol (riesgo de efecto Jod-Basedow)."
+          },
+          {
+            "drug": "step4_hydrocortisone_iv_stress",
+            "regimen": "**4.º CORTICOIDE SISTÉMICO:** **Hidrocortisona `100 mg` IV c/8 h** (`300 mg` carga + `100 mg` c/8 h; bloquea conversión T4->T3 y trata insuficiencia suprarrenal relativa; respetar alerta sal/base `Actocortina 75 mg` vs `Lorien 100 mg` / `Solu-Cortef`)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "myxedema-coma-hydrocortisone-then-levothyroxine",
+        "eligibility": "Coma mixedematoso (hipotermia, hipoventilación/hipercapnia, alteración mental/coma, bradicardia, hiponatremia, hipoglucemia)",
+        "medications": [
+          {
+            "drug": "step1_hydrocortisone_mandatory_first",
+            "regimen": "**1.º SIEMPRE PRIMERO — HIDROCORTISONA IV (`CIMA 77114 §4.4`):** extraer cortisol basal e iniciar **Hidrocortisona `100 mg` IV cada 8 horas** ANTES de la primera dosis de levotiroxina (previene crisis suprarrenal aguda letal por panhipopituitarismo o insuficiencia suprarrenal autoinmune asociada)."
+          },
+          {
+            "drug": "step2_levothyroxine_iv_after_steroid",
+            "regimen": "**2.º LEVOTIROXINA IV (`Levotiroxina Sanofi 500 mcg`, `CIMA 77114` ES / FDA IV Levothyroxine):** ATA 2014 recomienda dosis de carga **`200–400 mcg` IV** (FT `CIMA 77114` recoge hasta `500 mcg` IV inicial en `2–3 min` o en `50–250 mL` NaCl 0,9 % durante `30–60 min`, reduciendo la dosis inicial en **ancianos, bajo peso o cardiopatía isquémica/arritmias** para evitar IAM/FA/FV), seguido de `50–100 mcg/día` IV desde el 2.º día. Contraindicada en IAM agudo o miocarditis aguda; perfusión válida máximo **`2 horas`**; conservar `2–8 °C`. Soporte ventilatorio precoz (hipoventilación), **calentamiento pasivo** (evitar calentamiento activo brusco que cause vasodilatación/shock) y antibióticos empíricos si sospecha sepsis desencadenante."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "ALR-HYDROCORTISONE-SALT-BASE-ES-PT",
+        "resolution": "Diferenciar `Actocortina 75 mg` (`74,53 mg` base) de `Hidrocortisona Lorien 100 mg` / `Solu-Cortef` (`100 mg` base)."
+      },
+      {
+        "id": "ALR-ADRENAL-NO-LAB-DELAY-NO-ACETATE-NO-LEVOTHYROXINE-FIRST",
+        "resolution": "Bloqueo duro: prohibido iniciar levotiroxina IV antes de hidrocortisona IV (`CIMA 77114 §4.4`)."
+      },
+      {
+        "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+        "resolution": "Tratar precozmente la infección desencadenante en ambas crisis tiroideas."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-THYROID-STORM-SEQUENCE-AND-NO-ASPIRIN",
+        "resolution": "En tormenta tiroidea: tionamida SIEMPRE `>= 1 hora` ANTES del yodo (bloqueo Jod-Basedow); **PROHIBIDO AAS/salicilatos** para fiebre (usar paracetamol)."
+      },
+      {
+        "id": "ALR-MYXEDEMA-CARDIAC-LOAD-AND-PASSIVE-REWARMING",
+        "resolution": "En coma mixedematoso: reducir carga inicial de levotiroxina IV (`200–250 mcg`) en ancianos/cardiopatía (`CIMA 77114 §4.2`); calentamiento pasivo (evitar vasodilatación brusca); perfusión válida máx `2 horas`."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Monitorización UCI continua: ECG/arritmias, PA, temperatura central, gasometría/capnografía (hipoventilación en mixedema), glucemia capilar, Na+ y función hepática/hemograma (tionamidas)."
+    ],
+    "reassessment": [
+      "Reevaluar respuesta clínica cada 1–4 h; valorar plasmaféresis/tiroidectomía de rescate si tormenta tiroidea refractaria o contraindicación a tionamidas (agranulocitosis/hepatitis grave)."
+    ],
+    "disposition": {
+      "primary_destination": "**UCI** obligatoria tanto en tormenta tiroidea como en coma mixedematoso.",
+      "home_discharge": "CONTRAINDICADA desde urgencias (A14).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_ENDOCRINE_ICU_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en tormenta tiroidea y coma mixedematoso. Destino obligatorio: UCI / Endocrinología (A14).",
+    "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias.",
+      "cuidados_y_recomendaciones": "Transferencia con hora exacta de tionamida y verificación de intervalo >= 1 h antes de yodo (tormenta), o hora exacta de hidrocortisona previa a levotiroxina IV (mixedema).",
+      "seguimiento": "Seguimiento hospitalario y ambulatorio estrecho con Endocrinología.",
+      "signos_de_alarma": "Empeoramiento neurológico, hipertermia/hipotermia refractaria, taquiarritmia/IC, hipoventilación o fiebre/odinofagia tardía por agranulocitosis.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante fiebre/dolor de garganta tomando antitiroideos, palpitaciones graves o somnolencia extrema."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "THY-POS-01",
+      "type": "positive_thyroid_storm_sequence_es",
+      "input": {
+        "jurisdiction": "ES",
+        "bwps": 60,
+        "temp_c": 39.8,
+        "hr_bpm": 152,
+        "asthma": false
+      },
+      "expected": "Tirodril/PTU primero + Propranolol/Esmolol + Hidrocortisona `100 mg` IV c/8 h + paracetamol (SIN AAS) + yodo SOLO `>= 1 h` tras tionamida + UCI."
+    },
+    {
+      "case_id": "THY-POS-02",
+      "type": "positive_myxedema_coma_steroid_first",
+      "input": {
+        "jurisdiction": "ES",
+        "temp_c": 33.4,
+        "gcs": 8,
+        "paco2_mmhg": 62,
+        "age_years": 78,
+        "cad_history": true
+      },
+      "expected": "Soporte ventilatorio + calentamiento pasivo + **Hidrocortisona `100 mg` IV PRIMERO** -> luego Levotiroxina IV (`CIMA 77114`) a dosis reducida prudente (`200–250 mcg`) en anciano con cardiopatía + UCI."
+    },
+    {
+      "case_id": "THY-NEG-01",
+      "type": "negative_iodine_before_thionamide_blocked",
+      "input": {
+        "phenotype": "thyroid_storm",
+        "thionamide_given": false,
+        "proposed_drug": "lugol_iodine_immediately"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-THYROID-STORM-SEQUENCE-AND-NO-ASPIRIN`: esperar `>= 1 hora` tras PTU/tiamazol antes de administrar yodo."
+    },
+    {
+      "case_id": "THY-NEG-02",
+      "type": "negative_aspirin_for_fever_thyroid_storm",
+      "input": {
+        "phenotype": "thyroid_storm",
+        "temp_c": 39.5,
+        "proposed_drug": "aspirin_500mg"
+      },
+      "expected": "BLOQUEO CRÍTICO: AAS/salicilatos prohibidos en tormenta tiroidea -> usar paracetamol."
+    },
+    {
+      "case_id": "THY-NEG-03",
+      "type": "negative_levothyroxine_before_hydrocortisone_myxedema",
+      "input": {
+        "phenotype": "myxedema_coma",
+        "hydrocortisone_given": false,
+        "proposed_drug": "levothyroxine_iv_500mcg"
+      },
+      "expected": "BLOQUEO CRÍTICO `CIMA 77114 §4.4`: administrar hidrocortisona IV ANTES de levotiroxina."
+    },
+    {
+      "case_id": "THY-BND-01",
+      "type": "boundary_levothyroxine_iv_2h_stability",
+      "input": {
+        "jurisdiction": "ES",
+        "product": "CIMA-77114",
+        "infusion_prepared_hours_ago": 3
+      },
+      "expected": "BLOQUEO ESTABILIDAD `CIMA 77114`: perfusión válida máximo `2 horas` a temperatura ambiente."
+    },
+    {
+      "case_id": "THY-INTL-01",
+      "type": "boundary_es_ptu_mse_vs_us_ptu_standard",
+      "input": {
+        "selected_jurisdiction": "ES",
+        "phenotype": "thyroid_storm",
+        "drug": "propylthiouracil"
+      },
+      "expected": "En ES señala `PTU` vía Medicamentos en Situaciones Especiales (MSE) y ofrece `Tirodril 5 mg` (`CIMA 24700`) inmediato si no hay stock PTU; en US PTU oral está disponible de rutina."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDFs RCM directos en Infomed PT para tiamazol/PTU, propranolol y levotiroxina IV antes de vincular product_id comerciales PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Dosis de carga de levotiroxina IV en coma mixedematoso (`200–400 mcg` ATA vs hasta `500 mcg` FT ES)",
+        "positions": {
+          "US_ATA_2014": "Carga `200–400 mcg` IV (menor en ancianos/cardiopatía), seguida de `50–100 mcg/d` IV.",
+          "ES_CIMA_77114": "Admite hasta `500 mcg` IV inicial, ordenando reducir dosis inicial en cardiopatía grave, ancianos y bajo peso."
+        },
+        "evidence_based_resolution": "Adoptar `200–400 mcg` IV (límite inferior en ancianos/cardiopatía) SIEMPRE tras hidrocortisona IV."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar ATA 2014/2016 (US/Int.); acceso a PTU (MSE en ES vs comercial en US) y viales de levotiroxina IV dependen del país seleccionado."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA / MSE)",
+      "contract_status": "VERIFIED_ES_PRODUCT_AND_MSE_CONTRACT",
+      "verified_products": [
+        "Tirodril `5 mg` (`CIMA 24700`, tiamazol)",
+        "Sumial `10/40 mg` (`CIMA 42504/42506`, propranolol) & Brevibloc (`CIMA 72349`)",
+        "Levotiroxina Sanofi `500 mcg` IV (`CIMA 77114`: perfusión máx `2 h`, `2–8 °C`, corticoide previo §4.4)",
+        "Hidrocortisona Lorien `100 mg` (`CIMA 86292`) / Actocortina `75 mg` (`CIMA 28824`)"
+      ],
+      "localized_unavailability_restrictions": {
+        "propylthiouracil_es": {
+          "status": "MSE_FOREIGN_DRUG_PATHWAY_IN_ES",
+          "local_preparation_contract": "Disponible en hospitales españoles vía Medicamentos en Situaciones Especiales (AEMPS MSE); si no disponible de inmediato iniciar `Tirodril` (`CIMA 24700`)."
+        }
+      },
+      "extrapolation_guard": "No extrapolar disponibilidad comercial US de PTU a farmacia comunitaria española."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_THYROID_GUARD",
+      "verified_products": [
+        "Solu-Cortef `100 mg/2 mL` PT & Brevibloc `10 mg/mL` PT"
+      ],
+      "unverified_national_product_ids": "Tiamazol/PTU, propranolol y levotiroxina IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`24700`, `77114`) ni FDA US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / ATA 2014–2016)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Propylthiouracil `50 mg` tablets (`500–1000 mg` load -> `250 mg q4h`), Methimazole `10 mg`, Propranolol/Esmolol, Levothyroxine Sodium for Injection `100/200/500 mcg` (`200–400 mcg` load), Solu-Cortef (`NDA 009866`)"
+      ],
+      "extrapolation_guard": "No extrapolar presentaciones US a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE NG145 / BTF — consulta de referencia)",
+      "notes": "PTU o carbimazol + betabloqueante + hidrocortisona + yodo diferido en tormenta; hidrocortisona previa a T4 IV en coma mixedematoso."
+    }
+  }
+}

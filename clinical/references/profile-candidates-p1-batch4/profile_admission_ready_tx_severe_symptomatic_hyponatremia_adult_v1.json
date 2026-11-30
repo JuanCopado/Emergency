@@ -1,0 +1,263 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T21:08:00Z",
+  "pr_reference": "PR157 (P1 Batch 4 continuation — profiles 24 to 27)",
+  "priority_batch": "P1_BATCH_4_HYPONATREMIA_TOX_ARRHYTHMIA_TRAUMA",
+  "profile_id": "tx-severe-symptomatic-hyponatremia-adult",
+  "profile_version": "v1",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_ELECTROLYTE_MONITORING_ONLY",
+  "display_name_es": "Hiponatremia grave sintomática — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 4 estructurado y contrastado con fuentes primarias (ESE/ERA-EDTA/ESICM 2014, Sterns 2015, CIMA AEMPS NaCl 20 % / Minurin) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "corrected-sodium-glucose",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Descartar hiponatremia translocacional por hiperglucemia (documentar factor 1,6 vs Hillier 2,4)"
+    },
+    {
+      "id": "effective-osmolality",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Confirmar hiponatremia hipotónica verdadera (< 275 mOsm/kg)"
+    },
+    {
+      "id": "calculated-osmolality",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Evaluación de osmolaridad sérica y gap osmolar"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Vigilancia neurológica y cardiorrespiratoria continua"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ESE-ERA-ESICM-2014-HYPONATREMIA",
+      "citation": "Spasovski G, Vanholder R, Allolio B, et al. Clinical practice guideline on diagnosis and treatment of hyponatraemia. Eur J Endocrinol. 2014;170(3):G1-G47.",
+      "doi": "10.1530/EJE-13-1020"
+    },
+    {
+      "id": "STERNS-NEJM-2015",
+      "citation": "Sterns RH. Disorders of plasma sodium — causes, consequences, and correction. N Engl J Med. 2015;372(1):55-65.",
+      "doi": "10.1056/NEJMra1404489"
+    },
+    {
+      "id": "CIMA-61136-63865-NACL20",
+      "product": "Cloruro de Sodio 20 % concentrado para perfusión ES (`CIMA 61136` Braun / `63865` Fresenius: `3,4 mEq Na+/mL` — MEDICAMENTO DE ALTO RIESGO: NUNCA inyectar sin diluir; usar solo para preparar NaCl 3 % institucional según PNT de Farmacia)"
+    },
+    {
+      "id": "CIMA-56947-MINURIN",
+      "product": "Minurin `4 mcg/mL` solución inyectable ES (desmopresina acetato `CIMA 56947`: freno de acuaresis en sobrecorrección de hiponatremia, `2–4 mcg` IV/SC)"
+    },
+    {
+      "id": "FDA-NACL-3PCT-PREMIX",
+      "product": "US FDA reference: 3% Sodium Chloride Injection USP (`513 mEq/L`, premixed 500 mL bag, ISMP High-Alert Medication)"
+    }
+  ],
+  "required_inputs": [
+    "severe_neurological_symptoms_present (vómitos, distrés cardiorrespiratorio, somnolencia anormal, crisis convulsivas, coma GCS <= 8 -> rescate inmediato con NaCl 3 %)",
+    "true_hypotonic_hyponatremia_confirmed (descartar hiperglucemia con `corrected-sodium-glucose` y pseudohiponatremia)",
+    "duration_acute_lt48h_vs_chronic_or_unknown (si desconocida -> asumir CRÓNICA >= 48 h con techos estrictos ODS)",
+    "ods_high_risk_factors (alcoholismo, malnutrición, hepatopatía, hipopotasemia o Na+ inicial <= 105 mEq/L -> tope estricto `<= 8 mEq/L` en 24 h)",
+    "serum_potassium_and_urine_output_ml_h (la corrección de K+ eleva Na+; poliuria > 100 mL/h anuncia sobrecorrección inminente)",
+    "adrenal_crisis_or_siadh_precipitant (descartar insuficiencia suprarrenal -> `tx-acute-adrenal-crisis-adult`, tiazidas, ISRS, polidipsia)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**NO RETRASAR EL RESCATE ANTE SÍNTOMAS GRAVES:** si hay convulsiones, coma, somnolencia grave, vómitos o distrés cardiorrespiratorio con hiponatremia hipotónica, administrar bolo inmediato de **NaCl 3 %** sin esperar estudio etiológico completo (ESE/ERA-EDTA/ESICM 2014 Grado 1D).",
+      "**IDENTIFICAR Y RETIRAR CAUSAS:** suspender tiazidas, fluidos hipotónicos y fármacos inductores de SIADH; evaluar hipovolemia, cortisol basal si sospecha suprarrenal y medir osmolalidad/sodio urinarios."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "hyponatremia-severe-symptoms-3pct-bolus",
+        "eligibility": "Hiponatremia hipotónica con síntomas neurológicos GRAVES (convulsiones, coma, somnolencia grave, vómitos, distrés cardiorrespiratorio)",
+        "medications": [
+          {
+            "drug": "hypertonic_saline_3pct_bolus",
+            "regimen": "**NaCl hipertónico 3 % (`513 mEq/L`):** bolo IV de **`150 mL` en `20 minutos`** (ESE 2014; alternativa US Sterns: `100 mL` en `10 min`), medir `Na+` sérico a los 20 min y repetir un 2.º bolo de `150 mL` en `20 min` mientras se espera el resultado hasta lograr un aumento inicial de **`4–6 mEq/L`** (y cese de síntomas graves). **OBJETIVO AGUDO:** subir `4–6 mEq/L` en las primeras `1–2 horas` para revertir el edema cerebral, y luego **FRENAR** el ascenso.",
+            "preparation_es_pt_high_alert_guard": "**MEDICAMENTO DE ALTO RIESGO (`ALR-NACL-20PCT-NEVER-UNDILUTED-AND-ODS-LIMIT`):** en España/Portugal donde no exista bolsa premezclada comercial de NaCl 3 %, preparar según PNT de Farmacia Hospitalaria con doble chequeo (p. ej. añadir `~70 mL` de NaCl 20 % [`CIMA 61136/63865`, `3,4 mEq/mL`] a `500 mL` de NaCl 0,9 % tras retirar volumen equivalente -> `~3 %`). **PROHIBIDO administrar NaCl 20 % sin diluir.**"
+          }
+        ]
+      },
+      {
+        "stratum_id": "hyponatremia-overcorrection-prevention-and-rescue",
+        "eligibility": "Control obligatorio de límites de corrección (especialmente hiponatremia crónica / duración desconocida / alto riesgo ODS)",
+        "medications": [
+          {
+            "drug": "ods_ceiling_and_relowering_rescue",
+            "regimen": "**TECHOS DE SEGURIDAD ANTI-MIELINÓLISIS PONTINA (ODS):** máximo **`<= 10 mEq/L` en las primeras `24 horas`** (reducir a **`<= 8 mEq/L` en 24 h** si alto riesgo ODS: alcoholismo, malnutrición, cirrosis, hipopotasemia o `Na+ <= 105 mEq/L`) y **`<= 8 mEq/L`** en cada bloque adicional de 24 h. Si aparece acuaresis brusca (`diuresis > 100 mL/h`) o el Na+ amenaza superar el límite -> **detener aportes de sodio**, administrar **SG 5 % (`10 mL/kg` IV en 1 h)** y/o **Desmopresina `2–4 mcg` IV/SC** (`Minurin CIMA 56947`) para frenar la diuresis acuosa y re-descender el Na+ dentro de zona segura."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-NACL-20PCT-NEVER-UNDILUTED-AND-ODS-LIMIT",
+        "resolution": "PROHIBIDO inyectar NaCl 20 % sin diluir (`CIMA 61136/63865`); limitar ascenso de Na+ a `<= 10 mEq/L/24 h` (`<= 8 mEq/L/24 h` en alto riesgo ODS) vigilando diuresis y usando SG 5 % + desmopresina si sobrecorrección."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Na+ sérico/gasométrico tras el bolo inicial y luego cada **`2–4 horas`** las primeras `24 h`, **diuresis horaria estricta** (alerta si `> 100 mL/h`), K+ sérico (recordar que reponer K+ sube el Na+) y GCS."
+    ],
+    "reassessment": [
+      "Si no hay mejoría neurológica tras subir `5 mEq/L`, realizar TC craneal urgente para descartar patología estructural concurrente."
+    ],
+    "disposition": {
+      "primary_destination": "UCI / Unidad de Semicríticos para monitorización seriada de Na+ y diuresis horaria.",
+      "home_discharge": "CONTRAINDICADA desde urgencias en hiponatremia grave sintomática (A14).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_ELECTROLYTE_MONITORING_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en hiponatremia grave sintomática. Destino obligatorio: UCI / ingreso monitorizado (A14).",
+    "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: retirada documentada de fármacos culpables (tiazidas/ISRS) y pauta de restricción hídrica o tratamiento etiológico.",
+      "cuidados_y_recomendaciones": "Transferencia con Na+ basal, hora y volumen exacto de bolos de NaCl 3 %, diuresis horaria, techo máximo de Na+ permitido a las 24 h y si se administró desmopresina.",
+      "seguimiento": "Control analítico estrecho de Na+ tras el alta hospitalaria con Medicina Interna / Nefrología / Endocrinología.",
+      "signos_de_alarma": "Somnolencia, confusión, náuseas/vómitos, convulsiones, o debilidad/disartria tardía (sospecha ODS días después).",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante confusión, vómitos persistentes, dificultad para hablar/tragar o convulsiones."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "HYPN-POS-01",
+      "type": "positive_seizure_hyponatremia_3pct",
+      "input": {
+        "na_meq_l": 114,
+        "glucose_mg_dl": 96,
+        "seizure": true,
+        "duration": "unknown"
+      },
+      "expected": "Bolo inmediato `150 mL` NaCl 3 % en 20 min (repetible una vez buscando +4–6 mEq/L inicial) + control Na+ c/2–4 h y techo <= 8–10 mEq/L/24 h."
+    },
+    {
+      "case_id": "HYPN-NEG-01",
+      "type": "negative_undiluted_nacl_20pct_blocked",
+      "input": {
+        "jurisdiction": "ES",
+        "na_meq_l": 115,
+        "proposed_action": "nacl_20pct_iv_bolus_undiluted"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-NACL-20PCT-NEVER-UNDILUTED-AND-ODS-LIMIT`: prohibido NaCl 20 % sin diluir."
+    },
+    {
+      "case_id": "HYPN-NEG-02",
+      "type": "negative_hyperglycemia_translocational_not_3pct",
+      "input": {
+        "na_meq_l": 122,
+        "glucose_mg_dl": 720,
+        "seizure": false
+      },
+      "expected": "Aplicar `corrected-sodium-glucose` (Na+ corregido `~132–137 mEq/L`): NO es hiponatremia hipotónica -> derivar a ruta `tx-dka-hhs-adult`."
+    },
+    {
+      "case_id": "HYPN-BND-01",
+      "type": "boundary_chronic_alcoholism_ods_8meq_limit",
+      "input": {
+        "na_initial": 106,
+        "alcoholism": true,
+        "na_at_10h": 116,
+        "urine_output_ml_h": 280
+      },
+      "expected": "Sobrecorrección `+10 mEq/L` en alto riesgo ODS (límite `<= 8 mEq/L/24 h`) + acuaresis -> detener Na+, administrar SG 5 % `10 mL/kg` + Desmopresina `2–4 mcg` IV."
+    },
+    {
+      "case_id": "HYPN-BND-02",
+      "type": "boundary_potassium_repletion_raises_na",
+      "input": {
+        "na_initial": 114,
+        "k_initial": 2.6,
+        "planned_kcl_meq_24h": 120
+      },
+      "expected": "Alerta fisiológica: la reposición de K+ eleva el Na+ sérico de forma equivalente al Na+ administrado -> vigilar sobrecorrección."
+    },
+    {
+      "case_id": "HYPN-BND-03",
+      "type": "boundary_no_improvement_after_5meq_ct",
+      "input": {
+        "na_initial": 116,
+        "na_post_bolus": 122,
+        "coma_persists": true
+      },
+      "expected": "TC craneal urgente para descartar causa estructural distinta de hiponatremia."
+    },
+    {
+      "case_id": "HYPN-INTL-01",
+      "type": "boundary_es_compounded_3pct_vs_us_premix",
+      "input": {
+        "selected_jurisdiction": "US",
+        "na_meq_l": 115,
+        "seizure": true
+      },
+      "expected": "En US usa bolsa premezclada comercial `3% NaCl` (`513 mEq/L`, bolo `100–150 mL`); no extrapola preparación magistral ES."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDFs RCM directos en Infomed PT para NaCl hipertónico/concentrado y desmopresina IV antes de vincular product_id PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Volumen de bolo de NaCl 3 % (150 mL/20 min EU vs 100 mL/10 min US)",
+        "positions": {
+          "EU_ESE_2014": "`150 mL` de NaCl 3 % en `20 min`, repetible una vez.",
+          "US_STERNS_EXPERT": "`100 mL` de NaCl 3 % en `10 min`, repetible hasta 2 veces."
+        },
+        "evidence_based_resolution": "Ambas pautas persiguen idéntico objetivo seguro (`+4–6 mEq/L` agudo y techo `<= 8–10 mEq/L/24 h`)."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar ESE 2014 (EU) y consenso US; disponibilidad de bolsa premezclada 3 % vs preparación desde NaCl 20 % depende del adaptador nacional."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_COMPOUNDING_AND_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Cloruro de Sodio 20 % concentrado (`CIMA 61136/63865`: `3,4 mEq/mL` — SOLO dilución PNT Farmacia para NaCl 3 %, NUNCA sin diluir)",
+        "Minurin `4 mcg/mL` IV (`CIMA 56947`, desmopresina)"
+      ],
+      "extrapolation_guard": "No extrapolar bolsas premezcladas US de NaCl 3 % a disponibilidad estándar CIMA ES."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_HYPERTONIC_GUARD",
+      "verified_products": [],
+      "unverified_national_product_ids": "Especialidades nacionales PT de NaCl hipertónico/concentrado y desmopresina IV permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; las guardas universales anti-ODS y de dilución segura permanecen activas).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`61136`, `56947`) ni FDA US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / US Expert Panel)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "3% Sodium Chloride Injection USP premixed bag (`513 mEq/L`, ISMP High-Alert)",
+        "Desmopressin Acetate Injection `4 mcg/mL` (`DDAVP`)"
+      ],
+      "extrapolation_guard": "No extrapolar bolsas premezcladas US a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (ESE 2014 / SfE UK — consulta de referencia)",
+      "notes": "`150 mL` NaCl 3 % en 20 min en síntomas graves; techo `<= 8–10 mmol/L/24 h`."
+    }
+  }
+}

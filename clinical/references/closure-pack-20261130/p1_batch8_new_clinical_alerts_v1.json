@@ -1,0 +1,105 @@
+{
+  "schema": "emergency.p1-batch8-new-clinical-alerts-non-duplicated.v1",
+  "generated_utc": "2026-11-30T22:02:00Z",
+  "pr_reference": "PR157 (P1 Batch 8)",
+  "runtime_allowed": false,
+  "new_rule_activations_authorized": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "alerts": [
+    {
+      "alert_id": "ALR-OLANZAPINE-IM-NO-CONCURRENT-PARENTERAL-BZD",
+      "category": "fatal_respiratory_depression_interaction",
+      "profiles": [
+        "tx-severe-agitation-serotonin-syndrome-and-nms-adult"
+      ],
+      "sources": [
+        "EMA-ZYPREXA-OLANZAPINE-IM"
+      ],
+      "rule_es": "Zyprexa IM (EMA): prohibida coadministración con benzodiacepinas parenterales; exigir separación mínima >= 1 hora por riesgo de colapso cardiorrespiratorio fatal."
+    },
+    {
+      "alert_id": "ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB",
+      "category": "toxidrome_drug_interaction",
+      "profiles": [
+        "tx-severe-agitation-serotonin-syndrome-and-nms-adult",
+        "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult"
+      ],
+      "sources": [
+        "CIMA-80027-LINEZOLID-SANDOZ",
+        "EMA-AGILUS-DANTROLENE"
+      ],
+      "rule_es": "Linezolid (CIMA 80027) es IMAO débil (riesgo de síndrome serotoninérgico con ISRS/IRSN/tramadol); en hipertermia muscular los antitérmicos son ineficaces; no asociar dantroleno con calcioantagonistas."
+    },
+    {
+      "alert_id": "ALR-SJS-TEN-IMMEDIATE-DRUG-STOP-OPHTH-24H-NO-PROPHYLACTIC-ABX",
+      "category": "scar_life_and_vision_salvage",
+      "profiles": [
+        "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult"
+      ],
+      "sources": [
+        "BAD-2016-SJS-TEN"
+      ],
+      "rule_es": "En SSJ/NET: suspender al instante todo fármaco sospechoso, Oftalmología en <= 24 h, traslado a Unidad de Quemados si > 10 % BSA y prohibidos antibióticos profilácticos rutinarios."
+    },
+    {
+      "alert_id": "ALR-NSTI-SURGERY-FIRST-ANTITOXIN-AND-LINEZOLID-SEROTONIN",
+      "category": "surgical_emergency_and_antitoxin",
+      "profiles": [
+        "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult"
+      ],
+      "sources": [
+        "WSES-2018-2022-NSTI-FOURNIER",
+        "CIMA-63669-CLINDAMICINA-NORMON",
+        "CIMA-80027-LINEZOLID-SANDOZ"
+      ],
+      "rule_es": "En NSTI/Fournier: desbridamiento quirúrgico emergente sin demora por imagen ni LRINEC + inhibidor ribosómico antitoxina obligatorio (Clindamicina CIMA 63669 o Linezolid CIMA 80027)."
+    },
+    {
+      "alert_id": "ALR-TERLIPRESSIN-HRS-RESPIRATORY-FAILURE-ACLF3-EMA2022",
+      "category": "ema_prac_fatal_respiratory_failure",
+      "profiles": [
+        "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult"
+      ],
+      "sources": [
+        "EMA-PRAC-CMDH-2022-TERLIPRESSIN-HRS1",
+        "CIMA-72359-61412-62635"
+      ],
+      "rule_es": "EMA PRAC Nov 2022: evitar terlipresina en SHR-1 si ACLF Grado 3, SpO2 < 90 % o SCr >= 5 mg/dL; preferir perfusión continua IV frente a bolos y vigilar SpO2/sepsis."
+    },
+    {
+      "alert_id": "ALR-SBP-NO-PARACENTESIS-DELAY-FOR-INR-AND-NO-AMMONIA-TITRATION",
+      "category": "cirrhosis_choosing_wisely",
+      "profiles": [
+        "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult"
+      ],
+      "sources": [
+        "EASL-2018-DECOMPENSATED-CIRRHOSIS-AND-2022-HE"
+      ],
+      "rule_es": "No retrasar paracentesis diagnóstica ni transfundir PFC rutinariamente por INR elevado; no titular lactulosa por niveles seriados de amonio ni restringir proteínas en EH."
+    },
+    {
+      "alert_id": "ALR-ALI-RUTHERFORD-IIB-NO-DELAY-AND-III-NO-REVASC",
+      "category": "limb_and_life_reperfusion_guard",
+      "profiles": [
+        "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult"
+      ],
+      "sources": [
+        "ESC-2024-PAAD-ALI",
+        "ESVS-2020-ALI"
+      ],
+      "rule_es": "IAA Rutherford IIb (déficit motor): revascularización emergente sin demora por imagen; Rutherford III (irreversible/rigor): prohibida revascularización por síndrome de reperfusión fatal (-> amputación primaria); no elevar extremidad ni aplicar calor."
+    },
+    {
+      "alert_id": "ALR-AMI-NORMAL-LACTATE-NO-RULEOUT-AND-NO-CTA-DELAY",
+      "category": "mesenteric_ischemia_time_critical",
+      "profiles": [
+        "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult"
+      ],
+      "sources": [
+        "WSES-2017-2022-AMI"
+      ],
+      "rule_es": "Un lactato sérico normal NO descarta isquemia mesentérica aguda precoz; prohibido retrasar la angio-TC bifásica esperando creatinina."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema": "emergency.p1-batch5-new-clinical-alerts-non-duplicated.v1",
+  "generated_utc": "2026-11-30T21:14:00Z",
+  "pr_reference": "PR157 (P1 Batch 5)",
+  "runtime_allowed": false,
+  "new_rule_activations_authorized": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "alerts": [
+    {
+      "alert_id": "ALR-AORTIC-BETA-BLOCKER-BEFORE-VASODILATOR-AND-NO-SL-NIFEDIPINE",
+      "category": "aortic_anti_impulse_safety",
+      "profiles": [
+        "tx-hypertensive-emergency-and-aortic-dissection-adult"
+      ],
+      "sources": [
+        "ESC-2024-PAAD-AORTIC",
+        "ESC-2024-HYPERTENSION"
+      ],
+      "rule_es": "En disección aórtica: bloqueo beta IV (FC <= 60 lpm) SIEMPRE antes de vasodilatador (PAS 100–120 mmHg); prohibido nifedipino sublingual en crisis hipertensivas."
+    },
+    {
+      "alert_id": "ALR-CLEVIDIPINE-LIPID-EMULSION-SOY-EGG-12H",
+      "category": "lipid_emulsion_allergy_and_hangtime",
+      "profiles": [
+        "tx-hypertensive-emergency-and-aortic-dissection-adult"
+      ],
+      "sources": [
+        "CIMA-76595"
+      ],
+      "rule_es": "Cleviprex (CIMA 76595): contraindicado alergia a soja/cacahuete/huevo, no diluir, vía dedicada y caducidad estricta 12 h tras perforar el tapón."
+    },
+    {
+      "alert_id": "ALR-PANCREATITIS-MODERATE-FLUIDS-NO-PROPHYLACTIC-ABX",
+      "category": "avoid_harm_pancreatitis",
+      "profiles": [
+        "tx-acute-pancreatitis-and-cholangitis-adult"
+      ],
+      "sources": [
+        "ACG-2024-ACUTE-PANCREATITIS",
+        "WATERFALL-2022-NEJM"
+      ],
+      "rule_es": "Ringer Lactato moderado (1,5 mL/kg/h; bolo 10 mL/kg solo si hipovolemia) evitando pauta agresiva; prohibidos antibióticos profilácticos en pancreatitis sin infección/colangitis."
+    },
+    {
+      "alert_id": "ALR-PIPTAZ-VANCOMYCIN-NEPHROTOXICITY-AND-AMINOGLYCOSIDE-INCOMPAT",
+      "category": "nephrotoxicity_and_incompatibility",
+      "profiles": [
+        "tx-acute-pancreatitis-and-cholangitis-adult"
+      ],
+      "sources": [
+        "CIMA-71601",
+        "CIMA-68080"
+      ],
+      "rule_es": "Piperacilina/tazobactam + vancomicina aumenta el riesgo de AKI; no mezclar en la misma vía con aminoglucósidos (inactivación in vitro)."
+    },
+    {
+      "alert_id": "ALR-THYROID-STORM-SEQUENCE-AND-NO-ASPIRIN",
+      "category": "endocrine_sequence_and_drug_harm",
+      "profiles": [
+        "tx-thyroid-storm-and-myxedema-coma-adult"
+      ],
+      "sources": [
+        "ATA-2016-HYPERTHYROIDISM",
+        "CIMA-24700"
+      ],
+      "rule_es": "Tormenta tiroidea: tionamida SIEMPRE >= 1 h antes de yodo (evita Jod-Basedow); prohibido AAS/salicilatos para fiebre (usar paracetamol)."
+    },
+    {
+      "alert_id": "ALR-MYXEDEMA-CARDIAC-LOAD-AND-PASSIVE-REWARMING",
+      "category": "endocrine_cardiac_and_stability_guard",
+      "profiles": [
+        "tx-thyroid-storm-and-myxedema-coma-adult"
+      ],
+      "sources": [
+        "ATA-2014-HYPOTHYROIDISM",
+        "CIMA-77114"
+      ],
+      "rule_es": "Coma mixedematoso: hidrocortisona IV SIEMPRE antes de levotiroxina IV; reducir dosis inicial de levotiroxina en ancianos/cardiopatía; calentamiento pasivo; perfusión Levotiroxina Sanofi válida máx 2 h."
+    },
+    {
+      "alert_id": "ALR-BRONCHIOLITIS-NO-SABA-STEROIDS-ABX",
+      "category": "pediatric_choosing_wisely",
+      "profiles": [
+        "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis"
+      ],
+      "sources": [
+        "NICE-NG9-AAP-BRONCHIOLITIS"
+      ],
+      "rule_es": "Bronquiolitis típica < 2 años: tratamiento exclusivamente de soporte (lavados SF, hidratación, O2 si < 90–92 %); no prescribir salbutamol, corticoides ni antibióticos de rutina."
+    },
+    {
+      "alert_id": "ALR-NEONATAL-CEFTRIAXONE-CONTRAINDICATED-LE28D",
+      "category": "neonatal_kernicterus_and_calcium_fatal",
+      "profiles": [
+        "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis"
+      ],
+      "sources": [
+        "CIMA-62635",
+        "AAP-2021-FEBRILE-INFANT-8-60D"
+      ],
+      "rule_es": "PROHIBIDA ceftriaxona en neonatos <= 28 días (riesgo kernícterus y precipitación fatal con calcio) -> usar Cefotaxima + Ampicilina."
+    }
+  ]
+}

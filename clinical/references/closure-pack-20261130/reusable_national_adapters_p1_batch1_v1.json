@@ -1,0 +1,135 @@
+{
+  "schema": "emergency.reusable-national-pharmacological-adapter-contracts.p1-batch1.v1",
+  "generated_utc": "2026-11-30T19:40:00Z",
+  "pr_reference": "PR157 (P1 International Adaptation — reusable drug contracts separated from language)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "architecture_invariants": {
+    "country_separated_from_ui_language": true,
+    "selectable_countries_territories_preserved": 249,
+    "protocol_duplication_by_country_prohibited": true,
+    "cross_country_smpc_extrapolation_allowed": false,
+    "fallback_for_countries_without_verified_adapter": "INTERNATIONAL_CLINICAL_CORE_WITH_EXPLICIT_UNVERIFIED_LOCAL_PRODUCT_BANNER"
+  },
+  "reusable_molecule_contracts": {
+    "colchicine_oral_acute_gout": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Colchicina SEID 0,5 mg (CIMA 78947)",
+        "excluded": [
+          "AGEPHA 0,5 mg"
+        ]
+      },
+      "PT": {
+        "status": "VERIFIED_PT_RCM_PENDING_REGIMEN_DECISION",
+        "product": "Colchicine 1 mg Jaba Recordati (med_id=2073)",
+        "excluded": [
+          "AGEPHA 0,5 mg"
+        ]
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Colcrys 0.6 mg (NDA 022352)",
+        "excluded": [
+          "Lodoco 0.5 mg (NDA 215727)"
+        ]
+      }
+    },
+    "pantoprazole_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Pantoprazol Normon 40 mg IV (CIMA 69698) / Accord (79327) / Normogen (85854)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Pantoprazole Sodium for Injection 40 mg (FDA reference)"
+      }
+    },
+    "variceal_splanchnic_vasoactive_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "products": [
+          "Glypressin 1 mg (CIMA 72359 / 61412)",
+          "Somatostatina 3/6 mg (CIMA 69157 / 63672)"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": []
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Sandostatin octreotide IV (NDA 019667)"
+        ],
+        "unavailable": [
+          "terlipressin_variceal_not_fda_approved"
+        ]
+      }
+    },
+    "adrenaline_im_and_autoinjector": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "products": [
+          "Adrenalina 1 mg/mL (CIMA 68552/35403/89175)",
+          "Altellus 300/150 µg (CIMA 67264)",
+          "Jext 150/300 µg (CIMA 73186)"
+        ]
+      },
+      "PT": {
+        "status": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "products": [
+          "Adrenalina Labesfal 1 mg/mL",
+          "EpiPen 150/300 µg (INFARMED 12-11-2020)",
+          "Anapen 300 µg (INFARMED 29-05-2017)"
+        ]
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Adrenalin 1 mg/mL (NDA 204200)",
+          "EpiPen 0.3/0.15 mg (NDA 019430)",
+          "neffy 2 mg nasal (NDA 214697, outpatient >=30 kg)"
+        ]
+      }
+    },
+    "regular_human_insulin_iv_u100": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Actrapid 100 UI/mL vial (EMA EU/1/02/230, CIMA 02230003; vial only for IV)"
+      },
+      "PT": {
+        "status": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "product": "Actrapid 100 UI/mL vial (EMA EU/1/02/230 centralized; vial only for IV)"
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Humulin R U-100 (BLA 018780)",
+          "Novolin R U-100 (BLA 019938)"
+        ],
+        "high_alert_guard": "NEVER confuse with U-500"
+      }
+    },
+    "potassium_chloride_concentrate_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Cloruro de potasio 2 mEq/mL 15% (CIMA 72540/60354/61371; high-alert diluted only)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null,
+        "high_alert_guard": "Universal diluted-only guard active"
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Potassium Chloride for Injection / premixed IV bags (ISMP High-Alert)"
+      }
+    }
+  }
+}

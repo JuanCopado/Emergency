@@ -1,0 +1,106 @@
+{
+  "schema": "emergency.p1-batch3-new-clinical-alerts-non-duplicated.v1",
+  "generated_utc": "2026-11-30T20:59:00Z",
+  "pr_reference": "PR157 (P1 Batch 3)",
+  "runtime_allowed": false,
+  "new_rule_activations_authorized": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "alerts": [
+    {
+      "alert_id": "ALR-CALCIUM-GLUCONATE-VS-CHLORIDE-3X-AND-EXTRAVASATION",
+      "category": "salt_ratio_3x_and_vesicant",
+      "profiles": [
+        "tx-severe-hyperkalemia-adult"
+      ],
+      "sources": [
+        "CIMA-69465",
+        "CIMA-49072",
+        "UKKA-2023-2026"
+      ],
+      "rule_es": "10 mL Cloruro cálcico 10 % (6,8 mmol) = 30 mL Gluconato cálcico 10 % (2,25 mmol/10 mL); cloruro cálcico es vesicante (vía central preferente); ambos precipitan con bicarbonato y ceftriaxona."
+    },
+    {
+      "alert_id": "ALR-HYPERK-INSULIN-DELAYED-HYPOGLYCEMIA-6H",
+      "category": "delayed_hypoglycemia_monitoring",
+      "profiles": [
+        "tx-severe-hyperkalemia-adult"
+      ],
+      "sources": [
+        "UKKA-2023-2026"
+      ],
+      "rule_es": "Control obligatorio de glucemia capilar durante 6 h tras insulina-glucosa IV; riesgo elevado si glucemia basal < 126 mg/dL (< 7 mmol/L) o ERC avanzada."
+    },
+    {
+      "alert_id": "ALR-NSTEACS-NO-FIBRINOLYSIS-AND-NO-ROUTINE-P2Y12-PRETREATMENT",
+      "category": "guideline_class_iii_harm",
+      "profiles": [
+        "tx-nste-acs-adult"
+      ],
+      "sources": [
+        "ESC-ACS-2023",
+        "ACC-AHA-2025-ACS"
+      ],
+      "rule_es": "Fibrinólisis sistémica contraindicada (Clase III) en SCASEST (incluido Wellens); evitar pretratamiento rutinario con P2Y12 oral antes de anatomía coronaria en estrategia invasiva < 24 h."
+    },
+    {
+      "alert_id": "ALR-FONDAPARINUX-CATHETER-THROMBOSIS-UFH-BOLUS-AND-CRCL-20",
+      "category": "procedural_thrombosis_and_renal_guard",
+      "profiles": [
+        "tx-nste-acs-adult"
+      ],
+      "sources": [
+        "EMA-ARIXTRA-2_5MG",
+        "ESC-ACS-2023"
+      ],
+      "rule_es": "Fondaparinux 2,5 mg/d contraindicado si CrCl < 20 mL/min y exige bolo HNF IV (70–85 UI/kg) en ICP para prevenir trombosis de catéter; sin aprobación FDA para SCA en EE. UU."
+    },
+    {
+      "alert_id": "ALR-NIMODIPINE-NEVER-IV-FATAL",
+      "category": "wrong_route_fatal_hazard",
+      "profiles": [
+        "tx-ich-and-sah-adult"
+      ],
+      "sources": [
+        "CIMA-58074",
+        "AHA-ASA-2023-ASAH"
+      ],
+      "rule_es": "PROHIBIDO administrar nimodipino oral/enteral por vía intravenosa (parada cardiaca fatal); emplear exclusivamente jeringas enterales no-Luer."
+    },
+    {
+      "alert_id": "ALR-ICH-SAH-AVOID-PLATELETS-STEROIDS-PHENYTOIN",
+      "category": "avoid_harm_neurocritical",
+      "profiles": [
+        "tx-ich-and-sah-adult"
+      ],
+      "sources": [
+        "AHA-ASA-2022-ICH",
+        "AHA-ASA-2023-ASAH"
+      ],
+      "rule_es": "HIC: evitar plaquetas rutinarias sin cirugía (PATCH), corticoides y antiepilépticos profilácticos; HSA: evitar fenitoína (usar levetiracetam si crisis) y antifibrinolíticos rutinarios."
+    },
+    {
+      "alert_id": "ALR-ADRENAL-NO-LAB-DELAY-NO-ACETATE-NO-LEVOTHYROXINE-FIRST",
+      "category": "time_critical_endocrine_safety",
+      "profiles": [
+        "tx-acute-adrenal-crisis-adult"
+      ],
+      "sources": [
+        "ENDOCRINE-SOCIETY-PAI-CPG",
+        "SFE-ADSHG-ADRENAL-CRISIS-2025"
+      ],
+      "rule_es": "Prohibido retrasar hidrocortisona 100 mg IV/IM esperando cortisol/ACTH; prohibido acetato de hidrocortisona; prohibido administrar levotiroxina antes que hidrocortisona."
+    },
+    {
+      "alert_id": "ALR-ADRENAL-SODIUM-OVERCORRECTION-ODS",
+      "category": "osmotic_demyelination_guard",
+      "profiles": [
+        "tx-acute-adrenal-crisis-adult"
+      ],
+      "sources": [
+        "ENDOCRINE-SOCIETY-PAI-CPG"
+      ],
+      "rule_es": "Controlar Na+ cada 4–6 h tras iniciar hidrocortisona y limitar ascenso a <= 8–10 mEq/L en 24 h para evitar mielinólisis pontina tras desbloqueo de ADH."
+    }
+  ]
+}

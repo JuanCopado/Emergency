@@ -27,7 +27,7 @@ class Catalog(unittest.TestCase):
 
     def test_profile_module_mapping_points_at_existing_modules_and_covers_all_eleven_profiles(self):
         ids = {m["module_id"] for m in STORED["modules"]}
-        self.assertEqual(len(catalog.PROFILE_MODULES), 14)  # 11 closed profiles + 3 Gemini P1 batch 1 profiles with a module
+        self.assertEqual(len(catalog.PROFILE_MODULES), 41)  # 11 closed profiles + 30 Gemini P1 profiles that map to a canonical module (gout and cirrhosis decompensation have none)
         for profile, modules in catalog.PROFILE_MODULES.items():
             self.assertTrue(set(modules) <= ids, profile)
 
@@ -48,9 +48,10 @@ class Catalog(unittest.TestCase):
 
     def test_known_gaps_that_matter_are_listed(self):
         gaps = set(STORED["protocol_gap_module_ids"])
-        for module in ("sepsis-shock", "acute-ischemic-stroke", "status-epilepticus", "headache-sah", "cardiogenic-shock"):
+        for module in ("cardiogenic-shock", "undifferentiated-shock", "acute-respiratory-failure", "adult-cardiac-arrest"):
             self.assertIn(module, gaps)
-        for module in ("anaphylaxis", "diabetic-ketoacidosis-hhs", "upper-gi-bleeding"):  # now covered by a review-only candidate (Gemini batch 1)
+        for module in ("anaphylaxis", "diabetic-ketoacidosis-hhs", "upper-gi-bleeding", "sepsis-shock", "acute-ischemic-stroke", "status-epilepticus",
+                       "headache-sah", "potassium-emergencies", "trauma-major-hemorrhage"):  # covered by a review-only candidate (Gemini P1 batches)
             self.assertNotIn(module, gaps)
 
 

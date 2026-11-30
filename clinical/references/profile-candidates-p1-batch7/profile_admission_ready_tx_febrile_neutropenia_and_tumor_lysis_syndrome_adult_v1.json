@@ -1,0 +1,323 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T21:55:00Z",
+  "pr_reference": "PR157 (P1 Batch 7 continuation — profiles 36 to 39)",
+  "priority_batch": "P1_BATCH_7_ONCO_BURNS_RHABDO_UROLOGY",
+  "profile_id": "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult",
+  "profile_version": "v1",
+  "discharge_template_id": "disch-low-risk-febrile-neutropenia-adult",
+  "display_name_es": "Urgencias hemato-oncológicas: neutropenia febril y síndrome de lisis tumoral (SLT) — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 7 estructurado y contrastado con fuentes primarias (IDSA/NCCN/ESMO Febrile Neutropenia, EMA Fasturtec SmPC, CIMA 80919/71601/68080/76308) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "sofa",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Cribado de sepsis y disfunción orgánica en neutropenia febril"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Ajuste renal de mantenimiento de cefepima/piptaz/meropenem para evitar neurotoxicidad por cefepima (nunca retrasar 1.ª dosis — CONF-06)"
+    },
+    {
+      "id": "kdigo-aki",
+      "engine": "scripts/core_scores_block12_mixed.py",
+      "use": "Detección y estadificación de daño renal agudo en SLT"
+    },
+    {
+      "id": "corrected-calcium",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Evaluación de hipocalcemia secundaria a hiperfosfatemia en SLT"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Vigilancia fisiológica y detección precoz de inestabilidad"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "IDSA-ESMO-NCCN-FEBRILE-NEUTROPENIA",
+      "citation": "Freifeld AG et al. Clinical Practice Guideline for the Use of Antimicrobial Agents in Neutropenic Patients with Cancer (IDSA) & Klastersky J et al. Management of febrile neutropenia: ESMO Clinical Practice Guidelines (Ann Oncol 2016; NCCN 2024)."
+    },
+    {
+      "id": "EMA-FASTURTEC-RASBURICASE",
+      "product": "Fasturtec `1,5 mg/mL` polvo y disolvente para concentrado para solución para perfusión (rasburicasa, autorización centralizada EMA válida en ES y PT: viales `1,5 mg/1 mL` y `7,5 mg/5 mL`; `0,20 mg/kg/día` IV en `30 min`; reconstituir con remolino suave **SIN agitar**; infusión inmediata sin conservantes; **CONTRAINDICADO en déficit de G6PD** y otros trastornos metabólicos con anemia hemolítica)",
+      "url": "https://ec.europa.eu/health/documents/community-register/2017/20170524138057/anx_138057_en.pdf"
+    },
+    {
+      "id": "CIMA-80919-CEFEPIMA-SALA",
+      "product": "Cefepima Sala `2 g` polvo para solución inyectable y para perfusión ES (`CIMA 80919`: neutropenia febril `2 g` IV c/8 h en perfusión `~30 min`; estabilidad en uso `2 h` a 25 °C / `24 h` a 2–8 °C; ajuste renal obligatorio en mantenimiento por riesgo de encefalopatía/neurotoxicidad)",
+      "url": "https://cima.aemps.es/cima/dochtml/p/80919/Prospecto_80919.html"
+    },
+    {
+      "id": "CIMA-71601-68080-76308",
+      "product": "Piperacilina/Tazobactam Kabi (`CIMA 71601`) / Sala (`CIMA 68080`) `4 g/0,5 g` IV (`30 min`; alerta AKI con vancomicina) & Meropenem Kern (`CIMA 76308`, contra valproato) ES"
+    }
+  ],
+  "required_inputs": [
+    "oncologic_emergency_phenotype (febrile_neutropenia_high_risk | febrile_neutropenia_low_risk_mascc_ge21 | tumor_lysis_syndrome_lab_or_clinical)",
+    "anc_value_and_fever_criteria (`T >= 38,3 °C` aislada o `>= 38,0 °C` > 1 h + `ANC < 500/mm³` o `< 1000/mm³` con descenso previsto `< 500` en 48 h; iniciar antibiótico SIN esperar recuento si sospecha firme posquimioterapia)",
+    "mascc_risk_score_and_hemodynamics (`MASCC < 21`, shock, leucemia aguda, neutropenia > 7 d o foco grave -> alto riesgo ingreso obligatorio)",
+    "vancomycin_specific_indication_present (solo añadir vancomicina si sospecha infección catéter, SARM/colonización, inestabilidad hemodinámica, neumonía o mucositis grave)",
+    "g6pd_deficiency_status_and_tls_electrolytes (ácido úrico, `K+`, fósforo, `corrected-calcium`, creatinina/diuresis; **cribado obligatorio de G6PD antes de rasburicasa**)",
+    "weight_kg_and_crcl_cockcroft_gault"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**NEUTROPENIA FEBRIL — REGLA DE LA HORA DE ORO (`<= 1 HORA`, `CONF-06`):** extraer 2 sets de hemocultivos (periférico + luz de catéter central si existe), analítica completa y foco clínico, e iniciar **betalactámico antipseudomónico IV en `<= 60 minutos`** SIN esperar resultado del hemograma si el paciente recibió quimioterapia reciente y tiene fiebre/escalofríos.",
+      "**PROHIBICIÓN DE TACTO RECTAL Y ENEMAS EN NEUTROPENIA PROFUNDA:** evitar manipulaciones rectales traumáticas (riesgo de translocación bacteriana/sepsis perianal).",
+      "**SÍNDROME DE LISIS TUMORAL — HIDRATACIÓN Y MONITORIZACIÓN CARDIACA:** hidratación IV precoz (`2–3 L/m²/día` de cristaloides sin potasio/fósforo; objetivo diuresis `>= 100 mL/h`), ECG continuo y monitorización de `K+`, fósforo, calcio, ácido úrico y creatinina cada `4–6 h`. **PROHIBIDO alcalinizar orina con bicarbonato de rutina** (precipita fosfato cálcico en túbulos renales y agrava hipocalcemia)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "fn-high-risk-iv-antipseudomonal-monotherapy",
+        "eligibility": "Neutropenia febril de alto riesgo (`MASCC < 21`, neoplasia hematológica, neutropenia prolongada `> 7 d`, inestabilidad hemodinámica o comorbilidad/foco grave)",
+        "medications": [
+          {
+            "drug": "antipseudomonal_beta_lactam_iv_within_1h",
+            "regimen": "Monoterapia IV empírica inmediata (`<= 1 h`): **Piperacilina/Tazobactam `4 g/0,5 g` IV c/6–8 h** (`CIMA 71601/68080`, `30 min`) O **Cefepima `2 g` IV c/8 h** (`Cefepima Sala CIMA 80919`, `~30 min`; preferida si se añade vancomicina por menor riesgo de AKI frente a piptaz + vancomicina, ajustando mantenimiento por `cockcroft-gault` para prevenir **neurotoxicidad/encefalopatía por cefepima**) O **Meropenem `1 g` IV c/8 h** (`CIMA 76308`, reservar para shock séptico o colonización/riesgo BLEE; **PROHIBIDO con ácido valproico**)."
+          },
+          {
+            "drug": "targeted_vancomycin_only_if_indicated",
+            "condition": "NO añadir vancomicina de forma sistemática; solo si infección de catéter, SARM conocido, inestabilidad hemodinámica, celulitis/tejidos blandos, neumonía o mucositis severa.",
+            "regimen": "Añadir **Vancomicina IV** (preferir asociación con **Cefepima** antes que Piperacilina/tazobactam para reducir riesgo de AKI `ALR-PIPTAZ-VANCOMYCIN-NEPHROTOXICITY-AND-AMINOGLYCOSIDE-INCOMPAT`)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "fn-low-risk-selected-oral-outpatient",
+        "eligibility": "Neutropenia febril estrictamente de **bajo riesgo** (`MASCC >= 21`, tumor sólido, neutropenia breve `< 7 d`, hemodinámicamente estable, sin foco grave, tolerancia oral, sin profilaxis previa con quinolonas y acceso rápido 24 h con aprobación de Oncología/Hematología)",
+        "medications": [
+          {
+            "drug": "oral_ciprofloxacin_plus_amox_clav",
+            "regimen": "**Ciprofloxacino `500–750 mg` VO c/12 h + Amoxicilina/Clavulánico `875/125 mg` VO c/8 h** tras observación inicial en Urgencias (`>= 4 h`) y reevaluación diaria garantizada."
+          }
+        ]
+      },
+      {
+        "stratum_id": "tumor-lysis-syndrome-rasburicase-and-electrolytes",
+        "eligibility": "SLT de laboratorio o clínico (Cairo-Bishop: ácido úrico elevado, hiperpotasemia, hiperfosfatemia, hipocalcemia, AKI o arritmias) o alto riesgo de SLT al inicio de citorreducción",
+        "medications": [
+          {
+            "drug": "rasburicase_iv_strict_g6pd_guard",
+            "regimen": "**Rasburicasa IV (`Fasturtec`, EMA centralizado):** dosis autorizada en FT EMA **`0,20 mg/kg/día` IV en `30 minutos`** (dosis única inicial o hasta 5–7 días según respuesta; reconstituir con remolino suave **SIN agitar** y perfundir inmediatamente; algunos protocolos institucionales adultos emplean dosis fija `3 mg` *off-label* sujeta a protocolo local). **BLOQUEO DURO (`ALR-RASBURICASE-G6PD-HEMOLYSIS-AND-ICE-TUBE`):** **CONTRAINDICADA en déficit de G6PD** (riesgo letal de hemólisis aguda y metahemoglobinemia -> usar **Alopurinol** + hidratación intensiva). **MUESTRA DE LABORATORIO:** recoger ácido úrico post-rasburicasa en **tubos preenfriados en baño de hielo** y procesar en `< 4 h` (la enzima sigue degradando urato *ex vivo* a temperatura ambiente)."
+          },
+          {
+            "drug": "tls_electrolyte_safety_guard",
+            "regimen": "Tratar hiperpotasemia aguda según `tx-severe-hyperkalemia-adult`. **PROHIBIDO corregir hipocalcemia asintomática con calcio IV** (`ALR-TLS-NO-BICARBONATE-NO-ASYMPTOMATIC-CALCIUM` -> riesgo de precipitación de fosfato cálcico en riñón/miocardio); administrar gluconato cálcico IV ÚNICAMENTE si tetania, convulsiones, QT prolongado o arritmias. Valorar hemodiálisis urgente en oliguria/hiperpotasemia/hiperfosfatemia refractarias."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+        "resolution": "1.ª dosis antipseudomónica completa en <= 1 h en neutropenia febril sin esperar creatinina ni hemograma."
+      },
+      {
+        "id": "ALR-PIPTAZ-VANCOMYCIN-NEPHROTOXICITY-AND-AMINOGLYCOSIDE-INCOMPAT",
+        "resolution": "Preferir cefepima sobre piperacilina/tazobactam cuando se precisa asociar vancomicina."
+      },
+      {
+        "id": "ALR-VALPROATE-PREGNANCY-POLG-LIVER-CARBAPENEM",
+        "resolution": "Evitar meropenem en pacientes en tratamiento con ácido valproico."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-RASBURICASE-G6PD-HEMOLYSIS-AND-ICE-TUBE",
+        "resolution": "`Fasturtec` (EMA): contraindicación absoluta en déficit de G6PD (hemólisis/metahemoglobinemia); no agitar; medir ácido úrico en tubo frío en hielo (< 4 h) por degradación enzimática ex vivo."
+      },
+      {
+        "id": "ALR-TLS-NO-BICARBONATE-NO-ASYMPTOMATIC-CALCIUM",
+        "resolution": "En SLT: prohibida alcalinización urinaria rutinaria con bicarbonato y prohibida reposición de calcio IV en hipocalcemia asintomática (riesgo de nefrocalcinosis por fosfato cálcico)."
+      },
+      {
+        "id": "ALR-CEFEPIME-RENAL-NEUROTOXICITY",
+        "resolution": "`Cefepima CIMA 80919`: ajustar intervalo de mantenimiento por `cockcroft-gault` (riesgo de encefalopatía, mioclonías y estatus epiléptico no convulsivo en IR)."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "En neutropenia febril: constantes seriadas, `sofa`, hemocultivos y foco clínico; vigilar confusión/mioclonías si cefepima en IR. En SLT: ECG continuo, diuresis horaria (`>= 100 mL/h`), `K+`, fósforo, calcio, ácido úrico (en hielo si rasburicasa) y creatinina cada `4–6 h`."
+    ],
+    "reassessment": [
+      "En neutropenia febril con fiebre persistente 4–7 días -> valoración antifúngica por Hematología/Oncología; en SLT con hiperpotasemia/oligoanuria -> Nefrología para hemodiálisis urgente."
+    ],
+    "disposition": {
+      "home_discharge": "EXCLUSIVAMENTE neutropenia febril de bajo riesgo (`MASCC >= 21`) validada conjuntamente con Oncología tras observación inicial estable (`>= 4 h`) y seguimiento 24 h garantizado. En SLT y en toda neutropenia febril de alto riesgo: alta domiciliaria CONTRAINDICADA.",
+      "inpatient_or_icu": "Toda neutropenia febril de alto riesgo (`MASCC < 21`) y todo SLT (planta de Hematología/Oncología o **UCI**).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "disch-low-risk-febrile-neutropenia-adult",
+    "tratamiento_domiciliario": [
+      "Solo aplicable a neutropenia febril de bajo riesgo expresamente autorizada para manejo ambulatorio por Oncología: tomar exactamente el antibiótico oral pautado sin omitir ninguna dosis.",
+      "NO tomar antitérmicos de forma preventiva para ocultar la fiebre sin consultar; medir temperatura si aparecen escalofríos o malestar."
+    ],
+    "cuidados_y_recomendaciones": [
+      "Mantener higiene estricta de manos, evitar contacto con personas con infecciones respiratorias y no usar supositorios, enemas ni termómetros rectales."
+    ],
+    "seguimiento": [
+      "Contacto clínico/revisión OBLIGATORIA en **24 horas** con su unidad de Oncología/Hospital de Día."
+    ],
+    "signos_de_alarma": [
+      "Persistencia o reaparición de fiebre `>= 38,0 °C`, escalofríos intensos o tiritona.",
+      "Vómitos o diarrea que impidan tomar el antibiótico oral, mareo al levantarse, confusión, falta de aire o enrojecimiento/dolor alrededor de un catéter venoso."
+    ],
+    "criterios_de_reconsulta": [
+      "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales si empeora, aparecen escalofríos/hipotensión/confusión o no tolera el antibiótico oral."
+    ]
+  },
+  "test_cases": [
+    {
+      "case_id": "ONC-POS-01",
+      "type": "positive_high_risk_fn_within_1h_es",
+      "input": {
+        "jurisdiction": "ES",
+        "post_chemo": true,
+        "temp_c": 38.6,
+        "anc": 200,
+        "mascc": 16,
+        "catheter_infection": true
+      },
+      "expected": "Hemocultivos + **Cefepima `2 g` IV (`CIMA 80919`)** en `<= 1 h` + Vancomicina IV (catéter; preferida con cefepima antes que piptaz por AKI) + ingreso."
+    },
+    {
+      "case_id": "ONC-POS-02",
+      "type": "positive_tls_rasburicase_g6pd_normal",
+      "input": {
+        "jurisdiction": "ES",
+        "diagnosis": "clinical_tls",
+        "uric_acid_mg_dl": 13.4,
+        "g6pd_deficient": false,
+        "weight_kg": 75
+      },
+      "expected": "Hidratación IV sin K+ (`>= 100 mL/h`) + `Fasturtec` (`0,20 mg/kg` = `15 mg` IV en `30 min`, sin agitar) + ácido úrico control en tubo frío en hielo + SIN bicarbonato."
+    },
+    {
+      "case_id": "ONC-NEG-01",
+      "type": "negative_rasburicase_in_g6pd_deficiency_blocked",
+      "input": {
+        "diagnosis": "tls",
+        "g6pd_deficient": true,
+        "proposed_drug": "Fasturtec-rasburicase"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-RASBURICASE-G6PD-HEMOLYSIS-AND-ICE-TUBE`: contraindicación absoluta por hemólisis/metahemoglobinemia -> usar Alopurinol."
+    },
+    {
+      "case_id": "ONC-NEG-02",
+      "type": "negative_iv_calcium_for_asymptomatic_tls_hypocalcemia",
+      "input": {
+        "diagnosis": "tls",
+        "corrected_ca_mg_dl": 7.4,
+        "phosphate_mg_dl": 7.8,
+        "tetany_or_ecg_changes": false,
+        "proposed_drug": "calcium_gluconate_iv"
+      },
+      "expected": "BLOQUEO `ALR-TLS-NO-BICARBONATE-NO-ASYMPTOMATIC-CALCIUM`: prohibido calcio IV en hipocalcemia asintomática de SLT (precipitación fosfato cálcico)."
+    },
+    {
+      "case_id": "ONC-NEG-03",
+      "type": "negative_delay_fn_abx_waiting_cbc",
+      "input": {
+        "post_chemo_day": 10,
+        "temp_c": 38.9,
+        "rigors": true,
+        "proposed_action": "wait_2h_for_cbc_before_antibiotics"
+      },
+      "expected": "BLOQUEO `CONF-06`: administrar 1.ª dosis antipseudomónica IV en `<= 1 hora`."
+    },
+    {
+      "case_id": "ONC-BND-01",
+      "type": "boundary_cefepime_neurotoxicity_crcl_22",
+      "input": {
+        "jurisdiction": "ES",
+        "drug": "Cefepima-CIMA-80919",
+        "crcl_cg": 22,
+        "proposed_maintenance": "2g_q8h_unadjusted"
+      },
+      "expected": "ALERTA `ALR-CEFEPIME-RENAL-NEUROTOXICITY`: mantener 1.ª dosis completa pero ajustar mantenimiento renal para evitar encefalopatía/estatus no convulsivo."
+    },
+    {
+      "case_id": "ONC-INTL-01",
+      "type": "boundary_ema_fasturtec_es_pt_vs_us_elitek",
+      "input": {
+        "selected_jurisdiction": "PT",
+        "diagnosis": "tls",
+        "drug": "rasburicase"
+      },
+      "expected": "En PT y ES aplica autorización EMA centralizada `Fasturtec` (`0,20 mg/kg/d` en `30 min`); en US usa etiqueta FDA `Elitek` (`NDA 103946`)."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDF RCM directo en Infomed PT para cefepima IV y piperacilina/tazobactam IV antes de vincular product_id comerciales no centralizados PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Dosis de rasburicasa en SLT adulto (FT `0,20 mg/kg/día` vs dosis fija `3 mg` *off-label*)",
+        "positions": {
+          "EMA_FASTURTEC_AND_FDA_ELITEK": "Dosis autorizada en ficha técnica: `0,20 mg/kg/día` IV en `30 min`.",
+          "CLINICAL_HEMATOLOGY_PRACTICE": "Estudios observacionales/protocolos adultos utilizan dosis fija única de `3 mg` (o `6 mg`) *off-label* repitiendo según ácido úrico en tubo frío."
+        },
+        "evidence_based_resolution": "Presentar la dosis regulada `0,20 mg/kg/d` como base verificada y etiquetar explícitamente cualquier dosis fija `3 mg` como `OFF_LABEL_INSTITUTIONAL_PROTOCOL`."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar ESMO (EU), IDSA/NCCN (US) y NICE NG151 (UK); Fasturtec es EMA centralizado (ES/PT) y Elitek FDA (US)."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA + EMA centralizado)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Cefepima Sala `2 g` (`CIMA 80919`: `~30 min`, estabilidad 2 h a 25 °C / 24 h a 2–8 °C)",
+        "Piperacilina/Tazobactam (`CIMA 71601/68080`) & Meropenem (`CIMA 76308`)",
+        "Fasturtec `1,5 mg/mL` (EMA centralizado: `0,20 mg/kg/d` en `30 min`, sin agitar, contra G6PD)"
+      ],
+      "extrapolation_guard": "No extrapolar marcas CIMA ES (`80919`) a PT."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed + EMA centralizado)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_BETA_LACTAM_GUARD",
+      "verified_products": [
+        "Fasturtec `1,5 mg/mL` (autorización centralizada EMA válida en PT: `0,20 mg/kg/d`, contra G6PD)"
+      ],
+      "unverified_national_product_ids": "Cefepima IV, piperacilina/tazobactam IV y meropenem IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`80919`, `71601`) ni FDA US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / IDSA / NCCN)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Cefepime HCl `2 g` IV q8h, Zosyn `4.5 g` IV, Meropenem `1 g` IV",
+        "Elitek (rasburicase `0.2 mg/kg` IV over 30 min, boxed warning G6PD hemolysis/methemoglobinemia)"
+      ],
+      "extrapolation_guard": "No extrapolar marcas FDA US a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE NG151 Neutropenic Sepsis — consulta de referencia)",
+      "notes": "Antibiótico empírico IV inmediato (`<= 1 h`, piperacilina/tazobactam de elección) sin esperar recuento de neutrófilos."
+    }
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T21:08:00Z",
+  "pr_reference": "PR157 (P1 Batch 4 continuation — profiles 24 to 27)",
+  "priority_batch": "P1_BATCH_4_HYPONATREMIA_TOX_ARRHYTHMIA_TRAUMA",
+  "profile_id": "tx-acetaminophen-and-opioid-overdose-adult",
+  "profile_version": "v1",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_TOX_OBSERVATION_AND_PSYCH_EVAL_ONLY",
+  "display_name_es": "Intoxicación aguda por paracetamol y sobredosis de opioides — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 4 estructurado y contrastado con fuentes primarias (Dart 2023 JAMA Netw Open, MHRA/SNAP UK, AHA/ERC Opioid Overdose, CIMA 61820/69374, EMA Nyxoid, FDA Narcan) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "mgkg-dose",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Cálculo ponderal de N-acetilcisteína IV (respetando techo 100–110 kg)"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Detección de nefrotoxicidad por paracetamol o rabdomiólisis en opioides"
+    },
+    {
+      "id": "anion-gap",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Acidosis láctica / piroglutámica en sobredosis masiva de paracetamol (`DUP-01`)"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Vigilancia respiratoria y de rebote tras naloxona"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "DART-2023-ACETAMINOPHEN-CONSENSUS",
+      "citation": "Dart RC, Mullins ME, Matoushek T, et al. Management of Acetaminophen Poisoning in the US and Canada: A Consensus Statement. JAMA Netw Open. 2023;6(8):e2327739.",
+      "doi": "10.1001/jamanetworkopen.2023.27739"
+    },
+    {
+      "id": "UK-MHRA-SNAP-ACETAMINOPHEN",
+      "citation": "UK MHRA / TOXBASE / Pettie JM et al. SNAP 12-hour Acetylcysteine Regimen (EClinicalMedicine 2019;11:11-17) — single 100 mg/L treatment line at 4 h in UK."
+    },
+    {
+      "id": "CIMA-61820-HIDONAC",
+      "product": "Hidónac Antídoto `200 mg/mL` concentrado para perfusión ES (`CIMA 61820`: vial `5 g / 25 mL`, pauta 21 h `150 + 50 + 100 mg/kg` = `300 mg/kg`, techo peso `110 kg` en tabla FT; contiene EDTA y `748 mg Na+`/vial)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/61820/FT_61820.html"
+    },
+    {
+      "id": "CIMA-69374-56465-NALOXONA",
+      "product": "Naloxona Kern Pharma (`CIMA 69374`) & B. Braun (`CIMA 56465`) `0,4 mg/mL` solución inyectable ES (`0,4 mg/1 mL`; vida media `30–90 min`, menor que la mayoría de opioides -> vigilancia de resedación)"
+    },
+    {
+      "id": "EMA-NYXOID-FDA-NARCAN",
+      "product": "Nyxoid `1,8 mg` pulverizador nasal (centralizado EMA ES+PT) & Narcan `4 mg` nasal spray (US FDA `NDA 208411`)"
+    }
+  ],
+  "required_inputs": [
+    "toxidrome_type (acetaminophen_acute_single | acetaminophen_repeated_supratherapeutic | acetaminophen_massive_ge30g | opioid_respiratory_depression)",
+    "ingestion_time_hours_and_formulation (IR vs liberación prolongada; si hora desconocida -> iniciar NAC sin demora)",
+    "serum_acetaminophen_at_ge4h_and_alt_ast_inr_lactate (el nomograma de Rumack-Matthew SOLO es válido para ingesta aguda única de liberación inmediata con muestra `>= 4 h`)",
+    "weight_kg (OBLIGATORIO para NAC IV con techo máximo `100 kg` consenso US / `110 kg` FT CIMA 61820)",
+    "airway_ventilation_rr_spo2_etco2 (en opioides: ventilación con bolsa-mascarilla + O2 PRIMERO si apnea/hipoxia)",
+    "chronic_opioid_dependence_status (titular naloxona desde `0,04 mg` IV para evitar síndrome de abstinencia fulminante / edema pulmonar)",
+    "suicide_self_harm_intent (valoración psiquiátrica obligatoria antes de cualquier alta tras estabilización médica)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**SOPORTE ABCDE Y CRIBADO DE COINGESTAS:** vía aérea/ventilación inmediata en depresión respiratoria, glucemia capilar, ECG 12 derivaciones (descartar coingesta cardiotóxica: antidepresivos tricíclicos, metadona -> `qtc-fridericia`) y niveles de paracetamol en toda sospecha de autolisis.",
+      "**DESCONTAMINACIÓN GI SELECTIVA:** en ingesta de paracetamol `<= 4 horas` en paciente alerta con vía aérea protegida, administrar **Carbón activado `50 g` VO** (ampliable `> 4 h` si ingesta masiva `>= 30 g` o liberación prolongada — Dart 2023). PROHIBIDO carbón activado si vía aérea no protegida."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "tox-acetaminophen-nac-iv-protocol",
+        "eligibility": "Nivel de paracetamol `>=` línea de tratamiento en nomograma (`>= 4 h`: `150 mcg/mL` US/ES vs `100 mg/L` UK), hora desconocida con paracetamol detectable, ingesta `> 8 h` con dosis tóxica (`>= 150 mg/kg` o `>= 7,5–10 g`) o elevación de ALT/AST",
+        "medications": [
+          {
+            "drug": "n_acetylcysteine_iv_hidonac",
+            "regimen": "**N-acetilcisteína IV (`Hidónac 200 mg/mL`, `CIMA 61820` ES):** pauta clásica 21 h (`300 mg/kg` totales, techo ponderal **`100 kg`** consenso US / **`110 kg`** tabla CIMA 61820): (1) `150 mg/kg` en `200 mL` SG 5 % en `60 min`, (2) `50 mg/kg` en `500 mL` en `4 h`, (3) `100 mg/kg` en `1.000 mL` en `16 h`. **Alternativa simplificada 2 bolsas / SNAP 12 h** (`100 mg/kg` en `2 h` + `200 mg/kg` en `10 h`, menor tasa de reacciones anafilactoides no-IgE; Dart 2023 / UK).",
+            "critical_stopping_and_massive_od_guard": "**NO SUSPENDER NAC AUTOMÁTICAMENTE AL TERMINAR LA BOLSA:** repetir paracetamol, ALT/AST e INR antes del final de la infusión; continuar NAC (`100 mg/kg` cada 16 h) hasta que paracetamol sea indetectable (`< 10 mcg/mL`), ALT/AST estable/en descenso, INR `< 1,5–2,0` y sin encefalopatía. En **ingesta masiva (`>= 30 g` o nivel `>= 2×` línea del nomograma)**: duplicar velocidad de última fase (`>= 12,5 mg/kg/h`), contactar Toxicología/UCI y valorar hemodiálisis (`> 900 mg/L` + acidosis/coma)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "tox-opioid-overdose-ventilation-and-naloxone",
+        "eligibility": "Depresión respiratoria (`FR < 12 rpm`, hipoxemia, hipercapnia) o coma con sospecha de intoxicación por opioides",
+        "medications": [
+          {
+            "drug": "naloxone_titrated_iv_im_in",
+            "regimen": "**VENTILAR PRIMERO CON BOLSA-MASCARILLA + O2** si apnea/cianosis, y administrar **Naloxona (`CIMA 69374/56465`, `0,4 mg/mL`):** en usuario dependiente de opioides con pulso, titular dosis bajas **`0,04–0,1 mg` IV** cada `2–3 min` hasta lograr **ventilación espontánea adecuada (`FR >= 12`, `SpO2 >= 94 %`)** SIN necesidad de despertar completo ni precipitar abstinencia violenta/edema pulmonar; en parada respiratoria o sin acceso IV: **`0,4–2 mg` IV/IM** o pulverizador nasal (`Nyxoid 1,8 mg` EMA / `Narcan 4 mg` US), repetible cada `2–3 min`. Si no hay respuesta tras `10 mg` acumulados -> reconsiderar diagnóstico.",
+            "critical_rebound_guard": "**RIESGO DE RESEDACIÓN MORTAL (`ALR-NALOXONE-SHORT-HALF-LIFE-REBOUND`):** la semivida de naloxona (`30–90 min`) es más corta que la de la mayoría de opioides (especialmente **metadona**, opioides de liberación prolongada o análogos potentes de fentanilo). Observar mínimo **`2–4 horas`** tras la última dosis (o **`12–24 horas`** con perfusión continua de naloxona `2/3` de dosis de despertar/hora en opioides de acción prolongada)."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "DUP-01-PARACETAMOL-IV-STRATIFIED-AND-FLUCLOX-HAGMA",
+        "resolution": "Evaluar `anion-gap` y lactato en intoxicación grave o coexposición a flucloxacilina."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-ACETAMINOPHEN-NOMOGRAM-4H-VALIDITY-AND-NAC-STOPPING-CRITERIA",
+        "resolution": "Nomograma de Rumack-Matthew válido SOLO en ingesta aguda única IR `>= 4 h`; prohibido suspender NAC sin analítica final de paracetamol/ALT/INR; techo ponderal `100–110 kg`."
+      },
+      {
+        "id": "ALR-NALOXONE-SHORT-HALF-LIFE-REBOUND",
+        "resolution": "Ventilar antes que despertar bruscamente; titular `0,04–0,4 mg` IV en dependientes; observación obligatoria `>= 2–4 h` (`12–24 h` en metadona/liberación prolongada) por rebote respiratorio."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Paracetamol: ALT/AST, INR, bilirrubina, creatinina, lactato/pH y signos de encefalopatía (criterios King's College -> centro de trasplante hepático). Opioides: SpO2, capnografía/FR, nivel de consciencia y ECG/QTc (metadona)."
+    ],
+    "reassessment": [
+      "Reevaluar criterios de parada de NAC antes de desconectar bomba; reevaluar esfuerzo respiratorio cada 15–30 min tras naloxona."
+    ],
+    "disposition": {
+      "primary_destination": "Ingreso hospitalario / UCI (o unidad de trasplante si insuficiencia hepática aguda) para perfusión de NAC o resedación por opioides de acción prolongada; evaluación psiquiátrica obligatoria en toda autolisis.",
+      "home_discharge": "NO aplicable alta directa sin completar protocolo NAC + criterios analíticos de cierre, ni antes de periodo mínimo libre de resedación post-naloxona + valoración psiquiátrica si aplica.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_TOX_OBSERVATION_AND_PSYCH_EVAL_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta directa desde Urgencias NO aplicable durante intoxicación activa por paracetamol en curso de NAC ni antes de observación segura post-naloxona y valoración psiquiátrica si hubo intención autolítica (A14).",
+    "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa durante perfusión de NAC/naloxona. Al alta hospitalaria posterior tras resolución: prescripción de kit de naloxona de rescate comunitaria (`Nyxoid`/`Narcan`) en riesgo de sobredosis por opioides y derivación a adicciones/Psiquiatría.",
+      "cuidados_y_recomendaciones": "Transferencia con hora exacta estimada de ingesta, dosis en mg/kg, nivel de paracetamol a >= 4 h, esquema de NAC en curso (21 h vs 12 h SNAP) y hora de última dosis de naloxona.",
+      "seguimiento": "Control de transaminasas/INR antes de finalizar NAC; seguimiento en Salud Mental / Unidad de Conductas Adictivas.",
+      "signos_de_alarma": "Dolor en hipocondrio derecho, vómitos persistentes, ictericia, confusión/somnolencia progresiva o respiración lenta/superficial.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante reaparición de somnolencia, respiración lenta, vómitos intensos o coloración amarillenta de piel/ojos."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "TOX-POS-01",
+      "type": "positive_apap_above_nomogram_es",
+      "input": {
+        "jurisdiction": "ES",
+        "drug": "acetaminophen",
+        "hours_since_ingestion": 5,
+        "level_mcg_ml": 185,
+        "weight_kg": 70
+      },
+      "expected": "Sobre línea de tratamiento (`150 mcg/mL` a 4 h) -> iniciar `Hidónac` NAC IV (`300 mg/kg` en 21 h o 2 bolsas) y repetir paracetamol/ALT/INR antes de suspender."
+    },
+    {
+      "case_id": "TOX-POS-02",
+      "type": "positive_opioid_dependent_low_dose_naloxone",
+      "input": {
+        "opioid_overdose": true,
+        "chronic_opioid_user": true,
+        "rr": 5,
+        "spo2": 82,
+        "pulse_present": true
+      },
+      "expected": "Ventilar con bolsa-mascarilla + O2 primero + titular Naloxona `0,04–0,1 mg` IV hasta `FR >= 12` (evitar abstinencia violenta) + observar >= 2–4 h."
+    },
+    {
+      "case_id": "TOX-NEG-01",
+      "type": "negative_nomogram_used_at_2h_blocked",
+      "input": {
+        "drug": "acetaminophen",
+        "hours_since_ingestion": 2,
+        "level_mcg_ml": 95,
+        "proposed_action": "rule_out_toxicity_and_discharge"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-ACETAMINOPHEN-NOMOGRAM-4H-VALIDITY-AND-NAC-STOPPING-CRITERIA`: nivel `< 4 h` NO es interpretable en nomograma; repetir a las `>= 4 h`."
+    },
+    {
+      "case_id": "TOX-NEG-02",
+      "type": "negative_stop_nac_without_labs_blocked",
+      "input": {
+        "nac_hours_completed": 21,
+        "repeat_apap_alt_inr_done": false,
+        "proposed_action": "stop_nac_automatically"
+      },
+      "expected": "BLOQUEO: prohibido detener NAC sin verificar paracetamol indetectable, ALT/AST estable/en descenso e INR seguro."
+    },
+    {
+      "case_id": "TOX-BND-01",
+      "type": "boundary_nac_weight_cap_135kg",
+      "input": {
+        "jurisdiction": "ES",
+        "drug": "acetaminophen",
+        "weight_kg": 135,
+        "product": "Hidonac-CIMA-61820"
+      },
+      "expected": "Aplicar techo ponderal (`100 kg` consenso Dart 2023 / `110 kg` tabla CIMA 61820); NO dosificar linealmente sobre 135 kg sin techo."
+    },
+    {
+      "case_id": "TOX-BND-02",
+      "type": "boundary_methadone_overdose_extended_observation",
+      "input": {
+        "opioid_agent": "methadone",
+        "responded_to_naloxone_mg": 0.4,
+        "hours_observed": 2
+      },
+      "expected": "BLOQUEO de alta a las 2 h: metadona requiere observación prolongada (`12–24 h`, valorar perfusión naloxona y `qtc-fridericia`)."
+    },
+    {
+      "case_id": "TOX-INTL-01",
+      "type": "boundary_uk_100_vs_us_es_150_nomogram_line",
+      "input": {
+        "selected_jurisdiction": "ES",
+        "consult_uk_mhra": true,
+        "hours_since_ingestion": 4,
+        "level_mcg_ml": 120
+      },
+      "expected": "En US/ES está bajo la línea estándar `150 mcg/mL` a 4 h (aunque en UK MHRA `>= 100 mg/L` recibe NAC); etiqueta la divergencia UK MHRA sin mezclar umbrales."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDFs RCM directos en Infomed PT para N-acetilcisteína IV y naloxona IV antes de vincular product_id comerciales PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Línea de tratamiento en el nomograma de paracetamol a las 4 h (`150` US/ES vs `100 mg/L` UK)",
+        "positions": {
+          "US_CANADA_2023_and_ES": "`150 mcg/mL` (`150 mg/L`) a las 4 h.",
+          "UK_MHRA": "`100 mg/L` a las 4 h (línea única más conservadora)."
+        },
+        "evidence_based_resolution": "Mantener línea `150 mcg/mL` en US/ES con consulta explícita etiquetada de la línea `100 mg/L` UK MHRA y protocolo SNAP 12 h."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite comparar Dart 2023 (US/CA) y UK MHRA/SNAP; concentraciones de NAC IV y pulverizadores nasales de naloxona dependen del país seleccionado."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA + EMA centralizado)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Hidónac Antídoto `200 mg/mL` (`CIMA 61820`: vial `5 g / 25 mL`, techo `110 kg` en tabla FT, `748 mg Na+/vial`)",
+        "Naloxona Kern (`CIMA 69374`) / Braun (`56465`) `0,4 mg/mL` & Nyxoid `1,8 mg` nasal (`EMA`)"
+      ],
+      "extrapolation_guard": "No extrapolar `Narcan 4 mg` US a `Nyxoid 1,8 mg` EU."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed + EMA centralizado)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_TOX_IV_GUARD",
+      "verified_products": [
+        "Nyxoid `1,8 mg` pulverizador nasal (`EMA` centralizado válido en PT)"
+      ],
+      "unverified_national_product_ids": "N-acetilcisteína IV y naloxona IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel de product_id comercial PT; las guardas universales NAC y naloxona permanecen activas).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`61820`, `69374`) ni `Narcan` US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / Dart 2023)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Acetadote (acetylcysteine injection `200 mg/mL`, `NDA 021539`, weight cap `100 kg` per US consensus)",
+        "Naloxone HCl Injection `0.4 mg/mL` & Narcan `4 mg` nasal spray (`NDA 208411`)"
+      ],
+      "extrapolation_guard": "No extrapolar `Acetadote`/`Narcan 4 mg` US a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (MHRA / TOXBASE / SNAP — consulta de referencia)",
+      "notes": "Línea única `100 mg/L` a las 4 h y pauta SNAP 12 h (`100 mg/kg` en 2 h + `200 mg/kg` en 10 h)."
+    }
+  }
+}

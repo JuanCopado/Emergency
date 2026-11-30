@@ -1,0 +1,104 @@
+{
+  "schema": "emergency.individualized-discharge-matrix-p1-batch3-4-profiles.v1",
+  "generated_utc": "2026-11-30T20:59:00Z",
+  "pr_reference": "PR157 (P1 Batch 3)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed_in_pr152": false,
+  "last_checked_modified": false,
+  "global_invariants": {
+    "automatic_discharge_allowed": false,
+    "iv_to_home_promotion_allowed": false,
+    "separate_patient_document_linked_to_plan_digest": true,
+    "profiles_covered_count": 4,
+    "outpatient_capable_profiles_count": 0,
+    "inpatient_transfer_only_profiles_count": 4,
+    "hardcoded_emergency_phone_numbers": 0
+  },
+  "profiles": [
+    {
+      "profile_id": "tx-severe-hyperkalemia-adult",
+      "profile_file": "profile_admission_ready_tx_severe_hyperkalemia_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_MONITORED_OR_RENAL_STABILIZATION_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_MONITORED_OR_RENAL_STABILIZATION_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias NO aplicable en hiperpotasemia grave (`>= 6,5 mmol/L`) o con alteraciones electrocardiográficas. Requiere monitorización continua, control de glucemia 6 h y corrección definitiva de la causa (A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: conciliación de fármacos retenedores de potasio, pauta de quelante oral (`Lokelma`) si indicado y restricción de AINEs/suplementos de potasio/sales de régimen ricas en potasio.",
+          "cuidados_y_recomendaciones": "Transferencia con valores seriados de K+, trazados ECG pre/post calcio, hora de insulina-glucosa y horario de controles de glucemia hasta cumplir 6 horas.",
+          "seguimiento": "Control analítico precoz de K+ y función renal en 24–72 h tras estabilización/alta con Nefrología o Atención Primaria.",
+          "signos_de_alarma": "Debilidad muscular ascendente, palpitaciones, mareo/síncope, sudoración fría/temblor (hipoglucemia tardía) o disminución de la orina.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante debilidad súbita, palpitaciones, mareo o ausencia de orina."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-nste-acs-adult",
+      "profile_file": "profile_admission_ready_tx_nste_acs_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_CARDIOLOGY_CORONARY_CARE_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_CARDIOLOGY_CORONARY_CARE_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en SCASEST confirmado (IAMSEST / angina inestable de alto o muy alto riesgo, incluido síndrome de Wellens). Destino obligatorio: Unidad Coronaria / Cardiología / Hemodinámica (A14).",
+        "structured_inpatient_handover_and_post_acs_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: DAPT conciliada, estatina de alta intensidad, betabloqueante/IECA según FEVI y nitroglicerina SL de rescate.",
+          "cuidados_y_recomendaciones": "Transferencia con ECG seriado, curvas hs-cTn, `GRACE`, dosis exacta de AAS, anticoagulante parenteral administrado (y hora) y confirmación expresa de si se omitió P2Y12 por estrategia invasiva precoz.",
+          "seguimiento": "Coronariografía `< 2 h` (Muy Alto Riesgo / Wellens) o `< 24 h` (Alto Riesgo); rehabilitación cardiaca tras el alta hospitalaria.",
+          "signos_de_alarma": "Recurrencia de dolor torácico, disnea súbita, palpitaciones/síncope o sangrado mayor.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante dolor torácico opresivo que no cede tras reposo/nitroglicerina o que dure más de 10–15 minutos."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-ich-and-sah-adult",
+      "profile_file": "profile_admission_ready_tx_ich_and_sah_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_NEUROCRITICAL_OR_NEUROSURGERY_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_NEUROCRITICAL_OR_NEUROSURGERY_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en HIC y HSA. Destino obligatorio: UCI neurocrítica / Neurocirugía (A14).",
+        "structured_inpatient_handover_and_post_hemorrhage_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias.",
+          "cuidados_y_recomendaciones": "Transferencia con cabecera a 30°, registro de PA objetivo, hora exacta de reversión de anticoagulantes (CCP4F/idarucizumab/protamina), 1.ª dosis de nimodipino enteral en HSA y resultado de TC/angio-TC.",
+          "seguimiento": "Aseguramiento aneurismático <= 24 h en HSA y vigilancia de vasoespasmo/DCI durante 21 días; en HIC control estricto de HTA a largo plazo y valoración multidisciplinar de reanudación de antitrombóticos.",
+          "signos_de_alarma": "Deterioro de consciencia, anisocoria, cefalea explosiva recurrente, crisis o picos hipertensivos.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante cefalea súbita intensa, debilidad, confusión o crisis."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-acute-adrenal-crisis-adult",
+      "profile_file": "profile_admission_ready_tx_acute_adrenal_crisis_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_ENDOCRINE_STABILIZATION_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_ENDOCRINE_STABILIZATION_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en crisis suprarrenal aguda. Destino obligatorio: ingreso hospitalario / UCI hasta estabilización y transición oral segura (A14).",
+        "structured_inpatient_handover_and_post_crisis_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: hidrocortisona oral conciliada (más fludrocortisona si primaria), **kit de inyección domiciliaria de emergencia (`100 mg` hidrocortisona IM)** con entrenamiento al paciente/familia y **tarjeta de alerta de corticoides**.",
+          "cuidados_y_recomendaciones": "Al alta hospitalaria posterior: reglas escritas de «días de enfermedad» (duplicar o triplicar la dosis oral de hidrocortisona durante fiebre/infección durante 3 días; aplicar inyección IM de `100 mg` de inmediato ante vómitos/diarrea incoercibles o traumatismo grave).",
+          "seguimiento": "Revisión precoz con Endocrinología para estudio etiológico (si debut) y refuerzo educativo de prevención de crisis.",
+          "signos_de_alarma": "Vómitos o diarrea que impiden absorber la pastilla, mareo al ponerse de pie, debilidad extrema, dolor abdominal intenso, fiebre alta o confusión.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, ante vómitos persistentes o mareo intenso, inyectar el kit de hidrocortisona IM y acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales."
+        }
+      }
+    }
+  ]
+}

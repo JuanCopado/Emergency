@@ -9,43 +9,31 @@
   "modules": 132,
   "procedures": 8,
   "with_flow_projection": 3,
-  "with_review_only_candidate_profile": 16,
+  "with_review_only_candidate_profile": 46,
   "reference_only": 59,
   "reachable_by_fast": 35,
-  "protocol_gaps": 60
+  "protocol_gaps": 40
  },
  "protocol_gap_module_ids": [
   "abdominal-aortic-aneurysm",
-  "acute-abdomen",
-  "acute-aortic-syndrome",
-  "acute-ischemic-stroke",
   "acute-liver-failure",
-  "acute-mesenteric-ischemia",
   "acute-respiratory-failure",
   "acute-spinal-cord-compression",
-  "adrenal-crisis",
   "adult-cardiac-arrest",
   "alcohol-withdrawal",
   "altered-consciousness",
-  "bronchiolitis",
   "cardiac-tamponade-pericardial-emergency",
   "cardiogenic-shock",
   "cauda-equina-conus-emergency",
-  "cns-infection",
   "delirium",
   "ent-emergencies:bell-palsy",
-  "febrile-infant-0-90-days",
-  "headache-sah",
   "high-flow-nasal-oxygen",
   "infective-endocarditis",
   "life-threatening-hemoptysis",
   "lower-gi-bleeding",
-  "major-burns",
-  "myxedema-coma",
   "noninvasive-ventilation",
   "observation-discharge",
   "oxygen-therapy-emergency",
-  "pancreatitis",
   "pediatric-acute-asthma",
   "pediatric-acute-respiratory-support",
   "pediatric-adrenal-crisis",
@@ -61,18 +49,10 @@
   "pediatric-iv-fluid-therapy",
   "pediatric-major-trauma",
   "pediatric-procedural-sedation",
-  "pediatric-sepsis",
   "pediatric-shock",
-  "pediatric-status-epilepticus",
-  "rhabdomyolysis",
-  "sepsis-shock",
   "smoke-inhalation-toxic-injury",
-  "spontaneous-intracerebral-hemorrhage",
-  "status-epilepticus",
   "suicide-risk",
   "tension-pneumothorax",
-  "thyroid-storm",
-  "trauma-major-hemorrhage",
   "traumatic-intracranial-mass-effect",
   "undifferentiated-shock"
  ],
@@ -145,10 +125,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -157,7 +139,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "acute-aortic-syndrome",
@@ -168,10 +150,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-hypertensive-emergency-and-aortic-dissection-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -180,7 +164,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "acute-coronary-syndrome",
@@ -195,6 +179,7 @@
     "reference_only": false
    },
    "candidate_profile_ids": [
+    "tx-nste-acs-adult",
     "tx-stemi-acute-phase-adult"
    ],
    "calculators_named": {
@@ -247,10 +232,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-acute-ischemic-stroke-adult"
+   ],
    "calculators_named": {
     "scales": [
      "nihss"
@@ -265,7 +252,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "acute-liver-failure",
@@ -299,10 +286,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -311,7 +300,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "acute-musculoskeletal-pain",
@@ -422,10 +411,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-acute-adrenal-crisis-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -434,7 +425,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "adult-arrhythmias",
@@ -449,7 +440,8 @@
     "reference_only": true
    },
    "candidate_profile_ids": [
-    "tx-atrial-fibrillation-rvr-adult"
+    "tx-atrial-fibrillation-rvr-adult",
+    "tx-bradyarrhythmia-and-tachyarrhythmia-adult"
    ],
    "calculators_named": {
     "scales": [
@@ -698,10 +690,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis"
+   ],
    "calculators_named": {
     "scales": [
      "heart"
@@ -716,7 +710,7 @@
     "epinephrine"
    ],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "calcium-magnesium-emergencies",
@@ -986,10 +980,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-acute-bacterial-meningitis-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -998,7 +994,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "copd-exacerbation",
@@ -1143,10 +1139,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": true
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -1416,10 +1414,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": true
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -1486,10 +1486,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -1498,7 +1500,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "final-human-review-gate",
@@ -1555,10 +1557,13 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-high-risk-acute-headache-gca-and-cvt-adult",
+    "tx-ich-and-sah-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -1567,7 +1572,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "hematology-oncology",
@@ -1578,10 +1583,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": true
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -1628,10 +1635,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": true
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-hypertensive-emergency-and-aortic-dissection-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": [
@@ -1792,10 +1801,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-major-burns-and-smoke-inhalation-adult"
+   ],
    "calculators_named": {
     "scales": [
      "lund-browder"
@@ -1806,7 +1817,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "medication-selection-safety",
@@ -1867,10 +1878,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-thyroid-storm-and-myxedema-coma-adult"
+   ],
    "calculators_named": {
     "scales": [
      "heart"
@@ -1883,7 +1896,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "non-coronary-chest-pain",
@@ -1963,10 +1976,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": true
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-obstetric-emergencies-preeclampsia-eclampsia-pph"
+   ],
    "calculators_named": {
     "scales": [
      "heart"
@@ -1990,10 +2005,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": true
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -2105,10 +2122,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-acute-pancreatitis-and-cholangitis-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -2117,7 +2136,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "pediatric-abdominal-surgical-emergencies",
@@ -2726,10 +2745,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -2742,7 +2763,7 @@
     "vasopressin"
    ],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "pediatric-shock",
@@ -2787,10 +2808,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-status-epilepticus-adult-pediatric"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -2801,7 +2824,7 @@
     "midazolam"
    ],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "pediatric-toxicology",
@@ -2881,10 +2904,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": true
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-severe-hyperkalemia-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -2904,10 +2929,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": true
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-severe-agitation-serotonin-syndrome-and-nms-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -2956,10 +2983,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -2968,7 +2997,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "sedoanalgesia",
@@ -3007,10 +3036,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-sepsis-septic-shock-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": [
@@ -3025,7 +3056,7 @@
     "norepinephrine"
    ],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "skin-wound-image",
@@ -3086,10 +3117,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": true
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-severe-symptomatic-hyponatremia-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -3113,6 +3146,7 @@
     "reference_only": true
    },
    "candidate_profile_ids": [
+    "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
     "tx-ssti-cellulitis-abscess-adult"
    ],
    "calculators_named": {
@@ -3134,10 +3168,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-ich-and-sah-adult"
+   ],
    "calculators_named": {
     "scales": [
      "heart"
@@ -3150,7 +3186,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "status-epilepticus",
@@ -3161,10 +3197,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-status-epilepticus-adult-pediatric"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -3176,7 +3214,7 @@
     "propofol"
    ],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "suicide-risk",
@@ -3266,10 +3304,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-thyroid-storm-and-myxedema-coma-adult"
+   ],
    "calculators_named": {
     "scales": [
      "heart"
@@ -3282,7 +3322,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "toxicology",
@@ -3293,10 +3333,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": true
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-acetaminophen-and-opioid-overdose-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": [
@@ -3322,10 +3364,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-major-trauma-hemorrhagic-shock-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -3334,7 +3378,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "traumatic-intracranial-mass-effect",
@@ -3426,7 +3470,8 @@
     "reference_only": true
    },
    "candidate_profile_ids": [
-    "tx-renal-colic-and-uti-adult"
+    "tx-renal-colic-and-uti-adult",
+    "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric"
    ],
    "calculators_named": {
     "scales": [],

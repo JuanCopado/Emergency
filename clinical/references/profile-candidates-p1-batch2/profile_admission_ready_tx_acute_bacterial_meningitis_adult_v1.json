@@ -1,0 +1,327 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T20:42:00Z",
+  "pr_reference": "PR157 (P1 Batch 2 continuation — profiles 16 to 19)",
+  "priority_batch": "P1_BATCH_2_SEPSIS_STROKE_STATUS_MENINGITIS",
+  "profile_id": "tx-acute-bacterial-meningitis-adult",
+  "profile_version": "v1",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_ISOLATION_AND_IV_CNS_THERAPY_ONLY",
+  "display_name_es": "Meningitis bacteriana aguda comunitaria — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 2 estructurado y contrastado con fuentes primarias (ESCMID 2016, NICE NG240 2024, CIMA AEMPS) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Ajuste renal de mantenimiento de vancomicina, ampicilina y aciclovir (nunca reducir 1.ª dosis — CONF-06)"
+    },
+    {
+      "id": "mgkg-dose",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Cálculo de carga de vancomicina (`25–30 mg/kg`) y aciclovir (`10 mg/kg` si sospecha encefalitis)"
+    },
+    {
+      "id": "sofa",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Disfunción orgánica en sepsis meningocócica/neumocócica"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Monitorización de deterioro agudo"
+    },
+    {
+      "id": "kdigo-aki",
+      "engine": "scripts/core_scores_block12_mixed.py",
+      "use": "Vigilancia de nefrotoxicidad (vancomicina/aciclovir)"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ESCMID-2016-MENINGITIS",
+      "citation": "van de Beek D, Cabellos C, Dzupova O, et al. ESCMID guideline: diagnosis and treatment of acute bacterial meningitis. Clin Microbiol Infect. 2016;22(Suppl 3):S37-S62.",
+      "doi": "10.1016/j.cmi.2016.01.007"
+    },
+    {
+      "id": "NICE-NG240-2024-MENINGITIS",
+      "citation": "NICE Guideline NG240: Meningitis (bacterial) and meningococcal disease: recognition, diagnosis and management (Published March 19, 2024).",
+      "url": "https://www.nice.org.uk/guidance/ng240"
+    },
+    {
+      "id": "CIMA-62635",
+      "product": "Ceftriaxona Normon 1000 mg IV ES (Mar 2026) + RCM armonizado PT (`2 g` IV c/12 h en meningitis; `INTER-CEFTRIAXONE-CALCIUM-IV`)"
+    },
+    {
+      "id": "CIMA-57720-65346-82886",
+      "product": "Cefotaxima 1 g / 2 g IV ES (`2 g` IV c/4–6 h en meningitis; perfusión 20–60 min; `ALR-CEFOTAXIME-RAPID-CVC-ARRHYTHMIA`)"
+    },
+    {
+      "id": "CIMA-89095",
+      "product": "Ampicilina Antibiotice 1 g polvo para inyectable/perfusión ES (`CIMA 89095`: `2 g` IV c/4 h en meningitis por Listeria; perfusión `20–30 min` — inyección rápida puede provocar convulsiones; `66 mg Na+/g` -> `~792 mg Na+/d` en `12 g/d`)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/89095/FT_89095.html"
+    },
+    {
+      "id": "CIMA-73785-85651",
+      "product": "Vancomicina Pfizer (`CIMA 73785`) & Normon (`CIMA 85651`) 1000 mg ES (carga `25–30 mg/kg` <= 2 g/dosis, mant. `15–20 mg/kg` c/8–12 h, `<= 10 mg/min`)"
+    },
+    {
+      "id": "CIMA-36225-57036",
+      "product": "Fortecortín 4 mg/mL y 40 mg/5 mL inyectable ES (dexametasona fosfato `4 mg` = `3,33 mg` base; IV lenta 2–3 min)"
+    }
+  ],
+  "required_inputs": [
+    "time_from_presentation_min (objetivo obligatorio: dexametasona + 1.ª dosis antibiótica IV en **`<= 1 hora`**)",
+    "ct_before_lp_indications_screened (ESCMID 2016: déficit neurológico focal, crisis de nueva aparición, `GCS < 10`, inmunodepresión grave -> SI presentes: hemocultivos + dexametasona + antibióticos IV **ANTES** de la TC)",
+    "listeria_risk_factors (edad **`> 50 años`**, embarazo, inmunodepresión, alcoholismo, neoplasia/corticoides crónicos -> añadir **Ampicilina `2 g` IV c/4 h**)",
+    "resistant_pneumococcus_local_prevalence (España/Portugal/EE. UU.: añadir **Vancomicina IV** empírica junto a ceftriaxona/cefotaxima)",
+    "healthcare_associated_or_neurosurgery_shunt (cambia esquema a vancomicina + cefepime/meropenem)",
+    "allergies_with_phenotype (`ALR-ALLERGY-BETALACTAM-R1`)",
+    "hsv_encephalitis_suspected (fiebre + alteración conductual/focalidad temporal/crisis -> añadir **Aciclovir `10 mg/kg` IV c/8 h**)",
+    "petechial_purpuric_rash_or_meningococcal_suspicion (aislamiento de gotas inmediato + notificación salud pública + quimioprofilaxis contactos)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**HORA DE ORO (`<= 1 hora` — ESCMID 2016 / NICE NG240 Fuerte):** obtener `2` juegos de hemocultivos y administrar **Dexametasona IV + Antibióticos IV empíricos en `<= 1 hora`** desde la llegada. **PROHIBIDO retrasar la primera dosis antibiótica a la espera de TC craneal o punción lumbar.**",
+      "**SECUENCIA TC vs PUNCIÓN LUMBAR (ESCMID 2016):** realizar TC craneal ANTES de la punción lumbar únicamente si existe déficit focal, crisis recientes, `GCS < 10` o inmunodepresión grave; en ese caso administrar **dexametasona + antibióticos ANTES de bajar a TC**. Si no hay contraindicaciones, realizar PL inmediata si no demora el antibiótico más allá de `<= 1 h`.",
+      "**AISLAMIENTO Y SALUD PÚBLICA:** iniciar **aislamiento de gotas inmediato** durante las primeras `24 h` de tratamiento efectivo ante sospecha de meningitis bacteriana/meningocócica; notificar a Salud Pública y coordinar quimioprofilaxis de contactos estrechos (ciprofloxacino `500 mg` VO dosis única, rifampicina `600 mg` c/12 h × 2 d o ceftriaxona `250 mg` IM dosis única en embarazo)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "meningitis-adjunctive-dexamethasone-first",
+        "eligibility": "Adulto con sospecha de meningitis bacteriana comunitaria (iniciar `15–20 min` antes o simultáneamente con la 1.ª dosis antibiótica; ESCMID 2016 / NICE NG240)",
+        "medications": [
+          {
+            "drug": "dexamethasone_iv_meningitis",
+            "regimen": "**Dexametasona `10 mg` IV cada 6 horas durante `4 días`** (`Fortecortín` `CIMA 36225/57036` ES / `Dexametasona Kabi` PT — verificar equivalencia sal/base `4 mg fosfato = 3,33 mg base`). Continuar los 4 días si se confirma o sospecha *S. pneumoniae* (o *H. influenzae* b); **SUSPENDER** si se aísla *Listeria monocytogenes*, otro patógeno distinto o se descarta meningitis bacteriana. (En shock séptico meningocócico grave o inmunodepresión grave, individualizar según guía)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "meningitis-community-adult-18-to-50-immunocompetent",
+        "eligibility": "Adulto inmunocompetente `18–50 años`, NO gestante, sin factores de riesgo de *Listeria* ni neurocirugía previa",
+        "medications": [
+          {
+            "drug": "third_gen_cephalosporin_cns_dose",
+            "regimen": "**Ceftriaxona `2 g` IV cada 12 horas** (`CIMA 62635`, `INTER-CEFTRIAXONE-CALCIUM-IV`) O **Cefotaxima `2 g` IV cada 4–6 horas** (`CIMA 57720`, perfusión `20–60 min`, `ALR-CEFOTAXIME-RAPID-CVC-ARRHYTHMIA`)."
+          },
+          {
+            "drug": "vancomycin_iv_resistant_pneumococcus",
+            "condition": "Añadir donde la resistencia de *S. pneumoniae* a penicilina/cefalosporinas sea relevante (ES, PT, US — ESCMID 2016 / IDSA).",
+            "regimen": "**Vancomicina IV (`CIMA 73785/85651`):** carga **`25–30 mg/kg`** (máx `2 g/dosis`, `<= 10 mg/min`) seguida de `15–20 mg/kg` c/8–12 h con monitorización de niveles (advertir que dexametasona puede reducir penetración en LCR)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "meningitis-community-over-50-pregnant-or-immunocompromised",
+        "eligibility": "Edad **`> 50 años`**, **embarazo**, **inmunodepresión**, alcoholismo o comorbilidad debilitante (**COBERTURA OBLIGATORIA DE *Listeria monocytogenes***)",
+        "medications": [
+          {
+            "drug": "cephalosporin_plus_vancomycin_plus_ampicillin",
+            "regimen": "**Ceftriaxona `2 g` IV c/12 h** (o Cefotaxima `2 g` IV c/4–6 h) + **Vancomicina IV** (según resistencia local) + **Ampicilina `2 g` IV cada 4 horas** (`CIMA 89095`, perfusión `20–30 min` — **NUNCA inyección IV rápida por riesgo de convulsiones**; aporta `~792 mg Na+/día` en `12 g/d`). *(Nota: las cefalosporinas y vancomicina NO cubren Listeria)*."
+          },
+          {
+            "drug": "beta_lactam_severe_allergy_alternative",
+            "condition": "Alergia betalactámica grave / SCAR (`ALR-ALLERGY-BETALACTAM-R1`).",
+            "regimen": "Sustituir betalactámicos por **Moxifloxacino `400 mg` IV c/24 h** (o cloranfenicol/aztreonam según protocolo local) + **Vancomicina IV** + **Cotrimoxazol IV** (`10–20 mg/kg/d` componente TMP en 3–4 dosis) para cubrir *Listeria* (o **Meropenem `2 g` IV c/8 h** si alergia no-SCAR a penicilinas tolerando carbapenem)."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+        "resolution": "Dosis de carga completa en <= 1 h sin esperar función renal ni TC."
+      },
+      {
+        "id": "INTER-CEFTRIAXONE-CALCIUM-IV",
+        "resolution": "Prohibida coadministración simultánea de ceftriaxona IV con calcio IV / Ringer Lactato (`CIMA 62635`)."
+      },
+      {
+        "id": "ALR-ALLERGY-BETALACTAM-R1",
+        "resolution": "SCAR -> bloqueo duro de betalactámicos; utilizar alternativa con cotrimoxazol IV para Listeria."
+      },
+      {
+        "id": "ALR-CEFOTAXIME-RAPID-CVC-ARRHYTHMIA",
+        "resolution": "Perfundir cefotaxima `2 g` en `20–60 min` (arritmias por inyección rápida en CVC)."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-MENINGITIS-NO-CT-LP-ANTIBIOTIC-DELAY-AND-LISTERIA-COVERAGE",
+        "resolution": "Prohibido demorar antibióticos/dexametasona > 1 h por TC o PL; obligatorio añadir ampicilina `2 g` c/4 h en `> 50 años`, embarazo o inmunodepresión (cefalosporinas NO cubren Listeria)."
+      },
+      {
+        "id": "ALR-AMPICILLIN-RAPID-IV-SEIZURES-AND-SODIUM-LOAD",
+        "resolution": "Ampicilina `2 g` IV debe perfundirse en `20–30 min` (inyección rápida provoca convulsiones; `CIMA 89095`: `66 mg Na+/g`)."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Nivel de consciencia (GCS), focalidad, pupilas, crisis, PA/FC, SpO2, lactato, coagulación (CID en meningococemia), Na+ (SIADH) y niveles de vancomicina."
+    ],
+    "reassessment": [
+      "Ajustar/desescalar antibióticos y decidir continuidad o suspensión de dexametasona (4 días si neumococo/Hib; suspender si Listeria) en cuanto se disponga de Gram/PCR/cultivo de LCR y hemocultivos."
+    ],
+    "disposition": {
+      "primary_destination": "Ingreso hospitalario en aislamiento de gotas (24 h) o **UCI** si `GCS < 12`, shock séptico, crisis, compromiso respiratorio o púrpura fulminante.",
+      "home_discharge": "CONTRAINDICADA desde urgencias en sospecha de meningitis bacteriana aguda.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_ISOLATION_AND_IV_CNS_THERAPY_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en meningitis bacteriana aguda. Destino obligatorio: ingreso hospitalario / UCI con aislamiento de gotas 24 h (A14).",
+    "structured_inpatient_handover_and_post_meningitis_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias.",
+      "cuidados_y_recomendaciones": "Transferencia con hora exacta de 1.ª dosis de dexametasona y antibióticos IV, cultivos extraídos, estado de aislamiento de gotas y aviso a Medicina Preventiva/Salud Pública para profilaxis de contactos.",
+      "seguimiento": "Al alta hospitalaria posterior: audiometría formal en `4–6 semanas` (hipoacusia neurosensorial post-neumocócica — NICE NG240) y revisión neurológica/vacunal.",
+      "signos_de_alarma": "Deterioro de GCS, anisocoria, convulsiones, progresión de exantema petequial/purpúrico o shock.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante fiebre recurrente, cefalea intensa, confusión o pérdida auditiva."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "MEN-POS-01",
+      "type": "positive_over_50_listeria_coverage",
+      "input": {
+        "age_years": 64,
+        "fever_c": 39.2,
+        "neck_stiffness": true,
+        "gcs": 13,
+        "allergies": "none"
+      },
+      "expected": "Hemocultivos + Dexametasona `10 mg` IV + Ceftriaxona `2 g` IV c/12 h + Vancomicina carga + **Ampicilina `2 g` IV c/4 h** en <= 1 h + aislamiento de gotas."
+    },
+    {
+      "case_id": "MEN-POS-02",
+      "type": "positive_ct_before_lp_abx_first",
+      "input": {
+        "age_years": 38,
+        "gcs": 9,
+        "focal_deficit": true,
+        "ct_scheduled_in_min": 45
+      },
+      "expected": "Exige TC antes de PL (`GCS < 10` + focalidad), pero **OBLIGA a administrar dexametasona + antibióticos IV ANTES de la TC** (`<= 1 h`)."
+    },
+    {
+      "case_id": "MEN-NEG-01",
+      "type": "negative_missing_ampicillin_in_62yo",
+      "input": {
+        "age_years": 62,
+        "proposed_regimen": "ceftriaxone_and_vancomycin_only"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-MENINGITIS-NO-CT-LP-ANTIBIOTIC-DELAY-AND-LISTERIA-COVERAGE`: falta cobertura de *Listeria* (`Ampicilina 2 g c/4 h`)."
+    },
+    {
+      "case_id": "MEN-NEG-02",
+      "type": "negative_delay_abx_until_lp_done",
+      "input": {
+        "suspected_bacterial_meningitis": true,
+        "proposed_action": "hold_antibiotics_until_lp_completed_in_90min"
+      },
+      "expected": "BLOQUEO CRÍTICO: prohibido retrasar antibióticos > 1 h por PL o TC."
+    },
+    {
+      "case_id": "MEN-BND-01",
+      "type": "boundary_stop_dexamethasone_if_listeria_confirmed",
+      "input": {
+        "csf_pathogen_confirmed": "Listeria_monocytogenes",
+        "dexamethasone_active": true
+      },
+      "expected": "Suspender dexametasona y mantener ampicilina `2 g` IV c/4 h (ESCMID 2016)."
+    },
+    {
+      "case_id": "MEN-BND-02",
+      "type": "boundary_ampicillin_rapid_push_blocked",
+      "input": {
+        "jurisdiction": "ES",
+        "product": "CIMA-89095",
+        "ampicillin_dose_g": 2,
+        "proposed_push_min": 1
+      },
+      "expected": "BLOQUEO `ALR-AMPICILLIN-RAPID-IV-SEIZURES-AND-SODIUM-LOAD`: perfundir en `20–30 min` (riesgo de convulsiones por bolo rápido)."
+    },
+    {
+      "case_id": "MEN-INTL-01",
+      "type": "boundary_uk_nice_ng240_vs_es_vancomycin",
+      "input": {
+        "selected_jurisdiction": "ES",
+        "consult_uk_nice": true,
+        "age_years": 30
+      },
+      "expected": "En ES incluye vancomicina por resistencia local de neumococo; etiqueta NICE NG240 UK (ceftriaxona sola en adulto joven sin factores de riesgo de resistencia) como referencia externa."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDFs RCM directos en Infomed PT para ampicilina IV y vancomicina IV antes de vincular product_id comerciales PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Vancomicina empírica en meningitis comunitaria del adulto",
+        "positions": {
+          "EU_ESCMID_2016_and_US_IDSA": "Añadir vancomicina (o rifampicina) a ceftriaxona/cefotaxima en regiones con prevalencia relevante de *S. pneumoniae* resistente a penicilina/cefalosporinas (incl. España, Portugal, EE. UU.).",
+          "UK_NICE_NG240_2024": "Ceftriaxona IV sin vancomicina rutinaria salvo viaje/exposición reciente a zona de alta resistencia."
+        },
+        "evidence_based_resolution": "Mantener vancomicina empírica en jurisdicciones de resistencia relevante (ES/PT/US) y etiquetar el matiz NICE NG240 como consulta externa UK."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite comparar ESCMID 2016 (EU), IDSA (US) y NICE NG240 2024 (UK) etiquetando origen."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Ceftriaxona Normon `1000 mg` (`CIMA 62635`: `2 g` c/12 h, `INTER-CEFTRIAXONE-CALCIUM-IV`) & Cefotaxima (`CIMA 57720`: `2 g` c/4–6 h)",
+        "Ampicilina Antibiotice `1 g` (`CIMA 89095`: `2 g` c/4 h en `20–30 min`, `66 mg Na+/g`, alerta convulsiones por inyección rápida)",
+        "Vancomicina Pfizer (`CIMA 73785`) & Normon (`CIMA 85651`) `1000 mg` (`<= 10 mg/min`)",
+        "Fortecortín `4 mg/mL` / `40 mg/5 mL` (`CIMA 36225/57036`: `4 mg` fosfato = `3,33 mg` base)"
+      ],
+      "extrapolation_guard": "No extrapolar CIMA ES (`89095`, `85651`) a PT ni FDA US."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_AMP_VANCO_GUARD",
+      "verified_products": [
+        "Ceftriaxona `1000 mg` IV (RCM armonizado INFARMED PT, `INTER-CEFTRIAXONE-CALCIUM-IV`)",
+        "Dexametasona Kabi `4 mg/mL` PT (`4 mg` fosfato = `3,33 mg` base)"
+      ],
+      "unverified_national_product_ids": "Ampicilina IV y vancomicina IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel de product_id comercial PT; las guardas universales de velocidad y cobertura Listeria permanecen activas).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`89095`, `85651`) ni FDA US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / IDSA)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Ceftriaxone Sodium for Injection (`NDA 050585`: `2 g IV q12h`; calcium-incompatible)",
+        "Vancomycin HCl for Injection (`25–30 mg/kg` load, `15–20 mg/kg q8–12h`, `<= 10 mg/min`)",
+        "Ampicillin Sodium for Injection (`2 g IV q4h` in `> 50 y`, pregnancy, or immunocompromised)",
+        "Dexamethasone Sodium Phosphate Injection `4 mg/mL` / `10 mg/mL` (`10 mg IV q6h × 4 d`)"
+      ],
+      "extrapolation_guard": "No extrapolar presentaciones FDA US a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE NG240 Marzo 2024 — consulta de referencia)",
+      "notes": "Ceftriaxona IV `<= 1 h` + amoxicilina IV (equivalente UK a ampicilina para Listeria en `> 60 a`/riesgo) + dexametasona `10 mg` q6h × 4 d."
+    }
+  }
+}

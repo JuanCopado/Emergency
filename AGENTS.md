@@ -24,7 +24,7 @@ Aplicar [la política de guías internacionales](clinical/references/internation
 
 ## Entrada y trabajo
 
-Intercambios entre agentes (Claude Code, Gemini, OpenCode, ChatGPT): usar solo la carpeta oficial de Drive https://drive.google.com/drive/folders/1DUeujW5m2tVRiJxzg4mk1I4mOyAy86ah ; sin carpetas alternativas; verificar cada subida y compartir el enlace directo.
+Intercambios entre agentes (Claude Code, Gemini, OpenCode, ChatGPT, Codex, Antigravity): usar solo la carpeta común autorizada de Drive https://drive.google.com/drive/folders/16bzYgGHQ3n7qSXUZlScXwdsOIvdIyMWb (contiene la anterior `1DUeujW5m2tVRiJxzg4mk1I4mOyAy86ah`); sin carpetas alternativas; verificar cada subida (tamaño y SHA-256) y compartir el enlace directo.
 
 1. Leer esta directriz, `docs/INTERNATIONAL_SCOPE.md` y `STATE.md`.
 2. Verificar repositorio, rama, commit y cambios existentes antes de editar. Usar el dispatch de la tarea; nunca restaurar una rama porque un handoff histórico la mencione.

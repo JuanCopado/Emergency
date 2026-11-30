@@ -1,0 +1,121 @@
+{
+  "schema": "emergency.individualized-discharge-matrix-p1-batch7-4-profiles.v1",
+  "generated_utc": "2026-11-30T21:55:00Z",
+  "pr_reference": "PR157 (P1 Batch 7)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed_in_pr152": false,
+  "last_checked_modified": false,
+  "global_invariants": {
+    "automatic_discharge_allowed": false,
+    "iv_to_home_promotion_allowed": false,
+    "separate_patient_document_linked_to_plan_digest": true,
+    "profiles_covered_count": 4,
+    "outpatient_capable_profiles_count": 2,
+    "inpatient_transfer_only_profiles_count": 2,
+    "hardcoded_emergency_phone_numbers": 0
+  },
+  "profiles": [
+    {
+      "profile_id": "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult",
+      "profile_file": "profile_admission_ready_tx_febrile_neutropenia_and_tumor_lysis_syndrome_adult_v1.json",
+      "discharge_template_id": "disch-low-risk-febrile-neutropenia-adult",
+      "direct_ed_discharge_allowed": true,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "disch-low-risk-febrile-neutropenia-adult",
+        "tratamiento_domiciliario": [
+          "Solo aplicable a neutropenia febril de bajo riesgo expresamente autorizada para manejo ambulatorio por Oncología: tomar exactamente el antibiótico oral pautado sin omitir ninguna dosis.",
+          "NO tomar antitérmicos de forma preventiva para ocultar la fiebre sin consultar; medir temperatura si aparecen escalofríos o malestar."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Mantener higiene estricta de manos, evitar contacto con personas con infecciones respiratorias y no usar supositorios, enemas ni termómetros rectales."
+        ],
+        "seguimiento": [
+          "Contacto clínico/revisión OBLIGATORIA en **24 horas** con su unidad de Oncología/Hospital de Día."
+        ],
+        "signos_de_alarma": [
+          "Persistencia o reaparición de fiebre `>= 38,0 °C`, escalofríos intensos o tiritona.",
+          "Vómitos o diarrea que impidan tomar el antibiótico oral, mareo al levantarse, confusión, falta de aire o enrojecimiento/dolor alrededor de un catéter venoso."
+        ],
+        "criterios_de_reconsulta": [
+          "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales si empeora, aparecen escalofríos/hipotensión/confusión o no tolera el antibiótico oral."
+        ]
+      }
+    },
+    {
+      "profile_id": "tx-major-burns-and-smoke-inhalation-adult",
+      "profile_file": "profile_admission_ready_tx_major_burns_and_smoke_inhalation_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_BURN_CENTER_OR_ICU_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_BURN_CENTER_OR_ICU_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en gran quemado (`>= 20 % TBSA`), inhalación de humo o intoxicación por cianuro/CO. Destino obligatorio: Unidad de Grandes Quemados / UCI (A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias.",
+          "cuidados_y_recomendaciones": "Transferencia con hora exacta de la quemadura, diagrama `%TBSA` (solo 2.º–3.er grado), volumen total de Ringer Lactato perfundido, diuresis horaria, hora y dosis de `Cyanokit` (`5 g`, avisando de interferencia colorimétrica) y estado de vía aérea.",
+          "seguimiento": "Seguimiento especializado en Unidad de Grandes Quemados, Cirugía Plástica y Rehabilitación.",
+          "signos_de_alarma": "Estridor/deterioro respiratorio, oliguria (`< 0,5 mL/kg/h`), hipotermia, pérdida de pulsos distales o distensión abdominal tensa.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante fiebre, empeoramiento del dolor/secreción purulenta de injertos o dificultad respiratoria."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult",
+      "profile_file": "profile_admission_ready_tx_rhabdomyolysis_and_hypercalcemia_of_malignancy_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_INTERNAL_MEDICINE_ONCOLOGY_OR_ICU_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_INTERNAL_MEDICINE_ONCOLOGY_OR_ICU_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en rabdomiólisis grave e hipercalcemia maligna moderada-grave. Destino obligatorio: ingreso hospitalario / UCI (A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias.",
+          "cuidados_y_recomendaciones": "Transferencia con CK/creatinina/K+ seriados y balance hídrico (rabdomiólisis), o calcio corregido basal, hora de `Zometa` (`4 mg` >= 15 min) / `Xgeva` (`120 mg` SC) y fecha tope de calcitonina (máx 72 h) en HCM.",
+          "seguimiento": "Seguimiento por Oncología / Endocrinología / Nefrología con monitorización de calcio post-antirresortivo para detectar hipocalcemia tardía.",
+          "signos_de_alarma": "Oliguria/anuria, debilidad o dolor extremo/tensión en una extremidad, confusión, espasmos musculares/parestesias (hipocalcemia tardía) o palpitaciones.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante somnolencia, vómitos persistentes, hormigueo/calambres intensos o falta de orina."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric",
+      "profile_file": "profile_admission_ready_tx_testicular_torsion_and_acute_urinary_retention_adult_pediatric_v1.json",
+      "discharge_template_id": "disch-uncomplicated-bph-acute-urinary-retention-with-catheter-adult",
+      "direct_ed_discharge_allowed": true,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "disch-uncomplicated-bph-acute-urinary-retention-with-catheter-adult",
+        "tratamiento_domiciliario": [
+          "Solo aplicable a retención urinaria aguda no complicada por HBP validada para alta con sonda vesical: tomar **Tamsulosina `0,4 mg`** (`1` cápsula al día **después del desayuno**, tragada entera con agua sentado o de pie, sin abrir ni masticar).",
+          "Avisar SIEMPRE a su oftalmólogo antes de cualquier cirugía de cataratas o glaucoma si toma o ha tomado tamsulosina.",
+          "Evitar fármacos que empeoran la retención urinaria (antihistamínicos de 1.ª generación, descongestionantes nasales orales, anticolinérgicos)."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Mantener siempre la bolsa colectora por debajo del nivel de la vejiga (sin que toque el suelo), evitar dobleces o tirones en el tubo, lavarse las manos antes/después de manipularla y beber líquidos con normalidad."
+        ],
+        "seguimiento": [
+          "Acudir a su cita programada de Atención Primaria o Urología en **3–7 días** para prueba de micción sin sonda (TWOC) tras haber tomado tamsulosina al menos 3 días."
+        ],
+        "signos_de_alarma": [
+          "Ausencia de salida de orina en la bolsa durante `> 4–6 horas` acompañada de dolor o presión en el bajo vientre (obstrucción de la sonda).",
+          "Fiebre (`>= 38 °C`), escalofríos, sangrado abundante con coágulos en la bolsa, salida accidental de la sonda o mareo/desmayo al levantarse."
+        ],
+        "criterios_de_reconsulta": [
+          "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante fiebre/escalofríos, obstrucción dolorosa de la sonda, hematuria con coágulos o salida accidental."
+        ]
+      }
+    }
+  ]
+}
