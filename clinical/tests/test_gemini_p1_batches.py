@@ -1,0 +1,82 @@
+"""Gemini P1 batches 1-4 (PR157): 16 profiles incorporated as review material only. Self-review is not independent validation."""
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import closure_review as closure  # noqa: E402
+import profile_integration_readiness as readiness  # noqa: E402
+
+REPORT = closure.p1_batches_report()
+ROWS = {row["profile_id"]: row for row in REPORT["profiles"]}
+EXPECTED = {
+    1: ["tx-acute-gout-flare-adult", "tx-upper-gi-bleeding-adult", "tx-anaphylaxis-adult-pediatric", "tx-dka-hhs-adult"],
+    2: ["tx-sepsis-septic-shock-adult", "tx-acute-ischemic-stroke-adult", "tx-status-epilepticus-adult-pediatric", "tx-acute-bacterial-meningitis-adult"],
+    3: ["tx-severe-hyperkalemia-adult", "tx-nste-acs-adult", "tx-ich-and-sah-adult", "tx-acute-adrenal-crisis-adult"],
+    4: ["tx-severe-symptomatic-hyponatremia-adult", "tx-acetaminophen-and-opioid-overdose-adult", "tx-bradyarrhythmia-and-tachyarrhythmia-adult", "tx-major-trauma-hemorrhagic-shock-adult"],
+}
+
+
+class Batches(unittest.TestCase):
+    def test_sixteen_profiles_in_four_batches_hash_pinned_and_structurally_clean(self):
+        self.assertIs(REPORT["runtime_enabled"], False)
+        self.assertEqual(len(REPORT["profiles"]), 16)
+        for batch, ids in EXPECTED.items():
+            self.assertEqual([r["profile_id"] for r in REPORT["profiles"] if r["batch"] == batch], ids)
+        for pid, row in ROWS.items():
+            self.assertEqual(row["structural_problems"], [], pid)
+            self.assertIs(row["ready_for_activation"], False, pid)
+            self.assertIs(row["runtime_enabled"], False, pid)
+            self.assertIn(readiness.UNIVERSAL_BLOCKER, row["material_blockers"], pid)
+
+    def test_no_fixed_emergency_number_and_no_unknown_calculator_in_any_profile(self):
+        for pid, row in ROWS.items():
+            self.assertNotIn("EMERGENCY_NUMBER_HARDCODED", row["structural_problems"], pid)
+            self.assertFalse([p for p in row["structural_problems"] if p.startswith("UNKNOWN_CALCULATOR")], pid)
+        for path in ROOT.glob("references/profile-candidates-p1-batch*/*.json"):
+            self.assertIsNone(re.search(r"(?<!\d)(112|911|999)(?!\d)", json.dumps(json.loads(path.read_text(encoding="utf-8")).get("discharge_patient_instructions", {}))), path.name)
+
+    def test_every_profile_keeps_intl_06_and_the_two_layers(self):
+        for pid, row in ROWS.items():
+            self.assertFalse([b for b in row["material_blockers"] if b.startswith(("INTL-03", "INTL-06", "INTL-04", "INTL-05", "INTL-07"))], pid)
+        for path in ROOT.glob("references/profile-candidates-p1-batch*/*.json"):
+            profile = json.loads(path.read_text(encoding="utf-8"))
+            self.assertIs(profile["cross_country_smpc_extrapolation_allowed"], False, path.name)
+            self.assertTrue(profile["international_clinical_core"] and profile["national_pharmacological_and_regulatory_adapters"], path.name)
+
+    def test_residual_unverified_claims_are_reported_not_hidden(self):
+        dka = ROWS["tx-dka-hhs-adult"]["material_blockers"]
+        self.assertTrue(any(b.startswith("DKA_POTASSIUM_RATE_ABOVE_ADA_2024_START_RATE") for b in dka))
+        self.assertTrue(any(b.startswith("INTL-01") for b in ROWS["tx-sepsis-septic-shock-adult"]["material_blockers"]))
+        self.assertTrue(any(b.startswith("INTL-02") for b in ROWS["tx-acute-ischemic-stroke-adult"]["material_blockers"]))
+
+    def test_portuguese_colchicine_stays_blocked_in_the_gout_profile(self):
+        gout = json.loads((ROOT / "references/profile-candidates-p1-batch1/profile_admission_ready_tx_acute_gout_flare_adult_v1.json").read_text(encoding="utf-8"))
+        text = json.dumps(gout, ensure_ascii=False)
+        self.assertIn("NOT_EVALUABLE_PT_REGIMEN_NOT_DECIDED", text)
+        self.assertFalse([b for b in ROWS["tx-acute-gout-flare-adult"]["material_blockers"] if b.startswith("PT_COLCHICINE_REGIMEN_CONTRADICTS")])
+        self.assertEqual(len(gout["new_material_decisions_required"]), 1)  # the open PT regimen question is recorded, not decided here
+
+    def test_a_tampered_profile_is_detected_by_the_hash_pin(self):
+        import hashlib
+        prep, directory = closure._p1_paths(1)
+        entry = closure._json(prep)["profiles"][0]
+        raw = (directory / entry["file"]).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), entry["sha256"])
+        self.assertNotEqual(hashlib.sha256(raw + b" ").hexdigest(), entry["sha256"])
+
+    def test_review_only_nothing_in_the_runtime_references_the_new_profiles(self):
+        ids = [pid for pids in EXPECTED.values() for pid in pids]
+        for path in (ROOT / "scripts").glob("*.py"):
+            if path.name in {"closure_review.py", "protocol_coverage_catalog.py", "care_pathway_review.py"}:
+                continue
+            text = path.read_text(encoding="utf-8")
+            for pid in ids:
+                self.assertNotIn(pid, text, f"{path.name}:{pid}")
+
+
+if __name__ == "__main__":
+    unittest.main()

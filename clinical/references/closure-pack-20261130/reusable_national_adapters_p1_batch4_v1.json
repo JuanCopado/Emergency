@@ -1,0 +1,114 @@
+{
+  "schema": "emergency.reusable-national-pharmacological-adapter-contracts.p1-batch4.v1",
+  "generated_utc": "2026-11-30T21:08:00Z",
+  "pr_reference": "PR157 (P1 Batch 4 International Adaptation)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "architecture_invariants": {
+    "country_separated_from_ui_language": true,
+    "selectable_countries_territories_preserved": 249,
+    "protocol_duplication_by_country_prohibited": true,
+    "cross_country_smpc_extrapolation_allowed": false
+  },
+  "reusable_molecule_contracts": {
+    "hypertonic_saline_3pct_and_desmopressin": {
+      "ES": {
+        "status": "VERIFIED_ES_COMPOUNDING_AND_PRODUCT_CONTRACT",
+        "products": [
+          "NaCl 20 % concentrado (CIMA 61136/63865 -> PNT Farmacia NaCl 3 %)",
+          "Minurin 4 mcg/mL IV (CIMA 56947)"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": []
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "3% NaCl Injection USP premixed bag (513 mEq/L)",
+          "Desmopressin 4 mcg/mL IV"
+        ]
+      }
+    },
+    "n_acetylcysteine_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Hidónac Antídoto 200 mg/mL (CIMA 61820: 5 g/25 mL, cap 110 kg FT)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Acetadote 200 mg/mL (NDA 021539, cap 100 kg consensus)"
+      }
+    },
+    "naloxone_iv_and_nasal": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "products": [
+          "Naloxona Kern/Braun 0,4 mg/mL (CIMA 69374/56465)",
+          "Nyxoid 1,8 mg nasal (EMA)"
+        ]
+      },
+      "PT": {
+        "status": "VERIFIED_PT_PARTIAL_CONTRACT",
+        "products": [
+          "Nyxoid 1,8 mg nasal (EMA)"
+        ],
+        "unverified": [
+          "naloxone_iv_pt"
+        ]
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Naloxone 0.4 mg/mL IV",
+          "Narcan 4 mg nasal (NDA 208411)"
+        ]
+      }
+    },
+    "adenosine_and_isoprenaline_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "products": [
+          "Adenocor 6 mg/2 mL (CIMA 59762)",
+          "Aleudrina/Isoprenalina 0,2 mg/mL (CIMA 47131/91119: 5 mcg/min fixed)"
+        ]
+      },
+      "PT": {
+        "status": "VERIFIED_PT_PARTIAL_CONTRACT",
+        "products": [
+          "Isoprenalina Macure PT (5 mcg/min fixed)"
+        ],
+        "unverified": [
+          "adenosine_iv_pt"
+        ]
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Adenosine 6 mg/2 mL",
+          "Isoproterenol 0.2 mg/mL (5 mcg/min fixed)"
+        ]
+      }
+    },
+    "tranexamic_acid_iv_trauma": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Amchafibrin 500 mg/5 mL (CIMA 49708: 1 g = 2 amp. = 10 mL; <= 3 h)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Tranexamic Acid 1000 mg/10 mL (Cyklokapron / premixed 1 g/100 mL; <= 3 h)"
+      }
+    }
+  }
+}

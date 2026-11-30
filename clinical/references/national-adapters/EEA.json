@@ -3,11 +3,17 @@
   "authority": "EMA (central authorisation)",
   "status": "eea_central_authorisation",
   "sources": [
+    "EMA-ACTRAPID-02230003",
     "EMA-ARIXTRA",
+    "EMA-ARIXTRA-2_5MG",
     "EMA-EFIENT-BRILIQUE-PLAVIX",
     "EMA-ELIQUIS",
+    "EMA-EU-1-26-2048-001",
     "EMA-INHIXA",
+    "EMA-LOKELMA",
     "EMA-METALYSE",
+    "EMA-METALYSE-25MG-AIS",
+    "EMA-NYXOID-FDA-NARCAN",
     "EMA-RIVAROXABAN"
   ],
   "members": [

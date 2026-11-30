@@ -14,7 +14,7 @@ import intl03_layers
 
 ROOT = Path(__file__).resolve().parents[1]
 ADAPTER_DIR = ROOT / "references/national-adapters"
-PROFILE_DIR = ROOT / "references/profile-candidates-v5"
+PROFILE_DIRS = (ROOT / "references/profile-candidates-v5", *(ROOT / f"references/profile-candidates-p1-batch{n}" for n in range(1, 5)))
 EEA = frozenset("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO".split())
 STATUSES = {"verified_national_sources_listed", "eea_central_authorisation"}
 REQUIRED = ("country", "authority", "status", "sources", "extrapolation_to_other_countries")
@@ -43,10 +43,11 @@ def classify(source_id):
     return "not_product", None
 
 
-def derive_from_profiles(directory=PROFILE_DIR):
+def derive_from_profiles(directories=PROFILE_DIRS):
     """The country contracts supported by data already in the repository: product sources cited by the candidate profiles."""
     sources = {"ES": set(), "PT": set(), "EEA": set(), "AMBIGUOUS": set()}
-    for path in sorted(glob.glob(str(Path(directory) / "*.json"))):
+    paths = sorted(p for d in ([directories] if isinstance(directories, (str, Path)) else directories) for p in glob.glob(str(Path(d) / "*.json")))
+    for path in paths:
         for source in json.loads(Path(path).read_text(encoding="utf-8")).get("primary_sources", []):
             kind, country = classify(source["id"])
             if kind == "national":
@@ -58,8 +59,8 @@ def derive_from_profiles(directory=PROFILE_DIR):
     return {key: sorted(value) for key, value in sources.items()}
 
 
-def build_contracts(directory=PROFILE_DIR):
-    derived = derive_from_profiles(directory)
+def build_contracts(directories=PROFILE_DIRS):
+    derived = derive_from_profiles(directories)
     authority = {"ES": "AEMPS · CIMA", "PT": "INFARMED · Infomed"}
     contracts = {}
     for cc in ("ES", "PT"):

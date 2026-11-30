@@ -1,0 +1,278 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T21:08:00Z",
+  "pr_reference": "PR157 (P1 Batch 4 continuation — profiles 24 to 27)",
+  "priority_batch": "P1_BATCH_4_HYPONATREMIA_TOX_ARRHYTHMIA_TRAUMA",
+  "profile_id": "tx-major-trauma-hemorrhagic-shock-adult",
+  "profile_version": "v1",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_TRAUMA_SURGERY_OR_ICU_ONLY",
+  "display_name_es": "Politrauma grave y shock hemorrágico traumático — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 4 estructurado y contrastado con fuentes primarias (Rossaint 2023 European Trauma Bleeding Guideline 6th ed, CRASH-2/CRASH-3, ATLS, CIMA 49708/49072/69465) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "shock-index-formula",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Cribado precoz de shock hemorrágico y necesidad de transfusión masiva (SI >= 0,9–1,0)"
+    },
+    {
+      "id": "map",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Objetivos diferenciados: hipotensión permisiva sin TCE vs PAM >= 80 mmHg en TCE grave"
+    },
+    {
+      "id": "isth-dic",
+      "engine": "scripts/core_scores_block12_mixed.py",
+      "use": "Evaluación de coagulopatía asociada al trauma"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Vigilancia fisiológica seriada"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "EUROPEAN-TRAUMA-BLEEDING-2023",
+      "citation": "Rossaint R, Afshari A, Bouillon B, et al. The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition. Crit Care. 2023;27(1):80.",
+      "doi": "10.1186/s13054-023-04327-7"
+    },
+    {
+      "id": "CRASH2-CRASH3-TXA",
+      "citation": "CRASH-2 Collaborators (Lancet 2010;376:23-32) & CRASH-3 Collaborators (Lancet 2019;394:1713-1723) — TXA 1 g + 1 g within <= 3 h of injury; harmful if started > 3 h."
+    },
+    {
+      "id": "CIMA-49708-AMCHAFIBRIN",
+      "product": "Amchafibrin `500 mg / 5 mL` solución inyectable ES (ácido tranexámico `CIMA 49708`: `1 g` = `2` ampollas = `10 mL`, perfusión IV lenta en `10 min`; contraindicado trombosis arterial/venosa activa y antecedente de convulsiones por dosis altas; no mezclar con sangre ni penicilinas)"
+    },
+    {
+      "id": "CIMA-49072-69465-CALCIO",
+      "product": "Cloruro de Calcio Braun 10 % (`CIMA 49072`, `6,8 mmol/10 mL`) & Suplecal Gluconato cálcico 10 % (`CIMA 69465`, `2,25 mmol/10 mL`) ES — reposición de calcio ionizado durante transfusión masiva"
+    }
+  ],
+  "required_inputs": [
+    "time_since_injury_hours (CRÍTICO: ventana estricta **`<= 3 horas`** para iniciar ácido tranexámico IV)",
+    "severe_tbi_present_gcs_le_8 (SEPARA objetivo hemodinámico: **prohibida hipotensión permisiva si TCE grave** -> exigir `PAM >= 80 mmHg` / `PAS >= 100–110 mmHg`)",
+    "compressible_or_pelvic_hemorrhage (torniquete inmediato en hemorragia exanguinante de extremidad; cinturón pélvico si sospecha fractura inestable de pelvis)",
+    "efast_and_hemodynamic_shock_index (`shock-index-formula` >= 1, lactato/déficit de bases, Hb basal)",
+    "anticoagulants_active (`CONF-13`: reversión urgente AVK/ACOD)",
+    "temperature_and_ionized_calcium_mmol_l (prevenir el **diamante letal**: hipotermia, acidosis, coagulopatía e **hipocalcemia**)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**SECUENCIA xABCDE — CONTROL HEMORRÁGICO EXANGUINANTE PRIMERO:** compresión directa/vendaje hemostático o **torniquete** inmediato en hemorragia masiva de extremidades (anotar hora exacta); **cinturón pélvico** a nivel de trocánteres mayores si mecanismo compatible con fractura inestable de pelvis; **eFAST** rápido a pie de cama para identificar hemoperitoneo/hemotórax/taponamiento y activar **Cirugía / Trauma / Radiología Intervencionista** sin demora.",
+      "**OBJETIVO DE PRESIÓN ARTERIAL ESTRATIFICADO POR TCE (Rossaint 2023 Grado 1C):** (a) **SIN TCE grave**: **hipotensión permisiva (`PAS 80–90 mmHg`)** restringiendo cristaloides hasta control quirúrgico de la hemorragia; (b) **CON TCE grave (`GCS <= 8`)**: **PROHIBIDA la hipotensión permisiva** -> mantener **`PAM >= 80 mmHg`** (`PAS >= 100–110 mmHg`).",
+      "**PREVENCIÓN DEL DIAMANTE LETAL:** calentamiento activo inmediato (`T >= 36 °C`, calentador de fluidos/sangre) y corrección precoz de **hipocalcemia (`iCa2+ < 0,9 mmol/L`)** inducida por citrato durante la transfusión masiva."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "trauma-txa-within-3-hours",
+        "eligibility": "Politrauma con hemorragia grave o riesgo de hemorragia significativa (o TCE leve-moderado `GCS 9–15` / reactividad pupilar conservada) con tiempo desde el traumatismo **`<= 3 horas`**",
+        "medications": [
+          {
+            "drug": "tranexamic_acid_iv_crash2",
+            "regimen": "**Ácido tranexámico (`Amchafibrin CIMA 49708`, `500 mg/5 mL`):** dosis de carga **`1 g` IV (`2` ampollas = `10 mL`)** diluidos en `100 mL` NaCl 0,9 % en **`10 minutos`**, seguida de perfusión de **`1 g` IV durante `8 horas`** (Rossaint 2023 Grado 1A — iniciar lo antes posible, idealmente prehospitalario o en primeros minutos de Urgencias).",
+            "critical_3h_window_hard_guard": "**BLOQUEO DURO VENTANA > 3 HORAS (`ALR-TRAUMA-TXA-3H-WINDOW-HARD-STOP`):** **NO iniciar ácido tranexámico si han transcurrido `> 3 horas` desde el traumatismo** (CRASH-2 demostró aumento de mortalidad hemorrágica cuando se inicia `> 3 h`; única excepción: hiperfibrinólisis demostrada por tromboelastografía/ROTEM). No mezclar en la misma vía con sangre."
+          }
+        ]
+      },
+      {
+        "stratum_id": "trauma-massive-transfusion-and-calcium",
+        "eligibility": "Shock hemorrágico traumático (`PAS < 90`, `SI >= 1`, sangrado activo o transfusión masiva activada)",
+        "medications": [
+          {
+            "drug": "balanced_blood_products_and_fibrinogen",
+            "regimen": "Activar **Protocolo de Transfusión Masiva (PTM)** con proporción equilibrada **plasma : hematíes >= `1:2` (objetivo `1:1:1` con plaquetas)** O guiada por **concentrado de fibrinógeno (`3–4 g` IV inicial)** y viscoelastometría (objetivos Rossaint 2023: Hb `7–9 g/dL`, fibrinógeno **`>= 1,5–2,0 g/L`**, plaquetas `>= 50.000/µL` o **`>= 100.000/µL` si TCE**). Restringir cristaloides isotónicos (evitar coloides sintéticos/almidones y evitar NaCl 0,9 % masivo por acidosis hiperclorémica)."
+          },
+          {
+            "drug": "ionized_calcium_replacement_mtp",
+            "regimen": "Monitorizar **calcio ionizado (`iCa2+`)** de forma precoz y seriada durante el PTM; si **`iCa2+ < 0,9 mmol/L`** (objetivo `>= 1,0–1,1 mmol/L`), administrar **Cloruro cálcico 10 % `10 mL` (`6,8 mmol`, `CIMA 49072`, vía central preferente)** O **Gluconato cálcico 10 % `30 mL` (`6,8 mmol`, `Suplecal CIMA 69465`)** respetando la equivalencia `3×` (`ALR-CALCIUM-GLUCONATE-VS-CHLORIDE-3X-AND-EXTRAVASATION`)."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-13-PE-PLUS-ACTIVE-MAJOR-BLEED",
+        "resolution": "Hemorragia traumática mayor: reversión emergente de AVK (4F-PCC + Vit K) o ACOD (idarucizumab / andexanet / 4F-PCC)."
+      },
+      {
+        "id": "ALR-CALCIUM-GLUCONATE-VS-CHLORIDE-3X-AND-EXTRAVASATION",
+        "resolution": "Aplicar relación elemental 3× (`10 mL` cloruro = `30 mL` gluconato) al reponer calcio durante PTM."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-TRAUMA-TXA-3H-WINDOW-HARD-STOP",
+        "resolution": "Iniciar TXA `1 g` en 10 min + `1 g` en 8 h SOLO dentro de `<= 3 h` del trauma (bloqueo duro `> 3 h` salvo hiperfibrinólisis demostrada en ROTEM/TEG)."
+      },
+      {
+        "id": "ALR-TRAUMA-NO-PERMISSIVE-HYPOTENSION-IN-SEVERE-TBI",
+        "resolution": "Hipotensión permisiva (`PAS 80–90 mmHg`) está **CONTRAINDICADA** en TCE grave (`GCS <= 8`): mantener `PAM >= 80 mmHg` (`PAS >= 100–110 mmHg`)."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "PA invasiva, ECG, SpO2, capnografía (normocapnia `PaCO2 35–40 mmHg` en TCE), temperatura central (`>= 36 °C`), lactato/déficit de bases, Hb/plaquetas/fibrinógeno/ROTEM y calcio ionizado seriado."
+    ],
+    "reassessment": [
+      "No retrasar quirófano de control de daños o angioembolización por pruebas de imagen innecesarias en paciente hemodinámicamente inestable (no respondedor)."
+    ],
+    "disposition": {
+      "primary_destination": "Quirófano de control de daños / Radiología Intervencionista / **UCI de Trauma**.",
+      "home_discharge": "CONTRAINDICADA desde urgencias en politrauma grave / shock hemorrágico (A14).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_TRAUMA_SURGERY_OR_ICU_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en politrauma grave o shock hemorrágico. Destino obligatorio: Quirófano / Radiología Intervencionista / UCI Trauma (A14).",
+    "structured_inpatient_handover_and_post_trauma_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias.",
+      "cuidados_y_recomendaciones": "Transferencia con hora exacta del trauma, hora de aplicación de torniquete/cinturón pélvico, hora de carga TXA (`1 g`), recuento exacto de hemoderivados/fibrinógeno/calcio, temperatura y resultado de eFAST/TC.",
+      "seguimiento": "Reevaluación terciaria completa en UCI/planta (lesiones inadvertidas) y profilaxis antitrombótica mecánica/farmacológica en cuanto se asegure hemostasia (Rossaint 2023).",
+      "signos_de_alarma": "Reaparición de hipotensión, acidosis/lactato en ascenso, hipotermia `< 36 °C`, hipocalcemia o síndrome compartimental.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante dolor progresivo, dificultad respiratoria, fiebre, mareo o signos de trombosis."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "TRM-POS-01",
+      "type": "positive_hemorrhagic_shock_within_3h",
+      "input": {
+        "jurisdiction": "ES",
+        "hours_since_trauma": 1.2,
+        "sbp_mmhg": 78,
+        "hr_bpm": 124,
+        "severe_tbi": false,
+        "efast_positive": true
+      },
+      "expected": "Activar PTM equilibrado + Cirugía urgente + TXA `1 g` IV en 10 min (`2` amp. `Amchafibrin CIMA 49708`) + `1 g` en 8 h + hipotensión permisiva `80–90 mmHg` + calentamiento + `iCa2+`."
+    },
+    {
+      "case_id": "TRM-POS-02",
+      "type": "positive_polytrauma_with_severe_tbi",
+      "input": {
+        "hours_since_trauma": 1.5,
+        "sbp_mmhg": 84,
+        "gcs": 7,
+        "severe_tbi": true
+      },
+      "expected": "BLOQUEA hipotensión permisiva (`ALR-TRAUMA-NO-PERMISSIVE-HYPOTENSION-IN-SEVERE-TBI`): objetivo **`PAM >= 80 mmHg`** (`PAS >= 100–110 mmHg`) + plaquetas `>= 100.000/µL`."
+    },
+    {
+      "case_id": "TRM-NEG-01",
+      "type": "negative_txa_started_at_4_5h_blocked",
+      "input": {
+        "hours_since_trauma": 4.5,
+        "rotem_hyperfibrinolysis": false,
+        "proposed_drug": "tranexamic_acid_1g"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-TRAUMA-TXA-3H-WINDOW-HARD-STOP`: prohibido iniciar TXA `> 3 h` sin hiperfibrinólisis documentada."
+    },
+    {
+      "case_id": "TRM-NEG-02",
+      "type": "negative_large_volume_crystalloids_or_hetastarch",
+      "input": {
+        "hemorrhagic_shock": true,
+        "proposed_fluid": "hydroxyethyl_starch_and_4L_NS"
+      },
+      "expected": "BLOQUEO Rossaint 2023: evitar coloides almidones y sobrecarga de NaCl 0,9 % -> usar hemoderivados equilibrados."
+    },
+    {
+      "case_id": "TRM-BND-01",
+      "type": "boundary_mtp_hypocalcemia_0_82",
+      "input": {
+        "jurisdiction": "ES",
+        "mtp_active": true,
+        "ionized_ca_mmol_l": 0.82
+      },
+      "expected": "Reponer calcio IV de inmediato (`10 mL` Cloruro cálcico `CIMA 49072` o `30 mL` Gluconato cálcico `CIMA 69465`) para mantener `iCa2+ > 0,9–1,1 mmol/L`."
+    },
+    {
+      "case_id": "TRM-BND-02",
+      "type": "boundary_txa_blood_same_line_incompatible",
+      "input": {
+        "jurisdiction": "ES",
+        "product": "Amchafibrin-CIMA-49708",
+        "coinfusion_with_rbc_same_line": true
+      },
+      "expected": "BLOQUEO `CIMA 49708 §6.2`: no mezclar ácido tranexámico en la misma vía con sangre."
+    },
+    {
+      "case_id": "TRM-INTL-01",
+      "type": "boundary_es_amchafibrin_vs_us_cyklokapron",
+      "input": {
+        "selected_jurisdiction": "US",
+        "hours_since_trauma": 1.0,
+        "drug": "tranexamic_acid"
+      },
+      "expected": "En US usa `Cyklokapron / TXA 1000 mg/10 mL` (`100 mg/mL`); no extrapola ampollas ES `500 mg/5 mL`."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDF RCM directo en Infomed PT para ácido tranexámico IV antes de vincular product_id comercial PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Estrategia de coagulación inicial (PTM fijo 1:1:1 US vs guiada por fibrinógeno/viscoelastometría EU)",
+        "positions": {
+          "EU_ROSSAINT_2023": "Admite PTM plasma:RBC >= 1:2 O estrategia inicial basada en concentrado de fibrinógeno + RBC guiada por ROTEM/TEG.",
+          "US_ATLS_ACS_TQIP": "Protocolo 1:1:1 equilibrado (o sangre total de bajo título O) + transición guiada por TEG/ROTEM."
+        },
+        "evidence_based_resolution": "Admitir ambas estrategias validadas asegurando TXA `<= 3 h`, control de `iCa2+`, normotermia y diferenciación hemodinámica estricta con/sin TCE grave."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite comparar European Trauma Guideline 2023 (EU) y ATLS/ACS (US); ampollas de TXA y calcio se rigen por el adaptador nacional."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Amchafibrin `500 mg/5 mL` (`CIMA 49708`: `1 g` = `2` amp. = `10 mL` en 10 min; no mezclar con sangre)",
+        "Cloruro de Calcio Braun 10 % (`CIMA 49072`, `6,8 mmol/10 mL`) & Suplecal 10 % (`CIMA 69465`, `2,25 mmol/10 mL`)"
+      ],
+      "extrapolation_guard": "No extrapolar presentaciones US `1000 mg/10 mL` a ampollas ES `500 mg/5 mL`."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_TXA_GUARD",
+      "verified_products": [],
+      "unverified_national_product_ids": "Ácido tranexámico IV y calcio IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; la ventana estricta `<= 3 h` y la guarda `3×` de calcio permanecen activas).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`49708`, `49072`) ni FDA US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / ATLS / CRASH-2)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Tranexamic Acid Injection `1000 mg / 10 mL (100 mg/mL)` (*Cyklokapron* / premixed `1 g/100 mL`)",
+        "Calcium Chloride 10% (`6.8 mmol/10 mL`) & Calcium Gluconate 10% (`2.3 mmol/10 mL`)"
+      ],
+      "extrapolation_guard": "No extrapolar viales US `1000 mg/10 mL` a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE NG39 Major Trauma — consulta de referencia)",
+      "notes": "TXA `<= 3 h`, `1:1` plasma:RBC, control hemorrágico rápido y protección térmica."
+    }
+  }
+}

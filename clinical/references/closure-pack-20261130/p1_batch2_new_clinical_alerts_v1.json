@@ -1,0 +1,111 @@
+{
+  "schema": "emergency.p1-batch2-new-clinical-alerts-non-duplicated.v1",
+  "generated_utc": "2026-11-30T20:42:00Z",
+  "pr_reference": "PR157 (P1 Batch 2)",
+  "runtime_allowed": false,
+  "new_rule_activations_authorized": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "alerts": [
+    {
+      "alert_id": "ALR-NOREPINEPHRINE-BASE-VS-BITARTRATE-2X",
+      "category": "salt_base_2x_hazard",
+      "profiles": [
+        "tx-sepsis-septic-shock-adult"
+      ],
+      "sources": [
+        "CIMA-70000",
+        "CIMA-62002",
+        "FDA-LEVOPHED"
+      ],
+      "rule_es": "Error crítico 2×: 1 mg de norepinefrina BASE = 2 mg de bitartrato (ES CIMA 70000/62002: 5 mg base / 10 mL = 10 mg bitartrato / 10 mL; US Levophed 1 mg/mL base). Exigir convención de unidad explícita en bomba y calculadora."
+    },
+    {
+      "alert_id": "ALR-VANCOMYCIN-INFUSION-RATE-10MGMIN",
+      "category": "infusion_rate_safety",
+      "profiles": [
+        "tx-sepsis-septic-shock-adult",
+        "tx-acute-bacterial-meningitis-adult"
+      ],
+      "sources": [
+        "CIMA-73785",
+        "CIMA-85651"
+      ],
+      "rule_es": "Perfundir vancomicina IV a velocidad <= 10 mg/min (>= 60 min por gramo; >= 120–200 min para 2 g) para prevenir reacción de infusión/hipotensión; evitar soluciones alcalinas."
+    },
+    {
+      "alert_id": "ALR-STROKE-TNK-25MG-VS-STEMI-50MG-AND-NO-0_4MGKG",
+      "category": "dose_and_vial_confusion_2x",
+      "profiles": [
+        "tx-acute-ischemic-stroke-adult"
+      ],
+      "sources": [
+        "AHA-ASA-2026-AIS",
+        "EMA-METALYSE-25MG-AIS",
+        "FDA-TNKASE-AIS-2025",
+        "NOR-TEST-2A"
+      ],
+      "rule_es": "Tenecteplasa en ictus isquémico agudo: 0,25 mg/kg con techo máximo 25 mg (vial 25 mg / 5 mL). PROHIBIDO usar 0,4 mg/kg o viales/tabla de 50 mg de IAMCEST."
+    },
+    {
+      "alert_id": "ALR-STROKE-NO-ANTITHROMBOTICS-24H-POST-IVT-AND-BP-185-110",
+      "category": "hemorrhage_hard_guard",
+      "profiles": [
+        "tx-acute-ischemic-stroke-adult"
+      ],
+      "sources": [
+        "AHA-ASA-2026-AIS",
+        "ESO-2021-IVT",
+        "FDA-TNKASE-AIS-2025"
+      ],
+      "rule_es": "Bloqueo duro de IVT si PA >= 185/110 mmHg o sin TC descartando HIC; bloqueo duro de AAS, P2Y12 y anticoagulantes durante las primeras 24 h post-IVT hasta TC/RM de control sin hemorragia."
+    },
+    {
+      "alert_id": "ALR-VALPROATE-PREGNANCY-POLG-LIVER-CARBAPENEM",
+      "category": "teratogenicity_and_metabolic_contraindication",
+      "profiles": [
+        "tx-status-epilepticus-adult-pediatric"
+      ],
+      "sources": [
+        "CIMA-60352",
+        "CIMA-68033"
+      ],
+      "rule_es": "Bloqueo duro de valproato en embarazo/mujeres en edad fértil (salvo sin alternativa), hepatopatía, sospecha POLG (< 2 años), trastornos del ciclo de la urea y porfiria; carbapenems hunden niveles plasmáticos de valproato."
+    },
+    {
+      "alert_id": "ALR-PHENYTOIN-NS-ONLY-RATE-50MGMIN-AND-FOSPHENYTOIN-PE",
+      "category": "precipitation_and_unit_safety",
+      "profiles": [
+        "tx-status-epilepticus-adult-pediatric"
+      ],
+      "sources": [
+        "AES-2016-STATUS-EPILEPTICUS",
+        "FDA-CEREBYX-FOSPHENYTOIN"
+      ],
+      "rule_es": "Fenitoína IV: diluir EXCLUSIVAMENTE en NaCl 0,9 % (precipita en SG 5 %), <= 50 mg/min con ECG/PA continuos; Fosfenitoína US: prescribir exclusivamente en mg PE (50 mg PE/mL)."
+    },
+    {
+      "alert_id": "ALR-MENINGITIS-NO-CT-LP-ANTIBIOTIC-DELAY-AND-LISTERIA-COVERAGE",
+      "category": "time_critical_cns_infection",
+      "profiles": [
+        "tx-acute-bacterial-meningitis-adult"
+      ],
+      "sources": [
+        "ESCMID-2016-MENINGITIS",
+        "NICE-NG240-2024-MENINGITIS"
+      ],
+      "rule_es": "Prohibido retrasar dexametasona + antibióticos IV > 1 h por TC o PL; obligatorio añadir ampicilina 2 g c/4 h en > 50 años, embarazo o inmunodepresión (cefalosporinas NO cubren Listeria)."
+    },
+    {
+      "alert_id": "ALR-AMPICILLIN-RAPID-IV-SEIZURES-AND-SODIUM-LOAD",
+      "category": "neurotoxicity_and_sodium_guard",
+      "profiles": [
+        "tx-acute-bacterial-meningitis-adult"
+      ],
+      "sources": [
+        "CIMA-89095"
+      ],
+      "rule_es": "Ampicilina 2 g IV debe perfundirse en 20–30 min (inyección rápida provoca convulsiones); 66 mg Na+/g (~792 mg Na+/día en pauta de meningitis 12 g/día)."
+    }
+  ]
+}

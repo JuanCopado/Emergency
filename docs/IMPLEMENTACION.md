@@ -1,5 +1,12 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Integración científica PR157: 27 perfiles Gemini · 30/11/2026
+- Recuperados de la carpeta común (16bz…) 5 ZIP y 2 MD; tamaños y SHA-256 coinciden con el registro de Gemini; 16/16 y 8/8 ficheros por manifiesto verificados. El ZIP P0 coincide byte a byte con lo ya integrado (sin repetir trabajo).
+- Los 16 perfiles P1 (gota, HDA, anafilaxia, CAD/SHH, sepsis, ictus, estatus, meningitis, hiperpotasemia, SCASEST, HIC/HSA, crisis suprarrenal, hiponatremia, paracetamol/opioides, arritmias, politrauma) con sus matrices de alta, alertas y adaptadores entran como solo revisión (`profile-candidates-p1-batch1..4`, hashes fijados en los prep): 0 problemas estructurales, 0 teléfonos fijos, 0 calculadoras desconocidas, INTL-03..07 sin hallazgos; ninguno listo para activar. Revisión: `closure_review.p1_batches_report()`.
+- Bloqueos residuales: INTL-01 (menos de dos familias emisoras en la matriz) en gota, CAD/SHH, sepsis, ictus, estatus y crisis suprarrenal; INTL-02 en ictus; potasio en CAD/SHH (10–40 mEq/h con K+ < 3,5 frente a 10 mmol/h de ADA 2024 leído); pauta PT de colchicina no decidida (bloqueo aprobado intacto; una posible decisión material registrada por Gemini).
+- Adaptadores nacionales: derivación ampliada a los perfiles P1 (ES, PT, UE/EEE). Cobertura: 51 módulos sin protocolo (antes 60), 28 con candidato de revisión.
+- `GEMINI.md`: adenda de almacenamiento incorporada; `CLAUDE.md`/`AGENTS.md`: carpeta común autorizada 16bz… y obligación de depósito de entregables de Claude Code con SHA-256.
+
 ## Entrega Gemini «4 discrepancias v4» y ampliación del recorrido · 30/11/2026
 - Paquete 08:05 UTC (JSON + 5 ficheros): trae versiones antiguas (NAC v3, cólico v2, FA v2, registro v2, 7 decisiones v2). No se importa: las cuatro correcciones ya están en NAC v4, cólico v5, FA v3 y en el resolvedor de levofloxacino (`< 10 mL/min` → 125 mg/24 h en ambas pautas). Verificado y blindado con `tests/test_gemini_v4_discrepancies.py` (casos CAP-BND-02/03/04 reproducidos); las 7 decisiones coinciden con las ya consignadas, sin abiertas.
 - Recorrido de revisión ampliado a los resolvedores de decisiones aprobadas: TNK ≥75 años (mitad de dosis con discrepancia de ficha), estrato de enoxaparina, levofloxacino, adrenalina nebulizada en crup grave y colchicina (el bloqueo PT aprobado se mantiene: sin pauta portuguesa). Aislamiento actualizado (herramienta de revisión, ninguna ruta la llama).

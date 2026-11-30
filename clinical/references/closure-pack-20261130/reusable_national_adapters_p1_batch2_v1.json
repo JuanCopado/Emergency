@@ -1,0 +1,100 @@
+{
+  "schema": "emergency.reusable-national-pharmacological-adapter-contracts.p1-batch2.v1",
+  "generated_utc": "2026-11-30T20:42:00Z",
+  "pr_reference": "PR157 (P1 Batch 2 International Adaptation)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "architecture_invariants": {
+    "country_separated_from_ui_language": true,
+    "selectable_countries_territories_preserved": 249,
+    "protocol_duplication_by_country_prohibited": true,
+    "cross_country_smpc_extrapolation_allowed": false
+  },
+  "reusable_molecule_contracts": {
+    "norepinephrine_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Noradrenalina Normon (CIMA 70000) / B. Braun (62002) 0,5 mg/mL base = 1 mg/mL bitartrato (5 mg base / 10 mL)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Levophed 1 mg/mL base (4 mg/4 mL base)"
+      }
+    },
+    "vancomycin_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Vancomicina Pfizer (CIMA 73785) / Normon (85651) 1000 mg (<= 10 mg/min)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Vancomycin HCl for Injection (<= 10 mg/min, AUC TDM)"
+      }
+    },
+    "tenecteplase_ais_25mg": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Metalyse 25 mg / 5.000 U (EMA EU/1/00/169, 0,25 mg/kg max 25 mg)"
+      },
+      "PT": {
+        "status": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "product": "Metalyse 25 mg / 5.000 U (EMA EU/1/00/169, 0,25 mg/kg max 25 mg)"
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "TNKase 25 mg vial (BLA 103909, FDA AIS approval March 2025, 0.25 mg/kg max 25 mg)"
+      }
+    },
+    "levetiracetam_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Levetiracetam 100 mg/mL (CIMA 76285/75531/81586, 500 mg/5 mL)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Levetiracetam Injection 100 mg/mL (Keppra IV reference)"
+      }
+    },
+    "valproate_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Depakine 400 mg (CIMA 60352) / Altan 400 mg (CIMA 68033)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Valproate Sodium Injection 100 mg/mL (Depacon reference)"
+      }
+    },
+    "ampicillin_iv_cns": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Ampicilina Antibiotice 1 g (CIMA 89095: 2 g q4h over 20–30 min, 66 mg Na+/g)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Ampicillin Sodium for Injection (2 g IV q4h)"
+      }
+    }
+  }
+}

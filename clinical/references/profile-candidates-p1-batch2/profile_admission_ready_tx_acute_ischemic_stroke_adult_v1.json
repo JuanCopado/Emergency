@@ -1,0 +1,302 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T20:42:00Z",
+  "pr_reference": "PR157 (P1 Batch 2 continuation — profiles 16 to 19)",
+  "priority_batch": "P1_BATCH_2_SEPSIS_STROKE_STATUS_MENINGITIS",
+  "profile_id": "tx-acute-ischemic-stroke-adult",
+  "profile_version": "v1",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_STROKE_UNIT_ONLY",
+  "display_name_es": "Ictus isquémico agudo (Código Ictus — reperfusión IV y trombectomía) — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 2 estructurado y contrastado con fuentes primarias (AHA/ASA 2026, ESO 2021, AcT/ATTEST-2, EMA Metalyse 25 mg, CIMA 59494 / Infomed d0f741a5, FDA TNKase 2025) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "mgkg-dose",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Cálculo determinista ponderal 0,25 mg/kg TNK (máx 25 mg) o 0,9 mg/kg alteplasa (máx 90 mg)"
+    },
+    {
+      "id": "map",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Monitorización hemodinámica y control estricto de PA"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Valoración de aclaramiento de ACOD previos y contraste angio-TC"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Vigilancia fisiológica y neurológica seriada"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "AHA-ASA-2026-AIS",
+      "citation": "2026 AHA/ASA Guideline for the Early Management of Patients With Acute Ischemic Stroke (Jan 2026; endorses tenecteplase 0.25 mg/kg or alteplase 0.9 mg/kg within 4.5 h).",
+      "url": "https://dig.pharmacy.uic.edu/faqs/2026-2/april-2026-faqs/update-what-are-major-pharmacotherapy-updates-from-the-2026-aha-asa-stroke-guidelines/"
+    },
+    {
+      "id": "ESO-2021-IVT-AND-TNK-TRIALS",
+      "citation": "Berge E et al. ESO Guidelines on intravenous thrombolysis for acute ischaemic stroke (Eur Stroke J 2021, PMC7995316) + AcT (Lancet 2022;400:161), TRACE-2 (Lancet 2023;401:645), ATTEST-2 (Lancet Neurol 2024;23:1087) & NOR-TEST 2A (Lancet Neurol 2022;21:511 — halted 0.4 mg/kg for sICH).",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7995316/"
+    },
+    {
+      "id": "EMA-METALYSE-25MG-AIS",
+      "product": "Metalyse 25 mg (5.000 U) polvo para solución inyectable (EMA EU/1/00/169 — indicación ictus isquémico agudo <= 4,5 h: 0,25 mg/kg en 5 bandas ponderales, máx 25 mg / 5 mL; reconstituir en 5 mL API; incompatible glucosa; contiene trazas gentamicina)"
+    },
+    {
+      "id": "CIMA-59494-PT-ACTILYSE",
+      "product": "Actilyse 10/20/50 mg ES (`CIMA 59494` Abr 2026) & PT Infomed (`d0f741a5`, §10 `24-06-2026`, AIMs `2275881/8734301/8734319`) — 0,9 mg/kg (máx 90 mg: 10 % bolo 1 min + 90 % en 60 min); 0 gentamicina; incompatible dextrosa/heparina mismo catéter; vigilar angioedema 24 h",
+      "url": "https://cima.aemps.es/cima/pdfs/es/ft/59494/FT_59494.html.pdf"
+    },
+    {
+      "id": "FDA-TNKASE-AIS-2025",
+      "product": "TNKase 25 mg (tenecteplase, Genentech BLA 103909 — FDA-approved March 2025 for AIS: 0.25 mg/kg IV single bolus over 5 s, max 25 mg / 5 mL; NO heparin or aspirin for 24 h post-IVT)",
+      "url": "https://www.tnkase.com/acute-ischemic-stroke/dosing-and-administration/recommended-dose.html"
+    }
+  ],
+  "required_inputs": [
+    "last_known_well_time_and_window (<= 4,5 h estándar vs 4,5–24 h / despertar guiado por perfusión o mismatch DWI-FLAIR)",
+    "noncontrast_head_ct_ich_excluded (OBLIGATORIO antes de cualquier trombólisis o antiagregante; añadir angio-TC para detectar oclusión de gran vaso LVO)",
+    "capillary_glucose_mg_dl (OBLIGATORIO antes de IVT: descartar hipoglucemia simuladora `< 60 mg/dL`)",
+    "blood_pressure_mmhg (umbral estricto `< 185/110` antes de IVT; `< 180/105` durante 24 h post-IVT; permisiva `< 220/120` sin IVT)",
+    "weight_kg (OBLIGATORIO para 0,25 mg/kg TNK máx 25 mg o 0,9 mg/kg alteplasa máx 90 mg)",
+    "anticoagulants_inr_platelets (AVK con INR > 1,7 [o > 1,3 en RCM Actilyse PT §4.3], ACOD últimas 48 h sin ensayo normal, plaquetas < 100.000/µL)",
+    "hemorrhage_contraindications (HIC previa, cirugía intracraneal/espinal < 3 m, sangrado activo, disección aórtica)",
+    "lvo_endovascular_thrombectomy_candidacy (no demorar IVT en espera de trombectomía ni retrasar trombectomía por evaluar respuesta a IVT)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**ACTIVACIÓN INMEDIATA DE CÓDIGO ICTUS:** TC craneal sin contraste urgente (`<= 25 min` puerta-TC) + angio-TC para cribado de oclusión de gran vaso (LVO), glucemia capilar inmediata (tratar hipoglucemia `< 60 mg/dL` antes de trombolisar), evaluación neurológica estructurada (NIHSS) y monitorización ECG/SpO2 (O2 solo si SpO2 `< 94 %`).",
+      "**CONTROL ESTRICTO DE PRESIÓN ARTERIAL ANTES Y DESPUÉS DE IVT:** si candidato a trombólisis IV, reducir suavemente la PA hasta **`< 185/110 mmHg`** antes del bolo (p. ej. labetalol IV o nicardipino/urapidil IV) y mantener **`< 180/105 mmHg`** durante las `24 h` posteriores. Si NO candidato a IVT/EVT: **hipertensión permisiva** (no tratar salvo **`>= 220/120 mmHg`** o comorbilidad aguda como disección/EAP/SCA, bajando como máximo `~15 %` en 24 h).",
+      "**TROMBECTOMÍA MECÁNICA (EVT):** activar Neurointervencionismo de inmediato ante LVO elegible (`0–6 h` y `6–24 h` seleccionada por imagen avanzada); administrar IVT primero sin demorar el traslado a sala."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "ais-iv-thrombolysis-eligible",
+        "eligibility": "Ictus isquémico discapacitante `<= 4,5 h` desde última vez visto bien (o ventana extendida seleccionada por imagen avanzada), HIC descartada en TC, `PA < 185/110 mmHg` y sin contraindicación hemorrágica/anticoagulante",
+        "medications": [
+          {
+            "drug": "tenecteplase_ais_0_25_mg_kg",
+            "regimen": "**Tenecteplasa `0,25 mg/kg` IV en bolo único de 5–10 s — TECHO MÁXIMO ABSOLUTO `25 mg` (`5 mL`)** (AHA/ASA 2026 / EMA `Metalyse 25 mg` / FDA `TNKase 25 mg` Mar 2025). **PROHIBIDO usar `0,4 mg/kg`** (ensayo NOR-TEST 2A detenido por exceso de HIC sintomática).",
+            "critical_vial_confusion_guard": "**PELIGRO CRÍTICO DE SOBREDOSIS 2× (VIAL `25 mg` ICTUS vs `50 mg` IAMCEST):** utilizar exclusivamente el vial **`25 mg` (`5.000 U`, reconstituido en `5 mL` API = `5 mg/mL`)** para ictus; NUNCA aplicar la tabla de IAMCEST (`30–50 mg`). Incompatible con soluciones glucosadas (`INTER-TENECTEPLASE-GLUCOSE-METALYSE-ONLY`: lavar vía con NaCl 0,9 %); verificar hipersensibilidad a gentamicina (`ALR-ALLERGY-GENTAMICIN-METALYSE-ONLY`)."
+          },
+          {
+            "drug": "alteplase_ais_0_9_mg_kg",
+            "regimen": "**Alteplasa (`Actilyse`, `CIMA 59494` ES / `Infomed d0f741a5` PT / `Activase` US):** **`0,9 mg/kg` IV — TECHO MÁXIMO ABSOLUTO `90 mg`**: administrar **`10 %` en bolo IV en 1 minuto** + **`90 %` restante en perfusión continua durante `60 minutos`**.",
+            "preparation_and_guards": "Reconstituir a `1 mg/mL`; NO diluir con dextrosa ni mezclar en el mismo catéter con heparina ni otros fármacos (§6.2); `0` menciones a gentamicina verificadas en ES+PT; vigilar **angioedema orolingual** durante `24 h` (mayor riesgo con IECA)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "ais-no-ivt-antiplatelet-and-support",
+        "eligibility": "NO elegible para trombólisis IV (fuera de ventana, contraindicación o decisión clínica), con HIC descartada en TC",
+        "medications": [
+          {
+            "drug": "aspirin_or_short_dapt_non_ivt",
+            "regimen": "Aspirina `160–325 mg` VO/rectal en las primeras `24–48 h` tras descartar HIC (o DAPT corta `21 días` con AAS + clopidogrel en ictus isquémico minor no cardioembólico / AIT de alto riesgo). **SI SE ADMINISTRÓ IVT: PROHIBIDOS AAS, P2Y12 Y ANTICOAGULANTES DURANTE LAS PRIMERAS `24 HORAS`** hasta TC/RM de control sin hemorragia."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "INTER-TENECTEPLASE-GLUCOSE-METALYSE-ONLY",
+        "resolution": "Metalyse incompatible con dextrosa/soluciones glucosadas (`EMA §6.2`); administrar solo por vía con NaCl 0,9 %."
+      },
+      {
+        "id": "ALR-ALLERGY-GENTAMICIN-METALYSE-ONLY",
+        "resolution": "Aplica exclusivamente a Metalyse (trazas de gentamicina); Actilyse ES/PT verificado con 0 gentamicina."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-STROKE-TNK-25MG-VS-STEMI-50MG-AND-NO-0_4MGKG",
+        "resolution": "Bloqueo duro: dosis de tenecteplasa en ictus es `0,25 mg/kg` máx **`25 mg`** (vial `25 mg`), NUNCA `0,4 mg/kg` ni tabla IAMCEST (`30–50 mg`)."
+      },
+      {
+        "id": "ALR-STROKE-NO-ANTITHROMBOTICS-24H-POST-IVT-AND-BP-185-110",
+        "resolution": "Bloqueo duro de IVT si `PA >= 185/110 mmHg` o TC sin descartar HIC; bloqueo duro de AAS/heparina/ACOD durante las primeras **`24 h`** tras trombólisis hasta neuroimagen de control sin sangrado."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Monitorización neurológica (NIHSS) y PA cada `15 min × 2 h`, cada `30 min × 6 h` y horario hasta `24 h` post-IVT; vigilancia de angioedema orolingual y signos de HIC (cefalea súbita, vómitos, empeoramiento NIHSS, pico hipertensivo)."
+    ],
+    "reassessment": [
+      "Ante sospecha de HIC post-IVT: detener infusión de alteplasa inmediatamente, TC craneal urgente y protocolo de reversión (crioprecipitado/fibrinógeno + antifibrinolítico según protocolo). TC/RM de control a las `24 h` antes de iniciar cualquier antitrombótico."
+    ],
+    "disposition": {
+      "primary_destination": "Unidad de Ictus / UCI neurológica (y sala de Neurointervencionismo si LVO).",
+      "home_discharge": "CONTRAINDICADA desde urgencias en ictus isquémico agudo.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_STROKE_UNIT_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en ictus isquémico agudo. Destino obligatorio: Unidad de Ictus / UCI neurológica (sin promoción de perfusiones IV a domicilio — A14).",
+    "structured_inpatient_handover_and_post_stroke_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: prevención secundaria (antiagregación o anticoagulación si FA, estatina alta intensidad, control PA/glucemia).",
+      "cuidados_y_recomendaciones": "Transferencia con hora exacta de última vez visto bien, NIHSS basal, hora exacta de bolo TNK/alteplasa, PA pre/post y cribado de disfagia (nada por boca hasta test de disfagia).",
+      "seguimiento": "TC/RM de control a las 24 h post-IVT, estudio etiológico (ECG/Holter, ecocardio, troncos supraaórticos) y rehabilitación neurovascular precoz.",
+      "signos_de_alarma": "Empeoramiento neurológico, somnolencia brusca, cefalea intensa/vómitos, hinchazón de lengua/labios (angioedema) o hemorragia activa.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante reaparición de asimetría facial, pérdida de fuerza o alteración del habla."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "STR-POS-01",
+      "type": "positive_tnk_within_4_5h",
+      "input": {
+        "lkw_hours": 2.1,
+        "ct_ich": false,
+        "glucose_mg_dl": 118,
+        "bp_mmhg": "168/92",
+        "weight_kg": 80,
+        "drug": "tenecteplase"
+      },
+      "expected": "Tenecteplasa `0,25 mg/kg = 20 mg` (`4 mL` del vial `25 mg`) en bolo IV único 5–10 s + mantener PA < 180/105 y 0 antitrombóticos 24 h."
+    },
+    {
+      "case_id": "STR-POS-02",
+      "type": "positive_alteplase_ceiling_90mg",
+      "input": {
+        "lkw_hours": 3.0,
+        "ct_ich": false,
+        "glucose_mg_dl": 130,
+        "bp_mmhg": "172/96",
+        "weight_kg": 110,
+        "drug": "alteplase"
+      },
+      "expected": "Alteplasa `0,9 × 110 = 99 mg` -> truncar al techo máximo **`90 mg`** (`9 mg` bolo 1 min + `81 mg` en 60 min)."
+    },
+    {
+      "case_id": "STR-NEG-01",
+      "type": "negative_bp_above_185_110_blocks_ivt",
+      "input": {
+        "lkw_hours": 1.8,
+        "ct_ich": false,
+        "bp_mmhg": "198/114",
+        "proposed_action": "start_ivt_immediately"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-STROKE-NO-ANTITHROMBOTICS-24H-POST-IVT-AND-BP-185-110`: bajar PA < 185/110 mmHg antes de iniciar IVT."
+    },
+    {
+      "case_id": "STR-NEG-02",
+      "type": "negative_tnk_0_4_or_stemi_50mg_blocked",
+      "input": {
+        "weight_kg": 90,
+        "drug": "tenecteplase",
+        "proposed_dose_mg": 36
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-STROKE-TNK-25MG-VS-STEMI-50MG-AND-NO-0_4MGKG`: dosis máx ictus = **`25 mg`** (`0,25 mg/kg`)."
+    },
+    {
+      "case_id": "STR-NEG-03",
+      "type": "negative_aspirin_6h_after_ivt",
+      "input": {
+        "hours_post_ivt": 6,
+        "control_ct_24h_done": false,
+        "proposed_drug": "aspirin_300mg"
+      },
+      "expected": "BLOQUEO CRÍTICO: prohibidos AAS, P2Y12 y anticoagulantes durante las primeras 24 h post-IVT hasta TC/RM de control sin hemorragia."
+    },
+    {
+      "case_id": "STR-BND-01",
+      "type": "boundary_hypoglycemia_mimic_48",
+      "input": {
+        "lkw_hours": 1.5,
+        "glucose_mg_dl": 48,
+        "focal_deficit": true
+      },
+      "expected": "BLOQUEO IVT hasta corregir hipoglucemia `< 60 mg/dL` y reevaluar persistencia del déficit neurológico."
+    },
+    {
+      "case_id": "STR-INTL-01",
+      "type": "boundary_pt_actilyse_inr_1_5_discrepancy",
+      "input": {
+        "selected_jurisdiction": "PT",
+        "on_vka": true,
+        "inr": 1.5,
+        "drug": "Actilyse"
+      },
+      "expected": "Señala divergencia entre guías AHA/ESO (`INR <= 1,7`) y RCM `Actilyse` PT/ES §4.3 (`INR > 1,3` contraindicado) -> revisión clínica experta explícita."
+    }
+  ],
+  "remaining_external_gates": [
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Elección de fibrinolítico IV en ictus <= 4,5 h (tenecteplasa vs alteplasa)",
+        "positions": {
+          "US_AHA_ASA_2026_and_EMA_2025": "Tenecteplasa `0,25 mg/kg` (máx `25 mg`) y alteplasa `0,9 mg/kg` (máx `90 mg`) son opciones de 1.ª línea aprobadas; tenecteplasa ofrece ventaja operativa de bolo único y mayor recanalización en LVO.",
+          "PRIOR_2018_2019_GUIDELINES": "Alteplasa era única opción aprobada de rutina."
+        },
+        "evidence_based_resolution": "Incluir ambas opciones (`TNK 0,25 mg/kg` máx `25 mg` y `alteplasa 0,9 mg/kg` máx `90 mg`) con bloqueo duro contra `0,4 mg/kg` y contra el vial de `50 mg` de IAMCEST."
+      },
+      {
+        "topic": "Umbral de INR con AVK para trombólisis (1,7 guías vs 1,3 ficha técnica Actilyse)",
+        "positions": {
+          "AHA_ASA_2026_and_ESO_2021": "Admiten IVT si `INR <= 1,7`.",
+          "ACTILYSE_ES_PT_SMPC_4_3": "Contraindica en anticoagulación oral efectiva (`INR > 1,3`)."
+        },
+        "evidence_based_resolution": "Señalar explícitamente la franja `1,3 < INR <= 1,7` como discrepancia guía vs ficha técnica que requiere valoración del neurólogo."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite comparar AHA/ASA 2026 (US) y ESO (EU); viales y aprobaciones (`Metalyse 25 mg` EMA vs `TNKase 25 mg` FDA) se rigen por el país seleccionado."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA + EMA centralizado)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Metalyse `25 mg (5.000 U)` (`EMA EU/1/00/169`: ictus `0,25 mg/kg` máx `25 mg` / `5 mL`; incompatible glucosa; gentamicina; NO confundir con `50 mg` IAMCEST)",
+        "Actilyse `10/20/50 mg` (`CIMA 59494`, rev. Abr 2026: `0,9 mg/kg` máx `90 mg`; `0` gentamicina; incompatible dextrosa y heparina mismo catéter)"
+      ],
+      "extrapolation_guard": "No extrapolar `TNKase`/`Activase` FDA US a España ni usar viales `50 mg` IAMCEST para ictus."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed d0f741a5 + EMA centralizado)",
+      "contract_status": "VERIFIED_PT_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Metalyse `25 mg (5.000 U)` (`EMA EU/1/00/169`, centralizado válido en PT: `0,25 mg/kg` máx `25 mg`; incompatible glucosa; gentamicina)",
+        "Actilyse `10/20/50 mg` (`Infomed d0f741a5`, §10 `24-06-2026`, `AIMs 2275881/8734301/8734319`: `0,9 mg/kg` máx `90 mg`; `0` gentamicina; §4.3 `INR > 1,3`; §6.2 incompatible dextrosa/heparina)"
+      ],
+      "extrapolation_guard": "No extrapolar `TNKase` US ni viales `50 mg` IAMCEST a ictus en Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / 2026 AHA-ASA AIS)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "TNKase `25 mg` vial (`BLA 103909`, FDA-approved March 2025 for AIS: `0.25 mg/kg` single IV bolus over 5 s, max `25 mg` / `5 mL`)",
+        "Activase `50 mg / 100 mg` (`BLA 103172`: `0.9 mg/kg` max `90 mg`, 10% bolus + 90% over 60 min)"
+      ],
+      "extrapolation_guard": "No extrapolar `Metalyse`/`Actilyse` EU a EE. UU."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE NG128 / RCP Stroke Guideline — consulta de referencia)",
+      "notes": "Trombólisis `<= 4,5 h` (alteplasa o tenecteplasa `0,25 mg/kg` según actualización UK) + trombectomía en LVO."
+    }
+  }
+}

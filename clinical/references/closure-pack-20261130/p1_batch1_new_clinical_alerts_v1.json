@@ -1,0 +1,102 @@
+{
+  "schema": "emergency.p1-batch1-new-clinical-alerts-non-duplicated.v1",
+  "generated_utc": "2026-11-30T19:40:00Z",
+  "pr_reference": "PR157 (P1 Batch 1)",
+  "runtime_allowed": false,
+  "new_rule_activations_authorized": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "alerts": [
+    {
+      "alert_id": "ALR-COLCHICINE-CYP3A4-PGP-14D-AND-AGEPHA-EXCLUSION",
+      "category": "contraindication_interaction",
+      "profiles": [
+        "tx-acute-gout-flare-adult"
+      ],
+      "sources": [
+        "CIMA-78947 §§4.3, 4.5",
+        "CIMA-47797",
+        "INFARMED-MEDID-2073",
+        "EMA-EU-1-26-2048-001",
+        "FDA-NDA-022352",
+        "FDA-NDA-215727"
+      ],
+      "rule_es": "Bloqueo duro de colchicina en ClCr < 30 mL/min (ES), IH grave, embarazo/lactancia y durante/hasta 14 días tras inhibidores potentes CYP3A4/P-gp en IR/IH; prohibido usar antidiarreicos ante diarrea por colchicina; excluidas Colquicina AGEPHA 0,5 mg y Lodoco 0,5 mg."
+    },
+    {
+      "alert_id": "ALR-ALLOPURINOL-NO-ACUTE-CHANGE-AND-HLA-B5801",
+      "category": "therapy_continuity",
+      "profiles": [
+        "tx-acute-gout-flare-adult"
+      ],
+      "sources": [
+        "ACR-2020-GOUT"
+      ],
+      "rule_es": "No suspender alopurinol/febuxostat crónico durante un brote agudo; cribado HLA-B*58:01 antes de iniciar alopurinol en poblaciones de riesgo."
+    },
+    {
+      "alert_id": "ALR-UGIB-NO-ROUTINE-TXA-HALT-IT",
+      "category": "avoid_harm",
+      "profiles": [
+        "tx-upper-gi-bleeding-adult"
+      ],
+      "sources": [
+        "ESGE-2021-NVUGIH"
+      ],
+      "rule_es": "No administrar ácido tranexámico de rutina en hemorragia digestiva alta aguda (sin beneficio de mortalidad y mayor riesgo tromboembólico)."
+    },
+    {
+      "alert_id": "ALR-SOMATOSTATIN-RENAL-50PCT-AND-TERLIPRESSIN-ISCHEMIA",
+      "category": "renal_and_ischemia_safety",
+      "profiles": [
+        "tx-upper-gi-bleeding-adult"
+      ],
+      "sources": [
+        "CIMA-63672",
+        "CIMA-69157",
+        "CIMA-72359",
+        "CIMA-61412"
+      ],
+      "rule_es": "Somatostatina IV: reducir al 50 % (1,75 mcg/kg/h) si ClCr <= 30 mL/min y evitar interrupción brusca; Terlipresina IV: contraindicada en embarazo, vigilar isquemia CV/pulmonar e hiponatremia."
+    },
+    {
+      "alert_id": "ALR-ANAPHYLAXIS-NO-UPRIGHT-POSTURE-AND-NO-ADJUNCT-DELAY",
+      "category": "resuscitation_safety",
+      "profiles": [
+        "tx-anaphylaxis-adult-pediatric"
+      ],
+      "sources": [
+        "EAACI-2021-ANAPHYLAXIS",
+        "WAO-2020-ANAPHYLAXIS",
+        "RCUK-2021-ANAPHYLAXIS"
+      ],
+      "rule_es": "Adrenalina IM en muslo como única 1.ª línea; prohibido retrasarla por antihistamínicos o corticoides; prohibido incorporar/poner de pie bruscamente durante hipotensión."
+    },
+    {
+      "alert_id": "ALR-KCL-CONCENTRATE-HIGH-ALERT-NEVER-UNDILUTED",
+      "category": "high_alert_electrolyte",
+      "profiles": [
+        "tx-dka-hhs-adult"
+      ],
+      "sources": [
+        "CIMA-72540",
+        "CIMA-60354",
+        "ADA-EASD-JBDS-2024"
+      ],
+      "rule_es": "KCl concentrado (2 mEq/mL = 15 %) prohibido en bolo o sin diluir; periférica <= 40 mEq/L y <= 10–20 mEq/h; velocidades > 20 mEq/h exigen vía central/alto flujo + ECG continuo."
+    },
+    {
+      "alert_id": "ALR-SGLT2I-EUGLYCEMIC-DKA-AND-INSULIN-VIAL-ONLY",
+      "category": "metabolic_and_route_safety",
+      "profiles": [
+        "tx-dka-hhs-adult"
+      ],
+      "sources": [
+        "ADA-EASD-JBDS-2024",
+        "EMA-ACTRAPID-02230003",
+        "FDA-BLA-018780"
+      ],
+      "rule_es": "Reconocer CAD euglucémica por iSGLT2 (glucosa < 250 mg/dL -> añadir dextrosa precoz + insulina IV y suspender iSGLT2); insulina IV EXCLUSIVAMENTE desde vial 100 UI/mL (nunca FlexPen ni U-500); solapar basal SC 1–2 h antes de retirar bomba IV."
+    }
+  ]
+}

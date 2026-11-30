@@ -1,0 +1,112 @@
+{
+  "schema": "emergency.individualized-discharge-matrix-p1-batch4-4-profiles.v1",
+  "generated_utc": "2026-11-30T21:08:00Z",
+  "pr_reference": "PR157 (P1 Batch 4)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed_in_pr152": false,
+  "last_checked_modified": false,
+  "global_invariants": {
+    "automatic_discharge_allowed": false,
+    "iv_to_home_promotion_allowed": false,
+    "separate_patient_document_linked_to_plan_digest": true,
+    "profiles_covered_count": 4,
+    "outpatient_capable_profiles_count": 1,
+    "inpatient_transfer_only_profiles_count": 3,
+    "hardcoded_emergency_phone_numbers": 0
+  },
+  "profiles": [
+    {
+      "profile_id": "tx-severe-symptomatic-hyponatremia-adult",
+      "profile_file": "profile_admission_ready_tx_severe_symptomatic_hyponatremia_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_ELECTROLYTE_MONITORING_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_ELECTROLYTE_MONITORING_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en hiponatremia grave sintomática. Destino obligatorio: UCI / ingreso monitorizado (A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: retirada documentada de fármacos culpables (tiazidas/ISRS) y pauta de restricción hídrica o tratamiento etiológico.",
+          "cuidados_y_recomendaciones": "Transferencia con Na+ basal, hora y volumen exacto de bolos de NaCl 3 %, diuresis horaria, techo máximo de Na+ permitido a las 24 h y si se administró desmopresina.",
+          "seguimiento": "Control analítico estrecho de Na+ tras el alta hospitalaria con Medicina Interna / Nefrología / Endocrinología.",
+          "signos_de_alarma": "Somnolencia, confusión, náuseas/vómitos, convulsiones, o debilidad/disartria tardía (sospecha ODS días después).",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante confusión, vómitos persistentes, dificultad para hablar/tragar o convulsiones."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-acetaminophen-and-opioid-overdose-adult",
+      "profile_file": "profile_admission_ready_tx_acetaminophen_and_opioid_overdose_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_TOX_OBSERVATION_AND_PSYCH_EVAL_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_TOX_OBSERVATION_AND_PSYCH_EVAL_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta directa desde Urgencias NO aplicable durante intoxicación activa por paracetamol en curso de NAC ni antes de observación segura post-naloxona y valoración psiquiátrica si hubo intención autolítica (A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa durante perfusión de NAC/naloxona. Al alta hospitalaria posterior tras resolución: prescripción de kit de naloxona de rescate comunitaria (`Nyxoid`/`Narcan`) en riesgo de sobredosis por opioides y derivación a adicciones/Psiquiatría.",
+          "cuidados_y_recomendaciones": "Transferencia con hora exacta estimada de ingesta, dosis en mg/kg, nivel de paracetamol a >= 4 h, esquema de NAC en curso (21 h vs 12 h SNAP) y hora de última dosis de naloxona.",
+          "seguimiento": "Control de transaminasas/INR antes de finalizar NAC; seguimiento en Salud Mental / Unidad de Conductas Adictivas.",
+          "signos_de_alarma": "Dolor en hipocondrio derecho, vómitos persistentes, ictericia, confusión/somnolencia progresiva o respiración lenta/superficial.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante reaparición de somnolencia, respiración lenta, vómitos intensos o coloración amarillenta de piel/ojos."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-bradyarrhythmia-and-tachyarrhythmia-adult",
+      "profile_file": "profile_admission_ready_tx_bradyarrhythmia_and_tachyarrhythmia_adult_v1.json",
+      "discharge_template_id": "disch-resolved-uncomplicated-svt-adult",
+      "direct_ed_discharge_allowed": true,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "disch-resolved-uncomplicated-svt-adult",
+        "tratamiento_domiciliario": [
+          "Solo aplicable tras TSV regular de QRS estrecho revertida completamente y sin datos de riesgo: continuar la medicación pautada en el plan validado sin modificar dosis por cuenta propia.",
+          "Evitar estimulantes (bebidas energéticas, exceso de cafeína, descongestionantes con pseudoefedrina/fenilefrina, alcohol excesivo o tóxicos)."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Aprender y practicar únicamente si su médico se la indicó la maniobra vagal enseñada (Valsalva modificada) ante episodios breves bien tolerados."
+        ],
+        "seguimiento": [
+          "Cita en consulta de **Cardiología / Arritmias** con copia del ECG durante la taquicardia y del ECG en ritmo sinusal para valorar estudio electrofisiológico / ablación."
+        ],
+        "signos_de_alarma": [
+          "Palpitaciones muy rápidas persistentes (`> 15–20 min`) que no ceden en reposo.",
+          "Dolor u opresión en el pecho, falta de aire, mareo intenso o pérdida de conocimiento (síncope)."
+        ],
+        "criterios_de_reconsulta": [
+          "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales si reaparecen palpitaciones acompañadas de mareo, dolor torácico, falta de aire o síncope."
+        ]
+      }
+    },
+    {
+      "profile_id": "tx-major-trauma-hemorrhagic-shock-adult",
+      "profile_file": "profile_admission_ready_tx_major_trauma_hemorrhagic_shock_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_TRAUMA_SURGERY_OR_ICU_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_TRAUMA_SURGERY_OR_ICU_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en politrauma grave o shock hemorrágico. Destino obligatorio: Quirófano / Radiología Intervencionista / UCI Trauma (A14).",
+        "structured_inpatient_handover_and_post_trauma_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias.",
+          "cuidados_y_recomendaciones": "Transferencia con hora exacta del trauma, hora de aplicación de torniquete/cinturón pélvico, hora de carga TXA (`1 g`), recuento exacto de hemoderivados/fibrinógeno/calcio, temperatura y resultado de eFAST/TC.",
+          "seguimiento": "Reevaluación terciaria completa en UCI/planta (lesiones inadvertidas) y profilaxis antitrombótica mecánica/farmacológica en cuanto se asegure hemostasia (Rossaint 2023).",
+          "signos_de_alarma": "Reaparición de hipotensión, acidosis/lactato en ascenso, hipotermia `< 36 °C`, hipocalcemia o síndrome compartimental.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante dolor progresivo, dificultad respiratoria, fiebre, mareo o signos de trombosis."
+        }
+      }
+    }
+  ]
+}

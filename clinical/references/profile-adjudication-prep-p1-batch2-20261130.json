@@ -1,0 +1,92 @@
+{
+  "schema": "emergency.p1-batch2-profile-adjudication-prep.pr157.v1",
+  "generated_utc": "2026-11-30T20:42:00Z",
+  "pr_reference": "PR157 (incremental Gemini delivery — P1 Batch 2: profiles 16 to 19)",
+  "status": "REVIEW_ONLY_NOT_ADMITTED",
+  "runtime_enabled": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "self_review_disclosure": "Paquete P1 Lote 2 (4 emergencias tiempo-dependientes) elaborado por Gemini con fuentes primarias; NO constituye validación clínica independiente humana ni autoriza activación runtime.",
+  "profiles": [
+    {
+      "profile_id": "tx-sepsis-septic-shock-adult",
+      "file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v1.json",
+      "sha256": "abcf3d0648e88e83b103799aab2e3b338e9668b48b2683dc37e6aaf4c99e90a7",
+      "bytes": 20479,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "cockcroft-gault",
+        "kdigo-aki",
+        "map",
+        "mcgkgmin-to-mlh",
+        "news2",
+        "pao2-fio2",
+        "shock-index-formula",
+        "sofa",
+        "sofa-2"
+      ]
+    },
+    {
+      "profile_id": "tx-acute-ischemic-stroke-adult",
+      "file": "profile_admission_ready_tx_acute_ischemic_stroke_adult_v1.json",
+      "sha256": "b1e899fd3931c8464d7aaf1f0c138cc00e3a5d71ac9400903fa581436d543259",
+      "bytes": 18828,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "cockcroft-gault",
+        "map",
+        "mgkg-dose",
+        "news2"
+      ]
+    },
+    {
+      "profile_id": "tx-status-epilepticus-adult-pediatric",
+      "file": "profile_admission_ready_tx_status_epilepticus_adult_pediatric_v1.json",
+      "sha256": "6fa2315d9505a5f663333c89b8c84a9ee100f399e4698645baafb8f4f97a34c5",
+      "bytes": 20984,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "cockcroft-gault",
+        "mgkg-dose",
+        "news2",
+        "pews",
+        "qtc-fridericia"
+      ]
+    },
+    {
+      "profile_id": "tx-acute-bacterial-meningitis-adult",
+      "file": "profile_admission_ready_tx_acute_bacterial_meningitis_adult_v1.json",
+      "sha256": "74b3ada437d1b4648a30c28eac37cb6298c5f33019137df32ad15305c08714e5",
+      "bytes": 19553,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "cockcroft-gault",
+        "kdigo-aki",
+        "mgkg-dose",
+        "news2",
+        "sofa"
+      ]
+    }
+  ]
+}

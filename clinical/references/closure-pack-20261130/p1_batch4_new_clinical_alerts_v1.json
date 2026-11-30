@@ -1,0 +1,85 @@
+{
+  "schema": "emergency.p1-batch4-new-clinical-alerts-non-duplicated.v1",
+  "generated_utc": "2026-11-30T21:08:00Z",
+  "pr_reference": "PR157 (P1 Batch 4)",
+  "runtime_allowed": false,
+  "new_rule_activations_authorized": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "alerts": [
+    {
+      "alert_id": "ALR-NACL-20PCT-NEVER-UNDILUTED-AND-ODS-LIMIT",
+      "category": "electrolyte_high_alert_and_ods",
+      "profiles": [
+        "tx-severe-symptomatic-hyponatremia-adult"
+      ],
+      "sources": [
+        "ESE-ERA-ESICM-2014",
+        "CIMA-61136",
+        "CIMA-63865"
+      ],
+      "rule_es": "PROHIBIDO inyectar NaCl 20 % sin diluir; limitar ascenso de Na+ a <= 10 mEq/L/24 h (<= 8 mEq/L/24 h en alto riesgo ODS) usando SG 5 % y desmopresina si acuaresis/sobrecorrección."
+    },
+    {
+      "alert_id": "ALR-ACETAMINOPHEN-NOMOGRAM-4H-VALIDITY-AND-NAC-STOPPING-CRITERIA",
+      "category": "toxicology_nomogram_and_stopping_guard",
+      "profiles": [
+        "tx-acetaminophen-and-opioid-overdose-adult"
+      ],
+      "sources": [
+        "DART-2023",
+        "CIMA-61820"
+      ],
+      "rule_es": "Nomograma de Rumack-Matthew válido solo en ingesta aguda única IR >= 4 h; prohibido suspender NAC sin paracetamol indetectable, ALT estable/en descenso e INR seguro; techo ponderal 100–110 kg."
+    },
+    {
+      "alert_id": "ALR-NALOXONE-SHORT-HALF-LIFE-REBOUND",
+      "category": "resedation_respiratory_guard",
+      "profiles": [
+        "tx-acetaminophen-and-opioid-overdose-adult"
+      ],
+      "sources": [
+        "CIMA-69374",
+        "EMA-NYXOID"
+      ],
+      "rule_es": "Ventilar primero si apnea; titular naloxona 0,04–0,4 mg IV en dependientes; observación obligatoria >= 2–4 h (12–24 h en metadona/opioides prolongados) por rebote respiratorio."
+    },
+    {
+      "alert_id": "ALR-WIDE-COMPLEX-NO-VERAPAMIL-AND-ADENOSINE-ASTHMA",
+      "category": "arrhythmia_harm_prevention",
+      "profiles": [
+        "tx-bradyarrhythmia-and-tachyarrhythmia-adult"
+      ],
+      "sources": [
+        "ESC-2019-SVT",
+        "ESC-2022-VA-SCD",
+        "CIMA-59762"
+      ],
+      "rule_es": "PROHIBIDO verapamilo/diltiazem en taquicardia regular de QRS ancho no filiada; PROHIBIDA adenosina en broncoespasmo activo grave y en FA preexcitada irregular (WPW)."
+    },
+    {
+      "alert_id": "ALR-TRAUMA-TXA-3H-WINDOW-HARD-STOP",
+      "category": "time_window_mortality_guard",
+      "profiles": [
+        "tx-major-trauma-hemorrhagic-shock-adult"
+      ],
+      "sources": [
+        "EUROPEAN-TRAUMA-BLEEDING-2023",
+        "CRASH-2",
+        "CIMA-49708"
+      ],
+      "rule_es": "Iniciar ácido tranexámico 1 g en 10 min + 1 g en 8 h SOLO dentro de <= 3 h del traumatismo (bloqueo > 3 h salvo hiperfibrinólisis demostrada en ROTEM/TEG); no mezclar con sangre."
+    },
+    {
+      "alert_id": "ALR-TRAUMA-NO-PERMISSIVE-HYPOTENSION-IN-SEVERE-TBI",
+      "category": "neurotrauma_perfusion_guard",
+      "profiles": [
+        "tx-major-trauma-hemorrhagic-shock-adult"
+      ],
+      "sources": [
+        "EUROPEAN-TRAUMA-BLEEDING-2023"
+      ],
+      "rule_es": "Hipotensión permisiva (PAS 80–90 mmHg) está contraindicada en TCE grave (GCS <= 8): mantener PAM >= 80 mmHg (PAS >= 100–110 mmHg)."
+    }
+  ]
+}

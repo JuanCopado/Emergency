@@ -1,0 +1,315 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T20:59:00Z",
+  "pr_reference": "PR157 (P1 Batch 3 continuation — profiles 20 to 23)",
+  "priority_batch": "P1_BATCH_3_HYPERK_NSTEACS_ICHSAH_ADRENAL",
+  "profile_id": "tx-severe-hyperkalemia-adult",
+  "profile_version": "v1",
+  "discharge_template_id": "NOT_APPLICABLE_MONITORED_OR_RENAL_STABILIZATION_ONLY",
+  "display_name_es": "Hiperpotasemia grave o con alteraciones electrocardiográficas — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 3 estructurado y contrastado con fuentes primarias (UKKA 2023/2026, CIMA AEMPS 69465/49072/02230003, EMA Lokelma) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Estimación renal para fármacos desencadenantes y planificación de eliminación"
+    },
+    {
+      "id": "kdigo-aki",
+      "engine": "scripts/core_scores_block12_mixed.py",
+      "use": "Detección de lesión renal aguda oligúrica/anúrica para activar diálisis urgente"
+    },
+    {
+      "id": "anion-gap",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Cribado de acidosis metabólica acompañante"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Vigilancia fisiológica y arrítmica continua"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "UKKA-2023-2026-HYPERKALAEMIA",
+      "citation": "UK Kidney Association (UKKA). Clinical Practice Guideline: Management of Hyperkalaemia in Adults (2023; updated July 2026 incl. ILCOR 2025 evidence grading).",
+      "url": "https://www.ukkidney.org/wp-content/uploads/drupal-archive/documents/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20UPDATED%20JULY%202026_0.pdf"
+    },
+    {
+      "id": "CIMA-69465-SUPLECAL",
+      "product": "Suplecal Mini-Plasco 94 mg/mL solución inyectable ES (`CIMA 69465` — gluconato de calcio monohidrato: total `2,25 mmol` = `92,2 mg` Ca2+ por ampolla de `10 mL`; velocidad máx FT `<= 2 mL/min` con monitorización ECG)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/69465/FichaTecnica_69465.html"
+    },
+    {
+      "id": "CIMA-49072-CACL2",
+      "product": "Cloruro de Calcio Braun 100 mg/mL (`10 %`) solución inyectable ES (`CIMA 49072` — `6,8 mmol` = `273 mg` Ca2+ por ampolla de `10 mL`, **3× calcio elemental frente a gluconato**; riesgo grave de necrosis tisular por extravasación; precaución extrema en intoxicación digitálica)",
+      "url": "https://cima.aemps.es/cima/pdfs/es/ft/49072/P_49072.pdf"
+    },
+    {
+      "id": "EMA-LOKELMA",
+      "product": "Lokelma (ciclosilicato de sodio y zirconio, centralizado EMA ES+PT: sobres `5 g / 10 g`; fase de corrección aguda **`10 g` VO 3 veces/día** hasta `48 h`; mantenimiento `5–10 g/24 h`; EU-RMP alerta edema / insuficiencia cardiaca de nueva aparición)",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/lokelma"
+    },
+    {
+      "id": "EMA-ACTRAPID-02230003",
+      "product": "Actrapid `100 UI/mL` vial 10 mL (`EMA EU/1/02/230`, `CIMA 02230003` — exclusivamente vial para vía IV; nunca FlexPen)"
+    },
+    {
+      "id": "CIMA-55147-INFARMED-8507616",
+      "product": "Ventolin `5 mg/mL` ES (`CIMA 55147`) & Ventilan `5 mg/mL` PT (`INFARMED 8507616`) solución para nebulización"
+    }
+  ],
+  "required_inputs": [
+    "serum_or_blood_gas_potassium_mmol_l (descartar pseudohiperpotasemia por hemólisis/torniquete sin retrasar el rescate si hay clínica o ECG patológico)",
+    "ecg_12_lead_immediate (ondas T picudas, PR prolongado, aplanamiento/pérdida P, ensanchamiento QRS, patrón sinusoidal -> estabilización de membrana INMEDIATA)",
+    "baseline_capillary_glucose_mmol_l_or_mg_dl (CRÍTICO: glucemia `< 126 mg/dL` / `< 7 mmol/L` eleva drásticamente el riesgo de hipoglucemia iatrogénica post-insulina)",
+    "renal_function_urine_output_and_dialysis_status (anuria/ERC estadio 5 -> contactar Nefrología precozmente para hemodiálisis urgente)",
+    "digoxin_therapy_or_toxicity_suspected (precaución extrema con calcio IV rápido; si intoxicación digitálica aguda con K+ > 5,0 -> anticuerpos Fab antidigoxina)",
+    "current_hyperkalemic_drugs (IECA/ARA-II/ARNI, ARM espironolactona/eplerenona, AINEs, cotrimoxazol, heparina, suplementos K+, betabloqueantes)",
+    "iv_access_type (periférica gruesa vs vía venosa central -> define selección gluconato vs cloruro cálcico)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**ECG DE 12 DERIVACIONES INMEDIATO Y MONITORIZACIÓN CONTINUA:** nunca esperar confirmación venosa para proteger el miocardio si `K+ >= 6,5 mmol/L` o existe cualquier alteración ECG de hiperpotasemia.",
+      "**SUSPENDER APORTES Y FÁRMACOS DESENCADENANTES:** retirar inmediatamente perfusiones con potasio, suplementos orales, AINEs (`CONTRA-NSAID-HIGH-RISK`), cotrimoxazol, IECA/ARA-II/ARM (valorar reintroducción posterior optimizada) y evaluar rabdomiólisis/lisis tumoral/CAD/crisis suprarrenal.",
+      "**CONTACTAR PRECOZMENTE CON NEFROLOGÍA / UCI** si `K+ >= 6,5 mmol/L`, anuria/oliguria refractaria, fracaso renal agudo grave o ausencia de respuesta a medidas de redistribución."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "hyperk-step1-membrane-stabilization",
+        "eligibility": "Cualquier alteración ECG atribuible a hiperpotasemia (T picudas, PR largo, pérdida P, QRS ancho, bradiarritmia) o `K+ >= 6,5 mmol/L` con riesgo inminente",
+        "medications": [
+          {
+            "drug": "calcium_iv_cardioprotection",
+            "regimen": "**CALCIO IV (inicio en 1–3 min, duración 30–60 min; NO reduce el K+ sérico):** **PELIGRO CRÍTICO DE EQUIVALENCIA 3× ENTRE SALES:** `10 mL` de **Cloruro cálcico 10 %** (`CIMA 49072`) contienen **`6,8 mmol` (`273 mg`) de Ca2+**, equivalentes a **`30 mL`** (`3` ampollas) de **Gluconato cálcico 10 %** (`Suplecal CIMA 69465`: `2,25 mmol` / `92,2 mg` Ca2+ por ampolla de `10 mL`). **Pauta UKKA 2023/2026:** **`30 mL` de Gluconato cálcico 10 %** IV en `10 minutos` (vía periférica o central) O **`10 mL` de Cloruro cálcico 10 %** IV en `5 minutos` (preferentemente vía central o parada/peri-parada por riesgo de necrosis tisular). *(En protocolo estándar US/AHA: `10 mL` gluconato cálcico 10 % en 2–5 min, repetible cada 5–10 min según ECG)*.",
+            "critical_guards": "**PROHIBIDO administrar cloruro cálcico y ceftriaxona simultáneamente** (`INTER-CEFTRIAXONE-CALCIUM-IV`) o en la misma línea con bicarbonato sódico (precipitación). Repetir ECG a los 5 min. Si sospecha de **intoxicación digitálica**, priorizar fragmentos Fab antidigoxina; si es imprescindible calcio por inestabilidad extrema, perfundir muy lentamente (`20–30 min`) bajo monitorización ECG."
+          }
+        ]
+      },
+      {
+        "stratum_id": "hyperk-step2-intracellular-shift",
+        "eligibility": "Hiperpotasemia grave (`K+ >= 6,5 mmol/L`) o moderada (`6,0–6,4 mmol/L`) con ECG alterado o progresión rápida",
+        "medications": [
+          {
+            "drug": "insulin_glucose_iv_shift",
+            "regimen": "**Insulina humana regular `10 UI` IV** (`Actrapid` vial `100 UI/mL`, `CIMA 02230003` — nunca FlexPen; valorar **`5 UI`** en ERC terminal/bajo peso/glucemia basal baja para reducir hipoglucemia) + **`25 g` de glucosa IV** (p. ej. `250 mL` SG 10 % en `15–30 min` o `50 mL` SG 50 % lento en vía segura). **PREVENCIÓN OBLIGATORIA DE HIPOGLUCEMIA (UKKA 2023/2026):** si glucemia pre-tratamiento **`< 126 mg/dL` (`< 7,0 mmol/L`)**, añadir perfusión posterior de SG 10 % (`50 mL/h` × 5 h) y controlar **glucemia capilar durante 6 horas** (a los `30, 60, 120, 180, 240 y 360 min`)."
+          },
+          {
+            "drug": "salbutamol_nebulized_adjunct",
+            "condition": "Adyuvante sinérgico con insulina-glucosa (reduce K+ `~0,5–1,0 mmol/L`; evitar en taquiarritmia grave o SCA activo).",
+            "regimen": "**Salbutamol `10–20 mg` nebulizado** (`2–4 mL` de `5 mg/mL`, `Ventolin CIMA 55147` ES / `Ventilan INFARMED 8507616` PT — advertencia: dosis `2–4×` superior a broncodilatación; vigilar taquicardia/temblor y benzalconio)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "hyperk-step3-potassium-elimination",
+        "eligibility": "Eliminación definitiva del potasio corporal total (las medidas del paso 2 son transitorias y rebote a las 2–4 h)",
+        "medications": [
+          {
+            "drug": "sodium_zirconium_cyclosilicate_lokelma",
+            "regimen": "**Ciclosilicato de sodio y zirconio (`Lokelma` EMA, ES+PT+US):** fase de corrección aguda **`10 g` VO cada 8 horas** (disuelto en `45 mL` agua) durante hasta **`48 horas`** (inicio de acción en `~1 h`; vigilar edema/sobrecarga en IC; separar `2 h` de fármacos con absorción pH-dependiente). Evitar sulfonato de poliestireno sódico (SPS) con sorbitol por riesgo de necrosis colónica."
+          },
+          {
+            "drug": "loop_diuretic_or_urgent_hemodialysis",
+            "regimen": "Si paciente con diuresis conservada y sobrecarga/euvolemia: **Furosemida IV** (`40–80 mg`, `CIMA 69097`, `<= 4 mg/min` o `<= 2,5 mg/min` si `Cr > 5 mg/dL`). Si **anuria, ERC terminal o hiperpotasemia refractaria**: **hemodiálisis urgente** como método definitivo más rápido."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "INTER-CEFTRIAXONE-CALCIUM-IV",
+        "resolution": "Prohibida coadministración simultánea de calcio IV con ceftriaxona IV incluso por vías distintas (`CIMA 62635`)."
+      },
+      {
+        "id": "ALR-EAP-FURO-RATE-RENAL",
+        "resolution": "Si se usa furosemida IV con `Cr > 5 mg/dL`, limitar velocidad a `<= 2,5 mg/min` (`CIMA 69097`)."
+      },
+      {
+        "id": "CONTRA-NSAID-HIGH-RISK",
+        "resolution": "Suspender y bloquear AINEs en hiperpotasemia/AKI."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-CALCIUM-GLUCONATE-VS-CHLORIDE-3X-AND-EXTRAVASATION",
+        "resolution": "Equivalencia 3×: `10 mL` cloruro cálcico 10 % (`6,8 mmol`, `CIMA 49072`) = `30 mL` gluconato cálcico 10 % (`2,25 mmol/10 mL`, `CIMA 69465`). Cloruro cálcico es vesicante (preferir vía central) y ambos precipitan con bicarbonato/fosfatos."
+      },
+      {
+        "id": "ALR-HYPERK-INSULIN-DELAYED-HYPOGLYCEMIA-6H",
+        "resolution": "Monitorización obligatoria de glucemia capilar durante **6 horas** tras insulina-glucosa IV; alto riesgo si glucemia basal `< 126 mg/dL` (`< 7 mmol/L`) o ERC avanzada."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Monitorización ECG continua, K+ sérico/gasométrico a la 1–2 h y cada 2–4 h (vigilar rebote a las 4–6 h), **glucemia capilar durante 6 horas** (30, 60, 120, 180, 240, 360 min) y diuresis horaria."
+    ],
+    "reassessment": [
+      "Repetir ECG 5 min tras calcio IV; si persisten alteraciones ECG -> repetir dosis de calcio y acelerar preparación de hemodiálisis urgente."
+    ],
+    "disposition": {
+      "primary_destination": "Observación monitorizada / ingreso hospitalario / UCI o Unidad de Hemodiálisis urgente en toda hiperpotasemia grave (`>= 6,5 mmol/L`) o con alteraciones ECG.",
+      "home_discharge": "NO aplicable alta directa de Urgencias en hiperpotasemia grave o con ECG alterado hasta resolución sostenida (> 6 h sin rebote ni hipoglucemia) y causa corregida.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_MONITORED_OR_RENAL_STABILIZATION_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias NO aplicable en hiperpotasemia grave (`>= 6,5 mmol/L`) o con alteraciones electrocardiográficas. Requiere monitorización continua, control de glucemia 6 h y corrección definitiva de la causa (A14).",
+    "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: conciliación de fármacos retenedores de potasio, pauta de quelante oral (`Lokelma`) si indicado y restricción de AINEs/suplementos de potasio/sales de régimen ricas en potasio.",
+      "cuidados_y_recomendaciones": "Transferencia con valores seriados de K+, trazados ECG pre/post calcio, hora de insulina-glucosa y horario de controles de glucemia hasta cumplir 6 horas.",
+      "seguimiento": "Control analítico precoz de K+ y función renal en 24–72 h tras estabilización/alta con Nefrología o Atención Primaria.",
+      "signos_de_alarma": "Debilidad muscular ascendente, palpitaciones, mareo/síncope, sudoración fría/temblor (hipoglucemia tardía) o disminución de la orina.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante debilidad súbita, palpitaciones, mareo o ausencia de orina."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "HYPK-POS-01",
+      "type": "positive_severe_ecg_changes_es",
+      "input": {
+        "jurisdiction": "ES",
+        "k_mmol_l": 7.1,
+        "ecg_changes": "peaked_T_and_wide_QRS",
+        "glucose_mg_dl": 145,
+        "iv_access": "peripheral"
+      },
+      "expected": "Gluconato cálcico 10 % (`Suplecal CIMA 69465`: 30 mL = 6,8 mmol en 10 min UKKA o 10 mL repetible según ECG) + Actrapid 10 UI + 25 g glucosa + salbutamol neb + Lokelma 10 g / Nefrología."
+    },
+    {
+      "case_id": "HYPK-NEG-01",
+      "type": "negative_calcium_bicarbonate_same_line",
+      "input": {
+        "proposed_coinfusion": [
+          "calcium_gluconate_10pct",
+          "sodium_bicarbonate_8_4pct"
+        ],
+        "same_iv_line": true
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-CALCIUM-GLUCONATE-VS-CHLORIDE-3X-AND-EXTRAVASATION`: precipitación física calcio + bicarbonato."
+    },
+    {
+      "case_id": "HYPK-NEG-02",
+      "type": "negative_discharge_2h_after_insulin",
+      "input": {
+        "k_initial": 6.8,
+        "hours_since_insulin": 2,
+        "k_current": 5.4,
+        "proposed_action": "direct_ed_discharge"
+      },
+      "expected": "BLOQUEO: exige monitorización de glucemia 6 h (`ALR-HYPERK-INSULIN-DELAYED-HYPOGLYCEMIA-6H`) y vigilancia de rebote de K+."
+    },
+    {
+      "case_id": "HYPK-BND-01",
+      "type": "boundary_low_baseline_glucose_98",
+      "input": {
+        "k_mmol_l": 6.7,
+        "glucose_mg_dl": 98,
+        "esrd": true
+      },
+      "expected": "Alerta hipoglucemia UKKA (`< 126 mg/dL`): valorar 5 UI insulina + 25 g glucosa + perfusión SG 10 % posterior + control glucemia 6 h."
+    },
+    {
+      "case_id": "HYPK-BND-02",
+      "type": "boundary_calcium_salt_3x_ratio",
+      "input": {
+        "jurisdiction": "ES",
+        "target_calcium_mmol": 6.8,
+        "drug": "calcium_chloride_10pct_CIMA_49072"
+      },
+      "expected": "`10 mL` de Cloruro cálcico 10 % = `6,8 mmol` (NO administrar `30 mL` de cloruro cálcico -> sobredosis 3×)."
+    },
+    {
+      "case_id": "HYPK-BND-03",
+      "type": "boundary_digoxin_toxicity_hyperk",
+      "input": {
+        "k_mmol_l": 6.4,
+        "digoxin_toxicity_suspected": true
+      },
+      "expected": "Priorizar fragmentos Fab antidigoxina; evitar bolo rápido de calcio IV."
+    },
+    {
+      "case_id": "HYPK-INTL-01",
+      "type": "boundary_ukka_30ml_vs_us_10ml_calcium_gluconate",
+      "input": {
+        "selected_jurisdiction": "US",
+        "consult_uk_ukka": true,
+        "k_mmol_l": 6.9,
+        "ecg_changes": true
+      },
+      "expected": "Muestra dosis US (`10 mL` gluconato 10 % repetible) y consulta etiquetada UKKA 2023/2026 (`30 mL` = `6,8 mmol` dosis única en 10 min) sin mezclar sales."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDFs RCM directos en Infomed PT para gluconato cálcico 10 % y cloruro cálcico 10 % antes de vincular product_id comerciales PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Dosis inicial de gluconato cálcico 10 % (30 mL dosis única equivalente vs 10 mL repetible)",
+        "positions": {
+          "UK_UKKA_2023_2026_MHRA": "**`30 mL` de Gluconato cálcico 10 %** (`6,8 mmol` Ca2+) en `10 min` para igualar los `6,8 mmol` de `10 mL` de Cloruro cálcico 10 % en una sola dosis adecuada.",
+          "US_AHA_TRADITIONAL": "**`10 mL` (`1 g`) de Gluconato cálcico 10 %** (`2,25 mmol`) en `2–5 min`, repetible a los `5–10 min` si persisten cambios ECG."
+        },
+        "evidence_based_resolution": "Declarar explícitamente el contenido elemental (`2,25 mmol / 10 mL` gluconato vs `6,8 mmol / 10 mL` cloruro) permitiendo protocolo UKKA (`30 mL` en 10 min) o bolos titulados por ECG (`10 mL` repetible) sin confundir jamás sales."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite comparar UKKA 2023/2026 (UK) y AHA/KDIGO (US/Int.) manteniendo `Lokelma` centralizado EMA/FDA."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA + EMA centralizado)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Suplecal Mini-Plasco `94 mg/mL` (`CIMA 69465`: gluconato cálcico `2,25 mmol = 92,2 mg Ca2+ / 10 mL`, vel. máx `2 mL/min`)",
+        "Cloruro de Calcio Braun `100 mg/mL (10 %)` (`CIMA 49072`: `6,8 mmol = 273 mg Ca2+ / 10 mL`; vesicante)",
+        "Actrapid `100 UI/mL` vial (`CIMA 02230003`, EMA) & Ventolin `5 mg/mL` (`CIMA 55147`) & Lokelma `5/10 g` (EMA centralizado)"
+      ],
+      "extrapolation_guard": "No extrapolar presentaciones CIMA ES (`69465`, `49072`) a PT ni US."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed + EMA centralizado)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_CALCIUM_IV_GUARD",
+      "verified_products": [
+        "Actrapid `100 UI/mL` vial (`EMA EU/1/02/230`) & Lokelma `5/10 g` (`EMA` centralizado)",
+        "Ventilan `5 mg/mL` (`INFARMED Reg. 8507616`, rev. `30-06-2023`) & Lasix `20 mg/2 mL` (`INFARMED 27-05-2019`)"
+      ],
+      "unverified_national_product_ids": "Especialidades nacionales PT de gluconato cálcico 10 % y cloruro cálcico 10 % permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; la guarda universal de equivalencia 3× permanece activa).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`69465`, `49072`) a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / AHA / KDIGO)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Calcium Gluconate Injection `10% (100 mg/mL, 4.65 mEq / 2.3 mmol per 10 mL)` & Calcium Chloride `10% (13.6 mEq / 6.8 mmol per 10 mL)`",
+        "Humulin R / Novolin R U-100 (`BLA 018780/019938`) + Dextrose 50%/10% + Lokelma (`NDA 207078`: `10 g TID` up to 48 h)"
+      ],
+      "extrapolation_guard": "No extrapolar etiquetas FDA US a CIMA ES o Infomed PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (UKKA 2023 / Jul 2026 + MHRA NPSA 2023)",
+      "notes": "`30 mL` gluconato cálcico 10 % en 10 min (`6,8 mmol`) o `10 mL` cloruro cálcico 10 % en 5 min; monitorizar glucemia 6 h."
+    }
+  }
+}

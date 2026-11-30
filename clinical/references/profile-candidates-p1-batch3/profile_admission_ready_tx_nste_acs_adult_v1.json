@@ -1,0 +1,305 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T20:59:00Z",
+  "pr_reference": "PR157 (P1 Batch 3 continuation — profiles 20 to 23)",
+  "priority_batch": "P1_BATCH_3_HYPERK_NSTEACS_ICHSAH_ADRENAL",
+  "profile_id": "tx-nste-acs-adult",
+  "profile_version": "v1",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_CARDIOLOGY_CORONARY_CARE_ONLY",
+  "display_name_es": "Síndrome coronario agudo sin elevación persistente del ST (SCASEST: IAMSEST y angina inestable) — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 3 estructurado y contrastado con fuentes primarias (ESC 2023 ACS, ACC/AHA 2025 ACS, EMA Arixtra/Inhixa/Efient/Brilique/Plavix, CIMA 51209/62472/56989) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "grace-2",
+      "engine": "scripts/core_scores_block2.py",
+      "use": "Estratificación de riesgo SCASEST (`GRACE > 140` = estrategia invasiva precoz < 24 h)"
+    },
+    {
+      "id": "killip-kimball",
+      "engine": "scripts/core_scores_block7_cardiology.py",
+      "use": "Evaluación de insuficiencia cardiaca aguda"
+    },
+    {
+      "id": "scai-shock",
+      "engine": "scripts/core_scores_block7_cardiology.py",
+      "use": "Detección de shock cardiogénico (Muy Alto Riesgo -> invasiva < 2 h)"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "OBLIGATORIO para cortes renales de fondaparinux (`< 20 mL/min`) y enoxaparina (`< 30` / `< 15 mL/min`)"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ESC-ACS-2023",
+      "citation": "Byrne RA et al. 2023 ESC Guidelines for the management of acute coronary syndromes. Eur Heart J. 2023;44(38):3720-3826.",
+      "doi": "10.1093/eurheartj/ehad191"
+    },
+    {
+      "id": "ACC-AHA-2025-ACS",
+      "citation": "Rao SV, O'Donoghue ML, Ruel M, et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes. Circulation. 2025;151(13):e771-e862.",
+      "doi": "10.1161/CIR.0000000000001309",
+      "pmid": "40014670"
+    },
+    {
+      "id": "EMA-ARIXTRA-2_5MG",
+      "product": "Arixtra `2,5 mg` jeringa precargada (fondaparinux, centralizado EMA ES+PT — indicado en AI/IAMSEST sin indicación de ICP urgente `< 120 min`: `2,5 mg` SC/24 h; contraindicado `CrCl < 20 mL/min`; requiere bolo HNF en sala de Hemodinámica; NO aprobado por FDA en EE. UU. para SCA)"
+    },
+    {
+      "id": "EMA-INHIXA-CIMA-62472",
+      "product": "Inhixa (EMA 16/07/2026) & Clexane (`CIMA 62472`) — `1 mg/kg` SC c/12 h (`1 mg/kg` c/24 h si `CrCl 15–29 mL/min`; contraindicada `< 15 mL/min`)"
+    },
+    {
+      "id": "CIMA-51209",
+      "product": "Inyesprin `900 mg` IV ES (`500 mg` AAS / `5 mL` -> `0,75–2,5 mL` para `75–250 mg` AAS IV)"
+    },
+    {
+      "id": "EMA-EFIENT-BRILIQUE-PLAVIX",
+      "product": "Efient (prasugrel), Brilique (ticagrelor), Plavix (clopidogrel) — Centralizados EMA ES+PT"
+    }
+  ],
+  "required_inputs": [
+    "ecg_12_lead_and_serial_hs_troponin (descartar IAMCEST y equivalentes de oclusión aguda -> `tx-stemi-acute-phase-adult`; identificar **síndrome de Wellens** como SCASEST de muy alto riesgo para coronariografía urgente, SIN fibrinólisis)",
+    "esc_nste_acs_risk_category (Muy Alto Riesgo `< 2 h` | Alto Riesgo `< 24 h` | No Alto Riesgo selectiva)",
+    "planned_invasive_timing_hours (determina prohibición de pretratamiento rutinario con P2Y12 si estrategia invasiva precoz `< 24 h`)",
+    "weight_kg_and_crcl_cockcroft_gault_ml_min (OBLIGATORIO para fondaparinux `< 20`, enoxaparina `< 30/< 15` y prasugrel `< 60 kg`)",
+    "chronic_oral_anticoagulation_and_inr (`CONF-03`)",
+    "bleeding_risk_and_prior_stroke_ich (ictus/AIT previo contraindica prasugrel; HIC previa contraindica ticagrelor)",
+    "hemodynamic_status_sbp_hr_killip_scai_and_spo2"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**CLASIFICACIÓN DE RIESGO Y TIEMPOS DE CORONARIOGRAFÍA (ESC 2023 / ACC-AHA 2025):** (1) **Muy Alto Riesgo -> estrategia invasiva inmediata (`< 2 horas`)**: inestabilidad hemodinámica/shock cardiogénico (`SCAI C–E`), dolor torácico refractario/recurrente, arritmias malignas/parada, complicación mecánica, IC aguda secundaria a SCASEST, o cambios ST-T dinámicos recurrentes (incluido **síndrome de Wellens** o descenso ST `> 1 mm` en `>= 6` derivaciones + ascenso en aVR/V1). (2) **Alto Riesgo -> estrategia invasiva precoz (`< 24 horas`)**: diagnóstico confirmado de IAMSEST (hs-cTn), cambios ST-T dinámicos, elevación transitoria del ST o `GRACE > 140`. **LA FIBRINÓLISIS SISTÉMICA ESTÁ CONTRAINDICADA (Clase III Daño) EN SCASEST.**",
+      "**OXÍGENO Y ANALGESIA ANTIISQUÉMICA:** O2 suplementario SOLO si `SpO2 < 90 %`. Nitratos SL/IV para angina persistente (solo si `PAS > 90–110 mmHg`, sin IAM de VD ni iPDE-5/riociguat `CONTRA-GTN-PDE5-RIOCIGUAT`); betabloqueante oral/IV cauteloso si hipertensión/taquicardia sin IC aguda, shock, BAV ni asma activa (`CIMA 56989`). Iniciar estatina de alta intensidad precozmente."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "nsteacs-antiplatelet-no-routine-p2y12-pretreatment",
+        "eligibility": "Todo SCASEST confirmado o altamente probable sin contraindicación a AAS",
+        "medications": [
+          {
+            "drug": "aspirin_immediate_load",
+            "regimen": "**Ácido acetilsalicílico (AAS):** carga inmediata **`150–300 mg` VO** masticado (`162–325 mg` US) O `75–250 mg` IV si imposibilidad oral (`Inyesprin CIMA 51209` ES: extraer `0,75–2,5 mL` de `5 mL`, nunca el vial entero de `500 mg`), seguido de `75–100 mg/24 h`."
+          },
+          {
+            "drug": "p2y12_timing_guard_esc2023",
+            "regimen": "**PROHIBICIÓN DE PRETRATAMIENTO RUTINARIO CON P2Y12 ORAL (ESC 2023 Clase III A):** en SCASEST con estrategia invasiva precoz planificada (`< 24 h`) y anatomía coronaria desconocida, **NO administrar carga rutinaria de prasugrel, ticagrelor ni clopidogrel en Urgencias** (evita sangrado grave y demora quirúrgica si requiere CABG). Tras definir anatomía en Hemodinámica -> **Prasugrel** (`60 mg`, preferido sobre ticagrelor en ICP según ESC 2023 IIa B; contraindicado si ictus/AIT previo) O **Ticagrelor** (`180 mg`, contraindicado si HIC previa o CYP3A4 potentes `CONF-12`) O **Clopidogrel** (`300–600 mg`, elección si ACO crónica `CONF-03` o alto riesgo hemorrágico). Solo considerar pretratamiento si la coronariografía se demorará `> 24 h` y el riesgo hemorrágico es bajo (ESC 2023 IIb)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "nsteacs-parenteral-anticoagulation",
+        "eligibility": "Anticoagulación parenteral obligatoria desde el diagnóstico en Urgencias (seleccionar UN único agente; **PROHIBIDO cruzar/alternar entre HNF y enoxaparina** — riesgo hemorrágico)",
+        "medications": [
+          {
+            "drug": "fondaparinux_sc_preferred_eu",
+            "condition": "Elección preferente en UE/ES/PT (ESC 2023 Clase I B, menor riesgo hemorrágico) cuando NO se prevé coronariografía inmediata (`< 2 h`) y **`CrCl >= 20 mL/min`**.",
+            "regimen": "**Fondaparinux `2,5 mg` SC cada 24 horas** (`Arixtra 2,5 mg` EMA). **GUARDA OBLIGATORIA EN SALA DE HEMODINÁMICA:** si el paciente va a ICP bajo fondaparinux, administrar un **bolo único adicional de HNF IV (`70–85 UI/kg`)** durante el procedimiento para prevenir trombosis de catéter (ESC 2023 Clase I B). *(Nota: en EE. UU. fondaparinux NO está aprobado por FDA para SCA)*."
+          },
+          {
+            "drug": "enoxaparin_sc_or_ufh_iv",
+            "regimen": "**Enoxaparina (`Inhixa` EMA / `Clexane` `CIMA 62472` / `Lovenox` US):** `1 mg/kg` SC c/12 h si `CrCl >= 30 mL/min`; **`1 mg/kg` SC c/24 h** si `CrCl 15–29 mL/min`; **NO recomendada si `< 15 mL/min`**. **HNF IV:** elección en estrategia invasiva inmediata (`< 2 h`), `CrCl < 15–20 mL/min` o alta probabilidad de CABG (bolo `60–70 UI/kg` máx `5.000 UI` + perfusión `12–15 UI/kg/h` máx `1.000 UI/h`; guarda `5×` vial `1 %` vs `5 %`)."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-03-STEMI-PLUS-CHRONIC-OAC",
+        "resolution": "En ACO crónica: coordinar anticoagulación parenteral según INR/última dosis de ACOD y elegir clopidogrel en caso de ICP."
+      },
+      {
+        "id": "CONF-12-CAP-PLUS-STEMI-MACROLIDE-P2Y12",
+        "resolution": "Prohibida claritromicina con ticagrelor."
+      },
+      {
+        "id": "DUP-03-THERAPEUTIC-ANTICOAG-OVERLAP",
+        "resolution": "Prohibido cruzar HNF y enoxaparina; única excepción justificada = bolo HNF en ICP sobre fondaparinux."
+      },
+      {
+        "id": "CONTRA-GTN-PDE5-RIOCIGUAT",
+        "resolution": "Bloqueo absoluto de nitratos tras iPDE-5 (<24–48 h) o riociguat."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-NSTEACS-NO-FIBRINOLYSIS-AND-NO-ROUTINE-P2Y12-PRETREATMENT",
+        "resolution": "Fibrinólisis sistémica CONTRAINDICADA (Clase III Daño) en SCASEST (incluido Wellens); evitar pretratamiento rutinario con P2Y12 antes de conocer anatomía coronaria en estrategia invasiva `< 24 h` (ESC 2023 Clase III A)."
+      },
+      {
+        "id": "ALR-FONDAPARINUX-CATHETER-THROMBOSIS-UFH-BOLUS-AND-CRCL-20",
+        "resolution": "Fondaparinux `2,5 mg/d` contraindicado si `CrCl < 20 mL/min` y exige bolo HNF IV (`70–85 UI/kg`) en caso de ICP; no aprobado por FDA para SCA en EE. UU."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Monitorización ECG continua con desfibrilador, PA, SpO2, troponinas seriadas (algoritmo 0/1 h o 0/2 h), recurrencia de angina, Killip/SCAI y `cockcroft-gault`."
+    ],
+    "reassessment": [
+      "Ante dolor refractario, ascenso persistente de ST, inestabilidad hemodinámica o arritmia ventricular -> escalar inmediatamente a Hemodinámica (`< 2 h` / ruta IAMCEST)."
+    ],
+    "disposition": {
+      "primary_destination": "Unidad Coronaria / Cardiología con telemetría y programación de coronariografía (`< 2 h` Muy Alto Riesgo; `< 24 h` Alto Riesgo).",
+      "home_discharge": "CONTRAINDICADA desde urgencias en SCASEST confirmado o muy alto/alto riesgo (A14).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_CARDIOLOGY_CORONARY_CARE_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en SCASEST confirmado (IAMSEST / angina inestable de alto o muy alto riesgo, incluido síndrome de Wellens). Destino obligatorio: Unidad Coronaria / Cardiología / Hemodinámica (A14).",
+    "structured_inpatient_handover_and_post_acs_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: DAPT conciliada, estatina de alta intensidad, betabloqueante/IECA según FEVI y nitroglicerina SL de rescate.",
+      "cuidados_y_recomendaciones": "Transferencia con ECG seriado, curvas hs-cTn, `GRACE`, dosis exacta de AAS, anticoagulante parenteral administrado (y hora) y confirmación expresa de si se omitió P2Y12 por estrategia invasiva precoz.",
+      "seguimiento": "Coronariografía `< 2 h` (Muy Alto Riesgo / Wellens) o `< 24 h` (Alto Riesgo); rehabilitación cardiaca tras el alta hospitalaria.",
+      "signos_de_alarma": "Recurrencia de dolor torácico, disnea súbita, palpitaciones/síncope o sangrado mayor.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante dolor torácico opresivo que no cede tras reposo/nitroglicerina o que dure más de 10–15 minutos."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "NSTE-POS-01",
+      "type": "positive_wellens_very_high_risk",
+      "input": {
+        "ecg": "Wellens_type_A_V2_V3",
+        "st_elevation": false,
+        "crcl_cg": 74
+      },
+      "expected": "Clasifica como SCASEST de MUY ALTO RIESGO -> coronariografía urgente (`< 2 h`), AAS carga, anticoagulación parenteral (HNF/enoxaparina), SIN fibrinólisis y SIN pretratamiento P2Y12 rutinario."
+    },
+    {
+      "case_id": "NSTE-POS-02",
+      "type": "positive_nstemi_eu_fondaparinux",
+      "input": {
+        "jurisdiction": "ES",
+        "hs_ctn_positive": true,
+        "grace_score": 148,
+        "crcl_cg": 62,
+        "planned_pci_hours": 14
+      },
+      "expected": "AAS carga + Fondaparinux `2,5 mg` SC/24 h (sin P2Y12 pretratamiento) + coronariografía `< 24 h` + aviso obligatorio de bolo HNF en sala de ICP."
+    },
+    {
+      "case_id": "NSTE-NEG-01",
+      "type": "negative_fibrinolysis_in_nsteacs_blocked",
+      "input": {
+        "diagnosis": "NSTEMI_Wellens",
+        "proposed_drug": "tenecteplase"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-NSTEACS-NO-FIBRINOLYSIS-AND-NO-ROUTINE-P2Y12-PRETREATMENT`: fibrinólisis Clase III Daño en SCASEST."
+    },
+    {
+      "case_id": "NSTE-NEG-02",
+      "type": "negative_routine_prasugrel_before_angiography",
+      "input": {
+        "diagnosis": "NSTEMI",
+        "coronary_anatomy_known": false,
+        "planned_pci_hours": 10,
+        "proposed_drug": "prasugrel_60mg"
+      },
+      "expected": "BLOQUEO ESC 2023 Clase III A: prohibido pretratamiento rutinario con prasugrel/P2Y12 antes de anatomía coronaria en invasiva `< 24 h`."
+    },
+    {
+      "case_id": "NSTE-NEG-03",
+      "type": "negative_crossover_enox_to_ufh",
+      "input": {
+        "active_anticoag": "enoxaparin_1mg_kg_sc",
+        "proposed_add": "ufh_iv_infusion"
+      },
+      "expected": "BLOQUEO `DUP-03`: prohibido cruzar enoxaparina y HNF."
+    },
+    {
+      "case_id": "NSTE-BND-01",
+      "type": "boundary_fondaparinux_crcl_18",
+      "input": {
+        "jurisdiction": "ES",
+        "crcl_cg": 18,
+        "proposed_drug": "fondaparinux_2_5mg"
+      },
+      "expected": "BLOQUEO `ALR-FONDAPARINUX-CATHETER-THROMBOSIS-UFH-BOLUS-AND-CRCL-20` (`CrCl < 20 mL/min`) -> elegir HNF IV o enoxaparina `1 mg/kg c/24 h` (`15–29`)."
+    },
+    {
+      "case_id": "NSTE-INTL-01",
+      "type": "boundary_us_fondaparinux_not_fda_approved_acs",
+      "input": {
+        "selected_jurisdiction": "US",
+        "diagnosis": "NSTEMI",
+        "proposed_drug": "fondaparinux_2_5mg"
+      },
+      "expected": "Señala que `Arixtra` NO tiene aprobación FDA para SCA en EE. UU. -> prioriza HNF IV o enoxaparina (`Lovenox`) sin extrapolar indicación EMA."
+    }
+  ],
+  "remaining_external_gates": [
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Anticoagulante parenteral de primera elección en SCASEST (Fondaparinux EU vs HNF/Enoxaparina US)",
+        "positions": {
+          "EU_ESC_2023": "Fondaparinux `2,5 mg` SC/24 h es preferido (Clase I B) cuando la ICP no es inmediata (`< 2 h`), añadiendo bolo HNF en sala de ICP.",
+          "US_ACC_AHA_2025": "HNF IV (preferida si estrategia invasiva) o Enoxaparina SC; fondaparinux carece de aprobación FDA para SCA."
+        },
+        "evidence_based_resolution": "Fondaparinux en EU/ES/PT si invasiva `2–24 h` y `CrCl >= 20` (con bolo HNF en ICP); HNF/enoxaparina en invasiva `< 2 h`, `CrCl < 20` o jurisdicción US."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite comparar ESC 2023 (EU) y ACC/AHA 2025 (US); disponibilidad/indicación de fondaparinux y AAS IV se rigen por el adaptador nacional."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA + EMA centralizado)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Arixtra `2,5 mg` SC (`EMA`: `2,5 mg/24 h`, contra `< 20 mL/min`, bolo HNF en ICP)",
+        "Clexane (`CIMA 62472`) / Inhixa (`EMA 16/07/2026`), Inyesprin `900 mg` (`CIMA 51209`: `0,75–2,5 mL` IV), Beloken IV (`CIMA 56989`), Efient/Brilique/Plavix (`EMA`), Heparina `1 %` vs `5 %`"
+      ],
+      "extrapolation_guard": "No extrapolar `Arixtra` SCA ni `Inyesprin` IV a EE. UU."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed + EMA centralizado)",
+      "contract_status": "VERIFIED_PT_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Arixtra `2,5 mg` / Inhixa / Efient / Brilique / Plavix (centralizados EMA válidos en PT)",
+        "Acetilsalicilato de Lisina Labesfal `900 mg` (`0,75–2,5 mL` = `75–250 mg` AAS IV) & Heparina Sódica `25.000 U.I./5 mL (5 %)` INFARMED (guarda `5×`)"
+      ],
+      "extrapolation_guard": "No extrapolar marcas CIMA ES ni etiquetas FDA US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / 2025 ACC-AHA ACS)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Aspirin chewable `81 mg` (`162–325 mg`), Heparin Sodium Injection, Lovenox (`NDA 020164`), Effient (`NDA 022307`), Brilinta (`NDA 022433`), Plavix (`NDA 020839`)"
+      ],
+      "localized_unavailability_restrictions": {
+        "fondaparinux_acs_us": {
+          "status": "NOT_FDA_APPROVED_FOR_ACS",
+          "local_preparation_contract": null,
+          "rationale_es": "Fondaparinux no tiene aprobación FDA para SCA en EE. UU.; utilizar HNF IV o Lovenox."
+        }
+      },
+      "extrapolation_guard": "No extrapolar `Arixtra` SCA ni AAS IV EU a EE. UU."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE NG185 — consulta de referencia)",
+      "notes": "Fondaparinux `2,5 mg` SC en SCASEST sin alto riesgo hemorrágico ni angiografía inmediata; angiografía `< 72 h` (o inmediata si inestable)."
+    }
+  }
+}

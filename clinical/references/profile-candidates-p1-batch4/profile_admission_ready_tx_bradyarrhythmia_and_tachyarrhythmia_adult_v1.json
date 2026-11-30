@@ -1,0 +1,330 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T21:08:00Z",
+  "pr_reference": "PR157 (P1 Batch 4 continuation — profiles 24 to 27)",
+  "priority_batch": "P1_BATCH_4_HYPONATREMIA_TOX_ARRHYTHMIA_TRAUMA",
+  "profile_id": "tx-bradyarrhythmia-and-tachyarrhythmia-adult",
+  "profile_version": "v1",
+  "discharge_template_id": "disch-resolved-uncomplicated-svt-adult",
+  "display_name_es": "Bradiarritmias sintomáticas y taquiarritmias (TSV regular, TV monomorfa y Torsades de Pointes) — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 4 estructurado y contrastado con fuentes primarias (ESC 2019 SVT, ESC 2022 VA/SCD, ERC/AHA ALS/ACLS, CIMA 59762/47131/54723/78350 y regla bloqueada OWNER-ISOPRENALINE-FIXED-20261129) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "owner_decisions_incorporated_locked": [
+    {
+      "decision_id": "OWNER-ISOPRENALINE-FIXED-20261129",
+      "status": "CONFIRMED_BY_OWNER_LOCKED",
+      "do_not_reask": true,
+      "rule_es": "Perfusión de isoprenalina en bloqueo AV completo / bradicardia refractaria dosificada EXCLUSIVAMENTE en `mcg/min` fijos desde `5 mcg/min` (NUNCA por peso corporal), con cantidad total editable (`1 mg` habitual = `5` ampollas × `0,2 mg`) en `100 / 250 / 500 mL` (`30 / 75 / 150 mL/h`) respetando `CONF-04` (evitar/precaución extrema en isquemia coronaria aguda)."
+    }
+  ],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "qtc-fridericia",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Medición obligatoria de QTc (en segundos) tras reversión o en TV polimorfa/TdP"
+    },
+    {
+      "id": "tisdale-qt",
+      "engine": "scripts/specialist_scores_block2.py",
+      "use": "Riesgo de prolongación QT / TdP en paciente ingresado"
+    },
+    {
+      "id": "map",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Cribado de inestabilidad hemodinámica"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Vigilancia fisiológica y arrítmica"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ESC-2019-SVT",
+      "citation": "Brugada J et al. 2019 ESC Guidelines for the management of patients with supraventricular tachycardia. Eur Heart J. 2020;41(5):655-720.",
+      "doi": "10.1093/eurheartj/ehz467"
+    },
+    {
+      "id": "ESC-2022-VA-SCD",
+      "citation": "Zeppenfeld K et al. 2022 ESC Guidelines for the management of patients with ventricular arrhythmias and the prevention of sudden cardiac death. Eur Heart J. 2022;43(40):3997-4126.",
+      "doi": "10.1093/eurheartj/ehac262"
+    },
+    {
+      "id": "AHA-ACLS-ERC-ALS",
+      "citation": "AHA Guidelines for CPR and Emergency Cardiovascular Care (Adult Bradycardia & Tachycardia Algorithms) & ERC ALS Guidelines."
+    },
+    {
+      "id": "CIMA-59762-ADENOCOR",
+      "product": "Adenocor `6 mg / 2 mL` solución inyectable ES (`CIMA 59762`: bolo IV rápido `<= 2 s` + lavado inmediato NaCl 0,9 %; contraindicada en BAV 2.º–3.º, enfermedad seno sin marcapasos, QT largo, hipotensión grave y EPOC/asma con broncoespasmo activo)"
+    },
+    {
+      "id": "CIMA-47131-91119-ISOPRENALINA",
+      "product": "Aleudrina `0,2 mg/mL` (`CIMA 47131`) & Isoprenalina (`CIMA 91119`) ES + Macure PT — `OWNER-ISOPRENALINE-FIXED-20261129` (`5 mcg/min` fijo, NUNCA por peso; `CONF-04` isquemia)"
+    },
+    {
+      "id": "CIMA-54723-78350-LABESFAL",
+      "product": "Trangorex `150 mg/3 mL` (`CIMA 54723`: solo SG 5 %, `60 mg` alcohol bencílico/amp.) & MgSO4 `15 %` ES (`CIMA 78350`: `2 g = 13,33 mL`) / Labesfal PT (`10/20/25/50 %`)"
+    }
+  ],
+  "required_inputs": [
+    "hemodynamic_instability_signs (shock/hipotensión, alteración consciencia, dolor torácico isquémico, IC aguda -> **tratamiento eléctrico INMEDIATO**)",
+    "rhythm_classification (bradyarrhythmia_av_block | regular_narrow_svt | regular_wide_vt_assumed | irregular_wide_wpw_af | polymorphic_vt_torsades)",
+    "ecg_12_lead_and_qtc_fridericia_s",
+    "asthma_or_dipyridamole_or_heart_transplant (contraindicación/ajuste de adenosina y atropina)",
+    "acute_coronary_ischemia_present (`CONF-04`: precaución/evitar isoprenalina en SCA activo)",
+    "potassium_and_magnesium_levels_and_qt_drugs (`INTER-QT-PROLONGING-STACK`)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**PRIMER FILTRO SIEMPRE — ESTABILIDAD HEMODINÁMICA:** si existe shock, síncope, isquemia miocárdica aguda o EAP: (a) **Taquiarritmia con pulso inestable** -> **cardioversión eléctrica sincronizada inmediata** (con sedoanalgesia monitorizada y rescate de vía aérea `DUP-05`); (b) **Bradiarritmia inestable** -> **Atropina IV** y preparación inmediata de **marcapasos transcutáneo**.",
+      "**NOTA DE ALCANCE:** para FA con RVR ver perfil dedicado `tx-atrial-fibrillation-rvr-adult`; toda taquicardia regular de QRS ancho sin diagnóstico cierto debe tratarse como **TV monomorfa**."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "arrhythmia-symptomatic-bradycardia",
+        "eligibility": "Bradicardia sintomática o inestable (sinusal grave o bloqueo AV)",
+        "medications": [
+          {
+            "drug": "atropine_iv_first_line",
+            "regimen": "**Atropina IV:** `1 mg` IV cada 3–5 min hasta máx `3 mg` (AHA 2020/2025; ERC `0,5 mg` c/3–5 min máx `3 mg`). **AVISO:** habitualmente ineficaz (y no debe retrasar el marcapasos) en **BAV 2.º grado Mobitz II**, **BAV completo con escape ancho** y **corazón trasplantado**."
+          },
+          {
+            "drug": "transcutaneous_pacing_and_isoprenaline_fixed_mcgmin",
+            "condition": "Bradicardia inestable o BAV completo refractario a atropina (puente a marcapasos transvenoso definitivo).",
+            "regimen": "**Marcapasos transcutáneo** (con analgosedación) Y/O **Isoprenalina IV (`OWNER-ISOPRENALINE-FIXED-20261129`):** iniciar a **`5 mcg/min` FIJOS (NUNCA por peso)** usando concentración estándar `1 mg` (`5 amp. × 0,2 mg`, `CIMA 47131/91119` ES / `Macure` PT) en `100 / 250 / 500 mL` = **`30 / 75 / 150 mL/h`**, titulando a respuesta clínica (**EVITAR/PRECAUCIÓN EXTREMA en SCA/isquemia activa `CONF-04`** -> usar adrenalina `2–10 mcg/min` o marcapasos)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "arrhythmia-stable-regular-narrow-svt",
+        "eligibility": "Taquicardia supraventricular regular de QRS estrecho hemodinámicamente estable (AVNRT/AVRT)",
+        "medications": [
+          {
+            "drug": "modified_valsalva_and_adenosine_iv",
+            "regimen": "1.º **Maniobra de Valsalva modificada** (ESC 2019 Clase I B — decúbito supino inmediato + elevación pasiva de piernas 45°). 2.º Si falla: **Adenosina IV (`Adenocor 6 mg/2 mL`, `CIMA 59762`):** bolo rápido (`<= 2 s`) por vena proximal con lavado inmediato de `20 mL` NaCl 0,9 % y monitorización ECG continua: **`6 mg` -> `12 mg` -> `12 mg` (`18 mg` en ESC 2019)** cada `1–2 min`.",
+            "critical_guards": "**CONTRAINDICADA** en broncoespasmo/asma activa grave (`CIMA 59762 §4.3`), BAV 2.º–3.º, QT largo y **FA preexcitada irregular (WPW)**. Reducir dosis inicial a **`3 mg`** si paciente en tratamiento con dipiridamol, carbamazepina o vía central/corazón trasplantado."
+          }
+        ]
+      },
+      {
+        "stratum_id": "arrhythmia-stable-monomorphic-vt-or-tdp",
+        "eligibility": "Taquicardia regular de QRS ancho estable (asumir TV) O TV polimorfa / Torsades de Pointes con QT largo",
+        "medications": [
+          {
+            "drug": "monomorphic_vt_procainamide_amiodarone_or_dccv",
+            "regimen": "**TV monomorfa estable (ESC 2022):** **Cardioversión eléctrica sincronizada** bajo sedación (Clase I) O **Procainamida IV** (`10 mg/kg` en 20 min, Clase IIa si sin IC grave ni IAM) O **Amiodarona IV** (`300 mg` diluidos exclusivamente en **SG 5 %** en `20–60 min`, `Trangorex CIMA 54723` / `Cordarone` PT). **PROHIBIDO administrar verapamilo o diltiazem en taquicardia de QRS ancho no filiada** (colapso hemodinámico/FV)."
+          },
+          {
+            "drug": "torsades_de_pointes_magnesium_iv",
+            "condition": "TV polimorfa con QT largo (`Torsades de Pointes`; si sin pulso/inestable -> **desfibrilación inmediata**).",
+            "regimen": "**Sulfato de magnesio `2 g` (`8 mmol`) IV** en `10–15 min` (ES `15 %` = **`13,33 mL`** `CIMA 78350`; PT exigir selección de concentración `10/20/25/50 %` Labesfal — `ALR-MGSO4-CONCENTRATION-AND-RENAL`), corregir **K+ a `> 4,0–4,5 mmol/L`**, suspender fármacos QT (`INTER-QT-PROLONGING-STACK`) y marcapasos temporal / isoprenalina en TdP bradicardia-dependiente adquirida (NO en QT largo congénito ni isquemia)."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-04-BRADYCARDIA-ISO-PLUS-ACS-ARRHYTHMIA",
+        "resolution": "En bradicardia + SCA/isquemia activa: evitar isoprenalina por aumento de consumo miocárdico de O2 y arritmias -> priorizar marcapasos."
+      },
+      {
+        "id": "DUP-05-VERAPAMIL-BB-AND-MIDAZOLAM-OPIOID-SPLIT",
+        "resolution": "Sedoanalgesia para cardioversión eléctrica bajo monitorización y soporte de vía aérea; bloqueo verapamilo IV + BB IV."
+      },
+      {
+        "id": "INTER-QT-PROLONGING-STACK",
+        "resolution": "Suspender prolongadores de QT en TdP y medir `qtc-fridericia`."
+      },
+      {
+        "id": "ALR-MGSO4-CONCENTRATION-AND-RENAL",
+        "resolution": "Verificar concentración de ampolla MgSO4 (ES 15 % = 13,33 mL vs PT 10/20/25/50 %)."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-ISOPRENALINE-FIXED-MCGMIN-NO-WEIGHT",
+        "resolution": "Regla bloqueada `OWNER-ISOPRENALINE-FIXED-20261129`: isoprenalina SOLO en `mcg/min` fijos desde `5 mcg/min`, NUNCA por peso (`1 mg` en `100/250/500 mL` = `30/75/150 mL/h`)."
+      },
+      {
+        "id": "ALR-WIDE-COMPLEX-NO-VERAPAMIL-AND-ADENOSINE-ASTHMA",
+        "resolution": "PROHIBIDO verapamilo/diltiazem en taquicardia regular de QRS ancho no filiada; PROHIBIDA adenosina en broncoespasmo activo grave y en FA preexcitada irregular (WPW)."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Monitorización ECG continua con parches de desfibrilador/marcapasos colocados, PA frecuente, SpO2, K+/Mg2+ y ECG 12 derivaciones post-conversión (buscar onda delta WPW, Brugada, QT largo o isquemia)."
+    ],
+    "reassessment": [
+      "Confirmar captura mecánica (pulso femoral/arterial) si marcapasos transcutáneo; reevaluar ritmo tras cada maniobra/bolo."
+    ],
+    "disposition": {
+      "home_discharge": "EXCLUSIVAMENTE TSV regular de QRS estrecho resuelta a ritmo sinusal normal, sin cardiopatía estructural, SIN onda delta/WPW ni QT largo en ECG basal, asintomática y con seguimiento en Cardiología.",
+      "inpatient_cardiology_or_icu": "Toda bradicardia sintomática/BAV avanzado, toda TV monomorfa o polimorfa/TdP, toda cardioversión por inestabilidad o hallazgo de preexcitación/cardiopatía.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "disch-resolved-uncomplicated-svt-adult",
+    "tratamiento_domiciliario": [
+      "Solo aplicable tras TSV regular de QRS estrecho revertida completamente y sin datos de riesgo: continuar la medicación pautada en el plan validado sin modificar dosis por cuenta propia.",
+      "Evitar estimulantes (bebidas energéticas, exceso de cafeína, descongestionantes con pseudoefedrina/fenilefrina, alcohol excesivo o tóxicos)."
+    ],
+    "cuidados_y_recomendaciones": [
+      "Aprender y practicar únicamente si su médico se la indicó la maniobra vagal enseñada (Valsalva modificada) ante episodios breves bien tolerados."
+    ],
+    "seguimiento": [
+      "Cita en consulta de **Cardiología / Arritmias** con copia del ECG durante la taquicardia y del ECG en ritmo sinusal para valorar estudio electrofisiológico / ablación."
+    ],
+    "signos_de_alarma": [
+      "Palpitaciones muy rápidas persistentes (`> 15–20 min`) que no ceden en reposo.",
+      "Dolor u opresión en el pecho, falta de aire, mareo intenso o pérdida de conocimiento (síncope)."
+    ],
+    "criterios_de_reconsulta": [
+      "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales si reaparecen palpitaciones acompañadas de mareo, dolor torácico, falta de aire o síncope."
+    ]
+  },
+  "test_cases": [
+    {
+      "case_id": "ARR-POS-01",
+      "type": "positive_stable_svt_valsalva_adenosine",
+      "input": {
+        "rhythm": "regular_narrow_svt",
+        "stable": true,
+        "asthma": false,
+        "valsalva_failed": true
+      },
+      "expected": "Adenosina (`Adenocor CIMA 59762`) `6 mg` bolo IV rápido + lavado 20 mL NaCl 0,9 % (escalable a `12 mg -> 12/18 mg`)."
+    },
+    {
+      "case_id": "ARR-POS-02",
+      "type": "positive_isoprenaline_fixed_mcgmin_owner_locked",
+      "input": {
+        "rhythm": "complete_av_block",
+        "atropine_failed": true,
+        "acs_active": false,
+        "weight_kg": 95,
+        "dilution_ml": 250
+      },
+      "expected": "`OWNER-ISOPRENALINE-FIXED-20261129`: `5 mcg/min` FIJOS (NUNCA por peso) -> con `1 mg / 250 mL` = **`75 mL/h`**."
+    },
+    {
+      "case_id": "ARR-NEG-01",
+      "type": "negative_wide_complex_verapamil_blocked",
+      "input": {
+        "rhythm": "regular_wide_complex_undifferentiated",
+        "stable": true,
+        "proposed_drug": "verapamil_iv"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-WIDE-COMPLEX-NO-VERAPAMIL-AND-ADENOSINE-ASTHMA`: asumir TV -> cardioversión / procainamida / amiodarona."
+    },
+    {
+      "case_id": "ARR-NEG-02",
+      "type": "negative_adenosine_severe_asthma_blocked",
+      "input": {
+        "rhythm": "regular_narrow_svt",
+        "severe_active_asthma": true,
+        "proposed_drug": "adenosine_iv"
+      },
+      "expected": "BLOQUEO `CIMA 59762 §4.3`: adenosina contraindicada en broncoespasmo activo grave."
+    },
+    {
+      "case_id": "ARR-NEG-03",
+      "type": "negative_isoprenaline_in_acute_stemi_conf04",
+      "input": {
+        "rhythm": "complete_av_block",
+        "acs_active": true,
+        "proposed_drug": "isoprenaline_iv"
+      },
+      "expected": "BLOQUEO/ALERTA `CONF-04`: evitar isoprenalina en isquemia coronaria aguda -> priorizar marcapasos transcutáneo/transvenoso."
+    },
+    {
+      "case_id": "ARR-BND-01",
+      "type": "boundary_torsades_mgso4_es_13_33ml",
+      "input": {
+        "jurisdiction": "ES",
+        "rhythm": "torsades_de_pointes",
+        "pulse_present": true,
+        "qtc_s": 0.56
+      },
+      "expected": "MgSO4 `2 g` IV en 10–15 min = **`13,33 mL`** (`CIMA 78350` 15 %) + corregir K+ > 4,0 + retirar fármacos QT."
+    },
+    {
+      "case_id": "ARR-INTL-01",
+      "type": "boundary_aha_1mg_vs_erc_0_5mg_atropine",
+      "input": {
+        "selected_jurisdiction": "US",
+        "rhythm": "symptomatic_sinus_bradycardia"
+      },
+      "expected": "En US AHA muestra Atropina `1 mg` IV c/3–5 min (máx 3 mg) y en consulta EU ERC muestra `0,5 mg` c/3–5 min (máx 3 mg)."
+    }
+  ],
+  "remaining_external_gates": [
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Dosis inicial de atropina IV en bradicardia sintomática (`1 mg` AHA vs `0,5 mg` ERC)",
+        "positions": {
+          "US_AHA_2020_2025": "`1 mg` IV cada 3–5 min (máx `3 mg`).",
+          "EU_ERC_ALS": "`0,5 mg` IV cada 3–5 min (máx `3 mg`)."
+        },
+        "evidence_based_resolution": "Ambas comparten techo `3 mg` y el mismo criterio de escalada precoz a marcapasos/infusión en BAV infranodal."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite comparar ESC 2019/2022 + ERC (EU) y AHA ACLS (US); concentraciones de MgSO4 e isoprenalina se adaptan al país seleccionado."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Adenocor `6 mg/2 mL` (`CIMA 59762`)",
+        "Aleudrina `0,2 mg/mL` (`CIMA 47131`) / Isoprenalina (`CIMA 91119`: `5 mcg/min` fijo `OWNER-ISOPRENALINE-FIXED-20261129`)",
+        "Trangorex `150 mg/3 mL` (`CIMA 54723`: solo SG 5 %) & MgSO4 `15 %` (`CIMA 78350`: `2 g = 13,33 mL`)"
+      ],
+      "extrapolation_guard": "No extrapolar concentraciones ES (`15 %` MgSO4) a PT ni US."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_PRODUCT_CONTRACT_WITH_ADENOSINE_GUARD",
+      "verified_products": [
+        "Isoprenalina Macure PT (`5 mcg/min` fijo `OWNER-ISOPRENALINE-FIXED-20261129`)",
+        "Cordarone `150 mg/3 mL` (`INFARMED 18-02-2022`: solo SG 5 %, `60 mg` alcohol bencílico)",
+        "Sulfato de Magnésio Labesfal PT (`10/20/25/50 %`: exigir selección exacta)"
+      ],
+      "unverified_national_product_ids": "Adenosina IV nacional PT permanece sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`59762`, `78350`) a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / AHA ACLS)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Adenosine Injection `6 mg/2 mL` (*Adenocard*)",
+        "Atropine Sulfate `1 mg` IV, Amiodarone IV (`Cordarone`/`Nexterone`), Magnesium Sulfate `2 g/50 mL` premixed, Isoproterenol `0.2 mg/mL` (`5 mcg/min` fixed)"
+      ],
+      "extrapolation_guard": "No extrapolar presentaciones premezcladas US a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (RCUK ALS — consulta de referencia)",
+      "notes": "Atropina `500 µg` IV (máx `3 mg`), adenosina `6 -> 12 -> 18 mg` en TSV regular."
+    }
+  }
+}

@@ -31,6 +31,19 @@ PROFILE_MODULES = {
     "tx-upper-gi-bleeding-adult": ("upper-gi-bleeding",),
     "tx-anaphylaxis-adult-pediatric": ("anaphylaxis",),
     "tx-dka-hhs-adult": ("diabetic-ketoacidosis-hhs",),
+    # Gemini P1 batches 2-4 (review-only, PR157)
+    "tx-sepsis-septic-shock-adult": ("sepsis-shock",),
+    "tx-acute-ischemic-stroke-adult": ("acute-ischemic-stroke",),
+    "tx-status-epilepticus-adult-pediatric": ("status-epilepticus", "pediatric-status-epilepticus"),
+    "tx-acute-bacterial-meningitis-adult": ("cns-infection",),
+    "tx-severe-hyperkalemia-adult": ("potassium-emergencies",),
+    "tx-nste-acs-adult": ("acute-coronary-syndrome",),
+    "tx-ich-and-sah-adult": ("spontaneous-intracerebral-hemorrhage", "headache-sah"),
+    "tx-acute-adrenal-crisis-adult": ("adrenal-crisis",),
+    "tx-severe-symptomatic-hyponatremia-adult": ("sodium-emergencies",),
+    "tx-acetaminophen-and-opioid-overdose-adult": ("toxicology",),
+    "tx-bradyarrhythmia-and-tachyarrhythmia-adult": ("adult-arrhythmias",),
+    "tx-major-trauma-hemorrhagic-shock-adult": ("trauma-major-hemorrhage",),
 }
 PROCEDURE_BUNDLES = ("procedures-pharmacology.md", "emergency-procedures-index.md", "emergency-procedures-visual.md", "emergency-procedures-physician-visual-index.md")
 
