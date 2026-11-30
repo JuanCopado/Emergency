@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import care_pathway_review as pathway  # noqa: E402
+import colchicine_gout_resolver as colchicine  # noqa: E402
 import protocol_coverage_catalog  # noqa: E402
 
 CATALOG = protocol_coverage_catalog.build()
@@ -83,6 +84,61 @@ class Pathway(unittest.TestCase):
         for path in (ROOT / "scripts").glob("*.py"):
             if path.name != "care_pathway_review.py":
                 self.assertNotIn("care_pathway_review", path.read_text(encoding="utf-8"), path.name)
+
+
+EXTRA = {  # (profile, resolver, case, discharge status expected)
+    "tnk_elderly_half_dose_with_discrepancy": ("tx-stemi-acute-phase-adult", "tenecteplase_elderly", {"age_years": 78, "weight_kg": 70}),
+    "tnk_under_75_not_proposed": ("tx-stemi-acute-phase-adult", "tenecteplase_elderly", {"age_years": 60, "weight_kg": 70}),
+    "enoxaparin_stratum_blocked_without_cg": ("tx-stemi-acute-phase-adult", "enoxaparin_stratum", {"age_years": 80, "crcl_ml_min": 60, "weight_kg": 70}),
+    "levofloxacin_es_500": ("tx-cap-adult", "levofloxacin", {"presentation": "ES_PT_500MG", "crcl_cg": 90}),
+    "croup_severe_adrenaline_capped": ("tx-pediatric-croup", "adrenaline_nebulized", {"severity": "severe", "weight_kg": 14}),
+    "croup_moderate_no_adrenaline": ("tx-pediatric-croup", "adrenaline_nebulized", {"severity": "moderate", "weight_kg": 14}),
+}
+
+
+class ExtraResolvers(unittest.TestCase):
+    def run_extra(self, name):
+        profile_id, resolver, case = EXTRA[name]
+        return pathway.run(profile_id, case, catalog=CATALOG, resolver=resolver)
+
+    def test_tenecteplase_in_the_elderly_keeps_the_label_discrepancy_and_the_stemi_profile_has_no_discharge_document(self):
+        out = self.run_extra("tnk_elderly_half_dose_with_discrepancy")
+        self.assertEqual((out["treatment"]["dose_mg"], out["treatment"]["reference_full_dose_mg"]), (20.0, 40.0))
+        self.assertIn("DISCREPANCY_SMPC_EMA_METALYSE_4_2", json.dumps(out["treatment"]))
+        self.assertIn(out["discharge"]["status"], {"document_candidate"})  # the matrix carries the inpatient hand-over block, never a home discharge
+        self.assertIs(out["discharge"]["document"]["direct_ed_discharge_allowed"], False)
+        self.assertIsNone(self.run_extra("tnk_under_75_not_proposed")["treatment"]["dose_mg"])
+
+    def test_enoxaparin_stratum_blocks_what_the_confirmed_decision_does_not_cover(self):
+        out = self.run_extra("enoxaparin_stratum_blocked_without_cg")
+        self.assertIsNone(out["treatment"]["dose_mg"])
+        self.assertEqual(out["discharge"]["status"], "stopped_by_treatment_stage")
+
+    def test_levofloxacin_and_croup_adrenaline_follow_their_confirmed_decisions(self):
+        levo = self.run_extra("levofloxacin_es_500")["treatment"]
+        self.assertEqual((levo["status"], levo["regimen"]["dose_mg"]), ("RESOLVED", 500))
+        severe = self.run_extra("croup_severe_adrenaline_capped")["treatment"]
+        self.assertEqual((severe["dose_ml"], severe["route"]), (5.0, "nebulized"))
+        self.assertIsNone(self.run_extra("croup_moderate_no_adrenaline")["treatment"]["dose_ml"])
+
+    def test_gout_colchicine_keeps_the_approved_portuguese_block_and_never_returns_a_pt_regimen(self):
+        flags = {k: False for k in colchicine.REQUIRED_FLAGS}
+        base = {"age_years": 55, "flags": flags, "inhibitor_days": "none"}
+        es = pathway.run("tx-acute-gout-flare-adult", {**base, "jurisdiction": "ES", "product": colchicine.ES_PRODUCT, "crcl_cg": 90}, catalog=CATALOG, resolver="colchicine")
+        self.assertEqual(es["treatment"]["regimen"]["first_mg"], 1.0)
+        self.assertEqual(es["treatment"]["ceilings"]["max_24h_mg"], 2.0)
+        self.assertEqual(es["discharge"]["status"], "no_discharge_document_for_profile")
+        pt = pathway.run("tx-acute-gout-flare-adult", {**base, "jurisdiction": "PT", "product": colchicine.PT_PRODUCT, "crcl_cg": 90}, catalog=CATALOG, resolver="colchicine")
+        self.assertIsNone(pt["treatment"]["regimen"])
+        self.assertEqual(pt["treatment"]["status"], "NOT_EVALUABLE_PT_REGIMEN_NOT_DECIDED")
+        low = pathway.run("tx-acute-gout-flare-adult", {**base, "jurisdiction": "PT", "product": colchicine.PT_PRODUCT, "crcl_cg": 25}, catalog=CATALOG, resolver="colchicine")
+        self.assertIn("BLOCK_SEVERE_RENAL_OR_HD", low["alerts"]["blocks"])
+        agepha = pathway.run("tx-acute-gout-flare-adult", {**base, "jurisdiction": "ES", "product": colchicine.AGEPHA, "crcl_cg": 90}, catalog=CATALOG, resolver="colchicine")
+        self.assertIn("BLOCK_AGEPHA_WRONG_INDICATION", agepha["alerts"]["blocks"])
+
+    def test_unknown_resolver_name_is_refused(self):
+        with self.assertRaises(ValueError):
+            pathway.run("tx-cap-adult", {}, resolver="nope")
 
 
 if __name__ == "__main__":

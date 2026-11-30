@@ -78,7 +78,7 @@ class P1Batch1(unittest.TestCase):
 
     def test_nothing_in_the_runtime_imports_the_review_module_or_references_the_new_profiles(self):
         for path in (ROOT / "scripts").glob("*.py"):
-            if path.name in {"closure_review.py", "protocol_coverage_catalog.py"}:  # review tooling, not runtime
+            if path.name in {"closure_review.py", "protocol_coverage_catalog.py", "care_pathway_review.py"}:  # review tooling, not runtime
                 continue
             text = path.read_text(encoding="utf-8")
             for pid in ("tx-acute-gout-flare-adult", "tx-upper-gi-bleeding-adult", "tx-anaphylaxis-adult-pediatric", "tx-dka-hhs-adult"):

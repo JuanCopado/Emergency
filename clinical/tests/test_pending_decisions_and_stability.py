@@ -36,7 +36,7 @@ class ConfirmedDecisions(unittest.TestCase):
 
     def test_resolvers_stay_unwired(self):
         for path in (ROOT / "scripts").glob("*.py"):
-            if path.name != "pending_decision_resolvers.py":
+            if path.name not in ("pending_decision_resolvers.py", "care_pathway_review.py"):  # review-only pathway, never called by a route
                 self.assertNotIn("pending_decision_resolvers", path.read_text(encoding="utf-8"), path.name)
 
     def test_without_confirmation_nothing_is_returned(self):
