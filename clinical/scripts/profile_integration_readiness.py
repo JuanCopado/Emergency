@@ -237,7 +237,10 @@ def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5, candidate_f
         wanted = [t.strip() for t in str(profile.get("discharge_template_id", "")).split("+") if t.strip().startswith("disch-")]
         blockers = [UNIVERSAL_BLOCKER] + detect_defects(profile) + ["OWNER_DECISION_PENDING:" + d for d in entry.get("owner_questions_pending", [])]
         derived = derive(profile)
-        decision_issues = decision_field_issues(profile, entry.get("owner_questions_pending", []), approved_decisions)
+        decision_issues = decision_field_issues(
+            profile, entry.get("owner_questions_pending", []), approved_decisions,
+            entry.get("owner_decisions_confirmed_incorporated", []),
+        )
         report.append({"profile_id": profile_id, "file": filename, "structural_problems": problems, "decision_field_issues": decision_issues,
                        "file_name_version_vs_declared": (filename.rsplit("_", 1)[-1][:-5], declared),
                        "intl03_core_pending": derived["core_pending"], "material_blockers": blockers,
@@ -278,7 +281,7 @@ LOCKED_SEVEN = ("DEC-ENOX-STEMI-75-RENAL-01", "DEC-CAP-DURATION-ATS2025-01", "DE
                 "DEC-PED-CROUP-ADR-NEB-01", "DEC-CAP-LEVO-EU-US-01", "DEC-STEMI-TNK-HALFDOSE-75-01")
 
 
-def decision_field_issues(profile, expected_pending, approved_decisions=frozenset()):
+def decision_field_issues(profile, expected_pending, approved_decisions=frozenset(), confirmed_incorporated=()):
     """Inconsistencies between the decision fields of one profile and the decisions the owner dossier says are pending for it.
 
     The authority is the dossier (owner_questions_proposed): the profile files are kept byte for byte, so the disagreement is
@@ -287,6 +290,7 @@ def decision_field_issues(profile, expected_pending, approved_decisions=frozense
     issues = []
     declared = set(profile.get("pending_owner_medical_decisions", []))
     blob = json.dumps(profile, ensure_ascii=False)
+    approved_decisions = set(approved_decisions)
     mentioned = {d for d in PENDING_FOUR if d in blob} - approved_decisions
     expected = set(expected_pending)
     if declared != expected:
@@ -299,8 +303,12 @@ def decision_field_issues(profile, expected_pending, approved_decisions=frozense
     for decision in expected:
         if decision not in gates_text:
             issues.append("REMAINING_GATES_DO_NOT_MENTION:" + decision)
+    incorporated = {item.get("decision_id") for item in profile.get("owner_decisions_incorporated_locked", [])}
+    for decision in confirmed_incorporated:
+        if decision not in incorporated:
+            issues.append("CONFIRMED_DECISION_NOT_INCORPORATED:" + decision)
     open_fields = list(profile.get("pending_owner_medical_decisions", [])) + list(profile.get("new_material_decisions_required") or [])
-    for locked in LOCKED_SEVEN:
+    for locked in LOCKED_SEVEN + (PENDING_FOUR if confirmed_incorporated else ()):
         if any(locked in str(item) for item in open_fields):
             issues.append("LOCKED_DECISION_LISTED_AS_OPEN:" + locked)
     return issues

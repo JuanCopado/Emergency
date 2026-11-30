@@ -1,5 +1,9 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Consolidación PR152–154 · 30/11/2026
+
+El candidato aislado incorpora los resolvedores y pruebas de frontera del commit Claude `2c1e2ff` sobre PR154, conserva los once perfiles actuales con INTL-06 y evita duplicar el árbol de perfiles anterior. `assess_v6` sigue en 0/11 admisiones; seis hallazgos INTL-06 y los defectos clínicos existentes permanecen. El [recibo técnico](../clinical/qa/PR152_154_CONSOLIDATION_20261130.md) delimita las conexiones de revisión y el desarrollo funcional aún abierto. La cola `ORQUESTACION.json` mantiene sus 12 IDs y no se abre una paralela. `CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE`.
+
 ## Relevo Codex · 30/11/2026 · PR152
 
 Sobre el candidato aislado `7cf9a0ad2a52bb4d6014f5b97726dc4ae4b43d75`, el paquete del propietario de once decisiones se incorpora con seis JSON originales y un manifiesto de hashes verificado. Cuatro perfiles avanzan de versión y los siete restantes se conservan. `profile-adjudication-prep-20261130-v6.json` referencia los once candidatos vigentes y las decisiones aprobadas, sin repetir preguntas. La comprobación `assess_v6` mantiene los once fuera de runtime y exige validación clínica independiente. INTL-01–05 y 07 pasan estructuralmente; INTL-06 conserva 21 faltas de guardia o estado contractual en adaptadores nacionales. El cierre de alertas es documental y no activa reglas. Las plantillas de alta y el resto del desarrollo funcional siguen por su circuito de revisión y CI de SHA propio. `CLINICALLY_PENDING` · `NOT_FROZEN_NOT_VALIDATED` · `NO_GO_CLINICAL_RELEASE`.
