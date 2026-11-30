@@ -1584,7 +1584,7 @@
     "reference_only": true
    },
    "candidate_profile_ids": [
-    "tx-oncologic-emergencies-febrile-neutropenia-and-tls-adult"
+    "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult"
    ],
    "calculators_named": {
     "scales": [],
@@ -1802,7 +1802,7 @@
     "reference_only": false
    },
    "candidate_profile_ids": [
-    "tx-major-burns-and-inhalation-injury-adult"
+    "tx-major-burns-and-smoke-inhalation-adult"
    ],
    "calculators_named": {
     "scales": [
@@ -3465,7 +3465,7 @@
    },
    "candidate_profile_ids": [
     "tx-renal-colic-and-uti-adult",
-    "tx-urologic-emergencies-testicular-torsion-and-aur-adult"
+    "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric"
    ],
    "calculators_named": {
     "scales": [],

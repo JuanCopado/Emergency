@@ -19,7 +19,7 @@ EXPECTED = {
     4: ["tx-severe-symptomatic-hyponatremia-adult", "tx-acetaminophen-and-opioid-overdose-adult", "tx-bradyarrhythmia-and-tachyarrhythmia-adult", "tx-major-trauma-hemorrhagic-shock-adult"],
     5: ["tx-hypertensive-emergency-and-aortic-dissection-adult", "tx-acute-pancreatitis-and-cholangitis-adult", "tx-thyroid-storm-and-myxedema-coma-adult", "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis"],
     6: ["tx-obstetric-emergencies-preeclampsia-eclampsia-pph", "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult", "tx-high-risk-acute-headache-gca-and-cvt-adult", "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult"],
-    7: ["tx-oncologic-emergencies-febrile-neutropenia-and-tls-adult", "tx-major-burns-and-inhalation-injury-adult", "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult", "tx-urologic-emergencies-testicular-torsion-and-aur-adult"],
+    7: ["tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult", "tx-major-burns-and-smoke-inhalation-adult", "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult", "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric"],
 }
 
 

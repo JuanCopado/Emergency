@@ -54,11 +54,11 @@ PROFILE_MODULES = {
     "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult": ("acute-abdomen",),
     "tx-high-risk-acute-headache-gca-and-cvt-adult": ("headache-sah",),
     "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult": ("ophthalmology-emergencies", "ent-emergencies"),
-    # Gemini P1 batch 7 (review-only, PR157; registered version ca6b64db)
-    "tx-oncologic-emergencies-febrile-neutropenia-and-tls-adult": ("hematology-oncology",),
-    "tx-major-burns-and-inhalation-injury-adult": ("major-burns",),
+    # Gemini P1 batch 7 (review-only, PR157; registered version 38c7a8ed)
+    "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult": ("hematology-oncology",),
+    "tx-major-burns-and-smoke-inhalation-adult": ("major-burns",),
     "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult": ("rhabdomyolysis",),
-    "tx-urologic-emergencies-testicular-torsion-and-aur-adult": ("urologic-emergencies",),
+    "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric": ("urologic-emergencies",),
 }
 PROCEDURE_BUNDLES = ("procedures-pharmacology.md", "emergency-procedures-index.md", "emergency-procedures-visual.md", "emergency-procedures-physician-visual-index.md")
 
