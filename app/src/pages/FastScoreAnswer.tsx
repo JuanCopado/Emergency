@@ -62,7 +62,8 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
 
   useEffect(() => { if (result) resultRef.current?.focus(); }, [result]);
   const [, bump] = useState(0);
-  const sameInputs = (a: Record<string, unknown>, b: Record<string, unknown>) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
+  const byKey = ([x]: [string, unknown], [y]: [string, unknown]) => (x < y ? -1 : x > y ? 1 : 0);
+  const sameInputs = (a: Record<string, unknown>, b: Record<string, unknown>) => JSON.stringify(Object.entries(a).sort(byKey)) === JSON.stringify(Object.entries(b).sort(byKey));
   const stored = recallCalculations().find(item => item.source === source && item.id === scoreId);
   const carried = Boolean(stored && checked && sameInputs(stored.inputs, checked.inputs));
   // A carried calculation that no longer matches the values on screen is dropped, never sent on.
