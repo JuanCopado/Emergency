@@ -27,6 +27,10 @@ PROFILE_MODULES = {
     "tx-pulmonary-embolism-dvt-adult": ("pulmonary-embolism", "dvt"),
     "tx-syncope-ed-adult": ("syncope-falls-frailty",),
     "tx-ssti-cellulitis-abscess-adult": ("soft-tissue-infections",),
+    # Gemini P1 batch 1 (review-only, PR157): the module ids are the existing canonical sections.
+    "tx-upper-gi-bleeding-adult": ("upper-gi-bleeding",),
+    "tx-anaphylaxis-adult-pediatric": ("anaphylaxis",),
+    "tx-dka-hhs-adult": ("diabetic-ketoacidosis-hhs",),
 }
 PROCEDURE_BUNDLES = ("procedures-pharmacology.md", "emergency-procedures-index.md", "emergency-procedures-visual.md", "emergency-procedures-physician-visual-index.md")
 

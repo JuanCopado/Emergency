@@ -1,6 +1,6 @@
 # Cola de protocolos pendientes para Gemini — 2026-11-30
 
-Estado: CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE. Derivada de `clinical/references/protocol-coverage-catalog-20261130.json` (se regenera con `python3 clinical/scripts/protocol_coverage_catalog.py`). 132 módulos canónicos: 8 de procedimientos, 59 solo de referencia, 3 con proyección de flujo, 13 con perfil candidato de revisión y **63 sin protocolo**.
+Estado: CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE. Derivada de `clinical/references/protocol-coverage-catalog-20261130.json` (se regenera con `python3 clinical/scripts/protocol_coverage_catalog.py`). 132 módulos canónicos: 8 de procedimientos, 59 solo de referencia, 3 con proyección de flujo, 16 con perfil candidato de revisión y **60 sin protocolo** (anafilaxis, CAD/SHH y HDA ya tienen candidato de revisión de la entrega P1 lote 1 de Gemini; la gota no tiene módulo canónico propio).
 
 Para cada módulo, reutilizar el contenido canónico, las calculadoras admitidas y los fármacos del repositorio (columna de reutilizables); no duplicar calculadoras ni tratamientos existentes; separar núcleo internacional y adaptadores nacionales (INTL-01..07); fuentes primarias; sin inventar dosis ni disponibilidad. Los resultados entran en revisión, no en runtime.
 
@@ -17,13 +17,11 @@ Para cada módulo, reutilizar el contenido canónico, las calculadoras admitidas
 - `adult-cardiac-arrest`
 - `alcohol-withdrawal` — calculadoras: ciwa-ar, rass — fármacos canónicos: dexmedetomidine
 - `altered-consciousness` — calculadoras: avpu
-- `anaphylaxis` — fármacos canónicos: epinephrine
 - `cardiac-tamponade-pericardial-emergency` — fármacos canónicos: norepinephrine
 - `cardiogenic-shock` — calculadoras: map — fármacos canónicos: dobutamine, dopamine, epinephrine, milrinone, norepinephrine
 - `cauda-equina-conus-emergency`
 - `cns-infection`
 - `delirium` — calculadoras: cam, cam-icu — fármacos canónicos: dexmedetomidine
-- `diabetic-ketoacidosis-hhs` — calculadoras: heart, anion-gap, effective-osmolality
 - `ent-emergencies:bell-palsy`
 - `headache-sah`
 - `high-flow-nasal-oxygen` — calculadoras: rox
@@ -47,7 +45,6 @@ Para cada módulo, reutilizar el contenido canónico, las calculadoras admitidas
 - `trauma-major-hemorrhage`
 - `traumatic-intracranial-mass-effect` — calculadoras: map
 - `undifferentiated-shock`
-- `upper-gi-bleeding` — fármacos canónicos: epinephrine
 
 ## Pediatría (20)
 - `bronchiolitis` — calculadoras: heart — fármacos canónicos: epinephrine

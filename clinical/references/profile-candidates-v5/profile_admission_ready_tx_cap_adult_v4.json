@@ -262,7 +262,18 @@
         "Inmunodepresión (fuera de alcance ATS 2025)",
         "NAC grave",
         "Empiema, absceso pulmonar, neumonía necrosante, bacteriemia complicada, endocarditis/meningitis o infección por SARM / P. aeruginosa / Legionella"
-      ]
+      ],
+      "verified_stability_thresholds": {
+        "primary_reference": "ATS 2025 CAP Guideline (doi:10.1164/rccm.202507-1692ST, Table 6) / Dinh 2021 PTC (PMID 33773631)",
+        "temperature_c_max": 37.8,
+        "heart_rate_bpm_strict_lt": 100,
+        "respiratory_rate_min_strict_lt": 24,
+        "systolic_bp_mmhg_min": 90,
+        "spo2_room_air_pct_min": 90,
+        "mental_status": "normal_or_baseline",
+        "oral_intake_maintained": true,
+        "exact_boundary_policy": "Cumple criterios estrictos ATS 2025 Tabla 6 / Dinh 2021 cuando T <= 37.8 °C, FC < 100 lpm, FR < 24 rpm, PAS >= 90 mmHg, SpO2 >= 90 % aire ambiente, estado mental basal y tolerancia oral; en la frontera exacta HR == 100 o RR == 24 (admitida por Halm 1998 / ATS-IDSA 2007 <=100 / <=24) marcar borderline_stability_verify_clinician para confirmación médica antes de suspender al día 3."
+      }
     },
     "levofloxacin_exact_renal_table_cima_69386": {
       "source": "CIMA 69386 (Levofloxacino Normon 5 mg/mL IV) & CIMA 91030 (Levofloxacino Basi 5 mg/mL IV) §4.2 verbatim",
@@ -388,7 +399,7 @@
       "Si toma fluoroquinolona: dolor o inflamación repentina en un tendón (p. ej. talón de Aquiles) -> suspender y consultar de inmediato."
     ],
     "criterios_de_reconsulta": [
-      "Reconsultar de inmediato en Urgencias o solicitar atención urgente ante cualquier signo de alarma o ausencia de mejoría a las 48–72 horas."
+      "Acudir de inmediato a Urgencias o activar los servicios de emergencias médicas locales ante cualquier signo de alarma o ausencia de mejoría a las 48–72 horas."
     ]
   },
   "test_cases": [

@@ -1,5 +1,11 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Entrega Gemini P0 cierre + P1 lote 1 · 30/11/2026
+- 16/16 hashes del manifiesto verificados e incorporados: 8 perfiles v5, matriz de alta, prep v6, dossiers, intl06 residual y P1 lote 1. Validadores reales: 11/11 perfiles sin problema estructural, ninguno listo. Mis correcciones P0 previas quedan subsumidas (sin duplicar); se conservan mis tests, adaptados.
+- Nuevos detectores sobre lo que sigue sin fuente: `CAP_ORAL_INTAKE_CRITERION_UNVERIFIED`, `WELLENS_URGENT_ANGIOGRAPHY_CLAIM_UNVERIFIED`.
+- P1 lote 1 (gota, HDA, anafilaxia, CAD/SHH + 4 alertas): solo revisión (`closure_review.p1_batch1_report`), calculadoras reutilizadas por alias del registro. Contradicciones registradas, no adoptadas: pauta colchicina PT (bloqueo aprobado intacto) y potasio en CAD 20–40 mEq/h frente a 10 mmol/h de ADA 2024. Retorno a Gemini en `docs/coordination/RETORNO_A_GEMINI_P1_LOTE1_20261130.md`.
+- Cobertura: 60 módulos sin protocolo (antes 63); 16 con candidato de revisión.
+
 ## Continuidad asistencial · P0 y adaptadores · 30/11/2026
 - 112: eliminado de los 9 textos de alta de los perfiles vigentes (v5) y de la matriz de alta; sustituido por recomendación de reconsulta/atención urgente. Se retira el diccionario de números de emergencia (`EMERGENCY_NUMBERS`); `localize_emergency_text` ya no usa país. El detector marca cualquier 112/911/999.
 - Wellens (IAMCEST v4): ya no figura como equivalente OMI de reperfusión inmediata; patrón de T bifásica/invertida V2–V3 que alerta de estenosis crítica probable de DA (PubMed 28341793, no exclusivo de DA 37228569), valoración cardiológica urgente. Tiempos de angiografía y contraindicación de prueba de esfuerzo: NO VERIFICADO (originales no leídos).

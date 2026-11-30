@@ -42,7 +42,7 @@ class LatestCandidates(unittest.TestCase):
         for pid, text in blockers.items():
             self.assertNotIn("EMERGENCY_NUMBER_HARDCODED_112", text, pid)  # corrected: reconsultation wording, no phone number
         self.assertNotIn("PE_RIVAROXABAN_MISSED_DOSE_ABSENT_FROM_DISCHARGE", blockers["tx-pulmonary-embolism-dvt-adult"])
-        self.assertIn("PE_AHA_ACC_SUBCATEGORY_CLAIM_UNVERIFIED", blockers["tx-pulmonary-embolism-dvt-adult"])
+        self.assertNotIn("PE_AHA_ACC_SUBCATEGORY_CLAIM_UNVERIFIED", blockers["tx-pulmonary-embolism-dvt-adult"])  # removed in the Gemini closure
         self.assertNotIn("PE_AHA_ACC_C_AND_D_FUSED", blockers["tx-pulmonary-embolism-dvt-adult"])  # fixed in the new version
         self.assertNotIn("WELLENS_GROUPED_WITH_REPERFUSION_EQUIVALENTS", blockers["tx-stemi-acute-phase-adult"])
         self.assertNotIn("CAP_STABILITY", blockers["tx-cap-adult"])
@@ -200,7 +200,7 @@ class DischargeConnection(unittest.TestCase):
             self.assertEqual(result["bound_plan_digest"], self.DIGEST)
             text = json.dumps(result["payload"], ensure_ascii=False)
             self.assertNotRegex(text, r"(?<!\d)(112|911|999)(?!\d)")
-            self.assertIn("reconsultar", text.lower())
+            self.assertRegex(text.lower(), r"reconsult|emergencias médicas locales")
 
     def test_it_never_decides_the_discharge_and_inpatient_only_profiles_stay_not_applicable(self):
         for pid, _ in readiness.CANDIDATE_FILES_V5:

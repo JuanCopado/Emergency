@@ -217,13 +217,14 @@ class LatestCandidatesV6(unittest.TestCase):
             self.assertEqual(entry["intl06_remaining_findings"], findings)
             self.assertIs(entry["intl06_national_adapters_closed"], not bool(findings))
 
-    def test_corrected_defects_are_gone_and_the_unverified_claim_stays_reported(self):
+    def test_corrected_defects_are_gone_and_the_remaining_unverified_claims_stay_reported(self):
         blockers = {pid: " | ".join(item["material_blockers"]) for pid, item in REPORT6.items()}
         for blocker in blockers.values():
             self.assertNotIn("EMERGENCY_NUMBER_HARDCODED_112", blocker)
         self.assertNotIn("WELLENS_GROUPED_WITH_REPERFUSION_EQUIVALENTS", blockers["tx-stemi-acute-phase-adult"])
         self.assertNotIn("PE_RIVAROXABAN_MISSED_DOSE_ABSENT_FROM_DISCHARGE", blockers["tx-pulmonary-embolism-dvt-adult"])
-        self.assertIn("PE_AHA_ACC_SUBCATEGORY_CLAIM_UNVERIFIED", blockers["tx-pulmonary-embolism-dvt-adult"])
+        self.assertNotIn("PE_AHA_ACC_SUBCATEGORY_CLAIM_UNVERIFIED", blockers["tx-pulmonary-embolism-dvt-adult"])  # removed in the Gemini closure
+        self.assertIn("CAP_ORAL_INTAKE_CRITERION_UNVERIFIED", blockers["tx-cap-adult"])
         self.assertEqual(REPORT6["tx-renal-colic-and-uti-adult"]["material_blockers"], [readiness.UNIVERSAL_BLOCKER])
         self.assertEqual(REPORT6["tx-ssti-cellulitis-abscess-adult"]["material_blockers"], [readiness.UNIVERSAL_BLOCKER])
 

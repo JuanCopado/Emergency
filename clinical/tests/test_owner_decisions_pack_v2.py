@@ -36,9 +36,9 @@ class OwnerDecisionsPackV2Tests(unittest.TestCase):
         self.assertIn("autorrevisión", dossiers["self_review_disclosure"].lower())
         report = {row["profile_id"]: row for row in assess_v6()}
         self.assertTrue(all(not row["ready_for_activation"] for row in report.values()))
-        self.assertFalse(any("CAP_STABILITY" in blocker for blocker in report["tx-cap-adult"]["material_blockers"]))
+        self.assertTrue(any("CAP_ORAL_INTAKE" in blocker for blocker in report["tx-cap-adult"]["material_blockers"]))
         self.assertNotIn("PE_RIVAROXABAN_MISSED_DOSE_ABSENT_FROM_DISCHARGE", report["tx-pulmonary-embolism-dvt-adult"]["material_blockers"])
-        self.assertTrue(any("PE_AHA_ACC_SUBCATEGORY" in blocker for blocker in report["tx-pulmonary-embolism-dvt-adult"]["material_blockers"]))
+        self.assertFalse(any("PE_AHA_ACC_SUBCATEGORY" in blocker for blocker in report["tx-pulmonary-embolism-dvt-adult"]["material_blockers"]))
 
     def test_intl06_closure_contract_matches_the_review_candidates(self):
         reference = ROOT / "references"

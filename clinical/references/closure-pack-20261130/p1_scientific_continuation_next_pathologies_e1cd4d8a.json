@@ -1,0 +1,127 @@
+{
+  "schema": "emergency.p1-scientific-continuation-next-pathologies-and-alerts.e1cd4d8a.v1",
+  "generated_utc": "2026-11-30T15:25:00Z",
+  "pr_reference": "PR154 / e1cd4d8a (CI 22/22 PASS)",
+  "admission_status": "REVIEW_ONLY_NOT_RUNTIME",
+  "runtime_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "deduplication_policy": "Excluye los 11 perfiles cerrados y las 29+5 alertas consolidadas en resolved_29_clinical_references_registry_v3.json.",
+  "next_acute_pathologies_review_only": [
+    {
+      "profile_id": "tx-acute-gout-flare-adult",
+      "display_name_es": "Brote agudo de gota — adulto",
+      "locked_owner_decision_incorporated": "DEC-COLCHICINE-EU-US-01",
+      "primary_sources": [
+        "ACR 2020 Gout Guideline (FitzGerald JD et al. Arthritis Care Res 2020;72:744-760)",
+        "EULAR 2016 Gout Management Recommendations (Richette P et al. Ann Rheum Dis 2017;76:29-42)",
+        "AEMPS CIMA 78947 (Colchicina SEID 0,5 mg, rev. Dic 2025 §§3, 4.2, 4.3, 4.5, 4.6, 4.8)",
+        "AEMPS CIMA 47797 (Colchimax 0,5/5 mg — asociación con dicicloverina)",
+        "INFARMED PT med_id=2073 (Colchicine 1 mg Jaba Recordati, 30-09-2022 §§3, 4.1–4.5, 5.2)",
+        "EMA EU/1/26/2048/001 (Colquicina AGEPHA Pharma 0,5 mg — EXCLUIDA de gota aguda)"
+      ],
+      "clinical_contract_summary": {
+        "mandatory_exclusion_first": "Descartar artritis séptica (artrocentesis diagnóstica si monoartritis aguda febril o sospecha infecciosa) antes de iniciar antiinflamatorio/colchicina.",
+        "first_line_options_mutually_exclusive": [
+          "Colchicina condicionada a presentación pura (`DEC-COLCHICINE-EU-US-01`): ES `CIMA 78947` (`0,5 mg`, no fraccionable a `0,25 mg`): `1 mg` inicial + `0,5 mg` a 1 h (máx. `2 mg/24 h`, máx. `6 mg/4 d`, `3 mg/4 d` en `> 70 años`, lavado `3 d`); PT `med_id=2073` (`1 mg` divisible en `0,5 mg`): `1 mg` primeras 12 h + `0,5 mg` a 1 h, luego `0,5 mg 2–3×/d`, tope `2 mg/d §5.2`, mitad dosis `ClCr < 50`, alternativa `< 10`; US `0,6 mg` puro: `1,2 mg + 0,6 mg` a 1 h.",
+          "AINE a dosis antiinflamatoria plena si ausencia de contraindicaciones (`CONTRA-NSAID-HIGH-RISK`, `DUP-02`).",
+          "Corticoide oral (`prednisona/prednisolona 30–35 mg/d × 5 d`) o intraarticular si contraindicación a colchicina y AINEs."
+        ],
+        "chronic_urt_guard": "NO suspender ni iniciar/titular bruscamente alopurinol o febuxostat durante el brote agudo (`ALR-ALLOPURINOL-NO-ACUTE-CHANGE-AND-HLA-B5801`)."
+      }
+    },
+    {
+      "profile_id": "tx-upper-gi-bleeding-adult",
+      "display_name_es": "Hemorragia digestiva alta aguda (HDA varicosa y no varicosa) — adulto",
+      "canonical_calculators_reused": [
+        "glasgow-blatchford",
+        "rockall",
+        "shock-index-formula"
+      ],
+      "primary_sources": [
+        "ESGE 2021 Non-Variceal Upper GI Bleeding Guideline Update (Gralnek IM et al. Endoscopy 2021;53:300-332)",
+        "Baveno VII Consensus Workshop in Portal Hypertension (de Franchis R et al. J Hepatol 2022;76:959-974)",
+        "ACG 2021 Upper GI and Ulcer Bleeding Guideline (Laine L et al. Am J Gastroenterol 2021;116:899-917)"
+      ],
+      "clinical_contract_summary": {
+        "resuscitation": "2 vías gruesas, reposición hemodinámica, estrategia transfusional restrictiva (`Hb objetivo 7–8 g/dL`; `8–9 g/dL` si cardiopatía isquémica activa), reversión de anticoagulación según gravedad (`CONF-13`), endoscopia `<= 24 h` (`<= 12 h` si sospecha varicosa).",
+        "variceal_suspected_bundle": "Vasoactivo esplácnico inmediato (terlipresina / somatostatina / octreótido) + profilaxis antibiótica obligatoria (`Ceftriaxona 1 g IV/24 h`, respetar `INTER-CEFTRIAXONE-CALCIUM-IV`) + lactulosa/prevención encefalopatía."
+      }
+    },
+    {
+      "profile_id": "tx-anaphylaxis-adult-pediatric",
+      "display_name_es": "Anafilaxia aguda — adulto y pediatría",
+      "canonical_calculators_reused": [
+        "mgkg-dose"
+      ],
+      "primary_sources": [
+        "EAACI Anaphylaxis Guideline 2021 Update (Muraro A et al. Allergy 2022;77:357-377)",
+        "World Allergy Organization (WAO) Anaphylaxis Guidance 2020 (Cardona V et al. World Allergy Organ J 2020;13:100472)",
+        "AEMPS CIMA 68552 / 35403 / 89175 & INFARMED Adrenalina Labesfal 1 mg/mL (1:1000)"
+      ],
+      "clinical_contract_summary": {
+        "first_line_mandatory": "Adrenalina `1 mg/mL (1:1000)` **IM** en cara anterolateral del muslo sin demora: `0,01 mg/kg` (adulto/`>= 50 kg`: `0,5 mg = 0,5 mL`; `25–50 kg`: `0,3 mg = 0,3 mL`; `< 25 kg`: `0,01 mg/kg`, `weight_kg` separado de edad `A07`), repetible cada `5–15 min` si no responde.",
+        "hard_guards": "Antihistamínicos H1/H2 y corticoides sistémicos NUNCA sustituyen ni retrasan la adrenalina IM; posición supina con piernas elevadas (semisentado solo si distrés respiratorio); bolo cristaloide `20 mL/kg` si hipotensión; observación `>= 4–8 h` (más prolongada si grave o bifásica)."
+      }
+    },
+    {
+      "profile_id": "tx-dka-hhs-adult",
+      "display_name_es": "Cetoacidosis diabética (CAD) y estado hiperglucémico hiperosmolar (SHH) — adulto",
+      "canonical_calculators_reused": [
+        "anion-gap",
+        "corrected-sodium",
+        "serum-osmolality",
+        "free-water-deficit"
+      ],
+      "primary_sources": [
+        "ADA / EASD / JBDS / AACE / DTS 2024 Hyperglycemic Crises in Adults Consensus Report (Umpierrez GE et al. Diabetes Care 2024;47(8):1257-1275)"
+      ],
+      "clinical_contract_summary": {
+        "potassium_hard_stop_conf05": "Antes de iniciar insulina IV verificar `K+` sérico (`CONF-05`): si **`K+ <= 3,5 mEq/L` -> STOP insulina IV**, reponer potasio (`20–40 mEq/h` según vía/monitorización) hasta `K+ > 3,5 mEq/L`.",
+        "fluids_and_insulin": "Cristaloide isotónico inicial (`1.000 mL` 1.ª h); insulina regular IV continua fija `0,1 UI/kg/h` (`0,05 UI/kg/h` en SHH puro); añadir dextrosa al alcanzar `200–250 mg/dL` (`CAD`) o `250–300 mg/dL` (`SHH`) sin suspender insulina hasta resolución de cetosis/hiperosmolaridad; solapar insulina basal SC `1–2 h` antes de retirar bomba IV."
+      }
+    }
+  ],
+  "new_pharmacological_alerts_non_duplicated": [
+    {
+      "alert_id": "ALR-COLCHICINE-CYP3A4-PGP-14D-AND-AGEPHA-EXCLUSION",
+      "runtime_allowed": false,
+      "sources": [
+        "CIMA 78947 §§4.3, 4.5",
+        "CIMA 47797",
+        "INFARMED med_id=2073 §4.5",
+        "EMA EU/1/26/2048/001"
+      ],
+      "rule_es": "Bloqueo duro de colchicina en ClCr < 30 mL/min, durante tratamiento con inhibidores potentes CYP3A4/P-gp y en los 14 días posteriores si existe IR/IH (CIMA 78947 §4.3); en PT (med_id=2073 §4.5) contraindicación con macrólidos (salvo espiramicina) y pristinamicina; exclusión de Colquicina AGEPHA 0,5 mg en gota aguda y aviso anticolinérgico en Colchimax."
+    },
+    {
+      "alert_id": "ALR-ALLOPURINOL-NO-ACUTE-CHANGE-AND-HLA-B5801",
+      "runtime_allowed": false,
+      "sources": [
+        "ACR 2020 Gout Guideline"
+      ],
+      "rule_es": "No suspender ni modificar bruscamente alopurinol/febuxostat crónico durante un brote agudo de gota; cribado HLA-B*58:01 en poblaciones de riesgo antes de iniciar alopurinol."
+    },
+    {
+      "alert_id": "ALR-ISOPRENALINE-FIXED-MCGMIN-NO-WEIGHT",
+      "runtime_allowed": false,
+      "sources": [
+        "OWNER-ISOPRENALINE-FIXED-20261129",
+        "CONF-04-BRADYCARDIA-ISO-PLUS-ACS-ARRHYTHMIA",
+        "CIMA 47131/91119",
+        "Macure PT"
+      ],
+      "rule_es": "Perfusión de isoprenalina en bloqueo AV completo / bradicardia refractaria dosificada exclusivamente en mcg/min desde 5 mcg/min (nunca por peso), con cantidad total editable (1 mg habitual = 5 amp. × 0,2 mg) en 100 / 250 / 500 mL (30 / 75 / 150 mL/h)."
+    },
+    {
+      "alert_id": "ALR-DOAC-DUAL-CYP3A4-PGP-AND-ST-JOHNS-WORT",
+      "runtime_allowed": false,
+      "sources": [
+        "EMA Eliquis (act. 10/04/2026) §4.3/§4.5",
+        "EMA Rivaroxaban (act. 06/11/2026) §4.4/§4.5"
+      ],
+      "rule_es": "Bloqueo/contraindicación de apixabán y rivaroxabán con inductores potentes CYP3A4+P-gp (rifampicina, carbamazepina, fenitoína, fenobarbital, hierba de San Juan/hipérico) o inhibidores duales potentes (ketoconazol, itraconazol, voriconazol, ritonavir)."
+    }
+  ]
+}

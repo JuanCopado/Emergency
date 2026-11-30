@@ -190,6 +190,12 @@ def detect_defects(profile):
     if pid == "tx-stemi-acute-phase-adult":
         if any("Wellens" in str(item) and re.search(r"OMI|reperfus", str(item)) and not re.search(r"Wellens[^.;]{0,60}\bNO es un equivalente", str(item)) for item in profile.get("required_inputs", [])):
             found.append("WELLENS_GROUPED_WITH_REPERFUSION_EQUIVALENTS")
+    if pid == "tx-cap-adult" and re.search(r'"oral_intake_maintained":\s*true', blob):
+        # The repository evaluator has no oral-intake criterion (ATS 2025 as read in the open summary); the primary Table 6 was not read by
+        # either side, so the criterion stays an unresolved discrepancy rather than an adopted rule.
+        found.append("CAP_ORAL_INTAKE_CRITERION_UNVERIFIED (el perfil la lista bajo ATS 2025 Tabla 6; el evaluador del repositorio no la usa; tabla primaria no leída)")
+    if pid == "tx-stemi-acute-phase-adult" and re.search(r"coronariograf[ií]a urgente|SCASEST de muy alto riesgo", json.dumps(profile.get("required_inputs", []), ensure_ascii=False)):
+        found.append("WELLENS_URGENT_ANGIOGRAPHY_CLAIM_UNVERIFIED (calificarlo de muy alto riesgo con coronariografía urgente: fuente primaria no leída)")
     if pid == "tx-cap-adult":
         rule = profile.get("treatment_and_pharmacological_preparation", {}).get("duration_and_clinical_stability_rule", {})
         # Reconciled: the profile keeps the repository's strict rule as operational and states the exact-boundary policy
