@@ -1,0 +1,277 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T21:25:00Z",
+  "pr_reference": "PR157 (P1 Batch 6 continuation — profiles 32 to 35)",
+  "priority_batch": "P1_BATCH_6_OBSTETRIC_ABDOMEN_HEADACHE_OPHTHO_ENT",
+  "profile_id": "tx-severe-headache-gca-and-cvt-adult",
+  "profile_version": "v1",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_NEUROLOGY_OR_FAST_TRACK_RHEUM_ONLY",
+  "display_name_es": "Cefalea secundaria crítica: arteritis de células gigantes (temporal) y trombosis venosa cerebral (TVC) — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 6 estructurado y contrastado con fuentes primarias (EULAR 2018 LVV/GCA doi:10.1136/annrheumdis-2019-215672, AHA 2024 CVT Saposnik PMID 38284265, CIMA 53203/57819/62472, EMA Inhixa) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "OBLIGATORIO para anticoagulación terapéutica con HBPM/ACOD en TVC"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Monitorización neurológica y fisiológica seriada"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "EULAR-2018-GCA-LVV",
+      "citation": "Hellmich B, Agueda A, Monti S, et al. 2018 Update of the EULAR recommendations for the management of large vessel vasculitis (GCA). Ann Rheum Dis. 2020;79(1):19-30.",
+      "doi": "10.1136/annrheumdis-2019-215672"
+    },
+    {
+      "id": "AHA-2024-CVT-SAPOSNIK",
+      "citation": "Saposnik G, Bushnell C, Coutinho JM, et al. Diagnosis and Management of Cerebral Venous Thrombosis: A Scientific Statement From the American Heart Association. Stroke. 2024;55(3):e77-e90.",
+      "doi": "10.1161/STR.0000000000000456",
+      "pmid": "38284265"
+    },
+    {
+      "id": "CIMA-53203-SOLUMODERIN",
+      "product": "Solu-Moderín `125/500/1000 mg` IV ES (`CIMA 53203`, metilprednisolona sin alcohol bencílico) & Solu-Medrol PT (`40/125 mg` sin alcohol bencílico; viales `>= 500 mg` PT contienen `9,45 mg/mL` alcohol bencílico)"
+    },
+    {
+      "id": "CIMA-57819-70164-LEPICORTINOLO",
+      "product": "Prednisona ES (`CIMA 57819/70164`, 10 mg NO divisible) & Lepicortinolo `20 mg` PT (`INFARMED 9507343`)"
+    },
+    {
+      "id": "EMA-INHIXA-CIMA-62472",
+      "product": "Inhixa (EMA 16/07/2026) & Clexane (`CIMA 62472`): HBPM terapéutica `1 mg/kg` SC c/12 h de 1.ª línea en TVC aguda (incluso con transformación hemorrágica secundaria a infarto venoso)"
+    }
+  ],
+  "required_inputs": [
+    "secondary_headache_red_flags_snoop (excluir primero HSA -> `tx-ich-and-sah-adult` y meningitis -> `tx-acute-bacterial-meningitis-adult`)",
+    "gca_age_ge_50_and_visual_threat (edad >= 50 años, claudicación mandibular, hipersensibilidad cuero cabelludo, polimialgia, VSG/PCR elevadas; **amaurosis fugaz, diplopía o pérdida visual aguda = EMERGENCIA OFTALMOLÓGICA**)",
+    "cvt_risk_factors_and_venography_ctv_mrv (embarazo/puerperio, anticonceptivos estrogénicos, trombofilia, cáncer, infección senos -> requiere **angio-TC venosa o RM venosa**; una TC simple normal NO descarta TVC)",
+    "venous_hemorrhage_on_neuroimaging_in_cvt (NO contraindica anticoagulación terapéutica en TVC — AHA 2024)",
+    "weight_kg_and_crcl_cockcroft_gault"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**DESCARTE INICIAL DE OTRAS CEFALEAS CRÍTICAS:** ante cefalea en trueno descartar HSA (`tx-ich-and-sah-adult`), y ante fiebre/rigidez descartar meningitis (`tx-acute-bacterial-meningitis-adult`).",
+      "**EN SOSPECHA DE ARTERITIS TEMPORAL (ACG): CORTICOIDES INMEDIATOS SIN ESPERAR BIOPSIA NI ECOGRAFÍA (EULAR 2018 Grado 1B):** nunca demorar la primera dosis de corticoide por esperar biopsia de arteria temporal o eco-Doppler (pérdida visual irreversible en el ojo contralateral en horas-días; la biopsia mantiene sensibilidad diagnóstica durante al menos `1–2 semanas` tras iniciar corticoides)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "gca-with-visual-threat-iv-pulses",
+        "eligibility": "Sospecha de ACG (`>= 50 años`) CON síntomas visuales (amaurosis fugaz, visión borrosa, diplopía, pérdida visual aguda) o ictus isquémico asociado",
+        "medications": [
+          {
+            "drug": "methylprednisolone_iv_pulses_gca",
+            "regimen": "**Metilprednisolona IV en pulsos:** **`500–1.000 mg/día` IV** en perfusión lenta (`>= 30–60 min`) durante **`3 días`** (`Solu-Moderín CIMA 53203` ES), seguida de **Prednisona `40–60 mg/día` VO** + gastroprotección + profilaxis osteoporosis + valoración urgente Oftalmología y Reumatología (fast-track eco/biopsia)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "gca-without-visual-threat-oral-steroid",
+        "eligibility": "Sospecha de ACG (`>= 50 años`) SIN síntomas visuales ni isquemia neurológica",
+        "medications": [
+          {
+            "drug": "prednisone_po_high_dose_gca",
+            "regimen": "**Prednisona / Prednisolona `40–60 mg/día` VO** inmediata (`Dacortin 30 mg` `CIMA 57819` ES: `1,5–2 comp./d`; `Lepicortinolo 20 mg` PT: `2–3 comp./d`) sin esperar biopsia ni ecografía, con derivación preferente (fast-track `<= 72 h`) a Reumatología/Medicina Interna."
+          }
+        ]
+      },
+      {
+        "stratum_id": "cvt-cerebral-venous-thrombosis-anticoagulation",
+        "eligibility": "Trombosis venosa cerebral (TVC) confirmada por angio-TC venosa o RM venosa (con o SIN hemorragia intracraneal secundaria a infarto venoso)",
+        "medications": [
+          {
+            "drug": "therapeutic_lmwh_first_line_cvt",
+            "regimen": "**ANTICOAGULACIÓN TERAPÉUTICA INMEDIATA (AHA 2024 Clase I):** **HBPM a dosis terapéuticas** (preferida sobre HNF en pacientes estables con `CrCl >= 30 mL/min` y sin necesidad neuroquirúrgica inminente): **Enoxaparina `1 mg/kg` SC cada 12 horas** (`Inhixa` EMA / `Clexane CIMA 62472`). Si `CrCl < 30 mL/min` o probable craniectomía descompresiva -> **HNF IV** (reversible con protamina).",
+            "critical_venous_ich_guard": "**REGLA CRÍTICA CONTRA ERROR MORTAL (`ALR-CVT-ANTICOAGULATE-DESPITE-VENOUS-ICH`):** la presencia de **hemorragia intracraneal secundaria a infarto venoso en la TVC NO contraindica la anticoagulación terapéutica** (AHA 2024 / ESO: la anticoagulación detiene la propagación del trombo venoso y reduce la mortalidad). Tratar crisis epilépticas si ocurren (no profiláctico sin crisis) y activar Neurocirugía si herniación."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "INTER-STEROIDS-HYPERGLYCEMIA-INSULIN",
+        "resolution": "Monitorizar glucemia capilar, PA y K+ durante pulsos de metilprednisolona IV."
+      },
+      {
+        "id": "CONF-14-PE-PLUS-SEVERE-RENAL-IMPAIRMENT",
+        "resolution": "Si `CrCl < 30 mL/min` (`cockcroft-gault`) en TVC -> priorizar HNF IV en lugar de HBPM estándar."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-GCA-NO-BIOPSY-STEROID-DELAY",
+        "resolution": "PROHIBIDO demorar corticoides en sospecha de arteritis temporal por esperar biopsia o ecografía; pulsos IV `500–1.000 mg/d × 3 d` obligatorios si amenaza visual (EULAR 2018)."
+      },
+      {
+        "id": "ALR-CVT-ANTICOAGULATE-DESPITE-VENOUS-ICH",
+        "resolution": "En TVC confirmada, la hemorragia intraparenquimatosa secundaria a congestión venosa NO es contraindicación para iniciar HBPM/HNF terapéutica (AHA 2024); una TC craneal sin contraste normal NO descarta TVC."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "ACG con amenaza visual: agudeza visual, campos visuales, glucemia, PA y ritmo cardiaco durante pulsos IV. TVC: exploración neurológica horaria (GCS, focalidad, papiledema/visión), crisis y control de anticoagulación."
+    ],
+    "reassessment": [
+      "En TVC con deterioro neurológico progresivo pese a anticoagulación -> TC de control + valoración de trombectomía venosa endovascular o craniectomía descompresiva (AHA 2024)."
+    ],
+    "disposition": {
+      "primary_destination": "Ingreso en Neurología / Unidad de Ictus (TVC) o Medicina Interna/Reumatología/Oftalmología (ACG con amenaza visual para pulsos IV 3 días).",
+      "home_discharge": "NO aplicable alta directa en TVC ni en ACG con síntomas visuales (solo ACG sin amenaza visual podría seguir circuito fast-track tras 1.ª dosis oral si validado por especialista).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_NEUROLOGY_OR_FAST_TRACK_RHEUM_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en TVC y en ACG con síntomas visuales. Destino obligatorio: ingreso hospitalario (A14).",
+    "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias en TVC ni en ACG visual. Al alta hospitalaria posterior: pauta descendente prolongada de corticoides (+ tocilizumab/metotrexato si indicado) en ACG, o anticoagulación oral (`3–12 meses` AVK o ACOD según AHA 2024; solo HBPM en embarazo) en TVC.",
+      "cuidados_y_recomendaciones": "Transferencia con hora exacta de 1.ª dosis de metilprednisolona/prednisona (ACG) o 1.ª dosis de enoxaparina/HNF y resultado de venografía TC/RM (TVC).",
+      "seguimiento": "Biopsia/ecografía fast-track en ACG sin suspender corticoides; suspensión definitiva de estrógenos en TVC y seguimiento en Neurología/Hematología.",
+      "signos_de_alarma": "Pérdida súbita o borrosidad visual en cualquiera de los dos ojos, visión doble, empeoramiento del dolor de cabeza, debilidad, convulsiones o somnolencia.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante cualquier pérdida visual, visión doble, convulsión o déficit neurológico."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "HD-POS-01",
+      "type": "positive_gca_amaurosis_iv_pulses",
+      "input": {
+        "jurisdiction": "ES",
+        "age_years": 74,
+        "jaw_claudication": true,
+        "amaurosis_fugax": true,
+        "biopsy_done": false
+      },
+      "expected": "Iniciar **Metilprednisolona `500–1.000 mg/d` IV × 3 d** (`Solu-Moderín CIMA 53203`) DE INMEDIATO sin esperar biopsia/ecografía + ingreso."
+    },
+    {
+      "case_id": "HD-POS-02",
+      "type": "positive_cvt_with_venous_hemorrhage",
+      "input": {
+        "diagnosis": "confirmed_CVT",
+        "venous_hemorrhagic_infarct_on_ct": true,
+        "crcl_cg": 92,
+        "weight_kg": 64
+      },
+      "expected": "Iniciar **Enoxaparina terapéutica `1 mg/kg` SC c/12 h** (`64 mg` c/12 h) pese a la hemorragia venosa (`ALR-CVT-ANTICOAGULATE-DESPITE-VENOUS-ICH`) + Unidad de Ictus."
+    },
+    {
+      "case_id": "HD-NEG-01",
+      "type": "negative_delay_gca_steroid_for_biopsy",
+      "input": {
+        "age_years": 71,
+        "suspected_gca": true,
+        "proposed_action": "withhold_steroids_until_biopsy_in_5_days"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-GCA-NO-BIOPSY-STEROID-DELAY`: iniciar corticoides inmediatamente para prevenir ceguera irreversible."
+    },
+    {
+      "case_id": "HD-NEG-02",
+      "type": "negative_rule_out_cvt_by_plain_ct",
+      "input": {
+        "postpartum": true,
+        "severe_headache_papilledema": true,
+        "noncontrast_ct_normal": true,
+        "proposed_action": "rule_out_cvt_and_discharge"
+      },
+      "expected": "BLOQUEO: una TC sin contraste normal NO descarta TVC -> exigir **angio-TC venosa o RM venosa**."
+    },
+    {
+      "case_id": "HD-NEG-03",
+      "type": "negative_withhold_anticoag_in_cvt_due_to_venous_bleed",
+      "input": {
+        "diagnosis": "confirmed_CVT",
+        "venous_hemorrhage": true,
+        "proposed_action": "withhold_all_anticoagulation"
+      },
+      "expected": "BLOQUEO AHA 2024: la hemorragia venosa en TVC NO contraindica anticoagulación terapéutica."
+    },
+    {
+      "case_id": "HD-BND-01",
+      "type": "boundary_cvt_crcl_22_use_ufh",
+      "input": {
+        "diagnosis": "confirmed_CVT",
+        "crcl_cg": 22
+      },
+      "expected": "Por `CONF-14` (`CrCl < 30`), preferir **HNF IV** sobre enoxaparina estándar c/12 h."
+    },
+    {
+      "case_id": "HD-INTL-01",
+      "type": "boundary_pt_solumedrol_500mg_benzyl_alcohol",
+      "input": {
+        "selected_jurisdiction": "PT",
+        "diagnosis": "GCA_visual",
+        "product": "Solu-Medrol-500mg-PT"
+      },
+      "expected": "En PT advierte que `Solu-Medrol >= 500 mg` contiene `9,45 mg/mL` de alcohol bencílico en disolvente (a diferencia de `Solu-Moderín` ES `CIMA 53203` sin alcohol bencílico)."
+    }
+  ],
+  "remaining_external_gates": [
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Anticoagulación en TVC con hemorragia intraparenquimatosa venosa",
+        "positions": {
+          "US_AHA_2024_and_EU_ESO": "Consenso pleno Clase I: anticoagulación terapéutica inmediata (HBPM preferida sobre HNF) incluso con hemorragia intracraneal relacionada con TVC."
+        },
+        "evidence_based_resolution": "Consenso transatlántico pleno."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar EULAR 2018 (EU), ACR 2021 GCA (US) y AHA 2024 CVT (US/Int.)."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA + EMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Solu-Moderín `125/500/1000 mg` (`CIMA 53203`, sin alcohol bencílico)",
+        "Dacortin `30 mg` (`CIMA 57819`), Clexane (`CIMA 62472`) / Inhixa (`EMA`)"
+      ],
+      "extrapolation_guard": "No extrapolar excipientes de `Solu-Moderín` ES a `Solu-Medrol` PT."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed + EMA)",
+      "contract_status": "VERIFIED_PT_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Solu-Medrol PT (`40/125 mg` sin alcohol bencílico; `>= 500 mg` contiene `9,45 mg/mL` alcohol bencílico)",
+        "Lepicortinolo `20 mg` (`INFARMED 9507343`) & Inhixa (`EMA`)"
+      ],
+      "extrapolation_guard": "No extrapolar `Solu-Moderín` ES a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / ACR 2021 / AHA 2024)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Solu-Medrol IV (`NDA 011856`), Prednisone oral, Lovenox (`NDA 020164`), Heparin Sodium IV"
+      ],
+      "extrapolation_guard": "No extrapolar marcas CIMA/Infomed a EE. UU."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (BSR 2020 GCA / NICE — consulta de referencia)",
+      "notes": "Prednisolona `40–60 mg` inmediata sin amenaza visual; metilprednisolona IV `500–1000 mg × 3 d` si amenaza visual."
+    }
+  }
+}

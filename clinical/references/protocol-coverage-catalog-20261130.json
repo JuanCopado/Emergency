@@ -9,14 +9,13 @@
   "modules": 132,
   "procedures": 8,
   "with_flow_projection": 3,
-  "with_review_only_candidate_profile": 36,
+  "with_review_only_candidate_profile": 40,
   "reference_only": 59,
   "reachable_by_fast": 35,
-  "protocol_gaps": 44
+  "protocol_gaps": 43
  },
  "protocol_gap_module_ids": [
   "abdominal-aortic-aneurysm",
-  "acute-abdomen",
   "acute-liver-failure",
   "acute-mesenteric-ischemia",
   "acute-respiratory-failure",
@@ -129,10 +128,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-acute-infectious-abdomen-appendicitis-diverticulitis-peritonitis"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -141,7 +142,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "acute-aortic-syndrome",
@@ -1412,10 +1413,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": true
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-ophtho-ent-acute-angle-closure-and-epistaxis-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -1557,7 +1560,8 @@
     "reference_only": false
    },
    "candidate_profile_ids": [
-    "tx-ich-and-sah-adult"
+    "tx-ich-and-sah-adult",
+    "tx-severe-headache-gca-and-cvt-adult"
    ],
    "calculators_named": {
     "scales": [],
@@ -1967,10 +1971,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": true
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-obstetric-emergencies-preeclampsia-eclampsia-pph"
+   ],
    "calculators_named": {
     "scales": [
      "heart"
@@ -1994,10 +2000,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": true
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-ophtho-ent-acute-angle-closure-and-epistaxis-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []

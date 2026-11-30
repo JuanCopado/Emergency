@@ -1,5 +1,9 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Lote 6 Gemini (registro v3, 35 perfiles) · 30/11/2026
+- ZIP recuperado de la carpeta común: 37.645 bytes, SHA-256 `d0d51192…d12` coincide; 8/8 ficheros por manifiesto. Perfiles: urgencias obstétricas (preeclampsia/eclampsia/HPP), abdomen agudo infeccioso, cefalea crítica (ACG/TVC) y oftalmología/ORL (GAAC/epistaxis). Solo revisión; 0 problemas estructurales; INTL-01 pendiente en los 4.
+- El revisor y el registro de adaptadores descubren ahora cada lote entregado (`profile-adjudication-prep-p1-batch*`/`profile-candidates-p1-batch*`): un lote nuevo solo requiere copiar sus ficheros, el mapeo a módulo y su fila en la prueba. 24 perfiles P1 revisados; 43 módulos sin protocolo; 40 con candidato.
+
 ## Lote 5 Gemini y causa de la interrupción · 30/11/2026
 - Interrupción: ninguna avería; el turno anterior terminó esperando la suite larga. Su resultado mostró 22 errores de gasometría por una causa reproducible: el entorno ya tenía un `NODE_PATH` ajeno y `tests/bg_env.py` solo lo fijaba si estaba vacío. Corregido (el módulo OCR del repositorio se antepone al `NODE_PATH`); 81/81 gasometría OK sin relajar pruebas.
 - Registro de entregas v2 (31 perfiles): recuperado el ZIP del lote 5 (37.954 bytes, SHA-256 `247d6f4e…2c8d3e` coincide; 8/8 ficheros por manifiesto): emergencia hipertensiva/disección aórtica, pancreatitis/colangitis, tormenta tiroidea/mixedema y bronquiolitis/lactante febril/sepsis pediátrica. Integrados como solo revisión (`profile-candidates-p1-batch5`): 0 problemas estructurales; INTL-01 en 3 de 4.

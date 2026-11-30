@@ -1,0 +1,121 @@
+{
+  "schema": "emergency.individualized-discharge-matrix-p1-batch6-4-profiles.v1",
+  "generated_utc": "2026-11-30T21:25:00Z",
+  "pr_reference": "PR157 (P1 Batch 6)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed_in_pr152": false,
+  "last_checked_modified": false,
+  "global_invariants": {
+    "automatic_discharge_allowed": false,
+    "iv_to_home_promotion_allowed": false,
+    "separate_patient_document_linked_to_plan_digest": true,
+    "profiles_covered_count": 4,
+    "outpatient_capable_profiles_count": 2,
+    "inpatient_transfer_only_profiles_count": 2,
+    "hardcoded_emergency_phone_numbers": 0
+  },
+  "profiles": [
+    {
+      "profile_id": "tx-obstetric-emergencies-preeclampsia-eclampsia-pph",
+      "profile_file": "profile_admission_ready_tx_obstetric_emergencies_preeclampsia_eclampsia_pph_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_OBSTETRIC_CRITICAL_CARE_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_OBSTETRIC_CRITICAL_CARE_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en preeclampsia grave, eclampsia y hemorragia posparto activa. Destino obligatorio: Paritorio / Obstetricia / UCI (A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posparto: control de PA ambulatorio (antihipertensivos compatibles con lactancia como labetalol/nifedipino/enalapril) y corrección de anemia ferropénica.",
+          "cuidados_y_recomendaciones": "Transferencia con hora exacta de carga MgSO4, reflejos/diuresis, dosis acumuladas de antihipertensivos/uterotónicos, hora del parto, hora TXA y pérdida hemática cuantificada.",
+          "seguimiento": "Seguimiento obstétrico estrecho posparto (pico de hipertensión posparto entre los días 3–7; riesgo de eclampsia tardía hasta 6 semanas posparto).",
+          "signos_de_alarma": "Cefalea intensa persistente, luces/visión borrosa, dolor en boca del estómago, falta de aire, sangrado vaginal abundante con coágulos grandes o mareo.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posparto, acudir DE INMEDIATO a Urgencias Obstétricas o activar los servicios de emergencias médicas locales ante cefalea intensa, alteraciones visuales, convulsiones o sangrado abundante."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-acute-infectious-abdomen-appendicitis-diverticulitis-peritonitis",
+      "profile_file": "profile_admission_ready_tx_acute_infectious_abdomen_appendicitis_diverticulitis_peritonitis_v1.json",
+      "discharge_template_id": "disch-uncomplicated-left-diverticulitis-immunocompetent",
+      "direct_ed_discharge_allowed": true,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "disch-uncomplicated-left-diverticulitis-immunocompetent",
+        "tratamiento_domiciliario": [
+          "Solo aplicable a diverticulitis aguda no complicada (WSES 0) validada para manejo ambulatorio: analgesia con paracetamol respetando dosis máximas (**NO tomar antiinflamatorios** como ibuprofeno, naproxeno o diclofenaco por mayor riesgo de perforación/sangrado).",
+          "Si su médico indicó antibiótico oral por factores individuales, completarlo exactamente según el plan validado (evitar alcohol durante y hasta 48 h tras metronidazol)."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Dieta líquida/blanda baja en residuos los primeros 2–3 días progresando según tolerancia; hidratación adecuada."
+        ],
+        "seguimiento": [
+          "Control clínico OBLIGATORIO con su médico de familia en **48–72 horas**; valorar colonoscopia diferida (6–8 semanas) tras resolución si corresponde por edad o ausencia de estudio reciente."
+        ],
+        "signos_de_alarma": [
+          "Fiebre (`>= 38 °C`), escalofríos o empeoramiento del dolor abdominal con vientre duro/en tabla.",
+          "Vómitos persistentes, incapacidad para beber líquidos, mareo intenso o sangrado rectal abundante."
+        ],
+        "criterios_de_reconsulta": [
+          "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante fiebre, empeoramiento del dolor o intolerancia oral."
+        ]
+      }
+    },
+    {
+      "profile_id": "tx-severe-headache-gca-and-cvt-adult",
+      "profile_file": "profile_admission_ready_tx_severe_headache_gca_and_cvt_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_NEUROLOGY_OR_FAST_TRACK_RHEUM_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_NEUROLOGY_OR_FAST_TRACK_RHEUM_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en TVC y en ACG con síntomas visuales. Destino obligatorio: ingreso hospitalario (A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias en TVC ni en ACG visual. Al alta hospitalaria posterior: pauta descendente prolongada de corticoides (+ tocilizumab/metotrexato si indicado) en ACG, o anticoagulación oral (`3–12 meses` AVK o ACOD según AHA 2024; solo HBPM en embarazo) en TVC.",
+          "cuidados_y_recomendaciones": "Transferencia con hora exacta de 1.ª dosis de metilprednisolona/prednisona (ACG) o 1.ª dosis de enoxaparina/HNF y resultado de venografía TC/RM (TVC).",
+          "seguimiento": "Biopsia/ecografía fast-track en ACG sin suspender corticoides; suspensión definitiva de estrógenos en TVC y seguimiento en Neurología/Hematología.",
+          "signos_de_alarma": "Pérdida súbita o borrosidad visual en cualquiera de los dos ojos, visión doble, empeoramiento del dolor de cabeza, debilidad, convulsiones o somnolencia.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante cualquier pérdida visual, visión doble, convulsión o déficit neurológico."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-ophtho-ent-acute-angle-closure-and-epistaxis-adult",
+      "profile_file": "profile_admission_ready_tx_ophtho_ent_acute_angle_closure_and_epistaxis_adult_v1.json",
+      "discharge_template_id": "disch-controlled-anterior-epistaxis-adult",
+      "direct_ed_discharge_allowed": true,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "disch-controlled-anterior-epistaxis-adult",
+        "tratamiento_domiciliario": [
+          "Solo aplicable a epistaxis anterior controlada validada para alta: mantener la mucosa nasal hidratada con pomada/vaselina o lavados suaves con suero fisiológico cuando su médico lo indique (nunca retirar por cuenta propia un taponamiento nasal no reabsorbible).",
+          "NO suspender ni modificar su medicación anticoagulante o antiagregante habitual salvo indicación expresa por escrito en el plan validado; evitar aspirina o antiinflamatorios no prescritos."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Durante las próximas 48–72 horas: evitar sonarse la nariz con fuerza, agacharse bruscamente, levantar peso, duchas muy calientes o ambientes muy secos; dormir con cabecera ligeramente elevada y estornudar con la boca abierta.",
+          "Si vuelve a sangrar ligeramente: sentarse inclinado hacia adelante y apretar firmemente la parte blanda de las alas nasales durante **15 minutos seguidos** sin soltar."
+        ],
+        "seguimiento": [
+          "Acudir a revisión en **48–72 horas** para retirada de taponamiento no reabsorbible (si se colocó) y control de presión arterial o INR con su médico de familia / ORL."
+        ],
+        "signos_de_alarma": [
+          "Sangrado nasal abundante que no cede tras 15–20 minutos de compresión firme correcta, o sangre que cae de forma continua hacia la garganta.",
+          "Mareo al levantarse, palidez intensa, sudoración fría, falta de aire, dolor torácico o fiebre alta si lleva taponamiento nasal."
+        ],
+        "criterios_de_reconsulta": [
+          "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante resangrado incontrolable, mareo intenso o fiebre con taponamiento."
+        ]
+      }
+    }
+  ]
+}

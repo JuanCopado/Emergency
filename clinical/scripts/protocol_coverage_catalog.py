@@ -49,6 +49,11 @@ PROFILE_MODULES = {
     "tx-acute-pancreatitis-and-cholangitis-adult": ("pancreatitis",),
     "tx-thyroid-storm-and-myxedema-coma-adult": ("thyroid-storm", "myxedema-coma"),
     "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis": ("bronchiolitis", "febrile-infant-0-90-days", "pediatric-sepsis"),
+    # Gemini P1 batch 6 (review-only, PR157)
+    "tx-obstetric-emergencies-preeclampsia-eclampsia-pph": ("obstetric-emergencies",),
+    "tx-acute-infectious-abdomen-appendicitis-diverticulitis-peritonitis": ("acute-abdomen",),
+    "tx-severe-headache-gca-and-cvt-adult": ("headache-sah",),
+    "tx-ophtho-ent-acute-angle-closure-and-epistaxis-adult": ("ophthalmology-emergencies", "ent-emergencies"),
 }
 PROCEDURE_BUNDLES = ("procedures-pharmacology.md", "emergency-procedures-index.md", "emergency-procedures-visual.md", "emergency-procedures-physician-visual-index.md")
 

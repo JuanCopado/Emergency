@@ -1,0 +1,76 @@
+{
+  "schema": "emergency.reusable-national-pharmacological-adapter-contracts.p1-batch6.v1",
+  "generated_utc": "2026-11-30T21:25:00Z",
+  "pr_reference": "PR157 (P1 Batch 6 International Adaptation)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "architecture_invariants": {
+    "country_separated_from_ui_language": true,
+    "selectable_countries_territories_preserved": 249,
+    "protocol_duplication_by_country_prohibited": true,
+    "cross_country_smpc_extrapolation_allowed": false
+  },
+  "reusable_molecule_contracts": {
+    "oxytocin_and_carbetocin_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "products": [
+          "Syntocinon 10 UI/mL (CIMA 39393, rev. 06/2026)",
+          "Oxitocina Kabi 5 UI/mL (CIMA 83281)",
+          "Duratobal 100 mcg/mL (CIMA 68550, rev. Jun 2023)"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": []
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Pitocin 10 units/mL"
+        ],
+        "unavailable": [
+          "carbetocin_not_fda_approved"
+        ]
+      }
+    },
+    "hydralazine_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Hydrapres 20 mg IV (CIMA 56236: 1,1 mL API, no D5W, non-metallic filter, no continuous infusion)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Hydralazine HCl Injection 20 mg/mL"
+      }
+    },
+    "acetazolamide_and_pilocarpine_gaac": {
+      "ES": {
+        "status": "VERIFIED_ES_CONTRACT_WITH_LOCALIZED_UNAVAILABILITY",
+        "products": [
+          "Edemox 250 mg comp. (CIMA 24408)",
+          "Colircusí Pilocarpina 20 mg/mL (CIMA 10955)"
+        ],
+        "unavailable": [
+          "acetazolamide_iv_no_routine_commercial_in_es"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": []
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Acetazolamide Sodium IV 500 mg / PO 250 mg",
+          "Pilocarpine 1–2% ophthalmic"
+        ]
+      }
+    }
+  }
+}

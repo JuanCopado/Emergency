@@ -14,7 +14,7 @@ import intl03_layers
 
 ROOT = Path(__file__).resolve().parents[1]
 ADAPTER_DIR = ROOT / "references/national-adapters"
-PROFILE_DIRS = (ROOT / "references/profile-candidates-v5", *(ROOT / f"references/profile-candidates-p1-batch{n}" for n in range(1, 6)))
+PROFILE_DIRS = (ROOT / "references/profile-candidates-v5", *sorted((ROOT / "references").glob("profile-candidates-p1-batch*")))
 EEA = frozenset("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO".split())
 STATUSES = {"verified_national_sources_listed", "eea_central_authorisation"}
 REQUIRED = ("country", "authority", "status", "sources", "extrapolation_to_other_countries")

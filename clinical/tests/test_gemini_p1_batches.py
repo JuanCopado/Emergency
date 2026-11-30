@@ -18,13 +18,15 @@ EXPECTED = {
     3: ["tx-severe-hyperkalemia-adult", "tx-nste-acs-adult", "tx-ich-and-sah-adult", "tx-acute-adrenal-crisis-adult"],
     4: ["tx-severe-symptomatic-hyponatremia-adult", "tx-acetaminophen-and-opioid-overdose-adult", "tx-bradyarrhythmia-and-tachyarrhythmia-adult", "tx-major-trauma-hemorrhagic-shock-adult"],
     5: ["tx-hypertensive-emergency-and-aortic-dissection-adult", "tx-acute-pancreatitis-and-cholangitis-adult", "tx-thyroid-storm-and-myxedema-coma-adult", "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis"],
+    6: ["tx-obstetric-emergencies-preeclampsia-eclampsia-pph", "tx-acute-infectious-abdomen-appendicitis-diverticulitis-peritonitis", "tx-severe-headache-gca-and-cvt-adult", "tx-ophtho-ent-acute-angle-closure-and-epistaxis-adult"],
 }
 
 
 class Batches(unittest.TestCase):
-    def test_twenty_profiles_in_five_batches_hash_pinned_and_structurally_clean(self):
+    def test_twenty_four_profiles_in_six_batches_hash_pinned_and_structurally_clean(self):
         self.assertIs(REPORT["runtime_enabled"], False)
-        self.assertEqual(len(REPORT["profiles"]), 20)
+        self.assertEqual(len(REPORT["profiles"]), sum(len(v) for v in EXPECTED.values()), "a delivered batch is missing from EXPECTED")
+        self.assertEqual(len(REPORT["profiles"]), 24)
         for batch, ids in EXPECTED.items():
             self.assertEqual([r["profile_id"] for r in REPORT["profiles"] if r["batch"] == batch], ids)
         for pid, row in ROWS.items():
