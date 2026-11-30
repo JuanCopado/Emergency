@@ -84,3 +84,58 @@ def assess(index=None, decisions=None, registry_ids=None, directory=CANDIDATES):
                        "decisions_confirmed": referenced, "structurally_consistent": not problems,
                        "ready_for_activation": False})
     return report
+
+
+# ---- 11 profiles (pack 2026-11-30). File names are fixed here; the prep file only supplies hashes and blockers. ----
+CANDIDATES_V4 = ROOT / "references/profile-candidates-v4"
+PREP_V4 = ROOT / "references/profile-adjudication-prep-20261130.json"
+CANDIDATE_FILES_V4 = (
+    ("tx-cap-adult", "profile_admission_ready_tx_cap_adult_v2.json"),
+    ("tx-pediatric-croup", "profile_admission_ready_tx_pediatric_croup_v2.json"),
+    ("tx-acute-asthma-exacerbation-adult", "profile_admission_ready_tx_acute_asthma_adult_v1.json"),
+    ("tx-copd-exacerbation-adult", "profile_admission_ready_tx_copd_exacerbation_adult_v1.json"),
+    ("tx-stemi-acute-phase-adult", "profile_admission_ready_tx_stemi_adult_v3.json"),
+    ("tx-eap-acute-pulmonary-edema-adult", "profile_admission_ready_tx_eap_adult_v2.json"),
+    ("tx-atrial-fibrillation-rvr-adult", "profile_admission_ready_tx_atrial_fibrillation_rvr_adult_v1.json"),
+    ("tx-renal-colic-and-uti-adult", "profile_admission_ready_tx_renal_colic_uti_adult_v3.json"),
+    ("tx-pulmonary-embolism-dvt-adult", "profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v3.json"),
+    ("tx-syncope-ed-adult", "profile_admission_ready_tx_syncope_ed_adult_v2.json"),
+    ("tx-ssti-cellulitis-abscess-adult", "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v2.json"),
+)
+INTL_LAYERS = ("international_clinical_core", "national_pharmacological_and_regulatory_adapters")
+
+
+def assess_v4(prep=None, registry_ids=None, directory=CANDIDATES_V4):
+    """Readiness of the latest version of the 11 profiles. Never ready: the human validation gate is universal."""
+    prep = prep or _json(PREP_V4)
+    registry_ids = registry_ids if registry_ids is not None else _ids(_json(REGISTRY), set())
+    entries = {item["profile_id"]: item for item in prep["profiles"]}
+    report = []
+    for profile_id, filename in CANDIDATE_FILES_V4:
+        entry = entries.get(profile_id)
+        if entry is None:
+            report.append({"profile_id": profile_id, "structural_problems": ["MISSING_FROM_PREP"], "material_blockers": [],
+                           "structurally_consistent": False, "ready_for_activation": False})
+            continue
+        raw = (Path(directory) / filename).read_bytes()
+        profile = json.loads(raw.decode("utf-8"))
+        problems = []
+        if hashlib.sha256(raw).hexdigest() != entry["sha256"]:
+            problems.append("HASH_MISMATCH")
+        if profile.get("profile_id") != profile_id:
+            problems.append("PROFILE_ID_MISMATCH")
+        if profile.get("runtime_allowed_in_pr152") is not False:
+            problems.append("RUNTIME_FLAG_NOT_FALSE")
+        if profile.get("automatic_discharge_allowed") is not False or profile.get("iv_to_home_promotion_allowed") is not False:
+            problems.append("DISCHARGE_GUARD_CHANGED")
+        if profile.get("cross_country_smpc_extrapolation_allowed", False) is not False:
+            problems.append("SMPC_EXTRAPOLATION_ENABLED")
+        problems += ["MISSING_SECTION:" + name for name in REQUIRED_SECTIONS if not profile.get(name)]
+        unknown = sorted({c["id"] for c in profile.get("canonical_calculators_and_scales_reused", [])} - registry_ids)
+        if unknown:
+            problems.append("UNKNOWN_CALCULATOR_IDS:" + ",".join(unknown))
+        missing_layers = [name for name in INTL_LAYERS if name not in profile]
+        report.append({"profile_id": profile_id, "structural_problems": problems,
+                       "intl03_layers_present": not missing_layers, "material_blockers": entry["material_blockers"],
+                       "structurally_consistent": not problems, "ready_for_activation": False})
+    return report

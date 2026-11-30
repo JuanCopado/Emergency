@@ -1,0 +1,90 @@
+{
+ "schema_version": "1.0",
+ "recorded_on": "2026-11-30",
+ "status": "REVIEW_ONLY_NOT_ADMITTED",
+ "runtime_enabled": false,
+ "clinical_status": "CLINICALLY_PENDING",
+ "release_status": "NO_GO_CLINICAL_RELEASE",
+ "note": "Overlay: los ficheros de perfil se conservan byte a byte. Estas correcciones prevalecen sobre el texto del candidato y se aplican mediante intl_profile_case_resolvers.py (sin conectar a rutas).",
+ "corrections": [
+  {
+   "id": "COR-PE-AHA-ACC-TAXONOMY",
+   "profile_id": "tx-pulmonary-embolism-dvt-adult",
+   "status": "applied_in_overlay",
+   "pack_says": [
+    "A/B bajo, C–D fallo cardiopulmonar incipiente/intermedio, E shock/parada",
+    "C–E activa PERT; intermedio-alto/C–D equivalentes",
+    "HBPM sobre HNF Clase I B-R en C1–E1",
+    "categoría E incluye parada cardiaca"
+   ],
+   "verified": {
+    "source": "AHA professional.heart.org, 2026 Guideline for acute PE (lectura 2026-11-30)",
+    "C": "biomarcadores elevados y/o disfunción de VD",
+    "D": "fallo cardiopulmonar incipiente",
+    "E": "fallo cardiopulmonar con hipotensión persistente"
+   },
+   "action": "C y D son categorías distintas; la equivalencia con los grupos ESC no se adopta (INTL-02 prohíbe mezclar taxonomías); subcategorías C1–E2, definiciones A/B, 'parada' dentro de E, PERT en C–E y HBPM Clase I B-R en C1–E1: No verificado. Un único marco por episodio.",
+   "implemented_in": "intl_profile_case_resolvers.aha_acc_pe_category"
+  },
+  {
+   "id": "COR-PE-RIVAROXABAN-MISSED-DOSE",
+   "profile_id": "tx-pulmonary-embolism-dvt-adult",
+   "status": "applied_in_overlay",
+   "pack_says": "El alta describe 15 mg c/12 h x 21 días y 20 mg/24 h, pero no la dosis olvidada.",
+   "verified": {
+    "source": "EMA Xarelto product information, sección 4.2 (lectura 2026-11-30)",
+    "phase_15mg_bid": "tomar de inmediato hasta 30 mg ese día (dos comprimidos de 15 mg a la vez) y seguir al día siguiente con 15 mg dos veces al día",
+    "phase_20mg_od": "tomar de inmediato y seguir al día siguiente con una toma diaria; no duplicar la dosis el mismo día"
+   },
+   "action": "Instrucción por fase en el alta; sin fase conocida, not_evaluable. Traducción al español pendiente de revisión. Dosis olvidada de apixabán: No verificado.",
+   "implemented_in": "intl_profile_case_resolvers.rivaroxaban_missed_dose"
+  },
+  {
+   "id": "COR-SSTI-ABSCESS-ANTIBIOTIC",
+   "profile_id": "tx-ssti-cellulitis-abscess-adult",
+   "status": "decision_required",
+   "pack_says": [
+    "estrato: antibiótico solo si celulitis extensa, signos sistémicos, inmunosupresión o fracaso (IDSA 2014)",
+    "SSTI-POS-02: sin antibiótico sistémico rutinario",
+    "INTL-01 y matriz: decisión compartida TMP-SMX/clindamicina (BMJ 2018)",
+    "alta: completar el antibiótico prescrito"
+   ],
+   "action": "La contradicción no se resuelve en el candidato: la resolución clínica corresponde al propietario (DEC-SSTI-ABSCESS-ABX-01, pregunta SÍ/NO en profile-adjudication-prep). Estado provisional del evaluador: incisión y drenaje obligatorios; antibiótico posterior no automático, pendiente de adjudicación.",
+   "implemented_in": "intl_profile_case_resolvers.evaluate_ssti"
+  },
+  {
+   "id": "COR-EMERGENCY-NUMBER",
+   "profile_ids": [
+    "tx-cap-adult",
+    "tx-pediatric-croup",
+    "tx-acute-asthma-exacerbation-adult",
+    "tx-copd-exacerbation-adult",
+    "tx-atrial-fibrillation-rvr-adult",
+    "tx-pulmonary-embolism-dvt-adult",
+    "tx-syncope-ed-adult"
+   ],
+   "status": "applied_in_overlay",
+   "pack_says": "Los textos de alta fijan 'llamar al 112' para todos los países.",
+   "action": "El número se obtiene del país declarado (ES 112, PT 112, US 911, GB 999); sin país declarado no se asume ninguno y se usa 'número de emergencias local'. El idioma no selecciona país. Los números estándar no se han verificado con fuente oficial en esta sesión. EAP, renal, STEMI y SSTI no citan ningún número en el alta.",
+   "implemented_in": "intl_profile_case_resolvers.localize_emergency_text"
+  }
+ ],
+ "additional_findings_not_corrected": [
+  {
+   "id": "FIND-CAP-V2-STABILITY",
+   "text": "CAP v2 mantiene los umbrales de estabilidad que el repositorio ya corrigió (ATS 2025 Tabla 6); no se sobrescribe."
+  },
+  {
+   "id": "FIND-STEMI-V3-WELLENS",
+   "text": "STEMI v3 sigue agrupando Wellens con equivalentes de reperfusión; no se adopta, Wellens no activa fibrinólisis."
+  },
+  {
+   "id": "FIND-SYNCOPE-BRADY",
+   "text": "Umbral de bradicardia inconsistente (<40 vs <50 lpm); pregunta DEC-SYNCOPE-BRADY-THRESHOLD-01."
+  },
+  {
+   "id": "FIND-SSTI-CONF16",
+   "text": "CONF-16 sin umbral numérico de hiperglucemia; el evaluador bloquea el alta estándar en pie diabético sin inventar umbral."
+  }
+ ]
+}

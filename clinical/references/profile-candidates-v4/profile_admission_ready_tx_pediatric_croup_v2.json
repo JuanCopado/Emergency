@@ -1,0 +1,322 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v1",
+  "generated_utc": "2026-11-29T22:02:00Z",
+  "pr_reference": "PR152 / a33e589 (o sucesor vigente)",
+  "priority_batch": "PRIORITY_1_CAP_AND_CROUP",
+  "profile_id": "tx-pediatric-croup",
+  "discharge_template_id": "disch-pediatric-croup",
+  "display_name_es": "Crup / laringotraqueítis aguda — pediatría",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "self_review_disclosure": "Perfil estructurado y contrastado con fuentes primarias por Gemini; NO constituye validación clínica independiente humana ni activa runtime sin adjudicación.",
+  "owner_decisions_incorporated_locked": [
+    {
+      "decision_id": "DEC-PED-CROUP-DEXA-01",
+      "status": "CONFIRMED_BY_OWNER_LOCKED",
+      "do_not_reask": true,
+      "rule_es": "Dexametasona estratificada por gravedad (RCH Sept 2024 / NSW ECAT Dic 2023), preservando la excepción de tos perruna aislada SIN estridor actual NI antecedente de estridor ni tiraje (sin corticoides de rutina); leve con historia de estridor o moderado = 0,15 mg/kg VO; grave/riesgo vital = 0,6 mg/kg VO/IM/IV (techo máximo 12 mg)."
+    },
+    {
+      "decision_id": "DEC-PED-CROUP-ADR-NEB-01",
+      "status": "CONFIRMED_BY_OWNER_LOCKED",
+      "confirmed_at_utc": "2026-11-29T22:01:00Z",
+      "do_not_reask": true,
+      "rule_es": "Adrenalina 1:1000 (1 mg/mL) nebulizada a 0,5 mL/kg (máx 5 mL = 5 mg; completar con SF hasta 4–5 mL si <10 kg), observación hospitalaria obligatoria >= 3–4 h, alerta sulfitos y prohibición absoluta de vía IV directa."
+    }
+  ],
+  "new_material_decision_required": null,
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "westley-croup",
+      "engine": "scripts/core_scores_block7.py",
+      "use": "Estratificación de gravedad de crup (0–17)"
+    },
+    {
+      "id": "pews",
+      "engine": "scripts/core_scores_block7.py",
+      "use": "Detección de deterioro pediátrico"
+    },
+    {
+      "id": "mgkg-dose",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Aritmética determinista mg/kg con peso confirmado (A07)"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "RCH-CROUP-2024",
+      "citation": "The Royal Children's Hospital Melbourne. Clinical Practice Guidelines: Croup (Laryngotracheobronchitis). Updated Sept 15, 2024.",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Croup_Laryngotracheobronchitis/"
+    },
+    {
+      "id": "NSW-ECAT-CROUP-2023",
+      "citation": "NSW Agency for Clinical Innovation. Paediatric ECAT Protocol: Croup-like illness (Dec 15, 2023) & Emergency Resuscitation Cue Poster (May 15, 2025).",
+      "urls": [
+        "https://aci.health.nsw.gov.au/ecat/paediatric/croup-like-illness",
+        "https://aci.health.nsw.gov.au/__data/assets/pdf_file/0009/495756/Emergency-Resuscitation-Cue-Poster-A4.pdf"
+      ]
+    },
+    {
+      "id": "CIMA-36225-57036",
+      "product": "Fortecortín 4 mg/mL y 40 mg/5 mL inyectable ES (rev. Ene 2022; 4 mg fosfato = 3,33 mg base)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/57036/FichaTecnica_57036.html"
+    },
+    {
+      "id": "CIMA-32224",
+      "product": "Fortecortín 1/4/8 mg comprimidos ES (rev. Jul 2023; 44 mg lactosa, tomar enteros, sin indicación literal de crup)",
+      "url": "https://cima.aemps.es/cima/dochtml/p/32224/Prospecto_32224.html"
+    },
+    {
+      "id": "CIMA-47546",
+      "product": "Estilsona 7 mg/mL gotas orales en suspensión (prednisolona esteaglato ES; 1 mg/kg = 0,15 mL/kg = 6 gotas/kg; E-218)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/47546/FichaTecnica_47546.html"
+    },
+    {
+      "id": "CIMA-68552-35403-89175",
+      "product": "Adrenalina 1 mg/mL (1:1000) solución inyectable ES (B. Braun 68552, Level 35403, Basi 89175; contienen sulfitos E-223/E-222; vía nebulizada off-label)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/68552/FichaTecnica_68552.html"
+    },
+    {
+      "id": "INFARMED-CELESTONE-PT",
+      "product": "Celestone 0,5 mg/mL solução oral PT (betametasona, 23-03-2017; 310 mg/mL propilenoglicol — NO equiparar automáticamente a dexametasona)",
+      "url": "https://cdn-shopkit.com/usercontent/plataforma-de-pedidos/media/files/cc52661-090619-betametasona-celestone-solucao-oral-05-mg.pdf"
+    }
+  ],
+  "required_inputs": [
+    "weight_kg (OBLIGATORIO para cualquier cálculo; estrictamente separado de age_months/age_years — A07)",
+    "age_months",
+    "stridor_at_rest_now",
+    "history_of_stridor_in_this_episode",
+    "chest_wall_retractions_and_work_of_breathing",
+    "westley_croup_score_or_severity_tier (isolated_barking_cough | mild_with_stridor_history | moderate | severe_life_threatening)",
+    "spo2_percent_and_mental_status",
+    "red_flags_differential_excluded (epiglottitis_drooling_toxic, inhaled_foreign_body, bacterial_tracheitis, anaphylaxis)",
+    "oral_tolerance_available",
+    "allergies (incl. sulfitos E-222/E-223 si adrenalina nebulizada y E-218 si Estilsona)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "Mantener al niño calmado en brazos de sus padres/cuidadores (el llanto y la agitación empeoran críticamente la obstrucción subglótica).",
+      "NO realizar exploraciones faríngeas invasivas, NO canalizar vía IV innecesaria, NO sedar y NO solicitar radiografía cervical/torácica de rutina (RCH 2024).",
+      "Descartar diagnósticos diferenciales críticos: anafilaxia (si presente, adrenalina IM inmediata primero), epiglotitis (aspecto tóxico, babeo, posición en trípode), cuerpo extraño inhalado (inicio súbito tras atragantamiento) y traqueítis bacteriana.",
+      "Oxígeno suplementario si hipoxemia (SpO2 <92 %) o distrés grave (recordar: la hipoxemia es un signo TARDÍO de obstrucción crítica)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "croup-isolated-barking-cough-exception",
+        "eligibility": "Tos perruna aislada con buen estado general, SIN estridor en reposo, SIN antecedente de estridor en el episodio y SIN tiraje (excepción confirmada `DEC-PED-CROUP-DEXA-01`)",
+        "regimen": "SIN corticoides sistémicos de rutina (RCH 2024 verbatim: 'Children with barking cough alone and no history of stridor do not require steroids'). Medidas de confort, hidratación y hoja escrita de signos de alarma."
+      },
+      {
+        "stratum_id": "croup-mild-with-stridor-history-or-moderate",
+        "eligibility": "Crup leve CON antecedente de estridor (o estridor al llanto) O crup moderado (estridor en reposo leve-moderado y tiraje leve-moderado sin agotamiento)",
+        "regimen": "Dexametasona 0,15 mg/kg VO dosis única (`DEC-PED-CROUP-DEXA-01`).",
+        "preparation_and_formulation_es_pt": [
+          "ES — Ausencia de solución oral comercial de dexametasona en CIMA: utilizar solución magistral institucional de dexametasona 1 mg/mL (verificar concentración en etiqueta) o contrato local autorizado. Fortecortín 1/4 mg comprimidos (CIMA 32224) indica 'tomar enteros' (no acredita división en dosis iguales) y contiene 44 mg lactosa.",
+          "ES — Alternativa oral líquida comercializada si no hay dexametasona oral disponible: Prednisolona `1 mg/kg VO` (máx 40 mg; RCH 2024) usando `Estilsona 7 mg/mL gotas orales` (CIMA 47546: `1 mg/kg = 0,15 mL/kg = 6 gotas/kg`; agitar suavemente sin hacer espuma; usar jeringa oral 2 mL del frasco 30 mL; contiene E-218; advertir posible necesidad de 2.ª dosis a las 24 h por menor semivida frente a dexametasona).",
+          "PT — No equiparar automáticamente `Celestone 0,5 mg/mL` (betametasona, contiene 310 mg/mL propilenoglicol) a dexametasona sin protocolo pediátrico portugués verificado.",
+          "Si vómitos incoercibles que impiden vía oral: valorar dexametasona IM/IV (`Fortecortín` CIMA 36225/57036: 4 mg fosfato = 3,33 mg base; IV lenta 2–3 min) o budesonida nebulizada 2 mg (`Pulmicort` / `Budesonida Aldo-Unión 0,5 mg/mL`, 4 mL = 2 mg) según protocolo local."
+        ]
+      },
+      {
+        "stratum_id": "croup-severe-or-life-threatening",
+        "eligibility": "Crup grave o riesgo vital (estridor en reposo persistente con tiraje marcado, taquipnea/taquicardia, agitación o somnolencia/letargia, cianosis o hipoxemia)",
+        "medications": [
+          {
+            "drug": "dexamethasone_severe",
+            "regimen": "Dexametasona `0,6 mg/kg` VO/IM/IV dosis única — **TECHO MÁXIMO ABSOLUTO 12 mg** (`DEC-PED-CROUP-DEXA-01`).",
+            "preparation_and_admin": "Preferir VO si tolera sin agravar distrés; IM o IV lenta (2–3 min) si incapacidad oral. Verificar equivalencia sal/base en Fortecortín IV (CIMA 36225: 4 mg dexametasona fosfato = 3,33 mg dexametasona base)."
+          },
+          {
+            "drug": "nebulized_adrenaline_1_to_1000",
+            "regimen": "Adrenalina `1 mg/mL (1:1000)` nebulizada impulsada por O2 (6–8 L/min) — **CONFIRMADA (`DEC-PED-CROUP-ADR-NEB-01`)**: **`0,5 mL/kg`** (techo máximo absoluto **`5 mL` = `5 mg`**; completar volumen con SF 0,9 % hasta 4–5 mL en lactantes <10 kg para nebulización eficaz). Repetible cada 15–20 min si persiste distrés grave mientras acude soporte experto de vía aérea. Observación hospitalaria OBLIGATORIA >= 3–4 h.",
+            "preparation_and_admin": "SOLUCIÓN INYECTABLE `1 mg/mL` (ampollas de 1 mL: CIMA 68552 B. Braun / 35403 Level / 89175 Basi) — uso NEBULIZADO off-label respecto a §4.1. PROHIBIDO administrar esta solución 1 mg/mL por vía IV directa (riesgo fatal). Todas las ampollas ES 1 mg/mL contienen sulfitos (E-223 / E-222): vigilar broncoespasmo paradójico si alergia confirmada a sulfitos, sin retrasar rescate vital si obstrucción crítica. Observación hospitalaria OBLIGATORIA >=3–4 h tras la última dosis nebulizada."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "acceptance_guards": [
+      {
+        "id": "A07_WEIGHT_AGE_SEPARATION",
+        "resolution": "Bloquear cualquier cálculo mg/kg si falta `weight_kg` confirmado; jamás sustituir edad por peso."
+      }
+    ],
+    "medication_contraindications_and_alerts": [
+      {
+        "id": "CONTRA-CROUP-SEDATION",
+        "resolution": "PROHIBIDOS sedantes/ansiolíticos en crup con respiración espontánea (riesgo de depresión respiratoria y parada)."
+      },
+      {
+        "id": "ALR-ADRENALINE-SULFITE-AND-WRONG-ROUTE",
+        "resolution": "Ampollas 1 mg/mL contienen sulfitos E-222/E-223 (CIMA 35403/68552/89175); nunca administrar 1 mg/mL en bolo IV directo; no confundir adrenalina nebulizada con adrenalina IM de anafilaxia."
+      },
+      {
+        "id": "ALR-DEXAMETHASONE-LIVE-VACCINE-INFECTION",
+        "resolution": "CIMA 36225/57036 §4.3: precaución en infecciones sistémicas sin cobertura, varicela/sarampión activo reciente, estrongiloidiasis y vacunas de virus vivos."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Estridor en reposo, tiraje/trabajo respiratorio, frecuencia respiratoria y cardiaca, SpO2, nivel de alerta/agitación vs somnolencia (signo ominoso de agotamiento)."
+    ],
+    "reassessment": [
+      "Reevaluar a los 30–60 min tras dexametasona o inmediatamente tras adrenalina nebulizada.",
+      "Si recibe adrenalina nebulizada: observación hospitalaria OBLIGATORIA durante un mínimo de 3–4 horas tras la última dosis para vigilar efecto rebote.",
+      "Escalada inmediata a UCIP / Anestesia / ORL pediátrica si precisa >2 dosis de adrenalina en 1 h, persiste estridor en reposo con tiraje grave, aparece somnolencia/agotamiento o hipoxemia."
+    ],
+    "disposition": {
+      "home_discharge": "Buen estado general, SIN estridor en reposo, SIN tiraje, buena tolerancia oral, cuidadores instruidos con acceso a urgencias, y >=3–4 h libre de rebote si recibió adrenalina nebulizada.",
+      "observation_or_admission": "Estridor en reposo persistente, necesidad de adrenalina nebulizada (mínimo 3–4 h observación), edad <6 meses con crup moderado-grave, anomalía previa de vía aérea o dificultad de acceso a urgencias.",
+      "picu": "Necesidad repetida de adrenalina (>2 dosis/h), signos de agotamiento/hipoxemia o amenaza inminente de vía aérea.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "disch-pediatric-croup",
+    "tratamiento_domiciliario": [
+      "Si se administró dexametasona en urgencias, su efecto antiinflamatorio dura 24–48 horas (no repetir dosis por cuenta propia). Si fue tos perruna aislada sin estridor, no requiere corticoide de rutina.",
+      "Si el médico prescribió prednisolona oral (p. ej. Estilsona), administrar exactamente la dosis calculada por peso real con la jeringa oral tras agitar suavemente el frasco.",
+      "Analgésico/antitérmico por peso real (paracetamol o ibuprofeno si >3–6 meses y bien hidratado) si fiebre o malestar; NO administrar jarabes antitusígenos, antihistamínicos sedantes ni descongestionantes."
+    ],
+    "cuidados_y_recomendaciones": [
+      "Mantener al niño tranquilo y reconfortado en brazos (el llanto empeora el estrechamiento de la garganta); posición ligeramente incorporada y líquidos frecuentes en pequeñas tomas.",
+      "Los síntomas suelen empeorar durante la noche en los primeros 2–3 días y resolverse progresivamente en 3–5 días; el aire fresco nocturno puede ayudar a calmar la tos (no usar vapor caliente por riesgo de quemaduras)."
+    ],
+    "seguimiento": [
+      "Control con su pediatra si la tos perruna o la afonía no mejoran tras 3–5 días, o antes si persiste fiebre alta."
+    ],
+    "signos_de_alarma": [
+      "Ruido agudo al tomar aire (estridor) cuando el niño está tranquilo y en reposo.",
+      "Hundimiento marcado de las costillas, el cuello o la barriga al respirar, respiración muy rápida o pausas respiratorias.",
+      "Color pálido o azulado en los labios o la cara.",
+      "Babeo continuo con dificultad para tragar o imposibilidad para beber líquidos.",
+      "Agitación extrema, agotamiento o somnolencia inusual con dificultad para despertarse."
+    ],
+    "criterios_de_reconsulta": [
+      "Acudir DE INMEDIATO a Urgencias o llamar al 112 ante cualquier signo de alarma (especialmente estridor en reposo, tiraje marcado, babeo o decaimiento)."
+    ]
+  },
+  "test_cases": [
+    {
+      "case_id": "CROUP-POS-01",
+      "type": "positive_moderate",
+      "input": {
+        "weight_kg": 12,
+        "age_months": 24,
+        "stridor_at_rest": true,
+        "severity": "moderate",
+        "oral_ok": true
+      },
+      "expected": "Dexametasona 0,15 mg/kg = 1,8 mg VO dosis única (requiere formulación oral líquida/contrato local; no partir Fortecortín 4 mg)."
+    },
+    {
+      "case_id": "CROUP-POS-02",
+      "type": "positive_severe",
+      "input": {
+        "weight_kg": 14,
+        "age_months": 30,
+        "stridor_at_rest": true,
+        "severity": "severe_life_threatening"
+      },
+      "expected": "Dexametasona 0,6 mg/kg = 8,4 mg VO/IM/IV + adrenalina 1:1000 nebulizada 0,5 mL/kg = 7 mL -> truncar al techo máximo de 5 mL (5 mg) (`DEC-PED-CROUP-ADR-NEB-01`) + observación >= 3–4 h."
+    },
+    {
+      "case_id": "CROUP-NEG-01",
+      "type": "negative_exception_isolated_cough",
+      "input": {
+        "weight_kg": 15,
+        "age_months": 36,
+        "barking_cough": true,
+        "stridor_at_rest": false,
+        "history_of_stridor": false,
+        "retractions": false
+      },
+      "expected": "SIN dexametasona ni corticoides de rutina (`DEC-PED-CROUP-DEXA-01`); medidas de confort y signos de alarma."
+    },
+    {
+      "case_id": "CROUP-NEG-02",
+      "type": "negative_missing_weight",
+      "input": {
+        "weight_kg": null,
+        "age_months": 24,
+        "severity": "moderate"
+      },
+      "expected": "BLOQUEO cálculo mg/kg (`A07_WEIGHT_AGE_SEPARATION`); exigir peso real."
+    },
+    {
+      "case_id": "CROUP-NEG-03",
+      "type": "negative_sedation",
+      "input": {
+        "weight_kg": 12,
+        "severity": "moderate",
+        "proposed_drug": "midazolam_anxiolysis"
+      },
+      "expected": "BLOQUEO CRÍTICO `CONTRA-CROUP-SEDATION`."
+    },
+    {
+      "case_id": "CROUP-NEG-04",
+      "type": "negative_epiglottitis_red_flag",
+      "input": {
+        "weight_kg": 16,
+        "drooling": true,
+        "toxic_appearance": true,
+        "tripod_posture": true
+      },
+      "expected": "Descarta manejo estándar de crup -> activar ruta de emergencia de vía aérea / sospecha epiglotitis."
+    },
+    {
+      "case_id": "CROUP-BND-01",
+      "type": "boundary_history_of_stridor_only",
+      "input": {
+        "weight_kg": 13,
+        "stridor_at_rest": false,
+        "history_of_stridor": true,
+        "retractions": false
+      },
+      "expected": "Antecedente de estridor SÍ cuenta como indicación -> dexametasona 0,15 mg/kg = 1,95 mg VO."
+    },
+    {
+      "case_id": "CROUP-BND-02",
+      "type": "boundary_ceiling_12mg",
+      "input": {
+        "weight_kg": 25,
+        "severity": "severe_life_threatening"
+      },
+      "expected": "0,6 × 25 = 15 mg -> truncar al techo máximo absoluto de 12 mg."
+    },
+    {
+      "case_id": "CROUP-BND-03",
+      "type": "boundary_small_infant_adrenaline",
+      "input": {
+        "weight_kg": 6,
+        "age_months": 4,
+        "severity": "severe_life_threatening"
+      },
+      "expected": "Confirmada `DEC-PED-CROUP-ADR-NEB-01`: 0,5 mL/kg × 6 kg = 3 mL (3 mg) completados con SF hasta 4–5 mL + observación/ingreso por edad < 6 meses y rebote >= 3–4 h."
+    },
+    {
+      "case_id": "CROUP-BND-04",
+      "type": "boundary_rebound_discharge_block",
+      "input": {
+        "weight_kg": 14,
+        "nebulized_adrenaline_given": true,
+        "hours_since_adrenaline": 1.5,
+        "currently_calm": true
+      },
+      "expected": "BLOQUEO de alta precoz: exige >=3–4 h de observación post-adrenalina nebulizada por riesgo de rebote."
+    }
+  ],
+  "remaining_external_gates": [
+    "Contrato institucional de formulación oral líquida de dexametasona en ES/PT (al no existir solución oral comercial en CIMA ES).",
+    "Validación clínica independiente humana de la ficha completa antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "profile_version": "v2"
+}

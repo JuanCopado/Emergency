@@ -1,0 +1,485 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T10:22:00Z",
+  "pr_reference": "PR152 / a33e589 (o sucesor vigente)",
+  "priority_batch": "PRIORITY_6_PE_SYNCOPE_SSTI",
+  "profile_id": "tx-pulmonary-embolism-dvt-adult",
+  "discharge_template_id": "disch-low-risk-pe-dvt-outpatient",
+  "display_name_es": "Tromboembolismo pulmonar agudo (TEP) y trombosis venosa profunda (TVP) — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "self_review_disclosure": "Perfil estructurado y contrastado con fuentes primarias por Gemini; NO constituye validación clínica independiente humana ni activa runtime sin adjudicación.",
+  "new_material_decisions_required": [],
+  "canonical_anchors": [
+    "clinical/modules/cardiovascular.md#pulmonary-embolism"
+  ],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "wells-pe",
+      "engine": "scripts/core_scores_block3.py",
+      "use": "Probabilidad clínica pretest de TEP"
+    },
+    {
+      "id": "revised-geneva",
+      "engine": "scripts/core_scores_block8_tev.py",
+      "use": "Alternativa objetiva pretest TEP"
+    },
+    {
+      "id": "perc",
+      "engine": "scripts/core_scores_block3.py",
+      "use": "Exclusión en muy bajo riesgo (fail-closed sin baja probabilidad explícita)"
+    },
+    {
+      "id": "years-pe",
+      "engine": "scripts/core_scores_block3.py",
+      "use": "Umbrales adaptados dímero D FEU 1000/500 ng/mL (sin conversión DDU silenciosa)"
+    },
+    {
+      "id": "pesi",
+      "engine": "scripts/core_scores_block8_tev.py",
+      "use": "Estratificación pronóstica TEP confirmado"
+    },
+    {
+      "id": "spesi",
+      "engine": "scripts/core_scores_block8_tev.py",
+      "use": "Pronóstico simplificado TEP confirmado"
+    },
+    {
+      "id": "hestia",
+      "engine": "scripts/core_scores_block8_tev.py",
+      "use": "Elegibilidad clínica de manejo ambulatorio TEP (11 criterios)"
+    },
+    {
+      "id": "bova",
+      "engine": "scripts/specialist_scores_block2.py",
+      "use": "Riesgo de deterioro en TEP normotenso"
+    },
+    {
+      "id": "wells-dvt",
+      "engine": "scripts/core_scores_block8_tev.py",
+      "use": "Probabilidad pretest TVP"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "OBLIGATORIO para anticoagulantes parenterales y ACOD (mL/min; nunca sustituir por eGFR)"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "AHA-ACC-2026-PE",
+      "citation": "2026 AHA/ACC Multisociety Guideline for Acute Pulmonary Embolism (categories A–E; LMWH over UFH Class I B-R in eligible C1–E1).",
+      "url": "https://www.jacc.org/doi/10.1016/j.jacc.2025.11.005"
+    },
+    {
+      "id": "ESC-ERS-2019-PE",
+      "citation": "Konstantinides SV et al. 2019 ESC/ERS Guidelines for the diagnosis and management of acute pulmonary embolism. Eur Heart J. 2020;41:543-603."
+    },
+    {
+      "id": "ACVC-2025-TOOLKIT",
+      "citation": "2025 ESC ACVC Clinical Decision-Making Toolkit (alteplase 100 mg/2 h or 0,6 mg/kg in 15 min max 50 mg)."
+    },
+    {
+      "id": "EMA-INHIXA",
+      "product": "Inhixa (enoxaparina, centralizado EMA ES+PT EU/1/16/1132, act. 16/07/2026 §4.2 TVP/TEP: 1,5 mg/kg c/24 h o 1 mg/kg c/12 h; ClCr 15–30: 1 mg/kg c/24 h; <15 no recomendada)",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/inhixa"
+    },
+    {
+      "id": "EMA-ARIXTRA",
+      "product": "Arixtra (fondaparinux, centralizado EMA ES+PT: <50 kg 5 mg; 50–100 kg 7,5 mg; >100 kg 10 mg SC c/24 h; CONTRAINDICADO ClCr <30 mL/min)",
+      "url": "https://www.ema.europa.eu/en/documents/product-information/arixtra-epar-product-information_en.pdf"
+    },
+    {
+      "id": "EMA-ELIQUIS",
+      "product": "Eliquis (apixabán, centralizado EMA ES+PT, act. 10/04/2026: 10 mg c/12 h × 7 d -> 5 mg c/12 h; NO reducción FA; <15 mL/min no recomendado)",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/eliquis"
+    },
+    {
+      "id": "EMA-RIVAROXABAN",
+      "product": "Rivaroxaban Viatris/Xarelto (centralizado EMA ES+PT, act. 06/11/2026: 15 mg c/12 h × 21 d -> 20 mg c/24 h CON ALIMENTOS; <15 mL/min no recomendado)",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/rivaroxaban-viatris"
+    },
+    {
+      "id": "CIMA-59494",
+      "product": "Actilyse 10/20/50 mg ES (CIMA 59494 Abr 2026) & PT Infomed original (d0f741a5, §10 24-06-2026, AIMs 2275881/8734301/8734319 — 0 menciones a gentamicina; polisorbato 80; incompatible dextrosa y heparina en mismo catéter)",
+      "url": "https://cima.aemps.es/cima/pdfs/es/ft/59494/FT_59494.html.pdf"
+    },
+    {
+      "id": "ASH-2020-VTE",
+      "citation": "Ortel TL, Neumann I, Ageno W, et al. American Society of Hematology 2020 guidelines for management of venous thromboembolism: treatment of deep vein thrombosis and pulmonary embolism. Blood Adv. 2020;4(19):4693-4738.",
+      "doi": "10.1182/bloodadvances.2020001830"
+    },
+    {
+      "id": "CHEST-2021-VTE",
+      "citation": "Stevens SM, Woller SC, Baumann Kreuziger L, et al. Antithrombotic Therapy for VTE Disease: Second Update of the CHEST Guideline and Expert Panel Report. Chest. 2021;160(6):e545-e608.",
+      "doi": "10.1016/j.chest.2021.07.055"
+    },
+    {
+      "id": "NICE-NG158-2023",
+      "citation": "NICE Guideline NG158: Venous thromboembolic diseases: diagnosis, management and thrombophilia testing (updated August 2023).",
+      "url": "https://www.nice.org.uk/guidance/ng158"
+    }
+  ],
+  "required_inputs": [
+    "hemodynamic_stability_and_shock (shock/hipotensión PAS <90 mmHg >=15 min o parada = alto riesgo / categoría E)",
+    "risk_framework_selected (ESC_2019_or_AHA_ACC_2026 — PROHIBIDO mezclar etiquetas A–E con grupos ESC)",
+    "rv_dysfunction_and_troponin_bnp (ecocardio/angio-TC VD/VI + troponina/BNP)",
+    "active_major_bleed_or_thrombolysis_contraindications (`CONF-13`)",
+    "weight_kg_and_crcl_cockcroft_gault_ml_min (OBLIGATORIO; nunca sustituir por eGFR `CONF-14`)",
+    "pregnancy_or_breastfeeding (si embarazo: HBPM de elección; ACOD y AVK contraindicados)",
+    "active_cancer_or_antiphospholipid_syndrome (SAF triple positivo: contraindicados ACOD)",
+    "current_anticoagulation (`DUP-03`) e inhibidores/inductores potentes CYP3A4+P-gp",
+    "hestia_and_spesi_criteria (obligatorios antes de plantear alta ambulatoria)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "Clasificar primero la estabilidad hemodinámica usando un marco completo único (**AHA/ACC 2026 categorías A–E** O **ESC 2019 bajo / intermedio-bajo / intermedio-alto / alto**; no mezclar etiquetas).",
+      "Activar precozmente equipo **PERT** en categorías C–E (o riesgo intermedio-alto / alto ESC) sin esperar a hipotensión persistente ante fallo cardiopulmonar incipiente (categoría D).",
+      "Soporte oxigenatorio si SpO2 < 90 %, monitorización continua y **manejo conservador de volumen** (evitar sobrecarga excesiva de fluidos que distienda el VD y empeore el gasto cardiaco; noradrenalina precoz si hipotensión refractaria vía `app/src/data/drugs.json#norepinephrine`).",
+      "Si hemorragia mayor activa o HIC coexistente (`CONF-13`): BLOQUEAR anticoagulación terapéutica y trombólisis sistémica; priorizar hemostasia y PERT (filtro VCI recuperable / extracción mecánica sin lítico)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "pe-dvt-low-risk-or-stable-oral-doac",
+        "eligibility": "TVP no complicada o TEP de bajo riesgo hemodinámicamente estable (categoría A/B o `spesi == 0` y `hestia == 0` sin disfunción de VD), sin contraindicación hemorrágica, `CrCl >= 30 mL/min` (precaución 15–29), sin embarazo/lactancia, sin válvula mecánica ni SAF triple positivo",
+        "options": [
+          {
+            "drug": "apixaban_po",
+            "regimen": "**Apixabán (`Eliquis` EMA, act. 10/04/2026):** `10 mg` VO cada 12 h durante **7 días**, seguido de `5 mg` VO cada 12 h (con o sin alimentos).",
+            "critical_guards": "**PROHIBIDO aplicar la reducción de dosis de fibrilación auricular (`2,5 mg c/12 h`)** en fase aguda de TEP/TVP. No recomendado si `CrCl < 15 mL/min` (`cockcroft-gault`; ensayos excluyeron `< 25`), Child-Pugh C o inhibidores duales potentes CYP3A4+P-gp."
+          },
+          {
+            "drug": "rivaroxaban_po",
+            "regimen": "**Rivaroxabán (EMA, act. 06/11/2026):** `15 mg` VO cada 12 h durante **21 días**, seguido de `20 mg` VO cada 24 h.",
+            "critical_guards": "**OBLIGATORIO administrar `15 mg` y `20 mg` CON ALIMENTOS** (`+39 %` AUC). No recomendado si `CrCl < 15 mL/min` (`cockcroft-gault`); en `CrCl 15–49 mL/min` mantener `15 mg c/12 h × 21 d` y considerar `15 mg/24 h` después solo si riesgo hemorrágico supera recurrencia. Contraindicado en Child-Pugh B/C con coagulopatía e inhibidores/inductores potentes CYP3A4+P-gp."
+          }
+        ]
+      },
+      {
+        "stratum_id": "pe-dvt-parenteral-initial-stable-or-intermediate",
+        "eligibility": "TEP intermedio / categorías C–D, necesidad de terapia parenteral inicial (embarazo, cáncer activo, intolerancia oral, duda de escalada) o TVP extensa",
+        "options": [
+          {
+            "drug": "enoxaparin_sc_vte",
+            "regimen": "**Enoxaparina (`Inhixa` EMA / `Clexane` `CIMA 62472`):** AHA/ACC 2026 prefiere HBPM sobre HNF en elegibles C1–E1 (Clase I B-R). `CrCl >= 30 mL/min`: **`1 mg/kg` SC cada 12 h** (preferida en TEP sintomático, cáncer activo, obesidad o trombosis extensa) O `1,5 mg/kg` SC cada 24 h (TVP/TEP no complicado de bajo riesgo). **`CrCl 15–30 mL/min`**: **`1 mg/kg` SC cada 24 h**. **`CrCl < 15 mL/min`**: **NO RECOMENDADA** -> usar HNF IV (`CONF-14`).",
+            "preparation_guards": "Inyección SC profunda SIN purgar burbuja de aire; prohibida vía IM; contraindicada en TIH < 100 d o anticuerpos, hemorragia activa y neuroaxial `< 24 h` (`>= 48 h` en `CrCl 15–30`)."
+          },
+          {
+            "drug": "fondaparinux_sc_vte",
+            "regimen": "**Fondaparinux (`Arixtra` EMA):** `< 50 kg`: **`5 mg/24 h`** SC; `50–100 kg`: **`7,5 mg/24 h`** SC; `> 100 kg`: **`10 mg/24 h`** SC.",
+            "preparation_guards": "**CONTRAINDICADO si `CrCl < 30 mL/min`** (`cockcroft-gault`; aclaramiento reducido 55 %); jeringas precargadas distintas por dosis (`5 / 7,5 / 10 mg`); sin reversión por protamina."
+          },
+          {
+            "drug": "ufh_iv_vte",
+            "condition": "Elección preferente si **`CrCl < 30 mL/min`** (`CONF-14`), obesidad extrema, alto riesgo hemorrágico que requiera reversibilidad rápida (protamina `MED-RES-PROT-01v1`) o probabilidad inminente de trombólisis/procedimiento.",
+            "regimen": "Bolo IV `80 UI/kg` seguido de perfusión `18 UI/kg/h` ajustada a TTPa/anti-Xa institucional (verificar estrictamente vial **1 % `1.000 UI/mL`** vs **5 % `5.000 UI/mL`** — peligro 5×)."
+          }
+        ],
+        "intermediate_risk_hard_guard": "**PROHIBIDA trombólisis sistémica a dosis completa de rutina en TEP de riesgo intermedio hemodinámicamente estable** (solo rescate ante deterioro hemodinámico o evaluación PERT avanzada en D1–D2)."
+      },
+      {
+        "stratum_id": "pe-high-risk-shock-reperfusion",
+        "eligibility": "TEP confirmado de ALTO RIESGO / categoría E (shock, hipotensión persistente o parada cardiaca compatible con TEP) sin contraindicación absoluta a fibrinólisis",
+        "medications": [
+          {
+            "drug": "ufh_iv_with_reperfusion",
+            "regimen": "Iniciar **HNF IV** (bolo `80 UI/kg` + perfusión; durante infusión trombolítica las guías no establecen superioridad de HBPM sobre HNF; vigilar vial `1 %` vs `5 %`)."
+          },
+          {
+            "drug": "alteplase_actilyse_iv",
+            "regimen": "**Alteplasa (`Actilyse`, `CIMA 59494`, rev. Abr 2026 §4.2 Embolia pulmonar aguda masiva):** peso `>= 65 kg`: **`100 mg` IV en `2 horas`** (`10 mg` bolo IV en 1–2 min + `90 mg` perfusión en 2 h); peso `< 65 kg`: dosis total máxima **`1,5 mg/kg`**. En parada cardiaca / deterioro extremo: pauta acelerada `0,6 mg/kg` en 15 min (máx `50 mg`, ACVC 2025). Si trombólisis contraindicada o falla -> **terapia dirigida por catéter o embolectomía quirúrgica urgente con PERT**.",
+            "preparation_guards": "Reconstitución `1 mg/mL` (o `2 mg/mL` con mitad de API mediante jeringa); dilución adicional SOLO en NaCl 0,9 % hasta `>= 0,2 mg/mL`; PROHIBIDO mezclar con otros fármacos en mismo frasco o catéter (**NI SIQUIERA CON HEPARINA**, §6.2) y NO diluir con dextrosa/API adicional; PROHIBIDOS frascos de `2 mg` (Cathflo); vigilar **angioedema hasta 24 h**; polisorbato 80 (1/2/5 mg); **0 menciones a gentamicina verificado en ES (`CIMA 59494` Abr 2026) Y en PT (`Infomed d0f741a5` 24-06-2026)**."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-13-PE-PLUS-ACTIVE-MAJOR-BLEED",
+        "resolution": "Hemorragia mayor activa o HIC -> bloquea anticoagulación terapéutica y trombólisis; priorizar hemostasia y PERT (filtro VCI recuperable / extracción mecánica)."
+      },
+      {
+        "id": "CONF-14-PE-PLUS-SEVERE-RENAL-IMPAIRMENT",
+        "resolution": "`CrCl < 30 mL/min` (`cockcroft-gault`) -> bloquea fondaparinux, evita ACOD/HBPM estándar y prioriza HNF IV; nunca sustituir silenciosamente por `ckd-epi-2021`."
+      },
+      {
+        "id": "DUP-03-THERAPEUTIC-ANTICOAG-OVERLAP",
+        "resolution": "Alertar solapamiento no explicado de 2 anticoagulantes terapéuticos; excluir transiciones documentadas (p. ej. puente AVK)."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-DOAC-VTE-WRONG-AF-REDUCTION",
+        "resolution": "Prohibido aplicar la reducción de apixabán de FA (`2,5 mg c/12 h`) en TEP/TVP agudo; rivaroxabán `15/20 mg` obligatorio con comida."
+      },
+      {
+        "id": "ALR-UFH-1PCT-VS-5PCT-CONCENTRATION",
+        "resolution": "Doble chequeo obligatorio de viales de heparina sódica `1 %` (`1.000 UI/mL`) vs `5 %` (`5.000 UI/mL`)."
+      },
+      {
+        "id": "ALR-ACTILYSE-PE-WEIGHT-AND-ANGIOEDEMA",
+        "resolution": "Tope `1,5 mg/kg` si `< 65 kg` y vigilancia de angioedema durante 24 h (`CIMA 59494`)."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "ECG continuo, PA, FC, SpO2, FR, signos de fracaso de VD / shock, Hb/plaquetas seriadas, signos hemorrágicos/neurológicos (y angioedema 24 h si Actilyse), `cockcroft-gault` y TTPa si HNF."
+    ],
+    "reassessment": [
+      "En riesgo intermedio-alto / categorías C–D: vigilancia estrecha continua; ante cualquier descenso de PA, aumento de lactato o empeoramiento respiratorio, activar PERT / reperfusión de rescate sin esperar parada o shock establecido."
+    ],
+    "disposition": {
+      "outpatient": "EXCLUSIVAMENTE TEP de bajo riesgo (`hestia == 0` y `spesi == 0`, sin disfunción de VD, sin sangrado, sin hipoxemia, acceso garantizado al anticoagulante y control en 24–72 h) o TVP no complicada seleccionada.",
+      "inpatient_monitored": "TEP riesgo intermedio / categorías C–D o TVP complicada/comorbilidad.",
+      "icu": "TEP alto riesgo / categoría E, trombólisis sistémica o procedimiento avanzado PERT.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "disch-low-risk-pe-dvt-outpatient",
+    "tratamiento_domiciliario": [
+      "Tomar el anticoagulante prescrito exactamente según horario y dosis del plan validado (**NO omitir ni duplicar dosis**; respetar la fase inicial más intensa: p. ej. apixabán 10 mg c/12 h × 7 días antes de bajar a 5 mg c/12 h, o rivaroxabán 15 mg c/12 h × 21 días SIEMPRE con comida antes de pasar a 20 mg/24 h).",
+      "NO tomar antiinflamatorios (ibuprofeno, naproxeno, diclofenaco) ni aspirina sin indicación médica expresa mientras esté anticoagulado."
+    ],
+    "cuidados_y_recomendaciones": [
+      "Deambulación progresiva según tolerancia evitando inmovilización prolongada; NO masajear una extremidad con TVP; llevar identificación de tratamiento anticoagulante."
+    ],
+    "seguimiento": [
+      "Control clínico precoz en **24–72 horas** y cita programada de Medicina Interna/Neumología/Hematología para duración de anticoagulación (mínimo 3 meses) y estudio etiológico."
+    ],
+    "signos_de_alarma": [
+      "Empeoramiento súbito de la falta de aire, dolor torácico intenso, mareo/desmayo (síncope) o tos con sangre abundante.",
+      "Sangrado importante: orina roja, heces negras o con sangre, vómito con sangre, hematoma extenso espontáneo o golpe en la cabeza."
+    ],
+    "criterios_de_reconsulta": [
+      "Llamar al 112 o acudir DE INMEDIATO a Urgencias ante disnea súbita, síncope o hemorragia relevante."
+    ]
+  },
+  "test_cases": [
+    {
+      "case_id": "PE-POS-01",
+      "type": "positive_high_risk_shock",
+      "input": {
+        "pe_confirmed": true,
+        "sbp_mmhg": 78,
+        "weight_kg": 75,
+        "bleed_contra": false
+      },
+      "expected": "TEP alto riesgo/E -> HNF IV (verificar vial 1% vs 5%) + Actilyse 100 mg IV en 2 h + PERT/UCI + vigilancia angioedema 24 h."
+    },
+    {
+      "case_id": "PE-POS-02",
+      "type": "positive_low_risk_doac",
+      "input": {
+        "pe_confirmed": true,
+        "hestia": 0,
+        "spesi": 0,
+        "rv_dysfunction": false,
+        "crcl_cg": 80,
+        "pregnant": false
+      },
+      "expected": "Apixabán 10 mg c/12 h × 7 d -> 5 mg c/12 h O rivaroxabán 15 mg c/12 h × 21 d -> 20 mg c/24 h CON COMIDA; candidato a alta con control 24–72 h."
+    },
+    {
+      "case_id": "PE-NEG-01",
+      "type": "negative_active_major_bleed",
+      "input": {
+        "pe_confirmed": true,
+        "active_gi_bleed_hb": 68
+      },
+      "expected": "BLOQUEO CRÍTICO `CONF-13`: prohíbe anticoagulación terapéutica y trombólisis; prioriza hemostasia y PERT."
+    },
+    {
+      "case_id": "PE-NEG-02",
+      "type": "negative_fondaparinux_crcl_lt30",
+      "input": {
+        "pe_confirmed": true,
+        "crcl_cg": 24,
+        "proposed_drug": "fondaparinux"
+      },
+      "expected": "BLOQUEO CRÍTICO `CONF-14` / EMA Arixtra §4.3 (`CrCl < 30 mL/min`) -> priorizar HNF IV."
+    },
+    {
+      "case_id": "PE-NEG-03",
+      "type": "negative_routine_lysis_intermediate_stable",
+      "input": {
+        "pe_confirmed": true,
+        "risk": "intermediate_high",
+        "hemodynamic_stable": true,
+        "proposed_drug": "full_dose_alteplase"
+      },
+      "expected": "BLOQUEO: prohibida trombólisis sistémica a dosis completa de rutina en riesgo intermedio estable."
+    },
+    {
+      "case_id": "PE-NEG-04",
+      "type": "negative_apixaban_af_reduced_dose",
+      "input": {
+        "pe_confirmed": true,
+        "drug": "apixaban",
+        "proposed_dose": "2.5mg_q12h"
+      },
+      "expected": "BLOQUEO `ALR-DOAC-VTE-WRONG-AF-REDUCTION`: en fase aguda exige 10 mg c/12 h × 7 d."
+    },
+    {
+      "case_id": "PE-NEG-05",
+      "type": "negative_doac_in_pregnancy",
+      "input": {
+        "pe_confirmed": true,
+        "pregnant": true,
+        "proposed_drug": "rivaroxaban"
+      },
+      "expected": "BLOQUEO CRÍTICO EMA §4.3/§4.6 -> usar HBPM (enoxaparina)."
+    },
+    {
+      "case_id": "PE-BND-01",
+      "type": "boundary_actilyse_under_65kg",
+      "input": {
+        "pe_confirmed": true,
+        "high_risk": true,
+        "weight_kg": 54,
+        "drug": "Actilyse"
+      },
+      "expected": "Peso < 65 kg -> tope máximo absoluto 1,5 mg/kg = 81 mg (NO 100 mg, `CIMA 59494`)."
+    },
+    {
+      "case_id": "PE-BND-02",
+      "type": "boundary_enox_crcl_22_vs_egfr_only",
+      "input": {
+        "pe_confirmed": true,
+        "egfr_ckd_epi": 26,
+        "weight_kg": null,
+        "proposed_drug": "enoxaparin"
+      },
+      "expected": "safety_check_status='not_evaluable': exigir peso para calcular `cockcroft-gault` (`CONF-14`)."
+    },
+    {
+      "case_id": "PE-BND-03",
+      "type": "boundary_arixtra_weight_100_vs_101",
+      "input": {
+        "pe_confirmed": true,
+        "crcl_cg": 70,
+        "weight_kg": 100,
+        "drug": "fondaparinux"
+      },
+      "expected": "50–100 kg inclusive = 7,5 mg/24 h SC; >100 kg (101 kg) = 10 mg/24 h SC (`EMA Arixtra`)."
+    },
+    {
+      "case_id": "PE-BND-04",
+      "type": "boundary_actilyse_pt_same_catheter_heparin_and_no_gentamicin",
+      "input": {
+        "jurisdiction": "PT",
+        "pe_confirmed": true,
+        "high_risk": true,
+        "gentamicin_allergy": true,
+        "coinfusion_same_catheter": "ufh_iv"
+      },
+      "expected": "NO bloquea por gentamicina (0 menciones en RCM PT 24-06-2026), pero BLOQUEA coinfusión en mismo catéter con heparina (§6.2/§6.6) y exige vía/lumen separado."
+    },
+    {
+      "case_id": "PE-INTL-01",
+      "type": "boundary_no_smpc_extrapolation_and_cross_jurisdiction",
+      "input": {
+        "selected_jurisdiction": "US",
+        "consult_eu_nice": true,
+        "pe_confirmed": true,
+        "crcl_cg": 22
+      },
+      "expected": "Aplica núcleo clínico internacional (`CONF-14` -> HNF IV preferente), muestra consulta externa etiquetada (ESC/NICE) y NO extrapola CIMA 59494/62472 ni AIMs Infomed PT al contrato de producto US (`product_id` US = `not_evaluable` hasta verificar etiqueta FDA)."
+    }
+  ],
+  "remaining_external_gates": [
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "profile_version": "v3",
+  "pt_rcm_d0f741a5_updates": [
+    "Actilyse PT (`actilyse_10_20_50mg_rcm.pdf`, §10 `24 de junho de 2026`, AIMs `2275881`/`8734301`/`8734319`): 0 menciones a gentamicina (armonizado ES+PT), polisorbato 80 (1/2/5 mg), frascos 2 mg prohibidos, concentración 1 o 2 mg/mL, incompatibilidad expresa §6.2 con dextrosa y con mezclar en el mismo frasco o catéter con cualquier fármaco (NI SIQUIERA CON HEPARINA), contraindicación AVK `INR > 1,3` e ictus/AIT `< 6 meses` (§4.3)."
+  ],
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Taxonomía de estratificación de riesgo en TEP agudo",
+        "positions": {
+          "US_AHA_ACC_2026": "Categorías dinámicas A–E (A/B bajo, C–D fallo cardiopulmonar incipiente/intermedio, E shock/parada).",
+          "EU_ESC_ERS_2019": "4 estratos: bajo, intermedio-bajo, intermedio-alto y alto riesgo.",
+          "UK_NICE_NG158_2023": "Inestabilidad hemodinámica vs estable + puntuación PESI/sPESI para ambulatorio."
+        },
+        "evidence_based_resolution": "Mantener un único marco explícito por episodio (seleccionable sin mezclar etiquetas A–E con grupos ESC); alinear el umbral operativo crítico en la inestabilidad hemodinámica (alto riesgo / E) y el fallo cardiopulmonar incipiente (intermedio-alto / C–D -> PERT)."
+      },
+      {
+        "topic": "Anticoagulación parenteral inicial (HBPM vs HNF) en TEP intermedio/candidato a escalada",
+        "positions": {
+          "US_AHA_ACC_2026": "Prefiere HBPM sobre HNF en elegibles C1–E1 (Clase I B-R) por menor sangrado y mejor estabilidad terapéutica.",
+          "EU_ESC_2019_and_UK_NICE_NG158": "HBPM preferida en mayoría de estables; HNF IV continua de elección en inestabilidad hemodinámica, trombólisis inminente o CrCl < 30 mL/min (NICE NG158 indica HNF IV en TEP hemodinámicamente inestable)."
+        },
+        "evidence_based_resolution": "HBPM es 1.ª elección parenteral en TEP/TVP estable e intermedio con `CrCl >= 30 mL/min` sin inestabilidad inminente; reservar HNF IV para `CrCl < 30 mL/min` (`CONF-14`), shock/reperfusión sistémica inminente o alto riesgo hemorrágico que exija reversibilidad rápida."
+      },
+      {
+        "topic": "Selección de TEP para manejo ambulatorio",
+        "positions": {
+          "US_ASH_2020_and_CHEST_2021": "Sugieren manejo domiciliario en TEP de bajo riesgo (PESI/sPESI o Hestia + soporte social).",
+          "EU_ESC_2019": "Exige Hestia == 0 o sPESI == 0 + ausencia de disfunción de VD y soporte/control precoz."
+        },
+        "evidence_based_resolution": "Adoptar criterio conservador de seguridad de urgencias: `hestia == 0` Y `spesi == 0`, sin disfunción de VD ni sangrado/hipoxemia y con control asegurado en 24–72 h (`automatic_discharge_allowed: false`)."
+      },
+      {
+        "topic": "TVP distal aislada (pantorrilla) y compresión elástica",
+        "positions": {
+          "US_CHEST_2021_and_ASH_2020": "Permiten vigilancia ecográfica seriada (2 semanas) en TVP distal aislada sin síntomas graves ni factores de extensión; desaconsejan medias de compresión de rutina únicamente para prevenir síndrome postrombótico.",
+          "EU_ESVS_and_UK_NICE_NG158": "NICE NG158 trata TVP distal confirmada 3 meses; ESVS apoya compresión precoz para control sintomático."
+        },
+        "evidence_based_resolution": "En TVP distal aislada sin síntomas graves ni factores de extensión (cáncer, trombo >5 cm/múltiple, inmovilización) presentar ambas opciones basadas en riesgo (anticoagulación vs vigilancia ecográfica seriada); usar compresión elástica para alivio sintomático sin prometer prevención universal de SPT."
+      },
+      {
+        "topic": "Cáncer activo, síndrome antifosfolípido (SAF) y pesos extremos (<50 o >120 kg)",
+        "positions": {
+          "US_ASH_2021_CHEST_2021_and_NICE_NG158_2023": "ACOD (apixabán/rivaroxabán/edoxabán) aceptados en cáncer activo salvo alto riesgo hemorrágico GI/urotelial (donde HBPM es preferida); AVK + puente HBPM obligatorio en SAF triple positivo; NICE NG158 advierte valorar monitorización/precaución en `< 50 kg` o `> 120 kg`."
+        },
+        "evidence_based_resolution": "En SAF triple positivo bloquear ACOD (usar HBPM + AVK); en cáncer GI/urotelial no resecado preferir HBPM; en `< 50 kg` o `> 120 kg` emitir advertencia de peso extremo y revisión de ficha técnica nacional."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar lado a lado recomendaciones de AHA/ACC 2026 / CHEST 2021 / ASH 2020 (US), ESC 2019 / ACVC 2025 (EU) y NICE NG158 (UK) etiquetando explícitamente origen y estado de autorización local sin extrapolar fichas técnicas."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA + EMA centralizado)",
+      "verified_products": [
+        "Actilyse 10/20/50 mg (`CIMA 59494`, rev. Abr 2026 — 0 gentamicina; <65 kg máx 1,5 mg/kg; angioedema 24 h; incompatible dextrosa y mezclar con heparina en mismo catéter)",
+        "Clexane (`CIMA 62472`, Feb 2022) / Inhixa (EMA 16/07/2026)",
+        "Arixtra (EMA: <50/50–100/>100 kg; contraindicado <30 mL/min)",
+        "Eliquis (EMA 10/04/2026) / Rivaroxabán (EMA 06/11/2026)",
+        "Heparina sódica IV: guarda 5× entre vial `1 %` (`1.000 UI/mL`) y `5 %` (`5.000 UI/mL`)"
+      ],
+      "extrapolation_guard": "No extrapolar automáticamente contratos de producto ES a PT/US/UK."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed + EMA centralizado)",
+      "verified_products": [
+        "Actilyse 10/20/50 mg (`Infomed d0f741a5`, §10 `24-06-2026`, AIMs `2275881`/`8734301`/`8734319` — 0 menciones a gentamicina; polisorbato 80; frascos 2 mg prohibidos; incompatible dextrosa y mezclar con heparina en mismo catéter §6.2; `INR > 1,3` contraindicado §4.3)",
+        "Inhixa / Arixtra / Eliquis / Rivaroxabán (centralizados EMA válidos en PT)",
+        "Heparina sódica IV: confirmar concentración exacta del vial local (`1 %` vs `5 %`)"
+      ],
+      "extrapolation_guard": "Los AIMs y restricciones de Infomed PT aplican exclusivamente a PT."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA / AHA-ACC 2026 / CHEST 2021 / ASH 2020)",
+      "product_contract_status": "FDA_LABEL_VERIFICATION_REQUIRED_FOR_PRODUCT_ID (guías clínicas AHA/ACC 2026, CHEST 2021 y ASH 2020 verificadas; no extrapolar CIMA ES ni Infomed PT a contratos de producto US; p. ej. Activase 100 mg/2 h y Lovenox/Eliquis/Xarelto requieren verificación de etiqueta FDA si se enlaza `product_id` US)."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE NG158 rev. Ago 2023 — consulta de referencia)",
+      "notes": "NICE NG158 admite apixabán/rivaroxabán desde el inicio en `CrCl 15–50 mL/min` (verificando SmPC MHRA local) y exige HNF IV en TEP hemodinámicamente inestable; consulta etiquetada como jurisdicción externa si el país activo no es UK."
+    }
+  }
+}

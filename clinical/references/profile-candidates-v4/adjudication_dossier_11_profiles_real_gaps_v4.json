@@ -1,0 +1,156 @@
+{
+  "schema": "emergency.11-profiles-individual-adjudication-real-gaps.v4",
+  "generated_utc": "2026-11-30T09:12:00Z",
+  "pr_reference": "PR152 / a33e589 (o sucesor vigente)",
+  "admission_status": "REVIEW_ONLY_NOT_RUNTIME",
+  "active_profiles_count": 0,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "note_on_approved_decisions": "Las 7 decisiones médicas confirmadas por el propietario (enoxaparina ACC/AHA 2025, NAC duración ATS 2025, crup dexametasona estratificada, colchicina CIMA 78947, crup adrenalina nebulizada 0,5 mL/kg máx 5 mL, NAC levofloxacino ES/PT 500 mg con tabla renal exacta CIMA 69386 y STEMI tenecteplasa 50 % >=75 a con aviso EMA) están bloqueadas (`0` decisiones pendientes). Los 11/11 perfiles disponen ya de contrato individual completo en estado `REVIEW_ONLY_NOT_RUNTIME`.",
+  "profiles": [
+    {
+      "profile_id": "tx-stemi-acute-phase-adult",
+      "newly_closed_smpc": [
+        "Beloken 56989 IV (rev. 01/2021)",
+        "Actilyse PT original Infomed (d0f741a5, §10 24-06-2026, AIMs 2275881/8734301/8734319: 0 menciones a gentamicina; incompatible dextrosa y heparina en mismo catéter)"
+      ],
+      "real_remaining_gaps": [
+        "Validación clínica independiente humana de estratos adyacentes de enoxaparina no cubiertos por la decisión ya cerrada y del perfil completo IAMCEST."
+      ]
+    },
+    {
+      "profile_id": "tx-eap-acute-pulmonary-edema-adult",
+      "newly_closed_smpc": [
+        "Gtn 25 mg/5 mL Pfizer PT RCM (rev. 11/2022, Reg. 2585081)",
+        "Gtn 5 mg/mL Pfizer PT (Reg. 2585081): estado comercial confirmado en Infomed (`Comercializado`, 2026-11-29)"
+      ],
+      "real_remaining_gaps": [
+        "Descargar PDF RCM directo de Gtn Pfizer 2585081 desde Infomed PT (no incluido en d0f741a5) para validar si existe revisión posterior a 11/2022.",
+        "Torasemida IV y dinitrato de isosorbida IV carecen de FT IV activa verificada en ES (`local_preparation_contract: null`).",
+        "Validación clínica independiente humana del perfil completo EAP."
+      ]
+    },
+    {
+      "profile_id": "tx-acute-asthma-exacerbation-adult",
+      "newly_closed_smpc": [
+        "Ventolin 5 mg/mL neb (CIMA 55147)",
+        "Atrovent Monodosis 500/250 µg (CIMA 61184/61185)",
+        "Dacortin/Prednisona Pensa 30 mg (CIMA 57819/70164)",
+        "MgSO4 1,5 g/10 mL (CIMA 78350/23622)"
+      ],
+      "real_remaining_gaps": [
+        "Cotejar RCM PT de salbutamol nebulizado/pMDI, ipratropio nebulizado, prednisolona oral y sulfato de magnesio IV en Infomed PT si se activa jurisdicción PT.",
+        "Adjudicación clínica sobre uso off-label de MgSO4 2 g IV (13,33 mL de ampolla ES 1,5 g/10 mL) y validación independiente humana del perfil y su alta."
+      ]
+    },
+    {
+      "profile_id": "tx-copd-exacerbation-adult",
+      "newly_closed_smpc": [
+        "Ventolin 55147",
+        "Atrovent 61184",
+        "Prednisona 57819/70164",
+        "Amox/Clav 80066",
+        "Azitromicina 65600/65748",
+        "Levofloxacino 75614/71386"
+      ],
+      "real_remaining_gaps": [
+        "Cotejar RCM PT de broncodilatadores y prednisona oral si se vincula `product_id` PT.",
+        "Validación clínica independiente humana del perfil AEPOC y su plantilla de alta."
+      ]
+    },
+    {
+      "profile_id": "tx-cap-adult",
+      "newly_closed_smpc": [
+        "Amox/Clav 875/125 (CIMA 80066)",
+        "Azitromicina 500 mg (CIMA 65600/65748/82364)",
+        "Levofloxacino 500 mg (CIMA 75614/71386)",
+        "Umbrales estabilidad ATS 2025 Table 6 (FC <=100, FR <=24)",
+        "Amoxicilina 1000 mg ES (CIMA 62880/60524/64117)",
+        "Doxiciclina 100 mg ES (CIMA 50404/46406/46554)",
+        "Tabla renal exacta CIMA 69386 / 91030 (<10 mL/min = 125 mg/24 h) + definiciones Table 6 ATS 2025 (Halm vs Dinh vs Uranga)"
+      ],
+      "real_remaining_gaps": [
+        "Equivalentes RCM PT de amoxicilina 1000 mg y doxiciclina 100 mg solo si se exige `product_id` cerrado en Portugal.",
+        "Validación clínica independiente humana del perfil completo NAC y su alta."
+      ]
+    },
+    {
+      "profile_id": "tx-atrial-fibrillation-rvr-adult",
+      "newly_closed_smpc": [
+        "Brevibloc 10 mg/mL (CIMA 72349 — ventana 48 h verapamilo IV)",
+        "Beloken 1 mg/mL (CIMA 56989, rev. 01/2021)",
+        "Digoxina Kern 0,25 mg/mL (CIMA 34753)",
+        "Trangorex 54723 (amiodarona IV) + ventana cardioversión ESC 2024 <=24 h + contraindicación Clase III amiodarona IV en WPW"
+      ],
+      "real_remaining_gaps": [
+        "Abrir PDF §10 directo de Manidón IV (CIMA 39784) para confirmar fecha de revisión vigente.",
+        "Sin FT de diltiazem IV comercializado verificada en CIMA ES (`Masdil 59911` es oral; `60101` anulado): mantener diltiazem IV marcado `product_smpc_iv_unverified`.",
+        "Validación clínica independiente humana del perfil FA RVR y su alta."
+      ]
+    },
+    {
+      "profile_id": "tx-renal-colic-and-uti-adult",
+      "newly_closed_smpc": [
+        "Fosfomicina Monuril PT (10-08-2020)",
+        "Tansulosina Farmoz PT (20-04-2018)",
+        "Levofloxacino 75614/71386",
+        "Furantoína 50 mg ES (CIMA 22974: c/8 h), Furadantina MC PT (c/6 h), Enantyum 64887 (lactancia), Ciprofloxacino 62765/62301 (tizanidina/lácteos), exclusión Akis 83371 anulado",
+        "Furadantina MC 100 mg PT original Infomed (d0f741a5, §10 09-2025, Reg. 9281626: 100 mg 3–4×/d, `eGFR < 45 mL/min`, contraindicada en lactancia §4.6, antagonismo quinolonas)"
+      ],
+      "real_remaining_gaps": [
+        "Adjudicación clínica sobre uso off-label de tamsulosina en cólico nefrítico (`CIMA 67217` no indicada en mujeres) y validación independiente humana del perfil y 2 altas."
+      ]
+    },
+    {
+      "profile_id": "tx-pulmonary-embolism-dvt-adult",
+      "newly_closed_smpc": [
+        "Apixabán EMA EPAR ES+PT (Eliquis, act. 10/04/2026: 10 mg c/12 h × 7 d -> 5 mg c/12 h)",
+        "Rivaroxabán EMA EPAR ES+PT (Viatris, act. 06/11/2026: 15 mg c/12 h × 21 d -> 20 mg c/24 h con alimentos)",
+        "Actilyse CIMA 59494 PE (>=65 kg 100 mg/2 h, <65 kg 1,5 mg/kg, angioedema 24 h) + Arixtra EMA (<50/50-100/>100 kg; <30 mL/min contra) + perfil completo v1",
+        "Actilyse PT original Infomed (d0f741a5, §10 24-06-2026: 0 gentamicina, incompatible dextrosa y heparina en mismo catéter, `INR > 1,3` contraindicado)"
+      ],
+      "real_remaining_gaps": [
+        "Validación clínica independiente humana de la plantilla operativa de tratamiento y alta."
+      ]
+    },
+    {
+      "profile_id": "tx-syncope-ed-adult",
+      "newly_closed_smpc": [
+        "Normativa DGT España (Orden PRA/375/2018 Anexo IV: 6 meses sin recurrencias; exclusión síncope reflejo recurrente)",
+        "Normativa IMT Portugal (DL 138/2012 + DL 151/2017 Anexo V §§4.1–4.2)",
+        "Perfil completo síncope v1 (ESC 2018 + DGT PRA/375/2018 + IMT DL 151/2017)"
+      ],
+      "real_remaining_gaps": [
+        "Lectura del PDF íntegro del Anexo V §4.1.1/4.1.2 (DL 151/2017 PT) solo si se exige mostrar plazo numérico cerrado en meses para Portugal.",
+        "Validación clínica independiente humana del perfil y su alta."
+      ]
+    },
+    {
+      "profile_id": "tx-ssti-cellulitis-abscess-adult",
+      "newly_closed_smpc": [
+        "Amox/Clav 875/125 (CIMA 80066)",
+        "Azitromicina 500 mg (CIMA 65600)",
+        "Paracetamol IV 71530 (alerta piroglutámica con flucloxacilina)",
+        "Flucloxacilina PT INFARMED oral (19-11-2021 / 04-03-2022) e IV (29-06-2023): HAGMA paracetamol + contraindicación ictericia previa + incompatibilidad IV",
+        "Septrin CIMA 48671 (15–30 mL/min mitad dosis, <15 evitar) + Doxiciclina 50404 + perfil completo SSTI v1"
+      ],
+      "real_remaining_gaps": [
+        "Cotejar FT ES de cefalexina, cloxacilina y clindamicina solo si se vinculan `product_id` cerrados en ES.",
+        "Conservar visibles las 6 incidencias editoriales CDC/WSES en cuarentena y completar validación clínica independiente humana."
+      ]
+    },
+    {
+      "profile_id": "tx-pediatric-croup",
+      "newly_closed_smpc": [
+        "Fortecortín IV 36225/57036 (equivalencia sal/base 4 mg fosfato = 3,33 mg base)",
+        "Fortecortín 1/4/8 mg comprimidos ES (CIMA 32224, rev. Jul 2023: 44 mg lactosa, tomar enteros, sin indicación literal de crup)"
+      ],
+      "real_remaining_gaps": [
+        "Confirmada ausencia de solución oral comercial de dexametasona pediátrica en CIMA ES: definir contrato local de formulación oral (solución magistral / pauta institucional) + contrato pediátrico de adrenalina nebulizada.",
+        "Validación clínica independiente humana del perfil completo."
+      ]
+    }
+  ],
+  "completed_admission_ready_profiles_count": 11
+}

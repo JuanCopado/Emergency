@@ -1,0 +1,42 @@
+{
+  "schema": "emergency.international-scope-incremental-manifest.20261130.v1",
+  "generated_utc": "2026-11-30T10:22:00Z",
+  "pr_reference": "PR152 / a33e589 (o sucesor vigente) + d0f741a5",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "active_new_profiles_count": 0,
+  "confirmed_owner_decisions_preserved": 7,
+  "cross_country_smpc_extrapolation_allowed": false,
+  "last_checked_modified": false,
+  "files_included_count": 4,
+  "files_included": [
+    {
+      "filename": "international_scientific_scope_governance_v1.json",
+      "change_kind": "NEW_PROJECT_WIDE",
+      "description": "Norma marco del alcance científico internacional (reglas 1–7, separación núcleo internacional vs adaptadores nacionales, consulta multi-jurisdicción sin extrapolación SmPC, 7 decisiones bloqueadas)",
+      "bytes": 7763,
+      "sha256": "d949be77b9df635a3b0fa86b92aa4523810e100bedd076aa5cc09e3cded4cb9f"
+    },
+    {
+      "filename": "profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v3.json",
+      "change_kind": "UPGRADED_FROM_V2",
+      "description": "TEP/TVP con contraste EU (ESC/ACVC) + US (AHA/ACC 2026, CHEST 2021, ASH 2020) + UK (NICE NG158 2023) y adaptadores ES/PT/US/UK separados",
+      "bytes": 29196,
+      "sha256": "84d6caa037c4c9f396503e0018ac3285dfe44bdadb3eb8208242cf92617bf998"
+    },
+    {
+      "filename": "profile_admission_ready_tx_syncope_ed_adult_v2.json",
+      "change_kind": "UPGRADED_FROM_V1",
+      "description": "Síncope con contraste EU (ESC 2018) + US (ACC/AHA/HRS 2017, ACEP 60, AHA/ARC 2019) + UK (NICE CG109 Nov 2023) y normativa de conducción ES/PT/US/UK separada",
+      "bytes": 23092,
+      "sha256": "0f39aad159ab9ac1d4d7b6d7d49e5d31a1aaa2379b7c64e3a5de62bd5e745ff6"
+    },
+    {
+      "filename": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v2.json",
+      "change_kind": "UPGRADED_FROM_V1",
+      "description": "Celulitis/abscesos con contraste US (IDSA 2014) + UK/EU (NICE NG141) + Int (WSES 2022, BMJ Rapid Rec 2018, WHO AWaRe 2022) y adaptadores ES/PT/US/UK sin extrapolación de flucloxacilina",
+      "bytes": 26791,
+      "sha256": "e81a3aa4ce0f400fc27d26282f9b8c54335049cb0c2025189d2b352b8cfd4e44"
+    }
+  ]
+}
