@@ -7,7 +7,7 @@ rule_not_admitted, which is not safety. The kinds come from the registry text on
 """
 from safety_alert_rules import registry
 
-KINDS = ("contraindication", "interaction", "duplication", "precaution", "insufficient_data")
+KINDS = ("contraindication", "interaction", "duplication", "precaution", "insufficient_data", "coexistence")
 # Registry category -> kinds. Allergies are contraindication-type alerts for the culprit; incompatibilities are physical
 # interactions of the same administration; both keep their original category in "basis".
 _CATEGORY_KINDS = {
@@ -19,6 +19,12 @@ _CATEGORY_KINDS = {
     "duplication": ("duplication",),
     "duplication_contraindication": ("duplication", "contraindication"),
     "contraindication_and_interaction": ("contraindication", "interaction"),
+    "contraindication": ("contraindication",),
+    "duplication_and_interaction": ("duplication", "interaction"),
+    # Administration errors (concentration, volume, rate) are cautions of the administration, not conflicts between drugs.
+    "administration_safety": ("precaution",),
+    # A conflict between two established diagnoses of the same patient (item 6 of the specification), not a drug pair.
+    "coexistence": ("coexistence",),
 }
 
 

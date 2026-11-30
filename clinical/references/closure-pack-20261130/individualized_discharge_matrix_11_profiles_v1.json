@@ -1,0 +1,378 @@
+{
+  "schema": "emergency.individualized-discharge-matrix-11-profiles.v1",
+  "generated_utc": "2026-11-30T11:15:00Z",
+  "pr_reference": "PR152 / 7bb4924a (CI 20/20 PASS)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed_in_pr152": false,
+  "last_checked_modified": false,
+  "global_invariants": {
+    "automatic_discharge_allowed": false,
+    "iv_to_home_promotion_allowed": false,
+    "separate_patient_document_linked_to_plan_digest": true,
+    "profiles_covered_count": 11,
+    "outpatient_capable_profiles_count": 9,
+    "inpatient_transfer_only_profiles_count": 2
+  },
+  "profiles": [
+    {
+      "profile_id": "tx-cap-adult",
+      "profile_file": "profile_admission_ready_tx_cap_adult_v4.json",
+      "discharge_template_id": "disch-cap-outpatient-adult",
+      "direct_ed_discharge_allowed": true,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "disch-cap-outpatient-adult",
+        "tratamiento_domiciliario": [
+          "Tomar el antibiótico oral prescrito en el plan validado respetando horario y duración (3–5 días si su médico confirma estabilidad clínica en la revisión, o la pauta completa indicada; no suspender por cuenta propia).",
+          "Si toma amoxicilina/clavulánico: hacerlo al inicio de una comida. Si toma doxiciclina: tomarla con comida y un vaso grande de agua, y NO tumbarse durante al menos 1 hora. Si toma levofloxacino: separar al menos 2 horas de suplementos de hierro, zinc o antiácidos.",
+          "Analgésico/antitérmico oral pautado para fiebre o dolor torácico pleurítico si no está contraindicado."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Reposo relativo, hidratación adecuada (salvo restricción médica por cardiopatía/renal) y abstinencia estricta de tabaco.",
+          "La tos y el cansancio leve pueden persistir varias semanas aunque la infección haya curado."
+        ],
+        "seguimiento": [
+          "Control clínico OBLIGATORIO a las 48–72 horas con su médico de familia para confirmar mejoría y estabilidad clínica.",
+          "Valorar radiografía de control a las 6–12 semanas según edad, tabaquismo y factores de riesgo."
+        ],
+        "signos_de_alarma": [
+          "Dificultad para respirar progresiva, respiración muy acelerada o coloración azulada en labios/uñas.",
+          "Fiebre persistente sin descenso tras 48–72 horas de antibiótico o reaparición de fiebre alta.",
+          "Confusión, somnolencia inusual, mareo al incorporarse, dolor torácico intenso o incapacidad para beber/tomar la medicación.",
+          "Si toma fluoroquinolona: dolor o inflamación repentina en un tendón (p. ej. talón de Aquiles) -> suspender y consultar de inmediato."
+        ],
+        "criterios_de_reconsulta": [
+          "Acudir de inmediato a Urgencias o llamar al 112 ante cualquier signo de alarma o ausencia de mejoría a las 48–72 horas."
+        ]
+      }
+    },
+    {
+      "profile_id": "tx-pediatric-croup",
+      "profile_file": "profile_admission_ready_tx_pediatric_croup_v3.json",
+      "discharge_template_id": "disch-pediatric-croup",
+      "direct_ed_discharge_allowed": true,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "disch-pediatric-croup",
+        "tratamiento_domiciliario": [
+          "Si se administró dexametasona en urgencias, su efecto antiinflamatorio dura 24–48 horas (no repetir dosis por cuenta propia). Si fue tos perruna aislada sin estridor, no requiere corticoide de rutina.",
+          "Si el médico prescribió prednisolona oral (p. ej. Estilsona), administrar exactamente la dosis calculada por peso real con la jeringa oral tras agitar suavemente el frasco.",
+          "Analgésico/antitérmico por peso real (paracetamol o ibuprofeno si >3–6 meses y bien hidratado) si fiebre o malestar; NO administrar jarabes antitusígenos, antihistamínicos sedantes ni descongestionantes."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Mantener al niño tranquilo y reconfortado en brazos (el llanto empeora el estrechamiento de la garganta); posición ligeramente incorporada y líquidos frecuentes en pequeñas tomas.",
+          "Los síntomas suelen empeorar durante la noche en los primeros 2–3 días y resolverse progresivamente en 3–5 días; el aire fresco nocturno puede ayudar a calmar la tos (no usar vapor caliente por riesgo de quemaduras)."
+        ],
+        "seguimiento": [
+          "Control con su pediatra si la tos perruna o la afonía no mejoran tras 3–5 días, o antes si persiste fiebre alta."
+        ],
+        "signos_de_alarma": [
+          "Ruido agudo al tomar aire (estridor) cuando el niño está tranquilo y en reposo.",
+          "Hundimiento marcado de las costillas, el cuello o la barriga al respirar, respiración muy rápida o pausas respiratorias.",
+          "Color pálido o azulado en los labios o la cara.",
+          "Babeo continuo con dificultad para tragar o imposibilidad para beber líquidos.",
+          "Agitación extrema, agotamiento o somnolencia inusual con dificultad para despertarse."
+        ],
+        "criterios_de_reconsulta": [
+          "Acudir DE INMEDIATO a Urgencias o llamar al 112 ante cualquier signo de alarma (especialmente estridor en reposo, tiraje marcado, babeo o decaimiento)."
+        ]
+      }
+    },
+    {
+      "profile_id": "tx-acute-asthma-exacerbation-adult",
+      "profile_file": "profile_admission_ready_tx_acute_asthma_adult_v2.json",
+      "discharge_template_id": "disch-asthma-exacerbation-adult",
+      "direct_ed_discharge_allowed": true,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "disch-asthma-exacerbation-adult",
+        "tratamiento_domiciliario": [
+          "Completar el ciclo de corticoide oral prescrito en el plan validado (habitualmente prednisona o prednisolona 40–50 mg una vez al día por la mañana durante 5–7 días en adultos; 3–5 días en adolescentes; no suspender antes ni requiere descenso progresivo en ciclos cortos).",
+          "Iniciar o continuar OBLIGATORIAMENTE su inhalador controlador con corticoide inhalado (ICS o ICS-formoterol según plan validado; nunca tratar el asma solo con inhalador de rescate).",
+          "Usar el inhalador de rescate únicamente a demanda según su plan de acción escrito."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Utilizar cámara espaciadora con inhaladores presurizados (pMDI) aplicando 1 pulsación cada vez y enjuagar la boca con agua tras usar corticoide inhalado.",
+          "Evitar humo de tabaco, humo ambiental y desencadenantes conocidos; si tiene diabetes, controlar glucemias con mayor frecuencia durante los días de corticoide oral.",
+          "No tomar sedantes ni iniciar betabloqueantes o antiinflamatorios (si sensibilidad previa a AINEs) sin consultar con su médico."
+        ],
+        "seguimiento": [
+          "Revisión clínica con su médico de familia en 2–7 días (GINA 2026) para comprobar resolución, técnica inhalatoria y ajuste del tratamiento de base (valorar derivación a Neumología/Alergología si crisis grave o recurrencia)."
+        ],
+        "signos_de_alarma": [
+          "Necesidad de usar el inhalador de rescate cada menos de 2–4 horas o falta de alivio tras utilizarlo.",
+          "Dificultad para hablar frases completas, falta de aire en reposo o imposibilidad para tumbarse.",
+          "Coloración azulada o grisácea en labios o dedos, agotamiento extremo o somnolencia."
+        ],
+        "criterios_de_reconsulta": [
+          "Acudir DE INMEDIATO a Urgencias o llamar al 112 ante cualquier signo de alarma o empeoramiento respiratorio."
+        ]
+      }
+    },
+    {
+      "profile_id": "tx-copd-exacerbation-adult",
+      "profile_file": "profile_admission_ready_tx_copd_exacerbation_adult_v2.json",
+      "discharge_template_id": "disch-copd-exacerbation-adult",
+      "direct_ed_discharge_allowed": true,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "disch-copd-exacerbation-adult",
+        "tratamiento_domiciliario": [
+          "Completar exactamente los **5 días** de corticoide oral (prednisona/prednisolona 40 mg una vez al día por la mañana) y, si fue prescrito en el plan validado, los **5 días** de antibiótico.",
+          "Continuar o iniciar sus inhaladores de mantenimiento diarios (LABA/LAMA o triple terapia según plan validado) y usar el inhalador de rescate solo según necesidad.",
+          "Si utiliza oxígeno domiciliario crónico: respetar estrictamente el flujo prescrito y **NO subir el flujo de oxígeno por cuenta propia** (el exceso de oxígeno puede retener CO2 y provocar somnolencia grave)."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Abandono estricto del tabaco, correcta técnica inhalatoria (con cámara si pMDI) y enjuague bucal tras corticoides inhalados.",
+          "Si tiene diabetes, vigilar con más frecuencia la glucemia durante los 5 días de corticoide oral.",
+          "Evitar sedantes o hipnóticos no prescritos por su médico."
+        ],
+        "seguimiento": [
+          "Revisión con su médico de familia o Neumología en **1–2 semanas** (o a las **48–72 horas** si no nota mejoría) para revisar terapia de mantenimiento, rehabilitación respiratoria y vacunación (gripe, neumococo, VRS, COVID-19 según calendario)."
+        ],
+        "signos_de_alarma": [
+          "Empeoramiento progresivo de la falta de aire o imposibilidad para caminar distancias habituales.",
+          "Somnolencia inusual, confusión, desorientación o dolor de cabeza matutino intenso (signos de retención de CO2).",
+          "Coloración azulada en labios o dedos, fiebre alta, dolor torácico o hinchazón nueva en las piernas."
+        ],
+        "criterios_de_reconsulta": [
+          "Acudir DE INMEDIATO a Urgencias o llamar al 112 ante cualquier signo de alarma, o reconsultar si no hay mejoría tras 48–72 horas."
+        ]
+      }
+    },
+    {
+      "profile_id": "tx-stemi-acute-phase-adult",
+      "profile_file": "profile_admission_ready_tx_stemi_adult_v4.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_REPERFUSION_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_REPERFUSION_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en fase aguda de IAMCEST. Destino obligatorio: Hemodinámica (ICP primaria o estrategia farmacoinvasiva/rescate) y Unidad Coronaria / UCI.",
+        "structured_inpatient_handover_and_post_ccu_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias; prohibido promover perfusiones IV o bolos parenterales (HNF, enoxaparina IV, GTN IV, fibrinolíticos) a pauta domiciliaria (A14). La DAPT, estatina de alta intensidad, betabloqueante e IECA/ARA-II se concilian al alta hospitalaria de Cardiología.",
+          "cuidados_y_recomendaciones": "Transferencia monitorizada con desfibrilador, registro exacto de hora de inicio de síntomas, hora de ECG, dosis de carga AAS/P2Y12, anticoagulación (tipo, hora y dosis) y hora exacta de bolo/perfusión fibrinolítica.",
+          "seguimiento": "Coronariografía 2–24 h tras fibrinólisis exitosa (o ICP de rescate inmediata si descenso ST < 50 % a 60–90 min o inestabilidad); rehabilitación cardiaca post-hospitalización.",
+          "signos_de_alarma": "En traslado/observación: recurrencia de dolor torácico, arritmias de reperfusión/FV, hipotensión/shock (`SCAI C–E`), signos neurológicos agudos o sangrado mayor/angioedema hasta 24 h post-alteplasa.",
+          "criterios_de_reconsulta": "No aplica alta ambulatoria; reevaluación médica continua ininterrumpida hasta entrega en Hemodinámica/UCC."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-eap-acute-pulmonary-edema-adult",
+      "profile_file": "profile_admission_ready_tx_eap_adult_v3.json",
+      "discharge_template_id": "NOT_APPLICABLE_MONITORED_OR_STRONG_HF_CONTINUITY_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_MONITORED_OR_STRONG_HF_CONTINUITY_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta directa desde Urgencias NO aplicable en fase aguda de EAP. Si se prepara plan de continuidad al alta hospitalaria posterior (tras estabilización y descongestión completa), aplicar marco STRONG-HF (ESC 2023 Clase I B) sin promover nunca perfusiones IV a domicilio (A14).",
+        "structured_inpatient_handover_and_strong_hf_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias; prohibido convertir perfusiones IV (furosemida IV, nitroglicerina IV, nitroprusiato, inotropos) en órdenes domiciliarias (A14). Al alta hospitalaria posterior: optimización rápida de GDMT (cuádruple terapia en ICFEr) y dosis oral estable de diurético.",
+          "cuidados_y_recomendaciones": "Al alta hospitalaria posterior: control diario de peso en ayunas, registro de edemas/ortopnea, adherencia estricta y evitar AINEs (`CONTRA-NSAID-HIGH-RISK`).",
+          "seguimiento": "Visita clínica y analítica precoz (función renal, K+, NT-proBNP) en **1–2 semanas** tras el alta hospitalaria (`STRONG-HF`, ESC 2023 Clase I B).",
+          "signos_de_alarma": "Aumento rápido de peso (`>= 2 kg` en 2–3 días), empeoramiento de la falta de aire, necesidad de más almohadas para dormir, hinchazón progresiva de piernas o mareo/síncope.",
+          "criterios_de_reconsulta": "Acudir DE INMEDIATO a Urgencias ante disnea de reposo, saturación baja, dolor torácico o síncope."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-atrial-fibrillation-rvr-adult",
+      "profile_file": "profile_admission_ready_tx_atrial_fibrillation_rvr_adult_v3.json",
+      "discharge_template_id": "disch-atrial-fibrillation-stable",
+      "direct_ed_discharge_allowed": true,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "disch-atrial-fibrillation-stable",
+        "tratamiento_domiciliario": [
+          "Tomar con regularidad la medicación pautada para controlar las pulsaciones y, si fue prescrito en el plan validado, el anticoagulante oral exactamente a la dosis y horarios indicados (**NO omitir, duplicar ni reducir la dosis por cuenta propia**).",
+          "Si toma rivaroxabán (15 o 20 mg), tomarlo SIEMPRE junto con una comida principal.",
+          "NO tomar antiinflamatorios (ibuprofeno, naproxeno, diclofenaco, dexketoprofeno) ni productos de herbolario (como hierba de San Juan) sin consultar si está anticoagulado."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Evitar o limitar estrictamente el alcohol, bebidas energéticas y exceso de cafeína; controlar presión arterial, peso y apnea del sueño si aplica.",
+          "Llevar siempre una tarjeta o listado actualizado indicando que toma anticoagulación oral y advertirlo ante cualquier procedimiento dental o médico."
+        ],
+        "seguimiento": [
+          "Control con su médico de familia en **1 semana** y cita programada en Cardiología (con controles periódicos de función renal y hemograma si está anticoagulado)."
+        ],
+        "signos_de_alarma": [
+          "Signos de ictus: pérdida brusca de fuerza o sensibilidad en cara, brazo o pierna, dificultad repentina para hablar/entender o pérdida brusca de visión.",
+          "Dolor u opresión en el pecho, falta de aire intensa, palpitaciones muy rápidas acompañadas de mareo o pérdida de conocimiento (síncope).",
+          "Sangrado importante: orina roja/oscura, heces negras o con sangre, vómito con sangre, hematoma extenso espontáneo o golpe en la cabeza estando anticoagulado."
+        ],
+        "criterios_de_reconsulta": [
+          "Llamar al 112 o acudir DE INMEDIATO a Urgencias ante signos de ictus, dolor torácico, síncope o hemorragia relevante."
+        ]
+      }
+    },
+    {
+      "profile_id": "tx-renal-colic-and-uti-adult",
+      "profile_file": "profile_admission_ready_tx_renal_colic_uti_adult_v4.json",
+      "discharge_template_id": "disch-renal-colic-uncomplicated + disch-uncomplicated-cystitis-adult",
+      "direct_ed_discharge_allowed": true,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "templates": [
+          {
+            "template_id": "disch-renal-colic-uncomplicated",
+            "tratamiento_domiciliario": [
+              "Tomar la analgesia pautada en el plan validado respetando dosis máximas y sin combinar dos antiinflamatorios distintos.",
+              "Si su médico prescribió tamsulosina (uso fuera de ficha técnica para facilitar la expulsión de cálculos distales): tomar 1 cápsula entera al día tras una comida, levantarse despacio (posible mareo), informar al oftalmólogo antes de cualquier cirugía de cataratas/glaucoma (riesgo IFIS) y reevaluar si no expulsa en 4 semanas."
+            ],
+            "cuidados_y_recomendaciones": [
+              "Hidratación normal según sed (evitar sobrehidratación forzada durante crisis de dolor); calor local suave.",
+              "Colar la orina para recuperar el cálculo si se expulsa y llevarlo a analizar."
+            ],
+            "seguimiento": [
+              "Revisión en 1–2 semanas con su médico de familia o Urología con el resultado de las pruebas (máximo 4 semanas de manejo conservador)."
+            ],
+            "signos_de_alarma": [
+              "Fiebre (`>= 38 °C`) o escalofríos intensos (EMERGENCIA: riesgo de infección obstruida).",
+              "Imposibilidad para orinar o disminución brusca de la cantidad de orina.",
+              "Dolor intenso que no cede con la medicación pautada o vómitos persistentes que impiden beber/tomar medicación."
+            ],
+            "criterios_de_reconsulta": [
+              "Acudir DE INMEDIATO a Urgencias ante fiebre, escalofríos, anuria, vómitos incoercibles o dolor refractario."
+            ]
+          },
+          {
+            "template_id": "disch-uncomplicated-cystitis-adult",
+            "tratamiento_domiciliario": [
+              "Completar exactamente el antibiótico prescrito en el plan validado: fosfomicina 3 g dosis única disuelta en agua con estómago vacío antes de acostarse tras vaciar la vejiga, O nitrofurantoína respetando la pauta exacta de su presentación (en España `Furantoína 50 mg`: 50–100 mg cada 8 horas durante 5–7 días con comidas o leche; en Portugal `Furadantina MC 100 mg`: 100 mg 3–4 veces al día con comidas; en liberación prolongada: 100 mg cada 12 horas durante 5 días; separar de antiácidos con magnesio).",
+              "Si se prescribió ciprofloxacino (pielonefritis ambulatoria): NO tomarlo con leche, yogur ni zumos enriquecidos en calcio, evitar exposición solar intensa y suspender ante dolor tendinoso."
+            ],
+            "cuidados_y_recomendaciones": [
+              "Ingesta adecuada de agua y micción frecuente sin retener la orina; mejoría habitual en 24–48 h."
+            ],
+            "seguimiento": [
+              "En cistitis resuelta no precisa cultivo de control; consultar si los síntomas persisten tras 48–72 h (en pielonefritis ambulatoria revisión obligatoria a las 48–72 h con resultado de urocultivo)."
+            ],
+            "signos_de_alarma": [
+              "Aparición de fiebre, escalofríos, náuseas/vómitos o dolor en la espalda baja/flanco (afectación renal).",
+              "Sangrado abundante con coágulos o imposibilidad para orinar."
+            ],
+            "criterios_de_reconsulta": [
+              "Acudir de inmediato a Urgencias si aparece fiebre, escalofríos o dolor lumbar, o reconsultar en 48–72 h sin mejoría."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "profile_id": "tx-pulmonary-embolism-dvt-adult",
+      "profile_file": "profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v4.json",
+      "discharge_template_id": "disch-low-risk-pe-dvt-outpatient",
+      "direct_ed_discharge_allowed": true,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "disch-low-risk-pe-dvt-outpatient",
+        "tratamiento_domiciliario": [
+          "Tomar el anticoagulante prescrito exactamente según horario y dosis del plan validado (**NO omitir ni duplicar dosis**; respetar la fase inicial más intensa: p. ej. apixabán 10 mg c/12 h × 7 días antes de bajar a 5 mg c/12 h, o rivaroxabán 15 mg c/12 h × 21 días SIEMPRE con comida antes de pasar a 20 mg/24 h).",
+          "NO tomar antiinflamatorios (ibuprofeno, naproxeno, diclofenaco) ni aspirina sin indicación médica expresa mientras esté anticoagulado."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Deambulación progresiva según tolerancia evitando inmovilización prolongada; NO masajear una extremidad con TVP; llevar identificación de tratamiento anticoagulante."
+        ],
+        "seguimiento": [
+          "Control clínico precoz en **24–72 horas** y cita programada de Medicina Interna/Neumología/Hematología para duración de anticoagulación (mínimo 3 meses) y estudio etiológico."
+        ],
+        "signos_de_alarma": [
+          "Empeoramiento súbito de la falta de aire, dolor torácico intenso, mareo/desmayo (síncope) o tos con sangre abundante.",
+          "Sangrado importante: orina roja, heces negras o con sangre, vómito con sangre, hematoma extenso espontáneo o golpe en la cabeza."
+        ],
+        "criterios_de_reconsulta": [
+          "Llamar al 112 o acudir DE INMEDIATO a Urgencias ante disnea súbita, síncope o hemorragia relevante."
+        ]
+      }
+    },
+    {
+      "profile_id": "tx-syncope-ed-adult",
+      "profile_file": "profile_admission_ready_tx_syncope_ed_adult_v3.json",
+      "discharge_template_id": "disch-low-risk-syncope-adult",
+      "direct_ed_discharge_allowed": true,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "disch-low-risk-syncope-adult",
+        "tratamiento_domiciliario": [
+          "No suspender ni cambiar su medicación habitual (tensión, corazón) por cuenta propia salvo los ajustes expresamente indicados por escrito en el plan validado.",
+          "Evitar automedicación que pueda bajar la tensión o alterar el ritmo cardiaco."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Si nota síntomas de aviso (mareo, calor, sudoración, visión borrosa o náuseas): **túmbese inmediatamente** (o siéntese con la cabeza baja) y realice **maniobras de contrapresión** (cruzar las piernas tensando muslos/abdomen o ponerse en cuclillas).",
+          "Mantenga una hidratación adecuada (salvo restricción médica por insuficiencia cardiaca o renal), evite permanecer mucho tiempo de pie inmóvil y levántese despacio de la cama o silla.",
+          "Si vuelve a ocurrir un episodio en casa, pida a un acompañante que **grabe un vídeo breve con el móvil** para ayudar al médico a identificar la causa (ESC 2018).",
+          "**CONDUCCIÓN Y ACTIVIDADES DE RIESGO:** evite conducir vehículos, trabajar en alturas o manejar maquinaria peligrosa hasta valoración por su médico y cumplimiento de la normativa legal vigente (en España `Orden PRA/375/2018` exige valoración médica y restricciones estrictas en síncope recurrente o profesional; en Portugal `DL 151/2017` Anexo V exige evaluación clínica de aptitud)."
+        ],
+        "seguimiento": [
+          "Control con su médico de familia en 1 semana (o cita en Unidad de Síncope / Cardiología si episodios recurrentes) para revisar medicación hipotensora y evolución."
+        ],
+        "signos_de_alarma": [
+          "Nuevo desmayo durante el esfuerzo físico, estando tumbado o de forma brusca sin síntomas de aviso.",
+          "Dolor u opresión en el pecho, falta de aire, palpitaciones muy rápidas o sensación de latido irregular.",
+          "Dolor de cabeza brusco intenso, debilidad/alteración del habla, heces negras/con sangre o golpe importante en la cabeza."
+        ],
+        "criterios_de_reconsulta": [
+          "Llamar al 112 o acudir DE INMEDIATO a Urgencias ante cualquier signo de alarma o recurrencia precoz."
+        ]
+      }
+    },
+    {
+      "profile_id": "tx-ssti-cellulitis-abscess-adult",
+      "profile_file": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v3.json",
+      "discharge_template_id": "disch-ssti-cellulitis-abscess-adult",
+      "direct_ed_discharge_allowed": true,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "disch-ssti-cellulitis-abscess-adult",
+        "tratamiento_domiciliario": [
+          "Completar exactamente el antibiótico oral prescrito en el plan validado en horario regular (habitualmente 5 días salvo otra indicación médica; no interrumpir antes de tiempo).",
+          "Si toma amoxicilina/clavulánico: al inicio de una comida. Si toma doxiciclina: con comida y agua abundante y sin tumbarse durante 1 hora. Si toma cotrimoxazol (Septrin): con comida y abundante agua.",
+          "Analgesia oral pautada respetando las dosis máximas indicadas."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Mantener **elevada la extremidad afectada** siempre que esté sentado o tumbado para disminuir la inflamación y el dolor.",
+          "Vigilar la **línea dibujada con rotulador** alrededor del enrojecimiento (es normal que tarde 24–48 horas en empezar a disminuir, pero NO debe extenderse rápidamente por fuera de la marca).",
+          "Si se drenó un absceso: realizar lavados/curas según indicación de enfermería; no exprimir la lesión. Si tiene diabetes, vigilar estrechamente sus glucemias."
+        ],
+        "seguimiento": [
+          "Control clínico con su médico de familia o enfermería en **48 horas** para confirmar buena evolución (o antes si aparecen signos de alarma)."
+        ],
+        "signos_de_alarma": [
+          "Extensión rápida del enrojecimiento por fuera de la línea dibujada con rotulador.",
+          "Dolor muy intenso desproporcionado, endurecimiento leñoso, aparición de ampollas oscuras/moradas, zonas violáceas/negras, piel fría/adormecida o sensación de crujido bajo la piel.",
+          "Fiebre (`>= 38 °C`), escalofríos, mareo intenso, confusión o mal estado general.",
+          "Aparición de coloración amarillenta en piel u ojos (si toma flucloxacilina/amoxicilina-clavulánico) o diarrea intensa persistente."
+        ],
+        "criterios_de_reconsulta": [
+          "Acudir DE INMEDIATO a Urgencias ante fiebre/escalofríos, progresión rápida del eritema, dolor intenso desproporcionado o aparición de ampollas oscuras."
+        ]
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""The 35 test cases of the PE, syncope and SSTI candidate profiles, executed against review-only evaluators."""
+"""The 34 test cases of the latest PE, syncope and SSTI candidates, executed against review-only evaluators."""
 import json
 import re
 import sys
@@ -9,13 +9,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import intl_profile_case_resolvers as r
 
-V4 = ROOT / "references/profile-candidates-v4"
+V5 = ROOT / "references/profile-candidates-v5"
 FILES = {
-    "syncope": "profile_admission_ready_tx_syncope_ed_adult_v2.json",
-    "pe": "profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v3.json",
-    "ssti": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v2.json",
+    "syncope": "profile_admission_ready_tx_syncope_ed_adult_v3.json",
+    "pe": "profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v4.json",
+    "ssti": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v3.json",
 }
-CASES = {kind: {c["case_id"]: c["input"] for c in json.loads((V4 / name).read_text(encoding="utf-8"))["test_cases"]}
+CASES = {kind: {c["case_id"]: c["input"] for c in json.loads((V5 / name).read_text(encoding="utf-8"))["test_cases"]}
          for kind, name in FILES.items()}
 EVALUATE = {"syncope": r.evaluate_syncope, "pe": r.evaluate_pe, "ssti": r.evaluate_ssti}
 
@@ -25,8 +25,8 @@ def run(kind, case_id, **override):
 
 
 class Inventory(unittest.TestCase):
-    def test_exactly_35_cases_and_every_one_evaluates(self):
-        self.assertEqual({k: len(v) for k, v in CASES.items()}, {"syncope": 11, "pe": 12, "ssti": 12})
+    def test_exactly_34_cases_and_every_one_evaluates(self):
+        self.assertEqual({k: len(v) for k, v in CASES.items()}, {"syncope": 11, "pe": 12, "ssti": 11})
         for kind, cases in CASES.items():
             for case_id in cases:
                 result = run(kind, case_id)
@@ -83,11 +83,22 @@ class Syncope(unittest.TestCase):
         self.assertIn("QT_CONVERTED_MS_TO_S", out["codes"])
         self.assertEqual(run("syncope", "SYNC-BND-04", qt_input_unit="min")["status"], "not_evaluable")
 
-    def test_intl_01_us_blocks_routine_ct_and_labs_without_spanish_driving_rule(self):
+    def test_intl_01_bradycardia_45_leaves_the_owner_decision_open_and_blocks_direct_discharge(self):
         out = run("syncope", "SYNC-INTL-01")
-        self.assertIn("ROUTINE_HEAD_CT_AND_BROAD_LABS_NOT_BENEFICIAL", out["codes"])
+        self.assertIn("BRADYCARDIA_40_49_OWNER_DECISION_PENDING", out["codes"])
+        self.assertIn("DISCHARGE", out["blocks"])
+        self.assertIs(out["athlete_exemption_applied"], False)  # athlete_trained is False here, and no exemption exists until decided
         self.assertEqual(out["driving_rules_jurisdiction"], "US")
         self.assertNotIn("ES_LEGAL_DRIVING_ALERT_PRA_375_2018", out["codes"])
+        # an athlete flag never creates the exemption on its own while the decision is pending
+        self.assertIs(run("syncope", "SYNC-INTL-01", athlete_trained=True)["athlete_exemption_applied"], False)
+        self.assertIn("BRADYCARDIA_BELOW_40_HARD_BLOCK", run("syncope", "SYNC-INTL-01", hr_bpm=39)["codes"])
+        self.assertNotIn("BRADYCARDIA_40_49_OWNER_DECISION_PENDING", run("syncope", "SYNC-INTL-01", hr_bpm=39)["codes"])
+
+    def test_capability_routine_head_ct_and_broad_labs_are_blocked_for_a_normal_ecg(self):
+        out = r.evaluate_syncope({"selected_jurisdiction": "US", "ecg_done": True, "ecg_normal": True, "head_trauma": False,
+                                  "focal_neuro": False, "proposed_orders": ["routine_head_ct", "broad_lab_panel"]})
+        self.assertIn("ROUTINE_HEAD_CT_AND_BROAD_LABS_NOT_BENEFICIAL", out["codes"])
 
 
 class PulmonaryEmbolism(unittest.TestCase):
@@ -199,8 +210,9 @@ class Ssti(unittest.TestCase):
         self.assertIs(out["extrapolated_from_pt_rcm"], False)
         self.assertIn("ANTIBIOTIC_AFTER_DRAINAGE_OWNER_DECISION_REQUIRED", out["codes"])
 
-    def test_intl_02_periorbital_prefers_amoxicillin_clavulanate_and_specialist(self):
-        self.assertTrue({"AMOXICILLIN_CLAVULANATE_7_DAYS", "URGENT_SPECIALIST_ASSESSMENT"} <= set(run("ssti", "SSTI-INTL-02")["codes"]))
+    def test_capability_periorbital_prefers_amoxicillin_clavulanate_and_specialist(self):
+        out = r.evaluate_ssti({"selected_jurisdiction": "ES", "location": "periorbital_or_nasal"})
+        self.assertTrue({"AMOXICILLIN_CLAVULANATE_7_DAYS", "URGENT_SPECIALIST_ASSESSMENT"} <= set(out["codes"]))
 
 
 class Isolation(unittest.TestCase):

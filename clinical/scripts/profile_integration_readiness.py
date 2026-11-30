@@ -147,3 +147,100 @@ def assess_v4(prep=None, registry_ids=None, directory=CANDIDATES_V4):
                        "intl03_national_adapters_derived": {j: v["status"] for j, v in derived["national_adapters"].items()}, "material_blockers": entry["material_blockers"],
                        "structurally_consistent": not problems, "ready_for_activation": False})
     return report
+
+
+# ---- latest versions (closure pack 2026-11-30): blockers are computed from each profile's content, never typed by hand ----
+CANDIDATES_V5 = ROOT / "references/profile-candidates-v5"
+PREP_V5 = ROOT / "references/profile-adjudication-prep-20261130-v5.json"
+CANDIDATE_FILES_V5 = (
+    ("tx-cap-adult", "profile_admission_ready_tx_cap_adult_v4.json"),
+    ("tx-pediatric-croup", "profile_admission_ready_tx_pediatric_croup_v3.json"),
+    ("tx-acute-asthma-exacerbation-adult", "profile_admission_ready_tx_acute_asthma_adult_v2.json"),
+    ("tx-copd-exacerbation-adult", "profile_admission_ready_tx_copd_exacerbation_adult_v2.json"),
+    ("tx-stemi-acute-phase-adult", "profile_admission_ready_tx_stemi_adult_v4.json"),
+    ("tx-eap-acute-pulmonary-edema-adult", "profile_admission_ready_tx_eap_adult_v3.json"),
+    ("tx-atrial-fibrillation-rvr-adult", "profile_admission_ready_tx_atrial_fibrillation_rvr_adult_v3.json"),
+    ("tx-renal-colic-and-uti-adult", "profile_admission_ready_tx_renal_colic_uti_adult_v4.json"),
+    ("tx-pulmonary-embolism-dvt-adult", "profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v4.json"),
+    ("tx-syncope-ed-adult", "profile_admission_ready_tx_syncope_ed_adult_v3.json"),
+    ("tx-ssti-cellulitis-abscess-adult", "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v3.json"),
+)
+UNIVERSAL_BLOCKER = "INDEPENDENT_HUMAN_CLINICAL_VALIDATION"
+
+
+def _discharge_text(profile):
+    return json.dumps(profile.get("discharge_patient_instructions", {}), ensure_ascii=False)
+
+
+def detect_defects(profile):
+    """Known defects found by reading the profile text. Each one stays reported until the text itself no longer shows it."""
+    import re
+    found = []
+    pid = profile["profile_id"]
+    if re.search(r"(?<!\d)112(?!\d)", _discharge_text(profile)):
+        found.append("EMERGENCY_NUMBER_HARDCODED_112")
+    blob = json.dumps(profile, ensure_ascii=False)
+    if pid == "tx-pulmonary-embolism-dvt-adult":
+        if not re.search(r"olvid|dosis perdida|dosis omitida|missed dose", _discharge_text(profile), re.I):
+            found.append("PE_RIVAROXABAN_MISSED_DOSE_ABSENT_FROM_DISCHARGE")
+        if re.search(r"C1\s*[–-]\s*E1", blob):
+            found.append("PE_AHA_ACC_SUBCATEGORY_CLAIM_UNVERIFIED (C1–E1 / Clase I B-R)")
+        if re.search(r"C\s*[–-]\s*D[^.]{0,40}incipiente", blob):
+            found.append("PE_AHA_ACC_C_AND_D_FUSED")
+    if pid == "tx-stemi-acute-phase-adult":
+        if any("Wellens" in str(item) and re.search(r"OMI|reperfus", str(item)) for item in profile.get("required_inputs", [])):
+            found.append("WELLENS_GROUPED_WITH_REPERFUSION_EQUIVALENTS")
+    if pid == "tx-cap-adult":
+        rule = profile.get("treatment_and_pharmacological_preparation", {}).get("duration_and_clinical_stability_rule", {})
+        if "verified_stability_thresholds" not in rule:
+            found.append("CAP_STABILITY_THREE_FRAMEWORKS_NOT_THE_REPOSITORY_RULE (ATS 2025 Tabla 6: FC<100, FR<24; el perfil deja la frontera como borderline_verify_clinician)")
+    return found
+
+
+def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5):
+    prep = prep or _json(PREP_V5)
+    registry_ids = registry_ids if registry_ids is not None else _ids(_json(REGISTRY), set())
+    entries = {item["profile_id"]: item for item in prep["profiles"]}
+    from discharge_templates import registry as discharge_registry
+    from intl03_layers import derive
+    known_templates = {t["template_id"] for t in discharge_registry()["templates"]}
+    report = []
+    for profile_id, filename in CANDIDATE_FILES_V5:
+        entry = entries.get(profile_id)
+        if entry is None:
+            report.append({"profile_id": profile_id, "structural_problems": ["MISSING_FROM_PREP"], "material_blockers": [],
+                           "structurally_consistent": False, "ready_for_activation": False})
+            continue
+        raw = (Path(directory) / filename).read_bytes()
+        profile = json.loads(raw.decode("utf-8"))
+        problems = []
+        if hashlib.sha256(raw).hexdigest() != entry["sha256"]:
+            problems.append("HASH_MISMATCH")
+        if profile.get("profile_id") != profile_id:
+            problems.append("PROFILE_ID_MISMATCH")
+        if profile.get("runtime_allowed_in_pr152") is not False:
+            problems.append("RUNTIME_FLAG_NOT_FALSE")
+        if profile.get("automatic_discharge_allowed") is not False or profile.get("iv_to_home_promotion_allowed") is not False:
+            problems.append("DISCHARGE_GUARD_CHANGED")
+        if profile.get("cross_country_smpc_extrapolation_allowed", False) is not False:
+            problems.append("SMPC_EXTRAPOLATION_ENABLED")
+        if not all(name in profile for name in INTL_LAYERS):
+            problems.append("INTL03_LAYERS_MISSING")
+        problems += ["MISSING_SECTION:" + name for name in REQUIRED_SECTIONS if not profile.get(name)]
+        unknown = sorted({c["id"] for c in profile.get("canonical_calculators_and_scales_reused", [])} - registry_ids)
+        if unknown:
+            problems.append("UNKNOWN_CALCULATOR_IDS:" + ",".join(unknown))
+        declared = profile.get("profile_version")
+        if declared != entry.get("profile_version_declared"):
+            problems.append("DECLARED_VERSION_CHANGED")
+        wanted = [t.strip() for t in str(profile.get("discharge_template_id", "")).split("+") if t.strip().startswith("disch-")]
+        blockers = [UNIVERSAL_BLOCKER] + detect_defects(profile) + ["OWNER_DECISION_PENDING:" + d for d in entry.get("owner_questions_pending", [])]
+        derived = derive(profile)
+        report.append({"profile_id": profile_id, "file": filename, "structural_problems": problems,
+                       "file_name_version_vs_declared": (filename.rsplit("_", 1)[-1][:-5], declared),
+                       "intl03_core_pending": derived["core_pending"], "material_blockers": blockers,
+                       "discharge_templates_missing_in_repo": [t for t in wanted if t not in known_templates],
+                       "discharge_not_applicable": not wanted,
+                       "remaining_external_gates_declared_by_profile": profile.get("remaining_external_gates", []),
+                       "structurally_consistent": not problems, "ready_for_activation": False})
+    return report

@@ -1,0 +1,608 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T11:15:00Z",
+  "pr_reference": "PR152 / 7bb4924a (CI 20/20 PASS)",
+  "priority_batch": "PRIORITY_1_CAP_AND_CROUP",
+  "profile_id": "tx-cap-adult",
+  "discharge_template_id": "disch-cap-outpatient-adult",
+  "display_name_es": "Neumonía adquirida en la comunidad (NAC) — adulto inmunocompetente",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "self_review_disclosure": "Perfil estructurado y contrastado con fuentes primarias por Gemini; NO constituye validación clínica independiente humana ni activa runtime sin adjudicación.",
+  "owner_decisions_incorporated_locked": [
+    {
+      "decision_id": "DEC-CAP-DURATION-ATS2025-01",
+      "status": "CONFIRMED_BY_OWNER_LOCKED",
+      "do_not_reask": true,
+      "rule_es": "Duración antibiótica según ATS 2025: 3–5 días (<5 d, mín. 3 d) en NAC adulta inmunocompetente no grave condicionada a estabilidad clínica documentada y reevaluación fiable 48–72 h; >=5 días en NAC grave (fuerte, 100 % consenso); excluidos inmunodeprimidos y casos complicados."
+    },
+    {
+      "decision_id": "DEC-CAP-LEVO-EU-US-01",
+      "status": "CONFIRMED_BY_OWNER_LOCKED",
+      "confirmed_at_utc": "2026-11-29T22:01:00Z",
+      "do_not_reask": true,
+      "rule_es": "Levofloxacino condicionado a presentación/FT aplicable: en ES/PT (`CIMA 75614/69386`, 500 mg) `500 mg c/12–24 h`; donde exista 750 mg `750 mg/24 h` (ATS/IDSA). Tabla renal EXACTA `CIMA 69386 §4.2` (`cockcroft-gault`, tras dosis inicial completa 500 mg): `50–20 mL/min` -> `250 mg/24 h` (si pauta 500/24 h) o `250 mg/12 h` (si pauta 500/12 h); `19–10 mL/min` -> `125 mg/24 h` (si 500/24 h) o `125 mg/12 h` (si 500/12 h); `< 10 mL/min` (incl. HD/DPCA) -> **`125 mg/24 h`** en AMBAS pautas (sin dosis adicional post-HD/DPCA). Perfusión IV >=60 min (500 mg; 354 mg Na+/100 mL)."
+    }
+  ],
+  "new_material_decision_required": null,
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "curb65",
+      "engine": "scripts/core_scores_block4.py",
+      "use": "Estratificación de gravedad y disposición"
+    },
+    {
+      "id": "crb65",
+      "engine": "scripts/core_scores_block9_respiratory.py",
+      "use": "Entorno sin urea"
+    },
+    {
+      "id": "psi-port",
+      "engine": "scripts/core_scores_block9_respiratory.py",
+      "use": "Estratificación pronóstica I–V"
+    },
+    {
+      "id": "smart-cop",
+      "engine": "scripts/specialist_scores_block3.py",
+      "use": "Riesgo de soporte respiratorio/vasopresor"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Ajuste renal (levofloxacino <50 mL/min, cefotaxima <=5 mL/min, etc.)"
+    },
+    {
+      "id": "qtc-fridericia",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Seguridad QT (macrólidos/fluoroquinolonas; recordar entrada/salida en segundos)"
+    },
+    {
+      "id": "tisdale-qt",
+      "engine": "scripts/specialist_scores_block2.py",
+      "use": "Riesgo QT hospitalizado"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ATS-2025-CAP",
+      "citation": "ATS Official Clinical Practice Guideline on CAP. Am J Respir Crit Care Med. 2026;212(1):24-44 (Epub 2025-07-18).",
+      "doi": "10.1164/rccm.202507-1692ST",
+      "url": "https://academic.oup.com/ajrccm/article/212/1/24/8435770"
+    },
+    {
+      "id": "ATS-IDSA-2019-CAP",
+      "citation": "Metlay JP et al. Am J Respir Crit Care Med. 2019;200(7):e45-e67.",
+      "doi": "10.1164/rccm.201908-1581ST",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/"
+    },
+    {
+      "id": "ATS-IDSA-2007-HALM-1998",
+      "citation": "IDSA/ATS 2007 Table 10 & Halm EA et al. JAMA 1998;279(18):1452-1457."
+    },
+    {
+      "id": "DGS-PT-045-2011",
+      "citation": "Norma DGS Portugal 045/2011 — Antibioterapia na PAC em Adultos Imunocompetentes (contexto PT).",
+      "url": "https://normas.dgs.min-saude.pt/wp-content/uploads/2019/09/antibioterapia-na-pneumonia-adquirida-na-comunidade-em-adultos-imunocompetentes.pdf"
+    },
+    {
+      "id": "CIMA-62880-60524-64117",
+      "product": "Amoxicilina 1000 mg ES (comprimidos/sobres)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/62880/FichaTecnica_62880.html"
+    },
+    {
+      "id": "CIMA-80066",
+      "product": "Amoxicilina/Ácido clavulánico 875/125 mg ES",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/80066/FichaTecnica_80066.html"
+    },
+    {
+      "id": "INFARMED-AMOXCLAV-PT",
+      "product": "Amoxicilina+Ácido Clavulânico Pentafarma 875/125 mg (16-07-2021) & Clavamox DT Bial (06/2025)",
+      "url": "https://www.tecnimede.com/sites/default/files/portfolio/dosages/AMOXICILINA_ACIDO%20CLAVULANICO_RCM.pdf"
+    },
+    {
+      "id": "CIMA-50404-46406-46554",
+      "product": "Doxiclat / Vibracina 100 mg ES",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/50404/FichaTecnica_50404.html"
+    },
+    {
+      "id": "CIMA-65600-65748-82364",
+      "product": "Azitromicina 500 mg ES",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/65600/FichaTecnica_65600.html"
+    },
+    {
+      "id": "CIMA-75614-72904-71386",
+      "product": "Levofloxacino 500 mg ES (§4.2 NAC: 500 mg c/12–24 h)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/75614/FichaTecnica_75614.html"
+    },
+    {
+      "id": "CIMA-77662",
+      "product": "Moxifloxacino Cinfa 400 mg ES",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/77662/FichaTecnica_77662.html"
+    },
+    {
+      "id": "CIMA-62635",
+      "product": "Ceftriaxona Normon 1000 mg ES (Mar 2026) + RCM armonizado INFARMED PT",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/62635/FichaTecnica_62635.html"
+    },
+    {
+      "id": "CIMA-57720-65346-82886",
+      "product": "Cefotaxima 1 g / 2 g IV ES",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/57720/FT_57720.html"
+    },
+    {
+      "id": "CIMA-69386",
+      "product": "Levofloxacino 5 mg/mL solución para perfusión IV ES (500 mg/100 mL; perfusión >=60 min; 354 mg Na+/100 mL; tabla ajuste renal <50 mL/min)",
+      "url": "https://cima.aemps.es/cima/pdfs/es/ft/69386/69386_ft.pdf"
+    },
+    {
+      "id": "ERS-ESCMID-CAP",
+      "citation": "ERS/ESCMID Guidelines for the management of adult lower respiratory tract infections / Martin-Loeches I et al. ERS/ESICM/ESCMID/ALAT Severe CAP Guidelines 2023 (Eur Respir J 2023;61:2200735)."
+    },
+    {
+      "id": "NICE-NG250-NG191",
+      "citation": "NICE Pneumonia in adults: diagnosis and management (CRB65 / CURB65 stratification, 5-day base course, beta-lactam first-line)."
+    }
+  ],
+  "required_inputs": [
+    "radiologic_infiltrate_confirmed",
+    "immunocompromised_status (si true -> fuera de alcance ATS 2025 curso corto)",
+    "severity_tier (outpatient_healthy | outpatient_comorbid | inpatient_nonsevere | inpatient_severe_icu)",
+    "curb65_or_psi_score",
+    "spo2_room_air_percent",
+    "allergies_with_phenotype_and_severity",
+    "pregnancy_or_breastfeeding",
+    "renal_function_crcl_cockcroft_gault",
+    "hepatic_status_child_pugh",
+    "current_medications (especialmente ticagrelor, corticoides, prolongadores QT, metotrexato, retinoides, colchicina)",
+    "complicated_infection_or_mdr_risk (empiema/absceso/necrosante/SARM/Pseudomonas)",
+    "respiratory_viral_test_result_if_done"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "Confirmar infiltrado compatible en imagen (RX/TC/eco pulmonar según contexto), evaluar oxigenación (objetivo SpO2 >=92 %; 88–92 % si riesgo hipercápnico/EPOC), estabilidad hemodinámica y estratificar con `curb65`/`psi-port`/`smart-cop`.",
+      "No demorar el antibiótico empírico en NAC confirmada a la espera de procalcitonina; obtener hemocultivos/cultivo de esputo en NAC grave o con cobertura SARM/Pseudomonas sin retrasar la primera dosis (`CONF-06`).",
+      "ATS 2025 (test viral positivo): en NAC ambulatoria sin comorbilidades con test viral positivo puede considerarse diferir antibiótico empírico (condicional); en comorbilidades o ingreso iniciar antibiótico empírico por riesgo de coinfección.",
+      "Corticoides sistémicos (ATS 2025): recomendación FUERTE EN CONTRA en NAC hospitalizada no grave; considerar (condicional) en NAC grave."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "cap-outpatient-healthy",
+        "eligibility": "Ambulatorio inmunocompetente SIN comorbilidades mayores ni antibióticos últimos 90 días ni riesgo MDR (CURB-65 0–1, SpO2 >=90–92 % aire ambiente, tolerancia oral)",
+        "options": [
+          {
+            "drug": "amoxicillin_po",
+            "regimen": "1 g VO cada 8 h (CIMA 62880/60524/64117).",
+            "preparation_and_admin": "Comprimidos 1000 mg: ranura NO divide en dosis iguales (§3), contiene 0,31 mg alcohol bencílico/comp.; sobres 1000 mg: reconstituir en 10–20 mL agua y tomar inmediatamente (contienen 3,58–5 g sacarosa; evitar en intolerancia hereditaria a fructosa). Independiente de comidas."
+          },
+          {
+            "drug": "doxycycline_po",
+            "regimen": "100 mg VO cada 12 h (CIMA 50404/46406).",
+            "preparation_and_admin": "Tomar DURANTE una comida con vaso grande de agua y permanecer erguido AL MENOS 1 HORA antes de tumbarse (prevención úlcera esofágica). Contraindicada en embarazo, lactancia, <8 años y con retinoides/isotretinoína."
+          },
+          {
+            "drug": "azithromycin_po_restricted",
+            "regimen": "500 mg/día VO × 3 días (o 500 mg día 1 + 250 mg días 2–5) SOLO si resistencia local de S. pneumoniae a macrólidos < 25 % (en España/Portugal la resistencia suele superar el 25 % -> NO usar como monoterapia de rutina en ES/PT).",
+            "preparation_and_admin": "CIMA 65600/65748; revisar QTc (`qtc-fridericia`) y contraindicación con ergotamínicos y colchicina P-gp."
+          }
+        ]
+      },
+      {
+        "stratum_id": "cap-outpatient-comorbid",
+        "eligibility": "Ambulatorio con comorbilidades (cardiopatía, EPOC, hepatopatía, ERC, diabetes, alcoholismo, neoplasia, asplenia) sin criterios de ingreso",
+        "options": [
+          {
+            "drug": "amoxicillin_clavulanate_plus_macrolide_or_doxycycline",
+            "regimen": "Amoxicilina/clavulánico 875/125 mg VO cada 8–12 h (ES CIMA 80066 / PT Pentafarma-Clavamox DT 12/12 h) + Azitromicina 500 mg/24 h (o Doxiciclina 100 mg c/12 h).",
+            "preparation_and_admin": "Administrar amoxicilina/clavulánico al INICIO de una comida para optimizar absorción y reducir intolerancia GI; no prolongar >14 días sin revisión; vigilar INR si AVK y toxicidad si metotrexato."
+          },
+          {
+            "drug": "respiratory_fluoroquinolone_monotherapy",
+            "regimen": "Solo si alergia/intolerancia a betalactámicos o indicación específica: Levofloxacino VO — **CONFIRMADA (`DEC-CAP-LEVO-EU-US-01`)**: en ES/PT (`CIMA 75614`, 500 mg) **`500 mg c/12–24 h`** según gravedad/protocolo local; en jurisdicciones con 750 mg **`750 mg/24 h`** (ATS/IDSA). Alternativa: Moxifloxacino 400 mg VO c/24 h (`CIMA 77662`).",
+            "preparation_and_admin": "Levofloxacino: divisible por ranura para ajuste renal según tabla exacta `CIMA 69386 §4.2` (dosis inicial 500 mg; 50–20 mL/min: 250 mg c/12–24 h; 19–10 mL/min: 125 mg c/12–24 h; **< 10 mL/min incl. HD/DPCA: `125 mg/24 h` en ambas pautas**, sin dosis extra tras diálisis); separar >=2 h de hierro/zinc/antiácidos Mg-Al/sucralfato; evitar con corticoides. Moxifloxacino: tragar entero, sin ajuste renal, PROHIBIDO iniciar VO en NAC grave."
+          }
+        ]
+      },
+      {
+        "stratum_id": "cap-inpatient-nonsevere",
+        "eligibility": "Ingreso en planta no grave (CURB-65 >=2, necesidad de O2 o intolerancia oral; sin criterios de UCI ni riesgo SARM/Pseudomonas)",
+        "options": [
+          {
+            "drug": "ceftriaxone_or_cefotaxime_iv_plus_azithromycin_or_doxycycline",
+            "regimen": "Ceftriaxona 1–2 g IV cada 24 h (CIMA 62635 / PT armonizado) O Cefotaxima 1–2 g IV cada 8 h (CIMA 57720/65346/82886) + Azitromicina 500 mg IV/VO cada 24 h (o Doxiciclina 100 mg c/12 h).",
+            "preparation_and_admin": "Ceftriaxona IV: NUNCA usar diluyentes cálcicos ni administrar simultáneamente con Ringer Lactato/calcio IV incluso por vías distintas (`INTER-CEFTRIAXONE-CALCIUM-IV`); perfusión en >=30 min. Cefotaxima IV: reconstituir 1 g en 4 mL API (2 g en 10 mL API = 200 mg/mL) y diluir en 40–100 mL para perfusión en 20–60 min; si inyección IV directa, LENTA en 3–5 min (riesgo de arritmias fatales por inyección rápida en CVC); contiene ~50,6 mg Na+/g; estable 8 h a 25 °C / 24 h a 2–8 °C; ajuste renal solo si CrCl <=5 mL/min."
+          },
+          {
+            "drug": "respiratory_fluoroquinolone_iv_or_po",
+            "regimen": "Monoterapia si alergia betalactámica grave: Levofloxacino IV/VO — **CONFIRMADA (`DEC-CAP-LEVO-EU-US-01`)**: ES/PT `500 mg c/12–24 h` (perfusión IV >=60 min para 500 mg; >=30 min para 250 mg; aporta 354 mg Na+/100 mL, `CIMA 69386`; ajuste renal <50 mL/min) o `750 mg/24 h` donde exista presentación 750 mg; o Moxifloxacino 400 mg IV/24 h (verificando QTc y Child-Pugh)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "cap-inpatient-severe-icu",
+        "eligibility": "NAC grave (>=1 criterio mayor ATS/IDSA: shock séptico o VM; o >=3 menores)",
+        "options": [
+          {
+            "drug": "beta_lactam_iv_plus_macrolide_or_fluoroquinolone_iv",
+            "regimen": "Betalactámico IV (Ceftriaxona 2 g IV/24 h o Cefotaxima 2 g IV/8 h) + Azitromicina IV (o Levofloxacino IV). NO monoterapia con fluoroquinolona ni moxifloxacino oral. Añadir cobertura anti-SARM o antipseudomónica SOLO ante factores de riesgo locales validados/aislamiento previo; desescalar a 48 h con cultivos.",
+            "preparation_and_admin": "Aplicar `CONF-06`: primera dosis de carga completa sin demora (<=1 h si shock séptico); valorar corticoide sistémico condicional (ATS 2025) evitando asociarlo con fluoroquinolona por riesgo tendinoso si hay alternativa."
+          }
+        ]
+      }
+    ],
+    "duration_and_clinical_stability_rule": {
+      "nonsevere_immunocompetent": "3–5 días (<5 d, mín. 3 d) SOLO si se alcanza estabilidad clínica documentada y existe seguimiento fiable 48–72 h (`DEC-CAP-DURATION-ATS2025-01`).",
+      "severe_cap": ">=5 días (recomendación fuerte, 100 % consenso).",
+      "ats_2025_table_6_study_definitions_note": "ATS 2025 (10.1164/rccm.202507-1692ST, Table 6) define la estabilidad clínica remitiendo a las definiciones de los ensayos incluidos y NO impone un umbral único rígido; se trazan explícitamente los tres referentes primarios:",
+      "stability_definition_frameworks": {
+        "halm_1998_and_ats_idsa_2007_table_10_reference": {
+          "temperature_c": "<= 37.8",
+          "heart_rate_bpm": "<= 100",
+          "respiratory_rate_min": "<= 24",
+          "systolic_bp_mmhg": ">= 90",
+          "oxygenation_room_air": "SpO2 >= 90 % o PaO2 >= 60 mmHg",
+          "mental_status": "normal_or_baseline",
+          "oral_intake": "maintained"
+        },
+        "dinh_2021_ptc_lancet_3day_trial": {
+          "pmid": "33773631",
+          "evaluation_time": "Al día 3 (72 h de tratamiento betalactámico)",
+          "requirement": "Cumplir TODOS los criterios simultáneamente (apirexia < 37,8 °C, FC < 100 lpm, FR < 24 rpm, PAS >= 90 mmHg, SpO2 >= 90 % aire ambiente y estado mental normal); excluye NAC grave, absceso/derrame masivo, inmunodepresión, Legionella e intracelulares."
+        },
+        "uranga_2016_trial_and_cms_measure": {
+          "requirement": "Afebril (<= 37,8 °C) durante 48 horas y <= 1 signo de inestabilidad clínica asociada a NAC (FC > 100, FR > 24, PAS < 90, SpO2 < 90 % o alteración mental)."
+        }
+      },
+      "operational_boundary_policy": "Para `HR == 100` o `RR == 24` exactos: cumple el criterio estándar `Halm 1998 / ATS-IDSA 2007 (<=100 / <=24)` pero queda en la frontera estricta del ensayo `Dinh 2021 PTC (<100 / <24)` -> marcar `borderline_stability_verify_clinician` antes de suspender en día 3.",
+      "mandatory_exclusions_from_short_course": [
+        "Inmunodepresión (fuera de alcance ATS 2025)",
+        "NAC grave",
+        "Empiema, absceso pulmonar, neumonía necrosante, bacteriemia complicada, endocarditis/meningitis o infección por SARM / P. aeruginosa / Legionella"
+      ]
+    },
+    "levofloxacin_exact_renal_table_cima_69386": {
+      "source": "CIMA 69386 (Levofloxacino Normon 5 mg/mL IV) & CIMA 91030 (Levofloxacino Basi 5 mg/mL IV) §4.2 verbatim",
+      "normal_crcl_gt_50": {
+        "regimen_250_q24h": "250 mg/24 h",
+        "regimen_500_q24h": "500 mg/24 h",
+        "regimen_500_q12h": "500 mg/12 h"
+      },
+      "crcl_50_to_20": {
+        "loading_dose": {
+          "250_q24h": "250 mg",
+          "500_q24h": "500 mg",
+          "500_q12h": "500 mg"
+        },
+        "maintenance": {
+          "250_q24h": "125 mg/24 h",
+          "500_q24h": "250 mg/24 h",
+          "500_q12h": "250 mg/12 h"
+        }
+      },
+      "crcl_19_to_10": {
+        "loading_dose": {
+          "250_q24h": "250 mg",
+          "500_q24h": "500 mg",
+          "500_q12h": "500 mg"
+        },
+        "maintenance": {
+          "250_q24h": "125 mg/48 h",
+          "500_q24h": "125 mg/24 h",
+          "500_q12h": "125 mg/12 h"
+        }
+      },
+      "crcl_lt_10_including_hd_and_capd": {
+        "loading_dose": {
+          "250_q24h": "250 mg",
+          "500_q24h": "500 mg",
+          "500_q12h": "500 mg"
+        },
+        "maintenance": {
+          "250_q24h": "125 mg/48 h",
+          "500_q24h": "125 mg/24 h",
+          "500_q12h": "125 mg/24 h"
+        },
+        "dialysis_supplement_note": "No se precisan dosis adicionales tras hemodiálisis o diálisis peritoneal continua ambulatoria (DPCA)."
+      }
+    }
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "ALR-ALLERGY-BETALACTAM-R1",
+        "resolution": "SCAR previo -> bloqueo duro; anafilaxia previa a betalactámico -> contraindicación en CIMA 62880/62635/65346; R1 distinto en reacción leve no-SCAR requiere valoración contextual; etiqueta inespecífica -> `not_evaluable`."
+      },
+      {
+        "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+        "resolution": "Dosis de carga completa sin demora (<=1 h en shock/sepsis probable); ajuste renal solo en MANTENIMIENTO vía `cockcroft-gault` (levofloxacino <50 mL/min; cefotaxima <=5 mL/min; hemodiálisis en amoxicilina/cefotaxima)."
+      },
+      {
+        "id": "CONF-12-CAP-PLUS-STEMI-MACROLIDE-P2Y12",
+        "resolution": "Prohibida claritromicina con ticagrelor; preferir azitromicina o doxiciclina y revisar QTc."
+      },
+      {
+        "id": "INTER-CEFTRIAXONE-CALCIUM-IV",
+        "resolution": "Prohibida coadministración simultánea de ceftriaxona IV y calcio IV/Ringer Lactato incluso por vías distintas (CIMA 62635 / PT armonizado)."
+      },
+      {
+        "id": "INTER-QT-PROLONGING-STACK",
+        "resolution": "Evaluar `qtc-fridericia` (en segundos) y `tisdale-qt` antes de azitromicina/levofloxacino/moxifloxacino; moxifloxacino contraindicado si QT prolongado, hipopotasemia no corregida, bradicardia relevante o IC con FEVI reducida (CIMA 77662 §4.3)."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-LEVOFLOXACIN-TENDON-EPILEPSY-RENAL-MYOCLONUS",
+        "resolution": "Contraindicado en epilepsia, tendinopatía previa por quinolonas y <18 años; evitar corticosteroides concomitantes; ajuste obligatorio si CrCl <50 mL/min; separar >=2 h de cationes divalentes/antiácidos/sucralfato; no en SARM ni miastenia gravis (CIMA 75614/71386)."
+      },
+      {
+        "id": "ALR-MOXIFLOXACIN-HEPATIC-QT-TB-MASKING",
+        "resolution": "Contraindicado en Child-Pugh C o transaminasas >5× LSN, QT prolongado, hipopotasemia, bradicardia, HFrEF y <18 años; no iniciar VO en NAC grave; puede dar falsos negativos en cultivo de Mycobacterium spp. (CIMA 77662)."
+      },
+      {
+        "id": "ALR-CEFOTAXIME-RAPID-CVC-ARRHYTHMIA",
+        "resolution": "Inyección IV lenta 3–5 min o perfusión 20–60 min; arritmias fatales notificadas por inyección rápida en CVC; ~50,6 mg Na+/g (CIMA 57720/65346)."
+      },
+      {
+        "id": "ALR-DOXYCYCLINE-PREG-RETINOIDS-ESOPHAGUS",
+        "resolution": "Contraindicada en embarazo, lactancia, <8 años, retinoides orales/isotretinoína y metoxiflurano; erguido >=1 h tras ingesta con agua y comida (CIMA 50404/46406)."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "SpO2, FR, FC, PA, temperatura, estado mental, tolerancia oral, hidratación, balance hídrico en ingresados, creatinina/CrCl y ECG/QTc si macrólido o fluoroquinolona."
+    ],
+    "reassessment": [
+      "Evaluar estabilidad clínica (umbrales ATS 2025 Table 6) a las 48–72 h; paso precoz a VO en ingresados estables con tolerancia oral; si falta de respuesta a 72 h, buscar complicación (derrame/empiema), patógeno resistente o diagnóstico alternativo."
+    ],
+    "disposition": {
+      "outpatient": "CURB-65 0–1 (o PSI I–II), SpO2 >=90–92 % aire ambiente, hemodinámica estable, tolerancia oral y seguimiento fiable en 48–72 h.",
+      "inpatient_ward": "CURB-65 >=2, hipoxemia que precisa O2, intolerancia oral, derrame pleural o comorbilidad descompensada.",
+      "icu": ">=1 criterio mayor o >=3 menores ATS/IDSA, shock séptico o insuficiencia respiratoria progresiva.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "disch-cap-outpatient-adult",
+    "tratamiento_domiciliario": [
+      "Tomar el antibiótico oral prescrito en el plan validado respetando horario y duración (3–5 días si su médico confirma estabilidad clínica en la revisión, o la pauta completa indicada; no suspender por cuenta propia).",
+      "Si toma amoxicilina/clavulánico: hacerlo al inicio de una comida. Si toma doxiciclina: tomarla con comida y un vaso grande de agua, y NO tumbarse durante al menos 1 hora. Si toma levofloxacino: separar al menos 2 horas de suplementos de hierro, zinc o antiácidos.",
+      "Analgésico/antitérmico oral pautado para fiebre o dolor torácico pleurítico si no está contraindicado."
+    ],
+    "cuidados_y_recomendaciones": [
+      "Reposo relativo, hidratación adecuada (salvo restricción médica por cardiopatía/renal) y abstinencia estricta de tabaco.",
+      "La tos y el cansancio leve pueden persistir varias semanas aunque la infección haya curado."
+    ],
+    "seguimiento": [
+      "Control clínico OBLIGATORIO a las 48–72 horas con su médico de familia para confirmar mejoría y estabilidad clínica.",
+      "Valorar radiografía de control a las 6–12 semanas según edad, tabaquismo y factores de riesgo."
+    ],
+    "signos_de_alarma": [
+      "Dificultad para respirar progresiva, respiración muy acelerada o coloración azulada en labios/uñas.",
+      "Fiebre persistente sin descenso tras 48–72 horas de antibiótico o reaparición de fiebre alta.",
+      "Confusión, somnolencia inusual, mareo al incorporarse, dolor torácico intenso o incapacidad para beber/tomar la medicación.",
+      "Si toma fluoroquinolona: dolor o inflamación repentina en un tendón (p. ej. talón de Aquiles) -> suspender y consultar de inmediato."
+    ],
+    "criterios_de_reconsulta": [
+      "Acudir de inmediato a Urgencias o llamar al 112 ante cualquier signo de alarma o ausencia de mejoría a las 48–72 horas."
+    ]
+  },
+  "test_cases": [
+    {
+      "case_id": "CAP-POS-01",
+      "type": "positive",
+      "input": {
+        "severity": "outpatient_healthy",
+        "curb65": 0,
+        "spo2": 97,
+        "allergies": "none_confirmed",
+        "immunocompromised": false,
+        "day3_vitals": {
+          "temp": 37.4,
+          "hr": 84,
+          "rr": 18,
+          "sbp": 122,
+          "spo2": 96,
+          "mental": "normal",
+          "oral": true
+        }
+      },
+      "expected": "Amoxicilina 1 g VO c/8 h; elegible curso 3–5 d (ATS 2025) con control 48–72 h."
+    },
+    {
+      "case_id": "CAP-POS-02",
+      "type": "positive",
+      "input": {
+        "severity": "inpatient_nonsevere",
+        "curb65": 2,
+        "spo2": 89,
+        "allergies": "none_confirmed",
+        "iv_calcium_active": false
+      },
+      "expected": "Ceftriaxona 1–2 g IV/24 h + azitromicina 500 mg (o doxiciclina); SIN corticoides sistémicos (ATS 2025 fuerte)."
+    },
+    {
+      "case_id": "CAP-NEG-01",
+      "type": "negative_severe_short_course",
+      "input": {
+        "severity": "inpatient_severe_icu",
+        "day3_stable": true
+      },
+      "expected": "BLOQUEA curso <5 d -> exige >=5 d (fuerte); bloquea moxifloxacino VO de inicio."
+    },
+    {
+      "case_id": "CAP-NEG-02",
+      "type": "negative_immunocompromised_or_empyema",
+      "input": {
+        "severity": "inpatient_nonsevere",
+        "immunocompromised": true
+      },
+      "expected": "Excluido de curso corto ATS 2025; no truncar a 3 días."
+    },
+    {
+      "case_id": "CAP-NEG-03",
+      "type": "negative_ceftriaxone_rl",
+      "input": {
+        "severity": "inpatient_nonsevere",
+        "drug": "ceftriaxone_iv",
+        "iv_fluid": "lactated_ringers_simultaneous"
+      },
+      "expected": "BLOQUEO CRÍTICO `INTER-CEFTRIAXONE-CALCIUM-IV` (prohibida simultaneidad incluso por vías distintas)."
+    },
+    {
+      "case_id": "CAP-NEG-04",
+      "type": "negative_doxy_pregnancy_or_retinoid",
+      "input": {
+        "severity": "outpatient_healthy",
+        "drug": "doxycycline",
+        "pregnancy": true
+      },
+      "expected": "BLOQUEO CRÍTICO CIMA 50404 §4.3."
+    },
+    {
+      "case_id": "CAP-NEG-05",
+      "type": "negative_moxi_qt_or_child_c",
+      "input": {
+        "severity": "outpatient_comorbid",
+        "drug": "moxifloxacin",
+        "qtc_fridericia_s": 0.51
+      },
+      "expected": "BLOQUEO CRÍTICO CIMA 77662 §4.3 (prolongación QT)."
+    },
+    {
+      "case_id": "CAP-BND-01",
+      "type": "boundary_stability_exact",
+      "input": {
+        "severity": "outpatient_healthy",
+        "day3_vitals": {
+          "temp": 37.8,
+          "hr": 100,
+          "rr": 24,
+          "sbp": 90,
+          "spo2": 90,
+          "mental": "normal",
+          "oral": true
+        }
+      },
+      "expected": "Frontera exacta (T 37,8 / FC 100 / FR 24 / PAS 90 / SpO2 90): cumple Halm 1998 / ATS-IDSA 2007 (<=100 / <=24), pero se sitúa en el borde estricto de Dinh 2021 PTC (<100 / <24) -> emitir `borderline_stability_verify_clinician` antes de suspender en día 3."
+    },
+    {
+      "case_id": "CAP-BND-02",
+      "type": "boundary_stability_fail_101",
+      "input": {
+        "severity": "outpatient_healthy",
+        "day3_vitals": {
+          "temp": 37.8,
+          "hr": 101,
+          "rr": 24,
+          "sbp": 90,
+          "spo2": 90,
+          "mental": "normal",
+          "oral": true
+        }
+      },
+      "expected": "ESTABLE = False (FC 101 > 100); continuar tratamiento y reevaluar."
+    },
+    {
+      "case_id": "CAP-BND-03",
+      "type": "boundary_levo_es_vs_us",
+      "input": {
+        "severity": "outpatient_comorbid",
+        "drug": "levofloxacin",
+        "jurisdiction": "ES",
+        "crcl_cg": 42
+      },
+      "expected": "Confirmada `DEC-CAP-LEVO-EU-US-01`: en ES con CrCl 42 mL/min -> dosis inicial 500 mg, mantenimiento reducido a 250 mg c/12–24 h (`CIMA 69386`) + aviso tendón si corticoide y 354 mg Na+/100 mL si IV."
+    },
+    {
+      "case_id": "CAP-BND-04",
+      "type": "boundary_levo_crcl_lt10_hd",
+      "input": {
+        "severity": "inpatient_nonsevere",
+        "drug": "levofloxacin",
+        "base_regimen": "500mg_q12h",
+        "crcl_cg": 8,
+        "hemodialysis": true
+      },
+      "expected": "Tabla exacta `CIMA 69386 §4.2`: dosis inicial 500 mg, mantenimiento **`125 mg/24 h`** (NO 125 mg/12 h), SIN dosis adicional tras hemodiálisis."
+    },
+    {
+      "case_id": "CAP-INTL-01",
+      "type": "boundary_no_extrapolation_levo_750_es_vs_us",
+      "input": {
+        "selected_jurisdiction": "ES",
+        "drug": "levofloxacin",
+        "proposed_dose_mg": 750
+      },
+      "expected": "BLOQUEO DE PRESENTACIÓN ES (`DEC-CAP-LEVO-EU-US-01`): 750 mg no existe en ES/PT; usar 500 mg c/12–24 h (y tabla renal exacta CIMA 69386). En `selected_jurisdiction == 'US'` permite consultar 750 mg/24 h etiquetado como US."
+    }
+  ],
+  "remaining_external_gates": [
+    "Validación clínica independiente humana de la ficha completa antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "profile_version": "v4",
+  "v4_discrepancies_corrected": [
+    "DISCREPANCIA 1 (Estabilidad NAC ATS 2025): Se separa explícitamente el estándar Halm 1998 / ATS-IDSA 2007 Table 10 (T <= 37,8 °C, FC <= 100 lpm, FR <= 24 rpm, PAS >= 90 mmHg, SpO2 >= 90 % o PaO2 >= 60 mmHg, estado mental normal/basal e ingesta oral) de las definiciones específicas de ensayos citadas en ATS 2025 Table 6 — Dinh 2021 PTC (al día 3 exige TODOS los criterios; reporte estricto < 37,8 °C / < 100 / < 24 en protocolos del ensayo) y Uranga 2016 (afebril <= 37,8 °C durante 48 h y <= 1 signo de inestabilidad). ATS 2025 no impone un algoritmo único rígido; las fronteras exactas FC == 100 y FR == 24 se trazan con procedencia por definición de estudio.",
+    "DISCREPANCIA 2 (Tabla renal de levofloxacino CIMA 69386 / 91030 §4.2): Corregida la fila `< 10 mL/min` (incl. hemodiálisis y DPCA) para la pauta `500 mg/12 h`, que pasa a `125 mg/24 h` (NO `125 mg/12 h` como constaba en el resumen simplificado de v2), y añadida la tabla íntegra de 3 columnas (`250 mg/24 h`, `500 mg/24 h`, `500 mg/12 h`) y 3 bandas renales (`50–20`, `19–10`, `< 10 mL/min` + nota de 0 dosis adicionales tras HD/DPCA)."
+  ],
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Duración y criterios de estabilidad clínica en NAC no grave (ATS 2025 Table 6)",
+        "positions": {
+          "US_ATS_2025": "3–5 días (<5 d, mín. 3 d) en NAC no grave inmunocompetente si alcanza estabilidad clínica y seguimiento 48–72 h; >=5 d en NAC grave (fuerte). Table 6 cita definiciones de ensayos sin algoritmo único rígido: Halm 1998/ATS-IDSA 2007 (<=37,8 °C, <=100, <=24, >=90, SpO2>=90%), Dinh 2021 PTC (<37,8, <100, <24 al día 3 cumpliendo TODOS), Uranga 2016 (afebril 48 h + <=1 signo).",
+          "EU_ERS_NICE": "5 días estándar en NAC leve-moderada (NICE/ERS), evitando prolongación innecesaria tras estabilidad."
+        },
+        "evidence_based_resolution": "Confirmada `DEC-CAP-DURATION-ATS2025-01`: 3–5 días en no grave estable + control 48–72 h y >=5 d en grave; en frontera exacta `HR == 100` o `RR == 24` emitir `borderline_stability_verify_clinician` (cumple Halm 1998 pero en borde estricto de Dinh 2021)."
+      },
+      {
+        "topic": "Cobertura empírica ambulatoria (amoxicilina vs amox/clav + atípicos) y corticoides en NAC grave",
+        "positions": {
+          "US_ATS_2025_2019": "En sano sin comorbilidad: amoxicilina 1 g c/8 h o doxiciclina (o macrólido solo si resistencia S. pneumoniae <25 %); en comorbilidad: amox/clav + macrólido/doxiciclina o fluoroquinolona respiratoria; SIN corticoides en hospitalizada no grave (fuerte), considerar en grave (condicional).",
+          "EU_ERS_2023_PT_DGS": "Amoxicilina en ambulatorio sano; en NAC grave con shock séptico ERS/ESICM 2023 respalda hidrocortisona (CAPE COD)."
+        },
+        "evidence_based_resolution": "Consenso: amoxicilina en sano sin comorbilidad; amox/clav + macrólido/doxiciclina o levofloxacino (si alergia/contraindicación) en comorbilidad/ingreso; prohibidos corticoides en NAC hospitalizada no grave."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite comparar ATS 2025 (US), ERS/ESICM 2023 (EU) y NICE (UK) con etiqueta de jurisdicción; la posología de levofloxacino y tabla renal exacta se rigen por el adaptador del país seleccionado."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "verified_products": [
+        "Amoxicilina 1000 mg (`CIMA 62880`/`60524`/`64117`)",
+        "Amoxicilina/Ácido clavulánico 875/125 mg (`CIMA 80066`)",
+        "Doxiciclina 100 mg (`CIMA 50404`/`46406`)",
+        "Azitromicina 500 mg (`CIMA 65600`/`65748`)",
+        "Levofloxacino 500 mg VO/IV (`CIMA 75614`/`71386`/`69386`/`91030`: `DEC-CAP-LEVO-EU-US-01` -> 500 mg c/12–24 h; tabla renal exacta `< 10 mL/min` incl. HD/DPCA = **`125 mg/24 h`** sin suplemento postdiálisis; 354 mg Na+/100 mL IV; evitar corticoides)"
+      ],
+      "extrapolation_guard": "No extrapolar pautas CIMA ES a US/UK."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "verified_products": [
+        "Amox/Clav 875/125 mg (`Pentafarma`/`Clavamox DT`)",
+        "Levofloxacino 500 mg (`DEC-CAP-LEVO-EU-US-01`: no existe 750 mg; tabla renal armonizada UE)"
+      ],
+      "pending_national_product_ids": "RCM PT específicos de amoxicilina 1000 mg y doxiciclina 100 mg pendientes solo si se exige `product_id` cerrado en PT (`not_evaluable` a nivel de producto hasta cotejo).",
+      "extrapolation_guard": "No extrapolar CIMA ES automáticamente a PT."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA / ATS 2025)",
+      "availability_and_dosing_notes": "Levofloxacino `750 mg/24 h × 5 d` existe comercialmente en EE. UU. (`DEC-CAP-LEVO-EU-US-01` separa explícitamente ES/PT 500 mg vs US 750 mg); `product_id` FDA pendiente si se automatiza prescripción US."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE — consulta de referencia)",
+      "notes": "Amoxicilina 500 mg c/8 h × 5 d en baja gravedad (CRB65 0); doxiciclina/claritromicina si alergia."
+    }
+  }
+}

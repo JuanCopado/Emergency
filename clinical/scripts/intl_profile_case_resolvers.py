@@ -117,6 +117,14 @@ def evaluate_syncope(inp):
         out["qtc_s"] = qtc
     conf15 = (qtc is not None and qtc > 0.470) or (inp.get("hr_bpm") is not None and inp["hr_bpm"] < 50) \
         or inp.get("rhythm") == "atrial_fibrillation"
+    hr = inp.get("hr_bpm")
+    if hr is not None and 40 <= hr < 50:
+        # The 40-49 bpm band is the open owner decision DEC-SYNCOPE-BRADY-THRESHOLD-01: direct discharge stays blocked (CONF-15 as
+        # written in the candidate) and no athlete or arrhythmic-history exemption is applied until the owner decides.
+        codes.append("BRADYCARDIA_40_49_OWNER_DECISION_PENDING")
+        out["athlete_exemption_applied"] = False
+    if hr is not None and hr < 40:
+        codes.append("BRADYCARDIA_BELOW_40_HARD_BLOCK")
     if conf15:
         codes.append("CONF-15")
         blocks += ["DISCHARGE", "QT_PROLONGING_DRUG", "AV_NODAL_BLOCKER_WITHOUT_ECG_DIAGNOSIS"]

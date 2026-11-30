@@ -1,0 +1,243 @@
+{
+  "schema": "emergency.opencode-images-scientific-eligibility-audit.v3",
+  "generated_utc": "2026-11-30T11:15:00Z",
+  "pr_reference": "PR152 / 7bb4924a (CI 20/20 PASS)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "product_admission": false,
+  "independent_evaluation_admission": false,
+  "binary_pixel_inspection_status": "BLOCKED_BINARIES_NOT_ATTACHED_IN_THIS_TURN",
+  "count_discrepancy_alert_13_vs_12": "El prompt refiere '13 imágenes recuperadas por OpenCode', pero el manifiesto auditado v2 (`opencode_image_intake_manifest_v2_3ef8538.json`) contiene exactamente 12 estudios elegibles tras excluir `PMC11539937` (consentimiento ambiguo 'obtained or waived') y `PMC12881923` (fotografías quirúrgicas intraoperatorias de perforación yeyunal, modalidad errónea). Antes de cualquier admisión, verificar si la 13.ª imagen corresponde a uno de los 2 estudios excluidos (RECHAZO INMEDIATO) o a una segunda figura de un caso multifigura permitido (`RX_JHA_2026_F1_F2`, `RX_JAMEEL_2025_F1_F2`, `DERMA_PALAV_2026_F1_F2` — nunca separar figuras del mismo paciente).",
+  "mandatory_exclusions_verified": [
+    {
+      "pmcid": "PMC11539937",
+      "reason": "EXCLUDED_AMBIGUOUS_WAIVED_CONSENT: Cureus boilerplate 'obtained or waived' does not unambiguously prove written publication consent."
+    },
+    {
+      "pmcid": "PMC12881923",
+      "reason": "EXCLUDED_WRONG_MODALITY_INTRAOPERATIVE: Audit verified Figure 1 and Figure 2 are intraoperative surgical photographs of jejunal perforations, NOT radiology."
+    }
+  ],
+  "candidates_four_axis_audit": [
+    {
+      "id": "ECG_VALENTE_2025_F1",
+      "pmcid": "PMC12393005",
+      "pmid": "40895851",
+      "modality": "ECG",
+      "exact_figures": [
+        "Figure 1"
+      ],
+      "axis_1_license": "CC-BY-4.0 (verificada en metadatos PMC OA; confirmar aviso de atribución al publicar en banco privado).",
+      "axis_2_privacy_and_consent": "Written informed consent verified; authors state no identifying data | Guarda de privacidad: Non-facial ECG; strip EXIF/metadata if any.",
+      "axis_3_clinical_quality_and_binary_check": "PENDIENTE DE INSPECCIÓN VISUAL DEL BINARIO DESCARGADO (verificar legibilidad de calibración/cuadrícula en ECG, ausencia de nombres/fechas en cabeceras POCUS/Rx, eliminación de EXIF y ausencia de flechas que arruinen uso en evaluación ciega).",
+      "axis_4_eligibility": {
+        "private_education_dev_bank": "PRE_ELIGIBLE_PENDING_BINARY_VISUAL_CHECK",
+        "product_runtime_admission": false,
+        "independent_blind_evaluation_admission": false,
+        "note": "Las imágenes con flechas/anotaciones de origen (`RX_JHA_2026`, `RX_NPPH_2026`, `RX_JAMEEL_2025`) NO son elegibles para pruebas diagnósticas ciegas; solo para docencia/referencia."
+      }
+    },
+    {
+      "id": "ECG_NAKAO_2024_F1",
+      "pmcid": "PMC11766459",
+      "pmid": "39867041",
+      "modality": "ECG",
+      "exact_figures": [
+        "Figure 1"
+      ],
+      "axis_1_license": "CC-BY-4.0 (verificada en metadatos PMC OA; confirmar aviso de atribución al publicar en banco privado).",
+      "axis_2_privacy_and_consent": "Written informed consent verified | Guarda de privacidad: Non-facial ECG; strip metadata if any.",
+      "axis_3_clinical_quality_and_binary_check": "PENDIENTE DE INSPECCIÓN VISUAL DEL BINARIO DESCARGADO (verificar legibilidad de calibración/cuadrícula en ECG, ausencia de nombres/fechas en cabeceras POCUS/Rx, eliminación de EXIF y ausencia de flechas que arruinen uso en evaluación ciega).",
+      "axis_4_eligibility": {
+        "private_education_dev_bank": "PRE_ELIGIBLE_PENDING_BINARY_VISUAL_CHECK",
+        "product_runtime_admission": false,
+        "independent_blind_evaluation_admission": false,
+        "note": "Las imágenes con flechas/anotaciones de origen (`RX_JHA_2026`, `RX_NPPH_2026`, `RX_JAMEEL_2025`) NO son elegibles para pruebas diagnósticas ciegas; solo para docencia/referencia."
+      }
+    },
+    {
+      "id": "RX_JHA_2026_F1_F2",
+      "pmcid": "PMC13529400",
+      "pmid": "42677077",
+      "modality": "RADIOLOGY",
+      "exact_figures": [
+        "Figure 1",
+        "Figure 2"
+      ],
+      "axis_1_license": "CC-BY-4.0 (verificada en metadatos PMC OA; confirmar aviso de atribución al publicar en banco privado).",
+      "axis_2_privacy_and_consent": "Written informed consent verified | Guarda de privacidad: Single patient Figs 1–2 (never split); source arrows present.",
+      "axis_3_clinical_quality_and_binary_check": "PENDIENTE DE INSPECCIÓN VISUAL DEL BINARIO DESCARGADO (verificar legibilidad de calibración/cuadrícula en ECG, ausencia de nombres/fechas en cabeceras POCUS/Rx, eliminación de EXIF y ausencia de flechas que arruinen uso en evaluación ciega).",
+      "axis_4_eligibility": {
+        "private_education_dev_bank": "PRE_ELIGIBLE_PENDING_BINARY_VISUAL_CHECK",
+        "product_runtime_admission": false,
+        "independent_blind_evaluation_admission": false,
+        "note": "Las imágenes con flechas/anotaciones de origen (`RX_JHA_2026`, `RX_NPPH_2026`, `RX_JAMEEL_2025`) NO son elegibles para pruebas diagnósticas ciegas; solo para docencia/referencia."
+      }
+    },
+    {
+      "id": "RX_NPPH_2026_F2",
+      "pmcid": "PMC13175130",
+      "pmid": "42147605",
+      "modality": "RADIOLOGY",
+      "exact_figures": [
+        "Figure 2"
+      ],
+      "axis_1_license": "CC-BY-4.0 (verificada en metadatos PMC OA; confirmar aviso de atribución al publicar en banco privado).",
+      "axis_2_privacy_and_consent": "Written informed consent verified | Guarda de privacidad: Source annotations present; same patient as CTPA Fig 1.",
+      "axis_3_clinical_quality_and_binary_check": "PENDIENTE DE INSPECCIÓN VISUAL DEL BINARIO DESCARGADO (verificar legibilidad de calibración/cuadrícula en ECG, ausencia de nombres/fechas en cabeceras POCUS/Rx, eliminación de EXIF y ausencia de flechas que arruinen uso en evaluación ciega).",
+      "axis_4_eligibility": {
+        "private_education_dev_bank": "PRE_ELIGIBLE_PENDING_BINARY_VISUAL_CHECK",
+        "product_runtime_admission": false,
+        "independent_blind_evaluation_admission": false,
+        "note": "Las imágenes con flechas/anotaciones de origen (`RX_JHA_2026`, `RX_NPPH_2026`, `RX_JAMEEL_2025`) NO son elegibles para pruebas diagnósticas ciegas; solo para docencia/referencia."
+      }
+    },
+    {
+      "id": "RX_JAMEEL_2025_F1_F2",
+      "pmcid": "PMC12640367",
+      "pmid": "41287717",
+      "modality": "RADIOLOGY",
+      "exact_figures": [
+        "Figure 1",
+        "Figure 2"
+      ],
+      "axis_1_license": "CC-BY-4.0 (verificada en metadatos PMC OA; confirmar aviso de atribución al publicar en banco privado).",
+      "axis_2_privacy_and_consent": "Written informed consent verified | Guarda de privacidad: Single patient (never split); source arrow on CT.",
+      "axis_3_clinical_quality_and_binary_check": "PENDIENTE DE INSPECCIÓN VISUAL DEL BINARIO DESCARGADO (verificar legibilidad de calibración/cuadrícula en ECG, ausencia de nombres/fechas en cabeceras POCUS/Rx, eliminación de EXIF y ausencia de flechas que arruinen uso en evaluación ciega).",
+      "axis_4_eligibility": {
+        "private_education_dev_bank": "PRE_ELIGIBLE_PENDING_BINARY_VISUAL_CHECK",
+        "product_runtime_admission": false,
+        "independent_blind_evaluation_admission": false,
+        "note": "Las imágenes con flechas/anotaciones de origen (`RX_JHA_2026`, `RX_NPPH_2026`, `RX_JAMEEL_2025`) NO son elegibles para pruebas diagnósticas ciegas; solo para docencia/referencia."
+      }
+    },
+    {
+      "id": "POCUS_IATRO_PTX_2026_F1",
+      "pmcid": "PMC13220552",
+      "pmid": null,
+      "modality": "POCUS",
+      "exact_figures": [
+        "Figure 1"
+      ],
+      "axis_1_license": "CC-BY-4.0 (verificada en metadatos PMC OA; confirmar aviso de atribución al publicar en banco privado).",
+      "axis_2_privacy_and_consent": "Written informed consent verified | Guarda de privacidad: Verify ultrasound header de-identification on download.",
+      "axis_3_clinical_quality_and_binary_check": "PENDIENTE DE INSPECCIÓN VISUAL DEL BINARIO DESCARGADO (verificar legibilidad de calibración/cuadrícula en ECG, ausencia de nombres/fechas en cabeceras POCUS/Rx, eliminación de EXIF y ausencia de flechas que arruinen uso en evaluación ciega).",
+      "axis_4_eligibility": {
+        "private_education_dev_bank": "PRE_ELIGIBLE_PENDING_BINARY_VISUAL_CHECK",
+        "product_runtime_admission": false,
+        "independent_blind_evaluation_admission": false,
+        "note": "Las imágenes con flechas/anotaciones de origen (`RX_JHA_2026`, `RX_NPPH_2026`, `RX_JAMEEL_2025`) NO son elegibles para pruebas diagnósticas ciegas; solo para docencia/referencia."
+      }
+    },
+    {
+      "id": "POCUS_EFAST_2025_F1",
+      "pmcid": "PMC12619629",
+      "pmid": "41245914",
+      "modality": "POCUS",
+      "exact_figures": [
+        "Figure 1"
+      ],
+      "axis_1_license": "CC-BY-4.0 (verificada en metadatos PMC OA; confirmar aviso de atribución al publicar en banco privado).",
+      "axis_2_privacy_and_consent": "Written informed consent + IEC RC/2022/71 verified | Guarda de privacidad: Verify ultrasound header de-identification.",
+      "axis_3_clinical_quality_and_binary_check": "PENDIENTE DE INSPECCIÓN VISUAL DEL BINARIO DESCARGADO (verificar legibilidad de calibración/cuadrícula en ECG, ausencia de nombres/fechas en cabeceras POCUS/Rx, eliminación de EXIF y ausencia de flechas que arruinen uso en evaluación ciega).",
+      "axis_4_eligibility": {
+        "private_education_dev_bank": "PRE_ELIGIBLE_PENDING_BINARY_VISUAL_CHECK",
+        "product_runtime_admission": false,
+        "independent_blind_evaluation_admission": false,
+        "note": "Las imágenes con flechas/anotaciones de origen (`RX_JHA_2026`, `RX_NPPH_2026`, `RX_JAMEEL_2025`) NO son elegibles para pruebas diagnósticas ciegas; solo para docencia/referencia."
+      }
+    },
+    {
+      "id": "POCUS_TAMPONADE_2026_F2",
+      "pmcid": "PMC12947450",
+      "pmid": null,
+      "modality": "POCUS",
+      "exact_figures": [
+        "Figure 2"
+      ],
+      "axis_1_license": "CC-BY-4.0 (verificada en metadatos PMC OA; confirmar aviso de atribución al publicar en banco privado).",
+      "axis_2_privacy_and_consent": "Written informed consent + ethics approval verified | Guarda de privacidad: Verify ultrasound header de-identification.",
+      "axis_3_clinical_quality_and_binary_check": "PENDIENTE DE INSPECCIÓN VISUAL DEL BINARIO DESCARGADO (verificar legibilidad de calibración/cuadrícula en ECG, ausencia de nombres/fechas en cabeceras POCUS/Rx, eliminación de EXIF y ausencia de flechas que arruinen uso en evaluación ciega).",
+      "axis_4_eligibility": {
+        "private_education_dev_bank": "PRE_ELIGIBLE_PENDING_BINARY_VISUAL_CHECK",
+        "product_runtime_admission": false,
+        "independent_blind_evaluation_admission": false,
+        "note": "Las imágenes con flechas/anotaciones de origen (`RX_JHA_2026`, `RX_NPPH_2026`, `RX_JAMEEL_2025`) NO son elegibles para pruebas diagnósticas ciegas; solo para docencia/referencia."
+      }
+    },
+    {
+      "id": "POCUS_CARDIOPULM_2021_F1",
+      "pmcid": "PMC8316880",
+      "pmid": null,
+      "modality": "POCUS",
+      "exact_figures": [
+        "Figure 1"
+      ],
+      "axis_1_license": "CC-BY-4.0 (verificada en metadatos PMC OA; confirmar aviso de atribución al publicar en banco privado).",
+      "axis_2_privacy_and_consent": "Written informed consent + IRB CAAE verified | Guarda de privacidad: Single patient serial images (never split).",
+      "axis_3_clinical_quality_and_binary_check": "PENDIENTE DE INSPECCIÓN VISUAL DEL BINARIO DESCARGADO (verificar legibilidad de calibración/cuadrícula en ECG, ausencia de nombres/fechas en cabeceras POCUS/Rx, eliminación de EXIF y ausencia de flechas que arruinen uso en evaluación ciega).",
+      "axis_4_eligibility": {
+        "private_education_dev_bank": "PRE_ELIGIBLE_PENDING_BINARY_VISUAL_CHECK",
+        "product_runtime_admission": false,
+        "independent_blind_evaluation_admission": false,
+        "note": "Las imágenes con flechas/anotaciones de origen (`RX_JHA_2026`, `RX_NPPH_2026`, `RX_JAMEEL_2025`) NO son elegibles para pruebas diagnósticas ciegas; solo para docencia/referencia."
+      }
+    },
+    {
+      "id": "POCUS_PNEUMOPERICARDIUM_2019_F1",
+      "pmcid": "PMC6638608",
+      "pmid": null,
+      "modality": "POCUS",
+      "exact_figures": [
+        "Figure 1"
+      ],
+      "axis_1_license": "CC-BY-4.0 (verificada en metadatos PMC OA; confirmar aviso de atribución al publicar en banco privado).",
+      "axis_2_privacy_and_consent": "Written informed consent + NMRR verified | Guarda de privacidad: Verify ultrasound header de-identification.",
+      "axis_3_clinical_quality_and_binary_check": "PENDIENTE DE INSPECCIÓN VISUAL DEL BINARIO DESCARGADO (verificar legibilidad de calibración/cuadrícula en ECG, ausencia de nombres/fechas en cabeceras POCUS/Rx, eliminación de EXIF y ausencia de flechas que arruinen uso en evaluación ciega).",
+      "axis_4_eligibility": {
+        "private_education_dev_bank": "PRE_ELIGIBLE_PENDING_BINARY_VISUAL_CHECK",
+        "product_runtime_admission": false,
+        "independent_blind_evaluation_admission": false,
+        "note": "Las imágenes con flechas/anotaciones de origen (`RX_JHA_2026`, `RX_NPPH_2026`, `RX_JAMEEL_2025`) NO son elegibles para pruebas diagnósticas ciegas; solo para docencia/referencia."
+      }
+    },
+    {
+      "id": "DERMA_SHARMA_2025_F1",
+      "pmcid": "PMC12453617",
+      "pmid": "40988838",
+      "modality": "DERMATOLOGY",
+      "exact_figures": [
+        "Figure 1"
+      ],
+      "axis_1_license": "CC-BY-4.0 (verificada en metadatos PMC OA; confirmar aviso de atribución al publicar en banco privado).",
+      "axis_2_privacy_and_consent": "Written informed consent verified | Guarda de privacidad: Non-facial; no MST inference from pixels.",
+      "axis_3_clinical_quality_and_binary_check": "PENDIENTE DE INSPECCIÓN VISUAL DEL BINARIO DESCARGADO (verificar legibilidad de calibración/cuadrícula en ECG, ausencia de nombres/fechas en cabeceras POCUS/Rx, eliminación de EXIF y ausencia de flechas que arruinen uso en evaluación ciega).",
+      "axis_4_eligibility": {
+        "private_education_dev_bank": "PRE_ELIGIBLE_PENDING_BINARY_VISUAL_CHECK",
+        "product_runtime_admission": false,
+        "independent_blind_evaluation_admission": false,
+        "note": "Las imágenes con flechas/anotaciones de origen (`RX_JHA_2026`, `RX_NPPH_2026`, `RX_JAMEEL_2025`) NO son elegibles para pruebas diagnósticas ciegas; solo para docencia/referencia."
+      }
+    },
+    {
+      "id": "DERMA_PALAV_2026_F1_F2",
+      "pmcid": "PMC12964327",
+      "pmid": "41798651",
+      "modality": "DERMATOLOGY",
+      "exact_figures": [
+        "Figure 1",
+        "Figure 2"
+      ],
+      "axis_1_license": "CC-BY-4.0 (verificada en metadatos PMC OA; confirmar aviso de atribución al publicar en banco privado).",
+      "axis_2_privacy_and_consent": "Written informed consent verified | Guarda de privacidad: HIGH_IDENTIFIABILITY_WARNING: visible tattoo on forearm -> private educational/dev custody ONLY; NEVER admit to product.",
+      "axis_3_clinical_quality_and_binary_check": "PENDIENTE DE INSPECCIÓN VISUAL DEL BINARIO DESCARGADO (verificar legibilidad de calibración/cuadrícula en ECG, ausencia de nombres/fechas en cabeceras POCUS/Rx, eliminación de EXIF y ausencia de flechas que arruinen uso en evaluación ciega).",
+      "axis_4_eligibility": {
+        "private_education_dev_bank": "PRE_ELIGIBLE_PENDING_BINARY_VISUAL_CHECK",
+        "product_runtime_admission": false,
+        "independent_blind_evaluation_admission": false,
+        "note": "Las imágenes con flechas/anotaciones de origen (`RX_JHA_2026`, `RX_NPPH_2026`, `RX_JAMEEL_2025`) NO son elegibles para pruebas diagnósticas ciegas; solo para docencia/referencia."
+      }
+    }
+  ],
+  "required_attachment_to_close_binary_visual_review": "Adjuntar el ZIP de las 13 imágenes recuperadas por OpenCode junto con su manifiesto de descarga (SHA-256 + dimensiones + nombres de archivo) para ejecutar inspección visual real píxel/cabecera."
+}
