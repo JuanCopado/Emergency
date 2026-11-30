@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { withClinicalApp } from './functional-harness.mjs';
 
-// Gap-fill A01,A02,A05,A15-A18: original A-label definitions not found locally.
-// Criteria derived from current functional spec/endpoints used by v1.44 A-journeys.
-const report = { journeys: [], gaps: ['A01','A02','A05','A15','A16','A17','A18'], note: 'Derived from vigente functional spec; original label definitions unavailable locally.' };
+// Contract regression journeys CTR-01,02,05,15,16,17,18 (OpenCode reconstruction). They are NOT the acceptance criteria A01-A18 of the
+// functional specification (GUIA_MAESTRA, section 10); see docs/coordination/A01_A18_CORRESPONDENCE_20261130.md.
+const report = { journeys: [], gaps: [], note: 'Contract regression journeys; not the A01-A18 acceptance criteria of the functional specification.' };
 const NOTE_FLAGS = { direct_identifiers_removed: true, free_text_screened: true, source_metadata_checked: true, burned_in_identifiers_checked: true };
 
 await withClinicalApp(async ({ context, base, browser }) => {
@@ -19,7 +19,7 @@ await withClinicalApp(async ({ context, base, browser }) => {
   const note = created.body.note ?? created.body;
   assert.ok(note && typeof note === 'object');
   assert.equal(note.clinician_validation?.reviewed, false);
-  report.journeys.push({ id: 'A01-note-create', status: 'PASS', reviewed_default: note.clinician_validation?.reviewed });
+  report.journeys.push({ id: 'CTR-01-note-create', status: 'PASS', reviewed_default: note.clinician_validation?.reviewed });
 
   // A02 - analyze accepts synthetic note and returns canonical assessment structure without block.
   note.history = { ...(note.history || {}), present_illness: 'Dolor torácico opresivo de inicio agudo.' };
@@ -31,7 +31,7 @@ await withClinicalApp(async ({ context, base, browser }) => {
   for (const key of ['likely_diagnoses', 'must_not_miss', 'suggested_tests', 'treatment_suggestions']) {
     assert.ok(Array.isArray(assessment[key]), `assessment.${key} array`);
   }
-  report.journeys.push({ id: 'A02-analyze-structure', status: 'PASS', blocked: analyzed.body.blocked });
+  report.journeys.push({ id: 'CTR-02-analyze-structure', status: 'PASS', blocked: analyzed.body.blocked });
 
   // A05 - therapy flow for known weight-based drug requires/uses context and does not invent unknown drug.
   const flow = (query, facts = {}, ctx = { weight_kg: 70, allergies_reviewed: false }) =>
@@ -42,16 +42,16 @@ await withClinicalApp(async ({ context, base, browser }) => {
   if (nora.body.blocked) {
     const codes = (nora.body.issues || []).map(i => i.code);
     assert.ok(codes.length > 0);
-    report.journeys.push({ id: 'A05-known-drug-no-invention', status: 'PASS', blocked: true, codes });
+    report.journeys.push({ id: 'CTR-05-known-drug-no-invention', status: 'PASS', blocked: true, codes });
   } else {
     assert.ok(nora.body.flow?.recognized);
-    report.journeys.push({ id: 'A05-known-drug-no-invention', status: 'PASS', blocked: false, drug: nora.body.flow.recognized.drug });
+    report.journeys.push({ id: 'CTR-05-known-drug-no-invention', status: 'PASS', blocked: false, drug: nora.body.flow.recognized.drug });
   }
 
   // A15 - export gate: unreviewed note blocked for export validation.
   const exportBlocked = await post('/api/clinical-note/export', { note: analyzed.body.note ?? note, format: 'json' });
   assert.ok([400, 403, 409, 422].includes(exportBlocked.status), `export blocked status ${exportBlocked.status}`);
-  report.journeys.push({ id: 'A15-export-gate-unreviewed', status: 'PASS', http_status: exportBlocked.status });
+  report.journeys.push({ id: 'CTR-15-export-gate-unreviewed', status: 'PASS', http_status: exportBlocked.status });
 
   // A16 - review invalidation: context edit invalidates prior review before export.
   const reviewed = structuredClone(analyzed.body.note ?? note);
@@ -60,7 +60,7 @@ await withClinicalApp(async ({ context, base, browser }) => {
   reviewed.history = { ...(reviewed.history || {}), present_illness: (reviewed.history?.present_illness || '') + '\nCambio de contexto.' };
   const staleExport = await post('/api/clinical-note/export', { note: reviewed, format: 'json' });
   assert.ok([400, 403, 409, 422].includes(staleExport.status), `stale export status ${staleExport.status}`);
-  report.journeys.push({ id: 'A16-stale-review-invalidates-export', status: 'PASS', http_status: staleExport.status });
+  report.journeys.push({ id: 'CTR-16-stale-review-invalidates-export', status: 'PASS', http_status: staleExport.status });
 
   // A17 - therapy tests/calculate rejects invalid raw body with no calculated value.
   const badCalc = await context.request.post(`${base}/api/clinical-note/therapy/tests/calculate`, {
@@ -69,14 +69,14 @@ await withClinicalApp(async ({ context, base, browser }) => {
   const badBody = await badCalc.json().catch(() => null);
   assert.ok(badCalc.status() >= 400 && badCalc.status() < 500);
   assert.equal(badBody?.result ?? null, null);
-  report.journeys.push({ id: 'A17-calc-rejects-invalid-raw', status: 'PASS', http_status: badCalc.status() });
+  report.journeys.push({ id: 'CTR-17-calc-rejects-invalid-raw', status: 'PASS', http_status: badCalc.status() });
 
   // A18 - lifecycle/source status reports no automatic monitoring and does not mutate last_checked.
   const life = await post('/api/clinical-note/guidelines/lifecycle', {});
   assert.equal(life.status, 200);
   assert.equal(life.body.monitoring?.automatic_monitor_active, false);
   assert.equal(life.body.last_checked_mutated, false);
-  report.journeys.push({ id: 'A18-lifecycle-no-auto-mutation', status: 'PASS', monitor: life.body.monitoring?.state });
+  report.journeys.push({ id: 'CTR-18-lifecycle-no-auto-mutation', status: 'PASS', monitor: life.body.monitoring?.state });
 });
 
 console.log(JSON.stringify(report, null, 2));

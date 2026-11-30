@@ -20,7 +20,7 @@
    "material_blockers": [
     "INDEPENDENT_HUMAN_CLINICAL_VALIDATION",
     "CAP_STABILITY_THRESHOLDS_CONTRADICT_REPOSITORY (v2 conserva FC<=100, FR<=24 y tolerancia oral; el repositorio mantiene ATS 2025 Tabla 6: T<=37,8; FC<100; FR<24; PAS>=90; SpO2>=90 o PaO2>=60; estado mental normal; sin criterio de ingesta oral)",
-    "INTL-03_LAYERS_MISSING (international_clinical_core y national_pharmacological_and_regulatory_adapters)"
+    "INTL-03_CORE_PENDING (adaptadores nacionales y evidencia derivados de las fuentes del perfil en intl03_layers.py; faltan guideline_discrepancy_resolution_matrix y cross_jurisdiction_consultation, a cargo de Gemini)"
    ],
    "owner_questions_proposed": [],
    "conditional_items_not_blocking_es_scope": [
@@ -36,7 +36,7 @@
    "material_blockers": [
     "INDEPENDENT_HUMAN_CLINICAL_VALIDATION",
     "CROUP_ORAL_DEXAMETHASONE_LOCAL_FORMULATION_CONTRACT_MISSING (sin solución oral comercial pediátrica en CIMA ES)",
-    "INTL-03_LAYERS_MISSING (international_clinical_core y national_pharmacological_and_regulatory_adapters)"
+    "INTL-03_CORE_PENDING (adaptadores nacionales y evidencia derivados de las fuentes del perfil en intl03_layers.py; faltan guideline_discrepancy_resolution_matrix y cross_jurisdiction_consultation, a cargo de Gemini)"
    ],
    "owner_questions_proposed": [],
    "conditional_items_not_blocking_es_scope": [],
@@ -50,7 +50,7 @@
    "material_blockers": [
     "INDEPENDENT_HUMAN_CLINICAL_VALIDATION",
     "ASTHMA_MGSO4_2G_IV_OFF_LABEL_ADJUDICATION (13,33 mL de ampolla ES 1,5 g/10 mL)",
-    "INTL-03_LAYERS_MISSING (international_clinical_core y national_pharmacological_and_regulatory_adapters)"
+    "INTL-03_CORE_PENDING (adaptadores nacionales y evidencia derivados de las fuentes del perfil en intl03_layers.py; faltan guideline_discrepancy_resolution_matrix y cross_jurisdiction_consultation, a cargo de Gemini)"
    ],
    "owner_questions_proposed": [
     "DEC-ASTHMA-MGSO4-OFFLABEL-01"
@@ -67,7 +67,7 @@
    "sha256": "e9bc1690cf4af83f09cdd2f10d7e5773572f2f1283e3779a7cd96ae0711161ef",
    "material_blockers": [
     "INDEPENDENT_HUMAN_CLINICAL_VALIDATION",
-    "INTL-03_LAYERS_MISSING (international_clinical_core y national_pharmacological_and_regulatory_adapters)"
+    "INTL-03_CORE_PENDING (adaptadores nacionales y evidencia derivados de las fuentes del perfil en intl03_layers.py; faltan guideline_discrepancy_resolution_matrix y cross_jurisdiction_consultation, a cargo de Gemini)"
    ],
    "owner_questions_proposed": [],
    "conditional_items_not_blocking_es_scope": [
@@ -85,7 +85,7 @@
     "WELLENS_GROUPED_WITH_REPERFUSION_EQUIVALENTS (v3 sigue agrupando Wellens con equivalentes OMI; el repositorio no deriva fibrinólisis de Wellens)",
     "STEMI_ONSET_WINDOW_NOT_DECLARED_SEPARATELY (Metalyse EMA 6 h; ventana de guías No verificada)",
     "ENOXAPARIN_ADJACENT_STRATA_VALIDATION (estratos no cubiertos por DEC-ENOX-STEMI-75-RENAL-01)",
-    "INTL-03_LAYERS_MISSING (international_clinical_core y national_pharmacological_and_regulatory_adapters)"
+    "INTL-03_CORE_PENDING (adaptadores nacionales y evidencia derivados de las fuentes del perfil en intl03_layers.py; faltan guideline_discrepancy_resolution_matrix y cross_jurisdiction_consultation, a cargo de Gemini)"
    ],
    "owner_questions_proposed": [],
    "conditional_items_not_blocking_es_scope": [],
@@ -99,7 +99,7 @@
    "material_blockers": [
     "INDEPENDENT_HUMAN_CLINICAL_VALIDATION",
     "EAP_TORASEMIDE_IV_AND_ISOSORBIDE_DINITRATE_IV_NO_ACTIVE_IV_FT_IN_ES (local_preparation_contract: null; fail-closed, no prescribir)",
-    "INTL-03_LAYERS_MISSING (international_clinical_core y national_pharmacological_and_regulatory_adapters)"
+    "INTL-03_CORE_PENDING (adaptadores nacionales y evidencia derivados de las fuentes del perfil en intl03_layers.py; faltan guideline_discrepancy_resolution_matrix y cross_jurisdiction_consultation, a cargo de Gemini)"
    ],
    "owner_questions_proposed": [],
    "conditional_items_not_blocking_es_scope": [
@@ -115,7 +115,7 @@
    "material_blockers": [
     "INDEPENDENT_HUMAN_CLINICAL_VALIDATION",
     "AF_DILTIAZEM_IV_SMPC_UNVERIFIED (sin FT IV comercializada verificada en CIMA ES; mantener product_smpc_iv_unverified)",
-    "INTL-03_LAYERS_MISSING (international_clinical_core y national_pharmacological_and_regulatory_adapters)"
+    "INTL-03_CORE_PENDING (adaptadores nacionales y evidencia derivados de las fuentes del perfil en intl03_layers.py; faltan guideline_discrepancy_resolution_matrix y cross_jurisdiction_consultation, a cargo de Gemini)"
    ],
    "owner_questions_proposed": [],
    "conditional_items_not_blocking_es_scope": [
@@ -131,7 +131,7 @@
    "material_blockers": [
     "INDEPENDENT_HUMAN_CLINICAL_VALIDATION",
     "RENAL_TAMSULOSIN_OFF_LABEL_ADJUDICATION (CIMA 67217 no indicada en mujeres)",
-    "INTL-03_LAYERS_MISSING (international_clinical_core y national_pharmacological_and_regulatory_adapters)"
+    "INTL-03_CORE_PENDING (adaptadores nacionales y evidencia derivados de las fuentes del perfil en intl03_layers.py; faltan guideline_discrepancy_resolution_matrix y cross_jurisdiction_consultation, a cargo de Gemini)"
    ],
    "owner_questions_proposed": [
     "DEC-RENAL-TAMSULOSIN-OFFLABEL-01"
@@ -192,7 +192,7 @@
  "global_findings": [
   {
    "id": "GF-INTL03-LAYERS",
-   "finding": "8 de 11 perfiles no tienen international_clinical_core ni national_pharmacological_and_regulatory_adapters (INTL-03), aunque la auditoría de gobernanza de Gemini los declara 'COMPLIANT'. Solo PE v3, síncope v2 y SSTI v2 los tienen.",
+   "finding": "8 de 11 perfiles no tienen international_clinical_core ni national_pharmacological_and_regulatory_adapters redactados (INTL-03), aunque la auditoría de Gemini los declara 'COMPLIANT'. La capa de adaptadores nacionales y evidencia se deriva ahora de sus fuentes (intl03_layers.py); falta la matriz de discrepancias y la consulta multi-jurisdicción.",
    "profiles": [
     "tx-cap-adult",
     "tx-pediatric-croup",

@@ -42,7 +42,20 @@ class Eleven(unittest.TestCase):
         with_layers = {pid for pid, item in REPORT.items() if item["intl03_layers_present"]}
         self.assertEqual(with_layers, {"tx-pulmonary-embolism-dvt-adult", "tx-syncope-ed-adult", "tx-ssti-cellulitis-abscess-adult"})
         for pid in set(REPORT) - with_layers:
-            self.assertTrue(any(b.startswith("INTL-03_LAYERS_MISSING") for b in REPORT[pid]["material_blockers"]), pid)
+            self.assertTrue(any(b.startswith("INTL-03_CORE_PENDING") for b in REPORT[pid]["material_blockers"]), pid)
+
+    def test_derived_national_adapters_are_reported_with_the_pending_core(self):
+        for pid, item in REPORT.items():
+            self.assertEqual(item["intl03_national_adapters_derived"]["US"], "not_evaluable", pid)
+            self.assertEqual(item["intl03_core_pending"] == [], item["intl03_layers_present"], pid)
+
+    def test_discharge_gap_is_reported_per_profile_not_filled_with_candidate_text(self):
+        missing = {pid for pid, item in REPORT.items() if item["discharge_templates_missing_in_repo"]}
+        self.assertEqual(len(missing), 9)  # EAP and STEMI have no outpatient discharge template by design
+        self.assertTrue(REPORT["tx-eap-acute-pulmonary-edema-adult"]["discharge_not_applicable"])
+        self.assertTrue(REPORT["tx-stemi-acute-phase-adult"]["discharge_not_applicable"])
+        self.assertEqual(set(REPORT["tx-renal-colic-and-uti-adult"]["discharge_templates_missing_in_repo"]),
+                         {"disch-renal-colic-uncomplicated", "disch-uncomplicated-cystitis-adult"})
 
     def test_existing_repository_corrections_still_gate_cap_and_stemi(self):
         self.assertTrue(any(b.startswith("CAP_STABILITY") for b in REPORT["tx-cap-adult"]["material_blockers"]))

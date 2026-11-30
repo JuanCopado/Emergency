@@ -135,7 +135,15 @@ def assess_v4(prep=None, registry_ids=None, directory=CANDIDATES_V4):
         if unknown:
             problems.append("UNKNOWN_CALCULATOR_IDS:" + ",".join(unknown))
         missing_layers = [name for name in INTL_LAYERS if name not in profile]
+        from intl03_layers import derive
+        derived = derive(profile)
+        wanted = [t.strip() for t in str(profile.get("discharge_template_id", "")).split("+") if t.strip().startswith("disch-")]
+        from discharge_templates import registry as discharge_registry
+        known = {t["template_id"] for t in discharge_registry()["templates"]}
         report.append({"profile_id": profile_id, "structural_problems": problems,
-                       "intl03_layers_present": not missing_layers, "material_blockers": entry["material_blockers"],
+                       "intl03_layers_present": not missing_layers, "intl03_core_pending": derived["core_pending"],
+                       "discharge_templates_missing_in_repo": [t for t in wanted if t not in known],
+                       "discharge_not_applicable": not wanted,
+                       "intl03_national_adapters_derived": {j: v["status"] for j, v in derived["national_adapters"].items()}, "material_blockers": entry["material_blockers"],
                        "structurally_consistent": not problems, "ready_for_activation": False})
     return report

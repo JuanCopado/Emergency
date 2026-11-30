@@ -61,9 +61,14 @@ def activation_blockers(rule_id):
     return list(GATE)
 
 
+def _kinds(category):
+    from alert_taxonomy import kinds_for_category
+    return list(kinds_for_category(category))
+
+
 def status():
     reg=registry()
     return {"schema":reg["schema"],"admission_status":reg["admission_status"],"clinical_status":reg["clinical_status"],"release_status":reg["release_status"],
         "active_rules":0,"review_only_rules":[{"rule_id":r["rule_id"],"category":r["category"],"audit_disposition":r["audit_disposition"],
-            "runtime_allowed":False,"required_facts":r.get("required_facts",[]),"missing_fact_behavior":r["missing_fact_behavior"],"activation_blockers":list(GATE)} for r in reg["rules"]],
+            "runtime_allowed":False,"alert_kinds":_kinds(r["category"]),"required_facts":r.get("required_facts",[]),"missing_fact_behavior":r["missing_fact_behavior"],"activation_blockers":list(GATE)} for r in reg["rules"]],
         "global_guards":reg["global_guards"],"problems":validate(reg),"alerts_emitted":False}

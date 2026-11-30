@@ -161,7 +161,7 @@ jobs:
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
         run: node scripts/check-fast-scores-v145.mjs
-      - name: Verify A-gap journeys (A01, A02, A05, A15-A18) against the canonical API in Chromium
+      - name: Verify contract regression journeys (CTR-01,02,05,15-18) against the canonical API in Chromium
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
         run: node scripts/check-a-gaps-v144.mjs
