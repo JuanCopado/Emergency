@@ -1,0 +1,16 @@
+[
+  { "code": "es", "label": "Español", "htmlLang": "es", "intl": "es-ES", "dir": "ltr", "scope": "full", "review": "maintained" },
+  { "code": "en", "label": "English", "htmlLang": "en", "intl": "en-GB", "dir": "ltr", "scope": "full", "review": "maintained" },
+  { "code": "pt", "label": "Português", "htmlLang": "pt-PT", "intl": "pt-PT", "dir": "ltr", "scope": "full", "review": "maintained" },
+  { "code": "zh", "label": "简体中文", "htmlLang": "zh-Hans", "intl": "zh-CN", "dir": "ltr", "scope": "full", "review": "maintained" },
+  { "code": "fr", "label": "Français", "htmlLang": "fr", "intl": "fr-FR", "dir": "ltr", "scope": "ui_subset", "review": "machine_draft_unreviewed" },
+  { "code": "de", "label": "Deutsch", "htmlLang": "de", "intl": "de-DE", "dir": "ltr", "scope": "ui_subset", "review": "machine_draft_unreviewed" },
+  { "code": "it", "label": "Italiano", "htmlLang": "it", "intl": "it-IT", "dir": "ltr", "scope": "ui_subset", "review": "machine_draft_unreviewed" },
+  { "code": "ru", "label": "Русский", "htmlLang": "ru", "intl": "ru-RU", "dir": "ltr", "scope": "ui_subset", "review": "machine_draft_unreviewed" },
+  { "code": "ja", "label": "日本語", "htmlLang": "ja", "intl": "ja-JP", "dir": "ltr", "scope": "ui_subset", "review": "machine_draft_unreviewed" },
+  { "code": "ko", "label": "한국어", "htmlLang": "ko", "intl": "ko-KR", "dir": "ltr", "scope": "ui_subset", "review": "machine_draft_unreviewed" },
+  { "code": "hi", "label": "हिन्दी", "htmlLang": "hi", "intl": "hi-IN-u-nu-latn", "dir": "ltr", "scope": "ui_subset", "review": "machine_draft_unreviewed" },
+  { "code": "tr", "label": "Türkçe", "htmlLang": "tr", "intl": "tr-TR", "dir": "ltr", "scope": "ui_subset", "review": "machine_draft_unreviewed" },
+  { "code": "id", "label": "Bahasa Indonesia", "htmlLang": "id", "intl": "id-ID", "dir": "ltr", "scope": "ui_subset", "review": "machine_draft_unreviewed" },
+  { "code": "ar", "label": "العربية", "htmlLang": "ar", "intl": "ar-u-nu-latn", "dir": "rtl", "scope": "ui_subset", "review": "machine_draft_unreviewed" }
+]

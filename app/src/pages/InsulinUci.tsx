@@ -75,7 +75,7 @@ export default function InsulinUci(){
      {result.dailyScRange&&<p>Intervalo SC al 60–80%: <strong>{range(result.dailyScRange)} UI/día</strong>.</p>}
      {result.basalRange&&<p>Componente basal al 50%: {range(result.basalRange)} UI/día. No es una pauta final.</p>}
      {result.bolusUnits!==undefined&&<p data-testid="bolus-volume">Conversión del bolo prescrito: <strong>{fmt(result.bolusUnits)} UI = {fmt(result.bolusMl!)} mL</strong>. Sin velocidad de administración calculada.</p>}
-     <ul className="list-disc pl-5 space-y-2">{result.notes.map(n=><li key={n}>{n}</li>)}</ul>
+     <ul className="list-disc ps-5 space-y-2">{result.notes.map(n=><li key={n}>{n}</li>)}</ul>
     </section>}
     <section className="card p-5 space-y-2" aria-label="Preparación seleccionada"><h2 className="font-bold">Preparación seleccionada</h2>
      <p>{PROTOCOL.totalUnits} UI de insulina humana regular hasta {PROTOCOL.finalVolumeMl} mL finales con NaCl 0,9%: <strong>1 UI/mL</strong>.</p>
@@ -89,8 +89,8 @@ export default function InsulinUci(){
     </section>
    </div>
   </div>
-  <details className="card p-5"><summary className="font-bold">Tabla local de ajuste seleccionada</summary><div className="overflow-x-auto mt-3"><table className="w-full text-left">
-   <caption className="text-left mb-2">Concentración 1 UI/mL · hiperglucemia del adulto crítico</caption>
+  <details className="card p-5"><summary className="font-bold">Tabla local de ajuste seleccionada</summary><div className="overflow-x-auto mt-3"><table className="w-full text-start">
+   <caption className="text-start mb-2">Concentración 1 UI/mL · hiperglucemia del adulto crítico</caption>
    <thead><tr><th scope="col" className="p-2">Glucemia (mg/dL)</th><th scope="col" className="p-2">Acción local</th></tr></thead>
    <tbody>{rows.map(([band,action])=><tr key={band} className="border-t border-border"><th scope="row" className="p-2 font-normal">{band}</th><td className="p-2">{action}</td></tr>)}</tbody>
   </table></div></details>

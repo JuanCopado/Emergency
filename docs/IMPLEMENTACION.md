@@ -27,6 +27,10 @@
 - Matriz de alta rev2 alineada con asma v3, cólico v5, síncope v4 y SSTI v4; hashes del prep v5/v6 refrescados.
 - Adaptadores: nivel por país en el selector (directorio nacional / solo autorización centralizada UE/EEE / ninguno) sin extrapolar fichas nacionales (INTL-06).
 - No hecho (requiere contenido/revisión externa): 63 protocolos (cola Gemini), idiomas añadidos más allá de interfaz (terminología, FAST, voz, informes, PDF/DOCX/impresión).
+## Ampliación multilingüe global · 30/11/2026
+- 14 idiomas (4 mantenidos + fr, de, it, ru, ja, ko, hi, tr, id, ar) con registro por ficheros (`locales/languages.json`); detalle y límites en `docs/MULTILINGUAL.md`.
+- Añadidos = borrador automático solo de interfaz (54 claves); contenido clínico, notas, alta, PDF/DOCX y voz no se activan sin revisión (Gemini terminología, OpenCode pruebas).
+- RTL árabe, dígitos latinos, comprobaciones automáticas (claves, variables, cifras, unidades, negaciones).
 
 ## Relevo Claude Code de Codex · 30/11/2026 · PR157
 

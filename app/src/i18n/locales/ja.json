@@ -1,0 +1,78 @@
+{
+  "brand": {
+    "tagline": "急性期ケアの国際支援"
+  },
+  "nav": {
+    "home": "ホーム",
+    "drugs": "薬剤",
+    "calculator": "計算機",
+    "settings": "設定",
+    "about": "概要",
+    "clinicalNote": "臨床ノート",
+    "clinical": "臨床"
+  },
+  "a11y": {
+    "skip": "メインコンテンツへスキップ",
+    "mainNav": "メインナビゲーション",
+    "breadcrumb": "パンくずリスト"
+  },
+  "theme": {
+    "system": "システム",
+    "light": "ライト",
+    "dark": "ダーク",
+    "switchToDark": "ダークテーマに切り替え",
+    "switchToLight": "ライトテーマに切り替え"
+  },
+  "common": {
+    "all": "すべて",
+    "comingSoon": "近日公開"
+  },
+  "search": {
+    "label": "薬剤を検索",
+    "placeholder": "薬剤を検索（例：ノルアドレナリン、プロポフォール）…",
+    "submit": "検索",
+    "hint": "薬剤名を入力して「検索」を選択します。Esc キーで消去します。",
+    "clear": "検索を消去"
+  },
+  "home": {
+    "eyebrow": "国際プロジェクト · 臨床リファレンスとツール",
+    "openCalculator": "輸液計算機",
+    "categories": "カテゴリ",
+    "clinicalShortcuts": "臨床ショートカット",
+    "procedures": "手技",
+    "pediatrics": "小児科",
+    "scores": "臨床スコア",
+    "guides": "ガイドライン / PDF",
+    "openReferences": "ガイドを見る",
+    "allReferenceGuides": "すべてのガイドを見る"
+  },
+  "settings": {
+    "title": "設定",
+    "subtitle": "この端末にのみ保存されます。",
+    "language": "言語",
+    "theme": "テーマ",
+    "dataTitle": "データとバージョン",
+    "appVersion": "アプリ"
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "body": "お探しのページは存在しません。"
+  },
+  "referenceContext": {
+    "title": "任意の参照コンテキスト",
+    "mode": "参照モード",
+    "international": "国際リファレンス",
+    "declared": "申告されたコンテキスト",
+    "country": "国（任意）",
+    "unspecified": "未指定",
+    "noNationalAdapter": "検証済みの国別アダプターはありません",
+    "suggestionLabel": "国の候補",
+    "suggestion": "この端末のタイムゾーンから、{{country}}で勤務している可能性があります。これは候補にすぎず、言語は変更されず、確認なしには適用されません。",
+    "suggestionConfirm": "{{country}}を確認",
+    "suggestionDismiss": "無視"
+  },
+  "languageStatus": {
+    "title": "インターフェース翻訳（下書き）",
+    "body": "インターフェースは機械翻訳であり、臨床医による確認を受けていません。臨床内容、用量、計算機、警告は、引き続き確認済みの言語（英語）で表示されます。頼る前に用語を確認してください。"
+  }
+}

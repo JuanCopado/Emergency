@@ -94,7 +94,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
       {!score?<p role="alert">{t('scores.unavailable')}</p>:<>
         <section className="card p-4 space-y-2" lang="es"><h2 className="text-xl font-bold">{score.name}</h2><p>{score.measures}</p><p>{score.use}</p><p>{score.version}</p>{score.execution_note&&<p className="text-warn">{score.execution_note}</p>}<a className="underline" href={score.source_url} target="_blank" rel="noreferrer" lang={i18n.language}>{t('scores.source')}</a></section>
         <fieldset className="card p-4"><legend>{t('scores.entry')}</legend>
-          {(['manual','document'] as const).map(m=><label key={m} className="mr-4 inline-flex min-h-[44px] items-center gap-2"><input type="radio" name="entry" checked={mode===m} onChange={()=>{clear();setMode(m);}}/> {t(m==='manual'?'scores.manual':'scores.document')}</label>)}
+          {(['manual','document'] as const).map(m=><label key={m} className="me-4 inline-flex min-h-[44px] items-center gap-2"><input type="radio" name="entry" checked={mode===m} onChange={()=>{clear();setMode(m);}}/> {t(m==='manual'?'scores.manual':'scores.document')}</label>)}
         </fieldset>
         {mode==='document'&&<ScoreDocumentInput key={id+resetId} fields={score.fields} onPick={edit} onValues={v=>{serial.current++;setValues(v);setResult(undefined);setError('');setBusy(false);}}/>}
         <form noValidate onSubmit={e=>void calculate(e)} className="card p-4 space-y-4">

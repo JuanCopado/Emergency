@@ -31,7 +31,7 @@ export default function About() {
         <h2 id="disc-title" className="flex items-center gap-2 text-lg font-extrabold text-danger">
           <Icon name="shield" /> {t('about.disclaimerTitle')}
         </h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed">
+        <ul className="mt-3 list-disc space-y-2 ps-5 text-sm leading-relaxed">
           <li>{t('about.d1')}</li>
           <li>{t('about.d2')}</li>
           <li>{t('about.d3')}</li>

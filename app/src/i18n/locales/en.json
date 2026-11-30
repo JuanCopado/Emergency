@@ -444,5 +444,9 @@
     "label": "Build",
     "unknown": "Identity unavailable",
     "localChanges": "uncommitted local changes"
+  },
+  "languageStatus": {
+    "title": "Interface translation in draft",
+    "body": "The interface is machine-translated and has not been reviewed by a clinician. Clinical content, doses, calculators and alerts are shown in the reviewed language (English). Verify terminology before relying on it."
   }
 }

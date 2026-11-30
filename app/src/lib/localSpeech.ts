@@ -16,6 +16,8 @@ type Recognition = {
 };
 type RecognitionConstructor = { new (): Recognition; prototype: Recognition };
 
+// Dictation is enabled only for languages whose FAST clinical lexicon is reviewed. For other interface languages
+// it reports `language` instead of transcribing text that the engine cannot interpret safely.
 const LANGUAGE_TAGS: Record<string, string> = { es: 'es-ES', pt: 'pt-PT', en: 'en-GB', zh: 'zh-CN' };
 
 function recognitionConstructor(): RecognitionConstructor | null {
@@ -35,7 +37,9 @@ export function dictateOnce(language: string): { result: Promise<DictationOutcom
   const Ctor = recognitionConstructor();
   if (!Ctor || !localSpeechAvailable()) return { result: Promise.resolve({ error: 'unavailable' }), stop: () => undefined };
   const recognition = new Ctor();
-  recognition.lang = LANGUAGE_TAGS[language] ?? 'en-GB';
+  const tag = LANGUAGE_TAGS[language.split('-')[0] ?? ''];
+  if (!tag) return { result: Promise.resolve({ error: 'language' }), stop: () => undefined };
+  recognition.lang = tag;
   recognition.interimResults = false;
   recognition.continuous = false;
   recognition.maxAlternatives = 1;

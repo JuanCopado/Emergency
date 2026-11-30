@@ -109,7 +109,7 @@ export default function Corticosteroids() {
           <p>{ui.sourceDose}: <strong>{drugName(result.sourceDrugId)} · {fmt(result.inputMg)} mg</strong> · {result.doseBasis === 'daily_total' ? ui.daily : ui.single} · {result.route === 'oral' ? ui.oral : ui.iv}</p>
           <p className="text-sm">{ui.sameBasis}</p>
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <table className="w-full text-start text-sm">
               <caption className="sr-only">{ui.result}</caption>
               <thead><tr className="border-b"><th scope="col" className="p-2">{ui.tableDrug}</th><th scope="col" className="p-2">{ui.equivalent}</th><th scope="col" className="p-2">{ui.duration}</th></tr></thead>
               <tbody>{result.rows.map(row => <tr key={row.drugId} className="border-b last:border-b-0" data-drug={row.drugId}>
@@ -130,7 +130,7 @@ export default function Corticosteroids() {
     <section className="card p-5 space-y-3 min-w-0" aria-labelledby="corticosteroid-table-title">
       <h2 id="corticosteroid-table-title" className="text-xl font-bold">{ui.tableComparison}</h2>
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm">
+        <table className="w-full text-start text-sm">
           <caption className="sr-only">{ui.tableComparison}</caption>
           <thead><tr className="border-b"><th scope="col" className="p-2">{ui.tableDrug}</th>
             {catalog.tables.map(table => <th key={table.id} scope="col" className="p-2">{table.label} (mg)</th>)}
@@ -173,7 +173,7 @@ export default function Corticosteroids() {
         <h3 id="hydrocortisone-pediatric" className="text-xl font-bold">{ui.pediatric} · {ui.adrenal}</h3>
         <p lang="es">{pediatric.summary_es}</p>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
+          <table className="w-full text-start text-sm">
             <caption className="sr-only">{ui.pediatric} · {ui.adrenal} · RCH 2024</caption>
             <thead><tr className="border-b"><th scope="col" className="p-2">{ui.age}</th><th scope="col" className="p-2">{ui.initial} IV/IM (mg)</th><th scope="col" className="p-2">{ui.followedBy} (mg)</th></tr></thead>
             <tbody>{pediatric.rows.map((row, index) => <tr key={index} className="border-b last:border-b-0">
@@ -200,7 +200,7 @@ export default function Corticosteroids() {
       <h2 className="text-xl font-bold">{ui.related}</h2>
       <div className="grid gap-4 sm:grid-cols-2">{(['adult', 'pediatric'] as const).map(population => <div key={population}>
         <h3 className="font-semibold">{population === 'adult' ? ui.adult : ui.pediatric}</h3>
-        <ul className="list-disc ml-5 mt-2 space-y-2">{catalog.related_modules.filter(module => module.population === population).map(module =>
+        <ul className="list-disc ms-5 mt-2 space-y-2">{catalog.related_modules.filter(module => module.population === population).map(module =>
           <li key={module.id}><Link className="underline" lang="es" to={`/clinical/${module.id}`}>{module.title_es}</Link></li>)}</ul>
       </div>)}</div>
     </section>

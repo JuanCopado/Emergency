@@ -1,0 +1,78 @@
+{
+  "brand": {
+    "tagline": "Akut bakım için uluslararası destek"
+  },
+  "nav": {
+    "home": "Ana sayfa",
+    "drugs": "İlaçlar",
+    "calculator": "Hesaplayıcı",
+    "settings": "Ayarlar",
+    "about": "Hakkında",
+    "clinicalNote": "Klinik not",
+    "clinical": "Klinik"
+  },
+  "a11y": {
+    "skip": "Ana içeriğe geç",
+    "mainNav": "Ana gezinme",
+    "breadcrumb": "Gezinti yolu"
+  },
+  "theme": {
+    "system": "Sistem",
+    "light": "Açık",
+    "dark": "Koyu",
+    "switchToDark": "Koyu temaya geç",
+    "switchToLight": "Açık temaya geç"
+  },
+  "common": {
+    "all": "Tümü",
+    "comingSoon": "Yakında"
+  },
+  "search": {
+    "label": "İlaç ara",
+    "placeholder": "İlaç ara (ör. noradrenalin, propofol)…",
+    "submit": "Ara",
+    "hint": "Bir ilaç adı girin ve Ara’yı seçin. Temizlemek için Esc’ye basın.",
+    "clear": "Aramayı temizle"
+  },
+  "home": {
+    "eyebrow": "Uluslararası proje · klinik başvuru ve araçlar",
+    "openCalculator": "İnfüzyon hesaplayıcı",
+    "categories": "Kategoriler",
+    "clinicalShortcuts": "Klinik kısayollar",
+    "procedures": "Prosedürler",
+    "pediatrics": "Pediatri",
+    "scores": "Klinik skorlar",
+    "guides": "Kılavuzlar / PDF",
+    "openReferences": "Kılavuzları gör",
+    "allReferenceGuides": "Tüm kılavuzları gör"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "subtitle": "Yalnızca bu cihazda saklanır.",
+    "language": "Dil",
+    "theme": "Tema",
+    "dataTitle": "Veri ve sürüm",
+    "appVersion": "Uygulama"
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "body": "Aradığınız sayfa mevcut değil."
+  },
+  "referenceContext": {
+    "title": "İsteğe bağlı başvuru bağlamı",
+    "mode": "Başvuru modu",
+    "international": "Uluslararası başvuru",
+    "declared": "Beyan edilen bağlam",
+    "country": "Ülke (isteğe bağlı)",
+    "unspecified": "Belirtilmedi",
+    "noNationalAdapter": "Doğrulanmış ulusal uyarlayıcı yok",
+    "suggestionLabel": "Ülke önerisi",
+    "suggestion": "Bu cihazın saat dilimi, {{country}} ülkesinde çalışıyor olabileceğinizi düşündürüyor. Bu yalnızca bir öneridir: dili değiştirmez ve onayınız olmadan uygulanmaz.",
+    "suggestionConfirm": "{{country}} ülkesini onayla",
+    "suggestionDismiss": "Yoksay"
+  },
+  "languageStatus": {
+    "title": "Arayüz çevirisi taslak",
+    "body": "Arayüz makine çevirisiyle hazırlandı ve bir klinisyen tarafından gözden geçirilmedi. Klinik içerik, dozlar, hesaplayıcılar ve uyarılar gözden geçirilmiş dilde (İngilizce) gösterilmeye devam eder. Güvenmeden önce terminolojiyi doğrulayın."
+  }
+}
