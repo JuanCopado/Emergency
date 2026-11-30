@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "recorded_on": "2026-11-30",
+  "decision_source": "Respuestas SÍ explícitas del propietario (Dr. Juan Copado Ceballos) en la sesión del 30/11/2026 a dos preguntas SÍ/NO sobre el protocolo pediátrico vigente (reconciliación 397/380 de Gemini, divergencias DELTA-397-380-02 y -03). Mensaje literal: «Si ambas».",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed_in_pr152": false,
+  "do_not_ask_again": [
+    "DEC-PED-SE-PROTOCOL-01",
+    "DEC-PED-DKA-PROTOCOL-01"
+  ],
+  "decisions": [
+    {
+      "decision_id": "DEC-PED-SE-PROTOCOL-01",
+      "response": "SÍ",
+      "question": "Estatus epiléptico pediátrico: ¿se adopta el módulo canónico (HSE 2025) como protocolo vigente, de modo que el perfil de Gemini (ESETT 2020) quede subordinado a él?",
+      "applies_to": "clinical/modules/special-populations.md#pediatric-status-epilepticus",
+      "effect": "El módulo canónico sigue siendo la referencia; no cambia ninguna dosis del módulo. El perfil `tx-pediatric-critical-status-epilepticus-dka-and-intussusception` debe reemitirse alineado (levetiracetam 40 mg/kg máx 3 g; valproato 20 mg/kg máx 3 g; fenitoína 20 mg/kg máx 2 g) y permanece bloqueado hasta entonces."
+    },
+    {
+      "decision_id": "DEC-PED-DKA-PROTOCOL-01",
+      "response": "SÍ",
+      "question": "CAD pediátrica: ¿se adopta el módulo canónico (RCH 2025) como protocolo vigente, de modo que el perfil de Gemini (ISPAD 2022) quede subordinado a él?",
+      "applies_to": "clinical/modules/special-populations.md#pediatric-dka",
+      "effect": "El módulo canónico sigue siendo la referencia; no cambia ninguna dosis del módulo. El perfil de Gemini debe reemitirse alineado (KCl 40 mmol/L; insulina diferida si K+ < 3,0; solapamiento SC 30–60 min; manitol 20 % 0,5 g/kg o NaCl 3 % 3 mL/kg) y permanece bloqueado hasta entonces."
+    }
+  ],
+  "not_decided": [
+    "La validación clínica independiente de los perfiles sigue pendiente.",
+    "Las demás divergencias de DELTA-397-380 (ediciones de guías) no se deciden aquí."
+  ]
+}

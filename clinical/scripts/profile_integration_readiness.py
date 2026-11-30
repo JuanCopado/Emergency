@@ -200,6 +200,12 @@ def detect_defects(profile):
         # Owner acceptance reconfirmed 2026-11-16 (module neurologic): adult phenytoin loading 20 mg/kg IV, maximum 2 g. The 1,500 mg
         # ceiling belongs to fosphenytoin (mg PE); carrying it over to phenytoin contradicts the approved decision.
         found.append("PHENYTOIN_ADULT_CEILING_BELOW_OWNER_APPROVED_2G (perfil: máx 1.500 mg; aceptación del propietario 2026-11-16: 2 g; el 1.500 mg es de fosfenitoína en mg PE)")
+    # DEC-PED-SE-PROTOCOL-01 / DEC-PED-DKA-PROTOCOL-01 (owner, 2026-11-30): the canonical pediatric modules (HSE 2025, RCH 2025) rule; a profile
+    # that still carries the pediatric ESETT 2020 / ISPAD 2022 figures stays blocked until Gemini reissues it aligned. Matched by content, not by id.
+    if re.search(r"ESETT pedi[áa]trico[^\n]{0,160}Levetiracetam\s*`?60 mg/kg", blob):
+        found.append("PEDIATRIC_SE_PROFILE_NOT_ALIGNED_WITH_OWNER_DECISION_HSE_2025 (DEC-PED-SE-PROTOCOL-01: perfil levetiracetam 60 mg/kg ESETT; vigente 40 mg/kg máx 3 g)")
+    if re.search(r"CAD pedi[áa]trica[^\n]{0,120}K\+\s*<\s*3,3[–-]3,5", blob):
+        found.append("PEDIATRIC_DKA_PROFILE_NOT_ALIGNED_WITH_OWNER_DECISION_RCH_2025 (DEC-PED-DKA-PROTOCOL-01: perfil umbral K+ 3,3–3,5 ISPAD; vigente < 3,0)")
     if pid == "tx-cap-adult":
         rule = profile.get("treatment_and_pharmacological_preparation", {}).get("duration_and_clinical_stability_rule", {})
         # Reconciled: the profile keeps the repository's strict rule as operational and states the exact-boundary policy

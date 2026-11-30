@@ -74,6 +74,17 @@ class Batches(unittest.TestCase):
         neuro = (ROOT / "modules/neurologic.md").read_text(encoding="utf-8")
         self.assertIn("20 mg/kg IV, maximum 2 g", neuro)
 
+    def test_pediatric_protocol_decision_is_recorded_and_the_unaligned_profile_stays_blocked(self):
+        decision = json.loads((ROOT / "references/owner-decisions-2026-11-30-pediatric-protocol.json").read_text(encoding="utf-8"))
+        self.assertEqual([d["response"] for d in decision["decisions"]], ["SÍ", "SÍ"])
+        self.assertEqual(decision["do_not_ask_again"], ["DEC-PED-SE-PROTOCOL-01", "DEC-PED-DKA-PROTOCOL-01"])
+        self.assertIs(decision["runtime_allowed_in_pr152"], False)
+        blockers = " ".join(ROWS["tx-pediatric-critical-status-epilepticus-dka-and-intussusception"]["material_blockers"])
+        self.assertIn("PEDIATRIC_SE_PROFILE_NOT_ALIGNED_WITH_OWNER_DECISION_HSE_2025", blockers)
+        self.assertIn("PEDIATRIC_DKA_PROFILE_NOT_ALIGNED_WITH_OWNER_DECISION_RCH_2025", blockers)
+        text = (ROOT / "modules/special-populations.md").read_text(encoding="utf-8")
+        self.assertRegex(text, r"40 mg/kg")  # the canonical HSE 2025 loading reference the decision keeps
+
     def test_registry_v9_keeps_portugal_honest_and_the_monuril_sulfite_alert_active(self):
         # Third-party PDFs (manufacturer sites, pharmacists' order) are not Infomed readings: no profile may carry that label.
         for path in sorted((ROOT / "references").glob("profile-candidates-*/*.json")):
