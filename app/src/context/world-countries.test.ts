@@ -55,9 +55,10 @@ describe('country suggestion from the time zone', () => {
 describe('reusable adapter tiers', () => {
   it('national directory countries keep their tier; other EU/EEA members get central authorisation only; the rest none', async () => {
     const { adapterTier } = await import('./world-countries');
-    expect(adapterTier('PT')).toBe('national_directory');
-    expect(adapterTier('ES')).toBe('national_directory');
+    expect(adapterTier('PT')).toBe('national_product_sources');
+    expect(adapterTier('ES')).toBe('national_product_sources');
     expect(adapterTier('DE')).toBe('national_directory');
+    expect(adapterTier('US')).toBe('national_directory');
     expect(adapterTier('NL')).toBe('eea_central_authorisation');
     expect(adapterTier('NO')).toBe('eea_central_authorisation');
     expect(adapterTier('JP')).toBe('none');

@@ -5,6 +5,8 @@ import { contextSchema, contextStorageKey, defaultContext, environments, loadCon
 import { writeStorage } from '../lib/storage';
 import { countryOptions, suggestCountryFromTimeZone } from '../context/world-countries';
 
+const TIER_LABEL = { national_directory: 'referenceContext.directoryOnly', eea_central_authorisation: 'referenceContext.eeaCentral', none: 'referenceContext.noNationalAdapter' } as const;
+
 export default function ReferenceContextSelector() {
   const { t, i18n } = useTranslation();
   const [initial] = useState(loadContext);
@@ -44,7 +46,7 @@ export default function ReferenceContextSelector() {
         <label className="block text-sm font-semibold">{t('referenceContext.country')}
           <select className={selectClass} disabled={disabled} value={context.countryCode ?? ''} onChange={event => update({ ...defaultContext, mode: 'declared', countryCode: event.target.value || null })}>
             <option value="">{t('referenceContext.unspecified')}</option>
-            {options.map(country => <option key={country.code} value={country.code}>{country.name}{country.tier === 'national_directory' ? '' : ` · ${t(country.tier === 'eea_central_authorisation' ? 'referenceContext.eeaCentral' : 'referenceContext.noNationalAdapter')}`}</option>)}
+            {options.map(country => <option key={country.code} value={country.code}>{country.name}{country.tier === 'national_product_sources' ? '' : ` · ${t(TIER_LABEL[country.tier])}`}</option>)}
           </select>
         </label>
         <label className="block text-sm font-semibold">{t('referenceContext.organization')}

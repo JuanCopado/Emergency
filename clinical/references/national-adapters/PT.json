@@ -1,0 +1,21 @@
+{
+  "country": "PT",
+  "authority": "INFARMED · Infomed",
+  "status": "verified_national_sources_listed",
+  "sources": [
+    "EMA-ELIQUIS-RIVAROXABAN-ES-PT",
+    "INFARMED-2585081-GTN-PT",
+    "INFARMED-8507616-PT",
+    "INFARMED-AMOXCLAV-PT",
+    "INFARMED-CELESTONE-PT",
+    "INFARMED-FLUCLOXACILINA-PT",
+    "INFARMED-ISOPTIN-PT",
+    "INFARMED-LASIX-PT",
+    "INFARMED-LEPICORTINOLO-PT",
+    "INFARMED-MGSO4-LABESFAL-PT",
+    "INFARMED-SOLUCORTEF-PT",
+    "INFARMED-SOLUMEDROL-PT"
+  ],
+  "extrapolation_to_other_countries": false,
+  "derivation": "product_source_ids_cited_by_review_only_profiles_not_adjudicated"
+}

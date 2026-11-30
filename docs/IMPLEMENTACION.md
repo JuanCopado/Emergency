@@ -1,5 +1,10 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Adaptadores farmacológicos nacionales reutilizables · 30/11/2026
+- `clinical/scripts/national_adapter_registry.py` + contratos `clinical/references/national-adapters/{ES,PT,EEA}.json`: un país nuevo = un fichero de contrato (validado: sin extrapolación, sin fuentes de otro país, sin verificación nacional declarada en el nivel UE/EEE); ningún protocolo ni resolvedor se edita. `resolve(país, fuente)` → `verified_national` / `eea_central_only` / `not_evaluable`; el idioma nunca selecciona país.
+- Probado con los datos existentes: ES y PT con sus fuentes de producto (derivadas de los perfiles de revisión), UE/EEE (30 miembros) con las fuentes EMA; 5 ids que nombran dos jurisdicciones (p. ej. `CIMA-34388-PT-FURADANTINA`) quedan sin asignar en `national-adapters-unassigned-sources.json` hasta verificarlos (la derivación anterior los contaba en ES y PT).
+- App: el nivel del selector de país sale de esos contratos (producto verificado / solo directorio regulatorio / autorización central UE/EEE / ninguno).
+
 ## Corrección técnica: 19 errores de gasometría · 30/11/2026
 - Causa raíz: no eran regresiones clínicas. En local faltaban `BG_OCR_MODEL`, `NODE_PATH` y `BG_TEST_FONT` (la CI los fija); el modelo OCR verificado (SHA-256 fijado en `tools/blood-gas-ocr/MODEL.json`) y `node_modules` ya estaban en el repositorio.
 - Corrección: `clinical/tests/bg_env.py` apunta una ejecución local no configurada a esos ficheros solo si el hash coincide; el código de producto sigue sin modelo → falla cerrado. Ninguna fórmula ni prueba relajada. Resultado: 81/81 pruebas de gasometría OK (3 omitidas).
