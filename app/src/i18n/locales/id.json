@@ -1,0 +1,78 @@
+{
+  "brand": {
+    "tagline": "Dukungan internasional untuk perawatan akut"
+  },
+  "nav": {
+    "home": "Beranda",
+    "drugs": "Obat",
+    "calculator": "Kalkulator",
+    "settings": "Pengaturan",
+    "about": "Tentang",
+    "clinicalNote": "Catatan klinis",
+    "clinical": "Klinis"
+  },
+  "a11y": {
+    "skip": "Langsung ke konten utama",
+    "mainNav": "Navigasi utama",
+    "breadcrumb": "Jejak navigasi"
+  },
+  "theme": {
+    "system": "Sistem",
+    "light": "Terang",
+    "dark": "Gelap",
+    "switchToDark": "Beralih ke tema gelap",
+    "switchToLight": "Beralih ke tema terang"
+  },
+  "common": {
+    "all": "Semua",
+    "comingSoon": "Segera hadir"
+  },
+  "search": {
+    "label": "Cari obat",
+    "placeholder": "Cari obat (mis. norepinefrin, propofol)…",
+    "submit": "Cari",
+    "hint": "Masukkan nama obat lalu pilih Cari. Tekan Esc untuk menghapus.",
+    "clear": "Hapus pencarian"
+  },
+  "home": {
+    "eyebrow": "Proyek internasional · rujukan klinis dan alat",
+    "openCalculator": "Kalkulator infus",
+    "categories": "Kategori",
+    "clinicalShortcuts": "Pintasan klinis",
+    "procedures": "Prosedur",
+    "pediatrics": "Pediatri",
+    "scores": "Skor klinis",
+    "guides": "Pedoman / PDF",
+    "openReferences": "Lihat panduan",
+    "allReferenceGuides": "Lihat semua panduan"
+  },
+  "settings": {
+    "title": "Pengaturan",
+    "subtitle": "Disimpan hanya di perangkat ini.",
+    "language": "Bahasa",
+    "theme": "Tema",
+    "dataTitle": "Data dan versi",
+    "appVersion": "Aplikasi"
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "body": "Halaman yang Anda cari tidak ada."
+  },
+  "referenceContext": {
+    "title": "Konteks rujukan opsional",
+    "mode": "Mode rujukan",
+    "international": "Rujukan internasional",
+    "declared": "Konteks yang dinyatakan",
+    "country": "Negara (opsional)",
+    "unspecified": "Tidak ditentukan",
+    "noNationalAdapter": "Tidak ada adaptor nasional terverifikasi",
+    "suggestionLabel": "Saran negara",
+    "suggestion": "Zona waktu perangkat ini menunjukkan bahwa Anda mungkin berpraktik di {{country}}. Ini hanya saran: tidak mengubah bahasa dan tidak diterapkan tanpa konfirmasi Anda.",
+    "suggestionConfirm": "Konfirmasi {{country}}",
+    "suggestionDismiss": "Abaikan"
+  },
+  "languageStatus": {
+    "title": "Terjemahan antarmuka berupa draf",
+    "body": "Antarmuka diterjemahkan secara otomatis dan belum ditinjau oleh klinisi. Konten klinis, dosis, kalkulator, dan peringatan tetap ditampilkan dalam bahasa yang sudah ditinjau (Inggris). Verifikasi terminologi sebelum mengandalkannya."
+  }
+}

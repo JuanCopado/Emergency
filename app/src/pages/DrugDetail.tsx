@@ -118,7 +118,7 @@ function DrugDetailView({ drug }: { drug: Drug }) {
       {mod && (
         <details open className="card p-4 sm:p-5">
           <summary className="cursor-pointer text-base font-bold">{t('drug.moduleRules')}</summary>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed">
+          <ul className="mt-3 list-disc space-y-2 ps-5 text-sm leading-relaxed">
             {mod.rules.map((r, i) => (
               <li key={i}><ClinicalText text={r} /></li>
             ))}
@@ -185,7 +185,7 @@ function DrugDetailView({ drug }: { drug: Drug }) {
                     {f.range(d.loading.doseMin, d.loading.doseMax)} {f.unit(d.loading.unit)}
                     {d.loading.durationMin ? ` · ${t('bolus.over', { min: d.loading.durationMin })}` : ''}
                   </span>
-                  {d.loading.optional && <span className="ml-2 text-xs font-semibold text-muted">({t('bolus.optional')})</span>}
+                  {d.loading.optional && <span className="ms-2 text-xs font-semibold text-muted">({t('bolus.optional')})</span>}
                   <p className="mt-0.5 text-muted"><ClinicalText text={d.loading.text} /></p>
                 </Row>
               )}
@@ -206,7 +206,7 @@ function DrugDetailView({ drug }: { drug: Drug }) {
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="font-semibold">
                       {p.label}
-                      {p.isDefault && <span className="ml-1.5 rounded border border-primary/40 bg-primary/10 px-1.5 py-0.5 text-[10px] font-bold uppercase text-fg">{t('prep.default')}</span>}
+                      {p.isDefault && <span className="ms-1.5 rounded border border-primary/40 bg-primary/10 px-1.5 py-0.5 text-[10px] font-bold uppercase text-fg">{t('prep.default')}</span>}
                     </span>
                     <span className="num font-bold">{f.num(p.concentration.value)} {f.unit(p.concentration.unit)}</span>
                   </div>
@@ -222,27 +222,27 @@ function DrugDetailView({ drug }: { drug: Drug }) {
               ))}
             </ul>
             <div className="hidden overflow-x-auto sm:block">
-              <table className="w-full min-w-[520px] text-left text-sm">
+              <table className="w-full min-w-[520px] text-start text-sm">
                 <caption className="sr-only">{t('drug.preparations')}</caption>
                 <thead>
                   <tr className="border-b border-border text-xs uppercase tracking-wide text-muted">
-                    <th scope="col" className="whitespace-nowrap py-2 pr-3 font-semibold">{t('prep.label')}</th>
-                    <th scope="col" className="whitespace-nowrap py-2 pr-3 font-semibold">{t('prep.amount')}</th>
-                    <th scope="col" className="whitespace-nowrap py-2 pr-3 font-semibold">{t('prep.finalVolume')}</th>
-                    <th scope="col" className="whitespace-nowrap py-2 pr-3 font-semibold">{t('prep.concentration')}</th>
+                    <th scope="col" className="whitespace-nowrap py-2 pe-3 font-semibold">{t('prep.label')}</th>
+                    <th scope="col" className="whitespace-nowrap py-2 pe-3 font-semibold">{t('prep.amount')}</th>
+                    <th scope="col" className="whitespace-nowrap py-2 pe-3 font-semibold">{t('prep.finalVolume')}</th>
+                    <th scope="col" className="whitespace-nowrap py-2 pe-3 font-semibold">{t('prep.concentration')}</th>
                     <th scope="col" className="py-2 font-semibold">{t('prep.diluent')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {drug.preparations.map((p) => (
                     <tr key={p.id} className="border-b border-border align-top last:border-0">
-                      <th scope="row" className="py-2.5 pr-3 font-semibold">
+                      <th scope="row" className="py-2.5 pe-3 font-semibold">
                         <span className="block">{p.label}</span>
                         {p.isDefault && <span className="mt-1 inline-block whitespace-nowrap rounded bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-primary">{t('prep.default')}</span>}
                       </th>
-                      <td className="num whitespace-nowrap py-2.5 pr-3">{p.amount ? `${f.num(p.amount.value)} ${f.unit(p.amount.unit)}` : <Missing />}</td>
-                      <td className="num whitespace-nowrap py-2.5 pr-3">{p.finalVolumeMl ? `${f.num(p.finalVolumeMl)} mL` : <Missing />}</td>
-                      <td className="num whitespace-nowrap py-2.5 pr-3 font-bold">{f.num(p.concentration.value)} {f.unit(p.concentration.unit)}</td>
+                      <td className="num whitespace-nowrap py-2.5 pe-3">{p.amount ? `${f.num(p.amount.value)} ${f.unit(p.amount.unit)}` : <Missing />}</td>
+                      <td className="num whitespace-nowrap py-2.5 pe-3">{p.finalVolumeMl ? `${f.num(p.finalVolumeMl)} mL` : <Missing />}</td>
+                      <td className="num whitespace-nowrap py-2.5 pe-3 font-bold">{f.num(p.concentration.value)} {f.unit(p.concentration.unit)}</td>
                       <td className="py-2.5">{p.diluent ? <ClinicalText text={p.diluent} /> : <Missing />}</td>
                     </tr>
                   ))}

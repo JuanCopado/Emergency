@@ -57,12 +57,12 @@ export default function DrugList() {
           <label htmlFor="drug-search" className="sr-only">
             {t('search.label')}
           </label>
-          <Icon name="search" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+          <Icon name="search" className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-muted" />
           <input
             id="drug-search"
             ref={searchRef}
             type="search"
-            className="input pl-10"
+            className="input ps-10"
             value={q}
             placeholder={t('search.placeholder')}
             onChange={(e) => setQ(e.target.value)}

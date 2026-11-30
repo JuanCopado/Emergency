@@ -1,23 +1,29 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import en from './locales/en.json';
-import es from './locales/es.json';
-import pt from './locales/pt.json';
-import zh from './locales/zh.json';
-import enClinical from './locales/en.clinical.json';
-import esClinical from './locales/es.clinical.json';
-import ptClinical from './locales/pt.clinical.json';
-import zhClinical from './locales/zh.clinical.json';
 import { readStorage } from '../lib/storage';
+import manifest from './locales/languages.json';
 
-export const LANGUAGES = [
-  { code: 'es', label: 'Español', htmlLang: 'es', intl: 'es-ES' },
-  { code: 'en', label: 'English', htmlLang: 'en', intl: 'en-GB' },
-  { code: 'pt', label: 'Português', htmlLang: 'pt-PT', intl: 'pt-PT' },
-  { code: 'zh', label: '简体中文', htmlLang: 'zh-Hans', intl: 'zh-CN' },
-] as const;
-export type LangCode = (typeof LANGUAGES)[number]['code'];
+/**
+ * Language registry. A new language is added by dropping `<code>.json` (and optionally
+ * `<code>.clinical.json`) into ./locales and one entry into locales/languages.json:
+ * no other source file needs editing.
+ *  - scope "full": complete interface + reviewed clinical interface copy.
+ *  - scope "ui_subset": interface chrome only; every other key falls back to the reviewed
+ *    English master (clinical content, doses, alerts are NEVER machine-translated here).
+ */
+export type LanguageEntry = {
+  code: string;
+  label: string;
+  htmlLang: string;
+  intl: string;
+  dir: 'ltr' | 'rtl';
+  scope: 'full' | 'ui_subset';
+  review: 'maintained' | 'machine_draft_unreviewed';
+};
+export const LANGUAGES: readonly LanguageEntry[] = manifest as LanguageEntry[];
+export type LangCode = string;
 export const DEFAULT_LANG: LangCode = 'es';
+export const FALLBACK_LANG: LangCode = 'en';
 export const LANG_STORAGE_KEY = 'emergency.lang';
 
 export function isLang(x: unknown): x is LangCode {
@@ -28,13 +34,30 @@ export function intlLocale(code: string): string {
   return LANGUAGES.find((l) => l.code === code)?.intl ?? 'en-GB';
 }
 
-export const resources = { en: { translation: en, clinicalUi: enClinical }, es: { translation: es, clinicalUi: esClinical }, pt: { translation: pt, clinicalUi: ptClinical }, zh: { translation: zh, clinicalUi: zhClinical } } as const;
+type Tree = Record<string, unknown>;
+const modules = import.meta.glob<Tree>('./locales/*.json', { eager: true, import: 'default' });
+const pick = (file: string): Tree | undefined => modules[`./locales/${file}.json`];
+export const resources: Record<string, { translation: Tree; clinicalUi?: Tree }> = Object.fromEntries(
+  LANGUAGES.map((l) => [l.code, { translation: pick(l.code) ?? {}, ...(pick(`${l.code}.clinical`) ? { clinicalUi: pick(`${l.code}.clinical`) } : {}) }]),
+);
+
+export function languageEntry(code: string | undefined): LanguageEntry | undefined {
+  const base = (code ?? '').split('-')[0];
+  return LANGUAGES.find((l) => l.code === code || l.code === base);
+}
+export function textDirection(code: string | undefined): 'ltr' | 'rtl' {
+  return languageEntry(code)?.dir ?? 'ltr';
+}
+export function isUnreviewedLanguage(code: string | undefined): boolean {
+  const e = languageEntry(code);
+  return !!e && e.review !== 'maintained';
+}
 
 const stored = readStorage(LANG_STORAGE_KEY);
 void i18n.use(initReactI18next).init({
   resources,
   lng: isLang(stored) ? stored : DEFAULT_LANG,
-  fallbackLng: 'en',
+  fallbackLng: FALLBACK_LANG,
   supportedLngs: LANGUAGES.map((l) => l.code),
   interpolation: { escapeValue: false },
   returnNull: false,

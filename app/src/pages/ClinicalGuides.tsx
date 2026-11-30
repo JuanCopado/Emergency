@@ -28,7 +28,7 @@ function CanonicalBody({ guide }: { guide: CanonicalGuide }) {
           return <h3 key={index} className="break-after-avoid pt-1 font-bold text-slate-900">{line.slice(5)}</h3>;
         }
         if (line.startsWith('- ')) {
-          return <p key={index} className="break-inside-avoid pl-4"><span className="mr-2 font-bold text-sky-700">•</span>{line.slice(2)}</p>;
+          return <p key={index} className="break-inside-avoid ps-4"><span className="me-2 font-bold text-sky-700">•</span>{line.slice(2)}</p>;
         }
         return <p key={index} className="break-inside-avoid">{line}</p>;
       })}
@@ -208,13 +208,13 @@ export default function ClinicalGuides() {
             <section className="mt-5 grid gap-4 md:grid-cols-2">
               <div className="break-inside-avoid rounded-xl border-2 border-red-300 bg-red-50 p-4">
                 <h2 className="font-extrabold text-red-800">STOP · puntos de alerta</h2>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-red-950">
+                <ul className="mt-2 list-disc space-y-1 ps-5 text-sm text-red-950">
                   {quickGuide.stopPoints.map((point) => <li key={point}>{point}</li>)}
                 </ul>
               </div>
               <div className="break-inside-avoid rounded-xl border-2 border-emerald-300 bg-emerald-50 p-4">
                 <h2 className="font-extrabold text-emerald-800">Confirmación</h2>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-emerald-950">
+                <ul className="mt-2 list-disc space-y-1 ps-5 text-sm text-emerald-950">
                   {quickGuide.confirmation.map((point) => <li key={point}>{point}</li>)}
                 </ul>
               </div>

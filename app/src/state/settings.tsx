@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { LANGUAGES, LANG_STORAGE_KEY, isLang, type LangCode } from '../i18n';
+import { LANG_STORAGE_KEY, isLang, languageEntry, type LangCode } from '../i18n';
 import { readStorage, writeStorage } from '../lib/storage';
 
 export type ThemePref = 'system' | 'light' | 'dark';
@@ -58,8 +58,9 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   }, [resolvedTheme]);
 
   useEffect(() => {
-    const l = LANGUAGES.find((x) => x.code === lang);
+    const l = languageEntry(lang);
     document.documentElement.lang = l?.htmlLang ?? 'es';
+    document.documentElement.dir = l?.dir ?? 'ltr';
   }, [lang]);
 
   const setLang = useCallback(

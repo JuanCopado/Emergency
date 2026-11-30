@@ -177,7 +177,7 @@ export default function Fast() {
           {resolution.missing.length > 0 && (
             <section aria-labelledby="fast-missing" className="rounded-2xl border border-border p-4">
               <h2 id="fast-missing" className="text-sm font-bold uppercase text-muted">{c.missingTitle}</h2>
-              <ul className="mt-2 list-disc pl-5 text-sm">{resolution.missing.map(key => <li key={key}>{c.missing[key]}</li>)}</ul>
+              <ul className="mt-2 list-disc ps-5 text-sm">{resolution.missing.map(key => <li key={key}>{c.missing[key]}</li>)}</ul>
             </section>
           )}
           {acuteMatches.length > 0 && (
@@ -270,7 +270,7 @@ function EngineResult({ response, c, therapyCopy, locale, query }: { response: T
       {response.blocked && (
         <div role="alert" className="rounded-xl border border-warn p-3 font-semibold" data-testid="fast-engine-blocked">
           <p>{c.engineBlocked}</p>
-          <ul className="mt-1 list-disc pl-5 font-normal">{response.issues.map(issue => <li key={issue.code}><code className="text-xs">{issue.code}</code> {issue.message}</li>)}</ul>
+          <ul className="mt-1 list-disc ps-5 font-normal">{response.issues.map(issue => <li key={issue.code}><code className="text-xs">{issue.code}</code> {issue.message}</li>)}</ul>
         </div>
       )}
       {proposal && (
@@ -287,7 +287,7 @@ function EngineResult({ response, c, therapyCopy, locale, query }: { response: T
         </section>
       )}
       {flow.completeness && <p>{c.engineCompleteness}: {c.engineCompletenessValues[flow.completeness]}</p>}
-      {(flow.missing?.length ?? 0) > 0 && (<div><p className="font-semibold">{c.engineMissing}</p><ul className="list-disc pl-5">{flow.missing?.map(item => <li key={`${item.code}-${item.field}`}>{item.message}</li>)}</ul></div>)}
+      {(flow.missing?.length ?? 0) > 0 && (<div><p className="font-semibold">{c.engineMissing}</p><ul className="list-disc ps-5">{flow.missing?.map(item => <li key={`${item.code}-${item.field}`}>{item.message}</li>)}</ul></div>)}
       {(flow.alerts?.length ?? 0) > 0 && (<div><p className="font-semibold">{c.engineAlerts}</p><FlowAlertList alerts={flow.alerts ?? []} c={therapyCopy} /></div>)}
       <p className="text-xs text-muted">{c.engineTesting}</p>
       {!response.blocked && <Link to="/clinical-note?tab=plan" onClick={() => { const read = resolveFast(query); setCaseHandoff(buildNoteHandoff(query, { ageYears: read.ageYears, ageMonths: read.ageMonths, weightKg: read.weightKg, allergens: read.allergyMentions, ambiguities: read.ambiguities, negated: read.negated })); }} className="inline-flex min-h-[44px] items-center underline" data-testid="fast-engine-continue">{c.engineContinue}</Link>}
