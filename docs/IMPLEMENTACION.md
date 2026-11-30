@@ -1,5 +1,9 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Evidencia por campo en los 132 módulos · 30/11/2026
+- `clinical/scripts/module_field_evidence.py` → `references/module-field-evidence-20261130.json`: por módulo, cada afirmación con dosis/ritmo/umbral y si lleva referencia primaria en la propia viñeta; si no, si el módulo tiene fuente primaria en el registro de evidencia. Resultado: 380 afirmaciones de dosis en 82 módulos; 60 citadas en la viñeta, 320 sin cita en la viñeta (80 módulos con fuente primaria solo a nivel de módulo, 2 totalmente citados, 49 sin afirmaciones de dosis, 1 sin texto). Es heurística de revisión, no un error probado; ningún módulo se bloquea entero: solo se listan los campos.
+- Uso: el protocolo se construye sobre los campos citados y se marcan pendientes solo los campos sin cita (cola para Gemini con la fuente por campo).
+
 ## Adaptadores farmacológicos nacionales reutilizables · 30/11/2026
 - `clinical/scripts/national_adapter_registry.py` + contratos `clinical/references/national-adapters/{ES,PT,EEA}.json`: un país nuevo = un fichero de contrato (validado: sin extrapolación, sin fuentes de otro país, sin verificación nacional declarada en el nivel UE/EEE); ningún protocolo ni resolvedor se edita. `resolve(país, fuente)` → `verified_national` / `eea_central_only` / `not_evaluable`; el idioma nunca selecciona país.
 - Probado con los datos existentes: ES y PT con sus fuentes de producto (derivadas de los perfiles de revisión), UE/EEE (30 miembros) con las fuentes EMA; 5 ids que nombran dos jurisdicciones (p. ej. `CIMA-34388-PT-FURADANTINA`) quedan sin asignar en `national-adapters-unassigned-sources.json` hasta verificarlos (la derivación anterior los contaba en ES y PT).

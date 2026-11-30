@@ -1,0 +1,1741 @@
+{
+ "schema": "emergency.module-field-evidence.v1",
+ "clinical_status": "CLINICALLY_PENDING",
+ "release_status": "NO_GO_CLINICAL_RELEASE",
+ "method": "same-bullet citation heuristic over canonical module text; a pending field is a dose-like statement without an inline primary reference, not a proven error",
+ "totals": {
+  "modules": 132,
+  "with_dose_statements": 82,
+  "dose_statements": 380,
+  "cited": 60,
+  "pending_fields": 320,
+  "by_support": {
+   "all_cited_in_bullet": 2,
+   "module_primary_source_only": 80,
+   "no_dose_statements": 49,
+   "no_module_text": 1
+  }
+ },
+ "modules": [
+  {
+   "module_id": "clinical-image-interpretation",
+   "registry_primary_source": "Modality-specific professional guidance plus independent local reference diagnosis",
+   "registry_status": "yellow",
+   "bullets": 12,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "musculoskeletal-xray",
+   "registry_primary_source": "NICE NG38 non-complex fractures; NICE CG124 hip fracture management; Emergency clinical-image workflow safety specification",
+   "registry_status": "green",
+   "bullets": 10,
+   "dose_statements": 1,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "A negative radiograph does not exclude an occult fracture when symptoms/examination remain suspicious. For suspected scaphoid fracture after thorough clinical examination, NICE NG38 advises considering first-line MRI. Fo"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "chest-xray",
+   "registry_primary_source": "ACR-SPR-STR Practice Parameter for the Performance of Chest Radiography",
+   "registry_status": "green",
+   "bullets": 6,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "pocus-image",
+   "registry_primary_source": "ACEP Sonoguide: Lung",
+   "registry_status": "green",
+   "bullets": 7,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "ecg-image",
+   "registry_primary_source": "SBC Guideline on the Analysis and Issuance of Electrocardiographic Reports",
+   "registry_status": "green",
+   "bullets": 9,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "blood-gas-image",
+   "registry_primary_source": "AARC Clinical Practice Guideline: Blood Gas Analysis and Hemoximetry",
+   "registry_status": "green",
+   "bullets": 8,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "skin-wound-image",
+   "registry_primary_source": "Australasian College of Dermatologists: Practice Guidelines for Teledermatology in Australia, 2025 Update",
+   "registry_status": "green",
+   "bullets": 6,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "ct-mri-screenshot",
+   "registry_primary_source": "ACS Best Practices Guidelines: Management of Traumatic Brain Injury",
+   "registry_status": "green",
+   "bullets": 11,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "ophthalmology-image",
+   "registry_primary_source": "College of Optometrists: Annex 4, Urgency of Referrals Table",
+   "registry_status": "green",
+   "bullets": 3,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "other-clinical-image",
+   "registry_primary_source": "IMDRF Good Machine Learning Practice for Medical Device Development: Guiding Principles",
+   "registry_status": "green",
+   "bullets": 2,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "acute-ischemic-stroke",
+   "registry_primary_source": "AHA/ASA acute ischemic stroke guideline",
+   "registry_status": "green",
+   "bullets": 4,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "spontaneous-intracerebral-hemorrhage",
+   "registry_primary_source": "ESO/EANS guideline on spontaneous intracerebral haemorrhage plus AHA/ASA spontaneous ICH guideline",
+   "registry_status": "green",
+   "bullets": 10,
+   "dose_statements": 4,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "In adults with mild-to-moderate spontaneous ICH presenting with SBP 150--220 mm Hg, begin smooth, sustained lowering early when no contraindication exists, aim near 140 mm Hg and maintain 130--150 mm Hg. Avoid large fluc",
+    "If nicardipine is locally compatible, 20 mg to a final volume of 100 mL = 0.2 mg/mL: 5 mg/h = 25 mL/h; increase by 2.5 mg/h = 12.5 mL/h every 5--15 minutes to a usual maximum 15 mg/h = 75 mL/h. The alternative 20 mg/200 ",
+    "Seek immediate neurosurgical/neurocritical input. Cerebellar ICH with neurologic deterioration, brainstem compression, hydrocephalus or volume above about 15 mL requires urgent operative evaluation for evacuation with or",
+    "Start intermittent pneumatic compression on the day of diagnosis. Consider low-dose UFH/LMWH only after repeat imaging demonstrates stability, commonly 24--48 hours after onset, using the local neurocritical pathway. Per"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "acute-coronary-syndrome",
+   "registry_primary_source": "ESC acute coronary syndromes guideline",
+   "registry_status": "green",
+   "bullets": 5,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "pulmonary-embolism",
+   "registry_primary_source": "AHA/ACC multisociety acute PE2026; ESC2019/ACVC2025 comparison; PRAGUE-26 NEJM2026",
+   "registry_status": "green",
+   "bullets": 11,
+   "dose_statements": 3,
+   "cited": 2,
+   "pending_evidence_fields": [
+    "**Selected stable outpatient-type regimens listed by ACVC 2025:** enoxaparin **1 mg/kg SC BID** or **1.5 mg/kg once daily**; rivaroxaban **15 mg BID for 3 weeks then 20 mg daily**; apixaban **10 mg BID for 7 days then 5 "
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "sepsis-shock",
+   "registry_primary_source": "Surviving Sepsis Campaign adult guideline",
+   "registry_status": "green",
+   "bullets": 7,
+   "dose_statements": 4,
+   "cited": 1,
+   "pending_evidence_fields": [
+    "Give antimicrobials immediately, ideally within 1 hour, for septic shock or probable/definite sepsis. For possible sepsis without shock, complete a rapid time-limited investigation and give antimicrobials within 3 hours ",
+    "For sepsis-induced hypoperfusion or septic shock, consider at least 30 mL/kg IV crystalloid in the first 3 hours, but individualize and reassess after each increment. Use balanced crystalloid, dynamic response measures a",
+    "Start norepinephrine first-line for persistent or unstable hypotension, including through a short, well-sited, frequently checked peripheral line rather than delaying for central access. Initially target MAP 65 mm Hg; in"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "airway-rsi",
+   "registry_primary_source": "Difficult Airway Society adult intubation guideline and SCCM rapid sequence intubation guideline",
+   "registry_status": "green",
+   "bullets": 6,
+   "dose_statements": 1,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Use both an induction drug and neuromuscular blocker unless a specific contraindication exists. Common adult reference doses are ketamine 1--2 mg/kg IV, etomidate 0.2--0.3 mg/kg IV, or propofol 0.5--1.5 mg/kg IV selected"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-airway-rsi",
+   "registry_primary_source": "Royal Children's Hospital Emergency Airway Management current guideline + pediatric emergency airway/CICO guidance",
+   "registry_status": "green",
+   "bullets": 11,
+   "dose_statements": 2,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "**Induction:** RCH emergency-airway guidance uses ketamine **0.5--2 mg/kg IV** as the preferred default induction agent for many emergency intubations. Reduce toward the lower end in profound shock because all induction ",
+    "**Neuromuscular blockade:** RCH uses rocuronium **1.2--1.6 mg/kg IV** as the preferred default muscle relaxant for emergency intubation. This module selects that RCH range; an unnamed alternative protocol is not a dosing"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "arrhythmias-cardiac-arrest",
+   "registry_primary_source": "ERC/RCUK2025 adult ALS and age-specific router",
+   "registry_status": "green",
+   "bullets": 5,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "adult-arrhythmias",
+   "registry_primary_source": "ERC/RCUK adult advanced life support",
+   "registry_status": "green",
+   "bullets": 10,
+   "dose_statements": 2,
+   "cited": 1,
+   "pending_evidence_fields": [
+    "**Bradycardia with adverse signs:** atropine 500 micrograms IV, repeat every 3--5 min to a maximum of 3 mg. Do **not** give atropine in high-degree AV block with a wide QRS because it is ineffective and may worsen the bl"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "adult-cardiac-arrest",
+   "registry_primary_source": "ERC/RCUK adult advanced life support",
+   "registry_status": "green",
+   "bullets": 12,
+   "dose_statements": 3,
+   "cited": 1,
+   "pending_evidence_fields": [
+    "**Adrenaline:** non-shockable arrest: 1 mg IV as soon as possible; shockable VF/pVT: 1 mg after the third shock. Repeat 1 mg every 3--5 min while ALS continues.",
+    "**Amiodarone for refractory VF/pVT:** 300 mg IV after a total of three shocks; give a further 150 mg IV after a total of five shocks."
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "undifferentiated-shock",
+   "registry_primary_source": "ERC 2025 resuscitation guidance and cause-specific authoritative pathways indexed in router",
+   "registry_status": "green",
+   "bullets": 6,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "electrolytes",
+   "registry_primary_source": "UK Kidney Association hyperkalaemia guideline; ISMP high-alert medicines in acute care",
+   "registry_status": "green",
+   "bullets": 6,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "sodium-emergencies",
+   "registry_primary_source": "Society for Endocrinology hyponatraemia emergency guidance; European hyponatraemia clinical practice guideline; Evaluation and management of hypernatremia in adults: clinical perspectives; Adult hypernatremia correction systematic review; ESE/ERA hyponatraemia candidate guideline; ERA guideline collaboration directory; ESE published guideline directory entry;Pattamin2026 hypernatraemia target-trial emulation;You et al6Nov2026 correction meta-analysis",
+   "registry_status": "green",
+   "bullets": 17,
+   "dose_statements": 6,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "**Severe or moderately severe neurologic symptoms attributable to hyponatraemia:** The published Society for Endocrinology 2022 approach supports **150 mL sodium chloride 3% IV over 20 min**, then reassess symptoms and s",
+    "After the initial response, stop routine hypertonic boluses and prevent overcorrection. Avoid a rise greater than 10 mmol/L in the first 24 hours and greater than 8 mmol/L in each subsequent 24 hours; use a stricter ceil",
+    "**Specialist relowering strategy:** if sodium is rising too fast, stop active sodium-raising therapy and obtain urgent endocrine/renal/critical-care input. Published European 2014 rescue references include IV glucose 5% ",
+    "**Hypernatraemia:** restore shock first with appropriate isotonic crystalloid, then replace free-water deficit enterally or with IV electrolyte-free water while accounting for ongoing losses. Determine whether the disord",
+    "**Local hypertonic-saline preparation, owner report 14/11/2026:** nursing staff use NaCl 20% with sodium chloride 0.9%, withdrawing and replacing equal volumes. For a verified actual final volume of 100 mL: 89 mL 0.9% + ",
+    "**Bolus administration and reassessment:**150mL over20min corresponds to450mL/h for20min, then stop/reassess. This pump rate is not a continuous450mL/h order. A100mL preparation cannot supply a150mL bolus; preserve the p"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "potassium-emergencies",
+   "registry_primary_source": "UKKA Management of Hyperkalaemia July2026, recommendations16-17 and Appendix7",
+   "registry_status": "green",
+   "bullets": 5,
+   "dose_statements": 4,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "For hyperkalemic ECG toxicity outside cardiac arrest, give calcium gluconate 10% 30 mL IV over 10 minutes; in cardiac arrest/peri-arrest, give calcium chloride 10% 10 mL IV over 5 minutes. Reassess the ECG and repeat cal",
+    "For severe hyperkalemia (K at least 6.5 mmol/L), use the UKKA July 2026 hospital algorithm: soluble insulin 10 units IV plus glucose 25 g by infusion over 15--30 minutes; consider the same regimen for K 6.0--6.4 accordin",
+    "Add nebulized salbutamol 10--20 mg for moderate/severe hyperkalemia, but never use it as monotherapy. Remove potassium with dialysis when indicated; consider sodium zirconium cyclosilicate for acute severe hyperkalemia a",
+    "For hypokalemia, identify symptoms, ECG change, magnesium deficiency, renal function and ongoing losses. Prefer oral replacement when safe. For IV potassium, use a ready-prepared solution when possible; a usual monitored"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "calcium-magnesium-emergencies",
+   "registry_primary_source": "SfE acute hypocalcaemia emergency guidance; SfE acute hypercalcaemia emergency guidance; ERC special circumstances; RCUK adult tachyarrhythmia algorithm; ERC ALS; CIMA calcium gluconate69465; CIMA calcium chloride49072; CIMA magnesium sulfate heptahydrate89749; CIMA magnesium sulfate heptahydrate23622",
+   "registry_status": "green",
+   "bullets": 11,
+   "dose_statements": 7,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "**Severe/symptomatic hypocalcaemia:** endocrine emergency guidance supports **10--20 mL of 10% calcium gluconate IV**, diluted in **50--100 mL** glucose 5% or sodium chloride 0.9%, over about **10 min** with ECG monitori",
+    "**Elemental-calcium equivalence is product-specific:** the common resuscitation reference **10 mL 10% calcium chloride ≈ 6.8 mmol Ca2+** assumes the dihydrate formulation; **10 mL 10% calcium gluconate ≈ 2.26 mmol Ca2+**",
+    "**Torsades with a pulse:** use the RCUK adult tachyarrhythmia algorithm, V3 March 2026: magnesium **8 mmol IV over 10 min** (approximately 2 g magnesium sulfate heptahydrate), with ECG/BP monitoring and expert reassessme",
+    "**Severe symptomatic hypomagnesaemia outside arrest:** ERC special-circumstances guidance uses magnesium sulfate **2 g (about 8 mmol) IV over 15 min**, with clinical/laboratory reassessment before further replacement. Th",
+    "**Magnesium preparation example, not assumed local stock:** verified heptahydrate 500 mg/mL (CIMA 89749): 2 g / 500 mg/mL = **4 mL**, made up with 46 mL sodium chloride 0.9% or glucose 5% to a **final 50 mL** (40 mg/mL),",
+    "**Symptomatic hypermagnesaemia:** stop magnesium, support airway/ventilation/circulation, and give calcium gluconate 10% **10--20 mL IV slowly with ECG monitoring**, verifying elemental content and response. Calcium anta",
+    "**Infusion compatibility/stability:** do not mix calcium with bicarbonate, phosphate or sulfate-containing solutions, including magnesium sulfate; use separate compatible administration or a verified flush sequence. Calc"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "sedoanalgesia",
+   "registry_primary_source": "ACEP multidiscipline Delphi consensus2026 parts1/2; RCEM2022 dose appendix",
+   "registry_status": "green",
+   "bullets": 7,
+   "dose_statements": 2,
+   "cited": 1,
+   "pending_evidence_fields": [
+    "Prepare naloxone and flumazenil but prioritize airway/ventilation. Titrate naloxone in 0.1--0.2 mg IV increments to ventilation; flumazenil 0.1--0.2 mg IV every minute to a maximum 1 mg is conditional and may precipitate"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "icu-sedation-analgesia-infusions",
+   "registry_primary_source": "SCCM PADIS 2018 (Crit Care Med 2018;46:e825-e873) and PADIS 2025 focused update (Crit Care Med 2025;53:e711-e727); EU/UK SmPC (Dexdor, remifentanil, midazolam, fentanyl, Ketalar); US Diprivan label; KSCCM 2021 PADIS opioid table",
+   "registry_status": "green",
+   "bullets": 19,
+   "dose_statements": 11,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "**Fentanyl** (preferred opioid for hemodynamic instability/renal impairment in many ICUs): infusion range 0.7--10 micrograms/kg/h (KSCCM 2021 PADIS table; start low after titrated boluses to CPOT/BPS). The UK SmPC infusi",
+    "**Remifentanil**: UK SmPC ICU start 0.1--0.15 micrograms/kg/min, adjust by 0.025 micrograms/kg/min at intervals of at least 5 minutes; if analgesia is inadequate at 0.2 micrograms/kg/min add a sedative; SmPC range 0.006-",
+    "**Morphine and hydromorphone**: less suitable for continuous ICU infusion when renal/hepatic function is impaired or unstable because active metabolites/parent drug accumulate (KSCCM 2021 notes accumulation in organ dysf",
+    "**Propofol**: US label ICU sedation start 5 micrograms/kg/min (0.3 mg/kg/h), increase by 5--10 micrograms/kg/min with at least 5 minutes between adjustments; most patients need 5--50 micrograms/kg/min (0.3--3 mg/kg/h); d",
+    "**Dexmedetomidine**: EU SmPC (Dexdor) start 0.7 micrograms/kg/h, adjust stepwise within 0.2--1.4 micrograms/kg/h (do not exceed 1.4); a loading dose is not recommended (more adverse reactions); a new level may take up to",
+    "**Midazolam**: third-line for continuous sedation; reserve for specific indications (e.g. seizures, alcohol withdrawal, need for deep sedation when propofol is unsuitable) because benzodiazepine infusions are associated ",
+    "**Ketamine infusion (adjunct)**: PADIS 2018 suggests low-dose ketamine as an opioid-sparing adjunct in post-surgical ICU adults (conditional, very low quality): 0.5 mg/kg IV once, then 1--2 micrograms/kg/min. It is not a",
+    "**Product sheets10--17 follow-up (14 November2026):** generic24--48h opioid/ketamine claims and broad Y-site lists supplied in the drafts are not blanket product approvals. Ketolar specifies immediate use after dilution.",
+    "**Uploaded PNT concentration change:** the draft proposes fentanyl50micrograms/mL rather than the earlier10micrograms/mL example, propofol2% (20mg/mL) rather than10mg/mL, and hydromorphone0.2mg/mL rather than0.1mg/mL. At",
+    "**Owner-accepted replacement and Lipuro handling (14 November 2026):** start non-propofol preparations immediately after opening/reconstitution/dilution and replace the container/tubing by 24 h as a local upper limit, ea",
+    "**Current closure14/11/2026 — GREEN (documentary/local scope):** seven-point reconciliation and owner acceptance now recorded in `qa/INFUSION_SEVEN_POINT_CLOSURE_2026-11-14.md`; this supersedes the earlier YELLOW disposi"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "empiric-antibiotics",
+   "registry_primary_source": "SSC2026; IDSA cUTI2025",
+   "registry_status": "green",
+   "bullets": 11,
+   "dose_statements": 3,
+   "cited": 2,
+   "pending_evidence_fields": [
+    "Review at 24--48 h (or earlier when cultures return): confirm infection, narrow/stop unnecessary agents, optimize route/dose, document duration and source-control status. Procalcitonin should not replace clinical assessm"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "anaphylaxis",
+   "registry_primary_source": "RCUK full anaphylaxis 2021 and special circumstances 2025; NICE NG258 2026 observation/discharge",
+   "registry_status": "green",
+   "bullets": 14,
+   "dose_statements": 6,
+   "cited": 4,
+   "pending_evidence_fields": [
+    "**Fluids:** give IV isotonic crystalloid early for shock and reassess. RCUK adult reference bolus **500--1000 mL**; children **10 mL/kg**, repeated according to response and overload risk.",
+    "**Observation/discharge (NICE NG258, 2026):** consider **2 h** observation after airway swelling has resolved and breathing, BP and HR have normalized only with a prompt response within 5--10 min to one IM dose administe"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "toxicology",
+   "registry_primary_source": "AHA2025; EMA/CAPQ/EXTRIP; 17 product references (rare antidotes, chelators, antitoxins, antivenoms); WHO lead2021",
+   "registry_status": "green",
+   "bullets": 62,
+   "dose_statements": 20,
+   "cited": 1,
+   "pending_evidence_fields": [
+    "**Cocaína / crack:** no existe antídoto específico. Para agitación, hipertermia, hipertensión, taquicardia o convulsiones usar benzodiacepinas tituladas y enfriamiento activo. Tratar síndrome coronario según fisiología; ",
+    "**Opioides (heroína, fentanilo y análogos, metadona, oxicodona, etc.):** soporte ventilatorio primero. **Naloxona** titulada para recuperar ventilación eficaz; en dependencia conocida pueden emplearse incrementos IV pequ",
+    "**Benzodiacepinas / Z-drugs:** soporte. **Flumazenilo** solo en casos muy seleccionados (iatrogenia o exposición aislada en paciente no dependiente, sin proconvulsivantes/QRS ancho); referencia adulta: 0.2 mg IV lenta, r",
+    "**Serotoninérgicos (ISRS/IRSN/IMAO, MDMA, tramadol, linezolid y combinaciones):** retirar agentes, benzodiacepinas, enfriamiento y soporte. En síndrome serotoninérgico moderado-grave considerar **ciproheptadina 12 mg VO/",
+    "**Anticolinérgicos (antihistamínicos, tricíclicos, atropínicos, plantas):** soporte, benzodiacepinas. **Fisostigmina** puede considerarse para delirium antimuscarínico puro tras ECG y consulta toxicológica; referencia ad",
+    "**Paracetamol/acetaminofén:** usar nomograma solo para ingesta aguda única con tiempo fiable y concentración obtenida a partir de 4 h. Iniciar **N-acetilcisteína (NAC)** si nivel en/sobre línea de tratamiento, en lesión ",
+    "**Tricíclicos y otros bloqueadores de canal de sodio (incluye difenhidramina grave, flecainida, propafenona y cocaína):** **bicarbonato sódico 1–2 mEq/kg IV** ante QRS ancho, hipotensión o arritmia ventricular, repetir g",
+    "**Valproato:** soporte; considerar **L-carnitina 100 mg/kg IV (máx. 6 g) de carga, luego 15 mg/kg IV cada 4 h (máximo total 12 g/24 h)** en hiperamonemia, hepatotoxicidad, encefalopatía o intoxicación grave; considerar E",
+    "**Isoniazida:** convulsiones/acidosis refractarias requieren **piridoxina (vitamina B6) gramo por gramo de isoniazida ingerida**; si cantidad desconocida, referencia adulta **5 g IV en unos 10 minutos o hasta controlar c",
+    "**Sulfonilureas:** dextrosa para hipoglucemia + **octreótido 50 microgramos SC/IV cada 6 h**, ajustando dosis/intervalo por respuesta según toxicología en adulto para prevenir recurrencia; monitorización prolongada. En p",
+    "**Metformina:** no antídoto; soporte y hemodiálisis precoz en acidosis láctica grave (EXTRIP: umbral fuerte con lactato >20 mmol/L, pH ≤7.0 o fracaso de soporte; umbral menor si shock/IRA/fallo hepático).",
+    "**Metotrexato a dosis altas con eliminación retardada/IRA:** **glucarpidasa 50 unidades/kg IV una vez durante 5 minutos** (ficha EMA) cuando cumpla criterios específicos; leucovorina debe continuar, pero no administrarla",
+    "**Calcioantagonistas:** calcio IV + **insulina euglucémica a dosis altas** precoz (1 U/kg IV, luego 1 U/kg/h y titulación), dextrosa, vasopresores; considerar ILE/ECMO en shock refractario. Calcio: usar concentración/pro",
+    "**Cianuro:** tratar inmediatamente si sospecha clínica grave. **Hidroxocobalamina 5 g IV** en adulto, habitualmente durante ~15 min; puede repetirse una segunda dosis de 5 g según gravedad/respuesta. Alternativa/adyuvant",
+    "**Metahemoglobinemia:** **azul de metileno 1–2 mg/kg IV durante 5 min**; verificar la concentración exacta: la ficha EMA de Proveblue es **5 mg/mL**, no asumir solución 1%. Una repetición se valora a 1 h según respuesta/",
+    "**Metanol / etilenglicol:** **fomepizol 15 mg/kg IV de carga, luego 10 mg/kg cada 12 h por 4 dosis y después 15 mg/kg cada 12 h** hasta criterios de suspensión: este esquema corresponde a la ficha estadounidense contrast",
+    "**Organofosforados/carbamatos:** descontaminación del personal/paciente, vía aérea y **atropina IV titulada rápidamente hasta secar secreciones bronquiales y mejorar ventilación/perfusión**; en adulto puede iniciarse 1–2",
+    "**Amanita phalloides:** soporte, NAC y silibinina IV cuando esté disponible según toxicología/hepatología; derivación precoz a centro de trasplante si insuficiencia hepática. La ficha de **Legalon SIL** (junio 2025) dist",
+    "**Hierro:** **deferoxamina 15 mg/kg/h IV** en toxicidad sistémica grave, shock, acidosis o niveles indicativos; titular/duración con toxicología y vigilar hipotensión/ARDS. La referencia adulta CAPQ recoge límite de fich"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-emergencies",
+   "registry_primary_source": "ERC/RCUK PLS2025; RCUK resource folderJan2026",
+   "registry_status": "green",
+   "bullets": 3,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "pediatric-procedural-sedation",
+   "registry_primary_source": "RCH Procedural Sedation + RCH Ketamine Procedural Sedation + RCH Nitrous Oxide + RCH Intranasal Fentanyl; AAP/AAPD reaffirmed2025",
+   "registry_status": "green",
+   "bullets": 13,
+   "dose_statements": 5,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "**Ketamine IV:** RCH procedural sedation guidance: initial **1--1.5 mg/kg IV over 1--2 min** immediately before the procedure; additional **0.25--0.5 mg/kg IV every 10 min** if required. Maximum cumulative **4.5 mg/kg**,",
+    "**Ketamine IM:** initial **4 mg/kg IM**; a repeat **2 mg/kg IM after 10 min** may be given if sedation is inadequate. RCH lists a maximum cumulative reference of **6 mg/kg**. Ketamine procedural sedation is absolutely co",
+    "**Nitrous oxide/oxygen:** useful for short painful/distressing procedures; RCH supports continuous-flow mixtures titratable **30--70% nitrous oxide**, and states it is safe to start at **70%** when appropriately monitore",
+    "**Intranasal fentanyl:** for children **>=12 months** with moderate/severe pain and no IV access, RCH: first dose **1.5 micrograms/kg IN**; repeat **0.75--1.5 micrograms/kg after 5--10 min** if needed. RCH caps the first",
+    "**Nitrous-specific safety:** exclude airway compromise and trapped-gas conditions (for example pneumothorax/bowel obstruction), and do not use with GCS<15 after head injury. Give100% oxygen for3--5min after stopping and "
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-acute-respiratory-support",
+   "registry_primary_source": "ERC/RCUK Paediatric Life Support 2025 + Royal Children's Hospital HFNP and CPAP/NIV guidance",
+   "registry_status": "green",
+   "bullets": 14,
+   "dose_statements": 3,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "**HFNO response gate:** if there is no clinical stabilisation within **2 h**, obtain PICU/critical-care review; if not stabilising within **4 h**, consider PICU transfer/escalation. Reassess respiratory rate/effort, HR, ",
+    "**Invasive ventilation after intubation:** in previously healthy children start around **6--8 mL/kg ideal body weight** tidal volume and **PEEP 5 cm H2O**, then individualise PEEP/FiO2 and respiratory rate to oxygenation",
+    "**Reassessment overrides clock thresholds:** deterioration requires immediate escalation; the HFNO 2 h review / 4 h transfer checkpoints are not permission to wait. Nasal prongs must not occlude the nares. The RCH room-a"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-cns-infection",
+   "registry_primary_source": "WHO meningitis guideline 2025 + NICE NG240 2024 + RCH/PIC Meningitis and encephalitis current",
+   "registry_status": "green",
+   "bullets": 10,
+   "dose_statements": 6,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Timing: RCH advises antibiotics within **30 min of the decision to treat**; NICE NG240 requires IV antibiotics **within 1 h of hospital arrival**. If LP is contraindicated or delayed >30 min, treat first. A normal CT doe",
+    "Age >=2 months: ceftriaxone **100 mg/kg IV every 24 h, max 4 g**, or cefotaxime **50 mg/kg IV every 6 h, max 2 g**. If pneumococcal resistance is a concern or Gram-positive cocci are seen, add vancomycin using age/renal-",
+    "Age 1--2 months: use a young-infant regimen. RCH lists benzylpenicillin **60 mg/kg IV every 4 h** once >4 weeks plus cefotaxime **50 mg/kg IV every 6 h**; ceftriaxone **100 mg/kg IV every 24 h, max 2 g in this 0--2-month",
+    "Meningococcal disease: give a third-generation cephalosporin immediately; RCH uses ceftriaxone **100 mg/kg IV daily, max 4 g** when >4 weeks. Do not delay for investigations in an unstable child.",
+    "Adjunct dexamethasone: for children >=2 months with presumed bacterial meningitis, RCH uses **0.15 mg/kg IV every 6 h, max 10 mg**, started just before or with the first antibiotic dose. The selected RCH reference durati",
+    "Possible HSV encephalitis: add aciclovir promptly. RCH: <3 months corrected age **20 mg/kg IV every 8 h** (>30 weeks gestation); age 3 months--12 years **500 mg/m2 IV every 8 h** or **20 mg/kg IV every 8 h**; >12 years *"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-dka",
+   "registry_primary_source": "RCH/PIC Diabetic ketoacidosis updated July 2025 + ISPAD DKA/HHS consensus 2022",
+   "registry_status": "green",
+   "bullets": 14,
+   "dose_statements": 11,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Scope: diabetic ketoacidosis in children/adolescents. Do not use the adult DKA/HHS fluid/bicarbonate pathway. Diagnostic triad: glucose >11 mmol/L, venous pH <7.3 or bicarbonate <18 mmol/L, and ketonaemia >=3 mmol/L or u",
+    "Fluids: RCH 2025 starts with 0.9% sodium chloride. In a tachycardic child with delayed central capillary refill, give **10 mL/kg 0.9% sodium chloride over 30 min** and reassess. Rare shock requires cause-directed resusci",
+    "Potassium: use **40 mmol/L KCl** in rehydration fluid when serum K <=5.5 mmol/L and urine output is established; may increase to **60 mmol/L** if required. If K <3.0 mmol/L, replace potassium before insulin. Do not add p",
+    "Begin IV insulin only after **1 h of IV rehydration**. Do **not** give an insulin bolus. RCH: **0.1 units/kg/h** for most children; consider **0.05 units/kg/h** for age <5 y, inter-hospital transfer/limited biochemical m",
+    "Source-supported pump preparations: **1 unit/mL** (50 units in final 50 mL) or **0.1 unit/mL** (50 units in final 500 mL). The calculator reports mL/h for both concentrations; use one clearly labelled concentration and a",
+    "Glucose: when BGL <=15 mmol/L, change to 0.9% sodium chloride with **5% glucose** plus potassium as indicated. If glucose falls <5 mmol/L or is dropping >5 mmol/L/h while acidosis persists, increase glucose to **10%** be",
+    "Hypoglycaemia <4 mmol/L: give **10% glucose 2 mL/kg IV**, repeat if needed, and continue insulin while increasing glucose delivery. If glucose continues to fall despite 10% glucose, step insulin down (for example 0.1 -> ",
+    "Corrected sodium (RCH): **corrected Na = measured Na + 0.4 x (glucose - 5.5)** with glucose in mmol/L. Track direction of corrected sodium and osmolality; discuss corrected Na <125 or >150 mmol/L early.",
+    "Cerebral injury: do not wait for imaging. Elevate head, reduce fluid rate by about one-third and give either **mannitol 20% 0.5 g/kg IV over 20 min** or **3% sodium chloride 3 mL/kg IV over 15 min**; if no response withi",
+    "Transition to subcutaneous insulin only when alert, eating and metabolically stable (pH >7.3, bicarbonate >18 mmol/L); overlap rapid-acting subcutaneous insulin with the IV infusion for **30--60 min**.",
+    "**Monitoring and transition boundary:** measure potassium within 1 h of starting insulin and subsequently at 2--4 h intervals as clinically indicated; continue frequent glucose/neurologic checks. The **30--60 min overlap"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-sepsis",
+   "registry_primary_source": "Surviving Sepsis Campaign pediatric 2026 + NICE NG254 2025",
+   "registry_status": "green",
+   "bullets": 17,
+   "dose_statements": 8,
+   "cited": 3,
+   "pending_evidence_fields": [
+    "Community-acquired sepsis, age >=28 days and <16 years: NICE uses ceftriaxone **80 mg/kg IV once daily, max 4 g**. In infants <3 months add Listeria-active coverage (for example ampicillin/amoxicillin). For children <50 ",
+    "Newborn <28 days with community-acquired sepsis: NICE permits ceftriaxone **50 mg/kg once daily** only when corrected gestational age is >40 weeks and the infant is not receiving IV calcium; otherwise use cefotaxime **50",
+    "**Ceftriaxone source/population reconciliation (2026-11-16):** both `sepsis-community-ceftriaxone` catalog entries now use NG254, age >=28 days and <16 years. Source text and product-specific restrictions are reconciled ",
+    "**Ceftriaxone weight and organ-function gates:** at >=50 kg choose an adult regimen for the actual indication; do not substitute an automatic universal 2 g/4 g choice. CrCl <10 mL/min requires regimen review (label ceili",
+    "**Ceftriaxone calcium/route gates:** no calcium-containing reconstitution or simultaneous administration, including same-line/Y connections; neonatal <=28-day calcium contraindication still includes day 28. Sequential ca"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-hematology-oncology-emergencies",
+   "registry_primary_source": "RCH/PIC Fever and suspected/confirmed neutropenia + Hyperleukocytosis updated Oct 2025 + Sickle cell disease + PCH rasburicase monograph",
+   "registry_status": "green",
+   "bullets": 19,
+   "dose_statements": 10,
+   "cited": 2,
+   "pending_evidence_fields": [
+    "**Febrile neutropenia is a medical emergency.** RCH defines fever as a single temperature >=38.5 °C or >=38.0 °C sustained for 1 h, and neutropenia as ANC <500/mm3 or <1000/mm3 with predicted fall to <500/mm3 within 48 h",
+    "Give the first IV antibiotic **within 30 min when sepsis/systemic compromise is present** and **within 60 min otherwise**. Obtain blood cultures (including CVAD lumens where applicable) before antibiotics only if this do",
+    "RCH clinically stable first-line: piperacillin-tazobactam **100 mg/kg IV every 6 h, max 4 g/dose** (dose refers to piperacillin component). Non-life-threatening penicillin allergy: cefepime **50 mg/kg IV q8h, max 2 g** p",
+    "Immediate/life-threatening beta-lactam allergy: RCH uses ciprofloxacin **10 mg/kg IV q12h, max 400 mg** plus vancomycin **15 mg/kg IV q6h, max 500 mg**, with therapeutic drug monitoring. Local resistance/allergy expertis",
+    "Systemic compromise/sepsis, high-risk cancer treatment or inpatient-onset FN: add amikacin **22.5 mg/kg IV q24h** (or **18 mg/kg if >10 y**), max **1.5 g**, with drug-level/renal monitoring. Do not co-infuse aminoglycosi",
+    "Hyperleukocytosis supportive care (RCH 2025): hyperhydrate at **125 mL/m2/h or about double maintenance** using **0.9% sodium chloride + 5% glucose without added potassium**; monitor FBE/electrolytes/calcium-magnesium-ph",
+    "If red cells are essential in hyperleukocytosis, discuss with oncology and use small aliquots; RCH limits transfusion to about **5--10 mL/kg** to reduce hyperviscosity risk. Rasburicase/allopurinol and cytoreduction are ",
+    "Sickle vaso-occlusive pain: give analgesia promptly; RCH includes morphine **0.05 mg/kg IV per dose** for moderate-severe pain, repeated/titrated using the pediatric pain pathway. Hydration should restore euvolaemia, not"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-drowning-hypothermia",
+   "registry_primary_source": "ERC Paediatric Life Support 2025 drowning/hypothermia + RCH/PIC Drowning current",
+   "registry_status": "green",
+   "bullets": 14,
+   "dose_statements": 2,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Between **30 and 35 °C**, prolong resuscitation-drug intervals: ERC uses adrenaline approximately **every 8 min** and delays the next amiodarone dose similarly. Above 35 °C return to the standard pediatric ALS drug/defib",
+    "**Observation after drowning:** an alert/asymptomatic child does not need routine investigations. Chest X-ray findings correlate poorly with outcome. RCH discharge criteria include observation for **8 h from the drowning"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-foreign-body-emergencies",
+   "registry_primary_source": "RCH/PIC Foreign body ingestion current + Foreign bodies inhaled + ESPGHAN button battery position paper",
+   "registry_status": "green",
+   "bullets": 14,
+   "dose_statements": 2,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "**Button battery ingestion:** obtain urgent imaging to determine location. An **oesophageal button battery requires endoscopic removal within 2 h** because severe/fatal tissue injury can develop rapidly.",
+    "While awaiting definitive removal, RCH advises **honey 10 mL every 10 min up to 6 doses** for a child **>1 year** when an oesophageal button battery was swallowed **within the previous 12 h**. Honey is a mitigation step "
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-hypertensive-emergency",
+   "registry_primary_source": "Perth Children's Hospital Labetalol monograph reviewed Apr 2026 + Hydralazine monograph 2025 + RCH Hypertension current",
+   "registry_status": "green",
+   "bullets": 16,
+   "dose_statements": 8,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "**Rate of reduction:** avoid abrupt normalization. Current PCH labetalol monograph advises a controlled reduction with target **<25% in the first 6--8 h**; RCH current guidance similarly emphasizes gradual staged reducti",
+    "**Labetalol IV, age >=4 weeks:** continuous infusion **0.25--3 mg/kg/h** (PCH maximum initial rate **120 mg/h**), starting at the low end and titrating no more frequently than about every **15 min**. IV bolus **0.2--1 mg",
+    "PCH source concentrations for labetalol infusion: **1 mg/mL** via peripheral IV (30 mg final 30 mL) or **5 mg/mL** via central access (250 mg final 50 mL). Continuous cardiac monitoring is required; check BP/HR **5--10 m",
+    "**Hydralazine IV, age >=4 weeks:** intermittent **0.1--0.2 mg/kg/dose**, maximum **20 mg/dose**, typically every 4--6 h; the 2025 PCH monograph allows titration up to **0.6 mg/kg/dose, max 20 mg** when necessary. Give sl",
+    "PCH hydralazine infusion reference for children <=50 kg: **1--6 micrograms/kg/min, max 300 micrograms/min**; for hypertensive emergency the monograph suggests starting **4--6 micrograms/kg/min** then reducing as tolerate",
+    "**Pump arithmetic (reference only):** labetalol mL/h = dose(mg/kg/h) x weight(kg) / concentration(mg/mL). For an illustrative10kg child,0.25mg/kg/h gives2.5mg/h =2.5mL/h at1mg/mL or0.5mL/h at5mg/mL. These concentrations ",
+    "**Preparation/administration:** the PCH labetalol reference permits NaCl0.9% or glucose5%;30mg in final30mL at1mg/mL and250mg/final50mL at5mg/mL. Its diluted solution has a6h room-temperature stability reference; do not ",
+    "**Hydralazine boundaries:** usual IV daily maximum3mg/kg/day, capped60mg/day; assess renal/hepatic interval adjustments. Its20mg/final50mL infusion uses NaCl0.9%, prepared immediately before use. At400micrograms/mL, mL/h"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-major-trauma",
+   "registry_primary_source": "RCH/PIC Major paediatric trauma primary/secondary/tertiary survey + cervical spine assessment, current 2026",
+   "registry_status": "green",
+   "bullets": 15,
+   "dose_statements": 3,
+   "cited": 1,
+   "pending_evidence_fields": [
+    "If circulation is inadequate and haemorrhage is not yet established, RCH uses **0.9% sodium chloride 10 mL/kg** while reassessing. With ongoing visible bleeding or suspected occult haemorrhage, give packed red cells **10",
+    "**Tertiary survey:** severe trauma should have a documented tertiary survey within **24 h** to reduce missed injuries. RCH defines severe trauma for this purpose as trauma-team activation, PICU admission, or definitive t"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-head-injury",
+   "registry_primary_source": "RCH/PIC Head injury current guideline + pediatric trauma guidance; FDA assay-specific indications; CBI-M2025 and cohort evaluation2026",
+   "registry_status": "green",
+   "bullets": 14,
+   "dose_statements": 2,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Mild head injury with risk factors: observe for up to **4 h after injury** with **30-minutely neurological observations for the first 2 h**, then **hourly** observations. Persistent headache/vomiting, GCS 14 or persisten",
+    "Discharge after observation only when the child has returned to normal consciousness/behaviour for at least 1 h, tolerates oral fluids and has no other reason for admission. Provide concussion advice and graded return to"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-abdominal-surgical-emergencies",
+   "registry_primary_source": "RCH/PIC Intussusception updated Feb 2026 + Acute abdominal pain + Acute scrotal pain Jan 2026 + adolescent gynecology Aug 2025",
+   "registry_status": "green",
+   "bullets": 11,
+   "dose_statements": 1,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "**Testicular torsion:** if suspected or not confidently excluded, obtain **urgent surgical review**. Ultrasound should only be used in selected cases after surgical assessment when it will not delay management. Testicula"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-adrenal-crisis",
+   "registry_primary_source": "RCH/PIC Adrenal crisis and acute adrenal insufficiency current + Starship Stress Steroid Management 2024",
+   "registry_status": "green",
+   "bullets": 9,
+   "dose_statements": 5,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Give stress-dose hydrocortisone immediately. RCH age-based initial IV/IM hydrocortisone sodium succinate: **birth--6 weeks 25 mg; 6 weeks--2 years 25 mg; 3--12 years 50 mg; >12 years 100 mg**.",
+    "Continue hydrocortisone every 6 h after the initial dose: birth--6 weeks **5--10 mg q6h**; 6 weeks--2 years **10 mg q6h**; age 3--6 years **12.5 mg q6h**; age 7--12 years **25 mg q6h**; >12 years **25 mg q6h**. Repeat th",
+    "Shock/moderate-severe dehydration: give **0.9% sodium chloride 10 mL/kg IV**, reassess and repeat only as required to restore circulation. Then replace remaining deficit + maintenance evenly over **24 h** with **0.9% sod",
+    "If a known adrenal-insufficient child is moderately unwell but tolerating oral therapy, RCH uses hydrocortisone about **30 mg/m2/day**; mild illness may use **20 mg/m2/day**. Ongoing vomiting means oral steroid absorptio",
+    "**Regimen identity / monitoring:** follow the child's individualized emergency steroid plan when available; the table above is the selected RCH crisis schedule, not a blend with different BSPED age bands or RCH periopera"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-burns",
+   "registry_primary_source": "RCH/PIC Burns acute management updated April 2026 + NSW ACI Burn fluid resuscitation Feb 2026",
+   "registry_status": "green",
+   "bullets": 12,
+   "dose_statements": 4,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "First aid: cool the burn with **20 min of cool running water within 3 h of injury** when feasible. Remove hot/wet clothing and jewellery. Do not use ice. Prevent hypothermia, especially in infants/young children.",
+    "Modified Parkland reference: **3 mL x weight (kg) x %TBSA** Hartmann over the first 24 h. Give **half in the first 8 h from injury** and the other half over the next 16 h. Maintenance fluid is additional in children usin",
+    "If presentation is delayed during the first 8 h, the remaining first-half volume must be delivered over the time left until hour 8; do not restart a fresh 8-hour clock at hospital arrival. The calculated formula is only ",
+    "Titrate resuscitation every 1--2 h to physiology and urine output rather than blindly following the formula. Target urine output about **1 mL/kg/h** in children. Electrical injury, inhalation injury and delayed resuscita"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-toxicology",
+   "registry_primary_source": "RCH/PIC acute poisoning + activated charcoal + paracetamol + TCA poisoning",
+   "registry_status": "green",
+   "bullets": 10,
+   "dose_statements": 5,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Decontamination: activated charcoal has a **very limited role** in children. RCH recommends toxicologist discussion and use only when ingestion is potentially severe, the child presents early (usually within **1--2 h**) ",
+    "Paracetamol: immediate-release single ingestion requires a timed concentration, typically at **4 h** after tablet ingestion. RCH recommends assessment for acute ingestion **>200 mg/kg or >10 g, whichever is less**. Do no",
+    "Acetylcysteine when indicated: two-stage IV regimen totaling **300 mg/kg**: **200 mg/kg over 4 h** in total crystalloid volume **7 mL/kg, max 500 mL**, then **100 mg/kg over 16 h** in total volume **14 mL/kg, max 1000 mL",
+    "Tricyclic antidepressant poisoning: obtain serial ECGs. If QRS is widened or ventricular arrhythmia occurs, give sodium bicarbonate **2 mmol/kg IV** and repeat as required while targeting alkalinisation around pH 7.5 und",
+    "**Paracetamol exceptions:** do not wait for a level if a potentially toxic ingestion will not be assessed/treated within 8 h. Modified-release, staggered/unknown-time or repeated exposures need their own toxicology pathw"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-acute-asthma",
+   "registry_primary_source": "GINA Strategy Report 2026",
+   "registry_status": "green",
+   "bullets": 14,
+   "dose_statements": 8,
+   "cited": 1,
+   "pending_evidence_fields": [
+    "**Salbutamol/albuterol:** pMDI + spacer is preferred when feasible. For children <=5 years, GINA 2026: **4 or more puffs of 100 micrograms/puff**, one puff at a time, or **2.5 mg nebulized**; in moderate/severe exacerbat",
+    "**Ipratropium:** for moderate/severe exacerbation or poor initial response, GINA 2026 supports **4 puffs of 20 micrograms** by pMDI/spacer with SABA, up to 3 doses about 20--30 min apart in the first hour. The **250 micr",
+    "**Systemic corticosteroid <=5 years:** for moderately severe/severe exacerbation, prednisolone **1--2 mg/kg/day**; maximum **20 mg/day if <2 years** and **30 mg/day if age 2--5 years**, usually **3--5 days**. Alternative",
+    "**Systemic corticosteroid 6--11 years:** prednisone/prednisolone **1--2 mg/kg/day, max 40 mg/day**, usually **3--5 days**; oral dexamethasone **0.3--0.6 mg/kg, max 12 mg**, total 1--2 days.",
+    "**IV magnesium sulfate:** for children **>=2 years** with severe acute asthma and inadequate response after initial therapy, GINA 2026 supports **40--50 mg/kg IV, max 2 g**, by slow infusion over **20--60 min**. It is se",
+    "Escalate for failure to improve within the first hour, oxygen saturation <92%, increasing fatigue, altered consciousness, silent chest, refractory hypoxaemia/hypercapnia or need for SABA more often than every 1--2 h. NIV",
+    "**Anaphylaxis overlap:** give IM adrenaline first when asthma is part of anaphylaxis, then bronchodilators. Review after the last bronchodilator before discharge; sustained improvement and safe caregiver access are requi"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-emergency-medications",
+   "registry_primary_source": "ERC/RCUK Paediatric Life Support 2025 + AHA/AAP PALS 2025 + SSC Pediatric Sepsis 2026 + NICE NG29/CG84 + HSE pediatric status 2025 + SCCM PANDEM 2022 + official product information",
+   "registry_status": "green",
+   "bullets": 23,
+   "dose_statements": 10,
+   "cited": 4,
+   "pending_evidence_fields": [
+    "**Propofol ICU-sedation evidence conflict:** PANDEM 2022 allows short-term continuous propofol (<4 mg/kg/h for <48 h) as a selected PICU strategy, while some European SmPCs prohibit ICU sedation in patients <=16 years. P",
+    "**Pre-arrest bradycardia/poor perfusion:** correct oxygenation/ventilation first. If HR remains **<60/min with poor perfusion despite adequate respiratory support**, start CPR and use adrenaline **10 micrograms/kg IV/IO,",
+    "**Routine maintenance IV fluids (NICE NG29):** use Holliday-Segar daily maintenance: **100 mL/kg/day for the first 10 kg + 50 mL/kg/day for the next 10 kg + 20 mL/kg/day for each kg above 20 kg**; divide by 24 for mL/h. ",
+    "**Gastroenteritis IV deficit reference (NICE CG84):** when IV rehydration is required and hypernatraemia is absent, NICE uses **100 mL/kg deficit replacement if the child required shock boluses** or **50 mL/kg if not sho",
+    "**Discharge/home-use pediatric layer:** condition-specific entries include salbutamol pMDI via spacer after an improving asthma exacerbation, single-dose dexamethasone for severe croup, low-osmolarity ORS 50 mL/kg over 4",
+    "**Worked arithmetic examples are not prescriptions:** 20 kg at 10 micrograms/kg adrenaline = 200 micrograms total; if and only if a verified preparation were 100 micrograms/mL, the arithmetic volume would be 2 mL. A 25 k"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-outpatient-medications",
+   "registry_primary_source": "Royal Children's Hospital pediatric acute pain/urticaria/gastroenteritis/asthma/antimicrobial guidance + GINA 2026 + NICE lower-UTI guidance + current SmPC/product labeling + Pediatric Pharmacy Association obesity dosing principles",
+   "registry_status": "green",
+   "bullets": 16,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "pediatric-iv-fluid-therapy",
+   "registry_primary_source": "NICE NG29 IV fluid therapy + NICE CG84 gastroenteritis + SSC Pediatric Sepsis 2026 + ISPAD DKA 2022 + RCH Dehydration/Hypernatraemia 2026",
+   "registry_status": "green",
+   "bullets": 20,
+   "dose_statements": 16,
+   "cited": 1,
+   "pending_evidence_fields": [
+    "**Fluid types:** for resuscitation use a **glucose-free isotonic crystalloid with sodium 131--154 mmol/L**. Examples include 0.9% sodium chloride and balanced solutions such as Hartmann/lactated Ringer or other balanced ",
+    "**General resuscitation (NICE NG29):** **10 mL/kg IV/IO over <10 min**, then reassess immediately. Use smaller aliquots in cardiac/renal disease. If **40--60 mL/kg** or more is required during initial resuscitation, seek",
+    "**Cardiogenic shock:** fluid is not automatic. If preload responsiveness is plausible and no pulmonary/systemic congestion is present, use a small trial such as **5 mL/kg** with immediate reassessment; prioritize echo/ph",
+    "**Haemorrhagic shock:** control bleeding and move early to blood products/whole blood. Keep crystalloid exposure minimal; the linked pediatric shock pathway uses **no more than 20 mL/kg crystalloid** before blood-product",
+    "**Gastroenteritis without shock:** use low-osmolarity ORS first. NICE CG84 uses **50 mL/kg over 4 h plus maintenance**, given frequently in small amounts; NG administration is appropriate if drinking fails but the gut re",
+    "**Gastroenteritis with shock:** give **0.9% sodium chloride 10 mL/kg rapidly**, reassess, and if still shocked give another **10 mL/kg**. If shock persists after the second rapid infusion, reassess for another cause and ",
+    "**IV rehydration after gastroenteritis, not hypernatraemic:** use an isotonic solution such as **0.9% sodium chloride or 0.9% sodium chloride + 5% glucose**. If shock boluses were required, add **100 mL/kg deficit replac",
+    "**Generic dehydration by estimated percentage:** approximate deficit as **% dehydration x 10 mL/kg** (for example 5% = 50 mL/kg; 10% = 100 mL/kg). RCH guidance advises that when dehydration is >5%, a practical general ap",
+    "**Hypernatraemic dehydration:** after any immediate shock resuscitation, use **0.9% sodium chloride with glucose 5%** initially and replace the water deficit **over 48 h**, plus maintenance and ongoing losses. Target sod",
+    "**Acute symptomatic hyponatraemia during IV therapy (NICE NG29):** consider **2.7% sodium chloride 2 mL/kg, max 100 mL, over 10--15 min**; repeat once if symptoms persist and consider a third bolus after checking sodium ",
+    "**DKA:** use the DKA pathway, not generic dehydration replacement. ISPAD supports **0.9% saline 10--20 mL/kg over 20--30 min** for volume depletion without shock; in the rare child with DKA and shock, **20 mL/kg 0.9% sal",
+    "**Routine maintenance:** Holliday-Segar **100/50/20 mL/kg/day**. Full-maintenance hourly approximation is **4/2/1 mL/kg/h**. NICE recommends isotonic crystalloid for routine maintenance. In many unwell children with non-",
+    "**Worked examples:** 12 kg shock bolus at 10 mL/kg = **120 mL over <10 min**. 18 kg clinical dehydration treated enterally = **900 mL ORS over 4 h plus maintenance**. 25 kg full maintenance = **1,600 mL/day = 66.7 mL/h**",
+    "**Concentration boundary:** the NICE rescue above is specifically **2.7%**. Do not substitute the same mL/kg or the same 100 mL cap of a locally prepared **3%** solution. A 3% order needs an explicitly selected pediatric",
+    "**Resource/condition boundary:** the SSC first-hour volume suggestion assumes intensive-care availability. Without it, sepsis without hypotension does not receive routine bolus therapy; hypotensive septic shock has the s"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-electrolyte-emergencies",
+   "registry_primary_source": "RCH pediatric hyperkalaemia/hypokalaemia/hypomagnesaemia guidelines + NICE NG29 sodium emergencies + Calcium Gluconate 10% SmPC + RCH hypoglycaemia",
+   "registry_status": "green",
+   "bullets": 13,
+   "dose_statements": 9,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "**Membrane stabilization in life-threatening hyperkalaemia/ECG change:** calcium gluconate 10% **0.68 mL/kg (0.15 mmol/kg), max 30 mL** IV/IO; or calcium chloride 10% **0.2 mL/kg (0.14 mmol/kg), max 10 mL**. Give over **",
+    "**Shift potassium intracellularly:** severe hyperkalaemia: glucose 10% **5 mL/kg IV** (the RCH bolus specifies **if no hyponatraemia**) plus short-acting insulin **0.1 unit/kg IV, max 10 units**, given together; monitor ",
+    "**Hypokalaemia:** oral/enteral replacement is preferred when safe. Acute oral KCl **1--2 mmol/kg/dose, max 20 mmol/dose**; recheck before repeating, with a usual ceiling **5 mmol/kg/day, max 50 mmol/day** in the cited pe",
+    "**IV potassium is high-risk:** use an infusion pump and ECG monitoring when indicated. General ward: **0.2 mmol/kg/h for 3 h, max 10 mmol/h**. Critical care: **0.4 mmol/kg/h for 1--2 h, max 20 mmol/h**, usually requiring",
+    "**Hypomagnesaemia:** mild/asymptomatic -> oral/enteral magnesium where possible. RCH pediatric guidance: **0.1--0.2 mmol/kg PO three times daily**, increasing if needed/tolerated; severe symptomatic cases -> IV magnesium",
+    "**Acute symptomatic hypocalcaemia (>28 days):** calcium gluconate 10% **0.3--0.6 mL/kg IV (0.07--0.13 mmol calcium/kg) over 5--10 min** with ECG monitoring. For a simple emergency reference, **0.5 mL/kg = about 0.11 mmol",
+    "**Hypernatraemia:** route to `pediatric-iv-fluid-therapy`. Moderate hypernatraemic water deficit is typically corrected with 0.9% sodium chloride + glucose 5% over **48 h**, targeting sodium fall **<=0.5 mmol/L/h and <=1",
+    "**Acute symptomatic hyponatraemia:** NICE pediatric IV-fluid guidance supports **2.7% sodium chloride 2 mL/kg, max 100 mL, over 10--15 min**; repeat once if symptoms persist and consider a third bolus after checking sodi",
+    "**Severe hypoglycaemia:** if enteral correction is unsafe/impossible, glucose 10% **2 mL/kg IV/IO**; recheck promptly and follow with slow-release carbohydrate or glucose-containing maintenance fluid while treating the c"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-blood-transfusion-major-hemorrhage",
+   "registry_primary_source": "ERC/RCUK Paediatric Life Support 2025 + RCH Blood Product Prescription + RCH Trauma Primary Survey",
+   "registry_status": "green",
+   "bullets": 16,
+   "dose_statements": 9,
+   "cited": 3,
+   "pending_evidence_fields": [
+    "**Initial trauma blood:** RCH trauma guidance uses packed red cells **10 mL/kg** when there is ongoing visible bleeding or suspected occult bleeding with inadequate circulation. Treat this as an early trauma reference, n",
+    "**Red cells outside uncontrolled critical bleeding:** for a non-bleeding child **<20 kg**, RCH uses: `RBC volume (mL) = weight (kg) x 0.5 x desired Hb rise (g/L)`, with a usual maximum Hb increment of **20 g/L**. Typical",
+    "**Platelets:** for children **<15 kg**, **10 mL/kg**. For >15 kg, RCH generally uses one platelet unit. Typical non-critical rate **10--20 mL/kg/h**. Platelet thresholds depend on bleeding severity: approximately **30 x1",
+    "**Fresh frozen plasma:** **10--20 mL/kg** when there is clinically significant bleeding with coagulopathy or another supported indication. Typical non-critical rate **10--20 mL/kg/h**. Do not give FFP merely to correct a",
+    "**Cryoprecipitate:** **5--10 mL/kg**. Use in active bleeding/major haemorrhage when fibrinogen is **<1.5 g/L** or there is hyperfibrinolysis; typical non-critical rate **10--20 mL/kg/h**.",
+    "**Worked examples:** 12 kg trauma patient -> initial RBC reference **120 mL**. Stable 10 kg child with Hb 60 g/L and desired Hb 80 g/L -> `10 x 0.5 x 20 = 100 mL RBC`; at 5 mL/kg/h = **50 mL/h**, about 2 h. A 12 kg child"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "febrile-infant-0-90-days",
+   "registry_primary_source": "CPS well-appearing febrile infants≤90days",
+   "registry_status": "green",
+   "bullets": 7,
+   "dose_statements": 4,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Scope: infant ≤90 days with documented rectal temperature ≥38.0 °C at home or in care, or temperature <36.0 °C/ill appearance. This pathway is for a previously healthy, term, well-appearing infant only; prematurity, sign",
+    "Selected CPS 2026 pathway, 0–28 days: obtain blood count/differential, inflammatory markers, blood culture, urinalysis and urine culture in all febrile infants. Hospital observation is required even when a validated stra",
+    "29–60 days: use a validated algorithm (e.g., PECARN or Step-by-Step) with urinalysis, urine culture, blood culture and inflammatory markers. LP, antibiotics and admission are guided by clinical status and marker risk; a ",
+    "61–90 days: at minimum urine evaluation/culture; consider applying a validated 29–60-day pathway, with close follow-up if managed as outpatient. Ensure reassessment within 24–48 h and reliable caregiver access."
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "bronchiolitis",
+   "registry_primary_source": "NICE NG9 bronchiolitis; Australasian Bronchiolitis Guideline/PREDICT; DGS Norma016/2012 bronchiolitis",
+   "registry_status": "green",
+   "bullets": 7,
+   "dose_statements": 1,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "For hospital discharge, selected NICE NG9 criteria require clinical stability, adequate oral fluids and room-air SpO2 **over 90% at age ≥6 weeks without underlying disease**, or **over 92% if <6 weeks/underlying disease*"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "croup",
+   "registry_primary_source": "RCH croup clinical practice guideline; CPS acute management of croup",
+   "registry_status": "green",
+   "bullets": 5,
+   "dose_statements": 3,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Selected RCH severity-based approach: barking cough alone without stridor need not receive a steroid. If mild with stridor/risk factors, or moderate disease, use one oral dexamethasone dose **0.15 mg/kg**; severe/life-th",
+    "Reassess response and observe at least 3 h after nebulized epinephrine; discharge only if stridor/retractions do not recur, child drinks, no oxygen need, and caregivers have return precautions. Admit/escalate for persist",
+    "Observe at least 3 h after the **last** nebulized epinephrine dose, longer with recurrent symptoms, overnight presentation, risk factors or difficult return access. Confirm drug mass and verified oral/injectable/nebulize"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-dehydration-shock",
+   "registry_primary_source": "NICE NG254 suspected sepsis under16; NICE NG29 IV fluids in children/young people",
+   "registry_status": "green",
+   "bullets": 7,
+   "dose_statements": 2,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Shock/poor perfusion: first classify likely cause; suspected cardiogenic shock is not a routine fluid-bolus pathway. ABC, monitor, obtain IV/IO access, glucose and cause-directed tests, senior pediatric support. Give glu",
+    "The selected **10 mL/kg, maximum 250 mL** septic bolus applies to the under 16 non-neonatal sepsis context; neonatal resuscitation uses its own age-specific plan. NICE NG29 retains **10–20 mL/kg** for term neonates, so t"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-shock",
+   "registry_primary_source": "European Resuscitation Council 2025 Paediatric Life Support; Resuscitation Council UK 2025 Paediatric Life Support",
+   "registry_status": "green",
+   "bullets": 10,
+   "dose_statements": 5,
+   "cited": 4,
+   "pending_evidence_fields": [
+    "**Haemorrhagic shock:** control bleeding, activate the local major-haemorrhage protocol, minimize crystalloids (**max 20 mL/kg**) and give blood products/whole blood as soon as available. Do not use a crystalloid-only st"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-arrhythmias",
+   "registry_primary_source": "RCUK pediatric emergency algorithms/resources; ERC pediatric life support detailed guideline; RCUK pediatric life support basic/advanced",
+   "registry_status": "green",
+   "bullets": 8,
+   "dose_statements": 4,
+   "cited": 2,
+   "pending_evidence_fields": [
+    "**Bradycardia with poor perfusion:** optimize oxygenation/ventilation first. If the child remains bradycardic with poor perfusion and HR **<60/min despite adequate respiratory support**, start chest compressions. Once CP",
+    "**Unstable/decompensated tachyarrhythmia:** perform synchronized cardioversion without delay. Start at **1 J/kg** (ERC text permits 1--2 J/kg), then double the energy with each subsequent attempt up to **4 J/kg**. Use ap"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-cardiac-arrest",
+   "registry_primary_source": "ERC pediatric life support detailed guideline; RCUK pediatric life support basic/advanced; RCUK pediatric emergency algorithms/resources",
+   "registry_status": "green",
+   "bullets": 11,
+   "dose_statements": 5,
+   "cited": 3,
+   "pending_evidence_fields": [
+    "**Non-shockable arrest:** obtain IV/IO access and give adrenaline **10 micrograms/kg IV/IO (max 1 mg) as soon as possible**, then repeat **every 4 min** (every other 2-min cycle) unless guided by invasive haemodynamics.",
+    "**After the 3rd shock:** give adrenaline **10 micrograms/kg (max 1 mg)** plus amiodarone **5 mg/kg (max 300 mg)** IV/IO. **After the 5th shock:** give another adrenaline dose plus amiodarone **5 mg/kg (max 150 mg)**. Lid"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "pediatric-status-epilepticus",
+   "registry_primary_source": "HSE National Clinical Guideline pediatric status epilepticus; ERC pediatric life support detailed guideline; RCUK pediatric emergency algorithms/resources",
+   "registry_status": "green",
+   "bullets": 14,
+   "dose_statements": 9,
+   "cited": 1,
+   "pending_evidence_fields": [
+    "Convulsive status: generalized convulsion >=5 min or recurrent seizures without recovery. Time seizure; ABC, lateral position/suction, oxygen/continuous SpO2 and cardiorespiratory monitoring, bedside glucose, temperature",
+    "**HSE 2025 glucose gate:** if bedside glucose is **<2.6 mmol/L**, give **10% glucose 3 mL/kg** and recheck glucose in **10 min**, while continuing seizure management.",
+    "buccal midazolam **0.3 mg/kg**; HSE dose bands: 1--3 months 0.3 mg/kg (max 2.5 mg), 3--11 months 2.5 mg, 1--4 y 5 mg, 5--9 y 7.5 mg, 10--17 y 10 mg;",
+    "IV lorazepam **0.1 mg/kg (max 4 mg)**, diluted with an equal volume of 0.9% sodium chloride and given slowly;",
+    "rectal diazepam **0.5 mg/kg (max 20 mg)** when buccal/IV routes are unavailable, using the local formulation/dose bands.",
+    "If seizure persists after 2 benzodiazepine doses / around **15 min from onset**, urgently involve senior pediatrics, anesthesia/PICU and give IV levetiracetam **40 mg/kg (max 3 g)**, diluted to **50 mg/mL** and infused o",
+    "Ongoing seizure after levetiracetam: HSE 2025 next step is IV phenytoin **20 mg/kg (max 2 g)** using a large vein with continuous ECG monitoring because of arrhythmia/extravasation risk; then phenobarbital **20 mg/kg (ma",
+    "**Consultant-neurology alternatives in HSE 2025:** lacosamide **10 mg/kg** may be used after specialist discussion; sodium valproate **20 mg/kg IV (max 3 g)** is another option. Avoid valproate in hepatic dysfunction, me"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "trauma-major-hemorrhage",
+   "registry_primary_source": "European trauma sixth edition2023; DGS011/2013 updated2017",
+   "registry_status": "green",
+   "bullets": 13,
+   "dose_statements": 3,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "**Tranexamic acid:** in a trauma patient who is bleeding or at risk of significant bleeding, give as soon as possible and within 3 hours of injury: **1 g IV over 10 min, followed by 1 g IV over 8 h**. Do not substitute t",
+    "**Fibrinogen:** treat major bleeding with hypofibrinogenaemia when Clauss fibrinogen is **<=1.5 g/L** or VEM shows functional fibrinogen deficit. The 2023 European guideline suggests an initial **3--4 g fibrinogen concen",
+    "**Calcium:** monitor ionised calcium during major trauma/massive transfusion and maintain it in the normal range (approximately **1.1--1.3 mmol/L**). Correct hypocalcaemia promptly; the European guideline prefers calcium"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "major-burns",
+   "registry_primary_source": "ABA Burn Shock Resuscitation guideline and burn referral guidance",
+   "registry_status": "green",
+   "bullets": 9,
+   "dose_statements": 3,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "For adults with at least 20% TBSA burns, the ABA 2024 guideline recommends an initial estimate of 2 mL/kg/%TBSA over the first 24 hours. Use lactated Ringer's/balanced crystalloid and the burn-center protocol. In a modif",
+    "Example only: 80 kg, 30% TBSA, immediately after injury: 2 x 80 x 30 = 4,800 mL/24 h; 2,400/8 = 300 mL/h initially and 2,400/16 = 150 mL/h subsequently, subject to hourly titration. This is an initial estimate, not a fix",
+    "Monitor hourly urine output (usual adult target about 0.5 mL/kg/h), perfusion, lactate trend, renal function, electrolytes and cumulative balance. Check catheter patency and other causes of oliguria before escalating flu"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "smoke-inhalation-toxic-injury",
+   "registry_primary_source": "CDC CO guidance reviewed2026-08-21; current EMA Cyanokit SmPC; ABA referral guidance",
+   "registry_status": "green",
+   "bullets": 8,
+   "dose_statements": 3,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Suspect severe cyanide toxicity after enclosed-space smoke with altered consciousness, shock or marked lactate elevation; lactate at least 10 mmol/L supports suspicion in smoke exposure but is nonspecific and is not requ",
+    "Adult hydroxocobalamin: 5 g IV, prepared to a total of 200 mL with sodium chloride 0.9% as specified by the verified presentation (25 mg/mL; either one 5 g vial or two 2.5 g vials with their corresponding reconstitution ",
+    "Do not administer hydroxocobalamin routinely to every smoke-exposed patient. Monitor BP and allergy; EMA advises renal-function monitoring through 7 days after administration; anticipate red discoloration, laboratory int"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "obstetric-emergencies",
+   "registry_primary_source": "ACOG PB2222020 and emergency algorithms; ACOG checklist reproduced2025; NICE NG133 comparison",
+   "registry_status": "green",
+   "bullets": 9,
+   "dose_statements": 4,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "**Acute severe hypertension:** ACOG continues to define severe-range BP as **SBP >=160 mm Hg and/or DBP >=110 mm Hg**. If persistent (about **15 min**), treat urgently; established guidance targets treatment within 30--6",
+    "First-line emergency options remain pregnancy-specific: IV labetalol **20 mg over 2 min**, then 40 mg after 10 min and 80 mg after another 10 min if still severe. This sequence totals 140 mg; if still severe, reassess an",
+    "**Eclampsia/seizure prophylaxis:** magnesium sulfate is first-line. A common IV regimen supported by major obstetric guidance is **4--6 g IV loading over ~20--30 min**, followed by **1--2 g/h** maintenance; local protoco",
+    "Monitor respiration, deep-tendon reflexes, urine output and renal function during magnesium therapy. With clinically significant magnesium toxicity/respiratory depression, stop magnesium, support ventilation and give **c"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "hypertensive-emergencies",
+   "registry_primary_source": "AHA/ACC BP2025 section6.2; ESC hypertension2024; syndrome-specific guidance",
+   "registry_status": "green",
+   "bullets": 3,
+   "dose_statements": 1,
+   "cited": 1,
+   "pending_evidence_fields": [],
+   "field_support": "all_cited_in_bullet"
+  },
+  {
+   "module_id": "iv-antihypertensive-selection",
+   "registry_primary_source": "2024 ESC hypertension guideline plus syndrome-specific ACC/AHA, AHA/ASA and ACOG guidance and current product labels",
+   "registry_status": "green",
+   "bullets": 10,
+   "dose_statements": 3,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "**Labetalol** is a practical alternative for many neurologic hypertensive emergencies when bradycardia, high-grade AV block, decompensated systolic failure and active bronchospasm are absent. Give 20 mg IV slowly over 2 ",
+    "**Clevidipine** is a short-acting arterial alternative when available. Use the ready-to-use 0.5 mg/mL lipid emulsion without dilution: 1 mg/h = 2 mL/h and 2 mg/h = 4 mL/h. The product label permits initial doubling at 90",
+    "**Hypertensive pulmonary edema or ACS:** a titratable nitrate is usually more syndrome-concordant than nicardipine. If a pharmacy-approved concentration is 20 mg/100 mL or 40 mg/200 mL = 200 micrograms/mL, 5 micrograms/m"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "acute-respiratory-failure",
+   "registry_primary_source": "ATS NIRS guideline2026; ERS HFNC2022; ERS/ATS NIV2017",
+   "registry_status": "green",
+   "bullets": 9,
+   "dose_statements": 1,
+   "cited": 1,
+   "pending_evidence_fields": [],
+   "field_support": "all_cited_in_bullet"
+  },
+  {
+   "module_id": "acute-severe-asthma",
+   "registry_primary_source": "GINA2026 Strategy, acute-care Box9-6 p186 and treatmentpp185-188",
+   "registry_status": "green",
+   "bullets": 9,
+   "dose_statements": 4,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Use the GINA 2026 acute-care severity branches (Box 9-6): for severe presentation, salbutamol 6--10 puffs of 100 micrograms by pMDI/spacer, one puff at a time, or 5 mg nebulized; for moderate presentation, 4--6 puffs or ",
+    "Add ipratropium with the initial salbutamol cycles in moderate/severe presentations: GINA 2026 Box 9-6 uses 4 puffs of 20 micrograms via spacer or 0.25 mg nebulized, up to three cycles 20--30 minutes apart. Reassess rath",
+    "Give systemic corticosteroid early: prednisolone/prednisone 40--50 mg PO once daily for 5--7 days in most adults; if oral treatment is not possible, use an equivalent IV dose according to formulary. Higher IV doses are n",
+    "For severe obstruction with inadequate initial response, give magnesium sulfate 2 g IV over 20 minutes. Example: 2 g diluted to 100 mL = 20 mg/mL, run at 300 mL/h for 20 minutes; this is a timed intermittent infusion, no"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "copd-exacerbation",
+   "registry_primary_source": "GOLD2026 v1.3, official current download and chapter4",
+   "registry_status": "green",
+   "bullets": 8,
+   "dose_statements": 4,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Start a short-acting beta2-agonist with or without a short-acting anticholinergic. GOLD 2026 advises against routine high SABA doses: one nebulized dose hourly for 2--3 doses, or 1--2 puffs by pMDI/spacer hourly for 2--3",
+    "Give prednisone/prednisolone 40 mg PO once daily for 5 days; no taper is usually needed for this short course unless the patient is chronically steroid-dependent or at risk of adrenal suppression. If oral therapy is impo",
+    "Give antibiotics when increased sputum purulence accompanies at least one of increased dyspnea, fever or sputum volume; also consider prior positive exacerbation sputum culture and invasive/noninvasive mechanical ventila",
+    "Use bilevel NIV early for persistent acute or acute-on-chronic hypercapnic respiratory acidosis (generally pH at most 7.35 with elevated PaCO2) despite initial treatment, unless there is an immediate airway indication or"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "life-threatening-hemoptysis",
+   "registry_primary_source": "SCII consensus2023; CIRSE BAE standards2022 (current official listing checked2026-11-13)",
+   "registry_status": "green",
+   "bullets": 9,
+   "dose_statements": 1,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Nebulized tranexamic acid may be considered only as an adjunct/bridge in selected non-catastrophic or temporarily controlled bleeding; a commonly studied regimen is 500 mg in 5 mL nebulized every 8 hours. Evidence in act"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "oxygen-therapy-emergency",
+   "registry_primary_source": "British Thoracic Society emergency oxygen guidance; Resuscitation Council UK ABCDE and adult emergency handbook; device-specific NHS oxygen policies",
+   "registry_status": "green",
+   "bullets": 7,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "high-flow-nasal-oxygen",
+   "registry_primary_source": "ERS clinical practice guideline for HFNC in acute respiratory failure; Roca multicenter ROX validation study",
+   "registry_status": "green",
+   "bullets": 6,
+   "dose_statements": 2,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Calculate ROX only from a reliable SpO2, set HFNO FiO2 as a fraction, and simultaneous respiratory rate: `ROX = (SpO2 / FiO2) / respiratory rate`. Use `scripts/respiratory_support.py` for serial calculations. Record base",
+    "Treat published ROX cutoffs as context-limited signals from adults with pneumonia, not universal intubation thresholds. In the original validation cohort, ROX at least 4.88 at 2, 6 or 12 hours was associated with lower i"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "noninvasive-ventilation",
+   "registry_primary_source": "ATS noninvasive respiratory support guideline; ERS/ATS NIV guideline; BTS/ICS acute hypercapnic respiratory failure guideline; NHS GGC NIV protocol in COPD",
+   "registry_status": "green",
+   "bullets": 11,
+   "dose_statements": 2,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "**Starting reference, acute hypercapnia:** IPAP 10--15 cmH2O and EPAP 4 cmH2O, then increase effective pressure support over the first 10--30 min according to ventilation, work of breathing, leak, synchrony and tolerance",
+    "Target SpO2 **88--92%** in acute hypercapnic failure unless an individualized target is documented. Initially use continuous SpO2/ECG and frequent BP, respiratory-rate, consciousness and work-of-breathing assessment. Rep"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "tension-pneumothorax",
+   "registry_primary_source": "Resuscitation Council UK 2025 guidance and BTS Pleural Disease/Procedures guidance 2023",
+   "registry_status": "green",
+   "bullets": 6,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "observation-discharge",
+   "registry_primary_source": "ACEP emergency department observation services policy; JACEP Open observation units interim practice update and policy review; Joint Commission closed-loop communication of test results",
+   "registry_status": "green",
+   "bullets": 6,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "status-epilepticus",
+   "registry_primary_source": "NICE NG217 Jan2025; ACEP2024; AES2016; ESETT2019",
+   "registry_status": "green",
+   "bullets": 14,
+   "dose_statements": 5,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "**First-line benzodiazepine — give a full effective dose promptly, not repeated small fractions.** If IV access and resuscitation facilities are available: lorazepam **0.1 mg/kg IV (max 4 mg)**, may repeat once if seizur",
+    "levetiracetam **60 mg/kg IV, max 4,500 mg**;",
+    "fosphenytoin **20 mg PE/kg IV, max 1,500 mg PE**;",
+    "sodium valproate **40 mg/kg IV, max 3,000 mg**.",
+    "**Reviewed adult phenytoin alternative (owner acceptance reconfirmed 2026-11-16):** when selected instead of fosphenytoin for ongoing convulsive status after an adequate benzodiazepine, the initial loading reference is *"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "altered-consciousness",
+   "registry_primary_source": "ACR Altered Mental Status, Coma, Delirium and Psychosis; AHA adult and pediatric special circumstances of resuscitation; ASAM glucose/thiamine timing",
+   "registry_status": "green",
+   "bullets": 7,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "headache-sah",
+   "registry_primary_source": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
+   "registry_status": "green",
+   "bullets": 5,
+   "dose_statements": 1,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Use a validated SAH pathway and document time from onset to CT. In a neurologically intact patient scanned within 6 hours, a technically adequate modern noncontrast CT interpreted by an appropriately experienced reader m"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "cns-infection",
+   "registry_primary_source": "WHO guidelines on meningitis diagnosis, treatment and care plus encephalitis guidance",
+   "registry_status": "green",
+   "bullets": 4,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "traumatic-intracranial-mass-effect",
+   "registry_primary_source": "ACS Best Practices Guidelines in the Management of TBI; BTF surgical management of TBI; BTF severe TBI; NICE NG232; ACEP adult mild TBI policy; ENLS Pharmacotherapy; ENLS Intracranial Hypertension and Herniation; CIMA nicardipine product60975; FDA assay-specific indications; CBI-M2025 and cohort evaluation2026",
+   "registry_status": "green",
+   "bullets": 23,
+   "dose_statements": 12,
+   "cited": 1,
+   "pending_evidence_fields": [
+    "**Upstream adult mild-TBI assessment / biomarkers:** this section also covers initial adult head-injury triage; the mass-effect emergency pathway below remains immediate. GFAP/UCH-L1 is an adjunct only in selected patien",
+    "**No automatic CT avoidance or discharge:** a negative result cannot cancel urgent CT, clinical deterioration, focal findings, fracture signs, an unreliable examination or the accepted Horta/anticoagulation pathway. A po",
+    "**Hospital da Horta local pathway (TCE protocol supplied 02/10/2026):** begin with ABCDE stabilization, trauma history/comorbidity review and complete examination. Avoid hypoxaemia (local card: SpO2 <94% or PaO2 <60 mmHg",
+    "**Local Horta mild-TBI CT routing:** GCS 15 asymptomatic with no listed risk factor -> discharge pathway with competent adult observation >=24 h and written alarm symptoms. GCS 15 symptomatic without listed risk factors ",
+    "**Local Horta anticoagulation exception:** for an anticoagulated patient with GCS 15 and a normal initial head CT, the card specifies ED surveillance for >=12 h rather than automatic ward admission.",
+    "**Blood-pressure boundary:** the local card says avoid SBP <90 mmHg. For severe TBI, Brain Trauma Foundation supports higher age-stratified lower safety bounds: SBP >=100 mmHg for ages 50--69 and >=110 mmHg for ages 15--",
+    "If ICP is monitored, individualize cerebral perfusion pressure, commonly within 60--70 mmHg. Treat ICP >22 mmHg when appropriate in severe TBI because values above this threshold are associated with increased mortality.",
+    "**Conditional antihypertensive example, not routine TBI treatment:** if a neurocritical-care specialist judges controlled lowering necessary, use explicit cerebral-perfusion/BP safety limits. For the verified CIMA nicard",
+    "For adult clinical herniation or acute ICP crisis, ENLS 6.0 lists 3% sodium chloride 5 mL/kg IV over 5--20 minutes. Show the weight calculation and order it as a bolus volume plus administration time, not as a continuous",
+    "**NICE adult CT comparison (age >=16):** scan within 1 h for initial GCS <=12, GCS <15 at 2 h, suspected open/depressed or basal skull fracture, post-traumatic seizure, focal deficit or more than one vomiting episode. Wi",
+    "Consider short antiseizure prophylaxis for selected high-risk moderate/severe TBI with the receiving team; when used, generally limit it to <=7 days unless an actual seizure or another indication requires treatment. Do n"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "acute-spinal-cord-compression",
+   "registry_primary_source": "NICE NG234 spinal metastases/MSCC plus 2024 acute traumatic spinal cord injury hemodynamic guideline",
+   "registry_status": "green",
+   "bullets": 8,
+   "dose_statements": 3,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Distinguish the likely mechanism because immediate treatment differs: trauma/instability, malignant spinal cord compression, epidural abscess, epidural hematoma, acute disc/degenerative compression or vascular disease. O",
+    "With neurologic signs or symptoms of malignant spinal cord compression, give dexamethasone 16 mg PO or equivalent parenteral dose as soon as possible, then continue 16 mg/day while awaiting surgery or radiotherapy and ta",
+    "In acute traumatic spinal cord injury, avoid hypotension and hypoxemia. Current guideline suggestions use a MAP lower limit of 75--80 mm Hg while avoiding active augmentation beyond an upper limit of 90--95 mm Hg for 3--"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "cauda-equina-conus-emergency",
+   "registry_primary_source": "UK National Suspected Cauda Equina Syndrome Pathway",
+   "registry_status": "green",
+   "bullets": 6,
+   "dose_statements": 2,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Document lower-limb power/reflexes/sensation, perineal sensation and sacral function as clinically appropriate. Measure and record pre-void and post-void residual (PVR) when this does not delay MRI; catheterize retention",
+    "Request emergency MRI of the lumbosacral spine as soon as possible. The 2026 UK national pathway target is certainly within 4 hours of the radiology request; use the faster local emergency standard when available. Clinic"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "upper-gi-bleeding",
+   "registry_primary_source": "ESGE peptic ulcer2026; Baveno VIII2026 focused bleeding update; ACG-CAG2022 antithrombotics",
+   "registry_status": "green",
+   "bullets": 11,
+   "dose_statements": 6,
+   "cited": 4,
+   "pending_evidence_fields": [
+    "Suspected variceal bleed/cirrhosis: start vasoactive therapy (terlipressin, octreotide or somatostatin) at presentation and continue up to 5 days per specialist/local regimen; give antibiotic prophylaxis promptly (ESGE: ",
+    "**Baveno VIII2026 focused update:** variceal therapy is distinct from nonvariceal ulcer care. Start vasoactive treatment promptly for suspected variceal bleeding, generally2--5days or until indicated TIPS; selected short"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "lower-gi-bleeding",
+   "registry_primary_source": "ESGE LGIB2021; ESGE capsule2022; ACG LGIB2023; ACG-CAG2022",
+   "registry_status": "green",
+   "bullets": 10,
+   "dose_statements": 4,
+   "cited": 1,
+   "pending_evidence_fields": [
+    "In stable adults without cardiovascular disease, use a restrictive transfusion threshold around 7 g/dL. Individualize for cardiovascular ischemia or major ongoing hemorrhage; an initially normal hemoglobin does not exclu",
+    "Once stabilized, most hospitalized patients can undergo nonurgent colonoscopy after appropriate preparation; routine colonoscopy within 24 hours has not improved major outcomes. Uncontrolled bleeding needs escalation, no",
+    "If high-quality upper endoscopy and colonoscopy do not identify the source, assess whether either exam was incomplete or outdated; repeat/second-look endoscopy only when clinically indicated, not routinely. With overt su"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "acute-mesenteric-ischemia",
+   "registry_primary_source": "ESVS mesenteric/renal arteries and veins2025; WSES2022",
+   "registry_status": "green",
+   "bullets": 9,
+   "dose_statements": 1,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Neither ESVS 2025 nor WSES 2022 provides a universal UFH loading dose, infusion rate or monitoring nomogram for this emergency pathway. Use the institution's therapeutic weight-based protocol, actual patient weight, base"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "acute-abdomen",
+   "registry_primary_source": "ACR Acute Nonlocalized Abdominal Pain; ACR Right Upper Quadrant Pain; ACR Acute Pelvic Pain in the Reproductive Age Group; WSES Jerusalem appendicitis guideline; WSES Bologna adhesive small bowel obstruction guideline",
+   "registry_status": "green",
+   "bullets": 8,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "abdominal-aortic-aneurysm",
+   "registry_primary_source": "European Society for Vascular Surgery abdominal aorto-iliac aneurysm guideline",
+   "registry_status": "green",
+   "bullets": 6,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "urologic-emergencies",
+   "registry_primary_source": "EAU guidelines",
+   "registry_status": "green",
+   "bullets": 3,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "endocrine-metabolic",
+   "registry_primary_source": "Society for Endocrinology adrenal crisis guidance; JBDS-IP hospital hypoglycemia in adults with diabetes; Society for Endocrinology emergency pituitary apoplexy guidance; European Journal of Endocrinology pituitary apoplexy update",
+   "registry_status": "green",
+   "bullets": 6,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "adrenal-crisis",
+   "registry_primary_source": "Society for Endocrinology adrenal crisis guidance",
+   "registry_status": "green",
+   "bullets": 4,
+   "dose_statements": 1,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Adult treatment: hydrocortisone 100 mg IV immediately (IM if IV access is delayed), then 200 mg over 24 hours or 50 mg IV/IM every 6 hours. If pharmacy confirms the product/diluent and stability, 200 mg to a final 100 mL"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "thyroid-storm",
+   "registry_primary_source": "ETA/BTA/SfE/WEDS joint consensus2026; ATA2016 comparison",
+   "registry_status": "green",
+   "bullets": 6,
+   "dose_statements": 4,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Control hormone synthesis when due to hyperfunction: ATA adult reference regimens are propylthiouracil 500--1,000 mg enteral loading then 250 mg every 4 hours, OR methimazole/thiamazole 60--80 mg/day in divided enteral d",
+    "Both ATA 2016 and the 2026 joint thyroid-storm consensus specify iodine at least 1 hour after the thionamide. Verify iodine concentration and formulation before converting to drops; products are not interchangeable. Othe",
+    "Give stress-dose glucocorticoid using one verified storm protocol. The 2026 ETA/BTA/Society for Endocrinology/Welsh Endocrine and Diabetes Society consensus proposes hydrocortisone 100 mg IV once, then 50 mg IV every 6 h",
+    "If significant hepatic dysfunction is present (e.g. transaminases around >3 times the upper limit of normal or rising bilirubin), the 2026 consensus favours considering methimazole/carbimazole over PTU because of PTU hep"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "myxedema-coma",
+   "registry_primary_source": "ETA/BTA/SfE/WEDS joint consensus2026; ATA2014 comparison",
+   "registry_status": "green",
+   "bullets": 6,
+   "dose_statements": 2,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Give empiric stress-dose hydrocortisone BEFORE thyroid hormone while adrenal insufficiency is being excluded; the adrenal-crisis module supplies 100 mg IV followed by 200 mg/24 h or 50 mg every 6 hours. Reconcile ongoing",
+    "The 2026 ETA/BTA/Society for Endocrinology/Welsh Endocrine and Diabetes Society joint consensus supports IV levothyroxine loading at 200–400 micrograms, reducing the dose in older/smaller patients and those with ischaemi"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "diabetic-ketoacidosis-hhs",
+   "registry_primary_source": "ADA Standards2026 section16; joint adult hyperglycemic crises consensus2024",
+   "registry_status": "green",
+   "bullets": 13,
+   "dose_statements": 11,
+   "cited": 1,
+   "pending_evidence_fields": [
+    "Diagnose adult DKA only when all three domains are present: diabetes/history or glucose at least 200 mg/dL (11.1 mmol/L), ketosis with beta-hydroxybutyrate at least 3.0 mmol/L or urine ketones at least 2+, and metabolic ",
+    "Diagnose HHS only when all four domains are present: glucose at least 600 mg/dL (33.3 mmol/L), effective osmolality above 300 mOsm/kg or total calculated osmolality above 320 mOsm/kg, beta-hydroxybutyrate below 3.0 mmol/",
+    "Restore perfusion first. In adults without cardiac or renal compromise, give isotonic saline or a balanced crystalloid at 500--1000 mL/h for the first 2--4 hours, then individualize by hemodynamics, sodium, osmolality an",
+    "Check potassium before insulin. If potassium is below 3.5 mmol/L, replace potassium at 10 mmol/h and delay insulin until potassium is above 3.5 mmol/L. One conditional reference preparation is potassium chloride 20 mmol ",
+    "For DKA or mixed DKA/HHS, use soluble/regular insulin IV at 0.1 units/kg/h after the potassium safety gate. A practical pump preparation is 100 units in a final volume of 100 mL compatible 0.9% saline = 1 unit/mL: the nu",
+    "When glucose falls below 250 mg/dL (13.9 mmol/L) in DKA, add 5--10% dextrose and reduce insulin to 0.05 units/kg/h, targeting glucose near 200 mg/dL while continuing insulin until ketoacidosis resolves. In euglycemic DKA",
+    "In HHS without significant ketosis/acidosis, prioritize controlled fluid/osmolality correction and use insulin IV at 0.05 units/kg/h; a fluid-only glucose fall may occur before insulin. Do not exceed a glucose decline of",
+    "Check capillary glucose every 1--2 hours. Repeat electrolytes, creatinine, phosphate, beta-hydroxybutyrate and venous pH every 4 hours; in HHS also repeat osmolality every 4 hours. Recheck potassium 2 hours after insulin",
+    "Do not give bicarbonate routinely. Consider it only for severe DKA acidosis below pH 7.0 under a current protocol; if used, the 2024 consensus regimen is sodium bicarbonate 100 mmol in 400 mL sterile water every 2 hours ",
+    "Define DKA resolution by beta-hydroxybutyrate below 0.6 mmol/L plus venous pH at least 7.3 or bicarbonate at least 18 mmol/L; ideally glucose is below 200 mg/dL. Do not use anion gap or urine ketones alone because recove"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "acid-base-emergencies",
+   "registry_primary_source": "SRLF/SFMU metabolic acidosis recommendations; ATS Interpretation of ABGs; MSD primary changes and compensation table; NIST units table; BICARICU-2 randomized clinical trial",
+   "registry_status": "green",
+   "bullets": 9,
+   "dose_statements": 3,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "**Units and gap convention:** gas pressures must be explicitly mmHg or kPa; 1 kPa is approximately 7.50062 mmHg. Electrolytes/bicarbonate are mmol/L. Albumin g/L must be divided by 10 before using a g/dL formula; hemoglo",
+    "After confirming a metabolic-acidosis component, calculate Winter compensation: expected PCO2 `1.5 x HCO3 + 8 +/- 2 mmHg`. A measured PCO2 above this range indicates an added respiratory acidosis; below it indicates an a",
+    "For respiratory disorders, compare acute and chronic expected bicarbonate responses instead of declaring chronicity from one gas: respiratory acidosis raises bicarbonate by about 1 mmol/L per 10 mmHg acute and 3.5--4 chr"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "aki-nephrology",
+   "registry_primary_source": "KDIGO published AKI2012 + official2026 draft/publication status",
+   "registry_status": "green",
+   "bullets": 6,
+   "dose_statements": 1,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "**Recognition:** AKI includes any creatinine rise>=0.3mg/dL (26.5micromol/L) within48h, >=1.5times baseline within7days, or urine output<0.5mL/kg/h for6h. Check trends and the actual baseline; oliguria can precede creati"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "rhabdomyolysis",
+   "registry_primary_source": "AAST Critical Care Committee Clinical Consensus Document on Rhabdomyolysis",
+   "registry_status": "green",
+   "bullets": 4,
+   "dose_statements": 1,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Give goal-directed isotonic crystalloid while tracking urine output, perfusion and congestion; a commonly used adult urine-output target is about 1--3 mL/kg/h (up to roughly 300 mL/h), but stop escalating fluid if oligur"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "acute-liver-failure",
+   "registry_primary_source": "ACG Acute Liver Failure2023; AASLD current educational review; historical AASLD position2011",
+   "registry_status": "green",
+   "bullets": 5,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "pancreatitis",
+   "registry_primary_source": "American College of Gastroenterology guideline on acute pancreatitis",
+   "registry_status": "green",
+   "bullets": 5,
+   "dose_statements": 1,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "In mild disease, begin low-fat oral feeding within 24--48 hours as tolerated rather than waiting for enzyme normalization. Use enteral rather than parenteral nutrition when oral intake is not possible."
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "hematology-oncology",
+   "registry_primary_source": "NICE CG151 neutropenic sepsis recommendations; BSH updated tumour lysis syndrome guideline; EMA Fasturtec Portuguese product information; ATS Scholar management of leukostasis in AML",
+   "registry_status": "green",
+   "bullets": 6,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "anticoagulation-reversal",
+   "registry_primary_source": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels",
+   "registry_status": "green",
+   "bullets": 49,
+   "dose_statements": 18,
+   "cited": 4,
+   "pending_evidence_fields": [
+    "Hemorragia no vital o INR supraterapéutico sin sangrado: no aplicar automáticamente 10 mg IV + PCC; seguir protocolo específico por INR, riesgo y necesidad de procedimiento.",
+    "Antídoto específico: **idarucizumab 5 g IV**, administrado como **2 × 2.5 g consecutivos** para hemorragia vital/no controlada o cirugía urgente indicada.",
+    "Rebote de dabigatrán puede ocurrir en carga alta o IRA; repetir pruebas/clínica. Según Praxbind 4.2, una **segunda tanda de 5 g** puede considerarse tras una primera completa si hay reaparición de sangrado clínicamente r",
+    "**Baja dosis:** bolo **400 mg IV** (objetivo ~30 mg/min), luego **4 mg/min durante 120 min** = 480 mg.",
+    "**Alta dosis:** bolo **800 mg IV**, luego **8 mg/min durante 120 min** = 960 mg.",
+    "apixabán ≤5 mg y última dosis <8 h: baja; >5 mg y <8 h: alta; ≥8 h: baja;",
+    "rivaroxabán ≤10 mg y <8 h: baja; >10 mg y <8 h: alta; ≥8 h: baja.",
+    "Para hemorragia vital por inhibidores Xa, **PCC de cuatro factores no activado** es una opción prohemostática inespecífica/off-label tras valorar beneficio/riesgo, especialmente si andexanet no está indicado o no se sele",
+    "**Heparina no fraccionada (UFH): protamina**. Referencia: **1 mg de protamina por cada 100 U de UFH administradas en las 2–3 h previas**, ajustando a tiempo transcurrido; máximo habitual **50 mg**, IV lenta (p. ej. ≤5 mg",
+    "si enoxaparina ≤8 h: **1 mg protamina por 1 mg enoxaparina**;",
+    ">8–12 h: **0.5 mg protamina por 1 mg enoxaparina**;",
+    "puede darse una segunda dosis **0.5 mg por 1 mg enoxaparina** si persiste sangrado/actividad.",
+    ">12 h puede no ser necesaria en muchos casos, salvo insuficiencia renal/actividad persistente. Anti-Xa y hematología si grave.",
+    "Otras HBPM (dalteparina/tinzaparina/nadroparina): protamina solo revierte parcialmente; usar ficha/protocolo del producto, no convertir unidades entre HBPM. El contrato revisado ofrece una pauta específica de **daltepari"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "medication-selection-safety",
+   "registry_primary_source": "WHO Medication Without Harm2024; ISMP acute-care2024; FDA TXA route alert2025; ISMP Canada incident report2026",
+   "registry_status": "green",
+   "bullets": 18,
+   "dose_statements": 3,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "**Unit/concentration safety:** explicitly distinguish mg, micrograms, units and mmol; never silently convert between them. Use a leading zero for doses below 1 (for example 0.5 mg), never a trailing zero, and avoid ambig",
+    "For every continuous infusion, state the total drug amount, compatible diluent, final volume and final concentration. Prefer a 100 mL or 200 mL final volume when clinically appropriate and compatible with the locally ava",
+    "In traumatic intracranial mass effect, treat hypertension as potentially compensatory until perfusion and raised-ICP physiology are assessed. Do not reflexively target SBP 140 mm Hg. Hypertonic saline for an ICP crisis i"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "ophthalmology-emergencies",
+   "registry_primary_source": "College of Optometrists chemical eye trauma CMG; AAO open-globe assessment/preoperative management; AAO-hosted EyeWiki chemical injury clinical resource; College of Optometrists primary angle closure CMG; AHA central retinal artery occlusion scientific statement; AAO posterior vitreous detachment/retinal breaks/lattice PPP; College of Optometrists orbital/preseptal cellulitis CMG; College of Optometrists postoperative endophthalmitis CMG; BSR giant cell arteritis executive summary",
+   "registry_status": "green",
+   "bullets": 7,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "ent-emergencies",
+   "registry_primary_source": "ENTUK/BLA adult acute severe sore throat guideline; Oxford University Hospitals serious deep neck space infection guidance; AAO-HNSF clinical practice guideline epistaxis; NICE NG98 adult hearing loss recommendations",
+   "registry_status": "green",
+   "bullets": 12,
+   "dose_statements": 2,
+   "cited": 1,
+   "pending_evidence_fields": [
+    "Sudden hearing loss not explained by external/middle-ear disease needs time-critical ENT assessment. NICE NG98: onset over 3 days or less within the past 30 days requires review within 24 hours. New focal neurological fi"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "dermatology-severe",
+   "registry_primary_source": "S3 epidermal necrolysis2024; Japanese2025 supplement; international adult DRESS consensus",
+   "registry_status": "green",
+   "bullets": 6,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "soft-tissue-infections",
+   "registry_primary_source": "IDSA SSTI2014, correction2015; current official listing checked2026-11-13",
+   "registry_status": "green",
+   "bullets": 3,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "orthopedic-emergencies",
+   "registry_primary_source": "NICE non-complex and complex fracture guidance plus specialty standards",
+   "registry_status": "green",
+   "bullets": 6,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "acute-musculoskeletal-pain",
+   "registry_primary_source": "ACP/AAFP acute non-low-back musculoskeletal injury pain guideline; BOASt diagnosis and management of compartment syndrome of the extremities; RCEM acute compartment syndrome teaching resource; EBJIS SANJO native-joint septic arthritis guideline; NICE NG38 fractures non-complex assessment and management",
+   "registry_status": "green",
+   "bullets": 8,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "emergency-procedures",
+   "registry_primary_source": "WHO intravascular catheter infection prevention part2 central venous catheters; WHO intravascular catheter infection prevention partI peripheral catheters; Joint Commission Universal Protocol",
+   "registry_status": "green",
+   "bullets": 12,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "geriatric-emergencies",
+   "registry_primary_source": "British Geriatrics Society Silver BookII holistic assessment; NICE NG249 falls assessment/prevention; IDSA asymptomatic bacteriuria guideline",
+   "registry_status": "green",
+   "bullets": 6,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "delirium",
+   "registry_primary_source": "NICE CG103; 4AT developer user guide; ICU Delirium and Cognitive Impairment Study Group monitoring resources; MHRA haloperidol delirium safety reminder; SCCM PADIS focused update; CIMA haloperidol product contraindications",
+   "registry_status": "green",
+   "bullets": 9,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "syncope-falls-frailty",
+   "registry_primary_source": "NICE CG109 transient loss of consciousness over16; ESC syncope guideline; NICE NG249 falls assessment/prevention",
+   "registry_status": "green",
+   "bullets": 7,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "psychiatric-emergencies",
+   "registry_primary_source": "ACEP severe agitation clinical policy; ACEP adult psychiatric patient clinical policy; NICE NG10 violence and aggression; NICE NG225 self-harm; EMA olanzapine product information; Portugal Lei35/2023 mental health law",
+   "registry_status": "green",
+   "bullets": 8,
+   "dose_statements": 1,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Product-specific warning: simultaneous IM olanzapine and parenteral benzodiazepine is not recommended. If a parenteral benzodiazepine is needed after IM olanzapine, wait at least 1 hour; if the benzodiazepine came first,"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "suicide-risk",
+   "registry_primary_source": "NICE Self-harm: assessment, management and preventing recurrence",
+   "registry_status": "green",
+   "bullets": 3,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "alcohol-withdrawal",
+   "registry_primary_source": "ASAM alcohol withdrawal management; UK DHSC alcohol treatment chapter10; UK DHSC alcohol treatment chapter16",
+   "registry_status": "green",
+   "bullets": 9,
+   "dose_statements": 2,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "**ASAM monitored adult example:** diazepam **20 mg orally every 2 h for 3 doses**. Reassess before each dose; hold for oversedation, hypoventilation or hypotension. This is **not a compulsory 60 mg course** or universal ",
+    "**Thiamine phases, UK acute-hospital guidance 2025/updated 2026:** lower-risk prophylaxis **50 mg orally four times daily**; high-risk prophylaxis **200--300 mg IV or IM once daily for 3--5 days**, with daily review. Sus"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "environmental-emergencies",
+   "registry_primary_source": "ERC/RCUK special circumstances in resuscitation; Wilderness Medical Society heat illness guideline",
+   "registry_status": "green",
+   "bullets": 6,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "emergency-infectious-diseases",
+   "registry_primary_source": "Surviving Sepsis Campaign adult sepsis/shock guideline; CDC core infection prevention and control practices; DGS Sistema Nacional de Vigilancia Epidemiologica; IDSA asymptomatic bacteriuria guideline",
+   "registry_status": "green",
+   "bullets": 7,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "non-coronary-chest-pain",
+   "registry_primary_source": "AHA/ACC chest pain evaluation guideline; ACC ED acute chest pain expert consensus decision pathway; ESC myocarditis/pericarditis guideline",
+   "registry_status": "green",
+   "bullets": 7,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "acute-heart-failure",
+   "registry_primary_source": "ESC HF2026 section7.5/Table9; ACVC/HFA/EUSEM emergency consensus2026",
+   "registry_status": "green",
+   "bullets": 5,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "cardiogenic-shock",
+   "registry_primary_source": "ACC Expert Consensus Statement on Evaluation and Management of Cardiogenic Shock",
+   "registry_status": "green",
+   "bullets": 8,
+   "dose_statements": 3,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Give oxygen only for hypoxemia and choose ventilatory support cautiously because induction and positive pressure can precipitate collapse. Do not give automatic large fluid boluses. If true hypovolemia or preload-depende",
+    "When hypotension threatens perfusion, norepinephrine is a reasonable first inopressor while the cause is treated. Example preparation: norepinephrine 8 mg to a final volume of 100 mL = 80 micrograms/mL (or 8 mg/200 mL = ",
+    "Add an inotrope only for persistent low-output hypoperfusion after pressure, rhythm, preload and reversible cause have been addressed. Example dobutamine: 250 mg/100 mL = 2,500 micrograms/mL (or 250 mg/200 mL = 1,250 mic"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "vasoactive-inotrope-infusions",
+   "registry_primary_source": "Surviving Sepsis Campaign 2026 (Crit Care Med 2026, doi:10.1097/CCM.0000000000007075); SSC 2021; US product labels (norepinephrine, Vasostrict, epinephrine, dopamine, dobutamine, milrinone, phenylephrine, Giapreza); EU/UK SmPC (noradrenaline, Simdax)",
+   "registry_status": "green",
+   "bullets": 21,
+   "dose_statements": 14,
+   "cited": 7,
+   "pending_evidence_fields": [
+    "Extravasation of a catecholamine vasopressor: stop the infusion at that site, restart via another line without interrupting support, and per US norepinephrine/dopamine labelling infiltrate phentolamine 5--10 mg in 10--15",
+    "**Owner-selected local Empressin standard (14 November 2026):** **40 units (2 mL of 20 units/mL) + 38 mL NaCl 0.9% = 40 mL FINAL at 1 unit/mL**. A 50 mL syringe contains only 40 mL of this mixture; do not top up to 50 mL",
+    "**Milrinone**, position: PDE-3 inodilator for low-output states, e.g. beta-blocked patients or right-ventricular/pulmonary-vascular load under specialist guidance; not a default substitute in hypotension or renal impairm",
+    "**Phenylephrine**, position: pure alpha-agonist with limited role; not a first-line shock vasopressor in SSC; may be considered when tachyarrhythmia limits beta-agonists or for dynamic outflow obstruction under specialis",
+    "**Product sheets1--9 follow-up:** the owner reports norepinephrine stock **0.5 mg base/mL =1 mg bitartrate/mL** (10mL contains5mg base;50mL contains25mg base); this is not universal across products. The later uploaded PN",
+    "**Uploaded PNT and owner follow-up:** noradrenaline 25 mg BASE to 250 mL gives 100 micrograms base/mL, distinct from earlier 40/80 examples. Recalculate from the actual concentration. Empressin now selects the local 1 un",
+    "**Current closure14/11/2026 — GREEN (documentary/local scope):** seven-point reconciliation and owner acceptance now recorded in `qa/INFUSION_SEVEN_POINT_CLOSURE_2026-11-14.md`; this supersedes the earlier YELLOW disposi"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "acute-aortic-syndrome",
+   "registry_primary_source": "ESC PAAD 2024, section9.3.1.4.1/Table45; ACC/AHA2022 comparison",
+   "registry_status": "green",
+   "bullets": 8,
+   "dose_statements": 3,
+   "cited": 1,
+   "pending_evidence_fields": [
+    "Esmolol reference preparation: 2 g to a final volume of 100 mL = 20 mg/mL. A cautious infusion may start at 50 micrograms/kg/min and be titrated every 4--5 minutes; a 500 micrograms/kg loading dose over 1 minute is optio",
+    "Labetalol alternative when appropriate: 10--20 mg IV over 2 minutes, repeated according to response, or the labelled 200 mg/200 mL = 1 mg/mL infused at 0.5--2 mg/min = 30--120 mL/h. Avoid in bradycardia, high-grade block"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "cardiac-tamponade-pericardial-emergency",
+   "registry_primary_source": "2025 ESC Guidelines for myocarditis and pericarditis plus current image-guided pericardiocentesis literature",
+   "registry_status": "green",
+   "bullets": 8,
+   "dose_statements": 1,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Bridge only while drainage is being assembled: keep the patient supine if tolerated, give oxygen for hypoxemia and consider 250 mL isotonic crystalloid aliquots only for hypotension without pulmonary congestion, with rea"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "critical-valvular-disease",
+   "registry_primary_source": "ESC/EACTS valvular heart disease2025",
+   "registry_status": "green",
+   "bullets": 9,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "infective-endocarditis",
+   "registry_primary_source": "ESC Guidelines for the management of endocarditis",
+   "registry_status": "green",
+   "bullets": 5,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "dvt",
+   "registry_primary_source": "NICE NG158; ESVS2021/CHEST2021; ASH2020; EMA adult apixaban/rivaroxaban product information",
+   "registry_status": "green",
+   "bullets": 13,
+   "dose_statements": 5,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "**NICE diagnostic route:** two-level leg Wells: **>=2 likely; <=1 unlikely**. Likely: proximal ultrasound within **4 h**; if negative, obtain D-dimer. If imaging is delayed, obtain D-dimer, assess interim therapeutic ant",
+    "**Negative proximal ultrasound + positive D-dimer:** stop interim anticoagulation unless another indication exists and repeat proximal ultrasound in **6--8 days**. Provide urgent return precautions for worsening symptoms",
+    "Use an age-adjusted D-dimer threshold only with the laboratory's validated assay/units; **FEU and DDU are not interchangeable**. Collect baseline CBC/platelets, renal/liver function and PT/APTT; when interim anticoagulat",
+    "**Adult oral reference, apixaban:** **10 mg orally every 12 h for 7 days, then 5 mg every 12 h**. Do not transfer atrial-fibrillation dose-reduction criteria to acute DVT. The 2.5 mg every 12 h extended-prevention phase ",
+    "**Adult oral reference, rivaroxaban:** **15 mg orally every 12 h for 21 days, then 20 mg once daily**; take the 15 mg and 20 mg doses **with food**. Do not substitute the 2.5 mg vascular-prevention regimen for DVT treatm"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "device-complications",
+   "registry_primary_source": "HRS lead management/extraction2026; AHA CIED2024; RCUK special circumstances2025",
+   "registry_status": "green",
+   "bullets": 7,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "ecg-pocus-integration",
+   "registry_primary_source": "ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease",
+   "registry_status": "green",
+   "bullets": 3,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "pocus",
+   "registry_primary_source": "ACEP Ultrasound Guidelines: Emergency, Point-of-Care, and Clinical Ultrasound Guidelines in Medicine",
+   "registry_status": "green",
+   "bullets": 5,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "clinical-scores-calculators",
+   "registry_primary_source": "Canonical multi-source registry: current specialty guidelines and original/validated score definitions; key anchors include AHA/ASA stroke, RCP NEWS2, SCCM Phoenix pediatric sepsis, NICE GCS/head injury, ESC PE/ACS and validated original score publications",
+   "registry_status": "green",
+   "bullets": 41,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "clinical-note-diagnostic-support",
+   "registry_primary_source": "GDPR privacy-by-design/data-minimization principles + EDPB Guidelines 01/2025 on Pseudonymisation + existing Emergency syndrome/image/score modules; clinical-layout design informed by six clinician-supplied de-identified history examples",
+   "registry_status": "yellow",
+   "bullets": 82,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "final-human-review-gate",
+   "registry_primary_source": "Project physician-owner validation directive (PR35, 2026-11-20)",
+   "registry_status": "green",
+   "bullets": 5,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "ent-emergencies:bell-palsy",
+   "registry_primary_source": null,
+   "registry_status": null,
+   "bullets": 0,
+   "dose_statements": 0,
+   "cited": 0,
+   "pending_evidence_fields": [],
+   "field_support": "no_module_text"
+  }
+ ]
+}
