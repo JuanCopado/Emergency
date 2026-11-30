@@ -27,3 +27,8 @@ Estado: CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE. Idioma y país son indepen
 - Pruebas multilingües ampliadas (OpenCode): navegador real con RTL, impresión y PDF/DOCX en idiomas añadidos.
 - Backend de notas/alta (`clinical_note_*`) solo emite es/pt/en/zh; el resto usa inglés.
 - Verificación visual de fuentes en dispositivos reales.
+
+## Incorporar traducciones clínicas (Gemini u otra fuente)
+1. Depositar `app/src/i18n/locales/<código>.clinical.json` (mismas claves que `en.clinical.json`). Mientras `languages.json` diga `machine_draft_unreviewed`, el fichero **no se carga** (`clinicalResourceAllowed`).
+2. Comprobar con las pruebas de calidad (claves, variables, cifras, unidades, negaciones) y registrar la procedencia y la revisión humana independiente.
+3. Solo entonces cambiar `review` a `clinically_reviewed`: se activan los recursos clínicos de ese idioma y desaparece el aviso de borrador. Dosis, calculadoras y alertas siguen el mismo requisito por componente.

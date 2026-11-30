@@ -18,7 +18,7 @@ export type LanguageEntry = {
   intl: string;
   dir: 'ltr' | 'rtl';
   scope: 'full' | 'ui_subset';
-  review: 'maintained' | 'machine_draft_unreviewed';
+  review: 'maintained' | 'clinically_reviewed' | 'machine_draft_unreviewed';
 };
 export const LANGUAGES: readonly LanguageEntry[] = manifest as LanguageEntry[];
 export type LangCode = string;
@@ -37,8 +37,10 @@ export function intlLocale(code: string): string {
 type Tree = Record<string, unknown>;
 const modules = import.meta.glob<Tree>('./locales/*.json', { eager: true, import: 'default' });
 const pick = (file: string): Tree | undefined => modules[`./locales/${file}.json`];
+/** Clinical interface copy of a language is loaded only once the manifest says it was reviewed; a dropped file never activates itself. */
+export const clinicalResourceAllowed = (entry: Pick<LanguageEntry, 'review'>): boolean => entry.review !== 'machine_draft_unreviewed';
 export const resources: Record<string, { translation: Tree; clinicalUi?: Tree }> = Object.fromEntries(
-  LANGUAGES.map((l) => [l.code, { translation: pick(l.code) ?? {}, ...(pick(`${l.code}.clinical`) ? { clinicalUi: pick(`${l.code}.clinical`) } : {}) }]),
+  LANGUAGES.map((l) => [l.code, { translation: pick(l.code) ?? {}, ...(clinicalResourceAllowed(l) && pick(`${l.code}.clinical`) ? { clinicalUi: pick(`${l.code}.clinical`) } : {}) }]),
 );
 
 export function languageEntry(code: string | undefined): LanguageEntry | undefined {
@@ -50,7 +52,7 @@ export function textDirection(code: string | undefined): 'ltr' | 'rtl' {
 }
 export function isUnreviewedLanguage(code: string | undefined): boolean {
   const e = languageEntry(code);
-  return !!e && e.review !== 'maintained';
+  return !!e && e.review === 'machine_draft_unreviewed';
 }
 
 const stored = readStorage(LANG_STORAGE_KEY);

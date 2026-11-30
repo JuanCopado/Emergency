@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LANGUAGES, languageEntry, resources, textDirection, isUnreviewedLanguage } from '.';
+import { LANGUAGES, clinicalResourceAllowed, languageEntry, resources, textDirection, isUnreviewedLanguage } from '.';
 import en from './locales/en.json';
 import requiredKeys from './locales/ui-subset-keys.json';
 import lexicon from './locales/negation-lexicon.json';
@@ -98,5 +98,17 @@ describe('maintained languages carry the draft-status notice', () => {
     const flat = flatten(res(code).translation as Tree);
     expect(flat['languageStatus.title']).toBeTruthy();
     expect(flat['languageStatus.body']).toBeTruthy();
+  });
+});
+
+describe('incoming clinical translations (Gemini) are gated by review status', () => {
+  it('a clinical resource is loaded only for reviewed languages, never for machine drafts', () => {
+    expect(clinicalResourceAllowed({ review: 'maintained' })).toBe(true);
+    expect(clinicalResourceAllowed({ review: 'clinically_reviewed' })).toBe(true);
+    expect(clinicalResourceAllowed({ review: 'machine_draft_unreviewed' })).toBe(false);
+  });
+  it('a language moved to clinically_reviewed no longer shows the draft notice but keeps its fallback to the English master', () => {
+    expect(isUnreviewedLanguage('es')).toBe(false);
+    expect(isUnreviewedLanguage('fr')).toBe(true);
   });
 });
