@@ -136,6 +136,41 @@ await withClinicalApp(async ({ page, base, browser }) => {
   assert.match(sofaShown, new RegExp(String(sofaExpected)));
   report.journeys.push({ id: 'sofa-en', total: sofaExpected });
 
+  // GRACE, YEARS, Glasgow-Blatchford and NIHSS: the four admitted scores that had no direct answer.
+  await openFast(page, base, 'es', 'GRACE: 70 años, FC 90, TA 130/80, creatinina 1,1 mg/dL, Killip II, sin parada cardíaca al ingreso, desviación del ST, troponina elevada');
+  const grace = page.getByTestId('fast-score-answer-grace-2');
+  await grace.getByTestId('fast-score-official').waitFor();
+  assert.match(await grace.getByTestId('fast-score-official').innerText(), /calculadora oficial/);
+  assert.equal(await grace.getByTestId('fast-score-total').count(), 0, 'GRACE shows no invented score');
+  assert.equal(await grace.getByRole('link', { name: /oficial/ }).getAttribute('href'), 'https://www.gracescore.org/website.html');
+  report.journeys.push({ id: 'grace-es', official_calculator: 'linked, no score invented' });
+
+  await openFast(page, base, 'pt', 'YEARS: sem sinais de TVP, hemoptise, TEP como diagnóstico mais provável, dímero D 450 ng/mL FEU');
+  const years = page.getByTestId('fast-score-answer-years-pe');
+  await years.getByTestId('fast-score-result').waitFor();
+  assert.match(await years.getByTestId('fast-score-result').innerText(), /no ctpa by years|no_ctpa_by_years/);
+  report.journeys.push({ id: 'years-pt', next_step: 'no_ctpa_by_years' });
+  await openFast(page, base, 'pt', 'YEARS: sem sinais de TVP, hemoptise, TEP como diagnóstico mais provável, dímero D 450 ng/mL');
+  const yearsUnit = page.getByTestId('fast-score-answer-years-pe');
+  await yearsUnit.getByTestId('fast-score-ambiguity-unit_unsupported').waitFor();
+  assert.equal(await yearsUnit.getByTestId('fast-score-result').count(), 0, 'D-dimer without FEU is not converted or sent');
+
+  await openFast(page, base, 'en', 'upper GI bleed: urea 10 mmol/L, haemoglobin 9 g/dL, male, BP 95/60, HR 110, melaena, no syncope, no liver disease, no heart failure');
+  const bleed = page.getByTestId('fast-score-answer-glasgow-blatchford');
+  const bleedShown = await bleed.getByTestId('fast-score-total').innerText();
+  const bleedExpected = await engineTotal(page, 'glasgow-blatchford', { urea_mmol_L: 10, hemoglobin_g_dL: 9, sex: 'male', systolic_bp_mmHg: 95, pulse_bpm: 110, melena: true, syncope: false, hepatic_disease: false, heart_failure: false });
+  assert.match(bleedShown, new RegExp(String(bleedExpected)));
+  assert.equal(await page.getByTestId('fast-score-answer-glasgow-coma').count(), 0, 'Blatchford is not taken for the Glasgow Coma Scale');
+  report.journeys.push({ id: 'blatchford-en', total: bleedExpected });
+
+  await openFast(page, base, 'zh', 'NIHSS：1a 0，1b 1，1c 0，凝视 1，视野 2，面瘫 1，左上肢 0，右上肢 3，左下肢 0，右下肢 2，共济失调 0，感觉 1，语言 1，构音障碍 1，消退 0');
+  const stroke = page.getByTestId('fast-score-answer-nihss');
+  const strokeShown = await stroke.getByTestId('fast-score-total').innerText();
+  const strokeExpected = await engineTotal(page, 'nihss', { 'items.1a_loc': 0, 'items.1b_loc_questions': 1, 'items.1c_loc_commands': 0, 'items.2_best_gaze': 1, 'items.3_visual': 2, 'items.4_facial_palsy': 1, 'items.5a_left_arm': 0, 'items.5b_right_arm': 3, 'items.6a_left_leg': 0, 'items.6b_right_leg': 2, 'items.7_limb_ataxia': 0, 'items.8_sensory': 1, 'items.9_best_language': 1, 'items.10_dysarthria': 1, 'items.11_extinction_inattention': 0 });
+  assert.match(strokeShown, new RegExp(String(strokeExpected)));
+  assert.equal(strokeExpected, 13);
+  report.journeys.push({ id: 'nihss-zh', total: strokeExpected });
+
   assert.equal(visited.every(url => new URL(url).search === ''), true, 'no case data in any visited address');
   assert.deepEqual(report.errors, []);
   console.log(JSON.stringify(report, null, 2));

@@ -58,7 +58,7 @@ const NEW_MARK = /(?:nuev[oa]|new|nov[oa]|aguda?|acute|新发|急性)/u;
 const OXYGEN_ON = String.raw`${LETTER}(?:oxigeno suplementario|o2 suplementario|oxigenoterapia|supplemental oxygen|oxygen therapy|on oxygen|gafas nasales|canula nasal|nasal cannula|mascarilla|oxigenio suplementar|吸氧|氧疗|鼻导管)`;
 const OXYGEN_OFF = String.raw`${LETTER}(?:aire ambiente|room air|ar ambiente|air ambiant|空气|未吸氧|无需吸氧)`;
 
-function bloodPressure(text: string, out: Extraction) {
+export function bloodPressure(text: string, out: Extraction) {
   const pairs = new Map<string, [string, string]>();
   for (const pattern of [BP_LABEL, BP_UNIT]) {
     for (const match of live(text, pattern)) {

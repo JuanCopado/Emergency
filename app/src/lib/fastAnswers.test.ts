@@ -56,6 +56,55 @@ describe('score reading beyond NEWS2, CURB-65 and Glasgow', () => {
   });
 });
 
+describe('GRACE, YEARS, Glasgow-Blatchford and NIHSS reading', () => {
+  it('reads GRACE inputs, Killip in roman or Arabic and explicit negations', () => {
+    expect(values('score', 'grace-2', '70 años, FC 90, TA 130/80, creatinina 1,1 mg/dL, Killip II, sin parada cardíaca al ingreso, desviación del ST, troponina elevada'))
+      .toEqual({ age: '70', heart_rate_bpm: '90', systolic_bp_mmHg: '130', diastolic_bp_mmHg: '80', creatinine_mg_dL: '1.1', killip_class: '2', cardiac_arrest_at_admission: 'false', st_segment_deviation: 'true', elevated_cardiac_biomarkers: 'true' });
+    expect(values('score', 'grace-2', 'Killip 3, troponina negativa')).toEqual({ killip_class: '3', elevated_cardiac_biomarkers: 'false' });
+    expect(values('score', 'grace-2', 'sin elevación del ST').st_segment_deviation).toBe('false');
+    expect(amb('score', 'grace-2', 'Killip V creatinina 1,1')).toContainEqual({ field: 'creatinine_mg_dL', reason: 'unit_missing' });
+    expect(values('score', 'grace-2', 'Killip V').killip_class).toBeUndefined();
+  });
+  it('reads YEARS with the D-dimer only in ng/mL FEU and never converts DDU or other units', () => {
+    expect(values('score', 'years-pe', 'YEARS: sin signos de TVP, hemoptisis, TEP como diagnóstico más probable, dímero D 450 ng/mL FEU'))
+      .toEqual({ clinical_signs_dvt: 'false', hemoptysis: 'true', pe_most_likely: 'true', d_dimer_ng_mL_feu: '450' });
+    expect(values('score', 'years-pe', 'YEARS: sem sinais de TVP, hemoptise, TEP como diagnóstico mais provável, dímero D 450 ng/mL FEU')).toEqual({ clinical_signs_dvt: 'false', hemoptysis: 'true', pe_most_likely: 'true', d_dimer_ng_mL_feu: '450' });
+    for (const text of ['dímero D 450 ng/mL', 'dímero D 450 ng/mL DDU', 'dímero D 0,45 µg/mL', 'dímero D 450']) {
+      expect(values('score', 'years-pe', text).d_dimer_ng_mL_feu).toBeUndefined();
+      expect(amb('score', 'years-pe', text).length).toBeGreaterThan(0);
+    }
+  });
+  it('reads Glasgow-Blatchford: urea in mmol/L, BUN apart, sex, pressure and findings', () => {
+    expect(values('score', 'glasgow-blatchford', 'urea 10 mmol/L, hemoglobina 9 g/dL, varón, TA 95/60, FC 110, melenas, sin síncope, sin hepatopatía, sin insuficiencia cardíaca'))
+      .toEqual({ urea_mmol_L: '10', hemoglobin_g_dL: '9', sex: '"male"', systolic_bp_mmHg: '95', diastolic_bp_mmHg: '60', pulse_bpm: '110', melena: 'true', syncope: 'false', hepatic_disease: 'false', heart_failure: 'false' });
+    expect(amb('score', 'glasgow-blatchford', 'urea 48 mg/dL')).toContainEqual({ field: 'urea_mmol_L', reason: 'unit_unsupported' });
+    expect(values('score', 'glasgow-blatchford', 'BUN 20 mg/dL').bun_mg_dL).toBe('20');
+    expect(values('score', 'glasgow-blatchford', 'upper GI bleed, male, hemoglobin 8.5 g/dL, BP 100/60, HR 105, melaena')).toMatchObject({ sex: '"male"', hemoglobin_g_dL: '8.5', systolic_bp_mmHg: '100', pulse_bpm: '105', melena: 'true' });
+  });
+  it('reads NIHSS items by name or code, UN, and absence as zero only where absence means zero', () => {
+    const out = values('score', 'nihss', 'NIHSS: 1a 0, 1b 1, 1c 0, mirada 1, campos visuales 2, paresia facial 1, brazo izquierdo 0, brazo derecho 3, pierna izquierda 0, pierna derecha 2, ataxia 0, sensibilidad 1, lenguaje 1, disartria 1, extinción 0');
+    expect(out).toEqual({ 'items.1a_loc': '0', 'items.1b_loc_questions': '1', 'items.1c_loc_commands': '0', 'items.2_best_gaze': '1', 'items.3_visual': '2', 'items.4_facial_palsy': '1', 'items.5a_left_arm': '0', 'items.5b_right_arm': '3', 'items.6a_left_leg': '0', 'items.6b_right_leg': '2', 'items.7_limb_ataxia': '0', 'items.8_sensory': '1', 'items.9_best_language': '1', 'items.10_dysarthria': '1', 'items.11_extinction_inattention': '0' });
+    expect(values('score', 'nihss', 'sin disartria, sin ataxia')).toEqual({ 'items.10_dysarthria': '0', 'items.7_limb_ataxia': '0' });
+    expect(values('score', 'nihss', 'sin debilidad en el brazo izquierdo')).toEqual({});
+    expect(values('score', 'nihss', 'brazo derecho UN')['items.5b_right_arm']).toBe('"UN"');
+    expect(amb('score', 'nihss', 'brazo derecho 7')).toContainEqual({ field: 'items.5b_right_arm', reason: 'out_of_range' });
+    expect(values('score', 'nihss', 'right arm 2, left leg 1, dysarthria 0')).toMatchObject({ 'items.5b_right_arm': '2', 'items.6a_left_leg': '1', 'items.10_dysarthria': '0' });
+    expect(values('score', 'nihss', '右上肢 2，左下肢 1，构音障碍 0')).toMatchObject({ 'items.5b_right_arm': '2', 'items.6a_left_leg': '1', 'items.10_dysarthria': '0' });
+  });
+  it('detects them by name or natural wording without taking an age for YEARS or Blatchford for Glasgow', () => {
+    expect(detectAnswers('GRACE 70 años')).toEqual([{ kind: 'score', id: 'grace-2' }]);
+    expect(detectAnswers('hemorragia digestiva alta').map(r => r.id)).toEqual(['glasgow-blatchford']);
+    expect(detectAnswers('Glasgow-Blatchford').map(r => r.id)).toEqual(['glasgow-blatchford']);
+    expect(detectAnswers('Glasgow-Blatchford y GCS 14').map(r => r.id)).toEqual(['glasgow-coma', 'glasgow-blatchford']);
+    expect(detectAnswers('NIHSS nivel de consciencia 0').map(r => r.id)).toEqual(['nihss']);
+    expect(detectAnswers('algoritmo YEARS').map(r => r.id)).toEqual(['years-pe']);
+    expect(detectAnswers('YEARS: hemoptisis').map(r => r.id)).toEqual(['years-pe']);
+    expect(detectAnswers('72 years: dolor torácico')).toEqual([]);
+    expect(detectAnswers('paciente de 72 years old')).toEqual([]);
+    expect(detectAnswers('72 años con dolor').map(r => r.id)).not.toContain('years-pe');
+  });
+});
+
 describe('detecting what to answer', () => {
   it('detects by name, natural wording and unmistakable data', () => {
     expect(detectAnswers('calcular SOFA')).toEqual([{ kind: 'score', id: 'sofa' }]);

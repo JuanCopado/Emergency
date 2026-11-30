@@ -78,6 +78,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
   const total = result?.result.total;
   const formulaValue = typeof result?.result.value === 'number' ? result.result.value : null;
   const formulaUnit = typeof result?.result.unit === 'string' ? result.result.unit : '';
+  const officialUrl = result?.result.status === 'official_external_calculator_required' && typeof result.result.official_calculator === 'string' && /^https:\/\//.test(result.result.official_calculator) ? result.result.official_calculator : null;
   const intermediate = typeof result?.result.intermediate === 'string' ? result.result.intermediate : null;
 
   return (
@@ -120,6 +121,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
           {total != null && <p className="text-3xl font-bold" data-testid="fast-score-total">{fill(c.points, { value: String(total) })}</p>}
           {formulaValue !== null && <p className="text-3xl font-bold" data-testid="fast-formula-value">{c.valueLabel}: {formatCanonicalNumber(formulaValue, i18n.resolvedLanguage ?? 'es')} {formulaUnit}</p>}
           {intermediate && <p className="text-sm" data-testid="fast-formula-intermediate">{c.intermediateLabel}: {intermediate}</p>}
+          {officialUrl && <p data-testid="fast-score-official" className="text-sm font-semibold">{c.officialNote} <a className="btn-primary" href={officialUrl} target="_blank" rel="noreferrer">{c.officialOpen}</a></p>}
           <ClinicalValue value={result.result} sourceLanguage="es" />
           <p className="text-sm">{c.limits}</p>
           <p className="text-sm">{result.clinical_status}</p>

@@ -40,6 +40,10 @@ const formulaCatalog = {
       { key: 'previous_dvt_pe', label: 'TVP/TEP previo', type: 'choice', options: yesNo, optional: false }, num('heart_rate_bpm', 'FC', 'lpm')] },
   ],
 };
+const graceEntry = { id: 'grace-2', name: 'GRACE 2.0', group: 'c', measures: 'm', use: 'u', version: 'v', source_url: 'https://example.invalid/', fields: [
+  num('age', 'Edad', 'años'), num('heart_rate_bpm', 'FC', 'lpm'), num('systolic_bp_mmHg', 'PAS', 'mmHg'),
+  { key: 'killip_class', label: 'Killip', type: 'number', unit: 'I–IV', minimum: 1, maximum: 4, integer: true, optional: false },
+  { key: 'st_segment_deviation', label: 'ST', type: 'choice', options: yesNo, optional: false }] };
 const json = (value: unknown, ok = true) => ({ ok, json: async () => value }) as Response;
 const posted: Record<string, unknown>[] = [];
 const stubFetch = () => vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
@@ -50,10 +54,11 @@ const stubFetch = () => vi.spyOn(globalThis, 'fetch').mockImplementation(async (
     posted.push(body.values);
     return json({ score_id: body.score_id, revision: body.revision, inputs: body.values, result: { id: body.score_id, status: 'complete', value: 20, unit: 'mmol/L', intermediate: 'Na - (Cl + HCO3)' }, clinical_status: 'CLINICALLY_PENDING' });
   }
-  if (url.includes('clinical-scores/catalog')) return json({ ...catalog, scores: [...catalog.scores, formulaCatalog.scores[2]] });
+  if (url.includes('clinical-scores/catalog')) return json({ ...catalog, scores: [...catalog.scores, formulaCatalog.scores[2], graceEntry] });
   if (url.includes('clinical-scores/calculate')) {
     const body = JSON.parse(String(init?.body)) as { score_id: string; revision: string; values: Record<string, unknown> };
     posted.push(body.values);
+    if (body.score_id === 'grace-2') return json({ score_id: body.score_id, revision: body.revision, inputs: body.values, result: { id: 'grace-2', status: 'official_external_calculator_required', official_calculator: 'https://www.gracescore.org/website.html' }, clinical_status: 'CLINICALLY_PENDING' });
     return json({ score_id: body.score_id, revision: body.revision, inputs: body.values, result: { id: body.score_id, status: 'complete', total: 3, warning: 'engine warning' }, clinical_status: 'CLINICALLY_PENDING' });
   }
   return json({ source_revision: 'rev-a', regimens: [] });
@@ -111,6 +116,19 @@ describe('FAST direct formula answers', () => {
     expect(await within(answer).findByTestId('fast-score-ambiguity-unit_unsupported')).toBeTruthy();
     expect((within(answer).getByTestId('fast-score-field-Scr') as HTMLInputElement).value).toBe('');
     expect(posted).toHaveLength(0);
+  });
+});
+
+describe('FAST direct answers for a score the engine hands to the official calculator', () => {
+  it('shows the validated data and the official link, and invents no score', async () => {
+    posted.length = 0; stubFetch();
+    await open('en', 'GRACE: 70 years, HR 90, BP 130/80, Killip II, ST deviation');
+    const answer = await screen.findByTestId('fast-score-answer-grace-2');
+    const note = await within(answer).findByTestId('fast-score-official');
+    expect(note.textContent).toContain('official calculator');
+    expect(within(answer).getByRole('link', { name: 'Open the official calculator' }).getAttribute('href')).toBe('https://www.gracescore.org/website.html');
+    expect(within(answer).queryByTestId('fast-score-total')).toBeNull();
+    expect(posted[0]).toEqual({ age: 70, heart_rate_bpm: 90, systolic_bp_mmHg: 130, killip_class: 2, st_segment_deviation: true });
   });
 });
 

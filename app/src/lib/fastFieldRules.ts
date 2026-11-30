@@ -1,7 +1,7 @@
 // Table-driven reading of values written in natural language, for admitted scores and the formulas already connected to TESTS.
 // A rule only extracts what is written, with the unit written beside it. A missing value is asked for, never assumed;
 // a unit other than the contract unit is reported, never converted; a negated finding is "no", an absent one is unknown.
-import { AGE, live, negatedAt, num, type Ambiguity, type Extraction } from './fastScoreText';
+import { AGE, bloodPressure, live, negatedAt, num, type Ambiguity, type Extraction } from './fastScoreText';
 import { normalizeFast } from './fastResolver';
 import { spokenUnits } from './fastSpoken';
 
@@ -10,12 +10,15 @@ const H = (...words: string[]) => `(?:${words.join('|')})`;
 const any = (...parts: string[]) => parts.join('|');
 
 export type NumberRule = { kind: 'number'; key: string; labels: string; units: string[]; bare: boolean; min?: number; max?: number; integer?: boolean; pattern?: string; before?: boolean };
-export type FlagRule = { kind: 'flag'; key: string; terms: string };
+export type FlagRule = { kind: 'flag'; key: string; terms: string; no?: string };
+export type RomanRule = { kind: 'roman'; key: string; pattern: string; max: number };
+export type BpRule = { kind: 'bp'; key: string };
+export type ItemRule = { kind: 'item'; key: string; labels: string; max: number; absentZero?: boolean };
 export type ChoiceRule = { kind: 'choice'; key: string; options: [string, string][] };
 export type AgeRule = { kind: 'age'; key: string };
-export type Rule = NumberRule | FlagRule | ChoiceRule | AgeRule;
+export type Rule = NumberRule | FlagRule | ChoiceRule | AgeRule | RomanRule | BpRule | ItemRule;
 
-const OTHER_UNITS = new Set(['mg/dl', 'mmol/l', 'umol/l', 'g/dl', 'g/l', 'meq/l', '%', 'mmhg', 'kpa', 'kg', 'g', 'lb', 'ml', 'l', 'ms', 's', 'bpm', 'lpm', '/min', 'cm', 'mcg/kg/min', 'ug/kg/min', 'mg/kg/h', 'ng/ml', '°f', 'f', 'ml/dia', 'ml/day', 'ml/h']);
+const OTHER_UNITS = new Set(['ng/mlddu', 'ug/l', 'mcg/l', 'mg/l', 'mg/dl', 'mmol/l', 'umol/l', 'g/dl', 'g/l', 'meq/l', '%', 'mmhg', 'kpa', 'kg', 'g', 'lb', 'ml', 'l', 'ms', 's', 'bpm', 'lpm', '/min', 'cm', 'mcg/kg/min', 'ug/kg/min', 'mg/kg/h', 'ng/ml', '°f', 'f', 'ml/dia', 'ml/day', 'ml/h']);
 const unitKey = (token: string) => token.toLowerCase().replace(/[µμ]/g, 'u').replace(/\s+/g, '');
 
 const NUMBER = String.raw`(\d{1,6}(?:[.,]\d+)?)(?![\d/])`;
@@ -24,7 +27,7 @@ const JOIN = String.raw`\s*(?:de|del|of|es|is|:|=|a|en)?\s*`;
 function numberRule(rule: NumberRule, text: string, out: Extraction) {
   const pattern = rule.pattern ?? (rule.before
     ? `${NUMBER}\\s*(?:${rule.labels})`
-    : `(?:${rule.labels})${JOIN}${NUMBER}(?:\\s*(%|[^\\s,;()0-9][^\\s,;()]{0,15}))?`);
+    : `(?:${rule.labels})${JOIN}${NUMBER}(?:\\s*(%|[^\\s,;()0-9][^\\s,;()]{0,15}(?:\\s+(?:feu|ddu))?))?`);
   const values = new Set<string>();
   let problem: Ambiguity['reason'] | null = null;
   for (const match of live(text, pattern)) {
@@ -46,8 +49,38 @@ function numberRule(rule: NumberRule, text: string, out: Extraction) {
 
 function flagRule(rule: FlagRule, text: string, out: Extraction) {
   const all = [...text.matchAll(new RegExp(rule.terms, 'gu'))];
-  if (!all.length) return;
-  out.values[rule.key] = all.some(match => !negatedAt(text, match.index ?? 0)) ? 'true' : 'false';
+  const positive = all.some(match => !negatedAt(text, match.index ?? 0));
+  const explicitNo = rule.no !== undefined && live(text, rule.no).length > 0;
+  if (positive && explicitNo) out.ambiguities.push({ field: rule.key, reason: 'conflict' });
+  else if (positive) out.values[rule.key] = 'true';
+  else if (all.length || explicitNo) out.values[rule.key] = 'false';
+}
+
+const ROMAN: Record<string, number> = { i: 1, ii: 2, iii: 3, iv: 4 };
+function romanRule(rule: RomanRule, text: string, out: Extraction) {
+  const values = new Set<number>();
+  for (const match of live(text, rule.pattern)) {
+    const raw = match[1] ?? '';
+    const value = ROMAN[raw] ?? Number(raw);
+    if (Number.isInteger(value) && value >= 1 && value <= rule.max) values.add(value);
+  }
+  if (values.size > 1) out.ambiguities.push({ field: rule.key, reason: 'conflict' });
+  else if (values.size === 1) out.values[rule.key] = String([...values][0]);
+}
+
+function itemRule(rule: ItemRule, text: string, out: Extraction) {
+  const values = new Set<string>();
+  let outOfRange = false;
+  for (const match of live(text, `(?:${rule.labels})\\s*(?:de|:|=|es|is|\\()?\\s*(un|[0-9])(?![\\p{N}])`)) {
+    const raw = match[1] ?? '';
+    if (raw === 'un') values.add('"UN"');
+    else if (Number(raw) <= rule.max) values.add(raw);
+    else outOfRange = true;
+  }
+  if (values.size > 1) out.ambiguities.push({ field: rule.key, reason: 'conflict' });
+  else if (values.size === 1) out.values[rule.key] = [...values][0] ?? '';
+  else if (outOfRange) out.ambiguities.push({ field: rule.key, reason: 'out_of_range' });
+  else if (rule.absentZero && [...text.matchAll(new RegExp(`(?:${rule.labels})`, 'gu'))].some(match => negatedAt(text, match.index ?? 0))) out.values[rule.key] = '0';
 }
 
 function choiceRule(rule: ChoiceRule, text: string, out: Extraction) {
@@ -70,6 +103,9 @@ export function extractByRules(rules: Rule[], input: string): Extraction {
     if (rule.kind === 'number') numberRule(rule, text, out);
     else if (rule.kind === 'flag') flagRule(rule, text, out);
     else if (rule.kind === 'choice') choiceRule(rule, text, out);
+    else if (rule.kind === 'roman') romanRule(rule, text, out);
+    else if (rule.kind === 'item') itemRule(rule, text, out);
+    else if (rule.kind === 'bp') bloodPressure(text, out);
     else ageRule(rule, text, out);
   }
   if (rules.some(r => r.key === 'Ca') && /(?<![\p{L}\p{N}])(?:ionizad[oa]|ionized|ionico|离子钙)/u.test(text)) out.ambiguities.push({ field: 'Ca', reason: 'ionized_calcium' });
@@ -77,10 +113,11 @@ export function extractByRules(rules: Rule[], input: string): Extraction {
 }
 
 const num1 = (key: string, labels: string, units: string[], extra: Partial<NumberRule> = {}): NumberRule => ({ kind: 'number', key, labels, units, bare: false, ...extra });
-const flag = (key: string, terms: string): FlagRule => ({ kind: 'flag', key, terms });
+const flag = (key: string, terms: string, no?: string): FlagRule => ({ kind: 'flag', key, terms, ...(no ? { no } : {}) });
+const item = (key: string, labels: string, max: number, absentZero = false): ItemRule => ({ kind: 'item', key, labels, max, absentZero });
 const HR_LABELS = any(L('fc', 'hr', 'frecuencia cardiaca', 'heart rate', 'freq cardiaca', 'frequencia cardiaca', 'pulso', 'pulse'), H('心率', '脉搏'));
 const SPO2_LABELS = any(L('spo2', 'sat o2', 'o2 sat', 'saturacion', 'saturacao', 'oxygen saturation', 'sat'), H('血氧饱和度', '血氧'));
-const HEMOPTYSIS = flag('hemoptysis', any(L('hemoptisis', 'hemoptysis'), H('咯血')));
+const HEMOPTYSIS = flag('hemoptysis', any(L('hemoptisis', 'hemoptysis', 'haemoptysis', 'hemoptise'), H('咯血')));
 const PREVIOUS = (key: string) => flag(key, any(L('tvp previa', 'tep previo', 'antecedente de tvp', 'antecedente de tep', 'antecedentes de tvp', 'previous dvt', 'previous pe', 'prior dvt', 'prior pe', 'history of dvt', 'history of pe', 'tvp previo', 'trombose venosa previa'), H('既往深静脉血栓', '既往肺栓塞')));
 const CANCER = (key: string) => flag(key, any(L('cancer activo', 'neoplasia activa', 'cancer en tratamiento', 'active cancer', 'cancro ativo', 'cancer ativo'), H('活动性肿瘤', '活动性癌症')));
 
@@ -127,7 +164,7 @@ export const SCORE_RULES: Record<string, Rule[]> = {
     flag('localized_deep_vein_tenderness', any(L('dolor a la palpacion del sistema venoso profundo', 'dolor localizado en el trayecto venoso', 'localized tenderness', 'deep vein tenderness', 'dor localizada no trajeto venoso'), H('深静脉压痛'))),
     flag('entire_leg_swollen', any(L('pierna entera hinchada', 'toda la pierna hinchada', 'entire leg swollen', 'whole leg swelling', 'perna inteira inchada'), H('整条腿肿胀'))),
     flag('calf_swelling_ge3cm', any(L('aumento de perimetro de la pantorrilla', 'calf swelling', 'inchaco da barriga da perna'), H('小腿肿胀'))),
-    flag('pitting_edema_symptomatic_leg', any(L('edema con fovea', 'pitting edema', 'edema com cacifo'), H('凹陷性水肿'))),
+    flag('pitting_edema_symptomatic_leg', any(L('edema con fovea', 'pitting edema', 'pitting oedema', 'edema com cacifo'), H('凹陷性水肿'))),
     flag('collateral_superficial_nonvaricose_veins', any(L('venas colaterales superficiales', 'collateral superficial veins', 'veias colaterais superficiais'), H('浅静脉侧支'))),
     PREVIOUS('previous_dvt'),
     flag('alternative_diagnosis_at_least_as_likely', any(L('diagnostico alternativo igual o mas probable', 'alternative diagnosis at least as likely', 'diagnostico alternativo tao ou mais provavel'), H('替代诊断同样可能'))),
@@ -144,6 +181,57 @@ export const SCORE_RULES: Record<string, Rule[]> = {
     flag('recent_surgery_or_trauma_requiring_hospitalization_4w', any(L('cirugia o trauma reciente', 'cirugia reciente', 'trauma reciente', 'recent surgery or trauma', 'cirurgia ou trauma recente'), H('近期手术或创伤'))),
   ],
 };
+
+const GRACE_RULES: Rule[] = [
+  { kind: 'age', key: 'age' },
+  num1('heart_rate_bpm', HR_LABELS, ['lpm', 'bpm', '/min'], { bare: true, min: 20, max: 300 }),
+  { kind: 'bp', key: 'systolic_bp_mmHg' },
+  num1('creatinine_mg_dL', any(L('creatinina', 'creatinine', 'cr'), H('肌酐')), ['mg/dl']),
+  { kind: 'roman', key: 'killip_class', max: 4, pattern: String.raw`(?<![\p{L}\p{N}])killip(?:\s*(?:class|clase|classe|grado|grade))?\s*(?:de|:|=)?\s*(iv|iii|ii|i|[1-4])(?![a-z0-9])` },
+  flag('cardiac_arrest_at_admission', any(L('parada cardiaca al ingreso', 'paro cardiaco al ingreso', 'parada cardiorrespiratoria al ingreso', 'cardiac arrest at admission', 'paragem cardiaca na admissao'), H('入院时心脏骤停'))),
+  flag('st_segment_deviation', any(L('desviacion del st', 'elevacion del st', 'descenso del st', 'depresion del st', 'st deviation', 'st elevation', 'st depression', 'desvio do st', 'supradesnivel do st', 'infradesnivel do st'), H('ST段偏移', 'ST段抬高', 'ST段压低'))),
+  flag('elevated_cardiac_biomarkers', any(L('troponina elevada', 'troponina positiva', 'biomarcadores elevados', 'elevated troponin', 'troponin elevated', 'elevated cardiac biomarkers', 'troponina aumentada'), H('肌钙蛋白升高')),
+    any(L('troponina normal', 'troponina negativa', 'biomarcadores normales', 'troponin negative', 'normal troponin', 'troponina negativa'), H('肌钙蛋白正常'))),
+];
+const BLATCHFORD_RULES: Rule[] = [
+  num1('urea_mmol_L', any(L('urea', 'ureia'), H('尿素')), ['mmol/l']),
+  num1('bun_mg_dL', any(L('bun', 'nitrogeno ureico', 'urea nitrogen'), H('尿素氮')), ['mg/dl']),
+  num1('hemoglobin_g_dL', any(L('hemoglobina', 'hemoglobin', 'haemoglobin', 'hb', 'hgb'), H('血红蛋白')), ['g/dl']),
+  { kind: 'choice', key: 'sex', options: [
+    ['female', any(L('mujer', 'femenina', 'female', 'woman', 'feminino', 'mulher'), H('女性', '女'))],
+    ['male', any(L('varon', 'hombre', 'masculino', 'male', 'man', 'homem'), H('男性', '男'))]] },
+  { kind: 'bp', key: 'systolic_bp_mmHg' },
+  num1('pulse_bpm', HR_LABELS, ['lpm', 'bpm', '/min'], { bare: true, min: 20, max: 300 }),
+  flag('melena', any(L('melena', 'melenas', 'heces negras', 'black stool', 'melaena', 'fezes negras'), H('黑便'))),
+  flag('syncope', any(L('sincope', 'sincopal', 'syncope'), H('晕厥'))),
+  flag('hepatic_disease', any(L('hepatopatia', 'enfermedad hepatica', 'cirrosis', 'hepatic disease', 'liver disease', 'cirrhosis', 'doenca hepatica', 'cirrose'), H('肝病', '肝硬化'))),
+  flag('heart_failure', any(L('insuficiencia cardiaca', 'icc', 'heart failure', 'cardiac failure'), H('心力衰竭', '心衰'))),
+];
+const YEARS_RULES: Rule[] = [
+  flag('clinical_signs_dvt', any(L('signos de tvp', 'signos clinicos de tvp', 'clinical signs of dvt', 'dvt signs', 'sinais de tvp'), H('深静脉血栓体征'))),
+  HEMOPTYSIS,
+  flag('pe_most_likely', any(L('tep como diagnostico mas probable', 'tep es el diagnostico mas probable', 'pe most likely', 'pe is the most likely diagnosis', 'pe as the most likely diagnosis', 'tep e o diagnostico mais provavel', 'tep como diagnostico mais provavel'), H('肺栓塞最可能'))),
+  num1('d_dimer_ng_mL_feu', any(L('dimero d', 'd-dimero', 'd dimero', 'd-dimer', 'd dimer', 'dimero-d'), H('D二聚体', 'D-二聚体')), ['ng/mlfeu'], { min: 0 }),
+];
+const NIHSS_ITEMS: [string, string, number, boolean][] = [
+  ['items.1a_loc', any(L('1a', 'nivel de consciencia', 'level of consciousness', 'nivel de consciencia', 'nivel de consciencia'), H('意识水平')), 3, false],
+  ['items.1b_loc_questions', any(L('1b', 'preguntas', 'questions', 'perguntas'), H('意识问题')), 2, false],
+  ['items.1c_loc_commands', any(L('1c', 'ordenes', 'comandos', 'commands'), H('意识指令')), 2, false],
+  ['items.2_best_gaze', any(L('mirada', 'best gaze', 'gaze', 'olhar'), H('凝视')), 2, true],
+  ['items.3_visual', any(L('campos visuales', 'visual fields', 'campos visuais', 'visual'), H('视野')), 3, true],
+  ['items.4_facial_palsy', any(L('paresia facial', 'facial palsy', 'paralisia facial', 'facial paresis'), H('面瘫')), 3, true],
+  ['items.5a_left_arm', any(L('5a', 'brazo izquierdo', 'left arm', 'braco esquerdo'), H('左上肢', '左臂')), 4, false],
+  ['items.5b_right_arm', any(L('5b', 'brazo derecho', 'right arm', 'braco direito'), H('右上肢', '右臂')), 4, false],
+  ['items.6a_left_leg', any(L('6a', 'pierna izquierda', 'left leg', 'perna esquerda'), H('左下肢', '左腿')), 4, false],
+  ['items.6b_right_leg', any(L('6b', 'pierna derecha', 'right leg', 'perna direita'), H('右下肢', '右腿')), 4, false],
+  ['items.7_limb_ataxia', any(L('ataxia', 'limb ataxia', 'ataxia de miembros'), H('共济失调')), 2, true],
+  ['items.8_sensory', any(L('sensibilidad', 'sensory', 'sensibilidade'), H('感觉')), 2, true],
+  ['items.9_best_language', any(L('lenguaje', 'language', 'linguagem', 'afasia', 'aphasia'), H('语言')), 3, false],
+  ['items.10_dysarthria', any(L('disartria', 'dysarthria'), H('构音障碍')), 2, true],
+  ['items.11_extinction_inattention', any(L('extincion', 'inatencion', 'extinction', 'inattention', 'negligencia', 'neglect', 'extincao'), H('消退', '忽视')), 2, true],
+];
+const NIHSS_RULES: Rule[] = NIHSS_ITEMS.map(([key, labels, max, zero]) => item(key, labels, max, zero));
+Object.assign(SCORE_RULES, { 'grace-2': GRACE_RULES, 'glasgow-blatchford': BLATCHFORD_RULES, 'years-pe': YEARS_RULES, nihss: NIHSS_RULES });
 
 const MMOLL = ['mmol/l'];
 const ELECTROLYTES = (): Rule[] => [
