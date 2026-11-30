@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T20:42:00Z",
-  "pr_reference": "PR157 (P1 Batch 2 continuation — profiles 16 to 19)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_2_SEPSIS_STROKE_STATUS_MENINGITIS",
   "profile_id": "tx-acute-ischemic-stroke-adult",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "NOT_APPLICABLE_INPATIENT_STROKE_UNIT_ONLY",
   "display_name_es": "Ictus isquémico agudo (Código Ictus — reperfusión IV y trombectomía) — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -245,20 +245,14 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Elección de fibrinolítico IV en ictus <= 4,5 h (tenecteplasa vs alteplasa)",
+        "topic": "Elección entre Tenecteplasa 0,25 mg/kg (máx 25 mg) vs Alteplasa 0,9 mg/kg (máx 90 mg) en ictus isquémico agudo <= 4,5 h",
         "positions": {
-          "US_AHA_ASA_2026_and_EMA_2025": "Tenecteplasa `0,25 mg/kg` (máx `25 mg`) y alteplasa `0,9 mg/kg` (máx `90 mg`) son opciones de 1.ª línea aprobadas; tenecteplasa ofrece ventaja operativa de bolo único y mayor recanalización en LVO.",
-          "PRIOR_2018_2019_GUIDELINES": "Alteplasa era única opción aprobada de rutina."
+          "EU_ESO_2021_2023": "Tenecteplasa 0,25 mg/kg (máx 25 mg) como alternativa razonable/preferible en LVO y <= 4,5 h frente a alteplasa 0,9 mg/kg (Berge et al., Eur Stroke J 2021;6:I-LXII, doi:10.1177/2396987321989865; Alamowitch et al., Eur Stroke J 2023, doi:10.1177/23969873221150022).",
+          "EU_EMA_ES_PT_SMPC": "Metalyse 25 mg aprobado por EMA (EU/1/00/169) en <= 4,5 h (0,25 mg/kg máx 25 mg); Actilyse CIMA 59494 / Infomed d0f741a5 §4.3 mantiene contraindicación en PA >= 185/110 mmHg y anticoagulación activa.",
+          "US_AHA_ASA_2026": "Respalda tenecteplasa 0,25 mg/kg (máx 25 mg; TNKase 25 mg aprobado FDA mar 2025, BLA 103909) y alteplasa 0,9 mg/kg en <= 4,5 h con bloqueo estricto de antitrombóticos 24 h post-IVT.",
+          "UK_NICE_NG128_2023": "Alteplasa o tenecteplasa dentro de 4,5 h tras neuroimagen urgente excluyendo hemorragia y PA < 185/110 mmHg (NICE NG128, https://www.nice.org.uk/guidance/ng128)."
         },
-        "evidence_based_resolution": "Incluir ambas opciones (`TNK 0,25 mg/kg` máx `25 mg` y `alteplasa 0,9 mg/kg` máx `90 mg`) con bloqueo duro contra `0,4 mg/kg` y contra el vial de `50 mg` de IAMCEST."
-      },
-      {
-        "topic": "Umbral de INR con AVK para trombólisis (1,7 guías vs 1,3 ficha técnica Actilyse)",
-        "positions": {
-          "AHA_ASA_2026_and_ESO_2021": "Admiten IVT si `INR <= 1,7`.",
-          "ACTILYSE_ES_PT_SMPC_4_3": "Contraindica en anticoagulación oral efectiva (`INR > 1,3`)."
-        },
-        "evidence_based_resolution": "Señalar explícitamente la franja `1,3 < INR <= 1,7` como discrepancia guía vs ficha técnica que requiere valoración del neurólogo."
+        "evidence_based_resolution": "Claves normalizadas por familia emisora (eliminando claves sin prefijo `ACTILYSE_ES_PT_SMPC_4_3` y `AHA_ASA_2026_and_ESO_2021`); ambos fibrinolíticos habilitados con techo estricto 25 mg para TNK (prohibido 0,4 mg/kg y prohibido confundir con vial 50 mg de IAMCEST)."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -298,5 +292,6 @@
       "jurisdiction_label": "Reino Unido (NICE NG128 / RCP Stroke Guideline — consulta de referencia)",
       "notes": "Trombólisis `<= 4,5 h` (alteplasa o tenecteplasa `0,25 mg/kg` según actualización UK) + trombectomía en LVO."
     }
-  }
+  },
+  "runtime_allowed": false
 }

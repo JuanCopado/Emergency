@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T22:10:00Z",
-  "pr_reference": "PR157 (P1 Batch 9 continuation — profiles 44 to 47)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_9_AWS_ORTHOSCI_ENDOCARDITIS_NEUROMUSCULAR",
   "profile_id": "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "NOT_APPLICABLE_INPATIENT_NEUROLOGY_ICU_ONLY",
   "display_name_es": "Emergencias neuromusculares con riesgo respiratorio: síndrome de Guillain-Barré (SGB) y crisis miasténica — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -99,7 +99,7 @@
     "resolved_additional_alerts": [
       {
         "id": "ALR-GBS-NO-STEROIDS-NO-SECOND-IVIG",
-        "resolution": "EAN/PNS 2023: prohibidos corticoides en SGB (solos o con IVIg) y prohibido 2.º ciclo rutinario de IVIg; prohibida succinilcolina en intubación de SGB (hiperpotasemia mortal)."
+        "resolution": "EAN/PNS 2023 (`doi:10.1111/jns.12594`, PMID 37814551): recomienda en contra de corticoides orales, emite recomendación DÉBIL en contra de corticoides IV y recomienda en contra de 2.º ciclo rutinario de IVIg (SID-GBS) y de PLEX seguido inmediatamente de IVIg; prohibida succinilcolina en intubación de SGB (hiperpotasemia mortal)."
       },
       {
         "id": "ALR-MG-DRUG-EXACERBATION-AND-NO-SUCCINYLCHOLINE-GBS",
@@ -216,11 +216,13 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Elección entre IVIg vs PLEX en SGB y crisis miasténica",
+        "topic": "IVIg vs PLEX en SGB y crisis miasténica, prohibición de corticoides en SGB y regla 20/30/40",
         "positions": {
-          "EU_EAN_PNS_2023_and_INTL_MG_2021": "Eficacia comparable como 1.ª línea en ambos síndromes; en crisis miasténica algunos expertos prefieren PLEX por inicio algo más rápido cuando disponible, mientras IVIg es más accesible de inmediato; nunca combinar secuencialmente de rutina."
+          "EU_EAN_PNS_2023_GBS": "IVIg 0,4 g/kg/d × 5 d o PLEX 1.ª línea equivalente; recomienda en contra de 2.º ciclo de IVIg en mal pronóstico (SID-GBS) y en contra de corticoides orales, y emite recomendación DÉBIL en contra de corticoides IV (van Doorn et al., J Peripher Nerv Syst 2023;28:535-563, doi:10.1111/jns.12594, PMID 37814551).",
+          "INTL_MG_CONSENSUS_2021": "PLEX o IVIg 1.ª línea en crisis miasténica (PLEX con inicio algo más rápido si disponible), suspender piridostigmina al intubar y evitar fármacos exacerbadores (Narayanaswami et al., Neurology 2021;96:114-122, doi:10.1212/WNL.0000000000011124).",
+          "UK_ABN_MG_GUIDELINE": "Vigilancia CVF/regla 20-30-40 sin esperar caída de SpO2; bloqueo de aminoglucósidos, quinolonas, macrólidos y MgSO4 (Sussman et al., Pract Neurol 2015;15:199-206, doi:10.1136/practneurol-2015-001126)."
         },
-        "evidence_based_resolution": "Mantener ambas opciones de 1.ª línea según disponibilidad hospitalaria y contraindicaciones individuales."
+        "evidence_based_resolution": "Separación estricta de SGB (sin corticoides, sin succinilcolina) y crisis miasténica (PLEX/IVIg, suspender Mestinon al intubar, reducir rocuronio ~50 %)."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -259,6 +261,13 @@
     "UK_REFERENCE": {
       "jurisdiction_label": "Reino Unido (EAN/PNS 2023 / ABN MG Guideline — consulta de referencia)",
       "notes": "IVIg `0,4 g/kg/d × 5 d` o PLEX; prohibidos corticoides en SGB; vigilancia CVF/regla 20-30-40."
+    }
+  },
+  "runtime_allowed": false,
+  "verified_literal_locators_v9": {
+    "primary_guideline": "van Doorn PA et al. EAN/PNS Guideline on diagnosis and treatment of Guillain-Barré syndrome. J Peripher Nerv Syst. 2023;28:535-563 (doi:10.1111/jns.12594, PMID 37814551)",
+    "locators": {
+      "steroids_and_second_ivig": "Abstract & Treatment Recommendations (PMID 37814551): recommends against oral corticosteroids, 'weakly recommends against using IV corticosteroids', recommends against a second IVIg course in poor-prognosis GBS, and does not recommend PE followed immediately by IVIg."
     }
   }
 }

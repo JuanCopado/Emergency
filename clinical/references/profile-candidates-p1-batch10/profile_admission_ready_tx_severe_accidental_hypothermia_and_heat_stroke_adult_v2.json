@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T22:18:00Z",
-  "pr_reference": "PR157 (P1 Batch 10 continuation — profiles 48 to 51)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_10_TOX_THERMAL_CARDIOTHORACIC_PEDIATRICS2",
   "profile_id": "tx-severe-accidental-hypothermia-and-heat-stroke-adult",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "NOT_APPLICABLE_INPATIENT_ICU_OR_ECMO_CENTER_ONLY",
   "display_name_es": "Emergencias térmicas graves: hipotermia accidental grave y golpe de calor — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -258,6 +258,19 @@
     "UK_REFERENCE": {
       "jurisdiction_label": "Reino Unido (RCUK / ERC — consulta de referencia)",
       "notes": "Alineado íntegramente con ERC Special Circumstances (< 30 °C sin adrenalina, máx 3 descargas, ECMO)."
+    }
+  },
+  "runtime_allowed": false,
+  "verified_literal_locators_v9": {
+    "primary_guidelines": [
+      "Lott C et al. ERC Guidelines 2021: Cardiac arrest in special circumstances. Resuscitation. 2021;161:152-219 (doi:10.1016/j.resuscitation.2021.02.011)",
+      "AHA 2025 Guidelines Part 10: Adult and Pediatric Special Circumstances of Resuscitation & AHA 2020/2023 ACLS (doi:10.1161/CIR.0000000000000916)",
+      "Eifling KP et al. WMS Clinical Practice Guidelines for Heat Illness: 2024 Update. Wilderness Environ Med. 2024;35(1_suppl):112S-127S (doi:10.1177/10806032241227924)"
+    ],
+    "locators": {
+      "erc_2021_hypothermia": "Section 'Hypothermia — Accidental hypothermia' & Fig. 5 'Management in accidental hypothermia': check vital signs up to 1 min; if VF persists after 3 shocks delay further attempts until core T > 30 °C; withhold adrenaline if core T < 30 °C; increase adrenaline intervals to 6–10 min if core T > 30 °C; ECLS/ECMO preferred.",
+      "aha_divergence": "AHA Part 10 Special Circumstances (2025) / AHA ACLS: reconoce la divergencia en torno a < 30 °C permitiendo vasopresor estándar concurrente al recalentamiento (localizador exacto de página/tabla de Part 10 2025 pendiente de PDF abierto).",
+      "wms_2024_heat_stroke": "Section Treatment of Heat Stroke (pp. 112S–127S): enfriamiento físico rápido (< 39 °C en <= 30 min); no recomendados antipiréticos, AINE ni dantroleno."
     }
   }
 }

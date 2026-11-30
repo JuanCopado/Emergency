@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T19:40:00Z",
-  "pr_reference": "PR157 (P1 Batch 1 continuation over PR155/PR156)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_1_GOUT_UGIB_ANAPHYLAXIS_DKAHHS",
   "profile_id": "tx-dka-hhs-adult",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "NOT_APPLICABLE_INPATIENT_METABOLIC_MONITORING_ONLY",
   "display_name_es": "Cetoacidosis diabética (CAD) y estado hiperglucémico hiperosmolar (SHH) — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -100,7 +100,7 @@
   ],
   "treatment_and_pharmacological_preparation": {
     "initial_measures": [
-      "**BLOQUEO DURO DE POTASIO (`CONF-05` — ADA 2024):** **VERIFICAR `K+` SÉRICO ANTES DE INICIAR INSULINA IV.** Si **`K+ < 3,5 mmol/L`** -> **DETENER / NO INICIAR INSULINA IV**, iniciar reposición inmediata de potasio diluido (`10–40 mEq/h` según vía venosa y monitorización ECG) y reevaluar hasta **`K+ >= 3,5 mmol/L`** antes de abrir bomba de insulina.",
+      "**BLOQUEO DURO DE POTASIO (`CONF-05` — Consenso Internacional ADA/EASD/JBDS/AACE/DTS 2024, doi:10.2337/dci24-0032 §Potassium):** **VERIFICAR `K+` SÉRICO ANTES DE INICIAR INSULINA IV.** Si **`K+ < 3,5 mmol/L`** -> **DETENER / NO INICIAR INSULINA IV** e iniciar reposición de KCl diluido a **`10 mmol/h`** (tasa de inicio consensuada, no techo universal) hasta superar **`K+ > 3,5 mmol/L`**; objetivo **`K+ 4,0–5,0 mmol/L`**; control a las 2 h tras iniciar insulina y cada 4 h hasta resolución. Tasas `> 10–20 mmol/h` (hasta `40 mmol/h`) se restringen exclusivamente a hipopotasemia grave refractaria (`< 3,0 mmol/L`) en UCI por vía central con monitorización ECG continua.",
       "**FLUIDOTERAPIA ISOTÓNICA INICIAL (ADA 2024):** iniciar cristaloide isotónico (`NaCl 0,9 %` o cristaloide equilibrado) a **`500–1.000 mL/h`** durante las primeras `2–4 h` (ajustar más conservadoramente si IC, ERC avanzada o anciano), reevaluando perfusión, `corrected-sodium-glucose` y diuresis.",
       "**BUSCAR Y TRATAR EL DESENCADENANTE:** ECG 12 derivaciones, foco infeccioso (cultivos/antibióticos precoces si sepsis `CONF-06`), revisión de iSGLT2 (riesgo de **CAD euglucémica** con glucosa `< 200–250 mg/dL`: suspender iSGLT2 de inmediato y añadir dextrosa precoz junto con insulina)."
     ],
@@ -116,7 +116,7 @@
           },
           {
             "drug": "potassium_chloride_iv_titrated",
-            "regimen": "Objetivo sérico **`K+ 4,0–5,0 mmol/L`** (verificando diuresis): si `K+ < 3,5` -> **STOP insulina**, reponer `10–40 mEq/h` hasta `>= 3,5`; si `K+ 3,5–5,0` -> añadir `20–30 mEq` de KCl por cada litro de fluido; si `K+ > 5,0` -> no añadir K+ y repetir analítica cada `2 h`.",
+            "regimen": "Objetivo sérico **`K+ 4,0–5,0 mmol/L`** (verificando diuresis; ADA/EASD/JBDS 2024 `doi:10.2337/dci24-0032` §Potassium): si `K+ < 3,5 mmol/L` -> **STOP insulina**, iniciar reposición a **`10 mmol/h`** hasta `> 3,5 mmol/L` (escalada `> 10–20 mmol/h` hasta `40 mmol/h` restringida exclusivamente a UCI con vía central y ECG continuo en hipopotasemia grave refractaria `< 3,0 mmol/L`); si `K+ 3,5–5,0 mmol/L` -> añadir `20–30 mmol` de KCl por cada litro de fluido IV; si `K+ > 5,0 mmol/L` -> no añadir K+ y reevaluar cada 2 h (control a las 2 h tras iniciar insulina y cada 4 h hasta resolución).",
             "preparation_and_high_alert_guard": "**MEDICAMENTO DE ALTO RIESGO (`CIMA 72540/60354`, `2 mEq/mL` = `15 %`):** **PROHIBIDO inyectar KCl concentrado sin diluir** (parada cardiaca letal). Concentración periférica máxima `<= 40 mEq/L` y velocidad habitual `<= 10–20 mEq/h`; concentraciones o velocidades mayores (`20–40 mEq/h` en hipopotasemia grave de CAD) exigen **vena central/alto flujo + monitorización ECG continua**."
           },
           {
@@ -284,18 +284,13 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Umbral diagnóstico y de resolución de CAD (ADA/EASD/JBDS 2024)",
+        "topic": "Reposición inicial de potasio con K+ < 3,5 mmol/L e insulina en CAD/SHH",
         "positions": {
-          "INTL_ADA_EASD_JBDS_2024": "Consenso unificado 2024: diagnóstico `glucosa >= 200 mg/dL` (o historia de DM para CAD euglucémica) + `BHB >= 3,0 mmol/L` + `pH < 7,3` o `HCO3 < 18 mmol/L`; resolución `BHB < 0,6 mmol/L` y `pH >= 7,3` o `HCO3 >= 18 mmol/L`."
+          "US_ADA_EASD_2024": "Si K+ < 3,5 mmol/L iniciar reposición a 10 mmol/h y diferir insulina hasta K+ > 3,5 mmol/L; objetivo 4–5 mmol/L; reposición habitual 20–30 mmol/L de fluido (Umpierrez et al., Diabetes Care 2024;47:1257-1275, doi:10.2337/dci24-0032, §Potassium).",
+          "UK_JBDS_IP_2023": "Insulina a tasa fija 0,1 UI/kg/h (sin bolo) tras confirmar K+ >= 3,5 mmol/L; si K+ < 3,5 mmol/L diferir insulina y escalar a UCI/vía central para reposición vigilada con ECG continuo (JBDS-IP DKA Guideline rev. 2023, https://abcd.care/jbds-ip).",
+          "EU_EASD_2024": "Coautoría europea del consenso 2024 (Diabetologia 2024, doi:10.1007/s00125-024-06183-8): misma tasa de inicio 10 mmol/h y criterios diagnósticos unificados de CAD/SHH."
         },
-        "evidence_based_resolution": "Adopción directa del consenso transatlántico unificado ADA/EASD/JBDS/AACE/DTS 2024 (PMID 39052901)."
-      },
-      {
-        "topic": "Dosis de insulina IV en SHH puro vs CAD",
-        "positions": {
-          "INTL_ADA_2024_and_UK_JBDS_2022": "Consenso: CAD `0,1 UI/kg/h` fija; SHH puro priorizar fluidoterapia y usar dosis menor `0,05 UI/kg/h` una vez que la glucosa deja de caer con fluidos solos (evitar caídas osmóticas rápidas)."
-        },
-        "evidence_based_resolution": "Estratos excluyentes CAD (`0,1 UI/kg/h`) vs SHH puro (`0,05 UI/kg/h` tras fluidos)."
+        "evidence_based_resolution": "Adoptar inicio en 10 mmol/h con bloqueo duro de insulina si K+ < 3,5 mmol/L (`CONF-05`), reservando tasas > 20 mEq/h exclusivamente para hipopotasemia severa refractaria en UCI con vía central y ECG continuo."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -335,5 +330,6 @@
       "jurisdiction_label": "Reino Unido (JBDS-IP 2022/2023 — consulta de referencia)",
       "notes": "FRIII `0,1 units/kg/h` en CAD continuando insulina basal habitual; `0,05 units/kg/h` en SHH solo si glucosa cae `< 5 mmol/L/h` tras fluidos."
     }
-  }
+  },
+  "runtime_allowed": false
 }

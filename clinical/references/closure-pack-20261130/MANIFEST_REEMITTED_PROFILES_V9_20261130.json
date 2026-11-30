@@ -1,0 +1,594 @@
+{
+  "schema": "emergency.gemini-pr157-reemitted-profiles-manifest.v9",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "last_checked_modified": false,
+  "colchicine_pt_decision_untouched": true,
+  "summary": {
+    "total_base_profiles": 51,
+    "reemitted_profiles_count": 31,
+    "untouched_base_profiles_count": 20,
+    "claude_v3_intl01_closed": 23,
+    "claude_v3_intl02_closed": 3,
+    "ambiguous_dual_jurisdiction_ids_split": 5,
+    "clinical_discrepancy_profiles_patched": 6,
+    "literal_locator_profiles_updated": 5
+  },
+  "reemitted_profiles": [
+    {
+      "profile_id": "tx-acute-adrenal-crisis-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch3/profile_admission_ready_tx_acute_adrenal_crisis_adult_v1.json",
+      "old_sha256": "b5ba3a48ec7ab40416a3f154b390018560ea40cffb0a45e572eb9edb205d6aff",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch3/profile_admission_ready_tx_acute_adrenal_crisis_adult_v2.json",
+      "new_bytes": 17224,
+      "new_sha256": "7ac636dcd4bac9ec670035c6518c9a72f6075fc853e75d80f9a6c6d37d4642f7",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['INTL_ENDOCRINE_SOCIETY_and_UK_SFE_2025']] -> [['US_ENDOCRINE_SOCIETY_2016', 'UK_NICE_NG243_2024_SFE', 'EU_ESE_CONSENSUS']])."
+      ]
+    },
+    {
+      "profile_id": "tx-acute-gout-flare-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch1/profile_admission_ready_tx_acute_gout_flare_adult_v1.json",
+      "old_sha256": "c3be09f859340be5535e7d6d38c2b531c327ec59051e3afd67e35f23ace7b7c6",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch1/profile_admission_ready_tx_acute_gout_flare_adult_v2.json",
+      "new_bytes": 22749,
+      "new_sha256": "0fd02498f652e7ff2b324328cf6b8ee389d894bbe2d5b5fa58bf0aa64c1416ff",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['US_ACR_2020_EU_EULAR_2016_UK_NICE_NG219'], ['ES_CIMA_78947', 'US_FDA_COLCRYS_ACR_2020']] -> [['EU_EULAR_2016', 'US_ACR_2020', 'UK_NICE_NG219_2022']])."
+      ]
+    },
+    {
+      "profile_id": "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch6/profile_admission_ready_tx_acute_intra_abdominal_infection_appendicitis_diverticulitis_peritonitis_adult_v1.json",
+      "old_sha256": "72d6b346db7df43e66fae8bf8dfea17ab605b1a0d8add8db37899b8a2a6de385",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch6/profile_admission_ready_tx_acute_intra_abdominal_infection_appendicitis_diverticulitis_peritonitis_adult_v2.json",
+      "new_bytes": 17593,
+      "new_sha256": "52a6238016e26c97cafa61f1989b2b0a90697193e29e3705c19e99f01a7a17e0",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['EU_WSES_2020_and_US_AGA_2021']] -> [['EU_WSES_2020', 'US_AGA_2021_SIS_2017', 'UK_NICE_NG147']])."
+      ]
+    },
+    {
+      "profile_id": "tx-acute-ischemic-stroke-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_acute_ischemic_stroke_adult_v1.json",
+      "old_sha256": "b1e899fd3931c8464d7aaf1f0c138cc00e3a5d71ac9400903fa581436d543259",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_acute_ischemic_stroke_adult_v2.json",
+      "new_bytes": 19115,
+      "new_sha256": "0a6165864299bc3d096984d8a3e74d64278fdf022e95ec0f8306e35257f009c0",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01+INTL-02] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['US_AHA_ASA_2026_and_EMA_2025', 'PRIOR_2018_2019_GUIDELINES'], ['AHA_ASA_2026_and_ESO_2021', 'ACTILYSE_ES_PT_SMPC_4_3']] -> [['EU_ESO_2021_2023', 'EU_EMA_ES_PT_SMPC', 'US_AHA_ASA_2026', 'UK_NICE_NG128_2023']])."
+      ]
+    },
+    {
+      "profile_id": "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch8/profile_admission_ready_tx_acute_limb_ischemia_and_acute_mesenteric_ischemia_adult_v1.json",
+      "old_sha256": "6ceaeccaa8f965ce2dbc2922e3ee622a1fd5964c8d7b270f16edc1da78f09736",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch8/profile_admission_ready_tx_acute_limb_ischemia_and_acute_mesenteric_ischemia_adult_v2.json",
+      "new_bytes": 18144,
+      "new_sha256": "51e83f8dd9b4ff25f876340aa28485f4f780dd3c0c7393b22a61cbe8a562539a",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['INTL_ESC_ESVS_WSES']] -> [['EU_ESC_2024_ESVS_2020_WSES', 'US_ACC_AHA_2024_PAD']])."
+      ]
+    },
+    {
+      "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch5/profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v1.json",
+      "old_sha256": "16585c58468b3b60647077e3aa6643c0059861df7c31f184805da0acf7a9d414",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch5/profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v2.json",
+      "new_bytes": 18643,
+      "new_sha256": "99c0dee9ec7706ca3bfdd695bae2901eb2a7ca5502f3af81a763843a9d18a155",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['INTL_ACG_2024_WATERFALL']] -> [['US_ACG_2024', 'UK_NICE_NG104', 'INTL_TOKYO_TG18_CHOLANGITIS']])."
+      ]
+    },
+    {
+      "profile_id": "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch9/profile_admission_ready_tx_alcohol_withdrawal_delirium_tremens_and_wernicke_adult_v1.json",
+      "old_sha256": "bf8e3641dea7fcca02781835c1fc918259d5f9a7708530788d98939941297235",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch9/profile_admission_ready_tx_alcohol_withdrawal_delirium_tremens_and_wernicke_adult_v2.json",
+      "new_bytes": 19242,
+      "new_sha256": "50cfba43d445bef714de1cc1321fc9d7ee0d7d62ee9bb594c83c53f4dbc49a3d",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['EU_EFNS_UK_NICE_and_US_ASAM']] -> [['US_ASAM_2020', 'EU_EFNS_2010_WERNICKE', 'UK_NICE_CG100']])."
+      ]
+    },
+    {
+      "profile_id": "tx-cap-adult",
+      "version_from": "v4",
+      "version_to": "v5",
+      "old_repo_rel_path": "clinical/references/profile-candidates-v5/profile_admission_ready_tx_cap_adult_v4.json",
+      "old_sha256": "d034fc2a35d7a2f35a0c40ea11d35b158f38d109a7c922ea93239260d1c15622",
+      "new_repo_rel_path": "clinical/references/profile-candidates-v5/profile_admission_ready_tx_cap_adult_v5.json",
+      "new_bytes": 38162,
+      "new_sha256": "6be52372aee3ab439a0bd6a614d9b398e160c1025920068f62c9f0be6b3fd904",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[CAP_ORAL_INTAKE_CRITERION_UNVERIFIED] Retirada ingesta oral como supuesta fila independiente de ATS 2025 Tabla 6 y reclasificada explícitamente como nota al pie (el Moussaoui) y criterio práctico de cambio a VO/alta."
+      ]
+    },
+    {
+      "profile_id": "tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch10/profile_admission_ready_tx_cardiac_tamponade_tension_pneumothorax_and_fulminant_myocarditis_adult_v1.json",
+      "old_sha256": "f4b8860ebe8634fe8948610c2e7e4c231f95dbb46a35e05566fac9da3308435e",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch10/profile_admission_ready_tx_cardiac_tamponade_tension_pneumothorax_and_fulminant_myocarditis_adult_v2.json",
+      "new_bytes": 19378,
+      "new_sha256": "64f9ffe09fc35784452b6333a5fa1eb1e0dbbe750b434f71622c7774eae305a3",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['EU_ESC_2025_and_US_AHA']] -> [['EU_ESC_2025_MYOCARDITIS_PERICARDITIS', 'US_AHA_2020_ATLS10', 'UK_BTS_2023_PLEURAL']]).",
+        "[LOCATORS_V9] Añadidos localizadores literales de ESC 2025 ehaf192 (§4.5.4 p. 25/3976, Table 17, §6.3.2 p. 3993, Table 19) y matiz observacional de drenaje pericárdico mínimo in extremis en disección Tipo A (Hayashi 2012)."
+      ]
+    },
+    {
+      "profile_id": "tx-copd-exacerbation-adult",
+      "version_from": "v2",
+      "version_to": "v3",
+      "old_repo_rel_path": "clinical/references/profile-candidates-v5/profile_admission_ready_tx_copd_exacerbation_adult_v2.json",
+      "old_sha256": "144c0257be22c79e1556efd952bcba6d84e07962744b5b8d53ab0e1dd74f959e",
+      "new_repo_rel_path": "clinical/references/profile-candidates-v5/profile_admission_ready_tx_copd_exacerbation_adult_v3.json",
+      "new_bytes": 23638,
+      "new_sha256": "62fd7fcdf4c7ea451c91113bedc3e1c45dcbdca6769b545d9e5c10fb2de18fc3",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[AMBIGUOUS_SOURCE_ID_SPLIT] Separado ID ambiguo CIMA-80066-INFARMED-AMOXCLAV en ES-CIMA-80066-AMOXICILINA-CLAVULANICO-875-125 (verificado ES) y PT-PENDING-INFOMED-AMOXICILINA-CLAVULANICO-875-125 (pendiente lectura directa en Infomed)."
+      ]
+    },
+    {
+      "profile_id": "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch10/profile_admission_ready_tx_critical_toxicology_bb_ccb_tca_and_toxic_alcohols_adult_v1.json",
+      "old_sha256": "f37bb820b4aa14e00ec33651f5bf72a3ce307c495e225b71bad6a02a8f3b4e99",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch10/profile_admission_ready_tx_critical_toxicology_bb_ccb_tca_and_toxic_alcohols_adult_v2.json",
+      "new_bytes": 20391,
+      "new_sha256": "a97e027024da21a04ee843d2dbfd1fac04311b01775cd1b6bd803e9c7357999b",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['US_AHA_2023_and_EU_TOX']] -> [['US_AHA_2023_POISONING', 'EU_FETOC_RED_ANTIDOTOS', 'UK_TOXBASE_NPIS']]).",
+        "[LOCATORS_V9] Añadidos localizadores literales verificados de AHA 2023 Poisoning (p. e150 #3, pp. e150–e154) y reserva transparente sobre verificación pendiente de tabla COR/LOE individual BB vs CCB y VA-ECMO."
+      ]
+    },
+    {
+      "profile_id": "tx-dka-hhs-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch1/profile_admission_ready_tx_dka_hhs_adult_v1.json",
+      "old_sha256": "30bab58d93aa6570e94bb45fcabac8cc41184a2fdff4f19a59acd9da51a1fe7c",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch1/profile_admission_ready_tx_dka_hhs_adult_v2.json",
+      "new_bytes": 22663,
+      "new_sha256": "143dcb9e4a201b462ad39809e304ce8e47ec2af369c2a3c86205b2350ecde143",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['INTL_ADA_EASD_JBDS_2024'], ['INTL_ADA_2024_and_UK_JBDS_2022']] -> [['US_ADA_EASD_2024', 'UK_JBDS_IP_2023', 'EU_EASD_2024']]).",
+        "[DKA_POTASSIUM_RATE_ABOVE_ADA_2024_START_RATE] Reemplazada pauta genérica '10–40 mEq/h' por inicio en 10 mmol/h con bloqueo duro de insulina hasta K+ > 3,5 mmol/L (ADA/EASD/JBDS 2024 §Potassium), restringiendo > 10–20 mmol/h (hasta 40 mmol/h) a UCI con vía central y ECG en K+ < 3,0 mmol/L refractaria."
+      ]
+    },
+    {
+      "profile_id": "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch7/profile_admission_ready_tx_febrile_neutropenia_and_tumor_lysis_syndrome_adult_v1.json",
+      "old_sha256": "4536364865ec6ba62ad609fa7498b3fa6a3173d94705339d4e8351144da64d39",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch7/profile_admission_ready_tx_febrile_neutropenia_and_tumor_lysis_syndrome_adult_v2.json",
+      "new_bytes": 21083,
+      "new_sha256": "07947391651ab19bf3ce17687b0bdbbedf1de7dbc6435536bfdd54156cb1ae17",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01+INTL-02] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['EMA_FASTURTEC_AND_FDA_ELITEK', 'CLINICAL_HEMATOLOGY_PRACTICE']] -> [['EU_ESMO_2016_EMA_FASTURTEC', 'US_IDSA_NCCN_ASCO', 'UK_NICE_CG151']])."
+      ]
+    },
+    {
+      "profile_id": "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch9/profile_admission_ready_tx_guillain_barre_syndrome_and_myasthenic_crisis_adult_v1.json",
+      "old_sha256": "694bcd8409738e30db023dd9f20ebea230d98d0af3e6c06881c1940bb88e7f9d",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch9/profile_admission_ready_tx_guillain_barre_syndrome_and_myasthenic_crisis_adult_v2.json",
+      "new_bytes": 19855,
+      "new_sha256": "f2848f12252395f2a9a9fef8904a8ac985b9a52e325e58736deba7d1a6363729",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['EU_EAN_PNS_2023_and_INTL_MG_2021']] -> [['EU_EAN_PNS_2023_GBS', 'INTL_MG_CONSENSUS_2021', 'UK_ABN_MG_GUIDELINE']]).",
+        "[SCITE-HR-06 + LOCATORS_V9] Precisada fuerza GRADE literal de EAN/PNS 2023 (PMID 37814551): en contra de corticoides orales y 2.º ciclo IVIg; recomendación DÉBIL en contra de corticoides IV."
+      ]
+    },
+    {
+      "profile_id": "tx-high-risk-acute-headache-gca-and-cvt-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch6/profile_admission_ready_tx_high_risk_acute_headache_gca_and_cvt_adult_v1.json",
+      "old_sha256": "7c152cd2093fa113f0ac82ce6667085250c797097a0c866290e1f9ec3953a907",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch6/profile_admission_ready_tx_high_risk_acute_headache_gca_and_cvt_adult_v2.json",
+      "new_bytes": 17724,
+      "new_sha256": "62ee94d9c93e996f5729d33ba9184dd42acfaf91eb930bdabe361ae69633fcf8",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['INTL_AHA_ASA_2024_and_ESO']] -> [['EU_EULAR_2018_ESO_2017', 'US_ACR_2021_AHA_ASA_2024', 'UK_BSR_2020']])."
+      ]
+    },
+    {
+      "profile_id": "tx-hypertensive-emergency-and-aortic-dissection-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch5/profile_admission_ready_tx_hypertensive_emergency_and_aortic_dissection_adult_v1.json",
+      "old_sha256": "eb6976ea332232a26b1b732a4696a3f6318e1ea8531b061df9316266cda2ad4d",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch5/profile_admission_ready_tx_hypertensive_emergency_and_aortic_dissection_adult_v2.json",
+      "new_bytes": 17418,
+      "new_sha256": "9e87fd3866cc0f5a2ce663fbcc5a9ef266b3dc091fa3bc9591de0bbc16d78fbd",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['EU_ESC_2024_PAAD_and_US_ACC_AHA']] -> [['EU_ESC_2024_PAAD', 'US_ACC_AHA_2022_AORTIC']])."
+      ]
+    },
+    {
+      "profile_id": "tx-infective-endocarditis-and-septic-arthritis-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch9/profile_admission_ready_tx_infective_endocarditis_and_septic_arthritis_adult_v1.json",
+      "old_sha256": "67c7ed4ab5cf60ca86fc5a30539229c54912543fcd33705c50660ab5a18ea914",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch9/profile_admission_ready_tx_infective_endocarditis_and_septic_arthritis_adult_v2.json",
+      "new_bytes": 20734,
+      "new_sha256": "872dd112b14f0b3ed9fb7b10eabde6cc509b8254bc9c3a2298fef85586ee133e",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['ES_CIMA', 'PT_UK', 'US_AHA_FDA']] -> [['EU_ESC_2023_IE', 'US_AHA_2015_2020_IE', 'UK_BSR_BOA_BSAC_SEPTIC_ARTHRITIS']]).",
+        "[LOCATORS_V9] Completados localizadores literales de ESC 2023 ehad193 (footnote v para retraso rifampicina 3–5 d; Recommendation Table 13 Class III C para prohibición de trombólisis en ictus por EI) y contraste Le Bot 2021 / Ryder 2022."
+      ]
+    },
+    {
+      "profile_id": "tx-major-burns-and-smoke-inhalation-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch7/profile_admission_ready_tx_major_burns_and_smoke_inhalation_adult_v1.json",
+      "old_sha256": "f13f09de9dbbfbd5172c0a27ff5fdb0dce72c8cff60ac24c3db20b3d5792a8b2",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch7/profile_admission_ready_tx_major_burns_and_smoke_inhalation_adult_v2.json",
+      "new_bytes": 16834,
+      "new_sha256": "348f29f12cf6b9383b1ffe5ec8676dafbb1479df21016083823125cbd39d3154",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01+INTL-02] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['US_ABA_2023_CPG', 'LEGACY_PARKLAND']] -> [['US_ABA_2023_CPG', 'EU_EBA_2017_BURN_CARE', 'INTL_ISBI_2016']])."
+      ]
+    },
+    {
+      "profile_id": "tx-nste-acs-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch3/profile_admission_ready_tx_nste_acs_adult_v1.json",
+      "old_sha256": "1c0dc6be660f0e9effec60911ca68510b3d99e1a2d29e978e2583112bead6eba",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch3/profile_admission_ready_tx_nste_acs_adult_v2.json",
+      "new_bytes": 19318,
+      "new_sha256": "8315ef03e2825ce33c4e0bffcc05c2112d6557449ea8fe62682334e091fad6ce",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[SCITE-CON-01] Reconciliada clasificación de Wellens en SCASEST (<24 h en estable sin dolor activo; <2 h solo si muy alto riesgo activo) con ESC 2023 §§5.2.2–5.2.3.1 y ACC/AHA 2025, actualizando caso de prueba y nivel de evidencia de prueba de esfuerzo."
+      ]
+    },
+    {
+      "profile_id": "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch9/profile_admission_ready_tx_open_fracture_compartment_syndrome_and_acute_spinal_cord_injury_adult_v1.json",
+      "old_sha256": "1edce8434e5ef4b747d52ed10295a480479fb65de8b6bdbed5c43b37a29618fa",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch9/profile_admission_ready_tx_open_fracture_compartment_syndrome_and_acute_spinal_cord_injury_adult_v2.json",
+      "new_bytes": 19737,
+      "new_sha256": "42f5711a01246c93c648d72a7e172eaa599e1d96929c9dfabebbc6ee7179d834",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[SCITE-HR-04] Corregida atribución errónea de metilprednisolona (AOSpine/PRAXIS 2024 cubre únicamente PAM 75–80 a 90–95 mmHg × 3–7 d, débil/muy baja certeza sin bajar PAM espontánea; MPSS atribuida correctamente a CNS/AANS 2013 vs AOSpine 2017 doi:10.1177/2192568217703085)."
+      ]
+    },
+    {
+      "profile_id": "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch6/profile_admission_ready_tx_ophthalmic_and_ent_emergencies_aacg_and_severe_epistaxis_adult_v1.json",
+      "old_sha256": "f22f1aefcb68a59adabf3b3a170915d48681625df5d3920b4b04f9ebef5a095a",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch6/profile_admission_ready_tx_ophthalmic_and_ent_emergencies_aacg_and_severe_epistaxis_adult_v2.json",
+      "new_bytes": 20888,
+      "new_sha256": "44858530e325af76e8163b057c87cb5625974f3abe041d017439874028d4fc9c",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['US_AAO_HNS_2020']] -> [['US_AAO_2026_AAO_HNS_2020', 'EU_EGS_5TH_ED_2020', 'UK_ENT_UK_BRS']])."
+      ]
+    },
+    {
+      "profile_id": "tx-pediatric-critical-status-epilepticus-dka-and-intussusception",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch10/profile_admission_ready_tx_pediatric_critical_status_epilepticus_dka_and_intussusception_v1.json",
+      "old_sha256": "02b8137582bc776d2e63767b99bb3f8cff291ef8d360a71ab0cb88feb7ca477e",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch10/profile_admission_ready_tx_pediatric_critical_status_epilepticus_dka_and_intussusception_v2.json",
+      "new_bytes": 20692,
+      "new_sha256": "f51425f38059cedbc82d2cd52a81bfe155b6eaebaba00357dd1abfbf4795ec83",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['INTL_ISPAD_2022_and_UK_BSPED_and_US_PECARN']] -> [['INTL_ISPAD_2022_DKA', 'UK_BSPED_NICE_NG18', 'US_PECARN_ESETT_2020']])."
+      ]
+    },
+    {
+      "profile_id": "tx-renal-colic-and-uti-adult",
+      "version_from": "v5",
+      "version_to": "v6",
+      "old_repo_rel_path": "clinical/references/profile-candidates-v5/profile_admission_ready_tx_renal_colic_uti_adult_v5.json",
+      "old_sha256": "04d87810cbc5fbbae7c112873f0c5cd1aea8e14dee4d894ae125eb6c01fe9c75",
+      "new_repo_rel_path": "clinical/references/profile-candidates-v5/profile_admission_ready_tx_renal_colic_uti_adult_v6.json",
+      "new_bytes": 37286,
+      "new_sha256": "d2aee2cf2091cb7e7c97a47152172436d13de33c549831f82ca79690d7abb6b3",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[SCITE-CON-03 + PT-INFOMED-HONESTY] Eliminada nota errónea 'SIN sulfitos en §2' para Monuril PT (confirmados 0,002 mg sulfitos y 2,213 g sacarosa en RCM Zambon/INFARMED 10-08-2020 §2 y FI PT vigente); separados los 4 IDs ambiguos en ES y PT marcando PT como PENDING_DIRECT_INFOMED_RCM_PDF (sin aceptar copias de terceros como lectura directa de Infomed)."
+      ]
+    },
+    {
+      "profile_id": "tx-sepsis-septic-shock-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_sepsis_septic_shock_adult_v1.json",
+      "old_sha256": "abcf3d0648e88e83b103799aab2e3b338e9668b48b2683dc37e6aaf4c99e90a7",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_sepsis_septic_shock_adult_v2.json",
+      "new_bytes": 21226,
+      "new_sha256": "5b8a809388d26cce6b1b9ee9261682af77a4ff33b9921c22998b07d9d33af7e2",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['INTL_SSC_2021']] -> [['INTL_SSC_2021', 'UK_NICE_NG253_NG51', 'US_IDSA_SCCM']])."
+      ]
+    },
+    {
+      "profile_id": "tx-severe-accidental-hypothermia-and-heat-stroke-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch10/profile_admission_ready_tx_severe_accidental_hypothermia_and_heat_stroke_adult_v1.json",
+      "old_sha256": "92d372f16a06481f744de63fe753110dfaff8edc36f94289a45e694b67d4f8e5",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch10/profile_admission_ready_tx_severe_accidental_hypothermia_and_heat_stroke_adult_v2.json",
+      "new_bytes": 17791,
+      "new_sha256": "063b360d4d7a21a003585fc9d3a12e84583c32f6ec2a7ab8e849d6ef8ec9e1a3",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[LOCATORS_V9] Añadidos localizadores literales de ERC 2021 (Sección Accidental hypothermia & Fig. 5), WMS 2024 (pp. 112S–127S) y trazabilidad de divergencia AHA Part 10."
+      ]
+    },
+    {
+      "profile_id": "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch8/profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v1.json",
+      "old_sha256": "241830ae4769d00b38b23465da600c10b91ad4f3c00c10bd8bf9de05558a7028",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch8/profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v2.json",
+      "new_bytes": 19002,
+      "new_sha256": "ef0e259cf0d486a5d467409fd84fd15c3f8454b795d91022ed5aa93e14046cb8",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['INTL_WSES_2022_and_IDSA']] -> [['EU_WSES_2018_2022', 'US_IDSA_SSTI_2014', 'UK_BAD_2016_SJS_TEN']])."
+      ]
+    },
+    {
+      "profile_id": "tx-ssti-cellulitis-abscess-adult",
+      "version_from": "v4",
+      "version_to": "v5",
+      "old_repo_rel_path": "clinical/references/profile-candidates-v5/profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v4.json",
+      "old_sha256": "fa0a0dcd83adcc2c92052cf91e34bf848b1789124fe12438b8be36a47762ba4c",
+      "new_repo_rel_path": "clinical/references/profile-candidates-v5/profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v5.json",
+      "new_bytes": 26793,
+      "new_sha256": "782607b63273d06fa84a1c058f32eb19a3b6e5f1a0ffbf15d9da4dc160441c40",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[AMBIGUOUS_SOURCE_ID_SPLIT] Separado ID ambiguo CIMA-80066-INFARMED-AMOXCLAV en ES-CIMA-80066-AMOXICILINA-CLAVULANICO-875-125 (verificado ES) y PT-PENDING-INFOMED-AMOXICILINA-CLAVULANICO-875-125 (pendiente lectura directa en Infomed)."
+      ]
+    },
+    {
+      "profile_id": "tx-status-epilepticus-adult-pediatric",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_status_epilepticus_adult_pediatric_v1.json",
+      "old_sha256": "6fa2315d9505a5f663333c89b8c84a9ee100f399e4698645baafb8f4f97a34c5",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_status_epilepticus_adult_pediatric_v2.json",
+      "new_bytes": 21491,
+      "new_sha256": "04ecbbdc10acf498d4080f63c280abaad027235426aacb0d1264d5580dced2d4",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['US_AES_2016_UK_NICE_NG217', 'ES_CLINICAL_AVAILABILITY']] -> [['US_AES_2016_ESETT', 'UK_NICE_NG217_2022', 'EU_EFNS_EAN']])."
+      ]
+    },
+    {
+      "profile_id": "tx-stemi-acute-phase-adult",
+      "version_from": "v4",
+      "version_to": "v5",
+      "old_repo_rel_path": "clinical/references/profile-candidates-v5/profile_admission_ready_tx_stemi_adult_v4.json",
+      "old_sha256": "f9243908a377a31a92670a4d957159d7dbb6e07fe4d5cd13aa40806e4c672943",
+      "new_repo_rel_path": "clinical/references/profile-candidates-v5/profile_admission_ready_tx_stemi_adult_v5.json",
+      "new_bytes": 35483,
+      "new_sha256": "6edd24b18d549ed3b79c2576b6442b8b6f271bb5b55246d06958deeb80dbf05d",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[WELLENS_URGENT_ANGIOGRAPHY_CLAIM_UNVERIFIED] Reconciliado timing de Wellens (<24 h estable sin dolor vs <2 h solo si muy alto riesgo activo) con ESC 2023 §§5.2.2–5.2.3.1 y ACC/AHA 2025, tasa ~25 % pseudo-Wellens/no obstructiva y nivel de evidencia (casos/series) de la contraindicación de prueba de esfuerzo."
+      ]
+    },
+    {
+      "profile_id": "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch7/profile_admission_ready_tx_testicular_torsion_and_acute_urinary_retention_adult_pediatric_v1.json",
+      "old_sha256": "4119c12512c0d892f08c33fd692ff8ab4f64afd7f47988be9d1697ac2fe0f0d8",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch7/profile_admission_ready_tx_testicular_torsion_and_acute_urinary_retention_adult_pediatric_v2.json",
+      "new_bytes": 19105,
+      "new_sha256": "0d1d5bd022ee00321727b1c3f26207c21320c6167006678e02a44e7eafb8d55d",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['EU_EAU_and_US_AUA']] -> [['EU_EAU_2025_2026', 'US_AUA_BPH_2021_2023', 'UK_BAUS_NICE_CG97']])."
+      ]
+    },
+    {
+      "profile_id": "tx-thyroid-storm-and-myxedema-coma-adult",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch5/profile_admission_ready_tx_thyroid_storm_and_myxedema_coma_adult_v1.json",
+      "old_sha256": "9ec8664db778e9076621dc2908abcc931358d2e81ea1ae1a425a74da613e768d",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch5/profile_admission_ready_tx_thyroid_storm_and_myxedema_coma_adult_v2.json",
+      "new_bytes": 19432,
+      "new_sha256": "d667e41e460ec45ea27deaf050791eb9870932f348ee7ad062783d05e444729c",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "changes": [
+        "[INTL-01] Reemplazada guideline_discrepancy_resolution_matrix con >=2 familias emisoras normalizadas ([['US_ATA_2014', 'ES_CIMA_77114']] -> [['US_ATA_2014_2016', 'EU_ETA_2018_ES_CIMA', 'INTL_JTA_JES_2016']])."
+      ]
+    }
+  ],
+  "untouched_base_profiles_preserved": [
+    {
+      "profile_id": "tx-acetaminophen-and-opioid-overdose-adult",
+      "repo_rel_path": "clinical/references/profile-candidates-p1-batch4/profile_admission_ready_tx_acetaminophen_and_opioid_overdose_adult_v1.json",
+      "sha256": "a289edc006603f4e622ce7d7824ac7601b1db9c23ac2ed2ada9dd272baa32194"
+    },
+    {
+      "profile_id": "tx-acute-asthma-exacerbation-adult",
+      "repo_rel_path": "clinical/references/profile-candidates-v5/profile_admission_ready_tx_acute_asthma_adult_v3.json",
+      "sha256": "8f5f2b73a89e445c224eda8aa2594d4218d3b4fb9a3867bea2758fdc820b3d51"
+    },
+    {
+      "profile_id": "tx-acute-bacterial-meningitis-adult",
+      "repo_rel_path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_acute_bacterial_meningitis_adult_v1.json",
+      "sha256": "74b3ada437d1b4648a30c28eac37cb6298c5f33019137df32ad15305c08714e5"
+    },
+    {
+      "profile_id": "tx-anaphylaxis-adult-pediatric",
+      "repo_rel_path": "clinical/references/profile-candidates-p1-batch1/profile_admission_ready_tx_anaphylaxis_adult_pediatric_v1.json",
+      "sha256": "41162c1aadfdef11ea720872f9936cbcfe7fbb7d09cd9a5bfce99e85e9bd97e8"
+    },
+    {
+      "profile_id": "tx-atrial-fibrillation-rvr-adult",
+      "repo_rel_path": "clinical/references/profile-candidates-v5/profile_admission_ready_tx_atrial_fibrillation_rvr_adult_v3.json",
+      "sha256": "bf617be73d6e4e96f8f416b40cb24c901229c966c327e178af30023b2455edec"
+    },
+    {
+      "profile_id": "tx-bradyarrhythmia-and-tachyarrhythmia-adult",
+      "repo_rel_path": "clinical/references/profile-candidates-p1-batch4/profile_admission_ready_tx_bradyarrhythmia_and_tachyarrhythmia_adult_v1.json",
+      "sha256": "eacc7405d5234e8b5db5cd488554b3a01068a360e3514d0d1c9cf6ffa6934527"
+    },
+    {
+      "profile_id": "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult",
+      "repo_rel_path": "clinical/references/profile-candidates-p1-batch8/profile_admission_ready_tx_cirrhosis_decompensation_sbp_he_and_hrs_aki_adult_v1.json",
+      "sha256": "4d6aa0472a53de489ed0759c2b1b48dc3be06004d7815b999eae194f186695d1"
+    },
+    {
+      "profile_id": "tx-eap-acute-pulmonary-edema-adult",
+      "repo_rel_path": "clinical/references/profile-candidates-v5/profile_admission_ready_tx_eap_adult_v3.json",
+      "sha256": "7eb9f36f1710711a264d0b500b06ef1c107e708f7db967a41813952531f651fc"
+    },
+    {
+      "profile_id": "tx-ich-and-sah-adult",
+      "repo_rel_path": "clinical/references/profile-candidates-p1-batch3/profile_admission_ready_tx_ich_and_sah_adult_v1.json",
+      "sha256": "9ce967e7e957a34e8bfb55dbcb212e3642d53431428e026a8f27edfac8a4103f"
+    },
+    {
+      "profile_id": "tx-major-trauma-hemorrhagic-shock-adult",
+      "repo_rel_path": "clinical/references/profile-candidates-p1-batch4/profile_admission_ready_tx_major_trauma_hemorrhagic_shock_adult_v1.json",
+      "sha256": "a5aa8e23c3fbb80f01320a64c6b6d1233f7a2b505e50b1feb8cc10455fe98a24"
+    },
+    {
+      "profile_id": "tx-obstetric-emergencies-preeclampsia-eclampsia-pph",
+      "repo_rel_path": "clinical/references/profile-candidates-p1-batch6/profile_admission_ready_tx_obstetric_emergencies_preeclampsia_eclampsia_pph_v1.json",
+      "sha256": "5e4c68b0fdc2903e6d0c7060aebaaf0a5ee204e54d63c46efe4d1e87e704835a"
+    },
+    {
+      "profile_id": "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis",
+      "repo_rel_path": "clinical/references/profile-candidates-p1-batch5/profile_admission_ready_tx_pediatric_bronchiolitis_and_febrile_infant_sepsis_v1.json",
+      "sha256": "33f8c3fb44db3d8aa6bdcccd9e91e6aebcb5a74e10c1d4d31036b154d84551ef"
+    },
+    {
+      "profile_id": "tx-pediatric-croup",
+      "repo_rel_path": "clinical/references/profile-candidates-v5/profile_admission_ready_tx_pediatric_croup_v3.json",
+      "sha256": "ee424b53f1182dfe6bfbed530ac89388c8e4d2df64e75db75a156067c24391cf"
+    },
+    {
+      "profile_id": "tx-pulmonary-embolism-dvt-adult",
+      "repo_rel_path": "clinical/references/profile-candidates-v5/profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v4.json",
+      "sha256": "cc098e9f9c4bbea9581e9dbc90e4bb38db969962dc0c6e748fc57e6f7a3ddea9"
+    },
+    {
+      "profile_id": "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult",
+      "repo_rel_path": "clinical/references/profile-candidates-p1-batch7/profile_admission_ready_tx_rhabdomyolysis_and_hypercalcemia_of_malignancy_adult_v1.json",
+      "sha256": "d48d97e895f76ea508e4d6d89e5bbffdbc6c22b6e049a21873e9f7a21683004a"
+    },
+    {
+      "profile_id": "tx-severe-agitation-serotonin-syndrome-and-nms-adult",
+      "repo_rel_path": "clinical/references/profile-candidates-p1-batch8/profile_admission_ready_tx_severe_agitation_serotonin_syndrome_and_nms_adult_v1.json",
+      "sha256": "765b5be403ec62e9c7016a177c5526616c0873f2a93af393a53069de8e6f975d"
+    },
+    {
+      "profile_id": "tx-severe-hyperkalemia-adult",
+      "repo_rel_path": "clinical/references/profile-candidates-p1-batch3/profile_admission_ready_tx_severe_hyperkalemia_adult_v1.json",
+      "sha256": "7a5ec115cd898a0ee44c4a68dbba8aa43dce643062a55b3f568a8b9b93cabf94"
+    },
+    {
+      "profile_id": "tx-severe-symptomatic-hyponatremia-adult",
+      "repo_rel_path": "clinical/references/profile-candidates-p1-batch4/profile_admission_ready_tx_severe_symptomatic_hyponatremia_adult_v1.json",
+      "sha256": "618f89089b069f90631f80dc30577f03cc01a946c3e8ab3b0bed3279913f8de0"
+    },
+    {
+      "profile_id": "tx-syncope-ed-adult",
+      "repo_rel_path": "clinical/references/profile-candidates-v5/profile_admission_ready_tx_syncope_ed_adult_v4.json",
+      "sha256": "bc402728e09f925371c1529a27b42c9c138695a9639e4fabdfccc5a25759cd85"
+    },
+    {
+      "profile_id": "tx-upper-gi-bleeding-adult",
+      "repo_rel_path": "clinical/references/profile-candidates-p1-batch1/profile_admission_ready_tx_upper_gi_bleeding_adult_v1.json",
+      "sha256": "e57eaf7001fe450fb5389bf273fb00c111e45fb78c5de0693b197a3671e2800e"
+    }
+  ]
+}

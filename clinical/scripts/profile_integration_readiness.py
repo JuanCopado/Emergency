@@ -262,10 +262,14 @@ def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5, candidate_f
 PREP_V6 = ROOT / "references/profile-adjudication-prep-20261130-v6.json"
 CANDIDATE_FILES_V6 = tuple(
     (profile_id, {
-        "tx-ssti-cellulitis-abscess-adult": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v4.json",
+        "tx-ssti-cellulitis-abscess-adult": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v5.json",
         "tx-acute-asthma-exacerbation-adult": "profile_admission_ready_tx_acute_asthma_adult_v3.json",
-        "tx-renal-colic-and-uti-adult": "profile_admission_ready_tx_renal_colic_uti_adult_v5.json",
+        "tx-renal-colic-and-uti-adult": "profile_admission_ready_tx_renal_colic_uti_adult_v6.json",
         "tx-syncope-ed-adult": "profile_admission_ready_tx_syncope_ed_adult_v4.json",
+        # Gemini registry v9 reissue (31 profiles, manifest old_sha256 -> new_sha256); earlier versions stay in the repository.
+        "tx-cap-adult": "profile_admission_ready_tx_cap_adult_v5.json",
+        "tx-copd-exacerbation-adult": "profile_admission_ready_tx_copd_exacerbation_adult_v3.json",
+        "tx-stemi-acute-phase-adult": "profile_admission_ready_tx_stemi_adult_v5.json",
     }.get(profile_id, filename)) for profile_id, filename in CANDIDATE_FILES_V5
 )
 

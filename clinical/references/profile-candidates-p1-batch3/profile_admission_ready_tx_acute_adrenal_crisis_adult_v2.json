@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T20:59:00Z",
-  "pr_reference": "PR157 (P1 Batch 3 continuation — profiles 20 to 23)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_3_HYPERK_NSTEACS_ICHSAH_ADRENAL",
   "profile_id": "tx-acute-adrenal-crisis-adult",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "NOT_APPLICABLE_INPATIENT_ENDOCRINE_STABILIZATION_ONLY",
   "display_name_es": "Crisis suprarrenal / insuficiencia suprarrenal aguda — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -216,11 +216,13 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Pauta de mantenimiento las primeras 24 h (perfusión continua 200 mg/24 h vs bolos 50 mg c/6 h)",
+        "topic": "Dosis inmediata de hidrocortisona y fluidoterapia en crisis suprarrenal aguda",
         "positions": {
-          "INTL_ENDOCRINE_SOCIETY_and_UK_SFE_2025": "Consenso: `100 mg` IV/IM bolo inmediato + **`200 mg / 24 h`** (en perfusión continua `8,33 mg/h` o bolos `50 mg` IV/IM cada 6 h); perfusión continua ofrece perfil plasmático más estable sin valles."
+          "US_ENDOCRINE_SOCIETY_2016": "Hidrocortisona 100 mg IV en bolo inmediato sin esperar cortisol/ACTH, seguida de 200 mg/24 h (perfusión continua o 50 mg c/6 h) + NaCl 0,9 % 1 L en 1 h (Bornstein et al., JCEM 2016;101:364-389, doi:10.1210/jc.2015-1710).",
+          "UK_NICE_NG243_2024_SFE": "Hidrocortisona 100 mg IV o IM inmediata (si sin vía IV no retrasar por canalización) + 1 L NaCl 0,9 % en 30–60 min y vigilancia estrecha de hipoglucemia e hiponatremia (NICE NG243, 2024, §§1.6–1.7, https://www.nice.org.uk/guidance/ng243).",
+          "EU_ESE_CONSENSUS": "Consenso europeo alineado con 100 mg IV/IM inmediatos de hidrocortisona succinato sódico (nunca acetato) y prevención de sobrecorrección de Na+ (<= 8–10 mEq/L/24 h) (Allolio, Eur J Endocrinol 2015, doi:10.1530/EJE-14-0824)."
         },
-        "evidence_based_resolution": "Aceptar ambas modalidades (`200 mg/24 h` continua preferente o `50 mg` c/6 h) con guarda estricta contra acetato y contra confusión sal/base."
+        "evidence_based_resolution": "Consenso pleno transatlántico con diferenciación obligatoria de sal/base ES (`Actocortina 75 mg` = 74,53 mg base vs `Hidrocortisona Lorien 100 mg`) y PT (`Solu-Cortef 100 mg`)."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -258,5 +260,6 @@
       "jurisdiction_label": "Reino Unido (SfE / ADSHG Oct 2025 / NICE NG243)",
       "notes": "`100 mg` IV/IM bolo inmediato + `200 mg/24 h` (`8,33 mg/h` o `50 mg` c/6 h) + NaCl 0,9 % + tarjeta de emergencia de esteroides."
     }
-  }
+  },
+  "runtime_allowed": false
 }

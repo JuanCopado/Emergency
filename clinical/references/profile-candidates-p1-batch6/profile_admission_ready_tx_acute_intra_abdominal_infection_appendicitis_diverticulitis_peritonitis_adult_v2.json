@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T21:27:00Z",
-  "pr_reference": "PR157 (P1 Batch 6 continuation — profiles 32 to 35)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_6_OBSTETRIC_IAI_HEADACHE_OPHTHENT",
   "profile_id": "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "disch-uncomplicated-diverticulitis-adult",
   "display_name_es": "Infección intraabdominal aguda: apendicitis, diverticulitis aguda y peritonitis secundaria — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -247,11 +247,13 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Antibióticos en diverticulitis aguda no complicada Hinchey Ia en inmunocompetente",
+        "topic": "Antibióticos selectivos en diverticulitis aguda no complicada y duración fija tras control del foco en IIA",
         "positions": {
-          "EU_WSES_2020_and_US_AGA_2021": "Consenso: evitar antibióticos de rutina en pacientes inmunocompetentes sin sepsis ni comorbilidad grave con seguimiento asegurado."
+          "EU_WSES_2020": "Evitar antibióticos rutinarios en diverticulitis no complicada en inmunocompetentes; limitar antibióticos a 4 días fijos tras control adecuado del foco en IIA (Sartelli et al., World J Emerg Surg 2020;15:32, doi:10.1186/s13017-020-00313-4).",
+          "US_AGA_2021_SIS_2017": "AGA 2021 recomienda uso selectivo (no rutinario) de antibióticos en diverticulitis aguda no complicada (Peery et al., Gastroenterology 2021;160:906-911, doi:10.1053/j.gastro.2020.09.059); SIS 2017 / STOP-IT (NEJM 2015, doi:10.1056/NEJMoa1411162) respalda 4 días fijos tras control del foco (Mazuski et al., Surg Infect 2017;18:1-76, doi:10.1089/sur.2016.261).",
+          "UK_NICE_NG147": "Estrategia sin antibióticos en diverticulitis no complicada sin sepsis ni inmunodepresión con red de seguridad y reconsulta (NICE NG147, https://www.nice.org.uk/guidance/ng147)."
         },
-        "evidence_based_resolution": "Consenso transatlántico pleno con exclusión estricta de inmunodeprimidos, gestantes y signos sistémicos."
+        "evidence_based_resolution": "Consenso transatlántico pleno: evitar antibióticos rutinarios en diverticulitis leve inmunocompetente, evitar AINEs y limitar antibióticos a 4 días tras control del foco en peritonitis/IIA."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -291,5 +293,6 @@
       "jurisdiction_label": "Reino Unido (NICE NG147 Diverticular disease — consulta de referencia)",
       "notes": "No prescribir antibióticos de rutina en diverticulitis no complicada si sin malestar sistémico ni inmunodepresión."
     }
-  }
+  },
+  "runtime_allowed": false
 }

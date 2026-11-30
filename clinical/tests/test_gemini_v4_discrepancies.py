@@ -62,7 +62,7 @@ class V4Discrepancies(unittest.TestCase):
         for stale in ("profile_admission_ready_tx_cap_adult_v3.json", "profile_admission_ready_tx_renal_colic_uti_adult_v2.json",
                       "profile_admission_ready_tx_atrial_fibrillation_rvr_adult_v2.json"):
             self.assertNotIn(stale, names)
-        self.assertEqual(dict(readiness.CANDIDATE_FILES_V6)["tx-cap-adult"], "profile_admission_ready_tx_cap_adult_v4.json")
+        self.assertEqual(dict(readiness.CANDIDATE_FILES_V6)["tx-cap-adult"], "profile_admission_ready_tx_cap_adult_v5.json")
 
 
 if __name__ == "__main__":

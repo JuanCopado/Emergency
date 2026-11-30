@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T20:42:00Z",
-  "pr_reference": "PR157 (P1 Batch 2 continuation — profiles 16 to 19)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_2_SEPSIS_STROKE_STATUS_MENINGITIS",
   "profile_id": "tx-status-epilepticus-adult-pediatric",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "NOT_APPLICABLE_INPATIENT_NEUROLOGY_OR_ICU_ONLY",
   "display_name_es": "Estatus epiléptico convulsivo — adulto y pediatría",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -275,12 +275,13 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Benzodiacepina IV de 1.ª línea (lorazepam IV US/UK vs diazepam/midazolam/clonazepam ES)",
+        "topic": "Benzodiacepina de 1.ª línea y antiepiléptico de 2.ª línea en estatus epiléptico establecido",
         "positions": {
-          "US_AES_2016_UK_NICE_NG217": "Midazolam IM (sin vía) o Lorazepam IV (con vía) como 1.ª línea.",
-          "ES_CLINICAL_AVAILABILITY": "Lorazepam IV y fosfenitoína IV no están comercializados de rutina en CIMA ES -> Midazolam IM/IV, Diazepam IV o Clonazepam IV + Levetiracetam/Valproato/Fenitoína."
+          "US_AES_2016_ESETT": "1.ª línea: midazolam IM, lorazepam IV o diazepam IV; 2.ª línea ESETT (Kapur et al., NEJM 2019, doi:10.1056/NEJMoa1905795): levetiracetam 60 mg/kg, fosfenitoína 20 mg PE/kg o valproato 40 mg/kg con eficacia equivalente (~47%).",
+          "UK_NICE_NG217_2022": "1.ª línea: midazolam bucal (comunidad) o lorazepam IV (hospital); 2.ª línea: levetiracetam, fenitoína o valproato (evitando valproato en edad fértil/POLG) (NICE NG217, 2022, https://www.nice.org.uk/guidance/ng217).",
+          "EU_EFNS_EAN": "Benzodiacepina IV/IM/bucal precoz (0–5 min) seguida de carga IV en 2.ª línea adaptada a disponibilidad nacional (en ES sin lorazepam IV ni fosfenitoína -> midazolam/diazepam + levetiracetam/valproato/fenitoína) (Meierkord et al., Eur J Neurol 2010, doi:10.1111/j.1468-1331.2009.02917.x)."
         },
-        "evidence_based_resolution": "Núcleo internacional exige benzodiacepina a dosis plena sin retraso (`Midazolam IM` universal sin vía) + agente ESETT de 2.ª línea (`60 / 40 / 20 mg/kg`); disponibilidad IV delegada al adaptador nacional."
+        "evidence_based_resolution": "Mismo algoritmo temporal internacional con sustitución declarada en adaptador ES por indisponibilidad comercial de lorazepam IV y fosfenitoína."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -333,5 +334,6 @@
       "jurisdiction_label": "Reino Unido (NICE NG217 — consulta de referencia)",
       "notes": "Lorazepam IV o midazolam bucal 1.ª línea; levetiracetam, fenitoína o valproato 2.ª línea."
     }
-  }
+  },
+  "runtime_allowed": false
 }

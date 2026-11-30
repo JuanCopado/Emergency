@@ -119,7 +119,12 @@
     "CIMA-86292-28824-SOLUCORTEF",
     "CIMA-89095",
     "CIMA-89095-63854-85651-62635",
-    "EMA-INHIXA-CIMA-62472"
+    "EMA-INHIXA-CIMA-62472",
+    "ES-CIMA-22974-34388-FURANTOINA",
+    "ES-CIMA-67217-67233-TAMSULOSINA",
+    "ES-CIMA-76799-MONUROL-3G",
+    "ES-CIMA-80066-AMOXICILINA-CLAVULANICO-875-125",
+    "ES-CIMA-84357-KETOROLACO-KABI-30MG"
   ],
   "extrapolation_to_other_countries": false,
   "derivation": "product_source_ids_cited_by_review_only_profiles_not_adjudicated"

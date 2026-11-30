@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T22:10:00Z",
-  "pr_reference": "PR157 (P1 Batch 9 continuation — profiles 44 to 47)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_9_AWS_ORTHOSCI_ENDOCARDITIS_NEUROMUSCULAR",
   "profile_id": "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "NOT_APPLICABLE_INPATIENT_ORTHOPEDIC_SPINE_OR_ICU_ONLY",
   "display_name_es": "Emergencias traumatológicas y medulares: fractura abierta, síndrome compartimental agudo y lesión medular aguda (LMA) — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -112,7 +112,7 @@
         "medications": [
           {
             "drug": "aospine2024_map_target_and_no_routine_steroids",
-            "regimen": "**Perfusión medular AOSpine/PRAXIS 2024:** mantener **PAM al menos `75–80 mmHg` y NO superior a `90–95 mmHg`** durante **`3–7 días`** en UCI (vasopresor de elección en LMA cervical/torácica alta con shock neurogénico: **Noradrenalina IV**; evitar fenilefrina sola si bradicardia). **NO administrar megadosis de metilprednisolona de rutina (`ALR-SCI-NO-ROUTINE-HIGH-DOSE-STEROIDS-AND-MAP-75-95`):** CNS/AANS 2013 recomienda en contra (Nivel I) por exceso de hemorragia GI, sepsis y neumonía sin beneficio clínico consistente (y AOSpine prohíbe iniciar `> 8 h` o pautas de `48 h`). **Descompresión quirúrgica precoz (`<= 24 h`).**"
+            "regimen": "**Perfusión medular AOSpine/PRAXIS 2024 (`PMC10964888`):** recomendación débil (certeza muy baja) de mantener **PAM entre límite inferior `75–80 mmHg` y límite superior `90–95 mmHg`** durante **`3–7 días`** en UCI para elevación activa (NO reducir activamente una PAM espontánea >95 mmHg; vasopresor de elección en LMA cervical/torácica alta con shock neurogénico: **Noradrenalina IV**). **Metilprednisolona (MPSS — atribución corregida v2):** AOSpine/PRAXIS 2024 NO evaluó MPSS; **CNS/AANS 2013** recomienda Nivel I en contra de megadosis rutinaria de MPSS, mientras **AOSpine 2017** (`doi:10.1177/2192568217703085`, PMID 29164025) recomienda en contra si `> 8 h` o pauta `48 h` y solo contempla una opción débil de 24 h dentro de `< 8 h`."
           }
         ]
       }
@@ -132,7 +132,7 @@
       },
       {
         "id": "ALR-SCI-NO-ROUTINE-HIGH-DOSE-STEROIDS-AND-MAP-75-95",
-        "resolution": "LMA aguda: objetivo PAM **`75–80` a `<= 90–95 mmHg`** durante `3–7 d` (AOSpine 2024) + descompresión `<= 24 h`; NO administrar megadosis rutinaria de metilprednisolona (CNS/AANS Nivel I en contra)."
+        "resolution": "LMA aguda: PAM objetivo **`75–80` a `90–95 mmHg`** × `3–7 d` para elevación activa (AOSpine/PRAXIS 2024 `PMC10964888`, recomendación débil, certeza muy baja; no bajar PAM espontánea) + descompresión `<= 24 h`; NO administrar megadosis rutinaria de MPSS (CNS/AANS 2013 Nivel I en contra; AOSpine 2017 `doi:10.1177/2192568217703085` en contra `> 8 h`/`48 h`, opción débil 24 h `< 8 h`; AOSpine 2024 no evaluó MPSS)."
       },
       {
         "id": "ALR-CEFAZOLIN-IM-LIDOCAINE-NEVER-IV",
@@ -290,5 +290,6 @@
       "jurisdiction_label": "Reino Unido (BOAST 4 / NICE NG37 Complex Fractures — consulta de referencia)",
       "notes": "Antibiótico IV en <= 1 h (co-amoxiclav o cefuroxima según protocolo BOAST 4), fotografía única y apósito estéril húmedo."
     }
-  }
+  },
+  "runtime_allowed": false
 }

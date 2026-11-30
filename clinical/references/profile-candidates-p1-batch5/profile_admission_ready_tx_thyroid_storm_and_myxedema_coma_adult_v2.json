@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T21:14:00Z",
-  "pr_reference": "PR157 (P1 Batch 5 continuation — profiles 28 to 31)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_5_HTN_AORTA_PANCREATITIS_THYROID_PEDIATRICS",
   "profile_id": "tx-thyroid-storm-and-myxedema-coma-adult",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "NOT_APPLICABLE_INPATIENT_ENDOCRINE_ICU_ONLY",
   "display_name_es": "Tormenta tiroidea (crisis tirotóxica) y coma mixedematoso — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -249,12 +249,13 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Dosis de carga de levotiroxina IV en coma mixedematoso (`200–400 mcg` ATA vs hasta `500 mcg` FT ES)",
+        "topic": "Elección de tionamida (PTU vs tiamazol) en tormenta tiroidea y pauta de levotiroxina IV en coma mixedematoso",
         "positions": {
-          "US_ATA_2014": "Carga `200–400 mcg` IV (menor en ancianos/cardiopatía), seguida de `50–100 mcg/d` IV.",
-          "ES_CIMA_77114": "Admite hasta `500 mcg` IV inicial, ordenando reducir dosis inicial en cardiopatía grave, ancianos y bajo peso."
+          "US_ATA_2014_2016": "Tormenta tiroidea: prefiere PTU por bloqueo periférico T4->T3 (yodo >= 1 h después) + propranolol + hidrocortisona (Ross et al., Thyroid 2016;26:1343-1421, doi:10.1089/thy.2016.0229). Coma mixedematoso: hidrocortisona IV antes de levotiroxina 200–400 µg IV (Jonklaas et al., Thyroid 2014;24:1670-1751, doi:10.1089/thy.2014.0028).",
+          "EU_ETA_2018_ES_CIMA": "ETA 2018 (Kahaly et al., Eur Thyroid J 2018;7:167-186, doi:10.1159/000490384) admite metimazol/tiamazol cuando PTU no está disponible de inmediato (en ES PTU requiere circuito MSE -> `Tirodril CIMA 24700`); en coma mixedematoso `Levotiroxina Sanofi CIMA 77114` exige perfusión válida máx 2 h y ajuste en cardiopatía.",
+          "INTL_JTA_JES_2016": "Guía japonesa de tormenta tiroidea (Satoh et al., Endocr J 2016;63:1025-1064, doi:10.1507/endocrj.EJ16-0336): respalda metimazol o PTU + yoduro inorgánico + corticoide + betabloqueante cardioselectivo si IC."
         },
-        "evidence_based_resolution": "Adoptar `200–400 mcg` IV (límite inferior en ancianos/cardiopatía) SIEMPRE tras hidrocortisona IV."
+        "evidence_based_resolution": "Secuencia estricta tionamida >= 1 h antes de yodo (PTU preferente si disponible o tiamazol sin retraso) y en coma mixedematoso hidrocortisona IV obligatoria antes de levotiroxina IV."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -301,5 +302,6 @@
       "jurisdiction_label": "Reino Unido (NICE NG145 / BTF — consulta de referencia)",
       "notes": "PTU o carbimazol + betabloqueante + hidrocortisona + yodo diferido en tormenta; hidrocortisona previa a T4 IV en coma mixedematoso."
     }
-  }
+  },
+  "runtime_allowed": false
 }

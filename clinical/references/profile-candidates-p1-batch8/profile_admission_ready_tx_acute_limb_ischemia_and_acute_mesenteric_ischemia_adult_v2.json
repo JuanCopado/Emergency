@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T22:02:00Z",
-  "pr_reference": "PR157 (P1 Batch 8 continuation — profiles 40 to 43)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_8_AGITATION_NSTI_CIRRHOSIS_VASCULAR",
   "profile_id": "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "NOT_APPLICABLE_INPATIENT_VASCULAR_SURGERY_OR_ICU_ONLY",
   "display_name_es": "Emergencias vasculares arteriales: isquemia arterial aguda de extremidad (IAA) e isquemia mesentérica aguda (IMA) — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -238,11 +238,12 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Manejo de IAA e IMA (ESC 2024 PAAD, ESVS 2020 y WSES 2022)",
+        "topic": "Revascularización sin demora por imagen en IAA Rutherford IIb y angio-TC inmediata en IMA",
         "positions": {
-          "INTL_ESC_ESVS_WSES": "Consenso pleno: HNF IV inmediata en ambas, angio-TC bifásica sin demora por creatinina en IMA, revascularización emergente en IAA Rutherford IIb y amputación primaria en Rutherford III."
+          "EU_ESC_2024_ESVS_2020_WSES": "ESC 2024 PAAD (doi:10.1093/eurheartj/ehae179) y ESVS 2020 ALI (doi:10.1016/j.ejvs.2019.09.006): HNF IV inmediata + revascularización emergente en Rutherford IIb sin retrasar por imagen; amputación primaria en Rutherford III; WSES 2022 AMI (doi:10.1186/s13017-022-00443-x): angio-TC bifásica inmediata sin esperar creatinina ni descartar por lactato normal.",
+          "US_ACC_AHA_2024_PAD": "ACC/AHA 2024 Lower Extremity PAD Guideline (Gornik et al., Circulation 2024;149:e1313-e1410, doi:10.1161/CIR.0000000000001251): anticoagulación sistémica inmediata con HNF y revascularización emergente (< 6 h) en Rutherford IIb."
         },
-        "evidence_based_resolution": "Consenso transatlántico pleno."
+        "evidence_based_resolution": "Consenso pleno EU/US: HNF inmediata (doble chequeo 1 % vs 5 %), revascularización emergente en IIb, prohibida revascularización en III y angio-TC inmediata en IMA."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -282,5 +283,6 @@
       "jurisdiction_label": "Reino Unido (ESVS 2020 / NICE — consulta de referencia)",
       "notes": "HNF IV inmediata + clasificación Rutherford en IAA; angio-TC inmediata en IMA."
     }
-  }
+  },
+  "runtime_allowed": false
 }

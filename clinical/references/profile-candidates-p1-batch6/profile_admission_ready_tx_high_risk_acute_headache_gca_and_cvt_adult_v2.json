@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T21:27:00Z",
-  "pr_reference": "PR157 (P1 Batch 6 continuation — profiles 32 to 35)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_6_OBSTETRIC_IAI_HEADACHE_OPHTHENT",
   "profile_id": "tx-high-risk-acute-headache-gca-and-cvt-adult",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "NOT_APPLICABLE_INPATIENT_NEUROLOGY_OR_RHEUMATOLOGY_URGENT_ONLY",
   "display_name_es": "Cefalea secundaria de alto riesgo: arteritis de células gigantes (ACG) y trombosis venosa cerebral (TVC) — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -237,11 +237,13 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Anticoagulación en fase aguda y mantenimiento de TVC (AHA/ASA 2024)",
+        "topic": "Corticoides inmediatos en arteritis de células gigantes (ACG) y anticoagulación en trombosis venosa cerebral (TVC) con hemorragia",
         "positions": {
-          "INTL_AHA_ASA_2024_and_ESO": "HBPM terapéutica en fase aguda (incluso con hemorragia venosa); AHA/ASA 2024 respalda ACOD (dabigatrán/rivaroxabán/apixabán) como alternativa segura a AVK en fase subaguda/mantenimiento en pacientes no gestantes sin SAF triple positivo."
+          "EU_EULAR_2018_ESO_2017": "ACG: corticoides inmediatos sin retrasar por biopsia/eco (metilprednisolona IV si síntomas visuales; Hellmich et al., Ann Rheum Dis 2020;79:19-30, doi:10.1136/annrheumdis-2019-215672). TVC: HBPM terapéutica incluso si coexiste hemorragia venosa (Ferro et al., Eur J Neurol 2017;24:1203-1213, doi:10.1111/ene.13381).",
+          "US_ACR_2021_AHA_ASA_2024": "ACR/VF 2021 respalda pulso IV de glucocorticoides en ACG con amenaza visual y alta dosis oral si no visual (Maz et al., Arthritis Rheumatol 2021;73:1349-1365, doi:10.1002/art.41774). AHA/ASA 2024 CVT confirma anticoagulación parenteral (HBPM preferida) incluso con HIC venosa salvo VITT/TIH (Saposnik et al., Stroke 2024;55:e77-e90, doi:10.1161/STR.0000000000000456).",
+          "UK_BSR_2020": "BSR 2020 GCA: metilprednisolona 500–1000 mg IV × 3 días ante pérdida visual/diplopía y prednisona 40–60 mg VO sin retrasar por biopsia (Mackie et al., Rheumatology 2020;59:e1-e23, doi:10.1093/rheumatology/kez672)."
         },
-        "evidence_based_resolution": "HBPM terapéutica inmediata en urgencias + transición individualizada por Neurología."
+        "evidence_based_resolution": "Consenso pleno entre EU, US y UK: jamás demorar corticoides por biopsia en ACG y anticoagular con HBPM en TVC aun con hemorragia venosa asociada."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -282,5 +284,6 @@
       "jurisdiction_label": "Reino Unido (BSR 2020 GCA / RCP Stroke — consulta de referencia)",
       "notes": "Metilprednisolona `500–1000 mg` IV × 3 d en pérdida visual ACG; HBPM inmediata en TVC."
     }
-  }
+  },
+  "runtime_allowed": false
 }

@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T22:18:00Z",
-  "pr_reference": "PR157 (P1 Batch 10 continuation — profiles 48 to 51)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_10_TOX_THERMAL_CARDIOTHORACIC_PEDIATRICS2",
   "profile_id": "tx-pediatric-critical-status-epilepticus-dka-and-intussusception",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "NOT_APPLICABLE_INPATIENT_PEDIATRICS_PICU_OR_PED_SURGERY_ONLY",
   "display_name_es": "Pediatría crítica II: estatus epiléptico pediátrico, cetoacidosis diabética (CAD) pediátrica e invaginación intestinal / deshidratación grave",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -251,11 +251,13 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Velocidad de infusión de insulina en CAD pediátrica (ISPAD 2022 `0,05–0,1 UI/kg/h` sin bolo)",
+        "topic": "CAD pediátrica (fluidos primero, insulina retrasada 1 h sin bolo, edema cerebral) y estatus epiléptico pediátrico",
         "positions": {
-          "INTL_ISPAD_2022_and_UK_BSPED_and_US_PECARN": "Consenso pleno: rehidratar primero, retrasar insulina `~1 h`, PROHIBIDO bolo IV de insulina, `0,05–0,1 UI/kg/h` y tratamiento inmediato de edema cerebral con NaCl 3 % o Manitol sin esperar TC."
+          "INTL_ISPAD_2022_DKA": "Peso actual medido, bolo inicial 10–20 mL/kg, retrasar insulina IV ~1 h, PROHIBIDO bolo IV de insulina (`0,05–0,1 UI/kg/h`), NaCl 3 % o Manitol inmediato ante sospecha de lesión cerebral sin esperar TC (Glaser et al., Pediatr Diabetes 2022;23:835-856, doi:10.1111/pedi.13406).",
+          "UK_BSPED_NICE_NG18": "BSPED / NICE NG18 (https://www.nice.org.uk/guidance/ng18): misma prohibición de bolo IV de insulina, retraso de 1 h y tratamiento inmediato de edema cerebral; `Buccolam` bucal 1.ª línea en estatus pediátrico (NICE NG217).",
+          "US_PECARN_ESETT_2020": "PECARN DKA Fluid Trial (Kuppermann et al., NEJM 2018;378:2275-2287, doi:10.1056/NEJMoa1716816) respalda seguridad de NaCl 0,9 %/equilibrados con vigilancia neuro horaria; ESETT pediátrico (Chamberlain et al., Lancet 2020;395:1217-1224, doi:10.1016/S0140-6736(20)30611-5) demuestra eficacia equivalente (~50 %) de levetiracetam, fosfenitoína y valproato."
         },
-        "evidence_based_resolution": "Consenso internacional pleno."
+        "evidence_based_resolution": "Consenso internacional pleno con adaptador nacional (`Buccolam` EMA centralizado en ES/PT vs Midazolam IM/IN en US)."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -300,5 +302,6 @@
       "jurisdiction_label": "Reino Unido (BSPED / NICE NG18 Pediatric DKA / NICE NG217 — consulta de referencia)",
       "notes": "Alineado con ISPAD 2022 (sin bolo IV de insulina, retraso 1 h, `0,05–0,1 UI/kg/h`) y `Buccolam` 1.ª línea."
     }
-  }
+  },
+  "runtime_allowed": false
 }

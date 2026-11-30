@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T21:55:00Z",
-  "pr_reference": "PR157 (P1 Batch 7 continuation — profiles 36 to 39)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_7_ONCO_BURNS_RHABDO_UROLOGY",
   "profile_id": "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "disch-low-risk-febrile-neutropenia-adult",
   "display_name_es": "Urgencias hemato-oncológicas: neutropenia febril y síndrome de lisis tumoral (SLT) — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -273,12 +273,13 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Dosis de rasburicasa en SLT adulto (FT `0,20 mg/kg/día` vs dosis fija `3 mg` *off-label*)",
+        "topic": "Monoterapia antipseudomónica <= 1 h en neutropenia febril y rasburicasa en síndrome de lisis tumoral",
         "positions": {
-          "EMA_FASTURTEC_AND_FDA_ELITEK": "Dosis autorizada en ficha técnica: `0,20 mg/kg/día` IV en `30 min`.",
-          "CLINICAL_HEMATOLOGY_PRACTICE": "Estudios observacionales/protocolos adultos utilizan dosis fija única de `3 mg` (o `6 mg`) *off-label* repitiendo según ácido úrico en tubo frío."
+          "EU_ESMO_2016_EMA_FASTURTEC": "Betalactámico antipseudomónico IV inmediato en <= 1 h (cefepima, piperacilina/tazobactam o meropenem), reservando vancomicina a indicaciones específicas; MASCC para bajo riesgo (Klastersky et al., Ann Oncol 2016;27(Suppl 5):v111-v118, doi:10.1093/annonc/mdw325). Fasturtec EMA: 0,20 mg/kg/d × 5–7 d, contraindicado en G6PD.",
+          "US_IDSA_NCCN_ASCO": "Monoterapia betalactámica antipseudomónica empírica inmediata (Freifeld et al., Clin Infect Dis 2011;52:e56-e93, doi:10.1093/cid/cir073); en SLT la práctica hematológica frecuente emplea dosis fija/única de rasburicasa (3–6 mg) monitorizando ácido úrico en hielo (con alerta de ficha técnica 0,2 mg/kg/d).",
+          "UK_NICE_CG151": "Antibiótico empírico IV antipseudomónico (piperacilina/tazobactam 1.ª línea en UK) inmediatamente sin esperar recuento de neutrófilos si sospecha firme de sepsis neutropénica (NICE CG151, https://www.nice.org.uk/guidance/cg151)."
         },
-        "evidence_based_resolution": "Presentar la dosis regulada `0,20 mg/kg/d` como base verificada y etiquetar explícitamente cualquier dosis fija `3 mg` como `OFF_LABEL_INSTITUTIONAL_PROTOCOL`."
+        "evidence_based_resolution": "Claves normalizadas (`EU_ESMO_2016_EMA_FASTURTEC`, `US_IDSA_NCCN_ASCO`, `UK_NICE_CG151`); antibiótico antipseudomónico en <= 1 h, exclusión de G6PD previa a rasburicasa y prohibición de bicarbonato/calcio en hipocalcemia asintomática en SLT."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -319,5 +320,6 @@
       "jurisdiction_label": "Reino Unido (NICE NG151 Neutropenic Sepsis — consulta de referencia)",
       "notes": "Antibiótico empírico IV inmediato (`<= 1 h`, piperacilina/tazobactam de elección) sin esperar recuento de neutrófilos."
     }
-  }
+  },
+  "runtime_allowed": false
 }

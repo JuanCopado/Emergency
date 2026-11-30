@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T22:10:00Z",
-  "pr_reference": "PR157 (P1 Batch 9 continuation — profiles 44 to 47)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_9_AWS_ORTHOSCI_ENDOCARDITIS_NEUROMUSCULAR",
   "profile_id": "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "disch-mild-uncomplicated-alcohol-withdrawal-adult",
   "display_name_es": "Abstinencia alcohólica grave / delirium tremens y encefalopatía de Wernicke — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -236,11 +236,13 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Dosis de tiamina en sospecha de Wernicke (EFNS/NICE `500 mg` IV c/8 h vs dosis bajas históricas `100 mg/d`)",
+        "topic": "Benzodiacepinas guiadas por síntomas, fenobarbital en DTs refractario y tiamina IV alta dosis en Wernicke",
         "positions": {
-          "EU_EFNS_UK_NICE_and_US_ASAM": "Consenso actual: en sospecha de encefalopatía de Wernicke administrar dosis altas IV **`500 mg` c/8 h × 2–3 d** seguidas de `250 mg/d` (las dosis bajas `100 mg/d` son insuficientes para atravesar la BHE por difusión pasiva en crisis aguda)."
+          "US_ASAM_2020": "Benzodiacepinas guiadas por síntomas 1.ª línea (*front-loading* IV en AWS grave/DTs), fenobarbital en UCI para refractarios y tiamina parenteral (ASAM Clinical Practice Guideline, J Addict Med 2020;14(3S):1-72, doi:10.1097/ADM.0000000000000668).",
+          "EU_EFNS_2010_WERNICKE": "En sospecha de encefalopatía de Wernicke administrar tiamina 500 mg IV c/8 h × 2–3 d seguida de 250 mg IV/IM/d (Galvin et al., Eur J Neurol 2010;17:1408-1418, doi:10.1111/j.1468-1331.2010.03153.x).",
+          "UK_NICE_CG100": "Benzodiacepinas guiadas por síntomas en abstinencia aguda y tiamina parenteral alta dosis en sospecha de Wernicke (NICE CG100, https://www.nice.org.uk/guidance/cg100)."
         },
-        "evidence_based_resolution": "Adoptar `500 mg` IV c/8 h en sospecha de Wernicke y `100–250 mg` IV/IM/d en profilaxis."
+        "evidence_based_resolution": "Adoptar tiamina 500 mg IV c/8 h + magnesio en sospecha de Wernicke (sin demorar dextrosa en hipoglucemia grave), BZD IV lenta (`0,5–1 mL/min`, alerta propilenglicol) y fenobarbital solo en refractarios UCI sin intoxicación aguda/porfiria."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -278,5 +280,6 @@
       "jurisdiction_label": "Reino Unido (NICE CG100 — consulta de referencia)",
       "notes": "Benzodiacepinas guiadas por síntomas + tiamina parenteral alta dosis (Pabrinex IV en UK) en sospecha de Wernicke."
     }
-  }
+  },
+  "runtime_allowed": false
 }

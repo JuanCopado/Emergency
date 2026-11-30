@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T22:10:00Z",
-  "pr_reference": "PR157 (P1 Batch 9 continuation — profiles 44 to 47)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_9_AWS_ORTHOSCI_ENDOCARDITIS_NEUROMUSCULAR",
   "profile_id": "tx-infective-endocarditis-and-septic-arthritis-adult",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "NOT_APPLICABLE_INPATIENT_ENDOCARDITIS_TEAM_OR_ORTHOPEDIC_DRAINAGE_ONLY",
   "display_name_es": "Infecciones graves con bacteriemia/foco cerrado: endocarditis infecciosa (EI) y artritis séptica aguda — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -237,13 +237,13 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Penicilina antiestafilocócica de elección por país en EI/artritis séptica (Cloxacilina ES vs Flucloxacilina PT/UK vs Oxacilina/Nafcilina US)",
+        "topic": "Antibioterapia empírica en EI sobre válvula protésica precoz (retraso de rifampicina 3–5 d), prohibición de trombólisis en ictus por EI y selección antiestafilocócica nacional",
         "positions": {
-          "ES_CIMA": "`Cloxacilina` (`CIMA 63636`).",
-          "PT_UK": "`Flucloxacilina`.",
-          "US_AHA_FDA": "`Oxacillin` o `Nafcillin`."
+          "EU_ESC_2023_IE": "ESC 2023 Infective Endocarditis Guidelines (Delgado et al., Eur Heart J 2023;44:3948-4042, doi:10.1093/eurheartj/ehad193): iniciar rifampicina en PVE estafilocócica solo tras 3–5 días de antibioterapia eficaz con hemocultivos aclarados (footnote v); trombólisis IV NO recomendada en ictus embólico por EI (Recommendation Table 13, Class III, LOE C). Selección europea: cloxacilina (ES CIMA 63636) / flucloxacilina (PT/UK).",
+          "US_AHA_2015_2020_IE": "AHA Scientific Statement on Infective Endocarditis in Adults (Baddour et al., Circulation 2015;132:1435-1486, doi:10.1161/CIR.0000000000000296): oxacilina/nafcilina o cefazolina en MSSA nativo; en PVE estafilocócica vancomicina/nafcilina + gentamicina + rifampicina (estudios contemporáneos Le Bot 2021 CID y Ryder 2022 OFID no hallan beneficio clínico neto de rifampicina y refuerzan no iniciarla el día 1).",
+          "UK_BSR_BOA_BSAC_SEPTIC_ARTHRITIS": "Guía británica de artritis séptica (Coakley et al., Rheumatology 2006;45:1039-1041, doi:10.1093/rheumatology/kel163a): artrocentesis previa a antibióticos (salvo shock/prótesis), flucloxacilina IV de 1.ª línea en MSSA y lavado articular urgente."
         },
-        "evidence_based_resolution": "Mismo núcleo terapéutico ESC 2023/AHA con selección exacta de molécula y ficha nacional en el adaptador de país."
+        "evidence_based_resolution": "Claves normalizadas por familia emisora (`EU_ESC_2023_IE`, `US_AHA_2015_2020_IE`, `UK_BSR_BOA_BSAC_SEPTIC_ARTHRITIS`); retrasar rifampicina 3–5 días tras aclarar bacteriemia en PVE, prohibición Class III C de trombólisis IV en ictus por EI (ESC 2023 Recommendation Table 13) y selección antiestafilocócica según adaptador nacional."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -281,6 +281,15 @@
     "UK_REFERENCE": {
       "jurisdiction_label": "Reino Unido (ESC 2023 / BSAC / BOA — consulta de referencia)",
       "notes": "Flucloxacilina IV antiestafilocócica; artrocentesis antes de antibióticos y lavado urgente en artritis séptica."
+    }
+  },
+  "runtime_allowed": false,
+  "verified_literal_locators_v9": {
+    "primary_guideline": "Delgado V et al. 2023 ESC Guidelines for the management of endocarditis. Eur Heart J. 2023;44(39):3948-4042 (doi:10.1093/eurheartj/ehad193)",
+    "locators": {
+      "pve_rifampicin_delay": "Footnote (v) of staphylococcal PVE antibiotic recommendations: 'Rifampin should be used only in foreign body infections such as PVE after 3–5 days of effective antibiotic therapy, once the bacteraemia has been cleared.'",
+      "stroke_thrombolysis_prohibition": "Recommendation Table 13 ('Recommendations for the treatment of neurological complications of infective endocarditis'): Class III, Level of Evidence C — 'Thrombolytic therapy is not recommended in embolic stroke due to IE.'",
+      "contemporary_contrast": "Le Bot A et al., Clin Infect Dis 2021;72(9):e249-e255 (n=180 PVE, sin beneficio de rifampicina en mortalidad a 1 año ni recidivas); Ryder JH et al., Open Forum Infect Dis 2022;9(11):ofac583 (metaanálisis sin reducción de fracaso clínico)."
     }
   }
 }

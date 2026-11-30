@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T22:18:00Z",
-  "pr_reference": "PR157 (P1 Batch 10 continuation — profiles 48 to 51)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_10_TOX_THERMAL_CARDIOTHORACIC_PEDIATRICS2",
   "profile_id": "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "NOT_APPLICABLE_INPATIENT_TOXICOLOGY_ICU_ONLY",
   "display_name_es": "Intoxicaciones críticas con amenaza vital: betabloqueantes, calcioantagonistas, antidepresivos tricíclicos (ATC) y alcoholes tóxicos — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -243,11 +243,13 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Prioridad de terapias en shock por BB/CCB (AHA 2023)",
+        "topic": "Terapia insulínica a altas dosis (HDI) en BB/CCB, bicarbonato en ATC y fomepizol en alcoholes tóxicos",
         "positions": {
-          "US_AHA_2023_and_EU_TOX": "Consenso: vasopresores + calcio IV (en CCB) + **terapia insulínica a altas dosis (HDI) precoz** + glucagón (en BB) + VA-ECMO en shock refractario; emulsión lipídica 20 % reservada como rescate (especialmente en anestésicos locales como bupivacaína)."
+          "US_AHA_2023_POISONING": "HDI precoz (Clase 1) + vasopresores + calcio (CCB) + VA-ECMO en shock refractario; bicarbonato sódico IV en QRS >= 100 ms por bloqueadores de Na+ (Lavonas et al., Circulation 2023;148:e149-e184, doi:10.1161/CIR.0000000000001161).",
+          "EU_FETOC_RED_ANTIDOTOS": "Guía clínica toxicológica española/europea (Red de Antídotos / FETOC): bicarbonato 1 M (`CIMA 49811`) y Fomepizol vía MSE (`15 mg/kg` carga; alerta solidificación < 25 °C y alergia pirazolonas) o etanol IV de respaldo.",
+          "UK_TOXBASE_NPIS": "Alineado con HDI precoz con dextrosa/monitorización glucémica estrecha en CCB/BB, bicarbonato IV en ATC y fomepizol 1.ª línea en metanol/etilenglicol."
         },
-        "evidence_based_resolution": "Adopción directa del esquema AHA 2023."
+        "evidence_based_resolution": "Consenso pleno AHA 2023 / EU / UK con adaptación del circuito MSE de fomepizol en España."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -289,6 +291,15 @@
     "UK_REFERENCE": {
       "jurisdiction_label": "Reino Unido (TOXBASE / NPIS — consulta de referencia)",
       "notes": "Alineado con HDI precoz en BB/CCB, bicarbonato IV en ATC (`QRS >= 100 ms`) y fomepizol en alcoholes tóxicos."
+    }
+  },
+  "runtime_allowed": false,
+  "verified_literal_locators_v9": {
+    "primary_guideline": "Lavonas EJ et al. 2023 AHA Focused Update on the Management of Patients With Cardiac Arrest or Life-Threatening Toxicity Due to Poisoning. Circulation. 2023;148(16):e149-e184 (doi:10.1161/CIR.0000000000001161)",
+    "locators": {
+      "hdi_early_recommendation": "Top 10 Take-Home Messages #3 (p. e150): 'High-dose insulin therapy is recommended early in the treatment of patients with life-threatening β-blocker and calcium channel blocker poisoning.'",
+      "va_ecmo_supportive_rationale": "Introduction & Section 2 Major Concepts (pp. e150–e154): VA-ECMO as bridge to survival until toxin elimination in refractory cardiogenic shock/arrest.",
+      "pending_table_verification": "La tabla COR/LOE individual literal de la subsección BB vs CCB y VA-ECMO (COR 1 vs COR 2a) queda pendiente de lectura del bloque de tablas de páginas e158–e172 del PDF completo; no fijar 'Clase 1' universal para ambos subgrupos sin leer dicha tabla."
     }
   }
 }

@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T21:14:00Z",
-  "pr_reference": "PR157 (P1 Batch 5 continuation — profiles 28 to 31)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_5_HTN_AORTA_PANCREATITIS_THYROID_PEDIATRICS",
   "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "NOT_APPLICABLE_INPATIENT_GI_OR_BILIARY_DRAINAGE_ONLY",
   "display_name_es": "Pancreatitis aguda y colangitis aguda — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -253,11 +253,13 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Reanimación hídrica en pancreatitis aguda (moderada post-WATERFALL vs agresiva histórica)",
+        "topic": "Fluidoterapia moderada vs agresiva en pancreatitis aguda y antibióticos/CPRE en colangitis",
         "positions": {
-          "INTL_ACG_2024_WATERFALL": "Consenso actual: Ringer Lactato en pauta **moderada** (`10 mL/kg` bolo solo si hipovolemia + `1,5 mL/kg/h` con reevaluación c/12 h)."
+          "US_ACG_2024": "Fluidoterapia moderada con Ringer Lactato (1,5 mL/kg/h; bolo 10 mL/kg solo si hipovolemia) basada en WATERFALL (NEJM 2022, doi:10.1056/NEJMoa2202884); prohibidos antibióticos profilácticos en pancreatitis estéril (Tenner et al., Am J Gastroenterol 2024;119:419-437, doi:10.14309/ajg.0000000000002645).",
+          "UK_NICE_NG104": "No administrar antibióticos profilácticos en pancreatitis aguda; reposición hídrica individualizada evitando sobrecarga (NICE NG104, https://www.nice.org.uk/guidance/ng104).",
+          "INTL_TOKYO_TG18_CHOLANGITIS": "En colangitis aguda: antibióticos IV precoces según gravedad (Grado I–III) y drenaje biliar urgente (CPRE) en colangitis grave o sin respuesta (Kiriyama et al., J Hepatobiliary Pancreat Sci 2018;25:17-30, doi:10.1002/jhbp.512)."
         },
-        "evidence_based_resolution": "Adopción directa del estándar WATERFALL / ACG 2024."
+        "evidence_based_resolution": "Adopción de Ringer Lactato moderado (ACG 2024/WATERFALL), prohibición universal de antibióticos profilácticos en pancreatitis no infectada y drenaje biliar precoz en colangitis (TG18)."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -298,5 +300,6 @@
       "jurisdiction_label": "Reino Unido (NICE NG104 Pancreatitis — consulta de referencia)",
       "notes": "No administrar antibióticos profilácticos en pancreatitis aguda; nutrición enteral precoz."
     }
-  }
+  },
+  "runtime_allowed": false
 }

@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T21:55:00Z",
-  "pr_reference": "PR157 (P1 Batch 7 continuation — profiles 36 to 39)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_7_ONCO_BURNS_RHABDO_UROLOGY",
   "profile_id": "tx-major-burns-and-smoke-inhalation-adult",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "NOT_APPLICABLE_INPATIENT_BURN_CENTER_OR_ICU_ONLY",
   "display_name_es": "Gran quemado y lesión por inhalación de humo / cianuro y CO — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -208,12 +208,13 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Fórmula inicial en gran quemado adulto (`2 mL/kg/%TBSA` ABA vs `4 mL/kg/%TBSA` Parkland clásica)",
+        "topic": "Fórmula inicial de reanimación en gran quemado adulto (2 mL/kg/%TBSA ABA 2023 vs 2–4 mL/kg/%TBSA Parkland/EBA)",
         "positions": {
-          "US_ABA_2023_CPG": "Iniciar en `2 mL/kg/%TBSA` (consenso modificado) en adultos para reducir sobre-reanimación (*fluid creep*) y titular estrictamente por diuresis `0,5–1 mL/kg/h`.",
-          "LEGACY_PARKLAND": "`4 mL/kg/%TBSA` frecuentemente excede necesidades reales en adultos térmicos (se mantiene `4 mL/kg/%TBSA` en quemaduras eléctricas con mioglobinuria)."
+          "US_ABA_2023_CPG": "Recomienda iniciar con **2 mL/kg/%TBSA** de Ringer Lactato en quemaduras térmicas adultas >= 20 % TBSA (excluyendo 1.er grado) para reducir *fluid creep*, titulando horariamente a diuresis 0,5–1 mL/kg/h (Cartotto et al., J Burn Care Res 2024;45:565-589, doi:10.1093/jbcr/irad125; sustituye al esquema histórico Parkland 4 mL/kg/%TBSA).",
+          "EU_EBA_2017_BURN_CARE": "European Practice Guidelines for Burn Care (EBA, 4th ed. 2017, https://www.euroburn.org/wp-content/uploads/EBA-Guidelines-Version-4-2017.pdf): rango inicial 2–4 mL/kg/%TBSA (mitad en las primeras 8 h desde la quemadura) con titulación estricta por diuresis 0,5 mL/kg/h para evitar sobrecarga/síndrome compartimental.",
+          "INTL_ISBI_2016": "ISBI Practice Guidelines for Burn Care (Burns 2016;42:953-1021, doi:10.1016/j.burns.2016.05.013): 2–4 mL/kg/%TBSA de cristaloide equilibrado en 24 h guiado por diuresis, vigilando Índice de Ivy (250 mL/kg)."
         },
-        "evidence_based_resolution": "Adoptar ABA `2 mL/kg/%TBSA` en quemadura térmica adulta y `4 mL/kg/%TBSA` en eléctrica con mioglobinuria, siempre guiado por diuresis horaria."
+        "evidence_based_resolution": "Eliminada clave no clasificada `HISTORICAL_PARKLAND`/`LEGACY_PARKLAND` (INTL-02 cerrado); iniciar a 2 mL/kg/%TBSA (rango 2–4 mL/kg/%TBSA) desde la hora de la lesión y titular estrictamente por diuresis 0,5–1 mL/kg/h + `Cyanokit` 5 g IV si sospecha de cianuro por humo."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -252,5 +253,6 @@
       "jurisdiction_label": "Reino Unido (BBA / EMSB — consulta de referencia)",
       "notes": "Titulación por diuresis `0,5–1 mL/kg/h` evitando sobrecarga; Cyanokit `5 g` IV en sospecha de cianuro por humo."
     }
-  }
+  },
+  "runtime_allowed": false
 }

@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T19:40:00Z",
-  "pr_reference": "PR157 (P1 Batch 1 continuation over PR155/PR156)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_1_GOUT_UGIB_ANAPHYLAXIS_DKAHHS",
   "profile_id": "tx-acute-gout-flare-adult",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "disch-acute-gout-flare-adult",
   "display_name_es": "Brote agudo de gota (artritis microcristalina por urato monosódico) — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -279,19 +279,13 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Selección de primera línea en brote agudo de gota (colchicina vs AINE vs corticoide oral)",
+        "topic": "Selección de primera línea en brote agudo de gota (colchicina dosis baja vs AINE vs corticoide)",
         "positions": {
-          "US_ACR_2020_EU_EULAR_2016_UK_NICE_NG219": "Consenso: las tres opciones (colchicina dosis baja, AINE dosis plena, corticoide oral/IA) son igualmente válidas de primera línea; la selección depende de comorbilidades (ERC, GI, CV, interacciones CYP3A4/P-gp) y tiempo de inicio (`<= 12–36 h` para colchicina)."
+          "EU_EULAR_2016": "Colchicina dosis baja (1 mg + 0,5 mg a 1 h), AINE + IBP o corticoide oral/IA como opciones equivalentes de 1.ª línea según comorbilidades (Richette et al., Ann Rheum Dis 2017;76:29-42, doi:10.1136/annrheumdis-2016-209707).",
+          "US_ACR_2020": "Recomendación fuerte a favor de colchicina dosis baja (1,2 mg + 0,6 mg a 1 h), AINE o glucocorticoides como 1.ª línea, prefiriendo dosis bajas sobre dosis altas de colchicina (FitzGerald et al., Arthritis Care Res 2020;72:744-760, doi:10.1002/acr.24180).",
+          "UK_NICE_NG219_2022": "AINE, colchicina (500 µg 2–4×/d máx 6 mg/ciclo) o curso corto de corticoide oral como 1.ª línea; prohibido suspender ULT crónico durante el brote (NICE NG219, 2022, https://www.nice.org.uk/guidance/ng219)."
         },
-        "evidence_based_resolution": "Estratos excluyentes guiados por comorbilidad y `cockcroft-gault`, priorizando corticoide oral (`30–35 mg/d × 5 d`) si ERC `< 30 mL/min`, edad `> 70 años` o interacciones."
-      },
-      {
-        "topic": "Dosis de ataque de colchicina (presentaciones EU 0,5 mg vs US 0,6 mg)",
-        "positions": {
-          "ES_CIMA_78947": "`1 mg` inicial + `0,5 mg` a 1 h (comprimidos `0,5 mg`, no divisibles a `0,25 mg`; máx `2 mg/24 h`, `6 mg/4 d`, `3 mg/4 d` en `> 70 a`).",
-          "US_FDA_COLCRYS_ACR_2020": "`1,2 mg` inicial + `0,6 mg` a 1 h (comprimidos `0,6 mg`, máx `1,8 mg/1 h`)."
-        },
-        "evidence_based_resolution": "Confirmada `DEC-COLCHICINE-EU-US-01`: dosis ligada estrictamente a la presentación pura nacional sin extrapolación cruzada."
+        "evidence_based_resolution": "Núcleo único con las tres opciones de 1.ª línea filtradas por contraindicaciones renales/GI/CYP3A4; posología comercial adaptada por país (`ES CIMA 78947`, `US NDA 022352`; PT permanece bloqueado en `NOT_EVALUABLE_PT_REGIMEN_NOT_DECIDED` sin reabrir decisión colchicina PT)."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -344,5 +338,6 @@
       "jurisdiction_label": "Reino Unido (NICE NG219 — consulta de referencia)",
       "notes": "Colchicina `500 µg` 2–4×/d (máx `6 mg` por ciclo, descanso `>= 3 d`), AINE + IBP, o prednisolona `30–35 mg/d × 3–5 d`."
     }
-  }
+  },
+  "runtime_allowed": false
 }

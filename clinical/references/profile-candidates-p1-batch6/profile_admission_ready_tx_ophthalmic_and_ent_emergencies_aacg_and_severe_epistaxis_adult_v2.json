@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T21:27:00Z",
-  "pr_reference": "PR157 (P1 Batch 6 continuation — profiles 32 to 35)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_6_OBSTETRIC_IAI_HEADACHE_OPHTHENT",
   "profile_id": "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "disch-controlled-anterior-epistaxis-adult",
   "display_name_es": "Urgencias oftalmológicas y ORL: crisis aguda de cierre angular (glaucoma agudo) y epistaxis grave — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -248,11 +248,13 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Uso de antibióticos profilácticos en taponamiento nasal anterior",
+        "topic": "Manejo inicial de glaucoma agudo de cierre angular (GAAC) y epistaxis grave anticoagulada",
         "positions": {
-          "US_AAO_HNS_2020": "Sin recomendación fuerte a favor de antibióticos profilácticos rutinarios en taponamiento anterior de corta duración (`<= 48–72 h`) en inmunocompetentes; evitar taponamientos > 72 h."
+          "US_AAO_2026_AAO_HNS_2020": "GAAC: reducción inmediata de PIO (acetazolamida + betabloqueante/alfa-agonista tópico + pilocarpina cuando PIO baja) y LPI definitiva (AAO Primary Angle-Closure Disease PPP). Epistaxis: taponamiento reabsorbible en anticoagulados, prohibida cauterización bilateral simultánea (Tunkel et al., Otolaryngol Head Neck Surg 2020;162:S1-S38, doi:10.1177/0194599819890327).",
+          "EU_EGS_5TH_ED_2020": "European Glaucoma Society Terminology and Guidelines for Glaucoma, 5th Edition (Br J Ophthalmol 2021;105(Suppl 1):1-169, doi:10.1136/bjophthalmol-2021-egsguidelines): tratamiento médico hipotensor inmediato evitando midriáticos, seguido de iridotomía láser bilateral (incluyendo ojo contralateral).",
+          "UK_ENT_UK_BRS": "BRS/ENT UK Epistaxis Consensus (J Laryngol Otol 2017;131:S1-S42): compresión + vasoconstrictor tópico + cauterización unilateral si punto visible; ingreso obligatorio ante taponamiento posterior."
         },
-        "evidence_based_resolution": "Priorizar taponamiento reabsorbible en anticoagulados y retirada en `48–72 h` sin antibióticos profilácticos innecesarios salvo protocolo ORL en taponamiento posterior prolongado."
+        "evidence_based_resolution": "Mismo núcleo clínico internacional; en ES se declara explícitamente ausencia comercial rutinaria de acetazolamida IV en CIMA (`Edemox 250 mg` VO / MSE hospitalario / Manitol 20 % IV)."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -298,5 +300,6 @@
       "jurisdiction_label": "Reino Unido (RCOphth / NICE CKS — consulta de referencia)",
       "notes": "Acetazolamida `500 mg` IV/VO + timolol/brimonidina + pilocarpina `2 %` tras descenso inicial de PIO + iridotomía láser."
     }
-  }
+  },
+  "runtime_allowed": false
 }

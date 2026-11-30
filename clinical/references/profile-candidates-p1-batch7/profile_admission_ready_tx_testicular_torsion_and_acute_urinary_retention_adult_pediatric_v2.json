@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T21:55:00Z",
-  "pr_reference": "PR157 (P1 Batch 7 continuation — profiles 36 to 39)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_7_ONCO_BURNS_RHABDO_UROLOGY",
   "profile_id": "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "disch-uncomplicated-bph-acute-urinary-retention-with-catheter-adult",
   "display_name_es": "Urgencias urológicas: torsión testicular y retención urinaria aguda (RUA) — adulto y pediatría",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -246,11 +246,13 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Drenaje vesical continuo vs pinzamiento intermitente en RUA",
+        "topic": "Exploración quirúrgica directa sin retraso por Doppler en torsión testicular y alfa-bloqueante en RUA",
         "positions": {
-          "EU_EAU_and_US_AUA": "Consenso: drenaje continuo inmediato completo (el pinzamiento intermitente no reduce hematuria ex-vacuo ni hipotensión)."
+          "EU_EAU_2025_2026": "En sospecha clínica alta de torsión testicular (TWIST alto), exploración escrotal emergente sin retrasar por eco-Doppler (ventana salvamento <= 6 h); en RUA por HBP sondaje con drenaje continuo + alfa-bloqueante (tamsulosina 0,4 mg/d) antes de retirada de sonda (EAU Guidelines, https://uroweb.org/guidelines).",
+          "US_AUA_BPH_2021_2023": "AUA BPH Guideline (Lerner et al., J Urol 2021;206:806-817, doi:10.1097/JU.0000000000002183): iniciar alfa-bloqueante antes de intento de retirada de sonda (TWOC) tras >= 3 días; derivación quirúrgica inmediata en torsión testicular sin demora diagnóstica.",
+          "UK_BAUS_NICE_CG97": "NICE CG97 / BAUS: ofrecer alfa-bloqueante antes de retirada de sonda en RUA por HBP y evitar sondaje uretral a ciegas ante sospecha de trauma uretral (https://www.nice.org.uk/guidance/cg97)."
         },
-        "evidence_based_resolution": "Consenso transatlántico pleno."
+        "evidence_based_resolution": "Consenso pleno entre EAU, AUA y NICE/BAUS; nunca demorar quirófano por Doppler en sospecha alta de torsión y verificar contraindicación de trauma uretral antes de sondar en RUA."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -286,5 +288,6 @@
       "jurisdiction_label": "Reino Unido (BAUS / NICE CG97 — consulta de referencia)",
       "notes": "Exploración inmediata en torsión testicular; alfabloqueante previo a TWOC en RUA por HBP."
     }
-  }
+  },
+  "runtime_allowed": false
 }

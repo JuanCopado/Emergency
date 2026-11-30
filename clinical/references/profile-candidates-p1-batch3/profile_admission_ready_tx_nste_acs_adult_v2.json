@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T20:59:00Z",
-  "pr_reference": "PR157 (P1 Batch 3 continuation — profiles 20 to 23)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_3_HYPERK_NSTEACS_ICHSAH_ADRENAL",
   "profile_id": "tx-nste-acs-adult",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "NOT_APPLICABLE_INPATIENT_CARDIOLOGY_CORONARY_CARE_ONLY",
   "display_name_es": "Síndrome coronario agudo sin elevación persistente del ST (SCASEST: IAMSEST y angina inestable) — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -71,7 +71,7 @@
     }
   ],
   "required_inputs": [
-    "ecg_12_lead_and_serial_hs_troponin (descartar IAMCEST y equivalentes de oclusión aguda -> `tx-stemi-acute-phase-adult`; identificar **síndrome de Wellens** como SCASEST de muy alto riesgo para coronariografía urgente, SIN fibrinólisis)",
+    "ecg_12_lead_and_serial_hs_troponin (descartar IAMCEST y equivalentes de oclusión aguda -> `tx-stemi-acute-phase-adult`; identificar **síndrome de Wellens** (SCASEST de alto riesgo -> estrategia invasiva precoz <24 h si estable sin dolor activo; <2 h solo si inestabilidad/angina refractaria/IAMCEST; contraindicación de prueba de esfuerzo basada en casos/series) para coronariografía urgente, SIN fibrinólisis)",
     "esc_nste_acs_risk_category (Muy Alto Riesgo `< 2 h` | Alto Riesgo `< 24 h` | No Alto Riesgo selectiva)",
     "planned_invasive_timing_hours (determina prohibición de pretratamiento rutinario con P2Y12 si estrategia invasiva precoz `< 24 h`)",
     "weight_kg_and_crcl_cockcroft_gault_ml_min (OBLIGATORIO para fondaparinux `< 20`, enoxaparina `< 30/< 15` y prasugrel `< 60 kg`)",
@@ -81,7 +81,7 @@
   ],
   "treatment_and_pharmacological_preparation": {
     "initial_measures": [
-      "**CLASIFICACIÓN DE RIESGO Y TIEMPOS DE CORONARIOGRAFÍA (ESC 2023 / ACC-AHA 2025):** (1) **Muy Alto Riesgo -> estrategia invasiva inmediata (`< 2 horas`)**: inestabilidad hemodinámica/shock cardiogénico (`SCAI C–E`), dolor torácico refractario/recurrente, arritmias malignas/parada, complicación mecánica, IC aguda secundaria a SCASEST, o cambios ST-T dinámicos recurrentes (incluido **síndrome de Wellens** o descenso ST `> 1 mm` en `>= 6` derivaciones + ascenso en aVR/V1). (2) **Alto Riesgo -> estrategia invasiva precoz (`< 24 horas`)**: diagnóstico confirmado de IAMSEST (hs-cTn), cambios ST-T dinámicos, elevación transitoria del ST o `GRACE > 140`. **LA FIBRINÓLISIS SISTÉMICA ESTÁ CONTRAINDICADA (Clase III Daño) EN SCASEST.**",
+      "**CLASIFICACIÓN DE RIESGO Y TIEMPOS DE CORONARIOGRAFÍA (ESC 2023 §§5.2.2–5.2.3.1 / ACC-AHA 2025 doi:10.1161/CIR.0000000000001309):** (1) **Muy Alto Riesgo -> estrategia invasiva inmediata (`< 2 horas`, Clase I)**: inestabilidad hemodinámica/shock cardiogénico, dolor torácico recurrente/refractario a tratamiento médico, arritmias potencialmente mortales, complicaciones mecánicas, IC aguda claramente relacionada con SCASEST o depresión ST >1 mm en >=6 derivaciones + elevación aVR/V1. (2) **Alto Riesgo -> estrategia invasiva precoz (`< 24 horas`, Clase IIa)**: IAMSEST confirmado, cambios dinámicos ST/T (incluido **síndrome de Wellens estable sin dolor activo** — no imponer `< 2 h` por patrón aislado; ~25 % sin EAC obstructiva en Kobayashi 2019/Mohamed 2024), elevación transitoria del ST o GRACE > 140. **Contraindicación estricta de prueba de esfuerzo física/farmacológica** en sospecha de Wellens (evidencia: casos/series clínicas y plausibilidad fisiopatológica, PMC4006572/PMC6020891).",
       "**OXÍGENO Y ANALGESIA ANTIISQUÉMICA:** O2 suplementario SOLO si `SpO2 < 90 %`. Nitratos SL/IV para angina persistente (solo si `PAS > 90–110 mmHg`, sin IAM de VD ni iPDE-5/riociguat `CONTRA-GTN-PDE5-RIOCIGUAT`); betabloqueante oral/IV cauteloso si hipertensión/taquicardia sin IC aguda, shock, BAV ni asma activa (`CIMA 56989`). Iniciar estatina de alta intensidad precozmente."
     ],
     "regimen_strata_mutually_exclusive": [
@@ -166,7 +166,7 @@
     "structured_inpatient_handover_and_post_acs_continuity_blocks": {
       "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: DAPT conciliada, estatina de alta intensidad, betabloqueante/IECA según FEVI y nitroglicerina SL de rescate.",
       "cuidados_y_recomendaciones": "Transferencia con ECG seriado, curvas hs-cTn, `GRACE`, dosis exacta de AAS, anticoagulante parenteral administrado (y hora) y confirmación expresa de si se omitió P2Y12 por estrategia invasiva precoz.",
-      "seguimiento": "Coronariografía `< 2 h` (Muy Alto Riesgo / Wellens) o `< 24 h` (Alto Riesgo); rehabilitación cardiaca tras el alta hospitalaria.",
+      "seguimiento": "Coronariografía `< 2 h` (Muy Alto Riesgo activo) o `< 24 h` (Alto Riesgo, incluido Wellens estable sin dolor activo); rehabilitación cardiaca tras el alta hospitalaria.",
       "signos_de_alarma": "Recurrencia de dolor torácico, disnea súbita, palpitaciones/síncope o sangrado mayor.",
       "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante dolor torácico opresivo que no cede tras reposo/nitroglicerina o que dure más de 10–15 minutos."
     }
@@ -174,13 +174,13 @@
   "test_cases": [
     {
       "case_id": "NSTE-POS-01",
-      "type": "positive_wellens_very_high_risk",
+      "type": "positive_wellens_high_risk_early_invasive_24h",
       "input": {
         "ecg": "Wellens_type_A_V2_V3",
         "st_elevation": false,
         "crcl_cg": 74
       },
-      "expected": "Clasifica como SCASEST de MUY ALTO RIESGO -> coronariografía urgente (`< 2 h`), AAS carga, anticoagulación parenteral (HNF/enoxaparina), SIN fibrinólisis y SIN pretratamiento P2Y12 rutinario."
+      "expected": "Patrón de Wellens estable sin dolor activo -> ingreso monitorizado y estrategia invasiva precoz (< 24 h, ESC 2023 §5.2.3.1; escalar a < 2 h solo si recurrencia de dolor/inestabilidad/IAMCEST), contraindicación estricta de prueba de esfuerzo (casos/series) y prohibición Clase III de fibrinólisis sistémica."
     },
     {
       "case_id": "NSTE-POS-02",
@@ -301,5 +301,6 @@
       "jurisdiction_label": "Reino Unido (NICE NG185 — consulta de referencia)",
       "notes": "Fondaparinux `2,5 mg` SC en SCASEST sin alto riesgo hemorrágico ni angiografía inmediata; angiografía `< 72 h` (o inmediata si inestable)."
     }
-  }
+  },
+  "runtime_allowed": false
 }

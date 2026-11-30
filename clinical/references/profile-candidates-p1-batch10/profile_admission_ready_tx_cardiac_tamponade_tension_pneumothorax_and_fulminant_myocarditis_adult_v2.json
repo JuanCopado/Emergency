@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T22:18:00Z",
-  "pr_reference": "PR157 (P1 Batch 10 continuation — profiles 48 to 51)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_10_TOX_THERMAL_CARDIOTHORACIC_PEDIATRICS2",
   "profile_id": "tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "NOT_APPLICABLE_INPATIENT_CARDIAC_ICU_OR_SURGERY_ONLY",
   "display_name_es": "Emergencias cardiotorácicas obstructivas y shock inflamatorio: taponamiento cardiaco, neumotórax a tensión y miocarditis fulminante — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -219,11 +219,13 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Manejo de taponamiento y miocarditis fulminante (ESC 2025 ehaf192)",
+        "topic": "Drenaje quirúrgico vs pericardiocentesis en taponamiento, VA-ECMO en miocarditis fulminante y descompresión en neumotórax a tensión",
         "positions": {
-          "EU_ESC_2025_and_US_AHA": "Consenso: drenaje guiado por imagen `24–48 h` en taponamiento médico, cirugía emergente en disección Tipo A/rotura pared libre y MCS precoz (VA-ECMO) en miocarditis fulminante."
+          "EU_ESC_2025_MYOCARDITIS_PERICARDITIS": "Pericardiocentesis guiada por imagen (drenaje 24–48 h) en taponamiento médico; cirugía emergente si disección Tipo A/rotura pared libre; MCS precoz (VA-ECMO) en miocarditis fulminante y evitar AINEs (Eur Heart J 2025;46:3952-4041, doi:10.1093/eurheartj/ehaf192).",
+          "US_AHA_2020_ATLS10": "AHA Scientific Statement on Fulminant Myocarditis (Kociol et al., Circulation 2020;141:e69-e92, doi:10.1161/CIR.0000000000000745) respalda Shock Team y MCS precoz; ATLS 10.ª ed. prefiere 4.º–5.º EIC línea axilar anterior/media para descompresión inmediata de neumotórax a tensión en adultos.",
+          "UK_BTS_2023_PLEURAL": "BTS 2023 Pleural Disease Guideline (Roberts et al., Thorax 2023;78(Suppl 3):s1-s42, doi:10.1136/thorax-2022-219784): neumotórax a tensión es diagnóstico clínico -> descompresión inmediata sin esperar radiografía seguida de drenaje intercostal."
         },
-        "evidence_based_resolution": "Adopción directa de las guías ESC 2025 (ehaf192) y BTS 2023."
+        "evidence_based_resolution": "Consenso transatlántico ESC 2025 / AHA / BTS 2023 con ambos puntos anatómicos válidos para descompresión pleural inmediata."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -260,6 +262,15 @@
     "UK_REFERENCE": {
       "jurisdiction_label": "Reino Unido (BTS 2023 Pleural Disease / ESC 2025 — consulta de referencia)",
       "notes": "Descompresión inmediata sin Rx + drenaje intercostal definitivo en neumotórax a tensión."
+    }
+  },
+  "runtime_allowed": false,
+  "verified_literal_locators_v9": {
+    "primary_guideline": "Schulz-Menger J et al. 2025 ESC Guidelines for the management of myocarditis and pericarditis. Eur Heart J. 2025;46(40):3952-4041 (doi:10.1093/eurheartj/ehaf192)",
+    "locators": {
+      "cardiac_tamponade": "Section 4.5.4 'Pericarditis with cardiac tamponade' (PDF p. 25 / p. 3976), Table 17 'Echocardiographic signs of cardiac tamponade' (lists Aortic dissection among causes), Section 6.3.2 (p. 3993), Table 19 (Class I/III summary).",
+      "fulminant_myocarditis_mcs": "Section 6.2 & Table 19 summary (MCS / VA-ECMO recommended in fulminant myocarditis with cardiogenic shock; exact individual COR/LOE row pending full PDF text extraction of §6.2).",
+      "type_a_dissection_in_extremis_nuance": "Cirugía emergente de elección; drenaje pericárdico controlado de volumen mínimo solo como puente de rescate in extremis sin cirugía inmediata (Hayashi T et al., Circulation 2012;126(11 Suppl 1):S97-S101, PMID 22966000; Eur Heart J Acute Cardiovasc Care 2014 doi:10.1177/2048872614549737)."
     }
   }
 }

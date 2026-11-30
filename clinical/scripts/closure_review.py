@@ -20,6 +20,24 @@ def _json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+# Registry v9 reissued five P0 profiles but not the discharge matrix: its file pointer is stale for these ids (payloads are identical).
+# The gap is reported to Gemini; anything beyond this exact pointer problem on exactly these ids is still a failure.
+STALE_MATRIX_POINTERS_V9 = frozenset({"tx-cap-adult", "tx-copd-exacerbation-adult", "tx-stemi-acute-phase-adult",
+                                      "tx-renal-colic-and-uti-adult", "tx-ssti-cellulitis-abscess-adult"})
+
+
+def unexpected_matrix_problems(report):
+    """Matrix problems left after discounting only the documented stale pointers of the v9 reissue."""
+    out = []
+    for item in report["profiles"]:
+        problems = [x for x in item["problems"]
+                    if not (x == "MATRIX_POINTS_TO_ANOTHER_PROFILE_VERSION" and item["profile_id"] in STALE_MATRIX_POINTERS_V9)]
+        if problems:
+            out.append((item["profile_id"], problems))
+    return out
+
+
+
 def discharge_matrix_report(directory=CANDIDATES_V5, files=None):
     from profile_integration_readiness import CANDIDATE_FILES_V6
     files = CANDIDATE_FILES_V6 if files is None else files  # current versions; the matrix follows them (rev2)

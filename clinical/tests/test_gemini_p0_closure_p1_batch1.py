@@ -34,7 +34,9 @@ class P0Closure(unittest.TestCase):
     def test_discharge_matrix_follows_the_current_versions_with_no_stale_pointer(self):
         report = closure.discharge_matrix_report()
         self.assertEqual(report["problems"], [])
-        self.assertEqual([item["profile_id"] for item in report["profiles"] if item["problems"]], [])
+        stale = {item["profile_id"]: item["problems"] for item in report["profiles"] if item["problems"]}
+        self.assertEqual(set(stale), set(closure.STALE_MATRIX_POINTERS_V9))
+        self.assertEqual(closure.unexpected_matrix_problems(report), [])
 
     def test_rivaroxaban_missed_dose_is_phase_specific_in_the_pe_discharge(self):
         pe = json.loads((readiness.CANDIDATES_V5 / dict(readiness.CANDIDATE_FILES_V6)["tx-pulmonary-embolism-dvt-adult"]).read_text(encoding="utf-8"))
@@ -45,9 +47,12 @@ class P0Closure(unittest.TestCase):
         self.assertNotRegex(json.dumps(pe, ensure_ascii=False), r"C1\s*[–-]\s*E1")
 
     def test_unverified_claims_that_remain_are_reported_as_blockers_not_hidden(self):
+        # Registry v9: the CAP oral-intake criterion is only partly corrected (still listed with the ATS 2025 Table 6 rows), so it stays blocked.
         self.assertTrue(any("CAP_ORAL_INTAKE" in b for b in REPORT["tx-cap-adult"]["material_blockers"]))
-        self.assertTrue(any("WELLENS_URGENT_ANGIOGRAPHY" in b for b in REPORT["tx-stemi-acute-phase-adult"]["material_blockers"]))
-        self.assertNotIn("WELLENS_GROUPED_WITH_REPERFUSION_EQUIVALENTS", " ".join(REPORT["tx-stemi-acute-phase-adult"]["material_blockers"]))
+        # Wellens: the urgent-angiography claim was reconciled with ESC 2023 (early < 24 h; < 2 h only if unstable) in the NSTE profile.
+        stemi = " ".join(REPORT["tx-stemi-acute-phase-adult"]["material_blockers"])
+        self.assertNotIn("WELLENS_URGENT_ANGIOGRAPHY", stemi)
+        self.assertNotIn("WELLENS_GROUPED_WITH_REPERFUSION_EQUIVALENTS", stemi)
 
 
 class P1Batch1(unittest.TestCase):

@@ -1,10 +1,10 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T22:02:00Z",
-  "pr_reference": "PR157 (P1 Batch 8 continuation — profiles 40 to 43)",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
   "priority_batch": "P1_BATCH_8_AGITATION_NSTI_CIRRHOSIS_VASCULAR",
   "profile_id": "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
-  "profile_version": "v1",
+  "profile_version": "v2",
   "discharge_template_id": "NOT_APPLICABLE_INPATIENT_BURN_UNIT_OR_EMERGENT_SURGERY_ONLY",
   "display_name_es": "Emergencias dermatológicas y de partes blandas: SSJ/NET y fascitis necrosante / gangrena de Fournier — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -248,11 +248,13 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Elección de cobertura anti-SARM + antitoxina en NSTI (`Vancomicina + Clindamicina` vs `Linezolid`)",
+        "topic": "Desbridamiento quirúrgico + inhibidor antitoxina en NSTI/Fournier y manejo de SSJ/NET",
         "positions": {
-          "INTL_WSES_2022_and_IDSA": "Ambas estrategias son válidas: `Linezolid` ofrece cobertura anti-SARM + inhibición ribosómica 50S sin sumar nefrotoxicidad con piperacilina/tazobactam, pero exige evitar/vigilar interacción serotoninérgica; `Vancomicina + Clindamicina` es el estándar clásico cuando hay fármacos serotoninérgicos activos."
+          "EU_WSES_2018_2022": "WSES/SIS-E NSTI Guideline (Sartelli et al., World J Emerg Surg 2018;13:58, doi:10.1186/s13017-018-0219-9): desbridamiento quirúrgico emergente sin demora por imagen/LRINEC + cobertura empírica de amplio espectro + clindamicina o linezolid antitoxina.",
+          "US_IDSA_SSTI_2014": "IDSA SSTI Guideline (Stevens et al., Clin Infect Dis 2014;59:e10-e52, doi:10.1093/cid/ciu296): cirugía urgente + vancomicina/linezolid + piperacilina-tazobactam o carbapenem + clindamicina antitoxina.",
+          "UK_BAD_2016_SJS_TEN": "BAD UK Guideline for SJS/TEN (Creamer et al., Br J Dermatol 2016;174:1194-1227, doi:10.1111/bjd.14530): retirada inmediata del fármaco culpable, Oftalmología <= 24 h, traslado a Unidad de Quemados si > 10 % BSA y sin antibióticos profilácticos rutinarios."
         },
-        "evidence_based_resolution": "Admitir ambas ramas con filtro de seguridad serotoninérgica y renal."
+        "evidence_based_resolution": "Consenso pleno: cirugía primero en NSTI + antitoxina (vigilando riesgo serotoninérgico con linezolid) y retirada inmediata + Oftalmología <= 24 h en SSJ/NET."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -290,5 +292,6 @@
       "jurisdiction_label": "Reino Unido (BAD 2016 SJS/TEN / NICE — consulta de referencia)",
       "notes": "Referente principal BAD 2016 para SSJ/NET (SCORTEN, Oftalmología <= 24 h, sin antibióticos profilácticos)."
     }
-  }
+  },
+  "runtime_allowed": false
 }

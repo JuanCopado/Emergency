@@ -54,14 +54,29 @@ class Batches(unittest.TestCase):
             self.assertIs(profile["cross_country_smpc_extrapolation_allowed"], False, path.name)
             self.assertTrue(profile["international_clinical_core"] and profile["national_pharmacological_and_regulatory_adapters"], path.name)
 
-    def test_residual_unverified_claims_are_reported_not_hidden(self):
+    def test_registry_v9_corrections_are_verified_against_the_profile_text_not_assumed(self):
+        # DKA: the start rate must follow ADA 2024 (10 mmol/h, not a universal ceiling) and the old 10-40 mEq/h start must be gone.
         dka = ROWS["tx-dka-hhs-adult"]["material_blockers"]
-        self.assertTrue(any(b.startswith("DKA_POTASSIUM_RATE_ABOVE_ADA_2024_START_RATE") for b in dka))
-        self.assertTrue(any(b.startswith("INTL-01") for b in ROWS["tx-sepsis-septic-shock-adult"]["material_blockers"]))
-        self.assertTrue(any(b.startswith("INTL-02") for b in ROWS["tx-acute-ischemic-stroke-adult"]["material_blockers"]))
+        self.assertFalse(any(b.startswith("DKA_POTASSIUM_RATE_ABOVE_ADA_2024_START_RATE") for b in dka))
+        text = (ROOT / "references/profile-candidates-p1-batch1/profile_admission_ready_tx_dka_hhs_adult_v2.json").read_text(encoding="utf-8")
+        self.assertIn("10 mmol/h", text)
+        self.assertNotIn("10–40 mEq/h según vía", text)
+        # INTL-01/02 are closed structurally (two or more issuer families with citations); that is Gemini's self-review, not independent validation.
+        for pid, rule in (("tx-sepsis-septic-shock-adult", "INTL-01"), ("tx-acute-ischemic-stroke-adult", "INTL-02"), ("tx-dka-hhs-adult", "INTL-01")):
+            self.assertFalse(any(b.startswith(rule) for b in ROWS[pid]["material_blockers"]), (pid, rule))
+        # The human validation blocker never goes away by itself.
+        self.assertTrue(all("INDEPENDENT_HUMAN_CLINICAL_VALIDATION" in r["material_blockers"] for r in ROWS.values()))
+
+    def test_registry_v9_keeps_portugal_honest_and_the_monuril_sulfite_alert_active(self):
+        # Third-party PDFs (manufacturer sites, pharmacists' order) are not Infomed readings: no profile may carry that label.
+        for path in sorted((ROOT / "references").glob("profile-candidates-*/*.json")):
+            self.assertNotIn("PRIMARY_INFOMED_RCM", path.read_text(encoding="utf-8"), path.name)
+        colic = (ROOT / "references/profile-candidates-v5/profile_admission_ready_tx_renal_colic_uti_adult_v6.json").read_text(encoding="utf-8")
+        self.assertIn("ALERTA DE SULFITOS ACTIVA EN ES Y PT", colic)
+        self.assertIn("PT-PENDING-INFOMED-MONURIL-3G", colic)
 
     def test_portuguese_colchicine_stays_blocked_in_the_gout_profile(self):
-        gout = json.loads((ROOT / "references/profile-candidates-p1-batch1/profile_admission_ready_tx_acute_gout_flare_adult_v1.json").read_text(encoding="utf-8"))
+        gout = json.loads((ROOT / "references/profile-candidates-p1-batch1/profile_admission_ready_tx_acute_gout_flare_adult_v2.json").read_text(encoding="utf-8"))
         text = json.dumps(gout, ensure_ascii=False)
         self.assertIn("NOT_EVALUABLE_PT_REGIMEN_NOT_DECIDED", text)
         self.assertFalse([b for b in ROWS["tx-acute-gout-flare-adult"]["material_blockers"] if b.startswith("PT_COLCHICINE_REGIMEN_CONTRADICTS")])
