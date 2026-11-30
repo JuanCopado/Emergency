@@ -1,0 +1,77 @@
+{
+  "campania": "Rescate documental RCM portugués (Infomed)",
+  "fecha": "2026-11-29",
+  "executor": "OpenCode",
+  "origen": "https://extranet.infarmed.pt/INFOMED-fo/",
+  "estado_global": "CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE",
+  "metodo": "Navegación directa contra Infomed (extranet.infarmed.pt). Detalle por ?med_id / ?med_guid donde existe URL estable; RCM descargada mediante el icono de documentos del detalle (POST JSF) o, cuando el detalle se sirve solo por navegador (envío JSF sin med_id en URL), mediante búsqueda avanzada + icono RCM de fila con captura de respuesta PDF del navegador.",
+  "productos": [
+    {
+      "drug": "colchicina",
+      "producto": "Colchicine 1 mg comprimidos",
+      "titular_AIM": "Jaba Recordati, S.A.",
+      "med_id": "2073",
+      "numero_registro": "9949610",
+      "url_detalle": "https://extranet.infarmed.pt/INFOMED-fo/detalhes-medicamento.xhtml?med_id=2073",
+      "metodo_rcm": "POST JSF del formulario detalleMedRCMTopForm sobre el detalle med_id=2073 (sin URL de documento estática)",
+      "archivo": "sources/colchicine_1mg_jaba_recordati_medid_2073_rcm.pdf",
+      "sha256": "f2d95246775fe25bb66b5651415d930ff7330093ded9e2edb46b456ca9613e9c",
+      "bytes": 38199,
+      "paginas": 8,
+      "aprobado_infamed": "30-09-2022",
+      "coincide_solicitud": true,
+      "fecha_recuperacion": "2026-11-29"
+    },
+    {
+      "drug": "nitrofurantoina",
+      "producto": "Furadantina MC 100 mg cápsulas",
+      "titular_AIM": "Amdipharm Limited (Irlanda) / Lusomedicamenta S.A. (fabricante, Portugal)",
+      "med_guid": "00d795806d6111e2a2caa7df44712624",
+      "url_detalle": "https://extranet.infarmed.pt/INFOMED-fo/detalhes-medicamento.xhtml?med_guid=00d795806d6111e2a2caa7df44712624",
+      "url_rcm": "https://extranet.infarmed.pt/INFOMED-fo/download-ficheiro.xhtml?med_guid=00d795806d6111e2a2caa7df44712624&tipo_doc=RCM",
+      "metodo_rcm": "GET directo de download-ficheiro.xhtml con tipo_doc=RCM",
+      "archivo": "sources/furadantina_mc_100mg_rcm.pdf",
+      "sha256": "1ce7539c4ef6fa1aaf54c592e5c0ead32e0c4e98dabf53e935cb0a27e30dd5e5",
+      "bytes": 116460,
+      "paginas": 9,
+      "revision_folheto": "septiembre de 2025 (fecha no disponible en capa de texto del RCM)",
+      "fecha_recuperacion": "2026-11-29"
+    },
+    {
+      "drug": "alteplasa",
+      "producto": "Actilyse Pó e solvente para solução injetável e perfusão (10 mg / 20 mg / 50 mg)",
+      "titular_AIM": "Boehringer Ingelheim, Portugal Lda.",
+      "presentaciones_en_infomed": "2 mg (Actilyse Cathflo), 10 mg/10 ml, 50 mg/50 ml",
+      "med_id": "no_disponible (detalle servido por envío JSF sin parámetro estable en URL)",
+      "metodo_rcm": "Búsqueda avanzada Infomed (filtro nombre) → fila Actilyse Pó e solvente para solução injectável e perfusão → icono RCM de fila → captura de respuesta PDF del navegador",
+      "archivo": "sources/actilyse_10_20_50mg_rcm.pdf",
+      "sha256": "44423f4b1ff928566eb9346d480636f4206c0034bde3b068cbaf43a9a6e096ec",
+      "bytes": 661210,
+      "paginas": 24,
+      "revision_folheto": "junio de 2026 (fecha no disponible en capa de texto del RCM)",
+      "fecha_recuperacion": "2026-11-29"
+    }
+  ],
+  "nitroglicerina_iv": {
+    "producto": "Gtn 5 mg/ml concentrado para solução para perfusão",
+    "titular_AIM": "Laboratórios Pfizer, Lda., Portugal",
+    "registo_AIM": "2585081",
+    "estado_AIM": "Autorizado (28/10/1997)",
+    "via_administracao": "Via intravenosa",
+    "apresentacao": "Ampola 5 unidade(s) - 5 ml",
+    "comercializacao": "Comercializado",
+    "fuente": "Infomed detalle Gtn (navegación, búsqueda avanzada / acceso directo por nombre)",
+    "verificado": "2026-11-29",
+    "nota": "Estado comercial verificado en Infomed: presentación IV comercializada. No se descarga RCM porque no fue solicitada."
+  },
+  "pendiente_o_limitado": [
+    "Actilyse: no existe URL estable de detalle (med_id/med_guid ausente); la recuperación se documenta por flujo de búsqueda avanzada y el archivo PDF queda como original recuperado.",
+    "Fechas APROVADO EM de Furadantina MC y Actilyse no disponibles en la capa de texto del RCM (sello gráfico); se registran revisiones del folheto cuando constan."
+  ],
+  "entrega": "docs/coordination/pt-rcm-resgate-20261129/README_GEMINI.md (revisión farmacológica a Gemini)",
+  "fuentes_secundarias_usadas_solo_como_pista": [
+    "https://medikamio.com/pt-pt/medicamentos/actilyse-po-e-solvente-para-solucao-injectavel-e-perfusao/pil",
+    "https://diluir.me/files/Alteplase.pdf",
+    "https://www.infarmed.pt/documents/15786/5261813/Disponibilidade+de+alteplase+e+tenecteplase+-+Orienta%C3%A7%C3%B5es/636a11e0-6faa-5f78-96a7-01e83804fa78?version=1.1"
+  ]
+}
