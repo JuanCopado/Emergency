@@ -1,4 +1,4 @@
-"""All 20 connected TESTS formulas: normal cases against independent hand oracles, boundaries, wrong units and missing data."""
+"""All 21 connected TESTS formulas: normal cases against independent hand oracles, boundaries, wrong units and missing data."""
 from pathlib import Path
 import math
 import sys
@@ -33,6 +33,7 @@ CASES={
  "fena":({"UNa":N(20,"mmol/L"),"PNa":N(140,"mmol/L"),"UCr":N(100,"mg/dL"),"PCr":N(1.0,"mg/dL")},100*(20*1.0)/(140*100)),
  "feurea":({"UUrea":N(300,"mg/dL"),"PUrea":N(30,"mg/dL"),"UCr":N(100,"mg/dL"),"PCr":N(1.0,"mg/dL")},100*(300*1.0)/(30*100)),
  "aa-gradient":({"PaO2":N(80,"mmHg"),"PaCO2":N(40,"mmHg"),"FiO2":N(0.21,"fraction"),"Patm":N(760,"mmHg"),"PH2O":N(47,"mmHg"),"RQ":N(0.8,"ratio"),"sample_type":N("arterial",None)},0.21*(760-47)-40/0.8-80),
+ "cao2":({"Hb":N(14,"g/dL"),"SaO2":N(98,"%"),"PaO2":N(95,"mmHg"),"sample_type":N("arterial",None)},1.34*14*0.98+0.0031*95),
  "meld-na-formula":({"bilirubin":N(2,"mg/dL"),"INR":N(1.5,"ratio"),"Scr":N(1.2,"mg/dL"),"Na":N(130,"mmol/L"),"dialysis_last_7_days":N("no",None),"legacy_acknowledged":N("acknowledged",None)},21),
 }
 
@@ -51,7 +52,7 @@ def run(calculator,values,text="No values here"):
 
 class FormulaMatrixTests(unittest.TestCase):
     def test_every_connected_formula_has_a_case(self):
-        self.assertEqual(set(CASES),set(SPECS));self.assertEqual(len(SPECS),20)
+        self.assertEqual(set(CASES),set(SPECS));self.assertEqual(len(SPECS),21)
 
     def test_normal_cases_match_the_independent_oracle(self):
         for name,(values,expected) in CASES.items():

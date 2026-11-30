@@ -4,7 +4,10 @@ import copy from './fastScoreAnswer.locales.json';
 import ClinicalValue from '../components/ClinicalValue';
 import { calculateScore, fetchScoreCatalog, scoreInputs, type AnswerSource, type ScoreCalculation, type ScoreCatalog } from '../lib/clinicalScoresApi';
 import { extractAnswer } from '../lib/fastAnswers';
+import { forgetCalculation, recallCalculations, rememberCalculation } from '../lib/caseMemory';
 import { formatCanonicalNumber } from '../lib/format';
+import { currentContext } from '../context/clinical-context';
+import { Link } from 'react-router-dom';
 
 type Copy = typeof copy.es;
 const COPY: Record<'es' | 'en' | 'pt' | 'zh', Copy> = copy;
@@ -58,6 +61,12 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
   }, [catalog, score, checked, ready, source]);
 
   useEffect(() => { if (result) resultRef.current?.focus(); }, [result]);
+  const [, bump] = useState(0);
+  const sameInputs = (a: Record<string, unknown>, b: Record<string, unknown>) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
+  const stored = recallCalculations().find(item => item.source === source && item.id === scoreId);
+  const carried = Boolean(stored && checked && sameInputs(stored.inputs, checked.inputs));
+  // A carried calculation that no longer matches the values on screen is dropped, never sent on.
+  useEffect(() => { if (stored && checked && ready && !sameInputs(stored.inputs, checked.inputs)) { forgetCalculation(source, scoreId); bump(n => n + 1); } });
 
   if (loadError) return <section className="card p-4" data-testid={`fast-score-answer-${scoreId}`}><p role="alert">{fill(c.error, { message: loadError })}</p></section>;
   if (!score || !checked) return <section className="card p-4" data-testid={`fast-score-answer-${scoreId}`}><p>{c.calculating}</p></section>;
@@ -71,6 +80,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
     return fallback;
   };
   const edit = (key: string, value: string) => {
+    forgetCalculation(source, scoreId);
     setValues(current => ({ ...current, [key]: value }));
     setFromText(current => { const next = new Set(current); next.delete(key); return next; });
   };
@@ -78,6 +88,8 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
   const total = result?.result.total;
   const formulaValue = typeof result?.result.value === 'number' ? result.result.value : null;
   const formulaUnit = typeof result?.result.unit === 'string' ? result.result.unit : '';
+  const context = currentContext(i18n.resolvedLanguage ?? 'es', result?.result);
+  const regionNames = new Intl.DisplayNames([i18n.resolvedLanguage ?? 'en'], { type: 'region' });
   const officialUrl = result?.result.status === 'official_external_calculator_required' && typeof result.result.official_calculator === 'string' && /^https:\/\//.test(result.result.official_calculator) ? result.result.official_calculator : null;
   const intermediate = typeof result?.result.intermediate === 'string' ? result.result.intermediate : null;
 
@@ -123,6 +135,19 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
           {intermediate && <p className="text-sm" data-testid="fast-formula-intermediate">{c.intermediateLabel}: {intermediate}</p>}
           {officialUrl && <p data-testid="fast-score-official" className="text-sm font-semibold">{c.officialNote} <a className="btn-primary" href={officialUrl} target="_blank" rel="noreferrer">{c.officialOpen}</a></p>}
           <ClinicalValue value={result.result} sourceLanguage="es" />
+          {(typeof total === 'number' || formulaValue !== null) && catalog && (
+            <button type="button" className="btn-ghost min-h-[44px]" data-testid="fast-score-carry" aria-pressed={carried}
+              onClick={() => {
+                if (carried) forgetCalculation(source, scoreId);
+                else rememberCalculation({ source, id: scoreId, name: score.name, value: formulaValue ?? (total as number), unit: formulaValue !== null ? formulaUnit : null, inputs: checked.inputs, revision: catalog.revision });
+                bump(n => n + 1);
+              }}>{carried ? c.removeFromNote : c.useInNote}</button>
+          )}
+          {carried && <p className="text-sm" role="status" data-testid="fast-score-carried">{c.usedInNote}</p>}
+          <p className="text-sm" data-testid="fast-score-context">
+            {c.ctxLanguage}: {context.language.toUpperCase()} · {c.ctxCountry}: {context.country.code ? (regionNames.of(context.country.code) ?? context.country.code) : c.ctxCountryNone} · {c.ctxProvenance}: {context.provenance && context.provenance.origin === 'international-core' ? [context.provenance.authority, context.provenance.version].filter(Boolean).join(' · ') || c.ctxUnstated : c.ctxUnstated}
+            {context.provenance?.url && <> (<a className="underline" href={context.provenance.url} target="_blank" rel="noreferrer">{new URL(context.provenance.url).hostname}</a>)</>} · <Link className="underline" to="/settings">{c.ctxChange}</Link>
+          </p>
           <p className="text-sm">{c.limits}</p>
           <p className="text-sm">{result.clinical_status}</p>
         </section>

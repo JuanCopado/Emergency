@@ -12,7 +12,7 @@ const any = (...parts: string[]) => parts.join('|');
 export type NumberRule = { kind: 'number'; key: string; labels: string; units: string[]; bare: boolean; min?: number; max?: number; integer?: boolean; pattern?: string; before?: boolean };
 export type FlagRule = { kind: 'flag'; key: string; terms: string; no?: string };
 export type RomanRule = { kind: 'roman'; key: string; pattern: string; max: number };
-export type BpRule = { kind: 'bp'; key: string };
+export type BpRule = { kind: 'bp'; key: string; diaKey?: string };
 export type ItemRule = { kind: 'item'; key: string; labels: string; max: number; absentZero?: boolean };
 export type ChoiceRule = { kind: 'choice'; key: string; options: [string, string][] };
 export type AgeRule = { kind: 'age'; key: string };
@@ -105,7 +105,7 @@ export function extractByRules(rules: Rule[], input: string): Extraction {
     else if (rule.kind === 'choice') choiceRule(rule, text, out);
     else if (rule.kind === 'roman') romanRule(rule, text, out);
     else if (rule.kind === 'item') itemRule(rule, text, out);
-    else if (rule.kind === 'bp') bloodPressure(text, out);
+    else if (rule.kind === 'bp') bloodPressure(text, out, rule.key, rule.diaKey);
     else ageRule(rule, text, out);
   }
   if (rules.some(r => r.key === 'Ca') && /(?<![\p{L}\p{N}])(?:ionizad[oa]|ionized|ionico|离子钙)/u.test(text)) out.ambiguities.push({ field: 'Ca', reason: 'ionized_calcium' });
@@ -272,6 +272,13 @@ export const FORMULA_RULES: Record<string, Rule[]> = {
     num1('Patm', any(L('presion barometrica', 'patm', 'barometric pressure'), H('大气压')), ['mmhg']),
     num1('PH2O', any(L('ph2o', 'presion de vapor de agua', 'water vapor pressure'), H('水蒸气压')), ['mmhg']),
     num1('RQ', any(L('rq', 'cociente respiratorio', 'respiratory quotient'), H('呼吸商')), [], { bare: true, min: 0.5, max: 1.5 }), SAMPLE(['arterial'])],
+  map: [{ kind: 'bp', key: 'SBP', diaKey: 'DBP' }],
+  'shock-index-formula': [num1('HR', HR_LABELS, ['bpm', 'lpm', '/min'], { bare: true, min: 20, max: 300 }), { kind: 'bp', key: 'SBP', diaKey: 'DBP' }],
+  'spo2-fio2': [num1('SpO2', SPO2_LABELS, ['%'], { bare: true, min: 50, max: 100 }), FIO2],
+  bmi: [WEIGHT, num1('height_m', any(L('talla', 'altura', 'estatura', 'height'), H('身高')), ['m'])],
+  'ibw-devine': [num1('height_cm', any(L('talla', 'altura', 'estatura', 'height'), H('身高')), ['cm']), SEX],
+  'bsa-mosteller': [num1('height_cm', any(L('talla', 'altura', 'estatura', 'height'), H('身高')), ['cm']), WEIGHT],
+  cao2: [num1('Hb', any(L('hemoglobina', 'hemoglobin', 'haemoglobin', 'hb', 'hgb'), H('血红蛋白')), ['g/dl']), num1('SaO2', any(L('sao2', 'saturacion arterial de oxigeno'), H('动脉血氧饱和度')), ['%'], { min: 1, max: 100 }), PAO2, SAMPLE(['arterial'])],
   'free-water-deficit': [ELECTROLYTES()[0] as Rule, num1('tbw', any(L('agua corporal total', 'tbw', 'total body water', 'agua corporal'), H('全身水')), ['l'])],
   'bedside-schwartz': [SCR, { kind: 'age', key: 'age' }, num1('height_cm', any(L('talla', 'altura', 'height'), H('身高')), ['cm'])],
 };

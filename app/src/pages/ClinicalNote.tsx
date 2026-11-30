@@ -7,7 +7,9 @@ import { parseFiniteDecimal, formatCanonicalNumber } from '../lib/format';
 import { useFormat } from '../lib/useFormat';
 import TherapeuticPlanPanel from '../clinical-note/TherapeuticPlanPanel';
 import GuidelineLifecycle from '../clinical-note/GuidelineLifecycle';
-import { clearCaseHandoff, peekCaseHandoff } from '../lib/caseMemory';
+import { clearCaseHandoff, forgetCalculation, peekCaseHandoff, recallCalculations } from '../lib/caseMemory';
+import { fastCalculationLine, fastFlowParameters } from '../clinical-note/fastCalculationFacts';
+import FastCalculationsPanel from '../clinical-note/FastCalculationsPanel';
 import { EMPTY_FLOW_PREP, flowPrepCheck, type FlowDiagnosisStatus, type FlowPrep, type FlowResult, type InfusionPatch, mergeInfusionPatch } from '../clinical-note/TherapeuticFlowPanel';
 import type { TherapyPreview } from '../clinical-note/TherapeuticPlanPanel';
 import TestsCalculationPanel, { type TestsCalcState } from '../clinical-note/TestsCalculationPanel';
@@ -156,6 +158,7 @@ function ClinicalNoteEditor(){
  },[]); // eslint-disable-line react-hooks/exhaustive-deps
  const workspaceCopy=useTextWorkspaceCopy();
  const [workspaceText]=useNoteDraftField('workspaceText'); const [workspaceFinal]=useNoteDraftField('workspaceFinal');
+ const [fastCalcs,setFastCalcs]=useState(()=>recallCalculations());
  const [age,setAge]=useNoteDraftField('age'); const [sex,setSex]=useNoteDraftField('sex');
  const [ageUnit,setAgeUnit]=useNoteDraftField('ageUnit');
  const [origin,setOrigin]=useNoteDraftField('origin'); const [chief,setChief]=useNoteDraftField('chief'); const [hpi,setHpi]=useNoteDraftField('hpi');
@@ -398,6 +401,8 @@ function ClinicalNoteEditor(){
    const prepFacts=prepVisibleFor(query)?flowPrepCheck(flowPrep).facts:undefined;
    // A reviewed TESTS result of this note goes to the treatment flow as a confirmed, sourced parameter (no retyping).
    const testsParameters=testsFlowParameters(testsResult,Boolean(testsResult&&testsResultRevision===noteRevision.current));
+   // Calculations the physician carried from FAST (values written and shown on screen) travel apart from TESTS results.
+   const flowParameters={...(fastFlowParameters(fastCalcs)??{}),...(testsParameters??{})};
    // P1: the physician's explicit status and the entry origin are always sent; the module is resolved by the service.
    const diagnosisOrigin:'direct'|'episode'=selection.selection==='diagnostic'?'episode':'direct';
    // Only what the physician already recorded. An empty allergy list is "reviewed_none" only after the review checkbox.
@@ -409,7 +414,7 @@ function ClinicalNoteEditor(){
    // Structured infusion inputs are sent only in the isoprenaline context, and only the numbers the physician changed.
    const infusionContext=prepVisibleFor(query)||Boolean(therapeuticPlan?.flow?.infusion_proposal)||Boolean(flowResult?.response.flow.infusion_proposal);
    const infusionFacts=infusionContext&&Object.keys(infusion).length?{infusion_proposal:{...infusion}}:undefined;
-   return {note:buildNote(),intent:{query:queryText||undefined,diagnosis,diagnosis_status:flowDiagnosisStatus,diagnosis_origin:diagnosisOrigin},context:therapyContext,facts:{...recordedFacts,...(prepFacts??{}),...(infusionFacts??{}),...(testsParameters?{parameters:testsParameters}:{})}};
+   return {note:buildNote(),intent:{query:queryText||undefined,diagnosis,diagnosis_status:flowDiagnosisStatus,diagnosis_origin:diagnosisOrigin},context:therapyContext,facts:{...recordedFacts,...(prepFacts??{}),...(infusionFacts??{}),...(Object.keys(flowParameters).length?{parameters:flowParameters}:{})}};
  }
  // Responses are compared with the request as it is now, not with a closure captured when the request was sent.
  latestFlowRequest.current=(query:string)=>{try{return buildFlowRequest(query);}catch{return null;}};
@@ -777,6 +782,7 @@ function ClinicalNoteEditor(){
    </section>}
 
    {tab==='mcdt'&&<section className="space-y-4">
+    <FastCalculationsPanel calculations={fastCalcs} onRemove={item=>{forgetCalculation(item.source,item.id);setFastCalcs(recallCalculations());}}/>
     <TestsCalculationPanel reports={reports} selected={testsSelected} onSelect={report=>void prepareTests(report)} calculator={testsCalculator}
       onCalculatorChange={id=>{setTestsCalculator(id);setTestsCandidate(null);setTestsResult(null);setTestsIssues([]);setTestsError(null);if(testsSelected)void prepareTests(testsSelected,id);}}
       state={testsCandidate} stateCurrent={testsCandidateCurrent} busy={testsBusy} issues={testsIssues} error={testsError}
@@ -888,7 +894,7 @@ function ClinicalNoteEditor(){
       ['report','Informe de alta'],['instructions','Instrucciones para el paciente'],
       ['treatment','Tratamiento al alta'],['followUp','Seguimiento'],['warningSigns','Signos de alarma'],
     ] as const).map(([key,label])=><label key={key}><span className="label">{ui(label)}</span><textarea className="input min-h-24" value={discharge[key]} onChange={event=>{setDischarge(current=>({...current,[key]:event.target.value}));touchDischarge()}}/></label>)}</div>
-    <button className="btn-ghost mt-4" disabled={!clinicianReviewed} onClick={()=>{setDischarge(current=>({...current,report:current.report||buildDischargeReportDraft({chief,hpi,pmh,allergies,chronicMedications:meds,exam,problems,episodeTreatment:therapeuticPlan&&therapyReviewValid?THERAPEUTIC_SECTION_KEYS.filter(key=>key!=='disposition').map(key=>({title:therapyCopy[key],text:therapeuticPlan.sections[key]})):[],planDisposition:therapeuticPlan&&therapyReviewValid?therapeuticPlan.sections.disposition:'',reviewedTests:testsResult&&testsResultCurrent?[`${testsResult.calculator}: ${testsResult.value} ${testsResult.unit}`]:[]},{chief:ui('Motivo de consulta'),hpi:ui('Enfermedad actual'),pmh:ui('Antecedentes'),allergies:ui('Alergias'),chronicMedications:ui('Medicación crónica'),exam:ui('Exploración'),problems:ui('Problemas activos'),episodeTreatment:ui('Tratamiento durante el episodio (no se traslada al alta)'),planDisposition:ui('Destino y seguimiento del plan validado (revise antes de usarlo en el alta)'),reviewedTests:ui('Resultados revisados de TESTS (cálculos sobre datos revisados)')})}));touchDischarge()}}>{ui('Copiar datos revisados de la nota')}</button>
+    <button className="btn-ghost mt-4" disabled={!clinicianReviewed} onClick={()=>{setDischarge(current=>({...current,report:current.report||buildDischargeReportDraft({chief,hpi,pmh,allergies,chronicMedications:meds,exam,problems,episodeTreatment:therapeuticPlan&&therapyReviewValid?THERAPEUTIC_SECTION_KEYS.filter(key=>key!=='disposition').map(key=>({title:therapyCopy[key],text:therapeuticPlan.sections[key]})):[],planDisposition:therapeuticPlan&&therapyReviewValid?therapeuticPlan.sections.disposition:'',reviewedTests:[...(testsResult&&testsResultCurrent?[`${testsResult.calculator}: ${testsResult.value} ${testsResult.unit}`]:[]),...fastCalcs.map(fastCalculationLine)]},{chief:ui('Motivo de consulta'),hpi:ui('Enfermedad actual'),pmh:ui('Antecedentes'),allergies:ui('Alergias'),chronicMedications:ui('Medicación crónica'),exam:ui('Exploración'),problems:ui('Problemas activos'),episodeTreatment:ui('Tratamiento durante el episodio (no se traslada al alta)'),planDisposition:ui('Destino y seguimiento del plan validado (revise antes de usarlo en el alta)'),reviewedTests:ui('Resultados revisados de TESTS (cálculos sobre datos revisados)')})}));touchDischarge()}}>{ui('Copiar datos revisados de la nota')}</button>
     <button className="btn-primary ml-2 mt-4" onClick={()=>setTab('export')}>{ui('Revisar y exportar')}</button>
    </section>}
    {tab==='export'&&<section className={card}><h2 className="text-lg font-bold">{ui("Revisão e exportação")}</h2><div className="mt-4 grid gap-2 text-sm">

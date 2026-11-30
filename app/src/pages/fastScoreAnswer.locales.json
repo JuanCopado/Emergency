@@ -129,7 +129,13 @@
       "items.8_sensory": "8. Sensibilidad",
       "items.9_best_language": "9. Lenguaje",
       "items.10_dysarthria": "10. Disartria",
-      "items.11_extinction_inattention": "11. Extinción/inatención"
+      "items.11_extinction_inattention": "11. Extinción/inatención",
+      "SBP": "Presión sistólica",
+      "DBP": "Presión diastólica",
+      "SpO2": "SpO₂",
+      "height_m": "Talla (m)",
+      "Hb": "Hemoglobina",
+      "SaO2": "SaO₂"
     },
     "cons": {
       "alert": "Alerta",
@@ -155,7 +161,16 @@
     "valueLabel": "Valor",
     "intermediateLabel": "Cálculo intermedio",
     "officialNote": "El motor canónico valida los datos pero no calcula esta puntuación: usa la calculadora oficial.",
-    "officialOpen": "Abrir la calculadora oficial"
+    "officialOpen": "Abrir la calculadora oficial",
+    "useInNote": "Usar en la nota",
+    "usedInNote": "Incluido en la nota (solo en memoria)",
+    "removeFromNote": "Quitar de la nota",
+    "ctxLanguage": "Idioma",
+    "ctxCountry": "País",
+    "ctxCountryNone": "no declarado (referencia internacional)",
+    "ctxProvenance": "Procedencia",
+    "ctxUnstated": "no indicada por el motor",
+    "ctxChange": "Cambiar contexto"
   },
   "pt": {
     "title": "Resposta direta",
@@ -287,7 +302,13 @@
       "items.8_sensory": "8. Sensibilidade",
       "items.9_best_language": "9. Linguagem",
       "items.10_dysarthria": "10. Disartria",
-      "items.11_extinction_inattention": "11. Extinção/inatenção"
+      "items.11_extinction_inattention": "11. Extinção/inatenção",
+      "SBP": "Pressão sistólica",
+      "DBP": "Pressão diastólica",
+      "SpO2": "SpO₂",
+      "height_m": "Altura (m)",
+      "Hb": "Hemoglobina",
+      "SaO2": "SaO₂"
     },
     "cons": {
       "alert": "Alerta",
@@ -313,7 +334,16 @@
     "valueLabel": "Valor",
     "intermediateLabel": "Cálculo intermédio",
     "officialNote": "O motor canónico valida os dados mas não calcula esta pontuação: use a calculadora oficial.",
-    "officialOpen": "Abrir a calculadora oficial"
+    "officialOpen": "Abrir a calculadora oficial",
+    "useInNote": "Usar na nota",
+    "usedInNote": "Incluído na nota (só em memória)",
+    "removeFromNote": "Remover da nota",
+    "ctxLanguage": "Idioma",
+    "ctxCountry": "País",
+    "ctxCountryNone": "não declarado (referência internacional)",
+    "ctxProvenance": "Proveniência",
+    "ctxUnstated": "não indicada pelo motor",
+    "ctxChange": "Alterar contexto"
   },
   "en": {
     "title": "Direct answer",
@@ -445,7 +475,13 @@
       "items.8_sensory": "8. Sensory",
       "items.9_best_language": "9. Language",
       "items.10_dysarthria": "10. Dysarthria",
-      "items.11_extinction_inattention": "11. Extinction/inattention"
+      "items.11_extinction_inattention": "11. Extinction/inattention",
+      "SBP": "Systolic pressure",
+      "DBP": "Diastolic pressure",
+      "SpO2": "SpO₂",
+      "height_m": "Height (m)",
+      "Hb": "Hemoglobin",
+      "SaO2": "SaO₂"
     },
     "cons": {
       "alert": "Alert",
@@ -471,7 +507,16 @@
     "valueLabel": "Value",
     "intermediateLabel": "Intermediate step",
     "officialNote": "The canonical engine validates the data but does not calculate this score: use the official calculator.",
-    "officialOpen": "Open the official calculator"
+    "officialOpen": "Open the official calculator",
+    "useInNote": "Use in the note",
+    "usedInNote": "Included in the note (memory only)",
+    "removeFromNote": "Remove from the note",
+    "ctxLanguage": "Language",
+    "ctxCountry": "Country",
+    "ctxCountryNone": "not declared (international reference)",
+    "ctxProvenance": "Provenance",
+    "ctxUnstated": "not stated by the engine",
+    "ctxChange": "Change context"
   },
   "zh": {
     "title": "直接答案",
@@ -603,7 +648,13 @@
       "items.8_sensory": "8. 感觉",
       "items.9_best_language": "9. 语言",
       "items.10_dysarthria": "10. 构音障碍",
-      "items.11_extinction_inattention": "11. 消退/忽视"
+      "items.11_extinction_inattention": "11. 消退/忽视",
+      "SBP": "收缩压",
+      "DBP": "舒张压",
+      "SpO2": "SpO₂",
+      "height_m": "身高（米）",
+      "Hb": "血红蛋白",
+      "SaO2": "SaO₂"
     },
     "cons": {
       "alert": "清醒",
@@ -629,6 +680,15 @@
     "valueLabel": "数值",
     "intermediateLabel": "中间步骤",
     "officialNote": "标准引擎只校验数据，不计算此评分：请使用官方计算器。",
-    "officialOpen": "打开官方计算器"
+    "officialOpen": "打开官方计算器",
+    "useInNote": "用于病历",
+    "usedInNote": "已纳入病历（仅在内存中）",
+    "removeFromNote": "从病历中移除",
+    "ctxLanguage": "语言",
+    "ctxCountry": "国家",
+    "ctxCountryNone": "未声明（国际参考）",
+    "ctxProvenance": "来源",
+    "ctxUnstated": "引擎未说明",
+    "ctxChange": "更改上下文"
   }
 }

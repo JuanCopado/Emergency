@@ -39,6 +39,13 @@ const FORMULA_NAMES: Record<string, string[]> = {
   'aa-gradient': ['gradiente a-a', 'gradiente alveolo-arterial', 'gradiente alveolo arterial', 'a-a gradient', 'aa gradient', 'alveolar-arterial', '肺泡-动脉氧分压差'],
   'free-water-deficit': ['deficit de agua libre', 'free water deficit', 'deficit de agua livre', '自由水缺失'],
   'bedside-schwartz': ['schwartz', 'bedside schwartz'],
+  map: ['presion arterial media', 'pressao arterial media', 'mean arterial pressure', 'tension arterial media', '平均动脉压'],
+  'shock-index-formula': ['indice de shock', 'indice de choque', 'shock index', '休克指数'],
+  'spo2-fio2': ['spo2/fio2', 'spo2 fio2', 'relacion spo2 fio2', 'sf ratio', 'razao spo2 fio2', 'SpO2/FiO2比值'],
+  bmi: ['imc', 'indice de masa corporal', 'indice de massa corporal', 'bmi', 'body mass index', '体重指数'],
+  'ibw-devine': ['peso ideal', 'ideal body weight', 'peso ideal devine', 'devine', '理想体重'],
+  'bsa-mosteller': ['superficie corporal', 'body surface area', 'mosteller', '体表面积'],
+  cao2: ['cao2', 'contenido arterial de oxigeno', 'contenido de oxigeno', 'arterial oxygen content', 'conteudo arterial de oxigenio', '动脉血氧含量'],
 };
 
 function named(text: string, terms: string[]): boolean {
@@ -67,8 +74,13 @@ function formulaHits(text: string): string[] {
   if (named(text, ['fridericia']) && !named(text, ['bazett'])) drop.add('qtc-bazett');
   if (named(text, ['cockcroft', 'cockcroft-gault', 'aclaramiento de creatinina', 'clearance de creatinina', 'creatinine clearance', 'depuracao de creatinina', '肌酐清除率']) && !named(text, ['ckd-epi', 'ckd epi', 'egfr', 'tfge', 'filtrado glomerular', 'glomerular filtration', 'filtracao glomerular', '肾小球滤过率'])) drop.add('ckd-epi-2021');
   if (named(text, ['ckd-epi', 'ckd epi', 'egfr', 'tfge', 'filtrado glomerular', 'glomerular filtration', 'filtracao glomerular', '肾小球滤过率']) && !named(text, ['cockcroft', 'cockcroft-gault', 'aclaramiento de creatinina', 'clearance de creatinina', 'creatinine clearance', 'depuracao de creatinina', '肌酐清除率'])) drop.add('cockcroft-gault');
+  // A mean pressure named inside a SOFA text is not a request for the cuff formula: it needs the pair of pressures written.
+  if (hits.includes('map')) { const pair = extractByRules(FORMULA_RULES['map'] ?? [], text); if (!('SBP' in pair.values && 'DBP' in pair.values)) drop.add('map'); }
   return hits.filter(id => !drop.has(id));
 }
+
+const BLOOD_GAS_TERMS = ['gasometria', 'blood gas', 'abg', 'equilibrio acido-base', 'acid-base', 'acido-base', 'acidosis metabolica', 'metabolic acidosis', 'acidose metabolica', '血气分析', '酸碱平衡'];
+const BLOOD_GAS_FORMULAS: [string, string[]][] = [['anion-gap', ['Na', 'Cl', 'HCO3']], ['winter-pco2', ['HCO3']], ['pao2-fio2', ['PaO2', 'FiO2']], ['cao2', ['Hb', 'SaO2', 'PaO2']]];
 
 export function extractAnswer(ref: AnswerRef, text: string): Extraction {
   if (ref.kind === 'score' && (LEGACY as string[]).includes(ref.id)) return extractParams(ref.id as AnswerScoreId, text);
@@ -88,12 +100,25 @@ export function detectAnswers(input: string): AnswerRef[] {
   if (!scores.some(id => id.startsWith('wells')) && named(text, ['wells'])) scores.push('wells-pe', 'wells-dvt');
   for (const id of scores) found.push({ kind: 'score', id });
   for (const id of formulaHits(text)) found.push({ kind: 'formula', id });
+  // "gasometria" / "acid-base": every blood-gas formula whose numeric inputs are all written, and only those.
+  if (named(text, BLOOD_GAS_TERMS)) {
+    for (const [id, keys] of BLOOD_GAS_FORMULAS) {
+      const read = extractAnswer({ kind: 'formula', id }, input);
+      if (keys.every(key => key in read.values)) found.push({ kind: 'formula', id });
+    }
+  }
   if (!found.length) {
     // Without a name, the data alone may be unmistakable: the three electrolytes of the anion gap, or the four renal inputs.
     const gap = extractAnswer({ kind: 'formula', id: 'anion-gap' }, input);
     if (['Na', 'Cl', 'HCO3'].every(key => key in gap.values)) found.push({ kind: 'formula', id: 'anion-gap' });
     const renal = extractAnswer({ kind: 'formula', id: 'cockcroft-gault' }, input);
     if (['Scr', 'age', 'weight_kg', 'sex'].every(key => key in renal.values)) found.push({ kind: 'formula', id: 'cockcroft-gault' });
+  }
+  // "PaFi 180" inside a SOFA text is that score's input, not a request for PaO2/FiO2 from its two components.
+  const sofaNamed = found.some(ref => ref.kind === 'score' && (ref.id === 'sofa' || ref.id === 'sofa-2'));
+  if (sofaNamed) {
+    const ratio = extractAnswer({ kind: 'formula', id: 'pao2-fio2' }, input);
+    if (!('PaO2' in ratio.values && 'FiO2' in ratio.values)) for (let i = found.length - 1; i >= 0; i--) if (found[i]?.kind === 'formula' && found[i]?.id === 'pao2-fio2') found.splice(i, 1);
   }
   // "Glasgow-Blatchford" and the NIHSS consciousness item are not the Glasgow Coma Scale unless it is also named.
   const comaNamed = named(text, ['gcs', 'escala de coma', 'coma scale', 'escala de coma de glasgow', '昏迷评分']);

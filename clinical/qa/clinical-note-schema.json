@@ -802,6 +802,7 @@
                 "fena",
                 "feurea",
                 "aa-gradient",
+                "cao2",
                 "meld-na-formula"
               ]
             },
@@ -822,6 +823,7 @@
                 "L",
                 "points",
                 "mmHg",
+                "mL O2/dL",
                 "percent",
                 "points (legacy MELD-Na; not current OPTN MELD 3.0)"
               ]
@@ -931,6 +933,12 @@
                 },
                 "legacy_acknowledged": {
                   "type": "string"
+                },
+                "Hb": {
+                  "type": "number"
+                },
+                "SaO2": {
+                  "type": "number"
                 }
               },
               "additionalProperties": false
@@ -1005,7 +1013,9 @@
                   "RQ",
                   "INR",
                   "dialysis_last_7_days",
-                  "legacy_acknowledged"
+                  "legacy_acknowledged",
+                  "Hb",
+                  "SaO2"
                 ]
               },
               "maxItems": 200

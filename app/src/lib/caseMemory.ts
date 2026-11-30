@@ -21,3 +21,19 @@ export function clearCaseHandoff(): void { current = null; }
 /** The FAST box content, kept in memory so going back to FAST restores it; never in the URL. */
 export function rememberFastText(text: string): void { fastText = text; }
 export function recallFastText(): string { return fastText; }
+
+/**
+ * A calculation the physician chose to carry from FAST: the engine result and the exact values it was calculated from
+ * (written by the physician and visible on screen when they chose it). Memory only; editing the values drops it.
+ */
+export type CaseCalculation = {
+  source: 'score' | 'formula'; id: string; name: string; value: number; unit: string | null;
+  inputs: Record<string, string | number | boolean>; revision: string;
+};
+const calculations = new Map<string, CaseCalculation>();
+const calculationKey = (source: string, id: string) => `${source}:${id}`;
+export function rememberCalculation(calculation: CaseCalculation): void { calculations.set(calculationKey(calculation.source, calculation.id), calculation); }
+export function forgetCalculation(source: CaseCalculation['source'], id: string): void { calculations.delete(calculationKey(source, id)); }
+export function hasCalculation(source: CaseCalculation['source'], id: string): boolean { return calculations.has(calculationKey(source, id)); }
+export function recallCalculations(): CaseCalculation[] { return [...calculations.values()]; }
+export function clearCalculations(): void { calculations.clear(); }

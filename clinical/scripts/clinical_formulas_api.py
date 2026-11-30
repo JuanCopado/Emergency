@@ -8,15 +8,50 @@ import json
 import math
 from pathlib import Path
 
-from clinical_calculator import load_registry
+from clinical_calculator import calculate as canonical_calculate, load_registry
 from pediatric_numbers import finite_number
-from therapeutic_test_calculations import SPECS, revision as tests_revision
+from therapeutic_test_calculations import SPECS as TESTS_SPECS, _f, revision as tests_revision
+
+def _bad(message):
+    raise ValueError(message)
+
+
+# Bedside formulas of the canonical registry that have no report to read: their input contract (key, unit, choice) is
+# declared here, in the same shape as the TESTS contract; the arithmetic is always clinical_calculator's.
+BEDSIDE_SPECS = {
+    "map": {"fields": [_f("SBP", "mmHg", nonzero=True, pattern=False), _f("DBP", "mmHg", nonzero=True, pattern=False)],
+            "compute": lambda x: canonical_calculate("map", {"SBP": x["SBP"], "DBP": x["DBP"]}),
+            "validate": lambda x: None if x["DBP"] <= x["SBP"] else _bad("DBP must not exceed SBP"),
+            "notes": ["Estimate from one cuff reading; it does not replace an invasive or measured mean pressure."]},
+    "shock-index-formula": {"fields": [_f("HR", "bpm", nonzero=True, pattern=False), _f("SBP", "mmHg", nonzero=True, pattern=False)],
+            "compute": lambda x: canonical_calculate("shock-index-formula", {"HR": x["HR"], "SBP": x["SBP"]}),
+            "notes": ["Heart rate over systolic pressure; interpretation thresholds are not evaluated here."]},
+    "spo2-fio2": {"fields": [_f("SpO2", "%", nonzero=True, pattern=False), _f("FiO2", "fraction", nonzero=True, pattern=False)],
+            "compute": lambda x: canonical_calculate("spo2-fio2", {"SpO2_percent": x["SpO2"], "FiO2_fraction": x["FiO2"]}),
+            "validate": lambda x: None if 0 < x["SpO2"] <= 100 and 0.21 <= x["FiO2"] <= 1 else _bad("SpO2 must be a percentage up to 100 and FiO2 a fraction from 0.21 to 1; a percentage FiO2 is never converted silently"),
+            "notes": ["Used when there is no PaO2; it is not interchangeable with PaO2/FiO2."]},
+    "bmi": {"fields": [_f("weight_kg", "kg", nonzero=True, pattern=False), _f("height_m", "m", nonzero=True, pattern=False)],
+            "compute": lambda x: canonical_calculate("bmi", {"weight_kg": x["weight_kg"], "height_m": x["height_m"]}),
+            "validate": lambda x: None if 0.3 <= x["height_m"] <= 2.5 else _bad("height_m must be in metres, between 0.3 and 2.5; centimetres are never converted silently"),
+            "notes": ["Height only in metres as written; use the measured weight and height, not estimates."]},
+    "ibw-devine": {"fields": [_f("height_cm", "cm", nonzero=True, pattern=False), _f("sex", kind="choice", options=("female", "male"), pattern=False)],
+            "compute": lambda x: canonical_calculate("ibw-devine", {"height_cm": x["height_cm"], "sex": x["sex"]}),
+            "notes": ["Devine ideal body weight from height and sex as declared; not a dosing weight by itself."]},
+    "bsa-mosteller": {"fields": [_f("height_cm", "cm", nonzero=True, pattern=False), _f("weight_kg", "kg", nonzero=True, pattern=False)],
+            "compute": lambda x: canonical_calculate("bsa-mosteller", {"height_cm": x["height_cm"], "weight_kg": x["weight_kg"]}),
+            "notes": ["Mosteller body surface area from measured height and weight."]},
+}
+for _spec in BEDSIDE_SPECS.values():
+    _spec["keys"] = tuple(row["key"] for row in _spec["fields"])
+    _spec["by_key"] = {row["key"]: row for row in _spec["fields"]}
 
 # Subset offered to FAST. The legacy MELD-Na path needs an explicit acknowledgement and stays in TESTS only.
 FORMULA_IDS = ("anion-gap", "albumin-corrected-anion-gap", "delta-ratio", "corrected-sodium-glucose", "calculated-osmolality",
                "effective-osmolality", "corrected-calcium", "winter-pco2", "cockcroft-gault", "ckd-epi-2021", "qtc-bazett",
-               "qtc-fridericia", "pao2-fio2", "aa-gradient", "free-water-deficit", "bedside-schwartz")
-assert all(name in SPECS for name in FORMULA_IDS)
+               "qtc-fridericia", "pao2-fio2", "aa-gradient", "cao2", "free-water-deficit", "bedside-schwartz",
+               *BEDSIDE_SPECS)
+SPECS = {**{name: TESTS_SPECS[name] for name in FORMULA_IDS if name in TESTS_SPECS}, **BEDSIDE_SPECS}
+assert set(SPECS) == set(FORMULA_IDS)
 
 
 def _field(row):
@@ -35,7 +70,7 @@ def catalog():
         scores.append({"id": name, "name": formula["name"], "measures": formula.get("measures", ""), "use": formula.get("use", ""),
                        "source_url": formula["source_url"], "execution_note": " ".join(SPECS[name]["notes"]),
                        "fields": [_field(row) for row in SPECS[name]["fields"]]})
-    digest = hashlib.sha256(tests_revision().encode() + json.dumps(scores, sort_keys=True).encode() + Path(__file__).read_bytes())
+    digest = hashlib.sha256(tests_revision().encode() + json.dumps(scores, sort_keys=True).encode() + Path(__file__).read_bytes() + (Path(__file__).parents[1] / "calculators/registry.json").read_bytes())
     return {"revision": digest.hexdigest(), "scores": scores, "clinical_status": "CLINICALLY_PENDING"}
 
 

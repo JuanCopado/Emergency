@@ -56,6 +56,30 @@ describe('score reading beyond NEWS2, CURB-65 and Glasgow', () => {
   });
 });
 
+describe('bedside formulas, CaO2 and blood-gas intent', () => {
+  it('reads each bedside formula with strict units in the four languages', () => {
+    expect(values('formula', 'map', 'presión arterial media: TA 120/80')).toEqual({ SBP: '120', DBP: '80' });
+    expect(values('formula', 'shock-index-formula', 'índice de shock: FC 110 lpm, TA 90/60')).toEqual({ HR: '110', SBP: '90', DBP: '60' });
+    expect(values('formula', 'spo2-fio2', 'SpO2/FiO2: SpO2 94 %, FiO2 0,4')).toEqual({ SpO2: '94', FiO2: '0.4' });
+    expect(values('formula', 'bmi', 'IMC: 80 kg, talla 1,75 m')).toEqual({ weight_kg: '80', height_m: '1.75' });
+    expect(amb('formula', 'bmi', 'IMC: 80 kg, talla 175 cm')).toContainEqual({ field: 'height_m', reason: 'unit_unsupported' });
+    expect(values('formula', 'ibw-devine', 'ideal body weight: male, height 175 cm')).toEqual({ height_cm: '175', sex: '"male"' });
+    expect(values('formula', 'bsa-mosteller', 'superfície corporal: 80 kg, altura 175 cm')).toEqual({ height_cm: '175', weight_kg: '80' });
+    expect(values('formula', 'bsa-mosteller', '体表面积：80公斤，身高 175 cm')).toEqual({ height_cm: '175', weight_kg: '80' });
+    expect(values('formula', 'cao2', 'CaO2: hemoglobina 14 g/dL, SaO2 98 %, PaO2 95 mmHg, gasometría arterial')).toEqual({ Hb: '14', SaO2: '98', PaO2: '95', sample_type: '"arterial"' });
+    expect(amb('formula', 'cao2', 'hemoglobina 14 g/dL, SaO2 0,98, PaO2 95 mmHg')).toContainEqual({ field: 'SaO2', reason: 'unit_missing' });
+  });
+  it('offers the blood-gas formulas whose inputs are all written, and only those', () => {
+    const ids = (text: string) => detectAnswers(text).map(r => r.id);
+    expect(ids('gasometría arterial: HCO3 14 mmol/L, PaO2 80 mmHg, FiO2 0,4')).toEqual(['winter-pco2', 'pao2-fio2']);
+    expect(ids('acidosis metabólica: Na 140 mmol/L, Cl 108 mmol/L, HCO3 14 mmol/L')).toEqual(['anion-gap', 'winter-pco2']);
+    expect(ids('blood gas: Hb 14 g/dL, SaO2 98 %, PaO2 95 mmHg')).toEqual(['cao2']);
+    expect(ids('gasometría sin valores')).toEqual([]);
+    expect(ids('SOFA: PAM 60 mmHg, PaFi 180')).toEqual(['sofa']);
+    expect(ids('presión arterial media TA 120/80')).toEqual([{ kind: 'formula', id: 'map' }].map(r => r.id));
+  });
+});
+
 describe('GRACE, YEARS, Glasgow-Blatchford and NIHSS reading', () => {
   it('reads GRACE inputs, Killip in roman or Arabic and explicit negations', () => {
     expect(values('score', 'grace-2', '70 años, FC 90, TA 130/80, creatinina 1,1 mg/dL, Killip II, sin parada cardíaca al ingreso, desviación del ST, troponina elevada'))

@@ -27,9 +27,9 @@ PATTERNS={"Na":r"(?:Na|sodium|sodio)","Cl":r"(?:Cl|chloride|cloro|cloruro)","HCO
     "glucose":r"(?:glucose|glucosa|glicemia|glucemia|glicose|Glu)","albumin":r"(?:albumin|albumina|Alb)",
     "Ca":r"(?:total\s+calcium|calcio\s+total|calcium|calcio|Ca)(?!\s*(?:2\+|\+\+|ioniz|i[oó]nic))",
     "BUN":r"(?:BUN|urea\s+nitrogen|nitr[oó]geno\s+ureico)","Scr":r"(?:creatinine|creatinina|Cr|Scr|SCr)",
-    "PaO2":r"(?:PaO2|pO2\s+arterial)","bilirubin":r"(?:bilirubin|bilirrubina|BT)","QT":r"(?:intervalo\s+QT|QT(?![cC]))","HR":r"(?:HR|FC|heart\s+rate|frecuencia\s+card[ií]aca)"}
+    "PaO2":r"(?:PaO2|pO2\s+arterial)","bilirubin":r"(?:bilirubin|bilirrubina|BT)","QT":r"(?:intervalo\s+QT|QT(?![cC]))","Hb":r"(?:hemoglobin|hemoglobina|Hgb|Hb)","SaO2":r"(?:SaO2|sat(?:uraci[oó]n|ura[cç][aã]o)?\s+(?:de\s+)?ox[ií]geno\s+arterial)","HR":r"(?:HR|FC|heart\s+rate|frecuencia\s+card[ií]aca)"}
 IONIZED_CALCIUM=re.compile(r"(?:ioniz|i[oó]nic|Ca\s*2\+|Ca\s*\+\+|\biCa\b)",re.I)
-_UNIT_ALIASES={"mmol/l":"mmol/L","mg/dl":"mg/dL","g/dl":"g/dL","ms":"ms","bpm":"bpm","lpm":"bpm","/min":"bpm","mmhg":"mmHg"}
+_UNIT_ALIASES={"%":"%","mmol/l":"mmol/L","mg/dl":"mg/dL","g/dl":"g/dL","ms":"ms","bpm":"bpm","lpm":"bpm","/min":"bpm","mmhg":"mmHg"}
 SEXES=("female","male");SAMPLES=("arterial","venous")
 
 
@@ -83,6 +83,11 @@ SPECS={
     "validate":lambda x:None if 0.21<=x["FiO2"]<=1 else (_ for _ in ()).throw(ValueError("FiO2 must be a fraction from 0.21 to 1; a percentage is never converted silently")),
     "intermediate":lambda x:f"Alveolar PAO2 = {canonical_calculate('alveolar-o2',{'FiO2_fraction':x['FiO2'],'PaCO2_mmHg':x['PaCO2'],'Patm_mmHg':x['Patm'],'PH2O_mmHg':x['PH2O'],'RQ':x['RQ']})[0]:g} mmHg",
     "notes":["Requires an arterial gas confirmed by the reviewer. Barometric pressure, water vapour pressure and respiratory quotient are entered explicitly; no default is assumed."]},
+ "cao2":{"fields":[_f("Hb","g/dL",nonzero=True),_f("SaO2","%",nonzero=True),_f("PaO2","mmHg",nonzero=True),_f("sample_type",kind="choice",options=("arterial",),pattern=False)],
+    "compute":lambda x:canonical_calculate("cao2",{"Hb":x["Hb"],"SaO2_fraction":x["SaO2"]/100,"PaO2":x["PaO2"]}),
+    "validate":lambda x:None if 0<x["SaO2"]<=100 else (_ for _ in ()).throw(ValueError("SaO2 must be a percentage above 0 and up to 100")),
+    "intermediate":lambda x:f"Declared conversion: SaO2 {x['SaO2']:g} % = {x['SaO2']/100:g} (fraction)",
+    "notes":["Requires an arterial gas confirmed by the reviewer; SaO2 is accepted only as a percentage and converted to a fraction by a declared, shown step. Hemoglobin in g/dL only."]},
  "meld-na-formula":{"fields":[_f("bilirubin","mg/dL",nonzero=True),_f("INR","ratio",nonzero=True,pattern=False),_f("Scr","mg/dL",nonzero=True),_f("Na","mmol/L",nonzero=True),
         _f("dialysis_last_7_days",kind="choice",options=("no","yes"),pattern=False),_f("legacy_acknowledged",kind="choice",options=("acknowledged",),pattern=False)],
     "compute":lambda x:canonical_calculate("meld-na-formula",{"bilirubin_mg_dL":x["bilirubin"],"INR":x["INR"],"creatinine_mg_dL":x["Scr"],"sodium_mmol_L":x["Na"],
@@ -145,7 +150,7 @@ def _fields(text,spec):
             except (InvalidOperation,ValueError,OverflowError):value=None
             tail=text[match.end():match.end()+25]
             # Known units first (they may contain spaces); any other token is kept as written so it is rejected later.
-            unit_match=re.match(r"[\s,;]{0,4}(?P<unit>(?:mmol|mEq|mg|g)[ \t]{0,3}/[ \t]{0,3}d?l\b|(?:ms|bpm|lpm)\b|/[ \t]{0,3}min\b)",tail,re.I) or re.match(r"[\s,;]{0,4}(?P<unit>\S{1,25})",tail)
+            unit_match=re.match(r"[\s,;]{0,4}(?P<unit>(?:mmol|mEq|mg|g)[ \t]{0,3}/[ \t]{0,3}d?l\b|(?:ms|bpm|lpm)\b|/[ \t]{0,3}min\b|%)",tail,re.I) or re.match(r"[\s,;]{0,4}(?P<unit>\S{1,25})",tail)
             raw_unit=unit_match["unit"] if unit_match else None
             unit=_UNIT_ALIASES.get(re.sub(r"\s+","",raw_unit).lower(),raw_unit) if raw_unit else raw_unit
             end=match.end()+(unit_match.end() if unit_match else 0)

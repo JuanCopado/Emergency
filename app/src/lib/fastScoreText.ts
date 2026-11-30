@@ -58,7 +58,7 @@ const NEW_MARK = /(?:nuev[oa]|new|nov[oa]|aguda?|acute|新发|急性)/u;
 const OXYGEN_ON = String.raw`${LETTER}(?:oxigeno suplementario|o2 suplementario|oxigenoterapia|supplemental oxygen|oxygen therapy|on oxygen|gafas nasales|canula nasal|nasal cannula|mascarilla|oxigenio suplementar|吸氧|氧疗|鼻导管)`;
 const OXYGEN_OFF = String.raw`${LETTER}(?:aire ambiente|room air|ar ambiente|air ambiant|空气|未吸氧|无需吸氧)`;
 
-export function bloodPressure(text: string, out: Extraction) {
+export function bloodPressure(text: string, out: Extraction, sysKey = 'systolic_bp_mmHg', diaKey = 'diastolic_bp_mmHg') {
   const pairs = new Map<string, [string, string]>();
   for (const pattern of [BP_LABEL, BP_UNIT]) {
     for (const match of live(text, pattern)) {
@@ -66,10 +66,10 @@ export function bloodPressure(text: string, out: Extraction) {
       if (systolic >= 50 && systolic <= 300 && diastolic >= 20 && diastolic <= 200 && systolic > diastolic) pairs.set(`${systolic}/${diastolic}`, [String(systolic), String(diastolic)]);
     }
   }
-  if (pairs.size > 1) { out.ambiguities.push({ field: 'systolic_bp_mmHg', reason: 'conflict' }); return; }
+  if (pairs.size > 1) { out.ambiguities.push({ field: sysKey, reason: 'conflict' }); return; }
   const only = [...pairs.values()][0];
-  if (only) { out.values['systolic_bp_mmHg'] = only[0]; out.values['diastolic_bp_mmHg'] = only[1]; return; }
-  put(out, 'systolic_bp_mmHg', readOne(text, SBP, 1, n => n >= 50 && n <= 300));
+  if (only) { out.values[sysKey] = only[0]; out.values[diaKey] = only[1]; return; }
+  put(out, sysKey, readOne(text, SBP, 1, n => n >= 50 && n <= 300));
 }
 
 function temperature(text: string, out: Extraction) {

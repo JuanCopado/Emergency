@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import clinical_formulas_api as api
 from clinical_calculator import calculate as canonical
-from therapeutic_test_calculations import SPECS
+from therapeutic_test_calculations import SPECS as TESTS_SPECS
 
 
 def ask(name, values, revision=None):
@@ -19,7 +19,7 @@ class Contract(unittest.TestCase):
         catalog = api.catalog()
         self.assertEqual([s["id"] for s in catalog["scores"]], list(api.FORMULA_IDS))
         for entry in catalog["scores"]:
-            spec = SPECS[entry["id"]]
+            spec = api.SPECS[entry["id"]]
             self.assertEqual([f["key"] for f in entry["fields"]], list(spec["keys"]))
             for field in entry["fields"]:
                 row = spec["by_key"][field["key"]]
@@ -29,6 +29,12 @@ class Contract(unittest.TestCase):
             self.assertTrue(entry["source_url"].startswith("https://"))
         self.assertEqual(catalog["clinical_status"], "CLINICALLY_PENDING")
         self.assertNotIn("meld-na-formula", api.FORMULA_IDS)
+        # A TESTS formula is served with exactly the TESTS contract object; only report-less bedside formulas are declared here.
+        for name in api.FORMULA_IDS:
+            if name in TESTS_SPECS:
+                self.assertIs(api.SPECS[name], TESTS_SPECS[name])
+            else:
+                self.assertIn(name, api.BEDSIDE_SPECS)
 
     def test_results_equal_the_canonical_engine(self):
         self.assertEqual(ask("anion-gap", {"Na": 140, "Cl": 100, "HCO3": 20})["result"]["value"], canonical("anion-gap", {"Na": 140, "Cl": 100, "HCO3": 20})[0])
@@ -39,6 +45,34 @@ class Contract(unittest.TestCase):
         self.assertEqual(qt["result"]["unit"], "s")
         self.assertIn("QT 400 ms = 0.4 s", qt["result"]["intermediate"])
         self.assertEqual(ask("winter-pco2", {"HCO3": 10, "sample_type": "arterial"})["result"]["value"], canonical("winter-pco2", {"HCO3": 10})[0])
+
+
+class Bedside(unittest.TestCase):
+    def test_oracles_written_from_the_published_equations(self):
+        self.assertAlmostEqual(ask("map", {"SBP": 120, "DBP": 80})["result"]["value"], (120 + 2 * 80) / 3)
+        self.assertAlmostEqual(ask("shock-index-formula", {"HR": 110, "SBP": 90})["result"]["value"], 110 / 90)
+        self.assertAlmostEqual(ask("spo2-fio2", {"SpO2": 94, "FiO2": 0.4})["result"]["value"], 94 / 0.4)
+        self.assertAlmostEqual(ask("bmi", {"weight_kg": 80, "height_m": 1.75})["result"]["value"], 80 / 1.75 ** 2)
+        self.assertAlmostEqual(ask("ibw-devine", {"height_cm": 175, "sex": "male"})["result"]["value"], 50 + 2.3 * (175 / 2.54 - 60))
+        self.assertAlmostEqual(ask("ibw-devine", {"height_cm": 160, "sex": "female"})["result"]["value"], 45.5 + 2.3 * (160 / 2.54 - 60))
+        self.assertAlmostEqual(ask("bsa-mosteller", {"height_cm": 175, "weight_kg": 80})["result"]["value"], (175 * 80 / 3600) ** 0.5)
+        cao2 = ask("cao2", {"Hb": 14, "SaO2": 98, "PaO2": 95, "sample_type": "arterial"})["result"]
+        self.assertAlmostEqual(cao2["value"], 1.34 * 14 * 0.98 + 0.0031 * 95)
+        self.assertIn("SaO2 98 % = 0.98", cao2["intermediate"])
+
+    def test_units_are_never_converted_silently(self):
+        with self.assertRaisesRegex(ValueError, "metres"):
+            ask("bmi", {"weight_kg": 80, "height_m": 175})
+        with self.assertRaisesRegex(ValueError, "fraction"):
+            ask("spo2-fio2", {"SpO2": 94, "FiO2": 40})
+        with self.assertRaisesRegex(ValueError, "SpO2"):
+            ask("spo2-fio2", {"SpO2": 101, "FiO2": 0.4})
+        with self.assertRaisesRegex(ValueError, "DBP"):
+            ask("map", {"SBP": 70, "DBP": 90})
+        with self.assertRaisesRegex(ValueError, "SaO2"):
+            ask("cao2", {"Hb": 14, "SaO2": 0, "PaO2": 95, "sample_type": "arterial"})
+        with self.assertRaisesRegex(ValueError, "zero"):
+            ask("shock-index-formula", {"HR": 100, "SBP": 0})
 
 
 class Boundaries(unittest.TestCase):

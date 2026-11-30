@@ -1,4 +1,4 @@
-/* global document -- evaluated inside the browser page */
+/* global document, window, PopStateEvent -- evaluated inside the browser page */
 import assert from 'node:assert/strict';
 import { withClinicalApp } from './functional-harness.mjs';
 
@@ -171,7 +171,58 @@ await withClinicalApp(async ({ page, base, browser }) => {
   assert.equal(strokeExpected, 13);
   report.journeys.push({ id: 'nihss-zh', total: strokeExpected });
 
-  assert.equal(visited.every(url => new URL(url).search === ''), true, 'no case data in any visited address');
+  // Bedside formula in the four languages: value and unit from the same engine.
+  const BMI = [['es', 'IMC: 80 kg, talla 1,75 m'], ['pt', 'IMC: 80 kg, altura 1,75 m'], ['en', 'BMI: 80 kg, height 1.75 m'], ['zh', '体重指数：80公斤，身高 1.75 m']];
+  const bmiExpected = await engineFormula(page, 'bmi', { weight_kg: 80, height_m: 1.75 });
+  for (const [language, text] of BMI) {
+    await openFast(page, base, language, text);
+    const shown = await page.getByTestId('fast-score-answer-bmi').getByTestId('fast-formula-value').innerText();
+    const digits = String(Math.round(bmiExpected * 100) / 100);
+    assert.ok(shown.replace(',', '.').includes(digits.slice(0, 4)) && /kg\/m2/.test(shown), `${language}: BMI ${bmiExpected} with unit, got ${shown}`);
+    report.journeys.push({ id: `bmi-${language}`, value: bmiExpected });
+  }
+
+  // Natural blood-gas request: only the formulas whose inputs are written, each equal to the engine.
+  await openFast(page, base, 'es', 'gasometría arterial: HCO3 14 mmol/L, Hb 14 g/dL, SaO2 98 %, PaO2 80 mmHg');
+  const winter = page.getByTestId('fast-score-answer-winter-pco2');
+  const cao2 = page.getByTestId('fast-score-answer-cao2');
+  const winterShown = await winter.getByTestId('fast-formula-value').innerText();
+  const cao2Shown = await cao2.getByTestId('fast-formula-value').innerText();
+  assert.equal(await page.getByTestId('fast-score-answer-anion-gap').count(), 0);
+  const winterExpected = await engineFormula(page, 'winter-pco2', { HCO3: 14, sample_type: 'arterial' });
+  const cao2Expected = await engineFormula(page, 'cao2', { Hb: 14, SaO2: 98, PaO2: 80, sample_type: 'arterial' });
+  assert.ok(winterShown.replace(',', '.').includes(String(winterExpected)), `Winter ${winterExpected}: ${winterShown}`);
+  assert.ok(cao2Shown.replace(',', '.').includes(String(cao2Expected).slice(0, 6)), `CaO2 ${cao2Expected}: ${cao2Shown}`);
+  report.journeys.push({ id: 'blood-gas-es', winter: winterExpected, cao2: cao2Expected });
+
+  // Transfer: an explicit action carries the result to the note (memory only), where it is listed and can be removed.
+  await openFast(page, base, 'es', 'función renal: varón, 70 años, 80 kg, creatinina 1,2 mg/dL');
+  const renal = page.getByTestId('fast-score-answer-cockcroft-gault');
+  await renal.getByTestId('fast-formula-value').waitFor();
+  await renal.getByTestId('fast-score-carry').click();
+  await renal.getByTestId('fast-score-carried').waitFor();
+  await page.evaluate(() => { window.history.pushState({}, '', '/clinical-note?tab=mcdt'); window.dispatchEvent(new PopStateEvent('popstate')); });
+  const carried = page.getByTestId('fast-calculation-cockcroft-gault');
+  await carried.waitFor();
+  assert.match(await carried.innerText(), /Cockcroft-Gault/);
+  await carried.getByRole('button', { name: 'Quitar' }).click();
+  assert.equal(await page.getByTestId('fast-calculations').count(), 0);
+  report.journeys.push({ id: 'carry-to-note', carried_and_removed: 'PASS' });
+
+  // Language, country and provenance: a declared country is kept when the language changes and vice versa.
+  await page.evaluate(() => localStorage.setItem('emergency.reference-context.v1', JSON.stringify({ version: 1, mode: 'declared', countryCode: 'BR', organization: 'unspecified', environment: 'unspecified', resources: { ultrasound: 'unknown', laboratory: 'unknown', criticalCare: 'unknown' } })));
+  for (const [language, text, label] of [['pt', CASES[1][1], /PT/], ['zh', CASES[3][1], /ZH/]]) {
+    await openFast(page, base, language, text);
+    const line = await page.getByTestId('fast-score-answer-curb65').getByTestId('fast-score-context').innerText();
+    assert.match(line, label);
+    assert.match(line, /Brasil|巴西|Brazil/, `${language}: declared country kept`);
+    assert.doesNotMatch(line, /Portugal|葡萄牙/, `${language}: language does not select a country`);
+    assert.match(line, /Lim|Thorax|CURB-65/, `${language}: provenance read from the engine result`);
+  }
+  report.journeys.push({ id: 'language-country-provenance', independent: 'PASS' });
+  await page.evaluate(() => localStorage.removeItem('emergency.reference-context.v1'));
+
+  assert.equal(visited.every(url => { const search = new URL(url).search; return search === '' || /^\?tab=[a-z]+$/.test(search); }), true, 'no case data in any visited address (at most the tab)');
   assert.deepEqual(report.errors, []);
   console.log(JSON.stringify(report, null, 2));
 });

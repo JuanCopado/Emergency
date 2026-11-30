@@ -21,7 +21,8 @@
       "fena": "Excreción fraccional de sodio (FENa)",
       "feurea": "Excreción fraccional de urea (FEurea)",
       "aa-gradient": "Gradiente alveolo-arterial de O₂",
-      "meld-na-formula": "MELD-Na (ecuación heredada)"
+      "meld-na-formula": "MELD-Na (ecuación heredada)",
+      "cao2": "Contenido arterial de oxígeno (CaO₂)"
     },
     "fields": {
       "Na": "Sodio",
@@ -57,7 +58,9 @@
       "RQ": "Cociente respiratorio",
       "INR": "INR",
       "dialysis_last_7_days": "Diálisis en los últimos 7 días",
-      "legacy_acknowledged": "Ecuación heredada (vigente: MELD 3.0)"
+      "legacy_acknowledged": "Ecuación heredada (vigente: MELD 3.0)",
+      "Hb": "Hemoglobina",
+      "SaO2": "SaO₂"
     },
     "choices": {
       "female": "Mujer",
@@ -96,7 +99,8 @@
       "fena": "Fractional excretion of sodium (FENa)",
       "feurea": "Fractional excretion of urea (FEurea)",
       "aa-gradient": "Alveolar-arterial O₂ gradient",
-      "meld-na-formula": "MELD-Na (legacy equation)"
+      "meld-na-formula": "MELD-Na (legacy equation)",
+      "cao2": "Arterial oxygen content (CaO₂)"
     },
     "fields": {
       "Na": "Sodium",
@@ -132,7 +136,9 @@
       "RQ": "Respiratory quotient",
       "INR": "INR",
       "dialysis_last_7_days": "Dialysis in the last 7 days",
-      "legacy_acknowledged": "Legacy equation (current: MELD 3.0)"
+      "legacy_acknowledged": "Legacy equation (current: MELD 3.0)",
+      "Hb": "Hemoglobin",
+      "SaO2": "SaO₂"
     },
     "choices": {
       "female": "Female",
@@ -171,7 +177,8 @@
       "fena": "Excreção fracionada de sódio (FENa)",
       "feurea": "Excreção fracionada de ureia (FEureia)",
       "aa-gradient": "Gradiente alvéolo-arterial de O₂",
-      "meld-na-formula": "MELD-Na (equação legada)"
+      "meld-na-formula": "MELD-Na (equação legada)",
+      "cao2": "Conteúdo arterial de oxigénio (CaO₂)"
     },
     "fields": {
       "Na": "Sódio",
@@ -207,7 +214,9 @@
       "RQ": "Quociente respiratório",
       "INR": "INR",
       "dialysis_last_7_days": "Diálise nos últimos 7 dias",
-      "legacy_acknowledged": "Equação legada (atual: MELD 3.0)"
+      "legacy_acknowledged": "Equação legada (atual: MELD 3.0)",
+      "Hb": "Hemoglobina",
+      "SaO2": "SaO₂"
     },
     "choices": {
       "female": "Mulher",
@@ -246,7 +255,8 @@
       "fena": "钠排泄分数 (FENa)",
       "feurea": "尿素排泄分数 (FEurea)",
       "aa-gradient": "肺泡-动脉氧梯度",
-      "meld-na-formula": "MELD-Na（旧版公式）"
+      "meld-na-formula": "MELD-Na（旧版公式）",
+      "cao2": "动脉血氧含量（CaO₂）"
     },
     "fields": {
       "Na": "钠",
@@ -282,7 +292,9 @@
       "RQ": "呼吸商",
       "INR": "INR",
       "dialysis_last_7_days": "近 7 天内透析",
-      "legacy_acknowledged": "旧版公式（现行：MELD 3.0）"
+      "legacy_acknowledged": "旧版公式（现行：MELD 3.0）",
+      "Hb": "血红蛋白",
+      "SaO2": "SaO₂"
     },
     "choices": {
       "female": "女",

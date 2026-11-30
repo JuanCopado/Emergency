@@ -32,11 +32,12 @@ function props(extra: Partial<TestsCalcProps> = {}): TestsCalcProps {
 const wrap = (p: TestsCalcProps) => render(<SettingsProvider><TestsCalculationPanel {...p} /></SettingsProvider>);
 
 describe('TESTS connected calculators', () => {
-  it('offers the twenty connected formulas with their own names', () => {
+  it('offers the twenty-one connected formulas with their own names', () => {
     wrap(props({ calculator: 'cockcroft-gault', onCalculatorChange: vi.fn() }));
     const select = screen.getByTestId('tests-calc-calculator') as HTMLSelectElement;
-    expect(select.options).toHaveLength(20);
-    expect(TEST_CALCULATORS).toHaveLength(20);
+    expect(select.options).toHaveLength(21);
+    expect(TEST_CALCULATORS).toHaveLength(21);
+    expect(TEST_CALCULATORS).toContain('cao2');
     expect(select.value).toBe('cockcroft-gault');
   });
 

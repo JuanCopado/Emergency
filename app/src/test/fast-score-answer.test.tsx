@@ -3,11 +3,11 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import i18n from '../i18n';
-import { rememberFastText } from '../lib/caseMemory';
+import { clearCalculations, recallCalculations, rememberFastText } from '../lib/caseMemory';
 import Fast from '../pages/Fast';
 import { SettingsProvider } from '../state/settings';
 
-afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); vi.restoreAllMocks(); clearCalculations(); try { localStorage.removeItem('emergency.reference-context.v1'); } catch { /* storage unavailable */ } });
 
 const yesNo = [{ value: true, label: 'Sí' }, { value: false, label: 'No' }];
 const num = (key: string, label: string, unit: string) => ({ key, label, type: 'number', unit, minimum: 0, maximum: null, integer: false, optional: false });
@@ -35,6 +35,11 @@ const formulaCatalog = {
     { id: 'anion-gap', name: 'Anion Gap', measures: 'm', use: 'u', source_url: 'https://example.invalid/', fields: [fnum('Na', 'mmol/L'), fnum('Cl', 'mmol/L'), fnum('HCO3', 'mmol/L')] },
     { id: 'cockcroft-gault', name: 'Cockcroft-Gault CrCl', measures: 'm', use: 'u', source_url: 'https://example.invalid/', fields: [fnum('Scr', 'mg/dL'), fnum('age', 'years'), fnum('weight_kg', 'kg'),
       { key: 'sex', label: 'sex', type: 'choice', optional: false, options: [{ value: 'female', label: 'female' }, { value: 'male', label: 'male' }] }] },
+    { id: 'bmi', name: 'Body Mass Index', measures: 'm', use: 'u', source_url: 'https://example.invalid/', fields: [fnum('weight_kg', 'kg'), fnum('height_m', 'm')] },
+    { id: 'cao2', name: 'Arterial Oxygen Content', measures: 'm', use: 'u', source_url: 'https://example.invalid/', fields: [fnum('Hb', 'g/dL'), fnum('SaO2', '%'), fnum('PaO2', 'mmHg'),
+      { key: 'sample_type', label: 'sample_type', type: 'choice', optional: false, options: [{ value: 'arterial', label: 'arterial' }] }] },
+    { id: 'winter-pco2', name: 'Winter Expected PCO2', measures: 'm', use: 'u', source_url: 'https://example.invalid/', fields: [fnum('HCO3', 'mmol/L'),
+      { key: 'sample_type', label: 'sample_type', type: 'choice', optional: false, options: [{ value: 'arterial', label: 'arterial' }, { value: 'venous', label: 'venous' }] }] },
     { id: 'wells-pe', name: 'Wells PE', group: 'r', measures: 'm', use: 'u', version: 'v', source_url: 'https://example.invalid/', fields: [
       { key: 'hemoptysis', label: 'Hemoptisis', type: 'choice', options: yesNo, optional: false }, { key: 'active_cancer', label: 'Cáncer activo', type: 'choice', options: yesNo, optional: false },
       { key: 'previous_dvt_pe', label: 'TVP/TEP previo', type: 'choice', options: yesNo, optional: false }, num('heart_rate_bpm', 'FC', 'lpm')] },
@@ -44,6 +49,7 @@ const graceEntry = { id: 'grace-2', name: 'GRACE 2.0', group: 'c', measures: 'm'
   num('age', 'Edad', 'años'), num('heart_rate_bpm', 'FC', 'lpm'), num('systolic_bp_mmHg', 'PAS', 'mmHg'),
   { key: 'killip_class', label: 'Killip', type: 'number', unit: 'I–IV', minimum: 1, maximum: 4, integer: true, optional: false },
   { key: 'st_segment_deviation', label: 'ST', type: 'choice', options: yesNo, optional: false }] };
+const FORMULA_RESULTS: Record<string, [number, string]> = { bmi: [26.1, 'kg/m2'], cao2: [18.7, 'mL O2/dL'], 'winter-pco2': [36, 'mmHg (expected ±2)'] };
 const json = (value: unknown, ok = true) => ({ ok, json: async () => value }) as Response;
 const posted: Record<string, unknown>[] = [];
 const stubFetch = () => vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
@@ -52,14 +58,14 @@ const stubFetch = () => vi.spyOn(globalThis, 'fetch').mockImplementation(async (
   if (url.includes('clinical-scores/formulas/calculate')) {
     const body = JSON.parse(String(init?.body)) as { score_id: string; revision: string; values: Record<string, unknown> };
     posted.push(body.values);
-    return json({ score_id: body.score_id, revision: body.revision, inputs: body.values, result: { id: body.score_id, status: 'complete', value: 20, unit: 'mmol/L', intermediate: 'Na - (Cl + HCO3)' }, clinical_status: 'CLINICALLY_PENDING' });
+    return json({ score_id: body.score_id, revision: body.revision, inputs: body.values, result: { id: body.score_id, status: 'complete', value: (FORMULA_RESULTS[body.score_id] ?? [20, 'mmol/L'])[0], unit: (FORMULA_RESULTS[body.score_id] ?? [20, 'mmol/L'])[1], intermediate: 'Na - (Cl + HCO3)' }, clinical_status: 'CLINICALLY_PENDING' });
   }
-  if (url.includes('clinical-scores/catalog')) return json({ ...catalog, scores: [...catalog.scores, formulaCatalog.scores[2], graceEntry] });
+  if (url.includes('clinical-scores/catalog')) return json({ ...catalog, scores: [...catalog.scores, formulaCatalog.scores.find(entry => entry.id === 'wells-pe'), graceEntry] });
   if (url.includes('clinical-scores/calculate')) {
     const body = JSON.parse(String(init?.body)) as { score_id: string; revision: string; values: Record<string, unknown> };
     posted.push(body.values);
     if (body.score_id === 'grace-2') return json({ score_id: body.score_id, revision: body.revision, inputs: body.values, result: { id: 'grace-2', status: 'official_external_calculator_required', official_calculator: 'https://www.gracescore.org/website.html' }, clinical_status: 'CLINICALLY_PENDING' });
-    return json({ score_id: body.score_id, revision: body.revision, inputs: body.values, result: { id: body.score_id, status: 'complete', total: 3, warning: 'engine warning' }, clinical_status: 'CLINICALLY_PENDING' });
+    return json({ score_id: body.score_id, revision: body.revision, inputs: body.values, result: { id: body.score_id, status: 'complete', total: 3, warning: 'engine warning', source: { authority: 'Authority X', version: 'v1', url: 'https://example.invalid/x' } }, clinical_status: 'CLINICALLY_PENDING' });
   }
   return json({ source_revision: 'rev-a', regimens: [] });
 });
@@ -116,6 +122,65 @@ describe('FAST direct formula answers', () => {
     expect(await within(answer).findByTestId('fast-score-ambiguity-unit_unsupported')).toBeTruthy();
     expect((within(answer).getByTestId('fast-score-field-Scr') as HTMLInputElement).value).toBe('');
     expect(posted).toHaveLength(0);
+  });
+});
+
+const BMI_CASES: [string, string][] = [
+  ['es', 'IMC: 80 kg, talla 1,75 m'], ['pt', 'IMC: 80 kg, altura 1,75 m'], ['en', 'BMI: 80 kg, height 1.75 m'], ['zh', '体重指数：80公斤，身高 1.75 m'],
+];
+
+describe('FAST bedside formulas, blood gas and the carried result', () => {
+  for (const [language, text] of BMI_CASES) {
+    it(`answers the body mass index from natural ${language} text with its unit`, async () => {
+      posted.length = 0; stubFetch();
+      await open(language, text);
+      const answer = await screen.findByTestId('fast-score-answer-bmi');
+      const value = await within(answer).findByTestId('fast-formula-value');
+      expect(value.textContent).toMatch(/26.*kg\/m2/);
+      expect(posted[0]).toEqual({ weight_kg: 80, height_m: 1.75 });
+    });
+  }
+
+  it('offers only the blood-gas formulas whose inputs are written', async () => {
+    posted.length = 0; stubFetch();
+    await open('es', 'gasometría arterial: HCO3 14 mmol/L, Hb 14 g/dL, SaO2 98 %, PaO2 80 mmHg');
+    expect(await screen.findByTestId('fast-score-answer-winter-pco2')).toBeTruthy();
+    expect(await screen.findByTestId('fast-score-answer-cao2')).toBeTruthy();
+    expect(screen.queryByTestId('fast-score-answer-anion-gap')).toBeNull();
+    expect(screen.queryByTestId('fast-score-answer-pao2-fio2')).toBeNull();
+    await waitFor(() => expect(posted).toEqual(expect.arrayContaining([{ HCO3: 14, sample_type: 'arterial' }, { Hb: 14, SaO2: 98, PaO2: 80, sample_type: 'arterial' }])));
+  });
+
+  it('carries a result to the note only on an explicit action and drops it when a value is edited', async () => {
+    posted.length = 0; stubFetch();
+    const user = userEvent.setup();
+    await open('es', 'hiato aniónico: Na 140 mmol/L, Cl 100 mmol/L, HCO3 20 mmol/L');
+    const answer = await screen.findByTestId('fast-score-answer-anion-gap');
+    await within(answer).findByTestId('fast-formula-value');
+    expect(recallCalculations()).toEqual([]);
+    await user.click(within(answer).getByTestId('fast-score-carry'));
+    expect(recallCalculations()).toMatchObject([{ source: 'formula', id: 'anion-gap', value: 20, unit: 'mmol/L', inputs: { Na: 140, Cl: 100, HCO3: 20 } }]);
+    expect(within(answer).getByTestId('fast-score-carried')).toBeTruthy();
+    await user.clear(within(answer).getByTestId('fast-score-field-Na'));
+    await user.type(within(answer).getByTestId('fast-score-field-Na'), '138');
+    expect(recallCalculations()).toEqual([]);
+    expect(within(answer).queryByTestId('fast-score-carried')).toBeNull();
+  });
+
+  it('shows language, country and provenance as three independent facts', async () => {
+    posted.length = 0; stubFetch();
+    await open('zh', '肺炎严重程度：72岁，意识模糊，尿素 8 mmol/L，呼吸频率 32，血压 85/60');
+    const none = await screen.findByTestId('fast-score-context');
+    expect(none.textContent).toContain('ZH');
+    expect(none.textContent).toContain('未声明');
+    expect(none.textContent).toContain('Authority X · v1');
+    cleanup();
+    localStorage.setItem('emergency.reference-context.v1', JSON.stringify({ version: 1, mode: 'declared', countryCode: 'BR', organization: 'unspecified', environment: 'unspecified', resources: { ultrasound: 'unknown', laboratory: 'unknown', criticalCare: 'unknown' } }));
+    await open('pt', 'gravidade da pneumonia: 72 anos, confusão, ureia 8 mmol/L, FR 32, PA 85/60');
+    const declared = await screen.findByTestId('fast-score-context');
+    expect(declared.textContent).toContain('PT');
+    expect(declared.textContent).toMatch(/Brasil|BR/);
+    expect(declared.textContent).not.toMatch(/Portugal/);
   });
 });
 
