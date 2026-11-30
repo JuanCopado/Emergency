@@ -2,6 +2,15 @@
 
 ## Comprobación en navegador real de los 14 idiomas · 30/11/2026
 - `app/scripts/check-languages-v146.mjs` (npm `i18n:languages-browser-check`, añadido a `app-ui-qa.yml`): 14 idiomas × 5 rutas × 2 anchos (375 y 1280 px) = 1064 comprobaciones: `lang`/`dir` del documento (árabe RTL), sin desbordamiento horizontal, controles con nombre, objetivos táctiles ≥ 24 px (WCAG 2.5.8; exentos el enlace de salto y los enlaces en línea), aviso de borrador solo en los idiomas sin revisar, dígitos latinos en la salida clínica, persistencia del idioma, sin errores de consola. Resultado local: OK, sin defectos.
+## ESTADO ACUMULADO DE PERFILES GEMINI (se sustituye en cada incremento; las secciones fechadas posteriores son histórico)
+- Registro vigente: v5 (21:04). Recibidos 43 perfiles = 11 P0 + 32 P1 en 8 lotes; integrados como solo revisión 43; pendientes de integrar 0. (Los contadores «24» y «28» de secciones anteriores eran los totales P1 de los lotes 1–6 y 1–7 en su momento; el recuento vigente se calcula de los ficheros: `closure_review.p1_batches_report()`.)
+- Versiones canónicas por registro v5: lote 6 `0d406f3f…`, lote 7 `38c7a8ed…edd2` (39.227 bytes), lote 8 `08528af7…9548` (39.729 bytes). Depósitos homónimos no registrados (lote 7: 38.130, 38.191, 39.418 bytes) no se integran.
+- runtime_allowed=false en los 43; ninguno listo. Discrepancias devueltas a Gemini y aún sin respuesta: INTL-01/02, potasio CAD/SHH vs ADA 2024, estabilidad NAC, Wellens, 5 ids de fuente ambiguos.
+- Cobertura: 46 módulos con candidato de revisión, 40 sin protocolo (la descompensación cirrótica no se asigna a ningún módulo canónico).
+
+## Lote 8 Gemini (registro v5, 43 perfiles) · 30/11/2026
+- ZIP 39.729 bytes, SHA-256 `08528af7…129548` coincide; 8/8 por manifiesto. Perfiles: agitación grave/síndrome serotoninérgico/SNM, SSJ-NET y fascitis necrosante/Fournier, descompensación cirrótica (PBE/EH/SHR-AKI), isquemia arterial aguda de extremidad y mesentérica. Solo revisión; 0 problemas estructurales; INTL-01 en 2 de 4.
+
 ## Lote 7 de Gemini reemitido (registro v4 vigente) · 30/11/2026
 - El registro v4 más reciente (20:58) fija el lote 7 en 39.227 bytes, SHA-256 `38c7a8ed…edd2` (8/8 por manifiesto). Sustituye a la versión integrada antes (`ca6b64db`); existen además dos depósitos homónimos no registrados (38.191 y 39.418 bytes). Perfiles vigentes: neutropenia febril/SLT, grandes quemados/inhalación de humo, rabdomiólisis/hipercalcemia maligna (sin bloqueos INTL), torsión testicular/RUA adulto-pediátrica. Solo revisión; 0 problemas estructurales; INTL-01/02 en tres de ellos.
 - Regla aplicada: se integra únicamente el SHA-256 que consta en el último registro de Gemini; los depósitos homónimos se señalan, no se integran.

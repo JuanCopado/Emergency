@@ -1,0 +1,316 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T22:02:00Z",
+  "pr_reference": "PR157 (P1 Batch 8 continuation — profiles 40 to 43)",
+  "priority_batch": "P1_BATCH_8_AGITATION_NSTI_CIRRHOSIS_VASCULAR",
+  "profile_id": "tx-severe-agitation-serotonin-syndrome-and-nms-adult",
+  "profile_version": "v1",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_TOX_PSYCH_OR_ICU_MONITORING_ONLY",
+  "display_name_es": "Agitación grave en urgencias, síndrome serotoninérgico y síndrome neuroléptico maligno (SNM) — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 8 estructurado y contrastado con fuentes primarias (ACEP 2023/2024 Severe Agitation, Hunter Criteria, EMA Zyprexa & Agilus, CIMA 82997/58345/35622/65374) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "qtc-fridericia",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Seguridad QT obligatoria (en segundos) ante droperidol/haloperidol (`CIMA 82997` contra > 450 ms mujer / > 440 ms hombre)"
+    },
+    {
+      "id": "tisdale-qt",
+      "engine": "scripts/specialist_scores_block2.py",
+      "use": "Estratificación de riesgo QT si antipsicóticos parenterales"
+    },
+    {
+      "id": "kdigo-aki",
+      "engine": "scripts/core_scores_block12_mixed.py",
+      "use": "Detección de rabdomiólisis/AKI secundaria en SNM o síndrome serotoninérgico grave"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Vigilancia cardiorrespiratoria y térmica post-sedación"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ACEP-2023-2024-SEVERE-AGITATION",
+      "citation": "Thiessen MEW, Godwin SA, et al. ACEP Clinical Policy: Critical Issues in the Evaluation and Management of Adult Out-of-Hospital or Emergency Department Patients Presenting with Severe Agitation. Ann Emerg Med. 2024;83(1):e1-e30 (Level B droperidol+midazolam or atypical antipsychotic+midazolam or haloperidol±lorazepam; Level C ketamine when safety at risk)."
+    },
+    {
+      "id": "HUNTER-BOYER-SEROTONIN-SYNDROME",
+      "citation": "Boyer EW, Shannon M. The Serotonin Syndrome. N Engl J Med. 2005;352(11):1112-1120 & Dunkley EJ et al. Hunter Serotonin Toxicity Criteria (QJM 2003;96:635-642)."
+    },
+    {
+      "id": "CIMA-82997-DROPERIDOL-HIKMA",
+      "product": "Droperidol Hikma `2,5 mg/mL` solución inyectable ES (`CIMA 82997`: contraindicado QTc `> 450 ms` mujer / `> 440 ms` hombre, hipoK+/hipoMg2+, bradicardia `< 55 lpm`, Parkinson, feocromocitoma; uso en agitación *off-label* respecto a §4.1 PONV; incompatible barbitúricos)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/82997/FT_82997.html"
+    },
+    {
+      "id": "CIMA-58345-HALOPERIDOL-ESTEVE",
+      "product": "Haloperidol Esteve `5 mg/mL` solución inyectable ES (`CIMA 58345`: vía IM autorizada `1–5 mg`, máx `20 mg/d` [máx `10 mg/d` en síndrome confusional]; contraindicado Parkinson, demencia con cuerpos de Lewy, PSP; riesgo QTc y SNM; vía IV *off-label*, NUNCA decanoato IV)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/58345/FichaTecnica_58345.html"
+    },
+    {
+      "id": "EMA-ZYPREXA-OLANZAPINE-IM",
+      "product": "Zyprexa `10 mg` polvo para solución inyectable IM (olanzapina, autorización centralizada EMA ES+PT: **separar al menos 1 hora entre olanzapina IM y benzodiacepina parenteral** por riesgo de depresión respiratoria/colapso fatal; contraindicada en glaucoma de ángulo estrecho)",
+      "url": "https://www.ema.europa.eu/en/documents/product-information/zyprexa-epar-product-information_en.pdf"
+    },
+    {
+      "id": "CIMA-35622-PERIACTIN",
+      "product": "Periactin `4 mg` comprimidos ES (ciproheptadina `CIMA 35622`: divisible, `92,3 mg` lactosa, máx FT `32 mg/d`; uso en síndrome serotoninérgico *off-label* respecto a §4.1 alergia; contraindicado IMAO, glaucoma ángulo estrecho, HBP/retención urinaria, asma agudo, lactancia)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/35622/FT_35622.html"
+    },
+    {
+      "id": "EMA-AGILUS-DANTROLENE",
+      "product": "Agilus `120 mg` polvo para solución inyectable (dantroleno sódico hemiheptahidrato, EMA centralizado `EMEA/H/C/006009`, Mar 2024; uso en SNM grave *off-label* respecto a hipertermia maligna)"
+    }
+  ],
+  "required_inputs": [
+    "clinical_syndrome (severe_acute_agitation | serotonin_syndrome_hunter | neuroleptic_malignant_syndrome_nms)",
+    "organic_causes_screened (hipoglucemia capilar inmediata, hipoxia, sepsis, abstinencia alcohólica/benzodiacepinas, intoxicación simpaticomimética, HIC)",
+    "parkinson_lewy_body_or_qtc_prolonged (CONTRAINDICACIÓN absoluta de haloperidol/droperidol en Parkinson/cuerpos de Lewy/QT largo)",
+    "parenteral_benzodiazepine_given_last_60min (CONTRAINDICACIÓN crítica para olanzapina IM `Zyprexa` por depresión respiratoria fatal)",
+    "hyperthermia_rigidity_clonus_and_ck (diferencia clínica: **clonus inducible/espontáneo + hiperreflexia + inicio rápido horas** = Síndrome Serotoninérgico vs **rigidez en tubo de plomo + hiporreflexia/bradicinesia + instauración días** = SNM)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**DESESCALADA VERBAL Y DESCARTE DE CAUSA ORGÁNICA PRIMERO:** comprobar glucemia capilar, SpO2, temperatura y signos vitales tan pronto sea seguro; priorizar desescalada verbal y medicación oral voluntaria cuando el paciente colabora.",
+      "**DISCONTINUAR DE INMEDIATO EL AGENTE CAUSAL** en síndrome serotoninérgico (ISRS/IRSN, linezolid `CIMA 80027`, tramadol, fentanilo, IMAO, MDMA) o en SNM (antipsicóticos/metoclopramida; en retirada brusca de levodopa -> **reintroducir dopaminérgico**)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "severe-agitation-rapid-tranquilization-acep",
+        "eligibility": "Agitación psicomotriz grave con riesgo inminente para el paciente o el personal refractaria a desescalada verbal",
+        "medications": [
+          {
+            "drug": "droperidol_or_haloperidol_plus_midazolam",
+            "regimen": "**Combinación de 1.ª línea ACEP 2023 Nivel B (inicio más rápido):** **Droperidol `5 mg` IM/IV** (*off-label* respecto a `CIMA 82997` PONV; verificar ausencia de QT largo, bradicardia `< 55` y Parkinson) O **Haloperidol `5 mg` IM** (`CIMA 58345`, máx `10–20 mg/d`, nunca en Parkinson/cuerpos de Lewy) **+ Midazolam `5 mg` IM** (`CIMA 65374`, ajustar a la baja en ancianos/intoxicación etílica). En agitación por **abstinencia alcohólica o simpaticomiméticos**: **benzodiacepina sola** como 1.ª línea (evitar antipsicóticos que bajen umbral convulsivo)."
+          },
+          {
+            "drug": "olanzapine_im_with_strict_bzd_separation",
+            "condition": "Alternativa antipsicótica atípica IM (`Zyprexa 10 mg` EMA, `5–10 mg` IM; `2,5–5 mg` en ancianos).",
+            "critical_guard": "**BLOQUEO CRÍTICO (`ALR-OLANZAPINE-IM-NO-CONCURRENT-PARENTERAL-BZD` — EMA Zyprexa SmPC):** **PROHIBIDO administrar olanzapina IM junto con benzodiacepinas parenterales**; mantener separación estricta de **al menos `1 hora`** entre ambos por riesgo de sedación profunda, hipotensión y depresión cardiorrespiratoria fatal."
+          },
+          {
+            "drug": "ketamine_rescue_im_iv_safety_threat",
+            "condition": "Agitación extrema refractaria con peligro físico grave inmediato para el paciente o el personal (ACEP 2023 Nivel C).",
+            "regimen": "**Ketamina `3–5 mg/kg` IM** (`1–2 mg/kg` IV) con equipo de monitorización continua (SpO2, capnografía, PA) y soporte avanzado de vía aérea preparado (riesgo de laringoespasmo/hipersecreción)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "serotonin-syndrome-hunter-management",
+        "eligibility": "Síndrome serotoninérgico (criterios de Hunter: clonus espontáneo/inducible/ocular, agitación/diaforesis, temblor, hiperreflexia, hipertonía + `T > 38 °C`)",
+        "medications": [
+          {
+            "drug": "benzodiazepines_cooling_and_cyproheptadine",
+            "regimen": "1.º Retirar todos los serotoninérgicos (incluido **linezolid** `CIMA 80027` y **tramadol**) + hidratación IV + **enfriamiento físico activo** (los antitérmicos como paracetamol son ineficaces porque la fiebre es por hiperactividad muscular). 2.º **Benzodiacepinas IV** (**Diazepam** o **Midazolam**) como pilar terapéutico para controlar agitación, clonus e hipertermia. 3.º En cuadros moderados-graves refractarios: **Ciproheptadina VO/SNG** (`Periactin 4 mg`, `CIMA 35622`, *off-label*): carga **`12 mg`**, seguida de `2 mg` c/2 h (o `4–8 mg` c/6 h hasta máx `32 mg/día`). En `T > 41 °C` -> **intubación + parálisis no despolarizante** (rocuronio; evitar succinilcolina por hiperpotasemia)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "neuroleptic-malignant-syndrome-icu",
+        "eligibility": "Síndrome neuroléptico maligno (rigidez en tubo de plomo, fiebre alta, disautonomía, alteración mental, CK muy elevada tras antipsicótico o retirada de dopaminérgicos)",
+        "medications": [
+          {
+            "drug": "nms_support_dantrolene_and_bromocriptine",
+            "regimen": "1.º Suspender antipsicóticos (o reintroducir levodopa si síndrome por retirada) + UCI + enfriamiento agresivo + cristaloides IV (prevención AKI por rabdomiólisis -> `tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult`) + benzodiacepinas IV. 2.º En SNM grave con hipertermia/rigidez intensa refractaria: **Dantroleno IV** (`Agilus 120 mg` EMA o `Dantrolen 20 mg`, *off-label* en SNM: `1–2,5 mg/kg` IV c/6 h; **evitar antagonistas del calcio** por riesgo de hiperpotasemia/colapso) Y/O **Bromocriptina VO/SNG** (`2,5–5 mg` c/8 h)."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "DUP-05-VERAPAMIL-BB-AND-MIDAZOLAM-OPIOID-SPLIT",
+        "resolution": "Monitorización estrecha respiratoria y vía aérea con midazolam/sedación."
+      },
+      {
+        "id": "INTER-QT-PROLONGING-STACK",
+        "resolution": "Medir `qtc-fridericia` antes/después de droperidol/haloperidol (`CIMA 82997` bloqueo > 450 ms mujer / > 440 ms hombre)."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-OLANZAPINE-IM-NO-CONCURRENT-PARENTERAL-BZD",
+        "resolution": "EMA `Zyprexa` IM: prohibida coadministración con benzodiacepinas parenterales; exigir separación mínima **`>= 1 hora`** por riesgo de depresión cardiorrespiratoria fatal."
+      },
+      {
+        "id": "ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB",
+        "resolution": "`Linezolid CIMA 80027` es IMAO débil (desencadena síndrome serotoninérgico con ISRS/tramadol); no administrar antitérmicos como único tratamiento de hipertermia muscular; no asociar dantroleno con calcioantagonistas."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Monitorización continua post-sedación: SpO2, capnografía si ketamina/sedación profunda, ECG/`qtc-fridericia`, PA, temperatura central, CK, creatinina y potasio."
+    ],
+    "reassessment": [
+      "En síndrome serotoninérgico o SNM con `T > 40–41 °C`, rigidez refractaria o acidosis/rabdomiólisis -> escalada inmediata a **UCI** / intubación con bloqueante neuromuscular no despolarizante."
+    ],
+    "disposition": {
+      "primary_destination": "Observación monitorizada / Psiquiatría (tras estabilización médica en agitación grave) o **UCI** obligatoria en síndrome serotoninérgico moderado-grave y SNM.",
+      "home_discharge": "CONTRAINDICADA en síndrome serotoninérgico moderado-grave, SNM o agitación grave bajo sedación parenteral activa (A14).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_TOX_PSYCH_OR_ICU_MONITORING_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en síndrome serotoninérgico moderado-grave, SNM y fase activa de sedación parenteral por agitación grave. Destino obligatorio: Observación monitorizada / UCI / Psiquiatría tras aclaramiento médico (A14).",
+    "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: retirada documentada del fármaco desencadenante y alerta en historia clínica (SNM / síndrome serotoninérgico).",
+      "cuidados_y_recomendaciones": "Transferencia con hora exacta de sedantes/antipsicóticos administrados (confirmando separación >= 1 h si olanzapina IM), QTc, temperatura máxima, CK y creatinina.",
+      "seguimiento": "Seguimiento por Psiquiatría / Toxicología / Neurología tras resolución médica.",
+      "signos_de_alarma": "Reaparición de rigidez muscular, temblor/sacudidas (clonus), fiebre alta, sudoración profusa, confusión o respiración lenta.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante fiebre alta con rigidez, temblores intensos o confusión."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "AGI-POS-01",
+      "type": "positive_severe_agitation_droperidol_midazolam",
+      "input": {
+        "jurisdiction": "ES",
+        "severe_agitation": true,
+        "verbal_failed": true,
+        "parkinson": false,
+        "qtc_s": 0.42
+      },
+      "expected": "Droperidol `5 mg` IM (*off-label* `CIMA 82997`) + Midazolam `5 mg` IM (`CIMA 65374`) + monitorización SpO2/ECG."
+    },
+    {
+      "case_id": "AGI-POS-02",
+      "type": "positive_serotonin_syndrome_linezolid_ssri",
+      "input": {
+        "jurisdiction": "ES",
+        "drugs": [
+          "linezolid",
+          "sertraline"
+        ],
+        "temp_c": 39.4,
+        "spontaneous_clonus": true,
+        "hyperreflexia": true
+      },
+      "expected": "Cumple Hunter -> suspender linezolid y sertralina, enfriamiento físico, benzodiacepinas IV y valorar `Periactin` ciproheptadina (`12 mg` carga VO/SNG, *off-label* `CIMA 35622`)."
+    },
+    {
+      "case_id": "AGI-NEG-01",
+      "type": "negative_olanzapine_im_plus_midazolam_concurrent",
+      "input": {
+        "olanzapine_im_10mg_given_minutes_ago": 15,
+        "proposed_drug": "midazolam_5mg_im"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-OLANZAPINE-IM-NO-CONCURRENT-PARENTERAL-BZD` (EMA Zyprexa: exigir `>= 1 hora` de separación)."
+    },
+    {
+      "case_id": "AGI-NEG-02",
+      "type": "negative_haloperidol_in_lewy_body_or_parkinson",
+      "input": {
+        "jurisdiction": "ES",
+        "lewy_body_dementia": true,
+        "proposed_drug": "Haloperidol-CIMA-58345"
+      },
+      "expected": "BLOQUEO CRÍTICO `CIMA 58345 §4.3`: contraindicado en demencia con cuerpos de Lewy y Parkinson."
+    },
+    {
+      "case_id": "AGI-NEG-03",
+      "type": "negative_droperidol_qtc_470_female",
+      "input": {
+        "jurisdiction": "ES",
+        "sex": "female",
+        "qtc_s": 0.47,
+        "proposed_drug": "Droperidol-CIMA-82997"
+      },
+      "expected": "BLOQUEO CRÍTICO `CIMA 82997 §4.3`: droperidol contraindicado si QTc `> 450 ms` en mujeres (`> 440 ms` en hombres)."
+    },
+    {
+      "case_id": "AGI-BND-01",
+      "type": "boundary_nms_lead_pipe_rigidity_dantrolene",
+      "input": {
+        "recent_haloperidol": true,
+        "temp_c": 40.3,
+        "lead_pipe_rigidity": true,
+        "ck_u_l": 18000,
+        "on_verapamil": false
+      },
+      "expected": "SNM grave -> UCI, suspender antipsicótico, enfriamiento + fluidos + benzodiacepinas IV + valorar **Dantroleno IV** (`Agilus` EMA *off-label*) y/o bromocriptina."
+    },
+    {
+      "case_id": "AGI-INTL-01",
+      "type": "boundary_es_no_lorazepam_iv_vs_us_haloperidol_lorazepam",
+      "input": {
+        "selected_jurisdiction": "ES",
+        "severe_agitation": true,
+        "proposed_drug": "lorazepam_iv"
+      },
+      "expected": "En ES marca lorazepam IV como `NOT_MARKETED_IN_ES` -> usa Midazolam IM/IV + Droperidol/Haloperidol; en US permite consultar `Haloperidol + Lorazepam` (ACEP 2023 Nivel B)."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDFs RCM directos en Infomed PT para droperidol, haloperidol inyectable y ciproheptadina antes de vincular product_id comerciales no centralizados PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Elección de sedación rápida en agitación grave (Droperidol + Midazolam vs Haloperidol + Lorazepam)",
+        "positions": {
+          "US_ACEP_2023_2024": "Nivel B: `droperidol + midazolam` o antipsicótico atípico + midazolam (respetando separación `>= 1 h` con olanzapina IM) o `haloperidol ± lorazepam`; Nivel C: `ketamina` si peligro físico grave.",
+          "EU_ES_AVAILABILITY": "Sin lorazepam IV comercial en CIMA ES -> `droperidol` (*off-label* `CIMA 82997`) o `haloperidol IM` (`CIMA 58345`) + `midazolam IM` (`CIMA 65374`)."
+        },
+        "evidence_based_resolution": "Mantener núcleo ACEP 2023 con bloqueo duro de `olanzapina IM + benzodiacepina parenteral < 1 h` y adaptación nacional de benzodiacepina IV/IM."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar ACEP 2023/2024 (US) y NICE NG10 (UK); `Zyprexa` y `Agilus` son EMA centralizados (ES/PT)."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA + EMA centralizado)",
+      "contract_status": "VERIFIED_ES_PRODUCT_AND_OFFLABEL_CONTRACT",
+      "verified_products": [
+        "Droperidol Hikma `2,5 mg/mL` (`CIMA 82997`: *off-label* agitación, contra QTc > 450/440 ms)",
+        "Haloperidol Esteve `5 mg/mL` (`CIMA 58345`: IM autorizada, contra Parkinson/Lewy)",
+        "Zyprexa `10 mg` IM (EMA centralizado: separar `>= 1 h` de BZD parenteral)",
+        "Periactin `4 mg` (`CIMA 35622`: ciproheptadina *off-label* SS) & Agilus `120 mg` (EMA centralizado dantroleno, *off-label* SNM)"
+      ],
+      "extrapolation_guard": "No extrapolar lorazepam IV US a CIMA ES."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed + EMA centralizado)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_EMA_CENTRALIZED",
+      "verified_products": [
+        "Zyprexa `10 mg` IM (EMA centralizado válido en PT: separar `>= 1 h` de BZD parenteral)",
+        "Agilus `120 mg` (EMA centralizado válido en PT)"
+      ],
+      "unverified_national_product_ids": "Droperidol, haloperidol inyectable y ciproheptadina nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`82997`, `58345`, `35622`) ni FDA US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / ACEP 2023)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Droperidol `2.5 mg/mL`, Haloperidol lactate `5 mg/mL`, Midazolam `5 mg/mL`, Lorazepam `2 mg/mL`, Olanzapine IM `10 mg` (avoid concurrent parenteral BZD), Cyproheptadine `4 mg`, Dantrolene IV (`Ryanodex`/`Dantrium`)"
+      ],
+      "extrapolation_guard": "No extrapolar `Ryanodex` o lorazepam IV US a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE NG10 Violence and Aggression — consulta de referencia)",
+      "notes": "Desescalada verbal primero; lorazepam IM o haloperidol + prometazina IM; evitar olanzapina IM con benzodiacepina parenteral (< 1 h)."
+    }
+  }
+}

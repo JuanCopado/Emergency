@@ -9,15 +9,14 @@
   "modules": 132,
   "procedures": 8,
   "with_flow_projection": 3,
-  "with_review_only_candidate_profile": 43,
+  "with_review_only_candidate_profile": 46,
   "reference_only": 59,
   "reachable_by_fast": 35,
-  "protocol_gaps": 41
+  "protocol_gaps": 40
  },
  "protocol_gap_module_ids": [
   "abdominal-aortic-aneurysm",
   "acute-liver-failure",
-  "acute-mesenteric-ischemia",
   "acute-respiratory-failure",
   "acute-spinal-cord-compression",
   "adult-cardiac-arrest",
@@ -287,10 +286,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -299,7 +300,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "acute-musculoskeletal-pain",
@@ -1138,10 +1139,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": true
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -2926,10 +2929,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": true
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-severe-agitation-serotonin-syndrome-and-nms-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -3141,6 +3146,7 @@
     "reference_only": true
    },
    "candidate_profile_ids": [
+    "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
     "tx-ssti-cellulitis-abscess-adult"
    ],
    "calculators_named": {

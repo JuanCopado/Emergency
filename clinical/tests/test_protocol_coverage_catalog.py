@@ -27,7 +27,7 @@ class Catalog(unittest.TestCase):
 
     def test_profile_module_mapping_points_at_existing_modules_and_covers_all_eleven_profiles(self):
         ids = {m["module_id"] for m in STORED["modules"]}
-        self.assertEqual(len(catalog.PROFILE_MODULES), 38)  # 11 closed profiles + 27 Gemini P1 profiles that map to a canonical module (gout has none)
+        self.assertEqual(len(catalog.PROFILE_MODULES), 41)  # 11 closed profiles + 30 Gemini P1 profiles that map to a canonical module (gout and cirrhosis decompensation have none)
         for profile, modules in catalog.PROFILE_MODULES.items():
             self.assertTrue(set(modules) <= ids, profile)
 
