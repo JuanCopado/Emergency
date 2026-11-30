@@ -112,28 +112,36 @@
    "profile_id": "tx-ssti-cellulitis-abscess-adult",
    "status": "PENDING_OWNER_EXPLICIT_DECISION",
    "question_es": "¿Apruebas la Opción A para absceso cutáneo simple tras incisión y drenaje: incisión y drenaje obligatorios y antibiótico adyuvante condicional o por decisión compartida (preferir TMP-SMX o doxiciclina antes que clindamicina; nunca cefalosporina), sin prescripción antibiótica rutinaria automática? SÍ/NO",
-   "source": "closure-pack-20261130/owner_4_new_medical_decisions_7bb4924a.json (opción A recomendada por Gemini; sin respuesta del propietario)"
+   "source": "closure-pack-20261130/owner_4_new_medical_decisions_7bb4924a.json (opción A recomendada por Gemini; sin respuesta del propietario)",
+   "source_check_note": "Cotejo 2026-11-30: BMJ 2018 verificado para TMP-SMX o clindamicina; doxiciclina (incluida en la opción A) no figura en esa recomendación.",
+   "source_check": "decision-source-check-20261130.json"
   },
   {
    "id": "DEC-ASTHMA-MGSO4-OFFLABEL-01",
    "profile_id": "tx-acute-asthma-exacerbation-adult",
    "status": "PENDING_OWNER_EXPLICIT_DECISION",
    "question_es": "¿Autorizas incluir MgSO4 2 g IV en 20 min en asma grave o refractaria con aviso OFF-LABEL obligatorio, validación de concentración ES/PT y bloqueo con ClCr < 30 mL/min, bloqueo AV o miastenia gravis? SÍ/NO",
-   "source": "closure-pack-20261130/owner_4_new_medical_decisions_7bb4924a.json (opción A recomendada por Gemini; sin respuesta del propietario)"
+   "source": "closure-pack-20261130/owner_4_new_medical_decisions_7bb4924a.json (opción A recomendada por Gemini; sin respuesta del propietario)",
+   "source_check_note": "Cotejo 2026-11-30: 1,2–2 g en 20 min verificado (BTS/SIGN, Cochrane); la opción fija 2 g; GINA primario no verificado.",
+   "source_check": "decision-source-check-20261130.json"
   },
   {
    "id": "DEC-RENAL-TAMSULOSIN-OFFLABEL-01",
    "profile_id": "tx-renal-colic-and-uti-adult",
    "status": "PENDING_OWNER_EXPLICIT_DECISION",
    "question_es": "¿Apruebas ofrecer tamsulosina 0,4 mg/24 h (máx. 4 semanas) solo en litiasis ureteral distal confirmada de 5–10 mm, con aviso OFF-LABEL (y aviso específico en mujeres), advertencia de IFIS y bloqueo con dutasterida? SÍ/NO",
-   "source": "closure-pack-20261130/owner_4_new_medical_decisions_7bb4924a.json (opción A recomendada por Gemini; sin respuesta del propietario)"
+   "source": "closure-pack-20261130/owner_4_new_medical_decisions_7bb4924a.json (opción A recomendada por Gemini; sin respuesta del propietario)",
+   "source_check_note": "Cotejo 2026-11-30: EAU 5–10 mm verificado; AUA 2026 recomienda ≤10 mm (la opción A es más restrictiva que AUA).",
+   "source_check": "decision-source-check-20261130.json"
   },
   {
    "id": "DEC-SYNCOPE-BRADY-THRESHOLD-01",
    "profile_id": "tx-syncope-ed-adult",
    "status": "PENDING_OWNER_EXPLICIT_DECISION",
    "question_es": "¿Apruebas la estratificación ESC 2018 en síncope: FC < 40 lpm bloqueo duro del alta con telemetría o ingreso; 40–49 lpm alerta y observación, con exención motivada solo en deportista con síncope vasovagal inequívoco y ECG sin trastorno de conducción? SÍ/NO",
-   "source": "closure-pack-20261130/owner_4_new_medical_decisions_7bb4924a.json (opción A recomendada por Gemini; sin respuesta del propietario)"
+   "source": "closure-pack-20261130/owner_4_new_medical_decisions_7bb4924a.json (opción A recomendada por Gemini; sin respuesta del propietario)",
+   "source_check_note": "Cotejo 2026-11-30: <40 lpm/pausas >3 s y 40–50 lpm verificados en ESC 2018 (la fuente dice 40–50, no 40–49); exención del atleta no verificada.",
+   "source_check": "decision-source-check-20261130.json"
   }
  ],
  "not_changed": {

@@ -135,3 +135,137 @@ class AlertsClosure(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+import intl03_layers as layers  # noqa: E402
+
+
+def _profile(name):
+    return json.loads((readiness.CANDIDATES_V5 / name).read_text(encoding="utf-8"))
+
+
+class InternationalConformance(unittest.TestCase):
+    CONFORMANCE = {pid: layers.conformance(_profile(name)) for pid, name in readiness.CANDIDATE_FILES_V5}
+
+    def test_intl_01_to_05_and_07_hold_for_all_eleven_authored_layers(self):
+        for pid, result in self.CONFORMANCE.items():
+            for rule in ("INTL-01", "INTL-02", "INTL-03", "INTL-04", "INTL-05", "INTL-07"):
+                self.assertEqual(result["findings"][rule], [], f"{pid} {rule}")
+
+    def test_intl_06_gap_is_explicit_adapters_without_a_guard_while_the_top_flag_is_false(self):
+        total = sum(len(r["findings"]["INTL-06"]) for r in self.CONFORMANCE.values())
+        self.assertEqual(total, 21)  # known gap: counted so that an improvement or a regression changes this number
+        for result in self.CONFORMANCE.values():
+            for finding in result["findings"]["INTL-06"]:
+                self.assertTrue(finding.startswith("NO_EXTRAPOLATION_GUARD_OR_CONTRACT_STATUS:"))
+        self.assertEqual(layers.conformance(_profile("profile_admission_ready_tx_cap_adult_v4.json"))["findings"]["INTL-06"],
+                         ["NO_EXTRAPOLATION_GUARD_OR_CONTRACT_STATUS:US"])
+
+    def test_checker_detects_synthetic_violations(self):
+        bad = {"profile_id": "x", "international_clinical_core": {"guideline_discrepancy_resolution_matrix": [
+            {"topic": "t", "positions": {"US_ONLY": "a"}, "evidence_based_resolution": ""}]},
+            "national_pharmacological_and_regulatory_adapters": {"ES": {"jurisdiction_label": "x"}},
+            "cross_country_smpc_extrapolation_allowed": True, "automatic_discharge_allowed": True}
+        findings = layers.conformance(bad)["findings"]
+        for rule in ("INTL-01", "INTL-02", "INTL-04", "INTL-05", "INTL-06", "INTL-07"):
+            self.assertTrue(findings[rule], rule)
+
+
+class DecisionFields(unittest.TestCase):
+    def test_inconsistent_fields_are_reported_for_the_four_pending_profiles_and_nowhere_else(self):
+        flagged = {pid for pid, item in REPORT.items() if item["decision_field_issues"]}
+        self.assertEqual(flagged, {"tx-acute-asthma-exacerbation-adult", "tx-renal-colic-and-uti-adult", "tx-syncope-ed-adult", "tx-ssti-cellulitis-abscess-adult"})
+        for pid in flagged:
+            issues = REPORT[pid]["decision_field_issues"]
+            self.assertIn("NEW_MATERIAL_DECISIONS_FIELD_EMPTY_WHILE_DECISION_PENDING", issues)
+            self.assertTrue(any(i.startswith("REMAINING_GATES_DO_NOT_MENTION:") for i in issues))
+
+    def test_locked_decisions_never_appear_as_open_in_any_profile(self):
+        for item in REPORT.values():
+            self.assertFalse([i for i in item["decision_field_issues"] if i.startswith("LOCKED_DECISION")], item["profile_id"])
+
+    def test_checker_flags_a_locked_decision_listed_as_open_and_a_disagreeing_field(self):
+        issues = readiness.decision_field_issues({"profile_id": "x", "pending_owner_medical_decisions": ["DEC-CAP-LEVO-EU-US-01"]}, [])
+        self.assertIn("LOCKED_DECISION_LISTED_AS_OPEN:DEC-CAP-LEVO-EU-US-01", issues)
+        self.assertTrue(any(i.startswith("PENDING_FIELD_DIFFERS_FROM_DOSSIER") for i in issues))
+
+
+class DischargeConnection(unittest.TestCase):
+    DIGEST = "a" * 64
+
+    def test_payload_is_bound_to_the_digest_and_the_number_follows_the_declared_country(self):
+        us = closure.discharge_for_treatment("tx-cap-adult", self.DIGEST, "US")
+        self.assertEqual(us["bound_plan_digest"], self.DIGEST)
+        text = json.dumps(us["payload"], ensure_ascii=False)
+        self.assertIn("911", text)
+        self.assertNotRegex(text, r"(?<!\d)112(?!\d)")
+        undeclared = json.dumps(closure.discharge_for_treatment("tx-cap-adult", self.DIGEST)["payload"], ensure_ascii=False)
+        self.assertNotRegex(undeclared, r"(?<!\d)(112|911|999)(?!\d)")
+        self.assertIn("número de emergencias local", undeclared)
+        self.assertIn("112", json.dumps(closure.discharge_for_treatment("tx-cap-adult", self.DIGEST, "ES")["payload"], ensure_ascii=False))
+
+    def test_it_never_decides_the_discharge_and_inpatient_only_profiles_stay_not_applicable(self):
+        for pid, _ in readiness.CANDIDATE_FILES_V5:
+            result = closure.discharge_for_treatment(pid, self.DIGEST, "ES")
+            self.assertIs(result["automatic_discharge_allowed"], False)
+            self.assertIs(result["iv_to_home_promotion_allowed"], False)
+            self.assertIs(result["review_only"], True)
+        stemi = closure.discharge_for_treatment("tx-stemi-acute-phase-adult", self.DIGEST, "ES")
+        self.assertIs(stemi["direct_ed_discharge_allowed"], False)
+        self.assertTrue(stemi["payload"]["template_id"].startswith("NOT_APPLICABLE"))
+
+    def test_bad_inputs_are_refused(self):
+        for digest in (None, "short", "G" * 64, "A" * 64):
+            with self.assertRaises(ValueError):
+                closure.discharge_for_treatment("tx-cap-adult", digest, "ES")
+        with self.assertRaises(ValueError):
+            closure.discharge_for_treatment("nope", self.DIGEST)
+
+
+class CanonContrast(unittest.TestCase):
+    CONTRAST = closure.canon_contrast()
+
+    def test_none_of_the_five_alerts_is_canon_backed_so_all_stay_review_only(self):
+        self.assertEqual(len(self.CONTRAST["alerts"]), 5)
+        for rule_id, item in self.CONTRAST["alerts"].items():
+            self.assertEqual(item["status"], "label_evidence_only_not_canon_backed", rule_id)
+        self.assertIn("benzalkonium", self.CONTRAST["alerts"]["ALR-SALBUTAMOL-BENZALKONIUM-HYPOKALEMIA"]["tokens_missing_in_canon"])
+        self.assertIn("levofloxacin", self.CONTRAST["alerts"]["ALR-LEVOFLOXACIN-TENDON-EPILEPSY-RENAL-MYOCLONUS"]["tokens_missing_in_canon"])
+        ipratropium = self.CONTRAST["alerts"]["ALR-IPRATROPIUM-GLAUCOMA-AND-MONOTHERAPY"]
+        self.assertEqual((ipratropium["tokens_missing_in_canon"], ipratropium["files_with_all_tokens"]), ([], []))  # the words exist, in unrelated modules
+
+    def test_coexistence_rules_keep_their_repository_state(self):
+        c = self.CONTRAST["coexistence"]
+        self.assertEqual(c["CONF-05-DKA-HHS-INSULIN-PLUS-HYPOKALEMIA"]["status"], "already_active_in_repository")
+        self.assertEqual(c["CONF-07-HYPERTENSIVE-IV-PLUS-BRADYCARDIA-OR-ASTHMA"]["status"], "already_active_in_repository")
+        self.assertEqual(c["CONF-04-BRADYCARDIA-ISO-PLUS-ACS-ARRHYTHMIA"]["status"], "partially_in_canon_not_activated")
+        self.assertEqual(c["CONF-08-GLOBAL-SUBSTANCE-DEDUPLICATION"]["status"], "anchor_outside_repository")
+        self.assertEqual(c["CONF-04-BRADYCARDIA-ISO-PLUS-ACS-ARRHYTHMIA"]["repository_activation"], "isolated")
+
+    def test_the_contrast_changes_no_registry(self):
+        import therapeutic_coexistence as co
+        before = {r["conflict_id"]: r["activation"] for r in co.registry()["rules"]}
+        closure.canon_contrast()
+        self.assertEqual(before, {r["conflict_id"]: r["activation"] for r in co.registry()["rules"]})
+        self.assertEqual(sum(1 for v in before.values() if v in co.ACTIVE), 2)
+
+
+class SourceCheck(unittest.TestCase):
+    CHECK = json.loads((ROOT / "references/decision-source-check-20261130.json").read_text(encoding="utf-8"))
+
+    def test_the_four_pending_decisions_each_have_a_source_check_and_none_is_marked_decided(self):
+        ids = {d["decision_id"] for d in self.CHECK["decisions"]}
+        self.assertEqual(ids, {q["id"] for q in PREP["owner_questions_proposed"]})
+        for decision in self.CHECK["decisions"]:
+            for claim in decision["claims"]:
+                self.assertIn(claim["verdict"], {"verified", "not_verified", "not_supported"})
+        for question in PREP["owner_questions_proposed"]:
+            self.assertEqual(question["status"], "PENDING_OWNER_EXPLICIT_DECISION")
+            self.assertTrue(question["source_check_note"])
+
+    def test_the_unsupported_and_unverified_claims_stay_visible(self):
+        verdicts = {(d["decision_id"], c["verdict"]) for d in self.CHECK["decisions"] for c in d["claims"]}
+        self.assertIn(("DEC-SSTI-ABSCESS-ABX-01", "not_supported"), verdicts)  # doxycycline is not in the BMJ recommendation
+        self.assertIn(("DEC-SYNCOPE-BRADY-THRESHOLD-01", "not_verified"), verdicts)
+        self.assertIn(("DEC-ASTHMA-MGSO4-OFFLABEL-01", "not_verified"), verdicts)
+        self.assertIn(("DEC-RENAL-TAMSULOSIN-OFFLABEL-01", "verified"), verdicts)

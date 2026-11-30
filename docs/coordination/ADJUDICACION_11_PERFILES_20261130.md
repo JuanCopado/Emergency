@@ -30,6 +30,12 @@ Ninguna plantilla de alta de los perfiles existe aún en el registro de alta del
 3. DEC-RENAL-TAMSULOSIN-OFFLABEL-01: ¿tamsulosina 0,4 mg/24 h (máx. 4 semanas) solo en litiasis ureteral distal confirmada de 5–10 mm, con aviso OFF-LABEL, aviso en mujeres, IFIS y bloqueo con dutasterida?
 4. DEC-SYNCOPE-BRADY-THRESHOLD-01: ¿FC < 40 lpm bloqueo duro con telemetría o ingreso; 40–49 lpm alerta y observación con exención motivada solo en deportista con síncope vasovagal inequívoco?
 
+## Contraste con INTL-01–07, alertas y decisiones (revisión 2026-11-30)
+- INTL-01 a 05 y 07 se cumplen en los 11 perfiles (estructura). INTL-06: 21 adaptadores país sin `extrapolation_guard` ni estado de contrato (el indicador global es `false` en todos); lo corrige el autor.
+- Campos de decisión inconsistentes en asma, cólico/ITU, síncope y celulitis/absceso: `new_material_decisions_required` vacío con decisión pendiente y `remaining_external_gates` sin mencionarla. Autoridad: el dossier de decisiones; los perfiles no se editan.
+- Las 5 alertas adicionales no están respaldadas por el canon (los hechos de ficha técnica —benzalconio, levofloxacino, metoprolol, divisibilidad de prednisona— no aparecen en `clinical/modules`): siguen solo en revisión. Coexistencia: CONF-05 y CONF-07 ya activas en el repo; CONF-04 parcial (isoprenalina y bradicardia en el canon, falta la frase de conflicto con SCA) y CONF-08 con ancla fuera del repo. Nada se activa.
+- Cotejo de las 4 decisiones con fuentes (`decision-source-check-20261130.json`): ESC 2018 respalda <40 lpm/pausas >3 s y 40–50 lpm (la fuente dice 50, no 49); BMJ 2018 respalda TMP-SMX o clindamicina, **no doxiciclina** (incluida en la opción A); MgSO4 1,2–2 g en 20 min verificado, GINA primario no verificado; EAU 5–10 mm y AUA 2026 ≤10 mm verificados (la opción A es más restrictiva que AUA).
+
 ## Hallazgos
-- DEC-PT-RCM-01..04 constan como SÍ en el repo (commit `cdcc656`, autoría OpenCode); el encargo las daba por pendientes. Sin cambios; confirmar.
+- DEC-PT-RCM-01..04: registradas, confirmadas por el propietario en su último encargo; se conservan sin cambios.
 - Las 13 imágenes de OpenCode: binarios no adjuntos, auditoría de Gemini `BLOCKED_BINARIES_NOT_ATTACHED`; no se usa.

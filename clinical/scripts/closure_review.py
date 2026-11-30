@@ -86,3 +86,77 @@ def alerts_closure_report():
     return {"problems": problems, "references": len(refs), "already_in_alert_registry": sorted(set(refs) & registry_ids),
             "new_candidates": sorted(set(refs) - registry_ids), "kinds": kinds, "additional_alerts": [a["alert_id"] for a in extra],
             "coexistence_closed_ids": [c["id"] for c in closed], "coexistence_closed_not_in_repo": sorted(c["id"] for c in closed if c["id"] not in conflict_ids)}
+
+
+def discharge_for_treatment(profile_id, plan_digest, country_code=None):
+    """Review-only connection of the individualised discharge payload to a reviewed treatment version.
+
+    The payload is bound to the digest of the plan the physician reviewed; the emergency number follows the declared country and
+    is never guessed. It returns a document candidate, never a discharge decision: automatic_discharge_allowed stays False and an
+    inpatient-only profile returns its hand-over block marked not applicable. Nothing here is called by a route.
+    """
+    from intl_profile_case_resolvers import localize_emergency_text
+    matrix = _json(PACK / "individualized_discharge_matrix_11_profiles_v1.json")
+    row = next((r for r in matrix["profiles"] if r["profile_id"] == profile_id), None)
+    if row is None:
+        raise ValueError("unknown profile")
+    if not isinstance(plan_digest, str) or len(plan_digest) != 64 or any(c not in "0123456789abcdef" for c in plan_digest):
+        raise ValueError("plan_digest must be the lowercase sha256 of the reviewed plan")
+    payload = json.loads(localize_emergency_text(json.dumps(row["discharge_payload"], ensure_ascii=False), country_code))
+    return {"profile_id": profile_id, "bound_plan_digest": plan_digest, "country_code": country_code, "review_only": True,
+            "direct_ed_discharge_allowed": row["direct_ed_discharge_allowed"], "automatic_discharge_allowed": False,
+            "iv_to_home_promotion_allowed": False, "payload": payload, "physician_decides_discharge": True}
+
+
+# ---- contrast of the five additional alerts and the four closed coexistence rules with the repository canon (English text) ----
+_CANON_FILES = ("clinical/modules/*.md", "app/src/clinical-guides/*.json", "app/src/data/drugs.json")
+# Tokens are the product-specific facts each rule asserts. A rule is canon_backed only when every token is in the canon; otherwise
+# the evidence is the product label alone and the rule stays review-only (activation needs the canon sentence first).
+_ALERT_TOKENS = {
+    "ALR-SALBUTAMOL-BENZALKONIUM-HYPOKALEMIA": ("benzalkonium", "salbutamol", "hypokal", "lactic acidosis"),
+    "ALR-IPRATROPIUM-GLAUCOMA-AND-MONOTHERAPY": ("ipratropium", "glaucoma"),
+    "ALR-LEVOFLOXACIN-TENDON-EPILEPSY-RENAL-MYOCLONUS": ("levofloxacin", "tendon", "epilep", "myoclon"),
+    "ALR-METOPROLOL-BELOKEN-AMI-AND-DIGOXIN-EXCIPIENTS": ("metoprolol", "digoxin", "excipient", "sorbitol"),
+    "ALR-PREDNISONE-DIVISIBILITY-AND-PPT": ("prednisone", "scored", "divisib"),
+}
+_CONF_TOKENS = {"CONF-04-BRADYCARDIA-ISO-PLUS-ACS-ARRHYTHMIA": ("isoprenaline", "bradycardia", "arrhythmia"),
+                "CONF-08-GLOBAL-SUBSTANCE-DEDUPLICATION": ("deduplicat", "same active substance")}
+
+
+def _canon_texts():
+    import glob
+    texts = {}
+    for pattern in _CANON_FILES:
+        for path in glob.glob(str(ROOT.parent / pattern)):
+            texts[Path(path).name] = Path(path).read_text(encoding="utf-8", errors="ignore").lower()
+    return texts
+
+
+def canon_contrast():
+    texts = _canon_texts()
+
+    def where(token):
+        return sorted(name for name, text in texts.items() if token in text)
+
+    alerts = {}
+    for rule_id, tokens in _ALERT_TOKENS.items():
+        found = {token: where(token) for token in tokens}
+        same_file = set.intersection(*(set(v) for v in found.values())) if all(found.values()) else set()
+        # All the tokens must sit in one canonical file: the same words scattered over unrelated modules are not the rule.
+        alerts[rule_id] = {"tokens_missing_in_canon": [t for t, v in found.items() if not v], "files_with_all_tokens": sorted(same_file),
+                           "status": "canon_backed" if same_file else "label_evidence_only_not_canon_backed"}
+    coexistence = {}
+    registry = {r["conflict_id"]: r for r in _json(COEXISTENCE)["rules"]}
+    for rule_id in ("CONF-04-BRADYCARDIA-ISO-PLUS-ACS-ARRHYTHMIA", "CONF-05-DKA-HHS-INSULIN-PLUS-HYPOKALEMIA",
+                    "CONF-07-HYPERTENSIVE-IV-PLUS-BRADYCARDIA-OR-ASTHMA", "CONF-08-GLOBAL-SUBSTANCE-DEDUPLICATION"):
+        repo = registry[rule_id]["activation"]
+        entry = {"repository_activation": repo}
+        if rule_id in _CONF_TOKENS:
+            missing = [t for t in _CONF_TOKENS[rule_id] if not where(t)]
+            entry["tokens_missing_in_canon"] = missing
+            entry["status"] = "anchor_outside_repository" if rule_id.startswith("CONF-08") else (
+                "partially_in_canon_not_activated" if missing or repo == "isolated" else "canon_backed")
+        else:
+            entry["status"] = "already_active_in_repository"
+        coexistence[rule_id] = entry
+    return {"alerts": alerts, "coexistence": coexistence}

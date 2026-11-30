@@ -236,7 +236,8 @@ def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5):
         wanted = [t.strip() for t in str(profile.get("discharge_template_id", "")).split("+") if t.strip().startswith("disch-")]
         blockers = [UNIVERSAL_BLOCKER] + detect_defects(profile) + ["OWNER_DECISION_PENDING:" + d for d in entry.get("owner_questions_pending", [])]
         derived = derive(profile)
-        report.append({"profile_id": profile_id, "file": filename, "structural_problems": problems,
+        decision_issues = decision_field_issues(profile, entry.get("owner_questions_pending", []))
+        report.append({"profile_id": profile_id, "file": filename, "structural_problems": problems, "decision_field_issues": decision_issues,
                        "file_name_version_vs_declared": (filename.rsplit("_", 1)[-1][:-5], declared),
                        "intl03_core_pending": derived["core_pending"], "material_blockers": blockers,
                        "discharge_templates_missing_in_repo": [t for t in wanted if t not in known_templates],
@@ -244,3 +245,36 @@ def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5):
                        "remaining_external_gates_declared_by_profile": profile.get("remaining_external_gates", []),
                        "structurally_consistent": not problems, "ready_for_activation": False})
     return report
+
+
+PENDING_FOUR = ("DEC-SSTI-ABSCESS-ABX-01", "DEC-ASTHMA-MGSO4-OFFLABEL-01", "DEC-RENAL-TAMSULOSIN-OFFLABEL-01", "DEC-SYNCOPE-BRADY-THRESHOLD-01")
+LOCKED_SEVEN = ("DEC-ENOX-STEMI-75-RENAL-01", "DEC-CAP-DURATION-ATS2025-01", "DEC-PED-CROUP-DEXA-01", "DEC-COLCHICINE-EU-US-01",
+                "DEC-PED-CROUP-ADR-NEB-01", "DEC-CAP-LEVO-EU-US-01", "DEC-STEMI-TNK-HALFDOSE-75-01")
+
+
+def decision_field_issues(profile, expected_pending):
+    """Inconsistencies between the decision fields of one profile and the decisions the owner dossier says are pending for it.
+
+    The authority is the dossier (owner_questions_proposed): the profile files are kept byte for byte, so the disagreement is
+    reported for the author to fix; it is never silently resolved in either direction.
+    """
+    issues = []
+    declared = set(profile.get("pending_owner_medical_decisions", []))
+    blob = json.dumps(profile, ensure_ascii=False)
+    mentioned = {d for d in PENDING_FOUR if d in blob}
+    expected = set(expected_pending)
+    if declared != expected:
+        issues.append("PENDING_FIELD_DIFFERS_FROM_DOSSIER:" + ",".join(sorted(declared ^ expected)))
+    if mentioned - expected - declared:
+        issues.append("PENDING_DECISION_MENTIONED_BUT_NOT_THIS_PROFILE'S:" + ",".join(sorted(mentioned - expected - declared)))
+    if expected and profile.get("new_material_decisions_required") == []:
+        issues.append("NEW_MATERIAL_DECISIONS_FIELD_EMPTY_WHILE_DECISION_PENDING")
+    gates_text = " ".join(profile.get("remaining_external_gates", []))
+    for decision in expected:
+        if decision not in gates_text:
+            issues.append("REMAINING_GATES_DO_NOT_MENTION:" + decision)
+    open_fields = list(profile.get("pending_owner_medical_decisions", [])) + list(profile.get("new_material_decisions_required") or [])
+    for locked in LOCKED_SEVEN:
+        if any(locked in str(item) for item in open_fields):
+            issues.append("LOCKED_DECISION_LISTED_AS_OPEN:" + locked)
+    return issues

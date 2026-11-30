@@ -218,7 +218,7 @@ class Ssti(unittest.TestCase):
 class Isolation(unittest.TestCase):
     def test_no_runtime_script_imports_the_evaluators(self):
         for path in (ROOT / "scripts").glob("*.py"):
-            if path.name != "intl_profile_case_resolvers.py":
+            if path.name not in ("intl_profile_case_resolvers.py", "closure_review.py"):  # closure_review is review-only too
                 self.assertNotIn("intl_profile_case_resolvers", path.read_text(encoding="utf-8"), path.name)
         for path in (ROOT.parent / "tools").rglob("*.py"):
             self.assertNotIn("intl_profile_case_resolvers", path.read_text(encoding="utf-8"), str(path))
