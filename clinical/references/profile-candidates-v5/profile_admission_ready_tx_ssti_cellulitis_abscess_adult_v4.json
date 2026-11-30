@@ -390,7 +390,9 @@
       "verified_products": [
         "Flucloxacilina PT (`FLOXIL` 19-11-2021, cápsulas 04-03-2022, IV 29-06-2023: contra ictericia previa, HAGMA paracetamol, incompatible IV)",
         "Amox/Clav PT (`Pentafarma`/`Clavamox DT`)"
-      ]
+      ],
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_SECOND_LINE_GUARD",
+      "extrapolation_guard": "No extrapolar CIMA ES (Septrin Forte 48671, Dalacin 58783, Cefalexina 54302, Cloxacilina 55398) ni etiquetas FDA US a Portugal; cotrimoxazol, clindamicina y cefalexina PT permanecen bajo unverified_national_product_ids hasta verificación directa de RCM en Infomed."
     },
     "US": {
       "jurisdiction_label": "Estados Unidos (FDA DailyMed / IDSA 2014 / BMJ 2018)",

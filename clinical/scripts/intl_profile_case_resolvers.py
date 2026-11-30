@@ -118,17 +118,29 @@ def evaluate_syncope(inp):
     conf15 = (qtc is not None and qtc > 0.470) or (inp.get("hr_bpm") is not None and inp["hr_bpm"] < 50) \
         or inp.get("rhythm") == "atrial_fibrillation"
     hr = inp.get("hr_bpm")
-    if hr is not None and 40 <= hr < 50:
-        # The 40-49 bpm band is the open owner decision DEC-SYNCOPE-BRADY-THRESHOLD-01: direct discharge stays blocked (CONF-15 as
-        # written in the candidate) and no athlete or arrhythmic-history exemption is applied until the owner decides.
-        codes.append("BRADYCARDIA_40_49_OWNER_DECISION_PENDING")
-        out["athlete_exemption_applied"] = False
-    if hr is not None and hr < 40:
-        codes.append("BRADYCARDIA_BELOW_40_HARD_BLOCK")
+    brady_major = False
+    if (hr is not None and hr < 50) or inp.get("pauses_gt_3s") or inp.get("av_block_mobitz2_or_3"):
+        # Confirmed owner decision DEC-SYNCOPE-BRADY-THRESHOLD-01 (option A): stratified bradycardia rule.
+        from owner_decision_resolvers_20261130 import syncope_bradycardia
+        brady = syncope_bradycardia(hr, pauses_gt_3s=bool(inp.get("pauses_gt_3s")),
+                                    av_block_mobitz2_or_3=bool(inp.get("av_block_mobitz2_or_3")),
+                                    arrhythmic_history_suggestive=bool(inp.get("arrhythmic_history")),
+                                    advanced_age=bool(inp.get("advanced_age")), av_nodal_blocker=bool(inp.get("av_nodal_blocker")),
+                                    athlete_trained=bool(inp.get("athlete_trained")), unequivocal_vasovagal=bool(inp.get("typical_vasovagal")),
+                                    ecg_conduction_normal=bool(inp.get("ecg_normal")))
+        brady_major = brady["tier"] == "major_high_risk"
+        codes += brady["codes"]
+        out["bradycardia"] = brady
+        out["exemption_available"] = bool(brady.get("clinician_exemption_available", False))
+        if brady["direct_discharge_blocked"]:
+            blocks.append("DISCHARGE")
+        if brady["telemetry_required"]:
+            out["telemetry_required"] = True
     if conf15:
         codes.append("CONF-15")
         blocks += ["DISCHARGE", "QT_PROLONGING_DRUG", "AV_NODAL_BLOCKER_WITHOUT_ECG_DIAGNOSIS"]
-        out["telemetry_required"] = True
+        if (qtc is not None and qtc > 0.470) or inp.get("rhythm") == "atrial_fibrillation":
+            out["telemetry_required"] = True
     drug = inp.get("proposed_drug")
     if drug in QT_DRUGS and conf15:
         codes.append("INTER-QT-PROLONGING-STACK")
@@ -159,7 +171,7 @@ def evaluate_syncope(inp):
                 orders & {"routine_head_ct", "broad_lab_panel"}:
             codes.append("ROUTINE_HEAD_CT_AND_BROAD_LABS_NOT_BENEFICIAL")
             blocks += ["ORDER:" + name for name in sorted(orders & {"routine_head_ct", "broad_lab_panel"})]
-    if high_risk or conf15:
+    if high_risk or conf15 or brady_major:
         out["stratum"] = "high_risk"
     elif inp.get("prodrome") and inp.get("trigger") and inp.get("ecg_normal") and not inp.get("structural_hd"):
         out["stratum"] = "low_risk_reflex_or_orthostatic"
@@ -278,8 +290,26 @@ def evaluate_ssti(inp):
         codes += ["MARK_ERYTHEMA_BORDER", "ORAL_ANTI_STREPTOCOCCAL_MSSA_5_DAYS", "REVIEW_48H"]
     if inp.get("type") == "simple_fluctuant_abscess":
         out["stratum"] = "simple_abscess"
-        codes += ["INCISION_AND_DRAINAGE_MAIN_TREATMENT", "ANTIBIOTIC_AFTER_DRAINAGE_OWNER_DECISION_REQUIRED"]
-        out["antibiotic_after_drainage"] = "not_routine__shared_decision_state_pending_owner_adjudication"
+        from owner_decision_resolvers_20261130 import ssti_abscess_antibiotic
+        review = ssti_abscess_antibiotic(
+            drained=inp.get("drained") is True,
+            surrounding_cellulitis=inp.get("surrounding_cellulitis", inp.get("extensive_cellulitis")),
+            comorbidity=inp.get("comorbidity"), relevant_size=inp.get("relevant_size"),
+            high_local_camrsa=inp.get("high_local_camrsa"),
+            informed_patient_preference=inp.get("informed_patient_preference"),
+            systemic_signs=inp.get("systemic_signs"),
+            immunosuppressed=inp.get("immunosuppressed", inp.get("immunocompromised")),
+            multiple_or_failure=inp.get("multiple_or_failure"), crcl_ml_min=crcl,
+            sulfonamide_allergy=inp.get("sulfonamide_allergy"), pregnant=inp.get("pregnant"),
+            lactating=inp.get("lactating"), age_years=inp.get("age_years"),
+            on_retinoids=inp.get("on_retinoids"), proposed_drug=inp.get("proposed_drug"),
+        )
+        out["abscess_review"] = review
+        codes += ["INCISION_AND_DRAINAGE_MAIN_TREATMENT", "ANTIBIOTIC_AFTER_DRAINAGE_NOT_ROUTINE_CONDITIONAL"]
+        out["antibiotic_after_drainage"] = review["antibiotic_decision"]
+        if "CEPHALOSPORIN_NEVER" in review["blocks"]:
+            codes.append("CEPHALOSPORIN_NEVER_AS_ADJUNCT")
+            blocks.append("DRUG:" + inp["proposed_drug"])
     if inp.get("selected_jurisdiction") == "US":
         blocks.append("DRUG:flucloxacillin")
         codes.append("US_ADAPTER_FLUCLOXACILLIN_NOT_MARKETED")

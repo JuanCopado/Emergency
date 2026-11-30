@@ -20,7 +20,7 @@ def _json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def discharge_matrix_report():
+def discharge_matrix_report(directory=CANDIDATES_V5, files=CANDIDATE_FILES_V5):
     matrix = _json(PACK / "individualized_discharge_matrix_11_profiles_v1.json")
     problems = []
     inv = matrix["global_invariants"]
@@ -29,15 +29,15 @@ def discharge_matrix_report():
     if matrix.get("runtime_allowed_in_pr152") is not False:
         problems.append("RUNTIME_FLAG_NOT_FALSE")
     rows = {row["profile_id"]: row for row in matrix["profiles"]}
-    expected = {pid for pid, _ in CANDIDATE_FILES_V5}
+    expected = {pid for pid, _ in files}
     if set(rows) != expected:
         problems.append("PROFILE_SET_MISMATCH")
     per_profile = []
-    for pid, filename in CANDIDATE_FILES_V5:
+    for pid, filename in files:
         row = rows.get(pid)
         if row is None:
             continue
-        profile = _json(CANDIDATES_V5 / filename)
+        profile = _json(Path(directory) / filename)
         item = {"profile_id": pid, "outpatient": row["direct_ed_discharge_allowed"], "problems": []}
         if row.get("profile_file") != filename:
             item["problems"].append("MATRIX_POINTS_TO_ANOTHER_PROFILE_VERSION")

@@ -1,0 +1,95 @@
+{
+  "schema": "emergency.intl06-6-residual-adapters-closure.e1cd4d8a.v1",
+  "generated_utc": "2026-11-30T15:25:00Z",
+  "pr_reference": "PR154 / e1cd4d8a (CI 22/22 PASS)",
+  "extends": "intl06_21_national_adapters_closure_25c6fa52.json",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "last_checked_modified": false,
+  "unattached_repo_files_audit": [
+    {
+      "path": "clinical/qa/INTL06_CLOSURE_RECEIPT_20261130.md",
+      "status": "PENDING_FILE_ATTACHMENT",
+      "note": "No adjunto en el prompt ni presente en Drive; cierre estructurado ejecutado conforme a los 6 adaptadores enumerados en el encargo y a profile_integration_readiness.py."
+    },
+    {
+      "path": "clinical/scripts/intl03_layers.py",
+      "status": "PENDING_FILE_ATTACHMENT",
+      "note": "No adjunto en el prompt ni presente en Drive; contrastado mediante su contrato de invocación en clinical/scripts/profile_integration_readiness.py (derive(profile))."
+    }
+  ],
+  "total_residual_items": 6,
+  "resolved_residual_count": 6,
+  "unverified_products_reclassified_as_verified": 0,
+  "items": [
+    {
+      "id": "INTL06-RES-01",
+      "profile_id": "tx-pulmonary-embolism-dvt-adult",
+      "jurisdiction": "ES",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT_WITH_STOCK_GUARD",
+      "primary_sources": [
+        "AEMPS CIMA 59494 (Actilyse 10/20/50 mg, rev. Abr 2026)",
+        "AEMPS CIMA 62472 (Clexane, rev. Feb 2022)",
+        "EMA EPAR Inhixa (EU/1/16/1132, act. 16/07/2026), Arixtra, Eliquis (act. 10/04/2026), Rivaroxaban (act. 06/11/2026)"
+      ],
+      "extrapolation_guard": "No extrapolar etiquetas FDA US (Activase/Lovenox/Eliquis/Xarelto) ni presentaciones PT a España; verificar concentración comercial de heparina sódica (1 % [1.000 UI/mL] vs. 5 % [5.000 UI/mL]) en stock hospitalario sin asumir product_id comercial único."
+    },
+    {
+      "id": "INTL06-RES-02",
+      "profile_id": "tx-pulmonary-embolism-dvt-adult",
+      "jurisdiction": "PT",
+      "contract_status": "VERIFIED_PT_PRODUCT_CONTRACT_WITH_NON_EMA_BRAND_GUARD",
+      "primary_sources": [
+        "INFARMED Infomed d0f741a5 — Actilyse 10/20/50 mg RCM (§10 24-06-2026, AIMs 2275881/8734301/8734319)",
+        "INFARMED PT — Heparina Sódica 25.000 U.I./5 mL (5 %) solução injetável (rev. 14-07-2014)",
+        "EMA EPAR Inhixa, Arixtra, Eliquis, Rivaroxaban (centralizados válidos en PT)"
+      ],
+      "extrapolation_guard": "No extrapolar CIMA ES (Clexane 62472) ni etiquetas FDA US a Portugal; marcas nacionales PT no centralizadas de HBPM sin PDF directo en Infomed no se reclasifican como verificadas."
+    },
+    {
+      "id": "INTL06-RES-03",
+      "profile_id": "tx-syncope-ed-adult",
+      "jurisdiction": "ES",
+      "contract_status": "VERIFIED_ES_LEGAL_DRIVING_CONTRACT",
+      "primary_sources": [
+        "España: Real Decreto 818/2009 Anexo IV modificado por Orden PRA/375/2018 (BOE-A-2018-4958, epígrafe 4) y Guía DGT 2018"
+      ],
+      "extrapolation_guard": "Normativa de aptitud psicofísica exclusiva de España; no extrapolar plazos DGT (6 meses sin recurrencias en supuesto regulado Grupo 1) a Portugal (IMT DL 151/2017), EE. UU. (DMV/FMCSA) ni Reino Unido (DVLA)."
+    },
+    {
+      "id": "INTL06-RES-04",
+      "profile_id": "tx-syncope-ed-adult",
+      "jurisdiction": "PT",
+      "contract_status": "VERIFIED_PT_LEGAL_DRIVING_CONTRACT",
+      "primary_sources": [
+        "Portugal: Decreto-Lei n.º 138/2012 Anexo V modificado por Decreto-Lei n.º 151/2017 (Directiva 2016/1106/UE, §§4.1.1, 4.1.3 y 4.2.5)"
+      ],
+      "extrapolation_guard": "Normativa de aptitud exclusiva de Portugal; no extrapolar el plazo de 6 meses de DGT España ni criterios DVLA/FMCSA, ni inferir plazos en meses no establecidos literalmente en el articulado legal portugués."
+    },
+    {
+      "id": "INTL06-RES-05",
+      "profile_id": "tx-syncope-ed-adult",
+      "jurisdiction": "US",
+      "contract_status": "VERIFIED_US_REFERENCE_DRIVING_CONTRACT",
+      "primary_sources": [
+        "2017 ACC/AHA/HRS Guideline for Syncope (Circulation 2017;136:e60-e122, Table 38, doi:10.1161/CIR.0000000000000499)",
+        "FMCSA 49 CFR § 391.41(b)(4) & ACEP CEDR Measure ACEP 60"
+      ],
+      "extrapolation_guard": "En EE. UU. no existe plazo federal único para conductores privados (varía según DMV estatal; transporte comercial interestatal sujeto a FMCSA 49 CFR § 391.41); no extrapolar plazos de DGT España ni IMT Portugal."
+    },
+    {
+      "id": "INTL06-RES-06",
+      "profile_id": "tx-ssti-cellulitis-abscess-adult",
+      "jurisdiction": "PT",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_SECOND_LINE_GUARD",
+      "primary_sources": [
+        "INFARMED PT — Flucloxacilina (FLOXIL 19-11-2021, cápsulas 500 mg 04-03-2022, inyectable 500 mg 29-06-2023)",
+        "INFARMED PT — Amoxicilina + Ácido Clavulânico Pentafarma 875/125 mg (16-07-2021) y Clavamox DT Bial (06/2025)"
+      ],
+      "extrapolation_guard": "No extrapolar CIMA ES (Septrin Forte 48671, Dalacin 58783, Cefalexina 54302, Cloxacilina 55398) ni etiquetas FDA US a Portugal; cotrimoxazol, clindamicina y cefalexina PT permanecen bajo unverified_national_product_ids hasta verificación directa de RCM en Infomed."
+    }
+  ]
+}

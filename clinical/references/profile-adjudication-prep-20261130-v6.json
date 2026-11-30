@@ -16,7 +16,12 @@
       "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
-      "intl06_national_adapters_closed": true
+      "intl06_national_adapters_closed": true,
+      "owner_decisions_confirmed_incorporated": [
+        "DEC-ASTHMA-MGSO4-OFFLABEL-01"
+      ],
+      "intl06_remaining_findings": [],
+      "intl06_residual_6_closed": false
     },
     {
       "profile_id": "tx-atrial-fibrillation-rvr-adult",
@@ -25,7 +30,10 @@
       "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
-      "intl06_national_adapters_closed": true
+      "intl06_national_adapters_closed": true,
+      "owner_decisions_confirmed_incorporated": [],
+      "intl06_remaining_findings": [],
+      "intl06_residual_6_closed": false
     },
     {
       "profile_id": "tx-cap-adult",
@@ -34,7 +42,10 @@
       "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
-      "intl06_national_adapters_closed": true
+      "intl06_national_adapters_closed": true,
+      "owner_decisions_confirmed_incorporated": [],
+      "intl06_remaining_findings": [],
+      "intl06_residual_6_closed": false
     },
     {
       "profile_id": "tx-copd-exacerbation-adult",
@@ -43,7 +54,10 @@
       "profile_version_declared": "v2",
       "owner_questions_pending": [],
       "ready_for_activation": false,
-      "intl06_national_adapters_closed": true
+      "intl06_national_adapters_closed": true,
+      "owner_decisions_confirmed_incorporated": [],
+      "intl06_remaining_findings": [],
+      "intl06_residual_6_closed": false
     },
     {
       "profile_id": "tx-eap-acute-pulmonary-edema-adult",
@@ -52,7 +66,10 @@
       "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
-      "intl06_national_adapters_closed": true
+      "intl06_national_adapters_closed": true,
+      "owner_decisions_confirmed_incorporated": [],
+      "intl06_remaining_findings": [],
+      "intl06_residual_6_closed": false
     },
     {
       "profile_id": "tx-pediatric-croup",
@@ -61,16 +78,22 @@
       "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
-      "intl06_national_adapters_closed": true
+      "intl06_national_adapters_closed": true,
+      "owner_decisions_confirmed_incorporated": [],
+      "intl06_remaining_findings": [],
+      "intl06_residual_6_closed": false
     },
     {
       "profile_id": "tx-pulmonary-embolism-dvt-adult",
       "file": "profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v4.json",
-      "sha256": "a692b1eb575552dde61d71e8cc0d2dfe99955783da12fd6b4c885ac4ad3f96d7",
+      "sha256": "c608227e24866439024f55ce71929e997458ad73913f3b7cd13c7047995cbf65",
       "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
-      "intl06_national_adapters_closed": true
+      "intl06_national_adapters_closed": true,
+      "owner_decisions_confirmed_incorporated": [],
+      "intl06_remaining_findings": [],
+      "intl06_residual_6_closed": true
     },
     {
       "profile_id": "tx-renal-colic-and-uti-adult",
@@ -79,16 +102,26 @@
       "profile_version_declared": "v5",
       "owner_questions_pending": [],
       "ready_for_activation": false,
-      "intl06_national_adapters_closed": true
+      "intl06_national_adapters_closed": true,
+      "owner_decisions_confirmed_incorporated": [
+        "DEC-RENAL-TAMSULOSIN-OFFLABEL-01"
+      ],
+      "intl06_remaining_findings": [],
+      "intl06_residual_6_closed": false
     },
     {
       "profile_id": "tx-ssti-cellulitis-abscess-adult",
       "file": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v4.json",
-      "sha256": "a5ad4251eaa6ed6af3c5327a30f84e1fcabc43b67b5f93ac9ac100370b1e2850",
+      "sha256": "fa0a0dcd83adcc2c92052cf91e34bf848b1789124fe12438b8be36a47762ba4c",
       "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
-      "intl06_national_adapters_closed": true
+      "intl06_national_adapters_closed": true,
+      "owner_decisions_confirmed_incorporated": [
+        "DEC-SSTI-ABSCESS-ABX-01"
+      ],
+      "intl06_remaining_findings": [],
+      "intl06_residual_6_closed": true
     },
     {
       "profile_id": "tx-stemi-acute-phase-adult",
@@ -97,16 +130,24 @@
       "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
-      "intl06_national_adapters_closed": true
+      "intl06_national_adapters_closed": true,
+      "owner_decisions_confirmed_incorporated": [],
+      "intl06_remaining_findings": [],
+      "intl06_residual_6_closed": false
     },
     {
       "profile_id": "tx-syncope-ed-adult",
       "file": "profile_admission_ready_tx_syncope_ed_adult_v4.json",
-      "sha256": "e4daccc45e5a7ec09df973522939c7bded8dfd35a57f359525e745dcd38254cf",
+      "sha256": "4f9743a492d8a726dd61c10070d00c3eea59108140cf1b7fae643214f6b85677",
       "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
-      "intl06_national_adapters_closed": true
+      "intl06_national_adapters_closed": true,
+      "owner_decisions_confirmed_incorporated": [
+        "DEC-SYNCOPE-BRADY-THRESHOLD-01"
+      ],
+      "intl06_remaining_findings": [],
+      "intl06_residual_6_closed": true
     }
   ],
   "owner_questions_proposed": [
@@ -157,6 +198,45 @@
     "ci_status": "21/21 PASS",
     "closed_items_count": 21,
     "closure_artifact": "closure-pack-20261130/intl06_21_national_adapters_closure_25c6fa52.json",
+    "runtime_enabled": false,
+    "clinical_status": "CLINICALLY_PENDING",
+    "release_status": "NO_GO_CLINICAL_RELEASE"
+  },
+  "owner_decisions_confirmed_20261130": [
+    {
+      "id": "DEC-SSTI-ABSCESS-ABX-01",
+      "profile_id": "tx-ssti-cellulitis-abscess-adult",
+      "approved_option": "OPTION_A_RECOMMENDED",
+      "source": "closure-pack-20261130/owner_11_decisions_locked_7bb4924a_20261130_v2.json",
+      "provenance_note": "Confirmación consignada en el fichero aportado por el propietario (Gemini, 2026-11-30T11:44Z): «si A las recomendadas». La sesión no vio el mensaje literal."
+    },
+    {
+      "id": "DEC-ASTHMA-MGSO4-OFFLABEL-01",
+      "profile_id": "tx-acute-asthma-exacerbation-adult",
+      "approved_option": "OPTION_A_RECOMMENDED",
+      "source": "closure-pack-20261130/owner_11_decisions_locked_7bb4924a_20261130_v2.json",
+      "provenance_note": "Confirmación consignada en el fichero aportado por el propietario (Gemini, 2026-11-30T11:44Z): «si A las recomendadas». La sesión no vio el mensaje literal."
+    },
+    {
+      "id": "DEC-RENAL-TAMSULOSIN-OFFLABEL-01",
+      "profile_id": "tx-renal-colic-and-uti-adult",
+      "approved_option": "OPTION_A_RECOMMENDED",
+      "source": "closure-pack-20261130/owner_11_decisions_locked_7bb4924a_20261130_v2.json",
+      "provenance_note": "Confirmación consignada en el fichero aportado por el propietario (Gemini, 2026-11-30T11:44Z): «si A las recomendadas». La sesión no vio el mensaje literal."
+    },
+    {
+      "id": "DEC-SYNCOPE-BRADY-THRESHOLD-01",
+      "profile_id": "tx-syncope-ed-adult",
+      "approved_option": "OPTION_A_RECOMMENDED",
+      "source": "closure-pack-20261130/owner_11_decisions_locked_7bb4924a_20261130_v2.json",
+      "provenance_note": "Confirmación consignada en el fichero aportado por el propietario (Gemini, 2026-11-30T11:44Z): «si A las recomendadas». La sesión no vio el mensaje literal."
+    }
+  ],
+  "intl06_residual_closure_reference": {
+    "closure_id": "INTL-06-RESIDUAL-6",
+    "pr_reference": "PR154 / e1cd4d8a (CI 22/22 PASS)",
+    "closed_residual_items_count": 6,
+    "closure_artifact": "closure-pack-20261130/intl06_6_residual_adapters_closure_e1cd4d8a.json",
     "runtime_enabled": false,
     "clinical_status": "CLINICALLY_PENDING",
     "release_status": "NO_GO_CLINICAL_RELEASE"

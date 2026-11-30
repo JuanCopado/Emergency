@@ -1,3 +1,7 @@
+> Actualización posterior 30/11: seis adaptadores INTL-06 incorporados; el validador INTL-01–07 actual da cero hallazgos estructurales, pero los bloqueos clínicos de este documento y los [límites del cierre residual](../../clinical/qa/INTL06_RESIDUAL_RECEIPT_20261130.md) permanecen.
+
+> Actualización 30/11: el candidato de consolidación PR152–154 conserva este corte histórico y usa el índice v6 de PR154 y los perfiles vigentes en `profile-candidates-v5/`. Seis hallazgos INTL-06 permanecen fuera de las 21 correcciones enumeradas. [Recibo](../../clinical/qa/PR152_154_CONSOLIDATION_20261130.md).
+
 # Adjudicación individual de los 11 perfiles — 2026-11-30 (v2, cierre científico)
 
 Estado: CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE. Ningún perfil activado. Versiones más recientes en `clinical/references/profile-candidates-v5/` (byte a byte, hash verificado contra el manifiesto del paquete); datos en `profile-adjudication-prep-20261130-v5.json`. Los bloqueos se calculan desde el contenido de cada perfil (`profile_integration_readiness.assess_v5`), no se escriben a mano. Todo el paquete es autorrevisión de Gemini, no validación clínica independiente.
