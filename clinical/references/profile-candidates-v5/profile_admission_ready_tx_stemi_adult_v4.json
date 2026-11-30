@@ -511,15 +511,26 @@
     },
     "PT": {
       "jurisdiction_label": "Portugal (INFARMED Infomed + EMA centralizado)",
+      "contract_status": "VERIFIED_PT_PRODUCT_CONTRACT",
       "verified_products": [
-        "Actilyse `10/20/50 mg` (`Infomed d0f741a5`, §10 `24-06-2026`, AIMs `2275881`/`8734301`/`8734319`: 0 gentamicina; polisorbato 80; frascos 2 mg prohibidos; §6.2 incompatible dextrosa y mezclar con heparina mismo catéter; §4.3 contra AVK `INR > 1,3`)",
-        "Inhixa / Metalyse / Efient / Brilique / Plavix (centralizados EMA válidos en PT)"
+        "Acetilsalicilato de Lisina Labesfal `900 mg` pó e solvente para solução injetável (INFARMED PT: `900 mg` sal = **`500 mg` AAS** en `5 mL` API = `100 mg AAS/mL` -> extraer **`0,75–2,5 mL`** para `75–250 mg AAS` IV; advertencia concentración `Aspegic 1000` Opella `1800 mg/5 mL` = `1000 mg AAS/5 mL`)",
+        "Heparina Sódica `25.000 U.I./5 mL (5.000 U.I./mL, 5 %)` solução injetável INFARMED (rev. `14-07-2014`: `10 mg/mL` alcohol bencílico, `< 23 mg Na+/5 mL`; distinguir estrictamente de viales `1.000 U.I./mL (1 %)` — peligro `5×`)",
+        "Actilyse `10/20/50 mg` (`Infomed d0f741a5`, §10 `24-06-2026`, AIMs `2275881`/`8734301`/`8734319`: `0` gentamicina; polisorbato 80; frascos `2 mg` prohibidos; §6.2 incompatible dextrosa y mezclar con heparina mismo catéter; §4.3 contra AVK `INR > 1,3`)",
+        "Inhixa / Metalyse (`DEC-STEMI-TNK-HALFDOSE-75-01`) / Efient / Brilique / Plavix (centralizados EMA válidos en PT; `DEC-ENOX-STEMI-75-RENAL-01` conservada)"
       ],
-      "pending_national_product_ids": "Presentación nacional exacta de AAS IV y heparina sódica PT sujeta a verificación local de stock (`not_evaluable` sin extrapolar `Inyesprin` ES)."
+      "extrapolation_guard": "No extrapolar marca `Inyesprin` ES a PT."
     },
     "US": {
-      "jurisdiction_label": "Estados Unidos (FDA / ACC-AHA 2025)",
-      "availability_and_dosing_notes": "AAS IV no comercializado de rutina en EE. UU. (oral masticado `162–325 mg` o rectal); TNKase/Activase/Lovenox requieren verificación de etiqueta FDA si se enlaza `product_id` US."
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / 2025 ACC-AHA ACS)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Aspirin chewable `81 mg` (`2–4` tabs = `162–325 mg` chewed) / rectal suppository `300 mg` (`aspirin_iv_us_status: \"NOT_MARKETED_IN_US\"`)",
+        "TNKase `50 mg` kit (Genentech `BLA 103909`: `30–50 mg` weight-tiered; `DEC-STEMI-TNK-HALFDOSE-75-01` 50% `15–25 mg` in `>= 75 y` carries explicit label discrepancy banner)",
+        "Activase `50 mg / 100 mg` (Genentech `BLA 103172`: accelerated 90-min regimen `15 mg` + `0.75 mg/kg` over 30 min max `50 mg` + `0.5 mg/kg` over 60 min max `35 mg`, max `100 mg`)",
+        "Lovenox (Sanofi `NDA 020164` — `DEC-ENOX-STEMI-75-RENAL-01`: `1 mg/kg SC q24h` without IV bolus in `>= 75 y` and `CrCl 15–29 mL/min`) & Heparin Sodium Injection `1,000 / 5,000 / 10,000 USP units/mL`",
+        "Plavix (`NDA 020839`), Brilinta (`NDA 022433`), Effient (`NDA 022307`)"
+      ],
+      "extrapolation_guard": "No extrapolar `Inyesprin` / `Acetilsalicilato de Lisina` IV a US."
     },
     "UK_REFERENCE": {
       "jurisdiction_label": "Reino Unido (NICE NG185 — consulta de referencia)",

@@ -12,90 +12,101 @@
     {
       "profile_id": "tx-acute-asthma-exacerbation-adult",
       "file": "profile_admission_ready_tx_acute_asthma_adult_v3.json",
-      "sha256": "711d11066b0c3f36c419805abc8cea50a1a0676bb7a4b1a5a94d18a9970662e8",
+      "sha256": "729a7d2959dd18ca066ec2622dcf5c42858489422df06399e7f395cee186164d",
       "profile_version_declared": "v3",
       "owner_questions_pending": [],
-      "ready_for_activation": false
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true
     },
     {
       "profile_id": "tx-atrial-fibrillation-rvr-adult",
       "file": "profile_admission_ready_tx_atrial_fibrillation_rvr_adult_v3.json",
-      "sha256": "4b51c4183abae8490db527015b185d070caeb0bcc882807344d11353b723a0a5",
+      "sha256": "04471bd07e47338aea3d1a2b5d104d0d18648be4a359bcfa245a824e095e9b49",
       "profile_version_declared": "v3",
       "owner_questions_pending": [],
-      "ready_for_activation": false
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true
     },
     {
       "profile_id": "tx-cap-adult",
       "file": "profile_admission_ready_tx_cap_adult_v4.json",
-      "sha256": "2ca650716ebeb5223e1696dbb05e3360a800b301cd27dbe3b3215cba71ce835c",
+      "sha256": "eb0ad48598b3c491d42c5e00371cdeffbf812ed80c628737bde7e2df83481a78",
       "profile_version_declared": "v4",
       "owner_questions_pending": [],
-      "ready_for_activation": false
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true
     },
     {
       "profile_id": "tx-copd-exacerbation-adult",
       "file": "profile_admission_ready_tx_copd_exacerbation_adult_v2.json",
-      "sha256": "3ab27045e6ddd432169e3c13702682a3d94cc88005747570f6f592d92a8b657f",
+      "sha256": "240706d5c05d11edaaff62ec9af7c450d1bc235b3c954f688039f135c4a0f98f",
       "profile_version_declared": "v2",
       "owner_questions_pending": [],
-      "ready_for_activation": false
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true
     },
     {
       "profile_id": "tx-eap-acute-pulmonary-edema-adult",
       "file": "profile_admission_ready_tx_eap_adult_v3.json",
-      "sha256": "a4310bdbe1ce9b7bdfedbd78e5aa1002779273e1eb3b61210a183e1181ef5820",
+      "sha256": "7eb9f36f1710711a264d0b500b06ef1c107e708f7db967a41813952531f651fc",
       "profile_version_declared": "v3",
       "owner_questions_pending": [],
-      "ready_for_activation": false
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true
     },
     {
       "profile_id": "tx-pediatric-croup",
       "file": "profile_admission_ready_tx_pediatric_croup_v3.json",
-      "sha256": "fe5747443974145b03bb70f11bbd09121de71fbe1c26453e015501e341796b65",
+      "sha256": "2064c59a8b323eaafb28c7c1447789f0187fb4418e6f82115355295ae9f43c4d",
       "profile_version_declared": "v3",
       "owner_questions_pending": [],
-      "ready_for_activation": false
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true
     },
     {
       "profile_id": "tx-pulmonary-embolism-dvt-adult",
       "file": "profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v4.json",
-      "sha256": "206a3841a59d24161cd9cdcde4c121fa390cb9ff3b54986a24ccf25b73a0e4fd",
+      "sha256": "a692b1eb575552dde61d71e8cc0d2dfe99955783da12fd6b4c885ac4ad3f96d7",
       "profile_version_declared": "v3",
       "owner_questions_pending": [],
-      "ready_for_activation": false
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true
     },
     {
       "profile_id": "tx-renal-colic-and-uti-adult",
       "file": "profile_admission_ready_tx_renal_colic_uti_adult_v5.json",
-      "sha256": "181bfb0fccca64f18cbd5a9033bd6348e2024a225753d9032323f0988888c039",
+      "sha256": "04d87810cbc5fbbae7c112873f0c5cd1aea8e14dee4d894ae125eb6c01fe9c75",
       "profile_version_declared": "v5",
       "owner_questions_pending": [],
-      "ready_for_activation": false
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true
     },
     {
       "profile_id": "tx-ssti-cellulitis-abscess-adult",
       "file": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v4.json",
-      "sha256": "5d9af9398be00c81529d3691d718d052b8ed86a0a08cdd6df126b0222500daaf",
+      "sha256": "a5ad4251eaa6ed6af3c5327a30f84e1fcabc43b67b5f93ac9ac100370b1e2850",
       "profile_version_declared": "v4",
       "owner_questions_pending": [],
-      "ready_for_activation": false
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true
     },
     {
       "profile_id": "tx-stemi-acute-phase-adult",
       "file": "profile_admission_ready_tx_stemi_adult_v4.json",
-      "sha256": "c7990f0547c27ba7df72c8103afc89ce299d3aaf92fcceffc68478530abfc1a2",
+      "sha256": "42c287178c02b06daf4fa7d9787b2b88781f5a3dd4d47ac864b5906ca411795b",
       "profile_version_declared": "v4",
       "owner_questions_pending": [],
-      "ready_for_activation": false
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true
     },
     {
       "profile_id": "tx-syncope-ed-adult",
       "file": "profile_admission_ready_tx_syncope_ed_adult_v4.json",
-      "sha256": "138cef5d1b1edb1903031aaa3604f49383cd9d38ba330519bb65762e79a7d64f",
+      "sha256": "e4daccc45e5a7ec09df973522939c7bded8dfd35a57f359525e745dcd38254cf",
       "profile_version_declared": "v4",
       "owner_questions_pending": [],
-      "ready_for_activation": false
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true
     }
   ],
   "owner_questions_proposed": [
@@ -139,5 +150,15 @@
   "not_changed": {
     "owner_decisions_confirmed": 11,
     "pt_rcm_decisions": "Límites de producto y RCM conservados según el expediente; no se infiere autorización de runtime."
+  },
+  "intl06_closure_reference": {
+    "closure_id": "INTL-06",
+    "pr_reference": "PR153 / 25c6fa52118e05097bd29d367379eb629463ac5f",
+    "ci_status": "21/21 PASS",
+    "closed_items_count": 21,
+    "closure_artifact": "closure-pack-20261130/intl06_21_national_adapters_closure_25c6fa52.json",
+    "runtime_enabled": false,
+    "clinical_status": "CLINICALLY_PENDING",
+    "release_status": "NO_GO_CLINICAL_RELEASE"
   }
 }

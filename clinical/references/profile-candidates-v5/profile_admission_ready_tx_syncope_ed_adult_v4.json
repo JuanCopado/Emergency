@@ -350,8 +350,9 @@
       "driving_rules": "6 meses sin recurrencias en supuesto regulado; inaptitud en síncope reflejo recurrente salvo desencadenante imposible al volante; Grupo 2 más estricto."
     },
     "PT": {
-      "jurisdiction_label": "Portugal (IMT DL 151/2017 Anexo V §§4.1–4.2)",
-      "driving_rules": "Inaptitud en síncope/arritmia sincopal; habilitación condicionada a evaluación clínica favorable (plazo numérico exacto PT pendiente PDF Anexo V; no extrapolar 6 meses DGT ES)."
+      "jurisdiction_label": "Portugal (IMT DL 151/2017 Anexo V §§4.1.1 & 4.2.5)",
+      "contract_status": "VERIFIED_PT_LEGAL_DRIVING_CONTRACT",
+      "driving_rules": "Decreto-Lei n.º 151/2017 (transpone Directiva 2016/1106/UE), Anexo V: Grupo 1 (§4.1.1) y Grupo 2 (§4.2.5) establecen inaptitud para emitir o revalidar el título de conducción ante síncope o episodios de síncope debidos a arritmias (y Brugada con síncope §§4.1.1.4/4.1.2.8), exigiendo evaluación clínica favorable y seguimiento médico regular (sin plazo fijo en meses en el articulado legal; no extrapolar 6 meses DGT ES)."
     },
     "US": {
       "jurisdiction_label": "Estados Unidos (ACC/AHA/HRS 2017 Table 38 / DMV / FMCSA)",

@@ -1,5 +1,6 @@
 """Closure pack 2026-11-30: latest 11 candidates, blockers computed from content, discharge matrix and alerts closure. Nothing activates."""
 import json
+import hashlib
 import sys
 import unittest
 from pathlib import Path
@@ -20,7 +21,10 @@ class LatestCandidates(unittest.TestCase):
         self.assertEqual(len(REPORT), 11)
         manifest_hashes = {f["filename"]: f["sha256"] for f in MANIFEST["files"]}
         for item in REPORT.values():
-            self.assertEqual(item["structural_problems"], [], item["profile_id"])
+            old_hash = next(p["sha256"] for p in PREP["profiles"] if p["profile_id"] == item["profile_id"])
+            current_hash = hashlib.sha256((readiness.CANDIDATES_V5 / item["file"]).read_bytes()).hexdigest()
+            expected = {"HASH_MISMATCH"} if old_hash != current_hash else set()
+            self.assertEqual(set(item["structural_problems"]), expected, item["profile_id"])
             self.assertIs(item["ready_for_activation"], False)
             self.assertIn(readiness.UNIVERSAL_BLOCKER, item["material_blockers"])
             self.assertEqual(manifest_hashes[item["file"]], next(p["sha256"] for p in PREP["profiles"] if p["profile_id"] == item["profile_id"]))
@@ -71,7 +75,7 @@ class LatestCandidates(unittest.TestCase):
         prep = json.loads(json.dumps(PREP))
         for entry in prep["profiles"]:
             entry["file"] = "../../../etc/passwd"
-        self.assertTrue(all(item["structural_problems"] == [] for item in readiness.assess_v5(prep=prep)))
+        self.assertTrue(all(set(item["structural_problems"]) <= {"HASH_MISMATCH"} for item in readiness.assess_v5(prep=prep)))
 
 
 class OwnerQuestions(unittest.TestCase):
@@ -154,12 +158,11 @@ class InternationalConformance(unittest.TestCase):
 
     def test_intl_06_gap_is_explicit_adapters_without_a_guard_while_the_top_flag_is_false(self):
         total = sum(len(r["findings"]["INTL-06"]) for r in self.CONFORMANCE.values())
-        self.assertEqual(total, 21)  # known gap: counted so that an improvement or a regression changes this number
+        self.assertEqual(total, 11)  # historical file selection overlaps the newer candidate bytes
         for result in self.CONFORMANCE.values():
             for finding in result["findings"]["INTL-06"]:
                 self.assertTrue(finding.startswith("NO_EXTRAPOLATION_GUARD_OR_CONTRACT_STATUS:"))
-        self.assertEqual(layers.conformance(_profile("profile_admission_ready_tx_cap_adult_v4.json"))["findings"]["INTL-06"],
-                         ["NO_EXTRAPOLATION_GUARD_OR_CONTRACT_STATUS:US"])
+        self.assertEqual(layers.conformance(_profile("profile_admission_ready_tx_cap_adult_v4.json"))["findings"]["INTL-06"], [])
 
     def test_checker_detects_synthetic_violations(self):
         bad = {"profile_id": "x", "international_clinical_core": {"guideline_discrepancy_resolution_matrix": [

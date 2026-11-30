@@ -589,16 +589,26 @@
     },
     "PT": {
       "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_PRODUCT_CONTRACT",
       "verified_products": [
-        "Amox/Clav 875/125 mg (`Pentafarma`/`Clavamox DT`)",
-        "Levofloxacino 500 mg (`DEC-CAP-LEVO-EU-US-01`: no existe 750 mg; tabla renal armonizada UE)"
+        "Amoxicilina toLife `1000 mg` comprimidos dispersíveis & Amoxicilina Generis `1000 mg` comprimidos revestidos (INFARMED Infomed: `1 g VO c/8 h`; dispersível contiene **aspartamo** -> precaución fenilcetonuria; ajuste renal `CrCl 10–30 mL/min`: máx `500 mg c/12 h`, `< 10 mL/min`: máx `500 mg/24 h`)",
+        "Amoxicilina + Ácido Clavulânico Pentafarma `875/125 mg` (`16-07-2021`) & Clavamox DT Bial (`06/2025`) (`12/12 h` al inicio de comida)",
+        "Vibramicina `100 mg` comprimidos dispersíveis (Pfizer PT: `106,045 mg` monohidrato = `100 mg` doxiciclina base) & Actidox `100 mg` comprimidos (Bailleul PT: laca `E104`, permanecer erguido `>= 30 min`, contraindicada embarazo/lactancia/`< 8 años`/obstrucción esofágica)",
+        "Levofloxacino `500 mg` VO/IV (`DEC-CAP-LEVO-EU-US-01`: no existe `750 mg` en PT; tabla renal armonizada UE `< 10 mL/min` incl. HD/DPCA = `125 mg/24 h`)"
       ],
-      "pending_national_product_ids": "RCM PT específicos de amoxicilina 1000 mg y doxiciclina 100 mg pendientes solo si se exige `product_id` cerrado en PT (`not_evaluable` a nivel de producto hasta cotejo).",
-      "extrapolation_guard": "No extrapolar CIMA ES automáticamente a PT."
+      "extrapolation_guard": "No extrapolar CIMA ES ni presentaciones US `750 mg` / `2×500 mg` a PT."
     },
     "US": {
-      "jurisdiction_label": "Estados Unidos (FDA / ATS 2025)",
-      "availability_and_dosing_notes": "Levofloxacino `750 mg/24 h × 5 d` existe comercialmente en EE. UU. (`DEC-CAP-LEVO-EU-US-01` separa explícitamente ES/PT 500 mg vs US 750 mg); `product_id` FDA pendiente si se automatiza prescripción US."
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / ATS 2025)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Levofloxacin `750 mg` oral tablets / IV (`NDA 020634` / `NDA 020635`, ref. Levaquin `NDC 50458-930`: `750 mg q24h × 5 d`; ajuste renal FDA: `CrCl 20–49 mL/min`: `750 mg q48h`; `CrCl 10–19 mL/min` o HD/CAPD: `750 mg` inicial luego `500 mg q48h`; Boxed Warning tendón/neuropatía/SNC/miastenia — `DEC-CAP-LEVO-EU-US-01`)",
+        "Amoxicillin `500 mg` capsules/tablets (`NDA 050542` / `ANDA`, ref. Amoxil: en EE. UU. no es estándar el comprimido único ranurado `1000 mg`; pauta `1000 mg TID` = **`2 × 500 mg` VO c/8 h**)",
+        "Doxycycline hyclate/monohydrate `100 mg` (`NDA 050007` / `ANDA`, ref. Vibramycin: `100 mg PO q12h` con agua y erguido)",
+        "Azithromycin `500 mg` tablets/IV (`NDA 050711`, ref. Zithromax: `500 mg` d1 -> `250 mg` d2–5 o `500 mg/d × 3 d`)",
+        "Ceftriaxone `1 g / 2 g` IV (`NDA 050585`, ref. Rocephin: `1–2 g IV q24h`, incompatible con soluciones cálcicas)"
+      ],
+      "extrapolation_guard": "No extrapolar `750 mg` levofloxacino ni `2 × 500 mg` amoxicilina US a ES/PT."
     },
     "UK_REFERENCE": {
       "jurisdiction_label": "Reino Unido (NICE — consulta de referencia)",

@@ -454,8 +454,17 @@
       ]
     },
     "US": {
-      "jurisdiction_label": "Estados Unidos (FDA / AHA-ACC 2026 / CHEST 2021 / ASH 2020)",
-      "product_contract_status": "FDA_LABEL_VERIFICATION_REQUIRED_FOR_PRODUCT_ID (no extrapolar CIMA/Infomed)."
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / 2026 AHA-ACC PE / CHEST 2021 / ASH 2020)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Eliquis (apixaban, `NDA 202155`: `10 mg PO BID × 7 d` -> `5 mg PO BID`; no AF renal reduction; avoid `CrCl < 15 mL/min` / ESRD)",
+        "Xarelto (rivaroxaban, `NDA 022406`: `15 mg PO BID × 21 d` **with food** -> `20 mg PO QD` **with food**; avoid `CrCl < 15 mL/min`)",
+        "Lovenox (enoxaparin sodium, Sanofi `NDA 020164`: `1 mg/kg SC q12h` or `1.5 mg/kg SC q24h` inpatient; `CrCl < 30 mL/min`: `1 mg/kg SC q24h`)",
+        "Arixtra (fondaparinux sodium, `NDA 021345`: `< 50 kg: 5 mg`, `50–100 kg: 7.5 mg`, `> 100 kg: 10 mg SC q24h`; contraindicated `CrCl < 30 mL/min`)",
+        "Heparin Sodium Injection (`1,000` vs `5,000 USP units/mL`: `80 units/kg` IV bolus + `18 units/kg/h`)",
+        "Activase `100 mg` (Genentech `BLA 103172`: `100 mg IV over 2 h` for acute massive PE; `0` gentamicin; dedicated line without heparin)"
+      ],
+      "extrapolation_guard": "No extrapolar fichas técnicas CIMA/Infomed a US ni etiquetas FDA a EU."
     },
     "UK_REFERENCE": {
       "jurisdiction_label": "Reino Unido (NICE NG158 Ago 2023)",

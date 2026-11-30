@@ -261,7 +261,16 @@ CANDIDATE_FILES_V6 = tuple(
 
 def assess_v6():
     """Assess the eleven latest review-only candidates without changing their runtime admission."""
-    return assess_v5(prep=_json(PREP_V6), candidate_files=CANDIDATE_FILES_V6, approved_decisions=frozenset(PENDING_FOUR))
+    from intl03_layers import conformance
+    report = assess_v5(prep=_json(PREP_V6), candidate_files=CANDIDATE_FILES_V6, approved_decisions=frozenset(PENDING_FOUR))
+    files = dict(CANDIDATE_FILES_V6)
+    for row in report:
+        findings = conformance(_json(CANDIDATES_V5 / files[row["profile_id"]]))["findings"]
+        row["intl_conformance_findings"] = findings
+        row["material_blockers"].extend(
+            f"{rule}:{finding}" for rule, items in findings.items() for finding in items
+        )
+    return report
 
 
 PENDING_FOUR = ("DEC-SSTI-ABSCESS-ABX-01", "DEC-ASTHMA-MGSO4-OFFLABEL-01", "DEC-RENAL-TAMSULOSIN-OFFLABEL-01", "DEC-SYNCOPE-BRADY-THRESHOLD-01")
