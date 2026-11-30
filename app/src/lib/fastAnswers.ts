@@ -23,10 +23,10 @@ const SCORE_NAMES: Record<string, string[]> = {
 };
 
 const FORMULA_NAMES: Record<string, string[]> = {
-  'anion-gap': ['hiato anionico', 'brecha anionica', 'anion gap', 'anion-gap', 'lacuna anionica', 'intervalo anionico', '阴离子间隙'],
-  'albumin-corrected-anion-gap': ['hiato anionico corregido', 'anion gap corregido', 'corrected anion gap', 'albumin corrected anion gap', 'hiato anionico corrigido', '校正阴离子间隙'],
+  'anion-gap': ['hiato anionico', 'brecha anionica', 'gap anionico', 'anion gap', 'anion-gap', 'lacuna anionica', 'intervalo anionico', '阴离子间隙'],
+  'albumin-corrected-anion-gap': ['hiato anionico corregido', 'gap anionico corregido', 'anion gap corregido', 'corrected anion gap', 'albumin corrected anion gap', 'hiato anionico corrigido', '校正阴离子间隙'],
   'delta-ratio': ['delta ratio', 'delta gap', 'relacion delta', 'razao delta', 'delta-delta', '德尔塔比值'],
-  'corrected-sodium-glucose': ['sodio corregido', 'corrected sodium', 'sodio corrigido', '校正钠'],
+  'corrected-sodium-glucose': ['sodio corregido', 'na corregido', 'corrected sodium', 'corrected na', 'sodio corrigido', 'na corrigido', '校正钠'],
   'calculated-osmolality': ['osmolaridad', 'osmolalidad', 'osmolality', 'osmolaridade', '渗透压'],
   'effective-osmolality': ['osmolalidad efectiva', 'osmolaridad efectiva', 'effective osmolality', 'osmolaridade efetiva', '有效渗透压'],
   'corrected-calcium': ['calcio corregido', 'corrected calcium', 'calcio corrigido', '校正钙'],
@@ -39,7 +39,7 @@ const FORMULA_NAMES: Record<string, string[]> = {
   'aa-gradient': ['gradiente a-a', 'gradiente alveolo-arterial', 'gradiente alveolo arterial', 'a-a gradient', 'aa gradient', 'alveolar-arterial', '肺泡-动脉氧分压差'],
   'free-water-deficit': ['deficit de agua libre', 'free water deficit', 'deficit de agua livre', '自由水缺失'],
   'bedside-schwartz': ['schwartz', 'bedside schwartz'],
-  map: ['presion arterial media', 'pressao arterial media', 'mean arterial pressure', 'tension arterial media', '平均动脉压'],
+  map: ['presion arterial media', 'pam', 'pressao arterial media', 'mean arterial pressure', 'tension arterial media', '平均动脉压'],
   'shock-index-formula': ['indice de shock', 'indice de choque', 'shock index', '休克指数'],
   'spo2-fio2': ['spo2/fio2', 'spo2 fio2', 'relacion spo2 fio2', 'sf ratio', 'razao spo2 fio2', 'SpO2/FiO2比值'],
   bmi: ['imc', 'indice de masa corporal', 'indice de massa corporal', 'bmi', 'body mass index', '体重指数'],
