@@ -90,7 +90,10 @@ class AsthmaMagnesium(unittest.TestCase):
         for missing in (None, 15, 30):
             out = r.asthma_magnesium(True, False, "PT", concentration_percent=missing, **self.SAFE)
             self.assertEqual(out["volume_ml"], "not_evaluable")
-        self.assertEqual(r.asthma_magnesium(True, False, "US", **self.SAFE)["volume_ml"], "not_evaluable")
+            self.assertIs(out["proposed"], False)
+        us = r.asthma_magnesium(True, False, "US", **self.SAFE)
+        self.assertEqual(us["volume_ml"], "not_evaluable")
+        self.assertIs(us["proposed"], False)
 
     def test_hard_blocks_and_the_crcl_boundary(self):
         self.assertIn("CRCL_LT_30", r.asthma_magnesium(True, False, "ES", **{**self.SAFE, "crcl_ml_min": 29.9})["blocks"])

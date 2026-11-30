@@ -60,16 +60,20 @@ def asthma_magnesium(severe_or_life_threatening, no_response_after_1h, jurisdict
     if jurisdiction == "ES":
         out["volume_ml"] = round(2000 / ES_MGSO4_MG_PER_ML, 2)  # 13.33 mL of 1.5 g/10 mL
         out["codes"].append("ES_CONCENTRATION_15_PERCENT_ASSUMED_FROM_CIMA_78350_23622")
+        product_ready = True
     elif jurisdiction == "PT":
         if concentration_percent not in PT_MGSO4_PERCENT:
             out["volume_ml"] = "not_evaluable"
             out["codes"].append("PT_CONCENTRATION_REQUIRED")
+            product_ready = False
         else:
             out["volume_ml"] = round(2000 / (concentration_percent * 10), 2)
+            product_ready = True
     else:
         out["volume_ml"] = "not_evaluable"
         out["codes"].append("NO_VERIFIED_PRODUCT_CONTRACT_FOR_JURISDICTION")
-    out["proposed"] = not out["blocks"]
+        product_ready = False
+    out["proposed"] = not out["blocks"] and product_ready
     if unknowns:
         out["codes"].append("SAFETY_DATA_MISSING:" + ",".join(unknowns))
         out["proposed"] = False
