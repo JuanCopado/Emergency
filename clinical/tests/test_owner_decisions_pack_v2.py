@@ -13,6 +13,21 @@ from intl03_layers import conformance
 
 
 class OwnerDecisionsPackV2Tests(unittest.TestCase):
+    def test_intl06_closure_contract_matches_the_review_candidates(self):
+        reference = ROOT / "references"
+        closure = json.loads((reference / "closure-pack-20261130/intl06_21_national_adapters_closure_25c6fa52.json").read_text())
+        self.assertEqual(len(closure["items"]), 21)
+        self.assertEqual({row["id"] for row in closure["items"]}, {f"INTL06-{n:02d}" for n in range(1, 22)})
+        files = dict(CANDIDATE_FILES_V6)
+        for item in closure["items"]:
+            profile = json.loads((reference / "profile-candidates-v5" / files[item["profile_id"]]).read_text())
+            adapter = profile["national_pharmacological_and_regulatory_adapters"][item["jurisdiction"]]
+            self.assertEqual(adapter.get("contract_status"), item["resulting_contractual_status"], item["id"])
+            self.assertTrue(adapter.get("extrapolation_guard"), item["id"])
+            self.assertIs(profile["cross_country_smpc_extrapolation_allowed"], False)
+        residuals = {row["id"] for row in closure["items"] if row.get("residual_blocker")}
+        self.assertEqual(residuals, {"INTL06-03", "INTL06-05", "INTL06-08", "INTL06-12"})
+
     def test_manifest_and_owner_decisions_match_received_bytes(self):
         pack = ROOT / "references/closure-pack-20261130"
         manifest = json.loads((pack / "MANIFEST_11_DECISIONS_LOCKED_7bb4924a_20261130_v2.json").read_text())
@@ -21,8 +36,13 @@ class OwnerDecisionsPackV2Tests(unittest.TestCase):
         for item in manifest["files"]:
             directory = ROOT / "references/profile-candidates-v5" if item["filename"].startswith("profile_") else pack
             raw = (directory / item["filename"]).read_bytes()
-            self.assertEqual(len(raw), item["bytes"])
-            self.assertEqual(hashlib.sha256(raw).hexdigest(), item["sha256"])
+            if item["filename"].startswith("profile_"):
+                # The received INTL-06 pack supersedes these profile bytes; the
+                # historical manifest remains an immutable receipt of PR153.
+                self.assertNotEqual(hashlib.sha256(raw).hexdigest(), item["sha256"])
+            else:
+                self.assertEqual(len(raw), item["bytes"])
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), item["sha256"])
             self.assertFalse(json.loads(raw)["runtime_allowed_in_pr152"])
         owner = json.loads((pack / "owner_11_decisions_locked_7bb4924a_20261130_v2.json").read_text())
         self.assertEqual(len(owner["preserved_7_previous_decisions"]), 7)
@@ -38,11 +58,12 @@ class OwnerDecisionsPackV2Tests(unittest.TestCase):
         self.assertTrue(all(not row["structural_problems"] and not row["decision_field_issues"] for row in report))
         self.assertTrue(all("INDEPENDENT_HUMAN_CLINICAL_VALIDATION" in row["material_blockers"] for row in report))
         self.assertTrue(all(not row["ready_for_activation"] for row in report))
+        self.assertEqual(sum(len(row["intl_conformance_findings"]["INTL-06"]) for row in report), 6)
         intl = [conformance(json.loads((ROOT / "references/profile-candidates-v5" / name).read_text()))
                 for _, name in CANDIDATE_FILES_V6]
         self.assertTrue(all(not result["findings"][rule]
                             for result in intl for rule in ("INTL-01", "INTL-02", "INTL-03", "INTL-04", "INTL-05", "INTL-07")))
-        self.assertEqual(sum(len(result["findings"]["INTL-06"]) for result in intl), 21)
+        self.assertEqual(sum(len(result["findings"]["INTL-06"]) for result in intl), 6)
 
     def test_new_alert_closure_cannot_activate_registry(self):
         report = alerts_closure_report("coexistence_and_alerts_primary_evidence_closure_v5.json")

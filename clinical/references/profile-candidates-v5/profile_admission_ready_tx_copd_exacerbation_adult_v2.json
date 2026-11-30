@@ -379,14 +379,24 @@
     },
     "PT": {
       "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_CONTRACT_WITH_LOCALIZED_EXCIPIENT_NOTE",
       "verified_products": [
-        "Amox/Clav `875/125 mg` (`Pentafarma`/`Clavamox DT`), Levofloxacino `500 mg` (`DEC-CAP-LEVO-EU-US-01`)"
+        "Ventilan `5 mg/mL` solução para inalação por nebulização (`INFARMED Reg. 8507616`, rev. `30-06-2023`: `0,2 mg/mL` benzalconio; impulsar nebulización con **aire comprimido** en hipercapnia)",
+        "Atrovent Unidose `500 µg/2 mL` / `0,25 mg/mL` solução para inalação por nebulização PT (Boehringer Ingelheim PT: proteger ojos de glaucoma agudo; `rcm_infomed_pdf_pending: true` solo para excipientes del PDF Infomed)",
+        "Lepicortinolo `20 mg` comprimidos (`INFARMED Reg. 9507343/9507376`, rev. `22-04-2022`: prednisolona `40 mg/d = 2 comp. × 5 d`, `270,90 mg` lactosa/comp.; en PT el estándar comercial oral es prednisolona `20 mg`)",
+        "Amoxicilina + Ácido Clavulânico Pentafarma `875/125 mg` (`16-07-2021`) / Clavamox DT (`06/2025`) & Levofloxacino `500 mg` (`DEC-CAP-LEVO-EU-US-01`)"
       ],
-      "pending_national_product_ids": "RCM PT de broncodilatadores y prednisona oral pendientes solo si se vincula `product_id` cerrado PT."
+      "extrapolation_guard": "No extrapolar CIMA ES ni NICE `30 mg` UK a PT."
     },
     "US": {
-      "jurisdiction_label": "Estados Unidos (FDA / GOLD 2026 / ATS)",
-      "availability_and_dosing_notes": "Albuterol + ipratropium, prednisone `40 mg × 5 d`, azithromycin/doxycycline/amox-clav (`product_id` FDA pendiente si se automatiza prescripción US)."
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / GOLD 2026 / ATS)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Albuterol Sulfate `2.5 mg/3 mL (0.083%)` / `90 mcg` HFA (`NDA 020983`) + Ipratropium Bromide `0.5 mg/2.5 mL (0.02%)` / `17 mcg` HFA (`NDA 021527`)",
+        "Prednisone `20 mg` tablets (`ANDA`: `2 × 20 mg = 40 mg PO q24h × 5 d`)",
+        "Azithromycin `500 mg` (*Zithromax* `NDA 050711`), Doxycycline `100 mg` (*Vibramycin* `NDA 050007`), Amoxicillin/Clavulanate `875/125 mg` (*Augmentin* `NDA 050720`)"
+      ],
+      "extrapolation_guard": "No extrapolar presentaciones US a ES/PT."
     },
     "UK_REFERENCE": {
       "jurisdiction_label": "Reino Unido (NICE NG115 — consulta de referencia)",

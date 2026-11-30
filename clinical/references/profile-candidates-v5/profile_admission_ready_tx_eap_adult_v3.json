@@ -369,25 +369,45 @@
   "national_pharmacological_and_regulatory_adapters": {
     "ES": {
       "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_CONTRACT_WITH_LOCALIZED_UNAVAILABILITY",
       "verified_products": [
         "Furosemida Fresenius Kabi `20 mg/2 mL` (`CIMA 69097`: `<= 4 mg/min`; `<= 2,5 mg/min` si `Cr > 5`; excluido revocado `CIMA 82722`)",
-        "Solinitrina Fuerte `50 mg/10 mL` (`CIMA 57127`: etanol 789 mg/mL, techo excepcional `10 mg/h` ≈ `167 µg/min`, incompatible PVC, interacción heparina §4.5)",
-        "Nitroprussiat Fides `50 mg` (`CIMA 54575`: solo SG 5 %, vía aislada, aluminio)",
-        "Torasemida IV e ISDN IV: **`local_preparation_contract: null`** (sin FT IV activa verificada en ES)"
+        "Solinitrina Fuerte `50 mg/10 mL` (`CIMA 57127`: etanol `789 mg/mL`, techo excepcional `10 mg/h` ≈ `167 µg/min`, incompatible PVC, interacción heparina §4.5)",
+        "Nitroprussiat Fides `50 mg` (`CIMA 54575`: solo SG 5 %, vía aislada dedicada, protección lumínica inmediata con aluminio)"
       ],
+      "localized_unavailability_restrictions": {
+        "torasemide_iv_es": {
+          "status": "NOT_MARKETED_IN_ES",
+          "local_preparation_contract": null,
+          "rationale_es": "En CIMA AEMPS solo constan presentaciones orales de torasemida; usar `Furosemida Fresenius Kabi 20 mg/2 mL` (`CIMA 69097`) como diurético de asa IV verificado en ES."
+        },
+        "isosorbide_dinitrate_iv_es": {
+          "status": "NOT_MARKETED_IN_ES",
+          "local_preparation_contract": null,
+          "rationale_es": "En CIMA AEMPS solo constan presentaciones orales/sublinguales de dinitrato de isosorbida (p. ej. `Iso-Lacer 5 mg` `CIMA 49679`); usar `Solinitrina Fuerte 5 mg/mL` (`CIMA 57127`) como nitrato IV verificado en ES."
+        }
+      },
       "extrapolation_guard": "No extrapolar CIMA ES a PT/US/UK."
     },
     "PT": {
       "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_COMMERCIAL_WITH_LOCALIZED_PDF_PARITY_FLAG",
       "verified_products": [
-        "Lasix `20 mg/2 mL` (`INFARMED 27-05-2019`: 5,98 mg Na+/ampolla)",
-        "Gtn `5 mg/mL` Pfizer (`Reg. 2585081`, `Infomed d0f741a5` `2026-11-29`: estado comercial **`Comercializado`**, Ampola `5×5 mL`; RCM titular `11/2022`: `10–200 µg/min`, incompatible PVC, propilenoglicol `<= 3 días`; **`rcm_infomed_pdf_pending: true`**, `operationalVerified: false`)"
+        "Lasix `20 mg/2 mL` solução injetável (`INFARMED 27-05-2019`: `5,98 mg Na+`/ampolla, máx `1500 mg/d`, estable 24 h en SF/Ringer protegida de la luz)",
+        "Gtn `5 mg/mL` (`25 mg/5 mL`) Pfizer (`INFARMED Reg. 2585081`, verificado `Comercializado` en Infomed `d0f741a5` `2026-11-29`, Ampola `5×5 mL`; RCM titular Pfizer rev. `11/2022`: §4.2 `10–200 µg/min`, §4.5 contra iPDE-5/riociguat e interacción heparina, §6.2 incompatible PVC y límite **`<= 3 días`** por `44,72 mg/mL` propilenoglicol; `rcm_infomed_pdf_pending: true` localizado únicamente para confirmar paridad §10 del PDF Infomed sin bloquear su uso clínico)"
       ],
-      "extrapolation_guard": "No extrapolar techo ES `167 µg/min` a PT ni cerrar paridad de RCM PT hasta descargar PDF de Gtn en Infomed."
+      "extrapolation_guard": "No extrapolar techo ES `167 µg/min` a PT."
     },
     "US": {
-      "jurisdiction_label": "Estados Unidos (FDA / AHA-ACC-HFSA 2022 / ACEP 2022)",
-      "availability_and_dosing_notes": "Furosemida/bumetanida/torsemida IV y nitroglicerina IV premezclada en vidrio/no-PVC disponibles (`product_id` FDA pendiente si se automatiza prescripción US)."
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / AHA-ACC-HFSA 2022 / ACEP 2022)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Furosemide Injection `10 mg/mL` (`NDA 016363` / `ANDA`: `20–40 mg` naive o `>=` dosis oral crónica, rate `<= 4 mg/min`)",
+        "Bumetanide Injection `0.25 mg/mL` (*Bumex* `NDA 018226`: `0.5–1 mg IV`)",
+        "Nitroglycerin in 5% Dextrose premixed glass bottle `25 mg/250 mL (100 mcg/mL)` & `50 mg/250 mL (200 mcg/mL)` (`NDA 018774`, PVC-free glass)",
+        "Sodium Nitroprusside `50 mg/2 mL` (*Nitropress* `NDA 017546`: dilute in `D5W` only, protect from light, dedicated lumen)"
+      ],
+      "extrapolation_guard": "No extrapolar botellas premezcladas US a ES/PT."
     },
     "UK_REFERENCE": {
       "jurisdiction_label": "Reino Unido (NICE CG187 — consulta de referencia)",

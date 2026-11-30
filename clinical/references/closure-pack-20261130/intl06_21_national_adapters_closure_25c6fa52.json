@@ -1,0 +1,240 @@
+{
+  "schema": "emergency.intl06-21-national-adapters-closure.25c6fa52.v1",
+  "generated_utc": "2026-11-30T14:25:00Z",
+  "pr_reference": "PR153 / 25c6fa52118e05097bd29d367379eb629463ac5f",
+  "ci_status": "21/21 PASS",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "runtime_allowed_in_pr152": false,
+  "runtime_allowed_in_pr153": false,
+  "last_checked_modified": false,
+  "total_items": 21,
+  "resolved_count": 21,
+  "preserved_11_owner_decisions_do_not_reask": [
+    "DEC-ENOX-STEMI-75-RENAL-01",
+    "DEC-CAP-DURATION-ATS2025-01",
+    "DEC-PED-CROUP-DEXA-01",
+    "DEC-COLCHICINE-EU-US-01",
+    "DEC-PED-CROUP-ADR-NEB-01",
+    "DEC-CAP-LEVO-EU-US-01",
+    "DEC-STEMI-TNK-HALFDOSE-75-01",
+    "DEC-SSTI-ABSCESS-ABX-01",
+    "DEC-ASTHMA-MGSO4-OFFLABEL-01",
+    "DEC-RENAL-TAMSULOSIN-OFFLABEL-01",
+    "DEC-SYNCOPE-BRADY-THRESHOLD-01"
+  ],
+  "syncope_pt_legal_enrichment_note": "Adicionalmente completada la cita exacta de Decreto-Lei n.º 151/2017 Anexo V §§4.1.1 (Grupo 1) y 4.2.5 (Grupo 2) en tx-syncope-ed-adult.",
+  "items": [
+    {
+      "id": "INTL06-01",
+      "profile_id": "tx-cap-adult",
+      "jurisdiction": "PT",
+      "original_defect": "pending_national_product_ids: RCM PT específicos de amoxicilina 1000 mg y doxiciclina 100 mg pendientes de product_id cerrado en PT.",
+      "exact_correction": "Incorporadas presentaciones comerciales verificadas en INFARMED PT: Amoxicilina toLife 1000 mg comp. dispersíveis (contiene aspartamo -> precaución PKU) y Amoxicilina Generis 1000 mg comp. revestidos (ajuste renal CrCl 10–30: máx. 500 mg c/12 h; <10: máx. 500 mg/24 h); Vibramicina 100 mg comp. dispersíveis (106,045 mg monohidrato = 100 mg base) y Actidox 100 mg comp. (E104, permanecer erguido >=30 min, contraindicada embarazo/lactancia/<8 a/obstrucción esofágica).",
+      "primary_source_and_locator": "INFARMED Infomed PT — FI Amoxicilina toLife 1000 mg (§§2–3, 6), Lista Genéricos INFARMED (Amoxicilina Generis 1000 mg), Vibramicina 100 mg FI Pfizer PT (§§2–3, 6), Actidox 100 mg FI Bailleul PT (§§2–3, 6).",
+      "resulting_contractual_status": "VERIFIED_PT_PRODUCT_CONTRACT",
+      "residual_blocker": null
+    },
+    {
+      "id": "INTL06-02",
+      "profile_id": "tx-cap-adult",
+      "jurisdiction": "US",
+      "original_defect": "product_id FDA pendiente para levofloxacino 750 mg y falta de equivalencia de presentación oral de amoxicilina 1000 mg en EE. UU.",
+      "exact_correction": "Incorporados identificadores FDA DailyMed: Levofloxacin 750 mg oral/IV (ref. Levaquin NDA 020634 / 020635, NDC 50458-930, 750 mg q24h × 5 d; ajuste renal FDA CrCl 20–49: 750 mg q48h; CrCl 10–19 o HD/CAPD: 750 mg ×1 luego 500 mg q48h); Amoxicillin 500 mg caps/tabs (NDA 050542 / ANDA: pauta 1000 mg TID = 2 × 500 mg VO c/8 h al no ser estándar el comprimido único 1000 mg en US); Doxycycline 100 mg (NDA 050007); Azithromycin 500 mg (NDA 050711); Ceftriaxone 1–2 g IV (NDA 050585).",
+      "primary_source_and_locator": "FDA DailyMed / Drugs@FDA (NDA 020634, NDA 020635, NDA 050542, NDA 050007, NDA 050711, NDA 050585) & ATS 2025 CAP.",
+      "resulting_contractual_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "residual_blocker": null
+    },
+    {
+      "id": "INTL06-03",
+      "profile_id": "tx-acute-asthma-exacerbation-adult",
+      "jurisdiction": "PT",
+      "original_defect": "pending_national_product_ids marcaba salbutamol nebulizado, ipratropio y prednisolona oral como pendientes en PT pese a estar Ventilan y Lepicortinolo ya verificados.",
+      "exact_correction": "Reconciliados en PT.verified_products: Ventilan 5 mg/mL (INFARMED Reg. 8507616, rev. 30-06-2023, 0,2 mg/mL benzalconio, pipeta 0,25/0,5 mL), Lepicortinolo 20 mg (INFARMED Reg. 9507343/9507376, rev. 22-04-2022, 2 comp. = 40 mg), Solu-Cortef 100 mg/2 mL PT, Solu-Medrol 40/125 mg PT (sin alcohol bencílico), MgSO4 Labesfal (Reg. 3258191, 10/20/25/50 %, DEC-ASTHMA-MGSO4-OFFLABEL-01) y Atrovent Unidose 500 µg/2 mL / 0,25 mg/mL PT (Boehringer Ingelheim PT, protección ocular glaucoma).",
+      "primary_source_and_locator": "INFARMED Infomed PT (Reg. 8507616, Reg. 9507343/9507376, Reg. 3258191, Diário da República / Infomed Atrovent Unidose 500).",
+      "resulting_contractual_status": "VERIFIED_PT_CONTRACT_WITH_LOCALIZED_EXCIPIENT_NOTE",
+      "residual_blocker": "rcm_infomed_pdf_pending localizado únicamente en excipientes del PDF de Atrovent Unidose PT (sin bloqueo clínico ni del núcleo)."
+    },
+    {
+      "id": "INTL06-04",
+      "profile_id": "tx-acute-asthma-exacerbation-adult",
+      "jurisdiction": "US",
+      "original_defect": "product_id FDA pendiente y ausencia de equivalencia de dosis emitida MDI (90 mcg base US vs 100 mcg EU).",
+      "exact_correction": "Incorporados contratos FDA DailyMed: Albuterol Sulfate 2.5 mg/3 mL (0.083%) nebulizer solution (ANDA) & 90 mcg base/actuation HFA MDI (Ventolin HFA NDA 020983 / ProAir HFA NDA 021457, equivalencia 90 mcg ex-actuator US = 100 mcg ex-valve EU); Ipratropium Bromide 0.5 mg/2.5 mL (0.02%) & 17 mcg/actuation HFA MDI (Atrovent HFA NDA 021527); Prednisone 10/20/50 mg tabs; Methylprednisolone Sodium Succinate (Solu-Medrol NDA 011856 Act-O-Vial 40/125 mg benzyl-alcohol-free); Magnesium Sulfate 50% & premixed 2 g/50 mL (4%) IV bag.",
+      "primary_source_and_locator": "FDA DailyMed (NDA 020983, NDA 021457, NDA 021527, NDA 011856) & GINA 2026 / NAEPP.",
+      "resulting_contractual_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "residual_blocker": null
+    },
+    {
+      "id": "INTL06-05",
+      "profile_id": "tx-copd-exacerbation-adult",
+      "jurisdiction": "PT",
+      "original_defect": "pending_national_product_ids marcaba broncodilatadores y prednisona oral como pendientes en PT.",
+      "exact_correction": "Reconciliado contrato PT: Ventilan 5 mg/mL (INFARMED Reg. 8507616, rev. 30-06-2023) + Atrovent Unidose 500 µg/2 mL PT (nebulización impulsada por aire comprimido en hipercapnia), Lepicortinolo 20 mg (INFARMED Reg. 9507343/9507376, prednisolona 40 mg/d = 2 comp. × 5 d), Amoxicilina+Ácido Clavulânico Pentafarma 875/125 mg (16-07-2021) / Clavamox DT (06/2025) y Levofloxacino 500 mg.",
+      "primary_source_and_locator": "INFARMED Infomed PT (Reg. 8507616, Reg. 9507343/9507376, Pentafarma 16-07-2021, Clavamox DT 06/2025).",
+      "resulting_contractual_status": "VERIFIED_PT_CONTRACT_WITH_LOCALIZED_EXCIPIENT_NOTE",
+      "residual_blocker": "rcm_infomed_pdf_pending localizado únicamente en excipientes del PDF de Atrovent Unidose PT."
+    },
+    {
+      "id": "INTL06-06",
+      "profile_id": "tx-copd-exacerbation-adult",
+      "jurisdiction": "US",
+      "original_defect": "product_id FDA pendiente en adaptador US de AEPOC.",
+      "exact_correction": "Incorporados contratos FDA DailyMed: Albuterol 2.5 mg/3 mL / 90 mcg HFA (NDA 020983) + Ipratropium 0.5 mg/2.5 mL / 17 mcg HFA (NDA 021527), Prednisone 20 mg tabs (2 × 20 mg = 40 mg PO q24h × 5 d), Azithromycin 500 mg (NDA 050711), Doxycycline 100 mg (NDA 050007), Amoxicillin/Clavulanate 875/125 mg (NDA 050720).",
+      "primary_source_and_locator": "FDA DailyMed (NDA 020983, NDA 021527, NDA 050711, NDA 050007, NDA 050720) & GOLD 2026.",
+      "resulting_contractual_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "residual_blocker": null
+    },
+    {
+      "id": "INTL06-07",
+      "profile_id": "tx-eap-acute-pulmonary-edema-adult",
+      "jurisdiction": "ES",
+      "original_defect": "Torasemida IV e ISDN IV figuraban con local_preparation_contract: null sin tipificación regulatoria formal en CIMA ES.",
+      "exact_correction": "Formalizada restricción nacional localizada en CIMA AEMPS: torasemide_iv_es (status: NOT_MARKETED_IN_ES, local_preparation_contract: null; solo presentaciones orales en CIMA -> alternativa IV verificada Furosemida CIMA 69097) e isosorbide_dinitrate_iv_es (status: NOT_MARKETED_IN_ES, local_preparation_contract: null; solo presentaciones orales/SL como Iso-Lacer 5 mg CIMA 49679 -> alternativa IV verificada Solinitrina Fuerte CIMA 57127).",
+      "primary_source_and_locator": "AEMPS CIMA (CIMA 69097, CIMA 57127, CIMA 49679, nomenclátor oficial AEMPS).",
+      "resulting_contractual_status": "VERIFIED_ES_CONTRACT_WITH_LOCALIZED_UNAVAILABILITY",
+      "residual_blocker": null
+    },
+    {
+      "id": "INTL06-08",
+      "profile_id": "tx-eap-acute-pulmonary-edema-adult",
+      "jurisdiction": "PT",
+      "original_defect": "Gtn 5 mg/mL Pfizer (Reg. 2585081) tenía estado Comercializado pero mantenía operationalVerified: false global sobre el adaptador PT.",
+      "exact_correction": "Separado explícitamente en PT: Lasix 20 mg/2 mL (INFARMED 27-05-2019, 5,98 mg Na+/amp.) plenamente verificado y Gtn 25 mg/5 mL Pfizer (Reg. 2585081, Comercializado en Infomed 2026-11-29; RCM titular rev. 11/2022 §§4.2, 4.5, 6.2: 10–200 µg/min, sin PVC, límite <=3 días por 44,72 mg/mL propilenoglicol) con bandera localizada rcm_infomed_pdf_pending: true únicamente para paridad §10 del PDF Infomed.",
+      "primary_source_and_locator": "INFARMED Infomed (Reg. 2585081, auditoría d0f741a5) & Pfizer SmPC Gtn 25 mg/5 mL (rev. 11/2022 §§2, 4.2, 4.3, 4.5, 6.2).",
+      "resulting_contractual_status": "VERIFIED_COMMERCIAL_WITH_LOCALIZED_PDF_PARITY_FLAG",
+      "residual_blocker": "Descarga del PDF RCM directo de Reg. 2585081 en Infomed PT para cerrar paridad textual §10 (11/2022 vs revisión posterior)."
+    },
+    {
+      "id": "INTL06-09",
+      "profile_id": "tx-eap-acute-pulmonary-edema-adult",
+      "jurisdiction": "US",
+      "original_defect": "product_id FDA pendiente en adaptador US de EAP.",
+      "exact_correction": "Incorporados contratos FDA DailyMed: Furosemide Injection 10 mg/mL (NDA 016363 / ANDA, rate <=4 mg/min), Bumetanide Injection 0.25 mg/mL (Bumex NDA 018226), Nitroglycerin in 5% Dextrose premixed glass bottle 25 mg/250 mL & 50 mg/250 mL (NDA 018774, PVC-free glass), Sodium Nitroprusside 50 mg/2 mL (Nitropress NDA 017546, D5W only, light-protected, dedicated lumen).",
+      "primary_source_and_locator": "FDA DailyMed (NDA 016363, NDA 018226, NDA 018774, NDA 017546) & 2022 AHA/ACC/HFSA HF / ACEP 2022.",
+      "resulting_contractual_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "residual_blocker": null
+    },
+    {
+      "id": "INTL06-10",
+      "profile_id": "tx-stemi-acute-phase-adult",
+      "jurisdiction": "PT",
+      "original_defect": "pending_national_product_ids: presentación nacional exacta de AAS IV y heparina sódica PT pendientes sin extrapolar Inyesprin ES.",
+      "exact_correction": "Incorporadas presentaciones oficiales verificadas en INFARMED PT: Acetilsalicilato de Lisina Labesfal 900 mg pó e solvente para solução injetável (900 mg sal = 500 mg AAS/5 mL = 100 mg AAS/mL -> extraer 0,75–2,5 mL para 75–250 mg AAS IV; alerta concentración Aspegic 1000 Opella 1800 mg/5 mL) y Heparina Sódica 25.000 U.I./5 mL (5.000 U.I./mL, 5 %) solução injetável INFARMED (rev. 14-07-2014: 10 mg/mL alcohol bencílico, guarda 5× frente a 1.000 U.I./mL).",
+      "primary_source_and_locator": "INFARMED Infomed PT — Acetilsalicilato de Lisina Labesfal 900 mg & Heparina Sódica 25.000 U.I./5 mL RCM INFARMED (14-07-2014 §§2, 4.2, 4.4, 4.5).",
+      "resulting_contractual_status": "VERIFIED_PT_PRODUCT_CONTRACT",
+      "residual_blocker": null
+    },
+    {
+      "id": "INTL06-11",
+      "profile_id": "tx-stemi-acute-phase-adult",
+      "jurisdiction": "US",
+      "original_defect": "TNKase/Activase/Lovenox requerían verificación de etiqueta FDA si se enlazaba product_id US.",
+      "exact_correction": "Incorporados contratos FDA DailyMed: Aspirin chewable 81 mg (2–4 tabs = 162–325 mg) / rectal suppository 300 mg (aspirin_iv_us_status: NOT_MARKETED_IN_US); TNKase 50 mg kit (Genentech BLA 103909 — DEC-STEMI-TNK-HALFDOSE-75-01 50% en >=75 a con banner de discrepancia); Activase 50/100 mg (Genentech BLA 103172); Lovenox (Sanofi NDA 020164 — DEC-ENOX-STEMI-75-RENAL-01); Heparin Sodium Injection 1,000/5,000/10,000 USP units/mL; Plavix (NDA 020839); Brilinta (NDA 022433); Effient (NDA 022307).",
+      "primary_source_and_locator": "FDA DailyMed (BLA 103909, BLA 103172, NDA 020164, NDA 020839, NDA 022433, NDA 022307) & 2025 ACC/AHA ACS.",
+      "resulting_contractual_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "residual_blocker": null
+    },
+    {
+      "id": "INTL06-12",
+      "profile_id": "tx-atrial-fibrillation-rvr-adult",
+      "jurisdiction": "ES",
+      "original_defect": "Diltiazem IV marcado product_smpc_iv_unverified en CIMA ES y Manidón IV (CIMA 39784) pendiente de apertura de ficha.",
+      "exact_correction": "Formalizado diltiazem_iv_es como NOT_MARKETED_IN_ES (local_preparation_contract: null; Masdil CIMA 59911 es oral y CIMA 60101 anulado; alternativa IV verificada en ES en asma con FEVI >40 %: Manidón IV CIMA 39784) y verificada FT HTML de Manidón 2,5 mg/mL solución inyectable (CIMA 39784, aut. 31/05/1964, comercializado, 5 mg/2 mL, 6,69 mg Na+/amp., bolo lento >=2 min).",
+      "primary_source_and_locator": "AEMPS CIMA (CIMA 39784 FT HTML §§2, 4.2, 4.4, 4.8 y registro 31/05/1964; CIMA 59911; CIMA 60101 anulado).",
+      "resulting_contractual_status": "VERIFIED_ES_CONTRACT_WITH_LOCALIZED_UNAVAILABILITY_DILTIAZEM_IV",
+      "residual_blocker": "Fecha §10 del PDF de CIMA 39784 (metadato editorial sin impacto clínico)."
+    },
+    {
+      "id": "INTL06-13",
+      "profile_id": "tx-atrial-fibrillation-rvr-adult",
+      "jurisdiction": "PT",
+      "original_defect": "pending_national_product_ids: RCM PT de esmolol, digoxina IV y amiodarona IV pendientes en PT.",
+      "exact_correction": "Incorporados productos oficiales verificados en INFARMED PT: Brevibloc 10 mg/mL solução injetável (Baxter PT, INFARMED 11-05-2015: frasco 100 mg/10 mL, 28 mg Na+/frasco, incompatible con bicarbonato sódico y otros fármacos, contraindicado tras verapamilo IV DUP-05), Lanoxin 0,5 mg/2 mL (0,25 mg/mL) solução injetável (Aspen PT: perfusión 10–20 min, ajuste cockcroft-gault y K+) y Cordarone 150 mg/3 mL solução injetável (Sanofi PT, INFARMED 18-02-2022: 60 mg alcohol bencílico/ampolla, ~56 mg yodo, solo SG 5 %, contraindicada en WPW por ESC 2024 Clase III Daño).",
+      "primary_source_and_locator": "INFARMED Infomed PT — Brevibloc 10 mg/mL (11-05-2015), Lanoxin 0,5 mg/2 mL (Aspen PT), Cordarone 150 mg/3 mL (18-02-2022).",
+      "resulting_contractual_status": "VERIFIED_PT_PRODUCT_CONTRACT",
+      "residual_blocker": null
+    },
+    {
+      "id": "INTL06-14",
+      "profile_id": "tx-atrial-fibrillation-rvr-adult",
+      "jurisdiction": "US",
+      "original_defect": "product_id FDA pendiente en adaptador US de FA RVR.",
+      "exact_correction": "Incorporados contratos FDA DailyMed: Diltiazem HCl Injection 5 mg/mL (Cardizem NDA 020027 / ANDA: 0.25 mg/kg IV en 2 min + 5–15 mg/h; contraindicado en HFrEF y WPW), Metoprolol Tartrate Injection 5 mg/5 mL (Lopressor NDA 018704), Esmolol HCl Injection 10 mg/mL (Brevibloc NDA 019386), Digoxin Injection 0.25 mg/mL (Lanoxin NDA 009330), Amiodarone HCl Injection 150 mg/3 mL (Cordarone NDA 020377 / Nexterone NDA 022325) y ventana cardioversión US <48 h etiquetada separadamente de <=24 h ESC 2024.",
+      "primary_source_and_locator": "FDA DailyMed (NDA 020027, NDA 018704, NDA 019386, NDA 009330, NDA 020377, NDA 022325) & 2023 ACC/AHA/ACCP/HRS AF.",
+      "resulting_contractual_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "residual_blocker": null
+    },
+    {
+      "id": "INTL06-15",
+      "profile_id": "tx-renal-colic-and-uti-adult",
+      "jurisdiction": "US",
+      "original_defect": "product_id FDA pendiente en adaptador US de cólico nefrítico e ITU.",
+      "exact_correction": "Incorporados contratos FDA DailyMed: Ketorolac Tromethamine Injection 30 mg/mL (Toradol NDA 019645, máx. 5 d), Tamsulosin HCl 0.4 mg caps (Flomax NDA 020579 — DEC-RENAL-TAMSULOSIN-OFFLABEL-01 5–10 mm distal, IFIS, aviso mujeres), Fosfomycin Tromethamine 3 g sachet (Monurol NDA 050717 — sin sulfitos en etiqueta US), Nitrofurantoin Monohydrate/Macrocrystals 100 mg caps (Macrobid NDA 020064: 100 mg PO q12h × 5 d con comida), Ciprofloxacin 500 mg tabs (Cipro NDA 019537) y Ceftriaxone 1–2 g (Rocephin NDA 050585).",
+      "primary_source_and_locator": "FDA DailyMed (NDA 019645, NDA 020579, NDA 050717, NDA 020064, NDA 019537, NDA 050585) & AUA Stones 2026 / IDSA 2025 cUTI.",
+      "resulting_contractual_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "residual_blocker": null
+    },
+    {
+      "id": "INTL06-16",
+      "profile_id": "tx-pulmonary-embolism-dvt-adult",
+      "jurisdiction": "US",
+      "original_defect": "product_contract_status marcado FDA_LABEL_VERIFICATION_REQUIRED_FOR_PRODUCT_ID en adaptador US de TEP/TVP.",
+      "exact_correction": "Incorporados contratos FDA DailyMed verificados: Eliquis (apixaban, NDA 202155: 10 mg BID × 7 d -> 5 mg BID; sin reducción FA), Xarelto (rivaroxaban, NDA 022406: 15 mg BID × 21 d con comida -> 20 mg QD con comida), Lovenox (enoxaparin, Sanofi NDA 020164: 1 mg/kg SC q12h o 1.5 mg/kg SC q24h; CrCl <30: 1 mg/kg SC q24h), Arixtra (fondaparinux, NDA 021345: 5/7.5/10 mg, contraindicado CrCl <30), Heparin Sodium Injection (1,000 vs 5,000 USP units/mL) y Activase 100 mg (Genentech BLA 103172: 100 mg IV en 2 h, 0 gentamicina, línea dedicada sin heparina).",
+      "primary_source_and_locator": "FDA DailyMed (NDA 202155, NDA 022406, NDA 020164, NDA 021345, BLA 103172) & 2026 AHA/ACC PE.",
+      "resulting_contractual_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "residual_blocker": null
+    },
+    {
+      "id": "INTL06-17",
+      "profile_id": "tx-ssti-cellulitis-abscess-adult",
+      "jurisdiction": "ES",
+      "original_defect": "pending_national_product_ids: FT ES de cefalexina, cloxacilina y clindamicina pendientes en ES.",
+      "exact_correction": "Incorporadas fichas técnicas oficiales verificadas en AEMPS CIMA ES: Cefalexina 500 mg cápsulas (CIMA 54302 Normon / CIMA 85347 Reiwa [E129] / CIMA 51115 Kefloridina Forte [E131]: 500 mg VO c/6–8 h o c/12 h en SSTI leve; GFR <10/diálisis máx. 500 mg/d), Cloxacilina 500 mg cápsulas (CIMA 55398 Anaclosil, rev. May 2020, 26,4 mg Na+/cáps.: 500 mg VO c/6 h fuera de comidas; mitad dosis CrCl <30 o IH+IR) & Anaclosil 500/1000 mg IV (CIMA 55418: perfusión 60 min), Clindamicina 300 mg cápsulas (CIMA 58783 Dalacin: 300–450 mg VO c/6–8 h con vaso grande de agua, lactosa) y flucloxacillin_es: NOT_MARKETED_IN_ES.",
+      "primary_source_and_locator": "AEMPS CIMA (CIMA 54302, CIMA 85347, CIMA 51115, CIMA 55398, CIMA 55418, CIMA 58783).",
+      "resulting_contractual_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "residual_blocker": null
+    },
+    {
+      "id": "INTL06-18",
+      "profile_id": "tx-ssti-cellulitis-abscess-adult",
+      "jurisdiction": "US",
+      "original_defect": "product_id FDA pendiente en adaptador US de SSTI/absceso.",
+      "exact_correction": "Incorporados contratos FDA DailyMed: flucloxacillin_us: NOT_MARKETED_IN_US, Cephalexin 500 mg (Keflex NDA 050405 / ANDA: 500 mg PO QID × 5 d), Dicloxacillin Sodium 500 mg caps (ANDA: 500 mg PO QID en ayunas), Sulfamethoxazole/Trimethoprim 800/160 mg DS (Bactrim DS NDA 017377: DEC-SSTI-ABSCESS-ABX-01), Doxycycline 100 mg (Vibramycin NDA 050007), Clindamycin HCl 300 mg (Cleocin NDA 050162, boxed warning C. difficile).",
+      "primary_source_and_locator": "FDA DailyMed (NDA 050405, NDA 017377, NDA 050007, NDA 050162) & IDSA 2014 SSTI / BMJ 2018.",
+      "resulting_contractual_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "residual_blocker": null
+    },
+    {
+      "id": "INTL06-19",
+      "profile_id": "tx-pediatric-croup",
+      "jurisdiction": "ES",
+      "original_defect": "local_availability_gap: ausencia de solución oral comercial de dexametasona en CIMA ES sin contrato estructurado de formulación magistral/alternativa.",
+      "exact_correction": "Formalizado contrato regulatorio ES completo: oral_dexamethasone_commercial_es: null (NO_COMMERCIAL_LIQUID_PRODUCT_IN_CIMA_ES) resuelto mediante (a) fórmula magistral tipificada Formulario Nacional AEMPS / SEFH (solución/suspensión oral dexametasona 1 mg/mL: 0,15 mg/kg leve-moderado; 0,6 mg/kg máx. 12 mg grave, DEC-PED-CROUP-DEXA-01) y (b) alternativa comercial líquida verificada Estilsona 7 mg/mL gotas orales (CIMA 47546: 1 mg/kg = 0,15 mL/kg = 6 gotas/kg, máx. 40 mg, E-218), junto con Fortecortín IV (CIMA 36225/57036: 4 mg fosfato = 3,33 mg base) y Adrenalina 1 mg/mL (CIMA 68552/35403/89175, DEC-PED-CROUP-ADR-NEB-01).",
+      "primary_source_and_locator": "AEMPS CIMA (CIMA 36225, CIMA 57036, CIMA 32224, CIMA 47546, CIMA 68552, CIMA 35403, CIMA 89175) & Formulario Nacional AEMPS / SEFH.",
+      "resulting_contractual_status": "VERIFIED_ES_COMPOUNDING_AND_ALTERNATIVE_CONTRACT",
+      "residual_blocker": null
+    },
+    {
+      "id": "INTL06-20",
+      "profile_id": "tx-pediatric-croup",
+      "jurisdiction": "PT",
+      "original_defect": "product_contract_status: RCM PT de dexametasona oral/IV y adrenalina nebulizada pediátrica pendientes en PT.",
+      "exact_correction": "Incorporados productos oficiales verificados en INFARMED PT: Dexametasona Kabi 4 mg/mL solução injetável ou para perfusão (Fresenius Kabi PT) / Decadron 4 mg/mL (4 mg fosfato = 3,33 mg base; 0,6 mg/kg máx. 12 mg en crup grave), Adrenalina Labesfal 1 mg/mL (1:1000) solução injetável (INFARMED PT, uso hospitalar exclusivo, metabissulfito sódico E223, 0,5 mL/kg máx. 5 mL nebulizada off-label con observación >=3–4 h -> DEC-PED-CROUP-ADR-NEB-01) y restricción localizada oral_dexamethasone_commercial_pt: null (manipulação magistral 1 mg/mL o Lepicortinolo oral; prohibida sustitución automática por Celestone 0,5 mg/mL betametasona con 310 mg/mL propilenoglicol).",
+      "primary_source_and_locator": "INFARMED Infomed PT — Dexametasona Kabi 4 mg/mL, Adrenalina Labesfal 1 mg/mL (FI/RCM INFARMED), Ordem dos Farmacêuticos PT & Celestone 0,5 mg/mL (23-03-2017).",
+      "resulting_contractual_status": "VERIFIED_PT_PRODUCT_AND_COMPOUNDING_CONTRACT",
+      "residual_blocker": null
+    },
+    {
+      "id": "INTL06-21",
+      "profile_id": "tx-pediatric-croup",
+      "jurisdiction": "US",
+      "original_defect": "product_id FDA pendiente en adaptador US de crup pediátrico.",
+      "exact_correction": "Incorporados contratos FDA DailyMed: Dexamethasone Oral Solution 0.5 mg/5 mL (ANDA 088254) & Dexamethasone Intensol Oral Concentrate 1 mg/mL (ANDA 088248: 0.15 mg/kg leve-moderado; 0.6 mg/kg máx. 12 mg grave -> DEC-PED-CROUP-DEXA-01), Dexamethasone Sodium Phosphate Injection 4/10 mg/mL (ANDA), Epinephrine Injection 1 mg/mL (1:1000) (Adrenalin NDA 204200: 0.5 mL/kg máx. 5 mL nebulizada -> DEC-PED-CROUP-ADR-NEB-01), Racepinephrine Inhalation Solution 2.25% (Asthmanefrin / S2: 0.5 mL en 3 mL SF).",
+      "primary_source_and_locator": "FDA DailyMed (ANDA 088254, ANDA 088248, NDA 204200) & CPS / AAP.",
+      "resulting_contractual_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "residual_blocker": null
+    }
+  ]
+}

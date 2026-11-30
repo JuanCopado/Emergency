@@ -503,8 +503,16 @@
       "extrapolation_guard": "Contrato exclusivo de Portugal."
     },
     "US": {
-      "jurisdiction_label": "Estados Unidos (FDA / AUA 2026 / IDSA 2025 cUTI)",
-      "availability_and_dosing_notes": "Macrobid `100 mg c/12 h × 5 d` disponible; tamsulosina MET AUA 2026 (`<= 10 mm`); cUTI/pielonefritis IDSA 2025 (`<= 7 d`); `product_id` FDA pendiente si se automatiza prescripción US."
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / AUA 2026 / IDSA 2025 cUTI)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Ketorolac Tromethamine Injection `30 mg/mL` (*Toradol* `NDA 019645`: max 5 days combined IV/IM/PO; boxed warning GI/renal/bleeding)",
+        "Tamsulosin HCl `0.4 mg` capsules (*Flomax* `NDA 020579`: `0.4 mg PO q24h` up to 4 weeks — off-label MET `DEC-RENAL-TAMSULOSIN-OFFLABEL-01` `5–10 mm` distal ureteral stone, IFIS warning, female off-label notice)",
+        "Fosfomycin Tromethamine `3 g` single-dose sachet (*Monurol* `NDA 050717`: no sulfites declared in US FDA label)",
+        "Nitrofurantoin Monohydrate/Macrocrystals `100 mg` capsules (*Macrobid* `NDA 020064`: `100 mg PO q12h × 5 d` with food; avoid `CrCl < 30 mL/min`)",
+        "Ciprofloxacin `500 mg` tablets (*Cipro* `NDA 019537`: `500 mg PO q12h × 7 d` pyelonephritis; boxed warning tendon/neuropathy/CNS/MG; tizanidine contraindication) & Ceftriaxone `1–2 g` (*Rocephin* `NDA 050585`)"
+      ],
+      "extrapolation_guard": "No extrapolar pauta `Macrobid 100 mg c/12 h` US a ES (`Furantoína 50 mg c/8 h`) ni PT (`Furadantina MC 100 mg 3–4×/d`)."
     },
     "UK_REFERENCE": {
       "jurisdiction_label": "Reino Unido (NICE NG109/NG111/NG118 — consulta de referencia)",

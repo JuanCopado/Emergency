@@ -469,14 +469,26 @@
     },
     "PT": {
       "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_CONTRACT_WITH_LOCALIZED_EXCIPIENT_NOTE",
       "verified_products": [
-        "Sulfato de Magnésio Labesfal PT (**6 concentraciones: `10 %`, `20 %`, `25 %`, `50 %`** -> exigir selección exacta para prevenir error 5×; §4.3 contraindicado si **`ClCr < 30 mL/min`**, arritmias/BAV, miastenia; OFF-LABEL -> `DEC-ASTHMA-MGSO4-OFFLABEL-01`)"
+        "Ventilan `5 mg/mL` solução para inalação por nebulização (`INFARMED Reg. 8507616`, rev. `30-06-2023`: `0,2 mg/mL` cloreto de benzalcónio, pipeta graduada `0,25/0,5 mL` = `1,25/2,5 mg`, alerta hipopotasemia y cetoacidosis)",
+        "Atrovent Unidose `500 µg/2 mL` / `0,25 mg/mL` solução para inalação por nebulização PT (Boehringer Ingelheim PT: `500 µg` en crisis grave con betamiméticos; proteger ojos de glaucoma agudo de ángulo estrecho; `rcm_infomed_pdf_pending: true` únicamente para lectura literal de excipientes del PDF Infomed sin bloquear su uso clínico)",
+        "Lepicortinolo `20 mg` comprimidos (`INFARMED Reg. 9507343/9507376`, rev. `22-04-2022`: prednisolona base `40 mg/d = 2 comp.`, `270,90 mg` lactosa/comp.)",
+        "Solu-Cortef `100 mg/2 mL` PT (Pfizer: `100 mg` hidrocortisona base) & Solu-Medrol `40 mg / 125 mg` PT (Pfizer: elegir presentaciones `40/125 mg` sin alcohol bencílico; evitar viales `>= 500 mg` con `9,45 mg/mL` alcohol bencílico)",
+        "Sulfato de Magnésio Labesfal PT (`Reg. 3258191`, rev. `16-03-2018` — **6 concentraciones: `10 %`, `20 %`, `25 %`, `50 %`** -> exigir selección exacta para prevenir error `5×`; §4.3 contraindicado si **`ClCr < 30 mL/min`**, arritmias/BAV, miastenia; `OFF-LABEL` -> `DEC-ASTHMA-MGSO4-OFFLABEL-01`)"
       ],
-      "pending_national_product_ids": "RCM PT de salbutamol nebulizado, ipratropio y prednisolona oral pendientes solo si se vincula `product_id` cerrado en PT (`not_evaluable` a nivel de producto)."
+      "extrapolation_guard": "No extrapolar concentración `15 %` ES (`13,33 mL`) a PT."
     },
     "US": {
-      "jurisdiction_label": "Estados Unidos (FDA / NAEPP / GINA)",
-      "availability_and_dosing_notes": "Albuterol (salbutamol) nebulizado `2,5–5 mg`; prednisone `40–50 mg`; MgSO4 IV `2 g` (`50 %` o premezclado `2 g/50 mL`); `product_id` FDA pendiente si se automatiza prescripción US."
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / NAEPP / GINA 2026)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Albuterol Sulfate `2.5 mg/3 mL (0.083%)` inhalation solution (`ANDA`) & `90 mcg` base/actuation HFA MDI (*Ventolin HFA* `NDA 020983` / *ProAir HFA* `NDA 021457` — equivalencia dosis emitida: `90 mcg` ex-actuator US = `100 mcg` ex-valve EU)",
+        "Ipratropium Bromide `0.5 mg/2.5 mL (0.02%)` inhalation solution (`ANDA`) & `17 mcg/actuation` HFA MDI (*Atrovent HFA* `NDA 021527`)",
+        "Prednisone `10/20/50 mg` oral tablets (`ANDA`: `40–50 mg PO q24h × 5–7 d`) & Methylprednisolone Sodium Succinate (*Solu-Medrol* `NDA 011856` Act-O-Vial `40/125 mg` benzyl-alcohol-free)",
+        "Magnesium Sulfate Injection `50% (500 mg/mL)` & premixed `2 g/50 mL (4%)` IV bag (`2 g IV over 20 min`, `OFF-LABEL` -> `DEC-ASTHMA-MGSO4-OFFLABEL-01`)"
+      ],
+      "extrapolation_guard": "No extrapolar concentraciones premezcladas US `2 g/50 mL` a ES/PT."
     },
     "UK_REFERENCE": {
       "jurisdiction_label": "Reino Unido (BTS/SIGN 158 — consulta de referencia)",

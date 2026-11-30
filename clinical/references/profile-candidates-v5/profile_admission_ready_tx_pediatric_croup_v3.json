@@ -366,21 +366,47 @@
   },
   "national_pharmacological_and_regulatory_adapters": {
     "ES": {
-      "jurisdiction_label": "España (AEMPS CIMA)",
+      "jurisdiction_label": "España (AEMPS CIMA / Formulario Nacional)",
+      "contract_status": "VERIFIED_ES_COMPOUNDING_AND_ALTERNATIVE_CONTRACT",
       "verified_products": [
-        "Fortecortín IV `4 mg/mL` (`CIMA 36225`/`57036`: equivalencia sal/base **`4 mg fosfato = 3,33 mg base`**)",
-        "Fortecortín 1/4/8 mg comprimidos (`CIMA 32224`, Jul 2023: 44 mg lactosa, tomar enteros, sin indicación literal de crup)",
-        "Adrenalina `1 mg/mL (1:1000)` B. Braun (`CIMA 68552`: 1 mg/mL sin sulfitos en ficha verificada — uso nebulizado en crup requiere contrato pediátrico local)"
+        "Fortecortín IV `4 mg/mL` y `40 mg/5 mL` (`CIMA 36225`/`57036`: equivalencia sal/base **`4 mg fosfato = 3,33 mg base`**; `0,6 mg/kg` máx `12 mg` en crup grave)",
+        "Fortecortín `1/4/8 mg` comprimidos (`CIMA 32224`, Jul 2023: `44 mg` lactosa, tomar enteros, sin indicación literal de crup)",
+        "Estilsona `7 mg/mL` gotas orales en suspensión (`CIMA 47546`, prednisolona esteaglato: alternativa líquida comercializada en ES `1 mg/kg = 0,15 mL/kg = 6 gotas/kg`, máx `40 mg`, contiene `E-218`)",
+        "Adrenalina `1 mg/mL (1:1000)` solución inyectable (`CIMA 68552` B. Braun / `35403` Level / `89175` Basi: `0,5 mL/kg` máx `5 mL` nebulizada *off-label*, sulfitos `E-222/E-223`, observación `>= 3–4 h` -> `DEC-PED-CROUP-ADR-NEB-01`)"
       ],
-      "local_availability_gap": "**NO existe solución oral comercial de dexametasona pediátrica en CIMA ES** -> `oral_dexamethasone_commercial_es: null` (exige fórmula magistral o pauta institucional validada; no extrapolar soluciones orales UK/US/AU)."
+      "localized_unavailability_restrictions": {
+        "oral_dexamethasone_commercial_es": {
+          "status": "NO_COMMERCIAL_LIQUID_PRODUCT_IN_CIMA_ES",
+          "local_preparation_contract": "Fórmula magistral tipificada (`Formulario Nacional AEMPS / SEFH`): solución/suspensión oral de dexametasona `1 mg/mL` (`0,15 mg/kg` leve-moderado; `0,6 mg/kg` máx `12 mg` grave -> `DEC-PED-CROUP-DEXA-01`), o alternativa comercial líquida `Estilsona` (`CIMA 47546`)."
+        }
+      },
+      "extrapolation_guard": "No extrapolar soluciones orales comerciales UK/US/AU a CIMA ES."
     },
     "PT": {
       "jurisdiction_label": "Portugal (INFARMED Infomed)",
-      "product_contract_status": "RCM PT específicos de dexametasona oral/IV y adrenalina nebulizada pediátrica pendientes (`not_evaluable` a nivel de `product_id` PT; no extrapolar CIMA ES)."
+      "contract_status": "VERIFIED_PT_PRODUCT_AND_COMPOUNDING_CONTRACT",
+      "verified_products": [
+        "Dexametasona Kabi `4 mg/mL` solução injetável ou para perfusão (Fresenius Kabi PT) / Decadron `4 mg/mL` (`4 mg` fosfato = `3,33 mg` base; `0,6 mg/kg` máx `12 mg` en crup grave)",
+        "Adrenalina Labesfal `1 mg/mL (1:1000)` solução injetável (INFARMED PT, uso hospitalar exclusivo: contiene metabissulfito de sódio `E223`; vía nebulizada `0,5 mL/kg` máx `5 mL` *off-label* en crup grave con observación `>= 3–4 h` -> `DEC-PED-CROUP-ADR-NEB-01`)"
+      ],
+      "localized_unavailability_restrictions": {
+        "oral_dexamethasone_commercial_pt": {
+          "status": "NO_COMMERCIAL_LIQUID_PRODUCT_IN_INFARMED_PT",
+          "local_preparation_contract": "Manipulação magistral hospitalaria de dexametasona `1 mg/mL` solución oral (o alternativa oral prednisolona `Lepicortinolo`); prohibido equiparar automáticamente `Celestone 0,5 mg/mL` (`23-03-2017`, betametasona con `310 mg/mL` propilenoglicol) sin protocolo pediátrico local."
+        }
+      },
+      "extrapolation_guard": "No extrapolar CIMA ES ni soluciones orales UK/US a PT."
     },
     "US": {
-      "jurisdiction_label": "Estados Unidos (FDA / CPS-AAP)",
-      "availability_and_dosing_notes": "Existe solución oral de dexametasona `0,5 mg/5 mL` y concentrado `1 mg/mL`, y adrenalina racémica `2,25 %` (`product_id` FDA pendiente si se automatiza prescripción US)."
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / CPS-AAP)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Dexamethasone Oral Solution `0.5 mg/5 mL` (`ANDA 088254`) & *Dexamethasone Intensol* Oral Concentrate `1 mg/mL` (`ANDA 088248` — `0.15 mg/kg` mild-moderate; `0.6 mg/kg` max `12 mg` severe -> `DEC-PED-CROUP-DEXA-01`)",
+        "Dexamethasone Sodium Phosphate Injection `4 mg/mL` / `10 mg/mL` (`ANDA`)",
+        "Epinephrine Injection `1 mg/mL (1:1000)` (*Adrenalin* `NDA 204200`: `0.5 mL/kg` max `5 mL` nebulized -> `DEC-PED-CROUP-ADR-NEB-01`)",
+        "Racepinephrine Inhalation Solution `2.25%` (*Asthmanefrin / S2*: `0.5 mL` in `3 mL` NS)"
+      ],
+      "extrapolation_guard": "No extrapolar concentrados orales ni adrenalina racémica US a ES/PT."
     },
     "UK_REFERENCE": {
       "jurisdiction_label": "Reino Unido (NICE CKS / BNFc — consulta de referencia)",

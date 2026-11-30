@@ -405,26 +405,44 @@
   "national_pharmacological_and_regulatory_adapters": {
     "ES": {
       "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_CONTRACT_WITH_LOCALIZED_UNAVAILABILITY_DILTIAZEM_IV",
       "verified_products": [
-        "Brevibloc `10 mg/mL` (`CIMA 72349`: contraindicado en las **48 h** posteriores a verapamilo IV; excluye preexcitación)",
-        "Beloken `1 mg/mL` (`CIMA 56989`, rev. 01/2021)",
-        "Digoxina Kern `0,25 mg/mL` (`CIMA 34753`: 10–20 min; etanol/propilenglicol)",
-        "Trangorex IV (`CIMA 54723`: solo SG 5 %)",
-        "Manidón IV (`CIMA 39784`: comercializado; fecha §10 PDF aún pendiente de apertura interactiva)",
-        "Diltiazem IV: **`product_smpc_iv_unverified`** en CIMA ES (`Masdil 59911` es oral; `60101` anulado)"
+        "Brevibloc `10 mg/mL` (`CIMA 72349`: contraindicado en las **48 h** posteriores a verapamilo IV; excluye preexcitación WPW)",
+        "Beloken `1 mg/mL` (`CIMA 56989`, rev. `01/2021`)",
+        "Manidón `2,5 mg/mL` solución inyectable (`CIMA 39784`, autorizado `31/05/1964`, comercializado: `5 mg/2 mL`, `6,69 mg Na+/amp.`, bolo IV lento `>= 2 min`; fecha §10 PDF editorial pendiente sin bloquear uso)",
+        "Digoxina Kern `0,25 mg/mL` (`CIMA 34753`: `10–20 min`; etanol/propilenglicol)",
+        "Trangorex IV (`CIMA 54723`, rev. Ene 2022: solo SG 5 %, vía central si `> 2 mg/mL`, sin DEHP, `60 mg` alcohol bencílico/amp.)"
       ],
+      "localized_unavailability_restrictions": {
+        "diltiazem_iv_es": {
+          "status": "NOT_MARKETED_IN_ES",
+          "local_preparation_contract": null,
+          "rationale_es": "Sin presentación parenteral activa de diltiazem en CIMA AEMPS (`Masdil CIMA 59911` es oral y `CIMA 60101` consta anulado). En asma aguda con `FEVI > 40 %` sin WPW utilizar `Manidón IV` (`CIMA 39784`)."
+        }
+      },
       "extrapolation_guard": "No extrapolar disponibilidad US de diltiazem IV a CIMA ES."
     },
     "PT": {
       "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_PRODUCT_CONTRACT",
       "verified_products": [
-        "Isoptin `5 mg/2 mL` IV (06-12-2010) + Lopresor PT (24-10-2014): contraindicación IV conjunta confirmada"
+        "Isoptin `5 mg/2 mL` solução injetável (`06-12-2010`) + Lopresor PT (`24-10-2014`): contraindicación IV conjunta confirmada",
+        "Brevibloc `10 mg/mL` solução injetável (Baxter PT, INFARMED `11-05-2015`: frasco `100 mg/10 mL`, `28 mg Na+/frasco`, incompatible con bicarbonato sódico y otros fármacos, contraindicado tras verapamilo IV `DUP-05`)",
+        "Lanoxin `0,5 mg/2 mL (0,25 mg/mL)` solução injetável (Aspen PT, INFARMED: perfusión `10–20 min`, ajuste por `cockcroft-gault` y K+, reducir `50 %` si amiodarona)",
+        "Cordarone `150 mg/3 mL` solução injetável (Sanofi PT, INFARMED `18-02-2022`: **`60 mg` alcohol bencílico/ampolla** — contraindicada en neonatos/prematuros — y `~56 mg` yodo/ampolla; diluir exclusivamente en `SG 5 %`; contraindicada en WPW por `ESC 2024` Clase III Daño)"
       ],
-      "pending_national_product_ids": "RCM PT de esmolol, digoxina IV y amiodarona IV pendientes si se exige `product_id` cerrado PT."
+      "extrapolation_guard": "No extrapolar diltiazem IV US a PT."
     },
     "US": {
-      "jurisdiction_label": "Estados Unidos (FDA / ACC-AHA-ACCP-HRS 2023)",
-      "availability_and_dosing_notes": "Diltiazem IV (`0,25 mg/kg` bolo + `5–15 mg/h`) ampliamente comercializado en EE. UU. (`product_id` FDA pendiente si se automatiza prescripción US); ventana cardioversión `< 48 h`."
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / 2023 ACC-AHA-ACCP-HRS AF)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Diltiazem HCl Injection `5 mg/mL` (*Cardizem* `NDA 020027` / `ANDA`: `0.25 mg/kg` IV over 2 min, repeat `0.35 mg/kg` after 15 min, infusion `5–15 mg/h`; contraindicated in HFrEF and WPW)",
+        "Metoprolol Tartrate Injection `5 mg/5 mL` (*Lopressor* `NDA 018704`) & Esmolol HCl Injection `10 mg/mL` (*Brevibloc* `NDA 019386`)",
+        "Digoxin Injection `0.25 mg/mL` (*Lanoxin* `NDA 009330`) & Amiodarone HCl Injection `150 mg/3 mL` (*Cordarone* `NDA 020377` / premixed *Nexterone* `NDA 022325`)",
+        "Ventana cardioversión referencia US: `< 48 h` (etiquetada separadamente de `<= 24 h` `ESC 2024`)"
+      ],
+      "extrapolation_guard": "No extrapolar diltiazem IV ni ventana `< 48 h` US al contrato EU/ES/PT."
     },
     "UK_REFERENCE": {
       "jurisdiction_label": "Reino Unido (NICE NG196 — consulta de referencia)",
