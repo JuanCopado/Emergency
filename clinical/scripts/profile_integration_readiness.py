@@ -196,6 +196,10 @@ def detect_defects(profile):
         found.append("CAP_ORAL_INTAKE_CRITERION_UNVERIFIED (el perfil la lista bajo ATS 2025 Tabla 6; el evaluador del repositorio no la usa; tabla primaria no leída)")
     if pid == "tx-stemi-acute-phase-adult" and re.search(r"coronariograf[ií]a urgente|SCASEST de muy alto riesgo", json.dumps(profile.get("required_inputs", []), ensure_ascii=False)):
         found.append("WELLENS_URGENT_ANGIOGRAPHY_CLAIM_UNVERIFIED (calificarlo de muy alto riesgo con coronariografía urgente: fuente primaria no leída)")
+    if re.search(r"[Ff]enito[ií]na s[óo]dica\s*`?20 mg/kg`?\s*IV[^.]{0,40}m[áa]x\s*`?1\.?500 mg", blob):
+        # Owner acceptance reconfirmed 2026-11-16 (module neurologic): adult phenytoin loading 20 mg/kg IV, maximum 2 g. The 1,500 mg
+        # ceiling belongs to fosphenytoin (mg PE); carrying it over to phenytoin contradicts the approved decision.
+        found.append("PHENYTOIN_ADULT_CEILING_BELOW_OWNER_APPROVED_2G (perfil: máx 1.500 mg; aceptación del propietario 2026-11-16: 2 g; el 1.500 mg es de fosfenitoína en mg PE)")
     if pid == "tx-cap-adult":
         rule = profile.get("treatment_and_pharmacological_preparation", {}).get("duration_and_clinical_stability_rule", {})
         # Reconciled: the profile keeps the repository's strict rule as operational and states the exact-boundary policy

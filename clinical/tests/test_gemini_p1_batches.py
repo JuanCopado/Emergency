@@ -67,6 +67,13 @@ class Batches(unittest.TestCase):
         # The human validation blocker never goes away by itself.
         self.assertTrue(all("INDEPENDENT_HUMAN_CLINICAL_VALIDATION" in r["material_blockers"] for r in ROWS.values()))
 
+    def test_phenytoin_ceiling_below_the_owner_approved_2_g_is_reported_until_the_profile_is_reissued(self):
+        # Registry v10 reconciliation (DELTA-397-380-04), confirmed against neurologic.md: the profile carries the fosphenytoin 1,500 mg PE ceiling.
+        blockers = ROWS["tx-status-epilepticus-adult-pediatric"]["material_blockers"]
+        self.assertTrue(any(b.startswith("PHENYTOIN_ADULT_CEILING_BELOW_OWNER_APPROVED_2G") for b in blockers))
+        neuro = (ROOT / "modules/neurologic.md").read_text(encoding="utf-8")
+        self.assertIn("20 mg/kg IV, maximum 2 g", neuro)
+
     def test_registry_v9_keeps_portugal_honest_and_the_monuril_sulfite_alert_active(self):
         # Third-party PDFs (manufacturer sites, pharmacists' order) are not Infomed readings: no profile may carry that label.
         for path in sorted((ROOT / "references").glob("profile-candidates-*/*.json")):
