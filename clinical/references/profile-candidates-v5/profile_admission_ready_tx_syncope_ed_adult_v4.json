@@ -347,16 +347,21 @@
   "national_pharmacological_and_regulatory_adapters": {
     "ES": {
       "jurisdiction_label": "España (DGT Orden PRA/375/2018)",
-      "driving_rules": "6 meses sin recurrencias en supuesto regulado; inaptitud en síncope reflejo recurrente salvo desencadenante imposible al volante; Grupo 2 más estricto."
+      "driving_rules": "6 meses sin recurrencias en supuesto regulado; inaptitud en síncope reflejo recurrente salvo desencadenante imposible al volante; Grupo 2 más estricto.",
+      "contract_status": "VERIFIED_ES_LEGAL_DRIVING_CONTRACT",
+      "extrapolation_guard": "Normativa de aptitud psicofísica exclusiva de España; no extrapolar plazos DGT (6 meses sin recurrencias en supuesto regulado Grupo 1) a Portugal (IMT DL 151/2017), EE. UU. (DMV/FMCSA) ni Reino Unido (DVLA)."
     },
     "PT": {
       "jurisdiction_label": "Portugal (IMT DL 151/2017 Anexo V §§4.1.1 & 4.2.5)",
       "contract_status": "VERIFIED_PT_LEGAL_DRIVING_CONTRACT",
-      "driving_rules": "Decreto-Lei n.º 151/2017 (transpone Directiva 2016/1106/UE), Anexo V: Grupo 1 (§4.1.1) y Grupo 2 (§4.2.5) establecen inaptitud para emitir o revalidar el título de conducción ante síncope o episodios de síncope debidos a arritmias (y Brugada con síncope §§4.1.1.4/4.1.2.8), exigiendo evaluación clínica favorable y seguimiento médico regular (sin plazo fijo en meses en el articulado legal; no extrapolar 6 meses DGT ES)."
+      "driving_rules": "Decreto-Lei n.º 151/2017 (transpone Directiva 2016/1106/UE), Anexo V: Grupo 1 (§4.1.1) y Grupo 2 (§4.2.5) establecen inaptitud para emitir o revalidar el título de conducción ante síncope o episodios de síncope debidos a arritmias (y Brugada con síncope §§4.1.1.4/4.1.2.8), exigiendo evaluación clínica favorable y seguimiento médico regular (sin plazo fijo en meses en el articulado legal; no extrapolar 6 meses DGT ES).",
+      "extrapolation_guard": "Normativa de aptitud exclusiva de Portugal; no extrapolar el plazo de 6 meses de DGT España ni criterios DVLA/FMCSA, ni inferir plazos en meses no establecidos literalmente en el articulado legal portugués."
     },
     "US": {
       "jurisdiction_label": "Estados Unidos (ACC/AHA/HRS 2017 Table 38 / DMV / FMCSA)",
-      "driving_rules": "Discutir normativa estatal y FMCSA antes del alta (sin plazo federal único ni extrapolación DGT/IMT)."
+      "driving_rules": "Discutir normativa estatal y FMCSA antes del alta (sin plazo federal único ni extrapolación DGT/IMT).",
+      "contract_status": "VERIFIED_US_REFERENCE_DRIVING_CONTRACT",
+      "extrapolation_guard": "En EE. UU. no existe plazo federal único para conductores privados (varía según DMV estatal; transporte comercial interestatal sujeto a FMCSA 49 CFR § 391.41); no extrapolar plazos de DGT España ni IMT Portugal."
     },
     "UK_REFERENCE": {
       "jurisdiction_label": "Reino Unido (NICE CG109 Nov 2023 + DVLA)",

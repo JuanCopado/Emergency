@@ -1,5 +1,9 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Cierre residual INTL-06 · 30/11/2026
+
+Sobre PR155 se incorporan seis guardias nacionales y once expedientes de revisión Gemini. El validador INTL-01–07 queda sin hallazgos estructurales, con cero perfiles clínicamente admitidos. El [recibo](../clinical/qa/INTL06_RESIDUAL_RECEIPT_20261130.md) conserva los bloqueos materiales de alta y fuentes; los flujos asistenciales independientes continúan en sus rutas sin promoción automática. La cola `ORQUESTACION.json` mantiene sus 12 IDs. `CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE`.
+
 ## Consolidación PR152–154 · 30/11/2026
 
 El candidato aislado incorpora los resolvedores y pruebas de frontera del commit Claude `2c1e2ff` sobre PR154, conserva los once perfiles actuales con INTL-06 y evita duplicar el árbol de perfiles anterior. `assess_v6` sigue en 0/11 admisiones; seis hallazgos INTL-06 y los defectos clínicos existentes permanecen. El [recibo técnico](../clinical/qa/PR152_154_CONSOLIDATION_20261130.md) delimita las conexiones de revisión y el desarrollo funcional aún abierto. La cola `ORQUESTACION.json` mantiene sus 12 IDs y no se abre una paralela. `CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE`.

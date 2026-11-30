@@ -13,6 +13,32 @@ from intl03_layers import conformance
 
 
 class OwnerDecisionsPackV2Tests(unittest.TestCase):
+    def test_six_residual_adapters_are_present_without_runtime_admission(self):
+        reference = ROOT / "references"
+        closure = json.loads((reference / "closure-pack-20261130/intl06_6_residual_adapters_closure_e1cd4d8a.json").read_text())
+        prep = json.loads(PREP_V6.read_text())
+        self.assertEqual(len(closure["items"]), 6)
+        self.assertEqual({item["id"] for item in closure["items"]}, {f"INTL06-RES-{n:02d}" for n in range(1, 7)})
+        self.assertIs(closure["runtime_allowed"], False)
+        files = dict(CANDIDATE_FILES_V6)
+        for item in closure["items"]:
+            profile = json.loads((reference / "profile-candidates-v5" / files[item["profile_id"]]).read_text())
+            adapter = profile["national_pharmacological_and_regulatory_adapters"][item["jurisdiction"]]
+            self.assertEqual(adapter["contract_status"], item["contract_status"])
+            self.assertEqual(adapter["extrapolation_guard"], item["extrapolation_guard"])
+        self.assertTrue(all(row["intl06_national_adapters_closed"] for row in prep["profiles"]))
+
+    def test_admission_dossiers_are_review_material_and_do_not_clear_content_blockers(self):
+        pack = ROOT / "references/closure-pack-20261130"
+        dossiers = json.loads((pack / "individual_admission_dossiers_11_profiles_e1cd4d8a.json").read_text())
+        self.assertIs(dossiers["runtime_allowed"], False)
+        self.assertEqual(len(dossiers["dossiers_prioritized_by_least_blockers"]), 11)
+        self.assertIn("autorrevisión", dossiers["self_review_disclosure"].lower())
+        report = {row["profile_id"]: row for row in assess_v6()}
+        self.assertTrue(all(not row["ready_for_activation"] for row in report.values()))
+        self.assertTrue(any("CAP_STABILITY" in blocker for blocker in report["tx-cap-adult"]["material_blockers"]))
+        self.assertIn("PE_RIVAROXABAN_MISSED_DOSE_ABSENT_FROM_DISCHARGE", report["tx-pulmonary-embolism-dvt-adult"]["material_blockers"])
+
     def test_intl06_closure_contract_matches_the_review_candidates(self):
         reference = ROOT / "references"
         closure = json.loads((reference / "closure-pack-20261130/intl06_21_national_adapters_closure_25c6fa52.json").read_text())
@@ -58,12 +84,12 @@ class OwnerDecisionsPackV2Tests(unittest.TestCase):
         self.assertTrue(all(not row["structural_problems"] and not row["decision_field_issues"] for row in report))
         self.assertTrue(all("INDEPENDENT_HUMAN_CLINICAL_VALIDATION" in row["material_blockers"] for row in report))
         self.assertTrue(all(not row["ready_for_activation"] for row in report))
-        self.assertEqual(sum(len(row["intl_conformance_findings"]["INTL-06"]) for row in report), 6)
+        self.assertEqual(sum(len(row["intl_conformance_findings"]["INTL-06"]) for row in report), 0)
         intl = [conformance(json.loads((ROOT / "references/profile-candidates-v5" / name).read_text()))
                 for _, name in CANDIDATE_FILES_V6]
         self.assertTrue(all(not result["findings"][rule]
                             for result in intl for rule in ("INTL-01", "INTL-02", "INTL-03", "INTL-04", "INTL-05", "INTL-07")))
-        self.assertEqual(sum(len(result["findings"]["INTL-06"]) for result in intl), 6)
+        self.assertEqual(sum(len(result["findings"]["INTL-06"]) for result in intl), 0)
 
     def test_new_alert_closure_cannot_activate_registry(self):
         report = alerts_closure_report("coexistence_and_alerts_primary_evidence_closure_v5.json")

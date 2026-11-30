@@ -1,3 +1,5 @@
+30/11 · Seis adaptadores INTL-06 residuales incorporados sobre PR155; validador INTL-01–07: 0 hallazgos, 11/11 hashes locales y 0/11 admisiones. Once expedientes Gemini conservados como autorrevisión; CAP, TEP/TVP, teléfonos y otros bloqueos clínicos permanecen. [Recibo](qa/INTL06_RESIDUAL_RECEIPT_20261130.md). CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.
+
 30/11 · Consolidación PR152–154 en rama aislada: resolvedores de cuatro decisiones aprobadas conectados al evaluador de revisión donde procede; índice v6 y candidatos v5 como fuente única, seis hallazgos INTL-06 retenidos en tres perfiles. Sin admisión ni runtime. [Recibo](qa/PR152_154_CONSOLIDATION_20261130.md). CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.
 
 30/11 · INTL-06 (rama aislada PR153): paquete de 13 JSON y 11/11 hashes incorporados; 21 filas contractuales cotejadas con adaptadores, seis hallazgos INTL-06 adicionales permanecen; 11/11 perfiles siguen sin admisión. Cuatro residuales documentales localizados. [Recibo y límites](qa/INTL06_CLOSURE_RECEIPT_20261130.md). CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.

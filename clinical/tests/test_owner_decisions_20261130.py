@@ -224,7 +224,7 @@ class LatestCandidatesV6(unittest.TestCase):
         self.assertIn("WELLENS_GROUPED_WITH_REPERFUSION_EQUIVALENTS", blockers["tx-stemi-acute-phase-adult"])
         self.assertIn("PE_RIVAROXABAN_MISSED_DOSE_ABSENT_FROM_DISCHARGE", blockers["tx-pulmonary-embolism-dvt-adult"])
         self.assertEqual(REPORT6["tx-renal-colic-and-uti-adult"]["material_blockers"], [readiness.UNIVERSAL_BLOCKER])
-        self.assertIn("INTL-06:NO_EXTRAPOLATION_GUARD_OR_CONTRACT_STATUS:PT", REPORT6["tx-ssti-cellulitis-abscess-adult"]["material_blockers"])
+        self.assertEqual(REPORT6["tx-ssti-cellulitis-abscess-adult"]["material_blockers"], [readiness.UNIVERSAL_BLOCKER])
 
     def test_checker_flags_a_confirmed_decision_that_the_profile_does_not_incorporate_or_still_lists_open(self):
         issues = readiness.decision_field_issues({"profile_id": "x", "pending_owner_medical_decisions": ["DEC-SYNCOPE-BRADY-THRESHOLD-01"]}, [],

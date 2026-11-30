@@ -1,5 +1,7 @@
 # PR152–154 · consolidación técnica aislada
 
+> Corte histórico de PR155 antes del cierre de seis adaptadores. El estado estructural vigente y los límites clínicos están en [INTL06_RESIDUAL_RECEIPT_20261130.md](INTL06_RESIDUAL_RECEIPT_20261130.md).
+
 Receptor: PR154 `e1cd4d8ab7376fe03188f7377a447980dba22449`. Origen adicional: commit Claude `2c1e2ff4186247e104dab36ca07f31b621abd66a` en PR152, descendiente de `7cf9a0ad2a52bb4d6014f5b97726dc4ae4b43d75`. PR153 `25c6fa52118e05097bd29d367379eb629463ac5f` y PR154 ya contienen las once decisiones aprobadas, once candidatos de revisión y las 21 correcciones enumeradas del cierre INTL-06. Esta rama incorpora del commit Claude sus cuatro resolvedores, pruebas de frontera y las conexiones del evaluador de casos, sin reimportar sus once archivos de perfiles previos a INTL-06.
 
 ## Fuente única y versiones

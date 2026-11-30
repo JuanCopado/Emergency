@@ -158,7 +158,7 @@ class InternationalConformance(unittest.TestCase):
 
     def test_intl_06_gap_is_explicit_adapters_without_a_guard_while_the_top_flag_is_false(self):
         total = sum(len(r["findings"]["INTL-06"]) for r in self.CONFORMANCE.values())
-        self.assertEqual(total, 11)  # historical file selection overlaps the newer candidate bytes
+        self.assertEqual(total, 9)  # historical file selection overlaps the newer candidate bytes
         for result in self.CONFORMANCE.values():
             for finding in result["findings"]["INTL-06"]:
                 self.assertTrue(finding.startswith("NO_EXTRAPOLATION_GUARD_OR_CONTRACT_STATUS:"))

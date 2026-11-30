@@ -444,14 +444,18 @@
         "Actilyse `CIMA 59494` (Abr 2026, 0 gentamicina)",
         "Clexane `CIMA 62472` / Inhixa / Arixtra / Eliquis / Rivaroxabán EMA",
         "Heparina `1 %` vs `5 %`"
-      ]
+      ],
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT_WITH_STOCK_GUARD",
+      "extrapolation_guard": "No extrapolar etiquetas FDA US (Activase/Lovenox/Eliquis/Xarelto) ni presentaciones PT a España; verificar concentración comercial de heparina sódica (1 % [1.000 UI/mL] vs. 5 % [5.000 UI/mL]) en stock hospitalario sin asumir product_id comercial único."
     },
     "PT": {
       "jurisdiction_label": "Portugal (INFARMED Infomed d0f741a5 + EMA)",
       "verified_products": [
         "Actilyse `10/20/50 mg` (`24-06-2026`, AIMs `2275881`/`8734301`/`8734319`, 0 gentamicina, §6.2 incompatible dextrosa y heparina en mismo catéter, §4.3 `INR > 1,3`)",
         "Inhixa / Arixtra / Eliquis / Rivaroxabán EMA"
-      ]
+      ],
+      "contract_status": "VERIFIED_PT_PRODUCT_CONTRACT_WITH_NON_EMA_BRAND_GUARD",
+      "extrapolation_guard": "No extrapolar CIMA ES (Clexane 62472) ni etiquetas FDA US a Portugal; marcas nacionales PT no centralizadas de HBPM sin PDF directo en Infomed no se reclasifican como verificadas."
     },
     "US": {
       "jurisdiction_label": "Estados Unidos (FDA DailyMed / 2026 AHA-ACC PE / CHEST 2021 / ASH 2020)",
