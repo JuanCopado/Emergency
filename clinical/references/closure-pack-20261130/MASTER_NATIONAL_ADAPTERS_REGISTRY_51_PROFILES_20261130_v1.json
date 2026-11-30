@@ -1,0 +1,1967 @@
+{
+  "schema": "emergency.master-national-adapters-registry-51-profiles.pr157.v1",
+  "generated_utc": "2026-11-30T22:25:00Z",
+  "pr_reference": "PR157 (Master Consolidation — International Adaptation Layer)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "last_checked_modified": false,
+  "architecture_invariants": {
+    "country_separated_from_ui_language": true,
+    "selectable_countries_territories_preserved": 249,
+    "protocol_duplication_by_country_prohibited": true,
+    "cross_country_smpc_extrapolation_allowed": false,
+    "unverified_products_reclassified_as_verified": 0
+  },
+  "coverage_summary": {
+    "profiles_with_complete_ES_PT_US_adapters": 51,
+    "intl06_gaps": 0,
+    "p0_residual_intl06_items_closed": 6,
+    "p1_reusable_molecule_contracts_total": 44,
+    "pt_profiles_with_explicit_pending_infomed_pdf_guard": 31,
+    "es_profiles_with_mse_or_unavailability_restrictions": 9,
+    "us_profiles_with_unavailability_restrictions": 6
+  },
+  "p0_intl06_residual_closure": [
+    {
+      "id": "INTL06-RES-01",
+      "profile_id": "tx-pulmonary-embolism-dvt-adult",
+      "jurisdiction": "ES",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT_WITH_STOCK_GUARD",
+      "primary_sources": [
+        "AEMPS CIMA 59494 (Actilyse 10/20/50 mg, rev. Abr 2026)",
+        "AEMPS CIMA 62472 (Clexane, rev. Feb 2022)",
+        "EMA EPAR Inhixa (EU/1/16/1132, act. 16/07/2026), Arixtra, Eliquis (act. 10/04/2026), Rivaroxaban (act. 06/11/2026)"
+      ],
+      "extrapolation_guard": "No extrapolar etiquetas FDA US (Activase/Lovenox/Eliquis/Xarelto) ni presentaciones PT a España; verificar concentración comercial de heparina sódica (1 % [1.000 UI/mL] vs. 5 % [5.000 UI/mL]) en stock hospitalario sin asumir product_id comercial único."
+    },
+    {
+      "id": "INTL06-RES-02",
+      "profile_id": "tx-pulmonary-embolism-dvt-adult",
+      "jurisdiction": "PT",
+      "contract_status": "VERIFIED_PT_PRODUCT_CONTRACT_WITH_NON_EMA_BRAND_GUARD",
+      "primary_sources": [
+        "INFARMED Infomed d0f741a5 — Actilyse 10/20/50 mg RCM (§10 24-06-2026, AIMs 2275881/8734301/8734319)",
+        "INFARMED PT — Heparina Sódica 25.000 U.I./5 mL (5 %) solução injetável (rev. 14-07-2014)",
+        "EMA EPAR Inhixa, Arixtra, Eliquis, Rivaroxaban (centralizados válidos en PT)"
+      ],
+      "extrapolation_guard": "No extrapolar CIMA ES (Clexane 62472) ni etiquetas FDA US a Portugal; marcas nacionales PT no centralizadas de HBPM sin PDF directo en Infomed no se reclasifican como verificadas."
+    },
+    {
+      "id": "INTL06-RES-03",
+      "profile_id": "tx-syncope-ed-adult",
+      "jurisdiction": "ES",
+      "contract_status": "VERIFIED_ES_LEGAL_DRIVING_CONTRACT",
+      "primary_sources": [
+        "España: Real Decreto 818/2009 Anexo IV modificado por Orden PRA/375/2018 (BOE-A-2018-4958, epígrafe 4) y Guía DGT 2018"
+      ],
+      "extrapolation_guard": "Normativa de aptitud psicofísica exclusiva de España; no extrapolar plazos DGT (6 meses sin recurrencias en supuesto regulado Grupo 1) a Portugal (IMT DL 151/2017), EE. UU. (DMV/FMCSA) ni Reino Unido (DVLA)."
+    },
+    {
+      "id": "INTL06-RES-04",
+      "profile_id": "tx-syncope-ed-adult",
+      "jurisdiction": "PT",
+      "contract_status": "VERIFIED_PT_LEGAL_DRIVING_CONTRACT",
+      "primary_sources": [
+        "Portugal: Decreto-Lei n.º 138/2012 Anexo V modificado por Decreto-Lei n.º 151/2017 (Directiva 2016/1106/UE, §§4.1.1, 4.1.3 y 4.2.5)"
+      ],
+      "extrapolation_guard": "Normativa de aptitud exclusiva de Portugal; no extrapolar el plazo de 6 meses de DGT España ni criterios DVLA/FMCSA, ni inferir plazos en meses no establecidos literalmente en el articulado legal portugués."
+    },
+    {
+      "id": "INTL06-RES-05",
+      "profile_id": "tx-syncope-ed-adult",
+      "jurisdiction": "US",
+      "contract_status": "VERIFIED_US_REFERENCE_DRIVING_CONTRACT",
+      "primary_sources": [
+        "2017 ACC/AHA/HRS Guideline for Syncope (Circulation 2017;136:e60-e122, Table 38, doi:10.1161/CIR.0000000000000499)",
+        "FMCSA 49 CFR § 391.41(b)(4) & ACEP CEDR Measure ACEP 60"
+      ],
+      "extrapolation_guard": "En EE. UU. no existe plazo federal único para conductores privados (varía según DMV estatal; transporte comercial interestatal sujeto a FMCSA 49 CFR § 391.41); no extrapolar plazos de DGT España ni IMT Portugal."
+    },
+    {
+      "id": "INTL06-RES-06",
+      "profile_id": "tx-ssti-cellulitis-abscess-adult",
+      "jurisdiction": "PT",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_SECOND_LINE_GUARD",
+      "primary_sources": [
+        "INFARMED PT — Flucloxacilina (FLOXIL 19-11-2021, cápsulas 500 mg 04-03-2022, inyectable 500 mg 29-06-2023)",
+        "INFARMED PT — Amoxicilina + Ácido Clavulânico Pentafarma 875/125 mg (16-07-2021) y Clavamox DT Bial (06/2025)"
+      ],
+      "extrapolation_guard": "No extrapolar CIMA ES (Septrin Forte 48671, Dalacin 58783, Cefalexina 54302, Cloxacilina 55398) ni etiquetas FDA US a Portugal; cotrimoxazol, clindamicina y cefalexina PT permanecen bajo unverified_national_product_ids hasta verificación directa de RCM en Infomed."
+    }
+  ],
+  "reusable_molecule_contracts_p1": {
+    "colchicine_oral_acute_gout": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Colchicina SEID 0,5 mg (CIMA 78947)",
+        "excluded": [
+          "AGEPHA 0,5 mg"
+        ]
+      },
+      "PT": {
+        "status": "VERIFIED_PT_RCM_PENDING_REGIMEN_DECISION",
+        "product": "Colchicine 1 mg Jaba Recordati (med_id=2073)",
+        "excluded": [
+          "AGEPHA 0,5 mg"
+        ]
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Colcrys 0.6 mg (NDA 022352)",
+        "excluded": [
+          "Lodoco 0.5 mg (NDA 215727)"
+        ]
+      },
+      "origin_batch": "P1_BATCH_1"
+    },
+    "pantoprazole_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Pantoprazol Normon 40 mg IV (CIMA 69698) / Accord (79327) / Normogen (85854)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Pantoprazole Sodium for Injection 40 mg (FDA reference)"
+      },
+      "origin_batch": "P1_BATCH_1"
+    },
+    "variceal_splanchnic_vasoactive_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "products": [
+          "Glypressin 1 mg (CIMA 72359 / 61412)",
+          "Somatostatina 3/6 mg (CIMA 69157 / 63672)"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": []
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Sandostatin octreotide IV (NDA 019667)"
+        ],
+        "unavailable": [
+          "terlipressin_variceal_not_fda_approved"
+        ]
+      },
+      "origin_batch": "P1_BATCH_1"
+    },
+    "adrenaline_im_and_autoinjector": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "products": [
+          "Adrenalina 1 mg/mL (CIMA 68552/35403/89175)",
+          "Altellus 300/150 µg (CIMA 67264)",
+          "Jext 150/300 µg (CIMA 73186)"
+        ]
+      },
+      "PT": {
+        "status": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "products": [
+          "Adrenalina Labesfal 1 mg/mL",
+          "EpiPen 150/300 µg (INFARMED 12-11-2020)",
+          "Anapen 300 µg (INFARMED 29-05-2017)"
+        ]
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Adrenalin 1 mg/mL (NDA 204200)",
+          "EpiPen 0.3/0.15 mg (NDA 019430)",
+          "neffy 2 mg nasal (NDA 214697, outpatient >=30 kg)"
+        ]
+      },
+      "origin_batch": "P1_BATCH_1"
+    },
+    "regular_human_insulin_iv_u100": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Actrapid 100 UI/mL vial (EMA EU/1/02/230, CIMA 02230003; vial only for IV)"
+      },
+      "PT": {
+        "status": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "product": "Actrapid 100 UI/mL vial (EMA EU/1/02/230 centralized; vial only for IV)"
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Humulin R U-100 (BLA 018780)",
+          "Novolin R U-100 (BLA 019938)"
+        ],
+        "high_alert_guard": "NEVER confuse with U-500"
+      },
+      "origin_batch": "P1_BATCH_1"
+    },
+    "potassium_chloride_concentrate_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Cloruro de potasio 2 mEq/mL 15% (CIMA 72540/60354/61371; high-alert diluted only)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null,
+        "high_alert_guard": "Universal diluted-only guard active"
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Potassium Chloride for Injection / premixed IV bags (ISMP High-Alert)"
+      },
+      "origin_batch": "P1_BATCH_1"
+    },
+    "norepinephrine_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Noradrenalina Normon (CIMA 70000) / B. Braun (62002) 0,5 mg/mL base = 1 mg/mL bitartrato (5 mg base / 10 mL)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Levophed 1 mg/mL base (4 mg/4 mL base)"
+      },
+      "origin_batch": "P1_BATCH_2"
+    },
+    "vancomycin_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Vancomicina Pfizer (CIMA 73785) / Normon (85651) 1000 mg (<= 10 mg/min)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Vancomycin HCl for Injection (<= 10 mg/min, AUC TDM)"
+      },
+      "origin_batch": "P1_BATCH_2"
+    },
+    "tenecteplase_ais_25mg": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Metalyse 25 mg / 5.000 U (EMA EU/1/00/169, 0,25 mg/kg max 25 mg)"
+      },
+      "PT": {
+        "status": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "product": "Metalyse 25 mg / 5.000 U (EMA EU/1/00/169, 0,25 mg/kg max 25 mg)"
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "TNKase 25 mg vial (BLA 103909, FDA AIS approval March 2025, 0.25 mg/kg max 25 mg)"
+      },
+      "origin_batch": "P1_BATCH_2"
+    },
+    "levetiracetam_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Levetiracetam 100 mg/mL (CIMA 76285/75531/81586, 500 mg/5 mL)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Levetiracetam Injection 100 mg/mL (Keppra IV reference)"
+      },
+      "origin_batch": "P1_BATCH_2"
+    },
+    "valproate_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Depakine 400 mg (CIMA 60352) / Altan 400 mg (CIMA 68033)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Valproate Sodium Injection 100 mg/mL (Depacon reference)"
+      },
+      "origin_batch": "P1_BATCH_2"
+    },
+    "ampicillin_iv_cns": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Ampicilina Antibiotice 1 g (CIMA 89095: 2 g q4h over 20–30 min, 66 mg Na+/g)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Ampicillin Sodium for Injection (2 g IV q4h)"
+      },
+      "origin_batch": "P1_BATCH_2"
+    },
+    "calcium_iv_gluconate_vs_chloride": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "products": [
+          "Suplecal Mini-Plasco 94 mg/mL (CIMA 69465: 2,25 mmol/10 mL)",
+          "Cloruro de Calcio Braun 100 mg/mL (CIMA 49072: 6,8 mmol/10 mL)"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": []
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Calcium Gluconate 10% (2.3 mmol/10 mL)",
+          "Calcium Chloride 10% (6.8 mmol/10 mL)"
+        ]
+      },
+      "origin_batch": "P1_BATCH_3"
+    },
+    "sodium_zirconium_cyclosilicate_oral": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Lokelma 5/10 g (EMA centralized: 10 g TID <= 48 h)"
+      },
+      "PT": {
+        "status": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "product": "Lokelma 5/10 g (EMA centralized: 10 g TID <= 48 h)"
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Lokelma 5/10 g (NDA 207078: 10 g TID <= 48 h)"
+      },
+      "origin_batch": "P1_BATCH_3"
+    },
+    "fondaparinux_2_5mg_acs": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Arixtra 2,5 mg SC (EMA centralized; CrCl >= 20; UFH bolus in PCI)"
+      },
+      "PT": {
+        "status": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "product": "Arixtra 2,5 mg SC (EMA centralized; CrCl >= 20; UFH bolus in PCI)"
+      },
+      "US": {
+        "status": "NOT_FDA_APPROVED_FOR_ACS",
+        "product": null
+      },
+      "origin_batch": "P1_BATCH_3"
+    },
+    "labetalol_and_urapidil_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "products": [
+          "Trandate 5 mg/mL (CIMA 55318)",
+          "Labetalol SALF 5 mg/mL (CIMA 89082)",
+          "Elgadil/Urapidil Accord 5 mg/mL (CIMA 60241/76741)"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": []
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Labetalol IV 5 mg/mL",
+          "Nicardipine IV",
+          "Clevidipine IV"
+        ],
+        "unavailable": [
+          "urapidil_not_fda_approved"
+        ]
+      },
+      "origin_batch": "P1_BATCH_3"
+    },
+    "nimodipine_enteral_asah": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Nimotop 30 mg comp. (CIMA 58074: 60 mg enteral q4h x 21 d; NEVER IV)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Nimodipine 30 mg / Nymalize oral solution (FDA Boxed Warning NEVER IV)"
+      },
+      "origin_batch": "P1_BATCH_3"
+    },
+    "hydrocortisone_iv_crisis": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "products": [
+          "Hidrocortisona Lorien 100 mg (CIMA 86292: 100 mg base)",
+          "Actocortina 75 mg (CIMA 28824: 74,53 mg base)"
+        ]
+      },
+      "PT": {
+        "status": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "product": "Solu-Cortef 100 mg/2 mL (Pfizer PT: 100 mg base)"
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Solu-Cortef 100 mg/2 mL Act-O-Vial (NDA 009866: 100 mg base)"
+      },
+      "origin_batch": "P1_BATCH_3"
+    },
+    "hypertonic_saline_3pct_and_desmopressin": {
+      "ES": {
+        "status": "VERIFIED_ES_COMPOUNDING_AND_PRODUCT_CONTRACT",
+        "products": [
+          "NaCl 20 % concentrado (CIMA 61136/63865 -> PNT Farmacia NaCl 3 %)",
+          "Minurin 4 mcg/mL IV (CIMA 56947)"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": []
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "3% NaCl Injection USP premixed bag (513 mEq/L)",
+          "Desmopressin 4 mcg/mL IV"
+        ]
+      },
+      "origin_batch": "P1_BATCH_4"
+    },
+    "n_acetylcysteine_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Hidónac Antídoto 200 mg/mL (CIMA 61820: 5 g/25 mL, cap 110 kg FT)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Acetadote 200 mg/mL (NDA 021539, cap 100 kg consensus)"
+      },
+      "origin_batch": "P1_BATCH_4"
+    },
+    "naloxone_iv_and_nasal": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "products": [
+          "Naloxona Kern/Braun 0,4 mg/mL (CIMA 69374/56465)",
+          "Nyxoid 1,8 mg nasal (EMA)"
+        ]
+      },
+      "PT": {
+        "status": "VERIFIED_PT_PARTIAL_CONTRACT",
+        "products": [
+          "Nyxoid 1,8 mg nasal (EMA)"
+        ],
+        "unverified": [
+          "naloxone_iv_pt"
+        ]
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Naloxone 0.4 mg/mL IV",
+          "Narcan 4 mg nasal (NDA 208411)"
+        ]
+      },
+      "origin_batch": "P1_BATCH_4"
+    },
+    "adenosine_and_isoprenaline_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "products": [
+          "Adenocor 6 mg/2 mL (CIMA 59762)",
+          "Aleudrina/Isoprenalina 0,2 mg/mL (CIMA 47131/91119: 5 mcg/min fixed)"
+        ]
+      },
+      "PT": {
+        "status": "VERIFIED_PT_PARTIAL_CONTRACT",
+        "products": [
+          "Isoprenalina Macure PT (5 mcg/min fixed)"
+        ],
+        "unverified": [
+          "adenosine_iv_pt"
+        ]
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Adenosine 6 mg/2 mL",
+          "Isoproterenol 0.2 mg/mL (5 mcg/min fixed)"
+        ]
+      },
+      "origin_batch": "P1_BATCH_4"
+    },
+    "tranexamic_acid_iv_trauma": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Amchafibrin 500 mg/5 mL (CIMA 49708: 1 g = 2 amp. = 10 mL; <= 3 h)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Tranexamic Acid 1000 mg/10 mL (Cyklokapron / premixed 1 g/100 mL; <= 3 h)"
+      },
+      "origin_batch": "P1_BATCH_4"
+    },
+    "clevidipine_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Cleviprex 0,5 mg/mL (CIMA 76595: soy/egg allergy, undiluted, 12 h hang-time)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Cleviprex 0.5 mg/mL IV emulsion (12 h hang-time)"
+      },
+      "origin_batch": "P1_BATCH_5"
+    },
+    "piperacillin_tazobactam_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Piperacilina/Tazobactam Kabi/Sala 4 g/0,5 g (CIMA 71601/68080: 30 min)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Zosyn 4.5 g IV"
+      },
+      "origin_batch": "P1_BATCH_5"
+    },
+    "metronidazole_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Metronidazol Braun/Normon 5 mg/mL (CIMA 59662/62224: 500 mg/100 mL)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Metronidazole Injection 500 mg/100 mL"
+      },
+      "origin_batch": "P1_BATCH_5"
+    },
+    "thionamides_and_propranolol": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_AND_MSE_CONTRACT",
+        "products": [
+          "Tirodril 5 mg (CIMA 24700)",
+          "Sumial 10/40 mg (CIMA 42504/42506)",
+          "PTU via AEMPS MSE"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": []
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Propylthiouracil 50 mg",
+          "Methimazole 10 mg",
+          "Propranolol"
+        ]
+      },
+      "origin_batch": "P1_BATCH_5"
+    },
+    "levothyroxine_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Levotiroxina Sanofi 500 mcg IV (CIMA 77114: 2 h stability, 2–8 C, steroid first)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Levothyroxine Sodium for Injection 100/200/500 mcg"
+      },
+      "origin_batch": "P1_BATCH_5"
+    },
+    "oxytocin_and_hydralazine_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "products": [
+          "Syntocinon 10 UI/mL (CIMA 39393: NO rapid IV bolus)",
+          "Hydrapres 20 mg (CIMA 56236: 1,1 mL API, no glucose/metals)"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": []
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Oxytocin 10 USP units/mL (Pitocin)",
+          "Hydralazine 20 mg/mL IV"
+        ]
+      },
+      "origin_batch": "P1_BATCH_6"
+    },
+    "meropenem_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Meropenem Kern/Kabi 1000 mg (CIMA 76308/72611: ~90 mg Na+/g, post-HD, contra valproate)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Meropenem for Injection 1 g"
+      },
+      "origin_batch": "P1_BATCH_6"
+    },
+    "acetazolamide_and_aacg_eyedrops": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_AND_UNAVAILABILITY_CONTRACT",
+        "products": [
+          "Edemox 250 mg PO (CIMA 24408)",
+          "Colircusí Pilocarpina 2% (CIMA 10955)",
+          "Timoftol 2,5/5 mg/mL (CIMA 55237/55236)"
+        ],
+        "unavailable_commercial": [
+          "acetazolamide_iv_routine_cima_es"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": []
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Acetazolamide 500 mg IV / 250 mg PO",
+          "Pilocarpine 2%",
+          "Timolol 0.5%"
+        ]
+      },
+      "origin_batch": "P1_BATCH_6"
+    },
+    "cefepime_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Cefepima Sala 2 g IV (CIMA 80919: ~30 min, 2 h 25 C / 24 h 2–8 C, renal neurotoxicity adjustment)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Cefepime HCl 2 g IV q8h"
+      },
+      "origin_batch": "P1_BATCH_7"
+    },
+    "rasburicase_iv": {
+      "ES": {
+        "status": "VERIFIED_EMA_CENTRALIZED_ES_CONTRACT",
+        "product": "Fasturtec 1,5 mg/mL (EMA centralized: 0,20 mg/kg/d over 30 min, do not shake, G6PD contraindicated)"
+      },
+      "PT": {
+        "status": "VERIFIED_EMA_CENTRALIZED_PT_CONTRACT",
+        "product": "Fasturtec 1,5 mg/mL (EMA centralized valid in PT)"
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Elitek 0.2 mg/kg IV over 30 min (boxed warning G6PD)"
+      },
+      "origin_batch": "P1_BATCH_7"
+    },
+    "hydroxocobalamin_iv": {
+      "ES": {
+        "status": "VERIFIED_EMA_CENTRALIZED_ES_CONTRACT",
+        "product": "Cyanokit 5 g (EMA centralized: 200 mL NaCl 0,9%, 15 min, colorimetric interference)"
+      },
+      "PT": {
+        "status": "VERIFIED_EMA_CENTRALIZED_PT_CONTRACT",
+        "product": "Cyanokit 5 g (EMA centralized valid in PT)"
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Cyanokit 5 g IV (NDA 022041)"
+      },
+      "origin_batch": "P1_BATCH_7"
+    },
+    "zoledronic_acid_and_denosumab": {
+      "ES": {
+        "status": "VERIFIED_EMA_CENTRALIZED_ES_CONTRACT",
+        "products": [
+          "Zometa 4 mg (CIMA 01176004/01176007, >= 15 min)",
+          "Xgeva 120 mg SC (EMA centralized, HCM off-label in EU)"
+        ]
+      },
+      "PT": {
+        "status": "VERIFIED_EMA_CENTRALIZED_PT_CONTRACT",
+        "products": [
+          "Zometa 4 mg (EMA centralized valid in PT)",
+          "Xgeva 120 mg SC (EMA centralized valid in PT, HCM off-label in EU)"
+        ]
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Zoledronic acid 4 mg IV (>= 15 min)",
+          "Xgeva 120 mg SC (FDA-approved refractory HCM)"
+        ]
+      },
+      "origin_batch": "P1_BATCH_7"
+    },
+    "tamsulosin_oral": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Tamsulosina 0,4 mg MR (CIMA 67233/67308/67339/68803: after breakfast, swallow whole, IFIS warning)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Tamsulosin HCl 0.4 mg (Flomax reference)"
+      },
+      "origin_batch": "P1_BATCH_7"
+    },
+    "antipsychotics_im_and_cyproheptadine_dantrolene": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_AND_EMA_CONTRACT",
+        "products": [
+          "Droperidol Hikma 2,5 mg/mL (CIMA 82997, off-label agitation)",
+          "Haloperidol Esteve 5 mg/mL (CIMA 58345)",
+          "Zyprexa 10 mg IM (EMA: >= 1 h BZD separation)",
+          "Periactin 4 mg (CIMA 35622)",
+          "Agilus 120 mg (EMA dantrolene)"
+        ]
+      },
+      "PT": {
+        "status": "VERIFIED_PT_PARTIAL_EMA_CONTRACT",
+        "products": [
+          "Zyprexa 10 mg IM (EMA valid in PT)",
+          "Agilus 120 mg (EMA valid in PT)"
+        ],
+        "unverified": [
+          "droperidol_pt",
+          "haloperidol_im_pt",
+          "cyproheptadine_pt"
+        ]
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Droperidol 2.5 mg/mL",
+          "Haloperidol lactate 5 mg/mL",
+          "Olanzapine IM 10 mg",
+          "Cyproheptadine 4 mg",
+          "Dantrolene IV"
+        ]
+      },
+      "origin_batch": "P1_BATCH_8"
+    },
+    "clindamycin_and_linezolid_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "products": [
+          "Clindamicina Normon 600 mg/4 mL (CIMA 63669: 36 mg benzyl alcohol)",
+          "Linezolid Sandoz 2 mg/mL (CIMA 80027: 600 mg/300 mL, 14,4 g glucose, weak MAOI)"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": []
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Clindamycin Phosphate IV",
+          "Linezolid IV 600 mg/300 mL (Zyvox)"
+        ]
+      },
+      "origin_batch": "P1_BATCH_8"
+    },
+    "albumin_20pct_and_rifaximin_550mg": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "products": [
+          "Albiomin 20% 200 g/L (CIMA 71446: 10 g/50 mL & 20 g/100 mL)",
+          "Tixtar 550 mg (CIMA 77627: BID, contra bowel obstruction)"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": []
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Albumin Human 25% (adjust volume vs 20% EU)",
+          "Xifaxan 550 mg BID",
+          "Terlivaz 0.85 mg base (FDA Boxed Warning hypoxia)"
+        ]
+      },
+      "origin_batch": "P1_BATCH_8"
+    },
+    "thiamine_diazepam_phenobarbital_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_AND_OFFLABEL_CONTRACT",
+        "products": [
+          "Benerva 100 mg/mL (CIMA 17464)",
+          "Valium 10 mg/2 mL (CIMA 39943: 828 mg/mL PG, IV 0,5-1 mL/min)",
+          "Luminal 200 mg/mL (CIMA 3905: dilute in 10 mL WFI, off-label AWS)"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": []
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Thiamine HCl 100 mg/mL",
+          "Diazepam 5 mg/mL",
+          "Lorazepam IV",
+          "Phenobarbital IV"
+        ]
+      },
+      "origin_batch": "P1_BATCH_9"
+    },
+    "cefazolin_cloxacillin_gentamicin_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "products": [
+          "Cefazolina Normon 2 g IV (CIMA 64850: 96 mg Na+, separate from IM lidocaine)",
+          "Cloxacilina Normon 1 g (CIMA 63636: 52,8 mg Na+, incompat aminoglycosides)",
+          "Gentamicina Braun 3 mg/mL (CIMA 63854: 30-60 min)"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": [],
+        "note": "Portugal uses Flucloxacillin rather than Cloxacillin; direct Infomed PDFs pending."
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Cefazolin IV",
+          "Oxacillin/Nafcillin IV",
+          "Gentamicin IV"
+        ]
+      },
+      "origin_batch": "P1_BATCH_9"
+    },
+    "ivig_and_pyridostigmine": {
+      "ES": {
+        "status": "VERIFIED_EMA_AND_ES_CONTRACT",
+        "products": [
+          "Kiovig 100 mg/mL IVIg (EMA centralized: 0,4 g/kg/d x 5 d, avoid loop diuretics)",
+          "Mestinon 60 mg (CIMA 23524)"
+        ]
+      },
+      "PT": {
+        "status": "VERIFIED_PT_PARTIAL_EMA_CONTRACT",
+        "products": [
+          "Kiovig 100 mg/mL IVIg (EMA centralized valid in PT)"
+        ],
+        "unverified": [
+          "pyridostigmine_pt"
+        ]
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Gammagard Liquid / Privigen 10% IVIg",
+          "Pyridostigmine 60 mg"
+        ]
+      },
+      "origin_batch": "P1_BATCH_9"
+    },
+    "sodium_bicarbonate_1m_and_fomepizole": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_AND_MSE_CONTRACT",
+        "products": [
+          "Venofusin Bicarbonato sódico 1 M 8,4% (CIMA 49811)",
+          "Fomepizol 1 g/mL (1,5 mL) via AEMPS MSE / Red de Antídotos"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": []
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Sodium Bicarbonate 8.4% USP",
+          "Fomepizole Injection 1.5 g/1.5 mL"
+        ]
+      },
+      "origin_batch": "P1_BATCH_10"
+    },
+    "oromucosal_midazolam_pediatric": {
+      "ES": {
+        "status": "VERIFIED_EMA_CENTRALIZED_ES_CONTRACT",
+        "product": "Buccolam 5 mg/mL (2,5/5/7,5/10 mg EMA centralized; 3-6 m hospital only)"
+      },
+      "PT": {
+        "status": "VERIFIED_EMA_CENTRALIZED_PT_CONTRACT",
+        "product": "Buccolam 5 mg/mL (EMA centralized valid in PT)"
+      },
+      "US": {
+        "status": "NOT_FDA_APPROVED_USE_IM_IN_MIDAZOLAM",
+        "product": "Midazolam IM/intranasal (Buccolam not marketed in US)"
+      },
+      "origin_batch": "P1_BATCH_10"
+    }
+  },
+  "explicit_pending_external_verifications": {
+    "PT_infomed_direct_rcm_pdfs_pending_not_evaluable": [
+      {
+        "profile_id": "tx-dka-hhs-adult",
+        "batch": "P1_BATCH_1",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_KCL_GUARD",
+        "pending_infomed_note": "Especialidades comerciales nacionales PT de cloruro de potasio concentrado permanecen sin product_id/RCM cerrado comprobado en Infomed (`not_evaluable` a nivel comercial PT; la guarda universal de alto riesgo de KCl diluido permanece activa)."
+      },
+      {
+        "profile_id": "tx-upper-gi-bleeding-adult",
+        "batch": "P1_BATCH_1",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_GI_IV_GUARD",
+        "pending_infomed_note": "Pantoprazol IV, terlipresina IV, somatostatina IV y eritromicina IV en PT permanecen sin product_id/RCM cerrado comprobado en Infomed para este perfil (`not_evaluable` a nivel de especialidad comercial PT; no reclasificados como verificados)."
+      },
+      {
+        "profile_id": "tx-acute-bacterial-meningitis-adult",
+        "batch": "P1_BATCH_2",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_AMP_VANCO_GUARD",
+        "pending_infomed_note": "Ampicilina IV y vancomicina IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel de product_id comercial PT; las guardas universales de velocidad y cobertura Listeria permanecen activas)."
+      },
+      {
+        "profile_id": "tx-sepsis-septic-shock-adult",
+        "batch": "P1_BATCH_2",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_VASOPRESSOR_GUARD",
+        "pending_infomed_note": "Especialidades nacionales PT de noradrenalina IV, vasopresina IV y vancomicina IV permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel de product_id comercial PT; exige comprobar etiqueta base vs tartrato en ampolla física)."
+      },
+      {
+        "profile_id": "tx-status-epilepticus-adult-pediatric",
+        "batch": "P1_BATCH_2",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_ASM_IV_GUARD",
+        "pending_infomed_note": "Midazolam IV, diazepam IV, levetiracetam IV y valproato IV en PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel de product_id comercial PT; las guardas universales ESETT y contraindicaciones de valproato permanecen activas)."
+      },
+      {
+        "profile_id": "tx-ich-and-sah-adult",
+        "batch": "P1_BATCH_3",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_NEURO_IV_GUARD",
+        "pending_infomed_note": "Labetalol IV, urapidil/nicardipino IV y nimodipino oral en PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel de product_id comercial PT; las guardas universales AHA/ASA y la prohibición mortal de nimodipino IV permanecen activas)."
+      },
+      {
+        "profile_id": "tx-severe-hyperkalemia-adult",
+        "batch": "P1_BATCH_3",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_CALCIUM_IV_GUARD",
+        "pending_infomed_note": "Especialidades nacionales PT de gluconato cálcico 10 % y cloruro cálcico 10 % permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; la guarda universal de equivalencia 3× permanece activa)."
+      },
+      {
+        "profile_id": "tx-acetaminophen-and-opioid-overdose-adult",
+        "batch": "P1_BATCH_4",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_TOX_IV_GUARD",
+        "pending_infomed_note": "N-acetilcisteína IV y naloxona IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel de product_id comercial PT; las guardas universales NAC y naloxona permanecen activas)."
+      },
+      {
+        "profile_id": "tx-bradyarrhythmia-and-tachyarrhythmia-adult",
+        "batch": "P1_BATCH_4",
+        "pt_contract_status": "VERIFIED_PT_PRODUCT_CONTRACT_WITH_ADENOSINE_GUARD",
+        "pending_infomed_note": "Adenosina IV nacional PT permanece sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT)."
+      },
+      {
+        "profile_id": "tx-major-trauma-hemorrhagic-shock-adult",
+        "batch": "P1_BATCH_4",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_TXA_GUARD",
+        "pending_infomed_note": "Ácido tranexámico IV y calcio IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; la ventana estricta `<= 3 h` y la guarda `3×` de calcio permanecen activas)."
+      },
+      {
+        "profile_id": "tx-severe-symptomatic-hyponatremia-adult",
+        "batch": "P1_BATCH_4",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_HYPERTONIC_GUARD",
+        "pending_infomed_note": "Especialidades nacionales PT de NaCl hipertónico/concentrado y desmopresina IV permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; las guardas universales anti-ODS y de dilución segura permanecen activas)."
+      },
+      {
+        "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
+        "batch": "P1_BATCH_5",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_BILIARY_IV_GUARD",
+        "pending_infomed_note": "Piperacilina/tazobactam IV y metronidazol IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT)."
+      },
+      {
+        "profile_id": "tx-hypertensive-emergency-and-aortic-dissection-adult",
+        "batch": "P1_BATCH_5",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_VASODILATOR_GUARD",
+        "pending_infomed_note": "Labetalol IV, clevidipino IV y urapidil/nicardipino IV en PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; la secuencia antiimpulso y alerta de emulsión lipídica 12 h permanecen activas)."
+      },
+      {
+        "profile_id": "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis",
+        "batch": "P1_BATCH_5",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_NEONATAL_IV_GUARD",
+        "pending_infomed_note": "Cefotaxima IV y ampicilina IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; la prohibición de ceftriaxona `<= 28 d` permanece activa)."
+      },
+      {
+        "profile_id": "tx-thyroid-storm-and-myxedema-coma-adult",
+        "batch": "P1_BATCH_5",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_THYROID_GUARD",
+        "pending_infomed_note": "Tiamazol/PTU, propranolol y levotiroxina IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT)."
+      },
+      {
+        "profile_id": "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult",
+        "batch": "P1_BATCH_6",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_CARBAPENEM_GUARD",
+        "pending_infomed_note": "Meropenem IV, piperacilina/tazobactam IV y metronidazol IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT)."
+      },
+      {
+        "profile_id": "tx-obstetric-emergencies-preeclampsia-eclampsia-pph",
+        "batch": "P1_BATCH_6",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_OBSTETRIC_IV_GUARD",
+        "pending_infomed_note": "Oxitocina IV, hidralazina IV, labetalol IV y TXA IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; las guardas universales OMS 2025/ACOG permanecen activas)."
+      },
+      {
+        "profile_id": "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult",
+        "batch": "P1_BATCH_6",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_OPHTH_GUARD",
+        "pending_infomed_note": "Acetazolamida, pilocarpina colirio y timolol colirio nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; las guardas universales AAO 2026 y AAO-HNS 2020 permanecen activas)."
+      },
+      {
+        "profile_id": "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult",
+        "batch": "P1_BATCH_7",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_BETA_LACTAM_GUARD",
+        "pending_infomed_note": "Cefepima IV, piperacilina/tazobactam IV y meropenem IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT)."
+      },
+      {
+        "profile_id": "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult",
+        "batch": "P1_BATCH_7",
+        "pt_contract_status": "VERIFIED_PT_PRODUCT_AND_OFFLABEL_CONTRACT",
+        "pending_infomed_note": "Calcitonina inyectable comercial PT permanece sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT)."
+      },
+      {
+        "profile_id": "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric",
+        "batch": "P1_BATCH_7",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_TAMSULOSIN_GUARD",
+        "pending_infomed_note": "Tamsulosina `0,4 mg` nacional PT permanece sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; las guardas universales EAU, IFIS y ortostatismo permanecen activas)."
+      },
+      {
+        "profile_id": "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult",
+        "batch": "P1_BATCH_8",
+        "pt_contract_status": "VERIFIED_PT_PRODUCT_CONTRACT_WITH_ANTIBIOTIC_GUARD",
+        "pending_infomed_note": "Piperacilina/tazobactam IV y metronidazol IV nacionales PT permanecen pendientes de PDF RCM directo en Infomed."
+      },
+      {
+        "profile_id": "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult",
+        "batch": "P1_BATCH_8",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_HEPATOLOGY_GUARD",
+        "pending_infomed_note": "Albúmina humana 20 %, terlipresina IV y rifaximina 550 mg nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; la alerta vinculante EMA PRAC 2022 de terlipresina aplica plenamente en Portugal)."
+      },
+      {
+        "profile_id": "tx-severe-agitation-serotonin-syndrome-and-nms-adult",
+        "batch": "P1_BATCH_8",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_EMA_CENTRALIZED",
+        "pending_infomed_note": "Droperidol, haloperidol inyectable y ciproheptadina nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT)."
+      },
+      {
+        "profile_id": "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
+        "batch": "P1_BATCH_8",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_NSTI_IV_GUARD",
+        "pending_infomed_note": "Clindamicina IV, linezolid IV, meropenem IV y vancomicina IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; las guardas universales WSES/BAD permanecen activas)."
+      },
+      {
+        "profile_id": "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult",
+        "batch": "P1_BATCH_9",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_AWS_IV_GUARD",
+        "pending_infomed_note": "Tiamina IV, diazepam IV y fenobarbital IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; las guardas universales ASAM/EFNS/propilenglicol permanecen activas)."
+      },
+      {
+        "profile_id": "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult",
+        "batch": "P1_BATCH_9",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_EMA_CENTRALIZED",
+        "pending_infomed_note": "Piridostigmina `60 mg` nacional PT permanece sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; las guardas universales MG/crisis colinérgica permanecen activas)."
+      },
+      {
+        "profile_id": "tx-infective-endocarditis-and-septic-arthritis-adult",
+        "batch": "P1_BATCH_9",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_FLUCLOXACILLIN_GUARD",
+        "pending_infomed_note": "Flucloxacilina IV, ampicilina IV, gentamicina IV y vancomicina IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; las guardas ESC 2023 permanecen activas)."
+      },
+      {
+        "profile_id": "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult",
+        "batch": "P1_BATCH_9",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_ORTHO_IV_GUARD",
+        "pending_infomed_note": "Cefazolina IV y gentamicina IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; las guardas universales BOAST 4/AOSpine 2024 y bloqueo lidocaína IV permanecen activos)."
+      },
+      {
+        "profile_id": "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult",
+        "batch": "P1_BATCH_10",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_TOX_GUARD",
+        "pending_infomed_note": "Bicarbonato sódico 8,4 % IV y circuito comercial de fomepizol en PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; las guardas universales AHA 2023 y contacto CIAV permanecen activos)."
+      },
+      {
+        "profile_id": "tx-pediatric-critical-status-epilepticus-dka-and-intussusception",
+        "batch": "P1_BATCH_10",
+        "pt_contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_EMA_CENTRALIZED",
+        "pending_infomed_note": "Levetiracetam IV e insulina regular IV nacionales PT permanecen pendientes de PDF RCM directo en Infomed (`not_evaluable` a nivel comercial PT; las guardas ISPAD 2022/ESETT permanecen activas)."
+      }
+    ],
+    "ES_mse_and_commercial_unavailability_contracts": [
+      {
+        "profile_id": "tx-atrial-fibrillation-rvr-adult",
+        "batch": "P0",
+        "restrictions": {
+          "diltiazem_iv_es": {
+            "status": "NOT_MARKETED_IN_ES",
+            "local_preparation_contract": null,
+            "rationale_es": "Sin presentación parenteral activa de diltiazem en CIMA AEMPS (`Masdil CIMA 59911` es oral y `CIMA 60101` consta anulado). En asma aguda con `FEVI > 40 %` sin WPW utilizar `Manidón IV` (`CIMA 39784`)."
+          }
+        }
+      },
+      {
+        "profile_id": "tx-eap-acute-pulmonary-edema-adult",
+        "batch": "P0",
+        "restrictions": {
+          "torasemide_iv_es": {
+            "status": "NOT_MARKETED_IN_ES",
+            "local_preparation_contract": null,
+            "rationale_es": "En CIMA AEMPS solo constan presentaciones orales de torasemida; usar `Furosemida Fresenius Kabi 20 mg/2 mL` (`CIMA 69097`) como diurético de asa IV verificado en ES."
+          },
+          "isosorbide_dinitrate_iv_es": {
+            "status": "NOT_MARKETED_IN_ES",
+            "local_preparation_contract": null,
+            "rationale_es": "En CIMA AEMPS solo constan presentaciones orales/sublinguales de dinitrato de isosorbida (p. ej. `Iso-Lacer 5 mg` `CIMA 49679`); usar `Solinitrina Fuerte 5 mg/mL` (`CIMA 57127`) como nitrato IV verificado en ES."
+          }
+        }
+      },
+      {
+        "profile_id": "tx-pediatric-croup",
+        "batch": "P0",
+        "restrictions": {
+          "oral_dexamethasone_commercial_es": {
+            "status": "NO_COMMERCIAL_LIQUID_PRODUCT_IN_CIMA_ES",
+            "local_preparation_contract": "Fórmula magistral tipificada (`Formulario Nacional AEMPS / SEFH`): solución/suspensión oral de dexametasona `1 mg/mL` (`0,15 mg/kg` leve-moderado; `0,6 mg/kg` máx `12 mg` grave -> `DEC-PED-CROUP-DEXA-01`), o alternativa comercial líquida `Estilsona` (`CIMA 47546`)."
+          }
+        }
+      },
+      {
+        "profile_id": "tx-ssti-cellulitis-abscess-adult",
+        "batch": "P0",
+        "restrictions": {
+          "flucloxacillin_es": {
+            "status": "NOT_MARKETED_IN_ES",
+            "local_preparation_contract": null,
+            "rationale_es": "Flucloxacilina no está comercializada en España (usar `Cloxacilina` `CIMA 55398/55418`, `Cefalexina` `CIMA 54302` o `Amox/Clav` `CIMA 80066`); no extrapolar `FLOXIL` PT."
+          }
+        }
+      },
+      {
+        "profile_id": "tx-status-epilepticus-adult-pediatric",
+        "batch": "P1_BATCH_2",
+        "restrictions": {
+          "lorazepam_iv_es": {
+            "status": "NOT_MARKETED_IN_ES",
+            "local_preparation_contract": null,
+            "rationale_es": "Sin especialidad comercial rutinaria de lorazepam IV en CIMA ES; usar Midazolam IM/IV o Diazepam IV."
+          },
+          "fosphenytoin_iv_es": {
+            "status": "NOT_MARKETED_IN_ES",
+            "local_preparation_contract": null,
+            "rationale_es": "Fosfenitoína no comercializada en España; usar Levetiracetam, Valproato (si no contraindicado) o Fenitoína IV en NaCl 0,9 % `<= 50 mg/min`."
+          }
+        }
+      },
+      {
+        "profile_id": "tx-thyroid-storm-and-myxedema-coma-adult",
+        "batch": "P1_BATCH_5",
+        "restrictions": {
+          "propylthiouracil_es": {
+            "status": "MSE_FOREIGN_DRUG_PATHWAY_IN_ES",
+            "local_preparation_contract": "Disponible en hospitales españoles vía Medicamentos en Situaciones Especiales (AEMPS MSE); si no disponible de inmediato iniciar `Tirodril` (`CIMA 24700`)."
+          }
+        }
+      },
+      {
+        "profile_id": "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult",
+        "batch": "P1_BATCH_6",
+        "restrictions": {
+          "acetazolamide_iv_es": {
+            "status": "NO_ROUTINE_COMMERCIAL_IV_IN_CIMA_ES",
+            "local_preparation_contract": "Si vómitos incoercibles en GAAC: antiemético IV + `Edemox` VO cuando tolere, o acetazolamida IV vía stock hospitalario MSE / Manitol 20 % IV."
+          }
+        }
+      },
+      {
+        "profile_id": "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult",
+        "batch": "P1_BATCH_7",
+        "restrictions": {
+          "calcitonin_injectable_es": {
+            "status": "VERIFY_HOSPITAL_STOCK_OR_MSE_PATHWAY",
+            "local_preparation_contract": "Confirmar stock hospitalario de calcitonina inyectable vigente (sin extrapolar marca fija no leída en CIMA)."
+          }
+        }
+      },
+      {
+        "profile_id": "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult",
+        "batch": "P1_BATCH_10",
+        "restrictions": {
+          "fomepizole_es": {
+            "status": "MSE_FOREIGN_DRUG_PATHWAY_IN_ES",
+            "local_preparation_contract": "Vial `1 g/mL (1,5 mL)` vía Medicamento Extranjero (MSE) / Red de Antídotos; si sin stock inmediato iniciar Etanol IV."
+          }
+        }
+      }
+    ],
+    "US_non_fda_approved_or_unavailable_contracts": [
+      {
+        "profile_id": "tx-ssti-cellulitis-abscess-adult",
+        "batch": "P0",
+        "restrictions": {
+          "flucloxacillin_us": {
+            "status": "NOT_MARKETED_IN_US",
+            "local_preparation_contract": null,
+            "rationale_es": "Flucloxacilina NO comercializada en EE. UU.; sustituir por `Cephalexin` o `Dicloxacillin`."
+          }
+        }
+      },
+      {
+        "profile_id": "tx-upper-gi-bleeding-adult",
+        "batch": "P1_BATCH_1",
+        "restrictions": {
+          "terlipressin_variceal_us": {
+            "status": "NOT_FDA_APPROVED_FOR_VARICEAL_BLEEDING",
+            "local_preparation_contract": null,
+            "rationale_es": "En EE. UU. terlipresina no está aprobada por la FDA para hemorragia varicosa aguda; utilizar `Octreotide IV` (`NDA 019667`)."
+          }
+        }
+      },
+      {
+        "profile_id": "tx-ich-and-sah-adult",
+        "batch": "P1_BATCH_3",
+        "restrictions": {
+          "urapidil_iv_us": {
+            "status": "NOT_FDA_APPROVED_IN_US",
+            "local_preparation_contract": null,
+            "rationale_es": "Urapidil no está aprobado por FDA en EE. UU.; utilizar Nicardipine, Clevidipine o Labetalol IV."
+          }
+        }
+      },
+      {
+        "profile_id": "tx-nste-acs-adult",
+        "batch": "P1_BATCH_3",
+        "restrictions": {
+          "fondaparinux_acs_us": {
+            "status": "NOT_FDA_APPROVED_FOR_ACS",
+            "local_preparation_contract": null,
+            "rationale_es": "Fondaparinux no tiene aprobación FDA para SCA en EE. UU.; utilizar HNF IV o Lovenox."
+          }
+        }
+      },
+      {
+        "profile_id": "tx-hypertensive-emergency-and-aortic-dissection-adult",
+        "batch": "P1_BATCH_5",
+        "restrictions": {
+          "urapidil_iv_us": {
+            "status": "NOT_FDA_APPROVED_IN_US",
+            "local_preparation_contract": null,
+            "rationale_es": "Urapidil no está aprobado por FDA en EE. UU."
+          }
+        }
+      },
+      {
+        "profile_id": "tx-pediatric-critical-status-epilepticus-dka-and-intussusception",
+        "batch": "P1_BATCH_10",
+        "restrictions": {
+          "buccolam_us": {
+            "status": "NOT_FDA_APPROVED_IN_US",
+            "local_preparation_contract": "Usar Midazolam IM/IN o Diazepam rectal en EE. UU."
+          }
+        }
+      }
+    ]
+  },
+  "per_profile_jurisdiction_matrix": [
+    {
+      "seq": 1,
+      "batch": "P0",
+      "profile_id": "tx-acute-asthma-exacerbation-adult",
+      "display_name_es": "Exacerbación aguda de asma — adulto y adolescente >= 12 años",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_P0_PRODUCT_LIST_NO_EXPLICIT_CONTRACT_STATUS_KEY",
+        "PT": "VERIFIED_PT_CONTRACT_WITH_LOCALIZED_EXCIPIENT_NOTE",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 2,
+      "batch": "P0",
+      "profile_id": "tx-atrial-fibrillation-rvr-adult",
+      "display_name_es": "Fibrilación auricular con respuesta ventricular rápida (FA RVR) — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_CONTRACT_WITH_LOCALIZED_UNAVAILABILITY_DILTIAZEM_IV",
+        "PT": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 3,
+      "batch": "P0",
+      "profile_id": "tx-cap-adult",
+      "display_name_es": "Neumonía adquirida en la comunidad (NAC) — adulto inmunocompetente",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_P0_PRODUCT_LIST_NO_EXPLICIT_CONTRACT_STATUS_KEY",
+        "PT": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 4,
+      "batch": "P0",
+      "profile_id": "tx-copd-exacerbation-adult",
+      "display_name_es": "Exacerbación aguda de EPOC (AEPOC) — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_P0_PRODUCT_LIST_NO_EXPLICIT_CONTRACT_STATUS_KEY",
+        "PT": "VERIFIED_PT_CONTRACT_WITH_LOCALIZED_EXCIPIENT_NOTE",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 5,
+      "batch": "P0",
+      "profile_id": "tx-eap-acute-pulmonary-edema-adult",
+      "display_name_es": "Edema agudo de pulmón cardiogénico (EAP) — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_CONTRACT_WITH_LOCALIZED_UNAVAILABILITY",
+        "PT": "VERIFIED_COMMERCIAL_WITH_LOCALIZED_PDF_PARITY_FLAG",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 6,
+      "batch": "P0",
+      "profile_id": "tx-pediatric-croup",
+      "display_name_es": "Crup / laringotraqueítis aguda — pediatría",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_COMPOUNDING_AND_ALTERNATIVE_CONTRACT",
+        "PT": "VERIFIED_PT_PRODUCT_AND_COMPOUNDING_CONTRACT",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 7,
+      "batch": "P0",
+      "profile_id": "tx-pulmonary-embolism-dvt-adult",
+      "display_name_es": "Tromboembolismo pulmonar agudo (TEP) y trombosis venosa profunda (TVP) — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT_WITH_STOCK_GUARD",
+        "PT": "VERIFIED_PT_PRODUCT_CONTRACT_WITH_NON_EMA_BRAND_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 8,
+      "batch": "P0",
+      "profile_id": "tx-renal-colic-and-uti-adult",
+      "display_name_es": "Cólico nefrítico agudo e Infección del tracto urinario (cistitis no complicada y pielonefritis) — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_P0_PRODUCT_LIST_NO_EXPLICIT_CONTRACT_STATUS_KEY",
+        "PT": "VERIFIED_P0_PRODUCT_LIST_NO_EXPLICIT_CONTRACT_STATUS_KEY",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 9,
+      "batch": "P0",
+      "profile_id": "tx-ssti-cellulitis-abscess-adult",
+      "display_name_es": "Celulitis / erisipela no purulenta y absceso cutáneo no complicado — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_SECOND_LINE_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 10,
+      "batch": "P0",
+      "profile_id": "tx-stemi-acute-phase-adult",
+      "display_name_es": "Infarto agudo de miocardio con elevación del ST (IAMCEST / OMI equivalente) — fase aguda adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_P0_PRODUCT_LIST_NO_EXPLICIT_CONTRACT_STATUS_KEY",
+        "PT": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 11,
+      "batch": "P0",
+      "profile_id": "tx-syncope-ed-adult",
+      "display_name_es": "Síncope en urgencias — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_LEGAL_DRIVING_CONTRACT",
+        "PT": "VERIFIED_PT_LEGAL_DRIVING_CONTRACT",
+        "US": "VERIFIED_US_REFERENCE_DRIVING_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 12,
+      "batch": "P1_BATCH_1",
+      "profile_id": "tx-acute-gout-flare-adult",
+      "display_name_es": "Brote agudo de gota (artritis microcristalina por urato monosódico) — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_RCM_WITH_PENDING_CLINICAL_REGIMEN_DECISION",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 13,
+      "batch": "P1_BATCH_1",
+      "profile_id": "tx-anaphylaxis-adult-pediatric",
+      "display_name_es": "Anafilaxia aguda — adulto y pediatría",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 14,
+      "batch": "P1_BATCH_1",
+      "profile_id": "tx-dka-hhs-adult",
+      "display_name_es": "Cetoacidosis diabética (CAD) y estado hiperglucémico hiperosmolar (SHH) — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_KCL_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 15,
+      "batch": "P1_BATCH_1",
+      "profile_id": "tx-upper-gi-bleeding-adult",
+      "display_name_es": "Hemorragia digestiva alta aguda (HDA no varicosa y varicosa) — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_GI_IV_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 16,
+      "batch": "P1_BATCH_2",
+      "profile_id": "tx-acute-bacterial-meningitis-adult",
+      "display_name_es": "Meningitis bacteriana aguda comunitaria — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_AMP_VANCO_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 17,
+      "batch": "P1_BATCH_2",
+      "profile_id": "tx-acute-ischemic-stroke-adult",
+      "display_name_es": "Ictus isquémico agudo (Código Ictus — reperfusión IV y trombectomía) — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 18,
+      "batch": "P1_BATCH_2",
+      "profile_id": "tx-sepsis-septic-shock-adult",
+      "display_name_es": "Sepsis y shock séptico — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_VASOPRESSOR_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 19,
+      "batch": "P1_BATCH_2",
+      "profile_id": "tx-status-epilepticus-adult-pediatric",
+      "display_name_es": "Estatus epiléptico convulsivo — adulto y pediatría",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_CONTRACT_WITH_LOCALIZED_UNAVAILABILITY",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_ASM_IV_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 20,
+      "batch": "P1_BATCH_3",
+      "profile_id": "tx-acute-adrenal-crisis-adult",
+      "display_name_es": "Crisis suprarrenal / insuficiencia suprarrenal aguda — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 21,
+      "batch": "P1_BATCH_3",
+      "profile_id": "tx-ich-and-sah-adult",
+      "display_name_es": "Hemorragia intracerebral espontánea (HIC) y hemorragia subaracnoidea aneurismática (HSA) — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_NEURO_IV_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 22,
+      "batch": "P1_BATCH_3",
+      "profile_id": "tx-nste-acs-adult",
+      "display_name_es": "Síndrome coronario agudo sin elevación persistente del ST (SCASEST: IAMSEST y angina inestable) — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 23,
+      "batch": "P1_BATCH_3",
+      "profile_id": "tx-severe-hyperkalemia-adult",
+      "display_name_es": "Hiperpotasemia grave o con alteraciones electrocardiográficas — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_CALCIUM_IV_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 24,
+      "batch": "P1_BATCH_4",
+      "profile_id": "tx-acetaminophen-and-opioid-overdose-adult",
+      "display_name_es": "Intoxicación aguda por paracetamol y sobredosis de opioides — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_TOX_IV_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 25,
+      "batch": "P1_BATCH_4",
+      "profile_id": "tx-bradyarrhythmia-and-tachyarrhythmia-adult",
+      "display_name_es": "Bradiarritmias sintomáticas y taquiarritmias (TSV regular, TV monomorfa y Torsades de Pointes) — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PRODUCT_CONTRACT_WITH_ADENOSINE_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 26,
+      "batch": "P1_BATCH_4",
+      "profile_id": "tx-major-trauma-hemorrhagic-shock-adult",
+      "display_name_es": "Politrauma grave y shock hemorrágico traumático — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_TXA_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 27,
+      "batch": "P1_BATCH_4",
+      "profile_id": "tx-severe-symptomatic-hyponatremia-adult",
+      "display_name_es": "Hiponatremia grave sintomática — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_COMPOUNDING_AND_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_HYPERTONIC_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 28,
+      "batch": "P1_BATCH_5",
+      "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
+      "display_name_es": "Pancreatitis aguda y colangitis aguda — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_BILIARY_IV_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 29,
+      "batch": "P1_BATCH_5",
+      "profile_id": "tx-hypertensive-emergency-and-aortic-dissection-adult",
+      "display_name_es": "Emergencia hipertensiva y síndrome aórtico agudo / disección aórtica — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_VASODILATOR_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 30,
+      "batch": "P1_BATCH_5",
+      "profile_id": "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis",
+      "display_name_es": "Urgencias pediátricas prioritarias: bronquiolitis aguda (< 2 años), lactante febril (8–60 días) y sepsis pediátrica (Phoenix 2024)",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_NEONATAL_IV_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 31,
+      "batch": "P1_BATCH_5",
+      "profile_id": "tx-thyroid-storm-and-myxedema-coma-adult",
+      "display_name_es": "Tormenta tiroidea (crisis tirotóxica) y coma mixedematoso — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_AND_MSE_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_THYROID_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 32,
+      "batch": "P1_BATCH_6",
+      "profile_id": "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult",
+      "display_name_es": "Infección intraabdominal aguda: apendicitis, diverticulitis aguda y peritonitis secundaria — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_CARBAPENEM_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 33,
+      "batch": "P1_BATCH_6",
+      "profile_id": "tx-high-risk-acute-headache-gca-and-cvt-adult",
+      "display_name_es": "Cefalea secundaria de alto riesgo: arteritis de células gigantes (ACG) y trombosis venosa cerebral (TVC) — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 34,
+      "batch": "P1_BATCH_6",
+      "profile_id": "tx-obstetric-emergencies-preeclampsia-eclampsia-pph",
+      "display_name_es": "Urgencias obstétricas críticas: preeclampsia grave / eclampsia y hemorragia posparto (HPP)",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_OBSTETRIC_IV_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 35,
+      "batch": "P1_BATCH_6",
+      "profile_id": "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult",
+      "display_name_es": "Urgencias oftalmológicas y ORL: crisis aguda de cierre angular (glaucoma agudo) y epistaxis grave — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_AND_UNAVAILABILITY_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_OPHTH_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 36,
+      "batch": "P1_BATCH_7",
+      "profile_id": "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult",
+      "display_name_es": "Urgencias hemato-oncológicas: neutropenia febril y síndrome de lisis tumoral (SLT) — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_BETA_LACTAM_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 37,
+      "batch": "P1_BATCH_7",
+      "profile_id": "tx-major-burns-and-smoke-inhalation-adult",
+      "display_name_es": "Gran quemado y lesión por inhalación de humo / cianuro y CO — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 38,
+      "batch": "P1_BATCH_7",
+      "profile_id": "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult",
+      "display_name_es": "Rabdomiólisis grave e hipercalcemia maligna — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_AND_OFFLABEL_CONTRACT",
+        "PT": "VERIFIED_PT_PRODUCT_AND_OFFLABEL_CONTRACT",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 39,
+      "batch": "P1_BATCH_7",
+      "profile_id": "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric",
+      "display_name_es": "Urgencias urológicas: torsión testicular y retención urinaria aguda (RUA) — adulto y pediatría",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_TAMSULOSIN_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 40,
+      "batch": "P1_BATCH_8",
+      "profile_id": "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult",
+      "display_name_es": "Emergencias vasculares arteriales: isquemia arterial aguda de extremidad (IAA) e isquemia mesentérica aguda (IMA) — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT_WITH_STOCK_GUARD",
+        "PT": "VERIFIED_PT_PRODUCT_CONTRACT_WITH_ANTIBIOTIC_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 41,
+      "batch": "P1_BATCH_8",
+      "profile_id": "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult",
+      "display_name_es": "Descompensación cirrótica aguda: PBE, encefalopatía hepática (EH) y síndrome hepatorrenal (SHR-AKI) — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_HEPATOLOGY_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 42,
+      "batch": "P1_BATCH_8",
+      "profile_id": "tx-severe-agitation-serotonin-syndrome-and-nms-adult",
+      "display_name_es": "Agitación grave en urgencias, síndrome serotoninérgico y síndrome neuroléptico maligno (SNM) — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_AND_OFFLABEL_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_EMA_CENTRALIZED",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 43,
+      "batch": "P1_BATCH_8",
+      "profile_id": "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
+      "display_name_es": "Emergencias dermatológicas y de partes blandas: SSJ/NET y fascitis necrosante / gangrena de Fournier — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_NSTI_IV_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 44,
+      "batch": "P1_BATCH_9",
+      "profile_id": "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult",
+      "display_name_es": "Abstinencia alcohólica grave / delirium tremens y encefalopatía de Wernicke — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_AND_OFFLABEL_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_AWS_IV_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 45,
+      "batch": "P1_BATCH_9",
+      "profile_id": "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult",
+      "display_name_es": "Emergencias neuromusculares con riesgo respiratorio: síndrome de Guillain-Barré (SGB) y crisis miasténica — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_EMA_CENTRALIZED",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 46,
+      "batch": "P1_BATCH_9",
+      "profile_id": "tx-infective-endocarditis-and-septic-arthritis-adult",
+      "display_name_es": "Infecciones graves con bacteriemia/foco cerrado: endocarditis infecciosa (EI) y artritis séptica aguda — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_FLUCLOXACILLIN_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 47,
+      "batch": "P1_BATCH_9",
+      "profile_id": "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult",
+      "display_name_es": "Emergencias traumatológicas y medulares: fractura abierta, síndrome compartimental agudo y lesión medular aguda (LMA) — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_ORTHO_IV_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 48,
+      "batch": "P1_BATCH_10",
+      "profile_id": "tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult",
+      "display_name_es": "Emergencias cardiotorácicas obstructivas y shock inflamatorio: taponamiento cardiaco, neumotórax a tensión y miocarditis fulminante — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PRODUCT_CONTRACT",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 49,
+      "batch": "P1_BATCH_10",
+      "profile_id": "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult",
+      "display_name_es": "Intoxicaciones críticas con amenaza vital: betabloqueantes, calcioantagonistas, antidepresivos tricíclicos (ATC) y alcoholes tóxicos — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_AND_MSE_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_TOX_GUARD",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 50,
+      "batch": "P1_BATCH_10",
+      "profile_id": "tx-pediatric-critical-status-epilepticus-dka-and-intussusception",
+      "display_name_es": "Pediatría crítica II: estatus epiléptico pediátrico, cetoacidosis diabética (CAD) pediátrica e invaginación intestinal / deshidratación grave",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "PT": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_EMA_CENTRALIZED",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    },
+    {
+      "seq": 51,
+      "batch": "P1_BATCH_10",
+      "profile_id": "tx-severe-accidental-hypothermia-and-heat-stroke-adult",
+      "display_name_es": "Emergencias térmicas graves: hipotermia accidental grave y golpe de calor — adulto",
+      "jurisdiction_statuses": {
+        "ES": "VERIFIED_ES_NON_BRAND_SPECIFIC_CONTRACT",
+        "PT": "VERIFIED_PT_NON_BRAND_SPECIFIC_CONTRACT",
+        "US": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "UK_REFERENCE": "REFERENCE_CONSULTATION_PRESENT"
+      },
+      "cross_country_smpc_extrapolation_allowed": false
+    }
+  ]
+}
