@@ -64,4 +64,10 @@ def cap_clinical_stability(temperature_c, heart_rate, respiratory_rate, systolic
         return {"status": "NOT_EVALUABLE_MISSING_DATA", "stable": None}
     failed = [name for name, ok in (("temperature", t <= 37.8), ("heart_rate", hr < 100), ("respiratory_rate", rr < 24),
               ("systolic_bp", sbp >= 90), ("mental_status", mental_normal is True), ("oxygenation", oxygenation)) if not ok]
-    return {"status": "STABLE" if not failed else "NOT_STABLE", "stable": not failed, "failed": failed}
+    # Reconciled with the CAP profile (v4): the strict rule (HR < 100, RR < 24; Dinh 2021) stays the operational one, so an exact
+    # HR == 100 or RR == 24 is never reported as stable. When that is the ONLY failure it still meets the Halm 1998 / ATS-IDSA 2007
+    # standard (<= 100, <= 24), so the result is flagged for the clinician instead of reading as plainly unstable.
+    borderline = bool(failed) and set(failed) <= {"heart_rate", "respiratory_rate"} \
+        and ("heart_rate" not in failed or hr == 100) and ("respiratory_rate" not in failed or rr == 24)
+    return {"status": "STABLE" if not failed else "NOT_STABLE", "stable": not failed, "failed": failed,
+            "borderline_stability_verify_clinician": borderline}

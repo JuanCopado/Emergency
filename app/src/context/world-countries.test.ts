@@ -51,3 +51,23 @@ describe('country suggestion from the time zone', () => {
     expect(result === null || isWorldCountry(result)).toBe(true);
   });
 });
+
+describe('reusable adapter tiers', () => {
+  it('national directory countries keep their tier; other EU/EEA members get central authorisation only; the rest none', async () => {
+    const { adapterTier } = await import('./world-countries');
+    expect(adapterTier('PT')).toBe('national_directory');
+    expect(adapterTier('ES')).toBe('national_directory');
+    expect(adapterTier('DE')).toBe('national_directory');
+    expect(adapterTier('NL')).toBe('eea_central_authorisation');
+    expect(adapterTier('NO')).toBe('eea_central_authorisation');
+    expect(adapterTier('JP')).toBe('none');
+    expect(adapterTier('IN')).toBe('none');
+  });
+  it('the tier never changes with the interface language', async () => {
+    const { countryOptions } = await import('./world-countries');
+    const byCode = (language: string) => countryOptions(language).map(c => [c.code, c.tier]).sort((a, b) => String(a[0]).localeCompare(String(b[0])));
+    const es = byCode('es');
+    const ja = byCode('ja');
+    expect(ja).toEqual(es);
+  });
+});

@@ -31,10 +31,16 @@ const MATRIX = new Set(directory.countries.map(country => country.code));
 export const isWorldCountry = (code: string): boolean => WORLD.has(code);
 export const hasNationalDirectoryEntry = (code: string): boolean => MATRIX.has(code);
 
+/** EU/EEA members: a centrally authorised product (EMA) is valid across them. National product information, presentations and
+ * availability are NOT inferred from that: they stay unverified until a national adapter exists (INTL-06). */
+const EEA = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO'.split(' '));
+export type AdapterTier = 'national_directory' | 'eea_central_authorisation' | 'none';
+export const adapterTier = (code: string): AdapterTier => (MATRIX.has(code) ? 'national_directory' : EEA.has(code) ? 'eea_central_authorisation' : 'none');
+
 /** Region names in the language of the interface, sorted for that language. The language never selects the country. */
-export function countryOptions(language: string): { code: string; name: string; hasNationalDirectoryEntry: boolean }[] {
+export function countryOptions(language: string): { code: string; name: string; hasNationalDirectoryEntry: boolean; tier: AdapterTier }[] {
   const names = new Intl.DisplayNames([language], { type: 'region' });
-  return WORLD_COUNTRY_CODES.map(code => ({ code, name: names.of(code) ?? code, hasNationalDirectoryEntry: MATRIX.has(code) }))
+  return WORLD_COUNTRY_CODES.map(code => ({ code, name: names.of(code) ?? code, hasNationalDirectoryEntry: MATRIX.has(code), tier: adapterTier(code) }))
     .sort((a, b) => a.name.localeCompare(b.name, language));
 }
 

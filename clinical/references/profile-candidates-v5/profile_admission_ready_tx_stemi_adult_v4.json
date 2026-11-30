@@ -112,7 +112,7 @@
     }
   ],
   "required_inputs": [
-    "ecg_12_lead_and_onset_time (reconocer también equivalentes OMI: de Winter, Wellens, IAM posterior V7–V9, IAM de VD V3R–V4R en inferior)",
+    "ecg_12_lead_and_onset_time (reconocer también equivalentes OMI: de Winter, IAM posterior V7–V9, IAM de VD V3R–V4R en inferior; el patrón de Wellens NO es un equivalente OMI de reperfusión inmediata: es un patrón de T bifásica o profundamente invertida en V2–V3, habitualmente sin dolor, que alerta de estenosis crítica probable de la descendente anterior [PMID 28341793; no exclusivo de la DA, PMID 37228569] y exige valoración cardiológica urgente y ECG seriados, sin sustituir la reperfusión que corresponda si hay elevación del ST u OMI; tiempos de angiografía y contraindicación de la prueba de esfuerzo: NO VERIFICADO aquí, fuentes originales no leídas)",
     "reperfusion_strategy_and_fmc_to_pci_min (ICP primaria si <=120 min [objetivo <=90 min directo]; fibrinólisis <=30 min si ICP primaria no alcanzable <=120 min)",
     "age_years (fronteras críticas: 75 años en enoxaparina/clopidogrel/TNK)",
     "weight_kg (OBLIGATORIO para enoxaparina, HNF, TNK, alteplasa y prasugrel <60 kg)",

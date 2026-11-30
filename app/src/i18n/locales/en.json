@@ -365,7 +365,8 @@
     "suggestionLabel": "Country suggestion",
     "suggestion": "The time zone of this device suggests you may practise in {{country}}. This is only a suggestion: it does not change the language and is not applied without your confirmation.",
     "suggestionConfirm": "Confirm {{country}}",
-    "suggestionDismiss": "Ignore"
+    "suggestionDismiss": "Ignore",
+    "eeaCentral": "EU/EEA central authorisation only"
   },
   "countryNotes": {
     "noDifference": "Reviewed · no material difference",

@@ -249,6 +249,11 @@
       "Tomar el anticoagulante prescrito exactamente según horario y dosis del plan validado (**NO omitir ni duplicar dosis**; respetar la fase inicial más intensa: p. ej. apixabán 10 mg c/12 h × 7 días antes de bajar a 5 mg c/12 h, o rivaroxabán 15 mg c/12 h × 21 días SIEMPRE con comida antes de pasar a 20 mg/24 h).",
       "NO tomar antiinflamatorios (ibuprofeno, naproxeno, diclofenaco) ni aspirina sin indicación médica expresa mientras esté anticoagulado."
     ],
+    "dosis_olvidada_rivaroxaban": [
+      "Si olvida una dosis durante la fase de 15 mg dos veces al día (días 1–21): tómela de inmediato para alcanzar los 30 mg de ese día (puede tomar dos comprimidos de 15 mg a la vez) y continúe al día siguiente con 15 mg dos veces al día, siempre con comida.",
+      "Si olvida una dosis durante la fase de una vez al día (20 mg, desde el día 22): tómela de inmediato y continúe al día siguiente con una toma diaria, con comida. No duplique la dosis el mismo día para compensar la olvidada.",
+      "Si no recuerda en qué fase está o toma otro anticoagulante (p. ej. apixabán: pauta de dosis olvidada NO VERIFICADA aquí), consulte con su médico o farmacéutico; no duplique dosis por su cuenta."
+    ],
     "cuidados_y_recomendaciones": [
       "Deambulación progresiva según tolerancia evitando inmovilización prolongada; NO masajear una extremidad con TVP; llevar identificación de tratamiento anticoagulante."
     ],
@@ -260,7 +265,7 @@
       "Sangrado importante: orina roja, heces negras o con sangre, vómito con sangre, hematoma extenso espontáneo o golpe en la cabeza."
     ],
     "criterios_de_reconsulta": [
-      "Llamar al 112 o acudir DE INMEDIATO a Urgencias ante disnea súbita, síncope o hemorragia relevante."
+      "Solicitar atención urgente o reconsultar DE INMEDIATO en Urgencias ante disnea súbita, síncope o hemorragia relevante."
     ]
   },
   "test_cases": [

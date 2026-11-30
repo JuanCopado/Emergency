@@ -10,22 +10,21 @@ AUTOMATIC_DISCHARGE_ALLOWED = False
 QT_DRUGS = {"ondansetron", "macrolide", "fluoroquinolone", "haloperidol"}
 DOACS = {"rivaroxaban", "apixaban", "edoxaban", "dabigatran"}
 
-# Emergency numbers by declared country code (reference-context.ts). Not inferred from language; None = no declared country.
-# Standard public numbers: NOT VERIFIED against an official source in this session.
-EMERGENCY_NUMBERS = {"ES": "112", "PT": "112", "US": "911", "GB": "999"}
-LOCAL_NUMBER_TEXT = "número de emergencias local"
+# Discharge texts never carry a telephone number: they give a clinical re-consultation recommendation. No directory of
+# emergency numbers is maintained here (the number depends on the place and is not a clinical decision of this tool).
+_RECONSULT_RULES = (
+    (r"Llamar al 112 o acudir DE INMEDIATO a Urgencias", "Solicitar atención urgente o reconsultar DE INMEDIATO en Urgencias"),
+    (r"Acudir DE INMEDIATO a Urgencias o llamar al 112", "Reconsultar DE INMEDIATO en Urgencias o solicitar atención urgente"),
+    (r"Acudir de inmediato a Urgencias o llamar al 112", "Reconsultar de inmediato en Urgencias o solicitar atención urgente"),
+    (r"(?:o )?llamar al 112", "o solicitar atención urgente"),
+)
 
 
-def emergency_number(country_code):
-    return EMERGENCY_NUMBERS.get(country_code)
-
-
-def localize_emergency_text(text, country_code):
-    """Replace the hard-coded 112 of a discharge text by the number of the declared country; never guess one."""
-    number = emergency_number(country_code)
-    if number is not None:
-        return re.sub(r"(?<!\d)112(?!\d)", number, text)
-    return re.sub(r"(?<!\d)112(?!\d)", LOCAL_NUMBER_TEXT, text)
+def localize_emergency_text(text, country_code=None):
+    """Replace any hard-coded 112 by a clinical re-consultation recommendation. The country is accepted for compatibility and ignored."""
+    for pattern, replacement in _RECONSULT_RULES:
+        text = re.sub(pattern, replacement, text)
+    return re.sub(r"(?<!\d)112(?!\d)", "atención urgente", text)
 
 
 # AHA/ACC 2026 acute PE categories: only wording read in the AHA professional page (professional.heart.org, 2026-11-30).

@@ -177,7 +177,7 @@ def detect_defects(profile):
     import re
     found = []
     pid = profile["profile_id"]
-    if re.search(r"(?<!\d)112(?!\d)", _discharge_text(profile)):
+    if re.search(r"(?<!\d)(112|911|999)(?!\d)|llamar al \d{3}", _discharge_text(profile)):
         found.append("EMERGENCY_NUMBER_HARDCODED_112")
     blob = json.dumps(profile, ensure_ascii=False)
     if pid == "tx-pulmonary-embolism-dvt-adult":

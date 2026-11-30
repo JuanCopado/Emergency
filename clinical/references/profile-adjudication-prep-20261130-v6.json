@@ -12,7 +12,7 @@
     {
       "profile_id": "tx-acute-asthma-exacerbation-adult",
       "file": "profile_admission_ready_tx_acute_asthma_adult_v3.json",
-      "sha256": "729a7d2959dd18ca066ec2622dcf5c42858489422df06399e7f395cee186164d",
+      "sha256": "febbff0f9daaec99adc6298fceb9d6e5683d618329b4f3d19fa01437a24308c3",
       "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -26,7 +26,7 @@
     {
       "profile_id": "tx-atrial-fibrillation-rvr-adult",
       "file": "profile_admission_ready_tx_atrial_fibrillation_rvr_adult_v3.json",
-      "sha256": "04471bd07e47338aea3d1a2b5d104d0d18648be4a359bcfa245a824e095e9b49",
+      "sha256": "771fb6ff0c59af390177062362dfb80b7688ad632d759855c5c27326fc884efc",
       "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -38,7 +38,7 @@
     {
       "profile_id": "tx-cap-adult",
       "file": "profile_admission_ready_tx_cap_adult_v4.json",
-      "sha256": "eb0ad48598b3c491d42c5e00371cdeffbf812ed80c628737bde7e2df83481a78",
+      "sha256": "4a6eebb31ec1fe346836c7d3e950167c8be02e90d72b0409ac0ad9597ecb0735",
       "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -50,7 +50,7 @@
     {
       "profile_id": "tx-copd-exacerbation-adult",
       "file": "profile_admission_ready_tx_copd_exacerbation_adult_v2.json",
-      "sha256": "240706d5c05d11edaaff62ec9af7c450d1bc235b3c954f688039f135c4a0f98f",
+      "sha256": "1a63a2431f34ee99847dab199d24e44dc736f50d107cd60b32e4ebc824b12130",
       "profile_version_declared": "v2",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -74,7 +74,7 @@
     {
       "profile_id": "tx-pediatric-croup",
       "file": "profile_admission_ready_tx_pediatric_croup_v3.json",
-      "sha256": "2064c59a8b323eaafb28c7c1447789f0187fb4418e6f82115355295ae9f43c4d",
+      "sha256": "86be2223eeef33341f910b588dac246bdd2f34fea78bf8e40ccbacb5c111573f",
       "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -86,7 +86,7 @@
     {
       "profile_id": "tx-pulmonary-embolism-dvt-adult",
       "file": "profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v4.json",
-      "sha256": "c608227e24866439024f55ce71929e997458ad73913f3b7cd13c7047995cbf65",
+      "sha256": "bfb7812ab54c3c458c62aa06eb544aa1acc7d1b6a3d9a9641d7bf6faf6f37f96",
       "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -126,7 +126,7 @@
     {
       "profile_id": "tx-stemi-acute-phase-adult",
       "file": "profile_admission_ready_tx_stemi_adult_v4.json",
-      "sha256": "42c287178c02b06daf4fa7d9787b2b88781f5a3dd4d47ac864b5906ca411795b",
+      "sha256": "39bbe04056bf6d7e3d92b23d1d6a81984eb01a7af80b73ac10dd4edc7020789b",
       "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -138,7 +138,7 @@
     {
       "profile_id": "tx-syncope-ed-adult",
       "file": "profile_admission_ready_tx_syncope_ed_adult_v4.json",
-      "sha256": "4f9743a492d8a726dd61c10070d00c3eea59108140cf1b7fae643214f6b85677",
+      "sha256": "d149cf29fc98698936d46b993cc89aeb35267b86621782032cf60bf385c624e6",
       "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
