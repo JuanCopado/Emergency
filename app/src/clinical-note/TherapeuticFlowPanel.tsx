@@ -198,7 +198,7 @@ export function FlowTests({ tests, c }: { tests: NonNullable<TherapeuticFlow['te
       {test.content.ai_interpretation && <p className="mt-1"><span className="font-semibold">{c.testsAiInterpretation}:</span> <span className="whitespace-pre-wrap">{test.content.ai_interpretation}</span></p>}
       {test.content.findings && <p className="mt-1"><span className="font-semibold">{c.testsFindings}:</span> <span className="whitespace-pre-wrap">{test.content.findings}</span></p>}
       {test.content.impression && <p className="mt-1"><span className="font-semibold">{c.testsImpression}:</span> <span className="whitespace-pre-wrap">{test.content.impression}</span></p>}
-      {test.content.limitations.length > 0 && <div className="mt-1"><p className="font-semibold">{c.testsLimitations}:</p><ul className="list-disc pl-5">{test.content.limitations.map((line, index) => <li key={index}>{line}</li>)}</ul></div>}
+      {test.content.limitations.length > 0 && <div className="mt-1"><p className="font-semibold">{c.testsLimitations}:</p><ul className="list-disc ps-5">{test.content.limitations.map((line, index) => <li key={index}>{line}</li>)}</ul></div>}
     </li>)}</ul>
   </section>;
 }
@@ -219,7 +219,7 @@ function FlowSummary({ flow, c, sources, locale, busy, onInfusion }: { flow: The
     </div>}
     {flow.infusion_proposal && <InfusionProposal proposal={flow.infusion_proposal} c={c} locale={locale} busy={busy} onChange={onInfusion}/>}
     {!infusion && !flow.infusion_proposal && recognized.drug === 'isoprenaline' && <p className="font-semibold text-warn" data-testid="flow-infusion-pending">{c.infusionPending}</p>}
-    {flow.missing?.length ? <div><p className="font-semibold">{c.flowMissing}</p><ul className="mt-1 list-disc pl-5">{flow.missing.map((item, index) => <li key={`${item.code}-${index}`}>{item.message}</li>)}</ul></div> : null}
+    {flow.missing?.length ? <div><p className="font-semibold">{c.flowMissing}</p><ul className="mt-1 list-disc ps-5">{flow.missing.map((item, index) => <li key={`${item.code}-${index}`}>{item.message}</li>)}</ul></div> : null}
     {flow.reconciliation && <ReconciliationRules reconciliation={flow.reconciliation} c={c}/>}
     {flow.source_updates?.length ? <div><p className="font-semibold">{c.sourceUpdatesTitle}</p><ul className="mt-1 space-y-1">{flow.source_updates.map((update, index) => <li key={`${update.module_id}-${index}`}>{sourceUpdateText(update.state, c)} · {update.module_id}: {update.message}</li>)}</ul></div> : null}
   </div>;

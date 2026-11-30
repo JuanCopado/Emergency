@@ -73,8 +73,8 @@ export default function Home() {
         </div>
       </nav>
       <section aria-labelledby="home-title" className="relative overflow-hidden rounded-3xl border border-border bg-surface p-5 shadow-card sm:p-8">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-16 h-64 w-64 rounded-full bg-brand/10 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -end-24 -top-24 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -start-16 h-64 w-64 rounded-full bg-brand/10 blur-3xl" />
         <div className="relative">
           {clinicalMinimal ? <ClinicalMinimalIntro /> : <>
             <p className="section-title">{t('home.eyebrow')}</p>
@@ -89,7 +89,7 @@ export default function Home() {
               {t('search.label')}
             </label>
             <div className="relative min-w-0 flex-1">
-              <Icon name="search" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+              <Icon name="search" className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-muted" />
               <input
                 id="home-search"
                 ref={searchInput}
@@ -101,7 +101,7 @@ export default function Home() {
                 onKeyDown={onSearchKeyDown}
                 aria-describedby="home-search-hint"
                 placeholder={t('search.placeholder')}
-                className="input pl-10"
+                className="input ps-10"
                 autoComplete="off"
               />
             </div>
@@ -141,7 +141,7 @@ export default function Home() {
             <li key={key}>
               <Link to={to} data-testid={`flow-${key}`} className="flex h-full min-h-[88px] flex-col justify-between gap-2 rounded-2xl border border-border bg-surface p-3.5 transition hover:border-primary">
                 <span className="flex items-center justify-between gap-2">
-                  <span className="font-bold"><span className="mr-1.5 text-muted">{index + 1}</span>{cover[key][0]}</span>
+                  <span className="font-bold"><span className="me-1.5 text-muted">{index + 1}</span>{cover[key][0]}</span>
                   <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${status === 'available' ? 'bg-primary/15 text-primary' : 'bg-surface-2 text-muted'}`}>{status === 'available' ? cover.available : cover.partial}</span>
                 </span>
                 <span className="text-xs text-muted">{cover[key][1]}</span>

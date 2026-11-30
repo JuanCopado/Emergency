@@ -20,7 +20,9 @@ def _json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def discharge_matrix_report(directory=CANDIDATES_V5, files=CANDIDATE_FILES_V5):
+def discharge_matrix_report(directory=CANDIDATES_V5, files=None):
+    from profile_integration_readiness import CANDIDATE_FILES_V6
+    files = CANDIDATE_FILES_V6 if files is None else files  # current versions; the matrix follows them (rev2)
     matrix = _json(PACK / "individualized_discharge_matrix_11_profiles_v1.json")
     problems = []
     inv = matrix["global_invariants"]
@@ -160,3 +162,41 @@ def canon_contrast():
             entry["status"] = "already_active_in_repository"
         coexistence[rule_id] = entry
     return {"alerts": alerts, "coexistence": coexistence}
+
+
+P1_BATCH1 = PACK / "p1_scientific_continuation_next_pathologies_e1cd4d8a.json"
+
+
+# Names used by the package -> the identifiers already in the registry (the existing calculators are reused, not recreated).
+CALCULATOR_ALIASES = {"corrected-sodium": "corrected-sodium-glucose", "serum-osmolality": "calculated-osmolality"}
+
+
+def p1_batch1_report(path=P1_BATCH1):
+    """Review-only check of the four next pathologies (gout, upper GI bleeding, anaphylaxis, DKA/HHS) and their four alerts.
+
+    Reuses the existing contracts: calculators must exist in the registry and the approved colchicine decisions stay in force.
+    Contradictions are reported as findings, never adopted or silently corrected; nothing here is called by a route.
+    """
+    import re
+    from profile_integration_readiness import REGISTRY, _ids
+    data = _json(path)
+    registry = _ids(_json(REGISTRY), set())
+    findings = []
+    if data.get("runtime_allowed") is not False or data.get("admission_status") != "REVIEW_ONLY_NOT_RUNTIME":
+        findings.append("RUNTIME_FLAG_NOT_FALSE")
+    rows = []
+    for profile in data["next_acute_pathologies_review_only"]:
+        reused = [CALCULATOR_ALIASES.get(c, c) for c in profile.get("canonical_calculators_reused", [])]
+        problems = [f"UNKNOWN_CALCULATOR:{c}" for c in reused if c not in registry]
+        aliased = {c: CALCULATOR_ALIASES[c] for c in profile.get("canonical_calculators_reused", []) if c in CALCULATOR_ALIASES}
+        blob = json.dumps(profile, ensure_ascii=False)
+        if profile["profile_id"] == "tx-acute-gout-flare-adult" and re.search(r"PT\s*`?med_id=2073`?[^;]*`?1 mg`?", blob):
+            # Approved (DEC-PT-RCM-03/04): PT colchicine is blocked at CrCl < 30 and no Portuguese regimen has been decided.
+            problems.append("PT_COLCHICINE_REGIMEN_CONTRADICTS_APPROVED_BLOCK (DEC-PT-RCM-03: bloqueo ClCr < 30, pauta PT no decidida)")
+        if profile["profile_id"] == "tx-dka-hhs-adult" and re.search(r"20\s*[–-]\s*40\s*mEq/h", blob):
+            # ADA/EASD/JBDS/AACE/DTS 2024: K+ < 3.5 mmol/L at presentation -> replacement starts at 10 mmol/h (read in the CCJM summary and
+            # the consensus excerpt, 2026-11-30); the package gives 20-40 mEq/h, 2-4 times higher.
+            problems.append("DKA_POTASSIUM_REPLACEMENT_RATE_CONTRADICTS_ADA_2024 (10 mmol/h at K+ < 3.5)")
+        rows.append({"profile_id": profile["profile_id"], "problems": problems, "calculator_aliases": aliased, "runtime_enabled": False})
+    return {"runtime_enabled": False, "findings": findings, "profiles": rows, "alerts": len(data["new_pharmacological_alerts_non_duplicated"]),
+            "alerts_runtime_enabled": [a["alert_id"] for a in data["new_pharmacological_alerts_non_duplicated"] if a.get("runtime_allowed") is not False]}

@@ -43,7 +43,7 @@ function Details({ value }: { value: Value }) {
   if (value == null) return <span>{ui("No consta en la fuente")}</span>;
   if (Array.isArray(value)) return <ul className="space-y-1">{value.map((v, i) => <li key={i}><Details value={v} /></li>)}</ul>;
   if (typeof value === 'object') return <dl className="space-y-2">{Object.entries(value).filter(([k]) => !omitted.has(k)).map(([k, v]) =>
-    <div key={k}><dt className="font-semibold">{ui(label(k))}</dt><dd className="ml-3"><Details value={v} /></dd></div>)}</dl>;
+    <div key={k}><dt className="font-semibold">{ui(label(k))}</dt><dd className="ms-3"><Details value={v} /></dd></div>)}</dl>;
   return <span>{typeof value === 'boolean' ? (value ? ui("Sí") : ui("No")) : String(value)}</span>;
 }
 

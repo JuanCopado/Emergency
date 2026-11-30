@@ -75,7 +75,7 @@ function CandidateHeading({ candidate }: { candidate: DiagnosticCandidate }) {
     : ui('inclui menções por confirmar');
   return <>
     <div className="flex items-center gap-2"><strong>{candidate.diagnosis}</strong>
-      <span className="chip ml-auto">{candidate.confidence}{candidate.weighted_uncertainty?.length ? ' · ' + qualifier : ''}</span>
+      <span className="chip ms-auto">{candidate.confidence}{candidate.weighted_uncertainty?.length ? ' · ' + qualifier : ''}</span>
     </div>
     {basis && <p className="mt-1 text-sm">{ui('Pontos da regra: {{uncertain}} de menções por confirmar e {{remaining}} dos restantes achados.', {
       uncertain: basis.unconfirmed_points, remaining: basis.remaining_points,
@@ -800,7 +800,7 @@ function ClinicalNoteEditor(){
       ];
       return <article key={x.id} tabIndex={-1} aria-label={ui(x.kind)+' · '+x.name} ref={element=>{
       if(element) reviewElements.current.set(x.id,element); else reviewElements.current.delete(x.id);
-    }} className={card} data-testid="mcdt-review-card"><div className="flex flex-wrap items-center gap-2"><strong>{ui(x.kind)} · {x.name}</strong><span className="chip ml-auto">{x.state==='pending'?ui("Pendente"):x.state==='accepted'?ui("Aceite"):ui("Rejeitado")}</span></div>
+    }} className={card} data-testid="mcdt-review-card"><div className="flex flex-wrap items-center gap-2"><strong>{ui(x.kind)} · {x.name}</strong><span className="chip ms-auto">{x.state==='pending'?ui("Pendente"):x.state==='accepted'?ui("Aceite"):ui("Rejeitado")}</span></div>
       {x.prepared&&<div className="mt-2 flex flex-wrap gap-2 text-xs"><span className="chip">{ui("Privacidade:")} {x.prepared.privacy.status}</span><span className="chip">{ui("Rota:")} {x.prepared.processing.modules.join(' · ')}</span><span className="chip">{ui("Original não retido")}</span></div>}
       {x.prepared&&kindSourceMessage(x.prepared.kind_source,ui)&&<p className="mt-1 text-xs text-muted">{ui("Categoria efetiva:")} {ui(effectiveCategoryLabel(x.prepared.kind,x.kind))} — {kindSourceMessage(x.prepared.kind_source,ui)}</p>}
       {qualityMessages.length > 0 && <p role="status" className="mt-2 rounded-xl border border-warn p-3 text-sm">{qualityMessages.join(' · ')}</p>}
@@ -828,7 +828,7 @@ function ClinicalNoteEditor(){
    {tab==='problems'&&<section className={card}><h2 className="text-lg font-bold">{ui("Problemas")}</h2><p className="mt-1 text-sm text-muted">{ui("Lista numerada editável: ativo · a melhorar · resolvido · por esclarecer.")}</p><textarea className="input mt-4 min-h-56" aria-label={ui("Problemas")} value={problems} onChange={e=>{setProblems(e.target.value);touch()}} placeholder={ui("1. [ativo] …\n2. [por esclarecer] …")}/>{assessment?.active_problems.length? <div className="mt-4 rounded-xl border border-border p-3"><p className="text-xs font-bold uppercase text-muted">{ui("Problemas sugeridos pelo motor · requer revisão")}</p><ul className="mt-2 space-y-1 text-sm">{assessment.active_problems.map((x,i)=><li key={i}>• {x}</li>)}</ul></div>:null}</section>}
 
    {tab==='diagnostic'&&<section className="space-y-4">
-    <div className={card}><div className="flex flex-wrap items-center gap-3"><div><h2 className="text-lg font-bold">{ui("Apoio diagnóstico")}</h2><p className="text-sm text-muted">{ui("Executado apenas sobre dados aceites e após preflight de privacidade.")}</p></div><button className="btn-primary ml-auto" disabled={busy||privacyStop||numericStop} onClick={()=>void runDiagnostic()}>{busy?ui("A processar…"):ui("Atualizar apoio diagnóstico")}</button></div>{diagnosticStale&&assessment&&<p className="mt-3 text-sm font-semibold text-warn">{ui("Os dados mudaram desde a última análise; resultado marcado como desatualizado.")}</p>}</div>
+    <div className={card}><div className="flex flex-wrap items-center gap-3"><div><h2 className="text-lg font-bold">{ui("Apoio diagnóstico")}</h2><p className="text-sm text-muted">{ui("Executado apenas sobre dados aceites e após preflight de privacidade.")}</p></div><button className="btn-primary ms-auto" disabled={busy||privacyStop||numericStop} onClick={()=>void runDiagnostic()}>{busy?ui("A processar…"):ui("Atualizar apoio diagnóstico")}</button></div>{diagnosticStale&&assessment&&<p className="mt-3 text-sm font-semibold text-warn">{ui("Os dados mudaram desde a última análise; resultado marcado como desatualizado.")}</p>}</div>
     {assessment?.limitations?.length ? <div className={card}><h2 className="font-bold">{ui("Limitações:")}</h2><ul className="mt-2 space-y-2 text-sm">{assessment.limitations.map(line=><li key={line}>{line}</li>)}</ul></div> : null}
     {diagnosticAlerts.length>0&&<div className={card}><h2 className="font-bold text-danger">{ui("Alertas / red flags")}</h2><div className="mt-3 grid gap-2 md:grid-cols-2">{diagnosticAlerts.map((x,i)=><div key={`${x.code}-${i}`} className="rounded-xl border border-danger p-3 text-sm"><div className="font-bold">{x.severity} · {x.code}</div><p className="mt-1">{x.message}</p></div>)}</div></div>}
     <div className="grid gap-4 lg:grid-cols-2">
@@ -895,7 +895,7 @@ function ClinicalNoteEditor(){
       ['treatment','Tratamiento al alta'],['followUp','Seguimiento'],['warningSigns','Signos de alarma'],
     ] as const).map(([key,label])=><label key={key}><span className="label">{ui(label)}</span><textarea className="input min-h-24" value={discharge[key]} onChange={event=>{setDischarge(current=>({...current,[key]:event.target.value}));touchDischarge()}}/></label>)}</div>
     <button className="btn-ghost mt-4" disabled={!clinicianReviewed} onClick={()=>{setDischarge(current=>({...current,report:current.report||buildDischargeReportDraft({chief,hpi,pmh,allergies,chronicMedications:meds,exam,problems,episodeTreatment:therapeuticPlan&&therapyReviewValid?THERAPEUTIC_SECTION_KEYS.filter(key=>key!=='disposition').map(key=>({title:therapyCopy[key],text:therapeuticPlan.sections[key]})):[],planDisposition:therapeuticPlan&&therapyReviewValid?therapeuticPlan.sections.disposition:'',reviewedTests:[...(testsResult&&testsResultCurrent?[`${testsResult.calculator}: ${testsResult.value} ${testsResult.unit}`]:[]),...fastCalcs.map(fastCalculationLine)]},{chief:ui('Motivo de consulta'),hpi:ui('Enfermedad actual'),pmh:ui('Antecedentes'),allergies:ui('Alergias'),chronicMedications:ui('Medicación crónica'),exam:ui('Exploración'),problems:ui('Problemas activos'),episodeTreatment:ui('Tratamiento durante el episodio (no se traslada al alta)'),planDisposition:ui('Destino y seguimiento del plan validado (revise antes de usarlo en el alta)'),reviewedTests:ui('Resultados revisados de TESTS (cálculos sobre datos revisados)')})}));touchDischarge()}}>{ui('Copiar datos revisados de la nota')}</button>
-    <button className="btn-primary ml-2 mt-4" onClick={()=>setTab('export')}>{ui('Revisar y exportar')}</button>
+    <button className="btn-primary ms-2 mt-4" onClick={()=>setTab('export')}>{ui('Revisar y exportar')}</button>
    </section>}
    {tab==='export'&&<section className={card}><h2 className="text-lg font-bold">{ui("Revisão e exportação")}</h2><div className="mt-4 grid gap-2 text-sm">
     <label className="flex items-center gap-2"><input type="checkbox" checked={privacyAck} onChange={e=>changePrivacy(e.target.checked)}/>{ui("Identificadores diretos removidos; texto livre, metadados e privacidade revistos.")}</label>
@@ -947,9 +947,9 @@ function ClinicalNoteEditor(){
    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
      <div className="min-w-0">{content}</div>
      <aside className={`${card} h-fit lg:sticky lg:top-24`} aria-label={ui("Timeline clínica")}>
-       <div className="flex items-center gap-2"><h2 className="font-bold">{ui("Timeline")}</h2><span className="chip ml-auto">{timeline.length}</span></div>
-       <div className="mt-4 space-y-3 border-l border-border pl-4">
-         {timelineItems.length?timelineItems.map((x,i)=><div key={i} className="relative text-sm"><span className="absolute -left-[21px] top-1.5 h-2 w-2 rounded-full bg-primary"/><p className="text-xs font-semibold text-muted">{x.time_label}</p><p>{x.event}</p>{x.source&&<p className="mt-1 break-all text-[11px] text-muted">{ui("Proveniência:")} {x.source}</p>}</div>):<p className="text-sm text-muted">{ui("Sem eventos aceites ainda.")}</p>}
+       <div className="flex items-center gap-2"><h2 className="font-bold">{ui("Timeline")}</h2><span className="chip ms-auto">{timeline.length}</span></div>
+       <div className="mt-4 space-y-3 border-s border-border ps-4">
+         {timelineItems.length?timelineItems.map((x,i)=><div key={i} className="relative text-sm"><span className="absolute -start-[21px] top-1.5 h-2 w-2 rounded-full bg-primary"/><p className="text-xs font-semibold text-muted">{x.time_label}</p><p>{x.event}</p>{x.source&&<p className="mt-1 break-all text-[11px] text-muted">{ui("Proveniência:")} {x.source}</p>}</div>):<p className="text-sm text-muted">{ui("Sem eventos aceites ainda.")}</p>}
        </div>
      </aside>
    </div>

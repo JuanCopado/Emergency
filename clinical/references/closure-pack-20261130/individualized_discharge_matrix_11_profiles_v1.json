@@ -45,7 +45,7 @@
           "Si toma fluoroquinolona: dolor o inflamación repentina en un tendón (p. ej. talón de Aquiles) -> suspender y consultar de inmediato."
         ],
         "criterios_de_reconsulta": [
-          "Acudir de inmediato a Urgencias o llamar al 112 ante cualquier signo de alarma o ausencia de mejoría a las 48–72 horas."
+          "Acudir de inmediato a Urgencias o activar los servicios de emergencias médicas locales ante cualquier signo de alarma o ausencia de mejoría a las 48–72 horas."
         ]
       }
     },
@@ -79,13 +79,13 @@
           "Agitación extrema, agotamiento o somnolencia inusual con dificultad para despertarse."
         ],
         "criterios_de_reconsulta": [
-          "Acudir DE INMEDIATO a Urgencias o llamar al 112 ante cualquier signo de alarma (especialmente estridor en reposo, tiraje marcado, babeo o decaimiento)."
+          "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante cualquier signo de alarma (especialmente estridor en reposo, tiraje marcado, babeo o decaimiento)."
         ]
       }
     },
     {
       "profile_id": "tx-acute-asthma-exacerbation-adult",
-      "profile_file": "profile_admission_ready_tx_acute_asthma_adult_v2.json",
+      "profile_file": "profile_admission_ready_tx_acute_asthma_adult_v3.json",
       "discharge_template_id": "disch-asthma-exacerbation-adult",
       "direct_ed_discharge_allowed": true,
       "automatic_discharge_allowed": false,
@@ -112,7 +112,7 @@
           "Coloración azulada o grisácea en labios o dedos, agotamiento extremo o somnolencia."
         ],
         "criterios_de_reconsulta": [
-          "Acudir DE INMEDIATO a Urgencias o llamar al 112 ante cualquier signo de alarma o empeoramiento respiratorio."
+          "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante cualquier signo de alarma o empeoramiento respiratorio."
         ]
       }
     },
@@ -145,7 +145,7 @@
           "Coloración azulada en labios o dedos, fiebre alta, dolor torácico o hinchazón nueva en las piernas."
         ],
         "criterios_de_reconsulta": [
-          "Acudir DE INMEDIATO a Urgencias o llamar al 112 ante cualquier signo de alarma, o reconsultar si no hay mejoría tras 48–72 horas."
+          "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante cualquier signo de alarma, o reconsultar si no hay mejoría tras 48–72 horas."
         ]
       }
     },
@@ -219,13 +219,13 @@
           "Sangrado importante: orina roja/oscura, heces negras o con sangre, vómito con sangre, hematoma extenso espontáneo o golpe en la cabeza estando anticoagulado."
         ],
         "criterios_de_reconsulta": [
-          "Llamar al 112 o acudir DE INMEDIATO a Urgencias ante signos de ictus, dolor torácico, síncope o hemorragia relevante."
+          "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante signos de ictus, dolor torácico, síncope o hemorragia relevante."
         ]
       }
     },
     {
       "profile_id": "tx-renal-colic-and-uti-adult",
-      "profile_file": "profile_admission_ready_tx_renal_colic_uti_adult_v4.json",
+      "profile_file": "profile_admission_ready_tx_renal_colic_uti_adult_v5.json",
       "discharge_template_id": "disch-renal-colic-uncomplicated + disch-uncomplicated-cystitis-adult",
       "direct_ed_discharge_allowed": true,
       "automatic_discharge_allowed": false,
@@ -290,6 +290,7 @@
         "template_id": "disch-low-risk-pe-dvt-outpatient",
         "tratamiento_domiciliario": [
           "Tomar el anticoagulante prescrito exactamente según horario y dosis del plan validado (**NO omitir ni duplicar dosis**; respetar la fase inicial más intensa: p. ej. apixabán 10 mg c/12 h × 7 días antes de bajar a 5 mg c/12 h, o rivaroxabán 15 mg c/12 h × 21 días SIEMPRE con comida antes de pasar a 20 mg/24 h).",
+          "Si olvida una dosis de rivaroxabán (EMA §4.2): durante la fase inicial de 15 mg cada 12 horas (días 1–21), tome la dosis olvidada inmediatamente para asegurar 30 mg al día (en esta fase pueden tomarse dos comprimidos de 15 mg a la vez) y continúe al día siguiente con 15 mg cada 12 horas con comida; durante la fase de mantenimiento de 20 mg una vez al día (desde el día 22), tome la dosis olvidada ese mismo día y continúe al día siguiente con su dosis habitual con comida SIN tomar una dosis doble el mismo día para compensar una dosis olvidada de días previos.",
           "NO tomar antiinflamatorios (ibuprofeno, naproxeno, diclofenaco) ni aspirina sin indicación médica expresa mientras esté anticoagulado."
         ],
         "cuidados_y_recomendaciones": [
@@ -303,13 +304,13 @@
           "Sangrado importante: orina roja, heces negras o con sangre, vómito con sangre, hematoma extenso espontáneo o golpe en la cabeza."
         ],
         "criterios_de_reconsulta": [
-          "Llamar al 112 o acudir DE INMEDIATO a Urgencias ante disnea súbita, síncope o hemorragia relevante."
+          "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante disnea súbita, síncope o hemorragia relevante."
         ]
       }
     },
     {
       "profile_id": "tx-syncope-ed-adult",
-      "profile_file": "profile_admission_ready_tx_syncope_ed_adult_v3.json",
+      "profile_file": "profile_admission_ready_tx_syncope_ed_adult_v4.json",
       "discharge_template_id": "disch-low-risk-syncope-adult",
       "direct_ed_discharge_allowed": true,
       "automatic_discharge_allowed": false,
@@ -336,13 +337,13 @@
           "Dolor de cabeza brusco intenso, debilidad/alteración del habla, heces negras/con sangre o golpe importante en la cabeza."
         ],
         "criterios_de_reconsulta": [
-          "Llamar al 112 o acudir DE INMEDIATO a Urgencias ante cualquier signo de alarma o recurrencia precoz."
+          "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante cualquier signo de alarma o recurrencia precoz."
         ]
       }
     },
     {
       "profile_id": "tx-ssti-cellulitis-abscess-adult",
-      "profile_file": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v3.json",
+      "profile_file": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v4.json",
       "discharge_template_id": "disch-ssti-cellulitis-abscess-adult",
       "direct_ed_discharge_allowed": true,
       "automatic_discharge_allowed": false,
@@ -374,5 +375,7 @@
         ]
       }
     }
-  ]
+  ],
+  "updated_utc": "2026-11-30T18:20:00Z",
+  "p0_sync_note": "Updated all 11 profile_file pointers to active v6 candidate versions, removed fixed local emergency phone number references in favor of clinical reconsultation guidance, and added EMA §4.2 rivaroxaban missed-dose guidance by therapeutic phase. runtime_allowed_in_pr152 remains false."
 }

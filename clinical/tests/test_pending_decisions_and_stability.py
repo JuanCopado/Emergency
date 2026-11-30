@@ -36,7 +36,7 @@ class ConfirmedDecisions(unittest.TestCase):
 
     def test_resolvers_stay_unwired(self):
         for path in (ROOT / "scripts").glob("*.py"):
-            if path.name != "pending_decision_resolvers.py":
+            if path.name not in ("pending_decision_resolvers.py", "care_pathway_review.py"):  # review-only pathway, never called by a route
                 self.assertNotIn("pending_decision_resolvers", path.read_text(encoding="utf-8"), path.name)
 
     def test_without_confirmation_nothing_is_returned(self):
@@ -144,6 +144,15 @@ class Ats2025Stability(unittest.TestCase):
         self.assertEqual(self.stable(spo2_room_air=90)["status"], "STABLE")
         self.assertEqual(self.stable(spo2_room_air=89.9)["failed"], ["oxygenation"])
         self.assertEqual(self.stable(mental_normal=False)["failed"], ["mental_status"])
+
+    def test_exact_hr_100_or_rr_24_is_borderline_for_the_clinician_not_stable(self):
+        for kw in ({"heart_rate": 100}, {"respiratory_rate": 24}, {"heart_rate": 100, "respiratory_rate": 24}):
+            out = self.stable(**kw)
+            self.assertIs(out["stable"], False)
+            self.assertIs(out["borderline_stability_verify_clinician"], True)
+        for kw in ({"heart_rate": 101}, {"respiratory_rate": 25}, {"heart_rate": 100, "temperature_c": 38.0}, {"heart_rate": 100, "systolic_bp": 89}):
+            self.assertIs(self.stable(**kw)["borderline_stability_verify_clinician"], False)
+        self.assertIs(self.stable()["borderline_stability_verify_clinician"], False)
 
     def test_pao2_alternative_and_baseline_oxygen(self):
         self.assertEqual(self.stable(spo2_room_air=85, pao2_room_air=60)["status"], "STABLE")

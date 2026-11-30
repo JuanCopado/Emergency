@@ -360,7 +360,14 @@
       "unknown": "Unknown",
       "declared-present": "Declared present (unverified)",
       "declared-unavailable": "Declared unavailable (unverified)"
-    }
+    },
+    "noNationalAdapter": "No verified national adapter",
+    "suggestionLabel": "Country suggestion",
+    "suggestion": "The time zone of this device suggests you may practise in {{country}}. This is only a suggestion: it does not change the language and is not applied without your confirmation.",
+    "suggestionConfirm": "Confirm {{country}}",
+    "suggestionDismiss": "Ignore",
+    "eeaCentral": "EU/EEA central authorisation only",
+    "directoryOnly": "Regulatory directory only; product information not verified"
   },
   "countryNotes": {
     "noDifference": "Reviewed · no material difference",
@@ -437,5 +444,9 @@
     "label": "Build",
     "unknown": "Identity unavailable",
     "localChanges": "uncommitted local changes"
+  },
+  "languageStatus": {
+    "title": "Interface translation in draft",
+    "body": "The interface is machine-translated and has not been reviewed by a clinician. Clinical content, doses, calculators and alerts are shown in the reviewed language (English). Verify terminology before relying on it."
   }
 }

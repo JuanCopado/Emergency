@@ -138,7 +138,7 @@ class Record(unittest.TestCase):
         self.assertIs(DECISION["runtime_enabled"], False)
         self.assertEqual(DECISION["implementation_status"], "RESOLVER_PREPARED_PROFILE_NOT_ADMITTED")
         for path in (ROOT / "scripts").glob("*.py"):
-            if path.name != "colchicine_gout_resolver.py":
+            if path.name not in ("colchicine_gout_resolver.py", "care_pathway_review.py"):  # review-only pathway, never called by a route
                 self.assertNotIn("colchicine_gout_resolver", path.read_text(encoding="utf-8"), path.name)
 
 

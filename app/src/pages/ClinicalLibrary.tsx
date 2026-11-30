@@ -20,7 +20,7 @@ function CanonicalContent({ guide }: { guide: CanonicalGuide }) {
         if (!line) return <div key={index} className="h-1" />;
         if (line.startsWith('### ')) return <h2 key={index} className="pt-3 text-lg font-extrabold">{line.slice(4)}</h2>;
         if (line.startsWith('#### ')) return <h3 key={index} className="pt-2 font-bold">{line.slice(5)}</h3>;
-        if (line.startsWith('- ')) return <p key={index} className="pl-4"><span className="mr-2 font-bold text-primary">•</span>{line.slice(2)}</p>;
+        if (line.startsWith('- ')) return <p key={index} className="ps-4"><span className="me-2 font-bold text-primary">•</span>{line.slice(2)}</p>;
         return <p key={index}>{line}</p>;
       })}
     </div>

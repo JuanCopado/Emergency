@@ -9,6 +9,10 @@ Idioma: español. Respuestas breves, sin introducción ni resumen final.
 2. No abrir bundles enteros: localizar con `grep -n "^## <id>" clinical/modules/*.md` y leer solo esa sección (offset/limit).
 3. Índice de IDs: `grep -oE '^## [a-z0-9-]+' clinical/modules/*.md`.
 
+## Intercambio entre agentes (ruta oficial)
+- Carpeta compartida oficial de EMERGENCY en Drive para todos los intercambios entre Claude Code, Gemini, OpenCode y ChatGPT: https://drive.google.com/drive/folders/1DUeujW5m2tVRiJxzg4mk1I4mOyAy86ah (ID `1DUeujW5m2tVRiJxzg4mk1I4mOyAy86ah`).
+- No crear carpetas alternativas. Verificar cada subida (tamaño y carpeta padre devueltos por Drive) y facilitar el enlace directo al archivo. Los ZIP llevan manifiesto SHA-256, rutas originales y commit exacto; sin datos de pacientes, imágenes restringidas ni credenciales.
+
 ## Mapa
 - `clinical/` competencia emergency-medicine (módulos .md, `references/`, `scripts/`, `tests/`).
 - `app/` PWA React+Vite+TS; datos en `app/src/data/drugs.json`, motor en `app/src/lib/infusion.ts`, textos en `app/src/i18n/locales/`.

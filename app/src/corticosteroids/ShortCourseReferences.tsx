@@ -50,7 +50,7 @@ export default function ShortCourseReferences({ locale }: { locale: Corticostero
     <div className="card p-5 space-y-3 min-w-0">
       <h3 className="text-xl font-bold">{ui.existingShortCourses}</h3>
       <p>{ui.shortCourseLinksHelp}</p>
-      <ul className="list-disc ml-5 space-y-2">{reference.existing_module_ids.map(id => {
+      <ul className="list-disc ms-5 space-y-2">{reference.existing_module_ids.map(id => {
         const linked = catalog.related_modules.find(module => module.id === id)!;
         return <li key={id}><Link className="underline" lang="es" to={`/clinical/${id}`}>{linked.title_es}</Link></li>;
       })}</ul>

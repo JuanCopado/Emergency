@@ -118,23 +118,19 @@ class Corrections(unittest.TestCase):
         self.assertEqual(r.rivaroxaban_missed_dose(None)["status"], "not_evaluable")
         self.assertIn("two 15 mg tablets may be taken at once", first["source_en"])
 
-    def test_emergency_number_follows_the_declared_country_only(self):
+    def test_discharge_texts_carry_no_phone_number_but_a_reconsultation_recommendation(self):
         text = "Llamar al 112 o acudir DE INMEDIATO a Urgencias."
-        self.assertIn("911", r.localize_emergency_text(text, "US"))
-        self.assertIn("999", r.localize_emergency_text(text, "GB"))
-        self.assertEqual(r.localize_emergency_text(text, "PT"), text)
-        for undeclared in (None, "INTERNATIONAL", "FR"):
-            self.assertNotRegex(r.localize_emergency_text(text, undeclared), r"\b(112|911|999)\b")
+        out = r.localize_emergency_text(text, "US")
+        self.assertNotRegex(out, r"\b(112|911|999)\b")
+        self.assertIn("reconsultar", out.lower())
+        self.assertEqual(r.localize_emergency_text(text, None), out)
+        self.assertFalse(hasattr(r, "EMERGENCY_NUMBERS"))
 
-    def test_every_profile_discharge_that_cites_112_is_localized_for_the_us(self):
-        found = 0
-        for _, name in readiness.CANDIDATE_FILES_V4:
-            blob = json.dumps(profile(name)["discharge_patient_instructions"], ensure_ascii=False)
-            if re.search(r"(?<!\d)112(?!\d)", blob):
-                found += 1
-                self.assertNotRegex(r.localize_emergency_text(blob, "US"), r"(?<!\d)112(?!\d)", name)
-        self.assertEqual(found, 7)
-        self.assertEqual(set(CORR["corrections"][3]["profile_ids"]).__len__(), 7)
+    def test_no_current_profile_discharge_instruction_cites_a_phone_number(self):
+        for _, name in readiness.CANDIDATE_FILES_V6:
+            blob = json.dumps(json.loads((readiness.CANDIDATES_V5 / name).read_text(encoding="utf-8"))["discharge_patient_instructions"], ensure_ascii=False)
+            self.assertNotRegex(blob, r"(?<!\d)(112|911|999)(?!\d)", name)
+            self.assertRegex(blob.lower(), r"reconsult|urgencias|atención urgente", name)
 
     def test_abscess_antibiotic_stays_an_open_owner_question(self):
         ids = {q["id"] for q in PREP["owner_questions_proposed"]}

@@ -73,7 +73,7 @@
   "primary_sources": [
     {
       "id": "AHA-ACC-2026-PE",
-      "citation": "2026 AHA/ACC Multisociety Guideline for Acute Pulmonary Embolism (categories A–E; LMWH over UFH Class I B-R in eligible C1–E1).",
+      "citation": "2026 AHA/ACC Multisociety Guideline for Acute Pulmonary Embolism (categorías clínicas A–E; HBPM preferida sobre HNF en TEP agudo elegible sin inestabilidad refractaria ni insuficiencia renal grave).",
       "url": "https://www.jacc.org/doi/10.1016/j.jacc.2025.11.005"
     },
     {
@@ -139,7 +139,7 @@
   "treatment_and_pharmacological_preparation": {
     "initial_measures": [
       "Clasificar primero la estabilidad hemodinámica usando un marco completo único (**AHA/ACC 2026 categorías A–E** O **ESC 2019 bajo / intermedio-bajo / intermedio-alto / alto**; no mezclar etiquetas).",
-      "Activar precozmente equipo **PERT** en categorías C–E (o riesgo intermedio-alto / alto ESC) sin esperar a hipotensión persistente ante fallo cardiopulmonar incipiente (categoría D).",
+      "Activar precozmente equipo **PERT** en categoría C de alto riesgo, categoría D (fallo cardiopulmonar incipiente) y categoría E (shock/parada) (o riesgo intermedio-alto / alto ESC) sin esperar a hipotensión persistente ante fallo cardiopulmonar incipiente (categoría D).",
       "Soporte oxigenatorio si SpO2 < 90 %, monitorización continua y **manejo conservador de volumen** (evitar sobrecarga excesiva de fluidos que distienda el VD y empeore el gasto cardiaco; noradrenalina precoz si hipotensión refractaria vía `app/src/data/drugs.json#norepinephrine`).",
       "Si hemorragia mayor activa o HIC coexistente (`CONF-13`): BLOQUEAR anticoagulación terapéutica y trombólisis sistémica; priorizar hemostasia y PERT (filtro VCI recuperable / extracción mecánica sin lítico)."
     ],
@@ -162,11 +162,11 @@
       },
       {
         "stratum_id": "pe-dvt-parenteral-initial-stable-or-intermediate",
-        "eligibility": "TEP intermedio / categorías C–D, necesidad de terapia parenteral inicial (embarazo, cáncer activo, intolerancia oral, duda de escalada) o TVP extensa",
+        "eligibility": "TEP de riesgo intermedio (categoría C estable y categoría D con fallo cardiopulmonar incipiente evaluadas por separado), necesidad de terapia parenteral inicial (embarazo, cáncer activo, intolerancia oral, duda de escalada) o TVP extensa",
         "options": [
           {
             "drug": "enoxaparin_sc_vte",
-            "regimen": "**Enoxaparina (`Inhixa` EMA / `Clexane` `CIMA 62472`):** AHA/ACC 2026 prefiere HBPM sobre HNF en elegibles C1–E1 (Clase I B-R). `CrCl >= 30 mL/min`: **`1 mg/kg` SC cada 12 h** (preferida en TEP sintomático, cáncer activo, obesidad o trombosis extensa) O `1,5 mg/kg` SC cada 24 h (TVP/TEP no complicado de bajo riesgo). **`CrCl 15–30 mL/min`**: **`1 mg/kg` SC cada 24 h**. **`CrCl < 15 mL/min`**: **NO RECOMENDADA** -> usar HNF IV (`CONF-14`).",
+            "regimen": "**Enoxaparina (`Inhixa` EMA / `Clexane` `CIMA 62472`):** AHA/ACC 2026 prefiere HBPM sobre HNF en pacientes elegibles sin indicación inmediata de fibrinólisis ni insuficiencia renal grave (clasificación de subcategorías y grado de recomendación verificados contra texto íntegro de guía). `CrCl >= 30 mL/min`: **`1 mg/kg` SC cada 12 h** (preferida en TEP sintomático, cáncer activo, obesidad o trombosis extensa) O `1,5 mg/kg` SC cada 24 h (TVP/TEP no complicado de bajo riesgo). **`CrCl 15–30 mL/min`**: **`1 mg/kg` SC cada 24 h**. **`CrCl < 15 mL/min`**: **NO RECOMENDADA** -> usar HNF IV (`CONF-14`).",
             "preparation_guards": "Inyección SC profunda SIN purgar burbuja de aire; prohibida vía IM; contraindicada en TIH < 100 d o anticuerpos, hemorragia activa y neuroaxial `< 24 h` (`>= 48 h` en `CrCl 15–30`)."
           },
           {
@@ -234,11 +234,11 @@
       "ECG continuo, PA, FC, SpO2, FR, signos de fracaso de VD / shock, Hb/plaquetas seriadas, signos hemorrágicos/neurológicos (y angioedema 24 h si Actilyse), `cockcroft-gault` y TTPa si HNF."
     ],
     "reassessment": [
-      "En riesgo intermedio-alto / categorías C–D: vigilancia estrecha continua; ante cualquier descenso de PA, aumento de lactato o empeoramiento respiratorio, activar PERT / reperfusión de rescate sin esperar parada o shock establecido."
+      "En riesgo intermedio-alto (categoría C de mayor riesgo y categoría D con fallo cardiopulmonar incipiente): vigilancia estrecha continua; ante cualquier descenso de PA, aumento de lactato o empeoramiento respiratorio, activar PERT / reperfusión de rescate sin esperar parada o shock establecido."
     ],
     "disposition": {
       "outpatient": "EXCLUSIVAMENTE TEP de bajo riesgo (`hestia == 0` y `spesi == 0`, sin disfunción de VD, sin sangrado, sin hipoxemia, acceso garantizado al anticoagulante y control en 24–72 h) o TVP no complicada seleccionada.",
-      "inpatient_monitored": "TEP riesgo intermedio / categorías C–D o TVP complicada/comorbilidad.",
+      "inpatient_monitored": "TEP de riesgo intermedio (categoría C monitorizada o categoría D con vigilancia estrecha PERT) o TVP complicada/comorbilidad.",
       "icu": "TEP alto riesgo / categoría E, trombólisis sistémica o procedimiento avanzado PERT.",
       "automatic_discharge_allowed": false
     }
@@ -247,6 +247,7 @@
     "template_id": "disch-low-risk-pe-dvt-outpatient",
     "tratamiento_domiciliario": [
       "Tomar el anticoagulante prescrito exactamente según horario y dosis del plan validado (**NO omitir ni duplicar dosis**; respetar la fase inicial más intensa: p. ej. apixabán 10 mg c/12 h × 7 días antes de bajar a 5 mg c/12 h, o rivaroxabán 15 mg c/12 h × 21 días SIEMPRE con comida antes de pasar a 20 mg/24 h).",
+      "Si olvida una dosis de rivaroxabán (EMA §4.2): durante la fase inicial de 15 mg cada 12 horas (días 1–21), tome la dosis olvidada inmediatamente para asegurar 30 mg al día (en esta fase pueden tomarse dos comprimidos de 15 mg a la vez) y continúe al día siguiente con 15 mg cada 12 horas con comida; durante la fase de mantenimiento de 20 mg una vez al día (desde el día 22), tome la dosis olvidada ese mismo día y continúe al día siguiente con su dosis habitual con comida SIN tomar una dosis doble el mismo día para compensar una dosis olvidada de días previos.",
       "NO tomar antiinflamatorios (ibuprofeno, naproxeno, diclofenaco) ni aspirina sin indicación médica expresa mientras esté anticoagulado."
     ],
     "cuidados_y_recomendaciones": [
@@ -260,7 +261,7 @@
       "Sangrado importante: orina roja, heces negras o con sangre, vómito con sangre, hematoma extenso espontáneo o golpe en la cabeza."
     ],
     "criterios_de_reconsulta": [
-      "Llamar al 112 o acudir DE INMEDIATO a Urgencias ante disnea súbita, síncope o hemorragia relevante."
+      "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante disnea súbita, síncope o hemorragia relevante."
     ]
   },
   "test_cases": [
@@ -418,7 +419,7 @@
       {
         "topic": "HBPM vs HNF en TEP",
         "positions": {
-          "US_AHA_ACC_2026": "HBPM preferida sobre HNF en elegibles C1–E1 (Clase I B-R)",
+          "US_AHA_ACC_2026": "HBPM preferida sobre HNF en pacientes elegibles sin indicación inmediata de fibrinólisis ni CrCl < 30 mL/min",
           "EU_ESC_2019_UK_NICE": "HNF IV en inestabilidad hemodinámica, trombólisis inminente o CrCl < 30"
         },
         "evidence_based_resolution": "HBPM en estables/intermedios `CrCl >= 30`; HNF IV si `CrCl < 30` (`CONF-14`), shock/reperfusión inminente o alto riesgo hemorrágico."

@@ -1,0 +1,128 @@
+{
+  "brand": {
+    "tagline": "دعم دولي للرعاية الحادة"
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "drugs": "الأدوية",
+    "calculator": "الحاسبة",
+    "settings": "الإعدادات",
+    "about": "حول",
+    "clinicalNote": "الملاحظة السريرية",
+    "clinical": "سريري"
+  },
+  "a11y": {
+    "skip": "انتقل إلى المحتوى الرئيسي",
+    "mainNav": "التنقل الرئيسي",
+    "breadcrumb": "مسار التنقل"
+  },
+  "theme": {
+    "system": "النظام",
+    "light": "فاتح",
+    "dark": "داكن",
+    "switchToDark": "التبديل إلى السمة الداكنة",
+    "switchToLight": "التبديل إلى السمة الفاتحة"
+  },
+  "common": {
+    "all": "الكل",
+    "comingSoon": "قريبًا"
+  },
+  "search": {
+    "label": "البحث عن الأدوية",
+    "placeholder": "ابحث عن دواء (مثل نورإبينفرين، بروبوفول)…",
+    "submit": "بحث",
+    "hint": "أدخل اسم دواء ثم اختر بحث. اضغط Esc للمسح.",
+    "clear": "مسح البحث"
+  },
+  "home": {
+    "eyebrow": "مشروع دولي · مرجع سريري وأدوات",
+    "openCalculator": "حاسبة التسريب",
+    "categories": "الفئات",
+    "clinicalShortcuts": "اختصارات سريرية",
+    "procedures": "الإجراءات",
+    "pediatrics": "طب الأطفال",
+    "scores": "المقاييس السريرية",
+    "guides": "الإرشادات / PDF",
+    "openReferences": "عرض الأدلة",
+    "allReferenceGuides": "عرض جميع الأدلة",
+    "title": "دعم سريري للطوارئ والرعاية الحادة",
+    "subtitle": "إرشادات وإجراءات وطب أطفال وأدوية وحاسبات وتوثيق سريري في مشروع واحد قابل للتوسع. تحقق من نطاق كل أداة وحالة التحقق منها.",
+    "conditions": "الحالات السريرية",
+    "outpatientPediatrics": "طب الأطفال للمرضى الخارجيين",
+    "referenceGuides": "أدلة المرجع المتاحة",
+    "referenceScope": "قراءة الأدلة لا تفعّل أدوات جديدة ولا تغيّر تحققها السريري.",
+    "comingSoonTitle": "مجموعات وحدات أخرى",
+    "comingSoonHint": "مجموعات من فهرس المرجع",
+    "browseDrugs_zero": "عرض {{count}} دواء",
+    "browseDrugs_one": "عرض {{count}} دواء",
+    "browseDrugs_two": "عرض {{count}} دواء",
+    "browseDrugs_few": "عرض {{count}} أدوية",
+    "browseDrugs_many": "عرض {{count}} دواءً",
+    "browseDrugs_other": "عرض {{count}} دواء",
+    "drugCount_zero": "{{count}} دواء",
+    "drugCount_one": "{{count}} دواء",
+    "drugCount_two": "{{count}} دواء",
+    "drugCount_few": "{{count}} أدوية",
+    "drugCount_many": "{{count}} دواءً",
+    "drugCount_other": "{{count}} دواء",
+    "moduleCount_zero": "{{count}} وحدة",
+    "moduleCount_one": "{{count}} وحدة",
+    "moduleCount_two": "{{count}} وحدة",
+    "moduleCount_few": "{{count}} وحدات",
+    "moduleCount_many": "{{count}} وحدة",
+    "moduleCount_other": "{{count}} وحدة",
+    "referenceCount_zero": "{{count}} دليل",
+    "referenceCount_one": "{{count}} دليل",
+    "referenceCount_two": "{{count}} دليل",
+    "referenceCount_few": "{{count}} أدلة",
+    "referenceCount_many": "{{count}} دليلًا",
+    "referenceCount_other": "{{count}} دليل"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "subtitle": "تُحفظ على هذا الجهاز فقط.",
+    "language": "اللغة",
+    "theme": "السمة",
+    "dataTitle": "البيانات والإصدار",
+    "appVersion": "التطبيق",
+    "languageHelp": "لغة الواجهة. يُحتفظ بالمحتوى السريري بالإنجليزية (النسخة الرئيسية).",
+    "master": "النسخة الرئيسية"
+  },
+  "notFound": {
+    "title": "الصفحة غير موجودة",
+    "body": "الصفحة التي تبحث عنها غير موجودة."
+  },
+  "referenceContext": {
+    "title": "سياق مرجعي اختياري",
+    "mode": "وضع المرجع",
+    "international": "مرجع دولي",
+    "declared": "سياق مُعلَن",
+    "country": "البلد (اختياري)",
+    "unspecified": "غير محدد",
+    "noNationalAdapter": "لا يوجد مهيّئ وطني موثّق",
+    "suggestionLabel": "اقتراح البلد",
+    "suggestion": "يشير المنطقة الزمنية لهذا الجهاز إلى أنك قد تمارس العمل في {{country}}. هذا مجرد اقتراح: لا يغيّر اللغة ولا يُطبَّق دون تأكيدك.",
+    "suggestionConfirm": "تأكيد {{country}}",
+    "suggestionDismiss": "تجاهل"
+  },
+  "languageStatus": {
+    "title": "ترجمة الواجهة مسودة",
+    "body": "تُرجمت الواجهة آليًا ولم يراجعها طبيب. يستمر عرض المحتوى السريري والجرعات والحاسبات والتنبيهات باللغة المراجَعة (الإنجليزية). تحقق من المصطلحات قبل الاعتماد عليها."
+  },
+  "list": {
+    "title": "الأدوية",
+    "subtitle": "تسريبات مستمرة للبالغين من وحدات v1.35.",
+    "filterCategory": "الفئة",
+    "filterDose": "الجرعات",
+    "empty": "لا توجد أدوية تطابق عوامل التصفية.",
+    "results_zero": "{{count}} نتيجة",
+    "results_one": "{{count}} نتيجة",
+    "results_two": "{{count}} نتيجة",
+    "results_few": "{{count}} نتائج",
+    "results_many": "{{count}} نتيجة",
+    "results_other": "{{count}} نتيجة"
+  },
+  "footer": {
+    "content": "المحتوى {{version}}"
+  }
+}

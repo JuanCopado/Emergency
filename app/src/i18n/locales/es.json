@@ -365,7 +365,14 @@
       "unknown": "Desconocido",
       "declared-present": "Declarado disponible (sin verificar)",
       "declared-unavailable": "Declarado no disponible (sin verificar)"
-    }
+    },
+    "noNationalAdapter": "Sin adaptador nacional verificado",
+    "suggestionLabel": "Sugerencia de país",
+    "suggestion": "Según la zona horaria de este dispositivo podría ejercer en {{country}}. Es solo una sugerencia: no cambia el idioma ni se aplica sin su confirmación.",
+    "suggestionConfirm": "Confirmar {{country}}",
+    "suggestionDismiss": "Ignorar",
+    "eeaCentral": "Solo autorización centralizada UE/EEE",
+    "directoryOnly": "Solo directorio regulatorio; fichas sin verificar"
   },
   "countryNotes": {
     "noDifference": "Revisado · sin diferencias materiales",
@@ -442,5 +449,9 @@
     "label": "Compilación",
     "unknown": "Identidad no disponible",
     "localChanges": "cambios locales sin confirmar"
+  },
+  "languageStatus": {
+    "title": "Traducción de la interfaz en borrador",
+    "body": "La interfaz está traducida automáticamente y no ha sido revisada por un clínico. El contenido clínico, las dosis, las calculadoras y las alertas se muestran en el idioma revisado (inglés). Verifique la terminología antes de fiarse de ella."
   }
 }

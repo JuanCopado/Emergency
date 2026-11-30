@@ -1,5 +1,53 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Entrega Gemini «4 discrepancias v4» y ampliación del recorrido · 30/11/2026
+- Paquete 08:05 UTC (JSON + 5 ficheros): trae versiones antiguas (NAC v3, cólico v2, FA v2, registro v2, 7 decisiones v2). No se importa: las cuatro correcciones ya están en NAC v4, cólico v5, FA v3 y en el resolvedor de levofloxacino (`< 10 mL/min` → 125 mg/24 h en ambas pautas). Verificado y blindado con `tests/test_gemini_v4_discrepancies.py` (casos CAP-BND-02/03/04 reproducidos); las 7 decisiones coinciden con las ya consignadas, sin abiertas.
+- Recorrido de revisión ampliado a los resolvedores de decisiones aprobadas: TNK ≥75 años (mitad de dosis con discrepancia de ficha), estrato de enoxaparina, levofloxacino, adrenalina nebulizada en crup grave y colchicina (el bloqueo PT aprobado se mantiene: sin pauta portuguesa). Aislamiento actualizado (herramienta de revisión, ninguna ruta la llama).
+
+## Carpeta oficial de intercambio · 30/11/2026
+- Ruta oficial registrada en `CLAUDE.md` y `AGENTS.md`: https://drive.google.com/drive/folders/1DUeujW5m2tVRiJxzg4mk1I4mOyAy86ah . Entorno científico para Gemini (commit `3fe067f`, 113 ficheros con manifiesto SHA-256): https://drive.google.com/file/d/1YSJiuAa5ykSGX7_nhhUhFQPP3uCiCIKK/view?usp=drivesdk (ZIP SHA-256 `9e43b799…a578d1`).
+
+## Candidato único + traducciones ampliadas + recorrido asistencial sintético · 30/11/2026
+- Rama `claude/candidato-unico-20261130`: PR157 + PR158 (idiomas) + PR159 (P0/Gemini/gasometría) + PR160 (adaptadores, evidencia por campo) fusionados sin conflictos de código (solo uniones de CHANGELOG/IMPLEMENTACION).
+- Traducciones: de 54 a 75 claves por idioma (portada, listado de fármacos solo etiquetas, ayuda de idioma, formas plurales según las categorías CLDR de cada idioma: ru 4, ar 6, fr/it 3…); pruebas automáticas ampliadas (categorías de plural, variables, cifras, negaciones). Siguen fuera: dosis, calculadoras, alertas, avisos de seguridad, notas, alta/PDF/DOCX y voz.
+- `care_pathway_review.py`: recorrido de revisión FAST → tratamiento → alertas → alta para los 7 perfiles con resolvedor (síncope, TEP, SSTI, asma Mg, tamsulosina, crup, NAC), reutilizando catálogo de cobertura, resolvedores y `discharge_for_treatment`; cualquier acción bloqueada mantiene cerrado el documento de alta; 16 casos sintéticos completos (QTc largo, sangrado en TEP, banderas rojas de SSTI, FC=100 en NAC, estridor sin valorar en crup…). Solo revisión.
+
+## Evidencia por campo en los 132 módulos · 30/11/2026
+- `clinical/scripts/module_field_evidence.py` → `references/module-field-evidence-20261130.json`: por módulo, cada afirmación con dosis/ritmo/umbral y si lleva referencia primaria en la propia viñeta; si no, si el módulo tiene fuente primaria en el registro de evidencia. Resultado: 380 afirmaciones de dosis en 82 módulos; 60 citadas en la viñeta, 320 sin cita en la viñeta (80 módulos con fuente primaria solo a nivel de módulo, 2 totalmente citados, 49 sin afirmaciones de dosis, 1 sin texto). Es heurística de revisión, no un error probado; ningún módulo se bloquea entero: solo se listan los campos.
+- Uso: el protocolo se construye sobre los campos citados y se marcan pendientes solo los campos sin cita (cola para Gemini con la fuente por campo).
+
+## Adaptadores farmacológicos nacionales reutilizables · 30/11/2026
+- `clinical/scripts/national_adapter_registry.py` + contratos `clinical/references/national-adapters/{ES,PT,EEA}.json`: un país nuevo = un fichero de contrato (validado: sin extrapolación, sin fuentes de otro país, sin verificación nacional declarada en el nivel UE/EEE); ningún protocolo ni resolvedor se edita. `resolve(país, fuente)` → `verified_national` / `eea_central_only` / `not_evaluable`; el idioma nunca selecciona país.
+- Probado con los datos existentes: ES y PT con sus fuentes de producto (derivadas de los perfiles de revisión), UE/EEE (30 miembros) con las fuentes EMA; 5 ids que nombran dos jurisdicciones (p. ej. `CIMA-34388-PT-FURADANTINA`) quedan sin asignar en `national-adapters-unassigned-sources.json` hasta verificarlos (la derivación anterior los contaba en ES y PT).
+- App: el nivel del selector de país sale de esos contratos (producto verificado / solo directorio regulatorio / autorización central UE/EEE / ninguno).
+
+## Corrección técnica: 19 errores de gasometría · 30/11/2026
+- Causa raíz: no eran regresiones clínicas. En local faltaban `BG_OCR_MODEL`, `NODE_PATH` y `BG_TEST_FONT` (la CI los fija); el modelo OCR verificado (SHA-256 fijado en `tools/blood-gas-ocr/MODEL.json`) y `node_modules` ya estaban en el repositorio.
+- Corrección: `clinical/tests/bg_env.py` apunta una ejecución local no configurada a esos ficheros solo si el hash coincide; el código de producto sigue sin modelo → falla cerrado. Ninguna fórmula ni prueba relajada. Resultado: 81/81 pruebas de gasometría OK (3 omitidas).
+
+## Entrega Gemini P0 cierre + P1 lote 1 · 30/11/2026
+- 16/16 hashes del manifiesto verificados e incorporados: 8 perfiles v5, matriz de alta, prep v6, dossiers, intl06 residual y P1 lote 1. Validadores reales: 11/11 perfiles sin problema estructural, ninguno listo. Mis correcciones P0 previas quedan subsumidas (sin duplicar); se conservan mis tests, adaptados.
+- Nuevos detectores sobre lo que sigue sin fuente: `CAP_ORAL_INTAKE_CRITERION_UNVERIFIED`, `WELLENS_URGENT_ANGIOGRAPHY_CLAIM_UNVERIFIED`.
+- P1 lote 1 (gota, HDA, anafilaxia, CAD/SHH + 4 alertas): solo revisión (`closure_review.p1_batch1_report`), calculadoras reutilizadas por alias del registro. Contradicciones registradas, no adoptadas: pauta colchicina PT (bloqueo aprobado intacto) y potasio en CAD 20–40 mEq/h frente a 10 mmol/h de ADA 2024. Retorno a Gemini en `docs/coordination/RETORNO_A_GEMINI_P1_LOTE1_20261130.md`.
+- Cobertura: 60 módulos sin protocolo (antes 63); 16 con candidato de revisión.
+
+## Continuidad asistencial · P0 y adaptadores · 30/11/2026
+- 112: eliminado de los 9 textos de alta de los perfiles vigentes (v5) y de la matriz de alta; sustituido por recomendación de reconsulta/atención urgente. Se retira el diccionario de números de emergencia (`EMERGENCY_NUMBERS`); `localize_emergency_text` ya no usa país. El detector marca cualquier 112/911/999.
+- Wellens (IAMCEST v4): ya no figura como equivalente OMI de reperfusión inmediata; patrón de T bifásica/invertida V2–V3 que alerta de estenosis crítica probable de DA (PubMed 28341793, no exclusivo de DA 37228569), valoración cardiológica urgente. Tiempos de angiografía y contraindicación de prueba de esfuerzo: NO VERIFICADO (originales no leídos).
+- TEP v4: añadida `dosis_olvidada_rivaroxaban` por fase (15 mg c/12 h días 1–21 / 20 mg c/24 h desde día 22; EMA Xarelto 4.2); apixabán y otros: NO VERIFICADO.
+- NAC: `cap_clinical_stability` mantiene la regla estricta (FC<100, FR<24) y marca `borderline_stability_verify_clinician` cuando solo fallan FC=100 o FR=24 (cumple Halm 1998), conciliando perfil y evaluador.
+- Matriz de alta rev2 alineada con asma v3, cólico v5, síncope v4 y SSTI v4; hashes del prep v5/v6 refrescados.
+- Adaptadores: nivel por país en el selector (directorio nacional / solo autorización centralizada UE/EEE / ninguno) sin extrapolar fichas nacionales (INTL-06).
+- No hecho (requiere contenido/revisión externa): 63 protocolos (cola Gemini), idiomas añadidos más allá de interfaz (terminología, FAST, voz, informes, PDF/DOCX/impresión).
+## Ampliación multilingüe global · 30/11/2026
+- 14 idiomas (4 mantenidos + fr, de, it, ru, ja, ko, hi, tr, id, ar) con registro por ficheros (`locales/languages.json`); detalle y límites en `docs/MULTILINGUAL.md`.
+- Añadidos = borrador automático solo de interfaz (54 claves); contenido clínico, notas, alta, PDF/DOCX y voz no se activan sin revisión (Gemini terminología, OpenCode pruebas).
+- RTL árabe, dígitos latinos, comprobaciones automáticas (claves, variables, cifras, unidades, negaciones).
+
+## Relevo Claude Code de Codex · 30/11/2026 · PR157
+
+Claude Code asume los trabajos de Codex sobre una rama aislada (`claude/relevo-codex-20261130`, PR157) que fusiona PR152 con la cadena PR153–156 sin duplicar contenido: se conserva la versión de Codex en resolvedores, `assess_v6` y el índice de perfiles vigentes, y se retira el directorio `profile-candidates-v6` repetido. Cobertura clínica: el [catálogo de cobertura](../clinical/references/protocol-coverage-catalog-20261130.json) cruza los 132 módulos con calculadoras, fármacos, proyecciones de flujo, perfiles de revisión y plantillas de alta (8 de procedimientos, 59 solo de referencia, 3 con proyección, 13 con perfil candidato y 63 sin protocolo); la [cola para Gemini](coordination/COLA_PROTOCOLOS_GEMINI_20261130.md) deriva de él y se regenera con el script. Internacionalización: los 249 códigos ISO 3166-1 son contexto declarado válido; solo los de la matriz territorial tienen directorio nacional revisado y el resto indica «sin adaptador nacional verificado»; el país del ejercicio se sugiere por la zona horaria del dispositivo, nunca por el idioma, y no se aplica sin confirmación del médico. Sin protocolo activado ni decisión nueva. La cola `ORQUESTACION.json` mantiene sus 12 IDs. `CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE`.
+
 ## Cierre residual INTL-06 · 30/11/2026
 
 Sobre PR155 se incorporan seis guardias nacionales y once expedientes de revisión Gemini. El validador INTL-01–07 queda sin hallazgos estructurales, con cero perfiles clínicamente admitidos. El [recibo](../clinical/qa/INTL06_RESIDUAL_RECEIPT_20261130.md) conserva los bloqueos materiales de alta y fuentes; los flujos asistenciales independientes continúan en sus rutas sin promoción automática. La cola `ORQUESTACION.json` mantiene sus 12 IDs. `CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE`.

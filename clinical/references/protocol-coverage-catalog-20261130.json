@@ -1,0 +1,3484 @@
+{
+ "schema_version": "1.0",
+ "generated_on": "2026-11-30",
+ "status": "DERIVED_REVIEW_ONLY",
+ "runtime_enabled": false,
+ "clinical_status": "CLINICALLY_PENDING",
+ "release_status": "NO_GO_CLINICAL_RELEASE",
+ "totals": {
+  "modules": 132,
+  "procedures": 8,
+  "with_flow_projection": 3,
+  "with_review_only_candidate_profile": 16,
+  "reference_only": 59,
+  "reachable_by_fast": 35,
+  "protocol_gaps": 60
+ },
+ "protocol_gap_module_ids": [
+  "abdominal-aortic-aneurysm",
+  "acute-abdomen",
+  "acute-aortic-syndrome",
+  "acute-ischemic-stroke",
+  "acute-liver-failure",
+  "acute-mesenteric-ischemia",
+  "acute-respiratory-failure",
+  "acute-spinal-cord-compression",
+  "adrenal-crisis",
+  "adult-cardiac-arrest",
+  "alcohol-withdrawal",
+  "altered-consciousness",
+  "bronchiolitis",
+  "cardiac-tamponade-pericardial-emergency",
+  "cardiogenic-shock",
+  "cauda-equina-conus-emergency",
+  "cns-infection",
+  "delirium",
+  "ent-emergencies:bell-palsy",
+  "febrile-infant-0-90-days",
+  "headache-sah",
+  "high-flow-nasal-oxygen",
+  "infective-endocarditis",
+  "life-threatening-hemoptysis",
+  "lower-gi-bleeding",
+  "major-burns",
+  "myxedema-coma",
+  "noninvasive-ventilation",
+  "observation-discharge",
+  "oxygen-therapy-emergency",
+  "pancreatitis",
+  "pediatric-acute-asthma",
+  "pediatric-acute-respiratory-support",
+  "pediatric-adrenal-crisis",
+  "pediatric-blood-transfusion-major-hemorrhage",
+  "pediatric-burns",
+  "pediatric-cardiac-arrest",
+  "pediatric-cns-infection",
+  "pediatric-dehydration-shock",
+  "pediatric-dka",
+  "pediatric-drowning-hypothermia",
+  "pediatric-head-injury",
+  "pediatric-hypertensive-emergency",
+  "pediatric-iv-fluid-therapy",
+  "pediatric-major-trauma",
+  "pediatric-procedural-sedation",
+  "pediatric-sepsis",
+  "pediatric-shock",
+  "pediatric-status-epilepticus",
+  "rhabdomyolysis",
+  "sepsis-shock",
+  "smoke-inhalation-toxic-injury",
+  "spontaneous-intracerebral-hemorrhage",
+  "status-epilepticus",
+  "suicide-risk",
+  "tension-pneumothorax",
+  "thyroid-storm",
+  "trauma-major-hemorrhage",
+  "traumatic-intracranial-mass-effect",
+  "undifferentiated-shock"
+ ],
+ "modules": [
+  {
+   "module_id": "abdominal-aortic-aneurysm",
+   "source": "modules/trauma-surgical.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "acid-base-emergencies",
+   "source": "modules/renal-metabolic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": [
+     "anion-gap",
+     "delta-ratio",
+     "do2",
+     "minute-ventilation"
+    ]
+   },
+   "reachable_by_fast": [
+    "anion-gap",
+    "delta-ratio",
+    "do2",
+    "minute-ventilation"
+   ],
+   "reachable_by_tests": [
+    "anion-gap",
+    "delta-ratio"
+   ],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "acute-abdomen",
+   "source": "modules/trauma-surgical.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "acute-aortic-syndrome",
+   "source": "modules/cardiovascular.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "acute-coronary-syndrome",
+   "source": "modules/cardiovascular.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": true,
+    "review_only_candidate_profile": true,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [
+    "tx-stemi-acute-phase-adult"
+   ],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "acute-heart-failure",
+   "source": "modules/cardiovascular.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": true,
+    "review_only_candidate_profile": true,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [
+    "tx-eap-acute-pulmonary-edema-adult"
+   ],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "heart"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "norepinephrine"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "acute-ischemic-stroke",
+   "source": "modules/neurologic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "nihss"
+    ],
+    "formulas": [
+     "mgkg-dose"
+    ]
+   },
+   "reachable_by_fast": [
+    "nihss"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "acute-liver-failure",
+   "source": "modules/renal-metabolic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "acute-mesenteric-ischemia",
+   "source": "modules/trauma-surgical.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "acute-musculoskeletal-pain",
+   "source": "modules/trauma-surgical.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "acute-respiratory-failure",
+   "source": "modules/infection-respiratory.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "acute-severe-asthma",
+   "source": "modules/infection-respiratory.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": true,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [
+    "tx-acute-asthma-exacerbation-adult"
+   ],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "epinephrine"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "acute-spinal-cord-compression",
+   "source": "modules/neurologic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": [
+     "map"
+    ]
+   },
+   "reachable_by_fast": [
+    "map"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "adrenal-crisis",
+   "source": "modules/renal-metabolic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "adult-arrhythmias",
+   "source": "modules/cardiovascular.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": true,
+    "review_only_candidate_profile": true,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [
+    "tx-atrial-fibrillation-rvr-adult"
+   ],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "heart"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "adult-cardiac-arrest",
+   "source": "modules/cardiovascular.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "airway-rsi",
+   "source": "modules/procedures-pharmacology.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "procedure",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "ketamine",
+    "propofol"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "aki-nephrology",
+   "source": "modules/renal-metabolic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "dopamine"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "alcohol-withdrawal",
+   "source": "modules/renal-metabolic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "ciwa-ar",
+     "rass"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "dexmedetomidine"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "altered-consciousness",
+   "source": "modules/neurologic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "avpu"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "anaphylaxis",
+   "source": "modules/infection-respiratory.md",
+   "populations": [
+    "adult",
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": true,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [
+    "tx-anaphylaxis-adult-pediatric"
+   ],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "epinephrine"
+   ],
+   "discharge_template_in_repo": true,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "anticoagulation-reversal",
+   "source": "modules/procedures-pharmacology.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "procedure",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "arrhythmias-cardiac-arrest",
+   "source": "modules/cardiovascular.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "blood-gas-image",
+   "source": "modules/image-modalities.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "bronchiolitis",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "heart"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "epinephrine"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "calcium-magnesium-emergencies",
+   "source": "modules/renal-metabolic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "cardiac-tamponade-pericardial-emergency",
+   "source": "modules/cardiovascular.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "norepinephrine"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "cardiogenic-shock",
+   "source": "modules/cardiovascular.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": [
+     "map"
+    ]
+   },
+   "reachable_by_fast": [
+    "map"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "dobutamine",
+    "dopamine",
+    "epinephrine",
+    "milrinone",
+    "norepinephrine"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "cauda-equina-conus-emergency",
+   "source": "modules/neurologic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "chest-xray",
+   "source": "modules/image-modalities.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "clinical-image-interpretation",
+   "source": "modules/clinical-images.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "clinical-note-diagnostic-support",
+   "source": "modules/documentation-governance.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "clinical-scores-calculators",
+   "source": "modules/clinical-scores-calculators.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "abcd2",
+     "aims65",
+     "aspects",
+     "bisap",
+     "canadian-tia-score",
+     "cha2ds2-va",
+     "cha2ds2-vasc",
+     "ciwa-ar",
+     "cows",
+     "cpot",
+     "crb65",
+     "curb65",
+     "duke-iscvid",
+     "glasgow-blatchford",
+     "grace-2",
+     "has-bled",
+     "heart",
+     "hestia",
+     "hunter-serotonin",
+     "meld-3",
+     "meld-na",
+     "modified-rankin",
+     "news2",
+     "nihss",
+     "pecarn-head-injury",
+     "pelod2",
+     "perc",
+     "pesi",
+     "phoenix-sepsis",
+     "psi-port",
+     "psofa",
+     "qsofa",
+     "rass",
+     "rockall",
+     "rumack-matthew",
+     "sofa",
+     "spesi",
+     "timi-ua-nstemi",
+     "wells-pe",
+     "years-pe"
+    ],
+    "formulas": [
+     "cockcroft-gault",
+     "meld-na-formula",
+     "parkland",
+     "qtc-bazett"
+    ]
+   },
+   "reachable_by_fast": [
+    "curb65",
+    "glasgow-blatchford",
+    "grace-2",
+    "heart",
+    "news2",
+    "nihss",
+    "perc",
+    "sofa",
+    "wells-pe",
+    "years-pe",
+    "cockcroft-gault",
+    "qtc-bazett"
+   ],
+   "reachable_by_tests": [
+    "cockcroft-gault",
+    "meld-na-formula",
+    "qtc-bazett"
+   ],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "cns-infection",
+   "source": "modules/neurologic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "copd-exacerbation",
+   "source": "modules/infection-respiratory.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": true,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [
+    "tx-copd-exacerbation-adult"
+   ],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "heart"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "critical-valvular-disease",
+   "source": "modules/cardiovascular.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "heart"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "croup",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": true,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [
+    "tx-pediatric-croup"
+   ],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "epinephrine"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "ct-mri-screenshot",
+   "source": "modules/image-modalities.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "delirium",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "cam",
+     "cam-icu"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "dexmedetomidine"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "dermatology-severe",
+   "source": "modules/infection-respiratory.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "device-complications",
+   "source": "modules/cardiovascular.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "diabetic-ketoacidosis-hhs",
+   "source": "modules/renal-metabolic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": true,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [
+    "tx-dka-hhs-adult"
+   ],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "anion-gap",
+     "effective-osmolality"
+    ]
+   },
+   "reachable_by_fast": [
+    "heart",
+    "anion-gap",
+    "effective-osmolality"
+   ],
+   "reachable_by_tests": [
+    "anion-gap",
+    "effective-osmolality"
+   ],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "dvt",
+   "source": "modules/cardiovascular.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": true,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [
+    "tx-pulmonary-embolism-dvt-adult"
+   ],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "ecg-image",
+   "source": "modules/image-modalities.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "ecg-pocus-integration",
+   "source": "modules/disposition-crosscutting.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "electrolytes",
+   "source": "modules/renal-metabolic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "emergency-infectious-diseases",
+   "source": "modules/infection-respiratory.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": true,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [
+    "tx-cap-adult"
+   ],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "emergency-procedures",
+   "source": "modules/procedures-pharmacology.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "procedure",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "empiric-antibiotics",
+   "source": "modules/procedures-pharmacology.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "procedure",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": true,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [
+    "tx-cap-adult"
+   ],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "endocrine-metabolic",
+   "source": "modules/renal-metabolic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "ent-emergencies",
+   "source": "modules/disposition-crosscutting.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "ent-emergencies:bell-palsy",
+   "source": "",
+   "populations": [
+    "adult",
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "environmental-emergencies",
+   "source": "modules/disposition-crosscutting.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "febrile-infant-0-90-days",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "final-human-review-gate",
+   "source": "modules/documentation-governance.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "geriatric-emergencies",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "headache-sah",
+   "source": "modules/neurologic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "hematology-oncology",
+   "source": "modules/disposition-crosscutting.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "high-flow-nasal-oxygen",
+   "source": "modules/infection-respiratory.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": [
+     "rox"
+    ]
+   },
+   "reachable_by_fast": [
+    "rox"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "hypertensive-emergencies",
+   "source": "modules/cardiovascular.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": [
+     "map"
+    ]
+   },
+   "reachable_by_fast": [
+    "map"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "icu-sedation-analgesia-infusions",
+   "source": "modules/procedures-pharmacology.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "procedure",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "bps",
+     "cam",
+     "cam-icu",
+     "cpot",
+     "heart",
+     "rass"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "heart"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "dexmedetomidine",
+    "fentanyl",
+    "hydromorphone",
+    "ketamine",
+    "midazolam",
+    "morphine",
+    "propofol",
+    "remifentanil"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "infective-endocarditis",
+   "source": "modules/cardiovascular.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "heart"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "iv-antihypertensive-selection",
+   "source": "modules/cardiovascular.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "life-threatening-hemoptysis",
+   "source": "modules/infection-respiratory.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "lower-gi-bleeding",
+   "source": "modules/trauma-surgical.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "major-burns",
+   "source": "modules/trauma-surgical.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "lund-browder"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "medication-selection-safety",
+   "source": "modules/procedures-pharmacology.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "procedure",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "heart"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "musculoskeletal-xray",
+   "source": "modules/image-modalities.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "myxedema-coma",
+   "source": "modules/renal-metabolic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "heart"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "non-coronary-chest-pain",
+   "source": "modules/cardiovascular.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "noninvasive-ventilation",
+   "source": "modules/infection-respiratory.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "observation-discharge",
+   "source": "modules/disposition-crosscutting.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "obstetric-emergencies",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "heart"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "ophthalmology-emergencies",
+   "source": "modules/disposition-crosscutting.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "ophthalmology-image",
+   "source": "modules/image-modalities.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "orthopedic-emergencies",
+   "source": "modules/trauma-surgical.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "other-clinical-image",
+   "source": "modules/image-modalities.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "oxygen-therapy-emergency",
+   "source": "modules/infection-respiratory.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "pancreatitis",
+   "source": "modules/trauma-surgical.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "pediatric-abdominal-surgical-emergencies",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "pediatric-acute-asthma",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "pediatric-acute-respiratory-support",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "heart"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "pediatric-adrenal-crisis",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "pediatric-airway-rsi",
+   "source": "modules/procedures-pharmacology.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "procedure",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "heart"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "ketamine"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "pediatric-arrhythmias",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "heart"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "pediatric-blood-transfusion-major-hemorrhage",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "heart"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "pediatric-burns",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "lund-browder"
+    ],
+    "formulas": [
+     "parkland"
+    ]
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "pediatric-cardiac-arrest",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "pediatric-cns-infection",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "pediatric-dehydration-shock",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "heart"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "pediatric-dka",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "pediatric-drowning-hypothermia",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "pediatric-electrolyte-emergencies",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "pediatric-emergencies",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "pediatric-emergency-medications",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": [
+     "holliday-segar",
+     "mgkg-dose"
+    ]
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "fentanyl",
+    "propofol"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "pediatric-foreign-body-emergencies",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "pediatric-head-injury",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "pediatric-hematology-oncology-emergencies",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "morphine"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "pediatric-hypertensive-emergency",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "heart"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "pediatric-iv-fluid-therapy",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": [
+     "holliday-segar"
+    ]
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "pediatric-major-trauma",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "avpu"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "pediatric-outpatient-medications",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "pediatric-procedural-sedation",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "fentanyl",
+    "ketamine",
+    "midazolam"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "pediatric-sepsis",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "epinephrine",
+    "norepinephrine",
+    "vasopressin"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "pediatric-shock",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "map"
+    ]
+   },
+   "reachable_by_fast": [
+    "heart",
+    "map"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "epinephrine",
+    "milrinone",
+    "norepinephrine"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "pediatric-status-epilepticus",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "midazolam"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "pediatric-toxicology",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "pocus",
+   "source": "modules/disposition-crosscutting.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "pocus-image",
+   "source": "modules/image-modalities.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "potassium-emergencies",
+   "source": "modules/renal-metabolic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "psychiatric-emergencies",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "pulmonary-embolism",
+   "source": "modules/cardiovascular.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": true,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [
+    "tx-pulmonary-embolism-dvt-adult"
+   ],
+   "calculators_named": {
+    "scales": [
+     "perc"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "perc"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "rhabdomyolysis",
+   "source": "modules/renal-metabolic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "sedoanalgesia",
+   "source": "modules/procedures-pharmacology.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "procedure",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "fentanyl",
+    "ketamine",
+    "midazolam",
+    "propofol"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "sepsis-shock",
+   "source": "modules/infection-respiratory.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": [
+     "map"
+    ]
+   },
+   "reachable_by_fast": [
+    "map"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "norepinephrine"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "skin-wound-image",
+   "source": "modules/image-modalities.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "smoke-inhalation-toxic-injury",
+   "source": "modules/trauma-surgical.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": [
+     "do2"
+    ]
+   },
+   "reachable_by_fast": [
+    "do2"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "sodium-emergencies",
+   "source": "modules/renal-metabolic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "soft-tissue-infections",
+   "source": "modules/infection-respiratory.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": true,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [
+    "tx-ssti-cellulitis-abscess-adult"
+   ],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "spontaneous-intracerebral-hemorrhage",
+   "source": "modules/neurologic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "heart"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "status-epilepticus",
+   "source": "modules/neurologic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "midazolam",
+    "propofol"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "suicide-risk",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "syncope-falls-frailty",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": true,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [
+    "tx-syncope-ed-adult"
+   ],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "heart"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "tension-pneumothorax",
+   "source": "modules/infection-respiratory.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "heart"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "thyroid-storm",
+   "source": "modules/renal-metabolic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "heart"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "toxicology",
+   "source": "modules/renal-metabolic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": [
+     "anion-gap"
+    ]
+   },
+   "reachable_by_fast": [
+    "anion-gap"
+   ],
+   "reachable_by_tests": [
+    "anion-gap"
+   ],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "trauma-major-hemorrhage",
+   "source": "modules/trauma-surgical.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "traumatic-intracranial-mass-effect",
+   "source": "modules/neurologic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": [
+     "map"
+    ]
+   },
+   "reachable_by_fast": [
+    "map"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "undifferentiated-shock",
+   "source": "modules/cardiovascular.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "upper-gi-bleeding",
+   "source": "modules/trauma-surgical.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": true,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [
+    "tx-upper-gi-bleeding-adult"
+   ],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "epinephrine"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "urologic-emergencies",
+   "source": "modules/renal-metabolic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": true,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [
+    "tx-renal-colic-and-uti-adult"
+   ],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "vasoactive-inotrope-infusions",
+   "source": "modules/cardiovascular.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "map"
+    ]
+   },
+   "reachable_by_fast": [
+    "heart",
+    "map"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "angiotensin-ii",
+    "dobutamine",
+    "dopamine",
+    "epinephrine",
+    "hydromorphone",
+    "levosimendan",
+    "milrinone",
+    "norepinephrine",
+    "phenylephrine",
+    "propofol",
+    "vasopressin"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  }
+ ]
+}

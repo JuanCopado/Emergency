@@ -203,3 +203,14 @@ main section[id], main form[id] { scroll-margin-top: 6rem; }
 .evidence-status-pill {
   @apply inline-flex shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold uppercase tracking-wide;
 }
+
+/* Per-script font stacks (system fonts only: the PWA works offline). Han text must not take another script's glyph variants. */
+:lang(ja) { font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', ui-sans-serif, system-ui, sans-serif; }
+:lang(ko) { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', ui-sans-serif, system-ui, sans-serif; }
+:lang(hi) { font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', ui-sans-serif, system-ui, sans-serif; }
+:lang(ar) { font-family: 'Noto Sans Arabic', 'Segoe UI', 'Tahoma', 'Geeza Pro', ui-sans-serif, system-ui, sans-serif; }
+
+/* Right-to-left: paragraphs choose their direction from their first strong character (reviewed English fallback text
+   stays left-to-right); numbers, units and code-like values are always isolated left-to-right so doses never reorder. */
+[dir='rtl'] :is(p, li, td, th, h1, h2, h3, h4, label, legend, summary, figcaption) { unicode-bidi: plaintext; }
+[dir='rtl'] :is(bdi, code, kbd, input[type='number'], .font-mono, .tabular-nums) { direction: ltr; unicode-bidi: isolate; }

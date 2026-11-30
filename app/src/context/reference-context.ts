@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import directory from '../../../clinical/references/international-country-topic-matrix.json';
 import { readStorage } from '../lib/storage';
+import { isWorldCountry } from './world-countries';
 
 // Context metadata only. This schema cannot select or activate clinical regimens.
 export const countries = directory.countries;
@@ -12,7 +13,7 @@ const resourceState = z.enum(resourceStates);
 export const contextSchema = z.object({
   version: z.literal(1),
   mode: z.enum(['international', 'declared']),
-  countryCode: z.string().refine(code => countries.some(country => country.code === code)).nullable(),
+  countryCode: z.string().refine(isWorldCountry).nullable(),
   organization: z.enum(organizations),
   environment: z.enum(environments),
   resources: z.object({ ultrasound: resourceState, laboratory: resourceState, criticalCare: resourceState }).strict(),

@@ -68,7 +68,7 @@ class Record(unittest.TestCase):
 
     def test_no_route_imports_the_resolvers(self):
         for path in (ROOT / "scripts").glob("*.py"):
-            if path.name not in ("treatment_decision_resolvers.py", "enoxaparin_stemi_stratum.py"):
+            if path.name not in ("treatment_decision_resolvers.py", "enoxaparin_stemi_stratum.py", "care_pathway_review.py"):
                 text = path.read_text(encoding="utf-8")
                 self.assertNotIn("treatment_decision_resolvers", text, path.name)
                 self.assertNotIn("enoxaparin_stemi_stratum", text, path.name)

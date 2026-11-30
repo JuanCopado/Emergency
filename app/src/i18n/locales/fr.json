@@ -1,0 +1,113 @@
+{
+  "brand": {
+    "tagline": "Aide internationale aux soins aigus"
+  },
+  "nav": {
+    "home": "Accueil",
+    "drugs": "Médicaments",
+    "calculator": "Calculateur",
+    "settings": "Paramètres",
+    "about": "À propos",
+    "clinicalNote": "Note clinique",
+    "clinical": "Clinique"
+  },
+  "a11y": {
+    "skip": "Aller au contenu principal",
+    "mainNav": "Navigation principale",
+    "breadcrumb": "Fil d’Ariane"
+  },
+  "theme": {
+    "system": "Système",
+    "light": "Clair",
+    "dark": "Sombre",
+    "switchToDark": "Passer au thème sombre",
+    "switchToLight": "Passer au thème clair"
+  },
+  "common": {
+    "all": "Tous",
+    "comingSoon": "Bientôt disponible"
+  },
+  "search": {
+    "label": "Rechercher un médicament",
+    "placeholder": "Rechercher un médicament (p. ex. noradrénaline, propofol)…",
+    "submit": "Rechercher",
+    "hint": "Saisissez le nom d’un médicament puis sélectionnez Rechercher. Appuyez sur Échap pour effacer.",
+    "clear": "Effacer la recherche"
+  },
+  "home": {
+    "eyebrow": "Projet international · référence clinique et outils",
+    "openCalculator": "Calculateur de perfusion",
+    "categories": "Catégories",
+    "clinicalShortcuts": "Raccourcis cliniques",
+    "procedures": "Procédures",
+    "pediatrics": "Pédiatrie",
+    "scores": "Scores cliniques",
+    "guides": "Guides / PDF",
+    "openReferences": "Voir les guides",
+    "allReferenceGuides": "Voir tous les guides",
+    "title": "Aide clinique pour les urgences et les soins aigus",
+    "subtitle": "Recommandations, procédures, pédiatrie, médicaments, calculateurs et documentation clinique dans un seul projet extensible. Vérifiez le périmètre et l’état de validation de chaque outil.",
+    "conditions": "Situations cliniques",
+    "outpatientPediatrics": "Pédiatrie ambulatoire",
+    "referenceGuides": "Guides de référence disponibles",
+    "referenceScope": "La lecture des guides n’active aucun nouvel outil et ne modifie pas leur validation clinique.",
+    "comingSoonTitle": "Autres groupes de modules",
+    "comingSoonHint": "Groupes du catalogue de référence",
+    "browseDrugs_one": "Parcourir {{count}} médicament",
+    "browseDrugs_many": "Parcourir {{count}} de médicaments",
+    "browseDrugs_other": "Parcourir {{count}} médicaments",
+    "drugCount_one": "{{count}} médicament",
+    "drugCount_many": "{{count}} de médicaments",
+    "drugCount_other": "{{count}} médicaments",
+    "moduleCount_one": "{{count}} module",
+    "moduleCount_many": "{{count}} de modules",
+    "moduleCount_other": "{{count}} modules",
+    "referenceCount_one": "{{count}} guide",
+    "referenceCount_many": "{{count}} de guides",
+    "referenceCount_other": "{{count}} guides"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "subtitle": "Enregistrés uniquement sur cet appareil.",
+    "language": "Langue",
+    "theme": "Thème",
+    "dataTitle": "Données et version",
+    "appVersion": "Application",
+    "languageHelp": "Langue de l’interface. Le contenu clinique est maintenu en anglais (version de référence).",
+    "master": "Référence"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "body": "La page recherchée n’existe pas."
+  },
+  "referenceContext": {
+    "title": "Contexte de référence facultatif",
+    "mode": "Mode de référence",
+    "international": "Référence internationale",
+    "declared": "Contexte déclaré",
+    "country": "Pays (facultatif)",
+    "unspecified": "Non précisé",
+    "noNationalAdapter": "Aucun adaptateur national vérifié",
+    "suggestionLabel": "Suggestion de pays",
+    "suggestion": "Le fuseau horaire de cet appareil suggère que vous exercez peut-être en {{country}}. Ce n’est qu’une suggestion : elle ne modifie pas la langue et n’est pas appliquée sans votre confirmation.",
+    "suggestionConfirm": "Confirmer {{country}}",
+    "suggestionDismiss": "Ignorer"
+  },
+  "languageStatus": {
+    "title": "Traduction de l’interface en brouillon",
+    "body": "L’interface a été traduite automatiquement et n’a pas été relue par un clinicien. Le contenu clinique, les doses, les calculateurs et les alertes restent affichés dans la langue révisée (anglais). Vérifiez la terminologie avant de vous y fier."
+  },
+  "list": {
+    "title": "Médicaments",
+    "subtitle": "Perfusions continues chez l’adulte issues des modules v1.35.",
+    "filterCategory": "Catégorie",
+    "filterDose": "Posologie",
+    "empty": "Aucun médicament ne correspond à vos filtres.",
+    "results_one": "{{count}} résultat",
+    "results_many": "{{count}} de résultats",
+    "results_other": "{{count}} résultats"
+  },
+  "footer": {
+    "content": "contenu {{version}}"
+  }
+}
