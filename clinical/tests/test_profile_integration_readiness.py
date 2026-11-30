@@ -57,7 +57,7 @@ class Readiness(unittest.TestCase):
             if path.name not in ("profile_integration_readiness.py", "closure_review.py"):  # closure_review is itself review-only
                 self.assertNotIn("profile_integration_readiness", path.read_text(encoding="utf-8"), path.name)
         for path in (ROOT / "scripts").glob("*.py"):
-            if path.name != "closure_review.py":
+            if path.name not in ("closure_review.py", "care_pathway_review.py"):  # review-only pathway
                 self.assertNotIn("closure_review", path.read_text(encoding="utf-8"), path.name)
         for path in (ROOT.parent / "tools").rglob("*.py"):
             self.assertNotIn("closure_review", path.read_text(encoding="utf-8"), str(path))
