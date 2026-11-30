@@ -1,5 +1,9 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Candidato instalable (instalación estática individual) · 30/11/2026
+- Reproducido sobre el candidato (`c1bb873`): `EMERGENCY_SECURITY_AUDIT=1 npm run build:security` (guard del service worker PASS) → `local_installation.py package` (41 ficheros; manifiesto `e57efa16…4c4f`, ZIP `d87ccefb…f03e`) → `install` con hash esperado → `activate` → `serve` (127.0.0.1). En Chromium (`app/scripts/check-installed-static-offline.mjs`): el service worker controla la página, idioma y RTL persisten tras recargar, y `/settings` y la calculadora (mL/h) se muestran sin red; sin errores de página.
+- Pruebas del instalador (`tools/local-installation`, 112): en Linux fallan 4 por rutas de Windows (`Scripts/python.exe`); en Windows (`t05 native`) la CI las pasa. Actualización y rollback quedan cubiertos por esas pruebas (`install`/`activate`/`rollback` con hash fijado); no he reproducido una actualización entre dos versiones distintas en esta sesión.
+
 ## Comprobación en navegador real de los 14 idiomas · 30/11/2026
 - `app/scripts/check-languages-v146.mjs` (npm `i18n:languages-browser-check`, añadido a `app-ui-qa.yml`): 14 idiomas × 5 rutas × 2 anchos (375 y 1280 px) = 1064 comprobaciones: `lang`/`dir` del documento (árabe RTL), sin desbordamiento horizontal, controles con nombre, objetivos táctiles ≥ 24 px (WCAG 2.5.8; exentos el enlace de salto y los enlaces en línea), aviso de borrador solo en los idiomas sin revisar, dígitos latinos en la salida clínica, persistencia del idioma, sin errores de consola. Resultado local: OK, sin defectos.
 ## ESTADO ACUMULADO DE PERFILES GEMINI (se sustituye en cada incremento; las secciones fechadas posteriores son histórico)
