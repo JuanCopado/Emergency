@@ -51,9 +51,9 @@ PROFILE_MODULES = {
     "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis": ("bronchiolitis", "febrile-infant-0-90-days", "pediatric-sepsis"),
     # Gemini P1 batch 6 (review-only, PR157)
     "tx-obstetric-emergencies-preeclampsia-eclampsia-pph": ("obstetric-emergencies",),
-    "tx-acute-infectious-abdomen-appendicitis-diverticulitis-peritonitis": ("acute-abdomen",),
-    "tx-severe-headache-gca-and-cvt-adult": ("headache-sah",),
-    "tx-ophtho-ent-acute-angle-closure-and-epistaxis-adult": ("ophthalmology-emergencies", "ent-emergencies"),
+    "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult": ("acute-abdomen",),
+    "tx-high-risk-acute-headache-gca-and-cvt-adult": ("headache-sah",),
+    "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult": ("ophthalmology-emergencies", "ent-emergencies"),
 }
 PROCEDURE_BUNDLES = ("procedures-pharmacology.md", "emergency-procedures-index.md", "emergency-procedures-visual.md", "emergency-procedures-physician-visual-index.md")
 

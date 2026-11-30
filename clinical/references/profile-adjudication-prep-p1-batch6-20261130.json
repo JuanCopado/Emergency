@@ -1,19 +1,19 @@
 {
   "schema": "emergency.p1-batch6-profile-adjudication-prep.pr157.v1",
-  "generated_utc": "2026-11-30T21:25:00Z",
+  "generated_utc": "2026-11-30T21:27:00Z",
   "pr_reference": "PR157 (incremental Gemini delivery — P1 Batch 6: profiles 32 to 35)",
   "status": "REVIEW_ONLY_NOT_ADMITTED",
   "runtime_enabled": false,
   "clinical_status": "CLINICALLY_PENDING",
   "release_status": "NO_GO_CLINICAL_RELEASE",
   "last_checked_modified": false,
-  "self_review_disclosure": "Paquete P1 Lote 6 (urgencias obstétricas, abdomen agudo infeccioso, cefalea crítica ACG/TVC y urgencias oftalmológicas/ORL GAAC/epistaxis) elaborado por Gemini con fuentes primarias; NO constituye validación clínica independiente humana.",
+  "self_review_disclosure": "Paquete P1 Lote 6 (obstetricia crítica preeclampsia/eclampsia/HPP, abdomen agudo infeccioso, cefalea de alto riesgo ACG/TVC y oftalmología/ORL glaucoma agudo/epistaxis grave) elaborado por Gemini con fuentes primarias; NO constituye validación clínica independiente humana.",
   "profiles": [
     {
       "profile_id": "tx-obstetric-emergencies-preeclampsia-eclampsia-pph",
       "file": "profile_admission_ready_tx_obstetric_emergencies_preeclampsia_eclampsia_pph_v1.json",
-      "sha256": "678a2c466e37d213a5cf351630e656d1c90b98441022c4be6e4d882e6ab863c5",
-      "bytes": 19718,
+      "sha256": "5e4c68b0fdc2903e6d0c7060aebaaf0a5ee204e54d63c46efe4d1e87e704835a",
+      "bytes": 19788,
       "profile_version_declared": "v1",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -28,10 +28,10 @@
       ]
     },
     {
-      "profile_id": "tx-acute-infectious-abdomen-appendicitis-diverticulitis-peritonitis",
-      "file": "profile_admission_ready_tx_acute_infectious_abdomen_appendicitis_diverticulitis_peritonitis_v1.json",
-      "sha256": "498e34686bedf57a5bca637c8011f528b966412de8e8ff2cd5deb70143a59a88",
-      "bytes": 15604,
+      "profile_id": "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult",
+      "file": "profile_admission_ready_tx_acute_intra_abdominal_infection_appendicitis_diverticulitis_peritonitis_adult_v1.json",
+      "sha256": "72d6b346db7df43e66fae8bf8dfea17ab605b1a0d8add8db37899b8a2a6de385",
+      "bytes": 16741,
       "profile_version_declared": "v1",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -40,15 +40,16 @@
       "test_cases_count": 7,
       "canonical_calculators_verified": [
         "cockcroft-gault",
+        "kdigo-aki",
         "news2",
         "sofa"
       ]
     },
     {
-      "profile_id": "tx-severe-headache-gca-and-cvt-adult",
-      "file": "profile_admission_ready_tx_severe_headache_gca_and_cvt_adult_v1.json",
-      "sha256": "b1e5909c2fb76f5d8efa57ece4074d042babef696d299f9964062450f764f697",
-      "bytes": 16047,
+      "profile_id": "tx-high-risk-acute-headache-gca-and-cvt-adult",
+      "file": "profile_admission_ready_tx_high_risk_acute_headache_gca_and_cvt_adult_v1.json",
+      "sha256": "7c152cd2093fa113f0ac82ce6667085250c797097a0c866290e1f9ec3953a907",
+      "bytes": 16833,
       "profile_version_declared": "v1",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -61,10 +62,10 @@
       ]
     },
     {
-      "profile_id": "tx-ophtho-ent-acute-angle-closure-and-epistaxis-adult",
-      "file": "profile_admission_ready_tx_ophtho_ent_acute_angle_closure_and_epistaxis_adult_v1.json",
-      "sha256": "44b30f65777a06545003451e57782d22694b99b2eb3c74ee11f07740cf8149ef",
-      "bytes": 18653,
+      "profile_id": "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult",
+      "file": "profile_admission_ready_tx_ophthalmic_and_ent_emergencies_aacg_and_severe_epistaxis_adult_v1.json",
+      "sha256": "f22f1aefcb68a59adabf3b3a170915d48681625df5d3920b4b04f9ebef5a095a",
+      "bytes": 20069,
       "profile_version_declared": "v1",
       "owner_questions_pending": [],
       "ready_for_activation": false,

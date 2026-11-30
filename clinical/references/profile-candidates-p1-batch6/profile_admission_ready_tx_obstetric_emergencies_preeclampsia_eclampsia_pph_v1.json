@@ -1,12 +1,12 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T21:25:00Z",
+  "generated_utc": "2026-11-30T21:27:00Z",
   "pr_reference": "PR157 (P1 Batch 6 continuation — profiles 32 to 35)",
-  "priority_batch": "P1_BATCH_6_OBSTETRIC_ABDOMEN_HEADACHE_OPHTHO_ENT",
+  "priority_batch": "P1_BATCH_6_OBSTETRIC_IAI_HEADACHE_OPHTHENT",
   "profile_id": "tx-obstetric-emergencies-preeclampsia-eclampsia-pph",
   "profile_version": "v1",
-  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_OBSTETRIC_CRITICAL_CARE_ONLY",
-  "display_name_es": "Urgencias obstétricas críticas: preeclampsia grave, eclampsia y hemorragia posparto (HPP)",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_OBSTETRICS_OR_ICU_ONLY",
+  "display_name_es": "Urgencias obstétricas críticas: preeclampsia grave / eclampsia y hemorragia posparto (HPP)",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
   "runtime_allowed_in_pr152": false,
   "automatic_discharge_allowed": false,
@@ -16,106 +16,105 @@
   "last_checked_modified": false,
   "governance_ref": "international_scientific_scope_governance_v1.json",
   "cross_country_smpc_extrapolation_allowed": false,
-  "self_review_disclosure": "Perfil P1 Lote 6 estructurado y contrastado con fuentes primarias (WHO 2023 E-MOTIVE PPH Bundle, ACOG PB 222 / NICE NG133, WOMAN Trial, CIMA 39393/83281/68550/56236/78350/49708) por Gemini; NO constituye validación clínica independiente humana.",
+  "self_review_disclosure": "Perfil P1 Lote 6 estructurado y contrastado con fuentes primarias (ACOG PB 222, NICE NG133, WHO Consolidated PPH Guidelines Oct 2025, WOMAN Trial, CIMA 78350/55318/56236/39393/49708) por Gemini; NO constituye validación clínica independiente humana.",
   "pending_owner_medical_decisions": [],
   "new_material_decisions_required": [],
   "canonical_calculators_and_scales_reused": [
     {
       "id": "shock-index-formula",
       "engine": "scripts/clinical_calculator.py",
-      "use": "Cribado precoz de shock obstétrico en HPP (alerta temprana obstétrica SI >= 0,9)"
+      "use": "Índice de shock obstétrico en HPP (SI >= 0,9 sugiere pérdida significativa y riesgo de transfusión)"
     },
     {
       "id": "map",
       "engine": "scripts/clinical_calculator.py",
-      "use": "Monitorización hemodinámica en preeclampsia grave y shock hemorrágico"
+      "use": "Monitorización hemodinámica en HPP y preeclampsia grave"
     },
     {
       "id": "cockcroft-gault",
       "engine": "scripts/clinical_calculator.py",
-      "use": "Seguridad de mantenimiento de MgSO4 IV en insuficiencia renal/oliguria"
+      "use": "Vigilancia renal para toxicidad de sulfato de magnesio (oliguria < 30 mL/h o insuficiencia renal)"
     },
     {
       "id": "isth-dic",
       "engine": "scripts/core_scores_block12_mixed.py",
-      "use": "Coagulopatía obstétrica / síndrome HELLP / CID"
+      "use": "Cribado de coagulopatía/CID en HPP masiva o síndrome HELLP"
     }
   ],
   "primary_sources": [
     {
-      "id": "WHO-2023-PPH-EMOTIVE",
-      "citation": "WHO recommendations on the assessment of postpartum blood loss and use of a treatment bundle for postpartum haemorrhage (E-MOTIVE). World Health Organization, Dec 21, 2023. ISBN 978-92-4-008539-8.",
-      "url": "https://www.who.int/publications/i/item/9789240085398"
+      "id": "WHO-PPH-2025",
+      "citation": "World Health Organization. Consolidated guidelines for the prevention, diagnosis and treatment of postpartum haemorrhage (Published 5 October 2025, ISBN 9789240115637; incorporates E-MOTIVE first-response bundle and WOMAN trial TXA <= 3 h).",
+      "url": "https://www.who.int/publications/i/item/9789240115637"
     },
     {
-      "id": "ACOG-PB222-NICE-NG133",
-      "citation": "ACOG Practice Bulletin No. 222 (Gestational Hypertension and Preeclampsia) & NICE Guideline NG133 (Hypertension in pregnancy: diagnosis and management)."
+      "id": "ACOG-PB222-PREECLAMPSIA",
+      "citation": "ACOG Practice Bulletin No. 222: Gestational Hypertension and Preeclampsia (Obs Gynecol 2020;135:e237-e260; acute severe HTN >= 160/110 mmHg treat within 30–60 min; MgSO4 4–6 g load + 1–2 g/h)."
     },
     {
-      "id": "WOMAN-TRIAL-LANCET-2017",
-      "citation": "WOMAN Trial Collaborators. Effect of early tranexamic acid administration on mortality, hysterectomy, and other morbidities in women with post-partum haemorrhage. Lancet. 2017;389(10084):2105-2116."
+      "id": "NICE-NG133",
+      "citation": "NICE Guideline NG133: Hypertension in pregnancy: diagnosis and management (labetalol, oral nifedipine, or IV hydralazine; MgSO4 Collaborative Eclampsia Trial regimen 4 g load + 1 g/h)."
     },
     {
-      "id": "CIMA-39393-83281-OXITOCINA",
-      "product": "Syntocinon `10 UI/mL` (`CIMA 39393`, rev. `06/2026`) & Oxitocina Kabi `5 UI/mL` (`CIMA 83281`) ES — NUNCA bolo IV rápido (hipotensión aguda + taquicardia refleja); no iniciar `< 6 h` tras prostaglandinas vaginales; efecto antidiurético (riesgo hiponatremia con volúmenes altos sin electrolitos)",
+      "id": "CIMA-78350-23622-LABESFAL-MGSO4",
+      "product": "Sulfato de magnesio `15 %` ES (`CIMA 78350/23622`: `1,5 g/10 mL` -> `4 g = 26,67 mL`; antídoto gluconato cálcico `1 g` IV `Suplecal CIMA 69465`) & Labesfal PT (`10/20/25/50 %`)"
+    },
+    {
+      "id": "CIMA-55318-89082-56236",
+      "product": "Trandate `5 mg/mL` (`CIMA 55318`) / Labetalol SALF (`CIMA 89082`) & Hydrapres `20 mg` polvo inyectable (`CIMA 56236`: reconstituir en `1,1 mL` API = `20 mg/mL`, vol. máx `1 mL`, **incompatible glucosa/fructosa/lactosa/maltosa y metales** -> filtro no metálico y uso inmediato; contra taquicardia/cardiopatía isquémica)"
+    },
+    {
+      "id": "CIMA-39393-SYNTOCINON",
+      "product": "Syntocinon `10 UI/mL` solución inyectable ES (`CIMA 39393`: **NO administrar en inyección IV en bolo directo** -> causa hipotensión aguda, rubefacción y taquicardia refleja; perfusión IV diluida o vía IM)",
       "url": "https://cima.aemps.es/cima/dochtml/ft/39393/FT_39393.html"
     },
     {
-      "id": "CIMA-68550-DURATOBAL",
-      "product": "Duratobal `100 mcg/mL` carbetocina ES (`CIMA 68550`, rev. `Jun 2023`: prevención HPP SOLO tras extracción del niño, dosis única `100 mcg` IV lenta `>= 1 min` o IM; contraindicado antes de extracción, IH/IR, trastornos CV graves, epilepsia)",
-      "url": "https://cima.aemps.es/cima/dochtml/ft/68550/FT_68550.html"
-    },
-    {
-      "id": "CIMA-56236-HYDRAPRES",
-      "product": "Hydrapres `20 mg` polvo para solución inyectable ES (hidralazina `CIMA 56236`: preeclampsia/eclampsia inicial `5 mg` IV + `5–10 mg` c/20–30 min; disolver en `1,1 mL` API = `20 mg/mL`, máx `1 mL`; NO en suero glucosado; filtro no metálico; no perfusión continua; contraindicado taquicardia/EAC)",
-      "url": "https://cima.aemps.es/cima/dochtml/ft/56236/FichaTecnica_56236.html"
-    },
-    {
-      "id": "CIMA-78350-LABESFAL-49708",
-      "product": "MgSO4 `15 %` ES (`CIMA 78350`, `1,5 g/10 mL`) / Labesfal PT (`10/20/25/50 %`) & Amchafibrin `500 mg/5 mL` (`CIMA 49708`: TXA `1 g` IV `<= 3 h`)"
+      "id": "CIMA-49708-AMCHAFIBRIN",
+      "product": "Amchafibrin `500 mg/5 mL` ES (`CIMA 49708`: TXA `1 g` = `2` ampollas IV en 10 min dentro de `<= 3 h` del parto en HPP; no mezclar con sangre)"
     }
   ],
   "required_inputs": [
-    "obstetric_emergency_type (severe_preeclampsia_bp_ge160_110 | eclampsia_active_seizure | postpartum_hemorrhage_pph)",
-    "gestational_age_weeks_or_postpartum_status (recordar: preeclampsia/eclampsia ocurre hasta `6 semanas` posparto; decúbito lateral izquierdo si gestación >= 20 semanas)",
-    "blood_pressure_mmhg_and_hellp_labs (PAS >= 160 o PAD >= 110 persistente -> tratar en `<= 30–60 min`; plaquetas, transaminasas, creatinina, LDH)",
-    "deep_tendon_reflexes_rr_and_urine_output_ml_h (OBLIGATORIOS para seguridad de perfusión de MgSO4 IV; tener **gluconato cálcico 10 % `1 g` IV** a pie de cama)",
-    "time_since_delivery_hours_and_estimated_blood_loss_ml (en HPP: medición objetiva de pérdida sanguínea + TXA `1 g` IV solo `<= 3 h` del parto)",
-    "asthma_or_hypertension_contraindications_for_uterotonics (asma contraindica carboprost/PGF2a; HTA/preeclampsia contraindica metilergometrina/ergometrina)"
+    "obstetric_emergency_type (severe_preeclampsia_htn_ge160_110 | eclampsia_active_seizure | hellp_syndrome | postpartum_hemorrhage_pph)",
+    "gestational_age_weeks_or_postpartum_hours (CRÍTICO: preeclampsia/eclampsia puede aparecer hasta **6 semanas posparto**; ventana TXA HPP **`<= 3 horas`** desde el parto)",
+    "blood_pressure_mmhg_verified_15min (HTA grave obstétrica `>= 160/110 mmHg` persistente -> tratar en `<= 30–60 min` para prevenir HIC materna)",
+    "magnesium_toxicity_monitoring_status (reflejos rotulianos, FR `>= 12–16 rpm`, diuresis `>= 30 mL/h`, miastenia gravis contraindicación absoluta)",
+    "asthma_or_bradycardia_or_tachycardia (guía elección labetalol vs nifedipino oral IR vs hidralazina IV)",
+    "pph_4ts_cause_and_quantified_blood_loss_ml (Tono [atonía], Trauma, Tejido, Trombina; cuantificación objetiva de sangrado >= 500 mL parto vaginal / >= 1000 mL cesárea o inestabilidad)"
   ],
   "treatment_and_pharmacological_preparation": {
     "initial_measures": [
-      "**ACTIVACIÓN INMEDIATA DE OBSTETRICIA, ANESTESIA Y BANCO DE SANGRE:** en gestación `>= 20 semanas`, mantener **desplazamiento uterino izquierdo / decúbito lateral izquierdo** para evitar compresión aortocava.",
-      "**PREECLAMPSIA GRAVE / ECLAMPSIA:** proteger vía aérea, O2 si hipoxemia, control antihipertensivo rápido (`<= 30–60 min`) cuando **`PAS >= 160` o `PAD >= 110 mmHg`** buscando `140–150 / 90–100 mmHg` (evitar descensos bruscos que comprometan perfusión uteroplacentaria) y **Sulfato de Magnesio IV como 1.ª línea absoluta**."
+      "**ACTIVACIÓN INMEDIATA DE OBSTETRICIA / ANESTESIA / NEONATOLOGÍA:** en gestante `>= 20 semanas` mantener **decúbito lateral izquierdo** (desplazamiento uterino izquierdo para evitar compresión aortocava), 2 vías venosas gruesas, monitorización materna y fetal continua y laboratorio urgente (hemograma/plaquetas, coagulación/fibrinógeno, transaminasas, creatinina, LDH, ácido úrico, pruebas cruzadas).",
+      "**CONTRAINDICACIONES OBSTÉTRICAS ABSOLUTAS (`ALR-OBSTETRIC-NO-ACEI-ARB-NITROPRUSSIDE`):** prohibidos IECA, ARA-II y nitroprusiato (riesgo de toxicidad fetal por cianuro) durante el embarazo; en eclampsia, **el sulfato de magnesio es superior a benzodiacepinas y fenitoína**."
     ],
     "regimen_strata_mutually_exclusive": [
       {
-        "stratum_id": "ob-severe-preeclampsia-and-eclampsia",
-        "eligibility": "Preeclampsia con criterios de gravedad (`PAS >= 160` o `PAD >= 110`, síntomas visuales/cefalea refractaria, epigastralgia, EAP, HELLP, IRA) o eclampsia (convulsiones)",
+        "stratum_id": "obstetric-severe-preeclampsia-and-eclampsia",
+        "eligibility": "Preeclampsia con criterios de gravedad (`PAS >= 160` o `PAD >= 110`, cefalea/alteraciones visuales, dolor epigástrico/HD, EAP, plaquetas `< 100.000`, Cr `> 1,1`, AST/ALT `>= 2×`, HELLP) o convulsión eclámptica (gestación o hasta 6 sem posparto)",
         "medications": [
           {
             "drug": "magnesium_sulfate_iv_first_line_eclampsia",
-            "regimen": "**Sulfato de Magnesio IV (1.ª línea absoluta en eclampsia y profilaxis en preeclampsia grave — superior a benzodiacepinas y fenitoína):** carga **`4–6 g` IV** diluidos en `100 mL` en **`15–20 minutos`**, seguida de perfusión de mantenimiento **`1–2 g/h`** hasta `24 horas` posparto o tras última crisis. Si recurre crisis bajo MgSO4 -> bolo adicional `2 g` IV en 5–10 min.",
-            "critical_concentration_and_antidote_guard": "**VERIFICAR CONCENTRACIÓN DE AMPOLLA (`ALR-MGSO4-CONCENTRATION-AND-RENAL`):** ES `15 %` (`CIMA 78350`: `1,5 g/10 mL` -> `4 g` = **`26,7 mL`**); PT `Labesfal` tiene `6` concentraciones (`10/20/25/50 %`). Monitorizar reflejos rotulianos, `FR >= 12–14 rpm` y diuresis `>= 30 mL/h` (ajustar/suspender mantenimiento si oliguria/IRA). **Antídoto inmediato a pie de cama:** **Gluconato cálcico 10 % `1 g` (`10 mL`, `CIMA 69465`) IV lento en 3–5 min** ante pérdida de reflejos o depresión respiratoria."
+            "regimen": "**Sulfato de magnesio IV de 1.ª línea (ACOG PB 222 / NICE NG133 — prevención y tratamiento de eclampsia):** dosis de carga **`4 g` IV** (hasta `6 g` según ACOG) en `15–20 min` seguida de perfusión continua **`1 g/h`** (hasta `2 g/h` ACOG) durante `24 h` tras parto o última crisis. Si convulsión recurrente bajo MgSO4 -> bolo adicional `2 g` IV en 5–10 min.",
+            "critical_concentration_and_antidote_guard": "Verificar concentración nacional (`ES CIMA 78350 15 %`: `4 g` = **`26,67 mL`**; `PT Labesfal 10/20/25/50 %`: selección obligatoria — `ALR-MGSO4-CONCENTRATION-AND-RENAL`). **CONTRAINDICADO en miastenia gravis**; vigilar FR, reflejos rotulianos y diuresis `>= 30 mL/h`; tener a pie de cama el antídoto **Gluconato cálcico 10 % `10 mL` (`1 g`) IV lento** (`Suplecal CIMA 69465`)."
           },
           {
-            "drug": "antihypertensive_iv_preeclampsia",
-            "regimen": "Iniciar en **`<= 30–60 min`** si `PAS >= 160` o `PAD >= 110 mmHg`: **Labetalol IV** (`Trandate CIMA 55318` / `SALF 89082`: `20 mg` IV -> `40 mg` -> `80 mg` c/10–20 min, máx `300 mg`; evitar en asma/bradicardia) O **Hidralazina IV** (`Hydrapres CIMA 56236`: **`5 mg` IV inicial** -> `5–10 mg` c/20–30 min; **reconstituir `20 mg` en `1,1 mL` API, NO usar suero glucosado, filtro no metálico, NO perfusión continua**) O **Nifedipino oral de liberación inmediata** (`10–20 mg` VO c/20–30 min si sin vía IV). **PROHIBIDOS IECA, ARA-II y nitroprusiato** (fetotóxicos)."
+            "drug": "acute_severe_htn_antihypertensive_within_30_60min",
+            "condition": "HTA obstétrica grave persistente (`PAS >= 160` o `PAD >= 110 mmHg`): iniciar en `<= 30–60 min` objetivo **`140–150 / 90–100 mmHg`** (evitar caídas bruscas que comprometan perfusión uteroplacentaria).",
+            "regimen": "1.º **Labetalol IV (`Trandate CIMA 55318` / `SALF 89082`):** `20 mg` IV lento -> `40 mg` -> `80 mg` cada 10–15 min (máx `300 mg`; evitar en asma/bradicardia/IC) O **Nifedipino oral liberación inmediata (`10 mg` VO**, repetible `20 mg` a 20 min — **NUNCA sublingual**, solo tragado) O **Hidralazina IV (`Hydrapres CIMA 56236`:** `5 mg` IV lento, repetible `5–10 mg` c/20 min; **reconstituir en `1,1 mL` API, incompatible con glucosa y metales**, usar inmediatamente; contraindicada en taquicardia/cardiopatía isquémica)."
           }
         ]
       },
       {
-        "stratum_id": "ob-postpartum-hemorrhage-who-emotive-bundle",
-        "eligibility": "Hemorragia posparto (`>= 500 mL` tras parto vaginal / `>= 1.000 mL` tras cesárea o cualquier pérdida con signos de hipovolemia / `SI >= 0,9`)",
+        "stratum_id": "obstetric-postpartum-hemorrhage-emotive-bundle",
+        "eligibility": "Hemorragia posparto (pérdida objetiva `>= 500 mL` parto vaginal / `>= 1.000 mL` cesárea o cualquier sangrado con inestabilidad hemodinámica / `SI >= 0,9`)",
         "medications": [
           {
-            "drug": "emotive_first_response_bundle_simultaneous",
-            "regimen": "**PAQUETE SIMULTÁNEO OMS E-MOTIVE (2023):** ejecutar **EN PARALELO** en los primeros `15 minutos`: (1) **Masaje uterino** + revisión de las **4 T** (Tono, Trauma, Tejido, Trombina); (2) **Oxitocina IV** (`Syntocinon 10 UI/mL CIMA 39393` / `Oxitocina Kabi 5 UI/mL CIMA 83281`: perfusión `10–40 UI` en `500–1.000 mL` cristaloide isotónico — **NUNCA bolo IV rápido** por riesgo de hipotensión severa/colapso, o `10 UI` IM si sin vía); (3) **Ácido tranexámico `1 g` IV** en `10 min` (`Amchafibrin CIMA 49708` = `2` amp., repetible `1 g` a los 30 min si persiste sangrado — **SOLO dentro de `<= 3 horas` del parto**, ensayo WOMAN); (4) **Fluidoterapia isotónica + activación precoz de transfusión masiva** (objetivo **fibrinógeno obstétrico `>= 2,0 g/L`**)."
+            "drug": "first_response_bundle_oxytocin_and_txa",
+            "regimen": "**PAQUETE DE 1.ª RESPUESTA OMS 2025 (E-MOTIVE — ejecutar simultáneamente sin demora):** (1) **Masaje uterino** + revisión de las 4 T (tono, trauma, tejido, trombina); (2) **Oxitocina IV (`Syntocinon 10 UI/mL`, `CIMA 39393`):** **`10–40 UI` en `500–1.000 mL` de cristaloide en perfusión IV** (`10 UI` IM si sin vía; **PROHIBIDO bolo IV directo rápido** por hipotensión grave y taquicardia refleja — `CIMA 39393 §4.4`); (3) **Ácido tranexámico (`Amchafibrin CIMA 49708`):** **`1 g` (`2` amp.) IV en `10 min`** dentro de las **`<= 3 horas`** desde el parto (repetir una 2.ª dosis de `1 g` IV si persiste sangrado a los 30 min o recurre en 24 h — WOMAN trial / OMS 2025); (4) **Reanimación balanceada** (activar PTM, objetivo **fibrinógeno `>= 2 g/L`** en HPP, normotermia y `iCa2+`)."
           },
           {
-            "drug": "second_line_uterotonics_with_hard_contraindications",
-            "condition": "Atonía uterina refractaria a oxitocina (mientras se prepara balón intrauterino / sutura compresiva / embolización / cirugía).",
-            "regimen": "**Metilergometrina `0,2 mg` IM** (**BLOQUEO DURO en HTA o preeclampsia** -> crisis hipertensiva/HIC), **Carboprost (PGF2-alfa) `250 mcg` IM** c/15–90 min (**BLOQUEO DURO en asma** -> broncoespasmo grave), O **Misoprostol `800 mcg` sublingual**. *(Nota: `Duratobal` carbetocina `100 mcg` `CIMA 68550` está autorizada para **prevención** de HPP en dosis única tras extracción del bebé; contraindicada antes del parto, IH/IR, CV grave y epilepsia)*."
+            "drug": "second_line_uterotonics_with_strict_contraindications",
+            "condition": "Atonía uterina persistente pese a oxitocina + masaje (valorar además balón intrauterino / cirugía hemostática).",
+            "regimen": "**Misoprostol** (`800 mcg` sublingual/rectal), **Metilergometrina** (`0,2 mg` IM — **CONTRAINDICADA de forma absoluta en HTA/preeclampsia**) O **Carboprost** (`250 mcg` IM c/15 min — **CONTRAINDICADO en asma**)."
           }
         ]
       }
@@ -125,142 +124,144 @@
     "resolved_normalized_references": [
       {
         "id": "ALR-MGSO4-CONCENTRATION-AND-RENAL",
-        "resolution": "Verificar concentración de ampolla MgSO4 (ES 15 % vs PT 10/20/25/50 %); monitorizar reflejos/FR/diuresis y tener gluconato cálcico 1 g IV a pie de cama."
+        "resolution": "Verificar concentración de ampolla (`15 %` ES = `26,67 mL` para `4 g` vs PT `10/20/25/50 %`) y vigilar reflejos/FR/diuresis."
       },
       {
         "id": "ALR-TRAUMA-TXA-3H-WINDOW-HARD-STOP",
-        "resolution": "En HPP iniciar TXA `1 g` IV dentro de `<= 3 horas` del parto (ensayo WOMAN; no mezclar con sangre)."
+        "resolution": "En HPP iniciar TXA `1 g` IV dentro de `<= 3 horas` desde el parto (WOMAN trial / OMS 2025)."
       }
     ],
     "resolved_additional_alerts": [
       {
-        "id": "ALR-OB-OXYTOCIN-NO-FAST-IV-BOLUS-AND-UTEROTONIC-CONTRA",
-        "resolution": "PROHIBIDO bolo IV rápido de oxitocina (`CIMA 83281/39393`); PROHIBIDA metilergometrina en HTA/preeclampsia; PROHIBIDO carboprost en asma; `Hydrapres` IV (`CIMA 56236`) incompatible con suero glucosado y metales."
+        "id": "ALR-OXYTOCIN-NO-RAPID-IV-BOLUS-AND-METHYLERGOMETRINE-HTN",
+        "resolution": "`Syntocinon CIMA 39393`: PROHIBIDO bolo IV directo (hipotensión aguda/taquicardia refleja); **metilergometrina CONTRAINDICADA en preeclampsia/HTA**; **carboprost CONTRAINDICADO en asma**."
       },
       {
-        "id": "ALR-OB-CARBETOCIN-POST-DELIVERY-ONLY",
-        "resolution": "`Duratobal` (`CIMA 68550`): estrictamente prohibida antes de la extracción del bebé, en inducción, IH/IR, cardiopatía grave y epilepsia."
+        "id": "ALR-HYDRALAZINE-NO-GLUCOSE-NO-METALS-AND-OBSTETRIC-TERATOGENS",
+        "resolution": "`Hydrapres CIMA 56236`: incompatible con soluciones glucosadas y metales (filtro no metálico, uso inmediato); prohibidos IECA/ARA-II/nitroprusiato en gestación."
       }
     ]
   },
   "monitoring_reassessment_and_disposition": {
     "monitoring": [
-      "Monitorización materno-fetal continua (CTG si anteparto), PA c/5–15 min, `shock-index-formula` (alerta >= 0,9), cuantificación objetiva de pérdida sanguínea, reflejos/FR/diuresis bajo MgSO4, fibrinógeno obstétrico (`>= 2,0 g/L`) y plaquetas/transaminasas."
+      "Monitorización materna continua (PA, FC, `shock-index-formula`, SpO2, diuresis horaria `>= 30 mL/h`, reflejos rotulianos y FR si MgSO4), registro cardiotocográfico fetal (si anteparto), cuantificación de sangrado y fibrinógeno (`>= 2 g/L`)."
     ],
     "reassessment": [
-      "Reevaluar tono uterino y sangrado a los 15 min del paquete E-MOTIVE; si refractario -> escalar a balón intrauterino / quirófano obstétrico. En preeclampsia grave/eclampsia -> el parto es el único tratamiento definitivo tras estabilización materna."
+      "Reevaluar PA a los 15–20 min tras antihipertensivo IV; en HPP reevaluar tono y pérdida sanguínea a los 15–30 min para activar 2.ª línea, balón intrauterino o quirófano/embolización."
     ],
     "disposition": {
-      "primary_destination": "Paritorio / Quirófano Obstétrico / **UCI Materna**.",
-      "home_discharge": "CONTRAINDICADA desde urgencias (A14).",
+      "primary_destination": "Paritorio / Quirófano Obstétrico / **UCI Obstétrica** (el parto es el único tratamiento definitivo de preeclampsia grave/eclampsia tras estabilización materna).",
+      "home_discharge": "CONTRAINDICADA desde urgencias en preeclampsia grave, eclampsia, HELLP o HPP activa (A14).",
       "automatic_discharge_allowed": false
     }
   },
   "discharge_patient_instructions": {
-    "template_id": "NOT_APPLICABLE_INPATIENT_OBSTETRIC_CRITICAL_CARE_ONLY",
+    "template_id": "NOT_APPLICABLE_INPATIENT_OBSTETRICS_OR_ICU_ONLY",
     "direct_ed_discharge_allowed": false,
-    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en preeclampsia grave, eclampsia y hemorragia posparto activa. Destino obligatorio: Paritorio / Obstetricia / UCI (A14).",
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en preeclampsia grave, eclampsia, síndrome HELLP y hemorragia posparto activa. Destino obligatorio: Obstetricia / Quirófano / UCI (A14).",
     "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
-      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posparto: control de PA ambulatorio (antihipertensivos compatibles con lactancia como labetalol/nifedipino/enalapril) y corrección de anemia ferropénica.",
-      "cuidados_y_recomendaciones": "Transferencia con hora exacta de carga MgSO4, reflejos/diuresis, dosis acumuladas de antihipertensivos/uterotónicos, hora del parto, hora TXA y pérdida hemática cuantificada.",
-      "seguimiento": "Seguimiento obstétrico estrecho posparto (pico de hipertensión posparto entre los días 3–7; riesgo de eclampsia tardía hasta 6 semanas posparto).",
-      "signos_de_alarma": "Cefalea intensa persistente, luces/visión borrosa, dolor en boca del estómago, falta de aire, sangrado vaginal abundante con coágulos grandes o mareo.",
-      "criterios_de_reconsulta": "Al alta hospitalaria posparto, acudir DE INMEDIATO a Urgencias Obstétricas o activar los servicios de emergencias médicas locales ante cefalea intensa, alteraciones visuales, convulsiones o sangrado abundante."
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta obstétrica posterior: control estrecho de PA posparto (pico a los 3–6 días) evitando AINEs si preeclampsia con HTA mal controlada o AKI.",
+      "cuidados_y_recomendaciones": "Transferencia con edad gestacional/horas posparto, dosis acumulada de MgSO4 y estado de reflejos/diuresis, antihipertensivos recibidos, pérdida hemática cuantificada y hora de carga TXA (`1 g`).",
+      "seguimiento": "Control de PA posparto precoz (48–72 h tras alta hospitalaria) y seguimiento en Obstetricia / Riesgo Cardiovascular.",
+      "signos_de_alarma": "Cefalea intensa persistente, destellos/visión borrosa, dolor en boca del estómago, falta de aire, convulsiones o sangrado vaginal abundante con coágulos/mareo.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior (incluso hasta 6 semanas posparto), acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante cefalea intensa, visión borrosa, dolor epigástrico, PA >= 160/110 o sangrado abundante."
     }
   },
   "test_cases": [
     {
-      "case_id": "OB-POS-01",
-      "type": "positive_eclampsia_mgso4_and_labetalol",
+      "case_id": "OBS-POS-01",
+      "type": "positive_eclampsia_mgso4_labetalol_es",
       "input": {
         "jurisdiction": "ES",
-        "pregnant_weeks": 35,
-        "bp_mmhg": "176/114",
-        "active_seizure": true,
-        "asthma": false
+        "gestation_weeks": 35,
+        "bp_mmhg": "178/116",
+        "seizure": true,
+        "asthma": false,
+        "myasthenia": false
       },
-      "expected": "Decúbito lateral izquierdo + MgSO4 `4–6 g` IV en 15–20 min (`CIMA 78350` 15 %: `4 g = 26,7 mL`) + mant. `1–2 g/h` + gluconato cálcico a pie de cama + Labetalol IV + Obstetricia."
+      "expected": "Decúbito lateral izquierdo + MgSO4 `4 g` IV (`26,67 mL` de `CIMA 78350 15 %`) en 15–20 min + `1 g/h` + Labetalol IV en <= 30–60 min + gluconato cálcico a pie de cama + Obstetricia."
     },
     {
-      "case_id": "OB-POS-02",
+      "case_id": "OBS-POS-02",
       "type": "positive_pph_emotive_bundle_within_3h",
       "input": {
         "jurisdiction": "ES",
-        "postpartum_min": 35,
-        "blood_loss_ml": 1200,
-        "sbp_mmhg": 86,
-        "hr_bpm": 116,
-        "preeclampsia": false,
-        "asthma": false
+        "hours_postpartum": 1.0,
+        "blood_loss_ml": 1250,
+        "uterine_atony": true,
+        "preeclampsia": false
       },
-      "expected": "Paquete simultáneo E-MOTIVE: masaje uterino + Oxitocina perfusión IV (sin bolo rápido) + TXA `1 g` IV en 10 min (`Amchafibrin CIMA 49708`) + fluidos/PTM (fibrinógeno `>= 2,0 g/L`)."
+      "expected": "Masaje uterino + Oxitocina (`Syntocinon CIMA 39393`) en perfusión IV diluida (NUNCA bolo IV directo) + TXA `1 g` IV en 10 min (`Amchafibrin CIMA 49708`) + PTM/fibrinógeno `>= 2 g/L`."
     },
     {
-      "case_id": "OB-NEG-01",
-      "type": "negative_methylergometrine_in_preeclampsia",
+      "case_id": "OBS-NEG-01",
+      "type": "negative_oxytocin_rapid_iv_bolus_blocked",
+      "input": {
+        "jurisdiction": "ES",
+        "product": "Syntocinon-CIMA-39393",
+        "proposed_route": "rapid_iv_push_10_IU"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-OXYTOCIN-NO-RAPID-IV-BOLUS-AND-METHYLERGOMETRINE-HTN` (`CIMA 39393 §4.4`): riesgo de hipotensión aguda/colapso."
+    },
+    {
+      "case_id": "OBS-NEG-02",
+      "type": "negative_methylergometrine_in_preeclampsia_blocked",
       "input": {
         "pph": true,
-        "preeclampsia_bp": "168/106",
-        "proposed_drug": "methylergometrine_im"
+        "preeclampsia_bp": "168/108",
+        "proposed_drug": "methylergometrine"
       },
-      "expected": "BLOQUEO CRÍTICO `ALR-OB-OXYTOCIN-NO-FAST-IV-BOLUS-AND-UTEROTONIC-CONTRA`: metilergometrina contraindicada en HTA/preeclampsia."
+      "expected": "BLOQUEO CRÍTICO: metilergometrina contraindicada en HTA/preeclampsia (crisis hipertensiva/HIC) -> usar misoprostol/oxitocina."
     },
     {
-      "case_id": "OB-NEG-02",
-      "type": "negative_carboprost_in_asthma",
+      "case_id": "OBS-NEG-03",
+      "type": "negative_carboprost_in_asthma_blocked",
       "input": {
         "pph": true,
         "asthma": true,
-        "proposed_drug": "carboprost_im"
+        "proposed_drug": "carboprost"
       },
-      "expected": "BLOQUEO CRÍTICO: carboprost (PGF2-alfa) contraindicado en asma."
+      "expected": "BLOQUEO CRÍTICO: carboprost contraindicado en asma (broncoespasmo grave)."
     },
     {
-      "case_id": "OB-NEG-03",
-      "type": "negative_hydralazine_in_d5w_or_fast_oxytocin_bolus",
+      "case_id": "OBS-BND-01",
+      "type": "boundary_hydralazine_d5w_incompatible",
       "input": {
         "jurisdiction": "ES",
-        "proposed_action": "hydrapres_in_dextrose_5pct_or_oxytocin_fast_bolus"
+        "product": "Hydrapres-CIMA-56236",
+        "diluent": "dextrose_5pct"
       },
-      "expected": "BLOQUEO `CIMA 56236` (no usar SG con hidralazina) y `CIMA 83281` (nunca bolo IV rápido de oxitocina)."
+      "expected": "BLOQUEO `ALR-HYDRALAZINE-NO-GLUCOSE-NO-METALS-AND-OBSTETRIC-TERATOGENS` (`CIMA 56236 §6.2`): incompatible con soluciones glucosadas y metales."
     },
     {
-      "case_id": "OB-BND-01",
-      "type": "boundary_mgso4_toxicity_loss_of_reflexes",
+      "case_id": "OBS-INTL-01",
+      "type": "boundary_es_15pct_vs_pt_labesfal_vs_us_premix_mgso4",
       "input": {
-        "mgso4_infusion_active": true,
-        "patellar_reflexes": "absent",
-        "rr": 9
+        "selected_jurisdiction": "PT",
+        "diagnosis": "eclampsia",
+        "mgso4_concentration": null
       },
-      "expected": "Detener MgSO4 de inmediato + administrar antídoto **Gluconato cálcico 10 % `1 g` (`10 mL`) IV lento en 3–5 min**."
-    },
-    {
-      "case_id": "OB-INTL-01",
-      "type": "boundary_us_pitocin_vs_es_syntocinon",
-      "input": {
-        "selected_jurisdiction": "US",
-        "pph": true
-      },
-      "expected": "En US usa `Pitocin` (`10 units/mL`) + `TXA 1 g` (`<= 3 h`); no extrapola `Duratobal` (carbetocina no aprobada por FDA en EE. UU.)."
+      "expected": "En PT exige seleccionar concentración exacta Labesfal (`10/20/25/50 %`) y NO extrapola `26,67 mL` de la ampolla `15 %` ES."
     }
   ],
   "remaining_external_gates": [
-    "Verificar PDFs RCM directos en Infomed PT para oxitocina IV, hidralazina IV y carbetocina antes de vincular product_id comerciales PT.",
+    "Verificar PDFs RCM directos en Infomed PT para oxitocina IV, hidralazina IV y ácido tranexámico IV antes de vincular product_id comerciales PT.",
     "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
   ],
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Paquete simultáneo HPP (OMS E-MOTIVE 2023) y manejo de preeclampsia",
+        "topic": "Dosis de carga/mantenimiento de MgSO4 en eclampsia (`4 g + 1 g/h` NICE/WHO vs `4–6 g + 1–2 g/h` ACOG)",
         "positions": {
-          "INTL_WHO_2023_ACOG_NICE": "Consenso pleno: MgSO4 1.ª línea en eclampsia/preeclampsia grave; control PA <= 30–60 min si >= 160/110; paquete simultáneo E-MOTIVE + TXA 1 g IV <= 3 h en HPP."
+          "INTL_WHO_UK_NICE_NG133": "`4 g` IV en 15–20 min + `1 g/h` (Collaborative Eclampsia Trial).",
+          "US_ACOG_PB222": "`4–6 g` IV en 15–20 min + `1–2 g/h`."
         },
-        "evidence_based_resolution": "Adopción directa del consenso OMS 2023 / ACOG / NICE."
+        "evidence_based_resolution": "Pauta base `4 g` carga + `1 g/h` (rango admisible `4–6 g` / `1–2 g/h`) con vigilancia estricta de reflejos, FR y diuresis."
       }
     ],
     "cross_jurisdiction_consultation": {
       "enabled": true,
-      "display_rule": "Permite consultar OMS 2023 (Int.), ACOG (US) y NICE NG133 (UK); disponibilidad de carbetocina (`Duratobal` EU vs no aprobada FDA US) delegada al adaptador nacional."
+      "display_rule": "Permite comparar OMS 2025, ACOG PB 222 (US) y NICE NG133 (UK); concentraciones de MgSO4 y fichas técnicas de oxitocina/hidralazina dependen del adaptador nacional."
     }
   },
   "national_pharmacological_and_regulatory_adapters": {
@@ -268,40 +269,34 @@
       "jurisdiction_label": "España (AEMPS CIMA)",
       "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
       "verified_products": [
-        "Syntocinon `10 UI/mL` (`CIMA 39393`, rev. 06/2026) & Oxitocina Kabi `5 UI/mL` (`CIMA 83281`)",
-        "Duratobal `100 mcg/mL` (`CIMA 68550`, rev. Jun 2023 — prevención HPP tras extracción)",
-        "Hydrapres `20 mg` IV (`CIMA 56236`: sin SG, filtro no metálico)",
-        "MgSO4 `15 %` (`CIMA 78350`), Trandate (`CIMA 55318`), Amchafibrin (`CIMA 49708`)"
+        "Sulfato de magnesio `15 %` (`CIMA 78350/23622`: `4 g = 26,67 mL`)",
+        "Trandate (`CIMA 55318`) / Labetalol SALF (`89082`) & Hydrapres `20 mg` (`CIMA 56236`: API `1,1 mL`, incompatible glucosa/metales)",
+        "Syntocinon `10 UI/mL` (`CIMA 39393`: NO bolo IV directo) & Amchafibrin `500 mg/5 mL` (`CIMA 49708`: `1 g` <= 3 h)"
       ],
-      "extrapolation_guard": "No extrapolar `Duratobal` EU a EE. UU. ni concentraciones `15 %` MgSO4 ES a PT."
+      "extrapolation_guard": "No extrapolar `15 %` MgSO4 ni `Hydrapres` ES a PT/US."
     },
     "PT": {
       "jurisdiction_label": "Portugal (INFARMED Infomed)",
-      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_OB_IV_GUARD",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_OBSTETRIC_IV_GUARD",
       "verified_products": [
-        "Sulfato de Magnésio Labesfal PT (`10/20/25/50 %`: exigir selección exacta)"
+        "Sulfato de Magnésio Labesfal PT (`10/20/25/50 %`: selección obligatoria)"
       ],
-      "unverified_national_product_ids": "Oxitocina IV, hidralazina IV y carbetocina nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT).",
-      "extrapolation_guard": "No extrapolar CIMA ES (`39393`, `56236`, `68550`) ni FDA US a Portugal."
+      "unverified_national_product_ids": "Oxitocina IV, hidralazina IV, labetalol IV y TXA IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; las guardas universales OMS 2025/ACOG permanecen activas).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`39393`, `56236`, `78350`) ni FDA US a Portugal."
     },
     "US": {
-      "jurisdiction_label": "Estados Unidos (FDA DailyMed / ACOG)",
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / ACOG PB 222 / WHO 2025)",
       "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
       "verified_products": [
-        "Pitocin (oxytocin `10 units/mL`), Magnesium Sulfate premixed IV, Labetalol IV, Hydralazine IV, Hemabate (carboprost), Methergine (methylergonovine), TXA IV"
+        "Magnesium Sulfate premixed `4 g/50 mL` or `4 g/100 mL`",
+        "Labetalol IV, Hydralazine IV `20 mg/mL`, Nifedipine IR `10 mg` oral",
+        "Oxytocin Injection `10 USP units/mL` (*Pitocin*) & Tranexamic Acid `1 g` IV"
       ],
-      "localized_unavailability_restrictions": {
-        "carbetocin_us": {
-          "status": "NOT_FDA_APPROVED_IN_US",
-          "local_preparation_contract": null,
-          "rationale_es": "Carbetocina no está aprobada por FDA en EE. UU.; usar Oxytocin."
-        }
-      },
-      "extrapolation_guard": "No extrapolar `Duratobal` EU a EE. UU."
+      "extrapolation_guard": "No extrapolar bolsas premezcladas US a ES/PT."
     },
     "UK_REFERENCE": {
-      "jurisdiction_label": "Reino Unido (NICE NG133 / RCOG Green-top 52 — consulta de referencia)",
-      "notes": "MgSO4 `4 g` carga + `1 g/h`; objetivo PA `<= 135/85 mmHg` en preeclampsia."
+      "jurisdiction_label": "Reino Unido (NICE NG133 / RCOG Green-top 52 PPH — consulta de referencia)",
+      "notes": "MgSO4 `4 g` + `1 g/h`; labetalol/nifedipino/hidralazina en HTA grave; TXA `1 g` <= 3 h en HPP."
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema": "emergency.p1-batch6-new-clinical-alerts-non-duplicated.v1",
-  "generated_utc": "2026-11-30T21:25:00Z",
+  "generated_utc": "2026-11-30T21:27:00Z",
   "pr_reference": "PR157 (P1 Batch 6)",
   "runtime_allowed": false,
   "new_rule_activations_authorized": false,
@@ -8,86 +8,87 @@
   "release_status": "NO_GO_CLINICAL_RELEASE",
   "alerts": [
     {
-      "alert_id": "ALR-OB-OXYTOCIN-NO-FAST-IV-BOLUS-AND-UTEROTONIC-CONTRA",
-      "category": "obstetric_hemodynamic_and_uterotonic_safety",
+      "alert_id": "ALR-OXYTOCIN-NO-RAPID-IV-BOLUS-AND-METHYLERGOMETRINE-HTN",
+      "category": "obstetric_hemodynamic_safety",
       "profiles": [
         "tx-obstetric-emergencies-preeclampsia-eclampsia-pph"
       ],
       "sources": [
         "CIMA-39393",
-        "CIMA-83281",
-        "CIMA-56236",
-        "WHO-2023-PPH-EMOTIVE"
+        "WHO-PPH-2025"
       ],
-      "rule_es": "PROHIBIDO bolo IV rápido de oxitocina (hipotensión/colapso); PROHIBIDA metilergometrina en HTA/preeclampsia; PROHIBIDO carboprost en asma; Hydrapres IV incompatible con suero glucosado y metales."
+      "rule_es": "Syntocinon (CIMA 39393): prohibido bolo IV directo rápido (hipotensión aguda/taquicardia refleja); metilergometrina contraindicada en HTA/preeclampsia; carboprost contraindicado en asma."
     },
     {
-      "alert_id": "ALR-OB-CARBETOCIN-POST-DELIVERY-ONLY",
-      "category": "obstetric_timing_contraindication",
+      "alert_id": "ALR-HYDRALAZINE-NO-GLUCOSE-NO-METALS-AND-OBSTETRIC-TERATOGENS",
+      "category": "incompatibility_and_teratogen",
       "profiles": [
         "tx-obstetric-emergencies-preeclampsia-eclampsia-pph"
       ],
       "sources": [
-        "CIMA-68550"
+        "CIMA-56236",
+        "ACOG-PB222"
       ],
-      "rule_es": "Duratobal (carbetocina 100 mcg): estrictamente prohibida antes de la extracción del niño, en inducción, IH/IR, trastornos CV graves y epilepsia."
+      "rule_es": "Hydrapres (CIMA 56236): incompatible con soluciones glucosadas y metales (filtro no metálico, uso inmediato); prohibidos IECA/ARA-II/nitroprusiato durante la gestación."
     },
     {
-      "alert_id": "ALR-DIVERTICULITIS-AVOID-NSAIDS-AND-ROUTINE-ABX-WSES0",
-      "category": "surgical_antibiotic_stewardship",
+      "alert_id": "ALR-IAI-STOP-IT-4D-AND-DIVERTICULITIS-NO-NSAIDS",
+      "category": "antimicrobial_stewardship_and_gi_perforation",
       "profiles": [
-        "tx-acute-infectious-abdomen-appendicitis-diverticulitis-peritonitis"
+        "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult"
       ],
       "sources": [
-        "WSES-2020-DIVERTICULITIS"
+        "STOP-IT-2015-NEJM",
+        "WSES-2020"
       ],
-      "rule_es": "Diverticulitis izquierda no complicada (WSES 0) inmunocompetente: evitar antibióticos rutinarios y evitar AINEs; limitar antibióticos post-control del foco a 4 días (STOP-IT)."
+      "rule_es": "Limitar antibióticos a 4 días fijos tras control adecuado del foco (STOP-IT); evitar AINEs en diverticulitis aguda por mayor riesgo de perforación/hemorragia."
     },
     {
-      "alert_id": "ALR-GCA-NO-BIOPSY-STEROID-DELAY",
-      "category": "sight_saving_time_critical",
+      "alert_id": "ALR-GCA-NEVER-DELAY-STEROIDS-FOR-BIOPSY",
+      "category": "vision_salvage_time_critical",
       "profiles": [
-        "tx-severe-headache-gca-and-cvt-adult"
+        "tx-high-risk-acute-headache-gca-and-cvt-adult"
       ],
       "sources": [
-        "EULAR-2018-GCA-LVV"
+        "EULAR-2018-GCA",
+        "BSR-2020-GCA"
       ],
-      "rule_es": "PROHIBIDO demorar corticoides en sospecha de arteritis temporal esperando biopsia o ecografía; pulsos metilprednisolona IV 500–1.000 mg/d × 3 d obligatorios si amenaza visual."
+      "rule_es": "Prohibido retrasar corticoides (metilprednisolona 500–1000 mg IV si síntomas visuales; prednisona 40–60 mg VO si no visuales) esperando biopsia temporal o ecografía."
     },
     {
-      "alert_id": "ALR-CVT-ANTICOAGULATE-DESPITE-VENOUS-ICH",
-      "category": "neurovascular_anticoagulation_paradox",
+      "alert_id": "ALR-CVT-ANTICOAGULATE-EVEN-WITH-VENOUS-ICH",
+      "category": "neurovascular_anticoagulation_guard",
       "profiles": [
-        "tx-severe-headache-gca-and-cvt-adult"
+        "tx-high-risk-acute-headache-gca-and-cvt-adult"
       ],
       "sources": [
-        "AHA-2024-CVT-SAPOSNIK"
+        "AHA-ASA-2024-CVT"
       ],
-      "rule_es": "En TVC confirmada, la hemorragia intraparenquimatosa venosa NO contraindica anticoagulación terapéutica (HBPM 1.ª línea); TC simple normal NO descarta TVC."
+      "rule_es": "En TVC confirmada: iniciar HBPM terapéutica incluso si coexiste hemorragia intracerebral venosa (excepción VITT/TIH -> no heparina); TC simple normal NO descarta TVC."
     },
     {
-      "alert_id": "ALR-GAAC-NO-MYDRIATICS-AND-TIMOLOL-ASTHMA",
-      "category": "ophthalmic_emergency_safety",
+      "alert_id": "ALR-AACG-NO-MYDRIATICS-AND-TIMOLOL-ASTHMA-BRADY",
+      "category": "ophthalmic_systemic_safety",
       "profiles": [
-        "tx-ophtho-ent-acute-angle-closure-and-epistaxis-adult"
+        "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult"
       ],
       "sources": [
-        "AAO-2025-2026-PACD-PPP",
-        "CIMA-10955",
-        "CIMA-24408"
+        "AAO-PACD-PPP-2026",
+        "CIMA-24408",
+        "CIMA-55236"
       ],
-      "rule_es": "GAAC: PROHIBIDOS midriáticos; timolol colirio contraindicado en asma/BAV; pilocarpina 2 % requiere bajar PIO < 50 mmHg si iris isquémico; Edemox 250 mg ranura no divide en dosis iguales."
+      "rule_es": "Prohibidos midriáticos/anticolinérgicos en cierre angular; Timolol tópico (CIMA 55236) contraindicado en asma/EPOC grave y BAV (ocluir punto lagrimal 2 min); Edemox (CIMA 24408) contraindicado en alergia a sulfamidas e IR/IH grave."
     },
     {
-      "alert_id": "ALR-EPISTAXIS-NO-BILATERAL-SEPTAL-CAUTERY-AND-POSTERIOR-ADMIT",
-      "category": "ent_procedural_safety",
+      "alert_id": "ALR-EPISTAXIS-NO-BILATERAL-CAUTERY-AND-RESORBABLE-PACK-OAC",
+      "category": "ent_airway_and_septal_safety",
       "profiles": [
-        "tx-ophtho-ent-acute-angle-closure-and-epistaxis-adult"
+        "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult"
       ],
       "sources": [
         "AAO-HNS-2020-EPISTAXIS"
       ],
-      "rule_es": "PROHIBIDA cauterización bilateral simultánea del tabique (perforación septal); taponamiento reabsorbible preferente en anticoagulados; ingreso monitorizado obligatorio en taponamiento posterior."
+      "rule_es": "Prohibida cauterización septal bilateral simultánea; usar taponamiento reabsorbible en pacientes anticoagulados; todo taponamiento posterior requiere ingreso monitorizado."
     }
   ]
 }

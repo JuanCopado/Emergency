@@ -1,5 +1,8 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Lote 6 revisado por Gemini (reemplaza al anterior) · 30/11/2026
+- Gemini sustituyó el ZIP del lote 6 (registro v3 rectificado): 38.881 bytes, SHA-256 `0d406f3f…983fc1` coincide; 8/8 por manifiesto. Perfiles nuevos: infección intraabdominal, cefalea de alto riesgo ACG/TVC, glaucoma agudo/epistaxis grave; obstetricia reemitida (ya sin INTL-01). Se retiran los tres ficheros del lote anterior (37.645 bytes) y se sustituyen; el resto (matriz de alta, alertas, adaptadores y prep) se actualiza. 0 problemas estructurales; INTL-01 pendiente en 3 de 4.
+
 ## Lote 6 Gemini (registro v3, 35 perfiles) · 30/11/2026
 - ZIP recuperado de la carpeta común: 37.645 bytes, SHA-256 `d0d51192…d12` coincide; 8/8 ficheros por manifiesto. Perfiles: urgencias obstétricas (preeclampsia/eclampsia/HPP), abdomen agudo infeccioso, cefalea crítica (ACG/TVC) y oftalmología/ORL (GAAC/epistaxis). Solo revisión; 0 problemas estructurales; INTL-01 pendiente en los 4.
 - El revisor y el registro de adaptadores descubren ahora cada lote entregado (`profile-adjudication-prep-p1-batch*`/`profile-candidates-p1-batch*`): un lote nuevo solo requiere copiar sus ficheros, el mapeo a módulo y su fila en la prueba. 24 perfiles P1 revisados; 43 módulos sin protocolo; 40 con candidato.

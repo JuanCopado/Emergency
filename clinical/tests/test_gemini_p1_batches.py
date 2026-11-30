@@ -18,7 +18,7 @@ EXPECTED = {
     3: ["tx-severe-hyperkalemia-adult", "tx-nste-acs-adult", "tx-ich-and-sah-adult", "tx-acute-adrenal-crisis-adult"],
     4: ["tx-severe-symptomatic-hyponatremia-adult", "tx-acetaminophen-and-opioid-overdose-adult", "tx-bradyarrhythmia-and-tachyarrhythmia-adult", "tx-major-trauma-hemorrhagic-shock-adult"],
     5: ["tx-hypertensive-emergency-and-aortic-dissection-adult", "tx-acute-pancreatitis-and-cholangitis-adult", "tx-thyroid-storm-and-myxedema-coma-adult", "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis"],
-    6: ["tx-obstetric-emergencies-preeclampsia-eclampsia-pph", "tx-acute-infectious-abdomen-appendicitis-diverticulitis-peritonitis", "tx-severe-headache-gca-and-cvt-adult", "tx-ophtho-ent-acute-angle-closure-and-epistaxis-adult"],
+    6: ["tx-obstetric-emergencies-preeclampsia-eclampsia-pph", "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult", "tx-high-risk-acute-headache-gca-and-cvt-adult", "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult"],
 }
 
 

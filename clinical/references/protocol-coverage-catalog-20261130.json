@@ -132,7 +132,7 @@
     "reference_only": false
    },
    "candidate_profile_ids": [
-    "tx-acute-infectious-abdomen-appendicitis-diverticulitis-peritonitis"
+    "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult"
    ],
    "calculators_named": {
     "scales": [],
@@ -1417,7 +1417,7 @@
     "reference_only": true
    },
    "candidate_profile_ids": [
-    "tx-ophtho-ent-acute-angle-closure-and-epistaxis-adult"
+    "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult"
    ],
    "calculators_named": {
     "scales": [],
@@ -1560,8 +1560,8 @@
     "reference_only": false
    },
    "candidate_profile_ids": [
-    "tx-ich-and-sah-adult",
-    "tx-severe-headache-gca-and-cvt-adult"
+    "tx-high-risk-acute-headache-gca-and-cvt-adult",
+    "tx-ich-and-sah-adult"
    ],
    "calculators_named": {
     "scales": [],
@@ -2004,7 +2004,7 @@
     "reference_only": true
    },
    "candidate_profile_ids": [
-    "tx-ophtho-ent-acute-angle-closure-and-epistaxis-adult"
+    "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult"
    ],
    "calculators_named": {
     "scales": [],
