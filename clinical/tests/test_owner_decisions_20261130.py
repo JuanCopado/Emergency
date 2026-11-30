@@ -121,6 +121,9 @@ class RenalTamsulosin(unittest.TestCase):
     def test_size_boundaries_5_is_excluded_and_10_is_included(self):
         for size, expected in ((4.9, False), (5, False), (5.1, True), (10, True), (10.1, False)):
             self.assertIs(r.renal_tamsulosin(stone_size_mm=size, **self.BASE)["proposed"], expected, size)
+        boundary = r.renal_tamsulosin(stone_size_mm=5, **self.BASE)
+        self.assertEqual(boundary["status"], "not_evaluable")
+        self.assertIn("EXACT_5_MM_BOUNDARY_REQUIRES_CLINICIAN_REVIEW", boundary["codes"])
 
     def test_no_imaging_or_proximal_stone_is_not_proposed(self):
         self.assertIs(r.renal_tamsulosin(stone_size_mm=7, **{**self.BASE, "imaging_confirmed": False})["proposed"], False)

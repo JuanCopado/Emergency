@@ -89,8 +89,11 @@ def renal_tamsulosin(stone_location, stone_size_mm, imaging_confirmed, red_flags
         out.update(proposed=False)
         out["codes"].append("NOT_PROPOSED_SIZE_OR_LOCATION_NOT_CONFIRMED_BY_IMAGING")
         return out
-    # The approved wording says 5-10 mm; EAU writes "> 5 mm" and the profile case RENAL-DEC-01 sends <= 5 mm away, so 5.0 mm is NOT
-    # proposed (stricter reading). The exact 5.0 boundary is recorded as an open reading, not decided here.
+    # The approved wording says 5-10 mm while EAU writes "> 5 mm". Keep the exact boundary visible for adjudication.
+    if stone_location == "distal_ureter" and stone_size_mm == 5:
+        out.update(proposed=False, status="not_evaluable")
+        out["codes"].append("EXACT_5_MM_BOUNDARY_REQUIRES_CLINICIAN_REVIEW")
+        return out
     eligible = stone_location == "distal_ureter" and 5 < stone_size_mm <= 10
     if not eligible:
         out.update(proposed=False)
