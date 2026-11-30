@@ -44,6 +44,20 @@ class MasterConsolidation(unittest.TestCase):
         self.assertEqual(idx["clinical_status"], "CLINICALLY_PENDING")
         self.assertEqual(idx["release_status"], "NO_GO_CLINICAL_RELEASE")
 
+    def test_one_canonical_file_per_profile_and_older_versions_kept_only_as_history(self):
+        import collections
+        import sys
+        sys.path.insert(0, str(ROOT / "clinical/scripts"))
+        import profile_integration_readiness as readiness
+        seen = collections.Counter()
+        for path in sorted((ROOT / "clinical/references").glob("profile-candidates-p1-batch*/profile_admission_ready_*.json")):
+            seen[json.loads(path.read_text("utf-8"))["profile_id"]] += 1
+        self.assertEqual(len(seen), 40)
+        self.assertEqual([pid for pid, n in seen.items() if n != 1], [])
+        for profile_id, filename in readiness.CANDIDATE_FILES_V6:  # the 11 P0: the current file exists and declares its own id
+            data = json.loads((readiness.CANDIDATES_V5 / filename).read_text("utf-8"))
+            self.assertEqual(data["profile_id"], profile_id)
+
     def test_catalogs_activate_no_rule(self):
         al = json.loads((PACK / "UNIFIED_NON_DUPLICATED_ALERTS_CATALOG_51_PROFILES_20261130_v1.json").read_text("utf-8"))
         self.assertIs(al["new_rule_activations_authorized"], False)
