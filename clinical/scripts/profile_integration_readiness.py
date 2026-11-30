@@ -197,15 +197,16 @@ def detect_defects(profile):
     return found
 
 
-def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5):
+def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5, files=None):
     prep = prep or _json(PREP_V5)
+    files = files or CANDIDATE_FILES_V5
     registry_ids = registry_ids if registry_ids is not None else _ids(_json(REGISTRY), set())
     entries = {item["profile_id"]: item for item in prep["profiles"]}
     from discharge_templates import registry as discharge_registry
     from intl03_layers import derive
     known_templates = {t["template_id"] for t in discharge_registry()["templates"]}
     report = []
-    for profile_id, filename in CANDIDATE_FILES_V5:
+    for profile_id, filename in files:
         entry = entries.get(profile_id)
         if entry is None:
             report.append({"profile_id": profile_id, "structural_problems": ["MISSING_FROM_PREP"], "material_blockers": [],
@@ -236,7 +237,7 @@ def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5):
         wanted = [t.strip() for t in str(profile.get("discharge_template_id", "")).split("+") if t.strip().startswith("disch-")]
         blockers = [UNIVERSAL_BLOCKER] + detect_defects(profile) + ["OWNER_DECISION_PENDING:" + d for d in entry.get("owner_questions_pending", [])]
         derived = derive(profile)
-        decision_issues = decision_field_issues(profile, entry.get("owner_questions_pending", []))
+        decision_issues = decision_field_issues(profile, entry.get("owner_questions_pending", []), entry.get("owner_decisions_confirmed_incorporated", []))
         report.append({"profile_id": profile_id, "file": filename, "structural_problems": problems, "decision_field_issues": decision_issues,
                        "file_name_version_vs_declared": (filename.rsplit("_", 1)[-1][:-5], declared),
                        "intl03_core_pending": derived["core_pending"], "material_blockers": blockers,
@@ -248,11 +249,12 @@ def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5):
 
 
 PENDING_FOUR = ("DEC-SSTI-ABSCESS-ABX-01", "DEC-ASTHMA-MGSO4-OFFLABEL-01", "DEC-RENAL-TAMSULOSIN-OFFLABEL-01", "DEC-SYNCOPE-BRADY-THRESHOLD-01")
+LOCKED_ELEVEN_EXTRA = ("DEC-SSTI-ABSCESS-ABX-01", "DEC-ASTHMA-MGSO4-OFFLABEL-01", "DEC-RENAL-TAMSULOSIN-OFFLABEL-01", "DEC-SYNCOPE-BRADY-THRESHOLD-01")
 LOCKED_SEVEN = ("DEC-ENOX-STEMI-75-RENAL-01", "DEC-CAP-DURATION-ATS2025-01", "DEC-PED-CROUP-DEXA-01", "DEC-COLCHICINE-EU-US-01",
                 "DEC-PED-CROUP-ADR-NEB-01", "DEC-CAP-LEVO-EU-US-01", "DEC-STEMI-TNK-HALFDOSE-75-01")
 
 
-def decision_field_issues(profile, expected_pending):
+def decision_field_issues(profile, expected_pending, confirmed_incorporated=()):
     """Inconsistencies between the decision fields of one profile and the decisions the owner dossier says are pending for it.
 
     The authority is the dossier (owner_questions_proposed): the profile files are kept byte for byte, so the disagreement is
@@ -265,16 +267,35 @@ def decision_field_issues(profile, expected_pending):
     expected = set(expected_pending)
     if declared != expected:
         issues.append("PENDING_FIELD_DIFFERS_FROM_DOSSIER:" + ",".join(sorted(declared ^ expected)))
-    if mentioned - expected - declared:
-        issues.append("PENDING_DECISION_MENTIONED_BUT_NOT_THIS_PROFILE'S:" + ",".join(sorted(mentioned - expected - declared)))
+    stray = mentioned - expected - declared - set(confirmed_incorporated)
+    if stray:
+        issues.append("PENDING_DECISION_MENTIONED_BUT_NOT_THIS_PROFILE'S:" + ",".join(sorted(stray)))
     if expected and profile.get("new_material_decisions_required") == []:
         issues.append("NEW_MATERIAL_DECISIONS_FIELD_EMPTY_WHILE_DECISION_PENDING")
     gates_text = " ".join(profile.get("remaining_external_gates", []))
     for decision in expected:
         if decision not in gates_text:
             issues.append("REMAINING_GATES_DO_NOT_MENTION:" + decision)
+    incorporated = {item.get("decision_id") for item in profile.get("owner_decisions_incorporated_locked", [])}
+    for decision in confirmed_incorporated:
+        if decision not in incorporated:
+            issues.append("CONFIRMED_DECISION_NOT_INCORPORATED:" + decision)
     open_fields = list(profile.get("pending_owner_medical_decisions", [])) + list(profile.get("new_material_decisions_required") or [])
-    for locked in LOCKED_SEVEN:
+    for locked in LOCKED_SEVEN + (LOCKED_ELEVEN_EXTRA if confirmed_incorporated else ()):
         if any(locked in str(item) for item in open_fields):
             issues.append("LOCKED_DECISION_LISTED_AS_OPEN:" + locked)
     return issues
+
+
+# ---- v6: the four owner decisions of 2026-11-30 are confirmed and incorporated by the four updated profiles ----
+CANDIDATES_V6 = ROOT / "references/profile-candidates-v6"
+PREP_V6 = ROOT / "references/profile-adjudication-prep-20261130-v6.json"
+CANDIDATE_FILES_V6 = tuple((pid, {"tx-acute-asthma-exacerbation-adult": "profile_admission_ready_tx_acute_asthma_adult_v3.json",
+                                  "tx-renal-colic-and-uti-adult": "profile_admission_ready_tx_renal_colic_uti_adult_v5.json",
+                                  "tx-ssti-cellulitis-abscess-adult": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v4.json",
+                                  "tx-syncope-ed-adult": "profile_admission_ready_tx_syncope_ed_adult_v4.json"}.get(pid, name))
+                           for pid, name in CANDIDATE_FILES_V5)
+
+
+def assess_v6(prep=None, registry_ids=None, directory=CANDIDATES_V6):
+    return assess_v5(prep=prep or _json(PREP_V6), registry_ids=registry_ids, directory=directory, files=CANDIDATE_FILES_V6)

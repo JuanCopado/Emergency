@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from alert_taxonomy import kinds_for_category
-from profile_integration_readiness import CANDIDATES_V5, CANDIDATE_FILES_V5
+from profile_integration_readiness import CANDIDATES_V5, CANDIDATE_FILES_V5, CANDIDATES_V6, CANDIDATE_FILES_V6
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "references/closure-pack-20261130"
@@ -20,7 +20,7 @@ def _json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def discharge_matrix_report():
+def discharge_matrix_report(directory=CANDIDATES_V5, files=CANDIDATE_FILES_V5):
     matrix = _json(PACK / "individualized_discharge_matrix_11_profiles_v1.json")
     problems = []
     inv = matrix["global_invariants"]
@@ -29,15 +29,15 @@ def discharge_matrix_report():
     if matrix.get("runtime_allowed_in_pr152") is not False:
         problems.append("RUNTIME_FLAG_NOT_FALSE")
     rows = {row["profile_id"]: row for row in matrix["profiles"]}
-    expected = {pid for pid, _ in CANDIDATE_FILES_V5}
+    expected = {pid for pid, _ in files}
     if set(rows) != expected:
         problems.append("PROFILE_SET_MISMATCH")
     per_profile = []
-    for pid, filename in CANDIDATE_FILES_V5:
+    for pid, filename in files:
         row = rows.get(pid)
         if row is None:
             continue
-        profile = _json(CANDIDATES_V5 / filename)
+        profile = _json(Path(directory) / filename)
         item = {"profile_id": pid, "outpatient": row["direct_ed_discharge_allowed"], "problems": []}
         if row.get("profile_file") != filename:
             item["problems"].append("MATRIX_POINTS_TO_ANOTHER_PROFILE_VERSION")
@@ -61,8 +61,8 @@ def discharge_matrix_report():
     return {"problems": problems, "profiles": per_profile, "outpatient": outpatient, "inpatient_only": len(rows) - outpatient}
 
 
-def alerts_closure_report():
-    closure = _json(PACK / "coexistence_and_alerts_primary_evidence_closure_v4.json")
+def alerts_closure_report(closure_file="coexistence_and_alerts_primary_evidence_closure_v4.json"):
+    closure = _json(PACK / closure_file)
     problems = []
     if closure.get("runtime_allowed_in_pr152") is not False or closure.get("new_rule_activations_authorized") != 0:
         problems.append("ACTIVATION_AUTHORIZED")

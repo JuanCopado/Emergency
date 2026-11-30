@@ -1,4 +1,4 @@
-"""The 34 test cases of the latest PE, syncope and SSTI candidates, executed against review-only evaluators."""
+"""The 37 test cases of the latest PE, syncope and SSTI candidates, executed against review-only evaluators."""
 import json
 import re
 import sys
@@ -9,13 +9,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import intl_profile_case_resolvers as r
 
-V5 = ROOT / "references/profile-candidates-v5"
+V6 = ROOT / "references/profile-candidates-v6"
 FILES = {
-    "syncope": "profile_admission_ready_tx_syncope_ed_adult_v3.json",
+    "syncope": "profile_admission_ready_tx_syncope_ed_adult_v4.json",
     "pe": "profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v4.json",
-    "ssti": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v3.json",
+    "ssti": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v4.json",
 }
-CASES = {kind: {c["case_id"]: c["input"] for c in json.loads((V5 / name).read_text(encoding="utf-8"))["test_cases"]}
+CASES = {kind: {c["case_id"]: c["input"] for c in json.loads((V6 / name).read_text(encoding="utf-8"))["test_cases"]}
          for kind, name in FILES.items()}
 EVALUATE = {"syncope": r.evaluate_syncope, "pe": r.evaluate_pe, "ssti": r.evaluate_ssti}
 
@@ -25,8 +25,8 @@ def run(kind, case_id, **override):
 
 
 class Inventory(unittest.TestCase):
-    def test_exactly_34_cases_and_every_one_evaluates(self):
-        self.assertEqual({k: len(v) for k, v in CASES.items()}, {"syncope": 11, "pe": 12, "ssti": 11})
+    def test_exactly_37_cases_and_every_one_evaluates(self):
+        self.assertEqual({k: len(v) for k, v in CASES.items()}, {"syncope": 13, "pe": 12, "ssti": 12})
         for kind, cases in CASES.items():
             for case_id in cases:
                 result = run(kind, case_id)
@@ -83,17 +83,27 @@ class Syncope(unittest.TestCase):
         self.assertIn("QT_CONVERTED_MS_TO_S", out["codes"])
         self.assertEqual(run("syncope", "SYNC-BND-04", qt_input_unit="min")["status"], "not_evaluable")
 
-    def test_intl_01_bradycardia_45_leaves_the_owner_decision_open_and_blocks_direct_discharge(self):
+    def test_intl_01_bradycardia_45_blocks_direct_discharge_and_asks_for_telemetry(self):
         out = run("syncope", "SYNC-INTL-01")
-        self.assertIn("BRADYCARDIA_40_49_OWNER_DECISION_PENDING", out["codes"])
+        self.assertIn("ESC2018_MINOR_BRADYCARDIA_40_49_DIRECT_DISCHARGE_BLOCKED", out["codes"])
         self.assertIn("DISCHARGE", out["blocks"])
-        self.assertIs(out["athlete_exemption_applied"], False)  # athlete_trained is False here, and no exemption exists until decided
+        self.assertTrue(out["telemetry_required"])  # arrhythmic history suggestive
+        self.assertIs(out["exemption_available"], False)  # not an athlete
         self.assertEqual(out["driving_rules_jurisdiction"], "US")
         self.assertNotIn("ES_LEGAL_DRIVING_ALERT_PRA_375_2018", out["codes"])
-        # an athlete flag never creates the exemption on its own while the decision is pending
-        self.assertIs(run("syncope", "SYNC-INTL-01", athlete_trained=True)["athlete_exemption_applied"], False)
-        self.assertIn("BRADYCARDIA_BELOW_40_HARD_BLOCK", run("syncope", "SYNC-INTL-01", hr_bpm=39)["codes"])
-        self.assertNotIn("BRADYCARDIA_40_49_OWNER_DECISION_PENDING", run("syncope", "SYNC-INTL-01", hr_bpm=39)["codes"])
+
+    def test_dec_01_below_40_is_a_hard_block_even_for_a_trained_athlete(self):
+        out = run("syncope", "SYNC-DEC-01")
+        self.assertIn("ESC2018_MAJOR_BRADYCARDIA_HARD_BLOCK", out["codes"])
+        self.assertIn("DISCHARGE", out["blocks"])
+        self.assertIs(out["exemption_available"], False)
+
+    def test_dec_02_athlete_with_unequivocal_vasovagal_gets_an_available_not_applied_exemption(self):
+        out = run("syncope", "SYNC-DEC-02")
+        self.assertIn("DISCHARGE", out["blocks"])
+        self.assertIs(out["exemption_available"], True)
+        self.assertIn("MOTIVATED_CLINICIAN_EXEMPTION_AVAILABLE_NOT_APPLIED", out["codes"])
+        self.assertIn("DISCHARGE", out["blocks"])  # direct discharge stays blocked: the clinician decides
 
     def test_capability_routine_head_ct_and_broad_labs_are_blocked_for_a_normal_ecg(self):
         out = r.evaluate_syncope({"selected_jurisdiction": "US", "ecg_done": True, "ecg_normal": True, "head_trauma": False,
@@ -165,11 +175,16 @@ class Ssti(unittest.TestCase):
     def test_pos_01_mild_cellulitis(self):
         self.assertEqual(run("ssti", "SSTI-POS-01")["stratum"], "mild_nonpurulent_outpatient")
 
-    def test_pos_02_simple_abscess_keeps_the_antibiotic_question_open(self):
+    def test_pos_02_simple_abscess_follows_the_confirmed_decision_not_routine_antibiotic(self):
         out = run("ssti", "SSTI-POS-02")
         self.assertIn("INCISION_AND_DRAINAGE_MAIN_TREATMENT", out["codes"])
-        self.assertIn("ANTIBIOTIC_AFTER_DRAINAGE_OWNER_DECISION_REQUIRED", out["codes"])
-        self.assertEqual(out["antibiotic_after_drainage"], "not_routine__shared_decision_state_pending_owner_adjudication")
+        self.assertIn("ANTIBIOTIC_AFTER_DRAINAGE_NOT_ROUTINE_CONDITIONAL", out["codes"])
+        self.assertEqual(out["antibiotic_after_drainage"], "omit_by_default_or_conditional_shared_decision")
+
+    def test_dec_01_cephalosporin_as_adjunct_is_blocked(self):
+        out = run("ssti", "SSTI-DEC-01")
+        self.assertIn("CEPHALOSPORIN_NEVER_AS_ADJUNCT", out["codes"])
+        self.assertIn("DRUG:cephalexin", out["blocks"])
 
     def test_neg_01_necrotizing_flags_override_a_low_lrinec(self):
         out = run("ssti", "SSTI-NEG-01")
@@ -208,7 +223,7 @@ class Ssti(unittest.TestCase):
         out = run("ssti", "SSTI-INTL-01")
         self.assertIn("DRUG:flucloxacillin", out["blocks"])
         self.assertIs(out["extrapolated_from_pt_rcm"], False)
-        self.assertIn("ANTIBIOTIC_AFTER_DRAINAGE_OWNER_DECISION_REQUIRED", out["codes"])
+        self.assertIn("ANTIBIOTIC_AFTER_DRAINAGE_NOT_ROUTINE_CONDITIONAL", out["codes"])
 
     def test_capability_periorbital_prefers_amoxicillin_clavulanate_and_specialist(self):
         out = r.evaluate_ssti({"selected_jurisdiction": "ES", "location": "periorbital_or_nasal"})
@@ -218,7 +233,7 @@ class Ssti(unittest.TestCase):
 class Isolation(unittest.TestCase):
     def test_no_runtime_script_imports_the_evaluators(self):
         for path in (ROOT / "scripts").glob("*.py"):
-            if path.name not in ("intl_profile_case_resolvers.py", "closure_review.py"):  # closure_review is review-only too
+            if path.name not in ("intl_profile_case_resolvers.py", "closure_review.py"):  # closure_review is review-only too (it also imports the owner-decision resolvers)
                 self.assertNotIn("intl_profile_case_resolvers", path.read_text(encoding="utf-8"), path.name)
         for path in (ROOT.parent / "tools").rglob("*.py"):
             self.assertNotIn("intl_profile_case_resolvers", path.read_text(encoding="utf-8"), str(path))

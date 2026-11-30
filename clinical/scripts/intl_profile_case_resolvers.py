@@ -118,13 +118,19 @@ def evaluate_syncope(inp):
     conf15 = (qtc is not None and qtc > 0.470) or (inp.get("hr_bpm") is not None and inp["hr_bpm"] < 50) \
         or inp.get("rhythm") == "atrial_fibrillation"
     hr = inp.get("hr_bpm")
-    if hr is not None and 40 <= hr < 50:
-        # The 40-49 bpm band is the open owner decision DEC-SYNCOPE-BRADY-THRESHOLD-01: direct discharge stays blocked (CONF-15 as
-        # written in the candidate) and no athlete or arrhythmic-history exemption is applied until the owner decides.
-        codes.append("BRADYCARDIA_40_49_OWNER_DECISION_PENDING")
-        out["athlete_exemption_applied"] = False
-    if hr is not None and hr < 40:
-        codes.append("BRADYCARDIA_BELOW_40_HARD_BLOCK")
+    if hr is not None and hr < 50:
+        # Confirmed owner decision DEC-SYNCOPE-BRADY-THRESHOLD-01 (option A): stratified bradycardia rule.
+        from owner_decision_resolvers_20261130 import syncope_bradycardia
+        brady = syncope_bradycardia(hr, arrhythmic_history_suggestive=bool(inp.get("arrhythmic_history")), av_nodal_blocker=bool(inp.get("av_nodal_blocker")),
+                                    athlete_trained=bool(inp.get("athlete_trained")), unequivocal_vasovagal=bool(inp.get("typical_vasovagal")),
+                                    ecg_conduction_normal=bool(inp.get("ecg_normal")))
+        codes += brady["codes"]
+        out["bradycardia"] = brady
+        out["exemption_available"] = bool(brady.get("clinician_exemption_available", False))
+        if brady["direct_discharge_blocked"]:
+            blocks.append("DISCHARGE")
+        if brady["telemetry_required"]:
+            out["telemetry_required"] = True
     if conf15:
         codes.append("CONF-15")
         blocks += ["DISCHARGE", "QT_PROLONGING_DRUG", "AV_NODAL_BLOCKER_WITHOUT_ECG_DIAGNOSIS"]
@@ -278,8 +284,11 @@ def evaluate_ssti(inp):
         codes += ["MARK_ERYTHEMA_BORDER", "ORAL_ANTI_STREPTOCOCCAL_MSSA_5_DAYS", "REVIEW_48H"]
     if inp.get("type") == "simple_fluctuant_abscess":
         out["stratum"] = "simple_abscess"
-        codes += ["INCISION_AND_DRAINAGE_MAIN_TREATMENT", "ANTIBIOTIC_AFTER_DRAINAGE_OWNER_DECISION_REQUIRED"]
-        out["antibiotic_after_drainage"] = "not_routine__shared_decision_state_pending_owner_adjudication"
+        codes += ["INCISION_AND_DRAINAGE_MAIN_TREATMENT", "ANTIBIOTIC_AFTER_DRAINAGE_NOT_ROUTINE_CONDITIONAL"]  # DEC-SSTI-ABSCESS-ABX-01, option A
+        out["antibiotic_after_drainage"] = "omit_by_default_or_conditional_shared_decision"
+        if str(inp.get("proposed_drug", "")).startswith(("cef", "ceph")):
+            codes.append("CEPHALOSPORIN_NEVER_AS_ADJUNCT")
+            blocks.append("DRUG:" + inp["proposed_drug"])
     if inp.get("selected_jurisdiction") == "US":
         blocks.append("DRUG:flucloxacillin")
         codes.append("US_ADAPTER_FLUCLOXACILLIN_NOT_MARKETED")

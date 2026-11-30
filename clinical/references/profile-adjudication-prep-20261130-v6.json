@@ -1,0 +1,147 @@
+{
+ "schema_version": "1.0",
+ "recorded_on": "2026-11-30",
+ "status": "REVIEW_ONLY_NOT_ADMITTED",
+ "runtime_enabled": false,
+ "clinical_status": "CLINICALLY_PENDING",
+ "release_status": "NO_GO_CLINICAL_RELEASE",
+ "packs": [
+  "EMERGENCY_CIERRE_CIENTIFICO_OPERATIVO_7bb4924a_20261130.zip",
+  "EMERGENCY_11_DECISIONS_LOCKED_7bb4924a_20261130_v2.zip"
+ ],
+ "supersedes": "profile-adjudication-prep-20261130-v5.json",
+ "blockers_policy": "Los bloqueos materiales se calculan en profile_integration_readiness.assess_v5 a partir del contenido de cada perfil (detectores) más las decisiones del propietario pendientes; no se escriben a mano.",
+ "profiles": [
+  {
+   "profile_id": "tx-acute-asthma-exacerbation-adult",
+   "file": "profile_admission_ready_tx_acute_asthma_adult_v3.json",
+   "sha256": "711d11066b0c3f36c419805abc8cea50a1a0676bb7a4b1a5a94d18a9970662e8",
+   "profile_version_declared": "v3",
+   "owner_decisions_confirmed_incorporated": [
+    "DEC-ASTHMA-MGSO4-OFFLABEL-01"
+   ],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-atrial-fibrillation-rvr-adult",
+   "file": "profile_admission_ready_tx_atrial_fibrillation_rvr_adult_v3.json",
+   "sha256": "4b51c4183abae8490db527015b185d070caeb0bcc882807344d11353b723a0a5",
+   "profile_version_declared": "v3",
+   "owner_decisions_confirmed_incorporated": [],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-cap-adult",
+   "file": "profile_admission_ready_tx_cap_adult_v4.json",
+   "sha256": "2ca650716ebeb5223e1696dbb05e3360a800b301cd27dbe3b3215cba71ce835c",
+   "profile_version_declared": "v4",
+   "owner_decisions_confirmed_incorporated": [],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-copd-exacerbation-adult",
+   "file": "profile_admission_ready_tx_copd_exacerbation_adult_v2.json",
+   "sha256": "3ab27045e6ddd432169e3c13702682a3d94cc88005747570f6f592d92a8b657f",
+   "profile_version_declared": "v2",
+   "owner_decisions_confirmed_incorporated": [],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-eap-acute-pulmonary-edema-adult",
+   "file": "profile_admission_ready_tx_eap_adult_v3.json",
+   "sha256": "a4310bdbe1ce9b7bdfedbd78e5aa1002779273e1eb3b61210a183e1181ef5820",
+   "profile_version_declared": "v3",
+   "owner_decisions_confirmed_incorporated": [],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-pediatric-croup",
+   "file": "profile_admission_ready_tx_pediatric_croup_v3.json",
+   "sha256": "fe5747443974145b03bb70f11bbd09121de71fbe1c26453e015501e341796b65",
+   "profile_version_declared": "v3",
+   "owner_decisions_confirmed_incorporated": [],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-pulmonary-embolism-dvt-adult",
+   "file": "profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v4.json",
+   "sha256": "206a3841a59d24161cd9cdcde4c121fa390cb9ff3b54986a24ccf25b73a0e4fd",
+   "profile_version_declared": "v3",
+   "owner_decisions_confirmed_incorporated": [],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-renal-colic-and-uti-adult",
+   "file": "profile_admission_ready_tx_renal_colic_uti_adult_v5.json",
+   "sha256": "181bfb0fccca64f18cbd5a9033bd6348e2024a225753d9032323f0988888c039",
+   "profile_version_declared": "v5",
+   "owner_decisions_confirmed_incorporated": [
+    "DEC-RENAL-TAMSULOSIN-OFFLABEL-01"
+   ],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-ssti-cellulitis-abscess-adult",
+   "file": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v4.json",
+   "sha256": "5d9af9398be00c81529d3691d718d052b8ed86a0a08cdd6df126b0222500daaf",
+   "profile_version_declared": "v4",
+   "owner_decisions_confirmed_incorporated": [
+    "DEC-SSTI-ABSCESS-ABX-01"
+   ],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-stemi-acute-phase-adult",
+   "file": "profile_admission_ready_tx_stemi_adult_v4.json",
+   "sha256": "c7990f0547c27ba7df72c8103afc89ce299d3aaf92fcceffc68478530abfc1a2",
+   "profile_version_declared": "v4",
+   "owner_decisions_confirmed_incorporated": [],
+   "ready_for_activation": false
+  },
+  {
+   "profile_id": "tx-syncope-ed-adult",
+   "file": "profile_admission_ready_tx_syncope_ed_adult_v4.json",
+   "sha256": "138cef5d1b1edb1903031aaa3604f49383cd9d38ba330519bb65762e79a7d64f",
+   "profile_version_declared": "v4",
+   "owner_decisions_confirmed_incorporated": [
+    "DEC-SYNCOPE-BRADY-THRESHOLD-01"
+   ],
+   "ready_for_activation": false
+  }
+ ],
+ "owner_decisions_confirmed_20261130": [
+  {
+   "id": "DEC-SSTI-ABSCESS-ABX-01",
+   "profile_id": "tx-ssti-cellulitis-abscess-adult",
+   "approved_option": "OPTION_A_RECOMMENDED",
+   "source": "closure-pack-20261130/owner_11_decisions_locked_7bb4924a_20261130_v2.json",
+   "provenance_note": "Confirmación consignada en el fichero aportado por el propietario (Gemini, 2026-11-30T11:44Z): «si A las recomendadas». La sesión no vio el mensaje literal."
+  },
+  {
+   "id": "DEC-ASTHMA-MGSO4-OFFLABEL-01",
+   "profile_id": "tx-acute-asthma-exacerbation-adult",
+   "approved_option": "OPTION_A_RECOMMENDED",
+   "source": "closure-pack-20261130/owner_11_decisions_locked_7bb4924a_20261130_v2.json",
+   "provenance_note": "Confirmación consignada en el fichero aportado por el propietario (Gemini, 2026-11-30T11:44Z): «si A las recomendadas». La sesión no vio el mensaje literal."
+  },
+  {
+   "id": "DEC-RENAL-TAMSULOSIN-OFFLABEL-01",
+   "profile_id": "tx-renal-colic-and-uti-adult",
+   "approved_option": "OPTION_A_RECOMMENDED",
+   "source": "closure-pack-20261130/owner_11_decisions_locked_7bb4924a_20261130_v2.json",
+   "provenance_note": "Confirmación consignada en el fichero aportado por el propietario (Gemini, 2026-11-30T11:44Z): «si A las recomendadas». La sesión no vio el mensaje literal."
+  },
+  {
+   "id": "DEC-SYNCOPE-BRADY-THRESHOLD-01",
+   "profile_id": "tx-syncope-ed-adult",
+   "approved_option": "OPTION_A_RECOMMENDED",
+   "source": "closure-pack-20261130/owner_11_decisions_locked_7bb4924a_20261130_v2.json",
+   "provenance_note": "Confirmación consignada en el fichero aportado por el propietario (Gemini, 2026-11-30T11:44Z): «si A las recomendadas». La sesión no vio el mensaje literal."
+  }
+ ],
+ "owner_questions_proposed": [],
+ "not_changed": {
+  "owner_decisions_locked_total": 11,
+  "pt_rcm_decisions": "registradas y confirmadas por el propietario; sin cambios"
+ }
+}
