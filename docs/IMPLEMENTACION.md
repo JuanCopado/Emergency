@@ -1,5 +1,9 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Entrega Gemini «4 discrepancias v4» y ampliación del recorrido · 30/11/2026
+- Paquete 08:05 UTC (JSON + 5 ficheros): trae versiones antiguas (NAC v3, cólico v2, FA v2, registro v2, 7 decisiones v2). No se importa: las cuatro correcciones ya están en NAC v4, cólico v5, FA v3 y en el resolvedor de levofloxacino (`< 10 mL/min` → 125 mg/24 h en ambas pautas). Verificado y blindado con `tests/test_gemini_v4_discrepancies.py` (casos CAP-BND-02/03/04 reproducidos); las 7 decisiones coinciden con las ya consignadas, sin abiertas.
+- Recorrido de revisión ampliado a los resolvedores de decisiones aprobadas: TNK ≥75 años (mitad de dosis con discrepancia de ficha), estrato de enoxaparina, levofloxacino, adrenalina nebulizada en crup grave y colchicina (el bloqueo PT aprobado se mantiene: sin pauta portuguesa). Aislamiento actualizado (herramienta de revisión, ninguna ruta la llama).
+
 ## Carpeta oficial de intercambio · 30/11/2026
 - Ruta oficial registrada en `CLAUDE.md` y `AGENTS.md`: https://drive.google.com/drive/folders/1DUeujW5m2tVRiJxzg4mk1I4mOyAy86ah . Entorno científico para Gemini (commit `3fe067f`, 113 ficheros con manifiesto SHA-256): https://drive.google.com/file/d/1YSJiuAa5ykSGX7_nhhUhFQPP3uCiCIKK/view?usp=drivesdk (ZIP SHA-256 `9e43b799…a578d1`).
 
