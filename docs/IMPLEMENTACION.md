@@ -1,5 +1,9 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Corrección técnica: 19 errores de gasometría · 30/11/2026
+- Causa raíz: no eran regresiones clínicas. En local faltaban `BG_OCR_MODEL`, `NODE_PATH` y `BG_TEST_FONT` (la CI los fija); el modelo OCR verificado (SHA-256 fijado en `tools/blood-gas-ocr/MODEL.json`) y `node_modules` ya estaban en el repositorio.
+- Corrección: `clinical/tests/bg_env.py` apunta una ejecución local no configurada a esos ficheros solo si el hash coincide; el código de producto sigue sin modelo → falla cerrado. Ninguna fórmula ni prueba relajada. Resultado: 81/81 pruebas de gasometría OK (3 omitidas).
+
 ## Entrega Gemini P0 cierre + P1 lote 1 · 30/11/2026
 - 16/16 hashes del manifiesto verificados e incorporados: 8 perfiles v5, matriz de alta, prep v6, dossiers, intl06 residual y P1 lote 1. Validadores reales: 11/11 perfiles sin problema estructural, ninguno listo. Mis correcciones P0 previas quedan subsumidas (sin duplicar); se conservan mis tests, adaptados.
 - Nuevos detectores sobre lo que sigue sin fuente: `CAP_ORAL_INTAKE_CRITERION_UNVERIFIED`, `WELLENS_URGENT_ANGIOGRAPHY_CLAIM_UNVERIFIED`.
