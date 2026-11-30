@@ -478,9 +478,9 @@
           "url": "https://medikamio.com/pt-pt/medicamentos/furadantina-mc/pil"
         }
       ],
-      "condition": "nitrofurantoin_proposed AND (crcl_cockcroft_gault_ml_min < 45 [ES CIMA 34388] OR suspected_pyelonephritis == true OR duration_days > 7 OR sex == 'male' [CIMA 34388] OR pregnancy_term_last_2w == true OR g6pd_deficiency == true OR acute_porphyria == true OR age_months < 3)",
+      "condition": "nitrofurantoin_proposed AND (crcl_cockcroft_gault_ml_min < 45 [ES CIMA 34388] OR (jurisdiction == 'PT' AND egfr_ml_min < 45) [RCM PT Furadantina MC §4.3, DEC-PT-RCM-02] OR suspected_pyelonephritis == true OR duration_days > 7 OR sex == 'male' [CIMA 34388] OR pregnancy_term_last_2w == true OR g6pd_deficiency == true OR acute_porphyria == true OR age_months < 3)",
       "exceptions": [
-        "CIMA 34388 admite ClCr 30–44 mL/min solo de forma excepcional en multirresistentes bajo valoración experta; en PT el corte numérico exacto del RCM entre 30 y 45 mL/min queda `not_evaluable` hasta lectura en Infomed."
+        "CIMA 34388 admite ClCr 30–44 mL/min solo de forma excepcional en multirresistentes bajo valoración experta; en PT el RCM de Furadantina MC (Infomed, rev. 09-2025) §4.3 contraindica eGFR < 45 mL/min: contraindicación dura (DEC-PT-RCM-02: SÍ; 45,0 no dispara, 44,9 sí), sin excepción 30–44."
       ],
       "missing_data_policy": "CrCl o fiebre/sospecha pielonefritis desconocidos -> `not_evaluable`.",
       "repository_location": {

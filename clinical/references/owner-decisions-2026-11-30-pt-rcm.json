@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "recorded_on": "2026-11-30",
+  "decision_source": "Respuestas SÍ explícitas del propietario (Dr. Juan Copado Ceballos) en la sesión del 30/11/2026, a cuatro preguntas SÍ/NO preparadas sobre los RCM portugueses leídos de Infomed (docs/coordination/pt-rcm-resgate-20261129, verificación en VERIFICACION_CLAUDE_20261130.md).",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed_in_pr152": false,
+  "do_not_ask_again": [
+    "DEC-PT-RCM-01",
+    "DEC-PT-RCM-02",
+    "DEC-PT-RCM-03",
+    "DEC-PT-RCM-04"
+  ],
+  "decisions": [
+    {
+      "decision_id": "DEC-PT-RCM-01",
+      "response": "SÍ",
+      "question": "Actilyse (alteplasa) en Portugal: el RCM PT (rev. 24/06/2026, 24 páginas) no menciona la gentamicina. ¿Se quita el estado not_evaluable de Actilyse PT en ALR-ALLERGY-GENTAMICIN-METALYSE-ONLY, de modo que la alerta de alergia a gentamicina aplique solo a Metalyse (tenecteplasa)?",
+      "applies_to": "clinical/references/safety-alert-rules-v4.json#ALR-ALLERGY-GENTAMICIN-METALYSE-ONLY",
+      "source": "docs/coordination/pt-rcm-resgate-20261129/sources/actilyse_10_20_50mg_rcm.pdf (SHA-256 44423f4b1ff928566eb9346d480636f4206c0034bde3b068cbaf43a9a6e096ec), 0 menciones de gentamicina"
+    },
+    {
+      "decision_id": "DEC-PT-RCM-02",
+      "response": "SÍ",
+      "question": "Furadantina MC 100 mg en Portugal: el RCM PT §4.3 (rev. 09-2025) contraindica 'eGFR inferior a 45 ml/min'. ¿Se aplica contraindicación dura con eGFR < 45 mL/min (45,0 no dispara; 44,9 sí), en lugar del estado not_evaluable actual entre 30 y 45?",
+      "applies_to": "clinical/references/resolved-references-registry-20261129.json#CONTRA-NITROFURANTOIN-RENAL-PYELO-TERM",
+      "source": "docs/coordination/pt-rcm-resgate-20261129/sources/furadantina_mc_100mg_rcm.pdf (SHA-256 1ce7539c4ef6fa1aaf54c592e5c0ead32e0c4e98dabf53e935cb0a27e30dd5e5), §4.3"
+    },
+    {
+      "decision_id": "DEC-PT-RCM-03",
+      "response": "SÍ",
+      "question": "Colchicine 1 mg (Jaba Recordati) en Portugal: el RCM PT (aprobado 30-09-2022) contraindica 'insuficiência renal grave' sin cifra, y en §4.2 reduce a la mitad con ClCr < 50 y propone alternativa con ClCr < 10. ¿Se aplica bloqueo duro con ClCr < 30 mL/min (Cockcroft-Gault), armonizado con CIMA 78947, conservando además la reducción al 50 % entre 30 y 50?",
+      "applies_to": "clinical/scripts/colchicine_gout_resolver.py (rama PT)",
+      "source": "docs/coordination/pt-rcm-resgate-20261129/sources/colchicine_1mg_jaba_recordati_medid_2073_rcm.pdf (SHA-256 f2d95246775fe25bb66b5651415d930ff7330093ded9e2edb46b456ca9613e9c), §4.2 y §4.3"
+    },
+    {
+      "decision_id": "DEC-PT-RCM-04",
+      "response": "SÍ",
+      "question": "Colchicina en Portugal: el RCM PT §4.4 conserva una frase histórica que aconseja asociar antidiarreicos ante diarrea, mientras que §4.2 y §4.8 indican reducir o suspender la colchicina. ¿Se fija que Emergency nunca recomiende antidiarreicos ante diarrea por colchicina y que indique reducir o suspender la colchicina?",
+      "applies_to": "clinical/scripts/colchicine_gout_resolver.py (rama PT)",
+      "source": "docs/coordination/pt-rcm-resgate-20261129/sources/colchicine_1mg_jaba_recordati_medid_2073_rcm.pdf, §4.2, §4.4 y §4.8"
+    }
+  ],
+  "not_decided": [
+    "Pauta de colchicina para Portugal (RCM PT §4.2): no forma parte de estas decisiones; el resolvedor no devuelve pauta PT.",
+    "Resto de bloqueos del RCM PT de colchicina (macrólidos salvo espiramicina, pristinamicina, intolerancias por lactosa y sacarosa) y armonización con los demás guardas de CIMA 78947 en Portugal.",
+    "RCM de Gtn (Pfizer, AIM 2585081): no descargado de Infomed; sin verificar."
+  ]
+}

@@ -84,7 +84,8 @@
       "audit_disposition": "SPLIT_ACTILYSE_CLAIM_RETRACTED",
       "sources": [
         "TNK (Metalyse CIMA 00169005 §4.3, §4.4)",
-        "ALT (Actilyse CIMA 59494 §4.3, §4.4 — sin mención a gentamicina)"
+        "ALT (Actilyse CIMA 59494 §4.3, §4.4 — sin mención a gentamicina)",
+        "ALT PT (Actilyse 10/20/50 mg, RCM Infomed rev. 24/06/2026 — 0 menciones de gentamicina; DEC-PT-RCM-01: SÍ, no not_evaluable en Portugal)"
       ],
       "required_facts": [
         "lytic_exact_product",
