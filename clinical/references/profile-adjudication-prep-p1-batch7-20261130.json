@@ -1,19 +1,19 @@
 {
   "schema": "emergency.p1-batch7-profile-adjudication-prep.pr157.v1",
-  "generated_utc": "2026-11-30T21:38:00Z",
+  "generated_utc": "2026-11-30T21:55:00Z",
   "pr_reference": "PR157 (incremental Gemini delivery — P1 Batch 7: profiles 36 to 39)",
   "status": "REVIEW_ONLY_NOT_ADMITTED",
   "runtime_enabled": false,
   "clinical_status": "CLINICALLY_PENDING",
   "release_status": "NO_GO_CLINICAL_RELEASE",
   "last_checked_modified": false,
-  "self_review_disclosure": "Paquete P1 Lote 7 (neutropenia febril/SLT, gran quemado/inhalación, rabdomiólisis/hipercalcemia maligna y torsión testicular/RUA) elaborado por Gemini con fuentes primarias; NO constituye validación clínica independiente humana.",
+  "self_review_disclosure": "Paquete P1 Lote 7 (neutropenia febril/SLT, gran quemado/inhalación de humo, rabdomiólisis/hipercalcemia maligna y torsión testicular/retención urinaria aguda) elaborado por Gemini con fuentes primarias; NO constituye validación clínica independiente humana.",
   "profiles": [
     {
-      "profile_id": "tx-oncologic-emergencies-febrile-neutropenia-and-tls-adult",
-      "file": "profile_admission_ready_tx_oncologic_emergencies_febrile_neutropenia_and_tls_adult_v1.json",
-      "sha256": "9a1e5f7bc4b46d321abda3829fe8e24217eb51181c3759c0ed246e9cc55d663f",
-      "bytes": 19398,
+      "profile_id": "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult",
+      "file": "profile_admission_ready_tx_febrile_neutropenia_and_tumor_lysis_syndrome_adult_v1.json",
+      "sha256": "4536364865ec6ba62ad609fa7498b3fa6a3173d94705339d4e8351144da64d39",
+      "bytes": 20271,
       "profile_version_declared": "v1",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -29,10 +29,10 @@
       ]
     },
     {
-      "profile_id": "tx-major-burns-and-inhalation-injury-adult",
-      "file": "profile_admission_ready_tx_major_burns_and_inhalation_injury_adult_v1.json",
-      "sha256": "de6291904401166f502a591ef6e5cb9f855cd883463dce7807ffe45971d936bb",
-      "bytes": 16082,
+      "profile_id": "tx-major-burns-and-smoke-inhalation-adult",
+      "file": "profile_admission_ready_tx_major_burns_and_smoke_inhalation_adult_v1.json",
+      "sha256": "f13f09de9dbbfbd5172c0a27ff5fdb0dce72c8cff60ac24c3db20b3d5792a8b2",
+      "bytes": 16063,
       "profile_version_declared": "v1",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -40,16 +40,16 @@
       "intl06_remaining_findings": [],
       "test_cases_count": 7,
       "canonical_calculators_verified": [
+        "kdigo-aki",
         "map",
-        "news2",
-        "pao2-fio2"
+        "news2"
       ]
     },
     {
       "profile_id": "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult",
       "file": "profile_admission_ready_tx_rhabdomyolysis_and_hypercalcemia_of_malignancy_adult_v1.json",
-      "sha256": "8d3db1e00e7b258f5daa014e03277d5c8df6a176d4b94cb152c4eeb8fee40e61",
-      "bytes": 18381,
+      "sha256": "d48d97e895f76ea508e4d6d89e5bbffdbc6c22b6e049a21873e9f7a21683004a",
+      "bytes": 18888,
       "profile_version_declared": "v1",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -60,14 +60,15 @@
         "cockcroft-gault",
         "corrected-calcium",
         "kdigo-aki",
-        "news2"
+        "news2",
+        "qtc-fridericia"
       ]
     },
     {
-      "profile_id": "tx-urologic-emergencies-testicular-torsion-and-aur-adult",
-      "file": "profile_admission_ready_tx_urologic_emergencies_testicular_torsion_and_aur_adult_v1.json",
-      "sha256": "dafc3aa6b11dc9c28461a15657c6bc685f3cc79d19a5b341431010c5844790aa",
-      "bytes": 16984,
+      "profile_id": "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric",
+      "file": "profile_admission_ready_tx_testicular_torsion_and_acute_urinary_retention_adult_pediatric_v1.json",
+      "sha256": "4119c12512c0d892f08c33fd692ff8ab4f64afd7f47988be9d1697ac2fe0f0d8",
+      "bytes": 18162,
       "profile_version_declared": "v1",
       "owner_questions_pending": [],
       "ready_for_activation": false,

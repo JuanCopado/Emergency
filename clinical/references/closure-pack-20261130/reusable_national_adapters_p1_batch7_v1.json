@@ -1,6 +1,6 @@
 {
   "schema": "emergency.reusable-national-pharmacological-adapter-contracts.p1-batch7.v1",
-  "generated_utc": "2026-11-30T21:38:00Z",
+  "generated_utc": "2026-11-30T21:55:00Z",
   "pr_reference": "PR157 (P1 Batch 7 International Adaptation)",
   "clinical_status": "CLINICALLY_PENDING",
   "release_status": "NO_GO_CLINICAL_RELEASE",
@@ -15,7 +15,7 @@
     "cefepime_iv": {
       "ES": {
         "status": "VERIFIED_ES_PRODUCT_CONTRACT",
-        "product": "Cefepima Normon/Kabi 2 g IV (CIMA 78772/72751: 30 min, renal adjustment for neurotoxicity, ~68% HD)"
+        "product": "Cefepima Sala 2 g IV (CIMA 80919: ~30 min, 2 h 25 C / 24 h 2–8 C, renal neurotoxicity adjustment)"
       },
       "PT": {
         "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
@@ -28,64 +28,59 @@
     },
     "rasburicase_iv": {
       "ES": {
-        "status": "VERIFIED_ES_EMA_PRODUCT_CONTRACT",
-        "product": "Fasturtec 1,5 mg/mL (EMA centralized: 0,20 mg/kg/d 30 min, contra G6PD, ice sample)"
+        "status": "VERIFIED_EMA_CENTRALIZED_ES_CONTRACT",
+        "product": "Fasturtec 1,5 mg/mL (EMA centralized: 0,20 mg/kg/d over 30 min, do not shake, G6PD contraindicated)"
       },
       "PT": {
-        "status": "VERIFIED_PT_EMA_PRODUCT_CONTRACT",
+        "status": "VERIFIED_EMA_CENTRALIZED_PT_CONTRACT",
         "product": "Fasturtec 1,5 mg/mL (EMA centralized valid in PT)"
       },
       "US": {
         "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
-        "product": "Elitek 1.5 mg / 7.5 mg vials (FDA Boxed Warning G6PD)"
+        "product": "Elitek 0.2 mg/kg IV over 30 min (boxed warning G6PD)"
       }
     },
     "hydroxocobalamin_iv": {
       "ES": {
-        "status": "VERIFIED_ES_EMA_PRODUCT_CONTRACT",
-        "product": "Cyanokit 5 g IV (EMA centralized: 5 g over 15 min, lab & HD interference)"
+        "status": "VERIFIED_EMA_CENTRALIZED_ES_CONTRACT",
+        "product": "Cyanokit 5 g (EMA centralized: 200 mL NaCl 0,9%, 15 min, colorimetric interference)"
       },
       "PT": {
-        "status": "VERIFIED_PT_EMA_PRODUCT_CONTRACT",
-        "product": "Cyanokit 5 g IV (EMA centralized valid in PT)"
+        "status": "VERIFIED_EMA_CENTRALIZED_PT_CONTRACT",
+        "product": "Cyanokit 5 g (EMA centralized valid in PT)"
       },
       "US": {
         "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
         "product": "Cyanokit 5 g IV (NDA 022041)"
       }
     },
-    "zoledronic_calcitonin_denosumab": {
+    "zoledronic_acid_and_denosumab": {
       "ES": {
-        "status": "VERIFIED_ES_PRODUCT_AND_EMA_CONTRACT",
+        "status": "VERIFIED_EMA_CENTRALIZED_ES_CONTRACT",
         "products": [
-          "Ácido Zoledrónico Altan/Normon 4 mg (CIMA 78126/76294/76600: >= 15 min, renal adjust)",
-          "Calcitonina Almirall 100 UI/mL (CIMA 56996)",
-          "Xgeva 120 mg SC (EMA CIMA 11703001)"
+          "Zometa 4 mg (CIMA 01176004/01176007, >= 15 min)",
+          "Xgeva 120 mg SC (EMA centralized, HCM off-label in EU)"
         ]
       },
       "PT": {
-        "status": "VERIFIED_PT_EMA_PARTIAL_CONTRACT",
+        "status": "VERIFIED_EMA_CENTRALIZED_PT_CONTRACT",
         "products": [
-          "Xgeva 120 mg SC (EMA centralized valid in PT)"
-        ],
-        "pending_local_rcm": [
-          "zoledronic_acid_iv_pt",
-          "calcitonin_inj_pt"
+          "Zometa 4 mg (EMA centralized valid in PT)",
+          "Xgeva 120 mg SC (EMA centralized valid in PT, HCM off-label in EU)"
         ]
       },
       "US": {
         "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
         "products": [
-          "Zoledronic Acid 4 mg/100 mL",
-          "Miacalcin 200 IU/mL",
-          "Xgeva 120 mg SC"
+          "Zoledronic acid 4 mg IV (>= 15 min)",
+          "Xgeva 120 mg SC (FDA-approved refractory HCM)"
         ]
       }
     },
     "tamsulosin_oral": {
       "ES": {
         "status": "VERIFIED_ES_PRODUCT_CONTRACT",
-        "product": "Tamsulosina Cinfa/Sandoz 0,4 mg MR capsules (CIMA 67308/67233: whole after breakfast, IFIS warning)"
+        "product": "Tamsulosina 0,4 mg MR (CIMA 67233/67308/67339/68803: after breakfast, swallow whole, IFIS warning)"
       },
       "PT": {
         "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
@@ -93,7 +88,7 @@
       },
       "US": {
         "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
-        "product": "Tamsulosin HCl 0.4 mg capsules (Flomax NDA 020579)"
+        "product": "Tamsulosin HCl 0.4 mg (Flomax reference)"
       }
     }
   }

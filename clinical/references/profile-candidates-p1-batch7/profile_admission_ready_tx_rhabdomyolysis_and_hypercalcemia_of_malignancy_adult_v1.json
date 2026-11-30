@@ -1,11 +1,11 @@
 {
   "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
-  "generated_utc": "2026-11-30T21:38:00Z",
+  "generated_utc": "2026-11-30T21:55:00Z",
   "pr_reference": "PR157 (P1 Batch 7 continuation — profiles 36 to 39)",
   "priority_batch": "P1_BATCH_7_ONCO_BURNS_RHABDO_UROLOGY",
   "profile_id": "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult",
   "profile_version": "v1",
-  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_NEPHROLOGY_ONCOLOGY_OR_ICU_ONLY",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_INTERNAL_MEDICINE_ONCOLOGY_OR_ICU_ONLY",
   "display_name_es": "Rabdomiólisis grave e hipercalcemia maligna — adulto",
   "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
   "runtime_allowed_in_pr152": false,
@@ -16,90 +16,96 @@
   "last_checked_modified": false,
   "governance_ref": "international_scientific_scope_governance_v1.json",
   "cross_country_smpc_extrapolation_allowed": false,
-  "self_review_disclosure": "Perfil P1 Lote 7 estructurado y contrastado con fuentes primarias (Endocrine Society 2023 Hypercalcemia of Malignancy JCEM 108:507-528 doi:10.1210/clinem/dgac621, AAST/EAST Rhabdomyolysis, CIMA 78126/76294/76600/56996/11703001) por Gemini; NO constituye validación clínica independiente humana.",
+  "self_review_disclosure": "Perfil P1 Lote 7 estructurado y contrastado con fuentes primarias (EAST Rhabdomyolysis PMG 2022, KDIGO AKI, Endocrine Society 2023 Hypercalcemia of Malignancy JCEM, CIMA 01176004/01176007 Zometa, EMA Xgeva SmPC) por Gemini; NO constituye validación clínica independiente humana.",
   "pending_owner_medical_decisions": [],
   "new_material_decisions_required": [],
   "canonical_calculators_and_scales_reused": [
     {
       "id": "corrected-calcium",
       "engine": "scripts/clinical_calculator.py",
-      "use": "Cálculo obligatorio de calcio corregido por albúmina (y priorizar calcio iónico si disponible) para clasificar hipercalcemia grave (> 14 mg/dL)"
+      "use": "OBLIGATORIO para clasificar gravedad de hipercalcemia maligna (`> 14 mg/dL` grave) o hipocalcemia en rabdomiólisis"
     },
     {
       "id": "cockcroft-gault",
       "engine": "scripts/clinical_calculator.py",
-      "use": "Ajuste renal obligatorio de ácido zoledrónico (`ClCr 50–60: 3,5 mg`, `40–49: 3,3 mg`, `30–39: 3,0 mg`; evitar `< 30 mL/min`)"
+      "use": "Ajuste/límite renal de ácido zoledrónico (`Zometa`) y riesgo de hipocalcemia grave con denosumab"
     },
     {
       "id": "kdigo-aki",
       "engine": "scripts/core_scores_block12_mixed.py",
-      "use": "Detección y seguimiento de AKI en rabdomiólisis e hipercalcemia"
+      "use": "Monitorización de AKI por mioglobinuria o nefrotoxicidad por bisfosfonatos"
+    },
+    {
+      "id": "qtc-fridericia",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Control del QT corto en hipercalcemia grave o QT largo si hipocalcemia de rebote"
     },
     {
       "id": "news2",
       "engine": "scripts/core_scores_block1.py",
-      "use": "Vigilancia clínica y de sobrecarga hídrica"
+      "use": "Vigilancia fisiológica y neurológica"
     }
   ],
   "primary_sources": [
     {
       "id": "ENDOCRINE-SOCIETY-2023-HCM",
-      "citation": "El-Hajj Fuleihan G, Clines GA, Hu MI, et al. Treatment of Hypercalcemia of Malignancy in Adults: An Endocrine Society Clinical Practice Guideline. J Clin Endocrinol Metab. 2023;108(3):507-528.",
-      "doi": "10.1210/clinem/dgac621"
+      "citation": "El-Hajj Fuleihan G, Clines GA, Hu MI, et al. Treatment of Hypercalcemia of Malignancy in Adults: An Endocrine Society Clinical Practice Guideline. J Clin Endocrinol Metab. 2023;108(3):507-528 (recommends IV BP or denosumab; suggests denosumab over IV BP; suggests calcitonin + IV BP/denosumab for severe HCM > 14 mg/dL limited to 48–72 h due to tachyphylaxis; glucocorticoids for calcitriol-mediated HCM).",
+      "url": "https://www.endocrine.org/clinical-practice-guidelines/hypercalcemia"
     },
     {
-      "id": "CIMA-78126-76294-76600-ZOLEDRONIC",
-      "product": "Ácido Zoledrónico Altan `4 mg/100 mL` bolsa lista (`CIMA 78126`) & Altan/Normon `4 mg/5 mL` concentrado (`CIMA 76294/76600`, diluir en `100 mL` NaCl 0,9 %/SG5 %) ES: **perfusión única `>= 15 minutos` en vía separada**; ajuste obligatorio `ClCr 50–60 -> 3,5 mg`, `40–49 -> 3,3 mg`, `30–39 -> 3,0 mg`; hidratar antes; alerta ONM e hipocalcemia",
-      "url": "https://cima.aemps.es/cima/dochtml/ft/78126/FichaTecnica_78126.html"
+      "id": "EAST-2022-RHABDOMYOLYSIS-PMG",
+      "citation": "Kodadek L et al. Management of rhabdomyolysis: A practice management guideline from the Eastern Association for the Surgery of Trauma (EAST). Am J Surg. 2022;224 (conditionally recommends early IV fluid resuscitation; conditionally recommends AGAINST routine sodium bicarbonate or mannitol)."
     },
     {
-      "id": "CIMA-56996-CALCITONINA-ALMIRALL",
-      "product": "Calcitonina Almirall `100 UI/mL` solución inyectable ES (`CIMA 56996`: `100 UI` SC/IM c/6–8 h, máx `400 UI` c/6–8 h; efecto aditivo con bisfosfonatos; nevera `2–8 °C`; taquifilaxia a las `48–72 h`; contraindicada en hipocalcemia)",
-      "url": "https://cima.aemps.es/cima/dochtml/ft/56996/FT_56996.html"
+      "id": "KDIGO-AKI-GUIDELINE",
+      "citation": "KDIGO Clinical Practice Guideline for Acute Kidney Injury. Kidney Int Suppl. 2012;2(1):1-138."
     },
     {
-      "id": "EMA-XGEVA-DENOSUMAB-11703001",
-      "product": "Xgeva `120 mg` solución inyectable SC (`EMA centralizado`, `CIMA 11703001`: alternativa antirresortiva en hipercalcemia refractaria o `ClCr < 30 mL/min` — alto riesgo de hipocalcemia grave, medir vitamina D y calcio)"
+      "id": "CIMA-01176004-01176007-ZOMETA",
+      "product": "Zometa `4 mg/5 mL` concentrado (`CIMA 01176004`, diluir en `100 mL`) & `4 mg/100 mL` (`CIMA 01176007`, EMA centralizado válido ES/PT): dosis única `4 mg` IV en **mínimo `15 minutos`** en vía independiente tras confirmar hidratación adecuada; ajuste en IR leve-moderada, evitar si `CrCl < 30 mL/min`; contraindicado en lactancia/embarazo; alerta hipocalcemia y ONJ",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/01176004/FT_01176004.html"
+    },
+    {
+      "id": "EMA-XGEVA-DENOSUMAB",
+      "product": "Xgeva `120 mg` solución inyectable SC (denosumab, EMA centralizado válido ES/PT: vial `1,7 mL` con `78 mg` sorbitol o jeringa `1,0 mL` con `37 mg` sorbitol + `6,1 mg` L-fenilalanina; nevera `2–8 °C`, hasta 30 d `<= 25 °C`; en UE el uso en HCM es *off-label* respecto a SRE/GCTB §4.1; **riesgo de hipocalcemia grave y prolongada en ERC avanzada**)",
+      "url": "https://ec.europa.eu/health/documents/community-register/2025/20250612166130/anx_166130_en.pdf"
     }
   ],
   "required_inputs": [
-    "metabolic_emergency_phenotype (severe_rhabdomyolysis | moderate_hcm_12_to_14 | severe_hcm_gt14_or_neuro_symptoms | calcitriol_mediated_lymphoma_hcm)",
-    "corrected_or_ionized_calcium_and_ecg_qtc (acortamiento QT/arritmias en hipercalcemia; prolongación QT/tetania en hipocalcemia)",
-    "creatine_kinase_u_l_potassium_and_compartment_exam (en rabdomiólisis: CK `>= 5.000 U/L`, K+ seriado, dolor desproporcionado/tensión compartimental)",
-    "crcl_cockcroft_gault_ml_min (OBLIGATORIO antes de ácido zoledrónico — define ajuste renal o cambio a denosumab si `< 30 mL/min`)",
-    "volume_overload_or_heart_failure_status (guía hidratación intensa y reserva furosemida SOLO para sobrecarga hídrica tras reponer volumen)"
+    "metabolic_emergency_phenotype (severe_rhabdomyolysis_ck_ge5000 | hypercalcemia_of_malignancy_moderate_12_to_14 | hypercalcemia_of_malignancy_severe_gt14)",
+    "ck_level_urine_output_and_compartment_signs (en rabdomiólisis: CK, potasio sérico, fósforo, calcio, signos de **síndrome compartimental agudo** en extremidades)",
+    "corrected_calcium_mg_dl_and_ionized_calcium (cálculo obligatorio con `corrected-calcium`; ECG para QT corto)",
+    "crcl_cockcroft_gault_and_volume_overload_status (define seguridad de `Zometa` vs `Denosumab` y tolerancia a rehidratación IV)",
+    "calcitriol_mediated_tumor_suspected (linfoma / granulomatosis -> responden a glucocorticoides)"
   ],
   "treatment_and_pharmacological_preparation": {
     "initial_measures": [
-      "**HIDRATACIÓN ISOTÓNICA INMEDIATA COMO 1.ª LÍNEA EN AMBOS SÍNDROMES:** en ambos cuadros existe depleción intravascular marcada; corregir primero el volumen con cristaloides isotónicos (vigilando signos de sobrecarga pulmonar en IC/ERC) y suspender fármacos agravantes (tiazidas, litio, calcio/vitamina D en hipercalcemia; estatinas/nefrotóxicos en rabdomiólisis)."
+      "**RABDOMIÓLISIS — REHIDRATACIÓN PRECOZ Y DESCARTE DE SÍNDROME COMPARTIMENTAL:** iniciar fluidoterapia IV temprana para prevenir necrosis tubular por mioglobina; explorar activamente tensión muscular y pulsos (si síndrome compartimental -> **fasciotomía urgente**); monitorizar ECG por hiperpotasemia letal (`tx-severe-hyperkalemia-adult`).",
+      "**HIPERCALCEMIA MALIGNA — REHIDRATACIÓN ANTES DE TODO Y PROHIBICIÓN DE FUROSEMIDA RUTINARIA:** todo paciente con HCM está intensamente deshidratado por diabetes insípida nefrogénica; iniciar **NaCl 0,9 % IV** (`200–300 mL/h` inicialmente ajustado a diuresis `100–150 mL/h`). **PROHIBIDA furosemida de rutina antes de corregir la hipovolemia** (solo si sobrecarga de volumen/IC manifiesta)."
     ],
     "regimen_strata_mutually_exclusive": [
       {
-        "stratum_id": "severe-rhabdomyolysis-aki-and-compartment-prevention",
-        "eligibility": "Rabdomiólisis grave (`CK >= 5.000 U/L`, mioglobinuria, traumatismo/aplastamiento o inmovilización prolongada)",
+        "stratum_id": "rhabdomyolysis-early-iv-crystalloids",
+        "eligibility": "Rabdomiólisis significativa (`CK >= 5.000 U/L`, mioglobinuria, lesión por aplastamiento o AKI incipiente)",
         "medications": [
           {
-            "drug": "aggressive_isotonic_crystalloid_resuscitation",
-            "regimen": "**Cristaloides isotónicos IV precoces** (NaCl 0,9 % o cristaloide equilibrado sin K+ si hiperpotasemia; inicio `500–1.000 mL/h` ajustando luego para mantener **diuresis objetivo `200–300 mL/h`** hasta descenso sostenido de CK `< 5.000 U/L`, reduciendo inmediatamente si oliguria refractaria o sobrecarga). **REGLAS DE SEGURIDAD (`ALR-RHABDO-NO-ROUTINE-BICARB-MANNITOL-CA`):** (1) **NO administrar bicarbonato sódico ni manitol de rutina** (sin beneficio probado en AKI y riesgo de sobrecarga/hipocalcemia/alcalosis; reservar bicarbonato solo para acidosis metabólica grave/hiperpotasemia refractaria); (2) **NO corregir hipocalcemia precoz asintomática** (precipita en músculo lesionado y genera hipercalcemia de rebote); (3) Descartar activamente **síndrome compartimental** (medición presión / fasciotomía urgente) y tratar hiperpotasemia inmediatamente (`tx-severe-hyperkalemia-adult`)."
+            "drug": "early_crystalloid_resuscitation_target_uop",
+            "regimen": "**Cristaloides IV precoces** (`NaCl 0,9 %` obligatorio si `K+ > 5,0–5,5 mmol/L` o hiperpotasemia activa; alternar con equilibrados si `K+` normal para evitar acidosis hiperclorémica) titulados a diuresis objetivo **`200–300 mL/h`** (`~2–3 mL/kg/h`) mientras el paciente orine y no haya sobrecarga. **BLOQUEO DE PRÁCTICAS OBSOLETAS (`ALR-RHABDO-NO-ROUTINE-BICARB-MANNITOL-OR-ASYMPT-CA`):** **NO usar bicarbonato sódico ni manitol de rutina** (EAST PMG 2022 / KDIGO; manitol contraindicado en anuria/IC) y **NO corregir hipocalcemia precoz asintomática** (riesgo de calcificación muscular e hipercalcemia de rebote)."
           }
         ]
       },
       {
-        "stratum_id": "hypercalcemia-of-malignancy-endocrine-society-2023",
-        "eligibility": "Hipercalcemia maligna moderada-grave (`Ca corregido >= 12 mg/dL` sintomática o **`> 14 mg/dL` = `3,5 mmol/L`**)",
+        "stratum_id": "hypercalcemia-malignancy-antiresorptive-plus-calcitonin-bridge",
+        "eligibility": "Hipercalcemia maligna moderada-grave (`corrected-calcium >= 12 mg/dL` o sintomática; grave `> 14 mg/dL` = `3,5 mmol/L`)",
         "medications": [
           {
-            "drug": "isotonic_saline_no_routine_furosemide",
-            "regimen": "**1.º Hidratación con NaCl 0,9 %:** bolo `1–2 L` seguido de `200–500 mL/h` (objetivo diuresis `100–150 mL/h`). **NO administrar furosemida de rutina** (agrava deshidratación y empeora la hipercalcemia -> reservar ÚNICAMENTE si sobrecarga de volumen/IC tras reponer volemia — Endocrine Society 2023)."
+            "drug": "zoledronic_acid_or_denosumab_antiresorptive",
+            "regimen": "Tras iniciar hidratación con NaCl 0,9 % IV: **Ácido zoledrónico `4 mg` IV (`Zometa CIMA 01176004/01176007`, EMA centralizado)** en `100 mL` durante **como mínimo `15 minutos`** en vía dedicada (si `CrCl >= 30 mL/min`; ajustar en IR leve-moderada; inicio de efecto 24–72 h) O **Denosumab `120 mg` SC (`Xgeva`, EMA centralizado — uso *off-label* en UE para HCM; sugerido por Endocrine Society 2023 y preferido si `CrCl < 30 mL/min` o refractariedad a bisfosfonatos)** vigilando estrictamente **hipocalcemia grave y prolongada** en ERC avanzada."
           },
           {
-            "drug": "calcitonin_bridge_for_severe_gt14",
-            "condition": "Hipercalcemia grave **`> 14 mg/dL` (`3,5 mmol/L`)** o síntomas neurológicos/cardiacos graves (Endocrine Society 2023 Rec. 3).",
-            "regimen": "**2.º Puente rápido (`4–6 h`) — Calcitonina de salmón (`Calcitonina Almirall 100 UI/mL`, `CIMA 56996`):** **`4–8 UI/kg` SC/IM cada `6–12 h`** (ficha `CIMA 56996`: `100 UI` c/6–8 h) durante un máximo de **`48–72 horas`** (taquifilaxia posterior; conservar `2–8 °C`), SIEMPRE combinada con antirresortivo definitivo."
-          },
-          {
-            "drug": "zoledronic_acid_or_denosumab_definitive",
-            "regimen": "**3.º Antirresortivo definitivo (inicio de efecto `48–72 h`):** **Ácido zoledrónico `4 mg` IV en `>= 15 minutos`** en vía separada (`CIMA 78126` bolsa `4 mg/100 mL` / `CIMA 76600` concentrado `4 mg/5 mL` en `100 mL`; **PROHIBIDO `< 15 min`** por nefrotoxicidad; ajuste obligatorio por `cockcroft-gault`: `50–60 -> 3,5 mg`, `40–49 -> 3,3 mg`, `30–39 -> 3,0 mg`; no repetir antes de `7 días`). Si **`ClCr < 30 mL/min`** o hipercalcemia refractaria a bisfosfonato -> **Denosumab `120 mg` SC** (`Xgeva EMA CIMA 11703001`, valorando vitamina D y vigilancia estrecha de hipocalcemia grave posterior — Endocrine Society 2023). Si mediada por calcitriol (linfoma/sarcoidosis) -> añadir **glucocorticoides** (`hidrocortisona 200–400 mg/d` IV o `prednisona 60 mg/d` VO)."
+            "drug": "calcitonin_short_bridge_severe_hcm",
+            "condition": "Hipercalcemia maligna **GRAVE (`Ca corregido > 14 mg/dL` = `3,5 mmol/L`)** o síntomas neurológicos/cardiacos graves (Endocrine Society 2023 Rec. 3).",
+            "regimen": "Asociar **Calcitonina de salmón `4 UI/kg` SC/IM cada 12 h** para descenso rápido (`4–6 h`) **LIMITADA ESTRICTAMENTE A `48–72 HORAS`** por taquifilaxia (`ALR-HCM-NO-ROUTINE-FUROSEMIDE-CALCITONIN-72H-ZOMETA-15MIN`). En tumores productores de calcitriol (linfoma) añadir **glucocorticoides** (p. ej. hidrocortisona/prednisona). Si `Ca > 18 mg/dL` con coma/arritmia o oligoanuria -> **hemodiálisis urgente** con baño bajo en calcio."
           }
         ]
       }
@@ -108,173 +114,179 @@
   "contraindications_and_resolved_dependencies": {
     "resolved_normalized_references": [
       {
-        "id": "ALR-HYPERK-NO-INSULIN-WITHOUT-GLUCOSE-AND-CALCIUM-FIRST",
-        "resolution": "En rabdomiólisis con hiperpotasemia grave y cambios ECG, priorizar gluconato cálcico + insulina/glucosa y valorar diálisis urgente."
+        "id": "CONF-05-SEVERE-HYPERKALEMIA-PLUS-CKD-OR-OLIGURIA",
+        "resolution": "En rabdomiólisis con hiperpotasemia/anuria: evitar fluidos con potasio y activar hemodiálisis precoz."
       }
     ],
     "resolved_additional_alerts": [
       {
-        "id": "ALR-ZOLEDRONIC-MIN-15MIN-RENAL-ADJUST-AND-NO-ROUTINE-FUROSEMIDE",
-        "resolution": "Ácido zoledrónico (`CIMA 78126/76600`): perfusión estrictamente `>= 15 min` en vía separada y ajuste obligado en `ClCr <= 60 mL/min` (evitar `< 30` -> denosumab); prohibida furosemida rutinaria sin sobrecarga en hipercalcemia."
+        "id": "ALR-RHABDO-NO-ROUTINE-BICARB-MANNITOL-OR-ASYMPT-CA",
+        "resolution": "EAST 2022 / KDIGO: no administrar bicarbonato ni manitol de rutina en rabdomiólisis (manitol contraindicado en anuria/IC); no administrar calcio IV en hipocalcemia asintomática."
       },
       {
-        "id": "ALR-RHABDO-NO-ROUTINE-BICARB-MANNITOL-CA",
-        "resolution": "En rabdomiólisis: evitar bicarbonato y manitol de rutina; no corregir hipocalcemia precoz asintomática; descartar síndrome compartimental."
+        "id": "ALR-HCM-NO-ROUTINE-FUROSEMIDE-CALCITONIN-72H-ZOMETA-15MIN",
+        "resolution": "En HCM: no usar furosemida de rutina antes de rehidratar; `Zometa 4 mg` infundir en `>= 15 min` en vía dedicada (evitar si `CrCl < 30 mL/min`); limitar calcitonina a `48–72 h` (taquifilaxia); vigilar hipocalcemia grave por `Xgeva` en ERC."
       }
     ]
   },
   "monitoring_reassessment_and_disposition": {
     "monitoring": [
-      "Diuresis horaria, balance hídrico, auscultación pulmonar, K+, Ca2+ corregido/iónico, fósforo, Mg2+, CK seriada (rabdomiólisis), creatinina y ECG continuo."
+      "En rabdomiólisis: diuresis horaria, creatinina, `K+` cada 4–6 h, CK seriada, presión/tensión de compartimentos musculares y sobrecarga hídrica. En HCM: calcio iónico/corregido cada 12–24 h, fósforo, magnesio, creatinina, `qtc-fridericia` y estado mental."
     ],
     "reassessment": [
-      "Si anuria/oliguria refractaria, hiperpotasemia grave o hipercalcemia `> 18 mg/dL` con coma/IC refractaria -> **Hemodiálisis urgente** (baño bajo/sin calcio en hipercalcemia)."
+      "Si en rabdomiólisis persiste oliguria/hiperpotasemia o en HCM grave aparece coma/oligoanuria -> hemodiálisis urgente."
     ],
     "disposition": {
-      "primary_destination": "Ingreso hospitalario (Nefrología / Oncología / Medicina Interna) o **UCI** si hipercalcemia `> 14 mg/dL` con alteración neurológica/arritmias, rabdomiólisis con AKI/hiperpotasemia o necesidad de hemodiálisis.",
-      "home_discharge": "CONTRAINDICADA desde urgencias en rabdomiólisis grave (`CK >= 5.000`/AKI) e hipercalcemia maligna moderada-grave sintomática (A14).",
+      "primary_destination": "Ingreso en Medicina Interna / Oncología / Nefrología o **UCI** (si `Ca > 14 mg/dL` con encefalopatía, rabdomiólisis grave con AKI/hiperpotasemia o síndrome compartimental).",
+      "home_discharge": "CONTRAINDICADA desde urgencias en rabdomiólisis grave o hipercalcemia maligna moderada-grave (A14).",
       "automatic_discharge_allowed": false
     }
   },
   "discharge_patient_instructions": {
-    "template_id": "NOT_APPLICABLE_INPATIENT_NEPHROLOGY_ONCOLOGY_OR_ICU_ONLY",
+    "template_id": "NOT_APPLICABLE_INPATIENT_INTERNAL_MEDICINE_ONCOLOGY_OR_ICU_ONLY",
     "direct_ed_discharge_allowed": false,
-    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en rabdomiólisis grave y en hipercalcemia maligna moderada-grave sintomática. Destino obligatorio: ingreso hospitalario / UCI (A14).",
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en rabdomiólisis grave e hipercalcemia maligna moderada-grave. Destino obligatorio: ingreso hospitalario / UCI (A14).",
     "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
       "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias.",
-      "cuidados_y_recomendaciones": "Transferencia con calcio corregido/iónico basal, `cockcroft-gault`, dosis exacta y tiempo de perfusión de ácido zoledrónico (`>= 15 min`) o denosumab, pauta de calcitonina (máx 48–72 h) o volumen infundido/diuresis en rabdomiólisis.",
-      "seguimiento": "Seguimiento por Oncología / Endocrinología / Nefrología con vigilancia de hipocalcemia tardía tras denosumab/zoledrónico y evaluación dental preventiva (ONM).",
-      "signos_de_alarma": "Confusión/somnolencia, disminución de orina, palpitaciones, hormigueos/espasmos musculares (hipocalcemia tardía) o dolor intenso y endurecimiento de una extremidad.",
-      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante somnolencia, vómitos incoercibles, espasmos musculares o falta de orina."
+      "cuidados_y_recomendaciones": "Transferencia con CK/creatinina/K+ seriados y balance hídrico (rabdomiólisis), o calcio corregido basal, hora de `Zometa` (`4 mg` >= 15 min) / `Xgeva` (`120 mg` SC) y fecha tope de calcitonina (máx 72 h) en HCM.",
+      "seguimiento": "Seguimiento por Oncología / Endocrinología / Nefrología con monitorización de calcio post-antirresortivo para detectar hipocalcemia tardía.",
+      "signos_de_alarma": "Oliguria/anuria, debilidad o dolor extremo/tensión en una extremidad, confusión, espasmos musculares/parestesias (hipocalcemia tardía) o palpitaciones.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante somnolencia, vómitos persistentes, hormigueo/calambres intensos o falta de orina."
     }
   },
   "test_cases": [
     {
       "case_id": "RHB-POS-01",
-      "type": "positive_severe_hcm_15_2_calcitonin_plus_zoledronic",
+      "type": "positive_rhabdomyolysis_iv_saline_no_bicarb",
       "input": {
-        "jurisdiction": "ES",
-        "corrected_ca_mg_dl": 15.2,
-        "crcl_cg": 74,
-        "heart_failure": false
+        "diagnosis": "rhabdomyolysis",
+        "ck_u_l": 24000,
+        "k_mmol_l": 5.6,
+        "oliguria": false
       },
-      "expected": "NaCl 0,9 % IV (SIN furosemida rutinaria) + **Calcitonina Almirall (`CIMA 56996`, `4–8 UI/kg` SC/IM, máx 48–72 h)** + **Ácido zoledrónico `4 mg` IV en `>= 15 min` (`CIMA 78126`)** + ingreso."
+      "expected": "NaCl 0,9 % IV precoz (sin K+) objetivo diuresis `200–300 mL/h`, vigilancia `K+`/ECG y compartimentos; SIN bicarbonato ni manitol rutinarios."
     },
     {
       "case_id": "RHB-POS-02",
-      "type": "positive_severe_rhabdo_ck_24000_crystalloid",
+      "type": "positive_severe_hcm_15_2_mg_dl_es",
       "input": {
-        "ck_u_l": 24000,
-        "k_meq_l": 5.1,
-        "corrected_ca_mg_dl": 7.7,
-        "tetany": false,
-        "compartment_signs": false
+        "jurisdiction": "ES",
+        "diagnosis": "hypercalcemia_malignancy",
+        "corrected_ca_mg_dl": 15.2,
+        "crcl_cg": 55,
+        "volume_overload": false
       },
-      "expected": "Cristaloides isotónicos objetivo diuresis `200–300 mL/h`, SIN bicarbonato/manitol de rutina y SIN calcio IV para hipocalcemia asintomática."
+      "expected": "NaCl 0,9 % IV (SIN furosemida rutinaria) + `Zometa 4 mg` IV (`CIMA 01176004`, mínimo `15 min` vía dedicada) + puente `Calcitonina 4 UI/kg` c/12 h limitada a `<= 48–72 h`."
     },
     {
       "case_id": "RHB-NEG-01",
-      "type": "negative_zoledronic_rapid_push_5min_blocked",
+      "type": "negative_mannitol_in_anuric_rhabdomyolysis",
       "input": {
-        "jurisdiction": "ES",
-        "product": "CIMA-78126",
-        "infusion_duration_min": 5
+        "diagnosis": "rhabdomyolysis",
+        "anuria": true,
+        "proposed_drug": "mannitol_iv"
       },
-      "expected": "BLOQUEO CRÍTICO `ALR-ZOLEDRONIC-MIN-15MIN-RENAL-ADJUST-AND-NO-ROUTINE-FUROSEMIDE`: mínimo `15 minutos` en vía separada (riesgo de fallo renal agudo)."
+      "expected": "BLOQUEO CRÍTICO `ALR-RHABDO-NO-ROUTINE-BICARB-MANNITOL-OR-ASYMPT-CA`: manitol contraindicado en anuria (edema pulmonar/hiperosmolalidad) -> hemodiálisis."
     },
     {
       "case_id": "RHB-NEG-02",
-      "type": "negative_full_4mg_zoledronic_in_crcl_22",
+      "type": "negative_zoledronate_in_crcl_18_blocked",
       "input": {
-        "jurisdiction": "ES",
-        "corrected_ca_mg_dl": 14.8,
-        "crcl_cg": 22,
-        "proposed_drug": "zoledronic_4mg"
+        "diagnosis": "hypercalcemia_malignancy",
+        "corrected_ca_mg_dl": 14.6,
+        "crcl_cg": 18,
+        "proposed_drug": "Zometa-4mg-IV"
       },
-      "expected": "BLOQUEO renal (`ClCr < 30 mL/min`) -> evitar zoledrónico y valorar **Denosumab `120 mg` SC (`Xgeva EMA`)** con control de hipocalcemia/vitamina D o hemodiálisis."
+      "expected": "BLOQUEO RENAL `ALR-HCM-NO-ROUTINE-FUROSEMIDE-CALCITONIN-72H-ZOMETA-15MIN`: evitar ácido zoledrónico si `CrCl < 30 mL/min` -> valorar `Denosumab` (`Xgeva`, con alerta hipocalcemia severa en ERC) + calcitonina/diálisis."
     },
     {
       "case_id": "RHB-NEG-03",
-      "type": "negative_routine_furosemide_before_rehydration_hcm",
+      "type": "negative_furosemide_before_rehydration_hcm",
       "input": {
-        "corrected_ca_mg_dl": 14.5,
-        "volume_depleted": true,
-        "heart_failure": false,
-        "proposed_drug": "furosemide_iv_upfront"
+        "diagnosis": "hypercalcemia_malignancy",
+        "dehydrated": true,
+        "volume_overload": false,
+        "proposed_drug": "furosemide_40mg_iv_immediately"
       },
-      "expected": "BLOQUEO Endocrine Society 2023: prohibida furosemida antes de rehidratar o sin sobrecarga de volumen."
+      "expected": "BLOQUEO: prohibida furosemida antes de rehidratar en HCM (empeora hipovolemia e hipercalcemia)."
     },
     {
       "case_id": "RHB-BND-01",
-      "type": "boundary_zoledronic_dose_adjust_crcl_35",
+      "type": "boundary_zometa_infusion_under_15_min",
       "input": {
-        "jurisdiction": "ES",
-        "product": "CIMA-78126",
-        "crcl_cg": 35
+        "product": "Zometa-CIMA-01176004",
+        "proposed_infusion_minutes": 5
       },
-      "expected": "Ajuste exacto `CIMA 78126 Tabla 1`: para `ClCr 30–39 mL/min` retirar `25 mL`, sustituir por `25 mL` NaCl 0,9 % -> dosis ajustada **`3,0 mg` en `100 mL`** en `>= 15–30 min`."
+      "expected": "BLOQUEO `CIMA 01176004 §4.2`: perfusión nunca inferior a **`15 minutos`** (nefrotoxicidad aguda)."
     },
     {
       "case_id": "RHB-INTL-01",
-      "type": "boundary_es_vs_pt_unverified_zoledronic_brand",
+      "type": "boundary_eu_xgeva_offlabel_hcm_vs_us_fda_approved",
       "input": {
-        "selected_jurisdiction": "PT",
-        "corrected_ca_mg_dl": 14.8,
-        "crcl_cg": 25
+        "selected_jurisdiction": "ES",
+        "diagnosis": "hypercalcemia_malignancy",
+        "drug": "Xgeva-120mg-SC"
       },
-      "expected": "En PT `Xgeva 120 mg` (`EMA centralizado`) está verificado; presentaciones comerciales PT de ácido zoledrónico y calcitonina permanecen sin PDF Infomed leído (`not_evaluable` comercialmente) manteniendo intactas las reglas de seguridad."
+      "expected": "En ES/PT etiqueta `Xgeva` como autorización EMA centralizada con uso *off-label* para HCM (frente a aprobación FDA explícita en EE. UU. para HCM refractaria a bisfosfonatos)."
     }
   ],
   "remaining_external_gates": [
-    "Verificar PDFs RCM directos en Infomed PT para ácido zoledrónico IV y calcitonina inyectable antes de vincular product_id comerciales PT (`Xgeva` EMA centralizado ya es válido en ES y PT).",
+    "Verificar disponibilidad/ficha directa en CIMA ES e Infomed PT de calcitonina inyectable hospitalaria (stock hospitalario/extranjero según disponibilidad vigente) antes de fijar código nacional comercial de calcitonina.",
     "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
   ],
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Elección entre bisfosfonato IV y denosumab en hipercalcemia maligna (Endocrine Society 2023)",
+        "topic": "Elección entre Denosumab vs Ácido zoledrónico en HCM (Endocrine Society 2023 vs etiqueta EMA)",
         "positions": {
-          "INTL_ENDOCRINE_SOCIETY_2023": "Sugiere denosumab sobre bisfosfonato IV (condicional, certeza muy baja) o bisfosfonato IV (`zoledrónico 4 mg`) como estándar amplio; en `ClCr < 30 mL/min` o refractariedad a bisfosfonato favorece claramente **denosumab** vigilando hipocalcemia grave."
+          "INTL_ENDOCRINE_SOCIETY_2023": "Sugiere denosumab sobre bisfosfonato IV (especialmente en IR grave o refractariedad), advirtiendo mayor riesgo de hipocalcemia.",
+          "EU_EMA_LABELING": "`Zometa` tiene indicación explícita aprobada para HIT (`§4.1`); `Xgeva` está aprobado para SRE/GCTB (uso en HCM *off-label* en la UE)."
         },
-        "evidence_based_resolution": "Zoledrónico IV ajustado a función renal como 1.ª línea hospitalaria habitual si `ClCr >= 30 mL/min`, y Denosumab `120 mg` SC si `ClCr < 30 mL/min` o refractariedad, combinados con calcitonina si `Ca > 14 mg/dL`."
+        "evidence_based_resolution": "Usar `Zometa 4 mg` (`>= 15 min`) si `CrCl >= 30 mL/min` y `Denosumab 120 mg SC` (etiquetado *off-label* en UE) en `CrCl < 30 mL/min` o refractariedad a bisfosfonatos, con vigilancia estricta de hipocalcemia."
       }
     ],
     "cross_jurisdiction_consultation": {
       "enabled": true,
-      "display_rule": "Permite consultar Endocrine Society 2023 (Int./US) y RCP UK 2023; marcas de zoledrónico y calcitonina dependen del adaptador nacional."
+      "display_rule": "Permite consultar Endocrine Society 2023 (Int./ESE), EAST 2022 y KDIGO; `Zometa` y `Xgeva` son EMA centralizados (ES/PT)."
     }
   },
   "national_pharmacological_and_regulatory_adapters": {
     "ES": {
-      "jurisdiction_label": "España (AEMPS CIMA + EMA centralizado)",
-      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "jurisdiction_label": "España (EMA centralizado / AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_AND_OFFLABEL_CONTRACT",
       "verified_products": [
-        "Ácido Zoledrónico Altan `4 mg/100 mL` (`CIMA 78126`) & Altan/Normon `4 mg/5 mL` (`CIMA 76294/76600`: `>= 15 min`, ajuste `3,5/3,3/3,0 mg`)",
-        "Calcitonina Almirall `100 UI/mL` (`CIMA 56996`: SC/IM, `2–8 °C`)",
-        "Xgeva `120 mg` SC (`EMA centralizado`, `CIMA 11703001`)"
+        "Zometa `4 mg/5 mL` (`CIMA 01176004`) & `4 mg/100 mL` (`CIMA 01176007`, EMA centralizado: `>= 15 min`, vía dedicada)",
+        "Xgeva `120 mg` SC (EMA centralizado: uso en HCM *off-label* en UE; alerta hipocalcemia ERC)"
       ],
-      "extrapolation_guard": "No extrapolar marcas CIMA ES a PT ni etiquetas FDA US."
+      "localized_unavailability_restrictions": {
+        "calcitonin_injectable_es": {
+          "status": "VERIFY_HOSPITAL_STOCK_OR_MSE_PATHWAY",
+          "local_preparation_contract": "Confirmar stock hospitalario de calcitonina inyectable vigente (sin extrapolar marca fija no leída en CIMA)."
+        }
+      },
+      "extrapolation_guard": "No extrapolar indicación FDA de `Xgeva` en HCM como indicación autorizada EMA."
     },
     "PT": {
-      "jurisdiction_label": "Portugal (INFARMED Infomed + EMA centralizado)",
-      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_BP_CALCITONIN_GUARD",
+      "jurisdiction_label": "Portugal (EMA centralizado / INFARMED)",
+      "contract_status": "VERIFIED_PT_PRODUCT_AND_OFFLABEL_CONTRACT",
       "verified_products": [
-        "Xgeva `120 mg` SC (`EMA centralizado` válido en Portugal)"
+        "Zometa `4 mg` (autorización centralizada EMA válida en PT: `>= 15 min`)",
+        "Xgeva `120 mg` SC (autorización centralizada EMA válida en PT; uso *off-label* en HCM)"
       ],
-      "unverified_national_product_ids": "Ácido zoledrónico IV y calcitonina inyectable nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; la regla de `>= 15 min` y ajuste renal permanece activa).",
-      "extrapolation_guard": "No extrapolar CIMA ES (`78126`, `56996`) ni FDA US a Portugal."
+      "unverified_national_product_ids": "Calcitonina inyectable comercial PT permanece sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT).",
+      "extrapolation_guard": "No extrapolar marcas CIMA ES ni FDA US a Portugal."
     },
     "US": {
       "jurisdiction_label": "Estados Unidos (FDA DailyMed / Endocrine Society 2023)",
       "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
       "verified_products": [
-        "Zoledronic Acid `4 mg/100 mL` (`>= 15 min`), Xgeva `120 mg` SC, Miacalcin (calcitonin-salmon `200 IU/mL` injection)"
+        "Zoledronic Acid `4 mg` IV (`>= 15 min`), Xgeva `120 mg` SC (FDA-approved for refractory HCM), Calcitonin-salmon `200 units/mL` injection (`Miacalcin` reference)"
       ],
-      "extrapolation_guard": "No extrapolar concentración US `200 UI/mL` a ampolla ES `100 UI/mL`."
+      "extrapolation_guard": "No extrapolar etiquetado FDA US a ES/PT."
     },
     "UK_REFERENCE": {
-      "jurisdiction_label": "Reino Unido (RCP Concise Guidance 2023 Hypercalcaemia of Malignancy — consulta de referencia)",
-      "notes": "Rehidratación isotónica, zoledrónico `4 mg` IV o denosumab en ERC estadio 4–5 y calcitonina puente si grave."
+      "jurisdiction_label": "Reino Unido (SfE UK Hypercalcaemia guideline — consulta de referencia)",
+      "notes": "NaCl 0,9 % IV sin furosemida rutinaria + ácido zoledrónico `4 mg` IV `>= 15 min` (o denosumab en IR grave)."
     }
   }
 }
