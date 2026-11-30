@@ -9,15 +9,14 @@
   "modules": 132,
   "procedures": 8,
   "with_flow_projection": 3,
-  "with_review_only_candidate_profile": 28,
+  "with_review_only_candidate_profile": 36,
   "reference_only": 59,
   "reachable_by_fast": 35,
-  "protocol_gaps": 51
+  "protocol_gaps": 44
  },
  "protocol_gap_module_ids": [
   "abdominal-aortic-aneurysm",
   "acute-abdomen",
-  "acute-aortic-syndrome",
   "acute-liver-failure",
   "acute-mesenteric-ischemia",
   "acute-respiratory-failure",
@@ -25,23 +24,19 @@
   "adult-cardiac-arrest",
   "alcohol-withdrawal",
   "altered-consciousness",
-  "bronchiolitis",
   "cardiac-tamponade-pericardial-emergency",
   "cardiogenic-shock",
   "cauda-equina-conus-emergency",
   "delirium",
   "ent-emergencies:bell-palsy",
-  "febrile-infant-0-90-days",
   "high-flow-nasal-oxygen",
   "infective-endocarditis",
   "life-threatening-hemoptysis",
   "lower-gi-bleeding",
   "major-burns",
-  "myxedema-coma",
   "noninvasive-ventilation",
   "observation-discharge",
   "oxygen-therapy-emergency",
-  "pancreatitis",
   "pediatric-acute-asthma",
   "pediatric-acute-respiratory-support",
   "pediatric-adrenal-crisis",
@@ -57,13 +52,11 @@
   "pediatric-iv-fluid-therapy",
   "pediatric-major-trauma",
   "pediatric-procedural-sedation",
-  "pediatric-sepsis",
   "pediatric-shock",
   "rhabdomyolysis",
   "smoke-inhalation-toxic-injury",
   "suicide-risk",
   "tension-pneumothorax",
-  "thyroid-storm",
   "traumatic-intracranial-mass-effect",
   "undifferentiated-shock"
  ],
@@ -159,10 +152,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-hypertensive-emergency-and-aortic-dissection-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -171,7 +166,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "acute-coronary-syndrome",
@@ -695,10 +690,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis"
+   ],
    "calculators_named": {
     "scales": [
      "heart"
@@ -713,7 +710,7 @@
     "epinephrine"
    ],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "calcium-magnesium-emergencies",
@@ -1485,10 +1482,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -1497,7 +1496,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "final-human-review-gate",
@@ -1629,10 +1628,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": true
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-hypertensive-emergency-and-aortic-dissection-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": [
@@ -1868,10 +1869,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-thyroid-storm-and-myxedema-coma-adult"
+   ],
    "calculators_named": {
     "scales": [
      "heart"
@@ -1884,7 +1887,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "non-coronary-chest-pain",
@@ -2106,10 +2109,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-acute-pancreatitis-and-cholangitis-adult"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -2118,7 +2123,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "pediatric-abdominal-surgical-emergencies",
@@ -2727,10 +2732,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis"
+   ],
    "calculators_named": {
     "scales": [],
     "formulas": []
@@ -2743,7 +2750,7 @@
     "vasopressin"
    ],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "pediatric-shock",
@@ -3279,10 +3286,12 @@
    "kind": "clinical",
    "layers": {
     "flow_projection": false,
-    "review_only_candidate_profile": false,
+    "review_only_candidate_profile": true,
     "reference_only": false
    },
-   "candidate_profile_ids": [],
+   "candidate_profile_ids": [
+    "tx-thyroid-storm-and-myxedema-coma-adult"
+   ],
    "calculators_named": {
     "scales": [
      "heart"
@@ -3295,7 +3304,7 @@
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
-   "protocol_gap": true
+   "protocol_gap": false
   },
   {
    "module_id": "toxicology",

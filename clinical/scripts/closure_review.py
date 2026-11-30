@@ -203,7 +203,7 @@ def p1_batch1_report(path=P1_BATCH1):
 
 
 # ---- Gemini P1 profiles (PR157 batches 1-4): structural review, hash pins and unverified-claim detectors. Review-only. ----
-P1_BATCHES = tuple(range(1, 5))
+P1_BATCHES = tuple(range(1, 6))
 P1_REQUIRED_FLAGS = (("runtime_allowed_in_pr152", False), ("automatic_discharge_allowed", False), ("iv_to_home_promotion_allowed", False),
                      ("cross_country_smpc_extrapolation_allowed", False))
 _PHONE = None

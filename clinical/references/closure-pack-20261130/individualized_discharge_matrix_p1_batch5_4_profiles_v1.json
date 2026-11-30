@@ -1,0 +1,116 @@
+{
+  "schema": "emergency.individualized-discharge-matrix-p1-batch5-4-profiles.v1",
+  "generated_utc": "2026-11-30T21:14:00Z",
+  "pr_reference": "PR157 (P1 Batch 5)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed_in_pr152": false,
+  "last_checked_modified": false,
+  "global_invariants": {
+    "automatic_discharge_allowed": false,
+    "iv_to_home_promotion_allowed": false,
+    "separate_patient_document_linked_to_plan_digest": true,
+    "profiles_covered_count": 4,
+    "outpatient_capable_profiles_count": 1,
+    "inpatient_transfer_only_profiles_count": 3,
+    "hardcoded_emergency_phone_numbers": 0
+  },
+  "profiles": [
+    {
+      "profile_id": "tx-hypertensive-emergency-and-aortic-dissection-adult",
+      "profile_file": "profile_admission_ready_tx_hypertensive_emergency_and_aortic_dissection_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_ICU_OR_AORTIC_SURGERY_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_ICU_OR_AORTIC_SURGERY_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en disección aórtica y emergencias hipertensivas con daño agudo de órgano diana. Destino obligatorio: Quirófano / UCI (A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias.",
+          "cuidados_y_recomendaciones": "Transferencia con PA bilateral inicial, objetivo FC <= 60 lpm y PAS 100–120 mmHg, perfusiones IV activas (recordando límite 12 h en clevidipino) y resultado de angio-TC.",
+          "seguimiento": "Seguimiento estrecho en Cirugía Cardiaca/Vascular y Unidad de Hipertensión tras el alta hospitalaria con control estricto de PA e imagen aórtica seriada.",
+          "signos_de_alarma": "Dolor torácico o interescapular desgarrador recurrente, déficit neurológico, anuria, frialdad/dolor de extremidad o hipotensión.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante reaparición de dolor torácico/dorsal súbito o pérdida de fuerza."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
+      "profile_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_GI_OR_BILIARY_DRAINAGE_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_GI_OR_BILIARY_DRAINAGE_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias NO aplicable en pancreatitis aguda moderada-grave ni en colangitis aguda. Destino obligatorio: ingreso hospitalario / CPRE / UCI (A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: abstinencia estricta de alcohol/tabaco, control de triglicéridos si hipertrigliceridemia y planificación de colecistectomía en el mismo ingreso si biliar leve (ACG 2024).",
+          "cuidados_y_recomendaciones": "Transferencia con volumen exacto de Ringer Lactato infundido, balance hídrico, presencia o ausencia de colangitis, antibiótico IV administrado (sin mezclar ceftriaxona con Ringer Lactato) y hora solicitada de CPRE.",
+          "seguimiento": "Seguimiento por Digestivo / Cirugía General (colecistectomía precoz en pancreatitis biliar leve para evitar recurrencias).",
+          "signos_de_alarma": "Empeoramiento del dolor abdominal, fiebre/escalofríos, ictericia progresiva, falta de aire (sobrecarga hídrica/SDRA) o disminución de la orina.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante fiebre alta, ictericia, vómitos persistentes o dolor abdominal intenso."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-thyroid-storm-and-myxedema-coma-adult",
+      "profile_file": "profile_admission_ready_tx_thyroid_storm_and_myxedema_coma_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_ENDOCRINE_ICU_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_ENDOCRINE_ICU_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en tormenta tiroidea y coma mixedematoso. Destino obligatorio: UCI / Endocrinología (A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias.",
+          "cuidados_y_recomendaciones": "Transferencia con hora exacta de tionamida y verificación de intervalo >= 1 h antes de yodo (tormenta), o hora exacta de hidrocortisona previa a levotiroxina IV (mixedema).",
+          "seguimiento": "Seguimiento hospitalario y ambulatorio estrecho con Endocrinología.",
+          "signos_de_alarma": "Empeoramiento neurológico, hipertermia/hipotermia refractaria, taquiarritmia/IC, hipoventilación o fiebre/odinofagia tardía por agranulocitosis.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante fiebre/dolor de garganta tomando antitiroideos, palpitaciones graves o somnolencia extrema."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis",
+      "profile_file": "profile_admission_ready_tx_pediatric_bronchiolitis_and_febrile_infant_sepsis_v1.json",
+      "discharge_template_id": "disch-pediatric-uncomplicated-bronchiolitis",
+      "direct_ed_discharge_allowed": true,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "disch-pediatric-uncomplicated-bronchiolitis",
+        "tratamiento_domiciliario": [
+          "Solo aplicable a bronquiolitis leve no complicada validada para alta: el tratamiento fundamental son **lavados nasales frecuentes con suero fisiológico** antes de las tomas y antes de dormir, y ofrecer tomas más pequeñas y frecuentes.",
+          "NO administrar jarabes antitusígenos, mucolíticos, descongestionantes ni inhaladores/corticoides no indicados expresamente por el pediatra.",
+          "Antitérmico por peso real confirmado (paracetamol; ibuprofeno solo si `>= 3–6 meses` y buena hidratación) únicamente si fiebre con malestar."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Mantener al lactante en ambiente libre de humo de tabaco, bien hidratado y vigilando el número de pañales mojados.",
+          "La dificultad respiratoria y los mocos suelen empeorar entre el **3.º y 5.º día** antes de empezar a mejorar; la tos puede durar 2–3 semanas."
+        ],
+        "seguimiento": [
+          "Control clínico con su pediatra en **24–48 horas** (OBLIGATORIO en **24 horas** si se trata de un lactante febril de `29–60 días` de bajo riesgo en observación domiciliaria)."
+        ],
+        "signos_de_alarma": [
+          "Pausas en la respiración (apneas), respiración muy rápida o hundimiento marcado de costillas/cuello/abdomen.",
+          "Color pálido, grisáceo o azulado en labios o piel, o quejido continuo al respirar.",
+          "Rechazo de tomas (ingesta menor a la mitad de lo habitual), vómitos repetidos o ausencia de pañales mojados durante `> 6–8 horas`.",
+          "Decaimiento intenso, irritabilidad inconsolable o dificultad para despertarse."
+        ],
+        "criterios_de_reconsulta": [
+          "Acudir DE INMEDIATO a Urgencias Pediátricas o activar los servicios de emergencias médicas locales ante pausas respiratorias, color azulado, decaimiento o incapacidad para alimentarse."
+        ]
+      }
+    }
+  ]
+}

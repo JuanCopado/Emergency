@@ -17,13 +17,14 @@ EXPECTED = {
     2: ["tx-sepsis-septic-shock-adult", "tx-acute-ischemic-stroke-adult", "tx-status-epilepticus-adult-pediatric", "tx-acute-bacterial-meningitis-adult"],
     3: ["tx-severe-hyperkalemia-adult", "tx-nste-acs-adult", "tx-ich-and-sah-adult", "tx-acute-adrenal-crisis-adult"],
     4: ["tx-severe-symptomatic-hyponatremia-adult", "tx-acetaminophen-and-opioid-overdose-adult", "tx-bradyarrhythmia-and-tachyarrhythmia-adult", "tx-major-trauma-hemorrhagic-shock-adult"],
+    5: ["tx-hypertensive-emergency-and-aortic-dissection-adult", "tx-acute-pancreatitis-and-cholangitis-adult", "tx-thyroid-storm-and-myxedema-coma-adult", "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis"],
 }
 
 
 class Batches(unittest.TestCase):
-    def test_sixteen_profiles_in_four_batches_hash_pinned_and_structurally_clean(self):
+    def test_twenty_profiles_in_five_batches_hash_pinned_and_structurally_clean(self):
         self.assertIs(REPORT["runtime_enabled"], False)
-        self.assertEqual(len(REPORT["profiles"]), 16)
+        self.assertEqual(len(REPORT["profiles"]), 20)
         for batch, ids in EXPECTED.items():
             self.assertEqual([r["profile_id"] for r in REPORT["profiles"] if r["batch"] == batch], ids)
         for pid, row in ROWS.items():

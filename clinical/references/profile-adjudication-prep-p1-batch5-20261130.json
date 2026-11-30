@@ -1,0 +1,82 @@
+{
+  "schema": "emergency.p1-batch5-profile-adjudication-prep.pr157.v1",
+  "generated_utc": "2026-11-30T21:14:00Z",
+  "pr_reference": "PR157 (incremental Gemini delivery — P1 Batch 5: profiles 28 to 31)",
+  "status": "REVIEW_ONLY_NOT_ADMITTED",
+  "runtime_enabled": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "self_review_disclosure": "Paquete P1 Lote 5 (emergencia HTA/disección aórtica, pancreatitis/colangitis, tormenta tiroidea/coma mixedematoso y pediatría urgente bronquiolitis/lactante febril/sepsis Phoenix 2024) elaborado por Gemini con fuentes primarias; NO constituye validación clínica independiente humana.",
+  "profiles": [
+    {
+      "profile_id": "tx-hypertensive-emergency-and-aortic-dissection-adult",
+      "file": "profile_admission_ready_tx_hypertensive_emergency_and_aortic_dissection_adult_v1.json",
+      "sha256": "eb6976ea332232a26b1b732a4696a3f6318e1ea8531b061df9316266cda2ad4d",
+      "bytes": 16782,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "cockcroft-gault",
+        "map",
+        "news2"
+      ]
+    },
+    {
+      "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
+      "file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v1.json",
+      "sha256": "16585c58468b3b60647077e3aa6643c0059861df7c31f184805da0acf7a9d414",
+      "bytes": 17831,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "cockcroft-gault",
+        "corrected-calcium",
+        "kdigo-aki",
+        "news2",
+        "sofa"
+      ]
+    },
+    {
+      "profile_id": "tx-thyroid-storm-and-myxedema-coma-adult",
+      "file": "profile_admission_ready_tx_thyroid_storm_and_myxedema_coma_adult_v1.json",
+      "sha256": "9ec8664db778e9076621dc2908abcc931358d2e81ea1ae1a425a74da613e768d",
+      "bytes": 18600,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "map",
+        "news2"
+      ]
+    },
+    {
+      "profile_id": "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis",
+      "file": "profile_admission_ready_tx_pediatric_bronchiolitis_and_febrile_infant_sepsis_v1.json",
+      "sha256": "33f8c3fb44db3d8aa6bdcccd9e91e6aebcb5a74e10c1d4d31036b154d84551ef",
+      "bytes": 18393,
+      "profile_version_declared": "v1",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "intl06_remaining_findings": [],
+      "test_cases_count": 7,
+      "canonical_calculators_verified": [
+        "bedside-schwartz",
+        "mgkg-dose",
+        "pews"
+      ]
+    }
+  ]
+}

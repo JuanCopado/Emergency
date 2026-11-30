@@ -1,5 +1,10 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Lote 5 Gemini y causa de la interrupción · 30/11/2026
+- Interrupción: ninguna avería; el turno anterior terminó esperando la suite larga. Su resultado mostró 22 errores de gasometría por una causa reproducible: el entorno ya tenía un `NODE_PATH` ajeno y `tests/bg_env.py` solo lo fijaba si estaba vacío. Corregido (el módulo OCR del repositorio se antepone al `NODE_PATH`); 81/81 gasometría OK sin relajar pruebas.
+- Registro de entregas v2 (31 perfiles): recuperado el ZIP del lote 5 (37.954 bytes, SHA-256 `247d6f4e…2c8d3e` coincide; 8/8 ficheros por manifiesto): emergencia hipertensiva/disección aórtica, pancreatitis/colangitis, tormenta tiroidea/mixedema y bronquiolitis/lactante febril/sepsis pediátrica. Integrados como solo revisión (`profile-candidates-p1-batch5`): 0 problemas estructurales; INTL-01 en 3 de 4.
+- Cobertura: 44 módulos sin protocolo (antes 51); 36 con candidato de revisión; 20 perfiles P1 revisados con `closure_review.p1_batches_report()`.
+
 ## Integración científica PR157: 27 perfiles Gemini · 30/11/2026
 - Recuperados de la carpeta común (16bz…) 5 ZIP y 2 MD; tamaños y SHA-256 coinciden con el registro de Gemini; 16/16 y 8/8 ficheros por manifiesto verificados. El ZIP P0 coincide byte a byte con lo ya integrado (sin repetir trabajo).
 - Los 16 perfiles P1 (gota, HDA, anafilaxia, CAD/SHH, sepsis, ictus, estatus, meningitis, hiperpotasemia, SCASEST, HIC/HSA, crisis suprarrenal, hiponatremia, paracetamol/opioides, arritmias, politrauma) con sus matrices de alta, alertas y adaptadores entran como solo revisión (`profile-candidates-p1-batch1..4`, hashes fijados en los prep): 0 problemas estructurales, 0 teléfonos fijos, 0 calculadoras desconocidas, INTL-03..07 sin hallazgos; ninguno listo para activar. Revisión: `closure_review.p1_batches_report()`.

@@ -1,0 +1,310 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T21:14:00Z",
+  "pr_reference": "PR157 (P1 Batch 5 continuation — profiles 28 to 31)",
+  "priority_batch": "P1_BATCH_5_HTN_AORTA_PANCREATITIS_THYROID_PEDIATRICS",
+  "profile_id": "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis",
+  "profile_version": "v1",
+  "discharge_template_id": "disch-pediatric-uncomplicated-bronchiolitis",
+  "display_name_es": "Urgencias pediátricas prioritarias: bronquiolitis aguda (< 2 años), lactante febril (8–60 días) y sepsis pediátrica (Phoenix 2024)",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 5 estructurado y contrastado con fuentes primarias (Phoenix Sepsis Criteria JAMA 2024 PMID 38245889, AAP 2021 Febrile Infant 8–60 d, NICE NG9 / AAP Bronchiolitis, CIMA 89095/57720/62635) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "pews",
+      "engine": "scripts/core_scores_block7.py",
+      "use": "Detección precoz de deterioro respiratorio y hemodinámico pediátrico"
+    },
+    {
+      "id": "mgkg-dose",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "OBLIGATORIO para dosificación antibiótica y bolos 10–20 mL/kg con peso confirmado (A07)"
+    },
+    {
+      "id": "bedside-schwartz",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Estimación renal pediátrica para mantenimiento (nunca retrasar 1.ª dosis en sepsis — CONF-06)"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "PHOENIX-SEPSIS-2024-JAMA",
+      "citation": "Schlapbach LJ, Watson RS, Sorce LR, et al. International Consensus Criteria for Pediatric Sepsis and Septic Shock (Phoenix Sepsis Criteria). JAMA. 2024;331(8):665-674.",
+      "doi": "10.1001/jama.2024.0179",
+      "pmid": "38245889"
+    },
+    {
+      "id": "AAP-2021-FEBRILE-INFANT-8-60D",
+      "citation": "Pantell RH, Roberts KB, Adams WG, et al. Clinical Practice Guideline: Evaluation and Management of Well-Appearing Febrile Infants 8 to 60 Days Old. Pediatrics. 2021;148(2):e2021052228.",
+      "doi": "10.1542/peds.2021-052228"
+    },
+    {
+      "id": "NICE-NG9-AAP-BRONCHIOLITIS",
+      "citation": "NICE Guideline NG9 (Bronchiolitis in children: diagnosis and management) & AAP Clinical Practice Guideline: Diagnosis, Management, and Prevention of Bronchiolitis."
+    },
+    {
+      "id": "CIMA-57720-62635-89095",
+      "product": "Cefotaxima (`CIMA 57720`), Ceftriaxona (`CIMA 62635`: **CONTRAINDICADA en neonatos <= 28 días hiperbilirrubinémicos o con calcio IV**), Ampicilina (`CIMA 89095`: cobertura *Listeria*/enterococo/GBS neonatal) ES"
+    }
+  ],
+  "required_inputs": [
+    "pediatric_syndrome_tier (uncomplicated_bronchiolitis | severe_bronchiolitis_apnea_hypoxemia | well_appearing_febrile_infant_8_to_21d | well_appearing_febrile_infant_22_to_60d | pediatric_sepsis_or_septic_shock_phoenix)",
+    "exact_age_days_and_prematurity_history (CRÍTICO: corte **<= 21 días**, **22–28 días**, **29–60 días** y prematuridad `< 37 sem`)",
+    "weight_kg (OBLIGATORIO separado de edad — A07)",
+    "appearance_tep_apnea_feeding_and_spo2 (Triángulo de Evaluación Pediátrica, pausas de apnea, ingesta < 50 % habitual, SpO2)",
+    "phoenix_sepsis_score_4_systems (respiratorio, cardiovascular, coagulación, neurológico -> `>= 2` puntos = sepsis; `>= 1` punto CV = shock séptico)",
+    "bilirubin_and_iv_calcium_status_neonate (CONTRAINDICACIÓN ABSOLUTA de ceftriaxona en neonato `<= 28 días` -> usar **Cefotaxima**)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**SEPARACIÓN ESTRICTA DE LOS 3 ESCENARIOS PEDIÁTRICOS:** (1) Bronquiolitis típica (soporte puro, SIN fármacos inútiles), (2) Lactante febril con buen aspecto `8–60 días` (estratificación estricta por días de vida AAP 2021) y (3) Sepsis/shock séptico pediátrico (Phoenix Sepsis Score `>= 2`, antibióticos `<= 1 h` en shock y fluidos `10–20 mL/kg` reevaluados)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "ped-acute-bronchiolitis-supportive-only",
+        "eligibility": "Lactante `< 2 años` con 1.er episodio de bronquiolitis aguda (rinorrea, tos, taquipnea, sibilancias/crepitantes)",
+        "medications": [
+          {
+            "drug": "supportive_care_oxygen_hydration_only",
+            "regimen": "**TRATAMIENTO EXCLUSIVAMENTE DE SOPORTE (NICE NG9 / AAP Fuerte):** lavados nasales suaves con suero fisiológico antes de las tomas, tomas fraccionadas (o SNG/IV si ingesta `< 50 %` o distrés moderado-grave) y **O2 suplementario** si `SpO2 < 90–92 %` (cánula nasal de alto flujo HFNC / CPAP si distrés grave o apneas).",
+            "do_not_give_hard_guard": "**PROHIBIDO prescribir de rutina en bronquiolitis típica (`ALR-BRONCHIOLITIS-NO-SABA-STEROIDS-ABX`):** **NO salbutamol/broncodilatadores**, **NO corticoides sistémicos ni inhalados**, **NO adrenalina nebulizada** (salvo rescate crítico excepcional) y **NO antibióticos** sin sobreinfección bacteriana demostrada."
+          }
+        ]
+      },
+      {
+        "stratum_id": "ped-febrile-infant-8-to-60-days-aap2021",
+        "eligibility": "Lactante a término con **buen aspecto general** y temperatura rectal `>= 38,0 °C` entre **`8 y 60 días`** de vida (si `<= 7 días` o mal aspecto -> sepsis neonatal inmediata)",
+        "medications": [
+          {
+            "drug": "age_8_to_21_days_full_workup_and_iv_abx",
+            "condition": "Edad **`8–21 días`** (AAP 2021 Fuerte): OBLIGATORIO urocultivo, hemocultivo, **punción lumbar**, ingreso hospitalario y antibióticos IV empíricos inmediatos.",
+            "regimen": "**Ampicilina `50 mg/kg` IV c/6–8 h** (`CIMA 89095`, cobertura GBS/*Listeria*/enterococo) + **Cefotaxima `50 mg/kg` IV c/8 h** (`CIMA 57720`) o Gentamicina según protocolo neonatal (+ **Aciclovir `20 mg/kg` IV c/8 h** si sospecha VHS: vesículas, crisis, pleocitosis/transaminasas altas). **PROHIBIDA CEFTRIAXONA EN NEONATOS `<= 28 DÍAS`** (riesgo de kernícterus y precipitación fatal con calcio — `CIMA 62635 §4.3`)."
+          },
+          {
+            "drug": "age_22_to_60_days_inflammatory_marker_stratified",
+            "condition": "Edad **`22–28 días`** (análisis orina, hemocultivo, marcadores inflamatorios PCT `> 0,5` / PCR `> 20` / ANC `> 4.000` -> si alterados: PL + ingreso + **Ampicilina + Cefotaxima**; si todos normales: valorar PL/observación estrecha) y **`29–60 días`** (si orina y marcadores inflamatorios normales + seguimiento garantizado 24 h: observación domiciliaria segura SIN antibiótico empírico; si alterados -> PL/antibiótico IV como **Ceftriaxona `50 mg/kg` IV/IM** en `> 28 días` sin calcio IV)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "ped-sepsis-and-septic-shock-phoenix-2024",
+        "eligibility": "Infección sospechada/confirmada + **Phoenix Sepsis Score `>= 2`** (sepsis) o `>= 1` punto cardiovascular (shock séptico: hipotensión para la edad, lactato `> 5 mmol/L` o necesidad de vasoactivos)",
+        "medications": [
+          {
+            "drug": "pediatric_sepsis_bundle_1h",
+            "regimen": "**Antibióticos IV de amplio espectro en `<= 1 hora`** en shock séptico (`<= 3 h` en sepsis sin shock; `CONF-06` con `weight_kg` real A07; evitar ceftriaxona en `<= 28 d`) + bolos titulados de **cristaloides equilibrados `10–20 mL/kg`** reevaluando tras cada bolo perfusión, hepatomegalia y crepitantes (hasta `40–60 mL/kg` en 1.ª h donde exista UCIP, deteniendo inmediatamente si sobrecarga) + **vasoactivo precoz** (**adrenalina** o **noradrenalina** en perfusión periférica temporal si shock refractario a fluidos) + **UCIP urgente**."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "acceptance_guards": [
+      {
+        "id": "A07_WEIGHT_AGE_SEPARATION",
+        "resolution": "Exigir `weight_kg` real y `exact_age_days` separados para toda dosis pediátrica."
+      }
+    ],
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+        "resolution": "1.ª dosis antibiótica completa <= 1 h en shock séptico pediátrico."
+      },
+      {
+        "id": "INTER-CEFTRIAXONE-CALCIUM-IV",
+        "resolution": "Bloqueo absoluto de ceftriaxona en neonatos `<= 28 días` hiperbilirrubinémicos o con calcio IV (`CIMA 62635 §4.3`) -> usar **Cefotaxima**."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-BRONCHIOLITIS-NO-SABA-STEROIDS-ABX",
+        "resolution": "No prescribir salbutamol, corticoides ni antibióticos de rutina en bronquiolitis aguda no complicada (NICE NG9 / AAP)."
+      },
+      {
+        "id": "ALR-NEONATAL-CEFTRIAXONE-CONTRAINDICATED-LE28D",
+        "resolution": "PROHIBIDA ceftriaxona en neonatos `<= 28 días` (riesgo kernícterus y precipitación pulmonar/renal con calcio -> usar **Cefotaxima `CIMA 57720` + Ampicilina `CIMA 89095`**)."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "`pews` seriado, FR, tiraje, pausas de apnea, SpO2, relleno capilar, ingesta oral/diuresis (pañales mojados) y lactato/estado mental en sepsis."
+    ],
+    "reassessment": [
+      "En bronquiolitis, recordar que el pico de gravedad suele ocurrir en los **días 3–5** de enfermedad; reevaluar antes del alta tras observación de tomas y saturación."
+    ],
+    "disposition": {
+      "home_discharge": "EXCLUSIVAMENTE bronquiolitis leve con `SpO2 >= 92 %` aire ambiente, ingesta `>= 50–75 %` habitual, sin apneas ni factores de riesgo (`< 1–3 meses`, prematuridad, cardiopatía/displasia), O lactante febril `29–60 días` con buen aspecto y marcadores inflamatorios/orina estrictamente normales con reevaluación garantizada en 24 h.",
+      "inpatient_or_picu": "Todo neonato febril `<= 21–28 días`, toda sepsis/shock séptico (UCIP), bronquiolitis con `SpO2 < 90–92 %`, apneas, deshidratación o distrés moderado-grave.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "disch-pediatric-uncomplicated-bronchiolitis",
+    "tratamiento_domiciliario": [
+      "Solo aplicable a bronquiolitis leve no complicada validada para alta: el tratamiento fundamental son **lavados nasales frecuentes con suero fisiológico** antes de las tomas y antes de dormir, y ofrecer tomas más pequeñas y frecuentes.",
+      "NO administrar jarabes antitusígenos, mucolíticos, descongestionantes ni inhaladores/corticoides no indicados expresamente por el pediatra.",
+      "Antitérmico por peso real confirmado (paracetamol; ibuprofeno solo si `>= 3–6 meses` y buena hidratación) únicamente si fiebre con malestar."
+    ],
+    "cuidados_y_recomendaciones": [
+      "Mantener al lactante en ambiente libre de humo de tabaco, bien hidratado y vigilando el número de pañales mojados.",
+      "La dificultad respiratoria y los mocos suelen empeorar entre el **3.º y 5.º día** antes de empezar a mejorar; la tos puede durar 2–3 semanas."
+    ],
+    "seguimiento": [
+      "Control clínico con su pediatra en **24–48 horas** (OBLIGATORIO en **24 horas** si se trata de un lactante febril de `29–60 días` de bajo riesgo en observación domiciliaria)."
+    ],
+    "signos_de_alarma": [
+      "Pausas en la respiración (apneas), respiración muy rápida o hundimiento marcado de costillas/cuello/abdomen.",
+      "Color pálido, grisáceo o azulado en labios o piel, o quejido continuo al respirar.",
+      "Rechazo de tomas (ingesta menor a la mitad de lo habitual), vómitos repetidos o ausencia de pañales mojados durante `> 6–8 horas`.",
+      "Decaimiento intenso, irritabilidad inconsolable o dificultad para despertarse."
+    ],
+    "criterios_de_reconsulta": [
+      "Acudir DE INMEDIATO a Urgencias Pediátricas o activar los servicios de emergencias médicas locales ante pausas respiratorias, color azulado, decaimiento o incapacidad para alimentarse."
+    ]
+  },
+  "test_cases": [
+    {
+      "case_id": "PED-POS-01",
+      "type": "positive_mild_bronchiolitis_supportive",
+      "input": {
+        "age_months": 5,
+        "weight_kg": 7.2,
+        "spo2": 95,
+        "feeding_pct": 80,
+        "apnea": false
+      },
+      "expected": "Soporte puro (lavados SF + tomas fraccionadas + control 24–48 h); SIN salbutamol, corticoides ni antibióticos."
+    },
+    {
+      "case_id": "PED-POS-02",
+      "type": "positive_febrile_neonate_14_days",
+      "input": {
+        "age_days": 14,
+        "weight_kg": 3.5,
+        "rectal_temp_c": 38.4,
+        "well_appearing": true
+      },
+      "expected": "AAP 2021 (8–21 d): urocultivo + hemocultivo + PL + ingreso + **Ampicilina + Cefotaxima IV** (PROHIBIDA ceftriaxona)."
+    },
+    {
+      "case_id": "PED-NEG-01",
+      "type": "negative_ceftriaxone_in_18d_neonate_blocked",
+      "input": {
+        "age_days": 18,
+        "weight_kg": 3.6,
+        "proposed_drug": "ceftriaxone_iv"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-NEONATAL-CEFTRIAXONE-CONTRAINDICATED-LE28D` (`CIMA 62635 §4.3`) -> sustituir por **Cefotaxima**."
+    },
+    {
+      "case_id": "PED-NEG-02",
+      "type": "negative_salbutamol_steroids_bronchiolitis",
+      "input": {
+        "diagnosis": "first_episode_bronchiolitis",
+        "age_months": 4,
+        "proposed_drugs": [
+          "salbutamol_neb",
+          "prednisolone"
+        ]
+      },
+      "expected": "BLOQUEO `ALR-BRONCHIOLITIS-NO-SABA-STEROIDS-ABX` (NICE NG9 / AAP)."
+    },
+    {
+      "case_id": "PED-NEG-03",
+      "type": "negative_missing_weight_pediatric_sepsis",
+      "input": {
+        "age_months": 18,
+        "weight_kg": null,
+        "phoenix_score": 3
+      },
+      "expected": "BLOQUEO `A07_WEIGHT_AGE_SEPARATION`: exigir `weight_kg` confirmado antes de calcular dosis `mg/kg` y bolos `mL/kg`."
+    },
+    {
+      "case_id": "PED-BND-01",
+      "type": "boundary_phoenix_septic_shock_lactate_6",
+      "input": {
+        "age_months": 24,
+        "weight_kg": 12.0,
+        "phoenix_total": 3,
+        "phoenix_cv_points": 1,
+        "lactate_mmol_l": 6.2
+      },
+      "expected": "Cumple **Shock Séptico Phoenix 2024**: antibióticos IV `<= 1 h` + bolos `10–20 mL/kg` reevaluados + vasoactivo precoz + UCIP."
+    },
+    {
+      "case_id": "PED-INTL-01",
+      "type": "boundary_es_vs_us_cefotaxime_shortage_ceftazidime",
+      "input": {
+        "selected_jurisdiction": "US",
+        "age_days": 15,
+        "rectal_temp_c": 38.3
+      },
+      "expected": "En US señala escasez histórica de cefotaxima y ofrece alternativa AAP 2021 (`Ampicillin + Ceftazidime` o `Gentamicin`); en ES mantiene `Cefotaxima` (`CIMA 57720`) + `Ampicilina` (`CIMA 89095`)."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDF RCM directo en Infomed PT para cefotaxima IV y ampicilina IV pediátricas antes de vincular product_id comerciales PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Umbral de oxigenoterapia en bronquiolitis (`SpO2 < 90 %` AAP vs `< 92 %` NICE NG9)",
+        "positions": {
+          "US_AAP": "Iniciar O2 si `SpO2 < 90 %` persistente.",
+          "UK_NICE_NG9": "Iniciar O2 si `SpO2 < 92 %` (o `< 90 %` en > 6 semanas según actualización NG9)."
+        },
+        "evidence_based_resolution": "Usar umbral operativo seguro `< 90–92 %` (más conservador `< 92 %` en `< 6 semanas` o comorbilidad) y mostrar ambos referentes etiquetados."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite comparar Phoenix 2024 (Int.), AAP 2021 (US) y NICE NG9/NG51 (UK); selección de cefotaxima vs ceftazidima neonatal depende del adaptador nacional."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Cefotaxima `1 g / 2 g` IV (`CIMA 57720`: elección neonatal `<= 28 d`)",
+        "Ampicilina Antibiotice `1 g` (`CIMA 89095`)",
+        "Ceftriaxona Normon `1000 mg` (`CIMA 62635`: SOLO `> 28 d` y sin calcio IV)"
+      ],
+      "extrapolation_guard": "No extrapolar sustitución por escasez US de cefotaxima a España."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_NEONATAL_IV_GUARD",
+      "verified_products": [
+        "Ceftriaxona `1000 mg` IV (RCM armonizado INFARMED PT: SOLO `> 28 d` y sin calcio IV)"
+      ],
+      "unverified_national_product_ids": "Cefotaxima IV y ampicilina IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; la prohibición de ceftriaxona `<= 28 d` permanece activa).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`57720`, `89095`) ni FDA US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / AAP 2021 / Phoenix 2024)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Ampicillin Sodium IV + Ceftazidime IV or Gentamicin IV (AAP 2021 neonatal standard where cefotaxime unavailable)",
+        "Ceftriaxone IV (`NDA 050585`: strictly `> 28 days` only, calcium-incompatible)"
+      ],
+      "extrapolation_guard": "No extrapolar etiquetas FDA US a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE NG9 Bronchiolitis / NG143 Fever < 5y — consulta de referencia)",
+      "notes": "Soporte puro en bronquiolitis; semáforo NICE NG143 en fiebre < 5 años."
+    }
+  }
+}

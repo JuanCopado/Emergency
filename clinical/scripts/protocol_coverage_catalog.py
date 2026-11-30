@@ -44,6 +44,11 @@ PROFILE_MODULES = {
     "tx-acetaminophen-and-opioid-overdose-adult": ("toxicology",),
     "tx-bradyarrhythmia-and-tachyarrhythmia-adult": ("adult-arrhythmias",),
     "tx-major-trauma-hemorrhagic-shock-adult": ("trauma-major-hemorrhage",),
+    # Gemini P1 batch 5 (review-only, PR157)
+    "tx-hypertensive-emergency-and-aortic-dissection-adult": ("hypertensive-emergencies", "acute-aortic-syndrome"),
+    "tx-acute-pancreatitis-and-cholangitis-adult": ("pancreatitis",),
+    "tx-thyroid-storm-and-myxedema-coma-adult": ("thyroid-storm", "myxedema-coma"),
+    "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis": ("bronchiolitis", "febrile-infant-0-90-days", "pediatric-sepsis"),
 }
 PROCEDURE_BUNDLES = ("procedures-pharmacology.md", "emergency-procedures-index.md", "emergency-procedures-visual.md", "emergency-procedures-physician-visual-index.md")
 

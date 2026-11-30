@@ -1,0 +1,94 @@
+{
+  "schema": "emergency.reusable-national-pharmacological-adapter-contracts.p1-batch5.v1",
+  "generated_utc": "2026-11-30T21:14:00Z",
+  "pr_reference": "PR157 (P1 Batch 5 International Adaptation)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "architecture_invariants": {
+    "country_separated_from_ui_language": true,
+    "selectable_countries_territories_preserved": 249,
+    "protocol_duplication_by_country_prohibited": true,
+    "cross_country_smpc_extrapolation_allowed": false
+  },
+  "reusable_molecule_contracts": {
+    "clevidipine_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Cleviprex 0,5 mg/mL (CIMA 76595: soy/egg allergy, undiluted, 12 h hang-time)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Cleviprex 0.5 mg/mL IV emulsion (12 h hang-time)"
+      }
+    },
+    "piperacillin_tazobactam_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Piperacilina/Tazobactam Kabi/Sala 4 g/0,5 g (CIMA 71601/68080: 30 min)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Zosyn 4.5 g IV"
+      }
+    },
+    "metronidazole_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Metronidazol Braun/Normon 5 mg/mL (CIMA 59662/62224: 500 mg/100 mL)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Metronidazole Injection 500 mg/100 mL"
+      }
+    },
+    "thionamides_and_propranolol": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_AND_MSE_CONTRACT",
+        "products": [
+          "Tirodril 5 mg (CIMA 24700)",
+          "Sumial 10/40 mg (CIMA 42504/42506)",
+          "PTU via AEMPS MSE"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": []
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Propylthiouracil 50 mg",
+          "Methimazole 10 mg",
+          "Propranolol"
+        ]
+      }
+    },
+    "levothyroxine_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "product": "Levotiroxina Sanofi 500 mcg IV (CIMA 77114: 2 h stability, 2–8 C, steroid first)"
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "product": null
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "product": "Levothyroxine Sodium for Injection 100/200/500 mcg"
+      }
+    }
+  }
+}
