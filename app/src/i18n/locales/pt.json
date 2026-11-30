@@ -365,7 +365,12 @@
       "unknown": "Desconhecido",
       "declared-present": "Declarado disponível (não verificado)",
       "declared-unavailable": "Declarado indisponível (não verificado)"
-    }
+    },
+    "noNationalAdapter": "Sem adaptador nacional verificado",
+    "suggestionLabel": "Sugestão de país",
+    "suggestion": "Pelo fuso horário deste dispositivo poderá exercer em {{country}}. É apenas uma sugestão: não altera o idioma nem se aplica sem a sua confirmação.",
+    "suggestionConfirm": "Confirmar {{country}}",
+    "suggestionDismiss": "Ignorar"
   },
   "countryNotes": {
     "noDifference": "Revisto · sem diferenças materiais",

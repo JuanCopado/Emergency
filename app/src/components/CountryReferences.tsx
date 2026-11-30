@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { reviewedWithoutDifference, topicReviews } from '../context/country-notes';
 import dossier from '../../../clinical/references/t02-country-notes.json';
-import { countries, loadContext } from '../context/reference-context';
+import { loadContext } from '../context/reference-context';
+import { countryOptions } from '../context/world-countries';
 
 const euCountries = new Set(['DE', 'ES', 'FR', 'IT', 'PT']);
 const moduleTopics: Record<string, string[]> = {
@@ -61,7 +62,6 @@ export default function CountryReferences({ primary = loadContext().value.countr
   if (moduleId !== undefined) topics = moduleTopics[moduleId] ?? [];
   else if (drug !== undefined) topics = drugTopic ? [drugTopic] : [];
   else if (topic) topics = [topic];
-  const names = new Intl.DisplayNames([i18n.language], { type: 'region' });
   const shared = dossier.records.filter(record => topics.includes(record.topic))
     .flatMap(record => record.sources.filter(source => source.scope === 'INT'));
   return <section className="card space-y-3 p-4 text-sm print:hidden">
@@ -73,8 +73,8 @@ export default function CountryReferences({ primary = loadContext().value.countr
     </select></label>}
     <label className="block">{t('countryNotes.compare')} <select value={compare} onChange={event => setCompare(event.target.value)}>
       <option value="">{t('countryNotes.off')}</option>
-      {countries.filter(country => country.code !== primary).map(country =>
-        <option key={country.code} value={country.code}>{names.of(country.code)}</option>)}
+      {countryOptions(i18n.language).filter(country => country.code !== primary).map(country =>
+        <option key={country.code} value={country.code}>{country.name}</option>)}
     </select></label>
     <div className="grid gap-4 sm:grid-cols-2"><CountryColumn code={primary} topics={topics} />
       {compare && compare !== primary && <CountryColumn code={compare} topics={topics} />}</div>
