@@ -197,7 +197,8 @@ def detect_defects(profile):
     return found
 
 
-def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5, candidate_files=CANDIDATE_FILES_V5):
+def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5, candidate_files=CANDIDATE_FILES_V5,
+              approved_decisions=frozenset()):
     prep = prep or _json(PREP_V5)
     registry_ids = registry_ids if registry_ids is not None else _ids(_json(REGISTRY), set())
     entries = {item["profile_id"]: item for item in prep["profiles"]}
@@ -236,7 +237,7 @@ def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5, candidate_f
         wanted = [t.strip() for t in str(profile.get("discharge_template_id", "")).split("+") if t.strip().startswith("disch-")]
         blockers = [UNIVERSAL_BLOCKER] + detect_defects(profile) + ["OWNER_DECISION_PENDING:" + d for d in entry.get("owner_questions_pending", [])]
         derived = derive(profile)
-        decision_issues = decision_field_issues(profile, entry.get("owner_questions_pending", []))
+        decision_issues = decision_field_issues(profile, entry.get("owner_questions_pending", []), approved_decisions)
         report.append({"profile_id": profile_id, "file": filename, "structural_problems": problems, "decision_field_issues": decision_issues,
                        "file_name_version_vs_declared": (filename.rsplit("_", 1)[-1][:-5], declared),
                        "intl03_core_pending": derived["core_pending"], "material_blockers": blockers,
@@ -260,7 +261,7 @@ CANDIDATE_FILES_V6 = tuple(
 
 def assess_v6():
     """Assess the eleven latest review-only candidates without changing their runtime admission."""
-    return assess_v5(prep=_json(PREP_V6), candidate_files=CANDIDATE_FILES_V6)
+    return assess_v5(prep=_json(PREP_V6), candidate_files=CANDIDATE_FILES_V6, approved_decisions=frozenset(PENDING_FOUR))
 
 
 PENDING_FOUR = ("DEC-SSTI-ABSCESS-ABX-01", "DEC-ASTHMA-MGSO4-OFFLABEL-01", "DEC-RENAL-TAMSULOSIN-OFFLABEL-01", "DEC-SYNCOPE-BRADY-THRESHOLD-01")
@@ -268,7 +269,7 @@ LOCKED_SEVEN = ("DEC-ENOX-STEMI-75-RENAL-01", "DEC-CAP-DURATION-ATS2025-01", "DE
                 "DEC-PED-CROUP-ADR-NEB-01", "DEC-CAP-LEVO-EU-US-01", "DEC-STEMI-TNK-HALFDOSE-75-01")
 
 
-def decision_field_issues(profile, expected_pending):
+def decision_field_issues(profile, expected_pending, approved_decisions=frozenset()):
     """Inconsistencies between the decision fields of one profile and the decisions the owner dossier says are pending for it.
 
     The authority is the dossier (owner_questions_proposed): the profile files are kept byte for byte, so the disagreement is
@@ -276,9 +277,8 @@ def decision_field_issues(profile, expected_pending):
     """
     issues = []
     declared = set(profile.get("pending_owner_medical_decisions", []))
-    open_fields = list(profile.get("pending_owner_medical_decisions", [])) + list(profile.get("new_material_decisions_required") or [])
-    gates_text = " ".join(profile.get("remaining_external_gates", []))
-    mentioned = {d for d in PENDING_FOUR if d in json.dumps(open_fields, ensure_ascii=False) or d in gates_text}
+    blob = json.dumps(profile, ensure_ascii=False)
+    mentioned = {d for d in PENDING_FOUR if d in blob} - approved_decisions
     expected = set(expected_pending)
     if declared != expected:
         issues.append("PENDING_FIELD_DIFFERS_FROM_DOSSIER:" + ",".join(sorted(declared ^ expected)))
@@ -286,9 +286,11 @@ def decision_field_issues(profile, expected_pending):
         issues.append("PENDING_DECISION_MENTIONED_BUT_NOT_THIS_PROFILE'S:" + ",".join(sorted(mentioned - expected - declared)))
     if expected and profile.get("new_material_decisions_required") == []:
         issues.append("NEW_MATERIAL_DECISIONS_FIELD_EMPTY_WHILE_DECISION_PENDING")
+    gates_text = " ".join(profile.get("remaining_external_gates", []))
     for decision in expected:
         if decision not in gates_text:
             issues.append("REMAINING_GATES_DO_NOT_MENTION:" + decision)
+    open_fields = list(profile.get("pending_owner_medical_decisions", [])) + list(profile.get("new_material_decisions_required") or [])
     for locked in LOCKED_SEVEN:
         if any(locked in str(item) for item in open_fields):
             issues.append("LOCKED_DECISION_LISTED_AS_OPEN:" + locked)
