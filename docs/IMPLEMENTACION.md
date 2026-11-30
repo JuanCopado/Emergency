@@ -1,5 +1,8 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Carpeta oficial de intercambio · 30/11/2026
+- Ruta oficial registrada en `CLAUDE.md` y `AGENTS.md`: https://drive.google.com/drive/folders/1DUeujW5m2tVRiJxzg4mk1I4mOyAy86ah . Entorno científico para Gemini (commit `3fe067f`, 113 ficheros con manifiesto SHA-256): https://drive.google.com/file/d/1YSJiuAa5ykSGX7_nhhUhFQPP3uCiCIKK/view?usp=drivesdk (ZIP SHA-256 `9e43b799…a578d1`).
+
 ## Candidato único + traducciones ampliadas + recorrido asistencial sintético · 30/11/2026
 - Rama `claude/candidato-unico-20261130`: PR157 + PR158 (idiomas) + PR159 (P0/Gemini/gasometría) + PR160 (adaptadores, evidencia por campo) fusionados sin conflictos de código (solo uniones de CHANGELOG/IMPLEMENTACION).
 - Traducciones: de 54 a 75 claves por idioma (portada, listado de fármacos solo etiquetas, ayuda de idioma, formas plurales según las categorías CLDR de cada idioma: ru 4, ar 6, fr/it 3…); pruebas automáticas ampliadas (categorías de plural, variables, cifras, negaciones). Siguen fuera: dosis, calculadoras, alertas, avisos de seguridad, notas, alta/PDF/DOCX y voz.
