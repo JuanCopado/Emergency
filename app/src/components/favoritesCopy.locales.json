@@ -1,0 +1,86 @@
+{
+  "es": {
+    "add": "Añadir a favoritos",
+    "remove": "Quitar de favoritos",
+    "full": "Favoritos completos (máximo {max}). Quite uno para añadir otro.",
+    "title": "Accesos rápidos",
+    "note": "Solo guarda atajos en este dispositivo; no guarda datos del paciente.",
+    "routes": {
+      "/fast": "FAST",
+      "/clinical-note": "Nota clínica",
+      "/calculator": "Calculadora",
+      "/scores": "Escalas",
+      "/drugs": "Fármacos",
+      "/acute-medications": "Medicación aguda",
+      "/blood-gas": "Gasometría",
+      "/procedures": "Procedimientos",
+      "/guides": "Guías",
+      "/pediatrics": "Pediatría",
+      "/corticosteroids": "Corticoides",
+      "/insulin-uci": "Insulina UCI"
+    }
+  },
+  "en": {
+    "add": "Add to favourites",
+    "remove": "Remove from favourites",
+    "full": "Favourites are full (maximum {max}). Remove one to add another.",
+    "title": "Quick access",
+    "note": "Saves shortcuts on this device only; no patient data is stored.",
+    "routes": {
+      "/fast": "FAST",
+      "/clinical-note": "Clinical note",
+      "/calculator": "Calculator",
+      "/scores": "Scores",
+      "/drugs": "Drugs",
+      "/acute-medications": "Acute medication",
+      "/blood-gas": "Blood gas",
+      "/procedures": "Procedures",
+      "/guides": "Guides",
+      "/pediatrics": "Paediatrics",
+      "/corticosteroids": "Corticosteroids",
+      "/insulin-uci": "ICU insulin"
+    }
+  },
+  "pt": {
+    "add": "Adicionar aos favoritos",
+    "remove": "Remover dos favoritos",
+    "full": "Favoritos cheios (máximo {max}). Remova um para adicionar outro.",
+    "title": "Acesso rápido",
+    "note": "Guarda apenas atalhos neste dispositivo; não guarda dados do doente.",
+    "routes": {
+      "/fast": "FAST",
+      "/clinical-note": "Nota clínica",
+      "/calculator": "Calculadora",
+      "/scores": "Escalas",
+      "/drugs": "Fármacos",
+      "/acute-medications": "Medicação aguda",
+      "/blood-gas": "Gasometria",
+      "/procedures": "Procedimentos",
+      "/guides": "Guias",
+      "/pediatrics": "Pediatria",
+      "/corticosteroids": "Corticoides",
+      "/insulin-uci": "Insulina UCI"
+    }
+  },
+  "zh": {
+    "add": "加入收藏",
+    "remove": "取消收藏",
+    "full": "收藏已满（最多 {max} 个）。请先移除一个。",
+    "title": "快捷入口",
+    "note": "仅在此设备保存快捷方式；不保存患者数据。",
+    "routes": {
+      "/fast": "FAST",
+      "/clinical-note": "临床记录",
+      "/calculator": "计算器",
+      "/scores": "评分",
+      "/drugs": "药物",
+      "/acute-medications": "急性用药",
+      "/blood-gas": "血气",
+      "/procedures": "操作",
+      "/guides": "指南",
+      "/pediatrics": "儿科",
+      "/corticosteroids": "糖皮质激素",
+      "/insulin-uci": "重症胰岛素"
+    }
+  }
+}

@@ -10,6 +10,8 @@ import { ThemeToggle } from './ThemeToggle';
 import { BuildIdentity } from './BuildIdentity';
 import { LocalUpdateNotice } from './LocalUpdateNotice';
 import { LanguageStatusNotice } from './LanguageStatusNotice';
+import { FavoriteButton } from './FavoriteButton';
+import { FAVORITE_ROUTES, type Favorite } from '../lib/favorites';
 
 const NAV: { to: string; key: string; icon: IconName; end?: boolean; desktopOnly?: boolean }[] = [
   { to: '/', key: 'nav.home', icon: 'home', end: true },
@@ -24,6 +26,7 @@ const NAV: { to: string; key: string; icon: IconName; end?: boolean; desktopOnly
 export function Layout() {
   const { t } = useTranslation();
   const location = useLocation();
+  const routeFavorite: Favorite | null = (FAVORITE_ROUTES as readonly string[]).includes(location.pathname) ? ({ kind: 'route', id: location.pathname } as Favorite) : null;
   const mainRef = useRef<HTMLElement>(null);
 
   // Move focus to main content on route change (screen-reader friendly SPA navigation).
@@ -80,6 +83,7 @@ export function Layout() {
 
       <main id="main" ref={mainRef} tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-28 pt-5 outline-none sm:px-6 lg:pb-12 lg:pt-8">
         <LanguageStatusNotice />
+        {routeFavorite && <div className="mb-3 flex justify-end"><FavoriteButton favorite={routeFavorite} subject={document.title} /></div>}
         <Outlet />
       </main>
 

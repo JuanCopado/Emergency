@@ -18,6 +18,13 @@
 - Sin tocar: DIAGNÓSTICO no ofrece acciones propias en un caso sin gasometría (solo «Actualizar apoyo diagnóstico»); la reevaluación se redacta en la pauta (campo «Reevaluación») y no hay un paso de reevaluación aparte. Favoritos y accesos directos no existen: requieren decidir qué se fija y dónde, no se han inventado.
 
 
+## UTILIDAD ASISTENCIAL · rama aislada `claude/utilidad-asistencial-20261201` (1/12/2026)
+- **Favoritos y accesos rápidos:** hasta 8 atajos (herramientas fijas o fichas de fármaco) en el dispositivo, solo identificadores validados; botón en cada herramienta y ficha, fila de accesos en Inicio. Sin datos de paciente.
+- **Reevaluación clínica explícita:** registro propio del médico en la pestaña del plan (hora HH:MM opcional, evolución, hallazgos); no genera ni sugiere nada; pasa al borrador del informe de alta como bloque propio que el médico revisa.
+- **Transferencia diagnóstico → tratamiento → alta:** el primer problema activo se copia a la consulta de tratamiento solo si el médico lo indica; las reevaluaciones se suman a lo que ya pasaba al alta (tratamiento del episodio, destino, TESTS revisados). La medicación del episodio sigue sin convertirse en tratamiento al alta.
+- **Preferencias entre versiones:** cada versión instalada tiene su origen y su almacenamiento, así que no hay migración automática posible; archivo de preferencias exportable e importable (idioma, tema, unidades, contexto de referencia, favoritos), con esquema, tope de tamaño y validación campo a campo.
+- Textos en es, en, pt y zh (la revisión humana de traducciones sigue pendiente). Pruebas de la app: 117 ficheros, 1.614 pruebas OK.
+
 ## CANDIDATO ÚNICO Y MAPA DE PR (30/11/2026, se sustituye en cada incremento)
 - Referencia única de integración: rama `claude/ux-i18n-a11y-20261130` (PR 163, borrador, base PR 162). Contiene por ascendencia las cabezas de las 26 PR apiladas 125–162 (comprobado con `compare`: `behind_by=0`), de modo que no hay que fusionarlas por separado. No se toca `main` ni ramas protegidas.
 - PR con commits propios no contenidos: 138 (lock MCP multiplataforma: contenido ya presente, marcador `sys_platform == "win32"`), 119 (sin diferencia neta), 114 (fix de lectura de cuerpo HTTP 200 ya presente en `api.ts`; quedan solo documentos R5-G05 y datos del laboratorio T06), 134 y 142 (documentos de plan y guía maestra), 112 y 113 (custodia documental y datos de laboratorio), 15, 16 y 17 (v1.39/QA antiguos, cientos de commits por detrás). Ninguna aporta código ni perfiles pendientes; su cierre o fusión como documentación es decisión de Work/propietario.

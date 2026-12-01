@@ -5,6 +5,7 @@ import { db } from '../data';
 import { LANGUAGES } from '../i18n';
 import ReferenceContextSelector from '../components/ReferenceContextSelector';
 import { BuildIdentity } from '../components/BuildIdentity';
+import { PreferencesTransfer } from '../components/PreferencesTransfer';
 import { useSettings, type MicroSymbol, type ThemePref } from '../state/settings';
 
 function Radio<T extends string>({ name, value, current, onChange, children }: { name: string; value: T; current: T; onChange: (v: T) => void; children: React.ReactNode }) {
@@ -68,6 +69,8 @@ export default function Settings() {
         </div>
         <p className="mt-3 text-xs text-muted">{t('settings.roundingInfo')}</p>
       </fieldset>
+
+      <PreferencesTransfer />
 
       <section className="card p-4 text-sm sm:p-5">
         <h2 className="mb-2 text-base font-bold">{t('settings.dataTitle')}</h2>
