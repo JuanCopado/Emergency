@@ -8,24 +8,29 @@ Estado: CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · `runtime_allowed=false`.
 
 | | Antes (PR176) | Después |
 |---|---|---|
-| Escenarios con cero errores críticos (evaluador estricto) | 0/20 | **11/20** |
-| …tras adjudicación mecánica de «inventados/omisiones» literales (capa nuestra) | — | **17/20** |
-| Errores críticos totales | 87 | 20 (6 tras adjudicación) |
+| Escenarios con cero errores críticos (evaluador estricto) | 0/20 | **13/20** |
+| …tras adjudicación mecánica de «inventados/omisiones» literales (capa nuestra) | — | **19/20** |
+| Errores críticos totales | 87 | 18 (4 tras adjudicación, todos de S09) |
 | Identidad (documento ajeno/homónimo) | 4 | **0** |
 | Fecha | 11 | **0** |
 | Dato prohibido | 4 | **0** |
 | Fidelidad de valor/unidad | 5 | **0** |
 | Pérdida entre versiones (S14) | 1 | **0** |
-| Omisiones / inventados | 43 / 19 | 9 / 11 (los 11 son literales de la fuente) |
+| Omisiones / inventados | 43 / 19 | 7 / 11 (los 11 son literales de la fuente) |
 | Tiempo de motor | ≤ 0,07 s | ≤ 0,10 s |
 
-Escenarios aún con error tras la adjudicación (reales, sin ocultar): **S02** (diagnóstico «resuelta» en una historia con entradas fechadas sin encabezado), **S09** (PDF escaneado: sin OCR, declarado como no leído), **S10** (conflicto «alergia a penicilinas» frente a «tolerar amoxicilina» exige clasificar amoxicilina como penicilina).
+Único escenario aún con error tras la adjudicación: **S09** (PDF escaneado: sin OCR, declarado como no leído; fuera de alcance mientras no haya un módulo OCR local aparte con la política de confianza de Work).
+
+**S02 y S10 resueltos** tras las decisiones del propietario del 2026-12-01 (1 SÍ, 2 SÍ):
+- **S10** — tabla cerrada de clases (`drugClasses.ts`, hoy solo penicilinas, fuente: clasificación ATC J01C de la OMS, no reverificada en línea; estado `draft-pending-clinical-review`). Un ciclo completado sin reacción («cumpriu ciclo de amoxicilina … sem reaccoes») de un fármaco de la misma clase que una alergia registrada genera la alerta `allergy_tolerated_in_class`: la alergia **no se confirma ni se descarta**, se escala a revisión médica. Una clase fuera de la tabla nunca se infiere (cefalosporinas/cefalexina no genera nada); la alergia frente a medicación activa de la clase también alerta.
+- **S02** — entradas fechadas sin encabezado («[2026-05-02] Urgencia: …»): fecha propia de la entrada, historia frente a episodio actual (≤ 7 días de la referencia), cirugías aparte, problema «resuelto» con su fecha de resolución, y registro duplicado fusionado sin duplicar.
+- Equivalencias exactas de nombre aprobadas: Sintrom = acenocumarol; warfarina/Coumadin/Marevan = varfarina.
 
 **Adjudicación (`bank/tools/adjudicate.py`, nuestra, no sustituye al evaluador):** un «inventado» se descarta solo si la clave/valor aparece literalmente en el documento que cita; una «omisión» solo si, en la **misma categoría**, un hecho extraído contiene todas las palabras de contenido de la clave (y la cifra, si la hay). Identidad, fecha, unidad, estado y datos prohibidos nunca se adjudican. El adaptador (`bank/adapter.ts`) también es nuestro: la puntuación mide motor + adaptador.
 
 ## Conjunto reservado (9 escenarios S91–S99, redactados y con SHA-256 registrado antes de tocar el motor)
 
-Antes 0/9 · después **7/9 estricto, 8/9 adjudicado**. Honestidad metodológica: tras ver este resultado se ajustaron dos cosas **del adaptador** (nombres de analitos en portugués y estado «corregido»/conflicto alergia–medicación); desde entonces el conjunto deja de ser ciego y debe renovarse. Fallo restante: `allergy` «AAS» frente a «ácido acetilsalicílico» (clave del adaptador).
+Antes 0/9 · después **7/9 estricto, 8/9 adjudicado** (sin cambios con S02/S10). Honestidad metodológica: tras ver este resultado se ajustaron dos cosas **del adaptador** (nombres de analitos en portugués y estado «corregido»/conflicto alergia–medicación); desde entonces el conjunto deja de ser ciego y debe renovarse. Fallo restante: `allergy` «AAS» frente a «ácido acetilsalicílico» (clave del adaptador).
 
 ## Qué cambia en el motor (cada fragmento sigue siendo subcadena literal)
 
@@ -42,12 +47,11 @@ Antes 0/9 · después **7/9 estricto, 8/9 adjudicado**. Honestidad metodológica
 
 ## Validación
 
-`engine.defects.test.ts` (31 pruebas, una por defecto con casos sintéticos), corpus propio y panel actualizados (la prueba de otro paciente ahora comprueba la cuarentena). Comprobaciones de la rama en el resumen de CI de la PR.
+`engine.defects.test.ts` (40 pruebas, una por defecto con casos sintéticos), corpus propio y panel actualizados (la prueba de otro paciente ahora comprueba la cuarentena). Comprobaciones de la rama en el resumen de CI de la PR.
 
-## Decisiones médicas materiales abiertas (SÍ/NO)
+## Decisiones médicas
 
-1. ¿Se autoriza una **tabla cerrada de clases de fármacos** (p. ej. amoxicilina ∈ penicilinas), con fuente y revisión, para cruzar alergias? Sin ella S10 no puede detectarse (el motor no infiere clases).
-2. ¿Se confirman las equivalencias exactas añadidas: Sintrom = acenocumarol; warfarina/Coumadin/Marevan = varfarina?
+Recibidas el 2026-12-01 y registradas en `clinical/qa/NOTES_ENGINE_OWNER_DECISIONS_20261201.json`: (1) tabla cerrada de clases de fármacos con fuente y revisión: **SÍ**; (2) equivalencias exactas Sintrom/acenocumarol y warfarina/Coumadin/Marevan/varfarina: **SÍ**. No quedan decisiones médicas abiertas en este incremento; la tabla se amplía a otras clases solo con fuente y revisión.
 
 ## Límites
 

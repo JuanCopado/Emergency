@@ -148,7 +148,8 @@
       "doubtful_text": "«{{name}}» contiene texto dudoso o ilegible: confirme con el original.",
       "unsupported_language": "Idioma de «{{name}}»: {{language}} (soporte del motor: {{status}}). Su contenido se conserva como texto sin clasificar y debe revisarse.",
       "med_status_conflict": "«{{drug}}»: las fuentes no permiten fijar el estado actual. Decida usted.",
-      "superseded_version": "{{name}} ({{date}}): una versión corregida del informe sustituye al valor anterior, que se conserva marcado."
+      "superseded_version": "{{name}} ({{date}}): una versión corregida del informe sustituye al valor anterior, que se conserva marcado.",
+      "allergy_tolerated_in_class": "Alergia a «{{allergen}}» registrada y un documento refiere tolerancia de «{{drug}}» (misma clase según la tabla cerrada, pendiente de revisión). No se confirma ni se descarta la alergia: requiere revisión médica."
     },
     "reasons": {
       "sex": "sexo",
@@ -321,7 +322,8 @@
       "doubtful_text": "“{{name}}” contains doubtful or illegible text: confirm with the original.",
       "unsupported_language": "Language of “{{name}}”: {{language}} (engine support: {{status}}). Its content is kept as unclassified text and must be reviewed.",
       "med_status_conflict": "“{{drug}}”: the sources do not allow the current status to be set. You decide.",
-      "superseded_version": "{{name}} ({{date}}): a corrected version of the report replaces the earlier value, which is kept marked."
+      "superseded_version": "{{name}} ({{date}}): a corrected version of the report replaces the earlier value, which is kept marked.",
+      "allergy_tolerated_in_class": "Allergy to “{{allergen}}” on record and a document reports tolerance of “{{drug}}” (same class per the closed table, pending review). The allergy is neither confirmed nor discarded: medical review required."
     },
     "reasons": {
       "sex": "sex",
@@ -494,7 +496,8 @@
       "doubtful_text": "«{{name}}» contém texto duvidoso ou ilegível: confirme com o original.",
       "unsupported_language": "Idioma de «{{name}}»: {{language}} (suporte do motor: {{status}}). O conteúdo mantém-se como texto por classificar e deve ser revisto.",
       "med_status_conflict": "«{{drug}}»: as fontes não permitem fixar o estado atual. Decida o médico.",
-      "superseded_version": "{{name}} ({{date}}): uma versão corrigida do relatório substitui o valor anterior, que se mantém assinalado."
+      "superseded_version": "{{name}} ({{date}}): uma versão corrigida do relatório substitui o valor anterior, que se mantém assinalado.",
+      "allergy_tolerated_in_class": "Alergia a «{{allergen}}» registada e um documento refere tolerância de «{{drug}}» (mesma classe segundo a tabela fechada, por rever). A alergia não é confirmada nem descartada: requer revisão médica."
     },
     "reasons": {
       "sex": "sexo",
@@ -667,7 +670,8 @@
       "doubtful_text": "“{{name}}”含有存疑或无法辨认的文字：请与原件核对。",
       "unsupported_language": "“{{name}}”的语言：{{language}}（引擎支持：{{status}}）。其内容保留为未分类文本，必须人工复核。",
       "med_status_conflict": "“{{drug}}”：来源无法确定当前状态，请由您决定。",
-      "superseded_version": "{{name}}（{{date}}）：报告的更正版本取代了先前的数值，先前数值保留并作标记。"
+      "superseded_version": "{{name}}（{{date}}）：报告的更正版本取代了先前的数值，先前数值保留并作标记。",
+      "allergy_tolerated_in_class": "已记录对“{{allergen}}”过敏，同时有文档提到耐受“{{drug}}”（按封闭类别表属同一类，待审核）。既不确认也不排除该过敏：需要医生复核。"
     },
     "reasons": {
       "sex": "性别",

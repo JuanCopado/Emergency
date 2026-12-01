@@ -89,7 +89,8 @@ export function factsOf(note: IntegratedNote, excluded: Set<string>, language: '
     }
     for (const term of item.negations) out.push({ cat: 'negation', key: term, value: 'ausente', unit: null, dt: stamp(item.date, item.time), status: null, src });
     if ((item.section === 'hpi' || item.section === 'chief' || item.section === 'unassigned') && !item.facts.length && !item.allergy && !item.med && !/^\W*\*+\s*documento/i.test(item.raw)) for (const sentence of item.raw.split(/(?<=\.)\s+/)) if (sentence.trim() && !/^\W*(?:nega|niega|sem|sin|nao|no)\b/i.test(sentence)) out.push({ cat: 'symptom', key: pad(sentence).replace(/[.]+$/, ''), value: null, unit: null, dt: stamp(item.date, item.time), status: null, src });
-    if (item.section === 'diagnoses' || item.section === 'pmh') out.push({ cat: 'dx', key: pad(item.raw), value: null, unit: null, dt: item.date, status: null, src });
+    if (item.section === 'pmh_surgical') out.push({ cat: 'surgery', key: pad(item.raw), value: null, unit: null, dt: item.date, status: null, src });
+    if (item.section === 'diagnoses' || item.section === 'pmh') out.push({ cat: 'dx', key: pad(item.raw), value: null, unit: null, dt: item.resolved?.date ?? item.date, status: item.resolved ? 'resuelta' : null, src });
     const prose = PROSE_CAT[item.section];
     if (prose) out.push({ cat: prose, key: pad(item.raw), value: null, unit: null, dt: stamp(item.date, item.time), status: null, src });
   }
@@ -107,9 +108,9 @@ export function factsOf(note: IntegratedNote, excluded: Set<string>, language: '
     }
   }
   for (const flag of note.flags) {
-    if (flag.code !== 'allergy_vs_med' && flag.code !== 'allergy_contradiction') continue;
+    if (flag.code !== 'allergy_vs_med' && flag.code !== 'allergy_contradiction' && flag.code !== 'allergy_tolerated_in_class') continue;
     if (flag.docIds.some(id => excluded.has(id))) continue;
-    out.push({ cat: 'conflict', key: flag.code === 'allergy_vs_med' ? `alergia ${flag.params.allergen ?? ''} vs ${flag.params.drug ?? ''}`.toLowerCase() : 'alergia contradictoria', value: 'alergia registrada y conflicto sin resolver', unit: null, dt: null, status: 'sin_resolver', src: flag.docIds[0] ?? '' });
+    out.push({ cat: 'conflict', key: flag.code === 'allergy_vs_med' ? `alergia ${flag.params.allergen ?? ''} vs ${flag.params.drug ?? ''}`.toLowerCase() : flag.code === 'allergy_tolerated_in_class' ? `alergia a ${flag.params.allergen ?? ''}`.toLowerCase() : 'alergia contradictoria', value: 'alergia registrada y conflicto sin resolver', unit: null, dt: null, status: 'sin_resolver', src: flag.docIds[0] ?? '' });
   }
   for (const correction of note.corrections) {
     if (excluded.has(correction.docId)) continue;

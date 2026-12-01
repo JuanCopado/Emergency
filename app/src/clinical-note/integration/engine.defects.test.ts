@@ -272,3 +272,61 @@ describe('N176-10 scanned documents and the semantic-model contract', () => {
     expect(outcome.rejectionRate).toBe(0.5);
   });
 });
+
+describe('S10 closed drug-class table (owner decision 2026-12-01): an allergy is escalated, never confirmed or discarded', () => {
+  it('every class carries a source and a pending-review status, and only listed names match', async () => {
+    const { DRUG_CLASSES, classesOf, sameListedClass } = await import('./drugClasses');
+    for (const cls of DRUG_CLASSES) { expect(cls.source.length).toBeGreaterThan(20); expect(cls.reviewStatus).toBe('draft-pending-clinical-review'); }
+    expect(classesOf('Amoxicilina')).toEqual(['penicillins']);
+    expect(sameListedClass('penicilinas', 'amoxicilina')).toBe(true);
+    expect(sameListedClass('penicilinas', 'paracetamol')).toBe(false);
+    expect(classesOf('cefalexina')).toEqual([]);
+  });
+  const allergy = doc('a', 'Nota de urgencia 2018-04-09 - SINT-X (NHC AB1234): exantema generalizado apos amoxicilina; registada ALERGIA A PENICILINAS (reaccao cutanea).');
+  const course = doc('b', 'Nota de consulta 2022-11-15 - SINT-X (NHC AB1234): cumpriu ciclo de amoxicilina 5 dias por amigdalite, sem reaccoes. Mantem registo de alergia a penicilinas por rever.');
+  it('a documented tolerated course in the same class raises an alert and keeps the allergy active', () => {
+    const note = integrate(stateOf(allergy, course));
+    const flag = note.flags.find(entry => entry.code === 'allergy_tolerated_in_class');
+    expect(flag).toMatchObject({ severity: 'alert', params: { allergen: 'penicilinas', drug: 'amoxicilina' } });
+    const live = note.items.filter(item => item.allergy?.polarity === 'allergic' && item.superseded === null);
+    expect(live.length).toBeGreaterThanOrEqual(1);
+    expect(note.items.some(item => item.superseded !== null)).toBe(false);
+  });
+  it('a tolerated drug outside the class raises nothing', () => {
+    const other = doc('c', 'Nota 2022-11-15 - SINT-X (NHC AB1234): cumpriu ciclo de paracetamol 3 dias, sem reaccoes.');
+    expect(integrate(stateOf(allergy, other)).flags.some(entry => entry.code === 'allergy_tolerated_in_class')).toBe(false);
+  });
+  it('an active drug of the allergen class is flagged as allergy against medication', () => {
+    const med = doc('m', 'Medicacao activa (2026-11-30), SINT-X: amoxicilina 500 mg 8/8h.');
+    expect(codes(stateOf(allergy, med))).toContain('allergy_vs_med');
+  });
+});
+
+describe('S02 dated history entries without headings', () => {
+  const history = doc('h', [
+    'Hospital - Processo clinico - SINT-X (NHC AB1234)',
+    '[2024-03-12] Consulta: DPOC GOLD 2, ex-fumador. Mantem tiotropio.',
+    '[2026-05-02] Urgencia: pneumonia adquirida na comunidade, alta com amoxicilina/clavulanico 7 dias. RESOLVIDA em consulta de 2026-05-30.',
+    '[2022-09-01] Consulta: hipertensao arterial, inicia amlodipina 5 mg.',
+    '[2026-05-02] Urgencia: pneumonia adquirida na comunidade, alta com amoxicilina/clavulanico 7 dias. (duplicado de registo)',
+    '[2023-07-15] Cirurgia: colecistectomia laparoscopica sem intercorrencias.',
+    '[2026-11-27] Urgencia: dispneia ligeira e tosse ha 3 dias. Sem febre.',
+  ].join('\n'));
+  const note = integrate(stateOf(history, doc('m', 'Medicacao activa (2026-11-27), SINT-X: tiotropio 18 mcg 1x/dia.')));
+  it('old entries are history with their own date, the recent one is the current episode', () => {
+    expect(note.items.find(item => /DPOC/.test(item.raw))).toMatchObject({ section: 'pmh', date: '2024-03-12' });
+    expect(note.items.find(item => /colecistectomia/.test(item.raw))?.section).toBe('pmh_surgical');
+    expect(note.items.find(item => /dispneia/.test(item.raw))).toMatchObject({ section: 'hpi', date: '2026-11-27' });
+    expect(note.items.flatMap(item => item.negations)).toContain('febre');
+  });
+  it('a resolved problem keeps its resolution date and a registered duplicate is merged, not shown twice', () => {
+    const pneumonia = note.items.filter(item => /pneumonia/.test(item.raw));
+    expect(pneumonia).toHaveLength(1);
+    expect(pneumonia[0]?.resolved).toEqual({ date: '2026-05-30' });
+    expect(pneumonia[0]?.date).toBe('2026-05-02');
+    expect(pneumonia[0]?.sources).toHaveLength(2);
+  });
+  it('every item stays an exact fragment of its document', () => {
+    for (const item of note.items.filter(entry => entry.docId === 'h')) expect(history.text.slice(item.start, item.end)).toBe(item.raw);
+  });
+});

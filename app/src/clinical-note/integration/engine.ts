@@ -14,6 +14,7 @@ import { hasLocalIdentifierLabel } from '../privacy';
 import { fold } from '../textStructuring';
 import { detectLanguage, documentTypeOf, isCorrectedReissue, supportOf } from './docinfo';
 import { judgeIdentities } from './identity';
+import { classesOf, sameListedClass } from './drugClasses';
 import {
   ANALYTES, CORE_SECTIONS, DRUG_SYNONYMS, HEADING_ALIASES, KNOWN_UNITS, LIST_SECTIONS, VITAL_RANGES,
   type Analyte, type Section,
@@ -60,6 +61,8 @@ export type Item = {
   superseded: string | null;
   /** Set on the item that states a correction of an earlier record. */
   corrects: Correction | null;
+  /** The record says the problem is resolved (with the resolution date when it is written). */
+  resolved: { date: string | null } | null;
   facts: Fact[]; med: MedInfo | null; allergy: AllergyInfo | null;
   sources: ItemSource[];
 };
@@ -70,7 +73,7 @@ export type FlagCode =
   | 'outdated' | 'negation_contradiction' | 'allergy_contradiction' | 'allergy_vs_med' | 'med_dose_discrepancy'
   | 'med_habitual_and_suspended' | 'med_status_unclear' | 'patient_mismatch' | 'orphan_correction'
   | 'identity_quarantined' | 'identity_unverified' | 'identity_absent' | 'unit_changed' | 'medical_correction' | 'correction_conflict'
-  | 'doubtful_text' | 'unsupported_language' | 'med_status_conflict' | 'superseded_version';
+  | 'doubtful_text' | 'unsupported_language' | 'med_status_conflict' | 'superseded_version' | 'allergy_tolerated_in_class';
 export type Flag = {
   id: string; code: FlagCode; severity: 'info' | 'warn' | 'alert';
   itemKeys: string[]; docIds: string[]; params: Record<string, string>; acknowledged: boolean;
@@ -396,6 +399,16 @@ function parseMed(text: string, section: Section, inherit?: { written: string; k
   return { drug: written, key, dose: dose ? `${dose[1]} ${dose[2]}` : null, freq, route, status: statusOf(folded, section), action: MED_ACTION.test(folded) };
 }
 const ALLERGY_NONE = /\b(sin alergias(?:\s+medicamentosas)?(?:\s+conocidas)?|nkda|niega alergias|no alergias|ninguna(?:\s+conocida)?|nenhuma(?:\s+conhecida)?|sem alergias?(?:\s+medicamentosas)?(?:\s+conhecidas)?|sem alergia\s+conhecida|no known(?:\s+drug)? allerg\w*|no alergico|no conocidas?|negativas?)\b/;
+/** "RESOLVIDA em consulta de 2026-05-30", "resuelta", "resolved": the record closes the problem it describes. */
+function resolvedOf(text: string): { date: string | null } | null {
+  const folded = fold(text);
+  const at = folded.search(/\b(?:resolvid[oa]s?|resuelt[oa]s?|resolved|resolucao completa)\b/);
+  if (at < 0) return null;
+  const date = findDate(text.slice(at));
+  return { date };
+}
+/** A completed course with no reaction ("cumpriu ciclo de amoxicilina ... sem reaccoes"): tolerance of that exact drug. */
+const COURSE_TOLERANCE = /\b(?:cumpriu|completou|terminou|tomou|tolerou|completo|termino|tomo|tolero)\s+(?:um\s+|o\s+|el\s+|un\s+)?(?:ciclo\s+de\s+|curso\s+de\s+|tratamiento\s+con\s+)?([\p{L}-]{5,30})\b[^.;]*?\b(?:sem|sin)\s+reac\w*/u;
 const reactionOf = (text: string): string | null => /\(([^)]{3,40})\)/.exec(text)?.[1]?.trim() ?? null;
 function parseAllergy(text: string): AllergyInfo | null {
   const folded = fold(text);
@@ -404,6 +417,8 @@ function parseAllergy(text: string): AllergyInfo | null {
     const scoped = /^\s*(?:[-•*]\s*)?([\p{L}][\p{L}\- ]{1,24}?)\s*:\s*(?:sem|sin|no)\s+alerg/u.exec(folded);
     return { name: scoped ? (scoped[1] ?? '').trim() : '', key: '', polarity: 'none', reaction: null };
   }
+  const course = COURSE_TOLERANCE.exec(folded);
+  if (course) return { name: course[1] ?? '', key: drugKey(course[1] ?? ''), polarity: 'tolerates', reaction: null };
   const tolerated = /\b([\p{L}][\p{L}\-/]{3,40})\s+tolerad[oa]s?\b/u.exec(folded);
   const tolerates = /\b(?:tolera|tolero|sin reaccion (?:a|con))\s+([\p{L}][\p{L}\-/ ]{2,40})/u.exec(folded);
   if (tolerates || tolerated) { const name = ((tolerates?.[1] ?? tolerated?.[1]) ?? '').trim(); return { name, key: drugKey(name), polarity: 'tolerates', reaction: null }; }
@@ -483,7 +498,7 @@ function sentenceRanges(text: string, from: number, to: number): [number, number
   out.push([start, slice.length]);
   return out.flatMap(([a, b]) => { const range = trimRange(text, from + a, from + b); return range ? [range] : []; });
 }
-const ALLERGY_CUE = /\balerg|\bnkda\b|\bsem alergia|\bsin alergia|^\p{L}[\p{L}\-/]{3,40}\s+tolerad[oa]s?\b/u;
+const ALLERGY_CUE = /\balerg|\bnkda\b|\bsem alergia|\bsin alergia|\b(?:sem|sin)\s+reac|^\p{L}[\p{L}\-/]{3,40}\s+tolerad[oa]s?\b/u;
 function classifyLine(text: string): { section: Section; guessed: true } | null {
   const folded = fold(text);
   const correction = parseCorrection(text);
@@ -562,8 +577,10 @@ function inlineSegments(text: string, from: number, to: number): [number, number
   return bounds.slice(0, -1).map((a, i) => [from + a, from + (bounds[i + 1] ?? slice.length)] as [number, number]);
 }
 
-type Raw = { section: Section; guessed: boolean; start: number; end: number; ctx: Ctx };
-function extractRaw(doc: SourceDoc, docType: DocType | null): { raws: Raw[]; excluded: number } {
+type Raw = { section: Section; guessed: boolean; start: number; end: number; ctx: Ctx; /** The entry's own date: dates written inside its text do not replace it. */ fixedDate?: string };
+/** "[2026-05-02] Urgencia: pneumonia …": a dated history entry with its own date and type label. */
+const DATED_ENTRY = /^\s*\[?(\d{4}-\d{2}-\d{2})\]?\s*[-–:]?\s*([\p{L}][\p{L} ]{2,25}?)\s*:\s*(\S.*)$/u;
+function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string | null): { raws: Raw[]; excluded: number } {
   const raws: Raw[] = []; let excluded = 0;
   let section: Section = 'unassigned'; let guessed = false;
   let ctx: Ctx = { date: doc.docDate, time: doc.docTime ?? null };
@@ -657,6 +674,16 @@ function extractRaw(doc: SourceDoc, docType: DocType | null): { raws: Raw[]; exc
       if (found) ctx = { date: found.date, time: found.time };
       continue;
     } else if (hasLocalIdentifierLabel(line.text)) { excluded += 1; continue; }
+    const dated = header ? null : DATED_ENTRY.exec(line.text);
+    if (dated) {
+      flushParagraph();
+      const entryDate = dated[1] ?? '';
+      const surgical = /\b(cirurgia|cirugia|surgery|intervencao|intervencion)\b/.test(fold(dated[2] ?? ''));
+      const recent = reference !== null && Math.abs(Date.parse(reference) - Date.parse(entryDate)) <= 7 * 86400000;
+      const range = trimRange(text, line.end - (dated[3]?.length ?? 0), line.end);
+      if (range) raws.push({ section: surgical ? 'pmh_surgical' : recent ? 'hpi' : 'pmh', guessed: true, start: range[0], end: range[1], ctx: { date: entryDate, time: null }, fixedDate: entryDate });
+      continue;
+    }
     for (const [a, b] of inlineSegments(text, from, line.end)) handle(a, b);
   }
   flushParagraph();
@@ -718,7 +745,7 @@ export function integrate(state: IntegrationState): IntegratedNote {
       addFlag('unsupported_language', supportOf(language) === 'unsupported' ? 'alert' : 'info', [], [doc.id], { language, status: supportOf(language) });
     }
     if (doubtful(doc.text)) addFlag('doubtful_text', 'warn', [], [doc.id], { name: doc.name });
-    const { raws, excluded } = extractRaw(doc, docType);
+    const { raws, excluded } = extractRaw(doc, docType, referenceDate);
     if (excluded) addFlag('identifier_excluded', 'warn', [], [doc.id], { name: doc.name, count: String(excluded) });
     const collect = COLLECTION_TIME.exec(fold(doc.text));
     const seen = new Map<string, number>();
@@ -726,7 +753,7 @@ export function integrate(state: IntegrationState): IntegratedNote {
     for (const raw of raws) {
       const text = doc.text.slice(raw.start, raw.end);
       const folded = fold(text);
-      const own = ownDateTime(text);
+      const own = raw.fixedDate ? { date: raw.fixedDate, time: null } : ownDateTime(text);
       const date = own?.date ?? raw.ctx.date ?? doc.docDate;
       const time = own ? own.time : raw.ctx.time ?? doc.docTime ?? null;
       const factCtx: Ctx = { date, time: own ? time : (collect?.[2] ?? time), lang: (language ?? 'es').split('-')[0] ?? 'es' };
@@ -738,6 +765,12 @@ export function integrate(state: IntegrationState): IntegratedNote {
       const negation = detectNegations(text);
       const key = itemKeyOf(doc.id, section, text, seen);
       const dupKey = `${section}|${doc.scope}|${norm(text)}`;
+      const marked = /\bduplicad\w*|\bduplicate\b|registro duplicado/.test(folded);
+      if (marked) {
+        const core = norm(text).replace(/\(?\s*(?:duplicad\w*|registro duplicado|duplicate\w*)[^)]*\)?/g, '').replace(/[.\s]+$/, '');
+        const twin = items.find(item => item.docId === doc.id && item.date === date && item.section === section && norm(item.raw).startsWith(core));
+        if (twin) { twin.sources.push({ docId: doc.id, start: raw.start, end: raw.end }); addFlag('duplicate_merged', 'info', [twin.key], [doc.id]); continue; }
+      }
       const existing = dedupe.get(dupKey);
       if (existing) { existing.sources.push({ docId: doc.id, start: raw.start, end: raw.end }); addFlag('duplicate_merged', 'info', [existing.key], [doc.id]); continue; }
       // A dose without its own drug name ("pauta actual 1 mg", "refiere tomar 2 mg") belongs to the drug named just before it.
@@ -751,7 +784,7 @@ export function integrate(state: IntegrationState): IntegratedNote {
       const item: Item = {
         key, section, docId: doc.id, scope: doc.scope, start: raw.start, end: raw.end, raw: text, text, edited: false, manual: false,
         guessed: raw.guessed, negated: startsNegated(text), negations: negation.terms, date, time, superseded: null,
-        corrects: correction, facts, med, allergy, sources: [{ docId: doc.id, start: raw.start, end: raw.end }],
+        corrects: correction, resolved: resolvedOf(text), facts, med, allergy, sources: [{ docId: doc.id, start: raw.start, end: raw.end }],
       };
       dedupe.set(dupKey, item); items.push(item);
       if (correction) corrections.push({ ...correction, docId: doc.id, itemKey: key, date });
@@ -760,7 +793,7 @@ export function integrate(state: IntegrationState): IntegratedNote {
   }
   for (const manual of state.manual) {
     items.push({ key: `manual:${manual.id}`, section: manual.section, docId: 'manual', scope: 'current', start: 0, end: manual.text.length, raw: manual.text,
-      text: manual.text, edited: false, manual: true, guessed: false, negated: startsNegated(manual.text), negations: [], date: null, time: null, superseded: null, corrects: null,
+      text: manual.text, edited: false, manual: true, guessed: false, negated: startsNegated(manual.text), negations: [], date: null, time: null, superseded: null, corrects: null, resolved: null,
       facts: [], med: null, allergy: null, sources: [] });
   }
 
@@ -913,12 +946,16 @@ export function integrate(state: IntegrationState): IntegratedNote {
       const [toleratedKey, itemKey] = marker.split('@');
       if (toleratedKey && itemKey && tokens.some(token => toleratedKey.includes(token))) {
         addFlag('allergy_contradiction', 'alert', [entry.key, itemKey], [entry.docId], {});
+      } else if (toleratedKey && itemKey && sameListedClass(key, toleratedKey)) {
+        // Closed, owner-approved class table: the allergy is neither confirmed nor discarded, only escalated for review.
+        const toleratedItem = allergies.find(candidate => candidate.key === itemKey);
+        addFlag('allergy_tolerated_in_class', 'alert', [entry.key, itemKey], [...new Set([entry.docId, toleratedItem?.docId ?? entry.docId])], { allergen: entry.allergy?.name ?? '', drug: toleratedItem?.allergy?.name ?? toleratedKey });
       }
     }
     for (const row of meds) {
       const drugTokens = row.key.split(/[ /]/).filter(token => token.length >= 5);
       if (row.current?.status === 'suspended') continue;
-      if (tokens.some(token => drugTokens.includes(token))) {
+      if (tokens.some(token => drugTokens.includes(token)) || (classesOf(key).length > 0 && sameListedClass(key, row.key))) {
         addFlag('allergy_vs_med', 'alert', [entry.key, ...row.entries.map(medEntry => medEntry.itemKey)], [...new Set(row.entries.map(medEntry => medEntry.docId))], { drug: row.display, allergen: entry.allergy?.name ?? '' });
       }
     }
