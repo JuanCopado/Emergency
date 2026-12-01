@@ -117,5 +117,54 @@
   "draft": {
     "short": "Brouillon · validation clinique en attente",
     "more": "Lire l'avis juridique"
+  },
+  "calc": {
+    "plaus": {
+      "title": "Plausibilité clinique (distincte du résultat mathématique)",
+      "math": "Le résultat mathématique est correct pour les données saisies. Ce contrôle de plausibilité détecte seulement d’éventuelles erreurs de saisie (virgule décimale, unité, concentration, poids) ; ce n’est ni une limite thérapeutique, ni une garantie de sécurité, ni une autorisation d’administrer.",
+      "highWarn": "La dose est {{ratio}} fois la référence documentée la plus élevée ({{reference}} {{unit}}, {{basis}}). Erreur possible d’ordre de grandeur, d’unité, de concentration, de poids ou de virgule décimale : vérifier avant d’administrer.",
+      "highStrong": "La dose est {{ratio}} fois la référence documentée la plus élevée ({{reference}} {{unit}}, {{basis}}). Erreur d’ordre de grandeur très probable (virgule décimale, unité, concentration ou poids) : ne pas administrer sans vérification.",
+      "lowWarn": "La dose est {{ratio}} fois la référence documentée la plus basse ({{reference}} {{unit}}). Erreur possible d’ordre de grandeur par défaut (virgule décimale ou unité).",
+      "lowStrong": "La dose est seulement {{ratio}} fois la référence documentée la plus basse ({{reference}} {{unit}}). Erreur d’ordre de grandeur par défaut très probable.",
+      "basis": {
+        "max": "maximum indiqué",
+        "range": "limite supérieure de la plage",
+        "start": "limite supérieure de la dose initiale ; ce n’est pas un maximum"
+      },
+      "noReference": "Aucune limite clinique numérique vérifiable n’existe pour ce médicament dans le catalogue : seul le résultat mathématique est affiché, sans contrôle de plausibilité.",
+      "noMaximum": "Aucun maximum absolu n’est documenté pour ce médicament dans le catalogue. Référence documentée : {{text}}",
+      "concentration": "La concentration personnalisée est {{ratio}} fois la préparation documentée la plus proche ({{reference}} {{unit}}). Vérifier la quantité, l’unité et le volume final.",
+      "ok": "Aucun avertissement d’ordre de grandeur par rapport aux références documentées. Cela ne confirme pas que la dose soit adaptée et ce n’est pas une autorisation d’administrer.",
+      "thresholds": "Heuristique approuvée pour repérer les erreurs de saisie : avertissement à {{warn}}× et alerte renforcée à {{strong}}× la référence documentée la plus élevée ; {{lowWarn}}× et {{lowStrong}}× la plus basse ; concentration personnalisée {{conc}}× au-dessus ou au-dessous de la préparation documentée la plus proche.",
+      "unitFallback": "L’unité de dose choisie ({{selected}}) ne convient pas à la concentration ; l’unité de référence {{effective}} est affichée à la place. Vérifier l’unité ou la préparation.",
+      "unitFamily": "L’unité de concentration ({{concentrationUnit}}) appartient à une autre famille que l’unité de dose de ce médicament ({{doseUnit}}). Aucune conversion n’est faite : vérifier la préparation.",
+      "titrationEnd": "Extrémité du tableau de titration ({{value}} {{unit}}) :",
+      "bolusHighWarn": "La dose de charge est {{ratio}} fois la dose de charge documentée la plus élevée pour ce médicament ({{reference}} {{unit}}). Erreur possible d’ordre de grandeur ou d’unité : vérifier avant d’administrer.",
+      "bolusHighStrong": "La dose de charge est {{ratio}} fois la dose de charge documentée la plus élevée pour ce médicament ({{reference}} {{unit}}). Erreur d’ordre de grandeur très probable : ne pas administrer sans vérification.",
+      "bolusLowWarn": "La dose de charge est {{ratio}} fois la dose de charge documentée la plus basse pour ce médicament ({{reference}} {{unit}}). Erreur possible d’ordre de grandeur par défaut.",
+      "bolusLowStrong": "La dose de charge est seulement {{ratio}} fois la dose de charge documentée la plus basse pour ce médicament ({{reference}} {{unit}}). Erreur d’ordre de grandeur par défaut très probable."
+    },
+    "errors": {
+      "reason": {
+        "comma": "Utiliser un point comme séparateur décimal (par exemple 0.5), pas une virgule.",
+        "letters": "Saisir uniquement le nombre ; l’unité est déjà affichée.",
+        "negative": "La valeur ne peut pas être négative.",
+        "zero": "La valeur doit être supérieure à 0.",
+        "format": "Format incorrect : chiffres et un seul point décimal uniquement."
+      },
+      "weight": "Saisir un poids entre 1 et 180 kg, bornes incluses.",
+      "dose": "Saisir un nombre positif.",
+      "rate": "Saisir un débit positif.",
+      "concentration": "La quantité et le volume doivent être positifs."
+    },
+    "warn": {
+      "aboveMax": "Au-dessus du maximum indiqué ({{value}} {{unit}}).",
+      "aboveRange": "Au-dessus de la plage de référence (limite supérieure {{value}} {{unit}}).",
+      "belowRange": "En dessous de la plage ou de la dose initiale de référence (limite inférieure {{value}} {{unit}})."
+    }
+  },
+  "bolus": {
+    "check": "Vérifier une dose de charge ({{unit}})",
+    "checkHint": "Facultatif : saisir une dose de charge pour la comparer uniquement à la plage de charge documentée de ce médicament."
   }
 }

@@ -11,7 +11,7 @@ import { DOSE_UNITS, type AmountUnit, type DoseUnit, type Drug, type Preparation
 import { formatCanonicalNumber, parseDecimal } from '../lib/format';
 import { numericInputReason } from '../lib/inputReason';
 import { parsePatientWeight } from '../lib/patientWeight';
-import { assessConcentration, assessDose, PLAUSIBILITY_THRESHOLDS } from '../lib/plausibility';
+import { assessBolus, assessConcentration, assessDose, assessTitrationRange, assessUnitFamily, PLAUSIBILITY_THRESHOLDS, type DosePlausibility } from '../lib/plausibility';
 import { useEpisodeWeight } from '../clinical-note/draft';
 import {
   buildTitrationTable,
@@ -30,6 +30,7 @@ import { useFormat } from '../lib/useFormat';
 
 type Direction = 'forward' | 'reverse';
 const CUSTOM = 'custom';
+const QUOTE_MARK = '\u0001';
 
 function compatibleDoseUnits(drug: Drug, conc: Concentration): DoseUnit[] {
   const perKg = isWeightBasedUnit(drug.doseUnit);
@@ -42,7 +43,7 @@ function initialDose(drug: Drug): string {
 }
 
 export default function Calculator({ initial, embedded = false }: { initial?: { drug?: string; weight?: string; dose?: string }; embedded?: boolean } = {}) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const f = useFormat();
   // Weight handed over from FAST arrives through memory and stays in this screen's own state, never in the URL.
   const [handoff] = useState(() => (embedded ? null : peekCaseHandoff('calculator')));
@@ -69,6 +70,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   const [dose, setDose] = useState(params.get('dose') ?? initialDose(drug));
   const [doseUnit, setDoseUnit] = useState<DoseUnit>(drug.doseUnit);
   const [rate, setRate] = useState('');
+  const [bolusCheck, setBolusCheck] = useState('');
 
   const defaults = titrationDefaults(drug);
   const [tFrom, setTFrom] = useState(String(defaults.from));
@@ -92,6 +94,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     setDoseUnit(d.doseUnit);
     setDose(initialDose(d));
     setRate('');
+    setBolusCheck('');
     setCustomAmountUnit(d.doseUnit.startsWith('units') ? 'units' : 'mg');
     const td = titrationDefaults(d);
     setTFrom(String(td.from));
@@ -160,58 +163,71 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     }
   }, [direction, doseNum, reverse, effectiveDoseUnit, drug.doseUnit, weightKg]);
 
+  // Clinical plausibility is kept apart from the arithmetic: it only compares with limits documented in the catalog.
+  const dosePlaus = assessDose(drug, currentDoseRef);
+  const concPlaus = preparation ? null : assessConcentration(drug, conc);
+  const ratioText = (r: number) => (r >= 10 ? f.num(Math.round(r)) : f.num(Math.round(r * 100) / 100));
+  // In right-to-left text a number with its unit is kept as one left-to-right run (bidi isolate) so it reads in order.
+  const rtl = i18n.dir() === 'rtl';
+  const refParts = (value: number, unit: string, digits?: number) => ({ reference: `${rtl ? '\u2066' : ''}${f.num(value, digits)}`, unit: `${f.unit(unit)}${rtl ? '\u2069' : ''}` });
+  type PlausLevel = 'strong' | 'warn' | 'info';
+  const doseMessage = (p: DosePlausibility): { level: PlausLevel; text: string } | null => {
+    if (p.kind === 'above' && p.level !== 'over') {
+      return {
+        level: p.level,
+        text: t(p.level === 'strong' ? 'calc.plaus.highStrong' : 'calc.plaus.highWarn', {
+          ratio: ratioText(p.ratio), ...refParts(p.reference, drug.doseUnit), basis: t(`calc.plaus.basis.${p.basis}`),
+        }),
+      };
+    }
+    if (p.kind === 'below' && p.level !== 'under') {
+      return {
+        level: p.level,
+        text: t(p.level === 'strong' ? 'calc.plaus.lowStrong' : 'calc.plaus.lowWarn', { ratio: ratioText(p.ratio), ...refParts(p.reference, drug.doseUnit) }),
+      };
+    }
+    return null;
+  };
+  const magnitudeAlert = doseMessage(dosePlaus);
+
+  // The documented-limit warnings stay, except when the magnitude alert already cites the same reference (no double alert).
   const warnings: string[] = [];
   if (currentDoseRef !== null) {
     const maxV = drug.dosing.max?.value ?? null;
     const r = drug.dosing.range;
-    if (maxV !== null && currentDoseRef > maxV * (1 + 1e-9))
-      warnings.push(t('calc.warn.aboveMax', { value: f.num(maxV), unit: f.unit(drug.doseUnit) }));
-    else if (r?.max !== null && r?.max !== undefined && currentDoseRef > r.max * (1 + 1e-9))
-      warnings.push(t('calc.warn.aboveRange', { value: f.num(r.max), unit: f.unit(drug.doseUnit) }));
+    const coveredByMagnitude = dosePlaus.kind === 'above' && magnitudeAlert !== null;
+    if (!coveredByMagnitude) {
+      if (maxV !== null && currentDoseRef > maxV * (1 + 1e-9))
+        warnings.push(t('calc.warn.aboveMax', { value: f.num(maxV), unit: f.unit(drug.doseUnit) }));
+      else if (r?.max !== null && r?.max !== undefined && currentDoseRef > r.max * (1 + 1e-9))
+        warnings.push(t('calc.warn.aboveRange', { value: f.num(r.max), unit: f.unit(drug.doseUnit) }));
+    }
     const lower = drug.dosing.range?.min ?? drug.dosing.start?.min ?? null;
-    if (lower !== null && currentDoseRef < lower * (1 - 1e-9))
+    if (lower !== null && currentDoseRef < lower * (1 - 1e-9) && !(dosePlaus.kind === 'below' && magnitudeAlert !== null))
       warnings.push(t('calc.warn.belowRange', { value: f.num(lower), unit: f.unit(drug.doseUnit) }));
   }
 
-  // Clinical plausibility is kept apart from the arithmetic: it only compares with limits documented in the catalog.
-  const dosePlaus = assessDose(drug, currentDoseRef);
-  const concPlaus = preparation ? null : assessConcentration(drug, conc);
-  const plausItems: Array<{ key: string; level: 'strong' | 'warn' | 'info'; text: string }> = [];
-  const ratioText = (r: number) => (r >= 10 ? f.num(Math.round(r)) : f.num(Math.round(r * 100) / 100));
-  if (dosePlaus.kind === 'above' && dosePlaus.level !== 'over') {
-    plausItems.push({
-      key: 'high',
-      level: dosePlaus.level,
-      text: t(dosePlaus.level === 'strong' ? 'calc.plaus.highStrong' : 'calc.plaus.highWarn', {
-        ratio: ratioText(dosePlaus.ratio),
-        reference: f.num(dosePlaus.reference),
-        unit: f.unit(drug.doseUnit),
-        basis: t(`calc.plaus.basis.${dosePlaus.basis}`),
-      }),
-    });
-  } else if (dosePlaus.kind === 'below' && dosePlaus.level !== 'under') {
-    plausItems.push({
-      key: 'low',
-      level: dosePlaus.level,
-      text: t(dosePlaus.level === 'strong' ? 'calc.plaus.lowStrong' : 'calc.plaus.lowWarn', {
-        ratio: ratioText(dosePlaus.ratio),
-        reference: f.num(dosePlaus.reference),
-        unit: f.unit(drug.doseUnit),
-      }),
-    });
-  } else if (dosePlaus.kind === 'no-reference') {
-    plausItems.push({ key: 'none', level: 'info', text: t('calc.plaus.noReference') });
+  const plausItems: Array<{ key: string; level: PlausLevel; text: string; quote?: string }> = [];
+  if (magnitudeAlert) plausItems.push({ key: dosePlaus.kind === 'above' ? 'high' : 'low', ...magnitudeAlert });
+  else if (dosePlaus.kind === 'no-reference') plausItems.push({ key: 'none', level: 'info', text: t('calc.plaus.noReference') });
+  if (dosePlaus.kind === 'above' && magnitudeAlert && drug.dosing.max && drug.dosing.max.value === null && drug.dosing.max.text) {
+    plausItems.push({ key: 'nomax', level: 'info', text: t('calc.plaus.noMaximum', { text: QUOTE_MARK }), quote: drug.dosing.max.text });
   }
   if (concPlaus?.kind === 'differs') {
     plausItems.push({
-      key: 'conc',
-      level: 'warn',
-      text: t('calc.plaus.concentration', {
-        ratio: ratioText(concPlaus.ratio),
-        reference: f.num(concPlaus.nearest.value, 4),
-        unit: f.unit(concPlaus.nearest.unit),
-      }),
+      key: 'conc', level: 'warn',
+      text: t('calc.plaus.concentration', { ratio: ratioText(concPlaus.ratio), ...refParts(concPlaus.nearest.value, concPlaus.nearest.unit, 4) }),
     });
+  }
+  const unitFamily = assessUnitFamily(drug, doseUnit, effectiveDoseUnit, conc);
+  if (unitFamily.kind === 'fallback') {
+    plausItems.push({ key: 'unit', level: 'warn', text: t('calc.plaus.unitFallback', { selected: f.unit(unitFamily.selected), effective: f.unit(unitFamily.effective) }) });
+  } else if (unitFamily.kind === 'concentration-family') {
+    plausItems.push({ key: 'unit', level: 'strong', text: t('calc.plaus.unitFamily', { concentrationUnit: f.unit(unitFamily.concentrationUnit), doseUnit: f.unit(unitFamily.doseUnit) }) });
+  }
+  // A valid entry with nothing to flag never reads as an approval: say what the check does and does not mean.
+  if (currentDoseRef !== null && plausItems.length === 0 && warnings.length === 0) {
+    plausItems.push({ key: 'ok', level: 'info', text: t('calc.plaus.ok') });
   }
 
   const table = useMemo(() => {
@@ -225,6 +241,13 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
       return [];
     }
   }, [tFrom, tTo, tStep, conc, drug.doseUnit, weightKg]);
+
+  const titrationRange = assessTitrationRange(drug, parseDecimal(tFrom), parseDecimal(tTo));
+  const titrationItems: Array<{ key: string; level: PlausLevel; text: string }> = [];
+  for (const [key, end, raw] of [['from', titrationRange.from, parseDecimal(tFrom)], ['to', titrationRange.to, parseDecimal(tTo)]] as const) {
+    const message = doseMessage(end);
+    if (message && raw !== null) titrationItems.push({ key, level: message.level, text: `${t('calc.plaus.titrationEnd', { value: f.num(raw, 4), unit: f.unit(drug.doseUnit) })} ${message.text}` });
+  }
 
   const loading = drug.dosing.loading;
   const bolus = useMemo(() => {
@@ -242,6 +265,21 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
       return null;
     }
   }, [loading, weightKg, conc]);
+  const bolusDose = parseDecimal(bolusCheck);
+  const bolusPlaus = loading ? assessBolus(drug, bolusDose, loading.unit) : ({ kind: 'no-reference' } as const);
+  const bolusMessage = ((): { level: PlausLevel; text: string } | null => {
+    if (bolusPlaus.kind === 'above' && bolusPlaus.level !== 'plain') {
+      return { level: bolusPlaus.level, text: t(bolusPlaus.level === 'strong' ? 'calc.plaus.bolusHighStrong' : 'calc.plaus.bolusHighWarn', { ratio: ratioText(bolusPlaus.ratio), ...refParts(bolusPlaus.reference, loading?.unit ?? '') }) };
+    }
+    if (bolusPlaus.kind === 'below' && bolusPlaus.level !== 'plain') {
+      return { level: bolusPlaus.level, text: t(bolusPlaus.level === 'strong' ? 'calc.plaus.bolusLowStrong' : 'calc.plaus.bolusLowWarn', { ratio: ratioText(bolusPlaus.ratio), ...refParts(bolusPlaus.reference, loading?.unit ?? '') }) };
+    }
+    if (bolusPlaus.kind === 'above') return { level: 'warn', text: t('calc.warn.aboveRange', { value: f.num(bolusPlaus.reference), unit: f.unit(loading?.unit ?? '') }) };
+    if (bolusPlaus.kind === 'below') return { level: 'warn', text: t('calc.warn.belowRange', { value: f.num(bolusPlaus.reference), unit: f.unit(loading?.unit ?? '') }) };
+    if (bolusPlaus.kind === 'within') return { level: 'info', text: t('calc.plaus.ok') };
+    return null;
+  })();
+
 
   const stepText = (s: CalcStep): string => {
     const n = (v: number) => f.num(v, 4);
@@ -500,13 +538,25 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                           : 'text-muted'
                     }
                   >
-                    {it.level !== 'info' && <Icon name="alert" size={18} className="shrink-0" />} {it.text}
+                    {it.level !== 'info' && <Icon name="alert" size={18} className="shrink-0" />}{' '}
+                    {it.quote !== undefined ? (
+                      <span>
+                        {it.text.split(QUOTE_MARK)[0]}
+                        <span lang="en" dir="ltr" className="inline-block">{it.quote}</span>
+                        {it.text.split(QUOTE_MARK)[1]}
+                      </span>
+                    ) : it.text}
                   </p>
                 ))}
                 <p className="text-xs text-muted">{t('calc.plaus.math')}</p>
-                <p className="text-xs text-muted">
-                  {t('calc.plaus.thresholds', { warn: PLAUSIBILITY_THRESHOLDS.highWarn, strong: PLAUSIBILITY_THRESHOLDS.highStrong })}
-                </p>
+                {plausItems.some((it) => it.level !== 'info') && (
+                  <p className="text-xs text-muted" data-testid="plausibility-thresholds">
+                    {t('calc.plaus.thresholds', {
+                      warn: PLAUSIBILITY_THRESHOLDS.highWarn, strong: PLAUSIBILITY_THRESHOLDS.highStrong,
+                      lowWarn: PLAUSIBILITY_THRESHOLDS.lowWarn, lowStrong: PLAUSIBILITY_THRESHOLDS.lowStrong, conc: PLAUSIBILITY_THRESHOLDS.concentrationWarn,
+                    })}
+                  </p>
+                )}
               </div>
             )}
           </section>
@@ -589,6 +639,15 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
               ) : (
                 <p className="mt-3 text-sm text-muted">{t('calc.weightRequired')}</p>
               )}
+              <div className="mt-3">
+                <NumberField label={t('bolus.check', { unit: f.unit(loading.unit) })} value={bolusCheck} onChange={setBolusCheck} hint={t('bolus.checkHint')} testId="bolus-check" />
+                {bolusMessage && (
+                  <p role={bolusMessage.level === 'info' ? 'note' : 'alert'} data-level={bolusMessage.level} data-testid="bolus-plausibility"
+                    className={bolusMessage.level === 'strong' ? 'mt-2 flex gap-2 rounded-lg border-2 border-warn bg-warn-bg p-3 text-sm font-bold text-warn' : bolusMessage.level === 'warn' ? 'mt-2 flex gap-2 rounded-lg bg-warn-bg p-3 text-sm font-semibold text-warn' : 'mt-2 text-sm text-muted'}>
+                    {bolusMessage.level !== 'info' && <Icon name="alert" size={18} className="shrink-0" />} {bolusMessage.text}
+                  </p>
+                )}
+              </div>
               <p className="mt-3 text-xs text-muted">
                 <ClinicalText text={loading.text} />
               </p>
@@ -605,6 +664,12 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
               <NumberField label={t('titration.to')} value={tTo} onChange={setTTo} />
               <NumberField label={t('titration.step')} value={tStep} onChange={setTStep} />
             </div>
+            {titrationItems.map((it) => (
+              <p key={it.key} role="alert" data-level={it.level} data-testid={`titration-plausibility-${it.key}`}
+                className={`mt-3 flex gap-2 rounded-lg p-3 text-sm ${it.level === 'strong' ? 'border-2 border-warn bg-warn-bg font-bold text-warn' : 'bg-warn-bg font-semibold text-warn'}`}>
+                <Icon name="alert" size={18} className="shrink-0" /> {it.text}
+              </p>
+            ))}
             {table === null ? (
               <p className="mt-3 rounded-xl bg-surface-2 p-3 text-sm text-muted">{t('titration.needsWeight')}</p>
             ) : table.length === 0 ? (

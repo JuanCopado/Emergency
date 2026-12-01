@@ -19,7 +19,7 @@ it('norepinephrine 70 kg 100 mcg/kg/min: exact 10500 mL/h is shown AND a strong 
   expect(screen.getByTestId('plausibility').textContent).toMatch(/resultado matemático es correcto/i);
 });
 
-it('10 mcg/kg/min (decimal slip) and 1 mcg/kg/min raise strong / warning; usual 0.1 raises none', async () => {
+it('10 mcg/kg/min (decimal slip) and 1 mcg/kg/min raise strong / warning; usual 0.1 raises no alert (only the neutral note)', async () => {
   await renderAt('/calculator?drug=norepinephrine', at, 'es');
   type('calc-weight', '70');
   type('calc-dose', '10');
@@ -27,7 +27,8 @@ it('10 mcg/kg/min (decimal slip) and 1 mcg/kg/min raise strong / warning; usual 
   type('calc-dose', '1');
   expect(screen.getByTestId('plausibility-high').getAttribute('data-level')).toBe('warn');
   type('calc-dose', '0.1');
-  expect(screen.queryByTestId('plausibility')).toBeNull();
+  expect(screen.queryByTestId('plausibility-high')).toBeNull();
+  expect(screen.getByTestId('plausibility-ok').getAttribute('data-level')).toBe('info');
 });
 
 it('reverse direction: a weight typed ten times too small yields an implausible delivered dose', async () => {
