@@ -96,6 +96,12 @@ class QualityGate(unittest.TestCase):
         )
         measured = gate.measured_files(['<class name="seen" filename="scripts/security/seen.py" line-rate="1">'], ["SF:app/src/other.ts\nDA:1,1"])
         self.assertEqual(measured, {"scripts/security/seen.py", "app/src/other.ts"})
+        # Cobertura names are relative to one of several <source> roots; an absolute root under the repository is made relative.
+        rooted = gate.measured_files(['<sources><source>/work/scripts</source><source>/work/clinical/scripts</source><source>/elsewhere</source></sources>'
+                                      '<class name="m" filename="security/quality_gate.py" line-rate="1"><class name="n" filename="./top.py" line-rate="1">'], [], "/work")
+        self.assertIn("scripts/security/quality_gate.py", rooted)
+        self.assertIn("clinical/scripts/top.py", rooted)
+        self.assertNotIn("/elsewhere/top.py", rooted)
         unmeasured = gate.unmeasured_added_lines(diff, measured, rules)
         self.assertEqual(unmeasured, {"scripts/security/new_tool.py": [1, 4, 5, 6]})
         summary = gate.evaluate_diff_coverage([{"total_num_lines": 2, "total_num_violations": 0}], THRESHOLDS, unmeasured)
