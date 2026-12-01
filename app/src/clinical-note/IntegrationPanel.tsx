@@ -53,7 +53,7 @@ export default function IntegrationPanel({ current, onApply, onUseAsReport, hasI
   }, [note.flags]);
   const report = useMemo(() => buildReport(kind, note, {
     title: copy.reportHeading as Record<ReportKind, string>, sections: labels,
-    groups: { history: copy.historyGroup, episode: copy.episodeGroup, prior: copy.priorGroup, unassigned: labels.unassigned }, notDocumented: copy.notDocumented,
+    groups: { history: copy.historyGroup, episode: copy.episodeGroup, prior: copy.priorGroup, unassigned: labels.unassigned }, notDocumented: copy.notDocumented, notClassified: copy.notClassified,
   }, state), [kind, note, copy, labels, state]);
   const identifierWarning = hasIdentifier(text) || state.docs.some(doc => hasIdentifier(doc.text));
 
@@ -283,7 +283,7 @@ export default function IntegrationPanel({ current, onApply, onUseAsReport, hasI
           {group(copy.episodeGroup, episode)}
           {group(copy.priorGroup, prior)}
           {note.missing.length > 0 && (
-            <p className="mt-4 text-sm" data-testid="integration-missing"><strong>{copy.notDocumentedTitle}:</strong> {note.missing.map(section => labels[section]).join(', ')} — {copy.notDocumented}.{unassignedCount > 0 && ` ${fillCopy(copy.unassignedHint, { count: unassignedCount })}`}</p>
+            <p className="mt-4 text-sm" data-testid="integration-missing"><strong>{copy.notDocumentedTitle}:</strong> {note.missing.map(section => labels[section]).join(', ')} — {unassignedCount > 0 ? fillCopy(copy.notClassified, { count: unassignedCount }) : copy.notDocumented}.{unassignedCount > 0 && ` ${fillCopy(copy.unassignedHint, { count: unassignedCount })}`}</p>
           )}
           {deleted.length > 0 && (
             <div className="mt-4 text-sm"><strong>{copy.deletedItems}</strong>

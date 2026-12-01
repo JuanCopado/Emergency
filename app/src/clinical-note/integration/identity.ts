@@ -14,7 +14,7 @@ const DATE = '(\\d{4}-\\d{2}-\\d{2}|\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{4})';
 const NUMBER_RE = /\b(?:nhc|mrn|sns|nif|dni|nie|cip|nhs|processo|utente|historia clinica)\b(?:\s*n?\.?\s*[oº°]\.?)?\s*[:#-]?\s*([a-z]{0,3}\d{3,})/g;
 const ALIAS_RE = /\bsint-[a-z0-9]+(?:-[a-z0-9]+)*/g;
 const BIRTH_RE = new RegExp(`(?:\\bnac(?:\\.|imiento|ido)?|\\bnasc(?:\\.|imento|ido)?|fecha de nacimiento|data de nascimento|\\bdob\\b|\\bborn\\b)\\s*[:.]?\\s*${DATE}`, 'g');
-const LABELLED_NAME_RE = /\b(?:paciente|nombre|nome|name|utente|doente)\s*[:：]\s*([^\n\-–(]{3,60})/giu;
+const LABELLED_NAME_RE = /\b(?:paciente|nombre|nome|name|utente|doente)\s*[:：]\s*([^\n\-–(:]{3,60})/giu;
 const UPPER = '[A-ZÁÉÍÓÚÑÜ][A-ZÁÉÍÓÚÑÜ\'’-]{1,}';
 const UPPER_NAME_RE = new RegExp(`(?:^|[-–:]\\s*)(${UPPER}(?:,?\\s+${UPPER}){1,4})\\s*(?=[-–(,]?\\s*(?:\\(|utente|nhc|nac\\b|nasc\\b|n\\.))`, 'gu');
 

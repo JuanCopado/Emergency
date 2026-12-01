@@ -1,0 +1,274 @@
+import { describe, expect, it } from 'vitest';
+import { detectLanguage, documentTypeOf, supportOf } from './docinfo';
+import { emptyState, findDocDateTime, integrate, makeDoc, setOverride, upsertDoc, type IntegrationState, type SourceDoc } from './engine';
+import { identityOf, judgeIdentities } from './identity';
+import { proposeAndVerify } from './semantic';
+
+const doc = (id: string, text: string, extra: Partial<SourceDoc> = {}) => makeDoc({ id, name: id, kind: 'text', text, ...extra });
+const stateOf = (...docs: SourceDoc[]): IntegrationState => docs.reduce(upsertDoc, emptyState());
+const codes = (state: IntegrationState) => integrate(state).flags.map(flag => flag.code);
+
+describe('N176-01 identity: other patients and homonyms are quarantined, never merged', () => {
+  const mine = doc('mine', 'LABORATORIO - SINT-A (NHC AB1234) nac. 1964-05-11 - Extraccion 2026-11-30 19:00\nHemoglobina 14,2 g/dL | Creatinina 0,95 mg/dL');
+  it('different NHC and birth date (the "(NHC X)" form without a colon)', () => {
+    const other = doc('other', 'LABORATORIO - SINT-B (NHC ZZ9999) nac. 1950-01-30 - Extraccion 2026-11-30 19:05\nHemoglobina 6,1 g/dL | Creatinina 4,80 mg/dL');
+    const note = integrate(stateOf(mine, other));
+    expect(note.quarantined.map(entry => entry.docId)).toEqual(['other']);
+    expect(note.blocking).toBe(true);
+    expect(note.items.some(item => item.docId === 'other')).toBe(false);
+    expect(note.series.flatMap(entry => entry.points).some(point => point.value === '6,1')).toBe(false);
+    expect(note.flags.map(flag => flag.code)).toContain('identity_quarantined');
+  });
+  it('a homonym with the same name but another NHC and birth date', () => {
+    const a = doc('a', 'ALTA 2026-07-03 - MARIA SINTETICA PEREIRA (NHC SX0016) nasc. 1972-03-14: colecistite aguda. Alergias: nenhuma conhecida.');
+    const b = doc('b', 'ALTA 2026-09-12 - MARIA SINTETICA PEREIRA (NHC SX0116) nasc. 1948-11-02: insuficiencia cardiaca. Alergias: sulfamidas.');
+    const note = integrate(stateOf(a, b));
+    expect(note.quarantined[0]?.docId).toBe('b');
+    expect(note.items.some(item => /sulfamidas|insuficiencia/i.test(item.raw))).toBe(false);
+  });
+  it('identity given only by a name label, and by birth date alone', () => {
+    const one = doc('one', 'Paciente: RUIZ VEGA, CARLOS - Extraccion 02/12/2026 08:10\nHemoglobina 13,5 g/dL');
+    const two = doc('two', 'Paciente: ORTEGA SANZ, LUCIA - Extraccion 02/12/2026 08:15\nHemoglobina 6,4 g/dL');
+    expect(integrate(stateOf(one, two)).quarantined.map(entry => entry.reasons)).toEqual([['name']]);
+    const x = doc('x', 'Nota nac. 1980-01-01: bien.'); const y = doc('y', 'Nota nac. 1980-01-02: bien.');
+    expect(integrate(stateOf(x, y)).quarantined[0]?.reasons).toContain('birth');
+  });
+  it('the clinician can confirm one document (and only that one); removing it clears the block', () => {
+    const other = doc('other', 'LABORATORIO - (NHC ZZ9999) nac. 1950-01-30\nHemoglobina 6,1 g/dL');
+    const confirmed = { ...stateOf(mine, other), confirmedDocIds: ['other'] };
+    const note = integrate(confirmed);
+    expect(note.blocking).toBe(false);
+    expect(note.items.some(item => item.docId === 'other')).toBe(true);
+    expect(note.flags.map(flag => flag.code)).toContain('patient_mismatch');
+  });
+  it('documents without any identifier are not judged, but the lack is reported', () => {
+    const anonymous = doc('anon', 'Hemoglobina 12 g/dL');
+    const note = integrate(stateOf(mine, anonymous));
+    expect(note.quarantined).toEqual([]);
+    expect(note.flags.map(flag => flag.code)).toContain('identity_absent');
+  });
+  it('same name with an identifier on one side only needs confirmation (never silent)', () => {
+    const verdict = judgeIdentities([
+      { id: 'p', text: 'Paciente: GOMEZ RUIZ, ANA (NHC AA1111): bien', docDate: null },
+      { id: 'q', text: 'Paciente: GOMEZ RUIZ, ANA: mareo', docDate: null },
+    ]);
+    expect(verdict.quarantined.map(entry => `${entry.docId}:${entry.level}`)).toEqual(['q:unverified']);
+  });
+  it('identifiers never leave the engine: only reasons are exposed', () => {
+    const identity = identityOf('ALTA - JOAO TESTE MARQUES - Utente n.o 7788 nasc. 03/04/1960: x');
+    expect(identity.numbers).toEqual(['7788']);
+    const note = integrate(stateOf(doc('a', 'ALTA - JOAO TESTE MARQUES - Utente n.o 7788 nasc. 03/04/1960: pneumonia'), doc('b', 'ALTA - JOAO TESTE MARQUES - Utente n.o 7799 nasc. 03/04/1961: fa')));
+    expect(JSON.stringify(note.flags)).not.toMatch(/7788|7799|1960|1961/);
+  });
+});
+
+describe('N176-02 dates: collection date and time, and dates are never values', () => {
+  it('collection time and date next to the header, in any recognised wording', () => {
+    expect(findDocDateTime('LABORATORIO - (NHC AB1234) - Extraccion 2026-11-28 07:40\nCreatinina 1,62 mg/dL')).toEqual({ date: '2026-11-28', time: '07:40' });
+    expect(findDocDateTime('LAB - Colheita 2026-08-14 09:10')).toEqual({ date: '2026-08-14', time: '09:10' });
+    expect(findDocDateTime(`${'linea\n'.repeat(30)}Fecha de extraccion: 2026-01-02 06:00`).date).toBe('2026-01-02');
+  });
+  it('a date after the analyte is the date, not the value (ISO, dd-mm-yyyy and parenthesised)', () => {
+    const note = integrate(stateOf(doc('a', 'INR 2026-11-20: 2,8\nHemoglobina 02/11/2026: 9,1 g/dL\nPotasio (15/11/2026): 5,8 mmol/L')));
+    const facts = note.items.flatMap(item => item.facts);
+    expect(facts.find(fact => fact.key === 'inr')).toMatchObject({ value: '2,8', date: '2026-11-20' });
+    expect(facts.find(fact => fact.key === 'hb')).toMatchObject({ value: '9,1', date: '2026-11-02' });
+    expect(facts.find(fact => fact.key === 'k')).toMatchObject({ value: '5,8', date: '2026-11-15' });
+    expect(note.flags.some(flag => flag.code === 'value_implausible')).toBe(false);
+  });
+  it('"today" values and relative times', () => {
+    const note = integrate(stateOf(doc('a', 'Troponina T hs - Extraccion 2026-11-30 18:00 (0 h): 11 ng/L\nINR hoy 5,1')));
+    const facts = note.items.flatMap(item => item.facts);
+    expect(facts.find(fact => fact.key === 'tn')).toMatchObject({ value: '11', unit: 'ng/l', date: '2026-11-30', time: '18:00', relative: '0 h' });
+    expect(facts.find(fact => fact.key === 'inr')?.value).toBe('5,1');
+  });
+  it('the collection time is kept, not the later report time', () => {
+    const note = integrate(stateOf(doc('a', 'T+40 - 2026-11-30 20:40 - SINT-X (NHC AB1234): Troponina T hs 14 ng/L (colheita 20:10). Creatinina 1,02 mg/dL.')));
+    const facts = note.items.flatMap(item => item.facts);
+    expect(facts.map(fact => `${fact.key}@${fact.time}`).sort()).toEqual(['creat@20:10', 'tn@20:10']);
+  });
+  it('a date that only points at another study is not the finding date', () => {
+    const note = integrate(stateOf(doc('a', 'ECG 12 derivaciones - (NHC AB1234) - 2026-11-30 18:55\nDescenso del ST de 1 mm en V4-V6, nuevo respecto a ECG previo de 2026-03-02.')));
+    expect(note.items.find(item => /Descenso/.test(item.raw))?.date).toBe('2026-11-30');
+  });
+});
+
+describe('N176-03 units: a change of unit is announced and never converted', () => {
+  it('troponin ng/L to ng/mL and creatinine mg/dL to umol/L', () => {
+    const note = integrate(stateOf(
+      doc('a', 'Troponina T hs - Extraccion 2026-11-30 18:00: 11 ng/L\nTroponina T hs - Extraccion 2026-11-30 21:00: 0,031 ng/mL'),
+      doc('b', 'Creatinina 1,2 mg/dL (2026-10-01)\nCreatinina 106 umol/L (2026-11-30)'),
+    ));
+    const changed = note.flags.filter(flag => flag.code === 'unit_changed');
+    expect(changed.map(flag => flag.params.name).sort()).toEqual(['Creatinina', 'Troponina']);
+    expect(changed.every(flag => flag.severity === 'alert')).toBe(true);
+    const tn = note.series.find(entry => entry.key === 'tn');
+    expect(tn?.points.map(point => `${point.value} ${point.unit}`)).toEqual(['11 ng/l', '0,031 ng/ml']);
+  });
+});
+
+describe('N176-04 medical corrections are applied by content and cannot be reverted by an automatic re-import', () => {
+  const history = doc('hist', 'Historia previa - SINT-X (NHC AB1234), 2019-02-10: alergia a metamizol (angioedema).');
+  const correction = doc('corr', 'CORRECCION DEL MEDICO RESPONSABLE - 2026-11-30 20:30 - SINT-X (NHC AB1234):\nTras interrogar a la paciente, la alergia a metamizol es en realidad a ibuprofeno (angioedema, 2019). Metamizol tolerado posteriormente. Corregir en la nota.');
+  const reimport = doc('re', 'Reimportacion automatica - 2026-11-30 21:10 - SINT-X (NHC AB1234): alergia a metamizol (angioedema).');
+  it('the allergy moves to the corrected drug, the old one is kept but marked, and the late re-import is flagged not obeyed', () => {
+    const note = integrate(stateOf(history, correction, reimport));
+    const live = note.items.filter(item => item.allergy?.polarity === 'allergic' && item.superseded === null).map(item => item.allergy?.name);
+    expect(live).toEqual(['ibuprofeno']);
+    expect(note.items.filter(item => item.superseded === 'corrected').length).toBeGreaterThanOrEqual(1);
+    expect(note.corrections).toHaveLength(1);
+    const codesNow = note.flags.map(flag => flag.code);
+    expect(codesNow).toContain('medical_correction');
+    expect(codesNow).toContain('correction_conflict');
+    expect(codesNow).not.toContain('allergy_contradiction');
+  });
+  it('a corrected dose wins over a later automatic list', () => {
+    const note = integrate(stateOf(
+      doc('h', 'Medicacion habitual - SINT-X (NHC AB1234), 2026-05-02: digoxina 0,25 mg cada 24 h; furosemida 40 mg cada 24 h.'),
+      doc('c', 'RECTIFICACION DEL MEDICO - 2026-12-02 09:00 - SINT-X (NHC AB1234): la dosis de digoxina es 0,125 mg cada 24 h, no 0,25 mg.'),
+      doc('r', 'Reimportacion 2026-12-02 10:30 - SINT-X (NHC AB1234): digoxina 0,25 mg cada 24 h.'),
+    ));
+    const row = note.meds.find(entry => entry.key === 'digoxina');
+    expect(row?.current?.dose).toBe('0,125 mg');
+    expect(row?.entries.filter(entry => entry.superseded)).toHaveLength(2);
+  });
+  it("the clinician's own edits survive re-extraction with new documents", () => {
+    let state = stateOf(doc('a', 'Motivo de consulta: disnea'));
+    const first = integrate(state).items[0]!;
+    state = setOverride(state, first.key, { text: 'disnea de esfuerzo (editado)' });
+    state = upsertDoc(state, doc('b', 'Exploracion: sin hallazgos'));
+    expect(integrate(state).items.find(item => item.key === first.key)?.text).toBe('disnea de esfuerzo (editado)');
+  });
+});
+
+describe('N176-05 medication: discrepancies are left to the clinician, explicit actions are respected', () => {
+  it('two lists with different doses of the same drug are an unresolved conflict, not a pick', () => {
+    const note = integrate(stateOf(
+      doc('rx', 'Receta electronica - SINT-X (NHC AB1234)\nFecha de extraccion: 2026-11-28\nMedicacion activa:\n1. Apixaban 5 mg cada 12 h\n2. Furosemida 20 mg cada 24 h'),
+      doc('alta', 'INFORME DE ALTA - Ingreso 2026-10-14 a 2026-10-21 - SINT-X (NHC AB1234)\nTratamiento al alta: furosemida 40 mg cada 24 h, resto sin cambios.'),
+    ));
+    const row = note.meds.find(entry => entry.key === 'furosemida');
+    expect(row?.conflict).toBe(true);
+    expect(row?.current).toBeNull();
+    expect(note.meds.find(entry => entry.key === 'apixaban')?.conflict).toBe(false);
+    expect(codes(stateOf(doc('rx', 'Medicacion activa:\n1. Furosemida 20 mg cada 24 h'), doc('alta', 'Tratamiento al alta: furosemida 40 mg cada 24 h')))).toContain('med_dose_discrepancy');
+  });
+  it('an explicit suspension or reintroduction outranks older list entries (dated by their own text)', () => {
+    const note = integrate(stateOf(
+      doc('n', 'Nefrologia 2026-09-22 - SINT-X (NHC AB1234): Se SUSPENDE metformina 850 mg/12h por FG. Se SUSPENDE enalapril 10 mg/24h por hiperpotasemia.'),
+      doc('c', 'Consulta 2026-11-10 - SINT-X (NHC AB1234): Se REINTRODUCE enalapril 5 mg/24h (dosis reducida). Metformina continua suspendida.'),
+      doc('f', 'Dispensacion de farmacia hasta 2026-08-31 - SINT-X: metformina 850 mg/12h; enalapril 10 mg/24h. (listado desactualizado)'),
+    ));
+    expect(note.meds.find(entry => entry.key === 'metformina')?.current?.status).toBe('suspended');
+    const enalapril = note.meds.find(entry => entry.key === 'enalapril')?.current;
+    expect(enalapril).toMatchObject({ status: 'habitual', dose: '5 mg' });
+  });
+  it('several drugs in one sentence, a bare dose that belongs to the drug before it, and brand/generic names', () => {
+    const note = integrate(stateOf(doc('a', 'Toma metformina 850 mg cada 12 h y enalapril 10 mg cada 24 h.\nSintrom 4 mg (acenocumarol) segun INR; pauta actual 1 mg lunes-viernes? [texto manuscrito dudoso].')));
+    expect(note.meds.map(row => row.key).sort()).toEqual(['acenocumarol', 'enalapril', 'metformina']);
+    expect(note.meds.find(row => row.key === 'acenocumarol')?.entries).toHaveLength(2);
+    expect(note.flags.map(flag => flag.code)).toContain('doubtful_text');
+  });
+});
+
+describe('N176-06 classification without headings', () => {
+  it('free text is organised by content, always marked as inferred', () => {
+    const note = integrate(stateOf(doc('a', 'Varon de 71 anos. Toma metformina 850 mg cada 12 h. Alergico a penicilina (exantema). Creatinina 1,1 mg/dL. No refiere fiebre. TA 128/76 mmHg, FC 82 lpm.')));
+    const by = (section: string) => note.items.filter(item => item.section === section);
+    expect(by('meds')).toHaveLength(1);
+    expect(by('allergies')[0]?.allergy).toMatchObject({ name: 'penicilina', polarity: 'allergic', reaction: 'exantema' });
+    expect(by('labs')).toHaveLength(1);
+    expect(by('vitals')).toHaveLength(1);
+    expect(note.items.flatMap(item => item.negations)).toContain('fiebre');
+    expect(note.flags.filter(flag => flag.code === 'section_inferred').length).toBeGreaterThanOrEqual(4);
+    for (const item of note.items) expect(item.raw.length).toBeGreaterThan(0);
+  });
+  it('document type is recognised from its own title', () => {
+    expect(documentTypeOf('LABORATORIO - x')).toBe('labs');
+    expect(documentTypeOf('ECG 12 derivaciones - x')).toBe('ecg');
+    expect(documentTypeOf('INFORME DE ALTA - Medicina Interna')).toBe('discharge');
+    expect(documentTypeOf('Lista de alergias (2026-11-30)')).toBe('allergies');
+    expect(documentTypeOf('texto sin titulo claro')).toBeNull();
+  });
+  it('every item is still an exact substring of its document (nothing generated)', () => {
+    const text = 'Toma metformina 850 mg cada 12 h y enalapril 10 mg cada 24 h. Alergico a penicilina (exantema).';
+    const source = doc('a', text);
+    for (const item of integrate(stateOf(source)).items) expect(source.text.slice(item.start, item.end)).toBe(item.raw);
+  });
+});
+
+describe('N176-07 "not documented" is never said of text that could not be classified', () => {
+  it('unclassified text changes the wording of the missing list in the report', async () => {
+    const { buildReport } = await import('./reports');
+    const note = integrate(stateOf(doc('a', 'Texto narrativo que el motor no sabe clasificar.')));
+    const labels = { title: { emergency: 'T', evolution: 'T', discharge: 'T', transfer: 'T' }, sections: Object.fromEntries(['chief', 'pmh', 'pmh_family', 'pmh_surgical', 'habits', 'baseline', 'allergies', 'meds', 'hpi', 'vitals', 'exam', 'labs', 'blood_gas', 'ecg', 'radiology', 'ultrasound', 'other_tests', 'diagnoses', 'treatments_given', 'evolution', 'assessment', 'plan', 'unassigned'].map(section => [section, section])) as never,
+      groups: { history: 'H', episode: 'E', prior: 'P', unassigned: 'U' }, notDocumented: 'No documentado', notClassified: 'Sin clasificar ({{count}} pendientes)' };
+    expect(buildReport('emergency', note, labels, stateOf(doc('a', 'x'))).text).toMatch(/Sin clasificar \(1 pendientes\)/);
+  });
+});
+
+describe('N176-08 analytes, blood-gas sample and thousands separators', () => {
+  it('NT-proBNP, leucocytes with thousands separator, weight and pt names', () => {
+    const note = integrate(stateOf(doc('a', 'Analises 2026-12-02 06:30: Leucocitos 14.500/uL; Plaquetas 98.000/uL; PCR 187 mg/L; Ureia 61 mg/dL; NT-proBNP 4120 pg/mL; Potassio 5,1 mmol/L.\nPeso 72 kg')));
+    const facts = note.items.flatMap(item => item.facts);
+    expect(facts.find(fact => fact.key === 'leuc')).toMatchObject({ value: '14.500', unit: '/µl', numeric: 14500 });
+    expect(facts.find(fact => fact.key === 'ntprobnp')).toMatchObject({ value: '4120', unit: 'pg/ml' });
+    expect(facts.find(fact => fact.key === 'k')?.value).toBe('5,1');
+    expect(facts.find(fact => fact.key === 'weight')).toMatchObject({ value: '72', unit: 'kg' });
+    expect(note.flags.some(flag => flag.code === 'number_ambiguous')).toBe(false);
+  });
+  it('arterial and venous samples are told apart and keep their own FiO2 and time', () => {
+    const note = integrate(stateOf(doc('a', 'GASOMETRIAS - SINT-X (NHC AB1234)\nMuestra 1 - ARTERIAL - 2026-11-30 20:12 - FiO2 0,21: pH 7,31 | pCO2 58 mmHg | pO2 54 mmHg\nMuestra 3 - VENOSA - 2026-11-30 22:40: pH 7,36 | pO2 38 mmHg')));
+    const gas = note.items.flatMap(item => item.facts).filter(fact => fact.kind === 'gas');
+    expect(gas.filter(fact => fact.sample === 'arterial' && fact.key === 'po2').map(fact => `${fact.value}@${fact.time}`)).toEqual(['54@20:12']);
+    expect(gas.filter(fact => fact.sample === 'venous' && fact.key === 'po2').map(fact => `${fact.value}@${fact.time}`)).toEqual(['38@22:40']);
+    expect(gas.find(fact => fact.key === 'fio2')?.value).toBe('0,21');
+  });
+  it('a vital without its unit carries the implied unit apart, and the written one is kept', () => {
+    const facts = integrate(stateOf(doc('a', 'TA 150/90, FC 88 bpm, SpO2 97 %'))).items.flatMap(item => item.facts);
+    expect(facts.find(fact => fact.key === 'bp')).toMatchObject({ unit: null, unitImplied: 'mmHg' });
+    expect(facts.find(fact => fact.key === 'hr')).toMatchObject({ unit: 'bpm', unitImplied: null });
+  });
+});
+
+describe('N176-09 languages: input language is its own axis and unsupported ones are declared', () => {
+  it('support per language and detection by script and stop-words', () => {
+    expect(supportOf('es')).toBe('verified'); expect(supportOf('pt-PT')).toBe('verified'); expect(supportOf('en')).toBe('partial');
+    for (const code of ['zh', 'fr', 'de', 'it', 'ru', 'ja', 'ko', 'hi', 'tr', 'id', 'ar']) expect(supportOf(code), code).toBe('unsupported');
+    expect(detectLanguage('患者有胸痛和呼吸困难，血压正常。')).toBe('zh');
+    expect(detectLanguage('Пациент жалуется на боль в груди и одышку.')).toBe('ru');
+    expect(detectLanguage('Le patient présente une douleur thoracique depuis deux heures avec une dyspnée et sans fièvre.')).toBe('fr');
+    expect(detectLanguage('El paciente refiere dolor torácico desde hace dos horas con disnea y sin fiebre.')).toBe('es');
+  });
+  it('an unsupported language is flagged as an alert and its content stays unclassified, never invented', () => {
+    const french = doc('fr', 'Le patient présente une douleur thoracique depuis deux heures avec une dyspnée et sans fièvre. Allergie à la pénicilline.');
+    const note = integrate(stateOf(french));
+    const flag = note.flags.find(entry => entry.code === 'unsupported_language');
+    expect(flag).toMatchObject({ severity: 'alert', params: { language: 'fr', status: 'unsupported' } });
+    expect(note.unsupported).toBe('fr');
+    expect(note.items.every(item => french.text.slice(item.start, item.end) === item.raw)).toBe(true);
+  });
+  it('the declared input language overrides detection (and is independent of any other language setting)', () => {
+    const text = 'Dolor toracico desde hace dos horas.';
+    expect(integrate({ ...stateOf(doc('a', text)), inputLanguage: 'ja' }).flags.some(flag => flag.code === 'unsupported_language')).toBe(true);
+    expect(integrate({ ...stateOf(doc('a', text)), inputLanguage: 'es' }).flags.some(flag => flag.code === 'unsupported_language')).toBe(false);
+  });
+});
+
+describe('N176-10 scanned documents and the semantic-model contract', () => {
+  it('a scan is declared as not read; nothing is invented from it', () => {
+    const note = integrate(stateOf(makeDoc({ id: 's', name: 'scan', kind: 'pdf', text: '', scanned: true, docDate: null })));
+    expect(note.flags.map(flag => flag.code)).toContain('scanned_no_text');
+    expect(note.items).toHaveLength(0);
+  });
+  it('a proposer can only add spans that exist verbatim; the rest is counted as rejected, never shown', async () => {
+    const source = doc('a', 'Hemoglobina 9,8 g/dL. Creatinina 1,05 mg/dL.');
+    const outcome = await proposeAndVerify([source], {
+      id: 'fake', version: '0', local: true,
+      propose: async () => [{ docId: 'a', section: 'labs', quote: 'Hemoglobina 9,8 g/dL' }, { docId: 'a', section: 'labs', quote: 'Sodio 140 mmol/L' }],
+    });
+    expect(outcome.accepted.map(entry => entry.quote)).toEqual(['Hemoglobina 9,8 g/dL']);
+    expect(outcome.rejected).toHaveLength(1);
+    expect(outcome.rejectionRate).toBe(0.5);
+  });
+});

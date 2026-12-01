@@ -384,7 +384,7 @@ function parseMed(text: string, section: Section, inherit?: { written: string; k
     key = drugKey(head);
   }
   // "Sintrom 4 mg (acenocumarol)": the generic named in parentheses right after the dose is the drug's name.
-  const generic = dose ? /^\s*\(([\p{L}\-]{5,30})\)/u.exec(folded.slice((dose.index ?? 0) + dose[0].length))?.[1] : undefined;
+  const generic = dose ? /^\s*\(([\p{L}-]{5,30})\)/u.exec(folded.slice((dose.index ?? 0) + dose[0].length))?.[1] : undefined;
   if (generic && !/^(?:oral|inhalad[oa]|sublingual|intravenos[oa]|subcutane[oa]|base|sal)$/.test(generic)) {
     const at2 = folded.indexOf(generic, dose?.index ?? 0);
     written = at2 >= 0 && folded.length === text.length ? text.slice(at2, at2 + generic.length) : generic;
@@ -414,9 +414,9 @@ function parseAllergy(text: string): AllergyInfo | null {
 /** A medical correction that names what it replaces ("the allergy to A is actually to B"; "the dose of D is X, not Y"). */
 function parseCorrection(text: string): Correction | null {
   const folded = fold(text);
-  const swap = /\balergia\s+(?:a|al|ao)\s+([\p{L}\-]{4,30})\s+(?:es|e|é)\s+(?:en realidad|na realidade|realmente)\s+(?:a|al|ao)?\s*([\p{L}\-]{4,30})/u.exec(folded);
+  const swap = /\balergia\s+(?:a|al|ao)\s+([\p{L}-]{4,30})\s+(?:es|e|é)\s+(?:en realidad|na realidade|realmente)\s+(?:a|al|ao)?\s*([\p{L}-]{4,30})/u.exec(folded);
   if (swap) return { kind: 'allergy', subject: 'alergia', from: swap[1] ?? '', to: swap[2] ?? '', reaction: reactionOf(text) };
-  const dose = /\b(?:dosis|dose)\s+de\s+([\p{L}\-]{4,30})\s+(?:es|e|é)\s+(\d+(?:[.,]\d+)?\s*(?:mg|g|mcg|ug|ui|u|ml))[^.]*?,?\s*no\s+(?:es\s+|e\s+)?(\d+(?:[.,]\d+)?\s*(?:mg|g|mcg|ug|ui|u|ml))/u.exec(folded);
+  const dose = /\b(?:dosis|dose)\s+de\s+([\p{L}-]{4,30})\s+(?:es|e|é)\s+(\d+(?:[.,]\d+)?\s*(?:mg|g|mcg|ug|ui|u|ml))[^.]*?,?\s*no\s+(?:es\s+|e\s+)?(\d+(?:[.,]\d+)?\s*(?:mg|g|mcg|ug|ui|u|ml))/u.exec(folded);
   if (dose) return { kind: 'med_dose', subject: dose[1] ?? '', from: (dose[3] ?? '').replace(/\s+/g, ' '), to: (dose[2] ?? '').replace(/\s+/g, ' '), reaction: null };
   return null;
 }
@@ -792,8 +792,8 @@ export function integrate(state: IntegrationState): IntegratedNote {
     }
     for (const item of touched) {
       item.superseded = 'corrected';
-      const itemDoc = docById.get(item.docId);
-      const later = dateTimeKey(item.date, item.time ?? itemDoc?.docTime ?? null) > dateTimeKey(source.date, source.time);
+      // Later than the correction in ANY of the documents that carry it (a repeated record is merged into one item).
+      const later = item.sources.some(entry => { const sourceDoc = docById.get(entry.docId); return dateTimeKey(sourceDoc?.docDate ?? item.date, sourceDoc?.docTime ?? item.time) > dateTimeKey(source.date, source.time); });
       if (later) addFlag('correction_conflict', 'warn', [source.key, item.key], [source.docId, item.docId], { subject: correction.subject });
     }
     addFlag('medical_correction', 'info', [source.key, ...touched.map(item => item.key)], [...new Set([source.docId, ...touched.map(item => item.docId)])], { kind: correction.kind, subject: correction.subject, from: correction.from, to: correction.to });

@@ -44,9 +44,12 @@ export function classOf(doc: SourceDoc, items: Item[], language: 'es' | 'pt', do
   return pick(key);
 }
 
+const drugKeyOf = (name: string): string => name.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').trim();
 const PROSE_CAT: Record<string, string> = { ecg: 'ecg', ultrasound: 'pocus', radiology: 'imaging' };
 
-export function factsOf(note: IntegratedNote, excluded: Set<string>): CandidateFact[] {
+const PT_NAME: Record<string, string> = { glu: 'glicose', urea: 'ureia', k: 'potassio', creat: 'creatinina', hb: 'hemoglobina' };
+
+export function factsOf(note: IntegratedNote, excluded: Set<string>, language: 'es' | 'pt' = 'es'): CandidateFact[] {
   const out: CandidateFact[] = [];
   const replaced = new Set(((note as { replaced?: { itemKey: string; factKey: string }[] }).replaced ?? []).map(entry => `${entry.itemKey}|${entry.factKey}`));
   const unitFlagged = new Map<string, Set<string>>();
@@ -65,7 +68,7 @@ export function factsOf(note: IntegratedNote, excluded: Set<string>): CandidateF
         const formula = fact.key === 'qtc' ? /bazett|fridericia|framingham/.exec(item.raw.toLowerCase())?.[0] : undefined;
         out.push({ cat: item.section === 'ecg' ? 'ecg' : 'vitals', key: `${VITAL_NAME[fact.key] ?? fact.name.toLowerCase()}${formula ? ` ${formula}` : ''}`, value: fact.value, unit: ascii(fact.unit ?? fact.unitImplied), dt: stamp(fact.date, fact.time), status: null, src });
       } else {
-        const name = LAB_NAME[fact.key] ?? fact.name.toLowerCase();
+        const name = (language === 'pt' ? PT_NAME[fact.key] : undefined) ?? LAB_NAME[fact.key] ?? fact.name.toLowerCase();
         const gas = fact.kind === 'gas';
         const seriesId = `${fact.key}${gas && fact.sample ? `:${fact.sample}` : ''}`;
         const unitName = unitFlagged.get(item.key);
@@ -99,8 +102,14 @@ export function factsOf(note: IntegratedNote, excluded: Set<string>): CandidateF
     } else if (row.current) {
       const suspended = row.current.status === 'suspended';
       const lastDose = [...live].reverse().find(entry => entry.dose)?.dose ?? null;
-      out.push({ cat: suspended ? 'med_suspended' : 'med_active', key: row.display.toLowerCase(), value: render(row.current) || (suspended ? [lastDose, live.find(entry => entry.freq)?.freq].filter(Boolean).join('/') : '') || null, unit: null, dt: suspended ? row.current.date : null, status: suspended ? 'suspendido' : null, src: row.current.docId });
+      const corrected = note.corrections.some(correction => correction.kind === 'med_dose' && drugKeyOf(correction.subject) === row.key);
+      out.push({ cat: suspended ? 'med_suspended' : 'med_active', key: row.display.toLowerCase(), value: render(row.current) || (suspended ? [lastDose, live.find(entry => entry.freq)?.freq].filter(Boolean).join('/') : '') || null, unit: null, dt: suspended ? row.current.date : null, status: suspended ? 'suspendido' : corrected ? 'corregido' : null, src: row.current.docId });
     }
+  }
+  for (const flag of note.flags) {
+    if (flag.code !== 'allergy_vs_med' && flag.code !== 'allergy_contradiction') continue;
+    if (flag.docIds.some(id => excluded.has(id))) continue;
+    out.push({ cat: 'conflict', key: flag.code === 'allergy_vs_med' ? `alergia ${flag.params.allergen ?? ''} vs ${flag.params.drug ?? ''}`.toLowerCase() : 'alergia contradictoria', value: 'alergia registrada y conflicto sin resolver', unit: null, dt: null, status: 'sin_resolver', src: flag.docIds[0] ?? '' });
   }
   for (const correction of note.corrections) {
     if (excluded.has(correction.docId)) continue;
@@ -115,7 +124,7 @@ export function toCandidate(scenario: string, language: 'es' | 'pt', docs: Sourc
   return {
     escenario: scenario,
     documentos: docs.map(doc => ({ id: doc.id, clase: classOf(doc, note.items, language, docTypes[doc.id]), estado: quarantined.has(doc.id) ? 'cuarentena' : 'incluido' })),
-    hechos: factsOf(note, quarantined),
+    hechos: factsOf(note, quarantined, language),
     meta: { tiempo_s: Number(elapsedSeconds.toFixed(3)), acciones: docs.length },
   };
 }

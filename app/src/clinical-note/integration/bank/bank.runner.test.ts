@@ -1,4 +1,5 @@
 // @vitest-environment node
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 // @ts-nocheck
 /**
  * Runs the engine over an external bank directory (Work's independent bank or our reserved set) and writes one
@@ -17,7 +18,6 @@ const OUT = process.env.NOTES_BANK_OUT;
 describe.skipIf(!BANK || !OUT)('bank runner', () => {
   it('writes candidates', () => {
     mkdirSync(OUT as string, { recursive: true });
-    const documentType = (engine as { documentTypeOf?: (text: string) => string | null }).documentTypeOf;
     const dirs = readdirSync(BANK as string).filter(name => /^S\d+_/.test(name)).sort();
     expect(dirs.length).toBeGreaterThan(0);
     for (const dir of dirs) {
@@ -36,7 +36,7 @@ describe.skipIf(!BANK || !OUT)('bank runner', () => {
         state = engine.upsertDoc(state, doc);
         const step = engine.integrate(state);
         const quarantined = new Set<string>(((step as { quarantined?: { docId: string }[] }).quarantined ?? []).map(entry => entry.docId));
-        versions.push({ hechos: factsOf(step, quarantined) });
+        versions.push({ hechos: factsOf(step, quarantined, language) });
       }
       const note = engine.integrate(state);
       for (const doc of docs) types[doc.id] = (note as { docTypes?: Record<string, string | null> }).docTypes?.[doc.id] ?? null;

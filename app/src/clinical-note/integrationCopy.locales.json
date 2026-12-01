@@ -169,7 +169,8 @@
     "inputLanguageAuto": "Detectar automáticamente",
     "inputLanguageHint": "Es independiente del idioma de la interfaz, del de la nota de salida y del país de ejercicio. Soporte del motor: verificado es y pt; parcial en; el resto sin soporte (el contenido queda sin clasificar).",
     "medConflict": "conflicto: fuentes sin resolver",
-    "replacedMark": "sustituido por versión corregida"
+    "replacedMark": "sustituido por versión corregida",
+    "notClassified": "Sin clasificar ({{count}} fragmentos pendientes: no se afirma que falten datos)"
   },
   "en": {
     "unassignedHint": "There are {{count}} unclassified fragments that may contain data for these sections: assign them if appropriate.",
@@ -341,7 +342,8 @@
     "inputLanguageAuto": "Detect automatically",
     "inputLanguageHint": "Independent of the interface language, the output-note language and the country of practice. Engine support: verified es and pt; partial en; all others unsupported (content stays unclassified).",
     "medConflict": "conflict: unresolved sources",
-    "replacedMark": "replaced by corrected version"
+    "replacedMark": "replaced by corrected version",
+    "notClassified": "Not classified ({{count}} fragments pending: absence of data is not claimed)"
   },
   "pt": {
     "unassignedHint": "Há {{count}} fragmentos sem classificação que podem conter dados destes campos: atribua-os se for caso disso.",
@@ -513,7 +515,8 @@
     "inputLanguageAuto": "Detetar automaticamente",
     "inputLanguageHint": "Independente do idioma da interface, da nota de saída e do país de exercício. Suporte do motor: verificado es e pt; parcial en; os restantes sem suporte (o conteúdo fica por classificar).",
     "medConflict": "conflito: fontes por resolver",
-    "replacedMark": "substituído por versão corrigida"
+    "replacedMark": "substituído por versão corrigida",
+    "notClassified": "Por classificar ({{count}} fragmentos pendentes: não se afirma que faltem dados)"
   },
   "zh": {
     "unassignedHint": "有 {{count}} 个未分类片段，可能包含这些部分的数据：请酌情归类。",
@@ -685,6 +688,7 @@
     "inputLanguageAuto": "自动检测",
     "inputLanguageHint": "与界面语言、输出记录语言和执业国家相互独立。引擎支持：es 和 pt 已验证；en 部分支持；其余不支持（内容保持未分类）。",
     "medConflict": "冲突：来源未解决",
-    "replacedMark": "已被更正版本取代"
+    "replacedMark": "已被更正版本取代",
+    "notClassified": "未分类（尚有 {{count}} 个片段待处理：不声明数据缺失）"
   }
 }
