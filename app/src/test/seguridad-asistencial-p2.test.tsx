@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, screen } from '@testing-library/react';
-import { afterEach, expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import Calculator from '../pages/Calculator';
 import InsulinUci from '../pages/InsulinUci';
 import { numericInputReason } from '../lib/inputReason';
@@ -35,4 +35,11 @@ it('insulin ICU: the disabled simulate button points to its reason', async () =>
   expect(button).toBeDisabled();
   const reason = document.getElementById(button.getAttribute('aria-describedby') ?? '');
   expect(reason?.textContent).toMatch(/datos sintéticos/);
+});
+
+it('D-07: the tab title follows the screen heading and the language', async () => {
+  await renderAt('/calculator?drug=norepinephrine', [{ path: '/calculator', element: <Calculator /> }], 'es');
+  await screen.findByRole('heading', { level: 1 });
+  const heading = screen.getByRole('heading', { level: 1 }).textContent ?? '';
+  await vi.waitFor(() => expect(document.title).toBe(`${heading.replace(/\s+/g, ' ').trim()} · Emergency`));
 });
