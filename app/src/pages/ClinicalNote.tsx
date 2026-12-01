@@ -130,7 +130,9 @@ function ClinicalNoteEditor(){
   const f = useFormat();
   const therapyCopy = useTherapyCopy();
   const location = useLocation();
-  const noteLanguage = noteLanguages[i18n.resolvedLanguage as LangCode] ?? 'en';
+  const [outputLanguage,setOutputLanguage]=useNoteDraftField('outputLanguage');
+ // Output language of the note is its own choice; by default it follows the interface language.
+ const noteLanguage = outputLanguage!=='ui' ? outputLanguage : (noteLanguages[i18n.resolvedLanguage as LangCode] ?? 'en');
  const [tab,setTab]=useNoteDraftField('tab');
  const treatmentEntry = useRef<string|null>(null);
  useEffect(()=>{
@@ -920,22 +922,34 @@ function ClinicalNoteEditor(){
 
  return <div className="space-y-4" data-testid="clinical-note-workspace">
    <section className={card}>
-    <div className="flex flex-wrap items-start gap-3">
-      <div className="min-w-0 flex-1"><p className="section-title">{ui("Nota clínica · episódio seudónimo")}</p><h1 className="mt-1 text-xl font-extrabold">{ui("Apoio ao diagnóstico")}</h1><p data-testid="note-encounter" className="mt-1 break-all text-xs text-muted">{encounter}</p></div>
-      <span className={`chip ${privacyStop?'border-danger text-danger':'text-muted'}`}>{privacyStop?ui("STOP privacidade"):ui("Sem identificadores detetados localmente")}</span>
-      <span className="chip">{clinicianReviewed?ui("Revisto pelo médico"):ui("Revisão pendente")}</span>
-      <span className="chip">{assessment&&!diagnosticStale?ui("Apoio atualizado"):ui("Apoio pendente")}</span>
-    </div>
-    <div className="mt-3 flex flex-wrap gap-2">
-      <Link to="/blood-gas" className="btn-ghost">{t('home.bloodGasReview')}</Link>
-      <button type="button" className="btn-ghost" onClick={()=>{
+    <div className="flex flex-wrap items-center gap-2">
+      <h1 className="me-auto min-w-0 text-xl font-extrabold">{t('nav.clinicalNote')}</h1>
+      <button type="button" className="btn-ghost !px-3" onClick={()=>{
         if(!draftSession.hasContent || window.confirm(t('noteDraft.discardConfirm'))) draftSession.reset();
       }}>{t('noteDraft.new')}</button>
     </div>
-    <p className="mt-2 text-sm text-muted">{t('noteDraft.memoryOnly')}</p>
-    <p id="note-number-policy" className="mt-3 text-sm text-muted">{ui("Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.")}</p>
-    <p className="text-sm text-muted">{ui("Contenido clínico y exportaciones canónicas en el idioma de la fuente; traducción clínica integral pendiente.")}</p>
-    <p className="text-sm text-muted">{ui("A verificação automática é limitada. Reveja o texto e os ficheiros antes de aceitar ou exportar.")}</p>
+    <div className="mt-2 flex flex-wrap gap-1.5 text-xs" data-testid="note-status">
+      <span className={`chip !min-h-0 !px-2.5 !py-0.5 !text-xs ${privacyStop?'border-danger text-danger':'text-muted'}`}>{privacyStop?ui("STOP privacidade"):ui("Sem identificadores detetados localmente")}</span>
+      <span className="chip !min-h-0 !px-2.5 !py-0.5 !text-xs">{clinicianReviewed?ui("Revisto pelo médico"):ui("Revisão pendente")}</span>
+      <span className="chip !min-h-0 !px-2.5 !py-0.5 !text-xs">{assessment&&!diagnosticStale?ui("Apoio atualizado"):ui("Apoio pendente")}</span>
+    </div>
+    <p id="note-number-policy" className="mt-2 text-xs text-muted">{ui("Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.")}</p>
+    <p className="mt-1 text-xs font-semibold text-muted">{ui("A verificação automática é limitada. Reveja o texto e os ficheiros antes de aceitar ou exportar.")}</p>
+    <details className="mt-1" data-testid="note-details">
+      <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-primary">{t('noteDraft.detailsTitle')}</summary>
+      <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-muted">{ui("Nota clínica · episódio seudónimo")}</p>
+      <p data-testid="note-encounter" className="break-all text-xs text-muted">{encounter}</p>
+      <Link to="/blood-gas" className="btn-ghost mt-2 !px-3">{t('home.bloodGasReview')}</Link>
+      <label className="mt-2 block text-sm font-semibold">{t('noteLanguage.label')}
+        <select className="input mt-1 font-normal" data-testid="note-output-language" value={outputLanguage} onChange={event=>setOutputLanguage(event.target.value as typeof outputLanguage)}>
+          <option value="ui">{t('noteLanguage.sameAsUi')}</option>
+          {(Object.values(noteLanguages) as ClinicalNotePayload['language'][]).map(code=><option key={code} value={code}>{t(`noteLanguage.names.${code}`)}</option>)}
+        </select>
+      </label>
+      <p className="mt-1 text-xs text-muted">{t('noteLanguage.help')}</p>
+      <p className="mt-2 text-sm text-muted">{t('noteDraft.memoryOnly')}</p>
+      <p className="mt-1 text-sm text-muted">{ui("Contenido clínico y exportaciones canónicas en el idioma de la fuente; traducción clínica integral pendiente.")}</p>
+    </details>
     <div className="mt-4 grid gap-3 sm:grid-cols-3">
       <div className="grid grid-cols-2 gap-2"><label><span className="label">{ui("Idade")}</span><input aria-label={ui("Idade")} className="input" inputMode="decimal" lang="en" aria-invalid={numericStop || undefined} aria-describedby="note-number-policy" value={age} onChange={e=>{setAge(e.target.value);touch()}} placeholder={ageUnit==='years'?therapyCopy.years:therapyCopy.months}/></label><label><span className="label">{therapyCopy.ageUnit}</span><select className="input" value={ageUnit} onChange={e=>{setAgeUnit(e.target.value as 'years'|'months');setAge('');touch();}}><option value="years">{therapyCopy.years}</option><option value="months">{therapyCopy.months}</option></select></label></div>
       <label><span className="label">{ui("Sexo")}</span><select aria-label={ui("Sexo")} className="input" value={sex} onChange={e=>{setSex(e.target.value as ClinicalNotePayload['encounter']['sex']);touch()}}><option value="unknown">{ui("Não registado")}</option><option value="female">{ui("Feminino")}</option><option value="male">{ui("Masculino")}</option><option value="intersex">{ui("Intersexo")}</option></select></label>

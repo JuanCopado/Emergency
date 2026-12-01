@@ -9,7 +9,8 @@
     "settings": "Einstellungen",
     "about": "Über",
     "clinicalNote": "Klinische Notiz",
-    "clinical": "Klinik"
+    "clinical": "Klinik",
+    "more": "Mehr"
   },
   "a11y": {
     "skip": "Zum Hauptinhalt springen",
@@ -32,7 +33,10 @@
     "placeholder": "Arzneimittel suchen (z. B. Noradrenalin, Propofol) …",
     "submit": "Suchen",
     "hint": "Namen eines Arzneimittels eingeben und Suchen wählen. Mit Esc löschen.",
-    "clear": "Suche löschen"
+    "clear": "Suche löschen",
+    "tools": "Werkzeuge und Arzneimittel suchen",
+    "toolsPlaceholder": "Infusion, klinische Notiz, Score, Verfahren …",
+    "close": "Schließen"
   },
   "home": {
     "eyebrow": "Internationales Projekt · klinische Referenz und Werkzeuge",
@@ -104,5 +108,8 @@
   },
   "footer": {
     "content": "Inhalt {{version}}"
+  },
+  "draft": {
+    "short": "Entwurf · klinische Validierung ausstehend"
   }
 }

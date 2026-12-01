@@ -9,7 +9,8 @@
     "settings": "Ayarlar",
     "about": "Hakkında",
     "clinicalNote": "Klinik not",
-    "clinical": "Klinik"
+    "clinical": "Klinik",
+    "more": "Daha fazla"
   },
   "a11y": {
     "skip": "Ana içeriğe geç",
@@ -32,7 +33,10 @@
     "placeholder": "İlaç ara (ör. noradrenalin, propofol)…",
     "submit": "Ara",
     "hint": "Bir ilaç adı girin ve Ara’yı seçin. Temizlemek için Esc’ye basın.",
-    "clear": "Aramayı temizle"
+    "clear": "Aramayı temizle",
+    "tools": "Araç ve ilaç ara",
+    "toolsPlaceholder": "İnfüzyon, klinik not, skor, prosedür…",
+    "close": "Kapat"
   },
   "home": {
     "eyebrow": "Uluslararası proje · klinik başvuru ve araçlar",
@@ -104,5 +108,8 @@
   },
   "footer": {
     "content": "içerik {{version}}"
+  },
+  "draft": {
+    "short": "Taslak · klinik doğrulama bekleniyor"
   }
 }

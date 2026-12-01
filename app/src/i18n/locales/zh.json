@@ -9,7 +9,8 @@
     "settings": "设置",
     "about": "关于",
     "clinicalNote": "临床记录",
-    "clinical": "临床"
+    "clinical": "临床",
+    "more": "更多"
   },
   "a11y": {
     "skip": "跳到主要内容",
@@ -34,14 +35,20 @@
     "pill": "草稿",
     "title": "草稿内容——尚未经过临床验证",
     "body": "内容转录自 v1.35 参考模块，尚待人工临床审核。请与本地方案、药房标准浓度及产品说明书核对。以临床判断为准。",
-    "more": "阅读免责声明"
+    "more": "阅读免责声明",
+    "short": "草稿 · 待临床验证"
   },
   "search": {
     "label": "搜索药物",
     "placeholder": "搜索药物（如去甲肾上腺素、丙泊酚）…",
     "submit": "搜索",
     "hint": "输入药物名称后选择“搜索”。按 Escape 清空。",
-    "clear": "清空搜索"
+    "clear": "清空搜索",
+    "tools": "搜索工具和药物",
+    "toolsPlaceholder": "输液、临床记录、评分、操作…",
+    "close": "关闭",
+    "toolsEmpty": "未找到结果。请尝试其他名称。",
+    "toolsStatus": "结果：{{count}}"
   },
   "home": {
     "eyebrow": "国际项目 · 临床参考与工具",
@@ -69,7 +76,9 @@
     "referenceCount_other": "{{count}} 份指南",
     "openReferences": "查看指南",
     "allReferenceGuides": "查看全部指南",
-    "corticosteroids": "糖皮质激素 · 成人与儿童"
+    "corticosteroids": "糖皮质激素 · 成人与儿童",
+    "tasksTitle": "诊疗任务",
+    "tasksHint": "选择您现在要做的事。"
   },
   "groups": {
     "vasoactive": {
@@ -434,7 +443,8 @@
   "noteDraft": {
     "new": "新建记录",
     "discardConfirm": "是否丢弃本次就诊的草稿并开始空白记录？此操作无法撤销。",
-    "memoryOnly": "导航时草稿仅保留在当前标签页的内存中。关闭或刷新前请先导出；“新建记录”会清除本次就诊。"
+    "memoryOnly": "导航时草稿仅保留在当前标签页的内存中。关闭或刷新前请先导出；“新建记录”会清除本次就诊。",
+    "detailsTitle": "就诊详情与提示"
   },
   "buildIdentity": {
     "label": "构建版本",
@@ -444,5 +454,16 @@
   "languageStatus": {
     "title": "界面翻译为草稿",
     "body": "界面为机器翻译，尚未经临床医生审核。临床内容、剂量、计算器和警示仍以已审核的语言（英文）显示。依赖前请核对术语。"
+  },
+  "noteLanguage": {
+    "label": "病历输出语言",
+    "sameAsUi": "与界面语言相同",
+    "help": "它独立于界面语言、导入文档的语言和执业国家（设置）。更改后需要重新核对病历。",
+    "names": {
+      "pt-PT": "Português (Portugal)",
+      "es-ES": "Español (España)",
+      "en": "English",
+      "zh": "中文"
+    }
   }
 }

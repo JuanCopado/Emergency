@@ -9,7 +9,8 @@
     "settings": "Paramètres",
     "about": "À propos",
     "clinicalNote": "Note clinique",
-    "clinical": "Clinique"
+    "clinical": "Clinique",
+    "more": "Plus"
   },
   "a11y": {
     "skip": "Aller au contenu principal",
@@ -32,7 +33,10 @@
     "placeholder": "Rechercher un médicament (p. ex. noradrénaline, propofol)…",
     "submit": "Rechercher",
     "hint": "Saisissez le nom d’un médicament puis sélectionnez Rechercher. Appuyez sur Échap pour effacer.",
-    "clear": "Effacer la recherche"
+    "clear": "Effacer la recherche",
+    "tools": "Rechercher outils et médicaments",
+    "toolsPlaceholder": "Perfusion, note clinique, score, procédure…",
+    "close": "Fermer"
   },
   "home": {
     "eyebrow": "Projet international · référence clinique et outils",
@@ -109,5 +113,8 @@
   },
   "footer": {
     "content": "contenu {{version}}"
+  },
+  "draft": {
+    "short": "Brouillon · validation clinique en attente"
   }
 }

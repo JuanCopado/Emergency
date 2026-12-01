@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import { useScopedSearchParams } from '../lib/useScopedSearchParams';
 import { clearCaseHandoff, peekCaseHandoff } from '../lib/caseMemory';
 import { ClinicalText } from '../components/ClinicalText';
-import { DraftBanner } from '../components/DraftBanner';
 import { Icon } from '../components/Icon';
 import { NumberField } from '../components/NumberField';
 import { defaultPreparation, drugs, getDrug } from '../data';
@@ -224,7 +223,6 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
         {embedded ? <h2 className="text-xl font-bold">{t('calc.title')}</h2> : <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{t('calc.title')}</h1>}
         <p className="mt-1 text-muted">{t('calc.subtitle')}</p>
       </header>
-      <DraftBanner compact />
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         {/* ------- Inputs ------- */}
@@ -324,7 +322,6 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
             error={weightError}
             hint={weightHint}
             testId="calc-weight"
-            placeholder="70"
             large
           />
 

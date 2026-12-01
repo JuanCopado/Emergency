@@ -9,7 +9,8 @@
     "settings": "Settings",
     "about": "About",
     "clinicalNote": "Clinical note",
-    "clinical": "Clinical"
+    "clinical": "Clinical",
+    "more": "More"
   },
   "a11y": {
     "skip": "Skip to main content",
@@ -34,14 +35,20 @@
     "pill": "Draft",
     "title": "Draft content — not clinically validated",
     "body": "Transcribed from the v1.35 reference modules and pending human clinical review. Verify against local protocols, pharmacy standard concentrations and product labelling. Clinician judgment prevails.",
-    "more": "Read the disclaimer"
+    "more": "Read the disclaimer",
+    "short": "Draft · clinical validation pending"
   },
   "search": {
     "label": "Search drugs",
     "placeholder": "Search a drug (e.g. norepinephrine, propofol)…",
     "submit": "Search",
     "hint": "Enter a drug name and select Search. Press Escape to clear.",
-    "clear": "Clear search"
+    "clear": "Clear search",
+    "tools": "Search tools and drugs",
+    "toolsPlaceholder": "Infusion, clinical note, score, procedure…",
+    "close": "Close",
+    "toolsEmpty": "Nothing found. Try another name.",
+    "toolsStatus": "Results: {{count}}"
   },
   "home": {
     "eyebrow": "International project · clinical reference and tools",
@@ -73,7 +80,9 @@
     "referenceCount_other": "{{count}} guides",
     "openReferences": "View guides",
     "allReferenceGuides": "View all guides",
-    "corticosteroids": "Corticosteroids · adults and children"
+    "corticosteroids": "Corticosteroids · adults and children",
+    "tasksTitle": "Care tasks",
+    "tasksHint": "Choose what you need to do now."
   },
   "groups": {
     "vasoactive": {
@@ -439,7 +448,8 @@
   "noteDraft": {
     "new": "New note",
     "discardConfirm": "Discard this episode draft and start an empty note? This cannot be undone.",
-    "memoryOnly": "The draft stays only in this tab’s memory while navigating. Export before closing or reloading; “New note” clears the episode."
+    "memoryOnly": "The draft stays only in this tab’s memory while navigating. Export before closing or reloading; “New note” clears the episode.",
+    "detailsTitle": "Episode details and notices"
   },
   "buildIdentity": {
     "label": "Build",
@@ -449,5 +459,16 @@
   "languageStatus": {
     "title": "Interface translation in draft",
     "body": "The interface is machine-translated and has not been reviewed by a clinician. Clinical content, doses, calculators and alerts are shown in the reviewed language (English). Verify terminology before relying on it."
+  },
+  "noteLanguage": {
+    "label": "Note output language",
+    "sameAsUi": "Same as the interface language",
+    "help": "It is independent of the interface language, the language of imported documents and the country of practice (Settings). Changing it requires reviewing the note again.",
+    "names": {
+      "pt-PT": "Português (Portugal)",
+      "es-ES": "Español (España)",
+      "en": "English",
+      "zh": "中文"
+    }
   }
 }
