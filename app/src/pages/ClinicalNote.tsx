@@ -19,6 +19,7 @@ import TestsCalculationPanel, { type TestsCalcState } from '../clinical-note/Tes
 import { testsFlowParameters } from '../clinical-note/testsFlowFacts';
 import { applyFlowProposal, applyReviewedTestNote, flowRequestSnapshot, isCurrentFlowResponse, noteRequestSnapshot } from '../clinical-note/therapeuticFlow';
 import FreeTextWorkspace from '../clinical-note/FreeTextWorkspace';
+import IntegrationPanel from '../clinical-note/IntegrationPanel';
 import { useTextWorkspaceCopy } from '../clinical-note/textWorkspaceCopy';
 import type { NoteField } from '../clinical-note/textStructuring';
 import { useTherapyCopy } from '../clinical-note/therapyCopy';
@@ -311,6 +312,13 @@ function ClinicalNoteEditor(){
  }
  // Discharge documents are written after the plan: they need a new note review but do not change the clinical case.
  function touchDischarge(){setClinicianReviewed(false);}
+ // The integrated report only fills an EMPTY professional report: an existing one is never overwritten.
+ function useIntegratedReport(text:string):'added'|'exists'{
+   if(discharge.report.trim()) return 'exists';
+   setDischarge(current=>({...current,report:text}));
+   touchDischarge();
+   return 'added';
+ }
  function touch(){
    noteRevision.current+=1;
    // The previous request is obsolete; allow analysis of the edited note.
@@ -770,7 +778,7 @@ function ClinicalNoteEditor(){
  }
 
  const content=<>
-   {tab==='text'&&<FreeTextWorkspace current={{chief,hpi,pmh,meds,allergies,exam,problems,plan}} onApply={applyWorkspace} onGoExport={()=>setTab('export')} hasIdentifier={hasLocalIdentifierLabel}/>}
+   {tab==='text'&&<div className="space-y-4"><FreeTextWorkspace current={{chief,hpi,pmh,meds,allergies,exam,problems,plan}} onApply={applyWorkspace} onGoExport={()=>setTab('export')} hasIdentifier={hasLocalIdentifierLabel}/><IntegrationPanel current={{chief,hpi,pmh,meds,allergies,exam,problems,plan}} onApply={applyWorkspace} onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/></div>}
    {tab==='history'&&<section className={card}><h2 className="text-lg font-bold">{ui("História clínica")}</h2><div className="mt-4 grid gap-4">
     <label><span className="label">{ui("Motivo de consulta")}</span><textarea className="input min-h-20" value={chief} onChange={e=>{setChief(e.target.value);touch()}}/></label>
     <label><span className="label">{ui("História da doença atual")}</span><textarea className="input min-h-32" value={hpi} onChange={e=>{setHpi(e.target.value);touch()}}/></label>
