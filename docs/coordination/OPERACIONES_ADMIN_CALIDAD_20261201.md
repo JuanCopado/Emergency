@@ -25,3 +25,17 @@ Autorización registrada: comentario `issuecomment-7315134135` en la PR 172 («i
 
 ## Comprobación tras activar
 Una PR sonda sin cambios protegidos debe mostrar `independent-code-quality` como requerido y bloqueante hasta `success`; otra que toque `security/quality-thresholds.json` debe fallar `quality-governance` y no poder fusionarse sin bypass; ambas se cierran sin fusionar.
+
+## Secuencia de transición (estado leído el 1/12/2026 sobre HEAD 4bf8347; sin aplicar)
+Estado observado: un único ruleset (`27994721`, activo solo sobre `refs/heads/codex/v144-international-scope-20261116`, exige `semgrep`, `trivy`, `real-test-coverage`, `sonarqube` y los dos `Native local review…`); no existe `.github/CODEOWNERS`; `main` y la rama candidata sin protección. En PR163 solo falla `quality-governance` (y, por agregación, `independent-code-quality`), por introducir los ficheros protegidos de la puerta; el resto de comprobaciones está en verde.
+
+Orden recomendado (todo lo ejecuta el propietario; ninguno lo ha aplicado ningún agente):
+1. **Fusionar PR163** en su base con bypass de administrador. Es el único camino previsto para `GOVERNANCE_CHANGE_REQUIRES_INDEPENDENT_REVIEW`: la revisión independiente consta en `ANTIGRAVITY_PR172_FINAL_AUDIT.md`, `ANTIGRAVITY_PR173_FINAL_AUDIT.md` y `ANTIGRAVITY_PR174_FINAL_AUDIT.md`, más la autorización de la PR 172 (`issuecomment-7315134135`). Hasta entonces no activar ninguna regla que exija `independent-code-quality` sobre esta rama.
+2. **Ruleset 27994721:** en el mismo momento, sustituir el check requerido `sonarqube` por `independent-code-quality`; antes de la fusión sigue informándose `sonarqube` y después no.
+3. **Ruleset nuevo** sobre `main` y las ramas de integración que decida el propietario: exigir `independent-code-quality` y los checks individuales, revisión de code owner, descarte de aprobaciones obsoletas, y bypass solo para el administrador. Hacerlo después del punto 1 evita bloquear la propia fusión.
+4. **CODEOWNERS** en PR propia (ruta protegida: fallará `quality-governance` y se fusiona por bypass tras revisión).
+5. **Identidad de los agentes** (cuenta o GitHub App sin rol de administrador) antes de exigir revisión de code owner; si no, GitHub no permite aprobar la PR propia.
+6. **`SONAR_TOKEN`:** retirar el secreto.
+7. **Nombres únicos** de los jobs `qa` y `ui` antes de hacerlos requeridos.
+8. **Verificación:** las dos PR sonda de la sección anterior, cerradas sin fusionar.
+
