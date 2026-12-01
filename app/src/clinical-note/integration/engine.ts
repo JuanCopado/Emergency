@@ -182,6 +182,17 @@ export function findDateTime(text: string): { date: string; time: string | null;
   }
   return null;
 }
+/** A date written in a fragment, unless it only points at ANOTHER study ("respecto a ECG previo de 2026-03-02"). */
+const REFERENCE_BEFORE = /(?:previo|previa|anterior|respecto\s+a|respecto\s+al|comparad\w*|compar\w*|\bvs\.?|prior|previous|baseline|basal)\b[^.;]{0,30}$/;
+function ownDateTime(text: string): { date: string; time: string | null } | null {
+  for (const match of text.matchAll(DATE_RE)) {
+    const before = fold(text.slice(0, match.index ?? 0));
+    if (REFERENCE_BEFORE.test(before)) continue;
+    const found = findDateTime(text.slice(match.index ?? 0));
+    if (found) return { date: found.date, time: found.time };
+  }
+  return null;
+}
 const COLLECTION_WORD = /\b(?:extraccion|extracao|colheita|colecta|toma de muestra|sampled|collected|collection|recogida)\b/g;
 const DOC_DATE_WORD = /\b(?:fecha|data|date|informe|alta|ingreso)\b/g;
 /** Date (and time) of a document: collection first, then an explicit date label, then the heading line. Never a value. */
@@ -212,6 +223,11 @@ export const findDocTime = (text: string): string | null => findDocDateTime(text
 const NEG_RE = /\b(?:sin|niega(?:\s+haber\s+tenido)?|nega|nao\s+(?:toma|refere|apresenta|tem|ha)|no\s+(?:refiere|presenta|se\s+observa|hay|tiene|toma)|ausencia\s+de|descarta|sem|denies|without)\s+([^.;\n()]{2,90})/giu;
 function detectNegations(text: string): { terms: string[]; spans: [number, number][] } {
   const terms: string[] = []; const spans: [number, number][] = [];
+  // A sentence that opens with "No <finding>" ("No elevacion del ST.") is a negation too.
+  for (const lead of fold(text).matchAll(/(?:^|(?<=[.;]\s))no\s+(?!se\b|hay\b|es\b|ha\b|tiene\b)([^.;\n()]{3,60})/giu)) {
+    const term = (lead[1] ?? '').trim().split(' ').slice(0, 3).join(' ');
+    if (term.length >= 4) { terms.push(term); spans.push([lead.index ?? 0, (lead.index ?? 0) + lead[0].length]); }
+  }
   for (const match of fold(text).matchAll(NEG_RE)) {
     let any = false;
     const listed = (match[1] ?? '').split(/\b(?:pero|aunque|mas|porem|con|but|tiene|presenta|refiere|apresenta|tem)\b/)[0] ?? '';
@@ -240,6 +256,7 @@ const VITAL_PATTERNS: { key: string; name: string; re: RegExp; unit: string | nu
   { key: 'pr', name: 'PR', re: /(?<![\p{L}\p{N}])pr\s*[:=]?\s*(\d{2,3})\s*(ms)\b/giu, unit: 'ms' },
   { key: 'qrs', name: 'QRS', re: /(?<![\p{L}\p{N}])qrs\s*[:=]?\s*(\d{2,3})\s*(ms)\b/giu, unit: 'ms' },
   { key: 'qtc', name: 'QTc', re: /(?<![\p{L}\p{N}])qtc(?:\s*\(\s*[\p{L}]+\s*\))?\s*[:=]?\s*(\d{3})\s*(ms)\b/giu, unit: 'ms' },
+  { key: 'st', name: 'ST', re: /(?<![\p{L}\p{N}])(descenso|infradesnivel\p{L}*|supradesnivel\p{L}*|elevacion|depresion)\s+(?:del\s+)?st\b[^.]{0,40}?(\d+(?:[.,]\d+)?)\s*(mm)/giu, unit: 'mm' },
   { key: 'gcs', name: 'GCS', re: /(?<![\p{L}\p{N}])(?:glasgow|gcs)\s*[:=]?\s*(\d{1,2})(?:\s*\/\s*15)?/giu, unit: null },
   { key: 'weight', name: 'Peso', re: new RegExp(`(?<![\\p{L}\\p{N}])(?:peso|weight)(?:\\s+(?:na|en la|en|no|in)\\s+(?:consulta|visita|ingreso)\\s+(?:de|del|of)\\s+${DATE_TOKEN})?\\s*(?:hoy|hoje|actual|today)?\\s*[:=]?\\s*(\\d{1,3}(?:[.,]\\d{1,2})?)\\s*(kg)\\b`, 'giu'), unit: 'kg' },
 ];
@@ -263,6 +280,10 @@ function parseVitals(folded: string, ctx: Ctx): Fact[] {
       if (pattern.key === 'weight') {
         facts.push({ kind: 'vital', key: 'weight', name: pattern.name, value: match[2] ?? '', unit: 'kg', numeric: toNumber(match[2] ?? ''),
           date: match[1] ? toIso(match[1]) : ctx.date, time: match[1] ? null : ctx.time, ...base });
+        continue;
+      }
+      if (pattern.key === 'st') {
+        facts.push({ kind: 'vital', key: 'st', name: match[1] ?? 'ST', value: match[2] ?? '', unit: 'mm', numeric: toNumber(match[2] ?? ''), date: ctx.date, time: ctx.time, ...base });
         continue;
       }
       const value = pattern.key === 'bp' ? `${match[1]}/${match[2]}` : (match[1] ?? '');
@@ -606,7 +627,7 @@ function extractRaw(doc: SourceDoc, docType: DocType | null): { raws: Raw[]; exc
     }
     // An unrecognised "Label: text" starts its own block instead of being absorbed into the previous section.
     const unknown = /^\s*(?:[-•*]\s*)?([\p{L}][\p{L}./ ]{0,24}?)\s*[:：]\s*([^\s\d<>].*)$/u.exec(lineText);
-    if (unknown && !FACT_LABELS.has(fold(unknown[1] ?? '')) && (unknown[1] ?? '').trim().split(/\s+/).length <= 3) {
+    if (unknown && !['ecg', 'ultrasound', 'radiology'].includes(section) && !FACT_LABELS.has(fold(unknown[1] ?? '')) && (unknown[1] ?? '').trim().split(/\s+/).length <= 3) {
       flushParagraph(); section = 'unassigned'; guessed = false;
       const found = classifyLine(lineText);
       push(from, to, found ? found.section : 'unassigned', found ? true : false);
@@ -701,7 +722,7 @@ export function integrate(state: IntegrationState): IntegratedNote {
     for (const raw of raws) {
       const text = doc.text.slice(raw.start, raw.end);
       const folded = fold(text);
-      const own = findDateTime(text);
+      const own = ownDateTime(text);
       const date = own?.date ?? raw.ctx.date ?? doc.docDate;
       const time = own ? own.time : raw.ctx.time ?? doc.docTime ?? null;
       const factCtx: Ctx = { date, time: own ? time : (collect?.[2] ?? time), lang: (language ?? 'es').split('-')[0] ?? 'es' };
@@ -709,7 +730,7 @@ export function integrate(state: IntegrationState): IntegratedNote {
       let section = raw.section;
       if (correction) section = correction.kind === 'allergy' ? 'allergies' : 'meds';
       const facts = section === 'vitals' || section === 'labs' || section === 'blood_gas' || section === 'unassigned' || section === 'other_tests' || section === 'ecg' || section === 'ultrasound'
-        ? [...parseVitals(folded, factCtx), ...parseLabs(folded, factCtx)] : [];
+        ? [...parseVitals(folded, { ...factCtx, time }), ...parseLabs(folded, factCtx)] : [];
       const negation = detectNegations(text);
       const key = itemKeyOf(doc.id, section, text, seen);
       const dupKey = `${section}|${doc.scope}|${norm(text)}`;

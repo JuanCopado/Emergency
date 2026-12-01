@@ -57,6 +57,11 @@ export function factsOf(note: IntegratedNote, excluded: Set<string>): CandidateF
     const src = item.docId;
     for (const fact of item.facts) {
       if (fact.kind === 'vital') {
+        if (fact.key === 'st') {
+          const lead = /\bv\d(?:-v\d)?\b/i.exec(item.raw)?.[0]?.toLowerCase() ?? '';
+          out.push({ cat: 'ecg', key: `${fact.name.toLowerCase()} st ${lead}`.trim(), value: fact.value, unit: fact.unit, dt: stamp(fact.date, fact.time), status: /\b(nuevo|novo|new)\b/i.test(item.raw) ? 'nuevo' : null, src });
+          continue;
+        }
         const formula = fact.key === 'qtc' ? /bazett|fridericia|framingham/.exec(item.raw.toLowerCase())?.[0] : undefined;
         out.push({ cat: item.section === 'ecg' ? 'ecg' : 'vitals', key: `${VITAL_NAME[fact.key] ?? fact.name.toLowerCase()}${formula ? ` ${formula}` : ''}`, value: fact.value, unit: ascii(fact.unit), dt: stamp(fact.date, fact.time), status: null, src });
       } else {
