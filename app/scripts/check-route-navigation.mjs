@@ -235,7 +235,10 @@ try {
       const parent = contract.example === '/acute-medications' ? '/drugs'
         : contract.pattern.includes(':id') ? contract.example.slice(0, contract.example.lastIndexOf('/')) : contract.example === '/' ? '/settings' : '/';
       await goto(parent);
-      await page.locator(`a[href="${contract.example}"]`).filter({ visible: true }).first().click();
+      // Secondary tools (settings, about, …) live in the "More" menu: open it when no visible link reaches the route.
+      const reach = page.locator(`a[href="${contract.example}"]`).filter({ visible: true });
+      if (await reach.count() === 0) await page.locator('[data-testid^="more-menu-"] button').filter({ visible: true }).first().click();
+      await reach.first().click();
       await verify(contract.example, 'internal');
       errors = []; await page.goBack(); await verify(parent, 'back');
       errors = []; await page.goForward(); await verify(contract.example, 'forward');
