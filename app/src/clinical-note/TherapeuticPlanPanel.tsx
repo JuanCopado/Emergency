@@ -75,7 +75,7 @@ export default function TherapeuticPlanPanel(props: Props) {
       <label><span className="label">{c.weight}</span><input className="input" inputMode="decimal" lang="en" aria-invalid={props.weightInvalid || undefined} value={props.weight} onChange={event => props.onWeight(event.target.value)}/>{props.weightInvalid && <span role="alert" className="mt-1 block text-sm text-danger">{c.weightInvalid}</span>}</label>
       <label className="flex min-h-[44px] items-center gap-3 text-sm"><input type="checkbox" checked={props.allergiesReviewed} onChange={event => props.onAllergiesReviewed(event.target.checked)}/>{c.allergies}</label>
     </div>
-    <p data-testid="therapy-recorded-allergies" className="text-sm">{props.recordedAllergies.trim() ? `${c.recordedAllergies}: ${props.recordedAllergies.trim().replace(/\s*\n\s*/g, '; ').slice(0, 300)}` : c.noRecordedAllergies}</p>
+    <p data-testid="therapy-recorded-allergies" className="text-sm">{props.recordedAllergies.trim() ? `${c.recordedAllergies}: ${props.recordedAllergies.split('\n').map(line => line.trim()).filter(Boolean).join('; ').slice(0, 300)}` : c.noRecordedAllergies}</p>
     {props.catalogError && <p className="text-sm text-warn">{c.errorCatalog}</p>}
     <label className="flex min-h-[44px] items-center gap-3 text-sm"><input type="checkbox" checked={props.privacyReviewed} onChange={event => props.onPrivacyReviewed(event.target.checked)}/>{c.privacy}</label>
     <p className="text-sm text-muted">{c.prerequisites}</p>

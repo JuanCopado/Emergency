@@ -121,6 +121,8 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   const weightError = weight && weightNum === null ? t('calc.errors.weight') : null;
   const weightKg = weightNum !== null && !weightError ? weightNum : null;
   const needsWeight = isWeightBasedUnit(effectiveDoseUnit);
+  let weightHint = needsWeight ? t('calc.weightRequired') : t('calc.weightNotNeeded');
+  if (weightFromEpisode) weightHint = t('calc.weightFromEpisode');
 
   const doseNum = parseDecimal(dose);
   const doseError = dose && (doseNum === null || doseNum <= 0) ? t('calc.errors.dose') : null;
@@ -320,7 +322,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
             onChange={setWeight}
             suffix="kg"
             error={weightError}
-            hint={weightFromEpisode ? t('calc.weightFromEpisode') : needsWeight ? t('calc.weightRequired') : t('calc.weightNotNeeded')}
+            hint={weightHint}
             testId="calc-weight"
             placeholder="70"
             large
