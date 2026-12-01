@@ -89,9 +89,27 @@ export function factsOf(note: IntegratedNote, excluded: Set<string>, language: '
     }
     for (const term of item.negations) out.push({ cat: 'negation', key: term, value: 'ausente', unit: null, dt: stamp(item.date, item.time), status: null, src });
     if ((item.section === 'hpi' || item.section === 'chief' || item.section === 'unassigned') && !item.facts.length && !item.allergy && !item.med && !/^\W*\*+\s*documento/i.test(item.raw)) for (const sentence of item.raw.split(/(?<=\.)\s+/)) if (sentence.trim() && !/^\W*(?:nega|niega|sem|sin|nao|no)\b/i.test(sentence)) out.push({ cat: 'symptom', key: pad(sentence).replace(/[.]+$/, ''), value: null, unit: null, dt: stamp(item.date, item.time), status: null, src });
-    if (item.section === 'diagnoses' || item.section === 'pmh') out.push({ cat: 'dx', key: pad(item.raw), value: null, unit: null, dt: item.date, status: null, src });
+    if (item.section === 'diagnoses' || item.section === 'pmh') {
+      // chronological entries: «[date] Visit: problem, …»: the problem is what follows the visit label up to the first comma, semicolon or full stop
+      const entry = /^\W*\[\d{4}-\d{2}-\d{2}\]\s*\p{L}+\s*:\s*([^,;.(]+)/u.exec(item.raw);
+      out.push({ cat: 'dx', key: pad(entry?.[1] ?? item.raw), value: null, unit: null, dt: item.date, status: /\b(?:resolvid[oa]|resuelt[oa]|resolved)\b/i.test(item.raw) ? 'resolvida' : null, src });
+    }
     const prose = PROSE_CAT[item.section];
     if (prose) out.push({ cat: prose, key: pad(item.raw), value: null, unit: null, dt: stamp(item.date, item.time), status: null, src });
+  }
+  // The same problem recorded more than once (duplicate or follow-up entries) is ONE problem: resolved when any entry says so, dated by its first record.
+  const problems = new Map<string, number>();
+  for (let i = out.length - 1; i >= 0; i--) {
+    const fact = out[i] as CandidateFact;
+    if (fact.cat !== 'dx') continue;
+    const id = `${fact.src}|${fact.key.toLowerCase()}`;
+    const keep = problems.get(id);
+    if (keep === undefined) { problems.set(id, i); continue; }
+    const kept = out[keep] as CandidateFact;
+    if (!kept.status && fact.status) kept.status = fact.status;
+    if (fact.dt && (!kept.dt || fact.dt < kept.dt)) kept.dt = fact.dt;
+    out.splice(i, 1);
+    for (const [key, index] of problems) if (index > i) problems.set(key, index - 1);
   }
   for (const row of note.meds) {
     const live = row.entries.filter(entry => !entry.superseded && !excluded.has(entry.docId));

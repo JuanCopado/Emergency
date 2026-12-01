@@ -570,6 +570,9 @@ function inlineSegments(text: string, from: number, to: number): [number, number
   return bounds.slice(0, -1).map((a, i) => [from + a, from + (bounds[i + 1] ?? slice.length)] as [number, number]);
 }
 
+/** «[2024-03-12] Consulta: …»: a dated visit entry of a chronological record. */
+const CHRONO_LINE = /^\W*\[(\d{4}-\d{2}-\d{2})\]\s*([\p{L}]+)\s*:/u;
+const CHRONO_SURGERY = /^(?:cirurgia|cirugia|surgery|operacao|operacion)$/;
 type Raw = { section: Section; guessed: boolean; start: number; end: number; ctx: Ctx };
 function extractRaw(doc: SourceDoc, docType: DocType | null): { raws: Raw[]; excluded: number } {
   const raws: Raw[] = []; let excluded = 0;
@@ -577,6 +580,8 @@ function extractRaw(doc: SourceDoc, docType: DocType | null): { raws: Raw[]; exc
   let ctx: Ctx = { date: doc.docDate, time: doc.docTime ?? null };
   const defaultSection: Section | null = docType === 'ecg' || docType === 'ultrasound' || docType === 'radiology' ? docType : null;
   const text = doc.text;
+  const chronoDates = [...text.matchAll(/^\W*\[(\d{4}-\d{2}-\d{2})\]/gm)].map(match => match[1] ?? '');
+  const chronoLatest = chronoDates.length >= 3 ? chronoDates.reduce((a, b) => (a > b ? a : b)) : null;
   let paragraph: { start: number; end: number; ctx: Ctx } | null = null;
   const flushParagraph = () => {
     if (paragraph) raws.push({ section, guessed, start: paragraph.start, end: paragraph.end, ctx: paragraph.ctx });
@@ -630,6 +635,13 @@ function extractRaw(doc: SourceDoc, docType: DocType | null): { raws: Raw[]; exc
       return;
     }
     if (section === 'unassigned' && defaultSection) { section = defaultSection; guessed = true; }
+    // Chronological record: «[date] Visit: text» lines. Every entry older than the most recent one is past history, kept as ONE unit
+    // (its continuation sentence, e.g. «RESOLVIDA em consulta …», stays attached) and dated with its own date; the latest entry is the current episode.
+    const dated = CHRONO_LINE.exec(lineText);
+    if (section === 'unassigned' && dated && chronoLatest && (dated[1] ?? '') < chronoLatest) {
+      const range = trimRange(text, from, to);
+      if (range) { flushParagraph(); raws.push({ section: CHRONO_SURGERY.test(fold(dated[2] ?? '')) ? 'pmh_surgical' : 'pmh', guessed: true, start: range[0], end: range[1], ctx: { date: dated[1] ?? null, time: null } }); return; }
+    }
     if (section === 'unassigned') {
       for (const [a, b] of sentenceRanges(text, from, to)) {
         const found = classifyLine(text.slice(a, b));
