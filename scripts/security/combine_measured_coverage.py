@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify that the three measured Python coverage inputs belong to this exact commit and tool configuration, then combine them.
+"""Verify that the three measured Python coverage inputs and the lcov report belong to this exact commit and tool configuration, then combine them.
 
 Same identity checks as the SonarCloud job used inline (commit, tree, coverage version, .coveragerc hash); a mismatch or a missing
 or empty data file fails closed. The expected commit and tree come from the workflow environment (EXPECTED_COMMIT, EXPECTED_TREE),
@@ -13,6 +13,19 @@ from pathlib import Path
 import coverage
 
 INPUTS = {"portable": Path(".local-review/coverage/portable"), "t05": Path(".local-review/coverage-input/t05"), "t06": Path(".local-review/coverage-input/t06")}
+LCOV = Path("app/coverage/lcov.info")
+LCOV_MANIFEST = Path(".local-review/coverage/lcov/manifest.json")
+
+
+def verify_lcov(expected_commit, expected_tree, expected_run):
+    """The JavaScript/TypeScript measurement must come from this commit, tree and run, byte for byte as published."""
+    if not LCOV_MANIFEST.is_file():
+        raise SystemExit("Missing measured lcov manifest")
+    metadata = json.loads(LCOV_MANIFEST.read_text(encoding="utf8"))
+    if (metadata.get("commit"), metadata.get("tree"), metadata.get("run_id")) != (expected_commit, expected_tree, expected_run):
+        raise SystemExit("Measured lcov identity mismatch")
+    if not LCOV.is_file() or not LCOV.stat().st_size or hashlib.sha256(LCOV.read_bytes()).hexdigest() != metadata.get("sha256"):
+        raise SystemExit("Measured lcov report missing or altered")
 
 
 def verify(expected_commit, expected_tree):
@@ -32,10 +45,11 @@ def verify(expected_commit, expected_tree):
 
 
 def main():
-    commit, tree = os.environ.get("EXPECTED_COMMIT", ""), os.environ.get("EXPECTED_TREE", "")
-    if len(commit) != 40 or len(tree) != 40:
-        raise SystemExit("EXPECTED_COMMIT and EXPECTED_TREE are required")
+    commit, tree, run = os.environ.get("EXPECTED_COMMIT", ""), os.environ.get("EXPECTED_TREE", ""), os.environ.get("EXPECTED_RUN_ID", "")
+    if len(commit) != 40 or len(tree) != 40 or not run:
+        raise SystemExit("EXPECTED_COMMIT, EXPECTED_TREE and EXPECTED_RUN_ID are required")
     verify(commit, tree)
+    verify_lcov(commit, tree, run)
     combiner = coverage.Coverage(config_file=".coveragerc", data_file=".coverage")
     combiner.combine(data_paths=[".coverage.portable", ".local-review/coverage-input/t05", ".local-review/coverage-input/t06"], keep=True)
     combiner.save()

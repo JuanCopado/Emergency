@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/security"))
 import combine_measured_coverage as combine  # noqa: E402
 
-COMMIT, TREE = "a" * 40, "b" * 40
+COMMIT, TREE, RUN = "a" * 40, "b" * 40, "123"
 COVERAGERC = "[run]\nbranch = True\nrelative_files = True\nparallel = True\nsource =\n    pkg\n"
 
 
@@ -35,6 +35,15 @@ class CombineMeasuredCoverage(unittest.TestCase):
             data.add_lines({"pkg/mod.py": [1, 2]})
             data.write()
             self.manifest(module, [name])
+        combine.LCOV.parent.mkdir(parents=True)
+        combine.LCOV.write_text("SF:app/src/a.ts\nDA:1,1\nLF:1\nLH:1\nend_of_record\n", encoding="utf-8")
+        self.lcov_manifest()
+
+    def lcov_manifest(self, **override):
+        metadata = {"commit": COMMIT, "tree": TREE, "run_id": RUN, "sha256": hashlib.sha256(combine.LCOV.read_bytes()).hexdigest()}
+        metadata.update(override)
+        combine.LCOV_MANIFEST.parent.mkdir(parents=True, exist_ok=True)
+        combine.LCOV_MANIFEST.write_text(json.dumps(metadata), encoding="utf-8")
 
     def manifest(self, module, names, **override):
         metadata = {"commit": COMMIT, "tree": TREE, "module": module, "coverage_version": coverage.__version__,
@@ -44,12 +53,24 @@ class CombineMeasuredCoverage(unittest.TestCase):
 
     def test_verified_inputs_are_combined_into_a_coverage_report(self):
         combine.verify(COMMIT, TREE)
-        os.environ["EXPECTED_COMMIT"], os.environ["EXPECTED_TREE"] = COMMIT, TREE
-        self.addCleanup(os.environ.pop, "EXPECTED_COMMIT", None)
-        self.addCleanup(os.environ.pop, "EXPECTED_TREE", None)
+        os.environ["EXPECTED_COMMIT"], os.environ["EXPECTED_TREE"], os.environ["EXPECTED_RUN_ID"] = COMMIT, TREE, RUN
+        for name in ("EXPECTED_COMMIT", "EXPECTED_TREE", "EXPECTED_RUN_ID"):
+            self.addCleanup(os.environ.pop, name, None)
         combine.main()
         text = Path("coverage.xml").read_text(encoding="utf-8")
         self.assertIn("mod.py", text)
+
+    def test_lcov_from_another_commit_or_run_or_altered_fails_closed(self):
+        combine.verify_lcov(COMMIT, TREE, RUN)
+        for override, message in (({"commit": "c" * 40}, "identity mismatch"), ({"run_id": "122"}, "identity mismatch"), ({"sha256": "0" * 64}, "altered")):
+            self.lcov_manifest(**override)
+            with self.assertRaises(SystemExit) as raised:
+                combine.verify_lcov(COMMIT, TREE, RUN)
+            self.assertIn(message, str(raised.exception))
+        combine.LCOV_MANIFEST.unlink()
+        with self.assertRaises(SystemExit) as raised:
+            combine.verify_lcov(COMMIT, TREE, RUN)
+        self.assertIn("Missing", str(raised.exception))
 
     def test_a_commit_mismatch_missing_data_or_bad_manifest_fails_closed(self):
         with self.assertRaises(SystemExit) as raised:
@@ -68,7 +89,7 @@ class CombineMeasuredCoverage(unittest.TestCase):
         self.assertIn("Missing", str(raised.exception))
 
     def test_main_requires_the_expected_identity_from_the_workflow(self):
-        for name in ("EXPECTED_COMMIT", "EXPECTED_TREE"):
+        for name in ("EXPECTED_COMMIT", "EXPECTED_TREE", "EXPECTED_RUN_ID"):
             os.environ.pop(name, None)
         with self.assertRaises(SystemExit):
             combine.main()
