@@ -336,7 +336,9 @@ class QualityGateCommandLine(unittest.TestCase):
             self.assertEqual((code, json.loads(out)["status"]), (0, "PASS"))
             code, out, _ = run_main(["aggregate", "--needs", needs, "--summaries-dir", str(self.dir / "summaries"), "--require", "ruff", "--require", "diff-coverage"])
             self.assertEqual(code, 1)
-        code, out, _ = run_main(["aggregate", "--needs", needs, "--summaries-dir", str(self.dir / "summaries"), "--require", "ruff"])
+        # Without the identity of the run (the job environment of CI sets it, so it is cleared here) the aggregate cannot pass.
+        with mock.patch.dict("os.environ", {"GATE_COMMIT": "", "GATE_TREE": "", "GATE_RUN_ID": ""}):
+            code, out, _ = run_main(["aggregate", "--needs", needs, "--summaries-dir", str(self.dir / "summaries"), "--require", "ruff"])
         self.assertEqual((code, json.loads(out)["status"]), (2, "CONFIGURATION_ERROR"))
 
     def test_baseline_command_classifies_every_finding_as_preexisting(self):

@@ -462,14 +462,37 @@ jobs:
           printf '{"event":"%s","analysed_commit":"%s","tree":"%s","base":"%s","mode":"%s","pull_request_head":"%s"}\n' \
             "$EVENT_NAME" "$commit" "$tree" "$base" "$mode" "$PR_HEAD_SHA" > "$RUNNER_TEMP/quality/identity.json"
           cat "$RUNNER_TEMP/quality/identity.json"
+      - name: Publish metadata only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: quality-summary-quality-identity-${{ github.run_id }}
+          overwrite: true
+          path: ${{ runner.temp }}/quality/identity.json
+          if-no-files-found: error
+          retention-days: 7
+
+  # Separate job: a governance block must never skip the lint and coverage analyses of the same change.
+  quality-governance:
+    needs: quality-identity
+    name: quality-governance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout complete history
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - name: Governance of the gate's own criteria
         env:
-          GATE_COMMIT: ${{ steps.identity.outputs.commit }}
-          GATE_TREE: ${{ steps.identity.outputs.tree }}
+          GATE_COMMIT: ${{ needs.quality-identity.outputs.commit }}
+          GATE_TREE: ${{ needs.quality-identity.outputs.tree }}
           GATE_RUN_ID: ${{ github.run_id }}
-          BASE_SHA: ${{ steps.identity.outputs.base }}
+          BASE_SHA: ${{ needs.quality-identity.outputs.base }}
         run: |
           out="$RUNNER_TEMP/quality"
+          mkdir -p "$out"
           status=0
           if [ -z "$BASE_SHA" ]; then
             python3 scripts/security/quality_gate.py not-executed governance --reason NO_COMPARISON_BASE > "$out/governance.summary.json" || status=$?
@@ -483,11 +506,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: quality-summary-quality-identity-${{ github.run_id }}
+          name: quality-summary-quality-governance-${{ github.run_id }}
           overwrite: true
-          path: |
-            ${{ runner.temp }}/quality/identity.json
-            ${{ runner.temp }}/quality/governance.summary.json
+          path: ${{ runner.temp }}/quality/governance.summary.json
           if-no-files-found: error
           retention-days: 7
 
@@ -675,7 +696,7 @@ jobs:
   independent-code-quality:
     name: independent-code-quality
     if: always()
-    needs: [quality-identity, semgrep, trivy, coverage, native-review, local-quality-lint, local-new-code-coverage]
+    needs: [quality-identity, quality-governance, semgrep, trivy, coverage, native-review, local-quality-lint, local-new-code-coverage]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
