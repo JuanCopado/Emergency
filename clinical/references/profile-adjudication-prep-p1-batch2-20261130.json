@@ -53,10 +53,10 @@
     },
     {
       "profile_id": "tx-status-epilepticus-adult-pediatric",
-      "file": "profile_admission_ready_tx_status_epilepticus_adult_pediatric_v3.json",
-      "sha256": "766bcc84ae30d4fc48f03c98ee61487d24c5b21e43261a6c9d03fcc6decef286",
-      "bytes": 26356,
-      "profile_version_declared": "v3",
+      "file": "profile_admission_ready_tx_status_epilepticus_adult_pediatric_v4.json",
+      "sha256": "9e123dd5b73f0b26eba213d431273fcc418db205efad78192508ddf9a1e009d0",
+      "bytes": 29856,
+      "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -69,7 +69,8 @@
         "pews",
         "qtc-fridericia"
       ],
-      "gemini_v12_reissue": true
+      "gemini_v12_reissue": true,
+      "gemini_v15_reissue": true
     },
     {
       "profile_id": "tx-acute-bacterial-meningitis-adult",

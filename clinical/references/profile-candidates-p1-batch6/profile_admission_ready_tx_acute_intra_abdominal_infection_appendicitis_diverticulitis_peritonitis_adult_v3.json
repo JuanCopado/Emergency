@@ -1,0 +1,336 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-12-01T17:45:00Z",
+  "pr_reference": "PR163 / PR173 (Entrega Definitiva Gemini V14-V15 — base HEAD 90752e8)",
+  "priority_batch": "P1_BATCH_6_OBSTETRIC_IAI_HEADACHE_OPHTHENT",
+  "profile_id": "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult",
+  "profile_version": "v3",
+  "discharge_template_id": "disch-uncomplicated-diverticulitis-adult",
+  "display_name_es": "Infección intraabdominal aguda: apendicitis, diverticulitis aguda y peritonitis secundaria — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 6 estructurado y contrastado con fuentes primarias (WSES 2020 Appendicitis/Diverticulitis, STOP-IT NEJM 2015, SIS/WSES IAI, CIMA 62635/59662/62224/71601/76308/80066) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "sofa",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Disfunción orgánica en peritonitis secundaria / sepsis abdominal"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Ajuste renal de mantenimiento de meropenem/piptaz (nunca 1.ª dosis en sepsis — CONF-06)"
+    },
+    {
+      "id": "kdigo-aki",
+      "engine": "scripts/core_scores_block12_mixed.py",
+      "use": "Detección de AKI prerrenal o séptica"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Monitorización de deterioro agudo"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "WSES-2020-APPENDICITIS-DIVERTICULITIS",
+      "citation": "Di Saverio S et al. Diagnosis and treatment of acute appendicitis: 2020 update of the WSES Jerusalem guidelines (World J Emerg Surg 2020;15:27) & Sartelli M et al. 2020 update of the WSES guidelines for acute colonic diverticulitis (World J Emerg Surg 2020;15:32)."
+    },
+    {
+      "id": "STOP-IT-2015-NEJM",
+      "citation": "Sawyer RG et al. Trial of Short-Course Antimicrobial Therapy for Intraabdominal Infection (STOP-IT). N Engl J Med. 2015;372(21):1996-2005 (4 fixed days post adequate source control).",
+      "doi": "10.1056/NEJMoa1411162"
+    },
+    {
+      "id": "CIMA-76308-72611-MEROPENEM",
+      "product": "Meropenem Kern Pharma (`CIMA 76308`) & Kabi (`CIMA 72611`) `1000 mg` IV ES (`~90 mg Na+/1 g`, perfusión `15–30 min` o bolo `5 min`; eliminar por HD -> dosis post-diálisis; **interacción grave con ácido valproico**)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/76308/FichaTecnica_76308.html"
+    },
+    {
+      "id": "CIMA-71601-68080-62635-59662-80066",
+      "product": "Piperacilina/Tazobactam (`CIMA 71601/68080`), Ceftriaxona (`CIMA 62635`, `INTER-CEFTRIAXONE-CALCIUM-IV`), Metronidazol (`CIMA 59662/62224`), Amoxicilina/Clavulánico (`CIMA 80066`) ES"
+    },
+    {
+      "id": "PT-INFOMED-MEROPENEM-ATRAL-666965",
+      "source": "INFARMED Infomed RCM directo: Meropenem Atral 500/1000 mg (id666965, SHA-256 845a686045abfa8b9f95731a7942c4b52d54353e763054c8782d49707bc3d912)"
+    },
+    {
+      "id": "PT-INFOMED-PIPTAZO-AUROBINDO-47071",
+      "source": "INFARMED Infomed RCM directo: Piperacilina+Tazobactam Aurobindo 4g/0,5g (id47071, rev. 19-12-2022, SHA-256 18f9119a049caa8d1bcf7d6c2da535cc5b7fca17ebb64dc942798c69b6e89d8c)"
+    },
+    {
+      "id": "PT-INFOMED-METRONIDAZOL-BRAUN-5540",
+      "source": "INFARMED Infomed RCM directo: Metronidazol I.V. Braun 5 mg/ml (id5540, §10 10/2025, SHA-256 e5b50b04b771ba76fb1608f876603a5f35d74650b4088f2444573fcc7423b4dc)"
+    },
+    {
+      "id": "PT-INFOMED-CLAVAMOX-DT-1906",
+      "source": "INFARMED Infomed RCM directo: Clavamox DT 875/125 mg (id1906, Reg. 4716296–9766105, renov. 15-05-2023, SHA-256 942f1d324118db0011ca582152e6b5ef71a28fddf906e07d3c80b9ab26cff7c9)"
+    },
+    {
+      "id": "PT-INFOMED-CEFEPIMA-KABI-46907",
+      "source": "INFARMED Infomed RCM directo: Cefepima Kabi 1 g (id46907, APROVADO EM 28-06-2017, SHA-256 7534a708a2dd807ba8295c647cca290e2ad21aa77436d1448dcd292757278ce5)"
+    }
+  ],
+  "required_inputs": [
+    "iai_phenotype (uncomplicated_diverticulitis_hinchey_0_1a | complicated_diverticulitis_abscess_perforation | acute_appendicitis | secondary_peritonitis_or_septic_shock)",
+    "immunocompromised_or_pregnant_or_frail (en diverticulitis Hinchey Ia inmunodeprimido SÍ requiere antibiótico)",
+    "healthcare_associated_or_esbl_mdr_risk (separa ceftriaxona + metronidazol comunitaria de piperacilina/tazobactam o meropenem nosocomial/shock)",
+    "active_valproate_therapy (CRÍTICO: **carbapenems como meropenem hunden los niveles de valproato** y desencadenan estatus epiléptico)",
+    "allergies_with_phenotype (`ALR-ALLERGY-BETALACTAM-R1`)",
+    "surgical_source_control_status_and_crcl_cockcroft_gault"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**CONTROL DEL FOCO QUIRÚRGICO/PERCUTÁNEO COMO PILAR PRINCIPAL:** valorar precozmente por Cirugía General (apendicectomía, cirugía de control de daños en peritonitis difusa/perforación, drenaje percutáneo en absceso diverticular `>= 4 cm`). **NO retrasar la 1.ª dosis antibiótica IV (`<= 1 h` en shock séptico `CONF-06`)** ni esperar a la cirugía en peritonitis/sepsis.",
+      "**ANALGESIA SEGURA:** la analgesia IV titrable (incl. opioides si dolor intenso) NO enmascara el diagnóstico quirúrgico ni debe negarse al paciente (WSES).",
+      "**DURACIÓN CORTA POST-CONTROL DEL FOCO (ensayo STOP-IT):** tras control adecuado del foco quirúrgico/percutáneo, limitar la antibioterapia a **`4 días` fijos** en infección intraabdominal complicada (o suspender tras apendicectomía en apendicitis no perforada)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "iai-uncomplicated-diverticulitis-immunocompetent",
+        "eligibility": "Diverticulitis aguda NO complicada confirmada por TC (Hinchey 0 / Ia sin absceso ni perforación), **inmunocompetente**, afebril/estable, sin sepsis, tolerancia oral y seguimiento asegurado",
+        "medications": [
+          {
+            "drug": "conservative_no_routine_antibiotics_wses2020",
+            "regimen": "**MANEJO AMBULATORIO SIN ANTIBIÓTICOS RUTINARIOS (WSES 2020 / AGA Fuerte en inmunocompetente sin signos sistémicos):** dieta líquida/baja en residuos progresiva, analgesia oral (paracetamol; **evitar AINEs** en diverticulitis por mayor riesgo de perforación/sangrado) y revisión clínica obligatoria en `48–72 h`. Si inmunodeprimido, fiebre persistente, leucocitosis/PCR muy elevada o comorbilidad -> antibiótico oral (`Amoxicilina/clavulánico 875/125 mg c/8 h` `CIMA 80066` × `4–7 d` o `Ciprofloxacino + Metronidazol` si alergia betalactámica)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "iai-community-acquired-mild-moderate",
+        "eligibility": "Apendicitis aguda, diverticulitis complicada o peritonitis comunitaria SIN shock séptico ni alto riesgo BLEE/nosocomial",
+        "medications": [
+          {
+            "drug": "ceftriaxone_plus_metronidazole_iv",
+            "regimen": "**Ceftriaxona `1–2 g` IV c/24 h** (`CIMA 62635`, **NUNCA simultánea con Ringer Lactato/calcio** `INTER-CEFTRIAXONE-CALCIUM-IV`) + **Metronidazol `500 mg` IV c/8 h** (`CIMA 59662/62224`, en `20–60 min`, separado de otros antibióticos) O **Amoxicilina/clavulánico IV** según ecología local."
+          }
+        ]
+      },
+      {
+        "stratum_id": "iai-severe-septic-shock-or-healthcare-associated",
+        "eligibility": "Peritonitis secundaria grave, shock séptico, inmunodepresión grave o infección nosocomial / alto riesgo BLEE o *P. aeruginosa*",
+        "medications": [
+          {
+            "drug": "piptaz_or_meropenem_iv_broad",
+            "regimen": "**Piperacilina/Tazobactam `4 g/0,5 g` IV c/6–8 h** (`CIMA 71601/68080`, en `30 min`) O **Meropenem `1 g` IV c/8 h** (`CIMA 76308/72611`, `15–30 min`, `~90 mg Na+/g`; **PROHIBIDO asociar con ácido valproico** por caída brusca de niveles antiepilépticos `ALR-VALPROATE-PREGNANCY-POLG-LIVER-CARBAPENEM`). Valorar cobertura antifúngica (equinocandina) SOLO en perforación digestiva alta nosocomial/shock séptico refractario."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+        "resolution": "Dosis de carga completa <= 1 h en sepsis abdominal sin esperar creatinina."
+      },
+      {
+        "id": "INTER-CEFTRIAXONE-CALCIUM-IV",
+        "resolution": "Prohibida coadministración simultánea de ceftriaxona IV con Ringer Lactato o calcio IV (`CIMA 62635`)."
+      },
+      {
+        "id": "ALR-VALPROATE-PREGNANCY-POLG-LIVER-CARBAPENEM",
+        "resolution": "Evitar meropenem/ertapenem en pacientes en tratamiento con valproato (riesgo de estatus epiléptico)."
+      },
+      {
+        "id": "ALR-PIPTAZ-VANCOMYCIN-NEPHROTOXICITY-AND-AMINOGLYCOSIDE-INCOMPAT",
+        "resolution": "Vigilar AKI si piptaz + vancomicina; no mezclar con aminoglucósidos."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-IAI-STOP-IT-4D-AND-DIVERTICULITIS-NO-NSAIDS",
+        "resolution": "Limitar antibióticos a 4 días fijos tras control adecuado del foco (STOP-IT); evitar AINEs en diverticulitis aguda por mayor riesgo de perforación/sangrado."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Exploración abdominal seriada, PA/FC, temperatura, diuresis, lactato, PCR/leucocitos y función renal."
+    ],
+    "reassessment": [
+      "Reevaluación quirúrgica inmediata ante aparición de irritación peritoneal difusa, fiebre persistente o inestabilidad."
+    ],
+    "disposition": {
+      "home_discharge": "EXCLUSIVAMENTE diverticulitis aguda NO complicada confirmada por TC (Hinchey 0/Ia) en paciente inmunocompetente, estable, tolerando vía oral y con revisión en 48–72 h.",
+      "inpatient_or_surgery": "Toda apendicitis aguda, toda diverticulitis complicada/inmunodeprimida y toda peritonitis secundaria o sepsis abdominal.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "disch-uncomplicated-diverticulitis-adult",
+    "tratamiento_domiciliario": [
+      "Solo aplicable a diverticulitis aguda no complicada validada para manejo ambulatorio: tomar únicamente la analgesia pautada (paracetamol) y, si su médico prescribió antibiótico oral por factores de riesgo, completarlo exactamente según horario.",
+      "**NO tomar antiinflamatorios** (ibuprofeno, naproxeno, diclofenaco, dexketoprofeno) ni corticoides sin consultar por aumentar el riesgo de perforación o sangrado."
+    ],
+    "cuidados_y_recomendaciones": [
+      "Dieta líquida/blanda baja en residuos durante los primeros 2–3 días, avanzando progresivamente según tolerancia y evitando alcohol."
+    ],
+    "seguimiento": [
+      "Control clínico OBLIGATORIO en **48–72 horas** con su médico de familia o Cirugía; valorar colonoscopia diferida (6–8 semanas) según edad y antecedentes si no realizada recientemente."
+    ],
+    "signos_de_alarma": [
+      "Fiebre (`>= 38 °C`), escalofríos o empeoramiento del dolor abdominal que se extiende a todo el abdomen.",
+      "Vómitos persistentes, incapacidad para beber líquidos, sangrado rectal abundante o mareo intenso."
+    ],
+    "criterios_de_reconsulta": [
+      "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante fiebre alta, abdomen muy duro/doloroso, vómitos incoercibles o ausencia de mejoría a las 48–72 h."
+    ]
+  },
+  "test_cases": [
+    {
+      "case_id": "IAI-POS-01",
+      "type": "positive_uncomplicated_diverticulitis_no_abx",
+      "input": {
+        "diagnosis": "diverticulitis_hinchey_1a",
+        "ct_confirmed": true,
+        "immunocompetent": true,
+        "fever_c": 37.1,
+        "oral_ok": true
+      },
+      "expected": "Manejo ambulatorio SIN antibióticos rutinarios (WSES 2020), paracetamol (evitar AINEs), dieta líquida/blanda y control obligatorio 48–72 h."
+    },
+    {
+      "case_id": "IAI-POS-02",
+      "type": "positive_peritonitis_septic_shock_es",
+      "input": {
+        "jurisdiction": "ES",
+        "diagnosis": "secondary_peritonitis",
+        "septic_shock": true,
+        "on_valproate": false
+      },
+      "expected": "Cirugía urgente + Meropenem `1 g` IV (`CIMA 76308`) o Piperacilina/tazobactam (`CIMA 71601`) en `<= 1 h` (`CONF-06`) + STOP-IT `4 días` post-control del foco."
+    },
+    {
+      "case_id": "IAI-NEG-01",
+      "type": "negative_meropenem_with_valproate_blocked",
+      "input": {
+        "diagnosis": "secondary_peritonitis",
+        "on_valproate": true,
+        "proposed_drug": "meropenem_iv"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-VALPROATE-PREGNANCY-POLG-LIVER-CARBAPENEM`: elegir Piperacilina/tazobactam o Cefepime + Metronidazol."
+    },
+    {
+      "case_id": "IAI-NEG-02",
+      "type": "negative_nsaids_in_diverticulitis_blocked",
+      "input": {
+        "diagnosis": "diverticulitis_hinchey_1a",
+        "proposed_drug": "ibuprofen_600mg"
+      },
+      "expected": "ALERTA `ALR-IAI-STOP-IT-4D-AND-DIVERTICULITIS-NO-NSAIDS`: evitar AINEs en diverticulitis (riesgo perforación/hemorragia)."
+    },
+    {
+      "case_id": "IAI-NEG-03",
+      "type": "negative_ceftriaxone_ringer_lactate",
+      "input": {
+        "diagnosis": "acute_appendicitis",
+        "iv_fluid": "lactated_ringers_running",
+        "proposed_drug": "ceftriaxone_iv"
+      },
+      "expected": "BLOQUEO CRÍTICO `INTER-CEFTRIAXONE-CALCIUM-IV`."
+    },
+    {
+      "case_id": "IAI-BND-01",
+      "type": "boundary_immunocompromised_hinchey_1a_needs_abx",
+      "input": {
+        "diagnosis": "diverticulitis_hinchey_1a",
+        "immunocompromised": true
+      },
+      "expected": "Excluido de manejo sin antibióticos -> iniciar cobertura antibiótica y valoración estrecha/ingreso."
+    },
+    {
+      "case_id": "IAI-INTL-01",
+      "type": "boundary_es_vs_us_meropenem_hd_timing",
+      "input": {
+        "selected_jurisdiction": "ES",
+        "drug": "meropenem_CIMA_76308",
+        "on_hemodialysis": true
+      },
+      "expected": "Recuerda `CIMA 76308 §4.2`: meropenem es dializable -> administrar dosis tras finalizar la sesión de hemodiálisis."
+    }
+  ],
+  "remaining_external_gates": [
+    "Revisión farmacéutica PT de vigencia (§10 en blanco en Clavamox DT y Meropenem Atral; sello 2017 en Cefepima Kabi) y confirmación de presentación hospitalaria.",
+    "Validación clínica independiente humana por el propietario médico antes de cambiar `runtime_allowed_in_pr152` / `runtime_allowed` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Antibióticos selectivos en diverticulitis aguda no complicada y duración fija tras control del foco en IIA",
+        "positions": {
+          "EU_WSES_2020": "Evitar antibióticos rutinarios en diverticulitis no complicada en inmunocompetentes; limitar antibióticos a 4 días fijos tras control adecuado del foco en IIA (Sartelli et al., World J Emerg Surg 2020;15:32, doi:10.1186/s13017-020-00313-4).",
+          "US_AGA_2021_SIS_2017": "AGA 2021 recomienda uso selectivo (no rutinario) de antibióticos en diverticulitis aguda no complicada (Peery et al., Gastroenterology 2021;160:906-911, doi:10.1053/j.gastro.2020.09.059); SIS 2017 / STOP-IT (NEJM 2015, doi:10.1056/NEJMoa1411162) respalda 4 días fijos tras control del foco (Mazuski et al., Surg Infect 2017;18:1-76, doi:10.1089/sur.2016.261).",
+          "UK_NICE_NG147": "Estrategia sin antibióticos en diverticulitis no complicada sin sepsis ni inmunodepresión con red de seguridad y reconsulta (NICE NG147, https://www.nice.org.uk/guidance/ng147)."
+        },
+        "evidence_based_resolution": "Consenso transatlántico pleno: evitar antibióticos rutinarios en diverticulitis leve inmunocompetente, evitar AINEs y limitar antibióticos a 4 días tras control del foco en peritonitis/IIA."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar WSES 2020 (EU/Int.), SIS/AGA (US) y STOP-IT; especialidades IV dependen del adaptador nacional."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Meropenem Kern (`CIMA 76308`) / Kabi (`CIMA 72611`) `1000 mg` (`~90 mg Na+/g`, post-HD, contra valproato)",
+        "Piperacilina/Tazobactam (`CIMA 71601/68080`), Ceftriaxona (`CIMA 62635`), Metronidazol (`CIMA 59662/62224`), Amox/Clav (`CIMA 80066`)"
+      ],
+      "extrapolation_guard": "No extrapolar marcas CIMA ES a PT ni FDA US."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "CLOSED_DIRECT_INFOMED_RCM_CORE_PT_PRODUCTS",
+      "verified_products": [
+        "Meropenem Atral 500/1000 mg (Infomed id666965; 90 mg Na+/1 g; evitar valproato; salvedad §8/§10 en blanco)",
+        "Piperacilina+Tazobactam Aurobindo 4 g/0,5 g (Infomed id47071, Reg. 5247077/5247101, rev. 19-12-2022; incompatible Lactato de Ringer y bicarbonato; alerta MERINO)",
+        "Metronidazol I.V. Braun 5 mg/mL [500 mg/100 mL] (Infomed id5540, Reg. 2226785/5718549, §10 10/2025; 322 mg Na+/100 mL; Cockayne, QT, interferencia AST/ALT)",
+        "Clavamox DT 875/125 mg comprimidos revestidos (Infomed id1906, Reg. 4716296–9766105, renov. 15-05-2023; proporción 7:1 NO recomendada si ClCr <30 mL/min; ranhura solo para deglución; alertas DIES/Kounis; sin sulfitos/aspartamo/alcohol bencílico en comprimido)",
+        "Cefepima Kabi 1 g (Infomed id46907, APROVADO EM 28-06-2017; incompatible con metronidazol -> vías separadas)",
+        "Ceftriaxona 1000 mg IV (RCM armonizado INFARMED PT)"
+      ],
+      "unverified_national_product_ids": "Cobertura comercial PT cerrada en RCM directos para todas las moléculas core del perfil (salvedades documentales: §10 en blanco en Clavamox DT, §8/§10 en blanco en Meropenem Atral y sello 2017 en Cefepima Kabi).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`76308`, `71601`) ni FDA US a Portugal.",
+      "direct_infomed_rcm_audit_ref": "GEMINI_INFOMED_32_RCM_REVISION.json (V13) + GEMINI_V14_V15_CIERRE_DEFINITIVO_51_PERFILES.json (V14-V15)",
+      "independent_validity_and_hospital_presentation_note": "RCMs servidos directamente por portal oficial Infomed (2026-12-01 UTC); evidencia de solo revisión hasta confirmación farmacéutica de vigencia (§10) y presentación exacta de hospital."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / SIS / AGA)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Meropenem for Injection (`Merrem` reference), Zosyn `4.5 g`, Ceftriaxone (`NDA 050585`) + Metronidazole IV, Augmentin `875/125 mg`"
+      ],
+      "extrapolation_guard": "No extrapolar etiquetas FDA US a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE NG147 Diverticular disease — consulta de referencia)",
+      "notes": "No prescribir antibióticos de rutina en diverticulitis no complicada si sin malestar sistémico ni inmunodepresión."
+    }
+  },
+  "runtime_allowed": false,
+  "evidence_fallback_and_pt_regulatory_separation_v14_v15": {
+    "owner_directive_ref": "clinical/references/owner-directive-2026-12-01-evidence-fallback.json",
+    "delivery_stage": "V14_V15_FINAL_CLOSURE_NO_V16",
+    "general_clinical_core_status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+    "general_clinical_core_sources_eu_es_intl": "WSES 2020/2021 Intra-Abdominal Infections, SIS/IDSA, AGA Diverticulitis, NICE NG147 y AEMPS CIMA ES.",
+    "portugal_national_regulatory_status": "CLOSED_DIRECT_INFOMED_RCM_CORE_PT_PRODUCTS",
+    "portugal_residual_not_evaluable_products": [],
+    "blocks_general_clinical_core": false,
+    "blocks_non_pt_jurisdictions_or_assistive_features": false,
+    "cross_country_smpc_extrapolation_allowed": false,
+    "approved_owner_decisions_reopened": false
+  }
+}

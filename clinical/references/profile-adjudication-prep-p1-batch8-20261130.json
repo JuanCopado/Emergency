@@ -29,10 +29,10 @@
     },
     {
       "profile_id": "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
-      "file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v2.json",
-      "sha256": "ef0e259cf0d486a5d467409fd84fd15c3f8454b795d91022ed5aa93e14046cb8",
-      "bytes": 19002,
-      "profile_version_declared": "v2",
+      "file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v3.json",
+      "sha256": "30cdcfa9d04c621e9039a5bdbf73c5c45313a9bd43ef9f8e23de79567d546040",
+      "bytes": 22722,
+      "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -43,7 +43,8 @@
         "lrinec",
         "news2",
         "sofa"
-      ]
+      ],
+      "gemini_v15_reissue": true
     },
     {
       "profile_id": "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult",
@@ -67,10 +68,10 @@
     },
     {
       "profile_id": "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult",
-      "file": "profile_admission_ready_tx_acute_limb_ischemia_and_acute_mesenteric_ischemia_adult_v2.json",
-      "sha256": "51e83f8dd9b4ff25f876340aa28485f4f780dd3c0c7393b22a61cbe8a562539a",
-      "bytes": 18144,
-      "profile_version_declared": "v2",
+      "file": "profile_admission_ready_tx_acute_limb_ischemia_and_acute_mesenteric_ischemia_adult_v3.json",
+      "sha256": "f2135bab2e44081bf9cd49cbac95cab96cc361af27c514cc525d308c27acaedb",
+      "bytes": 20462,
+      "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -81,7 +82,8 @@
         "map",
         "news2",
         "sofa"
-      ]
+      ],
+      "gemini_v15_reissue": true
     }
   ]
 }

@@ -11,10 +11,10 @@
   "profiles": [
     {
       "profile_id": "tx-obstetric-emergencies-preeclampsia-eclampsia-pph",
-      "file": "profile_admission_ready_tx_obstetric_emergencies_preeclampsia_eclampsia_pph_v1.json",
-      "sha256": "5e4c68b0fdc2903e6d0c7060aebaaf0a5ee204e54d63c46efe4d1e87e704835a",
-      "bytes": 19788,
-      "profile_version_declared": "v1",
+      "file": "profile_admission_ready_tx_obstetric_emergencies_preeclampsia_eclampsia_pph_v2.json",
+      "sha256": "96b0c054d3358579bd078d1a9552ef124bf7acb7899561e243b8a1a1ca4e6071",
+      "bytes": 23167,
+      "profile_version_declared": "v2",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -25,14 +25,15 @@
         "isth-dic",
         "map",
         "shock-index-formula"
-      ]
+      ],
+      "gemini_v15_reissue": true
     },
     {
       "profile_id": "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult",
-      "file": "profile_admission_ready_tx_acute_intra_abdominal_infection_appendicitis_diverticulitis_peritonitis_adult_v2.json",
-      "sha256": "52a6238016e26c97cafa61f1989b2b0a90697193e29e3705c19e99f01a7a17e0",
-      "bytes": 17593,
-      "profile_version_declared": "v2",
+      "file": "profile_admission_ready_tx_acute_intra_abdominal_infection_appendicitis_diverticulitis_peritonitis_adult_v3.json",
+      "sha256": "355b475f86e4b840c4ea16c9d766758e2116362e3c80165a2bcd07ad0542cbd9",
+      "bytes": 20888,
+      "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -43,7 +44,8 @@
         "kdigo-aki",
         "news2",
         "sofa"
-      ]
+      ],
+      "gemini_v15_reissue": true
     },
     {
       "profile_id": "tx-high-risk-acute-headache-gca-and-cvt-adult",
@@ -63,10 +65,10 @@
     },
     {
       "profile_id": "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult",
-      "file": "profile_admission_ready_tx_ophthalmic_and_ent_emergencies_aacg_and_severe_epistaxis_adult_v2.json",
-      "sha256": "44858530e325af76e8163b057c87cb5625974f3abe041d017439874028d4fc9c",
-      "bytes": 20888,
-      "profile_version_declared": "v2",
+      "file": "profile_admission_ready_tx_ophthalmic_and_ent_emergencies_aacg_and_severe_epistaxis_adult_v3.json",
+      "sha256": "951d6ef055df43709289df2743aa95762b420ba98ce1e00d6ab6c2704b04c0a1",
+      "bytes": 24261,
+      "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -76,7 +78,8 @@
         "cockcroft-gault",
         "news2",
         "shock-index-formula"
-      ]
+      ],
+      "gemini_v15_reissue": true
     }
   ]
 }

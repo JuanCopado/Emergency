@@ -66,10 +66,10 @@
     },
     {
       "profile_id": "tx-pediatric-critical-status-epilepticus-dka-and-intussusception",
-      "file": "profile_admission_ready_tx_pediatric_critical_status_epilepticus_dka_and_intussusception_v3.json",
-      "sha256": "d87d9722ee2a2bd8fb4e9356a60e78db72887f3457947576babcaf4fb757ff51",
-      "bytes": 26934,
-      "profile_version_declared": "v3",
+      "file": "profile_admission_ready_tx_pediatric_critical_status_epilepticus_dka_and_intussusception_v4.json",
+      "sha256": "55e162a822d76459037d59c0cd702e9a5669fceccce5390f5200262dc624cb46",
+      "bytes": 30436,
+      "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -82,7 +82,8 @@
         "mgkg-dose",
         "pews"
       ],
-      "gemini_v12_reissue": true
+      "gemini_v12_reissue": true,
+      "gemini_v15_reissue": true
     }
   ]
 }
