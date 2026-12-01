@@ -65,10 +65,10 @@
     },
     {
       "profile_id": "tx-pediatric-critical-status-epilepticus-dka-and-intussusception",
-      "file": "profile_admission_ready_tx_pediatric_critical_status_epilepticus_dka_and_intussusception_v2.json",
-      "sha256": "f51425f38059cedbc82d2cd52a81bfe155b6eaebaba00357dd1abfbf4795ec83",
-      "bytes": 20692,
-      "profile_version_declared": "v2",
+      "file": "profile_admission_ready_tx_pediatric_critical_status_epilepticus_dka_and_intussusception_v3_claude.json",
+      "sha256": "36c3fdec46e91688422a2e02a4a2a3591d1b54fa3deccea678cb4bd5eeceaad1",
+      "bytes": 27254,
+      "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -80,7 +80,8 @@
         "effective-osmolality",
         "mgkg-dose",
         "pews"
-      ]
+      ],
+      "claude_code_revision": true
     }
   ]
 }

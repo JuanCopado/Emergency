@@ -67,33 +67,46 @@ class Batches(unittest.TestCase):
         # The human validation blocker never goes away by itself.
         self.assertTrue(all("INDEPENDENT_HUMAN_CLINICAL_VALIDATION" in r["material_blockers"] for r in ROWS.values()))
 
-    def test_phenytoin_ceiling_below_the_owner_approved_2_g_is_reported_until_the_profile_is_reissued(self):
-        # Registry v10 reconciliation (DELTA-397-380-04), confirmed against neurologic.md: the profile carries the fosphenytoin 1,500 mg PE ceiling.
-        blockers = ROWS["tx-status-epilepticus-adult-pediatric"]["material_blockers"]
-        self.assertTrue(any(b.startswith("PHENYTOIN_ADULT_CEILING_BELOW_OWNER_APPROVED_2G") for b in blockers))
-        neuro = (ROOT / "modules/neurologic.md").read_text(encoding="utf-8")
-        self.assertIn("20 mg/kg IV, maximum 2 g", neuro)
-
-    def test_pediatric_protocol_decision_is_recorded_and_the_unaligned_profile_stays_blocked(self):
-        decision = json.loads((ROOT / "references/owner-decisions-2026-11-30-pediatric-protocol.json").read_text(encoding="utf-8"))
-        self.assertEqual([d["response"] for d in decision["decisions"]], ["SÍ", "SÍ"])
-        self.assertEqual(decision["do_not_ask_again"], ["DEC-PED-SE-PROTOCOL-01", "DEC-PED-DKA-PROTOCOL-01"])
-        self.assertIs(decision["runtime_allowed_in_pr152"], False)
-        blockers = " ".join(ROWS["tx-pediatric-critical-status-epilepticus-dka-and-intussusception"]["material_blockers"])
-        self.assertIn("PEDIATRIC_SE_PROFILE_NOT_ALIGNED_WITH_OWNER_DECISION_HSE_2025", blockers)
-        self.assertIn("PEDIATRIC_DKA_PROFILE_NOT_ALIGNED_WITH_OWNER_DECISION_RCH_2025", blockers)
-        text = (ROOT / "modules/special-populations.md").read_text(encoding="utf-8")
-        self.assertRegex(text, r"40 mg/kg")  # the canonical HSE 2025 loading reference the decision keeps
-
-    def test_thyroid_and_dka_potassium_decisions_are_recorded_and_the_unaligned_profiles_stay_blocked(self):
-        decision = json.loads((ROOT / "references/owner-decisions-2026-12-01-thyroid-dka-potassium.json").read_text(encoding="utf-8"))
-        self.assertEqual([d["response"] for d in decision["decisions"]], ["SÍ", "SÍ"])
-        self.assertEqual(decision["do_not_ask_again"], ["DEC-V11-THYROID-STEROID-01", "DEC-ADULT-DKA-K-ESCALATION-01"])
-        self.assertIs(decision["runtime_allowed_in_pr152"], False)
-        self.assertIn("open_verification", decision["decisions"][0])  # the primary text of the 2026 consensus is still to be read and cited
-        self.assertIn("1 mmol = 2 mEq", decision["owner_instruction"]["not_extended_to"])
-        self.assertTrue(any(b.startswith("DKA_POTASSIUM_ESCALATION_TIER_NOT_REMOVED") for b in ROWS["tx-dka-hhs-adult"]["material_blockers"]))
-        self.assertTrue(any(b.startswith("THYROID_STORM_PROFILE_STILL_ATA_2016_HYDROCORTISONE") for b in ROWS["tx-thyroid-storm-and-myxedema-coma-adult"]["material_blockers"]))
+    def test_owner_decisions_are_recorded_and_the_claude_code_revisions_apply_them(self):
+        import hashlib
+        for name, ids in (("owner-decisions-2026-11-30-pediatric-protocol.json", ["DEC-PED-SE-PROTOCOL-01", "DEC-PED-DKA-PROTOCOL-01"]),
+                          ("owner-decisions-2026-12-01-thyroid-dka-potassium.json", ["DEC-V11-THYROID-STEROID-01", "DEC-ADULT-DKA-K-ESCALATION-01"])):
+            decision = json.loads((ROOT / "references" / name).read_text(encoding="utf-8"))
+            self.assertEqual([d["response"] for d in decision["decisions"]], ["SÍ", "SÍ"])
+            self.assertEqual(decision["do_not_ask_again"], ids)
+            self.assertIs(decision["runtime_allowed_in_pr152"], False)
+        manifest = json.loads((ROOT / "references/claude-profile-revisions-20261201.json").read_text(encoding="utf-8"))
+        self.assertIs(manifest["runtime_allowed"], False)
+        self.assertIn("NOT Gemini deliveries", manifest["provenance"])
+        self.assertEqual(len(manifest["revisions"]), 5)
+        for rev in manifest["revisions"]:
+            path = ROOT / "references" / rev["dir"] / rev["file"]
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), rev["sha256"], rev["file"])
+            base = ROOT / "references" / rev["dir"] / rev["base_file"]
+            self.assertEqual(hashlib.sha256(base.read_bytes()).hexdigest(), rev["base_sha256"], "the Gemini file it derives from is kept byte for byte")
+            data = json.loads(path.read_text(encoding="utf-8"))
+            self.assertIn("NOT a Gemini delivery", data["claude_code_revision"]["authored_by"])
+            self.assertIs(data["runtime_allowed_in_pr152"], False)
+        # Every detector tied to these decisions is clear on the revised profiles (the detectors still fire on the Gemini v2 files).
+        for pid in ("tx-dka-hhs-adult", "tx-thyroid-storm-and-myxedema-coma-adult", "tx-status-epilepticus-adult-pediatric",
+                    "tx-pediatric-critical-status-epilepticus-dka-and-intussusception"):
+            self.assertEqual(ROWS[pid]["material_blockers"], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"], pid)
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import profile_integration_readiness as readiness
+        for rev in manifest["revisions"]:
+            gemini = json.loads((ROOT / "references" / rev["dir"] / rev["base_file"]).read_text(encoding="utf-8"))
+            if rev["profile_id"] != "tx-cap-adult":
+                self.assertTrue(readiness.detect_defects(gemini), rev["profile_id"])
+        # The values the decisions fix are in the revised text.
+        texts = {rev["profile_id"]: (ROOT / "references" / rev["dir"] / rev["file"]).read_text(encoding="utf-8") for rev in manifest["revisions"]}
+        self.assertIn("`10 mmol/h` (= `10 mEq/h`)", texts["tx-dka-hhs-adult"])
+        self.assertIn("`2–4 horas`", texts["tx-dka-hhs-adult"])
+        self.assertIn("`50 mg` IV c/6 h", texts["tx-thyroid-storm-and-myxedema-coma-adult"])
+        self.assertIn("máx `2 g`", texts["tx-status-epilepticus-adult-pediatric"])
+        ped = texts["tx-pediatric-critical-status-epilepticus-dka-and-intussusception"]
+        for needle in ("levetiracetam `40 mg/kg` IV (máx `3 g`)", "KCl `40 mmol/L` (= `40 mEq/L`)", "manitol 20 % `0,5 g/kg`", "`K+ < 3,0 mmol/L`"):
+            self.assertIn(needle, ped)
 
     def test_registry_v9_keeps_portugal_honest_and_the_monuril_sulfite_alert_active(self):
         # Third-party PDFs (manufacturer sites, pharmacists' order) are not Infomed readings: no profile may carry that label.

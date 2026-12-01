@@ -34,9 +34,11 @@ class P0Closure(unittest.TestCase):
     def test_discharge_matrix_follows_the_current_versions_with_no_stale_pointer(self):
         report = closure.discharge_matrix_report()
         self.assertEqual(report["problems"], [])
-        # Registry v11 reissued the matrix (v2) with the five P0 pointers updated: no stale pointer is tolerated any more.
-        self.assertEqual({item["profile_id"]: item["problems"] for item in report["profiles"] if item["problems"]}, {})
-        self.assertEqual(closure.STALE_MATRIX_POINTERS_V9, frozenset())
+        # Registry v11 reissued the matrix (v2). Only the Claude Code revision of tx-cap-adult (stability field moved, payload unchanged) is tolerated.
+        stale = {item["profile_id"]: item["problems"] for item in report["profiles"] if item["problems"]}
+        self.assertEqual(stale, {"tx-cap-adult": ["MATRIX_POINTS_TO_ANOTHER_PROFILE_VERSION"]})
+        self.assertEqual(closure.STALE_MATRIX_POINTERS_V9, frozenset({"tx-cap-adult"}))
+        self.assertEqual(closure.unexpected_matrix_problems(report), [])
         import hashlib
         raw = (closure.PACK / "individualized_discharge_matrix_11_profiles_v2.json").read_bytes()
         self.assertEqual(hashlib.sha256(raw).hexdigest(), "8526e618621dfbccebe404cc1a87c0429c7c7852b8ef2096ed9a630e13d7cccf")
@@ -49,10 +51,15 @@ class P0Closure(unittest.TestCase):
         self.assertRegex(text, r"20 mg una vez al día")
         self.assertNotRegex(json.dumps(pe, ensure_ascii=False), r"C1\s*[–-]\s*E1")
 
-    def test_unverified_claims_that_remain_are_reported_as_blockers_not_hidden(self):
-        # Registry v9: the CAP oral-intake criterion is only partly corrected (still listed with the ATS 2025 Table 6 rows), so it stays blocked.
-        self.assertTrue(any("CAP_ORAL_INTAKE" in b for b in REPORT["tx-cap-adult"]["material_blockers"]))
-        # Wellens: the urgent-angiography claim was reconciled with ESC 2023 (early < 24 h; < 2 h only if unstable) in the NSTE profile.
+    def test_cap_oral_intake_is_structurally_separated_from_the_ats_2025_stability_rows(self):
+        # Claude Code revision v6 (owner-authorised 2026-12-01): the oral-intake field leaves the ATS 2025 Table 6 stability thresholds.
+        self.assertFalse(any("CAP_ORAL_INTAKE" in b for b in REPORT["tx-cap-adult"]["material_blockers"]))
+        cap = json.loads((readiness.CANDIDATES_V5 / dict(readiness.CANDIDATE_FILES_V6)["tx-cap-adult"]).read_text(encoding="utf-8"))
+        rule = cap["treatment_and_pharmacological_preparation"]["duration_and_clinical_stability_rule"]
+        self.assertNotIn("oral_intake_maintained", rule["verified_stability_thresholds"])
+        self.assertIs(rule["practical_oral_switch_and_discharge_safety_check"]["oral_intake_maintained"], True)
+        self.assertIn("NO es una fila de ATS 2025 Tabla 6", rule["practical_oral_switch_and_discharge_safety_check"]["status"])
+        # Wellens: the urgent-angiography claim was reconciled with ESC 2023 in the NSTE profile.
         stemi = " ".join(REPORT["tx-stemi-acute-phase-adult"]["material_blockers"])
         self.assertNotIn("WELLENS_URGENT_ANGIOGRAPHY", stemi)
         self.assertNotIn("WELLENS_GROUPED_WITH_REPERFUSION_EQUIVALENTS", stemi)

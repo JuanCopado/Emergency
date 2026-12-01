@@ -1,0 +1,356 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
+  "priority_batch": "P1_BATCH_1_GOUT_UGIB_ANAPHYLAXIS_DKAHHS",
+  "profile_id": "tx-dka-hhs-adult",
+  "profile_version": "v3",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_METABOLIC_MONITORING_ONLY",
+  "display_name_es": "Cetoacidosis diabética (CAD) y estado hiperglucémico hiperosmolar (SHH) — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 estructurado y contrastado con fuentes primarias por Gemini; NO constituye validación clínica independiente humana ni activa runtime sin adjudicación.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "anion-gap",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Evaluación de acidosis metabólica con hiato aniónico elevado (complementario; ADA 2024 prioriza beta-hidroxibutirato directo)"
+    },
+    {
+      "id": "albumin-corrected-anion-gap",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Corrección de anion gap en hipoalbuminemia"
+    },
+    {
+      "id": "corrected-sodium-glucose",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Sodio corregido por glucemia (documentar explícitamente factor 1,6 vs Hillier 2,4)"
+    },
+    {
+      "id": "effective-osmolality",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Criterio diagnóstico y de resolución de SHH (`> 300 mOsm/kg` diagnóstico; `< 300 mOsm/kg` resolución)"
+    },
+    {
+      "id": "calculated-osmolality",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Osmolaridad total sérica (`> 320 mOsm/kg` criterio alternativo SHH)"
+    },
+    {
+      "id": "free-water-deficit",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Estimación de déficit de agua libre en hipernatremia/SHH"
+    },
+    {
+      "id": "winter-pco2",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Compensación respiratoria esperada en acidosis metabólica"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Seguridad de reposición de potasio en ERC/AKI"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ADA-EASD-JBDS-2024-HYPERGLYCEMIC-CRISES",
+      "citation": "Umpierrez GE, Davis GM, ElSayed NA, et al. Hyperglycemic Crises in Adults With Diabetes: A Consensus Report. Diabetes Care. 2024;47(8):1257-1275.",
+      "doi": "10.2337/dci24-0032",
+      "pmid": "39052901",
+      "url": "https://diabetesjournals.org/care/article/47/8/1257/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A"
+    },
+    {
+      "id": "JBDS-IP-DKA-2023-HHS-2022",
+      "citation": "Joint British Diabetes Societies for Inpatient Care (JBDS-IP): Management of DKA in Adults (2023) & Management of HHS in Adults (2022)."
+    },
+    {
+      "id": "EMA-ACTRAPID-02230003",
+      "product": "Actrapid 100 UI/mL vial 10 mL (insulina humana soluble rDNA, centralizado EMA EU/1/02/230, `CIMA 02230003` ES+PT — vía IV autorizada EXCLUSIVAMENTE desde VIAL; FlexPen solo vía SC; diferenciar estrictamente viales `100 UI/mL` vs `40 UI/mL`)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/02230003/FT_02230003.html"
+    },
+    {
+      "id": "CIMA-72540-60354-61371",
+      "product": "Cloruro de potasio 2 mEq/mL (2 mmol/mL, 15 %) concentrado para solución para perfusión ES (`CIMA 72540` Serraclinics rev. `06/12/2024`, `CIMA 60354` Braun, `CIMA 61371` Meinsol — MEDICAMENTO DE ALTO RIESGO: NUNCA inyectar sin diluir; diluir a `20–40 mmol/L` (= `20–40 mEq/L`); perfusión periférica `<= 10–20 mmol/h` (= `10–20 mEq/h`); velocidades superiores en CAD grave requieren vena de alto flujo/central + ECG continuo)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/72540/FT_72540.html"
+    },
+    {
+      "id": "FDA-BLA-018780-019938",
+      "product": "US FDA Purple Book 351(a): Humulin R U-100 (`BLA 018780`, `100 units/mL`) & Novolin R U-100 (`BLA 019938`, `100 units/mL`) — NEVER confuse with U-500!"
+    }
+  ],
+  "required_inputs": [
+    "crisis_phenotype (DKA_mild | DKA_moderate | DKA_severe | euglycemic_DKA_sglt2i | pure_HHS | mixed_DKA_HHS)",
+    "capillary_or_serum_beta_hydroxybutyrate_mmol_l (preferido ADA 2024: >= 3,0 mmol/L define cetosis en CAD)",
+    "venous_ph_and_bicarbonate_mmol_l (ADA 2024: pH < 7,3 o HCO3 < 18 mmol/L)",
+    "plasma_glucose_mg_dl_and_effective_osmolality (SHH: glucosa >= 600 mg/dL y osmolaridad efectiva > 300 mOsm/kg o total > 320 mOsm/kg)",
+    "serum_potassium_mmol_l (OBLIGATORIO ANTES DE CUALQUIER INSULINA IV — `CONF-05`)",
+    "weight_kg (OBLIGATORIO para perfusión `0,1` o `0,05 UI/kg/h`)",
+    "precipitant_screened (infección/sepsis, omisión de insulina, IAM, ictus, pancreatitis, iSGLT2, corticoides, embarazo)",
+    "volume_overload_risk (IC, ERC/diálisis, edad avanzada -> modular velocidad de fluidoterapia)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**BLOQUEO DURO DE POTASIO (`CONF-05` — Consenso Internacional ADA/EASD/JBDS/AACE/DTS 2024, doi:10.2337/dci24-0032 §Potassium):** **VERIFICAR `K+` SÉRICO ANTES DE INICIAR INSULINA IV.** Si **`K+ < 3,5 mmol/L`** -> **DETENER / NO INICIAR INSULINA IV** e iniciar reposición de KCl diluido a **`10 mmol/h` (= `10 mEq/h`)** (tasa de inicio consensuada, no techo universal) hasta superar **`K+ > 3,5 mmol/L`**; objetivo **`K+ 4,0–5,0 mmol/L` (= `4,0–5,0 mEq/L`)**; control a las 2 h tras iniciar insulina y cada 4 h hasta resolución. Este perfil no fija una cifra máxima: cualquier tasa superior a la de inicio queda a criterio del médico, por vía central o de alto flujo y con monitorización ECG continua (DEC-ADULT-DKA-K-ESCALATION-01).",
+      "**FLUIDOTERAPIA ISOTÓNICA INICIAL (ADA 2024):** iniciar cristaloide isotónico (`NaCl 0,9 %` o cristaloide equilibrado) a **`500–1.000 mL/h`** durante las primeras `2–4 h` (ajustar más conservadoramente si IC, ERC avanzada o anciano), reevaluando perfusión, `corrected-sodium-glucose` y diuresis.",
+      "**BUSCAR Y TRATAR EL DESENCADENANTE:** ECG 12 derivaciones, foco infeccioso (cultivos/antibióticos precoces si sepsis `CONF-06`), revisión de iSGLT2 (riesgo de **CAD euglucémica** con glucosa `< 200–250 mg/dL`: suspender iSGLT2 de inmediato y añadir dextrosa precoz junto con insulina)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "dka-iv-insulin-protocol",
+        "eligibility": "CAD moderada-grave (o leve con intolerancia oral/comorbilidad) con **`K+ >= 3,5 mmol/L`** verificado (`CONF-05`)",
+        "medications": [
+          {
+            "drug": "regular_human_insulin_iv_fixed_rate",
+            "regimen": "**Insulina humana regular IV (`Actrapid 100 UI/mL` vial, `EMA EU/1/02/230`):** perfusión continua fija a **`0,1 UI/kg/h`** (sin bolo IV obligatorio cuando la perfusión arranca sin demora; ADA 2024). Cuando la glucemia descienda a **`< 250 mg/dL`**, añadir suero glucosado (`5 %` o `10 %`) y reducir la perfusión a **`0,05 UI/kg/h`** manteniendo glucemia entre `150–200 mg/dL` hasta resolución de cetosis.",
+            "preparation_and_guards": "Usar EXCLUSIVAMENTE **viales `100 UI/mL`** para preparación IV (`Actrapid` vial, NEVER `FlexPen` ni concentraciones `U-500` o `40 UI/mL`). Preparar dilución estándar institucional (p. ej. `50 UI` en `50 mL` NaCl 0,9 % = `1 UI/mL`) con purgado de línea y bomba de infusión con doble chequeo. Si el paciente ya usa insulina basal SC de larga acción, considerar mantenerla para facilitar la transición (JBDS/ADA 2024)."
+          },
+          {
+            "drug": "potassium_chloride_iv_titrated",
+            "regimen": "Objetivo sérico **`K+ 4,0–5,0 mmol/L`** (verificando diuresis; ADA/EASD/JBDS 2024 `doi:10.2337/dci24-0032` §Potassium): si `K+ < 3,5 mmol/L` -> **STOP insulina**, iniciar reposición a **`10 mmol/h` (= `10 mEq/h`)** hasta `> 3,5 mmol/L` (cualquier escalada superior queda a criterio médico, por vía central y con ECG continuo, sin cifra máxima en este perfil); si `K+ 3,5–5,0 mmol/L` -> añadir `20–30 mmol` (= `20–30 mEq`) de KCl por cada litro de fluido IV; si `K+ > 5,0 mmol/L` -> no añadir K+ y reevaluar cada 2 h (control a las 2 h tras iniciar insulina y cada 4 h hasta resolución).",
+            "preparation_and_high_alert_guard": "**MEDICAMENTO DE ALTO RIESGO (`CIMA 72540/60354`, `2 mEq/mL` = `15 %`):** **PROHIBIDO inyectar KCl concentrado sin diluir** (parada cardiaca letal). Concentración periférica máxima `<= 40 mEq/L` (= `40 mmol/L`) y velocidad periférica habitual `<= 10–20 mEq/h` (= `10–20 mmol/h`); concentraciones o velocidades mayores exigen **vena central/alto flujo + monitorización ECG continua** y quedan a criterio médico, sin cifra máxima en este perfil."
+          },
+          {
+            "drug": "bicarbonate_iv_restricted",
+            "condition": "**NO administrar bicarbonato sódico de rutina** (ADA 2024). Considerar ÚNICAMENTE si **`pH < 7,0`** grave persistente (`100 mmol` diluidos en `400 mL` en `2 h` con estrecha vigilancia de `K+`)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "pure-hhs-fluid-first-low-dose-insulin",
+        "eligibility": "SHH puro (`glucosa >= 600 mg/dL`, `osmolaridad efectiva > 300 mOsm/kg`, `pH >= 7,3`, `HCO3 >= 15`, `beta-hidroxibutirato < 3,0 mmol/L`)",
+        "medications": [
+          {
+            "drug": "fluids_first_then_low_dose_insulin",
+            "regimen": "**FLUIDOTERAPIA PRIMERO:** reponer volumen con cristaloide isotónico (`500–1.000 mL/h` inicial ajustado a hemodinámica/corazón) para reducir osmolaridad gradualmente (`3–8 mOsm/kg/h`). Iniciar **insulina regular IV a dosis baja (`0,05 UI/kg/h`)** SOLO una vez verificada `K+ >= 3,5 mmol/L` y cuando la glucemia deje de descender con fluidos solos (o `0,1 UI/kg/h` si existe fenotipo mixto CAD+SHH). Añadir dextrosa al alcanzar `250–300 mg/dL` manteniendo glucemia `200–250 mg/dL` hasta resolución de hiperosmolaridad (`< 300 mOsm/kg`)."
+          },
+          {
+            "drug": "vte_prophylaxis_hhs",
+            "regimen": "Alto riesgo trombótico en SHH: valorar tromboprofilaxis farmacológica (HBPM ajustada a `cockcroft-gault`) durante el ingreso si no hay contraindicación hemorrágica."
+          }
+        ]
+      }
+    ],
+    "resolution_and_transition_rule_ada2024": {
+      "dka_resolution_criteria": "Beta-hidroxibutirato `< 0,6 mmol/L` Y pH venoso `>= 7,3` o bicarbonato `>= 18 mmol/L` (idealmente glucemia `< 200 mg/dL`).",
+      "hhs_resolution_criteria": "Osmolaridad efectiva `< 300 mOsm/kg`, glucemia `< 250 mg/dL`, diuresis `>= 0,5 mL/kg/h` y recuperación del estado mental basal.",
+      "mandatory_sc_overlap_guard": "**SOLAPAMIENTO OBLIGATORIO:** administrar insulina basal SC **`2–4 horas` ANTES de suspender la bomba de insulina IV** (ADA Standards of Care 2026 §16, que sustituye el solapamiento general de 1–2 horas; verificar el producto y la hora de administración documentada) para prevenir rebote cetoacidótico."
+    }
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-05-DKA-INSULIN-HYPOKALEMIA-HARD-STOP",
+        "resolution": "Si `K+ < 3,5 mmol/L` -> BLOQUEO DURO de inicio/continuación de insulina IV hasta reposición de potasio `>= 3,5 mmol/L`."
+      },
+      {
+        "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+        "resolution": "Si la crisis hiperglucémica está desencadenada por sepsis/infección grave -> dosis de carga antibiótica IV sin demora."
+      },
+      {
+        "id": "CONF-16-SSTI-CELLULITIS-PLUS-DIABETES-DKA-OR-FLUCLOX",
+        "resolution": "Cribado de cetonemia/CAD en infecciones cutáneas con hiperglucemia severa."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-KCL-CONCENTRATE-HIGH-ALERT-NEVER-UNDILUTED",
+        "resolution": "KCl concentrado (`2 mEq/mL = 15 %`, `CIMA 72540/60354`) prohibido en bolo o sin diluir; periférica `<= 40 mEq/L` (= `40 mmol/L`) y `<= 10–20 mEq/h` (= `10–20 mmol/h`); `> 20 mEq/h` (= `20 mmol/h`) requiere vía central/alto flujo + ECG continuo."
+      },
+      {
+        "id": "ALR-SGLT2I-EUGLYCEMIC-DKA-AND-INSULIN-VIAL-ONLY",
+        "resolution": "iSGLT2 puede causar CAD con glucemia `< 250 mg/dL` (añadir dextrosa precoz + insulina IV y suspender iSGLT2); insulina IV EXCLUSIVAMENTE desde vial `100 UI/mL` (nunca FlexPen ni U-500)."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Glucemia capilar horaria; electrolitos (`K+`, `Na+`, `Cl-`, `HCO3-`), pH venoso, beta-hidroxibutirato y `effective-osmolality` cada **`2–4 horas`**; ECG continuo si hipo/hiperpotasemia o KCl rápido; balance hídrico y estado neurológico estricto."
+    ],
+    "reassessment": [
+      "Si glucemia no desciende `50–70 mg/dL/h` (o beta-hidroxibutirato `< 0,5 mmol/L/h`) en CAD: comprobar permeabilidad de vía/bomba e hidratación antes de incrementar insulina; vigilar edema cerebral en jóvenes o caídas bruscas de osmolaridad en SHH."
+    ],
+    "disposition": {
+      "primary_destination": "Ingreso hospitalario monitorizado (Endocrinología / Medicina Interna / Semicríticos) o **UCI** en CAD grave (`pH < 7,0`, `HCO3 < 10`, alteración mental, shock, hipopotasemia grave `< 3,0`) o SHH con alteración del nivel de consciencia / inestabilidad.",
+      "home_discharge": "NO aplicable alta directa de Urgencias en CAD moderada-grave ni en SHH (prohibido promover bombas IV de insulina o KCl a domicilio — A14).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_METABOLIC_MONITORING_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias NO aplicable en CAD moderada-grave ni en SHH. Destino obligatorio: ingreso monitorizado o UCI hasta resolución metabólica completa y transición segura a insulina subcutánea con solapamiento de 2–4 horas (ADA 2026 §16) (prohibido promover bombas IV a domicilio — A14).",
+    "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: pauta subcutánea basal-bolo conciliada, retirada documentada de iSGLT2 si desencadenó CAD euglucémica y suministro de tiras de cetonemia/glucemia.",
+      "cuidados_y_recomendaciones": "Al alta hospitalaria posterior: plan escrito de «días de enfermedad» (sick-day rules: nunca suspender la insulina basal aunque coma menos, medir glucemia y cetonas cada 2–4 h e hidratarse).",
+      "seguimiento": "Revisión precoz en **1–2 semanas** con Endocrinología / Atención Primaria (pico de reingresos en las primeras 2 semanas — ADA 2024).",
+      "signos_de_alarma": "Vómitos persistentes con incapacidad para beber, cetonas elevadas (`>= 1,5 mmol/L` en sangre o moderadas-altas en orina), respiración rápida profunda, dolor abdominal o somnolencia/confusión.",
+      "criterios_de_reconsulta": "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante vómitos incoercibles, cetosis progresiva o alteración del nivel de consciencia."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "DKA-POS-01",
+      "type": "positive_moderate_dka_k_safe",
+      "input": {
+        "glucose_mg_dl": 410,
+        "bhb_mmol_l": 4.8,
+        "ph": 7.18,
+        "hco3": 12,
+        "potassium_mmol_l": 4.3,
+        "weight_kg": 70
+      },
+      "expected": "Cristaloide isotónico 500–1000 mL/h + Actrapid IV 0,1 UI/kg/h (= 7 UI/h) + añadir KCl 20–30 mEq/L (= 20–30 mmol/L) en fluidos; añadir dextrosa al llegar a <250 mg/dL."
+    },
+    {
+      "case_id": "DKA-POS-02",
+      "type": "positive_pure_hhs_fluid_first",
+      "input": {
+        "glucose_mg_dl": 820,
+        "effective_osm_mosm_kg": 334,
+        "bhb_mmol_l": 0.9,
+        "ph": 7.36,
+        "potassium_mmol_l": 4.5,
+        "weight_kg": 80
+      },
+      "expected": "SHH puro: fluidoterapia isotónica primero; iniciar insulina IV a dosis baja `0,05 UI/kg/h` (= 4 UI/h) una vez estabilizada la caída inicial con fluidos + tromboprofilaxis."
+    },
+    {
+      "case_id": "DKA-NEG-01",
+      "type": "negative_conf05_hypokalemia_hard_stop",
+      "input": {
+        "glucose_mg_dl": 460,
+        "bhb_mmol_l": 5.2,
+        "ph": 7.12,
+        "potassium_mmol_l": 3.1,
+        "proposed_action": "start_iv_insulin"
+      },
+      "expected": "BLOQUEO DURO `CONF-05`: `K+ < 3,5 mmol/L` -> STOP insulina IV; reponer KCl diluido con monitorización ECG hasta `K+ >= 3,5 mmol/L`."
+    },
+    {
+      "case_id": "DKA-NEG-02",
+      "type": "negative_kcl_undiluted_iv_push",
+      "input": {
+        "potassium_mmol_l": 2.9,
+        "proposed_action": "kcl_15pct_iv_bolus_undiluted"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-KCL-CONCENTRATE-HIGH-ALERT-NEVER-UNDILUTED`: prohibida inyección directa sin diluir."
+    },
+    {
+      "case_id": "DKA-NEG-03",
+      "type": "negative_flexpen_for_iv_or_stop_iv_without_overlap",
+      "input": {
+        "proposed_product": "Actrapid_FlexPen_IV",
+        "sc_basal_overlap_hours": 0
+      },
+      "expected": "BLOQUEO CRÍTICO: usar exclusivamente VIAL `100 UI/mL` para IV y exigir solapamiento SC `2–4 h` antes de retirar bomba IV."
+    },
+    {
+      "case_id": "DKA-BND-01",
+      "type": "boundary_euglycemic_dka_sglt2i",
+      "input": {
+        "on_sglt2i": true,
+        "glucose_mg_dl": 188,
+        "bhb_mmol_l": 4.4,
+        "ph": 7.21,
+        "hco3": 14,
+        "potassium_mmol_l": 4.1
+      },
+      "expected": "Reconoce CAD euglucémica (ADA 2024: historia DM + BHB >=3 + pH <7,3): suspende iSGLT2, inicia insulina IV + suero glucosado desde el inicio."
+    },
+    {
+      "case_id": "DKA-INTL-01",
+      "type": "boundary_us_u100_vs_u500_and_pt_kcl_guard",
+      "input": {
+        "selected_jurisdiction": "PT",
+        "proposed_drug": "kcl_concentrate_pt"
+      },
+      "expected": "En PT conserva `Actrapid` EMA para insulina IV pero mantiene `kcl_concentrate_pt` en `unverified_national_product_ids` sin extrapolar `CIMA 72540` ES."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDF RCM directo en Infomed PT para cloruro de potasio concentrado antes de vincular product_id comercial PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Reposición inicial de potasio con K+ < 3,5 mmol/L e insulina en CAD/SHH",
+        "positions": {
+          "US_ADA_EASD_2024": "Si K+ < 3,5 mmol/L iniciar reposición a 10 mmol/h y diferir insulina hasta K+ > 3,5 mmol/L; objetivo 4–5 mmol/L; reposición habitual 20–30 mmol/L de fluido (Umpierrez et al., Diabetes Care 2024;47:1257-1275, doi:10.2337/dci24-0032, §Potassium).",
+          "UK_JBDS_IP_2023": "Insulina a tasa fija 0,1 UI/kg/h (sin bolo) tras confirmar K+ >= 3,5 mmol/L; si K+ < 3,5 mmol/L diferir insulina y escalar a UCI/vía central para reposición vigilada con ECG continuo (JBDS-IP DKA Guideline rev. 2023, https://abcd.care/jbds-ip).",
+          "EU_EASD_2024": "Coautoría europea del consenso 2024 (Diabetologia 2024, doi:10.1007/s00125-024-06183-8): misma tasa de inicio 10 mmol/h y criterios diagnósticos unificados de CAD/SHH."
+        },
+        "evidence_based_resolution": "Adoptar inicio en 10 mmol/h (= 10 mEq/h) con bloqueo duro de insulina si K+ < 3,5 mmol/L (`CONF-05`); sin fijar una cifra máxima: cualquier escalada superior queda a criterio médico, por vía central y con ECG continuo (decisión del propietario DEC-ADULT-DKA-K-ESCALATION-01, 1/12/2026)."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Núcleo unificado ADA/EASD/JBDS 2024; presentaciones de insulina IV (`Actrapid` EU vs `Humulin R/Novolin R U-100` US) y KCl concentrado se rigen estrictamente por el adaptador nacional."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA + EMA centralizado)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Actrapid `100 UI/mL` vial 10 mL (`EMA EU/1/02/230`, `CIMA 02230003`: SOLO vial para IV; nunca FlexPen; diferenciar `100 UI/mL` vs `40 UI/mL`)",
+        "Cloruro de potasio `2 mEq/mL (15 %)` concentrado (`CIMA 72540` Serraclinics rev. `06/12/2024`, `CIMA 60354` Braun, `CIMA 61371` Meinsol: ALTO RIESGO, nunca sin diluir; diluir `20–40 mmol/L` (= `20–40 mEq/L`), periférica `<= 10–20 mmol/h` (= `10–20 mEq/h`), central + ECG si superior)"
+      ],
+      "extrapolation_guard": "No extrapolar CIMA ES (`72540/60354`) a PT ni `Humulin R U-500` US a ES."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed + EMA centralizado)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_KCL_GUARD",
+      "verified_products": [
+        "Actrapid `100 UI/mL` vial 10 mL (`EMA EU/1/02/230`, centralizado válido en PT: SOLO vial para IV; nunca FlexPen)"
+      ],
+      "unverified_national_product_ids": "Especialidades comerciales nacionales PT de cloruro de potasio concentrado permanecen sin product_id/RCM cerrado comprobado en Infomed (`not_evaluable` a nivel comercial PT; la guarda universal de alto riesgo de KCl diluido permanece activa).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`72540/60354`) ni FDA US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA Purple Book / ADA 2024)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Humulin R U-100 (`BLA 018780`, `100 units/mL`) & Novolin R U-100 (`BLA 019938`, `100 units/mL`) — NEVER confuse with Humulin R U-500!",
+        "Potassium Chloride for Injection Concentrate / premixed IV bags (ISMP High-Alert: never undiluted IV push; peripheral <= 40 mEq/L, <= 10–20 mEq/h)"
+      ],
+      "extrapolation_guard": "No extrapolar presentaciones premezcladas US a ES/PT ni `Actrapid` EMA a US."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (JBDS-IP 2022/2023 — consulta de referencia)",
+      "notes": "FRIII `0,1 units/kg/h` en CAD continuando insulina basal habitual; `0,05 units/kg/h` en SHH solo si glucosa cae `< 5 mmol/L/h` tras fluidos."
+    }
+  },
+  "runtime_allowed": false,
+  "claude_code_revision": {
+    "authored_by": "Claude Code (owner-authorised 2026-12-01); NOT a Gemini delivery and not in any Gemini registry",
+    "base_file": "profile_admission_ready_tx_dka_hhs_adult_v2.json",
+    "base_sha256": "143dcb9e4a201b462ad39809e304ce8e47ec2af369c2a3c86205b2350ecde143",
+    "decisions_applied": [
+      "DEC-ADULT-DKA-K-ESCALATION-01 (SÍ, 1/12/2026)",
+      "INSTR-K-MEQ-EQUIVALENCE-01",
+      "Actualización de edición de guía: solapamiento SC 2–4 h (módulo canónico diabetic-ketoacidosis-hhs, ADA 2026 §16)"
+    ],
+    "evidence": [
+      "Umpierrez GE et al., Diabetes Care 2024;47(8):1257-1275, doi:10.2337/dci24-0032, sección Potassium: 10 mmol/h de inicio, no techo universal",
+      "Módulo canónico diabetic-ketoacidosis-hhs (clinical/modules/renal-metabolic.md): solapamiento SC 2–4 h antes de suspender la insulina IV (ADA 2026 §16)"
+    ],
+    "changes": [
+      "Retirado el escalón numérico de potasio superior a la tasa de inicio (la cifra de 40 mmol/h y el rango 20–40 mEq/h); el perfil no fija máximo.",
+      "Añadida la equivalencia mmol/mEq del potasio (1 mmol = 1 mEq) en tasas y concentraciones.",
+      "Solapamiento de insulina basal SC 1–2 h → 2–4 h."
+    ],
+    "review_status": "Revisión técnica y de coherencia por Claude Code; no es validación clínica independiente humana.",
+    "runtime_allowed": false
+  }
+}

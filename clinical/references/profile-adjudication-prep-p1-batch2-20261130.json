@@ -52,10 +52,10 @@
     },
     {
       "profile_id": "tx-status-epilepticus-adult-pediatric",
-      "file": "profile_admission_ready_tx_status_epilepticus_adult_pediatric_v2.json",
-      "sha256": "04ecbbdc10acf498d4080f63c280abaad027235426aacb0d1264d5580dced2d4",
-      "bytes": 21491,
-      "profile_version_declared": "v2",
+      "file": "profile_admission_ready_tx_status_epilepticus_adult_pediatric_v3_claude.json",
+      "sha256": "0a57551a89910c029ef9443786cd2dad7d1502b8090ab07f4f01fed169db9bd7",
+      "bytes": 23278,
+      "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -67,7 +67,8 @@
         "news2",
         "pews",
         "qtc-fridericia"
-      ]
+      ],
+      "claude_code_revision": true
     },
     {
       "profile_id": "tx-acute-bacterial-meningitis-adult",

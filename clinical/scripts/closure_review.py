@@ -20,8 +20,10 @@ def _json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-# Registry v11 reissued the discharge matrix (v2, sha256 8526e618…cccf) with the five P0 pointers updated; the temporary v9 exception is closed.
-STALE_MATRIX_POINTERS_V9 = frozenset()
+# Registry v11 reissued the discharge matrix (v2, sha256 8526e618…cccf) with the five P0 pointers updated. The Claude Code revision of tx-cap-adult
+# (v6_claude, 2026-12-01) only moves one stability field; the discharge payload is unchanged but the Gemini matrix still points to v5, so exactly
+# this pointer is tolerated until Gemini reissues the matrix.
+STALE_MATRIX_POINTERS_V9 = frozenset({"tx-cap-adult"})
 
 
 def unexpected_matrix_problems(report):

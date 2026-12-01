@@ -190,7 +190,8 @@ def detect_defects(profile):
     if pid == "tx-stemi-acute-phase-adult":
         if any("Wellens" in str(item) and re.search(r"OMI|reperfus", str(item)) and not re.search(r"Wellens[^.;]{0,60}\bNO es un equivalente", str(item)) for item in profile.get("required_inputs", [])):
             found.append("WELLENS_GROUPED_WITH_REPERFUSION_EQUIVALENTS")
-    if pid == "tx-cap-adult" and re.search(r'"oral_intake_maintained":\s*true', blob):
+    thresholds = profile.get("treatment_and_pharmacological_preparation", {}).get("duration_and_clinical_stability_rule", {}).get("verified_stability_thresholds", {})
+    if pid == "tx-cap-adult" and "oral_intake_maintained" in thresholds:
         # The repository evaluator has no oral-intake criterion (ATS 2025 as read in the open summary); the primary Table 6 was not read by
         # either side, so the criterion stays an unresolved discrepancy rather than an adopted rule.
         found.append("CAP_ORAL_INTAKE_CRITERION_UNVERIFIED (el perfil la lista bajo ATS 2025 Tabla 6; el evaluador del repositorio no la usa; tabla primaria no leída)")
@@ -283,7 +284,7 @@ CANDIDATE_FILES_V6 = tuple(
         "tx-renal-colic-and-uti-adult": "profile_admission_ready_tx_renal_colic_uti_adult_v6.json",
         "tx-syncope-ed-adult": "profile_admission_ready_tx_syncope_ed_adult_v4.json",
         # Gemini registry v9 reissue (31 profiles, manifest old_sha256 -> new_sha256); earlier versions stay in the repository.
-        "tx-cap-adult": "profile_admission_ready_tx_cap_adult_v5.json",
+        "tx-cap-adult": "profile_admission_ready_tx_cap_adult_v6_claude.json",  # Claude Code revision of 2026-12-01 (owner-authorised); the Gemini v5 stays as history
         "tx-copd-exacerbation-adult": "profile_admission_ready_tx_copd_exacerbation_adult_v3.json",
         "tx-stemi-acute-phase-adult": "profile_admission_ready_tx_stemi_adult_v5.json",
     }.get(profile_id, filename)) for profile_id, filename in CANDIDATE_FILES_V5

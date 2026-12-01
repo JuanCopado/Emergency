@@ -1,0 +1,91 @@
+{
+  "schema": "emergency.claude-code-profile-revisions.v1",
+  "recorded_on": "2026-12-01",
+  "authority": "Owner authorisation of 2026-12-01 («Si Claude Code»): Claude Code prepares corrected profile versions.",
+  "provenance": "Claude Code revisions; NOT Gemini deliveries; none is registered in any Gemini registry. Each keeps the Gemini file it was derived from (base_file/base_sha256).",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "review_status": "Technical and coherence review only; not independent human clinical validation.",
+  "not_done": [
+    "Guideline-edition updates of v11 (SSC 2026, ESGE/Baveno VIII, ipratropio/GOLD, PAS/PAM, febrile infant): need row-by-row alignment of six profiles and were not attempted here.",
+    "Full-text locator (section and grade) of the 2026 thyroid storm consensus; 200 mg/24 h infusion and the thionamide/ALT criterion are not incorporated."
+  ],
+  "revisions": [
+    {
+      "profile_id": "tx-dka-hhs-adult",
+      "tier": "P1-lote1",
+      "dir": "profile-candidates-p1-batch1",
+      "file": "profile_admission_ready_tx_dka_hhs_adult_v3_claude.json",
+      "version": "v3",
+      "sha256": "2b0eb5835a48205b94be8022b08ab174c26e2e4c70cce11bfc9d11e3467f1d08",
+      "bytes": 24587,
+      "base_file": "profile_admission_ready_tx_dka_hhs_adult_v2.json",
+      "base_sha256": "143dcb9e4a201b462ad39809e304ce8e47ec2af369c2a3c86205b2350ecde143",
+      "decisions_applied": [
+        "DEC-ADULT-DKA-K-ESCALATION-01 (SÍ, 1/12/2026)",
+        "INSTR-K-MEQ-EQUIVALENCE-01",
+        "Actualización de edición de guía: solapamiento SC 2–4 h (módulo canónico diabetic-ketoacidosis-hhs, ADA 2026 §16)"
+      ]
+    },
+    {
+      "profile_id": "tx-status-epilepticus-adult-pediatric",
+      "tier": "P1-lote2",
+      "dir": "profile-candidates-p1-batch2",
+      "file": "profile_admission_ready_tx_status_epilepticus_adult_pediatric_v3_claude.json",
+      "version": "v3",
+      "sha256": "0a57551a89910c029ef9443786cd2dad7d1502b8090ab07f4f01fed169db9bd7",
+      "bytes": 23278,
+      "base_file": "profile_admission_ready_tx_status_epilepticus_adult_pediatric_v2.json",
+      "base_sha256": "04ecbbdc10acf498d4080f63c280abaad027235426aacb0d1264d5580dced2d4",
+      "decisions_applied": [
+        "Aceptación del propietario 16/11/2026: fenitoína adulta 20 mg/kg IV, máximo 2 g",
+        "DEC-PED-SE-PROTOCOL-01 (SÍ, HSE 2025, 30/11/2026)"
+      ]
+    },
+    {
+      "profile_id": "tx-thyroid-storm-and-myxedema-coma-adult",
+      "tier": "P1-lote5",
+      "dir": "profile-candidates-p1-batch5",
+      "file": "profile_admission_ready_tx_thyroid_storm_and_myxedema_coma_adult_v3_claude.json",
+      "version": "v3",
+      "sha256": "bc48484398348c7e0d691ca27bfb04f6e9ebb67be5c1b4bbcb83209df590875b",
+      "bytes": 22388,
+      "base_file": "profile_admission_ready_tx_thyroid_storm_and_myxedema_coma_adult_v2.json",
+      "base_sha256": "d667e41e460ec45ea27deaf050791eb9870932f348ee7ad062783d05e444729c",
+      "decisions_applied": [
+        "DEC-V11-THYROID-STEROID-01 (SÍ, 1/12/2026)"
+      ]
+    },
+    {
+      "profile_id": "tx-pediatric-critical-status-epilepticus-dka-and-intussusception",
+      "tier": "P1-lote10",
+      "dir": "profile-candidates-p1-batch10",
+      "file": "profile_admission_ready_tx_pediatric_critical_status_epilepticus_dka_and_intussusception_v3_claude.json",
+      "version": "v3",
+      "sha256": "36c3fdec46e91688422a2e02a4a2a3591d1b54fa3deccea678cb4bd5eeceaad1",
+      "bytes": 27254,
+      "base_file": "profile_admission_ready_tx_pediatric_critical_status_epilepticus_dka_and_intussusception_v2.json",
+      "base_sha256": "f51425f38059cedbc82d2cd52a81bfe155b6eaebaba00357dd1abfbf4795ec83",
+      "decisions_applied": [
+        "DEC-PED-SE-PROTOCOL-01 (SÍ, HSE 2025, 30/11/2026)",
+        "DEC-PED-DKA-PROTOCOL-01 (SÍ, RCH 2025, 30/11/2026)",
+        "INSTR-K-MEQ-EQUIVALENCE-01"
+      ]
+    },
+    {
+      "profile_id": "tx-cap-adult",
+      "tier": "P0",
+      "dir": "profile-candidates-v5",
+      "file": "profile_admission_ready_tx_cap_adult_v6_claude.json",
+      "version": "v6",
+      "sha256": "5fab5474719c2089edf7d74e51f331e3cdd23d0c410275dd04ffab7ba66e2f1f",
+      "bytes": 39850,
+      "base_file": "profile_admission_ready_tx_cap_adult_v5.json",
+      "base_sha256": "6be52372aee3ab439a0bd6a614d9b398e160c1025920068f62c9f0be6b3fd904",
+      "decisions_applied": [
+        "Cierre estructural de CAP_ORAL_INTAKE_CRITERION_UNVERIFIED (verificación primaria de ATS 2025 Table 6: la ingesta oral no es una fila propia)"
+      ]
+    }
+  ]
+}

@@ -64,10 +64,10 @@
     },
     {
       "profile_id": "tx-dka-hhs-adult",
-      "file": "profile_admission_ready_tx_dka_hhs_adult_v2.json",
-      "sha256": "143dcb9e4a201b462ad39809e304ce8e47ec2af369c2a3c86205b2350ecde143",
-      "bytes": 22663,
-      "profile_version_declared": "v2",
+      "file": "profile_admission_ready_tx_dka_hhs_adult_v3_claude.json",
+      "sha256": "2b0eb5835a48205b94be8022b08ab174c26e2e4c70cce11bfc9d11e3467f1d08",
+      "bytes": 24587,
+      "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -82,7 +82,8 @@
         "effective-osmolality",
         "free-water-deficit",
         "winter-pco2"
-      ]
+      ],
+      "claude_code_revision": true
     }
   ],
   "new_material_owner_decision_flagged": [

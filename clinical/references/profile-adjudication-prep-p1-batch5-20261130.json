@@ -47,10 +47,10 @@
     },
     {
       "profile_id": "tx-thyroid-storm-and-myxedema-coma-adult",
-      "file": "profile_admission_ready_tx_thyroid_storm_and_myxedema_coma_adult_v2.json",
-      "sha256": "d667e41e460ec45ea27deaf050791eb9870932f348ee7ad062783d05e444729c",
-      "bytes": 19432,
-      "profile_version_declared": "v2",
+      "file": "profile_admission_ready_tx_thyroid_storm_and_myxedema_coma_adult_v3_claude.json",
+      "sha256": "bc48484398348c7e0d691ca27bfb04f6e9ebb67be5c1b4bbcb83209df590875b",
+      "bytes": 22388,
+      "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -59,7 +59,8 @@
       "canonical_calculators_verified": [
         "map",
         "news2"
-      ]
+      ],
+      "claude_code_revision": true
     },
     {
       "profile_id": "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis",

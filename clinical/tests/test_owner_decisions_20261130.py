@@ -224,7 +224,7 @@ class LatestCandidatesV6(unittest.TestCase):
         self.assertNotIn("WELLENS_GROUPED_WITH_REPERFUSION_EQUIVALENTS", blockers["tx-stemi-acute-phase-adult"])
         self.assertNotIn("PE_RIVAROXABAN_MISSED_DOSE_ABSENT_FROM_DISCHARGE", blockers["tx-pulmonary-embolism-dvt-adult"])
         self.assertNotIn("PE_AHA_ACC_SUBCATEGORY_CLAIM_UNVERIFIED", blockers["tx-pulmonary-embolism-dvt-adult"])  # removed in the Gemini closure
-        self.assertIn("CAP_ORAL_INTAKE_CRITERION_UNVERIFIED", blockers["tx-cap-adult"])
+        self.assertNotIn("CAP_ORAL_INTAKE_CRITERION_UNVERIFIED", blockers["tx-cap-adult"])  # structural fix in the Claude Code revision v6
         self.assertEqual(REPORT6["tx-renal-colic-and-uti-adult"]["material_blockers"], [readiness.UNIVERSAL_BLOCKER])
         self.assertEqual(REPORT6["tx-ssti-cellulitis-abscess-adult"]["material_blockers"], [readiness.UNIVERSAL_BLOCKER])
 
@@ -237,7 +237,7 @@ class LatestCandidatesV6(unittest.TestCase):
     def test_older_directories_are_untouched(self):
         self.assertEqual(len(list(readiness.CANDIDATES.glob("*.json"))), 6)
         self.assertEqual(len(list(readiness.CANDIDATES_V4.glob("profile_admission_ready_*.json"))), 11)
-        self.assertEqual(len(list(readiness.CANDIDATES_V5.glob("profile_admission_ready_*.json"))), 20)  # 15 + the five P0 versions reissued in registry v9; earlier versions stay
+        self.assertEqual(len(list(readiness.CANDIDATES_V5.glob("profile_admission_ready_*.json"))), 21)  # 15 + five P0 versions reissued in registry v9 + the Claude Code cap v6; earlier versions stay
 
 
 class ClosureV5AndMatrix(unittest.TestCase):

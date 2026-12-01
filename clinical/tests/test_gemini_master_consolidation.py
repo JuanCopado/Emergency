@@ -45,15 +45,21 @@ class MasterConsolidation(unittest.TestCase):
         self.assertEqual(idx["release_status"], "NO_GO_CLINICAL_RELEASE")
 
     def test_one_canonical_file_per_profile_and_older_versions_kept_only_as_history(self):
-        import collections
+        # Single integration reference: each P1 batch prep file names exactly one current file per profile id (it exists and keeps its hash);
+        # superseded versions, Gemini's included, stay in the directories only as history. P0: the readiness module points to the current file.
+        import hashlib
         import sys
         sys.path.insert(0, str(ROOT / "clinical/scripts"))
         import profile_integration_readiness as readiness
-        seen = collections.Counter()
-        for path in sorted((ROOT / "clinical/references").glob("profile-candidates-p1-batch*/profile_admission_ready_*.json")):
-            seen[json.loads(path.read_text("utf-8"))["profile_id"]] += 1
+        seen = []
+        for batch in range(1, 11):
+            prep = json.loads((ROOT / f"clinical/references/profile-adjudication-prep-p1-batch{batch}-20261130.json").read_text("utf-8"))
+            for entry in prep["profiles"]:
+                raw = (ROOT / f"clinical/references/profile-candidates-p1-batch{batch}" / entry["file"]).read_bytes()
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), entry["sha256"], entry["file"])
+                seen.append(entry["profile_id"])
         self.assertEqual(len(seen), 40)
-        self.assertEqual([pid for pid, n in seen.items() if n != 1], [])
+        self.assertEqual(len(set(seen)), 40)
         for profile_id, filename in readiness.CANDIDATE_FILES_V6:  # the 11 P0: the current file exists and declares its own id
             data = json.loads((readiness.CANDIDATES_V5 / filename).read_text("utf-8"))
             self.assertEqual(data["profile_id"], profile_id)
