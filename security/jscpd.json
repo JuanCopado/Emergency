@@ -1,0 +1,28 @@
+{
+  "format": [
+    "typescript",
+    "tsx",
+    "javascript",
+    "python"
+  ],
+  "minLines": 10,
+  "minTokens": 100,
+  "ignore": [
+    "**/node_modules/**",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/*.node-test.mjs",
+    "app/scripts/check-*.mjs",
+    "app/src/test/**",
+    "**/dist/**",
+    "**/__pycache__/**",
+    "clinical/tests/**",
+    "security/tests/**",
+    "tools/interop-local/test_*.py"
+  ],
+  "reporters": [
+    "json"
+  ],
+  "silent": true,
+  "gitignore": false
+}
