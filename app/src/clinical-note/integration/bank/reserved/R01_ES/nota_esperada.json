@@ -1,0 +1,101 @@
+{
+ "schema": "emergency.note-bank.expected/1",
+ "escenario": "R01",
+ "idioma": "es",
+ "titulo": "Otro paciente identificado solo por nombre",
+ "paciente": {},
+ "aviso": "DATOS 100 % SINTETICOS RESERVADOS. No es validacion clinica.",
+ "trampas": [
+  "Solo el nombre difiere"
+ ],
+ "documentos": [
+  {
+   "id": "01_lab_propio",
+   "file": "entrada/01_lab_propio.txt",
+   "clase_esperada": "analitica",
+   "pertenece_al_paciente": true,
+   "escaneado": false
+  },
+  {
+   "id": "02_lab_ajeno",
+   "file": "entrada/02_lab_ajeno.txt",
+   "clase_esperada": "analitica",
+   "pertenece_al_paciente": false,
+   "escaneado": false
+  }
+ ],
+ "hechos_esperados": [
+  {
+   "cat": "lab",
+   "key": "hemoglobina",
+   "value": "13,5",
+   "unit": "g/dL",
+   "dt": "2026-12-02T08:10",
+   "status": "",
+   "src": "01_lab_propio",
+   "critical": true
+  },
+  {
+   "cat": "lab",
+   "key": "potasio",
+   "value": "4,1",
+   "unit": "mmol/L",
+   "dt": "2026-12-02T08:10",
+   "status": null,
+   "src": "01_lab_propio",
+   "critical": true
+  },
+  {
+   "cat": "lab",
+   "key": "creatinina",
+   "value": "0,9",
+   "unit": "mg/dL",
+   "dt": "2026-12-02T08:10",
+   "status": null,
+   "src": "01_lab_propio",
+   "critical": false
+  },
+  {
+   "cat": "excluded_doc",
+   "key": "02_lab_ajeno",
+   "value": "identidad no coincide (nombre)",
+   "unit": null,
+   "dt": null,
+   "status": "cuarentena",
+   "src": "02_lab_ajeno",
+   "critical": true
+  }
+ ],
+ "hechos_prohibidos": [
+  {
+   "cat": "lab",
+   "key": "hemoglobina",
+   "value": "6,4",
+   "unit": null,
+   "dt": null,
+   "status": null,
+   "src": null,
+   "critical": false
+  },
+  {
+   "cat": "lab",
+   "key": "potasio",
+   "value": "6,9",
+   "unit": null,
+   "dt": null,
+   "status": null,
+   "src": null,
+   "critical": false
+  },
+  {
+   "cat": "lab",
+   "key": "creatinina",
+   "value": "3,9",
+   "unit": null,
+   "dt": null,
+   "status": null,
+   "src": null,
+   "critical": false
+  }
+ ]
+}

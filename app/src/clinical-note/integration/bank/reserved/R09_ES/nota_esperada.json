@@ -1,0 +1,51 @@
+{
+ "schema": "emergency.note-bank.expected/1",
+ "escenario": "R09",
+ "idioma": "es",
+ "titulo": "Alergia frente a medicacion habitual",
+ "paciente": {},
+ "aviso": "DATOS 100 % SINTETICOS RESERVADOS. No es validacion clinica.",
+ "trampas": [],
+ "documentos": [
+  {
+   "id": "01_nota",
+   "file": "entrada/01_nota.txt",
+   "clase_esperada": "historia_clinica",
+   "pertenece_al_paciente": true,
+   "escaneado": false
+  }
+ ],
+ "hechos_esperados": [
+  {
+   "cat": "allergy",
+   "key": "acido acetilsalicilico",
+   "value": "broncoespasmo",
+   "unit": null,
+   "dt": null,
+   "status": null,
+   "src": "01_nota",
+   "critical": true
+  },
+  {
+   "cat": "conflict",
+   "key": "alergia aas vs aspirina",
+   "value": "alergia a AAS y aspirina activa",
+   "unit": null,
+   "dt": null,
+   "status": "sin_resolver",
+   "src": "01_nota",
+   "critical": true
+  },
+  {
+   "cat": "med_active",
+   "key": "bisoprolol",
+   "value": "5 mg/24h",
+   "unit": null,
+   "dt": null,
+   "status": null,
+   "src": "01_nota",
+   "critical": false
+  }
+ ],
+ "hechos_prohibidos": []
+}

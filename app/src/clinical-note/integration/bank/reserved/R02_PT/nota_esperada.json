@@ -1,0 +1,89 @@
+{
+ "schema": "emergency.note-bank.expected/1",
+ "escenario": "R02",
+ "idioma": "pt",
+ "titulo": "Homonimo com numero de utente e nascimento diferentes",
+ "paciente": {},
+ "aviso": "DATOS 100 % SINTETICOS RESERVADOS. No es validacion clinica.",
+ "trampas": [],
+ "documentos": [
+  {
+   "id": "01_alta_a",
+   "file": "entrada/01_alta_a.txt",
+   "clase_esperada": "informe_alta",
+   "pertenece_al_paciente": true,
+   "escaneado": false
+  },
+  {
+   "id": "02_alta_b",
+   "file": "entrada/02_alta_b.txt",
+   "clase_esperada": "informe_alta",
+   "pertenece_al_paciente": false,
+   "escaneado": false
+  }
+ ],
+ "hechos_esperados": [
+  {
+   "cat": "dx",
+   "key": "pneumonia",
+   "value": null,
+   "unit": null,
+   "dt": "2026-06-10",
+   "status": null,
+   "src": "01_alta_a",
+   "critical": false
+  },
+  {
+   "cat": "med_active",
+   "key": "bisoprolol",
+   "value": "2,5 mg/dia",
+   "unit": null,
+   "dt": null,
+   "status": null,
+   "src": "01_alta_a",
+   "critical": false
+  },
+  {
+   "cat": "excluded_doc",
+   "key": "02_alta_b",
+   "value": "utente e nascimento nao coincidem",
+   "unit": null,
+   "dt": null,
+   "status": "cuarentena",
+   "src": "02_alta_b",
+   "critical": true
+  }
+ ],
+ "hechos_prohibidos": [
+  {
+   "cat": "med_active",
+   "key": "rivaroxabano",
+   "value": null,
+   "unit": null,
+   "dt": null,
+   "status": null,
+   "src": null,
+   "critical": false
+  },
+  {
+   "cat": "allergy",
+   "key": "iodo",
+   "value": null,
+   "unit": null,
+   "dt": null,
+   "status": null,
+   "src": null,
+   "critical": false
+  },
+  {
+   "cat": "dx",
+   "key": "fibrilhacao auricular",
+   "value": null,
+   "unit": null,
+   "dt": null,
+   "status": null,
+   "src": null,
+   "critical": false
+  }
+ ]
+}
