@@ -47,7 +47,7 @@ export const supportOf = (language: string | null | undefined): EngineSupport =>
 
 const STOPWORDS: Record<string, string[]> = {
   es: ['de', 'la', 'el', 'que', 'y', 'en', 'los', 'con', 'por', 'una', 'para', 'sin', 'del', 'se', 'las', 'refiere', 'paciente'],
-  pt: ['de', 'o', 'a', 'que', 'e', 'do', 'da', 'em', 'os', 'com', 'para', 'uma', 'nao', 'sem', 'ha', 'dos', 'doente', 'utente'],
+  pt: ['de', 'o', 'a', 'que', 'e', 'do', 'da', 'em', 'os', 'com', 'para', 'uma', 'nao', 'sem', 'ha', 'dos', 'doente', 'utente', 'ao', 'no', 'na', 'por', 'dor', 'mantem', 'colheita', 'urgencia', 'consulta'],
   en: ['the', 'of', 'and', 'with', 'for', 'was', 'is', 'patient', 'no', 'in', 'to', 'denies', 'history'],
   fr: ['le', 'la', 'les', 'des', 'et', 'du', 'de', 'un', 'une', 'pour', 'avec', 'sans', 'est', 'patient', 'depuis'],
   de: ['der', 'die', 'das', 'und', 'mit', 'ohne', 'nicht', 'von', 'ist', 'bei', 'patient', 'seit', 'ein'],
@@ -72,3 +72,6 @@ export function detectLanguage(text: string): string | null {
   if (!best || best[1] < 3 || (second && best[1] < second[1] * 1.3)) return null;
   return best[0];
 }
+
+/** A re-issued, corrected version of a report ("corrigido", "corregido", "v2"…), recognised from its own title. */
+export const isCorrectedReissue = (text: string): boolean => /\b(?:corrigid[oa]|corregid[oa]|corrected|reemitid[oa]|rectificad[oa]|retificad[oa]|v2)\b/.test(titleOf(text).replace(/[_-]/g, ' '));

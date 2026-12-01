@@ -91,11 +91,11 @@ export const ANALYTES: readonly Analyte[] = [
   { key: 'plaq', label: 'Plaquetas', names: ['plaquetas', 'plaq', 'plt'],
     units: { '10^3/µl': [1, 2000], '10^9/l': [1, 2000], '/µl': [1000, 2000000] }, display: LEUCO_DISPLAY },
   { key: 'na', label: 'Na', names: ['na', 'sodio'], units: { 'mmol/l': [90, 190], 'meq/l': [90, 190] }, display: { 'mmol/l': 'mmol/L', 'meq/l': 'mEq/L' } },
-  { key: 'k', label: 'K', names: ['k', 'potasio'], units: { 'mmol/l': [1.5, 9], 'meq/l': [1.5, 9] }, display: { 'mmol/l': 'mmol/L', 'meq/l': 'mEq/L' } },
+  { key: 'k', label: 'K', names: ['k', 'potasio', 'potassio'], units: { 'mmol/l': [1.5, 9], 'meq/l': [1.5, 9] }, display: { 'mmol/l': 'mmol/L', 'meq/l': 'mEq/L' } },
   { key: 'cl', label: 'Cl', names: ['cl', 'cloro'], units: { 'mmol/l': [60, 140], 'meq/l': [60, 140] }, display: { 'mmol/l': 'mmol/L', 'meq/l': 'mEq/L' } },
   { key: 'creat', label: 'Creatinina', names: ['creatinina', 'creat', 'cr'], units: { 'mg/dl': [0.1, 25], 'µmol/l': [10, 2000] }, display: { 'mg/dl': 'mg/dL', 'µmol/l': 'µmol/L' } },
-  { key: 'urea', label: 'Urea', names: ['urea'], units: { 'mg/dl': [3, 400], 'mmol/l': [1, 70] }, display: { 'mg/dl': 'mg/dL', 'mmol/l': 'mmol/L' } },
-  { key: 'glu', label: 'Glucosa', names: ['glucosa', 'glucemia', 'glucemia capilar', 'glu'], units: { 'mg/dl': [10, 1500], 'mmol/l': [1, 80] },
+  { key: 'urea', label: 'Urea', names: ['urea', 'ureia'], units: { 'mg/dl': [3, 400], 'mmol/l': [1, 70] }, display: { 'mg/dl': 'mg/dL', 'mmol/l': 'mmol/L' } },
+  { key: 'glu', label: 'Glucosa', names: ['glucosa', 'glucemia', 'glucemia capilar', 'glu', 'glicose', 'glicemia', 'glicemia capilar'], units: { 'mg/dl': [10, 1500], 'mmol/l': [1, 80] },
     display: { 'mg/dl': 'mg/dL', 'mmol/l': 'mmol/L' } },
   { key: 'pcr', label: 'PCR', names: ['pcr', 'proteina c reactiva'], units: { 'mg/l': [0, 600], 'mg/dl': [0, 60] }, display: { 'mg/l': 'mg/L', 'mg/dl': 'mg/dL' } },
   { key: 'pct', label: 'Procalcitonina', names: ['procalcitonina', 'pct'], units: { 'ng/ml': [0, 1000] }, display: { 'ng/ml': 'ng/mL' } },
@@ -124,7 +124,7 @@ export const KNOWN_UNITS: ReadonlySet<string> = new Set(ANALYTES.flatMap(analyte
 
 /** Plausibility limits for vital signs (to ask for a re-read, not to interpret). */
 export const VITAL_RANGES: Record<string, [number, number]> = {
-  hr: [20, 250], rr: [4, 70], spo2: [50, 100], sbp: [40, 300], dbp: [20, 200], temp: [30, 43], gcs: [3, 15],
+  hr: [20, 250], rr: [4, 70], spo2: [50, 100], sbp: [40, 300], dbp: [20, 200], temp: [30, 43], gcs: [3, 15], pr: [60, 400], qrs: [40, 300], qtc: [250, 700],
 };
 
 export const MED_DOSE_UNITS = ['mg', 'g', 'mcg', 'µg', 'ug', 'ui', 'u', 'ml', 'meq', 'mmol', '%'];
@@ -132,5 +132,5 @@ export const MED_DOSE_UNITS = ['mg', 'g', 'mcg', 'µg', 'ug', 'ui', 'u', 'ml', '
 /** Exact synonym groups only. No pharmacological class inference is made. */
 export const DRUG_SYNONYMS: Record<string, string> = {
   aas: 'acido acetilsalicilico', aspirina: 'acido acetilsalicilico', aspirin: 'acido acetilsalicilico', acetilsalicilico: 'acido acetilsalicilico',
-  acetaminofen: 'paracetamol', 'hidroclorotiazida/enalapril': 'enalapril/hidroclorotiazida',
+  acetaminofen: 'paracetamol', sintrom: 'acenocumarol', warfarina: 'varfarina', coumadin: 'varfarina', marevan: 'varfarina', 'hidroclorotiazida/enalapril': 'enalapril/hidroclorotiazida',
 };
