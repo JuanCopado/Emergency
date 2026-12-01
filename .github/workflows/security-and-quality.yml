@@ -410,6 +410,8 @@ jobs:
           python -m pip install --only-binary=:all: --require-hashes -r security/requirements-quality.txt
           npm ci --ignore-scripts --no-audit --no-fund --prefix security/quality-tools
           npm ci --ignore-scripts --no-audit --no-fund --prefix app
+          npm run security:picomatch:apply --prefix app
+          npm run security:picomatch:check --prefix app
       - name: Test the quality gate itself
         run: python3 -m unittest discover -s security/tests -p 'test_quality_gate.py'
       - name: Ruff (Python bugs, security and complexity)
@@ -420,7 +422,10 @@ jobs:
           ruff --version | tee "$RUNNER_TEMP/quality/ruff.version"
           ruff check --config security/ruff.toml --show-files $targets | wc -l > "$RUNNER_TEMP/quality/ruff.files"
           ruff check --config security/ruff.toml --output-format json --exit-zero $targets > "$RUNNER_TEMP/quality/ruff.raw.json"
-          python3 scripts/security/quality_gate.py check ruff --files-analyzed "$(cat "$RUNNER_TEMP/quality/ruff.files")" < "$RUNNER_TEMP/quality/ruff.raw.json" > "$RUNNER_TEMP/quality/ruff.summary.json"
+          status=0
+          python3 scripts/security/quality_gate.py check ruff --files-analyzed "$(cat "$RUNNER_TEMP/quality/ruff.files")" < "$RUNNER_TEMP/quality/ruff.raw.json" > "$RUNNER_TEMP/quality/ruff.summary.json" || status=$?
+          cat "$RUNNER_TEMP/quality/ruff.summary.json"
+          exit "$status"
       - name: ESLint (TypeScript and JavaScript)
         id: eslint
         if: always() && steps.ruff.outcome != 'skipped'
@@ -428,13 +433,19 @@ jobs:
         run: |
           npx eslint --version
           npx eslint -f json src scripts lab-entry vite.config.ts > "$RUNNER_TEMP/quality/eslint.raw.json" || [ "$?" = "1" ]
-          python3 ../scripts/security/quality_gate.py check eslint < "$RUNNER_TEMP/quality/eslint.raw.json" > "$RUNNER_TEMP/quality/eslint.summary.json"
+          status=0
+          python3 ../scripts/security/quality_gate.py check eslint < "$RUNNER_TEMP/quality/eslint.raw.json" > "$RUNNER_TEMP/quality/eslint.summary.json" || status=$?
+          cat "$RUNNER_TEMP/quality/eslint.summary.json"
+          exit "$status"
       - name: jscpd (duplicated blocks)
         id: jscpd
         if: always() && steps.ruff.outcome != 'skipped'
         run: |
           security/quality-tools/node_modules/.bin/jscpd --config security/jscpd.json --output "$RUNNER_TEMP/quality/jscpd" app/src app/scripts clinical/scripts clinical/qa clinical/agents scripts tools/interop-local
-          python3 scripts/security/quality_gate.py check jscpd < "$RUNNER_TEMP/quality/jscpd/jscpd-report.json" > "$RUNNER_TEMP/quality/jscpd.summary.json"
+          status=0
+          python3 scripts/security/quality_gate.py check jscpd < "$RUNNER_TEMP/quality/jscpd/jscpd-report.json" > "$RUNNER_TEMP/quality/jscpd.summary.json" || status=$?
+          cat "$RUNNER_TEMP/quality/jscpd.summary.json"
+          exit "$status"
       - name: Publish metadata only
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -502,7 +513,10 @@ jobs:
           # diff-cover cannot mix XML and lcov in one call: measure each format and combine the totals in the gate.
           diff-cover coverage.xml --compare-branch="${{ steps.base.outputs.ref }}" --format "json:$RUNNER_TEMP/quality/diff-cover.python.json" --fail-under=0 --quiet
           diff-cover app/coverage/lcov.info --compare-branch="${{ steps.base.outputs.ref }}" --format "json:$RUNNER_TEMP/quality/diff-cover.js.json" --fail-under=0 --quiet
-          python3 scripts/security/quality_gate.py diff-coverage "$RUNNER_TEMP/quality/diff-cover.python.json" "$RUNNER_TEMP/quality/diff-cover.js.json" > "$RUNNER_TEMP/quality/diff-coverage.summary.json"
+          status=0
+          python3 scripts/security/quality_gate.py diff-coverage "$RUNNER_TEMP/quality/diff-cover.python.json" "$RUNNER_TEMP/quality/diff-cover.js.json" > "$RUNNER_TEMP/quality/diff-coverage.summary.json" || status=$?
+          cat "$RUNNER_TEMP/quality/diff-coverage.summary.json"
+          exit "$status"
       - name: Record when no comparison base exists
         if: steps.base.outputs.ref == ''
         run: |
