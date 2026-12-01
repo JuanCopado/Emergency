@@ -17,8 +17,8 @@ Two jobs in `.github/workflows/security-and-quality.yml`. Semgrep and Trivy alre
 
 | Control | Tool and version | Rule |
 |---|---|---|
-| Python bugs, security, complexity | Ruff 0.14.10 (`security/ruff.toml`: E9, F, B, S, C901 max 15, PLE, RUF100) | any finding not in the baseline fails; any error-class finding fails |
-| TypeScript and JavaScript | ESLint from `app/` (existing `eslint.config.js`) | any error fails; any new warning fails |
+| Python bugs, security, complexity | Ruff 0.14.10 (`security/ruff.toml`: E9, F, B, S, C901 max 15, PLE, RUF100) on `clinical/scripts`, `clinical/qa`, `clinical/agents`, `scripts`, `tools/interop-local`, `app/scripts` | any finding not in the baseline fails; any error-class finding fails |
+| TypeScript and JavaScript | ESLint from `app/` (existing `eslint.config.js`) on `src`, `scripts`, `lab-entry`, `vite.config.ts` and `app/*.config.js`; `clinical/scripts/*.cjs` with `security/eslint.extra-scope.config.mjs` (same locked ESLint, recommended rules) | any error fails; any new warning fails |
 | Duplicated code | jscpd 4.0.5 (`security/jscpd.json`) | above 3 % or any clone not in the baseline fails |
 | Coverage of changed lines | diff-cover 9.7.2 on the real combined measurements (Linux, Windows, portable) and Vitest lcov | below 80 % fails, combined **and** per language (Python, JavaScript/TypeScript); with no executable new line the incremental result is `NOT_APPLICABLE` (never a pass) and the verdict is the full integrity check of both measurements |
 | Security patterns, dependencies, secrets, IaC | Semgrep and Trivy (existing) | unchanged; one local Semgrep rule added for expression injection in workflow `run:` scripts |

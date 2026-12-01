@@ -32,7 +32,7 @@ PROTECTED = (
     "app/eslint.config.js", "app/vite.config.ts", "scripts/security/quality_gate.py", "scripts/security/combine_measured_coverage.py",
     "scripts/security/report.py", "security/quality-thresholds.json", "security/quality-baseline.json", "security/ruff.toml", "security/jscpd.json",
     "security/requirements-quality.in", "security/requirements-quality.txt", "security/quality-tools/package.json",
-    "security/quality-tools/package-lock.json", "security/rules/security.yml", "security/trivy.yaml",
+    "security/quality-tools/package-lock.json", "security/rules/security.yml", "security/trivy.yaml", "security/eslint.extra-scope.config.mjs",
 )
 
 

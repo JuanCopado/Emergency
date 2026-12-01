@@ -556,7 +556,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/quality"
-          for file in security/quality-thresholds.json security/quality-baseline.json security/ruff.toml security/jscpd.json; do
+          for file in security/quality-thresholds.json security/quality-baseline.json security/ruff.toml security/jscpd.json security/eslint.extra-scope.config.mjs; do
             if [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA:$file" 2>/dev/null; then
               git checkout "$BASE_SHA" -- "$file"
               echo "$file: accepted reference $BASE_SHA"
@@ -567,7 +567,7 @@ jobs:
       - name: Ruff (Python bugs, security and complexity)
         id: ruff
         run: |
-          targets="clinical/scripts clinical/qa clinical/agents scripts tools/interop-local"
+          targets="clinical/scripts clinical/qa clinical/agents scripts tools/interop-local app/scripts"
           ruff --version | tee "$RUNNER_TEMP/quality/ruff.version"
           ruff check --config security/ruff.toml --show-files $targets | wc -l > "$RUNNER_TEMP/quality/ruff.files"
           ruff check --config security/ruff.toml --output-format json --exit-zero $targets > "$RUNNER_TEMP/quality/ruff.raw.json"
@@ -581,7 +581,11 @@ jobs:
         working-directory: app
         run: |
           npx eslint --version
-          npx eslint -f json src scripts lab-entry vite.config.ts > "$RUNNER_TEMP/quality/eslint.raw.json" || [ "$?" = "1" ]
+          npx eslint -f json src scripts lab-entry vite.config.ts eslint.config.js postcss.config.js tailwind.config.js > "$RUNNER_TEMP/quality/eslint.app.json" || [ "$?" = "1" ]
+          # JavaScript outside app/ that SonarCloud analysed (clinical/scripts/*.cjs), with the same locked ESLint; no file matched is an error (exit 2).
+          (cd .. && app/node_modules/.bin/eslint --config security/eslint.extra-scope.config.mjs -f json clinical/scripts) > "$RUNNER_TEMP/quality/eslint.extra.json" || [ "$?" = "1" ]
+          python3 -c 'import json, sys; print(json.dumps(json.load(open(sys.argv[1])) + json.load(open(sys.argv[2]))))' \
+            "$RUNNER_TEMP/quality/eslint.app.json" "$RUNNER_TEMP/quality/eslint.extra.json" > "$RUNNER_TEMP/quality/eslint.raw.json"
           status=0
           python3 ../scripts/security/quality_gate.py check eslint < "$RUNNER_TEMP/quality/eslint.raw.json" > "$RUNNER_TEMP/quality/eslint.summary.json" || status=$?
           cat "$RUNNER_TEMP/quality/eslint.summary.json"
