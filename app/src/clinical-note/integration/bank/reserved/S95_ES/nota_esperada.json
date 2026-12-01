@@ -1,6 +1,6 @@
 {
  "schema": "emergency.note-bank.expected/1",
- "escenario": "R05",
+ "escenario": "S95",
  "idioma": "es",
  "titulo": "Correccion medica de dosis y reimportacion",
  "paciente": {},

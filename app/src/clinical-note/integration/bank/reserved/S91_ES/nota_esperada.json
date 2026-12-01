@@ -1,6 +1,6 @@
 {
  "schema": "emergency.note-bank.expected/1",
- "escenario": "R01",
+ "escenario": "S91",
  "idioma": "es",
  "titulo": "Otro paciente identificado solo por nombre",
  "paciente": {},

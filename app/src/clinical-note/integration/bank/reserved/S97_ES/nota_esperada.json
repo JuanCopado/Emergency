@@ -1,6 +1,6 @@
 {
  "schema": "emergency.note-bank.expected/1",
- "escenario": "R07",
+ "escenario": "S97",
  "idioma": "es",
  "titulo": "Texto libre sin encabezados",
  "paciente": {},

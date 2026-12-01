@@ -1,6 +1,6 @@
 {
  "schema": "emergency.note-bank.expected/1",
- "escenario": "R06",
+ "escenario": "S96",
  "idioma": "pt",
  "titulo": "Discrepancia de dose entre receita e alta com sinonimo",
  "paciente": {},

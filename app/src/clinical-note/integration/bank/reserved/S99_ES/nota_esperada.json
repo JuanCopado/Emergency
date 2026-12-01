@@ -1,6 +1,6 @@
 {
  "schema": "emergency.note-bank.expected/1",
- "escenario": "R09",
+ "escenario": "S99",
  "idioma": "es",
  "titulo": "Alergia frente a medicacion habitual",
  "paciente": {},

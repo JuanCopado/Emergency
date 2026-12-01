@@ -1,6 +1,6 @@
 {
  "schema": "emergency.note-bank.expected/1",
- "escenario": "R02",
+ "escenario": "S92",
  "idioma": "pt",
  "titulo": "Homonimo com numero de utente e nascimento diferentes",
  "paciente": {},
