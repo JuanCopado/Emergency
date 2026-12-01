@@ -48,6 +48,7 @@
     "toolsPlaceholder": "Perfusión, nota clínica, escala, procedimiento…",
     "close": "Cerrar",
     "toolsEmpty": "Nada encontrado. Pruebe con otro nombre.",
+    "toolsAcuteHint": "¿Es un fármaco que no se perfunde (por ejemplo amiodarona)? Abrir Farmacología aguda.",
     "toolsStatus": "Resultados: {{count}}"
   },
   "home": {
@@ -261,7 +262,14 @@
       "weight": "Introduzca un peso entre 1 y 180 kg, ambos incluidos.",
       "dose": "Introduzca un número positivo.",
       "rate": "Introduzca un ritmo positivo.",
-      "concentration": "La cantidad y el volumen deben ser positivos."
+      "concentration": "La cantidad y el volumen deben ser positivos.",
+      "reason": {
+        "comma": "Use punto como separador decimal (por ejemplo 0.5), no coma.",
+        "letters": "Escriba solo el número; la unidad ya está indicada.",
+        "negative": "El valor no puede ser negativo.",
+        "zero": "El valor debe ser mayor que 0.",
+        "format": "Formato no válido: solo cifras y un punto decimal."
+      }
     }
   },
   "titration": {

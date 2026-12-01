@@ -9,6 +9,7 @@ import { NumberField } from '../components/NumberField';
 import { defaultPreparation, drugs, getDrug } from '../data';
 import { DOSE_UNITS, type AmountUnit, type DoseUnit, type Drug, type Preparation } from '../data/schema';
 import { formatCanonicalNumber, parseDecimal } from '../lib/format';
+import { numericInputReason } from '../lib/inputReason';
 import { parsePatientWeight } from '../lib/patientWeight';
 import { assessConcentration, assessDose, PLAUSIBILITY_THRESHOLDS } from '../lib/plausibility';
 import { useEpisodeWeight } from '../clinical-note/draft';
@@ -118,16 +119,17 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   const effectiveDoseUnit = unitOptions.includes(doseUnit) ? doseUnit : drug.doseUnit;
 
   const weightNum = parsePatientWeight(weight);
-  const weightError = weight && weightNum === null ? t('calc.errors.weight') : null;
+  const reasonText = (v: string) => { const r = numericInputReason(v); return r ? ` ${t(`calc.errors.reason.${r}`)}` : ''; };
+  const weightError = weight && weightNum === null ? `${t('calc.errors.weight')}${reasonText(weight)}` : null;
   const weightKg = weightNum !== null && !weightError ? weightNum : null;
   const needsWeight = isWeightBasedUnit(effectiveDoseUnit);
   let weightHint = needsWeight ? t('calc.weightRequired') : t('calc.weightNotNeeded');
   if (weightFromEpisode) weightHint = t('calc.weightFromEpisode');
 
   const doseNum = parseDecimal(dose);
-  const doseError = dose && (doseNum === null || doseNum <= 0) ? t('calc.errors.dose') : null;
+  const doseError = dose && (doseNum === null || doseNum <= 0) ? `${t('calc.errors.dose')}${reasonText(dose)}` : null;
   const rateNum = parseDecimal(rate);
-  const rateError = rate && (rateNum === null || rateNum <= 0) ? t('calc.errors.rate') : null;
+  const rateError = rate && (rateNum === null || rateNum <= 0) ? `${t('calc.errors.rate')}${reasonText(rate)}` : null;
 
   const forward = useMemo(() => {
     if (direction !== 'forward' || !conc || doseNum === null || doseError) return null;

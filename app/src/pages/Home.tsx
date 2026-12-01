@@ -142,7 +142,7 @@ export default function Home() {
             <Link to="/drugs" className="btn-ghost">
               <Icon name="pill" size={18} /> {t('home.browseDrugs', { count: drugs.length })}
             </Link>
-            <Link to="/t06-lab" className="btn-ghost">{t('home.t06Lab')}</Link>
+            {import.meta.env.VITE_INDIVIDUAL_INSTALLATION !== '1' && <Link to="/t06-lab" className="btn-ghost">{t('home.t06Lab')}</Link>}
           </div>
         </div>
       </section>

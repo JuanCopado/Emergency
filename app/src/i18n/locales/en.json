@@ -48,6 +48,7 @@
     "toolsPlaceholder": "Infusion, clinical note, score, procedure…",
     "close": "Close",
     "toolsEmpty": "Nothing found. Try another name.",
+    "toolsAcuteHint": "A drug that is not infused (for example amiodarone)? Open Acute pharmacology.",
     "toolsStatus": "Results: {{count}}"
   },
   "home": {
@@ -256,7 +257,14 @@
       "weight": "Enter a weight between 1 and 180 kg, inclusive.",
       "dose": "Enter a positive number.",
       "rate": "Enter a positive rate.",
-      "concentration": "Amount and volume must be positive."
+      "concentration": "Amount and volume must be positive.",
+      "reason": {
+        "comma": "Use a dot as the decimal separator (for example 0.5), not a comma.",
+        "letters": "Type only the number; the unit is already shown.",
+        "negative": "The value cannot be negative.",
+        "zero": "The value must be greater than 0.",
+        "format": "Invalid format: digits and one decimal point only."
+      }
     }
   },
   "titration": {

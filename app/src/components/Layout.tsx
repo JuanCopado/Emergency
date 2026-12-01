@@ -53,6 +53,21 @@ export function Layout() {
     mainRef.current?.focus({ preventScroll: true });
   }, [location.pathname]);
 
+  // Each screen announces itself in the tab title and history: «<screen heading> · EMERGENCY» (D-07).
+  useEffect(() => {
+    const main = mainRef.current;
+    if (!main) return;
+    const apply = () => {
+      const heading = main.querySelector('h1')?.textContent?.replace(/\s+/g, ' ').trim();
+      const next = heading && heading !== BRAND.name ? `${heading} · ${BRAND.name}` : BRAND.name;
+      if (document.title !== next) document.title = next;
+    };
+    apply();
+    const observer = new MutationObserver(apply);
+    observer.observe(main, { childList: true, subtree: true, characterData: true });
+    return () => observer.disconnect();
+  }, [location.pathname]);
+
   return (
     <div className="min-h-dvh">
       <a
