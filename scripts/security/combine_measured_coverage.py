@@ -2,25 +2,23 @@
 """Verify that the three measured Python coverage inputs belong to this exact commit and tool configuration, then combine them.
 
 Same identity checks as the SonarCloud job used inline (commit, tree, coverage version, .coveragerc hash); a mismatch or a missing
-or empty data file fails closed. Writes coverage.xml in the working directory.
+or empty data file fails closed. The expected commit and tree come from the workflow environment (EXPECTED_COMMIT, EXPECTED_TREE),
+so this script starts no subprocess. Writes coverage.xml in the working directory.
 """
 import hashlib
 import json
-import subprocess
-import sys
+import os
 from pathlib import Path
 
 import coverage
 
-
-def git(arg):
-    return subprocess.check_output(["git", "rev-parse", arg], text=True).strip()
+INPUTS = {"portable": Path(".local-review/coverage/portable"), "t05": Path(".local-review/coverage-input/t05"), "t06": Path(".local-review/coverage-input/t06")}
 
 
-def main():
-    expected = (git("HEAD"), git("HEAD^{tree}"), coverage.__version__, hashlib.sha256(Path(".coveragerc").read_text(encoding="utf8").encode("utf8")).hexdigest())
-    locations = {"portable": Path(".local-review/coverage/portable"), "t05": Path(".local-review/coverage-input/t05"), "t06": Path(".local-review/coverage-input/t06")}
-    for module, directory in locations.items():
+def verify(expected_commit, expected_tree):
+    config_hash = hashlib.sha256(Path(".coveragerc").read_text(encoding="utf8").encode("utf8")).hexdigest()
+    expected = (expected_commit, expected_tree, coverage.__version__, config_hash)
+    for module, directory in INPUTS.items():
         metadata = json.loads((directory / "manifest.json").read_text(encoding="utf8"))
         observed = (metadata["commit"], metadata["tree"], metadata["coverage_version"], metadata["config_sha256"])
         if metadata["module"] != module or observed != expected:
@@ -31,8 +29,21 @@ def main():
             raise SystemExit("Invalid measured coverage manifest: " + module)
         if any(not (data_directory / name).is_file() or not (data_directory / name).stat().st_size for name in names):
             raise SystemExit("Missing measured coverage data: " + module)
-    subprocess.check_call([sys.executable, "-m", "coverage", "combine", "--keep", ".coverage.portable", ".local-review/coverage-input/t05", ".local-review/coverage-input/t06"])
-    subprocess.check_call([sys.executable, "-m", "coverage", "xml"])
+
+
+def main():
+    commit, tree = os.environ.get("EXPECTED_COMMIT", ""), os.environ.get("EXPECTED_TREE", "")
+    if len(commit) != 40 or len(tree) != 40:
+        raise SystemExit("EXPECTED_COMMIT and EXPECTED_TREE are required")
+    verify(commit, tree)
+    combiner = coverage.Coverage(config_file=".coveragerc", data_file=".coverage")
+    combiner.combine(data_paths=[".coverage.portable", ".local-review/coverage-input/t05", ".local-review/coverage-input/t06"], keep=True)
+    combiner.save()
+    reporter = coverage.Coverage(config_file=".coveragerc", data_file=".coverage")
+    reporter.load()
+    reporter.xml_report(outfile="coverage.xml")
+    if not Path("coverage.xml").stat().st_size:
+        raise SystemExit("Combined coverage report is empty")
 
 
 if __name__ == "__main__":
