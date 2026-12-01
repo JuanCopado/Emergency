@@ -25,6 +25,7 @@ Two jobs in `.github/workflows/security-and-quality.yml`. Semgrep and Trivy alre
 
 - Thresholds are in `security/quality-thresholds.json` and a test fails if they become weaker than the replaced gate (80 % new-code coverage, 3 % duplication, 0 errors).
 - `security/quality-baseline.json` classifies findings that already existed (120 Ruff, 12 ESLint warnings, 3 clones). It accepts nothing: a finding that is not listed fails, and an exception needs an owner, justification and review date.
+- Changed source files that no coverage report mentions (a new module no test imports) count as fully uncovered. A first probe showed that `diff-cover` alone passes them with zero new lines; the gate now reads the change's diff and the files named by the measured reports.
 - Fail closed: an empty or malformed report, an analysis of zero files, or an event with no comparison base is an error or "NOT EXECUTED", never a pass. Nothing is `continue-on-error`.
 - Tools are installed from hash-locked files (`security/requirements-quality.txt`, `security/quality-tools/package-lock.json`).
 - Only metadata is published (rule, file, line, severity, hashes), for 7 days.

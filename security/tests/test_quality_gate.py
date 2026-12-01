@@ -84,6 +84,27 @@ class QualityGate(unittest.TestCase):
         with self.assertRaises(ValueError):
             gate.evaluate_diff_coverage([], THRESHOLDS)
 
+    def test_changed_source_files_missing_from_every_report_count_as_uncovered(self):
+        rules = THRESHOLDS["coverage_sources"]
+        diff = (
+            "diff --git a/scripts/security/new_tool.py b/scripts/security/new_tool.py\n--- /dev/null\n+++ b/scripts/security/new_tool.py\n@@ -0,0 +1,6 @@\n"
+            "+import os\n+# note\n+\n+def f():\n+    return os.name\n+x = 1\n"
+            "diff --git a/clinical/tests/test_x.py b/clinical/tests/test_x.py\n--- /dev/null\n+++ b/clinical/tests/test_x.py\n@@ -0,0 +1,1 @@\n+x = 1\n"
+            "diff --git a/app/src/lib/a.test.ts b/app/src/lib/a.test.ts\n--- /dev/null\n+++ b/app/src/lib/a.test.ts\n@@ -0,0 +1,1 @@\n+x = 1\n"
+            "diff --git a/docs/x.py b/docs/x.py\n--- /dev/null\n+++ b/docs/x.py\n@@ -0,0 +1,1 @@\n+x = 1\n"
+            "diff --git a/scripts/security/seen.py b/scripts/security/seen.py\n--- a/scripts/security/seen.py\n+++ b/scripts/security/seen.py\n@@ -3,0 +4,2 @@\n+a = 1\n+b = 2\n"
+        )
+        measured = gate.measured_files(['<class name="seen" filename="scripts/security/seen.py" line-rate="1">'], ["SF:app/src/other.ts\nDA:1,1"])
+        self.assertEqual(measured, {"scripts/security/seen.py", "app/src/other.ts"})
+        unmeasured = gate.unmeasured_added_lines(diff, measured, rules)
+        self.assertEqual(unmeasured, {"scripts/security/new_tool.py": [1, 4, 5, 6]})
+        summary = gate.evaluate_diff_coverage([{"total_num_lines": 2, "total_num_violations": 0}], THRESHOLDS, unmeasured)
+        self.assertFalse(summary["passed"])
+        self.assertEqual(summary["unmeasured_changed_files"], {"scripts/security/new_tool.py": 4})
+        self.assertEqual(summary["percent"], 33.33)
+        # With nothing unmeasured the previous result stands.
+        self.assertTrue(gate.evaluate_diff_coverage([{"total_num_lines": 2, "total_num_violations": 0}], THRESHOLDS, {})["passed"])
+
     def test_published_summary_has_metadata_only(self):
         summary = gate.evaluate("ruff", RUFF + [dict(RUFF[0], filename="/work/x.py")], baseline_for("ruff", []), THRESHOLDS, "/work", 5)
         text = json.dumps(summary)
