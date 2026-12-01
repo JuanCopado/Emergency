@@ -1,0 +1,87 @@
+{
+  "schema": "emergency.reusable-national-pharmacological-adapter-contracts.p1-batch9.v1",
+  "generated_utc": "2026-11-30T22:10:00Z",
+  "pr_reference": "PR157 (P1 Batch 9 International Adaptation)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "architecture_invariants": {
+    "country_separated_from_ui_language": true,
+    "selectable_countries_territories_preserved": 249,
+    "protocol_duplication_by_country_prohibited": true,
+    "cross_country_smpc_extrapolation_allowed": false
+  },
+  "reusable_molecule_contracts": {
+    "thiamine_diazepam_phenobarbital_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_AND_OFFLABEL_CONTRACT",
+        "products": [
+          "Benerva 100 mg/mL (CIMA 17464)",
+          "Valium 10 mg/2 mL (CIMA 39943: 828 mg/mL PG, IV 0,5-1 mL/min)",
+          "Luminal 200 mg/mL (CIMA 3905: dilute in 10 mL WFI, off-label AWS)"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": []
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Thiamine HCl 100 mg/mL",
+          "Diazepam 5 mg/mL",
+          "Lorazepam IV",
+          "Phenobarbital IV"
+        ]
+      }
+    },
+    "cefazolin_cloxacillin_gentamicin_iv": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_CONTRACT",
+        "products": [
+          "Cefazolina Normon 2 g IV (CIMA 64850: 96 mg Na+, separate from IM lidocaine)",
+          "Cloxacilina Normon 1 g (CIMA 63636: 52,8 mg Na+, incompat aminoglycosides)",
+          "Gentamicina Braun 3 mg/mL (CIMA 63854: 30-60 min)"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": [],
+        "note": "Portugal uses Flucloxacillin rather than Cloxacillin; direct Infomed PDFs pending."
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Cefazolin IV",
+          "Oxacillin/Nafcillin IV",
+          "Gentamicin IV"
+        ]
+      }
+    },
+    "ivig_and_pyridostigmine": {
+      "ES": {
+        "status": "VERIFIED_EMA_AND_ES_CONTRACT",
+        "products": [
+          "Kiovig 100 mg/mL IVIg (EMA centralized: 0,4 g/kg/d x 5 d, avoid loop diuretics)",
+          "Mestinon 60 mg (CIMA 23524)"
+        ]
+      },
+      "PT": {
+        "status": "VERIFIED_PT_PARTIAL_EMA_CONTRACT",
+        "products": [
+          "Kiovig 100 mg/mL IVIg (EMA centralized valid in PT)"
+        ],
+        "unverified": [
+          "pyridostigmine_pt"
+        ]
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Gammagard Liquid / Privigen 10% IVIg",
+          "Pyridostigmine 60 mg"
+        ]
+      }
+    }
+  }
+}

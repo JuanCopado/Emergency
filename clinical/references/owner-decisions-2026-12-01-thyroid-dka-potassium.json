@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "recorded_on": "2026-12-01",
+  "decision_source": "Respuestas SÍ explícitas del propietario (Dr. Juan Copado Ceballos) en la sesión del 30/11–1/12/2026 a dos preguntas SÍ/NO del expediente final de validación. Mensaje literal: «Si si. usar equivalencias mequivalentes también incorporados».",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed_in_pr152": false,
+  "do_not_ask_again": [
+    "DEC-V11-THYROID-STEROID-01",
+    "DEC-ADULT-DKA-K-ESCALATION-01"
+  ],
+  "decisions": [
+    {
+      "decision_id": "DEC-V11-THYROID-STEROID-01",
+      "response": "SÍ",
+      "question": "¿Se alinea el perfil de revisión de la tormenta tiroidea adulta con el consenso 2026 ETA/BTA/SfE/WEDS (hidrocortisona 100 mg IV una vez y luego 50 mg IV cada 6 h, o 200 mg/24 h en perfusión) como pauta única mostrada, conservando ATA 2016 solo como referencia citada y sin mezclar?",
+      "applies_to": "clinical/references/profile-candidates-p1-batch5 (tx-thyroid-storm-and-myxedema-coma-adult)",
+      "effect": "El perfil debe reemitirse con la pauta del consenso 2026; ATA 2016 queda solo como comparador citado. No cambia ninguna dosis del módulo canónico (que presenta ambas y advierte no mezclarlas).",
+      "open_verification": "El texto primario del consenso 2026 no lo ha leído esta sesión ni Gemini; la reemisión debe citarlo con localizador antes de dar la pauta por definitiva."
+    },
+    {
+      "decision_id": "DEC-ADULT-DKA-K-ESCALATION-01",
+      "response": "SÍ",
+      "question": "¿Se quita del perfil de CAD/SHH adulta el escalón numérico de potasio «hasta 40 mmol/h», dejando 10 mmol/h como referencia de inicio, igual que el módulo canónico?",
+      "applies_to": "clinical/references/profile-candidates-p1-batch1 (tx-dka-hhs-adult)",
+      "effect": "El perfil debe reemitirse sin el escalón de hasta 40 mmol/h; cualquier escalada queda a criterio médico y vía central, sin cifra. Sin cambios en el módulo."
+    }
+  ],
+  "owner_instruction": {
+    "id": "INSTR-K-MEQ-EQUIVALENCE-01",
+    "text": "Usar y mostrar también las equivalencias en mEq. Para el potasio (ion monovalente) 1 mmol = 1 mEq: expresar cada tasa y concentración como «10 mmol/h (= 10 mEq/h)» y «20 mmol/L (= 20 mEq/L)».",
+    "scope": "Perfiles reemitidos que expresen potasio (CAD/SHH adulta y pediátrica, hiperpotasemia, hipopotasemia). Los módulos canónicos están fijados por hash en el MCP de solo lectura y no se editan hasta reconstruir el pin; la equivalencia queda para la próxima ventana autorizada de módulos.",
+    "not_extended_to": "Iones divalentes (calcio, magnesio), donde 1 mmol = 2 mEq: no se aplica la misma equivalencia."
+  },
+  "not_decided": [
+    "La validación clínica independiente de los perfiles sigue pendiente."
+  ]
+}

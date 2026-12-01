@@ -92,7 +92,8 @@
     "doseConfirm": "Confirmo el valor y la unidad ({{value}} {{unit}}) para calcular",
     "doseUnitMismatch": "La unidad escrita ({{unit}}) no coincide con la de la calculadora ({{expected}}): no se aplica.",
     "prefillNote": "Los datos reconocidos en el texto (edad y peso) se precargan solo en las casillas numéricas; revísalos. Las confirmaciones quedan sin marcar.",
-    "allergyMention": "Alergia mencionada en el texto: {{items}}. No se registra como dato confirmado: revise las alergias antes de aplicar cualquier pauta."
+    "allergyMention": "Alergia mencionada en el texto: {{items}}. No se registra como dato confirmado: revise las alergias antes de aplicar cualquier pauta.",
+    "engineOpenNote": "Abrir Nota clínica con estos datos (edad, peso y alergias; sin propuesta)"
   },
   "en": {
     "title": "Quick lookup",
@@ -187,7 +188,8 @@
     "doseConfirm": "I confirm the value and unit ({{value}} {{unit}}) for the calculation",
     "doseUnitMismatch": "The written unit ({{unit}}) differs from the calculator unit ({{expected}}): not applied.",
     "prefillNote": "Data recognised in the text (age and weight) only pre-fills the numeric boxes; check them. Confirmations stay unchecked.",
-    "allergyMention": "Allergy mentioned in the text: {{items}}. It is not recorded as a confirmed fact: review allergies before applying any regimen."
+    "allergyMention": "Allergy mentioned in the text: {{items}}. It is not recorded as a confirmed fact: review allergies before applying any regimen.",
+    "engineOpenNote": "Open Clinical note with these data (age, weight and allergies; no proposal)"
   },
   "pt": {
     "title": "Consulta rápida",
@@ -282,7 +284,8 @@
     "doseConfirm": "Confirmo o valor e a unidade ({{value}} {{unit}}) para calcular",
     "doseUnitMismatch": "A unidade escrita ({{unit}}) difere da da calculadora ({{expected}}): não é aplicada.",
     "prefillNote": "Os dados reconhecidos no texto (idade e peso) só preenchem as caixas numéricas; reveja-os. As confirmações ficam por marcar.",
-    "allergyMention": "Alergia mencionada no texto: {{items}}. Não é registada como dado confirmado: reveja as alergias antes de aplicar qualquer esquema."
+    "allergyMention": "Alergia mencionada no texto: {{items}}. Não é registada como dado confirmado: reveja as alergias antes de aplicar qualquer esquema.",
+    "engineOpenNote": "Abrir Nota clínica com estes dados (idade, peso e alergias; sem proposta)"
   },
   "zh": {
     "title": "快速查询",
@@ -377,6 +380,7 @@
     "doseConfirm": "我确认用于计算的数值和单位（{{value}} {{unit}}）",
     "doseUnitMismatch": "文本单位（{{unit}}）与计算器单位（{{expected}}）不同：不采用。",
     "prefillNote": "文本中识别的数据（年龄和体重）仅预填数值框，请核对。确认项保持未勾选。",
-    "allergyMention": "文本中提到过敏：{{items}}。未记录为已确认事实：应用任何方案前请核对过敏史。"
+    "allergyMention": "文本中提到过敏：{{items}}。未记录为已确认事实：应用任何方案前请核对过敏史。",
+    "engineOpenNote": "带着这些数据（年龄、体重、过敏）打开临床记录（无方案）"
   }
 }

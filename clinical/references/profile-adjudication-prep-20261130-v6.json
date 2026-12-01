@@ -11,9 +11,9 @@
   "profiles": [
     {
       "profile_id": "tx-acute-asthma-exacerbation-adult",
-      "file": "profile_admission_ready_tx_acute_asthma_adult_v3.json",
-      "sha256": "8f5f2b73a89e445c224eda8aa2594d4218d3b4fb9a3867bea2758fdc820b3d51",
-      "profile_version_declared": "v3",
+      "file": "profile_admission_ready_tx_acute_asthma_adult_v4.json",
+      "sha256": "248434ed1cec9586e2024a98eab89d1cf9cb28e737b95f73fe4c9ca9558579e5",
+      "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -21,7 +21,9 @@
         "DEC-ASTHMA-MGSO4-OFFLABEL-01"
       ],
       "intl06_remaining_findings": [],
-      "intl06_residual_6_closed": false
+      "intl06_residual_6_closed": false,
+      "bytes": 34723,
+      "gemini_v12_reissue": true
     },
     {
       "profile_id": "tx-atrial-fibrillation-rvr-adult",
@@ -37,27 +39,31 @@
     },
     {
       "profile_id": "tx-cap-adult",
-      "file": "profile_admission_ready_tx_cap_adult_v4.json",
-      "sha256": "d034fc2a35d7a2f35a0c40ea11d35b158f38d109a7c922ea93239260d1c15622",
+      "file": "profile_admission_ready_tx_cap_adult_v6.json",
+      "sha256": "db7b67c0cfc57320427afe0d4e6647abac9d4a8b803ae8950d0f21f1a0191dc4",
+      "profile_version_declared": "v6",
+      "owner_questions_pending": [],
+      "ready_for_activation": false,
+      "intl06_national_adapters_closed": true,
+      "owner_decisions_confirmed_incorporated": [],
+      "intl06_remaining_findings": [],
+      "intl06_residual_6_closed": false,
+      "bytes": 38830,
+      "gemini_v12_reissue": true
+    },
+    {
+      "profile_id": "tx-copd-exacerbation-adult",
+      "file": "profile_admission_ready_tx_copd_exacerbation_adult_v4.json",
+      "sha256": "ab274c4ca1224cb5df35eb73eeba624446c68bda85b26283fce021da9f0e6031",
       "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
       "owner_decisions_confirmed_incorporated": [],
       "intl06_remaining_findings": [],
-      "intl06_residual_6_closed": false
-    },
-    {
-      "profile_id": "tx-copd-exacerbation-adult",
-      "file": "profile_admission_ready_tx_copd_exacerbation_adult_v2.json",
-      "sha256": "144c0257be22c79e1556efd952bcba6d84e07962744b5b8d53ab0e1dd74f959e",
-      "profile_version_declared": "v2",
-      "owner_questions_pending": [],
-      "ready_for_activation": false,
-      "intl06_national_adapters_closed": true,
-      "owner_decisions_confirmed_incorporated": [],
-      "intl06_remaining_findings": [],
-      "intl06_residual_6_closed": false
+      "intl06_residual_6_closed": false,
+      "bytes": 25506,
+      "gemini_v12_reissue": true
     },
     {
       "profile_id": "tx-eap-acute-pulmonary-edema-adult",
@@ -97,9 +103,9 @@
     },
     {
       "profile_id": "tx-renal-colic-and-uti-adult",
-      "file": "profile_admission_ready_tx_renal_colic_uti_adult_v5.json",
-      "sha256": "04d87810cbc5fbbae7c112873f0c5cd1aea8e14dee4d894ae125eb6c01fe9c75",
-      "profile_version_declared": "v5",
+      "file": "profile_admission_ready_tx_renal_colic_uti_adult_v7_claude.json",
+      "sha256": "06607618ee0037ea8999841661680a6c7e2143a3546a4f99c6bb0ebfe0af5b9a",
+      "profile_version_declared": "v7",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -107,13 +113,15 @@
         "DEC-RENAL-TAMSULOSIN-OFFLABEL-01"
       ],
       "intl06_remaining_findings": [],
-      "intl06_residual_6_closed": false
+      "intl06_residual_6_closed": false,
+      "bytes": 38917,
+      "claude_code_revision": true
     },
     {
       "profile_id": "tx-ssti-cellulitis-abscess-adult",
-      "file": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v4.json",
-      "sha256": "fa0a0dcd83adcc2c92052cf91e34bf848b1789124fe12438b8be36a47762ba4c",
-      "profile_version_declared": "v4",
+      "file": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v5.json",
+      "sha256": "782607b63273d06fa84a1c058f32eb19a3b6e5f1a0ffbf15d9da4dc160441c40",
+      "profile_version_declared": "v5",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -125,9 +133,9 @@
     },
     {
       "profile_id": "tx-stemi-acute-phase-adult",
-      "file": "profile_admission_ready_tx_stemi_adult_v4.json",
-      "sha256": "f9243908a377a31a92670a4d957159d7dbb6e07fe4d5cd13aa40806e4c672943",
-      "profile_version_declared": "v4",
+      "file": "profile_admission_ready_tx_stemi_adult_v5.json",
+      "sha256": "6edd24b18d549ed3b79c2576b6442b8b6f271bb5b55246d06958deeb80dbf05d",
+      "profile_version_declared": "v5",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,

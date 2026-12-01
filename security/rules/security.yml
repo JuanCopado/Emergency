@@ -141,3 +141,17 @@ rules:
       category: security
       cwe: CWE-338
       confidence: LOW
+  - id: github-actions-expression-injection
+    languages: [yaml]
+    severity: ERROR
+    message: Pass event, step, job or input values to run scripts through env; interpolating them into the shell script allows command injection.
+    patterns:
+      - pattern-inside: 'steps: [...]'
+      - pattern: 'run: $SCRIPT'
+      - metavariable-regex:
+          metavariable: $SCRIPT
+          regex: '(?s).*\$\{\{\s*(github\.event\.|github\.head_ref|steps\.|needs\.|inputs\.)'
+    metadata:
+      category: security
+      cwe: CWE-78
+      confidence: MEDIUM

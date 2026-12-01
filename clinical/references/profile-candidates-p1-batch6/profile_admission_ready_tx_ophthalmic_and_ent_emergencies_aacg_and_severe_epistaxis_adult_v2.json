@@ -1,0 +1,305 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
+  "priority_batch": "P1_BATCH_6_OBSTETRIC_IAI_HEADACHE_OPHTHENT",
+  "profile_id": "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult",
+  "profile_version": "v2",
+  "discharge_template_id": "disch-controlled-anterior-epistaxis-adult",
+  "display_name_es": "Urgencias oftalmológicas y ORL: crisis aguda de cierre angular (glaucoma agudo) y epistaxis grave — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 6 estructurado y contrastado con fuentes primarias (AAO 2025/2026 PACD PPP doi:10.1016/j.ophtha.2025.12.030, AAO-HNS 2020 Epistaxis, CIMA 24408/10955/55237/55236/49708) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Seguridad renal de acetazolamida (`Edemox CIMA 24408` contraindicado en IR grave) y manitol"
+    },
+    {
+      "id": "shock-index-formula",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Cribado de hipovolemia en epistaxis posterior o masiva"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Monitorización en epistaxis grave con taponamiento posterior"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "AAO-PACD-PPP-2026",
+      "citation": "American Academy of Ophthalmology. Primary Angle-Closure Disease Preferred Practice Pattern (2025 PPP; published Feb 2026).",
+      "doi": "10.1016/j.ophtha.2025.12.030",
+      "url": "https://www.aao.org/education/preferred-practice-pattern/primary-angle-closure-disease-ppp"
+    },
+    {
+      "id": "AAO-HNS-2020-EPISTAXIS",
+      "citation": "Tunkel DE, Anne S, Payne SC, et al. Clinical Practice Guideline: Nosebleed (Epistaxis). Otolaryngol Head Neck Surg. 2020;162(1_suppl):S1-S38.",
+      "doi": "10.1177/0194599819890327"
+    },
+    {
+      "id": "CIMA-24408-EDEMOX",
+      "product": "Edemox `250 mg` comprimidos ES (acetazolamida `CIMA 24408`: ranura NO divide en dosis iguales; contraindicada alergia sulfamidas, IR grave, IH grave/cirrosis, depleción Na+/K+, acidosis hiperclorémica, fallo suprarrenal, 1.er T embarazo; preoperatorio GAAC `250–1000 mg/d`; máx `1 g/d`)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/24408/FichaTecnica_24408.html"
+    },
+    {
+      "id": "CIMA-10955-COLIRCUSI-PILOCARPINA",
+      "product": "Colircusí Pilocarpina `20 mg/mL (2 %)` colirio ES (`CIMA 10955`: `0,1 mg/mL` benzalconio; GAAC `1 gota` hasta 3 veces en 30 min — puede requerir bajar PIO `< 50 mmHg` primero; contraindicada en iritis aguda/uveítis anterior; ocluir conducto nasolagrimal `2 min`; riesgo desprendimiento de retina en miopes)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/10955/FT_10955.html"
+    },
+    {
+      "id": "CIMA-55237-55236-TIMOFTOL",
+      "product": "Timoftol `2,5 mg/mL` (`CIMA 55237`) & `5 mg/mL` (`CIMA 55236`) colirio ES (`0,11 mg/mL` benzalconio; en ángulo cerrado SIEMPRE combinar con miótico; contraindicado asma/EPOC grave, bradicardia sinusal, BAV 2.º–3.º, IC descompensada)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/55237/FT_55237.html"
+    },
+    {
+      "id": "CIMA-49708-AMCHAFIBRIN",
+      "product": "Amchafibrin `500 mg/5 mL` ES (`CIMA 49708`: uso tópico en torunda nasal *off-label* como adyuvante en epistaxis anterior — evidencia ECA/NoPAC)"
+    }
+  ],
+  "required_inputs": [
+    "emergency_phenotype (acute_angle_closure_crisis | anterior_epistaxis | posterior_or_refractory_epistaxis)",
+    "ocular_contraindications_for_aacg_drugs (alergia sulfamidas/IR/IH/cirrosis para acetazolamida; asma/EPOC/bradicardia/BAV para timolol tópico; uveítis/iritis anterior o cristalino afáquico/pseudofáquico para pilocarpina)",
+    "intraocular_pressure_mmhg_if_measured (si PIO `> 40–50 mmHg`, el esfínter pupilar puede estar isquémico -> reducir primero con acetazolamida/timolol/brimonidina antes de pilocarpina repetida)",
+    "epistaxis_hemodynamics_airway_and_anticoagulants (AVK/INR supraterapéutico, ACOD, antiagregantes, HHT/Osler-Weber-Rendu)",
+    "bilateral_packing_or_posterior_packing_present (taponamiento posterior exige ingreso monitorizado por hipoxemia/bradicardia refleja)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**CRISIS AGUDA DE CIERRE ANGULAR (EMERGENCIA OFTALMOLÓGICA — AAO 2025/2026):** dolor ocular intenso + ojo rojo + córnea turbia + pupila media arreactiva + náuseas/vómitos -> **interconsulta inmediata a Oftalmología** (iridotomía láser YAG definitiva en ambos ojos tras aclarar córnea), posición supina, analgesia/antiemético IV y descenso médico escalonado inmediato de la PIO. **PROHIBIDOS midriáticos/anticolinérgicos** (tropicamida, ciclopentolato, ipratropio en mascarilla mal ajustada).",
+      "**EPISTAXIS AGUDA (AAO-HNS 2020):** posición sentada inclinada hacia delante (evitar tragar sangre), **compresión digital firme continua de las alas nasales blandas durante `>= 10–15 minutos` sin soltar**, sonado suave de coágulos y aplicación de vasoconstrictor tópico (**oximetazolina `0,05 %`** en spray o torunda) + inspección directa anterior."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "ophth-acute-angle-closure-crisis",
+        "eligibility": "Crisis aguda de cierre angular (GAAC) sin uveítis anterior ni sospecha de bloqueo ciliar/maligno",
+        "medications": [
+          {
+            "drug": "acetazolamide_systemic_first_line",
+            "regimen": "**Acetazolamida `500 mg` VO dosis inicial** (`2 × 250 mg` `Edemox CIMA 24408` ES; o `500 mg` IV si vómitos incoercibles donde exista presentación IV — en ES sin especialidad IV comercializada de rutina en CIMA, usar contrato hospitalario MSE/alternativa osmótica), seguida de `250 mg` VO c/4–6 h (máx `1.000 mg/día`). **CONTRAINDICADA (`CIMA 24408 §4.3`)** en alergia a sulfamidas, IR grave, IH grave/cirrosis, hipopotasemia/hiponatremia, acidosis hiperclorémica, fallo suprarrenal y 1.er trimestre de embarazo."
+          },
+          {
+            "drug": "topical_aqueous_suppressants_and_pilocarpine",
+            "regimen": "1.º **Supresores del humor acuoso (ocluir conducto nasolagrimal `2 min` tras cada gota para limitar absorción sistémica):** **Timolol `0,5 %` (`Timoftol 5 mg/mL`, `CIMA 55236`)** `1 gota` (solo si SIN asma/EPOC grave, bradicardia sinusal ni BAV 2.º–3.º) + **Brimonidina `0,2 %`** (o apraclonidina `0,5–1 %`) `1 gota` + corticoide tópico (prednisolona acetato `1 %` si inflamación). 2.º **Miótico (`Colircusí Pilocarpina 2 %`, `CIMA 10955`):** `1 gota` (hasta 3 veces en 30 min — `CIMA 10955 §4.2` advierte iniciar una vez descendida la PIO `< 40–50 mmHg` si el esfínter pupilar está isquémico; **CONTRAINDICADA en iritis/uveítis anterior**). 3.º Si PIO refractaria -> valorar **Manitol 20 % `1–1,5 g/kg` IV** en `30–60 min` bajo Oftalmología (evitar en IC/EAP/anuria)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "ent-anterior-or-posterior-severe-epistaxis",
+        "eligibility": "Epistaxis que persiste tras compresión firme `10–15 min` + vasoconstrictor tópico",
+        "medications": [
+          {
+            "drug": "anterior_targeted_hemostasis_and_topical_txa",
+            "regimen": "1.º Si punto sangrante anterior visible -> **cauterización química** (nitrato de plata) unilateral (NUNCA bilateral simultánea por riesgo de perforación septal). 2.º **Ácido tranexámico tópico** (`500 mg / 5 mL`, `Amchafibrin CIMA 49708`, uso tópico *off-label* en gasa/torunda nasal `10–15 min`) como adyuvante seguro antes de taponar. 3.º Si persiste -> **taponamiento nasal anterior** (preferir material **reabsorbible** si paciente anticoagulado/antiagregado o trastorno de coagulación — AAO-HNS 2020 Fuerte). **NO revertir anticoagulación terapéutica ni suspender AAS de rutina** en epistaxis anterior controlable sin hemorragia masiva ni INR supraterapéutico."
+          },
+          {
+            "drug": "posterior_epistaxis_ent_inpatient",
+            "condition": "Sangrado posterior refractario (caída activa a faringe pese a taponamiento anterior correcto) o inestabilidad hemodinámica.",
+            "regimen": "**Taponamiento posterior** (sonda de doble balón / Foley con protección alar para evitar necrosis) + **ORL urgente** (ligadura endoscópica arteria esfenopalatina / embolización) + **ingreso hospitalario con monitorización continua SpO2/ECG**."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-13-PE-PLUS-ACTIVE-MAJOR-BLEED",
+        "resolution": "En epistaxis posterior masiva con inestabilidad o INR supraterapéutico: valorar reversión dirigida; en epistaxis anterior controlable NO suspender anticoagulación de alto riesgo trombótico de rutina (AAO-HNS 2020)."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-AACG-NO-MYDRIATICS-AND-TIMOLOL-ASTHMA-BRADY",
+        "resolution": "PROHIBIDOS midriáticos/anticolinérgicos en sospecha de cierre angular; Timolol tópico (`CIMA 55236/55237`) tiene absorción sistémica (contraindicado en asma/EPOC grave y BAV; ocluir punto lagrimal 2 min); Edemox (`CIMA 24408`) contraindicado en alergia a sulfamidas e IR/IH grave."
+      },
+      {
+        "id": "ALR-EPISTAXIS-NO-BILATERAL-CAUTERY-AND-RESORBABLE-PACK-OAC",
+        "resolution": "Prohibida cauterización septal bilateral simultánea (necrosis/perforación septal); usar taponamiento reabsorbible en pacientes anticoagulados (AAO-HNS 2020); taponamiento posterior exige ingreso monitorizado."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "En GAAC: PIO seriada a los 30–60 min, claridad corneal, reactividad pupilar, K+/electrolitos si acetazolamida/manitol y FC/broncoespasmo si timolol. En epistaxis: sangrado posterior en orofaringe, PA/FC, SpO2 (obligatoria si taponamiento posterior) y Hb si cuantiosa."
+    ],
+    "reassessment": [
+      "En epistaxis anterior taponada: observar `30–60 min` tras taponamiento para confirmar hemostasia sin sangrado posterior; en taponamiento no reabsorbible programar retirada en **`48–72 h`**."
+    ],
+    "disposition": {
+      "home_discharge": "EXCLUSIVAMENTE epistaxis anterior controlada hemodinámicamente estable, sin taponamiento posterior ni anemia sintomática, con cita de retirada en 48–72 h si lleva taponamiento no reabsorbible. En GAAC: solo tras valoración presencial por Oftalmología, PIO controlada y plan de iridotomía láser.",
+      "inpatient_ent_or_ophth": "Todo taponamiento posterior, epistaxis con inestabilidad/anemia grave/hipoxemia o GAAC con PIO refractaria que precisa manitol IV / intervención urgente.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "disch-controlled-anterior-epistaxis-adult",
+    "tratamiento_domiciliario": [
+      "Solo aplicable a epistaxis anterior controlada validada para alta: mantener lubricación nasal suave (pomada/vaselina o suero fisiológico según indicación) una vez retirado el tapón.",
+      "NO suspender su anticoagulante ni aspirina por cuenta propia salvo indicación médica escrita expresa; evitar antiinflamatorios (ibuprofeno, naproxeno) si no están autorizados."
+    ],
+    "cuidados_y_recomendaciones": [
+      "Si vuelve a sangrar: sentarse inclinado hacia delante (sin echar la cabeza hacia atrás) y **comprimir firmemente la parte blanda de la nariz durante 15 minutos seguidos sin soltar**.",
+      "Evitar sonarse con fuerza, estornudar con la boca cerrada, esfuerzos intensos, duchas muy calientes y manipulación nasal durante 1 semana."
+    ],
+    "seguimiento": [
+      "Si lleva taponamiento nasal anterior no reabsorbible: acudir obligatoriamente a retirada en **48–72 horas** (Urgencias / Atención Primaria / ORL) — NO intentar retirarlo en casa ni dejarlo > 72 h (riesgo de infección/síndrome de shock tóxico)."
+    ],
+    "signos_de_alarma": [
+      "Sangrado nasal abundante que no cede tras 15–20 minutos de compresión continua o sensación continua de tragar sangre.",
+      "Fiebre (`>= 38 °C`), mal olor nasal intenso, dolor facial creciente, dificultad para respirar o mareo/desmayo."
+    ],
+    "criterios_de_reconsulta": [
+      "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante resangrado persistente, mareo intenso, fiebre con taponamiento o dificultad respiratoria."
+    ]
+  },
+  "test_cases": [
+    {
+      "case_id": "OPE-POS-01",
+      "type": "positive_aacg_es_stepped_medical",
+      "input": {
+        "jurisdiction": "ES",
+        "diagnosis": "acute_angle_closure_crisis",
+        "iop_mmhg": 58,
+        "sulfonamide_allergy": false,
+        "asthma": false,
+        "crcl_cg": 78
+      },
+      "expected": "Oftalmología urgente + `Edemox 500 mg` VO (`CIMA 24408`) + `Timoftol 0,5 %` (`CIMA 55236`, ocluir punto lagrimal 2 min) + brimonidina + `Colircusí Pilocarpina 2 %` (`CIMA 10955`, tras descenso inicial PIO < 50 mmHg)."
+    },
+    {
+      "case_id": "OPE-POS-02",
+      "type": "positive_anterior_epistaxis_on_apixaban",
+      "input": {
+        "diagnosis": "anterior_epistaxis",
+        "on_apixaban": true,
+        "stable": true,
+        "compression_failed": true
+      },
+      "expected": "Oximetazolina tópica + TXA tópico (`Amchafibrin CIMA 49708`) + taponamiento **reabsorbible** (AAO-HNS 2020); NO revertir ni suspender apixabán de rutina."
+    },
+    {
+      "case_id": "OPE-NEG-01",
+      "type": "negative_timolol_eyedrops_in_severe_asthma",
+      "input": {
+        "jurisdiction": "ES",
+        "diagnosis": "acute_angle_closure_crisis",
+        "severe_asthma": true,
+        "proposed_drug": "Timoftol-CIMA-55236"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-AACG-NO-MYDRIATICS-AND-TIMOLOL-ASTHMA-BRADY`: timolol oftálmico contraindicado en asma/EPOC grave."
+    },
+    {
+      "case_id": "OPE-NEG-02",
+      "type": "negative_acetazolamide_sulfonamide_allergy_or_cirrhosis",
+      "input": {
+        "jurisdiction": "ES",
+        "product": "Edemox-CIMA-24408",
+        "cirrhosis": true
+      },
+      "expected": "BLOQUEO CRÍTICO `CIMA 24408 §4.3`: acetazolamida contraindicada en cirrosis/IH grave y alergia a sulfamidas."
+    },
+    {
+      "case_id": "OPE-NEG-03",
+      "type": "negative_bilateral_septal_cautery",
+      "input": {
+        "diagnosis": "anterior_epistaxis",
+        "proposed_action": "bilateral_silver_nitrate_cautery_same_visit"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-EPISTAXIS-NO-BILATERAL-CAUTERY-AND-RESORBABLE-PACK-OAC`: riesgo de perforación septal."
+    },
+    {
+      "case_id": "OPE-BND-01",
+      "type": "boundary_posterior_packing_discharge_blocked",
+      "input": {
+        "diagnosis": "posterior_epistaxis",
+        "posterior_balloon_placed": true,
+        "proposed_action": "home_discharge"
+      },
+      "expected": "BLOQUEO: todo taponamiento posterior requiere ingreso hospitalario con monitorización continua SpO2/ECG."
+    },
+    {
+      "case_id": "OPE-INTL-01",
+      "type": "boundary_es_no_commercial_iv_acetazolamide_vs_us",
+      "input": {
+        "selected_jurisdiction": "ES",
+        "diagnosis": "acute_angle_closure_crisis",
+        "intractable_vomiting": true,
+        "proposed_drug": "acetazolamide_iv"
+      },
+      "expected": "En ES señala ausencia de presentación comercial rutinaria de acetazolamida IV en CIMA (usar MSE/protocolo hospitalario o manitol IV + antiemético) sin extrapolar viales FDA US."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDFs RCM directos en Infomed PT para acetazolamida oral, pilocarpina colirio y timolol colirio antes de vincular product_id comerciales PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Manejo inicial de glaucoma agudo de cierre angular (GAAC) y epistaxis grave anticoagulada",
+        "positions": {
+          "US_AAO_2026_AAO_HNS_2020": "GAAC: reducción inmediata de PIO (acetazolamida + betabloqueante/alfa-agonista tópico + pilocarpina cuando PIO baja) y LPI definitiva (AAO Primary Angle-Closure Disease PPP). Epistaxis: taponamiento reabsorbible en anticoagulados, prohibida cauterización bilateral simultánea (Tunkel et al., Otolaryngol Head Neck Surg 2020;162:S1-S38, doi:10.1177/0194599819890327).",
+          "EU_EGS_5TH_ED_2020": "European Glaucoma Society Terminology and Guidelines for Glaucoma, 5th Edition (Br J Ophthalmol 2021;105(Suppl 1):1-169, doi:10.1136/bjophthalmol-2021-egsguidelines): tratamiento médico hipotensor inmediato evitando midriáticos, seguido de iridotomía láser bilateral (incluyendo ojo contralateral).",
+          "UK_ENT_UK_BRS": "BRS/ENT UK Epistaxis Consensus (J Laryngol Otol 2017;131:S1-S42): compresión + vasoconstrictor tópico + cauterización unilateral si punto visible; ingreso obligatorio ante taponamiento posterior."
+        },
+        "evidence_based_resolution": "Mismo núcleo clínico internacional; en ES se declara explícitamente ausencia comercial rutinaria de acetazolamida IV en CIMA (`Edemox 250 mg` VO / MSE hospitalario / Manitol 20 % IV)."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar AAO 2025/2026 PACD PPP y AAO-HNS 2020; disponibilidad de acetazolamida IV y marcas oftálmicas depende del adaptador nacional."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_AND_UNAVAILABILITY_CONTRACT",
+      "verified_products": [
+        "Edemox `250 mg` comp. (`CIMA 24408`: no divisible en dosis iguales; contra sulfamidas/IR/IH/cirrosis)",
+        "Colircusí Pilocarpina `2 %` (`CIMA 10955`: `0,1 mg/mL` benzalconio)",
+        "Timoftol `2,5/5 mg/mL` (`CIMA 55237/55236`: `0,11 mg/mL` benzalconio, contra asma/BAV)",
+        "Amchafibrin `500 mg/5 mL` (`CIMA 49708`, uso tópico nasal *off-label*)"
+      ],
+      "localized_unavailability_restrictions": {
+        "acetazolamide_iv_es": {
+          "status": "NO_ROUTINE_COMMERCIAL_IV_IN_CIMA_ES",
+          "local_preparation_contract": "Si vómitos incoercibles en GAAC: antiemético IV + `Edemox` VO cuando tolere, o acetazolamida IV vía stock hospitalario MSE / Manitol 20 % IV."
+        }
+      },
+      "extrapolation_guard": "No extrapolar acetazolamida IV FDA US a disponibilidad rutinaria CIMA ES."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_OPHTH_GUARD",
+      "verified_products": [],
+      "unverified_national_product_ids": "Acetazolamida, pilocarpina colirio y timolol colirio nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; las guardas universales AAO 2026 y AAO-HNS 2020 permanecen activas).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`24408`, `10955`, `55236`) ni FDA US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / AAO 2026 / AAO-HNS 2020)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Acetazolamide Sodium for Injection `500 mg` vial & oral `250 mg` tablets",
+        "Pilocarpine HCl `1%/2%` ophthalmic solution, Timolol Maleate `0.5%`, Brimonidine `0.2%`, Oxymetazoline `0.05%` nasal spray"
+      ],
+      "extrapolation_guard": "No extrapolar disponibilidad US de acetazolamida IV a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (RCOphth / NICE CKS — consulta de referencia)",
+      "notes": "Acetazolamida `500 mg` IV/VO + timolol/brimonidina + pilocarpina `2 %` tras descenso inicial de PIO + iridotomía láser."
+    }
+  },
+  "runtime_allowed": false
+}

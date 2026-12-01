@@ -1,0 +1,1323 @@
+{
+  "schema": "emergency.gemini-v14-v15-definitive-scientific-closure.pr163.v1",
+  "generated_utc": "2026-12-01T17:45:00Z",
+  "pr_reference": "PR163 / PR173 — Entrega Definitiva Gemini V14-V15 (CIERRE FINAL · SIN V16)",
+  "technical_candidate_heads_referenced": {
+    "pr163_consolidated": "90752e80eb081a86cade13836d58cba4dc915d24",
+    "pr173_distribution": "069758b89d9c66016cce9c487fbe9e89b69c7167",
+    "cowork_static_installer_zip": "EMERGENCY_INSTALABLE_ESTATICO_90752e8_v1.zip (SHA-256 91d5ec6d5b22099f6d6c36ed9ae9141478c0dd2e7b2d46224051989bfa8756e7)"
+  },
+  "owner_directive_executed": "clinical/references/owner-directive-2026-12-01-evidence-fallback.json",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "final_gemini_closure": true,
+  "v16_planned_or_authorized": false,
+  "new_research_initiated": false,
+  "approved_owner_decisions_reopened": 0,
+  "summary_counts": {
+    "total_profiles": 51,
+    "general_clinical_core_closed_for_human_validation_eu_es_intl": 51,
+    "pt31_closed_direct_infomed_or_ema": 8,
+    "pt31_partially_verified_with_isolated_not_evaluable": 15,
+    "pt31_pending_national_commercial_rcm_not_evaluable": 7,
+    "pt31_retained_prior_rcm_not_in_32_batch": 1,
+    "p1_profiles_reemitted_in_v13_already_integrated": 8,
+    "p1_profiles_reemitted_in_v14_v15_final": 11,
+    "p0_monuril_closed_by_claude_v7_and_matrix_v4": 1,
+    "batch2_4_p1_profiles_with_targeted_pt_patch_spec": 4,
+    "pt_unlocalized_drugs_kept_not_evaluable": 5,
+    "colchicine_pt_locked_untouched": true,
+    "profiles_still_requiring_independent_human_clinical_validation": 51
+  },
+  "targeted_patch_specs_for_4_non_locally_staged_batch2_4_p1_profiles": [
+    {
+      "profile_id": "tx-bradyarrhythmia-and-tachyarrhythmia-adult",
+      "current_repo_sha256": "eacc7405d5234e8b5db5cd488554b3a01068a360e3514d0d1c9cf6ffa6934527",
+      "pt_status_target": "CLOSED_DIRECT_INFOMED_RCM_CORE_PT_PRODUCTS",
+      "verified_infomed_rcms_to_bind": [
+        "Adenosina Kabi 3 mg/mL seringas pré-cheias (id604642, APROVADO 29-07-2024: escalada RCM 3->6->12 mg vs 6->12->12 mg ESC/AHA; solo adultos; no refrigerar; descartar 2 mL de jeringa 12 mg/4 mL para 6 mg; eficacia IO no demostrada)",
+        "Cordarone 150 mg/3 mL (id2179, Reg. 8468009, renov. 14-09-2023: 60 mg alcohol bencílico/ampolla; solo D5%; >=600 mg/L; material sin DEHP; no repetir bolo <15 min fuera de RCP; bradicardia fatal con sofosbuvir)",
+        "Sulfato de Magnésio Basi 200 mg/mL (id692824, Reg. 5885926/5894563: 20 % = 2 g/10 mL, +33 % vs 15 % ES; Torsades bolo 2 g en 10–15 min)"
+      ]
+    },
+    {
+      "profile_id": "tx-major-trauma-hemorrhagic-shock-adult",
+      "current_repo_sha256": "a5aa8e23c3fbb80f01320a64c6b6d1233f7a2b505e50b1feb8cc10455fe98a24",
+      "pt_status_target": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "verified_infomed_rcms_to_bind": [
+        "Ataxanic 100 mg/mL ácido tranexâmico (id661504, Reg. 5836069–5836119, 1.ª AIM 09-05-2022: vía IV estrictamente exclusiva, alerta fatal intratecal/epidural + rotulación obligatoria de jeringas; 2 erratas del fabricante detectadas en §4.2 mg/10 mL y §4.3 intravascular)"
+      ],
+      "residual_not_evaluable_pt": [
+        "Gluconato de cálcio 10 % IV",
+        "Cloreto de cálcio 10 % IV"
+      ]
+    },
+    {
+      "profile_id": "tx-acute-bacterial-meningitis-adult",
+      "current_repo_sha256": "74b3ada437d1b4648a30c28eac37cb6298c5f33019137df32ad15305c08714e5",
+      "pt_status_target": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "verified_infomed_rcms_to_bind": [
+        "Vancomicina Hikma 500/1000 mg (id54829, Reg. 5569876–5570437, §10 07/2026: carga 25–30 mg/kg TBW, <=5 mg/mL, <=10 mg/min, >=60 min, incompatible beta-lactámicos)",
+        "Meropenem Atral 500/1000 mg (id666965: 2 g c/8 h meningitis; evitar valproato; salvedad §8/§10 en blanco)"
+      ],
+      "residual_not_evaluable_pt": [
+        "Ampicilina IV",
+        "Dexametasona IV"
+      ]
+    },
+    {
+      "profile_id": "tx-ich-and-sah-adult",
+      "current_repo_sha256": "9ce967e7e957a34e8bfb55dbcb212e3642d53431428e026a8f27edfac8a4103f",
+      "pt_status_target": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "verified_infomed_rcms_to_bind": [
+        "Labetalol Pharmakern 5 mg/mL (id632442: alerta bolo RCM 50 mg vs inicio prudente 10–20 mg guías AHA/ESO; decúbito supino y no incorporar 3 h; incompatible bicarbonato 4,2 %; placeholders §8/§9)"
+      ],
+      "residual_not_evaluable_pt": [
+        "Nicardipina IV (AUE/AEX Loxen sin RCM directo)",
+        "Urapidil IV",
+        "Nimodipino oral"
+      ]
+    }
+  ],
+  "five_unlocalized_pt_drugs_preserved_not_evaluable": [
+    {
+      "drug": "Tiamina IV",
+      "pt_status": "not_evaluable",
+      "official_finding": "Solo en lista INFARMED AUE/AEX (Tiamina Labesfal 100 mg/2 ml) sin RCM directo; no extrapolar Benerva ES"
+    },
+    {
+      "drug": "Pilocarpina colirio 2 %",
+      "pt_status": "not_evaluable",
+      "official_finding": "AIM revocada 2001; solo en lista INFARMED AUE/AEX (Pilocarpine-Isopto 2 %) sin RCM directo; no extrapolar Colircusí ES"
+    },
+    {
+      "drug": "Nicardipino (Nicardipina IV)",
+      "pt_status": "not_evaluable",
+      "official_finding": "Solo en lista INFARMED AUE/AEX (Loxen 10 mg/10 ml) sin RCM directo; no extrapolar ES/FR/US"
+    },
+    {
+      "drug": "Levotiroxina IV",
+      "pt_status": "not_evaluable",
+      "official_finding": "Sin presentación IV confirmada en INFARMED/EMA para PT; no extrapolar Levotiroxina Sanofi ES"
+    },
+    {
+      "drug": "Clevidipino IV",
+      "pt_status": "not_evaluable",
+      "official_finding": "0 registros en Infomed / EMA para PT; no extrapolar Cleviprex ES"
+    }
+  ],
+  "profiles_51_catalog": [
+    {
+      "profile_id": "tx-cap-adult",
+      "tier": "P0",
+      "active_version_after_v14_v15": "v6",
+      "last_updated_stage": "V12",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ATS/IDSA 2025 (Table 6), ERS/ESCMID, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "INFOMED_DIRECT_READ_NO_P0_REEMIT",
+        "summary": "Clavamox DT 875/125 mg (id1906, renov. 15-05-2023) leído directo; §10 en blanco",
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-pediatric-croup",
+      "tier": "P0",
+      "active_version_after_v14_v15": "v3",
+      "last_updated_stage": "V8",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "AEP/SEUP, NICE CKS, CPS, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PT_PRIOR_VERIFIED_OR_NOT_IN_31_QUEUE",
+        "summary": "Fuera de cola PT-31 (dexametasona/adrenalina/prednisolona núcleo clínico EU/ES/Intl)",
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-acute-asthma-exacerbation-adult",
+      "tier": "P0",
+      "active_version_after_v14_v15": "v4",
+      "last_updated_stage": "V12",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "GINA 2026 (Box 9-6), GEMA, BTS/SIGN, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "INFOMED_DIRECT_READ_NO_P0_REEMIT",
+        "summary": "Sulfato de Magnésio Basi 200 mg/mL (id692824, 20 % vs 15 % ES; off-label asma coherente con DEC-ASTHMA-MGSO4-OFFLABEL-01)",
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-copd-exacerbation-adult",
+      "tier": "P0",
+      "active_version_after_v14_v15": "v4",
+      "last_updated_stage": "V12",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "GOLD 2026, GesEPOC, ERS/ATS, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "INFOMED_DIRECT_READ_NO_P0_REEMIT",
+        "summary": "Clavamox DT 875/125 mg (id1906: sin sulfitos/aspartamo en comprimido; 7:1 no recomendado ClCr <30 mL/min)",
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-stemi-acute-phase-adult",
+      "tier": "P0",
+      "active_version_after_v14_v15": "v5",
+      "last_updated_stage": "V9",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ESC 2023 ACS, AHA/ACC, EMA Metalyse, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PT_PRIOR_VERIFIED_EMA_INFOMED",
+        "summary": "Actilyse (Infomed 24-06-2026), Metalyse EMA, Heparina Sódica PT verificados previamente",
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-eap-acute-pulmonary-edema-adult",
+      "tier": "P0",
+      "active_version_after_v14_v15": "v3",
+      "last_updated_stage": "V8",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ESC 2021/2023 HF (STRONG-HF I B), AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PT_PRIOR_VERIFIED_OR_NOT_IN_31_QUEUE",
+        "summary": "Fuera de cola PT-31 (núcleo clínico ESC 2023/ES)",
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-atrial-fibrillation-rvr-adult",
+      "tier": "P0",
+      "active_version_after_v14_v15": "v3",
+      "last_updated_stage": "V8",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ESC 2024 AF, AHA/ACC, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "INFOMED_DIRECT_READ_NO_P0_REEMIT",
+        "summary": "Cordarone 150 mg/3 mL (id2179, Reg. 8468009, renov. 14-09-2023: 60 mg alcohol bencílico, solo D5%, >=600 mg/L, sin DEHP)",
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-renal-colic-and-uti-adult",
+      "tier": "P0",
+      "active_version_after_v14_v15": "v7_claude",
+      "last_updated_stage": "Claude_V13_Monuril_Fix",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "EAU 2025, IDSA/ESCMID, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "CLOSED_P0_MONURIL_BY_CLAUDE_V7",
+        "summary": "Monuril 3 g (id5725: 0,002 mg sulfitos §2/§4.4 corregido en v7_claude + Matriz v4_claude; detector MONURIL_PT_SULFITE_CONTRADICTION=0); Toradol PT (07-06-2024) mantiene techo conservador; Furadantina/Tansulosina previos preservados",
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-pulmonary-embolism-dvt-adult",
+      "tier": "P0",
+      "active_version_after_v14_v15": "v4",
+      "last_updated_stage": "V8",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ESC 2019 PE, CHEST, EMA DOACs, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PT_PRIOR_VERIFIED_EMA_INFOMED",
+        "summary": "Actilyse PT, Heparina Sódica PT, Arixtra/DOACs EMA centralizados válidos en PT",
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-syncope-ed-adult",
+      "tier": "P0",
+      "active_version_after_v14_v15": "v4",
+      "last_updated_stage": "V8",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ESC 2018 Syncope, Orden PRA/375/2018 ES, DL 151/2017 PT",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PT_REGULATORY_DRIVING_RULE_VERIFIED",
+        "summary": "DL 151/2017 Anexo V PT verificado; sin fármaco nacional PT pendiente",
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-ssti-cellulitis-abscess-adult",
+      "tier": "P0",
+      "active_version_after_v14_v15": "v5",
+      "last_updated_stage": "V9",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "IDSA SSTI, WSES, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "INFOMED_DIRECT_READ_NO_P0_REEMIT",
+        "summary": "Clavamox DT (id1906), Floxapen IV (id54032), Cefazolina Basi (id677364), Clincina (id1941), Vancomicina Hikma (id54829) leídos directo sin mover Matriz v4_claude",
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-acute-gout-flare-adult",
+      "tier": "P1_OUTSIDE_PT31_QUEUE",
+      "active_version_after_v14_v15": "v2",
+      "last_updated_stage": "V9",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "EULAR 2016, ACR 2020, NICE NG219, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "LOCKED_BY_OWNER_DECISION_PT",
+        "summary": "Colchicine 1 mg Jaba Recordati PT (med_id=2073) BLOQUEADA por DEC-PT-RCM-03/04 (NOT_EVALUABLE_PT_REGIMEN_NOT_DECIDED — NO reabierta)",
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-anaphylaxis-adult-pediatric",
+      "tier": "P1_OUTSIDE_PT31_QUEUE",
+      "active_version_after_v14_v15": "v2",
+      "last_updated_stage": "V12",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "EAACI 2021, Resuscitation Council UK, decisiones propietario 13/16-11-2026, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PT_PRIOR_VERIFIED_OR_NOT_IN_31_QUEUE",
+        "summary": "Decisiones propietario (<6 m IM 0,01 mL/kg sin diluir + perfusión IV 1 mg/100 mL) intactas",
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-acute-ischemic-stroke-adult",
+      "tier": "P1_OUTSIDE_PT31_QUEUE",
+      "active_version_after_v14_v15": "v2",
+      "last_updated_stage": "V9",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ESO 2021/2023, AHA/ASA 2026, EMA Metalyse 25 mg, Actilyse ES/PT",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PT_PRIOR_VERIFIED_EMA_INFOMED",
+        "summary": "Actilyse PT (Infomed 24-06-2026) y Metalyse 25 mg EMA centralizado válidos en PT",
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-nste-acs-adult",
+      "tier": "P1_OUTSIDE_PT31_QUEUE",
+      "active_version_after_v14_v15": "v2",
+      "last_updated_stage": "V9",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ESC 2023 ACS, AHA/ACC, EMA Arixtra, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PT_PRIOR_VERIFIED_EMA_INFOMED",
+        "summary": "Arixtra 2,5 mg EMA + Heparina Sódica PT verificados",
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-acute-adrenal-crisis-adult",
+      "tier": "P1_OUTSIDE_PT31_QUEUE",
+      "active_version_after_v14_v15": "v2",
+      "last_updated_stage": "V9",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "Endocrine Society 2016, NICE NG243 2024, ESE, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PT_PRIOR_VERIFIED_INFOMED",
+        "summary": "Solu-Cortef 100 mg/2 mL PT verificado previamente",
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-high-risk-acute-headache-gca-and-cvt-adult",
+      "tier": "P1_OUTSIDE_PT31_QUEUE",
+      "active_version_after_v14_v15": "v2",
+      "last_updated_stage": "V9",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "EULAR 2018/2023 GCA, ESO 2017 CVT, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PT_PRIOR_VERIFIED_INFOMED",
+        "summary": "Lepicortinolo 20 mg PT + Heparina Sódica PT verificados previamente",
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-major-burns-and-smoke-inhalation-adult",
+      "tier": "P1_OUTSIDE_PT31_QUEUE",
+      "active_version_after_v14_v15": "v2",
+      "last_updated_stage": "V9",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ABA/EBA Burns, EMA Cyanokit 5 g, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PT_PRIOR_VERIFIED_EMA",
+        "summary": "Cyanokit 5 g hidroxocobalamina EMA centralizado válido en PT",
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-severe-accidental-hypothermia-and-heat-stroke-adult",
+      "tier": "P1_OUTSIDE_PT31_QUEUE",
+      "active_version_after_v14_v15": "v2",
+      "last_updated_stage": "V9",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ERC 2021 Fig. 5 (regla conservadora adrenalina <30 °C), AHA 2025 Part 10 (S578-S672), WMS",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PT_NOT_IN_31_QUEUE_NON_DRUG_CORE",
+        "summary": "Celda COR/LOE específica AHA 2025 <30 °C no expuesta en acceso abierto -> regla ERC 2021 vigente; contraste ERC vs AHA en cola ChatGPT+Scite (SCITE-HR-08)",
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult",
+      "tier": "P1_OUTSIDE_PT31_QUEUE",
+      "active_version_after_v14_v15": "v2",
+      "last_updated_stage": "V9",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ESC 2025 Myocarditis & Pericarditis (ehaf192: §4.5.4 p. 3976, §6.2.1.2, §6.3.1.1 p. 3993, §6.4.2.1-3), ATLS",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PT_NOT_IN_31_QUEUE_NON_DRUG_CORE",
+        "summary": "Celda Class/Level exacta de §6.3.1.1 no accesible en abierto -> sin inventar; contraste drenaje/VA-ECMO en cola ChatGPT+Scite (SCITE-HR-09)",
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-dka-hhs-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v3",
+      "last_updated_stage": "V12",
+      "reemitted_in_v14_v15": false,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ADA 2026 §16 (2-4 h solapamiento SC), DEC-ADULT-DKA-K-ESCALATION-01, INSTR-K-MEQ-EQUIVALENCE-01, EMA Actrapid",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [
+          "Bicarbonato Braun/Labesfal (adjunto pH<6,9)",
+          "EMA Actrapid"
+        ],
+        "residual_not_evaluable_pt": [
+          "Cloreto de potássio concentrado IV (PT nacional)"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-upper-gi-bleeding-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v3",
+      "last_updated_stage": "V13",
+      "reemitted_in_v14_v15": false,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ESGE 2021/2026, Baveno VIII 2026, HALT-IT, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [
+          "Glypressine (id30249)",
+          "Terlipressina Altan (id608082)",
+          "Ataxanic (id661504)"
+        ],
+        "residual_not_evaluable_pt": [
+          "Pantoprazol IV",
+          "Somatostatina IV",
+          "Eritromicina IV"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-acute-bacterial-meningitis-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v1",
+      "last_updated_stage": "V8",
+      "reemitted_in_v14_v15": false,
+      "targeted_patch_spec_flag": "TARGETED_PATCH_SPEC_BATCH2_NOT_STAGED_LOCALLY",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ESCMID 2016, NICE NG240 2024, IDSA, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [
+          "Vancomicina Hikma (id54829, 07/2026)",
+          "Meropenem Atral (id666965)"
+        ],
+        "residual_not_evaluable_pt": [
+          "Ampicilina IV",
+          "Dexametasona IV"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-sepsis-septic-shock-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v4",
+      "last_updated_stage": "V13",
+      "reemitted_in_v14_v15": false,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "Surviving Sepsis Campaign (SSC 2021/2026), AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [
+          "Noradrenalina Aguettant/Kalceks (1 mg/mL base = 2x ES)",
+          "Vancomicina Hikma",
+          "Pip/Tazo Aurobindo",
+          "Meropenem Atral",
+          "Cefepima Kabi",
+          "Bicarbonato Braun/Labesfal"
+        ],
+        "residual_not_evaluable_pt": [
+          "Vasopresina IV"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-status-epilepticus-adult-pediatric",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v4",
+      "last_updated_stage": "V14_V15_FINAL",
+      "reemitted_in_v14_v15": true,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "AES/ESETT 2020, fenitoína adulta 2 g (16/11), HSE 2025 (DEC-PED-SE-PROTOCOL-01), EMA Buccolam, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [
+          "Levetiracetam Altan (06/11/2025)",
+          "Fenobarbital Labesfal (6 LASA, 936 mg/mL PG, 10x API)",
+          "Diazepam Basi (5 excipientes, sin PVC)",
+          "EMA Buccolam"
+        ],
+        "residual_not_evaluable_pt": [
+          "Midazolam IV",
+          "Valproato IV",
+          "Fenitoína IV",
+          "Tiamina IV (AUE/AEX)"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-ich-and-sah-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v1",
+      "last_updated_stage": "V8",
+      "reemitted_in_v14_v15": false,
+      "targeted_patch_spec_flag": "TARGETED_PATCH_SPEC_BATCH3_NOT_STAGED_LOCALLY",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "AHA/ASA 2022 ICH & 2023 aSAH, ESO 2025 ICH, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [
+          "Labetalol Pharmakern (id632442: bolo 50 mg RCM vs 10-20 mg guías, postura 3 h, incompatible bicarbonato 4,2%)"
+        ],
+        "residual_not_evaluable_pt": [
+          "Nicardipina IV (AUE/AEX Loxen)",
+          "Urapidil IV",
+          "Nimodipino oral"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-severe-hyperkalemia-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v1",
+      "last_updated_stage": "V8",
+      "reemitted_in_v14_v15": false,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "UKKA 2023, KDIGO, ERC 2021, EMA Actrapid/Lokelma, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [
+          "Bicarbonato Braun/Labesfal (solo acidosis)",
+          "EMA Actrapid",
+          "EMA Lokelma"
+        ],
+        "residual_not_evaluable_pt": [
+          "Gluconato de cálcio 10 % IV",
+          "Cloreto de cálcio 10 % IV"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-acetaminophen-and-opioid-overdose-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v1",
+      "last_updated_stage": "V8",
+      "reemitted_in_v14_v15": false,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "TOXBASE/NPIS SNAP, AHA 2023, EMA Nyxoid, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [
+          "EMA Nyxoid 1,8 mg nasal"
+        ],
+        "residual_not_evaluable_pt": [
+          "N-acetilcisteína IV",
+          "Naloxona IV"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-bradyarrhythmia-and-tachyarrhythmia-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v1",
+      "last_updated_stage": "V8",
+      "reemitted_in_v14_v15": false,
+      "targeted_patch_spec_flag": "TARGETED_PATCH_SPEC_BATCH4_NOT_STAGED_LOCALLY",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ESC 2019 SVT & 2022 VA, AHA/ACC, ERC 2021, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "CLOSED_DIRECT_INFOMED_RCM_CORE_PT_PRODUCTS",
+        "verified_direct_infomed_or_ema": [
+          "Adenosina Kabi 3 mg/mL (3->6->12 mg, solo adultos, no refrigerar)",
+          "Cordarone 150 mg/3 mL (60 mg alcohol bencílico, D5%, >=600 mg/L, sin DEHP)",
+          "MgSO4 Basi 20 % (2 g/10 mL)",
+          "Isoprenalina Macure PT previa"
+        ],
+        "residual_not_evaluable_pt": [],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-major-trauma-hemorrhagic-shock-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v1",
+      "last_updated_stage": "V8",
+      "reemitted_in_v14_v15": false,
+      "targeted_patch_spec_flag": "TARGETED_PATCH_SPEC_BATCH4_NOT_STAGED_LOCALLY",
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "European Guideline on Major Bleeding & Coagulopathy (6th ed. 2023), CRASH-2/3, ATLS, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [
+          "Ataxanic 100 mg/mL TXA (id661504: IV exclusiva, alerta fatal intratecal + rotulación jeringas + 2 erratas fabricante)"
+        ],
+        "residual_not_evaluable_pt": [
+          "Gluconato/Cloreto de cálcio 10 % IV"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-severe-symptomatic-hyponatremia-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v1",
+      "last_updated_stage": "V8",
+      "reemitted_in_v14_v15": false,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ESE/ERA-EDTA/ESICM European Clinical Practice Guideline (Spasovski), AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [],
+        "residual_not_evaluable_pt": [
+          "NaCl hipertónico/concentrado IV",
+          "Desmopresina IV"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v3",
+      "last_updated_stage": "V14_V15_FINAL",
+      "reemitted_in_v14_v15": true,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "WATERFALL 2022, IAP/APA, TG18 Cholangitis, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "CLOSED_DIRECT_INFOMED_RCM_CORE_PT_PRODUCTS",
+        "verified_direct_infomed_or_ema": [
+          "Pip/Tazo Aurobindo",
+          "Metronidazol IV Braun (10/2025)",
+          "Meropenem Atral",
+          "Cefepima Kabi",
+          "Ceftriaxona PT"
+        ],
+        "residual_not_evaluable_pt": [],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-hypertensive-emergency-and-aortic-dissection-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v4",
+      "last_updated_stage": "V13",
+      "reemitted_in_v14_v15": false,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ESC 2024 Hypertension & Aortic, AHA/ACC 2025, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [
+          "Labetalol Pharmakern (id632442)",
+          "Brevibloc PT previo"
+        ],
+        "residual_not_evaluable_pt": [
+          "Clevidipino IV (0 registros PT)",
+          "Nicardipina IV (AUE/AEX Loxen)",
+          "Urapidil IV"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v2",
+      "last_updated_stage": "V12",
+      "reemitted_in_v14_v15": false,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "CPS 2026 Febrile Infant 0-90 d, AAP 2021, Phoenix Sepsis 2024, NICE NG9, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [
+          "Gentamicina Labesfal (06-06-2024: 4-7 mg/kg/d RN, bisulfito E222/parabenos)"
+        ],
+        "residual_not_evaluable_pt": [
+          "Cefotaxima IV",
+          "Ampicilina IV"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-thyroid-storm-and-myxedema-coma-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v4",
+      "last_updated_stage": "V13",
+      "reemitted_in_v14_v15": false,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "Consenso Conjunto 2026 ETA/BTA/SfE/WEDS (ETJ-26-0043, PMC13506520, DEC-V11-THYROID-STEROID-01), ATA 2016 comparador, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [
+          "Propycil 50 mg PTU (id7185)",
+          "Metibasol 5 mg (id5507)",
+          "Solu-Cortef PT",
+          "Brevibloc PT"
+        ],
+        "residual_not_evaluable_pt": [
+          "Levotiroxina IV (no confirmada en INFARMED/EMA PT)",
+          "Propranolol oral"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v3",
+      "last_updated_stage": "V14_V15_FINAL",
+      "reemitted_in_v14_v15": true,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "WSES 2020/2021, SIS/IDSA, AGA, NICE NG147, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "CLOSED_DIRECT_INFOMED_RCM_CORE_PT_PRODUCTS",
+        "verified_direct_infomed_or_ema": [
+          "Meropenem Atral",
+          "Pip/Tazo Aurobindo",
+          "Metronidazol IV Braun (10/2025)",
+          "Clavamox DT 875/125 mg",
+          "Cefepima Kabi",
+          "Ceftriaxona PT"
+        ],
+        "residual_not_evaluable_pt": [],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-obstetric-emergencies-preeclampsia-eclampsia-pph",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v2",
+      "last_updated_stage": "V14_V15_FINAL",
+      "reemitted_in_v14_v15": true,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ESC 2024, NICE NG133, WHO/FIGO PPH (WOMAN), AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [
+          "Sulfato de Magnésio Basi 20 % (2 g/10 mL)",
+          "Labetalol Pharmakern 5 mg/mL",
+          "Ataxanic 100 mg/mL TXA"
+        ],
+        "residual_not_evaluable_pt": [
+          "Oxitocina IV",
+          "Hidralazina IV"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v3",
+      "last_updated_stage": "V14_V15_FINAL",
+      "reemitted_in_v14_v15": true,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "EGS Glaucoma, AAO PAC, AAO-HNS Epistaxis, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [
+          "Carbinib 250 mg (29-10-2024)",
+          "Timoptol 2,5/5 mg/mL (25-03-2022)",
+          "Ataxanic 100 mg/mL"
+        ],
+        "residual_not_evaluable_pt": [
+          "Pilocarpina colirio 2 % (AUE/AEX Pilocarpine-Isopto 2 % sin RCM directo)"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v3",
+      "last_updated_stage": "V14_V15_FINAL",
+      "reemitted_in_v14_v15": true,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ESMO/ECIL/IDSA Febrile Neutropenia, Cairo-Bishop TLS, EMA Fasturtec, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "CLOSED_DIRECT_INFOMED_RCM_AND_EMA_CENTRALIZED",
+        "verified_direct_infomed_or_ema": [
+          "Cefepima Kabi 1 g",
+          "Pip/Tazo Aurobindo",
+          "Meropenem Atral",
+          "Vancomicina Hikma (07/2026)",
+          "EMA Fasturtec"
+        ],
+        "residual_not_evaluable_pt": [],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v1",
+      "last_updated_stage": "V8",
+      "reemitted_in_v14_v15": false,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "Endocrine Society 2023 HCM, EAST Rhabdomyolysis, EMA Zometa/Xgeva, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [
+          "Bicarbonato Braun/Labesfal (adjunto no rutinario)",
+          "EMA Zometa 4 mg",
+          "EMA Xgeva 120 mg (off-label)"
+        ],
+        "residual_not_evaluable_pt": [
+          "Calcitonina injetável nacional PT"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v2",
+      "last_updated_stage": "V9",
+      "reemitted_in_v14_v15": false,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "EAU 2025 Urology, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "RETAINED_PRIOR_MANUFACTURER_RCM_NOT_IN_32_INFOMED_BATCH",
+        "verified_direct_infomed_or_ema": [
+          "Tansulosina Farmoz 0,4 mg (INFARMED 20-04-2018 previa no repetida por Work)"
+        ],
+        "residual_not_evaluable_pt": [
+          "Descarga directa portal Infomed no repetida al constar RCM previo"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v3",
+      "last_updated_stage": "V14_V15_FINAL",
+      "reemitted_in_v14_v15": true,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ESVS 2020 ALI, ESVS/WSES AMI, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "CLOSED_DIRECT_INFOMED_RCM_CORE_PT_PRODUCTS",
+        "verified_direct_infomed_or_ema": [
+          "Pip/Tazo Aurobindo",
+          "Metronidazol IV Braun (10/2025)",
+          "Heparina Sódica 5 % PT previa",
+          "Ceftriaxona PT"
+        ],
+        "residual_not_evaluable_pt": [],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v2",
+      "last_updated_stage": "V13",
+      "reemitted_in_v14_v15": false,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "EASL 2018/2022/2024 Decompensated Cirrhosis, EMA PRAC 2022 Terlipressina, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [
+          "Glypressine (id30249)",
+          "Terlipressina Altan (id608082)",
+          "Noradrenalina Aguettant/Kalceks",
+          "Pip/Tazo",
+          "Meropenem"
+        ],
+        "residual_not_evaluable_pt": [
+          "Albumina humana 20 %",
+          "Rifaximina 550 mg"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-severe-agitation-serotonin-syndrome-and-nms-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v1",
+      "last_updated_stage": "V8",
+      "reemitted_in_v14_v15": false,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ACEP Agitation 2023, Hunter Criteria SS, EMA Zyprexa/Agilus, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [
+          "Diazepam Basi (id687884)",
+          "Zyvoxid (desencadenante IMAO)",
+          "EMA Zyprexa 10 mg IM",
+          "EMA Agilus 120 mg"
+        ],
+        "residual_not_evaluable_pt": [
+          "Droperidol IV/IM",
+          "Haloperidol injetável",
+          "Ciproheptadina oral"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v3",
+      "last_updated_stage": "V14_V15_FINAL",
+      "reemitted_in_v14_v15": true,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "WSES/SIS NSTI, IDSA SSTI, UK BAD SJS/TEN, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "CLOSED_DIRECT_INFOMED_RCM_CORE_PT_PRODUCTS",
+        "verified_direct_infomed_or_ema": [
+          "Clincina 600 mg/4 mL",
+          "Zyvoxid 600 mg/300 mL",
+          "Meropenem Atral",
+          "Vancomicina Hikma (07/2026)",
+          "Pip/Tazo Aurobindo"
+        ],
+        "residual_not_evaluable_pt": [],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v3",
+      "last_updated_stage": "V13",
+      "reemitted_in_v14_v15": false,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ASAM 2020 AWS, EFNS Wernicke, NICE CG100, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [
+          "Diazepam Basi",
+          "Fenobarbital Labesfal (Alcoolismo contraindicado §4.3 -> off-label, 6 LASA, 936 mg/mL PG)",
+          "MgSO4 Basi 20 %"
+        ],
+        "residual_not_evaluable_pt": [
+          "Tiamina IV (AUE/AEX Tiamina Labesfal sin RCM directo)"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v3",
+      "last_updated_stage": "V14_V15_FINAL",
+      "reemitted_in_v14_v15": true,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "EAN/PNS 2023 GBS, International MG Consensus, EMA Kiovig, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "CLOSED_DIRECT_INFOMED_RCM_AND_EMA_CENTRALIZED",
+        "verified_direct_infomed_or_ema": [
+          "Mestinon 60 mg (08-07-2020, revestido sacarosa no divisible, 90 d post-apertura)",
+          "EMA Kiovig 100 mg/mL"
+        ],
+        "residual_not_evaluable_pt": [],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-infective-endocarditis-and-septic-arthritis-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v3",
+      "last_updated_stage": "V14_V15_FINAL",
+      "reemitted_in_v14_v15": true,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "ESC 2023 Infective Endocarditis, BSR/BOA Septic Arthritis, IDSA, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [
+          "Floxapen IV (27-09-2023: 1 h a 25 °C, hipopotasemia refractaria, HAGMA)",
+          "Gentamicina Labesfal (bisulfito E222, parabenos, 4 LASA, 1555 A>G)",
+          "Vancomicina Hikma (07/2026)",
+          "Cefazolina Basi 1 g"
+        ],
+        "residual_not_evaluable_pt": [
+          "Ampicilina IV"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v3",
+      "last_updated_stage": "V13",
+      "reemitted_in_v14_v15": false,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "BOAST/NICE NG37 Open Fractures, AOSpine 2024 SCI, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "CLOSED_DIRECT_INFOMED_RCM_CORE_PT_PRODUCTS",
+        "verified_direct_infomed_or_ema": [
+          "Cefazolina Basi 1 g",
+          "Gentamicina Labesfal (06-06-2024)",
+          "Pip/Tazo",
+          "Metronidazol IV Braun",
+          "Clincina",
+          "Vancomicina Hikma",
+          "Noradrenalina Aguettant/Kalceks"
+        ],
+        "residual_not_evaluable_pt": [],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v3",
+      "last_updated_stage": "V13",
+      "reemitted_in_v14_v15": false,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "AHA 2023 Poisoning (Lavonas: HDI COR 1 B-NR, VA-ECMO p. e170 COR 2a C-LD), EXTRIP, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [
+          "Bicarbonato Braun (12/2025: errata 'hipercaliemia' §4.4/§5.1)",
+          "Bicarbonato Labesfal (26-09-2023)",
+          "Noradrenalina PT 1 mg/mL base"
+        ],
+        "residual_not_evaluable_pt": [
+          "Fomepizol (circuito PT)",
+          "Tiamina IV (AUE/AEX)"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "profile_id": "tx-pediatric-critical-status-epilepticus-dka-and-intussusception",
+      "tier": "P1_PT31_TRACKED",
+      "active_version_after_v14_v15": "v4",
+      "last_updated_stage": "V14_V15_FINAL",
+      "reemitted_in_v14_v15": true,
+      "targeted_patch_spec_flag": null,
+      "general_clinical_core_layer": {
+        "status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+        "sources_eu_es_intl": "HSE 2025 (DEC-PED-SE-PROTOCOL-01), RCH 2025 (DEC-PED-DKA-PROTOCOL-01), INSTR-K-MEQ-EQUIVALENCE-01, EMA Buccolam/Actrapid, AEMPS CIMA ES",
+        "blocked_by_unverified_pt_regulatory": false
+      },
+      "portugal_national_regulatory_layer": {
+        "status": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+        "verified_direct_infomed_or_ema": [
+          "Levetiracetam Altan (06/11/2025)",
+          "Fenobarbital Labesfal",
+          "Diazepam Basi",
+          "EMA Buccolam",
+          "EMA Actrapid"
+        ],
+        "residual_not_evaluable_pt": [
+          "Cloreto de potássio concentrado IV",
+          "Manitol 20 % IV",
+          "NaCl 3 % hipertónico"
+        ],
+        "cross_country_extrapolation_used": false
+      },
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    }
+  ]
+}

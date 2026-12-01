@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom';
 import { CategoryBadge, EvidenceBadge } from '../components/Badges';
 import { ClinicalText } from '../components/ClinicalText';
 import { DraftBanner } from '../components/DraftBanner';
+import { FavoriteButton } from '../components/FavoriteButton';
 import { Icon } from '../components/Icon';
 import { db, getDrug, getModule, isWeightBased } from '../data';
 import type { Drug } from '../data/schema';
@@ -70,7 +71,8 @@ function DrugDetailView({ drug }: { drug: Drug }) {
               {i18n.language !== 'en' && localName !== drug.name && drug.synonyms.length ? ' · ' : null}
               {drug.synonyms.join(', ')}
             </p>
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <FavoriteButton favorite={{ kind: 'drug', id: drug.id }} subject={drug.name} />
               <CategoryBadge category={drug.category} />
               {mod && <EvidenceBadge status={mod.evidence.status} />}
               <span className="inline-flex items-center rounded-full border border-border px-2.5 py-1 text-xs font-semibold text-muted">

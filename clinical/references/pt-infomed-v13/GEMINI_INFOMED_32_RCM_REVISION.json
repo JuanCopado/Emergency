@@ -1,0 +1,1757 @@
+{
+  "schema": "emergency.gemini-infomed-32-rcm-revision.pr163.v1",
+  "generated_utc": "2026-12-01T01:40:00Z",
+  "head_referenced": "1a4586886c0d5d8387385f3287caa2841bc2f4a6",
+  "pr_reference": "PR163 (Cierre Científico y Farmacológico Final V13)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "cross_country_smpc_extrapolation_allowed": false,
+  "third_party_sources_accepted_as_infomed_direct": false,
+  "colchicine_pt_reopened": false,
+  "audit_methodology": {
+    "source_folder": "03_GEMINI/INFOMED_RCM_PDFS",
+    "recovery_report_consumed": "INFORME_CIERRE_INFOMED_OLA3_20261201.md + INFORME_CONSOLIDADO_INFOMED_Y_WINDOWS_587230d_20261201.md + PROCEDENCIA_Y_SHA256_INFOMED_RCM_20261201.md + extraccion_automatica_secciones_v2.json",
+    "full_scientific_reading_count": 32,
+    "heuristic_extraction_treated_as_sufficient": false,
+    "previously_blocked_pypdf_files_fully_read_via_drive": [
+      "w2_fenobarbital_labesfal_100mg1ml_inj_id3359.pdf",
+      "w3_gentamicina_labesfal_inj_80mg2ml_id30651.pdf",
+      "w3_terlipressina_glypressine_1mg5ml_id30249.pdf",
+      "w2_labetalol_pharmakern_5mgml_id632442.pdf (texto 1–10 completo; apenas carimbo 'APROVADO EM INFARMED' com glifos deslocados)",
+      "w2_linezolida_zyvoxid_600mg300ml_perfusao_id31785.pdf (§10 efetivamente vazio no PDF)"
+    ],
+    "sha256_verification_disclosure": "Todos os 32 tamanhos em bytes no Google Drive foram conferidos 1:1 com os relatórios de proveniência e `extraccion_automatica_secciones_v2.json` de Work (32/32 idênticos). Os digests SHA-256 correspondem aos calculados localmente por Work sobre os bytes descarregados diretamente do portal oficial Infomed (`extranet.infarmed.pt`, POST same-origin); esta sessão web leu o conteúdo textual integral via API Drive sem acesso aos bytes binários brutos dos PDFs para recálculo independente do SHA-256.",
+    "validity_summary": {
+      "total_rcms": 32,
+      "with_explicit_s10_or_infarmed_stamp_date": 16,
+      "with_s9_auth_or_renewal_date_only_s10_blank": 12,
+      "with_s8_or_s9_placeholders_or_blank_dates": 4,
+      "unreadable_stamp_date_requiring_visual_check": [
+        "w2_labetalol_pharmakern_5mgml_id632442.pdf"
+      ],
+      "older_pre_2021_stamps_requiring_recency_check": [
+        "w2_cefepima_kabi_1000_id46907.pdf (APROVADO 28-06-2017)",
+        "w3_piridostigmina_mestinon_60mg_id5473.pdf (APROVADO 08-07-2020)"
+      ]
+    },
+    "material_discrepancy_counts": {
+      "p0_critical": 5,
+      "p1_high": 12,
+      "p2_moderate": 4
+    }
+  },
+  "rcms_32_complete_audit": [
+    {
+      "rcm_seq": 1,
+      "wave": "ola_1_inicial",
+      "filename": "fosfomicina_monuril_3000mg_granulado_zambon_id5725.pdf",
+      "infomed_id": 5725,
+      "bytes_work_report": 96271,
+      "bytes_drive_verified": 96271,
+      "bytes_match": true,
+      "sha256_work_provenance": "0460358e67e7183bde0022bd4a76e6b6e8bb89e57849962a2ed8203b44ee8819",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Fosfomicina Monuril 3 g granulado para solução oral",
+      "dci": "Fosfomicina (sob a forma de fosfomicina trometamol)",
+      "s3_pharmaceutical_form": "Granulado para solução oral (pó branco com odor a tangerina)",
+      "concentration_and_presentations": "5,631 g fosfomicina trometamol = 3 g fosfomicina por saqueta; embalagens de 1 e 2 saquetas",
+      "s7_mah_holder": "Zambon Produtos Farmacêuticos, Lda (Lisboa, Portugal)",
+      "s8_aim_registo": [
+        "2308187",
+        "2261881"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 27-02-1995; Última renovação: 10-11-2016",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": null,
+      "validity_status": "SERVED_BY_INFOMED_2026_12_01__S10_BLANK_IN_PDF_TEXT_LAYER",
+      "s2_composition_and_excipients": "Cada saqueta: 5,631 g fosfomicina trometamol (= 3 g fosfomicina). Excipientes com efeito conhecido: Sacarose 2,213 g; Sódio 1,4 mg (<1 mmol, praticamente isento de sódio); Sulfitos 0,002 mg.",
+      "s4_1_indications": "Cistite aguda não complicada em mulheres e adolescentes (>12 anos); profilaxia perioperatória biópsia transretal próstata em homens adultos. ITU em homens = complicada (NÃO indicada).",
+      "s4_2_posology": "Cistite aguda não complicada (>12 anos): 3 g VO dose única em jejum (2–3 h antes/após refeição), de preferência ao deitar após esvaziar a bexiga, dissolvida em copo de água e tomada de imediato. Não recomendada se ClCr < 10 mL/min. Segurança/eficácia < 12 anos não estabelecida.",
+      "s4_3_contraindications": "Hipersensibilidade à substância ativa ou excipientes (incl. sacarose/sulfitos).",
+      "s4_4_warnings": "Anafilaxia/choque anafilático; colite por Clostridioides difficile (não dar antiperistálticos); intolerância hereditária à frutose/malabsorção glucose-galactose/insuficiência sacarase-isomaltase (sacarose); reações alérgicas graves e broncospasmo raros por sulfitos.",
+      "s4_5_interactions": "Metoclopramida (e outros pró-cinéticos) reduz concentrações séricas e urinárias (evitar); alimentos retardam absorção; relatos de aumento de INR com anticoagulantes orais.",
+      "s6_2_incompatibilities": "Não aplicável.",
+      "s6_3_6_4_stability_storage": "3 anos; conservar < 25 °C.",
+      "s6_6_preparation": "Dissolver conteúdo da saqueta num copo de água e tomar imediatamente.",
+      "affected_profiles_p0": [
+        "tx-renal-colic-and-uti-adult"
+      ],
+      "affected_profiles_pt_31": [],
+      "material_discrepancies": [
+        {
+          "severity": "P0_CRITICAL",
+          "profile_id": "tx-renal-colic-and-uti-adult",
+          "finding": "Contradicción factual directa en `tx-renal-colic-and-uti-adult` v6 (`national_pharmacological_and_regulatory_adapters.PT.verified_products`), que todavía contiene la cadena obsoleta 'Fosfomicina Monuril 3 g (INFARMED 10-08-2020: SIN sulfitos en §2)'. El RCM directo de Infomed (`id5725`, Reg. 2308187/2261881) confirma literalmente en §2 `Sulfitos: 0,002 mg` y en §4.4 advertencia de hipersensibilidad/broncospasmo por sulfitos, además de `2,213 g` de sacarosa.",
+          "action": "Documentado como corrección material P0 obligatoria. No se reemite P0 v7 en V13 para no romper el puntero congelado de la Matriz de Alta V3 (`a78ff0e8...`); se deja especificación exacta lista para sincronizar en una eventual Matriz V4."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 2,
+      "wave": "ola_1_inicial",
+      "filename": "clavamox_dt_875_125mg_comprimido_bial_id1906.pdf",
+      "infomed_id": 1906,
+      "bytes_work_report": 197540,
+      "bytes_drive_verified": 197540,
+      "bytes_match": true,
+      "sha256_work_provenance": "942f1d324118db0011ca582152e6b5ef71a28fddf906e07d3c80b9ab26cff7c9",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Clavamox DT, 875 mg/125 mg, comprimidos revestidos por película (+ Clavamox DT 400 pó para suspensão oral)",
+      "dci": "Amoxicilina (tri-hidratada) + Ácido clavulânico (clavulanato de potássio)",
+      "s3_pharmaceutical_form": "Comprimido revestido por película (ranhura APENAS para facilitar deglutição, NÃO para dividir em doses iguais); RCM conjunto inclui suspensão oral 400/57 mg/5 ml",
+      "concentration_and_presentations": "875 mg amoxicilina + 125 mg ácido clavulânico (rácio 7:1); blisters 6, 12, 16 e 24 comprimidos",
+      "s7_mah_holder": "BIAL – Portela & Cª, S.A. (S. Mamede do Coronado, Portugal)",
+      "s8_aim_registo": [
+        "4716296",
+        "4716395",
+        "9766105",
+        "4716494",
+        "2922698",
+        "2922789"
+      ],
+      "s9_auth_renewal": "875/125 mg — 1.ª AIM: 05-11-1990; Última renovação: 15-05-2023. DT 400 — 1.ª AIM: 28-05-1999; Última renovação: 05-05-2023.",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": null,
+      "validity_status": "SERVED_BY_INFOMED_2026_12_01__S9_RENEWED_2023_05__S10_BLANK",
+      "s2_composition_and_excipients": "Comprimido 875/125 mg: < 1 mmol (23 mg) sódio (isento de sódio), SEM sulfitos, SEM sacarose, SEM aspartamo nem álcool benzílico. Suspensão DT 400 contém aspartamo (E951) 2,5 mg/ml (§2; nota: §4.4 menciona 3,32 mg/ml) e vestígios de álcool benzílico/maltodextrina.",
+      "s4_1_indications": "Sinusite bacteriana aguda, OMA, exacerbações agudas de bronquite crónica, PAC, cistite, pielonefrite, infeções pele/tecidos moles (celulite, mordeduras, abcesso dentário), osteomielite.",
+      "s4_2_posology": "Adultos e crianças >= 40 kg: dose padrão 875/125 mg 2×/d; dose elevada (OMA, sinusite, ITRI, ITU) 875/125 mg 3×/d. Tomar com refeição. Máx 14 dias sem reavaliação. COMPROMISSO RENAL: rácio 7:1 NÃO recomendado se ClCr < 30 mL/min.",
+      "s4_3_contraindications": "Hipersensibilidade a penicilinas/excipientes; história de reação imediata grave (anafilaxia) a outro beta-lactâmico; história prévia de icterícia/compromisso hepático por amoxicilina/clavulanato.",
+      "s4_4_warnings": "Síndrome de Kounis; DIES (síndrome de enterocolite induzida por fármacos, sobretudo crianças: vómitos 1–4 h); PEGA (pustulose exantemática generalizada aguda); convulsões em IR ou doses altas; evitar em mononucleose; cristalúria; colite por C. difficile; falso positivo Platelia Aspergillus e Coombs.",
+      "s4_5_interactions": "Anticoagulantes orais (aumento INR); metotrexato (reduz excreção); probenecida (não recomendada); micofenolato de mofetil (redução ~50% AMF pré-dose); alopurinol (mais erupções cutâneas).",
+      "s6_2_incompatibilities": "Não aplicável.",
+      "s6_3_6_4_stability_storage": "Comprimidos: 2 anos, conservar < 25 °C em local seco.",
+      "s6_6_preparation": "Administração oral com refeição (não dividir comprimido para meia dose).",
+      "affected_profiles_p0": [
+        "tx-cap-adult",
+        "tx-copd-exacerbation-adult",
+        "tx-ssti-cellulitis-abscess-adult"
+      ],
+      "affected_profiles_pt_31": [
+        "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P2_MODERATE",
+          "profile_id": "tx-copd-exacerbation-adult, tx-ssti-cellulitis-abscess-adult, tx-cap-adult",
+          "finding": "Confirmação direta Infomed: (1) rácio 7:1 NÃO recomendado se ClCr < 30 mL/min; (2) ranhura do comprimido NÃO divide em doses iguais; (3) aspartamo e vestígios de álcool benzílico existem APENAS na suspensão DT 400 (não nos comprimidos 875/125 mg); (4) inclui alertas modernos DIES e Síndrome de Kounis. Em `tx-cap-adult` v6 constava data '06/2025' de cópia externa: no RCM oficial Infomed §10 está vazio e última renovação §9 é 15-05-2023.",
+          "action": "Registar no repositório de revisão PT; não alterar P0 para não desfasar Matriz V3."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 3,
+      "wave": "ola_1_inicial",
+      "filename": "toradol_cetorolac_30mgml_injetavel_atnahs_id29585.pdf",
+      "infomed_id": 29585,
+      "bytes_work_report": 79080,
+      "bytes_drive_verified": 79080,
+      "bytes_match": true,
+      "sha256_work_provenance": "9f940f9a31eaec7f53350fef59e358d57ef73f3df2e16e75bc5051f05a1b5ec0",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "TORADOL 10 mg/1 ml solução injetável & TORADOL 30 mg/1 ml solução injetável",
+      "dci": "Cetorolac de trometamina",
+      "s3_pharmaceutical_form": "Solução injetável (5 ampolas de vidro de 1 ml)",
+      "concentration_and_presentations": "10 mg/1 ml (Reg. 3092186) e 30 mg/1 ml (Reg. 3092285)",
+      "s7_mah_holder": "Atnahs Pharma Netherlands B.V. (Dinamarca)",
+      "s8_aim_registo": [
+        "3092186",
+        "3092285"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 09-02-2000; Última renovação: 09-02-2005",
+      "s10_revision_date": "07-06-2024 (selo APROVADO EM 07-06-2024 INFARMED sob §10)",
+      "infarmed_stamp_aprovado_em": "07-06-2024",
+      "validity_status": "VERIFIED_STAMP_2024_06_07",
+      "s2_composition_and_excipients": "10 mg ou 30 mg cetorolac de trometamina em 1 ml. Excipientes com efeito conhecido: Etanol 100 mg/1 ml (10% m/v); Sódio 2,89 mg/ml (10 mg) ou 1,71 mg/ml (30 mg) (<1 mmol).",
+      "s4_1_indications": "Dor aguda moderada a grave a curto prazo que necessita analgesia tipo opiáceo; início apenas em meio hospitalar; duração máxima 5 dias (NÃO dor crónica).",
+      "s4_2_posology": "Bólus IV >= 15 seg; IM lento e profundo. Adultos < 65 anos: dose única IV 10–30 mg / IM 10–60 mg; doses múltiplas 10–30 mg IV c/6 h ou IM c/4–6 h até MÁXIMO 120 mg/dia (duração máx. 5 dias; perfusão IV contínua máx 5 mg/h até 24 h). Idosos >= 65 anos ou IR ligeira (Cr 170–442 µmol/L): dose única IV 10–15 mg / IM 10–30 mg; máx 60 mg/dia; perfusão IV contínua NÃO recomendada. Crianças 2–16 anos: 0,5–1,0 mg/kg IV (máx 2 dias múltiplas).",
+      "s4_3_contraindications": "Úlcera péptica ativa ou história de hemorragia/perfuração GI; IC grave; IR moderada/grave (Cr > 442 µmol/L) ou risco por hipovolemia/desidratação; gravidez, trabalho de parto, parto e amamentação; suspeita/confirmação hemorragia cerebrovascular, diátese hemorrágica, doentes heparinizados; crianças < 2 anos; asma/pólipos nasais/angioedema por AINEs; uso concomitante com AAS/outros AINEs ou pentoxifilina; VIA NEURAXIAL (epidural/intratecal) CONTRAINDICADA devido ao teor de etanol.",
+      "s4_4_warnings": "Elevado risco de toxicidade GI grave; corrigir hipovolemia antes; risco renal (diuréticos/IECA/ARA-II/idosos); prolonga tempo hemorragia (24–48 h); reações anafiláticas/SCARs (SSJ/NET/DRESS); 100 mg etanol/ml.",
+      "s4_5_interactions": "Contraindicado com outros AINEs/AAS e pentoxifilina; aumenta lítio e metotrexato; probenecida aumenta níveis de cetorolac; aumenta risco hemorrágico com anticoagulantes/heparina/ISRS/corticoides; reduz resposta diurética à furosemida (~20%).",
+      "s6_2_incompatibilities": "NÃO misturar em pequenos volumes (ex. mesma seringa) com sulfato de morfina, cloridrato de petidina, cloridrato de prometazina ou cloridrato de hidroxizina (precipitação do cetorolac). Compatível com SF, D5%, Ringer, LR, Plasmalyte.",
+      "s6_3_6_4_stability_storage": "3 anos; proteger da luz na embalagem exterior.",
+      "s6_6_preparation": "Bólus IV >= 15 s ou perfusão em soluções compatíveis; nunca misturar na mesma seringa com morfina/petidina/prometazina/hidroxizina.",
+      "affected_profiles_p0": [
+        "tx-renal-colic-and-uti-adult"
+      ],
+      "affected_profiles_pt_31": [],
+      "material_discrepancies": [
+        {
+          "severity": "P1_HIGH",
+          "profile_id": "tx-renal-colic-and-uti-adult",
+          "finding": "Discrepancia regulatoria ES vs PT verificada: en España (CIMA) / expectativa ola 1 el techo es `90 mg/día` (`2 días`), mientras que el RCM oficial portugués (`APROVADO EM 07-06-2024`, Reg. `3092285`) autoriza en `< 65 años` hasta `120 mg/día` y `5 días` (manteniendo `60 mg/día` en `>= 65 años` o Cr `170–442 µmol/L`, contraindicado si `Cr > 442 µmol/L`, contraindicada vía neuraxial por `100 mg/mL` etanol e incompatible en jeringa con morfina/petidina/prometazina/hidroxizina). Además `tx-renal-colic-and-uti-adult` v6 citaba una fecha antigua (`24-05-2018`).",
+          "action": "Conservar la guarda clínica conservadora (menor dosis eficaz / ciclo corto) documentando la diferencia exacta PT vs ES sin extrapolar; incluir alertas de etanol/vía neuraxial e incompatibilidad en jeringa en futura sincronización P0+Matriz V4."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 4,
+      "wave": "ola_2",
+      "filename": "w2_noradrenalina_aguettant_conc_1mgml_id717384.pdf",
+      "infomed_id": 717384,
+      "bytes_work_report": 380629,
+      "bytes_drive_verified": 380629,
+      "bytes_match": true,
+      "sha256_work_provenance": "32f7f2140a286b4a08f06dc6305da8949fd619d25607b4a26d49731239834150",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Noradrenalina Aguettant 1 mg/ml concentrado para solução para perfusão",
+      "dci": "Noradrenalina (sob a forma de tartarato de noradrenalina)",
+      "s3_pharmaceutical_form": "Concentrado estéril para solução para perfusão (pH 3,0–4,0; 250–320 mOsm/kg)",
+      "concentration_and_presentations": "1 ml = 2 mg tartarato = 1 mg NORADRENALINA BASE. Ampolas 4 ml (4 mg base / 8 mg tartarato, Reg. 5907571) e 8 ml (8 mg base / 16 mg tartarato, Reg. 5907563).",
+      "s7_mah_holder": "Laboratoire Aguettant (Lyon, França)",
+      "s8_aim_registo": [
+        "5907571",
+        "5907563"
+      ],
+      "s9_auth_renewal": "Em branco no PDF (§9 sem data preenchida)",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": null,
+      "validity_status": "SERVED_BY_INFOMED_2026_12_01__S9_S10_BLANK_IN_PDF",
+      "s2_composition_and_excipients": "2 mg tartarato (= 1 mg noradrenalina base) por ml. Excipientes (§6.1): Cloreto de sódio (3,3 mg Na+/ml; 13,2 mg/4 ml; 26,4 mg/8 ml), HCl/NaOH, API. SEM SULFITOS/METABISSULFITO.",
+      "s4_1_indications": "Adultos: restabelecimento de emergência da pressão arterial em hipotensão aguda.",
+      "s4_2_posology": "Diluir obrigatoriamente antes de usar. Diluição padrão: 2 ml em 48 ml (ou 20 ml em 480 ml) -> 40 mg/L (40 µg/ml) noradrenalina BASE (= 80 mg/L tartarato). Velocidade inicial 10–20 ml/h (0,4–0,8 mg/h base = 0,8–1,6 mg/h tartarato). Inclui Tabela 1 (base) e Tabela 2 (tartarato). Via venosa central recomendada; redução gradual (nunca suspensão súbita). Pediatria <18 anos: segurança/eficácia não estabelecida.",
+      "s4_3_contraindications": "Hipersensibilidade; hipotensão por hipovolemia (sem reposição); anestésicos halogenados/ciclopropano.",
+      "s4_4_warnings": "Não usar sem diluir; corrigir hipovolemia; vigiar isquemia periférica/necrose; tratamento de extravasamento: infiltrar 10–15 ml SF com 5–10 mg mesilato de fentolamina; precaução em trombose coronária/mesentérica/periférica, hipertiroidismo, diabetes.",
+      "s4_5_interactions": "Contraindicado com anestésicos halogenados; desaconselhado com antidepressivos tricíclicos/ISRSN/digitálicos/levodopa/anti-histamínicos; precaução rigorosa com IMAO e LINEZOLIDA (aumento ação vasopressora), bloqueadores alfa/beta (hipertensão grave), PROPOFOL (risco PRIS), hormonas tiroideias.",
+      "s6_2_incompatibilities": "Não misturar com outros medicamentos exceto diluentes da §6.6.",
+      "s6_3_6_4_stability_storage": "2 anos (< 25 °C, proteger da luz). Diluído em D5%, NaCl 0,9% ou salino-dextrose: estável 48 h a 30 °C (microbiológico: usar de imediato / máx 24 h 2–8 °C).",
+      "s6_6_preparation": "Diluir 2 ml + 48 ml (bomba seringa) ou 20 ml + 480 ml com D5%, NaCl 0,9% ou salino-dextrose (= 40 µg/ml base). Rejeitar se cor rosa ou mais escura que amarelo-pálido.",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-sepsis-septic-shock-adult",
+        "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult",
+        "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult",
+        "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult",
+        "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P0_CRITICAL",
+          "profile_id": "tx-sepsis-septic-shock-adult, tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult",
+          "finding": "FACTOR DE CONCENTRACIÓN 2× FRENTE A ESPAÑA: las ampollas portuguesas (`Noradrenalina Aguettant 1 mg/ml` y `Noradrenalina Kalceks 1 mg/ml`) contienen **1 mg/mL de noradrenalina BASE (= 2 mg/mL de tartrato/bitartrato)**, el DOBLE de concentración por mL que las ampollas estándar españolas (`0,5 mg/mL` base = `1 mg/mL` bitartrato, CIMA 70000/62002). Además, ninguna de las dos especialidades PT contiene metabisulfito sódico (§6.1) y ambas documentan interacción formal con linezolida y propofol (PRIS).",
+          "action": "Corrección material de alta seguridad justificada: reemitir `tx-sepsis-septic-shock-adult` (v3->v4) y `tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult` (v2->v3) incorporando el contrato PT verificado con alerta explícita 2× ES vs PT."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 5,
+      "wave": "ola_2",
+      "filename": "w2_noradrenalina_kalceks_conc_1mgml_id644684.pdf",
+      "infomed_id": 644684,
+      "bytes_work_report": 180923,
+      "bytes_drive_verified": 180923,
+      "bytes_match": true,
+      "sha256_work_provenance": "4410b775694de1d9c35b569c38adbd4d09318f0bb7d7d29f1abeee9745c87a52",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Noradrenalina Kalceks 1 mg/ml concentrado para solução para perfusão",
+      "dci": "Noradrenalina (sob a forma de bitartarato de noradrenalina)",
+      "s3_pharmaceutical_form": "Concentrado estéril para solução para perfusão (pH 3,0–4,0; 260–310 mOsm/kg)",
+      "concentration_and_presentations": "1 ml = 2 mg bitartarato = 1 mg NORADRENALINA BASE. Ampolas 1, 2, 4, 5, 8 e 10 ml (Reg. 5801741/5801733/5801758/5801766/5801774/5801808).",
+      "s7_mah_holder": "AS KALCEKS (Riga, Letónia)",
+      "s8_aim_registo": [
+        "5801741",
+        "5801733",
+        "5801758",
+        "5801766",
+        "5801774",
+        "5801808"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 20-11-2020",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": null,
+      "validity_status": "SERVED_BY_INFOMED_2026_12_01__S9_2020_11__S10_BLANK",
+      "s2_composition_and_excipients": "1 mg noradrenalina base (= 2 mg bitartarato) por ml. Excipientes (§6.1): Cloreto de sódio (ampola 8 ml = 26,4 mg Na+; 10 ml = 33 mg Na+), HCl, API. SEM SULFITOS/METABISSULFITO.",
+      "s4_1_indications": "Adultos: restauração de emergência da pressão arterial em hipotensão aguda.",
+      "s4_2_posology": "2 ml + 48 ml D5% (ou compatível) = 40 µg/ml base (= 80 µg/ml bitartarato). Taxa inicial 10–20 ml/h (0,4–0,8 mg/h base). Cateter venoso central; redução gradual. Pediatria <18 anos não estabelecida.",
+      "s4_3_contraindications": "Hipersensibilidade; hipovolemia; anestésicos halogenados/ciclopropano; evitar veias dos membros inferiores em idosos e doença oclusiva.",
+      "s4_4_warnings": "Idênticas a Aguettant + extravasamento: infiltrar 10–15 ml SF + 5–10 mg fentolamina (até 12 h); risco hiperglicemia; nota de choque cardiogénico/isquemia.",
+      "s4_5_interactions": "Anestésicos halogenados, tricíclicos, IMAO/linezolida, alfa/beta-bloqueadores, propofol (PRIS), hormonas tiroideias, alcaloides ergotamínicos/oxitocina.",
+      "s6_2_incompatibilities": "Incompatível com sais de ferro, álcalis e agentes oxidantes, barbitúricos, clorfeniramina, clorotiazida, nitrofurantoína, novobiocina, fenitoína, BICARBONATO DE SÓDIO, iodeto de sódio, estreptomicina, sulfadiazina, sulfafurazol.",
+      "s6_3_6_4_stability_storage": "1–2 ml: 18 meses; 4–10 ml: 2 anos (< 25 °C, proteger da luz). Diluído (4 ou 40 mg/L): 48 h a 25 °C e 2–8 °C (microbiológico imediato/24 h 2–8 °C).",
+      "s6_6_preparation": "Diluir em D5%, NaCl 0,9% ou NaCl 0,9%+D5%; compatível com PVC, EVA e PE. Rejeitar se cor castanha.",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-sepsis-septic-shock-adult",
+        "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult",
+        "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult",
+        "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult",
+        "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P0_CRITICAL",
+          "profile_id": "tx-sepsis-septic-shock-adult, tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult",
+          "finding": "Confirma el mismo factor 2× (`1 mg/mL` base = `2 mg/mL` bitartrato) sin sulfitos que Aguettant, añadiendo en §6.2 incompatibilidad explícita con bicarbonato de sodio, barbitúricos y fenitoína, y coexistencia de 6 volúmenes de ampolla (1 a 10 mL -> alto riesgo de error de volumen si se asume 1 ampolla = 4 mg).",
+          "action": "Integrado junto a Aguettant en `tx-sepsis-septic-shock-adult` v4 y `tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult` v3."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 6,
+      "wave": "ola_2",
+      "filename": "w2_pip_tazo_aurobindo_4000_500_id47071.pdf",
+      "infomed_id": 47071,
+      "bytes_work_report": 103306,
+      "bytes_drive_verified": 103306,
+      "bytes_match": true,
+      "sha256_work_provenance": "18f9119a049caa8d1bcf7d6c2da535cc5b7fca17ebb64dc942798c69b6e89d8c",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Piperacilina + Tazobactam Aurobindo 2 g + 0,25 g & 4 g + 0,5 g pó para solução para perfusão",
+      "dci": "Piperacilina sódica + Tazobactam sódico",
+      "s3_pharmaceutical_form": "Pó para solução para perfusão (frascos 30 ml e 48 ml)",
+      "concentration_and_presentations": "2 g + 0,25 g (Reg. 5247051/5247069) e 4 g + 0,5 g (Reg. 5247077/5247101)",
+      "s7_mah_holder": "Eugia Pharma (Malta) Limited",
+      "s8_aim_registo": [
+        "5247051",
+        "5247069",
+        "5247077",
+        "5247101"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 17-11-2009",
+      "s10_revision_date": "19 de dezembro de 2022",
+      "infarmed_stamp_aprovado_em": "19-12-2022",
+      "validity_status": "VERIFIED_S10_AND_STAMP_2022_12_19",
+      "s2_composition_and_excipients": "2 g/0,25 g contém 4,7 mmol (108 mg) sódio; 4 g/0,5 g contém 9,4 mmol (216 mg) sódio. §6.1: Nenhum excipiente.",
+      "s4_1_indications": "Adultos/adolescentes: pneumonia grave (incl. nosocomial/PAV), ITU complicadas, infeções intra-abdominais complicadas, ICPTM (incl. pé diabético), bacteriemia associada, neutropenia febril. NOTA MERINO (§4.1 & §5.1): NÃO recomendado para bacteriemia por E. coli / K. pneumoniae produtoras de ESBL não suscetíveis à ceftriaxona. Crianças 2–12 anos: intra-abdominal complicada e neutropenia febril.",
+      "s4_2_posology": "Adultos: 4 g/0,5 g IV em 30 min c/8 h (ou c/6 h em pneumonia grave/neutropenia febril/infeções muito graves). IR: ClCr 20–40 máx 4/0,5 g c/8 h; <20 máx 4/0,5 g c/12 h; HD: dose adicional 2/0,25 g pós-sessão. Crianças 2–12 anos: 80/10 mg/kg c/6 h (NF) ou 100/12,5 mg/kg c/8 h (IAI), máx 4/0,5 g; <2 anos não estabelecido.",
+      "s4_3_contraindications": "Hipersensibilidade a penicilinas; antecedentes de alergia aguda grave a qualquer beta-lactâmico.",
+      "s4_4_warnings": "Anafilaxia; SCARs (SSJ/NET/DRESS/PEGA); colite pseudomembranosa; hemorragias (IR); convulsões em doses altas/IR; hipocaliemia; nefrotoxicidade / atraso recuperação TFG e AUMENTO DE LESÃO RENAL AGUDA COM VANCOMICINA; linfohistiocitose hemofagocítica (LH, >10 dias); carga de sódio (216 mg/frasco 4,5 g).",
+      "s4_5_interactions": "Prolonga relaxantes musculares não despolarizantes (vecurónio); anticoagulantes; metotrexato; probenecida; inativação aminoglicosídeos em IR grave; VANCOMICINA (aumento incidência AKI); falso positivo Platelia Aspergillus e Coombs.",
+      "s6_2_incompatibilities": "INCOMPATÍVEL com Lactato de Ringer (Hartmann), soluções com bicarbonato de sódio, derivados do sangue/hidrolisados de albumina; administrar separadamente de aminoglicosídeos e outros fármacos.",
+      "s6_3_6_4_stability_storage": "2 anos (< 25 °C). Reconstituído/diluído: estável 24 h a 25 °C / 48 h a 2–8 °C (microbiológico: imediato / máx 24 h 2–8 °C).",
+      "s6_6_preparation": "Reconstituir 4 g/0,5 g em 20 ml (2 g/0,25 g em 10 ml) de API, NaCl 0,9%, D5% ou D5%+NaCl 0,9%; diluir novamente para 13,33/1,67 a 80/10 mg/ml; usar agulha <= 0,8 mm no centro da rolha.",
+      "affected_profiles_p0": [
+        "tx-renal-colic-and-uti-adult"
+      ],
+      "affected_profiles_pt_31": [
+        "tx-sepsis-septic-shock-adult",
+        "tx-acute-pancreatitis-and-cholangitis-adult",
+        "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult",
+        "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult",
+        "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult",
+        "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult",
+        "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
+        "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P1_HIGH",
+          "profile_id": "tx-sepsis-septic-shock-adult, tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult, tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult",
+          "finding": "Confirma en RCM oficial PT: (1) incompatibilidad explícita con Lactato de Ringer (Hartmann) y bicarbonato sódico (§6.2); (2) advertencia formal del ensayo MERINO contra su uso en bacteriemia por E. coli/K. pneumoniae BLEE (§4.1/§5.1); (3) alerta de AKI con vancomicina y síndrome HLH (§4.4/§4.5); (4) 216 mg Na+/frasco 4,5 g.",
+          "action": "Cierra cobertura PT para Pip/Tazo; incorporado en `tx-sepsis-septic-shock-adult` v4 y reconciliado en los 8 perfiles PT afectados."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 7,
+      "wave": "ola_2",
+      "filename": "w2_meropenem_atral_1000_id666965.pdf",
+      "infomed_id": 666965,
+      "bytes_work_report": 302497,
+      "bytes_drive_verified": 302497,
+      "bytes_match": true,
+      "sha256_work_provenance": "845a686045abfa8b9f95731a7942c4b52d54353e763054c8782d49707bc3d912",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Meropenem Atral 500 mg & 1000 mg pó para solução injetável ou para perfusão",
+      "dci": "Meropenem (sob a forma de tri-hidratado)",
+      "s3_pharmaceutical_form": "Pó para solução injetável ou para perfusão",
+      "concentration_and_presentations": "Frascos 500 mg e 1000 mg meropenem anidro",
+      "s7_mah_holder": "Laboratórios Atral, S.A. (Castanheira do Ribatejo, Portugal)",
+      "s8_aim_registo": [
+        "PLACEHOLDER_xxxxxxx_IN_PDF"
+      ],
+      "s9_auth_renewal": "Em branco no PDF (§9 sem data)",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": null,
+      "validity_status": "SERVED_BY_INFOMED_2026_12_01__S8_PLACEHOLDER_xxxxxxx_AND_S9_S10_BLANK",
+      "s2_composition_and_excipients": "500 mg contém 104 mg carbonato de sódio (~2,0 mEq / 45 mg Na+); 1000 mg contém 208 mg carbonato de sódio (~4,0 mEq / 90 mg Na+).",
+      "s4_1_indications": "Adultos e crianças > 3 meses: pneumonia grave (incl. PAH/PAV), fibrose quística, ITU complicadas, intra-abdominais complicadas, intra/pós-parto, ICPTM, meningite bacteriana aguda, neutropenia febril, bacteriemia associada.",
+      "s4_2_posology": "Adultos: 500–1000 mg IV c/8 h (2000 mg c/8 h em meningite e fibrose quística/microrganismos menos sensíveis). Perfusão 15–30 min (bólus 5 min até 1000 mg; dados limitados para bólus 2000 mg). IR (ClCr < 51 mL/min): 26–50 -> 1 dose c/12 h; 10–25 -> meia dose c/12 h; <10 -> meia dose c/24 h; administrar pós-hemodiálise. Pediatria 3 m–11 a (<=50 kg): 10–20 mg/kg c/8 h (40 mg/kg c/8 h meningite/FQ).",
+      "s4_3_contraindications": "Hipersensibilidade a carbapenemos ou hipersensibilidade grave (anafilaxia/SCAR) a qualquer beta-lactâmico.",
+      "s4_4_warnings": "Anafilaxia; SCARs (SSJ/NET/DRESS/EM/PEGA); colite C. difficile; convulsões; lesão hepática induzida por fármacos (DILI — monitorizar função hepática); Coombs positivo; NÃO coadministrar com ácido valpróico.",
+      "s4_5_interactions": "Ácido valpróico/valproato/valpromida: redução rápida 60–100% em 2 dias (EVITAR); probenecida inibe excreção renal; monitorizar INR com varfarina.",
+      "s6_2_incompatibilities": "Na ausência de estudos de compatibilidade, não misturar com outros medicamentos.",
+      "s6_3_6_4_stability_storage": "500 mg: 2 anos (<25 °C); 1000 mg: 3 anos (<30 °C). Reconstituído em D5%: USAR IMEDIATAMENTE. Não congelar.",
+      "s6_6_preparation": "Bólus IV: reconstituir com API para 50 mg/ml. Perfusão: NaCl 0,9% ou D5% para 1–20 mg/ml.",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-sepsis-septic-shock-adult",
+        "tx-acute-pancreatitis-and-cholangitis-adult",
+        "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult",
+        "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult",
+        "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult",
+        "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
+        "tx-status-epilepticus-adult-pediatric"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P2_MODERATE",
+          "profile_id": "tx-sepsis-septic-shock-adult, tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult, tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult",
+          "finding": "RCM oficial served by Infomed contiene placeholders `xxxxxxx` en §8 y campos §9/§10 en blanco (vigencia formal y número AIM exacto requieren verificación en ficha del portal Infomed). Clínicamente alineado: `90 mg Na+/1 g`, evitar valproato (caída 60–100%), uso inmediato si reconstituido en D5%, EUCAST v11.0 (2021).",
+          "action": "Registrado con salvedad formal de §8/§10 en `GEMINI_INFOMED_32_RCM_REVISION.json` y `tx-sepsis-septic-shock-adult` v4."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 8,
+      "wave": "ola_2",
+      "filename": "w2_cefepima_kabi_1000_id46907.pdf",
+      "infomed_id": 46907,
+      "bytes_work_report": 152856,
+      "bytes_drive_verified": 152856,
+      "bytes_match": true,
+      "sha256_work_provenance": "7534a708a2dd807ba8295c647cca290e2ad21aa77436d1448dcd292757278ce5",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Cefepima Kabi 1 g pó para solução injetável ou para perfusão",
+      "dci": "Cefepima (sob a forma de dicloridrato mono-hidratado)",
+      "s3_pharmaceutical_form": "Pó para solução injetável ou para perfusão (pH 4,0–6,0)",
+      "concentration_and_presentations": "Frascos de 1 g (15 ml ou 20 ml; embalagens 1, 10, 50 frascos)",
+      "s7_mah_holder": "Fresenius Kabi Pharma Portugal, Lda. (Carnaxide, Portugal)",
+      "s8_aim_registo": [
+        "5316161",
+        "5316179",
+        "5316203",
+        "5345962",
+        "5345970",
+        "5346002"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 11-08-2010",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": "28-06-2017",
+      "validity_status": "VERIFIED_STAMP_2017_06_28__OLDER_RCM_EUCAST_2015_FLAGGED",
+      "s2_composition_and_excipients": "1 g cefepima (= 1189,2 mg dicloridrato mono-hidratado). Excipiente único (§6.1): L-arginina (sem sódio declarado).",
+      "s4_1_indications": "Adultos/>12 a: pneumonia nosocomial, ITU complicadas, intra-abdominais complicadas, peritonite DPCA, bacteriemia associada, neutropenia febril. Crianças 2 m–12 a (<=40 kg): PAH, ITU complicadas, bacteriemia, neutropenia febril.",
+      "s4_2_posology": "Adultos (>40 kg): infeções graves 2 g IV c/12 h; muito graves/neutropenia febril 2 g IV c/8 h (perfusão 30 min ou IV direta 3–5 min). IR (ClCr <= 50 mL/min): dose inicial normal, manutenção obrigatória ajustada (NF: 30–50 -> 2 g c/12 h; 11–29 -> 2 g c/24 h; <=10 -> 1 g c/24 h; HD: carga 1 g dia 1 depois 500 mg/24 h pós-diálise). Crianças < 2 meses: não recomendada.",
+      "s4_3_contraindications": "Hipersensibilidade a cefepima, qualquer cefalosporina ou qualquer outro antibiótico betalactâmico (penicilinas, monobactâmicos, carbapenemos).",
+      "s4_4_warnings": "NEUROTOXICIDADE GRAVE/FATAL (encefalopatia reversível, confusão, alucinações, estupor, coma, mioclonia, convulsões incluindo estado epilético não-convulsivo) sobretudo em IR/idosos sem ajuste de dose; anafilaxia; C. difficile; falso positivo Coombs e glicosúria não enzimática.",
+      "s4_5_interactions": "Monitorizar função renal com aminoglicosídeos/diuréticos potentes; potencia cumarínicos; bacteriostáticos podem interferir.",
+      "s6_2_incompatibilities": "NÃO adicionar a soluções com METRONIDAZOL ou sulfato de netilmicina (incompatibilidade físico-química -> administrar separadamente); INCOMPATÍVEL com aminofilina.",
+      "s6_3_6_4_stability_storage": "2 anos (< 25 °C, proteger luz). Após reconstituição/diluição: estabilidade 2 h a 25 °C / 24 h a 2–8 °C.",
+      "s6_6_preparation": "Reconstituir 1 g com 10 ml API, D5% ou NaCl 0,9% (vol. aprox 11,4 ml -> ~90 mg/ml); diluir em NaCl 0,9%, D5%, D10%, Ringer ou lactato sódio M/6.",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult",
+        "tx-sepsis-septic-shock-adult",
+        "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult",
+        "tx-acute-pancreatitis-and-cholangitis-adult",
+        "tx-infective-endocarditis-and-septic-arthritis-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P1_HIGH",
+          "profile_id": "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult, tx-sepsis-septic-shock-adult",
+          "finding": "Presentación de **1 g/vial** (a diferencia de `Cefepima Sala 2 g` en ES -> exige reconstituir **2 viales** por cada dosis de 2 g en neutropenia febril/sepsis), incompatibilidad física explícita con **metronidazol** y aminofilina (§6.2), estabilidad limitada a 2 h a 25 °C, y sello INFARMED antiguo (`28-06-2017`, EUCAST v5.0 2015).",
+          "action": "Documentado en revisión PT y en `tx-sepsis-septic-shock-adult` v4."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 9,
+      "wave": "ola_2",
+      "filename": "w2_vancomicina_hikma_1000_id54829.pdf",
+      "infomed_id": 54829,
+      "bytes_work_report": 331843,
+      "bytes_drive_verified": 331843,
+      "bytes_match": true,
+      "sha256_work_provenance": "64f578d5c2a59d2ce27eafe12d2822de0fa79445c5c9611025dbe63252252d73",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Vancomicina Hikma, 500 mg & 1000 mg, pó para concentrado para solução para perfusão",
+      "dci": "Vancomicina (sob a forma de cloridrato)",
+      "s3_pharmaceutical_form": "Pó liofilizado para concentrado para solução para perfusão (pH reconstituído 2,5–4,5)",
+      "concentration_and_presentations": "500 mg (= 500.000 UI, Reg. 5569876/5569900) e 1000 mg (= 1.000.000 UI, Reg. 5570429/5570437)",
+      "s7_mah_holder": "Hikma Farmacêutica (Portugal), S.A. (Terrugem SNT, Portugal)",
+      "s8_aim_registo": [
+        "5569876",
+        "5569900",
+        "5570429",
+        "5570437"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 09-08-2013; Última renovação: 28-12-2017",
+      "s10_revision_date": "07/2026",
+      "infarmed_stamp_aprovado_em": null,
+      "validity_status": "VERIFIED_S10_2026_07",
+      "s2_composition_and_excipients": "500 mg ou 1000 mg cloridrato de vancomicina. §6.1: Sem excipientes.",
+      "s4_1_indications": "Todos os grupos etários: ICPTM, infeções ósseas/articulares, PAC, PAH/PAV, endocardite infeciosa, profilaxia peri-operatória de endocardite.",
+      "s4_2_posology": ">= 12 anos: 15–20 mg/kg peso corporal total c/8–12 h (não exceder 2 g/dose). Doentes críticos: dose de carga 25–30 mg/kg peso corporal total (NÃO reduzir dose de carga na IR!). 1 m–<12 a: 10–15 mg/kg c/6 h. Obesos: peso corporal total. TDM vale 10–20 mg/L (15–20 mg/L se CIM >= 1 mg/L) ou AUC/CIM 400. Modo: perfusão IV lenta >= 60 min e <= 10 mg/min; diluição >= 100 ml/500 mg e >= 200 ml/1000 mg (máx 5 mg/ml; restrição hídrica até 10 mg/ml com maior risco reações).",
+      "s4_3_contraindications": "Hipersensibilidade; VIA INTRAMUSCULAR CONTRAINDICADA (risco de necrose).",
+      "s4_4_warnings": "Síndrome do homem/pescoço vermelho (perfusão rápida -> hipotensão/paragem); ototoxicidade; nefrotoxicidade; SCARs (SSJ/NET/DRESS/PEGA — nunca reiniciar); Síndrome de Kounis; vasculite retiniana oclusiva hemorrágica (VROH — NÃO usar via intracameral/intravítrea); hipersensibilidade cruzada com teicoplanina; não estabelecida via intratecal/intraventricular.",
+      "s4_5_interactions": "Potencia nefro/ototoxicidade com aminoglicosídeos, anfotericina B, diuréticos da ansa, PIPERACILINA/TAZOBACTAM, AINEs; nota §4.5: em sinergia com gentamicina restringir dose máx a 500 mg c/8 h; anestésicos (dar >=60 min antes); potencia relaxantes musculares.",
+      "s6_2_incompatibilities": "Baixo pH (2,5–4,5): FISICAMENTE INCOMPATÍVEL com antibióticos BETA-LACTÂMICOS (precipitação -> lavar adequadamente linhas IV e diluir <= 5 mg/ml).",
+      "s6_3_6_4_stability_storage": "Pó: 2 anos (<25 °C, proteger luz). Reconstituído: imediato. Diluído em NaCl 0,9% ou D5%: 48 h (2–8 °C ou 25 °C; microbiológico imediato/24 h 2–8 °C).",
+      "s6_6_preparation": "Reconstituir 500 mg em 10 ml API ou 1000 mg em 20 ml API (= 50 mg/ml); diluir em >=100 ml (500 mg) ou >=200 ml (1000 mg) NaCl 0,9% ou D5% (<= 5 mg/ml); perfundir <= 10 mg/min em >= 60 min.",
+      "affected_profiles_p0": [
+        "tx-ssti-cellulitis-abscess-adult"
+      ],
+      "affected_profiles_pt_31": [
+        "tx-sepsis-septic-shock-adult",
+        "tx-acute-bacterial-meningitis-adult",
+        "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult",
+        "tx-infective-endocarditis-and-septic-arthritis-adult",
+        "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult",
+        "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
+        "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult",
+        "tx-acute-pancreatitis-and-cholangitis-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P1_HIGH",
+          "profile_id": "tx-sepsis-septic-shock-adult, tx-infective-endocarditis-and-septic-arthritis-adult",
+          "finding": "RCM PT sumamente actualizado (§10 `07/2026`): confirma carga crítica `25–30 mg/kg` TBW sin reducir en IR, velocidad `<= 10 mg/min` en `>= 60 min`, `<= 5 mg/mL`, incompatibilidad física con beta-lactámicos (§6.2), AKI con pip-tazo (§4.5), Síndrome de Kounis y VROH, y restricción textual de §4.5 (`500 mg q8h` máx con gentamicina sinérgica — nota regulatoria relevante frente a dosificación por peso/TDM en endocarditis).",
+          "action": "Incorporado en `tx-sepsis-septic-shock-adult` v4 y documentado para los 8 perfiles PT afectados."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 10,
+      "wave": "ola_2",
+      "filename": "w2_clindamicina_clincina_600mg4ml_id1941.pdf",
+      "infomed_id": 1941,
+      "bytes_work_report": 79524,
+      "bytes_drive_verified": 79524,
+      "bytes_match": true,
+      "sha256_work_provenance": "92f97483778e2e7e6d4656f516b39f250a0f9395369919e9725674669d53d3f7",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Clincina 600 mg/4 ml solução injetável",
+      "dci": "Clindamicina (sob a forma de fosfato de clindamicina)",
+      "s3_pharmaceutical_form": "Solução injetável (ampolas vidro tipo I de 4 ml)",
+      "concentration_and_presentations": "150 mg/ml clindamicina base (600 mg/4 ml); embalagens 1, 3, 5, 50 e 60 ampolas",
+      "s7_mah_holder": "Labesfal - Laboratórios Almiro, S.A. (Santiago de Besteiros, Portugal)",
+      "s8_aim_registo": [
+        "4610291",
+        "4610390",
+        "4610499",
+        "5554308",
+        "5080759"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 15-05-1998; Última renovação: 15-05-2003",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": "18-02-2022",
+      "validity_status": "VERIFIED_STAMP_2022_02_18",
+      "s2_composition_and_excipients": "150 mg/ml clindamicina base. Excipientes com efeito conhecido (§4.4): ÁLCOOL BENZÍLICO 36 µL (9 µL/ml) por ampola de 4 ml; SÓDIO 43,35 mg por ampola de 4 ml (2,2% OMS).",
+      "s4_1_indications": "Infeções anaeróbias e Gram+ sensíveis (respiratórias, pele/tecidos moles, ósseas/articulares, ginecológicas/DIP, intra-abdominais em associação com cobertura Gram-, septicémia, endocardite, dentárias, P. falciparum).",
+      "s4_2_posology": "Adultos: infeções graves/complicadas 2400–2700 mg/dia em 2–4 doses (até 4800 mg/dia usadas com sucesso; ex. 900 mg IV c/8 h na DIP); não exceder 600 mg por injeção IM. Crianças > 1 mês: 20–40 mg/kg/dia em 3–4 doses.",
+      "s4_3_contraindications": "Hipersensibilidade à clindamicina, lincomicina ou excipientes.",
+      "s4_4_warnings": "NUNCA administrar em bólus IV não diluído (paragem cardiorrespiratória/hipotensão -> perfundir em 10–60 min); NÃO difunde no LCR (NÃO usar em meningite); colite por C. difficile grave/fatal; lesão renal aguda; ÁLCOOL BENZÍLICO CONTRAINDICADO em prematuros/recém-nascidos (síndrome de gasping) e máx 1 semana em < 3 anos.",
+      "s4_5_interactions": "Antagonismo in vitro com eritromicina (evitar); potencia bloqueadores neuromusculares; aumenta TP/INR com antagonistas da vitamina K.",
+      "s6_2_incompatibilities": "FISICAMENTE INCOMPATÍVEL com ampicilina, fenitoína sódica, barbitúricos, aminofilina, gluconato de cálcio e SULFATO DE MAGNÉSIO.",
+      "s6_3_6_4_stability_storage": "2 anos (< 25 °C; frio pode formar cristais -> aquecer nas mãos/banho-maria até dissolução total). Diluída 6–12 mg/ml em D5%, NaCl 0,9% ou LR: estável >= 16 d a 25 °C (usar imediato após abertura).",
+      "s6_6_preparation": "Diluir para 6–12 mg/ml em D5%, NaCl 0,9% ou LR; perfusão IV 10–60 min; nunca bólus puro.",
+      "affected_profiles_p0": [
+        "tx-ssti-cellulitis-abscess-adult"
+      ],
+      "affected_profiles_pt_31": [
+        "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
+        "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P1_HIGH",
+          "profile_id": "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult, tx-ssti-cellulitis-abscess-adult",
+          "finding": "Confirma en RCM PT (`Clincina`, APROVADO `18-02-2022`): `36 µL` de alcohol bencílico y `43,35 mg` Na+ por ampolla (vs `34,6 mg` Na+ en ES Normon), prohibición estricta de bolo IV puro (parada cardiorrespiratoria), incompatibilidad física con sulfato de magnesio/gluconato cálcico/ampicilina/fenitoína/barbitúricos y alerta de cristalización en frío (§6.4).",
+          "action": "Cierra cobertura PT para Clindamicina IV; reconciliado en `GEMINI_INFOMED_PERFILES_RECONCILIADOS.json`."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 11,
+      "wave": "ola_2",
+      "filename": "w2_linezolida_zyvoxid_600mg300ml_perfusao_id31785.pdf",
+      "infomed_id": 31785,
+      "bytes_work_report": 351100,
+      "bytes_drive_verified": 351100,
+      "bytes_match": true,
+      "sha256_work_provenance": "1d457c99b9024fa123ce278ff15ee3c2116da4483d20aa685ffd1f8c7732abcb",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Zyvoxid 2 mg/ml solução para perfusão",
+      "dci": "Linezolida",
+      "s3_pharmaceutical_form": "Solução isotónica para perfusão pronta a usar (pH 4,4–5,2; sacos 300 ml)",
+      "concentration_and_presentations": "2 mg/ml (600 mg/300 ml); Reg. 3650884 e 5413646 (Freeflex)",
+      "s7_mah_holder": "Laboratórios Pfizer, Lda. (Porto Salvo, Portugal)",
+      "s8_aim_registo": [
+        "3650884",
+        "5413646"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 18-07-2001; Última renovação: 01-03-2016",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": null,
+      "validity_status": "SERVED_BY_INFOMED_2026_12_01__S10_BLANK_IN_PDF",
+      "s2_composition_and_excipients": "600 mg linezolida/300 ml. Excipientes com efeito conhecido: Glucose 13,7 g/300 ml (45,7 mg/ml); Sódio 114 mg/300 ml (0,38 mg/ml).",
+      "s4_1_indications": "Adultos: PAH, PAC, ICPTM (Gram+ suscetíveis; sem atividade Gram-; iniciar em hospital após consulta especialista).",
+      "s4_2_posology": "600 mg IV c/12 h em perfusão de 30–120 min (10–14 d; duração máx. 28 dias). Biodisponibilidade oral ~100%. Sem ajuste em IR ou IH (administrar após hemodiálise; precaução IR grave <30 mL/min por acumulação 10× metabolitos). Pediatria <18 anos: segurança/eficácia não estabelecida.",
+      "s4_3_contraindications": "Outros IMAO A/B (ou <2 semanas após); sem monitorização rigorosa de PA contraindicado em: HTA não controlada, feocromocitoma, carcinoide, TIREOTOXICOSE, depressão bipolar, confusão aguda, ou uso concomitante com ISRS, tricíclicos, triptanos, simpaticomiméticos, VASOPRESSORES (adrenalina, NORADRENALINA), dopamina/dobutamina, petidina, buspirona; suspender amamentação.",
+      "s4_4_warnings": "Mielossupressão (hemograma semanal obrigatório); acidose lática; toxicidade mitocondrial; SÍNDROME DA SEROTONINA (ISRS/opioides); rabdomiólise; hiponatremia/SIADH; neuropatia ótica e periférica (>28 d); convulsões; desequilíbrio mortalidade em infeções cateter com Gram-/polimicrobianas; alimentos ricos em tiramina; carga de 13,7 g glucose em diabéticos.",
+      "s4_5_interactions": "IMAO reversível não seletivo: potencia vasopressores/simpaticomiméticos (+30–40 mmHg PAS); síndrome da serotonina com ISRS/opioides/dextrometorfano; rifampicina reduz AUC 32%; não inibe CYP450.",
+      "s6_2_incompatibilities": "Sem aditivos; lavar linha antes/após. Fisicamente incompatível com anfotericina B, clorpromazina, DIAZEPAM, pentamidina, eritromicina, FENITOÍNA, TMP-SMX; quimicamente incompatível com CEFTRIAXONA.",
+      "s6_3_6_4_stability_storage": "3 anos; manter invólucro protetor alumínio contra luz até uso.",
+      "s6_6_preparation": "Saco pronto a usar; não usar em série; compatível com D5%, NaCl 0,9% e LR.",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
+        "tx-severe-agitation-serotonin-syndrome-and-nms-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P1_HIGH",
+          "profile_id": "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult, tx-sepsis-septic-shock-adult",
+          "finding": "Confirma en RCM PT (`Zyvoxid 2 mg/ml`): `13,7 g` glucosa/bolsa (vs `14,4 g` en ES Sandoz), incompatibilidad química con **ceftriaxona** y física con diazepam/fenitoína/TMP-SMX (§6.2), contraindicación relativa sin monitorización con noradrenalina/adrenalina/ISRS/opioides/tireotoxicosis (§4.3) y síndrome serotoninérgico/acidosis láctica/mielosupresión.",
+          "action": "Cierra cobertura PT para Linezolida IV; reconciliado en `GEMINI_INFOMED_PERFILES_RECONCILIADOS.json`."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 12,
+      "wave": "ola_2",
+      "filename": "w2_labetalol_pharmakern_5mgml_id632442.pdf",
+      "infomed_id": 632442,
+      "bytes_work_report": 156632,
+      "bytes_drive_verified": 156632,
+      "bytes_match": true,
+      "sha256_work_provenance": "12ecf0badbb63b999316c53fd3b692fac59288b7fda0a341d4180d7c1c02d74c",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "ocr_note": "Texto completo legível em todas as secções 1–10; apenas o carimbo vertical/cabeçalho 'APROVADO EM INFARMED' tem glifos codificados ($3529$'2 (0 ,1)$50(') sem data extraível em texto.",
+      "s1_product_name": "Labetalol Pharmakern 5 mg/ml solução injetável",
+      "dci": "Cloridrato de labetalol",
+      "s3_pharmaceutical_form": "Solução injetável (ampola de vidro transparente de 20 ml)",
+      "concentration_and_presentations": "5 mg/ml (100 mg/20 ml); embalagem 5 × 20 ml",
+      "s7_mah_holder": "Pharmakern Portugal - Produtos Farmacêuticos, Sociedade Unipessoal, Lda. (Carnaxide, Portugal)",
+      "s8_aim_registo": [
+        "PLACEHOLDER_XXXXXX_IN_PDF"
+      ],
+      "s9_auth_renewal": "<[A completar]> no PDF",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": "UNREADABLE_GLYPH_SHIFTED_STAMP_REQUIRES_VISUAL_CHECK",
+      "validity_status": "SERVED_BY_INFOMED_2026_12_01__S8_S9_PLACEHOLDERS_AND_STAMP_DATE_UNREADABLE",
+      "s2_composition_and_excipients": "5 mg/ml cloridrato de labetalol. §6.1: NaOH, HCl, API (sem sulfitos/sódio significativo).",
+      "s4_1_indications": "Hipertensão grave (incluindo hipertensão grave da gravidez), anestesia hipotensiva, episódios hipertensivos após EAM.",
+      "s4_2_posology": "Posição supina ou lateral esquerda obrigatória; EVITAR posição vertical nas 3 horas seguintes (hipotensão postural excessiva). Bólus IV (RCM): 50 mg IV em >= 1 min, repetir 50 mg c/5 min até máx 200 mg (efeito máx 5 min, duração 6–18 h). Perfusão IV: 2 ampolas (200 mg) diluídas a 200 ml (= 1 mg/ml); HTA gravidez: iniciar 20 mg/h, duplicar c/30 min até 160 mg/h; pós-EAM: 15 mg/h até 120 mg/h; outras causas: ~2 mg/min (50–200 mg). Pediatria <=18 a: não estabelecida.",
+      "s4_3_contraindications": "Choque cardiogénico; IC refratária/descompensada; doença nódulo sinusal; BAV 2.º/3.º grau; angina de Prinzmetal; história de pieira ou ASMA; feocromocitoma não tratado; acidose metabólica; bradicardia (<45–50 bpm); hipotensão; doença arterial periférica grave; pós-EAM com baixo débito.",
+      "s4_4_warnings": "Lesão hepatocelular grave rara (interromper e nunca reiniciar se icterícia/lesão hepática); inotrópico negativo; não suspender abruptamente em cardiopatia isquémica; risco broncospasmo em DPOC/asma; atenua resposta a adrenalina em anafilaxia; bradicardia tratável com 1–2 mg atropina IV.",
+      "s4_5_interactions": "Evitar verapamil/diltiazem, digitálicos, clonidina (rebound), IMAO (exceto MAO-B); precaução amiodarona, antiarrítmicos classe I, insulina/antidiabéticos (mascara hipoglicemia), dihidropiridinas (hipotensão/IC), halotano; interfere com MIBG e testes de catecolaminas.",
+      "s6_2_incompatibilities": "INCOMPATÍVEL com injeção de BICARBONATO DE SÓDIO 4,2% P/V.",
+      "s6_3_6_4_stability_storage": "5 anos; proteger da luz. Estabilidade em uso diluído: 24 h (25–40 °C; microbiológico imediato/máx 24 h).",
+      "s6_6_preparation": "Compatível com D5%, NaCl 0,18%+D4%, KCl 0,3%+D5%, Lactato de Sódio composto. Descartar misturas após 24 h.",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-hypertensive-emergency-and-aortic-dissection-adult",
+        "tx-ich-and-sah-adult",
+        "tx-obstetric-emergencies-preeclampsia-eclampsia-pph"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P0_CRITICAL",
+          "profile_id": "tx-hypertensive-emergency-and-aortic-dissection-adult, tx-ich-and-sah-adult, tx-obstetric-emergencies-preeclampsia-eclampsia-pph",
+          "finding": "Discrepancia material de posología en bolo y estado documental: (1) el RCM PT (`Labetalol Pharmakern 5 mg/mL`, ampollas de `20 mL = 100 mg`) prescribe bolos de **50 mg IV en >= 1 min** c/5 min hasta 200 mg, mientras que las guías internacionales AHA/ACC 2025, ESC 2024 y ACOG recomiendan iniciar con bolos menores escalonados (**10–20 mg IV**) para evitar caídas bruscas de PA/hipoperfusión; (2) exige decúbito supino/lateral izquierdo y NO levantar al paciente durante **3 horas**; (3) incompatibilidad con bicarbonato 4,2%; (4) el PDF contiene placeholders en §8 (`XXXXXX`) y §9 (`<[A completar]>`) con fecha del sello ilegible por desplazamiento de glifos.",
+          "action": "Corrección material justificada: reemitir `tx-hypertensive-emergency-and-aortic-dissection-adult` (v3->v4) con contrato PT verificado, advertencia explícita de bolo 50 mg RCM vs 10–20 mg guías y regla postural de 3 h."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 13,
+      "wave": "ola_2",
+      "filename": "w2_diazepam_basi_10mg2ml_inj_id687884.pdf",
+      "infomed_id": 687884,
+      "bytes_work_report": 187050,
+      "bytes_drive_verified": 187050,
+      "bytes_match": true,
+      "sha256_work_provenance": "df6f1f26dab3eccf77906a121736e10d7a371bf13f8def6a99d09c0370b553b9",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Diazepam Basi 5 mg/ml solução injetável (Diazepam Basi 10 mg/2 ml solução injetável)",
+      "dci": "Diazepam",
+      "s3_pharmaceutical_form": "Solução injetável (ampola de vidro tipo I de 2 ml)",
+      "concentration_and_presentations": "5 mg/ml (10 mg/2 ml); caixas de 5 ou 50 ampolas",
+      "s7_mah_holder": "Laboratórios Basi - Indústria Farmacêutica, S.A. (Mortágua, Portugal)",
+      "s8_aim_registo": [
+        "BLANK_IN_PDF"
+      ],
+      "s9_auth_renewal": "Em branco no PDF",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": null,
+      "validity_status": "SERVED_BY_INFOMED_2026_12_01__S8_S9_S10_BLANK_IN_PDF",
+      "s2_composition_and_excipients": "10 mg diazepam/2 ml. EXCIPIENTES DE ALTO RIESGO por ampola 2 ml: Etanol 170,5 mg (8,5%); Álcool benzílico 31,4 mg (15,7 mg/ml); Propilenoglicol 828 mg (414 mg/ml); Ácido benzoico (E210) 5 mg; Benzoato de sódio (E211) 95 mg.",
+      "s4_1_indications": "Agitação/ansiedade moderada-grave; sedação basal; delirium tremens/privação álcool; estado de mal epilético, convulsões graves, tétano, 2.ª linha pré-eclampsia/eclampsia; espasmos musculares. Adultos e crianças > 6 meses.",
+      "s4_2_posology": "IV muito lenta (~0,5–1 ml/min = 2,5–5 mg/min) em veia de grande calibre (apneia se rápida; evitar intra-arterial). Abstinência alcoólica: 10 mg IV/IM, depois 5–10 mg c/3–4 h (ou 0,1–0,2 mg/kg IV c/8 h). Estado epilético: 0,15–0,25 mg/kg IV c/10–15 min (máx 3 mg/kg/24 h; NÃO repetir dose máx nas 24 h seguintes em < 5 anos por toxicidade excipientes). Eclampsia (se MgSO4 indisponível/refratária): 10–20 mg IV até máx 100 mg/24 h.",
+      "s4_3_contraindications": "Hipersensibilidade; miastenia grave; insuficiência respiratória grave; síndrome apneia do sono; insuficiência hepática grave (encefalopatia); CRIANÇAS < 12 ANOS CONTRAINDICADAS exceto estado epilético (onde é contraindicado em recém-nascidos <= 4 semanas).",
+      "s4_4_warnings": "Risco fatal com opioides/álcool/depressores SNC; ADSORÇÃO EM PVC (~50% ou mais de perda -> EVITAR sacos e sistemas com PVC!); toxicidade cumulativa de álcool benzílico (síndrome de gasping em neonatos, máx 1 sem <3 anos), propilenoglicol (IRA/necrose tubular/disfunção hepática; interação com dissulfiram/metronidazol/etanol) e benzoatos (icterícia neonatal); não usar flumazenilo em epiléticos sob BZD prolongada; reações paradoxais em crianças/idosos.",
+      "s4_5_interactions": "CYP3A4/CYP2C19 (inibidores: azóis, fluvoxamina, omeprazol/esomeprazol, cimetidina, sumo toranja, diltiazem, dissulfiram; indutores: rifampicina, carbamazepina); opioides/clozapina/olanzapina parenteral (depressão cardiorrespiratória/hipotensão grave).",
+      "s6_2_incompatibilities": "Não misturar/diluir exceto §6.6; EVITAR PVC (diminui concentração diazepam).",
+      "s6_3_6_4_stability_storage": "30 meses (< 25 °C; rejeitar se turvo ou separação de fases). Diluído: 12 h temp. ambiente (microbiológico imediato).",
+      "s6_6_preparation": "Compatível com NaCl 0,9%, D5%, D10% (em material SEM PVC).",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult",
+        "tx-status-epilepticus-adult-pediatric",
+        "tx-pediatric-critical-status-epilepticus-dka-and-intussusception",
+        "tx-severe-agitation-serotonin-syndrome-and-nms-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P1_HIGH",
+          "profile_id": "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult, tx-status-epilepticus-adult-pediatric",
+          "finding": "Confirma en RCM PT (`Diazepam Basi 10 mg/2 mL`): carga completa de 5 excipientes tóxicos (`170,5 mg` etanol, `31,4 mg` alcohol bencílico, `828 mg` propilenglicol, `5 mg` ácido benzoico, `95 mg` benzoato sódico por ampolla), adsorción >=50% en bolsas/equipos de PVC (§4.4/§6.2), contraindicación en `< 12 años` salvo estatus epiléptico (y prohibido en neonatos `<= 4 sem`), y campos §8/§9/§10 en blanco en el PDF.",
+          "action": "Incorporado en `tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult` v3 y documentado en reconciliación PT."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 14,
+      "wave": "ola_2",
+      "filename": "w2_fenobarbital_labesfal_100mg1ml_inj_id3359.pdf",
+      "infomed_id": 3359,
+      "bytes_work_report": 125805,
+      "bytes_drive_verified": 125805,
+      "bytes_match": true,
+      "sha256_work_provenance": "fc7f6cecb1b1478884366302ccde390b2e12bb65305d805c32aa411acd67c444",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "ocr_note": "Texto completo e perfeitamente legível recuperado via leitura integral no Drive (superando falha heurística pypdf reportada por Work).",
+      "s1_product_name": "Fenobarbital Labesfal (30 mg/2 ml, 40 mg/1 ml, 100 mg/2 ml, 100 mg/1 ml, 200 mg/2 ml, 200 mg/1 ml) Solução Injetável",
+      "dci": "Fenobarbital sódico",
+      "s3_pharmaceutical_form": "Solução injetável (ampolas de vidro âmbar tipo I OPC de 1 ml ou 2 ml)",
+      "concentration_and_presentations": "6 concentrações/apresentações no mesmo RCM: 15 mg/ml (30/2), 40 mg/ml (40/1), 50 mg/ml (100/2), 100 mg/ml (100/1 e 200/2) e 200 mg/ml (200/1); Registos 2610194 a 2611291.",
+      "s7_mah_holder": "Labesfal - Laboratórios Almiro, S.A. (Santiago de Besteiros, Portugal)",
+      "s8_aim_registo": [
+        "2610194",
+        "2610293",
+        "2610392",
+        "2610491",
+        "2610590",
+        "2610699",
+        "2610798",
+        "2610897",
+        "2610996",
+        "2611093",
+        "2611192",
+        "2611291"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 28-10-1997; Última renovação: 28-10-2002",
+      "s10_revision_date": "MM/AAAA (placeholder); selo APROVADO EM 19-06-2023 INFARMED",
+      "infarmed_stamp_aprovado_em": "19-06-2023",
+      "validity_status": "VERIFIED_STAMP_2023_06_19",
+      "s2_composition_and_excipients": "15 a 200 mg/ml fenobarbital sódico consoante apresentação. EXCIPIENTE CRÍTICO: Propilenoglicol (E1520) 936 mg/ml (= 1872 mg em ampola de 2 ml)! EDTA dissódico nas de 100 mg/2 ml e 200 mg/1 ml; < 1 mmol sódio.",
+      "s4_1_indications": "Epilepsia, estado epilético, coadjuvante tetania/anestesia, indução glucuronil-transferase (icterícia neonatal/Gilbert). ABSTINÊNCIA ALCOÓLICA NÃO INDICADA (OFF-LABEL).",
+      "s4_2_posology": "Estado epilético adulto: 10–20 mg/kg IV lento após diluição (ou 200 mg diluído e repetir se necessário); pediatria: 15–20 mg/kg IV lento. VELOCIDADE MÁXIMA: <= 50 mg/min (crianças) ou <= 60 mg/min (adultos). Demora >= 15 min a atingir pico cerebral (esperar antes de 2.ª dose). Requer suporte ventilatório/circulatório imediato.",
+      "s4_3_contraindications": "Hipersensibilidade barbitúricos; porfiria aguda intermitente; depressão respiratória grave; IH grave; IR grave; ALCOOLISMO; história de abuso/dependência de drogas.",
+      "s4_4_warnings": "Depressão respiratória grave; SCARs (SSJ/NET/DRESS); teratogenicidade (2–3× malformações, contraceção altamente eficaz + 2 meses após emergência); toxicidade de propilenoglicol (936 mg/ml -> IRA/NTA/disfunção hepática, interação com etanol em <5 anos); excitação paradoxal crianças/idosos; evitar Hypericum perforatum.",
+      "s4_5_interactions": "Potente indutor CYP1A2/2C9/2C19/3A4 (reduz anticoagulantes, corticoides, contracetivos hormonais, metadona, bloqueadores beta/cálcio, levotiroxina, imunossupressores, doxiciclina, metronidazol, voriconazol); valproato aumenta níveis fenobarbital + risco hiperamonemia; aditivo com álcool/opioides/BZD.",
+      "s6_2_incompatibilities": "Não aplicável (mas ver restrição estrita de diluente em §6.6).",
+      "s6_3_6_4_stability_storage": "2 anos (< 25 °C, proteger da luz). Solução diluída: administrar nos 30 MINUTOS seguintes.",
+      "s6_6_preparation": "REGRA ESTRITA DE DILUIÇÃO IV: diluir 10× o seu volume EXCLUSIVAMENTE em ÁGUA PARA PREPARAÇÕES INJETÁVEIS (ex. 1 ml em 10 ml API). 'Para a diluição não deve utilizar-se outro tipo de solvente.' Administrar em 30 min.",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult",
+        "tx-status-epilepticus-adult-pediatric",
+        "tx-pediatric-critical-status-epilepticus-dka-and-intussusception"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P0_CRITICAL",
+          "profile_id": "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult, tx-status-epilepticus-adult-pediatric",
+          "finding": "CUATRO HALLAZGOS CRÍTICOS DE SEGURIDAD en `Fenobarbital Labesfal` (`APROVADO 19-06-2023`): (1) **§4.3 CONTRAINDICA explícitamente el `Alcoolismo` y la historia de dependencia**, haciendo que su uso en abstinencia alcohólica/DTs refractarios sea estrictamente OFF-LABEL con contradicción de ficha técnica en PT; (2) **6 concentraciones/ampollas distintas** (`15, 40, 50, 100, 200 mg/mL`) con elevadísimo riesgo LASA; (3) **`936 mg/mL` de propilenglicol** (`1.872 mg` por ampolla 2 mL); (4) **§6.6 exige dilución 10× EXCLUSIVAMENTE en agua para inyectables (prohibido otro solvente)** y administración en `<= 30 min` a `<= 60 mg/min` adultos / `<= 50 mg/min` pediatría.",
+          "action": "Corrección material crítica justificada: reemitir `tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult` (v2->v3)."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 15,
+      "wave": "ola_2",
+      "filename": "w2_bicarbonato_sodio_8_4pct_braun_perfusao_id1033.pdf",
+      "infomed_id": 1033,
+      "bytes_work_report": 100119,
+      "bytes_drive_verified": 100119,
+      "bytes_match": true,
+      "sha256_work_provenance": "f374954dfecf8592964f486d054550d4972a86b676a8f1a13ca0f97bef64b08e",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Bicarbonato de Sódio 8,4% Braun, 84 mg/ml, solução para perfusão",
+      "dci": "Bicarbonato de sódio",
+      "s3_pharmaceutical_form": "Solução para perfusão (2000 mOsm/L; pH 7,0–8,5; frascos vidro 100 ml)",
+      "concentration_and_presentations": "84 mg/ml = 1 mmol/ml (1 mEq/ml) Na+ e HCO3-; caixa 20 × 100 ml (Reg. 2395283)",
+      "s7_mah_holder": "B. Braun Medical, Unipessoal Lda. (Barcarena, Portugal)",
+      "s8_aim_registo": [
+        "2395283"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 24-11-1995; Última renovação: 16-10-2024",
+      "s10_revision_date": "12/2025",
+      "infarmed_stamp_aprovado_em": null,
+      "validity_status": "VERIFIED_S10_2025_12_AND_RENEWED_2024_10",
+      "s2_composition_and_excipients": "84,0 g/1000 ml (Na+ 1000 mmol/L, HCO3- 1000 mmol/L). Excipientes (§6.1): Edetato dissódico, API.",
+      "s4_1_indications": "Correção da acidose metabólica; alcalinização da urina (intoxicação por ácidos orgânicos fracos ex. barbitúricos/AAS, metotrexato, sulfonamidas, hemólise).",
+      "s4_2_posology": "Fórmula: mmol = défice de bases × kg × 0,2 (iniciar com metade e ajustar por gasometria). Velocidade máx. 1,5 mmol/kg/h. Alcalinização urina: bólus 1–2 mmol/kg + perfusão 132 mmol em 1 L D5% (pH urina <= 8,5). Pediatria: 1.ª dose máx 1 mmol/kg IV lento, máx 5 mmol/kg/dia, preferir <= 4,2%. MODO: APENAS PARA PERFUSÃO VENOSA CENTRAL.",
+      "s4_3_contraindications": "Alcalose respiratória/metabólica; hipoventilação; hiponatremia; hipocaliemia; perda excessiva de cloreto.",
+      "s4_4_warnings": "Extravasamento/paravenosa provoca necrose tecidular; suporte ventilatório obrigatório se acidose respiratória associada; sobrecarga Na+/fluidos; corrigir défices K+/Ca2+ antes; cautela em CAD, paragem cardíaca e acidose lática. ERRO TIPOGRÁFICO DO FABRICANTE NO RCM (§4.4 e §5.1): o PDF imprime 'hipercaliemia' ao descrever o influxo celular de potássio (e 'hipocaliemia' em vez de 'hipocalcemia' na ligação do cálcio em §5.1), quando a alcalinização causa HIPOCALIEMIA e HIPOCALCEMIA (confirmado em §4.3/§4.9 do próprio RCM e no RCM Labesfal).",
+      "s4_5_interactions": "Acelera eliminação de fármacos ácidos (AAS) e atrasa alcalinos; aumenta excreção de K+ com corticoides e diuréticos.",
+      "s6_2_incompatibilities": "Incompatível com a maioria dos medicamentos devido ao pH alcalino; NÃO administrar simultaneamente com cálcio, magnésio ou fosfato (precipitação).",
+      "s6_3_6_4_stability_storage": "2 anos (< 25 °C; NÃO refrigerar nem congelar para evitar cristais).",
+      "s6_6_preparation": "Solução quase saturada: se cristais, dissolver por aquecimento simples; recomenda-se sistema de perfusão com filtro integral de fluidos.",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult",
+        "tx-dka-hhs-adult",
+        "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult",
+        "tx-sepsis-septic-shock-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P0_CRITICAL",
+          "profile_id": "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult",
+          "finding": "HALLAZGO FARMACOLÓGICO CRÍTICO EN RCM OFICIAL (`Bicarbonato de Sódio 8,4% Braun`, rev. `12/2025`): el texto oficial del fabricante contiene una errata peligrosa en §4.4 y §5.1 afirmando que el flujo intracelular de K+ produce 'hipercaliemia' (y en §5.1 'hipocaliemia' al hablar de unión del calcio), cuando fisiológicamente produce **HIPOCALIEMIA** e **HIPOCALCEMIA** (como sí recoge correctamente `Bicarbonato Labesfal` §4.8/§5.2). Además, exige vía venosa central exclusiva (2000 mOsm/L), no refrigerar y usar filtro integral contra cristales.",
+          "action": "Corrección material justificada: reemitir `tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult` (v2->v3) incorporando ambos RCM PT y la advertencia clínica explícita sobre la errata de Braun §4.4/§5.1."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 16,
+      "wave": "ola_2",
+      "filename": "w2_bicarbonato_sodio_8_4pct_labesfal_injetavel_id29996.pdf",
+      "infomed_id": 29996,
+      "bytes_work_report": 72654,
+      "bytes_drive_verified": 72654,
+      "bytes_match": true,
+      "sha256_work_provenance": "c7bb5be354f3617fba9bc686179d6f4fd74fc7547429c0a0054df572c04d8f76",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Bicarbonato de Sódio 8,4% - Labesfal, 84 mg/ml, Solução injetável & Solução para perfusão",
+      "dci": "Bicarbonato de sódio",
+      "s3_pharmaceutical_form": "Solução injetável (ampolas 10/20 ml) e Solução para perfusão (frascos vidro 100/250/500/1000 ml)",
+      "concentration_and_presentations": "84 mg/ml (1000 mEq/L Na+, 1000 mEq/L HCO3-, 2000 mOsm/L); 23 mg Na+/ml; Registos 2791291–2792398, 9796102–9796193, 5374772.",
+      "s7_mah_holder": "Labesfal - Laboratórios Almiro, S.A. (Santiago de Besteiros, Portugal)",
+      "s8_aim_registo": [
+        "2791291",
+        "2791390",
+        "2791499",
+        "2791598",
+        "2791697",
+        "2791796",
+        "2791895",
+        "2791994",
+        "2792091",
+        "2792190",
+        "2792299",
+        "2792398",
+        "9796102",
+        "9796136",
+        "9796110",
+        "9796144",
+        "9796128",
+        "9796151",
+        "5374772",
+        "9796169",
+        "9796177",
+        "9796185",
+        "9796193"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 29-10-1991; Última renovação: 29-10-2001",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": "26-09-2023",
+      "validity_status": "VERIFIED_STAMP_2023_09_26",
+      "s2_composition_and_excipients": "84 mg/ml bicarbonato de sódio (23 mg Na+/ml); excipientes: edetato de sódio, API.",
+      "s4_1_indications": "Correção da acidose metabólica e terapia de substituição que requer bicarbonato de sódio.",
+      "s4_2_posology": "Adultos: 1 mmol/kg (1 ml/kg 8,4%) seguido de 0,5 mmol/kg c/10 min segundo gasometria. Pediatria: 1 mmol/kg IV lento; em prematuros/recém-nascidos diluir 1:1 com D5%. Modo: por diluir (~2000 mOsm/L), administrar via cateter venoso central.",
+      "s4_3_contraindications": "IR, alcalose metabólica/respiratória, edemas, ICC, cálculos renais com depleção K+/hipocalcemia, hipoventilação, depleção cloretos, hipernatremia.",
+      "s4_4_warnings": "Controlo gasométrico arterial/venoso; suporte ventilatório na acidose mista; extravasamento causa irritação/necrose; corretamente indica em §4.8/§5.2 hipocaliemia, hipocalcemia e acidose paradoxal intracelular.",
+      "s4_5_interactions": "Alcalinização urina aumenta depuração de salicilatos/doxiciclina/lítio e prolonga quinidina/flecainida/anfetaminas; alcalose hipoclorémica com diuréticos; evita mistura com cálcio (precipitação).",
+      "s6_2_incompatibilities": "pH alcalino: incompatível com cálcio, magnésio, fosfatos e maioria dos fármacos.",
+      "s6_3_6_4_stability_storage": "2 anos (< 25 °C; NÃO refrigerar).",
+      "s6_6_preparation": "Uso único; sistema de perfusão com filtro integral de fluidos recomendado.",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult",
+        "tx-dka-hhs-adult",
+        "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult",
+        "tx-sepsis-septic-shock-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P2_MODERATE",
+          "profile_id": "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult",
+          "finding": "Contraste interno entre marcas PT: `Labesfal` incluye ampollas de 10/20 mL (útiles para bolos de 1 mmol/kg en intoxicación por ATC/bloqueadores de canales de Na+) y declara correctamente hipocaliemia/hipocalcemia, mientras que `Braun` es solo frasco 100 mL de perfusión central con la errata de §4.4/§5.1.",
+          "action": "Incorporado junto a Braun en `tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult` v3."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 17,
+      "wave": "ola_3",
+      "filename": "w3_levetiracetam_iv_altan_conc_100mgml_id637202.pdf",
+      "infomed_id": 637202,
+      "bytes_work_report": 347170,
+      "bytes_drive_verified": 347170,
+      "bytes_match": true,
+      "sha256_work_provenance": "579041afe92b489f793a887fa0323f4dceba3f5fca01bf2a55278b396ea53c0f",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Levetiracetam Altan – 100 mg/ml Concentrado para solução para perfusão",
+      "dci": "Levetiracetam",
+      "s3_pharmaceutical_form": "Concentrado estéril para solução para perfusão (frasco 5 ml)",
+      "concentration_and_presentations": "100 mg/ml (500 mg/5 ml por frasco; embalagem 10 frascos; Reg. 5768866)",
+      "s7_mah_holder": "Altan Pharmaceuticals, S.A. (Las Rozas, Madrid, Espanha)",
+      "s8_aim_registo": [
+        "5768866"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 11-04-2019",
+      "s10_revision_date": "06/11/2025",
+      "infarmed_stamp_aprovado_em": null,
+      "validity_status": "VERIFIED_S10_2025_11_06",
+      "s2_composition_and_excipients": "100 mg/ml levetiracetam (500 mg/5 ml). Excipiente com efeito conhecido: 19,10 mg (0,8 mmol) sódio por frasco (57 mg / 2,5 mmol por dose única máxima 1500 mg).",
+      "s4_1_indications": "Monoterapia crises parciais >=16 anos; adjuvante crises parciais >=4 anos, mioclónicas/PGTC >=12 anos quando via oral temporariamente impossível. ESTADO EPILÉTICO É OFF-LABEL.",
+      "s4_2_posology": "Adultos/>=50 kg: 500 mg c/12 h até 1500 mg c/12 h (conversão 1:1 oral-IV; sem experiência IV >4 dias). Ajuste renal obrigatório (ClCr 50–79: 500–1000 c/12 h; 30–49: 250–750 c/12 h; <30: 250–500 c/12 h; ESRD: 500–1000/24 h + carga 750 mg + 250–500 mg pós-HD). IH grave com ClCr <60: reduzir 50%. Crianças <4 anos: não estabelecido. MODO (§4.2): diluir em >= 100 ml de diluente compatível e perfundir em 15 min. NOTA §5.2: avaliadas doses IV até 4000 mg em 100 ml NaCl 0,9% em 15 min e até 2500 mg em 100 ml em 5 min sem preocupações de segurança.",
+      "s4_3_contraindications": "Hipersensibilidade a levetiracetam, derivados pirrolidona ou excipientes.",
+      "s4_4_warnings": "Ajuste renal; lesão renal grave muito rara; citopenias; ideação suicida; alterações comportamentais/agressividade; agravamento paradoxal crises; PROLONGAMENTO INTERVALO QT NO ECG (precaução em QTc longo, fármacos QT, cardiopatia, distúrbios eletrolíticos).",
+      "s4_5_interactions": "Não altera outros MAE nem varfarina/digoxina/CO; METOTREXATO: reduz depuração de metotrexato (monitorizar níveis para evitar toxicidade).",
+      "s6_2_incompatibilities": "Não misturar com outros medicamentos exceto solventes da §6.6.",
+      "s6_3_6_4_stability_storage": "3 anos (sem precauções especiais). Diluído: 24 h a 15–25 °C (microbiológico: imediato / máx 24 h 2–8 °C).",
+      "s6_6_preparation": "Compatível com NaCl 0,9%, Lactato de Ringer, Dextrose 5% (Tabela 1: 250–1500 mg em 100 ml durante 15 min).",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-status-epilepticus-adult-pediatric",
+        "tx-pediatric-critical-status-epilepticus-dka-and-intussusception"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P1_HIGH",
+          "profile_id": "tx-status-epilepticus-adult-pediatric, tx-pediatric-critical-status-epilepticus-dka-and-intussusception",
+          "finding": "RCM PT muy reciente (`06/11/2025`): confirma que el estatus epiléptico (cargas de `60 mg/kg` ESETT en adultos o `40 mg/kg` máx 3 g en 5 min a 50 mg/mL HSE 2025 pediátrico) es **OFF-LABEL** en ficha técnica PT (`>= 100 mL` en `15 min`, `< 4 años` no establecido), aunque §5.2 documenta seguridad hasta `4000 mg/15 min` y `2500 mg/5 min`. Se preservan intactas las decisiones aprobadas por el propietario (`DEC-PED-SE-PROTOCOL-01`, HSE 2025).",
+          "action": "Documentado en reconciliación PT sin reabrir `DEC-PED-SE-PROTOCOL-01`."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 18,
+      "wave": "ola_3",
+      "filename": "w3_cefazolina_basi_1000_id677364.pdf",
+      "infomed_id": 677364,
+      "bytes_work_report": 481150,
+      "bytes_drive_verified": 481150,
+      "bytes_match": true,
+      "sha256_work_provenance": "df3584433d9f2c05c9ec2481a5709e3bf14ed1fd16c83cc009aca41a15df2cfa",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Cefazolina Basi 1 g pó para solução injetável ou para perfusão",
+      "dci": "Cefazolina (sob a forma de cefazolina sódica)",
+      "s3_pharmaceutical_form": "Pó para solução injetável ou para perfusão",
+      "concentration_and_presentations": "1,048 g cefazolina sódica = 1 g cefazolina; embalagens 10 e 100 frascos (Reg. 5862560/5862578)",
+      "s7_mah_holder": "Laboratórios Basi - Indústria Farmacêutica, S.A. (Mortágua, Portugal)",
+      "s8_aim_registo": [
+        "5862560",
+        "5862578"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 01-09-2023",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": null,
+      "validity_status": "SERVED_BY_INFOMED_2026_12_01__S9_2023_09__S10_BLANK",
+      "s2_composition_and_excipients": "1 g cefazolina + 50,6 mg sódio por frasco (2,53% OMS). §6.1: Sem excipientes.",
+      "s4_1_indications": "Adultos e crianças > 1 mês: infeções respiratórias, ITU/genitais, pele/tecidos moles, ósseas/articulares (S. aureus), biliares, endocardite, bacteriemia, profilaxia perioperatória.",
+      "s4_2_posology": "Adultos (>12 a, >=40 kg): 1–2 g/d a 3–4 g/d (infeções graves/fatais até 6–12 g/dia em 3–4 doses c/6–8 h). Profilaxia: 1 g IV/IM 30–60 min pré-cirurgia. Pediatria (>1 mês): 25–50 mg/kg/d (graves até 100 mg/kg/d); <1 mês NÃO recomendada. IR adulto: ClCr 35–54 normal c/8 h; 11–34 metade c/12 h; <=10 metade c/18–24 h. IM única máx 500 mg; NUNCA administrar IV se reconstituída com lidocaína 1%.",
+      "s4_3_contraindications": "Alergia a cefalosporinas; hipersensibilidade grave prévia a qualquer beta-lactâmico.",
+      "s4_4_warnings": "Síndrome de Kounis; perturbações da coagulação/vitamina K1 (monitorizar TP em risco); colite C. difficile; má penetração LCR (NÃO adequada para meningite); PROIBIDA VIA INTRATECAL (intoxicação grave SNC/convulsões); ajuste renal se TFG <55 mL/min.",
+      "s4_5_interactions": "Contraindicado uso concomitante com bacteriostáticos (tetraciclinas, sulfonamidas, eritromicina, cloranfenicol); probenecida não recomendada; monitorizar anticoagulantes e função renal com aminoglicosídeos/furosemida.",
+      "s6_2_incompatibilities": "Não misturar no mesmo frasco/seringa com outros medicamentos exceto §6.6.",
+      "s6_3_6_4_stability_storage": "3 anos. Reconstituído/diluído: 8 h a 25 °C / 24 h a 2–8 °C (microbiológico imediato).",
+      "s6_6_preparation": "IV: reconstituir 1 g em 5 ml API e diluir com ~45 ml (vol. final 50 ml) de NaCl 0,9%, D5%, D10%, Ringer ou LR. IM apenas: 1 g em 4 ml lidocaína 1% (NUNCA IV).",
+      "affected_profiles_p0": [
+        "tx-ssti-cellulitis-abscess-adult"
+      ],
+      "affected_profiles_pt_31": [
+        "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult",
+        "tx-infective-endocarditis-and-septic-arthritis-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P1_HIGH",
+          "profile_id": "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult",
+          "finding": "Presentación PT `Cefazolina Basi 1 g` (requiere 2 viales para dosis de 2 g en fractura abierta; `50,6 mg` Na+/vial vs `48 mg` en ES Normon), estricta prohibición IV si reconstituida con lidocaína 1%, prohibición intratecal, alerta Síndrome de Kounis y antagonismo listado como contraindicado con bacteriostáticos (§4.5).",
+          "action": "Incorporado en `tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult` v3."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 19,
+      "wave": "ola_3",
+      "filename": "w3_gentamicina_labesfal_inj_80mg2ml_id30651.pdf",
+      "infomed_id": 30651,
+      "bytes_work_report": 77002,
+      "bytes_drive_verified": 77002,
+      "bytes_match": true,
+      "sha256_work_provenance": "0a4438eb6395a717b67d3d6ae5f824f4b7001820e54e5f4a67a23b614eb1d85b",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "ocr_note": "Texto completo e perfeitamente legível recuperado via leitura integral no Drive (superando falha heurística pypdf reportada por Work).",
+      "s1_product_name": "Gentamicina Labesfal (10 mg/1 ml, 40 mg/1 ml, 80 mg/2 ml, 160 mg/2 ml) Solução injetável",
+      "dci": "Gentamicina (sob a forma de sulfato)",
+      "s3_pharmaceutical_form": "Solução injetável (ampolas 1 ml e 2 ml)",
+      "concentration_and_presentations": "4 apresentações no mesmo RCM: 10 mg/ml (10/1), 40 mg/ml (40/1 e 80/2), 80 mg/ml (160/2); Registos 2231793–5386891.",
+      "s7_mah_holder": "LABESFAL - Laboratórios Almiro, S.A. (Santiago de Besteiros, Portugal)",
+      "s8_aim_registo": [
+        "2231793",
+        "2231892",
+        "4602090",
+        "5164041",
+        "2232197",
+        "2232296",
+        "4602298",
+        "5386792",
+        "2232395",
+        "2232494",
+        "4602397",
+        "5386891",
+        "2232593",
+        "2232692",
+        "4602496"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 16-07-1994",
+      "s10_revision_date": "MM/AAAA (placeholder); selo APROVADO EM 06-06-2024 INFARMED",
+      "infarmed_stamp_aprovado_em": "06-06-2024",
+      "validity_status": "VERIFIED_STAMP_2024_06_06",
+      "s2_composition_and_excipients": "10, 40 ou 80 mg/ml gentamicina. EXCIPIENTES CRÍTICOS (§2 & §4.4): Bissulfito de sódio (E222) 3,2 mg/ml; p-hidroxibenzoato de metilo (E218) 1,8 mg/ml; p-hidroxibenzoato de propilo (E216) 0,2 mg/ml; sódio 0,72 mg/ml.",
+      "s4_1_indications": "Infeções por bacilos Gram- sensíveis (renais/urológicas) e em associação (septicémicas, endocardites, meningites com via local, respiratórias, cutâneas, articulares).",
+      "s4_2_posology": "Crianças, adolescentes e adultos com função renal normal: 3–6 mg/kg/dia em 1 (preferencial) ou 2 doses. Bebés >1 mês: 4,5–7,5 mg/kg/d; RN: 4–7 mg/kg/d dose única. Vale <= 1 µg/ml (dose única diária) ou <= 2 µg/ml (2×/d). NOTA INTERNA LEGADA em 'Modo de administração': indica via IM de eleição e perfusão IV descontínua 1 mg/kg c/8 h em 100–200 ml SF/D5% em 30–60 min (inconsistência histórica interna com a secção Posologia que privilegia dose única diária!).",
+      "s4_3_contraindications": "Hipersensibilidade a aminoglicosídeos/excipientes; MIASTENIA GRAVIS.",
+      "s4_4_warnings": "Ototoxicidade acrescida com mutação ADN mitocondrial 1555 A>G (gene 12S rRNA — investigar história materna); nefrotoxicidade; precaução parkinsonismo/fraqueza muscular; alertas de broncospasmo/hipersensibilidade grave por BISSULFITO DE SÓDIO (E222) e PARABENOS (E216/E218).",
+      "s4_5_interactions": "Evitar diuréticos da ansa, vancomicina, outros nefro/ototóxicos; potencia bloqueio neuromuscular (curare/anestésicos/opiáceos -> paralisia respiratória); NÃO misturar no mesmo frasco/seringa com beta-lactâmicos.",
+      "s6_2_incompatibilities": "Inativada in vitro por penicilinas, cefalosporinas e ácido clavulânico; incompatível com furosemida, heparina, bicarbonato de sódio e nutrição parentérica -> administrar em sítios separados.",
+      "s6_3_6_4_stability_storage": "2 anos (< 25 °C, proteger luz); uso imediato após abertura.",
+      "s6_6_preparation": "Diluir em SF ou D5% (>= 1 ml soro por 1 mg; adulto 100–200 ml) em 30–60 min; sítio separado de beta-lactâmicos.",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult",
+        "tx-infective-endocarditis-and-septic-arthritis-adult",
+        "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis",
+        "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P0_CRITICAL",
+          "profile_id": "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult, tx-infective-endocarditis-and-septic-arthritis-adult",
+          "finding": "CUATRO DIFERENCIAS MATERIALES CRÍTICAS frente a España (`Gentamicina Braun 3 mg/mL` lista para perfusión): (1) `Gentamicina Labesfal` PT (`APROVADO 06-06-2024`) contiene **bisulfito sódico E222 (`3,2 mg/mL`) y parabenos E218/E216** (riesgo de broncoespasmo/anafilaxia); (2) coexisten **4 concentraciones/ampollas** (`10, 40, 80, 160 mg`) con riesgo LASA y necesidad de dilución previa; (3) incorpora advertencia de mutación mitocondrial `1555 A>G`; (4) incoherencia interna en §4.2 (posología prefiere dosis única diaria `3–6 mg/kg/d`, pero el subapartado Modo de administração mantiene texto heredado IM / `1 mg/kg` c/8 h).",
+          "action": "Corrección material justificada: reemitir `tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult` (v2->v3) e incluir en reconciliación de endocarditis/pediatría."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 20,
+      "wave": "ola_3",
+      "filename": "w3_flucloxacilina_floxapen_iv_1000_id54032.pdf",
+      "infomed_id": 54032,
+      "bytes_work_report": 63575,
+      "bytes_drive_verified": 63575,
+      "bytes_match": true,
+      "sha256_work_provenance": "d66fd988fcd8daf8543933e47be2b94a272a9a1b2d79ca15129020c76505d516",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Floxapen 1000 mg & 2000 mg pó para solução injetável ou para perfusão",
+      "dci": "Flucloxacilina (sob a forma de flucloxacilina sódica)",
+      "s3_pharmaceutical_form": "Pó para solução injetável ou para perfusão",
+      "concentration_and_presentations": "1000 mg (Reg. 5479969/5479977/5795356) e 2000 mg (Reg. 5480009/5480017/5795364)",
+      "s7_mah_holder": "Eugia Pharma (Malta) Limited",
+      "s8_aim_registo": [
+        "5479969",
+        "5479977",
+        "5795356",
+        "5480009",
+        "5480017",
+        "5795364"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 26-09-2012",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": "27-09-2023",
+      "validity_status": "VERIFIED_STAMP_2023_09_27",
+      "s2_composition_and_excipients": "1000 mg contém ~2,2 mmol (51 mg) Na+; 2000 mg contém ~4,4 mmol (102 mg) Na+ (dose máx 12 g/d = 30,36% OMS). §6.1: Nenhum excipiente.",
+      "s4_1_indications": "Infeções por organismos sensíveis (especialmente S. aureus MSSA): pele/tecidos moles (abcessos, celulite), ITRI (pneumonia, abcesso pulmonar), artrite, osteomielite, endocardite.",
+      "s4_2_posology": "Adultos/>12 a: 1–6 g/d em 3–6 doses IV/IM; infeção grave até 8 g/d em 3–4 perfusões (20–30 min); dose máx 12 g/dia (bólus IM máx 2 g). Pediatria <12 a: 25–50 mg/kg/24 h (graves até 100 mg/kg/24 h; bólus/perfusão <=33 mg/kg). IR grave (ClCr <10 mL/min): máx 1 g c/8–12 h; não removida por diálise.",
+      "s4_3_contraindications": "Hipersensibilidade a beta-lactâmicos; história prévia de icterícia/disfunção hepática associada à flucloxacilina; administração ocular ou subconjuntival.",
+      "s4_4_warnings": "ACIDOSE METABÓLICA COM HIATO ANIÓNICO AUMENTADO (HAGMA / 5-oxoprolina) com PARACETAMOL concomitante (IR grave, sepsia, malnutrição); HIPOCALIEMIA potencialmente fatal e resistente à suplementação com doses altas; hepatotoxicidade grave/fatal (>50 anos, HLA-B*5701); PEAG; hiperbilirrubinemia/kernicterus em RN; elevado teor de sódio.",
+      "s4_5_interactions": "Paracetamol (HAGMA); voriconazol (flucloxacilina induz CYP450 e reduz significativamente níveis de voriconazol); probenecida; bacteriostáticos; falso positivo Teste Guthrie.",
+      "s6_2_incompatibilities": "NÃO misturar com AMINOGLICOSÍDEOS (precipitação na seringa/balão/sistema), produtos derivados do sangue, hidrolisados proteicos ou emulsões lipídicas.",
+      "s6_3_6_4_stability_storage": "3 anos. Solução reconstituída/diluída: estabilidade APENAS 1 HORA a 20–25 °C (ou 24 h a 2–8 °C).",
+      "s6_6_preparation": "IV injeção lenta: 1 g em 20 ml ou 2 g em 40 ml (API, NaCl 0,9%, D5%, NaCl 0,18%+D4%). Perfusão: 5–40 mg/ml.",
+      "affected_profiles_p0": [
+        "tx-ssti-cellulitis-abscess-adult"
+      ],
+      "affected_profiles_pt_31": [
+        "tx-infective-endocarditis-and-septic-arthritis-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P1_HIGH",
+          "profile_id": "tx-infective-endocarditis-and-septic-arthritis-adult, tx-ssti-cellulitis-abscess-adult",
+          "finding": "Confirma en RCM PT (`Floxapen 1 g / 2 g`, APROVADO `27-09-2023`): estabilidad físico-química a temperatura ambiente de **SOLO 1 HORA** (§6.3), alerta de **hipopotasemia potencialmente fatal y resistente a reposición** en dosis altas (relevante en endocarditis `12 g/día`), HAGMA con paracetamol, inducción CYP450 que reduce voriconazol (§4.5) e incompatibilidad física con aminoglucósidos (§6.2). Reemplaza la referencia previa a `FLOXIL` externo en PT.",
+          "action": "Cierra cobertura PT para Flucloxacilina IV en `GEMINI_INFOMED_PERFILES_RECONCILIADOS.json`."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 21,
+      "wave": "ola_3",
+      "filename": "w3_piridostigmina_mestinon_60mg_id5473.pdf",
+      "infomed_id": 5473,
+      "bytes_work_report": 45633,
+      "bytes_drive_verified": 45633,
+      "bytes_match": true,
+      "sha256_work_provenance": "3167ca92f7f206e27e364efa0358423a6b8e391e943559da9d021998bcd950e2",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Mestinon 60 mg comprimidos revestidos",
+      "dci": "Brometo de piridostigmina",
+      "s3_pharmaceutical_form": "Comprimido revestido (SEM ranhura/não divisível)",
+      "concentration_and_presentations": "60 mg brometo de piridostigmina; frascos de vidro âmbar 20, 60 e 100 comprimidos",
+      "s7_mah_holder": "BGP Products, Unipessoal Lda. (Lisboa, Portugal)",
+      "s8_aim_registo": [
+        "8987701",
+        "5475488",
+        "4328282"
+      ],
+      "s9_auth_renewal": "Revisão: 21-08-1997; Última renovação: 27-07-2012",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": "08-07-2020",
+      "validity_status": "VERIFIED_STAMP_2020_07_08",
+      "s2_composition_and_excipients": "60 mg brometo de piridostigmina. Excipiente com efeito conhecido: SACAROSE 161,569 mg por comprimido (NÃO lactose).",
+      "s4_1_indications": "Miastenia gravis pseudoparalítica.",
+      "s4_2_posology": "Início efeito ~30 min, pico 1–2 h, duração ~4 h dia / ~6 h noite. Adultos: 1–3 comprimidos, 2–4×/dia (ou superiores se necessário). Pediatria: <6 anos início 30 mg; 6–12 anos 60 mg (30–360 mg/d). IR: excreção renal inalterada -> reduzir dose conforme resposta. Tomar com água.",
+      "s4_3_contraindications": "Hipersensibilidade; obstrução mecânica do trato gastrointestinal ou das vias urinárias.",
+      "s4_4_warnings": "Asma/DPOC; bradicardia/BAV/oclusão coronária recente/hipotensão/vagotonia/úlcera péptica/epilepsia/parkinsonismo/hipertiroidismo/IR; DIFERENCIAR CRISE COLINÉRGICA (interrupção imediata + suporte ventilatório + atropina 1–2 mg IV) vs CRISE MIASTÉNICA; sacarose (intolerância frutose).",
+      "s4_5_interactions": "Corticoides/imunossupressores (nova adição de corticoides pode agravar inicialmente sintomas de MG); metilcelulose inibe absorção; antagoniza relaxantes não-despolarizantes e prolonga suxametónio; aminoglicosídeos, anestésicos e antiarrítmicos interferem.",
+      "s6_2_incompatibilities": "Não aplicável.",
+      "s6_3_6_4_stability_storage": "Fechado: 4 anos (<25 °C); APÓS ABERTURA DO FRASCO: 90 dias.",
+      "s6_6_preparation": "Administração oral com meio a um copo cheio de água.",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P2_MODERATE",
+          "profile_id": "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult",
+          "finding": "Diferencia galénica PT vs ES: `Mestinon 60 mg` PT (`APROVADO 08-07-2020`, Reg. `8987701/5475488/4328282`) es **comprimido revestido con `161,569 mg` de sacarosa** (NO divisible ni con lactosa como el comprimido ranurado español CIMA 23524) y tiene validez de **90 días tras apertura del frasco** (§6.3).",
+          "action": "Cierra cobertura PT para `tx-guillain-barre-syndrome-and-myasthenic-crisis-adult` (junto a EMA Kiovig)."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 22,
+      "wave": "ola_3",
+      "filename": "w3_acetazolamida_carbinib_250mg_id1444.pdf",
+      "infomed_id": 1444,
+      "bytes_work_report": 49481,
+      "bytes_drive_verified": 49481,
+      "bytes_match": true,
+      "sha256_work_provenance": "41b8418658d06fef326fb78a1c9348fbca9d20ee4f9a5b3c4e595102b2dbe346",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Carbinib 250 mg comprimidos",
+      "dci": "Acetazolamida",
+      "s3_pharmaceutical_form": "Comprimido redondo, plano, branco, DIVISÍVEL numa das faces",
+      "concentration_and_presentations": "250 mg acetazolamida; blisters de 20 (Reg. 9488130) e 60 comprimidos (Reg. 9488122)",
+      "s7_mah_holder": "Laboratório Edol - Produtos Farmacêuticos, S.A. (Linda-a-Velha, Portugal)",
+      "s8_aim_registo": [
+        "9488130",
+        "9488122"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 10-04-1979; Última renovação: 04-04-2011",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": "29-10-2024",
+      "validity_status": "VERIFIED_STAMP_2024_10_29",
+      "s2_composition_and_excipients": "250 mg acetazolamida. Excipientes com efeito conhecido: Lactose 260 mg; Amido de trigo 16 mg (<= 6,4 µg glúten/toma — contraindicado em alergia ao trigo, improvável problema em doença celíaca).",
+      "s4_1_indications": "Glaucoma (adjuvante ângulo aberto, secundário e PRÉ-OPERATORIAMENTE no glaucoma agudo de ângulo fechado); retenção de líquidos; epilepsia.",
+      "s4_2_posology": "Glaucoma adultos: 250–1000 mg (1–4 comp.)/dia VO; crianças 125–750 mg/dia.",
+      "s4_3_contraindications": "Hipersensibilidade a SULFONAMIDAS ou excipientes; hiponatremia/hipocaliemia; doença/disfunção hepática ou renal marcada; CIRROSE HEPÁTICA (risco encefalopatia); insuficiência suprarrenal; acidose hiperclorémica; uso prolongado em glaucoma crónico de ângulo fechado não congestivo.",
+      "s4_4_warnings": "EDEMA PULMONAR NÃO CARDIOGÉNICO grave (inclusive após DOSE ÚNICA — minutos a horas -> suspender e nunca reiniciar); EFUSÃO COROIDAL / DESCOLAMENTO DA COROIDEIA (horas após início -> suspender imediatamente); PEGA; ideação suicida; agravamento acidose em DPOC/enfisema; discrasias/reações graves a sulfonamidas; nefrolitíase; alergia ao trigo/lactose.",
+      "s4_5_interactions": "AAS (acidose grave/toxicidade SNC); potencia antagonistas ácido fólico, hipoglicemiantes, anticoagulantes; aumenta fenitoína, carbamazepina, ciclosporina, anfetamina, quinidina; reduz lítio; bicarbonato de sódio aumenta risco cálculos renais; evitar outros inibidores anidrase carbónica.",
+      "s6_2_incompatibilities": "Não aplicável.",
+      "s6_3_6_4_stability_storage": "5 anos (< 25 °C).",
+      "s6_6_preparation": "Administração oral (comprimido divisível).",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P1_HIGH",
+          "profile_id": "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult",
+          "finding": "RCM PT muy reciente (`APROVADO 29-10-2024`, `Carbinib 250 mg`): incorpora alertas críticas de seguridad de **edema pulmonar no cardiogénico incluso tras dosis única**, **efusión/desprendimiento coroideo**, **PEGA**, alergia al trigo (`16 mg` almidón de trigo) y divisibilidad del comprimido (diferente de Edemox ES).",
+          "action": "Cierra cobertura PT para acetazolamida oral en `tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult` (pilocarpina 2% sigue `not_evaluable` por circuito AUE/AEX)."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 23,
+      "wave": "ola_3",
+      "filename": "w3_timolol_timoptol_colirio_5mgml_id8485.pdf",
+      "infomed_id": 8485,
+      "bytes_work_report": 74718,
+      "bytes_drive_verified": 74718,
+      "bytes_match": true,
+      "sha256_work_provenance": "77e5e5dec2e3d08fd7bf864ca7ff3f7cd43ea4661ebe89d5f871a9c23ad172de",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Timoptol 2,5 mg/ml & Timoptol 5 mg/ml colírio, solução",
+      "dci": "Maleato de timolol",
+      "s3_pharmaceutical_form": "Colírio, solução (frasco conta-gotas 5 ml / OCUMETER Plus)",
+      "concentration_and_presentations": "2,5 mg/ml (0,25%, Reg. 8492801/5784202) e 5 mg/ml (0,5%, Reg. 8492819/5784210)",
+      "s7_mah_holder": "Santen Oy (Tampere, Finlândia)",
+      "s8_aim_registo": [
+        "8492801",
+        "5784202",
+        "8492819",
+        "5784210"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 20-08-1979; Última renovação: 17-11-2005",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": "25-03-2022",
+      "validity_status": "VERIFIED_STAMP_2022_03_25",
+      "s2_composition_and_excipients": "3,42 mg (=2,5 mg base) ou 6,83 mg (=5 mg base) maleato de timolol/ml. Excipientes com efeito conhecido: Cloreto de benzalcónio 0,10 mg/ml; Fosfatos 12,7 mg/ml (0,25%) ou 11,8 mg/ml (0,5%).",
+      "s4_1_indications": "Redução da PIO em hipertensão ocular, glaucoma ângulo aberto, afáquicos, glaucoma secundário e ângulo fechado (com miótico concomitante).",
+      "s4_2_posology": "1 gota 0,25% (ou 0,5%) 2×/dia. Oclusão nasolacrimal / fechar pálpebras 2–5 min após instilação para reduzir absorção sistémica.",
+      "s4_3_contraindications": "Asma brônquica ou história de asma / DPOC grave; bradicardia sinusal, doença nódulo sinusal, bloqueio SA, BAV 2.º/3.º grau sem pacemaker; insuficiência cardíaca manifesta ou choque cardiogénico.",
+      "s4_4_warnings": "Absorção sistémica -> broncospasmo fatal em asma, bradicardia/IC; EM GLAUCOMA DE ÂNGULO FECHADO APLICAR CONCOMITANTEMENTE UM MIÓTICO (Timoptol não contrai a pupila); pode agravar MIASTENIA GRAVIS; mascara hipoglicemia e hipertiroidismo; calcificação da córnea muito rara por tampões de fosfato em córneas lesadas; retirar lentes contacto (>=15 min); descolamento coroide pós-cirurgia filtração.",
+      "s4_5_interactions": "Efeito aditivo hipotensão/bradicardia/BAV com verapamil/diltiazem, beta-bloqueadores orais, amiodarona, digitálicos, reserpina; inibidores CYP2D6 (quinidina, fluoxetina, paroxetina) potenciam bloqueio beta sistémico; midríase ocasional com adrenalina.",
+      "s6_2_incompatibilities": "Não aplicável.",
+      "s6_3_6_4_stability_storage": "3 anos (<30 °C); após 1.ª abertura: 30 dias (<25 °C).",
+      "s6_6_preparation": "1 gota no saco conjuntival + oclusão nasolacrimal 2 min.",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P1_HIGH",
+          "profile_id": "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult",
+          "finding": "RCM PT (`Timoptol`, APROVADO `25-03-2022`): exige explícitamente en §4.4 el uso concomitante de un miótico en glaucoma de ángulo cerrado (lo que vincula operativamente con la situación AUE/AEX de pilocarpina 2% en PT), añade alerta de calcificación corneal por fosfatos (`11,8–12,7 mg/mL`) y agravamiento de miastenia gravis.",
+          "action": "Cierra cobertura PT para Timolol colirio; perfil oftalmológico permanece parcialmente verificado por pilocarpina 2% AUE."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 24,
+      "wave": "ola_3",
+      "filename": "w3_tiamazol_metibasol_5mg_id5507.pdf",
+      "infomed_id": 5507,
+      "bytes_work_report": 71622,
+      "bytes_drive_verified": 71622,
+      "bytes_match": true,
+      "sha256_work_provenance": "ac82ff7d4db77d386b4b3ea86048269002f637b5932f4518adfc47d15c7f9126",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Metibasol 5 mg Comprimidos",
+      "dci": "Tiamazol (Metimazol)",
+      "s3_pharmaceutical_form": "Comprimido branco, redondo, ranhurado numa face",
+      "concentration_and_presentations": "5 mg tiamazol; frascos PE de 10, 20 e 60 comprimidos (Reg. 9988006/9988014/9988022)",
+      "s7_mah_holder": "Sanóbia - Centro de Saúde e Estética Lda. (Lisboa, Portugal)",
+      "s8_aim_registo": [
+        "9988006",
+        "9988014",
+        "9988022"
+      ],
+      "s9_auth_renewal": "Última renovação: 15-12-2006",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": null,
+      "validity_status": "SERVED_BY_INFOMED_2026_12_01__S9_2006_12__S10_BLANK",
+      "s2_composition_and_excipients": "5 mg tiamazol; excipiente com efeito conhecido: 38,3 mg lactose.",
+      "s4_1_indications": "Hipertiroidismo (tratamento definitivo, associação radioiodo, preparação cirúrgica). Tempestade tiroideia não listada separadamente em §4.1 (ao contrário de Propycil).",
+      "s4_2_posology": "Adultos: 15 mg (ligeiro), 30–40 mg (moderado) ou 60 mg/dia (grave) divididos em 3 tomas c/8 h; manutenção 5–30 mg/d (risco agranulocitose sobe >40 mg/d). Pediatria: início 0,4 mg/kg.",
+      "s4_3_contraindications": "Hipersensibilidade; anomalia hepática clinicamente importante (interromper); HISTORIAL DE PANCREATITE AGUDA após tiamazol ou carbimazol.",
+      "s4_4_warnings": "Agranulocitose (sobretudo primeiros meses, >40 anos, >40 mg/d -> hemograma imediato se febre/dor garganta); pancreatite aguda recorrente; hepatite fulminante/necrose hepática; mulheres com potencial para engravidar devem usar contraceção efetiva (malformações congénitas no 1.º trimestre: aplasia cutis, atresia coanal/esofágica, onfalocele, CIV); lactose.",
+      "s4_5_interactions": "Extrema precaução com outros fármacos causadores de agranulocitose.",
+      "s6_2_incompatibilities": "Não aplicável.",
+      "s6_3_6_4_stability_storage": "5 anos (< 25 °C).",
+      "s6_6_preparation": "Administração oral.",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-thyroid-storm-and-myxedema-coma-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P1_HIGH",
+          "profile_id": "tx-thyroid-storm-and-myxedema-coma-adult",
+          "finding": "RCM PT (`Metibasol 5 mg`, Reg. `9988006–9988022`): dosis máxima etiquetada `60 mg/día` en hipertiroidismo grave (Consenso 2026 propone `60–80 mg/día`), contraindicación formal de **pancreatitis aguda previa por tiamazol/carbimazol** (§4.3) y teratogenicidad en 1.er trimestre (§4.6); no incluye indicación explícita de tormenta tiroidea en §4.1 (mientras que `Propycil 50 mg` SÍ la incluye).",
+          "action": "Incorporado en `tx-thyroid-storm-and-myxedema-coma-adult` v4."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 25,
+      "wave": "ola_3",
+      "filename": "w3_propiltiouracilo_propycil_50mg_id7185.pdf",
+      "infomed_id": 7185,
+      "bytes_work_report": 91978,
+      "bytes_drive_verified": 91978,
+      "bytes_match": true,
+      "sha256_work_provenance": "b3a74f3ac670cb02180804ac1d7d48c9bc506d9d27f81b7a22be31120f779e65",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Propycil 50 mg comprimido",
+      "dci": "Propiltiouracilo (PTU)",
+      "s3_pharmaceutical_form": "Comprimido branco, redondo e com ranhura",
+      "concentration_and_presentations": "50 mg PTU; frascos de 10, 20 e 60 comprimidos (Reg. 8997312, 5709399, 8997320)",
+      "s7_mah_holder": "Admeda Arzneimittel GmbH (Hamburg, Alemanha)",
+      "s8_aim_registo": [
+        "8997312",
+        "5709399",
+        "8997320"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 18-12-1977; Última renovação: 14-09-2011",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": null,
+      "validity_status": "SERVED_BY_INFOMED_2026_12_01__S9_2011_09__S10_BLANK",
+      "s2_composition_and_excipients": "50 mg propiltiouracilo; excipiente: 73,9 mg lactose mono-hidratada.",
+      "s4_1_indications": "Hipertiroidismo (incl. pré-cirurgia/radioiodo) e COMO ADJUVANTE NA TIREOTOXICOSE OU TEMPESTADE TIROIDEIA.",
+      "s4_2_posology": "CRISE TIREOTÓXICA: 200 mg VO (4 comprimidos) de 4 em 4 horas durante o 1.º dia (= 1200 mg/dia; reduzir progressivamente). Hipertiroidismo grave: 300–600 mg/d. IR: ClCr 30–45 reduzir 25%; ClCr 15–30 reduzir 50%. IH: considerar redução de dose. Pediatria: apenas se todas as outras medidas falharem.",
+      "s4_3_contraindications": "Hipersensibilidade; antecedentes de efeitos graves relacionados com PTU (agranulocitose ou lesão hepática grave/hepatite).",
+      "s4_4_warnings": "Agranulocitose (0,3–0,6%, em poucas horas -> suspender e considerar G-CSF); LESÃO HEPÁTICA GRAVE/FATAL/TRANSPLANTE HEPÁTICO em adultos e crianças (maioria nos primeiros 6 meses -> suspender imediatamente se anomalia significativa das enzimas hepáticas); vasculite ANCA+ (pneumonite/hemorragia alveolar/glomerulonefrite).",
+      "s4_5_interactions": "Tiroxina e iodo/contraste iodado reduzem atividade antitiroideia; influencia fração livre de PROPRANOLOL e derivados cumarínicos (pode requerer ajuste de dose).",
+      "s6_2_incompatibilities": "Não aplicável.",
+      "s6_3_6_4_stability_storage": "3 anos (< 25 °C, proteger luz); APÓS 1.ª ABERTURA DO FRASCO: 60 dias.",
+      "s6_6_preparation": "Engolir comprimidos inteiros com líquido (nota: na tempestade tiroideia com via oral impossível, uso por SNG/retal segue guias internacionais off-label).",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-thyroid-storm-and-myxedema-coma-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P1_HIGH",
+          "profile_id": "tx-thyroid-storm-and-myxedema-coma-adult",
+          "finding": "Diferencia regulatoria clave PT vs ES: en Portugal el PTU está **comercialmente autorizado** (`Propycil 50 mg`, Reg. `5709399/8997320`) con indicación explícita de `tempestade tiroideia` (`200 mg` VO c/4 h = `1200 mg/d` el día 1, vs `500–1000 mg` carga + `250 mg` c/4 h en guías 2026/ATA), mientras que en España requiere AEMPS MSE. También obliga a ajuste renal (-25% en ClCr 30–45, -50% en 15–30) e interactúa con propranolol y cumarínicos (§4.5).",
+          "action": "Incorporado en `tx-thyroid-storm-and-myxedema-coma-adult` v4."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 26,
+      "wave": "ola_3",
+      "filename": "w3_terlipressina_glypressine_1mg5ml_id30249.pdf",
+      "infomed_id": 30249,
+      "bytes_work_report": 149622,
+      "bytes_drive_verified": 149622,
+      "bytes_match": true,
+      "sha256_work_provenance": "45ca531f965d28801f842579777bbc3f8f8721dcac9fd8e3f418e74b06847e9f",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "ocr_note": "Texto completo e perfeitamente legível recuperado via leitura integral no Drive (superando falha heurística pypdf reportada por Work).",
+      "s1_product_name": "Glypressine 1 mg/5 ml pó e solvente para solução injectável",
+      "dci": "Acetato de terlipressina",
+      "s3_pharmaceutical_form": "Pó liofilizado e solvente (5 ml) para solução injetável",
+      "concentration_and_presentations": "1 mg acetato de terlipressina + 5 ml solvente (Reg. 3311487 [1 frasco] e 4068987 [5 frascos])",
+      "s7_mah_holder": "FERRING S.A.U. (Madrid, Espanha)",
+      "s8_aim_registo": [
+        "3311487",
+        "4068987"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 19-09-2000; Última renovação: 19-09-2005",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": null,
+      "validity_status": "SERVED_BY_INFOMED_2026_12_01__CONTAINS_EMA_PRAC_2022_UPDATES__S10_BLANK",
+      "s2_composition_and_excipients": "1 mg acetato de terlipressina + 5 ml solvente. Excipientes: manitol, HCl, NaCl (3,54 mg/ml = <1 mmol [23 mg] Na+ por 5 ml).",
+      "s4_1_indications": "Hemorragia digestiva por rotura de varizes esofágicas; Síndrome Hepato-Renal tipo 1 (critérios ICA).",
+      "s4_2_posology": "Varizes esofágicas: bólus IV c/4 h ajustado ao peso (<50 kg: 1,0 mg; 50–70 kg: 1,5 mg; >70 kg: 2,0 mg); duração máxima 5 dias. SHR-1: 3–4 mg/24 h em 3–4 doses (ou PERFUSÃO IV CONTÍNUA 2 mg/24 h até máx 12 mg/24 h — menos efeitos adversos graves que bólus, §4.2/§5.1). EVITAR em SHR-1 se Cr basal >= 442 µmol/L (5,0 mg/dL) ou ACLF grau 3 / MELD >= 39.",
+      "s4_3_contraindications": "Hipersensibilidade; GRAVIDEZ (absoluta). Relativas: insuficiência coronária/EAM prévio, arritmias, HTA não controlada, doença vascular cerebral/periférica, asma/insuficiência respiratória, IRC, >70 anos.",
+      "s4_4_warnings": "APENAS IV (extravasamento -> necrose cutânea); não usar em choque séptico com baixo débito cardíaco; monitorizar PA, FC, SpO2, Na+, K+, balanço hídrico; alertas EMA PRAC 2022 incorporados: INSUFICIÊNCIA RESPIRATÓRIA FATAL/sobrecarga de fluidos (estabilizar antes, reduzir albumina se sinais, suspender se grave) e SÉPSIS/CHOQUE SÉPTICO FATAIS em SHR-1.",
+      "s4_5_interactions": "Aumenta efeito hipotensor portal de beta-bloqueadores não seletivos; bradicardia grave com propofol/sufentanilo.",
+      "s6_2_incompatibilities": "Não misturar com outros medicamentos.",
+      "s6_3_6_4_stability_storage": "3 anos (< 25 °C, proteger luz); após reconstituição: 12 h.",
+      "s6_6_preparation": "Reconstituir pó 1 mg com ampola de 5 ml de solvente.",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-upper-gi-bleeding-adult",
+        "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P1_HIGH",
+          "profile_id": "tx-upper-gi-bleeding-adult, tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult",
+          "finding": "Confirma en RCM PT (`Glypressine 1 mg/5 mL`): incorporación íntegra de alertas EMA PRAC 2022 (`Cr >= 5,0 mg/dL`, `ACLF-3/MELD >= 39`, fallo respiratorio fatal, sepsis, perfusión continua `2–12 mg/24 h`), conservación `< 25 °C` y duración variceal hasta `5 días` (frente a `Terlipressina Altan`, nevera `2–8 °C` y máx `48 h` en varizes).",
+          "action": "Incorporado en `tx-upper-gi-bleeding-adult` v3 y `tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult` v2."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 27,
+      "wave": "ola_3",
+      "filename": "w3_terlipressina_altan_inj_01mgml_id608082.pdf",
+      "infomed_id": 608082,
+      "bytes_work_report": 62599,
+      "bytes_drive_verified": 62599,
+      "bytes_match": true,
+      "sha256_work_provenance": "0eb9d67ca305f4dcea5866dfea9253d9525f1d79809c90262537b60baa91958f",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Terlipressina Altan 0.1 mg/ml Solução injetável",
+      "dci": "Acetato de terlipressina",
+      "s3_pharmaceutical_form": "Solução injetável pronta a usar (ampola vidro 8,5 ml)",
+      "concentration_and_presentations": "1 mg acetato de terlipressina (= 0,85 mg terlipressina base) em 8,5 ml (0,12 mg/ml acetato = 0,1 mg/ml base); 5 ampolas; Reg. 5703665",
+      "s7_mah_holder": "Altan Pharmaceuticals S.A. (Las Rozas, Madrid, Espanha)",
+      "s8_aim_registo": [
+        "5703665"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 01/2017",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": "29-03-2023",
+      "validity_status": "VERIFIED_STAMP_2023_03_29",
+      "s2_composition_and_excipients": "Ampola 8,5 ml = 1 mg acetato terlipressina (= 0,85 mg base). Sódio: 1,33 mmol (30,6 mg) por ampola (NOTA: §4.4 rotula erroneamente 30,6 mg como 'praticamente isento de sódio', apesar de > 23 mg / 1 mmol).",
+      "s4_1_indications": "Hemorragias digestivas por rotura de varizes gastroesofágicas; Síndrome Hepato-Renal tipo 1.",
+      "s4_2_posology": "Varizes: bólus IV c/4 h (<50 kg: 1 mg [1 amp]; 50–70 kg: 1,5 mg [1,5 amp]; >70 kg: 2 mg [2 amp]); manter 24 h até controlo ou MÁXIMO 48 HORAS (reduzir a 1 mg c/4 h se efeitos adversos). SHR-1: 1 mg c/6 h >=3 d (duplicar a 2 mg c/6 h se redução Cr <30% ao dia 3; suspender dia 7 se sem resposta; máx 14 d) OU perfusão IV contínua 2–12 mg acetato/24 h. Evitar se Cr >= 5,0 mg/dL ou ACLF-3 / MELD >= 39.",
+      "s4_3_contraindications": "Hipersensibilidade; gravidez.",
+      "s4_4_warnings": "Exclusivamente IV (necrose cutânea); alerta explícito de PROLONGAMENTO QT / TORSADE DE POINTES (diferença adicional frente a Glypressine!); necrose cutânea não ligada ao local de injeção; alertas completos EMA PRAC 2022 (insuficiência respiratória fatal/sobrecarga, sépsis/choque séptico, Cr>=5, ACLF-3/MELD>=39); não usar em choque séptico com baixo débito.",
+      "s4_5_interactions": "Beta-bloqueadores não seletivos; propofol/sufentanil (bradicardia grave); FÁRMACOS QUE PROLONGAM QT (antiarrítmicos IA/III, eritromicina, tricíclicos) ou provocam hipocaliemia/hipomagnesemia.",
+      "s6_2_incompatibilities": "INCOMPATÍVEL com: soluções alcalinas e soluções contendo AÇÚCARES REDUTORES (ex. glicose/dextrose!).",
+      "s6_3_6_4_stability_storage": "18 meses; CONSERVAR NO FRIGORÍFICO (2–8 °C) e proteger da luz. Uso imediato após abertura.",
+      "s6_6_preparation": "Solução pronta a usar exclusivamente IV; não diluir em soluções alcalinas ou açúcares redutores.",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-upper-gi-bleeding-adult",
+        "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P1_HIGH",
+          "profile_id": "tx-upper-gi-bleeding-adult, tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult",
+          "finding": "Diferencias operativas y de seguridad entre las dos presentaciones PT de terlipresina (`Altan 0,1 mg/mL` vs `Glypressine 1 mg/5 mL`): `Altan` requiere **nevera `2–8 °C`**, es **incompatible con soluciones alcalinas y azúcares reductores (glucosa/dextrosa)** (§6.2), contiene **`30,6 mg` (`1,33 mmol`) Na+/ampolla** (pese a errata en §4.4 que dice 'praticamente isento'), añade alerta explícita de **prolongación QT / Torsade de pointes** (§4.4/§4.5) y limita la hemorragia variceal a **máx `48 h`** (vs `5 días` en Glypressine y `2–5 días` en Baveno VIII).",
+          "action": "Incorporado en `tx-upper-gi-bleeding-adult` v3 y `tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult` v2."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 28,
+      "wave": "ola_3",
+      "filename": "w3_metronidazol_iv_braun_5mgml_id5540.pdf",
+      "infomed_id": 5540,
+      "bytes_work_report": 281154,
+      "bytes_drive_verified": 281154,
+      "bytes_match": true,
+      "sha256_work_provenance": "e5b50b04b771ba76fb1608f876603a5f35d74650b4088f2444573fcc7423b4dc",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Metronidazol I.V. Braun (5 mg/ml solução para perfusão)",
+      "dci": "Metronidazol",
+      "s3_pharmaceutical_form": "Solução para perfusão (frascos polietileno de 100 ml)",
+      "concentration_and_presentations": "5 mg/ml (500 mg/100 ml); 1 frasco (Reg. 2226785) ou 20 frascos (Reg. 5718549)",
+      "s7_mah_holder": "B. Braun Medical, Unipessoal Lda. (Barcarena, Portugal)",
+      "s8_aim_registo": [
+        "2226785",
+        "5718549"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 21-05-1994; Última renovação: 30-09-2024",
+      "s10_revision_date": "10/2025",
+      "infarmed_stamp_aprovado_em": null,
+      "validity_status": "VERIFIED_S10_2025_10_AND_RENEWED_2024_09",
+      "s2_composition_and_excipients": "500 mg metronidazol/100 ml. EXCIPIENTE RELEVANTE: Sódio 14 mmol (322 mg) e Cloreto 13 mmol por 100 ml (= 16% da dose diária máx OMS por frasco!).",
+      "s4_1_indications": "Desde o nascimento: infeções por anaeróbios suscetíveis (SNC/abcesso cerebral, pneumonia aspiração, endocardite, intra-abdominais, peritonite, abcesso hepático, ginecológicas, gangrena gasosa, osteomielite, tromboflebite séptica) e profilaxia cirúrgica.",
+      "s4_2_posology": "Adultos: 500 mg (100 ml) c/8 h (ou 1500 mg dia 1 -> 1000 mg/d; carga 15 mg/kg se indicado). Perfusão lenta: 100 ml em >= 20 min (habitualmente 1 hora). Sem ajuste na IR (dar após HD). IH grave: reduzir dose. Pediatria >8 sem–12 a: 20–30 mg/kg/d (7,5 mg/kg c/8 h, até 40 mg/kg/d); <8 sem: 15 mg/kg/d (7,5 mg/kg c/12 h).",
+      "s4_3_contraindications": "Hipersensibilidade ao metronidazol, nitroimidazóis ou excipientes.",
+      "s4_4_warnings": "HEPATOTOXICIDADE GRAVE/FATAL RÁPIDA NA SÍNDROME DE COCKAYNE; duração máx 10 dias salvo indicação eletiva com monitorização (potencial mutagénico/tumorigénico); convulsões/mioclonia/neuropatia periférica; SCARs (NET/SSJ/DRESS/PEGA); colite C. difficile; depressão medular em uso prolongado; interferência laboratorial (falsamente baixos/zero AST, ALT, LDH, TG, glucose hexoquinase); alta carga de sódio (322 mg/100 ml).",
+      "s4_5_interactions": "Prolongamento intervalo QT (com fármacos QT); ÁLCOOL (efeito dissulfiram); dissulfiram (psicose/confusão — evitar); bussulfano (toxicidade fatal — evitar); potencia cumarínicos, fenitoína, carbamazepina, fluorouracilo, lítio, ciclosporina, tacrolímus; fenobarbital reduz t1/2 do metronidazol para 3 h.",
+      "s6_2_incompatibilities": "Fisicamente incompatível com benzilpenicilina potássica, cefoxitina, cefamandol; quimicamente incompatível com ampicilina sódica, cefalotina, cefamandol (e degrada cefuroxima). Administrar antibióticos concomitantes separadamente.",
+      "s6_3_6_4_stability_storage": "3 anos (< 25 °C, proteger luz).",
+      "s6_6_preparation": "Pronto a perfundir (100 ml em 20–60 min); também diluível em NaCl 0,9% ou D5%.",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult",
+        "tx-acute-pancreatitis-and-cholangitis-adult",
+        "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult",
+        "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P2_MODERATE",
+          "profile_id": "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult, tx-acute-pancreatitis-and-cholangitis-adult, tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult",
+          "finding": "RCM PT muy reciente (`10/2025`): confirma `322 mg` (`14 mmol`) Na+/frasco 100 mL, alerta de hepatotoxicidad fatal en Síndrome de Cockayne, prolongación QT (§4.5), interferencia analítica (AST/ALT/LDH falsamente bajas/cero) e incompatibilidad física/química con cefepima/ampicilina/cefoxitina/bencilpenicilina.",
+          "action": "Cierra cobertura PT para Metronidazol IV en los 4 perfiles afectados."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 29,
+      "wave": "ola_3",
+      "filename": "w3_acido_tranexamico_ataxanic_inj_100mgml_id661504.pdf",
+      "infomed_id": 661504,
+      "bytes_work_report": 186219,
+      "bytes_drive_verified": 186219,
+      "bytes_match": true,
+      "sha256_work_provenance": "fa07eb070cdd0757629c54471ee1021b29fc4bd938c7a016b551790afae8a6cf",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Ataxanic 100 mg/ml Solução injetável",
+      "dci": "Ácido tranexâmico",
+      "s3_pharmaceutical_form": "Solução injetável (ampolas vidro tipo I de 5 ml e 10 ml)",
+      "concentration_and_presentations": "100 mg/ml: ampola 5 ml (500 mg, Reg. 5836069/5836077/5836101) e ampola 10 ml (1000 mg, Reg. 5836135/5836127/5836119)",
+      "s7_mah_holder": "Neogen N.V. (Anderlecht, Bélgica)",
+      "s8_aim_registo": [
+        "5836069",
+        "5836077",
+        "5836101",
+        "5836135",
+        "5836127",
+        "5836119"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 09-05-2022",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": null,
+      "validity_status": "SERVED_BY_INFOMED_2026_12_01__S9_2022_05__S10_BLANK",
+      "s2_composition_and_excipients": "100 mg/ml ácido tranexâmico. NaOH/HCl (<1 mmol sódio/ml).",
+      "s4_1_indications": "Adultos e crianças >= 1 ano: prevenção e tratamento de hemorragias por fibrinólise localizada ou generalizada (menorragia/metrorragia, HDA, urológica, ORL, ginecológica/OBSTÉTRICA, torácica/abdominal/cardiovascular, hemorragia pós-fibrinolítico). Trauma hemorrágico grave (CRASH-2 <= 3 h): uso guiado por protocolo internacional.",
+      "s4_2_posology": "Fibrinólise localizada: 0,5–1 g IV lento (= 1 ml/min) 2–3×/d; generalizada: 1 g (=15 mg/kg) IV lento (= 1 ml/min) c/6–8 h. IR ligeira-moderada (tabela por creatinina sérica — NOTA: errata tipográfica no cabeçalho do PDF diz 'mg/10 ml' em vez de 'mg/dL'): 120–249 µmol/L (1,35–2,82 mg/dL) -> 10 mg/kg c/12 h; 250–500 µmol/L -> 10 mg/kg c/24 h; >500 -> 5 mg/kg c/24 h (mas §4.3 contraindica IR grave!). Pediatria >= 1 ano: ~20 mg/kg/d. MODO ESTRITO: APENAS VIA INTRAVENOSA LENTA; RECOMENDA-SE VIVAMENTE ROTULAR AS SERINGAS.",
+      "s4_3_contraindications": "Trombose venosa ou arterial aguda; coagulopatia de consumo/CID salvo fibrinólise predominante com hemorragia grave; COMPROMISSO RENAL GRAVE; HISTÓRIA DE CONVULSÕES; INJEÇÃO INTRATECAL, EPIDURAL, INTRAVENTRICULAR E INTRACEREBRAL (edema cerebral, convulsões e MORTE — nota: PDF imprime 'intravascular' em §4.3 por gralha tradutiva de 'intraventricular', corrigido corretamente como 'intraventricular' em §4.4!).",
+      "s4_4_warnings": "ERROS FATAIS DE VIA DE ADMINISTRAÇÃO (confusão com injetáveis intratecais -> rotular sempre seringas 'VIA INTRAVENOSA'); não administrar IM; convulsões dose-dependentes; distúrbios visuais/cromáticos; obstrução ureteral em hematúria trato superior; tromboembolismo/CO; necrose cortical renal aguda.",
+      "s4_5_interactions": "Cautela com anticoagulantes, agentes hemostáticos, estrogénios; antagonizado por trombolíticos.",
+      "s6_2_incompatibilities": "Na ausência de estudos de compatibilidade, não misturar com outros medicamentos.",
+      "s6_3_6_4_stability_storage": "3 anos; conservar na embalagem de origem.",
+      "s6_6_preparation": "Rotular obrigatoriamente as seringas com identificação clara e via IV; injeção IV lenta (1 ml/min).",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-major-trauma-hemorrhagic-shock-adult",
+        "tx-obstetric-emergencies-preeclampsia-eclampsia-pph",
+        "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult",
+        "tx-upper-gi-bleeding-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P1_HIGH",
+          "profile_id": "tx-major-trauma-hemorrhagic-shock-adult, tx-obstetric-emergencies-preeclampsia-eclampsia-pph",
+          "finding": "RCM PT (`Ataxanic 100 mg/mL`, ampolas de `5 mL = 500 mg` y `10 mL = 1000 mg`): (1) alerta máxima de errores fatales por administración intratecal/epidural accidental y obligación de rotular jeringas; (2) contraindicación de historia de convulsiones e IR grave (§4.3); (3) **DOS erratas tipográficas detectadas en el PDF oficial del fabricante**: §4.2 escribe `mg/10 ml` en vez de `mg/dL` en la tabla de creatinina, y §4.3 imprime `intravascular` donde §4.4 dice correctamente `intraventricular`.",
+          "action": "Documentado en `GEMINI_INFOMED_DISCREPANCIAS_MATERIALES.md` y reconciliación PT."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 30,
+      "wave": "ola_3",
+      "filename": "w3_sulfato_magnesio_basi_200mgml_id692824.pdf",
+      "infomed_id": 692824,
+      "bytes_work_report": 421889,
+      "bytes_drive_verified": 421889,
+      "bytes_match": true,
+      "sha256_work_provenance": "d5dc934b90b9c89279d5f6b3f26545370e17fd76bb5a85bba30de0ff73c3abfd",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Sulfato de Magnésio Basi 200 mg/ml solução injetável ou para perfusão",
+      "dci": "Sulfato de magnésio hepta-hidratado",
+      "s3_pharmaceutical_form": "Solução injetável ou para perfusão (pH 5,5–7,0; 800–900 mOsm/kg; ampolas vidro tipo I 10 ml)",
+      "concentration_and_presentations": "20% (200 mg/ml = 2000 mg [2 g] por ampola de 10 ml; 1 g = 98,6 mg = 4,1 mmol Mg2+); 10 ou 50 ampolas (Reg. 5885926 / 5894563)",
+      "s7_mah_holder": "Laboratórios Basi – Indústria Farmacêutica, S.A. (Mortágua, Portugal)",
+      "s8_aim_registo": [
+        "5885926",
+        "5894563"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 19-07-2024",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": null,
+      "validity_status": "SERVED_BY_INFOMED_2026_12_01__S9_2024_07__S10_BLANK",
+      "s2_composition_and_excipients": "200 mg/ml sulfato de magnésio hepta-hidratado (2 g/10 ml; 4,1 mmol Mg2+/g). §6.1: Apenas API.",
+      "s4_1_indications": "Hipomagnesemia provada, NPT, TORSADE DE POINTES, pré-eclampsia grave e eclampsia. ASMA AGUDA GRAVE É OFF-LABEL (preserva DEC-ASTHMA-MGSO4-OFFLABEL-01).",
+      "s4_2_posology": "Pré-eclampsia/eclampsia: carga 4 g (16,4 mmol = 20 ml da solução 20%) em 250 ml D5% ou NaCl 0,9% até máx 4 ml/min (= 64 mg/min), seguida de 1–2 g/h IV (controlo obrigatório antes de cada dose: reflexo rotuliano presente, FR >= 16/min, diurese >= 100 ml desde dose anterior / >= 25 ml/h; antídoto 1 g gluconato de cálcio disponível!). Torsade de pointes: bólus IV 2 g (8,2 mmol) em 10–15 min + perfusão 2–4 mg/min (repetir 2 g se recorre). IR: reduzir para 25–50% da dose inicial + ECG.",
+      "s4_3_contraindications": "Hipersensibilidade; hipermagnesemia; compromisso renal grave/insuficiência renal se diálise inviável.",
+      "s4_4_warnings": "Hipotensão profunda/bradicardia; ANTÍDOTO 1 g gluconato de cálcio imediatamente disponível; MIASTENIA GRAVIS (pode precipitar crise miasténica); bloqueio cardíaco (maior risco com antagonistas Ca2+/beta-bloqueadores); monitorizar reflexos, FR >=16, diurese >=25 ml/h, Ca2+ e Mg2+; extravasamento causa dano tecidular; evitar uso nas 2 h antes do parto (hipotonia/depressão respiratória neonatal).",
+      "s4_5_interactions": "NIFEDIPINA (hipotensão profunda); bloqueadores Ca2+/diuréticos (eventos cardiopulmonares); potencia bloqueio neuromuscular (vecurónio, aminoglicosídeos); sais de cálcio reduzem eficácia; digitálicos; depressores SNC.",
+      "s6_2_incompatibilities": "Não misturar com outros medicamentos exceto §6.6.",
+      "s6_3_6_4_stability_storage": "3 anos (< 25 °C); usar imediatamente após abertura/diluição.",
+      "s6_6_preparation": "Diluir em NaCl 0,9% ou D5% (ex. 4 g = 2 ampolas de 10 ml em 250 ml).",
+      "affected_profiles_p0": [
+        "tx-acute-asthma-exacerbation-adult"
+      ],
+      "affected_profiles_pt_31": [
+        "tx-obstetric-emergencies-preeclampsia-eclampsia-pph",
+        "tx-bradyarrhythmia-and-tachyarrhythmia-adult",
+        "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult",
+        "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P1_HIGH",
+          "profile_id": "tx-obstetric-emergencies-preeclampsia-eclampsia-pph, tx-bradyarrhythmia-and-tachyarrhythmia-adult, tx-acute-asthma-exacerbation-adult",
+          "finding": "Concentración PT `Sulfato de Magnésio Basi 200 mg/mL` (**20%, 2 g/10 mL** -> `4 g = 20 mL` = 2 ampollas), 33% más concentrada que las ampollas estándar españolas del 15% (`1,5 g/10 mL` -> `4 g = 26,67 mL`). Confirma asma grave como OFF-LABEL (coherente con `DEC-ASTHMA-MGSO4-OFFLABEL-01` aprobada), interacción de hipotensión profunda con nifedipina y precaución en miastenia gravis. Nota: no extender regla `1 mmol = 1 mEq` al Mg2+ divalente (`1 g = 4,1 mmol = 8,2 mEq`).",
+          "action": "Documentado en revisión PT y reconciliación; decisión `DEC-ASTHMA-MGSO4-OFFLABEL-01` intacta."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 31,
+      "wave": "ola_3",
+      "filename": "w3_amiodarona_cordarone_inj_150mg3ml_id2179.pdf",
+      "infomed_id": 2179,
+      "bytes_work_report": 164302,
+      "bytes_drive_verified": 164302,
+      "bytes_match": true,
+      "sha256_work_provenance": "3eb241bd0b1b010e9439de38ac5c28c52e8e002dd15614ff6177b20b7519c8f4",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Cordarone 150 mg/3 ml solução injetável",
+      "dci": "Cloridrato de amiodarona",
+      "s3_pharmaceutical_form": "Solução injetável (6 ampolas de vidro de 3 ml)",
+      "concentration_and_presentations": "150 mg/3 ml (50 mg/ml); Reg. 8468009",
+      "s7_mah_holder": "Sanofi - Produtos Farmacêuticos, Lda. (Porto Salvo, Portugal)",
+      "s8_aim_registo": [
+        "8468009"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 27-12-1977; Última renovação: 14-09-2023",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": null,
+      "validity_status": "SERVED_BY_INFOMED_2026_12_01__S9_RENEWED_2023_09__S10_BLANK",
+      "s2_composition_and_excipients": "150 mg cloridrato de amiodarona/3 ml. EXCIPIENTE CRÍTICO: ÁLCOOL BENZÍLICO 60 mg por ampola de 3 ml; polissorbato 80, API, azoto.",
+      "s4_1_indications": "Arritmias supraventriculares com resposta ventricular rápida, taquicardia associada a WPW, arritmias ventriculares sintomáticas/incapacitantes (quando resposta rápida necessária ou VO impossível).",
+      "s4_2_posology": "Perfusão IV: impregnação 5 mg/kg em 250 ml DEXTROSE 5% em 20–120 min (repetível 2–3×/24 h); manutenção 10–20 mg/kg/24 h (600–800 até 1200 mg/24 h) em 250 ml D5%. RCP de FV refratária a desfibrilhação: 300 mg (ou 5 mg/kg) diluídos em 20 ml D5% por injeção rápida; dose adicional 150 mg (ou 2,5 mg/kg) se persistir. Pediatria: NÃO recomendada (álcool benzílico -> síndrome gasping <3 anos).",
+      "s4_3_contraindications": "Hipersensibilidade ao iodo/excipientes; bradicardia sinusal/BSA/doença nó sinusal/BAV grave ou bloqueio bi/trifascicular sem pacemaker; fármacos torsadogénicos; disfunção tiroideia; gravidez (salvo excecional); aleitamento; colapso circulatório/hipotensão grave; injeção IV contraindicada em hipotensão/IR resp grave/miocardiopatia/IC (EXCEÇÃO: não se aplicam na RCP de FV refratária).",
+      "s4_4_warnings": "Injeção IV desaconselhada fora de emergência/RCP (mínimo 3 min, NUNCA repetir < 15 min por colapso irreversível); administrar por VIA VENOSA CENTRAL sempre que possível; hepatotoxicidade aguda nas primeiras 24 h (reduzir/parar se transaminases > 3×); pneumonite intersticial / SDRA pós-operatório com O2 alto; bradicardia grave/fatal com SOFOSBUVIR; disfunção primária do enxerto pós-transplante cardíaco; SSJ/NET; 60 mg álcool benzílico/ampola.",
+      "s4_5_interactions": "Contraindicada com torsadogénicos (IA, sotalol, eritromicina IV, etc.); evitar fluoroquinolonas, beta-bloqueadores, verapamil/diltiazem, laxantes hipocaliemiantes; inibe CYP3A4/2C9/2D6/P-gp (aumenta varfarina, dabigatrano, digoxina, fenitoína, flecainida, estatinas CYP3A4, fentanil, ciclosporina); SOFOSBUVIR (bradicardia fatal).",
+      "s6_2_incompatibilities": "Cede plastificante DEHP em material PVC -> preferir material SEM DEHP. NÃO misturar com outras preparações na seringa/linha/perfusão.",
+      "s6_3_6_4_stability_storage": "2 anos (< 25 °C, proteger luz).",
+      "s6_6_preparation": "APENAS DEXTROSE A 5%; NÃO utilizar concentrações < 600 mg/litro (precipitação!).",
+      "affected_profiles_p0": [
+        "tx-atrial-fibrillation-rvr-adult"
+      ],
+      "affected_profiles_pt_31": [
+        "tx-bradyarrhythmia-and-tachyarrhythmia-adult",
+        "tx-thyroid-storm-and-myxedema-coma-adult",
+        "tx-severe-accidental-hypothermia-and-heat-stroke-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P1_HIGH",
+          "profile_id": "tx-bradyarrhythmia-and-tachyarrhythmia-adult, tx-atrial-fibrillation-rvr-adult",
+          "finding": "RCM PT (`Cordarone 150 mg/3 mL`, renov. `14-09-2023`): confirma `60 mg` alcohol bencílico/ampolla (prohibido/no recomendado pediatría `< 3 años`), dilución **EXCLUSIVA en Dextrosa 5%** con concentración **`>= 600 mg/L`** (prohibido `< 600 mg/L`), material **sin DEHP**, prohibición de repetir bolo IV `< 15 min` fuera de RCP, y alerta de bradicardia fatal con sofosbuvir.",
+          "action": "Cierra cobertura PT para Amiodarona IV en `tx-bradyarrhythmia-and-tachyarrhythmia-adult`."
+        }
+      ]
+    },
+    {
+      "rcm_seq": 32,
+      "wave": "ola_3",
+      "filename": "w3_adenosina_kabi_6mg2ml_id604642.pdf",
+      "infomed_id": 604642,
+      "bytes_work_report": 64804,
+      "bytes_drive_verified": 64804,
+      "bytes_match": true,
+      "sha256_work_provenance": "ac6199e7c7e7fc6da639c6cd6db068efac706f7155886d3403f7f4ea69c70b76",
+      "sha256_verification_method": "cross_verified_work_provenance_and_drive_filesize_no_local_pdf_binary_rehash",
+      "full_text_read_by_gemini": true,
+      "s1_product_name": "Adenosina Kabi 3 mg/ml solução injetável em seringa pré-cheia",
+      "dci": "Adenosina",
+      "s3_pharmaceutical_form": "Solução injetável em seringa pré-cheia (pH 5,5–7,5; 270–330 mOsm/kg)",
+      "concentration_and_presentations": "3 mg/ml em seringas pré-cheias de dose única: 3 mg/1 ml (Reg. 5666318/326/375), 6 mg/2 ml (Reg. 5666417/409/334) e 12 mg/4 ml (Reg. 5666342/359/367)",
+      "s7_mah_holder": "Fresenius Kabi Pharma Portugal, Lda. (Santiago de Besteiros, Portugal)",
+      "s8_aim_registo": [
+        "5666318",
+        "5666326",
+        "5666375",
+        "5666417",
+        "5666409",
+        "5666334",
+        "5666342",
+        "5666359",
+        "5666367"
+      ],
+      "s9_auth_renewal": "1.ª AIM: 28-12-2015",
+      "s10_revision_date": null,
+      "infarmed_stamp_aprovado_em": "29-07-2024",
+      "validity_status": "VERIFIED_STAMP_2024_07_29",
+      "s2_composition_and_excipients": "3 mg/ml adenosina; 3,54 mg (0,15 mmol) Na+/ml; NaCl + API.",
+      "s4_1_indications": "PARA ADULTOS APENAS: rápida conversão de TPSV (incl. WPW); auxílio diagnóstico de TSV de complexos estreitos/largos.",
+      "s4_2_posology": "Uso hospitalar exclusivo com monitorização ECG contínua e equipamento reanimação. ESCALADA DO RCM: 1.ª dose **3 mg** bólus IV rápido (2 seg) -> se falhar em 1–2 min: **6 mg** -> se falhar em 1–2 min: **12 mg** (não recomendadas doses maiores). Seguir com enxaguamento rápido com SF em linha proximal/cânula larga. PEDIATRIA: 'Estas seringas pré-cheias não são adequadas para utilização pediátrica.'",
+      "s4_3_contraindications": "Doença nó sinusal ou BAV 2.º/3.º grau sem pacemaker; DPOC com broncospasmo / ASMA BRÔNQUICA; síndrome QT longo; hipotensão grave; IC descompensada; angina instável; uso concomitante de DIPIRIDAMOL.",
+      "s4_4_warnings": "Arritmias potencialmente fatais (ECG contínuo); sensibilidade aumentada em transplante cardíaco recente (<1 ano); precaução em FA/flutter com via acessória (pode acelerar condução anómala); convulsões; broncospasmo; eficácia via intraóssea NÃO demonstrada; se dipiridamol essencial, parar 24 h antes ou reduzir muito a dose.",
+      "s4_5_interactions": "Dipiridamol potencia 4× (assistolia — contraindicado); aminofilina/teofilina/xantinas (café, chá, chocolate, cola) antagonizam competitivamente (evitar 12–24 h antes; aminofilina IV 50–125 mg reverte efeitos persistentes).",
+      "s6_2_incompatibilities": "Não misturar com outros medicamentos.",
+      "s6_3_6_4_stability_storage": "3 anos; NÃO REFRIGERAR (evitar cristalização). Uso imediato após abertura.",
+      "s6_6_preparation": "Para administrar 6 mg usando seringa pré-cheia de 12 mg/4 ml, descartar primeiro 2 ml antes de injetar os 2 ml restantes.",
+      "affected_profiles_p0": [],
+      "affected_profiles_pt_31": [
+        "tx-bradyarrhythmia-and-tachyarrhythmia-adult"
+      ],
+      "material_discrepancies": [
+        {
+          "severity": "P1_HIGH",
+          "profile_id": "tx-bradyarrhythmia-and-tachyarrhythmia-adult",
+          "finding": "Discrepancias prácticas PT (`Adenosina Kabi 3 mg/mL`, APROVADO `29-07-2024`): (1) la posología del RCM inicia en **3 mg -> 6 mg -> 12 mg** (mientras las guías ESC/AHA TPSV inician en **6 mg -> 12 mg -> 12 mg**); (2) **NO apta para pediatría** (jeringas precargadas solo adultos); (3) **NO refrigerar** (§6.4); (4) si se usa jeringa `12 mg/4 mL` para `6 mg`, descartar `2 mL` antes (§6.6); (5) eficacia intraósea no demostrada (§4.4).",
+          "action": "Cierra cobertura PT para Adenosina IV en `tx-bradyarrhythmia-and-tachyarrhythmia-adult` (perfil no presente localmente en staging V12/V9 para reemisión en este turno; discrepancia registrada explícitamente para actualización dirigida)."
+        }
+      ]
+    }
+  ],
+  "five_unlocalized_pt_medicines_official_resolution": [
+    {
+      "molecule_requested": "Tiamina IV",
+      "pt_dci": "Tiamina (Cloridrato de tiamina)",
+      "infomed_aim_search_work": "Não localizada nas primeiras páginas do portal Infomed por DCI.",
+      "official_sources_checked": [
+        "INFARMED Lista de Medicamentos com Autorização de Utilização Excecional / Especial (AUE/AEX): https://app10.infarmed.pt/pt/medicamentos/uso_humano/chnm/lista_med_aex_aue.php — registo indexado: `Tiamina 100 mg/2 ml Sol inj Fr 2 ml IM IV SC, Tiamina Labesfal - Solução`.",
+        "INFARMED Lista orientadora para a formação de preços de Medicamentos (atualizada 09-11-2026): http://app10.infarmed.pt/pt/medicamentos/uso_humano/lista_gen_mref/lista_gen_mref.php — `Tiamina, Solução injetável, 100 mg/2 ml`.",
+        "Nota: apenas `Tiamina Labesfal 100 mg Comprimido` (oral) consta como registo de farmácia com histórico de rutura; nenhum PDF RCM direto de apresentação IV foi recuperado do portal Infomed."
+      ],
+      "authorization_and_availability_status_pt": "not_evaluable",
+      "operational_circuit_note": "Evidência oficial INFARMED indica presença na lista AUE/AEX (`Tiamina 100 mg/2 ml Sol inj`, Labesfal), mas sem PDF RCM vigente recuperado em Infomed nem confirmação de AIM comercial ativa. Mantém-se estritamente `not_evaluable`; proibida extrapolação de `Benerva 100 mg/mL` (CIMA ES 17464).",
+      "affected_profiles": [
+        "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult",
+        "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult",
+        "tx-status-epilepticus-adult-pediatric"
+      ]
+    },
+    {
+      "molecule_requested": "Pilocarpina colirio 2 %",
+      "pt_dci": "Cloridrato de pilocarpina (20 mg/ml colírio, solução)",
+      "infomed_aim_search_work": "Não localizada no portal Infomed por DCI.",
+      "official_sources_checked": [
+        "INFARMED Lista de Medicamentos com AUE/AEX: https://app10.infarmed.pt/pt/medicamentos/uso_humano/chnm/lista_med_aex_aue.php — registo oficial: `Pilocarpina 20 mg/ml Col, sol, Pilocarpine-Isopto 2 % - Colírio, solução - 20 mg/ml`.",
+        "Diário da República, 2.ª Série, n.º 152 (03-07-2001): deliberação do Conselho de Administração do INFARMED de revogação da AIM histórica `Colírio Óculos Pilocarpina 2%`."
+      ],
+      "authorization_and_availability_status_pt": "not_evaluable",
+      "operational_circuit_note": "Sem AIM comercial ativa confirmada em Infomed; fornecimento hospitalar português documentado em lista oficial INFARMED via circuito **AUE/AEX (`Pilocarpine-Isopto 2 %`)**. Mantém-se estritamente `not_evaluable` a nível de contrato RCM comercial PT; proibida extrapolação de `Colircusí Pilocarpina 2 %` (CIMA ES 10955). Alerta operacional crítico porque `Timoptol` PT §4.4 exige miótico concomitante no glaucoma agudo de ângulo fechado.",
+      "affected_profiles": [
+        "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult"
+      ]
+    },
+    {
+      "molecule_requested": "Levotiroxina IV",
+      "pt_dci": "Levotiroxina sódica (solução injetável / pó para solução injetável)",
+      "infomed_aim_search_work": "Não localizada no portal Infomed por DCI.",
+      "official_sources_checked": [
+        "INFARMED Lista orientadora de preços (09-11-2026, `app10.infarmed.pt/.../lista_gen_mref.php`): apenas `Levotiroxina sódica, Comprimido` (oral) localizada.",
+        "INFARMED Lista AUE/AEX (`app10.infarmed.pt/.../lista_med_aex_aue.php`): apenas `Levotiroxina sódica 0.1 mg Comp` (Levotiroxina Aristo) localizada nos resultados indexados; nenhuma apresentação parentérica/IV confirmada."
+      ],
+      "authorization_and_availability_status_pt": "not_evaluable",
+      "operational_circuit_note": "Autorização e disponibilidade de levotiroxina IV em Portugal NÃO confirmadas via INFARMED/Infomed nem EMA. Mantém-se estritamente `not_evaluable`; proibida extrapolação de `Levotiroxina Sanofi 500 mcg IV` (CIMA ES 77114). Em coma mixedematoso em PT, verificar disponibilidade hospitalar via AUE ou protocolo enteral (SNG) segundo farmácia hospitalar.",
+      "affected_profiles": [
+        "tx-thyroid-storm-and-myxedema-coma-adult"
+      ]
+    },
+    {
+      "molecule_requested": "Clevidipino",
+      "pt_dci": "Clevidipina / Clevidipino (emulsão injetável 0,5 mg/ml)",
+      "infomed_aim_search_work": "0 registos em Infomed por DCI (confirmado por Work na Ola 2).",
+      "official_sources_checked": [
+        "INFARMED Infomed (0 registos por DCI reportados por Work).",
+        "INFARMED `app10.infarmed.pt` (lista de preços e lista AUE/AEX): sem registo confirmado.",
+        "EMA: Cleviprex não tem autorização centralizada EMA (autorização nacional/MRP em países selecionados como Espanha `CIMA 76595`)."
+      ],
+      "authorization_and_availability_status_pt": "not_evaluable",
+      "operational_circuit_note": "Autorização e disponibilidade em Portugal NÃO confirmadas em INFARMED/EMA. Mantém-se estritamente `not_evaluable`; proibida extrapolação de `Cleviprex 0,5 mg/mL` (CIMA ES 76595) ou invenção de equivalência comercial.",
+      "affected_profiles": [
+        "tx-hypertensive-emergency-and-aortic-dissection-adult"
+      ]
+    },
+    {
+      "molecule_requested": "Nicardipino",
+      "pt_dci": "Nicardipina (cloridrato de nicardipina — nota: DCI em português é feminino 'Nicardipina')",
+      "infomed_aim_search_work": "0 registos em Infomed por DCI 'nicardipino' (confirmado por Work na Ola 2).",
+      "official_sources_checked": [
+        "INFARMED Lista de Medicamentos com AUE/AEX: https://app10.infarmed.pt/pt/medicamentos/uso_humano/chnm/lista_med_aex_aue.php — registo oficial localizado: `Nicardipina 10 mg/10 ml Sol inj, Loxen - Solução injetável - 10 mg/10 ml`."
+      ],
+      "authorization_and_availability_status_pt": "not_evaluable",
+      "operational_circuit_note": "Sem AIM comercial ativa confirmada em Infomed (além de a DCI PT ser `Nicardipina`); consta oficialmente na lista **INFARMED AUE/AEX** como `Loxen 10 mg/10 ml` solução injetável. Sem PDF RCM direto de Infomed, mantém-se estritamente `not_evaluable` a nível de contrato comercial PT (circuito hospitalar AUE/AEX apenas; não extrapolar CIMA ES/FDA US).",
+      "affected_profiles": [
+        "tx-hypertensive-emergency-and-aortic-dissection-adult",
+        "tx-ich-and-sah-adult"
+      ]
+    }
+  ]
+}

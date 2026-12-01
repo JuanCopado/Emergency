@@ -11,10 +11,10 @@
   "profiles": [
     {
       "profile_id": "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult",
-      "file": "profile_admission_ready_tx_febrile_neutropenia_and_tumor_lysis_syndrome_adult_v1.json",
-      "sha256": "4536364865ec6ba62ad609fa7498b3fa6a3173d94705339d4e8351144da64d39",
-      "bytes": 20271,
-      "profile_version_declared": "v1",
+      "file": "profile_admission_ready_tx_febrile_neutropenia_and_tumor_lysis_syndrome_adult_v3.json",
+      "sha256": "b7aaf1dd19cc0279286dbd6015fe01dc6edac6205ad160afa4da0f8bb913f509",
+      "bytes": 24276,
+      "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -26,14 +26,15 @@
         "kdigo-aki",
         "news2",
         "sofa"
-      ]
+      ],
+      "gemini_v15_reissue": true
     },
     {
       "profile_id": "tx-major-burns-and-smoke-inhalation-adult",
-      "file": "profile_admission_ready_tx_major_burns_and_smoke_inhalation_adult_v1.json",
-      "sha256": "f13f09de9dbbfbd5172c0a27ff5fdb0dce72c8cff60ac24c3db20b3d5792a8b2",
-      "bytes": 16063,
-      "profile_version_declared": "v1",
+      "file": "profile_admission_ready_tx_major_burns_and_smoke_inhalation_adult_v2.json",
+      "sha256": "348f29f12cf6b9383b1ffe5ec8676dafbb1479df21016083823125cbd39d3154",
+      "bytes": 16834,
+      "profile_version_declared": "v2",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -66,10 +67,10 @@
     },
     {
       "profile_id": "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric",
-      "file": "profile_admission_ready_tx_testicular_torsion_and_acute_urinary_retention_adult_pediatric_v1.json",
-      "sha256": "4119c12512c0d892f08c33fd692ff8ab4f64afd7f47988be9d1697ac2fe0f0d8",
-      "bytes": 18162,
-      "profile_version_declared": "v1",
+      "file": "profile_admission_ready_tx_testicular_torsion_and_acute_urinary_retention_adult_pediatric_v2.json",
+      "sha256": "0d1d5bd022ee00321727b1c3f26207c21320c6167006678e02a44e7eafb8d55d",
+      "bytes": 19105,
+      "profile_version_declared": "v2",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,

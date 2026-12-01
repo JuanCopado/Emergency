@@ -190,6 +190,7 @@
     "weight": "患者体重",
     "weightRequired": "按体重给药时必填。未填写时仅显示公式。",
     "weightNotNeeded": "此固定剂量单位无需体重。",
+    "weightFromEpisode": "取自当前就诊记录；请与本患者核对。",
     "direction": "计算方式",
     "forward": "剂量 → mL/h",
     "reverse": "mL/h → 剂量",

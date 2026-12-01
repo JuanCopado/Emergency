@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "purpose": "Thresholds carried over from the replaced SonarCloud gate. They are never lowered to obtain a green check.",
+  "new_code_coverage_min_percent": 80,
+  "duplication_max_percent": 3,
+  "eslint_errors_max": 0,
+  "ruff_errors_max": 0,
+  "coverage_sources": {
+    "purpose": "Source files whose added lines must be measured. A changed file in these sets that is missing from the measured reports counts as fully uncovered, as in the replaced gate.",
+    "python": {
+      "prefixes": [
+        "clinical/scripts/",
+        "clinical/qa/",
+        "clinical/agents/",
+        "scripts/",
+        "tools/interop-local/"
+      ],
+      "suffixes": [
+        ".py"
+      ],
+      "exclude_name_prefixes": [
+        "test_"
+      ]
+    },
+    "javascript": {
+      "prefixes": [
+        "app/src/",
+        "app/lab-entry/",
+        "app/scripts/",
+        "app/vite.config.ts"
+      ],
+      "suffixes": [
+        ".ts",
+        ".tsx",
+        ".mjs",
+        ".cjs"
+      ],
+      "exclude_infixes": [
+        ".test.",
+        ".node-test.",
+        "/src/test/",
+        "/check-"
+      ]
+    }
+  }
+}

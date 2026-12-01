@@ -1,7 +1,9 @@
+import { parsePatientWeight } from '../lib/patientWeight';
 import { createContext, Fragment, useCallback, useContext, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import type { ClinicalAssessment, ClinicalNotePayload, PreparedUpload, ReviewState, TherapeuticConfirmations, TherapeuticPlan, TherapeuticReview, TherapeuticSections, TherapySelection } from './types';
 
 import type { WorkspaceSection } from './textStructuring';
+import type { Reassessment } from './reassessment';
 
 export type NoteTab = 'text'|'history'|'exam'|'mcdt'|'problems'|'diagnostic'|'plan'|'discharge'|'export';
 export type McdtCard = {
@@ -28,6 +30,7 @@ type Draft = {
   therapyOriginalSections: TherapeuticSections|null; therapyOriginalMetadata: string|null;
   therapyConfirmations: TherapeuticConfirmations; therapyEditing: boolean; therapyIncludePrevious: boolean;
   // Free-text workspace: original text, the text it was structured from, the proposal and the reviewed copy.
+  reassessments: Reassessment[];
   workspaceText: string; workspaceSource: string|null; workspaceSections: WorkspaceSection[]|null;
   workspaceFinal: string; workspaceFinalEdited: boolean;
 };
@@ -45,6 +48,7 @@ function emptyDraft(): Draft {
     therapeuticPlan:null,therapeuticReview:null,therapyGeneratedContext:null,therapyValidatedSnapshot:null,
     therapyOriginalSections:null,therapyOriginalMetadata:null,
     therapyConfirmations:{individualized:false,medication_safety_reviewed:false},therapyEditing:false,therapyIncludePrevious:false,
+    reassessments:[],
     workspaceText:'',workspaceSource:null,workspaceSections:null,workspaceFinal:'',workspaceFinalEdited:false,
   };
 }
@@ -52,7 +56,7 @@ function hasContent(draft: Draft) {
   return [draft.age,draft.origin,draft.chief,draft.hpi,draft.pmh,draft.meds,draft.allergies,draft.exam,
     draft.problems,draft.plan,...Object.values(draft.discharge),draft.draftName,draft.draftOfficial,draft.draftAi,draft.workspaceText,draft.workspaceFinal,...Object.values(draft.vitalDraft)]
     .some(Boolean) || draft.sex!=='unknown' || draft.vitalSets.length>0 || draft.mcdt.length>0 || draft.assessment!==null ||
-    draft.therapySelection.label.trim()!=='' || draft.therapyWeight!=='' || draft.therapeuticPlan!==null;
+    draft.therapySelection.label.trim()!=='' || draft.therapyWeight!=='' || draft.therapeuticPlan!==null || draft.reassessments.length>0;
 }
 type Session = { draft:Draft; setDraft:Dispatch<SetStateAction<Draft>>; reset:()=>void; hasContent:boolean };
 const DraftContext = createContext<Session|null>(null);
@@ -84,6 +88,14 @@ export function useClinicalNoteDraft() {
   const session = useContext(DraftContext);
   if (!session) throw new Error('Clinical note draft requires its episode provider');
   return session;
+}
+
+/** Weight the physician already wrote in the current episode (null outside an episode or if invalid). Read-only: other tools never write into the episode. */
+// eslint-disable-next-line react-refresh/only-export-components
+export function useEpisodeWeight():string|null {
+  const session = useContext(DraftContext);
+  const text = session?.draft.therapyWeight ?? '';
+  return parsePatientWeight(text)!==null ? text.trim() : null;
 }
 
 // eslint-disable-next-line react-refresh/only-export-components

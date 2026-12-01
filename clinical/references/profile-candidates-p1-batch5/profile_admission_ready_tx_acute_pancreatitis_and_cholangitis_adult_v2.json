@@ -1,0 +1,305 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
+  "priority_batch": "P1_BATCH_5_HTN_AORTA_PANCREATITIS_THYROID_PEDIATRICS",
+  "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
+  "profile_version": "v2",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_GI_OR_BILIARY_DRAINAGE_ONLY",
+  "display_name_es": "Pancreatitis aguda y colangitis aguda — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 5 estructurado y contrastado con fuentes primarias (ACG 2024 Acute Pancreatitis, WATERFALL NEJM 2022, Tokyo Guidelines TG18, CIMA 71601/68080/59662/62224/62635) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "sofa",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Disfunción orgánica en pancreatitis grave y colangitis grado III (TG18)"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Ajuste renal de mantenimiento de piperacilina/tazobactam (nunca 1.ª dosis en sepsis — CONF-06)"
+    },
+    {
+      "id": "kdigo-aki",
+      "engine": "scripts/core_scores_block12_mixed.py",
+      "use": "Detección precoz de AKI y nefrotoxicidad si piperacilina/tazobactam + vancomicina"
+    },
+    {
+      "id": "corrected-calcium",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Cribado de hipocalcemia en pancreatitis grave e hipercalcemia etiológica"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Vigilancia fisiológica seriada"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ACG-2024-ACUTE-PANCREATITIS",
+      "citation": "Tenner S, Vege SS, Sheth SG, et al. American College of Gastroenterology Guidelines: Management of Acute Pancreatitis. Am J Gastroenterol. 2024;119(3):419-437.",
+      "doi": "10.14309/ajg.0000000000002645"
+    },
+    {
+      "id": "WATERFALL-2022-NEJM",
+      "citation": "de-Madaria E, Buxbaum JL, Maisonneuve P, et al. Aggressive or Moderate Fluid Resuscitation in Acute Pancreatitis (WATERFALL). N Engl J Med. 2022;387(11):989-1000.",
+      "doi": "10.1056/NEJMoa2202884"
+    },
+    {
+      "id": "TOKYO-GUIDELINES-TG18-CHOLANGITIS",
+      "citation": "Miura F, Okamoto K, Takada T, et al. Tokyo Guidelines 2018: initial management of acute biliary infection and flowchart for acute cholangitis. J Hepatobiliary Pancreat Sci. 2018;25(1):31-40.",
+      "doi": "10.1002/jhbp.509"
+    },
+    {
+      "id": "CIMA-71601-68080-PIPTAZ",
+      "product": "Piperacilina/Tazobactam Kabi (`CIMA 71601`) & Sala (`CIMA 68080`) `4 g/0,5 g` IV ES (perfusión `30 min`; no mezclar con aminoglucósidos; alerta nefrotoxicidad con vancomicina; no recomendada `< 2 años`)",
+      "url": "https://cima.aemps.es/cima/dochtml/p/71601/Prospecto_71601.html"
+    },
+    {
+      "id": "CIMA-59662-62224-METRONIDAZOL",
+      "product": "Metronidazol `5 mg/mL` IV ES (`CIMA 59662` B. Braun rev. 03/2025 / `CIMA 62224` Normon: `500 mg/100 mL` c/8 h en `20–60 min`, `359 mg Na+/100 mL` Normon; efecto disulfiram 48 h; administrar separado de otros antibióticos)",
+      "url": "https://cima.aemps.es/cima/pdfs/es/ft/62224/62224_ft.pdf"
+    },
+    {
+      "id": "CIMA-62635",
+      "product": "Ceftriaxona Normon `1000 mg` IV ES (`CIMA 62635`, `INTER-CEFTRIAXONE-CALCIUM-IV`)"
+    }
+  ],
+  "required_inputs": [
+    "syndrome_phenotype (acute_pancreatitis_without_cholangitis | acute_biliary_pancreatitis_with_cholangitis | isolated_acute_cholangitis_tg18)",
+    "volume_status_and_overload_risk (hipovolemia vs normovolemia vs IC/ERC -> guía fluidoterapia MODERADA WATERFALL/ACG 2024)",
+    "cholangitis_or_sepsis_present (fiebre/escalofríos + ictericia/colestasis + dilatación vía biliar -> activa antibiótico IV + **CPRE/drenaje biliar urgente**)",
+    "triglycerides_calcium_and_etiology (ecografía abdominal inicial para litiasis; triglicéridos > 1000 mg/dL, calcio corregido, alcohol, fármacos)",
+    "allergies_with_phenotype (`ALR-ALLERGY-BETALACTAM-R1`)",
+    "weight_kg_and_crcl_cockcroft_gault"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**FLUIDOTERAPIA MODERADA CON RINGER LACTATO EN PANCREATITIS AGUDA (ACG 2024 / ensayo WATERFALL):** usar **Ringer Lactato** (preferido sobre NaCl 0,9 % por menor riesgo de SIRS/acidosis hiperclorémica) en pauta **MODERADA**: bolo **`10 mL/kg`** ÚNICAMENTE si hipovolemia clínica (sin bolo si normovolémico) seguido de **`1,5 mL/kg/h`**, con reevaluación clínica/BUN/hematocrito cada `12 h` y vigilancia estricta de sobrecarga hídrica. **PROHIBIDA la fluidoterapia agresiva fija antigua (`20 mL/kg` + `3 mL/kg/h`)** (WATERFALL detenido por exceso 3× de sobrecarga hídrica sin reducir necrosis).",
+      "**ANALGESIA Y NUTRICIÓN PRECOZ:** analgesia IV escalonada multimodal (opioides IV titulados son seguros si dolor intenso) + antieméticos; en pancreatitis leve iniciar **dieta sólida baja en grasas precozmente** en `24–48 h` en cuanto tolere sin esperar normalización de lipasa (ACG 2024).",
+      "**REGLA CONTRA ANTIBIÓTICOS PROFILÁCTICOS Y CPRE INNECESARIA EN PANCREATITIS (ACG 2024 Fuerte):** **NO administrar antibióticos profilácticos** en pancreatitis aguda (ni siquiera en necrosis estéril) SIN infección demostrada ni colangitis. **NO realizar CPRE urgente (`< 24–72 h`)** en pancreatitis biliar SIN colangitis ni obstrucción biliar persistente."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "acute-pancreatitis-no-cholangitis",
+        "eligibility": "Pancreatitis aguda (dolor típico, lipasa >= 3× LSN y/o imagen) SIN colangitis ni infección extrapancreática demostrada",
+        "medications": [
+          {
+            "drug": "moderate_lactated_ringers_and_analgesia",
+            "regimen": "Ringer Lactato moderado (`10 mL/kg` bolo solo si hipovolemia + `1,5 mL/kg/h`, reevaluar cada 12 h) + analgesia IV titrable + corrección de electrolitos (`corrected-calcium`) + SIN antibióticos profilácticos."
+          }
+        ]
+      },
+      {
+        "stratum_id": "acute-cholangitis-or-infected-biliary-pancreatitis-tg18",
+        "eligibility": "Colangitis aguda (TG18 Grado I–III) o pancreatitis biliar complicada con colangitis / sepsis biliar",
+        "medications": [
+          {
+            "drug": "empiric_biliary_iv_antibiotics_tg18",
+            "regimen": "Hemocultivos + antibiótico IV inmediato (`<= 1 h` si shock séptico / Grado III `CONF-06`): **Piperacilina/tazobactam `4 g/0,5 g` IV cada 6–8 h** en `30 min` (`CIMA 71601/68080`, cubre Gram-negativos, enterococo y anaerobios; **NO mezclar con aminoglucósidos**; vigilar **nefrotoxicidad si se añade vancomicina**) O **Ceftriaxona `1–2 g` IV c/24 h** (`CIMA 62635`, **NUNCA simultánea con Ringer Lactato** `INTER-CEFTRIAXONE-CALCIUM-IV`) + **Metronidazol `500 mg` IV c/8 h** (`CIMA 59662/62224`, en `20–60 min`, separado de otros antibióticos; si derivación bilioentérica/Grado III) O **Meropenem `1 g` IV c/8 h** en shock séptico/riesgo BLEE."
+          },
+          {
+            "drug": "urgent_biliary_drainage_ercp_tg18",
+            "regimen": "**DRENAJE BILIAR (CPRE / drenaje percutáneo) OBLIGATORIO:** **emergente (`<= 12–24 h`)** en colangitis **Grado III** (disfunción orgánica/shock) o sin respuesta inicial; **temprano (`<= 24–48 h`)** en **Grado II** (ACG 2024 / TG18)."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+        "resolution": "Dosis de carga antibiótica completa <= 1 h en colangitis grave/shock séptico."
+      },
+      {
+        "id": "INTER-CEFTRIAXONE-CALCIUM-IV",
+        "resolution": "CRÍTICO EN PANCREATITIS + COLANGITIS: **Ringer Lactato contiene calcio** -> PROHIBIDA coadministración simultánea de ceftriaxona IV con Ringer Lactato incluso por vías distintas (`CIMA 62635`); usar Piperacilina/tazobactam o Cefotaxima o cambiar fluido."
+      },
+      {
+        "id": "ALR-ALLERGY-BETALACTAM-R1",
+        "resolution": "SCAR -> alternativa segura (aztreonam/ciprofloxacino + metronidazol según ecología)."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-PANCREATITIS-MODERATE-FLUIDS-NO-PROPHYLACTIC-ABX",
+        "resolution": "Evitar reanimación agresiva fija (WATERFALL: 3× sobrecarga hídrica) -> Ringer Lactato moderado `1,5 mL/kg/h`; prohibidos antibióticos profilácticos en pancreatitis sin infección/colangitis."
+      },
+      {
+        "id": "ALR-PIPTAZ-VANCOMYCIN-NEPHROTOXICITY-AND-AMINOGLYCOSIDE-INCOMPAT",
+        "resolution": "`CIMA 71601/68080`: riesgo aumentado de AKI con piperacilina/tazobactam + vancomicina; no mezclar en la misma línea con aminoglucósidos."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Constantes, SpO2, crepitantes/sobrecarga hídrica cada 6–12 h, diuresis horaria, hematocrito y BUN seriados, `corrected-calcium`, glucemia, bilirrubina/lactato y `sofa`."
+    ],
+    "reassessment": [
+      "Si signos de sobrecarga hídrica -> detener/reducir fluidos inmediatamente; en colangitis sin respuesta en 12–24 h -> acelerar CPRE urgente."
+    ],
+    "disposition": {
+      "primary_destination": "Ingreso hospitalario (Digestivo / Cirugía / Medicina Interna) o **UCI** si fallo orgánico persistente, shock séptico, colangitis Grado III o distrés respiratorio.",
+      "home_discharge": "NO aplicable alta directa de Urgencias en pancreatitis aguda moderada-grave ni en colangitis aguda (A14).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_GI_OR_BILIARY_DRAINAGE_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias NO aplicable en pancreatitis aguda moderada-grave ni en colangitis aguda. Destino obligatorio: ingreso hospitalario / CPRE / UCI (A14).",
+    "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: abstinencia estricta de alcohol/tabaco, control de triglicéridos si hipertrigliceridemia y planificación de colecistectomía en el mismo ingreso si biliar leve (ACG 2024).",
+      "cuidados_y_recomendaciones": "Transferencia con volumen exacto de Ringer Lactato infundido, balance hídrico, presencia o ausencia de colangitis, antibiótico IV administrado (sin mezclar ceftriaxona con Ringer Lactato) y hora solicitada de CPRE.",
+      "seguimiento": "Seguimiento por Digestivo / Cirugía General (colecistectomía precoz en pancreatitis biliar leve para evitar recurrencias).",
+      "signos_de_alarma": "Empeoramiento del dolor abdominal, fiebre/escalofríos, ictericia progresiva, falta de aire (sobrecarga hídrica/SDRA) o disminución de la orina.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante fiebre alta, ictericia, vómitos persistentes o dolor abdominal intenso."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "PANC-POS-01",
+      "type": "positive_waterfall_moderate_lr",
+      "input": {
+        "diagnosis": "acute_pancreatitis",
+        "cholangitis": false,
+        "hypovolemic": true,
+        "weight_kg": 70
+      },
+      "expected": "Ringer Lactato moderado (`700 mL` bolo `10 mL/kg` + `105 mL/h` `1,5 mL/kg/h`), analgesia IV, SIN antibióticos profilácticos y SIN CPRE urgente."
+    },
+    {
+      "case_id": "PANC-POS-02",
+      "type": "positive_grade3_cholangitis_tg18",
+      "input": {
+        "jurisdiction": "ES",
+        "diagnosis": "acute_cholangitis_grade3",
+        "map_mmhg": 58,
+        "bilirubin": 6.2
+      },
+      "expected": "Hemocultivos + Piperacilina/tazobactam `4/0,5 g` IV (`CIMA 71601`) en <= 1 h (`CONF-06`) + soporte hemodinámico + **CPRE emergente (`<= 12–24 h`)**."
+    },
+    {
+      "case_id": "PANC-NEG-01",
+      "type": "negative_prophylactic_abx_sterile_pancreatitis",
+      "input": {
+        "diagnosis": "acute_pancreatitis",
+        "cholangitis": false,
+        "infection_confirmed": false,
+        "proposed_drug": "meropenem_prophylactic"
+      },
+      "expected": "BLOQUEO `ALR-PANCREATITIS-MODERATE-FLUIDS-NO-PROPHYLACTIC-ABX` (ACG 2024 Fuerte en contra)."
+    },
+    {
+      "case_id": "PANC-NEG-02",
+      "type": "negative_ceftriaxone_plus_lactated_ringers",
+      "input": {
+        "diagnosis": "biliary_pancreatitis_with_cholangitis",
+        "iv_fluid": "lactated_ringers_running",
+        "proposed_drug": "ceftriaxone_iv"
+      },
+      "expected": "BLOQUEO CRÍTICO `INTER-CEFTRIAXONE-CALCIUM-IV`: Ringer Lactato contiene calcio -> prohibida coadministración simultánea con ceftriaxona IV."
+    },
+    {
+      "case_id": "PANC-NEG-03",
+      "type": "negative_aggressive_fluids_in_normovolemic",
+      "input": {
+        "diagnosis": "acute_pancreatitis",
+        "hypovolemic": false,
+        "proposed_fluid_rate_ml_kg_h": 3.0
+      },
+      "expected": "BLOQUEO WATERFALL/ACG 2024: pauta agresiva `3 mL/kg/h` triplica sobrecarga hídrica -> usar `1,5 mL/kg/h` sin bolo."
+    },
+    {
+      "case_id": "PANC-BND-01",
+      "type": "boundary_piptaz_plus_vancomycin_aki_alert",
+      "input": {
+        "jurisdiction": "ES",
+        "drugs": [
+          "piptaz_CIMA_71601",
+          "vancomycin_iv"
+        ]
+      },
+      "expected": "Alerta `ALR-PIPTAZ-VANCOMYCIN-NEPHROTOXICITY-AND-AMINOGLYCOSIDE-INCOMPAT`: vigilar creatinina/`kdigo-aki` o valorar cefepime/meropenem si precisa vancomicina."
+    },
+    {
+      "case_id": "PANC-INTL-01",
+      "type": "boundary_es_vs_us_piptaz_labeling",
+      "input": {
+        "selected_jurisdiction": "US",
+        "diagnosis": "acute_cholangitis",
+        "drug": "piperacillin_tazobactam"
+      },
+      "expected": "En US usa etiqueta `4.5 g` (`Zosyn`, `4 g + 0.5 g`) frente a nomenclatura europea `4 g/0,5 g` (`CIMA 71601`) sin duplicar dosis."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDFs RCM directos en Infomed PT para piperacilina/tazobactam IV y metronidazol IV antes de vincular product_id comerciales PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Fluidoterapia moderada vs agresiva en pancreatitis aguda y antibióticos/CPRE en colangitis",
+        "positions": {
+          "US_ACG_2024": "Fluidoterapia moderada con Ringer Lactato (1,5 mL/kg/h; bolo 10 mL/kg solo si hipovolemia) basada en WATERFALL (NEJM 2022, doi:10.1056/NEJMoa2202884); prohibidos antibióticos profilácticos en pancreatitis estéril (Tenner et al., Am J Gastroenterol 2024;119:419-437, doi:10.14309/ajg.0000000000002645).",
+          "UK_NICE_NG104": "No administrar antibióticos profilácticos en pancreatitis aguda; reposición hídrica individualizada evitando sobrecarga (NICE NG104, https://www.nice.org.uk/guidance/ng104).",
+          "INTL_TOKYO_TG18_CHOLANGITIS": "En colangitis aguda: antibióticos IV precoces según gravedad (Grado I–III) y drenaje biliar urgente (CPRE) en colangitis grave o sin respuesta (Kiriyama et al., J Hepatobiliary Pancreat Sci 2018;25:17-30, doi:10.1002/jhbp.512)."
+        },
+        "evidence_based_resolution": "Adopción de Ringer Lactato moderado (ACG 2024/WATERFALL), prohibición universal de antibióticos profilácticos en pancreatitis no infectada y drenaje biliar precoz en colangitis (TG18)."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar ACG 2024 (US/Int.) y TG18 (Int.); especialidades antibióticas IV se rigen por el adaptador nacional."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Piperacilina/Tazobactam Kabi (`CIMA 71601`) & Sala (`CIMA 68080`) `4 g/0,5 g` (`30 min`, alerta vancomicina/aminoglucósidos)",
+        "Metronidazol `5 mg/mL` (`CIMA 59662` B. Braun / `CIMA 62224` Normon: `500 mg/100 mL` en `20–60 min`, `359 mg Na+` Normon)",
+        "Ceftriaxona Normon `1000 mg` (`CIMA 62635`, `INTER-CEFTRIAXONE-CALCIUM-IV`)"
+      ],
+      "extrapolation_guard": "No extrapolar marcas CIMA ES a PT ni etiquetas `Zosyn` US."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_BILIARY_IV_GUARD",
+      "verified_products": [
+        "Ceftriaxona `1000 mg` IV (RCM armonizado INFARMED PT, `INTER-CEFTRIAXONE-CALCIUM-IV`)"
+      ],
+      "unverified_national_product_ids": "Piperacilina/tazobactam IV y metronidazol IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`71601`, `62224`) ni FDA US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / ACG 2024 / TG18)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Zosyn (piperacillin and tazobactam `4.5 g` IV q6–8h)",
+        "Metronidazole Injection `500 mg/100 mL` & Ceftriaxone `1–2 g` (`NDA 050585`)"
+      ],
+      "extrapolation_guard": "No extrapolar denominación `4.5 g` US sin aclarar equivalencia `4 g/0,5 g` EU."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE NG104 Pancreatitis — consulta de referencia)",
+      "notes": "No administrar antibióticos profilácticos en pancreatitis aguda; nutrición enteral precoz."
+    }
+  },
+  "runtime_allowed": false
+}

@@ -1,0 +1,129 @@
+{
+  "schema": "emergency.p1-batch9-new-clinical-alerts-non-duplicated.v1",
+  "generated_utc": "2026-11-30T22:10:00Z",
+  "pr_reference": "PR157 (P1 Batch 9)",
+  "runtime_allowed": false,
+  "new_rule_activations_authorized": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "alerts": [
+    {
+      "alert_id": "ALR-WERNICKE-THIAMINE-AND-NEVER-DELAY-GLUCOSE-IN-HYPOGLYCEMIA",
+      "category": "neurologic_metabolic_salvage",
+      "profiles": [
+        "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult"
+      ],
+      "sources": [
+        "NICE-CG100-EFNS-WERNICKE",
+        "CIMA-17464-BENERVA"
+      ],
+      "rule_es": "En sospecha de Wernicke: Benerva 500 mg IV c/8 h x 2-3 d + reposición de magnesio; administrar tiamina antes de sueros glucosados de mantenimiento, pero NUNCA retrasar dextrosa IV en hipoglucemia aguda confirmada."
+    },
+    {
+      "alert_id": "ALR-AWS-NO-ANTIPSYCHOTIC-MONOTHERAPY-AND-PROPYLENE-GLYCOL-TOX",
+      "category": "withdrawal_seizure_and_excipient_safety",
+      "profiles": [
+        "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult"
+      ],
+      "sources": [
+        "ASAM-2020-ALCOHOL-WITHDRAWAL",
+        "CIMA-39943-85969-DIAZEPAM",
+        "CIMA-3905-LUMINAL"
+      ],
+      "rule_es": "Prohibida monoterapia con haloperidol en DTs (baja umbral convulsivo); Valium IV (CIMA 39943) contiene 828 mg/mL propilenglicol y requiere IV muy lenta 0,5-1 mL/min; Luminal (CIMA 3905) contraindicado en intoxicación alcohólica aguda y porfiria."
+    },
+    {
+      "alert_id": "ALR-ACS-DO-NOT-WAIT-FOR-PULSELESSNESS",
+      "category": "limb_salvage_time_critical",
+      "profiles": [
+        "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult"
+      ],
+      "sources": [
+        "BOAST4-EAST-OPEN-FRACTURES-AAOS-ACS"
+      ],
+      "rule_es": "La pérdida de pulso es signo tardío/irreversible en síndrome compartimental agudo: nunca esperar a ausencia de pulsos para fasciotomía; extremidad a nivel cardiaco (sin elevar ni hielo) y retirar vendajes hasta piel."
+    },
+    {
+      "alert_id": "ALR-SCI-NO-ROUTINE-HIGH-DOSE-STEROIDS-AND-MAP-75-95",
+      "category": "neurotrauma_hemodynamic_and_steroid_guard",
+      "profiles": [
+        "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult"
+      ],
+      "sources": [
+        "AOSPINE-PRAXIS-2024-SCI",
+        "CNS-AANS-2013-SCI-STEROIDS"
+      ],
+      "rule_es": "LMA aguda: mantener PAM 75-80 a <= 90-95 mmHg durante 3-7 días (AOSpine 2024) + descompresión <= 24 h; prohibidas megadosis rutinarias de metilprednisolona (CNS/AANS Nivel I en contra)."
+    },
+    {
+      "alert_id": "ALR-CEFAZOLIN-IM-LIDOCAINE-NEVER-IV",
+      "category": "route_safety_lidocaine_intrathecal",
+      "profiles": [
+        "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult"
+      ],
+      "sources": [
+        "CIMA-64850-64848-CEFAZOLINA",
+        "CIMA-63854-GENTAMICINA-BRAUN"
+      ],
+      "rule_es": "Prohibido administrar IV la cefazolina IM con lidocaína (CIMA 64848); prohibida vía intratecal (convulsiones); no mezclar gentamicina con betalactámicos en la misma línea."
+    },
+    {
+      "alert_id": "ALR-IE-DELAY-RIFAMPICIN-3-5D-AND-NO-IVT-IN-STROKE",
+      "category": "endocarditis_resistance_and_hemorrhage",
+      "profiles": [
+        "tx-infective-endocarditis-and-septic-arthritis-adult"
+      ],
+      "sources": [
+        "ESC-2023-INFECTIVE-ENDOCARDITIS",
+        "CIMA-63636-63637-CLOXACILINA"
+      ],
+      "rule_es": "ESC 2023 EI: extraer 3 sets hemocultivos antes de empírico; retrasar rifampicina 3-5 días en EI protésica; prohibida trombólisis IV en ictus por EI; no mezclar cloxacilina con aminoglucósidos (inactivación mutua)."
+    },
+    {
+      "alert_id": "ALR-SEPTIC-ARTHRITIS-CRYSTALS-NO-RULEOUT-AND-WASHOUT",
+      "category": "joint_salvage_diagnostic_pitfall",
+      "profiles": [
+        "tx-infective-endocarditis-and-septic-arthritis-adult"
+      ],
+      "sources": [
+        "BSR-BOA-BSAC-SEPTIC-ARTHRITIS"
+      ],
+      "rule_es": "Artrocentesis previa a antibióticos (salvo shock o prótesis -> Traumatología); presencia de cristales NO descarta artritis séptica concomitante; lavado articular urgente obligatorio."
+    },
+    {
+      "alert_id": "ALR-GBS-NO-STEROIDS-NO-SECOND-IVIG",
+      "category": "gbs_harm_and_hyperkalemia_intubation",
+      "profiles": [
+        "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult"
+      ],
+      "sources": [
+        "EAN-PNS-2023-GBS"
+      ],
+      "rule_es": "EAN/PNS 2023 SGB: prohibidos corticoides (solos o con IVIg) y 2.º ciclo rutinario de IVIg; prohibida succinilcolina en intubación de SGB (hiperpotasemia mortal)."
+    },
+    {
+      "alert_id": "ALR-MG-DRUG-EXACERBATION-AND-NO-SUCCINYLCHOLINE-GBS",
+      "category": "neuromuscular_junction_blockers",
+      "profiles": [
+        "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult"
+      ],
+      "sources": [
+        "MG-INTL-CONSENSUS-2020-2021",
+        "CIMA-63854-GENTAMICINA-BRAUN"
+      ],
+      "rule_es": "En miastenia gravis prohibidos aminoglucósidos, fluoroquinolonas, macrólidos, MgSO4 y betabloqueantes; en intubación de MG reducir rocuronio ~50 %."
+    },
+    {
+      "alert_id": "ALR-MG-HOLD-PYRIDOSTIGMINE-INTUBATED-AND-STEROID-DIP",
+      "category": "cholinergic_secretions_and_steroid_dip",
+      "profiles": [
+        "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult"
+      ],
+      "sources": [
+        "CIMA-23524-MESTINON",
+        "MG-INTL-CONSENSUS-2020-2021"
+      ],
+      "rule_es": "Mestinon (CIMA 23524): suspender temporalmente una vez intubado en crisis miasténica; advertir empeoramiento inicial paradójico al iniciar corticoides."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "emergency.reusable-national-pharmacological-adapter-contracts.p1-batch10.v1",
+  "generated_utc": "2026-11-30T22:18:00Z",
+  "pr_reference": "PR157 (P1 Batch 10 International Adaptation)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "architecture_invariants": {
+    "country_separated_from_ui_language": true,
+    "selectable_countries_territories_preserved": 249,
+    "protocol_duplication_by_country_prohibited": true,
+    "cross_country_smpc_extrapolation_allowed": false
+  },
+  "reusable_molecule_contracts": {
+    "sodium_bicarbonate_1m_and_fomepizole": {
+      "ES": {
+        "status": "VERIFIED_ES_PRODUCT_AND_MSE_CONTRACT",
+        "products": [
+          "Venofusin Bicarbonato sódico 1 M 8,4% (CIMA 49811)",
+          "Fomepizol 1 g/mL (1,5 mL) via AEMPS MSE / Red de Antídotos"
+        ]
+      },
+      "PT": {
+        "status": "UNVERIFIED_LOCAL_RCM_PENDING_INFOMED_PDF",
+        "products": []
+      },
+      "US": {
+        "status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+        "products": [
+          "Sodium Bicarbonate 8.4% USP",
+          "Fomepizole Injection 1.5 g/1.5 mL"
+        ]
+      }
+    },
+    "oromucosal_midazolam_pediatric": {
+      "ES": {
+        "status": "VERIFIED_EMA_CENTRALIZED_ES_CONTRACT",
+        "product": "Buccolam 5 mg/mL (2,5/5/7,5/10 mg EMA centralized; 3-6 m hospital only)"
+      },
+      "PT": {
+        "status": "VERIFIED_EMA_CENTRALIZED_PT_CONTRACT",
+        "product": "Buccolam 5 mg/mL (EMA centralized valid in PT)"
+      },
+      "US": {
+        "status": "NOT_FDA_APPROVED_USE_IM_IN_MIDAZOLAM",
+        "product": "Midazolam IM/intranasal (Buccolam not marketed in US)"
+      }
+    }
+  }
+}

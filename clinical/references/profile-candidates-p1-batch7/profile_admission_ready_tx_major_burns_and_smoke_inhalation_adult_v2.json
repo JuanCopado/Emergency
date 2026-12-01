@@ -1,0 +1,258 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
+  "priority_batch": "P1_BATCH_7_ONCO_BURNS_RHABDO_UROLOGY",
+  "profile_id": "tx-major-burns-and-smoke-inhalation-adult",
+  "profile_version": "v2",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_BURN_CENTER_OR_ICU_ONLY",
+  "display_name_es": "Gran quemado y lesión por inhalación de humo / cianuro y CO — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 7 estructurado y contrastado con fuentes primarias (ABA 2023 Burn Shock Resuscitation CPG Cartotto et al., EMA Cyanokit SmPC/EPAR) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "map",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Monitorización hemodinámica en shock del quemado"
+    },
+    {
+      "id": "kdigo-aki",
+      "engine": "scripts/core_scores_block12_mixed.py",
+      "use": "Vigilancia de fracaso renal agudo y mioglobinuria en quemadura eléctrica"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Seguimiento fisiológico en reanimación inicial"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ABA-2023-BURN-RESUSCITATION-CPG",
+      "citation": "Cartotto R, Johnson LS, Savetamal A, et al. American Burn Association Clinical Practice Guidelines on Burn Shock Resuscitation. J Burn Care Res. 2023/2024 (acute resuscitation for >= 20% TBSA 2nd/3rd degree burns; initial 2 mL/kg/%TBSA titrated to UOP 0.5–1 mL/kg/h; Ivy Index alarm 250 mL/kg; early albumin consideration)."
+    },
+    {
+      "id": "EMA-CYANOKIT-HYDROXOCOBALAMIN",
+      "product": "Cyanokit `5 g` polvo para solución para perfusión (hidroxocobalamina, autorización centralizada EMA válida en ES y PT: reconstituir con `200 mL` de NaCl 0,9 %; dosis inicial adulto **`5 g` IV en `15 minutos`**, 2.ª dosis opcional `5 g` en `15 min–2 h`; **antídoto de elección en inhalación de humo con CO** porque NO induce metahemoglobinemia; advierte **cromaturia/coloración rojiza e interferencia en pruebas colorimétricas de laboratorio y cooximetría**)",
+      "url": "https://ec.europa.eu/health/documents/community-register/2011/20111110113113/anx_113113_en.pdf"
+    }
+  ],
+  "required_inputs": [
+    "tbsa_percent_2nd_and_3rd_degree_only (CRÍTICO: **NO incluir quemaduras de 1.er grado/eritema**; reanimación IV formal si **`>= 20 % TBSA`** en adulto)",
+    "exact_time_of_burn_injury_utc (las primeras `8 horas` de la fórmula se cuentan desde la **HORA DE LA QUEMADURA**, no desde la llegada a urgencias)",
+    "weight_kg_actual_or_adjusted (para cálculo `2 mL/kg/%TBSA`, diuresis objetivo `0,5–1 mL/kg/h` e Índice de Ivy `250 mL/kg`)",
+    "burn_mechanism (thermal | high_voltage_electrical_myoglobinuria | chemical | circumferential_chest_or_limb)",
+    "smoke_inhalation_and_cyanide_co_indicators (incendio en espacio cerrado, hollín orofaríngeo, estridor/disfonía, lactato `>= 8–10 mmol/L`, acidosis metabólica, coma/colapso, COHb por cooximetría)",
+    "tetanus_immunization_status"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**VÍA AÉREA PRECOZ E INHALACIÓN DE HUMO:** valorar intubación endotraqueal temprana (con tubo de calibre adecuado sin recortar en exceso por edema facial progresivo) ante estridor, disfonía creciente, quemadura facial/orofaríngea extensa, dificultad respiratoria o GCS bajo. Administrar **O2 al 100 %** ante sospecha de CO/cianuro y medir **COHb por cooximetría** (la pulsioximetría convencional da falsos valores normales de SpO2).",
+      "**REGLA DE NO ANTIBIÓTICOS PROFILÁCTICOS SISTÉMICOS NI HIELO:** enfriar brevemente con agua templada solo quemaduras recientes limitadas evitando hipotermia (NUNCA hielo); retirar ropa/joyas no adheridas; analgesia opioide IV titrable; profilaxis antitetánica; **NO administrar antibióticos sistémicos profilácticos** al ingreso del quemado agudo sin infección demostrada.",
+      "**ESCAROTOMÍA URGENTE:** en quemaduras circunferenciales de espesor total de tórax (deterioro ventilatorio/presiones pico altas) o extremidades (compromiso vascular/compartimental)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "burn-shock-resuscitation-ge20-tbsa-aba",
+        "eligibility": "Quemadura térmica de 2.º y 3.er grado **`>= 20 % TBSA`** en adulto",
+        "medications": [
+          {
+            "drug": "balanced_crystalloid_aba_2ml_kg_tbsa",
+            "regimen": "**Ringer Lactato** (cristaloide equilibrado de elección): estimación inicial de consenso **ABA `2 mL × peso (kg) × %TBSA`** para 24 h (excluyendo 1.er grado), administrando la **1.ª mitad en las primeras `8 horas` desde la hora de la quemadura** y la 2.ª mitad en las `16 horas` siguientes. **LA FÓRMULA ES SOLO UN PUNTO DE PARTIDA:** ajustar velocidad hora a hora para mantener **diuresis `0,5–1 mL/kg/h`** (`~30–50 mL/h`). Vigilar el **Índice de Ivy (`> 250 mL/kg` en 24 h)** como señal de *fluid creep*/síndrome compartimental abdominal; valorar adición precoz de **albúmina** en las primeras 24 h si requerimientos muy elevados/rescate (ABA 2023). En **quemadura eléctrica de alto voltaje** con mioglobinuria: iniciar `4 mL/kg/%TBSA` objetivo diuresis `1–2 mL/kg/h` hasta aclaramiento urinario."
+          }
+        ]
+      },
+      {
+        "stratum_id": "smoke-inhalation-suspected-cyanide-poisoning",
+        "eligibility": "Inhalación de humo en espacio cerrado con coma, colapso hemodinámico, PCR o acidosis láctica grave (`lactato >= 8–10 mmol/L`)",
+        "medications": [
+          {
+            "drug": "hydroxocobalamin_cyanokit_iv_first_line",
+            "regimen": "**Hidroxocobalamina IV (`Cyanokit 5 g`, EMA centralizado válido en ES y PT):** **`5 g` IV** (reconstituido en `200 mL` de NaCl 0,9 %) en perfusión durante **`15 minutos`** (repetible 2.ª dosis de `5 g` en `15 min–2 h` si persistencia de inestabilidad/acidosis). **BLOQUEO DURO (`ALR-SMOKE-CYANIDE-HYDROXOCOBALAMIN-NO-NITRITES`):** preferir SIEMPRE hidroxocobalamina y **PROHIBIR nitritos/metahemoglobinizantes** en incendios con sospecha de CO. **EXTRAER ANALÍTICA BASAL ANTES DE INFUSIÓN SI ES POSIBLE:** Cyanokit produce coloración rojiza intensa (piel/orina) e **interfiere con mediciones colorimétricas de laboratorio y cooximetría**."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+        "resolution": "No administrar antibióticos profilácticos en el quemado agudo sin sepsis; si sepsis tardía confirmada aplicar dosis de carga <= 1 h."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-BURN-NO-FIRST-DEGREE-TBSA-TIME-FROM-INJURY-IVY-INDEX",
+        "resolution": "Excluir 1.er grado del `%TBSA`; contar las 8 h iniciales desde la hora de la quemadura; titular por diuresis `0,5–1 mL/kg/h` y vigilar Índice de Ivy (`250 mL/kg`) para evitar *fluid creep*."
+      },
+      {
+        "id": "ALR-SMOKE-CYANIDE-HYDROXOCOBALAMIN-NO-NITRITES",
+        "resolution": "`Cyanokit 5 g` (EMA): `15 min` en `200 mL` NaCl 0,9 %; prohibidos nitritos en inhalación de humo con CO; advertir interferencia colorimétrica en laboratorio y cooximetría."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Sonda vesical con diuresis horaria estricta (`0,5–1 mL/kg/h`), balance acumulado frente a Índice de Ivy, pulsos distales/Doppler en extremidades quemadas, presión intraabdominal si reanimación masiva, temperatura central (evitar hipotermia), lactato, COHb y CK en eléctricas."
+    ],
+    "reassessment": [
+      "Reevaluar ritmo de fluidos cada `1 hora` según diuresis; si 2 horas consecutivas fuera de objetivo -> revisar profundidad/TBSA, analgesia, lesión oculta o necesidad de albúmina."
+    ],
+    "disposition": {
+      "primary_destination": "Traslado coordinado a **Unidad de Grandes Quemados** / **UCI** (criterios ABA: `>= 10–20 % TBSA`, cara/manos/pies/genitales/periné/articulaciones mayores, 3.er grado, eléctricas, químicas o inhalación).",
+      "home_discharge": "CONTRAINDICADA en gran quemado, quemadura eléctrica/química mayor o lesión por inhalación (A14).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_BURN_CENTER_OR_ICU_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en gran quemado (`>= 20 % TBSA`), inhalación de humo o intoxicación por cianuro/CO. Destino obligatorio: Unidad de Grandes Quemados / UCI (A14).",
+    "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias.",
+      "cuidados_y_recomendaciones": "Transferencia con hora exacta de la quemadura, diagrama `%TBSA` (solo 2.º–3.er grado), volumen total de Ringer Lactato perfundido, diuresis horaria, hora y dosis de `Cyanokit` (`5 g`, avisando de interferencia colorimétrica) y estado de vía aérea.",
+      "seguimiento": "Seguimiento especializado en Unidad de Grandes Quemados, Cirugía Plástica y Rehabilitación.",
+      "signos_de_alarma": "Estridor/deterioro respiratorio, oliguria (`< 0,5 mL/kg/h`), hipotermia, pérdida de pulsos distales o distensión abdominal tensa.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante fiebre, empeoramiento del dolor/secreción purulenta de injertos o dificultad respiratoria."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "BRN-POS-01",
+      "type": "positive_adult_30pct_burn_aba_formula",
+      "input": {
+        "jurisdiction": "ES",
+        "weight_kg": 80,
+        "tbsa_2nd_3rd_pct": 30,
+        "tbsa_1st_pct": 10,
+        "hours_since_burn": 2
+      },
+      "expected": "Usar solo `30 % TBSA` (excluir 1.er grado): `2 × 80 × 30 = 4.800 mL` RL en 24 h -> 1.ª mitad `2.400 mL` en las `6 h` restantes de las 8 h iniciales (`400 mL/h`), titulado a diuresis `40–80 mL/h`."
+    },
+    {
+      "case_id": "BRN-POS-02",
+      "type": "positive_smoke_inhalation_cyanide_cyanokit",
+      "input": {
+        "jurisdiction": "ES",
+        "closed_space_fire": true,
+        "gcs": 7,
+        "lactate_mmol_l": 11.4,
+        "cohb_pct": 18
+      },
+      "expected": "Intubación + O2 100 % + **`Cyanokit 5 g` IV en `15 min`** (`200 mL` NaCl 0,9 %) + aviso interferencia colorimétrica/cooximetría."
+    },
+    {
+      "case_id": "BRN-NEG-01",
+      "type": "negative_include_first_degree_in_tbsa",
+      "input": {
+        "tbsa_2nd_pct": 12,
+        "tbsa_1st_erythema_pct": 15,
+        "proposed_tbsa_for_formula": 27
+      },
+      "expected": "BLOQUEO `ALR-BURN-NO-FIRST-DEGREE-TBSA-TIME-FROM-INJURY-IVY-INDEX`: excluir quemaduras de 1.er grado."
+    },
+    {
+      "case_id": "BRN-NEG-02",
+      "type": "negative_amyl_nitrite_in_smoke_inhalation",
+      "input": {
+        "closed_space_fire": true,
+        "cohb_pct": 22,
+        "proposed_drug": "sodium_nitrite_iv"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-SMOKE-CYANIDE-HYDROXOCOBALAMIN-NO-NITRITES`: nitritos prohibidos con CO (metahemoglobinemia empeora hipoxia) -> usar `Cyanokit`."
+    },
+    {
+      "case_id": "BRN-NEG-03",
+      "type": "negative_prophylactic_systemic_abx_acute_burn",
+      "input": {
+        "hours_since_burn": 3,
+        "tbsa_pct": 35,
+        "sepsis": false,
+        "proposed_drug": "meropenem_prophylactic"
+      },
+      "expected": "BLOQUEO: prohibidos antibióticos sistémicos profilácticos en quemado agudo sin infección."
+    },
+    {
+      "case_id": "BRN-BND-01",
+      "type": "boundary_ivy_index_exceeded_250ml_kg",
+      "input": {
+        "weight_kg": 70,
+        "total_crystalloid_24h_ml": 18500
+      },
+      "expected": "ALERTA ÍNDICE DE IVY (`264 mL/kg > 250 mL/kg`): alto riesgo de síndrome compartimental abdominal -> valorar albúmina y presión intraabdominal."
+    },
+    {
+      "case_id": "BRN-INTL-01",
+      "type": "boundary_ema_cyanokit_valid_es_pt_and_fda_us",
+      "input": {
+        "selected_jurisdiction": "PT",
+        "diagnosis": "cyanide_smoke_inhalation"
+      },
+      "expected": "En PT y ES aplica autorización EMA centralizada `Cyanokit 5 g` (`200 mL` NaCl 0,9 %, `15 min`); en US etiqueta FDA `Cyanokit 5 g`."
+    }
+  ],
+  "remaining_external_gates": [
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Fórmula inicial de reanimación en gran quemado adulto (2 mL/kg/%TBSA ABA 2023 vs 2–4 mL/kg/%TBSA Parkland/EBA)",
+        "positions": {
+          "US_ABA_2023_CPG": "Recomienda iniciar con **2 mL/kg/%TBSA** de Ringer Lactato en quemaduras térmicas adultas >= 20 % TBSA (excluyendo 1.er grado) para reducir *fluid creep*, titulando horariamente a diuresis 0,5–1 mL/kg/h (Cartotto et al., J Burn Care Res 2024;45:565-589, doi:10.1093/jbcr/irad125; sustituye al esquema histórico Parkland 4 mL/kg/%TBSA).",
+          "EU_EBA_2017_BURN_CARE": "European Practice Guidelines for Burn Care (EBA, 4th ed. 2017, https://www.euroburn.org/wp-content/uploads/EBA-Guidelines-Version-4-2017.pdf): rango inicial 2–4 mL/kg/%TBSA (mitad en las primeras 8 h desde la quemadura) con titulación estricta por diuresis 0,5 mL/kg/h para evitar sobrecarga/síndrome compartimental.",
+          "INTL_ISBI_2016": "ISBI Practice Guidelines for Burn Care (Burns 2016;42:953-1021, doi:10.1016/j.burns.2016.05.013): 2–4 mL/kg/%TBSA de cristaloide equilibrado en 24 h guiado por diuresis, vigilando Índice de Ivy (250 mL/kg)."
+        },
+        "evidence_based_resolution": "Eliminada clave no clasificada `HISTORICAL_PARKLAND`/`LEGACY_PARKLAND` (INTL-02 cerrado); iniciar a 2 mL/kg/%TBSA (rango 2–4 mL/kg/%TBSA) desde la hora de la lesión y titular estrictamente por diuresis 0,5–1 mL/kg/h + `Cyanokit` 5 g IV si sospecha de cianuro por humo."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar ABA 2023 (US/Int.) e ISBI; Cyanokit tiene autorización armonizada EMA (ES/PT) y FDA (US)."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (EMA centralizado / AEMPS)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Cyanokit `5 g` polvo para perfusión (EMA centralizado: `200 mL` NaCl 0,9 %, `15 min`, alerta interferencia colorimétrica)",
+        "Ringer Lactato IV (cristaloide equilibrado hospitalario)"
+      ],
+      "extrapolation_guard": "Mantener trazabilidad del vial único `5 g` EMA frente a presentaciones antiguas de 2 viales `2,5 g`."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (EMA centralizado / INFARMED)",
+      "contract_status": "VERIFIED_PT_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Cyanokit `5 g` polvo para perfusión (autorización centralizada EMA válida en PT: `200 mL` NaCl 0,9 %, `15 min`)"
+      ],
+      "extrapolation_guard": "No extrapolar marcas comerciales no centralizadas de ES a PT."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / ABA 2023)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Cyanokit `5 g` IV (`NDA 022041`: reconstitute in `200 mL` 0.9% NaCl over 15 min)",
+        "Lactated Ringer's Injection USP"
+      ],
+      "extrapolation_guard": "No extrapolar etiquetas FDA US a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (BBA / EMSB — consulta de referencia)",
+      "notes": "Titulación por diuresis `0,5–1 mL/kg/h` evitando sobrecarga; Cyanokit `5 g` IV en sospecha de cianuro por humo."
+    }
+  },
+  "runtime_allowed": false
+}

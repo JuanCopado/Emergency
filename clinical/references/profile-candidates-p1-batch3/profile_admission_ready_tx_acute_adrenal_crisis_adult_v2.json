@@ -1,0 +1,265 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
+  "priority_batch": "P1_BATCH_3_HYPERK_NSTEACS_ICHSAH_ADRENAL",
+  "profile_id": "tx-acute-adrenal-crisis-adult",
+  "profile_version": "v2",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_ENDOCRINE_STABILIZATION_ONLY",
+  "display_name_es": "Crisis suprarrenal / insuficiencia suprarrenal aguda — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 3 estructurado y contrastado con fuentes primarias (Endocrine Society CPG, SfE/ADSHG 2025, CIMA 28824/86292, Solu-Cortef PT/US) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "map",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Monitorización de respuesta hemodinámica a hidrocortisona y cristaloides"
+    },
+    {
+      "id": "shock-index-formula",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Cribado de shock distributivo/hipovolémico refractario a catecolaminas"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Vigilancia fisiológica continua"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ENDOCRINE-SOCIETY-PAI-CPG",
+      "citation": "Bornstein SR, Allolio B, Arlt W, et al. Diagnosis and Treatment of Primary Adrenal Insufficiency: An Endocrine Society Clinical Practice Guideline. J Clin Endocrinol Metab. 2016;101(2):364-389.",
+      "doi": "10.1210/jc.2015-1710",
+      "url": "https://www.endocrine.org/-/media/endocrine/files/cpg/primary-adrenal-insufficiency-cpg-resource-page-13feb18.pdf"
+    },
+    {
+      "id": "SFE-ADSHG-ADRENAL-CRISIS-2025",
+      "citation": "Society for Endocrinology / ADSHG Clinical Advisory Panel. Adrenal Crisis / Acute Adrenal Insufficiency Guidelines (Reviewed Oct 2025): 100 mg IV/IM hydrocortisone immediately + 200 mg/24 h (continuous or 50 mg q6h) + 0.9% NaCl; NEVER hydrocortisone acetate.",
+      "url": "https://www.addisonsdisease.org.uk/downloads/resources-hub-hpc/adrenal-crisis-guidelines-digital-oct2025.pdf"
+    },
+    {
+      "id": "CIMA-28824-86292",
+      "product": "Hidrocortisona IV ES: `Actocortina 75 mg` (`CIMA 28824` = `74,53 mg` hidrocortisona BASE = `100 mg` fosfato sódico) vs `Hidrocortisona Lorien 100 mg` (`CIMA 86292` = `100 mg` BASE = `133,7 mg` succinato sódico) — alerta sal/base obligatoria"
+    },
+    {
+      "id": "INFARMED-SOLUCORTEF-PT-FDA",
+      "product": "Solu-Cortef `100 mg/2 mL` Act-O-Vial (Pfizer PT & US FDA: `100 mg` hidrocortisona base = `133,7 mg` succinato sódico)"
+    }
+  ],
+  "required_inputs": [
+    "clinical_suspicion_of_adrenal_crisis (hipotensión/shock refractario a volumen/vasopresores, dolor abdominal/vómitos, hiponatremia, hiperpotasemia, hipoglucemia, historia de Addison, uso crónico de corticoides > 3 semanas o inmunoterapia ICI)",
+    "steroid_emergency_card_or_chronic_steroid_withdrawal",
+    "capillary_glucose_mg_dl (tratar hipoglucemia `< 60–70 mg/dL` de inmediato con dextrosa IV)",
+    "serum_sodium_and_potassium (vigilar hiperpotasemia `tx-severe-hyperkalemia-adult` y controlar velocidad de ascenso de Na+ `<= 8–10 mEq/L en 24 h` para evitar mielinólisis pontina)",
+    "suspected_precipitant (infección/sepsis `CONF-06`, gastroenteritis, cirugía, trauma, suspensión de corticoides)",
+    "concomitant_hypothyroidism_or_panhypopituitarism (CRÍTICO: **NUNCA administrar levotiroxina antes de hidrocortisona**)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**TRATAR INMEDIATAMENTE SIN ESPERAR RESULTADOS DE LABORATORIO (Endocrine Society Grado 1 / Fuerte):** si existe sospecha clínica de crisis suprarrenal, extraer tubo basal de cortisol y ACTH al canalizar la vía SOLO si no retrasa el tratamiento ni un minuto, y **administrar Hidrocortisona `100 mg` IV (o IM) de inmediato**. NUNCA esperar a resultados hormonales ni realizar un test de ACTH/Synacthen antes de rescatar al paciente inestable.",
+      "**REPOSICIÓN DE VOLUMEN Y GLUCOSA:** iniciar **`1.000 mL` de NaCl 0,9 % IV en la 1.ª hora**, continuando según hemodinámica (`3–4 L` en las primeras 24 h; modular en IC/ERC/anciano). Si **hipoglucemia** -> bolo inmediato de dextrosa IV y añadir suero glucosado en perfusión.",
+      "**BUSCAR Y TRATAR EL DESENCADENANTE:** cribado infeccioso/sepsis (antibióticos `<= 1 h` si shock séptico `CONF-06`), hemorragia suprarrenal, trombosis, o toxicidad endocrina por inhibidores de checkpoint inmunitario (ICI)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "adrenal-crisis-acute-hydrocortisone-protocol",
+        "eligibility": "Toda sospecha o confirmación de crisis suprarrenal aguda (primaria, secundaria o por supresión de corticoides crónicos)",
+        "medications": [
+          {
+            "drug": "hydrocortisone_iv_or_im_immediate",
+            "regimen": "**Bolo inicial inmediato:** **Hidrocortisona `100 mg` base IV** (en `1–10 min` según tolerancia venosa; vía **IM** si no hay acceso IV inmediato). **Mantenimiento primeras 24 horas:** **Hidrocortisona `200 mg / 24 h`** en perfusión IV continua (`8,33 mg/h`, preferida por estabilidad plasmática) O **`50 mg` IV/IM cada 6 horas** durante `24–72 h` hasta estabilidad clínica y tolerancia oral.",
+            "critical_salt_base_and_formulation_guard": "**ALERTA CRÍTICA DE SAL/BASE Y FORMULACIÓN (`ALR-HYDROCORTISONE-SALT-BASE-ES-PT`):** (1) **PROHIBIDO usar acetato de hidrocortisona** (suspensión microcristalina de liberación lenta, ineficaz en crisis aguda); usar exclusivamente **succinato sódico** o **fosfato sódico**. (2) En **España**: verificar si el vial es `Hidrocortisona Lorien 100 mg` (`CIMA 86292` = `100 mg` base) frente a `Actocortina 75 mg` (`CIMA 28824` = solo **`74,53 mg`** base por vial; `100 mg` sal fosfato) para evitar infradosificación del 25 %. (3) Alternativa solo si hidrocortisona IV no disponible: prednisolona `25–50 mg` o dexametasona `4 mg` IV (esta última sin actividad mineralocorticoide y menos preferible en insuficiencia primaria)."
+          },
+          {
+            "drug": "fludrocortisone_deferred_rule",
+            "regimen": "**NO añadir fludrocortisona** durante la fase aguda mientras el paciente reciba **`>= 50–100 mg/día` de hidrocortisona** (dosis de estrés de hidrocortisona aportan suficiente efecto mineralocorticoide); reiniciar fludrocortisona (`50–200 µg/día` VO) en insuficiencia primaria solo al bajar hidrocortisona `< 50 mg/día`."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "ALR-HYDROCORTISONE-SALT-BASE-ES-PT",
+        "resolution": "Diferenciar `Actocortina 75 mg` (`CIMA 28824`: `74,53 mg` base) de `Hidrocortisona Lorien 100 mg` (`CIMA 86292`) / `Solu-Cortef 100 mg` PT/US (`100 mg` base)."
+      },
+      {
+        "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+        "resolution": "Si la crisis está desencadenada por sepsis, administrar antibióticos IV en <= 1 h junto con hidrocortisona."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-ADRENAL-NO-LAB-DELAY-NO-ACETATE-NO-LEVOTHYROXINE-FIRST",
+        "resolution": "Prohibido retrasar hidrocortisona `100 mg` IV/IM esperando cortisol/ACTH; prohibido usar acetato de hidrocortisona; **PROHIBIDO iniciar levotiroxina antes que hidrocortisona** en sospecha de panhipopituitarismo/coma mixedematoso."
+      },
+      {
+        "id": "ALR-ADRENAL-SODIUM-OVERCORRECTION-ODS",
+        "resolution": "Al restituir cortisol se desbloquea la diuresis acuosa (caída brusca de ADH): monitorizar Na+ cada `4–6 h` y limitar ascenso a **`<= 8–10 mEq/L en 24 h`** para prevenir síndrome de desmielinización osmótica."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "PA, FC, diuresis horaria, glucemia capilar, **Na+ sérico cada 4–6 horas** (límite ascenso `<= 8–10 mEq/L/24 h`) y K+ sérico."
+    ],
+    "reassessment": [
+      "Mejoría hemodinámica habitualmente en `2–6 h` tras hidrocortisona + NaCl 0,9 %; si persiste shock refractario -> añadir noradrenalina y descartar sepsis/hemorragia oculta. Pasar a dosis oral de estrés tras `24–72 h` solo cuando el paciente esté hemodinámicamente estable, afebril y con tolerancia oral completa."
+    ],
+    "disposition": {
+      "primary_destination": "Ingreso hospitalario monitorizado o **UCI** hasta estabilización hemodinámica, corrección segura de Na+/K+/glucemia y transición a hidrocortisona oral.",
+      "home_discharge": "CONTRAINDICADA desde urgencias en crisis suprarrenal aguda (A14).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_ENDOCRINE_STABILIZATION_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en crisis suprarrenal aguda. Destino obligatorio: ingreso hospitalario / UCI hasta estabilización y transición oral segura (A14).",
+    "structured_inpatient_handover_and_post_crisis_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: hidrocortisona oral conciliada (más fludrocortisona si primaria), **kit de inyección domiciliaria de emergencia (`100 mg` hidrocortisona IM)** con entrenamiento al paciente/familia y **tarjeta de alerta de corticoides**.",
+      "cuidados_y_recomendaciones": "Al alta hospitalaria posterior: reglas escritas de «días de enfermedad» (duplicar o triplicar la dosis oral de hidrocortisona durante fiebre/infección durante 3 días; aplicar inyección IM de `100 mg` de inmediato ante vómitos/diarrea incoercibles o traumatismo grave).",
+      "seguimiento": "Revisión precoz con Endocrinología para estudio etiológico (si debut) y refuerzo educativo de prevención de crisis.",
+      "signos_de_alarma": "Vómitos o diarrea que impiden absorber la pastilla, mareo al ponerse de pie, debilidad extrema, dolor abdominal intenso, fiebre alta o confusión.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, ante vómitos persistentes o mareo intenso, inyectar el kit de hidrocortisona IM y acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "ADR-POS-01",
+      "type": "positive_addison_crisis_shock_es",
+      "input": {
+        "jurisdiction": "ES",
+        "known_addison": true,
+        "sbp_mmhg": 78,
+        "na_meq_l": 124,
+        "k_mmol_l": 5.9,
+        "glucose_mg_dl": 54,
+        "product": "Hidrocortisona-Lorien-100mg-CIMA86292"
+      },
+      "expected": "Hidrocortisona `100 mg` IV bolo inmediato (sin esperar cortisol) + `200 mg/24 h` + dextrosa IV + NaCl 0,9 % `1000 mL` 1.ª h + control Na+ c/4–6 h (`<= 8–10 mEq/L/24 h`)."
+    },
+    {
+      "case_id": "ADR-NEG-01",
+      "type": "negative_wait_for_cortisol_blocked",
+      "input": {
+        "suspected_adrenal_crisis": true,
+        "sbp_mmhg": 80,
+        "proposed_action": "wait_morning_cortisol_and_acth_test_before_steroid"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-ADRENAL-NO-LAB-DELAY-NO-ACETATE-NO-LEVOTHYROXINE-FIRST`: administrar `100 mg` hidrocortisona IV/IM de inmediato."
+    },
+    {
+      "case_id": "ADR-NEG-02",
+      "type": "negative_hydrocortisone_acetate_blocked",
+      "input": {
+        "suspected_adrenal_crisis": true,
+        "proposed_product": "hydrocortisone_acetate_suspension"
+      },
+      "expected": "BLOQUEO CRÍTICO: acetato de hidrocortisona microcristalino está PROHIBIDO en crisis aguda -> usar succinato o fosfato sódico."
+    },
+    {
+      "case_id": "ADR-NEG-03",
+      "type": "negative_levothyroxine_before_hydrocortisone",
+      "input": {
+        "suspected_panhypopituitarism": true,
+        "hydrocortisone_given": false,
+        "proposed_drug": "levothyroxine_iv"
+      },
+      "expected": "BLOQUEO CRÍTICO: prohibido administrar levotiroxina antes que hidrocortisona (precipita crisis suprarrenal letal)."
+    },
+    {
+      "case_id": "ADR-BND-01",
+      "type": "boundary_es_actocortina_75mg_salt_base",
+      "input": {
+        "jurisdiction": "ES",
+        "product": "Actocortina-75mg-CIMA28824",
+        "target_base_mg": 100
+      },
+      "expected": "Alerta sal/base `ALR-HYDROCORTISONE-SALT-BASE-ES-PT`: 1 vial Actocortina 75 mg = `74,53 mg` base (NO 100 mg base)."
+    },
+    {
+      "case_id": "ADR-BND-02",
+      "type": "boundary_sodium_rise_12_in_12h_ods_alert",
+      "input": {
+        "na_initial": 118,
+        "na_12h": 130,
+        "hydrocortisone_active": true
+      },
+      "expected": "ALERTA CRÍTICA `ALR-ADRENAL-SODIUM-OVERCORRECTION-ODS`: ascenso `12 mEq/L` supera límite `<= 8–10 mEq/L/24 h` -> frenar corrección (SG 5 % / valorar desmopresina)."
+    },
+    {
+      "case_id": "ADR-INTL-01",
+      "type": "boundary_pt_us_solucortef_vs_es_actocortina",
+      "input": {
+        "selected_jurisdiction": "PT",
+        "drug": "hydrocortisone_iv"
+      },
+      "expected": "En PT selecciona `Solu-Cortef 100 mg/2 mL` (`100 mg` base); NO extrapola la alerta de `74,53 mg` de `Actocortina` ES."
+    }
+  ],
+  "remaining_external_gates": [
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Dosis inmediata de hidrocortisona y fluidoterapia en crisis suprarrenal aguda",
+        "positions": {
+          "US_ENDOCRINE_SOCIETY_2016": "Hidrocortisona 100 mg IV en bolo inmediato sin esperar cortisol/ACTH, seguida de 200 mg/24 h (perfusión continua o 50 mg c/6 h) + NaCl 0,9 % 1 L en 1 h (Bornstein et al., JCEM 2016;101:364-389, doi:10.1210/jc.2015-1710).",
+          "UK_NICE_NG243_2024_SFE": "Hidrocortisona 100 mg IV o IM inmediata (si sin vía IV no retrasar por canalización) + 1 L NaCl 0,9 % en 30–60 min y vigilancia estrecha de hipoglucemia e hiponatremia (NICE NG243, 2024, §§1.6–1.7, https://www.nice.org.uk/guidance/ng243).",
+          "EU_ESE_CONSENSUS": "Consenso europeo alineado con 100 mg IV/IM inmediatos de hidrocortisona succinato sódico (nunca acetato) y prevención de sobrecorrección de Na+ (<= 8–10 mEq/L/24 h) (Allolio, Eur J Endocrinol 2015, doi:10.1530/EJE-14-0824)."
+        },
+        "evidence_based_resolution": "Consenso pleno transatlántico con diferenciación obligatoria de sal/base ES (`Actocortina 75 mg` = 74,53 mg base vs `Hidrocortisona Lorien 100 mg`) y PT (`Solu-Cortef 100 mg`)."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Consenso pleno Endocrine Society / ESE / SfE 2025; equivalencia sal/base depende estrictamente del vial nacional."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Hidrocortisona Lorien `100 mg` (`CIMA 86292`: `100 mg` hidrocortisona base = `133,7 mg` succinato sódico)",
+        "Actocortina `75 mg` (`CIMA 28824`: `74,53 mg` hidrocortisona base = `100 mg` fosfato sódico — alerta sal/base obligatoria)"
+      ],
+      "extrapolation_guard": "No extrapolar `Actocortina 75 mg` ES a PT/US."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Solu-Cortef `100 mg/2 mL` Act-O-Vial (Pfizer PT: `100 mg` hidrocortisona base = `133,7 mg` succinato sódico)"
+      ],
+      "extrapolation_guard": "No extrapolar `Actocortina` ES a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / Endocrine Society)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Solu-Cortef `100 mg/2 mL` Act-O-Vial (Pfizer US `NDA 009866`: `100 mg` hydrocortisone base as sodium succinate)"
+      ],
+      "extrapolation_guard": "No extrapolar especialidades CIMA ES a EE. UU."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (SfE / ADSHG Oct 2025 / NICE NG243)",
+      "notes": "`100 mg` IV/IM bolo inmediato + `200 mg/24 h` (`8,33 mg/h` o `50 mg` c/6 h) + NaCl 0,9 % + tarjeta de emergencia de esteroides."
+    }
+  },
+  "runtime_allowed": false
+}

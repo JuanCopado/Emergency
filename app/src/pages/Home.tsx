@@ -10,6 +10,7 @@ import { ClinicalMinimalIntro } from './ClinicalMinimalIntro';
 import homeCoverCopy from './homeCover.locales.json';
 import './clinical-minimal.css';
 import { useTherapyCopy } from '../clinical-note/therapyCopy';
+import { QuickAccess } from '../components/QuickAccess';
 
 const GROUP_ICON: Record<string, IconName> = { vasoactive: 'heart', sedation: 'moon' };
 
@@ -72,6 +73,7 @@ export default function Home() {
           <Link to="/guides" className="btn-ghost">{t('home.guides')}</Link>
         </div>
       </nav>
+      <QuickAccess />
       <section aria-labelledby="home-title" className="relative overflow-hidden rounded-3xl border border-border bg-surface p-5 shadow-card sm:p-8">
         <div aria-hidden="true" className="pointer-events-none absolute -end-24 -top-24 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -start-16 h-64 w-64 rounded-full bg-brand/10 blur-3xl" />

@@ -1,0 +1,267 @@
+{
+  "schema": "emergency.gemini-pr157-reemitted-profiles-manifest.v14_v15_final",
+  "generated_utc": "2026-12-01T17:45:00Z",
+  "pr_reference": "PR163 / PR173 — Entrega Definitiva Gemini V14-V15 (CIERRE FINAL · SIN V16)",
+  "claude_consolidated_candidate_head": "90752e80eb081a86cade13836d58cba4dc915d24",
+  "claude_distribution_pr173_head": "069758b89d9c66016cce9c487fbe9e89b69c7167",
+  "owner_directive_applied": "clinical/references/owner-directive-2026-12-01-evidence-fallback.json",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "last_checked_modified": false,
+  "cross_country_smpc_extrapolation_allowed": false,
+  "final_gemini_closure": true,
+  "v16_authorized": false,
+  "new_research_started": false,
+  "approved_owner_decisions_reopened": 0,
+  "p0_discharge_matrix_preserved_untouched": {
+    "active_matrix_in_repo": "individualized_discharge_matrix_11_profiles_v4_claude.json",
+    "active_matrix_sha256": "ee65c83d63fc35af7eeccb64f74cb836962a4659a846b35a5ac440ddedfc4733",
+    "monuril_p0_fix_already_integrated_by_claude": "tx-renal-colic-and-uti-adult v7_claude (detector MONURIL_PT_SULFITE_CONTRADICTION = 0)",
+    "p0_profiles_reemitted_in_v14_v15": 0,
+    "stale_matrix_pointers_introduced": 0
+  },
+  "summary": {
+    "total_profiles_in_repository": 51,
+    "p1_profiles_reemitted_in_v14_v15_final": 11,
+    "p1_profiles_already_reemitted_in_v13_preserved": 8,
+    "p0_profile_updated_by_claude_monuril_v7_preserved": 1,
+    "remaining_profiles_preserved_from_v8_v9_v12": 31,
+    "non_locally_staged_batch2_4_p1_profiles_with_targeted_patch_spec": 4,
+    "new_profiles_generated": 0,
+    "owner_decisions_reopened": 0
+  },
+  "reemitted_profiles": [
+    {
+      "profile_id": "tx-obstetric-emergencies-preeclampsia-eclampsia-pph",
+      "tier": "P1",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch6/profile_admission_ready_tx_obstetric_emergencies_preeclampsia_eclampsia_pph_v1.json",
+      "old_bytes": 19788,
+      "old_sha256": "5e4c68b0fdc2903e6d0c7060aebaaf0a5ee204e54d63c46efe4d1e87e704835a",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch6/profile_admission_ready_tx_obstetric_emergencies_preeclampsia_eclampsia_pph_v2.json",
+      "new_bytes": 23167,
+      "new_sha256": "96b0c054d3358579bd078d1a9552ef124bf7acb7899561e243b8a1a1ca4e6071",
+      "clinical_status": "CLINICALLY_PENDING",
+      "release_status": "NO_GO_CLINICAL_RELEASE",
+      "runtime_allowed": false,
+      "runtime_allowed_in_pr152": false,
+      "pt_contract_status_updated": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "material_justification": [
+        "[INFOMED-PT-P1] Incorporados RCM directos de Infomed para Sulfato de Magnésio Basi 200 mg/mL (20 %, +33 % vs 15 % ES), Labetalol Pharmakern 5 mg/mL (perfusión embarazo 20–160 mg/h, alerta bolo 50 mg vs guías, postura 3 h) y Ataxanic 100 mg/mL TXA (alerta fatal intratecal/epidural y rotulación obligatoria de jeringas).",
+        "[OWNER-DIRECTIVE-2026-12-01] Separación explícita entre núcleo clínico general cerrado (EU/ES/Intl) y oxitocina IV / hidralazina IV PT en `not_evaluable`."
+      ]
+    },
+    {
+      "profile_id": "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult",
+      "tier": "P1",
+      "version_from": "v2",
+      "version_to": "v3",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch6/profile_admission_ready_tx_ophthalmic_and_ent_emergencies_aacg_and_severe_epistaxis_adult_v2.json",
+      "old_bytes": 20888,
+      "old_sha256": "44858530e325af76e8163b057c87cb5625974f3abe041d017439874028d4fc9c",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch6/profile_admission_ready_tx_ophthalmic_and_ent_emergencies_aacg_and_severe_epistaxis_adult_v3.json",
+      "new_bytes": 24261,
+      "new_sha256": "951d6ef055df43709289df2743aa95762b420ba98ce1e00d6ab6c2704b04c0a1",
+      "clinical_status": "CLINICALLY_PENDING",
+      "release_status": "NO_GO_CLINICAL_RELEASE",
+      "runtime_allowed": false,
+      "runtime_allowed_in_pr152": false,
+      "pt_contract_status_updated": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "material_justification": [
+        "[INFOMED-PT-P1] Incorporados RCM directos de Infomed para Carbinib 250 mg (29-10-2024: edema pulmonar no cardiogénico tras dosis única, efusión coroidea, alergia sulfonamidas/trigo), Timoptol 2,5/5 mg/mL (25-03-2022: exigencia miótico en GAAC, tampón fosfatos) y Ataxanic 100 mg/mL.",
+        "[NO-LOCALIZADOS-PT / OWNER-DIRECTIVE-2026-12-01] Pilocarpina 2 % confirmada solo en circuito INFARMED AUE/AEX y mantenida `not_evaluable` sin extrapolación desde España."
+      ]
+    },
+    {
+      "profile_id": "tx-infective-endocarditis-and-septic-arthritis-adult",
+      "tier": "P1",
+      "version_from": "v2",
+      "version_to": "v3",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch9/profile_admission_ready_tx_infective_endocarditis_and_septic_arthritis_adult_v2.json",
+      "old_bytes": 20734,
+      "old_sha256": "872dd112b14f0b3ed9fb7b10eabde6cc509b8254bc9c3a2298fef85586ee133e",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch9/profile_admission_ready_tx_infective_endocarditis_and_septic_arthritis_adult_v3.json",
+      "new_bytes": 24547,
+      "new_sha256": "3b479213eb0e7b4756615712352ba3fc4eff5345302377ad8684486449df3a70",
+      "clinical_status": "CLINICALLY_PENDING",
+      "release_status": "NO_GO_CLINICAL_RELEASE",
+      "runtime_allowed": false,
+      "runtime_allowed_in_pr152": false,
+      "pt_contract_status_updated": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "material_justification": [
+        "[INFOMED-PT-P0/P1] Incorporados RCM directos de Infomed para Floxapen IV 1000/2000 mg (estabilidad 1 h a 25 °C, hipopotasemia refractaria, HAGMA con paracetamol, incompatible aminoglucósidos), Gentamicina Labesfal (bisulfito E222 + parabenos + 4 concentraciones LASA + mutación 1555 A>G), Vancomicina Hikma (§10 07/2026) y Cefazolina Basi 1 g.",
+        "[OWNER-DIRECTIVE-2026-12-01] Separación explícita entre núcleo clínico ESC 2023/ES/Intl y ampicilina IV PT en `not_evaluable`."
+      ]
+    },
+    {
+      "profile_id": "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
+      "tier": "P1",
+      "version_from": "v2",
+      "version_to": "v3",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch8/profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v2.json",
+      "old_bytes": 19002,
+      "old_sha256": "ef0e259cf0d486a5d467409fd84fd15c3f8454b795d91022ed5aa93e14046cb8",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch8/profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v3.json",
+      "new_bytes": 22722,
+      "new_sha256": "30cdcfa9d04c621e9039a5bdbf73c5c45313a9bd43ef9f8e23de79567d546040",
+      "clinical_status": "CLINICALLY_PENDING",
+      "release_status": "NO_GO_CLINICAL_RELEASE",
+      "runtime_allowed": false,
+      "runtime_allowed_in_pr152": false,
+      "pt_contract_status_updated": "CLOSED_DIRECT_INFOMED_RCM_CORE_PT_PRODUCTS",
+      "material_justification": [
+        "[INFOMED-PT-P1] Cobertura comercial PT cerrada con 5 RCM directos de Infomed: Clincina (36 µL alcohol bencílico, prohibido bolo puro), Zyvoxid (13,7 g glucosa, incompatible ceftriaxona, IMAO), Meropenem Atral, Vancomicina Hikma (07/2026) y Piperacilina+Tazobactam Aurobindo.",
+        "[OWNER-DIRECTIVE-2026-12-01] Separación explícita entre núcleo clínico EU/ES/Intl y controles farmacéuticos PT."
+      ]
+    },
+    {
+      "profile_id": "tx-status-epilepticus-adult-pediatric",
+      "tier": "P1",
+      "version_from": "v3",
+      "version_to": "v4",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_status_epilepticus_adult_pediatric_v3.json",
+      "old_bytes": 26356,
+      "old_sha256": "766bcc84ae30d4fc48f03c98ee61487d24c5b21e43261a6c9d03fcc6decef286",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_status_epilepticus_adult_pediatric_v4.json",
+      "new_bytes": 29856,
+      "new_sha256": "9e123dd5b73f0b26eba213d431273fcc418db205efad78192508ddf9a1e009d0",
+      "clinical_status": "CLINICALLY_PENDING",
+      "release_status": "NO_GO_CLINICAL_RELEASE",
+      "runtime_allowed": false,
+      "runtime_allowed_in_pr152": false,
+      "pt_contract_status_updated": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "material_justification": [
+        "[INFOMED-PT-P0/P1] Incorporados RCM directos de Infomed para Levetiracetam Altan 100 mg/mL (06/11/2025), Fenobarbital Labesfal (6 concentraciones LASA, 936 mg/mL propilenglicol, dilución 10× exclusiva en API <=30 min) y Diazepam Basi (5 excipientes, prohibido PVC), manteniendo intactas las decisiones aprobadas (fenitoína adulta 2 g y HSE 2025).",
+        "[OWNER-DIRECTIVE-2026-12-01] Midazolam IV, valproato IV, fenitoína IV y tiamina IV (AUE/AEX) PT aislados en `not_evaluable` sin bloquear el núcleo clínico general."
+      ]
+    },
+    {
+      "profile_id": "tx-pediatric-critical-status-epilepticus-dka-and-intussusception",
+      "tier": "P1",
+      "version_from": "v3",
+      "version_to": "v4",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch10/profile_admission_ready_tx_pediatric_critical_status_epilepticus_dka_and_intussusception_v3.json",
+      "old_bytes": 26934,
+      "old_sha256": "d87d9722ee2a2bd8fb4e9356a60e78db72887f3457947576babcaf4fb757ff51",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch10/profile_admission_ready_tx_pediatric_critical_status_epilepticus_dka_and_intussusception_v4.json",
+      "new_bytes": 30436,
+      "new_sha256": "55e162a822d76459037d59c0cd702e9a5669fceccce5390f5200262dc624cb46",
+      "clinical_status": "CLINICALLY_PENDING",
+      "release_status": "NO_GO_CLINICAL_RELEASE",
+      "runtime_allowed": false,
+      "runtime_allowed_in_pr152": false,
+      "pt_contract_status_updated": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "material_justification": [
+        "[INFOMED-PT-P1] Incorporados RCM directos de Infomed para Levetiracetam Altan, Fenobarbital Labesfal y Diazepam Basi con alertas pediátricas críticas de excipientes (propilenglicol, alcohol bencílico, benzoatos, contraindicación neonatal), preservando intactas DEC-PED-SE-PROTOCOL-01 (HSE 2025), DEC-PED-DKA-PROTOCOL-01 (RCH 2025) e INSTR-K-MEQ-EQUIVALENCE-01.",
+        "[OWNER-DIRECTIVE-2026-12-01] KCl concentrado IV, manitol 20 % y NaCl 3 % PT aislados en `not_evaluable` sin bloquear el núcleo clínico pediátrico aprobado."
+      ]
+    },
+    {
+      "profile_id": "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult",
+      "tier": "P1",
+      "version_from": "v2",
+      "version_to": "v3",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch7/profile_admission_ready_tx_febrile_neutropenia_and_tumor_lysis_syndrome_adult_v2.json",
+      "old_bytes": 21083,
+      "old_sha256": "07947391651ab19bf3ce17687b0bdbbedf1de7dbc6435536bfdd54156cb1ae17",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch7/profile_admission_ready_tx_febrile_neutropenia_and_tumor_lysis_syndrome_adult_v3.json",
+      "new_bytes": 24276,
+      "new_sha256": "b7aaf1dd19cc0279286dbd6015fe01dc6edac6205ad160afa4da0f8bb913f509",
+      "clinical_status": "CLINICALLY_PENDING",
+      "release_status": "NO_GO_CLINICAL_RELEASE",
+      "runtime_allowed": false,
+      "runtime_allowed_in_pr152": false,
+      "pt_contract_status_updated": "CLOSED_DIRECT_INFOMED_RCM_AND_EMA_CENTRALIZED",
+      "material_justification": [
+        "[INFOMED-PT-P1] Cobertura comercial PT cerrada con 4 RCM directos de Infomed (Cefepima Kabi 1 g, Piperacilina+Tazobactam Aurobindo, Meropenem Atral, Vancomicina Hikma 07/2026) + EMA Fasturtec.",
+        "[OWNER-DIRECTIVE-2026-12-01] Separación explícita entre núcleo clínico EU/ES/Intl y salvedades de vigencia PT."
+      ]
+    },
+    {
+      "profile_id": "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult",
+      "tier": "P1",
+      "version_from": "v2",
+      "version_to": "v3",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch9/profile_admission_ready_tx_guillain_barre_syndrome_and_myasthenic_crisis_adult_v2.json",
+      "old_bytes": 19855,
+      "old_sha256": "f2848f12252395f2a9a9fef8904a8ac985b9a52e325e58736deba7d1a6363729",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch9/profile_admission_ready_tx_guillain_barre_syndrome_and_myasthenic_crisis_adult_v3.json",
+      "new_bytes": 22004,
+      "new_sha256": "a236e5e5abe851238a70a82ced95349f5bdbf44ffc6178440dce8cbd60987c5c",
+      "clinical_status": "CLINICALLY_PENDING",
+      "release_status": "NO_GO_CLINICAL_RELEASE",
+      "runtime_allowed": false,
+      "runtime_allowed_in_pr152": false,
+      "pt_contract_status_updated": "CLOSED_DIRECT_INFOMED_RCM_AND_EMA_CENTRALIZED",
+      "material_justification": [
+        "[INFOMED-PT-P1] Cobertura comercial PT cerrada con RCM directo de Mestinon 60 mg (comprimido revestido 161,569 mg sacarosa no divisible, validez 90 d post-apertura) + alertas cruzadas miastenia (Gentamicina, MgSO4, Timoptol, Diazepam) + EMA Kiovig.",
+        "[OWNER-DIRECTIVE-2026-12-01] Separación explícita entre núcleo clínico EU/ES/Intl y vigencia farmacéutica PT."
+      ]
+    },
+    {
+      "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
+      "tier": "P1",
+      "version_from": "v2",
+      "version_to": "v3",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch5/profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v2.json",
+      "old_bytes": 18643,
+      "old_sha256": "99c0dee9ec7706ca3bfdd695bae2901eb2a7ca5502f3af81a763843a9d18a155",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch5/profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v3.json",
+      "new_bytes": 21690,
+      "new_sha256": "4e7ecca200d2aa0f0bad3dc1aa45a1d9b16cafab9993de933f542358b76c327e",
+      "clinical_status": "CLINICALLY_PENDING",
+      "release_status": "NO_GO_CLINICAL_RELEASE",
+      "runtime_allowed": false,
+      "runtime_allowed_in_pr152": false,
+      "pt_contract_status_updated": "CLOSED_DIRECT_INFOMED_RCM_CORE_PT_PRODUCTS",
+      "material_justification": [
+        "[INFOMED-PT-P1] Cobertura comercial PT cerrada con 4 RCM directos de Infomed: Piperacilina+Tazobactam Aurobindo, Metronidazol IV Braun (§10 10/2025: 322 mg Na+, Cockayne, QT, interferencia AST/ALT), Meropenem Atral y Cefepima Kabi.",
+        "[OWNER-DIRECTIVE-2026-12-01] Separación explícita entre núcleo clínico EU/ES/Intl y controles de vigencia PT."
+      ]
+    },
+    {
+      "profile_id": "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult",
+      "tier": "P1",
+      "version_from": "v2",
+      "version_to": "v3",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch6/profile_admission_ready_tx_acute_intra_abdominal_infection_appendicitis_diverticulitis_peritonitis_adult_v2.json",
+      "old_bytes": 17593,
+      "old_sha256": "52a6238016e26c97cafa61f1989b2b0a90697193e29e3705c19e99f01a7a17e0",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch6/profile_admission_ready_tx_acute_intra_abdominal_infection_appendicitis_diverticulitis_peritonitis_adult_v3.json",
+      "new_bytes": 20888,
+      "new_sha256": "355b475f86e4b840c4ea16c9d766758e2116362e3c80165a2bcd07ad0542cbd9",
+      "clinical_status": "CLINICALLY_PENDING",
+      "release_status": "NO_GO_CLINICAL_RELEASE",
+      "runtime_allowed": false,
+      "runtime_allowed_in_pr152": false,
+      "pt_contract_status_updated": "CLOSED_DIRECT_INFOMED_RCM_CORE_PT_PRODUCTS",
+      "material_justification": [
+        "[INFOMED-PT-P1] Cobertura comercial PT cerrada con 5 RCM directos de Infomed: Meropenem Atral, Piperacilina+Tazobactam Aurobindo, Metronidazol IV Braun (10/2025), Clavamox DT 875/125 mg (7:1 no recomendado si ClCr <30 mL/min, DIES/Kounis) y Cefepima Kabi.",
+        "[OWNER-DIRECTIVE-2026-12-01] Separación explícita entre núcleo clínico EU/ES/Intl y controles farmacéuticos PT."
+      ]
+    },
+    {
+      "profile_id": "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult",
+      "tier": "P1",
+      "version_from": "v2",
+      "version_to": "v3",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch8/profile_admission_ready_tx_acute_limb_ischemia_and_acute_mesenteric_ischemia_adult_v2.json",
+      "old_bytes": 18144,
+      "old_sha256": "51e83f8dd9b4ff25f876340aa28485f4f780dd3c0c7393b22a61cbe8a562539a",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch8/profile_admission_ready_tx_acute_limb_ischemia_and_acute_mesenteric_ischemia_adult_v3.json",
+      "new_bytes": 20462,
+      "new_sha256": "f2135bab2e44081bf9cd49cbac95cab96cc361af27c514cc525d308c27acaedb",
+      "clinical_status": "CLINICALLY_PENDING",
+      "release_status": "NO_GO_CLINICAL_RELEASE",
+      "runtime_allowed": false,
+      "runtime_allowed_in_pr152": false,
+      "pt_contract_status_updated": "CLOSED_DIRECT_INFOMED_RCM_CORE_PT_PRODUCTS",
+      "material_justification": [
+        "[INFOMED-PT-P1] Cobertura comercial PT cerrada con RCM directos de Infomed para Piperacilina+Tazobactam Aurobindo y Metronidazol IV Braun (§10 10/2025), sumados a Heparina Sódica PT previa.",
+        "[OWNER-DIRECTIVE-2026-12-01] Separación explícita entre núcleo clínico EU/ES/Intl y controles farmacéuticos PT."
+      ]
+    }
+  ]
+}

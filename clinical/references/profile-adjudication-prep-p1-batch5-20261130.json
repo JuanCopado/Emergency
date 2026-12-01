@@ -11,10 +11,10 @@
   "profiles": [
     {
       "profile_id": "tx-hypertensive-emergency-and-aortic-dissection-adult",
-      "file": "profile_admission_ready_tx_hypertensive_emergency_and_aortic_dissection_adult_v1.json",
-      "sha256": "eb6976ea332232a26b1b732a4696a3f6318e1ea8531b061df9316266cda2ad4d",
-      "bytes": 16782,
-      "profile_version_declared": "v1",
+      "file": "profile_admission_ready_tx_hypertensive_emergency_and_aortic_dissection_adult_v4.json",
+      "sha256": "32bc43c07e6cfacbe9d68c98c2a10b2f675070f9068d03b7f60f3e4235b228e3",
+      "bytes": 22273,
+      "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -24,14 +24,15 @@
         "cockcroft-gault",
         "map",
         "news2"
-      ]
+      ],
+      "gemini_v13_reissue": true
     },
     {
       "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
-      "file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v1.json",
-      "sha256": "16585c58468b3b60647077e3aa6643c0059861df7c31f184805da0acf7a9d414",
-      "bytes": 17831,
-      "profile_version_declared": "v1",
+      "file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v3.json",
+      "sha256": "4e7ecca200d2aa0f0bad3dc1aa45a1d9b16cafab9993de933f542358b76c327e",
+      "bytes": 21690,
+      "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -43,14 +44,15 @@
         "kdigo-aki",
         "news2",
         "sofa"
-      ]
+      ],
+      "gemini_v15_reissue": true
     },
     {
       "profile_id": "tx-thyroid-storm-and-myxedema-coma-adult",
-      "file": "profile_admission_ready_tx_thyroid_storm_and_myxedema_coma_adult_v1.json",
-      "sha256": "9ec8664db778e9076621dc2908abcc931358d2e81ea1ae1a425a74da613e768d",
-      "bytes": 18600,
-      "profile_version_declared": "v1",
+      "file": "profile_admission_ready_tx_thyroid_storm_and_myxedema_coma_adult_v4.json",
+      "sha256": "32befa594420967fdced24e0a0c8b17d5c7376ec5354592e7ad8e33305fa29fd",
+      "bytes": 27119,
+      "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -59,14 +61,15 @@
       "canonical_calculators_verified": [
         "map",
         "news2"
-      ]
+      ],
+      "gemini_v13_reissue": true
     },
     {
       "profile_id": "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis",
-      "file": "profile_admission_ready_tx_pediatric_bronchiolitis_and_febrile_infant_sepsis_v1.json",
-      "sha256": "33f8c3fb44db3d8aa6bdcccd9e91e6aebcb5a74e10c1d4d31036b154d84551ef",
-      "bytes": 18393,
-      "profile_version_declared": "v1",
+      "file": "profile_admission_ready_tx_pediatric_bronchiolitis_and_febrile_infant_sepsis_v2.json",
+      "sha256": "209072c9c7895bc3607d26efdc8e13e1be3559f7ddfd236d54155828c4951d14",
+      "bytes": 21881,
+      "profile_version_declared": "v2",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -76,7 +79,8 @@
         "bedside-schwartz",
         "mgkg-dose",
         "pews"
-      ]
+      ],
+      "gemini_v12_reissue": true
     }
   ]
 }

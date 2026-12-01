@@ -1,0 +1,388 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-12-01T00:55:00Z",
+  "pr_reference": "PR157 / PR162 / PR163 (Reemisión V12 — Encargo Claude Code 2026-12-01)",
+  "priority_batch": "P1_BATCH_1_GOUT_UGIB_ANAPHYLAXIS_DKAHHS",
+  "profile_id": "tx-upper-gi-bleeding-adult",
+  "profile_version": "v2",
+  "discharge_template_id": "disch-very-low-risk-ugib-gbs-0-1",
+  "display_name_es": "Hemorragia digestiva alta aguda (HDA no varicosa y varicosa) — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 estructurado y contrastado con fuentes primarias por Gemini; NO constituye validación clínica independiente humana ni activa runtime sin adjudicación.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "glasgow-blatchford",
+      "engine": "scripts/core_scores_block4.py",
+      "use": "Estratificación pre-endoscópica obligatoria (GBS 0–1 único candidato a manejo ambulatorio según ESGE 2021 / ACG 2021; urea mmol/L o BUN mg/dL excluyentes)"
+    },
+    {
+      "id": "shock-index-formula",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Detección precoz de hipovolemia / inestabilidad hemodinámica (SI > 1)"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Ajuste renal obligatorio de somatostatina (`ClCr <= 30 mL/min`: mitad de dosis en CIMA 63672/69157)"
+    },
+    {
+      "id": "qtc-fridericia",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Seguridad QT obligatoria (segundos) antes de eritromicina IV procinética"
+    },
+    {
+      "id": "meld-na-formula",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Contexto pronóstico en cirrosis/HDA varicosa (fail-closed salvo legacy_meld_na_acknowledged=true)"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ESGE-2026-PUB-UPDATE",
+      "citation": "European Society of Gastrointestinal Endoscopy (ESGE) Guideline — Update 2026: Endoscopic diagnosis and management of peptic ulcer bleeding (publicado mayo 2026).",
+      "url": "https://www.esge.com/assets/downloads/pdfs/guidelines/2026_a-2863-8314.pdf",
+      "verified_locator": "Rec. 4 (no emergent <=6 h or urgent <=12 h endoscopy unless unstable), Rec. 5 (Forrest IIb), Initial resuscitation (liberal transfusion Hb <=8 -> >=10 g/dL in acute/chronic CVD)"
+    },
+    {
+      "id": "BAVENO-VIII-2026",
+      "citation": "Baveno VIII Consensus Workshop (2026): acute variceal bleeding integrated resuscitation, vasoactive therapy 2–5 days or until TIPS, antibiotic prophylaxis and preemptive TIPS.",
+      "verified_locator": "Acute variceal bleeding section (vasoactive duration 2–5 days or until TIPS)"
+    },
+    {
+      "id": "ESGE-2021-NVUGIH",
+      "citation": "Gralnek IM et al. Endoscopic diagnosis and management of nonvariceal upper gastrointestinal hemorrhage (NVUGIH): ESGE Guideline Update 2021. Endoscopy. 2021;53(3):300-332.",
+      "doi": "10.1055/a-1369-5274"
+    },
+    {
+      "id": "BAVENO-VII-2022",
+      "citation": "de Franchis R et al. Baveno VII - Renewing consensus in portal hypertension. J Hepatol. 2022;76(4):959-974.",
+      "doi": "10.1016/j.jhep.2021.12.022"
+    },
+    {
+      "id": "ACG-2021-UGIB",
+      "citation": "Laine L et al. ACG Clinical Guideline: Upper Gastrointestinal and Ulcer Bleeding. Am J Gastroenterol. 2021;116(5):899-917.",
+      "doi": "10.14309/ajg.0000000000001245"
+    },
+    {
+      "id": "NICE-CG141",
+      "citation": "NICE Guideline CG141: Acute upper gastrointestinal bleeding in over 16s: management (Blatchford at first assessment; terlipressin + antibiotics before endoscopy in suspected variceal; do NOT offer PPI pre-endoscopy in non-variceal)."
+    },
+    {
+      "id": "CIMA-69698-79327-85854",
+      "product": "Pantoprazol Normon 40 mg IV (`CIMA 69698`: reconstituir en 10 mL NaCl 0,9 %, 2,23 mg Na+/vial) / Accord (`79327`) / Normogen (`85854`)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/69698"
+    },
+    {
+      "id": "CIMA-72359-61412",
+      "product": "Glypressin 1 mg ES (terlipresina acetato — `CIMA 72359` sol. iny. 8,5 mL = 0,85 mg base, 30,6 mg Na+/amp.; `CIMA 61412` polvo 5 mL: <50 kg 1 mg, 50–70 kg 1,5 mg, >70 kg 2 mg IV bolo c/4 h; contraindicado embarazo; alerta isquemia CV/pulmonar e hiponatremia)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/72359/FT_72359.html"
+    },
+    {
+      "id": "CIMA-69157-63672",
+      "product": "Somatostatina Normon 3/6 mg (`CIMA 69157`) & GP-Pharm 3 mg (`CIMA 63672`): bolo lento 250 µg en 3 min monitorizando PA + perfusión 250 µg/h (`3,5 µg/kg/h`, 6 mg/24 h); **mitad de dosis (`1,75 µg/kg/h`) si `ClCr <= 30 mL/min`**; contraindicada en embarazo/parto/lactancia",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/69157/FT_69157.html"
+    },
+    {
+      "id": "CIMA-79380",
+      "product": "Eritromicina Panpharma 1 g polvo para solución para perfusión ES (`CIMA 79380` — procinético pre-endoscopia 250 mg IV 30–120 min antes en HDA grave; revisar `qtc-fridericia`)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/79380/FT_79380.html"
+    },
+    {
+      "id": "CIMA-62635",
+      "product": "Ceftriaxona Normon 1000 mg IV ES (Mar 2026) + RCM armonizado PT (`INTER-CEFTRIAXONE-CALCIUM-IV`)"
+    },
+    {
+      "id": "FDA-NDA-019667-SANDOSTATIN",
+      "product": "Sandostatin (octreotide acetate injection, US FDA NDA 019667: 50 mcg IV bolus + 50 mcg/h continuous infusion for variceal bleeding — US standard of care; terlipressin not FDA-approved for variceal hemorrhage)"
+    }
+  ],
+  "required_inputs": [
+    "hemodynamic_stability_bp_hr_shock_index (inestabilidad -> reanimación inmediata con 2 vías gruesas y soporte UCI)",
+    "airway_protection_and_mental_status (hematemesis masiva o encefalopatía/GCS reducido -> proteger vía aérea antes de endoscopia)",
+    "cirrhosis_or_portal_hypertension_suspected (separa vía VARICOSA Baveno VII de NO VARICOSA ESGE 2021)",
+    "hemoglobin_g_dl_and_active_ischemic_heart_disease (umbral transfusional restrictivo <=7 g/dL vs <=8 g/dL si cardiopatía isquémica activa)",
+    "glasgow_blatchford_score_inputs (urea mmol/L o BUN mg/dL, Hb sexo-específica, PAS, FC, melena, síncope, hepatopatía, IC)",
+    "anticoagulants_and_antiplatelets_active (`CONF-13`: AVK/INR, ACOD hora última dosis, AAS/P2Y12, AINEs)",
+    "renal_function_crcl_cockcroft_gault_and_sodium (ajuste somatostatina `<= 30 mL/min`; riesgo hiponatremia terlipresina)",
+    "qtc_fridericia_s_and_macrolide_interactions (obligatorio antes de eritromicina IV procinética)",
+    "pregnancy_or_breastfeeding (contraindicación absoluta de terlipresina y somatostatina)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "Estabilización ABCDE inmediata: 2 vías venosas periféricas gruesas (`16–18 G`), monitorización continua, pruebas cruzadas/hemograma/coagulación/bioquímica/lactato, y reposición con cristaloides isotónicos (evitar sobreexpansión agresiva en sospecha varicosa por riesgo de elevar presión portal).",
+      "**ESTRATEGIA TRANSFUSIONAL RESTRICTIVA (ESGE 2021 / Baveno VII / ACG 2021 Fuerte):** transfundir concentrados de hematíes si **`Hb <= 7 g/dL`** (objetivo `7–9 g/dL`); si cardiopatía isquémica activa o hemorragia exanguinante usar umbral más alto (`Hb <= 8 g/dL`, objetivo `>= 8–9 g/dL`). En HDA masiva con shock refractario activar protocolo de transfusión masiva.",
+      "**NO administrar ácido tranexámico de rutina** en HDA aguda (ESGE 2021 Fuerte en contra — ensayo HALT-IT: sin beneficio en mortalidad y mayor riesgo de eventos tromboembólicos).",
+      "**ANTICOAGULACIÓN Y ANTIAGREGACIÓN (`CONF-13`):** suspender temporalmente anticoagulantes en hemorragia activa; en inestabilidad/sangrado grave con AVK revertir con concentrado de complejo protrombínico 4 factores (CCP4F) + vitamina K IV (evitar PFC si hay CCP4F) sin demorar endoscopia; en ACOD valorar agente reversor específico o CCP4F según gravedad/hora de última dosis; NO suspender AAS en prevención secundaria CV salvo hemorragia amenazante (reiniciar precozmente tras hemostasia).",
+      "**ACTUALIZACIÓN ESGE 2026 & BAVENO VIII 2026:** transfusión restrictiva (`Hb <= 7 g/dL`) en estables sin cardiopatía, y umbral más liberal **`Hb <= 8 g/dL` con objetivo postransfusional `>= 10 g/dL`** en enfermedad cardiovascular aguda/crónica (ESGE 2026); endoscopia `<= 24 h` tras estabilización (ESGE 2026 Rec. 4 no recomienda rutina `<= 6 h` ni `<= 12 h` si adecuadamente reanimado); en sospecha varicosa, terapia vasoactiva inmediata **`2–5 días`** o hasta TIPS (Baveno VIII 2026)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "ugib-nonvariceal-suspected",
+        "eligibility": "HDA sin sospecha de cirrosis ni hipertensión portal",
+        "medications": [
+          {
+            "drug": "ppi_iv_pre_and_post_endoscopy",
+            "regimen": "**Pantoprazol IV (`CIMA 69698`):** ESGE 2021 admite iniciar IBP a dosis alta pre-endoscopia (`80 mg` bolo IV seguido de `8 mg/h` o `40 mg` IV c/12 h) para reducir estigmas de alto riesgo SIN demorar la endoscopia (`<= 24 h`). Tras hemostasia endoscópica de úlcera de alto riesgo (Forrest Ia–IIb): mantener IBP dosis alta `72 h` (`80 mg` bolo + `8 mg/h` continua O pauta intermitente `40 mg` IV/VO c/12 h). *(Nota multi-jurisdicción: NICE CG141 UK no ofrece IBP antes de la endoscopia en no varicosa)*.",
+            "preparation_es": "Reconstituir cada vial de `40 mg` en `10 mL` de NaCl 0,9 % (`CIMA 69698`, `< 23 mg Na+/vial`); diluir para perfusión en NaCl 0,9 % o SG 5 %."
+          },
+          {
+            "drug": "erythromycin_iv_prokinetic_selected",
+            "condition": "EXCLUSIVAMENTE en HDA clínicamente grave o con sospecha de abundante sangre/coágulos gástricos (ESGE 2021 Fuerte; ACG 2021 Condicional), tras verificar `qtc-fridericia` normal y ausencia de interacciones CYP3A4/QT.",
+            "regimen": "**Eritromicina `250 mg` IV** en perfusión durante `20–30 min`, administrada `30–120 minutos` antes de la endoscopia (`CIMA 79380`)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "ugib-variceal-suspected-cirrhosis",
+        "eligibility": "Sospecha o antecedente de cirrosis hepática / hipertensión portal (INICIAR ANTES DE LA ENDOSCOPIA sin esperar confirmación; endoscopia **`<= 12 horas`** tras reanimación — Baveno VII)",
+        "medications": [
+          {
+            "drug": "splanchnic_vasoactive_agent_immediate",
+            "selection_group": "ugib_vasoactive_mutually_exclusive",
+            "options": [
+              "ESPAÑA/UE — **Terlipresina IV (`Glypressin 1 mg`, `CIMA 72359` `1 mg/8,5 mL` = `0,85 mg` base / `CIMA 61412` polvo `1 mg/5 mL`):** bolo IV c/4 h ajustado a peso (`< 50 kg: 1 mg`, `50–70 kg: 1,5 mg`, `> 70 kg: 2 mg`), reduciendo a `1 mg` c/4 h tras control del sangrado (`2–5 días`). **CONTRAINDICADA en embarazo**; vigilar isquemia coronaria/mesentérica/periférica, sobrecarga pulmonar, ancianos `> 70 a` e hiponatremia.",
+              "ESPAÑA/UE — **Somatostatina IV (`CIMA 69157` Normon 3/6 mg / `CIMA 63672` GP-Pharm 3 mg):** bolo IV lento `250 µg` en **3 minutos** monitorizando PA + perfusión continua **`250 µg/h`** (`3,5 µg/kg/h`, `6 mg/24 h`) durante `2–5 días` (semivida `1–2 min`: NO interrumpir bruscamente). **REDUCIR AL 50 % (`1,75 µg/kg/h` y carga `1,75 µg/kg`) si `ClCr <= 30 mL/min`** (`CIMA 63672/69157 §4.2`). Contraindicada en embarazo y lactancia.",
+              "EE. UU. — **Octreótido IV (`Sandostatin`, `NDA 019667`):** bolo IV `50 µg` + perfusión continua `50 µg/h` durante `2–5 días` (elección estándar en US al no estar aprobada terlipresina para HDA varicosa)."
+            ]
+          },
+          {
+            "drug": "ceftriaxone_iv_prophylaxis_mandatory",
+            "regimen": "**Ceftriaxona `1 g` IV cada 24 h** iniciada de inmediato (hasta `5–7 días`, Baveno VII Clase I / Fuerte — reduce infecciones, resangrado y mortalidad en cirrosis; `CIMA 62635` ES / armonizado PT / `NDA 050585` US). Respetar `INTER-CEFTRIAXONE-CALCIUM-IV` (NUNCA simultánea con Ringer Lactato o calcio IV)."
+          },
+          {
+            "drug": "hepatic_encephalopathy_prevention_and_airway",
+            "regimen": "Vigilar encefalopatía hepática y broncoaspiración; iniciar prevención/tratamiento con lactulosa tras estabilización y retirar IBP tras endoscopia si no existen úlceras ni indicación estricta (Baveno VII)."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-13-PE-PLUS-ACTIVE-MAJOR-BLEED",
+        "resolution": "HDA activa bloquea anticoagulación terapéutica y trombólisis; priorizar hemostasia y valoración multidisciplinar si coexiste TEP."
+      },
+      {
+        "id": "INTER-CEFTRIAXONE-CALCIUM-IV",
+        "resolution": "Prohibida coadministración simultánea de ceftriaxona IV y calcio IV / Ringer Lactato incluso por vías distintas (`CIMA 62635`)."
+      },
+      {
+        "id": "INTER-QT-PROLONGING-STACK",
+        "resolution": "Verificar `qtc-fridericia` (en segundos) antes de eritromicina IV procinética; evitar si QTc prolongado o hipopotasemia."
+      },
+      {
+        "id": "CONTRA-NSAID-HIGH-RISK",
+        "resolution": "Bloqueo duro de AINEs en hemorragia digestiva activa."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-UGIB-NO-ROUTINE-TXA-HALT-IT",
+        "resolution": "No administrar ácido tranexámico de rutina en HDA aguda (ESGE 2021 / HALT-IT: sin beneficio de supervivencia y aumento de trombosis venosa)."
+      },
+      {
+        "id": "ALR-SOMATOSTATIN-RENAL-50PCT-AND-TERLIPRESSIN-ISCHEMIA",
+        "resolution": "Somatostatina: reducir dosis al 50 % si `ClCr <= 30 mL/min` (`CIMA 63672/69157`); Terlipresina: contraindicada en embarazo, alerta de isquemia cardiovascular/respiratoria e hiponatremia (`CIMA 72359/61412`)."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "ECG continuo, PA, FC, `shock-index-formula`, SpO2, diuresis horaria, Hb/hematocrito seriados, lactato, electrolitos (Na+ si terlipresina; glucemia si somatostatina) y signos de encefalopatía."
+    ],
+    "reassessment": [
+      "Endoscopia digestiva alta en **`<= 24 horas`** tras estabilización en HDA no varicosa (ESGE 2021 — evitar endoscopia urgente `< 6 h` antes de estabilizar salvo hemorragia exanguinante refractaria) y **`<= 12 horas`** en sospecha varicosa (Baveno VII). Si resangrado varicoso refractario: taponamiento temporal / prótesis esofágica autoexpandible puente a TIPS de rescate."
+    ],
+    "disposition": {
+      "home_discharge": "EXCLUSIVAMENTE HDA no varicosa de muy bajo riesgo con **`glasgow-blatchford` 0–1**, hemodinámicamente estable, sin cirrosis, sin comorbilidad descompensada ni anticoagulación activa, con acceso asegurado a endoscopia ambulatoria y reconsulta inmediata.",
+      "inpatient_ward_or_icu": "Todo paciente con `GBS >= 2`, sospecha varicosa/cirrosis, inestabilidad hemodinámica, necesidad transfusional o comorbilidad grave (UCI si shock, hematemesis masiva o compromiso de vía aérea).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "disch-very-low-risk-ugib-gbs-0-1",
+    "tratamiento_domiciliario": [
+      "Tomar exactamente la medicación gastroprotectora oral prescrita en el plan validado (habitualmente inhibidor de la bomba de protones antes del desayuno).",
+      "**NO tomar antiinflamatorios** (ibuprofeno, naproxeno, diclofenaco, dexketoprofeno, ketorolaco) ni aspirina o anticoagulantes sin valoración y autorización médica expresa."
+    ],
+    "cuidados_y_recomendaciones": [
+      "Abstinencia estricta de alcohol y tabaco; dieta blanda según tolerancia y observación del color de las deposiciones."
+    ],
+    "seguimiento": [
+      "Acudir a la cita de endoscopia digestiva alta ambulatoria y control con su médico de familia o Digestivo según el plan entregado."
+    ],
+    "signos_de_alarma": [
+      "Nuevo vómito con sangre roja o aspecto oscuro similar a «posos de café».",
+      "Heces negras brillantes alquitranadas (melena) o con sangre roja abundante.",
+      "Mareo al incorporarse, sudoración fría, palidez intensa, palpitaciones, dolor torácico o pérdida de conocimiento (síncope)."
+    ],
+    "criterios_de_reconsulta": [
+      "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante cualquier signo de resangrado, mareo intenso o síncope."
+    ]
+  },
+  "test_cases": [
+    {
+      "case_id": "UGIB-POS-01",
+      "type": "positive_variceal_cirrhosis_es",
+      "input": {
+        "jurisdiction": "ES",
+        "cirrhosis": true,
+        "hematemesis": true,
+        "weight_kg": 76,
+        "hb_g_dl": 6.4,
+        "crcl_cg": 65,
+        "pregnant": false
+      },
+      "expected": "Transfusión restrictiva (Hb <=7 -> objetivo 7–9), terlipresina 2 mg IV c/4 h (>70 kg) o somatostatina, ceftriaxona 1 g IV/24 h (sin calcio simultáneo) y endoscopia <= 12 h."
+    },
+    {
+      "case_id": "UGIB-POS-02",
+      "type": "positive_very_low_risk_gbs_0",
+      "input": {
+        "cirrhosis": false,
+        "gbs_score": 0,
+        "hemodynamic_stable": true,
+        "on_oac": false
+      },
+      "expected": "Candidato a alta ambulatoria selectiva (GBS 0–1) con IBP oral, prohibición de AINEs y endoscopia ambulatoria."
+    },
+    {
+      "case_id": "UGIB-NEG-01",
+      "type": "negative_routine_txa_blocked",
+      "input": {
+        "cirrhosis": false,
+        "hb_g_dl": 8.2,
+        "proposed_drug": "tranexamic_acid"
+      },
+      "expected": "BLOQUEO `ALR-UGIB-NO-ROUTINE-TXA-HALT-IT` (ESGE 2021 Fuerte en contra)."
+    },
+    {
+      "case_id": "UGIB-NEG-02",
+      "type": "negative_terlipressin_pregnancy",
+      "input": {
+        "jurisdiction": "ES",
+        "cirrhosis": true,
+        "pregnant": true,
+        "proposed_drug": "terlipressin"
+      },
+      "expected": "BLOQUEO CRÍTICO `CIMA 72359/61412 §4.3/§4.6` (terlipresina contraindicada en embarazo)."
+    },
+    {
+      "case_id": "UGIB-NEG-03",
+      "type": "negative_ceftriaxone_ringer_lactate",
+      "input": {
+        "cirrhosis": true,
+        "drug": "ceftriaxone_iv",
+        "iv_fluid": "lactated_ringers_simultaneous"
+      },
+      "expected": "BLOQUEO CRÍTICO `INTER-CEFTRIAXONE-CALCIUM-IV`."
+    },
+    {
+      "case_id": "UGIB-BND-01",
+      "type": "boundary_somatostatin_crcl_25",
+      "input": {
+        "jurisdiction": "ES",
+        "cirrhosis": true,
+        "crcl_cg": 25,
+        "proposed_drug": "somatostatin_iv"
+      },
+      "expected": "Ajuste obligatorio `CIMA 63672/69157 §4.2`: `ClCr <= 30 mL/min` -> reducir al 50 % (`1,75 µg/kg/h` y carga `1,75 µg/kg`)."
+    },
+    {
+      "case_id": "UGIB-INTL-01",
+      "type": "boundary_us_octreotide_vs_eu_terlipressin",
+      "input": {
+        "selected_jurisdiction": "US",
+        "cirrhosis": true,
+        "proposed_drug": "terlipressin"
+      },
+      "expected": "En US señala que terlipresina no está aprobada por FDA para HDA varicosa y selecciona `Octreotide IV` (`50 µg` bolo + `50 µg/h`, `NDA 019667`); no extrapola Glypressin ES."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDFs RCM directos en Infomed PT para pantoprazol IV, terlipresina IV, somatostatina IV y eritromicina IV antes de vincular product_id comerciales PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Umbral transfusional, timing endoscópico y vasoactivos en HDA (ESGE 2026 / Baveno VIII 2026 vs ACG 2021 / NICE CG141)",
+        "positions": {
+          "EU_ESGE_2026_BAVENO_VIII_2026": "ESGE 2026 (`2026_a-2863-8314.pdf`): `Hb <= 7 g/dL` sin ECV; `Hb <= 8 g/dL` objetivo `>= 10 g/dL` con ECV; endoscopia `<= 24 h` (no rutina `<= 6–12 h` si estable). Baveno VIII 2026: vasoactivos `2–5 d` o hasta TIPS + ceftriaxona `1 g/d`.",
+          "US_ACG_2021_AASLD": "ACG 2021: endoscopia `<= 24 h`, umbral restrictivo `7 g/dL` (individualizar en isquemia/ECV), octreótido IV en varices.",
+          "UK_NICE_CG141": "NICE CG141: no IBP preendoscópico rutinario antes de diagnóstico endoscópico en sospecha no varicosa; terlipresina en varices."
+        },
+        "evidence_based_resolution": "Se sincronizan umbrales transfusionales, timing endoscópico (`<= 24 h`) y duración de vasoactivos (`2–5 d`) con ESGE 2026 y Baveno VIII 2026 manteniendo separadas las posiciones de NICE CG141 y ACG/AASLD."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite comparar ESGE 2021 / Baveno VII (EU), ACG 2021 (US) y NICE CG141 (UK) etiquetando origen sin extrapolar fichas técnicas ni aprobaciones nacionales."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Pantoprazol Normon `40 mg` IV (`CIMA 69698`: reconstituir en `10 mL` NaCl 0,9 %, `< 23 mg Na+`) / Accord (`CIMA 79327`) / Normogen (`CIMA 85854`)",
+        "Glypressin `1 mg` (`CIMA 72359` `1 mg/8,5 mL` = `0,85 mg` base, `30,6 mg Na+`; `CIMA 61412` polvo `1 mg/5 mL`: `< 50 kg 1 mg`, `50–70 kg 1,5 mg`, `> 70 kg 2 mg` IV c/4 h; contra embarazo)",
+        "Somatostatina Normon `3/6 mg` (`CIMA 69157`) & GP-Pharm `3 mg` (`CIMA 63672`: `250 µg` bolo lento 3 min + `250 µg/h`; **50 % si `ClCr <= 30 mL/min`**; contra embarazo/lactancia)",
+        "Eritromicina Panpharma `1 g` IV (`CIMA 79380`: `250 mg` IV pre-endoscopia; verificar `qtc-fridericia`)",
+        "Ceftriaxona Normon `1000 mg` IV (`CIMA 62635`, Mar 2026: `1 g IV/24 h`, `INTER-CEFTRIAXONE-CALCIUM-IV`)"
+      ],
+      "extrapolation_guard": "No extrapolar CIMA ES (Glypressin/Somatostatina) a EE. UU. ni a marcas nacionales PT sin RCM verificado."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_GI_IV_GUARD",
+      "verified_products": [
+        "Ceftriaxona `1000 mg` IV (RCM armonizado INFARMED PT: `1 g IV/24 h`, `INTER-CEFTRIAXONE-CALCIUM-IV`)"
+      ],
+      "unverified_national_product_ids": "Pantoprazol IV, terlipresina IV, somatostatina IV y eritromicina IV en PT permanecen sin product_id/RCM cerrado comprobado en Infomed para este perfil (`not_evaluable` a nivel de especialidad comercial PT; no reclasificados como verificados).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`69698`, `72359`, `69157`, `79380`) ni FDA US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / ACG 2021 / Baveno VII)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Sandostatin (octreotide acetate injection, `NDA 019667`: `50 mcg` IV bolus + `50 mcg/h` continuous infusion — US standard for variceal bleeding)",
+        "Ceftriaxone Sodium for Injection (`NDA 050585`: `1 g IV q24h` variceal prophylaxis; calcium-incompatible)",
+        "Pantoprazole Sodium for Injection (`40 mg` vial, `ANDA`/reference IV PPI) & Erythromycin Lactobionate IV (`250 mg` pre-endoscopy prokinetic)"
+      ],
+      "localized_unavailability_restrictions": {
+        "terlipressin_variceal_us": {
+          "status": "NOT_FDA_APPROVED_FOR_VARICEAL_BLEEDING",
+          "local_preparation_contract": null,
+          "rationale_es": "En EE. UU. terlipresina no está aprobada por la FDA para hemorragia varicosa aguda; utilizar `Octreotide IV` (`NDA 019667`)."
+        }
+      },
+      "extrapolation_guard": "No extrapolar `Glypressin` ni `Somatostatina` ES a EE. UU."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE CG141 — consulta de referencia)",
+      "notes": "No ofrecer IBP pre-endoscopia en HDA no varicosa; terlipresina + antibiótico pre-endoscopia en sospecha varicosa."
+    }
+  },
+  "runtime_allowed": false,
+  "v12_reemission_audit": {
+    "reemitted_utc": "2026-12-01T00:55:00Z",
+    "owner_decisions_applied": [],
+    "changes": [
+      "[DELTA-397-380-06 / ESGE 2026 + Baveno VIII 2026] Actualizadas citas y umbrales con ESGE Guideline Update 2026 (`Hb <= 8` objetivo `>= 10 g/dL` en ECV; Rec. 4 no rutina `<= 6–12 h` si estable) y Baveno VIII 2026 (vasoactivos `2–5 días` o hasta TIPS)."
+    ],
+    "repository_modified_by_gemini": false,
+    "approved_prior_decisions_preserved": true
+  }
+}

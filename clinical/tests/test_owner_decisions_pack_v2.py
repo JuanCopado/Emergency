@@ -36,7 +36,8 @@ class OwnerDecisionsPackV2Tests(unittest.TestCase):
         self.assertIn("autorrevisión", dossiers["self_review_disclosure"].lower())
         report = {row["profile_id"]: row for row in assess_v6()}
         self.assertTrue(all(not row["ready_for_activation"] for row in report.values()))
-        self.assertTrue(any("CAP_ORAL_INTAKE" in blocker for blocker in report["tx-cap-adult"]["material_blockers"]))
+        self.assertFalse(any("CAP_ORAL_INTAKE" in blocker for blocker in report["tx-cap-adult"]["material_blockers"]))  # structural fix in the Claude Code revision v6
+        self.assertIn("INDEPENDENT_HUMAN_CLINICAL_VALIDATION", report["tx-cap-adult"]["material_blockers"])
         self.assertNotIn("PE_RIVAROXABAN_MISSED_DOSE_ABSENT_FROM_DISCHARGE", report["tx-pulmonary-embolism-dvt-adult"]["material_blockers"])
         self.assertFalse(any("PE_AHA_ACC_SUBCATEGORY" in blocker for blocker in report["tx-pulmonary-embolism-dvt-adult"]["material_blockers"]))
 

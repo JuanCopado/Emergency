@@ -163,7 +163,8 @@ def run_install(archive,signature,root,python,publisher,fingerprint):
     probe=subprocess.check_output([str(python),'-I','-B','-c',
         'import sys,sysconfig,json;print(json.dumps([list(sys.version_info[:2]),sysconfig.get_platform()]))'],
         env=environment(),timeout=20,text=True)
-    local.require(json.loads(probe)==[[3,12],'win-amd64'],'Installed Python 3.12 x64 required')
+    observed=json.loads(probe)
+    local.require(observed==[[3,12],'win-amd64'],local.interpreter_mismatch_message(observed[0],observed[1],(3,12),'win-amd64'))
     verifier=prepare_verifier(archive,root,python)
     result=subprocess.run([str(verifier),'-I','-B',str(Path(__file__).with_name('individual_cli.py')),
         'install','--archive',str(archive),'--signature',str(signature),'--root',str(root),

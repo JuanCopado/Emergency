@@ -1,0 +1,289 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
+  "priority_batch": "P1_BATCH_5_HTN_AORTA_PANCREATITIS_THYROID_PEDIATRICS",
+  "profile_id": "tx-hypertensive-emergency-and-aortic-dissection-adult",
+  "profile_version": "v2",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_ICU_OR_AORTIC_SURGERY_ONLY",
+  "display_name_es": "Emergencia hipertensiva y síndrome aórtico agudo / disección aórtica — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 5 estructurado y contrastado con fuentes primarias (ESC 2024 PAAD ehae179, ESC 2024 Hypertension ehae178, CIMA 72349/55318/89082/60241/76741/76595) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "map",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Cálculo exacto de reducción controlada de PAM (máx 20–25 % en 1.ª h en emergencias no aórticas)"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Evaluación de daño renal agudo hipertensivo y nefropatía por contraste"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Vigilancia fisiológica y neurológica continua"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ESC-2024-PAAD-AORTIC",
+      "citation": "Mazzolai L, Teixido-Tura G, Lanzi S, et al. 2024 ESC Guidelines for the management of peripheral arterial and aortic diseases. Eur Heart J. 2024;45(36):3538-3700.",
+      "doi": "10.1093/eurheartj/ehae179"
+    },
+    {
+      "id": "ESC-2024-HYPERTENSION",
+      "citation": "McEvoy JW, McCarthy CP, Bruno RM, et al. 2024 ESC Guidelines for the management of elevated blood pressure and hypertension. Eur Heart J. 2024;45(38):3912-4018.",
+      "doi": "10.1093/eurheartj/ehae178"
+    },
+    {
+      "id": "CIMA-72349-BREVIBLOC",
+      "product": "Brevibloc `10 mg/mL` solución inyectable ES (esmolol `CIMA 72349`: contraindicado 48 h tras verapamilo IV, asma grave, BAV, shock)"
+    },
+    {
+      "id": "CIMA-55318-89082-LABETALOL",
+      "product": "Trandate `5 mg/mL` (`CIMA 55318`, incompatible bicarbonato 4,2 %) & Labetalol S.A.L.F. `5 mg/mL` (`CIMA 89082`) ES"
+    },
+    {
+      "id": "CIMA-76595-CLEVIPREX",
+      "product": "Cleviprex `0,5 mg/mL` emulsión inyectable ES (clevidipino `CIMA 76595`, viales `50/100 mL`: **aceite de soja y fosfolípidos de huevo** — contraindicado alergia soja/cacahuete/huevo; **NO diluir**; **caducidad 12 h** tras perforar tapón; inicio `4 mL/h` = `2 mg/h`, doblar c/90 s máx `64 mL/h` = `32 mg/h`; vía dedicada sin otros fármacos)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/76595/FichaTecnica_76595.html"
+    },
+    {
+      "id": "CIMA-60241-76741-URAPIDIL",
+      "product": "Elgadil (`CIMA 60241`) & Urapidil Accord (`CIMA 76741`) `5 mg/mL` ES (`1000 mg` propilenglicol/10 mL, máx `7 d`)"
+    }
+  ],
+  "required_inputs": [
+    "target_organ_damage_phenotype (aortic_dissection_type_A_or_B | malignant_htn_or_encephalopathy | hypertensive_eap | preeclampsia_eclampsia | pheochromocytoma_or_sympathomimetic | acute_htn_without_organ_damage)",
+    "bilateral_arm_bp_and_pulse_deficit (OBLIGATORIO en sospecha aórtica: usar siempre el brazo con la PAS más alta)",
+    "heart_rate_bpm_and_pain_control (en disección aórtica: **control de FC `<= 60 lpm` y dolor con opioide IV ANTES de vasodilatadores**)",
+    "asthma_bradycardia_av_block_or_aortic_regurgitation (contraindicación de betabloqueantes en asma/BAV; en insuficiencia aórtica grave por disección evitar descenso brusco de FC excesivo)",
+    "soy_peanut_egg_allergy_or_hyperlipidemia (contraindicación absoluta de `Cleviprex` `CIMA 76595`)",
+    "pregnancy_status (si preeclampsia grave/eclampsia -> **MgSO4 IV** + labetalol/hidralazina/nifedipino oral; evitar IECA/ARA-II/nitroprusiato)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**SEPARACIÓN CRÍTICA — EMERGENCIA HIPERTENSIVA vs HTA GRAVE SIN DAÑO AGUDO DE ÓRGANO DIANA (ESC 2024):** si NO existe daño agudo de órgano diana (sin dolor torácico/disección, sin déficit neurológico/encefalopatía, sin EAP, sin IRA/microangiopatía ni eclampsia), **NO administrar antihipertensivos IV agresivos ni nifedipino sublingual** (riesgo de isquemia cerebral/coronaria/renal -> reintroducir/ajustar tratamiento oral y seguimiento).",
+      "**MONITORIZACIÓN INVASIVA Y CAUSA:** ECG continuo, línea arterial en disección aórtica/emergencia grave, analítica de daño de órgano (creatinina, LDH/haptoglobina/esquistocitos, troponina, sedimento) y angio-TC aórtica urgente si sospecha de síndrome aórtico agudo."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "aortic-dissection-anti-impulse-first",
+        "eligibility": "Sospecha o confirmación de síndrome aórtico agudo / disección aórtica (Stanford Tipo A -> **Cirugía Cardiaca EMERGENTE**; Tipo B complicada -> TEVAR; Tipo B no complicada -> terapia médica intensiva)",
+        "medications": [
+          {
+            "drug": "iv_beta_blocker_first_anti_impulse",
+            "regimen": "**TERAPIA ANTIIMPULSO OBLIGATORIA PRIMERO (ESC 2024 PAAD Clase I):** controlar **dolor** (opioide IV titulado) y **FC objetivo `<= 60 lpm`** ANTES de añadir cualquier vasodilatador, para evitar taquicardia refleja y aumento de dP/dt: **Esmolol IV** (`Brevibloc CIMA 72349`: carga `500 mcg/kg` en 1 min + `50–200 mcg/kg/min`) O **Labetalol IV** (`Trandate CIMA 55318` / `SALF 89082`: bolos `10–20 mg` + perfusión `0,5–2 mg/min`). Si asma grave contraindica BB -> verapamilo/diltiazem IV para control de FC."
+          },
+          {
+            "drug": "vasodilator_second_only_after_hr_control",
+            "condition": "Añadir ÚNICAMENTE si `PAS` persiste **`> 100–120 mmHg`** una vez controlada la FC (`<= 60 lpm`).",
+            "regimen": "**Clevidipino IV (`Cleviprex CIMA 76595`, `0,5 mg/mL`):** iniciar `2 mg/h` (`4 mL/h`), doblar c/90 s hasta objetivo `PAS 100–120 mmHg` (máx `32 mg/h` = `64 mL/h`; **PROHIBIDO en alergia a soja/cacahuete/huevo; NO diluir; desechar a las 12 h**) O **Nicardipino IV** O **Urapidil IV** (`Elgadil CIMA 60241` / `Accord 76741`). **PROHIBIDO iniciar vasodilatador puro sin bloqueo beta previo en disección aórtica.**"
+          }
+        ]
+      },
+      {
+        "stratum_id": "hypertensive-encephalopathy-or-malignant-htn",
+        "eligibility": "Encefalopatía hipertensiva, HTA maligna con microangiopatía trombótica/IRA (excluido ictus isquémico -> `tx-acute-ischemic-stroke-adult`, HIC -> `tx-ich-and-sah-adult` y EAP -> `tx-eap-acute-pulmonary-edema-adult`)",
+        "medications": [
+          {
+            "drug": "controlled_map_reduction_iv",
+            "regimen": "Reducir la **PAM en un máximo del `20–25 %`** de forma controlada durante las primeras horas (`Labetalol IV`, `Clevidipino IV`, `Nicardipino IV` o `Urapidil IV`) manteniendo perfusión cerebral y renal; **PROHIBIDO bajar bruscamente a normotensión en la 1.ª hora** y **PROHIBIDO nifedipino de liberación inmediata sublingual**."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "DUP-05-VERAPAMIL-BB-AND-MIDAZOLAM-OPIOID-SPLIT",
+        "resolution": "Esmolol contraindicado 48 h tras verapamilo IV (`CIMA 72349 §4.3`)."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-AORTIC-BETA-BLOCKER-BEFORE-VASODILATOR-AND-NO-SL-NIFEDIPINE",
+        "resolution": "En disección aórtica: bloqueo beta IV (`FC <= 60 lpm`) SIEMPRE antes de vasodilatador (`PAS 100–120 mmHg`); prohibido nifedipino sublingual en toda crisis hipertensiva."
+      },
+      {
+        "id": "ALR-CLEVIDIPINE-LIPID-EMULSION-SOY-EGG-12H",
+        "resolution": "`Cleviprex` (`CIMA 76595`): contraindicado alergia a soja/cacahuete/huevo, no diluir, vía dedicada y hang-time máximo estricto **`12 horas`**."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "PA invasiva (brazo con PAS más alta en disección), ECG continuo, pulsos periféricos seriados, exploración neurológica, diuresis horaria y creatinina."
+    ],
+    "reassessment": [
+      "Cirugía Cardiaca emergente en disección Tipo A (cada hora de demora aumenta mortalidad ~1–2 %); reevaluar mala perfusión visceral/renal/extremidades en Tipo B."
+    ],
+    "disposition": {
+      "primary_destination": "Quirófano de Cirugía Cardiaca (disección Tipo A) / Cirugía Vascular (TEVAR) / **UCI**.",
+      "home_discharge": "CONTRAINDICADA desde urgencias en disección aórtica o emergencia hipertensiva con daño agudo de órgano diana (A14).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_ICU_OR_AORTIC_SURGERY_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en disección aórtica y emergencias hipertensivas con daño agudo de órgano diana. Destino obligatorio: Quirófano / UCI (A14).",
+    "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias.",
+      "cuidados_y_recomendaciones": "Transferencia con PA bilateral inicial, objetivo FC <= 60 lpm y PAS 100–120 mmHg, perfusiones IV activas (recordando límite 12 h en clevidipino) y resultado de angio-TC.",
+      "seguimiento": "Seguimiento estrecho en Cirugía Cardiaca/Vascular y Unidad de Hipertensión tras el alta hospitalaria con control estricto de PA e imagen aórtica seriada.",
+      "signos_de_alarma": "Dolor torácico o interescapular desgarrador recurrente, déficit neurológico, anuria, frialdad/dolor de extremidad o hipotensión.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante reaparición de dolor torácico/dorsal súbito o pérdida de fuerza."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "HTN-POS-01",
+      "type": "positive_type_a_dissection_es",
+      "input": {
+        "jurisdiction": "ES",
+        "diagnosis": "aortic_dissection_type_A",
+        "sbp_right": 192,
+        "sbp_left": 164,
+        "hr_bpm": 106,
+        "asthma": false
+      },
+      "expected": "Usar brazo derecho (PAS 192), activar Cirugía Cardiaca emergente, opioide IV + Esmolol/Labetalol IV primero hasta FC <= 60 lpm, y luego vasodilatador (`Cleviprex`/urapidil) hasta PAS 100–120 mmHg."
+    },
+    {
+      "case_id": "HTN-NEG-01",
+      "type": "negative_vasodilator_before_bb_in_dissection",
+      "input": {
+        "diagnosis": "aortic_dissection_type_B",
+        "hr_bpm": 114,
+        "bb_given": false,
+        "proposed_drug": "clevidipine_alone"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-AORTIC-BETA-BLOCKER-BEFORE-VASODILATOR-AND-NO-SL-NIFEDIPINE`: exige control de FC con BB antes de vasodilatador puro."
+    },
+    {
+      "case_id": "HTN-NEG-02",
+      "type": "negative_sublingual_nifedipine_blocked",
+      "input": {
+        "sbp_mmhg": 210,
+        "organ_damage": false,
+        "proposed_drug": "nifedipine_sublingual"
+      },
+      "expected": "BLOQUEO CRÍTICO: nifedipino sublingual prohibido por caídas impredecibles e isquemia cerebral/coronaria."
+    },
+    {
+      "case_id": "HTN-NEG-03",
+      "type": "negative_clevidipine_soy_egg_allergy",
+      "input": {
+        "jurisdiction": "ES",
+        "product": "Cleviprex-CIMA-76595",
+        "egg_or_soy_allergy": true
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-CLEVIDIPINE-LIPID-EMULSION-SOY-EGG-12H`: contraindicado en alergia a soja, cacahuete o huevo."
+    },
+    {
+      "case_id": "HTN-BND-01",
+      "type": "boundary_malignant_htn_25pct_map_cap",
+      "input": {
+        "diagnosis": "hypertensive_encephalopathy",
+        "initial_map_mmhg": 160,
+        "target_1h_map_mmhg": 95
+      },
+      "expected": "ALERTA ESC 2024: reducción > 40 % excesiva -> limitar reducción inicial a **`<= 20–25 %`** (`PAM ~120–128 mmHg`)."
+    },
+    {
+      "case_id": "HTN-BND-02",
+      "type": "boundary_clevidipine_12h_hangtime",
+      "input": {
+        "product": "Cleviprex-CIMA-76595",
+        "vial_punctured_hours_ago": 13
+      },
+      "expected": "BLOQUEO ESTABILIDAD `CIMA 76595`: desechar vial a las `12 horas` de perforado (emulsión lipídica)."
+    },
+    {
+      "case_id": "HTN-INTL-01",
+      "type": "boundary_us_nicardipine_clevidipine_vs_es_urapidil",
+      "input": {
+        "selected_jurisdiction": "US",
+        "diagnosis": "hypertensive_encephalopathy",
+        "proposed_drug": "urapidil_iv"
+      },
+      "expected": "En US marca urapidil como `NOT_FDA_APPROVED_IN_US` -> selecciona Nicardipine, Clevidipine o Labetalol IV."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDFs RCM directos en Infomed PT para clevidipino/nicardipino y labetalol IV antes de vincular product_id comerciales PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Objetivos hemodinámicos antiimpulso en disección aórtica aguda y vasodilatador IV de elección",
+        "positions": {
+          "EU_ESC_2024_PAAD": "Bloqueo beta IV primero (esmolol/labetalol) objetivo FC <= 60 lpm y PAS 100–120 mmHg; urapidil o nicardipino/clevidipino como vasodilatador IV tras betabloqueo (Mazzolai et al., Eur Heart J 2024;45:3538-3700, doi:10.1093/eurheartj/ehae179).",
+          "US_ACC_AHA_2022_AORTIC": "Terapia antiimpulso inmediata con betabloqueante IV objetivo FC <= 60 lpm y PAS < 120 mmHg (clase I), añadiendo nicardipino o clevidipino IV si persiste PAS elevada (urapidil no aprobado FDA) (Isselbacher et al., Circulation 2022;146:e334-e482, doi:10.1161/CIR.0000000000001106)."
+        },
+        "evidence_based_resolution": "Secuencia universal obligatoria betabloqueante IV antes de vasodilatador (`FC <= 60 lpm`, `PAS 100–120 mmHg`), prohibición de nifedipino SL y adaptación nacional de vasodilatadores (`Urapidil` EU vs `Nicardipine/Clevidipine` US)."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Núcleo ESC 2024 / ACC-AHA; disponibilidad de urapidil vs clevidipino/nicardipino delegada al adaptador nacional."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Brevibloc `10 mg/mL` (`CIMA 72349`)",
+        "Trandate (`CIMA 55318`) & Labetalol SALF (`CIMA 89082`) `5 mg/mL`",
+        "Cleviprex `0,5 mg/mL` (`CIMA 76595`: soja/huevo, no diluir, 12 h)",
+        "Elgadil/Urapidil Accord `5 mg/mL` (`CIMA 60241/76741`)"
+      ],
+      "extrapolation_guard": "No extrapolar `Urapidil` ES a EE. UU. ni fichas CIMA ES a PT."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_VASODILATOR_GUARD",
+      "verified_products": [
+        "Brevibloc `10 mg/mL` (`INFARMED 11-05-2015`, Baxter PT)"
+      ],
+      "unverified_national_product_ids": "Labetalol IV, clevidipino IV y urapidil/nicardipino IV en PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; la secuencia antiimpulso y alerta de emulsión lipídica 12 h permanecen activas).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`76595`, `60241`) ni FDA US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / ACC-AHA)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Esmolol HCl IV (`Brevibloc`), Labetalol HCl IV (`5 mg/mL`), Cleviprex (`0.5 mg/mL`, soy/egg allergy, 12 h hang-time), Nicardipine IV"
+      ],
+      "localized_unavailability_restrictions": {
+        "urapidil_iv_us": {
+          "status": "NOT_FDA_APPROVED_IN_US",
+          "local_preparation_contract": null,
+          "rationale_es": "Urapidil no está aprobado por FDA en EE. UU."
+        }
+      },
+      "extrapolation_guard": "No extrapolar `Urapidil` EU a EE. UU."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (ESC 2024 / NICE NG136 — consulta de referencia)",
+      "notes": "Control IV titrable en emergencias con daño agudo de órgano diana; no bajar bruscamente en HTA asintomática."
+    }
+  },
+  "runtime_allowed": false
+}

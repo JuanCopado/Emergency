@@ -63,12 +63,14 @@
     "therapy:browser-check": "node scripts/check-therapeutic-review.mjs",
     "fast:browser-check": "node scripts/check-fast-v144.mjs",
     "fast:scores-browser-check": "node scripts/check-fast-scores-v145.mjs",
+    "i18n:languages-browser-check": "node scripts/check-languages-v146.mjs",
     "a-gaps:browser-check": "node scripts/check-a-gaps-v144.mjs",
     "tests:browser-check": "node scripts/check-tests-v144.mjs",
     "discharge:browser-check": "node scripts/check-discharge-v144.mjs",
     "pretherapy:browser-check": "node scripts/picomatch-mitigation.mjs --check",
     "prefast:browser-check": "node scripts/picomatch-mitigation.mjs --check",
     "prefast:scores-browser-check": "node scripts/picomatch-mitigation.mjs --check",
+    "prei18n:languages-browser-check": "node scripts/picomatch-mitigation.mjs --check",
     "prea-gaps:browser-check": "node scripts/picomatch-mitigation.mjs --check",
     "pretests:browser-check": "node scripts/picomatch-mitigation.mjs --check",
     "predischarge:browser-check": "node scripts/picomatch-mitigation.mjs --check",
@@ -128,7 +130,7 @@
     "postcss-selector-parser": "6.1.5",
     "serialize-javascript": "7.1.3",
     "workbox-build": {
-      "glob": "14.0.2"
+      "glob": "14.0.6"
     },
     "glob": {
       "minimatch": "11.0.9"

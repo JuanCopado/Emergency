@@ -195,6 +195,7 @@
     "weight": "Patient weight",
     "weightRequired": "Required for weight-based doses. Without it only the formula is shown.",
     "weightNotNeeded": "Not needed for this fixed-dose unit.",
+    "weightFromEpisode": "Taken from the current episode; check it against this patient.",
     "direction": "Calculation",
     "forward": "Dose → mL/h",
     "reverse": "mL/h → dose",

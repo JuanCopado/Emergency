@@ -200,6 +200,7 @@
     "weight": "Peso do doente",
     "weightRequired": "Necessário para doses por peso. Sem ele apenas é mostrada a fórmula.",
     "weightNotNeeded": "Não é necessário para esta unidade de dose fixa.",
+    "weightFromEpisode": "Obtido do episódio atual; confirme-o com este doente.",
     "direction": "Cálculo",
     "forward": "Dose → mL/h",
     "reverse": "mL/h → dose",

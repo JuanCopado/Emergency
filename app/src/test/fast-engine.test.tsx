@@ -64,6 +64,8 @@ describe('FAST direct engine response', () => {
     expect(screen.getByTestId('fast-engine-blocked').textContent).toContain('FLOW_DIAGNOSIS_REQUIRED');
     expect(screen.queryByTestId('fast-engine-proposal')).toBeNull();
     expect(screen.queryByTestId('fast-engine-continue')).toBeNull();
+    // The age, weight and allergies read from the text are not lost when the engine refuses: the note opens with them, without a proposal.
+    expect((screen.getByTestId('fast-engine-open-note') as HTMLAnchorElement).getAttribute('href')).toBe('/clinical-note?tab=plan');
   });
 
   it('shows no proposal when the service cannot be reached', async () => {

@@ -11,6 +11,7 @@ import { defaultPreparation, drugs, getDrug } from '../data';
 import { DOSE_UNITS, type AmountUnit, type DoseUnit, type Drug, type Preparation } from '../data/schema';
 import { formatCanonicalNumber, parseDecimal } from '../lib/format';
 import { parsePatientWeight } from '../lib/patientWeight';
+import { useEpisodeWeight } from '../clinical-note/draft';
 import {
   buildTitrationTable,
   computeBolus,
@@ -57,7 +58,12 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   const [customAmount, setCustomAmount] = useState('');
   const [customAmountUnit, setCustomAmountUnit] = useState<AmountUnit>(drug.doseUnit.startsWith('units') ? 'units' : 'mg');
   const [customVolume, setCustomVolume] = useState('');
-  const [weight, setWeight] = useState(params.get('weight') ?? '');
+  // Weight already written in the current episode pre-fills an empty field (never over a handed-over or typed weight);
+  // it stays editable, is shown as taken from the episode, and typing drops that mark.
+  const episodeWeight = useEpisodeWeight();
+  const [weightFromEpisode, setWeightFromEpisode] = useState(() => !embedded && !params.get('weight') && episodeWeight !== null);
+  const [weight, setWeightValue] = useState(params.get('weight') ?? (!embedded && episodeWeight ? episodeWeight : ''));
+  const setWeight = (value: string) => { setWeightFromEpisode(false); setWeightValue(value); };
   const [direction, setDirection] = useState<Direction>('forward');
   const [dose, setDose] = useState(params.get('dose') ?? initialDose(drug));
   const [doseUnit, setDoseUnit] = useState<DoseUnit>(drug.doseUnit);
@@ -115,6 +121,8 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   const weightError = weight && weightNum === null ? t('calc.errors.weight') : null;
   const weightKg = weightNum !== null && !weightError ? weightNum : null;
   const needsWeight = isWeightBasedUnit(effectiveDoseUnit);
+  let weightHint = needsWeight ? t('calc.weightRequired') : t('calc.weightNotNeeded');
+  if (weightFromEpisode) weightHint = t('calc.weightFromEpisode');
 
   const doseNum = parseDecimal(dose);
   const doseError = dose && (doseNum === null || doseNum <= 0) ? t('calc.errors.dose') : null;
@@ -314,7 +322,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
             onChange={setWeight}
             suffix="kg"
             error={weightError}
-            hint={needsWeight ? t('calc.weightRequired') : t('calc.weightNotNeeded')}
+            hint={weightHint}
             testId="calc-weight"
             placeholder="70"
             large

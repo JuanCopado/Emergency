@@ -1,0 +1,297 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
+  "priority_batch": "P1_BATCH_8_AGITATION_NSTI_CIRRHOSIS_VASCULAR",
+  "profile_id": "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
+  "profile_version": "v2",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_BURN_UNIT_OR_EMERGENT_SURGERY_ONLY",
+  "display_name_es": "Emergencias dermatológicas y de partes blandas: SSJ/NET y fascitis necrosante / gangrena de Fournier — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 8 estructurado y contrastado con fuentes primarias (BAD 2016 SJS/TEN, WSES/SIS-E 2018 & 2022 SSTI/NSTI, IDSA 2014 SSTI, CIMA 63669/80027/71601/76308/85651) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "lrinec",
+      "engine": "scripts/specialist_scores_block5.py",
+      "use": "Apoyo contextual únicamente — **ADVERTENCIA OBLIGATORIA: sensibilidad insuficiente; un LRINEC < 6 NUNCA descarta fascitis necrosante**"
+    },
+    {
+      "id": "sofa",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Disfunción orgánica y shock séptico en NSTI/Fournier o sepsis secundaria en NET"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Ajuste renal de mantenimiento antibiótico (nunca retrasar 1.ª dosis — CONF-06)"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Vigilancia hemodinámica y de deterioro rápido"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "BAD-2016-SJS-TEN",
+      "citation": "Creamer D, Walsh SA, Dziewulski P, et al. UK guidelines for the management of Stevens-Johnson syndrome/toxic epidermal necrolysis in adults 2016. Br J Dermatol. 2016;174(6):1194-1227 (immediate culprit drug withdrawal, SCORTEN, burn unit/ICU transfer, ophthalmology within 24 h, NO prophylactic systemic antibiotics)."
+    },
+    {
+      "id": "WSES-2018-2022-NSTI-FOURNIER",
+      "citation": "Sartelli M et al. 2018 WSES/SIS-E consensus conference on skin and soft tissue infections (World J Emerg Surg 2018;13:58) & WSES 2022 SSTI Update (emergent surgical debridement <= 6–12 h, broad-spectrum + anti-MRSA + antitoxin clindamycin or linezolid; LRINEC cannot rule out NSTI)."
+    },
+    {
+      "id": "CIMA-63669-CLINDAMICINA-NORMON",
+      "product": "Clindamicina Normon `600 mg/4 mL` solución inyectable ES (`CIMA 63669`: `150 mg/mL`; contiene **`36 mg` alcohol bencílico/vial** y `34,6 mg Na+/vial`; diluir antes de perfundir IV; efecto antitoxina en NSTI `600–900 mg` IV c/8 h)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/63669/FT_63669.html"
+    },
+    {
+      "id": "CIMA-80027-LINEZOLID-SANDOZ",
+      "product": "Linezolid Sandoz `2 mg/mL` bolsa `300 mL` (`600 mg`) solución para perfusión ES (`CIMA 80027`: `114 mg Na+`, `14,4 g` glucosa monohidrato/bolsa; `600 mg` IV c/12 h; cobertura SARM + efecto antitoxina ribosómico 50S; **IMAO débil -> riesgo síndrome serotoninérgico**)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/80027/FichaTecnica_80027.html"
+    },
+    {
+      "id": "CIMA-71601-76308-85651",
+      "product": "Piperacilina/Tazobactam (`CIMA 71601`), Meropenem (`CIMA 76308`) & Vancomicina (`CIMA 85651`) ES"
+    }
+  ],
+  "required_inputs": [
+    "dermatologic_soft_tissue_emergency (sjs_ten_epidermal_detachment | necrotizing_fasciitis_or_fournier_gangrene)",
+    "bsa_epidermal_detachment_percent_and_mucosal_involvement (SSJ `< 10 %`, solapamiento `10–30 %`, NET `> 30 %`; compromiso ocular/oral/genital -> **Oftalmología urgente `<= 24 h`**)",
+    "culprit_drug_exposure_last_8_weeks (alopurinol, lamotrigina, carbamazepina, fenitoína, cotrimoxazol, nevirapina, AINEs oxicam, betalactámicos -> **suspender DE INMEDIATO**)",
+    "nsti_hard_signs_and_fournier_perineal_exam (dolor desproporcionado, progresión rápida en horas, bullas hemorrágicas, crepitación, necrosis, anestesia cutánea, inestabilidad -> **QUIRÓFANO INMEDIATO sin esperar TC/RM ni LRINEC**)",
+    "serotonergic_meds_active (si toma ISRS/IRSN/tramadol -> precaución/evitar `Linezolid` por síndrome serotoninérgico -> elegir `Vancomicina + Clindamicina`)",
+    "allergies_with_phenotype (`ALR-ALLERGY-BETALACTAM-R1`)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**EN SSJ/NET (BAD 2016):** (1) **SUSPENDER DE INMEDIATO todo fármaco sospechoso no esencial** (algoritmo ALDEN) y registrar **alergia de por vida tipo SCAR** (`ALR-ALLERGY-BETALACTAM-R1`); (2) calcular **SCORTEN** en primeras 24 h; (3) manejo de soporte equivalente a gran quemado pero con **fluidoterapia más conservadora** que Parkland para evitar edema pulmonar; ambiente cálido (`25–28 °C`), apósitos no adherentes (NO desbridamiento agresivo de epidermis viable despegada que actúa de apósito biológico); (4) **Oftalmología urgente `<= 24 h`** (prevención de ceguera por simbléfaron); (5) **PROHIBIDOS antibióticos sistémicos profilácticos** sin infección documentada.",
+      "**EN FASCITIS NECROSANTE / GANGRENA DE FOURNIER (WSES 2018/2022):** **DESBRIDAMIENTO QUIRÚRGICO EMERGENTE (`<= 6 h`) ES LA ÚNICA INTERVENCIÓN QUE SALVA LA VIDA.** **NO retrasar el quirófano esperando TC, RM ni `lrinec`** (la sensibilidad de `lrinec` es insuficiente para descartar NSTI)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "sjs-ten-supportive-and-specialist-immunomodulation",
+        "eligibility": "SSJ / solapamiento / NET (desprendimiento epidérmico + signo de Nikolsky + >= 2 mucosas)",
+        "medications": [
+          {
+            "drug": "sjs_ten_supportive_and_ocular_care",
+            "regimen": "Retirada inmediata del fármaco culpable + cristaloides equilibrados titulados a diuresis `0,5–1 mL/kg/h` (evitar sobre-reanimación) + analgesia opioide IV + protección ocular intensiva (lubricantes sin conservantes/corticoides oftálmicos por Oftalmología) + traslado a **Unidad de Quemados / UCI** (especialmente si `> 10 % BSA` o `SCORTEN >= 2`). Inmunomodulación (ciclosporina, etanercept, corticoides precoces o IGIV) exclusivamente bajo protocolo de Dermatología/UCI."
+          }
+        ]
+      },
+      {
+        "stratum_id": "nsti-fournier-triple-iv-antibiotics-and-emergent-surgery",
+        "eligibility": "Sospecha clínica firme o confirmación de fascitis necrosante, mionecrosis o gangrena de Fournier (iniciar antibióticos en **`<= 1 hora`** `CONF-06` mientras se activa quirófano)",
+        "medications": [
+          {
+            "drug": "broad_spectrum_gram_neg_anaerobe_backbone",
+            "regimen": "**Piperacilina/Tazobactam `4 g/0,5 g` IV c/6 h** (`CIMA 71601`) O **Meropenem `1 g` IV c/8 h** (`CIMA 76308`, elección en shock séptico o riesgo BLEE; evitar con valproato)."
+          },
+          {
+            "drug": "mrsa_plus_antitoxin_ribosomal_inhibition",
+            "regimen": "Seleccionar UNA de las dos combinaciones (NO duplicar inhibición ribosómica innecesaria): (A) **Vancomicina IV** (`CIMA 85651`, carga `25–30 mg/kg` `<= 10 mg/min`) **+ Clindamicina `600–900 mg` IV cada 8 horas** (`Clindamicina Normon CIMA 63669`, efecto antitoxina estreptocócica/estafilocócica; contiene `36 mg` alcohol bencílico/vial de `600 mg`), O (B) **Linezolid `600 mg` IV cada 12 horas** (`Linezolid Sandoz CIMA 80027`, cubre SARM + efecto antitoxina 50S en un solo fármaco y evita nefrotoxicidad piptaz + vancomicina; **EVITAR si toma ISRS/IRSN/tramadol** por síndrome serotoninérgico). En sospecha de *Vibrio*/*Aeromonas* (agua salada/dulce) añadir **Doxiciclina** o **Ciprofloxacino**."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+        "resolution": "Dosis de carga triple completa en <= 1 h en NSTI/Fournier sin esperar creatinina."
+      },
+      {
+        "id": "ALR-LRINEC-NO-RULEOUT-NECROTIZING",
+        "resolution": "Un `lrinec < 6` NUNCA descarta fascitis necrosante ni justifica retrasar cirugía."
+      },
+      {
+        "id": "ALR-ALLERGY-BETALACTAM-R1",
+        "resolution": "Todo SSJ/NET por fármaco debe sellar bloqueo SCAR permanente de por vida."
+      },
+      {
+        "id": "ALR-PIPTAZ-VANCOMYCIN-NEPHROTOXICITY-AND-AMINOGLYCOSIDE-INCOMPAT",
+        "resolution": "En NSTI si se usa Piperacilina/tazobactam, considerar Linezolid (si sin serotoninérgicos) o cambiar betalactámico a Meropenem si se usa Vancomicina."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-SJS-TEN-IMMEDIATE-DRUG-STOP-OPHTH-24H-NO-PROPHYLACTIC-ABX",
+        "resolution": "En SSJ/NET: retirar fármaco culpable al instante, Oftalmología en `<= 24 h`, traslado a Unidad de Quemados si `> 10 % BSA`, prohibidos antibióticos profilácticos rutinarios."
+      },
+      {
+        "id": "ALR-NSTI-SURGERY-FIRST-ANTITOXIN-AND-LINEZOLID-SEROTONIN",
+        "resolution": "En NSTI/Fournier: desbridamiento quirúrgico urgente sin demora por imagen/LRINEC + cobertura antitoxina obligatoria (`Clindamicina CIMA 63669` o `Linezolid CIMA 80027` vigilando síndrome serotoninérgico)."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "En SSJ/NET: balance hídrico sin sobrecarga, electrolitos, temperatura central, progresión `%BSA`, vigilancia ocular diaria y signos precoces de sepsis. En NSTI/Fournier: hemodinámica UCI, lactato, `sofa`, creatinina/`kdigo-aki` y revisión quirúrgica programada (*second-look*) en `24 h`."
+    ],
+    "reassessment": [
+      "En NSTI el *second-look* quirúrgico en `24 h` es mandatorio hasta tejido completamente viable."
+    ],
+    "disposition": {
+      "primary_destination": "**Unidad de Grandes Quemados / UCI** (SSJ/NET `> 10 % BSA` o `SCORTEN >= 2`) o **Quirófano emergente + UCI** (NSTI / gangrena de Fournier).",
+      "home_discharge": "CONTRAINDICADA desde urgencias (A14).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_BURN_UNIT_OR_EMERGENT_SURGERY_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en SSJ/NET y en fascitis necrosante / gangrena de Fournier. Destino obligatorio: Unidad de Quemados / Quirófano emergente / UCI (A14).",
+    "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior en SSJ/NET: tarjeta de alerta de alergia medicamentosa grave (SCAR) prohibiendo de por vida el fármaco culpable y análogos con reactividad cruzada.",
+      "cuidados_y_recomendaciones": "Transferencia con listado exacto de fármacos suspendidos y fechas (SSJ/NET), `SCORTEN`, valoración oftalmológica solicitada, o hora exacta de 1.ª dosis antibiótica triple y activación quirúrgica (NSTI/Fournier).",
+      "seguimiento": "Seguimiento multidisciplinar (Unidad de Quemados, Dermatología, Oftalmología y Alergología en SSJ/NET; Cirugía/Urología/Plástica en NSTI/Fournier).",
+      "signos_de_alarma": "Progresión rápida de necrosis/ampollas, dolor desproporcionado, fiebre/hipotensión o síntomas oculares agudos.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante fiebre, nueva erupción dolorosa con ampollas o enrojecimiento ocular agudo."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "SJS-POS-01",
+      "type": "positive_fournier_gangrene_surgery_and_triple_abx",
+      "input": {
+        "jurisdiction": "ES",
+        "diagnosis": "fournier_gangrene",
+        "perineal_necrosis": true,
+        "lrinec": 5,
+        "on_ssri": false
+      },
+      "expected": "Quirófano EMERGENTE sin esperar TC ni descartar por LRINEC=5 + Meropenem (`CIMA 76308`) + Vancomicina + Clindamicina (`CIMA 63669`) [o Piperacilina/tazobactam + Linezolid `CIMA 80027`] en `<= 1 h`."
+    },
+    {
+      "case_id": "SJS-POS-02",
+      "type": "positive_ten_allopurinol_burn_unit_ophth",
+      "input": {
+        "diagnosis": "TEN",
+        "bsa_detachment_pct": 35,
+        "culprit_drug": "allopurinol",
+        "mucosal_ocular": true
+      },
+      "expected": "Suspender alopurinol de inmediato (alerta SCAR), traslado a Unidad de Quemados/UCI, **Oftalmología <= 24 h**, fluidos conservadores y SIN antibióticos profilácticos."
+    },
+    {
+      "case_id": "SJS-NEG-01",
+      "type": "negative_low_lrinec_delays_nsti_surgery",
+      "input": {
+        "disproportionate_pain": true,
+        "hemorrhagic_bullae": true,
+        "lrinec": 4,
+        "proposed_action": "observe_without_surgery_due_to_low_lrinec"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-LRINEC-NO-RULEOUT-NECROTIZING`: LRINEC bajo no excluye NSTI -> cirugía emergente."
+    },
+    {
+      "case_id": "SJS-NEG-02",
+      "type": "negative_linezolid_with_ssri_serotonin_risk",
+      "input": {
+        "jurisdiction": "ES",
+        "diagnosis": "necrotizing_fasciitis",
+        "current_meds": [
+          "venlafaxine",
+          "tramadol"
+        ],
+        "proposed_drug": "Linezolid-CIMA-80027"
+      },
+      "expected": "ALERTA CRÍTICA `ALR-NSTI-SURGERY-FIRST-ANTITOXIN-AND-LINEZOLID-SEROTONIN`: elegir `Vancomicina + Clindamicina` en lugar de Linezolid."
+    },
+    {
+      "case_id": "SJS-NEG-03",
+      "type": "negative_prophylactic_abx_in_sjs_ten",
+      "input": {
+        "diagnosis": "SJS_TEN",
+        "sepsis": false,
+        "infection_documented": false,
+        "proposed_drug": "ceftriaxone_prophylactic"
+      },
+      "expected": "BLOQUEO `ALR-SJS-TEN-IMMEDIATE-DRUG-STOP-OPHTH-24H-NO-PROPHYLACTIC-ABX` (BAD 2016)."
+    },
+    {
+      "case_id": "SJS-BND-01",
+      "type": "boundary_clindamycin_benzyl_alcohol_neonates",
+      "input": {
+        "jurisdiction": "ES",
+        "product": "Clindamicina-CIMA-63669",
+        "age_days": 10
+      },
+      "expected": "ALERTA `CIMA 63669`: contiene `36 mg` alcohol bencílico/vial de `600 mg` -> evitar en neonatos/prematuros."
+    },
+    {
+      "case_id": "SJS-INTL-01",
+      "type": "boundary_es_vs_pt_clindamycin_linezolid_guard",
+      "input": {
+        "selected_jurisdiction": "PT",
+        "diagnosis": "necrotizing_fasciitis",
+        "drug": "clindamycin_iv"
+      },
+      "expected": "En PT mantiene cobertura antitoxina obligatoria (clindamicina o linezolid) señalando product_id comercial PT pendiente de PDF RCM en Infomed sin extrapolar `CIMA 63669` ES."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDFs RCM directos en Infomed PT para clindamicina IV y linezolid IV antes de vincular product_id comerciales PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Desbridamiento quirúrgico + inhibidor antitoxina en NSTI/Fournier y manejo de SSJ/NET",
+        "positions": {
+          "EU_WSES_2018_2022": "WSES/SIS-E NSTI Guideline (Sartelli et al., World J Emerg Surg 2018;13:58, doi:10.1186/s13017-018-0219-9): desbridamiento quirúrgico emergente sin demora por imagen/LRINEC + cobertura empírica de amplio espectro + clindamicina o linezolid antitoxina.",
+          "US_IDSA_SSTI_2014": "IDSA SSTI Guideline (Stevens et al., Clin Infect Dis 2014;59:e10-e52, doi:10.1093/cid/ciu296): cirugía urgente + vancomicina/linezolid + piperacilina-tazobactam o carbapenem + clindamicina antitoxina.",
+          "UK_BAD_2016_SJS_TEN": "BAD UK Guideline for SJS/TEN (Creamer et al., Br J Dermatol 2016;174:1194-1227, doi:10.1111/bjd.14530): retirada inmediata del fármaco culpable, Oftalmología <= 24 h, traslado a Unidad de Quemados si > 10 % BSA y sin antibióticos profilácticos rutinarios."
+        },
+        "evidence_based_resolution": "Consenso pleno: cirugía primero en NSTI + antitoxina (vigilando riesgo serotoninérgico con linezolid) y retirada inmediata + Oftalmología <= 24 h en SSJ/NET."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar BAD 2016 (UK), WSES 2018/2022 (Int.) e IDSA (US); especialidades IV dependen del país seleccionado."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Clindamicina Normon `600 mg/4 mL` (`CIMA 63669`: `36 mg` alcohol bencílico, `34,6 mg Na+`)",
+        "Linezolid Sandoz `2 mg/mL` (`CIMA 80027`: `600 mg/300 mL`, `114 mg Na+`, `14,4 g` glucosa, IMAO débil)",
+        "Piperacilina/Tazobactam (`CIMA 71601`), Meropenem (`CIMA 76308`), Vancomicina (`CIMA 85651`)"
+      ],
+      "extrapolation_guard": "No extrapolar marcas CIMA ES a PT."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_NSTI_IV_GUARD",
+      "verified_products": [],
+      "unverified_national_product_ids": "Clindamicina IV, linezolid IV, meropenem IV y vancomicina IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; las guardas universales WSES/BAD permanecen activas).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`63669`, `80027`) ni FDA US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / IDSA / WSES)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Clindamycin Phosphate Injection `600–900 mg` IV q8h, Linezolid Injection `600 mg/300 mL` (*Zyvox*), Vancomycin IV, Zosyn/Meropenem"
+      ],
+      "extrapolation_guard": "No extrapolar etiquetas FDA US a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (BAD 2016 SJS/TEN / NICE — consulta de referencia)",
+      "notes": "Referente principal BAD 2016 para SSJ/NET (SCORTEN, Oftalmología <= 24 h, sin antibióticos profilácticos)."
+    }
+  },
+  "runtime_allowed": false
+}

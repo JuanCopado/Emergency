@@ -11,10 +11,10 @@
   "profiles": [
     {
       "profile_id": "tx-sepsis-septic-shock-adult",
-      "file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v1.json",
-      "sha256": "abcf3d0648e88e83b103799aab2e3b338e9668b48b2683dc37e6aaf4c99e90a7",
-      "bytes": 20479,
-      "profile_version_declared": "v1",
+      "file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v4.json",
+      "sha256": "9effde7dc0454c524c9ac385f7f2881fd4c3f42a5388062f4d64eb3cfc22bd14",
+      "bytes": 27250,
+      "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -30,14 +30,15 @@
         "shock-index-formula",
         "sofa",
         "sofa-2"
-      ]
+      ],
+      "gemini_v13_reissue": true
     },
     {
       "profile_id": "tx-acute-ischemic-stroke-adult",
-      "file": "profile_admission_ready_tx_acute_ischemic_stroke_adult_v1.json",
-      "sha256": "b1e899fd3931c8464d7aaf1f0c138cc00e3a5d71ac9400903fa581436d543259",
-      "bytes": 18828,
-      "profile_version_declared": "v1",
+      "file": "profile_admission_ready_tx_acute_ischemic_stroke_adult_v2.json",
+      "sha256": "0a6165864299bc3d096984d8a3e74d64278fdf022e95ec0f8306e35257f009c0",
+      "bytes": 19115,
+      "profile_version_declared": "v2",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -52,10 +53,10 @@
     },
     {
       "profile_id": "tx-status-epilepticus-adult-pediatric",
-      "file": "profile_admission_ready_tx_status_epilepticus_adult_pediatric_v1.json",
-      "sha256": "6fa2315d9505a5f663333c89b8c84a9ee100f399e4698645baafb8f4f97a34c5",
-      "bytes": 20984,
-      "profile_version_declared": "v1",
+      "file": "profile_admission_ready_tx_status_epilepticus_adult_pediatric_v4.json",
+      "sha256": "9e123dd5b73f0b26eba213d431273fcc418db205efad78192508ddf9a1e009d0",
+      "bytes": 29856,
+      "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -67,7 +68,9 @@
         "news2",
         "pews",
         "qtc-fridericia"
-      ]
+      ],
+      "gemini_v12_reissue": true,
+      "gemini_v15_reissue": true
     },
     {
       "profile_id": "tx-acute-bacterial-meningitis-adult",

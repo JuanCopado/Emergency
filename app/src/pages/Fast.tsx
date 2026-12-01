@@ -291,6 +291,7 @@ function EngineResult({ response, c, therapyCopy, locale, query }: { response: T
       {(flow.alerts?.length ?? 0) > 0 && (<div><p className="font-semibold">{c.engineAlerts}</p><FlowAlertList alerts={flow.alerts ?? []} c={therapyCopy} /></div>)}
       <p className="text-xs text-muted">{c.engineTesting}</p>
       {!response.blocked && <Link to="/clinical-note?tab=plan" onClick={() => { const read = resolveFast(query); setCaseHandoff(buildNoteHandoff(query, { ageYears: read.ageYears, ageMonths: read.ageMonths, weightKg: read.weightKg, allergens: read.allergyMentions, ambiguities: read.ambiguities, negated: read.negated })); }} className="inline-flex min-h-[44px] items-center underline" data-testid="fast-engine-continue">{c.engineContinue}</Link>}
+      {response.blocked && <Link to="/clinical-note?tab=plan" onClick={() => { const read = resolveFast(query); setCaseHandoff(buildNoteHandoff(query, { ageYears: read.ageYears, ageMonths: read.ageMonths, weightKg: read.weightKg, allergens: read.allergyMentions, ambiguities: read.ambiguities, negated: read.negated })); }} className="inline-flex min-h-[44px] items-center underline" data-testid="fast-engine-open-note">{c.engineOpenNote}</Link>}
     </div>
   );
 }

@@ -1,0 +1,9 @@
+{
+  "name": "emergency-quality-tools",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Locked CI-only tools (jscpd). Not part of the application.",
+  "devDependencies": {
+    "jscpd": "4.0.5"
+  }
+}

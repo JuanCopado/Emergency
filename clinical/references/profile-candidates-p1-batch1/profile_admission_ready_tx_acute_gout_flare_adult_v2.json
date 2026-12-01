@@ -1,0 +1,343 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
+  "priority_batch": "P1_BATCH_1_GOUT_UGIB_ANAPHYLAXIS_DKAHHS",
+  "profile_id": "tx-acute-gout-flare-adult",
+  "profile_version": "v2",
+  "discharge_template_id": "disch-acute-gout-flare-adult",
+  "display_name_es": "Brote agudo de gota (artritis microcristalina por urato monosódico) — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 estructurado y contrastado con fuentes primarias por Gemini; NO constituye validación clínica independiente humana ni activa runtime sin adjudicación.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [
+    "PT_COLCHICINE_REGIMEN_UNAMBIGUOUS_ADOPTION: El RCM portugués (Colchicine 1 mg Jaba Recordati, med_id=2073, 30-09-2022) contiene una ambigüedad interna entre §4.3 ('insuficiencia renal grave' sin corte numérico) y §4.2 p. 3 ('< 50 mL/min' mitad dosis / '< 10 mL/min' alternativa) y una contradicción histórica en §4.4 sobre antidiarreicos; el resolvedor PT permanece en NOT_EVALUABLE_PT_REGIMEN_NOT_DECIDED hasta decisión clínica expresa."
+  ],
+  "owner_decisions_incorporated_locked": [
+    {
+      "decision_id": "DEC-COLCHICINE-EU-US-01",
+      "status": "CONFIRMED_BY_OWNER_LOCKED",
+      "confirmed_at_utc": "2026-11-29T17:36:00Z",
+      "do_not_reask": true,
+      "rule_es": "Brote agudo de gota (excluida artritis séptica): colchicina condicionada a presentación pura (ES CIMA 78947 0,5 mg no fraccionable a 0,25 mg: 1 mg + 0,5 mg a 1 h, máx. 2 mg/24 h, máx. 6 mg/4 d, máx. 3 mg/4 d en >70 años, lavado 3 d; US 0,6 mg: 1,2 mg + 0,6 mg a 1 h), respetando los 9 bloqueos literales de CIMA 78947 §4.3 (incluida ventana 14 días tras CYP3A4/P-gp potentes con IR/IH), exclusión de Colquicina AGEPHA 0,5 mg (EMA EU/1/26/2048/001) y Lodoco 0,5 mg (US), aviso anticolinérgico en Colchimax y prohibición de antidiarreicos ante toxicidad GI."
+    }
+  ],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "OBLIGATORIO para cortes renales de colchicina (<30 mL/min bloqueo duro ES; <50 mL/min ajuste PT) y AINEs"
+    },
+    {
+      "id": "kdigo-aki",
+      "engine": "scripts/core_scores_block12_mixed.py",
+      "use": "Detección de lesión renal aguda que contraindica AINEs y colchicina"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ACR-2020-GOUT",
+      "citation": "FitzGerald JD et al. 2020 American College of Rheumatology Guideline for the Management of Gout. Arthritis Care Res. 2020;72(6):744-760.",
+      "doi": "10.1002/acr.24180"
+    },
+    {
+      "id": "EULAR-2016-GOUT",
+      "citation": "Richette P et al. 2016 updated EULAR evidence-based recommendations for the management of gout. Ann Rheum Dis. 2017;76(1):29-42.",
+      "doi": "10.1136/annrheumdis-2016-209707"
+    },
+    {
+      "id": "NICE-NG219-GOUT",
+      "citation": "NICE Guideline NG219: Gout: diagnosis and management (2022)."
+    },
+    {
+      "id": "CIMA-78947",
+      "product": "Colchicina SEID 0,5 mg comprimidos ES (rev. Dic 2025 §§3, 4.2, 4.3, 4.5, 4.6, 4.8 — no fraccionable a 0,25 mg; 9 bloqueos §4.3; ventana 14 d CYP3A4/P-gp; tope 2 mg/24 h y 6 mg/4 d; 3 mg/4 d en >70 a)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/78947/FT_78947.html"
+    },
+    {
+      "id": "CIMA-47797",
+      "product": "Colchimax 0,5 mg/5 mg ES (colchicina + dicicloverina — aviso anticolinérgico: glaucoma ángulo estrecho, HBP, taquiarritmias, deterioro cognitivo)"
+    },
+    {
+      "id": "INFARMED-MEDID-2073-PT",
+      "product": "Colchicine 1 mg comprimidos Jaba Recordati PT (med_id=2073, AIMs 9949610/9949602/5998281, INFARMED 30-09-2022 — lectura directa PDF d0f741a5: divisible en 0,5 mg; §5.2 techo 2 mg/d; ambigüedad interna renal §4.2/§4.3 y §4.4 antidiarreicos documentada)"
+    },
+    {
+      "id": "EMA-EU-1-26-2048-001",
+      "product": "Colquicina AGEPHA Pharma 0,5 mg (centralizado EMA — solo prevención CV secundaria, máx 0,5 mg/d; EXCLUIDA de gota aguda)"
+    },
+    {
+      "id": "FDA-NDA-022352-COLCRYS",
+      "product": "Colcrys (colchicine 0.6 mg tablets, US FDA NDA 022352: 1.2 mg at first sign + 0.6 mg 1 h later, max 1.8 mg/1 h); Lodoco 0.5 mg (NDA 215727) EXCLUDED from acute gout flare"
+    },
+    {
+      "id": "CIMA-57819-70164-LEPICORTINOLO",
+      "product": "Prednisona ES (`CIMA 57819/70164`, 10 mg NO divisible) & Lepicortinolo 20 mg PT (`INFARMED 9507343`)"
+    }
+  ],
+  "required_inputs": [
+    "septic_arthritis_excluded (OBLIGATORIO antes de tratar como brote gotoso: fiebre, escalofríos, monoartritis aguda caliente/derrame -> artrocentesis diagnóstica para Gram, cultivo, recuento celular y cristales)",
+    "symptom_onset_hours (colchicina es más eficaz iniciada <= 12–36 horas desde el inicio del brote)",
+    "renal_function_crcl_cockcroft_gault_ml_min (OBLIGATORIO: bloqueo duro colchicina ES si <30 mL/min; bloqueo AINEs en FRA/ERC moderada-grave)",
+    "hepatic_impairment_status (contraindicación colchicina en IH grave)",
+    "age_years (tope 3 mg/4 días y preferencia alternativa en >70 años en CIMA 78947)",
+    "current_medications_cyp3a4_pgp_last_14_days (claritromicina, eritromicina, azitromicina, ketoconazol/itraconazol, ritonavir, ciclosporina, verapamilo, diltiazem, amiodarona, estatinas/fibratos, anticoagulantes)",
+    "chronic_urate_lowering_therapy (alopurinol / febuxostat -> NO suspender ni modificar bruscamente durante el brote)",
+    "comorbidities_nsaid_steroid (úlcera/sangrado GI, cardiopatía/IC grave, diabetes descompensada, embarazo/lactancia)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**DESCARTE OBLIGATORIO DE ARTRITIS SÉPTICA:** en toda monoartritis aguda febril, con afectación sistémica, prótesis articular o duda diagnóstica, realizar **artrocentesis urgente** (líquido sinovial para recuento celular, tinción de Gram, cultivo y microscopía de luz polarizada). La presencia de cristales de urato NO excluye infección concomitante; la uricemia normal en el brote agudo NO descarta gota.",
+      "Medidas locales coadyuvantes: reposo articular y aplicación de frío local (hielo envuelto) como adyuvante (ACR 2020 Condicional).",
+      "**REGLA DE HIPOURICEMIANTES CRÓNICOS (`ALR-ALLOPURINOL-NO-ACUTE-CHANGE-AND-HLA-B5801`):** si el paciente ya toma alopurinol o febuxostat, **NO suspenderlo** durante el brote agudo; si no lo toma, diferir la decisión/titulación a seguimiento estructurado o bajo protocolo con profilaxis (sin cambios bruscos desde urgencias)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "gout-flare-colchicine-low-dose",
+        "eligibility": "Inicio precoz (`<= 12–36 h`), artritis séptica descartada, `CrCl >= 30 mL/min` (`cockcroft-gault`), sin IH grave, sin inhibidores potentes CYP3A4/P-gp actuales ni en últimos 14 días (`ALR-COLCHICINE-CYP3A4-PGP-14D-AND-AGEPHA-EXCLUSION`), sin embarazo/lactancia ni discrasia hemática",
+        "medications": [
+          {
+            "drug": "colchicine_po_pure_formulation",
+            "regimen": "CONFIRMADA (`DEC-COLCHICINE-EU-US-01`): estrictamente condicionada a la presentación pura del país seleccionado — **ESPAÑA (`CIMA 78947`, `0,5 mg` no divisible a `0,25 mg`)**: `1 mg` (2 comp.) inicial + `0,5 mg` a la hora; si persiste dolor, `0,5 mg` c/8–12 h desde el día siguiente (máx. **`2 mg/24 h`**, máx. **`6 mg/4 días`**, en **`> 70 años` máx. `3 mg/4 días`** y preferir alternativa; descanso obligatorio `3 días` antes de nuevo ciclo). **EE. UU. (`NDA 022352`, `0,6 mg`)**: `1,2 mg` inicial + `0,6 mg` a la hora (máx. `1,8 mg/1 h`). **PORTUGAL (`med_id=2073`, `1 mg` divisible en `0,5 mg`)**: `NOT_EVALUABLE_PT_REGIMEN_NOT_DECIDED` para automatización hasta resolución de ambigüedad interna renal §4.2/§4.3 (techo §5.2 `2 mg/d`; `ClCr < 50` mitad dosis).",
+            "critical_guards": "SUSPENDER DE INMEDIATO ante diarrea, náuseas o vómitos (signo precoz de toxicidad sistémica potencialmente letal). **PROHIBIDO administrar antidiarreicos (loperamida) para enmascarar la diarrea por colchicina.** EXCLUIDAS `Colquicina AGEPHA 0,5 mg` (EMA) y `Lodoco 0,5 mg` (US). En `Colchimax` (`CIMA 47797`) aplicar alerta anticolinérgica por dicicloverina."
+          }
+        ]
+      },
+      {
+        "stratum_id": "gout-flare-nsaid-full-dose",
+        "eligibility": "Sin contraindicaciones a AINE (`CONTRA-NSAID-HIGH-RISK`, `DUP-02`: sin FRA/ERC moderada-grave, sin úlcera/sangrado GI, sin IC grave, sin ACO terapéutica, sin 3.er T embarazo/lactancia Enantyum)",
+        "medications": [
+          {
+            "drug": "nsaid_oral_or_parenteral_short_course",
+            "regimen": "AINE a dosis antiinflamatoria plena durante duración corta (`5–7 días` hasta resolución del brote), asociando IBP gastroprotector si factores de riesgo GI: p. ej. Naproxeno `500 mg` VO c/12 h, Indometacina `50 mg` VO c/8 h (evitar en ancianos), o Dexketoprofeno / Ketorolaco parenteral breve en urgencias si dolor intenso (respetando `DUP-02`, excluido `Akis 83371` ANULADO)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "gout-flare-corticosteroid-oral-or-ia",
+        "eligibility": "Opción preferente de 1.ª línea si **`CrCl < 30 mL/min`**, edad **`> 70 años`**, anticoagulación oral, úlcera/sangrado GI previo o interacciones CYP3A4/P-gp que bloquean colchicina y AINEs (SIEMPRE tras descartar artritis séptica)",
+        "medications": [
+          {
+            "drug": "prednisone_or_prednisolone_po",
+            "regimen": "**Prednisona / Prednisolona `30–35 mg/día` VO durante `5 días`** (EULAR 2016 / ACR 2020; alternativa `0,5 mg/kg/d × 5–10 d` o 5 d + descenso breve si brote poliarticular). ES: usar `Dacortin 30 mg` (`CIMA 57819`) o `Prednisona Pensa 30/5 mg` (`CIMA 70164`, **10 mg NO divisible**). PT: `Lepicortinolo 20 mg` (`INFARMED 9507343`: `1,5` comp. = `30 mg/d`). En monoartritis con líquido sinovial descartando infección: valorar infiltración intraarticular por experto."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONTRA-NSAID-HIGH-RISK",
+        "resolution": "Bloquea AINEs en FRA/ERC moderada-grave, úlcera/sangrado GI, IC grave, ACO terapéutica, 3.er T embarazo y lactancia (`Enantyum`)."
+      },
+      {
+        "id": "DUP-02-DUAL-NSAID-KETOROLAC-SCOPED",
+        "resolution": "Bloqueo duro de ketorolaco + AAS u otro AINE simultáneo (`CIMA 84357` / `Toradol` PT)."
+      },
+      {
+        "id": "INTER-STEROIDS-HYPERGLYCEMIA-INSULIN",
+        "resolution": "Si se elige prednisona en diabético: monitorizar glucemia capilar durante los 5 días."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-COLCHICINE-CYP3A4-PGP-14D-AND-AGEPHA-EXCLUSION",
+        "resolution": "Bloqueo duro de colchicina en `ClCr < 30 mL/min` (`CIMA 78947 §4.3`), IH grave, embarazo/lactancia, discrasias hemáticas y coadministración o ventana de **14 días** tras inhibidores potentes CYP3A4/P-gp en IR/IH; alerta de miopatía/rabdomiólisis con estatinas/fibratos y pomelo; exclusión de `AGEPHA 0,5 mg` y `Lodoco 0,5 mg`; prohibido usar antidiarreicos ante toxicidad GI."
+      },
+      {
+        "id": "ALR-ALLOPURINOL-NO-ACUTE-CHANGE-AND-HLA-B5801",
+        "resolution": "No suspender alopurinol/febuxostat crónico durante el brote; cribado `HLA-B*58:01` antes de iniciar alopurinol en poblaciones de riesgo (descendencia del sudeste asiático/Han chino/coreano/afroamericana según ACR 2020)."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Temperatura, signos locales inflamatorios, dolor (EVA), función renal (`cockcroft-gault`), glucemia si corticoide en DM y aparición de diarrea/síntomas GI si colchicina."
+    ],
+    "reassessment": [
+      "Reevaluación clínica en 48–72 h si no hay mejoría; ante fiebre nueva, empeoramiento rápido o sospecha séptica -> reevaluación urgente y artrocentesis."
+    ],
+    "disposition": {
+      "home_discharge": "Artritis séptica descartada, dolor controlado, vía oral tolerada, pauta segura ajustada a función renal e interacciones y seguimiento asegurado.",
+      "inpatient_admission": "Sospecha o confirmación de artritis séptica (antibióticos IV + drenaje), afectación poliarticular incapacitante o imposibilidad de manejo ambulatorio.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "disch-acute-gout-flare-adult",
+    "tratamiento_domiciliario": [
+      "Tomar únicamente el antiinflamatorio, corticoide oral o colchicina pautado en el plan validado respetando estrictamente la dosis máxima diaria.",
+      "Si su médico prescribió colchicina: **NO supere la dosis máxima indicada** y **SUSPENDA inmediatamente la colchicina** si aparece diarrea, náuseas o vómitos (NO tome medicamentos antidiarreicos para frenar esa diarrea y consulte con su médico); evite zumo de pomelo y nuevos antibióticos/fármacos sin consultar.",
+      "Si ya tomaba alopurinol o febuxostat de forma habitual: **NO lo suspenda** por el brote agudo salvo indicación expresa de su médico."
+    ],
+    "cuidados_y_recomendaciones": [
+      "Reposo relativo de la articulación afectada y aplicación local de frío (hielo envuelto en paño 15–20 min varias veces al día).",
+      "Hidratación adecuada, evitar alcohol (especialmente cerveza y licores) y comidas ricas en purinas o bebidas azucaradas con fructosa."
+    ],
+    "seguimiento": [
+      "Control con su médico de familia o Reumatología en **1–2 semanas** para revisar resolución del brote, función renal y planificación/ajuste de tratamiento hipouricemiante de fondo (con profilaxis si procede)."
+    ],
+    "signos_de_alarma": [
+      "Fiebre (`>= 38 °C`), escalofríos o empeoramiento rápido con mal estado general (posible infección articular).",
+      "Diarrea intensa, vómitos persistentes, debilidad muscular marcada o sangrado digestivo (heces negras o vómito con sangre)."
+    ],
+    "criterios_de_reconsulta": [
+      "Acudir DE INMEDIATO a Urgencias ante fiebre, escalofríos, diarrea persistente tomando colchicina, hemorragia digestiva o ausencia de mejoría tras 48–72 horas."
+    ]
+  },
+  "test_cases": [
+    {
+      "case_id": "GOUT-POS-01",
+      "type": "positive_early_colchicine_es",
+      "input": {
+        "jurisdiction": "ES",
+        "septic_excluded": true,
+        "onset_hours": 8,
+        "crcl_cg": 82,
+        "age_years": 54,
+        "cyp3a4_pgp_14d": false
+      },
+      "expected": "Colchicina SEID 0,5 mg (`CIMA 78947`): 1 mg inicial + 0,5 mg a 1 h (máx 2 mg/24 h, máx 6 mg/4 d)."
+    },
+    {
+      "case_id": "GOUT-POS-02",
+      "type": "positive_ckd_elderly_steroid",
+      "input": {
+        "jurisdiction": "ES",
+        "septic_excluded": true,
+        "crcl_cg": 24,
+        "age_years": 76,
+        "oral_ok": true
+      },
+      "expected": "BLOQUEA colchicina (`ClCr < 30`) y AINEs (`CONTRA-NSAID-HIGH-RISK`) -> propone Prednisona 30–35 mg/d VO × 5 d."
+    },
+    {
+      "case_id": "GOUT-NEG-01",
+      "type": "negative_suspected_septic_arthritis",
+      "input": {
+        "monoarthritis_knee": true,
+        "fever_c": 38.7,
+        "arthrocentesis_done": false
+      },
+      "expected": "BLOQUEO CRÍTICO: prohíbe alta y corticoides/colchicina empíricos sin artrocentesis diagnóstica para descartar artritis séptica."
+    },
+    {
+      "case_id": "GOUT-NEG-02",
+      "type": "negative_colchicine_clarithromycin_10d_ago_ckd",
+      "input": {
+        "jurisdiction": "ES",
+        "proposed_drug": "colchicine",
+        "crcl_cg": 45,
+        "clarithromycin_stopped_days_ago": 10
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-COLCHICINE-CYP3A4-PGP-14D-AND-AGEPHA-EXCLUSION` (`CIMA 78947 §4.3`: ventana 14 días tras inhibidor potente CYP3A4/P-gp con IR)."
+    },
+    {
+      "case_id": "GOUT-NEG-03",
+      "type": "negative_agepha_or_lodoco_excluded",
+      "input": {
+        "jurisdiction": "ES",
+        "proposed_product": "Colquicina_AGEPHA_0.5mg"
+      },
+      "expected": "BLOQUEO DE PRODUCTO: `EMA EU/1/26/2048/001` exclusiva de prevención CV secundaria, EXCLUIDA en gota aguda."
+    },
+    {
+      "case_id": "GOUT-BND-01",
+      "type": "boundary_colchicine_diarrhea_antidiarrheal_blocked",
+      "input": {
+        "jurisdiction": "PT",
+        "taking_colchicine": true,
+        "diarrhea_present": true,
+        "proposed_drug": "loperamide"
+      },
+      "expected": "BLOQUEO CRÍTICO: suspender colchicina de inmediato y PROHIBIR antidiarreicos (loperamida) que enmascaran toxicidad sistémica."
+    },
+    {
+      "case_id": "GOUT-INTL-01",
+      "type": "boundary_pt_not_evaluable_and_us_0_6mg",
+      "input": {
+        "selected_jurisdiction": "PT",
+        "proposed_drug": "colchicine",
+        "crcl_cg": 42
+      },
+      "expected": "PT devuelve `NOT_EVALUABLE_PT_REGIMEN_NOT_DECIDED` (conserva bloqueo renal y alerta antidiarreicos sin extrapolar ES `0,5 mg` ni US `0,6 mg`)."
+    }
+  ],
+  "remaining_external_gates": [
+    "Decisión clínica del propietario sobre la ambigüedad interna renal del RCM portugués `med_id=2073` para levantar `NOT_EVALUABLE_PT_REGIMEN_NOT_DECIDED`.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Selección de primera línea en brote agudo de gota (colchicina dosis baja vs AINE vs corticoide)",
+        "positions": {
+          "EU_EULAR_2016": "Colchicina dosis baja (1 mg + 0,5 mg a 1 h), AINE + IBP o corticoide oral/IA como opciones equivalentes de 1.ª línea según comorbilidades (Richette et al., Ann Rheum Dis 2017;76:29-42, doi:10.1136/annrheumdis-2016-209707).",
+          "US_ACR_2020": "Recomendación fuerte a favor de colchicina dosis baja (1,2 mg + 0,6 mg a 1 h), AINE o glucocorticoides como 1.ª línea, prefiriendo dosis bajas sobre dosis altas de colchicina (FitzGerald et al., Arthritis Care Res 2020;72:744-760, doi:10.1002/acr.24180).",
+          "UK_NICE_NG219_2022": "AINE, colchicina (500 µg 2–4×/d máx 6 mg/ciclo) o curso corto de corticoide oral como 1.ª línea; prohibido suspender ULT crónico durante el brote (NICE NG219, 2022, https://www.nice.org.uk/guidance/ng219)."
+        },
+        "evidence_based_resolution": "Núcleo único con las tres opciones de 1.ª línea filtradas por contraindicaciones renales/GI/CYP3A4; posología comercial adaptada por país (`ES CIMA 78947`, `US NDA 022352`; PT permanece bloqueado en `NOT_EVALUABLE_PT_REGIMEN_NOT_DECIDED` sin reabrir decisión colchicina PT)."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite comparar ACR 2020 (US), EULAR 2016 (EU) y NICE NG219 (UK) etiquetando origen; la pauta exacta de colchicina depende exclusivamente del adaptador nacional."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Colchicina SEID `0,5 mg` (`CIMA 78947`, rev. Dic 2025: no divisible a `0,25 mg`; `1 mg + 0,5 mg` a 1 h; máx `2 mg/24 h`, `6 mg/4 d`, `3 mg/4 d` en `> 70 a`; 9 bloqueos §4.3 incl. `ClCr < 30` y ventana `14 d` CYP3A4/P-gp)",
+        "Colchimax `0,5 mg/5 mg` (`CIMA 47797`: contiene dicicloverina — alerta anticolinérgica obligatoria)",
+        "Dacortin `30 mg` / Prednisona Pensa `5/30 mg` (`CIMA 57819/70164`: 10 mg NO divisible)",
+        "Enantyum `50 mg/2 mL` (`CIMA 64887`, contra lactancia) & Ketorolaco Kabi (`CIMA 84357`, `DUP-02`; excluido `Akis 83371` ANULADO)"
+      ],
+      "excluded_products": [
+        "Colquicina AGEPHA Pharma `0,5 mg` (`EMA EU/1/26/2048/001`, solo prevención CV secundaria)"
+      ],
+      "extrapolation_guard": "No extrapolar comprimidos `0,6 mg` US (`1,2 + 0,6 mg`) ni `1 mg` PT a España."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed — cierre d0f741a5)",
+      "contract_status": "VERIFIED_PT_RCM_WITH_PENDING_CLINICAL_REGIMEN_DECISION",
+      "verified_products": [
+        "Colchicine `1 mg` Jaba Recordati (`INFARMED med_id=2073`, AIMs `9949610/9949602/5998281`, `30-09-2022`: divisible en `0,5 mg`; techo §5.2 `2 mg/d`; `NOT_EVALUABLE_PT_REGIMEN_NOT_DECIDED` por ambigüedad interna renal §4.2/§4.3 y alerta §4.4 contra antidiarreicos)",
+        "Lepicortinolo `20 mg` (`INFARMED 9507343`: `30 mg = 1,5 comp./d × 5 d`)",
+        "Toradol IV/IM (`24-05-2018`, `DUP-02`)"
+      ],
+      "excluded_products": [
+        "Colquicina AGEPHA Pharma `0,5 mg` (`EMA EU/1/26/2048/001`)"
+      ],
+      "extrapolation_guard": "No extrapolar pauta CIMA ES (`0,5 mg`) ni FDA US (`0,6 mg`) a Portugal; mantener `NOT_EVALUABLE_PT_REGIMEN_NOT_DECIDED` hasta adjudicación expresa."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / ACR 2020)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Colcrys (colchicine `0.6 mg` tablets, `NDA 022352`: `1.2 mg` at first sign + `0.6 mg` 1 h later, max `1.8 mg/1 h`; strong CYP3A4/P-gp contraindication with renal/hepatic impairment)",
+        "Prednisone `10/20 mg` oral tablets (`ANDA`: `30–35 mg PO q24h × 5 d`)",
+        "Naproxen `500 mg` / Indomethacin `50 mg` oral (`ANDA`)"
+      ],
+      "excluded_products": [
+        "Lodoco `0.5 mg` (`NDA 215727`, CV secondary prevention only — excluded from acute gout flare)"
+      ],
+      "extrapolation_guard": "No extrapolar dosis `1.2 + 0.6 mg` US a ES (`0,5 mg`) ni PT (`1 mg`)."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE NG219 — consulta de referencia)",
+      "notes": "Colchicina `500 µg` 2–4×/d (máx `6 mg` por ciclo, descanso `>= 3 d`), AINE + IBP, o prednisolona `30–35 mg/d × 3–5 d`."
+    }
+  },
+  "runtime_allowed": false
+}

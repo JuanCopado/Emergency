@@ -1,0 +1,15 @@
+# Python quality rules that replace the Sonar Python checks that can be reproduced with a free, permanent tool.
+# Existing findings are classified in security/quality-baseline.json; any new finding fails the gate.
+target-version = "py312"
+line-length = 200
+extend-exclude = ["**/node_modules", "knowledge-graph/generated", "clinical/tests", "security/tests", "tools/interop-local/test_*.py"]
+
+[lint]
+# E9 syntax errors, F pyflakes (unused/undefined), B bugbear (likely bugs), S bandit (security), C901 complexity, PLE pylint errors.
+select = ["E9", "F", "B", "S", "C901", "PLE", "RUF100"]
+# assert is expected in tests only, and tests are excluded above.
+ignore = ["S101"]
+
+[lint.mccabe]
+# Sonar's cognitive-complexity threshold is 15; McCabe is the closest free measure.
+max-complexity = 15

@@ -1,0 +1,2373 @@
+{
+  "schema": "emergency.unified-non-duplicated-alerts-catalog-51-profiles.pr157.v1",
+  "generated_utc": "2026-11-30T22:25:00Z",
+  "pr_reference": "PR157 (Master Consolidation — P0 + P1 Batches 1 to 10)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "new_rule_activations_authorized": false,
+  "last_checked_modified": false,
+  "deduplication_audit": {
+    "total_unique_alert_and_rule_ids": 144,
+    "p0_baseline_rule_and_alert_ids": 57,
+    "p1_batches_1_to_10_new_alert_ids": 87,
+    "duplicate_id_collisions": 0,
+    "alerts_referenced_across_multiple_profiles": 43
+  },
+  "alerts": [
+    {
+      "alert_id": "A07_WEIGHT_AGE_SEPARATION",
+      "origin_tier": "P0",
+      "category": "acceptance_guards",
+      "rule_es": "Bloquear cualquier cálculo mg/kg si falta `weight_kg` confirmado; jamás sustituir edad por peso.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-pediatric-croup"
+      ],
+      "referenced_by_profiles": [
+        "tx-pediatric-croup",
+        "tx-anaphylaxis-adult-pediatric",
+        "tx-status-epilepticus-adult-pediatric",
+        "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis",
+        "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric",
+        "tx-pediatric-critical-status-epilepticus-dka-and-intussusception"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-ACTILYSE-PE-WEIGHT-AND-ANGIOEDEMA",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "Tope `1,5 mg/kg` si `< 65 kg` y vigilancia de angioedema durante 24 h (`CIMA 59494`).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-pulmonary-embolism-dvt-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-pulmonary-embolism-dvt-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-ADRENALINE-SULFITE-AND-WRONG-ROUTE",
+      "origin_tier": "P0",
+      "category": "medication_contraindications_and_alerts",
+      "rule_es": "Ampollas 1 mg/mL contienen sulfitos E-222/E-223 (CIMA 35403/68552/89175); nunca administrar 1 mg/mL en bolo IV directo; no confundir adrenalina nebulizada con adrenalina IM de anafilaxia.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-pediatric-croup"
+      ],
+      "referenced_by_profiles": [
+        "tx-pediatric-croup",
+        "tx-anaphylaxis-adult-pediatric"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-ALLERGY-BETALACTAM-R1",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "SCAR previo -> bloqueo duro; anafilaxia previa a betalactámico -> contraindicación en CIMA 62880/62635/65346; R1 distinto en reacción leve no-SCAR requiere valoración contextual; etiqueta inespecífica -> `not_evaluable`.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-cap-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-cap-adult",
+        "tx-ssti-cellulitis-abscess-adult",
+        "tx-acute-bacterial-meningitis-adult",
+        "tx-sepsis-septic-shock-adult",
+        "tx-acute-pancreatitis-and-cholangitis-adult",
+        "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
+        "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-ALLERGY-GENTAMICIN-METALYSE-ONLY",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "Aplica EXCLUSIVAMENTE a Metalyse (ES+PT EMA 21/07/2026); Actilyse ES (Abr 2026) y Actilyse PT (Infomed 24-06-2026) verificados con 0 menciones a gentamicina.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-stemi-acute-phase-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-stemi-acute-phase-adult",
+        "tx-acute-ischemic-stroke-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-AMIODARONE-D5W-CENTRAL-DEHP-PGP",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "`Trangorex 54723`: solo SG 5 %, vía central si > 2 mg/mL, evitar DEHP, 60 mg alcohol bencílico/ampolla, inhibición P-gp/CYP2C9.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-atrial-fibrillation-rvr-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-atrial-fibrillation-rvr-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-CEFOTAXIME-RAPID-CVC-ARRHYTHMIA",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "Inyección IV lenta 3–5 min o perfusión 20–60 min; arritmias fatales notificadas por inyección rápida en CVC; ~50,6 mg Na+/g (CIMA 57720/65346).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-cap-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-cap-adult",
+        "tx-acute-bacterial-meningitis-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-COPD-HYPEROXIA-CO2-NARCOSIS",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "SpO2 > 92 % bajo O2 suplementario en EPOC dispara alerta de reducir FiO2 para prevenir acidosis hipercápnica.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-copd-exacerbation-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-copd-exacerbation-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-COTRIMOXAZOLE-RENAL-SULFA-HYPERK",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "`Septrin` (`CIMA 48671`): contraindicado alergia sulfamidas; `CrCl 15–30 mL/min` mitad de dosis; `< 15 mL/min` evitar; vigilar hiperpotasemia y elevación falsa de creatinina.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-ssti-cellulitis-abscess-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-ssti-cellulitis-abscess-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-DEXAMETHASONE-LIVE-VACCINE-INFECTION",
+      "origin_tier": "P0",
+      "category": "medication_contraindications_and_alerts",
+      "rule_es": "CIMA 36225/57036 §4.3: precaución en infecciones sistémicas sin cobertura, varicela/sarampión activo reciente, estrongiloidiasis y vacunas de virus vivos.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-pediatric-croup"
+      ],
+      "referenced_by_profiles": [
+        "tx-pediatric-croup"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-DOAC-VTE-WRONG-AF-REDUCTION",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "Prohibido aplicar la reducción de apixabán de FA (`2,5 mg c/12 h`) en TEP/TVP agudo; rivaroxabán `15/20 mg` obligatorio con comida.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-pulmonary-embolism-dvt-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-pulmonary-embolism-dvt-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-DOXYCYCLINE-PREG-RETINOIDS-ESOPHAGUS",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "Contraindicada en embarazo, lactancia, <8 años, retinoides orales/isotretinoína y metoxiflurano; erguido >=1 h tras ingesta con agua y comida (CIMA 50404/46406).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-cap-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-cap-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-EAP-FURO-RATE-RENAL",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "Furosemida IV `<= 4 mg/min` (`<= 2,5 mg/min` si `Cr > 5 mg/dL`, `CIMA 69097`); producto revocado `CIMA 82722` excluido.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-eap-acute-pulmonary-edema-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-eap-acute-pulmonary-edema-adult",
+        "tx-severe-hyperkalemia-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-GTN-PVC-AND-PROPYLENE-GLYCOL",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "Prohibido PVC; en PT `Gtn Pfizer` límite <= 3 días por propilenoglicol (`44,72 mg/mL`).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-eap-acute-pulmonary-edema-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-eap-acute-pulmonary-edema-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-HYDROCORTISONE-SALT-BASE-ES-PT",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "Diferenciar `Actocortina 75 mg` (`74,53 mg` base) de `Hidrocortisona Lorien 100 mg` / `Solu-Cortef 100 mg` (`100 mg` base); evitar viales `Solu-Medrol >=500 mg` PT con alcohol bencílico en poblaciones vulnerables.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-acute-asthma-exacerbation-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acute-asthma-exacerbation-adult",
+        "tx-acute-adrenal-crisis-adult",
+        "tx-thyroid-storm-and-myxedema-coma-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-IPRATROPIUM-GLAUCOMA-AND-MONOTHERAPY",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "No usar como monofármaco inicial en broncoespasmo agudo; ajustar mascarilla para proteger ojos (glaucoma agudo de ángulo estrecho); precaución en HBP (`CIMA 61184/54674`).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-acute-asthma-exacerbation-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acute-asthma-exacerbation-adult",
+        "tx-copd-exacerbation-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-LEVOFLOXACIN-TENDON-EPILEPSY-RENAL-MYOCLONUS",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "Contraindicado en epilepsia, tendinopatía previa por quinolonas y <18 años; evitar corticosteroides concomitantes; ajuste obligatorio si CrCl <50 mL/min; separar >=2 h de cationes divalentes/antiácidos/sucralfato; no en SARM ni miastenia gravis (CIMA 75614/71386).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-cap-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-cap-adult",
+        "tx-copd-exacerbation-adult",
+        "tx-renal-colic-and-uti-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-LRINEC-NO-RULEOUT-NECROTIZING",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "Un `lrinec` bajo (< 6) tiene sensibilidad insuficiente y NUNCA descarta fascitis necrosante ni autoriza el alta ante banderas rojas clínicas.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-ssti-cellulitis-abscess-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-ssti-cellulitis-abscess-adult",
+        "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-METOPROLOL-BELOKEN-AMI-AND-DIGOXIN-EXCIPIENTS",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "`Beloken` incompatible con Macrodex; `Digoxina IV` 10–20 min con vigilancia de K+ y reducción 50 % si se asocia amiodarona.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-atrial-fibrillation-rvr-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-atrial-fibrillation-rvr-adult",
+        "tx-stemi-acute-phase-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-MGSO4-CONCENTRATION-AND-RENAL",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "Exigir concentración explícita de la ampolla antes de calcular mL (ES 15 % = 13,33 mL vs PT 10/20/25/50 %); verificar `cockcroft-gault` y arritmias (`Labesfal PT §4.3`).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-acute-asthma-exacerbation-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acute-asthma-exacerbation-adult",
+        "tx-bradyarrhythmia-and-tachyarrhythmia-adult",
+        "tx-obstetric-emergencies-preeclampsia-eclampsia-pph",
+        "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-MONUROL-ES-SULFITES-VS-PT",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "`Monurol 3 g` ES (`CIMA 76799`) contiene sulfitos; `Fosfomicina Monuril 3 g` PT (`10-08-2020`) no los declara en §2.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-renal-colic-and-uti-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-renal-colic-and-uti-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-MOXIFLOXACIN-HEPATIC-QT-TB-MASKING",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "Contraindicado en Child-Pugh C o transaminasas >5× LSN, QT prolongado, hipopotasemia, bradicardia, HFrEF y <18 años; no iniciar VO en NAC grave; puede dar falsos negativos en cultivo de Mycobacterium spp. (CIMA 77662).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-cap-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-cap-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-NITROPRUSSIDE-D5W-LIGHT-DEDICATED",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "Solo SG 5 %, vía dedicada aislada, protección lumínica inmediata con aluminio y vigilancia de cianuro/tiocianato (`CIMA 54575`).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-eap-acute-pulmonary-edema-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-eap-acute-pulmonary-edema-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-PREDNISONE-DIVISIBILITY-AND-PPT",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "`Prednisona Pensa 10 mg` no divide en mitades iguales (`CIMA 70164`); vigilar PPT en hipertiroidismo + hipopotasemia y perforación en colitis ulcerosa grave (`CIMA 57819`).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-acute-asthma-exacerbation-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acute-asthma-exacerbation-adult",
+        "tx-copd-exacerbation-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-SALBUTAMOL-BENZALKONIUM-HYPOKALEMIA",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "Cloruro de benzalconio presente en solución nebulizadora (`0,1 mg/mL` ES `CIMA 55147`; `0,2 mg/mL` PT `Ventilan 8507616`): riesgo de broncoespasmo paradójico; monitorizar K+ sérico (hipopotasemia potenciada por corticoides/diuréticos/hipoxia) y lactato.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-acute-asthma-exacerbation-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acute-asthma-exacerbation-adult",
+        "tx-copd-exacerbation-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-UFH-1PCT-VS-5PCT-CONCENTRATION",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "Doble chequeo obligatorio de viales de heparina sódica `1 %` (`1.000 UI/mL`) vs `5 %` (`5.000 UI/mL`).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-pulmonary-embolism-dvt-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-pulmonary-embolism-dvt-adult",
+        "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONF-01-EAP-PLUS-STEMI-HEMODYNAMIC",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "En EAP + IAMCEST inferior/VD o `PAS <= 110 mmHg`: bloquear nitratos IV, exigir V3R–V4R y priorizar reperfusión.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-eap-acute-pulmonary-edema-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-eap-acute-pulmonary-edema-adult",
+        "tx-stemi-acute-phase-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONF-02-EAP-GTN-PLUS-STEMI-UFH",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "GTN IV + HNF IV: advertencia de monitorización ACT/TTPa (`CIMA 57127 §4.5`).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-eap-acute-pulmonary-edema-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-eap-acute-pulmonary-edema-adult",
+        "tx-stemi-acute-phase-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONF-03-STEMI-PLUS-CHRONIC-OAC",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "ACOD crónico -> bolo HNF 60 UI/kg en ICP, clopidogrel preferente, bloquear fibrinólisis automática; AVK -> INR >2,5 omitir HNF, INR == 2,5 exacto `not_evaluable`.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-stemi-acute-phase-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-stemi-acute-phase-adult",
+        "tx-nste-acs-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "Dosis de carga completa sin demora (<=1 h en shock/sepsis probable); ajuste renal solo en MANTENIMIENTO vía `cockcroft-gault` (levofloxacino <50 mL/min; cefotaxima <=5 mL/min; hemodiálisis en amoxicilina/cefotaxima).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-cap-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-cap-adult",
+        "tx-ssti-cellulitis-abscess-adult",
+        "tx-dka-hhs-adult",
+        "tx-acute-bacterial-meningitis-adult",
+        "tx-sepsis-septic-shock-adult",
+        "tx-acute-adrenal-crisis-adult",
+        "tx-acute-pancreatitis-and-cholangitis-adult",
+        "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis",
+        "tx-thyroid-storm-and-myxedema-coma-adult",
+        "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult",
+        "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult",
+        "tx-major-burns-and-smoke-inhalation-adult",
+        "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric",
+        "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
+        "tx-infective-endocarditis-and-septic-arthritis-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONF-09-ASTHMA-COPD-PLUS-AF-RVR",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "En asma aguda con FA RVR estable (FEVI >40 % sin WPW) evitar betabloqueantes no cardioselectivos; vigilar hipopotasemia y taquicardia por SABA a dosis altas.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-acute-asthma-exacerbation-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acute-asthma-exacerbation-adult",
+        "tx-atrial-fibrillation-rvr-adult",
+        "tx-copd-exacerbation-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONF-10-RENAL-COLIC-PLUS-URINARY-INFECTION-FEVER",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "Cólico + fiebre/sepsis -> bloquea alta ambulatoria y activa descompresión urológica urgente + antibióticos IV.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-renal-colic-and-uti-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-renal-colic-and-uti-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONF-11-EAP-PLUS-COPD-OXYGEN-TARGET",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "En coexistencia EAP + EPOC hipercápnico: SpO2 estricta `88–92 %`, priorizar VNI (beneficiosa en ambos) y gasometría de control a los 30–60 min.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-copd-exacerbation-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-copd-exacerbation-adult",
+        "tx-eap-acute-pulmonary-edema-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONF-12-CAP-PLUS-STEMI-MACROLIDE-P2Y12",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "Prohibida claritromicina con ticagrelor; preferir azitromicina o doxiciclina y revisar QTc.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-cap-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-cap-adult",
+        "tx-stemi-acute-phase-adult",
+        "tx-nste-acs-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONF-13-PE-PLUS-ACTIVE-MAJOR-BLEED",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "Hemorragia mayor activa o HIC -> bloquea anticoagulación terapéutica y trombólisis; priorizar hemostasia y PERT (filtro VCI recuperable / extracción mecánica).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-pulmonary-embolism-dvt-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-pulmonary-embolism-dvt-adult",
+        "tx-upper-gi-bleeding-adult",
+        "tx-ich-and-sah-adult",
+        "tx-major-trauma-hemorrhagic-shock-adult",
+        "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult",
+        "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONF-14-PE-PLUS-SEVERE-RENAL-IMPAIRMENT",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "`CrCl < 30 mL/min` (`cockcroft-gault`) -> bloquea fondaparinux, evita ACOD/HBPM estándar y prioriza HNF IV; nunca sustituir silenciosamente por `ckd-epi-2021`.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-pulmonary-embolism-dvt-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-pulmonary-embolism-dvt-adult",
+        "tx-high-risk-acute-headache-gca-and-cvt-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONF-15-SYNCOPE-PLUS-BRADYCARDIA-AF-LONG-QT",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "FA acompañada de síncope bloquea alta directa de bajo riesgo y exige telemetría/evaluación etiológica.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-atrial-fibrillation-rvr-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-atrial-fibrillation-rvr-adult",
+        "tx-syncope-ed-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONF-16-SSTI-CELLULITIS-PLUS-DIABETES-DKA-OR-FLUCLOX",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "En diabetes con celulitis/pie diabético descartar infección profunda/isquemia y medir glucemia/cetonemia; si flucloxacilina + paracetamol vigilar `anion-gap` (acidosis piroglutámica).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-ssti-cellulitis-abscess-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-ssti-cellulitis-abscess-adult",
+        "tx-dka-hhs-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONTRA-AF-NDHP-CCB-HFrEF-OR-WPW",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "Bloqueo duro de verapamilo/diltiazem en FEVI <= 40 % o IC descompensada, y bloqueo duro (Clase III) de betabloqueantes, verapamilo, diltiazem, digoxina, adenosina Y **amiodarona IV** en FA preexcitada (WPW).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-atrial-fibrillation-rvr-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-atrial-fibrillation-rvr-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONTRA-ASTHMA-SEDATIVES-AND-NONSELECTIVE-BB",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "Bloqueo duro de sedantes fuera de secuencia rápida de intubación y bloqueo de betabloqueantes no cardioselectivos.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-acute-asthma-exacerbation-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acute-asthma-exacerbation-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONTRA-CIPROFLOXACIN-TIZANIDINE-DAIRY",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "Contraindicación absoluta ciprofloxacino + tizanidina (`CIMA 62301/68095 §4.3`) y prohibición de ingesta con lácteos/zumos enriquecidos con calcio (`CIMA 62765 §4.2.2`).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-renal-colic-and-uti-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-renal-colic-and-uti-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONTRA-CROUP-SEDATION",
+      "origin_tier": "P0",
+      "category": "medication_contraindications_and_alerts",
+      "rule_es": "PROHIBIDOS sedantes/ansiolíticos en crup con respiración espontánea (riesgo de depresión respiratoria y parada).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-pediatric-croup"
+      ],
+      "referenced_by_profiles": [
+        "tx-pediatric-croup"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONTRA-FLUCLOXACILLIN-PRIOR-JAUNDICE",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "Contraindicación absoluta de flucloxacilina ante antecedente de ictericia o hepatotoxicidad previa asociada al fármaco (RCM PT INFARMED §4.3).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-ssti-cellulitis-abscess-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-ssti-cellulitis-abscess-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONTRA-GTN-PDE5-RIOCIGUAT",
+      "origin_tier": "P0",
+      "category": "resolved_additional_alerts",
+      "rule_es": "Contraindicación absoluta de nitratos tras sildenafilo/vardenafilo (<24 h), tadalafilo (<48 h) o riociguat (`CIMA 57127` / `Pfizer PT §4.5`).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-eap-acute-pulmonary-edema-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-eap-acute-pulmonary-edema-adult",
+        "tx-nste-acs-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONTRA-NITROFURANTOIN-RENAL-PYELO-TERM",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "Corte `< 45 mL/min` confirmado en ES (`ClCr < 45`, `CIMA 34388/22974`) Y en PT (`eGFR < 45`, RCM `Furadantina MC` `09-2025`); núcleo internacional EAU `< 30 mL/min`; prohibida siempre en pielonefritis y en lactancia PT (§4.6).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-renal-colic-and-uti-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-renal-colic-and-uti-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONTRA-NSAID-HIGH-RISK",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "Bloquea AINEs en FRA/ERC moderada-grave, úlcera/sangrado GI, EII, deshidratación grave, 3.er T embarazo, lactancia (`Enantyum`), IAMCEST y ACO terapéutica.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-renal-colic-and-uti-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-renal-colic-and-uti-adult",
+        "tx-acute-gout-flare-adult",
+        "tx-upper-gi-bleeding-adult",
+        "tx-severe-hyperkalemia-adult",
+        "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult",
+        "tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult",
+        "tx-severe-accidental-hypothermia-and-heat-stroke-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "DISC-PARACETAMOL-IV-SODIUM-LOAD",
+      "origin_tier": "P0",
+      "category": "pharmacological_discrepancy_refs",
+      "rule_es": "Si el paciente en EAP requiere paracetamol IV concomitante, verificar especialidad comercial: `CIMA 71530` (Normon) aporta `241 mg Na+/100 mL` frente a `CIMA 80682` (Combino Pharm) `< 23 mg Na+/100 mL`.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-eap-acute-pulmonary-edema-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-eap-acute-pulmonary-edema-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "DUP-01-PARACETAMOL-IV-STRATIFIED-AND-FLUCLOX-HAGMA",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "Alerta HAGMA piroglutámica verificada tanto en ES (`CIMA 71530 §4.4/§4.5`) como en PT (`FLOXIL` / `Flucloxacilina 500 mg` INFARMED §4.4/§4.8); no auto-fusionar órdenes de paracetamol.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-ssti-cellulitis-abscess-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-ssti-cellulitis-abscess-adult",
+        "tx-acetaminophen-and-opioid-overdose-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "DUP-02-DUAL-NSAID-KETOROLAC-SCOPED",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "Bloqueo duro ketorolaco + AAS u otro AINE simultáneo (`CIMA 84357` / `Toradol` PT).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-renal-colic-and-uti-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-renal-colic-and-uti-adult",
+        "tx-acute-gout-flare-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "DUP-03-THERAPEUTIC-ANTICOAG-OVERLAP",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "Alertar solapamiento no explicado de 2 anticoagulantes terapéuticos; excluir transiciones documentadas (p. ej. puente AVK).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-pulmonary-embolism-dvt-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-pulmonary-embolism-dvt-adult",
+        "tx-stemi-acute-phase-adult",
+        "tx-nste-acs-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "DUP-04-SAME-CLASS-P2Y12-AND-LYTIC-SEPARATED",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "Selector excluyente P2Y12 (distinguiendo switch documentado Angiolillo 2017); fallo de fibrinólisis -> ICP de rescate inmediata (NO segundo fibrinolítico automático).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-stemi-acute-phase-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-stemi-acute-phase-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "DUP-05-VERAPAMIL-BB-AND-MIDAZOLAM-OPIOID-SPLIT",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "Bloqueo duro verapamilo IV + BB IV próximo (y esmolol hasta 48 h tras verapamilo IV, `CIMA 72349 §4.3`); sedoanalgesia para cardioversión permitida bajo monitorización y rescate de vía aérea.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-atrial-fibrillation-rvr-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-atrial-fibrillation-rvr-adult",
+        "tx-status-epilepticus-adult-pediatric",
+        "tx-bradyarrhythmia-and-tachyarrhythmia-adult",
+        "tx-hypertensive-emergency-and-aortic-dissection-adult",
+        "tx-severe-agitation-serotonin-syndrome-and-nms-adult",
+        "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "INTER-CEFTRIAXONE-CALCIUM-IV",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "Prohibida coadministración simultánea de ceftriaxona IV y calcio IV/Ringer Lactato incluso por vías distintas (CIMA 62635 / PT armonizado).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-cap-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-cap-adult",
+        "tx-upper-gi-bleeding-adult",
+        "tx-acute-bacterial-meningitis-adult",
+        "tx-sepsis-septic-shock-adult",
+        "tx-severe-hyperkalemia-adult",
+        "tx-acute-pancreatitis-and-cholangitis-adult",
+        "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis",
+        "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult",
+        "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult",
+        "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult",
+        "tx-infective-endocarditis-and-septic-arthritis-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "INTER-ENOXAPARIN-PHYSICAL-AND-PHARMACOLOGICAL",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "No mezclar bolo IV enoxaparina con otros fármacos; PROHIBIDO bloquear AAS antiagregante en SCA por regla de AINEs.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-stemi-acute-phase-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-stemi-acute-phase-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "INTER-QT-PROLONGING-STACK",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "Evaluar `qtc-fridericia` (en segundos) y `tisdale-qt` antes de azitromicina/levofloxacino/moxifloxacino; moxifloxacino contraindicado si QT prolongado, hipopotasemia no corregida, bradicardia relevante o IC con FEVI reducida (CIMA 77662 §4.3).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-cap-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-cap-adult",
+        "tx-syncope-ed-adult",
+        "tx-upper-gi-bleeding-adult",
+        "tx-bradyarrhythmia-and-tachyarrhythmia-adult",
+        "tx-severe-agitation-serotonin-syndrome-and-nms-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "INTER-STEROIDS-HYPERGLYCEMIA-INSULIN",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "No omitir corticoide sistémico indicado por diabetes: monitorizar glucemia capilar (y cetonas si DM1/SABA alto por alerta cetoacidosis de `Ventilan PT`); evitar fluoroquinolonas concomitantes por riesgo de rotura tendinosa (`CIMA 75614`).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-acute-asthma-exacerbation-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acute-asthma-exacerbation-adult",
+        "tx-copd-exacerbation-adult",
+        "tx-acute-gout-flare-adult",
+        "tx-high-risk-acute-headache-gca-and-cvt-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "INTER-TENECTEPLASE-GLUCOSE-METALYSE-ONLY",
+      "origin_tier": "P0",
+      "category": "resolved_normalized_references",
+      "rule_es": "Metalyse incompatible con soluciones glucosadas (`EMA §6.2`).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-stemi-acute-phase-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-stemi-acute-phase-adult",
+        "tx-acute-ischemic-stroke-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-ALLOPURINOL-NO-ACUTE-CHANGE-AND-HLA-B5801",
+      "origin_tier": "P1_BATCH_1",
+      "category": "therapy_continuity",
+      "rule_es": "No suspender alopurinol/febuxostat crónico durante un brote agudo; cribado HLA-B*58:01 antes de iniciar alopurinol en poblaciones de riesgo.",
+      "sources": [
+        "ACR-2020-GOUT"
+      ],
+      "origin_profiles": [
+        "tx-acute-gout-flare-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acute-gout-flare-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-ANAPHYLAXIS-NO-UPRIGHT-POSTURE-AND-NO-ADJUNCT-DELAY",
+      "origin_tier": "P1_BATCH_1",
+      "category": "resuscitation_safety",
+      "rule_es": "Adrenalina IM en muslo como única 1.ª línea; prohibido retrasarla por antihistamínicos o corticoides; prohibido incorporar/poner de pie bruscamente durante hipotensión.",
+      "sources": [
+        "EAACI-2021-ANAPHYLAXIS",
+        "WAO-2020-ANAPHYLAXIS",
+        "RCUK-2021-ANAPHYLAXIS"
+      ],
+      "origin_profiles": [
+        "tx-anaphylaxis-adult-pediatric"
+      ],
+      "referenced_by_profiles": [
+        "tx-anaphylaxis-adult-pediatric"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-COLCHICINE-CYP3A4-PGP-14D-AND-AGEPHA-EXCLUSION",
+      "origin_tier": "P1_BATCH_1",
+      "category": "contraindication_interaction",
+      "rule_es": "Bloqueo duro de colchicina en ClCr < 30 mL/min (ES), IH grave, embarazo/lactancia y durante/hasta 14 días tras inhibidores potentes CYP3A4/P-gp en IR/IH; prohibido usar antidiarreicos ante diarrea por colchicina; excluidas Colquicina AGEPHA 0,5 mg y Lodoco 0,5 mg.",
+      "sources": [
+        "CIMA-78947 §§4.3, 4.5",
+        "CIMA-47797",
+        "INFARMED-MEDID-2073",
+        "EMA-EU-1-26-2048-001",
+        "FDA-NDA-022352",
+        "FDA-NDA-215727"
+      ],
+      "origin_profiles": [
+        "tx-acute-gout-flare-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acute-gout-flare-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-KCL-CONCENTRATE-HIGH-ALERT-NEVER-UNDILUTED",
+      "origin_tier": "P1_BATCH_1",
+      "category": "high_alert_electrolyte",
+      "rule_es": "KCl concentrado (2 mEq/mL = 15 %) prohibido en bolo o sin diluir; periférica <= 40 mEq/L y <= 10–20 mEq/h; velocidades > 20 mEq/h exigen vía central/alto flujo + ECG continuo.",
+      "sources": [
+        "CIMA-72540",
+        "CIMA-60354",
+        "ADA-EASD-JBDS-2024"
+      ],
+      "origin_profiles": [
+        "tx-dka-hhs-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-dka-hhs-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-SGLT2I-EUGLYCEMIC-DKA-AND-INSULIN-VIAL-ONLY",
+      "origin_tier": "P1_BATCH_1",
+      "category": "metabolic_and_route_safety",
+      "rule_es": "Reconocer CAD euglucémica por iSGLT2 (glucosa < 250 mg/dL -> añadir dextrosa precoz + insulina IV y suspender iSGLT2); insulina IV EXCLUSIVAMENTE desde vial 100 UI/mL (nunca FlexPen ni U-500); solapar basal SC 1–2 h antes de retirar bomba IV.",
+      "sources": [
+        "ADA-EASD-JBDS-2024",
+        "EMA-ACTRAPID-02230003",
+        "FDA-BLA-018780"
+      ],
+      "origin_profiles": [
+        "tx-dka-hhs-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-dka-hhs-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-SOMATOSTATIN-RENAL-50PCT-AND-TERLIPRESSIN-ISCHEMIA",
+      "origin_tier": "P1_BATCH_1",
+      "category": "renal_and_ischemia_safety",
+      "rule_es": "Somatostatina IV: reducir al 50 % (1,75 mcg/kg/h) si ClCr <= 30 mL/min y evitar interrupción brusca; Terlipresina IV: contraindicada en embarazo, vigilar isquemia CV/pulmonar e hiponatremia.",
+      "sources": [
+        "CIMA-63672",
+        "CIMA-69157",
+        "CIMA-72359",
+        "CIMA-61412"
+      ],
+      "origin_profiles": [
+        "tx-upper-gi-bleeding-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-upper-gi-bleeding-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-UGIB-NO-ROUTINE-TXA-HALT-IT",
+      "origin_tier": "P1_BATCH_1",
+      "category": "avoid_harm",
+      "rule_es": "No administrar ácido tranexámico de rutina en hemorragia digestiva alta aguda (sin beneficio de mortalidad y mayor riesgo tromboembólico).",
+      "sources": [
+        "ESGE-2021-NVUGIH"
+      ],
+      "origin_profiles": [
+        "tx-upper-gi-bleeding-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-upper-gi-bleeding-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONF-05-DKA-INSULIN-HYPOKALEMIA-HARD-STOP",
+      "origin_tier": "P1_BATCH_1",
+      "category": "resolved_normalized_references",
+      "rule_es": "Si `K+ < 3,5 mmol/L` -> BLOQUEO DURO de inicio/continuación de insulina IV hasta reposición de potasio `>= 3,5 mmol/L`.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-dka-hhs-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-dka-hhs-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-BUCCOLAM-3-6M-HOSPITAL-ONLY",
+      "origin_tier": "P1_BATCH_10",
+      "category": "pediatric_age_banded_airway_safety",
+      "rule_es": "EMA Buccolam: jeringas precargadas por edad (2,5/5/7,5/10 mg); en lactantes 3-6 meses uso exclusivo en ámbito hospitalario monitorizado; contraindicado en miastenia gravis e IR grave.",
+      "sources": [
+        "EMA-BUCCOLAM-EPAR"
+      ],
+      "origin_profiles": [
+        "tx-pediatric-critical-status-epilepticus-dka-and-intussusception"
+      ],
+      "referenced_by_profiles": [
+        "tx-pediatric-critical-status-epilepticus-dka-and-intussusception"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-FOMEPIZOLE-PYRAZOLONE-ALLERGY-AND-25C-SOLIDIFICATION",
+      "origin_tier": "P1_BATCH_10",
+      "category": "antidote_allergy_and_preparation",
+      "rule_es": "Fomepizol (ME/MSE en ES): contraindicado en alergia a pirazolonas (metamizol -> etanol IV); solidifica < 25 C (templar vial); concentración < 25 mg/mL; ajustar c/4 h en hemodiálisis.",
+      "sources": [
+        "RED-ANTIDOTOS-FETOC-FOMEPIZOL"
+      ],
+      "origin_profiles": [
+        "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-FULMINANT-MYOCARDITIS-EARLY-ECMO-NO-NSAIDS",
+      "origin_tier": "P1_BATCH_10",
+      "category": "inflammatory_cardiogenic_shock",
+      "rule_es": "ESC 2025 Miocarditis fulminante: activar Shock Team y VA-ECMO precoz (horas), biopsia endomiocárdica, metilprednisolona IV precoz en miocarditis por ICI y evitar AINEs.",
+      "sources": [
+        "ESC-2025-MYOCARDITIS-PERICARDITIS"
+      ],
+      "origin_profiles": [
+        "tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-HEAT-STROKE-NO-ANTIPYRETICS-NO-DANTROLENE-NO-NSAIDS",
+      "origin_tier": "P1_BATCH_10",
+      "category": "environmental_cooling_harm_avoidance",
+      "rule_es": "WMS 2024 Golpe de calor: enfriamiento físico agresivo < 39 C en <= 30 min (detener a 38,5-39 C); prohibidos paracetamol, AINEs y dantroleno.",
+      "sources": [
+        "WMS-2024-HEAT-ILLNESS"
+      ],
+      "origin_profiles": [
+        "tx-severe-accidental-hypothermia-and-heat-stroke-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-severe-accidental-hypothermia-and-heat-stroke-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-HYPERK-INSULIN-HYPOGLYCEMIA-CHECK",
+      "origin_tier": "P1_BATCH_10",
+      "category": "resolved_normalized_references",
+      "rule_es": "En terapia insulínica a altas dosis (HDI): exigir monitorización de glucemia capilar cada 30–60 min y perfusión continua de dextrosa.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-HYPOTHERMIA-NO-DRUGS-UNDER-30C-MAX-3-SHOCKS",
+      "origin_tier": "P1_BATCH_10",
+      "category": "resuscitation_temperature_gate",
+      "rule_es": "ERC Hipotermia: comprobar signos vitales 60 s; si T < 30 C suspender adrenalina/amiodarona y diferir descargas tras 3 intentos hasta > 30 C; entre 30-35 C doblar intervalo adrenalina (6-10 min); activar VA-ECMO.",
+      "sources": [
+        "ERC-SPECIAL-CIRCUMSTANCES-THERMAL"
+      ],
+      "origin_profiles": [
+        "tx-severe-accidental-hypothermia-and-heat-stroke-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-severe-accidental-hypothermia-and-heat-stroke-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-INTUSSUSCEPTION-SURGERY-IF-PERITONITIS-NO-ENEMA",
+      "origin_tier": "P1_BATCH_10",
+      "category": "pediatric_surgical_perforation_guard",
+      "rule_es": "En invaginación intestinal pediátrica: prohibido enema neumático/hidrostático si peritonitis, aire libre o shock refractario -> cirugía pediátrica urgente.",
+      "sources": [
+        "ISPAD-2022-PEDIATRIC-DKA"
+      ],
+      "origin_profiles": [
+        "tx-pediatric-critical-status-epilepticus-dka-and-intussusception"
+      ],
+      "referenced_by_profiles": [
+        "tx-pediatric-critical-status-epilepticus-dka-and-intussusception"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-PED-DKA-NO-INSULIN-BOLUS-NO-BICARB-CEREBRAL-EDEMA",
+      "origin_tier": "P1_BATCH_10",
+      "category": "pediatric_cerebral_injury_prevention",
+      "rule_es": "ISPAD 2022 CAD pediátrica: fluidos primero, retrasar insulina ~1 h, PROHIBIDO bolo IV de insulina y bicarbonato rutinario; ante signos de edema cerebral administrar NaCl 3 % o Manitol INMEDIATO sin esperar TC.",
+      "sources": [
+        "ISPAD-2022-PEDIATRIC-DKA"
+      ],
+      "origin_profiles": [
+        "tx-pediatric-critical-status-epilepticus-dka-and-intussusception"
+      ],
+      "referenced_by_profiles": [
+        "tx-pediatric-critical-status-epilepticus-dka-and-intussusception"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-TAMPONADE-SURGERY-IF-AORTIC-DISSECTION-AND-AVOID-PPV",
+      "origin_tier": "P1_BATCH_10",
+      "category": "obstructive_shock_surgical_gate",
+      "rule_es": "ESC 2025: en taponamiento por disección aórtica Tipo A o rotura post-IAM -> cirugía emergente (evitar pericardiocentesis amplia); prohibidos diuréticos/vasodilatadores; evitar VPP antes del drenaje.",
+      "sources": [
+        "ESC-2025-MYOCARDITIS-PERICARDITIS"
+      ],
+      "origin_profiles": [
+        "tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-TCA-NO-FLUMAZENIL-NO-CLASS1A-1C-AND-BICARB-PH-CAP",
+      "origin_tier": "P1_BATCH_10",
+      "category": "toxicology_seizure_and_alkalinization",
+      "rule_es": "En ATC: prohibido flumazenilo (estatus epiléptico refractario), prohibidos antiarrítmicos clase IA/IC y fenitoína; titular Venofusin 1 M (CIMA 49811) sin superar pH 7,55.",
+      "sources": [
+        "AHA-2023-POISONING-UPDATE",
+        "CIMA-49811-VENOFUSIN-BICARBONATO-1M"
+      ],
+      "origin_profiles": [
+        "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-TENSION-PNX-NEVER-WAIT-FOR-CXR",
+      "origin_tier": "P1_BATCH_10",
+      "category": "obstructive_shock_immediate_decompression",
+      "rule_es": "Neumotórax a tensión es diagnóstico clínico -> descompresión inmediata (4.º-5.º EIC axilar anterior/media o 2.º EIC LMC / toracostomía digital) SIN esperar radiografía, seguida de tubo torácico.",
+      "sources": [
+        "BTS-2023-PLEURAL-DISEASE-ATLS"
+      ],
+      "origin_profiles": [
+        "tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-AMPICILLIN-RAPID-IV-SEIZURES-AND-SODIUM-LOAD",
+      "origin_tier": "P1_BATCH_2",
+      "category": "neurotoxicity_and_sodium_guard",
+      "rule_es": "Ampicilina 2 g IV debe perfundirse en 20–30 min (inyección rápida provoca convulsiones); 66 mg Na+/g (~792 mg Na+/día en pauta de meningitis 12 g/día).",
+      "sources": [
+        "CIMA-89095"
+      ],
+      "origin_profiles": [
+        "tx-acute-bacterial-meningitis-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acute-bacterial-meningitis-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-MENINGITIS-NO-CT-LP-ANTIBIOTIC-DELAY-AND-LISTERIA-COVERAGE",
+      "origin_tier": "P1_BATCH_2",
+      "category": "time_critical_cns_infection",
+      "rule_es": "Prohibido retrasar dexametasona + antibióticos IV > 1 h por TC o PL; obligatorio añadir ampicilina 2 g c/4 h en > 50 años, embarazo o inmunodepresión (cefalosporinas NO cubren Listeria).",
+      "sources": [
+        "ESCMID-2016-MENINGITIS",
+        "NICE-NG240-2024-MENINGITIS"
+      ],
+      "origin_profiles": [
+        "tx-acute-bacterial-meningitis-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acute-bacterial-meningitis-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-NOREPINEPHRINE-BASE-VS-BITARTRATE-2X",
+      "origin_tier": "P1_BATCH_2",
+      "category": "salt_base_2x_hazard",
+      "rule_es": "Error crítico 2×: 1 mg de norepinefrina BASE = 2 mg de bitartrato (ES CIMA 70000/62002: 5 mg base / 10 mL = 10 mg bitartrato / 10 mL; US Levophed 1 mg/mL base). Exigir convención de unidad explícita en bomba y calculadora.",
+      "sources": [
+        "CIMA-70000",
+        "CIMA-62002",
+        "FDA-LEVOPHED"
+      ],
+      "origin_profiles": [
+        "tx-sepsis-septic-shock-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-sepsis-septic-shock-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-PHENYTOIN-NS-ONLY-RATE-50MGMIN-AND-FOSPHENYTOIN-PE",
+      "origin_tier": "P1_BATCH_2",
+      "category": "precipitation_and_unit_safety",
+      "rule_es": "Fenitoína IV: diluir EXCLUSIVAMENTE en NaCl 0,9 % (precipita en SG 5 %), <= 50 mg/min con ECG/PA continuos; Fosfenitoína US: prescribir exclusivamente en mg PE (50 mg PE/mL).",
+      "sources": [
+        "AES-2016-STATUS-EPILEPTICUS",
+        "FDA-CEREBYX-FOSPHENYTOIN"
+      ],
+      "origin_profiles": [
+        "tx-status-epilepticus-adult-pediatric"
+      ],
+      "referenced_by_profiles": [
+        "tx-status-epilepticus-adult-pediatric"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-STROKE-NO-ANTITHROMBOTICS-24H-POST-IVT-AND-BP-185-110",
+      "origin_tier": "P1_BATCH_2",
+      "category": "hemorrhage_hard_guard",
+      "rule_es": "Bloqueo duro de IVT si PA >= 185/110 mmHg o sin TC descartando HIC; bloqueo duro de AAS, P2Y12 y anticoagulantes durante las primeras 24 h post-IVT hasta TC/RM de control sin hemorragia.",
+      "sources": [
+        "AHA-ASA-2026-AIS",
+        "ESO-2021-IVT",
+        "FDA-TNKASE-AIS-2025"
+      ],
+      "origin_profiles": [
+        "tx-acute-ischemic-stroke-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acute-ischemic-stroke-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-STROKE-TNK-25MG-VS-STEMI-50MG-AND-NO-0_4MGKG",
+      "origin_tier": "P1_BATCH_2",
+      "category": "dose_and_vial_confusion_2x",
+      "rule_es": "Tenecteplasa en ictus isquémico agudo: 0,25 mg/kg con techo máximo 25 mg (vial 25 mg / 5 mL). PROHIBIDO usar 0,4 mg/kg o viales/tabla de 50 mg de IAMCEST.",
+      "sources": [
+        "AHA-ASA-2026-AIS",
+        "EMA-METALYSE-25MG-AIS",
+        "FDA-TNKASE-AIS-2025",
+        "NOR-TEST-2A"
+      ],
+      "origin_profiles": [
+        "tx-acute-ischemic-stroke-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acute-ischemic-stroke-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-VALPROATE-PREGNANCY-POLG-LIVER-CARBAPENEM",
+      "origin_tier": "P1_BATCH_2",
+      "category": "teratogenicity_and_metabolic_contraindication",
+      "rule_es": "Bloqueo duro de valproato en embarazo/mujeres en edad fértil (salvo sin alternativa), hepatopatía, sospecha POLG (< 2 años), trastornos del ciclo de la urea y porfiria; carbapenems hunden niveles plasmáticos de valproato.",
+      "sources": [
+        "CIMA-60352",
+        "CIMA-68033"
+      ],
+      "origin_profiles": [
+        "tx-status-epilepticus-adult-pediatric"
+      ],
+      "referenced_by_profiles": [
+        "tx-status-epilepticus-adult-pediatric",
+        "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult",
+        "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult",
+        "tx-pediatric-critical-status-epilepticus-dka-and-intussusception"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-VANCOMYCIN-INFUSION-RATE-10MGMIN",
+      "origin_tier": "P1_BATCH_2",
+      "category": "infusion_rate_safety",
+      "rule_es": "Perfundir vancomicina IV a velocidad <= 10 mg/min (>= 60 min por gramo; >= 120–200 min para 2 g) para prevenir reacción de infusión/hipotensión; evitar soluciones alcalinas.",
+      "sources": [
+        "CIMA-73785",
+        "CIMA-85651"
+      ],
+      "origin_profiles": [
+        "tx-sepsis-septic-shock-adult",
+        "tx-acute-bacterial-meningitis-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-sepsis-septic-shock-adult",
+        "tx-acute-bacterial-meningitis-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-ADRENAL-NO-LAB-DELAY-NO-ACETATE-NO-LEVOTHYROXINE-FIRST",
+      "origin_tier": "P1_BATCH_3",
+      "category": "time_critical_endocrine_safety",
+      "rule_es": "Prohibido retrasar hidrocortisona 100 mg IV/IM esperando cortisol/ACTH; prohibido acetato de hidrocortisona; prohibido administrar levotiroxina antes que hidrocortisona.",
+      "sources": [
+        "ENDOCRINE-SOCIETY-PAI-CPG",
+        "SFE-ADSHG-ADRENAL-CRISIS-2025"
+      ],
+      "origin_profiles": [
+        "tx-acute-adrenal-crisis-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acute-adrenal-crisis-adult",
+        "tx-thyroid-storm-and-myxedema-coma-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-ADRENAL-SODIUM-OVERCORRECTION-ODS",
+      "origin_tier": "P1_BATCH_3",
+      "category": "osmotic_demyelination_guard",
+      "rule_es": "Controlar Na+ cada 4–6 h tras iniciar hidrocortisona y limitar ascenso a <= 8–10 mEq/L en 24 h para evitar mielinólisis pontina tras desbloqueo de ADH.",
+      "sources": [
+        "ENDOCRINE-SOCIETY-PAI-CPG"
+      ],
+      "origin_profiles": [
+        "tx-acute-adrenal-crisis-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acute-adrenal-crisis-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-CALCIUM-GLUCONATE-VS-CHLORIDE-3X-AND-EXTRAVASATION",
+      "origin_tier": "P1_BATCH_3",
+      "category": "salt_ratio_3x_and_vesicant",
+      "rule_es": "10 mL Cloruro cálcico 10 % (6,8 mmol) = 30 mL Gluconato cálcico 10 % (2,25 mmol/10 mL); cloruro cálcico es vesicante (vía central preferente); ambos precipitan con bicarbonato y ceftriaxona.",
+      "sources": [
+        "CIMA-69465",
+        "CIMA-49072",
+        "UKKA-2023-2026"
+      ],
+      "origin_profiles": [
+        "tx-severe-hyperkalemia-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-severe-hyperkalemia-adult",
+        "tx-major-trauma-hemorrhagic-shock-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-FONDAPARINUX-CATHETER-THROMBOSIS-UFH-BOLUS-AND-CRCL-20",
+      "origin_tier": "P1_BATCH_3",
+      "category": "procedural_thrombosis_and_renal_guard",
+      "rule_es": "Fondaparinux 2,5 mg/d contraindicado si CrCl < 20 mL/min y exige bolo HNF IV (70–85 UI/kg) en ICP para prevenir trombosis de catéter; sin aprobación FDA para SCA en EE. UU.",
+      "sources": [
+        "EMA-ARIXTRA-2_5MG",
+        "ESC-ACS-2023"
+      ],
+      "origin_profiles": [
+        "tx-nste-acs-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-nste-acs-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-HYPERK-INSULIN-DELAYED-HYPOGLYCEMIA-6H",
+      "origin_tier": "P1_BATCH_3",
+      "category": "delayed_hypoglycemia_monitoring",
+      "rule_es": "Control obligatorio de glucemia capilar durante 6 h tras insulina-glucosa IV; riesgo elevado si glucemia basal < 126 mg/dL (< 7 mmol/L) o ERC avanzada.",
+      "sources": [
+        "UKKA-2023-2026"
+      ],
+      "origin_profiles": [
+        "tx-severe-hyperkalemia-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-severe-hyperkalemia-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-ICH-SAH-AVOID-PLATELETS-STEROIDS-PHENYTOIN",
+      "origin_tier": "P1_BATCH_3",
+      "category": "avoid_harm_neurocritical",
+      "rule_es": "HIC: evitar plaquetas rutinarias sin cirugía (PATCH), corticoides y antiepilépticos profilácticos; HSA: evitar fenitoína (usar levetiracetam si crisis) y antifibrinolíticos rutinarios.",
+      "sources": [
+        "AHA-ASA-2022-ICH",
+        "AHA-ASA-2023-ASAH"
+      ],
+      "origin_profiles": [
+        "tx-ich-and-sah-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-ich-and-sah-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-NIMODIPINE-NEVER-IV-FATAL",
+      "origin_tier": "P1_BATCH_3",
+      "category": "wrong_route_fatal_hazard",
+      "rule_es": "PROHIBIDO administrar nimodipino oral/enteral por vía intravenosa (parada cardiaca fatal); emplear exclusivamente jeringas enterales no-Luer.",
+      "sources": [
+        "CIMA-58074",
+        "AHA-ASA-2023-ASAH"
+      ],
+      "origin_profiles": [
+        "tx-ich-and-sah-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-ich-and-sah-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-NSTEACS-NO-FIBRINOLYSIS-AND-NO-ROUTINE-P2Y12-PRETREATMENT",
+      "origin_tier": "P1_BATCH_3",
+      "category": "guideline_class_iii_harm",
+      "rule_es": "Fibrinólisis sistémica contraindicada (Clase III) en SCASEST (incluido Wellens); evitar pretratamiento rutinario con P2Y12 oral antes de anatomía coronaria en estrategia invasiva < 24 h.",
+      "sources": [
+        "ESC-ACS-2023",
+        "ACC-AHA-2025-ACS"
+      ],
+      "origin_profiles": [
+        "tx-nste-acs-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-nste-acs-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-ACETAMINOPHEN-NOMOGRAM-4H-VALIDITY-AND-NAC-STOPPING-CRITERIA",
+      "origin_tier": "P1_BATCH_4",
+      "category": "toxicology_nomogram_and_stopping_guard",
+      "rule_es": "Nomograma de Rumack-Matthew válido solo en ingesta aguda única IR >= 4 h; prohibido suspender NAC sin paracetamol indetectable, ALT estable/en descenso e INR seguro; techo ponderal 100–110 kg.",
+      "sources": [
+        "DART-2023",
+        "CIMA-61820"
+      ],
+      "origin_profiles": [
+        "tx-acetaminophen-and-opioid-overdose-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acetaminophen-and-opioid-overdose-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-ISOPRENALINE-FIXED-MCGMIN-NO-WEIGHT",
+      "origin_tier": "P1_BATCH_4",
+      "category": "resolved_additional_alerts",
+      "rule_es": "Regla bloqueada `OWNER-ISOPRENALINE-FIXED-20261129`: isoprenalina SOLO en `mcg/min` fijos desde `5 mcg/min`, NUNCA por peso (`1 mg` en `100/250/500 mL` = `30/75/150 mL/h`).",
+      "sources": [],
+      "origin_profiles": [
+        "tx-bradyarrhythmia-and-tachyarrhythmia-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-bradyarrhythmia-and-tachyarrhythmia-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-NACL-20PCT-NEVER-UNDILUTED-AND-ODS-LIMIT",
+      "origin_tier": "P1_BATCH_4",
+      "category": "electrolyte_high_alert_and_ods",
+      "rule_es": "PROHIBIDO inyectar NaCl 20 % sin diluir; limitar ascenso de Na+ a <= 10 mEq/L/24 h (<= 8 mEq/L/24 h en alto riesgo ODS) usando SG 5 % y desmopresina si acuaresis/sobrecorrección.",
+      "sources": [
+        "ESE-ERA-ESICM-2014",
+        "CIMA-61136",
+        "CIMA-63865"
+      ],
+      "origin_profiles": [
+        "tx-severe-symptomatic-hyponatremia-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-severe-symptomatic-hyponatremia-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-NALOXONE-SHORT-HALF-LIFE-REBOUND",
+      "origin_tier": "P1_BATCH_4",
+      "category": "resedation_respiratory_guard",
+      "rule_es": "Ventilar primero si apnea; titular naloxona 0,04–0,4 mg IV en dependientes; observación obligatoria >= 2–4 h (12–24 h en metadona/opioides prolongados) por rebote respiratorio.",
+      "sources": [
+        "CIMA-69374",
+        "EMA-NYXOID"
+      ],
+      "origin_profiles": [
+        "tx-acetaminophen-and-opioid-overdose-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acetaminophen-and-opioid-overdose-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-TRAUMA-NO-PERMISSIVE-HYPOTENSION-IN-SEVERE-TBI",
+      "origin_tier": "P1_BATCH_4",
+      "category": "neurotrauma_perfusion_guard",
+      "rule_es": "Hipotensión permisiva (PAS 80–90 mmHg) está contraindicada en TCE grave (GCS <= 8): mantener PAM >= 80 mmHg (PAS >= 100–110 mmHg).",
+      "sources": [
+        "EUROPEAN-TRAUMA-BLEEDING-2023"
+      ],
+      "origin_profiles": [
+        "tx-major-trauma-hemorrhagic-shock-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-major-trauma-hemorrhagic-shock-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-TRAUMA-TXA-3H-WINDOW-HARD-STOP",
+      "origin_tier": "P1_BATCH_4",
+      "category": "time_window_mortality_guard",
+      "rule_es": "Iniciar ácido tranexámico 1 g en 10 min + 1 g en 8 h SOLO dentro de <= 3 h del traumatismo (bloqueo > 3 h salvo hiperfibrinólisis demostrada en ROTEM/TEG); no mezclar con sangre.",
+      "sources": [
+        "EUROPEAN-TRAUMA-BLEEDING-2023",
+        "CRASH-2",
+        "CIMA-49708"
+      ],
+      "origin_profiles": [
+        "tx-major-trauma-hemorrhagic-shock-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-major-trauma-hemorrhagic-shock-adult",
+        "tx-obstetric-emergencies-preeclampsia-eclampsia-pph"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-WIDE-COMPLEX-NO-VERAPAMIL-AND-ADENOSINE-ASTHMA",
+      "origin_tier": "P1_BATCH_4",
+      "category": "arrhythmia_harm_prevention",
+      "rule_es": "PROHIBIDO verapamilo/diltiazem en taquicardia regular de QRS ancho no filiada; PROHIBIDA adenosina en broncoespasmo activo grave y en FA preexcitada irregular (WPW).",
+      "sources": [
+        "ESC-2019-SVT",
+        "ESC-2022-VA-SCD",
+        "CIMA-59762"
+      ],
+      "origin_profiles": [
+        "tx-bradyarrhythmia-and-tachyarrhythmia-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-bradyarrhythmia-and-tachyarrhythmia-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONF-04-BRADYCARDIA-ISO-PLUS-ACS-ARRHYTHMIA",
+      "origin_tier": "P1_BATCH_4",
+      "category": "resolved_normalized_references",
+      "rule_es": "En bradicardia + SCA/isquemia activa: evitar isoprenalina por aumento de consumo miocárdico de O2 y arritmias -> priorizar marcapasos.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-bradyarrhythmia-and-tachyarrhythmia-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-bradyarrhythmia-and-tachyarrhythmia-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-AORTIC-BETA-BLOCKER-BEFORE-VASODILATOR-AND-NO-SL-NIFEDIPINE",
+      "origin_tier": "P1_BATCH_5",
+      "category": "aortic_anti_impulse_safety",
+      "rule_es": "En disección aórtica: bloqueo beta IV (FC <= 60 lpm) SIEMPRE antes de vasodilatador (PAS 100–120 mmHg); prohibido nifedipino sublingual en crisis hipertensivas.",
+      "sources": [
+        "ESC-2024-PAAD-AORTIC",
+        "ESC-2024-HYPERTENSION"
+      ],
+      "origin_profiles": [
+        "tx-hypertensive-emergency-and-aortic-dissection-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-hypertensive-emergency-and-aortic-dissection-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-BRONCHIOLITIS-NO-SABA-STEROIDS-ABX",
+      "origin_tier": "P1_BATCH_5",
+      "category": "pediatric_choosing_wisely",
+      "rule_es": "Bronquiolitis típica < 2 años: tratamiento exclusivamente de soporte (lavados SF, hidratación, O2 si < 90–92 %); no prescribir salbutamol, corticoides ni antibióticos de rutina.",
+      "sources": [
+        "NICE-NG9-AAP-BRONCHIOLITIS"
+      ],
+      "origin_profiles": [
+        "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis"
+      ],
+      "referenced_by_profiles": [
+        "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-CLEVIDIPINE-LIPID-EMULSION-SOY-EGG-12H",
+      "origin_tier": "P1_BATCH_5",
+      "category": "lipid_emulsion_allergy_and_hangtime",
+      "rule_es": "Cleviprex (CIMA 76595): contraindicado alergia a soja/cacahuete/huevo, no diluir, vía dedicada y caducidad estricta 12 h tras perforar el tapón.",
+      "sources": [
+        "CIMA-76595"
+      ],
+      "origin_profiles": [
+        "tx-hypertensive-emergency-and-aortic-dissection-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-hypertensive-emergency-and-aortic-dissection-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-MYXEDEMA-CARDIAC-LOAD-AND-PASSIVE-REWARMING",
+      "origin_tier": "P1_BATCH_5",
+      "category": "endocrine_cardiac_and_stability_guard",
+      "rule_es": "Coma mixedematoso: hidrocortisona IV SIEMPRE antes de levotiroxina IV; reducir dosis inicial de levotiroxina en ancianos/cardiopatía; calentamiento pasivo; perfusión Levotiroxina Sanofi válida máx 2 h.",
+      "sources": [
+        "ATA-2014-HYPOTHYROIDISM",
+        "CIMA-77114"
+      ],
+      "origin_profiles": [
+        "tx-thyroid-storm-and-myxedema-coma-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-thyroid-storm-and-myxedema-coma-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-NEONATAL-CEFTRIAXONE-CONTRAINDICATED-LE28D",
+      "origin_tier": "P1_BATCH_5",
+      "category": "neonatal_kernicterus_and_calcium_fatal",
+      "rule_es": "PROHIBIDA ceftriaxona en neonatos <= 28 días (riesgo kernícterus y precipitación fatal con calcio) -> usar Cefotaxima + Ampicilina.",
+      "sources": [
+        "CIMA-62635",
+        "AAP-2021-FEBRILE-INFANT-8-60D"
+      ],
+      "origin_profiles": [
+        "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis"
+      ],
+      "referenced_by_profiles": [
+        "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-PANCREATITIS-MODERATE-FLUIDS-NO-PROPHYLACTIC-ABX",
+      "origin_tier": "P1_BATCH_5",
+      "category": "avoid_harm_pancreatitis",
+      "rule_es": "Ringer Lactato moderado (1,5 mL/kg/h; bolo 10 mL/kg solo si hipovolemia) evitando pauta agresiva; prohibidos antibióticos profilácticos en pancreatitis sin infección/colangitis.",
+      "sources": [
+        "ACG-2024-ACUTE-PANCREATITIS",
+        "WATERFALL-2022-NEJM"
+      ],
+      "origin_profiles": [
+        "tx-acute-pancreatitis-and-cholangitis-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acute-pancreatitis-and-cholangitis-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-PIPTAZ-VANCOMYCIN-NEPHROTOXICITY-AND-AMINOGLYCOSIDE-INCOMPAT",
+      "origin_tier": "P1_BATCH_5",
+      "category": "nephrotoxicity_and_incompatibility",
+      "rule_es": "Piperacilina/tazobactam + vancomicina aumenta el riesgo de AKI; no mezclar en la misma vía con aminoglucósidos (inactivación in vitro).",
+      "sources": [
+        "CIMA-71601",
+        "CIMA-68080"
+      ],
+      "origin_profiles": [
+        "tx-acute-pancreatitis-and-cholangitis-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acute-pancreatitis-and-cholangitis-adult",
+        "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult",
+        "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult",
+        "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-THYROID-STORM-SEQUENCE-AND-NO-ASPIRIN",
+      "origin_tier": "P1_BATCH_5",
+      "category": "endocrine_sequence_and_drug_harm",
+      "rule_es": "Tormenta tiroidea: tionamida SIEMPRE >= 1 h antes de yodo (evita Jod-Basedow); prohibido AAS/salicilatos para fiebre (usar paracetamol).",
+      "sources": [
+        "ATA-2016-HYPERTHYROIDISM",
+        "CIMA-24700"
+      ],
+      "origin_profiles": [
+        "tx-thyroid-storm-and-myxedema-coma-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-thyroid-storm-and-myxedema-coma-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-AACG-NO-MYDRIATICS-AND-TIMOLOL-ASTHMA-BRADY",
+      "origin_tier": "P1_BATCH_6",
+      "category": "ophthalmic_systemic_safety",
+      "rule_es": "Prohibidos midriáticos/anticolinérgicos en cierre angular; Timolol tópico (CIMA 55236) contraindicado en asma/EPOC grave y BAV (ocluir punto lagrimal 2 min); Edemox (CIMA 24408) contraindicado en alergia a sulfamidas e IR/IH grave.",
+      "sources": [
+        "AAO-PACD-PPP-2026",
+        "CIMA-24408",
+        "CIMA-55236"
+      ],
+      "origin_profiles": [
+        "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-CVT-ANTICOAGULATE-EVEN-WITH-VENOUS-ICH",
+      "origin_tier": "P1_BATCH_6",
+      "category": "neurovascular_anticoagulation_guard",
+      "rule_es": "En TVC confirmada: iniciar HBPM terapéutica incluso si coexiste hemorragia intracerebral venosa (excepción VITT/TIH -> no heparina); TC simple normal NO descarta TVC.",
+      "sources": [
+        "AHA-ASA-2024-CVT"
+      ],
+      "origin_profiles": [
+        "tx-high-risk-acute-headache-gca-and-cvt-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-high-risk-acute-headache-gca-and-cvt-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-EPISTAXIS-NO-BILATERAL-CAUTERY-AND-RESORBABLE-PACK-OAC",
+      "origin_tier": "P1_BATCH_6",
+      "category": "ent_airway_and_septal_safety",
+      "rule_es": "Prohibida cauterización septal bilateral simultánea; usar taponamiento reabsorbible en pacientes anticoagulados; todo taponamiento posterior requiere ingreso monitorizado.",
+      "sources": [
+        "AAO-HNS-2020-EPISTAXIS"
+      ],
+      "origin_profiles": [
+        "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-GCA-NEVER-DELAY-STEROIDS-FOR-BIOPSY",
+      "origin_tier": "P1_BATCH_6",
+      "category": "vision_salvage_time_critical",
+      "rule_es": "Prohibido retrasar corticoides (metilprednisolona 500–1000 mg IV si síntomas visuales; prednisona 40–60 mg VO si no visuales) esperando biopsia temporal o ecografía.",
+      "sources": [
+        "EULAR-2018-GCA",
+        "BSR-2020-GCA"
+      ],
+      "origin_profiles": [
+        "tx-high-risk-acute-headache-gca-and-cvt-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-high-risk-acute-headache-gca-and-cvt-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-HYDRALAZINE-NO-GLUCOSE-NO-METALS-AND-OBSTETRIC-TERATOGENS",
+      "origin_tier": "P1_BATCH_6",
+      "category": "incompatibility_and_teratogen",
+      "rule_es": "Hydrapres (CIMA 56236): incompatible con soluciones glucosadas y metales (filtro no metálico, uso inmediato); prohibidos IECA/ARA-II/nitroprusiato durante la gestación.",
+      "sources": [
+        "CIMA-56236",
+        "ACOG-PB222"
+      ],
+      "origin_profiles": [
+        "tx-obstetric-emergencies-preeclampsia-eclampsia-pph"
+      ],
+      "referenced_by_profiles": [
+        "tx-obstetric-emergencies-preeclampsia-eclampsia-pph"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-IAI-STOP-IT-4D-AND-DIVERTICULITIS-NO-NSAIDS",
+      "origin_tier": "P1_BATCH_6",
+      "category": "antimicrobial_stewardship_and_gi_perforation",
+      "rule_es": "Limitar antibióticos a 4 días fijos tras control adecuado del foco (STOP-IT); evitar AINEs en diverticulitis aguda por mayor riesgo de perforación/hemorragia.",
+      "sources": [
+        "STOP-IT-2015-NEJM",
+        "WSES-2020"
+      ],
+      "origin_profiles": [
+        "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-OXYTOCIN-NO-RAPID-IV-BOLUS-AND-METHYLERGOMETRINE-HTN",
+      "origin_tier": "P1_BATCH_6",
+      "category": "obstetric_hemodynamic_safety",
+      "rule_es": "Syntocinon (CIMA 39393): prohibido bolo IV directo rápido (hipotensión aguda/taquicardia refleja); metilergometrina contraindicada en HTA/preeclampsia; carboprost contraindicado en asma.",
+      "sources": [
+        "CIMA-39393",
+        "WHO-PPH-2025"
+      ],
+      "origin_profiles": [
+        "tx-obstetric-emergencies-preeclampsia-eclampsia-pph"
+      ],
+      "referenced_by_profiles": [
+        "tx-obstetric-emergencies-preeclampsia-eclampsia-pph"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-AUR-URETHRAL-TRAUMA-SUPRAPUBIC-AND-POSTOBSTRUCTIVE-DIURESIS",
+      "origin_tier": "P1_BATCH_7",
+      "category": "urologic_trauma_and_diuresis_safety",
+      "rule_es": "Prohibido sondaje uretral a ciegas si sangre en meato/hematoma perineal/fractura pélvica (-> Urología/suprapúbica); drenaje continuo sin pinzamiento; ingreso si diuresis postobstructiva (> 200 mL/h x 2 h) o AKI.",
+      "sources": [
+        "EAU-MALE-LUTS-AUR"
+      ],
+      "origin_profiles": [
+        "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric"
+      ],
+      "referenced_by_profiles": [
+        "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-BURN-NO-FIRST-DEGREE-TBSA-TIME-FROM-INJURY-IVY-INDEX",
+      "origin_tier": "P1_BATCH_7",
+      "category": "burn_resuscitation_fluid_creep",
+      "rule_es": "Excluir 1.er grado del %TBSA; contar las 8 h iniciales desde la hora de la quemadura; titular por diuresis 0,5–1 mL/kg/h y vigilar Índice de Ivy (250 mL/kg).",
+      "sources": [
+        "ABA-2023-BURN-RESUSCITATION-CPG"
+      ],
+      "origin_profiles": [
+        "tx-major-burns-and-smoke-inhalation-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-major-burns-and-smoke-inhalation-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-CEFEPIME-RENAL-NEUROTOXICITY",
+      "origin_tier": "P1_BATCH_7",
+      "category": "renal_neurotoxicity_guard",
+      "rule_es": "Cefepima (CIMA 80919): ajustar mantenimiento según Cockcroft-Gault para prevenir encefalopatía, mioclonías y estatus epiléptico no convulsivo.",
+      "sources": [
+        "CIMA-80919-CEFEPIMA-SALA"
+      ],
+      "origin_profiles": [
+        "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-HCM-NO-ROUTINE-FUROSEMIDE-CALCITONIN-72H-ZOMETA-15MIN",
+      "origin_tier": "P1_BATCH_7",
+      "category": "oncologic_metabolic_safety",
+      "rule_es": "En HCM: no usar furosemida de rutina antes de rehidratar; Zometa 4 mg infundir en >= 15 min en vía dedicada (evitar si CrCl < 30 mL/min); limitar calcitonina a 48–72 h (taquifilaxia); vigilar hipocalcemia grave por Xgeva en ERC.",
+      "sources": [
+        "ENDOCRINE-SOCIETY-2023-HCM",
+        "CIMA-01176004-01176007-ZOMETA",
+        "EMA-XGEVA-DENOSUMAB"
+      ],
+      "origin_profiles": [
+        "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-RASBURICASE-G6PD-HEMOLYSIS-AND-ICE-TUBE",
+      "origin_tier": "P1_BATCH_7",
+      "category": "hematologic_hemolysis_and_preanalytical",
+      "rule_es": "Fasturtec (EMA): contraindicación absoluta en déficit de G6PD (hemólisis aguda/metahemoglobinemia); no agitar; medir ácido úrico en tubo enfriado en hielo (< 4 h).",
+      "sources": [
+        "EMA-FASTURTEC-RASBURICASE"
+      ],
+      "origin_profiles": [
+        "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-RHABDO-NO-ROUTINE-BICARB-MANNITOL-OR-ASYMPT-CA",
+      "origin_tier": "P1_BATCH_7",
+      "category": "avoid_harm_rhabdomyolysis",
+      "rule_es": "No administrar bicarbonato ni manitol de rutina en rabdomiólisis (manitol contraindicado en anuria/IC); no administrar calcio IV en hipocalcemia asintomática.",
+      "sources": [
+        "EAST-2022-RHABDOMYOLYSIS-PMG",
+        "KDIGO-AKI-GUIDELINE"
+      ],
+      "origin_profiles": [
+        "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-SMOKE-CYANIDE-HYDROXOCOBALAMIN-NO-NITRITES",
+      "origin_tier": "P1_BATCH_7",
+      "category": "antidote_and_lab_interference",
+      "rule_es": "Cyanokit 5 g IV en 15 min (200 mL NaCl 0,9 %); prohibidos nitritos en inhalación de humo con CO; advertir interferencia colorimétrica en laboratorio y cooximetría.",
+      "sources": [
+        "EMA-CYANOKIT-HYDROXOCOBALAMIN"
+      ],
+      "origin_profiles": [
+        "tx-major-burns-and-smoke-inhalation-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-major-burns-and-smoke-inhalation-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-TAMSULOSIN-IFIS-CATARACT-AND-ORTHOSTATIC",
+      "origin_tier": "P1_BATCH_7",
+      "category": "alpha_blocker_ophthalmic_and_syncope",
+      "rule_es": "Tamsulosina 0,4 mg (CIMA 67233/67308): contraindicada en hipotensión ortostática e IH grave; tragar entera tras desayuno; alerta IFIS en cirugía de cataratas/glaucoma.",
+      "sources": [
+        "CIMA-67233-67308-67339-TAMSULOSINA"
+      ],
+      "origin_profiles": [
+        "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric"
+      ],
+      "referenced_by_profiles": [
+        "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-TESTICULAR-TORSION-NO-US-DELAY",
+      "origin_tier": "P1_BATCH_7",
+      "category": "surgical_organ_salvage_time_critical",
+      "rule_es": "En sospecha clínica alta de torsión testicular (ventana <= 6 h): prohibido retrasar quirófano esperando Doppler; detorsión manual nunca evita orquidopexia bilateral.",
+      "sources": [
+        "EAU-2026-PAEDIATRIC-UROLOGY-TORSION"
+      ],
+      "origin_profiles": [
+        "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric"
+      ],
+      "referenced_by_profiles": [
+        "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-TLS-NO-BICARBONATE-NO-ASYMPTOMATIC-CALCIUM",
+      "origin_tier": "P1_BATCH_7",
+      "category": "metabolic_nephrocalcinosis_guard",
+      "rule_es": "En SLT: prohibida alcalinización urinaria rutinaria con bicarbonato y prohibido calcio IV en hipocalcemia asintomática (precipitación de fosfato cálcico).",
+      "sources": [
+        "IDSA-ESMO-NCCN-FEBRILE-NEUTROPENIA"
+      ],
+      "origin_profiles": [
+        "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "CONF-05-SEVERE-HYPERKALEMIA-PLUS-CKD-OR-OLIGURIA",
+      "origin_tier": "P1_BATCH_7",
+      "category": "resolved_normalized_references",
+      "rule_es": "En rabdomiólisis con hiperpotasemia/anuria: evitar fluidos con potasio y activar hemodiálisis precoz.",
+      "sources": [],
+      "origin_profiles": [
+        "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-ALI-RUTHERFORD-IIB-NO-DELAY-AND-III-NO-REVASC",
+      "origin_tier": "P1_BATCH_8",
+      "category": "limb_and_life_reperfusion_guard",
+      "rule_es": "IAA Rutherford IIb (déficit motor): revascularización emergente sin demora por imagen; Rutherford III (irreversible/rigor): prohibida revascularización por síndrome de reperfusión fatal (-> amputación primaria); no elevar extremidad ni aplicar calor.",
+      "sources": [
+        "ESC-2024-PAAD-ALI",
+        "ESVS-2020-ALI"
+      ],
+      "origin_profiles": [
+        "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-AMI-NORMAL-LACTATE-NO-RULEOUT-AND-NO-CTA-DELAY",
+      "origin_tier": "P1_BATCH_8",
+      "category": "mesenteric_ischemia_time_critical",
+      "rule_es": "Un lactato sérico normal NO descarta isquemia mesentérica aguda precoz; prohibido retrasar la angio-TC bifásica esperando creatinina.",
+      "sources": [
+        "WSES-2017-2022-AMI"
+      ],
+      "origin_profiles": [
+        "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-NSTI-SURGERY-FIRST-ANTITOXIN-AND-LINEZOLID-SEROTONIN",
+      "origin_tier": "P1_BATCH_8",
+      "category": "surgical_emergency_and_antitoxin",
+      "rule_es": "En NSTI/Fournier: desbridamiento quirúrgico emergente sin demora por imagen ni LRINEC + inhibidor ribosómico antitoxina obligatorio (Clindamicina CIMA 63669 o Linezolid CIMA 80027).",
+      "sources": [
+        "WSES-2018-2022-NSTI-FOURNIER",
+        "CIMA-63669-CLINDAMICINA-NORMON",
+        "CIMA-80027-LINEZOLID-SANDOZ"
+      ],
+      "origin_profiles": [
+        "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-OLANZAPINE-IM-NO-CONCURRENT-PARENTERAL-BZD",
+      "origin_tier": "P1_BATCH_8",
+      "category": "fatal_respiratory_depression_interaction",
+      "rule_es": "Zyprexa IM (EMA): prohibida coadministración con benzodiacepinas parenterales; exigir separación mínima >= 1 hora por riesgo de colapso cardiorrespiratorio fatal.",
+      "sources": [
+        "EMA-ZYPREXA-OLANZAPINE-IM"
+      ],
+      "origin_profiles": [
+        "tx-severe-agitation-serotonin-syndrome-and-nms-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-severe-agitation-serotonin-syndrome-and-nms-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-SBP-NO-PARACENTESIS-DELAY-FOR-INR-AND-NO-AMMONIA-TITRATION",
+      "origin_tier": "P1_BATCH_8",
+      "category": "cirrhosis_choosing_wisely",
+      "rule_es": "No retrasar paracentesis diagnóstica ni transfundir PFC rutinariamente por INR elevado; no titular lactulosa por niveles seriados de amonio ni restringir proteínas en EH.",
+      "sources": [
+        "EASL-2018-DECOMPENSATED-CIRRHOSIS-AND-2022-HE"
+      ],
+      "origin_profiles": [
+        "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB",
+      "origin_tier": "P1_BATCH_8",
+      "category": "toxidrome_drug_interaction",
+      "rule_es": "Linezolid (CIMA 80027) es IMAO débil (riesgo de síndrome serotoninérgico con ISRS/IRSN/tramadol); en hipertermia muscular los antitérmicos son ineficaces; no asociar dantroleno con calcioantagonistas.",
+      "sources": [
+        "CIMA-80027-LINEZOLID-SANDOZ",
+        "EMA-AGILUS-DANTROLENE"
+      ],
+      "origin_profiles": [
+        "tx-severe-agitation-serotonin-syndrome-and-nms-adult",
+        "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-severe-agitation-serotonin-syndrome-and-nms-adult",
+        "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-SJS-TEN-IMMEDIATE-DRUG-STOP-OPHTH-24H-NO-PROPHYLACTIC-ABX",
+      "origin_tier": "P1_BATCH_8",
+      "category": "scar_life_and_vision_salvage",
+      "rule_es": "En SSJ/NET: suspender al instante todo fármaco sospechoso, Oftalmología en <= 24 h, traslado a Unidad de Quemados si > 10 % BSA y prohibidos antibióticos profilácticos rutinarios.",
+      "sources": [
+        "BAD-2016-SJS-TEN"
+      ],
+      "origin_profiles": [
+        "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-TERLIPRESSIN-HRS-RESPIRATORY-FAILURE-ACLF3-EMA2022",
+      "origin_tier": "P1_BATCH_8",
+      "category": "ema_prac_fatal_respiratory_failure",
+      "rule_es": "EMA PRAC Nov 2022: evitar terlipresina en SHR-1 si ACLF Grado 3, SpO2 < 90 % o SCr >= 5 mg/dL; preferir perfusión continua IV frente a bolos y vigilar SpO2/sepsis.",
+      "sources": [
+        "EMA-PRAC-CMDH-2022-TERLIPRESSIN-HRS1",
+        "CIMA-72359-61412-62635"
+      ],
+      "origin_profiles": [
+        "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-ACS-DO-NOT-WAIT-FOR-PULSELESSNESS",
+      "origin_tier": "P1_BATCH_9",
+      "category": "limb_salvage_time_critical",
+      "rule_es": "La pérdida de pulso es signo tardío/irreversible en síndrome compartimental agudo: nunca esperar a ausencia de pulsos para fasciotomía; extremidad a nivel cardiaco (sin elevar ni hielo) y retirar vendajes hasta piel.",
+      "sources": [
+        "BOAST4-EAST-OPEN-FRACTURES-AAOS-ACS"
+      ],
+      "origin_profiles": [
+        "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-AWS-NO-ANTIPSYCHOTIC-MONOTHERAPY-AND-PROPYLENE-GLYCOL-TOX",
+      "origin_tier": "P1_BATCH_9",
+      "category": "withdrawal_seizure_and_excipient_safety",
+      "rule_es": "Prohibida monoterapia con haloperidol en DTs (baja umbral convulsivo); Valium IV (CIMA 39943) contiene 828 mg/mL propilenglicol y requiere IV muy lenta 0,5-1 mL/min; Luminal (CIMA 3905) contraindicado en intoxicación alcohólica aguda y porfiria.",
+      "sources": [
+        "ASAM-2020-ALCOHOL-WITHDRAWAL",
+        "CIMA-39943-85969-DIAZEPAM",
+        "CIMA-3905-LUMINAL"
+      ],
+      "origin_profiles": [
+        "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-CEFAZOLIN-IM-LIDOCAINE-NEVER-IV",
+      "origin_tier": "P1_BATCH_9",
+      "category": "route_safety_lidocaine_intrathecal",
+      "rule_es": "Prohibido administrar IV la cefazolina IM con lidocaína (CIMA 64848); prohibida vía intratecal (convulsiones); no mezclar gentamicina con betalactámicos en la misma línea.",
+      "sources": [
+        "CIMA-64850-64848-CEFAZOLINA",
+        "CIMA-63854-GENTAMICINA-BRAUN"
+      ],
+      "origin_profiles": [
+        "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-GBS-NO-STEROIDS-NO-SECOND-IVIG",
+      "origin_tier": "P1_BATCH_9",
+      "category": "gbs_harm_and_hyperkalemia_intubation",
+      "rule_es": "EAN/PNS 2023 SGB: prohibidos corticoides (solos o con IVIg) y 2.º ciclo rutinario de IVIg; prohibida succinilcolina en intubación de SGB (hiperpotasemia mortal).",
+      "sources": [
+        "EAN-PNS-2023-GBS"
+      ],
+      "origin_profiles": [
+        "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-IE-DELAY-RIFAMPICIN-3-5D-AND-NO-IVT-IN-STROKE",
+      "origin_tier": "P1_BATCH_9",
+      "category": "endocarditis_resistance_and_hemorrhage",
+      "rule_es": "ESC 2023 EI: extraer 3 sets hemocultivos antes de empírico; retrasar rifampicina 3-5 días en EI protésica; prohibida trombólisis IV en ictus por EI; no mezclar cloxacilina con aminoglucósidos (inactivación mutua).",
+      "sources": [
+        "ESC-2023-INFECTIVE-ENDOCARDITIS",
+        "CIMA-63636-63637-CLOXACILINA"
+      ],
+      "origin_profiles": [
+        "tx-infective-endocarditis-and-septic-arthritis-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-infective-endocarditis-and-septic-arthritis-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-MG-DRUG-EXACERBATION-AND-NO-SUCCINYLCHOLINE-GBS",
+      "origin_tier": "P1_BATCH_9",
+      "category": "neuromuscular_junction_blockers",
+      "rule_es": "En miastenia gravis prohibidos aminoglucósidos, fluoroquinolonas, macrólidos, MgSO4 y betabloqueantes; en intubación de MG reducir rocuronio ~50 %.",
+      "sources": [
+        "MG-INTL-CONSENSUS-2020-2021",
+        "CIMA-63854-GENTAMICINA-BRAUN"
+      ],
+      "origin_profiles": [
+        "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-MG-HOLD-PYRIDOSTIGMINE-INTUBATED-AND-STEROID-DIP",
+      "origin_tier": "P1_BATCH_9",
+      "category": "cholinergic_secretions_and_steroid_dip",
+      "rule_es": "Mestinon (CIMA 23524): suspender temporalmente una vez intubado en crisis miasténica; advertir empeoramiento inicial paradójico al iniciar corticoides.",
+      "sources": [
+        "CIMA-23524-MESTINON",
+        "MG-INTL-CONSENSUS-2020-2021"
+      ],
+      "origin_profiles": [
+        "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-SCI-NO-ROUTINE-HIGH-DOSE-STEROIDS-AND-MAP-75-95",
+      "origin_tier": "P1_BATCH_9",
+      "category": "neurotrauma_hemodynamic_and_steroid_guard",
+      "rule_es": "LMA aguda: mantener PAM 75-80 a <= 90-95 mmHg durante 3-7 días (AOSpine 2024) + descompresión <= 24 h; prohibidas megadosis rutinarias de metilprednisolona (CNS/AANS Nivel I en contra).",
+      "sources": [
+        "AOSPINE-PRAXIS-2024-SCI",
+        "CNS-AANS-2013-SCI-STEROIDS"
+      ],
+      "origin_profiles": [
+        "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-SEPTIC-ARTHRITIS-CRYSTALS-NO-RULEOUT-AND-WASHOUT",
+      "origin_tier": "P1_BATCH_9",
+      "category": "joint_salvage_diagnostic_pitfall",
+      "rule_es": "Artrocentesis previa a antibióticos (salvo shock o prótesis -> Traumatología); presencia de cristales NO descarta artritis séptica concomitante; lavado articular urgente obligatorio.",
+      "sources": [
+        "BSR-BOA-BSAC-SEPTIC-ARTHRITIS"
+      ],
+      "origin_profiles": [
+        "tx-infective-endocarditis-and-septic-arthritis-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-infective-endocarditis-and-septic-arthritis-adult"
+      ],
+      "runtime_allowed": false
+    },
+    {
+      "alert_id": "ALR-WERNICKE-THIAMINE-AND-NEVER-DELAY-GLUCOSE-IN-HYPOGLYCEMIA",
+      "origin_tier": "P1_BATCH_9",
+      "category": "neurologic_metabolic_salvage",
+      "rule_es": "En sospecha de Wernicke: Benerva 500 mg IV c/8 h x 2-3 d + reposición de magnesio; administrar tiamina antes de sueros glucosados de mantenimiento, pero NUNCA retrasar dextrosa IV en hipoglucemia aguda confirmada.",
+      "sources": [
+        "NICE-CG100-EFNS-WERNICKE",
+        "CIMA-17464-BENERVA"
+      ],
+      "origin_profiles": [
+        "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult"
+      ],
+      "referenced_by_profiles": [
+        "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult"
+      ],
+      "runtime_allowed": false
+    }
+  ]
+}

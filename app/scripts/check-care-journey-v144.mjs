@@ -152,6 +152,28 @@ await withClinicalApp(async ({ page, base, browser }) => {
   report.journeys.push({ id: 'no-case-data-in-urls', visited: visited.length, leaks: 0 });
   report.journeys.push({ id: 'fast-pediatric-anaphylaxis-contract', age_months_not_derived: 'PASS', confirmations_unset: 'PASS' });
 
+  // Third synthetic case: the engine refuses (no diagnosis, no calculation contract). What FAST read is not lost: the note opens with it,
+  // the recorded allergy is shown beside the TREATMENT review, and the calculator reached through the menu starts from the episode weight.
+  await page.goto(`${base}/fast`);
+  await page.getByTestId('fast-input').fill('shock séptico 62 años 72 kg alérgico a penicilina');
+  await page.getByTestId('fast-input').press('Enter');
+  await page.getByRole('checkbox', { name: /no contiene datos identificativos/ }).check();
+  await page.getByTestId('fast-engine-run').click();
+  await page.getByTestId('fast-engine-blocked').waitFor();
+  assert.equal(await page.getByTestId('fast-engine-continue').count(), 0, 'a refused engine offers no proposal to continue');
+  await page.getByTestId('fast-engine-open-note').click();
+  await page.waitForURL(/clinical-note/);
+  assert.equal(await page.getByLabel('Peso (kg)', { exact: true }).inputValue(), '72', 'weight reaches the note even when the engine refuses');
+  await page.getByTestId('note-tab-plan').click();
+  assert.match(await page.getByTestId('therapy-recorded-allergies').innerText(), /penicilina \[\?\]/, 'the allergy read from the text is visible beside the review checkbox');
+  await page.locator('header a, nav a').filter({ hasText: 'Calculadora' }).first().click();
+  await page.waitForURL(/calculator/);
+  assert.equal(await page.getByTestId('calc-weight').inputValue(), '72', 'calculator starts from the episode weight');
+  await page.locator('header a, nav a').filter({ hasText: 'Nota clínica' }).first().click();
+  await page.waitForURL(/clinical-note/);
+  assert.equal(await page.getByLabel('Edad', { exact: true }).first().inputValue(), '62', 'the episode survives the round trip to the calculator');
+  report.journeys.push({ id: 'refused-engine-keeps-case-data', weight: '72', allergen_visible_in_treatment: 'PASS', calculator_weight_from_episode: 'PASS', round_trip: 'PASS' });
+
   assert.deepEqual(report.errors, []);
 });
 console.log(JSON.stringify(report, null, 2));
