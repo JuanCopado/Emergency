@@ -9,7 +9,8 @@
     "settings": "설정",
     "about": "정보",
     "clinicalNote": "임상 노트",
-    "clinical": "임상"
+    "clinical": "임상",
+    "more": "더보기"
   },
   "a11y": {
     "skip": "본문으로 건너뛰기",
@@ -32,7 +33,10 @@
     "placeholder": "약물 검색(예: 노르에피네프린, 프로포폴)…",
     "submit": "검색",
     "hint": "약물 이름을 입력하고 검색을 선택하세요. Esc 키로 지웁니다.",
-    "clear": "검색 지우기"
+    "clear": "검색 지우기",
+    "tools": "도구 및 약물 검색",
+    "toolsPlaceholder": "주입, 임상 노트, 점수, 시술…",
+    "close": "닫기"
   },
   "home": {
     "eyebrow": "국제 프로젝트 · 임상 참고자료 및 도구",
@@ -99,5 +103,9 @@
   },
   "footer": {
     "content": "내용 {{version}}"
+  },
+  "draft": {
+    "short": "임시본 · 임상 검증 대기 중",
+    "more": "면책 조항 읽기"
   }
 }

@@ -9,7 +9,8 @@
     "settings": "Ajustes",
     "about": "Acerca de",
     "clinicalNote": "Nota clínica",
-    "clinical": "Patologías"
+    "clinical": "Patologías",
+    "more": "Más"
   },
   "a11y": {
     "skip": "Saltar al contenido principal",
@@ -34,14 +35,20 @@
     "pill": "Borrador",
     "title": "Contenido en borrador — no validado clínicamente",
     "body": "Transcrito de los módulos de referencia v1.35 y pendiente de revisión clínica humana. Verifique con los protocolos locales, las concentraciones estándar de farmacia y la ficha técnica. Prevalece el juicio clínico.",
-    "more": "Leer el aviso legal"
+    "more": "Leer el aviso legal",
+    "short": "Borrador · validación clínica pendiente"
   },
   "search": {
     "label": "Buscar fármacos",
     "placeholder": "Buscar un fármaco (p. ej. noradrenalina, propofol)…",
     "submit": "Buscar",
     "hint": "Escribe un nombre de fármaco y pulsa Buscar. Pulsa Escape para borrar.",
-    "clear": "Borrar búsqueda"
+    "clear": "Borrar búsqueda",
+    "tools": "Buscar herramientas y fármacos",
+    "toolsPlaceholder": "Perfusión, nota clínica, escala, procedimiento…",
+    "close": "Cerrar",
+    "toolsEmpty": "Nada encontrado. Pruebe con otro nombre.",
+    "toolsStatus": "Resultados: {{count}}"
   },
   "home": {
     "eyebrow": "Proyecto internacional · referencia y herramientas clínicas",
@@ -77,7 +84,9 @@
     "referenceCount_other": "{{count}} guías",
     "openReferences": "Ver guías",
     "allReferenceGuides": "Ver todas las guías",
-    "corticosteroids": "Corticoides · adultos y pediatría"
+    "corticosteroids": "Corticoides · adultos y pediatría",
+    "tasksTitle": "Tareas asistenciales",
+    "tasksHint": "Elija qué necesita hacer ahora."
   },
   "groups": {
     "vasoactive": {
@@ -444,7 +453,8 @@
   "noteDraft": {
     "new": "Nueva nota",
     "discardConfirm": "¿Descartar el borrador de este episodio e iniciar una nota vacía? Esta acción no se puede deshacer.",
-    "memoryOnly": "El borrador se conserva solo en la memoria de esta pestaña al navegar. Exporte antes de cerrar o recargar; «Nueva nota» elimina el episodio."
+    "memoryOnly": "El borrador se conserva solo en la memoria de esta pestaña al navegar. Exporte antes de cerrar o recargar; «Nueva nota» elimina el episodio.",
+    "detailsTitle": "Detalles del episodio y avisos"
   },
   "buildIdentity": {
     "label": "Compilación",
@@ -454,5 +464,16 @@
   "languageStatus": {
     "title": "Traducción de la interfaz en borrador",
     "body": "La interfaz está traducida automáticamente y no ha sido revisada por un clínico. El contenido clínico, las dosis, las calculadoras y las alertas se muestran en el idioma revisado (inglés). Verifique la terminología antes de fiarse de ella."
+  },
+  "noteLanguage": {
+    "label": "Idioma de salida de la nota",
+    "sameAsUi": "Igual que el idioma de la interfaz",
+    "help": "Es independiente del idioma de la interfaz, del idioma de los documentos importados y del país de ejercicio (Ajustes). Cambiarlo exige revisar de nuevo la nota.",
+    "names": {
+      "pt-PT": "Português (Portugal)",
+      "es-ES": "Español (España)",
+      "en": "English",
+      "zh": "中文"
+    }
   }
 }

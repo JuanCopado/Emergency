@@ -9,7 +9,8 @@
     "settings": "Definições",
     "about": "Sobre",
     "clinicalNote": "Nota clínica",
-    "clinical": "Patologias"
+    "clinical": "Patologias",
+    "more": "Mais"
   },
   "a11y": {
     "skip": "Saltar para o conteúdo principal",
@@ -34,14 +35,20 @@
     "pill": "Rascunho",
     "title": "Conteúdo em rascunho — não validado clinicamente",
     "body": "Transcrito dos módulos de referência v1.35 e pendente de revisão clínica humana. Confirme com os protocolos locais, as concentrações-padrão da farmácia e o RCM. Prevalece o juízo clínico.",
-    "more": "Ler o aviso legal"
+    "more": "Ler o aviso legal",
+    "short": "Rascunho · validação clínica pendente"
   },
   "search": {
     "label": "Pesquisar fármacos",
     "placeholder": "Pesquisar um fármaco (p. ex. noradrenalina, propofol)…",
     "submit": "Pesquisar",
     "hint": "Introduza o nome de um fármaco e selecione Pesquisar. Prima Escape para limpar.",
-    "clear": "Limpar pesquisa"
+    "clear": "Limpar pesquisa",
+    "tools": "Pesquisar ferramentas e fármacos",
+    "toolsPlaceholder": "Perfusão, nota clínica, escala, procedimento…",
+    "close": "Fechar",
+    "toolsEmpty": "Nada encontrado. Tente outro nome.",
+    "toolsStatus": "Resultados: {{count}}"
   },
   "home": {
     "eyebrow": "Projeto internacional · referência e ferramentas clínicas",
@@ -77,7 +84,9 @@
     "referenceCount_other": "{{count}} guias",
     "openReferences": "Ver guias",
     "allReferenceGuides": "Ver todos os guias",
-    "corticosteroids": "Corticosteroides · adultos e pediatria"
+    "corticosteroids": "Corticosteroides · adultos e pediatria",
+    "tasksTitle": "Tarefas assistenciais",
+    "tasksHint": "Escolha o que precisa de fazer agora."
   },
   "groups": {
     "vasoactive": {
@@ -444,7 +453,8 @@
   "noteDraft": {
     "new": "Nova nota",
     "discardConfirm": "Eliminar o rascunho deste episódio e iniciar uma nota vazia? Esta ação não pode ser anulada.",
-    "memoryOnly": "O rascunho fica apenas na memória deste separador durante a navegação. Exporte antes de fechar ou recarregar; «Nova nota» elimina o episódio."
+    "memoryOnly": "O rascunho fica apenas na memória deste separador durante a navegação. Exporte antes de fechar ou recarregar; «Nova nota» elimina o episódio.",
+    "detailsTitle": "Detalhes do episódio e avisos"
   },
   "buildIdentity": {
     "label": "Compilação",
@@ -454,5 +464,16 @@
   "languageStatus": {
     "title": "Tradução da interface em rascunho",
     "body": "A interface foi traduzida automaticamente e não foi revista por um clínico. O conteúdo clínico, as doses, as calculadoras e os alertas são apresentados no idioma revisto (inglês). Verifique a terminologia antes de confiar nela."
+  },
+  "noteLanguage": {
+    "label": "Idioma de saída da nota",
+    "sameAsUi": "Igual ao idioma da interface",
+    "help": "É independente do idioma da interface, do idioma dos documentos importados e do país de exercício (Definições). Alterá-lo obriga a rever de novo a nota.",
+    "names": {
+      "pt-PT": "Português (Portugal)",
+      "es-ES": "Español (España)",
+      "en": "English",
+      "zh": "中文"
+    }
   }
 }

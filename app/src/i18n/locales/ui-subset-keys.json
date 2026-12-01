@@ -73,5 +73,11 @@
   "home.drugCount_other",
   "home.moduleCount_other",
   "home.referenceCount_other",
-  "list.results_other"
+  "list.results_other",
+  "draft.short",
+  "nav.more",
+  "search.tools",
+  "search.toolsPlaceholder",
+  "search.close",
+  "draft.more"
 ]

@@ -22,7 +22,7 @@ export const ROUTE_CONTRACTS = [
   ['/procedures', '/procedures', '^Procedimientos$', { 'main input[type="search"]': 1, 'main a[href^="/procedures/"]': 1 }],
   ['/procedures/:id', '/procedures/PROC-VASC-007', '.+', { 'nav[aria-label="Secciones del procedimiento"]': 1, 'section[aria-label="STOP"]': 1 }],
   ['/fast', '/fast', '^Consulta rápida$', { '[data-testid="fast-input"]': 1 }],
-  ['/clinical-note', '/clinical-note', '^Apoyo al diagnóstico$', { '[data-testid="clinical-note-workspace"]': 1, 'main input[aria-label="Edad"]': 1 }],
+  ['/clinical-note', '/clinical-note', '^Nota clínica$', { '[data-testid="clinical-note-workspace"]': 1, 'main input[aria-label="Edad"]': 1 }],
   ['/blood-gas', '/blood-gas', '^Revisión de gasometrías$', { 'main input[aria-label="Documento sintético"]': 1 }],
   ['/t06-lab', '/t06-lab', '^Laboratorio T06 en localhost$', { '.t06-lab #scenario': 1 }],
   ['/clinical', '/clinical', '^Patologías y módulos$', { 'main input[aria-label="Buscar patología o módulo"]': 1 }],

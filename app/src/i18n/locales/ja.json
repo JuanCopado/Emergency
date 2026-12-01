@@ -9,7 +9,8 @@
     "settings": "設定",
     "about": "概要",
     "clinicalNote": "臨床ノート",
-    "clinical": "臨床"
+    "clinical": "臨床",
+    "more": "その他"
   },
   "a11y": {
     "skip": "メインコンテンツへスキップ",
@@ -32,7 +33,10 @@
     "placeholder": "薬剤を検索（例：ノルアドレナリン、プロポフォール）…",
     "submit": "検索",
     "hint": "薬剤名を入力して「検索」を選択します。Esc キーで消去します。",
-    "clear": "検索を消去"
+    "clear": "検索を消去",
+    "tools": "ツールと薬剤を検索",
+    "toolsPlaceholder": "点滴、臨床ノート、スコア、手技…",
+    "close": "閉じる"
   },
   "home": {
     "eyebrow": "国際プロジェクト · 臨床リファレンスとツール",
@@ -99,5 +103,9 @@
   },
   "footer": {
     "content": "内容 {{version}}"
+  },
+  "draft": {
+    "short": "草案 · 臨床検証待ち",
+    "more": "免責事項を読む"
   }
 }

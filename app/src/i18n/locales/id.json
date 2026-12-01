@@ -9,7 +9,8 @@
     "settings": "Pengaturan",
     "about": "Tentang",
     "clinicalNote": "Catatan klinis",
-    "clinical": "Klinis"
+    "clinical": "Klinis",
+    "more": "Lainnya"
   },
   "a11y": {
     "skip": "Langsung ke konten utama",
@@ -32,7 +33,10 @@
     "placeholder": "Cari obat (mis. norepinefrin, propofol)…",
     "submit": "Cari",
     "hint": "Masukkan nama obat lalu pilih Cari. Tekan Esc untuk menghapus.",
-    "clear": "Hapus pencarian"
+    "clear": "Hapus pencarian",
+    "tools": "Cari alat dan obat",
+    "toolsPlaceholder": "Infus, catatan klinis, skor, prosedur…",
+    "close": "Tutup"
   },
   "home": {
     "eyebrow": "Proyek internasional · rujukan klinis dan alat",
@@ -99,5 +103,9 @@
   },
   "footer": {
     "content": "konten {{version}}"
+  },
+  "draft": {
+    "short": "Draf · validasi klinis tertunda",
+    "more": "Baca pernyataan penyangkalan"
   }
 }

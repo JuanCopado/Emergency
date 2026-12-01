@@ -5,7 +5,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Icon, type IconName } from '../components/Icon';
 import { drugs } from '../data';
 import { AVAILABLE_GROUPS, REFERENCE_GROUPS } from '../data/moduleGroups';
-import { DraftBanner } from '../components/DraftBanner';
+import { useToolSearchOpener } from '../components/toolSearchContext';
 import { ClinicalMinimalIntro } from './ClinicalMinimalIntro';
 import homeCoverCopy from './homeCover.locales.json';
 import './clinical-minimal.css';
@@ -14,11 +14,24 @@ import { QuickAccess } from '../components/QuickAccess';
 
 const GROUP_ICON: Record<string, IconName> = { vasoactive: 'heart', sedation: 'moon' };
 
+/** Care tasks in the order of use on a shift. Labels reuse existing translations. */
+const TASKS: { to: string; testId: string; icon: IconName; tone: 'primary' | 'dark' | 'plain' }[] = [
+  { to: '/calculator', testId: 'quick-calculator', icon: 'drip', tone: 'primary' },
+  { to: '/clinical-note', testId: 'quick-note', icon: 'note', tone: 'dark' },
+  { to: '/drugs', testId: 'quick-drugs', icon: 'pill', tone: 'plain' },
+  { to: '/procedures', testId: 'quick-procedures', icon: 'syringe', tone: 'plain' },
+  { to: '/pediatrics', testId: 'quick-pediatrics', icon: 'baby', tone: 'plain' },
+  { to: '/scores', testId: 'quick-scores', icon: 'chart', tone: 'plain' },
+  { to: '/guides', testId: 'quick-guides', icon: 'book', tone: 'plain' },
+];
+const TONE = { primary: 'bg-primary text-primary-fg', dark: 'bg-fg text-bg', plain: 'border border-border bg-surface-2 hover:border-primary' } as const;
+
 export default function Home() {
   const { t, i18n } = useTranslation();
   const therapyCopy = useTherapyCopy();
   const cover = homeCoverCopy[i18n.resolvedLanguage as keyof typeof homeCoverCopy] ?? homeCoverCopy.en;
   const navigate = useNavigate();
+  const openSearch = useToolSearchOpener();
   const [searchParams] = useSearchParams();
   const clinicalMinimal = searchParams.get('design') === 'clinical-minimal';
   const [q, setQ] = useState('');
@@ -47,43 +60,54 @@ export default function Home() {
   };
   return (
     <div className={`space-y-8${clinicalMinimal ? ' clinical-minimal-preview' : ''}`}>
-      <nav aria-label={t('home.clinicalShortcuts')} className="space-y-2">
-        <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
-          <Link to="/clinical-note" data-testid="quick-note" className="flex min-h-[104px] flex-col justify-between rounded-2xl bg-fg p-4 text-bg shadow-card transition hover:opacity-90">
-            <span className="font-bold">{t('nav.clinicalNote')}</span>
-            <span className="text-xs opacity-75">{cover.noteHint}</span>
-          </Link>
-          <Link to="/calculator" data-testid="quick-calculator" aria-label={t('home.openCalculator')} aria-describedby="quick-calculator-hint" className="flex min-h-[104px] flex-col justify-between rounded-2xl border border-border bg-surface-2 p-4 transition hover:border-primary">
-            <span className="font-bold">{t('home.openCalculator')}</span>
-            <span id="quick-calculator-hint" className="text-xs text-muted">{cover.calcHint}</span>
-          </Link>
-          <Link to="/drugs" data-testid="quick-drugs" className="flex min-h-[104px] flex-col justify-between rounded-2xl border border-border bg-surface-2 p-4 transition hover:border-primary">
-            <span className="font-bold">{t('nav.drugs')}</span>
-            <span className="text-xs text-muted">{cover.drugsHint}</span>
-          </Link>
-          <Link to="/scores" data-testid="quick-scores" className="flex min-h-[104px] flex-col justify-between rounded-2xl border-2 border-fg p-4 transition hover:border-primary">
-            <span className="font-bold">{t('home.scores')}</span>
-          </Link>
+      <button type="button" onClick={openSearch} data-testid="home-global-search" aria-haspopup="dialog"
+        className="flex min-h-12 w-full items-center gap-3 rounded-2xl border border-border bg-surface px-4 text-start text-muted shadow-card transition hover:border-primary">
+        <Icon name="search" className="shrink-0" />
+        <span className="min-w-0 flex-1 break-words">{t('search.tools')}</span>
+        <kbd aria-hidden="true" className="hidden rounded-md border border-border px-1.5 text-xs sm:inline">/</kbd>
+      </button>
+      <nav aria-label={t('home.clinicalShortcuts')} className="space-y-3">
+        <div>
+          <h2 className="text-lg font-bold">{t('home.tasksTitle')}</h2>
+          <p className="text-xs text-muted">{t('home.tasksHint')}</p>
         </div>
+        <ul className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+          {TASKS.map(task => {
+            const label = task.to === '/calculator' ? t('home.openCalculator') : task.to === '/clinical-note' ? t('nav.clinicalNote') : task.to === '/drugs' ? t('nav.drugs')
+              : task.to === '/procedures' ? t('home.procedures') : task.to === '/pediatrics' ? t('home.pediatrics') : task.to === '/scores' ? t('home.scores') : t('home.guides');
+            const hint = task.to === '/calculator' ? cover.calcHint : task.to === '/clinical-note' ? cover.noteHint : task.to === '/drugs' ? cover.drugsHint : null;
+            return (
+              <li key={task.to}>
+                <Link to={task.to} data-testid={task.testId} aria-label={task.to === '/calculator' ? label : undefined} aria-describedby={task.to === '/calculator' ? 'quick-calculator-hint' : undefined}
+                  className={`flex h-full min-h-[96px] flex-col justify-between gap-2 rounded-2xl p-3.5 shadow-card transition hover:opacity-95 ${TONE[task.tone]}`}>
+                  <Icon name={task.icon} size={24} />
+                  <span className="min-w-0">
+                    <span className="block break-words font-bold leading-snug">{label}</span>
+                    {hint && <span id={task.to === '/calculator' ? 'quick-calculator-hint' : undefined} className="mt-0.5 block text-xs opacity-80">{hint}</span>}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold uppercase tracking-wide text-muted">{cover.more}</span>
           <Link to="/clinical-note#treatment" className="btn-ghost">{therapyCopy.navigationTreatment}</Link>
-          <Link to="/procedures" className="btn-ghost">{t('home.procedures')}</Link>
-          <Link to="/pediatrics" className="btn-ghost">{t('home.pediatrics')}</Link>
-          <Link to="/guides" className="btn-ghost">{t('home.guides')}</Link>
+          <Link to="/corticosteroids" className="btn-ghost">{t('home.corticosteroids')}</Link>
+          <Link to="/insulin-uci" className="btn-ghost">{t('home.insulinSimulation')}</Link>
+          <Link to="/blood-gas" className="btn-ghost">{t('home.bloodGasReview')}</Link>
+          <Link to="/clinical" className="btn-ghost">{t('home.conditions')}</Link>
         </div>
       </nav>
       <QuickAccess />
-      <section aria-labelledby="home-title" className="relative overflow-hidden rounded-3xl border border-border bg-surface p-5 shadow-card sm:p-8">
-        <div aria-hidden="true" className="pointer-events-none absolute -end-24 -top-24 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -start-16 h-64 w-64 rounded-full bg-brand/10 blur-3xl" />
-        <div className="relative">
+      <section aria-labelledby="home-title" className="rounded-2xl border border-border bg-surface p-4 sm:p-6">
+        <div>
           {clinicalMinimal ? <ClinicalMinimalIntro /> : <>
             <p className="section-title">{t('home.eyebrow')}</p>
-            <h1 id="home-title" className="mt-2 text-2xl font-extrabold tracking-tight sm:text-4xl">
+            <h1 id="home-title" className="mt-1 text-xl font-extrabold tracking-tight sm:text-3xl">
               {t('home.title')}
             </h1>
-            <p className="mt-2 max-w-2xl text-muted sm:text-lg">{t('home.subtitle')}</p>
+            <p className="mt-1 max-w-2xl text-sm text-muted sm:text-base">{t('home.subtitle')}</p>
           </>}
           <p id="home-search-hint" className="mt-5 text-sm text-muted">{t('search.hint')}</p>
           <form role="search" aria-label={t('search.label')} onSubmit={onSubmit} className="mt-5 flex max-w-2xl gap-2">
@@ -114,20 +138,10 @@ export default function Home() {
               {t('search.submit')}
             </button>
           </form>
-          <div className="mt-5 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-2">
             <Link to="/drugs" className="btn-ghost">
               <Icon name="pill" size={18} /> {t('home.browseDrugs', { count: drugs.length })}
             </Link>
-            <Link to="/guides" className="btn-ghost">
-              <Icon name="book" size={18} /> {t('home.guides')}
-            </Link>
-            <Link to="/clinical" className="btn-ghost">
-              <Icon name="heart" size={18} /> {t('home.conditions')}
-            </Link>
-            <Link to="/pediatrics" className="btn-ghost">{t('home.outpatientPediatrics')}</Link>
-            <Link to="/corticosteroids" className="btn-ghost">{t('home.corticosteroids')}</Link>
-            <Link to="/insulin-uci" className="btn-ghost">{t('home.insulinSimulation')}</Link>
-            <Link to="/blood-gas" className="btn-ghost">{t('home.bloodGasReview')}</Link>
             <Link to="/t06-lab" className="btn-ghost">{t('home.t06Lab')}</Link>
           </div>
         </div>
@@ -152,8 +166,6 @@ export default function Home() {
           ))}
         </ol>
       </section>
-
-      <DraftBanner compact />
 
       <section aria-labelledby="cat-title">
         <h2 id="cat-title" className="mb-3 text-lg font-bold">

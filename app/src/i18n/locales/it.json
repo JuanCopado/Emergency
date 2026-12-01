@@ -9,7 +9,8 @@
     "settings": "Impostazioni",
     "about": "Informazioni",
     "clinicalNote": "Nota clinica",
-    "clinical": "Clinica"
+    "clinical": "Clinica",
+    "more": "Altro"
   },
   "a11y": {
     "skip": "Vai al contenuto principale",
@@ -32,7 +33,10 @@
     "placeholder": "Cerca un farmaco (es. noradrenalina, propofol)…",
     "submit": "Cerca",
     "hint": "Inserisci il nome di un farmaco e seleziona Cerca. Premi Esc per cancellare.",
-    "clear": "Cancella ricerca"
+    "clear": "Cancella ricerca",
+    "tools": "Cerca strumenti e farmaci",
+    "toolsPlaceholder": "Infusione, nota clinica, punteggio, procedura…",
+    "close": "Chiudi"
   },
   "home": {
     "eyebrow": "Progetto internazionale · riferimento clinico e strumenti",
@@ -109,5 +113,9 @@
   },
   "footer": {
     "content": "contenuto {{version}}"
+  },
+  "draft": {
+    "short": "Bozza · validazione clinica in sospeso",
+    "more": "Leggi l'avviso legale"
   }
 }

@@ -12,7 +12,7 @@ export type McdtCard = {
   sourceReference:string;findings?:string;impression?:string;
 };
 type Draft = {
-  encounter: string; tab: NoteTab; language:ClinicalNotePayload['language']|null; age: string; ageUnit: 'years'|'months'; sex: ClinicalNotePayload['encounter']['sex'];
+  encounter: string; tab: NoteTab; language:ClinicalNotePayload['language']|null; outputLanguage:ClinicalNotePayload['language']|'ui'; age: string; ageUnit: 'years'|'months'; sex: ClinicalNotePayload['encounter']['sex'];
   origin: string; chief: string; hpi: string; pmh: string; meds: string; allergies: string;
   exam: string; problems: string; plan: string;
   discharge: {report:string;instructions:string;treatment:string;followUp:string;warningSigns:string};
@@ -38,7 +38,7 @@ let sequence = 0;
 function emptyDraft(): Draft {
   return {
     encounter: globalThis.crypto.randomUUID?.() ?? `enc-${Date.now()}-${++sequence}`,
-    tab:'history',language:null,age:'',ageUnit:'years',sex:'unknown',origin:'',chief:'',hpi:'',pmh:'',meds:'',allergies:'',exam:'',problems:'',plan:'',
+    tab:'history',language:null,outputLanguage:'ui',age:'',ageUnit:'years',sex:'unknown',origin:'',chief:'',hpi:'',pmh:'',meds:'',allergies:'',exam:'',problems:'',plan:'',
     discharge:{report:'',instructions:'',treatment:'',followUp:'',warningSigns:''},
     vitalDraft:{time:'',bp:'',hr:'',rr:'',spo2:'',oxygen:'',temp:'',gcs:''},vitalSets:[],timeline:[],
     reports:{laboratory:[],blood_gas:[],ecg:[],imaging:[],microbiology:[],other:[]},assessment:null,

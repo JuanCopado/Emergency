@@ -22,6 +22,12 @@ const PATHS = {
   syringe: 'M18 2l4 4M17 7l3-3M19 9 8.7 19.3a1 1 0 0 1-1.4 0L4.7 16.7a1 1 0 0 1 0-1.4L15 5zM9 11l4 4M5 19l-3 3M14 4l6 6',
   external: 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3',
   x: 'M18 6 6 18M6 6l12 12',
+  note: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6',
+  more: 'M5 12h.01M12 12h.01M19 12h.01',
+  drip: 'M12 2.7 6.4 10a7 7 0 1 0 11.2 0z',
+  chart: 'M3 20h18M7 20V10M12 20V4M17 20v-7',
+  baby: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM8.5 10h.01M15.5 10h.01M8.5 15a4.5 4.5 0 0 0 7 0',
+  list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
 } as const;
 
 export type IconName = keyof typeof PATHS;
