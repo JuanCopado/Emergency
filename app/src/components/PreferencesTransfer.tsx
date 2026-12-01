@@ -29,7 +29,7 @@ export function PreferencesTransfer() {
     if (!file) return;
     const result = importPreferences(await file.text());
     if (input.current) input.current.value = '';
-    if (!result.ok) { setMessage((c as Record<string, string>)[result.reason]); return; }
+    if (!result.ok) { setMessage((c as Record<string, string>)[result.reason] ?? c['invalid-file']); return; }
     // The import wrote the validated values; mirror them into the live settings so the screen follows.
     const written = exportPreferences();
     if (written.theme) settings.setTheme(written.theme);

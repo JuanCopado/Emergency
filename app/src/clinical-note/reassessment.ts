@@ -27,5 +27,5 @@ export function formatReassessmentLine(entry: Reassessment, labels: Reassessment
 
 /** Latest entry decides the visible state; an empty list has none. */
 export function latestReassessment(list: readonly Reassessment[]): Reassessment | null {
-  return list.length > 0 ? list[list.length - 1] : null;
+  return list[list.length - 1] ?? null;
 }

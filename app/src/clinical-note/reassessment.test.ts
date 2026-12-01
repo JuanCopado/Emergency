@@ -16,8 +16,8 @@ describe('reassessment record', () => {
 
   it('formats a line the physician can review and finds the latest entry', () => {
     const list: Reassessment[] = [{ id: 'a', time: '08:30', status: 'unchanged', note: 'Persiste disnea' }, { id: 'b', time: '', status: 'improved', note: '' }];
-    expect(formatReassessmentLine(list[0], labels)).toBe('08:30 · Sin cambios · Persiste disnea');
-    expect(formatReassessmentLine(list[1], labels)).toBe('Sin hora · Mejor');
+    expect(formatReassessmentLine(list[0]!, labels)).toBe('08:30 · Sin cambios · Persiste disnea');
+    expect(formatReassessmentLine(list[1]!, labels)).toBe('Sin hora · Mejor');
     expect(latestReassessment(list)?.id).toBe('b');
     expect(latestReassessment([])).toBeNull();
   });
