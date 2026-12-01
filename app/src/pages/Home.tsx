@@ -5,7 +5,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Icon, type IconName } from '../components/Icon';
 import { drugs } from '../data';
 import { AVAILABLE_GROUPS, REFERENCE_GROUPS } from '../data/moduleGroups';
-import { useToolSearchOpener } from '../components/ToolSearchDialog';
+import { useToolSearchOpener } from '../components/toolSearchContext';
 import { ClinicalMinimalIntro } from './ClinicalMinimalIntro';
 import homeCoverCopy from './homeCover.locales.json';
 import './clinical-minimal.css';

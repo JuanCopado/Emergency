@@ -9,6 +9,9 @@ import type { IconName } from '../components/Icon';
 /** Case- and accent-insensitive comparison key. Used for matching only. */
 const fold = (text: string): string => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
 
+/** Tools that already have their own slot in the primary navigation are not repeated in "More". */
+export const PRIMARY_ROUTES = ['/calculator', '/clinical-note', '/drugs'] as const;
+
 export type ToolGroup = 'care' | 'reference' | 'app';
 export type Tool = { to: string; icon: IconName; group: ToolGroup; aliases: string; labelKey?: string };
 

@@ -1,12 +1,7 @@
-import { createContext, useContext, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Icon } from './Icon';
 import { ToolSearch } from './ToolSearch';
-
-/** Lets any screen open the global search without rendering a second search box. */
-export const ToolSearchContext = createContext<{ open: () => void }>({ open: () => undefined });
-// eslint-disable-next-line react-refresh/only-export-components
-export const useToolSearchOpener = () => useContext(ToolSearchContext).open;
 
 /** Global search overlay available from every screen. Esc and the backdrop close it; Tab stays inside. */
 export function ToolSearchDialog({ open, onClose }: { open: boolean; onClose: () => void }) {

@@ -11,7 +11,8 @@ import { LocalUpdateNotice } from './LocalUpdateNotice';
 import { LanguageStatusNotice } from './LanguageStatusNotice';
 import { FavoriteButton } from './FavoriteButton';
 import { MoreMenu } from './MoreMenu';
-import { ToolSearchContext, ToolSearchDialog } from './ToolSearchDialog';
+import { ToolSearchDialog } from './ToolSearchDialog';
+import { ToolSearchContext } from './toolSearchContext';
 import { ValidationStrip } from './ValidationStrip';
 import { FAVORITE_ROUTES, type Favorite } from '../lib/favorites';
 

@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { setCaseHandoff } from '../lib/caseMemory';
 import { drugs } from '../data';
 import { filterDrugs } from '../lib/filter';
-import { labelOf, searchTools, TOOLS } from '../lib/toolCatalog';
+import { labelOf, searchTools } from '../lib/toolCatalog';
 import { Icon, type IconName } from './Icon';
 import { useFavoritesCopy } from './favoritesCopy';
 
@@ -96,6 +96,3 @@ export function ToolSearch({ autoFocus = false, onDone }: { autoFocus?: boolean;
     </div>
   );
 }
-
-/** Everything the search can reach, for tests and the "More" menu. */
-export const SEARCHABLE_ROUTES = TOOLS.map(tool => tool.to);

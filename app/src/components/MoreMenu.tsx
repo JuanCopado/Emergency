@@ -1,12 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router-dom';
-import { labelOf, TOOLS } from '../lib/toolCatalog';
+import { labelOf, PRIMARY_ROUTES, TOOLS } from '../lib/toolCatalog';
 import { Icon } from './Icon';
 import { useFavoritesCopy } from './favoritesCopy';
-
-/** Tools that already have their own slot in the primary navigation are not repeated in "More". */
-export const PRIMARY_ROUTES = ['/calculator', '/clinical-note', '/drugs'] as const;
 
 /**
  * "More" menu: every other tool in one place, on mobile (above the bottom bar) and on desktop (below the header).
