@@ -110,6 +110,7 @@
     "content": "içerik {{version}}"
   },
   "draft": {
-    "short": "Taslak · klinik doğrulama bekleniyor"
+    "short": "Taslak · klinik doğrulama bekleniyor",
+    "more": "Yasal uyarıyı oku"
   }
 }

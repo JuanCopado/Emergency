@@ -110,6 +110,7 @@
     "content": "Inhalt {{version}}"
   },
   "draft": {
-    "short": "Entwurf · klinische Validierung ausstehend"
+    "short": "Entwurf · klinische Validierung ausstehend",
+    "more": "Rechtlichen Hinweis lesen"
   }
 }

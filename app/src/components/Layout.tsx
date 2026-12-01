@@ -88,7 +88,7 @@ export function Layout() {
             </ul>
           </nav>
           <div className="ms-auto flex shrink-0 items-center gap-2">
-            {routeFavorite && <FavoriteButton favorite={routeFavorite} subject={document.title} compact />}
+            {routeFavorite && <span className="hidden min-[360px]:inline-flex"><FavoriteButton favorite={routeFavorite} subject={document.title} compact /></span>}
             <button ref={searchButton} type="button" onClick={() => setSearchOpen(true)} className="btn-ghost min-h-11 min-w-11" aria-label={t('search.tools')} aria-haspopup="dialog" data-testid="open-tool-search">
               <Icon name="search" size={18} />
             </button>

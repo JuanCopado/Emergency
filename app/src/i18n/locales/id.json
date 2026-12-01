@@ -105,6 +105,7 @@
     "content": "konten {{version}}"
   },
   "draft": {
-    "short": "Draf · validasi klinis tertunda"
+    "short": "Draf · validasi klinis tertunda",
+    "more": "Baca pernyataan penyangkalan"
   }
 }

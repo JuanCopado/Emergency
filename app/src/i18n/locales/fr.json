@@ -115,6 +115,7 @@
     "content": "contenu {{version}}"
   },
   "draft": {
-    "short": "Brouillon · validation clinique en attente"
+    "short": "Brouillon · validation clinique en attente",
+    "more": "Lire l'avis juridique"
   }
 }

@@ -115,6 +115,7 @@
     "content": "contenuto {{version}}"
   },
   "draft": {
-    "short": "Bozza · validazione clinica in sospeso"
+    "short": "Bozza · validazione clinica in sospeso",
+    "more": "Leggi l'avviso legale"
   }
 }
