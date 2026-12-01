@@ -11,10 +11,10 @@
   "profiles": [
     {
       "profile_id": "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult",
-      "file": "profile_admission_ready_tx_critical_toxicology_bb_ccb_tca_and_toxic_alcohols_adult_v2.json",
-      "sha256": "a97e027024da21a04ee843d2dbfd1fac04311b01775cd1b6bd803e9c7357999b",
-      "bytes": 20391,
-      "profile_version_declared": "v2",
+      "file": "profile_admission_ready_tx_critical_toxicology_bb_ccb_tca_and_toxic_alcohols_adult_v3.json",
+      "sha256": "e3f28866352f47a43fd63959e087f85ea1dc12e7490e8425e86080c15f8a8263",
+      "bytes": 23418,
+      "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -26,7 +26,8 @@
         "map",
         "news2",
         "qtc-fridericia"
-      ]
+      ],
+      "gemini_v13_reissue": true
     },
     {
       "profile_id": "tx-severe-accidental-hypothermia-and-heat-stroke-adult",

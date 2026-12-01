@@ -27,10 +27,10 @@
     },
     {
       "profile_id": "tx-upper-gi-bleeding-adult",
-      "file": "profile_admission_ready_tx_upper_gi_bleeding_adult_v2.json",
-      "sha256": "888cea41d13779dd59dd15fff0381795790d99d339b38c398eac212a03db716e",
-      "bytes": 25319,
-      "profile_version_declared": "v2",
+      "file": "profile_admission_ready_tx_upper_gi_bleeding_adult_v3.json",
+      "sha256": "46167ac24d39e5505b3a4e69a6b3e8ec374999ecb6fe1e2b53d560f557cb8caa",
+      "bytes": 27659,
+      "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -43,7 +43,7 @@
         "qtc-fridericia",
         "shock-index-formula"
       ],
-      "gemini_v12_reissue": true
+      "gemini_v13_reissue": true
     },
     {
       "profile_id": "tx-anaphylaxis-adult-pediatric",

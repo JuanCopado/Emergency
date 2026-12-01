@@ -180,6 +180,8 @@ def detect_defects(profile):
     if re.search(r"(?<!\d)(112|911|999)(?!\d)|llamar al \d{3}", _discharge_text(profile)):
         found.append("EMERGENCY_NUMBER_HARDCODED_112")
     blob = json.dumps(profile, ensure_ascii=False)
+    if re.search(r"Monuril[^\"]{0,200}(SIN sulfitos|no declara sulfitos)", blob):
+        found.append("MONURIL_PT_SULFITE_CONTRADICTION")  # the direct Infomed RCM (id5725) declares sulfites in section 2
     if pid == "tx-pulmonary-embolism-dvt-adult":
         if not re.search(r"olvid|dosis perdida|dosis omitida|missed dose", _discharge_text(profile), re.I):
             found.append("PE_RIVAROXABAN_MISSED_DOSE_ABSENT_FROM_DISCHARGE")
@@ -281,7 +283,7 @@ CANDIDATE_FILES_V6 = tuple(
     (profile_id, {
         "tx-ssti-cellulitis-abscess-adult": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v5.json",
         "tx-acute-asthma-exacerbation-adult": "profile_admission_ready_tx_acute_asthma_adult_v4.json",  # Gemini registry v12 reissue
-        "tx-renal-colic-and-uti-adult": "profile_admission_ready_tx_renal_colic_uti_adult_v6.json",
+        "tx-renal-colic-and-uti-adult": "profile_admission_ready_tx_renal_colic_uti_adult_v7_claude.json",  # Claude Code revision (Monuril contradiction); Gemini v6 stays as history
         "tx-syncope-ed-adult": "profile_admission_ready_tx_syncope_ed_adult_v4.json",
         # Gemini registry v9 reissue (31 profiles, manifest old_sha256 -> new_sha256); earlier versions stay in the repository.
         "tx-cap-adult": "profile_admission_ready_tx_cap_adult_v6.json",  # Gemini registry v12 reissue; the Claude Code revision (v6_claude) and Gemini v5 stay as history

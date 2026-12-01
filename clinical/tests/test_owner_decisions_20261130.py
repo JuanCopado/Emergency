@@ -237,7 +237,7 @@ class LatestCandidatesV6(unittest.TestCase):
     def test_older_directories_are_untouched(self):
         self.assertEqual(len(list(readiness.CANDIDATES.glob("*.json"))), 6)
         self.assertEqual(len(list(readiness.CANDIDATES_V4.glob("profile_admission_ready_*.json"))), 11)
-        self.assertEqual(len(list(readiness.CANDIDATES_V5.glob("profile_admission_ready_*.json"))), 24)  # 15 + five P0 versions reissued in registry v9 + the Claude Code cap v6 + cap v6, asthma v4 and COPD v4 of registry v12; earlier versions stay
+        self.assertEqual(len(list(readiness.CANDIDATES_V5.glob("profile_admission_ready_*.json"))), 25)  # 15 + five P0 versions reissued in registry v9 + the Claude Code cap v6 + cap v6, asthma v4 and COPD v4 of registry v12; earlier versions stay; + renal-colic v7_claude
 
 
 class ClosureV5AndMatrix(unittest.TestCase):

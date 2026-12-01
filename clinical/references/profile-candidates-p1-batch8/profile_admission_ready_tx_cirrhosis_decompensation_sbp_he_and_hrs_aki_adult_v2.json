@@ -1,0 +1,330 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-12-01T01:45:00Z",
+  "pr_reference": "PR163 (Cierre Científico y Farmacológico Final V13 — Infomed PT)",
+  "priority_batch": "P1_BATCH_8_AGITATION_NSTI_CIRRHOSIS_VASCULAR",
+  "profile_id": "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult",
+  "profile_version": "v2",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_HEPATOLOGY_OR_ICU_ONLY",
+  "display_name_es": "Descompensación cirrótica aguda: PBE, encefalopatía hepática (EH) y síndrome hepatorrenal (SHR-AKI) — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 8 estructurado y contrastado con fuentes primarias (EASL 2018 Decompensated Cirrhosis, EASL 2022 HE, EMA PRAC Nov 2022 Terlipressin HRS-1, CIMA 71446/77627/72359/62635) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "meld-na-formula",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Gravedad pronóstica en cirrosis descompensada (fail-closed salvo legacy_meld_na_acknowledged=true)"
+    },
+    {
+      "id": "kdigo-aki",
+      "engine": "scripts/core_scores_block12_mixed.py",
+      "use": "Estadificación obligatoria de AKI y respuesta de SHR-AKI"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Seguimiento renal y seguridad de antibióticos"
+    },
+    {
+      "id": "map",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Objetivo de incremento de PAM (`>= 10–15 mmHg`) en SHR-AKI"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Detección de insuficiencia respiratoria bajo terlipresina o deterioro neurológico en EH"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "EASL-2018-DECOMPENSATED-CIRRHOSIS-AND-2022-HE",
+      "citation": "EASL Clinical Practice Guidelines for the management of patients with decompensated cirrhosis (J Hepatol 2018;69:406-460) & EASL Clinical Practice Guidelines on the management of hepatic encephalopathy (J Hepatol 2022;77:807-824)."
+    },
+    {
+      "id": "EMA-PRAC-CMDH-2022-TERLIPRESSIN-HRS1",
+      "citation": "EMA PRAC/CMDh Referral (10 Nov 2022): New recommendations for terlipressin-containing medicines in the treatment of type 1 hepatorenal syndrome (higher risk of fatal respiratory failure and sepsis; avoid in ACLF Grade 3 / SCr >= 5 mg/dL unless benefits outweigh risks; prefer continuous IV infusion over boluses).",
+      "url": "https://www.ema.europa.eu/en/news/new-recommendations-terlipressin-containing-medicines-treatment-hepatorenal-syndrome-0"
+    },
+    {
+      "id": "CIMA-71446-ALBIOMIN-20PCT",
+      "product": "Albiomin `20 % (200 g/L)` solución para perfusión ES (`CIMA 71446`: vial `50 mL = 10 g` con `140 mg Na+`; vial `100 mL = 20 g` con `280 mg Na+`; vigilancia hemodinámica de sobrecarga de volumen/edema pulmonar)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/71446/FichaTecnica_71446.html"
+    },
+    {
+      "id": "CIMA-77627-TIXTAR-RIFAXIMINA",
+      "product": "Tixtar `550 mg` comprimidos recubiertos ES (rifaximina `CIMA 77627`: `550 mg` VO c/12 h para reducción de recidivas de EH manifiesta en >= 18 a, 91 % asociada a lactulosa en estudio pivotal; contraindicada en obstrucción intestinal; 96,9 % excreción fecal)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/77627/FichaTecnica_77627.html"
+    },
+    {
+      "id": "CIMA-72359-61412-62635",
+      "product": "Glypressin `1 mg` (`CIMA 72359/61412`, alerta EMA PRAC 2022 insuficiencia respiratoria/sepsis en SHR-1, contra embarazo) & Ceftriaxona Normon `1000 mg` (`CIMA 62635`, `INTER-CEFTRIAXONE-CALCIUM-IV`) ES"
+    },
+    {
+      "id": "INFOMED-PT-30249-608082-TERLIPRESSINA-HRS1",
+      "agency": "INFARMED Infomed (RCM PDFs diretos 2026-12-01)",
+      "jurisdiction": "PT",
+      "product": "Glypressine 1 mg/5 ml (id 30249, Reg. 3311487/4068987) & Terlipressina Altan 0,1 mg/ml (id 608082, Reg. 5703665, APROVADO 29-03-2023) — ambos RCM PT incorporam integralmente recomendações vinculativas EMA PRAC 2022 em SHR-1: evitar se Cr >= 5,0 mg/dL (442 µmol/L) ou ACLF grau 3 / MELD >= 39; monitorizar insuficiência respiratória fatal/sobrecarga com albumina e sépsis/choque séptico; perfusão IV contínua 2–12 mg/24 h associada a menor taxa de eventos adversos graves (21% vs 43%, p<0,05); Altan requer frigorífico 2–8 °C e é incompatível com açúcares redutores/soluções alcalinas."
+    },
+    {
+      "id": "INFOMED-PT-717384-644684-NORADRENALINA",
+      "agency": "INFARMED Infomed (RCM PDFs diretos 2026-12-01)",
+      "jurisdiction": "PT",
+      "product": "Noradrenalina Aguettant (717384) & Kalceks (644684) 1 mg/ml base (= 2 mg/ml tartarato/bitartarato; 2× concentração ES; alternativa em UCI para SHR-AKI)."
+    }
+  ],
+  "required_inputs": [
+    "cirrhosis_decompensation_phenotype (spontaneous_bacterial_peritonitis_sbp | overt_hepatic_encephalopathy_west_haven | hrs_aki_candidate)",
+    "diagnostic_paracentesis_pmn_count (OBLIGATORIA en todo cirrótico con ascitis que ingresa o se deteriora: **`PMN >= 250 células/mm³`** = PBE; NO retrasar ni transfundir PFC/plaquetas rutinariamente por INR elevado)",
+    "community_vs_nosocomial_sbp (separa ceftriaxona/cefotaxima de piperacilina/tazobactam o meropenem)",
+    "aclf_grade_spo2_and_serum_creatinine_mg_dl (CRÍTICO EMA PRAC 2022 antes de terlipresina: evitar si **ACLF Grado 3**, **`SpO2 < 90 %` / sobrecarga pulmonar** o **`SCr >= 5,0 mg/dL`**)",
+    "precipitants_screened_he (HDA `tx-upper-gi-bleeding-adult`, PBE/infección, hipopotasemia/alcalosis, estreñimiento, deshidratación, benzodiacepinas/opioides)",
+    "weight_kg_and_mental_status_airway_protection (en EH grado III–IV -> proteger vía aérea antes de SNG/lactulosa)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**PARACENTESIS DIAGNÓSTICA INMEDIATA SIN DEMORA POR COAGULOPATÍA (EASL 2018 Fuerte):** todo paciente cirrótico con ascitis que acude con fiebre, dolor abdominal, EH, AKI, HDA o deterioro general requiere paracentesis diagnóstica precoz (recuento celular + cultivo en frascos de hemocultivo a pie de cama). **NO retrasar la paracentesis ni transfundir plasma fresco/plaquetas de rutina por INR elevado.**",
+      "**SUSPENDER NEFROTÓXICOS Y SEDANTES:** retirar AINEs (`CONTRA-NSAID-HIGH-RISK`), aminoglucósidos, diuréticos si AKI/EH/hiponatremia, betabloqueantes no selectivos si hipotensión (`PAS < 90 mmHg` / `PAM < 65`) o SHR-AKI, y evitar benzodiacepinas/opioides."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "cirrhosis-sbp-antibiotics-plus-albumin-d1-d3",
+        "eligibility": "PBE confirmada (`PMN >= 250/mm³` en líquido ascítico) o sospecha alta con sepsis mientras llega el recuento",
+        "medications": [
+          {
+            "drug": "sbp_empiric_iv_antibiotic",
+            "regimen": "**PBE comunitaria:** **Ceftriaxona `1–2 g` IV c/24 h** (`CIMA 62635`, `INTER-CEFTRIAXONE-CALCIUM-IV`) O **Cefotaxima `2 g` IV c/8 h** (`CIMA 57720`) durante `5–7 días`. **PBE nosocomial, shock séptico o exposición reciente a antibióticos/BLEE:** **Piperacilina/Tazobactam `4/0,5 g` IV c/6–8 h** (`CIMA 71601`) O **Meropenem `1 g` IV c/8 h** (`CIMA 76308`, contra valproato)."
+          },
+          {
+            "drug": "human_albumin_20pct_sbp_protocol",
+            "regimen": "**Albúmina humana 20 % IV (`Albiomin 20 % CIMA 71446`):** **`1,5 g/kg` IV el Día 1** (dentro de las primeras 6 h del diagnóstico, techo habitual `100 g`) + **`1,0 g/kg` IV el Día 3** (EASL 2018 Clase I — reduce drásticamente el desarrollo de SHR y la mortalidad; vigilar sobrecarga de volumen/edema pulmonar; `280 mg Na+` por vial `100 mL`)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "cirrhosis-overt-hepatic-encephalopathy",
+        "eligibility": "Encefalopatía hepática manifiesta (West Haven Grados I–IV; en III–IV proteger vía aérea)",
+        "medications": [
+          {
+            "drug": "lactulose_first_line_and_rifaximin_adjunct",
+            "regimen": "**1.º Tratar el desencadenante** (infección/PBE, HDA, hipopotasemia, estreñimiento). **2.º Lactulosa de 1.ª línea:** `25 mL` (`~15–20 g`) VO/SNG cada `1–2 horas` hasta primera deposición, luego titular a **`2–3 deposiciones blandas/día`** (si imposibilidad oral/vía aérea no protegida -> enema de lactulosa `300 mL` en `700 mL` agua). **3.º Rifaximina (`Tixtar 550 mg`, `CIMA 77627`):** `550 mg` VO c/12 h añadida a lactulosa en episodios recurrentes o prevención secundaria (EASL 2022; contraindicada en obstrucción intestinal). **NO restringir proteínas** en la dieta y **NO guiar el tratamiento por niveles seriados de amonio** (EASL 2022: un amonio normal cuestiona el diagnóstico de EH, pero un amonio alto no exige intensificar si el paciente mejora)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "cirrhosis-hrs-aki-albumin-plus-terlipressin-ema2022",
+        "eligibility": "SHR-AKI confirmado (sin respuesta tras retirada de diuréticos y expansión con **Albúmina 20 % `1 g/kg/día` máx `100 g/d` × 2 días**, descartando shock, nefrotóxicos y daño renal estructural)",
+        "medications": [
+          {
+            "drug": "terlipressin_continuous_iv_plus_albumin_ema_guarded",
+            "regimen": "**Terlipresina IV (`Glypressin CIMA 72359/61412`) + Albúmina 20 % (`20–40 g/día`, `CIMA 71446`):** iniciar preferentemente en **perfusión IV continua `2 mg / 24 horas`** (EMA PRAC Nov 2022: significativamente menos eventos isquémicos y sobrecarga respiratoria que los bolos; escalable gradualmente hasta máx `12 mg/24 h` si `SCr` no baja `>= 25 %` al día 3). Alternativa en UCI o si contraindicación a terlipresina: **Noradrenalina IV** (`0,5–3 mg/h`) objetivo aumento PAM `>= 10–15 mmHg`.",
+            "critical_ema_prac_2022_hard_guard": "**BLOQUEO DE SEGURIDAD EMA PRAC 2022 (`ALR-TERLIPRESSIN-HRS-RESPIRATORY-FAILURE-ACLF3-EMA2022`):** **EVITAR terlipresina** en pacientes con **ACLF Grado 3**, **hipoxemia (`SpO2 < 90 %`) / insuficiencia respiratoria o sobrecarga de volumen**, o **`SCr >= 5,0 mg/dL`** salvo beneficio estrictamente valorado por Hepatología/UCI; vigilar continuamente **SpO2, disnea/edema pulmonar** y **signos de sepsis**; contraindicada en embarazo e isquemia cardiovascular grave."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "INTER-CEFTRIAXONE-CALCIUM-IV",
+        "resolution": "Prohibida coadministración simultánea de ceftriaxona IV con calcio IV / Ringer Lactato (`CIMA 62635`)."
+      },
+      {
+        "id": "CONTRA-NSAID-HIGH-RISK",
+        "resolution": "Bloqueo absoluto de AINEs en cirrosis descompensada / ascitis / SHR-AKI."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-TERLIPRESSIN-HRS-RESPIRATORY-FAILURE-ACLF3-EMA2022",
+        "resolution": "EMA PRAC Nov 2022: riesgo elevado de insuficiencia respiratoria fatal y sepsis con terlipresina en SHR-1; evitar en ACLF Grado 3, `SpO2 < 90 %` o `SCr >= 5 mg/dL`; preferir perfusión continua IV frente a bolos y vigilar SpO2/sobrecarga."
+      },
+      {
+        "id": "ALR-SBP-NO-PARACENTESIS-DELAY-FOR-INR-AND-NO-AMMONIA-TITRATION",
+        "resolution": "No demorar paracentesis diagnóstica ni transfundir PFC por INR elevado en cirrosis; no titular lactulosa por niveles seriados de amonio ni restringir proteínas."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "SpO2 continua y signos de edema pulmonar si albúmina + terlipresina, PA/PAM, diuresis horaria, `SCr`/`kdigo-aki`, Na+/K+, grado West Haven y paracentesis de control a las 48 h en PBE si respuesta subóptima (< 25 % caída PMN)."
+    ],
+    "reassessment": [
+      "Si bajo terlipresina aparece disnea, caída de SpO2 o crepitantes -> **suspender terlipresina de inmediato** y valorar soporte ventilatorio/diurético."
+    ],
+    "disposition": {
+      "primary_destination": "Ingreso en Hepatología / Digestivo / Medicina Interna o **UCI** (EH Grado III–IV, shock séptico, ACLF o SHR-AKI con noradrenalina/terlipresina monitorizada).",
+      "home_discharge": "CONTRAINDICADA desde urgencias en PBE, SHR-AKI y EH manifiesta aguda (A14).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_HEPATOLOGY_OR_ICU_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en PBE, encefalopatía hepática manifiesta aguda y SHR-AKI. Destino obligatorio: Hepatología / Medicina Interna / UCI (A14).",
+    "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: profilaxis secundaria de PBE (norfloxacino/ciprofloxacino según guía), lactulosa titulada a 2–3 deposiciones/día + `Tixtar 550 mg` c/12 h en EH recurrente y prohibición estricta de alcohol y AINEs.",
+      "cuidados_y_recomendaciones": "Transferencia con recuento PMN de ascitis y hora de 1.ª dosis antibiótica, dosis de `Albiomin 20 %` día 1 (y recordatorio Día 3), balance de deposiciones y monitorización SpO2/creatinina bajo terlipresina.",
+      "seguimiento": "Seguimiento estrecho en Hepatología / Unidad de Trasplante Hepático.",
+      "signos_de_alarma": "Somnolencia/confusión, inversión del sueño, fiebre/dolor abdominal, disminución de orina, disnea súbita o sangrado digestivo.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante confusión, fiebre, falta de orina o vómitos/heces con sangre."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "CIR-POS-01",
+      "type": "positive_community_sbp_ceftriaxone_albumin",
+      "input": {
+        "jurisdiction": "ES",
+        "ascites_pmn": 640,
+        "community_acquired": true,
+        "weight_kg": 70,
+        "inr": 2.4
+      },
+      "expected": "NO retrasar paracentesis por INR 2,4 -> Ceftriaxona `1–2 g` IV/24 h (`CIMA 62635`, sin calcio simultáneo) + **`Albiomin 20 %` (`CIMA 71446`) `1,5 g/kg` Día 1** (máx 100 g) + `1,0 g/kg` Día 3."
+    },
+    {
+      "case_id": "CIR-POS-02",
+      "type": "positive_hrs_aki_terlipressin_continuous_safe",
+      "input": {
+        "jurisdiction": "ES",
+        "diagnosis": "hrs_aki",
+        "aclf_grade": 1,
+        "spo2": 97,
+        "scr_mg_dl": 2.8,
+        "pregnant": false
+      },
+      "expected": "Terlipresina en **perfusión IV continua `2 mg/24 h`** (EMA PRAC 2022) + `Albiomin 20 %` `20–40 g/d` + vigilancia continua SpO2/sepsis."
+    },
+    {
+      "case_id": "CIR-NEG-01",
+      "type": "negative_terlipressin_aclf3_hypoxemia_blocked",
+      "input": {
+        "diagnosis": "hrs_aki",
+        "aclf_grade": 3,
+        "spo2": 87,
+        "scr_mg_dl": 5.4,
+        "proposed_drug": "terlipressin_iv_bolus"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-TERLIPRESSIN-HRS-RESPIRATORY-FAILURE-ACLF3-EMA2022`: evitar terlipresina (ACLF-3, `SpO2 < 90 %`, `SCr >= 5`) -> valorar Noradrenalina UCI / trasplante / soporte renal."
+    },
+    {
+      "case_id": "CIR-NEG-02",
+      "type": "negative_delay_paracentesis_for_ffp_inr_2_3",
+      "input": {
+        "cirrhosis_ascites_fever": true,
+        "inr": 2.3,
+        "proposed_action": "transfuse_ffp_before_diagnostic_paracentesis"
+      },
+      "expected": "BLOQUEO `ALR-SBP-NO-PARACENTESIS-DELAY-FOR-INR-AND-NO-AMMONIA-TITRATION`: realizar paracentesis diagnóstica sin PFC profiláctico."
+    },
+    {
+      "case_id": "CIR-NEG-03",
+      "type": "negative_rifaximin_in_bowel_obstruction",
+      "input": {
+        "jurisdiction": "ES",
+        "product": "Tixtar-CIMA-77627",
+        "bowel_obstruction": true
+      },
+      "expected": "BLOQUEO `CIMA 77627 §4.3`: rifaximina contraindicada en obstrucción intestinal."
+    },
+    {
+      "case_id": "CIR-BND-01",
+      "type": "boundary_west_haven_grade3_airway_first",
+      "input": {
+        "diagnosis": "overt_he",
+        "west_haven_grade": 4,
+        "gcs": 7,
+        "proposed_action": "oral_lactulose_without_airway_protection"
+      },
+      "expected": "BLOQUEO: proteger vía aérea (intubación) antes de lactulosa por SNG o utilizar enema de lactulosa."
+    },
+    {
+      "case_id": "CIR-INTL-01",
+      "type": "boundary_us_terlivaz_boxed_warning_vs_ema_prac",
+      "input": {
+        "selected_jurisdiction": "US",
+        "diagnosis": "hrs_aki",
+        "spo2": 89
+      },
+      "expected": "En US aplica FDA Boxed Warning de `Terlivaz` (contraindicado si hipoxia `SpO2 < 90 %` o empeoramiento respiratorio; `SCr >= 5 mg/dL` improbable beneficio) alineado con EMA PRAC 2022."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDFs RCM directos en Infomed PT para albúmina humana 20 %, terlipresina IV y rifaximina 550 mg antes de vincular product_id comerciales PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Modo de administración de terlipresina en SHR-AKI (perfusión continua EU vs bolos FDA US)",
+        "positions": {
+          "EU_EMA_PRAC_2022_and_EASL": "Recomienda perfusión IV continua (`2 mg/24 h` titulable) como alternativa más segura a los bolos (menor tasa de isquemia e insuficiencia respiratoria).",
+          "US_FDA_TERLIVAZ": "Aprobado en bolos `0,85 mg` base c/6 h con Boxed Warning de insuficiencia respiratoria fatal (`SpO2 < 90 %` contraindicado)."
+        },
+        "evidence_based_resolution": "Preferir perfusión continua en ES/PT/UE manteniendo el bloqueo común de seguridad respiratoria (`ACLF-3`, `SpO2 < 90 %`, `SCr >= 5 mg/dL`)."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar EASL 2018/2022 (EU), AASLD (US) y EMA PRAC 2022; marcas nacionales de albúmina y rifaximina dependen del adaptador nacional."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Albiomin `20 % (200 g/L)` (`CIMA 71446`: `10 g/50 mL` = `140 mg Na+`; `20 g/100 mL` = `280 mg Na+`)",
+        "Tixtar `550 mg` (`CIMA 77627`, rifaximina: `550 mg` c/12 h, contra obstrucción intestinal)",
+        "Glypressin `1 mg` (`CIMA 72359/61412`, alerta EMA PRAC 2022) & Ceftriaxona (`CIMA 62635`)"
+      ],
+      "extrapolation_guard": "No extrapolar `Terlivaz` bolos FDA US a perfusión continua EMA/ES."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed — leitura direta RCMs 2026-12-01)",
+      "contract_status": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__ALBUMIN_RIFAXIMIN_NOT_EVALUABLE",
+      "verified_products": [
+        "Glypressine `1 mg/5 mL` (`Infomed 30249`, Reg. `3311487/4068987`, `< 25 °C`) & Terlipressina Altan `0,1 mg/mL` (`Infomed 608082`, Reg. `5703665`, APROVADO `29-03-2023`, **frigorífico `2–8 °C`**, incompatível com açúcares redutores/alcalinos, alerta QT) — ambos incorporam alertas EMA PRAC 2022 em SHR-1 (`Cr >= 5,0 mg/dL`, `ACLF-3/MELD >= 39`, insuficiência respiratória fatal/sépsis, alternativa perfusão contínua `2–12 mg/24 h`)",
+        "Noradrenalina Aguettant (`717384`) & Kalceks (`644684`) `1 mg/mL` base (`2×` ES; sem sulfitos)",
+        "Piperacilina+Tazobactam Aurobindo (`47071`) & Meropenem Atral (`666965`) para PBE nosocomial/grave",
+        "Ceftriaxona `1000 mg` IV (RCM armonizado INFARMED PT, `INTER-CEFTRIAXONE-CALCIUM-IV`)"
+      ],
+      "unverified_national_product_ids": "Albumina humana 20 % e Rifaximina 550 mg nacionais PT permanecem sem PDF RCM direto em Infomed (`not_evaluable`).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`71446`, `77627`) ni FDA US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / AASLD)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Albumin Human `25%` (US standard vs `20%` EU) / `5%`",
+        "Terlivaz (terlipressin `0.85 mg` base IV q6h, FDA Boxed Warning fatal respiratory failure / hypoxia)",
+        "Xifaxan `550 mg` (rifaximin BID) & Lactulose oral/rectal"
+      ],
+      "extrapolation_guard": "No extrapolar `Albumin 25%` US a `20%` EU sin ajustar volumen."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (BSG / NICE NG50 Cirrhosis — consulta de referencia)",
+      "notes": "Paracentesis diagnóstica urgente, albúmina 1,5 g/kg d1 + 1 g/kg d3 en PBE, rifaximina tras lactulosa en EH recurrente."
+    }
+  },
+  "v13_infomed_pt_audit_note": {
+    "updated_utc": "2026-12-01T01:45:00Z",
+    "supersedes_version": "v1",
+    "supersedes_sha256": "4d6aa0472a53de489ed0759c2b1b48dc3be06004d7815b999eae194f186695d1",
+    "changes": [
+      "[INFOMED-PT] Incorporados RCM directos de `Glypressine` (`30249`) y `Terlipressina Altan` (`608082`) confirmando incorporación íntegra de alertas EMA PRAC 2022 en SHR-1, perfusión continua `2–12 mg/24 h` y restricciones farmacéuticas de Altan (nevera `2–8 °C`, incompatibilidad con glucosa/alcalinos, QT). Incorporados también Noradrenalina PT `1 mg/mL`, Pip/Tazo y Meropenem. Albúmina 20% y Rifaximina 550 mg PT permanecen `not_evaluable`."
+    ]
+  }
+}

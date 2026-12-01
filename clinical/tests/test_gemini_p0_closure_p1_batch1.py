@@ -39,8 +39,11 @@ class P0Closure(unittest.TestCase):
         self.assertEqual(closure.STALE_MATRIX_POINTERS_V9, frozenset())
         self.assertEqual(closure.unexpected_matrix_problems(report), [])
         import hashlib
-        raw = (closure.PACK / "individualized_discharge_matrix_11_profiles_v3.json").read_bytes()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(), "a78ff0e8760f1c3cdce77cf7ba4cc7d0ae503a78325b0b59d2002e7e10dbf166")
+        raw = (closure.PACK / "individualized_discharge_matrix_11_profiles_v4_claude.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), "ee65c83d63fc35af7eeccb64f74cb836962a4659a846b35a5ac440ddedfc4733")
+        # Gemini matrix v3 (registry v12) stays as history; v4_claude only moves the renal-colic pointer to v7_claude
+        v3 = (closure.PACK / "individualized_discharge_matrix_11_profiles_v3.json").read_bytes()
+        self.assertEqual(hashlib.sha256(v3).hexdigest(), "a78ff0e8760f1c3cdce77cf7ba4cc7d0ae503a78325b0b59d2002e7e10dbf166")
 
     def test_rivaroxaban_missed_dose_is_phase_specific_in_the_pe_discharge(self):
         pe = json.loads((readiness.CANDIDATES_V5 / dict(readiness.CANDIDATE_FILES_V6)["tx-pulmonary-embolism-dvt-adult"]).read_text(encoding="utf-8"))

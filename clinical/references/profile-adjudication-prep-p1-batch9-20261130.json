@@ -11,10 +11,10 @@
   "profiles": [
     {
       "profile_id": "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult",
-      "file": "profile_admission_ready_tx_alcohol_withdrawal_delirium_tremens_and_wernicke_adult_v2.json",
-      "sha256": "50cfba43d445bef714de1cc1321fc9d7ee0d7d62ee9bb594c83c53f4dbc49a3d",
-      "bytes": 19242,
-      "profile_version_declared": "v2",
+      "file": "profile_admission_ready_tx_alcohol_withdrawal_delirium_tremens_and_wernicke_adult_v3.json",
+      "sha256": "8c8edce6db90bd2c2e91f6938d10115c34b9bcc675d6ef1a6085a501da849511",
+      "bytes": 22715,
+      "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -24,14 +24,15 @@
         "anion-gap",
         "news2",
         "qtc-fridericia"
-      ]
+      ],
+      "gemini_v13_reissue": true
     },
     {
       "profile_id": "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult",
-      "file": "profile_admission_ready_tx_open_fracture_compartment_syndrome_and_acute_spinal_cord_injury_adult_v2.json",
-      "sha256": "42f5711a01246c93c648d72a7e172eaa599e1d96929c9dfabebbc6ee7179d834",
-      "bytes": 19737,
-      "profile_version_declared": "v2",
+      "file": "profile_admission_ready_tx_open_fracture_compartment_syndrome_and_acute_spinal_cord_injury_adult_v3.json",
+      "sha256": "0d6aed291b39775330d3f04e395c4e8c14e795eb33f299cb2fd166e329a9ee38",
+      "bytes": 22436,
+      "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -42,7 +43,8 @@
         "kdigo-aki",
         "map",
         "news2"
-      ]
+      ],
+      "gemini_v13_reissue": true
     },
     {
       "profile_id": "tx-infective-endocarditis-and-septic-arthritis-adult",

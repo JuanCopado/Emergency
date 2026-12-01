@@ -20,7 +20,7 @@ def _json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-# Registry v12 reissued the discharge matrix (v3, sha256 a78ff0e8…dbf166) with the pointers of cap v6, asthma v4 and COPD v4; no stale pointer is tolerated any more.
+# Registry v12 reissued the discharge matrix (v3, a78ff0e8…dbf166); Claude Code matrix v4 only moves the renal-colic pointer to v7_claude. No stale pointer is tolerated.
 STALE_MATRIX_POINTERS_V9 = frozenset()
 
 
@@ -39,7 +39,7 @@ def unexpected_matrix_problems(report):
 def discharge_matrix_report(directory=CANDIDATES_V5, files=None):
     from profile_integration_readiness import CANDIDATE_FILES_V6
     files = CANDIDATE_FILES_V6 if files is None else files  # current versions; the matrix follows them (rev2)
-    matrix = _json(PACK / "individualized_discharge_matrix_11_profiles_v3.json")
+    matrix = _json(PACK / "individualized_discharge_matrix_11_profiles_v4_claude.json")
     problems = []
     inv = matrix["global_invariants"]
     if inv.get("automatic_discharge_allowed") is not False or inv.get("iv_to_home_promotion_allowed") is not False:
@@ -114,7 +114,7 @@ def discharge_for_treatment(profile_id, plan_digest, country_code=None):
     inpatient-only profile returns its hand-over block marked not applicable. Nothing here is called by a route.
     """
     from intl_profile_case_resolvers import localize_emergency_text
-    matrix = _json(PACK / "individualized_discharge_matrix_11_profiles_v3.json")
+    matrix = _json(PACK / "individualized_discharge_matrix_11_profiles_v4_claude.json")
     row = next((r for r in matrix["profiles"] if r["profile_id"] == profile_id), None)
     if row is None:
         raise ValueError("unknown profile")

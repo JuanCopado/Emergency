@@ -93,5 +93,21 @@
       "superseded_by_gemini_v12_file": "profile_admission_ready_tx_cap_adult_v6.json"
     }
   ],
-  "status_after_registry_v12": "Superseded as current candidate by the Gemini registry v12 reissue (2026-12-01); kept byte for byte as history. Reconciliation: each v12 file clears every detector tied to the owner decisions and gives fuller mmol=mEq equivalences (INSTR-K-MEQ-EQUIVALENCE-01)."
+  "status_after_registry_v12": "Superseded as current candidate by the Gemini registry v12 reissue (2026-12-01); kept byte for byte as history. Reconciliation: each v12 file clears every detector tied to the owner decisions and gives fuller mmol=mEq equivalences (INSTR-K-MEQ-EQUIVALENCE-01).",
+  "revisions_after_v13": [
+    {
+      "profile_id": "tx-renal-colic-and-uti-adult",
+      "file": "profile_admission_ready_tx_renal_colic_uti_adult_v7_claude.json",
+      "dir": "profile-candidates-v5",
+      "base_file": "profile_admission_ready_tx_renal_colic_uti_adult_v6.json",
+      "base_sha256": "d2aee2cf2091cb7e7c97a47152172436d13de33c549831f82ca79690d7abb6b3",
+      "sha256": "06607618ee0037ea8999841661680a6c7e2143a3546a4f99c6bb0ebfe0af5b9a",
+      "bytes": 38917,
+      "version": "v7",
+      "decisions_applied": [
+        "DEC-PT-RCM (RCM directos; sin extrapolar entre países)"
+      ],
+      "note": "Resuelve la contradicción de Monuril de renal-colic v6; Gemini no reemitió v7 en V13 para no mover el puntero de la matriz v3; la matriz v4_claude lo actualiza conjuntamente."
+    }
+  ]
 }

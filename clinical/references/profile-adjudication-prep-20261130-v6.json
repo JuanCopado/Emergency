@@ -103,9 +103,9 @@
     },
     {
       "profile_id": "tx-renal-colic-and-uti-adult",
-      "file": "profile_admission_ready_tx_renal_colic_uti_adult_v6.json",
-      "sha256": "d2aee2cf2091cb7e7c97a47152172436d13de33c549831f82ca79690d7abb6b3",
-      "profile_version_declared": "v6",
+      "file": "profile_admission_ready_tx_renal_colic_uti_adult_v7_claude.json",
+      "sha256": "06607618ee0037ea8999841661680a6c7e2143a3546a4f99c6bb0ebfe0af5b9a",
+      "profile_version_declared": "v7",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -113,7 +113,9 @@
         "DEC-RENAL-TAMSULOSIN-OFFLABEL-01"
       ],
       "intl06_remaining_findings": [],
-      "intl06_residual_6_closed": false
+      "intl06_residual_6_closed": false,
+      "bytes": 38917,
+      "claude_code_revision": true
     },
     {
       "profile_id": "tx-ssti-cellulitis-abscess-adult",

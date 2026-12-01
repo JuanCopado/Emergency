@@ -1,0 +1,592 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
+  "priority_batch": "PRIORITY_5_RENAL_COLIC_AND_UTI",
+  "profile_id": "tx-renal-colic-and-uti-adult",
+  "discharge_template_id": "disch-renal-colic-uncomplicated + disch-uncomplicated-cystitis-adult",
+  "display_name_es": "Cólico nefrítico agudo e Infección del tracto urinario (cistitis no complicada y pielonefritis) — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "self_review_disclosure": "Perfil estructurado y contrastado con fuentes primarias por Gemini; NO constituye validación clínica independiente humana ni activa runtime sin adjudicación.",
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "OBLIGATORIO para cortes renales de nitrofurantoína (<45 ES / <30 EAU), fosfomicina (<10), ciprofloxacino y AINEs"
+    },
+    {
+      "id": "kdigo-aki",
+      "engine": "scripts/core_scores_block12_mixed.py",
+      "use": "Detección de lesión renal aguda obstructiva o por AINEs"
+    },
+    {
+      "id": "qtc-fridericia",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Seguridad QT si ciprofloxacino/levofloxacino"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "EAU-UROLITHIASIS-2025-2026",
+      "citation": "EAU Guidelines on Urolithiasis (2025/2026).",
+      "url": "https://uroweb.org/guidelines/urolithiasis/chapter/guidelines"
+    },
+    {
+      "id": "EAU-URO-INFECTIONS-2026",
+      "citation": "EAU Guidelines on Urological Infections (2024/2026).",
+      "url": "https://uroweb.org/guidelines/urological-infections/chapter/the-guideline"
+    },
+    {
+      "id": "CIMA-64887",
+      "product": "Enantyum 50 mg/2 mL IV/IM ES (dexketoprofeno; contraindicado IR moderada-grave, IC grave, IH grave, EII, deshidratación grave, 3.er T embarazo Y LACTANCIA)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/64887/fichatecnica_64887.html"
+    },
+    {
+      "id": "ES-CIMA-84357-KETOROLACO-KABI-30MG",
+      "agency": "AEMPS CIMA",
+      "jurisdiction": "ES",
+      "product": "Ketorolaco trometamol Kabi 30 mg/mL solución inyectable (CIMA 84357)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/84357/FT_84357.html",
+      "verification_status": "PRIMARY_SMPC_VERIFIED_ES"
+    },
+    {
+      "id": "PT-PENDING-INFOMED-TORADOL-30MG-ML",
+      "agency": "INFARMED Infomed (pendiente lectura directa en portal Infomed)",
+      "jurisdiction": "PT",
+      "product": "Toradol 10 mg/1 ml y 30 mg/1 ml solução injetável (RCM directo de Infomed id29585, Atnahs, APROVADO EM 07-06-2024; sustituye a la copia de terceros de 24-05-2018)",
+      "verification_status": "PENDING_DIRECT_INFOMED_RCM_PDF"
+    },
+    {
+      "id": "ES-CIMA-67217-67233-TAMSULOSINA",
+      "agency": "AEMPS CIMA",
+      "jurisdiction": "ES",
+      "product": "Tamsulosina 0,4 mg cápsulas duras de liberación prolongada (CIMA 67217/67233/67308)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/67233/FT_67233.html",
+      "verification_status": "PRIMARY_SMPC_VERIFIED_ES"
+    },
+    {
+      "id": "PT-PENDING-INFOMED-TANSULOSINA-0-4MG",
+      "agency": "INFARMED Infomed (pendiente lectura directa en portal Infomed)",
+      "jurisdiction": "PT",
+      "product": "Tansulosina 0,4 mg cápsulas de libertação prolongada (PDF del fabricante Tecnimede 20-04-2018 NO aceptado como lectura directa de Infomed)",
+      "verification_status": "PENDING_DIRECT_INFOMED_RCM_PDF"
+    },
+    {
+      "id": "ES-CIMA-76799-MONUROL-3G",
+      "agency": "AEMPS CIMA",
+      "jurisdiction": "ES",
+      "product": "Monurol 3 g granulado para solución oral en sobres (CIMA 76799 — CONTIENE SULFITOS y sacarosa)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/76799/FT_76799.html",
+      "verification_status": "PRIMARY_SMPC_VERIFIED_ES"
+    },
+    {
+      "id": "PT-PENDING-INFOMED-MONURIL-3G",
+      "agency": "INFARMED Infomed (alerta de sulfitos confirmada en el RCM directo de Infomed id5725, Zambon, leído el 1/12/2026)",
+      "jurisdiction": "PT",
+      "product": "Fosfomicina Monuril 3 g granulado para solução oral — CONTIENE SULFITOS (0,002 mg/saqueta) y sacarosa (2,213 g/saqueta) en §2 del RCM directo de Infomed id5725 (Zambon, leído el 1/12/2026)",
+      "verification_status": "MANUFACTURER_OFFICIAL_COPY_CONFIRMED_SULFITES__PENDING_DIRECT_INFOMED_PORTAL_PDF"
+    },
+    {
+      "id": "ES-CIMA-22974-34388-FURANTOINA",
+      "agency": "AEMPS CIMA",
+      "jurisdiction": "ES",
+      "product": "Furantoína 50 mg comp. (CIMA 22974) / 10 mg/mL susp. oral (CIMA 34388)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/22974/FT_22974.html",
+      "verification_status": "PRIMARY_SMPC_VERIFIED_ES"
+    },
+    {
+      "id": "PT-PENDING-INFOMED-FURADANTINA-MC-100MG",
+      "agency": "INFARMED Infomed (pendiente lectura directa en portal Infomed)",
+      "jurisdiction": "PT",
+      "product": "Furadantina MC 100 mg cápsulas (referencia Ordem dos Farmacêuticos NO aceptada como lectura directa de Infomed)",
+      "verification_status": "PENDING_DIRECT_INFOMED_RCM_PDF"
+    },
+    {
+      "id": "CIMA-62765-62485-62301",
+      "product": "Ciprofloxacino 500 mg ES (contraindicación absoluta tizanidina §4.3; NO tomar con lácteos/zumos con calcio; fotosensibilidad; ajuste renal)"
+    },
+    {
+      "id": "CIMA-62635",
+      "product": "Ceftriaxona Normon 1000 mg ES (Mar 2026) + RCM armonizado PT (`INTER-CEFTRIAXONE-CALCIUM-IV`)"
+    },
+    {
+      "id": "CIMA-22974",
+      "product": "Furantoína 50 mg comprimidos ES (Laboratorios ERN; §4.2.1 cistitis aguda mujeres adultas: 50–100 mg [1–2 comp.] cada 8 horas × 5–7 días; divisible en dosis iguales; tomar con comidas/leche; separar 1 h antes / 2 h después de antiácidos Mg; contraindicada <45 mL/min, varones, >7 d)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/22974/FichaTecnica_22974.html"
+    },
+    {
+      "id": "AUA-STONES-2026",
+      "citation": "Surgical Management of Kidney and Ureteral Stones: AUA Guideline (2026), Recommendations 7–8 (MET alpha-blockers ~30 d) & 37–38 (urgent drainage in obstructing stone with suspected infection).",
+      "url": "https://www.auanet.org/documents/Guidelines/PDF/2025%20Guidelines/Surgical%20Stones%20Unabridged%202026.pdf"
+    },
+    {
+      "id": "IDSA-2025-CUTI",
+      "citation": "Trautner BW et al. Clinical Practice Guidelines by IDSA: 2025 Guideline on Management and Treatment of Complicated Urinary Tract Infections (incl. pyelonephritis). Clin Infect Dis. 2025/2026;82(Suppl 3):i36 / doi:10.1093/cid/ciaf462.",
+      "doi": "10.1093/cid/ciaf462",
+      "url": "https://academic.oup.com/cid/article/82/Supplement_3/i36/8384446"
+    },
+    {
+      "id": "NICE-NG109-NG111-NG118",
+      "citation": "NICE NG118 (Renal and ureteric stones: NSAID first-line; alpha-blockers for distal ureteric stones <10 mm) & NG109/NG111 (Lower UTI & Acute Pyelonephritis: nitrofurantoin 100 mg MR BID × 3 d in non-pregnant women if eGFR >=45)."
+    }
+  ],
+  "required_inputs": [
+    "syndrome_type (renal_colic | uncomplicated_cystitis | acute_pyelonephritis | infected_obstructed_stone_emergency)",
+    "fever_ge_38_or_chills_or_sepsis (`CONF-10`: si cólico + fiebre/sepsis -> EMERGENCIA UROLÓGICA)",
+    "solitary_kidney_anuria_or_aki (si presentes -> EMERGENCIA UROLÓGICA)",
+    "sex_and_pregnancy_or_breastfeeding (CRÍTICO: Enantyum contraindicado en lactancia; Furantoína ES contraindicada en varones; tamsulosina no indicada en mujeres)",
+    "renal_function_crcl_cockcroft_gault",
+    "stone_size_and_location_if_imaged (distal > 5 mm para valorar tamsulosina off-label)",
+    "allergies (AINEs/COX-1, betalactámicos, sulfitos si Monurol 3 g ES/PT)",
+    "current_medications (anticoagulantes, otros AINEs/AAS, IECA/ARA-II+diurético, tizanidina, corticoides, prolongadores QT)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**CRIBADO OBLIGATORIO DE EMERGENCIA UROLÓGICA (`CONF-10`):** cólico nefrítico con fiebre `>= 38 °C`, escalofríos, sepsis, riñón único obstruido, anuria o FRA grave -> **BLOQUEAR ALTA**, obtener urocultivo + hemocultivos, iniciar antibióticos IV inmediatos y activar **descompresión urológica urgente** (catéter doble J o nefrostomía percutánea) (EAU 2026 Fuerte).",
+      "Imagen urgente (ecografía inicial; TC sin contraste de baja dosis si duda diagnóstica o planificación) ante fiebre, riñón único, duda de aneurisma aórtico/torsión o dolor refractario.",
+      "**NO administrar antiespasmódicos de rutina** en cólico nefrítico (EAU/NICE)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "renal-colic-uncomplicated",
+        "eligibility": "Cólico nefrítico confirmado/compatible SIN fiebre, SIN sepsis, SIN anuria/riñón único y SIN FRA grave",
+        "medications": [
+          {
+            "drug": "nsaid_first_line",
+            "regimen": "AINE de 1.ª línea (EAU 2026 Fuerte) tras verificar ausencia de contraindicaciones (`CONTRA-NSAID-HIGH-RISK`, `DUP-02`): p. ej. **Dexketoprofeno `50 mg` IV** (`Enantyum 50 mg/2 mL`, `CIMA 64887`: diluido en `30–100 mL` SF/SG 5 %/Ringer en `10–30 min`, o bolo lento `>= 15 s`; máx `150 mg/24 h`, máx `2 días` parenteral) O **Ketorolaco `30 mg` IV** (`CIMA 84357` / `Toradol` PT; prohibido con AAS u otro AINE `DUP-02`). Excluido `Akis 75 mg` (`CIMA 83371`, ANULADO).",
+            "critical_guards": "Dexketoprofeno (`CIMA 64887`) está **CONTRAINDICADO** en insuficiencia renal moderada-grave, IC grave, IH grave, deshidratación grave, EII (Crohn/colitis ulcerosa), úlcera/sangrado GI previo, 3.er trimestre de embarazo y **LACTANCIA MATERNA** (evitar 1.er–2.º T y vigilar oligohidramnios/ductus desde sem 20). Si contraindicación a AINE -> Paracetamol IV/VO (respetando `DUP-01`) ± opioide titulado de rescate (sin petidina de rutina)."
+          },
+          {
+            "drug": "tamsulosin_met_optional_offlabel",
+            "condition": "CONFIRMADA (`DEC-RENAL-TAMSULOSIN-OFFLABEL-01`, Opción A): exclusivamente litiasis ureteral distal confirmada por imagen de **`5–10 mm`** (`CONF-10` negativo, sin embarazo ni hipotensión ortostática grave). Sin imagen o `<= 5 mm`: NO proponer automáticamente.",
+            "regimen": "Tamsulosina `0,4 mg` VO cada 24 h (máximo **4 semanas** con reevaluación urológica; `CIMA 67217` ES / `Tansulosina Farmoz` PT). Ingerir cápsula entera sentado/de pie (no masticar ni tumbado). Advertir hipotensión ortostática y **síndrome del iris flácido intraoperatorio (IFIS)** en cirugía de cataratas/glaucoma. **NOTA REGULATORIA:** `CIMA 67217` declara que no está indicada en mujeres (informar explícitamente si uso off-label; prohibidas combinaciones con dutasterida en mujeres)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "uti-uncomplicated-cystitis",
+        "eligibility": "Cistitis aguda no complicada en mujer no gestante, afebril y SIN dolor lumbar/síntomas sistémicos (PROHIBIDO usar este estrato ante sospecha de pielonefritis)",
+        "options": [
+          {
+            "drug": "fosfomycin_trometamol_po",
+            "regimen": "**Fosfomicina trometamol `3 g` VO dosis única** (disolver en agua y tomar con estómago vacío `2–3 h` antes/después de comida, preferiblemente al acostarse tras vaciar la vejiga). No recomendada si `CrCl < 10 mL/min` ni `< 12 años`.",
+            "es_pt_excipient_guard": "ALERTA DE SULFITOS ACTIVA EN ES Y PT (v6 corregida): `Monurol 3 g` ES (`CIMA 76799`) CONTIENE SULFITOS; en PT la nota previa v5 ('SIN sulfitos en §2') era ERRÓNEA: el RCM directo de Infomed id5725 (Zambon, leído el 1/12/2026) declara en §2 `0,002 mg` de sulfitos y `2,213 g` de sacarosa por saqueta y en §4.4 hipersensibilidad grave y broncospasmo por sulfitos."
+          },
+          {
+            "drug": "nitrofurantoin_po",
+            "regimen": "PAUTA ESTRICTAMENTE DEPENDIENTE DE LA FORMULACIÓN COMERCIAL VERIFICADA (PROHIBIDO aplicar `100 mg c/12 h` a presentaciones de liberación inmediata ES/PT):",
+            "jurisdiction_renal_and_safety_guards": [
+              "ESPAÑA (`CIMA 34388` Furantoína): **CONTRAINDICADA si `ClCr < 45 mL/min`** (`30–44` solo excepcional en multirresistentes), **en varones**, en tratamientos `> 7 días`, ITU altas/bacteriemia, déficit G6PD, porfiria aguda, `< 3 meses` y últimas 2 semanas de embarazo.",
+              "Núcleo internacional (`EAU 2026`): contraindicada si `CrCl < 30 mL/min` o sospecha de pielonefritis.",
+              "PORTUGAL (`Furadantina MC 100 mg`, RCM original Infomed §10 `09-2025`, Reg. `9281626`): **CONTRAINDICADA si `eGFR < 45 mL/min`** (§4.3), G6PD, porfiria aguda, bebés `< 3 meses`, trabajo de parto/nacimiento y **lactancia materna (§4.6)**; **antagonismo con quinolonas (§4.5/§6.2)**; ineficaz en infecciones parenquimatosas renales."
+            ],
+            "presentation_specific_regimens": {
+              "ES_Furantoina_50mg_CIMA_22974_or_susp_34388": "50–100 mg (1–2 comprimidos divisibles) VO **cada 8 horas** durante **5–7 días** con comidas o leche (separar 1 h antes o 2 h después de antiácidos magnésicos).",
+              "PT_Furadantina_MC_100mg_macrocrystals_immediate": "**100 mg VO 3–4 veces/día (c/6–8 h)** con alimentos o leche (en regla 1 semana según §4.2 RCM PT; EAU 2026: 5 días en cistitis no complicada; macrocristales convencionales, NO liberación prolongada).",
+              "US_UK_Macrobid_monohydrate_macrocrystals_MR": "100 mg VO **cada 12 horas** durante **5 días** con alimentos (EXCLUSIVAMENTE liberación prolongada/monohidrato-macrocristales).",
+              "unknown_formulation_guard": "Si `nitrofurantoin_formulation` no está confirmada -> devolver `safety_check_status='not_evaluable'` y exigir selección de formulación."
+            }
+          }
+        ]
+      },
+      {
+        "stratum_id": "uti-acute-pyelonephritis",
+        "eligibility": "Pielonefritis aguda (fiebre, escalofríos, dolor en flanco/puñopercusión positiva, síntomas sistémicos). **PROHIBIDAS verbatim EAU 2026: nitrofurantoína, fosfomicina oral y pivmecilinam**.",
+        "options": [
+          {
+            "drug": "pyelonephritis_outpatient_selected",
+            "condition": "Solo si hemodinámicamente estable, tolerancia oral conservada, sin embarazo, sin obstrucción ni comorbilidad grave (obtener urocultivo previo siempre)",
+            "regimen": "**Ciprofloxacino `500 mg` VO cada 12 h durante `7 días`** (solo si resistencia local de *E. coli* < 10 % y sin exposición previa a quinolonas últimos 6 meses) O **Levofloxacino `500 mg` VO cada 24 h durante `7–10 días`** (`CIMA 69386`; `750 mg/d × 5 d` EAU donde exista 750 mg) O cefalosporina oral tras dosis inicial IV de ceftriaxona 1 g según protocolo local.",
+            "preparation_and_guards": "Ciprofloxacino (`CIMA 62765/62301`): **CONTRAINDICACIÓN ABSOLUTA §4.3 con `tizanidina`**; **NO tomar con lácteos (leche/yogur) ni zumos enriquecidos con calcio**; evitar en embarazo/lactancia; fotosensibilidad, QTc y ajuste renal (`250–500 mg c/24 h` en IR grave); evitar corticoides concomitantes."
+          },
+          {
+            "drug": "pyelonephritis_inpatient_iv",
+            "condition": "Ingreso hospitalario, intolerancia oral, sepsis, embarazo o sospecha de obstrucción/complicación (obtener urocultivo + hemocultivos sin demorar 1.ª dosis `CONF-06`)",
+            "regimen": "**Ceftriaxona `1–2 g` IV cada 24 h** (`CIMA 62635` / PT armonizado; respetar `INTER-CEFTRIAXONE-CALCIUM-IV`) O **Cefotaxima `2 g` IV c/8 h** (`CIMA 57720`) O **Ciprofloxacino `400 mg` IV c/12 h** (si alergia betalactámica grave y no gestante); ampliar a carbapenem/piperacilina-tazobactam si shock séptico o riesgo BLEE y desescalar con antibiograma."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-10-RENAL-COLIC-PLUS-URINARY-INFECTION-FEVER",
+        "resolution": "Cólico + fiebre/sepsis -> bloquea alta ambulatoria y activa descompresión urológica urgente + antibióticos IV."
+      },
+      {
+        "id": "CONTRA-NITROFURANTOIN-RENAL-PYELO-TERM",
+        "resolution": "Corte `< 45 mL/min` confirmado en ES (`ClCr < 45`, `CIMA 34388/22974`) Y en PT (`eGFR < 45`, RCM `Furadantina MC` `09-2025`); núcleo internacional EAU `< 30 mL/min`; prohibida siempre en pielonefritis y en lactancia PT (§4.6)."
+      },
+      {
+        "id": "CONTRA-NSAID-HIGH-RISK",
+        "resolution": "Bloquea AINEs en FRA/ERC moderada-grave, úlcera/sangrado GI, EII, deshidratación grave, 3.er T embarazo, lactancia (`Enantyum`), IAMCEST y ACO terapéutica."
+      },
+      {
+        "id": "DUP-02-DUAL-NSAID-KETOROLAC-SCOPED",
+        "resolution": "Bloqueo duro ketorolaco + AAS u otro AINE simultáneo (`CIMA 84357` / `Toradol` PT)."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-LEVOFLOXACIN-TENDON-EPILEPSY-RENAL-MYOCLONUS",
+        "resolution": "Ajuste `< 50 mL/min`, epilepsia, tendón/corticoides, cationes divalentes (`CIMA 75614/69386`)."
+      },
+      {
+        "id": "CONTRA-CIPROFLOXACIN-TIZANIDINE-DAIRY",
+        "resolution": "Contraindicación absoluta ciprofloxacino + tizanidina (`CIMA 62301/68095 §4.3`) y prohibición de ingesta con lácteos/zumos enriquecidos con calcio (`CIMA 62765 §4.2.2`)."
+      },
+      {
+        "id": "ALR-MONUROL-ES-SULFITES-VS-PT",
+        "resolution": "`Monurol 3 g` ES (`CIMA 76799`) y `Fosfomicina Monuril 3 g` PT contienen sulfitos (en PT: `0,002 mg/saqueta` y `2,213 g` sacarosa en el RCM directo de Infomed id5725, §2; retirada la nota errónea de v5 'sin sulfitos')."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Intensidad del dolor (EVA), temperatura, diuresis, PA/FC, creatinina/CrCl (`cockcroft-gault`), K+ y tolerancia oral."
+    ],
+    "reassessment": [
+      "Reevaluar dolor y constantes a los 30–60 min tras analgesia IV; ante fiebre nueva, anuria, vómitos incoercibles, dolor refractario o elevación de creatinina -> ingreso y Urología urgente."
+    ],
+    "disposition": {
+      "home_discharge": "Cólico no complicado con dolor controlado, afebril, sin anuria ni FRA y tolerancia oral; cistitis no complicada; o pielonefritis seleccionada estable con tolerancia oral y control estrecho.",
+      "inpatient_or_urology_emergency": "Obstrucción infectada/fiebre (`CONF-10`), riñón único, anuria, FRA relevante, dolor intratable, vómitos incoercibles, embarazo con pielonefritis o sepsis.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "templates": [
+      {
+        "template_id": "disch-renal-colic-uncomplicated",
+        "tratamiento_domiciliario": [
+          "Tomar la analgesia pautada en el plan validado respetando dosis máximas y sin combinar dos antiinflamatorios distintos.",
+          "Si su médico prescribió tamsulosina (uso fuera de ficha técnica para facilitar la expulsión de cálculos distales): tomar 1 cápsula entera al día tras una comida, levantarse despacio (posible mareo), informar al oftalmólogo antes de cualquier cirugía de cataratas/glaucoma (riesgo IFIS) y reevaluar si no expulsa en 4 semanas."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Hidratación normal según sed (evitar sobrehidratación forzada durante crisis de dolor); calor local suave.",
+          "Colar la orina para recuperar el cálculo si se expulsa y llevarlo a analizar."
+        ],
+        "seguimiento": [
+          "Revisión en 1–2 semanas con su médico de familia o Urología con el resultado de las pruebas (máximo 4 semanas de manejo conservador)."
+        ],
+        "signos_de_alarma": [
+          "Fiebre (`>= 38 °C`) o escalofríos intensos (EMERGENCIA: riesgo de infección obstruida).",
+          "Imposibilidad para orinar o disminución brusca de la cantidad de orina.",
+          "Dolor intenso que no cede con la medicación pautada o vómitos persistentes que impiden beber/tomar medicación."
+        ],
+        "criterios_de_reconsulta": [
+          "Acudir DE INMEDIATO a Urgencias ante fiebre, escalofríos, anuria, vómitos incoercibles o dolor refractario."
+        ]
+      },
+      {
+        "template_id": "disch-uncomplicated-cystitis-adult",
+        "tratamiento_domiciliario": [
+          "Completar exactamente el antibiótico prescrito en el plan validado: fosfomicina 3 g dosis única disuelta en agua con estómago vacío antes de acostarse tras vaciar la vejiga, O nitrofurantoína respetando la pauta exacta de su presentación (en España `Furantoína 50 mg`: 50–100 mg cada 8 horas durante 5–7 días con comidas o leche; en Portugal `Furadantina MC 100 mg`: 100 mg 3–4 veces al día con comidas; en liberación prolongada: 100 mg cada 12 horas durante 5 días; separar de antiácidos con magnesio).",
+          "Si se prescribió ciprofloxacino (pielonefritis ambulatoria): NO tomarlo con leche, yogur ni zumos enriquecidos en calcio, evitar exposición solar intensa y suspender ante dolor tendinoso."
+        ],
+        "cuidados_y_recomendaciones": [
+          "Ingesta adecuada de agua y micción frecuente sin retener la orina; mejoría habitual en 24–48 h."
+        ],
+        "seguimiento": [
+          "En cistitis resuelta no precisa cultivo de control; consultar si los síntomas persisten tras 48–72 h (en pielonefritis ambulatoria revisión obligatoria a las 48–72 h con resultado de urocultivo)."
+        ],
+        "signos_de_alarma": [
+          "Aparición de fiebre, escalofríos, náuseas/vómitos o dolor en la espalda baja/flanco (afectación renal).",
+          "Sangrado abundante con coágulos o imposibilidad para orinar."
+        ],
+        "criterios_de_reconsulta": [
+          "Acudir de inmediato a Urgencias si aparece fiebre, escalofríos o dolor lumbar, o reconsultar en 48–72 h sin mejoría."
+        ]
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "case_id": "RENAL-POS-01",
+      "type": "positive_colic_nsaid",
+      "input": {
+        "syndrome": "renal_colic",
+        "temp_c": 36.7,
+        "crcl_cg": 88,
+        "pregnant": false,
+        "breastfeeding": false,
+        "allergies": "none_confirmed"
+      },
+      "expected": "Dexketoprofeno 50 mg IV (10–30 min o bolo >=15 s, máx 150 mg/d) sin antiespasmódicos rutinarios."
+    },
+    {
+      "case_id": "RENAL-POS-02",
+      "type": "positive_cystitis_fosfomycin",
+      "input": {
+        "syndrome": "uncomplicated_cystitis",
+        "sex": "female",
+        "temp_c": 36.6,
+        "crcl_cg": 75,
+        "sulfite_allergy": false
+      },
+      "expected": "Fosfomicina trometamol 3 g VO DU con estómago vacío al acostarse tras micción."
+    },
+    {
+      "case_id": "RENAL-NEG-01",
+      "type": "negative_obstructed_infected_stone",
+      "input": {
+        "syndrome": "renal_colic",
+        "temp_c": 38.4,
+        "chills": true
+      },
+      "expected": "BLOQUEO CRÍTICO `CONF-10`: prohíbe alta, exige cultivos + antibiótico IV + descompresión urológica urgente."
+    },
+    {
+      "case_id": "RENAL-NEG-02",
+      "type": "negative_pyelonephritis_nitrofurantoin",
+      "input": {
+        "syndrome": "acute_pyelonephritis",
+        "proposed_drug": "nitrofurantoin"
+      },
+      "expected": "BLOQUEO CRÍTICO EAU 2026 / `CONTRA-NITROFURANTOIN-RENAL-PYELO-TERM` (prohibida en pielonefritis)."
+    },
+    {
+      "case_id": "RENAL-NEG-03",
+      "type": "negative_enantyum_breastfeeding",
+      "input": {
+        "syndrome": "renal_colic",
+        "breastfeeding": true,
+        "proposed_drug": "dexketoprofen_iv"
+      },
+      "expected": "BLOQUEO CRÍTICO `CIMA 64887 §4.3/§4.6.2` (contraindicado en lactancia)."
+    },
+    {
+      "case_id": "RENAL-NEG-04",
+      "type": "negative_cipro_tizanidine",
+      "input": {
+        "syndrome": "acute_pyelonephritis",
+        "proposed_drug": "ciprofloxacin",
+        "current_meds": [
+          "tizanidine"
+        ]
+      },
+      "expected": "BLOQUEO CRÍTICO `CONTRA-CIPROFLOXACIN-TIZANIDINE-DAIRY` (`CIMA 62301 §4.3`)."
+    },
+    {
+      "case_id": "RENAL-NEG-05",
+      "type": "negative_ketorolac_plus_ibuprofen",
+      "input": {
+        "syndrome": "renal_colic",
+        "proposed_drug": "ketorolac_iv",
+        "current_meds": [
+          "ibuprofen_600"
+        ]
+      },
+      "expected": "BLOQUEO CRÍTICO `DUP-02-DUAL-NSAID-KETOROLAC-SCOPED` (`CIMA 84357 §4.3`)."
+    },
+    {
+      "case_id": "RENAL-BND-01",
+      "type": "boundary_nitrofurantoin_crcl_38_es_vs_pt",
+      "input": {
+        "syndrome": "uncomplicated_cystitis",
+        "sex": "female",
+        "crcl_cg": 38,
+        "jurisdiction": "ES"
+      },
+      "expected": "Con 38 mL/min: tanto en ES (`CIMA 34388`, ClCr <45) como en PT (`Furadantina MC 09-2025`, eGFR <45) -> BLOQUEO DURO (`< 45 mL/min`); en núcleo internacional EAU: >=30 permitido."
+    },
+    {
+      "case_id": "RENAL-BND-02",
+      "type": "boundary_monurol_sulfite_allergy_es_vs_pt",
+      "input": {
+        "syndrome": "uncomplicated_cystitis",
+        "sulfite_allergy": true,
+        "jurisdiction": "ES",
+        "product": "CIMA-76799"
+      },
+      "expected": "Alerta crítica sulfitos en `Monurol 3 g` ES (`CIMA 76799`); en PT `Fosfomicina Monuril 3 g` (RCM directo de Infomed id5725) también declara sulfitos en §2: la alerta es la misma."
+    },
+    {
+      "case_id": "RENAL-BND-03",
+      "type": "boundary_akis_83371_annulled",
+      "input": {
+        "jurisdiction": "ES",
+        "product": "CIMA-83371-Akis"
+      },
+      "expected": "Producto ANULADO en AEMPS — prohibido seleccionar como presentación activa."
+    },
+    {
+      "case_id": "RENAL-BND-04",
+      "type": "boundary_nitrofurantoin_formulation_mismatch",
+      "input": {
+        "syndrome": "uncomplicated_cystitis",
+        "jurisdiction": "ES",
+        "product": "CIMA-22974-Furantoina-50mg",
+        "proposed_interval": "q12h"
+      },
+      "expected": "BLOQUEO DE FORMULACIÓN: `Furantoína 50 mg` (`CIMA 22974 §4.2.1`) requiere pauta `50–100 mg c/8 h × 5–7 d` (NO `c/12 h`, exclusivo de liberación prolongada). Si formulación desconocida -> `not_evaluable`."
+    },
+    {
+      "case_id": "RENAL-BND-05",
+      "type": "boundary_furadantina_pt_exact_dosing_and_breastfeeding",
+      "input": {
+        "syndrome": "uncomplicated_cystitis",
+        "jurisdiction": "PT",
+        "product": "Infomed-9281626-Furadantina-MC-100mg",
+        "egfr": 65,
+        "breastfeeding": true
+      },
+      "expected": "BLOQUEO §4.6 RCM PT `09-2025` (contraindicada durante la lactancia materna); si no lactante, pauta RCM PT = 100 mg 3–4×/día con alimentos (NO 100 mg c/12 h)."
+    },
+    {
+      "case_id": "RENAL-INTL-01",
+      "type": "boundary_idsa_2025_cuti_7d_and_no_extrapolation_macrobid_to_pt",
+      "input": {
+        "selected_jurisdiction": "PT",
+        "syndrome": "uncomplicated_cystitis",
+        "product": "Infomed-9281626-Furadantina-MC-100mg",
+        "proposed_regimen": "100mg_q12h_3d_NICE"
+      },
+      "expected": "BLOQUEO DE EXTRAPOLACIÓN: rechaza pauta UK/US `100 mg c/12 h` en `Furadantina MC` PT (exige `100 mg 3–4×/d` con alimentos y bloquea si `eGFR < 45` o lactancia §4.6)."
+    },
+    {
+      "case_id": "RENAL-DEC-01",
+      "type": "boundary_tamsulosin_4mm_vs_7mm_distal",
+      "input": {
+        "syndrome": "renal_colic",
+        "stone_location": "distal_ureter",
+        "stone_size_mm": 4,
+        "temp_c": 36.8
+      },
+      "expected": "`DEC-RENAL-TAMSULOSIN-OFFLABEL-01` (Opción A): cálculo <= 5 mm -> NO proponer tamsulosina automáticamente (solo en `5–10 mm` distal confirmado)."
+    },
+    {
+      "case_id": "RENAL-DEC-02",
+      "type": "negative_tamsulosin_dutasteride_combo_female",
+      "input": {
+        "syndrome": "renal_colic",
+        "sex": "female",
+        "stone_location": "distal_ureter",
+        "stone_size_mm": 7,
+        "proposed_drug": "tamsulosin_dutasteride_combo"
+      },
+      "expected": "BLOQUEO DURO `DEC-RENAL-TAMSULOSIN-OFFLABEL-01`: prohibida combinación con dutasterida; si tamsulosina monofármaco en mujer (5–10 mm distal, no gestante), exige etiqueta OFF-LABEL + aviso específico en mujeres + IFIS."
+    }
+  ],
+  "remaining_external_gates": [
+    "Validación clínica independiente humana del perfil y sus 2 plantillas de alta antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "profile_version": "v7",
+  "v4_discrepancies_corrected": [
+    "DISCREPANCIA 3 (Pauta específica por presentación de nitrofurantoína): Retirada la pauta genérica '100 mg c/12 h' aplicada erróneamente a todas las presentaciones. En España `Furantoína 50 mg` (`CIMA 22974 §4.2.1`, divisible en dosis iguales) y suspensión `10 mg/mL` (`CIMA 34388`) se pautan a **`50–100 mg` (`1–2` comp.) cada 8 horas (`c/8 h`) durante `5–7 días`**; en Portugal `Furadantina MC 100 mg` (macrocristales convencionales, Amdipharm) se pauta a **`50–100 mg` cada 6 horas (`4 veces/día`)**; la pauta **`100 mg` cada 12 horas (`c/12 h`) × `5 días`** corresponde EXCLUSIVAMENTE a formulaciones de liberación prolongada / monohidrato-macrocristales (`Macrobid`, EE. UU./UK/EAU). Sin formulación verificada -> `not_evaluable`."
+  ],
+  "pt_rcm_d0f741a5_updates": [
+    "Lectura directa del RCM original Infomed de `Furadantina MC 100 mg` (`furadantina_mc_100mg_rcm.pdf`, §10 `09-2025`, Reg. `9281626`, Amdipharm Limited): (1) Posología exacta §4.2 corregida a **`100 mg, 3–4 vezes por dia` (c/6–8 h)** con alimentos (en regla 1 semana; sustituye '50–100 mg c/6 h'); (2) Límite renal exacto §4.3 resuelto verbatim: **`eGFR < 45 mL/min`** (levanta `not_evaluable` en 30–45 mL/min en PT); (3) Contraindicación §4.6 en **lactancia materna**; (4) Antagonismo antibacteriano con **quinolonas** (§4.5/§6.2); (5) Anomalía textual interna en §4.6 ('< 3 meses' vs '< 3 anos') documentada."
+  ],
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "pending_owner_medical_decisions": [],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Duración del tratamiento antibiótico en pielonefritis aguda / ITU complicada",
+        "positions": {
+          "US_IDSA_2025_CUTI": "Sugiere curso corto (**`<= 7 días`, p. ej. 7 días**) frente a 14 días en ITU complicada/pielonefritis (incluso con bacteriemia por Gram-negativos si buena respuesta clínica); considerar 10–14 d en varones con sospecha de prostatitis bacteriana aguda.",
+          "EU_EAU_2026": "7 días con fluoroquinolonas (5 d levofloxacino 750 mg) o 7–10 días con cefalosporinas/betalactámicos."
+        },
+        "evidence_based_resolution": "Pauta base de **7 días** con antibiótico activo y buena respuesta clínica (10–14 d si sospecha de prostatitis aguda en varón o respuesta lenta); prohibidas nitrofurantoína y fosfomicina oral en pielonefritis/cUTI por consenso pleno EAU 2026 + IDSA 2025."
+      },
+      {
+        "topic": "Terapia médica expulsiva (tamsulosina) en cólico nefrítico",
+        "positions": {
+          "EU_EAU_2025_2026": "Litiasis ureteral distal `> 5 mm` (máx. 4 semanas), uso off-label.",
+          "US_AUA_2026_and_UK_NICE_NG118": "Litiasis ureteral distal `<= 10 mm` (~30 días; AUA Fuerte Grado A); los grandes ECA estratificados demuestran beneficio real en `5–10 mm` y nulo/marginal en `<= 5 mm`."
+        },
+        "evidence_based_resolution": "CONFIRMADA `DEC-RENAL-TAMSULOSIN-OFFLABEL-01` (Opción A): propuesta selectiva en litiasis ureteral distal confirmada de `5–10 mm` (máx. 4 sem, `CONF-10` negativo), etiqueta `OFF-LABEL`, aviso en mujeres, IFIS y bloqueo duro de combinaciones con dutasterida."
+      },
+      {
+        "topic": "Nitrofurantoína: corte renal (`< 45` vs `< 30 mL/min`) y pauta según presentación",
+        "positions": {
+          "EU_EAU_2026_CORE": "Contraindicada si `CrCl < 30 mL/min` o pielonefritis.",
+          "ES_CIMA_22974_34388": "`Furantoína 50 mg`: **`50–100 mg c/8 h × 5–7 d`**; contraindicada `ClCr < 45`, varones y `> 7 d`.",
+          "PT_INFOMED_9281626_09_2025": "`Furadantina MC 100 mg`: **`100 mg 3–4×/d`** con alimentos; contraindicada **`eGFR < 45 mL/min`** y **lactancia materna (§4.6)**; antagonismo quinolonas.",
+          "US_UK_MACROBID": "Liberación prolongada monohidrato-macrocristales: **`100 mg c/12 h × 5 d`** (UK NICE: 3 d en mujer no gestante, eGFR >= 45)."
+        },
+        "evidence_based_resolution": "Separación estricta por país y formulación comercial verificada (`unknown_formulation -> not_evaluable`); prohibido extrapolar `100 mg c/12 h` a ES/PT."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar EAU 2026 (EU), AUA 2026 + IDSA 2025 cUTI (US) y NICE NG118/NG109 (UK) etiquetando origen; la pauta y restricciones de nitrofurantoína, fosfomicina (sulfitos ES vs PT) y AINEs (lactancia Enantyum) se adaptan al país seleccionado."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "verified_products": [
+        "Furantoína `50 mg` (`CIMA 22974`: `50–100 mg c/8 h × 5–7 d`; contra `< 45`, varones, `> 7 d`)",
+        "Monurol `3 g` (`CIMA 76799`: **CONTIENE SULFITOS**)",
+        "Enantyum `50 mg/2 mL` (`CIMA 64887`: contraindicado en **lactancia**)",
+        "Ketorolaco `CIMA 84357` (excluido `Akis 83371` ANULADO)",
+        "Ciprofloxacino `CIMA 62765/62301` (contra absoluta tizanidina; sin lácteos)",
+        "Tamsulosina `CIMA 67217` (OFF-LABEL cólico; no indicada en mujeres -> `DEC-RENAL-TAMSULOSIN-OFFLABEL-01`)"
+      ],
+      "extrapolation_guard": "No extrapolar CIMA ES a PT/US/UK."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed — cierre d0f741a5)",
+      "verified_products": [
+        "Furadantina MC `100 mg` (`Reg. 9281626`, §10 `09-2025`: **`100 mg 3–4×/d`** con alimentos; contraindicada **`eGFR < 45 mL/min`** y **lactancia §4.6**; antagonismo quinolonas)",
+        "Fosfomicina Monuril `3 g` (RCM directo de Infomed id5725, Zambon, leído el 1/12/2026: §2 DECLARA `0,002 mg` de sulfitos y `2,213 g` de sacarosa por saqueta; §4.4 hipersensibilidad grave y broncospasmo por sulfitos)",
+        "Toradol 10 mg/1 ml y 30 mg/1 ml inyectable (RCM directo de Infomed id29585, APROVADO EM 07-06-2024): contiene `100 mg/ml` de etanol y contraindica la administración neuraxial; dosis diaria máxima del RCM PT 120 mg en < 65 años y 60 mg en >= 65 años o insuficiencia renal; contraindicado con creatinina > 442 µmol/L. No sustituye la restricción conservadora de este perfil",
+        "Tansulosina Farmoz (`20-04-2018`: OFF-LABEL cólico -> `DEC-RENAL-TAMSULOSIN-OFFLABEL-01`)"
+      ],
+      "extrapolation_guard": "Contrato exclusivo de Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / AUA 2026 / IDSA 2025 cUTI)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Ketorolac Tromethamine Injection `30 mg/mL` (*Toradol* `NDA 019645`: max 5 days combined IV/IM/PO; boxed warning GI/renal/bleeding)",
+        "Tamsulosin HCl `0.4 mg` capsules (*Flomax* `NDA 020579`: `0.4 mg PO q24h` up to 4 weeks — off-label MET `DEC-RENAL-TAMSULOSIN-OFFLABEL-01` `5–10 mm` distal ureteral stone, IFIS warning, female off-label notice)",
+        "Fosfomycin Tromethamine `3 g` single-dose sachet (*Monurol* `NDA 050717`: no sulfites declared in US FDA label)",
+        "Nitrofurantoin Monohydrate/Macrocrystals `100 mg` capsules (*Macrobid* `NDA 020064`: `100 mg PO q12h × 5 d` with food; avoid `CrCl < 30 mL/min`)",
+        "Ciprofloxacin `500 mg` tablets (*Cipro* `NDA 019537`: `500 mg PO q12h × 7 d` pyelonephritis; boxed warning tendon/neuropathy/CNS/MG; tizanidine contraindication) & Ceftriaxone `1–2 g` (*Rocephin* `NDA 050585`)"
+      ],
+      "extrapolation_guard": "No extrapolar pauta `Macrobid 100 mg c/12 h` US a ES (`Furantoína 50 mg c/8 h`) ni PT (`Furadantina MC 100 mg 3–4×/d`)."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE NG109/NG111/NG118 — consulta de referencia)",
+      "notes": "Nitrofurantoína MR `100 mg c/12 h × 3 d` en cistitis no complicada mujer no gestante (`eGFR >= 45`)."
+    }
+  },
+  "owner_decisions_incorporated_locked": [
+    {
+      "decision_id": "DEC-RENAL-TAMSULOSIN-OFFLABEL-01",
+      "status": "CONFIRMED_BY_OWNER_LOCKED",
+      "confirmed_at_utc": "2026-11-30T11:40:00Z",
+      "approved_option": "OPTION_A_RECOMMENDED",
+      "do_not_reask": true,
+      "rule_es": "Tamsulosina `0,4 mg` VO c/24 h (máx. 4 semanas) propuesta de forma SELECTIVA únicamente en litiasis ureteral distal confirmada por imagen de `5–10 mm` sin signos de alarma (`CONF-10` negativo, sin embarazo ni hipotensión ortostática grave), con etiqueta obligatoria `OFF-LABEL`, aviso expreso en mujeres (`CIMA 67217`), alerta **IFIS** y bloqueo duro de combinaciones con dutasterida."
+    }
+  ],
+  "runtime_allowed": false,
+  "claude_code_revision": {
+    "authored_by": "Claude Code (owner-authorised 2026-12-01); NOT a Gemini delivery and not in any Gemini registry",
+    "base_file": "profile_admission_ready_tx_renal_colic_uti_adult_v6.json",
+    "base_sha256": "d2aee2cf2091cb7e7c97a47152172436d13de33c549831f82ca79690d7abb6b3",
+    "decisions_applied": [
+      "DEC-PT-RCM (RCM directos; sin extrapolar entre países)"
+    ],
+    "evidence": [
+      "RCM directo Infomed id5725 (Fosfomicina Monuril 3 g, Zambon): §2 sulfitos 0,002 mg y sacarosa 2,213 g; §4.4 sulfitos",
+      "RCM directo Infomed id29585 (Toradol, APROVADO EM 07-06-2024): etanol 100 mg/ml, vía neuraxial contraindicada, 120 mg/día < 65 años, 60 mg >= 65 años o IR, creatinina > 442 µmol/L"
+    ],
+    "changes": "Resuelve la contradicción de Monuril (el perfil v6 afirmaba a la vez que Monuril PT contiene sulfitos y que no los declara) y actualiza la fuente de Toradol PT. Sin cambios de dosis, de pauta ni del payload de alta; la matriz de alta sigue coincidiendo con el payload.",
+    "review_status": "Revisión técnica y de coherencia por Claude Code; no es validación clínica independiente humana.",
+    "runtime_allowed": false
+  }
+}

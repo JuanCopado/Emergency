@@ -11,10 +11,10 @@
   "profiles": [
     {
       "profile_id": "tx-hypertensive-emergency-and-aortic-dissection-adult",
-      "file": "profile_admission_ready_tx_hypertensive_emergency_and_aortic_dissection_adult_v3.json",
-      "sha256": "2a8e7ca63147941658c7d7eb38a0261264cb1a5dd9b432e474028d32a028068e",
-      "bytes": 19751,
-      "profile_version_declared": "v3",
+      "file": "profile_admission_ready_tx_hypertensive_emergency_and_aortic_dissection_adult_v4.json",
+      "sha256": "32bc43c07e6cfacbe9d68c98c2a10b2f675070f9068d03b7f60f3e4235b228e3",
+      "bytes": 22273,
+      "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -25,7 +25,7 @@
         "map",
         "news2"
       ],
-      "gemini_v12_reissue": true
+      "gemini_v13_reissue": true
     },
     {
       "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
@@ -48,10 +48,10 @@
     },
     {
       "profile_id": "tx-thyroid-storm-and-myxedema-coma-adult",
-      "file": "profile_admission_ready_tx_thyroid_storm_and_myxedema_coma_adult_v3.json",
-      "sha256": "9f0270094aff5813f57dd95a30ec39736356841efcfce1c4b65affe48eb1f36e",
-      "bytes": 23298,
-      "profile_version_declared": "v3",
+      "file": "profile_admission_ready_tx_thyroid_storm_and_myxedema_coma_adult_v4.json",
+      "sha256": "32befa594420967fdced24e0a0c8b17d5c7376ec5354592e7ad8e33305fa29fd",
+      "bytes": 27119,
+      "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -61,7 +61,7 @@
         "map",
         "news2"
       ],
-      "gemini_v12_reissue": true
+      "gemini_v13_reissue": true
     },
     {
       "profile_id": "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis",

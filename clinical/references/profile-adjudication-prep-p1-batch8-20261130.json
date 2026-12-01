@@ -47,10 +47,10 @@
     },
     {
       "profile_id": "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult",
-      "file": "profile_admission_ready_tx_cirrhosis_decompensation_sbp_he_and_hrs_aki_adult_v1.json",
-      "sha256": "4d6aa0472a53de489ed0759c2b1b48dc3be06004d7815b999eae194f186695d1",
-      "bytes": 19877,
-      "profile_version_declared": "v1",
+      "file": "profile_admission_ready_tx_cirrhosis_decompensation_sbp_he_and_hrs_aki_adult_v2.json",
+      "sha256": "e3d719fee81a9268911ea1dc93411aac41bacd907f113f35ecdab6abdcde52aa",
+      "bytes": 22299,
+      "profile_version_declared": "v2",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -62,7 +62,8 @@
         "map",
         "meld-na-formula",
         "news2"
-      ]
+      ],
+      "gemini_v13_reissue": true
     },
     {
       "profile_id": "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult",
