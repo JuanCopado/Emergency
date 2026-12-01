@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addManual, emptyState, integrate, makeDoc, removeDoc, setOverride, sourceContext, upsertDoc, verifyProposals, type IntegrationState } from './engine';
+import { addManual, emptyState, integrate, makeDoc, removeDoc, setOverride, sourceContext, suggestScope, upsertDoc, verifyProposals, type IntegrationState } from './engine';
 
 const stateOf = (...texts: string[]): IntegrationState => texts.reduce((state, text, index) =>
   upsertDoc(state, makeDoc({ id: `d${index + 1}`, name: `doc ${index + 1}`, kind: 'text', text })), emptyState());
@@ -63,7 +63,7 @@ describe('medication and allergy reconciliation', () => {
 Se administró ondansetrón 4 mg IV
 Plan: iniciar amoxicilina 500 mg c/8h`));
     const status = Object.fromEntries(note.items.filter(item => item.med).map(item => [item.med!.drug, item.med!.status]));
-    expect(status).toMatchObject({ metformina: 'habitual', enalapril: 'suspended', ondansetron: 'administered', amoxicilina: 'prescribed' });
+    expect(status).toMatchObject({ metformina: 'habitual', enalapril: 'suspended', ondansetrón: 'administered', amoxicilina: 'prescribed' });
   });
 
   it('flags different habitual doses of the same drug across documents', () => {
@@ -180,5 +180,29 @@ describe('optional semantic engine contract', () => {
     ]);
     expect(result.accepted.map(proposal => docs[0]!.text.slice(proposal.start, proposal.end))).toEqual(['disnea y fiebre desde ayer']);
     expect(result.rejected).toHaveLength(2);
+  });
+});
+
+describe('details found in the browser demonstration', () => {
+  it('recognises the ASCII spelling of microlitre units without altering the value', () => {
+    const note = integrate(stateOf('Analítica: Leucocitos 15,8 x10^3/uL, Hb 12,1 g/dL'));
+    expect(note.flags.some(flag => flag.code === 'unit_missing')).toBe(false);
+    expect(note.items[0]!.facts.find(fact => fact.name === 'Leucocitos')).toMatchObject({ value: '15,8', unit: '10^3/µl' });
+  });
+
+  it('shows a drug exactly as written, accents included', () => {
+    const note = integrate(stateOf('Tratamiento habitual: apixabán 5 mg c/12h'));
+    expect(note.meds[0]!.display).toBe('apixabán');
+  });
+
+  it('suggests "earlier report" only for a document clearly older than the current episode', () => {
+    const state = stateOf('Fecha: 12/11/2026\nMotivo de consulta: disnea');
+    const old = makeDoc({ id: 'o', name: 'old', kind: 'text', text: 'Fecha: 03/03/2025\nAnalítica: Hb 13,0 g/dL' });
+    const recent = makeDoc({ id: 'r', name: 'recent', kind: 'text', text: 'Fecha: 10/11/2026\nAnalítica: Hb 12,1 g/dL' });
+    const undated = makeDoc({ id: 'u', name: 'undated', kind: 'text', text: 'Analítica: Hb 12,1 g/dL' });
+    expect(suggestScope(state, old)).toBe('prior');
+    expect(suggestScope(state, recent)).toBe('current');
+    expect(suggestScope(state, undated)).toBe('current');
+    expect(suggestScope(emptyState(), old, 'Fecha: 12/11/2026\nMotivo: x')).toBe('prior');
   });
 });

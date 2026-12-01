@@ -1,5 +1,6 @@
 {
  "es": {
+  "unassignedHint": "Hay {{count}} fragmentos sin clasificar que pueden contener datos de estos apartados: asígnelos si procede.",
   "tab": "Integración de información",
   "title": "Integración inteligente de información clínica",
   "intro": "Añada texto, historias previas e informes (PDF o texto) y pulse «Extraer y estructurar». Emergency copia fragmentos de sus documentos a los apartados de la nota, indica de qué documento procede cada uno y señala discrepancias. No añade datos, diagnósticos, dosis ni resultados, y lo que no consta se muestra como «no documentado», nunca como normal.",
@@ -148,6 +149,7 @@
   "llmNote": "Interpretación semántica con modelo de lenguaje: no está implementada. Esta pantalla solo copia y ordena texto de sus documentos."
  },
  "en": {
+  "unassignedHint": "There are {{count}} unclassified fragments that may contain data for these sections: assign them if appropriate.",
   "tab": "Information integration",
   "title": "Intelligent integration of clinical information",
   "intro": "Add text, previous records and reports (PDF or text) and press “Extract and structure”. Emergency copies fragments of your documents into the note sections, shows which document each one came from and flags discrepancies. It adds no data, diagnoses, doses or results, and anything missing is shown as “not documented”, never as normal.",
@@ -296,6 +298,7 @@
   "llmNote": "Semantic interpretation with a language model is not implemented. This screen only copies and orders text from your documents."
  },
  "pt": {
+  "unassignedHint": "Há {{count}} fragmentos sem classificação que podem conter dados destes campos: atribua-os se for caso disso.",
   "tab": "Integração de informação",
   "title": "Integração inteligente de informação clínica",
   "intro": "Adicione texto, processos anteriores e relatórios (PDF ou texto) e prima «Extrair e estruturar». O Emergency copia fragmentos dos seus documentos para os campos da nota, indica de que documento vem cada um e assinala discrepâncias. Não acrescenta dados, diagnósticos, doses nem resultados, e o que não consta aparece como «não documentado», nunca como normal.",
@@ -444,6 +447,7 @@
   "llmNote": "A interpretação semântica com modelo de linguagem não está implementada. Este ecrã apenas copia e ordena texto dos seus documentos."
  },
  "zh": {
+  "unassignedHint": "有 {{count}} 个未分类片段，可能包含这些部分的数据：请酌情归类。",
   "tab": "信息整合",
   "title": "临床信息智能整合",
   "intro": "添加文本、既往病历和报告（PDF 或文本），然后点击“提取并结构化”。Emergency 只把文档中的片段复制到病历各部分，注明每个片段来自哪份文档，并标出不一致之处。它不会添加数据、诊断、剂量或结果；缺失的内容显示为“未记录”，绝不视为正常。",

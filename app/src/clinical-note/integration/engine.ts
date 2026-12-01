@@ -89,6 +89,7 @@ export function hashText(text: string): string {
 }
 const norm = (text: string) => fold(text).replace(/[^\p{L}\p{N}/%.,-]+/gu, ' ').replace(/\s+/g, ' ').trim();
 const canonUnit = (unit: string) => fold(unit).replace(/μ/g, 'µ').replace(/\s+/g, '').replace(/^x/, '').replace(/10e(\d)/, '10^$1')
+  .replace(/\/u(?=l$)/, '/µ').replace(/^ug\//, 'µg/').replace(/^umol\//, 'µmol/')
   .replace('mm³', 'mm3').replace(/^\/mm3$/, '/µl').replace(/^ui\/l$/, 'u/l');
 
 /* ---------- headings ---------- */
@@ -227,10 +228,13 @@ function parseMed(text: string, section: Section): MedInfo | null {
   if (!dose) head = head.split(/[,(;:\d]/)[0]?.trim() ?? '';
   if (!/^[\p{L}][\p{L}\-/ .]{2,48}$/u.test(head) || head.split(' ').length > 5) return null;
   if (dose && /^(?:con|de|en|por|para|y)\b/.test(head)) return null;
+  // Show the drug as written (with accents and case) when the folded text maps one-to-one onto the original.
+  const at = folded.indexOf(head);
+  const written = at >= 0 && folded.length === text.length ? text.slice(at, at + head.length) : head;
   folded = folded.replace(/\s+/g, ' ');
   const freq = FREQ_RE.exec(folded)?.[1] ?? null;
   const route = ROUTE_RE.exec(folded)?.[1] ?? null;
-  return { drug: head, key: drugKey(head), dose: dose ? `${dose[1]} ${dose[2]}` : null, freq, route, status: statusOf(folded, section) };
+  return { drug: written, key: drugKey(head), dose: dose ? `${dose[1]} ${dose[2]}` : null, freq, route, status: statusOf(folded, section) };
 }
 const ALLERGY_NONE = /\b(sin alergias(?:\s+medicamentosas)?(?:\s+conocidas)?|nkda|niega alergias|no alergias|ninguna(?:\s+conocida)?|sem alergias|no known(?:\s+drug)? allerg\w*|no alergico|no conocidas?|negativas?)\b/;
 function parseAllergy(text: string): AllergyInfo | null {
@@ -593,6 +597,14 @@ export function integrate(state: IntegrationState): IntegratedNote {
 
   const missing = CORE_SECTIONS.filter(section => !visible.some(item => item.section === section && item.text.trim()));
   return { items: visible, flags: [...flagsMap.values()], meds, series, missing, orphans, blocking, referenceDate };
+}
+
+/** Suggested scope of a newly added document: clearly older than the current episode means "earlier report". */
+export function suggestScope(state: IntegrationState, doc: SourceDoc, pastedText = ''): Scope {
+  const dates = [state.episodeDate, findDocDate(pastedText), ...state.docs.filter(candidate => candidate.scope === 'current').map(candidate => candidate.docDate)]
+    .filter((date): date is string => Boolean(date)).sort();
+  const reference = dates[dates.length - 1];
+  return reference && doc.docDate && Date.parse(reference) - Date.parse(doc.docDate) > 30 * 86400000 ? 'prior' : doc.scope;
 }
 
 /* ---------- keeping the clinician's work across re-extraction ---------- */

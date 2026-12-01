@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { useNoteDraftField } from './draft';
 import { fillCopy, useIntegrationCopy } from './integrationCopy';
 import {
-  addManual, integrate, makeDoc, removeDoc, setOverride, sourceContext, upsertDoc,
+  addManual, integrate, makeDoc, removeDoc, setOverride, sourceContext, suggestScope, upsertDoc,
   type Flag, type Item, type ItemSource, type Scope,
 } from './integration/engine';
 import { ingestFile, newDocId } from './integration/ingest';
@@ -92,7 +92,7 @@ export default function IntegrationPanel({ current, onApply, onUseAsReport, hasI
           continue;
         }
         if (outcome.status === 'scanned') messages.push(fillCopy(copy.scannedNotice, { name: outcome.doc.name }));
-        next = upsertDoc(next, outcome.doc);
+        next = upsertDoc(next, { ...outcome.doc, scope: suggestScope(next, outcome.doc, text) });
       }
     } finally { busy.current = false; }
     setNotices(messages);
@@ -134,6 +134,7 @@ export default function IntegrationPanel({ current, onApply, onUseAsReport, hasI
   const history = note.items.filter(item => isHistorySection(item.section));
   const episode = note.items.filter(item => !isHistorySection(item.section) && item.scope === 'current');
   const prior = note.items.filter(item => !isHistorySection(item.section) && item.scope === 'prior');
+  const unassignedCount = episode.filter(item => item.section === 'unassigned').length;
   const deleted = Object.entries(state.overrides).filter(([, override]) => override.deleted);
   const unacknowledged = note.flags.filter(flag => !flag.acknowledged);
   const severityLabel = { info: copy.severityInfo, warn: copy.severityWarn, alert: copy.severityAlert };
@@ -260,7 +261,7 @@ export default function IntegrationPanel({ current, onApply, onUseAsReport, hasI
           {group(copy.episodeGroup, episode)}
           {group(copy.priorGroup, prior)}
           {note.missing.length > 0 && (
-            <p className="mt-4 text-sm" data-testid="integration-missing"><strong>{copy.notDocumentedTitle}:</strong> {note.missing.map(section => labels[section]).join(', ')} — {copy.notDocumented}.</p>
+            <p className="mt-4 text-sm" data-testid="integration-missing"><strong>{copy.notDocumentedTitle}:</strong> {note.missing.map(section => labels[section]).join(', ')} — {copy.notDocumented}.{unassignedCount > 0 && ` ${fillCopy(copy.unassignedHint, { count: unassignedCount })}`}</p>
           )}
           {deleted.length > 0 && (
             <div className="mt-4 text-sm"><strong>{copy.deletedItems}</strong>
