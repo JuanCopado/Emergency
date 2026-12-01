@@ -85,6 +85,16 @@ class Batches(unittest.TestCase):
         text = (ROOT / "modules/special-populations.md").read_text(encoding="utf-8")
         self.assertRegex(text, r"40 mg/kg")  # the canonical HSE 2025 loading reference the decision keeps
 
+    def test_thyroid_and_dka_potassium_decisions_are_recorded_and_the_unaligned_profiles_stay_blocked(self):
+        decision = json.loads((ROOT / "references/owner-decisions-2026-12-01-thyroid-dka-potassium.json").read_text(encoding="utf-8"))
+        self.assertEqual([d["response"] for d in decision["decisions"]], ["SÍ", "SÍ"])
+        self.assertEqual(decision["do_not_ask_again"], ["DEC-V11-THYROID-STEROID-01", "DEC-ADULT-DKA-K-ESCALATION-01"])
+        self.assertIs(decision["runtime_allowed_in_pr152"], False)
+        self.assertIn("open_verification", decision["decisions"][0])  # the primary text of the 2026 consensus is still to be read and cited
+        self.assertIn("1 mmol = 2 mEq", decision["owner_instruction"]["not_extended_to"])
+        self.assertTrue(any(b.startswith("DKA_POTASSIUM_ESCALATION_TIER_NOT_REMOVED") for b in ROWS["tx-dka-hhs-adult"]["material_blockers"]))
+        self.assertTrue(any(b.startswith("THYROID_STORM_PROFILE_STILL_ATA_2016_HYDROCORTISONE") for b in ROWS["tx-thyroid-storm-and-myxedema-coma-adult"]["material_blockers"]))
+
     def test_registry_v9_keeps_portugal_honest_and_the_monuril_sulfite_alert_active(self):
         # Third-party PDFs (manufacturer sites, pharmacists' order) are not Infomed readings: no profile may carry that label.
         for path in sorted((ROOT / "references").glob("profile-candidates-*/*.json")):

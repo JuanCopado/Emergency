@@ -206,6 +206,12 @@ def detect_defects(profile):
         found.append("PEDIATRIC_SE_PROFILE_NOT_ALIGNED_WITH_OWNER_DECISION_HSE_2025 (DEC-PED-SE-PROTOCOL-01: perfil levetiracetam 60 mg/kg ESETT; vigente 40 mg/kg máx 3 g)")
     if re.search(r"CAD pedi[áa]trica[^\n]{0,120}K\+\s*<\s*3,3[–-]3,5", blob):
         found.append("PEDIATRIC_DKA_PROFILE_NOT_ALIGNED_WITH_OWNER_DECISION_RCH_2025 (DEC-PED-DKA-PROTOCOL-01: perfil umbral K+ 3,3–3,5 ISPAD; vigente < 3,0)")
+    # DEC-ADULT-DKA-K-ESCALATION-01 (owner, 2026-12-01): the numeric "up to 40 mmol/h" potassium tier leaves the adult DKA/HHS profile.
+    if re.search(r"hasta\s*`?40 mmol/h", blob):
+        found.append("DKA_POTASSIUM_ESCALATION_TIER_NOT_REMOVED (DEC-ADULT-DKA-K-ESCALATION-01: el propietario decidió quitar el escalón de hasta 40 mmol/h; vigente 10 mmol/h)")
+    # DEC-V11-THYROID-STEROID-01 (owner, 2026-12-01): the thyroid-storm profile shows the 2026 consensus hydrocortisone regimen, not ATA 2016.
+    if re.search(r"Hidrocortisona\s*`?100 mg`?\s*IV c/8 h", blob):
+        found.append("THYROID_STORM_PROFILE_STILL_ATA_2016_HYDROCORTISONE (DEC-V11-THYROID-STEROID-01: el propietario decidió el consenso 2026, 100 mg + 50 mg c/6 h; ATA 2016 solo citada)")
     if pid == "tx-cap-adult":
         rule = profile.get("treatment_and_pharmacological_preparation", {}).get("duration_and_clinical_stability_rule", {})
         # Reconciled: the profile keeps the repository's strict rule as operational and states the exact-boundary policy
