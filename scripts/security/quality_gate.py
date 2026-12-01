@@ -38,7 +38,7 @@ def collect_ruff(data, root):
         path = relative(item["filename"], root)
         findings.append({
             "tool": "ruff", "rule": item["code"] or "syntax-error", "file": path, "line": item["location"]["row"],
-            "severity": "ERROR" if (item["code"] or "").startswith(("E9", "F82", "PLE")) else "WARNING",
+            "severity": "ERROR" if item["code"] is None or item["code"].startswith(("E9", "F82", "PLE")) else "WARNING",
             # The message names symbols but never carries a secret value; it is hashed, not published.
             "fingerprint": fingerprint("ruff", path, item["code"], item["message"]),
         })

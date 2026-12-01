@@ -1,8 +1,12 @@
+import contextlib
+import io
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/security"))
@@ -133,6 +137,88 @@ class QualityGate(unittest.TestCase):
                 self.assertEqual(finding["origin"], "PREEXISTING", tool)
                 self.assertEqual(finding["owner"], "UNASSIGNED")
                 self.assertNotIn("message", finding)
+
+
+def run_main(argv, stdin_text=""):
+    out, err = io.StringIO(), io.StringIO()
+    with mock.patch.object(sys, "stdin", io.StringIO(stdin_text)), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        code = gate.main(argv)
+    return code, out.getvalue(), err.getvalue()
+
+
+class QualityGateCommandLine(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = Path(self.tmp.name)
+
+    def write(self, name, value):
+        path = self.dir / name
+        path.write_text(value if isinstance(value, str) else json.dumps(value), encoding="utf-8")
+        return str(path)
+
+    def test_check_passes_on_baselined_findings_fails_on_new_ones_and_errors_on_bad_input(self):
+        baseline = self.write("baseline.json", baseline_for("ruff", RUFF))
+        args = ["check", "ruff", "--files-analyzed", "4", "--root", "/work", "--baseline", baseline]
+        code, out, _ = run_main(args, json.dumps(RUFF))
+        self.assertEqual(code, 0)
+        self.assertTrue(json.loads(out)["passed"])
+        code, out, _ = run_main(args, json.dumps(RUFF + [dict(RUFF[0], code="B023", filename="/work/other.py")]))
+        self.assertEqual(code, 1)
+        self.assertEqual(json.loads(out)["new_findings"][0]["rule"], "B023")
+        code, _, err = run_main(args, "not json")
+        self.assertEqual(code, 2)
+        self.assertIn("failing closed", err)
+        with_exception = self.write("exceptions.json", {"exceptions": [{"x": 1}], "tools": {"ruff": {"findings": []}}})
+        code, _, err = run_main(["check", "ruff", "--files-analyzed", "4", "--baseline", with_exception], json.dumps([]))
+        self.assertEqual(code, 2)
+        self.assertIn("owner", err)
+
+    def test_baseline_command_classifies_every_finding_as_preexisting(self):
+        reports = {"ruff": self.write("ruff.json", RUFF), "eslint": self.write("eslint.json", ESLINT), "jscpd": self.write("jscpd.json", JSCPD)}
+        argv = ["baseline", "--root", "/work", "--head", "a" * 40]
+        for tool, path in reports.items():
+            argv += ["--" + tool, path, "--" + tool + "-version", "1.0"]
+        code, out, _ = run_main(argv)
+        self.assertEqual(code, 0)
+        data = json.loads(out)
+        self.assertEqual(data["exceptions"], [])
+        self.assertEqual({k: len(v["findings"]) for k, v in data["tools"].items()}, {"ruff": 1, "eslint": 1, "jscpd": 1})
+        self.assertEqual(data["tools"]["eslint"]["findings"][0]["priority"], "P1")
+        self.assertEqual(data["tools"]["ruff"]["findings"][0]["origin"], "PREEXISTING")
+
+    def test_diff_coverage_command_counts_unmeasured_changed_files(self):
+        xml = self.write("coverage.xml", '<coverage><sources><source>/work</source></sources><class name="a" filename="scripts/a.py" line-rate="1"></class></coverage>')
+        report = self.write("report.json", {"total_num_lines": 8, "total_num_violations": 0})
+        diff = self.write("change.diff", "--- /dev/null\n+++ b/scripts/new_module.py\n@@ -0,0 +1,2 @@\n+import os\n+VALUE = os.name\n")
+        code, out, _ = run_main(["diff-coverage", "--root", "/work", "--unified-diff", diff, "--xml", xml, report])
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(out)["unmeasured_changed_files"], {"scripts/new_module.py": 2})
+        big = self.write("diff2.diff", "--- /dev/null\n+++ b/scripts/new_module.py\n@@ -0,0 +1,9 @@\n" + "".join("+x%d = %d\n" % (i, i) for i in range(9)))
+        code, out, _ = run_main(["diff-coverage", "--root", "/work", "--unified-diff", big, "--xml", xml, report])
+        self.assertEqual(code, 1)
+        self.assertIn("NEW_CODE_COVERAGE_BELOW_THRESHOLD", json.loads(out)["reasons"])
+        self.assertEqual(run_main(["diff-coverage", "--unified-diff", diff, report])[0], 2)
+        empty = self.write("empty.xml", "<coverage></coverage>")
+        self.assertEqual(run_main(["diff-coverage", "--unified-diff", diff, "--xml", empty, report])[0], 2)
+
+    def test_collectors_and_thresholds_reject_malformed_input(self):
+        with self.assertRaises(ValueError):
+            gate.collect_ruff({"not": "a list"}, "/work")
+        with self.assertRaises(ValueError):
+            gate.collect_jscpd({"statistics": {}}, "/work")
+        with self.assertRaises(ValueError):
+            gate.evaluate("unknown", [], {"tools": {}}, THRESHOLDS, "/work", 1)
+        bad = self.write("thresholds.json", {"new_code_coverage_min_percent": 80})
+        with self.assertRaises(ValueError):
+            gate.load_thresholds(bad)
+        self.assertEqual(gate.relative("/work/a/b.py", "/work"), "a/b.py")
+        self.assertEqual(gate.relative("/src/a/b.py", "/work"), "a/b.py")
+        syntax = [{"filename": "/work/x.py", "code": None, "message": "syntax", "location": {"row": 1}}]
+        summary = gate.evaluate("ruff", syntax, baseline_for("ruff", []), THRESHOLDS, "/work", 1)
+        self.assertIn("RUFF_ERRORS", summary["reasons"])
+        parse = [{"filePath": "/work/a.ts", "messages": [{"ruleId": None, "severity": 1, "message": "parse", "line": 1}]}]
+        self.assertEqual(gate.collect_eslint(parse, "/work")[0]["rule"], "parse-error")
 
 
 if __name__ == "__main__":
