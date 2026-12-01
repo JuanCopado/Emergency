@@ -30,6 +30,7 @@ export function Layout() {
   const routeFavorite: Favorite | null = (FAVORITE_ROUTES as readonly string[]).includes(location.pathname) ? ({ kind: 'route', id: location.pathname } as Favorite) : null;
   const mainRef = useRef<HTMLElement>(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [screenHeading, setScreenHeading] = useState('');
   const searchButton = useRef<HTMLButtonElement>(null);
   const closeSearch = useCallback(() => { setSearchOpen(false); searchButton.current?.focus(); }, []);
 
@@ -51,6 +52,22 @@ export function Layout() {
   useEffect(() => {
     window.scrollTo(0, 0);
     mainRef.current?.focus({ preventScroll: true });
+  }, [location.pathname]);
+
+  // Each screen announces itself in the tab title and history: «<screen heading> · EMERGENCY» (D-07).
+  useEffect(() => {
+    const main = mainRef.current;
+    if (!main) return;
+    const apply = () => {
+      const heading = main.querySelector('h1')?.textContent?.replace(/\s+/g, ' ').trim();
+      const next = heading && heading !== BRAND.name ? `${heading} · ${BRAND.name}` : BRAND.name;
+      if (document.title !== next) document.title = next;
+      setScreenHeading(heading && heading !== BRAND.name ? heading : '');
+    };
+    apply();
+    const observer = new MutationObserver(apply);
+    observer.observe(main, { childList: true, subtree: true, characterData: true });
+    return () => observer.disconnect();
   }, [location.pathname]);
 
   return (
@@ -89,7 +106,7 @@ export function Layout() {
             </ul>
           </nav>
           <div className="ms-auto flex shrink-0 items-center gap-2">
-            {routeFavorite && <span className="hidden min-[360px]:inline-flex"><FavoriteButton favorite={routeFavorite} subject={document.title} compact /></span>}
+            {routeFavorite && <span className="hidden min-[360px]:inline-flex"><FavoriteButton favorite={routeFavorite} subject={screenHeading || document.title} compact /></span>}
             <button ref={searchButton} type="button" onClick={() => setSearchOpen(true)} className="btn-ghost min-h-11 min-w-11" aria-label={t('search.tools')} aria-haspopup="dialog" data-testid="open-tool-search">
               <Icon name="search" size={18} />
             </button>

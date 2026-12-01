@@ -82,7 +82,10 @@ export function ToolSearch({ autoFocus = false, onDone }: { autoFocus?: boolean;
         />
       </div>
       <p role="status" aria-live="polite" className="sr-only">{q.trim() ? (results.length ? t('search.toolsStatus', { count: results.length }) : t('search.toolsEmpty')) : ''}</p>
-      {q.trim() && results.length === 0 && <p className="mt-2 text-sm text-muted" data-testid="tool-search-empty">{t('search.toolsEmpty')}</p>}
+      {q.trim() && results.length === 0 && <div className="mt-2 text-sm text-muted" data-testid="tool-search-empty">
+        <p>{t('search.toolsEmpty')}</p>
+        <button type="button" className="btn-ghost mt-1 min-h-11 underline" onClick={() => go('/acute-medications')} data-testid="tool-search-acute">{t('search.toolsAcuteHint')}</button>
+      </div>}
       <ul id={listId} role="listbox" aria-label={t('search.tools')} hidden={results.length === 0} className="mt-2 max-h-[60vh] divide-y divide-border overflow-auto rounded-2xl border border-border bg-surface shadow-card" data-testid="tool-search-results">
         {results.map((r, i) => (
           <li key={r.id} id={`${uid}-${r.id}`} role="option" aria-selected={i === active} data-kind={r.kind}

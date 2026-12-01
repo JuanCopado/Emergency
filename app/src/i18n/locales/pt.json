@@ -48,6 +48,7 @@
     "toolsPlaceholder": "Perfusão, nota clínica, escala, procedimento…",
     "close": "Fechar",
     "toolsEmpty": "Nada encontrado. Tente outro nome.",
+    "toolsAcuteHint": "É um fármaco que não se perfunde (por exemplo amiodarona)? Abrir Farmacologia aguda.",
     "toolsStatus": "Resultados: {{count}}"
   },
   "home": {
@@ -241,11 +242,34 @@
       "aboveRange": "Acima do intervalo de referência (limite superior {{value}} {{unit}}).",
       "belowRange": "Abaixo do intervalo/início de referência (limite inferior {{value}} {{unit}})."
     },
+    "plaus": {
+      "title": "Plausibilidade clínica (separada do cálculo matemático)",
+      "math": "O resultado matemático está correto para os dados introduzidos; a plausibilidade apenas compara com os limites documentados no catálogo (rascunho pendente de revisão clínica).",
+      "highWarn": "Dose {{ratio}} vezes superior à referência documentada mais alta ({{reference}} {{unit}}, {{basis}}). Possível erro de magnitude, unidade, concentração, peso ou vírgula decimal: verifique antes de administrar.",
+      "highStrong": "Dose {{ratio}} vezes superior à referência documentada mais alta ({{reference}} {{unit}}, {{basis}}). Erro de magnitude muito provável (vírgula decimal, unidade, concentração ou peso): não administre sem verificar.",
+      "lowWarn": "Dose {{ratio}} vezes a referência documentada mais baixa ({{reference}} {{unit}}). Possível erro de magnitude por defeito (vírgula decimal ou unidade).",
+      "lowStrong": "Dose apenas {{ratio}} vezes a referência documentada mais baixa ({{reference}} {{unit}}). Erro de magnitude por defeito muito provável.",
+      "basis": {
+        "max": "máximo indicado",
+        "range": "limite superior do intervalo",
+        "start": "limite superior da dose inicial; não é um máximo"
+      },
+      "noReference": "Não existem limites clínicos numéricos verificáveis para este fármaco no catálogo: apenas se mostra o resultado matemático, sem verificação de plausibilidade.",
+      "concentration": "A concentração personalizada é {{ratio}} vezes a da preparação documentada mais próxima ({{reference}} {{unit}}). Verifique quantidade, unidade e volume final.",
+      "thresholds": "Limiares provisórios (pendentes de decisão clínica): aviso ≥ {{warn}}×, alerta forte ≥ {{strong}}× a referência documentada mais alta."
+    },
     "errors": {
       "weight": "Introduza um peso entre 1 e 180 kg, inclusive.",
       "dose": "Introduza um número positivo.",
       "rate": "Introduza um débito positivo.",
-      "concentration": "A quantidade e o volume devem ser positivos."
+      "concentration": "A quantidade e o volume devem ser positivos.",
+      "reason": {
+        "comma": "Use ponto como separador decimal (por exemplo 0.5), não vírgula.",
+        "letters": "Escreva apenas o número; a unidade já está indicada.",
+        "negative": "O valor não pode ser negativo.",
+        "zero": "O valor deve ser maior que 0.",
+        "format": "Formato inválido: apenas algarismos e um ponto decimal."
+      }
     }
   },
   "titration": {

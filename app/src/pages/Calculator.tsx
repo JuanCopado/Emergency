@@ -9,7 +9,9 @@ import { NumberField } from '../components/NumberField';
 import { defaultPreparation, drugs, getDrug } from '../data';
 import { DOSE_UNITS, type AmountUnit, type DoseUnit, type Drug, type Preparation } from '../data/schema';
 import { formatCanonicalNumber, parseDecimal } from '../lib/format';
+import { numericInputReason } from '../lib/inputReason';
 import { parsePatientWeight } from '../lib/patientWeight';
+import { assessConcentration, assessDose, PLAUSIBILITY_THRESHOLDS } from '../lib/plausibility';
 import { useEpisodeWeight } from '../clinical-note/draft';
 import {
   buildTitrationTable,
@@ -117,16 +119,17 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   const effectiveDoseUnit = unitOptions.includes(doseUnit) ? doseUnit : drug.doseUnit;
 
   const weightNum = parsePatientWeight(weight);
-  const weightError = weight && weightNum === null ? t('calc.errors.weight') : null;
+  const reasonText = (v: string) => { const r = numericInputReason(v); return r ? ` ${t(`calc.errors.reason.${r}`)}` : ''; };
+  const weightError = weight && weightNum === null ? `${t('calc.errors.weight')}${reasonText(weight)}` : null;
   const weightKg = weightNum !== null && !weightError ? weightNum : null;
   const needsWeight = isWeightBasedUnit(effectiveDoseUnit);
   let weightHint = needsWeight ? t('calc.weightRequired') : t('calc.weightNotNeeded');
   if (weightFromEpisode) weightHint = t('calc.weightFromEpisode');
 
   const doseNum = parseDecimal(dose);
-  const doseError = dose && (doseNum === null || doseNum <= 0) ? t('calc.errors.dose') : null;
+  const doseError = dose && (doseNum === null || doseNum <= 0) ? `${t('calc.errors.dose')}${reasonText(dose)}` : null;
   const rateNum = parseDecimal(rate);
-  const rateError = rate && (rateNum === null || rateNum <= 0) ? t('calc.errors.rate') : null;
+  const rateError = rate && (rateNum === null || rateNum <= 0) ? `${t('calc.errors.rate')}${reasonText(rate)}` : null;
 
   const forward = useMemo(() => {
     if (direction !== 'forward' || !conc || doseNum === null || doseError) return null;
@@ -168,6 +171,47 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     const lower = drug.dosing.range?.min ?? drug.dosing.start?.min ?? null;
     if (lower !== null && currentDoseRef < lower * (1 - 1e-9))
       warnings.push(t('calc.warn.belowRange', { value: f.num(lower), unit: f.unit(drug.doseUnit) }));
+  }
+
+  // Clinical plausibility is kept apart from the arithmetic: it only compares with limits documented in the catalog.
+  const dosePlaus = assessDose(drug, currentDoseRef);
+  const concPlaus = preparation ? null : assessConcentration(drug, conc);
+  const plausItems: Array<{ key: string; level: 'strong' | 'warn' | 'info'; text: string }> = [];
+  const ratioText = (r: number) => (r >= 10 ? f.num(Math.round(r)) : f.num(Math.round(r * 100) / 100));
+  if (dosePlaus.kind === 'above' && dosePlaus.level !== 'over') {
+    plausItems.push({
+      key: 'high',
+      level: dosePlaus.level,
+      text: t(dosePlaus.level === 'strong' ? 'calc.plaus.highStrong' : 'calc.plaus.highWarn', {
+        ratio: ratioText(dosePlaus.ratio),
+        reference: f.num(dosePlaus.reference),
+        unit: f.unit(drug.doseUnit),
+        basis: t(`calc.plaus.basis.${dosePlaus.basis}`),
+      }),
+    });
+  } else if (dosePlaus.kind === 'below' && dosePlaus.level !== 'under') {
+    plausItems.push({
+      key: 'low',
+      level: dosePlaus.level,
+      text: t(dosePlaus.level === 'strong' ? 'calc.plaus.lowStrong' : 'calc.plaus.lowWarn', {
+        ratio: ratioText(dosePlaus.ratio),
+        reference: f.num(dosePlaus.reference),
+        unit: f.unit(drug.doseUnit),
+      }),
+    });
+  } else if (dosePlaus.kind === 'no-reference') {
+    plausItems.push({ key: 'none', level: 'info', text: t('calc.plaus.noReference') });
+  }
+  if (concPlaus?.kind === 'differs') {
+    plausItems.push({
+      key: 'conc',
+      level: 'warn',
+      text: t('calc.plaus.concentration', {
+        ratio: ratioText(concPlaus.ratio),
+        reference: f.num(concPlaus.nearest.value, 4),
+        unit: f.unit(concPlaus.nearest.unit),
+      }),
+    });
   }
 
   const table = useMemo(() => {
@@ -438,6 +482,32 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                   </li>
                 ))}
               </ul>
+            )}
+            {plausItems.length > 0 && (
+              <div className="space-y-1 border-t border-border p-4 text-sm" data-testid="plausibility" aria-label={t('calc.plaus.title')}>
+                <p className="section-title">{t('calc.plaus.title')}</p>
+                {plausItems.map((it) => (
+                  <p
+                    key={it.key}
+                    role={it.level === 'info' ? 'note' : 'alert'}
+                    data-level={it.level}
+                    data-testid={`plausibility-${it.key}`}
+                    className={
+                      it.level === 'strong'
+                        ? 'flex gap-2 rounded-lg border-2 border-warn bg-warn-bg p-3 font-bold text-warn'
+                        : it.level === 'warn'
+                          ? 'flex gap-2 rounded-lg bg-warn-bg p-3 font-semibold text-warn'
+                          : 'text-muted'
+                    }
+                  >
+                    {it.level !== 'info' && <Icon name="alert" size={18} className="shrink-0" />} {it.text}
+                  </p>
+                ))}
+                <p className="text-xs text-muted">{t('calc.plaus.math')}</p>
+                <p className="text-xs text-muted">
+                  {t('calc.plaus.thresholds', { warn: PLAUSIBILITY_THRESHOLDS.highWarn, strong: PLAUSIBILITY_THRESHOLDS.highStrong })}
+                </p>
+              </div>
             )}
           </section>
 

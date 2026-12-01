@@ -48,6 +48,7 @@
     "toolsPlaceholder": "Infusion, clinical note, score, procedure…",
     "close": "Close",
     "toolsEmpty": "Nothing found. Try another name.",
+    "toolsAcuteHint": "A drug that is not infused (for example amiodarone)? Open Acute pharmacology.",
     "toolsStatus": "Results: {{count}}"
   },
   "home": {
@@ -236,11 +237,34 @@
       "aboveRange": "Above the reference range (upper {{value}} {{unit}}).",
       "belowRange": "Below the reference range/start (lower {{value}} {{unit}})."
     },
+    "plaus": {
+      "title": "Clinical plausibility (separate from the mathematical result)",
+      "math": "The mathematical result is correct for the data entered; plausibility only compares against limits documented in the catalog (draft pending clinical review).",
+      "highWarn": "Dose is {{ratio}}× the highest documented reference ({{reference}} {{unit}}, {{basis}}). Possible magnitude, unit, concentration, weight or decimal-point error: verify before administering.",
+      "highStrong": "Dose is {{ratio}}× the highest documented reference ({{reference}} {{unit}}, {{basis}}). Magnitude error very likely (decimal point, unit, concentration or weight): do not administer without verifying.",
+      "lowWarn": "Dose is {{ratio}}× the lowest documented reference ({{reference}} {{unit}}). Possible downward magnitude error (decimal point or unit).",
+      "lowStrong": "Dose is only {{ratio}}× the lowest documented reference ({{reference}} {{unit}}). Downward magnitude error very likely.",
+      "basis": {
+        "max": "stated maximum",
+        "range": "upper range limit",
+        "start": "upper start-dose limit; not a maximum"
+      },
+      "noReference": "No verifiable numeric clinical limits exist for this drug in the catalog: only the mathematical result is shown, with no plausibility check.",
+      "concentration": "The custom concentration is {{ratio}}× the nearest documented preparation ({{reference}} {{unit}}). Check amount, unit and final volume.",
+      "thresholds": "Provisional thresholds (pending clinical decision): warning ≥ {{warn}}×, strong alert ≥ {{strong}}× the highest documented reference."
+    },
     "errors": {
       "weight": "Enter a weight between 1 and 180 kg, inclusive.",
       "dose": "Enter a positive number.",
       "rate": "Enter a positive rate.",
-      "concentration": "Amount and volume must be positive."
+      "concentration": "Amount and volume must be positive.",
+      "reason": {
+        "comma": "Use a dot as the decimal separator (for example 0.5), not a comma.",
+        "letters": "Type only the number; the unit is already shown.",
+        "negative": "The value cannot be negative.",
+        "zero": "The value must be greater than 0.",
+        "format": "Invalid format: digits and one decimal point only."
+      }
     }
   },
   "titration": {

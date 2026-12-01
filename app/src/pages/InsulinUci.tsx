@@ -56,7 +56,8 @@ export default function InsulinUci(){
     </label>)}
     <label className="flex items-start gap-2"><input type="checkbox" checked={synthetic} className="mt-1" onChange={e=>{clear();setSynthetic(e.target.checked);}}/>
      <span>Usaré exclusivamente datos sintéticos para comprobar el programa; no genera una prescripción.</span></label>
-    <div className="flex flex-wrap gap-2"><button type="submit" className="btn-primary" disabled={!synthetic}>Simular cálculo</button><button type="button" className="btn-ghost" onClick={reset}>Borrar datos</button></div>
+    {!synthetic&&<p id="insulin-sim-reason" className="text-sm text-muted">Para habilitar «Simular cálculo» marque primero que usará exclusivamente datos sintéticos. La casilla se desmarca al cambiar de modo por seguridad.</p>}
+    <div className="flex flex-wrap gap-2"><button type="submit" className="btn-primary" disabled={!synthetic} aria-describedby={synthetic ? undefined : 'insulin-sim-reason'}>Simular cálculo</button><button type="button" className="btn-ghost" onClick={reset}>Borrar datos</button></div>
     {error&&<p role="alert" className="text-danger">{error}</p>}
    </form>
    <div className="space-y-4">
