@@ -6,3 +6,5 @@ docs/coordination/work-closure-20261126/SEGUIMIENTO_DECISIONES_PROPIETARIO_20261
 docs/coordination/owner-decisions-20261127/MED_RES_PROT_01_ORIGINAL_V1.md -text
 # The therapeutic projection pins the LF byte hash of this module (verified equal to the CRLF-normalized content).
 clinical/modules/cardiovascular.md text eol=lf
+# Generated catalogs are written with LF by the build scripts. A Windows checkout (core.autocrlf=true) must hold the same bytes, or the build leaves the tree dirty.
+app/src/data/generated*.json text eol=lf

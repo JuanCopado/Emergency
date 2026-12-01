@@ -93,7 +93,7 @@ def main(argv=None):
         print("Corticosteroid projection matches its canonical source.")
         return 0
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(expected, encoding="utf-8")
+    OUTPUT.write_text(expected, encoding="utf-8", newline="\n")  # LF on every platform; Windows text mode would write CRLF
     print("Generated corticosteroid reference: 2 attributed tables; adult and pediatric scopes separate.")
     return 0
 
