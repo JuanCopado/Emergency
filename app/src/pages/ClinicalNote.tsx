@@ -869,7 +869,7 @@ function ClinicalNoteEditor(){
       selection={therapySelection} catalog={therapyCatalog} catalogError={therapyCatalogError}
       onSelection={changeTherapySelection} weight={therapyWeight} weightInvalid={therapyWeightInvalid}
       onWeight={value=>{setTherapyWeight(value);touch();}} allergiesReviewed={therapyAllergiesReviewed}
-      onAllergiesReviewed={checked=>{setTherapyAllergiesReviewed(checked);touch();}}
+      onAllergiesReviewed={checked=>{setTherapyAllergiesReviewed(checked);touch();}} recordedAllergies={allergies}
       privacyReviewed={privacyAck} onPrivacyReviewed={changePrivacy}
       canSuggest={canSuggestTherapy&&Boolean(therapySelection.label.trim())} busy={therapyBusy} onSuggest={()=>void requestTherapy()}
       plan={therapeuticPlan} reviewValid={therapyReviewValid} needsRegeneration={Boolean(therapeuticPlan&&!therapyCaseCurrent)}
