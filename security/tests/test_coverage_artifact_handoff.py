@@ -44,7 +44,7 @@ class ArtifactHandoff:
                         '.local-review/coverage-input/t06': 't06'}
         self.downloads = {
             destinations[step['with']['path']]: step['with']
-            for step in security['sonarqube']['steps']
+            for step in security['local-new-code-coverage']['steps']
             if step.get('uses', '').startswith('actions/download-artifact@')
         }
         self.inventory = {}

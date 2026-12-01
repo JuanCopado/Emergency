@@ -1,6 +1,6 @@
 # Local quality gate that replaces SonarCloud · 1/12/2026
 
-Status: added next to the Sonar job, **not yet substituted**. The Sonar job is removed only after the new jobs have run on GitHub Actions and the owner confirms.
+Status: this change retires the `sonarqube` job and its dependency on `SONAR_TOKEN`; `independent-code-quality` is the proposed required check. `sonar-project.properties` and `scripts/security/sonar_diagnostics.py` are kept only as historical reference. No Sonar result is simulated. Effective only after an independent review and the owner's merge.
 CLINICALLY_PENDING. No clinical content, safeguard or dose changed.
 
 ## 1. Is the permanent free Sonar plan enough?
