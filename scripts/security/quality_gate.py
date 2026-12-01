@@ -130,14 +130,28 @@ def evaluate(tool, data, baseline, thresholds, root, files_analyzed):
     }
 
 
-def measured_files(xml_texts, lcov_texts):
-    """Repository-relative names of the files present in the Cobertura XML and lcov reports."""
+def measured_files(xml_texts, lcov_texts, root=ROOT):
+    """Repository-relative names of the files present in the Cobertura XML and lcov reports.
+
+    Cobertura names are relative to one of the report's <source> roots (several when the project measures several directories),
+    so each name is also joined with every source root, made relative to the repository.
+    """
     names = set()
+    prefix = str(root).replace("\\", "/").rstrip("/") + "/"
     for text in xml_texts:
-        names.update(re.findall(r'<class\b[^>]*\bfilename="([^"]+)"', text))
+        sources = []
+        for source in re.findall(r"<source>([^<]+)</source>", text):
+            source = source.strip().replace("\\", "/")
+            source = source[len(prefix):] if source.startswith(prefix) else source
+            if source not in ("", ".") and not source.startswith("/"):
+                sources.append(source.rstrip("/"))
+        for filename in re.findall(r'<class\b[^>]*\bfilename="([^"]+)"', text):
+            filename = filename.replace("\\", "/").removeprefix("./")
+            names.add(filename)
+            names.update(source + "/" + filename for source in sources)
     for text in lcov_texts:
-        names.update(match.strip() for match in re.findall(r"^SF:(.+)$", text, flags=re.M))
-    return {name.replace("\\", "/").removeprefix("./") for name in names}
+        names.update(match.strip().replace("\\", "/") for match in re.findall(r"^SF:(.+)$", text, flags=re.M))
+    return names
 
 
 def is_coverage_source(path, rules):
@@ -228,6 +242,7 @@ def main(argv=None):
     diff = sub.add_parser("diff-coverage")
     diff.add_argument("--thresholds", default=str(THRESHOLDS))
     diff.add_argument("--unified-diff", required=True, help="git diff --unified=0 of the change")
+    diff.add_argument("--root", default=str(ROOT))
     diff.add_argument("--xml", action="append", default=[], help="Cobertura XML coverage report")
     diff.add_argument("--lcov", action="append", default=[], help="lcov coverage report")
     diff.add_argument("reports", nargs="+", help="diff-cover JSON reports")
@@ -248,7 +263,7 @@ def main(argv=None):
         if args.command == "diff-coverage":
             if not args.xml and not args.lcov:
                 raise ValueError("At least one measured coverage report is required")
-            measured = measured_files([Path(n).read_text(encoding="utf-8") for n in args.xml], [Path(n).read_text(encoding="utf-8") for n in args.lcov])
+            measured = measured_files([Path(n).read_text(encoding="utf-8") for n in args.xml], [Path(n).read_text(encoding="utf-8") for n in args.lcov], args.root)
             if not measured:
                 raise ValueError("The measured coverage reports name no file")
             unmeasured = unmeasured_added_lines(Path(args.unified_diff).read_text(encoding="utf-8"), measured, thresholds["coverage_sources"])
