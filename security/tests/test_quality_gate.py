@@ -1,0 +1,112 @@
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts/security"))
+import quality_gate as gate  # noqa: E402
+
+THRESHOLDS = gate.load_thresholds()
+RUFF = [{"filename": "/work/clinical/scripts/a.py", "code": "F401", "message": "`os` imported but unused SECRET-LIKE-TEXT", "location": {"row": 3}}]
+ESLINT = [{"filePath": "/work/app/src/a.ts", "messages": [{"ruleId": "no-undef", "severity": 2, "message": "x is not defined", "line": 4}]}]
+JSCPD = {"statistics": {"total": {"percentage": 0.5, "sources": 10}}, "duplicates": [
+    {"lines": 12, "fragment": "private text", "firstFile": {"name": "/work/a.py", "start": 1}, "secondFile": {"name": "/work/b.py", "start": 9}}]}
+
+
+def baseline_for(tool, data, root="/work"):
+    return {"exceptions": [], "tools": {tool: {"findings": gate.COLLECTORS[tool](data, root)}}}
+
+
+class QualityGate(unittest.TestCase):
+    def test_thresholds_are_not_weaker_than_the_replaced_sonar_gate(self):
+        self.assertGreaterEqual(THRESHOLDS["new_code_coverage_min_percent"], 80)
+        self.assertLessEqual(THRESHOLDS["duplication_max_percent"], 3)
+        self.assertEqual(THRESHOLDS["eslint_errors_max"], 0)
+        self.assertEqual(THRESHOLDS["ruff_errors_max"], 0)
+
+    def test_baseline_findings_pass_and_a_new_finding_fails(self):
+        baseline = baseline_for("ruff", RUFF)
+        self.assertTrue(gate.evaluate("ruff", RUFF, baseline, THRESHOLDS, "/work", 5)["passed"])
+        more = RUFF + [{"filename": "/work/clinical/scripts/b.py", "code": "B023", "message": "closure", "location": {"row": 9}}]
+        summary = gate.evaluate("ruff", more, baseline, THRESHOLDS, "/work", 5)
+        self.assertFalse(summary["passed"])
+        self.assertEqual([f["rule"] for f in summary["new_findings"]], ["B023"])
+
+    def test_a_second_occurrence_of_a_baselined_finding_is_new(self):
+        baseline = baseline_for("ruff", RUFF)
+        twice = RUFF + [dict(RUFF[0], location={"row": 40})]
+        self.assertFalse(gate.evaluate("ruff", twice, baseline, THRESHOLDS, "/work", 5)["passed"])
+
+    def test_line_moves_do_not_create_new_findings(self):
+        baseline = baseline_for("ruff", RUFF)
+        moved = [dict(RUFF[0], location={"row": 300})]
+        self.assertTrue(gate.evaluate("ruff", moved, baseline, THRESHOLDS, "/work", 5)["passed"])
+
+    def test_eslint_errors_fail_even_when_baselined(self):
+        baseline = baseline_for("eslint", ESLINT)
+        summary = gate.evaluate("eslint", ESLINT, baseline, THRESHOLDS, "/work", None)
+        self.assertFalse(summary["passed"])
+        self.assertIn("ESLINT_ERRORS", summary["reasons"])
+
+    def test_duplication_above_the_threshold_fails_and_clones_are_baselined(self):
+        baseline = baseline_for("jscpd", JSCPD)
+        self.assertTrue(gate.evaluate("jscpd", JSCPD, baseline, THRESHOLDS, "/work", None)["passed"])
+        high = json.loads(json.dumps(JSCPD))
+        high["statistics"]["total"]["percentage"] = 3.5
+        self.assertIn("DUPLICATION_ABOVE_THRESHOLD", gate.evaluate("jscpd", high, baseline, THRESHOLDS, "/work", None)["reasons"])
+
+    def test_empty_analysis_and_malformed_reports_fail_closed(self):
+        baseline = baseline_for("ruff", [])
+        with self.assertRaises(ValueError):
+            gate.evaluate("ruff", [], baseline, THRESHOLDS, "/work", 0)
+        with self.assertRaises(ValueError):
+            gate.evaluate("ruff", [], baseline, THRESHOLDS, "/work", None)
+        with self.assertRaises(ValueError):
+            gate.evaluate("eslint", {"not": "a list"}, baseline_for("eslint", []), THRESHOLDS, "/work", None)
+        with self.assertRaises(ValueError):
+            gate.evaluate("eslint", [], baseline_for("eslint", []), THRESHOLDS, "/work", None)
+
+    def test_diff_coverage_enforces_the_minimum_across_reports_and_fails_closed_without_totals(self):
+        ok = gate.evaluate_diff_coverage([{"total_num_lines": 6, "total_num_violations": 1}, {"total_num_lines": 4, "total_num_violations": 0}], THRESHOLDS)
+        self.assertTrue(ok["passed"])
+        self.assertEqual(ok["percent"], 90.0)
+        low = gate.evaluate_diff_coverage([{"total_num_lines": 10, "total_num_violations": 3, "src_stats": {"a.py": {"violation_lines": [3, 4, 5]}}}], THRESHOLDS)
+        self.assertFalse(low["passed"])
+        self.assertEqual(low["uncovered_lines"], {"a.py": [3, 4, 5]})
+        edge = gate.evaluate_diff_coverage({"total_num_lines": 5, "total_num_violations": 1}, THRESHOLDS)
+        self.assertTrue(edge["passed"])
+        self.assertEqual(edge["percent"], 80.0)
+        self.assertTrue(gate.evaluate_diff_coverage([{"total_num_lines": 0, "total_num_violations": 0}], THRESHOLDS)["passed"])
+        with self.assertRaises(ValueError):
+            gate.evaluate_diff_coverage([{}], THRESHOLDS)
+        with self.assertRaises(ValueError):
+            gate.evaluate_diff_coverage([], THRESHOLDS)
+
+    def test_published_summary_has_metadata_only(self):
+        summary = gate.evaluate("ruff", RUFF + [dict(RUFF[0], filename="/work/x.py")], baseline_for("ruff", []), THRESHOLDS, "/work", 5)
+        text = json.dumps(summary)
+        self.assertNotIn("SECRET-LIKE-TEXT", text)
+        self.assertNotIn("private text", json.dumps(gate.evaluate("jscpd", JSCPD, baseline_for("jscpd", {"statistics": {}, "duplicates": []}), THRESHOLDS, "/work", None)))
+
+    def test_cli_returns_1_for_a_new_finding_and_2_for_broken_input(self):
+        def run(payload, *args):
+            return subprocess.run([sys.executable, str(ROOT / "scripts/security/quality_gate.py"), "check", *args], input=payload, text=True, capture_output=True)
+        empty_baseline = ROOT / "security/quality-baseline.json"
+        result = run(json.dumps([{"filename": str(ROOT / "scripts/x.py"), "code": "B999", "message": "m", "location": {"row": 1}}]), "ruff", "--files-analyzed", "3", "--baseline", str(empty_baseline))
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(run("not json", "ruff", "--files-analyzed", "3").returncode, 2)
+
+    def test_committed_baseline_has_no_exceptions_and_every_finding_is_classified(self):
+        baseline = json.loads((ROOT / "security/quality-baseline.json").read_text(encoding="utf-8"))
+        self.assertEqual(baseline["exceptions"], [])
+        for tool, section in baseline["tools"].items():
+            for finding in section["findings"]:
+                self.assertEqual(finding["origin"], "PREEXISTING", tool)
+                self.assertEqual(finding["owner"], "UNASSIGNED")
+                self.assertNotIn("message", finding)
+
+
+if __name__ == "__main__":
+    unittest.main()
