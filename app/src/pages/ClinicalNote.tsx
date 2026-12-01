@@ -7,6 +7,9 @@ import { parseFiniteDecimal, formatCanonicalNumber } from '../lib/format';
 import { useFormat } from '../lib/useFormat';
 import TherapeuticPlanPanel from '../clinical-note/TherapeuticPlanPanel';
 import GuidelineLifecycle from '../clinical-note/GuidelineLifecycle';
+import { ReassessmentPanel } from '../clinical-note/ReassessmentPanel';
+import { reassessmentLabels, useReassessmentCopy } from '../clinical-note/reassessmentCopy';
+import { formatReassessmentLine } from '../clinical-note/reassessment';
 import { clearCaseHandoff, forgetCalculation, peekCaseHandoff, recallCalculations } from '../lib/caseMemory';
 import { fastCalculationLine, fastFlowParameters } from '../clinical-note/fastCalculationFacts';
 import FastCalculationsPanel from '../clinical-note/FastCalculationsPanel';
@@ -167,6 +170,8 @@ function ClinicalNoteEditor(){
  const [vitalDraft,setVitalDraft]=useNoteDraftField('vitalDraft');
  const [vitalSets,setVitalSets]=useNoteDraftField('vitalSets');
  const [timeline,setTimeline]=useNoteDraftField('timeline');
+ const [reassessments]=useNoteDraftField('reassessments');
+ const reassessmentCopy=useReassessmentCopy();
  const [reports,setReports]=useNoteDraftField('reports');
  const [assessment,setAssessment]=useNoteDraftField('assessment');
  const [assessmentLanguage,setAssessmentLanguage]=useNoteDraftField('assessmentLanguage');
@@ -856,6 +861,7 @@ function ClinicalNoteEditor(){
    </section>}
 
    {tab==='plan'&&<section className="space-y-4">
+    {!flowQuery.trim()&&problems.trim()!==''&&<div className={card} data-testid="diagnosis-to-treatment"><p className="text-sm text-muted">{ui('Los problemas activos que escribió están disponibles para el tratamiento. Se copian solo si usted lo indica y puede editarlos.')}</p><button type="button" className="btn-ghost mt-2 min-h-[44px]" onClick={()=>{setFlowQuery(problems.trim().split(/\r?\n/)[0].slice(0,400));touch();}}>{ui('Usar el primer problema activo como consulta de tratamiento')}</button></div>}
     <TherapeuticPlanPanel
       flow={{testsFacts:testsResult&&testsResultCurrent?[`${testsResult.calculator}: ${testsResult.value} ${testsResult.unit}`]:[],query:flowQuery,onQuery:setFlowQuery,coexisting:flowCoexisting,onCoexisting:setFlowCoexisting,canRun:flowCanRun,busy:therapyBusy!==null,onRun:()=>void runFlow(flowQuery),
         diagnosisStatus:flowDiagnosisStatus,onDiagnosisStatus:status=>{setFlowDiagnosisStatus(status);touch();},
@@ -878,6 +884,7 @@ function ClinicalNoteEditor(){
       canValidate={canValidateTherapy} onValidate={()=>void validateTherapy()}
       previousPlan={plan} includePrevious={therapyIncludePrevious} onIncludePrevious={setTherapyIncludePrevious}/>
     <GuidelineLifecycle/>
+    <ReassessmentPanel onChange={touchDischarge}/>
     {!therapeuticPlan&&<div className={card}><h2 className="text-lg font-bold">{ui("Plano médico")}</h2><textarea className="input mt-4 min-h-40" aria-label={ui("Plano médico")} value={plan} onChange={e=>{setPlan(e.target.value);touch()}} placeholder={ui("Plano introduzido/revisto pelo médico")}/></div>}
     <div className={card}><h2 className="font-bold">{ui("Pruebas sugeridas")}</h2>{assessment?.suggested_tests.length?<ul className="mt-3 space-y-2 text-sm">{assessment.suggested_tests.map((x,i)=><li key={i} className="rounded-xl border border-border p-3">{x.action}</li>)}</ul>:<p className="mt-2 text-sm text-muted">{ui("Sem sugestões executadas.")}</p>}</div>
     {!therapeuticPlan&&<div className={card}><h2 className="font-bold">{ui("Tratamento sugerido")}</h2>{medicationGate&&<div className={`mt-3 rounded-xl border p-3 text-sm ${medicationGate.actionable?'border-ok text-ok':'border-warn bg-warn-bg text-warn'}`}>{medicationGate.message}</div>}{assessment?.treatment_suggestions.length?<ul className="mt-3 space-y-2 text-sm">{assessment.treatment_suggestions.map((x,i)=><li key={i} className="rounded-xl border border-border p-3"><strong>{x.priority||'routine'}</strong> · {x.action}</li>)}</ul>:<p className="mt-2 text-sm text-muted">{ui("Sem tratamento gerado.")}</p>}</div>}
@@ -894,7 +901,7 @@ function ClinicalNoteEditor(){
       ['report','Informe de alta'],['instructions','Instrucciones para el paciente'],
       ['treatment','Tratamiento al alta'],['followUp','Seguimiento'],['warningSigns','Signos de alarma'],
     ] as const).map(([key,label])=><label key={key}><span className="label">{ui(label)}</span><textarea className="input min-h-24" value={discharge[key]} onChange={event=>{setDischarge(current=>({...current,[key]:event.target.value}));touchDischarge()}}/></label>)}</div>
-    <button className="btn-ghost mt-4" disabled={!clinicianReviewed} onClick={()=>{setDischarge(current=>({...current,report:current.report||buildDischargeReportDraft({chief,hpi,pmh,allergies,chronicMedications:meds,exam,problems,episodeTreatment:therapeuticPlan&&therapyReviewValid?THERAPEUTIC_SECTION_KEYS.filter(key=>key!=='disposition').map(key=>({title:therapyCopy[key],text:therapeuticPlan.sections[key]})):[],planDisposition:therapeuticPlan&&therapyReviewValid?therapeuticPlan.sections.disposition:'',reviewedTests:[...(testsResult&&testsResultCurrent?[`${testsResult.calculator}: ${testsResult.value} ${testsResult.unit}`]:[]),...fastCalcs.map(fastCalculationLine)]},{chief:ui('Motivo de consulta'),hpi:ui('Enfermedad actual'),pmh:ui('Antecedentes'),allergies:ui('Alergias'),chronicMedications:ui('Medicación crónica'),exam:ui('Exploración'),problems:ui('Problemas activos'),episodeTreatment:ui('Tratamiento durante el episodio (no se traslada al alta)'),planDisposition:ui('Destino y seguimiento del plan validado (revise antes de usarlo en el alta)'),reviewedTests:ui('Resultados revisados de TESTS (cálculos sobre datos revisados)')})}));touchDischarge()}}>{ui('Copiar datos revisados de la nota')}</button>
+    <button className="btn-ghost mt-4" disabled={!clinicianReviewed} onClick={()=>{setDischarge(current=>({...current,report:current.report||buildDischargeReportDraft({chief,hpi,pmh,allergies,chronicMedications:meds,exam,problems,episodeTreatment:therapeuticPlan&&therapyReviewValid?THERAPEUTIC_SECTION_KEYS.filter(key=>key!=='disposition').map(key=>({title:therapyCopy[key],text:therapeuticPlan.sections[key]})):[],planDisposition:therapeuticPlan&&therapyReviewValid?therapeuticPlan.sections.disposition:'',reviewedTests:[...(testsResult&&testsResultCurrent?[`${testsResult.calculator}: ${testsResult.value} ${testsResult.unit}`]:[]),...fastCalcs.map(fastCalculationLine)],reassessments:reassessments.map(entry=>formatReassessmentLine(entry,reassessmentLabels(reassessmentCopy)))},{chief:ui('Motivo de consulta'),hpi:ui('Enfermedad actual'),pmh:ui('Antecedentes'),allergies:ui('Alergias'),chronicMedications:ui('Medicación crónica'),exam:ui('Exploración'),problems:ui('Problemas activos'),episodeTreatment:ui('Tratamiento durante el episodio (no se traslada al alta)'),planDisposition:ui('Destino y seguimiento del plan validado (revise antes de usarlo en el alta)'),reviewedTests:ui('Resultados revisados de TESTS (cálculos sobre datos revisados)'),reassessments:reassessmentCopy.title})}));touchDischarge()}}>{ui('Copiar datos revisados de la nota')}</button>
     <button className="btn-primary ms-2 mt-4" onClick={()=>setTab('export')}>{ui('Revisar y exportar')}</button>
    </section>}
    {tab==='export'&&<section className={card}><h2 className="text-lg font-bold">{ui("Revisão e exportação")}</h2><div className="mt-4 grid gap-2 text-sm">

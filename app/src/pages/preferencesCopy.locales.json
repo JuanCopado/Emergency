@@ -1,0 +1,46 @@
+{
+  "es": {
+    "title": "Preferencias entre versiones",
+    "help": "Cada versión instalada tiene su propio almacenamiento, así que las preferencias no pasan solas de una versión a otra. Exporte un archivo y cárguelo en la versión nueva. Contiene idioma, tema, unidades, contexto de referencia y favoritos; nunca datos de pacientes.",
+    "export": "Exportar preferencias",
+    "import": "Importar preferencias",
+    "ok": "Preferencias importadas: {n} grupos. El contexto de referencia se aplica al recargar la página.",
+    "none": "El archivo es válido pero no contenía ninguna preferencia aplicable.",
+    "invalid-file": "El archivo no es un archivo de preferencias válido.",
+    "unsupported-schema": "El archivo no es de este formato de preferencias.",
+    "too-large": "El archivo es demasiado grande para ser un archivo de preferencias."
+  },
+  "en": {
+    "title": "Preferences across versions",
+    "help": "Each installed version has its own storage, so preferences do not move on their own between versions. Export a file and load it in the new version. It holds language, theme, units, reference context and favourites; never patient data.",
+    "export": "Export preferences",
+    "import": "Import preferences",
+    "ok": "Preferences imported: {n} groups. The reference context applies after reloading the page.",
+    "none": "The file is valid but held no applicable preference.",
+    "invalid-file": "The file is not a valid preferences file.",
+    "unsupported-schema": "The file is not in this preferences format.",
+    "too-large": "The file is too large to be a preferences file."
+  },
+  "pt": {
+    "title": "Preferências entre versões",
+    "help": "Cada versão instalada tem o seu próprio armazenamento, pelo que as preferências não passam sozinhas de uma versão para outra. Exporte um ficheiro e carregue-o na versão nova. Contém idioma, tema, unidades, contexto de referência e favoritos; nunca dados de doentes.",
+    "export": "Exportar preferências",
+    "import": "Importar preferências",
+    "ok": "Preferências importadas: {n} grupos. O contexto de referência aplica-se ao recarregar a página.",
+    "none": "O ficheiro é válido mas não continha nenhuma preferência aplicável.",
+    "invalid-file": "O ficheiro não é um ficheiro de preferências válido.",
+    "unsupported-schema": "O ficheiro não está neste formato de preferências.",
+    "too-large": "O ficheiro é demasiado grande para ser um ficheiro de preferências."
+  },
+  "zh": {
+    "title": "跨版本偏好设置",
+    "help": "每个已安装版本都有独立存储，偏好设置不会自动在版本之间迁移。导出文件并在新版本中加载。其中包含语言、主题、单位、参考情境和收藏；从不包含患者数据。",
+    "export": "导出偏好设置",
+    "import": "导入偏好设置",
+    "ok": "已导入偏好设置：{n} 组。参考情境在重新加载页面后生效。",
+    "none": "文件有效，但不含可应用的偏好设置。",
+    "invalid-file": "该文件不是有效的偏好设置文件。",
+    "unsupported-schema": "该文件不是此偏好设置格式。",
+    "too-large": "文件过大，不可能是偏好设置文件。"
+  }
+}
