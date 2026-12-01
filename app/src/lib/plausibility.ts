@@ -58,13 +58,13 @@ export function assessDose(drug: Drug, doseRef: number | null): DosePlausibility
   const T = PLAUSIBILITY_THRESHOLDS;
   if (upper && doseRef > upper.value * (1 + 1e-9)) {
     const ratio = doseRef / upper.value;
-    const level = ratio >= T.highStrong ? 'strong' : ratio >= T.highWarn ? 'warn' : 'over';
+    const level = ratio >= T.highStrong * (1 - 1e-9) ? 'strong' : ratio >= T.highWarn * (1 - 1e-9) ? 'warn' : 'over';
     // 'over' keeps the existing above-max/above-range warnings; a start-only reference is not a maximum.
     if (level !== 'over' || upper.basis !== 'start') return { kind: 'above', basis: upper.basis, reference: upper.value, ratio, level };
   }
   if (lower !== null && doseRef < lower * (1 - 1e-9)) {
     const ratio = doseRef / lower;
-    const level = ratio <= T.lowStrong ? 'strong' : ratio <= T.lowWarn ? 'warn' : 'under';
+    const level = ratio <= T.lowStrong * (1 + 1e-9) ? 'strong' : ratio <= T.lowWarn * (1 + 1e-9) ? 'warn' : 'under';
     return { kind: 'below', reference: lower, ratio, level };
   }
   return { kind: 'within' };
@@ -92,6 +92,52 @@ export function assessConcentration(drug: Drug, custom: Concentration | null): C
   rows.sort((a, b) => Math.abs(Math.log(a.ratio)) - Math.abs(Math.log(b.ratio)));
   const nearest = rows[0]!;
   const T = PLAUSIBILITY_THRESHOLDS.concentrationWarn;
-  if (nearest.ratio >= T || nearest.ratio <= 1 / T) return { kind: 'differs', ratio: nearest.ratio, nearest: nearest.conc };
+  if (nearest.ratio >= T * (1 - 1e-9) || nearest.ratio <= (1 / T) * (1 + 1e-9)) return { kind: 'differs', ratio: nearest.ratio, nearest: nearest.conc };
   return { kind: 'consistent' };
+}
+
+/* ---------- DEC-01 (approved 2026-12-01): extra checks that reuse only documented, drug-specific references ---------- */
+
+/** Titration table: both ends are checked against the same documented references (the table itself is not a limit). */
+export function assessTitrationRange(drug: Drug, from: number | null, to: number | null): { from: DosePlausibility; to: DosePlausibility } {
+  return { from: assessDose(drug, from), to: assessDose(drug, to) };
+}
+
+export type BolusPlausibility =
+  | { kind: 'no-input' }
+  | { kind: 'no-reference' }
+  | { kind: 'unit-mismatch'; documentedUnit: string }
+  | { kind: 'within' }
+  | { kind: 'above' | 'below'; level: 'plain' | 'warn' | 'strong'; reference: number; ratio: number };
+
+/**
+ * Loading-dose check against the loading range documented for THAT drug only. Infusion limits are never used for a
+ * bolus (and a bolus is never compared with an infusion rate); a different unit is reported, not converted.
+ */
+export function assessBolus(drug: Drug, dose: number | null, unit: string): BolusPlausibility {
+  if (dose === null || !Number.isFinite(dose) || dose <= 0) return { kind: 'no-input' };
+  const loading = drug.dosing.loading;
+  if (!loading) return { kind: 'no-reference' };
+  if (loading.unit !== unit) return { kind: 'unit-mismatch', documentedUnit: loading.unit };
+  const T = PLAUSIBILITY_THRESHOLDS;
+  if (dose > loading.doseMax * (1 + 1e-9)) {
+    const ratio = dose / loading.doseMax;
+    return { kind: 'above', level: ratio >= T.highStrong * (1 - 1e-9) ? 'strong' : ratio >= T.highWarn * (1 - 1e-9) ? 'warn' : 'plain', reference: loading.doseMax, ratio };
+  }
+  if (dose < loading.doseMin * (1 - 1e-9)) {
+    const ratio = dose / loading.doseMin;
+    return { kind: 'below', level: ratio <= T.lowStrong * (1 + 1e-9) ? 'strong' : ratio <= T.lowWarn * (1 + 1e-9) ? 'warn' : 'plain', reference: loading.doseMin, ratio };
+  }
+  return { kind: 'within' };
+}
+
+export type UnitFamilyCheck = { kind: 'ok' } | { kind: 'fallback'; selected: string; effective: string } | { kind: 'concentration-family'; concentrationUnit: string; doseUnit: string };
+
+/** Mass versus enzyme/hormone "units" families are never interchangeable and are never converted silently. */
+export function assessUnitFamily(drug: Drug, selected: string, effective: string, concentration: Concentration | null): UnitFamilyCheck {
+  if (concentration) {
+    const family = (unit: string) => (unit.startsWith('units') ? 'units' : 'mass');
+    if (family(concentration.unit) !== family(drug.doseUnit)) return { kind: 'concentration-family', concentrationUnit: concentration.unit, doseUnit: drug.doseUnit };
+  }
+  return selected !== effective ? { kind: 'fallback', selected, effective } : { kind: 'ok' };
 }

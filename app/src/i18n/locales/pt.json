@@ -195,7 +195,9 @@
     "noRate": "Os bólus são apresentados como dose, volume e tempo — nunca convertidos em mL/h.",
     "dose": "Dose",
     "volume": "Volume",
-    "time": "Tempo"
+    "time": "Tempo",
+    "check": "Verificar uma dose de carga ({{unit}})",
+    "checkHint": "Opcional: escreva uma dose de carga para a comparar apenas com o intervalo de carga documentado deste fármaco."
   },
   "calc": {
     "title": "Calculadora de perfusões",
@@ -243,12 +245,12 @@
       "belowRange": "Abaixo do intervalo/início de referência (limite inferior {{value}} {{unit}})."
     },
     "plaus": {
-      "title": "Plausibilidade clínica (separada do cálculo matemático)",
-      "math": "O resultado matemático está correto para os dados introduzidos; a plausibilidade apenas compara com os limites documentados no catálogo (rascunho pendente de revisão clínica).",
-      "highWarn": "Dose {{ratio}} vezes superior à referência documentada mais alta ({{reference}} {{unit}}, {{basis}}). Possível erro de magnitude, unidade, concentração, peso ou vírgula decimal: verifique antes de administrar.",
-      "highStrong": "Dose {{ratio}} vezes superior à referência documentada mais alta ({{reference}} {{unit}}, {{basis}}). Erro de magnitude muito provável (vírgula decimal, unidade, concentração ou peso): não administre sem verificar.",
-      "lowWarn": "Dose {{ratio}} vezes a referência documentada mais baixa ({{reference}} {{unit}}). Possível erro de magnitude por defeito (vírgula decimal ou unidade).",
-      "lowStrong": "Dose apenas {{ratio}} vezes a referência documentada mais baixa ({{reference}} {{unit}}). Erro de magnitude por defeito muito provável.",
+      "title": "Plausibilidade clínica (separada do resultado matemático)",
+      "math": "O resultado matemático está correto para os dados introduzidos. Esta verificação de plausibilidade apenas deteta possíveis erros de introdução (vírgula decimal, unidade, concentração, peso); não é um limite terapêutico, nem uma garantia de segurança, nem uma autorização de administração.",
+      "highWarn": "A dose é {{ratio}} vezes a referência documentada mais alta ({{reference}} {{unit}}, {{basis}}). Possível erro de magnitude, unidade, concentração, peso ou vírgula decimal: verifique antes de administrar.",
+      "highStrong": "A dose é {{ratio}} vezes a referência documentada mais alta ({{reference}} {{unit}}, {{basis}}). Erro de magnitude muito provável (vírgula decimal, unidade, concentração ou peso): não administre sem verificar.",
+      "lowWarn": "A dose é {{ratio}} vezes a referência documentada mais baixa ({{reference}} {{unit}}). Possível erro de magnitude por defeito (vírgula decimal ou unidade).",
+      "lowStrong": "A dose é apenas {{ratio}} vezes a referência documentada mais baixa ({{reference}} {{unit}}). Erro de magnitude por defeito muito provável.",
       "basis": {
         "max": "máximo indicado",
         "range": "limite superior do intervalo",
@@ -256,7 +258,16 @@
       },
       "noReference": "Não existem limites clínicos numéricos verificáveis para este fármaco no catálogo: apenas se mostra o resultado matemático, sem verificação de plausibilidade.",
       "concentration": "A concentração personalizada é {{ratio}} vezes a da preparação documentada mais próxima ({{reference}} {{unit}}). Verifique quantidade, unidade e volume final.",
-      "thresholds": "Limiares provisórios (pendentes de decisão clínica): aviso ≥ {{warn}}×, alerta forte ≥ {{strong}}× a referência documentada mais alta."
+      "thresholds": "Heurística aprovada para detetar erros de introdução: aviso a {{warn}}× e alerta reforçado a {{strong}}× a referência documentada mais alta; {{lowWarn}}× e {{lowStrong}}× a mais baixa; concentração personalizada {{conc}}× acima ou abaixo da preparação documentada mais próxima.",
+      "noMaximum": "Não existe um máximo absoluto documentado para este fármaco no catálogo. Referência documentada: {{text}}",
+      "ok": "Sem aviso de magnitude face às referências documentadas. Isto não confirma que a dose seja adequada nem é uma autorização de administração.",
+      "unitFallback": "A unidade de dose selecionada ({{selected}}) não é compatível com a concentração; é mostrada em seu lugar a unidade de referência {{effective}}. Verifique a unidade ou a preparação.",
+      "unitFamily": "A unidade de concentração ({{concentrationUnit}}) pertence a uma família diferente da unidade de dose deste fármaco ({{doseUnit}}). Não é feita nenhuma conversão: verifique a preparação.",
+      "titrationEnd": "Extremo da tabela de titulação ({{value}} {{unit}}):",
+      "bolusHighWarn": "A dose de carga é {{ratio}} vezes a dose de carga documentada mais alta para este fármaco ({{reference}} {{unit}}). Possível erro de magnitude ou de unidade: verifique antes de administrar.",
+      "bolusHighStrong": "A dose de carga é {{ratio}} vezes a dose de carga documentada mais alta para este fármaco ({{reference}} {{unit}}). Erro de magnitude muito provável: não administre sem verificar.",
+      "bolusLowWarn": "A dose de carga é {{ratio}} vezes a dose de carga documentada mais baixa para este fármaco ({{reference}} {{unit}}). Possível erro de magnitude por defeito.",
+      "bolusLowStrong": "A dose de carga é apenas {{ratio}} vezes a dose de carga documentada mais baixa para este fármaco ({{reference}} {{unit}}). Erro de magnitude por defeito muito provável."
     },
     "errors": {
       "weight": "Introduza um peso entre 1 e 180 kg, inclusive.",
@@ -267,7 +278,7 @@
         "comma": "Use ponto como separador decimal (por exemplo 0.5), não vírgula.",
         "letters": "Escreva apenas o número; a unidade já está indicada.",
         "negative": "O valor não pode ser negativo.",
-        "zero": "O valor deve ser maior que 0.",
+        "zero": "O valor tem de ser maior que 0.",
         "format": "Formato inválido: apenas algarismos e um ponto decimal."
       }
     }
