@@ -22,6 +22,8 @@ const UNIT_ALT = [...OCR_UNITS].sort((a, b) => b.length - a.length).map(unit => 
 const PAIR = new RegExp(`(\\d+(?:[.,]\\d+)*)\\s*(${UNIT_ALT})(?![A-Za-z])`, 'g');
 
 export type Pair = { value: string; unit: string; raw: string };
+/** Analytes that are written without a unit by definition; accepted as a pair with an empty unit and only when the label is written right before the value. */
+const UNITLESS = /(?<=\b(?:inr|ph)\b[\s.:=]*)(\d+[.,]\d+)(?![\d.,]*\s*[A-Za-z%/])/gi;
 export type OcrRow = { index: number; raw: string; label: string; heading: string; pairs: Pair[] };
 
 const normUnit = (unit: string) => unit.replace(/[µμ]/g, 'u');
@@ -43,6 +45,13 @@ export function parseRows(text: string): OcrRow[] {
       if (first < 0) first = match.index;
       pairs.push({ value: (match[1] ?? '').replace(/[.,]+$/, ''), unit: normUnit(match[2] ?? ''), raw: match[0] });
     }
+    UNITLESS.lastIndex = 0;
+    for (let match = UNITLESS.exec(raw); match; match = UNITLESS.exec(raw)) {
+      if (pairs.some(pair => raw.indexOf(pair.raw) <= match.index && raw.indexOf(pair.raw) + pair.raw.length > match.index)) continue;
+      if (first < 0 || match.index < first) first = match.index;
+      pairs.push({ value: match[1] ?? '', unit: '', raw: match[0] });
+    }
+    pairs.sort((a, b) => raw.indexOf(a.raw) - raw.indexOf(b.raw));
     rows.push({ index, raw, label: pairs.length ? cleanLabel(raw.slice(0, first)) : cleanLabel(raw), heading, pairs });
   });
   return rows;
@@ -95,16 +104,25 @@ export type OcrField = {
   dateUnverified: boolean;
   engines: { id: string; version: string; confidence: number | null; fragment: string }[];
 };
+/** Numeric text that either engine read but that was not proposed: the physician must look at the image for it. */
+export type Unresolved = { engine: string; fragment: string };
 export type PageDecision = { status: 'accepted' | 'rejected'; reason: 'degraded' | 'empty' | 'unsupported_language' | null; rowAgreement: number; numericRows: number };
 export type PageReading = {
   language: string; page: number; imageSha256: string;
   decision: PageDecision; fields: OcrField[];
   /** Identity lines must be read identically by both engines; otherwise the physician confirms identity on the image. */
   identity: { verified: boolean; tokens: string[]; mismatched: string[] };
+  unresolved: Unresolved[];
+  /** Analyte names that BOTH engines wrote before an unreadable figure: shown in the note as «ilegible - verificar original», never with a value. */
+  illegibleLabels: string[];
+  /** Lines of the label engine that carry identity and dates; used to rebuild the note text only after confirmation. */
+  header: { identityLines: string[]; dateLines: string[]; datesVerified: boolean };
 };
 
 /** Row agreement under which a page is rejected as degraded. Calibrated on the tuning set, checked on the held-out one (see calibration test). */
 export const DEGRADED_ROW_AGREEMENT = 0.25;
+/** Synthetic-data banner printed on every test document: never a clinical fact nor an identity line. */
+const BANNER = /^\W*documento\s+sint[eé]tico|datos\s+ficticios|no\s+es\s+un\s+paciente\s+real/i;
 const IDENTITY_LINE = /\b(?:nhc|nh|utente|n[ºo°.]?\s*(?:proc|process)|paciente|doente|nac(?:imiento)?|nasc(?:imento)?|dob|f\.?\s*nac)\b/i;
 const IDENTITY_TOKEN = /[A-Z0-9]{2,}(?:-[A-Z0-9]+)*|\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}/g;
 const identityTokens = (text: string): string[] => text.split(/\r?\n/).filter(line => IDENTITY_LINE.test(line)).flatMap(line => line.match(IDENTITY_TOKEN) ?? []).filter(token => /\d/.test(token));
@@ -126,7 +144,7 @@ export type ReadPageInput = {
 export function readPage(input: ReadPageInput): PageReading {
   const { language, page, imageSha256, labelEngine, otherEngine } = input;
   const dateMode = input.dateContext ?? 'strict';
-  const reject = (reason: PageDecision['reason'], numericRows = 0): PageReading => ({ language, page, imageSha256, decision: { status: 'rejected', reason, rowAgreement: 0, numericRows }, fields: [], identity: { verified: false, tokens: [], mismatched: [] } });
+  const reject = (reason: PageDecision['reason'], numericRows = 0): PageReading => ({ language, page, imageSha256, decision: { status: 'rejected', reason, rowAgreement: 0, numericRows }, fields: [], identity: { verified: false, tokens: [], mismatched: [] }, unresolved: [], illegibleLabels: [], header: { identityLines: [], dateLines: [], datesVerified: false } });
   if (OCR_UNSUPPORTED.has(language)) return reject('unsupported_language');
   const rowsA = parseRows(labelEngine.text);
   const rowsB = parseRows(otherEngine.text);
@@ -169,8 +187,9 @@ export function readPage(input: ReadPageInput): PageReading {
 
   // collection dates written on the page are document context: if the second engine does not read the same dates, nothing is proposed
   const dateOf = (text: string) => new Set(text.match(/\b\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2})?\b/g) ?? []);
-  const datesB = dateOf(otherEngine.text);
-  const contextOk = [...dateOf(labelEngine.text)].every(date => datesB.has(date));
+  // a lost space («2026-11-2908:15») must not hide a date that was read correctly: compare without whitespace
+  const squeezed = otherEngine.text.replace(/\s+/g, '');
+  const contextOk = [...dateOf(labelEngine.text)].every(date => squeezed.includes(date.replace(/\s+/g, '')));
   const rowBad = new Set(matches.filter(match => match.reason).map(match => match.a.row));
   const fields: OcrField[] = matches.map(({ a, b, reason }) => {
     const bad = reason ?? (contextOk || dateMode === 'flag' ? null : 'context_mismatch');
@@ -189,6 +208,22 @@ export function readPage(input: ReadPageInput): PageReading {
   const tokensB = new Set(identityTokens(otherEngine.text));
   const mismatched = tokensA.filter(token => !tokensB.has(token));
   const identity = { verified: tokensA.length > 0 && mismatched.length === 0, tokens: tokensA, mismatched };
-  if (rowAgreement < (input.minRowAgreement ?? DEGRADED_ROW_AGREEMENT)) return { language, page, imageSha256, decision: { status: 'rejected', reason: 'degraded', rowAgreement, numericRows: numericA.length }, fields: [], identity };
-  return { language, page, imageSha256, decision: { status: 'accepted', reason: null, rowAgreement, numericRows: numericA.length }, fields, identity };
+  const header = { identityLines: rowsA.filter(row => IDENTITY_LINE.test(row.raw) && !BANNER.test(row.raw)).map(row => row.raw), dateLines: rowsA.filter(row => !IDENTITY_LINE.test(row.raw) && /\d{4}-\d{2}-\d{2}/.test(row.raw)).map(row => row.raw), datesVerified: contextOk };
+  const covered = new Set(fields.filter(field => field.status === 'proposed').map(field => field.label));
+  const stripDates = (line: string) => line.replace(/\d{4}-\d{2}-\d{2}|\d{1,2}:\d{2}/g, '');
+  const unresolved: Unresolved[] = [];
+  for (const [engine, rows] of [[labelEngine.id, rowsA], [otherEngine.id, rowsB]] as const) {
+    for (const row of rows) {
+      if (!/\d/.test(stripDates(row.raw)) || IDENTITY_LINE.test(row.raw)) continue;
+      const head = cleanLabel(row.raw.split(/\d/)[0] ?? '');
+      if (head && [...covered].some(label => label === head || label.endsWith(head))) continue;
+      unresolved.push({ engine, fragment: row.raw });
+    }
+  }
+  const firstWord = (fragment: string) => (cleanLabel(fragment.split(/\d/)[0] ?? '').split(' ')[0] ?? '');
+  const heads = (engine: string) => new Set(unresolved.filter(item => item.engine === engine).map(item => firstWord(item.fragment)).filter(word => word.length >= 3));
+  const otherHeads = heads(otherEngine.id);
+  const illegibleLabels = [...heads(labelEngine.id)].filter(word => otherHeads.has(word) && ![...covered].some(label => label.startsWith(word)));
+  if (rowAgreement < (input.minRowAgreement ?? DEGRADED_ROW_AGREEMENT)) return { language, page, imageSha256, decision: { status: 'rejected', reason: 'degraded', rowAgreement, numericRows: numericA.length }, fields: [], identity, unresolved, illegibleLabels, header };
+  return { language, page, imageSha256, decision: { status: 'accepted', reason: null, rowAgreement, numericRows: numericA.length }, fields, identity, unresolved, illegibleLabels, header };
 }

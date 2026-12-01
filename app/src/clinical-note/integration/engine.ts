@@ -335,6 +335,14 @@ function parseLabs(folded: string, ctx: Ctx, gasOnly?: boolean): Fact[] {
       });
     }
   }
+  // A value that the source marks as unreadable (e.g. a scanned report): kept as an explicit «ILEGIBLE» fact, never guessed or dropped.
+  for (const { analyte } of ANALYTE_RES) {
+    if (gasOnly === true && !analyte.gas) continue;
+    const names = analyte.names.map(name => fold(name).replace(/\./g, '\\.').replace(/ /g, '\\s+')).join('|');
+    const illegible = new RegExp(`(?<![\\p{L}\\p{N}])(?:${names})(?![\\p{L}\\p{N}])\\s*[:=]?\\s*(?:valor\\s+)?(?:ilegible|ilegivel|illegible|no\\s+legible)(?![\\p{L}])`, 'iu');
+    if (!illegible.test(folded)) continue;
+    facts.push({ kind: analyte.gas ? 'gas' : 'lab', key: analyte.key, name: analyte.label, value: 'ILEGIBLE', unit: null, numeric: null, date: ctx.date, time: ctx.time, sample: analyte.gas ? sample : null, relative: null, unitImplied: null });
+  }
   return facts;
 }
 

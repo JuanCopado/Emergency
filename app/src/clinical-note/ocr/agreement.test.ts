@@ -85,3 +85,19 @@ describe('physician confirmation', () => {
     expect(blockers(odd, reviews, identity)).toEqual([]);
   });
 });
+
+describe('unresolved numeric text and lost spaces', () => {
+  const A = 'Analitica:\nFecha extraccion: 2026-11-29 08:15\nHemoglobina 9,8 g/dL\nSodio 1## mmol/L\nINR 2,4';
+  const B = 'Analitica:\nFecha.extraccion:2026-11-2908:15\nHemoglobina 9,8 g/dL\nSodio 1## mmo1/\nINR 2,4';
+  it('never proposes the banner of synthetic documents as identity', () => {
+    const banner = 'DOCUMENTO SINTETICO - DATOS FICTICIOS - NO ES UN PACIENTE REAL\nNHC SX0001\nAnalitica:\nHemoglobina 9,8 g/dL';
+    const reading = page(banner, banner);
+    expect(reading.header.identityLines).toEqual(['NHC SX0001']);
+  });
+  it('keeps a date read without spaces and surfaces rows without agreement for review', () => {
+    const reading = page(A, B);
+    expect(reading.fields.map(f => `${f.status}:${f.value ?? ''}`)).toEqual(['proposed:9,8', 'proposed:2,4']);
+    expect(reading.fields.find(f => f.value === '2,4')).toMatchObject({ label: 'inr', unit: '' });
+    expect(reading.unresolved.some(u => /Sodio/.test(u.fragment))).toBe(true);
+  });
+});

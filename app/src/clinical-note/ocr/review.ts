@@ -14,7 +14,7 @@ export type FieldReview = {
   ocr: { value: string | null; unit: string | null };
   reviewer: string | null; reviewedAt: string | null;
 };
-export type IdentityReview = { confirmed: boolean; reviewer: string | null; reviewedAt: string | null };
+export type IdentityReview = { confirmed: boolean; reviewer: string | null; reviewedAt: string | null; /** The physician confirmed the page dates on the image although the engines did not both read them. */ dateConfirmed?: boolean };
 
 export const fieldKey = (page: PageReading, field: OcrField, index: number): string => `${page.imageSha256}:${page.page}:${field.row}:${index}`;
 
@@ -40,9 +40,12 @@ export function blockers(page: PageReading, reviews: readonly FieldReview[], ide
 /** The note text: one line per accepted pair, in page order. Empty while anything blocks. */
 export function confirmedText(page: PageReading, reviews: readonly FieldReview[], identity: IdentityReview): string {
   if (blockers(page, reviews, identity).length) return '';
-  return page.fields.flatMap((field, index) => {
+  const header = [...page.identity.verified || identity.confirmed ? page.header.identityLines : [], ...page.header.datesVerified || identity.dateConfirmed ? page.header.dateLines : []];
+  const body = page.fields.flatMap((field, index) => {
     const review = reviews[index];
     if (!review || (review.state !== 'confirmed' && review.state !== 'edited') || review.value === null) return [];
     return [`${field.label} ${review.value} ${review.unit ?? ''}`.trim()];
-  }).join('\n');
+  });
+  const illegible = page.illegibleLabels.map(label => `${label} ILEGIBLE - verificar original`);
+  return [...header, ...body, ...illegible].join('\n');
 }

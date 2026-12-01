@@ -72,7 +72,7 @@ export function factsOf(note: IntegratedNote, excluded: Set<string>, language: '
         const gas = fact.kind === 'gas';
         const seriesId = `${fact.key}${gas && fact.sample ? `:${fact.sample}` : ''}`;
         const unitName = unitFlagged.get(item.key);
-        let status: string | null = replaced.has(`${item.key}|${seriesId}`) ? 'substituido: invalidado por version corregida' : null;
+        let status: string | null = replaced.has(`${item.key}|${seriesId}`) ? 'substituido: invalidado por version corregida' : fact.value === 'ILEGIBLE' ? 'no legible - verificar original' : null;
         if (unitName && fact.unit && !status) {
           const seen = baseline.get(name);
           if (seen === undefined) baseline.set(name, fact.unit);
