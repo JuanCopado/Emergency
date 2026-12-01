@@ -6,6 +6,8 @@ import {
   type Flag, type Item, type ItemSource, type Scope,
 } from './integration/engine';
 import { ingestFile, newDocId } from './integration/ingest';
+import { supportOf } from './integration/docinfo';
+import { LANGUAGES } from '../i18n';
 import { buildJson, buildReport, planFieldApplication, REPORT_KINDS, type ReportKind } from './integration/reports';
 import { SECTIONS, isHistorySection, type Section } from './integration/terms';
 import type { NoteField } from './textStructuring';
@@ -62,7 +64,9 @@ export default function IntegrationPanel({ current, onApply, onUseAsReport, hasI
     return fillCopy(template, {
       name: flag.params.name ?? doc?.name ?? '', date: flag.code === 'prior_document' ? (flag.params.date ? ` (${flag.params.date})` : '') : flag.params.date ?? '',
       value: flag.params.value ?? '', unit: flag.params.unit ?? '', drug: flag.params.drug ?? '', allergen: flag.params.allergen ?? '',
-      term: flag.params.term ?? '', count: flag.params.count ?? '', reasons,
+      term: flag.params.term ?? '', count: flag.params.count ?? '', reasons, units: (flag.params.units ?? '').replace(/,/g, ' / '),
+      from: flag.params.from ?? '', to: flag.params.to ?? '', language: flag.params.language ?? '',
+      status: (copy.support as Record<string, string>)[flag.params.status ?? ''] ?? flag.params.status ?? '',
     });
   }
 
@@ -235,6 +239,15 @@ export default function IntegrationPanel({ current, onApply, onUseAsReport, hasI
             ))}
           </ul>
         )}
+        <div className="mt-3">
+          <label className="label" htmlFor="integration-input-language">{copy.inputLanguage}</label>
+          <select id="integration-input-language" className="input" data-testid="integration-input-language" value={state.inputLanguage ?? ''}
+            onChange={event => setState({ ...state, inputLanguage: event.target.value || null })}>
+            <option value="">{copy.inputLanguageAuto}</option>
+            {LANGUAGES.map(language => <option key={language.code} value={language.code} lang={language.htmlLang}>{language.label} ({language.code} · {supportOf(language.code)})</option>)}
+          </select>
+          <p className="mt-1 text-xs text-muted">{copy.inputLanguageHint}</p>
+        </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <button type="button" className="btn-primary min-h-11" onClick={extract} data-testid="integration-extract">{copy.extract}</button>
           <span className="text-xs text-muted">{copy.extractHint}</span>
@@ -243,14 +256,23 @@ export default function IntegrationPanel({ current, onApply, onUseAsReport, hasI
         <p role="status" aria-live="polite" className="mt-2 text-sm text-muted" data-testid="integration-status">{status}</p>
       </div>
 
-      {note.blocking && (
+      {note.quarantined.length > 0 && (
         <div role="alert" className="rounded-2xl border border-danger bg-surface p-4 text-sm" data-testid="integration-blocked">
           <p className="font-bold text-danger">{copy.blockedTitle}</p>
           <p className="mt-1">{copy.blockedText}</p>
-          <label className="mt-2 flex min-h-11 items-center gap-2 font-semibold">
-            <input type="checkbox" checked={state.samePatientConfirmed} onChange={event => setState({ ...state, samePatientConfirmed: event.target.checked })} />
-            {copy.confirmSamePatient}
-          </label>
+          <ul className="mt-2 space-y-2">
+            {note.quarantined.map(entry => {
+              const doc = state.docs.find(candidate => candidate.id === entry.docId);
+              const reasons = entry.reasons.map(reason => (copy.reasons as Record<string, string>)[reason] ?? reason).join(', ');
+              return (
+                <li key={entry.docId} className="flex flex-wrap items-center gap-2" data-testid="integration-quarantined">
+                  <span className="font-semibold">{fillCopy(copy.quarantinedDoc, { name: doc?.name ?? entry.docId, reasons })}</span>
+                  <button type="button" className="btn-ghost min-h-11" onClick={() => setState({ ...state, confirmedDocIds: [...(state.confirmedDocIds ?? []), entry.docId] })}>{copy.confirmDoc}</button>
+                  <button type="button" className="btn-ghost min-h-11" onClick={() => setState(removeDoc(state, entry.docId))}>{copy.remove}</button>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       )}
 
@@ -309,7 +331,7 @@ export default function IntegrationPanel({ current, onApply, onUseAsReport, hasI
         <div className={card} data-testid="integration-meds">
           <h3 className="font-bold">{copy.medsTitle}</h3>
           <ul className="mt-2 space-y-1 text-sm">{note.meds.map(row => (
-            <li key={row.key}><strong>{row.display}</strong>: {row.entries.map(entry => `${(copy.medStatus as Record<string, string>)[entry.status]}${entry.dose ? ` ${entry.dose}` : ''}${entry.freq ? ` ${entry.freq}` : ''}`).join(' · ')}</li>
+            <li key={row.key}><strong>{row.display}</strong>{row.conflict ? <span className="ms-1 font-semibold text-warn">({copy.medConflict})</span> : null}: {row.entries.map(entry => `${(copy.medStatus as Record<string, string>)[entry.status]}${entry.dose ? ` ${entry.dose}` : ''}${entry.freq ? ` ${entry.freq}` : ''}`).join(' · ')}</li>
           ))}</ul>
         </div>
       )}
@@ -318,7 +340,7 @@ export default function IntegrationPanel({ current, onApply, onUseAsReport, hasI
         <div className={card}>
           <h3 className="font-bold">{copy.seriesTitle}</h3>
           <ul className="mt-2 space-y-1 text-sm">{note.series.map(entry => (
-            <li key={entry.key}><strong>{entry.name}</strong>: {entry.points.map(point => `${point.date ?? '—'} ${point.value}${point.unit ? ` ${point.unit}` : ''}`).join(' → ')}</li>
+            <li key={entry.key}><strong>{entry.name}</strong>: {entry.points.map(point => `${point.date ?? '—'}${point.time ? ` ${point.time}` : ''} ${point.value}${point.unit ? ` ${point.unit}` : ''}`).join(' → ')}</li>
           ))}</ul>
         </div>
       )}

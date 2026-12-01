@@ -63,7 +63,7 @@ export function factsOf(note: IntegratedNote, excluded: Set<string>): CandidateF
           continue;
         }
         const formula = fact.key === 'qtc' ? /bazett|fridericia|framingham/.exec(item.raw.toLowerCase())?.[0] : undefined;
-        out.push({ cat: item.section === 'ecg' ? 'ecg' : 'vitals', key: `${VITAL_NAME[fact.key] ?? fact.name.toLowerCase()}${formula ? ` ${formula}` : ''}`, value: fact.value, unit: ascii(fact.unit), dt: stamp(fact.date, fact.time), status: null, src });
+        out.push({ cat: item.section === 'ecg' ? 'ecg' : 'vitals', key: `${VITAL_NAME[fact.key] ?? fact.name.toLowerCase()}${formula ? ` ${formula}` : ''}`, value: fact.value, unit: ascii(fact.unit ?? fact.unitImplied), dt: stamp(fact.date, fact.time), status: null, src });
       } else {
         const name = LAB_NAME[fact.key] ?? fact.name.toLowerCase();
         const gas = fact.kind === 'gas';

@@ -66,8 +66,11 @@ describe('integration panel', () => {
     await upload(new File(['Nombre: DOS SINTETICO\nMujer de 30 años\nExploración: cefalea'], 'otro.txt', { type: 'text/plain' }));
     expect(screen.getByTestId('integration-blocked')).toBeTruthy();
     expect((screen.getByTestId('integration-apply') as HTMLButtonElement).disabled).toBe(true);
-    fireEvent.click(within(screen.getByTestId('integration-blocked')).getByRole('checkbox'));
+    // The other document is quarantined: its content is NOT in the structured note until it is confirmed.
+    expect(screen.getByTestId('integration-note').textContent).not.toMatch(/cefalea/);
+    fireEvent.click(within(screen.getByTestId('integration-blocked')).getAllByRole('button')[0] as HTMLElement);
     expect((screen.getByTestId('integration-apply') as HTMLButtonElement).disabled).toBe(false);
+    expect(screen.getByTestId('integration-note').textContent).toMatch(/cefalea/);
     fireEvent.click(screen.getByTestId('integration-apply'));
     expect(onApply).toHaveBeenCalled();
   });

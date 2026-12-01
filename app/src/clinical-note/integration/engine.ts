@@ -39,6 +39,8 @@ export type Fact = {
   sample: 'arterial' | 'venous' | 'capillary' | null;
   /** Relative time written next to the value, e.g. "0 h". */
   relative: string | null;
+  /** Standard unit of the parameter when the document gives none (shown marked as implied; `unit` stays null). */
+  unitImplied: string | null;
 };
 export type MedStatus = 'habitual' | 'suspended' | 'prescribed' | 'administered' | 'unclear';
 export type MedInfo = { drug: string; key: string; dose: string | null; freq: string | null; route: string | null; status: MedStatus; /** Explicit action wording (suspends, reintroduces, dose reduced). */ action: boolean };
@@ -268,7 +270,7 @@ const toIso = (raw: string): string | null => findDate(raw);
 function parseVitals(folded: string, ctx: Ctx): Fact[] {
   const facts: Fact[] = [];
   const base = { sample: null, relative: null } as const;
-  // The unit is kept as written; when the document gives none, the parameter's own unit is attached (never converted).
+  // `unit` is kept as written (null when absent); the parameter's own unit is carried apart as `unitImplied`; when the document gives none, the parameter's own unit is attached (never converted).
   const impliedUnit = (key: string): string | null => key === 'hr' ? (ctx.lang === 'pt' || ctx.lang === 'en' ? 'bpm' : 'lpm') : key === 'bp' ? 'mmHg' : key === 'rr' ? 'rpm' : key === 'spo2' ? '%' : key === 'temp' ? '°C' : null;
   const writtenUnit = (key: string, raw: string | undefined): string | null => {
     if (!raw) return null;
@@ -279,21 +281,22 @@ function parseVitals(folded: string, ctx: Ctx): Fact[] {
     for (const match of folded.matchAll(pattern.re)) {
       if (pattern.key === 'weight') {
         facts.push({ kind: 'vital', key: 'weight', name: pattern.name, value: match[2] ?? '', unit: 'kg', numeric: toNumber(match[2] ?? ''),
-          date: match[1] ? toIso(match[1]) : ctx.date, time: match[1] ? null : ctx.time, ...base });
+          date: match[1] ? toIso(match[1]) : ctx.date, time: match[1] ? null : ctx.time, unitImplied: null, ...base });
         continue;
       }
       if (pattern.key === 'st') {
-        facts.push({ kind: 'vital', key: 'st', name: match[1] ?? 'ST', value: match[2] ?? '', unit: 'mm', numeric: toNumber(match[2] ?? ''), date: ctx.date, time: ctx.time, ...base });
+        facts.push({ kind: 'vital', key: 'st', name: match[1] ?? 'ST', value: match[2] ?? '', unit: 'mm', numeric: toNumber(match[2] ?? ''), date: ctx.date, time: ctx.time, unitImplied: null, ...base });
         continue;
       }
       const value = pattern.key === 'bp' ? `${match[1]}/${match[2]}` : (match[1] ?? '');
       const unitRaw = pattern.key === 'bp' ? match[3] : pattern.key === 'temp' ? undefined : match[2];
-      facts.push({ kind: 'vital', key: pattern.key, name: pattern.name, value, unit: writtenUnit(pattern.key, unitRaw) ?? impliedUnit(pattern.key),
+      const written = writtenUnit(pattern.key, unitRaw);
+      facts.push({ kind: 'vital', key: pattern.key, name: pattern.name, value, unit: written, unitImplied: written ? null : impliedUnit(pattern.key),
         numeric: pattern.key === 'bp' ? null : toNumber(value), date: ctx.date, time: ctx.time, ...base });
     }
   }
   for (const match of folded.matchAll(WEIGHT_NOT_MEASURED)) {
-    facts.push({ kind: 'vital', key: 'weight', name: 'Peso', value: match[1] ?? 'no medido', unit: null, numeric: null, date: ctx.date, time: ctx.time, ...base });
+    facts.push({ kind: 'vital', key: 'weight', name: 'Peso', value: match[1] ?? 'no medido', unit: null, numeric: null, date: ctx.date, time: ctx.time, unitImplied: null, ...base });
   }
   return facts;
 }
@@ -328,7 +331,7 @@ function parseLabs(folded: string, ctx: Ctx, gasOnly?: boolean): Fact[] {
         kind: analyte.gas ? 'gas' : 'lab', key: analyte.key, name: analyte.label, value: `${match[4] ?? ''}${value}`, unit: known,
         numeric: thousands ? Number(value.replace(/\./g, '')) : ambiguousNumber(value) ? null : toNumber(value),
         date: own ?? (tail?.[1] ? toIso(tail[1]) : null) ?? ctx.date, time: match[2] ? match[2].padStart(5, '0') : tail?.[2] ?? (own ? null : ctx.time),
-        sample: analyte.gas ? sample : null, relative: match[3] ? match[3].replace(/\s+/g, ' ') : null,
+        sample: analyte.gas ? sample : null, relative: match[3] ? match[3].replace(/\s+/g, ' ') : null, unitImplied: null,
       });
     }
   }
@@ -490,7 +493,7 @@ function classifyLine(text: string): { section: Section; guessed: true } | null 
   if (/^(gasometr|gsa\b|abg\b|vbg\b)/.test(folded) || parseLabs(folded, NO_CTX, true).length >= 2) return { section: 'blood_gas', guessed: true };
   if (/^(rx|radiograf|tc\b|tac\b|tomograf|resonanc|rm\b)/.test(folded)) return { section: 'radiology', guessed: true };
   if (/^(eco\b|ecograf|pocus|ecoscop)/.test(folded)) return { section: 'ultrasound', guessed: true };
-  if (ALLERGY_CUE.test(folded)) return { section: 'allergies', guessed: true };
+  if (folded.length <= 200 && ALLERGY_CUE.test(folded)) return { section: 'allergies', guessed: true };
   if (parseLabs(folded, NO_CTX).some(fact => fact.kind === 'lab')) return { section: 'labs', guessed: true };
   const med = parseMed(text, 'unassigned');
   if (med && med.status !== 'unclear') {
@@ -507,9 +510,9 @@ const FACT_LABELS = new Set([...ANALYTES.flatMap(analyte => analyte.names), 'ta'
 const NARRATIVE = (section: Section) => !LIST_SECTIONS.includes(section);
 /** A line that follows a heading but is clearly another kind of data (vitals, a laboratory line, an ECG, a drug given). */
 function reclassify(text: string, current: Section): { section: Section; guessed: true } | null {
-  if (current === 'ecg' || current === 'ultrasound' || current === 'radiology') return null;
   const found = classifyLine(text);
   if (!found || found.section === current) return null;
+  if ((current === 'ecg' || current === 'ultrasound' || current === 'radiology') && (found.section === 'vitals' || found.section === 'labs' || found.section === 'blood_gas')) return null;
   const family = (section: Section) => (section === 'labs' || section === 'blood_gas' ? 'lab' : section);
   if (family(found.section) === family(current)) return null;
   if (NARRATIVE(current) && !STRICT_START.test(fold(text)) && !/^(ecg|ekg|electrocardiograma|rx|radiograf|eco\b|ecograf|pocus)/.test(fold(text))) return null;
@@ -575,7 +578,8 @@ function extractRaw(doc: SourceDoc, docType: DocType | null): { raws: Raw[]; exc
     if (LIST_SECTIONS.includes(sectionNow)) {
       flushParagraph();
       const medLike = sectionNow === 'meds' || sectionNow === 'treatments_given' || sectionNow === 'plan';
-      for (const [sa, sb] of sectionNow === 'unassigned' ? [[start, end] as [number, number]] : sentenceRanges(text, start, end)) {
+      const bySentence = medLike || sectionNow === 'allergies' || sectionNow === 'diagnoses';
+      for (const [sa, sb] of bySentence ? sentenceRanges(text, start, end) : [[start, end] as [number, number]]) {
         const slice = text.slice(sa, sb);
         const abs = (pieces: [number, number][]) => pieces.map(([a, b]) => [sa + a, sa + b] as [number, number]);
         const semicolons = abs(splitOutside(slice, /;/));
