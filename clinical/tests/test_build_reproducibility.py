@@ -1,8 +1,13 @@
 import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "clinical/scripts"))
+import build_corticosteroid_catalog as corticosteroids  # noqa: E402
 
 
 def git(*args):
@@ -27,6 +32,19 @@ class BuildReproducibility(unittest.TestCase):
                 if ".write_text(" in line and "newline=" not in line:
                     offenders.append(f"{name}:{number}")
         self.assertEqual(offenders, [])
+
+    def test_the_corticosteroid_generator_writes_lf_bytes_identical_to_the_check(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "nested" / "catalog.generated.json"
+            with mock.patch.object(corticosteroids, "OUTPUT", output):
+                self.assertEqual(corticosteroids.main([]), 0)
+                data = output.read_bytes()
+                self.assertNotIn(b"\r", data)
+                self.assertEqual(data, corticosteroids.rendered_catalog().encode("utf-8"))
+                self.assertEqual(corticosteroids.main(["--check"]), 0)
+            output.write_bytes(data + b"\n")
+            with mock.patch.object(corticosteroids, "OUTPUT", output):
+                self.assertEqual(corticosteroids.main(["--check"]), 1)
 
 
 if __name__ == "__main__":
