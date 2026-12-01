@@ -9,6 +9,7 @@ fragments stay on the runner. Thresholds live in security/quality-thresholds.jso
 import argparse
 import hashlib
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -129,8 +130,49 @@ def evaluate(tool, data, baseline, thresholds, root, files_analyzed):
     }
 
 
-def evaluate_diff_coverage(reports, thresholds):
-    """diff-cover JSON reports (one per coverage format): coverage of the lines changed in this change, measured by the real test run."""
+def measured_files(xml_texts, lcov_texts):
+    """Repository-relative names of the files present in the Cobertura XML and lcov reports."""
+    names = set()
+    for text in xml_texts:
+        names.update(re.findall(r'<class\b[^>]*\bfilename="([^"]+)"', text))
+    for text in lcov_texts:
+        names.update(match.strip() for match in re.findall(r"^SF:(.+)$", text, flags=re.M))
+    return {name.replace("\\", "/").removeprefix("./") for name in names}
+
+
+def is_coverage_source(path, rules):
+    name = path.rsplit("/", 1)[-1]
+    py, js = rules["python"], rules["javascript"]
+    if path.endswith(tuple(py["suffixes"])) and path.startswith(tuple(py["prefixes"])) and not name.startswith(tuple(py["exclude_name_prefixes"])):
+        return True
+    return path.endswith(tuple(js["suffixes"])) and path.startswith(tuple(js["prefixes"])) and not any(part in "/" + path for part in js["exclude_infixes"])
+
+
+def unmeasured_added_lines(unified_diff, measured, rules):
+    """Added executable-looking lines of changed source files that no coverage report mentions: {file: [line numbers]}."""
+    result, current, line_no = {}, None, 0
+    for raw in unified_diff.splitlines():
+        if raw.startswith("+++ "):
+            target = raw[4:].strip()
+            current = target[2:] if target.startswith("b/") else None
+            if current is not None and (current in measured or not is_coverage_source(current, rules)):
+                current = None
+            continue
+        match = re.match(r"^@@ -\d+(?:,\d+)? \+(\d+)", raw)
+        if match:
+            line_no = int(match.group(1))
+            continue
+        if current is None or not raw.startswith("+") or raw.startswith("+++"):
+            continue
+        text = raw[1:].strip()
+        if text and not text.startswith(("#", "//", "/*", "*", "*/")):
+            result.setdefault(current, []).append(line_no)
+        line_no += 1
+    return result
+
+
+def evaluate_diff_coverage(reports, thresholds, unmeasured=None):
+    """diff-cover JSON reports (one per coverage format) plus changed source files missing from every report."""
     if isinstance(reports, dict):
         reports = [reports]
     if not reports:
@@ -145,6 +187,10 @@ def evaluate_diff_coverage(reports, thresholds):
         for name, data in report.get("src_stats", {}).items():
             if data.get("violation_lines"):
                 uncovered[name] = data["violation_lines"]
+    unmeasured = unmeasured or {}
+    for lines in unmeasured.values():
+        total += len(lines)
+        violations += len(lines)
     minimum = thresholds["new_code_coverage_min_percent"]
     if total == 0:
         return {"tool": "diff-coverage", "new_executable_lines": 0, "percent": None, "minimum_percent": minimum, "passed": True,
@@ -152,7 +198,8 @@ def evaluate_diff_coverage(reports, thresholds):
     percent = round(100.0 * (total - violations) / total, 2)
     reasons = [] if percent >= minimum else ["NEW_CODE_COVERAGE_BELOW_THRESHOLD"]
     return {"tool": "diff-coverage", "new_executable_lines": total, "uncovered_lines_count": violations, "percent": percent, "minimum_percent": minimum,
-            "uncovered_lines": uncovered, "passed": not reasons, "reasons": reasons}
+            "uncovered_lines": uncovered, "unmeasured_changed_files": {name: len(lines) for name, lines in unmeasured.items()},
+            "passed": not reasons, "reasons": reasons}
 
 
 def build_baseline(reports, root, head):
@@ -180,6 +227,9 @@ def main(argv=None):
     check.add_argument("--thresholds", default=str(THRESHOLDS))
     diff = sub.add_parser("diff-coverage")
     diff.add_argument("--thresholds", default=str(THRESHOLDS))
+    diff.add_argument("--unified-diff", required=True, help="git diff --unified=0 of the change")
+    diff.add_argument("--xml", action="append", default=[], help="Cobertura XML coverage report")
+    diff.add_argument("--lcov", action="append", default=[], help="lcov coverage report")
     diff.add_argument("reports", nargs="+", help="diff-cover JSON reports")
     base = sub.add_parser("baseline")
     base.add_argument("--root", default=str(ROOT))
@@ -196,7 +246,13 @@ def main(argv=None):
             return 0
         thresholds = load_thresholds(args.thresholds)
         if args.command == "diff-coverage":
-            summary = evaluate_diff_coverage([json.loads(Path(name).read_text(encoding="utf-8")) for name in args.reports], thresholds)
+            if not args.xml and not args.lcov:
+                raise ValueError("At least one measured coverage report is required")
+            measured = measured_files([Path(n).read_text(encoding="utf-8") for n in args.xml], [Path(n).read_text(encoding="utf-8") for n in args.lcov])
+            if not measured:
+                raise ValueError("The measured coverage reports name no file")
+            unmeasured = unmeasured_added_lines(Path(args.unified_diff).read_text(encoding="utf-8"), measured, thresholds["coverage_sources"])
+            summary = evaluate_diff_coverage([json.loads(Path(name).read_text(encoding="utf-8")) for name in args.reports], thresholds, unmeasured)
         else:
             data = json.load(sys.stdin)
             baseline = json.loads(Path(args.baseline).read_text(encoding="utf-8"))

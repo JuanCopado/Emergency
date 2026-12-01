@@ -515,7 +515,8 @@ jobs:
           diff-cover coverage.xml --compare-branch="${{ steps.base.outputs.ref }}" --format "json:$RUNNER_TEMP/quality/diff-cover.python.json" --fail-under=0 --quiet
           diff-cover app/coverage/lcov.info --compare-branch="${{ steps.base.outputs.ref }}" --format "json:$RUNNER_TEMP/quality/diff-cover.js.json" --fail-under=0 --quiet
           status=0
-          python3 scripts/security/quality_gate.py diff-coverage "$RUNNER_TEMP/quality/diff-cover.python.json" "$RUNNER_TEMP/quality/diff-cover.js.json" > "$RUNNER_TEMP/quality/diff-coverage.summary.json" || status=$?
+          git diff --unified=0 --no-color --diff-filter=AM "${{ steps.base.outputs.ref }}...HEAD" > "$RUNNER_TEMP/quality/change.diff"
+          python3 scripts/security/quality_gate.py diff-coverage --unified-diff "$RUNNER_TEMP/quality/change.diff" --xml coverage.xml --lcov app/coverage/lcov.info "$RUNNER_TEMP/quality/diff-cover.python.json" "$RUNNER_TEMP/quality/diff-cover.js.json" > "$RUNNER_TEMP/quality/diff-coverage.summary.json" || status=$?
           cat "$RUNNER_TEMP/quality/diff-coverage.summary.json"
           exit "$status"
       - name: Record when no comparison base exists
