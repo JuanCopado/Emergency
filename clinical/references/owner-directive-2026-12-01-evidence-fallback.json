@@ -1,0 +1,19 @@
+{
+  "schema": "emergency.owner-directive.v1",
+  "recorded_on": "2026-12-01",
+  "source": "Owner message of 2026-12-01 («Consolidación V13», section 4). Not a clinical decision on a protocol; a rule for how evidence gaps are handled.",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed_in_pr152": false,
+  "directive": [
+    "Gemini performs at most two further reviews.",
+    "European, Spanish and international guidelines are accepted for the clinical core when Portuguese evidence is missing.",
+    "National regulatory requirements that are not verified stay separate (INTL-06: no extrapolation of product information between countries).",
+    "A feature that does not depend on a missing document is not blocked by that document."
+  ],
+  "does_not_change": [
+    "No approved medical decision is reopened.",
+    "Profiles keep CLINICALLY_PENDING and runtime_allowed=false until independent human clinical validation.",
+    "Portuguese product information stays not_evaluable where no direct RCM was read; Spanish or US labels are never used in its place."
+  ]
+}
