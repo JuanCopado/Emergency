@@ -207,7 +207,7 @@ export default function IntegrationPanel({ current, onApply, onUseAsReport, hasI
         <label className="mt-3 block rounded-xl border border-dashed border-border p-3">
           <span className="label">{copy.addFiles}</span>
           <input type="file" multiple className="mt-1 w-full max-w-full" data-testid="integration-files" aria-label={copy.addFiles}
-            accept=".pdf,.txt,.csv,.json,.xml,.png,.jpg,.jpeg,.webp,.tif,.tiff" onChange={event => { void addFiles(event.target.files); event.target.value = ''; }} />
+            accept=".txt,.csv,.json,.xml,.pdf,.png,.jpg,.jpeg,.webp,.tif,.tiff" onChange={event => { void addFiles(event.target.files); event.target.value = ''; }} />
           <span className="mt-1 block text-xs text-muted">{copy.addFilesHint}</span>
         </label>
         <label className="mt-3 block"><span className="label">{copy.addTextLabel}</span>
