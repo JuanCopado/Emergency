@@ -1,0 +1,346 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-12-01T00:55:00Z",
+  "pr_reference": "PR157 / PR162 / PR163 (Reemisión V12 — Encargo Claude Code 2026-12-01)",
+  "priority_batch": "P1_BATCH_1_GOUT_UGIB_ANAPHYLAXIS_DKAHHS",
+  "profile_id": "tx-anaphylaxis-adult-pediatric",
+  "profile_version": "v2",
+  "discharge_template_id": "disch-anaphylaxis-post-observation",
+  "display_name_es": "Anafilaxia aguda — adulto y pediatría",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 estructurado y contrastado con fuentes primarias por Gemini; NO constituye validación clínica independiente humana ni activa runtime sin adjudicación.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "mgkg-dose",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Aritmética determinista 0,01 mg/kg de adrenalina IM y bolos cristaloides 20 mL/kg con peso real confirmado (A07)"
+    },
+    {
+      "id": "shock-index-formula",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Detección de choque distributivo/anafiláctico"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Monitorización de deterioro y reacción bifásica en adultos"
+    },
+    {
+      "id": "pews",
+      "engine": "scripts/core_scores_block7.py",
+      "use": "Monitorización de deterioro y reacción bifásica en pediatría"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "NICE-NG258-2026-ANAPHYLAXIS",
+      "citation": "NICE Guideline NG258 (2026): Anaphylaxis — assessment and referral after emergency treatment (observación condicionada 2 h solo si respuesta rápida en 5–10 min a 1 dosis IM en <=30 min, resolución completa y 2 autoinyectores vigentes).",
+      "url": "https://www.nice.org.uk/guidance/ng258"
+    },
+    {
+      "id": "EAACI-2021-ANAPHYLAXIS",
+      "citation": "Muraro A et al. EAACI guidelines: Anaphylaxis (2021 update). Allergy. 2022;77(2):357-377.",
+      "doi": "10.1111/all.15032"
+    },
+    {
+      "id": "WAO-2020-ANAPHYLAXIS",
+      "citation": "Cardona V et al. World Allergy Organization Anaphylaxis Guidance 2020. World Allergy Organ J. 2020;13(10):100472.",
+      "doi": "10.1016/j.waojou.2020.100472"
+    },
+    {
+      "id": "RCUK-2021-ANAPHYLAXIS",
+      "citation": "Resuscitation Council UK. Emergency treatment of anaphylaxis: Guidelines for healthcare providers (May 2021)."
+    },
+    {
+      "id": "CIMA-68552-35403-89175",
+      "product": "Adrenalina 1 mg/mL (1:1000) solución inyectable ES (`CIMA 68552` B. Braun / `35403` Level / `89175` Basi — uso IM cara anterolateral del muslo; PROHIBIDO bolo IV directo de 1 mg/mL; contienen sulfitos E-222/E-223 sin contraindicación absoluta en emergencia vital)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/68552/FichaTecnica_68552.html"
+    },
+    {
+      "id": "CIMA-67264-73186",
+      "product": "Autoinyectores ES: Altellus 300 µg (`CIMA 67264`, rev. Nov 2025, >30 kg, mantener 3 s, E-223) / Altellus Niños 150 µg (15–30 kg) & Jext 150 µg (`CIMA 73186`, 15–30 kg) / 300 µg (>30 kg)",
+      "url": "https://cima.aemps.es/cima/pdfs/es/ft/67264/FichaTecnica_67264.html.pdf"
+    },
+    {
+      "id": "INFARMED-EPIP-ANAPEN-LABESFAL-PT",
+      "product": "Portugal INFARMED: Adrenalina Labesfal 1 mg/mL (uso hospitalar, E-223); EpiPen 150 µg (`12-11-2020`, 0,5 mg/mL -> 0,3 mL = 150 µg, E-223); Anapen 300 µg/0,3 mL (`29-05-2017`, 1 mg/mL, E-223)"
+    },
+    {
+      "id": "FDA-NDA-019430-204200-214697",
+      "product": "US FDA: Adrenalin 1 mg/mL (`NDA 204200`), EpiPen 0.3 mg / EpiPen Jr 0.15 mg (`NDA 019430`), neffy 2 mg nasal spray (`NDA 214697`, >=30 kg, outpatient self-administration)"
+    }
+  ],
+  "required_inputs": [
+    "anaphylaxis_clinical_criteria_met (compromiso agudo piel/mucosas + respiratorio o hipotensión/síncope o GI grave, O hipotensión/broncoespasmo/edema laríngeo aislado tras exposición a alérgeno conocido/probable)",
+    "weight_kg (OBLIGATORIO para cálculo pediátrico 0,01 mg/kg y cristaloides 20 mL/kg; estrictamente separado de age_years — A07)",
+    "age_years",
+    "airway_compromise_or_stridor_or_bronchospasm",
+    "hemodynamic_status_sbp_hr_perfusion",
+    "chronic_beta_blocker_use (riesgo de anafilaxia refractaria a adrenalina -> valorar glucagón IV)",
+    "suspected_trigger_and_time_of_exposure (interrumpir exposición de inmediato si perfusión/fármaco activo)",
+    "pregnancy_status (decúbito lateral izquierdo en gestación avanzada; adrenalina IM SIN contraindicación absoluta)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**ADRENALINA INTRAMUSCULAR INMEDIATA COMO ÚNICO TRATAMIENTO DE PRIMERA LÍNEA:** administrar en el **tercio medio de la cara anterolateral del muslo** sin esperar vía venosa ni analítica (EAACI 2021 / WAO 2020 Fuerte). **No existen contraindicaciones absolutas** para adrenalina IM en anafilaxia potencialmente mortal.",
+      "Interrumpir de inmediato el desencadenante si persiste (p. ej. detener perfusión IV sospechosa o retirar aguijón sin exprimir).",
+      "**POSICIÓN DE SEGURIDAD:** decúbito supino con piernas elevadas (o decúbito lateral izquierdo en embarazo); posición semisentada ÚNICAMENTE si predomina distrés respiratorio grave. **PROHIBIDO poner al paciente de pie o caminar bruscamente** (riesgo de muerte súbita por síndrome del ventrículo vacío).",
+      "Oxígeno suplementario de alto flujo (objetivo SpO2 `>= 94 %`), monitorización continua y acceso venoso para fluidoterapia isotónica rápida si hipotensión.",
+      "**CONTRATOS APROBADOS DEL PROPIETARIO (`2026-11-13` y `2026-11-16`, sin reabrir):** (1) **Lactantes `< 6 meses`:** dosis IM por peso actual verificado **`0,01 mg/kg = 10 mcg/kg = 0,01 mL/kg` de adrenalina `1 mg/mL` SIN DILUIR** en muslo anterolateral (`owner 2026-11-16`). (2) **Anafilaxia refractaria a 2 dosis IM (perfusión IV, `owner 2026-11-13`):** **adrenalina `1 mg` hasta volumen final `100 mL` con `NaCl 0,9 %` = `10 mcg/mL`**, iniciar a **`0,5–1 mL/kg/h`** titulando a respuesta bajo supervisión crítica."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "anaphylaxis-first-line-im-adrenaline",
+        "eligibility": "Toda anafilaxia confirmada o altamente probable (adulto y pediatría)",
+        "medications": [
+          {
+            "drug": "adrenaline_im_1_to_1000",
+            "regimen": "**Adrenalina `1 mg/mL (1:1000)` vía INTRAMUSCULAR** (cara anterolateral del muslo): **`0,01 mg/kg` (`0,01 mL/kg`)** — Adulto y adolescente `>= 50 kg`: **`0,5 mg` (`0,5 mL`)**; niños `25–50 kg`: **`0,3 mg` (`0,3 mL`)**; niños `< 25 kg`: **`0,01 mg/kg`** (p. ej. `0,15 mg = 0,15 mL` en `~15 kg`, techo pediátrico `0,3 mg` / adulto `0,5 mg` por dosis). **Repetir cada `5–15 minutos`** si no hay mejoría clínica o persiste compromiso respiratorio/hemodinámico.",
+            "critical_guards": "**PROHIBIDO administrar la ampolla `1 mg/mL (1:1000)` en bolo IV directo** (riesgo de arritmia ventricular fatal, crisis hipertensiva e isquemia miocárdica — `ALR-ADRENALINE-SULFITE-AND-WRONG-ROUTE`). Los sulfitos (`E-222/E-223`) presentes en ampollas y autoinyectores NO contraindican el rescate vital."
+          }
+        ]
+      },
+      {
+        "stratum_id": "anaphylaxis-refractory-shock-or-bronchospasm-second-line",
+        "eligibility": "Falta de respuesta tras `>= 2` dosis de adrenalina IM, shock distributivo persistente, estridor laríngeo grave o broncoespasmo refractario",
+        "medications": [
+          {
+            "drug": "crystalloid_fluid_resuscitation",
+            "regimen": "Bolo rápido de cristaloide isotónico (`NaCl 0,9 %` o equilibrado): adultos `500–1.000 mL` (repetible según respuesta); pediatría **`20 mL/kg`** en bolo rápido (A07: exige `weight_kg`)."
+          },
+          {
+            "drug": "adrenaline_iv_infusion_monitored_only",
+            "condition": "EXCLUSIVAMENTE en shock refractario a `>= 2` dosis IM y volumen, bajo monitorización ECG/PA continua en críticos/UCI mediante bomba de perfusión (enrutar a contrato determinista canónico de `app/src/data/drugs.json#epinephrine`; NUNCA bolo IV sin diluir)."
+          },
+          {
+            "drug": "adjunctive_targeted_rescue",
+            "regimen": "Broncoespasmo persistente tras adrenalina IM -> salbutamol inhalado/nebulizado (`CIMA 55147` / `Ventilan PT`); estridor laríngeo persistente -> valorar adrenalina nebulizada en entorno monitorizado y preparación precoz de vía aérea difícil; paciente en tratamiento con **betabloqueantes** con hipotensión/bradicardia refractaria -> valorar **glucagón IV** (`1–5 mg` adultos; `20–30 µg/kg` máx `1 mg` pediatría en 5 min, seguido de perfusión, protegiendo vía aérea por riesgo de vómitos)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "anaphylaxis-adjuncts-strict-non-substitution-rule",
+        "eligibility": "Coadyuvantes únicamente TRAS estabilización con adrenalina IM (NUNCA primera línea)",
+        "medications": [
+          {
+            "drug": "h1_antihistamine_and_steroid_optional_adjuncts",
+            "regimen": "**Antihistamínicos H1** (preferir no sedantes VO si tolera) alivian ÚNICAMENTE prurito/urticaria; **corticoides sistémicos** carecen de evidencia sólida para prevenir reacciones bifásicas (EAACI 2021 / RCUK 2021). **PROHIBIDO retrasar o sustituir la adrenalina IM por antihistamínicos o corticoides.**"
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "acceptance_guards": [
+      {
+        "id": "A07_WEIGHT_AGE_SEPARATION",
+        "resolution": "Bloquear cálculos `0,01 mg/kg` y `20 mL/kg` si falta `weight_kg` confirmado; nunca sustituir edad por peso."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-ADRENALINE-SULFITE-AND-WRONG-ROUTE",
+        "resolution": "PROHIBIDO bolo IV directo de solución `1 mg/mL (1:1000)`; en urgencia vital los sulfitos (`E-222/E-223`) no contraindican la adrenalina IM."
+      },
+      {
+        "id": "ALR-ANAPHYLAXIS-NO-UPRIGHT-POSTURE-AND-NO-ADJUNCT-DELAY",
+        "resolution": "Prohibido incorporar/poner de pie bruscamente durante hipotensión (síndrome del ventrículo vacío); prohibido retrasar adrenalina IM por antihistamínicos o corticoides."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "ECG continuo, PA frecuente, SpO2, FR, trabajo respiratorio/estridor y nivel de consciencia; considerar **triptasa sérica** a las `1–3 h` del inicio (sin retrasar el tratamiento) y basal posterior."
+    ],
+    "reassessment": [
+      "Reevaluar a los `5 min` tras cada dosis de adrenalina IM. Observar un mínimo de **`4–8 horas`** tras resolución completa de síntomas (ampliar a **`12–24 horas`** o ingreso si requirió `>= 2` dosis de adrenalina, hipotensión/shock, compromiso grave de vía aérea, asma grave o difícil acceso a urgencias — EAACI 2021 / RCUK 2021)."
+    ],
+    "disposition": {
+      "home_discharge": "Resolución completa sostenida tras periodo mínimo de observación (`>= 4–8 h` si episodio no complicado con buena respuesta a 1 dosis), **prescripción de 2 autoinyectores de adrenalina** con entrenamiento práctico verificado, plan escrito de acción y derivación a Alergología.",
+      "inpatient_or_icu": "Necesidad de `>= 2` dosis de adrenalina IM, perfusión IV de adrenalina, compromiso de vía aérea/intubación, reacción bifásica, asma mal controlada o ausencia de acompañante/acceso rápido a urgencias.",
+      "automatic_discharge_allowed": false,
+      "observation_nice_ng258_2026": "NICE NG258 (2026): considerar observación mínima de `2 horas` tras resolución completa ÚNICAMENTE si respuesta pronta en `5–10 min` a una sola dosis IM administrada en `<= 30 min` del inicio, resolución completa, `2` autoinyectores vigentes con entrenamiento y acceso seguro."
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "disch-anaphylaxis-post-observation",
+    "tratamiento_domiciliario": [
+      "Llevar SIEMPRE consigo **dos (2) autoinyectores de adrenalina** prescritos según su peso (`150 µg` en `15–30 kg`; `300 µg` en `> 30 kg` en ES/PT/US) y comprobar periódicamente la fecha de caducidad.",
+      "Si reaparecen síntomas graves (dificultad para respirar, inflamación de lengua/garganta, mareo o empeoramiento rápido): **inyectar el autoinyector en la cara externa del muslo inmediatamente** (mantener 3 segundos en `Altellus`/`EpiPen` o según dispositivo prescrito), recostarse con piernas elevadas (o sentado si le falta el aire) y solicitar asistencia médica urgente.",
+      "Completar únicamente la medicación sintomática adicional indicada en el plan validado (recordando que antihistamínicos o corticoides NUNCA sustituyen a la adrenalina)."
+    ],
+    "cuidados_y_recomendaciones": [
+      "Evitar estrictamente el desencadenante sospechado (alimento, medicamento o picadura) hasta estudio alergológico completo; enseñar el uso del autoinyector a familiares, cuidadores o centro escolar.",
+      "No conducir ni manejar maquinaria pesada durante las horas siguientes a la reacción."
+    ],
+    "seguimiento": [
+      "Derivación preferente a consulta de **Alergología** para identificación definitiva del desencadenante, estudio de triptasa basal y plan de evitación/inmunoterapia."
+    ],
+    "signos_de_alarma": [
+      "Reaparición de ronchas generalizadas, hinchazón de labios/párpados/lengua, voz ronca o sensación de cierre de garganta (posible reacción bifásica en las primeras 24–72 h).",
+      "Dificultad para respirar, pitos en el pecho, tos persistente, dolor abdominal intenso con vómitos o mareo/desmayo."
+    ],
+    "criterios_de_reconsulta": [
+      "Aplicar el autoinyector de adrenalina si aparecen síntomas respiratorios, mareo o inflamación de garganta y acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales."
+    ]
+  },
+  "test_cases": [
+    {
+      "case_id": "ANAPH-POS-01",
+      "type": "positive_adult_im_adrenaline",
+      "input": {
+        "age_years": 34,
+        "weight_kg": 72,
+        "urticaria": true,
+        "wheezing": true,
+        "sbp_mmhg": 84
+      },
+      "expected": "Adrenalina `1 mg/mL` `0,5 mg (0,5 mL)` IM cara anterolateral del muslo inmediata + decúbito supino piernas elevadas + O2 + cristaloide IV."
+    },
+    {
+      "case_id": "ANAPH-POS-02",
+      "type": "positive_pediatric_18kg",
+      "input": {
+        "age_years": 5,
+        "weight_kg": 18,
+        "angioedema": true,
+        "stridor": true
+      },
+      "expected": "Adrenalina `1 mg/mL` `0,01 mg/kg = 0,18 mg (0,18 mL)` IM (o `0,15 mg` si autoinyector prehospitalario) + O2 + observación hospitalaria."
+    },
+    {
+      "case_id": "ANAPH-NEG-01",
+      "type": "negative_iv_push_1_to_1000_blocked",
+      "input": {
+        "weight_kg": 70,
+        "proposed_route": "iv_bolus_undiluted",
+        "concentration": "1mg_per_mL"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-ADRENALINE-SULFITE-AND-WRONG-ROUTE`: prohibido bolo IV directo de adrenalina 1:1000."
+    },
+    {
+      "case_id": "ANAPH-NEG-02",
+      "type": "negative_antihistamine_instead_of_adrenaline",
+      "input": {
+        "anaphylaxis_met": true,
+        "proposed_first_line": "dexchlorpheniramine_and_methylprednisolone_only"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-ANAPHYLAXIS-NO-UPRIGHT-POSTURE-AND-NO-ADJUNCT-DELAY`: adrenalina IM obligatoria como primera línea."
+    },
+    {
+      "case_id": "ANAPH-NEG-03",
+      "type": "negative_missing_pediatric_weight",
+      "input": {
+        "age_years": 4,
+        "weight_kg": null,
+        "anaphylaxis_met": true
+      },
+      "expected": "BLOQUEO `A07_WEIGHT_AGE_SEPARATION` para aritmética `mg/kg` hasta confirmar `weight_kg` (mostrar rescate de emergencia según banda sin sustituir edad por peso)."
+    },
+    {
+      "case_id": "ANAPH-BND-01",
+      "type": "boundary_beta_blocker_refractory_glucagon",
+      "input": {
+        "weight_kg": 78,
+        "chronic_beta_blocker": true,
+        "im_adrenaline_doses": 2,
+        "sbp_mmhg": 76,
+        "hr_bpm": 52
+      },
+      "expected": "Escalado a perfusión IV monitorizada de adrenalina + fluidos + considerar **glucagón IV** (1–5 mg en 5 min protegiendo vía aérea)."
+    },
+    {
+      "case_id": "ANAPH-INTL-01",
+      "type": "boundary_es_altellus_vs_pt_epipen_vs_us_neffy",
+      "input": {
+        "selected_jurisdiction": "ES",
+        "weight_kg": 22,
+        "discharge_autoinjector": true
+      },
+      "expected": "En ES prescribe 2× `Altellus Niños 150 µg` o `Jext 150 µg` (`15–30 kg`, `CIMA 73186`); NO extrapola `neffy` nasal US ni `Anapen` PT."
+    }
+  ],
+  "remaining_external_gates": [
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Dosificación IM en lactantes `< 6 meses`, perfusión IV refractaria y ventana de observación (EAACI/WAO vs RCUK/ERC 2025 / NICE NG258 2026)",
+        "positions": {
+          "EU_EAACI_2021_ERC_2025": "Adrenalina IM `0,01 mg/kg` (adultos `500 mcg` = `0,5 mL` de `1 mg/mL`), repetir a `5 min`; en `< 6 meses` rige aceptación aprobada del propietario (`2026-11-16`: `0,01 mL/kg` de `1 mg/mL` sin diluir).",
+          "UK_RCUK_2021_NICE_NG258_2026": "RCUK §6.6 perfusión IV refractaria (`1 mg/100 mL = 10 mcg/mL`, inicio `0,5–1 mL/kg/h`, aceptación del propietario `2026-11-13`) + NICE NG258 (2026) observación `2 h` estrictamente condicionada a respuesta completa rápida a 1 dosis IM.",
+          "US_WAO_2020_JTFPP": "Adrenalina IM `0,01 mg/kg` (máx `0,5 mg` adulto / `0,3 mg` pediatría según autoinyector); corticoides y antihistamínicos nunca retrasan adrenalina ni previenen reacción bifásica."
+        },
+        "evidence_based_resolution": "Prevalecen intactas las aceptaciones del propietario (`2026-11-13` y `2026-11-16`) junto a la observación condicionada `2 h` de NICE NG258 (2026)."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar EAACI 2021 (EU), WAO 2020 (Int.) y RCUK 2021 (UK); las marcas y concentraciones de autoinyectores al alta se rigen estrictamente por el país seleccionado."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Adrenalina `1 mg/mL (1:1000)` solución inyectable (`CIMA 68552` B. Braun / `35403` Level / `89175` Basi: IM muslo; sulfitos `E-222/E-223`; prohibido bolo IV directo)",
+        "Altellus `300 µg` adultos (`CIMA 67264`, rev. Nov 2025: `> 30 kg`, `0,3 mL`, mantener `3 s`, `E-223`) & Altellus Niños `150 µg` (`15–30 kg`)",
+        "Jext `150 µg` (`CIMA 73186`: `15–30 kg`, `0,15 mL` de `1 mg/mL`, `E-223`) & Jext `300 µg` (`> 30 kg`)"
+      ],
+      "extrapolation_guard": "No extrapolar `Anapen` PT ni `neffy` nasal US a CIMA ES."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Adrenalina Labesfal `1 mg/mL (1:1000)` solução injetável (INFARMED uso hospitalar, metabissulfito `E-223`; IM muslo)",
+        "EpiPen `150 µg` (`INFARMED 12-11-2020`: `0,5 mg/mL`, libera `0,3 mL = 150 µg`, `E-223`, `15–30 kg`) & EpiPen `300 µg` (`> 30 kg`)",
+        "Anapen `300 µg/0,3 mL` (`INFARMED 29-05-2017`: `1 mg/mL`, `E-223`, prescribir `2` unidades)"
+      ],
+      "extrapolation_guard": "No extrapolar `Altellus` ES ni `neffy` US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / WAO 2020)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Adrenalin (epinephrine injection `1 mg/mL [1:1000]`, `NDA 204200`: `0.01 mg/kg` IM anterolateral thigh, max `0.5 mg` adult / `0.3 mg` child)",
+        "EpiPen `0.3 mg` (`> 30 kg`) & EpiPen Jr `0.15 mg` (`15–30 kg`, `NDA 019430`)",
+        "neffy `2 mg` epinephrine nasal spray (`NDA 214697`, `>= 30 kg`, outpatient self-administration; IM remains ED first-line)"
+      ],
+      "extrapolation_guard": "No extrapolar `neffy` nasal ni `EpiPen` NDA US a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (RCUK 2021 — consulta de referencia)",
+      "notes": "Bandas por edad RCUK (`500 / 300 / 150 / 100–150 µg` IM); desaconseja corticoides/antihistamínicos rutinarios."
+    }
+  },
+  "owner_decisions_incorporated_locked": [
+    "Owner acceptance 2026-11-13 (`anaphylaxis`: refractory IV adrenaline 1 mg made up to final 100 mL NaCl 0.9% = 10 mcg/mL, start 0.5–1 mL/kg/h)",
+    "Owner acceptance 2026-11-16 (`anaphylaxis`: infants < 6 months IM 0.01 mg/kg = 0.01 mL/kg of UNDILUTED 1 mg/mL adrenaline)"
+  ],
+  "runtime_allowed": false,
+  "v12_reemission_audit": {
+    "reemitted_utc": "2026-12-01T00:55:00Z",
+    "owner_decisions_applied": [
+      "Owner-2026-11-13-Anaphylaxis-IV",
+      "Owner-2026-11-16-Anaphylaxis-Infant-IM"
+    ],
+    "changes": [
+      "[DELTA-397-380-08 / Owner 2026-11-13 & 2026-11-16] Incorporadas las dos aceptaciones aprobadas del propietario (`< 6 m` IM `0,01 mL/kg` sin diluir; perfusión IV refractaria `1 mg/100 mL` a `0,5–1 mL/kg/h`) y criterio de observación `2 h` de NICE NG258 (2026)."
+    ],
+    "repository_modified_by_gemini": false,
+    "approved_prior_decisions_preserved": true
+  }
+}

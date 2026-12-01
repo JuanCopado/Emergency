@@ -11,10 +11,10 @@
   "profiles": [
     {
       "profile_id": "tx-hypertensive-emergency-and-aortic-dissection-adult",
-      "file": "profile_admission_ready_tx_hypertensive_emergency_and_aortic_dissection_adult_v2.json",
-      "sha256": "9e87fd3866cc0f5a2ce663fbcc5a9ef266b3dc091fa3bc9591de0bbc16d78fbd",
-      "bytes": 17418,
-      "profile_version_declared": "v2",
+      "file": "profile_admission_ready_tx_hypertensive_emergency_and_aortic_dissection_adult_v3.json",
+      "sha256": "2a8e7ca63147941658c7d7eb38a0261264cb1a5dd9b432e474028d32a028068e",
+      "bytes": 19751,
+      "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -24,7 +24,8 @@
         "cockcroft-gault",
         "map",
         "news2"
-      ]
+      ],
+      "gemini_v12_reissue": true
     },
     {
       "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
@@ -47,9 +48,9 @@
     },
     {
       "profile_id": "tx-thyroid-storm-and-myxedema-coma-adult",
-      "file": "profile_admission_ready_tx_thyroid_storm_and_myxedema_coma_adult_v3_claude.json",
-      "sha256": "bc48484398348c7e0d691ca27bfb04f6e9ebb67be5c1b4bbcb83209df590875b",
-      "bytes": 22388,
+      "file": "profile_admission_ready_tx_thyroid_storm_and_myxedema_coma_adult_v3.json",
+      "sha256": "9f0270094aff5813f57dd95a30ec39736356841efcfce1c4b65affe48eb1f36e",
+      "bytes": 23298,
       "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -60,14 +61,14 @@
         "map",
         "news2"
       ],
-      "claude_code_revision": true
+      "gemini_v12_reissue": true
     },
     {
       "profile_id": "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis",
-      "file": "profile_admission_ready_tx_pediatric_bronchiolitis_and_febrile_infant_sepsis_v1.json",
-      "sha256": "33f8c3fb44db3d8aa6bdcccd9e91e6aebcb5a74e10c1d4d31036b154d84551ef",
-      "bytes": 18393,
-      "profile_version_declared": "v1",
+      "file": "profile_admission_ready_tx_pediatric_bronchiolitis_and_febrile_infant_sepsis_v2.json",
+      "sha256": "209072c9c7895bc3607d26efdc8e13e1be3559f7ddfd236d54155828c4951d14",
+      "bytes": 21881,
+      "profile_version_declared": "v2",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -77,7 +78,8 @@
         "bedside-schwartz",
         "mgkg-dose",
         "pews"
-      ]
+      ],
+      "gemini_v12_reissue": true
     }
   ]
 }

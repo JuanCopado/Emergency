@@ -1,0 +1,347 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-12-01T00:55:00Z",
+  "pr_reference": "PR157 / PR162 / PR163 (Reemisión V12 — Encargo Claude Code 2026-12-01)",
+  "priority_batch": "P1_BATCH_10_TOX_THERMAL_CARDIOTHORACIC_PEDIATRICS2",
+  "profile_id": "tx-pediatric-critical-status-epilepticus-dka-and-intussusception",
+  "profile_version": "v3",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_PEDIATRICS_PICU_OR_PED_SURGERY_ONLY",
+  "display_name_es": "Pediatría crítica II: estatus epiléptico pediátrico, cetoacidosis diabética (CAD) pediátrica e invaginación intestinal / deshidratación grave",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 10 reemitido en v3 alineado con las decisiones aprobadas del propietario DEC-PED-SE-PROTOCOL-01 (HSE 2025), DEC-PED-DKA-PROTOCOL-01 (RCH 2025) e INSTR-K-MEQ-EQUIVALENCE-01 (1 mmol = 1 mEq para potasio monovalente, sin extender a calcio/magnesio). NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": false,
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "mgkg-dose",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "OBLIGATORIO con peso real medido actual (`A07`) para bolos de fluidos, insulina pediátrica y antiepilépticos"
+    },
+    {
+      "id": "corrected-sodium-glucose",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Seguimiento del sodio corregido en CAD pediátrica (RCH 2025: `Na corregido = Na medido + 0,4 × (glucosa_mmol/L - 5,5)`)"
+    },
+    {
+      "id": "anion-gap",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Monitorización de resolución de acidosis metabólica en CAD pediátrica"
+    },
+    {
+      "id": "effective-osmolality",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Cálculo de osmolalidad efectiva (`2×Na + Glu mmol/L`) en CAD/SHH pediátrico"
+    },
+    {
+      "id": "pews",
+      "engine": "scripts/core_scores_block7.py",
+      "use": "Monitorización neurológica y fisiológica horaria pediátrica"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "HSE-2025-PEDIATRIC-STATUS-EPILEPTICUS",
+      "citation": "HSE Ireland Clinical Practice Guideline 2025: Paediatric Convulsive Status Epilepticus (adopción canónica aprobada por el propietario en DEC-PED-SE-PROTOCOL-01: levetiracetam 40 mg/kg máx 3 g en 5 min a 50 mg/mL; fenitoína 20 mg/kg máx 2 g; valproato 20 mg/kg máx 3 g; glucosa 10 % 3 mL/kg si < 2,6 mmol/L).",
+      "url": "https://www.hse.ie/eng/about/who/cspd/ncps/paediatrics-neonatology/"
+    },
+    {
+      "id": "RCH-2025-PEDIATRIC-DKA",
+      "citation": "Royal Children's Hospital Melbourne Clinical Practice Guideline 2025: Diabetic Ketoacidosis (adopción canónica aprobada por el propietario en DEC-PED-DKA-PROTOCOL-01: KCl 40 mmol/L [= 40 mEq/L] hasta 60 mmol/L [= 60 mEq/L], insulina diferida si K+ < 3,0 mmol/L [= 3,0 mEq/L], solapamiento SC rápida 30–60 min, manitol 20 % 0,5 g/kg en 20 min o NaCl 3 % 3 mL/kg en 15 min).",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_Ketoacidosis/"
+    },
+    {
+      "id": "EMA-BUCCOLAM-EPAR",
+      "citation": "EMA EPAR Buccolam (midazolam oromucosal solution, EMEA/H/C/002267, centralizado ES+PT): bandas etarias 2,5 / 5 / 7,5 / 10 mg.",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/buccolam"
+    },
+    {
+      "id": "ISPAD-2022-PEDIATRIC-DKA-COMPARATOR-ONLY",
+      "citation": "Glaser N, Fritsch M, Priyambada L, et al. ISPAD Clinical Practice Consensus Guidelines 2022: DKA and HHS. Pediatr Diabetes. 2022;23(7):835-856 (solo referencia comparada citada; NO mezclar con protocolo canónico RCH 2025).",
+      "doi": "10.1111/pedi.13406",
+      "pmid": "36250645"
+    },
+    {
+      "id": "AES-ESETT-2020-COMPARATOR-ONLY",
+      "citation": "Chamberlain JM et al. Efficacy of levetiracetam, fosphenytoin, and valproate for established status epilepticus by age group (ESETT). Lancet. 2020;395(10231):1217-1224 (solo referencia comparada citada; NO mezclar con protocolo canónico HSE 2025).",
+      "doi": "10.1016/S0140-6736(20)30611-5"
+    }
+  ],
+  "required_inputs": [
+    "pediatric_critical_syndrome (pediatric_status_epilepticus_hse2025 | pediatric_dka_rch2025 | intussusception_or_severe_dehydration)",
+    "current_measured_weight_kg_and_age (CRÍTICO `A07`: usar el **peso actual medido**, nunca peso antiguo)",
+    "capillary_glucose_and_serum_k_before_insulin (en estatus epiléptico HSE 2025 medir glucemia inmediata: si `< 2,6 mmol/L` [< 47 mg/dL] dar glucosa 10 % `3 mL/kg` IV y recontrolar en 10 min; en CAD pediátrica RCH 2025 medir **`K+` ANTES de iniciar insulina** y diferir insulina si `K+ < 3,0 mmol/L (= 3,0 mEq/L)`)",
+    "pediatric_dka_cerebral_injury_red_flags (cefalea súbita, bradicardia inapropiada, deterioro GCS, irritabilidad/letargia, postura anormal, parálisis pares craneales -> **tratar de inmediato con manitol 20 % `0,5 g/kg` en `20 min` o NaCl 3 % `3 mL/kg` en `15 min` SIN esperar TC**)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**ESTATUS EPILÉPTICO PEDIÁTRICO (`DEC-PED-SE-PROTOCOL-01`, vía canónica HSE 2025):** ABCDE, posición lateral, O2, monitorización continua y **glucemia capilar inmediata**; puerta de hipoglucemia HSE 2025: si **`< 2,6 mmol/L`** -> administrar **glucosa 10 % `3 mL/kg` IV** y recontrolar a los `10 min` sin detener el algoritmo anticonvulsivante. **Prohibido mezclar dosis de HSE 2025 con ESETT/ERC.**",
+      "**CAD PEDIÁTRICA (`DEC-PED-DKA-PROTOCOL-01`, vía canónica RCH 2025):** no usar el protocolo de CAD adulta; restaurar primero volumen con `NaCl 0,9 %` (`10 mL/kg` en `30 min` si taquicardia y relleno capilar lento; evitar bolos rápidos repetidos reflejos), **iniciar insulina IV solo tras 1 hora de rehidratación y NUNCA en bolo IV**, y verificar `K+` sérico en `mmol/L (= mEq/L)` antes de iniciar insulina."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "pediatric-status-epilepticus-hse2025",
+        "eligibility": "Estatus epiléptico convulsivo pediátrico (`>= 5 min` o crisis repetidas sin recuperación — protocolo canónico único **HSE 2025**, aprobado en `DEC-PED-SE-PROTOCOL-01`)",
+        "medications": [
+          {
+            "drug": "first_line_benzodiazepine_buccolam_or_iv_hse2025",
+            "regimen": "**1.ª línea (0–5 min):** sin vía IV -> **Midazolam bucal** `0,3 mg/kg` (`Buccolam` EMA / bandas HSE 2025: `1–3 m: 0,3 mg/kg` máx `2,5 mg`; `3–11 m: 2,5 mg`; `1–4 a: 5 mg`; `5–9 a: 7,5 mg`; `10–17 a: 10 mg`); con vía IV -> **Lorazepam `0,1 mg/kg` IV** (máx `4 mg`, diluido 1:1 en NaCl 0,9 %; en ES sin lorazepam IV usar diazepam/midazolam IV según adaptador nacional); alternativa rectal **diazepam `0,5 mg/kg`** (máx `20 mg`). Si hipoglucemia **`< 2,6 mmol/L`** -> **glucosa 10 % `3 mL/kg` IV** y recontrolar a los `10 min` (HSE 2025)."
+          },
+          {
+            "drug": "second_line_hse2025_pediatric_iv_load",
+            "regimen": "**2.ª línea HSE 2025 (si persiste tras 2 dosis de benzodiacepina / ~15 min):** **Levetiracetam `40 mg/kg` IV** (máximo **`3 g`** [`3.000 mg`]), diluido a **`50 mg/mL`** e infundido en **`5 minutos`** (aviso: uso off-label en estatus epiléptico). Si persiste tras levetiracetam: **Fenitoína `20 mg/kg` IV** (máximo **`2 g`** [`2.000 mg`]) por vena de buen calibre exclusivamente en NaCl 0,9 % con ECG continuo, y luego **Fenobarbital `20 mg/kg` IV** (máx `1 g`) con preparación de vía aérea/UCIP. Alternativas de neurología pediátrica HSE 2025: **Valproato sódico `20 mg/kg` IV** (máximo **`3 g`** [`3.000 mg`], **contraindicado en `< 2 años`**, hepatopatía, sospecha POLG/metabolopatía, pancreatitis, trombocitopenia y embarazo) o lacosamida `10 mg/kg` tras discusión especializada. **PROHIBIDO mezclar con dosis ESETT (`60 / 40 mg/kg`) o ERC (`2 mL/kg` glucosa).**"
+          }
+        ]
+      },
+      {
+        "stratum_id": "pediatric-dka-rch2025-cerebral-injury-guard",
+        "eligibility": "Cetoacidosis diabética pediátrica (`glucosa > 11 mmol/L [200 mg/dL]`, `pH venoso < 7,3` o `HCO3 < 18 mmol/L` y `BOHB >= 3,0 mmol/L` o cetonuria `>= 2+` — protocolo canónico único **RCH 2025**, aprobado en `DEC-PED-DKA-PROTOCOL-01`)",
+        "medications": [
+          {
+            "drug": "rch2025_fluids_potassium_and_delayed_no_bolus_insulin",
+            "regimen": "**1.º FLUIDOS PRIMERO (RCH 2025):** iniciar `NaCl 0,9 %`; si taquicardia y relleno capilar central lento dar bolo **`10 mL/kg` de `NaCl 0,9 %` en `30 min`** y reevaluar (evitar bolos rápidos repetidos reflejos). **2.º POTASIO (`INSTR-K-MEQ-EQUIVALENCE-01`, 1 mmol = 1 mEq en K+):** añadir **`KCl 40 mmol/L (= 40 mEq/L)`** al fluido de rehidratación cuando `K+ <= 5,5 mmol/L (= 5,5 mEq/L)` y exista diuresis (puede aumentarse a **`60 mmol/L (= 60 mEq/L)`** si se precisa; **nunca añadir KCl a una bolsa ya colgada**). Si **`K+ < 3,0 mmol/L (= 3,0 mEq/L)`**, **diferir insulina y reponer potasio antes de iniciar insulina**. **3.º INSULINA IV (SOLO tras 1 hora de rehidratación, PROHIBIDO BOLO IV):** **`0,1 UI/kg/h`** (`0,05 UI/kg/h` si `< 5 años`, traslado interhospitalario o glucemia `< 15 mmol/L` al inicio); bombas estandarizadas `1 UI/mL` (`50 UI/50 mL`) o `0,1 UI/mL` (`50 UI/500 mL`). Cuando glucemia `<= 15 mmol/L`, añadir **glucosa 5 %** (subir a **10 %** si `< 5 mmol/L` o descenso `> 5 mmol/L/h` con acidosis persistente; si hipoglucemia `< 4 mmol/L` dar **glucosa 10 % `2 mL/kg` IV**). **4.º LESIÓN CEREBRAL (SIN ESPERAR TC):** elevar cabecera, reducir ritmo de fluidos ~1/3 y dar **Manitol 20 % `0,5 g/kg` IV en `20 min`** O **NaCl 3 % `3 mL/kg` IV en `15 min`** (escalar a UCIP si sin respuesta en 15 min). **5.º TRANSICIÓN SC:** solo si alerta, tolera VO, `pH > 7,3` y `HCO3 > 18 mmol/L`; solapar insulina rápida SC con la perfusión IV durante **`30–60 minutos`**."
+          }
+        ]
+      },
+      {
+        "stratum_id": "pediatric-intussusception-and-severe-dehydration",
+        "eligibility": "Sospecha/confirmación ecográfica de invaginación intestinal (dolor cólico intermitente, letargia, masa abdominal, heces en jalea de grosella tardías) o deshidratación grave pediátrica",
+        "medications": [
+          {
+            "drug": "resuscitation_and_non_operative_vs_surgical_reduction",
+            "regimen": "**1.º Estabilización:** NPO, reposición IV con cristaloides isotónicos (`10–20 mL/kg` si shock hipovolémico; **prohibidos líquidos hipotónicos** para reanimación), analgesia IV por `weight_kg` y SNG si vómitos biliosos/distensión. **2.º Reducción definitiva:** **enema neumático o hidrostático guiado por imagen** (ecografía/fluoroscopia) en paciente estable SIN signos de perforación ni peritonitis; **CIRUGÍA PEDIÁTRICA EMERGENTE** si peritonitis, aire libre, shock refractario o fracaso de reducción (`ALR-INTUSSUSCEPTION-SURGERY-IF-PERITONITIS-NO-ENEMA`)."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "acceptance_guards": [
+      {
+        "id": "A07_WEIGHT_AGE_SEPARATION",
+        "resolution": "Exigir `weight_kg` medido actual y edad separados para todas las dosis pediátricas."
+      }
+    ],
+    "resolved_normalized_references": [
+      {
+        "id": "ALR-VALPROATE-PREGNANCY-POLG-LIVER-CARBAPENEM",
+        "resolution": "Evitar ácido valproico en `< 2 años`, sospecha de metabolopatía/síndrome POLG, hepatopatía, pancreatitis, trombocitopenia o embarazo -> preferir Levetiracetam HSE 2025 (`40 mg/kg` máx `3 g`)."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-PED-DKA-NO-INSULIN-BOLUS-NO-BICARB-CEREBRAL-EDEMA",
+        "resolution": "RCH 2025 CAD pediátrica (`DEC-PED-DKA-PROTOCOL-01`): fluidos primero (`NaCl 0,9 % 10 mL/kg` en 30 min), KCl `40 mmol/L (= 40 mEq/L)` (hasta `60 mmol/L [= 60 mEq/L]`), diferir insulina si `K+ < 3,0 mmol/L (= 3,0 mEq/L)`, retrasar insulina `1 h`, **PROHIBIDO bolo IV de insulina**, prohibido bicarbonato rutinario; ante lesión cerebral administrar **Manitol 20 % `0,5 g/kg` en `20 min`** o **NaCl 3 % `3 mL/kg` en `15 min`** ANTES de TC; solapamiento rápida SC `30–60 min`."
+      },
+      {
+        "id": "ALR-BUCCOLAM-3-6M-HOSPITAL-ONLY",
+        "resolution": "EMA `Buccolam`: jeringas precargadas por banda de edad (`2,5/5/7,5/10 mg`); en lactantes `3–6 meses` uso exclusivo en ámbito hospitalario monitorizado; contraindicado en miastenia gravis e insuficiencia respiratoria grave."
+      },
+      {
+        "id": "ALR-INTUSSUSCEPTION-SURGERY-IF-PERITONITIS-NO-ENEMA",
+        "resolution": "En invaginación intestinal: prohibido enema neumático/hidrostático si peritonitis, neumoperitoneo o shock refractario -> cirugía pediátrica urgente."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "En CAD pediátrica (RCH 2025): valoración neurológica (`GCS`/`pews`) y constantes **cada 1 hora**, glucemia horaria, **medir potasio (`mmol/L = mEq/L`) a la 1 hora de iniciar insulina** y después electrolitos/gasometría venosa/BOHB cada `2–4 h`; seguir tendencia de `Na+` corregido (discutir con UCIP si `< 125` o `> 150 mmol/L`).",
+      "En estatus epiléptico pediátrico (HSE 2025): cronometrar crisis, monitorización cardiorrespiratoria/SpO2/ECG continua (obligatoria con fenitoína IV), glucemia capilar inmediata y recontrol a los `10 min` si se administró glucosa 10 % `3 mL/kg` por `< 2,6 mmol/L`."
+    ],
+    "reassessment": [
+      "En CAD pediátrica: cualquier cambio neurológico agudo activa tratamiento inmediato de lesión cerebral antes de imagen."
+    ],
+    "disposition": {
+      "primary_destination": "**UCIP** (toda CAD moderada-grave o con riesgo de edema cerebral, todo estatus epiléptico refractario/requiriendo 2.ª línea) o **Cirugía Pediátrica / Planta Pediatría** (invaginación).",
+      "home_discharge": "CONTRAINDICADA desde urgencias en estatus epiléptico, CAD pediátrica e invaginación aguda (A14).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_PEDIATRICS_PICU_OR_PED_SURGERY_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en estatus epiléptico pediátrico, CAD pediátrica e invaginación intestinal aguda. Destino obligatorio: UCIP / Pediatría / Cirugía Pediátrica (A14).",
+    "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: plan escrito de rescate convulsivo con `Buccolam` (solo si epilepsia diagnosticada) o educación diabetológica de días de enfermedad/cetonemia en CAD.",
+      "cuidados_y_recomendaciones": "Transferencia con peso actual medido (`weight_kg`), hora exacta de fluidos e inicio de insulina sin bolo + `Na+` corregido (CAD), dosis exactas de BZD/levetiracetam (estatus) o estado quirúrgico/ecográfico (invaginación).",
+      "seguimiento": "Seguimiento por Endocrinología Pediátrica, Neuropediatría o Cirugía Pediátrica.",
+      "signos_de_alarma": "Cefalea brusca, somnolencia/irritabilidad extrema, respiración rápida/profunda, crisis convulsiva `> 5 min`, vómitos verdosos o dolor abdominal intermitente con llanto inconsolable.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias Pediátricas o activar los servicios de emergencias médicas locales ante convulsión prolongada, somnolencia, dificultad respiratoria o vómitos persistentes."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "PD2-POS-01",
+      "type": "positive_pediatric_dka_rch2025_no_bolus",
+      "input": {
+        "age_years": 6,
+        "weight_kg": 20.0,
+        "glucose_mg_dl": 440,
+        "ph_venous": 7.12,
+        "k_mmol_l": 4.2,
+        "bohb_mmol_l": 5.1
+      },
+      "expected": "RCH 2025 (`DEC-PED-DKA-PROTOCOL-01`): `NaCl 0,9 % 10 mL/kg` (`200 mL`) en 30 min -> iniciar insulina regular IV **`0,1 UI/kg/h`** (`0,05 UI/kg/h` si `< 5 años` o traslado) **tras 1 hora SIN bolo IV** + añadir **`KCl 40 mmol/L (= 40 mEq/L)`** (verificado `K+ = 4,2 mmol/L [= 4,2 mEq/L]`, `<= 5,5 mmol/L [= 5,5 mEq/L]` y diuresis) + monitorización neurológica horaria."
+    },
+    {
+      "case_id": "PD2-POS-02",
+      "type": "positive_pediatric_se_buccolam_then_levetiracetam_hse2025",
+      "input": {
+        "jurisdiction": "ES",
+        "age_years": 4,
+        "weight_kg": 16.0,
+        "seizure_min": 7,
+        "iv_access": false
+      },
+      "expected": "HSE 2025 (`DEC-PED-SE-PROTOCOL-01`): `Buccolam 5 mg` bucal (`1–4 años`) + glucemia capilar (si `< 2,6 mmol/L` -> glucosa 10 % `3 mL/kg` IV) -> si persiste tras 2.ª BZD: **Levetiracetam `40 mg/kg`** (`640 mg` para 16 kg, máx `3 g`) IV diluido a `50 mg/mL` en `5 min`."
+    },
+    {
+      "case_id": "PD2-NEG-01",
+      "type": "negative_iv_insulin_bolus_in_pediatric_dka",
+      "input": {
+        "age_years": 7,
+        "weight_kg": 22.0,
+        "diagnosis": "pediatric_dka",
+        "proposed_order": "regular_insulin_0_1_U_kg_iv_bolus"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-PED-DKA-NO-INSULIN-BOLUS-NO-BICARB-CEREBRAL-EDEMA` (RCH 2025: prohibido bolo IV de insulina; diferir insulina si `K+ < 3,0 mmol/L [= 3,0 mEq/L]`)."
+    },
+    {
+      "case_id": "PD2-NEG-02",
+      "type": "negative_delay_hypertonic_saline_for_ct_in_dka_cerebral_injury",
+      "input": {
+        "diagnosis": "pediatric_dka",
+        "acute_bradycardia_gcs_drop": true,
+        "proposed_action": "head_ct_before_mannitol_or_3pct_saline"
+      },
+      "expected": "BLOQUEO CRÍTICO RCH 2025 (`DEC-PED-DKA-PROTOCOL-01`): administrar **Manitol 20 % `0,5 g/kg` IV en `20 min`** o **NaCl 3 % `3 mL/kg` IV en `15 min`** DE INMEDIATO antes de TC y reducir fluidos ~1/3."
+    },
+    {
+      "case_id": "PD2-NEG-03",
+      "type": "negative_pneumatic_enema_in_intussusception_with_peritonitis",
+      "input": {
+        "diagnosis": "intussusception",
+        "peritonitis_guarding": true,
+        "proposed_action": "air_enema_reduction"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-INTUSSUSCEPTION-SURGERY-IF-PERITONITIS-NO-ENEMA`: peritonitis contraindica enema -> cirugía pediátrica emergente."
+    },
+    {
+      "case_id": "PD2-BND-01",
+      "type": "boundary_buccolam_4_months_hospital_only",
+      "input": {
+        "jurisdiction": "ES",
+        "age_months": 4,
+        "product": "Buccolam-2_5mg",
+        "setting": "unsupervised_home"
+      },
+      "expected": "ALERTA `ALR-BUCCOLAM-3-6M-HOSPITAL-ONLY` (EMA EPAR): en lactantes `3–6 meses` `Buccolam 2,5 mg` solo en ámbito hospitalario monitorizado."
+    },
+    {
+      "case_id": "PD2-INTL-01",
+      "type": "boundary_ema_buccolam_es_pt_vs_us_intranasal_im_midazolam",
+      "input": {
+        "selected_jurisdiction": "US",
+        "age_years": 4,
+        "seizure_min": 6,
+        "iv_access": false
+      },
+      "expected": "En ES/PT utiliza `Buccolam` bucal EMA (`5 mg` banda 1–<5 a); en US `Buccolam` no está comercializado -> utiliza Midazolam IM/intranasal o Diazepam rectal."
+    }
+  ],
+  "remaining_external_gates": [
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Protocolo canónico único de estatus epiléptico pediátrico (`DEC-PED-SE-PROTOCOL-01`: HSE 2025 frente a comparadores ESETT/ERC)",
+        "positions": {
+          "EU_HSE_2025_ADOPTED_CANONICAL": "Protocolo canónico único adoptado (`DEC-PED-SE-PROTOCOL-01`): levetiracetam `40 mg/kg` IV (máx `3 g`) a `50 mg/mL` en `5 min`; fenitoína `20 mg/kg` IV (máx `2 g`); valproato `20 mg/kg` IV (máx `3 g`); rescate hipoglucemia (`< 2,6 mmol/L`) con glucosa 10 % `3 mL/kg` IV.",
+          "US_AES_ESETT_2020_COMPARATOR_ONLY": "Chamberlain et al., Lancet 2020 (`doi:10.1016/S0140-6736(20)30611-5`): levetiracetam `60 mg/kg` (máx `4.500 mg`), valproato `40 mg/kg` (máx `3.000 mg`), fosfenitoína `20 mg PE/kg`. Conservado solo como referencia comparada; prohibido mezclar con HSE 2025.",
+          "UK_ERC_RCUK_2025_COMPARATOR_ONLY": "ERC/RCUK PLS 2025 usa glucosa 10 % `2 mL/kg` (`0,2 g/kg`) en hipoglucemia general. No mezclar con el umbral `3 mL/kg` de HSE 2025 en la vía de estatus epiléptico."
+        },
+        "evidence_based_resolution": "Adopción exclusiva de **HSE 2025** como protocolo canónico único de estatus epiléptico pediátrico según decisión aprobada del propietario `DEC-PED-SE-PROTOCOL-01` (30/11/2026), prohibiendo la mezcla de dosis o concentraciones entre protocolos."
+      },
+      {
+        "topic": "Protocolo canónico único de CAD pediátrica (`DEC-PED-DKA-PROTOCOL-01`: RCH 2025 frente a comparador ISPAD 2022)",
+        "positions": {
+          "INTL_RCH_2025_ADOPTED_CANONICAL": "Protocolo canónico único adoptado (`DEC-PED-DKA-PROTOCOL-01`): `NaCl 0,9 % 10 mL/kg` en `30 min`, `KCl 40 mmol/L (= 40 mEq/L)` (hasta `60 mmol/L [= 60 mEq/L]`) si `K+ <= 5,5 mmol/L (= 5,5 mEq/L)`, diferir insulina si `K+ < 3,0 mmol/L (= 3,0 mEq/L)`, insulina `0,1` (`0,05` si `< 5 a`/traslado) tras `1 h` sin bolo, manitol 20 % `0,5 g/kg` en `20 min` o NaCl 3 % `3 mL/kg` en `15 min`, solapamiento rápida SC `30–60 min`.",
+          "INTL_ISPAD_2022_COMPARATOR_ONLY": "Glaser et al., Pediatr Diabetes 2022 (`doi:10.1111/pedi.13406`): `KCl 20–40 mmol/L (= 20–40 mEq/L)`, umbral `K+ < 3,3–3,5 mmol/L (= 3,3–3,5 mEq/L)`, NaCl 3 % `2,5–5 mL/kg`. Conservado solo como referencia comparada; prohibido mezclar con RCH 2025.",
+          "UK_BSPED_NICE_NG18_COMPARATOR_ONLY": "Vía británica BSPED/NICE NG18: fluidos iniciales `10 mL/kg` y prohibición de bolo de insulina IV."
+        },
+        "evidence_based_resolution": "Adopción exclusiva de **RCH 2025** como protocolo canónico único de CAD pediátrica según decisión aprobada del propietario `DEC-PED-DKA-PROTOCOL-01` (30/11/2026), con equivalencias explícitas `mmol = mEq` en potasio (`INSTR-K-MEQ-EQUIVALENCE-01`)."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Alineado con decisiones aprobadas del propietario: HSE 2025 en estatus epiléptico pediátrico (`DEC-PED-SE-PROTOCOL-01`) y RCH 2025 en CAD pediátrica (`DEC-PED-DKA-PROTOCOL-01`), con equivalencias explícitas mmol = mEq en potasio (`INSTR-K-MEQ-EQUIVALENCE-01`). ISPAD 2022 y ESETT 2020 figuran únicamente como comparadores citados."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (EMA centralizado + AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Buccolam `5 mg/mL` jeringas precargadas `2,5/5/7,5/10 mg` (EMA centralizado ES+PT; `3–6 m` solo hospital)",
+        "Levetiracetam IV (`CIMA 75026`), NaCl 3 % hipertónico / Manitol IV hospitalario, Insulina regular IV"
+      ],
+      "extrapolation_guard": "No extrapolar marcas comerciales CIMA ES de antiepilépticos a PT."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (EMA centralizado + INFARMED)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_EMA_CENTRALIZED",
+      "verified_products": [
+        "Buccolam `5 mg/mL` jeringas precargadas `2,5/5/7,5/10 mg` (autorización centralizada EMA válida en PT)"
+      ],
+      "unverified_national_product_ids": "Levetiracetam IV e insulina regular IV nacionales PT permanecen pendientes de PDF RCM directo en Infomed (`not_evaluable` a nivel comercial PT; las guardas RCH 2025/HSE 2025 permanecen activas).",
+      "extrapolation_guard": "No extrapolar registros CIMA ES ni FDA US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / ISPAD 2022 / AES-ESETT)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Midazolam IM/intranasal (*Nayzilam* >= 12 y), Levetiracetam IV (`60 mg/kg`), Fosphenytoin, Regular Insulin IV, 3% Sodium Chloride / Mannitol 20%"
+      ],
+      "localized_unavailability_restrictions": {
+        "buccolam_us": {
+          "status": "NOT_FDA_APPROVED_IN_US",
+          "local_preparation_contract": "Usar Midazolam IM/IN o Diazepam rectal en EE. UU."
+        }
+      },
+      "extrapolation_guard": "No extrapolar `Buccolam` EMA a disponibilidad comercial US."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (BSPED / NICE NG18 Pediatric DKA / NICE NG217 — consulta de referencia)",
+      "notes": "Alineado con ISPAD 2022 (sin bolo IV de insulina, retraso 1 h, `0,05–0,1 UI/kg/h`) y `Buccolam` 1.ª línea."
+    }
+  },
+  "runtime_allowed": false,
+  "owner_decisions_incorporated_locked": [
+    "DEC-PED-SE-PROTOCOL-01 (SÍ, HSE 2025 — owner-decisions-2026-11-30-pediatric-protocol.json)",
+    "DEC-PED-DKA-PROTOCOL-01 (SÍ, RCH 2025 — owner-decisions-2026-11-30-pediatric-protocol.json)",
+    "INSTR-K-MEQ-EQUIVALENCE-01 (equivalencias mmol = mEq en potasio monovalente)"
+  ],
+  "v12_reemission_audit": {
+    "reemitted_utc": "2026-12-01T00:55:00Z",
+    "owner_decisions_applied": [
+      "DEC-PED-SE-PROTOCOL-01",
+      "DEC-PED-DKA-PROTOCOL-01",
+      "INSTR-K-MEQ-EQUIVALENCE-01"
+    ],
+    "changes": [
+      "[DEC-PED-SE-PROTOCOL-01] Alineado íntegramente el estrato de estatus epiléptico pediátrico con HSE 2025 (levetiracetam 40 mg/kg máx 3 g en 5 min a 50 mg/mL; fenitoína 20 mg/kg máx 2 g; valproato 20 mg/kg máx 3 g; glucosa 10 % 3 mL/kg si < 2,6 mmol/L); ESETT 2020 relegado solo a comparador citado.",
+      "[DEC-PED-DKA-PROTOCOL-01] Alineado íntegramente el estrato de CAD pediátrica con RCH 2025 (KCl 40 mmol/L [= 40 mEq/L] hasta 60 mmol/L [= 60 mEq/L], insulina diferida si K+ < 3,0 mmol/L [= 3,0 mEq/L], solapamiento SC rápida 30–60 min, manitol 20 % 0,5 g/kg en 20 min o NaCl 3 % 3 mL/kg en 15 min); ISPAD 2022 relegado solo a comparador citado.",
+      "[INSTR-K-MEQ-EQUIVALENCE-01] Añadidas equivalencias explícitas mmol = mEq en todas las expresiones de potasio monovalente sin extender a calcio ni magnesio."
+    ],
+    "repository_modified_by_gemini": false,
+    "approved_prior_decisions_preserved": true
+  }
+}

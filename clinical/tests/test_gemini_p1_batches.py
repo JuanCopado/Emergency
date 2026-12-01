@@ -67,7 +67,7 @@ class Batches(unittest.TestCase):
         # The human validation blocker never goes away by itself.
         self.assertTrue(all("INDEPENDENT_HUMAN_CLINICAL_VALIDATION" in r["material_blockers"] for r in ROWS.values()))
 
-    def test_owner_decisions_are_recorded_and_the_claude_code_revisions_apply_them(self):
+    def test_owner_decisions_are_recorded_and_the_current_profiles_apply_them(self):
         import hashlib
         for name, ids in (("owner-decisions-2026-11-30-pediatric-protocol.json", ["DEC-PED-SE-PROTOCOL-01", "DEC-PED-DKA-PROTOCOL-01"]),
                           ("owner-decisions-2026-12-01-thyroid-dka-potassium.json", ["DEC-V11-THYROID-STEROID-01", "DEC-ADULT-DKA-K-ESCALATION-01"])):
@@ -87,7 +87,18 @@ class Batches(unittest.TestCase):
             data = json.loads(path.read_text(encoding="utf-8"))
             self.assertIn("NOT a Gemini delivery", data["claude_code_revision"]["authored_by"])
             self.assertIs(data["runtime_allowed_in_pr152"], False)
-        # Every detector tied to these decisions is clear on the revised profiles (the detectors still fire on the Gemini v2 files).
+        # Registry v12 (Gemini) supersedes the Claude Code revisions as current candidate; both stay in the repository.
+        self.assertIn("Superseded", manifest["status_after_registry_v12"])
+        v12 = json.loads((ROOT / "references/closure-pack-20261130/MANIFEST_REEMITTED_PROFILES_V12_20261201.json").read_text(encoding="utf-8"))
+        self.assertIs(v12["runtime_allowed"], False)
+        self.assertEqual(len(v12["reemitted_profiles"]), 12)
+        for item in v12["reemitted_profiles"]:
+            raw = (ROOT.parent / item["new_repo_rel_path"]).read_bytes()
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), item["new_sha256"], item["new_repo_rel_path"])
+            self.assertEqual(len(raw), item["new_bytes"])
+        for rev in manifest["revisions"]:
+            self.assertTrue((ROOT / "references" / rev["dir"] / rev["superseded_by_gemini_v12_file"]).is_file())
+        # Every detector tied to these decisions is clear on the current profiles (the detectors still fire on the Gemini v2 files).
         for pid in ("tx-dka-hhs-adult", "tx-thyroid-storm-and-myxedema-coma-adult", "tx-status-epilepticus-adult-pediatric",
                     "tx-pediatric-critical-status-epilepticus-dka-and-intussusception"):
             self.assertEqual(ROWS[pid]["material_blockers"], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"], pid)

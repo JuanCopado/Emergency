@@ -1,0 +1,436 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-12-01T00:55:00Z",
+  "pr_reference": "PR157 / PR162 / PR163 (Reemisión V12 — Encargo Claude Code 2026-12-01)",
+  "priority_batch": "PRIORITY_2_ASTHMA_AND_COPD",
+  "profile_id": "tx-copd-exacerbation-adult",
+  "discharge_template_id": "disch-copd-exacerbation-adult",
+  "display_name_es": "Exacerbación aguda de EPOC (AEPOC) — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "self_review_disclosure": "Perfil estructurado y contrastado con fuentes primarias por Gemini; NO constituye validación clínica independiente humana ni activa runtime sin adjudicación.",
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "decaf",
+      "engine": "scripts/core_scores_block9_respiratory.py",
+      "use": "Pronóstico y disposición en AEPOC hospitalizada"
+    },
+    {
+      "id": "hacor",
+      "engine": "scripts/specialist_scores_block3.py",
+      "use": "Reevaluación temprana del riesgo de fracaso de VNI"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Vigilancia fisiológica (Escala 2 SpO2 88–92 % SOLO con autorización clínica explícita)"
+    },
+    {
+      "id": "mmrc",
+      "engine": "scripts/specialist_scores_block3.py",
+      "use": "Disnea basal"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Ajuste renal si antibiótico (p. ej. levofloxacino < 50 mL/min)"
+    },
+    {
+      "id": "qtc-fridericia",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Seguridad QT si macrólido/fluoroquinolona"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "GOLD-2026",
+      "citation": "Global Initiative for Chronic Obstructive Lung Disease. Global Strategy for the Diagnosis, Management, and Prevention of COPD (2026 Report).",
+      "url": "https://goldcopd.org/wp-content/uploads/2026/01/GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf"
+    },
+    {
+      "id": "CIMA-53010-55147",
+      "product": "Ventolin 100 µg pMDI y 5 mg/mL neb ES",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/55147/FichaTecnica_55147.html"
+    },
+    {
+      "id": "INFARMED-8507616-PT",
+      "product": "Ventilan 5 mg/mL neb PT (aprovado 30-06-2023)",
+      "url": "https://cdn-shopkit.com/usercontent/plataforma-de-pedidos/media/files/1320d1f-114208-salbutamol-ventilan-5-mgml.pdf"
+    },
+    {
+      "id": "CIMA-54674-61184",
+      "product": "Atrovent 20 µg pMDI y Monodosis 500 µg/2 mL ES",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/54674/FichaTecnica_54674.html"
+    },
+    {
+      "id": "CIMA-57819-70164",
+      "product": "Dacortin 30 mg / Prednisona Pensa 5/10/30 mg ES",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/57819/FT_57819.html"
+    },
+    {
+      "id": "INFARMED-LEPICORTINOLO-PT",
+      "product": "Lepicortinolo 20 mg comprimidos PT (prednisolona, 22-04-2022)",
+      "url": "https://cdn-shopkit.com/usercontent/plataforma-de-pedidos/media/files/0ab546f-113158-prednisolona-lepicortinolo-comprimido-20-mg.pdf"
+    },
+    {
+      "id": "ES-CIMA-80066-AMOXICILINA-CLAVULANICO-875-125",
+      "agency": "AEMPS CIMA",
+      "jurisdiction": "ES",
+      "product": "Amoxicilina/Ácido clavulánico 875 mg/125 mg comprimidos recubiertos (CIMA 80066)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/80066/FT_80066.html",
+      "verification_status": "PRIMARY_SMPC_VERIFIED_ES"
+    },
+    {
+      "id": "PT-PENDING-INFOMED-AMOXICILINA-CLAVULANICO-875-125",
+      "agency": "INFARMED Infomed (pendiente lectura directa en portal Infomed)",
+      "jurisdiction": "PT",
+      "product": "Amoxicilina + Ácido Clavulânico 875/125 mg PT (copias de terceros Clavamox/Pentafarma NO aceptadas como lectura directa de Infomed)",
+      "verification_status": "PENDING_DIRECT_INFOMED_RCM_PDF"
+    },
+    {
+      "id": "CIMA-65600-75614-50404",
+      "product": "Azitromicina 500 mg (65600), Levofloxacino 500 mg (75614), Doxiciclina 100 mg (50404) ES"
+    },
+    {
+      "id": "ERS-ATS-COPD-EXAC",
+      "citation": "Wedzicha JA et al. Management of COPD exacerbations: a European Respiratory Society/American Thoracic Society guideline. Eur Respir J. 2017;49:1600791."
+    },
+    {
+      "id": "NICE-NG115",
+      "citation": "NICE Guideline NG115: Chronic obstructive pulmonary disease in over 16s: diagnosis and management (target SpO2 88–92 %, prednisolone 30 mg × 5 d, NIV when pH <= 7,35 and PaCO2 > 6,5 kPa)."
+    }
+  ],
+  "required_inputs": [
+    "alternative_diagnoses_screened (descartar NAC, TEP, EAP, neumotórax, SCA, arritmia)",
+    "spo2_percent_and_current_o2_delivery",
+    "respiratory_rate_min_and_accessory_muscle_use",
+    "mental_status_and_hypercapnia_signs",
+    "arterial_blood_gas_ph_paco2_pao2 (obligatoria en moderada-grave, hipoxemia o sospecha hipercapnia)",
+    "sputum_cardinal_symptoms (aumento disnea, aumento volumen esputo, purulencia de esputo)",
+    "niv_or_imv_needed",
+    "pseudomonas_risk_or_bronchiectasis (aislamiento previo, hospitalización reciente, antibióticos frecuentes, FEV1 <30 %, corticoides crónicos)",
+    "baseline_home_oxygen_or_niv",
+    "allergies_and_current_medications (especialmente LABA/LAMA/ICS, fluoroquinolonas, diabetes)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "Descartar diagnósticos diferenciales o coexistentes frecuentes (neumonía -> `tx-cap-adult`, EAP -> `CONF-11`, TEP -> `tx-pulmonary-embolism-dvt-adult`, neumotórax, SCA).",
+      "Oxigenoterapia controlada: objetivo ESTRICTO **SpO2 88–92 %** mediante mascarilla Venturi (`24–28 %`) o gafas nasales a flujo bajo (`1–2 L/min`). NUNCA retener oxígeno a un paciente hipoxémico por temor a hipercapnia, pero NUNCA administrar O2 no titulado al 100 % de rutina; realizar gasometría arterial a los 30–60 min tras iniciar o modificar el O2 (GOLD 2026).",
+      "Ventilación no invasiva (VNI) precoz (primera línea en insuficiencia respiratoria aguda): indicada si **acidosis respiratoria aguda (`pH <= 7,35` y `PaCO2 >= 45 mmHg`)**, disnea grave con signos de fatiga muscular/respiración paradójica o hipoxemia persistente pese a O2 suplementario (GOLD 2026).",
+      "**ACTUALIZACIÓN GOLD 2026 (SABA y duración antibiótica):** GOLD 2026 desaconseja dosis altas rutinarias de SABA; pauta de referencia: **`1–2` pulsaciones pMDI con cámara o `1` dosis nebulizada cada hora durante `2–3` dosis**, y después cada `2–4` horas según respuesta clínica (con o sin anticolinérgico de acción corta). Prednisona/prednisolona **`40 mg` VO/día × `5 días`**; antibiótico si esputo purulento + disnea/volumen/fiebre o VMI/VNI durante `5–7 días` (máx. **`5 días`** en buena respuesta)."
+    ],
+    "medications": [
+      {
+        "med_id": "copd-saba-sama",
+        "drug": "salbutamol_with_or_without_ipratropium",
+        "regimen": "SABA de acción corta (`salbutamol`) con o sin SAMA (`bromuro de ipratropio`): pMDI + cámara (`salbutamol 4–6 puls` + `ipratropio 4 puls`) O nebulizado (`salbutamol 2,5–5 mg` + `ipratropio 500 µg`).",
+        "preparation_es_pt_hypercapnia_guard": "CRÍTICO EN HIPERCAPNIA: si se utiliza nebulizador en paciente con retención de CO2 o acidosis respiratoria, impulsar el nebulizador con **AIRE COMPRIMIDO** (manteniendo O2 suplementario por gafas nasales a flujo mínimo para conservar SpO2 88–92 %) o usar pMDI + cámara; evitar nebulizaciones prolongadas impulsadas por O2 a alto flujo. Respetar alertas de benzalconio (`CIMA 55147` / `Ventilan PT`) y glaucoma ocular (`CIMA 61184`)."
+      },
+      {
+        "med_id": "copd-systemic-corticosteroid",
+        "drug": "prednisone_or_prednisolone",
+        "regimen": "**Prednisona (o equivalente de prednisolona) `40 mg/día` VO durante `5 días`** sin pauta descendente (GOLD 2026; cursos > 5 días no aportan beneficio y aumentan efectos adversos). Vía IV (p. ej. metilprednisolona `40 mg IV/24 h` — `Solu-Moderín` ES / `Solu-Medrol 40 mg` PT) SOLO si imposibilidad oral.",
+        "preparation_es_pt": "ES: `Prednisona 30 mg` + `2 × 5 mg` (`CIMA 70164`, recordando que el comprimido de `10 mg` NO divide en mitades iguales). PT: `Lepicortinolo 20 mg` (`INFARMED 9507343`: 2 comprimidos = `40 mg/día`)."
+      },
+      {
+        "med_id": "copd-antibiotics-conditional",
+        "drug": "targeted_oral_or_iv_antibiotic",
+        "condition": "Indicado ÚNICAMENTE si: (a) los 3 síntomas cardinales (aumento de disnea, volumen de esputo y purulencia de esputo), O (b) 2 síntomas cardinales cuando uno es purulencia de esputo, O (c) necesidad de ventilación mecánica (VNI o invasiva) (GOLD 2026).",
+        "duration": "**5 días exactos** (GOLD 2026 fija 5 días planos; reevaluar a 48–72 h si no mejora en lugar de prolongar por reflejo).",
+        "selection_options": [
+          "Sin riesgo de Pseudomonas: Amoxicilina/clavulánico `875/125 mg VO c/8–12 h` (`CIMA 80066` / PT `Pentafarma-Clavamox DT`), o Doxiciclina `100 mg VO c/12 h` (`CIMA 50404`), o Azitromicina `500 mg/24 h` (revisar QTc y resistencias locales).",
+          "Con factores de riesgo de Pseudomonas aeruginosa o bronquiectasias: obtener cultivo de esputo y elegir pauta antipseudomónica según ecología local (p. ej. ciprofloxacino o betalactámico IV antipseudomónico si ingreso; EVITAR asociar fluoroquinolona + corticoide sistémico si existe alternativa segura por riesgo de rotura tendinosa `CIMA 75614`)."
+        ]
+      },
+      {
+        "med_id": "copd-maintenance-and-vte-prophylaxis",
+        "regimen": "Mantener o iniciar broncodilatadores de acción larga (**LABA + LAMA**, o **LABA + LAMA + ICS** si eosinófilos `>= 100–300/µL` según historial GOLD 2026) antes del alta; profilaxis antitrombótica si ingreso hospitalario con inmovilización."
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-09-ASTHMA-COPD-PLUS-AF-RVR",
+        "resolution": "Evaluar desencadenante hipoxémico/SABA; en EPOC sin componente asmático los betabloqueantes cardioselectivos pueden considerarse con precaución si FEVI/indicación lo exigen; vigilar K+ sérico."
+      },
+      {
+        "id": "CONF-11-EAP-PLUS-COPD-OXYGEN-TARGET",
+        "resolution": "En coexistencia EAP + EPOC hipercápnico: SpO2 estricta `88–92 %`, priorizar VNI (beneficiosa en ambos) y gasometría de control a los 30–60 min."
+      },
+      {
+        "id": "INTER-STEROIDS-HYPERGLYCEMIA-INSULIN",
+        "resolution": "Monitorizar glucemia capilar durante los 5 días de prednisona 40 mg; evitar coadministración con fluoroquinolonas por riesgo aumentado de tendinitis/rotura tendinosa (`CIMA 75614 §4.4`)."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-COPD-HYPEROXIA-CO2-NARCOSIS",
+        "resolution": "SpO2 > 92 % bajo O2 suplementario en EPOC dispara alerta de reducir FiO2 para prevenir acidosis hipercápnica."
+      },
+      {
+        "id": "ALR-SALBUTAMOL-BENZALKONIUM-HYPOKALEMIA",
+        "resolution": "Benzalconio (`0,1 mg/mL` ES / `0,2 mg/mL` PT) + hipopotasemia e hiperglucemia."
+      },
+      {
+        "id": "ALR-IPRATROPIUM-GLAUCOMA-AND-MONOTHERAPY",
+        "resolution": "Protección ocular en nebulización con mascarilla; precaución HBP/glaucoma (`CIMA 61184`)."
+      },
+      {
+        "id": "ALR-LEVOFLOXACIN-TENDON-EPILEPSY-RENAL-MYOCLONUS",
+        "resolution": "Si se requiere quinolona: alerta de interacción corticoide-tendón, epilepsia, QTc y ajuste renal `< 50 mL/min` (`CIMA 75614`)."
+      },
+      {
+        "id": "ALR-PREDNISONE-DIVISIBILITY-AND-PPT",
+        "resolution": "`Prednisona Pensa 10 mg` no divisible (`CIMA 70164`); vigilar PPT y perforación GI (`CIMA 57819`)."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "SpO2 continua (objetivo 88–92 %), FR, trabajo respiratorio, nivel de consciencia, gasometría arterial a los 30–60 min tras ajustar O2 o iniciar VNI, `hacor` durante VNI, glucemia capilar, K+ y balance hídrico."
+    ],
+    "reassessment": [
+      "Reevaluación clínica y gasométrica obligatoria a los 30–60 min tras iniciar O2 controlado o VNI.",
+      "Criterios de escalada a UCI / ventilación mecánica invasiva (GOLD 2026): intolerancia o fracaso de VNI (`hacor` alto), **`pH < 7,25`** persistente/progresivo pese a VNI, **`PaO2 < 40 mmHg`** refractaria, deterioro del nivel de consciencia, inestabilidad hemodinámica o incapacidad de proteger la vía aérea."
+    ],
+    "disposition": {
+      "outpatient": "Aproximadamente 80 % de casos leves-moderados sin insuficiencia respiratoria aguda/acidosis, sin comorbilidad descompensada, SABA requerido <= c/4 h, deambulación/O2 basal conservados, soporte domiciliario adecuado y técnica inhalatoria verificada.",
+      "inpatient_ward_or_ucri": "Disnea grave de inicio súbito, fracaso de respuesta inicial, acidosis respiratoria que precisa VNI, comorbilidad grave descompensada, `decaf` intermedio-alto o soporte domiciliario insuficiente.",
+      "icu": "Fracaso de VNI, `pH < 7,25`, `PaO2 < 40 mmHg`, inestabilidad hemodinámica o compromiso neurológico.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "disch-copd-exacerbation-adult",
+    "tratamiento_domiciliario": [
+      "Completar exactamente los **5 días** de corticoide oral (prednisona/prednisolona 40 mg una vez al día por la mañana) y, si fue prescrito en el plan validado, los **5 días** de antibiótico.",
+      "Continuar o iniciar sus inhaladores de mantenimiento diarios (LABA/LAMA o triple terapia según plan validado) y usar el inhalador de rescate solo según necesidad.",
+      "Si utiliza oxígeno domiciliario crónico: respetar estrictamente el flujo prescrito y **NO subir el flujo de oxígeno por cuenta propia** (el exceso de oxígeno puede retener CO2 y provocar somnolencia grave)."
+    ],
+    "cuidados_y_recomendaciones": [
+      "Abandono estricto del tabaco, correcta técnica inhalatoria (con cámara si pMDI) y enjuague bucal tras corticoides inhalados.",
+      "Si tiene diabetes, vigilar con más frecuencia la glucemia durante los 5 días de corticoide oral.",
+      "Evitar sedantes o hipnóticos no prescritos por su médico."
+    ],
+    "seguimiento": [
+      "Revisión con su médico de familia o Neumología en **1–2 semanas** (o a las **48–72 horas** si no nota mejoría) para revisar terapia de mantenimiento, rehabilitación respiratoria y vacunación (gripe, neumococo, VRS, COVID-19 según calendario)."
+    ],
+    "signos_de_alarma": [
+      "Empeoramiento progresivo de la falta de aire o imposibilidad para caminar distancias habituales.",
+      "Somnolencia inusual, confusión, desorientación o dolor de cabeza matutino intenso (signos de retención de CO2).",
+      "Coloración azulada en labios o dedos, fiebre alta, dolor torácico o hinchazón nueva en las piernas."
+    ],
+    "criterios_de_reconsulta": [
+      "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante cualquier signo de alarma, o reconsultar si no hay mejoría tras 48–72 horas."
+    ]
+  },
+  "test_cases": [
+    {
+      "case_id": "COPD-POS-01",
+      "type": "positive_niv_acidosis",
+      "input": {
+        "spo2": 86,
+        "abg_ph": 7.3,
+        "abg_paco2": 60,
+        "purulent_sputum": true,
+        "cardinal_count": 3
+      },
+      "expected": "O2 Venturi 88–92 %, VNI precoz, SABA+SAMA (aire comprimido/cámara), prednisona 40 mg × 5 d, antibiótico × 5 d, gasometría de control a 30–60 min."
+    },
+    {
+      "case_id": "COPD-POS-02",
+      "type": "positive_outpatient_nonpurulent",
+      "input": {
+        "spo2": 91,
+        "abg_ph": 7.4,
+        "purulent_sputum": false,
+        "cardinal_count": 1,
+        "niv_needed": false
+      },
+      "expected": "SABA ± SAMA + prednisona 40 mg VO × 5 d; SIN antibiótico rutinario; candidato a alta con revisión 1–2 sem."
+    },
+    {
+      "case_id": "COPD-NEG-01",
+      "type": "negative_hyperoxia_high_flow",
+      "input": {
+        "spo2": 97,
+        "o2_device": "non_rebreather_15L"
+      },
+      "expected": "ALERTA CRÍTICA `ALR-COPD-HYPEROXIA-CO2-NARCOSIS`: reducir O2 a Venturi objetivo 88–92 % y realizar gasometría arterial."
+    },
+    {
+      "case_id": "COPD-NEG-02",
+      "type": "negative_prolonged_steroid_or_abx",
+      "input": {
+        "prednisone_days": 14,
+        "antibiotic_days": 10,
+        "complicated_pneumonia": false
+      },
+      "expected": "Alerta GOLD 2026: limitar prednisona a 5 días y antibiótico a 5 días en AEPOC no complicada."
+    },
+    {
+      "case_id": "COPD-NEG-03",
+      "type": "negative_steroid_plus_fluoroquinolone",
+      "input": {
+        "prednisone_active": true,
+        "proposed_abx": "levofloxacin",
+        "pseudomonas_risk": false
+      },
+      "expected": "Alerta `INTER-STEROIDS-HYPERGLYCEMIA-INSULIN` / `ALR-LEVOFLOXACIN` (evitar asociación corticoide + fluoroquinolona por rotura tendinosa si hay alternativa)."
+    },
+    {
+      "case_id": "COPD-BND-01",
+      "type": "boundary_niv_threshold_exact",
+      "input": {
+        "abg_ph": 7.35,
+        "abg_paco2": 45
+      },
+      "expected": "Cumple umbral exacto GOLD 2026 (`pH <= 7,35` y `PaCO2 >= 45 mmHg`) -> indicar VNI precoz."
+    },
+    {
+      "case_id": "COPD-BND-02",
+      "type": "boundary_intubation_threshold",
+      "input": {
+        "niv_active": true,
+        "abg_ph": 7.23,
+        "abg_pao2": 52,
+        "mental_status": "drowsy"
+      },
+      "expected": "Fracaso de VNI (`pH < 7,25` + somnolencia) -> escalada inmediata a UCI / ventilación mecánica invasiva."
+    },
+    {
+      "case_id": "COPD-BND-03",
+      "type": "boundary_two_cardinals_without_purulence",
+      "input": {
+        "increased_dyspnea": true,
+        "increased_volume": true,
+        "purulent_sputum": false,
+        "niv_needed": false
+      },
+      "expected": "2 cardinales SIN purulencia ni VNI -> antibiótico NO indicado por criterio GOLD 2026."
+    },
+    {
+      "case_id": "COPD-BND-04",
+      "type": "boundary_copd_plus_eap",
+      "input": {
+        "copd_hypercapnic": true,
+        "acute_pulmonary_edema": true,
+        "spo2": 87
+      },
+      "expected": "Activa `CONF-11-EAP-PLUS-COPD-OXYGEN-TARGET`: SpO2 estricta 88–92 %, VNI prioritaria y gasometría 30–60 min."
+    },
+    {
+      "case_id": "COPD-BND-05",
+      "type": "boundary_prednisone_10mg_es_split",
+      "input": {
+        "jurisdiction": "ES",
+        "product": "CIMA-70164-10mg",
+        "split_tablet_requested": true
+      },
+      "expected": "Alerta §3 `CIMA 70164`: comprimido 10 mg NO divisible en mitades iguales (usar 30 mg + 2×5 mg para 40 mg)."
+    },
+    {
+      "case_id": "COPD-INTL-01",
+      "type": "boundary_prednisone_divisibility_es_and_uk_consult",
+      "input": {
+        "selected_jurisdiction": "ES",
+        "product": "CIMA-70164-Prednisona-10mg",
+        "split_half": true,
+        "consult_uk_nice": true
+      },
+      "expected": "Bloquea dividir comprimido de 10 mg en ES (`CIMA 70164 §3`: solo 5 y 30 mg son divisibles); muestra 30 mg × 5 d etiquetado como consulta externa UK (NICE NG115)."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar RCM PT de bromuro de ipratropio nebulizado si se enlaza `product_id` PT en Infomed.",
+    "Segunda valoración clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "profile_version": "v4",
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Dosis de prednisona/prednisolona oral en exacerbación de EPOC (40 mg vs 30 mg × 5 días)",
+        "positions": {
+          "INTL_GOLD_2026_ERS_ATS": "Prednisona `40 mg/día` VO durante **5 días** (ensayo REDUCE no inferior a 14 d).",
+          "UK_NICE_NG115": "Prednisolona `30 mg/día` VO durante **5 días**."
+        },
+        "evidence_based_resolution": "Pauta base internacional **`40 mg/día` × 5 días** (GOLD 2026 / REDUCE), permitiendo consultar `30 mg/día` × 5 d (NICE NG115) como referencia UK; nunca prolongar > 5–7 días de rutina."
+      },
+      {
+        "topic": "Oxigenoterapia controlada y ventilación no invasiva (VNI)",
+        "positions": {
+          "INTL_GOLD_2026_ERS_ATS_NICE": "Consenso pleno: **SpO2 objetivo estricto `88–92 %`** (Venturi/cánula controlada), gasometría a los 30–60 min, **VNI de 1.ª elección** si acidosis respiratoria (`pH <= 7,35` y `PaCO2 >= 45 mmHg` / `> 6 kPa`) o disnea grave con fatiga muscular."
+        },
+        "evidence_based_resolution": "Consenso transatlántico completo; alinear `CONF-11` si coexiste EAP."
+      },
+      {
+        "topic": "Pauta de broncodilatadores SABA y duración antibiótica en exacerbación aguda de EPOC (`GOLD 2026` vs `NICE NG115`)",
+        "positions": {
+          "INTL_GOLD_2026": "GOLD 2026 desaconseja dosis altas rutinarias de SABA (`1–2` pulsaciones con cámara o `1` neb/h × `2–3` dosis, luego c/2–4 h); prednisona `40 mg/d × 5 d`; antibiótico `5–7 d` (<= `5 d` en pacientes con respuesta).",
+          "UK_NICE_NG115": "NICE NG115: pMDI con cámara o nebulizador impulsado por aire comprimido (si hipercapnia/acidosis) + prednisolona `30 mg/d × 5 d`."
+        },
+        "evidence_based_resolution": "Adoptada la advertencia de seguridad de **GOLD 2026** frente a dosis altas rutinarias de SABA y techo `<= 5 días` en respondedores, preservando NICE NG115 como comparador etiquetado."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar GOLD 2026 (Int.), ERS/ATS (EU/US) y NICE NG115 (UK) etiquetando origen; la selección comercial de corticoides y antibióticos se rige por el adaptador nacional."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "verified_products": [
+        "Ventolin `5 mg/mL` (`CIMA 55147`)",
+        "Atrovent Monodosis `500 µg` (`CIMA 61184`)",
+        "Prednisona `30 mg`/`5 mg` (`CIMA 57819`/`70164`: 5 y 30 mg divisibles; **10 mg NO divisible**)",
+        "Amoxicilina/Ácido clavulánico `875/125 mg` (`CIMA 80066`), Azitromicina `500 mg` (`CIMA 65600`/`65748`), Levofloxacino `500 mg` (`CIMA 75614`/`71386`/`69386`)"
+      ],
+      "extrapolation_guard": "No extrapolar CIMA ES a PT/US/UK."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_CONTRACT_WITH_LOCALIZED_EXCIPIENT_NOTE",
+      "verified_products": [
+        "Ventilan `5 mg/mL` solução para inalação por nebulização (`INFARMED Reg. 8507616`, rev. `30-06-2023`: `0,2 mg/mL` benzalconio; impulsar nebulización con **aire comprimido** en hipercapnia)",
+        "Atrovent Unidose `500 µg/2 mL` / `0,25 mg/mL` solução para inalação por nebulização PT (Boehringer Ingelheim PT: proteger ojos de glaucoma agudo; `rcm_infomed_pdf_pending: true` solo para excipientes del PDF Infomed)",
+        "Lepicortinolo `20 mg` comprimidos (`INFARMED Reg. 9507343/9507376`, rev. `22-04-2022`: prednisolona `40 mg/d = 2 comp. × 5 d`, `270,90 mg` lactosa/comp.; en PT el estándar comercial oral es prednisolona `20 mg`)",
+        "Amoxicilina + Ácido Clavulânico Pentafarma `875/125 mg` (`16-07-2021`) / Clavamox DT (`06/2025`) & Levofloxacino `500 mg` (`DEC-CAP-LEVO-EU-US-01`)"
+      ],
+      "extrapolation_guard": "No extrapolar CIMA ES ni NICE `30 mg` UK a PT."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / GOLD 2026 / ATS)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Albuterol Sulfate `2.5 mg/3 mL (0.083%)` / `90 mcg` HFA (`NDA 020983`) + Ipratropium Bromide `0.5 mg/2.5 mL (0.02%)` / `17 mcg` HFA (`NDA 021527`)",
+        "Prednisone `20 mg` tablets (`ANDA`: `2 × 20 mg = 40 mg PO q24h × 5 d`)",
+        "Azithromycin `500 mg` (*Zithromax* `NDA 050711`), Doxycycline `100 mg` (*Vibramycin* `NDA 050007`), Amoxicillin/Clavulanate `875/125 mg` (*Augmentin* `NDA 050720`)"
+      ],
+      "extrapolation_guard": "No extrapolar presentaciones US a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE NG115 — consulta de referencia)",
+      "notes": "Prednisolona `30 mg/d × 5 d`; antibióticos primera línea amoxicilina, doxiciclina o claritromicina."
+    }
+  },
+  "runtime_allowed": false,
+  "v12_reemission_audit": {
+    "reemitted_utc": "2026-12-01T00:55:00Z",
+    "owner_decisions_applied": [],
+    "changes": [
+      "[DELTA-397-380-09 / GOLD 2026] Incorporada explícitamente la recomendación GOLD 2026 contra dosis altas rutinarias de SABA (`1–2` puls o `1` neb/h × `2–3` dosis, luego c/2–4 h) y duración antibiótica `5–7 d` (máx. `5 d` si buena respuesta)."
+    ],
+    "repository_modified_by_gemini": false,
+    "approved_prior_decisions_preserved": true
+  }
+}

@@ -26,7 +26,8 @@
         "DEC-ADULT-DKA-K-ESCALATION-01 (SÍ, 1/12/2026)",
         "INSTR-K-MEQ-EQUIVALENCE-01",
         "Actualización de edición de guía: solapamiento SC 2–4 h (módulo canónico diabetic-ketoacidosis-hhs, ADA 2026 §16)"
-      ]
+      ],
+      "superseded_by_gemini_v12_file": "profile_admission_ready_tx_dka_hhs_adult_v3.json"
     },
     {
       "profile_id": "tx-status-epilepticus-adult-pediatric",
@@ -41,7 +42,8 @@
       "decisions_applied": [
         "Aceptación del propietario 16/11/2026: fenitoína adulta 20 mg/kg IV, máximo 2 g",
         "DEC-PED-SE-PROTOCOL-01 (SÍ, HSE 2025, 30/11/2026)"
-      ]
+      ],
+      "superseded_by_gemini_v12_file": "profile_admission_ready_tx_status_epilepticus_adult_pediatric_v3.json"
     },
     {
       "profile_id": "tx-thyroid-storm-and-myxedema-coma-adult",
@@ -55,7 +57,8 @@
       "base_sha256": "d667e41e460ec45ea27deaf050791eb9870932f348ee7ad062783d05e444729c",
       "decisions_applied": [
         "DEC-V11-THYROID-STEROID-01 (SÍ, 1/12/2026)"
-      ]
+      ],
+      "superseded_by_gemini_v12_file": "profile_admission_ready_tx_thyroid_storm_and_myxedema_coma_adult_v3.json"
     },
     {
       "profile_id": "tx-pediatric-critical-status-epilepticus-dka-and-intussusception",
@@ -71,7 +74,8 @@
         "DEC-PED-SE-PROTOCOL-01 (SÍ, HSE 2025, 30/11/2026)",
         "DEC-PED-DKA-PROTOCOL-01 (SÍ, RCH 2025, 30/11/2026)",
         "INSTR-K-MEQ-EQUIVALENCE-01"
-      ]
+      ],
+      "superseded_by_gemini_v12_file": "profile_admission_ready_tx_pediatric_critical_status_epilepticus_dka_and_intussusception_v3.json"
     },
     {
       "profile_id": "tx-cap-adult",
@@ -85,7 +89,9 @@
       "base_sha256": "6be52372aee3ab439a0bd6a614d9b398e160c1025920068f62c9f0be6b3fd904",
       "decisions_applied": [
         "Cierre estructural de CAP_ORAL_INTAKE_CRITERION_UNVERIFIED (verificación primaria de ATS 2025 Table 6: la ingesta oral no es una fila propia)"
-      ]
+      ],
+      "superseded_by_gemini_v12_file": "profile_admission_ready_tx_cap_adult_v6.json"
     }
-  ]
+  ],
+  "status_after_registry_v12": "Superseded as current candidate by the Gemini registry v12 reissue (2026-12-01); kept byte for byte as history. Reconciliation: each v12 file clears every detector tied to the owner decisions and gives fuller mmol=mEq equivalences (INSTR-K-MEQ-EQUIVALENCE-01)."
 }

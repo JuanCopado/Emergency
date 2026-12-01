@@ -34,14 +34,13 @@ class P0Closure(unittest.TestCase):
     def test_discharge_matrix_follows_the_current_versions_with_no_stale_pointer(self):
         report = closure.discharge_matrix_report()
         self.assertEqual(report["problems"], [])
-        # Registry v11 reissued the matrix (v2). Only the Claude Code revision of tx-cap-adult (stability field moved, payload unchanged) is tolerated.
-        stale = {item["profile_id"]: item["problems"] for item in report["profiles"] if item["problems"]}
-        self.assertEqual(stale, {"tx-cap-adult": ["MATRIX_POINTS_TO_ANOTHER_PROFILE_VERSION"]})
-        self.assertEqual(closure.STALE_MATRIX_POINTERS_V9, frozenset({"tx-cap-adult"}))
+        # Registry v12 reissued the matrix (v3) with the cap v6, asthma v4 and COPD v4 pointers: no stale pointer is tolerated any more.
+        self.assertEqual({item["profile_id"]: item["problems"] for item in report["profiles"] if item["problems"]}, {})
+        self.assertEqual(closure.STALE_MATRIX_POINTERS_V9, frozenset())
         self.assertEqual(closure.unexpected_matrix_problems(report), [])
         import hashlib
-        raw = (closure.PACK / "individualized_discharge_matrix_11_profiles_v2.json").read_bytes()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(), "8526e618621dfbccebe404cc1a87c0429c7c7852b8ef2096ed9a630e13d7cccf")
+        raw = (closure.PACK / "individualized_discharge_matrix_11_profiles_v3.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), "a78ff0e8760f1c3cdce77cf7ba4cc7d0ae503a78325b0b59d2002e7e10dbf166")
 
     def test_rivaroxaban_missed_dose_is_phase_specific_in_the_pe_discharge(self):
         pe = json.loads((readiness.CANDIDATES_V5 / dict(readiness.CANDIDATE_FILES_V6)["tx-pulmonary-embolism-dvt-adult"]).read_text(encoding="utf-8"))
@@ -52,13 +51,14 @@ class P0Closure(unittest.TestCase):
         self.assertNotRegex(json.dumps(pe, ensure_ascii=False), r"C1\s*[–-]\s*E1")
 
     def test_cap_oral_intake_is_structurally_separated_from_the_ats_2025_stability_rows(self):
-        # Claude Code revision v6 (owner-authorised 2026-12-01): the oral-intake field leaves the ATS 2025 Table 6 stability thresholds.
+        # Gemini v12 reissue (v6; the Claude Code revision v6_claude is kept as history): the oral-intake field leaves the ATS 2025 Table 6 stability thresholds.
         self.assertFalse(any("CAP_ORAL_INTAKE" in b for b in REPORT["tx-cap-adult"]["material_blockers"]))
         cap = json.loads((readiness.CANDIDATES_V5 / dict(readiness.CANDIDATE_FILES_V6)["tx-cap-adult"]).read_text(encoding="utf-8"))
         rule = cap["treatment_and_pharmacological_preparation"]["duration_and_clinical_stability_rule"]
         self.assertNotIn("oral_intake_maintained", rule["verified_stability_thresholds"])
-        self.assertIs(rule["practical_oral_switch_and_discharge_safety_check"]["oral_intake_maintained"], True)
-        self.assertIn("NO es una fila de ATS 2025 Tabla 6", rule["practical_oral_switch_and_discharge_safety_check"]["status"])
+        practical = cap["treatment_and_pharmacological_preparation"]["practical_oral_switch_and_discharge_safety_check"]  # sibling of the whole treatment block in v12
+        self.assertIs(practical["oral_tolerance_required_for_oral_switch_or_outpatient_discharge"], True)
+        self.assertIn("NO forma parte de las filas de estabilidad fisiológica de ATS 2025 Tabla 6", practical["scope"])
         # Wellens: the urgent-angiography claim was reconciled with ESC 2023 in the NSTE profile.
         stemi = " ".join(REPORT["tx-stemi-acute-phase-adult"]["material_blockers"])
         self.assertNotIn("WELLENS_URGENT_ANGIOGRAPHY", stemi)

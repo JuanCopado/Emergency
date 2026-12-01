@@ -11,9 +11,9 @@
   "profiles": [
     {
       "profile_id": "tx-acute-asthma-exacerbation-adult",
-      "file": "profile_admission_ready_tx_acute_asthma_adult_v3.json",
-      "sha256": "8f5f2b73a89e445c224eda8aa2594d4218d3b4fb9a3867bea2758fdc820b3d51",
-      "profile_version_declared": "v3",
+      "file": "profile_admission_ready_tx_acute_asthma_adult_v4.json",
+      "sha256": "248434ed1cec9586e2024a98eab89d1cf9cb28e737b95f73fe4c9ca9558579e5",
+      "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -21,7 +21,9 @@
         "DEC-ASTHMA-MGSO4-OFFLABEL-01"
       ],
       "intl06_remaining_findings": [],
-      "intl06_residual_6_closed": false
+      "intl06_residual_6_closed": false,
+      "bytes": 34723,
+      "gemini_v12_reissue": true
     },
     {
       "profile_id": "tx-atrial-fibrillation-rvr-adult",
@@ -37,8 +39,8 @@
     },
     {
       "profile_id": "tx-cap-adult",
-      "file": "profile_admission_ready_tx_cap_adult_v6_claude.json",
-      "sha256": "5fab5474719c2089edf7d74e51f331e3cdd23d0c410275dd04ffab7ba66e2f1f",
+      "file": "profile_admission_ready_tx_cap_adult_v6.json",
+      "sha256": "db7b67c0cfc57320427afe0d4e6647abac9d4a8b803ae8950d0f21f1a0191dc4",
       "profile_version_declared": "v6",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -46,19 +48,22 @@
       "owner_decisions_confirmed_incorporated": [],
       "intl06_remaining_findings": [],
       "intl06_residual_6_closed": false,
-      "claude_code_revision": true
+      "bytes": 38830,
+      "gemini_v12_reissue": true
     },
     {
       "profile_id": "tx-copd-exacerbation-adult",
-      "file": "profile_admission_ready_tx_copd_exacerbation_adult_v3.json",
-      "sha256": "62fd7fcdf4c7ea451c91113bedc3e1c45dcbdca6769b545d9e5c10fb2de18fc3",
-      "profile_version_declared": "v3",
+      "file": "profile_admission_ready_tx_copd_exacerbation_adult_v4.json",
+      "sha256": "ab274c4ca1224cb5df35eb73eeba624446c68bda85b26283fce021da9f0e6031",
+      "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
       "owner_decisions_confirmed_incorporated": [],
       "intl06_remaining_findings": [],
-      "intl06_residual_6_closed": false
+      "intl06_residual_6_closed": false,
+      "bytes": 25506,
+      "gemini_v12_reissue": true
     },
     {
       "profile_id": "tx-eap-acute-pulmonary-edema-adult",

@@ -27,10 +27,10 @@
     },
     {
       "profile_id": "tx-upper-gi-bleeding-adult",
-      "file": "profile_admission_ready_tx_upper_gi_bleeding_adult_v1.json",
-      "sha256": "e57eaf7001fe450fb5389bf273fb00c111e45fb78c5de0693b197a3671e2800e",
-      "bytes": 23752,
-      "profile_version_declared": "v1",
+      "file": "profile_admission_ready_tx_upper_gi_bleeding_adult_v2.json",
+      "sha256": "888cea41d13779dd59dd15fff0381795790d99d339b38c398eac212a03db716e",
+      "bytes": 25319,
+      "profile_version_declared": "v2",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -42,14 +42,15 @@
         "meld-na-formula",
         "qtc-fridericia",
         "shock-index-formula"
-      ]
+      ],
+      "gemini_v12_reissue": true
     },
     {
       "profile_id": "tx-anaphylaxis-adult-pediatric",
-      "file": "profile_admission_ready_tx_anaphylaxis_adult_pediatric_v1.json",
-      "sha256": "41162c1aadfdef11ea720872f9936cbcfe7fbb7d09cd9a5bfce99e85e9bd97e8",
-      "bytes": 20047,
-      "profile_version_declared": "v1",
+      "file": "profile_admission_ready_tx_anaphylaxis_adult_pediatric_v2.json",
+      "sha256": "c4321dd42df0cc3eb278bd29a693dec805a3cbdbf2cbf697c618a5676bfa41d7",
+      "bytes": 22281,
+      "profile_version_declared": "v2",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -60,13 +61,14 @@
         "news2",
         "pews",
         "shock-index-formula"
-      ]
+      ],
+      "gemini_v12_reissue": true
     },
     {
       "profile_id": "tx-dka-hhs-adult",
-      "file": "profile_admission_ready_tx_dka_hhs_adult_v3_claude.json",
-      "sha256": "2b0eb5835a48205b94be8022b08ab174c26e2e4c70cce11bfc9d11e3467f1d08",
-      "bytes": 24587,
+      "file": "profile_admission_ready_tx_dka_hhs_adult_v3.json",
+      "sha256": "45678a127ba9d864fb10ae969b4ab41c2e452225fc87438dc757782428d09fc5",
+      "bytes": 26186,
       "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
@@ -83,7 +85,7 @@
         "free-water-deficit",
         "winter-pco2"
       ],
-      "claude_code_revision": true
+      "gemini_v12_reissue": true
     }
   ],
   "new_material_owner_decision_flagged": [
