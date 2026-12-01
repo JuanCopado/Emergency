@@ -49,6 +49,23 @@ def require(condition, message):
         raise ReleaseError(message)
 
 
+def interpreter_mismatch_message(observed_version, observed_platform, required_version, required_platform):
+    """Actionable text for a Python that cannot be used with the hash-pinned offline runtime.
+
+    The pins cover CPython 3.12 on win-amd64 only. A native Windows ARM64 Python cannot be used: cryptography 50.0.2 publishes no
+    win_arm64 wheel, and the runtime accepts only hash-pinned binary wheels (no source builds). Windows 11 on ARM runs the x64
+    interpreter through x64 emulation, so that interpreter is the supported route on ARM64 machines.
+    """
+    wanted = f'Python {required_version[0]}.{required_version[1]} x64 ({required_platform})'
+    if observed_platform == 'win-arm64':
+        return (f'Native Windows ARM64 Python is not supported: cryptography 50.0.2 publishes no win_arm64 wheel and this runtime '
+                f'only accepts hash-pinned binary wheels. Install {wanted} (the 64-bit Intel/AMD installer from python.org), which '
+                'Windows 11 on ARM runs through x64 emulation, and pass that interpreter.')
+    if observed_platform != required_platform:
+        return f'Python platform {observed_platform} is not supported; {wanted} is required.'
+    return f'Python {observed_version[0]}.{observed_version[1]} is not supported; {wanted} is required.'
+
+
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 

@@ -6,6 +6,10 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+from locked_runtime_guard import require_locked_crypto
+
+require_locked_crypto()
+
 import backend_bundle as bundle
 import individual_cli as cli
 import local_installation as local

@@ -12,7 +12,7 @@ import subprocess
 import sys
 import sysconfig
 
-from local_installation import no_links, regular_bytes, safe_name, canonical_json, object_json, ReleaseError, require
+from local_installation import no_links, regular_bytes, safe_name, canonical_json, object_json, ReleaseError, require, interpreter_mismatch_message
 
 PACKAGES = {"reportlab": "5.0.1", "pillow": "13.0.0", "charset-normalizer": "3.5.2",
             "cryptography": "50.0.2", "cffi": "2.1.1", "pycparser": "3.12"}
@@ -195,7 +195,9 @@ def install_runtime(release_root, runtime_root, python_executable):
     executable = no_links(python_executable)
     probe = subprocess.check_output([str(executable), '-I', '-c', 'import json,sys,sysconfig;print(json.dumps([list(sys.version_info[:2]),sysconfig.get_platform()]))'],
                                     env=clean_environment(), timeout=20, text=True)
-    require(json.loads(probe) == [runtime['python'], runtime['platform']], 'Compatible Python 3.12 x64 is required for this offline runtime')
+    observed = json.loads(probe)
+    require(observed == [runtime['python'], runtime['platform']],
+            interpreter_mismatch_message(observed[0], observed[1], runtime['python'], runtime['platform']))
     directory.parent.mkdir(parents=True, exist_ok=True)
     try:
         subprocess.run([str(executable), '-I', '-m', 'venv', str(directory)], env=clean_environment(),
