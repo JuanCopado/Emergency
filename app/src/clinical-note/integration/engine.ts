@@ -23,15 +23,27 @@ export type SourceDoc = {
   id: string; name: string; kind: DocKind; text: string; scope: Scope;
   /** ISO date written in the document ("Fecha: …"), or entered by the clinician. */
   docDate: string | null;
+  /** HH:MM written next to the document date (collection or report time), when there is one. */
+  docTime?: string | null;
   /** True when no text layer could be read (scanned image/PDF): the content is NOT in `text`. */
   scanned: boolean; pages: number | null;
 };
 
-export type Fact = { kind: 'vital' | 'lab' | 'gas'; key: string; name: string; value: string; unit: string | null; numeric: number | null; date: string | null };
+export type Fact = {
+  kind: 'vital' | 'lab' | 'gas'; key: string; name: string; value: string; unit: string | null; numeric: number | null; date: string | null;
+  /** HH:MM of the collection/measurement when written, never the report time when a collection time exists. */
+  time: string | null;
+  /** Blood-gas sample as written (arterial, venous, capillary); null when the document does not say. */
+  sample: 'arterial' | 'venous' | 'capillary' | null;
+  /** Relative time written next to the value, e.g. "0 h". */
+  relative: string | null;
+};
 export type MedStatus = 'habitual' | 'suspended' | 'prescribed' | 'administered' | 'unclear';
 export type MedInfo = { drug: string; key: string; dose: string | null; freq: string | null; route: string | null; status: MedStatus };
 export type AllergyInfo = { name: string; key: string; polarity: 'allergic' | 'none' | 'tolerates' };
 export type ItemSource = { docId: string; start: number; end: number };
+export type Correction = { kind: 'allergy' | 'med_dose'; subject: string; from: string; to: string; reaction: string | null };
+export type DocType = 'labs' | 'blood_gas' | 'meds' | 'ecg' | 'ultrasound' | 'radiology' | 'allergies' | 'discharge' | 'history' | 'correction';
 export type Item = {
   key: string; section: Section; docId: string; scope: Scope; start: number; end: number;
   /** Exact original fragment. */
@@ -39,7 +51,11 @@ export type Item = {
   /** Effective text: the clinician's correction when there is one. */
   text: string;
   edited: boolean; manual: boolean; guessed: boolean; negated: boolean;
-  negations: string[]; date: string | null;
+  negations: string[]; date: string | null; time: string | null;
+  /** Set when a medical correction replaced this record (the record stays visible, marked). */
+  superseded: string | null;
+  /** Set on the item that states a correction of an earlier record. */
+  corrects: Correction | null;
   facts: Fact[]; med: MedInfo | null; allergy: AllergyInfo | null;
   sources: ItemSource[];
 };
@@ -48,7 +64,9 @@ export type FlagCode =
   | 'scanned_no_text' | 'identifier_excluded' | 'prior_document' | 'doc_date_unknown' | 'section_inferred' | 'duplicate_merged'
   | 'unit_missing' | 'unit_unexpected' | 'value_implausible' | 'number_ambiguous' | 'lab_value_conflict' | 'lab_value_undated_conflict'
   | 'outdated' | 'negation_contradiction' | 'allergy_contradiction' | 'allergy_vs_med' | 'med_dose_discrepancy'
-  | 'med_habitual_and_suspended' | 'med_status_unclear' | 'patient_mismatch' | 'orphan_correction';
+  | 'med_habitual_and_suspended' | 'med_status_unclear' | 'patient_mismatch' | 'orphan_correction'
+  | 'identity_quarantined' | 'identity_unverified' | 'identity_absent' | 'unit_changed' | 'medical_correction' | 'correction_conflict'
+  | 'doubtful_text' | 'unsupported_language' | 'med_status_conflict';
 export type Flag = {
   id: string; code: FlagCode; severity: 'info' | 'warn' | 'alert';
   itemKeys: string[]; docIds: string[]; params: Record<string, string>; acknowledged: boolean;
@@ -59,10 +77,19 @@ export type ManualItem = { id: string; section: Section; text: string };
 export type IntegrationState = {
   docs: SourceDoc[]; overrides: Record<string, Override>; manual: ManualItem[];
   acknowledged: string[]; samePatientConfirmed: boolean;
+  /** Documents the clinician confirmed as belonging to this patient despite an identity warning. */
+  confirmedDocIds?: string[];
+  /** Language of the imported documents as chosen by the clinician (independent of interface, output and country). */
+  inputLanguage?: string | null;
   /** ISO date of the current episode; defaults to the latest date of the current documents. */
   episodeDate: string | null;
 };
-export type MedRow = { key: string; display: string; entries: { itemKey: string; docId: string; scope: Scope; status: MedStatus; dose: string | null; freq: string | null; route: string | null }[] };
+export type MedEntry = { itemKey: string; docId: string; scope: Scope; status: MedStatus; dose: string | null; freq: string | null; route: string | null; date: string | null; superseded: boolean };
+export type MedRow = {
+  key: string; display: string; entries: MedEntry[];
+  /** Entry that reflects the most recent dated source (corrections win); null when the sources cannot be ordered. */
+  current: MedEntry | null;
+};
 export type LabSeries = { key: string; name: string; points: { date: string | null; value: string; unit: string | null; itemKey: string; docId: string }[] };
 export type IntegratedNote = {
   /** Visible items (corrections applied, deleted ones removed), in document order. */
@@ -73,12 +100,18 @@ export type IntegratedNote = {
   /** True while a possible other-patient document has not been confirmed or removed. */
   blocking: boolean;
   referenceDate: string | null;
+  /** Documents kept OUT of the note (items, series, medication) until the clinician confirms or removes them. */
+  quarantined: { docId: string; reasons: string[]; level: 'incompatible' | 'unverified' }[];
+  docTypes: Record<string, DocType | null>;
+  corrections: (Correction & { docId: string; itemKey: string; date: string | null })[];
+  /** Input language declared as not supported by the extraction engine (documents kept as unclassified text). */
+  unsupported: string | null;
 };
 
-export const emptyState = (): IntegrationState => ({ docs: [], overrides: {}, manual: [], acknowledged: [], samePatientConfirmed: false, episodeDate: null });
+export const emptyState = (): IntegrationState => ({ docs: [], overrides: {}, manual: [], acknowledged: [], samePatientConfirmed: false, confirmedDocIds: [], inputLanguage: null, episodeDate: null });
 
 export function makeDoc(partial: Pick<SourceDoc, 'id' | 'name' | 'kind' | 'text'> & Partial<SourceDoc>): SourceDoc {
-  return { scope: 'current', docDate: findDocDate(partial.text), scanned: false, pages: null, ...partial };
+  return { scope: 'current', docDate: findDocDate(partial.text), docTime: findDocTime(partial.text), scanned: false, pages: null, ...partial };
 }
 
 /* ---------- small helpers ---------- */
@@ -117,23 +150,57 @@ function detectHeading(text: string): Heading | null {
 
 /* ---------- dates, negations, identity ---------- */
 const DATE_RE = /\b(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})\b|\b(\d{4})-(\d{2})-(\d{2})\b/g;
+const TIME_AFTER = /^\s*(?:t|[-–,]\s*|h\s*|a\s+las\s+)?\s*([01]?\d|2[0-3]):([0-5]\d)\b/i;
+function dateFromMatch(match: RegExpMatchArray): string | null {
+  let year: number; let month: number; let day: number;
+  if (match[4]) { year = Number(match[4]); month = Number(match[5]); day = Number(match[6]); }
+  else { day = Number(match[1]); month = Number(match[2]); year = Number(match[3]); if (year < 100) year += 2000; }
+  if (month >= 1 && month <= 12 && day >= 1 && day <= 31 && year >= 1990 && year <= 2100) {
+    return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  }
+  return null;
+}
 export function findDate(text: string): string | null {
+  for (const match of text.matchAll(DATE_RE)) { const date = dateFromMatch(match); if (date) return date; }
+  return null;
+}
+/** First valid date and, when written right after it, the time (HH:MM). */
+export function findDateTime(text: string): { date: string; time: string | null; end: number } | null {
   for (const match of text.matchAll(DATE_RE)) {
-    let year: number; let month: number; let day: number;
-    if (match[4]) { year = Number(match[4]); month = Number(match[5]); day = Number(match[6]); }
-    else { day = Number(match[1]); month = Number(match[2]); year = Number(match[3]); if (year < 100) year += 2000; }
-    if (month >= 1 && month <= 12 && day >= 1 && day <= 31 && year >= 1990 && year <= 2100) {
-      return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const date = dateFromMatch(match); if (!date) continue;
+    const end = (match.index ?? 0) + match[0].length;
+    const time = TIME_AFTER.exec(text.slice(end));
+    return { date, time: time ? `${String(time[1]).padStart(2, '0')}:${time[2]}` : null, end: time ? end + time[0].length : end };
+  }
+  return null;
+}
+const COLLECTION_WORD = /\b(?:extraccion|extracao|colheita|colecta|toma de muestra|sampled|collected|collection|recogida)\b/g;
+const DOC_DATE_WORD = /\b(?:fecha|data|date|informe|alta|ingreso)\b/g;
+/** Date (and time) of a document: collection first, then an explicit date label, then the heading line. Never a value. */
+export function findDocDateTime(text: string): { date: string | null; time: string | null } {
+  const lines = text.split(/\r?\n/).slice(0, 400);
+  const labelled = (words: RegExp) => {
+    for (const line of lines) {
+      const folded = fold(line);
+      if (folded.length !== line.length) continue;
+      for (const word of folded.matchAll(words)) {
+        let rest = line.slice(word.index ?? 0);
+        const range = /^[^\d]{0,40}?(\d{4}-\d{2}-\d{2})\s*(?:a|al|to|-|–)\s*(?=\d{4}-\d{2}-\d{2})/.exec(rest);
+        if (range) rest = rest.slice(range[0].length);
+        const found = findDateTime(rest);
+        const at = range ? 0 : rest.search(DATE_RE.source.length ? /\d/ : /\d/);
+        if (found && (range || at <= 45)) return { date: found.date, time: found.time };
+      }
     }
-  }
-  return null;
+    return null;
+  };
+  const heading = lines.filter(line => line.trim() && !/^[*\s]*documento sintetico|^\s*\[/i.test(fold(line))).slice(0, 2).join('\n');
+  return labelled(COLLECTION_WORD) ?? labelled(DOC_DATE_WORD)
+    ?? (() => { const found = findDateTime(heading); return found ? { date: found.date, time: found.time } : null; })()
+    ?? { date: null, time: null };
 }
-export function findDocDate(text: string): string | null {
-  for (const line of text.split(/\r?\n/).slice(0, 20)) {
-    if (/\b(fecha|data|date)\b/.test(fold(line))) { const date = findDate(line); if (date) return date; }
-  }
-  return null;
-}
+export const findDocDate = (text: string): string | null => findDocDateTime(text).date;
+export const findDocTime = (text: string): string | null => findDocDateTime(text).time;
 const NEG_RE = /\b(?:sin|niega(?:\s+haber\s+tenido)?|nega|no\s+(?:refiere|presenta|se\s+observa|hay|tiene)|ausencia\s+de|descarta|sem|denies|without)\s+((?:(?!\b(?:y|e|o|ni|sin|niega|nega|no)\b)[^,.;\n()]){2,40})/giu;
 function detectNegations(text: string): { terms: string[]; spans: [number, number][] } {
   const terms: string[] = []; const spans: [number, number][] = [];
@@ -147,6 +214,9 @@ const startsNegated = (text: string) => /^(?:sin|niega|nega|no\s|ausencia\s+de|d
 
 /* ---------- facts (vitals, laboratory, blood gas) ---------- */
 const NUM = '(-?\\d+(?:[.,]\\d+)?)';
+const DATE_TOKEN = '(\\d{4}-\\d{2}-\\d{2}|\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{2,4})';
+const COLLECTION_TOKEN = '(?:extraccion|extracao|colheita|colecta|sampled|collected|recogida)';
+type Ctx = { date: string | null; time: string | null };
 const VITAL_PATTERNS: { key: string; name: string; re: RegExp; unit: string | null }[] = [
   { key: 'bp', name: 'TA', re: /(?<![\p{L}\p{N}])(?:ta|pa|tas?|bp)\s*[:=]?\s*(\d{2,3})\s*\/\s*(\d{2,3})(?:\s*(mmhg))?/giu, unit: 'mmHg' },
   { key: 'hr', name: 'FC', re: /(?<![\p{L}\p{N}])(?:fc|hr|frecuencia cardiaca|pulso)\s*[:=]?\s*(\d{2,3})(?:\s*(lpm|bpm|\/min))?/giu, unit: 'lpm' },
@@ -154,42 +224,67 @@ const VITAL_PATTERNS: { key: string; name: string; re: RegExp; unit: string | nu
   { key: 'spo2', name: 'SpO2', re: /(?<![\p{L}\p{N}])(?:sat(?:uracion)?(?:\s*o2)?|spo2|sato2)\s*[:=]?\s*(\d{2,3})\s*%?/giu, unit: '%' },
   { key: 'temp', name: 'T', re: /(?<![\p{L}\p{N}])(?:t[ªa°º]|temp(?:eratura)?)\s*[:=]?\s*(3\d(?:[.,]\d)?|4[0-3](?:[.,]\d)?)\s*(?:º|°)?\s*c?(?![\p{L}\p{N}])/giu, unit: '°C' },
   { key: 'gcs', name: 'GCS', re: /(?<![\p{L}\p{N}])(?:glasgow|gcs)\s*[:=]?\s*(\d{1,2})(?:\s*\/\s*15)?/giu, unit: null },
+  { key: 'weight', name: 'Peso', re: new RegExp(`(?<![\\p{L}\\p{N}])(?:peso|weight)(?:\\s+(?:na|en la|en|no|in)\\s+(?:consulta|visita|ingreso)\\s+(?:de|del|of)\\s+${DATE_TOKEN})?\\s*(?:hoy|hoje|actual|today)?\\s*[:=]?\\s*(\\d{1,3}(?:[.,]\\d{1,2})?)\\s*(kg)\\b`, 'giu'), unit: 'kg' },
 ];
+const WEIGHT_NOT_MEASURED = /(?<![\p{L}\p{N}])(?:peso|weight)\s*(?:hoy|hoje|actual|today)?\s*[:=]?\s*(nao medido|no medido|no disponible|nao disponivel|not measured)/giu;
 const toNumber = (value: string) => Number(value.replace(',', '.'));
 const ambiguousNumber = (value: string) => /^[1-9]\d*[.,]\d{3}$/.test(value);
+const toIso = (raw: string): string | null => findDate(raw);
 
-function parseVitals(folded: string, date: string | null): Fact[] {
+function parseVitals(folded: string, ctx: Ctx): Fact[] {
   const facts: Fact[] = [];
+  const base = { sample: null, relative: null } as const;
   for (const pattern of VITAL_PATTERNS) {
     for (const match of folded.matchAll(pattern.re)) {
+      if (pattern.key === 'weight') {
+        facts.push({ kind: 'vital', key: 'weight', name: pattern.name, value: match[2] ?? '', unit: 'kg', numeric: toNumber(match[2] ?? ''),
+          date: match[1] ? toIso(match[1]) : ctx.date, time: match[1] ? null : ctx.time, ...base });
+        continue;
+      }
       const value = pattern.key === 'bp' ? `${match[1]}/${match[2]}` : (match[1] ?? '');
       const unitRaw = pattern.key === 'bp' ? match[3] : match[2];
       facts.push({ kind: 'vital', key: pattern.key, name: pattern.name, value, unit: unitRaw ? pattern.unit : null,
-        numeric: pattern.key === 'bp' ? null : toNumber(value), date });
+        numeric: pattern.key === 'bp' ? null : toNumber(value), date: ctx.date, time: ctx.time, ...base });
     }
+  }
+  for (const match of folded.matchAll(WEIGHT_NOT_MEASURED)) {
+    facts.push({ kind: 'vital', key: 'weight', name: 'Peso', value: match[1] ?? 'no medido', unit: null, numeric: null, date: ctx.date, time: ctx.time, ...base });
   }
   return facts;
 }
 
 const analyteRegex = (analyte: Analyte) => {
   const names = analyte.names.map(name => fold(name).replace(/\./g, '\\.').replace(/ /g, '\\s+')).join('|');
-  return new RegExp(`(?<![\\p{L}\\p{N}])(?:${names})(?:\\s+(?:hs|us|ultrasensible|alta\\s+sensibilidad))?(?![\\p{L}\\p{N}])\\s*[:=]?\\s*([<>]?)\\s*${NUM}`, 'giu');
+  const gap = `(?:\\s*[-–(]?\\s*(?:${COLLECTION_TOKEN}\\s+)?${DATE_TOKEN}(?:\\s+(\\d{1,2}:\\d{2}))?\\s*\\)?)?(?:\\s*\\(\\s*(\\d+\\s*h)\\s*\\))?`;
+  return new RegExp(`(?<![\\p{L}\\p{N}])(?:${names})(?:\\s+(?:hs|us|ultrasensible|alta\\s+sensibilidad))?(?![\\p{L}\\p{N}])${gap}\\s*[:=]?\\s*(?:hoy|hoje|actual|ultimo|today)?\\s*([<>]?)\\s*${NUM}(?![\\d]|[.,]\\d|[-/]\\d)`, 'giu');
 };
 const ANALYTE_RES = ANALYTES.map(analyte => ({ analyte, re: analyteRegex(analyte) }));
 const UNIT_RE = /^\s*((?:x\s*)?10\s*[\^e]\s*\d\s*\/\s*[µμu]?l|\/\s*(?:[µμu]l|mm3|mm³)|[a-zµμ%][a-zµμ0-9%/^.·]{0,12})/iu;
+const COLLECTION_AFTER = new RegExp(`^\\s*\\(?\\s*${COLLECTION_TOKEN}\\s+(?:${DATE_TOKEN}\\s+)?(\\d{1,2}:\\d{2})`);
+const sampleOf = (folded: string): Fact['sample'] =>
+  /\b(?:arterial|gsa|abg)\b/.test(folded) ? 'arterial' : /\b(?:venos[ao]|venous|vbg)\b/.test(folded) ? 'venous' : /\b(?:capilar|capillary)\b/.test(folded) ? 'capillary' : null;
 
-function parseLabs(folded: string, date: string | null, gasOnly?: boolean): Fact[] {
+function parseLabs(folded: string, ctx: Ctx, gasOnly?: boolean): Fact[] {
   const facts: Fact[] = [];
+  const sample = sampleOf(folded);
   for (const { analyte, re } of ANALYTE_RES) {
     for (const match of folded.matchAll(re)) {
-      const value = match[2] ?? '';
+      // groups: 1 date, 2 time, 3 relative, 4 sign, 5 number
+      const value = match[5] ?? '';
       const after = folded.slice((match.index ?? 0) + match[0].length);
       const unitMatch = UNIT_RE.exec(after);
       const candidate = unitMatch ? canonUnit(unitMatch[1] ?? '') : '';
       const known = candidate && (KNOWN_UNITS.has(candidate) || candidate in (analyte.units ?? {})) ? candidate : null;
       if (gasOnly === true && !analyte.gas) continue;
-      facts.push({ kind: analyte.gas ? 'gas' : 'lab', key: analyte.key, name: analyte.label, value: `${match[1] ?? ''}${value}`, unit: known,
-        numeric: ambiguousNumber(value) ? null : toNumber(value), date });
+      const tail = COLLECTION_AFTER.exec(unitMatch ? after.slice(unitMatch[0].length) : after);
+      const own = match[1] ? toIso(match[1]) : null;
+      const thousands = known !== null && /^\/µl$/.test(known) && /^\d{1,3}(?:\.\d{3})+$/.test(value);
+      facts.push({
+        kind: analyte.gas ? 'gas' : 'lab', key: analyte.key, name: analyte.label, value: `${match[4] ?? ''}${value}`, unit: known,
+        numeric: thousands ? Number(value.replace(/\./g, '')) : ambiguousNumber(value) ? null : toNumber(value),
+        date: own ?? (tail?.[1] ? toIso(tail[1]) : null) ?? ctx.date, time: match[2] ? match[2].padStart(5, '0') : tail?.[2] ?? (own ? null : ctx.time),
+        sample: analyte.gas ? sample : null, relative: match[3] ? match[3].replace(/\s+/g, ' ') : null,
+      });
     }
   }
   return facts;
