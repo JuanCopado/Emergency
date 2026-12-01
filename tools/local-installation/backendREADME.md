@@ -27,7 +27,13 @@ firma externa y la clave pública fijada por el instalador.
 Este primer destino requiere **Python 3.12 x64 instalado en Windows**. No es un
 ejecutable autónomo ni redistribuye el intérprete de otra aplicación. Los wheels
 incluidos corresponden a `win-amd64`; no se declara compatibilidad de instalación
-con ARM64 nativo ni Linux. El proceso x64 funciona en el Windows ARM64 de JUAN-C.
+con ARM64 nativo ni Linux.
+
+### Equipos Windows ARM64
+
+La vía admitida es instalar **Python 3.12 x64** (el instalador de 64 bits Intel/AMD de python.org) y pasarlo como `-Python`: Windows 11 en ARM lo ejecuta mediante emulación x64 y las dependencias fijadas por versión y hash no cambian. Un Python nativo ARM64 (por ejemplo 3.13 `win-arm64`) se rechaza con un mensaje que lo explica. Motivo, comprobado contra los metadatos oficiales de PyPI el 1/12/2026: `cryptography` 50.0.2 solo publica rueda `win_amd64` (no hay `win_arm64` en ninguna de las once versiones publicadas desde la 46.0.4) y el instalador solo acepta ruedas binarias con hash fijado, sin compilar desde fuente. Un lock nativo ARM64 obligaría a retroceder `cryptography` a 46.0.3 y a duplicar el cierre de verificación; no se hace. Del resto del cierre, `reportlab` y `pycparser` son universales y `cffi`, `pillow` y `charset-normalizer` sí publican ruedas `win_arm64`: el único bloqueo nativo es `cryptography`.
+
+En un intérprete fuera del runtime fijado, las pruebas que necesitan `cryptography` se omiten con ese motivo; en CPython 3.12 x64 un `cryptography` ausente sigue siendo un fallo.
 
 Se crean dependencias aisladas mediante `install_runtime(release_root,
 runtime_root, python_executable)`: venv independiente y pip con `--isolated`,
