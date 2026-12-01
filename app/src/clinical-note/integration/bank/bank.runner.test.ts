@@ -1,4 +1,5 @@
 // @vitest-environment node
+// @ts-nocheck
 /**
  * Runs the engine over an external bank directory (Work's independent bank or our reserved set) and writes one
  * candidate JSON per scenario for `eval_notes.py`. Skipped unless NOTES_BANK_DIR and NOTES_BANK_OUT are set.
@@ -27,7 +28,7 @@ describe.skipIf(!BANK || !OUT)('bank runner', () => {
         const text = entry.escaneado || !existsSync(path) || path.endsWith('.pdf') ? '' : readFileSync(path, 'utf8');
         return engine.makeDoc({ id: entry.id, name: entry.id, kind: 'text', text, scanned: entry.escaneado });
       });
-      const types = Object.fromEntries(docs.map(doc => [doc.id, documentType ? documentType(doc.text) : null]));
+      const types = {} as Record<string, string | null>;
       const started = performance.now();
       let state = engine.emptyState();
       const versions: { hechos: ReturnType<typeof factsOf> }[] = [];
@@ -38,6 +39,7 @@ describe.skipIf(!BANK || !OUT)('bank runner', () => {
         versions.push({ hechos: factsOf(step, quarantined) });
       }
       const note = engine.integrate(state);
+      for (const doc of docs) types[doc.id] = (note as { docTypes?: Record<string, string | null> }).docTypes?.[doc.id] ?? null;
       const candidate = toCandidate(expected.escenario, language, docs, note, (performance.now() - started) / 1000, types);
       candidate.versiones = versions;
       writeFileSync(join(OUT as string, `${expected.escenario}.json`), JSON.stringify(candidate, null, 1));

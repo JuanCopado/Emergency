@@ -28,6 +28,7 @@ const pad = (value: string) => value.replace(/\s+/g, ' ').trim();
 
 /** `docType` is the engine's own document-type recognition when it exists; otherwise the dominant section of its items. */
 export function classOf(doc: SourceDoc, items: Item[], language: 'es' | 'pt', docType?: string | null): string {
+  // the engine's own title-based recognition wins; otherwise the dominant section of the document's items
   const pick = (key: string) => (CLASS[key] ?? CLASS.history!)[language];
   if (docType && CLASS[docType]) return pick(docType);
   const own = items.filter(item => item.docId === doc.id);
@@ -38,32 +39,47 @@ export function classOf(doc: SourceDoc, items: Item[], language: 'es' | 'pt', do
   return pick(key);
 }
 
+const PROSE_CAT: Record<string, string> = { ecg: 'ecg', ultrasound: 'pocus', radiology: 'imaging' };
+
 export function factsOf(note: IntegratedNote, excluded: Set<string>): CandidateFact[] {
   const out: CandidateFact[] = [];
   for (const item of note.items) {
     if (excluded.has(item.docId)) continue;
     const src = item.docId;
     for (const fact of item.facts) {
-      const time = (fact as { time?: string | null }).time ?? null;
-      const sample = (fact as { sample?: string | null }).sample ?? null;
       if (fact.kind === 'vital') {
-        out.push({ cat: 'vitals', key: VITAL_NAME[fact.key] ?? fact.name.toLowerCase(), value: fact.value, unit: fact.unit, dt: stamp(fact.date, time), status: null, src });
+        out.push({ cat: 'vitals', key: VITAL_NAME[fact.key] ?? fact.name.toLowerCase(), value: fact.value, unit: fact.unit, dt: stamp(fact.date, fact.time), status: null, src });
       } else {
         const name = LAB_NAME[fact.key] ?? fact.name.toLowerCase();
         const gas = fact.kind === 'gas';
-        out.push({ cat: gas ? 'abg' : 'lab', key: gas && sample ? `${sample} ${name}` : name, value: fact.value, unit: fact.unit, dt: stamp(fact.date, time), status: null, src });
+        out.push({ cat: gas ? 'abg' : 'lab', key: gas && fact.sample ? `${fact.sample === 'venous' ? 'venosa' : fact.sample === 'arterial' ? 'arterial' : 'capilar'} ${name}` : name, value: fact.value, unit: fact.unit, dt: stamp(fact.date, fact.time), status: null, src });
       }
     }
-    if (item.med) {
-      const suspended = item.med.status === 'suspended';
-      out.push({ cat: suspended ? 'med_suspended' : 'med_active', key: item.med.key, value: item.med.dose, unit: null, dt: null, status: suspended ? 'suspendido' : null, src });
+    if (item.allergy && item.superseded === null) {
+      if (item.allergy.polarity === 'allergic') out.push({ cat: 'allergy', key: item.allergy.name, value: item.allergy.reaction, unit: null, dt: null, status: null, src });
+      else if (item.allergy.polarity === 'tolerates') out.push({ cat: 'tolerance', key: item.allergy.name, value: 'tolerado', unit: null, dt: stamp(item.date, item.time), status: null, src });
+      else if (item.allergy.polarity === 'none') out.push({ cat: 'negation', key: item.allergy.name ? `alergia a ${item.allergy.name}` : 'alergias conocidas', value: 'ausente', unit: null, dt: null, status: null, src });
     }
-    if (item.allergy) {
-      if (item.allergy.polarity === 'allergic') out.push({ cat: 'allergy', key: item.allergy.name, value: null, unit: null, dt: null, status: null, src });
-      else if (item.allergy.polarity === 'none') out.push({ cat: 'negation', key: 'alergias conocidas', value: 'ausente', unit: null, dt: null, status: null, src });
-    }
-    for (const term of item.negations) out.push({ cat: 'negation', key: term, value: 'ausente', unit: null, dt: stamp(item.date, null), status: null, src });
+    for (const term of item.negations) out.push({ cat: 'negation', key: term, value: 'ausente', unit: null, dt: stamp(item.date, item.time), status: null, src });
     if (item.section === 'diagnoses' || item.section === 'pmh') out.push({ cat: 'dx', key: pad(item.raw), value: null, unit: null, dt: item.date, status: null, src });
+    const prose = PROSE_CAT[item.section];
+    if (prose) out.push({ cat: prose, key: pad(item.raw), value: null, unit: null, dt: stamp(item.date, item.time), status: null, src });
+  }
+  for (const row of note.meds) {
+    const live = row.entries.filter(entry => !entry.superseded && !excluded.has(entry.docId));
+    const render = (entry: { dose: string | null; freq: string | null }) => [entry.dose, entry.freq].filter(Boolean).join('/');
+    if (row.conflict) {
+      out.push({ cat: 'med_active', key: row.key, value: 'dosis discrepante entre fuentes', unit: null, dt: null, status: 'sin_resolver', src: live[0]?.docId ?? '' });
+      out.push({ cat: 'conflict', key: `${row.key} dosis`, value: live.map(entry => `${entry.docId}: ${render(entry)}`).join(' vs '), unit: null, dt: null, status: 'sin_resolver', src: live[0]?.docId ?? '' });
+    } else if (row.current) {
+      const suspended = row.current.status === 'suspended';
+      out.push({ cat: suspended ? 'med_suspended' : 'med_active', key: row.key, value: render(row.current) || null, unit: null, dt: suspended ? row.current.date : null, status: suspended ? 'suspendido' : null, src: row.current.docId });
+    }
+  }
+  for (const correction of note.corrections) {
+    if (excluded.has(correction.docId)) continue;
+    out.push({ cat: 'correction', key: correction.kind === 'allergy' ? `alergia: ${correction.from} -> ${correction.to}` : `dosis ${correction.subject}: ${correction.from} -> ${correction.to}`, value: correction.kind === 'allergy' ? `${correction.from} tolerado` : null, unit: null, dt: correction.date, status: null, src: correction.docId });
+    if (correction.kind === 'allergy') out.push({ cat: 'tolerance', key: correction.from, value: 'tolerado', unit: null, dt: correction.date, status: null, src: correction.docId });
   }
   return out;
 }
