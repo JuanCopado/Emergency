@@ -53,7 +53,7 @@ const ALIASES: Record<Exclude<SectionField, 'unassigned'>, string[]> = {
 };
 
 /** Case- and accent-insensitive comparison key. Used for matching only. */
-function fold(text: string): string {
+export function fold(text: string): string {
   return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 

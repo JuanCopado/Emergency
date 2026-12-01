@@ -977,3 +977,4 @@ R24 · 23/11/2026 · R8-PDF (etiqueta visible PDF/Documento) y R8-ORACLE (oracle
 - 2026-12-01: consolidación final del candidato PR163 (PR172 y PR164 fusionadas), plan vivo actualizado y operaciones administrativas del sistema de calidad documentadas; sin cambios clínicos.
 - 2026-12-01: Gemini V14-V15 FINAL integrado como solo revisión (11 perfiles P1 reemitidos, matriz de 51 perfiles en `pt-infomed-v15/`); 4 especificaciones de parche PT no aplicadas; sin cambios clínicos ni de decisiones aprobadas.
 - 2026-12-01: PR173 (distribución completa ARM64) fusionada en el candidato PR163 con auditoría APROBADO_TECNICO y CI 17/17; cabeza única de consolidación en la PR 174; sin cambios clínicos.
+- 2026-12-01: integración inteligente de notas clínicas (rama aislada): motor local extractivo y trazable en la pestaña de texto, PDF con capa de texto, discrepancias, conciliación farmacológica, informes y JSON; sin OCR ni modelo; sin cambios clínicos.
