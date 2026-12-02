@@ -15,7 +15,6 @@ assert.equal(createHash('sha256').update(source).digest('hex'), fixtures.source_
 assert.deepEqual([...new Set(fixtures.cases.map(c => c.regimen_id))].sort(), catalog.regimens.map(r => r.id).sort(), 'Fixtures must cover the entire catalog');
 const norm = s => String(s).replace(/\s+/g, ' ').trim();
 const at = (obj, path) => path.split('.').reduce((value, key) => value?.[key], obj);
-const labels = {age_months:'Edad (meses)', actual_weight_kg:'Peso real (kg)', ideal_weight_kg:'Peso ideal (kg)', adjusted_weight_kg:'Peso ajustado (kg)', egfr_mL_min:'Filtrado renal (mL/min)', known_renal_impairment:'Insuficiencia renal conocida', known_hepatic_impairment:'Insuficiencia hepática conocida'};
 const selectedLabels = {selected_duration_days:'Duración elegida', selected_dose_per_kg:'Dosis elegida dentro', selected_volume_ml:'Volumen elegido dentro'};
 const results = {started_at:new Date().toISOString(), clinical_status:'CLINICALLY_PENDING', source_sha256:fixtures.source_sha256, source_revision:catalog.source_revision, oracle:fixtures.oracle, cases:[], page_errors:[]};
 const repository = new URL('../../', import.meta.url);
@@ -48,7 +47,7 @@ await withClinicalApp(async ({page, base, browser}) => {
       const regimen = catalog.regimens.find(e => e.id === c.regimen_id);
       await page.goto(`${base}/pediatrics?regimen=${c.regimen_id}`);
       await page.locator('form#pediatric-input').waitFor();
-      const openDetails = () => page.evaluate(() => document.querySelectorAll('form#pediatric-input details').forEach(d => { d.open = true; }));
+      const openDetails = () => page.evaluate(() => globalThis.document.querySelectorAll('form#pediatric-input details').forEach(d => { d.open = true; }));
       await openDetails();
       const byField = (key) => page.locator(`form#pediatric-input [data-field="${key}"]`);
       for (const [key, value] of Object.entries(c.patient)) {

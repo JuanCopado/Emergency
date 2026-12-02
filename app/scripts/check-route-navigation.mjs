@@ -89,7 +89,7 @@ async function checkPediatricHistory(page, base, verify) {
   const state = () => { const u = new URL(page.url()); return { drug: u.searchParams.get('drug') ?? '', regimen: u.searchParams.get('regimen') ?? '' }; };
   const snapshot = async (mode, expectedDrug, expectedRegimen) => {
     await page.waitForFunction(({ expectedDrug, expectedRegimen }) => {
-      const u = new URL(location.href);
+      const u = new URL(globalThis.location.href);
       return (u.searchParams.get('drug') ?? '') === expectedDrug && (u.searchParams.get('regimen') ?? '') === expectedRegimen
         && document.querySelectorAll('form#pediatric-input').length === (expectedRegimen ? 1 : 0);
     }, { expectedDrug, expectedRegimen });

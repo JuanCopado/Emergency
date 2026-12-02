@@ -37,7 +37,7 @@ try {
   await page.getByRole('button', { name: /pautas restantes/ }).click();
   assert.equal(await page.getByLabel('Pautas disponibles').getByRole('listitem').count(), 89);
   const choose = async (id) => { await page.goto(`http://127.0.0.1:4174/pediatrics?regimen=${id}`); await page.locator('form#pediatric-input').waitFor(); };
-  const openDetails = () => page.evaluate(() => document.querySelectorAll('form#pediatric-input details').forEach(d => { d.open = true; }));
+  const openDetails = () => page.evaluate(() => globalThis.document.querySelectorAll('form#pediatric-input details').forEach(d => { d.open = true; }));
   const tick = (name) => page.getByLabel(name, { exact: true }).check();
   const calculate = () => page.getByRole('button', { name: 'Comprobar y calcular' }).click();
   const result = () => page.getByRole('region', { name: 'Resultado pediátrico' });
