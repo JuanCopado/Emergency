@@ -177,7 +177,67 @@
     "referenceNeeded": "Hay documentos con identidades incompatibles o sin acreditar y no se ha indicado el paciente del episodio: ninguno se incorpora (ni por mayoría ni por orden de importación). Indique el documento del paciente, o confirme o quite cada uno. Mientras persista el conflicto no se puede copiar, exportar ni aplicar.",
     "setReference": "Este es el paciente del episodio",
     "referenceChosen": "Paciente del episodio: «{{name}}»",
-    "changeReference": "Cambiar"
+    "changeReference": "Cambiar",
+    "ocr": {
+      "title": "Lectura de documentos escaneados (OCR local)",
+      "intro": "Dos motores de OCR leen la página en este equipo. Solo se propone un valor si ambos coinciden exactamente en cifra y unidad; aun así, nada entra en la nota hasta que usted confirme la identidad sobre la imagen original y cada campo, uno a uno.",
+      "languageNeeded": "Elija primero el idioma de los documentos importados.",
+      "unsupported": "Este idioma no tiene OCR fiable: el documento no se puede leer automáticamente.",
+      "loadSidecar": "Resultado de los motores (JSON del lector local)",
+      "loadImages": "Imágenes originales de las páginas",
+      "loadHint": "El lector local (ocr_engines.py --save-pages) genera el JSON y copia cada página. Cargue ambos: la imagen se identifica por su huella SHA-256 y debe ser la que leyeron los motores.",
+      "invalidFile": "El archivo no es un resultado válido del lector local.",
+      "page": "Página {{page}}",
+      "pageRejected": "Página rechazada: {{reason}}. No se incorpora nada de ella.",
+      "rejectReasons": {
+        "degraded": "los dos motores coinciden demasiado poco (imagen degradada)",
+        "empty": "sin texto legible",
+        "unsupported_language": "idioma sin OCR fiable",
+        "": "motivo no indicado"
+      },
+      "imageAlt": "Imagen original de la página {{page}}",
+      "imageMissing": "Falta la imagen original de esta página: sin ella no se puede confirmar identidad ni campos.",
+      "confirmIdentity": "He comprobado en la imagen original que el nombre y los identificadores de esta página corresponden al paciente del episodio.",
+      "confirmDates": "He comprobado en la imagen original las fechas de esta página (los motores no las leyeron igual).",
+      "identityMismatch": "Los motores leyeron distinto: {{tokens}}.",
+      "bothEngines": "leído igual por ambos motores",
+      "illegible": "Ilegible / revisar en la imagen",
+      "illegibleReasons": {
+        "no_counterpart": "un motor no lo leyó",
+        "row_mismatch": "filas distintas",
+        "pair_mismatch": "cifra o unidad distinta",
+        "context_mismatch": "fecha o encabezado distinto",
+        "unsupported_language": "idioma sin OCR fiable",
+        "unit_sequence_mismatch": "unidades en distinto orden",
+        "rows_unaligned": "filas sin alinear",
+        "page_rejected": "página rechazada"
+      },
+      "rowDisagreement": "Otra cifra de esta fila no coincidió: revise la fila completa.",
+      "fragment": "Fila leída",
+      "confirm": "Confirmar valor",
+      "reject": "Rechazar",
+      "typeFromImage": "Escribir desde la imagen",
+      "valueLabel": "valor",
+      "unitLabel": "unidad",
+      "saveTyped": "Guardar lo escrito",
+      "states": {
+        "pending": "pendiente",
+        "confirmed": "confirmado",
+        "edited": "escrito por el médico",
+        "rejected": "rechazado"
+      },
+      "illegibleLabels": "Marcados como ilegibles (no entran con valor): {{labels}}.",
+      "unresolved": "Hay {{count}} fragmento(s) numérico(s) que algún motor leyó y no se propusieron: revíselos en la imagen.",
+      "blockers": {
+        "identity_unconfirmed": "falta confirmar la identidad sobre la imagen",
+        "fields_pending": "quedan campos sin confirmar o rechazar",
+        "page_rejected": "página rechazada"
+      },
+      "apply": "Llevar a la integración ({{pages}} página(s))",
+      "pagesPending": "{{count}} página(s) aún con pasos pendientes: no se incorporan.",
+      "applied": "Documento OCR incorporado ({{pages}} página(s)). Sigue sujeto a la comprobación de identidad de la integración.",
+      "reconfirm": "Documento OCR: confirme de nuevo la identidad sobre la imagen en el panel OCR."
+    }
   },
   "en": {
     "unassignedHint": "There are {{count}} unclassified fragments that may contain data for these sections: assign them if appropriate.",
@@ -357,7 +417,67 @@
     "referenceNeeded": "Some documents have incompatible or unverified identities and no episode patient has been declared: none is added (neither by majority nor by import order). Pick the patient's document, or confirm or remove each one. While the conflict lasts, copying, exporting and applying are disabled.",
     "setReference": "This is the episode patient",
     "referenceChosen": "Episode patient: “{{name}}”",
-    "changeReference": "Change"
+    "changeReference": "Change",
+    "ocr": {
+      "title": "Scanned documents (local OCR)",
+      "intro": "Two OCR engines read the page on this device. A value is proposed only when both agree exactly on figure and unit; even then nothing reaches the note until you confirm the identity on the original image and each field, one by one.",
+      "languageNeeded": "Choose the language of the imported documents first.",
+      "unsupported": "This language has no reliable OCR: the document cannot be read automatically.",
+      "loadSidecar": "Engine output (JSON from the local reader)",
+      "loadImages": "Original page images",
+      "loadHint": "The local reader (ocr_engines.py --save-pages) writes the JSON and copies each page. Load both: the image is matched by its SHA-256 and must be the one the engines read.",
+      "invalidFile": "The file is not a valid result of the local reader.",
+      "page": "Page {{page}}",
+      "pageRejected": "Page rejected: {{reason}}. Nothing from it is incorporated.",
+      "rejectReasons": {
+        "degraded": "the two engines agree too little (degraded image)",
+        "empty": "no readable text",
+        "unsupported_language": "language without reliable OCR",
+        "": "no reason given"
+      },
+      "imageAlt": "Original image of page {{page}}",
+      "imageMissing": "The original image of this page is missing: identity and fields cannot be confirmed without it.",
+      "confirmIdentity": "I checked on the original image that the name and identifiers on this page belong to the episode patient.",
+      "confirmDates": "I checked the dates of this page on the original image (the engines did not read them identically).",
+      "identityMismatch": "The engines read differently: {{tokens}}.",
+      "bothEngines": "read identically by both engines",
+      "illegible": "Illegible / check the image",
+      "illegibleReasons": {
+        "no_counterpart": "one engine did not read it",
+        "row_mismatch": "different rows",
+        "pair_mismatch": "figure or unit differs",
+        "context_mismatch": "date or heading differs",
+        "unsupported_language": "language without reliable OCR",
+        "unit_sequence_mismatch": "units in a different order",
+        "rows_unaligned": "rows not aligned",
+        "page_rejected": "page rejected"
+      },
+      "rowDisagreement": "Another figure on this row did not match: check the whole row.",
+      "fragment": "Row read",
+      "confirm": "Confirm value",
+      "reject": "Reject",
+      "typeFromImage": "Type from the image",
+      "valueLabel": "value",
+      "unitLabel": "unit",
+      "saveTyped": "Save typed value",
+      "states": {
+        "pending": "pending",
+        "confirmed": "confirmed",
+        "edited": "typed by the physician",
+        "rejected": "rejected"
+      },
+      "illegibleLabels": "Marked illegible (they do not enter with a value): {{labels}}.",
+      "unresolved": "{{count}} numeric fragment(s) that an engine read were not proposed: check them on the image.",
+      "blockers": {
+        "identity_unconfirmed": "identity on the image not confirmed",
+        "fields_pending": "fields still to confirm or reject",
+        "page_rejected": "page rejected"
+      },
+      "apply": "Send to the integration ({{pages}} page(s))",
+      "pagesPending": "{{count}} page(s) still have pending steps: not incorporated.",
+      "applied": "OCR document incorporated ({{pages}} page(s)). It is still subject to the integration's identity check.",
+      "reconfirm": "OCR document: confirm the identity on the image again in the OCR panel."
+    }
   },
   "pt": {
     "unassignedHint": "Há {{count}} fragmentos sem classificação que podem conter dados destes campos: atribua-os se for caso disso.",
@@ -537,7 +657,67 @@
     "referenceNeeded": "Há documentos com identidades incompatíveis ou por comprovar e não foi indicado o doente do episódio: nenhum é incorporado (nem por maioria nem por ordem de importação). Indique o documento do doente, ou confirme ou remova cada um. Enquanto o conflito persistir não é possível copiar, exportar nem aplicar.",
     "setReference": "Este é o doente do episódio",
     "referenceChosen": "Doente do episódio: «{{name}}»",
-    "changeReference": "Alterar"
+    "changeReference": "Alterar",
+    "ocr": {
+      "title": "Documentos digitalizados (OCR local)",
+      "intro": "Dois motores de OCR leem a página neste equipamento. Só se propõe um valor se ambos coincidirem exatamente em valor e unidade; mesmo assim, nada entra na nota até confirmar a identidade na imagem original e cada campo, um a um.",
+      "languageNeeded": "Escolha primeiro o idioma dos documentos importados.",
+      "unsupported": "Este idioma não tem OCR fiável: o documento não pode ser lido automaticamente.",
+      "loadSidecar": "Resultado dos motores (JSON do leitor local)",
+      "loadImages": "Imagens originais das páginas",
+      "loadHint": "O leitor local (ocr_engines.py --save-pages) gera o JSON e copia cada página. Carregue ambos: a imagem é identificada pelo SHA-256 e tem de ser a que os motores leram.",
+      "invalidFile": "O ficheiro não é um resultado válido do leitor local.",
+      "page": "Página {{page}}",
+      "pageRejected": "Página rejeitada: {{reason}}. Nada dela é incorporado.",
+      "rejectReasons": {
+        "degraded": "os dois motores coincidem demasiado pouco (imagem degradada)",
+        "empty": "sem texto legível",
+        "unsupported_language": "idioma sem OCR fiável",
+        "": "motivo não indicado"
+      },
+      "imageAlt": "Imagem original da página {{page}}",
+      "imageMissing": "Falta a imagem original desta página: sem ela não se pode confirmar identidade nem campos.",
+      "confirmIdentity": "Verifiquei na imagem original que o nome e os identificadores desta página correspondem ao doente do episódio.",
+      "confirmDates": "Verifiquei na imagem original as datas desta página (os motores não as leram de forma igual).",
+      "identityMismatch": "Os motores leram de forma diferente: {{tokens}}.",
+      "bothEngines": "lido de forma igual pelos dois motores",
+      "illegible": "Ilegível / rever na imagem",
+      "illegibleReasons": {
+        "no_counterpart": "um motor não o leu",
+        "row_mismatch": "linhas diferentes",
+        "pair_mismatch": "valor ou unidade diferente",
+        "context_mismatch": "data ou cabeçalho diferente",
+        "unsupported_language": "idioma sem OCR fiável",
+        "unit_sequence_mismatch": "unidades em ordem diferente",
+        "rows_unaligned": "linhas sem alinhar",
+        "page_rejected": "página rejeitada"
+      },
+      "rowDisagreement": "Outro valor desta linha não coincidiu: reveja a linha completa.",
+      "fragment": "Linha lida",
+      "confirm": "Confirmar valor",
+      "reject": "Rejeitar",
+      "typeFromImage": "Escrever a partir da imagem",
+      "valueLabel": "valor",
+      "unitLabel": "unidade",
+      "saveTyped": "Guardar o escrito",
+      "states": {
+        "pending": "pendente",
+        "confirmed": "confirmado",
+        "edited": "escrito pelo médico",
+        "rejected": "rejeitado"
+      },
+      "illegibleLabels": "Marcados como ilegíveis (não entram com valor): {{labels}}.",
+      "unresolved": "{{count}} fragmento(s) numérico(s) lido(s) por um motor não foram propostos: reveja-os na imagem.",
+      "blockers": {
+        "identity_unconfirmed": "falta confirmar a identidade na imagem",
+        "fields_pending": "há campos por confirmar ou rejeitar",
+        "page_rejected": "página rejeitada"
+      },
+      "apply": "Levar para a integração ({{pages}} página(s))",
+      "pagesPending": "{{count}} página(s) ainda com passos pendentes: não são incorporadas.",
+      "applied": "Documento OCR incorporado ({{pages}} página(s)). Continua sujeito à verificação de identidade da integração.",
+      "reconfirm": "Documento OCR: confirme de novo a identidade na imagem no painel OCR."
+    }
   },
   "zh": {
     "unassignedHint": "有 {{count}} 个未分类片段，可能包含这些部分的数据：请酌情归类。",
@@ -717,6 +897,66 @@
     "referenceNeeded": "部分文档的身份不一致或未核实，且尚未指明本次就诊的患者：均不纳入（既不按多数也不按导入顺序）。请指明患者所属文档，或逐一确认或移除。冲突存在期间无法复制、导出或应用。",
     "setReference": "这是本次就诊的患者",
     "referenceChosen": "本次就诊患者：“{{name}}”",
-    "changeReference": "更改"
+    "changeReference": "更改",
+    "ocr": {
+      "title": "扫描文档（本地 OCR）",
+      "intro": "两个 OCR 引擎在本设备上读取页面。仅当两者的数值和单位完全一致时才会提出该值；即便如此，在您对照原始图像确认身份并逐项确认字段之前，任何内容都不会进入病历。",
+      "languageNeeded": "请先选择导入文档的语言。",
+      "unsupported": "该语言没有可靠的 OCR：无法自动读取此文档。",
+      "loadSidecar": "引擎结果（本地读取器的 JSON）",
+      "loadImages": "页面原始图像",
+      "loadHint": "本地读取器（ocr_engines.py --save-pages）生成 JSON 并复制每一页。请同时加载两者：图像通过 SHA-256 识别，必须与引擎读取的一致。",
+      "invalidFile": "该文件不是本地读取器的有效结果。",
+      "page": "第 {{page}} 页",
+      "pageRejected": "页面已拒绝：{{reason}}。该页内容不会纳入。",
+      "rejectReasons": {
+        "degraded": "两个引擎一致度过低（图像质量差）",
+        "empty": "无可读文本",
+        "unsupported_language": "语言没有可靠的 OCR",
+        "": "未说明原因"
+      },
+      "imageAlt": "第 {{page}} 页的原始图像",
+      "imageMissing": "缺少此页的原始图像：没有它就无法确认身份和字段。",
+      "confirmIdentity": "我已在原始图像上核对：此页的姓名和标识符属于本次就诊的患者。",
+      "confirmDates": "我已在原始图像上核对此页日期（两个引擎读取不一致）。",
+      "identityMismatch": "两个引擎读取不同：{{tokens}}。",
+      "bothEngines": "两个引擎读取一致",
+      "illegible": "无法辨认 / 请查看图像",
+      "illegibleReasons": {
+        "no_counterpart": "有一个引擎未读到",
+        "row_mismatch": "行不同",
+        "pair_mismatch": "数值或单位不同",
+        "context_mismatch": "日期或标题不同",
+        "unsupported_language": "语言没有可靠的 OCR",
+        "unit_sequence_mismatch": "单位顺序不同",
+        "rows_unaligned": "行未对齐",
+        "page_rejected": "页面已拒绝"
+      },
+      "rowDisagreement": "此行的另一个数值不一致：请检查整行。",
+      "fragment": "读取的行",
+      "confirm": "确认数值",
+      "reject": "拒绝",
+      "typeFromImage": "根据图像输入",
+      "valueLabel": "数值",
+      "unitLabel": "单位",
+      "saveTyped": "保存输入",
+      "states": {
+        "pending": "待处理",
+        "confirmed": "已确认",
+        "edited": "医生输入",
+        "rejected": "已拒绝"
+      },
+      "illegibleLabels": "已标记为无法辨认（不带数值）：{{labels}}。",
+      "unresolved": "有 {{count}} 个数字片段被某个引擎读到但未提出：请在图像上核对。",
+      "blockers": {
+        "identity_unconfirmed": "尚未在图像上确认身份",
+        "fields_pending": "仍有字段待确认或拒绝",
+        "page_rejected": "页面已拒绝"
+      },
+      "apply": "送入整合（{{pages}} 页）",
+      "pagesPending": "{{count}} 页仍有未完成步骤：不会纳入。",
+      "applied": "已纳入 OCR 文档（{{pages}} 页）。仍需通过整合的身份检查。",
+      "reconfirm": "OCR 文档：请在 OCR 面板中重新对照图像确认身份。"
+    }
   }
 }

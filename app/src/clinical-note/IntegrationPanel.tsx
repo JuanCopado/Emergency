@@ -3,9 +3,10 @@ import { useNoteDraftField } from './draft';
 import { fillCopy, useIntegrationCopy } from './integrationCopy';
 import {
   addManual, integrate, makeDoc, removeDoc, setOverride, sourceContext, suggestScope, upsertDoc,
-  type Flag, type Item, type ItemSource, type Scope,
+  type Flag, type Item, type ItemSource, type Scope, type SourceDoc,
 } from './integration/engine';
 import { ingestFile, newDocId } from './integration/ingest';
+import OcrReviewPanel from './OcrReviewPanel';
 import { supportOf } from './integration/docinfo';
 import { LANGUAGES } from '../i18n';
 import { buildJson, buildReport, planFieldApplication, REPORT_KINDS, type ReportKind } from './integration/reports';
@@ -102,6 +103,13 @@ export default function IntegrationPanel({ current, onApply, onUseAsReport, hasI
     setNotices(messages);
     setState(next);
     setStatus(fillCopy(copy.extractDone, { items: integrate(next).items.length, docs: next.docs.length, flags: integrate(next).flags.length }));
+  }
+
+  /** An OCR document arrives only from the OCR panel, after identity on the image and every field were confirmed there. */
+  function addOcrDocument(doc: SourceDoc) {
+    const next = upsertDoc(state, { ...doc, scope: suggestScope(state, doc, text) });
+    setState({ ...next, confirmedDocIds: [...new Set([...(state.confirmedDocIds ?? []), doc.id])] });
+    setStatus(fillCopy(copy.extractDone, { items: integrate({ ...next, confirmedDocIds: [...(state.confirmedDocIds ?? []), doc.id] }).items.length, docs: next.docs.length, flags: 0 }));
   }
 
   function addText() {
@@ -256,6 +264,8 @@ export default function IntegrationPanel({ current, onApply, onUseAsReport, hasI
         <p role="status" aria-live="polite" className="mt-2 text-sm text-muted" data-testid="integration-status">{status}</p>
       </div>
 
+      <OcrReviewPanel language={state.inputLanguage} onApply={addOcrDocument} />
+
       {(note.quarantined.length > 0 || note.referenceDocId) && (
         <div role={note.quarantined.length > 0 ? 'alert' : 'status'} className="rounded-2xl border border-danger bg-surface p-4 text-sm" data-testid="integration-blocked">
           {note.referenceDocId && (
@@ -278,7 +288,9 @@ export default function IntegrationPanel({ current, onApply, onUseAsReport, hasI
                       {note.needsReference && !entry.reasons.includes('ocr') && (
                         <button type="button" className="btn-ghost min-h-11" data-testid="integration-set-reference" onClick={() => setState({ ...state, referenceDocId: entry.docId, confirmedDocIds: [] })}>{copy.setReference}</button>
                       )}
-                      <button type="button" className="btn-ghost min-h-11" onClick={() => setState({ ...state, confirmedDocIds: [...(state.confirmedDocIds ?? []), entry.docId] })}>{copy.confirmDoc}</button>
+                      {doc?.ocr
+                        ? <span className="text-xs text-muted" data-testid="integration-ocr-reconfirm">{copy.ocr.reconfirm}</span>
+                        : <button type="button" className="btn-ghost min-h-11" onClick={() => setState({ ...state, confirmedDocIds: [...(state.confirmedDocIds ?? []), entry.docId] })}>{copy.confirmDoc}</button>}
                       <button type="button" className="btn-ghost min-h-11" onClick={() => setState(removeDoc(state, entry.docId))}>{copy.remove}</button>
                     </li>
                   );

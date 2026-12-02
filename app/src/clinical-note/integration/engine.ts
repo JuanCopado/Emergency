@@ -85,7 +85,7 @@ export type Override = { text?: string; deleted?: boolean; section?: Section };
 export type ManualItem = { id: string; section: Section; text: string };
 export type IntegrationState = {
   docs: SourceDoc[]; overrides: Record<string, Override>; manual: ManualItem[];
-  acknowledged: string[]; samePatientConfirmed: boolean;
+  acknowledged: string[];
   /** Documents the clinician confirmed as belonging to this patient despite an identity warning. */
   confirmedDocIds?: string[];
   /** The document the clinician declared as the episode patient (identity anchor). Never set by the engine. */
@@ -126,7 +126,7 @@ export type IntegratedNote = {
   replaced: { itemKey: string; factKey: string; byDocId: string }[];
 };
 
-export const emptyState = (): IntegrationState => ({ docs: [], overrides: {}, manual: [], acknowledged: [], samePatientConfirmed: false, confirmedDocIds: [], inputLanguage: null, episodeDate: null });
+export const emptyState = (): IntegrationState => ({ docs: [], overrides: {}, manual: [], acknowledged: [], confirmedDocIds: [], inputLanguage: null, episodeDate: null });
 
 export function makeDoc(partial: Pick<SourceDoc, 'id' | 'name' | 'kind' | 'text'> & Partial<SourceDoc>): SourceDoc {
   return { scope: 'current', docDate: findDocDate(partial.text), docTime: findDocTime(partial.text), scanned: false, pages: null, ...partial };
@@ -344,6 +344,14 @@ function parseLabs(folded: string, ctx: Ctx, gasOnly?: boolean): Fact[] {
         sample: analyte.gas ? sample : null, relative: match[3] ? match[3].replace(/\s+/g, ' ') : null, unitImplied: null,
       });
     }
+  }
+  // A value that the source marks as unreadable (e.g. a scanned report): kept as an explicit «ILEGIBLE» fact, never guessed or dropped.
+  for (const { analyte } of ANALYTE_RES) {
+    if (gasOnly === true && !analyte.gas) continue;
+    const names = analyte.names.map(name => fold(name).replace(/\./g, '\\.').replace(/ /g, '\\s+')).join('|');
+    const illegible = new RegExp(`(?<![\\p{L}\\p{N}])(?:${names})(?![\\p{L}\\p{N}])\\s*[:=]?\\s*(?:valor\\s+)?(?:ilegible|ilegivel|illegible|no\\s+legible)(?![\\p{L}])`, 'iu');
+    if (!illegible.test(folded)) continue;
+    facts.push({ kind: analyte.gas ? 'gas' : 'lab', key: analyte.key, name: analyte.label, value: 'ILEGIBLE', unit: null, numeric: null, date: ctx.date, time: ctx.time, sample: analyte.gas ? sample : null, relative: null, unitImplied: null });
   }
   return facts;
 }
@@ -728,7 +736,10 @@ export function integrate(state: IntegrationState): IntegratedNote {
   const quarantined: IntegratedNote['quarantined'] = [];
   for (const entry of verdict.quarantined) {
     if (!(entry.reasons.length === 1 && entry.reasons[0] === 'ocr')) addFlag('patient_mismatch', entry.level === 'incompatible' ? 'alert' : 'warn', [], [verdict.reference ?? '', entry.docId].filter(Boolean), { reasons: entry.reasons.join(',') });
-    if (state.samePatientConfirmed || confirmed.has(entry.docId)) continue;
+    // Confirmation is per document. An OCR document is released only when `ocr` is its sole reason: a confirmation never lifts an
+    // incompatible or unverified identity of a document that was also read by OCR.
+    const ocrDoc = state.docs.find(candidate => candidate.id === entry.docId)?.ocr === true;
+    if (confirmed.has(entry.docId) && (!ocrDoc || entry.reasons.every(reason => reason === 'ocr'))) continue;
     quarantined.push(entry);
     addFlag('identity_quarantined', 'alert', [], [entry.docId], { reasons: entry.reasons.join(','), level: entry.level });
   }
