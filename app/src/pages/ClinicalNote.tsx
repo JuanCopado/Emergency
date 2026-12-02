@@ -135,6 +135,7 @@ const numberOrNull=(value:string)=>{
 const noteLanguages: Record<LangCode, ClinicalNotePayload['language']> = {
   pt: 'pt-PT', es: 'es-ES', en: 'en', zh: 'zh',
 };
+type PreviewRequest = { revision: number; snapshot: string };
 
 export default function ClinicalNote(){
   return <ClinicalNoteDraftScope><ClinicalNoteEditor /></ClinicalNoteDraftScope>;
@@ -245,6 +246,9 @@ function ClinicalNoteEditor(){
  const [infusionInputs,setInfusionInputs]=useState<InfusionPatch>({});
  // The server preview is bound to the note snapshot it was requested for; it is kept, marked obsolete, after edits.
  const [therapyPreview,setTherapyPreview]=useState<TherapyPreview|null>(null);
+ const previewRequest=useRef<PreviewRequest|null>(null);
+ const [previewPending,setPreviewPending]=useState<PreviewRequest|null>(null);
+ const [previewFailure,setPreviewFailure]=useState<{revision:number;snapshot:string|null;message:string}|null>(null);
  const latestPreviewSnapshot=useRef<()=>string|null>(()=>null);
  // TESTS → anion-gap state. Transient: a prepared candidate is bound to the note snapshot it came from.
  const [testsSelected,setTestsSelected]=useState<TestReportReference|null>(null);
@@ -325,7 +329,8 @@ function ClinicalNoteEditor(){
  const weightNumber=numberOrNull(therapyWeight);
  const therapyWeightInvalid=Boolean(therapyWeight.trim())&&(weightNumber===null||weightNumber<=0);
  const therapyContext:TherapyContext={weight_kg:weightNumber,allergies_reviewed:therapyAllergiesReviewed};
- const therapyCaseCurrent=Boolean(therapeuticPlan&&!numericStop&&therapyGeneratedContext===therapyContextSnapshot(buildNote(),therapySelection,therapyContext,lines(flowCoexisting).map(x=>x.slice(0,200)).slice(0,20)));
+ const therapyCaseSnapshot=therapeuticPlan&&!numericStop?therapyContextSnapshot(buildNote(),therapySelection,therapyContext,lines(flowCoexisting).map(x=>x.slice(0,200)).slice(0,20)):null;
+ const therapyCaseCurrent=therapyCaseSnapshot!==null&&therapyGeneratedContext===therapyCaseSnapshot;
  const therapyReviewValid=Boolean(therapyCaseCurrent&&hasTherapeuticReceipt(therapeuticReview)&&therapyValidatedSnapshot===therapyReviewSnapshot(buildNote()));
  const therapyRequired=Boolean(therapeuticPlan||plan.trim()||assessment?.treatment_suggestions.length);
  const exportBlocked=baseExportBlocked||(therapyRequired&&!therapyReviewValid);
@@ -558,7 +563,7 @@ function ClinicalNoteEditor(){
  const therapyEdited=Boolean(therapeuticPlan&&THERAPEUTIC_SECTION_KEYS.some(key=>therapeuticPlan.sections[key]!==therapyOriginalSections?.[key]));
  // P2: alerts are stale only when the case/context changed. A free-text edit leaves them as computed for the generated text,
  // and a current manual review of this version is never presented as missing.
- const therapyAlertsStale=Boolean(therapeuticPlan&&!therapyCaseCurrent);
+ const therapyAlertStaleness=therapeuticPlan&&!therapyCaseCurrent?(therapyGeneratedContext===null?'authorization-revoked':'case-change'):null;
  const therapyAlertsEdited=Boolean(therapeuticPlan&&therapyCaseCurrent&&therapyEdited);
  latestNoteSnapshot.current=()=>{try{return noteRequestSnapshot(buildNote());}catch{return null;}};
  const testsCandidateCurrent=Boolean(testsCandidate&&testsCandidate.snapshot===latestNoteSnapshot.current());
@@ -608,22 +613,42 @@ function ClinicalNoteEditor(){
    }catch(error){if(stillCurrent())setTestsError(connectionErrorMessage(error,ui)??(error instanceof Error?error.message:therapyCopy.errorValidate));}
    finally{if(requestId===testsRequestId.current)setTestsBusy(false);}
  }
- latestPreviewSnapshot.current=()=>{try{return therapyReviewSnapshot(buildNote());}catch{return null;}};
- const previewCurrent=Boolean(therapyPreview&&!therapyPreview.error&&therapyPreview.snapshot===latestPreviewSnapshot.current());
+ function previewSnapshot(note:ClinicalNotePayload){
+   // Include the complete payload and treatment context. Only the timestamp generated on each build is transient.
+   const stableNote={...note,clinician_validation:{...note.clinician_validation,reviewed_at:null}};
+   return JSON.stringify([therapyCaseSnapshot,noteRequestSnapshot(stableNote)]);
+ }
+ latestPreviewSnapshot.current=()=>numericStop?null:previewSnapshot(buildNote());
+ const currentPreviewSnapshot=therapyPreview||previewPending||previewFailure?latestPreviewSnapshot.current():null;
+ const previewCurrent=Boolean(therapyPreview&&therapyPreview.snapshot===currentPreviewSnapshot);
+ const previewLoading=Boolean(previewPending&&previewPending.revision===noteRevision.current&&previewPending.snapshot===currentPreviewSnapshot);
+ const previewError=previewFailure&&previewFailure.revision===noteRevision.current&&previewFailure.snapshot===currentPreviewSnapshot?previewFailure.message:null;
  // Server preview: the same note-to-sections source as Word/PDF. The client never composes or serialises the text.
  // The note is built without export_allowed; any response for a note that has since changed is discarded.
  async function previewExport(){
    const revision=noteRevision.current;
    let note:ClinicalNotePayload;
-   try{note=buildNote();}catch(error){setTherapyPreview({revision,snapshot:'',text:'',reviewed:false,blocked:false,issues:[],error:error instanceof Error?error.message:therapyCopy.errorValidate});return;}
-   const snapshot=therapyReviewSnapshot(note);
-   const stillCurrent=()=>revision===noteRevision.current&&latestPreviewSnapshot.current()===snapshot;
+   try{note=buildNote();}catch(error){
+     previewRequest.current=null;
+     setPreviewPending(null);
+     setPreviewFailure({revision,snapshot:null,message:error instanceof Error?error.message:therapyCopy.errorValidate});
+     return;
+   }
+   const snapshot=previewSnapshot(note);
+   if(previewRequest.current?.revision===revision&&previewRequest.current.snapshot===snapshot) return;
+   const request={revision,snapshot};
+   previewRequest.current=request;
+   setPreviewPending(request);
+   setPreviewFailure(null);
+   const stillCurrent=()=>active.current&&previewRequest.current===request&&revision===noteRevision.current&&latestPreviewSnapshot.current()===snapshot;
    try{
      const result=await previewTherapeuticFlow(note);
      if(!stillCurrent()) return;
-     setTherapyPreview({revision,snapshot,text:result.text,reviewed:result.reviewed,blocked:result.blocked,issues:result.issues.map(issue=>issue.message)});
+     setTherapyPreview({snapshot,text:result.text,reviewed:result.reviewed,blocked:result.blocked,issues:result.issues.map(issue=>issue.message)});
    }catch(error){
-     if(stillCurrent()) setTherapyPreview({revision,snapshot,text:'',reviewed:false,blocked:false,issues:[],error:connectionErrorMessage(error,ui)??(error instanceof Error?error.message:therapyCopy.errorValidate)});
+     if(stillCurrent()) setPreviewFailure({revision,snapshot,message:connectionErrorMessage(error,ui)??(error instanceof Error?error.message:therapyCopy.errorValidate)});
+   }finally{
+     if(active.current&&previewRequest.current===request){previewRequest.current=null;setPreviewPending(null);}
    }
  }
  async function runFlow(query:string,selection:TherapySelection=therapySelection,infusion:InfusionPatch=infusionInputs){
@@ -1003,15 +1028,15 @@ function ClinicalNoteEditor(){
         result:flowResult,stale:flowStale,currentPlan:therapeuticPlan,canApply:flowCanApply,applyReplaces:Boolean(therapeuticPlan),
         onApply:()=>{if(flowResult)applyFlowResult(flowResult);}}}
       contractPrefill={{...(weightNumber!==null&&!therapyWeightInvalid?{weight_kg:String(weightNumber)}:{}),...(numberOrNull(age)!==null?(ageUnit==='years'?{age_years:String(numberOrNull(age))}:{age_months:String(numberOrNull(age))}):{})}}
-      alertsStale={therapyAlertsStale} alertsEdited={therapyAlertsEdited}
-      preview={therapyPreview} previewCurrent={previewCurrent} onPreview={()=>void previewExport()}
+      alertStaleness={therapyAlertStaleness} alertsEdited={therapyAlertsEdited}
+      preview={therapyPreview} previewCurrent={previewCurrent} previewLoading={previewLoading} previewError={previewError} onPreview={()=>void previewExport()}
       selection={therapySelection} catalog={therapyCatalog} catalogError={therapyCatalogError}
       onSelection={changeTherapySelection} weight={therapyWeight} weightInvalid={therapyWeightInvalid}
       onWeight={value=>{setTherapyWeight(value);touch();}} allergiesReviewed={therapyAllergiesReviewed}
       onAllergiesReviewed={checked=>{setTherapyAllergiesReviewed(checked);touch();}} recordedAllergies={allergies}
       privacyReviewed={privacyAck} onPrivacyReviewed={changePrivacy}
       canSuggest={canSuggestTherapy&&Boolean(therapySelection.label.trim())} busy={therapyBusy} onSuggest={()=>void requestTherapy()}
-      plan={therapeuticPlan} reviewValid={therapyReviewValid} needsRegeneration={Boolean(therapeuticPlan&&!therapyCaseCurrent)}
+      plan={therapeuticPlan} reviewValid={therapyReviewValid}
       editing={therapyEditing} onEdit={()=>{setTherapyEditing(true);touch();}} onSection={changeTherapySection}
       confirmations={therapyConfirmations} onConfirmation={changeTherapyConfirmation}
       canValidate={canValidateTherapy} onValidate={()=>void validateTherapy()}

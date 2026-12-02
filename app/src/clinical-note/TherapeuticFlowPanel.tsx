@@ -1,6 +1,6 @@
-import type { FlowAlert, FlowFacts, FlowReconciliation, FlowReconciliationRule, TherapeuticFlow, TherapeuticFlowRequest, TherapeuticFlowResponse, TherapeuticPlan, TherapySelection } from './types';
+import type { FlowAlert, FlowFacts, FlowInfusionPreparation, FlowReconciliation, FlowReconciliationRule, TherapeuticFlow, TherapeuticFlowRequest, TherapeuticFlowResponse, TherapeuticPlan, TherapySelection } from './types';
 import { useTherapyCopy } from './therapyCopy';
-import { alertSeverityText, alertTitle, localizedAlertText, testKindText, testProvenanceText } from './therapyPresentation';
+import { alertActionContext, alertSeverityText, alertTitle, localizedAlertText, testKindText, testProvenanceText } from './therapyPresentation';
 import { THERAPEUTIC_SECTION_KEYS } from './therapeuticReview';
 import { formatCanonicalNumber, parseDecimal, parseFiniteDecimal } from '../lib/format';
 import { useState } from 'react';
@@ -117,15 +117,16 @@ export function FlowAlertList({ alerts, c, compact = false, stale = false }: { a
   return <ul className={compact ? 'mt-2 space-y-2' : 'space-y-2'} aria-label={c.alertsTitle}>
     {sortAlerts(alerts).map((alert, index) => {
       // Green is never used for alerts: a clear result only means "no issue within the checked coverage".
-      // When the case or the text changed, no result is presented as current: all alerts need re-evaluation.
-      const stop = alert.severity === 'STOP';
-      const state = stale ? 'not_evaluable' : alert.state;
-      const tone = stop || state === 'detected' ? 'border-danger text-danger' : state === 'not_evaluable' ? 'border-warn text-warn' : 'border-border';
+      // Staleness requires re-evaluation while preserving the visual priority of an earlier hazard or STOP.
+      const hazard = alert.severity === 'STOP' || alert.state === 'detected';
+      const state = hazard ? 'detected' : stale ? 'not_evaluable' : alert.state;
+      const tone = state === 'detected' ? 'border-danger text-danger' : state === 'not_evaluable' ? 'border-warn text-warn' : 'border-border';
       const title = alertTitle(alert.code, c);
       const kind = alertKindText(alert, c);
       const translated = localizedAlertText(alert, c);
+      const actionContext = alertActionContext(alert, c);
       return <li key={`${alert.code}-${index}`} className={`min-w-0 rounded-xl border bg-surface-2 p-3 text-sm [overflow-wrap:anywhere] ${tone}`} data-testid="flow-alert" data-code={alert.code} data-severity={alert.severity} data-state={alert.state} data-kind={alert.kind} data-stale={stale || undefined}>
-        <h4 className="flex items-start gap-2 font-semibold"><StateIcon state={stop ? 'detected' : state}/><span className="min-w-0">{title}</span></h4>
+        <h4 className="flex items-start gap-2 font-semibold"><StateIcon state={state}/><span className="min-w-0">{title}</span></h4>
         <p className="mt-0.5 text-xs font-semibold" data-testid="flow-alert-status">
           <bdi data-testid="flow-alert-severity">{alertSeverityText(alert.severity, c)}</bdi>
           {' · '}{stale ? c.alertReevaluate : alertStateText(alert.state, c)}
@@ -133,7 +134,8 @@ export function FlowAlertList({ alerts, c, compact = false, stale = false }: { a
         </p>
         <div className="mt-1 space-y-1 whitespace-pre-wrap text-fg">
           <p dir="auto">{translated?.message ?? alert.message}</p>
-          <p><span className="font-semibold">{c.alertAction}:</span> <span dir="auto" className="[unicode-bidi:isolate]">{translated?.action ?? alert.action}</span></p>
+          <p><span className="font-semibold">{actionContext ? c.alertGeneralAction : c.alertAction}:</span> <span dir="auto" className="[unicode-bidi:isolate]">{translated?.action ?? alert.action}</span></p>
+          {actionContext && <p className="text-xs text-muted">{actionContext}</p>}
         </div>
         <p className="mt-1 text-xs text-muted">
           <span className="font-semibold">{c.alertAffected}:</span> <bdi>{alert.affected === 'plan' ? c.alertAffectedPlan : alert.affected}</bdi>
@@ -151,6 +153,16 @@ export function FlowAlertList({ alerts, c, compact = false, stale = false }: { a
       </li>;
     })}
   </ul>;
+}
+
+export function FlowBlockingIssues({ issues, c, testId = 'flow-blocking-issues' }: { issues: string[]; c: Copy; testId?: string }) {
+  if (!issues.length) return null;
+  return <div role="alert" aria-atomic="true" className="space-y-1 rounded-xl border border-danger p-3 text-sm" data-testid={testId}>
+    <h4 className="font-semibold text-danger">{c.flowBlockingIssuesTitle}</h4>
+    <ul className="list-disc space-y-1 ps-5">
+      {issues.map((issue, index) => <li key={index} dir="auto" className="whitespace-pre-wrap [overflow-wrap:anywhere]">{issue}</li>)}
+    </ul>
+  </div>;
 }
 
 function sourceUpdateText(state: 'monitor_not_available' | 'publication_detected' | 'change_reviewed' | 'incorporated', c: Copy): string {
@@ -241,17 +253,28 @@ export function FlowTests({ tests, c }: { tests: NonNullable<TherapeuticFlow['te
   </section>;
 }
 
-function FlowSummary({ flow, c, sources, locale, busy, onInfusion }: { flow: TherapeuticFlow; c: Copy; sources: string[]; locale: string; busy: boolean; onInfusion: (patch: InfusionPatch) => void }) {
+function InfusionPreparationRecipe({ preparation, c, locale }: { preparation: FlowInfusionPreparation; c: Copy; locale: string }) {
+  const substitutions: Record<string, string> = {
+    '{amount}': formatCanonicalNumber(preparation.amount_mg, locale),
+    '{volume}': formatCanonicalNumber(preparation.final_volume_ml, locale),
+  };
+  return c.infusionPreparationRecipe.split(/(\{amount\}|\{volume\}|\{diluent\})/).map((part, index) => {
+    if (part === '{diluent}') return <span key={index} dir="auto" className="[unicode-bidi:isolate]">{preparation.diluent}</span>;
+    return Object.hasOwn(substitutions, part) ? <bdi key={index} dir="ltr">{substitutions[part]}</bdi> : part;
+  });
+}
+
+function FlowSummary({ flow, c, sources, locale, busy, hasBlockingIssues, onInfusion }: { flow: TherapeuticFlow; c: Copy; sources: string[]; locale: string; busy: boolean; hasBlockingIssues: boolean; onInfusion: (patch: InfusionPatch) => void }) {
   const { recognized } = flow;
   const infusion = flow.infusion;
   return <div className="space-y-2 text-sm">
     <p className="font-semibold" data-testid="flow-completeness" data-completeness={flow.completeness}>{completenessText(flow, c)}</p>
     <p data-testid="flow-recognized">{c.flowRecognized}: {c.flowDrug} <strong>{recognized.drug ?? c.flowNone}</strong> · {c.flowAge} {recognized.age_years ?? '—'}{recognized.age_years !== null ? ` ${c.years}` : ''} · {c.weight} {recognized.weight_kg ?? '—'}</p>
-    {recognized.unknown_drug_request && <p role="alert" className="font-semibold text-danger">{c.flowUnknownDrug}</p>}
+    {recognized.unknown_drug_request && <p role={hasBlockingIssues ? undefined : 'alert'} className="font-semibold text-danger">{c.flowUnknownDrug}</p>}
     {infusion && <div className="space-y-1 rounded-xl border border-border p-3" data-testid="flow-infusion">
       <p className="font-semibold">{c.infusionTitle}</p>
       <p>{c.infusionDose}: <strong>{formatCanonicalNumber(infusion.dose_mcg_min, locale)} mcg/min</strong> · {c.infusionConcentration}: {formatCanonicalNumber(infusion.concentration_mcg_ml, locale)} mcg/mL · {c.infusionRate}: <strong>{formatCanonicalNumber(infusion.rate_ml_h, locale)} mL/h</strong></p>
-      <p>{c.infusionPreparation}: {formatCanonicalNumber(infusion.preparation.amount_mg, locale)} mg en {formatCanonicalNumber(infusion.preparation.final_volume_ml, locale)} mL de {infusion.preparation.diluent} · {infusion.preparation.product_reference} · {infusion.preparation.product_verified ? c.prepVerifiedYes : c.prepVerifiedNo} · {infusion.preparation.compatibility_verified ? c.prepCompatYes : c.prepCompatNo}</p>
+      <p>{c.infusionPreparation}: <InfusionPreparationRecipe preparation={infusion.preparation} c={c} locale={locale}/> · <span dir="auto" className="[unicode-bidi:isolate]">{infusion.preparation.product_reference}</span> · {infusion.preparation.product_verified ? c.prepVerifiedYes : c.prepVerifiedNo} · {infusion.preparation.compatibility_verified ? c.prepCompatYes : c.prepCompatNo}</p>
       <p>{infusion.weight_required ? c.infusionWeightRequired : c.infusionNoWeight} · {infusion.scope}</p>
       {sources.length > 0 && <p className="text-xs text-muted">{c.alertSource}: {sources.join(', ')}</p>}
     </div>}
@@ -281,6 +304,7 @@ export default function TherapeuticFlowPanel(props: FlowControls) {
   const c = useTherapyCopy();
   const { locale } = useFormat();
   const result = props.result;
+  const blockedIssues = result?.response.blocked ? result.response.issues.map(issue => issue.message) : [];
   const prepInvalid = flowPrepCheck(props.prep).invalid;
   return <section aria-labelledby="flow-title" className="space-y-3 rounded-xl border border-border p-3" data-testid="therapy-flow">
     <h3 id="flow-title" className="font-semibold">{c.flowTitle}</h3>
@@ -307,8 +331,8 @@ export default function TherapeuticFlowPanel(props: FlowControls) {
     </fieldset>}
     {props.stale && <p role="status" className="rounded-xl border border-warn p-3 text-sm font-semibold text-warn">{c.flowStale}</p>}
     {result && <div className="space-y-3" data-testid="flow-result">
-      <FlowSummary flow={result.response.flow} c={c} locale={locale} busy={props.busy} onInfusion={props.onInfusion} sources={(result.response.plan?.source_refs ?? []).map(source => source.module_id)}/>
-      {result.response.blocked && <ul className="space-y-1 text-sm text-danger">{result.response.issues.map((issue, index) => <li key={`${issue.code}-${index}`}>{issue.message}</li>)}</ul>}
+      <FlowBlockingIssues issues={blockedIssues} c={c}/>
+      <FlowSummary flow={result.response.flow} c={c} locale={locale} busy={props.busy} hasBlockingIssues={blockedIssues.length > 0} onInfusion={props.onInfusion} sources={(result.response.plan?.source_refs ?? []).map(source => source.module_id)}/>
       <FlowAlertList alerts={result.response.flow.alerts ?? []} c={c} stale={props.stale}/>
       <FlowTests tests={result.response.flow.tests ?? []} c={c}/>
       {result.response.plan && !result.response.blocked && <div className="space-y-2 rounded-xl border border-border p-3 text-sm">
