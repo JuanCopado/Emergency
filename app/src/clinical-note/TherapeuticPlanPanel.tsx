@@ -35,7 +35,7 @@ type Props = {
 };
 
 function ReviewIcon({ valid }: { valid: boolean }) {
-  return <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
+  return <svg className="shrink-0" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
     {valid ? <path d="m5 12 4 4L19 6" /> : <><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5m0 3v1"/></>}
   </svg>;
 }
@@ -52,8 +52,8 @@ export default function TherapeuticPlanPanel(props: Props) {
   return <section id="treatment" className="card space-y-4 p-4 sm:p-5" aria-labelledby="therapy-title" data-testid="therapeutic-plan-panel">
     <div className="flex flex-wrap items-start justify-between gap-3">
       <h2 id="therapy-title" className="text-lg font-bold">{c.title}</h2>
-      <span role="status" aria-live="polite" data-testid="therapy-review-state" className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold ${props.reviewValid ? 'border-ok text-ok' : 'border-danger text-danger'}`}>
-        <ReviewIcon valid={props.reviewValid}/>{props.reviewValid ? c.reviewed : c.pending}
+      <span role="status" aria-live="polite" data-testid="therapy-review-state" className={`inline-flex min-w-0 items-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold ${props.reviewValid ? 'border-ok text-ok' : 'border-danger text-danger'}`}>
+        <ReviewIcon valid={props.reviewValid}/><span className="min-w-0">{props.reviewValid ? c.reviewed : c.pending}</span>
       </span>
     </div>
     <div role="note" aria-label={c.summaryTitle} className="space-y-2 rounded-xl border border-border bg-surface-2 p-3 text-sm" data-testid="therapy-scope-summary">
@@ -63,8 +63,11 @@ export default function TherapeuticPlanPanel(props: Props) {
       <p>{c.summarySelection}</p>
       <p data-testid="therapy-data-used" className="text-sm">{c.dataUsed}: {props.selection.label.trim() || '—'} · {props.selection.selection === 'diagnostic' ? c.originDiagnostic : c.originManual} · {c.weight} {props.weight.trim() || '—'} · {props.allergiesReviewed ? c.allergiesReviewed : c.allergiesNotReviewed}</p>
       {props.plan && <p data-testid="therapy-section-progress">{c.summarySections.replace('{count}', String(completedSections))}</p>}
-      {props.plan && <p className="break-all text-xs text-muted">{c.sourceRevision}: <code>{props.plan.source_revision}</code></p>}
       <p className="text-muted">{c.summarySafety}</p>
+      {plan && <details className="text-xs text-muted" data-testid="therapy-source-revision">
+        <summary className="cursor-pointer rounded py-1 font-semibold">{c.sourceRevision}</summary>
+        <p className="mt-1 [overflow-wrap:anywhere]"><bdi dir="ltr"><code>{plan.source_revision}</code></bdi></p>
+      </details>}
     </div>
     <div className="grid gap-3 sm:grid-cols-2">
       <label><span className="label">{c.diagnosis}</span><input className="input" value={props.selection.label} onChange={event => props.onSelection({ ...props.selection, label: event.target.value, selection: 'manual' })}/></label>

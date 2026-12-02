@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { EMPTY_FLOW_PREP, FlowAlertList, FlowTests, InfusionProposal, PlanDiff, ReconciliationRules, mergeInfusionPatch, alertAffectsSection, alertStateText, completenessText, flowPrepCheck, sortAlerts } from '../clinical-note/TherapeuticFlowPanel';
 import { alertKindText } from '../clinical-note/TherapeuticFlowPanel';
@@ -8,6 +9,13 @@ import type { FlowAlert, TherapeuticFlow, TherapeuticPlan } from '../clinical-no
 const c = THERAPY_COPY.es;
 const alert = (state: FlowAlert['state'], code: string, affected = 'plan', refs: FlowAlert['source_refs'] = []): FlowAlert =>
   ({ code, state, severity: 'REVIEW', affected, message: `msg ${code}`, action: `act ${code}`, source_refs: refs });
+// Exact app-owned wording emitted by therapeutic_flow.evaluate_alerts.
+const allergyCoverage = Object.freeze({
+  ...alert('not_evaluable', 'ALLERGY_COVERAGE'),
+  kind: 'insufficient_data',
+  message: 'No automatic class/cross-reactivity allergy rule is implemented for this selected regimen.',
+  action: 'Review known allergies and each proposed medicine; empty history is not a negative finding.',
+} satisfies FlowAlert);
 const plan = (medications: string, label = 'Dx', module = 'm1'): TherapeuticPlan => ({
   schema_version: '1.0', plan_id: 'p', diagnosis: { label, module_id: module, status: 'established', origin: 'direct' },
   population: 'adult', context: {} as TherapeuticPlan['context'],
@@ -51,6 +59,79 @@ describe('therapeutic flow panel helpers', () => {
     expect(notEvaluable?.className).toContain('text-warn');
     expect(clear?.className).not.toContain('text-danger');
     expect(clear?.className).not.toMatch(/green|success/);
+  });
+
+  it.each([
+    ['es', 'Cobertura de alergias', 'Una historia vacía no descarta alergias.'],
+    ['en', 'Allergy coverage', 'empty history is not a negative finding.'],
+    ['pt', 'Cobertura de alergias', 'Uma história sem registos não exclui alergias.'],
+    ['zh', '过敏评估范围', '过敏史留空不能排除过敏。'],
+  ] as const)('shows readable coverage and its action in %s, with the original traceable', async (language, heading, limitation) => {
+    const user = userEvent.setup();
+    const copy = THERAPY_COPY[language];
+    render(<FlowAlertList alerts={[allergyCoverage]} c={copy}/>);
+    const item = screen.getByTestId('flow-alert');
+    expect(within(item).getByRole('heading', { name: heading })).toBeVisible();
+    expect(within(item).getByTestId('flow-alert-status')).toHaveTextContent(copy.alertNotEvaluable);
+    expect(within(item).getByTestId('flow-alert-severity')).toBeVisible();
+    expect(within(item).getByText(content => content.includes(limitation))).toBeVisible();
+    expect(item).toHaveAttribute('data-code', 'ALLERGY_COVERAGE');
+    expect(item).toHaveAttribute('data-severity', 'REVIEW');
+    const details = within(item).getByTestId('flow-alert-details');
+    expect(within(details).getByText('ALLERGY_COVERAGE')).not.toBeVisible();
+    const summary = within(details).getByLabelText(`${copy.alertTechnicalDetails} — ${heading}`);
+    await user.tab();
+    expect(summary).toHaveFocus();
+    await user.click(summary);
+    expect(details).toHaveAttribute('open');
+    expect(within(details).getByText('ALLERGY_COVERAGE')).toBeVisible();
+    if (language === 'en') {
+      expect(within(item).getByText(allergyCoverage.message)).toBeVisible();
+    } else {
+      expect(within(details).getByText(allergyCoverage.message)).toBeVisible();
+      expect(within(details).getByText(allergyCoverage.action)).toBeVisible();
+    }
+  });
+
+  it('keeps both original strings visible for a changed server message or action and for unknown codes', () => {
+    const unknownMessage = 'ملاحظة اختبار رقم 12.';
+    const unknownAction = 'راجع المرجع رقم 45.';
+    const responses = [
+      { ...allergyCoverage, message: 'New server coverage condition: SYNTHETIC_PARAMETER.' },
+      { ...allergyCoverage, action: 'Independent check required: SYNTHETIC_NEW_ACTION.' },
+      { ...alert('not_evaluable', 'NEW_COVERAGE_CODE'), severity: 'NEW_SEVERITY', affected: 'SYNTHETIC_SECTION',
+        message: unknownMessage, action: unknownAction },
+      { ...alert('detected', 'EXACT_MEDICATION_DUPLICATE'), message: 'Repeated exact medication names in the documented list: synthetic-drug',
+        action: 'Reconcile duplicate records; do not stop medicines automatically.' },
+    ];
+    render(<FlowAlertList alerts={responses} c={c}/>);
+    const items = screen.getAllByTestId('flow-alert');
+    for (const response of responses) {
+      const item = items.find(candidate => candidate.getAttribute('data-code') === response.code && candidate.textContent?.includes(response.message) && candidate.textContent?.includes(response.action));
+      expect(item).toBeDefined();
+      expect(within(item!).getByText(response.message)).toBeVisible();
+      expect(within(item!).getByText(response.action)).toBeVisible();
+    }
+    expect(screen.getByText('NEW_SEVERITY', { selector: 'bdi[data-testid="flow-alert-severity"]' })).toBeVisible();
+    expect(screen.getByText('SYNTHETIC_SECTION')).toBeVisible();
+    expect(screen.getByText(unknownMessage)).toHaveAttribute('dir', 'auto');
+    expect(screen.getByText(unknownAction)).toHaveAttribute('dir', 'auto');
+    expect(screen.queryByText(c.alertAllergyCoverageMessage)).not.toBeInTheDocument();
+  });
+
+  it('keeps STOP and its original instructions visible when the case changes', () => {
+    const stop = { ...allergyCoverage, severity: 'STOP', state: 'detected' as const, kind: 'contraindication' as const };
+    const alerts = [alert('clear_within_coverage', 'CLEAR'), stop];
+    const { rerender } = render(<FlowAlertList alerts={alerts} c={c}/>);
+    const [first] = screen.getAllByTestId('flow-alert');
+    expect(first).toHaveAttribute('data-severity', 'STOP');
+    expect(within(first!).getByText('STOP · Bloqueo')).toBeVisible();
+    expect(within(first!).getByText(stop.action)).toBeVisible();
+    rerender(<FlowAlertList alerts={alerts} c={c} stale/>);
+    expect(within(first!).getByText('STOP · Bloqueo')).toBeVisible();
+    expect(within(first!).getByTestId('flow-alert-status')).toHaveTextContent(c.alertReevaluate);
+    expect(within(first!).getByText(stop.action)).toBeVisible();
+    expect(first).toHaveClass('text-danger');
   });
 
   it('shows only changed sections and a diagnosis change in the diff', () => {
@@ -129,8 +210,39 @@ describe('infusion proposal and recorded tests', () => {
       content: { official_report: 'official', ai_interpretation: 'ai', findings: 'findings', impression: 'impression', limitations: ['limit one'] } } as unknown as NonNullable<TherapeuticFlow['tests']>[number]]} />);
     const item = screen.getByTestId('flow-test');
     expect(item.getAttribute('data-review-state')).toBe('recorded_acceptance');
-    expect(item.textContent).toContain(c.testsNumericNotPerformed);
-    expect(item.textContent).toContain('limit one');
+    for (const original of ['ECG', 'manual', 'doc-1', 'official', 'ai', 'findings', 'impression', 'limit one']) {
+      expect(within(item).getByText(original)).toBeVisible();
+    }
+    for (const original of ['official', 'ai', 'findings', 'impression', 'limit one']) {
+      expect(within(item).getByText(original)).toHaveAttribute('dir', 'auto');
+    }
+    expect(within(item).getByText(c.testsRecordedAcceptance)).toBeVisible();
+    expect(item).toHaveTextContent(c.testsNumericNotPerformed);
+    expect(item).toHaveTextContent(c.testsNotFinalAttestation);
+  });
+
+  it('labels known test metadata while showing the actual review state and raw report fields', () => {
+    const original = 'Informe sintético en el idioma de origen.';
+    const aiText = 'AI text left as received.';
+    const registeredTest = {
+      bucket: 'other', index: 0, kind: 'other_image', provenance: 'clinician_entry',
+      source_reference: 'reference-' + 'a'.repeat(160), time_label: '10:00',
+      review_state: 'pending_review', numeric_extraction: 'not_performed', final_note_attestation: false,
+      content: { official_report: original, ai_interpretation: aiText, findings: null, impression: null, limitations: [] },
+    } satisfies NonNullable<TherapeuticFlow['tests']>[number];
+    const { rerender } = render(<FlowTests c={c} tests={[registeredTest]}/>);
+    const item = screen.getByTestId('flow-test');
+    expect(item).toHaveAttribute('data-kind', 'other_image');
+    expect(item).toHaveAttribute('data-provenance', 'clinician_entry');
+    for (const text of ['Otra imagen', 'Anotado por el médico', registeredTest.source_reference, original, aiText, c.testsPendingReview]) {
+      expect(within(item).getByText(text)).toBeVisible();
+    }
+    rerender(<FlowTests c={c} tests={[{ ...registeredTest, kind: 'calculated_result', review_state: 'recorded_calculation' }]}/>);
+    expect(within(item).getByText('Resultado calculado')).toBeVisible();
+    expect(within(item).getByText('Cálculo registrado')).toBeVisible();
+    expect(within(item).queryByText(c.testsPendingReview)).not.toBeInTheDocument();
+    expect(item).toHaveTextContent(c.testsNumericNotPerformed);
+    expect(item).toHaveTextContent(c.testsNotFinalAttestation);
   });
 });
 

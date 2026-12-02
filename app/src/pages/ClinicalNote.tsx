@@ -183,7 +183,7 @@ function ClinicalNoteEditor(){
    // allergy review stays with the physician. Nothing patient-related is read from, or left in, the address bar.
    const handoff=peekCaseHandoff('note');
    if(handoff){
-     setFlowQuery(handoff.query.slice(0,400));
+     changeFlowQuery(handoff.query.slice(0,400));
      if(handoff.age&&!age.trim()){setAge(String(handoff.age.value));setAgeUnit(handoff.age.unit);}
      if(handoff.weightKg!==undefined&&!therapyWeight.trim()) setTherapyWeight(String(handoff.weightKg));
      if(handoff.allergens.length&&!allergies.trim()) setAllergies(handoff.allergens.map((allergen:string)=>`${allergen} [?]`).join('\n'));
@@ -231,6 +231,11 @@ function ClinicalNoteEditor(){
  const [therapyBusy,setTherapyBusy]=useState<'suggest'|'validate'|null>(null);
  // Transient: the FAST query and the diagnosis status are part of each request, not of the saved draft.
  const [flowQuery,setFlowQuery]=useState('');
+ const latestFlowQuery=useRef('');
+ function changeFlowQuery(value:string){
+   latestFlowQuery.current=value.trim();
+   setFlowQuery(value);
+ }
  const [flowCoexisting,setFlowCoexisting]=useState('');
  const [flowDiagnosisStatus,setFlowDiagnosisStatus]=useState<FlowDiagnosisStatus>('hypothesis');
  const [flowResult,setFlowResult]=useState<FlowResult|null>(null);
@@ -542,6 +547,7 @@ function ClinicalNoteEditor(){
  // Responses are compared with the request as it is now, not with a closure captured when the request was sent.
  latestFlowRequest.current=(query:string)=>{try{return buildFlowRequest(query);}catch{return null;}};
  function flowIsCurrent(result:FlowResult){
+   if(result.queryInput!==latestFlowQuery.current) return false;
    const now=latestFlowRequest.current(result.query);
    return Boolean(now&&isCurrentFlowResponse(now,result.snapshot));
  }
@@ -626,15 +632,16 @@ function ClinicalNoteEditor(){
    touch();
    const revision=noteRevision.current;
    const requestId=++therapyRequestId.current;
+   const queryInput=latestFlowQuery.current;
    let request:TherapeuticFlowRequest;
    try{request=buildFlowRequest(query,selection,infusion);}catch(error){setApiError(error instanceof Error?error.message:therapyCopy.errorSuggest);return;}
    const snapshot=flowRequestSnapshot(request);
-   const isCurrent=()=>active.current&&revision===noteRevision.current&&requestId===therapyRequestId.current;
+   const isCurrent=()=>active.current&&revision===noteRevision.current&&requestId===therapyRequestId.current&&queryInput===latestFlowQuery.current;
    setApiError('');setTherapyBusy('suggest');
    try{
      const response=await generateTherapeuticFlow(request);
      if(!isCurrent()) return;
-     const pending:FlowResult={query,response,request,snapshot,selection};
+     const pending:FlowResult={query,queryInput,response,request,snapshot,selection};
      // Without an existing plan nothing is overwritten: the first complete proposal is shown as the plan at once.
      // With a plan, the proposal waits for an explicit «Usar esta propuesta» and shows its differences first.
      setFlowResult(pending);
@@ -987,9 +994,9 @@ function ClinicalNoteEditor(){
    {tab==='plan'&&<section className="space-y-4">
     {therapeuticPlan&&(finalPlanText||workspacePlanTransfer)&&<FinalPlanTransferPanel text={finalPlanText} ignoredFields={finalPlanSource.ignoredFields} sectionLabels={workspaceCopy.labels} state={structuredPlanTransferState} copy={workspaceCopy} labels={therapyCopy} current={therapeuticPlan.sections} busy={busy} canUndo={Boolean(workspacePlanTransfer)} transferredTarget={workspacePlanTransfer?.field??null} onApply={transferFinalPlan} onUndo={undoFinalPlan}/>}
     <MedicationReviewCard allergies={allergies} meds={meds} plan={therapeuticPlan ? THERAPEUTIC_SECTION_KEYS.map(key => therapeuticPlan.sections[key]).join('\n\n') : plan} planState={!therapeuticPlan?'free':!therapyCaseCurrent?'stale':therapyReviewValid?'structured_reviewed':'structured_pending'}/>
-    {!flowQuery.trim()&&problems.trim()!==''&&<div className={card} data-testid="diagnosis-to-treatment"><p className="text-sm text-muted">{ui('Los problemas activos que escribió están disponibles para el tratamiento. Se copian solo si usted lo indica y puede editarlos.')}</p><button type="button" className="btn-ghost mt-2 min-h-[44px]" onClick={()=>{setFlowQuery((problems.trim().split(/\r?\n/)[0]??'').slice(0,400));touch();}}>{ui('Usar el primer problema activo como consulta de tratamiento')}</button></div>}
+    {!flowQuery.trim()&&problems.trim()!==''&&<div className={card} data-testid="diagnosis-to-treatment"><p className="text-sm text-muted">{ui('Los problemas activos que escribió están disponibles para el tratamiento. Se copian solo si usted lo indica y puede editarlos.')}</p><button type="button" className="btn-ghost mt-2 min-h-[44px]" onClick={()=>changeFlowQuery((problems.trim().split(/\r?\n/)[0]??'').slice(0,400))}>{ui('Usar el primer problema activo como consulta de tratamiento')}</button></div>}
     <TherapeuticPlanPanel
-      flow={{testsFacts:testsResult&&testsResultCurrent?[`${testsResult.calculator}: ${testsResult.value} ${testsResult.unit}`]:[],query:flowQuery,onQuery:setFlowQuery,coexisting:flowCoexisting,onCoexisting:setFlowCoexisting,canRun:flowCanRun,busy:therapyBusy!==null,onRun:()=>void runFlow(flowQuery),
+      flow={{testsFacts:testsResult&&testsResultCurrent?[`${testsResult.calculator}: ${testsResult.value} ${testsResult.unit}`]:[],query:flowQuery,onQuery:changeFlowQuery,coexisting:flowCoexisting,onCoexisting:setFlowCoexisting,canRun:flowCanRun,busy:therapyBusy!==null,onRun:()=>void runFlow(flowQuery),
         diagnosisStatus:flowDiagnosisStatus,onDiagnosisStatus:status=>{setFlowDiagnosisStatus(status);touch();},
         prep:flowPrep,onPrep:setFlowPrep,prepVisible:prepVisibleFor(flowQuery),
         onInfusion:patch=>{const next=mergeInfusionPatch(infusionInputs,patch);setInfusionInputs(next);void runFlow(flowQuery,therapySelection,next);},

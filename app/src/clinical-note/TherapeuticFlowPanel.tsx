@@ -1,5 +1,6 @@
 import type { FlowAlert, FlowFacts, FlowReconciliation, FlowReconciliationRule, TherapeuticFlow, TherapeuticFlowRequest, TherapeuticFlowResponse, TherapeuticPlan, TherapySelection } from './types';
 import { useTherapyCopy } from './therapyCopy';
+import { alertSeverityText, alertTitle, localizedAlertText, testKindText, testProvenanceText } from './therapyPresentation';
 import { THERAPEUTIC_SECTION_KEYS } from './therapeuticReview';
 import { formatCanonicalNumber, parseDecimal, parseFiniteDecimal } from '../lib/format';
 import { useState } from 'react';
@@ -21,8 +22,15 @@ export function flowPrepCheck(prep: FlowPrep): FlowPrepCheck {
   if (invalid.amount || invalid.volume || amount === null || volume === null || !prep.diluent.trim() || !prep.product_reference.trim()) return { facts: undefined, invalid };
   return { facts: { infusion_preparation: { drug: 'isoprenaline', amount_mg: amount, final_volume_ml: volume, diluent: prep.diluent.trim(), product_reference: prep.product_reference.trim(), product_verified: prep.product_verified, compatibility_verified: prep.compatibility_verified } }, invalid };
 }
-/** A response is kept as a proposal until applied; `snapshot` binds it to the request sent and `selection` to its diagnosis state. */
-export type FlowResult = { query: string; response: TherapeuticFlowResponse; request: TherapeuticFlowRequest; snapshot: string; selection: TherapySelection };
+/** Keeps the canonical request query and the visible FAST field at dispatch, including during direct preparation. */
+export type FlowResult = {
+  query: string;
+  queryInput: string;
+  response: TherapeuticFlowResponse;
+  request: TherapeuticFlowRequest;
+  snapshot: string;
+  selection: TherapySelection;
+};
 export type FlowControls = {
   /** Reviewed TESTS results already sent to the flow, shown so nothing is retyped. */
   testsFacts?: string[];
@@ -97,7 +105,7 @@ export function sortAlerts(alerts: FlowAlert[]): FlowAlert[] {
 }
 
 function StateIcon({ state }: { state: FlowAlert['state'] }) {
-  return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
+  return <svg className="mt-0.5 shrink-0" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
     {state === 'detected' ? <><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5m0 3v1"/></>
       : state === 'clear_within_coverage' ? <path d="m5 12 4 4L19 6"/>
       : <><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.01"/></>}
@@ -110,12 +118,36 @@ export function FlowAlertList({ alerts, c, compact = false, stale = false }: { a
     {sortAlerts(alerts).map((alert, index) => {
       // Green is never used for alerts: a clear result only means "no issue within the checked coverage".
       // When the case or the text changed, no result is presented as current: all alerts need re-evaluation.
-      const tone = stale ? 'border-warn text-warn' : alert.state === 'detected' ? 'border-danger text-danger' : alert.state === 'not_evaluable' ? 'border-warn text-warn' : 'border-border';
-      return <li key={`${alert.code}-${index}`} className={`rounded-xl border bg-surface-2 p-3 text-sm ${tone}`} data-testid="flow-alert" data-state={alert.state} data-kind={alert.kind} data-stale={stale || undefined}>
-        <p className="flex items-center gap-2 font-semibold"><StateIcon state={alert.state}/>{alertKindText(alert, c) ? <span data-testid="flow-alert-kind">{alertKindText(alert, c)} · </span> : null}{stale ? c.alertReevaluate : alertStateText(alert.state, c)} · {alert.severity} · <code className="text-xs">{alert.code}</code></p>
-        <p className="mt-1 text-current">{alert.message}</p>
-        <p className="mt-1 text-current"><span className="font-semibold">{c.alertAction}:</span> {alert.action}</p>
-        <p className="mt-1 text-xs text-muted"><span className="font-semibold">{c.alertAffected}:</span> {alert.affected}{alert.source_refs.length ? ` · ${c.alertSource}: ${alert.source_refs.map(source => source.module_id).join(', ')}` : ''}</p>
+      const stop = alert.severity === 'STOP';
+      const state = stale ? 'not_evaluable' : alert.state;
+      const tone = stop || state === 'detected' ? 'border-danger text-danger' : state === 'not_evaluable' ? 'border-warn text-warn' : 'border-border';
+      const title = alertTitle(alert.code, c);
+      const kind = alertKindText(alert, c);
+      const translated = localizedAlertText(alert, c);
+      return <li key={`${alert.code}-${index}`} className={`min-w-0 rounded-xl border bg-surface-2 p-3 text-sm [overflow-wrap:anywhere] ${tone}`} data-testid="flow-alert" data-code={alert.code} data-severity={alert.severity} data-state={alert.state} data-kind={alert.kind} data-stale={stale || undefined}>
+        <h4 className="flex items-start gap-2 font-semibold"><StateIcon state={stop ? 'detected' : state}/><span className="min-w-0">{title}</span></h4>
+        <p className="mt-0.5 text-xs font-semibold" data-testid="flow-alert-status">
+          <bdi data-testid="flow-alert-severity">{alertSeverityText(alert.severity, c)}</bdi>
+          {' · '}{stale ? c.alertReevaluate : alertStateText(alert.state, c)}
+          {kind && <> · <span data-testid="flow-alert-kind">{kind}</span></>}
+        </p>
+        <div className="mt-1 space-y-1 whitespace-pre-wrap text-fg">
+          <p dir="auto">{translated?.message ?? alert.message}</p>
+          <p><span className="font-semibold">{c.alertAction}:</span> <span dir="auto" className="[unicode-bidi:isolate]">{translated?.action ?? alert.action}</span></p>
+        </div>
+        <p className="mt-1 text-xs text-muted">
+          <span className="font-semibold">{c.alertAffected}:</span> <bdi>{alert.affected === 'plan' ? c.alertAffectedPlan : alert.affected}</bdi>
+          {alert.source_refs.length > 0 && <> · {c.alertSource}: <bdi>{alert.source_refs.map(source => source.module_id).join(', ')}</bdi></>}
+        </p>
+        <details className="mt-0.5 text-xs text-muted" data-testid="flow-alert-details">
+          <summary className="cursor-pointer rounded py-1 font-semibold" aria-label={`${c.alertTechnicalDetails} — ${title}`}>{c.alertTechnicalDetails}</summary>
+          <p>{c.alertTechnicalCode}: <bdi dir="ltr"><code>{alert.code}</code></bdi> · {c.alertTechnicalSeverity}: <bdi>{alert.severity}</bdi></p>
+          {translated && <div className="mt-2 space-y-1 whitespace-pre-wrap">
+            <p className="font-semibold">{c.alertTechnicalOriginal}</p>
+            <p lang="en" dir="ltr">{alert.message}</p>
+            <p lang="en" dir="ltr">{alert.action}</p>
+          </div>}
+        </details>
       </li>;
     })}
   </ul>;
@@ -184,21 +216,27 @@ export function InfusionProposal({ proposal, c, locale, busy, onChange }: { prop
   </section>;
 }
 
+const testReviewStateKeys = {
+  recorded_acceptance: 'testsRecordedAcceptance',
+  recorded_calculation: 'testsRecordedCalculation',
+  pending_review: 'testsPendingReview',
+} as const;
+
 /** Registered tests, shown as recorded: no reinterpretation, no numeric extraction, not a note attestation. */
 export function FlowTests({ tests, c }: { tests: NonNullable<TherapeuticFlow['tests']>; c: Copy }) {
   if (!tests.length) return null;
   return <section className="space-y-2 text-sm" aria-label={c.testsTitle} data-testid="flow-tests">
     <h4 className="font-semibold">{c.testsTitle}</h4>
     <p className="text-muted">{c.testsNoReinterpretation}</p>
-    <ul className="space-y-2">{tests.map(test => <li key={`${test.bucket}-${test.index}`} className="rounded-xl border border-border p-3" data-testid="flow-test" data-review-state={test.review_state}>
-      <p className="font-semibold">{test.kind}{test.time_label ? ` · ${test.time_label}` : ''}</p>
-      <p className="text-xs text-muted">{test.provenance}{test.source_reference ? ` · ${c.alertSource}: ${test.source_reference}` : ''}</p>
-      <p className="mt-1">{test.review_state === 'recorded_acceptance' ? c.testsRecordedAcceptance : c.testsPendingReview} · {c.testsNumericNotPerformed} · {c.testsNotFinalAttestation}</p>
-      {test.content.official_report && <p className="mt-1"><span className="font-semibold">{c.testsOfficialReport}:</span> <span className="whitespace-pre-wrap">{test.content.official_report}</span></p>}
-      {test.content.ai_interpretation && <p className="mt-1"><span className="font-semibold">{c.testsAiInterpretation}:</span> <span className="whitespace-pre-wrap">{test.content.ai_interpretation}</span></p>}
-      {test.content.findings && <p className="mt-1"><span className="font-semibold">{c.testsFindings}:</span> <span className="whitespace-pre-wrap">{test.content.findings}</span></p>}
-      {test.content.impression && <p className="mt-1"><span className="font-semibold">{c.testsImpression}:</span> <span className="whitespace-pre-wrap">{test.content.impression}</span></p>}
-      {test.content.limitations.length > 0 && <div className="mt-1"><p className="font-semibold">{c.testsLimitations}:</p><ul className="list-disc ps-5">{test.content.limitations.map((line, index) => <li key={index}>{line}</li>)}</ul></div>}
+    <ul className="space-y-2">{tests.map(test => <li key={`${test.bucket}-${test.index}`} className="min-w-0 rounded-xl border border-border p-3 [overflow-wrap:anywhere]" data-testid="flow-test" data-review-state={test.review_state} data-kind={test.kind} data-provenance={test.provenance}>
+      <p className="font-semibold"><bdi>{testKindText(test.kind, c)}</bdi>{test.time_label && <> · <bdi>{test.time_label}</bdi></>}</p>
+      <p className="text-xs text-muted"><bdi>{testProvenanceText(test.provenance, c)}</bdi>{test.source_reference && <> · {c.alertSource}: <bdi>{test.source_reference}</bdi></>}</p>
+      <p className="mt-1"><strong>{c[testReviewStateKeys[test.review_state]] ?? c.testsPendingReview}</strong> · {c.testsNumericNotPerformed} · {c.testsNotFinalAttestation}</p>
+      {test.content.official_report && <p className="mt-1"><span className="font-semibold">{c.testsOfficialReport}:</span> <span dir="auto" className="whitespace-pre-wrap [unicode-bidi:isolate]">{test.content.official_report}</span></p>}
+      {test.content.ai_interpretation && <p className="mt-1"><span className="font-semibold">{c.testsAiInterpretation}:</span> <span dir="auto" className="whitespace-pre-wrap [unicode-bidi:isolate]">{test.content.ai_interpretation}</span></p>}
+      {test.content.findings && <p className="mt-1"><span className="font-semibold">{c.testsFindings}:</span> <span dir="auto" className="whitespace-pre-wrap [unicode-bidi:isolate]">{test.content.findings}</span></p>}
+      {test.content.impression && <p className="mt-1"><span className="font-semibold">{c.testsImpression}:</span> <span dir="auto" className="whitespace-pre-wrap [unicode-bidi:isolate]">{test.content.impression}</span></p>}
+      {test.content.limitations.length > 0 && <div className="mt-1"><p className="font-semibold">{c.testsLimitations}:</p><ul className="list-disc ps-5">{test.content.limitations.map((line, index) => <li key={index} dir="auto" className="whitespace-pre-wrap">{line}</li>)}</ul></div>}
     </li>)}</ul>
   </section>;
 }
@@ -271,7 +309,7 @@ export default function TherapeuticFlowPanel(props: FlowControls) {
     {result && <div className="space-y-3" data-testid="flow-result">
       <FlowSummary flow={result.response.flow} c={c} locale={locale} busy={props.busy} onInfusion={props.onInfusion} sources={(result.response.plan?.source_refs ?? []).map(source => source.module_id)}/>
       {result.response.blocked && <ul className="space-y-1 text-sm text-danger">{result.response.issues.map((issue, index) => <li key={`${issue.code}-${index}`}>{issue.message}</li>)}</ul>}
-      <FlowAlertList alerts={result.response.flow.alerts ?? []} c={c}/>
+      <FlowAlertList alerts={result.response.flow.alerts ?? []} c={c} stale={props.stale}/>
       <FlowTests tests={result.response.flow.tests ?? []} c={c}/>
       {result.response.plan && !result.response.blocked && <div className="space-y-2 rounded-xl border border-border p-3 text-sm">
         {props.currentPlan && <PlanDiff current={props.currentPlan} proposed={result.response.plan} c={c}/>}

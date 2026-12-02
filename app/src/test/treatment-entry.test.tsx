@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Link, MemoryRouter } from 'react-router-dom';
 import App from '../App';
@@ -123,8 +123,14 @@ describe('Existing TREATMENT panel entry and scope', () => {
     fireEvent.click(screen.getByRole('button', { name: THERAPY_COPY.es.suggest }));
     await screen.findByDisplayValue('SYNTHETIC_MEDICATION_REGIMEN');
     expect(screen.getByTestId('therapy-section-progress')).toHaveTextContent('4/5');
-    expect(screen.getByTestId('therapy-scope-summary')).toHaveTextContent('b'.repeat(40));
-    expect(screen.getByTestId('therapy-scope-summary')).toHaveTextContent(THERAPY_COPY.es.summaryPlan);
+    const scope = screen.getByTestId('therapy-scope-summary');
+    const source = within(scope).getByTestId('therapy-source-revision');
+    const revision = within(source).getByText('b'.repeat(40), { selector: 'code' });
+    expect(revision).not.toBeVisible();
+    expect(within(scope).getByText(THERAPY_COPY.es.summaryPlan)).toBeVisible();
+    expect(within(scope).getByText(THERAPY_COPY.es.summarySafety)).toBeVisible();
+    fireEvent.click(within(source).getByText(THERAPY_COPY.es.sourceRevision));
+    expect(revision).toBeVisible();
     expect(screen.getByRole('button', { name: THERAPY_COPY.es.validate })).toBeDisabled();
     fireEvent.click(screen.getByRole('button', { name: THERAPY_COPY.es.edit }));
     change(THERAPY_COPY.es.monitoring, 'SYNTHETIC_COMPLETED_SECTION');

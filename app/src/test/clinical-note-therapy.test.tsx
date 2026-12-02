@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ClinicalNote from '../pages/ClinicalNote';
 import * as api from '../clinical-note/api';
@@ -487,6 +487,99 @@ describe('Exact therapeutic plan review', () => {
     expect(request.facts?.infusion_proposal).toBeUndefined();
     // The age is never read as weight: no weight is sent for the fixed dose.
     expect(request.context.weight_kg).toBe(70);
+  });
+
+  it('requires re-evaluation on the FAST proposal alerts after a case edit and keeps STOP visible', async () => {
+    const c = THERAPY_COPY.es;
+    await openPlan();
+    await generate();
+    vi.mocked(api.generateTherapeuticFlow).mockImplementationOnce(async request => {
+      const response = flowResponse(request);
+      response.flow.alerts = [
+        { code: 'SYNTHETIC_CLEAR', state: 'clear_within_coverage', severity: 'REVIEW', affected: 'plan',
+          message: 'SYNTHETIC_COVERAGE_MESSAGE', action: 'SYNTHETIC_COVERAGE_ACTION', source_refs: [] },
+        { code: 'SYNTHETIC_STOP', state: 'detected', kind: 'contraindication', severity: 'STOP', affected: 'plan',
+          message: 'SYNTHETIC_STOP_MESSAGE', action: 'SYNTHETIC_STOP_ACTION', source_refs: [] },
+      ];
+      return response;
+    });
+    change(c.flowQuery, 'SYNTHETIC_FAST_QUERY');
+    fireEvent.click(screen.getByRole('button', { name: c.flowRun }));
+
+    const result = within(await screen.findByTestId('flow-result'));
+    expect(result.getAllByTestId('flow-alert-status').map(node => node.textContent)).toEqual([
+      expect.stringContaining(c.alertDetected), expect.stringContaining(c.alertClear),
+    ]);
+    expect(result.getByRole('button', { name: c.flowApply })).toBeEnabled();
+
+    change(c.weight, '71');
+
+    expect(screen.getByText(c.flowStale)).toBeVisible();
+    expect(result.queryByText(c.alertClear, { exact: false })).not.toBeInTheDocument();
+    expect(result.getAllByTestId('flow-alert-status')).toHaveLength(2);
+    for (const status of result.getAllByTestId('flow-alert-status')) {
+      expect(status).toHaveTextContent(c.alertReevaluate);
+    }
+    expect(result.getByText(c.alertSeverityStop)).toBeVisible();
+    expect(result.getByText('SYNTHETIC_STOP_ACTION')).toBeVisible();
+    expect(result.getByRole('button', { name: c.flowApply })).toBeDisabled();
+  });
+
+  it('marks a FAST proposal stale when only the query changes and keeps the existing plan', async () => {
+    const c = THERAPY_COPY.es;
+    await openPlan();
+    await generate();
+    const initialQuery = 'Consulta sintética alfa';
+    change(c.flowQuery, initialQuery);
+    fireEvent.click(screen.getByRole('button', { name: c.flowRun }));
+
+    const result = within(await screen.findByTestId('flow-result'));
+    const apply = result.getByRole('button', { name: c.flowApply });
+    expect(apply).toBeEnabled();
+    change(c.flowQuery, `  ${initialQuery}  `);
+    expect(apply).toBeEnabled();
+
+    change(c.flowQuery, 'Consulta sintética beta');
+
+    expect(screen.getByText(c.flowStale)).toBeVisible();
+    expect(apply).toBeDisabled();
+    expect(screen.getByLabelText(c.medications)).toHaveValue('SYNTHETIC_MEDICATION_REGIMEN');
+    expect(api.generateTherapeuticFlow).toHaveBeenCalledTimes(2);
+    change(c.flowQuery, ' ');
+    expect(apply).toBeDisabled();
+  });
+
+  it('discards a late FAST response when the query changed before the first plan', async () => {
+    const c = THERAPY_COPY.es;
+    let resolve!: (value: TherapeuticFlowResponse) => void;
+    const delayed = new Promise<TherapeuticFlowResponse>(done => { resolve = done; });
+    vi.mocked(api.generateTherapeuticFlow).mockReturnValueOnce(delayed);
+    await openPlan();
+    change(c.flowQuery, 'Consulta sintética alfa');
+    fireEvent.click(screen.getByRole('button', { name: c.flowRun }));
+    const request = vi.mocked(api.generateTherapeuticFlow).mock.calls[0]![0];
+
+    change(c.flowQuery, 'Consulta sintética beta');
+    await act(async () => { resolve(flowResponse(request)); await delayed; });
+
+    expect(screen.queryByTestId('flow-result')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(c.medications)).not.toBeInTheDocument();
+    expect(screen.getByLabelText(c.flowQuery)).toHaveValue('Consulta sintética beta');
+    expect(screen.getByRole('button', { name: c.flowRun })).toBeEnabled();
+  });
+
+  it('prepares the selected reference directly when a different FAST query remains in the field', async () => {
+    const c = THERAPY_COPY.es;
+    await openPlan();
+    change(c.flowQuery, 'Consulta sintética conservada');
+
+    await generate();
+
+    const request = vi.mocked(api.generateTherapeuticFlow).mock.calls[0]![0];
+    expect(request.intent.diagnosis?.module_id).toBe('synthetic-module');
+    expect(request.intent.query).toBeUndefined();
+    expect(screen.getByLabelText(c.flowQuery)).toHaveValue('Consulta sintética conservada');
+    expect(screen.getByLabelText(c.medications)).toHaveValue('SYNTHETIC_MEDICATION_REGIMEN');
   });
 
   it('renders the service infusion proposal with its own rates and sends only the chosen volume, never a weight', async () => {
