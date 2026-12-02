@@ -192,3 +192,19 @@ it('suggests apartados for text without headings, keeps them excluded until conf
   expect((screen.getByLabelText(/^Motivo/) as HTMLTextAreaElement).value).toContain('disnea');
   expect((screen.getByLabelText(/^Antecedentes/) as HTMLTextAreaElement).value).not.toContain('HTA');
 });
+
+it('keeps pending final course edits visible after switching to export and returns focus to apply them', async () => {
+  const user = await open();
+  fireEvent.change(screen.getByTestId('free-text-final'), { target: { value: 'Evolución:\nSYNTHETIC_REVIEWED_PROGRESS' } });
+  expect(screen.getByTestId('free-text-use-final')).toBeEnabled();
+  await user.click(screen.getByTestId('note-tab-export'));
+  const notice = screen.getByTestId('final-text-export-notice');
+  expect(notice).toHaveTextContent('Evolución');
+  await user.click(within(notice).getByRole('button', { name: 'Revisar texto final' }));
+  expect(screen.getByTestId('free-text-final')).toHaveFocus();
+  expect(screen.getByTestId('free-text-final')).toHaveValue('Evolución:\nSYNTHETIC_REVIEWED_PROGRESS');
+  vi.spyOn(window, 'confirm').mockReturnValue(true);
+  await user.click(screen.getByTestId('free-text-use-final'));
+  await user.click(screen.getByTestId('note-tab-export'));
+  expect(screen.queryByTestId('final-text-export-notice')).toBeNull();
+});

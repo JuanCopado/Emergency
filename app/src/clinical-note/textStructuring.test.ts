@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { appendToField, assembleDocument, planApplication, planFinalReplace, structureText, SECTION_FIELDS, type NoteField, type SectionField } from './textStructuring';
+import { appendToField, assembleDocument, planApplication, planFinalReplace, planFinalUndo, structureText, SECTION_FIELDS, type NoteField, type SectionField } from './textStructuring';
 
 const labels = Object.fromEntries(SECTION_FIELDS.map(field => [field, field.toUpperCase()])) as Record<SectionField, string>;
 const empty = (): Record<NoteField, string> => ({ chief: '', hpi: '', pmh: '', meds: '', allergies: '', exam: '', problems: '', plan: '' });
@@ -169,6 +169,7 @@ describe('planFinalReplace: the reviewed final document reaches the note fields'
     expect(plan.next.allergies).toBe('penicilina');
     expect(plan.changed.sort()).toEqual(['chief', 'plan']);
     expect(plan.ignored).toBe(1);
+    expect(plan.ignoredFields).toEqual(['tests']);
   });
 
   it('reports no change when the note already matches (idempotent) and never erases from an empty document', () => {
@@ -179,14 +180,76 @@ describe('planFinalReplace: the reviewed final document reaches the note fields'
   });
 
   it('round-trips the document assembled from sections in the four interface languages', async () => {
-    const copies = (await import('./textWorkspace.locales.json')).default as Record<string, { labels: Record<SectionField, string> }>;
-    for (const lang of ['es', 'en', 'pt', 'zh']) {
-      const lab = copies[lang]!.labels;
+    const copies = (await import('./textWorkspace.locales.json')).default;
+    for (const lang of ['es', 'en', 'pt', 'zh'] as const) {
+      const lab = copies[lang].labels;
       const sections = structureText('Motivo de consulta: disnea\nPlan: observación');
       const doc = assembleDocument(sections, lab);
       const plan = planFinalReplace(doc, empty(), lab);
       expect(plan.next.chief, lang).toBe('disnea');
       expect(plan.next.plan, lang).toBe('observación');
     }
+  });
+
+  it('reports unsupported blocks even when no supported field changed', () => {
+    const current = { ...empty(), chief: 'texto sintético' };
+    const plan = planFinalReplace('Texto sin encabezado\nMotivo: texto sintético\nPruebas: resultado corregido\nEvolución: revisión sintética', current);
+    expect(plan.changed).toEqual([]);
+    expect(plan.ignored).toBe(3);
+    expect(plan.ignoredFields).toEqual(['unassigned', 'tests', 'evolution']);
+    expect(plan.next).toEqual(current);
+  });
+
+  it('reports explicit empty headings while preserving their existing content', () => {
+    const current = { ...empty(), allergies: 'Entrada previa', pmh: 'Antecedente previo' };
+    const plan = planFinalReplace('Alergias:\nAntecedentes: Antecedente previo\nPlan:\n', current);
+    expect(plan.changed).toEqual([]);
+    expect(plan.emptyFields).toEqual(['allergies']);
+    expect(plan.next).toEqual(current);
+    expect(planFinalReplace('', current).emptyFields).toEqual([]);
+    expect(planFinalReplace('Alergias:\nAlergias: Texto revisado', current).emptyFields).toEqual([]);
+  });
+});
+
+describe('planFinalUndo: preserve edits made after the replacement', () => {
+  it('restores untouched replacements while keeping later edits and unrelated fields', () => {
+    const current = { ...empty(), chief: 'aplicado', hpi: 'corrección posterior', meds: 'sin cambios' };
+    const snapshot = { chief: { before: 'original', applied: 'aplicado' }, hpi: { before: 'historia original', applied: 'historia aplicada' } };
+    const undo = planFinalUndo(snapshot, current);
+    expect(undo.next).toEqual({ ...current, chief: 'original' });
+    expect(undo.restored).toEqual(['chief']);
+    expect(undo.preserved).toEqual(['hpi']);
+    expect(current.chief).toBe('aplicado');
+  });
+
+  it('preserves a later intentional deletion and makes no changes on repeated undo', () => {
+    const snapshot = { allergies: { before: 'entrada anterior', applied: 'entrada aplicada' } };
+    const undo = planFinalUndo(snapshot, empty());
+    expect(undo.restored).toEqual([]);
+    expect(undo.preserved).toEqual(['allergies']);
+    expect(undo.next.allergies).toBe('');
+    const restored = planFinalUndo(snapshot, { ...empty(), allergies: 'entrada aplicada' });
+    expect(planFinalUndo(snapshot, restored.next).restored).toEqual([]);
+  });
+});
+
+describe('extended final destinations and the structured-plan boundary', () => {
+  it('maps tests and course when the caller supplies their explicit destinations, retaining unclassified text as pending', () => {
+    const current = { ...empty(), tests: 'OLD TESTS', evolution: 'OLD COURSE' };
+    const result = planFinalReplace('Sin encabezado\nPruebas: RX y analítica literales\nEvolución: relato sin hora', current);
+    expect(result.next.tests).toBe('RX y analítica literales');
+    expect(result.next.evolution).toBe('relato sin hora');
+    expect(result.changed).toEqual(['tests', 'evolution']);
+    expect(result.ignoredFields).toEqual(['unassigned']);
+    expect(result.blockedFields).toEqual([]);
+    expect(planFinalReplace('Pruebas:\nEvolución:\n', current).emptyFields).toEqual(['tests', 'evolution']);
+  });
+  it('requires an explicit structured-plan transfer while still planning other field updates', () => {
+    const current = { ...empty(), tests: '', evolution: '' };
+    const result = planFinalReplace('Plan: TEXTO LITERAL\nPruebas: NUEVAS PRUEBAS', current, {}, { planLocked: true });
+    expect(result.blockedFields).toEqual(['plan']);
+    expect(result.next.plan).toBe('');
+    expect(result.changed).toEqual(['tests']);
+    expect(planFinalReplace('Plan: TEXTO LITERAL', { ...current, plan: 'TEXTO LITERAL' }, {}, { planLocked: true }).blockedFields).toEqual([]);
   });
 });

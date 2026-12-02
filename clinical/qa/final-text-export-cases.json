@@ -1,0 +1,10 @@
+{
+  "synthetic_only": true,
+  "scope": "Literal fidelity of the final-note fields. No patient data or treatment recommendation.",
+  "languages": ["es-ES", "pt-PT", "en", "zh"],
+  "tests": "F09_PRUEBAS_FINAL · Texto sintético: α → β; ≤ 7.4 mmol/L; ≥ 0.21.\nSegunda línea literal: <sin interpretación> & revisión; 检验。",
+  "evolution": "F09_EVOLUCION_FINAL · Evolución sintética: sin hora ni estado inferidos.\nSegunda línea literal: revisión médica; evolución ≠ diagnóstico; 复评。",
+  "plan": "F09_PLAN_FINAL · Texto sintético transferido por elección explícita.\nNo prescribe medicación: conservar α → β, 7.4 y mmol/L literalmente; 方案。",
+  "unrelated_tests": "F09_PRUEBA_AJENA · Informe sintético independiente que debe conservarse.",
+  "unrelated_evolution": "F09_EVOLUCION_AJENA · Registro sintético independiente que debe conservarse."
+}
