@@ -263,6 +263,8 @@ function ClinicalNoteEditor(){
    if (!reviewFocus || tab!=='mcdt') return;
    const target=reviewFocus.id==='error' ? errorElement.current : reviewElements.current.get(reviewFocus.id);
    target?.focus();
+   // The message can be far above the button that caused it: bring it into view.
+   if(typeof target?.scrollIntoView==='function') target.scrollIntoView({block:'center'});
    setReviewFocus(null);
  },[reviewFocus,tab]);
  const encounter=draftSession.draft.encounter;
