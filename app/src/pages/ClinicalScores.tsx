@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useScopedSearchParams } from '../lib/useScopedSearchParams';
 import ClinicalValue from '../components/ClinicalValue';
+import News2Result from '../components/News2Result';
 import { localRevisionHeaders } from '../lib/individualTransport';
 
 import ScoreDocumentInput from '../components/ScoreDocumentInput';
@@ -85,14 +86,14 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
     {!embedded&&<h1 className="text-2xl font-bold">{t('scores.title')}</h1>}
     <p>{t('scores.scope')}</p>
     <p className="text-sm text-muted">{t('scores.sourceNotice')}</p>
-    <Link className="underline" to="/clinical/clinical-scores-calculators">{t('scores.reference')}</Link>
+    <Link className="inline-flex min-h-11 items-center underline" to="/clinical/clinical-scores-calculators">{t('scores.reference')}</Link>
     {error&&<div role="alert" className="card border-danger p-4 text-danger">{sourceError ? <><p>{t('scores.serviceError')}</p><details><summary>{t('scores.serviceDetails')}</summary><p lang="en">{error}</p></details></> : error}</div>}
     {!catalog&&!error&&<p role="status">{t('scores.loading')}</p>}
     {catalog&&<>
       <p>{t('scores.summary',{forms:catalog.scores.length,scales:catalog.total_scales,formulas:catalog.total_formulas,status:catalog.evidence.status.toUpperCase()})}</p>
       {!embedded&&<label className="block">{t('scores.score')}<select className="input mt-1" value={id} onChange={e=>{clear();setParams({score:e.target.value});}}>{catalog.scores.map(s=><option key={s.id} value={s.id} lang="es">{s.name}</option>)}</select></label>}
       {!score?<p role="alert">{t('scores.unavailable')}</p>:<>
-        <section className="card p-4 space-y-2" lang="es"><h2 className="text-xl font-bold">{score.name}</h2><p>{score.measures}</p><p>{score.use}</p><p>{score.version}</p>{score.execution_note&&<p className="text-warn">{score.execution_note}</p>}<a className="underline" href={score.source_url} target="_blank" rel="noreferrer" lang={i18n.language}>{t('scores.source')}</a></section>
+        <section className="card p-4 space-y-2" lang="es"><h2 className="text-xl font-bold">{score.name}</h2><p>{score.measures}</p><p>{score.use}</p><p>{score.version}</p>{score.execution_note&&<p className="text-warn">{score.execution_note}</p>}<a className="inline-flex min-h-11 items-center underline" href={score.source_url} target="_blank" rel="noreferrer" lang={i18n.language}>{t('scores.source')}</a></section>
         <fieldset className="card p-4"><legend>{t('scores.entry')}</legend>
           {(['manual','document'] as const).map(m=><label key={m} className="me-4 inline-flex min-h-[44px] items-center gap-2"><input type="radio" name="entry" checked={mode===m} onChange={()=>{clear();setMode(m);}}/> {t(m==='manual'?'scores.manual':'scores.document')}</label>)}
         </fieldset>
@@ -109,7 +110,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
           <h2 className="text-xl font-bold">{t('scores.result')}</h2>
           {result.result.total!=null&&<p className="text-3xl font-bold">{t('scores.points',{value:String(result.result.total)})}</p>}
           {typeof result.result.official_calculator==='string'&&<a className="btn-primary" href={result.result.official_calculator} target="_blank" rel="noreferrer">{t('scores.officialGrace')}</a>}
-          <ClinicalValue value={result.result} sourceLanguage="es"/>
+          {result.result.id==='news2'?<News2Result result={result.result}/>:<ClinicalValue value={result.result} sourceLanguage="es"/>}
           <p>{result.clinical_status}</p>
         </section>}
       </>}

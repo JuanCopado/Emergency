@@ -31,11 +31,22 @@ jobs:
         run: python -m unittest discover -s tools/local-installation -p "test_local_installation.py" -v
       - name: Process lease and legacy activation regressions
         run: python -m unittest discover -s tools/local-installation -p "test_installer_residuals.py" -v
+      - name: Interpreter guidance, including native Windows ARM64 Python (stdlib only)
+        run: python -m unittest discover -s tools/local-installation -p "test_interpreter_guidance.py" -v
 
   individual-windows:
-    name: local-installation (Windows individual, real backend fixture)
-    runs-on: windows-latest
-    timeout-minutes: 15
+    name: local-installation (Windows individual, real backend fixture, ${{ matrix.label }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            label: x64 runner
+          # Windows on ARM64 runs the pinned x64 Python 3.12 through x64 emulation: the supported route on ARM64 machines.
+          - runner: windows-11-arm
+            label: ARM64 runner with x64 Python under emulation
     steps:
       - name: Checkout exact candidate
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # repository-pinned v4.4.0
@@ -94,3 +105,28 @@ jobs:
           if forbidden_skips:
               print('Required backend/supervision tests were not executed:', forbidden_skips)
           raise SystemExit(0 if result.wasSuccessful() and not forbidden_skips else 1)
+
+  windows-arm64-native-guidance:
+    name: local-installation (native Windows ARM64 Python is rejected with guidance)
+    runs-on: windows-11-arm
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # repository-pinned v4.4.0
+      - name: Native ARM64 Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # repository-pinned v5.6.0
+        with:
+          python-version: '3.12'
+          architecture: 'arm64'
+      - name: The real interpreter is win-arm64 and gets the supported route
+        shell: python
+        run: |
+          import pathlib, sys, sysconfig
+          assert sysconfig.get_platform() == 'win-arm64', sysconfig.get_platform()
+          sys.path.insert(0, str(pathlib.Path('tools/local-installation').resolve()))
+          import local_installation as installation
+          message = installation.interpreter_mismatch_message(list(sys.version_info[:2]), sysconfig.get_platform(), [3, 12], 'win-amd64')
+          print(message)
+          assert 'Native Windows ARM64 Python is not supported' in message and 'x64 emulation' in message
+      - name: Standard-library guidance tests
+        run: python -m unittest discover -s tools/local-installation -p "test_interpreter_guidance.py" -v

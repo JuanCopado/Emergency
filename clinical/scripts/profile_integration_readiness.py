@@ -180,6 +180,8 @@ def detect_defects(profile):
     if re.search(r"(?<!\d)(112|911|999)(?!\d)|llamar al \d{3}", _discharge_text(profile)):
         found.append("EMERGENCY_NUMBER_HARDCODED_112")
     blob = json.dumps(profile, ensure_ascii=False)
+    if re.search(r"Monuril[^\"]{0,200}(SIN sulfitos|no declara sulfitos)", blob):
+        found.append("MONURIL_PT_SULFITE_CONTRADICTION")  # the direct Infomed RCM (id5725) declares sulfites in section 2
     if pid == "tx-pulmonary-embolism-dvt-adult":
         if not re.search(r"olvid|dosis perdida|dosis omitida|missed dose", _discharge_text(profile), re.I):
             found.append("PE_RIVAROXABAN_MISSED_DOSE_ABSENT_FROM_DISCHARGE")
@@ -190,12 +192,29 @@ def detect_defects(profile):
     if pid == "tx-stemi-acute-phase-adult":
         if any("Wellens" in str(item) and re.search(r"OMI|reperfus", str(item)) and not re.search(r"Wellens[^.;]{0,60}\bNO es un equivalente", str(item)) for item in profile.get("required_inputs", [])):
             found.append("WELLENS_GROUPED_WITH_REPERFUSION_EQUIVALENTS")
-    if pid == "tx-cap-adult" and re.search(r'"oral_intake_maintained":\s*true', blob):
+    thresholds = profile.get("treatment_and_pharmacological_preparation", {}).get("duration_and_clinical_stability_rule", {}).get("verified_stability_thresholds", {})
+    if pid == "tx-cap-adult" and "oral_intake_maintained" in thresholds:
         # The repository evaluator has no oral-intake criterion (ATS 2025 as read in the open summary); the primary Table 6 was not read by
         # either side, so the criterion stays an unresolved discrepancy rather than an adopted rule.
         found.append("CAP_ORAL_INTAKE_CRITERION_UNVERIFIED (el perfil la lista bajo ATS 2025 Tabla 6; el evaluador del repositorio no la usa; tabla primaria no leída)")
     if pid == "tx-stemi-acute-phase-adult" and re.search(r"coronariograf[ií]a urgente|SCASEST de muy alto riesgo", json.dumps(profile.get("required_inputs", []), ensure_ascii=False)):
         found.append("WELLENS_URGENT_ANGIOGRAPHY_CLAIM_UNVERIFIED (calificarlo de muy alto riesgo con coronariografía urgente: fuente primaria no leída)")
+    if re.search(r"[Ff]enito[ií]na s[óo]dica\s*`?20 mg/kg`?\s*IV[^.]{0,40}m[áa]x\s*`?1\.?500 mg", blob):
+        # Owner acceptance reconfirmed 2026-11-16 (module neurologic): adult phenytoin loading 20 mg/kg IV, maximum 2 g. The 1,500 mg
+        # ceiling belongs to fosphenytoin (mg PE); carrying it over to phenytoin contradicts the approved decision.
+        found.append("PHENYTOIN_ADULT_CEILING_BELOW_OWNER_APPROVED_2G (perfil: máx 1.500 mg; aceptación del propietario 2026-11-16: 2 g; el 1.500 mg es de fosfenitoína en mg PE)")
+    # DEC-PED-SE-PROTOCOL-01 / DEC-PED-DKA-PROTOCOL-01 (owner, 2026-11-30): the canonical pediatric modules (HSE 2025, RCH 2025) rule; a profile
+    # that still carries the pediatric ESETT 2020 / ISPAD 2022 figures stays blocked until Gemini reissues it aligned. Matched by content, not by id.
+    if re.search(r"ESETT pedi[áa]trico[^\n]{0,160}Levetiracetam\s*`?60 mg/kg", blob):
+        found.append("PEDIATRIC_SE_PROFILE_NOT_ALIGNED_WITH_OWNER_DECISION_HSE_2025 (DEC-PED-SE-PROTOCOL-01: perfil levetiracetam 60 mg/kg ESETT; vigente 40 mg/kg máx 3 g)")
+    if re.search(r"CAD pedi[áa]trica[^\n]{0,120}K\+\s*<\s*3,3[–-]3,5", blob):
+        found.append("PEDIATRIC_DKA_PROFILE_NOT_ALIGNED_WITH_OWNER_DECISION_RCH_2025 (DEC-PED-DKA-PROTOCOL-01: perfil umbral K+ 3,3–3,5 ISPAD; vigente < 3,0)")
+    # DEC-ADULT-DKA-K-ESCALATION-01 (owner, 2026-12-01): the numeric "up to 40 mmol/h" potassium tier leaves the adult DKA/HHS profile.
+    if re.search(r"hasta\s*`?40 mmol/h", blob):
+        found.append("DKA_POTASSIUM_ESCALATION_TIER_NOT_REMOVED (DEC-ADULT-DKA-K-ESCALATION-01: el propietario decidió quitar el escalón de hasta 40 mmol/h; vigente 10 mmol/h)")
+    # DEC-V11-THYROID-STEROID-01 (owner, 2026-12-01): the thyroid-storm profile shows the 2026 consensus hydrocortisone regimen, not ATA 2016.
+    if re.search(r"Hidrocortisona\s*`?100 mg`?\s*IV c/8 h", blob):
+        found.append("THYROID_STORM_PROFILE_STILL_ATA_2016_HYDROCORTISONE (DEC-V11-THYROID-STEROID-01: el propietario decidió el consenso 2026, 100 mg + 50 mg c/6 h; ATA 2016 solo citada)")
     if pid == "tx-cap-adult":
         rule = profile.get("treatment_and_pharmacological_preparation", {}).get("duration_and_clinical_stability_rule", {})
         # Reconciled: the profile keeps the repository's strict rule as operational and states the exact-boundary policy
@@ -262,10 +281,14 @@ def assess_v5(prep=None, registry_ids=None, directory=CANDIDATES_V5, candidate_f
 PREP_V6 = ROOT / "references/profile-adjudication-prep-20261130-v6.json"
 CANDIDATE_FILES_V6 = tuple(
     (profile_id, {
-        "tx-ssti-cellulitis-abscess-adult": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v4.json",
-        "tx-acute-asthma-exacerbation-adult": "profile_admission_ready_tx_acute_asthma_adult_v3.json",
-        "tx-renal-colic-and-uti-adult": "profile_admission_ready_tx_renal_colic_uti_adult_v5.json",
+        "tx-ssti-cellulitis-abscess-adult": "profile_admission_ready_tx_ssti_cellulitis_abscess_adult_v5.json",
+        "tx-acute-asthma-exacerbation-adult": "profile_admission_ready_tx_acute_asthma_adult_v4.json",  # Gemini registry v12 reissue
+        "tx-renal-colic-and-uti-adult": "profile_admission_ready_tx_renal_colic_uti_adult_v7_claude.json",  # Claude Code revision (Monuril contradiction); Gemini v6 stays as history
         "tx-syncope-ed-adult": "profile_admission_ready_tx_syncope_ed_adult_v4.json",
+        # Gemini registry v9 reissue (31 profiles, manifest old_sha256 -> new_sha256); earlier versions stay in the repository.
+        "tx-cap-adult": "profile_admission_ready_tx_cap_adult_v6.json",  # Gemini registry v12 reissue; the Claude Code revision (v6_claude) and Gemini v5 stay as history
+        "tx-copd-exacerbation-adult": "profile_admission_ready_tx_copd_exacerbation_adult_v4.json",  # Gemini registry v12 reissue
+        "tx-stemi-acute-phase-adult": "profile_admission_ready_tx_stemi_adult_v5.json",
     }.get(profile_id, filename)) for profile_id, filename in CANDIDATE_FILES_V5
 )
 

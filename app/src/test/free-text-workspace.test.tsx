@@ -152,3 +152,55 @@ it('opens the requested tab from the home deep link and ignores unknown values',
   render(<MemoryRouter initialEntries={['/clinical-note?tab=desconocida']}><SettingsProvider><App /></SettingsProvider></MemoryRouter>);
   expect((await screen.findByTestId('note-tab-history')).getAttribute('aria-current')).toBe('page');
 });
+
+it('uses the edited final document in the note, shows the corrected value in the fields, and can undo it', async () => {
+  const user = await open();
+  fireEvent.change(screen.getByTestId('free-text-original'), { target: { value: SYNTHETIC } });
+  await user.click(screen.getByTestId('free-text-structure'));
+  await user.click(screen.getByTestId('free-text-apply'));
+  await user.click(screen.getByTestId('free-text-generate'));
+  const final = screen.getByTestId('free-text-final') as HTMLTextAreaElement;
+  // The note already holds this text: nothing pending.
+  expect((screen.getByTestId('free-text-use-final') as HTMLButtonElement).disabled).toBe(true);
+  fireEvent.change(final, { target: { value: final.value.replace('disnea de 2 días', 'disnea de 3 días, corregida') } });
+  vi.spyOn(window, 'confirm').mockReturnValue(true);
+  await user.click(screen.getByTestId('free-text-use-final'));
+  await user.click(screen.getByTestId('note-tab-history'));
+  expect((screen.getByLabelText('Motivo de consulta') as HTMLTextAreaElement).value).toBe('disnea de 3 días, corregida');
+  await user.click(screen.getByTestId('note-tab-text'));
+  await user.click(screen.getByTestId('free-text-undo-final'));
+  await user.click(screen.getByTestId('note-tab-history'));
+  expect((screen.getByLabelText('Motivo de consulta') as HTMLTextAreaElement).value).toBe('disnea de 2 días');
+});
+
+it('suggests apartados for text without headings, keeps them excluded until confirmed and never edits the original', async () => {
+  const user = await open();
+  const HEADLESS = 'Acude por disnea de 2 días.\nHTA y DM2, exfumador.\nAlergia a penicilina.\nPaciente colaborador.\n';
+  const original = screen.getByTestId('free-text-original') as HTMLTextAreaElement;
+  fireEvent.change(original, { target: { value: HEADLESS } });
+  await user.click(screen.getByTestId('free-text-structure'));
+  await user.click(screen.getByTestId('free-text-suggest'));
+  expect(original.value).toBe(HEADLESS);
+  const chips = screen.getAllByTestId('free-text-inferred');
+  expect(chips.length).toBe(3);
+  const boxes = within(screen.getByTestId('free-text-sections')).getAllByRole('checkbox') as HTMLInputElement[];
+  expect(boxes.slice(0, 3).every(b => !b.checked)).toBe(true);
+  await user.click(boxes[0]!);
+  expect(screen.getAllByTestId('free-text-inferred').length).toBe(2);
+  await user.click(screen.getByTestId('free-text-apply'));
+  await user.click(screen.getByTestId('note-tab-history'));
+  expect((screen.getByLabelText(/^Motivo/) as HTMLTextAreaElement).value).toContain('disnea');
+  expect((screen.getByLabelText(/^Antecedentes/) as HTMLTextAreaElement).value).not.toContain('HTA');
+});
+
+it('shows the read-only medication review in the plan tab and never writes to the note', async () => {
+  const user = await open();
+  await user.click(screen.getByTestId('note-tab-history'));
+  fireEvent.change(screen.getByLabelText(/^Alergias/), { target: { value: 'penicilina' } });
+  fireEvent.change(screen.getByLabelText(/^Medicación|^Tratamiento habitual|^Medicación habitual/), { target: { value: 'amoxicilina 500 mg cada 8 h\nmetformina 850 mg cada 12 h' } });
+  await user.click(screen.getByTestId('note-tab-plan'));
+  const card = await screen.findByTestId('medication-review');
+  expect(card.textContent).toContain('amoxicilina');
+  await user.click(screen.getByTestId('note-tab-history'));
+  expect((screen.getByLabelText(/^Alergias/) as HTMLTextAreaElement).value).toBe('penicilina');
+});

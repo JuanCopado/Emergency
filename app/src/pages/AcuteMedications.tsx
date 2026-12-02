@@ -5,6 +5,7 @@ import ClinicalValue from '../components/ClinicalValue';
 import { parseFiniteDecimal } from '../lib/format';
 import { parsePatientWeight } from '../lib/patientWeight';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEpisodeWeight } from '../clinical-note/draft';
 import { createPortal } from 'react-dom';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -35,6 +36,8 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
   const [group, setGroup] = useState('');
   const [id, setId] = useState('');
   const [values, setValues] = useState<Record<string,string>>({});
+  const episodeWeight = useEpisodeWeight();
+  const [weightFromEpisode, setWeightFromEpisode] = useState(false);
   const [outcome, setOutcome] = useState<Outcome>();
   const [calculation, setCalculation] = useState<unknown>();
   const [confirmed, setConfirmed] = useState(false);
@@ -61,6 +64,13 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
   }, [catalog, requested]); // eslint-disable-line react-hooks/exhaustive-deps
   const clear = () => {revision.current++; setOutcome(undefined); setConfirmed(false); setCalculation(undefined); setError(''); setBusy(false);};
   const regimen = catalog?.regimens.find(r => r.id === id);
+  // Episode continuity: weight already written in the note pre-fills an empty field (read-only, editable, flagged).
+  const hasWeightField = !!regimen?.fields.some(f => f.key === 'weight_kg');
+  useEffect(() => {
+    if (embedded || !hasWeightField || episodeWeight === null) return;
+    setValues(v => v.weight_kg ? v : {...v, weight_kg: episodeWeight});
+    setWeightFromEpisode(true);
+  }, [id, hasWeightField, episodeWeight, embedded]);
   async function calculate(event:FormEvent) {
     event.preventDefault(); clear();
     if (!catalog || !regimen) return;
@@ -127,7 +137,8 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
       <CountryReferences key={regimen.id} drug={regimen.drug} />
       <section className="card p-4" aria-label={ui("Fuente y precauciones")}><h2 className="font-bold">{[regimen.drug, regimen.route, regimen.dose_unit].filter(Boolean).join(' · ')}</h2><ul>{regimen.limitations.map(t => <li key={t}>{t}</li>)}</ul><details><summary>{ui("Fuente canónica completa y advertencias")}</summary><p className="whitespace-pre-wrap">{regimen.source.preamble}</p><p className="whitespace-pre-wrap">{regimen.source.body}</p>{regimen.source.contract_review && <><h3 className="font-bold mt-4">{ui("Revisión de esta pauta y alcance de la aceptación")}</h3><p className="whitespace-pre-wrap">{regimen.source.contract_review.body}</p></>}</details></section>
       <form onSubmit={calculate} className="card p-4 space-y-3" data-testid="acute-form" aria-label={ui("Datos farmacológicos")}>
-        {regimen.fields.filter(f => fieldActive(f, values)).map(f => <label className="block" key={f.key}>{f.label}{f.kind === 'number' ? <input className="input" aria-label={f.label} data-field={f.key} inputMode="decimal" lang="en" aria-describedby="acute-number-policy" value={values[f.key] || ''} onChange={e => {clear(); setValues(v => ({...v,[f.key]:e.target.value}));}} /> : <select className="input" aria-label={f.label} data-field={f.key} value={values[f.key] || ''} onChange={e => {clear(); setValues(v => ({...v,[f.key]:e.target.value}));}}><option value="">{ui("Sin documentar")}</option>{(f.kind === 'boolean' ? ['yes','no'] : f.options || []).map(v => <option key={v} value={v}>{v === 'yes' ? ui("Sí") : v === 'no' ? ui("No") : (f.option_labels?.[v] || v)}</option>)}</select>}</label>)}
+        {regimen.fields.filter(f => fieldActive(f, values)).map(f => <label className="block" key={f.key}>{f.label}{f.kind === 'number' ? <input className="input" aria-label={f.label} data-field={f.key} inputMode="decimal" lang="en" aria-describedby="acute-number-policy" value={values[f.key] || ''} onChange={e => {clear(); if (f.key === 'weight_kg') setWeightFromEpisode(false); setValues(v => ({...v,[f.key]:e.target.value}));}} /> : <select className="input" aria-label={f.label} data-field={f.key} value={values[f.key] || ''} onChange={e => {clear(); setValues(v => ({...v,[f.key]:e.target.value}));}}><option value="">{ui("Sin documentar")}</option>{(f.kind === 'boolean' ? ['yes','no'] : f.options || []).map(v => <option key={v} value={v}>{v === 'yes' ? ui("Sí") : v === 'no' ? ui("No") : (f.option_labels?.[v] || v)}</option>)}</select>}</label>)}
+        {weightFromEpisode && values.weight_kg === episodeWeight && <p className="text-sm text-muted" role="note" data-testid="episode-prefill-note">{ui("Peso tomado del episodio actual; compruébelo con este paciente.")}</p>}
         <button type="submit" className="btn-primary" disabled={busy}>{ui("Comprobar y calcular")}</button>
       </form>
     </>}
@@ -142,7 +153,16 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
       {outcome.alerts.map(a => <p role="alert" key={a.code}>STOP: {a.message}</p>)}
       {outcome.result && <>
         {outcome.result.review_status === 'OWNER_VALIDATED_2026_11_16' && <p className="font-medium" data-testid="owner-validation">{ui("Validación del propietario registrada · 16/11/2026. Resultado condicionado a los datos y controles de este caso.")}</p>}
-        <dl className="grid gap-3 sm:grid-cols-2">{Object.entries(outcome.result.result_kind === 'decision_support' ? decisionFields : calculationFields).map(([key,label]) => <div key={key}><dt className="font-bold">{ui(label)}</dt><dd className="whitespace-pre-wrap" data-result={key}>{display(outcome.result?.[key])}</dd></div>)}</dl>
+        {(() => {
+          const entries = Object.entries(outcome.result.result_kind === 'decision_support' ? decisionFields : calculationFields);
+          const empty = (v: unknown) => v == null || (Array.isArray(v) && v.length === 0);
+          // Fields the source does not give are listed once, never as a wall of repeated rows; the Na ceiling only applies to sodium regimens.
+          const missing = entries.filter(([key]) => key !== 'correction_ceiling_mmol_l' && empty(outcome.result?.[key]));
+          return <>
+            <dl className="grid gap-3 sm:grid-cols-2">{entries.filter(([key]) => !empty(outcome.result?.[key])).map(([key,label]) => <div key={key}><dt className="font-bold">{ui(label)}</dt><dd className="whitespace-pre-wrap" data-result={key}>{display(outcome.result?.[key])}</dd></div>)}</dl>
+            {missing.length > 0 && <p className="text-sm" data-testid="acute-missing">{ui("No especificado en la fuente; requiere verificación profesional")}: {missing.map(([, label]) => ui(label)).join(' · ')}</p>}
+          </>;
+        })()}
         {outcome.result.result_kind !== 'decision_support' && Array.isArray(outcome.result.next_actions) && outcome.result.next_actions.length > 0 && <div><h3 className="font-bold">{ui("Siguientes pasos")}</h3><div className="whitespace-pre-wrap">{display(outcome.result.next_actions)}</div></div>}
         <div className="whitespace-pre-wrap" data-testid="acute-warnings">{display(outcome.result.monitoring_and_warnings)}</div>
         <label className="block"><input type="checkbox" checked={confirmed} onChange={e => {revision.current++; setConfirmed(e.target.checked); setBusy(false);}} />{ui("Confirmo haber revisado el resultado completo, sus límites y advertencias")}</label>

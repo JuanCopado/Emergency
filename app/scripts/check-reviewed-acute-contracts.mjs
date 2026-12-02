@@ -126,9 +126,13 @@ async function submit(page, regimenID, expectedInputs) {
 function expectedDisplay(value, nested = false) {
   if (value == null) return {kind: 'scalar', text: norm(nested ? 'No registrado' : 'No especificado en la fuente; requiere verificación profesional')};
   if (Array.isArray(value)) return {kind: 'array', items: value.map(item => expectedDisplay(item, true))};
+  // La concentración {value, unit, role} se presenta en una sola línea compacta (F-10), con el valor íntegro.
+  if (typeof value === 'object' && typeof value.value === 'number' && typeof value.unit === 'string' && Object.keys(value).every(k => ['value', 'unit', 'role'].includes(k))) {
+    return {kind: 'scalar', text: norm(`${String(value.value).replace('.', ',')} ${value.unit}${value.role ? ` · ${value.role}` : ''}`)};
+  }
   if (typeof value === 'object') return {kind: 'object', entries: Object.entries(value).map(([key, item]) => ({key: key.replaceAll('_', ' '), value: expectedDisplay(item, true)}))};
   const text = typeof value === 'number' ? Number.isFinite(value) ? String(value).replace('.', ',') : '—'
-    : typeof value === 'boolean' ? value ? 'Sí' : 'No' : String(value);
+    : typeof value === 'boolean' ? value ? 'Sí' : 'No' : String(value).replace(/\*\*/g, '').replace(/^\s*(?:[-*]|#{1,6})\s+/gm, '');
   return {kind: 'scalar', text: norm(text)};
 }
 
@@ -178,7 +182,9 @@ async function verifyResultUI(page, fixture, calculated) {
     }
   } else {
     for (const key of ['dose', 'dose_unit', 'withdrawal_ml', 'administration_volume_ml', 'pump_ml_h', 'duration_min']) {
-      assert.equal(await page.locator(`[data-result="${key}"]`).count(), 1, `${fixture.id}: visible calculation field ${key}`);
+      // Campos vacíos no se muestran (F-10): se exige la celda solo si el valor existe.
+      const filled = !(result[key] == null || (Array.isArray(result[key]) && result[key].length === 0));
+      assert.equal(await page.locator(`[data-result="${key}"]`).count(), filled ? 1 : 0, `${fixture.id}: visible calculation field ${key}`);
     }
   }
   // Internal keys (e.g. result_kind, decision_code, infusion_rate_mg_min) are
@@ -190,7 +196,7 @@ async function verifyResultUI(page, fixture, calculated) {
     assert.deepEqual(await structuredDisplay(page.locator(`[data-result="${key}"]`)), expected, `${fixture.id}: complete structured/localized display ${key}`);
     assert.ok(!shown.includes('[object Object]'), `${fixture.id}: unrendered structured result ${key}`);
   }
-  assert.equal(norm(await page.getByTestId('acute-warnings').innerText()), norm(result.monitoring_and_warnings));
+  assert.equal(norm(await page.getByTestId('acute-warnings').innerText()), norm(String(result.monitoring_and_warnings).replace(/\*\*/g, '').replace(/^\s*(?:[-*]|#{1,6})\s+/gm, '')));
   return {result_kind: resultKind, visible_result_fields: shownKeys, api_expected_fields: Object.keys(fixture.expect)};
 }
 

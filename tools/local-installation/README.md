@@ -13,6 +13,8 @@ El paquete contiene solo recursos del frontend y su manifiesto. El lanzador revi
 
 ## Construcción y custodia
 
+**En Windows, clonar con `git -c core.autocrlf=false clone …` (configuración local, sin tocar la global).** Git for Windows trae `core.autocrlf=true` en la configuración del sistema; con ese valor las fuentes llegan con CRLF y el árbol de construcción puede quedar sucio, y el empaquetador rechaza un checkout no limpio. Los cinco catálogos generados (`app/src/data/generated*.json`) están fijados a LF en `.gitattributes`, de modo que un clon con `autocrlf=true` también reproduce los mismos bytes; la regla no sustituye al clon con `autocrlf=false` para el resto de fuentes.
+
 Construir desde un checkout limpio del SHA elegido mediante los comandos revisados del proyecto (`npm ci --ignore-scripts`, postinstall explícito y `npm run build:security`). Reutilizar dependencias instaladas solo cuando plataforma, lock e integridad estén comprobados. No instalar dependencias nuevas para este empaquetador.
 
 El empaquetador verifica checkout limpio, SHA Git, presencia del SHA en JavaScript, inventario y ausencia de variables `VITE_*`/override local en su propio proceso y de archivos Vite `.env` de producción. Ignora configuración Git de sistema/global y redirecciones `GIT_*`, usa `core.autocrlf=false` para cotejar bytes de fuente coherentemente con el build. No altera esa configuración.

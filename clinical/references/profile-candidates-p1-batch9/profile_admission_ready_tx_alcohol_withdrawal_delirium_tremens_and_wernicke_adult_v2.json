@@ -1,0 +1,285 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
+  "priority_batch": "P1_BATCH_9_AWS_ORTHOSCI_ENDOCARDITIS_NEUROMUSCULAR",
+  "profile_id": "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult",
+  "profile_version": "v2",
+  "discharge_template_id": "disch-mild-uncomplicated-alcohol-withdrawal-adult",
+  "display_name_es": "Abstinencia alcohólica grave / delirium tremens y encefalopatía de Wernicke — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 9 estructurado y contrastado con fuentes primarias (ASAM 2020 Alcohol Withdrawal Management, NICE CG100, EFNS Wernicke Encephalopathy, CIMA 17464/39943/85969/3905) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "anion-gap",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Cribado obligatorio de cetoacidosis alcohólica o ingestión de alcoholes tóxicos"
+    },
+    {
+      "id": "qtc-fridericia",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Vigilancia QT ante hipopotasemia/hipomagnesemia o antipsicóticos coadyuvantes"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Monitorización autonómica, respiratoria y de sedación"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ASAM-2020-ALCOHOL-WITHDRAWAL",
+      "citation": "American Society of Addiction Medicine (ASAM). The ASAM Clinical Practice Guideline on Alcohol Withdrawal Management. J Addict Med. 2020;14(3S Suppl 1):1-72 (symptom-triggered benzodiazepines first-line; IV front-loading in severe AWS/DTs; phenobarbital adjunct/monotherapy in BZD-refractory ICU cases; parenteral thiamine)."
+    },
+    {
+      "id": "NICE-CG100-EFNS-WERNICKE",
+      "citation": "NICE Clinical Guideline CG100 (Alcohol-use disorders: diagnosis and management of physical complications) & Galvin R et al. EFNS guidelines for diagnosis, therapy and prevention of Wernicke encephalopathy (Eur J Neurol 2010;17:1408-1418: 500 mg IV TID x 2-3 d then 250 mg IV/IM daily)."
+    },
+    {
+      "id": "CIMA-17464-BENERVA",
+      "product": "Benerva `100 mg/mL` solución inyectable ES (tiamina hidrocloruro `CIMA 17464`: IM o IV lenta o perfusión corta; NO mezclar con otros productos parenterales; `0,088 mg Na+/mL` esencialmente exento de sodio)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/17464/FT_17464.html"
+    },
+    {
+      "id": "CIMA-39943-85969-DIAZEPAM",
+      "product": "Valium `5 mg/mL` (`10 mg/2 mL` inyectable `CIMA 39943`: **`31,4 mg/mL` alcohol bencílico y `828 mg/mL` propilenglicol** + etanol; inyección IV muy lenta `0,5–1 mL/min` en vaso de grueso calibre para evitar apnea) & Diazepam Normon `10 mg` comp. (`CIMA 85969`: contraindicado en miastenia gravis, IR grave, apnea sueño, IH grave por riesgo de EH)",
+      "url": "https://cima.aemps.es/cima/dochtml/p/39943/Prospecto.html"
+    },
+    {
+      "id": "CIMA-3905-LUMINAL",
+      "product": "Luminal `200 mg/mL` solución inyectable ES (fenobarbital `CIMA 3905`, Kern Pharma rev. 03/2025: `200 mg/mL` = `219 mg` fenobarbital sódico; propilenglicol + `83 mg/mL` etanol; diluir `0,25–1 mL` en `10 mL` API únicamente para IV lento; contraindicado en intoxicación aguda por alcohol, insuficiencia respiratoria grave y porfiria hepática; uso en AWS refractaria *off-label* respecto a §4.1 epilepsia)",
+      "url": "https://cima.aemps.es/cima/pdfs/es/ft/3905/3905_ft.pdf"
+    }
+  ],
+  "required_inputs": [
+    "aws_severity_and_ciwa_ar (leve `< 10`, moderada `10–18`, grave `>= 19`, crisis convulsiva por abstinencia o **delirium tremens**: desorientación, alucinaciones, taquicardia/HTA/fiebre/diaforesis)",
+    "wernicke_encephalopathy_signs (confusión, ataxia, oftalmoplejía/nistagmo, desnutrición o consumo crónico intenso -> **tiamina IV alta dosis ANTES o CON glucosa; nunca retrasar glucosa si hipoglucemia grave**)",
+    "severe_hepatic_impairment_or_respiratory_failure (en cirrosis avanzada/IH grave evitar acumulación de diazepam -> preferir **lorazepam VO/SL** o vigilancia estricta de EH; en IR grave monitorizar vía aérea)",
+    "active_alcohol_intoxication_or_porphyria (CONTRAINDICACIÓN absoluta de `Luminal` fenobarbital `CIMA 3905 §4.3`)",
+    "electrolytes_k_mg_po4_glucose_and_anion_gap (reposición obligatoria de **magnesio**, potasio y fósforo; descartar cetoacidosis alcohólica o alcoholes tóxicos)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**TIAMINA PARENTERAL PRECOZ (`Benerva CIMA 17464`):** en toda sospecha de encefalopatía de Wernicke (o abstinencia grave/malnutrición/delirium) administrar **`500 mg` IV** (en `100 mL` NaCl 0,9 % durante `30 min` — no mezclar con otros fármacos) **cada 8 horas durante 2–3 días**, seguido de `250 mg` IV/IM al día 3–5 días (EFNS / NICE CG100). En abstinencia sin signos de Wernicke: profilaxis `100–250 mg` IV/IM/día. **REGLA DE HIPOGLUCEMIA (`ALR-WERNICKE-THIAMINE-AND-NEVER-DELAY-GLUCOSE-IN-HYPOGLYCEMIA`):** administrar tiamina ANTES de sueros glucosados de mantenimiento, pero **NUNCA retrasar dextrosa IV en hipoglucemia aguda confirmada** (dar glucosa + tiamina simultáneamente).",
+      "**CORRECCIÓN HIDROELECTROLÍTICA OBLIGATORIA:** reponer **magnesio** (cofactor esencial de la tiamina; sin corregir hipomagnesemia el Wernicke es refractario), potasio, fósforo y volemia con cristaloides equilibrados."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "aws-severe-or-delirium-tremens-iv-benzodiazepines",
+        "eligibility": "Abstinencia alcohólica grave (`CIWA-Ar >= 19`), crisis por abstinencia o delirium tremens (DTs)",
+        "medications": [
+          {
+            "drug": "diazepam_iv_front_loading_symptom_triggered",
+            "regimen": "**Benzodiacepinas IV guiadas por síntomas (1.ª línea ASAM 2020 — *front-loading*):** **Diazepam IV (`Valium 10 mg/2 mL`, `CIMA 39943`):** **`5–10 mg` IV MUY LENTO (`0,5–1 mL/min`)** en vena de grueso calibre cada `5–15 minutos` hasta lograr calma ligera (`RASS 0 a -1`), reduciendo dosis/frecuencia si edad avanzada o hepatopatía. **ALERTA EXCIPIENTES (`CIMA 39943`):** cada ampolla de `2 mL` contiene **`1.656 mg` de propilenglicol** y `62,8 mg` alcohol bencílico (vigilar acidosis láctica/hiperosmolalidad si dosis acumuladas muy altas -> cambiar a fenobarbital/propofol en UCI). En **insuficiencia hepática avanzada / cirrosis grave**: evitar acumulación de diazepam (metabolismo fase I) y preferir benzodiacepina de conjugación directa (**Lorazepam** VO/SL o IV donde comercializado)."
+          },
+          {
+            "drug": "phenobarbital_iv_bzd_refractory_icu",
+            "condition": "Abstinencia grave / DTs **refractaria a dosis altas de benzodiacepinas** (p. ej. `>= 40–50 mg` diazepam en 1 h sin control) en entorno monitorizado / UCI (ASAM 2020).",
+            "regimen": "**Fenobarbital IV (`Luminal 200 mg/mL`, `CIMA 3905`, uso *off-label* en AWS):** bolos incrementales **`130–260 mg` IV lentos** (diluir `0,25–1 mL` en `10 mL` de API exclusivamente, sin otro disolvente — `CIMA 3905 §4.2`; carga total habitual `<= 10 mg/kg` en UCI). **CONTRAINDICADO (`CIMA 3905 §4.3`)** en intoxicación alcohólica aguda, porfiria hepática e insuficiencia respiratoria grave sin soporte ventilatorio. **NO usar antipsicóticos (haloperidol) como monoterapia en DTs** (bajan el umbral convulsivo y empeoran mortalidad; solo coadyuvante excepcional si alucinaciones refractarias tras control GABAérgico y QTc seguro)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "aws-mild-uncomplicated-selected-outpatient",
+        "eligibility": "Abstinencia alcohólica **LEVE** (`CIWA-Ar < 10`), sin antecedentes de DTs ni convulsiones por abstinencia, sin comorbilidad médica/psiquiátrica grave, con red de apoyo domiciliaria fiable y control en 24–48 h",
+        "medications": [
+          {
+            "drug": "oral_bzd_short_taper_and_thiamine",
+            "regimen": "**Diazepam VO** (`5–10 mg` c/6–8 h pauta descendente corta 3–5 d; o **Lorazepam VO** si hepatopatía) + **Tiamina VO `300 mg/día`** (`Benerva 300 mg`) tras dosis inicial parenteral si riesgo de malnutrición, con prohibición absoluta de consumo simultáneo de alcohol."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "DUP-05-VERAPAMIL-BB-AND-MIDAZOLAM-OPIOID-SPLIT",
+        "resolution": "Monitorización estrecha de depresión respiratoria al titular benzodiacepinas IV o añadir fenobarbital."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-WERNICKE-THIAMINE-AND-NEVER-DELAY-GLUCOSE-IN-HYPOGLYCEMIA",
+        "resolution": "En sospecha de Wernicke: `Benerva` `500 mg` IV c/8 h × 2–3 d + corrección de magnesio; administrar tiamina antes de sueros glucosados de mantenimiento, pero NUNCA retrasar dextrosa IV en hipoglucemia aguda confirmada."
+      },
+      {
+        "id": "ALR-AWS-NO-ANTIPSYCHOTIC-MONOTHERAPY-AND-PROPYLENE-GLYCOL-TOX",
+        "resolution": "PROHIBIDA monoterapia con haloperidol/antipsicóticos en abstinencia alcohólica/DTs (baja umbral convulsivo); `Valium IV` (`CIMA 39943`) aporta `828 mg/mL` de propilenglicol y requiere inyección lenta `0,5–1 mL/min`; `Luminal` (`CIMA 3905`) contraindicado en intoxicación alcohólica aguda y porfiria."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Escala CIWA-Ar / RASS seriada cada 15–60 min en fase aguda, SpO2, capnografía si dosis altas/fenobarbital, PA/FC, temperatura, `anion-gap` / osmolar gap (toxicidad por propilenglicol), `K+`/`Mg2+`/glucemia y `qtc-fridericia`."
+    ],
+    "reassessment": [
+      "Si requiere dosis crecientes de diazepam IV sin control o inestabilidad respiratoria -> **UCI** para fenobarbital IV / dexmedetomidina coadyuvante / intubación con propofol."
+    ],
+    "disposition": {
+      "home_discharge": "EXCLUSIVAMENTE abstinencia leve (`CIWA-Ar < 10`) sin historia de DTs/convulsiones, sin sospecha de Wernicke, estable tras observación y con red de apoyo + cita 24–48 h.",
+      "inpatient_or_icu": "Todo delirium tremens, toda sospecha de encefalopatía de Wernicke, toda convulsión por abstinencia y toda abstinencia moderada-grave (`CIWA-Ar >= 15–19`) o con comorbilidad médica.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "disch-mild-uncomplicated-alcohol-withdrawal-adult",
+    "tratamiento_domiciliario": [
+      "Solo aplicable a abstinencia alcohólica leve validada para manejo ambulatorio: tomar la pauta corta de benzodiacepina exactamente según prescripción y **Tiamina oral** diaria.",
+      "**PROHIBICIÓN ABSOLUTA de mezclar alcohol con benzodiacepinas** (riesgo mortal de parada respiratoria); no conducir ni manejar maquinaria."
+    ],
+    "cuidados_y_recomendaciones": [
+      "Permanecer acompañado las primeras 48–72 horas, hidratarse bien y mantener alimentación regular."
+    ],
+    "seguimiento": [
+      "Revisión médica OBLIGATORIA en **24–48 horas** (Atención Primaria / Unidad de Conductas Adictivas)."
+    ],
+    "signos_de_alarma": [
+      "Confusión, desorientación, ver u oír cosas irreales (alucinaciones), temblor intenso o sudoración profusa con palpitaciones.",
+      "Convulsiones, fiebre, dificultad para caminar/visión doble o somnolencia excesiva con respiración lenta."
+    ],
+    "criterios_de_reconsulta": [
+      "Acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante convulsiones, confusión, alucinaciones, fiebre o somnolencia extrema."
+    ]
+  },
+  "test_cases": [
+    {
+      "case_id": "AWS-POS-01",
+      "type": "positive_delirium_tremens_and_wernicke_es",
+      "input": {
+        "jurisdiction": "ES",
+        "ciwa_ar": 26,
+        "disoriented_hallucinations": true,
+        "ataxia_nystagmus": true,
+        "severe_liver_failure": false
+      },
+      "expected": "`Benerva` (`CIMA 17464`) `500 mg` IV c/8 h + reposición Mg2+ + `Valium` IV (`CIMA 39943`) `5–10 mg` muy lento (`0,5–1 mL/min`) c/5–15 min hasta RASS 0/-1 + UCI/ingreso."
+    },
+    {
+      "case_id": "AWS-POS-02",
+      "type": "positive_bzd_refractory_dts_phenobarbital_icu",
+      "input": {
+        "jurisdiction": "ES",
+        "diazepam_1h_mg": 60,
+        "uncontrolled_dts": true,
+        "acute_alcohol_intox": false,
+        "porphyria": false
+      },
+      "expected": "Escalada a UCI + `Luminal` (`CIMA 3905`, *off-label*, diluido en `10 mL` API) bolos `130–260 mg` IV lentos monitorizando vía aérea."
+    },
+    {
+      "case_id": "AWS-NEG-01",
+      "type": "negative_haloperidol_monotherapy_in_dts",
+      "input": {
+        "diagnosis": "delirium_tremens",
+        "bzd_given": false,
+        "proposed_drug": "haloperidol_alone"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-AWS-NO-ANTIPSYCHOTIC-MONOTHERAPY-AND-PROPYLENE-GLYCOL-TOX`: antipsicótico solo baja umbral convulsivo."
+    },
+    {
+      "case_id": "AWS-NEG-02",
+      "type": "negative_delay_dextrose_in_severe_hypoglycemia_for_thiamine",
+      "input": {
+        "chronic_alcohol": true,
+        "capillary_glucose_mg_dl": 32,
+        "coma": true,
+        "proposed_action": "withhold_dextrose_until_thiamine_arrives"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-WERNICKE-THIAMINE-AND-NEVER-DELAY-GLUCOSE-IN-HYPOGLYCEMIA`: administrar dextrosa IV inmediata + tiamina tan pronto disponible."
+    },
+    {
+      "case_id": "AWS-NEG-03",
+      "type": "negative_phenobarbital_in_acute_intoxication_or_porphyria",
+      "input": {
+        "jurisdiction": "ES",
+        "product": "Luminal-CIMA-3905",
+        "acute_alcohol_intoxication": true
+      },
+      "expected": "BLOQUEO `CIMA 3905 §4.3`: fenobarbital contraindicado en intoxicación alcohólica aguda y porfiria hepática."
+    },
+    {
+      "case_id": "AWS-BND-01",
+      "type": "boundary_rapid_iv_diazepam_apnea_guard",
+      "input": {
+        "jurisdiction": "ES",
+        "product": "Valium-CIMA-39943",
+        "proposed_push_seconds": 10
+      },
+      "expected": "BLOQUEO `CIMA 39943`: inyección IV muy lenta (`0,5–1 mL/min`) en vena gruesa (riesgo de apnea y flebitis)."
+    },
+    {
+      "case_id": "AWS-INTL-01",
+      "type": "boundary_es_no_lorazepam_iv_cirrhosis_vs_us_lorazepam_iv",
+      "input": {
+        "selected_jurisdiction": "ES",
+        "severe_cirrhosis": true,
+        "proposed_drug": "lorazepam_iv"
+      },
+      "expected": "En ES marca lorazepam IV `NOT_MARKETED_IN_ES` -> usa Lorazepam VO/SL o Diazepam IV muy prudente vigilando EH; en US selecciona `Lorazepam IV`."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDFs RCM directos en Infomed PT para tiamina inyectable, diazepam IV y fenobarbital IV antes de vincular product_id comerciales PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Benzodiacepinas guiadas por síntomas, fenobarbital en DTs refractario y tiamina IV alta dosis en Wernicke",
+        "positions": {
+          "US_ASAM_2020": "Benzodiacepinas guiadas por síntomas 1.ª línea (*front-loading* IV en AWS grave/DTs), fenobarbital en UCI para refractarios y tiamina parenteral (ASAM Clinical Practice Guideline, J Addict Med 2020;14(3S):1-72, doi:10.1097/ADM.0000000000000668).",
+          "EU_EFNS_2010_WERNICKE": "En sospecha de encefalopatía de Wernicke administrar tiamina 500 mg IV c/8 h × 2–3 d seguida de 250 mg IV/IM/d (Galvin et al., Eur J Neurol 2010;17:1408-1418, doi:10.1111/j.1468-1331.2010.03153.x).",
+          "UK_NICE_CG100": "Benzodiacepinas guiadas por síntomas en abstinencia aguda y tiamina parenteral alta dosis en sospecha de Wernicke (NICE CG100, https://www.nice.org.uk/guidance/cg100)."
+        },
+        "evidence_based_resolution": "Adoptar tiamina 500 mg IV c/8 h + magnesio en sospecha de Wernicke (sin demorar dextrosa en hipoglucemia grave), BZD IV lenta (`0,5–1 mL/min`, alerta propilenglicol) y fenobarbital solo en refractarios UCI sin intoxicación aguda/porfiria."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar ASAM 2020 (US), NICE CG100 (UK) y EFNS (EU); disponibilidad de lorazepam IV y marcas de tiamina/fenobarbital depende del adaptador nacional."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_AND_OFFLABEL_CONTRACT",
+      "verified_products": [
+        "Benerva `100 mg/mL` (`CIMA 17464`: no mezclar con otros parenterales)",
+        "Valium `10 mg/2 mL` (`CIMA 39943`: `828 mg/mL` propilenglicol, `31,4 mg/mL` alcohol bencílico, IV `0,5–1 mL/min`) & Diazepam Normon `10 mg` (`CIMA 85969`)",
+        "Luminal `200 mg/mL` (`CIMA 3905`: diluir en `10 mL` API, *off-label* AWS refractaria, contra intoxicación aguda/porfiria)"
+      ],
+      "extrapolation_guard": "No extrapolar lorazepam IV US a CIMA ES."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_AWS_IV_GUARD",
+      "verified_products": [],
+      "unverified_national_product_ids": "Tiamina IV, diazepam IV y fenobarbital IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; las guardas universales ASAM/EFNS/propilenglicol permanecen activas).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`17464`, `39943`, `3905`) ni FDA US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / ASAM 2020)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Thiamine HCl Injection `100 mg/mL`, Diazepam Injection `5 mg/mL`, Lorazepam Injection `2/4 mg/mL` (propylene glycol warning), Phenobarbital Sodium Injection"
+      ],
+      "extrapolation_guard": "No extrapolar lorazepam IV US a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE CG100 — consulta de referencia)",
+      "notes": "Benzodiacepinas guiadas por síntomas + tiamina parenteral alta dosis (Pabrinex IV en UK) en sospecha de Wernicke."
+    }
+  },
+  "runtime_allowed": false
+}

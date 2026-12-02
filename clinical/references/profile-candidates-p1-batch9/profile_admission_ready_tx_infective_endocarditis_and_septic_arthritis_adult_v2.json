@@ -1,0 +1,295 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
+  "priority_batch": "P1_BATCH_9_AWS_ORTHOSCI_ENDOCARDITIS_NEUROMUSCULAR",
+  "profile_id": "tx-infective-endocarditis-and-septic-arthritis-adult",
+  "profile_version": "v2",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_ENDOCARDITIS_TEAM_OR_ORTHOPEDIC_DRAINAGE_ONLY",
+  "display_name_es": "Infecciones graves con bacteriemia/foco cerrado: endocarditis infecciosa (EI) y artritis séptica aguda — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 9 estructurado y contrastado con fuentes primarias (ESC 2023 Infective Endocarditis ehad193, BSR/BOA/BSAC Septic Arthritis, CIMA 63636/89095/63854/85651/62635) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "sofa",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Evaluación de sepsis/shock séptico en EI o artritis séptica"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Monitorización renal estricta para gentamicina y vancomicina (nunca retrasar 1.ª dosis en shock — CONF-06)"
+    },
+    {
+      "id": "kdigo-aki",
+      "engine": "scripts/core_scores_block12_mixed.py",
+      "use": "Detección de nefrotoxicidad o glomerulonefritis por EI"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Vigilancia de insuficiencia cardiaca aguda o embolismo en EI"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ESC-2023-INFECTIVE-ENDOCARDITIS",
+      "citation": "Delgado V, Ajmone Marsan N, de Waha S, et al. 2023 ESC Guidelines for the management of endocarditis. Eur Heart J. 2023;44(39):3948-4042 (3 blood culture sets before empiric therapy; native/late PVE: ampicillin + (flu)cloxacillin + gentamicin; early PVE < 12 m/nosocomial: vancomycin + gentamicin + rifampicin started ONLY 3–5 days later; Endocarditis Team; urgent surgery for HF/uncontrolled infection/high embolic risk).",
+      "doi": "10.1093/eurheartj/ehad193"
+    },
+    {
+      "id": "BSR-BOA-BSAC-SEPTIC-ARTHRITIS",
+      "citation": "Coakley G et al. BSR & BHPR, BOA, RCGP and BSAC guidelines for management of the hot swollen joint in adults (Rheumatology 2006; updated UK/EULAR consensus: urgent arthrocentesis BEFORE antibiotics unless septic shock; crystals do NOT exclude concurrent septic arthritis; urgent surgical/arthroscopic washout)."
+    },
+    {
+      "id": "CIMA-63636-63637-CLOXACILINA",
+      "product": "Cloxacilina Normon `1 g` (`CIMA 63636`, `52,8 mg Na+`) & `500 mg` (`CIMA 63637`, `26,4 mg Na+`) IV ES (diluir en `100 mL` NaCl 0,9 % o G5 %; estabilidad `6 h` a 25 °C / `48 h` a 2–8 °C; **inactivación mutua con aminoglucósidos -> NUNCA mezclar en mismo envase/vía**)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/63636/FT_63636.html"
+    },
+    {
+      "id": "CIMA-89095-63854-85651-62635",
+      "product": "Ampicilina (`CIMA 89095`), Gentamicina Braun (`CIMA 63854`), Vancomicina (`CIMA 85651`) & Ceftriaxona (`CIMA 62635`) ES"
+    }
+  ],
+  "required_inputs": [
+    "infectious_emergency_type (ie_native_or_late_pve_ge12m | ie_early_pve_lt12m_or_healthcare | native_septic_arthritis | prosthetic_joint_infection_pji)",
+    "three_blood_cultures_or_synovial_fluid_obtained (OBLIGATORIO: **3 sets de hemocultivos** separados en EI; **artrocentesis diagnóstica** [recuento celular, Gram, cultivo en frasco de hemocultivo, cristales] ANTES de antibióticos en artritis séptica salvo shock séptico)",
+    "prosthetic_valve_age_months_or_prosthetic_joint (separa cobertura SARM/estafilococo coagulasa negativo y activa derivación a Traumatología antes de puncionar prótesis articular)",
+    "urgent_ie_surgery_triggers (insuficiencia cardiaca aguda/edema pulmonar por regurgitación grave, absceso/BAV nuevo, vegetación > 10 mm con embolismo)",
+    "allergies_with_phenotype (`ALR-ALLERGY-BETALACTAM-R1`) and crcl_cockcroft_gault"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**ENDOCARDITIS INFECCIOSA (ESC 2023):** extraer **3 sets de hemocultivos** de venopunciones separadas (aerobio + anaerobio) ANTES del antibiótico empírico (si paciente estable y sospecha subaguda, puede esperarse a microbiología; si paciente grave/sepsis/shock séptico iniciar antibióticos IV de inmediato tras hemocultivos), solicitar **ecocardiografía transtorácica urgente** (y ETE) y activar el **Endocarditis Team** (Cardiología, Infecciosas, Cirugía Cardiaca). **NO iniciar anticoagulación ni antiagregación solo por la EI**; si ictus isquémico en EI está **CONTRAINDICADA la trombólisis IV** (alto riesgo hemorrágico por aneurismas micóticos).",
+      "**ARTRITIS SÉPTICA AGUDA:** realizar **artrocentesis urgente ANTES de antibióticos** (salvo shock séptico `CONF-06` o prótesis articular que debe puncionar Traumatología en quirófano/condiciones estériles). **REGLA CRÍTICA (`ALR-SEPTIC-ARTHRITIS-CRYSTALS-NO-RULEOUT-AND-WASHOUT`):** **la presencia de cristales de urato o pirofosfato NO excluye artritis séptica concomitante** (la infección puede coexistir con gota/pseudogota). Activar **drenaje/lavado articular quirúrgico o artroscópico urgente**."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "ie-empiric-native-or-late-pve-ge12m-esc2023",
+        "eligibility": "Endocarditis infecciosa grave/aguda en válvula nativa comunitaria o prótesis tardía (`>= 12 meses`) tras 3 sets de hemocultivos",
+        "medications": [
+          {
+            "drug": "ampicillin_cloxacillin_gentamicin_esc2023",
+            "regimen": "**ESC 2023 (Clase IIb empírico en paciente grave):** **Ampicilina `12 g/día` IV** (`2 g` c/4 h, `CIMA 89095`) **+ Cloxacilina `12 g/día` IV** (`2 g` c/4 h, `Cloxacilina Normon CIMA 63636`; `52,8 mg Na+/g` -> `633,6 mg Na+/d`) **+ Gentamicina `3 mg/kg/día` IV** (`Gentamicina Braun CIMA 63854` en `30–60 min`, **NUNCA mezclar en la misma vía que cloxacilina o ampicilina** por inactivación mutua `CIMA 63636 §6.2`). Si alergia a penicilina -> **Vancomicina** (o **Daptomicina `10 mg/kg/d`**) **+ Gentamicina**."
+          }
+        ]
+      },
+      {
+        "stratum_id": "ie-empiric-early-pve-lt12m-or-nosocomial-esc2023",
+        "eligibility": "EI sobre válvula protésica precoz (`< 12 meses`) o asociada a cuidados sanitarios",
+        "medications": [
+          {
+            "drug": "vancomycin_gentamicin_and_delayed_rifampicin_esc2023",
+            "regimen": "**Vancomicina IV** (`CIMA 85651`, `30 mg/kg/d` en 2 dosis tras carga `25–30 mg/kg`) **+ Gentamicina `3 mg/kg/día` IV** (`CIMA 63854`). **REGLA CRÍTICA ESC 2023 (`ALR-IE-DELAY-RIFAMPICIN-3-5D-AND-NO-IVT-IN-STROKE`):** **NO iniciar Rifampicina el día 1 en Urgencias** — añadir **Rifampicina (`900–1.200 mg/d`) ÚNICAMENTE tras `3–5 días`** de terapia antibiótica efectiva y hemocultivos aclarados (previene resistencia rápida y antagonismo inicial)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "septic-arthritis-empiric-iv-and-surgical-drainage",
+        "eligibility": "Artritis séptica aguda sospechada/confirmada (tras artrocentesis urgente)",
+        "medications": [
+          {
+            "drug": "empiric_septic_arthritis_iv_antibiotics",
+            "regimen": "**Sin riesgo SARM / paciente sano:** **Cloxacilina `2 g` IV c/4–6 h** (`CIMA 63636`) o **Cefazolina `2 g` IV c/8 h** (`CIMA 64850`) **+ Ceftriaxona `2 g` IV c/24 h** (`CIMA 62635`, cubre *N. gonorrhoeae* en adultos sexualmente activos y bacilos Gram-negativos en ancianos/comórbidos; `INTER-CEFTRIAXONE-CALCIUM-IV`). **Con riesgo SARM, prótesis articular, ADVP o shock séptico:** **Vancomicina IV** (`CIMA 85651`) **+ Cefepima `2 g` IV c/8 h** (`CIMA 80919`) o **Ceftriaxona `2 g` IV** + **lavado quirúrgico/artroscópico urgente**."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+        "resolution": "En shock séptico no retrasar antibióticos IV esperando artrocentesis ni creatinina."
+      },
+      {
+        "id": "INTER-CEFTRIAXONE-CALCIUM-IV",
+        "resolution": "No coadministrar ceftriaxona IV simultáneamente con calcio IV / Ringer Lactato (`CIMA 62635`)."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-IE-DELAY-RIFAMPICIN-3-5D-AND-NO-IVT-IN-STROKE",
+        "resolution": "ESC 2023 EI: extraer 3 sets de hemocultivos antes de empírico; retrasar **rifampicina `3–5 días`** en EI protésica; **prohibida trombólisis IV** en ictus secundario a EI (aneurismas micóticos); nunca mezclar cloxacilina/ampicilina con gentamicina en la misma vía (`CIMA 63636 §6.2`)."
+      },
+      {
+        "id": "ALR-SEPTIC-ARTHRITIS-CRYSTALS-NO-RULEOUT-AND-WASHOUT",
+        "resolution": "Artrocentesis previa a antibióticos (salvo shock o prótesis -> Traumatología); presencia de cristales de gota/CPPD NO descarta artritis séptica concomitante; lavado articular urgente obligatorio."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "En EI: ECG diario (bloqueo AV nuevo = sospecha de absceso perivalvular -> cirugía emergente!), signos de IC aguda, exploración neurológica, hemocultivos de control cada 48–72 h, creatinina y niveles valle de vancomicina/gentamicina. En artritis séptica: evolución térmica/dolor, PCR y drenaje articular."
+    ],
+    "reassessment": [
+      "En EI con insuficiencia cardiaca aguda refractaria, absceso/BAV nuevo o vegetación > 10 mm con embolismo -> activación urgente de Cirugía Cardiaca."
+    ],
+    "disposition": {
+      "primary_destination": "Ingreso hospitalario obligatorio (Cardiología/Infecciosas/Endocarditis Team o **UCI/Cirugía Cardiaca** en EI; Traumatología/Medicina Interna + quirófano en artritis séptica).",
+      "home_discharge": "CONTRAINDICADA desde urgencias en EI y en artritis séptica aguda (A14).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_ENDOCARDITIS_TEAM_OR_ORTHOPEDIC_DRAINAGE_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en endocarditis infecciosa y en artritis séptica aguda. Destino obligatorio: ingreso hospitalario / Endocarditis Team / Traumatología quirúrgica (A14).",
+    "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior en EI: educación sobre higiene bucodental y profilaxis de EI en procedimientos de alto riesgo (ESC 2023).",
+      "cuidados_y_recomendaciones": "Transferencia con confirmación de 3 sets de hemocultivos (o líquido sinovial) previos al antibiótico, pauta IV exacta (sin mezclar cloxacilina con gentamicina, sin iniciar rifampicina día 1), ECG basal (intervalo PR) y aviso a Ecocardiografía/Traumatología.",
+      "seguimiento": "Seguimiento por Endocarditis Team (Cardiología, Infecciosas, Cirugía Cardiaca) o Traumatología/Rehabilitación.",
+      "signos_de_alarma": "Falta de aire aguda, mareo/síncope (bloqueo cardiaco), déficit neurológico súbito, fiebre persistente o empeoramiento del dolor/inflamación articular.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante reaparición de fiebre, disnea, síntomas neurológicos o recaída articular."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "IES-POS-01",
+      "type": "positive_native_valve_ie_esc2023_es",
+      "input": {
+        "jurisdiction": "ES",
+        "valve_type": "native",
+        "sepsis": true,
+        "three_blood_cultures_taken": true,
+        "penicillin_allergy": false
+      },
+      "expected": "`Ampicilina 12 g/d` (`CIMA 89095`) + `Cloxacilina 12 g/d` (`CIMA 63636`) + `Gentamicina 3 mg/kg/d` (`CIMA 63854`, vía separada!) + ecocardiografía urgente + Endocarditis Team."
+    },
+    {
+      "case_id": "IES-POS-02",
+      "type": "positive_septic_arthritis_crystals_plus_pus",
+      "input": {
+        "monoarthritis_knee": true,
+        "synovial_wbc": 78000,
+        "msu_crystals_seen": true,
+        "gram_cocci": true
+      },
+      "expected": "NO descarta infección pese a cristales de urato -> antibióticos IV empíricos + lavado artroscópico/quirúrgico urgente."
+    },
+    {
+      "case_id": "IES-NEG-01",
+      "type": "negative_rifampicin_day1_early_pve",
+      "input": {
+        "valve_type": "prosthetic_6_months",
+        "day_of_therapy": 1,
+        "proposed_drug": "rifampicin_day1_ed"
+      },
+      "expected": "BLOQUEO ESC 2023 `ALR-IE-DELAY-RIFAMPICIN-3-5D-AND-NO-IVT-IN-STROKE`: iniciar Vancomicina + Gentamicina y retrasar rifampicina `3–5 días`."
+    },
+    {
+      "case_id": "IES-NEG-02",
+      "type": "negative_mix_cloxacillin_gentamicin_same_line",
+      "input": {
+        "jurisdiction": "ES",
+        "drugs": [
+          "Cloxacilina-CIMA-63636",
+          "Gentamicina-CIMA-63854"
+        ],
+        "proposed_line": "same_infusion_bag"
+      },
+      "expected": "BLOQUEO `CIMA 63636 §6.2`: inactivación mutua de cloxacilina y aminoglucósidos -> administrar en vías/tiempos separados."
+    },
+    {
+      "case_id": "IES-NEG-03",
+      "type": "negative_iv_thrombolysis_in_ie_stroke",
+      "input": {
+        "diagnosis": "infective_endocarditis",
+        "acute_ischemic_stroke_2h": true,
+        "proposed_drug": "alteplase_iv"
+      },
+      "expected": "BLOQUEO CRÍTICO ESC 2023: trombólisis IV contraindicada en ictus por EI (riesgo hemorrágico por aneurismas micóticos) -> valorar trombectomía mecánica."
+    },
+    {
+      "case_id": "IES-BND-01",
+      "type": "boundary_new_av_block_in_aortic_ie",
+      "input": {
+        "diagnosis": "aortic_valve_ie",
+        "ecg_new_complete_av_block": true
+      },
+      "expected": "ALERTA EMERGENTE: sospecha de absceso perivalvular -> ETE y Cirugía Cardiaca emergente."
+    },
+    {
+      "case_id": "IES-INTL-01",
+      "type": "boundary_es_cloxacillin_vs_us_nafcillin_oxacillin",
+      "input": {
+        "selected_jurisdiction": "US",
+        "valve_type": "native",
+        "drug": "antistaphylococcal_penicillin"
+      },
+      "expected": "En US usa `Oxacillin` / `Nafcillin` `12 g/d` (o `Cefazolin`); en ES usa `Cloxacilina` (`CIMA 63636`); en PT `Flucloxacilina` (sin extrapolar CIMA ES)."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDF RCM directo en Infomed PT para flucloxacilina IV y gentamicina IV antes de vincular product_id comerciales PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Antibioterapia empírica en EI sobre válvula protésica precoz (retraso de rifampicina 3–5 d), prohibición de trombólisis en ictus por EI y selección antiestafilocócica nacional",
+        "positions": {
+          "EU_ESC_2023_IE": "ESC 2023 Infective Endocarditis Guidelines (Delgado et al., Eur Heart J 2023;44:3948-4042, doi:10.1093/eurheartj/ehad193): iniciar rifampicina en PVE estafilocócica solo tras 3–5 días de antibioterapia eficaz con hemocultivos aclarados (footnote v); trombólisis IV NO recomendada en ictus embólico por EI (Recommendation Table 13, Class III, LOE C). Selección europea: cloxacilina (ES CIMA 63636) / flucloxacilina (PT/UK).",
+          "US_AHA_2015_2020_IE": "AHA Scientific Statement on Infective Endocarditis in Adults (Baddour et al., Circulation 2015;132:1435-1486, doi:10.1161/CIR.0000000000000296): oxacilina/nafcilina o cefazolina en MSSA nativo; en PVE estafilocócica vancomicina/nafcilina + gentamicina + rifampicina (estudios contemporáneos Le Bot 2021 CID y Ryder 2022 OFID no hallan beneficio clínico neto de rifampicina y refuerzan no iniciarla el día 1).",
+          "UK_BSR_BOA_BSAC_SEPTIC_ARTHRITIS": "Guía británica de artritis séptica (Coakley et al., Rheumatology 2006;45:1039-1041, doi:10.1093/rheumatology/kel163a): artrocentesis previa a antibióticos (salvo shock/prótesis), flucloxacilina IV de 1.ª línea en MSSA y lavado articular urgente."
+        },
+        "evidence_based_resolution": "Claves normalizadas por familia emisora (`EU_ESC_2023_IE`, `US_AHA_2015_2020_IE`, `UK_BSR_BOA_BSAC_SEPTIC_ARTHRITIS`); retrasar rifampicina 3–5 días tras aclarar bacteriemia en PVE, prohibición Class III C de trombólisis IV en ictus por EI (ESC 2023 Recommendation Table 13) y selección antiestafilocócica según adaptador nacional."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar ESC 2023 (EU), AHA (US) y BSR/BOA (UK); la penicilina antiestafilocócica IV se adapta al mercado nacional."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Cloxacilina Normon `1 g` (`CIMA 63636`: `52,8 mg Na+`, incompatible aminoglucósidos)",
+        "Ampicilina (`CIMA 89095`), Gentamicina Braun (`CIMA 63854`), Vancomicina (`CIMA 85651`), Ceftriaxona (`CIMA 62635`), Cefazolina (`CIMA 64850`)"
+      ],
+      "extrapolation_guard": "No extrapolar `Cloxacilina` ES a mercados que emplean `Flucloxacilina` (PT/UK) u `Oxacillin`/`Nafcillin` (US)."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_FLUCLOXACILLIN_GUARD",
+      "verified_products": [
+        "Ceftriaxona `1000 mg` IV (RCM armonizado INFARMED PT)"
+      ],
+      "unverified_national_product_ids": "Flucloxacilina IV, ampicilina IV, gentamicina IV y vancomicina IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; las guardas ESC 2023 permanecen activas).",
+      "extrapolation_guard": "No extrapolar `Cloxacilina CIMA 63636` ES ni `Nafcillin` US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / AHA / IDSA)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Oxacillin or Nafcillin `12 g/d` IV, Ampicillin `12 g/d` IV, Gentamicin `3 mg/kg/d`, Vancomycin IV, Cefazolin IV, Ceftriaxone IV"
+      ],
+      "extrapolation_guard": "No extrapolar `Nafcillin` US a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (ESC 2023 / BSAC / BOA — consulta de referencia)",
+      "notes": "Flucloxacilina IV antiestafilocócica; artrocentesis antes de antibióticos y lavado urgente en artritis séptica."
+    }
+  },
+  "runtime_allowed": false,
+  "verified_literal_locators_v9": {
+    "primary_guideline": "Delgado V et al. 2023 ESC Guidelines for the management of endocarditis. Eur Heart J. 2023;44(39):3948-4042 (doi:10.1093/eurheartj/ehad193)",
+    "locators": {
+      "pve_rifampicin_delay": "Footnote (v) of staphylococcal PVE antibiotic recommendations: 'Rifampin should be used only in foreign body infections such as PVE after 3–5 days of effective antibiotic therapy, once the bacteraemia has been cleared.'",
+      "stroke_thrombolysis_prohibition": "Recommendation Table 13 ('Recommendations for the treatment of neurological complications of infective endocarditis'): Class III, Level of Evidence C — 'Thrombolytic therapy is not recommended in embolic stroke due to IE.'",
+      "contemporary_contrast": "Le Bot A et al., Clin Infect Dis 2021;72(9):e249-e255 (n=180 PVE, sin beneficio de rifampicina en mortalidad a 1 año ni recidivas); Ryder JH et al., Open Forum Infect Dis 2022;9(11):ofac583 (metaanálisis sin reducción de fracaso clínico)."
+    }
+  }
+}

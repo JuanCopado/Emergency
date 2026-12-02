@@ -9,7 +9,8 @@
     "settings": "Pengaturan",
     "about": "Tentang",
     "clinicalNote": "Catatan klinis",
-    "clinical": "Klinis"
+    "clinical": "Klinis",
+    "more": "Lainnya"
   },
   "a11y": {
     "skip": "Langsung ke konten utama",
@@ -32,7 +33,10 @@
     "placeholder": "Cari obat (mis. norepinefrin, propofol)…",
     "submit": "Cari",
     "hint": "Masukkan nama obat lalu pilih Cari. Tekan Esc untuk menghapus.",
-    "clear": "Hapus pencarian"
+    "clear": "Hapus pencarian",
+    "tools": "Cari alat dan obat",
+    "toolsPlaceholder": "Infus, catatan klinis, skor, prosedur…",
+    "close": "Tutup"
   },
   "home": {
     "eyebrow": "Proyek internasional · rujukan klinis dan alat",
@@ -99,5 +103,58 @@
   },
   "footer": {
     "content": "konten {{version}}"
+  },
+  "draft": {
+    "short": "Draf · validasi klinis tertunda",
+    "more": "Baca pernyataan penyangkalan"
+  },
+  "calc": {
+    "plaus": {
+      "title": "Kemasukakalan klinis (terpisah dari hasil matematis)",
+      "math": "Hasil matematis benar untuk data yang dimasukkan. Pemeriksaan kemasukakalan ini hanya mendeteksi kemungkinan kesalahan entri (titik desimal, satuan, konsentrasi, berat badan); ini bukan batas terapi, bukan jaminan keamanan, dan bukan izin pemberian.",
+      "highWarn": "Dosis adalah {{ratio}}× referensi terdokumentasi tertinggi ({{reference}} {{unit}}, {{basis}}). Kemungkinan kesalahan orde besaran, satuan, konsentrasi, berat badan, atau titik desimal: verifikasi sebelum diberikan.",
+      "highStrong": "Dosis adalah {{ratio}}× referensi terdokumentasi tertinggi ({{reference}} {{unit}}, {{basis}}). Kesalahan orde besaran sangat mungkin (titik desimal, satuan, konsentrasi, atau berat badan): jangan berikan tanpa verifikasi.",
+      "lowWarn": "Dosis adalah {{ratio}}× referensi terdokumentasi terendah ({{reference}} {{unit}}). Kemungkinan kesalahan orde besaran ke arah bawah (titik desimal atau satuan).",
+      "lowStrong": "Dosis hanya {{ratio}}× referensi terdokumentasi terendah ({{reference}} {{unit}}). Kesalahan orde besaran ke arah bawah sangat mungkin.",
+      "basis": {
+        "max": "maksimum yang dinyatakan",
+        "range": "batas atas rentang",
+        "start": "batas atas dosis awal; bukan maksimum"
+      },
+      "noReference": "Katalog tidak memiliki batas klinis numerik yang dapat diverifikasi untuk obat ini: hanya hasil matematis yang ditampilkan, tanpa pemeriksaan kemasukakalan.",
+      "noMaximum": "Katalog tidak mendokumentasikan maksimum absolut untuk obat ini. Referensi terdokumentasi: {{text}}",
+      "concentration": "Konsentrasi kustom adalah {{ratio}}× sediaan terdokumentasi terdekat ({{reference}} {{unit}}). Periksa jumlah, satuan, dan volume akhir.",
+      "ok": "Tidak ada peringatan orde besaran terhadap referensi terdokumentasi. Ini tidak memastikan bahwa dosis sudah tepat dan bukan izin pemberian.",
+      "thresholds": "Heuristik yang disetujui untuk menangkap kesalahan entri: peringatan pada {{warn}}× dan peringatan kuat pada {{strong}}× referensi terdokumentasi tertinggi; {{lowWarn}}× dan {{lowStrong}}× referensi terendah; konsentrasi kustom {{conc}}× di atas atau di bawah sediaan terdokumentasi terdekat.",
+      "unitFallback": "Satuan dosis yang dipilih ({{selected}}) tidak cocok dengan konsentrasi; satuan acuan {{effective}} ditampilkan sebagai gantinya. Periksa satuan atau sediaan.",
+      "unitFamily": "Satuan konsentrasi ({{concentrationUnit}}) termasuk keluarga yang berbeda dari satuan dosis obat ini ({{doseUnit}}). Tidak ada konversi yang dilakukan: periksa sediaan.",
+      "titrationEnd": "Ujung tabel titrasi ({{value}} {{unit}}):",
+      "bolusHighWarn": "Dosis muat adalah {{ratio}}× dosis muat terdokumentasi tertinggi untuk obat ini ({{reference}} {{unit}}). Kemungkinan kesalahan orde besaran atau satuan: verifikasi sebelum diberikan.",
+      "bolusHighStrong": "Dosis muat adalah {{ratio}}× dosis muat terdokumentasi tertinggi untuk obat ini ({{reference}} {{unit}}). Kesalahan orde besaran sangat mungkin: jangan berikan tanpa verifikasi.",
+      "bolusLowWarn": "Dosis muat adalah {{ratio}}× dosis muat terdokumentasi terendah untuk obat ini ({{reference}} {{unit}}). Kemungkinan kesalahan orde besaran ke arah bawah.",
+      "bolusLowStrong": "Dosis muat hanya {{ratio}}× dosis muat terdokumentasi terendah untuk obat ini ({{reference}} {{unit}}). Kesalahan orde besaran ke arah bawah sangat mungkin."
+    },
+    "errors": {
+      "reason": {
+        "comma": "Gunakan titik sebagai pemisah desimal (misalnya 0.5), bukan koma.",
+        "letters": "Ketik hanya angkanya; satuan sudah ditampilkan.",
+        "negative": "Nilai tidak boleh negatif.",
+        "zero": "Nilai harus lebih besar dari 0.",
+        "format": "Format keliru: hanya angka dan satu titik desimal."
+      },
+      "weight": "Masukkan berat badan antara 1 dan 180 kg, batas termasuk.",
+      "dose": "Masukkan angka positif.",
+      "rate": "Masukkan laju positif.",
+      "concentration": "Jumlah dan volume harus positif."
+    },
+    "warn": {
+      "aboveMax": "Di atas maksimum yang dinyatakan ({{value}} {{unit}}).",
+      "aboveRange": "Di atas rentang acuan (batas atas {{value}} {{unit}}).",
+      "belowRange": "Di bawah rentang atau dosis awal acuan (batas bawah {{value}} {{unit}})."
+    }
+  },
+  "bolus": {
+    "check": "Periksa dosis muat ({{unit}})",
+    "checkHint": "Opsional: ketik dosis muat untuk membandingkannya hanya dengan rentang dosis muat terdokumentasi obat ini."
   }
 }

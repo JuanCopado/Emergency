@@ -63,6 +63,9 @@ main { overflow-wrap: anywhere; }
 main section[id], main form[id] { scroll-margin-top: 6rem; }
 
 @layer components {
+  /* Touch targets: the label around a check box or radio is the target (>= 44 px); the control itself is larger too. */
+  input[type='checkbox'], input[type='radio'] { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+  label:has(> input[type='checkbox']), label:has(> input[type='radio']) { display: flex; min-height: 2.75rem; align-items: center; gap: 0.5rem; }
   .card { @apply rounded-2xl border border-border bg-surface shadow-card; }
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 min-h-[44px]; }
   .btn-primary { @apply btn bg-primary text-primary-fg hover:opacity-90; }

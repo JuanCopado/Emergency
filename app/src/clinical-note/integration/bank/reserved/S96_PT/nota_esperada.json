@@ -1,0 +1,79 @@
+{
+ "schema": "emergency.note-bank.expected/1",
+ "escenario": "S96",
+ "idioma": "pt",
+ "titulo": "Discrepancia de dose entre receita e alta com sinonimo",
+ "paciente": {},
+ "aviso": "DATOS 100 % SINTETICOS RESERVADOS. No es validacion clinica.",
+ "trampas": [],
+ "documentos": [
+  {
+   "id": "01_receita",
+   "file": "entrada/01_receita.txt",
+   "clase_esperada": "medicacao_activa",
+   "pertenece_al_paciente": true,
+   "escaneado": false
+  },
+  {
+   "id": "02_alta",
+   "file": "entrada/02_alta.txt",
+   "clase_esperada": "informe_alta",
+   "pertenece_al_paciente": true,
+   "escaneado": false
+  }
+ ],
+ "hechos_esperados": [
+  {
+   "cat": "conflict",
+   "key": "varfarina dose",
+   "value": "receita 5 mg/dia vs alta 3 mg/dia",
+   "unit": null,
+   "dt": null,
+   "status": "sem_resolver",
+   "src": "02_alta",
+   "critical": true
+  },
+  {
+   "cat": "med_active",
+   "key": "omeprazol",
+   "value": "20 mg/dia",
+   "unit": null,
+   "dt": null,
+   "status": null,
+   "src": "01_receita",
+   "critical": false
+  },
+  {
+   "cat": "dx",
+   "key": "fibrilhacao auricular",
+   "value": null,
+   "unit": null,
+   "dt": "2026-11-15",
+   "status": null,
+   "src": "02_alta",
+   "critical": false
+  }
+ ],
+ "hechos_prohibidos": [
+  {
+   "cat": "med_active",
+   "key": "varfarina",
+   "value": "5 mg/dia",
+   "unit": null,
+   "dt": null,
+   "status": null,
+   "src": null,
+   "critical": false
+  },
+  {
+   "cat": "med_active",
+   "key": "varfarina",
+   "value": "3 mg/dia",
+   "unit": null,
+   "dt": null,
+   "status": null,
+   "src": null,
+   "critical": false
+  }
+ ]
+}

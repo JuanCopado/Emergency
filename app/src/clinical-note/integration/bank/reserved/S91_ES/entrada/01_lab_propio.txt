@@ -1,0 +1,3 @@
+*** DOCUMENTO SINTETICO - DATOS FICTICIOS - NO ES UN PACIENTE REAL ***
+LABORATORIO - Paciente: RUIZ VEGA, CARLOS - Extraccion 02/12/2026 08:10
+Hemoglobina 13,5 g/dL | Potasio 4,1 mmol/L | Creatinina 0,9 mg/dL

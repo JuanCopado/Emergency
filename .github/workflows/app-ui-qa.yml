@@ -161,6 +161,10 @@ jobs:
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
         run: node scripts/check-fast-scores-v145.mjs
+      - name: Verify the 14 interface languages (lang/dir, overflow, accessible names, draft notice, Latin digits) in Chromium
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: node scripts/check-languages-v146.mjs
       - name: Verify contract regression journeys (CTR-01,02,05,15-18) against the canonical API in Chromium
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome

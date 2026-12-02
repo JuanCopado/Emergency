@@ -1,0 +1,122 @@
+{
+  "schema": "emergency.p1-batch10-new-clinical-alerts-non-duplicated.v1",
+  "generated_utc": "2026-11-30T22:18:00Z",
+  "pr_reference": "PR157 (P1 Batch 10)",
+  "runtime_allowed": false,
+  "new_rule_activations_authorized": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "alerts": [
+    {
+      "alert_id": "ALR-TCA-NO-FLUMAZENIL-NO-CLASS1A-1C-AND-BICARB-PH-CAP",
+      "category": "toxicology_seizure_and_alkalinization",
+      "profiles": [
+        "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult"
+      ],
+      "sources": [
+        "AHA-2023-POISONING-UPDATE",
+        "CIMA-49811-VENOFUSIN-BICARBONATO-1M"
+      ],
+      "rule_es": "En ATC: prohibido flumazenilo (estatus epiléptico refractario), prohibidos antiarrítmicos clase IA/IC y fenitoína; titular Venofusin 1 M (CIMA 49811) sin superar pH 7,55."
+    },
+    {
+      "alert_id": "ALR-FOMEPIZOLE-PYRAZOLONE-ALLERGY-AND-25C-SOLIDIFICATION",
+      "category": "antidote_allergy_and_preparation",
+      "profiles": [
+        "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult"
+      ],
+      "sources": [
+        "RED-ANTIDOTOS-FETOC-FOMEPIZOL"
+      ],
+      "rule_es": "Fomepizol (ME/MSE en ES): contraindicado en alergia a pirazolonas (metamizol -> etanol IV); solidifica < 25 C (templar vial); concentración < 25 mg/mL; ajustar c/4 h en hemodiálisis."
+    },
+    {
+      "alert_id": "ALR-HYPOTHERMIA-NO-DRUGS-UNDER-30C-MAX-3-SHOCKS",
+      "category": "resuscitation_temperature_gate",
+      "profiles": [
+        "tx-severe-accidental-hypothermia-and-heat-stroke-adult"
+      ],
+      "sources": [
+        "ERC-SPECIAL-CIRCUMSTANCES-THERMAL"
+      ],
+      "rule_es": "ERC Hipotermia: comprobar signos vitales 60 s; si T < 30 C suspender adrenalina/amiodarona y diferir descargas tras 3 intentos hasta > 30 C; entre 30-35 C doblar intervalo adrenalina (6-10 min); activar VA-ECMO."
+    },
+    {
+      "alert_id": "ALR-HEAT-STROKE-NO-ANTIPYRETICS-NO-DANTROLENE-NO-NSAIDS",
+      "category": "environmental_cooling_harm_avoidance",
+      "profiles": [
+        "tx-severe-accidental-hypothermia-and-heat-stroke-adult"
+      ],
+      "sources": [
+        "WMS-2024-HEAT-ILLNESS"
+      ],
+      "rule_es": "WMS 2024 Golpe de calor: enfriamiento físico agresivo < 39 C en <= 30 min (detener a 38,5-39 C); prohibidos paracetamol, AINEs y dantroleno."
+    },
+    {
+      "alert_id": "ALR-TAMPONADE-SURGERY-IF-AORTIC-DISSECTION-AND-AVOID-PPV",
+      "category": "obstructive_shock_surgical_gate",
+      "profiles": [
+        "tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult"
+      ],
+      "sources": [
+        "ESC-2025-MYOCARDITIS-PERICARDITIS"
+      ],
+      "rule_es": "ESC 2025: en taponamiento por disección aórtica Tipo A o rotura post-IAM -> cirugía emergente (evitar pericardiocentesis amplia); prohibidos diuréticos/vasodilatadores; evitar VPP antes del drenaje."
+    },
+    {
+      "alert_id": "ALR-TENSION-PNX-NEVER-WAIT-FOR-CXR",
+      "category": "obstructive_shock_immediate_decompression",
+      "profiles": [
+        "tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult"
+      ],
+      "sources": [
+        "BTS-2023-PLEURAL-DISEASE-ATLS"
+      ],
+      "rule_es": "Neumotórax a tensión es diagnóstico clínico -> descompresión inmediata (4.º-5.º EIC axilar anterior/media o 2.º EIC LMC / toracostomía digital) SIN esperar radiografía, seguida de tubo torácico."
+    },
+    {
+      "alert_id": "ALR-FULMINANT-MYOCARDITIS-EARLY-ECMO-NO-NSAIDS",
+      "category": "inflammatory_cardiogenic_shock",
+      "profiles": [
+        "tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult"
+      ],
+      "sources": [
+        "ESC-2025-MYOCARDITIS-PERICARDITIS"
+      ],
+      "rule_es": "ESC 2025 Miocarditis fulminante: activar Shock Team y VA-ECMO precoz (horas), biopsia endomiocárdica, metilprednisolona IV precoz en miocarditis por ICI y evitar AINEs."
+    },
+    {
+      "alert_id": "ALR-PED-DKA-NO-INSULIN-BOLUS-NO-BICARB-CEREBRAL-EDEMA",
+      "category": "pediatric_cerebral_injury_prevention",
+      "profiles": [
+        "tx-pediatric-critical-status-epilepticus-dka-and-intussusception"
+      ],
+      "sources": [
+        "ISPAD-2022-PEDIATRIC-DKA"
+      ],
+      "rule_es": "ISPAD 2022 CAD pediátrica: fluidos primero, retrasar insulina ~1 h, PROHIBIDO bolo IV de insulina y bicarbonato rutinario; ante signos de edema cerebral administrar NaCl 3 % o Manitol INMEDIATO sin esperar TC."
+    },
+    {
+      "alert_id": "ALR-BUCCOLAM-3-6M-HOSPITAL-ONLY",
+      "category": "pediatric_age_banded_airway_safety",
+      "profiles": [
+        "tx-pediatric-critical-status-epilepticus-dka-and-intussusception"
+      ],
+      "sources": [
+        "EMA-BUCCOLAM-EPAR"
+      ],
+      "rule_es": "EMA Buccolam: jeringas precargadas por edad (2,5/5/7,5/10 mg); en lactantes 3-6 meses uso exclusivo en ámbito hospitalario monitorizado; contraindicado en miastenia gravis e IR grave."
+    },
+    {
+      "alert_id": "ALR-INTUSSUSCEPTION-SURGERY-IF-PERITONITIS-NO-ENEMA",
+      "category": "pediatric_surgical_perforation_guard",
+      "profiles": [
+        "tx-pediatric-critical-status-epilepticus-dka-and-intussusception"
+      ],
+      "sources": [
+        "ISPAD-2022-PEDIATRIC-DKA"
+      ],
+      "rule_es": "En invaginación intestinal pediátrica: prohibido enema neumático/hidrostático si peritonitis, aire libre o shock refractario -> cirugía pediátrica urgente."
+    }
+  ]
+}

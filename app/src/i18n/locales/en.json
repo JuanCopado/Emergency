@@ -9,7 +9,8 @@
     "settings": "Settings",
     "about": "About",
     "clinicalNote": "Clinical note",
-    "clinical": "Clinical"
+    "clinical": "Clinical",
+    "more": "More"
   },
   "a11y": {
     "skip": "Skip to main content",
@@ -34,14 +35,21 @@
     "pill": "Draft",
     "title": "Draft content — not clinically validated",
     "body": "Transcribed from the v1.35 reference modules and pending human clinical review. Verify against local protocols, pharmacy standard concentrations and product labelling. Clinician judgment prevails.",
-    "more": "Read the disclaimer"
+    "more": "Read the disclaimer",
+    "short": "Draft · clinical validation pending"
   },
   "search": {
     "label": "Search drugs",
     "placeholder": "Search a drug (e.g. norepinephrine, propofol)…",
     "submit": "Search",
     "hint": "Enter a drug name and select Search. Press Escape to clear.",
-    "clear": "Clear search"
+    "clear": "Clear search",
+    "tools": "Search tools and drugs",
+    "toolsPlaceholder": "Infusion, clinical note, score, procedure…",
+    "close": "Close",
+    "toolsEmpty": "Nothing found. Try another name.",
+    "toolsAcuteHint": "A drug that is not infused (for example amiodarone)? Open Acute pharmacology.",
+    "toolsStatus": "Results: {{count}}"
   },
   "home": {
     "eyebrow": "International project · clinical reference and tools",
@@ -73,7 +81,9 @@
     "referenceCount_other": "{{count}} guides",
     "openReferences": "View guides",
     "allReferenceGuides": "View all guides",
-    "corticosteroids": "Corticosteroids · adults and children"
+    "corticosteroids": "Corticosteroids · adults and children",
+    "tasksTitle": "Care tasks",
+    "tasksHint": "Choose what you need to do now."
   },
   "groups": {
     "vasoactive": {
@@ -180,7 +190,9 @@
     "noRate": "Boluses are shown as dose, volume and time — never converted to mL/h.",
     "dose": "Dose",
     "volume": "Volume",
-    "time": "Time"
+    "time": "Time",
+    "check": "Check a loading dose ({{unit}})",
+    "checkHint": "Optional: type a loading dose to compare it with the documented loading range of this drug only."
   },
   "calc": {
     "title": "Infusion calculator",
@@ -195,6 +207,7 @@
     "weight": "Patient weight",
     "weightRequired": "Required for weight-based doses. Without it only the formula is shown.",
     "weightNotNeeded": "Not needed for this fixed-dose unit.",
+    "weightFromEpisode": "Taken from the current episode; check it against this patient.",
     "direction": "Calculation",
     "forward": "Dose → mL/h",
     "reverse": "mL/h → dose",
@@ -226,11 +239,43 @@
       "aboveRange": "Above the reference range (upper {{value}} {{unit}}).",
       "belowRange": "Below the reference range/start (lower {{value}} {{unit}})."
     },
+    "plaus": {
+      "title": "Clinical plausibility (separate from the mathematical result)",
+      "math": "The mathematical result is correct for the data entered. This plausibility check only detects possible data-entry errors (decimal point, unit, concentration, weight); it is not a therapeutic limit, a safety guarantee or an authorisation to administer.",
+      "highWarn": "Dose is {{ratio}}× the highest documented reference ({{reference}} {{unit}}, {{basis}}). Possible magnitude, unit, concentration, weight or decimal-point error: verify before administering.",
+      "highStrong": "Dose is {{ratio}}× the highest documented reference ({{reference}} {{unit}}, {{basis}}). Magnitude error very likely (decimal point, unit, concentration or weight): do not administer without verifying.",
+      "lowWarn": "Dose is {{ratio}}× the lowest documented reference ({{reference}} {{unit}}). Possible downward magnitude error (decimal point or unit).",
+      "lowStrong": "Dose is only {{ratio}}× the lowest documented reference ({{reference}} {{unit}}). Downward magnitude error very likely.",
+      "basis": {
+        "max": "stated maximum",
+        "range": "upper range limit",
+        "start": "upper start-dose limit; not a maximum"
+      },
+      "noReference": "No verifiable numeric clinical limits exist for this drug in the catalog: only the mathematical result is shown, with no plausibility check.",
+      "concentration": "The custom concentration is {{ratio}}× the nearest documented preparation ({{reference}} {{unit}}). Check amount, unit and final volume.",
+      "thresholds": "Approved heuristic for catching data-entry errors: warning at {{warn}}× and strong alert at {{strong}}× the highest documented reference; {{lowWarn}}× and {{lowStrong}}× the lowest; custom concentration {{conc}}× above or below the nearest documented preparation.",
+      "noMaximum": "No absolute maximum is documented for this drug in the catalog. Documented reference: {{text}}",
+      "ok": "No magnitude warning against the documented references. This does not confirm that the dose is appropriate, and it is not an authorisation to administer.",
+      "unitFallback": "The selected dose unit ({{selected}}) does not fit the concentration; the reference unit {{effective}} is shown instead. Check the unit or the preparation.",
+      "unitFamily": "The concentration unit ({{concentrationUnit}}) belongs to a different family than the dose unit of this drug ({{doseUnit}}). No conversion is made: check the preparation.",
+      "titrationEnd": "Titration table end ({{value}} {{unit}}):",
+      "bolusHighWarn": "Loading dose is {{ratio}}× the highest documented loading dose for this drug ({{reference}} {{unit}}). Possible magnitude or unit error: verify before administering.",
+      "bolusHighStrong": "Loading dose is {{ratio}}× the highest documented loading dose for this drug ({{reference}} {{unit}}). Magnitude error very likely: do not administer without verifying.",
+      "bolusLowWarn": "Loading dose is {{ratio}}× the lowest documented loading dose for this drug ({{reference}} {{unit}}). Possible downward magnitude error.",
+      "bolusLowStrong": "Loading dose is only {{ratio}}× the lowest documented loading dose for this drug ({{reference}} {{unit}}). Downward magnitude error very likely."
+    },
     "errors": {
       "weight": "Enter a weight between 1 and 180 kg, inclusive.",
       "dose": "Enter a positive number.",
       "rate": "Enter a positive rate.",
-      "concentration": "Amount and volume must be positive."
+      "concentration": "Amount and volume must be positive.",
+      "reason": {
+        "comma": "Use a dot as the decimal separator (for example 0.5), not a comma.",
+        "letters": "Type only the number; the unit is already shown.",
+        "negative": "The value cannot be negative.",
+        "zero": "The value must be greater than 0.",
+        "format": "Invalid format: digits and one decimal point only."
+      }
     }
   },
   "titration": {
@@ -438,7 +483,8 @@
   "noteDraft": {
     "new": "New note",
     "discardConfirm": "Discard this episode draft and start an empty note? This cannot be undone.",
-    "memoryOnly": "The draft stays only in this tab’s memory while navigating. Export before closing or reloading; “New note” clears the episode."
+    "memoryOnly": "The draft stays only in this tab’s memory while navigating. Export before closing or reloading; “New note” clears the episode.",
+    "detailsTitle": "Episode details and notices"
   },
   "buildIdentity": {
     "label": "Build",
@@ -448,5 +494,16 @@
   "languageStatus": {
     "title": "Interface translation in draft",
     "body": "The interface is machine-translated and has not been reviewed by a clinician. Clinical content, doses, calculators and alerts are shown in the reviewed language (English). Verify terminology before relying on it."
+  },
+  "noteLanguage": {
+    "label": "Note output language",
+    "sameAsUi": "Same as the interface language",
+    "help": "It is independent of the interface language, the language of imported documents and the country of practice (Settings). Changing it requires reviewing the note again.",
+    "names": {
+      "pt-PT": "Português (Portugal)",
+      "es-ES": "Español (España)",
+      "en": "English",
+      "zh": "中文"
+    }
   }
 }

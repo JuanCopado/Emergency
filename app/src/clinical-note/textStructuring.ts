@@ -26,6 +26,8 @@ export type WorkspaceSection = {
   body: string;
   include: boolean;
   applied: boolean;
+  /** Destination proposed by suggestFields (rules, not the clinician); cleared as soon as the clinician decides. */
+  inferred?: boolean;
 };
 
 const ALIASES: Record<Exclude<SectionField, 'unassigned'>, string[]> = {
@@ -53,7 +55,7 @@ const ALIASES: Record<Exclude<SectionField, 'unassigned'>, string[]> = {
 };
 
 /** Case- and accent-insensitive comparison key. Used for matching only. */
-function fold(text: string): string {
+export function fold(text: string): string {
   return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
@@ -168,4 +170,58 @@ export function planApplication(sections: WorkspaceSection[], current: Record<No
     (result.changed ? plan.appliedIds : plan.alreadyPresentIds).push(section.id);
   }
   return plan;
+}
+
+export type FinalReplacePlan = {
+  next: Record<NoteField, string>;
+  changed: NoteField[];
+  /** Sections of the final document that have no note field (tests, evolution, text without heading). */
+  ignored: number;
+};
+
+/**
+ * Plan for «use the final text in the note»: the reviewed final document is the source of truth for every note field
+ * it contains. Fields the document does not mention are left untouched; nothing is erased.
+ */
+export function planFinalReplace(
+  finalText: string,
+  current: Record<NoteField, string>,
+  labels?: Partial<Record<SectionField, string>>,
+): FinalReplacePlan {
+  const text = labels ? canonicalizeHeadings(finalText, labels) : finalText;
+  const grouped = new Map<NoteField, string[]>();
+  let ignored = 0;
+  for (const section of structureText(text)) {
+    const body = section.body.trim();
+    if (!body) continue;
+    if (!isNoteField(section.field)) { ignored += 1; continue; }
+    grouped.set(section.field, [...(grouped.get(section.field) ?? []), body]);
+  }
+  const next = { ...current };
+  const changed: NoteField[] = [];
+  for (const [field, parts] of grouped) {
+    const value = parts.join('\n');
+    if (value !== current[field]) { next[field] = value; changed.push(field); }
+  }
+  return { next, changed, ignored };
+}
+
+const CANONICAL_HEADING: Partial<Record<SectionField, string>> = {
+  chief: 'Motivo de consulta', hpi: 'Enfermedad actual', pmh: 'Antecedentes', meds: 'Medicación habitual',
+  allergies: 'Alergias', exam: 'Exploración', problems: 'Problemas', plan: 'Plan',
+  tests: 'Pruebas complementarias', evolution: 'Evolución',
+};
+
+/** The document the interface assembled uses the interface-language labels: map those heading lines to headings the parser knows. */
+function canonicalizeHeadings(text: string, labels: Partial<Record<SectionField, string>>): string {
+  const byLabel = new Map<string, string>();
+  for (const [field, label] of Object.entries(labels) as [SectionField, string | undefined][]) {
+    const canonical = CANONICAL_HEADING[field];
+    if (label && canonical) byLabel.set(fold(label), canonical);
+  }
+  return text.split(/(?<=\n)/).map(line => {
+    const bare = line.replace(/\r?\n$/, '');
+    const canonical = byLabel.get(fold(bare));
+    return canonical ? `${canonical}:${line.slice(bare.length)}` : line;
+  }).join('');
 }

@@ -10,7 +10,9 @@ describe('clinical note locales stay coherent in the four languages', () => {
   for (const [path, locales] of Object.entries(files)) {
     const name = path.split('/').pop();
     it(`${name}: same keys, no empty text and the same placeholders in es, en, pt and zh`, () => {
-      expect(Object.keys(locales).sort()).toEqual(['en', 'es', 'pt', 'zh']);
+      // integrationCopy.locales.json covers all 14 interface languages (ten are machine drafts); integrationCopy.test.ts checks them in full.
+      const expected = name === 'integrationCopy.locales.json' ? ['ar', 'de', 'en', 'es', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'pt', 'ru', 'tr', 'zh'] : ['en', 'es', 'pt', 'zh'];
+      expect(Object.keys(locales).sort()).toEqual(expected);
       const reference = locales.es as Record<string, unknown>;
       for (const language of ['en', 'pt', 'zh']) {
         const other = locales[language] as Record<string, unknown>;

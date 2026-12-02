@@ -1,0 +1,169 @@
+{
+  "schema": "emergency.gemini-pr157-reemitted-profiles-manifest.v13",
+  "generated_utc": "2026-12-01T01:45:00Z",
+  "pr_reference": "PR163 (Cierre Científico y Farmacológico Final V13 — Infomed 32 RCMs)",
+  "claude_head_referenced": "1a4586886c0d5d8387385f3287caa2841bc2f4a6",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "last_checked_modified": false,
+  "cross_country_smpc_extrapolation_allowed": false,
+  "p0_discharge_matrix_v3_preserved_untouched": {
+    "file": "individualized_discharge_matrix_11_profiles_v3.json",
+    "canonical_zip_sha256_retained": "a78ff0e8760f1c3cdce77cf7ba4cc7d0ae503a78325b0b59d2002e7e10dbf166",
+    "standalone_drive_copy_deprecated_sha256": "72ae6177604f837209a6e990625b94e88e062693f795e3d2ee76ff85f9e9ff25",
+    "p0_profiles_reemitted_in_v13": 0,
+    "note": "No se reemite ningún perfil P0 (incl. tx-renal-colic-and-uti-adult v6) en V13 para conservar 100% íntegros los 11 punteros de la Matriz de Alta V3 integrada por Claude Code; la corrección P0 de Monuril sulfitos/Toradol PT queda documentada con diff exacto en GEMINI_INFOMED_DISCREPANCIAS_MATERIALES.md para sincronización futura con Matriz V4."
+  },
+  "summary": {
+    "total_base_profiles": 51,
+    "reemitted_p1_profiles_with_material_correction": 8,
+    "untouched_profiles_from_head_1a45868": 43,
+    "new_profiles_generated": 0,
+    "owner_decisions_reopened": 0
+  },
+  "reemitted_profiles": [
+    {
+      "profile_id": "tx-sepsis-septic-shock-adult",
+      "tier": "P1",
+      "version_from": "v3",
+      "version_to": "v4",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_sepsis_septic_shock_adult_v3.json",
+      "old_bytes": 23247,
+      "old_sha256": "101c39eb4e3e8bf9f21a17e4fb06bb9dcc9195af1d690e83c106fa6a152d0a0b",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_sepsis_septic_shock_adult_v4.json",
+      "new_bytes": 27250,
+      "new_sha256": "9effde7dc0454c524c9ac385f7f2881fd4c3f42a5388062f4d64eb3cfc22bd14",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "material_justification": [
+        "[INFOMED-PT-P0] Incorporados RCM directos de Infomed para Noradrenalina Aguettant (`717384`) y Kalceks (`644684`) con alerta crítica de concentración **2×** frente a España (`1 mg/mL` base PT vs `0,5 mg/mL` base ES), ausencia de sulfitos, interacciones linezolida/propofol e incompatibilidad con bicarbonato.",
+        "[INFOMED-PT] Incorporados RCM directos de Vancomicina Hikma (`54829`, §10 `07/2026`), Piperacilina+Tazobactam Aurobindo (`47071`, MERINO/LR/bicarbonato), Meropenem Atral (`666965`, con salvedad §8/§10) y Cefepima Kabi `1 g` (`46907`, 2 viales por dosis de 2 g, incompatibilidad metronidazol). Vasopresina IV PT se mantiene `not_evaluable`."
+      ]
+    },
+    {
+      "profile_id": "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult",
+      "tier": "P1",
+      "version_from": "v2",
+      "version_to": "v3",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch9/profile_admission_ready_tx_alcohol_withdrawal_delirium_tremens_and_wernicke_adult_v2.json",
+      "old_bytes": 19242,
+      "old_sha256": "50cfba43d445bef714de1cc1321fc9d7ee0d7d62ee9bb594c83c53f4dbc49a3d",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch9/profile_admission_ready_tx_alcohol_withdrawal_delirium_tremens_and_wernicke_adult_v3.json",
+      "new_bytes": 22715,
+      "new_sha256": "8c8edce6db90bd2c2e91f6938d10115c34b9bcc675d6ef1a6085a501da849511",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "material_justification": [
+        "[INFOMED-PT-P0] Incorporado RCM directo de Fenobarbital Labesfal (`3359`, APROVADO `19-06-2023`) con alerta crítica de contraindicación textual de `Alcoolismo` en §4.3 (uso estrictamente OFF-LABEL en AWS/DTs en PT), 6 concentraciones LASA (`15–200 mg/mL`), `936 mg/mL` propilenglicol y dilución 10× exclusiva en API en `<= 30 min`.",
+        "[INFOMED-PT] Incorporados Diazepam Basi (`687884`, 5 excipientes + prohibición PVC) y Sulfato de Magnésio Basi `20%` (`692824`); Tiamina IV PT documentada en circuito INFARMED AUE/AEX y mantenida `not_evaluable` sin extrapolación."
+      ]
+    },
+    {
+      "profile_id": "tx-thyroid-storm-and-myxedema-coma-adult",
+      "tier": "P1",
+      "version_from": "v3",
+      "version_to": "v4",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch5/profile_admission_ready_tx_thyroid_storm_and_myxedema_coma_adult_v3.json",
+      "old_bytes": 23298,
+      "old_sha256": "9f0270094aff5813f57dd95a30ec39736356841efcfce1c4b65affe48eb1f36e",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch5/profile_admission_ready_tx_thyroid_storm_and_myxedema_coma_adult_v4.json",
+      "new_bytes": 27119,
+      "new_sha256": "32befa594420967fdced24e0a0c8b17d5c7376ec5354592e7ad8e33305fa29fd",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "material_justification": [
+        "[INFOMED-PT] Incorporados RCM directos de `Propycil 50 mg` (`7185`, PTU comercialmente autorizado en PT con indicación explícita de tormenta tiroidea `200 mg` c/4 h) y `Metibasol 5 mg` (`5507`, contraindicación pancreática); `Levotiroxina IV` confirmada como no localizada en INFARMED y mantenida `not_evaluable`.",
+        "[CIERRE-CIENTIFICO-PMC13506520] Confirmación literal en fuente primaria `PMC13506520` (`ETJ-26-0043`) del criterio hepático `> 3× LSN` (favorece MMI/CBZ frente a PTU) y de la pauta única aprobada por el propietario (`DEC-V11-THYROID-STEROID-01`: hidrocortisona IV `100 mg` carga + `50 mg` c/6 h), dejando constancia transparente de que la perfusión continua `200 mg/24 h` y un grado numérico GRADE no figuran en los fragmentos primarios leídos."
+      ]
+    },
+    {
+      "profile_id": "tx-hypertensive-emergency-and-aortic-dissection-adult",
+      "tier": "P1",
+      "version_from": "v3",
+      "version_to": "v4",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch5/profile_admission_ready_tx_hypertensive_emergency_and_aortic_dissection_adult_v3.json",
+      "old_bytes": 19751,
+      "old_sha256": "2a8e7ca63147941658c7d7eb38a0261264cb1a5dd9b432e474028d32a028068e",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch5/profile_admission_ready_tx_hypertensive_emergency_and_aortic_dissection_adult_v4.json",
+      "new_bytes": 22273,
+      "new_sha256": "32bc43c07e6cfacbe9d68c98c2a10b2f675070f9068d03b7f60f3e4235b228e3",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "material_justification": [
+        "[INFOMED-PT-P0] Incorporado RCM directo de `Labetalol Pharmakern 5 mg/mL` (`632442`) destacando la divergencia posológica material entre el bolo del RCM (`50 mg` IV) y la titulación gradual de guías AHA/ESC (`10–20 mg` IV), la regla postural de `3 h` y la incompatibilidad con bicarbonato `4,2%` (más salvedad documental de §8/§9/carimbo).",
+        "[NO-LOCALIZADOS-PT] Confirmado estado `not_evaluable` en PT para Clevidipino IV (0 registros INFARMED/EMA) y Nicardipina IV (`Loxen 10 mg/10 mL` únicamente en lista INFARMED AUE/AEX sin RCM directo)."
+      ]
+    },
+    {
+      "profile_id": "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult",
+      "tier": "P1",
+      "version_from": "v2",
+      "version_to": "v3",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch10/profile_admission_ready_tx_critical_toxicology_bb_ccb_tca_and_toxic_alcohols_adult_v2.json",
+      "old_bytes": 20391,
+      "old_sha256": "a97e027024da21a04ee843d2dbfd1fac04311b01775cd1b6bd803e9c7357999b",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch10/profile_admission_ready_tx_critical_toxicology_bb_ccb_tca_and_toxic_alcohols_adult_v3.json",
+      "new_bytes": 23418,
+      "new_sha256": "e3f28866352f47a43fd63959e087f85ea1dc12e7490e8425e86080c15f8a8263",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "material_justification": [
+        "[INFOMED-PT-P0] Incorporados RCM directos de Bicarbonato de Sódio 8,4% Braun (`1033`, rev. `12/2025`) y Labesfal (`29996`, `26-09-2023`) con alerta explícita sobre la **errata clínica peligrosa del fabricante en Braun §4.4/§5.1** ('hipercaliemia' impreso en lugar de hipocaliemia), vía central exclusiva, no refrigerar y filtro integral.",
+        "[INFOMED-PT] Incorporada Noradrenalina PT `1 mg/mL` base (2× ES); Tiamina IV (AUE/AEX) y fomepizol PT permanecen `not_evaluable`.",
+        "[CIERRE-CIENTIFICO] Verificada página primaria `e170` en el PDF de Lavonas 2023 (`doi:10.1161/CIR.0000000000001161`) para VA-ECMO (`COR 2a, LOE C-LD`)."
+      ]
+    },
+    {
+      "profile_id": "tx-upper-gi-bleeding-adult",
+      "tier": "P1",
+      "version_from": "v2",
+      "version_to": "v3",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch1/profile_admission_ready_tx_upper_gi_bleeding_adult_v2.json",
+      "old_bytes": 25319,
+      "old_sha256": "888cea41d13779dd59dd15fff0381795790d99d339b38c398eac212a03db716e",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch1/profile_admission_ready_tx_upper_gi_bleeding_adult_v3.json",
+      "new_bytes": 27659,
+      "new_sha256": "46167ac24d39e5505b3a4e69a6b3e8ec374999ecb6fe1e2b53d560f557cb8caa",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "material_justification": [
+        "[INFOMED-PT] Incorporados RCM directos de `Glypressine 1 mg/5 mL` (`30249`) y `Terlipressina Altan 0,1 mg/mL` (`608082`, APROVADO `29-03-2023`) con diferenciación operativa clave (nevera `2–8 °C`, incompatibilidad con azúcares reductores/alcalinos, alerta QT y tope `48 h` en Altan vs `< 25 °C` y `5 días` en Glypressine). Pantoprazol IV, somatostatina IV y eritromicina IV PT permanecen `not_evaluable`."
+      ]
+    },
+    {
+      "profile_id": "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult",
+      "tier": "P1",
+      "version_from": "v1",
+      "version_to": "v2",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch8/profile_admission_ready_tx_cirrhosis_decompensation_sbp_he_and_hrs_aki_adult_v1.json",
+      "old_bytes": 19877,
+      "old_sha256": "4d6aa0472a53de489ed0759c2b1b48dc3be06004d7815b999eae194f186695d1",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch8/profile_admission_ready_tx_cirrhosis_decompensation_sbp_he_and_hrs_aki_adult_v2.json",
+      "new_bytes": 22299,
+      "new_sha256": "e3d719fee81a9268911ea1dc93411aac41bacd907f113f35ecdab6abdcde52aa",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "material_justification": [
+        "[INFOMED-PT] Incorporados RCM directos de `Glypressine` (`30249`) y `Terlipressina Altan` (`608082`) confirmando incorporación íntegra de alertas EMA PRAC 2022 en SHR-1, perfusión continua `2–12 mg/24 h` y restricciones farmacéuticas de Altan (nevera `2–8 °C`, incompatibilidad con glucosa/alcalinos, QT). Incorporados también Noradrenalina PT `1 mg/mL`, Pip/Tazo y Meropenem. Albúmina 20% y Rifaximina 550 mg PT permanecen `not_evaluable`."
+      ]
+    },
+    {
+      "profile_id": "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult",
+      "tier": "P1",
+      "version_from": "v2",
+      "version_to": "v3",
+      "old_repo_rel_path": "clinical/references/profile-candidates-p1-batch9/profile_admission_ready_tx_open_fracture_compartment_syndrome_and_acute_spinal_cord_injury_adult_v2.json",
+      "old_bytes": 19737,
+      "old_sha256": "42f5711a01246c93c648d72a7e172eaa599e1d96929c9dfabebbc6ee7179d834",
+      "new_repo_rel_path": "clinical/references/profile-candidates-p1-batch9/profile_admission_ready_tx_open_fracture_compartment_syndrome_and_acute_spinal_cord_injury_adult_v3.json",
+      "new_bytes": 22436,
+      "new_sha256": "0d6aed291b39775330d3f04e395c4e8c14e795eb33f299cb2fd166e329a9ee38",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false,
+      "material_justification": [
+        "[INFOMED-PT-P0] Incorporados RCM directos de `Gentamicina Labesfal` (`30651`, APROVADO `06-06-2024`) — alertando sobre `3,2 mg/mL` bisulfito sódico (E222), parabenos (E216/E218), 4 concentraciones LASA (`10/40/80/160 mg`), mutación mitocondrial `1555 A>G` e incoherencia interna de §4.2 — y `Cefazolina Basi 1 g` (`677364`, 2 viales por dosis de 2 g, lidocaína solo IM, no intratecal)."
+      ]
+    }
+  ]
+}

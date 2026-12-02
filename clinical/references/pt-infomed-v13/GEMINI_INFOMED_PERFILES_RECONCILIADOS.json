@@ -1,0 +1,694 @@
+{
+  "schema": "emergency.gemini-infomed-perfiles-reconciliados.pr163.v1",
+  "generated_utc": "2026-12-01T01:48:00Z",
+  "head_referenced": "1a4586886c0d5d8387385f3287caa2841bc2f4a6",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "colchicine_pt_decision_preserved_untouched": "DEC-PT-RCM-03/04 (Colchicine 1 mg Jaba Recordati med_id=2073 permanece BLOQUEADO en NOT_EVALUABLE_PT_REGIMEN_NOT_DECIDED — NO reabierto)",
+  "summary_31_pt_profiles": {
+    "total_pt_profiles_tracked": 31,
+    "closed_direct_infomed_rcm_and_or_ema": 8,
+    "partially_verified_direct_infomed_rcm_with_residual_not_evaluable": 15,
+    "still_pending_no_core_molecule_in_32_batch": 7,
+    "retained_prior_rcm_not_in_32_batch": 1,
+    "p1_profiles_reemitted_in_v13_for_justified_material_correction": 8,
+    "p0_profiles_reemitted_in_v13": 0,
+    "still_requiring_independent_human_clinical_validation": 51
+  },
+  "p0_profiles_cross_referenced_by_32_infomed_rcms": [
+    {
+      "profile_id": "tx-renal-colic-and-uti-adult",
+      "current_version_on_head_1a45868": "v6",
+      "direct_infomed_rcms_read": [
+        "Fosfomicina Monuril 3 g (id5725, Reg. 2308187/2261881)",
+        "Toradol 10 & 30 mg/1 ml (id29585, Reg. 3092186/3092285, APROVADO 07-06-2024)"
+      ],
+      "not_repeated_by_work": [
+        "Furadantina MC 100 mg",
+        "Tansulosina Farmoz 0,4 mg"
+      ],
+      "critical_p0_material_discrepancy": "v6 conserva la cadena obsoleta 'SIN sulfitos en §2' en `national_pharmacological_and_regulatory_adapters.PT` (contradicha por `0,002 mg` sulfitos §2/§4.4 del RCM directo `id5725`) y cita `Toradol 24-05-2018` sin la actualización `07-06-2024` (etanol `100 mg/mL`, contraindicación neuraxial, incompatibilidad en jeringa con morfina/petidina/prometazina/hidroxizina, techo PT `120 mg/d` 5 d en `<65 a` vs techo conservador `90 mg/2 d`). NO reemitido a `v7` en V13 únicamente para no invalidar el puntero congelado de la Matriz de Alta V3 (`a78ff0e8...`); diff P0 exacto preparado en `GEMINI_INFOMED_DISCREPANCIAS_MATERIALES.md`."
+    },
+    {
+      "profile_id": "tx-ssti-cellulitis-abscess-adult",
+      "current_version_on_head_1a45868": "v5",
+      "direct_infomed_rcms_read": [
+        "Clavamox DT 875/125 mg (id1906)",
+        "Floxapen IV 1000/2000 mg (id54032)",
+        "Cefazolina Basi 1 g (id677364)",
+        "Clincina 600 mg/4 ml (id1941)",
+        "Vancomicina Hikma 500/1000 mg (id54829)"
+      ],
+      "critical_p0_material_discrepancy": "Cobertura PT reforzada con RCM directos Infomed (sin romper Matriz V3); Clavamox DT 7:1 no recomendado si ClCr <30 mL/min, Floxapen IV estabilidad 1 h a 25 °C e hipopotasemia refractaria."
+    },
+    {
+      "profile_id": "tx-copd-exacerbation-adult",
+      "current_version_on_head_1a45868": "v4",
+      "direct_infomed_rcms_read": [
+        "Clavamox DT 875/125 mg (id1906, renov. 15-05-2023)"
+      ],
+      "critical_p0_material_discrepancy": "Confirmado Clavamox DT 875/125 mg PT sin sulfitos/aspartamo/alcohol bencílico en comprimido; rácio 7:1 no recomendado si ClCr <30 mL/min."
+    },
+    {
+      "profile_id": "tx-cap-adult",
+      "current_version_on_head_1a45868": "v6",
+      "direct_infomed_rcms_read": [
+        "Clavamox DT 875/125 mg (id1906, renov. 15-05-2023)"
+      ],
+      "critical_p0_material_discrepancy": "Sustituye cita externa '06/2025' por lectura directa Infomed (§9 renov. 15-05-2023, §10 en blanco; ranhura no divide en dosis iguales)."
+    },
+    {
+      "profile_id": "tx-acute-asthma-exacerbation-adult",
+      "current_version_on_head_1a45868": "v4",
+      "direct_infomed_rcms_read": [
+        "Sulfato de Magnésio Basi 200 mg/ml (id692824, 20% = 2 g/10 ml)"
+      ],
+      "critical_p0_material_discrepancy": "Confirma off-label en asma aguda grave (coherente con `DEC-ASTHMA-MGSO4-OFFLABEL-01` aprobada) y concentración 20% PT vs 15% ES."
+    },
+    {
+      "profile_id": "tx-atrial-fibrillation-rvr-adult",
+      "current_version_on_head_1a45868": "v3",
+      "direct_infomed_rcms_read": [
+        "Cordarone 150 mg/3 ml (id2179, Reg. 8468009, renov. 14-09-2023)"
+      ],
+      "critical_p0_material_discrepancy": "Confirma Cordarone IV PT: 60 mg alcohol bencílico/ampolla, solo D5%, >=600 mg/L, sin DEHP, no repetir bolo <15 min."
+    }
+  ],
+  "pt_31_profiles_reconciled": [
+    {
+      "seq_pt": 1,
+      "profile_id": "tx-dka-hhs-adult",
+      "batch": "P1_BATCH_1",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [
+        "Bicarbonato de Sódio 8,4% Braun (id1033, §10 12/2025) & Labesfal (id29996, 26-09-2023) — adjunto extremo pH <6,9 únicamente"
+      ],
+      "ema_centralized_valid_pt": [
+        "Actrapid 100 UI/mL vial (EU/1/02/230)"
+      ],
+      "remaining_not_evaluable_pt": [
+        "Cloreto de potássio concentrado IV (especialidade comercial nacional PT não incluída nos 32 PDF)"
+      ],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "Sin corrección material nueva en el perfil; KCl concentrado PT sigue `not_evaluable` (guarda universal de dilución y `DEC-ADULT-DKA-K-ESCALATION-01` / `INSTR-K-MEQ-EQUIVALENCE-01` intactas)."
+    },
+    {
+      "seq_pt": 2,
+      "profile_id": "tx-upper-gi-bleeding-adult",
+      "batch": "P1_BATCH_1",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [
+        "Glypressine 1 mg/5 ml (id30249, Reg. 3311487/4068987)",
+        "Terlipressina Altan 0,1 mg/ml (id608082, Reg. 5703665, APROVADO 29-03-2023)",
+        "Ataxanic 100 mg/ml (id661504 — recordar no uso rutinario HALT-IT en HDA)"
+      ],
+      "ema_centralized_valid_pt": [],
+      "remaining_not_evaluable_pt": [
+        "Pantoprazol IV",
+        "Somatostatina IV",
+        "Eritromicina IV"
+      ],
+      "reemitted_in_v13": true,
+      "v13_version": "v3",
+      "material_discrepancy_summary": "Divergencia operativa entre las 2 terlipresinas PT: Altan (`2–8 °C`, incompatible glucosa/alcalinos, QT, máx 48 h variceal) vs Glypressine (`<25 °C`, máx 5 d). Ambos incorporan EMA PRAC 2022."
+    },
+    {
+      "seq_pt": 3,
+      "profile_id": "tx-acute-bacterial-meningitis-adult",
+      "batch": "P1_BATCH_2",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [
+        "Vancomicina Hikma 500/1000 mg (id54829, Reg. 5569876–5570437, §10 07/2026)",
+        "Meropenem Atral 500/1000 mg (id666965 — alternativa alergia grave / nosocomial)"
+      ],
+      "ema_centralized_valid_pt": [],
+      "remaining_not_evaluable_pt": [
+        "Ampicilina IV (cobertura Listeria >=50 a / inmunodeprimido)",
+        "Dexametasona IV (especialidade nacional PT)"
+      ],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "Vancomicina PT verificada (`07/2026`, `<=5 mg/mL`, `<=10 mg/min`, incompatible beta-lactámicos); Ampicilina IV PT permanece `not_evaluable`."
+    },
+    {
+      "seq_pt": 4,
+      "profile_id": "tx-sepsis-septic-shock-adult",
+      "batch": "P1_BATCH_2",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [
+        "Noradrenalina Aguettant 1 mg/ml (id717384, Reg. 5907571/5907563)",
+        "Noradrenalina Kalceks 1 mg/ml (id644684, Reg. 5801733–5801808)",
+        "Vancomicina Hikma 500/1000 mg (id54829, §10 07/2026)",
+        "Piperacilina+Tazobactam Aurobindo 4g/0,5g (id47071, 19-12-2022)",
+        "Meropenem Atral 500/1000 mg (id666965)",
+        "Cefepima Kabi 1 g (id46907, 28-06-2017)",
+        "Bicarbonato de Sódio 8,4% Braun (id1033) & Labesfal (id29996)"
+      ],
+      "ema_centralized_valid_pt": [],
+      "remaining_not_evaluable_pt": [
+        "Vasopresina IV"
+      ],
+      "reemitted_in_v13": true,
+      "v13_version": "v4",
+      "material_discrepancy_summary": "CRÍTICO P0: Noradrenalina PT es `1 mg/mL` base (`2×` concentración frente a ES `0,5 mg/mL` base) y sin sulfitos. Pip/Tazo incompatible con LR/bicarbonato y alerta MERINO. Reemitido `v4`."
+    },
+    {
+      "seq_pt": 5,
+      "profile_id": "tx-status-epilepticus-adult-pediatric",
+      "batch": "P1_BATCH_2",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [
+        "Levetiracetam Altan 100 mg/ml (id637202, Reg. 5768866, §10 06/11/2025)",
+        "Diazepam Basi 10 mg/2 ml (id687884)",
+        "Fenobarbital Labesfal (id3359, APROVADO 19-06-2023)"
+      ],
+      "ema_centralized_valid_pt": [
+        "Buccolam 5 mg/mL (pediatría)"
+      ],
+      "remaining_not_evaluable_pt": [
+        "Midazolam IV",
+        "Valproato IV",
+        "Fenitoína IV",
+        "Tiamina IV (AUE/AEX)"
+      ],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "Levetiracetam IV PT (`06/11/2025`) confirma estatus epiléptico off-label (§5.2 soporta hasta 4000 mg/15 min y 2500 mg/5 min); Fenobarbital Labesfal 6 concentraciones LASA + 10× API únicamente; Diazepam Basi sin PVC + 5 excipientes. Decisiones aprobadas (fenitoína 2 g, HSE 2025) intactas."
+    },
+    {
+      "seq_pt": 6,
+      "profile_id": "tx-ich-and-sah-adult",
+      "batch": "P1_BATCH_3",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [
+        "Labetalol Pharmakern 5 mg/ml (id632442)"
+      ],
+      "ema_centralized_valid_pt": [],
+      "remaining_not_evaluable_pt": [
+        "Nicardipina IV (solo AUE/AEX Loxen 10 mg/10 ml sin RCM Infomed)",
+        "Urapidil IV",
+        "Nimodipino oral"
+      ],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "Labetalol Pharmakern PT cita bolo 50 mg en §4.2 (vs 10–20 mg guías AHA/ESO -> titular prudentemente), incompatible con bicarbonato 4,2%, y tiene placeholders §8/§9. Nicardipina (`Loxen` AUE/AEX), urapidil y nimodipino PT permanecen `not_evaluable`."
+    },
+    {
+      "seq_pt": 7,
+      "profile_id": "tx-severe-hyperkalemia-adult",
+      "batch": "P1_BATCH_3",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [
+        "Bicarbonato de Sódio 8,4% Braun (id1033) & Labesfal (id29996) — solo si acidosis metabólica asociada"
+      ],
+      "ema_centralized_valid_pt": [
+        "Actrapid 100 UI/mL vial",
+        "Lokelma 5/10 g"
+      ],
+      "remaining_not_evaluable_pt": [
+        "Gluconato de cálcio 10% IV",
+        "Cloreto de cálcio 10% IV"
+      ],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "Sales de calcio IV PT no incluidas en los 32 PDF; permanecen `not_evaluable` (guarda universal 3× calcio elemental intacta)."
+    },
+    {
+      "seq_pt": 8,
+      "profile_id": "tx-acetaminophen-and-opioid-overdose-adult",
+      "batch": "P1_BATCH_4",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [],
+      "ema_centralized_valid_pt": [
+        "Nyxoid 1,8 mg nasal"
+      ],
+      "remaining_not_evaluable_pt": [
+        "N-acetilcisteína IV",
+        "Naloxona IV"
+      ],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "Ninguna molécula nacional PT de este perfil fue incluida en los 32 PDF; permanece `not_evaluable`."
+    },
+    {
+      "seq_pt": 9,
+      "profile_id": "tx-bradyarrhythmia-and-tachyarrhythmia-adult",
+      "batch": "P1_BATCH_4",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "CLOSED_DIRECT_INFOMED_RCM_CORE_PT_PRODUCTS",
+      "verified_infomed_rcms_from_32_batch": [
+        "Adenosina Kabi 3 mg/ml seringas pré-cheias (id604642, Reg. 5666318–5666375, APROVADO 29-07-2024)",
+        "Cordarone 150 mg/3 ml (id2179, Reg. 8468009, renov. 14-09-2023)",
+        "Sulfato de Magnésio Basi 200 mg/ml (id692824, Reg. 5885926/5894563, 1.ª AIM 19-07-2024)"
+      ],
+      "ema_centralized_valid_pt": [],
+      "remaining_not_evaluable_pt": [],
+      "prior_verified_pt": [
+        "Isoprenalina Macure PT"
+      ],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "Cobertura PT cerrada en RCM directos: Adenosina Kabi inicia en 3->6->12 mg (vs 6->12->12 mg ESC/AHA), solo adultos, no refrigerar; Cordarone 60 mg alcohol bencílico, solo D5%, >=600 mg/L, sin DEHP; MgSO4 Basi 20% (`2 g/10 mL`). Perfil no modificado en disco por no estar en staging local; discrepancias documentadas para actualización dirigida."
+    },
+    {
+      "seq_pt": 10,
+      "profile_id": "tx-major-trauma-hemorrhagic-shock-adult",
+      "batch": "P1_BATCH_4",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [
+        "Ataxanic 100 mg/ml ácido tranexâmico (id661504, Reg. 5836069–5836119, 1.ª AIM 09-05-2022)"
+      ],
+      "ema_centralized_valid_pt": [],
+      "remaining_not_evaluable_pt": [
+        "Gluconato/Cloreto de cálcio 10% IV"
+      ],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "TXA PT verificado (`Ataxanic 100 mg/mL`, alerta fatal vía intratecal + rotulación jeringas + 2 erratas menores detectadas en PDF fabricante); calcio IV PT permanece `not_evaluable`."
+    },
+    {
+      "seq_pt": 11,
+      "profile_id": "tx-severe-symptomatic-hyponatremia-adult",
+      "batch": "P1_BATCH_4",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [],
+      "ema_centralized_valid_pt": [],
+      "remaining_not_evaluable_pt": [
+        "NaCl hipertónico/concentrado IV",
+        "Desmopresina IV"
+      ],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "Ninguna molécula nacional PT de este perfil fue incluida en los 32 PDF; permanece `not_evaluable`."
+    },
+    {
+      "seq_pt": 12,
+      "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
+      "batch": "P1_BATCH_5",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "CLOSED_DIRECT_INFOMED_RCM_CORE_PT_PRODUCTS",
+      "verified_infomed_rcms_from_32_batch": [
+        "Piperacilina+Tazobactam Aurobindo 4g/0,5g (id47071, Reg. 5247077/5247101, rev. 19-12-2022)",
+        "Metronidazol IV Braun 5 mg/ml (id5540, Reg. 2226785/5718549, §10 10/2025)",
+        "Meropenem Atral 500/1000 mg (id666965)",
+        "Cefepima Kabi 1 g (id46907, APROVADO 28-06-2017)"
+      ],
+      "ema_centralized_valid_pt": [],
+      "remaining_not_evaluable_pt": [],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "Cobertura PT cerrada en RCM directos para colangitis/infección biliar (con salvedad de §8/§10 en Meropenem Atral y sello 2017 en Cefepima Kabi)."
+    },
+    {
+      "seq_pt": 13,
+      "profile_id": "tx-hypertensive-emergency-and-aortic-dissection-adult",
+      "batch": "P1_BATCH_5",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [
+        "Labetalol Pharmakern 5 mg/ml (id632442)"
+      ],
+      "ema_centralized_valid_pt": [],
+      "prior_verified_pt": [
+        "Brevibloc 10 mg/mL (INFARMED 11-05-2015)"
+      ],
+      "remaining_not_evaluable_pt": [
+        "Clevidipino IV (0 registros INFARMED/EMA para PT)",
+        "Nicardipina IV (solo AUE/AEX Loxen 10 mg/10 ml)",
+        "Urapidil IV"
+      ],
+      "reemitted_in_v13": true,
+      "v13_version": "v4",
+      "material_discrepancy_summary": "CRÍTICO P0: Labetalol Pharmakern PT cita bolo 50 mg en §4.2 (vs 10–20 mg AHA/ESC), regla postural 3 h, incompatible con bicarbonato 4,2%, placeholders §8/§9. Clevidipino y Nicardipina PT confirmados `not_evaluable`. Reemitido `v4`."
+    },
+    {
+      "seq_pt": 14,
+      "profile_id": "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis",
+      "batch": "P1_BATCH_5",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [
+        "Gentamicina Labesfal (id30651, APROVADO 06-06-2024 — 4–7 mg/kg/d RN; contiene bisulfito E222 y parabenos)",
+        "Noradrenalina Aguettant/Kalceks (<18 a no establecida en RCM)"
+      ],
+      "ema_centralized_valid_pt": [],
+      "remaining_not_evaluable_pt": [
+        "Cefotaxima IV",
+        "Ampicilina IV"
+      ],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "Antibióticos neonatales primarios (cefotaxima IV y ampicilina IV) no incluidos en los 32 PDF; permanece `not_evaluable`."
+    },
+    {
+      "seq_pt": 15,
+      "profile_id": "tx-thyroid-storm-and-myxedema-coma-adult",
+      "batch": "P1_BATCH_5",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [
+        "Propycil 50 mg (id7185, Reg. 8997312/5709399/8997320)",
+        "Metibasol 5 mg (id5507, Reg. 9988006/9988014/9988022)"
+      ],
+      "ema_centralized_valid_pt": [],
+      "prior_verified_pt": [
+        "Solu-Cortef 100 mg/2 mL PT",
+        "Brevibloc 10 mg/mL PT"
+      ],
+      "remaining_not_evaluable_pt": [
+        "Levotiroxina IV (no confirmada autorización/disponibilidad en INFARMED/EMA para PT)",
+        "Propranolol oral"
+      ],
+      "reemitted_in_v13": true,
+      "v13_version": "v4",
+      "material_discrepancy_summary": "PT tiene PTU autorizado comercialmente (`Propycil 50 mg` con indicación explícita de tormenta tiroidea `200 mg c/4 h`, a diferencia de ES MSE); Metibasol contraindicado en pancreatitis previa; Levotiroxina IV confirmada `not_evaluable`. Además cerrado localizador primario `PMC13506520`. Reemitido `v4`."
+    },
+    {
+      "seq_pt": 16,
+      "profile_id": "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult",
+      "batch": "P1_BATCH_6",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "CLOSED_DIRECT_INFOMED_RCM_CORE_PT_PRODUCTS",
+      "verified_infomed_rcms_from_32_batch": [
+        "Meropenem Atral 500/1000 mg (id666965)",
+        "Piperacilina+Tazobactam Aurobindo 4g/0,5g (id47071, 19-12-2022)",
+        "Metronidazol IV Braun 5 mg/ml (id5540, §10 10/2025)",
+        "Clavamox DT 875/125 mg (id1906, renov. 15-05-2023)",
+        "Cefepima Kabi 1 g (id46907, 28-06-2017)"
+      ],
+      "ema_centralized_valid_pt": [],
+      "remaining_not_evaluable_pt": [],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "Cobertura PT cerrada en RCM directos para todas las moléculas core pendientes (salvedad documental §8/§10 en Meropenem Atral y sello 2017 en Cefepima Kabi)."
+    },
+    {
+      "seq_pt": 17,
+      "profile_id": "tx-obstetric-emergencies-preeclampsia-eclampsia-pph",
+      "batch": "P1_BATCH_6",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [
+        "Sulfato de Magnésio Basi 200 mg/ml (id692824, Reg. 5885926/5894563, 20% = 2 g/10 ml)",
+        "Labetalol Pharmakern 5 mg/ml (id632442 — HTA gravidez 20–160 mg/h)",
+        "Ataxanic 100 mg/ml ácido tranexâmico (id661504, Reg. 5836069–5836119)"
+      ],
+      "ema_centralized_valid_pt": [],
+      "remaining_not_evaluable_pt": [
+        "Oxitocina IV",
+        "Hidralazina IV"
+      ],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "MgSO4 Basi PT 20% (33% más concentrado que 15% ES), Labetalol Pharmakern PT (bolo 50 mg RCM vs guías, 3 h supino) y TXA Ataxanic PT verificados; Oxitocina IV e Hidralazina IV permanecen `not_evaluable`."
+    },
+    {
+      "seq_pt": 18,
+      "profile_id": "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult",
+      "batch": "P1_BATCH_6",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [
+        "Carbinib 250 mg acetazolamida (id1444, Reg. 9488130/9488122, APROVADO 29-10-2024)",
+        "Timoptol 2,5 & 5 mg/ml colírio (id8485, Reg. 8492801–5784210, APROVADO 25-03-2022)",
+        "Ataxanic 100 mg/ml (id661504 — epistaxis)"
+      ],
+      "ema_centralized_valid_pt": [],
+      "remaining_not_evaluable_pt": [
+        "Pilocarpina colírio 2 % (sin AIM activa Infomed; suministro hospitalario oficial vía INFARMED AUE/AEX `Pilocarpine-Isopto 2 %` sin PDF RCM directo)"
+      ],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "Carbinib 250 mg (alerta edema pulmonar no cardiogénico y efusión coroidea) y Timoptol (exige miótico concomitante en GAAC + alerta fosfatos) verificados; Pilocarpina 2% confirmada solo en lista INFARMED AUE/AEX -> `not_evaluable`."
+    },
+    {
+      "seq_pt": 19,
+      "profile_id": "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult",
+      "batch": "P1_BATCH_7",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "CLOSED_DIRECT_INFOMED_RCM_AND_EMA_CENTRALIZED",
+      "verified_infomed_rcms_from_32_batch": [
+        "Cefepima Kabi 1 g (id46907, Reg. 5316161–5346002, APROVADO 28-06-2017)",
+        "Piperacilina+Tazobactam Aurobindo 4g/0,5g (id47071, 19-12-2022)",
+        "Meropenem Atral 500/1000 mg (id666965)",
+        "Vancomicina Hikma 500/1000 mg (id54829, §10 07/2026)"
+      ],
+      "ema_centralized_valid_pt": [
+        "Fasturtec 1,5 mg/mL"
+      ],
+      "remaining_not_evaluable_pt": [],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "Cobertura PT cerrada en RCM directos + EMA Fasturtec (nota: Cefepima Kabi es vial 1 g -> 2 viales por dosis de 2 g y sello 2017; Meropenem Atral §8/§10 en blanco)."
+    },
+    {
+      "seq_pt": 20,
+      "profile_id": "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult",
+      "batch": "P1_BATCH_7",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [
+        "Bicarbonato de Sódio 8,4% Braun (id1033) & Labesfal (id29996) — solo adjunto no rutinario"
+      ],
+      "ema_centralized_valid_pt": [
+        "Zometa 4 mg",
+        "Xgeva 120 mg (off-label HCM)"
+      ],
+      "remaining_not_evaluable_pt": [
+        "Calcitonina injetável nacional PT"
+      ],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "Calcitonina inyectable PT no incluida en los 32 PDF; permanece `not_evaluable`."
+    },
+    {
+      "seq_pt": 21,
+      "profile_id": "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric",
+      "batch": "P1_BATCH_7",
+      "prior_status_v11": "PT_PRIMARY_RCM_VERIFIED_VIA_TANSULOSINA_FARMOZ_5672191",
+      "updated_status_v13": "RETAINED_PRIOR_MANUFACTURER_RCM_NOT_IN_32_INFOMED_BATCH",
+      "verified_infomed_rcms_from_32_batch": [],
+      "ema_centralized_valid_pt": [],
+      "prior_verified_pt": [
+        "Tansulosina Farmoz 0,4 mg (INFARMED 20-04-2018, Reg. 5672092/5672191/5672290 — no repetida por Work en los 32 PDF)"
+      ],
+      "remaining_not_evaluable_pt": [
+        "Descarga directa desde portal Infomed no ejecutada por Work al constar verificación previa"
+      ],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "Sin cambios en los 32 PDF (Work §6 declaró explícitamente que no repitió Tansulosina)."
+    },
+    {
+      "seq_pt": 22,
+      "profile_id": "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult",
+      "batch": "P1_BATCH_8",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "CLOSED_DIRECT_INFOMED_RCM_CORE_PT_PRODUCTS",
+      "verified_infomed_rcms_from_32_batch": [
+        "Piperacilina+Tazobactam Aurobindo 4g/0,5g (id47071, 19-12-2022)",
+        "Metronidazol IV Braun 5 mg/ml (id5540, §10 10/2025)"
+      ],
+      "ema_centralized_valid_pt": [],
+      "prior_verified_pt": [
+        "Heparina Sódica 25.000 UI/5 mL PT (INFARMED 14-07-2014)"
+      ],
+      "remaining_not_evaluable_pt": [],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "Cobertura PT cerrada en RCM directos para isquemia mesentérica (Pip/Tazo + Metronidazol) e isquemia arterial aguda (Heparina Sódica PT previa)."
+    },
+    {
+      "seq_pt": 23,
+      "profile_id": "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult",
+      "batch": "P1_BATCH_8",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [
+        "Glypressine 1 mg/5 ml (id30249, Reg. 3311487/4068987)",
+        "Terlipressina Altan 0,1 mg/ml (id608082, Reg. 5703665, APROVADO 29-03-2023)",
+        "Noradrenalina Aguettant (id717384) & Kalceks (id644684)",
+        "Piperacilina+Tazobactam Aurobindo (id47071) & Meropenem Atral (id666965)"
+      ],
+      "ema_centralized_valid_pt": [],
+      "remaining_not_evaluable_pt": [
+        "Albumina humana 20 %",
+        "Rifaximina 550 mg"
+      ],
+      "reemitted_in_v13": true,
+      "v13_version": "v2",
+      "material_discrepancy_summary": "Ambos RCM PT de terlipresina incorporan íntegramente alertas EMA PRAC 2022 en SHR-1 y perfusión continua `2–12 mg/24 h`; diferencias operativas críticas Altan (`2–8 °C`, incompatible glucosa/alcalinos, QT) vs Glypressine (`<25 °C`). Albúmina 20% y Rifaximina 550 mg permanecen `not_evaluable`. Reemitido `v2`."
+    },
+    {
+      "seq_pt": 24,
+      "profile_id": "tx-severe-agitation-serotonin-syndrome-and-nms-adult",
+      "batch": "P1_BATCH_8",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [
+        "Diazepam Basi 10 mg/2 ml (id687884 — BZD en agitación/SS/SNM; §4.5 no combinar parenteral con olanzapina)",
+        "Linezolida Zyvoxid (id31785 — desencadenante IMAO de síndrome serotoninérgico)"
+      ],
+      "ema_centralized_valid_pt": [
+        "Zyprexa 10 mg IM",
+        "Agilus 120 mg (dantroleno)"
+      ],
+      "remaining_not_evaluable_pt": [
+        "Droperidol IV/IM",
+        "Haloperidol injetável",
+        "Ciproheptadina oral"
+      ],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "Droperidol, haloperidol inyectable y ciproheptadina PT no incluidos en los 32 PDF; permanecen `not_evaluable`."
+    },
+    {
+      "seq_pt": 25,
+      "profile_id": "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
+      "batch": "P1_BATCH_8",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "CLOSED_DIRECT_INFOMED_RCM_CORE_PT_PRODUCTS",
+      "verified_infomed_rcms_from_32_batch": [
+        "Clincina 600 mg/4 ml clindamicina (id1941, Reg. 4610291–5080759, APROVADO 18-02-2022)",
+        "Zyvoxid 2 mg/ml linezolida 600 mg/300 ml (id31785, Reg. 3650884/5413646)",
+        "Meropenem Atral 500/1000 mg (id666965)",
+        "Vancomicina Hikma 500/1000 mg (id54829, §10 07/2026)",
+        "Piperacilina+Tazobactam Aurobindo 4g/0,5g (id47071, 19-12-2022)"
+      ],
+      "ema_centralized_valid_pt": [],
+      "remaining_not_evaluable_pt": [],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "Cobertura PT cerrada en RCM directos para todas las moléculas core NSTI/Fournier (Clincina `36 µL` alcohol bencílico y prohibición bolo puro; Zyvoxid `13,7 g` glucosa, IMAO/ceftriaxona; salvedad §8/§10 en Meropenem Atral y §10 en Zyvoxid)."
+    },
+    {
+      "seq_pt": 26,
+      "profile_id": "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult",
+      "batch": "P1_BATCH_9",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [
+        "Diazepam Basi 10 mg/2 ml (id687884)",
+        "Fenobarbital Labesfal (id3359, APROVADO 19-06-2023)",
+        "Sulfato de Magnésio Basi 200 mg/ml (id692824)"
+      ],
+      "ema_centralized_valid_pt": [],
+      "remaining_not_evaluable_pt": [
+        "Tiamina IV (`Tiamina Labesfal 100 mg/2 ml` en lista oficial INFARMED AUE/AEX, sin PDF RCM directo en Infomed)"
+      ],
+      "reemitted_in_v13": true,
+      "v13_version": "v3",
+      "material_discrepancy_summary": "CRÍTICO P0: Fenobarbital Labesfal PT §4.3 contraindica `Alcoolismo` (uso off-label en AWS), tiene 6 concentraciones LASA, `936 mg/mL` propilenglicol y dilución 10× exclusiva en API en `<=30 min`; Diazepam Basi sin PVC + 5 excipientes; Tiamina IV AUE/AEX `not_evaluable`. Reemitido `v3`."
+    },
+    {
+      "seq_pt": 27,
+      "profile_id": "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult",
+      "batch": "P1_BATCH_9",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "CLOSED_DIRECT_INFOMED_RCM_AND_EMA_CENTRALIZED",
+      "verified_infomed_rcms_from_32_batch": [
+        "Mestinon 60 mg comprimidos revestidos (id5473, Reg. 8987701/5475488/4328282, APROVADO 08-07-2020)"
+      ],
+      "ema_centralized_valid_pt": [
+        "Kiovig 100 mg/mL IVIg"
+      ],
+      "remaining_not_evaluable_pt": [],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "Cobertura PT cerrada (Mestinon 60 mg PT = comprimido revestido con `161,569 mg` sacarosa no divisible, validez 90 d post-apertura; además Gentamicina Labesfal §4.3 y MgSO4 Basi §4.4/Timoptol §4.4 confirman alertas de miastenia gravis)."
+    },
+    {
+      "seq_pt": 28,
+      "profile_id": "tx-infective-endocarditis-and-septic-arthritis-adult",
+      "batch": "P1_BATCH_9",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [
+        "Floxapen 1000/2000 mg flucloxacilina IV (id54032, Reg. 5479969–5795364, APROVADO 27-09-2023)",
+        "Gentamicina Labesfal 80 mg/2 ml (id30651, APROVADO 06-06-2024)",
+        "Vancomicina Hikma 500/1000 mg (id54829, §10 07/2026)",
+        "Cefazolina Basi 1 g (id677364, 1.ª AIM 01-09-2023)"
+      ],
+      "ema_centralized_valid_pt": [],
+      "remaining_not_evaluable_pt": [
+        "Ampicilina IV"
+      ],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "Floxapen IV (`1 h` estabilidad a 25 °C, hipopotasemia refractaria, HAGMA con paracetamol, incompatible aminoglucósidos), Gentamicina Labesfal (bisulfito E222 + parabenos + 4 concentraciones) y Vancomicina Hikma (`07/2026`, nota §4.5 con gentamicina) verificados; Ampicilina IV PT permanece `not_evaluable`."
+    },
+    {
+      "seq_pt": 29,
+      "profile_id": "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult",
+      "batch": "P1_BATCH_9",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "CLOSED_DIRECT_INFOMED_RCM_CORE_PT_PRODUCTS",
+      "verified_infomed_rcms_from_32_batch": [
+        "Cefazolina Basi 1 g (id677364, Reg. 5862560/5862578, 1.ª AIM 01-09-2023)",
+        "Gentamicina Labesfal 80 mg/2 ml (id30651, Reg. 2232395–5386891, APROVADO 06-06-2024)",
+        "Piperacilina+Tazobactam Aurobindo (id47071)",
+        "Metronidazol IV Braun (id5540)",
+        "Clincina 600 mg/4 ml (id1941)",
+        "Vancomicina Hikma (id54829)",
+        "Noradrenalina Aguettant/Kalceks (id717384/id644684)"
+      ],
+      "ema_centralized_valid_pt": [],
+      "remaining_not_evaluable_pt": [],
+      "reemitted_in_v13": true,
+      "v13_version": "v3",
+      "material_discrepancy_summary": "CRÍTICO P0: Gentamicina Labesfal PT contiene bisulfito sódico E222 (`3,2 mg/mL`) y parabenos E218/E216 (ausentes en Gentamicina Braun ES) + 4 concentraciones LASA + mutación 1555 A>G; Cefazolina Basi es vial 1 g (2 viales para 2 g), lidocaína solo IM. Cobertura PT cerrada. Reemitido `v3`."
+    },
+    {
+      "seq_pt": 30,
+      "profile_id": "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult",
+      "batch": "P1_BATCH_10",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [
+        "Bicarbonato de Sódio 8,4% Braun (id1033, Reg. 2395283, §10 12/2025)",
+        "Bicarbonato de Sódio 8,4% Labesfal (id29996, APROVADO 26-09-2023)",
+        "Noradrenalina Aguettant (id717384) & Kalceks (id644684)"
+      ],
+      "ema_centralized_valid_pt": [],
+      "remaining_not_evaluable_pt": [
+        "Fomepizol (circuito comercial/antídotos PT)",
+        "Tiamina IV (AUE/AEX sin RCM directo)"
+      ],
+      "reemitted_in_v13": true,
+      "v13_version": "v3",
+      "material_discrepancy_summary": "CRÍTICO P0: Errata clínica del fabricante en `Bicarbonato Braun` PT §4.4/§5.1 ('hipercaliemia' impreso en vez de hipocaliemia) + vía central exclusiva/no refrigerar/filtro + Noradrenalina PT `1 mg/mL` base (2× ES) + localizador AHA 2023 `p. e170`. Fomepizol y Tiamina IV PT permanecen `not_evaluable`. Reemitido `v3`."
+    },
+    {
+      "seq_pt": 31,
+      "profile_id": "tx-pediatric-critical-status-epilepticus-dka-and-intussusception",
+      "batch": "P1_BATCH_10",
+      "prior_status_v11": "PENDING_DIRECT_INFOMED_RCM_PDF_NOT_EVALUABLE",
+      "updated_status_v13": "PARTIALLY_VERIFIED_DIRECT_INFOMED_RCM__RESIDUAL_NOT_EVALUABLE",
+      "verified_infomed_rcms_from_32_batch": [
+        "Levetiracetam Altan 100 mg/ml (id637202, Reg. 5768866, §10 06/11/2025 — off-label en SE pediátrico y <4 años)",
+        "Fenobarbital Labesfal (id3359, APROVADO 19-06-2023)",
+        "Diazepam Basi 10 mg/2 ml (id687884 — contraindicado neonatos <=4 sem; no repetir dosis máx 24 h en <5 a)"
+      ],
+      "ema_centralized_valid_pt": [
+        "Buccolam 5 mg/mL",
+        "Actrapid 100 UI/mL vial (EU/1/02/230)"
+      ],
+      "remaining_not_evaluable_pt": [
+        "Cloreto de potássio concentrado IV",
+        "Manitol 20% IV",
+        "NaCl 3% hipertónico"
+      ],
+      "reemitted_in_v13": false,
+      "material_discrepancy_summary": "Levetiracetam IV, Fenobarbital IV y Diazepam IV verificados (con alertas de excipientes pediátricos y etiqueta off-label frente a HSE 2025 aprobado por propietario); KCl concentrado, manitol 20% y NaCl 3% PT para CAD pediátrica permanecen `not_evaluable`. Decisiones `DEC-PED-SE-PROTOCOL-01` (HSE 2025) y `DEC-PED-DKA-PROTOCOL-01` (RCH 2025) intactas."
+    }
+  ],
+  "remaining_national_pt_molecules_for_future_ola4_infomed": [
+    "Cloreto de potássio concentrado IV (tx-dka-hhs-adult, tx-pediatric-critical)",
+    "Gluconato de cálcio 10% IV & Cloreto de cálcio 10% IV (tx-severe-hyperkalemia, tx-major-trauma)",
+    "Ampicilina IV & Cefotaxima IV (tx-acute-bacterial-meningitis, tx-pediatric-bronchiolitis-febrile-infant, tx-infective-endocarditis)",
+    "Midazolam IV, Valproato IV & Fenitoína IV (tx-status-epilepticus)",
+    "Pantoprazol IV, Somatostatina IV & Eritromicina IV (tx-upper-gi-bleeding)",
+    "Vasopresina IV (tx-sepsis-septic-shock)",
+    "Oxitocina IV & Hidralazina IV (tx-obstetric-emergencies)",
+    "N-acetilcisteína IV & Naloxona IV (tx-acetaminophen-and-opioid-overdose)",
+    "NaCl hipertónico/concentrado & Desmopresina IV (tx-severe-symptomatic-hyponatremia)",
+    "Urapidil IV & Nimodipino oral (tx-ich-and-sah, tx-hypertensive-emergency)",
+    "Propranolol oral (tx-thyroid-storm)",
+    "Albumina humana 20% & Rifaximina 550 mg (tx-cirrhosis-decompensation)",
+    "Droperidol, Haloperidol injetável & Ciproheptadina (tx-severe-agitation-ss-nms)",
+    "Calcitonina injetável (tx-rhabdomyolysis-and-hypercalcemia)",
+    "Fomepizol circuito PT (tx-critical-toxicology)",
+    "Manitol 20% IV (tx-pediatric-critical)",
+    "5 no localizados (mantidos not_evaluable): Tiamina IV [AUE/AEX], Pilocarpina 2% colírio [AUE/AEX], Nicardipina IV [AUE/AEX Loxen], Levotiroxina IV [no confirmada], Clevidipino IV [no confirmado]"
+  ]
+}

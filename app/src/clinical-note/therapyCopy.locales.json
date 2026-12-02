@@ -200,7 +200,9 @@
     "alertKindPrecaution": "Precaución",
     "alertKindInteraction": "Interacción",
     "alertKindInsufficient": "Datos insuficientes",
-    "flowTestsFacts": "Resultados revisados de TESTS incorporados sin transcripción"
+    "flowTestsFacts": "Resultados revisados de TESTS incorporados sin transcripción",
+    "recordedAllergies": "Alergias registradas en Historia",
+    "noRecordedAllergies": "Ninguna alergia registrada en Historia: pregunte y registre antes de revisar"
   },
   "en": {
     "title": "Therapeutic plan",
@@ -403,7 +405,9 @@
     "alertKindPrecaution": "Precaution",
     "alertKindInteraction": "Interaction",
     "alertKindInsufficient": "Insufficient data",
-    "flowTestsFacts": "Reviewed TESTS results included without retyping"
+    "flowTestsFacts": "Reviewed TESTS results included without retyping",
+    "recordedAllergies": "Allergies recorded in History",
+    "noRecordedAllergies": "No allergy recorded in History: ask and record before reviewing"
   },
   "pt": {
     "title": "Plano terapêutico",
@@ -606,7 +610,9 @@
     "alertKindPrecaution": "Precaução",
     "alertKindInteraction": "Interação",
     "alertKindInsufficient": "Dados insuficientes",
-    "flowTestsFacts": "Resultados revistos de TESTS incorporados sem transcrição"
+    "flowTestsFacts": "Resultados revistos de TESTS incorporados sem transcrição",
+    "recordedAllergies": "Alergias registadas na História",
+    "noRecordedAllergies": "Nenhuma alergia registada na História: pergunte e registe antes de rever"
   },
   "zh": {
     "title": "治疗方案",
@@ -809,6 +815,8 @@
     "alertKindPrecaution": "注意事项",
     "alertKindInteraction": "相互作用",
     "alertKindInsufficient": "数据不足",
-    "flowTestsFacts": "已复核的 TESTS 结果已直接纳入，无需重新录入"
+    "flowTestsFacts": "已复核的 TESTS 结果已直接纳入，无需重新录入",
+    "recordedAllergies": "病史中记录的过敏",
+    "noRecordedAllergies": "病史中未记录过敏：请先询问并记录再核对"
   }
 }

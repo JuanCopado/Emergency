@@ -1,0 +1,104 @@
+{
+  "schema": "emergency.individualized-discharge-matrix-p1-batch10-4-profiles.v1",
+  "generated_utc": "2026-11-30T22:18:00Z",
+  "pr_reference": "PR157 (P1 Batch 10)",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed_in_pr152": false,
+  "last_checked_modified": false,
+  "global_invariants": {
+    "automatic_discharge_allowed": false,
+    "iv_to_home_promotion_allowed": false,
+    "separate_patient_document_linked_to_plan_digest": true,
+    "profiles_covered_count": 4,
+    "outpatient_capable_profiles_count": 0,
+    "inpatient_transfer_only_profiles_count": 4,
+    "hardcoded_emergency_phone_numbers": 0
+  },
+  "profiles": [
+    {
+      "profile_id": "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult",
+      "profile_file": "profile_admission_ready_tx_critical_toxicology_bb_ccb_tca_and_toxic_alcohols_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_TOXICOLOGY_ICU_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_TOXICOLOGY_ICU_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en intoxicaciones por BB/CCB sintomáticas o de liberación prolongada, ATC con toxicidad cardiaca/neurológica y alcoholes tóxicos. Destino obligatorio: UCI / Toxicología (A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias.",
+          "cuidados_y_recomendaciones": "Transferencia con tóxico/formulación exacta (IR vs liberación prolongada), dosis acumulada de insulina HDI + dextrosa, bolos de `Venofusin 1 M` y pH arterial, o hora de carga de `Fomepizol` (`15 mg/kg`) y solicitud de hemodiálisis.",
+          "seguimiento": "Seguimiento por UCI / Toxicología / Nefrología y valoración por Psiquiatría antes del alta hospitalaria si sobredosis intencionada.",
+          "signos_de_alarma": "Ensanchamiento de QRS, arritmias, hipoglucemia bajo HDI, hipotensión refractaria, convulsiones o alteraciones visuales.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante mareo intenso, palpitaciones, confusión o visión borrosa."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-severe-accidental-hypothermia-and-heat-stroke-adult",
+      "profile_file": "profile_admission_ready_tx_severe_accidental_hypothermia_and_heat_stroke_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_ICU_OR_ECMO_CENTER_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_ICU_OR_ECMO_CENTER_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en hipotermia moderada-grave y en golpe de calor. Destino obligatorio: UCI / Centro VA-ECMO (A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias.",
+          "cuidados_y_recomendaciones": "Transferencia con temperatura central inicial/actual y método de medición, ritmo cardiaco, fármacos diferidos si `< 30 °C`, cálculo HOPE (si PCR) o hora exacta de alcance de `< 39 °C` en golpe de calor.",
+          "seguimiento": "Seguimiento por UCI / Medicina Interna (evaluación de fallo renal/hepático tardío en golpe de calor y aclimatación segura antes de retomar ejercicio).",
+          "signos_de_alarma": "Reaparición de confusión, fiebre/hipertermia, orina oscura o escasa, sangrados o arritmias.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante confusión, debilidad extrema, ausencia de orina o ictericia."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult",
+      "profile_file": "profile_admission_ready_tx_cardiac_tamponade_tension_pneumothorax_and_fulminant_myocarditis_adult_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_CARDIAC_ICU_OR_SURGERY_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_CARDIAC_ICU_OR_SURGERY_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en taponamiento cardiaco, neumotórax a tensión y miocarditis fulminante. Destino obligatorio: UCI / Quirófano Cardiotorácico / Shock Team (A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior en miocarditis: restricción de ejercicio físico estructurada (`3–6 meses` según evolución/RM cardiaca ESC 2025); tras neumotórax evitar vuelos hasta resolución confirmada y prohibición de buceo (BTS 2023).",
+          "cuidados_y_recomendaciones": "Transferencia con volumen/aspecto del líquido pericárdico enviado a estudio, posición/débito del tubo torácico o estadio SCAI/lactato y activación de Shock Team/ECMO.",
+          "seguimiento": "Seguimiento por Cardiología (RM cardiaca/ecocardiografía), Cirugía Cardiotorácica o Neumología.",
+          "signos_de_alarma": "Reaparición de disnea súbita, hipotensión, dolor torácico agudo, síncope o palpitaciones rápidas.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante falta de aire súbita, dolor torácico intenso o síncope."
+        }
+      }
+    },
+    {
+      "profile_id": "tx-pediatric-critical-status-epilepticus-dka-and-intussusception",
+      "profile_file": "profile_admission_ready_tx_pediatric_critical_status_epilepticus_dka_and_intussusception_v1.json",
+      "discharge_template_id": "NOT_APPLICABLE_INPATIENT_PEDIATRICS_PICU_OR_PED_SURGERY_ONLY",
+      "direct_ed_discharge_allowed": false,
+      "automatic_discharge_allowed": false,
+      "iv_to_home_promotion_allowed": false,
+      "separate_patient_document_linked_to_plan_digest": true,
+      "discharge_payload": {
+        "template_id": "NOT_APPLICABLE_INPATIENT_PEDIATRICS_PICU_OR_PED_SURGERY_ONLY",
+        "direct_ed_discharge_allowed": false,
+        "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en estatus epiléptico pediátrico, CAD pediátrica e invaginación intestinal aguda. Destino obligatorio: UCIP / Pediatría / Cirugía Pediátrica (A14).",
+        "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+          "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: plan escrito de rescate convulsivo con `Buccolam` (solo si epilepsia diagnosticada) o educación diabetológica de días de enfermedad/cetonemia en CAD.",
+          "cuidados_y_recomendaciones": "Transferencia con peso actual medido (`weight_kg`), hora exacta de fluidos e inicio de insulina sin bolo + `Na+` corregido (CAD), dosis exactas de BZD/levetiracetam (estatus) o estado quirúrgico/ecográfico (invaginación).",
+          "seguimiento": "Seguimiento por Endocrinología Pediátrica, Neuropediatría o Cirugía Pediátrica.",
+          "signos_de_alarma": "Cefalea brusca, somnolencia/irritabilidad extrema, respiración rápida/profunda, crisis convulsiva `> 5 min`, vómitos verdosos o dolor abdominal intermitente con llanto inconsolable.",
+          "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias Pediátricas o activar los servicios de emergencias médicas locales ante convulsión prolongada, somnolencia, dificultad respiratoria o vómitos persistentes."
+        }
+      }
+    }
+  ]
+}

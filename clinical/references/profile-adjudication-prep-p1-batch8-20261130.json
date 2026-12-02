@@ -29,10 +29,10 @@
     },
     {
       "profile_id": "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
-      "file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v1.json",
-      "sha256": "241830ae4769d00b38b23465da600c10b91ad4f3c00c10bd8bf9de05558a7028",
-      "bytes": 18424,
-      "profile_version_declared": "v1",
+      "file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v3.json",
+      "sha256": "30cdcfa9d04c621e9039a5bdbf73c5c45313a9bd43ef9f8e23de79567d546040",
+      "bytes": 22722,
+      "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -43,14 +43,15 @@
         "lrinec",
         "news2",
         "sofa"
-      ]
+      ],
+      "gemini_v15_reissue": true
     },
     {
       "profile_id": "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult",
-      "file": "profile_admission_ready_tx_cirrhosis_decompensation_sbp_he_and_hrs_aki_adult_v1.json",
-      "sha256": "4d6aa0472a53de489ed0759c2b1b48dc3be06004d7815b999eae194f186695d1",
-      "bytes": 19877,
-      "profile_version_declared": "v1",
+      "file": "profile_admission_ready_tx_cirrhosis_decompensation_sbp_he_and_hrs_aki_adult_v2.json",
+      "sha256": "e3d719fee81a9268911ea1dc93411aac41bacd907f113f35ecdab6abdcde52aa",
+      "bytes": 22299,
+      "profile_version_declared": "v2",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -62,14 +63,15 @@
         "map",
         "meld-na-formula",
         "news2"
-      ]
+      ],
+      "gemini_v13_reissue": true
     },
     {
       "profile_id": "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult",
-      "file": "profile_admission_ready_tx_acute_limb_ischemia_and_acute_mesenteric_ischemia_adult_v1.json",
-      "sha256": "6ceaeccaa8f965ce2dbc2922e3ee622a1fd5964c8d7b270f16edc1da78f09736",
-      "bytes": 17496,
-      "profile_version_declared": "v1",
+      "file": "profile_admission_ready_tx_acute_limb_ischemia_and_acute_mesenteric_ischemia_adult_v3.json",
+      "sha256": "f2135bab2e44081bf9cd49cbac95cab96cc361af27c514cc525d308c27acaedb",
+      "bytes": 20462,
+      "profile_version_declared": "v3",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
@@ -80,7 +82,8 @@
         "map",
         "news2",
         "sofa"
-      ]
+      ],
+      "gemini_v15_reissue": true
     }
   ]
 }

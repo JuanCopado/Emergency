@@ -1,0 +1,2 @@
+*** DOCUMENTO SINTETICO - DATOS FICTICIOS - NO ES UN PACIENTE REAL ***
+RECTIFICACION DEL MEDICO - 2026-12-02 09:00 - SINT-R05 (NHC RX0005): la dosis de digoxina es 0,125 mg cada 24 h, no 0,25 mg. Corregir en la nota.

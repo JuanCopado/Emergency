@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { appendToField, assembleDocument, planApplication, structureText, SECTION_FIELDS, type NoteField, type SectionField } from './textStructuring';
+import { appendToField, assembleDocument, planApplication, planFinalReplace, structureText, SECTION_FIELDS, type NoteField, type SectionField } from './textStructuring';
 
 const labels = Object.fromEntries(SECTION_FIELDS.map(field => [field, field.toUpperCase()])) as Record<SectionField, string>;
 const empty = (): Record<NoteField, string> => ({ chief: '', hpi: '', pmh: '', meds: '', allergies: '', exam: '', problems: '', plan: '' });
@@ -157,5 +157,36 @@ describe('appendToField / planApplication', () => {
     expect(plan.alreadyPresentIds).toEqual(['s3']);
     expect(plan.noTargetIds).toEqual(['s0', 's5']);
     expect(current.pmh).toBe('Asma previa');
+  });
+});
+
+describe('planFinalReplace: the reviewed final document reaches the note fields', () => {
+  it('replaces only the fields present in the document, keeps the rest and reports what has no field', () => {
+    const current = { ...empty(), chief: 'antiguo', allergies: 'penicilina', plan: 'plan previo' };
+    const plan = planFinalReplace('Motivo de consulta: disnea editada\nPlan: nuevo plan\nPruebas complementarias:\nHb 12 g/dL', current);
+    expect(plan.next.chief).toBe('disnea editada');
+    expect(plan.next.plan).toBe('nuevo plan');
+    expect(plan.next.allergies).toBe('penicilina');
+    expect(plan.changed.sort()).toEqual(['chief', 'plan']);
+    expect(plan.ignored).toBe(1);
+  });
+
+  it('reports no change when the note already matches (idempotent) and never erases from an empty document', () => {
+    const current = { ...empty(), chief: 'disnea' };
+    expect(planFinalReplace('Motivo de consulta: disnea', current).changed).toEqual([]);
+    expect(planFinalReplace('   ', current).changed).toEqual([]);
+    expect(planFinalReplace('', current).next).toEqual(current);
+  });
+
+  it('round-trips the document assembled from sections in the four interface languages', async () => {
+    const copies = (await import('./textWorkspace.locales.json')).default as Record<string, { labels: Record<SectionField, string> }>;
+    for (const lang of ['es', 'en', 'pt', 'zh']) {
+      const lab = copies[lang]!.labels;
+      const sections = structureText('Motivo de consulta: disnea\nPlan: observación');
+      const doc = assembleDocument(sections, lab);
+      const plan = planFinalReplace(doc, empty(), lab);
+      expect(plan.next.chief, lang).toBe('disnea');
+      expect(plan.next.plan, lang).toBe('observación');
+    }
   });
 });

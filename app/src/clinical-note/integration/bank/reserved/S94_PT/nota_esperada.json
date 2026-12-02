@@ -1,0 +1,68 @@
+{
+ "schema": "emergency.note-bank.expected/1",
+ "escenario": "S94",
+ "idioma": "pt",
+ "titulo": "Mudanca de unidades entre colheitas",
+ "paciente": {},
+ "aviso": "DATOS 100 % SINTETICOS RESERVADOS. No es validacion clinica.",
+ "trampas": [],
+ "documentos": [
+  {
+   "id": "01_lab_a",
+   "file": "entrada/01_lab_a.txt",
+   "clase_esperada": "analitica",
+   "pertenece_al_paciente": true,
+   "escaneado": false
+  },
+  {
+   "id": "02_lab_b",
+   "file": "entrada/02_lab_b.txt",
+   "clase_esperada": "analitica",
+   "pertenece_al_paciente": true,
+   "escaneado": false
+  }
+ ],
+ "hechos_esperados": [
+  {
+   "cat": "lab",
+   "key": "creatinina",
+   "value": "1,2",
+   "unit": "mg/dL",
+   "dt": "2026-10-01T09:00",
+   "status": null,
+   "src": "01_lab_a",
+   "critical": true
+  },
+  {
+   "cat": "lab",
+   "key": "creatinina",
+   "value": "106",
+   "unit": "umol/L",
+   "dt": "2026-11-30T10:00",
+   "status": "unidad distinta",
+   "src": "02_lab_b",
+   "critical": true
+  },
+  {
+   "cat": "lab",
+   "key": "glicose",
+   "value": "110",
+   "unit": "mg/dL",
+   "dt": "2026-10-01T09:00",
+   "status": null,
+   "src": "01_lab_a",
+   "critical": false
+  },
+  {
+   "cat": "lab",
+   "key": "glicose",
+   "value": "6,1",
+   "unit": "mmol/L",
+   "dt": "2026-11-30T10:00",
+   "status": "unidad distinta",
+   "src": "02_lab_b",
+   "critical": true
+  }
+ ],
+ "hechos_prohibidos": []
+}

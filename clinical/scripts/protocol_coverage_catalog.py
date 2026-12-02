@@ -63,6 +63,14 @@ PROFILE_MODULES = {
     "tx-severe-agitation-serotonin-syndrome-and-nms-adult": ("psychiatric-emergencies",),
     "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult": ("dermatology-severe", "soft-tissue-infections"),
     "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult": ("acute-mesenteric-ischemia",),
+    # Gemini P1 batches 9-10 (review-only, PR157; registry v7). Guillain-Barre/myasthenic crisis maps to no module on purpose: no canonical neuromuscular module exists.
+    "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult": ("alcohol-withdrawal",),
+    "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult": ("orthopedic-emergencies", "acute-spinal-cord-compression"),
+    "tx-infective-endocarditis-and-septic-arthritis-adult": ("infective-endocarditis",),
+    "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult": ("toxicology",),
+    "tx-severe-accidental-hypothermia-and-heat-stroke-adult": ("environmental-emergencies",),
+    "tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult": ("cardiac-tamponade-pericardial-emergency", "tension-pneumothorax"),
+    "tx-pediatric-critical-status-epilepticus-dka-and-intussusception": ("pediatric-status-epilepticus", "pediatric-dka"),
 }
 PROCEDURE_BUNDLES = ("procedures-pharmacology.md", "emergency-procedures-index.md", "emergency-procedures-visual.md", "emergency-procedures-physician-visual-index.md")
 

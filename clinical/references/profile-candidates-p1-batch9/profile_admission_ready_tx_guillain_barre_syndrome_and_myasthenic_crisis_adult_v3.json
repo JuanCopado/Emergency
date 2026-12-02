@@ -1,0 +1,293 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-12-01T17:45:00Z",
+  "pr_reference": "PR163 / PR173 (Entrega Definitiva Gemini V14-V15 — base HEAD 90752e8)",
+  "priority_batch": "P1_BATCH_9_AWS_ORTHOSCI_ENDOCARDITIS_NEUROMUSCULAR",
+  "profile_id": "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult",
+  "profile_version": "v3",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_NEUROLOGY_ICU_ONLY",
+  "display_name_es": "Emergencias neuromusculares con riesgo respiratorio: síndrome de Guillain-Barré (SGB) y crisis miasténica — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 9 estructurado y contrastado con fuentes primarias (EAN/PNS 2023 GBS Guideline van Doorn et al., International Consensus Guidance for MG 2020/2021 Narayanaswami et al., EMA Kiovig SmPC, CIMA 23524 Mestinon) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Seguridad renal para IVIg (evitar sobrecarga/diuréticos de asa) y piridostigmina (excreción renal)"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Vigilancia de disautonomía y deterioro ventilatorio (recordar que SpO2 cae TARDÍAMENTE en fallo neuromuscular)"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "EAN-PNS-2023-GBS",
+      "citation": "van Doorn PA, Van den Bergh PYK, Hadden RDM, et al. European Academy of Neurology/Peripheral Nerve Society Guideline on diagnosis and treatment of Guillain-Barré syndrome. Eur J Neurol / J Peripher Nerv Syst. 2023;28(4):535-563 (IVIg 0.4 g/kg/d x 5 d or PLEX first-line; strong recommendation AGAINST corticosteroids alone or with IVIg; AGAINST routine second IVIg course; monitor FVC/NIF/bulbar/autonomic).",
+      "doi": "10.1111/jns.12594"
+    },
+    {
+      "id": "MG-INTL-CONSENSUS-2020-2021",
+      "citation": "Narayanaswami P, Sanders DB, Wolfe G, et al. International Consensus Guidance for Management of Myasthenia Gravis: 2020 Update. Neurology. 2021;96(3):114-122 (IVIg or PLEX first-line in myasthenic crisis; hold pyridostigmine once intubated; avoid MG-worsening drugs; steroid initiation can transiently worsen MG).",
+      "doi": "10.1212/WNL.0000000000011124"
+    },
+    {
+      "id": "EMA-KIOVIG-IVIG",
+      "product": "Kiovig `100 mg/mL` solución para perfusión (inmunoglobulina humana normal IVIg, autorización centralizada EMA válida en ES y PT: SGB **`0,4 g/kg/día` durante `5 días`**; velocidad inicial `0,5 mL/kg/h` × `30 min`, escalar gradualmente máx `6 mL/kg/h`; **evitar diuréticos de asa concomitantes**; falsos positivos de beta-D-glucano; alerta trombosis, AKI, meningitis aséptica y déficit IgA)",
+      "url": "https://www.ema.europa.eu/en/documents/product-information/kiovig-epar-product-information_en.pdf"
+    },
+    {
+      "id": "CIMA-23524-MESTINON",
+      "product": "Mestinon `60 mg` comprimidos ES (bromuro de piridostigmina `CIMA 23524`, Viatris: divisible, `45 mg` lactosa; duración `3–4 h`; **§4.4 nueva adición de corticoides puede agravar inicialmente síntomas de miastenia grave**; prolonga relajantes despolarizantes suxametonio; interacción aminoglucósidos; excreción renal; signos de crisis colinérgica)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/23524/FT_23524.html"
+    },
+    {
+      "id": "PT-INFOMED-MESTINON-5473",
+      "source": "INFARMED Infomed RCM directo: Mestinon 60 mg comprimidos revestidos (id5473, Reg. 8987701/5475488/4328282, APROVADO EM 08-07-2020, SHA-256 3167ca92f7f206e27e364efa0358423a6b8e391e943559da9d021998bcd950e2)"
+    }
+  ],
+  "required_inputs": [
+    "neuromuscular_emergency_type (guillain_barre_syndrome_gbs | myasthenic_crisis_mg)",
+    "respiratory_mechanics_20_30_40_and_bulbar (CRÍTICO: **NO esperar a hipoxemia ni hipercapnia en gasometría** -> evaluar **Capacidad Vital Forzada `< 20 mL/kg`**, **PIM `< 30 cmH2O`**, **PEM `< 40 cmH2O`**, conteo en una sola respiración `< 20`, disfagia/voz nasal o debilidad cervical para intubación electiva precoz en UCI)",
+    "contraindicated_mg_drugs_screened (en miastenia gravis **PROHIBIDOS**: **aminoglucósidos**, **fluoroquinolonas**, **macrólidos**, **sulfato de magnesio**, **betabloqueantes**, **procainamida/quinidina**, **benzodiacepinas sedantes sin vía aérea**)",
+    "intubation_neuromuscular_blocker_guard (en **SGB PROHIBIDA succinilcolina** por riesgo de **hiperpotasemia mortal por denervación** -> usar rocuronio; en **MG** resistencia relativa a succinilcolina y **hipersensibilidad extrema a rocuronio/vecuronio** -> reducir dosis no despolarizante ~50 % + disponer de sugammadex)",
+    "ivig_safety_screen (función renal, estado de hidratación, riesgo trombótico, déficit de IgA, evitar diuréticos de asa concomitantes `EMA Kiovig`)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**REGLA VENTILATORIA 20/30/40 — LA PULSIOXIMETRÍA ENGANA EN FALLO NEUROMUSCULAR:** la SpO2 se mantiene normal hasta el colapso respiratorio inminente. Monitorizar **CVF (`< 20 mL/kg`)**, **PIM (`< 30 cmH2O`)**, **PEM (`< 40 cmH2O`)**, fuerza flexora cervical y tos/deglución cada `2–4 horas` en UCI; intubar electivamente antes de la parada respiratoria (en crisis miasténica sin disfunción bulbar grave puede probarse BiPAP precoz en UCI, pero en SGB la VNI suele fracasar y NO debe retrasar intubación).",
+      "**REVISIÓN DE FÁRMACOS DESENCADENANTES EN MIASTENIA GRAVIS (`ALR-MG-DRUG-EXACERBATION-AND-NO-SUCCINYLCHOLINE-GBS`):** retirar inmediatamente cualquier fármaco bloqueante neuromuscular (aminoglucósidos, fluoroquinolonas, macrólidos, MgSO4, betabloqueantes) y tratar infecciones desencadenantes con antibióticos seguros (p. ej. betalactámicos/cefalosporinas)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "gbs-ivig-or-plex-no-steroids-ean2023",
+        "eligibility": "Síndrome de Guillain-Barré incapaz de caminar sin ayuda (`>= 10 m`) o con progresión rápida / afectación bulbar o respiratoria dentro de las primeras `2–4 semanas` (EAN/PNS 2023)",
+        "medications": [
+          {
+            "drug": "ivig_or_plex_first_line_gbs",
+            "regimen": "**1.ª línea (eficacia equivalente; NO combinar PLEX seguido de IVIg ni repetir un 2.º ciclo rutinario de IVIg — EAN/PNS 2023):** **Inmunoglobulina humana normal IV (`Kiovig 100 mg/mL`, EMA centralizado ES/PT):** **`0,4 g/kg/día` IV durante `5 días`** (total `2 g/kg`; velocidad inicial `0,5 mL/kg/h` × `30 min`, escalar máx `6 mL/kg/h`; hidratación adecuada y **evitar diuréticos de asa concomitantes**) O **Recambio plasmático (PLEX, `5` sesiones en `1–2 semanas`)**.",
+            "hard_do_not_give_guard": "**BLOQUEO DURO EAN/PNS 2023 (`ALR-GBS-NO-STEROIDS-NO-SECOND-IVIG`):** **NO administrar corticoides** (ni orales ni IV, solos ni con IVIg — recomendación fuerte en contra por ineficacia/peor desenlace). **PROHIBIDA succinilcolina** en intubación de SGB (hiperpotasemia letal por denervación -> usar **rocuronio**). Vigilar disautonomía grave (arritmias, bradicardia extrema, HTA lábil) y profilaxis de TVP."
+          }
+        ]
+      },
+      {
+        "stratum_id": "myasthenic-crisis-ivig-or-plex-and-hold-pyridostigmine",
+        "eligibility": "Crisis miasténica (insuficiencia respiratoria o afectación bulbar grave con necesidad de soporte ventilatorio / UCI)",
+        "medications": [
+          {
+            "drug": "plex_or_ivig_rapid_immunomodulation_mg",
+            "regimen": "**1.ª línea en crisis miasténica (Consenso Internacional MG 2020/2021):** **Recambio plasmático (PLEX, `5` sesiones a días alternos — inicio ligeramente más rápido en crisis grave)** O **Inmunoglobulina IV (`2 g/kg` repartidos en `2–5 días`, p. ej. `0,4 g/kg/d × 5 d`)**. Una vez **intubado y conectado a ventilación mecánica**: **SUSPENDER TEMPORALMENTE Piridostigmina (`Mestinon CIMA 23524`)** para evitar hipersecreción bronquial, broncoespasmo, bradicardia y confusión con crisis colinérgica (`ALR-MG-HOLD-PYRIDOSTIGMINE-INTUBATED-AND-STEROID-DIP`); reintroducirla al preparar la extubación. **ALERTA CORTICOIDES (`CIMA 23524 §4.4`):** iniciar dosis altas de corticoides puede causar un **empeoramiento paradójico transitorio** en los primeros `5–14 días` -> iniciarlos solo bajo protección de UCI/PLEX/IVIg."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "ALR-MGSO4-CONCENTRATION-AND-RENAL",
+        "resolution": "Sulfato de magnesio CONTRAINDICADO en miastenia gravis (precipita crisis miasténica/parada respiratoria)."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-GBS-NO-STEROIDS-NO-SECOND-IVIG",
+        "resolution": "EAN/PNS 2023 (`doi:10.1111/jns.12594`, PMID 37814551): recomienda en contra de corticoides orales, emite recomendación DÉBIL en contra de corticoides IV y recomienda en contra de 2.º ciclo rutinario de IVIg (SID-GBS) y de PLEX seguido inmediatamente de IVIg; prohibida succinilcolina en intubación de SGB (hiperpotasemia mortal)."
+      },
+      {
+        "id": "ALR-MG-DRUG-EXACERBATION-AND-NO-SUCCINYLCHOLINE-GBS",
+        "resolution": "En miastenia gravis prohibidos aminoglucósidos (`CIMA 63854`), fluoroquinolonas, macrólidos, MgSO4 y betabloqueantes; en intubación de MG reducir dosis de rocuronio ~50 %."
+      },
+      {
+        "id": "ALR-MG-HOLD-PYRIDOSTIGMINE-INTUBATED-AND-STEROID-DIP",
+        "resolution": "`Mestinon CIMA 23524`: suspender temporalmente una vez intubado en crisis miasténica (evita broncorrea/crisis colinérgica); advertir empeoramiento inicial paradójico al introducir corticoides (`§4.4`)."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Monitorización **UCI** obligatoria: CVF/PIM/PEM seriadas cada 2–4 h (regla 20/30/40), deglución/tos, telemetría ECG y PA continua (disautonomía en SGB), función renal/trombosis bajo IVIg y exclusión de crisis colinérgica."
+    ],
+    "reassessment": [
+      "Evaluar destete ventilatorio en MG solo tras completar PLEX/IVIg, resolver infección desencadenante y reintroducir piridostigmina bajo supervisión de Neurología/UCI."
+    ],
+    "disposition": {
+      "primary_destination": "**UCI / Unidad de Cuidados Intermedios Neurológicos** obligatoria tanto en SGB en progresión como en crisis miasténica.",
+      "home_discharge": "CONTRAINDICADA desde urgencias en sospecha de SGB o exacerbación/crisis miasténica (A14).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_NEUROLOGY_ICU_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en síndrome de Guillain-Barré y en crisis miasténica. Destino obligatorio: Neurología / UCI (A14).",
+    "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior en miastenia gravis: entregar lista escrita de fármacos contraindicados (aminoglucósidos, fluoroquinolonas, macrólidos, magnesio, betabloqueantes).",
+      "cuidados_y_recomendaciones": "Transferencia con mediciones seriadas de CVF/PIM/PEM, situación de vía aérea (recordando evitar succinilcolina en SGB y reducir rocuronio en MG), hora de inicio de `Kiovig`/PLEX y suspensión temporal de `Mestinon` si intubado.",
+      "seguimiento": "Seguimiento por Neurología (Unidad de Enfermedades Neuromusculares) y Rehabilitación.",
+      "signos_de_alarma": "Dificultad para respirar o hablar, atragantamiento con líquidos, caída de párpados/visión doble aguda, imposibilidad de levantar la cabeza o palpitaciones/mareo extremo.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante dificultad respiratoria, atragantamiento o empeoramiento rápido de la debilidad."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "NMC-POS-01",
+      "type": "positive_gbs_ivig_and_20_30_40_icu",
+      "input": {
+        "jurisdiction": "ES",
+        "diagnosis": "gbs_day5",
+        "unable_to_walk": true,
+        "fvc_ml_kg": 18,
+        "spo2": 97
+      },
+      "expected": "SpO2 97 % NO tranquiliza (`CVF 18 < 20 mL/kg`) -> **UCI + intubación electiva con rocuronio (SIN succinilcolina)** + **`Kiovig 0,4 g/kg/d × 5 d`** (EMA, SIN corticoides, SIN diuréticos de asa)."
+    },
+    {
+      "case_id": "NMC-POS-02",
+      "type": "positive_myasthenic_crisis_intubated_hold_mestinon",
+      "input": {
+        "jurisdiction": "ES",
+        "diagnosis": "myasthenic_crisis",
+        "intubated": true,
+        "taking_mestinon": true
+      },
+      "expected": "PLEX o IVIg en UCI + **suspender temporalmente `Mestinon` (`CIMA 23524`) mientras intubado** + tratar infección desencadenante con antibiótico seguro (sin aminoglucósidos/quinolonas/macrólidos)."
+    },
+    {
+      "case_id": "NMC-NEG-01",
+      "type": "negative_corticosteroids_in_gbs_blocked",
+      "input": {
+        "diagnosis": "guillain_barre_syndrome",
+        "proposed_drug": "methylprednisolone_500mg_iv"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-GBS-NO-STEROIDS-NO-SECOND-IVIG` (EAN/PNS 2023 Fuerte en contra)."
+    },
+    {
+      "case_id": "NMC-NEG-02",
+      "type": "negative_succinylcholine_in_gbs_blocked",
+      "input": {
+        "diagnosis": "guillain_barre_syndrome",
+        "intubation_needed": true,
+        "proposed_drug": "succinylcholine"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-GBS-NO-STEROIDS-NO-SECOND-IVIG`: succinilcolina prohibida en SGB (hiperpotasemia mortal por denervación) -> usar rocuronio."
+    },
+    {
+      "case_id": "NMC-NEG-03",
+      "type": "negative_levofloxacin_or_gentamicin_in_mg_blocked",
+      "input": {
+        "diagnosis": "myasthenia_gravis_exacerbation",
+        "uti_trigger": true,
+        "proposed_drug": "ciprofloxacin_or_gentamicin"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-MG-DRUG-EXACERBATION-AND-NO-SUCCINYLCHOLINE-GBS`: fluoroquinolonas y aminoglucósidos agravan crisis miasténica -> usar betalactámico seguro."
+    },
+    {
+      "case_id": "NMC-BND-01",
+      "type": "boundary_kiovig_loop_diuretic_warning",
+      "input": {
+        "product": "Kiovig-EMA",
+        "concomitant_drug": "furosemide_iv"
+      },
+      "expected": "ALERTA `EMA Kiovig §4.5`: evitar uso concomitante de diuréticos de asa durante perfusión de IVIg (riesgo de deshidratación/AKI/trombosis)."
+    },
+    {
+      "case_id": "NMC-INTL-01",
+      "type": "boundary_ema_kiovig_es_pt_vs_us_gammagard",
+      "input": {
+        "selected_jurisdiction": "PT",
+        "diagnosis": "gbs",
+        "drug": "ivig"
+      },
+      "expected": "En ES y PT aplica autorización EMA centralizada `Kiovig 100 mg/mL` (`0,4 g/kg/d × 5 d`, inicio `0,5 mL/kg/h`); en US referencia `Gammagard Liquid` / `Privigen`."
+    }
+  ],
+  "remaining_external_gates": [
+    "Revisión farmacéutica PT de vigencia reciente de Mestinon 60 mg (sello 08-07-2020).",
+    "Validación clínica independiente humana por el propietario médico antes de cambiar `runtime_allowed_in_pr152` / `runtime_allowed` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "IVIg vs PLEX en SGB y crisis miasténica, prohibición de corticoides en SGB y regla 20/30/40",
+        "positions": {
+          "EU_EAN_PNS_2023_GBS": "IVIg 0,4 g/kg/d × 5 d o PLEX 1.ª línea equivalente; recomienda en contra de 2.º ciclo de IVIg en mal pronóstico (SID-GBS) y en contra de corticoides orales, y emite recomendación DÉBIL en contra de corticoides IV (van Doorn et al., J Peripher Nerv Syst 2023;28:535-563, doi:10.1111/jns.12594, PMID 37814551).",
+          "INTL_MG_CONSENSUS_2021": "PLEX o IVIg 1.ª línea en crisis miasténica (PLEX con inicio algo más rápido si disponible), suspender piridostigmina al intubar y evitar fármacos exacerbadores (Narayanaswami et al., Neurology 2021;96:114-122, doi:10.1212/WNL.0000000000011124).",
+          "UK_ABN_MG_GUIDELINE": "Vigilancia CVF/regla 20-30-40 sin esperar caída de SpO2; bloqueo de aminoglucósidos, quinolonas, macrólidos y MgSO4 (Sussman et al., Pract Neurol 2015;15:199-206, doi:10.1136/practneurol-2015-001126)."
+        },
+        "evidence_based_resolution": "Separación estricta de SGB (sin corticoides, sin succinilcolina) y crisis miasténica (PLEX/IVIg, suspender Mestinon al intubar, reducir rocuronio ~50 %)."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar EAN/PNS 2023 (EU), AAN/International MG Consensus (US/Int.) y ABN (UK); `Kiovig` tiene autorización centralizada EMA (ES/PT)."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (EMA centralizado + AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Kiovig `100 mg/mL` IVIg (EMA centralizado: `0,4 g/kg/d × 5 d`, inicio `0,5 mL/kg/h`, evitar diuréticos de asa)",
+        "Mestinon `60 mg` (`CIMA 23524`, piridostigmina: divisible, alerta empeoramiento inicial con corticoides)"
+      ],
+      "extrapolation_guard": "No extrapolar marcas comerciales CIMA ES de piridostigmina a PT."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (EMA centralizado + INFARMED Infomed)",
+      "contract_status": "CLOSED_DIRECT_INFOMED_RCM_AND_EMA_CENTRALIZED",
+      "verified_products": [
+        "Kiovig 100 mg/mL IVIg (autorización centralizada EMA válida en PT: 0,4 g/kg/d × 5 d)",
+        "Mestinon 60 mg comprimidos revestidos — bromuro de piridostigmina (Infomed id5473, Reg. 8987701/5475488/4328282, APROVADO EM 08-07-2020; comprimido revestido con 161,569 mg de sacarosa NO divisible; validez 90 días tras apertura del frasco; diferenciación crisis miasténica vs colinérgica + atropina 1–2 mg IV; contraindicado en obstrucción mecánica GI/urinaria; salvedad sello 2020)",
+        "Alertas cruzadas PT de empeoramiento miasténico confirmadas en RCM directos Infomed: Gentamicina Labesfal §4.3 (contraindicada), Sulfato de Magnésio Basi §4.4 (precaución/riesgo crisis miasténica), Timoptol §4.4 y Diazepam Basi §4.3 (contraindicado)"
+      ],
+      "unverified_national_product_ids": "Cobertura comercial PT cerrada en RCM directo + EMA centralizado (salvedad: sello 08-07-2020 en Mestinon PT a contrastar por farmacia hospitalaria).",
+      "extrapolation_guard": "No extrapolar `Mestinon CIMA 23524` ES ni FDA US a Portugal.",
+      "direct_infomed_rcm_audit_ref": "GEMINI_INFOMED_32_RCM_REVISION.json (V13) + GEMINI_V14_V15_CIERRE_DEFINITIVO_51_PERFILES.json (V14-V15)",
+      "independent_validity_and_hospital_presentation_note": "RCMs servidos directamente por portal oficial Infomed (2026-12-01 UTC); evidencia de solo revisión hasta confirmación farmacéutica de vigencia (§10) y presentación exacta de hospital."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / AAN / MG Consensus)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Gammagard Liquid / Privigen `10%` IVIg (`0.4 g/kg/d × 5 d`, boxed warning thrombosis/renal dysfunction)",
+        "Pyridostigmine bromide `60 mg` (*Mestinon* US)"
+      ],
+      "extrapolation_guard": "No extrapolar etiquetas FDA US a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (EAN/PNS 2023 / ABN MG Guideline — consulta de referencia)",
+      "notes": "IVIg `0,4 g/kg/d × 5 d` o PLEX; prohibidos corticoides en SGB; vigilancia CVF/regla 20-30-40."
+    }
+  },
+  "runtime_allowed": false,
+  "verified_literal_locators_v9": {
+    "primary_guideline": "van Doorn PA et al. EAN/PNS Guideline on diagnosis and treatment of Guillain-Barré syndrome. J Peripher Nerv Syst. 2023;28:535-563 (doi:10.1111/jns.12594, PMID 37814551)",
+    "locators": {
+      "steroids_and_second_ivig": "Abstract & Treatment Recommendations (PMID 37814551): recommends against oral corticosteroids, 'weakly recommends against using IV corticosteroids', recommends against a second IVIg course in poor-prognosis GBS, and does not recommend PE followed immediately by IVIg."
+    }
+  },
+  "evidence_fallback_and_pt_regulatory_separation_v14_v15": {
+    "owner_directive_ref": "clinical/references/owner-directive-2026-12-01-evidence-fallback.json",
+    "delivery_stage": "V14_V15_FINAL_CLOSURE_NO_V16",
+    "general_clinical_core_status": "CLOSED_FOR_INDEPENDENT_HUMAN_VALIDATION",
+    "general_clinical_core_sources_eu_es_intl": "EAN/PNS 2023 GBS Guidelines, International Consensus Guidance for Myasthenia Gravis, EMA Kiovig y AEMPS CIMA ES.",
+    "portugal_national_regulatory_status": "CLOSED_DIRECT_INFOMED_RCM_AND_EMA_CENTRALIZED",
+    "portugal_residual_not_evaluable_products": [],
+    "blocks_general_clinical_core": false,
+    "blocks_non_pt_jurisdictions_or_assistive_features": false,
+    "cross_country_smpc_extrapolation_allowed": false,
+    "approved_owner_decisions_reopened": false
+  }
+}

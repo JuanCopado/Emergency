@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "recorded_on": "2026-12-01",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "decision_source": "Instrucción «EMERGENCY — CLAUDE CODE · EJECUCIÓN DE DECISIONES MÉDICAS APROBADAS» del médico propietario (01/12/2026); hora exacta de recepción: No verificado.",
+  "audit_reference": "ANTIGRAVITY_PR177_PR178_SECURITY_UX_AUDIT.md (APROBADO_TECNICO para PR177 y PR178; HEAD PR178 171f6ef09bd182429370b2e7354d3eba8f4444a8)",
+  "decisions": [
+    {
+      "id": "DEC-01", "option": "A", "response": "APROBADA",
+      "scope": "Multiplicadores provisionales de plausibilidad de perfusiones: 10x aviso de magnitud elevada, 100x aviso reforzado, 0,1x magnitud reducida, 0,01x reducida reforzada; comparación adicional de concentración personalizada (10x o 1/10 de la preparación documentada más próxima).",
+      "nature": "Heurísticas adicionales de detección de errores de introducción. No son límites terapéuticos, garantías de seguridad, recomendaciones de dosis ni autorizaciones de administración. Se conservan los límites documentados de cada medicamento.",
+      "implementation": ["app/src/lib/plausibility.ts (PLAUSIBILITY_THRESHOLDS)", "app/src/pages/Calculator.tsx", "app/src/test/plausibility-decisions.test.tsx"]
+    },
+    {
+      "id": "DEC-02", "option": "B", "response": "APROBADA",
+      "scope": "Documentar y contrastar referencias terapéuticas verificadas y contextualizadas de noradrenalina reutilizando las fuentes existentes; sin máximo universal inventado ni extrapolación entre países, indicaciones o poblaciones.",
+      "nature": "Autoriza documentar y contrastar; no aprueba automáticamente nuevas dosis. Incertidumbre explícita mantenida.",
+      "implementation": ["clinical/references/norepinephrine-dose-references.md"],
+      "open_material_decision": "Mostrar o no la referencia documentada de reevaluación (~0,25 microgramos/kg/min) como línea informativa; pendiente de SÍ/NO."
+    },
+    {
+      "id": "DEC-03", "option": "B", "response": "APROBADA",
+      "scope": "Traducción supervisada de mensajes de seguridad y errores numéricos (calc.plaus.*, calc.errors.*, calc.warn.*, bolus.check*) en 14 idiomas: ES, EN, PT, ZH, FR, DE, IT, RU, JA, KO, HI, TR, ID, AR.",
+      "nature": "Las traducciones de FR, DE, IT, RU, JA, KO, HI, TR, ID y AR son borradores automáticos con comprobaciones automáticas (variables, cifras, unidades, negaciones, RTL); NO están validadas clínicamente ni lingüísticamente y conservan el estado machine_draft_unreviewed.",
+      "implementation": ["app/src/i18n/locales/*.json", "app/src/i18n/locales/ui-subset-keys.json"]
+    }
+  ],
+  "not_requested_again": true,
+  "preserved": "Motores matemáticos y contratos clínicos previamente aprobados sin cambios."
+}

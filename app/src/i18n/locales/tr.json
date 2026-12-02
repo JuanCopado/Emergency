@@ -9,7 +9,8 @@
     "settings": "Ayarlar",
     "about": "Hakkında",
     "clinicalNote": "Klinik not",
-    "clinical": "Klinik"
+    "clinical": "Klinik",
+    "more": "Daha fazla"
   },
   "a11y": {
     "skip": "Ana içeriğe geç",
@@ -32,7 +33,10 @@
     "placeholder": "İlaç ara (ör. noradrenalin, propofol)…",
     "submit": "Ara",
     "hint": "Bir ilaç adı girin ve Ara’yı seçin. Temizlemek için Esc’ye basın.",
-    "clear": "Aramayı temizle"
+    "clear": "Aramayı temizle",
+    "tools": "Araç ve ilaç ara",
+    "toolsPlaceholder": "İnfüzyon, klinik not, skor, prosedür…",
+    "close": "Kapat"
   },
   "home": {
     "eyebrow": "Uluslararası proje · klinik başvuru ve araçlar",
@@ -104,5 +108,58 @@
   },
   "footer": {
     "content": "içerik {{version}}"
+  },
+  "draft": {
+    "short": "Taslak · klinik doğrulama bekleniyor",
+    "more": "Yasal uyarıyı oku"
+  },
+  "calc": {
+    "plaus": {
+      "title": "Klinik olabilirlik (matematiksel sonuçtan ayrı)",
+      "math": "Matematiksel sonuç girilen veriler için doğrudur. Bu olabilirlik denetimi yalnızca olası giriş hatalarını (ondalık işareti, birim, konsantrasyon, ağırlık) saptar; terapötik bir sınır, güvenlik garantisi ya da uygulama izni değildir.",
+      "highWarn": "Doz, belgelenmiş en yüksek referansın ({{reference}} {{unit}}, {{basis}}) {{ratio}} katıdır. Büyüklük, birim, konsantrasyon, ağırlık veya ondalık işareti hatası olabilir: uygulamadan önce doğrulayın.",
+      "highStrong": "Doz, belgelenmiş en yüksek referansın ({{reference}} {{unit}}, {{basis}}) {{ratio}} katıdır. Büyüklük hatası çok olasıdır (ondalık işareti, birim, konsantrasyon veya ağırlık): doğrulama olmadan uygulamayın.",
+      "lowWarn": "Doz, belgelenmiş en düşük referansın ({{reference}} {{unit}}) {{ratio}} katıdır. Aşağı yönlü olası büyüklük hatası (ondalık işareti veya birim).",
+      "lowStrong": "Doz, belgelenmiş en düşük referansın ({{reference}} {{unit}}) yalnızca {{ratio}} katıdır. Aşağı yönlü büyüklük hatası çok olasıdır.",
+      "basis": {
+        "max": "belirtilen azami doz",
+        "range": "aralığın üst sınırı",
+        "start": "başlangıç dozunun üst sınırı; azami doz değildir"
+      },
+      "noReference": "Katalogda bu ilaç için doğrulanabilir sayısal klinik sınır bulunamadı: yalnızca matematiksel sonuç gösterilir, olabilirlik denetimi olmadan.",
+      "noMaximum": "Katalogda bu ilaç için belgelenmiş mutlak bir azami doz yok. Belgelenmiş referans: {{text}}",
+      "concentration": "Özel konsantrasyon, en yakın belgelenmiş hazırlığın ({{reference}} {{unit}}) {{ratio}} katıdır. Miktarı, birimi ve son hacmi kontrol edin.",
+      "ok": "Belgelenmiş referanslara göre büyüklük uyarısı yok. Bu, dozun uygun olduğunu doğrulamaz ve uygulama izni de değildir.",
+      "thresholds": "Giriş hatalarını yakalamak için onaylanmış sezgisel kural: belgelenmiş en yüksek referansın {{warn}}× katında uyarı, {{strong}}× katında güçlü uyarı; en düşük referansın {{lowWarn}}× ve {{lowStrong}}× katında uyarı; özel konsantrasyon en yakın belgelenmiş hazırlığın {{conc}}× üstünde veya altında olduğunda uyarı.",
+      "unitFallback": "Seçilen doz birimi ({{selected}}) konsantrasyonla uyumlu değil; bunun yerine {{effective}} referans birimi gösteriliyor. Birimi veya hazırlığı kontrol edin.",
+      "unitFamily": "Konsantrasyon birimi ({{concentrationUnit}}), bu ilacın doz biriminden ({{doseUnit}}) farklı bir gruba aittir. Dönüştürme yapılmaz: hazırlığı kontrol edin.",
+      "titrationEnd": "Titrasyon tablosunun ucu ({{value}} {{unit}}):",
+      "bolusHighWarn": "Yükleme dozu, bu ilaç için belgelenmiş en yüksek yükleme dozunun ({{reference}} {{unit}}) {{ratio}} katıdır. Büyüklük veya birim hatası olabilir: uygulamadan önce doğrulayın.",
+      "bolusHighStrong": "Yükleme dozu, bu ilaç için belgelenmiş en yüksek yükleme dozunun ({{reference}} {{unit}}) {{ratio}} katıdır. Büyüklük hatası çok olasıdır: doğrulama olmadan uygulamayın.",
+      "bolusLowWarn": "Yükleme dozu, bu ilaç için belgelenmiş en düşük yükleme dozunun ({{reference}} {{unit}}) {{ratio}} katıdır. Aşağı yönlü olası büyüklük hatası.",
+      "bolusLowStrong": "Yükleme dozu, bu ilaç için belgelenmiş en düşük yükleme dozunun ({{reference}} {{unit}}) yalnızca {{ratio}} katıdır. Aşağı yönlü büyüklük hatası çok olasıdır."
+    },
+    "errors": {
+      "reason": {
+        "comma": "Ondalık ayırıcı olarak virgül değil, nokta kullanın (örneğin 0.5).",
+        "letters": "Yalnızca sayıyı yazın; birim zaten gösteriliyor.",
+        "negative": "Değer negatif olamaz; negatif değerler kabul edilmez.",
+        "zero": "Değer 0'dan büyük olmalıdır.",
+        "format": "Geçersiz biçim: yalnızca rakamlar ve tek bir ondalık nokta."
+      },
+      "weight": "Ağırlığı 1 ile 180 kg arasında girin, uç değerler dahil.",
+      "dose": "Pozitif bir sayı girin.",
+      "rate": "Pozitif bir hız girin.",
+      "concentration": "Miktar ve hacim pozitif olmalıdır."
+    },
+    "warn": {
+      "aboveMax": "Belirtilen azami dozun ({{value}} {{unit}}) üzerinde.",
+      "aboveRange": "Referans aralığın (üst sınır {{value}} {{unit}}) üzerinde.",
+      "belowRange": "Referans aralığın veya başlangıç dozunun (alt sınır {{value}} {{unit}}) altında."
+    }
+  },
+  "bolus": {
+    "check": "Yükleme dozunu kontrol et ({{unit}})",
+    "checkHint": "İsteğe bağlı: yükleme dozunu girerek yalnızca bu ilacın belgelenmiş yükleme aralığıyla karşılaştırın."
   }
 }

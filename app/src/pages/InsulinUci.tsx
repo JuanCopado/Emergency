@@ -29,22 +29,22 @@ export default function InsulinUci(){
  function submit(e:FormEvent){e.preventDefault();clear();if(!synthetic)return;try{setResult(simulate(mode,values));}catch(e){setError(e instanceof Error?e.message:String(e));}}
  const selected=MODES.find(m=>m.id===mode)!;
  return <div className="space-y-6">
-  <header className="card p-5 sm:p-7"><p className="section-title">Metabolismo · UCI adulto</p>
-   <h1 className="mt-2 text-2xl font-bold sm:text-3xl">Insulinoterapia UCI</h1>
+  <header className="card p-5 sm:p-7"><p className="section-title">{ui('Metabolismo · UCI adulto')}</p>
+   <h1 className="mt-2 text-2xl font-bold sm:text-3xl">{ui('Insulinoterapia UCI')}</h1>
    <p className="mt-2 text-muted">Protocolo local seleccionado · Marco clínico ADA 2026</p>
    <p className="mt-3 font-semibold text-danger">Simulación técnica · CLINICALLY_PENDING · No usar con pacientes</p>
   </header>
   <section aria-label="Ámbito y estado clínico" className="rounded-2xl border border-warning/50 bg-warning/10 p-4 space-y-2">
-   <h2 className="font-bold">Protocolo local en verificación técnica</h2>
+   <h2 className="font-bold">{ui('Protocolo local en verificación técnica')}</h2>
    <p>La tabla ha sido elegida por el propietario. La revisión clínica y de Farmacia fue comunicada el 13/11/2026. Esto no equivale a validación prospectiva del programa.</p>
    <p>Excluye pediatría, CAD/EHH e hiperpotasemia. Para crisis hiperglucémicas: <Link className="underline" to="/acute-medications">farmacología aguda</Link>.</p>
   </section>
   <nav aria-label="Recorridos de insulinoterapia" className="grid gap-2 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
-   {MODES.map(m=><button type="button" key={m.id} aria-pressed={mode===m.id} className={mode===m.id?'btn-primary':'btn-ghost'} onClick={()=>{reset();setMode(m.id);}}>{m.title}</button>)}
+   {MODES.map(m=><button type="button" key={m.id} aria-pressed={mode===m.id} className={mode===m.id?'btn-primary':'btn-ghost'} onClick={()=>{reset();setMode(m.id);}}>{ui(m.title)}</button>)}
   </nav>
   <div className="grid items-start gap-5 lg:grid-cols-2">
    <form onSubmit={submit} className="card p-5 space-y-4" aria-label="Formulario de simulación">
-    <h2 className="text-xl font-bold">{selected.title}</h2>
+    <h2 className="text-xl font-bold">{ui(selected.title)}</h2>
     <p className="text-sm text-muted">{ui("Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.")}</p>
     {mode==='iv-adjust'&&<p>Selecciona una reducción sólo cuando corresponda a la banda 101–139 mg/dL. El programa no decide entre 1 y 2 UI/h.</p>}
     {mode==='iv-start'&&<p>Se comprueban los criterios; no se inventa un ritmo inicial. El bolo se trata por separado.</p>}
@@ -56,13 +56,14 @@ export default function InsulinUci(){
     </label>)}
     <label className="flex items-start gap-2"><input type="checkbox" checked={synthetic} className="mt-1" onChange={e=>{clear();setSynthetic(e.target.checked);}}/>
      <span>Usaré exclusivamente datos sintéticos para comprobar el programa; no genera una prescripción.</span></label>
-    <div className="flex flex-wrap gap-2"><button type="submit" className="btn-primary" disabled={!synthetic}>Simular cálculo</button><button type="button" className="btn-ghost" onClick={reset}>Borrar datos</button></div>
+    {!synthetic&&<p id="insulin-sim-reason" className="text-sm text-muted">Para habilitar «Simular cálculo» marque primero que usará exclusivamente datos sintéticos. La casilla se desmarca al cambiar de modo por seguridad.</p>}
+    <div className="flex flex-wrap gap-2"><button type="submit" className="btn-primary" disabled={!synthetic} aria-describedby={synthetic ? undefined : 'insulin-sim-reason'}>Simular cálculo</button><button type="button" className="btn-ghost" onClick={reset}>Borrar datos</button></div>
     {error&&<p role="alert" className="text-danger">{error}</p>}
    </form>
    <div className="space-y-4">
     {result&&<section className="card p-5 space-y-3" aria-label="Resultado de simulación" aria-live="polite">
      <p className="font-bold text-danger">NO ADMINISTRABLE · CLINICALLY_PENDING</p>
-     <h2 className="text-xl font-bold">{result.blockedReason?'Decisión pendiente':'Resultado del protocolo local'}</h2>
+     <h2 className="text-xl font-bold">{ui(result.blockedReason?'Decisión pendiente':'Resultado del protocolo local')}</h2>
      {result.blockedReason&&<p role="alert">{result.blockedReason}</p>}
      {result.candidateRate!==undefined&&<div className="rounded-xl bg-surface-2 p-4"><p>Ritmo calculado para revisión</p>
       <p className="text-3xl font-bold" data-testid="candidate-rate">{fmt(result.candidateRate)} UI/h</p>
@@ -77,12 +78,12 @@ export default function InsulinUci(){
      {result.bolusUnits!==undefined&&<p data-testid="bolus-volume">Conversión del bolo prescrito: <strong>{fmt(result.bolusUnits)} UI = {fmt(result.bolusMl!)} mL</strong>. Sin velocidad de administración calculada.</p>}
      <ul className="list-disc ps-5 space-y-2">{result.notes.map(n=><li key={n}>{n}</li>)}</ul>
     </section>}
-    <section className="card p-5 space-y-2" aria-label="Preparación seleccionada"><h2 className="font-bold">Preparación seleccionada</h2>
+    <section className="card p-5 space-y-2" aria-label="Preparación seleccionada"><h2 className="font-bold">{ui('Preparación seleccionada')}</h2>
      <p>{PROTOCOL.totalUnits} UI de insulina humana regular hasta {PROTOCOL.finalVolumeMl} mL finales con NaCl 0,9%: <strong>1 UI/mL</strong>.</p>
      <p>Con vial U-100: 1 mL de insulina + 99 mL de SF. Cebado elegido: 20 mL antes de conectar, nunca al paciente.</p>
      <p>Recambio elegido: 24 h bajo condiciones documentadas de producto, envase y asepsia; no es garantía microbiológica universal.</p>
     </section>
-    <section className="card p-5 space-y-2" aria-label="Procedencia del protocolo"><h2 className="font-bold">Procedencia</h2>
+    <section className="card p-5 space-y-2" aria-label="Procedencia del protocolo"><h2 className="font-bold">{ui('Procedencia')}</h2>
      <p>Algoritmo local seleccionado por el propietario. Sus incrementos y reglas de reinicio no se atribuyen a ADA.</p>
      <a className="underline" href={PROTOCOL.guideline} target="_blank" rel="noopener noreferrer">ADA 2026 · marco clínico</a>
      <p className="text-sm text-muted">No se guardan ni se envían a servidores los valores de estos formularios. Sin habilitación de contratos clínicos existentes.</p>

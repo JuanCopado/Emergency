@@ -38,6 +38,8 @@
   "applyDone": "{{applied}} secciones añadidas a la nota; {{same}} ya estaban; {{none}} sin campo de destino (permanecen solo en el documento).",
   "applyNothing": "No hay secciones con destino que añadir.",
   "goExport": "Ver exportación de la nota",
+  "downloadFinal": "Descargar documento final (.txt)",
+  "editsNotExported": "El documento final tiene ediciones que aún no están en la nota. Use «Usar el texto final en la nota» antes de exportar.",
   "privacy": "Posible identificador directo en el texto. Revíselo antes de copiar, aplicar o exportar.",
   "labels": {
    "chief": "Motivo de consulta",
@@ -52,7 +54,20 @@
    "evolution": "Evolución",
    "unassigned": "Sin clasificar"
   },
-  "finalExportHint": "Esta copia editable solo se copia al portapapeles. PDF y Word exportan los campos de la nota; no incluyen esta copia ni sus ediciones."
+  "finalExportHint": "Word, PDF y JSON exportan los apartados de la nota. Las ediciones de esta copia solo se incluyen tras «Usar el texto final en la nota».",
+  "applyFinal": "Usar el texto final en la nota",
+  "applyFinalHint": "Sustituye los apartados de la nota que aparecen en el documento final, para que Word, PDF y JSON incluyan sus ediciones. Los apartados que el documento no menciona no se tocan.",
+  "replaceConfirm": "Se sustituirá el contenido de: {{fields}}. ¿Continuar? Podrá deshacerlo.",
+  "replaceDone": "Texto final aplicado a la nota ({{count}} apartados). Las exportaciones ya lo incluyen.",
+  "replaceSame": "La nota ya coincide con el texto final.",
+  "replaceIgnored": " {{ignored}} bloques sin apartado de la nota no se aplicaron.",
+  "undoFinal": "Deshacer última sustitución",
+  "undone": "Sustitución deshecha.",
+  "suggest": "Sugerir apartados para el texto sin encabezados",
+  "suggestHint": "Propuesta por palabras clave, sin modificar su texto. Cada sugerencia queda sin incluir hasta que usted la confirme.",
+  "suggested": "Sugerido por reglas: confírmelo",
+  "suggestDone": "{{n}} fragmentos con apartado sugerido; revíselos e inclúyalos uno a uno.",
+  "suggestNone": "No hay texto sin encabezados que sugerir."
  },
  "en": {
   "tab": "Free text",
@@ -93,6 +108,8 @@
   "applyDone": "{{applied}} sections added to the note; {{same}} were already there; {{none}} have no destination field (they stay in the document only).",
   "applyNothing": "There are no sections with a destination to add.",
   "goExport": "View note export",
+  "downloadFinal": "Download final document (.txt)",
+  "editsNotExported": "The final document has edits that are not in the note yet. Use «Use the final text in the note» before exporting.",
   "privacy": "Possible direct identifier in the text. Review it before copying, applying or exporting.",
   "labels": {
    "chief": "Chief complaint",
@@ -107,7 +124,20 @@
    "evolution": "Course",
    "unassigned": "Unclassified"
   },
-  "finalExportHint": "This editable copy can only be copied to the clipboard. PDF and Word export the note fields; they do not include this copy or its edits."
+  "finalExportHint": "Word, PDF and JSON export the note sections. Edits in this copy are included only after «Use the final text in the note».",
+  "applyFinal": "Use the final text in the note",
+  "applyFinalHint": "Replaces the note sections that appear in the final document so Word, PDF and JSON include your edits. Sections the document does not mention are untouched.",
+  "replaceConfirm": "The content of {{fields}} will be replaced. Continue? You can undo it.",
+  "replaceDone": "Final text applied to the note ({{count}} sections). Exports now include it.",
+  "replaceSame": "The note already matches the final text.",
+  "replaceIgnored": " {{ignored}} blocks with no note section were not applied.",
+  "undoFinal": "Undo last replacement",
+  "undone": "Replacement undone.",
+  "suggest": "Suggest sections for text without headings",
+  "suggestHint": "Proposed from keywords, without changing your text. Each suggestion stays excluded until you confirm it.",
+  "suggested": "Suggested by rules: confirm it",
+  "suggestDone": "{{n}} fragments with a suggested section; review and include them one by one.",
+  "suggestNone": "There is no text without headings to suggest for."
  },
  "pt": {
   "tab": "Texto livre",
@@ -148,6 +178,8 @@
   "applyDone": "{{applied}} secções acrescentadas à nota; {{same}} já lá estavam; {{none}} sem campo de destino (ficam só no documento).",
   "applyNothing": "Não há secções com destino para acrescentar.",
   "goExport": "Ver exportação da nota",
+  "downloadFinal": "Descarregar documento final (.txt)",
+  "editsNotExported": "O documento final tem edições que ainda não estão na nota. Use «Usar o texto final na nota» antes de exportar.",
   "privacy": "Possível identificador direto no texto. Reveja-o antes de copiar, aplicar ou exportar.",
   "labels": {
    "chief": "Motivo de consulta",
@@ -162,7 +194,20 @@
    "evolution": "Evolução",
    "unassigned": "Sem classificação"
   },
-  "finalExportHint": "Esta cópia editável destina-se apenas a copiar para a área de transferência. PDF e Word exportam os campos da nota; não incluem esta cópia nem as suas edições."
+  "finalExportHint": "Word, PDF e JSON exportam as secções da nota. As edições desta cópia só são incluídas após «Usar o texto final na nota».",
+  "applyFinal": "Usar o texto final na nota",
+  "applyFinalHint": "Substitui as secções da nota que aparecem no documento final, para que Word, PDF e JSON incluam as suas edições. As secções que o documento não menciona não são alteradas.",
+  "replaceConfirm": "O conteúdo de {{fields}} será substituído. Continuar? Pode desfazer.",
+  "replaceDone": "Texto final aplicado à nota ({{count}} secções). As exportações já o incluem.",
+  "replaceSame": "A nota já coincide com o texto final.",
+  "replaceIgnored": " {{ignored}} blocos sem secção da nota não foram aplicados.",
+  "undoFinal": "Desfazer última substituição",
+  "undone": "Substituição desfeita.",
+  "suggest": "Sugerir secções para o texto sem títulos",
+  "suggestHint": "Proposta por palavras-chave, sem alterar o seu texto. Cada sugestão fica excluída até a confirmar.",
+  "suggested": "Sugerido por regras: confirme",
+  "suggestDone": "{{n}} fragmentos com secção sugerida; reveja-os e inclua-os um a um.",
+  "suggestNone": "Não há texto sem títulos para sugerir."
  },
  "zh": {
   "tab": "自由文本",
@@ -203,6 +248,8 @@
   "applyDone": "已向记录添加 {{applied}} 个部分；{{same}} 个已存在；{{none}} 个没有目标字段（仅保留在文档中）。",
   "applyNothing": "没有可添加的带目标字段的部分。",
   "goExport": "查看记录导出",
+  "downloadFinal": "下载最终文档 (.txt)",
+  "editsNotExported": "最终文档有尚未写入病历的修改。导出前请使用“将最终文本用于病历”。",
   "privacy": "文本中可能含有直接标识符。复制、应用或导出前请先检查。",
   "labels": {
    "chief": "主诉",
@@ -217,6 +264,19 @@
    "evolution": "病程",
    "unassigned": "未分类"
   },
-  "finalExportHint": "此可编辑副本仅可复制到剪贴板。PDF 和 Word 导出记录字段，不包含此副本或其编辑。"
+  "finalExportHint": "Word、PDF 和 JSON 导出病历各部分。此副本中的修改只有在“将最终文本用于病历”之后才会包含。",
+  "applyFinal": "将最终文本用于病历",
+  "applyFinalHint": "替换最终文档中出现的病历部分，使 Word、PDF 和 JSON 包含您的修改。文档未提及的部分保持不变。",
+  "replaceConfirm": "将替换以下内容：{{fields}}。是否继续？可撤销。",
+  "replaceDone": "最终文本已应用到病历（{{count}} 个部分），导出将包含这些内容。",
+  "replaceSame": "病历已与最终文本一致。",
+  "replaceIgnored": "{{ignored}} 个没有对应病历部分的内容块未应用。",
+  "undoFinal": "撤销上次替换",
+  "undone": "已撤销替换。",
+  "suggest": "为无标题文本建议分区",
+  "suggestHint": "依据关键词提出建议，不修改您的文本。每条建议在您确认前保持未纳入。",
+  "suggested": "规则建议：请确认",
+  "suggestDone": "{{n}} 个片段已建议分区；请逐一审阅并纳入。",
+  "suggestNone": "没有可建议的无标题文本。"
  }
 }

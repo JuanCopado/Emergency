@@ -1,7 +1,10 @@
+import { parsePatientWeight } from '../lib/patientWeight';
 import { createContext, Fragment, useCallback, useContext, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import type { ClinicalAssessment, ClinicalNotePayload, PreparedUpload, ReviewState, TherapeuticConfirmations, TherapeuticPlan, TherapeuticReview, TherapeuticSections, TherapySelection } from './types';
 
 import type { WorkspaceSection } from './textStructuring';
+import type { Reassessment } from './reassessment';
+import { emptyState as emptyIntegration, type IntegrationState } from './integration/engine';
 
 export type NoteTab = 'text'|'history'|'exam'|'mcdt'|'problems'|'diagnostic'|'plan'|'discharge'|'export';
 export type McdtCard = {
@@ -10,7 +13,7 @@ export type McdtCard = {
   sourceReference:string;findings?:string;impression?:string;
 };
 type Draft = {
-  encounter: string; tab: NoteTab; language:ClinicalNotePayload['language']|null; age: string; ageUnit: 'years'|'months'; sex: ClinicalNotePayload['encounter']['sex'];
+  encounter: string; tab: NoteTab; language:ClinicalNotePayload['language']|null; outputLanguage:ClinicalNotePayload['language']|'ui'; age: string; ageUnit: 'years'|'months'; sex: ClinicalNotePayload['encounter']['sex'];
   origin: string; chief: string; hpi: string; pmh: string; meds: string; allergies: string;
   exam: string; problems: string; plan: string;
   discharge: {report:string;instructions:string;treatment:string;followUp:string;warningSigns:string};
@@ -28,14 +31,17 @@ type Draft = {
   therapyOriginalSections: TherapeuticSections|null; therapyOriginalMetadata: string|null;
   therapyConfirmations: TherapeuticConfirmations; therapyEditing: boolean; therapyIncludePrevious: boolean;
   // Free-text workspace: original text, the text it was structured from, the proposal and the reviewed copy.
+  reassessments: Reassessment[];
   workspaceText: string; workspaceSource: string|null; workspaceSections: WorkspaceSection[]|null;
-  workspaceFinal: string; workspaceFinalEdited: boolean;
+  workspaceFinal: string; workspaceFinalEdited: boolean; workspaceUndo: Partial<Record<'chief'|'hpi'|'pmh'|'meds'|'allergies'|'exam'|'problems'|'plan',string>>|null;
+  // Local, in-memory integration of several documents: sources, the clinician's corrections and acknowledgements.
+  integration: IntegrationState;
 };
 let sequence = 0;
 function emptyDraft(): Draft {
   return {
     encounter: globalThis.crypto.randomUUID?.() ?? `enc-${Date.now()}-${++sequence}`,
-    tab:'history',language:null,age:'',ageUnit:'years',sex:'unknown',origin:'',chief:'',hpi:'',pmh:'',meds:'',allergies:'',exam:'',problems:'',plan:'',
+    tab:'history',language:null,outputLanguage:'ui',age:'',ageUnit:'years',sex:'unknown',origin:'',chief:'',hpi:'',pmh:'',meds:'',allergies:'',exam:'',problems:'',plan:'',
     discharge:{report:'',instructions:'',treatment:'',followUp:'',warningSigns:''},
     vitalDraft:{time:'',bp:'',hr:'',rr:'',spo2:'',oxygen:'',temp:'',gcs:''},vitalSets:[],timeline:[],
     reports:{laboratory:[],blood_gas:[],ecg:[],imaging:[],microbiology:[],other:[]},assessment:null,
@@ -45,14 +51,17 @@ function emptyDraft(): Draft {
     therapeuticPlan:null,therapeuticReview:null,therapyGeneratedContext:null,therapyValidatedSnapshot:null,
     therapyOriginalSections:null,therapyOriginalMetadata:null,
     therapyConfirmations:{individualized:false,medication_safety_reviewed:false},therapyEditing:false,therapyIncludePrevious:false,
-    workspaceText:'',workspaceSource:null,workspaceSections:null,workspaceFinal:'',workspaceFinalEdited:false,
+    reassessments:[],
+    workspaceText:'',workspaceSource:null,workspaceSections:null,workspaceFinal:'',workspaceFinalEdited:false,workspaceUndo:null,
+    integration:emptyIntegration(),
   };
 }
 function hasContent(draft: Draft) {
   return [draft.age,draft.origin,draft.chief,draft.hpi,draft.pmh,draft.meds,draft.allergies,draft.exam,
     draft.problems,draft.plan,...Object.values(draft.discharge),draft.draftName,draft.draftOfficial,draft.draftAi,draft.workspaceText,draft.workspaceFinal,...Object.values(draft.vitalDraft)]
     .some(Boolean) || draft.sex!=='unknown' || draft.vitalSets.length>0 || draft.mcdt.length>0 || draft.assessment!==null ||
-    draft.therapySelection.label.trim()!=='' || draft.therapyWeight!=='' || draft.therapeuticPlan!==null;
+    draft.therapySelection.label.trim()!=='' || draft.therapyWeight!=='' || draft.therapeuticPlan!==null || draft.reassessments.length>0 ||
+    draft.integration.docs.length>0 || draft.integration.manual.length>0;
 }
 type Session = { draft:Draft; setDraft:Dispatch<SetStateAction<Draft>>; reset:()=>void; hasContent:boolean };
 const DraftContext = createContext<Session|null>(null);
@@ -84,6 +93,24 @@ export function useClinicalNoteDraft() {
   const session = useContext(DraftContext);
   if (!session) throw new Error('Clinical note draft requires its episode provider');
   return session;
+}
+
+/** Weight the physician already wrote in the current episode (null outside an episode or if invalid). Read-only: other tools never write into the episode. */
+// eslint-disable-next-line react-refresh/only-export-components
+export function useEpisodeWeight():string|null {
+  const session = useContext(DraftContext);
+  const text = session?.draft.therapyWeight ?? '';
+  return parsePatientWeight(text)!==null ? text.trim() : null;
+}
+
+/** Age (whole months) the physician already wrote in the current episode; null if absent or implausible. Read-only. */
+// eslint-disable-next-line react-refresh/only-export-components
+export function useEpisodeAgeMonths():string|null {
+  const session = useContext(DraftContext);
+  const raw = (session?.draft.age ?? '').trim().replace(',','.');
+  if (!/^\d+(\.\d+)?$/.test(raw)) return null;
+  const months = Math.round(Number(raw) * (session?.draft.ageUnit==='months' ? 1 : 12));
+  return Number.isFinite(months) && months>=0 && months<=1440 ? String(months) : null;
 }
 
 // eslint-disable-next-line react-refresh/only-export-components

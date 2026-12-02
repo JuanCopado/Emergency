@@ -11,29 +11,32 @@ const enter = (label: string, value: string) => fireEvent.change(screen.getByLab
 const answer = (body: unknown, ok = true) => ({ ok, json: async () => body }) as Response;
 const paracetamol = 'paracetamol-pain-fever-home';
 
-it('exposes all 89 canonical regimens and 52 drug groups without age/weight filtering', async () => {
+const tick = (label: string) => fireEvent.click(screen.getByLabelText(label));
+
+it('exposes all 89 canonical regimens through one search list without age/weight filtering', async () => {
   await mount();
-  expect(within(screen.getByLabelText('Diagnóstico y régimen')).getAllByRole('option')).toHaveLength(90);
-  expect(within(screen.getByLabelText('Fármaco o combinación')).getAllByRole('option')).toHaveLength(53);
+  expect(within(screen.getByLabelText('Pautas disponibles')).getAllByRole('listitem')).toHaveLength(12);
+  fireEvent.click(screen.getByRole('button', { name: /pautas restantes/ }));
+  expect(within(screen.getByLabelText('Pautas disponibles')).getAllByRole('listitem')).toHaveLength(89);
   const ids = pediatricCatalog.regimens.map((r) => r.id);
   expect(new Set(ids).size).toBe(89);
   for (const d of pediatricCatalog.drugs) expect(regimensForDrug(d.id).length).toBeGreaterThan(0);
   expect(new Set(pediatricCatalog.regimens.map((r) => r.drug_id))).toEqual(new Set(pediatricCatalog.drugs.map((d) => d.id)));
-  enter('Diagnóstico y régimen', paracetamol);
-  enter('Edad (meses)', '0'); enter('Peso real (kg)', '1');
-  expect(within(screen.getByLabelText('Diagnóstico y régimen')).getAllByRole('option')).toHaveLength(90);
+  fireEvent.change(screen.getByLabelText('Buscar fármaco o indicación'), { target: { value: 'salbutamol' } });
+  expect(within(screen.getByLabelText('Pautas disponibles')).getAllByRole('listitem')).toHaveLength(1);
 });
 
-it('groups multiple formulations and indications under one active drug', async () => {
-  await mount();
-  enter('Fármaco o combinación', 'fluticasone-propionate');
-  const options = within(screen.getByLabelText('Diagnóstico y régimen')).getAllByRole('option');
-  expect(options).toHaveLength(4);
-  expect(options.map((o) => o.textContent).join(' ')).toMatch(/rhinitis/);
-  expect(options.map((o) => o.textContent).join(' ')).toMatch(/asthma/);
+it('groups multiple formulations and indications under one active drug and labels the translation as unreviewed', async () => {
+  await renderAt('/pediatrics?drug=fluticasone-propionate', [{ path: '/pediatrics', element: <PediatricOutpatient /> }], 'es');
+  const items = within(screen.getByLabelText('Pautas disponibles')).getAllByRole('listitem');
+  expect(items).toHaveLength(3);
+  const text = items.map((o) => o.textContent).join(' ');
+  expect(text).toMatch(/rinitis/);
+  expect(text).toMatch(/asma/);
+  expect(screen.getByTestId('pediatric-language-note')).toHaveTextContent('pendiente de revisión clínica');
 });
 
-it('restores the matching pediatric filter and regimen on back and forward', async () => {
+it('picks a regimen in one tap, shows it in the selected language and restores the picker on back', async () => {
   function Screen() {
     const navigate = useNavigate();
     return <><button onClick={() => navigate(-1)}>Back</button>
@@ -42,14 +45,35 @@ it('restores the matching pediatric filter and regimen on back and forward', asy
   await renderAt(`/pediatrics?regimen=${paracetamol}`, [
     { path: '/pediatrics', element: <Screen /> },
   ], 'es');
-  enter('Fármaco o combinación', 'fluticasone-propionate');
-  expect(screen.getByLabelText('Fármaco o combinación')).toHaveValue('fluticasone-propionate');
+  expect(screen.getByRole('region', { name: 'Ficha canónica' })).toHaveTextContent('dolor o fiebre leve/moderado');
+  fireEvent.click(screen.getByRole('button', { name: 'Cambiar fármaco o pauta' }));
+  expect(screen.getByLabelText('Pautas disponibles')).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText('Buscar fármaco o indicación'), { target: { value: 'ibuprofeno' } });
+  fireEvent.click(within(screen.getByLabelText('Pautas disponibles')).getByRole('button'));
+  expect(screen.getByRole('region', { name: 'Ficha canónica' })).toHaveTextContent('ibuprofeno');
   fireEvent.click(screen.getByRole('button', { name: 'Back' }));
-  expect(screen.getByLabelText('Fármaco o combinación')).toHaveValue('paracetamol');
-  expect(screen.getByLabelText('Diagnóstico y régimen')).toHaveValue(paracetamol);
-  fireEvent.click(screen.getByRole('button', { name: 'Forward' }));
-  expect(screen.getByLabelText('Fármaco o combinación')).toHaveValue('fluticasone-propionate');
-  expect(screen.getByLabelText('Diagnóstico y régimen')).toHaveValue('');
+  expect(screen.getByLabelText('Pautas disponibles')).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+  expect(screen.getByRole('region', { name: 'Ficha canónica' })).toHaveTextContent('paracetamol');
+});
+
+it('asks only age for the salbutamol discharge reliever and keeps the safety gates', async () => {
+  const fetcher = vi.spyOn(globalThis, 'fetch').mockResolvedValue(answer({ blocked: false,
+    safety: { prescription_status: 'REVIEW_REQUIRED', alerts: [] },
+    result: { matched_band: { max_age_months: 71, device: '100 microgram/puff pMDI + spacer', puffs: 6 } } }));
+  await mount('salbutamol-asthma-discharge-rch');
+  expect(screen.getByLabelText('Edad (meses)')).toBeInTheDocument();
+  expect(screen.queryByLabelText('Peso real (kg)')).not.toBeInTheDocument();
+  expect(screen.queryByLabelText('Filtrado renal (mL/min)')).not.toBeInTheDocument();
+  expect(screen.getByLabelText('asthma discharge criteria met')).not.toBeChecked();
+  expect(screen.getByText('Sin alergias conocidas')).toBeInTheDocument();
+  enter('Edad (meses)', '48'); tick('asthma discharge criteria met'); tick('Sin alergias conocidas'); tick('Sin medicación actual');
+  fireEvent.click(screen.getByRole('button', { name: 'Comprobar y calcular' }));
+  const result = await screen.findByRole('region', { name: 'Resultado pediátrico' });
+  expect(within(result).getByLabelText('Cálculo y pauta')).toHaveTextContent('Inhalada');
+  expect(within(result).getByLabelText('Cálculo y pauta')).toHaveTextContent('según el plan de acción escrito para el asma');
+  const payload = JSON.parse(String(fetcher.mock.calls[0]?.[1]?.body));
+  expect(payload.patient).toEqual({ age_months: 48, asthma_discharge_criteria_met: true, allergies: [], active_medications: [] });
 });
 
 it('renders canonical dose, ideal weight, limits, administration and the unconfirmed home gate', async () => {
@@ -58,7 +82,7 @@ it('renders canonical dose, ideal weight, limits, administration and the unconfi
   expect(card).toHaveTextContent('15'); expect(card).toHaveTextContent('1000');
   expect(card).toHaveTextContent('every 6 h'); expect(card).toHaveTextContent('without food');
   expect(screen.getByLabelText('Peso ideal (kg)')).toBeInTheDocument();
-  expect(screen.getByLabelText('home analgesia antipyresis appropriate')).toHaveValue('');
+  expect(screen.getByLabelText('home analgesia antipyresis appropriate')).not.toBeChecked();
 });
 
 it('submits stable IDs and explicit data to the canonical backend and shows computed course', async () => {
@@ -67,7 +91,7 @@ it('submits stable IDs and explicit data to the canonical backend and shows comp
     result: { dose_mg: 525, volume_per_dose: { exact_ml: 21.875, rounded_0_1_ml: 21.9 }, total_doses: 8, estimated_total_course_ml: 175 } }));
   await mount(paracetamol);
   enter('Edad (meses)', '120'); enter('Peso real (kg)', '55'); enter('Peso ideal (kg)', '35');
-  enter('home analgesia antipyresis appropriate', 'yes');
+  tick('home analgesia antipyresis appropriate');
   enter('Duración elegida (días; solo si la fuente exige selección)', '2');
   enter('Concentración verificada (mg/mL)', '24');
   fireEvent.click(screen.getByLabelText('He verificado la concentración del producto exacto'));
@@ -100,7 +124,7 @@ it('keeps the rizatriptan source boundary and displays backend blocking errors',
   await mount('rizatriptan-migraine-rch');
   expect(screen.getByRole('region', { name: 'Ficha canónica' })).toHaveTextContent('exactly 40 kg');
   enter('Edad (meses)', '120'); enter('Peso real (kg)', '40');
-  enter('secondary headache red flags excluded', 'yes');
+  tick('secondary headache red flags excluded');
   fireEvent.click(screen.getByRole('button', { name: 'Comprobar y calcular' }));
   expect(await screen.findByRole('alert')).toHaveTextContent('no matching');
   expect(screen.queryByRole('region', { name: 'Resultado pediátrico' })).not.toBeInTheDocument();

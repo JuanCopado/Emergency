@@ -9,7 +9,8 @@
     "settings": "Ajustes",
     "about": "Acerca de",
     "clinicalNote": "Nota clínica",
-    "clinical": "Patologías"
+    "clinical": "Patologías",
+    "more": "Más"
   },
   "a11y": {
     "skip": "Saltar al contenido principal",
@@ -34,14 +35,21 @@
     "pill": "Borrador",
     "title": "Contenido en borrador — no validado clínicamente",
     "body": "Transcrito de los módulos de referencia v1.35 y pendiente de revisión clínica humana. Verifique con los protocolos locales, las concentraciones estándar de farmacia y la ficha técnica. Prevalece el juicio clínico.",
-    "more": "Leer el aviso legal"
+    "more": "Leer el aviso legal",
+    "short": "Borrador · validación clínica pendiente"
   },
   "search": {
     "label": "Buscar fármacos",
     "placeholder": "Buscar un fármaco (p. ej. noradrenalina, propofol)…",
     "submit": "Buscar",
     "hint": "Escribe un nombre de fármaco y pulsa Buscar. Pulsa Escape para borrar.",
-    "clear": "Borrar búsqueda"
+    "clear": "Borrar búsqueda",
+    "tools": "Buscar herramientas y fármacos",
+    "toolsPlaceholder": "Perfusión, nota clínica, escala, procedimiento…",
+    "close": "Cerrar",
+    "toolsEmpty": "Nada encontrado. Pruebe con otro nombre.",
+    "toolsAcuteHint": "¿Es un fármaco que no se perfunde (por ejemplo amiodarona)? Abrir Farmacología aguda.",
+    "toolsStatus": "Resultados: {{count}}"
   },
   "home": {
     "eyebrow": "Proyecto internacional · referencia y herramientas clínicas",
@@ -77,7 +85,9 @@
     "referenceCount_other": "{{count}} guías",
     "openReferences": "Ver guías",
     "allReferenceGuides": "Ver todas las guías",
-    "corticosteroids": "Corticoides · adultos y pediatría"
+    "corticosteroids": "Corticoides · adultos y pediatría",
+    "tasksTitle": "Tareas asistenciales",
+    "tasksHint": "Elija qué necesita hacer ahora."
   },
   "groups": {
     "vasoactive": {
@@ -185,7 +195,9 @@
     "noRate": "Los bolos se muestran como dosis, volumen y tiempo — nunca convertidos a mL/h.",
     "dose": "Dosis",
     "volume": "Volumen",
-    "time": "Tiempo"
+    "time": "Tiempo",
+    "check": "Comprobar una dosis de carga ({{unit}})",
+    "checkHint": "Opcional: escriba una dosis de carga para compararla únicamente con el rango de carga documentado de este fármaco."
   },
   "calc": {
     "title": "Calculadora de perfusiones",
@@ -200,6 +212,7 @@
     "weight": "Peso del paciente",
     "weightRequired": "Necesario para dosis según peso. Sin él solo se muestra la fórmula.",
     "weightNotNeeded": "No es necesario para esta unidad de dosis fija.",
+    "weightFromEpisode": "Tomado del episodio actual; compruébelo con este paciente.",
     "direction": "Cálculo",
     "forward": "Dosis → mL/h",
     "reverse": "mL/h → dosis",
@@ -231,11 +244,43 @@
       "aboveRange": "Por encima del rango de referencia (límite superior {{value}} {{unit}}).",
       "belowRange": "Por debajo del rango/inicio de referencia (límite inferior {{value}} {{unit}})."
     },
+    "plaus": {
+      "title": "Plausibilidad clínica (separada del resultado matemático)",
+      "math": "El resultado matemático es correcto para los datos introducidos. Esta comprobación de plausibilidad solo detecta posibles errores de introducción (coma decimal, unidad, concentración, peso); no es un límite terapéutico, ni una garantía de seguridad, ni una autorización de administración.",
+      "highWarn": "La dosis es {{ratio}} veces la referencia documentada más alta ({{reference}} {{unit}}, {{basis}}). Posible error de magnitud, unidad, concentración, peso o coma decimal: verifique antes de administrar.",
+      "highStrong": "La dosis es {{ratio}} veces la referencia documentada más alta ({{reference}} {{unit}}, {{basis}}). Error de magnitud muy probable (coma decimal, unidad, concentración o peso): no administre sin verificar.",
+      "lowWarn": "La dosis es {{ratio}} veces la referencia documentada más baja ({{reference}} {{unit}}). Posible error de magnitud por defecto (coma decimal o unidad).",
+      "lowStrong": "La dosis es solo {{ratio}} veces la referencia documentada más baja ({{reference}} {{unit}}). Error de magnitud por defecto muy probable.",
+      "basis": {
+        "max": "máximo indicado",
+        "range": "límite superior del rango",
+        "start": "límite superior de la dosis de inicio; no es un máximo"
+      },
+      "noReference": "No hay límites clínicos numéricos verificables para este fármaco en el catálogo: solo se muestra el resultado matemático, sin comprobación de plausibilidad.",
+      "concentration": "La concentración personalizada es {{ratio}} veces la de la preparación documentada más cercana ({{reference}} {{unit}}). Compruebe cantidad, unidad y volumen final.",
+      "thresholds": "Heurística aprobada para detectar errores de introducción: aviso a {{warn}}× y alerta reforzada a {{strong}}× la referencia documentada más alta; {{lowWarn}}× y {{lowStrong}}× la más baja; concentración personalizada {{conc}}× por encima o por debajo de la preparación documentada más cercana.",
+      "noMaximum": "No hay un máximo absoluto documentado para este fármaco en el catálogo. Referencia documentada: {{text}}",
+      "ok": "Sin aviso de magnitud frente a las referencias documentadas. Esto no confirma que la dosis sea adecuada ni es una autorización de administración.",
+      "unitFallback": "La unidad de dosis seleccionada ({{selected}}) no es compatible con la concentración; se muestra en su lugar la unidad de referencia {{effective}}. Revise la unidad o la preparación.",
+      "unitFamily": "La unidad de concentración ({{concentrationUnit}}) pertenece a una familia distinta de la unidad de dosis de este fármaco ({{doseUnit}}). No se hace ninguna conversión: revise la preparación.",
+      "titrationEnd": "Extremo de la tabla de titulación ({{value}} {{unit}}):",
+      "bolusHighWarn": "La dosis de carga es {{ratio}} veces la dosis de carga documentada más alta para este fármaco ({{reference}} {{unit}}). Posible error de magnitud o de unidad: verifique antes de administrar.",
+      "bolusHighStrong": "La dosis de carga es {{ratio}} veces la dosis de carga documentada más alta para este fármaco ({{reference}} {{unit}}). Error de magnitud muy probable: no administre sin verificar.",
+      "bolusLowWarn": "La dosis de carga es {{ratio}} veces la dosis de carga documentada más baja para este fármaco ({{reference}} {{unit}}). Posible error de magnitud por defecto.",
+      "bolusLowStrong": "La dosis de carga es solo {{ratio}} veces la dosis de carga documentada más baja para este fármaco ({{reference}} {{unit}}). Error de magnitud por defecto muy probable."
+    },
     "errors": {
       "weight": "Introduzca un peso entre 1 y 180 kg, ambos incluidos.",
       "dose": "Introduzca un número positivo.",
       "rate": "Introduzca un ritmo positivo.",
-      "concentration": "La cantidad y el volumen deben ser positivos."
+      "concentration": "La cantidad y el volumen deben ser positivos.",
+      "reason": {
+        "comma": "Use punto como separador decimal (por ejemplo 0.5), no coma.",
+        "letters": "Escriba solo el número; la unidad ya está indicada.",
+        "negative": "El valor no puede ser negativo.",
+        "zero": "El valor debe ser mayor que 0.",
+        "format": "Formato no válido: solo cifras y un punto decimal."
+      }
     }
   },
   "titration": {
@@ -443,7 +488,8 @@
   "noteDraft": {
     "new": "Nueva nota",
     "discardConfirm": "¿Descartar el borrador de este episodio e iniciar una nota vacía? Esta acción no se puede deshacer.",
-    "memoryOnly": "El borrador se conserva solo en la memoria de esta pestaña al navegar. Exporte antes de cerrar o recargar; «Nueva nota» elimina el episodio."
+    "memoryOnly": "El borrador se conserva solo en la memoria de esta pestaña al navegar. Exporte antes de cerrar o recargar; «Nueva nota» elimina el episodio.",
+    "detailsTitle": "Detalles del episodio y avisos"
   },
   "buildIdentity": {
     "label": "Compilación",
@@ -453,5 +499,16 @@
   "languageStatus": {
     "title": "Traducción de la interfaz en borrador",
     "body": "La interfaz está traducida automáticamente y no ha sido revisada por un clínico. El contenido clínico, las dosis, las calculadoras y las alertas se muestran en el idioma revisado (inglés). Verifique la terminología antes de fiarse de ella."
+  },
+  "noteLanguage": {
+    "label": "Idioma de salida de la nota",
+    "sameAsUi": "Igual que el idioma de la interfaz",
+    "help": "Es independiente del idioma de la interfaz, del idioma de los documentos importados y del país de ejercicio (Ajustes). Cambiarlo exige revisar de nuevo la nota.",
+    "names": {
+      "pt-PT": "Português (Portugal)",
+      "es-ES": "Español (España)",
+      "en": "English",
+      "zh": "中文"
+    }
   }
 }

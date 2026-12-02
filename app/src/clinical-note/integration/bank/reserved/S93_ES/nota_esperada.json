@@ -1,0 +1,72 @@
+{
+ "schema": "emergency.note-bank.expected/1",
+ "escenario": "S93",
+ "idioma": "es",
+ "titulo": "Fechas junto al analito",
+ "paciente": {},
+ "aviso": "DATOS 100 % SINTETICOS RESERVADOS. No es validacion clinica.",
+ "trampas": [],
+ "documentos": [
+  {
+   "id": "01_lab",
+   "file": "entrada/01_lab.txt",
+   "clase_esperada": "analitica",
+   "pertenece_al_paciente": true,
+   "escaneado": false
+  }
+ ],
+ "hechos_esperados": [
+  {
+   "cat": "lab",
+   "key": "hemoglobina",
+   "value": "9,1",
+   "unit": "g/dL",
+   "dt": "2026-11-02",
+   "status": null,
+   "src": "01_lab",
+   "critical": true
+  },
+  {
+   "cat": "lab",
+   "key": "potasio",
+   "value": "5,8",
+   "unit": "mmol/L",
+   "dt": "2026-11-15",
+   "status": null,
+   "src": "01_lab",
+   "critical": true
+  },
+  {
+   "cat": "lab",
+   "key": "inr",
+   "value": "3,1",
+   "unit": null,
+   "dt": "2026-11-28",
+   "status": null,
+   "src": "01_lab",
+   "critical": true
+  }
+ ],
+ "hechos_prohibidos": [
+  {
+   "cat": "lab",
+   "key": "hemoglobina",
+   "value": "2026",
+   "unit": null,
+   "dt": null,
+   "status": null,
+   "src": null,
+   "critical": false
+  },
+  {
+   "cat": "lab",
+   "key": "inr",
+   "value": "28",
+   "unit": null,
+   "dt": null,
+   "status": null,
+   "src": null,
+   "critical": false
+  }
+ ]
+}

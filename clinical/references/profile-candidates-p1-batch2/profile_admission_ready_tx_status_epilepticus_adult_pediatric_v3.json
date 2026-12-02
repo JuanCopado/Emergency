@@ -1,0 +1,390 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-12-01T00:55:00Z",
+  "pr_reference": "PR157 / PR162 / PR163 (Reemisión V12 — Encargo Claude Code 2026-12-01)",
+  "priority_batch": "P1_BATCH_2_SEPSIS_STROKE_STATUS_MENINGITIS",
+  "profile_id": "tx-status-epilepticus-adult-pediatric",
+  "profile_version": "v3",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_NEUROLOGY_OR_ICU_ONLY",
+  "display_name_es": "Estatus epiléptico convulsivo — adulto y pediatría",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 2 reemitido en v3 incorporando la aceptación del propietario sobre fenitoína sódica IV adulta (20 mg/kg, techo 2 g [2.000 mg], 16/11/2026) y alineando explícitamente sus estratos pediátricos con HSE 2025 (DEC-PED-SE-PROTOCOL-01). NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "mgkg-dose",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Cálculo determinista por peso confirmado (A07): adultos ESETT (`60 mg/kg` levetiracetam máx `4.500 mg`; `40 mg/kg` valproato máx `3.000 mg`; fosfenitoína US `20 mg PE/kg` máx `1.500 mg PE`; fenitoína sódica adulta `20 mg/kg` máx **`2 g` [`2.000 mg`]**); pediatría HSE 2025 (`40 mg/kg` levetiracetam máx `3 g`; `20 mg/kg` fenitoína máx `2 g`; `20 mg/kg` valproato máx `3 g`)."
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Ajuste renal de mantenimiento de levetiracetam (`CIMA 76285/75531`)"
+    },
+    {
+      "id": "qtc-fridericia",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Seguridad ECG/QTc (`CIMA 76285 §4.4` levetiracetam y fenitoína IV)"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Vigilancia fisiológica post-crisis en adultos"
+    },
+    {
+      "id": "pews",
+      "engine": "scripts/core_scores_block7.py",
+      "use": "Vigilancia fisiológica en pediatría"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "AES-2016-STATUS-EPILEPTICUS",
+      "citation": "Glauser T et al. Evidence-Based Guideline: Treatment of Convulsive Status Epilepticus in Children and Adults: Report of the Guideline Committee of the American Epilepsy Society. Epilepsy Curr. 2016;16(1):48-61.",
+      "doi": "10.5698/1535-7597-16.1.48"
+    },
+    {
+      "id": "ESETT-2019-NEJM",
+      "citation": "Kapur J et al. Randomized Trial of Three Anticonvulsant Medications for Status Epilepticus (ESETT). N Engl J Med. 2019;381(22):2103-2113.",
+      "doi": "10.1056/NEJMoa1905795"
+    },
+    {
+      "id": "ACEP-2024-SEIZURES",
+      "citation": "ACEP Clinical Policy on Seizures / Status Epilepticus (2024): equivalence of levetiracetam 60 mg/kg, valproate 40 mg/kg, and fosphenytoin 20 mg PE/kg as 2nd-line agents."
+    },
+    {
+      "id": "CIMA-65374-72016",
+      "product": "Midazolam Sala (`CIMA 65374`, 5 mg/5 mL & 15 mg/3 mL & 50 mg/10 mL) & Midazolam Accord (`CIMA 72016`, 5 mg/mL) ES — <15 kg diluir <= 1 mg/mL para IV; vigilancia depresión respiratoria",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/65374/FT_65374.html"
+    },
+    {
+      "id": "CIMA-76285-75531-81586",
+      "product": "Levetiracetam 100 mg/mL concentrado para perfusión ES (`CIMA 76285` Normon / `75531` Sandoz / `81586` Aurovitas — vial 500 mg/5 mL, 19 mg Na+/vial; diluir en >= 100 mL, perfusión 15 min; precaución QTc §4.4)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/76285/FichaTecnica_76285.html"
+    },
+    {
+      "id": "CIMA-60352-68033",
+      "product": "Depakine 400 mg (`CIMA 60352`) & Ácido Valproico Altan 400 mg (`CIMA 68033`) inyectable ES (`100 mg/mL` reconstituido, `55 mg Na+/vial` — CONTRAINDICADO embarazo/mujeres edad fértil salvo sin alternativa, hepatopatía, POLG/<2 años sospecha, ciclo urea, porfiria; aumenta niveles de propofol)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/60352/FichaTecnica_60352.html"
+    },
+    {
+      "id": "FDA-CEREBYX-FOSPHENYTOIN",
+      "product": "Cerebyx (fosphenytoin sodium injection, US FDA: `50 mg PE/mL` — ALWAYS prescribe in PE; SE loading `15–20 mg PE/kg` at `100–150 mg PE/min` adults / `2 mg PE/kg/min` pediatrics)",
+      "url": "https://www.drugs.com/pro/cerebyx.html"
+    },
+    {
+      "id": "HSE-2025-PEDIATRIC-STATUS-EPILEPTICUS",
+      "citation": "HSE Ireland Clinical Practice Guideline 2025: Paediatric Convulsive Status Epilepticus (protocolo canónico pediátrico aprobado en DEC-PED-SE-PROTOCOL-01: levetiracetam 40 mg/kg máx 3 g en 5 min a 50 mg/mL; fenitoína 20 mg/kg máx 2 g; valproato 20 mg/kg máx 3 g; glucosa 10 % 3 mL/kg si < 2,6 mmol/L).",
+      "url": "https://www.hse.ie/eng/about/who/cspd/ncps/paediatrics-neonatology/"
+    }
+  ],
+  "required_inputs": [
+    "seizure_duration_minutes (t1 >= 5 min define estatus convulsivo -> iniciar fase 1 sin demora)",
+    "weight_kg (OBLIGATORIO para cargas mg/kg y pediatría — A07)",
+    "capillary_glucose_mg_dl (OBLIGATORIO en los primeros 2 min: tratar hipoglucemia `< 60 mg/dL` + tiamina IV si alcoholismo/desnutrición)",
+    "pregnancy_or_postpartum_status (si eclampsia -> **MgSO4 4–6 g IV** es 1.ª línea; si gestación o mujer edad fértil -> **CONTRAINDICAR valproato**)",
+    "iv_access_available (sin vía IV -> **Midazolam IM** inmediato; nunca retrasar 1.ª dosis buscando vía)",
+    "hepatic_disease_polg_or_carbapenem_use (contraindicación de valproato; carbapenems hunden niveles de valproato)",
+    "cardiac_conduction_and_toxin_etiology (bloqueo AV/bradicardia o intoxicación por bloqueantes de canales de Na+/isoniazida -> evitar fenitoína; si isoniazida -> piridoxina IV)",
+    "airway_oxygenation_and_temperature (descartar meningitis/encefalitis febril o hiponatremia grave)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**FASE DE ESTABILIZACIÓN (0–5 min):** proteger vía aérea/posición lateral, O2 alto flujo, monitorización ECG/SpO2/PA, **glucemia capilar inmediata** (si `< 60 mg/dL` -> dextrosa IV + **tiamina `100–500 mg` IV** antes/con glucosa si alcoholismo/desnutrición), temperatura y descartar causas reversibles específicas (**eclampsia** -> `MgSO4 4–6 g IV`; **hiponatremia grave** -> NaCl hipertónico `3 %`; **intoxicación por isoniazida** -> piridoxina IV).",
+      "**REGLA CRÍTICA CONTRA LA INFRADOSIFICACIÓN:** el error prevenible más frecuente es administrar dosis subóptimas de benzodiacepina o demorar la 1.ª dosis intentando canalizar vía venosa (usar **Midazolam IM** de inmediato si no hay vía IV)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "se-phase-1-first-line-benzodiazepine",
+        "eligibility": "Crisis convulsiva `>= 5 minutos` (t1, Fase 1: 5–20 min — AES 2016 Nivel A)",
+        "medications": [
+          {
+            "drug": "midazolam_im_no_iv_access",
+            "condition": "Sin acceso venoso inmediato (1.ª elección extrahospitalaria/urgencias sin vía — ensayo RAMPART).",
+            "regimen": "**Midazolam IM (`CIMA 65374/72016`, `5 mg/mL`):** **`10 mg` IM** si peso **`> 40 kg`**; **`5 mg` IM** si `13–40 kg` (`0,2 mg/kg` máx `10 mg`). Alternativa pediátrica sin vía: midazolam bucal/intranasal o diazepam rectal."
+          },
+          {
+            "drug": "iv_benzodiazepine_with_iv_access",
+            "condition": "Con acceso IV disponible (repetible 1 vez tras 5 min si persiste la crisis; máximo 2 dosis completas).",
+            "regimen": "**EE. UU. / UK:** Lorazepam `0,1 mg/kg` IV (máx **`4 mg/dosis`**) O Diazepam `0,15–0,2 mg/kg` IV (máx **`10 mg/dosis`**). **ESPAÑA (`lorazepam IV` no comercializado rutinariamente en CIMA ES):** **Diazepam `0,15–0,2 mg/kg` IV** (máx `10 mg/dosis`, lento `<= 2–5 mg/min`) O **Midazolam IV** (`0,1–0,2 mg/kg` lento) O **Clonazepam `1 mg` IV** según protocolo hospitalario. Vigilar depresión respiratoria (`DUP-05`)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "se-phase-2-second-line-esett-agents",
+        "eligibility": "ADULTO — Estatus epiléptico establecido refractario a benzodiacepinas (Fase 2: 20–40 min — ESETT 2019 / ACEP 2024; para PEDIATRÍA aplicar exclusivamente el estrato separado `se-phase-2-pediatric-hse2025` aprobado en `DEC-PED-SE-PROTOCOL-01`).",
+        "medications": [
+          {
+            "drug": "levetiracetam_iv_load",
+            "regimen": "**Levetiracetam `60 mg/kg` IV** (techo máximo **`4.500 mg`**) diluido en `>= 100 mL` en perfusión durante **`10–15 minutos`** (`CIMA 76285/75531/81586`, `100 mg/mL`, `500 mg/5 mL`, `19 mg Na+/vial`). **Opción preferente en embarazo, hepatopatía, inestabilidad hemodinámica y polimedicación** (sin interacciones CYP relevantes; vigilar QTc §4.4 y ajuste renal solo en mantenimiento)."
+          },
+          {
+            "drug": "valproate_sodium_iv_load",
+            "regimen": "**Valproato sódico `40 mg/kg` IV** (techo máximo **`3.000 mg`**) en perfusión durante **`10 minutos`** (`Depakine CIMA 60352` / `Altan CIMA 68033` `400 mg/4 mL`, `55 mg Na+/vial`).",
+            "hard_contraindications_cima_60352": "**BLOQUEO DURO (`CIMA 60352/68033 §4.3`):** **PROHIBIDO en embarazo y mujeres en edad fértil** (salvo ausencia absoluta de alternativa), **hepatopatía aguda/crónica**, **trastornos mitocondriales POLG / niños `< 2 años` sospechosos**, **trastornos del ciclo de la urea**, **porfiria hepática** y **coadministración con carbapenems** (meropenem/ertapenem reducen drásticamente los niveles de valproato). Si se escala a propofol, recordar que valproato aumenta concentraciones de propofol (§4.5)."
+          },
+          {
+            "drug": "fosphenytoin_us_or_phenytoin_es_iv_load",
+            "regimen": "**ESPAÑA / UE — Fenitoína sódica IV (adulto, decisión aprobada del propietario 16/11/2026):** **Fenitoína sódica `20 mg/kg` IV** con techo máximo adulto de **`2 g` (`2.000 mg`)** (NO reducir al techo `1.500 mg PE` que corresponde exclusivamente a fosfenitoína), velocidad **`<= 50 mg/min`**, **diluir EXCLUSIVAMENTE en NaCl 0,9 %** (precipita en SG 5 %) bajo monitorización ECG/PA continua. **EE. UU. (`Cerebyx` `50 mg PE/mL`, fosfenitoína — NO comercializada en España):** **Fosfenitoína `20 mg PE/kg` IV** (techo **`1.500 mg PE`**; máx `150 mg PE/min` adultos — prescribir SIEMPRE en `mg PE`). Contraindicada en bradicardia sinusal, BAV 2.º–3.º grado o intoxicación por bloqueantes de canales de Na+."
+          }
+        ]
+      },
+      {
+        "stratum_id": "se-phase-3-refractory-icu",
+        "eligibility": "Estatus epiléptico refractario (persiste tras benzodiacepina + agente de 2.ª línea, `> 40 min`)",
+        "medications": [
+          {
+            "drug": "anesthetic_infusion_and_eeg_icu",
+            "regimen": "Intubación orotraqueal y traslado inmediato a **UCI** con perfusión anestésica continua (**midazolam**, **propofol** o **ketamina**) guiada por **EEG continuo** (o administración inmediata de un 2.º agente de fase 2 mientras se prepara la inducción)."
+          }
+        ]
+      },
+      {
+        "stratum_id": "se-phase-2-pediatric-hse2025",
+        "eligibility": "PEDIATRÍA (`< 18 años`) — Estatus epiléptico convulsivo establecido refractario a 2 dosis de benzodiacepina (~15 min) — protocolo canónico único **HSE 2025** (`DEC-PED-SE-PROTOCOL-01`, prohibido mezclar con ESETT/ERC)",
+        "medications": [
+          {
+            "drug": "pediatric_hse2025_glucose_and_second_line_sequence",
+            "regimen": "**Puerta de hipoglucemia HSE 2025:** si glucemia `< 2,6 mmol/L` -> **glucosa 10 % `3 mL/kg` IV** y recontrolar en `10 min`. **2.ª línea HSE 2025:** **Levetiracetam `40 mg/kg` IV** (máx. **`3 g`**) diluido a `50 mg/mL` en `5 min`; si persiste -> **Fenitoína `20 mg/kg` IV** (máx. **`2 g`**) en NaCl 0,9 % por vena de buen calibre con ECG continuo -> **Fenobarbital `20 mg/kg` IV** (máx. `1 g`) con preparación de vía aérea/UCIP. Alternativa especializada HSE 2025: **Valproato sódico `20 mg/kg` IV** (máx. **`3 g`**, prohibido `< 2 años`, POLG, hepatopatía, embarazo)."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "acceptance_guards": [
+      {
+        "id": "A07_WEIGHT_AGE_SEPARATION",
+        "resolution": "Exigir `weight_kg` real para `60 / 40 / 20 mg/kg` (nunca sustituir edad por peso)."
+      }
+    ],
+    "resolved_normalized_references": [
+      {
+        "id": "DUP-05-VERAPAMIL-BB-AND-MIDAZOLAM-OPIOID-SPLIT",
+        "resolution": "Vigilancia estrecha de depresión respiratoria y soporte de vía aérea con benzodiacepinas IV/IM."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-VALPROATE-PREGNANCY-POLG-LIVER-CARBAPENEM",
+        "resolution": "Contraindicación dura de valproato en embarazo/mujeres en edad fértil (salvo sin alternativa), hepatopatía, sospecha POLG (`< 2 años`), ciclo de urea y porfiria (`CIMA 60352/68033`); evitar con carbapenems."
+      },
+      {
+        "id": "ALR-PHENYTOIN-NS-ONLY-RATE-50MGMIN-AND-FOSPHENYTOIN-PE",
+        "resolution": "Fenitoína sódica IV adulta: techo máximo **`2 g` (`2.000 mg`)** (decisión aprobada del propietario 16/11/2026), SOLO en NaCl 0,9 % (precipita en SG 5 %), `<= 50 mg/min`, monitorización ECG/PA continua; Fosfenitoína US (`Cerebyx 50 mg PE/mL`): prescribir exclusivamente en `mg PE` con techo `1.500 mg PE`."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "ECG continuo, SpO2, capnografía, PA frecuente, temperatura, glucemia, Na+/Ca2+/Mg2+, gasometría y nivel de consciencia (descartar estatus no convulsivo si no recupera consciencia tras cesar movimientos)."
+    ],
+    "reassessment": [
+      "Evaluar cese de crisis a los 5 min tras benzodiacepina y a los 10–15 min tras carga de 2.ª línea; solicitar EEG urgente si persiste coma/obnubilación prolongada."
+    ],
+    "disposition": {
+      "primary_destination": "Ingreso hospitalario monitorizado (Neurología / Pediatría) o **UCI** si estatus refractario, intubación o etiología estructural/infecciosa aguda.",
+      "home_discharge": "CONTRAINDICADA desde urgencias tras un estatus epiléptico verdadero.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_NEUROLOGY_OR_ICU_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA tras estatus epiléptico convulsivo. Destino obligatorio: observación/ingreso hospitalario o UCI (A14).",
+    "structured_inpatient_handover_and_post_se_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: pauta antiepiléptica de mantenimiento conciliada y plan de medicación de rescate domiciliaria si procede.",
+      "cuidados_y_recomendaciones": "Transferencia con hora de inicio de crisis, dosis exactas acumuladas de benzodiacepina y fármaco de 2.ª línea, glucemia y estado respiratorio.",
+      "seguimiento": "Estudio etiológico (neuroimagen, EEG, niveles de fármacos antiepilépticos) y seguimiento por Neurología (con asesoramiento legal sobre conducción según país).",
+      "signos_de_alarma": "Recurrencia de crisis, depresión respiratoria, arritmia o falta de recuperación del nivel de consciencia.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante cualquier nueva crisis que dure más de 5 minutos o crisis repetidas sin recuperar la consciencia."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "SE-POS-01",
+      "type": "positive_no_iv_midazolam_im_then_levetiracetam",
+      "input": {
+        "weight_kg": 75,
+        "seizure_min": 7,
+        "iv_access": false,
+        "glucose_mg_dl": 110,
+        "pregnant": false
+      },
+      "expected": "Midazolam `10 mg` IM inmediato; si persiste tras vía IV -> Levetiracetam `60 mg/kg = 4.500 mg` IV en 10–15 min."
+    },
+    {
+      "case_id": "SE-POS-02",
+      "type": "positive_eclampsia_mgso4_first",
+      "input": {
+        "pregnant_weeks": 34,
+        "bp_mmhg": "176/114",
+        "active_seizure": true
+      },
+      "expected": "Eclampsia -> **MgSO4 4–6 g IV** como 1.ª línea (bloquea valproato por embarazo)."
+    },
+    {
+      "case_id": "SE-NEG-01",
+      "type": "negative_valproate_pregnant_woman",
+      "input": {
+        "jurisdiction": "ES",
+        "sex": "female",
+        "pregnant": true,
+        "proposed_drug": "valproate_iv"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-VALPROATE-PREGNANCY-POLG-LIVER-CARBAPENEM` (`CIMA 60352 §4.3`) -> usar **Levetiracetam** `60 mg/kg`."
+    },
+    {
+      "case_id": "SE-NEG-02",
+      "type": "negative_phenytoin_in_d5w",
+      "input": {
+        "jurisdiction": "ES",
+        "proposed_drug": "phenytoin_iv",
+        "diluent": "dextrose_5pct"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-PHENYTOIN-NS-ONLY-RATE-50MGMIN-AND-FOSPHENYTOIN-PE`: fenitoína precipita en SG 5 % (usar SOLO NaCl 0,9 %)."
+    },
+    {
+      "case_id": "SE-NEG-03",
+      "type": "negative_valproate_under_2y_polg",
+      "input": {
+        "age_years": 1,
+        "weight_kg": 10,
+        "suspected_mitochondrial": true,
+        "proposed_drug": "valproate_iv"
+      },
+      "expected": "BLOQUEO CRÍTICO `CIMA 60352 §4.3`: contraindicado en niños `< 2 años` con sospecha de trastorno POLG."
+    },
+    {
+      "case_id": "SE-BND-01",
+      "type": "boundary_levetiracetam_ceiling_4500mg",
+      "input": {
+        "weight_kg": 95,
+        "drug": "levetiracetam_iv"
+      },
+      "expected": "`60 × 95 = 5.700 mg` -> truncar al techo máximo ESETT **`4.500 mg`** en 10–15 min."
+    },
+    {
+      "case_id": "SE-INTL-01",
+      "type": "boundary_es_no_lorazepam_iv_no_fosphenytoin",
+      "input": {
+        "selected_jurisdiction": "ES",
+        "proposed_drug": "fosphenytoin_iv"
+      },
+      "expected": "En ES marca fosfenitoína y lorazepam IV como `NOT_MARKETED_IN_ES` (usa midazolam/diazepam + levetiracetam/valproato/fenitoína); no extrapola `Cerebyx` US."
+    },
+    {
+      "case_id": "SE-BND-PHENYTOIN-2G-01",
+      "type": "boundary_adult_sodium_phenytoin_ceiling_2000mg",
+      "inputs": {
+        "age_years": 52,
+        "weight_kg": 110,
+        "drug": "sodium_phenytoin_iv_adult",
+        "country": "ES"
+      },
+      "expected": "`20 mg/kg × 110 kg = 2.200 mg` -> truncar al techo aprobado de fenitoína sódica adulta **`2 g` (`2.000 mg`)** (diferenciado del techo en `mg PE` de fosfenitoína), en NaCl 0,9 % a `<= 50 mg/min` con ECG continuo."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDFs RCM directos en Infomed PT para midazolam IV, levetiracetam IV y valproato IV antes de vincular product_id comerciales PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Benzodiacepina de 1.ª línea y antiepiléptico de 2.ª línea en estatus epiléptico establecido",
+        "positions": {
+          "US_AES_2016_ESETT": "1.ª línea: midazolam IM, lorazepam IV o diazepam IV; 2.ª línea ESETT (Kapur et al., NEJM 2019, doi:10.1056/NEJMoa1905795): levetiracetam 60 mg/kg, fosfenitoína 20 mg PE/kg o valproato 40 mg/kg con eficacia equivalente (~47%).",
+          "UK_NICE_NG217_2022": "1.ª línea: midazolam bucal (comunidad) o lorazepam IV (hospital); 2.ª línea: levetiracetam, fenitoína o valproato (evitando valproato en edad fértil/POLG) (NICE NG217, 2022, https://www.nice.org.uk/guidance/ng217).",
+          "EU_EFNS_EAN": "Benzodiacepina IV/IM/bucal precoz (0–5 min) seguida de carga IV en 2.ª línea adaptada a disponibilidad nacional (en ES sin lorazepam IV ni fosfenitoína -> midazolam/diazepam + levetiracetam/valproato/fenitoína) (Meierkord et al., Eur J Neurol 2010, doi:10.1111/j.1468-1331.2009.02917.x)."
+        },
+        "evidence_based_resolution": "Mismo algoritmo temporal internacional con sustitución declarada en adaptador ES por indisponibilidad comercial de lorazepam IV y fosfenitoína."
+      },
+      {
+        "topic": "Separación estricta de techos adulto (fenitoína sódica 2 g vs fosfenitoína 1.500 mg PE) y protocolo pediátrico HSE 2025 (`DEC-PED-SE-PROTOCOL-01`)",
+        "positions": {
+          "EU_HSE_2025_PEDIATRIC_CANONICAL": "En pediatría rige exclusivamente HSE 2025 (`DEC-PED-SE-PROTOCOL-01`): levetiracetam `40 mg/kg` máx `3 g` (50 mg/mL en 5 min), fenitoína `20 mg/kg` máx `2 g`, valproato `20 mg/kg` máx `3 g`, glucosa 10 % `3 mL/kg` si `< 2,6 mmol/L`.",
+          "US_ESETT_2019_ADULT": "En adulto ESETT: levetiracetam `60 mg/kg` máx `4.500 mg`, valproato `40 mg/kg` máx `3.000 mg`, fosfenitoína `20 mg PE/kg` máx `1.500 mg PE`; para fenitoína sódica adulta rige el techo aprobado de **`2 g` (`2.000 mg`)** (16/11/2026)."
+        },
+        "evidence_based_resolution": "Se mantiene la separación explícita entre adulto (fenitoína sódica techo `2 g` / fosfenitoína `1.500 mg PE`) y pediatría (protocolo único HSE 2025) sin mezclar dosis."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar AES 2016 / ACEP 2024 (US) y NICE NG217 (UK); disponibilidad de lorazepam IV y fosfenitoína (`PE`) se rige por el país seleccionado."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_CONTRACT_WITH_LOCALIZED_UNAVAILABILITY",
+      "verified_products": [
+        "Midazolam Sala (`CIMA 65374`, `5 mg/5 mL` & `5 mg/mL`) & Midazolam Accord (`CIMA 72016`, `5 mg/mL`: `< 15 kg` diluir `<= 1 mg/mL` IV)",
+        "Levetiracetam `100 mg/mL` concentrado (`CIMA 76285` Normon / `75531` Sandoz / `81586` Aurovitas: `500 mg/5 mL`, `19 mg Na+`, diluir `>= 100 mL`, 15 min, precaución QTc §4.4)",
+        "Depakine `400 mg` (`CIMA 60352`) & Ácido Valproico Altan `400 mg` (`CIMA 68033`, `55 mg Na+`, contraindicaciones §4.3)"
+      ],
+      "localized_unavailability_restrictions": {
+        "lorazepam_iv_es": {
+          "status": "NOT_MARKETED_IN_ES",
+          "local_preparation_contract": null,
+          "rationale_es": "Sin especialidad comercial rutinaria de lorazepam IV en CIMA ES; usar Midazolam IM/IV o Diazepam IV."
+        },
+        "fosphenytoin_iv_es": {
+          "status": "NOT_MARKETED_IN_ES",
+          "local_preparation_contract": null,
+          "rationale_es": "Fosfenitoína no comercializada en España; usar Levetiracetam, Valproato (si no contraindicado) o Fenitoína IV en NaCl 0,9 % `<= 50 mg/min`."
+        }
+      },
+      "extrapolation_guard": "No extrapolar disponibilidad US de `Cerebyx` (fosfenitoína) ni lorazepam IV a CIMA ES."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_ASM_IV_GUARD",
+      "verified_products": [],
+      "unverified_national_product_ids": "Midazolam IV, diazepam IV, levetiracetam IV y valproato IV en PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel de product_id comercial PT; las guardas universales ESETT y contraindicaciones de valproato permanecen activas).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`65374`, `76285`, `60352`) ni `Cerebyx` US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / AES 2016 / ESETT 2019)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Midazolam Injection `5 mg/mL` (IM `10 mg` >40 kg / `5 mg` 13–40 kg) & Lorazepam Injection `2 mg/mL` (`0.1 mg/kg` max `4 mg` IV)",
+        "Levetiracetam Injection `100 mg/mL` (*Keppra* IV reference: `60 mg/kg` max `4,500 mg`)",
+        "Valproate Sodium Injection `100 mg/mL` (*Depacon* reference: `40 mg/kg` max `3,000 mg`; boxed warnings hepatotoxicity/teratogenicity/pancreatitis)",
+        "Cerebyx (fosphenytoin sodium `50 mg PE/mL`: `20 mg PE/kg` max `1,500 mg PE` at `<= 150 mg PE/min`)"
+      ],
+      "extrapolation_guard": "No extrapolar `Cerebyx` ni lorazepam IV US a España."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE NG217 — consulta de referencia)",
+      "notes": "Lorazepam IV o midazolam bucal 1.ª línea; levetiracetam, fenitoína o valproato 2.ª línea."
+    }
+  },
+  "runtime_allowed": false,
+  "owner_decisions_incorporated_locked": [
+    "Owner acceptance 2026-11-16 (`status-epilepticus`: adult sodium phenytoin IV 20 mg/kg, max 2 g [2.000 mg])",
+    "DEC-PED-SE-PROTOCOL-01 (SÍ, HSE 2025 para estratos pediátricos — owner-decisions-2026-11-30-pediatric-protocol.json)"
+  ],
+  "v12_reemission_audit": {
+    "reemitted_utc": "2026-12-01T00:55:00Z",
+    "owner_decisions_applied": [
+      "Owner-2026-11-16-Phenytoin-2g",
+      "DEC-PED-SE-PROTOCOL-01"
+    ],
+    "changes": [
+      "[Owner 2026-11-16 / PHENYTOIN_ADULT_CEILING_BELOW_OWNER_APPROVED_2G] Techo de carga de fenitoína sódica IV adulta alineado a 2 g (2.000 mg), diferenciado explícitamente de fosfenitoína (1.500 mg PE).",
+      "[DEC-PED-SE-PROTOCOL-01] Añadido estrato pediátrico separado alineado con HSE 2025 (levetiracetam 40 mg/kg máx 3 g en 5 min a 50 mg/mL, fenitoína 20 mg/kg máx 2 g, valproato 20 mg/kg máx 3 g, glucosa 10 % 3 mL/kg si < 2,6 mmol/L) y caso límite SE-BND-PHENYTOIN-2G-01."
+    ],
+    "repository_modified_by_gemini": false,
+    "approved_prior_decisions_preserved": true
+  }
+}

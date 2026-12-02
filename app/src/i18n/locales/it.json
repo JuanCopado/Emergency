@@ -9,7 +9,8 @@
     "settings": "Impostazioni",
     "about": "Informazioni",
     "clinicalNote": "Nota clinica",
-    "clinical": "Clinica"
+    "clinical": "Clinica",
+    "more": "Altro"
   },
   "a11y": {
     "skip": "Vai al contenuto principale",
@@ -32,7 +33,10 @@
     "placeholder": "Cerca un farmaco (es. noradrenalina, propofol)…",
     "submit": "Cerca",
     "hint": "Inserisci il nome di un farmaco e seleziona Cerca. Premi Esc per cancellare.",
-    "clear": "Cancella ricerca"
+    "clear": "Cancella ricerca",
+    "tools": "Cerca strumenti e farmaci",
+    "toolsPlaceholder": "Infusione, nota clinica, punteggio, procedura…",
+    "close": "Chiudi"
   },
   "home": {
     "eyebrow": "Progetto internazionale · riferimento clinico e strumenti",
@@ -109,5 +113,58 @@
   },
   "footer": {
     "content": "contenuto {{version}}"
+  },
+  "draft": {
+    "short": "Bozza · validazione clinica in sospeso",
+    "more": "Leggi l'avviso legale"
+  },
+  "calc": {
+    "plaus": {
+      "title": "Plausibilità clinica (distinta dal risultato matematico)",
+      "math": "Il risultato matematico è corretto per i dati inseriti. Questo controllo di plausibilità rileva solo possibili errori di inserimento (virgola decimale, unità, concentrazione, peso); non è un limite terapeutico, né una garanzia di sicurezza, né un’autorizzazione alla somministrazione.",
+      "highWarn": "La dose è {{ratio}} volte il riferimento documentato più alto ({{reference}} {{unit}}, {{basis}}). Possibile errore di ordine di grandezza, unità, concentrazione, peso o virgola decimale: verificare prima di somministrare.",
+      "highStrong": "La dose è {{ratio}} volte il riferimento documentato più alto ({{reference}} {{unit}}, {{basis}}). Errore di ordine di grandezza molto probabile (virgola decimale, unità, concentrazione o peso): non somministrare senza verifica.",
+      "lowWarn": "La dose è {{ratio}} volte il riferimento documentato più basso ({{reference}} {{unit}}). Possibile errore di ordine di grandezza per difetto (virgola decimale o unità).",
+      "lowStrong": "La dose è solo {{ratio}} volte il riferimento documentato più basso ({{reference}} {{unit}}). Errore di ordine di grandezza per difetto molto probabile.",
+      "basis": {
+        "max": "massimo indicato",
+        "range": "limite superiore dell’intervallo",
+        "start": "limite superiore della dose iniziale; non è un massimo"
+      },
+      "noReference": "Per questo farmaco il catalogo non contiene limiti clinici numerici verificabili: viene mostrato solo il risultato matematico, senza controllo di plausibilità.",
+      "noMaximum": "Per questo farmaco il catalogo non documenta un massimo assoluto. Riferimento documentato: {{text}}",
+      "concentration": "La concentrazione personalizzata è {{ratio}} volte la preparazione documentata più vicina ({{reference}} {{unit}}). Controllare quantità, unità e volume finale.",
+      "ok": "Nessun avviso di ordine di grandezza rispetto ai riferimenti documentati. Ciò non conferma che la dose sia appropriata e non è un’autorizzazione alla somministrazione.",
+      "thresholds": "Euristica approvata per individuare errori di inserimento: avviso a {{warn}}× e allerta rafforzata a {{strong}}× il riferimento documentato più alto; {{lowWarn}}× e {{lowStrong}}× il più basso; concentrazione personalizzata {{conc}}× sopra o sotto la preparazione documentata più vicina.",
+      "unitFallback": "L’unità di dose selezionata ({{selected}}) non è compatibile con la concentrazione; viene mostrata al suo posto l’unità di riferimento {{effective}}. Controllare l’unità o la preparazione.",
+      "unitFamily": "L’unità di concentrazione ({{concentrationUnit}}) appartiene a una famiglia diversa dall’unità di dose di questo farmaco ({{doseUnit}}). Non viene eseguita alcuna conversione: controllare la preparazione.",
+      "titrationEnd": "Estremo della tabella di titolazione ({{value}} {{unit}}):",
+      "bolusHighWarn": "La dose di carico è {{ratio}} volte la dose di carico documentata più alta per questo farmaco ({{reference}} {{unit}}). Possibile errore di ordine di grandezza o di unità: verificare prima di somministrare.",
+      "bolusHighStrong": "La dose di carico è {{ratio}} volte la dose di carico documentata più alta per questo farmaco ({{reference}} {{unit}}). Errore di ordine di grandezza molto probabile: non somministrare senza verifica.",
+      "bolusLowWarn": "La dose di carico è {{ratio}} volte la dose di carico documentata più bassa per questo farmaco ({{reference}} {{unit}}). Possibile errore di ordine di grandezza per difetto.",
+      "bolusLowStrong": "La dose di carico è solo {{ratio}} volte la dose di carico documentata più bassa per questo farmaco ({{reference}} {{unit}}). Errore di ordine di grandezza per difetto molto probabile."
+    },
+    "errors": {
+      "reason": {
+        "comma": "Usare il punto come separatore decimale (per esempio 0.5), non la virgola.",
+        "letters": "Inserire solo il numero; l’unità è già indicata.",
+        "negative": "Il valore non può essere negativo.",
+        "zero": "Il valore deve essere maggiore di 0.",
+        "format": "Formato errato: solo cifre e un punto decimale."
+      },
+      "weight": "Inserire un peso tra 1 e 180 kg, estremi inclusi.",
+      "dose": "Inserire un numero positivo.",
+      "rate": "Inserire una velocità positiva.",
+      "concentration": "Quantità e volume devono essere positivi."
+    },
+    "warn": {
+      "aboveMax": "Sopra il massimo indicato ({{value}} {{unit}}).",
+      "aboveRange": "Sopra l’intervallo di riferimento (limite superiore {{value}} {{unit}}).",
+      "belowRange": "Sotto l’intervallo o la dose iniziale di riferimento (limite inferiore {{value}} {{unit}})."
+    }
+  },
+  "bolus": {
+    "check": "Controllare una dose di carico ({{unit}})",
+    "checkHint": "Facoltativo: inserire una dose di carico per confrontarla solo con l’intervallo di carico documentato di questo farmaco."
   }
 }

@@ -8,6 +8,10 @@ import unittest
 from unittest import mock
 import zipfile
 
+from locked_runtime_guard import require_locked_crypto
+
+require_locked_crypto()
+
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 import auth_release as auth

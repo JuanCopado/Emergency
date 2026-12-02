@@ -9,7 +9,8 @@
     "settings": "设置",
     "about": "关于",
     "clinicalNote": "临床记录",
-    "clinical": "临床"
+    "clinical": "临床",
+    "more": "更多"
   },
   "a11y": {
     "skip": "跳到主要内容",
@@ -34,14 +35,21 @@
     "pill": "草稿",
     "title": "草稿内容——尚未经过临床验证",
     "body": "内容转录自 v1.35 参考模块，尚待人工临床审核。请与本地方案、药房标准浓度及产品说明书核对。以临床判断为准。",
-    "more": "阅读免责声明"
+    "more": "阅读免责声明",
+    "short": "草稿 · 待临床验证"
   },
   "search": {
     "label": "搜索药物",
     "placeholder": "搜索药物（如去甲肾上腺素、丙泊酚）…",
     "submit": "搜索",
     "hint": "输入药物名称后选择“搜索”。按 Escape 清空。",
-    "clear": "清空搜索"
+    "clear": "清空搜索",
+    "tools": "搜索工具和药物",
+    "toolsPlaceholder": "输液、临床记录、评分、操作…",
+    "close": "关闭",
+    "toolsEmpty": "未找到结果。请尝试其他名称。",
+    "toolsAcuteHint": "不是持续输注的药物（例如胺碘酮）？打开急性药理学。",
+    "toolsStatus": "结果：{{count}}"
   },
   "home": {
     "eyebrow": "国际项目 · 临床参考与工具",
@@ -69,7 +77,9 @@
     "referenceCount_other": "{{count}} 份指南",
     "openReferences": "查看指南",
     "allReferenceGuides": "查看全部指南",
-    "corticosteroids": "糖皮质激素 · 成人与儿童"
+    "corticosteroids": "糖皮质激素 · 成人与儿童",
+    "tasksTitle": "诊疗任务",
+    "tasksHint": "选择您现在要做的事。"
   },
   "groups": {
     "vasoactive": {
@@ -175,7 +185,9 @@
     "noRate": "推注以剂量、体积和时间显示——绝不换算为 mL/h。",
     "dose": "剂量",
     "volume": "体积",
-    "time": "时间"
+    "time": "时间",
+    "check": "核对负荷剂量（{{unit}}）",
+    "checkHint": "可选：输入负荷剂量，仅与该药物已记载的负荷范围比较。"
   },
   "calc": {
     "title": "输注计算器",
@@ -190,6 +202,7 @@
     "weight": "患者体重",
     "weightRequired": "按体重给药时必填。未填写时仅显示公式。",
     "weightNotNeeded": "此固定剂量单位无需体重。",
+    "weightFromEpisode": "取自当前就诊记录；请与本患者核对。",
     "direction": "计算方式",
     "forward": "剂量 → mL/h",
     "reverse": "mL/h → 剂量",
@@ -221,11 +234,43 @@
       "aboveRange": "高于参考范围（上限 {{value}} {{unit}}）。",
       "belowRange": "低于参考范围/起始剂量（下限 {{value}} {{unit}}）。"
     },
+    "plaus": {
+      "title": "临床合理性（与数学计算结果分开）",
+      "math": "对所输入的数据，数学结果是正确的。此合理性检查仅用于发现可能的输入错误（小数点、单位、浓度、体重）；它不是治疗限值，不是安全保证，也不是给药授权。",
+      "highWarn": "剂量为已记载最高参考值（{{reference}} {{unit}}，{{basis}}）的 {{ratio}} 倍。可能存在数量级、单位、浓度、体重或小数点错误：给药前请核对。",
+      "highStrong": "剂量为已记载最高参考值（{{reference}} {{unit}}，{{basis}}）的 {{ratio}} 倍。极可能为数量级错误（小数点、单位、浓度或体重）：未核对前请勿给药。",
+      "lowWarn": "剂量为已记载最低参考值（{{reference}} {{unit}}）的 {{ratio}} 倍。可能存在偏小的数量级错误（小数点或单位）。",
+      "lowStrong": "剂量仅为已记载最低参考值（{{reference}} {{unit}}）的 {{ratio}} 倍。极可能存在偏小的数量级错误。",
+      "basis": {
+        "max": "注明的最大剂量",
+        "range": "范围上限",
+        "start": "起始剂量上限；并非最大剂量"
+      },
+      "noReference": "目录中没有该药物可核实的数值型临床限值：仅显示数学结果，不做合理性检查。",
+      "concentration": "自定义浓度为最接近的已记载配制浓度（{{reference}} {{unit}}）的 {{ratio}} 倍。请核对药量、单位和最终体积。",
+      "thresholds": "已批准的输入错误筛查启发式规则：达到已记载最高参考值的 {{warn}}× 提示，{{strong}}× 强烈警示；达到最低参考值的 {{lowWarn}}× 与 {{lowStrong}}× 提示；自定义浓度比最接近的已记载配制浓度高或低 {{conc}}×。",
+      "noMaximum": "目录中没有记载该药物的绝对最大剂量。已记载的参考：{{text}}",
+      "ok": "与已记载的参考值相比没有数量级警示。这并不能确认剂量合适，也不是给药授权。",
+      "unitFallback": "所选剂量单位（{{selected}}）与浓度不匹配；已改为显示参考单位 {{effective}}。请核对单位或配制。",
+      "unitFamily": "浓度单位（{{concentrationUnit}}）与该药物的剂量单位（{{doseUnit}}）属于不同类别。不会进行任何换算：请核对配制。",
+      "titrationEnd": "滴定表端点（{{value}} {{unit}}）：",
+      "bolusHighWarn": "负荷剂量为该药物已记载最高负荷剂量（{{reference}} {{unit}}）的 {{ratio}} 倍。可能存在数量级或单位错误：给药前请核对。",
+      "bolusHighStrong": "负荷剂量为该药物已记载最高负荷剂量（{{reference}} {{unit}}）的 {{ratio}} 倍。极可能为数量级错误：未核对前请勿给药。",
+      "bolusLowWarn": "负荷剂量为该药物已记载最低负荷剂量（{{reference}} {{unit}}）的 {{ratio}} 倍。可能存在偏小的数量级错误。",
+      "bolusLowStrong": "负荷剂量仅为该药物已记载最低负荷剂量（{{reference}} {{unit}}）的 {{ratio}} 倍。极可能存在偏小的数量级错误。"
+    },
     "errors": {
       "weight": "请输入 1 至 180 kg 之间的体重（包括两个端点）。",
       "dose": "请输入正数。",
       "rate": "请输入正的泵速。",
-      "concentration": "药量和体积必须为正数。"
+      "concentration": "药量和体积必须为正数。",
+      "reason": {
+        "comma": "小数点请使用英文句点（例如 0.5），不要使用逗号。",
+        "letters": "只输入数字；单位已显示。",
+        "negative": "数值不能为负。",
+        "zero": "数值必须大于 0。",
+        "format": "格式无效：只能输入数字和一个小数点。"
+      }
     }
   },
   "titration": {
@@ -433,7 +478,8 @@
   "noteDraft": {
     "new": "新建记录",
     "discardConfirm": "是否丢弃本次就诊的草稿并开始空白记录？此操作无法撤销。",
-    "memoryOnly": "导航时草稿仅保留在当前标签页的内存中。关闭或刷新前请先导出；“新建记录”会清除本次就诊。"
+    "memoryOnly": "导航时草稿仅保留在当前标签页的内存中。关闭或刷新前请先导出；“新建记录”会清除本次就诊。",
+    "detailsTitle": "就诊详情与提示"
   },
   "buildIdentity": {
     "label": "构建版本",
@@ -443,5 +489,16 @@
   "languageStatus": {
     "title": "界面翻译为草稿",
     "body": "界面为机器翻译，尚未经临床医生审核。临床内容、剂量、计算器和警示仍以已审核的语言（英文）显示。依赖前请核对术语。"
+  },
+  "noteLanguage": {
+    "label": "病历输出语言",
+    "sameAsUi": "与界面语言相同",
+    "help": "它独立于界面语言、导入文档的语言和执业国家（设置）。更改后需要重新核对病历。",
+    "names": {
+      "pt-PT": "Português (Portugal)",
+      "es-ES": "Español (España)",
+      "en": "English",
+      "zh": "中文"
+    }
   }
 }

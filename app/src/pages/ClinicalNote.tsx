@@ -5,8 +5,12 @@ import { r51PrototypeEnabled } from '../clinical-note/r51Prototype';
 import { hasLocalIdentifierLabel } from '../clinical-note/privacy';
 import { parseFiniteDecimal, formatCanonicalNumber } from '../lib/format';
 import { useFormat } from '../lib/useFormat';
+import MedicationReviewCard from '../clinical-note/MedicationReviewCard';
 import TherapeuticPlanPanel from '../clinical-note/TherapeuticPlanPanel';
 import GuidelineLifecycle from '../clinical-note/GuidelineLifecycle';
+import { ReassessmentPanel } from '../clinical-note/ReassessmentPanel';
+import { reassessmentLabels, useReassessmentCopy } from '../clinical-note/reassessmentCopy';
+import { formatReassessmentLine } from '../clinical-note/reassessment';
 import { clearCaseHandoff, forgetCalculation, peekCaseHandoff, recallCalculations } from '../lib/caseMemory';
 import { fastCalculationLine, fastFlowParameters } from '../clinical-note/fastCalculationFacts';
 import FastCalculationsPanel from '../clinical-note/FastCalculationsPanel';
@@ -16,6 +20,7 @@ import TestsCalculationPanel, { type TestsCalcState } from '../clinical-note/Tes
 import { testsFlowParameters } from '../clinical-note/testsFlowFacts';
 import { applyFlowProposal, applyReviewedTestNote, flowRequestSnapshot, isCurrentFlowResponse, noteRequestSnapshot } from '../clinical-note/therapeuticFlow';
 import FreeTextWorkspace from '../clinical-note/FreeTextWorkspace';
+import IntegrationPanel from '../clinical-note/IntegrationPanel';
 import { useTextWorkspaceCopy } from '../clinical-note/textWorkspaceCopy';
 import type { NoteField } from '../clinical-note/textStructuring';
 import { useTherapyCopy } from '../clinical-note/therapyCopy';
@@ -107,6 +112,18 @@ const emptyReports=():ClinicalNotePayload['complementary_tests']=>({
   laboratory:[],blood_gas:[],ecg:[],imaging:[],microbiology:[],other:[],
 });
 const lines=(value:string)=>value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+// A line of bare drug/substance names ("enalapril, metformina.") is several entries; any line with a digit, dose or
+// free wording stays as written, so no dose or schedule is ever split.
+const listLines=(value:string)=>lines(value).flatMap(line=>{
+  const bare=line.replace(/[.;]+$/,'');
+  const parts=bare.split(/\s*[,;]\s*/).filter(Boolean);
+  return parts.length>1&&parts.every(part=>/^[\p{L}][\p{L}\- /+]*$/u.test(part))?parts:[line];
+});
+// "penicilina (rash)": the substance and the written reaction are separate fields; nothing is inferred.
+const allergyEntry=(text:string)=>{
+  const match=/^(.+?)\s*\(([^()]+)\)\s*\.?$/.exec(text);
+  return match?{substance:match[1]!.trim(),reaction:match[2]!.trim()}:{substance:text,reaction:null};
+};
 const numberOrNull=(value:string)=>{
   if(!value.trim()) return null;
   return parseFiniteDecimal(value);
@@ -127,7 +144,9 @@ function ClinicalNoteEditor(){
   const f = useFormat();
   const therapyCopy = useTherapyCopy();
   const location = useLocation();
-  const noteLanguage = noteLanguages[i18n.resolvedLanguage as LangCode] ?? 'en';
+  const [outputLanguage,setOutputLanguage]=useNoteDraftField('outputLanguage');
+ // Output language of the note is its own choice; by default it follows the interface language.
+ const noteLanguage = outputLanguage!=='ui' ? outputLanguage : (noteLanguages[i18n.resolvedLanguage as LangCode] ?? 'en');
  const [tab,setTab]=useNoteDraftField('tab');
  const treatmentEntry = useRef<string|null>(null);
  useEffect(()=>{
@@ -167,6 +186,8 @@ function ClinicalNoteEditor(){
  const [vitalDraft,setVitalDraft]=useNoteDraftField('vitalDraft');
  const [vitalSets,setVitalSets]=useNoteDraftField('vitalSets');
  const [timeline,setTimeline]=useNoteDraftField('timeline');
+ const [reassessments]=useNoteDraftField('reassessments');
+ const reassessmentCopy=useReassessmentCopy();
  const [reports,setReports]=useNoteDraftField('reports');
  const [assessment,setAssessment]=useNoteDraftField('assessment');
  const [assessmentLanguage,setAssessmentLanguage]=useNoteDraftField('assessmentLanguage');
@@ -255,6 +276,8 @@ function ClinicalNoteEditor(){
    if (!reviewFocus || tab!=='mcdt') return;
    const target=reviewFocus.id==='error' ? errorElement.current : reviewElements.current.get(reviewFocus.id);
    target?.focus();
+   // The message can be far above the button that caused it: bring it into view.
+   if(typeof target?.scrollIntoView==='function') target.scrollIntoView({block:'center'});
    setReviewFocus(null);
  },[reviewFocus,tab]);
  const encounter=draftSession.draft.encounter;
@@ -304,8 +327,26 @@ function ClinicalNoteEditor(){
    changed.forEach(field=>setters[field](next[field]));
    if(changed.length) touch();
  }
+ // Analytical lines typed by the clinician in the free text: appended once as a clinician-entered laboratory report.
+ function applyFreeTextTests(bodies:string[]):number{
+   const existing=new Set(reports.laboratory.filter(r=>r.source_reference==='texto-libre').map(r=>(r.official_report||'').trim()));
+   const fresh=bodies.filter((body,i)=>!existing.has(body)&&bodies.indexOf(body)===i);
+   if(!fresh.length) return 0;
+   const items:ReportItem[]=fresh.map(body=>({kind:'laboratory_report',time_label:null,provenance:'clinician_entry',source_reference:'texto-libre',
+     official_report:body,ai_interpretation:null,findings:null,impression:null,limitations:[],privacy_checked:true,burned_in_identifiers_checked:true,routed_modules:[]}));
+   setReports(current=>({...current,laboratory:[...current.laboratory,...items]}));
+   touch();
+   return items.length;
+ }
  // Discharge documents are written after the plan: they need a new note review but do not change the clinical case.
  function touchDischarge(){setClinicianReviewed(false);}
+ // The integrated report only fills an EMPTY professional report: an existing one is never overwritten.
+ function useIntegratedReport(text:string):'added'|'exists'{
+   if(discharge.report.trim()) return 'exists';
+   setDischarge(current=>({...current,report:text}));
+   touchDischarge();
+   return 'added';
+ }
  function touch(){
    noteRevision.current+=1;
    // The previous request is obsolete; allow analysis of the edited note.
@@ -337,8 +378,8 @@ function ClinicalNoteEditor(){
      encounter:{encounter_id:encounter,age:{years:ageUnit==='years'?years:null,months:ageUnit==='months'?years:null},sex,origin:origin||null,transfer_status:null,functional_status:null,cognitive_status:null,living_context:null},
      history:{
        chief_complaint:chief||null,present_illness:hpi||null,past_medical_history:lines(pmh),past_surgical_history:[],
-       chronic_medications:lines(meds).map(name=>({name,dose:null,schedule:null,source:'clinician_entry'})),
-       medication_discrepancies:[],allergies:lines(allergies).map(substance=>({substance,class:null,reaction:null,severity:null,confirmed:null})),
+       chronic_medications:listLines(meds).map(name=>({name,dose:null,schedule:null,source:'clinician_entry'})),
+       medication_discrepancies:[],allergies:listLines(allergies).map(allergyEntry).map(({substance,reaction})=>({substance,class:null,reaction,severity:null,confirmed:null})),
        social_history:null,baseline_status:null,source_reliability:null,
      },
      timeline,
@@ -765,7 +806,7 @@ function ClinicalNoteEditor(){
  }
 
  const content=<>
-   {tab==='text'&&<FreeTextWorkspace current={{chief,hpi,pmh,meds,allergies,exam,problems,plan}} onApply={applyWorkspace} onGoExport={()=>setTab('export')} hasIdentifier={hasLocalIdentifierLabel}/>}
+   {tab==='text'&&<div className="space-y-4"><FreeTextWorkspace current={{chief,hpi,pmh,meds,allergies,exam,problems,plan}} onApply={applyWorkspace} onApplyTests={applyFreeTextTests} onGoExport={()=>setTab('export')} hasIdentifier={hasLocalIdentifierLabel}/><IntegrationPanel current={{chief,hpi,pmh,meds,allergies,exam,problems,plan}} onApply={applyWorkspace} onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/></div>}
    {tab==='history'&&<section className={card}><h2 className="text-lg font-bold">{ui("História clínica")}</h2><div className="mt-4 grid gap-4">
     <label><span className="label">{ui("Motivo de consulta")}</span><textarea className="input min-h-20" value={chief} onChange={e=>{setChief(e.target.value);touch()}}/></label>
     <label><span className="label">{ui("História da doença atual")}</span><textarea className="input min-h-32" value={hpi} onChange={e=>{setHpi(e.target.value);touch()}}/></label>
@@ -856,6 +897,8 @@ function ClinicalNoteEditor(){
    </section>}
 
    {tab==='plan'&&<section className="space-y-4">
+    <MedicationReviewCard allergies={allergies} meds={meds} plan={plan}/>
+    {!flowQuery.trim()&&problems.trim()!==''&&<div className={card} data-testid="diagnosis-to-treatment"><p className="text-sm text-muted">{ui('Los problemas activos que escribió están disponibles para el tratamiento. Se copian solo si usted lo indica y puede editarlos.')}</p><button type="button" className="btn-ghost mt-2 min-h-[44px]" onClick={()=>{setFlowQuery((problems.trim().split(/\r?\n/)[0]??'').slice(0,400));touch();}}>{ui('Usar el primer problema activo como consulta de tratamiento')}</button></div>}
     <TherapeuticPlanPanel
       flow={{testsFacts:testsResult&&testsResultCurrent?[`${testsResult.calculator}: ${testsResult.value} ${testsResult.unit}`]:[],query:flowQuery,onQuery:setFlowQuery,coexisting:flowCoexisting,onCoexisting:setFlowCoexisting,canRun:flowCanRun,busy:therapyBusy!==null,onRun:()=>void runFlow(flowQuery),
         diagnosisStatus:flowDiagnosisStatus,onDiagnosisStatus:status=>{setFlowDiagnosisStatus(status);touch();},
@@ -869,7 +912,7 @@ function ClinicalNoteEditor(){
       selection={therapySelection} catalog={therapyCatalog} catalogError={therapyCatalogError}
       onSelection={changeTherapySelection} weight={therapyWeight} weightInvalid={therapyWeightInvalid}
       onWeight={value=>{setTherapyWeight(value);touch();}} allergiesReviewed={therapyAllergiesReviewed}
-      onAllergiesReviewed={checked=>{setTherapyAllergiesReviewed(checked);touch();}}
+      onAllergiesReviewed={checked=>{setTherapyAllergiesReviewed(checked);touch();}} recordedAllergies={allergies}
       privacyReviewed={privacyAck} onPrivacyReviewed={changePrivacy}
       canSuggest={canSuggestTherapy&&Boolean(therapySelection.label.trim())} busy={therapyBusy} onSuggest={()=>void requestTherapy()}
       plan={therapeuticPlan} reviewValid={therapyReviewValid} needsRegeneration={Boolean(therapeuticPlan&&!therapyCaseCurrent)}
@@ -878,6 +921,7 @@ function ClinicalNoteEditor(){
       canValidate={canValidateTherapy} onValidate={()=>void validateTherapy()}
       previousPlan={plan} includePrevious={therapyIncludePrevious} onIncludePrevious={setTherapyIncludePrevious}/>
     <GuidelineLifecycle/>
+    <ReassessmentPanel onChange={touchDischarge}/>
     {!therapeuticPlan&&<div className={card}><h2 className="text-lg font-bold">{ui("Plano médico")}</h2><textarea className="input mt-4 min-h-40" aria-label={ui("Plano médico")} value={plan} onChange={e=>{setPlan(e.target.value);touch()}} placeholder={ui("Plano introduzido/revisto pelo médico")}/></div>}
     <div className={card}><h2 className="font-bold">{ui("Pruebas sugeridas")}</h2>{assessment?.suggested_tests.length?<ul className="mt-3 space-y-2 text-sm">{assessment.suggested_tests.map((x,i)=><li key={i} className="rounded-xl border border-border p-3">{x.action}</li>)}</ul>:<p className="mt-2 text-sm text-muted">{ui("Sem sugestões executadas.")}</p>}</div>
     {!therapeuticPlan&&<div className={card}><h2 className="font-bold">{ui("Tratamento sugerido")}</h2>{medicationGate&&<div className={`mt-3 rounded-xl border p-3 text-sm ${medicationGate.actionable?'border-ok text-ok':'border-warn bg-warn-bg text-warn'}`}>{medicationGate.message}</div>}{assessment?.treatment_suggestions.length?<ul className="mt-3 space-y-2 text-sm">{assessment.treatment_suggestions.map((x,i)=><li key={i} className="rounded-xl border border-border p-3"><strong>{x.priority||'routine'}</strong> · {x.action}</li>)}</ul>:<p className="mt-2 text-sm text-muted">{ui("Sem tratamento gerado.")}</p>}</div>}
@@ -894,7 +938,7 @@ function ClinicalNoteEditor(){
       ['report','Informe de alta'],['instructions','Instrucciones para el paciente'],
       ['treatment','Tratamiento al alta'],['followUp','Seguimiento'],['warningSigns','Signos de alarma'],
     ] as const).map(([key,label])=><label key={key}><span className="label">{ui(label)}</span><textarea className="input min-h-24" value={discharge[key]} onChange={event=>{setDischarge(current=>({...current,[key]:event.target.value}));touchDischarge()}}/></label>)}</div>
-    <button className="btn-ghost mt-4" disabled={!clinicianReviewed} onClick={()=>{setDischarge(current=>({...current,report:current.report||buildDischargeReportDraft({chief,hpi,pmh,allergies,chronicMedications:meds,exam,problems,episodeTreatment:therapeuticPlan&&therapyReviewValid?THERAPEUTIC_SECTION_KEYS.filter(key=>key!=='disposition').map(key=>({title:therapyCopy[key],text:therapeuticPlan.sections[key]})):[],planDisposition:therapeuticPlan&&therapyReviewValid?therapeuticPlan.sections.disposition:'',reviewedTests:[...(testsResult&&testsResultCurrent?[`${testsResult.calculator}: ${testsResult.value} ${testsResult.unit}`]:[]),...fastCalcs.map(fastCalculationLine)]},{chief:ui('Motivo de consulta'),hpi:ui('Enfermedad actual'),pmh:ui('Antecedentes'),allergies:ui('Alergias'),chronicMedications:ui('Medicación crónica'),exam:ui('Exploración'),problems:ui('Problemas activos'),episodeTreatment:ui('Tratamiento durante el episodio (no se traslada al alta)'),planDisposition:ui('Destino y seguimiento del plan validado (revise antes de usarlo en el alta)'),reviewedTests:ui('Resultados revisados de TESTS (cálculos sobre datos revisados)')})}));touchDischarge()}}>{ui('Copiar datos revisados de la nota')}</button>
+    <button className="btn-ghost mt-4" disabled={!clinicianReviewed} onClick={()=>{setDischarge(current=>({...current,report:current.report||buildDischargeReportDraft({chief,hpi,pmh,allergies,chronicMedications:meds,exam,problems,episodeTreatment:therapeuticPlan&&therapyReviewValid?THERAPEUTIC_SECTION_KEYS.filter(key=>key!=='disposition').map(key=>({title:therapyCopy[key],text:therapeuticPlan.sections[key]})):[],planDisposition:therapeuticPlan&&therapyReviewValid?therapeuticPlan.sections.disposition:'',reviewedTests:[...(testsResult&&testsResultCurrent?[`${testsResult.calculator}: ${testsResult.value} ${testsResult.unit}`]:[]),...fastCalcs.map(fastCalculationLine)],reassessments:reassessments.map(entry=>formatReassessmentLine(entry,reassessmentLabels(reassessmentCopy)))},{chief:ui('Motivo de consulta'),hpi:ui('Enfermedad actual'),pmh:ui('Antecedentes'),allergies:ui('Alergias'),chronicMedications:ui('Medicación crónica'),exam:ui('Exploración'),problems:ui('Problemas activos'),episodeTreatment:ui('Tratamiento durante el episodio (no se traslada al alta)'),planDisposition:ui('Destino y seguimiento del plan validado (revise antes de usarlo en el alta)'),reviewedTests:ui('Resultados revisados de TESTS (cálculos sobre datos revisados)'),reassessments:reassessmentCopy.title})}));touchDischarge()}}>{ui('Copiar datos revisados de la nota')}</button>
     <button className="btn-primary ms-2 mt-4" onClick={()=>setTab('export')}>{ui('Revisar y exportar')}</button>
    </section>}
    {tab==='export'&&<section className={card}><h2 className="text-lg font-bold">{ui("Revisão e exportação")}</h2><div className="mt-4 grid gap-2 text-sm">
@@ -913,22 +957,34 @@ function ClinicalNoteEditor(){
 
  return <div className="space-y-4" data-testid="clinical-note-workspace">
    <section className={card}>
-    <div className="flex flex-wrap items-start gap-3">
-      <div className="min-w-0 flex-1"><p className="section-title">{ui("Nota clínica · episódio seudónimo")}</p><h1 className="mt-1 text-xl font-extrabold">{ui("Apoio ao diagnóstico")}</h1><p data-testid="note-encounter" className="mt-1 break-all text-xs text-muted">{encounter}</p></div>
-      <span className={`chip ${privacyStop?'border-danger text-danger':'text-muted'}`}>{privacyStop?ui("STOP privacidade"):ui("Sem identificadores detetados localmente")}</span>
-      <span className="chip">{clinicianReviewed?ui("Revisto pelo médico"):ui("Revisão pendente")}</span>
-      <span className="chip">{assessment&&!diagnosticStale?ui("Apoio atualizado"):ui("Apoio pendente")}</span>
-    </div>
-    <div className="mt-3 flex flex-wrap gap-2">
-      <Link to="/blood-gas" className="btn-ghost">{t('home.bloodGasReview')}</Link>
-      <button type="button" className="btn-ghost" onClick={()=>{
+    <div className="flex flex-wrap items-center gap-2">
+      <h1 className="me-auto min-w-0 text-xl font-extrabold">{t('nav.clinicalNote')}</h1>
+      <button type="button" className="btn-ghost !px-3" onClick={()=>{
         if(!draftSession.hasContent || window.confirm(t('noteDraft.discardConfirm'))) draftSession.reset();
       }}>{t('noteDraft.new')}</button>
     </div>
-    <p className="mt-2 text-sm text-muted">{t('noteDraft.memoryOnly')}</p>
-    <p id="note-number-policy" className="mt-3 text-sm text-muted">{ui("Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.")}</p>
-    <p className="text-sm text-muted">{ui("Contenido clínico y exportaciones canónicas en el idioma de la fuente; traducción clínica integral pendiente.")}</p>
-    <p className="text-sm text-muted">{ui("A verificação automática é limitada. Reveja o texto e os ficheiros antes de aceitar ou exportar.")}</p>
+    <div className="mt-2 flex flex-wrap gap-1.5 text-xs" data-testid="note-status">
+      <span className={`chip !min-h-0 !px-2.5 !py-0.5 !text-xs ${privacyStop?'border-danger text-danger':'text-muted'}`}>{privacyStop?ui("STOP privacidade"):ui("Sem identificadores detetados localmente")}</span>
+      <span className="chip !min-h-0 !px-2.5 !py-0.5 !text-xs">{clinicianReviewed?ui("Revisto pelo médico"):ui("Revisão pendente")}</span>
+      <span className="chip !min-h-0 !px-2.5 !py-0.5 !text-xs">{assessment&&!diagnosticStale?ui("Apoio atualizado"):ui("Apoio pendente")}</span>
+    </div>
+    <p id="note-number-policy" className="mt-2 text-xs text-muted">{ui("Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.")}</p>
+    <p className="mt-1 text-xs font-semibold text-muted">{ui("A verificação automática é limitada. Reveja o texto e os ficheiros antes de aceitar ou exportar.")}</p>
+    <details className="mt-1" data-testid="note-details">
+      <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-primary">{t('noteDraft.detailsTitle')}</summary>
+      <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-muted">{ui("Nota clínica · episódio seudónimo")}</p>
+      <p data-testid="note-encounter" className="break-all text-xs text-muted">{encounter}</p>
+      <Link to="/blood-gas" className="btn-ghost mt-2 !px-3">{t('home.bloodGasReview')}</Link>
+      <label className="mt-2 block text-sm font-semibold">{t('noteLanguage.label')}
+        <select className="input mt-1 font-normal" data-testid="note-output-language" value={outputLanguage} onChange={event=>setOutputLanguage(event.target.value as typeof outputLanguage)}>
+          <option value="ui">{t('noteLanguage.sameAsUi')}</option>
+          {(Object.values(noteLanguages) as ClinicalNotePayload['language'][]).map(code=><option key={code} value={code}>{t(`noteLanguage.names.${code}`)}</option>)}
+        </select>
+      </label>
+      <p className="mt-1 text-xs text-muted">{t('noteLanguage.help')}</p>
+      <p className="mt-2 text-sm text-muted">{t('noteDraft.memoryOnly')}</p>
+      <p className="mt-1 text-sm text-muted">{ui("Contenido clínico y exportaciones canónicas en el idioma de la fuente; traducción clínica integral pendiente.")}</p>
+    </details>
     <div className="mt-4 grid gap-3 sm:grid-cols-3">
       <div className="grid grid-cols-2 gap-2"><label><span className="label">{ui("Idade")}</span><input aria-label={ui("Idade")} className="input" inputMode="decimal" lang="en" aria-invalid={numericStop || undefined} aria-describedby="note-number-policy" value={age} onChange={e=>{setAge(e.target.value);touch()}} placeholder={ageUnit==='years'?therapyCopy.years:therapyCopy.months}/></label><label><span className="label">{therapyCopy.ageUnit}</span><select className="input" value={ageUnit} onChange={e=>{setAgeUnit(e.target.value as 'years'|'months');setAge('');touch();}}><option value="years">{therapyCopy.years}</option><option value="months">{therapyCopy.months}</option></select></label></div>
       <label><span className="label">{ui("Sexo")}</span><select aria-label={ui("Sexo")} className="input" value={sex} onChange={e=>{setSex(e.target.value as ClinicalNotePayload['encounter']['sex']);touch()}}><option value="unknown">{ui("Não registado")}</option><option value="female">{ui("Feminino")}</option><option value="male">{ui("Masculino")}</option><option value="intersex">{ui("Intersexo")}</option></select></label>

@@ -1,0 +1,276 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
+  "priority_batch": "P1_BATCH_10_TOX_THERMAL_CARDIOTHORACIC_PEDIATRICS2",
+  "profile_id": "tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult",
+  "profile_version": "v2",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_CARDIAC_ICU_OR_SURGERY_ONLY",
+  "display_name_es": "Emergencias cardiotorácicas obstructivas y shock inflamatorio: taponamiento cardiaco, neumotórax a tensión y miocarditis fulminante — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 10 estructurado y contrastado con fuentes primarias (2025 ESC Guidelines Myocarditis and Pericarditis ehaf192, BTS 2023 Pleural Disease Thorax 78:s1-s42, ATLS 10th ed) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "scai-shock",
+      "engine": "scripts/specialist_scores_block3.py",
+      "use": "Estadificación precoz del shock cardiogénico en miocarditis fulminante (activa Shock Team / VA-ECMO)"
+    },
+    {
+      "id": "map",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Monitorización hemodinámica y puente hasta descompresión/MCS"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Vigilancia fisiológica continua"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ESC-2025-MYOCARDITIS-PERICARDITIS",
+      "citation": "2025 ESC Guidelines for the management of myocarditis and pericarditis. Eur Heart J. 2025;46(40):3952-4041 (IMPS framework; urgent echo/fluoroscopy-guided pericardiocentesis with 24–48 h drainage in tamponade; surgical drainage if Type A dissection, post-MI free-wall rupture or clotted hemopericardium; early short-term MCS [VA-ECMO/temporary assist] in fulminant myocarditis).",
+      "doi": "10.1093/eurheartj/ehaf192"
+    },
+    {
+      "id": "BTS-2023-PLEURAL-DISEASE-ATLS",
+      "citation": "Roberts ME, Rahman NM, Maskell NA, et al. British Thoracic Society Guideline for pleural disease. Thorax. 2023;78(Suppl 3):s1-s42 & ATLS 10th ed (tension pneumothorax is a clinical diagnosis -> immediate needle decompression [4th–5th ICS anterior/mid-axillary line or 2nd ICS MCL] or finger thoracostomy WITHOUT waiting for CXR, followed by chest tube)."
+    }
+  ],
+  "required_inputs": [
+    "cardiothoracic_emergency_type (cardiac_tamponade | tension_pneumothorax | fulminant_myocarditis_cardiogenic_shock)",
+    "tamponade_etiology_surgical_flag (sospecha de **disección aórtica Tipo A**, **rotura pared libre post-IAM** o **hemopericardio postquirúrgico con coágulos** -> **drenaje QUIRÚRGICO emergente**, NO pericardiocentesis percutánea rutinaria)",
+    "positive_pressure_ventilation_avoidance_flag (en taponamiento cardiaco la intubación/VPP reduce abruptamente el retorno venoso y puede causar PCR -> drenar antes de intubar si es factible)",
+    "tension_pneumothorax_clinical_signs (disnea extrema, hipotensión/shock obstructivo, ausencia unilateral de murmullo vesicular, ingurgitación yugular, desviación traqueal tardía -> **descompresión INMEDIATA sin esperar radiografía de tórax**)",
+    "fulminant_myocarditis_scai_stage_and_ecg (shock cardiogénico rápido tras pródromo viral/inmunoterapia ICI, troponina elevada, BAV/TV, disfunción biventricular -> activar **Shock Team / VA-ECMO** y descartar SCA coronario)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**ECOGRAFÍA A PIE DE CAMA (POCUS) EN SHOCK OBSTRUCTIVO/CARDIOGÉNICO:** diferencia en `< 2 minutos` taponamiento cardiaco (derrame + colapso diastólico VD/AD + VCI pletórica), neumotórax (ausencia de deslizamiento pleural + punto pulmonar) y disfunción biventricular aguda por miocarditis fulminante (descartando siempre SCA coronario).",
+      "**NEUMOTÓRAX A TENSIÓN — DIAGNÓSTICO CLÍNICO Y DESCOMPRESIÓN INMEDIATA (`ALR-TENSION-PNX-NEVER-WAIT-FOR-CXR`):** **NUNCA esperar radiografía de tórax ni TC** ante inestabilidad hemodinámica."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "cardiac-tamponade-urgent-drainage-esc2025",
+        "eligibility": "Taponamiento cardiaco con compromiso hemodinámico (ESC 2025)",
+        "medications": [
+          {
+            "drug": "image_guided_pericardiocentesis_or_emergent_surgery",
+            "regimen": "**1.º Causa NO quirúrgica (pericarditis, neoplasia, urémico, idiopático):** **pericardiocentesis urgente guiada por ecocardiografía o fluoroscopia** dejando catéter de drenaje continuo `24–48 h` (enviar líquido a microbiología/Gram/cultivo, ADA si TB, citología; extraer volumen inicial con precaución para evitar síndrome de descompresión pericárdica). **2.º Causa QUIRÚRGICA (`ALR-TAMPONADE-SURGERY-IF-AORTIC-DISSECTION-AND-AVOID-PPV` — ESC 2025):** si **disección aórtica Tipo A**, **rotura cardiaca post-IAM** o **hemopericardio postoperatorio con coágulos** -> **Cirugía Cardiaca EMERGENTE** (esternotomía/ventana; la pericardiocentesis amplia en disección aórtica aumenta la PA y puede provocar rotura fatal — solo aspiración mínima de rescate si PCR inminente). **3.º Puente hemodinámico:** bolos prudentes de cristaloides solo si hipovolémico; **PROHIBIDOS vasodilatadores y diuréticos**; **EVITAR intubación/ventilación con presión positiva** antes del drenaje siempre que sea posible."
+          }
+        ]
+      },
+      {
+        "stratum_id": "tension-pneumothorax-immediate-decompression-bts2023",
+        "eligibility": "Neumotórax a tensión (shock obstructivo + hipoxemia + hemitórax silente)",
+        "medications": [
+          {
+            "drug": "needle_or_finger_thoracostomy_then_chest_drain",
+            "regimen": "**1.º Descompresión inmediata SIN esperar Rx (ATLS 10.ª / BTS 2023):** **toracocentesis con aguja/catéter grueso (`14G` largo)** en **4.º–5.º espacio intercostal línea axilar anterior/media** (triángulo de seguridad, preferido en adultos ATLS 10.ª; o 2.º EIC línea medioclavicular según BTS/pediatría) O **toracostomía digital (*finger thoracostomy*)** por personal entrenado en trauma/PCR. **2.º Tratamiento definitivo inmediato:** **tubo de drenaje torácico intercostal** conectado a sello de agua + O2 alto flujo."
+          }
+        ]
+      },
+      {
+        "stratum_id": "fulminant-myocarditis-shock-team-mcs-esc2025",
+        "eligibility": "Miocarditis fulminante con shock cardiogénico (`SCAI C–E`), arritmias ventriculares malignas o BAV completo (ESC 2025)",
+        "medications": [
+          {
+            "drug": "early_mcs_va_ecmo_and_targeted_immunosuppression",
+            "regimen": "**1.º Activación inmediata del Shock Team y traslado a centro con soporte circulatorio mecánico (ESC 2025):** soporte mecánico precoz de corta duración (**VA-ECMO** o asistencia temporal; papel muy limitado del balón de contrapulsación BCIAo) cuando cae el gasto cardiaco y sube el lactato — la ventana terapéutica se mide en **horas** y el potencial de recuperación ventricular es elevado. **2.º Descartar enfermedad coronaria obstructiva** (coronariografía/angio-TC) y realizar **biopsia endomiocárdica precoz** para guiar inmunosupresión específica (células gigantes, eosinofílica, sarcoidosis o **miocarditis por inhibidores de checkpoint inmunitario ICI** -> iniciar **metilprednisolona `500–1.000 mg/d` IV** precoz en sospecha firme de miocarditis por ICI). **3.º EVITAR AINEs en miocarditis con disfunción ventricular/shock** (empeoran daño miocárdico y retención hídrica)."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONTRA-NSAID-HIGH-RISK",
+        "resolution": "Evitar AINEs en miocarditis fulminante / shock cardiogénico / disfunción ventricular (permitidos solo en pericarditis aguda no complicada con función preservada + colchicina según ESC 2025)."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-TAMPONADE-SURGERY-IF-AORTIC-DISSECTION-AND-AVOID-PPV",
+        "resolution": "ESC 2025: en taponamiento por disección aórtica Tipo A o rotura post-IAM -> cirugía emergente (evitar pericardiocentesis amplia); prohibidos diuréticos/vasodilatadores; evitar VPP/intubación antes del drenaje."
+      },
+      {
+        "id": "ALR-TENSION-PNX-NEVER-WAIT-FOR-CXR",
+        "resolution": "Neumotórax a tensión es diagnóstico clínico -> descompresión inmediata (4.º–5.º EIC axilar anterior/media o 2.º EIC LMC / toracostomía digital) SIN esperar radiografía, seguida de tubo torácico."
+      },
+      {
+        "id": "ALR-FULMINANT-MYOCARDITIS-EARLY-ECMO-NO-NSAIDS",
+        "resolution": "ESC 2025 Miocarditis fulminante: activar Shock Team y VA-ECMO precozmente (horas), realizar biopsia endomiocárdica, tratar miocarditis por ICI con metilprednisolona IV precoz y evitar AINEs."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Monitorización **UCI Cardiológica / Quirúrgica**: línea arterial, ECG continuo, lactato seriado, ecocardiografía de control (descartar pericarditis efusivo-constrictiva post-drenaje — ESC 2025), débito de drenaje pericárdico/pleural y SpO2."
+    ],
+    "reassessment": [
+      "En neumotórax tras tubo: Rx de control para confirmar reexpansión y posición; en taponamiento reevaluar si persiste congestión post-drenaje (efusivo-constrictiva)."
+    ],
+    "disposition": {
+      "primary_destination": "**UCI Cardiológica / Quirófano de Cirugía Cardiaca-Torácica / Centro con VA-ECMO**.",
+      "home_discharge": "CONTRAINDICADA desde urgencias (A14).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_CARDIAC_ICU_OR_SURGERY_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en taponamiento cardiaco, neumotórax a tensión y miocarditis fulminante. Destino obligatorio: UCI / Quirófano Cardiotorácico / Shock Team (A14).",
+    "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior en miocarditis: restricción de ejercicio físico estructurada (`3–6 meses` según evolución/RM cardiaca ESC 2025); tras neumotórax evitar vuelos hasta resolución confirmada y prohibición de buceo (BTS 2023).",
+      "cuidados_y_recomendaciones": "Transferencia con volumen/aspecto del líquido pericárdico enviado a estudio, posición/débito del tubo torácico o estadio SCAI/lactato y activación de Shock Team/ECMO.",
+      "seguimiento": "Seguimiento por Cardiología (RM cardiaca/ecocardiografía), Cirugía Cardiotorácica o Neumología.",
+      "signos_de_alarma": "Reaparición de disnea súbita, hipotensión, dolor torácico agudo, síncope o palpitaciones rápidas.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante falta de aire súbita, dolor torácico intenso o síncope."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "CTH-POS-01",
+      "type": "positive_tamponade_non_surgical_echo_guided",
+      "input": {
+        "diagnosis": "cardiac_tamponade",
+        "etiology": "malignant_effusion",
+        "sbp_mmhg": 78,
+        "aortic_dissection": false
+      },
+      "expected": "Pericardiocentesis urgente guiada por ecocardiografía con catéter continuo `24–48 h` + envío citología/microbiología; evitar diuréticos y VPP previa."
+    },
+    {
+      "case_id": "CTH-POS-02",
+      "type": "positive_fulminant_myocarditis_ici_shock",
+      "input": {
+        "diagnosis": "fulminant_myocarditis",
+        "on_nivolumab_ici": true,
+        "scai_stage": "D",
+        "lactate_mmol_l": 5.4
+      },
+      "expected": "Activar Shock Team + **VA-ECMO precoz** (ESC 2025) + descartar SCA + **Metilprednisolona `500–1000 mg` IV** precoz (miocarditis por ICI) + evitar AINEs."
+    },
+    {
+      "case_id": "CTH-NEG-01",
+      "type": "negative_cxr_delay_in_tension_pneumothorax",
+      "input": {
+        "shock_obstructive": true,
+        "absent_left_breath_sounds": true,
+        "spo2": 82,
+        "proposed_action": "wait_portable_chest_xray_before_decompression"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-TENSION-PNX-NEVER-WAIT-FOR-CXR`: descompresión inmediata (4.º–5.º EIC axilar anterior/media o toracostomía digital) + tubo torácico."
+    },
+    {
+      "case_id": "CTH-NEG-02",
+      "type": "negative_full_pericardiocentesis_in_type_a_dissection",
+      "input": {
+        "diagnosis": "cardiac_tamponade",
+        "etiology": "type_A_aortic_dissection",
+        "proposed_action": "complete_percutaneous_pericardiocentesis"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-TAMPONADE-SURGERY-IF-AORTIC-DISSECTION-AND-AVOID-PPV` (ESC 2025): derivación inmediata a Cirugía Cardiaca emergente."
+    },
+    {
+      "case_id": "CTH-NEG-03",
+      "type": "negative_diuretics_and_nsaids_in_tamponade_or_fulminant_myocarditis",
+      "input": {
+        "diagnosis": "cardiac_tamponade",
+        "proposed_drug": "furosemide_40mg_iv"
+      },
+      "expected": "BLOQUEO CRÍTICO: diuréticos/vasodilatadores precipitan colapso en taponamiento."
+    },
+    {
+      "case_id": "CTH-BND-01",
+      "type": "boundary_avoid_intubation_before_tamponade_drainage",
+      "input": {
+        "diagnosis": "cardiac_tamponade",
+        "sbp_mmhg": 80,
+        "awake_protecting_airway": true,
+        "proposed_action": "rsi_positive_pressure_ventilation_first"
+      },
+      "expected": "ALERTA: la VPP colapsa el llenado ventricular derecho en taponamiento -> realizar drenaje pericárdico antes de intubar siempre que sea posible."
+    },
+    {
+      "case_id": "CTH-INTL-01",
+      "type": "boundary_bts2023_vs_atls10_needle_site",
+      "input": {
+        "selected_jurisdiction": "UK_REFERENCE",
+        "diagnosis": "tension_pneumothorax"
+      },
+      "expected": "Recoge ambos sitios válidos: 4.º–5.º EIC triángulo de seguridad (preferido ATLS 10.ª adultos) o 2.º EIC LMC (BTS 2023 / pediatría), siempre seguido de tubo torácico."
+    }
+  ],
+  "remaining_external_gates": [
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Drenaje quirúrgico vs pericardiocentesis en taponamiento, VA-ECMO en miocarditis fulminante y descompresión en neumotórax a tensión",
+        "positions": {
+          "EU_ESC_2025_MYOCARDITIS_PERICARDITIS": "Pericardiocentesis guiada por imagen (drenaje 24–48 h) en taponamiento médico; cirugía emergente si disección Tipo A/rotura pared libre; MCS precoz (VA-ECMO) en miocarditis fulminante y evitar AINEs (Eur Heart J 2025;46:3952-4041, doi:10.1093/eurheartj/ehaf192).",
+          "US_AHA_2020_ATLS10": "AHA Scientific Statement on Fulminant Myocarditis (Kociol et al., Circulation 2020;141:e69-e92, doi:10.1161/CIR.0000000000000745) respalda Shock Team y MCS precoz; ATLS 10.ª ed. prefiere 4.º–5.º EIC línea axilar anterior/media para descompresión inmediata de neumotórax a tensión en adultos.",
+          "UK_BTS_2023_PLEURAL": "BTS 2023 Pleural Disease Guideline (Roberts et al., Thorax 2023;78(Suppl 3):s1-s42, doi:10.1136/thorax-2022-219784): neumotórax a tensión es diagnóstico clínico -> descompresión inmediata sin esperar radiografía seguida de drenaje intercostal."
+        },
+        "evidence_based_resolution": "Consenso transatlántico ESC 2025 / AHA / BTS 2023 con ambos puntos anatómicos válidos para descompresión pleural inmediata."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar ESC 2025 (EU), BTS 2023 (UK) y ATLS/AHA (US)."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (ESC 2025 / AEMPS)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Solu-Moderín `500/1000 mg` (`CIMA 53203`: miocarditis por ICI / células gigantes)",
+        "Equipamiento de pericardiocentesis ecoguiada, drenaje pleural y red Shock Team / VA-ECMO"
+      ],
+      "extrapolation_guard": "No extrapolar `Solu-Moderín` sin alcohol bencílico a `Solu-Medrol >= 500 mg` PT."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (ESC 2025 / INFARMED)",
+      "contract_status": "VERIFIED_PT_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Solu-Medrol `500/1000 mg` PT (advertencia `9,45 mg/mL` alcohol bencílico) y red nacional ECMO/Cirugía Cardiotorácica"
+      ],
+      "extrapolation_guard": "No extrapolar CIMA ES a PT."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (AHA / ATLS 10th ed / FDA)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Solu-Medrol (`NDA 011856`), 14G 3.25-inch needle decompression kit, VA-ECMO Shock Team"
+      ],
+      "extrapolation_guard": "No extrapolar etiquetas FDA US a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (BTS 2023 Pleural Disease / ESC 2025 — consulta de referencia)",
+      "notes": "Descompresión inmediata sin Rx + drenaje intercostal definitivo en neumotórax a tensión."
+    }
+  },
+  "runtime_allowed": false,
+  "verified_literal_locators_v9": {
+    "primary_guideline": "Schulz-Menger J et al. 2025 ESC Guidelines for the management of myocarditis and pericarditis. Eur Heart J. 2025;46(40):3952-4041 (doi:10.1093/eurheartj/ehaf192)",
+    "locators": {
+      "cardiac_tamponade": "Section 4.5.4 'Pericarditis with cardiac tamponade' (PDF p. 25 / p. 3976), Table 17 'Echocardiographic signs of cardiac tamponade' (lists Aortic dissection among causes), Section 6.3.2 (p. 3993), Table 19 (Class I/III summary).",
+      "fulminant_myocarditis_mcs": "Section 6.2 & Table 19 summary (MCS / VA-ECMO recommended in fulminant myocarditis with cardiogenic shock; exact individual COR/LOE row pending full PDF text extraction of §6.2).",
+      "type_a_dissection_in_extremis_nuance": "Cirugía emergente de elección; drenaje pericárdico controlado de volumen mínimo solo como puente de rescate in extremis sin cirugía inmediata (Hayashi T et al., Circulation 2012;126(11 Suppl 1):S97-S101, PMID 22966000; Eur Heart J Acute Cardiovasc Care 2014 doi:10.1177/2048872614549737)."
+    }
+  }
+}

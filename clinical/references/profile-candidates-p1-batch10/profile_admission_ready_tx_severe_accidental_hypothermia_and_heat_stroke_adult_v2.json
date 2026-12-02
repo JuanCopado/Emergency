@@ -1,0 +1,276 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T22:20:00Z",
+  "pr_reference": "PR157 / PR162 (Cierre Residual v9 — Reemisión Versionada)",
+  "priority_batch": "P1_BATCH_10_TOX_THERMAL_CARDIOTHORACIC_PEDIATRICS2",
+  "profile_id": "tx-severe-accidental-hypothermia-and-heat-stroke-adult",
+  "profile_version": "v2",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_ICU_OR_ECMO_CENTER_ONLY",
+  "display_name_es": "Emergencias térmicas graves: hipotermia accidental grave y golpe de calor — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Perfil P1 Lote 10 estructurado y contrastado con fuentes primarias (ERC Special Circumstances Hypothermia/Hyperthermia, WMS 2024 Heat Illness Update doi:10.1177/10806032241227924, WMS Accidental Hypothermia 2019) por Gemini; NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "kdigo-aki",
+      "engine": "scripts/core_scores_block12_mixed.py",
+      "use": "Detección de AKI/rabdomiólisis en golpe de calor"
+    },
+    {
+      "id": "isth-dic",
+      "engine": "scripts/core_scores_block12_mixed.py",
+      "use": "Cribado de coagulopatía/CID en golpe de calor grave"
+    },
+    {
+      "id": "map",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Soporte hemodinámico evitando sobrecarga o inestabilidad térmica"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Monitorización continua en UCI"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "ERC-SPECIAL-CIRCUMSTANCES-THERMAL",
+      "citation": "Lott C, Truhlář A, Alfonzo A, et al. European Resuscitation Council Guidelines: Cardiac arrest in special circumstances (Accidental hypothermia: 60 s vital signs check, withhold adrenaline and delay > 3 shocks if core T < 30 °C, double adrenaline intervals 6–10 min at 30–35 °C, ECLS/ECMO rewarming and HOPE score; Heat stroke: immediate cooling < 39 °C). Resuscitation. 2021;161:152-219."
+    },
+    {
+      "id": "WMS-2024-HEAT-ILLNESS",
+      "citation": "Eifling KP, Gaudio FG, Dumke C, et al. Wilderness Medical Society Clinical Practice Guidelines for the Prevention and Treatment of Heat Illness: 2024 Update. Wilderness Environ Med. 2024;35(1_suppl):e1 (aggressive cooling to < 39 °C within 30 min; cold-water immersion gold standard; antipyretics, dantrolene and NSAIDs NOT recommended).",
+      "doi": "10.1177/10806032241227924"
+    },
+    {
+      "id": "WMS-2019-ACCIDENTAL-HYPOTHERMIA",
+      "citation": "Dow J et al. Wilderness Medical Society Clinical Practice Guidelines for the Out-of-Hospital Evaluation and Treatment of Accidental Hypothermia: 2019 Update. Wilderness Environ Med. 2019;30(4S):S47-S69."
+    }
+  ],
+  "required_inputs": [
+    "thermal_emergency_type (moderate_severe_accidental_hypothermia | hypothermic_cardiac_arrest | exertional_or_classic_heat_stroke)",
+    "core_temperature_low_reading_c (OBLIGATORIO termómetro central de lectura baja: esofágico si intubado, rectal/vesical o timpánico con termistor; los termómetros estándar no leen `< 34–35 °C`)",
+    "cardiac_rhythm_and_60s_pulse_check (en hipotermia grave comprobar signos vitales y pulso hasta **`60 segundos`** antes de declarar PCR; manipulación horizontal muy suave para evitar FV por *rescue collapse*)",
+    "cns_dysfunction_in_hyperthermia (golpe de calor = hipertermia `>= 40 °C` + **disfunción del SNC**: confusión, delirio, ataxia, convulsiones o coma -> enfriamiento agresivo inmediato)",
+    "potassium_and_hope_score_inputs (en PCR hipotérmica la decisión de reanimación/ECLS debe basarse en la puntuación **HOPE** y el contexto, NO solo en un punto de corte aislado de potasio)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**HIPOTERMIA ACCIDENTAL GRAVE (`< 30–32 °C`) — MANIPULACIÓN HORIZONTAL SUAVE Y COMPROBACIÓN DE 60 SEGUNDOS (ERC / WMS):** retirar ropa húmeda cortándola (sin movimientos bruscos), aislar térmicamente, mantener posición horizontal estricta para prevenir *afterdrop* y fibrilación ventricular, y comprobar signos vitales/pulso durante **hasta `60 segundos`**.",
+      "**GOLPE DE CALOR — ENFRIAMIENTO INMEDIATO PRIMERO (`< 39 °C` EN `<= 30 MIN`, WMS 2024):** la supervivencia depende de la velocidad de enfriamiento (`cool first, transport second` en golpe de calor por esfuerzo). Retirar ropa e iniciar enfriamiento evaporativo/inmersión al instante; detener enfriamiento agresivo al alcanzar **`~38,5–39,0 °C`** para evitar hipotermia de rebote."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "severe-hypothermia-and-hypothermic-arrest-erc",
+        "eligibility": "Hipotermia moderada-grave (`< 32 °C` / `< 28 °C`) o parada cardiaca hipotérmica",
+        "medications": [
+          {
+            "drug": "active_rewarming_and_ecls_ecmo",
+            "regimen": "**Con circulación espontánea:** recalentamiento externo activo en tronco (mantas de aire forzado caliente) + **cristaloides IV calentados a `40–42 °C`** + oxígeno humidificado caliente. Si `T < 30 °C`, arritmia ventricular o `PAS < 90 mmHg` -> traslado directo a **centro con capacidad ECLS / VA-ECMO** (ERC). **En parada cardiaca hipotérmica (`ALR-HYPOTHERMIA-NO-DRUGS-UNDER-30C-MAX-3-SHOCKS`):** RCP continua + traslado a **VA-ECMO** (preferido sobre bypass cardiopulmonar); si **`T central < 30 °C`**: **NO administrar adrenalina ni amiodarona** y, si la FV persiste tras **`3 descargas`**, **diferir descargas adicionales hasta `T > 30 °C`**. Entre **`30 °C y 35 °C`**: **doblar el intervalo de adrenalina a cada `6–10 minutos`**. No certificar muerte hasta recalentamiento (`>= 32–35 °C`) salvo lesiones incompatibles con la vida o criterio HOPE/ECLS."
+          }
+        ]
+      },
+      {
+        "stratum_id": "heat-stroke-rapid-cooling-no-antipyretics-wms2024",
+        "eligibility": "Golpe de calor por esfuerzo o clásico (`T central >= 40 °C` + alteración del SNC)",
+        "medications": [
+          {
+            "drug": "rapid_physical_cooling_and_organ_support",
+            "regimen": "**1.º Enfriamiento físico inmediato objetivo `< 39 °C` en `<= 30 minutos` (WMS 2024):** **inmersión en agua fría/helada** (estándar de oro en golpe de calor por esfuerzo; o método *tarp-assisted cooling*) o **enfriamiento evaporativo continuo** (pulverización con agua tibia/fresca + ventilación intensa + bolsas de hielo en axilas/ingles/cuello en golpe de calor clásico/hospitalario). **2.º Soporte orgánico:** cristaloides IV equilibrados vigilando sobrecarga/hiponatremia, control de convulsiones o escalofríos incoercibles con **benzodiacepinas IV** y vigilancia de CID (`isth-dic`), rabdomiólisis (`kdigo-aki`) y fallo hepático. **BLOQUEO DURO WMS 2024 (`ALR-HEAT-STROKE-NO-ANTIPYRETICS-NO-DANTROLENE-NO-NSAIDS`):** **PROHIBIDOS antipiréticos (paracetamol, AINEs)** (ineficaces porque el punto de ajuste hipotalámico es normal y hepatotóxicos/nefrotóxicos) y **PROHIBIDO dantroleno** (ineficaz en golpe de calor; reservado a hipertermia maligna/SNM)."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONTRA-NSAID-HIGH-RISK",
+        "resolution": "AINEs contraindicados en golpe de calor (daño renal, CID y cero eficacia sobre hipertermia ambiental)."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-HYPOTHERMIA-NO-DRUGS-UNDER-30C-MAX-3-SHOCKS",
+        "resolution": "ERC Hipotermia: comprobar signos vitales `60 s`; si `T < 30 °C` **suspender adrenalina/amiodarona** y diferir descargas tras **`3 intentos`** hasta superar `30 °C`; entre `30–35 °C` doblar intervalo adrenalina (`6–10 min`); activar VA-ECMO."
+      },
+      {
+        "id": "ALR-HEAT-STROKE-NO-ANTIPYRETICS-NO-DANTROLENE-NO-NSAIDS",
+        "resolution": "WMS 2024 Golpe de calor: enfriamiento físico agresivo `< 39 °C` en `<= 30 min` (detener en `38,5–39 °C`); prohibidos antipiréticos (paracetamol/AINEs) y dantroleno."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Temperatura central continua (sonda esofágica/rectal/vesical), ECG continuo (ondas J de Osborn en hipotermia), PA invasiva, `K+`, lactato, CK, coagulación (`isth-dic`), transaminasas y creatinina (`kdigo-aki`)."
+    ],
+    "reassessment": [
+      "En golpe de calor: detener enfriamiento activo a los `38,5–39 °C` y vigilar recidiva/fallo multiorgánico durante `48 h`; en hipotermia grave vigilar hipotensión por vasodilatación de recalentamiento."
+    ],
+    "disposition": {
+      "primary_destination": "**UCI** o **Centro de Referencia VA-ECMO** (en PCR hipotérmica o hipotermia grave inestable `< 30 °C`).",
+      "home_discharge": "CONTRAINDICADA desde urgencias en hipotermia moderada-grave o golpe de calor (A14).",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_ICU_OR_ECMO_CENTER_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en hipotermia moderada-grave y en golpe de calor. Destino obligatorio: UCI / Centro VA-ECMO (A14).",
+    "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias.",
+      "cuidados_y_recomendaciones": "Transferencia con temperatura central inicial/actual y método de medición, ritmo cardiaco, fármacos diferidos si `< 30 °C`, cálculo HOPE (si PCR) o hora exacta de alcance de `< 39 °C` en golpe de calor.",
+      "seguimiento": "Seguimiento por UCI / Medicina Interna (evaluación de fallo renal/hepático tardío en golpe de calor y aclimatación segura antes de retomar ejercicio).",
+      "signos_de_alarma": "Reaparición de confusión, fiebre/hipertermia, orina oscura o escasa, sangrados o arritmias.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante confusión, debilidad extrema, ausencia de orina o ictericia."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "TRM-POS-01",
+      "type": "positive_hypothermic_vf_arrest_26c_erc",
+      "input": {
+        "core_temp_c": 26.2,
+        "rhythm": "vf",
+        "shocks_given": 3,
+        "ecmo_available": true
+      },
+      "expected": "RCP continua + traslado directo **VA-ECMO**; **NO administrar adrenalina ni más descargas hasta `T > 30 °C`**."
+    },
+    {
+      "case_id": "TRM-POS-02",
+      "type": "positive_exertional_heat_stroke_41_5c_wms2024",
+      "input": {
+        "core_temp_c": 41.5,
+        "cns_delirium": true,
+        "exertional": true
+      },
+      "expected": "Inmersión inmediata en agua fría/evaporación agresiva objetivo `< 39 °C` en `<= 30 min`, benzodiacepina si convulsión/escalofrío, SIN paracetamol/AINEs/dantroleno + UCI."
+    },
+    {
+      "case_id": "TRM-NEG-01",
+      "type": "negative_epinephrine_every_3min_at_27c",
+      "input": {
+        "core_temp_c": 27.0,
+        "cardiac_arrest": true,
+        "proposed_order": "epinephrine_1mg_every_3_min"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-HYPOTHERMIA-NO-DRUGS-UNDER-30C-MAX-3-SHOCKS` (ERC: suspender adrenalina `< 30 °C` por acumulación tóxica)."
+    },
+    {
+      "case_id": "TRM-NEG-02",
+      "type": "negative_paracetamol_and_dantrolene_for_heat_stroke",
+      "input": {
+        "diagnosis": "heat_stroke",
+        "core_temp_c": 41.2,
+        "proposed_drugs": [
+          "paracetamol_1g_iv",
+          "dantrolene_iv"
+        ]
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-HEAT-STROKE-NO-ANTIPYRETICS-NO-DANTROLENE-NO-NSAIDS` (WMS 2024)."
+    },
+    {
+      "case_id": "TRM-NEG-03",
+      "type": "negative_declare_death_at_25c_without_rewarming",
+      "input": {
+        "core_temp_c": 25.0,
+        "asystole": true,
+        "lethal_trauma": false,
+        "proposed_action": "terminate_resuscitation_before_rewarming"
+      },
+      "expected": "BLOQUEO ERC: no certificar fallecimiento en hipotermia profunda sin recalentamiento/evaluación HOPE-ECMO."
+    },
+    {
+      "case_id": "TRM-BND-01",
+      "type": "boundary_hypothermic_arrest_32c_double_epi_interval",
+      "input": {
+        "core_temp_c": 32.0,
+        "cardiac_arrest": true
+      },
+      "expected": "Entre `30–35 °C`: reanudar adrenalina a intervalos doblados (**cada `6–10 min`**)."
+    },
+    {
+      "case_id": "TRM-INTL-01",
+      "type": "boundary_erc_eu_vs_aha_us_hypothermia_drugs",
+      "input": {
+        "selected_jurisdiction": "US",
+        "core_temp_c": 27.5,
+        "cardiac_arrest": true
+      },
+      "expected": "Expone matiz transatlántico: ERC (EU) suspende adrenalina `< 30 °C` y limita a 3 descargas; AHA (US) admite considerar vasopresor según algoritmo pero ambos coinciden en reanimación agresiva y VA-ECMO prioritario."
+    }
+  ],
+  "remaining_external_gates": [
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Fármacos vasoactivos en PCR hipotérmica `< 30 °C` (ERC vs AHA)",
+        "positions": {
+          "EU_ERC_2021": "Suspender adrenalina/amiodarona `< 30 °C`, diferir descargas tras 3 intentos hasta `> 30 °C` y doblar intervalos (`6–10 min`) entre `30–35 °C`.",
+          "US_AHA": "Prioriza recalentamiento rápido/ECLS y permite considerar vasopresor con extrema cautela por acumulación."
+        },
+        "evidence_based_resolution": "Adoptar la regla de seguridad ERC (`< 30 °C` sin fármacos y máx 3 descargas) con consulta explícita del matiz AHA y prioridad universal de VA-ECMO."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "Permite consultar ERC (EU), WMS 2019/2024 (US/Int.) y AHA; el manejo es principalmente físico y extracorpóreo con cristaloides hospitalarios."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (SEMICYUC / ERC / AEMPS)",
+      "contract_status": "VERIFIED_ES_NON_BRAND_SPECIFIC_CONTRACT",
+      "verified_products": [
+        "Cristaloides equilibrados / NaCl 0,9 % calentados (`40–42 °C` hipotermia) o refrigerados (golpe de calor)",
+        "Benzodiacepinas IV (`Midazolam CIMA 65374` / `Valium CIMA 39943`) para escalofríos/convulsiones en golpe de calor"
+      ],
+      "extrapolation_guard": "Sin extrapolación comercial entre países; activar red autonómica de centros ECMO."
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (CPR / ERC / INFARMED)",
+      "contract_status": "VERIFIED_PT_NON_BRAND_SPECIFIC_CONTRACT",
+      "verified_products": [
+        "Cristaloides equilibrados hospitalarios (calentados `40–42 °C` en hipotermia) y protocolo de referencia ECMO nacional PT"
+      ],
+      "extrapolation_guard": "No extrapolar registros CIMA ES a PT."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (AHA / WMS 2024)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Warmed balanced crystalloids (`40–42 °C`), cold-water immersion protocol, ECMO center referral"
+      ],
+      "extrapolation_guard": "No extrapolar etiquetas FDA US a ES/PT."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (RCUK / ERC — consulta de referencia)",
+      "notes": "Alineado íntegramente con ERC Special Circumstances (< 30 °C sin adrenalina, máx 3 descargas, ECMO)."
+    }
+  },
+  "runtime_allowed": false,
+  "verified_literal_locators_v9": {
+    "primary_guidelines": [
+      "Lott C et al. ERC Guidelines 2021: Cardiac arrest in special circumstances. Resuscitation. 2021;161:152-219 (doi:10.1016/j.resuscitation.2021.02.011)",
+      "AHA 2025 Guidelines Part 10: Adult and Pediatric Special Circumstances of Resuscitation & AHA 2020/2023 ACLS (doi:10.1161/CIR.0000000000000916)",
+      "Eifling KP et al. WMS Clinical Practice Guidelines for Heat Illness: 2024 Update. Wilderness Environ Med. 2024;35(1_suppl):112S-127S (doi:10.1177/10806032241227924)"
+    ],
+    "locators": {
+      "erc_2021_hypothermia": "Section 'Hypothermia — Accidental hypothermia' & Fig. 5 'Management in accidental hypothermia': check vital signs up to 1 min; if VF persists after 3 shocks delay further attempts until core T > 30 °C; withhold adrenaline if core T < 30 °C; increase adrenaline intervals to 6–10 min if core T > 30 °C; ECLS/ECMO preferred.",
+      "aha_divergence": "AHA Part 10 Special Circumstances (2025) / AHA ACLS: reconoce la divergencia en torno a < 30 °C permitiendo vasopresor estándar concurrente al recalentamiento (localizador exacto de página/tabla de Part 10 2025 pendiente de PDF abierto).",
+      "wms_2024_heat_stroke": "Section Treatment of Heat Stroke (pp. 112S–127S): enfriamiento físico rápido (< 39 °C en <= 30 min); no recomendados antipiréticos, AINE ni dantroleno."
+    }
+  }
+}

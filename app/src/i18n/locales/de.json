@@ -9,7 +9,8 @@
     "settings": "Einstellungen",
     "about": "Über",
     "clinicalNote": "Klinische Notiz",
-    "clinical": "Klinik"
+    "clinical": "Klinik",
+    "more": "Mehr"
   },
   "a11y": {
     "skip": "Zum Hauptinhalt springen",
@@ -32,7 +33,10 @@
     "placeholder": "Arzneimittel suchen (z. B. Noradrenalin, Propofol) …",
     "submit": "Suchen",
     "hint": "Namen eines Arzneimittels eingeben und Suchen wählen. Mit Esc löschen.",
-    "clear": "Suche löschen"
+    "clear": "Suche löschen",
+    "tools": "Werkzeuge und Arzneimittel suchen",
+    "toolsPlaceholder": "Infusion, klinische Notiz, Score, Verfahren …",
+    "close": "Schließen"
   },
   "home": {
     "eyebrow": "Internationales Projekt · klinische Referenz und Werkzeuge",
@@ -104,5 +108,58 @@
   },
   "footer": {
     "content": "Inhalt {{version}}"
+  },
+  "draft": {
+    "short": "Entwurf · klinische Validierung ausstehend",
+    "more": "Rechtlichen Hinweis lesen"
+  },
+  "calc": {
+    "plaus": {
+      "title": "Klinische Plausibilität (getrennt vom mathematischen Ergebnis)",
+      "math": "Das mathematische Ergebnis ist für die eingegebenen Daten korrekt. Diese Plausibilitätsprüfung erkennt nur mögliche Eingabefehler (Dezimalpunkt, Einheit, Konzentration, Gewicht); sie ist keine therapeutische Grenze, keine Sicherheitsgarantie und keine Freigabe zur Anwendung.",
+      "highWarn": "Die Dosis beträgt das {{ratio}}-Fache der höchsten dokumentierten Referenz ({{reference}} {{unit}}, {{basis}}). Möglicher Fehler bei Größenordnung, Einheit, Konzentration, Gewicht oder Dezimalpunkt: vor der Gabe prüfen.",
+      "highStrong": "Die Dosis beträgt das {{ratio}}-Fache der höchsten dokumentierten Referenz ({{reference}} {{unit}}, {{basis}}). Größenordnungsfehler sehr wahrscheinlich (Dezimalpunkt, Einheit, Konzentration oder Gewicht): nicht ohne Prüfung verabreichen.",
+      "lowWarn": "Die Dosis beträgt das {{ratio}}-Fache der niedrigsten dokumentierten Referenz ({{reference}} {{unit}}). Möglicher Größenordnungsfehler nach unten (Dezimalpunkt oder Einheit).",
+      "lowStrong": "Die Dosis beträgt nur das {{ratio}}-Fache der niedrigsten dokumentierten Referenz ({{reference}} {{unit}}). Größenordnungsfehler nach unten sehr wahrscheinlich.",
+      "basis": {
+        "max": "angegebenes Maximum",
+        "range": "obere Grenze des Bereichs",
+        "start": "obere Grenze der Anfangsdosis; kein Maximum"
+      },
+      "noReference": "Für dieses Arzneimittel gibt es im Katalog keine überprüfbaren numerischen klinischen Grenzwerte: Es wird nur das mathematische Ergebnis angezeigt, ohne Plausibilitätsprüfung.",
+      "noMaximum": "Für dieses Arzneimittel ist im Katalog kein absolutes Maximum dokumentiert. Dokumentierte Referenz: {{text}}",
+      "concentration": "Die benutzerdefinierte Konzentration beträgt das {{ratio}}-Fache der nächstliegenden dokumentierten Zubereitung ({{reference}} {{unit}}). Menge, Einheit und Endvolumen prüfen.",
+      "ok": "Keine Größenordnungswarnung gegenüber den dokumentierten Referenzen. Das bestätigt nicht, dass die Dosis angemessen ist, und ist keine Freigabe zur Anwendung.",
+      "thresholds": "Genehmigte Heuristik zum Erkennen von Eingabefehlern: Warnung ab dem {{warn}}-Fachen und verstärkter Alarm ab dem {{strong}}-Fachen der höchsten dokumentierten Referenz; das {{lowWarn}}-Fache und das {{lowStrong}}-Fache der niedrigsten; benutzerdefinierte Konzentration um das {{conc}}-Fache über oder unter der nächstliegenden dokumentierten Zubereitung.",
+      "unitFallback": "Die gewählte Dosiseinheit ({{selected}}) passt nicht zur Konzentration; stattdessen wird die Referenzeinheit {{effective}} angezeigt. Einheit oder Zubereitung prüfen.",
+      "unitFamily": "Die Konzentrationseinheit ({{concentrationUnit}}) gehört zu einer anderen Familie als die Dosiseinheit dieses Arzneimittels ({{doseUnit}}). Es erfolgt keine Umrechnung: Zubereitung prüfen.",
+      "titrationEnd": "Ende der Titrationstabelle ({{value}} {{unit}}):",
+      "bolusHighWarn": "Die Aufsättigungsdosis beträgt das {{ratio}}-Fache der höchsten dokumentierten Aufsättigungsdosis für dieses Arzneimittel ({{reference}} {{unit}}). Möglicher Fehler bei Größenordnung oder Einheit: vor der Gabe prüfen.",
+      "bolusHighStrong": "Die Aufsättigungsdosis beträgt das {{ratio}}-Fache der höchsten dokumentierten Aufsättigungsdosis für dieses Arzneimittel ({{reference}} {{unit}}). Größenordnungsfehler sehr wahrscheinlich: nicht ohne Prüfung verabreichen.",
+      "bolusLowWarn": "Die Aufsättigungsdosis beträgt das {{ratio}}-Fache der niedrigsten dokumentierten Aufsättigungsdosis für dieses Arzneimittel ({{reference}} {{unit}}). Möglicher Größenordnungsfehler nach unten.",
+      "bolusLowStrong": "Die Aufsättigungsdosis beträgt nur das {{ratio}}-Fache der niedrigsten dokumentierten Aufsättigungsdosis für dieses Arzneimittel ({{reference}} {{unit}}). Größenordnungsfehler nach unten sehr wahrscheinlich."
+    },
+    "errors": {
+      "reason": {
+        "comma": "Einen Punkt als Dezimaltrennzeichen verwenden (zum Beispiel 0.5), nicht ein Komma.",
+        "letters": "Nur die Zahl eingeben; die Einheit wird bereits angezeigt.",
+        "negative": "Der Wert darf nicht negativ sein.",
+        "zero": "Der Wert muss größer als 0 sein.",
+        "format": "Ungültiges Format: nur Ziffern und ein Dezimalpunkt."
+      },
+      "weight": "Ein Gewicht zwischen 1 und 180 kg eingeben, Grenzen eingeschlossen.",
+      "dose": "Eine positive Zahl eingeben.",
+      "rate": "Eine positive Rate eingeben.",
+      "concentration": "Menge und Volumen müssen positiv sein."
+    },
+    "warn": {
+      "aboveMax": "Über dem angegebenen Maximum ({{value}} {{unit}}).",
+      "aboveRange": "Über dem Referenzbereich (obere Grenze {{value}} {{unit}}).",
+      "belowRange": "Unter dem Referenzbereich bzw. der Anfangsdosis (untere Grenze {{value}} {{unit}})."
+    }
+  },
+  "bolus": {
+    "check": "Aufsättigungsdosis prüfen ({{unit}})",
+    "checkHint": "Optional: eine Aufsättigungsdosis eingeben, um sie nur mit dem dokumentierten Aufsättigungsbereich dieses Arzneimittels zu vergleichen."
   }
 }

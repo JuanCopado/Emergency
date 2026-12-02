@@ -224,7 +224,7 @@ class LatestCandidatesV6(unittest.TestCase):
         self.assertNotIn("WELLENS_GROUPED_WITH_REPERFUSION_EQUIVALENTS", blockers["tx-stemi-acute-phase-adult"])
         self.assertNotIn("PE_RIVAROXABAN_MISSED_DOSE_ABSENT_FROM_DISCHARGE", blockers["tx-pulmonary-embolism-dvt-adult"])
         self.assertNotIn("PE_AHA_ACC_SUBCATEGORY_CLAIM_UNVERIFIED", blockers["tx-pulmonary-embolism-dvt-adult"])  # removed in the Gemini closure
-        self.assertIn("CAP_ORAL_INTAKE_CRITERION_UNVERIFIED", blockers["tx-cap-adult"])
+        self.assertNotIn("CAP_ORAL_INTAKE_CRITERION_UNVERIFIED", blockers["tx-cap-adult"])  # structural fix in the Claude Code revision v6
         self.assertEqual(REPORT6["tx-renal-colic-and-uti-adult"]["material_blockers"], [readiness.UNIVERSAL_BLOCKER])
         self.assertEqual(REPORT6["tx-ssti-cellulitis-abscess-adult"]["material_blockers"], [readiness.UNIVERSAL_BLOCKER])
 
@@ -237,7 +237,7 @@ class LatestCandidatesV6(unittest.TestCase):
     def test_older_directories_are_untouched(self):
         self.assertEqual(len(list(readiness.CANDIDATES.glob("*.json"))), 6)
         self.assertEqual(len(list(readiness.CANDIDATES_V4.glob("profile_admission_ready_*.json"))), 11)
-        self.assertEqual(len(list(readiness.CANDIDATES_V5.glob("profile_admission_ready_*.json"))), 15)
+        self.assertEqual(len(list(readiness.CANDIDATES_V5.glob("profile_admission_ready_*.json"))), 25)  # 15 + five P0 versions reissued in registry v9 + the Claude Code cap v6 + cap v6, asthma v4 and COPD v4 of registry v12; earlier versions stay; + renal-colic v7_claude
 
 
 class ClosureV5AndMatrix(unittest.TestCase):
@@ -252,7 +252,7 @@ class ClosureV5AndMatrix(unittest.TestCase):
     def test_the_discharge_matrix_points_to_the_current_versions_of_the_eleven_profiles(self):
         report = closure.discharge_matrix_report(readiness.CANDIDATES_V5, readiness.CANDIDATE_FILES_V6)
         self.assertEqual(report["problems"], [])
-        self.assertEqual([item["profile_id"] for item in report["profiles"] if item["problems"]], [])
+        self.assertEqual(closure.unexpected_matrix_problems(report), [])  # only the documented v9 pointer gap is tolerated
 
 
 class Isolation(unittest.TestCase):

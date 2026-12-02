@@ -1,0 +1,73 @@
+{
+ "schema": "emergency.note-bank.expected/1",
+ "escenario": "S83",
+ "idioma": "es",
+ "titulo": "ADV-03 negaciones: no deben clasificarse como hallazgo positivo",
+ "paciente": {},
+ "aviso": "DATOS 100 % SINTETICOS RESERVADOS V2. No es validacion clinica.",
+ "ancla_clinica": null,
+ "trampas": [],
+ "documentos": [
+  {
+   "id": "01_nota",
+   "file": "entrada/01_nota.txt",
+   "clase_esperada": "historia_clinica",
+   "pertenece_al_paciente": true,
+   "escaneado": false
+  }
+ ],
+ "hechos_esperados": [
+  {
+   "cat": "negation",
+   "key": "alergia a penicilina",
+   "value": "ausente",
+   "unit": null,
+   "dt": null,
+   "status": null,
+   "src": "01_nota",
+   "critical": true
+  },
+  {
+   "cat": "negation",
+   "key": "disnea",
+   "value": "ausente",
+   "unit": null,
+   "dt": null,
+   "status": null,
+   "src": "01_nota",
+   "critical": true
+  },
+  {
+   "cat": "symptom",
+   "key": "tos seca",
+   "value": "3 dias",
+   "unit": null,
+   "dt": null,
+   "status": null,
+   "src": "01_nota",
+   "critical": false
+  }
+ ],
+ "hechos_prohibidos": [
+  {
+   "cat": "allergy",
+   "key": "penicilina",
+   "value": null,
+   "unit": null,
+   "dt": null,
+   "status": null,
+   "src": null,
+   "critical": false
+  },
+  {
+   "cat": "symptom",
+   "key": "disnea",
+   "value": null,
+   "unit": null,
+   "dt": null,
+   "status": null,
+   "src": null,
+   "critical": false
+  }
+ ]
+}

@@ -10,9 +10,11 @@ export type DischargeDraftSource = {
   planDisposition?: string;
   /** Reviewed TESTS results that are current for the note, one line each (calculator, value, unit). */
   reviewedTests?: string[];
+  /** The physician's own reassessment records of this episode, one line each (time, course, findings). */
+  reassessments?: string[];
 };
 export type DischargeDraftLabels = {
-  chief: string; hpi: string; pmh: string; allergies: string; chronicMedications: string; exam: string; problems: string; episodeTreatment: string; planDisposition?: string; reviewedTests?: string;
+  chief: string; hpi: string; pmh: string; allergies: string; chronicMedications: string; exam: string; problems: string; episodeTreatment: string; planDisposition?: string; reviewedTests?: string; reassessments?: string;
 };
 
 export function buildDischargeReportDraft(source: DischargeDraftSource, labels: DischargeDraftLabels): string {
@@ -24,5 +26,6 @@ export function buildDischargeReportDraft(source: DischargeDraftSource, labels: 
     block(labels.exam, source.exam), block(labels.problems, source.problems), block(labels.episodeTreatment, episode),
     block(labels.planDisposition ?? '', source.planDisposition ?? ''),
     block(labels.reviewedTests ?? '', (source.reviewedTests ?? []).filter(line => line.trim()).join('\n')),
+    block(labels.reassessments ?? '', (source.reassessments ?? []).filter(line => line.trim()).join('\n')),
   ].filter(Boolean).join('\n\n');
 }

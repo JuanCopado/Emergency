@@ -67,24 +67,17 @@ function literalLinks(directory) {
 }
 
 async function checkCatalog(page) {
-  const drug = page.getByLabel('Fármaco o combinación');
-  const regimen = page.getByLabel('Diagnóstico y régimen');
-  await regimen.waitFor();
-  const ids = () => regimen.locator('option').evaluateAll(options => options.map(o => o.value).filter(Boolean).sort());
-  const checkIds = async expected => {
-    await page.waitForFunction(values => {
-      const select = document.querySelectorAll('main select')[1];
-      return select && JSON.stringify([...select.options].map(o => o.value).filter(Boolean).sort()) === JSON.stringify(values);
-    }, expected);
-    assert.deepEqual(await ids(), expected);
-  };
-  await checkIds(catalog.regimens.map(r => r.id).sort());
+  const picker = page.getByLabel('Pautas disponibles');
+  await picker.waitFor();
+  const ids = () => page.locator('[data-regimen-id]').evaluateAll(nodes => nodes.map(n => n.getAttribute('data-regimen-id')).sort());
+  await page.getByRole('button', { name: /pautas restantes/ }).click();
+  assert.deepEqual(await ids(), catalog.regimens.map(r => r.id).sort());
   for (const group of catalog.drugs) {
-    await drug.selectOption(group.id);
-    await checkIds(catalog.regimens.filter(r => r.drug_id === group.id).map(r => r.id).sort());
+    await page.goto(new URL(`/pediatrics?drug=${group.id}`, page.url()).href);
+    await page.getByLabel('Pautas disponibles').waitFor();
+    assert.deepEqual(await ids(), catalog.regimens.filter(r => r.drug_id === group.id).map(r => r.id).sort());
   }
-  await drug.selectOption('');
-  await regimen.selectOption('paracetamol-pain-fever-home');
+  await page.goto(new URL('/pediatrics?regimen=paracetamol-pain-fever-home', page.url()).href);
   await page.locator('form#pediatric-input').waitFor();
   await page.getByLabel('Edad (meses)', { exact: true }).fill('120');
   assert.equal(await page.getByLabel('Edad (meses)', { exact: true }).inputValue(), '120');
@@ -93,37 +86,38 @@ async function checkCatalog(page) {
 }
 
 async function checkPediatricHistory(page, base, verify) {
-  const drug = page.getByLabel('Fármaco o combinación');
-  const regimen = page.getByLabel('Diagnóstico y régimen');
+  const state = () => { const u = new URL(page.url()); return { drug: u.searchParams.get('drug') ?? '', regimen: u.searchParams.get('regimen') ?? '' }; };
   const snapshot = async (mode, expectedDrug, expectedRegimen) => {
     await page.waitForFunction(({ expectedDrug, expectedRegimen }) => {
-      const selects = document.querySelectorAll('main select');
-      return selects[0]?.value === expectedDrug && selects[1]?.value === expectedRegimen;
+      const u = new URL(globalThis.location.href);
+      return (u.searchParams.get('drug') ?? '') === expectedDrug && (u.searchParams.get('regimen') ?? '') === expectedRegimen
+        && document.querySelectorAll('form#pediatric-input').length === (expectedRegimen ? 1 : 0);
     }, { expectedDrug, expectedRegimen });
-    assert.equal(await drug.inputValue(), expectedDrug);
-    assert.equal(await regimen.inputValue(), expectedRegimen);
+    await page.locator(expectedRegimen ? 'form#pediatric-input' : '[aria-label="Pautas disponibles"]').waitFor();
+    assert.deepEqual(state(), { drug: expectedDrug, regimen: expectedRegimen });
     assert.equal(await page.locator('form#pediatric-input').count(), expectedRegimen ? 1 : 0);
+    assert.equal(await page.getByLabel('Pautas disponibles').count(), expectedRegimen ? 0 : 1);
     await verify('/pediatrics', `history-${mode}`);
-    report.pediatric_history.push({ mode, url: page.url(), drug: await drug.inputValue(), regimen: await regimen.inputValue(), status: 'PASS' });
+    report.pediatric_history.push({ mode, url: page.url(), ...state(), status: 'PASS' });
   };
   await page.goto(base + '/pediatrics');
   await snapshot('direct', '', '');
-  await drug.selectOption('paracetamol');
-  await regimen.selectOption('paracetamol-pain-fever-home');
+  await page.getByLabel('Buscar fármaco o indicación').fill('paracetamol');
+  await page.locator('[data-regimen-id="paracetamol-pain-fever-home"]').click();
   await snapshot('selected-paracetamol', 'paracetamol', 'paracetamol-pain-fever-home');
-  await drug.selectOption('fluticasone-propionate');
-  await snapshot('filter-fluticasone', 'fluticasone-propionate', '');
+  await page.getByRole('button', { name: 'Cambiar fármaco o pauta' }).click();
+  await snapshot('change-regimen', 'paracetamol', '');
   await page.goBack();
   await snapshot('back', 'paracetamol', 'paracetamol-pain-fever-home');
   if (screenshots) await page.screenshot({ path: join(screenshots, 'history-back-paracetamol.png'), fullPage: false });
   await page.goForward();
-  await snapshot('forward', 'fluticasone-propionate', '');
+  await snapshot('forward', 'paracetamol', '');
   await page.reload();
-  await snapshot('reload-filter', 'fluticasone-propionate', '');
+  await snapshot('reload-filter', 'paracetamol', '');
   await page.goto(base + '/pediatrics?regimen=paracetamol-pain-fever-home');
-  await snapshot('direct-regimen', 'paracetamol', 'paracetamol-pain-fever-home');
+  await snapshot('direct-regimen', '', 'paracetamol-pain-fever-home');
   await page.reload();
-  await snapshot('reload-regimen', 'paracetamol', 'paracetamol-pain-fever-home');
+  await snapshot('reload-regimen', '', 'paracetamol-pain-fever-home');
   await page.getByRole('link', { name: 'Inicio', exact: true }).click();
   await page.locator('a[href="/pediatrics"]').filter({ visible: true }).first().click();
   await snapshot('internal-link', '', '');
@@ -173,9 +167,9 @@ async function checkBrowserNegatives(page, context, base) {
   } finally { await page.unroute('**/pediatrics?qa=404'); }
 
   await page.goto(base + '/pediatrics');
-  await page.locator('main select').first().waitFor();
-  // Leave one visible select: a correct heading and partial clinical UI must fail.
-  await page.locator('main select').last().evaluate(element => element.remove());
+  await page.locator('main section[aria-label="Selección de pauta"]').waitFor();
+  // Remove the selection panel: a correct heading and partial clinical UI must fail.
+  await page.locator('main section[aria-label="Selección de pauta"]').evaluate(element => element.remove());
   const missing = await inspectRoute(page, '/pediatrics', 200);
   assert.ok(missing.failures.some(failure => failure.startsWith('MISSING_MODULE_CONTROL')));
   record('correct-heading-missing-required-control', missing);
@@ -235,7 +229,12 @@ try {
       const parent = contract.example === '/acute-medications' ? '/drugs'
         : contract.pattern.includes(':id') ? contract.example.slice(0, contract.example.lastIndexOf('/')) : contract.example === '/' ? '/settings' : '/';
       await goto(parent);
-      await page.locator(`a[href="${contract.example}"]`).filter({ visible: true }).first().click();
+      // Long catalogues show the first entries only; a search narrows them to the target, as a clinician would.
+      if (['/procedures', '/clinical'].includes(parent)) await page.locator('main input[type="search"]').fill(contract.example.split('/').pop());
+      // Secondary tools (settings, about, …) live in the "More" menu: open it when no visible link reaches the route.
+      const reach = page.locator(`a[href="${contract.example}"]`).filter({ visible: true });
+      if (await reach.count() === 0) await page.locator('[data-testid^="more-menu-"] button').filter({ visible: true }).first().click();
+      await reach.first().click();
       await verify(contract.example, 'internal');
       errors = []; await page.goBack(); await verify(parent, 'back');
       errors = []; await page.goForward(); await verify(contract.example, 'forward');
@@ -250,7 +249,7 @@ try {
     }
     await checkCatalog(page);
     await page.reload(); await page.locator('form#pediatric-input').waitFor();
-    assert.equal(await page.getByLabel('Diagnóstico y régimen').inputValue(), 'paracetamol-pain-fever-home');
+    assert.equal(new URL(page.url()).searchParams.get('regimen'), 'paracetamol-pain-fever-home');
     await page.setViewportSize({ width: 375, height: 812 });
     await verify('/pediatrics', 'mobile-selected-form');
     if (screenshots) {
