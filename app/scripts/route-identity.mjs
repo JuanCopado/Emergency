@@ -18,7 +18,7 @@ export const ROUTE_CONTRACTS = [
   }],
   ['/insulin-uci', '/insulin-uci', '^Insulinoterapia UCI$', { 'form[aria-label="Formulario de simulación"]': 1 }],
   ['/scores', '/scores', '^Scores clínicos$', { 'main form [data-field]': 1, 'main select': 1 }],
-  ['/pediatrics', '/pediatrics', '^Pediatría ambulatoria$', { 'main select': 2 }],
+  ['/pediatrics', '/pediatrics', '^Pediatría ambulatoria$', { 'main header, main section[aria-label="Selección de pauta"], main form#pediatric-input': 2 }],
   ['/procedures', '/procedures', '^Procedimientos$', { 'main input[type="search"]': 1, 'main a[href^="/procedures/"]': 1 }],
   ['/procedures/:id', '/procedures/PROC-VASC-007', '.+', { 'nav[aria-label="Secciones del procedimiento"]': 1, 'section[aria-label="STOP"]': 1 }],
   ['/fast', '/fast', '^Consulta rápida$', { '[data-testid="fast-input"]': 1 }],

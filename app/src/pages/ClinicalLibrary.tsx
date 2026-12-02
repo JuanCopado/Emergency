@@ -36,6 +36,7 @@ export default function ClinicalLibrary() {
   const [params] = useSearchParams();
   const bundle = params.get('bundle');
   const [query, setQuery] = useState('');
+  const [showAll, setShowAll] = useState(false);
   const sheetRef = useRef<HTMLDivElement>(null);
   const guide = useMemo(() => (id ? getCanonicalGuide(id) : undefined), [id]);
   const related = useMemo(() => (guide ? getRelatedProcedures(guide) : []), [guide]);
@@ -66,7 +67,7 @@ export default function ClinicalLibrary() {
         <p role="status" aria-live="polite" aria-atomic="true" className="text-sm text-muted">{ui('{{count}} de {{total}} módulos', { count: filtered.length, total: canonicalGuides.length })}</p>
         {filtered.length === 0 && <CatalogEmptyState onReset={() => { setQuery(''); searchRef.current?.focus(); }} />}
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((item) => (
+          {(showAll || query.trim() ? filtered : filtered.slice(0, 24)).map((item) => (
             <Link key={item.id} to={`/clinical/${item.id}`} className="card p-4 transition hover:border-primary/60">
               <div className="flex items-start justify-between gap-3">
                 <span className="min-w-0 font-bold">{item.title}</span>
@@ -77,6 +78,7 @@ export default function ClinicalLibrary() {
             </Link>
           ))}
         </div>
+        {!showAll && !query.trim() && filtered.length > 24 && <button type="button" className="btn-ghost min-h-11" onClick={() => setShowAll(true)}>{ui('Ver las {{n}} restantes', { n: filtered.length - 24 })}</button>}
       </div>
     );
   }

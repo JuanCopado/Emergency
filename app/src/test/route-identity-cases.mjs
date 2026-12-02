@@ -5,7 +5,7 @@ import { contractFor, identityProblems, registeredPaths, matchesRegisteredRoute,
 const legacy = JSON.parse(readFileSync(new URL('../../scripts/fixtures/r55-browser-accessibility-audit.json', import.meta.url)));
 const app = readFileSync(new URL('../App.tsx', import.meta.url), 'utf8');
 const valid = () => ({ pathname: '/pediatrics', httpStatus: 200, heading: 'Pediatría ambulatoria', mainVisible: true,
-  probes: { 'main select': 2 }, overlay: false, errors: [] });
+  probes: { 'main header, main section[aria-label="Selección de pauta"], main form#pediatric-input': 2 }, overlay: false, errors: [] });
 
 
 export function registerTests(test) {

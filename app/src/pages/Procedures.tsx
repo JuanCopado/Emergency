@@ -24,6 +24,7 @@ export default function Procedures() {
   const [query, setQuery] = useState('');
   const [family, setFamily] = useState('');
   const [level, setLevel] = useState('');
+  const [showAll, setShowAll] = useState(false);
   const procedure = id ? getCanonicalProcedure(id.toUpperCase()) : undefined;
   const sheet = procedure && getProcedureSheet(procedure.id);
   if (id) return <div lang="es" className="space-y-4">
@@ -70,6 +71,8 @@ export default function Procedures() {
   </div>;
 
   const matches = canonicalProcedures.filter(p => (!family || p.family === family) && (!level || p.level === level) && fold([p.id, p.name, getProcedureSheet(p.id)?.name || '', ...p.aliases].join(' ')).includes(fold(query.trim())));
+  const narrowed = Boolean(query.trim() || family || level);
+  const shownMatches = showAll || narrowed ? matches : matches.slice(0, 24);
   return <div className="space-y-5">
     <header><h1 className="catalog-title">{chrome.title}</h1><p className="mt-2">{chrome.summary}</p><p className="text-sm text-muted">{chrome.note}</p></header>
     <div className="card grid gap-3 p-4 sm:grid-cols-3">
@@ -85,8 +88,9 @@ export default function Procedures() {
       resetLabel={ui('Restablecer búsqueda y filtros')}
       onReset={() => { setQuery(''); setFamily(''); setLevel(''); searchRef.current?.focus(); }}
     />}
-    <ul lang="es" className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{matches.map(p => <li key={p.id} className="min-w-0"><Link to={`/procedures/${p.id}`} className="card block h-full p-4 hover:border-primary">
+    <ul lang="es" className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{shownMatches.map(p => <li key={p.id} className="min-w-0"><Link to={`/procedures/${p.id}`} className="card block h-full p-4 hover:border-primary">
       <p className="text-xs font-semibold text-muted">{p.id} · {p.level}</p><h2 className="mt-1 font-bold">{p.name}</h2><p className="mt-2 text-xs">{p.family}</p><p className="mt-2 text-sm text-warn">⚠ YELLOW · {getProcedureSheet(p.id) ? 'Ficha completa' : 'No disponible'}</p>
     </Link></li>)}</ul>
+    {shownMatches.length < matches.length && <button type="button" className="btn-ghost min-h-11" onClick={() => setShowAll(true)}>{ui('Ver las {{n}} restantes', { n: matches.length - shownMatches.length })}</button>}
   </div>;
 }

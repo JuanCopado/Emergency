@@ -46,23 +46,29 @@ await withClinicalApp(async ({page, base, browser}) => {
     const record = {id:c.id, regimen_id:c.regimen_id, scenario:c.scenario, input: {patient:c.patient, product:c.product, ...Object.fromEntries(Object.keys(selectedLabels).filter(k=>c[k]!==undefined).map(k=>[k,c[k]]))}, expected_rejection:c.expect_rejection, expected:c.expect, expected_alerts:c.expect_alerts, source_band_gap:c.source_band_gap || false};
     try {
       const regimen = catalog.regimens.find(e => e.id === c.regimen_id);
-      await page.goto(`${base}/pediatrics`);
-      await page.getByLabel('Fármaco o combinación').selectOption(regimen.drug_id);
-      await page.getByLabel('Diagnóstico y régimen').selectOption(c.regimen_id);
+      await page.goto(`${base}/pediatrics?regimen=${c.regimen_id}`);
+      await page.locator('form#pediatric-input').waitFor();
+      const openDetails = () => page.evaluate(() => document.querySelectorAll('form#pediatric-input details').forEach(d => { d.open = true; }));
+      await openDetails();
+      const byField = (key) => page.locator(`form#pediatric-input [data-field="${key}"]`);
       for (const [key, value] of Object.entries(c.patient)) {
         if (key === 'allergies' || key === 'active_medications') {
           if (value === null) continue;
-          await page.getByLabel(key === 'allergies' ? 'Alergias: sustancias o clases, separadas por comas' : 'Medicamentos actuales, separados por comas', {exact:true}).fill(value.join(','));
-          await page.getByLabel(key === 'allergies' ? 'Estado de alergias revisado' : 'Medicación actual revisada').check();
+          if (value.length) await byField(key).fill(value.join(','));
+          else await page.getByLabel(key === 'allergies' ? 'Sin alergias conocidas' : 'Sin medicación actual', {exact:true}).check();
         } else {
-          const field = key === 'hepatic_severity' ? page.getByLabel(/^Gravedad de insuficiencia hepática/) : page.getByLabel(labels[key] || key.replaceAll('_', ' '), {exact:true});
-          if (typeof value === 'boolean') await field.selectOption(value ? 'yes' : 'no');
+          // Fields the regimen does not need are not asked; a flag shown as a checkbox is ticked only when true.
+          await openDetails();
+          const field = byField(key);
+          if (await field.count() === 0) { (record.fields_not_asked ||= []).push(key); continue; }
+          if (typeof value === 'boolean') { if (value) await field.check(); }
           else if (key === 'hepatic_severity') await field.selectOption(value);
           else await field.fill(String(value));
         }
       }
       for (const [key, title] of Object.entries(selectedLabels)) if (c[key] !== undefined) await page.getByLabel(title).fill(String(c[key]));
       if (c.product) {
+        await openDetails();
         await page.getByLabel('Concentración verificada (mg/mL)', {exact:true}).fill(String(c.product.concentration_mg_per_ml));
         await page.getByLabel('He verificado la concentración del producto exacto', {exact:true}).check();
       }

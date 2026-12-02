@@ -47,8 +47,9 @@ describe('FAST inline existing calculators', () => {
     await open('amoxicilina para otitis');
     await user.click(await screen.findByTestId('fast-inline-ped:amoxicillin'));
     const opened = await screen.findByTestId('fast-inline-open');
-    const drugSelect = within(opened).getAllByRole('combobox')[0] as HTMLSelectElement;
-    expect(drugSelect.value).toBe('amoxicillin');
+    const items = within(within(opened).getByLabelText('Pautas disponibles')).getAllByRole('listitem');
+    expect(items.length).toBeGreaterThan(0);
+    for (const item of items) expect(item.textContent).toMatch(/amoxicilina/i);
     expect(within(opened).queryByRole('heading', { level: 1 })).toBeNull();
     expect(screen.getByTestId('where').textContent).not.toContain('drug=');
   });
@@ -103,9 +104,7 @@ describe('FAST inline existing calculators', () => {
     const opened = await screen.findByTestId('fast-inline-open');
     expect(screen.getByTestId('fast-prefill-note')).toBeTruthy();
     // The regimen is chosen by the physician; the data then appears in the numeric boxes.
-    const regimenSelect = within(opened).getAllByRole('combobox')[1] as HTMLSelectElement;
-    const firstRegimen = [...regimenSelect.options].find(o => o.value)!.value;
-    await user.selectOptions(regimenSelect, firstRegimen);
+    await user.click(within(within(opened).getByLabelText('Pautas disponibles')).getAllByRole('button')[0]!);
     await waitFor(() => expect(within(opened).getAllByRole('textbox').some(el => (el as HTMLInputElement).value === '11')).toBe(true));
     expect(within(opened).getAllByRole('textbox').some(el => (el as HTMLInputElement).value === '18')).toBe(true);
     for (const box of within(opened).queryAllByRole('checkbox')) expect((box as HTMLInputElement).checked).toBe(false);

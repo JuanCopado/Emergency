@@ -27,7 +27,7 @@ for (const field of ['Peso real (kg)', 'Peso ideal (kg)']) {
       result: { dosing_weight_kg: Number(value) }, safety: { prescription_status: 'REVIEW_REQUIRED', alerts: [] } }));
     await mount();
     enter('Edad (meses)', '120'); enter('Peso real (kg)', '55'); enter('Peso ideal (kg)', '35');
-    enter('home analgesia antipyresis appropriate', 'yes');
+    fireEvent.click(screen.getByLabelText('home analgesia antipyresis appropriate'));
     enter(field, value); submit();
     await screen.findByRole('region', { name: 'Resultado pediátrico' });
     const payload = JSON.parse(String(fetcher.mock.calls[0]?.[1]?.body));

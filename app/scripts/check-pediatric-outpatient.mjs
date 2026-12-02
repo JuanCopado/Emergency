@@ -34,9 +34,11 @@ try {
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('http://127.0.0.1:4174/pediatrics');
   await page.getByRole('heading', { name: 'Pediatría ambulatoria' }).waitFor();
-  assert.equal(await page.getByLabel('Diagnóstico y régimen').locator('option').count(), 90);
-  assert.equal(await page.getByLabel('Fármaco o combinación').locator('option').count(), 53);
-  const choose = (id) => page.getByLabel('Diagnóstico y régimen').selectOption(id);
+  await page.getByRole('button', { name: /pautas restantes/ }).click();
+  assert.equal(await page.getByLabel('Pautas disponibles').getByRole('listitem').count(), 89);
+  const choose = async (id) => { await page.goto(`http://127.0.0.1:4174/pediatrics?regimen=${id}`); await page.locator('form#pediatric-input').waitFor(); };
+  const openDetails = () => page.evaluate(() => document.querySelectorAll('form#pediatric-input details').forEach(d => { d.open = true; }));
+  const tick = (name) => page.getByLabel(name, { exact: true }).check();
   const calculate = () => page.getByRole('button', { name: 'Comprobar y calcular' }).click();
   const result = () => page.getByRole('region', { name: 'Resultado pediátrico' });
   await choose('paracetamol-pain-fever-home');
@@ -47,7 +49,7 @@ try {
   await calculate(); await result().waitFor();
   assert.match(await result().innerText(), /Cálculo bloqueado/);
   console.log('PASS real API: missing home gate blocks paracetamol');
-  await page.getByLabel('home analgesia antipyresis appropriate', { exact: true }).selectOption('yes');
+  await tick('home analgesia antipyresis appropriate'); await openDetails();
   await page.getByLabel('Concentración verificada (mg/mL)', { exact: true }).fill('24');
   await page.getByLabel('He verificado la concentración del producto exacto', { exact: true }).check();
   await calculate(); await result().waitFor();
@@ -78,7 +80,7 @@ try {
   await choose('dexamethasone-croup-mild-moderate');
   await page.getByLabel('Edad (meses)', { exact: true }).fill('48');
   await page.getByLabel('Peso real (kg)', { exact: true }).fill('18');
-  await page.getByLabel('croup discharge criteria met', { exact: true }).selectOption('yes');
+  await tick('croup discharge criteria met'); await openDetails();
   await page.getByLabel('Concentración verificada (mg/mL)', { exact: true }).fill('0.4');
   await page.getByLabel('He verificado la concentración del producto exacto', { exact: true }).check();
   await calculate(); await result().waitFor();
@@ -87,7 +89,7 @@ try {
   await choose('rizatriptan-migraine-rch');
   await page.getByLabel('Edad (meses)', { exact: true }).fill('120');
   await page.getByLabel('Peso real (kg)', { exact: true }).fill('40');
-  await page.getByLabel('secondary headache red flags excluded', { exact: true }).selectOption('yes');
+  await tick('secondary headache red flags excluded');
   await calculate(); await page.getByRole('alert').filter({ hasText: 'no matching' }).waitFor();
   assert.equal(await result().count(), 0);
   console.log('PASS real API: unresolved 40 kg rizatriptan boundary remains blocked');
