@@ -64,21 +64,31 @@ def versions():
     import importlib.metadata as md, pytesseract
     return {'tesseract': str(pytesseract.get_tesseract_version()), 'pytesseract': md.version('pytesseract'), 'rapidocr': md.version('rapidocr-onnxruntime'), 'onnxruntime': md.version('onnxruntime')}
 
+def recognize(path, lang, dpi=200, keep_images=False, save_pages=None):
+    """Both engines over every page of one file. With keep_images the PNG/JPEG bytes the engines read are returned too."""
+    v = versions(); out = []
+    for number, img in enumerate(pages_of(path, dpi), start=1):
+        data = open(img, 'rb').read()
+        sha = hashlib.sha256(data).hexdigest()
+        if save_pages:
+            os.makedirs(save_pages, exist_ok=True)
+            import shutil; shutil.copyfile(img, os.path.join(save_pages, f'page_{number}_{sha[:12]}{os.path.splitext(img)[1].lower()}'))
+        t0 = time.time(); tt, tc = tesseract_read(img, lang); t1 = time.time(); rt, rc = rapid_read(img); t2 = time.time()
+        page = {'page': number, 'image_sha256': sha, 'tesseract': {'text': tt, 'line_conf': tc, 'seconds': round(t1 - t0, 3)}, 'rapidocr': {'text': rt, 'line_conf': rc, 'seconds': round(t2 - t1, 3)}}
+        if keep_images:
+            import base64
+            page['image_mime'] = 'image/png' if data[:8] == b'\x89PNG\r\n\x1a\n' else 'application/octet-stream'
+            page['image_b64'] = base64.b64encode(data).decode('ascii')
+        out.append(page)
+    return {'engines': v, 'pages': out}
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('file'); ap.add_argument('--lang', required=True); ap.add_argument('--dpi', type=int, default=200)
     ap.add_argument('--save-pages', default=None, help='copy each page image the engines read into this folder (named by SHA-256) so the physician can check identity on it')
     a = ap.parse_args()
     if a.lang in UNSUPPORTED or a.lang not in TESS:
         print(json.dumps({'error': 'unsupported_language', 'lang': a.lang})); return 2
-    v = versions(); out = []
-    for number, img in enumerate(pages_of(a.file, a.dpi), start=1):
-        sha = hashlib.sha256(open(img, 'rb').read()).hexdigest()
-        if a.save_pages:
-            os.makedirs(a.save_pages, exist_ok=True)
-            import shutil; shutil.copyfile(img, os.path.join(a.save_pages, f'page_{number}_{sha[:12]}{os.path.splitext(img)[1].lower()}'))
-        t0 = time.time(); tt, tc = tesseract_read(img, a.lang); t1 = time.time(); rt, rc = rapid_read(img); t2 = time.time()
-        out.append({'page': number, 'image_sha256': sha, 'tesseract': {'text': tt, 'line_conf': tc, 'seconds': round(t1 - t0, 3)}, 'rapidocr': {'text': rt, 'line_conf': rc, 'seconds': round(t2 - t1, 3)}})
-    print(json.dumps({'engines': v, 'pages': out}, ensure_ascii=False)); return 0
+    print(json.dumps(recognize(a.file, a.lang, a.dpi, False, a.save_pages), ensure_ascii=False)); return 0
 
 if __name__ == '__main__':
     sys.exit(main())

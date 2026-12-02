@@ -1,0 +1,102 @@
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import '../i18n';
+import { ClinicalNoteDraftProvider } from './draft';
+import IntegrationPanel from './IntegrationPanel';
+import { hasLocalIdentifierLabel } from './privacy';
+import type { NoteField } from './textStructuring';
+import { sha256Hex } from './ocr/sidecarJson';
+
+vi.mock('../lib/score-pdf', () => ({ readPdf: vi.fn(async () => []) }));
+const empty: Record<NoteField, string> = { chief: '', hpi: '', pmh: '', meds: '', allergies: '', exam: '', problems: '', plan: '' };
+const IMAGE = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 7, 7, 7]);
+const LAB = 'Paciente: JUAN PRUEBA\nNHC: SX0001\nAnalitica:\nFecha extraccion: 2026-11-29 08:15\nPotasio 5,1 mmol/L\nCreatinina 1,62 mg/dL';
+const run = (text: string) => ({ text, line_conf: text.split('\n').map(() => 0.95) });
+const b64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes));
+let SHA = '';
+
+type Mode = 'ok' | 'down' | 'mismatch' | 'fail';
+function mockService(mode: Mode, a = LAB, b = LAB) {
+  const calls: string[] = [];
+  const fetcher = vi.fn(async (input: RequestInfo | URL) => {
+    const url = String(input); calls.push(url);
+    if (mode === 'down') throw new TypeError('network');
+    if (url.endsWith('/health')) return new Response(JSON.stringify({ service: 'emergency-ocr-local', ready: true, languages: ['es', 'pt', 'en'], engines: { tesseract: '5' } }), { status: 200 });
+    if (mode === 'fail') return new Response(JSON.stringify({ error: 'recognition_failed' }), { status: 500 });
+    const sha = mode === 'mismatch' ? 'f'.repeat(64) : SHA;
+    return new Response(JSON.stringify({ engines: { tesseract: '5', rapidocr: '1' }, seconds: 2, pages: [{ page: 1, image_sha256: sha, image_mime: 'image/png', image_b64: b64(IMAGE), tesseract: run(a), rapidocr: run(b) }] }), { status: 200 });
+  });
+  vi.stubGlobal('fetch', fetcher);
+  return calls;
+}
+beforeAll(async () => { SHA = await sha256Hex(IMAGE.buffer.slice(0) as ArrayBuffer); URL.createObjectURL = vi.fn(() => 'blob:image'); URL.revokeObjectURL = vi.fn(); });
+afterEach(() => { vi.unstubAllGlobals(); });
+
+function setup(language = 'es') {
+  render(<ClinicalNoteDraftProvider><IntegrationPanel current={empty} onApply={vi.fn()} onUseAsReport={() => 'added'} hasIdentifier={hasLocalIdentifierLabel} /></ClinicalNoteDraftProvider>);
+  fireEvent.change(screen.getByTestId('integration-input-language'), { target: { value: language } });
+}
+const choose = (name = 'analitica.pdf', type = 'application/pdf') => fireEvent.change(screen.getByTestId('ocr-document'), { target: { files: [new File([new Uint8Array([37, 80, 68, 70, 45])], name, { type })] } });
+
+describe('OCR direct upload (PDF or image, local service, review on the same screen)', () => {
+  it('a PDF is read by the local service and its original page appears with no JSON handled by the user', async () => {
+    const calls = mockService('ok'); setup(); choose();
+    expect(await screen.findByTestId('ocr-page')).toBeTruthy();
+    expect(screen.getByTestId('ocr-image')).toBeTruthy();
+    expect(screen.queryByTestId('ocr-image-missing')).toBeNull();
+    expect(calls.some(url => url.includes('/api/ocr-local/recognize?lang=es'))).toBe(true);
+    expect(calls.every(url => url.startsWith('/api/ocr-local/'))).toBe(true);
+    expect((screen.getByTestId('ocr-advanced') as HTMLDetailsElement).open).toBe(false);
+  });
+  it('safeguards are unchanged: nothing reaches the integration until identity and each field are confirmed', async () => {
+    mockService('ok'); setup(); choose(); await screen.findByTestId('ocr-page');
+    const apply = screen.getByTestId('ocr-apply') as HTMLButtonElement;
+    expect(apply.disabled).toBe(true);
+    fireEvent.click(screen.getByTestId('ocr-identity-confirm'));
+    expect(apply.disabled).toBe(true);
+    for (const field of screen.getAllByTestId('ocr-field')) fireEvent.click(within(field).getByTestId('ocr-field-confirm'));
+    await waitFor(() => expect(apply.disabled).toBe(false));
+    fireEvent.click(apply);
+    await waitFor(() => expect(screen.getByTestId('integration-docs').textContent).toMatch(/analitica/));
+    expect(screen.queryByTestId('integration-ocr-reconfirm')).toBeNull();
+  });
+  it('engines that disagree leave the field illegible also on the direct path', async () => {
+    mockService('ok', LAB, LAB.replace('1,62', '1,82')); setup(); choose(); await screen.findByTestId('ocr-page');
+    const illegible = screen.getAllByTestId('ocr-field').filter(field => within(field).queryByTestId('ocr-field-confirm') === null);
+    expect(illegible.length).toBeGreaterThan(0);
+  });
+  it('without the document language chosen the direct input is disabled', () => {
+    mockService('ok');
+    render(<ClinicalNoteDraftProvider><IntegrationPanel current={empty} onApply={vi.fn()} onUseAsReport={() => 'added'} hasIdentifier={hasLocalIdentifierLabel} /></ClinicalNoteDraftProvider>);
+    expect((screen.getByTestId('ocr-document') as HTMLInputElement).disabled).toBe(true);
+  });
+  it('unsupported OCR languages (Arabic, Hindi) never reach the service', () => {
+    const calls = mockService('ok'); setup('ar');
+    expect((screen.getByTestId('ocr-document') as HTMLInputElement).disabled).toBe(true);
+    expect(calls.filter(url => url.includes('/recognize'))).toHaveLength(0);
+  });
+  it('a service that is not running is explained and nothing is incorporated', async () => {
+    mockService('down'); setup();
+    await screen.findByTestId('ocr-service-down');
+    choose();
+    await waitFor(() => expect(screen.getByTestId('ocr-message').textContent).toMatch(/no responde/));
+    expect(screen.queryByTestId('ocr-page')).toBeNull();
+  });
+  it('a page image whose SHA-256 differs from the declared one is refused', async () => {
+    mockService('mismatch'); setup(); choose();
+    await waitFor(() => expect(screen.getByTestId('ocr-message').textContent).toMatch(/SHA-256/));
+    expect(screen.queryByTestId('ocr-page')).toBeNull();
+  });
+  it('a recognition failure and an unsupported file type are reported without a partial reading', async () => {
+    mockService('fail'); setup(); choose();
+    await waitFor(() => expect(screen.getByTestId('ocr-message').textContent).toMatch(/No se pudo leer/));
+    expect(screen.queryByTestId('ocr-page')).toBeNull();
+    choose('notas.txt', 'text/plain');
+    await waitFor(() => expect(screen.getByTestId('ocr-message').textContent).toMatch(/Formato no admitido/));
+  });
+  it('the interface translation is declared apart from the OCR evidence of the document language', () => {
+    mockService('ok'); setup('es');
+    expect(screen.getByTestId('ocr-evidence').textContent).toMatch(/20 documentos sintéticos/);
+    expect(screen.getByTestId('ocr-evidence').textContent).toMatch(/no implica/);
+  });
+});

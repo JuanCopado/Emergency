@@ -5,6 +5,8 @@ import { readPage, type PageReading } from './ocr/agreement';
 import { blockers, confirm, confirmedText, edit, initialReviews, reject, type FieldReview, type IdentityReview } from './ocr/review';
 import { OCR_UNSUPPORTED } from './ocr/agreement';
 import { parseSidecar, sha256Hex } from './ocr/sidecarJson';
+import { OCR_ACCEPT, OcrServiceError, recognizeFile, serviceHealth, type ServiceHealth } from './ocr/service';
+import { declarationOf } from './ocr/support';
 
 type Props = {
   /** Language of the scanned documents (the input-language selector of the integration panel); null when it is not chosen yet. */
@@ -29,10 +31,40 @@ export default function OcrReviewPanel({ language, onApply }: Props) {
   const [images, setImages] = useState<Record<string, string>>({});
   const [message, setMessage] = useState('');
   const urls = useRef<string[]>([]);
-  useEffect(() => () => { urls.current.forEach(url => URL.revokeObjectURL(url)); }, []);
+  const [busy, setBusy] = useState(false);
+  const [health, setHealth] = useState<ServiceHealth | null | undefined>(undefined);
+  const abort = useRef<AbortController | null>(null);
+  useEffect(() => () => { urls.current.forEach(url => URL.revokeObjectURL(url)); abort.current?.abort(); }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+    void serviceHealth(controller.signal).then(result => { if (!controller.signal.aborted) setHealth(result); });
+    return () => controller.abort();
+  }, []);
   const lang = language ?? '';
   const unsupported = lang !== '' && OCR_UNSUPPORTED.has(lang);
+  const evidence = lang === '' ? null : declarationOf(lang).ocrEvidence;
+  const notOffered = health && lang !== '' && health.languages.length > 0 && !health.languages.includes(lang);
 
+  /** Direct path: the physician picks the PDF or image; the local service reads it and returns the pages it read. */
+  async function processDocument(file: File | undefined) {
+    if (!file || (language ?? null) === null || unsupported) return;
+    setMessage(''); setLoaded(null); setBusy(true);
+    abort.current?.abort(); const controller = new AbortController(); abort.current = controller;
+    try {
+      const reading = await recognizeFile(file, lang, controller.signal);
+      const pages = reading.output.pages.map(raw => readPage({ language: lang, page: raw.page, imageSha256: raw.imageSha256, labelEngine: raw.tesseract, otherEngine: raw.rapidocr }));
+      const next: Record<string, string> = {};
+      for (const [sha, blob] of Object.entries(reading.images)) { const url = URL.createObjectURL(blob); urls.current.push(url); next[sha] = url; }
+      setImages(current => ({ ...current, ...next }));
+      setLoaded({ name: file.name, pages, reviews: pages.map(initialReviews), identity: pages.map(() => noIdentity), dateConfirmed: pages.map(() => false) });
+      setHealth(current => current ?? { ready: true, languages: [], engines: {} });
+    } catch (error) {
+      if (controller.signal.aborted) return;
+      const code = error instanceof OcrServiceError ? error.code : 'recognition_failed';
+      if (code === 'unavailable') setHealth(null);
+      setMessage((copy.serviceErrors as Record<string, string>)[code] ?? copy.serviceErrors.recognition_failed);
+    } finally { if (abort.current === controller) { setBusy(false); abort.current = null; } }
+  }
   async function loadSidecar(file: File | undefined) {
     if (!file) return;
     setMessage('');
@@ -66,7 +98,7 @@ export default function OcrReviewPanel({ language, onApply }: Props) {
     if (!loaded || usable.length === 0) return;
     const text = state.flatMap((entry, index) => (entry.blocked.length === 0 ? [confirmedText(entry.page, loaded.reviews[index] as FieldReview[], entry.identity)] : [])).filter(Boolean).join('\n');
     if (!text) return;
-    onApply({ ...makeDoc({ id: `ocr-${usable.map(entry => entry.page.imageSha256.slice(0, 8)).join('-')}`, name: loaded.name.replace(/\.json$/i, ''), kind: 'pdf', text }), ocr: true });
+    onApply({ ...makeDoc({ id: `ocr-${usable.map(entry => entry.page.imageSha256.slice(0, 8)).join('-')}`, name: loaded.name.replace(/\.(json|pdf|png|jpe?g|tiff?|webp)$/i, ''), kind: 'pdf', text }), ocr: true });
     setMessage(fillCopy(copy.applied, { pages: usable.length }));
     setLoaded(null);
   }
@@ -77,6 +109,19 @@ export default function OcrReviewPanel({ language, onApply }: Props) {
       <p className="mt-1 text-sm text-muted">{copy.intro}</p>
       {(language ?? null) === null && <p role="alert" className="mt-2 text-sm text-warn" data-testid="ocr-language-needed">{copy.languageNeeded}</p>}
       {unsupported && <p role="alert" className="mt-2 text-sm text-danger" data-testid="ocr-unsupported">{copy.unsupported}</p>}
+      {evidence && <p className="mt-2 text-xs text-muted" data-testid="ocr-evidence">{(copy.evidence as Record<string, string>)[evidence]} {copy.translationNotValidation}</p>}
+      <div className="mt-3 rounded-xl border border-border p-3" data-testid="ocr-direct">
+        <label className="block"><span className="label">{copy.loadDocument}</span>
+          <input type="file" accept={OCR_ACCEPT} className="mt-1 w-full max-w-full" data-testid="ocr-document" aria-label={copy.loadDocument} disabled={(language ?? null) === null || unsupported || busy || !!notOffered}
+            onChange={event => { void processDocument(event.target.files?.[0]); event.target.value = ''; }} /></label>
+        <p className="mt-1 text-xs text-muted">{copy.loadDocumentHint}</p>
+        {busy && <p role="status" className="mt-2 text-sm" data-testid="ocr-busy">{copy.processing}</p>}
+        {health === null && <p role="alert" className="mt-2 text-sm text-warn" data-testid="ocr-service-down">{copy.serviceDown}</p>}
+        {notOffered && <p role="alert" className="mt-2 text-sm text-warn" data-testid="ocr-language-not-installed">{copy.languageNotInstalled}</p>}
+        {health?.ready && <p className="mt-2 text-xs text-muted" data-testid="ocr-service-ready">{copy.serviceReady}</p>}
+      </div>
+      <details className="mt-3" data-testid="ocr-advanced">
+        <summary className="cursor-pointer text-sm font-semibold">{copy.advancedTitle}</summary>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <label className="block"><span className="label">{copy.loadSidecar}</span>
           <input type="file" accept=".json,application/json" className="mt-1 w-full max-w-full" data-testid="ocr-sidecar" aria-label={copy.loadSidecar} disabled={(language ?? null) === null || unsupported} onChange={event => { void loadSidecar(event.target.files?.[0]); event.target.value = ''; }} /></label>
@@ -84,6 +129,7 @@ export default function OcrReviewPanel({ language, onApply }: Props) {
           <input type="file" multiple accept="image/png,image/jpeg,image/tiff,image/webp" className="mt-1 w-full max-w-full" data-testid="ocr-images" aria-label={copy.loadImages} onChange={event => { void loadImages(event.target.files); event.target.value = ''; }} /></label>
       </div>
       <p className="mt-1 text-xs text-muted">{copy.loadHint}</p>
+      </details>
       <p role="status" aria-live="polite" className="mt-2 text-sm" data-testid="ocr-message">{message}</p>
 
       {loaded && state.map(({ page, identity, blocked }, index) => {
