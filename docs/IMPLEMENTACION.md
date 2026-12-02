@@ -1,10 +1,17 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Regeneración de una pauta procedente de FAST · 02/12/2026
+
+- Continuación aislada desde PR186 `9e994d9c4ce7ae9163482c679329c3b555d509a7`. Se reprodujeron dos caminos de P1-2: la acción adyacente se deshabilitaba con selección manual vacía y usaba la ruta manual cuando había etiqueta. El 4/4 de CI de PR186 permanece como evidencia de ese SHA.
+- La acción junto al aviso utiliza la consulta visible en FAST cuando ese fue el origen de la pauta aplicada. La ruta manual conserva su selección. El estado se guarda en memoria por episodio. Se mantienen la aplicación explícita de la nueva propuesta, la pauta editada y la revisión ligada al contenido.
+- Dos fallos sobre el candidato congelado y control manual positivo. En la continuación pasan los tres casos focales, 66/66 en las dos suites relacionadas, TypeScript, lint focal y compilación directa de Vite. Chrome en Windows x64 con backend real comprobó la regeneración FAST con consulta editada sin reemplazar la pauta previa. El preflight completo local requiere el checkout íntegro.
+- [Acuse de Work](https://drive.google.com/file/d/1ofWinFcL0YF1y90BeSLmObm9stjqbKLB/view). Conservadas las pruebas físicas de PR185 y su alcance. La evaluación en JUAN-C y el paquete individual autenticado quedan pendientes. **CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false**.
+
 ## Cierre focal de usabilidad de la pauta y ciclo Work · 02/12/2026
 
 - Continuación aislada de PR185 `6858282c052025d8e34b7e0d1d25666e0c5a7c00`: corregidos los dos P1 y cinco P2 de Claude. Las alertas detectadas mantienen su prioridad al caducar; un aviso permite actualizar la propuesta sin sobrescribir la pauta; la vista previa se renueva explícitamente y protege la copia frente a respuestas tardías. Plantillas de infusión, bloqueos accesibles y navegación directa a secciones/revisión conservan el contenido y las compuertas.
 - 98/98 pruebas focales, build/TypeScript y lint sin errores; revisión interna independiente y 12 estados de navegador real Linux. La navegación móvil evita recorrer todo el panel, pero su altura total no se ha reducido. CI y prueba física del nuevo SHA se registran en el recibo; no heredan el verde ni la prueba de PR185. [Resultado y límites](coordination/therapy-review-closure-20261202/RESULTADO.md).
-- [Work v6](https://drive.google.com/file/d/12VLmEBVxFqw-pQmjuQEHOsoxdwlJa23k/view), depositado y cotejado, asigna pruebas físicas del delta, auditoría externa, originales faltantes y empaquetado. Seguimiento horario «Cierre Emergency con Work» activo para continuar el ciclo sin recordatorios, avisando solo de cambios materiales. Un seguimiento activo no acredita ejecución de Work; el acuse v6 queda pendiente.
+- [Work v6](https://drive.google.com/file/d/12VLmEBVxFqw-pQmjuQEHOsoxdwlJa23k/view), depositado y cotejado, asigna pruebas físicas del delta, auditoría externa, originales faltantes y empaquetado. Seguimiento horario «Cierre Emergency con Work» activo para continuar el ciclo sin recordatorios, avisando solo de cambios materiales. Un seguimiento activo no acredita ejecución de Work; el acuse v6 se enlaza en la entrada de Work anterior.
 - La recepción física de PR185 está cotejada: manifiesto, fuentes y seis PDF/DOCX consistentes; dos JSON, frontend anunciado y recibo bruto exitoso de Claude aún no adjuntos. Antigravity no ha emitido dictamen; AI Studio requiere resolver su diálogo por el titular. FID06 permanece 0/2 originales, sin repetir búsquedas sin pista. Carpeta común obligatoria, versiones inmutables y bytes/SHA comprobados tras descargar.
 - Se preservan main, PR184/185, STATE.md, pins, canon y decisiones del propietario. **CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false**.
 

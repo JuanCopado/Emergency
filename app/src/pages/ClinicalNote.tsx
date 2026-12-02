@@ -223,6 +223,7 @@ function ClinicalNoteEditor(){
  const [therapeuticPlan,setTherapeuticPlan]=useNoteDraftField('therapeuticPlan');
  const [therapeuticReview,setTherapeuticReview]=useNoteDraftField('therapeuticReview');
  const [therapyGeneratedContext,setTherapyGeneratedContext]=useNoteDraftField('therapyGeneratedContext');
+ const [therapyGeneratedFromQuery,setTherapyGeneratedFromQuery]=useNoteDraftField('therapyGeneratedFromQuery');
  const [therapyValidatedSnapshot,setTherapyValidatedSnapshot]=useNoteDraftField('therapyValidatedSnapshot');
  const [therapyOriginalSections,setTherapyOriginalSections]=useNoteDraftField('therapyOriginalSections');
  const [therapyOriginalMetadata,setTherapyOriginalMetadata]=useNoteDraftField('therapyOriginalMetadata');
@@ -564,6 +565,7 @@ function ClinicalNoteEditor(){
  // P2: alerts are stale only when the case/context changed. A free-text edit leaves them as computed for the generated text,
  // and a current manual review of this version is never presented as missing.
  const therapyAlertStaleness=therapeuticPlan&&!therapyCaseCurrent?(therapyGeneratedContext===null?'authorization-revoked':'case-change'):null;
+ const regenerateFromFlowQuery=therapyAlertStaleness!==null&&therapyGeneratedFromQuery;
  const therapyAlertsEdited=Boolean(therapeuticPlan&&therapyCaseCurrent&&therapyEdited);
  latestNoteSnapshot.current=()=>{try{return noteRequestSnapshot(buildNote());}catch{return null;}};
  const testsCandidateCurrent=Boolean(testsCandidate&&testsCandidate.snapshot===latestNoteSnapshot.current());
@@ -701,6 +703,7 @@ function ClinicalNoteEditor(){
    setTherapyOriginalMetadata(therapySourceSnapshot(proposed));
    setTherapeuticPlan(next);
    setTherapyGeneratedContext(contextSnapshot);
+   setTherapyGeneratedFromQuery(Boolean(result.query.trim()));
    setTherapyEditing(includePrior);
    setTherapeuticReview(null);
    setTherapyValidatedSnapshot(null);
@@ -1035,7 +1038,8 @@ function ClinicalNoteEditor(){
       onWeight={value=>{setTherapyWeight(value);touch();}} allergiesReviewed={therapyAllergiesReviewed}
       onAllergiesReviewed={checked=>{setTherapyAllergiesReviewed(checked);touch();}} recordedAllergies={allergies}
       privacyReviewed={privacyAck} onPrivacyReviewed={changePrivacy}
-      canSuggest={canSuggestTherapy&&Boolean(therapySelection.label.trim())} busy={therapyBusy} onSuggest={()=>void requestTherapy()}
+      canSuggest={regenerateFromFlowQuery?flowCanRun&&Boolean(flowQuery.trim()):canSuggestTherapy&&Boolean(therapySelection.label.trim())}
+      busy={therapyBusy} onSuggest={()=>void (regenerateFromFlowQuery?runFlow(flowQuery):requestTherapy())}
       plan={therapeuticPlan} reviewValid={therapyReviewValid}
       editing={therapyEditing} onEdit={()=>{setTherapyEditing(true);touch();}} onSection={changeTherapySection}
       confirmations={therapyConfirmations} onConfirmation={changeTherapyConfirmation}
