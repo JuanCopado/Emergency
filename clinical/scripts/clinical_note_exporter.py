@@ -58,6 +58,27 @@ def _txt(value):
     if isinstance(value, dict): return ", ".join(f"{k}: {_txt(v)}" for k,v in value.items() if v not in (None,"",[],{}))
     return str(value)
 
+_CODE_TEXT = {
+    "female": {"es": "femenino", "pt": "feminino", "en": "female", "zh": "女"},
+    "male": {"es": "masculino", "pt": "masculino", "en": "male", "zh": "男"},
+    "intersex": {"es": "intersexual", "pt": "intersexo", "en": "intersex", "zh": "间性"},
+    "unknown": {"es": "no registrado", "pt": "não registado", "en": "not recorded", "zh": "未记录"},
+    "treating_clinician": {"es": "médico responsable", "pt": "médico responsável", "en": "treating clinician", "zh": "主管医生"},
+    "clinical_pseudonymized": {"es": "seudonimización clínica", "pt": "pseudonimização clínica", "en": "clinical pseudonymization", "zh": "临床假名化"},
+    "external_anonymized": {"es": "anonimización externa", "pt": "anonimização externa", "en": "external anonymization", "zh": "外部匿名化"},
+}
+
+
+def _code_txt(language, value):
+    """Internal enumeration codes are shown in the document language; unknown values stay verbatim."""
+    entry = _CODE_TEXT.get(value) if isinstance(value, str) else None
+    if not entry:
+        return value
+    key = language if language in {"en", "zh"} else ("es" if str(language).lower().startswith("es") else "pt")
+    return entry[key]
+
+
+
 def _allergy_txt(value):
     """Allergy entry as readable text: the internal field names (substance, class...) are not shown in the export."""
     if isinstance(value, dict) and value.get("confirmed") is None and value.get("substance"):
@@ -189,13 +210,13 @@ def note_to_sections(note, document="full"):
     context = [
         f"ID seudónimo del episodio: {e.get('encounter_id','')}" if es else f"ID pseudónimo do episódio: {e.get('encounter_id','')}",
         f"Edad: {age_text}" if es else f"Idade: {age_text}",
-        f"Sexo: {e.get('sex','')}",
+        f"Sexo: {_code_txt(language, e.get('sex',''))}",
     ]
     if language in {"en", "zh"}:
         context = [
             f"{export_label(language, 'ID pseudónimo do episódio')}: {e.get('encounter_id', '')}",
             f"{export_label(language, 'Idade')}: {age_text}",
-            f"{export_label(language, 'Sexo')}: {e.get('sex', '')}",
+            f"{export_label(language, 'Sexo')}: {_code_txt(language, e.get('sex', ''))}",
         ]
     context_fields = (
         ("origin", "Origen" if es else "Origem"),
@@ -336,9 +357,9 @@ def note_to_sections(note, document="full"):
     p = note["privacy"]
     cv = note.get("clinician_validation", {})
     validation_lines = [
-        ("Modo de privacidad: " if es else "Modo de privacidade: ") + str(p.get("mode")),
+        ("Modo de privacidad: " if es else "Modo de privacidade: ") + str(_code_txt(language, p.get("mode"))),
         ("Revisión clínica: " if es else "Revisão clínica: ") + ("sí" if es and cv.get("reviewed") else "sim" if cv.get("reviewed") else "no" if es else "não"),
-        ("Rol del revisor: " if es else "Função do revisor: ") + str(cv.get("reviewer_role") or ("no registrado" if es else "não registado")),
+        ("Rol del revisor: " if es else "Função do revisor: ") + str(_code_txt(language, cv.get("reviewer_role")) or ("no registrado" if es else "não registado")),
         ("Validado en: " if es else "Validado em: ") + str(cv.get("reviewed_at") or ("no registrado" if es else "não registado")),
         (
             "Los archivos clínicos originales no se incorporan al documento exportado por defecto."
@@ -348,9 +369,9 @@ def note_to_sections(note, document="full"):
     ]
     if language in {"en", "zh"}:
         validation_lines = [
-            export_label(language, "Modo de privacidade") + ": " + str(p.get("mode")),
+            export_label(language, "Modo de privacidade") + ": " + str(_code_txt(language, p.get("mode"))),
             export_label(language, "Revisão clínica") + ": " + export_label(language, "sim" if cv.get("reviewed") else "não"),
-            export_label(language, "Função do revisor") + ": " + str(cv.get("reviewer_role") or export_label(language, "não registado")),
+            export_label(language, "Função do revisor") + ": " + str(_code_txt(language, cv.get("reviewer_role")) or export_label(language, "não registado")),
             export_label(language, "Validado em") + ": " + str(cv.get("reviewed_at") or export_label(language, "não registado")),
             export_label(language, "Os ficheiros clínicos originais não são incorporados no documento exportado por defeito."),
         ]
@@ -363,7 +384,9 @@ def note_to_sections(note, document="full"):
         selected = [(heading, lines) for heading, lines in sections if heading in PATIENT_DOCUMENT_TITLES]
         if not any(heading == PATIENT_INSTRUCTIONS_TITLE for heading, _ in selected):
             raise ValueError("patient document requires physician-authored instructions")
-        return [sections[0]] + selected
+        patient_title = {"es": "Documento para el paciente", "pt": "Documento para o doente", "en": "Patient document", "zh": "患者文件"}[
+            language if language in {"en", "zh"} else ("es" if es else "pt")]
+        return [(patient_title, [])] + selected
     return sections
 
 

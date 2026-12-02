@@ -111,6 +111,18 @@ const emptyReports=():ClinicalNotePayload['complementary_tests']=>({
   laboratory:[],blood_gas:[],ecg:[],imaging:[],microbiology:[],other:[],
 });
 const lines=(value:string)=>value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+// A line of bare drug/substance names ("enalapril, metformina.") is several entries; any line with a digit, dose or
+// free wording stays as written, so no dose or schedule is ever split.
+const listLines=(value:string)=>lines(value).flatMap(line=>{
+  const bare=line.replace(/[.;]+$/,'');
+  const parts=bare.split(/\s*[,;]\s*/).filter(Boolean);
+  return parts.length>1&&parts.every(part=>/^[\p{L}][\p{L}\- /+]*$/u.test(part))?parts:[line];
+});
+// "penicilina (rash)": the substance and the written reaction are separate fields; nothing is inferred.
+const allergyEntry=(text:string)=>{
+  const match=/^(.+?)\s*\(([^()]+)\)\s*\.?$/.exec(text);
+  return match?{substance:match[1]!.trim(),reaction:match[2]!.trim()}:{substance:text,reaction:null};
+};
 const numberOrNull=(value:string)=>{
   if(!value.trim()) return null;
   return parseFiniteDecimal(value);
@@ -365,8 +377,8 @@ function ClinicalNoteEditor(){
      encounter:{encounter_id:encounter,age:{years:ageUnit==='years'?years:null,months:ageUnit==='months'?years:null},sex,origin:origin||null,transfer_status:null,functional_status:null,cognitive_status:null,living_context:null},
      history:{
        chief_complaint:chief||null,present_illness:hpi||null,past_medical_history:lines(pmh),past_surgical_history:[],
-       chronic_medications:lines(meds).map(name=>({name,dose:null,schedule:null,source:'clinician_entry'})),
-       medication_discrepancies:[],allergies:lines(allergies).map(substance=>({substance,class:null,reaction:null,severity:null,confirmed:null})),
+       chronic_medications:listLines(meds).map(name=>({name,dose:null,schedule:null,source:'clinician_entry'})),
+       medication_discrepancies:[],allergies:listLines(allergies).map(allergyEntry).map(({substance,reaction})=>({substance,class:null,reaction,severity:null,confirmed:null})),
        social_history:null,baseline_status:null,source_reliability:null,
      },
      timeline,
