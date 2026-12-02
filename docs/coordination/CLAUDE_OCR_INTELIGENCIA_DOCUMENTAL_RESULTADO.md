@@ -40,11 +40,11 @@ Límites estructurales: los valores sin unidad no pueden formar par, salvo INR y
 | | Estricto | Tras adjudicación mecánica |
 |---|---|---|
 | Base PR180 | 11/20 | 17/20 |
-| Esta rama | 12/20 | 18/20 |
+| Esta rama | 13/20 | 19/20 |
 
 - S02 (cronología de diagnósticos y problema resuelto): pasa. El motor trata las entradas fechadas anteriores a la más reciente como antecedentes, mantiene unida su frase de continuación y fusiona duplicados de un mismo problema; resuelto si algún registro lo dice.
-- S09 (PDF escaneado): 0 valores erróneos, 5 de 7 valores correctos; pendientes: sodio (ilegible, bien marcado, pero la unidad no tiene acuerdo de motores) e INR (Tesseract no lo lee, así que correctamente no se propone). Con la identidad sin confirmar el documento queda bloqueado (0/7). El resultado 18/20 asume que el médico confirma la identidad: es un límite superior de evaluación, no un resultado desatendido.
-- S10 (alergia a penicilinas frente a amoxicilina): sigue pendiente. No se añaden tablas de familias ni equivalencias farmacológicas sin fuente verificada y aprobación médica.
+- S09 (PDF escaneado): 0 valores erróneos, 5 de 7 valores correctos; pendientes: sodio (ilegible, bien marcado, pero la unidad no tiene acuerdo de motores) e INR (Tesseract no lo lee, así que correctamente no se propone). Con la identidad sin confirmar el documento queda bloqueado (0/7). El resultado 19/20 asume que el médico confirma la identidad: es un límite superior de evaluación, no un resultado desatendido.
+- S10 (alergia a penicilinas frente a amoxicilina): resuelto como señal, no como decisión. Con la tabla ATC J01C aprobada (SÍ del 2026-12-01; fuente OMS ATC/DDD Index, actualizada 2026-01-20) y el reconocimiento de «cumpriu ciclo de X … sem reacções» como tolerancia, el motor emite `conflict: alergia a penicilinas`; la alergia sigue activa y sin resolver, a decisión médica. La tabla solo expande una etiqueta de familia hacia sus miembros (nunca al revés), excluye cefalosporinas y no se aplica a «alergia a penicilina vs amoxicilina prescrita» (contrato existente «sin inferencia de clase»; cambiarlo requiere nueva decisión SÍ/NO).
 - El adaptador es nuestro: la puntuación mide motor y adaptador juntos.
 - Los escenarios reservados S91–S99 dejan de ser ciegos. La batería de aceptación cubre identidades contradictorias, errores decimales, unidades incompatibles, tablas, varias páginas, campos ilegibles, dosis de medicación y multilingüe sobre desacuerdos fabricados; no mide recall.
 
@@ -63,7 +63,7 @@ Los cuatro ejes (interfaz, documento, salida, país) son independientes. Declara
 ## 8. Decisiones que necesita el propietario (SÍ/NO)
 
 1. Fechas de contexto OCR: mantener modo estricto (cero falsos, menor recall) o permitir el modo `flag` (recall 48–53 %, fecha marcada como no verificada). Recomendación (no es hecho): mantener estricto hasta tener una medición con documentos reales anonimizados.
-2. S10: aprobar o no una tabla verificada de familias farmacológicas (penicilinas, etc.) con fuente. Sin decisión no se implementa.
+2. S10 (RESPONDIDA SÍ 2026-12-01): tabla de familias con fuente verificada implementada (penicilinas, ATC J01C). Pendiente nueva decisión SÍ/NO: ¿aplicarla también a una prescripción (alergia a penicilina vs amoxicilina prescrita)? Hoy no se aplica.
 3. Equivalencias de nombres comerciales (p. ej. Sintrom = acenocumarol): pendientes de fuente y aprobación.
 
 ## 9. Verificación
@@ -71,3 +71,9 @@ Los cuatro ejes (interfaz, documento, salida, país) son independientes. Declara
 - `npx vitest run`: 1723 pasan, 1 falla (`world-countries.test.ts`, sugerencia de país por zona horaria). No toco `src/context`; el mismo test falla igual en el baseline PR180 `90a4899` (preexistente, no causado por esta rama).
 - `npm run build`: correcto tras excluir de `tsconfig.app.json` los tres archivos solo-Node (`backend.ts`, medición, ejecutor de banco).
 - Coordinación: pendiente el dictamen de Antigravity sobre PR179/PR180; se incorporarán solo las correcciones materiales y se conservan DEC-01, DEC-02 y DEC-03.
+
+
+## Equivalencias comerciales (decisión 3, SÍ condicionado a fuente)
+- Sintrom = acenocumarol: verificado en fichas técnicas AEMPS (CIMA). Sin cambios en el código: ya figuraba.
+- Marevan y Coumadin (varfarina/warfarina): solo fuentes secundarias; **No verificado** con fuente oficial. No se añade ninguna equivalencia nueva.
+- Decisión 1 (SÍ): se mantiene el contexto de fecha estricto, sin modo `flag`.

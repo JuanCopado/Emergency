@@ -10,6 +10,7 @@
  *    keyed by content, so they survive re-extraction and are listed (never dropped) if their source disappears.
  *  - No network, no model, no storage. Lines that carry a direct identifier label stay out of the structured note.
  */
+import { familyOfAllergen } from './drugFamilies';
 import { hasLocalIdentifierLabel } from '../privacy';
 import { fold } from '../textStructuring';
 import { detectLanguage, documentTypeOf, isCorrectedReissue, supportOf } from './docinfo';
@@ -412,6 +413,8 @@ function parseAllergy(text: string): AllergyInfo | null {
     const scoped = /^\s*(?:[-•*]\s*)?([\p{L}][\p{L}\- ]{1,24}?)\s*:\s*(?:sem|sin|no)\s+alerg/u.exec(folded);
     return { name: scoped ? (scoped[1] ?? '').trim() : '', key: '', polarity: 'none', reaction: null };
   }
+  const course = COURSE_TOLERATED.exec(folded);
+  if (course) return { name: course[1] ?? '', key: drugKey(course[1] ?? ''), polarity: 'tolerates', reaction: null };
   const tolerated = /\b([\p{L}][\p{L}\-/]{3,40})\s+tolerad[oa]s?\b/u.exec(folded);
   const tolerates = /\b(?:tolera|tolero|sin reaccion (?:a|con))\s+([\p{L}][\p{L}\-/ ]{2,40})/u.exec(folded);
   if (tolerates || tolerated) { const name = ((tolerates?.[1] ?? tolerated?.[1]) ?? '').trim(); return { name, key: drugKey(name), polarity: 'tolerates', reaction: null }; }
@@ -491,7 +494,9 @@ function sentenceRanges(text: string, from: number, to: number): [number, number
   out.push([start, slice.length]);
   return out.flatMap(([a, b]) => { const range = trimRange(text, from + a, from + b); return range ? [range] : []; });
 }
-const ALLERGY_CUE = /\balerg|\bnkda\b|\bsem alergia|\bsin alergia|^\p{L}[\p{L}\-/]{3,40}\s+tolerad[oa]s?\b/u;
+/** «cumpriu ciclo de X … sem reacções»: a completed course without reaction (tolerance of X). */
+const COURSE_TOLERATED = /\b(?:cumpriu|completou|cumplio|completo)\s+(?:o\s+|el\s+)?(?:ciclo|curso)\s+(?:de|com|con)\s+([\p{L}][\p{L}\-]{3,40})\b[^.]*\bs(?:em|in)\s+reac/u;
+const ALLERGY_CUE = /\balerg|\bnkda\b|\bsem alergia|\bsin alergia|^\p{L}[\p{L}\-/]{3,40}\s+tolerad[oa]s?\b|\b(?:cumpriu|completou|cumplio|completo)\s+(?:o\s+|el\s+)?(?:ciclo|curso)\s+(?:de|com|con)\s+[\p{L}][^.]*\bs(?:em|in)\s+reac/u;
 function classifyLine(text: string): { section: Section; guessed: true } | null {
   const folded = fold(text);
   const correction = parseCorrection(text);
@@ -928,17 +933,20 @@ export function integrate(state: IntegrationState): IntegratedNote {
   const toleratedKeys = new Set(allergies.filter(item => item.allergy?.polarity === 'tolerates').map(item => `${item.allergy?.key ?? ''}@${item.key}`));
   for (const entry of positive) {
     const key = entry.allergy?.key ?? '';
-    const tokens = key.split(/[ /]/).filter(token => token.length >= 5);
+    const baseTokens = key.split(/[ /]/).filter(token => token.length >= 5);
+    // An allergen that names a family (e.g. «penicilinas») is compared with the verified members of that family (never the reverse).
+    const tokens = [...new Set(baseTokens.flatMap(token => [token, ...(familyOfAllergen(token)?.members ?? [])]))];
     for (const marker of toleratedKeys) {
       const [toleratedKey, itemKey] = marker.split('@');
       if (toleratedKey && itemKey && tokens.some(token => toleratedKey.includes(token))) {
-        addFlag('allergy_contradiction', 'alert', [entry.key, itemKey], [entry.docId], {});
+        addFlag('allergy_contradiction', 'alert', [entry.key, itemKey], [entry.docId], { allergen: entry.allergy?.name ?? '' });
       }
     }
     for (const row of meds) {
       const drugTokens = row.key.split(/[ /]/).filter(token => token.length >= 5);
       if (row.current?.status === 'suspended') continue;
-      if (tokens.some(token => drugTokens.includes(token))) {
+      // Existing contract (engine.test.ts): no class inference against a prescription; the family table is not applied here.
+      if (baseTokens.some(token => drugTokens.includes(token))) {
         addFlag('allergy_vs_med', 'alert', [entry.key, ...row.entries.map(medEntry => medEntry.itemKey)], [...new Set(row.entries.map(medEntry => medEntry.docId))], { drug: row.display, allergen: entry.allergy?.name ?? '' });
       }
     }

@@ -127,7 +127,9 @@ export function factsOf(note: IntegratedNote, excluded: Set<string>, language: '
   for (const flag of note.flags) {
     if (flag.code !== 'allergy_vs_med' && flag.code !== 'allergy_contradiction') continue;
     if (flag.docIds.some(id => excluded.has(id))) continue;
-    out.push({ cat: 'conflict', key: flag.code === 'allergy_vs_med' ? `alergia ${flag.params.allergen ?? ''} vs ${flag.params.drug ?? ''}`.toLowerCase() : 'alergia contradictoria', value: 'alergia registrada y conflicto sin resolver', unit: null, dt: null, status: 'sin_resolver', src: flag.docIds[0] ?? '' });
+    const conflictKey = flag.code === 'allergy_vs_med' ? `alergia ${flag.params.allergen ?? ''} vs ${flag.params.drug ?? ''}`.toLowerCase() : (flag.params.allergen ? `alergia a ${flag.params.allergen}`.toLowerCase() : 'alergia contradictoria');
+    if (out.some(fact => fact.cat === 'conflict' && fact.key === conflictKey)) continue;
+    out.push({ cat: 'conflict', key: conflictKey, value: 'alergia registrada y conflicto sin resolver', unit: null, dt: null, status: 'sin_resolver', src: flag.docIds[0] ?? '' });
   }
   for (const correction of note.corrections) {
     if (excluded.has(correction.docId)) continue;
