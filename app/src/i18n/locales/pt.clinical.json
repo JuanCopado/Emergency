@@ -424,5 +424,16 @@
   "Problemas activos": "Problemas ativos",
   "Tratamiento durante el episodio (no se traslada al alta)": "Tratamento durante o episódio (não se transfere para a alta)",
   "Destino y seguimiento del plan validado (revise antes de usarlo en el alta)": "Destino e seguimento do plano validado (reveja antes de o usar na alta)",
-  "Hay textos entre corchetes [ ] sin completar en el documento del paciente: complételos o elimínelos para exportarlo.": "O documento do doente tem textos entre parênteses retos [ ] por completar: complete-os ou elimine-os para exportar."
+  "Hay textos entre corchetes [ ] sin completar en el documento del paciente: complételos o elimínelos para exportarlo.": "O documento do doente tem textos entre parênteses retos [ ] por completar: complete-os ou elimine-os para exportar.",
+  "Revisión de gasometrías": "Revisão de gasometrias",
+  "Metadatos de esta muestra": "Metadados desta amostra",
+  "Resultado sobre valores confirmados": "Resultado sobre valores confirmados",
+  "Volver a la nota clínica": "Voltar à nota clínica",
+  "Metabolismo · UCI adulto": "Metabolismo · UCI adulto",
+  "Insulinoterapia UCI": "Insulinoterapia UCI",
+  "Protocolo local en verificación técnica": "Protocolo local em verificação técnica",
+  "Preparación seleccionada": "Preparação selecionada",
+  "Procedencia": "Proveniência",
+  "Decisión pendiente": "Decisão pendente",
+  "Resultado del protocolo local": "Resultado do protocolo local"
 }

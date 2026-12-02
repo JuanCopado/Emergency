@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { useClinicalUi } from '../i18n/useClinicalUi';
 
 type Box = [number, number, number, number];
 type Field = {name:string; raw:string; number:string; unit:string; review:string; origin:string;
@@ -39,6 +40,7 @@ const needsTranscription=(field:Field)=>
   ['discrepancy','visual_only'].includes(field.visual_check);
 
 export default function BloodGas() {
+  const ui = useClinicalUi();
   const [doc,setDoc] = useState<Document|null>(null);
   const [index,setIndex] = useState(0);
   const [rows,setRows] = useState<Field[]>([]);
@@ -168,8 +170,8 @@ export default function BloodGas() {
     rows.some(f=>f.review==='confirmed');
 
   return <div className="space-y-5" lang="es">
-    <header><Link to="/clinical-note" className="text-primary underline">Volver a la nota clínica</Link>
-      <h1 className="mt-3 text-2xl font-bold">Revisión de gasometrías</h1>
+    <header><Link to="/clinical-note" className="text-primary underline">{ui('Volver a la nota clínica')}</Link>
+      <h1 className="mt-3 text-2xl font-bold">{ui('Revisión de gasometrías')}</h1>
       <p className="mt-2 text-muted">CLINICALLY_PENDING · Pruebas con datos sintéticos. Confirme cifras, unidades y muestra antes del cálculo.</p>
       <p className="text-sm text-muted">El procesamiento es local. El aislamiento de red del navegador completo sigue sin acreditarse. No cargue datos de pacientes.</p>
     </header>
@@ -212,7 +214,7 @@ export default function BloodGas() {
         <section className="min-w-0 space-y-3" aria-label="Campos y confirmación">
           <label className="block">Tipo de muestra<select aria-label="Tipo de muestra" className="input" value={sample} onChange={e=>changeSample(e.target.value)}><option value="">Seleccione la muestra</option>{['desconocida','arterial','venosa','capilar'].map(v=><option key={v}>{v}</option>)}</select></label>
           {metadata.length>0 && <section aria-label="Revisión de metadatos" className="space-y-3">
-            <h2 className="font-bold">Metadatos de esta muestra</h2>
+            <h2 className="font-bold">{ui('Metadatos de esta muestra')}</h2>
             <p className="text-sm">Coteje tipo, fecha, equipo y avisos extraídos. Una corrección conserva el texto original en el resultado.</p>
             {metadata.map((m,i)=><article key={i} className="card space-y-2 p-3">
               <p>Original: {m.raw ?? (page.metadata[i]!.label+': '+page.metadata[i]!.value)}</p>
@@ -265,7 +267,7 @@ export default function BloodGas() {
         </section>
       </div>
     </fieldset>}
-    {result && <section aria-label="Resultado revisable" className="card space-y-2 p-4"><h2 className="text-lg font-bold">Resultado sobre valores confirmados</h2>
+    {result && <section aria-label="Resultado revisable" className="card space-y-2 p-4"><h2 className="text-lg font-bold">{ui('Resultado sobre valores confirmados')}</h2>
       <p>CLINICALLY_PENDING · Apoyo de cálculo; requiere interpretación médica.</p>
       {result.fio2_trace && <p>FiO₂ normalizada: {result.fio2_trace.normalized_fraction} · Fracción utilizada por el motor: {result.fio2_trace.used_fraction ?? 'no aplicada a esta muestra'}</p>}
       <dl>{Object.entries(result).filter(([,v])=>typeof v==='number'||typeof v==='string').map(([k,v])=><div key={k} className="flex flex-wrap justify-between gap-2 border-b border-border py-1"><dt>{k}</dt><dd>{String(v)}</dd></div>)}</dl>

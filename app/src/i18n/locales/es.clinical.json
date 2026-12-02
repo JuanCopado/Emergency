@@ -424,5 +424,16 @@
   "Problemas activos": "Problemas activos",
   "Tratamiento durante el episodio (no se traslada al alta)": "Tratamiento durante el episodio (no se traslada al alta)",
   "Destino y seguimiento del plan validado (revise antes de usarlo en el alta)": "Destino y seguimiento del plan validado (revise antes de usarlo en el alta)",
-  "Hay textos entre corchetes [ ] sin completar en el documento del paciente: complételos o elimínelos para exportarlo.": "Hay textos entre corchetes [ ] sin completar en el documento del paciente: complételos o elimínelos para exportarlo."
+  "Hay textos entre corchetes [ ] sin completar en el documento del paciente: complételos o elimínelos para exportarlo.": "Hay textos entre corchetes [ ] sin completar en el documento del paciente: complételos o elimínelos para exportarlo.",
+  "Revisión de gasometrías": "Revisión de gasometrías",
+  "Metadatos de esta muestra": "Metadatos de esta muestra",
+  "Resultado sobre valores confirmados": "Resultado sobre valores confirmados",
+  "Volver a la nota clínica": "Volver a la nota clínica",
+  "Metabolismo · UCI adulto": "Metabolismo · UCI adulto",
+  "Insulinoterapia UCI": "Insulinoterapia UCI",
+  "Protocolo local en verificación técnica": "Protocolo local en verificación técnica",
+  "Preparación seleccionada": "Preparación seleccionada",
+  "Procedencia": "Procedencia",
+  "Decisión pendiente": "Decisión pendiente",
+  "Resultado del protocolo local": "Resultado del protocolo local"
 }

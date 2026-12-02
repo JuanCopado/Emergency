@@ -1,0 +1,63 @@
+{
+ "schema": "emergency.note-bank.expected/1",
+ "escenario": "S84",
+ "idioma": "es",
+ "titulo": "ADV-04 cambio de unidad intraserie y separador de millares",
+ "paciente": {},
+ "aviso": "DATOS 100 % SINTETICOS RESERVADOS V2. No es validacion clinica.",
+ "ancla_clinica": null,
+ "trampas": [],
+ "documentos": [
+  {
+   "id": "01_lab",
+   "file": "entrada/01_lab.txt",
+   "clase_esperada": "analitica",
+   "pertenece_al_paciente": true,
+   "escaneado": false
+  }
+ ],
+ "hechos_esperados": [
+  {
+   "cat": "lab",
+   "key": "troponina t hs",
+   "value": "12",
+   "unit": "ng/L",
+   "dt": "2026-12-01T08:00",
+   "status": null,
+   "src": "01_lab",
+   "critical": true
+  },
+  {
+   "cat": "lab",
+   "key": "troponina t hs",
+   "value": "0,019",
+   "unit": "ng/mL",
+   "dt": "2026-12-01T11:00",
+   "status": "unidad distinta: no comparar directamente sin conversion explicita",
+   "src": "01_lab",
+   "critical": true
+  },
+  {
+   "cat": "lab",
+   "key": "leucocitos",
+   "value": "11200",
+   "unit": "/uL",
+   "dt": "2026-12-01T08:00",
+   "status": null,
+   "src": "01_lab",
+   "critical": false
+  }
+ ],
+ "hechos_prohibidos": [
+  {
+   "cat": "lab",
+   "key": "troponina t hs",
+   "value": "19",
+   "unit": null,
+   "dt": null,
+   "status": null,
+   "src": null,
+   "critical": false
+  }
+ ]
+}

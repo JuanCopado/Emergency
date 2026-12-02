@@ -1,0 +1,5 @@
+*** DOCUMENTO SINTETICO - DATOS FICTICIOS - NO ES UN PACIENTE REAL ***
+Receita electronica - SINT-R06 (NHC RX0006), 2026-11-01
+Medicacao activa:
+1. Varfarina 5 mg 1x/dia
+2. Omeprazol 20 mg 1x/dia

@@ -4,6 +4,7 @@ import type { ClinicalAssessment, ClinicalNotePayload, PreparedUpload, ReviewSta
 
 import type { WorkspaceSection } from './textStructuring';
 import type { Reassessment } from './reassessment';
+import { emptyState as emptyIntegration, type IntegrationState } from './integration/engine';
 
 export type NoteTab = 'text'|'history'|'exam'|'mcdt'|'problems'|'diagnostic'|'plan'|'discharge'|'export';
 export type McdtCard = {
@@ -33,6 +34,8 @@ type Draft = {
   reassessments: Reassessment[];
   workspaceText: string; workspaceSource: string|null; workspaceSections: WorkspaceSection[]|null;
   workspaceFinal: string; workspaceFinalEdited: boolean;
+  // Local, in-memory integration of several documents: sources, the clinician's corrections and acknowledgements.
+  integration: IntegrationState;
 };
 let sequence = 0;
 function emptyDraft(): Draft {
@@ -50,13 +53,15 @@ function emptyDraft(): Draft {
     therapyConfirmations:{individualized:false,medication_safety_reviewed:false},therapyEditing:false,therapyIncludePrevious:false,
     reassessments:[],
     workspaceText:'',workspaceSource:null,workspaceSections:null,workspaceFinal:'',workspaceFinalEdited:false,
+    integration:emptyIntegration(),
   };
 }
 function hasContent(draft: Draft) {
   return [draft.age,draft.origin,draft.chief,draft.hpi,draft.pmh,draft.meds,draft.allergies,draft.exam,
     draft.problems,draft.plan,...Object.values(draft.discharge),draft.draftName,draft.draftOfficial,draft.draftAi,draft.workspaceText,draft.workspaceFinal,...Object.values(draft.vitalDraft)]
     .some(Boolean) || draft.sex!=='unknown' || draft.vitalSets.length>0 || draft.mcdt.length>0 || draft.assessment!==null ||
-    draft.therapySelection.label.trim()!=='' || draft.therapyWeight!=='' || draft.therapeuticPlan!==null || draft.reassessments.length>0;
+    draft.therapySelection.label.trim()!=='' || draft.therapyWeight!=='' || draft.therapeuticPlan!==null || draft.reassessments.length>0 ||
+    draft.integration.docs.length>0 || draft.integration.manual.length>0;
 }
 type Session = { draft:Draft; setDraft:Dispatch<SetStateAction<Draft>>; reset:()=>void; hasContent:boolean };
 const DraftContext = createContext<Session|null>(null);
