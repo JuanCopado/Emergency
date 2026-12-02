@@ -1,5 +1,13 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Cierre focal de usabilidad de la pauta y ciclo Work · 02/12/2026
+
+- Continuación aislada de PR185 `6858282c052025d8e34b7e0d1d25666e0c5a7c00`: corregidos los dos P1 y cinco P2 de Claude. Las alertas detectadas mantienen su prioridad al caducar; un aviso permite actualizar la propuesta sin sobrescribir la pauta; la vista previa se renueva explícitamente y protege la copia frente a respuestas tardías. Plantillas de infusión, bloqueos accesibles y navegación directa a secciones/revisión conservan el contenido y las compuertas.
+- 98/98 pruebas focales, build/TypeScript y lint sin errores; revisión interna independiente y 12 estados de navegador real Linux. La navegación móvil evita recorrer todo el panel, pero su altura total no se ha reducido. CI y prueba física del nuevo SHA se registran en el recibo; no heredan el verde ni la prueba de PR185. [Resultado y límites](coordination/therapy-review-closure-20261202/RESULTADO.md).
+- [Work v6](https://drive.google.com/file/d/12VLmEBVxFqw-pQmjuQEHOsoxdwlJa23k/view), depositado y cotejado, asigna pruebas físicas del delta, auditoría externa, originales faltantes y empaquetado. Seguimiento horario «Cierre Emergency con Work» activo para continuar el ciclo sin recordatorios, avisando solo de cambios materiales. Un seguimiento activo no acredita ejecución de Work; el acuse v6 queda pendiente.
+- La recepción física de PR185 está cotejada: manifiesto, fuentes y seis PDF/DOCX consistentes; dos JSON, frontend anunciado y recibo bruto exitoso de Claude aún no adjuntos. Antigravity no ha emitido dictamen; AI Studio requiere resolver su diálogo por el titular. FID06 permanece 0/2 originales, sin repetir búsquedas sin pista. Carpeta común obligatoria, versiones inmutables y bytes/SHA comprobados tras descargar.
+- Se preservan main, PR184/185, STATE.md, pins, canon y decisiones del propietario. **CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false**.
+
 ## Alertas terapéuticas y vigencia de FAST · 02/12/2026
 
 - Continuación aislada sobre PR184 `c8a02ae2908d25027e7884fc04d97128865c436a`. Cabeceras de alerta legibles a 360 px, títulos humanos, gravedad/estado/acción visibles, originales y códigos accesibles en detalle; traducción de seis parejas estáticas solo por coincidencia íntegra, con conservación literal de mensajes nuevos o variables. Etiquetas de pruebas y ocho procedencias del esquema, dirección mixta aislada y huella de referencia desplegable.

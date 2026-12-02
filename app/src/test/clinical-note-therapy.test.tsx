@@ -1,4 +1,5 @@
 import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ClinicalNote from '../pages/ClinicalNote';
 import * as api from '../clinical-note/api';
@@ -64,6 +65,12 @@ function reviewForExport() {
   const reviewed=screen.getByRole('checkbox', { name: /El médico ha revisado y valida/ });
   if(!(reviewed as HTMLInputElement).checked) fireEvent.click(reviewed);
 }
+function openPreview() {
+  const details = screen.getByTestId<HTMLDetailsElement>('therapy-preview');
+  details.open = true;
+  fireEvent(details, new Event('toggle'));
+  return within(details);
+}
 
 describe('Exact therapeutic plan review', () => {
   it('keeps prohibitions within their own therapeutic section when reviewing medication', async () => {
@@ -117,7 +124,7 @@ describe('Exact therapeutic plan review', () => {
     fireEvent.click(screen.getByTestId('final-plan-apply'));
     expect(screen.getByTestId('final-plan-undo')).toHaveFocus();
     expect(screen.getByTestId('medication-review')).toHaveTextContent(/amoxicilina.*alergia a.*penicilina/i);
-    expect(screen.queryByText(THERAPY_COPY.es.sourceChanged)).not.toBeInTheDocument();
+    expect(screen.queryByTestId('therapy-alerts-stale')).not.toBeInTheDocument();
     reviewForExport();
     expect(screen.getByRole('button', { name: 'PDF' })).toBeDisabled();
     tab('plan');
@@ -233,7 +240,7 @@ describe('Exact therapeutic plan review', () => {
     expect(screen.getByRole('button', { name: 'PDF' })).toBeDisabled();
     tab('plan');
     expect(screen.getByTestId('therapy-review-state')).toHaveTextContent('Pendiente');
-    expect(screen.getByText(THERAPY_COPY.es.sourceChanged)).toBeInTheDocument();
+    expect(screen.getByText(THERAPY_COPY.es.alertsStaleBanner)).toBeInTheDocument();
   });
 
   it('lets the physician edit sections without altering source metadata, then revalidate that exact text', async () => {
@@ -241,7 +248,8 @@ describe('Exact therapeutic plan review', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Editar pauta' }));
     change('Medicación y pauta completa', 'SYNTHETIC_PHYSICIAN_EDIT');
     expect(screen.queryByRole('button', { name: 'Pauta validada' })).not.toBeInTheDocument();
-    expect(screen.queryByText(THERAPY_COPY.es.sourceChanged)).not.toBeInTheDocument();
+    expect(screen.queryByTestId('therapy-alerts-stale')).not.toBeInTheDocument();
+    expect(screen.getByTestId('therapy-alerts-edited')).toHaveTextContent(THERAPY_COPY.es.alertsEditedTextBanner);
     expect(screen.getByRole('button', { name: 'Validar cambios' })).toBeInTheDocument();
     vi.mocked(api.validateTherapeuticPlan).mockResolvedValue({ blocked: false, issues: [], review: syntheticTherapeuticReview('edited') });
     await validate();
@@ -271,7 +279,7 @@ describe('Exact therapeutic plan review', () => {
     expect(await screen.findByTestId('flow-reconciliation')).toBeInTheDocument();
     expect(screen.getByTestId('flow-reconciliation-rule').textContent).toContain('SYNTHETIC_RULE_REASON');
     fireEvent.change(screen.getByTestId('flow-coexisting'), { target: { value: 'SYNTHETIC_CKD' } });
-    expect(screen.getByText(THERAPY_COPY.es.sourceChanged)).toBeInTheDocument();
+    expect(screen.getByText(THERAPY_COPY.es.alertsStaleBanner)).toBeInTheDocument();
   });
 
   it('sends pediatric age in months exclusively, uses explicit weight and requires regeneration after a context change', async () => {
@@ -283,14 +291,32 @@ describe('Exact therapeutic plan review', () => {
     expect(request.facts).toMatchObject({ allergy_status: 'reviewed_none', medication_status: 'unknown' });
     expect(screen.getByText('Pediatría')).toBeInTheDocument();
     change('Peso (kg)', '9');
-    expect(screen.getByText(THERAPY_COPY.es.sourceChanged)).toBeInTheDocument();
+    const c = THERAPY_COPY.es;
+    const warning = within(screen.getByTestId('therapy-alerts-stale'));
+    expect(warning.getAllByRole('status')).toHaveLength(1);
+    expect(warning.getByRole('status')).toHaveTextContent(c.alertsStaleBanner);
+    expect(screen.queryByText(c.sourceChanged)).not.toBeInTheDocument();
+    const refresh = warning.getByRole('button', { name: c.regenerate });
+    expect(screen.getAllByRole('button', { name: c.regenerate })).toEqual([refresh]);
+    change('Peso (kg)', '-9');
+    expect(refresh).toBeDisabled();
+    change('Peso (kg)', '9');
+    expect(refresh).toBeEnabled();
     confirm(); expect(screen.getByRole('button', { name: 'Validar pauta' })).toBeDisabled();
-    fireEvent.click(screen.getByRole('button', { name: 'Actualizar propuesta' }));
+    vi.mocked(api.generateTherapeuticFlow).mockImplementationOnce(async request => {
+      const response = flowResponse(request);
+      response.plan!.sections.medications = 'SYNTHETIC_PROPOSED_MEDICATION';
+      return response;
+    });
+    fireEvent.click(refresh);
+    expect(refresh).toBeDisabled();
     await waitFor(() => expect(api.generateTherapeuticFlow).toHaveBeenCalledTimes(2));
     // A proposal over an existing plan waits for an explicit apply; the physician's plan is not replaced silently.
-    expect(screen.getByRole('button', { name: 'Usar esta propuesta' })).toBeEnabled();
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Usar esta propuesta' })).toBeEnabled());
+    expect(screen.getByLabelText(c.medications)).toHaveValue('SYNTHETIC_MEDICATION_REGIMEN');
     fireEvent.click(screen.getByRole('button', { name: 'Usar esta propuesta' }));
-    await waitFor(() => expect(screen.queryByText(THERAPY_COPY.es.sourceChanged)).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByTestId('therapy-alerts-stale')).not.toBeInTheDocument());
+    expect(screen.getByLabelText(c.medications)).toHaveValue('SYNTHETIC_PROPOSED_MEDICATION');
     expect(vi.mocked(api.generateTherapeuticFlow).mock.calls[1]![0].context.weight_kg).toBe(9);
   });
 
@@ -402,7 +428,7 @@ describe('Exact therapeutic plan review', () => {
     await screen.findByRole('button', { name: 'Pauta validada' });
     await act(async () => { await i18n.changeLanguage('en'); });
     expect(screen.getByTestId('therapy-review-state')).toHaveTextContent('Medical validation pending');
-    expect(screen.getByText(THERAPY_COPY.en.sourceChanged)).toBeInTheDocument();
+    expect(screen.getByText(THERAPY_COPY.en.alertsStaleBanner)).toBeInTheDocument();
   });
 
   it('does not let the old general review checkbox bypass an unvalidated manual treatment', async () => {
@@ -430,19 +456,123 @@ describe('Exact therapeutic plan review', () => {
     expect(api.validateTherapeuticPlan).toHaveBeenCalledTimes(1);
   });
 
-  it('shows the server preview as recorded, marks it obsolete after an edit and does not allow copying the obsolete text', async () => {
+  it('refreshes an obsolete server preview in place while keeping stale copy and export disabled', async () => {
+    const c = THERAPY_COPY.es;
     await openPlan(); await generate();
-    const details = screen.getByTestId('therapy-preview') as HTMLDetailsElement;
-    details.open = true;
-    fireEvent(details, new Event('toggle'));
-    await waitFor(() => expect(screen.getByTestId('therapy-preview-text').textContent).toBe('SYNTHETIC_SERVER_PREVIEW'));
-    expect(screen.getByTestId('therapy-preview-state')).toHaveTextContent(THERAPY_COPY.es.previewPending);
-    expect(screen.getByRole('button', { name: THERAPY_COPY.es.previewCopy })).toBeEnabled();
+    const preview = openPreview();
+    expect(await preview.findByTestId('therapy-preview-text')).toHaveTextContent('SYNTHETIC_SERVER_PREVIEW');
+    expect(preview.getByTestId('therapy-preview-state')).toHaveTextContent(c.previewPending);
+    expect(preview.getByRole('button', { name: c.previewCopy })).toBeEnabled();
     fireEvent.click(screen.getByRole('button', { name: 'Editar pauta' }));
     change('Monitorización', 'SYNTHETIC_EDIT_AFTER_PREVIEW');
-    expect(screen.getByText(THERAPY_COPY.es.previewStale)).toBeInTheDocument();
-    expect(screen.getByTestId('therapy-preview-text').textContent).toBe('SYNTHETIC_SERVER_PREVIEW');
-    expect(screen.getByRole('button', { name: THERAPY_COPY.es.previewCopy })).toBeDisabled();
+    expect(preview.getByText(c.previewStale)).toBeVisible();
+    expect(preview.getByTestId('therapy-preview-text')).toHaveTextContent('SYNTHETIC_SERVER_PREVIEW');
+    expect(preview.getByRole('button', { name: c.previewCopy })).toBeDisabled();
+    vi.mocked(api.previewTherapeuticFlow).mockResolvedValueOnce({ blocked: false, reviewed: false, issues: [], sections: [], text: 'SYNTHETIC_UPDATED_PREVIEW' });
+    const refresh = preview.getByRole('button', { name: c.previewRefresh });
+    fireEvent.click(refresh);
+    expect(refresh).toBeDisabled();
+    expect(preview.getByText(c.previewLoading)).toBeVisible();
+    await waitFor(() => expect(preview.getByTestId('therapy-preview-text')).toHaveTextContent('SYNTHETIC_UPDATED_PREVIEW'));
+    expect(vi.mocked(api.previewTherapeuticFlow).mock.calls[1]![0].therapeutic_plan?.sections.monitoring).toBe('SYNTHETIC_EDIT_AFTER_PREVIEW');
+    expect(preview.queryByText(c.previewStale)).not.toBeInTheDocument();
+    expect(preview.getByRole('button', { name: c.previewCopy })).toBeEnabled();
+    reviewForExport();
+    expect(screen.getByRole('button', { name: 'PDF' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Word (.docx)' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'JSON' })).toBeDisabled();
+  });
+
+  it('binds preview requests to review and discharge changes and discards a late response from the old note', async () => {
+    const c = THERAPY_COPY.es;
+    type Response = Awaited<ReturnType<typeof api.previewTherapeuticFlow>>;
+    let resolve!: (value: Response) => void;
+    const delayed = new Promise<Response>(done => { resolve = done; });
+    await openPlan(); await generate();
+    vi.mocked(api.previewTherapeuticFlow).mockReturnValueOnce(delayed);
+    const preview = openPreview();
+    expect(preview.getByText(c.previewLoading)).toBeVisible();
+    await validate();
+    expect(preview.getByRole('button', { name: c.previewRefresh })).toBeEnabled();
+    vi.mocked(api.previewTherapeuticFlow).mockResolvedValueOnce({ blocked: false, reviewed: true, issues: [], sections: [], text: 'SYNTHETIC_REVIEWED_PREVIEW' });
+    fireEvent.click(preview.getByRole('button', { name: c.previewRefresh }));
+    expect(await preview.findByTestId('therapy-preview-text')).toHaveTextContent('SYNTHETIC_REVIEWED_PREVIEW');
+    expect(preview.getByTestId('therapy-preview-state')).toHaveTextContent(c.previewValidated);
+
+    await act(async () => { resolve({ blocked: false, reviewed: false, issues: [], sections: [], text: 'SYNTHETIC_OLD_DRAFT_PREVIEW' }); await delayed; });
+    expect(preview.getByTestId('therapy-preview-text')).toHaveTextContent('SYNTHETIC_REVIEWED_PREVIEW');
+    tab('discharge');
+    change('Instrucciones para el paciente', 'SYNTHETIC_NEW_DISCHARGE_INSTRUCTIONS');
+    tab('plan');
+    const reopened = openPreview();
+    expect(reopened.getByText(c.previewStale)).toBeVisible();
+    expect(reopened.getByRole('button', { name: c.previewCopy })).toBeDisabled();
+    expect(api.previewTherapeuticFlow).toHaveBeenCalledTimes(2);
+  });
+
+  it('lets the physician retry a failed preview and identifies blocked server findings in an alert', async () => {
+    const c = THERAPY_COPY.es;
+    await openPlan(); await generate();
+    vi.mocked(api.previewTherapeuticFlow).mockRejectedValueOnce(new Error('SYNTHETIC_PREVIEW_ERROR'));
+    const preview = openPreview();
+    expect(await preview.findByRole('alert')).toHaveTextContent('SYNTHETIC_PREVIEW_ERROR');
+    vi.mocked(api.previewTherapeuticFlow).mockResolvedValueOnce({ blocked: true, reviewed: false,
+      issues: [{ severity: 'STOP', code: 'SYNTHETIC_STOP', message: 'SYNTHETIC_BLOCKING_ISSUE' }], sections: [], text: '' });
+    fireEvent.click(preview.getByRole('button', { name: c.previewRefresh }));
+    const alert = await preview.findByTestId('therapy-preview-blocking-issues');
+    const blocked = within(alert);
+    expect(blocked.getByRole('heading', { name: c.flowBlockingIssuesTitle })).toBeVisible();
+    expect(alert).toHaveRole('alert');
+    expect(blocked.getByRole('listitem')).toHaveTextContent('SYNTHETIC_BLOCKING_ISSUE');
+    expect(preview.queryByText('SYNTHETIC_PREVIEW_ERROR')).not.toBeInTheDocument();
+    expect(preview.queryByRole('button', { name: c.previewCopy })).not.toBeInTheDocument();
+
+    change(c.weight, '71');
+    expect(preview.getByText(c.previewStale)).toBeVisible();
+    expect(preview.queryByRole('alert')).not.toBeInTheDocument();
+    vi.mocked(api.previewTherapeuticFlow).mockRejectedValueOnce(new Error('SYNTHETIC_LATEST_PREVIEW_ERROR'));
+    fireEvent.click(preview.getByRole('button', { name: c.previewRefresh }));
+    expect(await preview.findByRole('alert')).toHaveTextContent('SYNTHETIC_LATEST_PREVIEW_ERROR');
+    expect(preview.queryByText('SYNTHETIC_BLOCKING_ISSUE')).not.toBeInTheDocument();
+  });
+
+  it('reports clipboard failures and success and clears feedback when the preview becomes stale', async () => {
+    const c = THERAPY_COPY.es;
+    userEvent.setup();
+    const copyText = vi.spyOn(navigator.clipboard, 'writeText')
+      .mockRejectedValueOnce(new Error('SYNTHETIC_CLIPBOARD_UNAVAILABLE'))
+      .mockResolvedValue(undefined);
+    await openPlan(); await generate();
+    const preview = openPreview();
+    await preview.findByTestId('therapy-preview-text');
+    const copy = preview.getByRole('button', { name: c.previewCopy });
+    fireEvent.click(copy);
+    expect(await preview.findByText(c.previewCopyError)).toBeVisible();
+    fireEvent.click(copy);
+    expect(await preview.findByText(c.previewCopySuccess)).toBeVisible();
+    expect(copyText).toHaveBeenCalledWith('SYNTHETIC_SERVER_PREVIEW');
+
+    let finishCopy!: () => void;
+    const pending = new Promise<void>(resolve => { finishCopy = resolve; });
+    copyText.mockReturnValueOnce(pending);
+    fireEvent.click(copy);
+    change(c.weight, '71');
+    expect(preview.getByRole('button', { name: c.previewCopy })).toBeDisabled();
+    vi.mocked(api.previewTherapeuticFlow).mockResolvedValueOnce({ blocked: false, reviewed: false, issues: [], sections: [], text: 'SYNTHETIC_LATEST_SERVER_PREVIEW' });
+    fireEvent.click(preview.getByRole('button', { name: c.previewRefresh }));
+    await waitFor(() => expect(preview.getByTestId('therapy-preview-text')).toHaveTextContent('SYNTHETIC_LATEST_SERVER_PREVIEW'));
+    const newCopy = preview.getByRole('button', { name: c.previewCopy });
+    expect(newCopy).toHaveAttribute('aria-disabled', 'true');
+    fireEvent.click(newCopy);
+    expect(copyText).toHaveBeenCalledTimes(3);
+
+    await act(async () => { finishCopy(); await pending; });
+    expect(preview.queryByText(c.previewCopySuccess)).not.toBeInTheDocument();
+    expect(preview.queryByText(c.previewCopyError)).not.toBeInTheDocument();
+    expect(newCopy).not.toHaveAttribute('aria-disabled');
+    fireEvent.click(newCopy);
+    expect(await preview.findByText(c.previewCopySuccess)).toBeVisible();
+    expect(copyText).toHaveBeenLastCalledWith('SYNTHETIC_LATEST_SERVER_PREVIEW');
   });
 
   it('rejects a non-canonical isoprenaline amount visibly and never sends the preparation facts', async () => {

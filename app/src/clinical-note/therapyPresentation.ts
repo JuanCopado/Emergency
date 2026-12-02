@@ -74,6 +74,14 @@ export function localizedAlertText(alert: FlowAlert, c: Copy): { message: string
   return { message: c[messageKey], action: c[actionKey] };
 }
 
+/** Clarify the general action on the exact clear result without changing the engine's instructions or coverage. */
+export function alertActionContext(alert: FlowAlert, c: Copy): string | null {
+  if (alert.code !== 'EXACT_MEDICATION_DUPLICATE' || alert.severity !== 'REVIEW' || alert.state !== 'clear_within_coverage') return null;
+  const original = THERAPY_COPY.en;
+  return alert.message === original.alertExactMedicationDuplicateMessage && alert.action === original.alertExactMedicationDuplicateAction
+    ? c.alertDuplicateClearActionContext : null;
+}
+
 export function testKindText(kind: string, c: Copy): string {
   return labelFor(kind, testKindKeys, c);
 }

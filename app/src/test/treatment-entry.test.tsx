@@ -1,6 +1,7 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Link, MemoryRouter } from 'react-router-dom';
+import { Link, MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
 import App from '../App';
 import i18n from '../i18n';
 import { SettingsProvider } from '../state/settings';
@@ -8,6 +9,7 @@ import Home from '../pages/Home';
 import ClinicalNote from '../pages/ClinicalNote';
 import * as api from '../clinical-note/api';
 import { THERAPY_COPY } from '../clinical-note/therapyCopy';
+import { THERAPEUTIC_SECTION_KEYS } from '../clinical-note/therapeuticReview';
 import type { TherapeuticFlowRequest, TherapeuticFlowResponse, TherapySelection } from '../clinical-note/types';
 import { syntheticTherapeuticPlan, syntheticTherapeuticReview } from './fixtures/therapeuticPlan';
 import { renderAt } from './render';
@@ -18,6 +20,21 @@ const routes = [
 ];
 function tab(name: string) { fireEvent.click(screen.getByTestId(`note-tab-${name}`)); }
 function change(label: string, value: string) { fireEvent.change(screen.getByLabelText(label), { target: { value } }); }
+function RouteObserver() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  return <button type="button" data-testid="reference-route" onClick={() => navigate(-1)}>{location.pathname}</button>;
+}
+async function preparePlan() {
+  const c = THERAPY_COPY.es;
+  await screen.findByRole('option', { name: 'SYNTHETIC_REFERENCE' });
+  change('Edad', '44'); change(c.diagnosis, 'SYNTHETIC_ESTABLISHED');
+  change(c.module, 'synthetic-module'); change(c.weight, '70');
+  fireEvent.click(screen.getByRole('radio', { name: c.statusEstablished }));
+  fireEvent.click(screen.getByRole('checkbox', { name: c.privacy }));
+  fireEvent.click(screen.getByRole('button', { name: c.suggest }));
+  await screen.findByDisplayValue('SYNTHETIC_MEDICATION_REGIMEN');
+}
 /** Synthetic backend answer for the flow endpoint: the plan from the request, and the normalised note it was built on. */
 function flowResponse(request: TherapeuticFlowRequest): TherapeuticFlowResponse {
   const diagnosis = request.intent.diagnosis;
@@ -115,13 +132,7 @@ describe('Existing TREATMENT panel entry and scope', () => {
       return response;
     });
     await renderAt('/clinical-note#treatment', routes, 'es');
-    await screen.findByRole('option', { name: 'SYNTHETIC_REFERENCE' });
-    change('Edad', '44'); change('Diagnóstico o patología', 'SYNTHETIC_ESTABLISHED');
-    change('Referencia clínica', 'synthetic-module'); change('Peso (kg)', '70');
-    fireEvent.click(screen.getByRole('radio', { name: THERAPY_COPY.es.statusEstablished }));
-    fireEvent.click(screen.getByRole('checkbox', { name: THERAPY_COPY.es.privacy }));
-    fireEvent.click(screen.getByRole('button', { name: THERAPY_COPY.es.suggest }));
-    await screen.findByDisplayValue('SYNTHETIC_MEDICATION_REGIMEN');
+    await preparePlan();
     expect(screen.getByTestId('therapy-section-progress')).toHaveTextContent('4/5');
     const scope = screen.getByTestId('therapy-scope-summary');
     const source = within(scope).getByTestId('therapy-source-revision');
@@ -143,9 +154,62 @@ describe('Existing TREATMENT panel entry and scope', () => {
     expect(screen.getByTestId('therapy-scope-summary')).toHaveTextContent(THERAPY_COPY.es.summarySafety);
     change('Peso (kg)', '71');
     expect(screen.getByTestId('therapy-review-state')).toHaveTextContent(THERAPY_COPY.es.pending);
-    expect(screen.getByText(THERAPY_COPY.es.sourceChanged)).toBeInTheDocument();
+    expect(screen.getByText(THERAPY_COPY.es.alertsStaleBanner)).toBeInTheDocument();
     tab('export');
     expect(screen.getByRole('button', { name: 'PDF' })).toBeDisabled();
+  });
+
+  it('jumps to each plan section or to medical review and places keyboard focus at the target', async () => {
+    const c = THERAPY_COPY.es;
+    const user = userEvent.setup();
+    await renderAt('/clinical-note#treatment', routes, 'es');
+    await preparePlan();
+    const sectionNav = within(screen.getByRole('navigation', { name: c.sectionNavigation }));
+    for (const name of [...THERAPEUTIC_SECTION_KEYS.map(key => c[key]), c.reviewSection]) {
+      const jump = sectionNav.getByRole('button', { name });
+      const target = screen.getByRole('heading', { name });
+      jump.focus();
+      await user.keyboard('{Enter}');
+      expect(target).toHaveFocus();
+      expect(jump).toHaveAttribute('aria-controls', target.id);
+    }
+    await user.tab();
+    expect(screen.getByRole('button', { name: c.edit })).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('heading', { name: c.initial_actions })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByLabelText(c.initial_actions)).toHaveFocus();
+    expect(screen.getByLabelText(c.initial_actions)).not.toHaveAttribute('readonly');
+  });
+
+  it('preserves the edited plan and selective undo after same-app reference visits', async () => {
+    const c = THERAPY_COPY.es;
+    await i18n.changeLanguage('es');
+    render(<MemoryRouter initialEntries={['/clinical-note#treatment']}><SettingsProvider><RouteObserver/><App/></SettingsProvider></MemoryRouter>);
+    await preparePlan();
+    const encounter = screen.getByTestId('note-encounter').textContent;
+    fireEvent.click(screen.getByRole('button', { name: c.edit }));
+    change(c.medications, 'SYNTHETIC_PRESERVED_EDIT');
+    tab('text');
+    fireEvent.change(screen.getByTestId('free-text-final'), { target: { value: 'Plan:\nSYNTHETIC_TRANSFERRED_TEXT' } });
+    fireEvent.click(screen.getByTestId('free-text-review-plan'));
+    fireEvent.change(screen.getByTestId('final-plan-target'), { target: { value: 'disposition' } });
+    const originalDisposition = screen.getByLabelText<HTMLTextAreaElement>(c.disposition).value;
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    fireEvent.click(screen.getByTestId('final-plan-apply'));
+    const references = [[c.safetyLink, '/clinical/medication-selection-safety'], [c.pharmacology, '/acute-medications']] as const;
+    for (const [label, path] of references) {
+      fireEvent.click(screen.getByRole('link', { name: label }));
+      await waitFor(() => expect(screen.getByTestId('reference-route')).toHaveTextContent(path));
+      fireEvent.click(screen.getByTestId('reference-route'));
+      expect(await screen.findByLabelText(c.medications)).toHaveValue('SYNTHETIC_PRESERVED_EDIT');
+      expect(screen.getByLabelText(c.disposition)).toHaveValue('SYNTHETIC_TRANSFERRED_TEXT');
+      expect(screen.getByTestId('note-encounter')).toHaveTextContent(encounter!);
+    }
+    fireEvent.click(screen.getByTestId('final-plan-undo'));
+    expect(screen.getByLabelText(c.disposition)).toHaveValue(originalDisposition);
+    expect(screen.getByLabelText(c.medications)).toHaveValue('SYNTHETIC_PRESERVED_EDIT');
+    expect(api.generateTherapeuticFlow).toHaveBeenCalledOnce();
   });
 
   it('retains the note when the reference catalogue fails and does not invent a treatment', async () => {

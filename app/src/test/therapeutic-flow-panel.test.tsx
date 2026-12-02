@@ -1,10 +1,12 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import { EMPTY_FLOW_PREP, FlowAlertList, FlowTests, InfusionProposal, PlanDiff, ReconciliationRules, mergeInfusionPatch, alertAffectsSection, alertStateText, completenessText, flowPrepCheck, sortAlerts } from '../clinical-note/TherapeuticFlowPanel';
+import TherapeuticFlowPanel, { EMPTY_FLOW_PREP, FlowAlertList, FlowTests, InfusionProposal, PlanDiff, ReconciliationRules, mergeInfusionPatch, alertAffectsSection, alertStateText, completenessText, flowPrepCheck, sortAlerts, type FlowResult } from '../clinical-note/TherapeuticFlowPanel';
 import { alertKindText } from '../clinical-note/TherapeuticFlowPanel';
 import { THERAPY_COPY } from '../clinical-note/therapyCopy';
-import type { FlowAlert, TherapeuticFlow, TherapeuticPlan } from '../clinical-note/types';
+import type { FlowAlert, TherapeuticFlow, TherapeuticFlowResponse, TherapeuticPlan } from '../clinical-note/types';
+import i18n from '../i18n';
+import { SettingsProvider } from '../state/settings';
 
 const c = THERAPY_COPY.es;
 const alert = (state: FlowAlert['state'], code: string, affected = 'plan', refs: FlowAlert['source_refs'] = []): FlowAlert =>
@@ -59,6 +61,24 @@ describe('therapeutic flow panel helpers', () => {
     expect(notEvaluable?.className).toContain('text-warn');
     expect(clear?.className).not.toContain('text-danger');
     expect(clear?.className).not.toMatch(/green|success/);
+  });
+
+  it('keeps the detected REVIEW hazard styling when stale but removes the checkmark from a stale clear', () => {
+    const alerts = [alert('detected', 'D'), alert('clear_within_coverage', 'C')];
+    const { rerender } = render(<FlowAlertList alerts={alerts} c={c} compact/>);
+    const [detected, clear] = screen.getAllByTestId('flow-alert');
+    const hazardIcon = detected!.querySelector('svg')!.innerHTML;
+    const checkmarkIcon = clear!.querySelector('svg')!.innerHTML;
+    expect(hazardIcon).not.toBe(checkmarkIcon);
+
+    rerender(<FlowAlertList alerts={alerts} c={c} compact stale/>);
+    expect(within(detected!).getByTestId('flow-alert-status')).toHaveTextContent(c.alertReevaluate);
+    expect(detected).toHaveClass('border-danger', 'text-danger');
+    expect(detected!.querySelector('svg')!.innerHTML).toBe(hazardIcon);
+    expect(within(detected!).getByText('act D')).toBeVisible();
+    expect(within(clear!).getByTestId('flow-alert-status')).toHaveTextContent(c.alertReevaluate);
+    expect(clear).toHaveClass('text-warn');
+    expect(clear!.querySelector('svg')!.innerHTML).not.toBe(checkmarkIcon);
   });
 
   it.each([
@@ -134,6 +154,30 @@ describe('therapeutic flow panel helpers', () => {
     expect(first).toHaveClass('text-danger');
   });
 
+  it('explains the generic reconciliation action only for the exact canonical clear duplicate alert', () => {
+    const copy = THERAPY_COPY.en;
+    const canonical = { ...alert('clear_within_coverage', 'EXACT_MEDICATION_DUPLICATE'),
+      message: copy.alertExactMedicationDuplicateMessage, action: copy.alertExactMedicationDuplicateAction };
+    const alerts: FlowAlert[] = [
+      canonical,
+      { ...canonical, state: 'detected' },
+      { ...canonical, severity: 'STOP' },
+      { ...canonical, code: 'NEW_DUPLICATE_CODE' },
+      { ...canonical, message: 'A new server duplicate-coverage condition.' },
+      { ...canonical, action: 'A new server reconciliation action.' },
+    ];
+    render(<FlowAlertList alerts={alerts} c={copy}/>);
+    const explanation = screen.getByText(copy.alertDuplicateClearActionContext);
+    expect(explanation).toBeVisible();
+    const explained = within(explanation.closest('li')!);
+    expect(explained.getByText(copy.alertGeneralAction, { exact: false })).toBeVisible();
+    expect(explained.getByText(canonical.message)).toBeVisible();
+    expect(explained.getByText(canonical.action)).toBeVisible();
+    for (const item of screen.getAllByTestId('flow-alert').filter(item => item !== explanation.closest('li'))) {
+      expect(within(item).getByText(`${copy.alertAction}:`)).toBeVisible();
+    }
+  });
+
   it('shows only changed sections and a diagnosis change in the diff', () => {
     const { rerender } = render(<PlanDiff current={plan('x')} proposed={plan('x')} c={c} />);
     expect(screen.getByTestId('flow-diff-none')).toBeTruthy();
@@ -153,6 +197,74 @@ describe('therapeutic flow panel helpers', () => {
     expect(partial.invalid).toEqual({ amount: false, volume: false });
     const full = flowPrepCheck({ ...EMPTY_FLOW_PREP, amount_mg: '1', final_volume_ml: '100', diluent: 'glucose 5%', product_reference: 'synthetic product' });
     expect(full.facts?.infusion_preparation).toMatchObject({ drug: 'isoprenaline', amount_mg: 1, final_volume_ml: 100, product_verified: false });
+  });
+});
+
+const recognized: TherapeuticFlow['recognized'] = {
+  query: '', drug: null, age_years: null, weight_kg: null, diagnosis: null, unknown_drug_request: false,
+};
+
+async function renderFlowResult(response: TherapeuticFlowResponse, language: keyof typeof THERAPY_COPY) {
+  await i18n.changeLanguage(language);
+  const result: FlowResult = {
+    query: '', queryInput: '', response,
+    request: { note: {} as FlowResult['request']['note'], intent: {}, context: { weight_kg: null, allergies_reviewed: false } },
+    snapshot: 'synthetic', selection: { label: '', module_id: null, selection: 'manual' },
+  };
+  const noop = () => {};
+  render(<SettingsProvider><TherapeuticFlowPanel query="" onQuery={noop} canRun busy={false} onRun={noop}
+    diagnosisStatus="established" onDiagnosisStatus={noop} prep={EMPTY_FLOW_PREP} onPrep={noop} prepVisible={false}
+    onInfusion={noop} result={result} stale={false} currentPlan={null} canApply applyReplaces={false} onApply={noop}/></SettingsProvider>);
+  return within(screen.getByTestId('flow-result'));
+}
+
+describe('therapeutic flow result', () => {
+  it('announces a blocked result once and retains the original issues with their direction', async () => {
+    const messages = ['ملاحظة اختبار رقم 12.\nراجع المرجع رقم 45.', 'Synthetic server issue: X-45.'];
+    const flow = await renderFlowResult({
+      blocked: true, issues: messages.map(message => ({ code: 'SYNTHETIC_ISSUE', severity: 'REVIEW', message })),
+      plan: plan('x'), flow: { completeness: 'partial_coverage', recognized: { ...recognized, unknown_drug_request: true } },
+    }, 'es');
+    const block = flow.getByTestId('flow-blocking-issues');
+    expect(flow.getAllByRole('alert')).toEqual([block]);
+    expect(block).toHaveAttribute('aria-atomic', 'true');
+    expect(within(block).getByRole('heading', { name: c.flowBlockingIssuesTitle })).toBeVisible();
+    const issues = within(block).getAllByRole('listitem');
+    expect(issues.map(issue => issue.textContent)).toEqual(messages);
+    issues.forEach(issue => expect(issue).toHaveAttribute('dir', 'auto'));
+    expect(flow.getByText(c.flowUnknownDrug)).toBeVisible();
+    expect(flow.queryByRole('button', { name: c.flowApply })).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ['es', '1,234567 mg en 123,456789 mL de'],
+    ['pt', '1,234567 mg em 123,456789 mL de'],
+    ['en', '1.234567 mg in 123.456789 mL of'],
+    ['zh', '1.234567 mg，123.456789 mL'],
+  ] as const)('shows the returned preparation recipe and its full precision in %s', async (language, recipe) => {
+    const copy = THERAPY_COPY[language];
+    const diluent = 'محلول اصطناعي 12';
+    const reference = 'منتج اصطناعي 45';
+    const flow = await renderFlowResult({
+      blocked: false, issues: [], plan: null,
+      flow: { completeness: 'partial_coverage', recognized, infusion: {
+        drug: 'isoprenaline', dose_mcg_min: 5, concentration_mcg_ml: 6, rate_ml_h: 7, weight_required: false, scope: 'SYNTHETIC_SCOPE',
+        preparation: { drug: 'isoprenaline', amount_mg: 1.234567, final_volume_ml: 123.456789, diluent,
+          product_reference: reference, product_verified: true, compatibility_verified: false },
+      } },
+    }, language);
+    const infusion = within(flow.getByTestId('flow-infusion'));
+    const preparation = infusion.getByText(text => text.startsWith(copy.infusionPreparation));
+    expect(preparation).toHaveTextContent(`${recipe} ${diluent} · ${reference}`);
+    for (const rawValue of [diluent, reference]) {
+      const field = infusion.getByText(rawValue, { selector: 'span' });
+      expect(field).toBeVisible();
+      expect(field).toHaveAttribute('dir', 'auto');
+      expect(field).toHaveClass('[unicode-bidi:isolate]');
+    }
+    expect(preparation).toHaveTextContent(copy.prepVerifiedYes);
+    expect(preparation).toHaveTextContent(copy.prepCompatNo);
+    expect(flow.queryByTestId('flow-blocking-issues')).not.toBeInTheDocument();
   });
 });
 
