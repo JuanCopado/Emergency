@@ -11,7 +11,7 @@ folder for the duration of one request. File names, contents and results are nev
   GET  /health                -> {"service","engines","languages","maxBytes","maxPages"}
   POST /recognize?lang=es     -> body = the raw file bytes; reply = {"engines","pages":[{page,image_sha256,image_mime,image_b64,tesseract,rapidocr}]}
 
-Safeguards: bound to 127.0.0.1; the Host must be loopback (DNS-rebinding) and a browser Origin, when present, must be loopback;
+Safeguards: bound to 127.0.0.1; CORS only for a loopback Origin; the Host must be loopback (DNS-rebinding) and a browser Origin, when present, must be loopback;
 the file type is decided by its magic bytes, never by its name; size and page limits; one recognition at a time.
 This service reads text. It does not validate clinical content and it is not a medical device.
 """
@@ -57,7 +57,21 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header('Content-Type', 'application/json; charset=utf-8'); self.send_header('Content-Length', str(len(body)))
         self.send_header('Cache-Control', 'no-store'); self.send_header('X-Content-Type-Options', 'nosniff')
+        self._cors()
         self.end_headers(); self.wfile.write(body)
+
+    def _cors(self):
+        # CORS only for a loopback Origin (the app served on this computer); any other Origin was already refused by _guard.
+        origin = self.headers.get('Origin')
+        if origin and LOOPBACK_ORIGIN.match(origin):
+            self.send_header('Access-Control-Allow-Origin', origin); self.send_header('Vary', 'Origin')
+            self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS'); self.send_header('Access-Control-Allow-Headers', 'Content-Type')
+            self.send_header('Access-Control-Max-Age', '600')
+            if self.headers.get('Access-Control-Request-Private-Network'): self.send_header('Access-Control-Allow-Private-Network', 'true')
+
+    def do_OPTIONS(self):
+        if not self._guard(): return
+        self.send_response(204); self._cors(); self.send_header('Content-Length', '0'); self.end_headers()
 
     def _guard(self):
         if not host_allowed(self.headers.get('Host')): self._send(403, {'error': 'host_not_allowed'}); return False

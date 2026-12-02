@@ -44,8 +44,8 @@ describe('OCR direct upload (PDF or image, local service, review on the same scr
     expect(await screen.findByTestId('ocr-page')).toBeTruthy();
     expect(screen.getByTestId('ocr-image')).toBeTruthy();
     expect(screen.queryByTestId('ocr-image-missing')).toBeNull();
-    expect(calls.some(url => url.includes('/api/ocr-local/recognize?lang=es'))).toBe(true);
-    expect(calls.every(url => url.startsWith('/api/ocr-local/'))).toBe(true);
+    expect(calls.some(url => url.includes('127.0.0.1:8768/recognize?lang=es'))).toBe(true);
+    expect(calls.every(url => url.startsWith('http://127.0.0.1:8768/'))).toBe(true);
     expect((screen.getByTestId('ocr-advanced') as HTMLDetailsElement).open).toBe(false);
   });
   it('safeguards are unchanged: nothing reaches the integration until identity and each field are confirmed', async () => {

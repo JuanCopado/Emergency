@@ -1,12 +1,12 @@
 /**
- * Client of the LOCAL OCR service (sidecar/ocr_service.py). The request goes to the same origin (`/api/ocr-local`, proxied by the
- * dev/preview server to 127.0.0.1) so no cross-origin call and no external host is ever involved. The physician picks a PDF or an
+ * Client of the LOCAL OCR service (sidecar/ocr_service.py). The request goes to the loopback address of this computer
+ * (`http://127.0.0.1:8768`); the service answers CORS only to a loopback Origin, so no external host is ever involved. The physician picks a PDF or an
  * image; the page images the engines read come back with their SHA-256, which is RE-COMPUTED here: an image whose hash differs
  * from the one the engines declared is rejected, so the identity confirmation is always tied to the bytes that were read.
  */
 import { parseSidecar, sha256Hex, type SidecarOutput } from './sidecarJson';
 
-export const OCR_SERVICE_BASE = '/api/ocr-local';
+export const OCR_SERVICE_BASE = 'http://127.0.0.1:8768';
 export const OCR_MAX_BYTES = 25 * 1024 * 1024;
 export const OCR_ACCEPT = 'application/pdf,image/png,image/jpeg,image/tiff,image/webp,.pdf,.png,.jpg,.jpeg,.tif,.tiff,.webp';
 const MIME_OK = /^(application\/pdf|image\/(png|jpeg|tiff|webp))$/;

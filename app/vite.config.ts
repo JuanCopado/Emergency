@@ -62,12 +62,6 @@ export default defineConfig(({ mode }) => ({
       '/api/pediatric-outpatient': clinicalApiProxy(),
       '/api/clinical-scores': clinicalApiProxy(),
       '/api/acute-medications': clinicalApiProxy(),
-      // Local OCR service (app/src/clinical-note/ocr/sidecar/ocr_service.py, loopback only): same-origin, so no CSP or CORS change.
-      '/api/ocr-local': {
-        target: 'http://127.0.0.1:8768',
-        changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api\/ocr-local/, ''),
-      },
       ...(localReview ? { '/api/blood-gas': {
         target: 'http://127.0.0.1:8767',
         changeOrigin: true,

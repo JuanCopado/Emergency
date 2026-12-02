@@ -38,7 +38,7 @@ Base: `e42884c61d5388c2e5ab04ed2cd2dc79a09ca38f` (APROBADO_TECNICO, Antigravity)
 
 ### Flujo directo (sin manipular JSON)
 1. El médico elige el idioma del documento y un PDF/PNG/JPEG/TIFF/WebP en el panel «Documentos escaneados».
-2. `ocr/service.ts` lo envía por el mismo origen (`/api/ocr-local`, proxy de Vite a `127.0.0.1:8768`) al servicio local `ocr/sidecar/ocr_service.py` (solo loopback; comprueba Host y Origin loopback, tipo por bytes mágicos, 25 MB y 20 páginas, una lectura a la vez, archivo temporal borrado, sin registro de nombres ni contenido).
+2. `ocr/service.ts` lo envía a `http://127.0.0.1:8768` (CORS solo para un Origin loopback; sin cambios en `vite.config.ts`, ruta protegida por la puerta de gobernanza) al servicio local `ocr/sidecar/ocr_service.py` (solo loopback; comprueba Host y Origin loopback, tipo por bytes mágicos, 25 MB y 20 páginas, una lectura a la vez, archivo temporal borrado, sin registro de nombres ni contenido).
 3. El servicio devuelve las lecturas de Tesseract y RapidOCR y las imágenes de página; el navegador recalcula el SHA-256 de cada imagen y rechaza cualquier discrepancia.
 4. La revisión (identidad sobre la imagen original, campo a campo) ocurre en la misma pantalla. El JSON y las imágenes manuales quedan en «Avanzado», opcionales.
 - Salvaguardas de identidad intactas: sin confirmación sobre la imagen verificada por SHA-256 y sin confirmar o rechazar cada campo no se aplica nada; el documento OCR sigue en cuarentena en la integración y no hay botón genérico «mismo paciente»; ar/hi no llegan al servicio.
