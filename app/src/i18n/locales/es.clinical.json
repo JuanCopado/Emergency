@@ -435,5 +435,10 @@
   "Preparación seleccionada": "Preparación seleccionada",
   "Procedencia": "Procedencia",
   "Decisión pendiente": "Decisión pendiente",
-  "Resultado del protocolo local": "Resultado del protocolo local"
+  "Resultado del protocolo local": "Resultado del protocolo local",
+  "Inicio IV": "Inicio IV",
+  "Ajuste IV": "Ajuste IV",
+  "Reinicio IV": "Reinicio IV",
+  "Transición SC": "Transición SC",
+  "Bolo prescrito": "Bolo prescrito"
 }

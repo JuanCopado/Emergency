@@ -404,3 +404,17 @@ describe('ADV-02/03/06 (Antigravity addendum): homonym without identifiers, nega
     expect(note.blocking).toBe(true);
   });
 });
+
+describe('allergy against a combination written in free text (CIERRE: amoxicilina-clavulanico)', () => {
+  const base = 'Paciente: JUAN PRUEBA NHC: SX0001 Edad: 71 anos\nAlergias: penicilina (rash).\n';
+  for (const written of ['amoxicilina-clavulanico 1 g IV', 'amoxicilina + acido clavulanico 1 g IV', 'amoxicilina/clavulanico 1 g IV', 'amoxicilina-clavulánico 1 g IV']) {
+    it(`flags «${written}» against a penicillin allergy in the same note`, () => {
+      const d = doc('a', `${base}Plan: iniciar ${written}.`);
+      expect(codes(stateOf(d))).toContain('allergy_vs_med');
+    });
+  }
+  it('the same note without the penicillin allergy raises nothing', () => {
+    const d = doc('a', 'Paciente: JUAN PRUEBA NHC: SX0001 Edad: 71 anos\nAlergias: sin alergias conocidas.\nPlan: iniciar amoxicilina-clavulanico 1 g IV.');
+    expect(codes(stateOf(d))).not.toContain('allergy_vs_med');
+  });
+});

@@ -435,5 +435,10 @@
   "Preparación seleccionada": "所选制剂",
   "Procedencia": "来源",
   "Decisión pendiente": "决定待定",
-  "Resultado del protocolo local": "本地方案结果"
+  "Resultado del protocolo local": "本地方案结果",
+  "Inicio IV": "静脉起始",
+  "Ajuste IV": "静脉调整",
+  "Reinicio IV": "静脉重启",
+  "Transición SC": "转为皮下",
+  "Bolo prescrito": "处方推注"
 }

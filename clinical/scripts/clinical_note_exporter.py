@@ -58,6 +58,13 @@ def _txt(value):
     if isinstance(value, dict): return ", ".join(f"{k}: {_txt(v)}" for k,v in value.items() if v not in (None,"",[],{}))
     return str(value)
 
+def _allergy_txt(value):
+    """Allergy entry as readable text: the internal field names (substance, class...) are not shown in the export."""
+    if isinstance(value, dict) and value.get("confirmed") is None and value.get("substance"):
+        extras = [_txt(value[k]) for k in ("class", "reaction", "severity") if value.get(k)]
+        return _txt(value["substance"]) + (f" ({', '.join(extras)})" if extras else "")
+    return _txt(value)
+
 def _candidate_lines(items, labels):
     out=[]
     for i,x in enumerate(items or [],1):
@@ -219,7 +226,7 @@ def note_to_sections(note, document="full"):
     if h.get("medication_discrepancies"):
         sections.append((X["reconciliation"], [f"- {x}" for x in h["medication_discrepancies"]]))
 
-    allergy_lines = [f"- {_txt(x)}" for x in h.get("allergies", [])]
+    allergy_lines = [f"- {_allergy_txt(x)}" for x in h.get("allergies", [])]
     if not allergy_lines:
         allergy_lines = [
             "Alergias no documentadas; confirmar revisión." if es

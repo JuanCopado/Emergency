@@ -40,11 +40,11 @@ export default function InsulinUci(){
    <p>Excluye pediatría, CAD/EHH e hiperpotasemia. Para crisis hiperglucémicas: <Link className="underline" to="/acute-medications">farmacología aguda</Link>.</p>
   </section>
   <nav aria-label="Recorridos de insulinoterapia" className="grid gap-2 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
-   {MODES.map(m=><button type="button" key={m.id} aria-pressed={mode===m.id} className={mode===m.id?'btn-primary':'btn-ghost'} onClick={()=>{reset();setMode(m.id);}}>{m.title}</button>)}
+   {MODES.map(m=><button type="button" key={m.id} aria-pressed={mode===m.id} className={mode===m.id?'btn-primary':'btn-ghost'} onClick={()=>{reset();setMode(m.id);}}>{ui(m.title)}</button>)}
   </nav>
   <div className="grid items-start gap-5 lg:grid-cols-2">
    <form onSubmit={submit} className="card p-5 space-y-4" aria-label="Formulario de simulación">
-    <h2 className="text-xl font-bold">{selected.title}</h2>
+    <h2 className="text-xl font-bold">{ui(selected.title)}</h2>
     <p className="text-sm text-muted">{ui("Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.")}</p>
     {mode==='iv-adjust'&&<p>Selecciona una reducción sólo cuando corresponda a la banda 101–139 mg/dL. El programa no decide entre 1 y 2 UI/h.</p>}
     {mode==='iv-start'&&<p>Se comprueban los criterios; no se inventa un ritmo inicial. El bolo se trata por separado.</p>}

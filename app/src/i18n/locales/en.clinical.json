@@ -435,5 +435,10 @@
   "Preparación seleccionada": "Selected preparation",
   "Procedencia": "Provenance",
   "Decisión pendiente": "Decision pending",
-  "Resultado del protocolo local": "Local protocol result"
+  "Resultado del protocolo local": "Local protocol result",
+  "Inicio IV": "IV start",
+  "Ajuste IV": "IV adjustment",
+  "Reinicio IV": "IV restart",
+  "Transición SC": "SC transition",
+  "Bolo prescrito": "Prescribed bolus"
 }

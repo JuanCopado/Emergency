@@ -373,7 +373,7 @@ const MED_ACTION = /\b(suspend\w*|retirad\w*|retira\w*|reintroduc\w*|discontinu\
 const GENERIC_HEAD = /^(?:pauta|pauta actual|dosis|dosis actual|dose|posologia|toma|refiere tomar|refere tomar|actual)$/;
 
 const drugKey = (drug: string) => {
-  const folded = norm(drug).replace(/\s*\/\s*/g, '/');
+  const folded = norm(drug).replace(/\s*[/+]\s*/g, '/');
   return folded.split(' ').map(word => DRUG_SYNONYMS[word] ?? word).join(' ').trim();
 };
 function defaultStatus(section: Section): MedStatus {
@@ -394,7 +394,7 @@ function parseMed(text: string, section: Section, inherit?: { written: string; k
   let written: string; let key: string;
   if (inherit && dose && (!head || GENERIC_HEAD.test(head))) { written = inherit.written; key = inherit.key; }
   else {
-    if (!/^[\p{L}][\p{L}\-/ .]{2,48}$/u.test(head) || head.split(' ').length > 5) return null;
+    if (!/^[\p{L}][\p{L}\-/+ .]{2,48}$/u.test(head) || head.split(' ').length > 5) return null;
     if (dose && /^(?:con|de|en|por|para|y)\b/.test(head)) return null;
     // Show the drug as written (with accents and case) when the folded text maps one-to-one onto the original.
     const at = folded.indexOf(head);

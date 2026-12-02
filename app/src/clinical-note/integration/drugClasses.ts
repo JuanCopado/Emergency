@@ -51,7 +51,7 @@ export const DRUG_CLASSES: readonly DrugClass[] = [
 const strip = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
 const memberOf = (cls: DrugClass, name: string) => {
   const folded = strip(name);
-  return cls.classNames.includes(folded) || cls.members.some(member => member === folded || folded.split(/[ /]/).includes(member));
+  return cls.classNames.includes(folded) || cls.members.some(member => member === folded || folded.split(/[ /+-]/).includes(member));
 };
 
 /** Classes a written drug or class name belongs to (empty when it is not in the closed table). */
