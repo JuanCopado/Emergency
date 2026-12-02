@@ -1,4 +1,5 @@
 import { useClinicalUi } from '../i18n/useClinicalUi';
+import { useEpisodeAgeMonths, useEpisodeWeight } from '../clinical-note/draft';
 import { useFormat } from '../lib/useFormat';
 import { formatCanonicalNumber } from '../lib/format';
 import { MAX_PATIENT_WEIGHT_KG, MIN_PATIENT_WEIGHT_KG, parsePatientWeight } from '../lib/patientWeight';
@@ -160,7 +161,20 @@ function Flag({ field, title, values, change }: { field: string; title: string; 
 function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValues?: Record<string, string> }) {
   const ui = useClinicalUi();
   const text = useRegimenText();
-  const [values, setValues] = useState<Record<string, string>>(initialValues ?? {});
+  const episodeAge = useEpisodeAgeMonths();
+  const episodeWeight = useEpisodeWeight();
+  // Episode continuity: only when the caller supplied no values (FAST hand-off keeps its own), read-only and flagged.
+  const [fromEpisode, setFromEpisode] = useState<Set<string>>(() => {
+    const keys = new Set<string>();
+    if (initialValues) return keys;
+    if (episodeAge !== null) keys.add('age_months');
+    if (episodeWeight !== null) keys.add('actual_weight_kg');
+    return keys;
+  });
+  const [values, setValues] = useState<Record<string, string>>(() => initialValues ?? {
+    ...(fromEpisode.has('age_months') && episodeAge !== null ? { age_months: episodeAge } : {}),
+    ...(fromEpisode.has('actual_weight_kg') && episodeWeight !== null ? { actual_weight_kg: episodeWeight } : {}),
+  });
   const [response, setResponse] = useState<Calculation>();
   const [calculation, setCalculation] = useState<Fields>();
   const [error, setError] = useState('');
@@ -178,6 +192,7 @@ function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValu
   const change = (field: string, value: string) => {
     revision.current += 1;
     setValues((old) => ({ ...old, [field]: value }));
+    setFromEpisode((old) => { if (!old.has(field)) return old; const next = new Set(old); next.delete(field); return next; });
     setResponse(undefined); setError(''); setBusy(false);
   };
   const bands = Array.isArray(regimen.bands) ? regimen.bands as Fields[] : [];
@@ -272,6 +287,7 @@ function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValu
     </section>
     <form id="pediatric-input" onSubmit={submit} className="card p-4 space-y-4" aria-label={ui("Cálculo pediátrico")}>
       <h2 className="text-lg font-bold">{ui("Datos del paciente")}</h2>
+      {requiredNumbers.some((f) => fromEpisode.has(f)) && <p className="text-sm text-muted" role="note" data-testid="episode-prefill-note">{ui("Edad o peso tomados del episodio actual; compruébelos con este paciente.")}</p>}
       {requiredNumbers.length > 0 && <div className="grid gap-3 sm:grid-cols-2">{requiredNumbers.map((f) => input(f, ui(label(f))))}</div>}
       {(regimen.dose_mg_per_kg_range || durationRange || regimen.dose_model === 'fixed_volume_band') && <div className="grid gap-3 sm:grid-cols-2">
         {regimen.dose_mg_per_kg_range && input('selected_dose_per_kg', ui("Dosis elegida dentro del rango (mg/kg)"))}

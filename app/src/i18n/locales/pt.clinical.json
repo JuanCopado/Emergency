@@ -499,5 +499,7 @@
   "Exportar o imprimir": "Exportar ou imprimir",
   "Inhalaciones (puffs)": "Inalações (puffs)",
   "Traducción automática de título, frecuencia, administración y criterios de seguridad: pendiente de revisión clínica. El texto original (inglés) está en la ficha completa. Dosis, unidades y cifras no se traducen.": "Tradução automática de título, frequência, administração e critérios de segurança: pendente de revisão clínica. O texto original (inglês) está na ficha completa. Doses, unidades e valores não são traduzidos.",
-  "Ver las {{n}} restantes": "Ver as {{n}} restantes"
+  "Ver las {{n}} restantes": "Ver as {{n}} restantes",
+  "Peso tomado del episodio actual; compruébelo con este paciente.": "Peso obtido do episódio atual; confirme-o com este doente.",
+  "Edad o peso tomados del episodio actual; compruébelos con este paciente.": "Idade ou peso obtidos do episódio atual; confirme-os com este doente."
 }

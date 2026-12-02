@@ -499,5 +499,7 @@
   "Exportar o imprimir": "导出或打印",
   "Inhalaciones (puffs)": "吸入次数（喷）",
   "Traducción automática de título, frecuencia, administración y criterios de seguridad: pendiente de revisión clínica. El texto original (inglés) está en la ficha completa. Dosis, unidades y cifras no se traducen.": "标题、频次、给药方式和安全标准为机器翻译：待临床审核。原文（英文）见完整资料。剂量、单位和数字不翻译。",
-  "Ver las {{n}} restantes": "显示其余 {{n}} 项"
+  "Ver las {{n}} restantes": "显示其余 {{n}} 项",
+  "Peso tomado del episodio actual; compruébelo con este paciente.": "体重取自当前就诊记录；请与本患者核对。",
+  "Edad o peso tomados del episodio actual; compruébelos con este paciente.": "年龄或体重取自当前就诊记录；请与本患者核对。"
 }

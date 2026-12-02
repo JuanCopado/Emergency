@@ -103,6 +103,16 @@ export function useEpisodeWeight():string|null {
   return parsePatientWeight(text)!==null ? text.trim() : null;
 }
 
+/** Age (whole months) the physician already wrote in the current episode; null if absent or implausible. Read-only. */
+// eslint-disable-next-line react-refresh/only-export-components
+export function useEpisodeAgeMonths():string|null {
+  const session = useContext(DraftContext);
+  const raw = (session?.draft.age ?? '').trim().replace(',','.');
+  if (!/^\d+(\.\d+)?$/.test(raw)) return null;
+  const months = Math.round(Number(raw) * (session?.draft.ageUnit==='months' ? 1 : 12));
+  return Number.isFinite(months) && months>=0 && months<=1440 ? String(months) : null;
+}
+
 // eslint-disable-next-line react-refresh/only-export-components
 export function useNoteDraftField<K extends keyof Draft>(key:K):[Draft[K],Dispatch<SetStateAction<Draft[K]>>] {
   const {draft,setDraft} = useClinicalNoteDraft();
