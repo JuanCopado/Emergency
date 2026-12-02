@@ -13,7 +13,7 @@ export type CaseResult = {
 };
 
 export function evaluateCase(testCase: Case): CaseResult {
-  const state = testCase.docs.reduce(upsertDoc, emptyState());
+  const state = { ...testCase.docs.reduce(upsertDoc, emptyState()), referenceDocId: testCase.referenceDocId ?? null };
   const note = integrate(state);
   const byId = new Map(state.docs.map(doc => [doc.id, doc]));
   const result: CaseResult = {

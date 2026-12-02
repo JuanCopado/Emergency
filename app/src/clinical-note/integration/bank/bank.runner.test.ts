@@ -14,6 +14,8 @@ import { toCandidate, factsOf } from './adapter';
 
 const BANK = process.env.NOTES_BANK_DIR;
 const OUT = process.env.NOTES_BANK_OUT;
+// NOTES_BANK_ANCHOR=none runs WITHOUT the simulated clinician choice of the episode patient (measures the blocking behaviour).
+const NO_ANCHOR = process.env.NOTES_BANK_ANCHOR === 'none';
 
 describe.skipIf(!BANK || !OUT)('bank runner', () => {
   it('writes candidates', () => {
@@ -21,7 +23,7 @@ describe.skipIf(!BANK || !OUT)('bank runner', () => {
     const dirs = readdirSync(BANK as string).filter(name => /^S\d+_/.test(name)).sort();
     expect(dirs.length).toBeGreaterThan(0);
     for (const dir of dirs) {
-      const expected = JSON.parse(readFileSync(join(BANK as string, dir, 'nota_esperada.json'), 'utf8')) as { escenario: string; idioma: string; documentos: { id: string; file: string; escaneado: boolean }[] };
+      const expected = JSON.parse(readFileSync(join(BANK as string, dir, 'nota_esperada.json'), 'utf8')) as { escenario: string; idioma: string; documentos: { id: string; file: string; escaneado: boolean; pertenece_al_paciente?: boolean }[]; ancla_clinica?: string | null };
       const language = expected.idioma === 'pt' ? 'pt' : 'es';
       const docs = expected.documentos.map(entry => {
         const path = join(BANK as string, dir, entry.file);
@@ -30,7 +32,10 @@ describe.skipIf(!BANK || !OUT)('bank runner', () => {
       });
       const types = {} as Record<string, string | null>;
       const started = performance.now();
-      let state = engine.emptyState();
+      // Simulated clinician input: the episode patient is the declared anchor, else the first document that belongs to the patient
+      // when the scenario contains documents of someone else. Declared in the report; it is NOT chosen by the engine.
+      const anchor = NO_ANCHOR ? null : expected.ancla_clinica ?? (expected.documentos.some(entry => entry.pertenece_al_paciente === false) ? expected.documentos.find(entry => entry.pertenece_al_paciente)?.id ?? null : null);
+      let state = { ...engine.emptyState(), referenceDocId: anchor };
       const versions: { hechos: ReturnType<typeof factsOf> }[] = [];
       for (const doc of docs) {
         state = engine.upsertDoc(state, doc);

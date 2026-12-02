@@ -77,33 +77,60 @@ export function compareIdentity(a: Identity, b: Identity, dateA: string | null, 
   const sameName = a.names.length > 0 && b.names.length > 0 && bestNameSimilarity(a.names, b.names) >= 0.8;
   const comparable = (a.numbers.length && b.numbers.length) || (a.birth && b.birth) || (a.aliases.length && b.aliases.length);
   if (sameName && !comparable && (a.numbers.length || b.numbers.length || a.birth || b.birth)) unverified.push('homonym');
+  // Same name and nothing but the name to tell people apart: differing ages mean it cannot be shown to be one person.
+  const strongA = a.numbers.length > 0 || a.aliases.length > 0 || a.birth !== null; const strongB = b.numbers.length > 0 || b.aliases.length > 0 || b.birth !== null;
+  if (sameName && !strongA && !strongB && a.age !== null && b.age !== null && a.age !== b.age) unverified.push('homonym');
   return { incompatible: [...new Set(incompatible)], unverified: [...new Set(unverified)] };
 }
 
-export type DocIdentityInput = { id: string; text: string; docDate: string | null };
+export type DocIdentityInput = { id: string; text: string; docDate: string | null; /** Text read by OCR: its identifiers are never trusted without confirmation. */ ocr?: boolean };
 export type Quarantine = { docId: string; reasons: string[]; level: 'incompatible' | 'unverified' };
+export type IdentityVerdict = {
+  quarantined: Quarantine[]; withoutIdentity: string[]; identifiedCount: number;
+  /** The document the clinician declared as the episode patient, when it is valid. Never chosen by the engine. */
+  reference: string | null;
+  /** Conflicting identities and no episode patient declared: nothing is promoted by majority or by import order. */
+  needsReference: boolean;
+};
 
 /**
- * The reference group is the largest set of mutually compatible documents (ties: the earliest added). Any document with
- * an identity that is incompatible with it - or that needs confirmation - is quarantined. Documents with no identity at
- * all are not judged (nothing to compare) and are reported separately.
+ * Identity is anchored on the document the CLINICIAN declared as the episode patient (`anchorId`). The engine never picks a
+ * reference by majority or by import order:
+ *  - with an anchor, every identified document that is incompatible with it, or that needs confirmation, is quarantined;
+ *  - without an anchor, every document that takes part in an incompatible or unverified pair is quarantined (all sides)
+ *    and `needsReference` is raised until the clinician chooses the episode patient or confirms documents one by one;
+ *  - an OCR document is always quarantined for confirmation (its identifiers may be misread);
+ *  - documents with no identifier at all are not judged (nothing to compare) and are reported apart.
  */
-export function judgeIdentities(docs: DocIdentityInput[]): { quarantined: Quarantine[]; withoutIdentity: string[]; reference: string | null } {
+export function judgeIdentities(docs: DocIdentityInput[], anchorId: string | null = null): IdentityVerdict {
   const entries = docs.filter(doc => doc.text.trim()).map(doc => ({ doc, identity: identityOf(doc.text) }));
   const identified = entries.filter(entry => hasIdentity(entry.identity));
-  if (identified.length < 2) return { quarantined: [], withoutIdentity: entries.filter(entry => !hasIdentity(entry.identity)).map(entry => entry.doc.id), reference: identified[0]?.doc.id ?? null };
-  let best: { reference: (typeof identified)[number]; members: typeof identified } | null = null;
-  for (const candidate of identified) {
-    const members = identified.filter(other => other === candidate || compareIdentity(candidate.identity, other.identity, candidate.doc.docDate, other.doc.docDate).incompatible.length === 0);
-    if (!best || members.length > best.members.length) best = { reference: candidate, members };
+  const withoutIdentity = entries.filter(entry => !hasIdentity(entry.identity)).map(entry => entry.doc.id);
+  const quarantined = new Map<string, Quarantine>();
+  const add = (docId: string, reasons: string[], level: Quarantine['level']) => {
+    const known = quarantined.get(docId);
+    quarantined.set(docId, { docId, reasons: [...new Set([...(known?.reasons ?? []), ...reasons])], level: known?.level === 'incompatible' || level === 'incompatible' ? 'incompatible' : 'unverified' });
+  };
+  const anchor = anchorId ? identified.find(entry => entry.doc.id === anchorId) ?? null : null;
+  let needsReference = false;
+  if (anchor) {
+    for (const entry of identified) {
+      if (entry === anchor) continue;
+      const comparison = compareIdentity(anchor.identity, entry.identity, anchor.doc.docDate, entry.doc.docDate);
+      if (comparison.incompatible.length) add(entry.doc.id, comparison.incompatible, 'incompatible');
+      else if (comparison.unverified.length) add(entry.doc.id, comparison.unverified, 'unverified');
+    }
+  } else {
+    for (let i = 0; i < identified.length; i += 1) for (let j = i + 1; j < identified.length; j += 1) {
+      const a = identified[i]!; const b = identified[j]!;
+      const comparison = compareIdentity(a.identity, b.identity, a.doc.docDate, b.doc.docDate);
+      const reasons = [...comparison.incompatible, ...comparison.unverified];
+      if (!reasons.length) continue;
+      const level = comparison.incompatible.length ? 'incompatible' : 'unverified';
+      add(a.doc.id, reasons, level); add(b.doc.id, reasons, level);
+      needsReference = true;
+    }
   }
-  const reference = best!.reference;
-  const quarantined: Quarantine[] = [];
-  for (const entry of identified) {
-    if (entry === reference) continue;
-    const comparison = compareIdentity(reference.identity, entry.identity, reference.doc.docDate, entry.doc.docDate);
-    if (comparison.incompatible.length) quarantined.push({ docId: entry.doc.id, reasons: comparison.incompatible, level: 'incompatible' });
-    else if (comparison.unverified.length) quarantined.push({ docId: entry.doc.id, reasons: comparison.unverified, level: 'unverified' });
-  }
-  return { quarantined, withoutIdentity: entries.filter(entry => !hasIdentity(entry.identity)).map(entry => entry.doc.id), reference: reference.doc.id };
+  for (const entry of entries) if (entry.doc.ocr) add(entry.doc.id, ['ocr'], 'unverified');
+  return { quarantined: [...quarantined.values()], withoutIdentity, identifiedCount: identified.length, reference: anchor?.doc.id ?? null, needsReference };
 }

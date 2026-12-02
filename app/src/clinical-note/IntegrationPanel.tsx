@@ -256,23 +256,36 @@ export default function IntegrationPanel({ current, onApply, onUseAsReport, hasI
         <p role="status" aria-live="polite" className="mt-2 text-sm text-muted" data-testid="integration-status">{status}</p>
       </div>
 
-      {note.quarantined.length > 0 && (
-        <div role="alert" className="rounded-2xl border border-danger bg-surface p-4 text-sm" data-testid="integration-blocked">
-          <p className="font-bold text-danger">{copy.blockedTitle}</p>
-          <p className="mt-1">{copy.blockedText}</p>
-          <ul className="mt-2 space-y-2">
-            {note.quarantined.map(entry => {
-              const doc = state.docs.find(candidate => candidate.id === entry.docId);
-              const reasons = entry.reasons.map(reason => (copy.reasons as Record<string, string>)[reason] ?? reason).join(', ');
-              return (
-                <li key={entry.docId} className="flex flex-wrap items-center gap-2" data-testid="integration-quarantined">
-                  <span className="font-semibold">{fillCopy(copy.quarantinedDoc, { name: doc?.name ?? entry.docId, reasons })}</span>
-                  <button type="button" className="btn-ghost min-h-11" onClick={() => setState({ ...state, confirmedDocIds: [...(state.confirmedDocIds ?? []), entry.docId] })}>{copy.confirmDoc}</button>
-                  <button type="button" className="btn-ghost min-h-11" onClick={() => setState(removeDoc(state, entry.docId))}>{copy.remove}</button>
-                </li>
-              );
-            })}
-          </ul>
+      {(note.quarantined.length > 0 || note.referenceDocId) && (
+        <div role={note.quarantined.length > 0 ? 'alert' : 'status'} className="rounded-2xl border border-danger bg-surface p-4 text-sm" data-testid="integration-blocked">
+          {note.referenceDocId && (
+            <p className="mb-2 flex flex-wrap items-center gap-2" data-testid="integration-reference">
+              <span className="font-semibold">{fillCopy(copy.referenceChosen, { name: state.docs.find(candidate => candidate.id === note.referenceDocId)?.name ?? note.referenceDocId })}</span>
+              <button type="button" className="btn-ghost min-h-11" onClick={() => setState({ ...state, referenceDocId: null, confirmedDocIds: [] })}>{copy.changeReference}</button>
+            </p>
+          )}
+          {note.quarantined.length > 0 && (
+            <>
+              <p className="font-bold text-danger">{copy.blockedTitle}</p>
+              <p className="mt-1">{note.needsReference ? copy.referenceNeeded : copy.blockedText}</p>
+              <ul className="mt-2 space-y-2">
+                {note.quarantined.map(entry => {
+                  const doc = state.docs.find(candidate => candidate.id === entry.docId);
+                  const reasons = entry.reasons.map(reason => (copy.reasons as Record<string, string>)[reason] ?? reason).join(', ');
+                  return (
+                    <li key={entry.docId} className="flex flex-wrap items-center gap-2" data-testid="integration-quarantined">
+                      <span className="font-semibold">{fillCopy(copy.quarantinedDoc, { name: doc?.name ?? entry.docId, reasons })}</span>
+                      {note.needsReference && !entry.reasons.includes('ocr') && (
+                        <button type="button" className="btn-ghost min-h-11" data-testid="integration-set-reference" onClick={() => setState({ ...state, referenceDocId: entry.docId, confirmedDocIds: [] })}>{copy.setReference}</button>
+                      )}
+                      <button type="button" className="btn-ghost min-h-11" onClick={() => setState({ ...state, confirmedDocIds: [...(state.confirmedDocIds ?? []), entry.docId] })}>{copy.confirmDoc}</button>
+                      <button type="button" className="btn-ghost min-h-11" onClick={() => setState(removeDoc(state, entry.docId))}>{copy.remove}</button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
+          )}
         </div>
       )}
 

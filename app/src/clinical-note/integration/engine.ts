@@ -30,6 +30,8 @@ export type SourceDoc = {
   docTime?: string | null;
   /** True when no text layer could be read (scanned image/PDF): the content is NOT in `text`. */
   scanned: boolean; pages: number | null;
+  /** Text produced by OCR: its identifiers are never trusted without the clinician's confirmation. */
+  ocr?: boolean;
 };
 
 export type Fact = {
@@ -73,7 +75,7 @@ export type FlagCode =
   | 'outdated' | 'negation_contradiction' | 'allergy_contradiction' | 'allergy_vs_med' | 'med_dose_discrepancy'
   | 'med_habitual_and_suspended' | 'med_status_unclear' | 'patient_mismatch' | 'orphan_correction'
   | 'identity_quarantined' | 'identity_unverified' | 'identity_absent' | 'unit_changed' | 'medical_correction' | 'correction_conflict'
-  | 'doubtful_text' | 'unsupported_language' | 'med_status_conflict' | 'superseded_version' | 'allergy_tolerated_in_class';
+  | 'doubtful_text' | 'unsupported_language' | 'med_status_conflict' | 'superseded_version' | 'allergy_tolerated_in_class' | 'identity_reference_needed';
 export type Flag = {
   id: string; code: FlagCode; severity: 'info' | 'warn' | 'alert';
   itemKeys: string[]; docIds: string[]; params: Record<string, string>; acknowledged: boolean;
@@ -86,6 +88,8 @@ export type IntegrationState = {
   acknowledged: string[]; samePatientConfirmed: boolean;
   /** Documents the clinician confirmed as belonging to this patient despite an identity warning. */
   confirmedDocIds?: string[];
+  /** The document the clinician declared as the episode patient (identity anchor). Never set by the engine. */
+  referenceDocId?: string | null;
   /** Language of the imported documents as chosen by the clinician (independent of interface, output and country). */
   inputLanguage?: string | null;
   /** ISO date of the current episode; defaults to the latest date of the current documents. */
@@ -111,6 +115,9 @@ export type IntegratedNote = {
   referenceDate: string | null;
   /** Documents kept OUT of the note (items, series, medication) until the clinician confirms or removes them. */
   quarantined: { docId: string; reasons: string[]; level: 'incompatible' | 'unverified' }[];
+  /** Conflicting identities and no episode patient declared by the clinician. */
+  needsReference: boolean;
+  referenceDocId: string | null;
   docTypes: Record<string, DocType | null>;
   corrections: (Correction & { docId: string; itemKey: string; date: string | null })[];
   /** Input language declared as not supported by the extraction engine (documents kept as unclassified text). */
@@ -412,6 +419,9 @@ const COURSE_TOLERANCE = /\b(?:cumpriu|completou|terminou|tomou|tolerou|completo
 const reactionOf = (text: string): string | null => /\(([^)]{3,40})\)/.exec(text)?.[1]?.trim() ?? null;
 function parseAllergy(text: string): AllergyInfo | null {
   const folded = fold(text);
+  // "Se descarta alergia a penicilina", "niega alergia a X", "sin alergia a X": a negation about THAT drug, never a positive allergy.
+  const denied = /\b(?:se\s+descarta|descarta(?:da|n)?|niega|nega|sin|sem|no\s+(?:presenta|refiere|hay|tiene)|ausencia\s+de)\s+(?:alergia|alergias|reaccion(?:es)?\s+alergica?s?)\s+(?:a\s+la|a|al|ao)\s+([\p{L}][\p{L}\-/ ]{2,40})/u.exec(folded);
+  if (denied) return { name: (denied[1] ?? '').trim(), key: drugKey(denied[1] ?? ''), polarity: 'none', reaction: null };
   if (ALLERGY_NONE.test(folded)) {
     // "AINE: sem alergia conhecida" is a negation for that class only, never a general "no allergies".
     const scoped = /^\s*(?:[-•*]\s*)?([\p{L}][\p{L}\- ]{1,24}?)\s*:\s*(?:sem|sin|no)\s+alerg/u.exec(folded);
@@ -713,17 +723,18 @@ export function integrate(state: IntegrationState): IntegratedNote {
     ?? state.docs.filter(doc => doc.scope === 'current' && doc.docDate).map(doc => doc.docDate as string).sort().pop() ?? null;
 
   // Identity first: a document of another patient (or one that needs confirmation) never reaches the note.
-  const verdict = judgeIdentities(state.docs.map(doc => ({ id: doc.id, text: doc.text, docDate: doc.docDate })));
+  const verdict = judgeIdentities(state.docs.map(doc => ({ id: doc.id, text: doc.text, docDate: doc.docDate, ocr: doc.ocr })), state.referenceDocId ?? null);
   const confirmed = new Set(state.confirmedDocIds ?? []);
   const quarantined: IntegratedNote['quarantined'] = [];
   for (const entry of verdict.quarantined) {
-    addFlag('patient_mismatch', entry.level === 'incompatible' ? 'alert' : 'warn', [], [verdict.reference ?? '', entry.docId].filter(Boolean), { reasons: entry.reasons.join(',') });
+    if (!(entry.reasons.length === 1 && entry.reasons[0] === 'ocr')) addFlag('patient_mismatch', entry.level === 'incompatible' ? 'alert' : 'warn', [], [verdict.reference ?? '', entry.docId].filter(Boolean), { reasons: entry.reasons.join(',') });
     if (state.samePatientConfirmed || confirmed.has(entry.docId)) continue;
     quarantined.push(entry);
     addFlag('identity_quarantined', 'alert', [], [entry.docId], { reasons: entry.reasons.join(','), level: entry.level });
   }
   const quarantinedIds = new Set(quarantined.map(entry => entry.docId));
-  if (verdict.reference && verdict.withoutIdentity.length) addFlag('identity_absent', 'info', [], verdict.withoutIdentity, {});
+  if (verdict.needsReference && quarantined.length) addFlag('identity_reference_needed', 'alert', [], quarantined.map(entry => entry.docId), {});
+  if (verdict.identifiedCount > 0 && verdict.withoutIdentity.length) addFlag('identity_absent', 'info', [], verdict.withoutIdentity, {});
 
   const docTypes: Record<string, DocType | null> = {};
   const items: Item[] = [];
@@ -974,7 +985,7 @@ export function integrate(state: IntegrationState): IntegratedNote {
 
   // "Not documented" is only said of a section with no text at all; text that could not be classified is reported as such.
   const missing = CORE_SECTIONS.filter(section => !visible.some(item => item.section === section && item.text.trim()));
-  return { items: visible, flags: [...flagsMap.values()], meds, series, missing, orphans, blocking: quarantined.length > 0, referenceDate, quarantined, docTypes, corrections, unsupported, replaced };
+  return { items: visible, flags: [...flagsMap.values()], meds, series, missing, orphans, blocking: quarantined.length > 0, referenceDate, quarantined, needsReference: verdict.needsReference && quarantined.length > 0, referenceDocId: verdict.reference, docTypes, corrections, unsupported, replaced };
 }
 
 /** Suggested scope of a newly added document: clearly older than the current episode means "earlier report". */

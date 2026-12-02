@@ -56,3 +56,24 @@ Recibidas el 2026-12-01 y registradas en `clinical/qa/NOTES_ENGINE_OWNER_DECISIO
 ## Límites
 
 Chromium/Linux no certifica Windows nativo. Los escenarios son sintéticos y su plausibilidad clínica no está revisada por un médico (No verificado). El motor es extractivo: no resume ni infiere; un hecho no escrito no aparece.
+
+## Adenda Antigravity PR180 (2026-12-02) — HEAD auditado 90a4899; commit bf5be6c fuera de alcance; PR179 intacta
+
+| Hallazgo | Corrección | Evidencia |
+|---|---|---|
+| P1-1 identidad | `judgeIdentities(docs, anchorId)`: solo es referencia el documento que el médico declara (`referenceDocId`); sin ancla se ponen en cuarentena TODOS los lados de cada par incompatible o no verificable (`needsReference`), sin mayoría ni orden de importación; OCR siempre a confirmación; la cuarentena bloquea aplicar/copiar/exportar; correcciones e identidad confirmada se conservan | `engine.defects.test.ts` N176-01 (homónimos, mayoría errónea, empate, sin identificadores, OCR, persistencia del ancla) + ADV-02/03/06 |
+| ADV-02 | mismo nombre sin identificadores y edades distintas → no verificado ('homonym') | test ADV-02 |
+| ADV-03 | «se descarta alergia a X / niega Y» no genera alergia ni síntoma afirmado (polaridad 'none') | test ADV-03; reservado v2 |
+| P2-1 evaluador | `adjudicate.py` v2: el hecho debe cumplir en SU documento de origen no cuarentenado, en un mismo segmento: entidad, cifra y unidad (y cue de alergia/negación); equivalencias solo por misma categoría, mismo documento, cifras en su propio valor/texto; sin coincidencias globales | tabla de métricas |
+| ATC metamizol | N02BB02 (pirazolona; no AINE M01A); familia ≠ reactividad cruzada: `relation:'pharmacological-family'`, `crossReactivity:'not-asserted'`; textos es/en/pt de la alerta aclaran que no implica reactividad cruzada | `drug-class-candidates-inactive.md` (candidatos inactivos, sin reglas nuevas) |
+
+### Métricas (evaluador estricto de Work, sin modificar / tras adjudicación mecánica v2; los resultados históricos v1 se conservan)
+| Conjunto | Con ancla simulada | Sin ancla |
+|---|---|---|
+| Banco independiente Work (20) | 13/20 · 19/20 (pendiente S09: omisiones de laboratorio por OCR) | 17/20 adjudicado (omisiones por bloqueo, sin mezcla) |
+| Reservado S91–S99 (9; ya no ciego) | 7/9 · 8/9 (pendiente: «AAS» no se expande a ácido acetilsalicílico; regla no aprobada) | n/d |
+| Reservado v2 S81/S83/S84 (ADV) | 3/3 · 3/3 (línea base en bf5be6c: 1/3) | 2/3 (bloqueo, sin mezcla) |
+
+Declaración: el ancla del banco la simula el ejecutor (`ancla_clinica` o primer documento del paciente); no la elige el motor. Adaptador y motor se miden juntos; el adaptador es nuestro. Resultado de S09 (OCR) pendiente de la rama OCR local, separada.
+
+Decisiones abiertas SÍ/NO: (a) mostrar la línea informativa de reevaluación de noradrenalina (~0,25 µg/kg/min); (b) activar alguna clase de `drug-class-candidates-inactive.md` (por defecto NO). Aldocumar/Varfine siguen sin aprobar.

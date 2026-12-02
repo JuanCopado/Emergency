@@ -1,62 +1,110 @@
 import { describe, expect, it } from 'vitest';
 import { detectLanguage, documentTypeOf, supportOf } from './docinfo';
-import { emptyState, findDocDateTime, integrate, makeDoc, setOverride, upsertDoc, type IntegrationState, type SourceDoc } from './engine';
+import { emptyState, findDocDateTime, integrate, makeDoc, removeDoc, setOverride, upsertDoc, type IntegrationState, type SourceDoc } from './engine';
 import { identityOf, judgeIdentities } from './identity';
 import { proposeAndVerify } from './semantic';
 
 const doc = (id: string, text: string, extra: Partial<SourceDoc> = {}) => makeDoc({ id, name: id, kind: 'text', text, ...extra });
 const stateOf = (...docs: SourceDoc[]): IntegrationState => docs.reduce(upsertDoc, emptyState());
+const removeDocFrom = (state: IntegrationState, id: string) => removeDoc(state, id);
 const codes = (state: IntegrationState) => integrate(state).flags.map(flag => flag.code);
 
-describe('N176-01 identity: other patients and homonyms are quarantined, never merged', () => {
-  const mine = doc('mine', 'LABORATORIO - SINT-A (NHC AB1234) nac. 1964-05-11 - Extraccion 2026-11-30 19:00\nHemoglobina 14,2 g/dL | Creatinina 0,95 mg/dL');
-  it('different NHC and birth date (the "(NHC X)" form without a colon)', () => {
-    const other = doc('other', 'LABORATORIO - SINT-B (NHC ZZ9999) nac. 1950-01-30 - Extraccion 2026-11-30 19:05\nHemoglobina 6,1 g/dL | Creatinina 4,80 mg/dL');
-    const note = integrate(stateOf(mine, other));
-    expect(note.quarantined.map(entry => entry.docId)).toEqual(['other']);
+describe('N176-01 identity: anchored on the episode patient the CLINICIAN declares; no majority, no import order', () => {
+  const A = (id: string, extra = '') => doc(id, `LABORATORIO - SINT-A (NHC AB1234) nac. 1964-05-11 - Extraccion 2026-11-30 19:00\nHemoglobina 14,2 g/dL | Creatinina 0,95 mg/dL${extra}`);
+  const B = (id: string, hb = '6,1') => doc(id, `LABORATORIO - SINT-B (NHC ZZ9999) nac. 1950-01-30 - Extraccion 2026-11-30 19:05\nHemoglobina ${hb} g/dL | Creatinina 4,80 mg/dL`);
+  const withRef = (state: IntegrationState, referenceDocId: string | null): IntegrationState => ({ ...state, referenceDocId });
+  it('conflicting identities with no declared episode patient: ALL sides are quarantined and nothing is mixed', () => {
+    const note = integrate(stateOf(A('a'), B('b')));
+    expect(note.quarantined.map(entry => entry.docId).sort()).toEqual(['a', 'b']);
+    expect(note.needsReference).toBe(true);
     expect(note.blocking).toBe(true);
-    expect(note.items.some(item => item.docId === 'other')).toBe(false);
-    expect(note.series.flatMap(entry => entry.points).some(point => point.value === '6,1')).toBe(false);
-    expect(note.flags.map(flag => flag.code)).toContain('identity_quarantined');
+    expect(note.items).toHaveLength(0);
+    expect(note.series).toHaveLength(0);
+    expect(note.flags.map(flag => flag.code)).toEqual(expect.arrayContaining(['patient_mismatch', 'identity_quarantined', 'identity_reference_needed']));
   });
-  it('a homonym with the same name but another NHC and birth date', () => {
-    const a = doc('a', 'ALTA 2026-07-03 - MARIA SINTETICA PEREIRA (NHC SX0016) nasc. 1972-03-14: colecistite aguda. Alergias: nenhuma conhecida.');
-    const b = doc('b', 'ALTA 2026-09-12 - MARIA SINTETICA PEREIRA (NHC SX0116) nasc. 1948-11-02: insuficiencia cardiaca. Alergias: sulfamidas.');
-    const note = integrate(stateOf(a, b));
-    expect(note.quarantined[0]?.docId).toBe('b');
-    expect(note.items.some(item => /sulfamidas|insuficiencia/i.test(item.raw))).toBe(false);
+  it('wrong majority: one real document against two of another patient is never decided by count', () => {
+    const state = stateOf(A('mine'), B('x1'), B('x2', '6,3'));
+    const none = integrate(state);
+    expect(none.quarantined.map(entry => entry.docId).sort()).toEqual(['mine', 'x1', 'x2']);
+    expect(none.items).toHaveLength(0);
+    const anchored = integrate(withRef(state, 'mine'));
+    expect(anchored.quarantined.map(entry => entry.docId).sort()).toEqual(['x1', 'x2']);
+    expect(anchored.items.every(item => item.docId === 'mine')).toBe(true);
+    expect(anchored.needsReference).toBe(false);
+    expect(anchored.blocking).toBe(true);
+    // Declaring the minority document as the episode patient quarantines the majority, not the other way round.
+    expect(integrate(withRef(state, 'x1')).quarantined.map(entry => entry.docId).sort()).toEqual(['mine']);
   });
-  it('identity given only by a name label, and by birth date alone', () => {
+  it('a tie and the import order decide nothing', () => {
+    const forward = integrate(stateOf(A('a'), B('b'))); const backward = integrate(stateOf(B('b'), A('a')));
+    expect(forward.quarantined.map(entry => entry.docId).sort()).toEqual(backward.quarantined.map(entry => entry.docId).sort());
+    expect(forward.items).toHaveLength(0); expect(backward.items).toHaveLength(0);
+  });
+  it('the declared episode patient persists as documents are added and the other documents stay confirmable one by one', () => {
+    let state = withRef(stateOf(A('a'), B('b')), 'a');
+    expect(integrate(state).blocking).toBe(true);
+    state = upsertDoc(state, A('a2', ' | Glucosa 101 mg/dL'));
+    const grown = integrate(state);
+    expect(grown.referenceDocId).toBe('a');
+    expect(grown.quarantined.map(entry => entry.docId)).toEqual(['b']);
+    const released = integrate({ ...state, confirmedDocIds: ['b'] });
+    expect(released.blocking).toBe(false);
+    expect(released.items.some(item => item.docId === 'b')).toBe(true);
+    expect(released.flags.map(flag => flag.code)).toContain('patient_mismatch');
+    expect(integrate(removeDocFrom(state, 'b')).blocking).toBe(false);
+  });
+  it('homonyms: same name with another NHC and birth date, with an identifier on one side only, and with nothing but the name and different ages', () => {
+    const a = doc('a', 'ALTA 2026-07-03 - MARIA SINTETICA PEREIRA (NHC SX0016) nasc. 1972-03-14: colecistite aguda.');
+    const b = doc('b', 'ALTA 2026-09-12 - MARIA SINTETICA PEREIRA (NHC SX0116) nasc. 1948-11-02: insuficiencia cardiaca.');
+    expect(integrate(stateOf(a, b)).quarantined.map(entry => entry.docId).sort()).toEqual(['a', 'b']);
+    expect(integrate(withRef(stateOf(a, b), 'a')).quarantined.map(entry => entry.docId)).toEqual(['b']);
+    const oneSided = judgeIdentities([{ id: 'p', text: 'Paciente: GOMEZ RUIZ, ANA (NHC AA1111): bien', docDate: null }, { id: 'q', text: 'Paciente: GOMEZ RUIZ, ANA: mareo', docDate: null }]);
+    expect(oneSided.quarantined.map(entry => `${entry.docId}:${entry.level}`).sort()).toEqual(['p:unverified', 'q:unverified']);
+    const nameOnly = judgeIdentities([{ id: 'p', text: 'Paciente: MARTA GIL SOLER, 45 años: tos', docDate: null }, { id: 'q', text: 'Paciente: MARTA GIL SOLER, 46 años: tos', docDate: null }]);
+    expect(nameOnly.needsReference).toBe(true);
+    expect(judgeIdentities([{ id: 'p', text: 'Paciente: MARTA GIL SOLER, 45 años: tos', docDate: null }, { id: 'q', text: 'Paciente: MARTA GIL SOLER, 45 años: fiebre', docDate: null }]).quarantined).toEqual([]);
+  });
+  it('identity by a name label alone, by birth date alone and by sex', () => {
     const one = doc('one', 'Paciente: RUIZ VEGA, CARLOS - Extraccion 02/12/2026 08:10\nHemoglobina 13,5 g/dL');
     const two = doc('two', 'Paciente: ORTEGA SANZ, LUCIA - Extraccion 02/12/2026 08:15\nHemoglobina 6,4 g/dL');
-    expect(integrate(stateOf(one, two)).quarantined.map(entry => entry.reasons)).toEqual([['name']]);
-    const x = doc('x', 'Nota nac. 1980-01-01: bien.'); const y = doc('y', 'Nota nac. 1980-01-02: bien.');
-    expect(integrate(stateOf(x, y)).quarantined[0]?.reasons).toContain('birth');
+    expect(integrate(withRef(stateOf(one, two), 'one')).quarantined.map(entry => entry.reasons)).toEqual([['name']]);
+    expect(integrate(withRef(stateOf(doc('x', 'Nota nac. 1980-01-01: bien.'), doc('y', 'Nota nac. 1980-01-02: bien.')), 'x')).quarantined[0]?.reasons).toContain('birth');
+    expect(integrate(withRef(stateOf(doc('m', 'Varón de 70 años. Nombre: UNO SINTETICO'), doc('f', 'Mujer de 30 años. Nombre: UNO SINTETICO')), 'm')).quarantined[0]?.reasons).toContain('sex');
   });
-  it('the clinician can confirm one document (and only that one); removing it clears the block', () => {
-    const other = doc('other', 'LABORATORIO - (NHC ZZ9999) nac. 1950-01-30\nHemoglobina 6,1 g/dL');
-    const confirmed = { ...stateOf(mine, other), confirmedDocIds: ['other'] };
-    const note = integrate(confirmed);
-    expect(note.blocking).toBe(false);
-    expect(note.items.some(item => item.docId === 'other')).toBe(true);
-    expect(note.flags.map(flag => flag.code)).toContain('patient_mismatch');
-  });
-  it('documents without any identifier are not judged, but the lack is reported', () => {
-    const anonymous = doc('anon', 'Hemoglobina 12 g/dL');
-    const note = integrate(stateOf(mine, anonymous));
+  it('documents with no identifier at all are not judged, and a single identified document with anonymous ones raises nothing', () => {
+    const note = integrate(stateOf(A('a'), doc('anon', 'Hemoglobina 12 g/dL')));
     expect(note.quarantined).toEqual([]);
+    expect(note.needsReference).toBe(false);
     expect(note.flags.map(flag => flag.code)).toContain('identity_absent');
+    expect(integrate(stateOf(doc('x', 'Hb 12 g/dL'), doc('y', 'Hb 13 g/dL'))).blocking).toBe(false);
   });
-  it('same name with an identifier on one side only needs confirmation (never silent)', () => {
-    const verdict = judgeIdentities([
-      { id: 'p', text: 'Paciente: GOMEZ RUIZ, ANA (NHC AA1111): bien', docDate: null },
-      { id: 'q', text: 'Paciente: GOMEZ RUIZ, ANA: mareo', docDate: null },
-    ]);
-    expect(verdict.quarantined.map(entry => `${entry.docId}:${entry.level}`)).toEqual(['q:unverified']);
+  it('OCR text is never trusted: its document needs confirmation even when it looks compatible', () => {
+    const scan = doc('ocr', 'LABORATORIO - SINT-A (NHC AB1234) nac. 1964-05-11 - Extraccion 2026-11-30 19:00\nHemoglobina 14,2 g/dL', { ocr: true });
+    const note = integrate(withRef(stateOf(A('a'), scan), 'a'));
+    expect(note.quarantined).toEqual([{ docId: 'ocr', reasons: ['ocr'], level: 'unverified' }]);
+    expect(note.needsReference).toBe(false);
+    expect(note.blocking).toBe(true);
+    expect(note.items.some(item => item.docId === 'ocr')).toBe(false);
+    expect(integrate({ ...withRef(stateOf(A('a'), scan), 'a'), confirmedDocIds: ['ocr'] }).blocking).toBe(false);
+    const alone = integrate(stateOf(scan));
+    expect(alone.quarantined.map(entry => entry.reasons)).toEqual([['ocr']]);
+  });
+  it('an anchor that is not an identified document is ignored (the engine does not invent one) and a removed anchor needs a new choice', () => {
+    expect(integrate(withRef(stateOf(A('a'), B('b'), doc('anon', 'Hb 12 g/dL')), 'anon')).needsReference).toBe(true);
+    expect(integrate(withRef(stateOf(A('a'), B('b')), 'gone')).needsReference).toBe(true);
+  });
+  it("the clinician's corrections survive a quarantine and apply again once the document is confirmed", () => {
+    let state = stateOf(A('a'), B('b'));
+    state = { ...state, confirmedDocIds: ['a', 'b'] };
+    const key = integrate(state).items.find(item => item.docId === 'b')!.key;
+    state = setOverride(state, key, { text: 'valor revisado' });
+    const quarantined = integrate({ ...state, confirmedDocIds: [], referenceDocId: 'a' });
+    expect(quarantined.items.some(item => item.docId === 'b')).toBe(false);
+    expect(quarantined.orphans.map(orphan => orphan.key)).toContain(key);
+    expect(integrate(state).items.find(item => item.key === key)?.text).toBe('valor revisado');
   });
   it('identifiers never leave the engine: only reasons are exposed', () => {
-    const identity = identityOf('ALTA - JOAO TESTE MARQUES - Utente n.o 7788 nasc. 03/04/1960: x');
-    expect(identity.numbers).toEqual(['7788']);
+    expect(identityOf('ALTA - JOAO TESTE MARQUES - Utente n.o 7788 nasc. 03/04/1960: x').numbers).toEqual(['7788']);
     const note = integrate(stateOf(doc('a', 'ALTA - JOAO TESTE MARQUES - Utente n.o 7788 nasc. 03/04/1960: pneumonia'), doc('b', 'ALTA - JOAO TESTE MARQUES - Utente n.o 7799 nasc. 03/04/1961: fa')));
     expect(JSON.stringify(note.flags)).not.toMatch(/7788|7799|1960|1961/);
   });
@@ -328,5 +376,31 @@ describe('S02 dated history entries without headings', () => {
   });
   it('every item stays an exact fragment of its document', () => {
     for (const item of note.items.filter(entry => entry.docId === 'h')) expect(history.text.slice(item.start, item.end)).toBe(item.raw);
+  });
+});
+
+describe('ADV-02/03/06 (Antigravity addendum): homonym without identifiers, negation is not an allergy, wrong majority with re-issue', () => {
+  it('ADV-02: same name, no identifier and different ages cannot be shown to be one patient', () => {
+    const a = doc('a', 'NOTA 2026-11-01 - Paciente: JOSE SINTETICO LOPEZ - 34 anos, cefalea. Hemoglobina 14,0 g/dL');
+    const b = doc('b', 'NOTA 2026-11-02 - Paciente: JOSE SINTETICO LOPEZ - 71 anos, disnea. Hemoglobina 8,0 g/dL');
+    const note = integrate(stateOf(a, b));
+    expect(note.quarantined.map(entry => entry.docId).sort()).toEqual(['a', 'b']);
+    expect(note.items).toHaveLength(0);
+    expect(note.blocking).toBe(true);
+  });
+  it('ADV-03: "se descarta alergia a penicilina" / "niega disnea" never become allergy or symptom items', () => {
+    const note = integrate(stateOf(doc('n', 'Nota 2026-12-01 - SINT-N (NHC NN3333): Se descarta alergia a penicilina; niega disnea. Refiere tos seca de 3 dias.')));
+    const allergies = note.items.filter(item => item.section === 'allergies');
+    expect(allergies.every(item => item.allergy?.polarity === 'none' || !/penicilina/i.test(item.text))).toBe(true);
+    expect(note.items.some(item => item.section === 'hpi' && /disnea/i.test(item.text) && !/niega|sin /i.test(item.text))).toBe(false);
+  });
+  it('ADV-06: two copies of another patient never outvote the clinician-declared document and apply nothing when blocked', () => {
+    const mine = doc('mine', 'LABORATORIO - SINT-A (NHC AA1111) nac. 1960-01-01 - Extraccion 2026-12-01 07:00\nHemoglobina 13,0 g/dL');
+    const x1 = doc('x1', 'LABORATORIO - SINT-B (NHC BB2222) nac. 1975-05-05 - Extraccion 2026-12-01 07:10\nHemoglobina 6,0 g/dL');
+    const x2 = doc('x2', 'LABORATORIO - SINT-B (NHC BB2222) nac. 1975-05-05 - Extraccion 2026-12-01 09:10\nHemoglobina 6,2 g/dL');
+    const note = integrate({ ...stateOf(mine, x1, x2), referenceDocId: 'mine' });
+    expect(note.items.every(item => item.docId === 'mine')).toBe(true);
+    expect(note.series.flatMap(series => series.points.map(point => point.value))).not.toContain('6,0');
+    expect(note.blocking).toBe(true);
   });
 });

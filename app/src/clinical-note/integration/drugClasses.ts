@@ -4,6 +4,12 @@
  * Approved in principle by the owner on 2026-12-01 (decision 1 of CLAUDE_MOTOR_NOTAS_RESULTADO.md) on the condition that
  * every class carries a source and a review status. The table never decides anything: a match raises an alert for the
  * clinician, never confirms, downgrades or discards an allergy, and nothing outside this list is inferred.
+ *
+ * `family` and `crossReactivity` are DIFFERENT claims (Antigravity P3, 2026-12-02): belonging to the same pharmacological
+ * family (an ATC grouping) does not demonstrate clinical cross-reactivity. Every entry here only asserts `family`;
+ * `crossReactivity` stays 'not-asserted' until a clinically reviewed source is attached and the owner approves it.
+ * Candidate classes that are NOT active (for example metamizole, ATC N02BB02, a pyrazolone and not an M01A NSAID) are kept
+ * in clinical/references/drug-class-candidates-inactive.md and are deliberately absent from this table.
  */
 export type DrugClass = {
   id: string;
@@ -11,6 +17,10 @@ export type DrugClass = {
   classNames: readonly string[];
   /** Member drugs (folded INN names, singular). */
   members: readonly string[];
+  /** What the grouping asserts: only the pharmacological family (ATC). */
+  relation: 'pharmacological-family';
+  /** Demonstrated cross-reactivity is a separate, reviewed claim: not asserted by this table. */
+  crossReactivity: 'not-asserted';
   source: string;
   reviewStatus: 'draft-pending-clinical-review';
 };
@@ -21,6 +31,7 @@ export const DRUG_CLASSES: readonly DrugClass[] = [
     classNames: ['penicilina', 'penicilinas', 'penicillin', 'penicillins', 'betalactamicos penicilinicos'],
     members: ['penicilina', 'benzilpenicilina', 'bencilpenicilina', 'fenoximetilpenicilina', 'amoxicilina', 'ampicilina', 'flucloxacilina', 'cloxacilina',
       'piperacilina', 'amoxicilina/clavulanico', 'amoxicilina/acido clavulanico', 'piperacilina/tazobactam', 'amoxicillin', 'ampicillin'],
+    relation: 'pharmacological-family', crossReactivity: 'not-asserted',
     source: 'WHO ATC classification, group J01C (beta-lactam antibacterials, penicillins); wording not re-checked online in this session (No verificado)',
     reviewStatus: 'draft-pending-clinical-review',
   },

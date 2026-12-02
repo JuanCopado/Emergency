@@ -8,6 +8,8 @@ import type { Section } from '../terms';
 export type GoldItem = { doc: string; quote: string; section: Section };
 export type GoldFact = { doc: string; name: string; value: string; unit: string | null };
 export type Case = {
+  /** Episode patient declared by the clinician (identity anchor). */
+  referenceDocId?: string;
   id: string; description: string; docs: SourceDoc[];
   items: GoldItem[]; facts: GoldFact[];
   /** Flag codes that must be raised, and codes that must NOT be raised for this case. */
@@ -250,7 +252,7 @@ export const CASES: Case[] = [
     ],
     facts: [],
     // The second document is quarantined (kept OUT of the note) until the clinician confirms or removes it.
-    expectFlags: ['patient_mismatch', 'identity_quarantined', 'identifier_excluded'], forbidFlags: [],
+    expectFlags: ['patient_mismatch', 'identity_quarantined', 'identifier_excluded'], forbidFlags: [], referenceDocId: 'p1',
   },
   {
     id: 'G-units-and-numbers', description: 'Unidades ausentes o inesperadas y números ambiguos: se señalan, nunca se corrigen',
