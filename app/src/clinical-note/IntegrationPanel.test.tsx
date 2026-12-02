@@ -37,14 +37,14 @@ function delayedPdf() {
   };
 }
 
-function setup(onUseAsReport: (text: string) => 'added' | 'exists' = () => 'added') {
+function setup(onUseAsReport: (text: string) => 'added' | 'exists' = () => 'added', structuredPlanActive = false) {
   const onApply = vi.fn();
   render(
     <ClinicalNoteDraftProvider>
       <ResetEpisode />
       <ClinicalNoteDraftScope>
         <FreeTextWorkspace current={empty} onApply={vi.fn()} onGoExport={vi.fn()} hasIdentifier={hasLocalIdentifierLabel} />
-        <IntegrationPanel current={empty} onApply={onApply} onUseAsReport={onUseAsReport} hasIdentifier={hasLocalIdentifierLabel} />
+        <IntegrationPanel current={empty} onApply={onApply} structuredPlanActive={structuredPlanActive} onUseAsReport={onUseAsReport} hasIdentifier={hasLocalIdentifierLabel} />
       </ClinicalNoteDraftScope>
     </ClinicalNoteDraftProvider>,
   );
@@ -57,6 +57,19 @@ const upload = async (...files: File[]) => {
 };
 
 describe('integration panel', () => {
+  it('keeps the Plan pending when a structured therapeutic plan is active, while applying other fields', () => {
+    const { onApply } = setup(() => 'added', true);
+    paste(PASTE);
+    fireEvent.click(screen.getByTestId('integration-extract'));
+    fireEvent.click(screen.getByTestId('integration-apply'));
+    expect(onApply).toHaveBeenCalledOnce();
+    expect(onApply.mock.calls[0]?.[0]).toEqual(expect.objectContaining({ chief: 'disnea', plan: '' }));
+    expect(onApply.mock.calls[0]?.[1]).not.toContain('plan');
+    expect(screen.getByTestId('integration-plan-pending')).toHaveTextContent('aún no se ha aplicado');
+    expect(screen.getByTestId('integration-status')).toHaveTextContent('aún no se ha aplicado');
+    expect((screen.getByTestId('integration-report') as HTMLTextAreaElement).value).toContain('ingreso');
+  });
+
   it('extracts, shows sources and discrepancies, lists absent sections as not documented and never writes "normal"', () => {
     setup();
     paste(PASTE);

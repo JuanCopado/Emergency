@@ -9,6 +9,8 @@
  */
 export type NoteField = 'chief' | 'hpi' | 'pmh' | 'meds' | 'allergies' | 'exam' | 'problems' | 'plan';
 export type SectionField = NoteField | 'tests' | 'evolution' | 'unassigned';
+export type FinalNoteField = Exclude<SectionField, 'unassigned'>;
+export type FinalNoteValues = Record<FinalNoteField, string>;
 
 export const NOTE_FIELDS: readonly NoteField[] = ['chief', 'hpi', 'pmh', 'meds', 'allergies', 'exam', 'problems', 'plan'];
 export const SECTION_FIELDS: readonly SectionField[] = [...NOTE_FIELDS, 'tests', 'evolution', 'unassigned'];
@@ -172,24 +174,26 @@ export function planApplication(sections: WorkspaceSection[], current: Record<No
   return plan;
 }
 
-export type FinalReplacePlan = {
-  next: Record<NoteField, string>;
-  changed: NoteField[];
-  /** Sections of the final document that have no note field (tests, evolution, text without heading). */
+export type FinalReplacePlan<K extends FinalNoteField = NoteField> = {
+  next: Record<K, string>;
+  changed: K[];
+  /** Sections for which this caller supplies no destination. */
   ignored: number;
   ignoredFields: SectionField[];
   /** Explicitly empty headings whose existing note content is preserved. */
-  emptyFields: NoteField[];
+  emptyFields: K[];
+  /** An active structured plan requires an explicit choice of therapeutic section. */
+  blockedFields: K[];
 };
 
-export type FinalReplaceUndo = Partial<Record<NoteField, { before: string; applied: string }>>;
+export type FinalReplaceUndo<K extends FinalNoteField = NoteField> = Partial<Record<K, { before: string; applied: string }>>;
 
 /** Undo only our own replacement. Later edits, including an intentional deletion, take precedence. */
-export function planFinalUndo(snapshot: FinalReplaceUndo, current: Record<NoteField, string>) {
+export function planFinalUndo<K extends FinalNoteField>(snapshot: FinalReplaceUndo<K>, current: Record<K, string>) {
   const next = { ...current };
-  const restored: NoteField[] = [];
-  const preserved: NoteField[] = [];
-  for (const field of NOTE_FIELDS) {
+  const restored: K[] = [];
+  const preserved: K[] = [];
+  for (const field of Object.keys(current) as K[]) {
     const previous = snapshot[field];
     if (!previous) continue;
     if (current[field] !== previous.applied) { preserved.push(field); continue; }
@@ -204,32 +208,36 @@ export function planFinalUndo(snapshot: FinalReplaceUndo, current: Record<NoteFi
  * Plan for «use the final text in the note»: the reviewed final document is the source of truth for every note field
  * it contains. Fields the document does not mention are left untouched; nothing is erased.
  */
-export function planFinalReplace(
+export function planFinalReplace<K extends FinalNoteField>(
   finalText: string,
-  current: Record<NoteField, string>,
+  current: Record<K, string>,
   labels?: Partial<Record<SectionField, string>>,
-): FinalReplacePlan {
+  options: { planLocked?: boolean } = {},
+): FinalReplacePlan<K> {
   const text = labels ? canonicalizeHeadings(finalText, labels) : finalText;
-  const grouped = new Map<NoteField, string[]>();
+  const grouped = new Map<K, string[]>();
   const ignoredFields = new Set<SectionField>();
-  const emptyHeadings = new Set<NoteField>();
+  const emptyHeadings = new Set<K>();
+  const blockedFields: K[] = [];
+  const hasDestination = (field: SectionField): field is K => field !== 'unassigned' && Object.hasOwn(current, field);
   let ignored = 0;
   for (const section of structureText(text)) {
     const body = section.body.trim();
     if (!body) {
-      if (section.heading && isNoteField(section.field) && current[section.field].trim()) emptyHeadings.add(section.field);
+      if (section.heading && hasDestination(section.field) && (current[section.field].trim() || (section.field === 'plan' && options.planLocked))) emptyHeadings.add(section.field);
       continue;
     }
-    if (!isNoteField(section.field)) { ignored += 1; ignoredFields.add(section.field); continue; }
+    if (!hasDestination(section.field)) { ignored += 1; ignoredFields.add(section.field); continue; }
     grouped.set(section.field, [...(grouped.get(section.field) ?? []), body]);
   }
   const next = { ...current };
-  const changed: NoteField[] = [];
+  const changed: K[] = [];
   for (const [field, parts] of grouped) {
     const value = parts.join('\n');
+    if (field === 'plan' && options.planLocked && value !== current[field]) { blockedFields.push(field); continue; }
     if (value !== current[field]) { next[field] = value; changed.push(field); }
   }
-  return { next, changed, ignored, ignoredFields: [...ignoredFields], emptyFields: [...emptyHeadings].filter(field => !grouped.has(field)) };
+  return { next, changed, ignored, ignoredFields: [...ignoredFields], emptyFields: [...emptyHeadings].filter(field => !grouped.has(field)), blockedFields };
 }
 
 const CANONICAL_HEADING: Partial<Record<SectionField, string>> = {

@@ -1,5 +1,7 @@
 # Emergency · Mejoras de notas y conservación del trabajo · 02/12/2026
 
+Informe de la primera entrega, publicada en `f634d98`. La continuación sobre mapeo y exportación se documenta en [F09_RESULTADO.md](F09_RESULTADO.md).
+
 Entrega de ChatGPT preparada mediante dos agentes internos de implementación y una revisión interna independiente. No es un dictamen de Antigravity.
 
 ## Alcance y base

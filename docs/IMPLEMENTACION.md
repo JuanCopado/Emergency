@@ -1,5 +1,9 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Texto final, destinos y exportación · 02/12/2026
+
+- Continuación aislada de PR183 sobre `f634d98` (cuatro workflows de esa base en success): mapeo literal de Pruebas/Evolución con procedencia, conservación de fuentes ajenas y deshacer con metadatos completos; Plan activo mediante sección elegida, revisión invalidada y traslado único hasta deshacer. Comparación antes/después, resultados junto al editor y pendientes visibles también al exportar. Captura del payload real de App en JSDOM y 30 archivos PDF/DOCX/JSON generados/leídos con funciones canónicas; pruebas y CI del commit nuevo en el recibo. [Resultado y límites F09](coordination/notes-ux-20261202/F09_RESULTADO.md) y [órdenes concretas para continuidad](coordination/notes-ux-20261202/ORDENES_CONTINUIDAD.md). Visual real, ARM64, revisión externa y traducciones humanas pendientes. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE; sin fusión ni despliegue.
+
 ## Conservación del trabajo y revisión de notas · 02/12/2026
 
 - Candidato aislado `chatgpt/notes-import-ux-20261202` sobre PR182 `fa2531f`: importación sin sobrescribir ediciones concurrentes, salidas de integración bloqueadas hasta terminar el lote, progreso accesible, original junto al dato y acceso al OCR de la misma pantalla. Deshacer conserva cambios posteriores; Exportar mantiene visibles las discrepancias con el texto final y permite volver al editor. Nuevos mensajes en 14 idiomas, con el fallback previo del resto de Texto libre. Suite conjunta: 1.903 PASS / 0 FAIL / 1 omitida; compilación y lint focal PASS. Revisión interna independiente; visual/ARM64 y auditoría externa pendientes. F09 sigue parcial para Pruebas/Evolución/Plan estructurado. [Alcance, pruebas y límites](coordination/notes-ux-20261202/RESULTADO.md). CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE. Sin fusión ni despliegue; referencias auditadas e instalador conservados.

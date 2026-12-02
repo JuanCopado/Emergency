@@ -232,3 +232,24 @@ describe('planFinalUndo: preserve edits made after the replacement', () => {
     expect(planFinalUndo(snapshot, restored.next).restored).toEqual([]);
   });
 });
+
+describe('extended final destinations and the structured-plan boundary', () => {
+  it('maps tests and course when the caller supplies their explicit destinations, retaining unclassified text as pending', () => {
+    const current = { ...empty(), tests: 'OLD TESTS', evolution: 'OLD COURSE' };
+    const result = planFinalReplace('Sin encabezado\nPruebas: RX y analítica literales\nEvolución: relato sin hora', current);
+    expect(result.next.tests).toBe('RX y analítica literales');
+    expect(result.next.evolution).toBe('relato sin hora');
+    expect(result.changed).toEqual(['tests', 'evolution']);
+    expect(result.ignoredFields).toEqual(['unassigned']);
+    expect(result.blockedFields).toEqual([]);
+    expect(planFinalReplace('Pruebas:\nEvolución:\n', current).emptyFields).toEqual(['tests', 'evolution']);
+  });
+  it('requires an explicit structured-plan transfer while still planning other field updates', () => {
+    const current = { ...empty(), tests: '', evolution: '' };
+    const result = planFinalReplace('Plan: TEXTO LITERAL\nPruebas: NUEVAS PRUEBAS', current, {}, { planLocked: true });
+    expect(result.blockedFields).toEqual(['plan']);
+    expect(result.next.plan).toBe('');
+    expect(result.changed).toEqual(['tests']);
+    expect(planFinalReplace('Plan: TEXTO LITERAL', { ...current, plan: 'TEXTO LITERAL' }, {}, { planLocked: true }).blockedFields).toEqual([]);
+  });
+});

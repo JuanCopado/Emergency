@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useNoteDraftField } from './draft';
 import { fillCopy, useIntegrationCopy } from './integrationCopy';
+import { useTextWorkspaceCopy } from './textWorkspaceCopy';
 import {
   addManual, integrate, makeDoc, removeDoc, setOverride, sourceContext, suggestScope, upsertDoc,
   type Flag, type Item, type ItemSource, type Scope, type SourceDoc,
@@ -16,6 +17,7 @@ import type { NoteField } from './textStructuring';
 type Props = {
   current: Record<NoteField, string>;
   onApply: (next: Record<NoteField, string>, changed: NoteField[]) => void;
+  structuredPlanActive?: boolean;
   /** Adds the report to the professional discharge report when it is empty. */
   onUseAsReport: (text: string) => 'added' | 'exists';
   hasIdentifier: (text: string) => boolean;
@@ -30,8 +32,9 @@ const PICKABLE: Section[] = SECTIONS.filter(section => section !== 'unassigned')
  * documents are added here. Everything is extracted literally, shown with its source and discrepancies, and stays
  * editable. Nothing leaves the device.
  */
-export default function IntegrationPanel({ current, onApply, onUseAsReport, hasIdentifier }: Props) {
+export default function IntegrationPanel({ current, onApply, structuredPlanActive, onUseAsReport, hasIdentifier }: Props) {
   const copy = useIntegrationCopy();
+  const workspaceCopy = useTextWorkspaceCopy();
   const [state, setState] = useNoteDraftField('integration');
   const [text] = useNoteDraftField('workspaceText');
   const [notices, setNotices] = useState<string[]>([]);
@@ -78,6 +81,7 @@ export default function IntegrationPanel({ current, onApply, onUseAsReport, hasI
   // A later file in this batch can still reveal an identity conflict. Permit
   // review while reading, but do not let a partial batch leave this workspace.
   const outputsBlocked = note.blocking || importProgress !== null;
+  const pendingPlanKeys = new Set(structuredPlanActive ? note.items.filter(item => item.section === 'plan' && item.scope === 'current' && item.text.trim()).map(item => item.key) : []);
 
   function flagText(flag: Flag): string {
     const template = (copy.flags as Record<string, string>)[flag.code] ?? flag.code;
@@ -173,11 +177,12 @@ export default function IntegrationPanel({ current, onApply, onUseAsReport, hasI
 
   function apply() {
     if (note.blocking || importController.current) return;
-    const plan = planFieldApplication(note, current, labels);
+    const eligible = pendingPlanKeys.size ? { ...note, items: note.items.filter(item => !pendingPlanKeys.has(item.key)) } : note;
+    const plan = planFieldApplication(eligible, current, labels);
     const changed = (Object.keys(plan.next) as NoteField[]).filter(field => plan.next[field] !== current[field]);
-    if (!plan.applied.length && !plan.alreadyPresent.length) { setStatus(copy.applyNothing); return; }
+    if (!plan.applied.length && !plan.alreadyPresent.length) { setStatus(pendingPlanKeys.size ? workspaceCopy.planTransferPending : copy.applyNothing); return; }
     if (changed.length) onApply(plan.next, changed);
-    setStatus(fillCopy(copy.applyDone, { applied: plan.applied.length, same: plan.alreadyPresent.length, none: plan.noTarget.length }));
+    setStatus(fillCopy(copy.applyDone, { applied: plan.applied.length, same: plan.alreadyPresent.length, none: plan.noTarget.length + pendingPlanKeys.size }) + (pendingPlanKeys.size ? ` ${workspaceCopy.planTransferPending}` : ''));
   }
 
   async function copyReport() {
@@ -464,6 +469,7 @@ export default function IntegrationPanel({ current, onApply, onUseAsReport, hasI
             <button type="button" className="btn-primary min-h-11" disabled={outputsBlocked} onClick={apply} data-testid="integration-apply">{copy.applyToNote}</button>
           </div>
           {importProgress && <p className="mt-2 break-words text-sm text-muted">{fillCopy(copy.importProgress, importProgress)}</p>}
+          {pendingPlanKeys.size > 0 && <p className="mt-2 rounded-xl border border-warn p-3 text-sm" data-testid="integration-plan-pending">{workspaceCopy.planTransferPending}</p>}
           <p className="mt-2 text-xs text-muted">{copy.exportHint}</p>
           <p className="mt-1 text-xs text-muted">{copy.llmNote}</p>
         </div>
