@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useScopedSearchParams } from '../lib/useScopedSearchParams';
 import ClinicalValue from '../components/ClinicalValue';
+import News2Result from '../components/News2Result';
 import { localRevisionHeaders } from '../lib/individualTransport';
 
 import ScoreDocumentInput from '../components/ScoreDocumentInput';
@@ -109,7 +110,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
           <h2 className="text-xl font-bold">{t('scores.result')}</h2>
           {result.result.total!=null&&<p className="text-3xl font-bold">{t('scores.points',{value:String(result.result.total)})}</p>}
           {typeof result.result.official_calculator==='string'&&<a className="btn-primary" href={result.result.official_calculator} target="_blank" rel="noreferrer">{t('scores.officialGrace')}</a>}
-          <ClinicalValue value={result.result} sourceLanguage="es"/>
+          {result.result.id==='news2'?<News2Result result={result.result}/>:<ClinicalValue value={result.result} sourceLanguage="es"/>}
           <p>{result.clinical_status}</p>
         </section>}
       </>}

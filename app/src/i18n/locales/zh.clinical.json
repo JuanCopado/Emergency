@@ -440,5 +440,22 @@
   "Ajuste IV": "静脉调整",
   "Reinicio IV": "静脉重启",
   "Transición SC": "转为皮下",
-  "Bolo prescrito": "处方推注"
+  "Bolo prescrito": "处方推注",
+  "Riesgo bajo (0–4)": "低风险（0–4）",
+  "Riesgo bajo-medio (un parámetro con 3 puntos)": "低-中风险（单项参数 3 分）",
+  "Riesgo medio (5–6)": "中风险（5–6）",
+  "Riesgo alto (7 o más)": "高风险（7 分及以上）",
+  "Frecuencia respiratoria": "呼吸频率",
+  "SpO₂": "SpO₂",
+  "Oxígeno suplementario": "吸氧",
+  "Presión arterial sistólica (TAS)": "收缩压",
+  "Pulso": "脉搏",
+  "Conciencia": "意识",
+  "Temperatura": "体温",
+  "NEWS2 ayuda a detectar el deterioro; no diagnostica sepsis y no debe retrasar la escalada clínica.": "NEWS2 用于识别病情恶化；不能诊断脓毒症，也不得延误临床升级处理。",
+  "Hay al menos un parámetro con 3 puntos.": "至少有一项参数为 3 分。",
+  "Escala de SpO₂ utilizada: {{scale}}": "使用的 SpO₂ 量表：{{scale}}",
+  "Parámetro": "参数",
+  "Puntos": "分值",
+  "La acción de escalada se decide según el protocolo local; esta calculadora no define acciones por banda.": "升级处理措施按本地方案决定；本计算器不按分级定义措施。"
 }

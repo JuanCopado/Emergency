@@ -440,5 +440,22 @@
   "Ajuste IV": "Ajuste IV",
   "Reinicio IV": "Reinicio IV",
   "Transición SC": "Transición SC",
-  "Bolo prescrito": "Bolo prescrito"
+  "Bolo prescrito": "Bolo prescrito",
+  "Riesgo bajo (0–4)": "Riesgo bajo (0–4)",
+  "Riesgo bajo-medio (un parámetro con 3 puntos)": "Riesgo bajo-medio (un parámetro con 3 puntos)",
+  "Riesgo medio (5–6)": "Riesgo medio (5–6)",
+  "Riesgo alto (7 o más)": "Riesgo alto (7 o más)",
+  "Frecuencia respiratoria": "Frecuencia respiratoria",
+  "SpO₂": "SpO₂",
+  "Oxígeno suplementario": "Oxígeno suplementario",
+  "Presión arterial sistólica (TAS)": "Presión arterial sistólica (TAS)",
+  "Pulso": "Pulso",
+  "Conciencia": "Conciencia",
+  "Temperatura": "Temperatura",
+  "NEWS2 ayuda a detectar el deterioro; no diagnostica sepsis y no debe retrasar la escalada clínica.": "NEWS2 ayuda a detectar el deterioro; no diagnostica sepsis y no debe retrasar la escalada clínica.",
+  "Hay al menos un parámetro con 3 puntos.": "Hay al menos un parámetro con 3 puntos.",
+  "Escala de SpO₂ utilizada: {{scale}}": "Escala de SpO₂ utilizada: {{scale}}",
+  "Parámetro": "Parámetro",
+  "Puntos": "Puntos",
+  "La acción de escalada se decide según el protocolo local; esta calculadora no define acciones por banda.": "La acción de escalada se decide según el protocolo local; esta calculadora no define acciones por banda."
 }

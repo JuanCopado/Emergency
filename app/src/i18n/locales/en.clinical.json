@@ -440,5 +440,22 @@
   "Ajuste IV": "IV adjustment",
   "Reinicio IV": "IV restart",
   "Transición SC": "SC transition",
-  "Bolo prescrito": "Prescribed bolus"
+  "Bolo prescrito": "Prescribed bolus",
+  "Riesgo bajo (0–4)": "Low risk (0–4)",
+  "Riesgo bajo-medio (un parámetro con 3 puntos)": "Low-medium risk (one parameter scoring 3)",
+  "Riesgo medio (5–6)": "Medium risk (5–6)",
+  "Riesgo alto (7 o más)": "High risk (7 or more)",
+  "Frecuencia respiratoria": "Respiratory rate",
+  "SpO₂": "SpO₂",
+  "Oxígeno suplementario": "Supplemental oxygen",
+  "Presión arterial sistólica (TAS)": "Systolic blood pressure (SBP)",
+  "Pulso": "Pulse",
+  "Conciencia": "Consciousness",
+  "Temperatura": "Temperature",
+  "NEWS2 ayuda a detectar el deterioro; no diagnostica sepsis y no debe retrasar la escalada clínica.": "NEWS2 supports detection of deterioration; it does not diagnose sepsis and must not delay clinical escalation.",
+  "Hay al menos un parámetro con 3 puntos.": "At least one parameter scores 3.",
+  "Escala de SpO₂ utilizada: {{scale}}": "SpO₂ scale used: {{scale}}",
+  "Parámetro": "Parameter",
+  "Puntos": "Points",
+  "La acción de escalada se decide según el protocolo local; esta calculadora no define acciones por banda.": "The escalation action is decided by the local protocol; this calculator does not define actions per band."
 }
