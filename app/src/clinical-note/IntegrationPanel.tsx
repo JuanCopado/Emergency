@@ -252,7 +252,7 @@ export default function IntegrationPanel({ current, onApply, onUseAsReport, hasI
           <select id="integration-input-language" className="input" data-testid="integration-input-language" value={state.inputLanguage ?? ''}
             onChange={event => setState({ ...state, inputLanguage: event.target.value || null })}>
             <option value="">{copy.inputLanguageAuto}</option>
-            {LANGUAGES.map(language => <option key={language.code} value={language.code} lang={language.htmlLang}>{language.label} ({language.code} · {supportOf(language.code)})</option>)}
+            {LANGUAGES.map(language => <option key={language.code} value={language.code} lang={language.htmlLang}>{language.label} ({language.code} · {(copy.support as Record<string, string>)[supportOf(language.code)] ?? supportOf(language.code)})</option>)}
           </select>
           <p className="mt-1 text-xs text-muted">{copy.inputLanguageHint}</p>
         </div>

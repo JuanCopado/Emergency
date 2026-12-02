@@ -163,6 +163,7 @@
     },
     "llmNote": "Interpretación semántica con modelo de lenguaje: no está implementada. Esta pantalla solo copia y ordena texto de sus documentos.",
     "support": {
+      "verified": "verificado",
       "partial": "parcial, sin medición independiente",
       "unsupported": "sin soporte"
     },
@@ -427,6 +428,7 @@
     },
     "llmNote": "Semantic interpretation with a language model is not implemented. This screen only copies and orders text from your documents.",
     "support": {
+      "verified": "verified",
       "partial": "partial, not independently measured",
       "unsupported": "unsupported"
     },
@@ -691,6 +693,7 @@
     },
     "llmNote": "A interpretação semântica com modelo de linguagem não está implementada. Este ecrã apenas copia e ordena texto dos seus documentos.",
     "support": {
+      "verified": "verificado",
       "partial": "parcial, sem medição independente",
       "unsupported": "sem suporte"
     },
@@ -955,6 +958,7 @@
     },
     "llmNote": "基于语言模型的语义解释尚未实现。此页面只复制并整理您文档中的文本。",
     "support": {
+      "verified": "已验证",
       "partial": "部分，未经独立评测",
       "unsupported": "不支持"
     },
@@ -1219,6 +1223,7 @@
     },
     "llmNote": "L'interprétation sémantique par un modèle de langage n'est pas mise en œuvre. Cet écran se limite à copier et ordonner le texte de vos documents.",
     "support": {
+      "verified": "vérifié",
       "partial": "partielle, non mesurée de façon indépendante",
       "unsupported": "non prise en charge"
     },
@@ -1483,6 +1488,7 @@
     },
     "llmNote": "Eine semantische Interpretation mit einem Sprachmodell ist nicht implementiert. Dieser Bildschirm kopiert und ordnet nur Text aus Ihren Dokumenten.",
     "support": {
+      "verified": "geprüft",
       "partial": "teilweise, nicht unabhängig gemessen",
       "unsupported": "nicht unterstützt"
     },
@@ -1747,6 +1753,7 @@
     },
     "llmNote": "L'interpretazione semantica con un modello linguistico non è implementata. Questa schermata si limita a copiare e ordinare il testo dei tuoi documenti.",
     "support": {
+      "verified": "verificato",
       "partial": "parziale, non misurato in modo indipendente",
       "unsupported": "non supportato"
     },
@@ -2011,6 +2018,7 @@
     },
     "llmNote": "Семантическая интерпретация с помощью языковой модели не реализована. Этот экран только копирует и упорядочивает текст из ваших документов.",
     "support": {
+      "verified": "проверено",
       "partial": "частичная, независимо не измерена",
       "unsupported": "не поддерживается"
     },
@@ -2275,6 +2283,7 @@
     },
     "llmNote": "言語モデルによる意味的解釈は実装されていません。この画面は文書のテキストをコピーして並べ替えるだけです。",
     "support": {
+      "verified": "検証済み",
       "partial": "部分的、独立した測定なし",
       "unsupported": "非対応"
     },
@@ -2539,6 +2548,7 @@
     },
     "llmNote": "언어 모델을 이용한 의미 해석은 구현되어 있지 않습니다. 이 화면은 문서의 텍스트를 복사하고 정렬하기만 합니다.",
     "support": {
+      "verified": "검증됨",
       "partial": "부분적, 독립적으로 측정되지 않음",
       "unsupported": "지원되지 않음"
     },
@@ -2803,6 +2813,7 @@
     },
     "llmNote": "भाषा मॉडल के साथ अर्थगत व्याख्या लागू नहीं है। यह स्क्रीन केवल आपके दस्तावेज़ों के पाठ को कॉपी और क्रमबद्ध करती है।",
     "support": {
+      "verified": "सत्यापित",
       "partial": "आंशिक, स्वतंत्र रूप से मापा नहीं गया",
       "unsupported": "असमर्थित"
     },
@@ -3067,6 +3078,7 @@
     },
     "llmNote": "Dil modeliyle anlamsal yorumlama uygulanmamıştır. Bu ekran yalnızca belgelerinizdeki metni kopyalar ve sıralar.",
     "support": {
+      "verified": "doğrulandı",
       "partial": "kısmi, bağımsız olarak ölçülmedi",
       "unsupported": "desteklenmiyor"
     },
@@ -3331,6 +3343,7 @@
     },
     "llmNote": "Interpretasi semantik dengan model bahasa tidak diimplementasikan. Layar ini hanya menyalin dan menata teks dari dokumen Anda.",
     "support": {
+      "verified": "terverifikasi",
       "partial": "parsial, tidak diukur secara independen",
       "unsupported": "tidak didukung"
     },
@@ -3595,6 +3608,7 @@
     },
     "llmNote": "التفسير الدلالي بنموذج لغوي غير منفَّذ. تكتفي هذه الشاشة بنسخ النص من مستنداتك وترتيبه.",
     "support": {
+      "verified": "تم التحقق",
       "partial": "جزئي، غير مقيس بشكل مستقل",
       "unsupported": "غير مدعوم"
     },
