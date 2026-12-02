@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 
 /**
  * Minimal, safe rendering of the Markdown subset used by the canonical texts: headings (#), **bold**,
@@ -43,5 +43,5 @@ export default function MiniMarkdown({ text, lang }: { text: string; lang?: stri
     }
   }
   flushParagraph(); flushList();
-  return <div lang={lang} className="space-y-2">{blocks}</div>;
+  return <div lang={lang} className="space-y-2">{blocks.map((block, index) => <Fragment key={index}>{block}{' '}</Fragment>)}</div>;
 }

@@ -13,7 +13,7 @@ export function ValidationStrip() {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 px-4 py-1 text-[11px] font-bold leading-snug text-warn sm:px-6 sm:text-xs">
         <Icon name="alert" size={14} className="shrink-0" />
         <span>{t('draft.short')}</span>
-        <Link to="/about" className="ms-auto inline-flex min-h-6 items-center underline underline-offset-2">{t('draft.more')}</Link>
+        <Link to="/about" className="relative ms-auto inline-flex min-h-6 items-center underline underline-offset-2 after:absolute after:inset-x-0 after:-inset-y-2.5 after:content-['']">{t('draft.more')}</Link>
       </div>
     </div>
   );

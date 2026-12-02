@@ -80,7 +80,7 @@ export function Layout() {
       </a>
       <header className="sticky top-0 z-30 border-b border-border bg-bg/85 backdrop-blur supports-[backdrop-filter]:bg-bg/70">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:h-16 sm:gap-3 sm:px-6">
-          <Link to="/" className="flex shrink-0 items-center gap-2.5 rounded-lg" aria-label={`${BRAND.name} — ${t('nav.home')}`}>
+          <Link to="/" className="flex min-h-11 min-w-11 shrink-0 items-center gap-2.5 rounded-lg" aria-label={`${BRAND.name} — ${t('nav.home')}`}>
             <LogoMark size={34} />
             <span className="hidden flex-col leading-tight sm:flex">
               <span className="text-base font-extrabold tracking-tight">{BRAND.name}</span>

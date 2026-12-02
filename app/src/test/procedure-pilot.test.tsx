@@ -5,6 +5,10 @@ import DrugDetail from '../pages/DrugDetail';
 import { procedureSheets } from '../clinical-guides/procedureSheets';
 import { canonicalProcedures } from '../clinical-guides/procedures';
 import { renderAt } from './render';
+// The sheet is rendered from its Markdown source: markers (#, **, list bullets) are not shown, every word is.
+const plain = (source: string) => source.split(/\r?\n/).map(line => (/^\s{0,3}#{1,6}\s/.test(line)
+  ? line.replace(/^\s{0,3}#{1,6}\s+/, '')
+  : line.replace(/^\s*(?:[-*]|\d+[.)])\s+/, ''))).join(' ').replace(/\*\*/g, '').replace(/\s+/g, ' ');
 
 afterEach(cleanup);
 const mount = (path: string) => renderAt(path, [{ path: '/procedures', element: <Procedures /> }, { path: '/procedures/:id', element: <Procedures /> }], 'es');
@@ -12,8 +16,8 @@ const mount = (path: string) => renderAt(path, [{ path: '/procedures', element: 
 it.each(procedureSheets)('preserves all canonical sections and preamble for $procedure_id', async pilot => {
   await mount(`/procedures/${pilot.procedure_id}`);
   const article = screen.getByRole('article');
-  expect(article).toHaveTextContent(pilot.provenance.family_preamble.replace(/\s+/g, ' '));
-  for (const section of Object.values(pilot.provenance.sections)) expect(article).toHaveTextContent(section.replace(/\s+/g, ' '));
+  expect(article).toHaveTextContent(plain(pilot.provenance.family_preamble));
+  for (const section of Object.values(pilot.provenance.sections)) expect(article).toHaveTextContent(plain(section));
   expect(within(article).getByRole('region', { name: 'STOP' })).toBeVisible();
   expect(within(article).getByRole('region', { name: 'Confirmación' })).toBeVisible();
   expect(article).toHaveTextContent('YELLOW');
