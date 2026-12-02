@@ -142,7 +142,16 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
       {outcome.alerts.map(a => <p role="alert" key={a.code}>STOP: {a.message}</p>)}
       {outcome.result && <>
         {outcome.result.review_status === 'OWNER_VALIDATED_2026_11_16' && <p className="font-medium" data-testid="owner-validation">{ui("Validación del propietario registrada · 16/11/2026. Resultado condicionado a los datos y controles de este caso.")}</p>}
-        <dl className="grid gap-3 sm:grid-cols-2">{Object.entries(outcome.result.result_kind === 'decision_support' ? decisionFields : calculationFields).map(([key,label]) => <div key={key}><dt className="font-bold">{ui(label)}</dt><dd className="whitespace-pre-wrap" data-result={key}>{display(outcome.result?.[key])}</dd></div>)}</dl>
+        {(() => {
+          const entries = Object.entries(outcome.result.result_kind === 'decision_support' ? decisionFields : calculationFields);
+          const empty = (v: unknown) => v == null || (Array.isArray(v) && v.length === 0);
+          // Fields the source does not give are listed once, never as a wall of repeated rows; the Na ceiling only applies to sodium regimens.
+          const missing = entries.filter(([key]) => key !== 'correction_ceiling_mmol_l' && empty(outcome.result?.[key]));
+          return <>
+            <dl className="grid gap-3 sm:grid-cols-2">{entries.filter(([key]) => !empty(outcome.result?.[key])).map(([key,label]) => <div key={key}><dt className="font-bold">{ui(label)}</dt><dd className="whitespace-pre-wrap" data-result={key}>{display(outcome.result?.[key])}</dd></div>)}</dl>
+            {missing.length > 0 && <p className="text-sm" data-testid="acute-missing">{ui("No especificado en la fuente; requiere verificación profesional")}: {missing.map(([, label]) => ui(label)).join(' · ')}</p>}
+          </>;
+        })()}
         {outcome.result.result_kind !== 'decision_support' && Array.isArray(outcome.result.next_actions) && outcome.result.next_actions.length > 0 && <div><h3 className="font-bold">{ui("Siguientes pasos")}</h3><div className="whitespace-pre-wrap">{display(outcome.result.next_actions)}</div></div>}
         <div className="whitespace-pre-wrap" data-testid="acute-warnings">{display(outcome.result.monitoring_and_warnings)}</div>
         <label className="block"><input type="checkbox" checked={confirmed} onChange={e => {revision.current++; setConfirmed(e.target.checked); setBusy(false);}} />{ui("Confirmo haber revisado el resultado completo, sus límites y advertencias")}</label>
