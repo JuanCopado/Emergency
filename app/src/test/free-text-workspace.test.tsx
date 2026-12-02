@@ -152,3 +152,23 @@ it('opens the requested tab from the home deep link and ignores unknown values',
   render(<MemoryRouter initialEntries={['/clinical-note?tab=desconocida']}><SettingsProvider><App /></SettingsProvider></MemoryRouter>);
   expect((await screen.findByTestId('note-tab-history')).getAttribute('aria-current')).toBe('page');
 });
+
+it('uses the edited final document in the note, shows the corrected value in the fields, and can undo it', async () => {
+  const user = await open();
+  fireEvent.change(screen.getByTestId('free-text-original'), { target: { value: SYNTHETIC } });
+  await user.click(screen.getByTestId('free-text-structure'));
+  await user.click(screen.getByTestId('free-text-apply'));
+  await user.click(screen.getByTestId('free-text-generate'));
+  const final = screen.getByTestId('free-text-final') as HTMLTextAreaElement;
+  // The note already holds this text: nothing pending.
+  expect((screen.getByTestId('free-text-use-final') as HTMLButtonElement).disabled).toBe(true);
+  fireEvent.change(final, { target: { value: final.value.replace('disnea de 2 días', 'disnea de 3 días, corregida') } });
+  vi.spyOn(window, 'confirm').mockReturnValue(true);
+  await user.click(screen.getByTestId('free-text-use-final'));
+  await user.click(screen.getByTestId('note-tab-history'));
+  expect((screen.getByLabelText('Motivo de consulta') as HTMLTextAreaElement).value).toBe('disnea de 3 días, corregida');
+  await user.click(screen.getByTestId('note-tab-text'));
+  await user.click(screen.getByTestId('free-text-undo-final'));
+  await user.click(screen.getByTestId('note-tab-history'));
+  expect((screen.getByLabelText('Motivo de consulta') as HTMLTextAreaElement).value).toBe('disnea de 2 días');
+});

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { useNoteDraftField } from './draft';
-import { assembleDocument, planApplication, SECTION_FIELDS, structureText, type NoteField, type SectionField, type WorkspaceSection } from './textStructuring';
+import { assembleDocument, planApplication, planFinalReplace, SECTION_FIELDS, structureText, type NoteField, type SectionField, type WorkspaceSection } from './textStructuring';
 import { useTextWorkspaceCopy } from './textWorkspaceCopy';
 
 type Props = {
@@ -34,6 +34,8 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, onGo
   const [finalText, setFinalText] = useNoteDraftField('workspaceFinal');
   const [finalEdited, setFinalEdited] = useNoteDraftField('workspaceFinalEdited');
   const [status, setStatus] = useState('');
+  // Values the last «use the final text» replaced, so the clinician can take it back (corrections are never lost).
+  const [undoSnapshot, setUndoSnapshot] = useNoteDraftField('workspaceUndo');
   const proposalHeading = useRef<HTMLHeadingElement>(null);
   const composing = useRef(false);
   const copyRevision = useRef(0);
@@ -97,6 +99,28 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, onGo
     const anchor = document.createElement('a');
     anchor.href = url; anchor.download = 'documento-final.txt'; anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  const finalPlan = finalText.trim() ? planFinalReplace(finalText, current, labels) : null;
+  const pendingFinal = Boolean(finalPlan && finalPlan.changed.length);
+
+  // The reviewed final document is the source of truth for the note fields it contains; Word/PDF/JSON are built from those fields.
+  function useFinalInNote() {
+    if (!finalPlan) return;
+    if (!finalPlan.changed.length) { setStatus(copy.replaceSame); return; }
+    const names = finalPlan.changed.map(field => labels[field]).join(', ');
+    if (!window.confirm(fill(copy.replaceConfirm, { fields: names }))) return;
+    setUndoSnapshot(Object.fromEntries(finalPlan.changed.map(field => [field, current[field]])));
+    onApply(finalPlan.next, finalPlan.changed);
+    setStatus(fill(copy.replaceDone, { count: finalPlan.changed.length }) + (finalPlan.ignored ? fill(copy.replaceIgnored, { ignored: finalPlan.ignored }) : ''));
+  }
+
+  function undoFinalInNote() {
+    if (!undoSnapshot) return;
+    const fields = Object.keys(undoSnapshot) as NoteField[];
+    onApply({ ...current, ...undoSnapshot } as Record<NoteField, string>, fields);
+    setUndoSnapshot(null);
+    setStatus(copy.undone);
   }
 
   function apply() {
@@ -212,7 +236,9 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, onGo
           </button>
           <button type="button" className="btn-ghost min-h-11" disabled={!finalText.trim()} onClick={() => void copyFinal()} data-testid="free-text-copy">{copy.copy}</button>
           <button type="button" className="btn-ghost min-h-11" disabled={!finalText.trim()} onClick={downloadFinal} data-testid="free-text-download">{copy.downloadFinal}</button>
-          <button type="button" className="btn-ghost min-h-11" onClick={() => { if (finalEdited) setStatus(copy.editsNotExported); onGoExport(); }}>{copy.goExport}</button>
+          <button type="button" className="btn-primary min-h-11" disabled={!pendingFinal} onClick={useFinalInNote} data-testid="free-text-use-final" title={copy.applyFinalHint}>{copy.applyFinal}</button>
+          {undoSnapshot && <button type="button" className="btn-ghost min-h-11" onClick={undoFinalInNote} data-testid="free-text-undo-final">{copy.undoFinal}</button>}
+          <button type="button" className="btn-ghost min-h-11" onClick={() => { if (pendingFinal) setStatus(copy.editsNotExported); onGoExport(); }}>{copy.goExport}</button>
         </div>
         <p className="mt-2 text-xs text-muted">{copy.finalExportHint}</p>
         <label className="mt-3 block">

@@ -33,7 +33,7 @@ type Draft = {
   // Free-text workspace: original text, the text it was structured from, the proposal and the reviewed copy.
   reassessments: Reassessment[];
   workspaceText: string; workspaceSource: string|null; workspaceSections: WorkspaceSection[]|null;
-  workspaceFinal: string; workspaceFinalEdited: boolean;
+  workspaceFinal: string; workspaceFinalEdited: boolean; workspaceUndo: Partial<Record<'chief'|'hpi'|'pmh'|'meds'|'allergies'|'exam'|'problems'|'plan',string>>|null;
   // Local, in-memory integration of several documents: sources, the clinician's corrections and acknowledgements.
   integration: IntegrationState;
 };
@@ -52,7 +52,7 @@ function emptyDraft(): Draft {
     therapyOriginalSections:null,therapyOriginalMetadata:null,
     therapyConfirmations:{individualized:false,medication_safety_reviewed:false},therapyEditing:false,therapyIncludePrevious:false,
     reassessments:[],
-    workspaceText:'',workspaceSource:null,workspaceSections:null,workspaceFinal:'',workspaceFinalEdited:false,
+    workspaceText:'',workspaceSource:null,workspaceSections:null,workspaceFinal:'',workspaceFinalEdited:false,workspaceUndo:null,
     integration:emptyIntegration(),
   };
 }
