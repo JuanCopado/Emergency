@@ -457,5 +457,12 @@
   "Escala de SpO₂ utilizada: {{scale}}": "Escala de SpO₂ utilizada: {{scale}}",
   "Parámetro": "Parâmetro",
   "Puntos": "Pontos",
-  "La acción de escalada se decide según el protocolo local; esta calculadora no define acciones por banda.": "A ação de escalada decide-se pelo protocolo local; esta calculadora não define ações por banda."
+  "La acción de escalada se decide según el protocolo local; esta calculadora no define acciones por banda.": "A ação de escalada decide-se pelo protocolo local; esta calculadora não define ações por banda.",
+  "Estándar": "Padrão",
+  "Diluida": "Diluída",
+  "Restricción de volumen": "Restrição de volume",
+  "Premezcla": "Pré-mistura",
+  "Alternativa": "Alternativa",
+  "Según etiqueta": "Segundo o rótulo",
+  "Verificación crítica": "Verificação crítica"
 }

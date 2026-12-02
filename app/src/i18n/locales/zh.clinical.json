@@ -457,5 +457,12 @@
   "Escala de SpO₂ utilizada: {{scale}}": "使用的 SpO₂ 量表：{{scale}}",
   "Parámetro": "参数",
   "Puntos": "分值",
-  "La acción de escalada se decide según el protocolo local; esta calculadora no define acciones por banda.": "升级处理措施按本地方案决定；本计算器不按分级定义措施。"
+  "La acción de escalada se decide según el protocolo local; esta calculadora no define acciones por banda.": "升级处理措施按本地方案决定；本计算器不按分级定义措施。",
+  "Estándar": "标准",
+  "Diluida": "稀释",
+  "Restricción de volumen": "限液",
+  "Premezcla": "预混",
+  "Alternativa": "替代",
+  "Según etiqueta": "按标签",
+  "Verificación crítica": "关键核对"
 }

@@ -10,6 +10,8 @@ import { defaultPreparation, drugs, getDrug } from '../data';
 import { DOSE_UNITS, type AmountUnit, type DoseUnit, type Drug, type Preparation } from '../data/schema';
 import { formatCanonicalNumber, parseDecimal } from '../lib/format';
 import { numericInputReason } from '../lib/inputReason';
+import { prepLabel } from '../lib/prepLabel';
+import { useClinicalUi } from '../i18n/useClinicalUi';
 import { parsePatientWeight } from '../lib/patientWeight';
 import { assessBolus, assessConcentration, assessDose, assessTitrationRange, assessUnitFamily, PLAUSIBILITY_THRESHOLDS, type DosePlausibility } from '../lib/plausibility';
 import { useEpisodeWeight } from '../clinical-note/draft';
@@ -44,6 +46,7 @@ function initialDose(drug: Drug): string {
 
 export default function Calculator({ initial, embedded = false }: { initial?: { drug?: string; weight?: string; dose?: string }; embedded?: boolean } = {}) {
   const { t, i18n } = useTranslation();
+  const ui = useClinicalUi();
   const f = useFormat();
   // Weight handed over from FAST arrives through memory and stays in this screen's own state, never in the URL.
   const [handoff] = useState(() => (embedded ? null : peekCaseHandoff('calculator')));
@@ -345,7 +348,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                   <input type="radio" name="prep" value={p.id} checked={prepId === p.id} onChange={() => setPrepId(p.id)} className="mt-1 h-4 w-4 accent-[rgb(var(--c-primary))]" />
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-baseline justify-between gap-x-3">
-                      <span className="font-semibold">{p.label}</span>
+                      <span className="font-semibold">{prepLabel(p.label, ui)}</span>
                       <span className="num font-bold">
                         {f.num(p.concentration.value)} {f.unit(p.concentration.unit)}
                       </span>

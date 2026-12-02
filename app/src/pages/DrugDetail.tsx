@@ -9,6 +9,8 @@ import { Icon } from '../components/Icon';
 import { db, getDrug, getModule, isWeightBased } from '../data';
 import type { Drug } from '../data/schema';
 import { useFormat } from '../lib/useFormat';
+import { useClinicalUi } from '../i18n/useClinicalUi';
+import { cautionText, prepLabel } from '../lib/prepLabel';
 import NotFound from './NotFound';
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
@@ -45,6 +47,7 @@ export default function DrugDetail() {
 
 function DrugDetailView({ drug }: { drug: Drug }) {
   const { t, i18n } = useTranslation();
+  const ui = useClinicalUi();
   const f = useFormat();
   const mod = getModule(drug.moduleId);
   const d = drug.dosing;
@@ -97,7 +100,7 @@ function DrugDetailView({ drug }: { drug: Drug }) {
               {drug.contraindications.map((c, i) => (
                 <li key={i} className="flex gap-2">
                   <Icon name="x" size={16} className="mt-0.5 shrink-0 text-danger" />
-                  <ClinicalText text={c} />
+                  <ClinicalText text={cautionText(c, ui)} />
                 </li>
               ))}
             </ul>
@@ -207,7 +210,7 @@ function DrugDetailView({ drug }: { drug: Drug }) {
                 <li key={p.id} className="rounded-xl bg-surface-2 p-3 text-sm">
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="font-semibold">
-                      {p.label}
+                      {prepLabel(p.label, ui)}
                       {p.isDefault && <span className="ms-1.5 rounded border border-primary/40 bg-primary/10 px-1.5 py-0.5 text-[10px] font-bold uppercase text-fg">{t('prep.default')}</span>}
                     </span>
                     <span className="num font-bold">{f.num(p.concentration.value)} {f.unit(p.concentration.unit)}</span>
@@ -239,7 +242,7 @@ function DrugDetailView({ drug }: { drug: Drug }) {
                   {drug.preparations.map((p) => (
                     <tr key={p.id} className="border-b border-border align-top last:border-0">
                       <th scope="row" className="py-2.5 pe-3 font-semibold">
-                        <span className="block">{p.label}</span>
+                        <span className="block">{prepLabel(p.label, ui)}</span>
                         {p.isDefault && <span className="mt-1 inline-block whitespace-nowrap rounded bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-primary">{t('prep.default')}</span>}
                       </th>
                       <td className="num whitespace-nowrap py-2.5 pe-3">{p.amount ? `${f.num(p.amount.value)} ${f.unit(p.amount.unit)}` : <Missing />}</td>
@@ -254,7 +257,7 @@ function DrugDetailView({ drug }: { drug: Drug }) {
             <ul className="mt-3 space-y-1.5 text-xs text-muted">
               {drug.preparations.filter((p) => p.note).map((p) => (
                 <li key={p.id}>
-                  <span className="font-semibold text-fg">{p.label}:</span> <ClinicalText text={p.note ?? ''} />
+                  <span className="font-semibold text-fg">{prepLabel(p.label, ui)}:</span> <ClinicalText text={p.note ?? ''} />
                 </li>
               ))}
             </ul>
