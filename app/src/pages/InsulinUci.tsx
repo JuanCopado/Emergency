@@ -29,13 +29,13 @@ export default function InsulinUci(){
  function submit(e:FormEvent){e.preventDefault();clear();if(!synthetic)return;try{setResult(simulate(mode,values));}catch(e){setError(e instanceof Error?e.message:String(e));}}
  const selected=MODES.find(m=>m.id===mode)!;
  return <div className="space-y-6">
-  <header className="card p-5 sm:p-7"><p className="section-title">Metabolismo · UCI adulto</p>
-   <h1 className="mt-2 text-2xl font-bold sm:text-3xl">Insulinoterapia UCI</h1>
+  <header className="card p-5 sm:p-7"><p className="section-title">{ui('Metabolismo · UCI adulto')}</p>
+   <h1 className="mt-2 text-2xl font-bold sm:text-3xl">{ui('Insulinoterapia UCI')}</h1>
    <p className="mt-2 text-muted">Protocolo local seleccionado · Marco clínico ADA 2026</p>
    <p className="mt-3 font-semibold text-danger">Simulación técnica · CLINICALLY_PENDING · No usar con pacientes</p>
   </header>
   <section aria-label="Ámbito y estado clínico" className="rounded-2xl border border-warning/50 bg-warning/10 p-4 space-y-2">
-   <h2 className="font-bold">Protocolo local en verificación técnica</h2>
+   <h2 className="font-bold">{ui('Protocolo local en verificación técnica')}</h2>
    <p>La tabla ha sido elegida por el propietario. La revisión clínica y de Farmacia fue comunicada el 13/11/2026. Esto no equivale a validación prospectiva del programa.</p>
    <p>Excluye pediatría, CAD/EHH e hiperpotasemia. Para crisis hiperglucémicas: <Link className="underline" to="/acute-medications">farmacología aguda</Link>.</p>
   </section>
@@ -62,7 +62,7 @@ export default function InsulinUci(){
    <div className="space-y-4">
     {result&&<section className="card p-5 space-y-3" aria-label="Resultado de simulación" aria-live="polite">
      <p className="font-bold text-danger">NO ADMINISTRABLE · CLINICALLY_PENDING</p>
-     <h2 className="text-xl font-bold">{result.blockedReason?'Decisión pendiente':'Resultado del protocolo local'}</h2>
+     <h2 className="text-xl font-bold">{ui(result.blockedReason?'Decisión pendiente':'Resultado del protocolo local')}</h2>
      {result.blockedReason&&<p role="alert">{result.blockedReason}</p>}
      {result.candidateRate!==undefined&&<div className="rounded-xl bg-surface-2 p-4"><p>Ritmo calculado para revisión</p>
       <p className="text-3xl font-bold" data-testid="candidate-rate">{fmt(result.candidateRate)} UI/h</p>
@@ -77,12 +77,12 @@ export default function InsulinUci(){
      {result.bolusUnits!==undefined&&<p data-testid="bolus-volume">Conversión del bolo prescrito: <strong>{fmt(result.bolusUnits)} UI = {fmt(result.bolusMl!)} mL</strong>. Sin velocidad de administración calculada.</p>}
      <ul className="list-disc ps-5 space-y-2">{result.notes.map(n=><li key={n}>{n}</li>)}</ul>
     </section>}
-    <section className="card p-5 space-y-2" aria-label="Preparación seleccionada"><h2 className="font-bold">Preparación seleccionada</h2>
+    <section className="card p-5 space-y-2" aria-label="Preparación seleccionada"><h2 className="font-bold">{ui('Preparación seleccionada')}</h2>
      <p>{PROTOCOL.totalUnits} UI de insulina humana regular hasta {PROTOCOL.finalVolumeMl} mL finales con NaCl 0,9%: <strong>1 UI/mL</strong>.</p>
      <p>Con vial U-100: 1 mL de insulina + 99 mL de SF. Cebado elegido: 20 mL antes de conectar, nunca al paciente.</p>
      <p>Recambio elegido: 24 h bajo condiciones documentadas de producto, envase y asepsia; no es garantía microbiológica universal.</p>
     </section>
-    <section className="card p-5 space-y-2" aria-label="Procedencia del protocolo"><h2 className="font-bold">Procedencia</h2>
+    <section className="card p-5 space-y-2" aria-label="Procedencia del protocolo"><h2 className="font-bold">{ui('Procedencia')}</h2>
      <p>Algoritmo local seleccionado por el propietario. Sus incrementos y reglas de reinicio no se atribuyen a ADA.</p>
      <a className="underline" href={PROTOCOL.guideline} target="_blank" rel="noopener noreferrer">ADA 2026 · marco clínico</a>
      <p className="text-sm text-muted">No se guardan ni se envían a servidores los valores de estos formularios. Sin habilitación de contratos clínicos existentes.</p>
