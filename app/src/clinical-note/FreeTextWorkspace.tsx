@@ -91,6 +91,14 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, onGo
     }
   }
 
+  // Local file only: the reviewed text never leaves the browser and is not added to the note exports.
+  function downloadFinal() {
+    const url = URL.createObjectURL(new Blob([finalText], { type: 'text/plain;charset=utf-8' }));
+    const anchor = document.createElement('a');
+    anchor.href = url; anchor.download = 'documento-final.txt'; anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   function apply() {
     if (!sections || stale) return;
     const plan = planApplication(sections, current);
@@ -203,7 +211,8 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, onGo
             {finalText ? copy.regenerate : copy.generate}
           </button>
           <button type="button" className="btn-ghost min-h-11" disabled={!finalText.trim()} onClick={() => void copyFinal()} data-testid="free-text-copy">{copy.copy}</button>
-          <button type="button" className="btn-ghost min-h-11" onClick={onGoExport}>{copy.goExport}</button>
+          <button type="button" className="btn-ghost min-h-11" disabled={!finalText.trim()} onClick={downloadFinal} data-testid="free-text-download">{copy.downloadFinal}</button>
+          <button type="button" className="btn-ghost min-h-11" onClick={() => { if (finalEdited) setStatus(copy.editsNotExported); onGoExport(); }}>{copy.goExport}</button>
         </div>
         <p className="mt-2 text-xs text-muted">{copy.finalExportHint}</p>
         <label className="mt-3 block">

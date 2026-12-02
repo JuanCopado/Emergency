@@ -38,6 +38,8 @@
   "applyDone": "{{applied}} secciones añadidas a la nota; {{same}} ya estaban; {{none}} sin campo de destino (permanecen solo en el documento).",
   "applyNothing": "No hay secciones con destino que añadir.",
   "goExport": "Ver exportación de la nota",
+  "downloadFinal": "Descargar documento final (.txt)",
+  "editsNotExported": "Las ediciones del documento final no entran en las exportaciones de la nota (Word, PDF, JSON). Descárguelo o cópielo para conservarlas.",
   "privacy": "Posible identificador directo en el texto. Revíselo antes de copiar, aplicar o exportar.",
   "labels": {
    "chief": "Motivo de consulta",
@@ -93,6 +95,8 @@
   "applyDone": "{{applied}} sections added to the note; {{same}} were already there; {{none}} have no destination field (they stay in the document only).",
   "applyNothing": "There are no sections with a destination to add.",
   "goExport": "View note export",
+  "downloadFinal": "Download final document (.txt)",
+  "editsNotExported": "Edits to the final document are not part of the note exports (Word, PDF, JSON). Download or copy it to keep them.",
   "privacy": "Possible direct identifier in the text. Review it before copying, applying or exporting.",
   "labels": {
    "chief": "Chief complaint",
@@ -148,6 +152,8 @@
   "applyDone": "{{applied}} secções acrescentadas à nota; {{same}} já lá estavam; {{none}} sem campo de destino (ficam só no documento).",
   "applyNothing": "Não há secções com destino para acrescentar.",
   "goExport": "Ver exportação da nota",
+  "downloadFinal": "Descarregar documento final (.txt)",
+  "editsNotExported": "As edições do documento final não entram nas exportações da nota (Word, PDF, JSON). Descarregue ou copie para as conservar.",
   "privacy": "Possível identificador direto no texto. Reveja-o antes de copiar, aplicar ou exportar.",
   "labels": {
    "chief": "Motivo de consulta",
@@ -203,6 +209,8 @@
   "applyDone": "已向记录添加 {{applied}} 个部分；{{same}} 个已存在；{{none}} 个没有目标字段（仅保留在文档中）。",
   "applyNothing": "没有可添加的带目标字段的部分。",
   "goExport": "查看记录导出",
+  "downloadFinal": "下载最终文档 (.txt)",
+  "editsNotExported": "最终文档中的修改不会包含在病历导出（Word、PDF、JSON）中。请下载或复制以保留。",
   "privacy": "文本中可能含有直接标识符。复制、应用或导出前请先检查。",
   "labels": {
    "chief": "主诉",
