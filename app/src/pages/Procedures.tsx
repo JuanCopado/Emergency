@@ -1,3 +1,4 @@
+import MiniMarkdown, { hasMarkdown } from '../components/MiniMarkdown';
 import CountryReferences from '../components/CountryReferences';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -42,7 +43,7 @@ export default function Procedures() {
           {['STOP', 'Confirmación', 'Técnica paso a paso', 'Complicaciones', 'Fuentes'].map(title => <a key={title} href={`#${sectionId(title)}`} className="btn-ghost">{title}</a>)}
         </nav>
         <p className="text-sm text-muted">Ficha canónica completa · CLINICALLY_PENDING · no sustituye entrenamiento ni revisión clínica.</p>
-        <section className="card p-4 whitespace-pre-line" aria-label="Preámbulo canónico">{sheet.provenance.family_preamble}</section>
+        <section className="card p-4" aria-label="Preámbulo canónico">{hasMarkdown(sheet.provenance.family_preamble) ? <MiniMarkdown text={sheet.provenance.family_preamble} /> : <p className="whitespace-pre-line">{sheet.provenance.family_preamble}</p>}</section>
         {/* Every source section is rendered verbatim once. Safety boxes lead the technique. */}
         {['Objetivo', 'Indicaciones', 'Contraindicaciones/precauciones', 'STOP', 'Confirmación', ...Object.keys(sheet.provenance.sections).filter(k => !['Objetivo', 'Indicaciones', 'Contraindicaciones/precauciones', 'STOP', 'Confirmación', 'Fuentes', 'QA'].includes(k))].map(title => {
           const content = sheet.provenance.sections[title];
@@ -50,7 +51,7 @@ export default function Procedures() {
           const tone = title === 'STOP' ? 'border-danger text-danger' : title === 'Confirmación' ? 'border-ok' : title === 'Contraindicaciones/precauciones' ? 'border-warn' : '';
           return <section id={sectionId(title)} key={title} className={`card p-4 ${tone}`} aria-label={title}>
             <h2 className="text-lg font-bold">{title === 'STOP' ? '⛔ ' : title === 'Confirmación' ? '✓ ' : ''}{title}</h2>
-            <p className="mt-2 whitespace-pre-line leading-relaxed">{content}</p>
+            <div className="mt-2 leading-relaxed">{hasMarkdown(content) ? <MiniMarkdown text={content} /> : <p className="whitespace-pre-line">{content}</p>}</div>
           </section>;
         })}
         {(sheet.rescue?.length || sheet.escalation?.length) ? <section className="card border-warn p-4" aria-label="Rescate y escalada">
@@ -59,7 +60,7 @@ export default function Procedures() {
         </section> : null}
         <details open id={sectionId('Fuentes')} className="card p-4">
           <summary className="min-h-[44px] cursor-pointer font-bold">Fuentes y estado de revisión</summary>
-          <p className="mt-2 whitespace-pre-line">{sheet.provenance.sections.Fuentes}</p>
+          <div className="mt-2">{hasMarkdown(sheet.provenance.sections.Fuentes ?? '') ? <MiniMarkdown text={sheet.provenance.sections.Fuentes ?? ''} /> : <p className="whitespace-pre-line">{sheet.provenance.sections.Fuentes}</p>}</div>
           <p className="mt-2">{sheet.provenance.sections.QA}</p>
           <p className="mt-2 text-sm">Fuente canónica: clinical/{sheet.provenance.source_path}</p>
         </details>
