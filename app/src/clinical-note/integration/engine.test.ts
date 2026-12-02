@@ -124,7 +124,7 @@ describe('another patient', () => {
   it('blocks until the clinician confirms or removes the document', () => {
     const state = stateOf(a, b);
     expect(integrate(state).blocking).toBe(true);
-    expect(integrate({ ...state, samePatientConfirmed: true }).blocking).toBe(false);
+    expect(integrate({ ...state, referenceDocId: 'd1', confirmedDocIds: ['d2'] }).blocking).toBe(false);
     expect(integrate(removeDoc(state, 'd2')).blocking).toBe(false);
   });
   it('does not accuse consistent documents', () => {

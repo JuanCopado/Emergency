@@ -424,5 +424,16 @@
   "Problemas activos": "活动性问题",
   "Tratamiento durante el episodio (no se traslada al alta)": "本次就诊期间的治疗（不带入出院）",
   "Destino y seguimiento del plan validado (revise antes de usarlo en el alta)": "已验证方案的去向与随访（用于出院前请复核）",
-  "Hay textos entre corchetes [ ] sin completar en el documento del paciente: complételos o elimínelos para exportarlo.": "患者文件中仍有方括号 [ ] 内的文字未补全：请补全或删除后再导出。"
+  "Hay textos entre corchetes [ ] sin completar en el documento del paciente: complételos o elimínelos para exportarlo.": "患者文件中仍有方括号 [ ] 内的文字未补全：请补全或删除后再导出。",
+  "Revisión de gasometrías": "血气分析复核",
+  "Metadatos de esta muestra": "本样本的元数据",
+  "Resultado sobre valores confirmados": "基于已确认数值的结果",
+  "Volver a la nota clínica": "返回临床记录",
+  "Metabolismo · UCI adulto": "代谢 · 成人 ICU",
+  "Insulinoterapia UCI": "ICU 胰岛素治疗",
+  "Protocolo local en verificación técnica": "本地方案（技术核查中）",
+  "Preparación seleccionada": "所选制剂",
+  "Procedencia": "来源",
+  "Decisión pendiente": "决定待定",
+  "Resultado del protocolo local": "本地方案结果"
 }

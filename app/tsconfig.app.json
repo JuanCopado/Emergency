@@ -20,5 +20,6 @@
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "paths": { "@r51-entry-override": ["./src/clinical-note/noEntryOverride.tsx"] }
   },
-  "include": ["src", "lab-entry"]
+  "include": ["src", "lab-entry"],
+  "exclude": ["src/clinical-note/ocr/backend.ts", "src/clinical-note/ocr/agreement.measure.test.ts", "src/clinical-note/integration/bank/bank.runner.test.ts"]
 }

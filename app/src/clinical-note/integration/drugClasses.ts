@@ -25,14 +25,25 @@ export type DrugClass = {
   reviewStatus: 'draft-pending-clinical-review';
 };
 
+/**
+ * Names listed in ATC J01CA, J01CE, J01CF and J01CR, read on the WHO Collaborating Centre ATC/DDD Index page (updated 2026-01-20,
+ * https://atcddd.fhi.no/atc_ddd_index/?code=J01C) on 2026-12-01, in their es/pt spelling. Cephalosporins and other beta-lactams (J01D) are
+ * NOT members: cross-reactivity outside the group is a clinical question this table does not decide.
+ */
+const PENICILLIN_J01C = [
+  'ampicilina', 'pivampicilina', 'carbenicilina', 'amoxicilina', 'carindacilina', 'bacampicilina', 'epicilina', 'pivmecilinam', 'azlocilina', 'mezlocilina',
+  'mecilinam', 'piperacilina', 'ticarcilina', 'metampicilina', 'talampicilina', 'sulbenicilina', 'temocilina', 'hetacilina', 'aspoxicilina',
+  'bencilpenicilina', 'benzilpenicilina', 'fenoximetilpenicilina', 'propicilina', 'azidocilina',
+  'dicloxacilina', 'cloxacilina', 'meticilina', 'oxacilina', 'flucloxacilina', 'nafcilina', 'sultamicilina',
+] as const;
+
 export const DRUG_CLASSES: readonly DrugClass[] = [
   {
     id: 'penicillins',
     classNames: ['penicilina', 'penicilinas', 'penicillin', 'penicillins', 'betalactamicos penicilinicos'],
-    members: ['penicilina', 'benzilpenicilina', 'bencilpenicilina', 'fenoximetilpenicilina', 'amoxicilina', 'ampicilina', 'flucloxacilina', 'cloxacilina',
-      'piperacilina', 'amoxicilina/clavulanico', 'amoxicilina/acido clavulanico', 'piperacilina/tazobactam', 'amoxicillin', 'ampicillin'],
+    members: [...PENICILLIN_J01C, 'penicilina', 'amoxicilina/clavulanico', 'amoxicilina/acido clavulanico', 'piperacilina/tazobactam', 'amoxicillin', 'ampicillin'],
     relation: 'pharmacological-family', crossReactivity: 'not-asserted',
-    source: 'WHO ATC classification, group J01C (beta-lactam antibacterials, penicillins); wording not re-checked online in this session (No verificado)',
+    source: 'WHO ATC/DDD Index, group J01C (beta-lactam antibacterials, penicillins), page updated 2026-01-20; member names read on 2026-12-01. Combination names (clavulanic acid, tazobactam) and English spellings: not re-checked on the index (No verificado)',
     reviewStatus: 'draft-pending-clinical-review',
   },
 ];

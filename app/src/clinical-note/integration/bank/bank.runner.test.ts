@@ -11,31 +11,52 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import * as engine from '../engine';
 import { toCandidate, factsOf } from './adapter';
+import { ocrDocument, sidecarBackend } from '../../ocr/backend';
+import { confirm, confirmedText, initialReviews } from '../../ocr/review';
 
 const BANK = process.env.NOTES_BANK_DIR;
 const OUT = process.env.NOTES_BANK_OUT;
 // NOTES_BANK_ANCHOR=none runs WITHOUT the simulated clinician choice of the episode patient (measures the blocking behaviour).
 const NO_ANCHOR = process.env.NOTES_BANK_ANCHOR === 'none';
+/** Path of ocr/sidecar/ocr_engines.py: scanned PDFs are then read by the local two-engine OCR.
+ *  NOTES_BANK_OCR_IDENTITY=none (default) is the AUTOMATIC run: the OCR document keeps its identity unconfirmed and stays in quarantine.
+ *  NOTES_BANK_OCR_IDENTITY=physician simulates the physician confirming identity on the image and every proposed field one by one:
+ *  an UPPER BOUND that simulates the clinician, never an unattended result. */
+const OCR_SIDECAR = process.env.NOTES_BANK_OCR_SIDECAR;
+const OCR_PHYSICIAN = process.env.NOTES_BANK_OCR_IDENTITY === 'physician';
 
 describe.skipIf(!BANK || !OUT)('bank runner', () => {
-  it('writes candidates', () => {
+  it('writes candidates', async () => {
     mkdirSync(OUT as string, { recursive: true });
     const dirs = readdirSync(BANK as string).filter(name => /^S\d+_/.test(name)).sort();
     expect(dirs.length).toBeGreaterThan(0);
     for (const dir of dirs) {
       const expected = JSON.parse(readFileSync(join(BANK as string, dir, 'nota_esperada.json'), 'utf8')) as { escenario: string; idioma: string; documentos: { id: string; file: string; escaneado: boolean; pertenece_al_paciente?: boolean }[]; ancla_clinica?: string | null };
       const language = expected.idioma === 'pt' ? 'pt' : 'es';
-      const docs = expected.documentos.map(entry => {
+      const docs = [] as ReturnType<typeof engine.makeDoc>[];
+      const ocrIds: string[] = [];
+      for (const entry of expected.documentos) {
         const path = join(BANK as string, dir, entry.file);
+        if (entry.escaneado && OCR_SIDECAR && existsSync(path)) {
+          const reading = await ocrDocument(sidecarBackend(OCR_SIDECAR), path, entry.id, language);
+          const identity = { confirmed: true, reviewer: 'evaluation', reviewedAt: 'evaluation', confirmedImageSha256: null as string | null };
+          // The text is built as if confirmed so the engine can see what the OCR proposes; whether it is RELEASED is decided below.
+          const text = reading.pages.map(page => confirmedText(page, initialReviews(page).map(review => (review.state === 'pending' ? confirm(review, 'evaluation', 'evaluation') : review)), { ...identity, confirmedImageSha256: page.imageSha256 })).filter(Boolean).join('\n');
+          docs.push({ ...engine.makeDoc({ id: entry.id, name: entry.id, kind: 'pdf', text, scanned: !text }), ocr: true });
+          ocrIds.push(entry.id);
+          continue;
+        }
         const text = entry.escaneado || !existsSync(path) || path.endsWith('.pdf') ? '' : readFileSync(path, 'utf8');
-        return engine.makeDoc({ id: entry.id, name: entry.id, kind: 'text', text, scanned: entry.escaneado });
-      });
+        docs.push(engine.makeDoc({ id: entry.id, name: entry.id, kind: 'text', text, scanned: entry.escaneado }));
+      }
       const types = {} as Record<string, string | null>;
       const started = performance.now();
       // Simulated clinician input: the episode patient is the declared anchor, else the first document that belongs to the patient
       // when the scenario contains documents of someone else. Declared in the report; it is NOT chosen by the engine.
       const anchor = NO_ANCHOR ? null : expected.ancla_clinica ?? (expected.documentos.some(entry => entry.pertenece_al_paciente === false) ? expected.documentos.find(entry => entry.pertenece_al_paciente)?.id ?? null : null);
-      let state = { ...engine.emptyState(), referenceDocId: anchor };
+      // Simulated physician choice of the episode patient when the scenario declares none: the first document that is not OCR (never the engine).
+      const referenceDocId = anchor ?? (ocrIds.length && !NO_ANCHOR ? docs.find(doc => !ocrIds.includes(doc.id))?.id ?? null : null);
+      let state = { ...engine.emptyState(), referenceDocId, confirmedDocIds: OCR_PHYSICIAN ? ocrIds : [] };
       const versions: { hechos: ReturnType<typeof factsOf> }[] = [];
       for (const doc of docs) {
         state = engine.upsertDoc(state, doc);
