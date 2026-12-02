@@ -57,10 +57,9 @@ await withClinicalApp(async ({ page, base, browser }) => {
   await openFast(page, base, 'amoxicilina 18 meses 11 kg');
   await page.getByTestId('fast-inline-ped:amoxicillin').click();
   const pediatric = page.getByTestId('fast-inline-open');
-  const regimen = pediatric.getByRole('combobox').nth(1);
-  await regimen.waitFor();
-  const firstRegimen = await regimen.locator('option').evaluateAll(options => options.map(option => option.value).find(Boolean));
-  await regimen.selectOption(firstRegimen);
+  const firstRegimen = pediatric.locator('[data-regimen-id]').first();
+  await firstRegimen.waitFor();
+  await firstRegimen.click();
   await pediatric.locator('input[value="11"]').first().waitFor();
   assert.equal(await pediatric.locator('input[value="18"]').count() > 0, true);
   assert.equal(await pediatric.locator('input[type="checkbox"]:checked').count(), 0, 'no confirmation pre-checked');
