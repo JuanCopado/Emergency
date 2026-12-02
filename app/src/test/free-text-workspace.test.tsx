@@ -192,3 +192,15 @@ it('suggests apartados for text without headings, keeps them excluded until conf
   expect((screen.getByLabelText(/^Motivo/) as HTMLTextAreaElement).value).toContain('disnea');
   expect((screen.getByLabelText(/^Antecedentes/) as HTMLTextAreaElement).value).not.toContain('HTA');
 });
+
+it('shows the read-only medication review in the plan tab and never writes to the note', async () => {
+  const user = await open();
+  await user.click(screen.getByTestId('note-tab-history'));
+  fireEvent.change(screen.getByLabelText(/^Alergias/), { target: { value: 'penicilina' } });
+  fireEvent.change(screen.getByLabelText(/^Medicación|^Tratamiento habitual|^Medicación habitual/), { target: { value: 'amoxicilina 500 mg cada 8 h\nmetformina 850 mg cada 12 h' } });
+  await user.click(screen.getByTestId('note-tab-plan'));
+  const card = await screen.findByTestId('medication-review');
+  expect(card.textContent).toContain('amoxicilina');
+  await user.click(screen.getByTestId('note-tab-history'));
+  expect((screen.getByLabelText(/^Alergias/) as HTMLTextAreaElement).value).toBe('penicilina');
+});

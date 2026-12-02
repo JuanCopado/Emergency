@@ -501,5 +501,12 @@
   "Traducción automática de título, frecuencia, administración y criterios de seguridad: pendiente de revisión clínica. El texto original (inglés) está en la ficha completa. Dosis, unidades y cifras no se traducen.": "Tradução automática de título, frequência, administração e critérios de segurança: pendente de revisão clínica. O texto original (inglês) está na ficha completa. Doses, unidades e valores não são traduzidos.",
   "Ver las {{n}} restantes": "Ver as {{n}} restantes",
   "Peso tomado del episodio actual; compruébelo con este paciente.": "Peso obtido do episódio atual; confirme-o com este doente.",
-  "Edad o peso tomados del episodio actual; compruébelos con este paciente.": "Idade ou peso obtidos do episódio atual; confirme-os com este doente."
+  "Edad o peso tomados del episodio actual; compruébelos con este paciente.": "Idade ou peso obtidos do episódio atual; confirme-os com este doente.",
+  "Revisión de medicación habitual frente al plan": "Revisão da medicação habitual face ao plano",
+  "«{{drug}}» coincide con la alergia a «{{allergen}}». Verifíquelo.": "«{{drug}}» coincide com a alergia a «{{allergen}}». Verifique.",
+  "«{{drug}}»: dosis o pauta habitual distinta en la nota.": "«{{drug}}»: dose ou esquema habitual diferente na nota.",
+  "«{{drug}}»: la nota no permite fijar el estado actual. Decida usted.": "«{{drug}}»: a nota não permite fixar o estado atual. Decida o médico.",
+  "«{{drug}}» figura como habitual y como suspendido. Confirme el estado actual.": "«{{drug}}» consta como habitual e como suspenso. Confirme o estado atual.",
+  "«{{drug}}» es medicación habitual y el plan no indica si se continúa o se suspende.": "«{{drug}}» é medicação habitual e o plano não indica se se mantém ou suspende.",
+  "Lectura de su propio texto; no modifica la nota ni sustituye su juicio clínico.": "Leitura do seu próprio texto; não altera a nota nem substitui o seu juízo clínico."
 }
