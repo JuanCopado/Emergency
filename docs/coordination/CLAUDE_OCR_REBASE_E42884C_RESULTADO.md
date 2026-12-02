@@ -27,3 +27,6 @@ Base: `e42884c61d5388c2e5ab04ed2cd2dc79a09ca38f` (APROBADO_TECNICO, Antigravity)
 - OCR solo por sidecar Python local; backends WASM en navegador: No implementados. PDFs escaneados requieren imágenes de página (`--save-pages`).
 - Miembros de combinaciones y grafías inglesas de J01C: No verificado.
 - Revisión clínica de la tabla de familias: pendiente (Dr. Copado).
+
+## Nota de proceso
+- `STATE.md` no se modifica en este incremento: está fijado por hash en `tools/emergency-mcp/source-pins.json` y la prueba del MCP de solo lectura falla con `SOURCE_CHANGED` si cambia. Regenerar ese pin requiere decisión del propietario sobre el commit fuente; el estado queda en este informe y en `clinical/CHANGELOG.md`. Esto se aparta de la regla de CLAUDE.md «actualizar STATE.md».

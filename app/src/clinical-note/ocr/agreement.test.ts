@@ -72,7 +72,7 @@ describe('physician confirmation', () => {
     expect(text).not.toContain('1,62');
   });
   it('an illegible field enters only when typed by the physician, keeping the OCR reading as provenance', () => {
-    let reviews = initialReviews(reading).map(review => (review.state === 'pending' ? confirm(review, 'dr', 't') : review));
+    const reviews = initialReviews(reading).map(review => (review.state === 'pending' ? confirm(review, 'dr', 't') : review));
     const index = reading.fields.findIndex(f => f.status === 'illegible');
     reviews[index] = edit(reviews[index] as never, '1,62', 'mg/dL', 'dr', 't');
     expect(reviews[index]).toMatchObject({ state: 'edited', value: '1,62', ocr: { value: null } });
