@@ -2,7 +2,7 @@ import { parsePatientWeight } from '../lib/patientWeight';
 import { createContext, Fragment, useCallback, useContext, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import type { ClinicalAssessment, ClinicalNotePayload, PreparedUpload, ReviewState, TherapeuticConfirmations, TherapeuticPlan, TherapeuticReview, TherapeuticSections, TherapySelection } from './types';
 
-import type { FinalNoteField, FinalReplaceUndo, WorkspaceSection } from './textStructuring';
+import type { WorkspaceSection, WorkspaceUndo } from './textStructuring';
 import type { FinalCollectionsUndo, PlanTextTransfer } from './finalDocument';
 import type { Reassessment } from './reassessment';
 import { emptyState as emptyIntegration, type IntegrationState } from './integration/engine';
@@ -34,7 +34,7 @@ type Draft = {
   // Free-text workspace: original text, the text it was structured from, the proposal and the reviewed copy.
   reassessments: Reassessment[];
   workspaceText: string; workspaceSource: string|null; workspaceSections: WorkspaceSection[]|null;
-  workspaceFinal: string; workspaceFinalEdited: boolean; workspaceUndo: FinalReplaceUndo<FinalNoteField>|null;
+  workspaceFinal: string; workspaceFinalEdited: boolean; workspaceUndo: WorkspaceUndo|null;
   workspacePlanTransfer: PlanTextTransfer|null;
   workspaceCollectionsUndo: FinalCollectionsUndo|null;
   // Local, in-memory integration of several documents: sources, the clinician's corrections and acknowledgements.

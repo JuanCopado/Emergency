@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { useNoteDraftField } from './draft';
-import { assembleDocument, NOTE_FIELDS, planApplication, planFinalReplace, planFinalUndo, SECTION_FIELDS, structureText, type FinalNoteField, type FinalNoteValues, type NoteField, type SectionField, type WorkspaceSection } from './textStructuring';
+import { assembleDocument, NOTE_FIELDS, planApplication, planFinalReplace, planFinalUndo, SECTION_FIELDS, snapshotWorkspaceFields, structureText, type ApplicationPlan, type FinalNoteField, type FinalNoteValues, type NoteField, type SectionField, type WorkspaceSection } from './textStructuring';
 import { suggestFields } from './suggestFields';
 import { useTextWorkspaceCopy } from './textWorkspaceCopy';
 import FinalTextChangeSummary from './FinalTextChangeSummary';
@@ -10,12 +10,12 @@ type Props = {
   current: Record<NoteField, string>;
   /** Receives the full next values and the fields that really changed; the page applies them through its own setters. */
   onApply: (next: Record<NoteField, string>, changed: NoteField[]) => void;
-  /** Clinician-written test text, appended with its own provenance without inferring a test subtype. */
-  onApplyTests?: (bodies: string[]) => number;
+  /** Applies a proposal to all of the note's destinations, including investigations and course. */
+  onApplyProposal?: (sections: WorkspaceSection[]) => Omit<ApplicationPlan, 'next'>;
   /** Exact contributions of the final-text action, including tests and course. */
   finalCurrent?: FinalNoteValues;
   onApplyFinal?: (next: FinalNoteValues, changed: FinalNoteField[]) => void;
-  onUndoFinal?: () => { restored: FinalNoteField[]; preserved: FinalNoteField[] };
+  onUndoWorkspace?: () => { restored: FinalNoteField[]; preserved: FinalNoteField[] };
   structuredPlanActive?: boolean;
   structuredPlanTransferState?: 'pending' | 'review_required' | 'reviewed' | 'none';
   onReviewStructuredPlan?: () => void;
@@ -35,7 +35,7 @@ function fill(template: string, values: Record<string, string | number>) {
  * 2) a proposal that only splits that text at headings already written in it; 3) a reviewed, freely
  * editable copy. Applying to the note appends to fields and never overwrites or duplicates content.
  */
-export default function FreeTextWorkspace({ current, onApply, onApplyTests, finalCurrent, onApplyFinal, onUndoFinal, structuredPlanActive, structuredPlanTransferState, onReviewStructuredPlan, onGoExport, hasIdentifier }: Props) {
+export default function FreeTextWorkspace({ current, onApply, onApplyProposal, finalCurrent, onApplyFinal, onUndoWorkspace, structuredPlanActive, structuredPlanTransferState, onReviewStructuredPlan, onGoExport, hasIdentifier }: Props) {
   const copy = useTextWorkspaceCopy();
   const [text, setText] = useNoteDraftField('workspaceText');
   const [source, setSource] = useNoteDraftField('workspaceSource');
@@ -44,8 +44,7 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, fina
   const [finalEdited, setFinalEdited] = useNoteDraftField('workspaceFinalEdited');
   const [status, setStatus] = useState('');
   const [statusAtFinal, setStatusAtFinal] = useState(false);
-  // Keep both sides of the replacement so undo can preserve later edits.
-  const [undoSnapshot, setUndoSnapshot] = useNoteDraftField('workspaceUndo');
+  const [undoAction, setUndoAction] = useNoteDraftField('workspaceUndo');
   const proposalHeading = useRef<HTMLHeadingElement>(null);
   const composing = useRef(false);
   const copyRevision = useRef(0);
@@ -130,7 +129,8 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, fina
     ? planFinalReplace(finalText, finalCurrent!, labels, { planLocked: structuredPlanActive })
     : planFinalReplace(finalText, current, labels, { planLocked: structuredPlanActive });
   const pendingFinal = Boolean(finalPlan && finalPlan.changed.length);
-  const hasFinalWarnings = Boolean(finalPlan && (finalPlan.ignored || finalPlan.emptyFields.length || finalPlan.blockedFields.length));
+  const planTransferPending = structuredPlanTransferState === 'pending' || Boolean(finalPlan?.blockedFields.length);
+  const hasFinalWarnings = Boolean(finalPlan && (finalPlan.ignored || finalPlan.emptyFields.length || planTransferPending));
   const planTransferCurrent = structuredPlanTransferState === 'review_required' || structuredPlanTransferState === 'reviewed';
 
   function applyFinalValues(next: Record<NoteField, string> | FinalNoteValues, changed: FinalNoteField[]) {
@@ -144,50 +144,57 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, fina
     setStatusAtFinal(true);
     if (!finalPlan.changed.length) { setStatus(copy.replaceSame); return; }
     const names = finalPlan.changed.map(field => labels[field]).join(', ');
-    const blockedNotice = finalPlan.blockedFields.length ? `\n\n${copy.planTransferPending}` : '';
+    const blockedNotice = planTransferPending ? `\n\n${copy.planTransferPending}` : '';
     if (!window.confirm(fill(copy.replaceConfirm, { fields: names }) + blockedNotice)) return;
-    const before = finalValues as Partial<FinalNoteValues>;
-    const after = finalPlan.next as Partial<FinalNoteValues>;
-    setUndoSnapshot(Object.fromEntries(finalPlan.changed.map(field => [field, { before: before[field] ?? '', applied: after[field] ?? '' }])));
+    setUndoAction({ action: 'final', fields: snapshotWorkspaceFields(finalValues, finalPlan.next, finalPlan.changed) });
     applyFinalValues(finalPlan.next, finalPlan.changed);
     setStatus(fill(copy.replaceDone, { count: finalPlan.changed.length }) + (finalPlan.ignored ? fill(copy.replaceIgnored, { ignored: finalPlan.ignored }) : '') + blockedNotice);
   }
 
-  function undoFinalInNote() {
-    if (!undoSnapshot) return;
-    setStatusAtFinal(true);
-    const undo = completeFinal && onUndoFinal ? onUndoFinal() : (() => {
-      const result = completeFinal ? planFinalUndo(undoSnapshot, finalCurrent!) : planFinalUndo<NoteField>(undoSnapshot, current);
+  function undoInNote() {
+    if (!undoAction) return;
+    setStatusAtFinal(undoAction.action === 'final');
+    const undo = onUndoWorkspace ? onUndoWorkspace() : (() => {
+      const result = completeFinal ? planFinalUndo(undoAction.fields, finalCurrent!) : planFinalUndo<NoteField>(undoAction.fields, current);
       if (result.restored.length) applyFinalValues(result.next, result.restored);
       return result;
     })();
-    setUndoSnapshot(null);
+    if (undoAction.action === 'proposal' && undo.restored.length) {
+      setSections(previous => previous?.map(section => section.field !== 'unassigned' && undo.restored.includes(section.field)
+        ? { ...section, applied: false } : section) ?? null);
+    }
+    setUndoAction(null);
     setStatus([
       undo.restored.length ? fill(copy.undoRestored, { fields: undo.restored.map(field => labels[field]).join(', ') }) : copy.undoNothing,
       undo.preserved.length ? fill(copy.undoPreserved, { fields: undo.preserved.map(field => labels[field]).join(', ') }) : '',
     ].filter(Boolean).join(' '));
   }
 
+  function applyBasicProposal(proposal: WorkspaceSection[]) {
+    const plan = planApplication(proposal, current);
+    const changed = NOTE_FIELDS.filter(field => plan.next[field] !== current[field]);
+    if (changed.length) onApply(plan.next, changed);
+    return plan;
+  }
+
   function apply() {
     if (!sections || stale) return;
     setStatusAtFinal(false);
     const lockedPlanIds = new Set(sections.filter(section => structuredPlanActive && section.include && section.field === 'plan' && section.body.trim()).map(section => section.id));
-    const plan = planApplication(sections.filter(section => !lockedPlanIds.has(section.id)), current);
-    const changed = (Object.keys(plan.next) as NoteField[]).filter(field => plan.next[field] !== current[field]);
-    const testSections = sections.filter(section => section.include && section.body.trim() && section.field === 'tests');
-    const testIds = new Set(testSections.map(section => section.id));
-    const noTargetIds = plan.noTargetIds.filter(id => !testIds.has(id));
-    const testsAdded = testSections.length && onApplyTests ? onApplyTests(testSections.map(section => section.body.trim())) : 0;
-    const testsRouted = onApplyTests ? testSections.length : 0;
-    if (!plan.appliedIds.length && !plan.alreadyPresentIds.length && !testsRouted) {
+    const proposal = sections.filter(section => !lockedPlanIds.has(section.id));
+    const plan = onApplyProposal ? onApplyProposal(proposal) : applyBasicProposal(proposal);
+    const { appliedIds, alreadyPresentIds, noTargetIds } = plan;
+    if (!appliedIds.length && !alreadyPresentIds.length && !noTargetIds.length) {
       setStatus(lockedPlanIds.size ? copy.planTransferPending : copy.applyNothing);
       return;
     }
-    if (changed.length) onApply(plan.next, changed);
-    const done = new Set([...plan.appliedIds, ...plan.alreadyPresentIds, ...(onApplyTests ? testIds : [])]);
+    const done = new Set([...appliedIds, ...alreadyPresentIds]);
     setSections(previous => (previous ?? []).map(section => (lockedPlanIds.has(section.id) ? { ...section, applied: false } : done.has(section.id) ? { ...section, applied: true } : section)));
-    const none = noTargetIds.length + (onApplyTests ? 0 : testSections.length) + lockedPlanIds.size;
-    setStatus(fill(copy.applyDone, { applied: plan.appliedIds.length + testsAdded, same: plan.alreadyPresentIds.length + (testsRouted - testsAdded), none }) + (lockedPlanIds.size ? ` ${copy.planTransferPending}` : ''));
+    setStatus([
+      fill(copy.applyDone, { applied: appliedIds.length, same: alreadyPresentIds.length }),
+      noTargetIds.length ? fill(copy.applyNoTarget, { none: noTargetIds.length }) : '',
+      lockedPlanIds.size ? copy.planTransferPending : '',
+    ].filter(Boolean).join(' '));
   }
 
   return (
@@ -274,7 +281,10 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, fina
             </div>
           )}
           <div className="mt-3">
-            <button type="button" className="btn-ghost min-h-11" disabled={!sections?.length || stale} onClick={apply} data-testid="free-text-apply">{copy.apply}</button>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className="btn-ghost min-h-11" disabled={!sections?.length || stale} onClick={apply} data-testid="free-text-apply">{copy.apply}</button>
+              {undoAction?.action === 'proposal' && <button type="button" className="btn-ghost min-h-11" onClick={undoInNote} data-testid="free-text-undo-proposal">{copy.undoProposal}</button>}
+            </div>
             <p className="mt-2 text-xs text-muted">{copy.applyHint}</p>
           </div>
         </div>
@@ -308,15 +318,15 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, fina
           <ul className="mt-2 list-disc space-y-1 ps-5">
             {finalPlan.ignoredFields.length > 0 && <li>{fill(copy.finalIgnoredWarning, { fields: finalPlan.ignoredFields.map(field => labels[field]).join(', ') })}</li>}
             {finalPlan.emptyFields.length > 0 && <li>{fill(copy.finalEmptyWarning, { fields: finalPlan.emptyFields.map(field => labels[field]).join(', ') })}</li>}
-            {finalPlan.blockedFields.length > 0 && <li>{copy.planTransferPending}</li>}
+            {planTransferPending && <li>{copy.planTransferPending}</li>}
           </ul>
           <p className="mt-2 text-muted">{copy.finalReviewHint}</p>
-          {finalPlan.blockedFields.length > 0 && onReviewStructuredPlan && <button type="button" className="btn-ghost mt-2 min-h-11" onClick={onReviewStructuredPlan} data-testid="free-text-review-plan">{copy.finalGoPlan}</button>}
+          {planTransferPending && onReviewStructuredPlan && <button type="button" className="btn-ghost mt-2 min-h-11" onClick={onReviewStructuredPlan} data-testid="free-text-review-plan">{copy.finalGoPlan}</button>}
         </aside>}
         {planTransferCurrent && <p className="mt-3 rounded-xl border border-border p-3 text-sm" data-testid="free-text-plan-transfer-state">{structuredPlanTransferState === 'reviewed' ? copy.planTransferReviewed : copy.planTransferApplied}</p>}
         <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
           <button type="button" className="btn-primary min-h-11" disabled={!pendingFinal} onClick={useFinalInNote} data-testid="free-text-use-final" title={copy.applyFinalHint}>{copy.applyFinal}</button>
-          {undoSnapshot && <button type="button" className="btn-ghost min-h-11" onClick={undoFinalInNote} data-testid="free-text-undo-final">{copy.undoFinal}</button>}
+          {undoAction?.action === 'final' && <button type="button" className="btn-ghost min-h-11" onClick={undoInNote} data-testid="free-text-undo-final">{copy.undoFinal}</button>}
           <button type="button" className="btn-ghost min-h-11" onClick={() => { if (pendingFinal) { setStatusAtFinal(true); setStatus(copy.editsNotExported); } onGoExport(); }}>{copy.goExport}</button>
         </div>
         <p role="status" aria-live="polite" className="mt-2 whitespace-pre-wrap break-words text-sm" data-testid={statusAtFinal ? 'free-text-status' : undefined}>{statusAtFinal ? status : ''}</p>

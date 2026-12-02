@@ -207,9 +207,10 @@ function ownDateTime(text: string): { date: string; time: string | null } | null
 }
 const COLLECTION_WORD = /\b(?:extraccion|extracao|colheita|colecta|toma de muestra|sampled|collected|collection|recogida)\b/g;
 const DOC_DATE_WORD = /\b(?:fecha|data|date|informe|alta|ingreso)\b/g;
+const PRINT_DATE_LABEL = /^(?:fecha (?:de )?impresion|data (?:de )?impressao|print date)\b/;
 /** Date (and time) of a document: collection first, then an explicit date label, then the heading line. Never a value. */
 export function findDocDateTime(text: string): { date: string | null; time: string | null } {
-  const lines = text.split(/\r?\n/).slice(0, 400);
+  const lines = text.split(/\r?\n/).slice(0, 400).filter(line => !PRINT_DATE_LABEL.test(fold(line)));
   const labelled = (words: RegExp) => {
     for (const line of lines) {
       const folded = foldPos(line);
@@ -233,23 +234,45 @@ export function findDocDateTime(text: string): { date: string | null; time: stri
 export const findDocDate = (text: string): string | null => findDocDateTime(text).date;
 export const findDocTime = (text: string): string | null => findDocDateTime(text).time;
 const NEG_RE = /\b(?:sin|niega(?:\s+haber\s+tenido)?|nega|nao\s+(?:toma|refere|apresenta|tem|ha)|no\s+(?:refiere|presenta|se\s+observa|hay|tiene|toma)|ausencia\s+de|descarta|sem|denies|without)\s+([^.;\n()]{2,90})/giu;
-function detectNegations(text: string): { terms: string[]; spans: [number, number][] } {
-  const terms: string[] = []; const spans: [number, number][] = [];
+const UNKNOWN_DOCUMENTATION = /(?:^|(?<=[.;]\s))(?:no|nao) (?:consta|se documenta|se ha documentado)\b[^.;()]{0,90}/g;
+const NEGATED_SIGNS = /^(?:signos|sinais) de /;
+const negationTerm = (text: string) => {
+  const clean = text.trim();
+  return clean.split(' ').slice(0, NEGATED_SIGNS.test(clean) ? 5 : 3).join(' ');
+};
+function detectNegations(folded: string): { terms: string[]; spans: [number, number][] } {
+  const terms: string[] = [];
+  // An undocumented finding is neither explicitly absent nor evidence for an affirmation.
+  const unknown = Array.from(folded.matchAll(UNKNOWN_DOCUMENTATION), (match): [number, number] => {
+    const clause = match[0].split(/\b(?:pero|aunque|porem|but)\b/, 1)[0] ?? '';
+    return [match.index, match.index + clause.length];
+  });
+  const spans = [...unknown];
   // A sentence that opens with "No <finding>" ("No elevacion del ST.") is a negation too.
-  for (const lead of fold(text).matchAll(/(?:^|(?<=[.;]\s))no\s+(?!se\b|hay\b|es\b|ha\b|tiene\b)([^.;\n()]{3,60})/giu)) {
-    const term = (lead[1] ?? '').trim().split(' ').slice(0, 3).join(' ');
+  for (const lead of folded.matchAll(/(?:^|(?<=[.;]\s))no\s+(?!se\b|hay\b|es\b|ha\b|tiene\b)([^.;\n()]{3,60})/giu)) {
+    if (unknown.some(([start]) => start === lead.index)) continue;
+    const term = negationTerm(lead[1] ?? '');
     if (term.length >= 4) { terms.push(term); spans.push([lead.index ?? 0, (lead.index ?? 0) + lead[0].length]); }
   }
-  for (const match of fold(text).matchAll(NEG_RE)) {
+  for (const match of folded.matchAll(NEG_RE)) {
+    if (unknown.some(([start, end]) => match.index >= start && match.index < end)) continue;
     let any = false;
     const listed = (match[1] ?? '').split(/\b(?:pero|aunque|mas|porem|con|but|tiene|presenta|refiere|apresenta|tem)\b/)[0] ?? '';
     for (const part of listed.trim().split(/\s*,\s*|\s+(?:y|e|o|ni|nem|sin|sem)\s+/)) {
-      const term = part.trim().split(' ').slice(0, 3).join(' ');
+      const term = negationTerm(part);
       if (term.length >= 4) { terms.push(term); any = true; }
     }
     if (any) spans.push([match.index ?? 0, (match.index ?? 0) + match[0].length]);
   }
   return { terms, spans };
+}
+
+function possiblyAffirms(folded: string, spans: [number, number][], finding: string): boolean {
+  for (let start = folded.indexOf(finding); start >= 0; start = folded.indexOf(finding, start + 1)) {
+    const end = start + finding.length;
+    if (!spans.some(([a, b]) => a < end && b > start)) return true;
+  }
+  return false;
 }
 const startsNegated = (text: string) => /^(?:sin|niega|nega|nao\s|no\s|ausencia\s+de|descarta|sem\s|denies|without)\b/.test(fold(text));
 
@@ -409,9 +432,11 @@ function parseMed(text: string, section: Section, inherit?: { written: string; k
     key = drugKey(generic);
   }
   folded = folded.replace(/\s+/g, ' ');
+  // Missing regimen or dose is a statement about documentation, not a prescription cue.
+  const statusText = folded.replace(/\((?:pauta|dosis) no consta\b[^)]*\)/g, '');
   const freq = (FREQ_RE.exec(folded)?.[1] ?? FREQ_RE.exec(folded)?.[2] ?? null)?.replace(/^\//, '') ?? null;
   const route = ROUTE_RE.exec(folded)?.[1] ?? null;
-  return { drug: written, key, dose: dose ? `${dose[1]} ${dose[2]}` : null, freq, route, status: statusOf(folded, section), action: MED_ACTION.test(folded) };
+  return { drug: written, key, dose: dose ? `${dose[1]} ${dose[2]}` : null, freq, route, status: statusOf(statusText, section), action: MED_ACTION.test(folded) };
 }
 const ALLERGY_NONE = /\b(sin alergias(?:\s+medicamentosas)?(?:\s+conocidas)?|nkda|niega alergias|no alergias|ninguna(?:\s+conocida)?|nenhuma(?:\s+conhecida)?|sem alergias?(?:\s+medicamentosas)?(?:\s+conhecidas)?|sem alergia\s+conhecida|no known(?:\s+drug)? allerg\w*|no alergico|no conocidas?|negativas?)\b/;
 /** "RESOLVIDA em consulta de 2026-05-30", "resuelta", "resolved": the record closes the problem it describes. */
@@ -516,18 +541,42 @@ function sentenceRanges(text: string, from: number, to: number): [number, number
   out.push([start, slice.length]);
   return out.flatMap(([a, b]) => { const range = trimRange(text, from + a, from + b); return range ? [range] : []; });
 }
-const ALLERGY_CUE = /\balerg|\bnkda\b|\bsem alergia|\bsin alergia|\b(?:sem|sin)\s+reac|^\p{L}[\p{L}\-/]{3,40}\s+tolerad[oa]s?\b/u;
+const ALLERGY_CUE = /^no known (?:drug )?allerg(?:y|ies)\b|\balerg|\bnkda\b|\bsem alergia|\bsin alergia|\b(?:sem|sin)\s+reac|^\p{L}[\p{L}\-/]{3,40}\s+tolerad[oa]s?\b/u;
+const ADMINISTERED_IN_EPISODE = /^(?:durante (?:la )?(?:estancia en urgencias|observacion)[, ]+)?se (?:le )?administro\b/;
+const HISTORY_NARRATIVE = /^(?:(?:antecedente de|episodios previos de)\s+|(?:summary\s*\(en\)\s*:\s*)?prior visit reported\b)/;
+const SURGERY_NARRATIVE = /^(?:intervencion quirurgica|cirugia)\b[^.;]*\ben (?:19|20)\d{2}\b/;
+const NOW_NARRATIVE = /^acude hoy por\b/;
+const ECG_NARRATIVE = /^(?:ecg|ekg|electrocardiograma)\b/;
+const DATED_PRIOR_ECG = /^(?:ecg|ekg|electrocardiograma) (?:previo|anterior) (?:de|del) /;
+const UNKNOWN_EVENT_TIME = /\bhora (?:no|nao) (?:registrada|registada|documentada)\b/;
+const UNKNOWN_TIME_SENTENCE = new RegExp(String.raw`^\(?${UNKNOWN_EVENT_TIME.source}\)?\.?$`);
+
+/** A standalone time qualifier belongs to the preceding test on the same line. */
+function testSentenceRanges(text: string, start: number, end: number): [number, number][] {
+  const grouped: [number, number][] = [];
+  for (const range of sentenceRanges(text, start, end)) {
+    const previous = grouped.at(-1);
+    if (previous && UNKNOWN_TIME_SENTENCE.test(fold(text.slice(...range)))) previous[1] = range[1];
+    else grouped.push(range);
+  }
+  return grouped;
+}
+
 function classifyLine(text: string): { section: Section; guessed: true } | null {
   const folded = fold(text);
   const correction = parseCorrection(text);
   if (correction) return { section: correction.kind === 'allergy' ? 'allergies' : 'meds', guessed: true };
   if (parseVitals(folded, NO_CTX).length >= 2) return { section: 'vitals', guessed: true };
-  if (/^(ecg|ekg|electrocardiograma)\b/.test(folded)) return { section: 'ecg', guessed: true };
+  if (ECG_NARRATIVE.test(folded)) return { section: 'ecg', guessed: true };
   if (/^(gasometr|gsa\b|abg\b|vbg\b)/.test(folded) || parseLabs(folded, NO_CTX, true).length >= 2) return { section: 'blood_gas', guessed: true };
   if (/^(rx|radiograf|tc\b|tac\b|tomograf|resonanc|rm\b)/.test(folded)) return { section: 'radiology', guessed: true };
   if (/^(eco\b|ecograf|pocus|ecoscop)/.test(folded)) return { section: 'ultrasound', guessed: true };
   if (folded.length <= 200 && ALLERGY_CUE.test(folded)) return { section: 'allergies', guessed: true };
   if (parseLabs(folded, NO_CTX).some(fact => fact.kind === 'lab')) return { section: 'labs', guessed: true };
+  if (ADMINISTERED_IN_EPISODE.test(folded)) return { section: 'treatments_given', guessed: true };
+  if (HISTORY_NARRATIVE.test(folded)) return { section: 'pmh', guessed: true };
+  if (SURGERY_NARRATIVE.test(folded)) return { section: 'pmh_surgical', guessed: true };
+  if (NOW_NARRATIVE.test(folded)) return { section: 'hpi', guessed: true };
   const med = parseMed(text, 'unassigned');
   if (med && med.status !== 'unclear') {
     const section: Section = med.status === 'administered' ? 'treatments_given' : med.status === 'prescribed' ? 'plan' : 'meds';
@@ -595,18 +644,30 @@ function inlineSegments(text: string, from: number, to: number): [number, number
   return bounds.slice(0, -1).map((a, i) => [from + a, from + (bounds[i + 1] ?? slice.length)] as [number, number]);
 }
 
-type Raw = { section: Section; guessed: boolean; start: number; end: number; ctx: Ctx; /** The entry's own date: dates written inside its text do not replace it. */ fixedDate?: string };
+type Raw = { section: Section; guessed: boolean; start: number; end: number; ctx: Ctx; medicationNegated?: boolean; /** The entry's own date: dates written inside its text do not replace it. */ fixedDate?: string };
 /** "[2026-05-02] Urgencia: pneumonia …": a dated history entry with its own date and type label. */
 const DATED_ENTRY = /^\s*\[?(\d{4}-\d{2}-\d{2})\]?\s*[-–:]?\s*([\p{L}][\p{L} ]{2,25}?)\s*:\s*(\S.*)$/u;
-function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string | null): { raws: Raw[]; excluded: number } {
+const PLAN_MEDICATION_ACTION = '(?:administrar|iniciar|pautar|prescr(?:ibir|ever)|indicar|dar|tomar|usar|reintrodu(?:cir|zir)|continuar)';
+const PLAN_PROHIBITION_HEADING = new RegExp(String.raw`^(?:no|nao)\s+${PLAN_MEDICATION_ACTION}$`);
+const PLAN_AFFIRMATIVE_ACTION = new RegExp(String.raw`^${PLAN_MEDICATION_ACTION}\b`);
+const PLAN_LIST_PREFIX = /^([ \t]*)((?:[-•*·>]|\d+[.)])\s+)?/u;
+
+function startsAffirmativePlanAction(text: string): boolean {
+  const folded = fold(text);
+  return CUE_PREFIX.test(folded) || PLAN_AFFIRMATIVE_ACTION.test(folded);
+}
+
+function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string | null, effectivePlanStart?: number): { raws: Raw[]; excluded: number } {
   const raws: Raw[] = []; let excluded = 0;
   let section: Section = 'unassigned'; let guessed = false;
   let ctx: Ctx = { date: doc.docDate, time: doc.docTime ?? null };
   const defaultSection: Section | null = docType === 'ecg' || docType === 'ultrasound' || docType === 'radiology' ? docType : null;
   const text = doc.text;
+  let planProhibition: { listIndent: number | null } | null = null;
+  const addRaw = (raw: Raw) => raws.push(planProhibition ? { ...raw, medicationNegated: true } : raw);
   let paragraph: { start: number; end: number; ctx: Ctx } | null = null;
   const flushParagraph = () => {
-    if (paragraph) raws.push({ section, guessed, start: paragraph.start, end: paragraph.end, ctx: paragraph.ctx });
+    if (paragraph) addRaw({ section, guessed, start: paragraph.start, end: paragraph.end, ctx: paragraph.ctx });
     paragraph = null;
   };
   const push = (start: number, end: number, sectionNow: Section, guessedNow: boolean) => {
@@ -614,8 +675,14 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
       flushParagraph();
       const medLike = sectionNow === 'meds' || sectionNow === 'treatments_given' || sectionNow === 'plan';
       const bySentence = medLike || sectionNow === 'allergies' || sectionNow === 'diagnoses';
-      for (const [sa, sb] of bySentence ? sentenceRanges(text, start, end) : [[start, end] as [number, number]]) {
+      const ranges = sectionNow === 'other_tests' ? testSentenceRanges(text, start, end)
+        : bySentence ? sentenceRanges(text, start, end) : [[start, end] as [number, number]];
+      for (const [sa, sb] of ranges) {
         const slice = text.slice(sa, sb);
+        if (sectionNow === 'other_tests' && ECG_NARRATIVE.test(fold(slice))) {
+          addRaw({ section: 'ecg', guessed: true, start: sa, end: sb, ctx });
+          continue;
+        }
         const abs = (pieces: [number, number][]) => pieces.map(([a, b]) => [sa + a, sa + b] as [number, number]);
         const semicolons = abs(splitOutside(slice, /;/));
         const commas = abs(splitOutside(slice, /[;,]/));
@@ -629,12 +696,12 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
           const unknownLead = /^\s*([\p{L}][\p{L}./ ]{0,24}?)\s*[:：]\s*\S/u.exec(text.slice(range[0], range[1]));
           if (!guessedNow && sa > start && unknownLead && !FACT_LABELS.has(fold(unknownLead[1] ?? '')) && (unknownLead[1] ?? '').trim().split(/\s+/).length <= 3) {
             const found = classifyLine(text.slice(range[0], range[1]));
-            raws.push({ section: found ? found.section : 'unassigned', guessed: Boolean(found), start: range[0], end: range[1], ctx });
+            addRaw({ section: found ? found.section : 'unassigned', guessed: Boolean(found), start: range[0], end: range[1], ctx });
             continue;
           }
           // A piece inferred as an allergy only because its sentence mentions one stays unclassified unless it is itself about allergy.
           const own = sectionNow === 'allergies' && guessedNow && !ALLERGY_CUE.test(foldPos(text.slice(range[0], range[1]))) && !parseCorrection(text.slice(range[0], range[1]));
-          raws.push({ section: own ? 'unassigned' : sectionNow, guessed: own ? false : guessedNow, start: range[0], end: range[1], ctx });
+          addRaw({ section: own ? 'unassigned' : sectionNow, guessed: own ? false : guessedNow, start: range[0], end: range[1], ctx });
         }
       }
       return;
@@ -647,26 +714,61 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
   const handle = (from: number, to: number) => {
     const lineText = text.slice(from, to);
     if (!lineText.trim()) { flushParagraph(); return; }
+    const inEffectivePlan = effectivePlanStart !== undefined && from >= effectivePlanStart;
     const heading = detectHeading(lineText);
     if (heading) {
-      flushParagraph(); section = heading.section; guessed = false;
+      flushParagraph(); planProhibition = null;
+      // Reassessment is a subsection within an explicitly supplied plan.
+      section = inEffectivePlan && heading.section === 'evolution' ? 'plan' : heading.section;
+      guessed = false;
       const labelTime = /\b([01]?\d|2[0-3]):([0-5]\d)\b/.exec(lineText.slice(0, heading.restOffset));
       if (labelTime) ctx = { date: ctx.date, time: `${String(labelTime[1]).padStart(2, '0')}:${labelTime[2]}` };
       if (docType === 'discharge' && section === 'plan' && /^\W*(?:tratamiento|tratamento)\b/i.test(fold(lineText))) section = 'meds';
       if (heading.rest.trim()) push(from + heading.restOffset, to, section, false);
       return;
     }
+    const unknown = /^\s*(?:[-•*]\s*)?([\p{L}][\p{L}./ ]{0,24}?)\s*[:：]\s*([^\s\d<>].*)?$/u.exec(lineText);
+    const label = unknown?.[1]?.trim();
+    const unknownHeading = label && !FACT_LABELS.has(fold(label)) && label.split(/\s+/).length <= 3;
+    let partOfProhibitedList = false;
+    if (planProhibition) {
+      const prefix = PLAN_LIST_PREFIX.exec(lineText);
+      const indent = prefix?.[1]?.length ?? 0;
+      if (prefix?.[2]) planProhibition.listIndent ??= indent;
+      partOfProhibitedList = Boolean(prefix?.[2]) || (planProhibition.listIndent !== null && indent > planProhibition.listIndent);
+      // Plain entries can follow an unbulleted prohibition until an independent medication action begins.
+      if (!partOfProhibitedList && (planProhibition.listIndent !== null || startsAffirmativePlanAction(lineText))) {
+        flushParagraph(); planProhibition = null;
+      }
+    }
+    // Explicit prohibition headings scope their own entries. Documentary negations do not open a list.
+    if (inEffectivePlan && unknownHeading && !partOfProhibitedList) {
+      flushParagraph();
+      planProhibition = PLAN_PROHIBITION_HEADING.test(fold(label)) ? { listIndent: null } : null;
+    }
+    if (planProhibition) {
+      const fragments = sentenceRanges(text, from, to).flatMap(([start, end]) =>
+        splitOutside(text.slice(start, end), /;/).map(([a, b]) => [start + a, start + b] as const));
+      const affirmative = fragments.slice(1).find(([start, end]) => startsAffirmativePlanAction(text.slice(start, end)));
+      if (affirmative) {
+        handle(from, affirmative[0]);
+        flushParagraph(); planProhibition = null;
+        handle(affirmative[0], to);
+        return;
+      }
+    }
     if (section === 'unassigned' && defaultSection) { section = defaultSection; guessed = true; }
     if (section === 'unassigned') {
       for (const [a, b] of sentenceRanges(text, from, to)) {
-        const found = classifyLine(text.slice(a, b));
-        push(a, b, found ? found.section : 'unassigned', found ? true : false);
+        for (const [start, end] of splitOutside(text.slice(a, b), /;/)) {
+          const found = classifyLine(text.slice(a + start, a + end));
+          push(a + start, a + end, found?.section ?? 'unassigned', Boolean(found));
+        }
       }
       return;
     }
     // An unrecognised "Label: text" starts its own block instead of being absorbed into the previous section.
-    const unknown = /^\s*(?:[-•*]\s*)?([\p{L}][\p{L}./ ]{0,24}?)\s*[:：]\s*([^\s\d<>].*)$/u.exec(lineText);
-    if (unknown && !['ecg', 'ultrasound', 'radiology'].includes(section) && !FACT_LABELS.has(fold(unknown[1] ?? '')) && (unknown[1] ?? '').trim().split(/\s+/).length <= 3) {
+    if (unknown?.[2] && unknownHeading && !['ecg', 'ultrasound', 'radiology'].includes(section)) {
       flushParagraph(); section = 'unassigned'; guessed = false;
       const found = classifyLine(lineText);
       push(from, to, found ? found.section : 'unassigned', found ? true : false);
@@ -677,7 +779,10 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
     push(from, to, section, guessed);
   };
   for (const line of linesOf(text)) {
-    if (!line.text.trim()) { flushParagraph(); continue; }
+    if (line.start === effectivePlanStart) {
+      flushParagraph(); section = 'plan'; guessed = false;
+    }
+    if (!line.text.trim()) { flushParagraph(); planProhibition = null; continue; }
     let from = line.start;
     const header = identityHeader(line.text);
     if (header) {
@@ -686,6 +791,11 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
       if (header.section) { section = header.section; guessed = false; }
       if (header.contentStart >= line.text.length) continue;
       from = line.start + header.contentStart;
+    } else if (PRINT_DATE_LABEL.test(fold(line.text))) {
+      flushParagraph();
+      const range = trimRange(text, line.start, line.end);
+      if (range) addRaw({ section: 'unassigned', guessed: false, start: range[0], end: range[1], ctx: NO_CTX });
+      continue;
     } else if (/^\s*(?:fecha|data|date)[^:：]{0,25}[:：]\s*[\d/.\-\s:hH]+$/iu.test(line.text)) {
       flushParagraph();
       const found = findDateTime(line.text);
@@ -699,7 +809,7 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
       const surgical = /\b(cirurgia|cirugia|surgery|intervencao|intervencion)\b/.test(fold(dated[2] ?? ''));
       const recent = reference !== null && Math.abs(Date.parse(reference) - Date.parse(entryDate)) <= 7 * 86400000;
       const range = trimRange(text, line.end - (dated[3]?.length ?? 0), line.end);
-      if (range) raws.push({ section: surgical ? 'pmh_surgical' : recent ? 'hpi' : 'pmh', guessed: true, start: range[0], end: range[1], ctx: { date: entryDate, time: null }, fixedDate: entryDate });
+      if (range) addRaw({ section: surgical ? 'pmh_surgical' : recent ? 'hpi' : 'pmh', guessed: true, start: range[0], end: range[1], ctx: { date: entryDate, time: null }, fixedDate: entryDate });
       continue;
     }
     for (const [a, b] of inlineSegments(text, from, line.end)) handle(a, b);
@@ -721,7 +831,12 @@ const dateTimeKey = (date: string | null | undefined, time: string | null | unde
 const COLLECTION_TIME = new RegExp(`${COLLECTION_TOKEN}\\s+(?:${DATE_TOKEN}\\s+)?(\\d{1,2}:\\d{2})`);
 const doubtful = (text: string) => /\[[^\]]*(?:dudos|ilegible|ilegivel|illegible|manuscrit)[^\]]*\]|\bilegible\b|\bilegivel\b/.test(fold(text));
 
-export function integrate(state: IntegrationState): IntegratedNote {
+type IntegrationOptions = {
+  /** The already selected plan field starts here, at the beginning of a source line. */
+  effectivePlan?: { docId: string; start: number };
+};
+
+export function integrate(state: IntegrationState, options: IntegrationOptions = {}): IntegratedNote {
   const flagsMap = new Map<string, Flag>();
   const addFlag = (code: FlagCode, severity: Flag['severity'], itemKeys: string[], docIds: string[], params: Record<string, string> = {}) => {
     const id = flagId(code, [...itemKeys, ...docIds, ...Object.values(params)]);
@@ -767,7 +882,8 @@ export function integrate(state: IntegrationState): IntegratedNote {
       addFlag('unsupported_language', supportOf(language) === 'unsupported' ? 'alert' : 'info', [], [doc.id], { language, status: supportOf(language) });
     }
     if (doubtful(doc.text)) addFlag('doubtful_text', 'warn', [], [doc.id], { name: doc.name });
-    const { raws, excluded } = extractRaw(doc, docType, referenceDate);
+    const effectivePlanStart = options.effectivePlan?.docId === doc.id ? options.effectivePlan.start : undefined;
+    const { raws, excluded } = extractRaw(doc, docType, referenceDate, effectivePlanStart);
     if (excluded) addFlag('identifier_excluded', 'warn', [], [doc.id], { name: doc.name, count: String(excluded) });
     const collect = COLLECTION_TIME.exec(fold(doc.text));
     const seen = new Map<string, number>();
@@ -775,18 +891,24 @@ export function integrate(state: IntegrationState): IntegratedNote {
     for (const raw of raws) {
       const text = doc.text.slice(raw.start, raw.end);
       const folded = fold(text);
-      const own = raw.fixedDate ? { date: raw.fixedDate, time: null } : ownDateTime(text);
+      const own = raw.fixedDate ? { date: raw.fixedDate, time: null }
+        : raw.section === 'ecg' && DATED_PRIOR_ECG.test(folded) ? findDateTime(text)
+        : ownDateTime(text);
       const date = own?.date ?? raw.ctx.date ?? doc.docDate;
-      const time = own ? own.time : raw.ctx.time ?? doc.docTime ?? null;
-      const factCtx: Ctx = { date, time: own ? time : (collect?.[2] ?? time), lang: (language ?? 'es').split('-')[0] ?? 'es' };
-      const correction = parseCorrection(text);
+      const unknownTime = UNKNOWN_EVENT_TIME.test(folded);
+      const time = own ? own.time : unknownTime ? null : raw.ctx.time ?? doc.docTime ?? null;
+      const factCtx: Ctx = { date, time: own || unknownTime ? time : collect?.[2] ?? time, lang: (language ?? 'es').split('-')[0] ?? 'es' };
+      const negated = startsNegated(text);
+      const medicationNegated = raw.medicationNegated || (effectivePlanStart !== undefined && raw.start >= effectivePlanStart && negated);
+      const parsedCorrection = parseCorrection(text);
+      const correction = medicationNegated && parsedCorrection?.kind === 'med_dose' ? null : parsedCorrection;
       let section = raw.section;
       if (correction) section = correction.kind === 'allergy' ? 'allergies' : 'meds';
       const facts = section === 'vitals' || section === 'labs' || section === 'blood_gas' || section === 'unassigned' || section === 'other_tests' || section === 'ecg' || section === 'ultrasound'
         ? [...parseVitals(folded, { ...factCtx, time }), ...parseLabs(folded, factCtx)] : [];
-      const negation = detectNegations(text);
+      const negation = detectNegations(folded);
       const key = itemKeyOf(doc.id, section, text, seen);
-      const dupKey = `${section}|${doc.scope}|${norm(text)}`;
+      const dupKey = `${section}|${doc.scope}|${norm(text)}${medicationNegated ? '|medication-negated' : ''}`;
       const marked = /\bduplicad\w*|\bduplicate\b|registro duplicado/.test(folded);
       if (marked) {
         const core = norm(text).replace(/\(?\s*(?:duplicad\w*|registro duplicado|duplicate\w*)[^)]*\)?/g, '').replace(/[.\s]+$/, '');
@@ -798,14 +920,14 @@ export function integrate(state: IntegrationState): IntegratedNote {
       // A dose without its own drug name ("pauta actual 1 mg", "refiere tomar 2 mg") belongs to the drug named just before it.
       const bare = previous && /^[\p{L}][\p{L}\-/]{3,40}(?:\s+[\p{L}][\p{L}\-/]{2,20})?[\s.]*$/u.test(previous.text.trim()) ? previous.text.trim().replace(/[\s.]+$/, '') : null;
       const inherit: { written: string; key: string } | null = previous?.med ? { written: previous.med.drug, key: previous.med.key } : bare ? { written: bare, key: drugKey(bare) } : null;
-      let med: MedInfo | null = ['meds', 'treatments_given', 'plan', 'unassigned'].includes(section) ? parseMed(text, section, inherit) : null;
+      let med: MedInfo | null = !medicationNegated && ['meds', 'treatments_given', 'plan', 'unassigned'].includes(section) ? parseMed(text, section, inherit) : null;
       let allergy = section === 'allergies' ? parseAllergy(text) : null;
       if (correction?.kind === 'allergy') allergy = { name: correction.to, key: drugKey(correction.to), polarity: 'allergic', reaction: correction.reaction };
       if (correction?.kind === 'med_dose') med = { drug: correction.subject, key: drugKey(correction.subject), dose: correction.to, freq: FREQ_RE.exec(folded)?.[1] ?? null, route: null, status: 'habitual', action: true };
-      previous = { text, med };
+      previous = medicationNegated ? null : { text, med };
       const item: Item = {
         key, section, docId: doc.id, scope: doc.scope, start: raw.start, end: raw.end, raw: text, text, edited: false, manual: false,
-        guessed: raw.guessed, negated: startsNegated(text), negations: negation.terms, date, time, superseded: null,
+        guessed: raw.guessed, negated, negations: negation.terms, date, time, superseded: null,
         corrects: correction, resolved: resolvedOf(text), facts, med, allergy, sources: [{ docId: doc.id, start: raw.start, end: raw.end }],
       };
       dedupe.set(dupKey, item); items.push(item);
@@ -985,12 +1107,16 @@ export function integrate(state: IntegrationState): IntegratedNote {
 
   // Possible contradiction between a negation and an affirmation of the same term in the current episode.
   const currentItems = visible.filter(item => item.scope === 'current' && !['allergies', 'meds', 'unassigned'].includes(item.section));
+  const comparisons = currentItems.map(item => {
+    const folded = fold(item.text);
+    return { item, folded, spans: detectNegations(folded).spans };
+  });
   for (const negItem of currentItems) for (const term of negItem.negations) {
-    if (term.length < 5 || TERM_STOP.has(term)) continue;
-    for (const other of currentItems) {
+    const finding = term.replace(NEGATED_SIGNS, '');
+    if (finding.length < 5 || TERM_STOP.has(finding)) continue;
+    for (const { item: other, folded, spans } of comparisons) {
       if (other.key === negItem.key) continue;
-      const stripped = detectNegations(other.text).spans.reduceRight((acc, [a, b]) => `${acc.slice(0, a)} ${acc.slice(b)}`, fold(other.text));
-      if (stripped.includes(term)) addFlag('negation_contradiction', 'warn', [negItem.key, other.key], [...new Set([negItem.docId, other.docId])], { term });
+      if (possiblyAffirms(folded, spans, finding)) addFlag('negation_contradiction', 'warn', [negItem.key, other.key], [...new Set([negItem.docId, other.docId])], { term });
     }
   }
 

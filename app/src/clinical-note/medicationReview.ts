@@ -20,11 +20,13 @@ function mentionsDrug(text: string, key: string): boolean {
 }
 
 export function reviewNoteMedication(fields: { allergies: string; meds: string; plan: string }): MedicationFinding[] {
-  const parts = [['Alergias', fields.allergies], ['Tratamiento habitual', fields.meds], ['Plan', fields.plan]]
+  const history = [['Alergias', fields.allergies], ['Tratamiento habitual', fields.meds]]
     .filter(([, body]) => (body ?? '').trim()).map(([head, body]) => `${head}:\n${(body ?? '').trim()}`);
-  if (!fields.meds.trim() || parts.length === 0) return [];
-  const text = parts.join('\n');
-  const note = integrate(upsertDoc(emptyState(), makeDoc({ id: 'note-fields', name: 'note', kind: 'paste', text, scope: 'current' })));
+  const plan = fields.plan.trim();
+  if (!fields.meds.trim() && !plan) return [];
+  const planPrefix = history.length ? `${history.join('\n')}\n` : '';
+  const doc = makeDoc({ id: 'note-fields', name: 'note', kind: 'paste', text: plan ? planPrefix + plan : history.join('\n'), scope: 'current' });
+  const note = integrate(upsertDoc(emptyState(), doc), { effectivePlan: plan ? { docId: doc.id, start: planPrefix.length } : undefined });
   const itemDrug = (key: string) => note.items.find(item => item.key === key)?.med?.drug ?? '';
   const findings: MedicationFinding[] = [];
   const seen = new Set<string>();
@@ -37,11 +39,11 @@ export function reviewNoteMedication(fields: { allergies: string; meds: string; 
     push({ code: flag.code as MedicationFindingCode, severity: flag.severity, drug: flag.params.drug ?? '', allergen: flag.params.allergen ?? '' });
   }
   // The caller already selects the effective plan. Embedded headings must not hide its text.
-  const planText = foldPos(fields.plan);
+  const planText = foldPos(plan);
   const habitual = note.items.filter(item => item.section === 'meds' && item.med?.status === 'habitual' && item.med.key);
   for (const item of habitual) {
     const key = item.med?.key ?? '';
-    if (!mentionsDrug(planText, key) && fields.plan.trim()) push({ code: 'habitual_not_in_plan', severity: 'info', drug: item.med?.drug || itemDrug(item.key) || key, allergen: '' });
+    if (plan && !mentionsDrug(planText, key)) push({ code: 'habitual_not_in_plan', severity: 'info', drug: item.med?.drug || itemDrug(item.key) || key, allergen: '' });
   }
   const order = { alert: 0, warn: 1, info: 2 } as const;
   return findings.sort((a, b) => order[a.severity] - order[b.severity]);

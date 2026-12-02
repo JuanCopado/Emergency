@@ -508,5 +508,12 @@
   "«{{drug}}»: la nota no permite fijar el estado actual. Decida usted.": "“{{drug}}”: the note does not allow the current status to be set. You decide.",
   "«{{drug}}» figura como habitual y como suspendido. Confirme el estado actual.": "“{{drug}}” is listed as usual and as suspended. Confirm the current status.",
   "«{{drug}}» figura en la medicación habitual; no se ha encontrado una mención en el plan.": "“{{drug}}” is listed as usual medication; no mention was found in the plan.",
-  "Lectura de su propio texto; no modifica la nota ni sustituye su juicio clínico.": "Reading of your own text; it does not change the note or replace your clinical judgement."
+  "Lectura de su propio texto; no modifica la nota ni sustituye su juicio clínico.": "Reading of your own text; it does not change the note or replace your clinical judgement.",
+  "Se compara con el plan de texto libre.": "Compared with the free-text plan.",
+  "Se compara con la pauta estructurada pendiente de revisión.": "Compared with the structured plan awaiting review.",
+  "Se compara con la pauta estructurada revisada.": "Compared with the reviewed structured plan.",
+  "Se compara con una pauta estructurada desactualizada.": "Compared with an outdated structured plan.",
+  "Alerta.": "Alert.",
+  "Advertencia.": "Warning.",
+  "Información.": "Information."
 }

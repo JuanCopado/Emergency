@@ -41,7 +41,7 @@ export const HEADING_ALIASES: Record<Exclude<Section, 'unassigned'>, string[]> =
     'baseline status', 'situacao funcional'],
   allergies: ['alergias', 'alergia', 'alergias medicamentosas', 'alergias conocidas', 'alergias medicamentosas conocidas', 'allergies', 'ram',
     'reacciones adversas', 'reacciones adversas medicamentosas'],
-  meds: ['medicacion activa', 'medicacao activa', 'medicacao ativa', 'tratamiento al alta', 'tratamento ao alta', 'terapeutica ao alta', 'terapeutica de alta', 'lista de medicacao', 'lista de medicacion', 'tratamiento habitual', 'tto habitual', 'medicacion habitual', 'medicacion', 'medicacion domiciliaria', 'tratamiento domiciliario', 'tratamiento actual',
+  meds: ['medicacion activa', 'medicacao activa', 'medicacao ativa', 'tratamiento al alta', 'tratamento ao alta', 'terapeutica ao alta', 'terapeutica de alta', 'lista de medicacao', 'lista de medicacion', 'tratamiento habitual', 'tto habitual', 'medicacion habitual', 'medicacion habitual domiciliaria', 'medicacion', 'medicacion domiciliaria', 'tratamiento domiciliario', 'tratamiento actual',
     'home medications', 'medications', 'medicacao habitual', 'terapeutica habitual', 'medicacao'],
   hpi: ['observacao medica', 'observacion medica', 'enfermedad actual', 'historia de la enfermedad actual', 'historia actual', 'anamnesis', 'hea', 'hda', 'hpi', 'history of present illness',
     'ea', 'historia da doenca atual', 'doenca atual', 'doenca actual', 'episodio actual', 'presenting complaint'],
@@ -65,7 +65,7 @@ export const HEADING_ALIASES: Record<Exclude<Section, 'unassigned'>, string[]> =
     'progress', 'evolucao'],
   assessment: ['valoracion', 'valoracion medica', 'valoracion clinica', 'impresion', 'comentario', 'comentarios', 'discusion', 'assessment',
     'impression', 'avaliacao', 'resumen'],
-  plan: ['plan', 'plan terapeutico', 'plan de tratamiento', 'tratamiento', 'conducta', 'destino', 'plan y destino', 'disposicion', 'disposition',
+  plan: ['plan', 'plan terapeutico', 'plan de tratamiento', 'tratamiento', 'conducta', 'destino', 'plan y destino', 'disposicion', 'disposition', 'al alta',
     'plano', 'plano terapeutico', 'recomendaciones', 'treatment plan', 'treatment', 'tratamento'],
 };
 

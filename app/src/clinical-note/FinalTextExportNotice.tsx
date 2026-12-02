@@ -19,7 +19,8 @@ export default function FinalTextExportNotice({ current, finalCurrent, structure
   const plan = finalCurrent
     ? planFinalReplace(finalText, finalCurrent, copy.labels, { planLocked: structuredPlanActive })
     : planFinalReplace(finalText, current, copy.labels, { planLocked: structuredPlanActive });
-  const hasPending = Boolean(plan.changed.length || plan.ignoredFields.length || plan.emptyFields.length || plan.blockedFields.length);
+  const planTransferPending = structuredPlanTransferState === 'pending' || plan.blockedFields.length > 0;
+  const hasPending = Boolean(plan.changed.length || plan.ignoredFields.length || plan.emptyFields.length || planTransferPending);
   const hasPlanTransfer = structuredPlanTransferState === 'review_required' || structuredPlanTransferState === 'reviewed';
   if (!hasPending && !hasPlanTransfer) return null;
 
@@ -33,14 +34,14 @@ export default function FinalTextExportNotice({ current, finalCurrent, structure
         {plan.changed.length > 0 && <p>{describe(copy.finalPendingWarning, plan.changed)}</p>}
         {plan.ignoredFields.length > 0 && <p>{describe(copy.finalIgnoredWarning, plan.ignoredFields)}</p>}
         {plan.emptyFields.length > 0 && <p>{describe(copy.finalEmptyWarning, plan.emptyFields)}</p>}
-        {plan.blockedFields.length > 0 && <p>{copy.planTransferPending}</p>}
+        {planTransferPending && <p>{copy.planTransferPending}</p>}
         {hasPlanTransfer && <p>{structuredPlanTransferState === 'reviewed' ? copy.planTransferReviewed : copy.planTransferApplied}</p>}
         <p className="text-muted">{copy.finalReviewHint}</p>
       </div>
       <button type="button" className="btn-ghost mt-3 min-h-11" onClick={onReview} data-testid="final-text-export-review">
         {copy.finalGoReview}
       </button>
-      {(plan.blockedFields.length > 0 || structuredPlanTransferState === 'review_required') && onReviewStructuredPlan && <button type="button" className="btn-ghost ms-2 mt-3 min-h-11" onClick={onReviewStructuredPlan} data-testid="final-text-export-plan">{copy.finalGoPlan}</button>}
+      {(planTransferPending || structuredPlanTransferState === 'review_required') && onReviewStructuredPlan && <button type="button" className="btn-ghost ms-2 mt-3 min-h-11" onClick={onReviewStructuredPlan} data-testid="final-text-export-plan">{copy.finalGoPlan}</button>}
     </aside>
   );
 }

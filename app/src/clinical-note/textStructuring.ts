@@ -52,8 +52,8 @@ const ALIASES: Record<Exclude<SectionField, 'unassigned'>, string[]> = {
     'problemas', 'lista de problemas', 'assessment', 'impression', 'diagnosis', 'problem list', 'avaliacao',
     'impressao diagnostica'],
   plan: ['plan', 'plan terapeutico', 'tratamiento', 'plan de tratamiento', 'treatment', 'treatment plan',
-    'tratamento', 'plano', 'plano terapeutico', 'conducta'],
-  evolution: ['evolucion', 'evolucion clinica', 'course', 'clinical course', 'hospital course', 'evolucao', 'progress'],
+    'tratamento', 'plano', 'plano terapeutico', 'conducta', '计划'],
+  evolution: ['evolucion', 'evolucion clinica', 'course', 'clinical course', 'hospital course', 'evolucao', 'progress', '病程'],
 };
 
 /** Case- and accent-insensitive comparison key. Used for matching only. */
@@ -182,11 +182,17 @@ export type FinalReplacePlan<K extends FinalNoteField = NoteField> = {
   ignoredFields: SectionField[];
   /** Explicitly empty headings whose existing note content is preserved. */
   emptyFields: K[];
-  /** An active structured plan requires an explicit choice of therapeutic section. */
+  /** Plan and course require an explicit destination while a structured plan is active. */
   blockedFields: K[];
 };
 
 export type FinalReplaceUndo<K extends FinalNoteField = NoteField> = Partial<Record<K, { before: string; applied: string }>>;
+
+export type WorkspaceUndo = { action: 'proposal' | 'final'; fields: FinalReplaceUndo<FinalNoteField> };
+
+export function snapshotWorkspaceFields(before: Partial<FinalNoteValues>, applied: Partial<FinalNoteValues>, changed: readonly FinalNoteField[]): WorkspaceUndo['fields'] {
+  return Object.fromEntries(changed.map(field => [field, { before: before[field] ?? '', applied: applied[field] ?? '' }]));
+}
 
 /** Undo only our own replacement. Later edits, including an intentional deletion, take precedence. */
 export function planFinalUndo<K extends FinalNoteField>(snapshot: FinalReplaceUndo<K>, current: Record<K, string>) {
@@ -214,14 +220,13 @@ export function planFinalReplace<K extends FinalNoteField>(
   labels?: Partial<Record<SectionField, string>>,
   options: { planLocked?: boolean } = {},
 ): FinalReplacePlan<K> {
-  const text = labels ? canonicalizeHeadings(finalText, labels) : finalText;
   const grouped = new Map<K, string[]>();
   const ignoredFields = new Set<SectionField>();
   const emptyHeadings = new Set<K>();
   const blockedFields: K[] = [];
   const hasDestination = (field: SectionField): field is K => field !== 'unassigned' && Object.hasOwn(current, field);
   let ignored = 0;
-  for (const section of structureText(text)) {
+  for (const section of structureFinalText(finalText, labels)) {
     const body = section.body.trim();
     if (!body) {
       if (section.heading && hasDestination(section.field) && (current[section.field].trim() || (section.field === 'plan' && options.planLocked))) emptyHeadings.add(section.field);
@@ -234,10 +239,14 @@ export function planFinalReplace<K extends FinalNoteField>(
   const changed: K[] = [];
   for (const [field, parts] of grouped) {
     const value = parts.join('\n');
-    if (field === 'plan' && options.planLocked && value !== current[field]) { blockedFields.push(field); continue; }
+    if ((field === 'plan' || field === 'evolution') && options.planLocked && value !== current[field]) { blockedFields.push(field); continue; }
     if (value !== current[field]) { next[field] = value; changed.push(field); }
   }
   return { next, changed, ignored, ignoredFields: [...ignoredFields], emptyFields: [...emptyHeadings].filter(field => !grouped.has(field)), blockedFields };
+}
+
+export function structureFinalText(text: string, labels?: Partial<Record<SectionField, string>>): WorkspaceSection[] {
+  return structureText(labels ? canonicalizeHeadings(text, labels) : text);
 }
 
 const CANONICAL_HEADING: Partial<Record<SectionField, string>> = {

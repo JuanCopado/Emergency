@@ -66,6 +66,102 @@ function reviewForExport() {
 }
 
 describe('Exact therapeutic plan review', () => {
+  it('keeps prohibitions within their own therapeutic section when reviewing medication', async () => {
+    await openPlan();
+    tab('history');
+    fireEvent.change(screen.getByLabelText(/^Alergias/), { target: { value: 'penicilina\nmetformina' } });
+    tab('plan');
+    await generate();
+    fireEvent.click(screen.getByRole('button', { name: 'Editar pauta' }));
+    change('Medicación y pauta completa', 'No administrar:\n- metformina 500 mg cada 12 h');
+    change('Monitorización', '- amoxicilina 500 mg cada 8 h');
+    const findings = screen.getByTestId('medication-review');
+    expect(findings).toHaveTextContent(/amoxicilina.*alergia a.*penicilina/i);
+    expect(findings).not.toHaveTextContent('metformina');
+  });
+
+  it('uses the note output language for transfer headings and preserves the clinician text', async () => {
+    await openPlan();
+    fireEvent.change(screen.getByTestId('note-output-language'), { target: { value: 'pt-PT' } });
+    await generate();
+    tab('text');
+    fireEvent.change(screen.getByTestId('free-text-final'), { target: { value: 'Evolución:\nMejoría parcial.\n\nPlan:\nControl sintético.' } });
+    fireEvent.click(screen.getByTestId('free-text-review-plan'));
+    expect(screen.getByTestId('final-plan-source').textContent).toBe('Evolução:\nMejoría parcial.\n\nPlano:\nControl sintético.');
+  });
+
+  it('transfers final course into the selected section with a new review and presentation-only export metadata', async () => {
+    const course = 'iniciar amoxicilina 500 mg cada 8 h';
+    await openPlan();
+    tab('history');
+    fireEvent.change(screen.getByLabelText(/^Alergias/), { target: { value: 'penicilina' } });
+    tab('text');
+    fireEvent.change(screen.getByTestId('free-text-original'), { target: { value: `Evolución: ${course}` } });
+    fireEvent.click(screen.getByTestId('free-text-structure'));
+    fireEvent.click(screen.getByTestId('free-text-apply'));
+    tab('plan');
+    await generate();
+    await validate();
+    const clinicalTimeline = [{ time_label: '', event: course, source: 'texto-libre:evolution' }];
+    expect(vi.mocked(api.validateTherapeuticPlan).mock.calls[0]![0].timeline).toEqual(clinicalTimeline);
+
+    tab('text');
+    fireEvent.change(screen.getByTestId('free-text-final'), { target: { value: `Bloque sin clasificar.\nEvolución: ${course}\nPruebas: resultado sintético\nPlan: revisión sintética` } });
+    fireEvent.click(screen.getByTestId('free-text-review-plan'));
+    const transferText = `Evolución:\n${course}\n\nPlan:\nrevisión sintética`;
+    expect(screen.getByTestId('final-plan-source').textContent).toBe(transferText);
+    expect(screen.getByTestId('final-plan-transfer-ignored')).toHaveTextContent('Pruebas complementarias');
+    fireEvent.change(screen.getByTestId('final-plan-target'), { target: { value: 'disposition' } });
+    const previous = screen.getByTestId('final-plan-current-target').textContent;
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    fireEvent.click(screen.getByTestId('final-plan-apply'));
+    expect(screen.getByTestId('final-plan-undo')).toHaveFocus();
+    expect(screen.getByTestId('medication-review')).toHaveTextContent(/amoxicilina.*alergia a.*penicilina/i);
+    expect(screen.queryByText(THERAPY_COPY.es.sourceChanged)).not.toBeInTheDocument();
+    reviewForExport();
+    expect(screen.getByRole('button', { name: 'PDF' })).toBeDisabled();
+    tab('plan');
+    await validate();
+    const reviewed = vi.mocked(api.validateTherapeuticPlan).mock.calls[1]![0];
+    expect(reviewed.timeline).toEqual(clinicalTimeline);
+    expect(reviewed.therapeutic_plan?.sections.disposition).toBe(transferText);
+    reviewForExport();
+    fireEvent.click(screen.getByRole('button', { name: 'PDF' }));
+    await waitFor(() => expect(api.downloadBlob).toHaveBeenCalledTimes(1));
+    const [displayedNote, format, document, transfer] = vi.mocked(api.exportClinicalNote).mock.calls[0]!;
+    expect([format, document]).toEqual(['pdf', 'full']);
+    expect(displayedNote.timeline).toEqual(clinicalTimeline);
+    expect(displayedNote.therapeutic_review?.validation_token).toBeTruthy();
+    expect(transfer).toEqual({ field: 'disposition', source_text: transferText, evolution: [course] });
+    fireEvent.click(screen.getByRole('button', { name: 'JSON' }));
+    await waitFor(() => expect(api.downloadBlob).toHaveBeenCalledTimes(2));
+    const [canonicalNote, jsonFormat, , jsonTransfer] = vi.mocked(api.exportClinicalNote).mock.calls[1]!;
+    expect(jsonFormat).toBe('json');
+    expect(canonicalNote.timeline).toEqual(clinicalTimeline);
+    expect(canonicalNote.therapeutic_plan?.sections.disposition).toBe(transferText);
+    expect(jsonTransfer).toBeUndefined();
+    fireEvent.click(screen.getByTestId('export-professional-pdf'));
+    await waitFor(() => expect(api.downloadBlob).toHaveBeenCalledTimes(3));
+    const [professionalNote, professionalFormat, professionalPart, professionalTransfer] = vi.mocked(api.exportClinicalNote).mock.calls[2]!;
+    expect([professionalFormat, professionalPart, professionalTransfer]).toEqual(['pdf', 'professional', transfer]);
+    expect(professionalNote.timeline).toEqual(clinicalTimeline);
+
+    tab('text');
+    fireEvent.change(screen.getByTestId('free-text-final'), { target: { value: 'Evolución: corrección posterior sintética' } });
+    expect(screen.getByTestId('free-text-use-final')).toBeDisabled();
+    expect(screen.getByTestId('free-text-review-plan')).toBeEnabled();
+    tab('export');
+    expect(screen.getByTestId('final-text-export-plan')).toBeEnabled();
+    fireEvent.click(screen.getByRole('button', { name: 'PDF' }));
+    await waitFor(() => expect(api.downloadBlob).toHaveBeenCalledTimes(4));
+    expect(vi.mocked(api.exportClinicalNote).mock.calls[3]![3]).toBeUndefined();
+    fireEvent.click(screen.getByTestId('final-text-export-plan'));
+    fireEvent.click(screen.getByTestId('final-plan-undo'));
+    expect(screen.getByLabelText('Destino y seguimiento')).toHaveValue(previous);
+    expect(screen.getByTestId('final-plan-target')).toHaveFocus();
+    expect(screen.getByRole('complementary', { name: 'Cronología clínica' })).toHaveTextContent('amoxicilina');
+  });
+
   it('reviews the effective plan, including transferred text outside the medication section', async () => {
     await openPlan();
     tab('history');

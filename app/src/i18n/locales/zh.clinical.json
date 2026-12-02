@@ -508,5 +508,12 @@
   "«{{drug}}»: la nota no permite fijar el estado actual. Decida usted.": "“{{drug}}”：笔记无法确定当前状态，请由您决定。",
   "«{{drug}}» figura como habitual y como suspendido. Confirme el estado actual.": "“{{drug}}”同时列为常用与已停用。请确认当前状态。",
   "«{{drug}}» figura en la medicación habitual; no se ha encontrado una mención en el plan.": "“{{drug}}”列于日常用药中；未在计划中找到相关提及。",
-  "Lectura de su propio texto; no modifica la nota ni sustituye su juicio clínico.": "仅对您自己文本的阅读提示；不会修改笔记，也不能替代您的临床判断。"
+  "Lectura de su propio texto; no modifica la nota ni sustituye su juicio clínico.": "仅对您自己文本的阅读提示；不会修改笔记，也不能替代您的临床判断。",
+  "Se compara con el plan de texto libre.": "正在与自由文本计划进行比较。",
+  "Se compara con la pauta estructurada pendiente de revisión.": "正在与待审核的结构化治疗计划进行比较。",
+  "Se compara con la pauta estructurada revisada.": "正在与已审核的结构化治疗计划进行比较。",
+  "Se compara con una pauta estructurada desactualizada.": "正在与已过期的结构化治疗计划进行比较。",
+  "Alerta.": "警报。",
+  "Advertencia.": "警告。",
+  "Información.": "信息。"
 }

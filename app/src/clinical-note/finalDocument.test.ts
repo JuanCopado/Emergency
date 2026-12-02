@@ -97,7 +97,33 @@ describe('explicit plan text transfer', () => {
     expect(undoPlanTransfer(transfer.receipt, otherEdit).plan?.sections).toEqual({ ...original.sections, monitoring: 'LATER MONITORING' });
   });
   it('recognises the final document label and joins Plan blocks without touching unclassified text', () => {
-    expect(getFinalPlanText('病情计划\n中文原文\nPlan: otra línea', { plan: '病情计划' })).toBe('中文原文\notra línea');
-    expect(getFinalPlanText('texto sin destino', {})).toBe('');
+    expect(getFinalPlanText('病情计划\n中文原文\nPlan: otra línea', { plan: '病情计划' }).text).toBe('中文原文\notra línea');
+    expect(getFinalPlanText('texto sin destino', {})).toEqual({ text: '', plan: '', evolution: [], ignoredFields: ['unassigned'] });
+  });
+  it('recognises Chinese workspace headings after the interface language changes', () => {
+    const text = '病程\nReevaluación literal.\n\n计划\nControl sintético.';
+    const parsed = getFinalPlanText(text, { plan: 'Plan', evolution: 'Course' }, { plan: '计划', evolution: '病程' });
+    expect(parsed.text).toBe('病程:\nReevaluación literal.\n\n计划:\nControl sintético.');
+    expect(parsed.evolution).toEqual(['Reevaluación literal.']);
+    expect(parsed.plan).toBe('Control sintético.');
+  });
+  it.each(['continuar enalapril', 'Reevaluación: completar control'])('keeps literal lines within their evolution block: %s', continuation => {
+    const source = getFinalPlanText(`Plan: observación\nEvolución: mejoría parcial\n${continuation}`, {});
+    expect(source.text).toBe(`Plan:\nobservación\n\nEvolución:\nmejoría parcial\n${continuation}`);
+    expect(source.evolution).toEqual([`mejoría parcial\n${continuation}`]);
+  });
+  it('keeps reverse and repeated order, exposes excluded blocks and restores the entire chosen section on undo', () => {
+    const source = getFinalPlanText('Texto sin destino.\nEvolución: amoxicilina literal\nPruebas: prueba independiente\nPlan: control\nEvolución: sigue estable\nPlan: revisar', {});
+    expect(source).toEqual({
+      text: 'Evolución:\namoxicilina literal\n\nPlan:\ncontrol\n\nEvolución:\nsigue estable\n\nPlan:\nrevisar',
+      plan: 'control\nrevisar', evolution: ['amoxicilina literal', 'sigue estable'], ignoredFields: ['unassigned', 'tests'],
+    });
+    const original = makePlan();
+    const transfer = createPlanTransfer(original, 'reassessment', source.text);
+    expect(transfer.plan.sections).toEqual({ ...original.sections, reassessment: source.text });
+    expect(planTransferMatches(transfer.receipt, transfer.plan, source.text)).toBe(true);
+    expect(planTransferMatches(transfer.receipt, transfer.plan, source.text.replace('sigue estable', 'cambia'))).toBe(false);
+    expect(undoPlanTransfer(transfer.receipt, transfer.plan)).toEqual({ plan: original, restored: true });
+    expect(getFinalPlanText('Course: clinical course only', {}).text).toBe('Evolución:\nclinical course only');
   });
 });

@@ -516,7 +516,7 @@ def medication_preflight(payload):
     }
 
 
-def export_note_bytes(note, fmt, document="full"):
+def export_note_bytes(note, fmt, document="full", plan_course_transfer=None):
     fmt = str(fmt or "").lower()
     if document not in ("full", "professional", "patient"):
         raise ValueError("document must be full, professional or patient")
@@ -536,9 +536,9 @@ def export_note_bytes(note, fmt, document="full"):
     with tempfile.TemporaryDirectory() as directory:
         out = Path(directory) / {"docx": "clinical-note.docx", "pdf": "clinical-note.pdf"}[fmt]
         if fmt == "docx":
-            export_docx(note, out, document)
+            export_docx(note, out, document, plan_course_transfer)
         elif fmt == "pdf":
-            export_pdf(note, out, document)
+            export_pdf(note, out, document, plan_course_transfer)
         return out.read_bytes()
 
 
@@ -655,7 +655,7 @@ def dispatch(path, payload):
     if path == "/api/clinical-note/export":
         fmt = payload.get("format")
         document = payload.get("document", "full")
-        data = export_note_bytes(payload.get("note") or {}, fmt, document)
+        data = export_note_bytes(payload.get("note") or {}, fmt, document, payload.get("plan_course_transfer"))
         ext = {"docx": "docx", "pdf": "pdf", "json": "json"}[str(fmt).lower()]
         mime = {
             "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
