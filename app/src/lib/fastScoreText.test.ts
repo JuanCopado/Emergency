@@ -66,4 +66,8 @@ describe('score detection', () => {
     expect(detectAnswerScores('adrenalina perfusión 70 kg')).toEqual([]);
     expect(detectAnswerScores('')).toEqual([]);
   });
+  it('recognises TAS as the systolic pressure written alone', () => {
+    const out = extractParams('news2', 'NEWS2 FR 24 sat 93 TAS 95 FC 118 temperatura 38,6 alerta aire ambiente');
+    expect(out.values).toMatchObject({ systolic_bp_mmHg: '95' });
+  });
 });
