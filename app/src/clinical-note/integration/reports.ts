@@ -14,6 +14,8 @@ export type ReportLabels = {
   sections: Record<Section, string>;
   groups: { history: string; episode: string; prior: string; unassigned: string };
   notDocumented: string;
+  /** Used instead of `notDocumented` when text exists that could not be classified (absence is then NOT claimed). */
+  notClassified?: string;
 };
 
 const TESTS: Section[] = ['labs', 'blood_gas', 'ecg', 'radiology', 'ultrasound', 'other_tests'];
@@ -69,7 +71,9 @@ export function buildReport(kind: ReportKind, note: IntegratedNote, labels: Repo
 
   const present = new Set(note.items.filter(item => item.text.trim()).map(item => item.section));
   const missing = EXPECTED[kind].filter(section => !present.has(section));
-  if (missing.length) parts.push(`${labels.notDocumented}: ${missing.map(section => labels.sections[section]).join(', ')}`);
+  const unclassified = note.items.filter(item => item.section === 'unassigned' && item.text.trim()).length;
+  const heading = unclassified > 0 && labels.notClassified ? labels.notClassified.replace('{{count}}', String(unclassified)) : labels.notDocumented;
+  if (missing.length) parts.push(`${heading}: ${missing.map(section => labels.sections[section]).join(', ')}`);
   return { text: parts.join('\n\n'), missing, itemKeys };
 }
 

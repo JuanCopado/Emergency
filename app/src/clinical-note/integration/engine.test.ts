@@ -78,11 +78,15 @@ Plan: iniciar amoxicilina 500 mg c/8h`));
     expect(note.flags.find(flag => flag.code === 'allergy_contradiction')?.severity).toBe('alert');
   });
 
-  it('flags a prescribed drug that matches a documented allergen, with no class inference', () => {
+  it('flags a prescribed drug that matches a documented allergen; classes only through the closed owner-approved table', () => {
     const exact = integrate(stateOf('Alergias: amoxicilina\nPlan: iniciar amoxicilina 500 mg c/8h'));
     expect(exact.flags.some(flag => flag.code === 'allergy_vs_med')).toBe(true);
-    const classOnly = integrate(stateOf('Alergias: penicilina\nPlan: iniciar amoxicilina 500 mg c/8h'));
-    expect(classOnly.flags.some(flag => flag.code === 'allergy_vs_med')).toBe(false);
+    // Listed class (penicillins): escalated for review.
+    const listed = integrate(stateOf('Alergias: penicilina\nPlan: iniciar amoxicilina 500 mg c/8h'));
+    expect(listed.flags.some(flag => flag.code === 'allergy_vs_med')).toBe(true);
+    // A class that is NOT in the closed table is never inferred.
+    const unlisted = integrate(stateOf('Alergias: cefalosporinas\nPlan: iniciar cefalexina 500 mg c/8h'));
+    expect(unlisted.flags.some(flag => flag.code === 'allergy_vs_med')).toBe(false);
   });
 });
 

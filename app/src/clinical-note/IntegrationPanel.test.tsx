@@ -59,15 +59,25 @@ describe('integration panel', () => {
     expect(values.some(value => value.includes('Hb 12,1 g/dL'))).toBe(true);
   });
 
-  it('warns about a possible other-patient document and blocks applying until confirmed', async () => {
+  it('with conflicting identities nothing is added until the clinician declares the episode patient; copy, export and apply stay disabled', async () => {
     const { onApply } = setup();
     paste('Nombre: UNO SINTETICO\nVarón de 70 años\nMotivo de consulta: disnea');
     fireEvent.click(screen.getByTestId('integration-extract'));
     await upload(new File(['Nombre: DOS SINTETICO\nMujer de 30 años\nExploración: cefalea'], 'otro.txt', { type: 'text/plain' }));
     expect(screen.getByTestId('integration-blocked')).toBeTruthy();
-    expect((screen.getByTestId('integration-apply') as HTMLButtonElement).disabled).toBe(true);
-    fireEvent.click(within(screen.getByTestId('integration-blocked')).getByRole('checkbox'));
+    expect(screen.getAllByTestId('integration-quarantined')).toHaveLength(2);
+    // Nothing is shown or offered at all: no note, no report and therefore no copy, export or apply.
+    for (const id of ['integration-apply', 'integration-copy', 'integration-use-report', 'integration-note']) expect(screen.queryByTestId(id)).toBeNull();
+    // The clinician declares the first document as the episode patient: the other stays out until confirmed.
+    fireEvent.click(screen.getAllByTestId('integration-set-reference')[0] as HTMLElement);
+    expect(screen.getByTestId('integration-reference')).toBeTruthy();
+    expect(screen.getAllByTestId('integration-quarantined')).toHaveLength(1);
+    for (const id of ['integration-apply', 'integration-copy', 'integration-use-report']) expect((screen.getByTestId(id) as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.getByRole('button', { name: /JSON/i })).toHaveProperty('disabled', true);
+    expect(screen.getByTestId('integration-note').textContent).not.toMatch(/cefalea/);
+    fireEvent.click(within(screen.getByTestId('integration-quarantined')).getAllByRole('button')[0] as HTMLElement);
     expect((screen.getByTestId('integration-apply') as HTMLButtonElement).disabled).toBe(false);
+    expect(screen.getByTestId('integration-note').textContent).toMatch(/cefalea/);
     fireEvent.click(screen.getByTestId('integration-apply'));
     expect(onApply).toHaveBeenCalled();
   });

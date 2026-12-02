@@ -8,6 +8,8 @@ import type { Section } from '../terms';
 export type GoldItem = { doc: string; quote: string; section: Section };
 export type GoldFact = { doc: string; name: string; value: string; unit: string | null };
 export type Case = {
+  /** Episode patient declared by the clinician (identity anchor). */
+  referenceDocId?: string;
   id: string; description: string; docs: SourceDoc[];
   items: GoldItem[]; facts: GoldFact[];
   /** Flag codes that must be raised, and codes that must NOT be raised for this case. */
@@ -192,7 +194,7 @@ export const CASES: Case[] = [
     ],
     facts: [
       { doc: 'paste', name: 'TA', value: '105/60', unit: null }, { doc: 'paste', name: 'FC', value: '112', unit: null },
-      { doc: 'paste', name: 'FR', value: '28', unit: null }, { doc: 'paste', name: 'SpO2', value: '88', unit: null },
+      { doc: 'paste', name: 'FR', value: '28', unit: null }, { doc: 'paste', name: 'SpO2', value: '88', unit: '%' },
       { doc: 'paste', name: 'T', value: '38,5', unit: null },
       { doc: 'paste', name: 'Hb', value: '12,1', unit: 'g/dl' }, { doc: 'paste', name: 'Leucocitos', value: '15,8', unit: '10^3/µl' },
       { doc: 'paste', name: 'PCR', value: '210', unit: 'mg/l' }, { doc: 'paste', name: 'Na', value: '134', unit: 'mmol/l' },
@@ -246,10 +248,11 @@ export const CASES: Case[] = [
     id: 'F-other-patient', description: 'Documento que parece de otro paciente (sexo, edad e identificadores distintos)',
     docs: [doc('p1', 'documento A', OTHER_A), doc('p2', 'documento B', OTHER_B, 'prior')],
     items: [
-      { doc: 'p1', quote: 'crepitantes bibasales', section: 'exam' }, { doc: 'p2', quote: 'sin focalidad', section: 'exam' },
+      { doc: 'p1', quote: 'crepitantes bibasales', section: 'exam' },
     ],
     facts: [],
-    expectFlags: ['patient_mismatch', 'identifier_excluded'], forbidFlags: [],
+    // The second document is quarantined (kept OUT of the note) until the clinician confirms or removes it.
+    expectFlags: ['patient_mismatch', 'identity_quarantined', 'identifier_excluded'], forbidFlags: [], referenceDocId: 'p1',
   },
   {
     id: 'G-units-and-numbers', description: 'Unidades ausentes o inesperadas y números ambiguos: se señalan, nunca se corrigen',

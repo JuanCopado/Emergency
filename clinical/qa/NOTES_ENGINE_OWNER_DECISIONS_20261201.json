@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "recorded_on": "2026-12-01",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "decision_source": "Mensaje del médico propietario del 2026-12-01 («resuelve S02 y S10 del motor de notas 1 si 2 si»); hora exacta: No verificado.",
+  "decisions": [
+    {
+      "id": "NOTAS-DEC-01",
+      "response": "SÍ",
+      "scope": "Tabla cerrada de clases de fármacos, con fuente y estado de revisión por clase, solo para cruzar una alergia registrada con un fármaco citado en el mismo episodio. Eleva una alerta de revisión; nunca confirma, degrada ni descarta una alergia; no infiere clases fuera de la tabla.",
+      "implementation": [
+        "app/src/clinical-note/integration/drugClasses.ts"
+      ],
+      "table_status": "draft-pending-clinical-review; clase inicial: penicilinas (ATC J01C, no reverificada en línea)"
+    },
+    {
+      "id": "NOTAS-DEC-02",
+      "response": "SÍ",
+      "scope": "Equivalencias exactas de nombre: Sintrom = acenocumarol; warfarina, Coumadin y Marevan = varfarina.",
+      "implementation": [
+        "app/src/clinical-note/integration/terms.ts (DRUG_SYNONYMS)"
+      ]
+    }
+  ],
+  "not_requested_again": true
+}

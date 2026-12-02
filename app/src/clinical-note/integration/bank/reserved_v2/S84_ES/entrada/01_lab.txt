@@ -1,0 +1,5 @@
+*** DOCUMENTO SINTETICO - DATOS FICTICIOS - NO ES UN PACIENTE REAL ***
+LABORATORIO - SINT-U (NHC UU4444) - Extraccion 2026-12-01 08:00
+Troponina T hs - Extraccion 2026-12-01 08:00 (0 h): 12 ng/L
+Troponina T hs - Extraccion 2026-12-01 11:00 (3 h): 0,019 ng/mL
+Leucocitos 11.200/uL
