@@ -50,6 +50,12 @@ Son siete casos textuales resueltos y un caso parcialmente comprobado, no una va
 - Revisión independiente interna de solo lectura: cerró los casos reproducidos de negación, tiempo y presentación. Último ajuste, cuatro comprobaciones afirmativas/negativas PASS. No es el dictamen externo de Antigravity.
 - Los fallos iniciales, los cortes intermedios y la evidencia de sus correcciones se conservan. La CI se debe consultar para el SHA publicado en PR184; el verde del padre no demuestra el resultado del hijo.
 
+### Incidencia de integridad MCP al publicar
+
+En `61ef46b`, añadir una entrada de continuidad a `STATE.md` produjo `SOURCE_CHANGED` en el [workflow MCP](https://github.com/JuanCopado/Emergency/actions/runs/46922352129). La comparación de blobs mostró 26/26 huellas válidas en el padre y 25/26 en ese candidato; el merge de CI tenía los mismos archivos. Localmente, el padre pasó 22/22 pruebas y el candidato reprodujo 21 PASS más ese error. Windows fue cancelado durante la instalación y no verificó stdio.
+
+Se retira exclusivamente la nueva entrada de `STATE.md`, preservando su versión fijada; IMPLEMENTACIÓN, CHANGELOG y este resultado mantienen la continuidad. No se modifican el manifiesto de fuentes, sus pins ni el protocolo. Los archivos de aplicación y exportación permanecen idénticos a `61ef46b`, de modo que sus pruebas y capturas mantienen ese alcance. El recibo del commit corrector identifica las comprobaciones MCP ejecutadas y su CI; no se atribuye al nuevo SHA un workflow omitido por filtros de rutas. El fallo previo y su diagnóstico se incluyen en el paquete.
+
 ## Continuidad de Work y entrega entre agentes
 
 Todo intercambio se realiza en la [carpeta común oficial](https://drive.google.com/drive/folders/16bzYgGHQ3n7qSXUZlScXwdsOIvdIyMWb). El paquete de este incremento y `WORK_COORDINACION_AGENTES_20261202_v4.md` identifican candidato, modelo realmente usado, tarea, resultado, límites y manifiesto. Tamaño y SHA-256 se cotejan tras descargar. Se conservan versiones, originales y fallos; el enlace del recibo se añade a PR184. Depósito no implica recepción; recepción no implica ejecución. Se actualiza el registro de coordinación existente y no se abre otra matriz.
