@@ -198,13 +198,14 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, fina
         {identifierWarning && <p role="alert" className="mt-3 rounded-xl border border-danger p-3 text-sm font-semibold text-danger" data-testid="free-text-privacy">{copy.privacy}</p>}
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-2">
-        <div className={card}>
+      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <div className={`${card} min-w-0`}>
           <h3 className="font-bold">{copy.originalTitle}</h3>
           <label className="mt-3 block">
             <span className="label">{copy.originalLabel}</span>
             <textarea
               data-testid="free-text-original"
+              dir="auto"
               className="input mt-1 min-h-[16rem] resize-y font-mono text-sm leading-relaxed xl:min-h-[26rem]"
               value={text}
               autoComplete="off"
@@ -229,7 +230,7 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, fina
           </div>
         </div>
 
-        <div className={card}>
+        <div className={`${card} min-w-0`}>
           <h3 className="font-bold" tabIndex={-1} ref={proposalHeading}>{copy.proposalTitle}</h3>
           <p role="status" aria-live="polite" className="mt-1 text-sm text-muted" data-testid={!statusAtFinal ? 'free-text-status' : undefined}>{!statusAtFinal ? status : ''}</p>
           {!sections || sections.length === 0 ? (
@@ -239,15 +240,15 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, fina
               {sections.map(section => {
                 const edited = section.body !== section.proposed;
                 return (
-                  <article key={section.id} className="rounded-xl border border-border p-3" aria-label={labels[section.field]}>
+                  <article key={section.id} className={`min-w-0 rounded-xl border p-3 sm:p-4 ${section.field === 'unassigned' ? 'border-warn' : 'border-border'}`} aria-label={labels[section.field]}>
                     <div className="flex flex-wrap items-center gap-2">
                       <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">
                         <input type="checkbox" checked={section.include} onChange={event => update(section.id, { include: event.target.checked })} />
                         {copy.include}
                       </label>
-                      <label className="flex w-full items-center gap-2 text-sm">
-                        <span className="label !mb-0 whitespace-nowrap">{copy.destination}</span>
-                        <select className="input min-w-0 flex-1" value={section.field} onChange={event => update(section.id, { field: event.target.value as SectionField })}>
+                      <label className="grid w-full min-w-0 gap-1 text-sm sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center sm:gap-2">
+                        <span className="label !mb-0 break-words">{copy.destination}</span>
+                        <select className="input min-w-0" value={section.field} onChange={event => update(section.id, { field: event.target.value as SectionField })}>
                           {SECTION_FIELDS.map(field => <option key={field} value={field}>{labels[field]}</option>)}
                         </select>
                       </label>
@@ -255,13 +256,17 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, fina
                       {edited && <span className="chip">{copy.edited}</span>}
                       {section.applied && <span className="chip text-primary">✓</span>}
                     </div>
-                    <p className="mt-1 text-xs text-muted">{section.heading ? fill(copy.fromOriginal, { heading: section.heading.replace(/[:：]\s*$/, '') }) : copy.noHeading}</p>
                     <textarea
                       aria-label={`${copy.sectionText} · ${labels[section.field]}`}
                       className="input mt-2 min-h-24 resize-y"
+                      dir="auto"
                       value={section.body}
                       onChange={event => update(section.id, { body: event.target.value })}
                     />
+                    <details className="mt-2 rounded-lg bg-surface-2 px-3 text-sm">
+                      <summary className="min-h-11 cursor-pointer break-words py-3 font-semibold">{section.heading ? fill(copy.fromOriginal, { heading: section.heading.replace(/[:：]\s*$/, '') }) : copy.noHeading}</summary>
+                      <p className="whitespace-pre-wrap break-words pb-3 leading-relaxed" dir="auto">{section.raw}</p>
+                    </details>
                     {edited && <button type="button" className="btn-ghost mt-2 min-h-11" onClick={() => update(section.id, { body: section.proposed })}>{copy.restore}</button>}
                   </article>
                 );
@@ -290,6 +295,7 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, fina
           <span className="label">{copy.finalLabel}</span>
           <textarea
             data-testid="free-text-final"
+            dir="auto"
             className="input mt-1 min-h-[18rem] resize-y leading-relaxed"
             value={finalText}
             onChange={event => { setFinalText(event.target.value); setFinalEdited(true); copyRevision.current += 1; setStatusAtFinal(true); setStatus(''); }}
@@ -308,7 +314,7 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, fina
           {finalPlan.blockedFields.length > 0 && onReviewStructuredPlan && <button type="button" className="btn-ghost mt-2 min-h-11" onClick={onReviewStructuredPlan} data-testid="free-text-review-plan">{copy.finalGoPlan}</button>}
         </aside>}
         {planTransferCurrent && <p className="mt-3 rounded-xl border border-border p-3 text-sm" data-testid="free-text-plan-transfer-state">{structuredPlanTransferState === 'reviewed' ? copy.planTransferReviewed : copy.planTransferApplied}</p>}
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
           <button type="button" className="btn-primary min-h-11" disabled={!pendingFinal} onClick={useFinalInNote} data-testid="free-text-use-final" title={copy.applyFinalHint}>{copy.applyFinal}</button>
           {undoSnapshot && <button type="button" className="btn-ghost min-h-11" onClick={undoFinalInNote} data-testid="free-text-undo-final">{copy.undoFinal}</button>}
           <button type="button" className="btn-ghost min-h-11" onClick={() => { if (pendingFinal) { setStatusAtFinal(true); setStatus(copy.editsNotExported); } onGoExport(); }}>{copy.goExport}</button>
