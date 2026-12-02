@@ -1,5 +1,13 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Alertas terapéuticas y vigencia de FAST · 02/12/2026
+
+- Continuación aislada sobre PR184 `c8a02ae2908d25027e7884fc04d97128865c436a`. Cabeceras de alerta legibles a 360 px, títulos humanos, gravedad/estado/acción visibles, originales y códigos accesibles en detalle; traducción de seis parejas estáticas solo por coincidencia íntegra, con conservación literal de mensajes nuevos o variables. Etiquetas de pruebas y ocho procedencias del esquema, dirección mixta aislada y huella de referencia desplegable.
+- Corregidos dos defectos concretos: las alertas de una propuesta pendiente no recibían el estado obsoleto del caso; editar solo la consulta FAST no invalidaba su propuesta y podía admitir una respuesta tardía. El cuadro visible se vincula ahora a cada respuesta sin cambiar la consulta canónica de preparación directa ni la nota al editar ese cuadro.
+- 66/66 pruebas focales, sin omisiones; dos regresiones reproducidas antes y corregidas después, manteniendo el control de preparación directa. TypeScript, lint focal (cero errores, ocho avisos preexistentes), build y diff-check PASS. Revisión interna focal cerrada. La evidencia de navegador, los fallos del arnés conservados y la CI por SHA figuran en el recibo y [resultado del incremento](coordination/therapy-ui-harden-20261202/RESULTADO.md).
+- [Work v5](https://drive.google.com/file/d/1VN4AxkZ9SqOFUPcIWBRCsEy_19ho7jZi/view) depositado y cotejado: 7.739 bytes, SHA-256 `742ece2c864ec666b93e3093d17b5c61dc0c161fc9872dcc78176d0f07364e79`. Work asume JUAN-C/ARM64/Word, originales FID06/OCR y auditorías/usabilidad externas; la implementación de este incremento se mantiene en un único responsable. Depósito, acuse y ejecución se documentan separadamente. Continúa el intercambio obligatorio por la carpeta común.
+- Se preservan PR184 como base del incremento, `main`, las compuertas, `STATE.md` y los pins del MCP. **CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false**.
+
 ## Resolución de incidencias de notas y recepción de Claude · 02/12/2026
 
 - Incremento de PR184 sobre `7fa223a3aee5f8a06a8b3976b4d578b61af3be6e`. Se recibió y cotejó el [informe de interfaz de Claude](https://drive.google.com/file/d/1ytyX-Xm-GzVRjgUnx39MrMRk5xkSU9sB/view): 9.370 bytes, SHA-256 `c109c92feba5624ff054d062aa50ba8fc346458ce2b8ee97746d891aca295ab1`. Es una revisión estática de ese padre; no una prueba en navegador del incremento. Se conserva el original.
