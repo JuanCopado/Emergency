@@ -1,5 +1,12 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Corrección focal de menciones en el Plan efectivo · 02/12/2026
+
+- Continuación aislada de `435e15b38aca5963820d4c76db309f8f27810211`, que ya integra PR182, PR183 y el acabado visual de Work. Un encabezado interno «Reevaluación» podía producir un aviso de fármaco ausente aunque su nombre figurase en Destino y en el contenido exportable. Reproducido antes de corregir: dos pruebas unitarias y el recorrido React fallaban.
+- El cotejo de presencia usa ahora el Plan efectivo completo, conserva las menciones con dosis pegadas y las escrituras sin espacios, y distingue sufijos de nombres latinos. El mensaje es preciso: no se encontró una mención; no infiere una decisión de continuar/suspender. Recursos es/en/pt/zh actualizados en su alcance previo.
+- Verificación focal del incremento: 57/57 pruebas en cuatro archivos, TypeScript y lint sin errores. Incluye traslado a Destino, encabezado en Reevaluación, contenido literal de ambas secciones en el payload, bloqueo hasta nueva revisión y deshacer. Revisión interna focal, no dictamen de Antigravity. La CI del nuevo SHA se registra en su PR.
+- Se conserva el motor de extracción y sus alertas existentes; esta corrección de presencia no certifica una conciliación completa ni resuelve la interpretación de alertas en todos los fragmentos reclasificados. Recepción de agentes externos, reparación del arranque de Computer Use (`CODEX_CLI_PATH`) y prueba física JUAN-C/ARM64 siguen pendientes. `CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false`.
+
 ## Integración de la revisión de medicación con el Plan de notas · 02/12/2026
 
 - La rama aislada `work/notes-pr182-integration-20261202` incorpora como padres el candidato visual `12e36acb38e79b1931f9babbfa0245b392e5b0a7` y PR182 `bfab7679565ab8bd305a3e781f72859472041fcd`. La base común era `fa2531f40f76c6ee29928cea7f03312470b27989`. El candidato visual ya incluía PR183.

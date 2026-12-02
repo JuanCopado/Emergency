@@ -20,3 +20,24 @@ it('reports nothing without habitual medication, without a plan to compare or wh
   expect(reviewNoteMedication({ allergies: '', meds: 'metformina 850 mg cada 12 h', plan: '' })).toEqual([]);
   expect(reviewNoteMedication({ allergies: '', meds: 'metformina 850 mg cada 12 h', plan: 'continuar metformina' })).toEqual([]);
 });
+
+it.each([
+  'Reevaluación: completar control\ncontinuar enalapril',
+  'Reevaluación: continuar enalapril',
+  'Reevaluación: valorar tolerancia previa a enalapril',
+])('keeps medication mentions in the effective plan despite embedded headings: %s', plan => {
+  const findings = reviewNoteMedication({ allergies: '', meds: 'enalapril\nmetformina', plan });
+  expect(findings.filter(finding => finding.code === 'habitual_not_in_plan').map(finding => finding.drug)).toEqual(['metformina']);
+});
+
+it('does not count a drug-name substring in another word as a mention', () => {
+  const findings = reviewNoteMedication({ allergies: '', meds: 'enalapril', plan: 'Reevaluación: texto sintético enalaprilato' });
+  expect(findings.map(finding => finding.code)).toContain('habitual_not_in_plan');
+});
+
+it.each([
+  ['enalapril', 'Reevaluación: enalapril10mg'],
+  ['二甲双胍', 'Reevaluación: 继续二甲双胍治疗'],
+])('preserves written mentions with adjacent doses or unspaced script: %s', (meds, plan) => {
+  expect(reviewNoteMedication({ allergies: '', meds, plan }).some(finding => finding.code === 'habitual_not_in_plan')).toBe(false);
+});

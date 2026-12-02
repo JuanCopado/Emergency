@@ -507,6 +507,6 @@
   "«{{drug}}»: dosis o pauta habitual distinta en la nota.": "«{{drug}}»: dose ou esquema habitual diferente na nota.",
   "«{{drug}}»: la nota no permite fijar el estado actual. Decida usted.": "«{{drug}}»: a nota não permite fixar o estado atual. Decida o médico.",
   "«{{drug}}» figura como habitual y como suspendido. Confirme el estado actual.": "«{{drug}}» consta como habitual e como suspenso. Confirme o estado atual.",
-  "«{{drug}}» es medicación habitual y el plan no indica si se continúa o se suspende.": "«{{drug}}» é medicação habitual e o plano não indica se se mantém ou suspende.",
+  "«{{drug}}» figura en la medicación habitual; no se ha encontrado una mención en el plan.": "«{{drug}}» consta da medicação habitual; não foi encontrada uma menção no plano.",
   "Lectura de su propio texto; no modifica la nota ni sustituye su juicio clínico.": "Leitura do seu próprio texto; não altera a nota nem substitui o seu juízo clínico."
 }

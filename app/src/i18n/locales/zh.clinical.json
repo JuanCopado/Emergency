@@ -507,6 +507,6 @@
   "«{{drug}}»: dosis o pauta habitual distinta en la nota.": "“{{drug}}”：笔记中的常用剂量或方案不一致。",
   "«{{drug}}»: la nota no permite fijar el estado actual. Decida usted.": "“{{drug}}”：笔记无法确定当前状态，请由您决定。",
   "«{{drug}}» figura como habitual y como suspendido. Confirme el estado actual.": "“{{drug}}”同时列为常用与已停用。请确认当前状态。",
-  "«{{drug}}» es medicación habitual y el plan no indica si se continúa o se suspende.": "“{{drug}}”为常用药物，计划中未说明是继续还是停用。",
+  "«{{drug}}» figura en la medicación habitual; no se ha encontrado una mención en el plan.": "“{{drug}}”列于日常用药中；未在计划中找到相关提及。",
   "Lectura de su propio texto; no modifica la nota ni sustituye su juicio clínico.": "仅对您自己文本的阅读提示；不会修改笔记，也不能替代您的临床判断。"
 }

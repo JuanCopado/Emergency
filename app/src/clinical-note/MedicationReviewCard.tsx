@@ -16,7 +16,7 @@ export default function MedicationReviewCard({ allergies, meds, plan }: Props) {
       case 'med_dose_discrepancy': return ui('«{{drug}}»: dosis o pauta habitual distinta en la nota.', vars);
       case 'med_status_conflict': return ui('«{{drug}}»: la nota no permite fijar el estado actual. Decida usted.', vars);
       case 'med_habitual_and_suspended': return ui('«{{drug}}» figura como habitual y como suspendido. Confirme el estado actual.', vars);
-      default: return ui('«{{drug}}» es medicación habitual y el plan no indica si se continúa o se suspende.', vars);
+      default: return ui('«{{drug}}» figura en la medicación habitual; no se ha encontrado una mención en el plan.', vars);
     }
   };
   return <section className="rounded-2xl border border-border bg-surface p-4" aria-label={ui('Revisión de medicación habitual frente al plan')} data-testid="medication-review">

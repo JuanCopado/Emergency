@@ -75,6 +75,11 @@ describe('Exact therapeutic plan review', () => {
     expect(screen.getByTestId('medication-review')).toHaveTextContent('enalapril');
     expect(screen.getByTestId('medication-review')).not.toHaveTextContent('metformina');
 
+    vi.mocked(api.generateTherapeuticFlow).mockImplementationOnce(async request => {
+      const response = flowResponse(request);
+      response.plan!.sections.reassessment = 'Reevaluación: completar control';
+      return response;
+    });
     await generate();
     expect(screen.getByTestId('medication-review')).toHaveTextContent('metformina');
     expect(screen.getByTestId('medication-review')).toHaveTextContent('enalapril');
@@ -98,6 +103,7 @@ describe('Exact therapeutic plan review', () => {
     await waitFor(() => expect(api.exportClinicalNote).toHaveBeenCalledTimes(1));
     const exported = vi.mocked(api.exportClinicalNote).mock.calls[0]![0];
     expect(exported.therapeutic_plan?.sections.disposition).toBe('continuar enalapril');
+    expect(exported.therapeutic_plan?.sections.reassessment).toBe('Reevaluación: completar control');
     expect(exported.assessment.treatment_suggestions).toEqual([]);
 
     tab('plan');
