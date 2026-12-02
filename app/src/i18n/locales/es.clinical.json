@@ -507,6 +507,13 @@
   "«{{drug}}»: dosis o pauta habitual distinta en la nota.": "«{{drug}}»: dosis o pauta habitual distinta en la nota.",
   "«{{drug}}»: la nota no permite fijar el estado actual. Decida usted.": "«{{drug}}»: la nota no permite fijar el estado actual. Decida usted.",
   "«{{drug}}» figura como habitual y como suspendido. Confirme el estado actual.": "«{{drug}}» figura como habitual y como suspendido. Confirme el estado actual.",
-  "«{{drug}}» es medicación habitual y el plan no indica si se continúa o se suspende.": "«{{drug}}» es medicación habitual y el plan no indica si se continúa o se suspende.",
-  "Lectura de su propio texto; no modifica la nota ni sustituye su juicio clínico.": "Lectura de su propio texto; no modifica la nota ni sustituye su juicio clínico."
+  "«{{drug}}» figura en la medicación habitual; no se ha encontrado una mención en el plan.": "«{{drug}}» figura en la medicación habitual; no se ha encontrado una mención en el plan.",
+  "Lectura de su propio texto; no modifica la nota ni sustituye su juicio clínico.": "Lectura de su propio texto; no modifica la nota ni sustituye su juicio clínico.",
+  "Se compara con el plan de texto libre.": "Se compara con el plan de texto libre.",
+  "Se compara con la pauta estructurada pendiente de revisión.": "Se compara con la pauta estructurada pendiente de revisión.",
+  "Se compara con la pauta estructurada revisada.": "Se compara con la pauta estructurada revisada.",
+  "Se compara con una pauta estructurada desactualizada.": "Se compara con una pauta estructurada desactualizada.",
+  "Alerta.": "Alerta.",
+  "Advertencia.": "Advertencia.",
+  "Información.": "Información."
 }

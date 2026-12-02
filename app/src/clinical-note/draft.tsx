@@ -2,7 +2,8 @@ import { parsePatientWeight } from '../lib/patientWeight';
 import { createContext, Fragment, useCallback, useContext, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import type { ClinicalAssessment, ClinicalNotePayload, PreparedUpload, ReviewState, TherapeuticConfirmations, TherapeuticPlan, TherapeuticReview, TherapeuticSections, TherapySelection } from './types';
 
-import type { WorkspaceSection } from './textStructuring';
+import type { WorkspaceSection, WorkspaceUndo } from './textStructuring';
+import type { FinalCollectionsUndo, PlanTextTransfer } from './finalDocument';
 import type { Reassessment } from './reassessment';
 import { emptyState as emptyIntegration, type IntegrationState } from './integration/engine';
 
@@ -33,7 +34,9 @@ type Draft = {
   // Free-text workspace: original text, the text it was structured from, the proposal and the reviewed copy.
   reassessments: Reassessment[];
   workspaceText: string; workspaceSource: string|null; workspaceSections: WorkspaceSection[]|null;
-  workspaceFinal: string; workspaceFinalEdited: boolean; workspaceUndo: Partial<Record<'chief'|'hpi'|'pmh'|'meds'|'allergies'|'exam'|'problems'|'plan',string>>|null;
+  workspaceFinal: string; workspaceFinalEdited: boolean; workspaceUndo: WorkspaceUndo|null;
+  workspacePlanTransfer: PlanTextTransfer|null;
+  workspaceCollectionsUndo: FinalCollectionsUndo|null;
   // Local, in-memory integration of several documents: sources, the clinician's corrections and acknowledgements.
   integration: IntegrationState;
 };
@@ -52,7 +55,7 @@ function emptyDraft(): Draft {
     therapyOriginalSections:null,therapyOriginalMetadata:null,
     therapyConfirmations:{individualized:false,medication_safety_reviewed:false},therapyEditing:false,therapyIncludePrevious:false,
     reassessments:[],
-    workspaceText:'',workspaceSource:null,workspaceSections:null,workspaceFinal:'',workspaceFinalEdited:false,workspaceUndo:null,
+    workspaceText:'',workspaceSource:null,workspaceSections:null,workspaceFinal:'',workspaceFinalEdited:false,workspaceUndo:null,workspacePlanTransfer:null,workspaceCollectionsUndo:null,
     integration:emptyIntegration(),
   };
 }
@@ -60,6 +63,7 @@ function hasContent(draft: Draft) {
   return [draft.age,draft.origin,draft.chief,draft.hpi,draft.pmh,draft.meds,draft.allergies,draft.exam,
     draft.problems,draft.plan,...Object.values(draft.discharge),draft.draftName,draft.draftOfficial,draft.draftAi,draft.workspaceText,draft.workspaceFinal,...Object.values(draft.vitalDraft)]
     .some(Boolean) || draft.sex!=='unknown' || draft.vitalSets.length>0 || draft.mcdt.length>0 || draft.assessment!==null ||
+    draft.timeline.length>0 || Object.values(draft.reports).some(items=>items.length>0) ||
     draft.therapySelection.label.trim()!=='' || draft.therapyWeight!=='' || draft.therapeuticPlan!==null || draft.reassessments.length>0 ||
     draft.integration.docs.length>0 || draft.integration.manual.length>0;
 }

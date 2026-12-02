@@ -4,7 +4,9 @@
 import html
 import io
 import json
+import re
 import zipfile
+from collections import Counter
 from itertools import groupby
 from pathlib import Path
 from functools import lru_cache, partial
@@ -66,6 +68,13 @@ _CODE_TEXT = {
     "treating_clinician": {"es": "médico responsable", "pt": "médico responsável", "en": "treating clinician", "zh": "主管医生"},
     "clinical_pseudonymized": {"es": "seudonimización clínica", "pt": "pseudonimização clínica", "en": "clinical pseudonymization", "zh": "临床假名化"},
     "external_anonymized": {"es": "anonimización externa", "pt": "anonimização externa", "en": "external anonymization", "zh": "外部匿名化"},
+    "clinical_note_text": {"es": "Pruebas de la nota", "pt": "Exames da nota clínica", "en": "Investigations from the note", "zh": "病历中的检查"},
+    "clinician_entry": {"es": "Anotado por el médico", "pt": "Registado pelo médico", "en": "Entered by the clinician", "zh": "医生录入"},
+    "texto-libre": {"es": "Propuesta de texto libre", "pt": "Proposta de texto livre", "en": "Free-text proposal", "zh": "自由文本建议"},
+    "texto-libre:evolution": {"es": "Evolución de la propuesta de texto libre", "pt": "Evolução da proposta de texto livre", "en": "Course from the free-text proposal", "zh": "自由文本建议中的病程"},
+    "texto-final-revisado:tests": {"es": "Pruebas del texto final revisado", "pt": "Exames do texto final revisto", "en": "Investigations from the reviewed final text", "zh": "已审核最终文本中的检查"},
+    "texto-final-revisado:evolution": {"es": "Evolución del texto final revisado", "pt": "Evolução do texto final revisto", "en": "Course from the reviewed final text", "zh": "已审核最终文本中的病程"},
+    "course_in_plan": {"es": "Evolución incluida en la sección elegida de la pauta.", "pt": "Evolução incluída na secção escolhida do plano.", "en": "Course included in the selected treatment plan section.", "zh": "病程已包含在所选治疗计划部分中。"},
 }
 
 
@@ -129,15 +138,15 @@ def _report_lines(reports, language):
     labels = {key: export_label(language, value) for key, value in labels.items()}
     out = []
     for index, report in enumerate(reports or [], 1):
-        kind = report.get("kind") or "MCDT"
+        kind = _code_txt(language, report.get("kind") or "MCDT")
         when = report.get("time_label")
         heading = f"{index}. {kind}" + (f" · {when}" if when else "")
         out.append(heading)
         provenance = report.get("provenance")
         source_ref = report.get("source_reference")
         if provenance:
-            suffix = f" · {source_ref}" if source_ref else ""
-            out.append(f"   {labels['provenance']}: {provenance}{suffix}")
+            suffix = f" · {_code_txt(language, source_ref)}" if source_ref else ""
+            out.append(f"   {labels['provenance']}: {_code_txt(language, provenance)}{suffix}")
         if report.get("official_report"):
             out.append(f"   {labels['official']}: {report['official_report']}")
         if report.get("findings"):
@@ -156,9 +165,47 @@ def _report_lines(reports, language):
 DISCHARGE_DOCUMENTS = ("full", "professional", "patient")
 PATIENT_INSTRUCTIONS_TITLE = "Instrucciones para el paciente"
 PATIENT_DOCUMENT_TITLES = (PATIENT_INSTRUCTIONS_TITLE, "Tratamiento al alta", "Seguimiento", "Signos de alarma")
+_TRANSFER_COURSE_HEADERS = {"Evolución", "Evolução", "Course", "病程"}
+_TRANSFER_HEADER = re.compile(r"^(Plan|Plano|计划|Evolución|Evolução|Course|病程):[ \t]*\r?$", re.MULTILINE)
 
 
-def note_to_sections(note, document="full"):
+def _presentation_timeline(note, transfer):
+    """Avoid an exact repeated workspace course only in a readable document.
+
+    The validated note, signed review context and canonical JSON stay intact.
+    A stale or incomplete transfer cannot hide an event; timed and independent
+    events are always retained, even if they contain the same words.
+    """
+    timeline = note.get("timeline") or []
+    if transfer is None:
+        return timeline
+    if not isinstance(transfer, dict):
+        raise ValueError("plan_course_transfer must be an object")
+    field, source, course = (transfer.get(key) for key in ("field", "source_text", "evolution"))
+    sections = (note.get("therapeutic_plan") or {}).get("sections") or {}
+    if not isinstance(field, str) or field not in sections or not isinstance(source, str) or not source:
+        raise ValueError("plan_course_transfer requires a current plan section and its exact text")
+    if sections[field] != source:
+        raise ValueError("plan_course_transfer does not match the current plan section")
+    if not isinstance(course, list) or not course or not all(isinstance(item, str) and item.strip() for item in course):
+        raise ValueError("plan_course_transfer requires literal course blocks")
+    headings = list(_TRANSFER_HEADER.finditer(source))
+    actual = [source[heading.end():headings[index + 1].start() if index + 1 < len(headings) else len(source)].strip()
+              for index, heading in enumerate(headings) if heading.group(1) in _TRANSFER_COURSE_HEADERS]
+    if course != actual:
+        raise ValueError("transferred course must match the complete labelled blocks in their original order")
+    workspace_sources = {"texto-libre:evolution", "texto-final-revisado:evolution"}
+    eligible = lambda event: event.get("source") in workspace_sources and not event.get("time_label")
+    counts = Counter(event.get("event") for event in timeline if eligible(event))
+    blocks = Counter(course)
+    reference = _code_txt(note.get("language"), "course_in_plan")
+    # Each complete event must map unambiguously to one complete course block.
+    # A merged A+B event is not the same as two separate A and B blocks.
+    return [{**event, "event": reference} if eligible(event) and counts[event.get("event")] == 1
+            and blocks[event.get("event")] == 1 else event for event in timeline]
+
+
+def note_to_sections(note, document="full", plan_course_transfer=None):
     """document: full (default, unchanged), professional (no patient instructions) or patient (physician-authored discharge text only)."""
     if document not in DISCHARGE_DOCUMENTS:
         raise ValueError("document must be one of: " + ", ".join(DISCHARGE_DOCUMENTS))
@@ -184,7 +231,7 @@ def note_to_sections(note, document="full"):
         "ct_mri": "TC / RM",
         "pocus": "Ecografía / POCUS" if es else "Ecografia / POCUS",
         "microbiology": "Microbiología" if es else "Microbiologia",
-        "other_mcdt": "Otros MCDT" if es else "Outros MCDT",
+        "other_mcdt": "Otras pruebas complementarias" if es else "Outros exames complementares",
         "image_other": "Otra imagen" if es else "Outra imagem",
         "validation": "Validación médica y privacidad" if es else "Validação médica e privacidade",
     }
@@ -261,11 +308,12 @@ def note_to_sections(note, document="full"):
     if social_lines:
         sections.append((X["social"], social_lines))
 
-    if note.get("timeline"):
+    timeline = _presentation_timeline(note, plan_course_transfer) if document != "patient" else note.get("timeline")
+    if timeline:
         sections.append((L["timeline"], [
-            f"- {x.get('time_label','')}: {x.get('event','')}"
-            + (f" [{x.get('source')}]" if x.get("source") else "")
-            for x in note["timeline"]
+            "- " + (f"{x['time_label']}: " if x.get("time_label") else "") + str(x.get("event", ""))
+            + (f" [{_code_txt(language, x.get('source'))}]" if x.get("source") else "")
+            for x in timeline
         ]))
 
     vital_lines = ["- " + _txt(v) for v in ex.get("vitals", [])]
@@ -392,10 +440,10 @@ def note_to_sections(note, document="full"):
 
 def _xml_escape(s): return html.escape(str(s), quote=False)
 
-def export_docx(note, out_path, document="full"):
+def export_docx(note, out_path, document="full", plan_course_transfer=None):
     gate=validate_for_export(note)
     if gate["blocked"]: raise ValueError("export blocked: "+" | ".join(x["message"] for x in gate["findings"] if x["severity"]=="STOP"))
-    return export_sections_docx(note_to_sections(note, document), out_path)
+    return export_sections_docx(note_to_sections(note, document, plan_course_transfer), out_path)
 
 
 def export_sections_docx(sections, out_path):
@@ -442,12 +490,12 @@ def _pdf_fonts(cjk=False):
     return fonts
 
 
-def export_pdf(note, out_path, document="full"):
+def export_pdf(note, out_path, document="full", plan_course_transfer=None):
     gate = validate_for_export(note)
     if gate["blocked"]:
         raise ValueError("export blocked: " + " | ".join(
             x["message"] for x in gate["findings"] if x["severity"] == "STOP"))
-    return export_sections_pdf(note_to_sections(note, document), out_path)
+    return export_sections_pdf(note_to_sections(note, document, plan_course_transfer), out_path)
 
 
 

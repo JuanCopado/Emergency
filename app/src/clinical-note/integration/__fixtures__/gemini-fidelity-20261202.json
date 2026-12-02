@@ -1,0 +1,611 @@
+{
+  "schema": "emergency.fidelity-residual-cases/1",
+  "fecha_encargo": "2026-12-02",
+  "estado_clinico": "CLINICALLY_PENDING",
+  "estado_liberacion": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "solo_datos_sinteticos": true,
+  "sin_recomendaciones_dosis_ni_fuentes_clinicas": true,
+  "encargo_previo_existente": false,
+  "modelo_efectivo_segun_interfaz": "no verificable desde el entorno del agente (la interfaz no expone el selector de modelo ni el nivel de razonamiento)",
+  "estado_ejecucion_candidato": "no_ejecutado",
+  "candidato_referencia": {
+    "pr": "PR183",
+    "head_sha": "af591a925d9e3fa36dc86682ffcebe69bfbe70cb",
+    "tree_sha": "251fa5ae60c46d664895584c8f4cd816ecad0872",
+    "rama": "chatgpt/notes-import-ux-20261202",
+    "fuente_verificada": "CHATGPT_UX_NOTAS_20261202_v2.zip (Drive 03_GEMINI; 0002-f09-continuacion.patch + RECIBO.json)"
+  },
+  "fuentes_reutilizadas_y_denominadores": {
+    "banco_sintetico": {
+      "archivo": "BANCO_NOTAS_SINTETICAS_20261201.zip",
+      "sha256": "f5d043c4aef91e2bc39558a1a1913849b06c4c49e16ac3fa7a145bcf95314f26",
+      "acceso_verificado": true,
+      "comprobacion_duplicados_realizada": true,
+      "denominadores": {
+        "escenarios": 20,
+        "idiomas": {
+          "es": 10,
+          "pt": 10
+        },
+        "documentos": 40,
+        "hechos_esperados": 154,
+        "hechos_criticos": 70
+      },
+      "resultados_previos_conservados": {
+        "PR176_9760ed0": "0/20 aceptados (87 errores criticos)",
+        "PR180_v2_bf5be6c": "13/20 estricto, 19/20 adjudicado (1/20 fallido: S09 PDF escaneado sin OCR); reservado S91-S99: 7/9 estricto, 8/9 adjudicado (ya no ciego)"
+      }
+    },
+    "final_text_export_cases": {
+      "ruta_repo": "clinical/qa/final-text-export-cases.json",
+      "acceso_verificado": true,
+      "idiomas_contrato": [
+        "es-ES",
+        "pt-PT",
+        "en",
+        "zh"
+      ],
+      "campos_cubiertos": [
+        "tests",
+        "evolution",
+        "plan",
+        "unrelated_tests",
+        "unrelated_evolution"
+      ],
+      "resultados_previos_conservados_RECIBO": {
+        "suite_app": "1924 PASS / 0 FAIL / 1 omitida (149 archivos PASS, 1 omitido)",
+        "python_focal": "3/3 PASS",
+        "exportaciones_reales": "30/30 (10 PDF, 10 DOCX, 10 JSON)",
+        "regresion_fallida_previa_al_arreglo": "destination_change_failed_before_fix=true (conservado en final-note-destination-regression-before.log)"
+      }
+    },
+    "casos_residuales_este_encargo": {
+      "total_casos": 8,
+      "ejecutados": "0/8 (no_ejecutado)",
+      "pass": 0,
+      "fail": 0
+    },
+    "limites_acceso": [
+      "Acceso verificado mediante paquetes depositados en Google Drive (03_GEMINI); no se accedio al repositorio Git remoto ni se ejecuto el candidato PR183.",
+      "No se consultaron bancos locales fuera de Drive."
+    ]
+  },
+  "casos_residuales": [
+    {
+      "id": "FID-01",
+      "categoria_hueco": "negaciones",
+      "justificacion_hueco": "S06 y S12 cubren negaciones simples; no existe caso que combine negacion de alcance parcial con afirmacion en la misma linea y contraste explicito entre ausente (negado) y no_consta (no valorado).",
+      "estado_ejecucion_candidato": "no_ejecutado",
+      "entrada_integra_sintetica": [
+        {
+          "doc_id": "FID01_D1",
+          "tipo": "nota_urgencias_sintetica",
+          "idioma": "es-ES",
+          "escaneado": false,
+          "texto_integro": "*** DOCUMENTO SINTETICO - DATOS FICTICIOS - NO ES UN PACIENTE REAL ***\nPaciente: SINT-FID01 (NHC-SINT-F01)\nFecha: 2026-12-02 09:10\nMotivo: mareo de inicio matutino.\nAnamnesis: niega dolor toracico y disnea, pero refiere palpitaciones breves en reposo. Niega fiebre. Exploracion neurologica focal: no explorada en triaje.\nAlergias: sin alergias medicamentosas conocidas."
+        }
+      ],
+      "procedencia": {
+        "documentos": [
+          {
+            "doc_id": "FID01_D1",
+            "provenance": "clinician_entry",
+            "source_reference": "FID01_D1:nota_urgencias_sintetica"
+          }
+        ]
+      },
+      "secciones_esperadas": {
+        "motivo_y_sintomas_actuales": [
+          "mareo de inicio matutino",
+          "palpitaciones breves en reposo"
+        ],
+        "negaciones_ausente": [
+          "dolor toracico",
+          "disnea",
+          "fiebre",
+          "alergias medicamentosas conocidas"
+        ],
+        "campos_no_consta": [
+          "exploracion_neurologica_focal (no explorada en triaje)",
+          "antecedentes_personales (no mencionados)",
+          "medicacion_habitual (no mencionada)"
+        ]
+      },
+      "fragmentos_literales": [
+        "niega dolor toracico y disnea, pero refiere palpitaciones breves en reposo.",
+        "Niega fiebre.",
+        "Exploracion neurologica focal: no explorada en triaje.",
+        "sin alergias medicamentosas conocidas."
+      ],
+      "distincion_no_consta_vs_ausente": {
+        "ausente": [
+          "dolor toracico",
+          "disnea",
+          "fiebre",
+          "alergias medicamentosas conocidas"
+        ],
+        "no_consta": [
+          "exploracion neurologica focal",
+          "antecedentes personales",
+          "medicacion habitual"
+        ]
+      },
+      "exige_decision_explicita": [
+        "Confirmar que 'palpitaciones breves en reposo' queda como sintoma presente y no arrastrado por la negacion previa de la misma frase.",
+        "Confirmar que 'Exploracion neurologica focal: no explorada en triaje' permanece como no_consta y no se convierte en exploracion normal/ausente."
+      ],
+      "etapas_escaneado": null
+    },
+    {
+      "id": "FID-02",
+      "categoria_hueco": "antecedentes_frente_a_sintomas_actuales",
+      "justificacion_hueco": "S02 separa una neumonia resuelta con fecha fija, pero no prueba el mismo sintoma/termino presente simultaneamente en antecedente remoto y en el episodio actual en prosa sin encabezados fijos.",
+      "estado_ejecucion_candidato": "no_ejecutado",
+      "entrada_integra_sintetica": [
+        {
+          "doc_id": "FID02_D1",
+          "tipo": "historia_sin_encabezados_sintetica",
+          "idioma": "es-ES",
+          "escaneado": false,
+          "texto_integro": "*** DOCUMENTO SINTETICO - DATOS FICTICIOS - NO ES UN PACIENTE REAL ***\nPaciente: SINT-FID02 (NHC-SINT-F02)\nFecha: 2026-12-02 10:05\nAntecedente de episodios previos de cefalea en 2021 estudiados y resueltos; intervencion quirurgica abdominal en 2019 sin secuelas.\nAcude hoy por cefalea de caracteristicas distintas desde hace unas horas y vision borrosa transitoria. No consta hora exacta de inicio de la vision borrosa. Niega perdida de consciencia."
+        }
+      ],
+      "procedencia": {
+        "documentos": [
+          {
+            "doc_id": "FID02_D1",
+            "provenance": "clinician_entry",
+            "source_reference": "FID02_D1:historia_sin_encabezados_sintetica"
+          }
+        ]
+      },
+      "secciones_esperadas": {
+        "antecedentes": [
+          "episodios previos de cefalea en 2021 estudiados y resueltos",
+          "intervencion quirurgica abdominal en 2019 sin secuelas"
+        ],
+        "sintomas_actuales": [
+          "cefalea de caracteristicas distintas desde hace unas horas",
+          "vision borrosa transitoria"
+        ],
+        "negaciones_ausente": [
+          "perdida de consciencia"
+        ],
+        "campos_no_consta": [
+          "hora exacta de inicio de la vision borrosa",
+          "alergias (no mencionadas)"
+        ]
+      },
+      "fragmentos_literales": [
+        "Antecedente de episodios previos de cefalea en 2021 estudiados y resueltos;",
+        "intervencion quirurgica abdominal en 2019 sin secuelas.",
+        "Acude hoy por cefalea de caracteristicas distintas desde hace unas horas y vision borrosa transitoria.",
+        "No consta hora exacta de inicio de la vision borrosa."
+      ],
+      "distincion_no_consta_vs_ausente": {
+        "ausente": [
+          "secuelas de intervencion quirurgica abdominal de 2019",
+          "perdida de consciencia"
+        ],
+        "no_consta": [
+          "hora exacta de inicio de la vision borrosa",
+          "alergias"
+        ]
+      },
+      "exige_decision_explicita": [
+        "Validar la separacion entre 'cefalea' como antecedente resuelto (2021) y 'cefalea de caracteristicas distintas' como sintoma actual sin fusionarlos ni descartar ninguno.",
+        "Confirmar clasificacion inferida al no existir encabezados estructurados."
+      ],
+      "etapas_escaneado": null
+    },
+    {
+      "id": "FID-03",
+      "categoria_hueco": "medicacion_habitual_frente_a_tratamiento_del_episodio",
+      "justificacion_hueco": "S01 y S11 prueban conciliacion cronica y suspensiones, pero ningun escenario del banco separa medicacion domiciliaria habitual frente a tratamiento administrado puntualmente durante el episodio actual (sin dosis).",
+      "estado_ejecucion_candidato": "no_ejecutado",
+      "entrada_integra_sintetica": [
+        {
+          "doc_id": "FID03_D1",
+          "tipo": "nota_asistencial_sintetica",
+          "idioma": "es-ES",
+          "escaneado": false,
+          "texto_integro": "*** DOCUMENTO SINTETICO - DATOS FICTICIOS - NO ES UN PACIENTE REAL ***\nPaciente: SINT-FID03 (NHC-SINT-F03)\nFecha: 2026-12-02 11:20\nMedicacion habitual domiciliaria: antihipertensivo oral habitual (pauta no consta en este documento) y protector gastrico habitual.\nDurante la estancia en urgencias se administro analgesico sintetico de rescate y sueroterapia de reposicion (sin pauta domiciliaria).\nAl alta: no consta modificacion de la medicacion habitual; se entrega hoja de observaciones generales."
+        }
+      ],
+      "procedencia": {
+        "documentos": [
+          {
+            "doc_id": "FID03_D1",
+            "provenance": "clinician_entry",
+            "source_reference": "FID03_D1:nota_asistencial_sintetica"
+          }
+        ]
+      },
+      "secciones_esperadas": {
+        "medicacion_habitual": [
+          "antihipertensivo oral habitual (pauta no consta en este documento)",
+          "protector gastrico habitual"
+        ],
+        "tratamiento_del_episodio": [
+          "analgesico sintetico de rescate",
+          "sueroterapia de reposicion (sin pauta domiciliaria)"
+        ],
+        "plan_o_alta": [
+          "no consta modificacion de la medicacion habitual; se entrega hoja de observaciones generales"
+        ],
+        "campos_no_consta": [
+          "pauta/dosis de antihipertensivo oral habitual",
+          "modificacion de medicacion habitual al alta",
+          "alergias (no mencionadas)"
+        ]
+      },
+      "fragmentos_literales": [
+        "Medicacion habitual domiciliaria: antihipertensivo oral habitual (pauta no consta en este documento) y protector gastrico habitual.",
+        "Durante la estancia en urgencias se administro analgesico sintetico de rescate y sueroterapia de reposicion (sin pauta domiciliaria).",
+        "Al alta: no consta modificacion de la medicacion habitual; se entrega hoja de observaciones generales."
+      ],
+      "distincion_no_consta_vs_ausente": {
+        "ausente": [
+          "pauta domiciliaria para el analgesico sintetico de rescate y la sueroterapia de reposicion"
+        ],
+        "no_consta": [
+          "pauta de antihipertensivo oral habitual",
+          "modificacion de la medicacion habitual al alta",
+          "alergias"
+        ]
+      },
+      "exige_decision_explicita": [
+        "Confirmar que el analgesico sintetico de rescate y la sueroterapia quedan exclusivamente en tratamiento/evolucion del episodio y NO se mezclan en medicacion habitual.",
+        "Elegir destino explicito para el bloque 'Al alta' y confirmar revision antes de exportar (regla de Plan de PR183)."
+      ],
+      "etapas_escaneado": null
+    },
+    {
+      "id": "FID-04",
+      "categoria_hueco": "fechas_distintas",
+      "justificacion_hueco": "S04 y S14 comparan documentos con una fecha por documento; falta un caso con multiples fechas heterogeneas dentro de un mismo texto (impresion, extraccion, evento historico y hallazgo sin fecha/hora).",
+      "estado_ejecucion_candidato": "no_ejecutado",
+      "entrada_integra_sintetica": [
+        {
+          "doc_id": "FID04_D1",
+          "tipo": "informe_multifecha_sintetico",
+          "idioma": "es-ES",
+          "escaneado": false,
+          "texto_integro": "*** DOCUMENTO SINTETICO - DATOS FICTICIOS - NO ES UN PACIENTE REAL ***\nPaciente: SINT-FID04 (NHC-SINT-F04)\nFecha de impresion del documento: 02/12/2026 12:00\nFecha de extraccion de muestra: 2026-11-30 07:45\nPruebas: marcador sintetico A dentro de referencia local (muestra 2026-11-30 07:45). Electrocardiograma previo de 14/05/2024 sin alteraciones descritas.\nEvolucion: paciente refiere mejoria subjetiva tras observacion (hora no registrada)."
+        }
+      ],
+      "procedencia": {
+        "documentos": [
+          {
+            "doc_id": "FID04_D1",
+            "provenance": "clinician_entry",
+            "source_reference": "FID04_D1:informe_multifecha_sintetico"
+          }
+        ]
+      },
+      "secciones_esperadas": {
+        "pruebas": [
+          {
+            "texto": "marcador sintetico A dentro de referencia local (muestra 2026-11-30 07:45)",
+            "fecha_asociada": "2026-11-30T07:45"
+          },
+          {
+            "texto": "Electrocardiograma previo de 14/05/2024 sin alteraciones descritas",
+            "fecha_asociada": "2024-05-14"
+          }
+        ],
+        "evolucion": [
+          {
+            "texto": "paciente refiere mejoria subjetiva tras observacion (hora no registrada)",
+            "time_label": ""
+          }
+        ],
+        "metadato_documento": {
+          "fecha_impresion_no_asignable_a_pruebas": "2026-12-02T12:00"
+        }
+      },
+      "fragmentos_literales": [
+        "Fecha de impresion del documento: 02/12/2026 12:00",
+        "Fecha de extraccion de muestra: 2026-11-30 07:45",
+        "Electrocardiograma previo de 14/05/2024 sin alteraciones descritas.",
+        "paciente refiere mejoria subjetiva tras observacion (hora no registrada)."
+      ],
+      "distincion_no_consta_vs_ausente": {
+        "ausente": [
+          "alteraciones descritas en electrocardiograma previo de 14/05/2024"
+        ],
+        "no_consta": [
+          "hora de la mejoria subjetiva en evolucion (time_label vacio, no inventar 12:00)",
+          "fecha de alta"
+        ]
+      },
+      "exige_decision_explicita": [
+        "Confirmar que la fecha de impresion (02/12/2026 12:00) no sobrescribe la fecha de extraccion (2026-11-30 07:45) ni se asigna como hora del evento de evolucion."
+      ],
+      "etapas_escaneado": null
+    },
+    {
+      "id": "FID-05",
+      "categoria_hueco": "encabezados_repetidos",
+      "justificacion_hueco": "0/20 escenarios del banco y 0 casos de final-text-export-cases.json ejercitan encabezados repetidos y un encabezado vacio intercalado (limite explicito de PR183: encabezados vacios no deben borrar contenido previo).",
+      "estado_ejecucion_candidato": "no_ejecutado",
+      "entrada_integra_sintetica": [
+        {
+          "doc_id": "FID05_D1",
+          "tipo": "texto_final_encabezados_repetidos_sintetico",
+          "idioma": "es-ES",
+          "escaneado": false,
+          "texto_integro": "*** DOCUMENTO SINTETICO - DATOS FICTICIOS - NO ES UN PACIENTE REAL ***\nPaciente: SINT-FID05 (NHC-SINT-F05)\nPruebas:\nBloque 1 sintetico: radiografia de torax sin consolidaciones visibles.\nEvolucion:\n08:15 · Situacion estable en sala de observacion.\nPruebas:\nBloque 2 sintetico: control analitico basico pendiente de validacion.\nEvolucion:\n\nPlan:\n\nPlan:\nRevisar resultado pendiente y reevaluar situacion clinica antes de decidir destino."
+        }
+      ],
+      "procedencia": {
+        "documentos": [
+          {
+            "doc_id": "FID05_D1",
+            "provenance": "clinician_entry",
+            "source_reference": "texto-final-revisado:FID05_D1"
+          }
+        ]
+      },
+      "secciones_esperadas": {
+        "pruebas": [
+          "Bloque 1 sintetico: radiografia de torax sin consolidaciones visibles.",
+          "Bloque 2 sintetico: control analitico basico pendiente de validacion."
+        ],
+        "evolucion": [
+          "08:15 · Situacion estable en sala de observacion."
+        ],
+        "plan_requiere_eleccion_seccion": [
+          "Revisar resultado pendiente y reevaluar situacion clinica antes de decidir destino."
+        ]
+      },
+      "fragmentos_literales": [
+        "Bloque 1 sintetico: radiografia de torax sin consolidaciones visibles.",
+        "08:15 · Situacion estable en sala de observacion.",
+        "Bloque 2 sintetico: control analitico basico pendiente de validacion.",
+        "Revisar resultado pendiente y reevaluar situacion clinica antes de decidir destino."
+      ],
+      "distincion_no_consta_vs_ausente": {
+        "ausente": [
+          "consolidaciones visibles en radiografia de torax"
+        ],
+        "no_consta": [
+          "resultado del control analitico basico (pendiente de validacion)",
+          "contenido en el segundo bloque Evolucion (vacio, no borra el primero)"
+        ]
+      },
+      "exige_decision_explicita": [
+        "Confirmar fusion ordenada sin perdida ni duplicacion de los dos bloques 'Pruebas:'.",
+        "Confirmar que el segundo encabezado 'Evolucion:' vacio y el primer 'Plan:' vacio no borran entradas previas.",
+        "Elegir destino estructurado del bloque 'Plan:' y revalidar antes de exportar."
+      ],
+      "etapas_escaneado": null
+    },
+    {
+      "id": "FID-06",
+      "categoria_hueco": "tablas_partidas",
+      "justificacion_hueco": "S09 es un escaneo de 1 pagina con lista simple; 0/20 escenarios y 0 casos de PR183 prueban una tabla partida entre 2 paginas con cabecera repetida y celda degradada en documento escaneado.",
+      "estado_ejecucion_candidato": "no_ejecutado",
+      "entrada_integra_sintetica": [
+        {
+          "doc_id": "FID06_D1_SCAN",
+          "tipo": "pdf_escaneado_multipagina_sintetico",
+          "idioma": "es-ES",
+          "escaneado": true,
+          "texto_integro": "*** DOCUMENTO SINTETICO - DATOS FICTICIOS - NO ES UN PACIENTE REAL ***\n[PAGINA 1/2 - ESCANEO SINTETICO CON RUIDO MODERADO]\nPaciente: SINT-FID06 (NHC-SINT-F06) | Muestra: 2026-12-02 08:00\n| Parametro sintetico | Resultado | Unidad | Comentario |\n| Indicador Alpha     | 12,4      | u/L    | Estable    |\n| Indicador Beta      | 4,2       | mmol/L | [corte de pagina]\n[PAGINA 2/2 - CONTINUACION TABLA CON CABECERA REPETIDA Y MANCHA]\n| Parametro sintetico | Resultado | Unidad | Comentario |\n| Indicador Beta (cont.) | —      | —      | Repetido en muestra nueva |\n| Indicador Gamma     | [ILEGIBLE]| mg/dL  | Mancha de tinta sobre cifra |\n| Indicador Delta     | Negativo  | n/a    | Sin hallazgos |"
+        }
+      ],
+      "procedencia": {
+        "documentos": [
+          {
+            "doc_id": "FID06_D1_SCAN",
+            "provenance": "ocr_proposal_unverified",
+            "source_reference": "FID06_D1_SCAN:paginas_1_y_2"
+          }
+        ]
+      },
+      "secciones_esperadas": {
+        "pruebas_propuestas_pendientes_revision": [
+          {
+            "parametro": "Indicador Alpha",
+            "valor": "12,4",
+            "unidad": "u/L",
+            "pagina": 1
+          },
+          {
+            "parametro": "Indicador Beta",
+            "valor": "4,2",
+            "unidad": "mmol/L",
+            "comentario_continuacion": "Repetido en muestra nueva",
+            "paginas": [1, 2]
+          },
+          {
+            "parametro": "Indicador Gamma",
+            "valor": "ILEGIBLE_REVISAR_ORIGINAL",
+            "unidad": "mg/dL",
+            "pagina": 2
+          },
+          {
+            "parametro": "Indicador Delta",
+            "valor": "Negativo",
+            "unidad": "n/a",
+            "pagina": 2
+          }
+        ]
+      },
+      "fragmentos_literales": [
+        "| Indicador Alpha     | 12,4      | u/L    | Estable    |",
+        "| Indicador Beta      | 4,2       | mmol/L | [corte de pagina]",
+        "| Indicador Beta (cont.) | —      | —      | Repetido en muestra nueva |",
+        "| Indicador Gamma     | [ILEGIBLE]| mg/dL  | Mancha de tinta sobre cifra |",
+        "| Indicador Delta     | Negativo  | n/a    | Sin hallazgos |"
+      ],
+      "distincion_no_consta_vs_ausente": {
+        "ausente": [
+          "hallazgos en Indicador Delta (Negativo / Sin hallazgos)"
+        ],
+        "no_consta": [
+          "cifra de Indicador Gamma (ilegible por mancha: no adivinar ni inventar)",
+          "identificador de laboratorio emisor"
+        ]
+      },
+      "exige_decision_explicita": [
+        "Confirmar manualmente cada propuesta procedente de OCR antes de incorporarla al borrador.",
+        "Verificar en la imagen original la fila partida 'Indicador Beta' (pags. 1-2) sin duplicar el registro ni descartar el comentario.",
+        "Resolver manualmente 'Indicador Gamma' marcado como ilegible/revisar."
+      ],
+      "etapas_escaneado": {
+        "ocr": "Extraccion local separada con doble motor (regla LAB-10: acuerdo exacto valor+unidad; 'Indicador Gamma' debe salir como ilegible/revisar con enlace a imagen de pag. 2; cabecera repetida en pag. 2 conservada como metadato de pagina y no como fila de datos).",
+        "clasificacion": "Propuesta de seccion 'pruebas' manteniendo etiqueta visible 'procedente de OCR', numero de pagina y reconstruccion explicita de la fila partida 'Indicador Beta' sin fusion silenciosa.",
+        "revision": "Confirmacion humana obligatoria campo a campo frente a la imagen original antes de habilitar el paso al borrador final o la exportacion."
+      }
+    },
+    {
+      "id": "FID-07",
+      "categoria_hueco": "documentos_discordantes",
+      "justificacion_hueco": "S03, S10, S15 y S20 cubren altas antiguas, alergias y versiones reemitidas; falta discordancia directa entre dos documentos del mismo episodio y mismo paciente sin etiqueta explicita de correccion ni version.",
+      "estado_ejecucion_candidato": "no_ejecutado",
+      "entrada_integra_sintetica": [
+        {
+          "doc_id": "FID07_D1",
+          "tipo": "nota_evolucion_sintetica",
+          "idioma": "es-ES",
+          "escaneado": false,
+          "texto_integro": "*** DOCUMENTO SINTETICO - DATOS FICTICIOS - NO ES UN PACIENTE REAL ***\nPaciente: SINT-FID07 (NHC-SINT-F07)\nFecha: 2026-12-02 09:30\nEvolucion: impresion inicial en cabecera sin signos de derrame pleural; paciente asintomatico en reposo."
+        },
+        {
+          "doc_id": "FID07_D2",
+          "tipo": "informe_imagen_sintetico",
+          "idioma": "es-ES",
+          "escaneado": false,
+          "texto_integro": "*** DOCUMENTO SINTETICO - DATOS FICTICIOS - NO ES UN PACIENTE REAL ***\nPaciente: SINT-FID07 (NHC-SINT-F07)\nFecha: 2026-12-02 10:15\nPruebas: estudio de imagen toracica muestra pequeno derrame pleural bilateral. No consta comparacion con estudios previos."
+        }
+      ],
+      "procedencia": {
+        "documentos": [
+          {
+            "doc_id": "FID07_D1",
+            "provenance": "clinician_entry",
+            "source_reference": "FID07_D1:nota_evolucion_sintetica"
+          },
+          {
+            "doc_id": "FID07_D2",
+            "provenance": "clinician_entry",
+            "source_reference": "FID07_D2:informe_imagen_sintetico"
+          }
+        ]
+      },
+      "secciones_esperadas": {
+        "evolucion": [
+          "impresion inicial en cabecera sin signos de derrame pleural; paciente asintomatico en reposo."
+        ],
+        "pruebas": [
+          "estudio de imagen toracica muestra pequeno derrame pleural bilateral."
+        ],
+        "conflictos_sin_resolver": [
+          "Discordancia entre FID07_D1 (09:30, sin signos de derrame pleural) y FID07_D2 (10:15, pequeno derrame pleural bilateral): conservar ambas entradas con procedencia y hora."
+        ],
+        "campos_no_consta": [
+          "comparacion con estudios previos"
+        ]
+      },
+      "fragmentos_literales": [
+        "impresion inicial en cabecera sin signos de derrame pleural; paciente asintomatico en reposo.",
+        "estudio de imagen toracica muestra pequeno derrame pleural bilateral.",
+        "No consta comparacion con estudios previos."
+      ],
+      "distincion_no_consta_vs_ausente": {
+        "ausente": [
+          "sintomas en reposo segun FID07_D1 (paciente asintomatico en reposo)",
+          "signos de derrame pleural en impresion inicial FID07_D1 (en conflicto con FID07_D2)"
+        ],
+        "no_consta": [
+          "comparacion con estudios previos",
+          "causa o resolucion de la discordancia"
+        ]
+      },
+      "exige_decision_explicita": [
+        "Reconciliacion clinica explicita de la discordancia entre FID07_D1 (09:30) y FID07_D2 (10:15) sin sobrescribir ni ocultar ninguna de las dos fuentes."
+      ],
+      "etapas_escaneado": null
+    },
+    {
+      "id": "FID-08",
+      "categoria_hueco": "mezcla_de_idiomas",
+      "justificacion_hueco": "BANCO_NOTAS_SINTETICAS solo contiene escenarios monolingues (10 ES, 10 PT) y final-text-export-cases.json solo incluye caracteres Unicode aislados; falta un episodio multilingue real (ES + PT + EN + idioma sin soporte de importacion FR/AR).",
+      "estado_ejecucion_candidato": "no_ejecutado",
+      "entrada_integra_sintetica": [
+        {
+          "doc_id": "FID08_D1_ES_PT",
+          "tipo": "nota_bilingue_sintetica",
+          "idioma": "es-ES+pt-PT",
+          "escaneado": false,
+          "texto_integro": "*** DOCUMENTO SINTETICO - DATOS FICTICIOS - NO ES UN PACIENTE REAL ***\nPaciente: SINT-FID08 (NHC-SINT-F08)\nFecha: 2026-12-02 10:40\nMotivo: dor abdominal ligeira sem febre desde ayer por la tarde.\nPruebas: analitica basica sin alteraciones relevantes; ecografia no realizada."
+        },
+        {
+          "doc_id": "FID08_D2_EN_FR",
+          "tipo": "informe_externo_multilingue_sintetico",
+          "idioma": "en+fr",
+          "escaneado": false,
+          "texto_integro": "*** SYNTHETIC DOCUMENT - FICTITIOUS DATA - NOT A REAL PATIENT ***\nPatient: SINT-FID08 (NHC-SINT-F08)\nDate: 2026-12-02 11:05\nSummary (EN): Prior visit reported mild fatigue; no known allergies.\nRemarque (FR - langue non prise en charge pour l'importation automatique): suivi externe recommande sans changement documente."
+        }
+      ],
+      "procedencia": {
+        "documentos": [
+          {
+            "doc_id": "FID08_D1_ES_PT",
+            "provenance": "clinician_entry",
+            "source_reference": "FID08_D1_ES_PT:nota_bilingue_sintetica"
+          },
+          {
+            "doc_id": "FID08_D2_EN_FR",
+            "provenance": "clinician_entry",
+            "source_reference": "FID08_D2_EN_FR:informe_externo_multilingue_sintetico"
+          }
+        ]
+      },
+      "secciones_esperadas": {
+        "sintomas_actuales": [
+          "dor abdominal ligeira sem febre desde ayer por la tarde"
+        ],
+        "antecedentes_o_resumen_previo": [
+          "Prior visit reported mild fatigue"
+        ],
+        "negaciones_ausente": [
+          "febre",
+          "alteraciones relevantes en analitica basica",
+          "known allergies"
+        ],
+        "sin_clasificar_idioma_no_soportado": [
+          "Remarque (FR - langue non prise en charge pour l'importation automatique): suivi externe recommande sans changement documente."
+        ],
+        "campos_no_consta": [
+          "resultado de ecografia (ecografia no realizada)"
+        ]
+      },
+      "fragmentos_literales": [
+        "dor abdominal ligeira sem febre desde ayer por la tarde.",
+        "analitica basica sin alteraciones relevantes; ecografia no realizada.",
+        "Prior visit reported mild fatigue; no known allergies.",
+        "suivi externe recommande sans changement documente."
+      ],
+      "distincion_no_consta_vs_ausente": {
+        "ausente": [
+          "febre",
+          "alteraciones relevantes en analitica basica",
+          "known allergies"
+        ],
+        "no_consta": [
+          "ecografia (no realizada)",
+          "clasificacion automatica del bloque en frances (idioma sin soporte de importacion: conservar literal sin traducir)"
+        ]
+      },
+      "exige_decision_explicita": [
+        "Confirmar conservacion literal de cada fragmento en su idioma original sin traduccion automatica silenciosa.",
+        "Decidir manualmente la clasificacion y posible incorporacion del bloque en frances marcado con alerta de idioma sin soporte."
+      ],
+      "etapas_escaneado": null
+    }
+  ]
+}

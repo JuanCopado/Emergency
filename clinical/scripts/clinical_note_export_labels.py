@@ -46,6 +46,7 @@ EXPORT_TRANSLATIONS = {
     "Ecografia / POCUS": {"en": "Ultrasound / POCUS", "zh": "超声与床旁超声"},
     "Microbiologia": {"en": "Microbiology", "zh": "微生物检查"},
     "Outros MCDT": {"en": "Other investigations", "zh": "其他检查"},
+    "Outros exames complementares": {"en": "Other investigations", "zh": "其他检查"},
     "Outra imagem": {"en": "Other imaging", "zh": "其他影像"},
     "Validação médica e privacidade": {"en": "Medical review and privacy", "zh": "医学复核与隐私"},
     "General": {"en": "General", "zh": "一般情况"},

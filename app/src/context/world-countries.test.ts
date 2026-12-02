@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { contextSchema, defaultContext } from './reference-context';
 import { countryOptions, hasNationalDirectoryEntry, isWorldCountry, suggestCountryFromTimeZone, WORLD_COUNTRY_CODES } from './world-countries';
 
@@ -30,16 +30,29 @@ describe('world countries as a declared context', () => {
 describe('country suggestion from the time zone', () => {
   const regions: Record<string, string[]> = { PT: ['Europe/Lisbon', 'Atlantic/Azores'], ES: ['Europe/Madrid', 'Atlantic/Canary'], JP: ['Asia/Tokyo'] };
   const regionsOf = (code: string) => regions[code] ?? [];
+  const withDeviceZone = (timeZone: string, check: () => void) => {
+    const options = Intl.DateTimeFormat().resolvedOptions();
+    const resolved = vi.spyOn(Intl.DateTimeFormat.prototype, 'resolvedOptions').mockReturnValue({ ...options, timeZone });
+    try { check(); } finally { resolved.mockRestore(); }
+  };
   it('suggests the single country that owns the zone', () => {
     expect(suggestCountryFromTimeZone('Europe/Lisbon', regionsOf)).toBe('PT');
     expect(suggestCountryFromTimeZone('Atlantic/Canary', regionsOf)).toBe('ES');
     expect(suggestCountryFromTimeZone('Asia/Tokyo', regionsOf)).toBe('JP');
   });
   it('suggests nothing when the zone is missing, unknown or shared by several countries', () => {
-    expect(suggestCountryFromTimeZone(undefined, regionsOf)).toBeNull();
+    // undefined uses the device default; UTC has no match in this fixture.
+    withDeviceZone('UTC', () => expect(suggestCountryFromTimeZone(undefined, regionsOf)).toBeNull());
+    expect(suggestCountryFromTimeZone('', regionsOf)).toBeNull();
     expect(suggestCountryFromTimeZone('Mars/Olympus', regionsOf)).toBeNull();
     const shared: Record<string, string[]> = { PT: ['Europe/Shared'], ES: ['Europe/Shared'] };
     expect(suggestCountryFromTimeZone('Europe/Shared', code => shared[code] ?? [])).toBeNull();
+  });
+  it('uses the device zone default without overriding an explicit zone', () => {
+    withDeviceZone('Atlantic/Azores', () => {
+      expect(suggestCountryFromTimeZone(undefined, regionsOf)).toBe('PT');
+      expect(suggestCountryFromTimeZone('Asia/Tokyo', regionsOf)).toBe('JP');
+    });
   });
   it('does not depend on the language of the interface or of the browser', () => {
     const before = suggestCountryFromTimeZone('Europe/Lisbon', regionsOf);

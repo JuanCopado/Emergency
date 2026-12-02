@@ -1,4 +1,4 @@
-import type { ClinicalNotePayload, DiagnosticApiResponse, InterpretationFields, PreparedUpload, TherapeuticConfirmations, TherapeuticPlan, TherapeuticReview, TherapyCatalogEntry, TherapyContext, TherapyIssue, TherapySelection, TherapeuticFlowRequest, TherapeuticFlowResponse, TherapeuticFlow, TestReportReference, TestCalculatorId, TestCalculationCandidate, ReviewedTestValues, ReviewedTestResult } from './types';
+import type { ClinicalNotePayload, DiagnosticApiResponse, InterpretationFields, PreparedUpload, TherapeuticConfirmations, TherapeuticPlan, TherapeuticReview, TherapeuticSections, TherapyCatalogEntry, TherapyContext, TherapyIssue, TherapySelection, TherapeuticFlowRequest, TherapeuticFlowResponse, TherapeuticFlow, TestReportReference, TestCalculatorId, TestCalculationCandidate, ReviewedTestValues, ReviewedTestResult } from './types';
 import { localRevisionHeaders } from '../lib/individualTransport';
 
 const API_BASE=(import.meta.env.VITE_CLINICAL_NOTE_API_BASE ?? '').replace(/\/$/,'');
@@ -160,8 +160,10 @@ export async function getDischargeTemplates(language:'es'|'en'|'pt'|'zh',moduleI
 }
 
 export type ExportDocument='full'|'professional'|'patient';
-export async function exportClinicalNote(note:ClinicalNotePayload,format:'docx'|'pdf'|'json',document:ExportDocument='full'){
-  const body=document==='full'?{note,format}:{note,format,document};
+export type PlanCourseTransfer = { field:keyof TherapeuticSections; source_text:string; evolution:string[] };
+export async function exportClinicalNote(note:ClinicalNotePayload,format:'docx'|'pdf'|'json',document:ExportDocument='full',planCourseTransfer?:PlanCourseTransfer){
+  const body={note,format,...(document==='full'?{}:{document}),
+    ...(planCourseTransfer&&document!=='patient'&&format!=='json'?{plan_course_transfer:planCourseTransfer}:{})};
   const result=await postJson<{filename:string;mime_type:string;content_base64:string}>('/api/clinical-note/export',body);
   return {filename:result.filename,blob:base64ToBlob(result.content_base64,result.mime_type)};
 }
