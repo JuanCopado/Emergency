@@ -185,7 +185,7 @@ it('suggests apartados for text without headings, keeps them excluded until conf
   expect(chips.length).toBe(3);
   const boxes = within(screen.getByTestId('free-text-sections')).getAllByRole('checkbox') as HTMLInputElement[];
   expect(boxes.slice(0, 3).every(b => !b.checked)).toBe(true);
-  await user.click(boxes[0]);
+  await user.click(boxes[0]!);
   expect(screen.getAllByTestId('free-text-inferred').length).toBe(2);
   await user.click(screen.getByTestId('free-text-apply'));
   await user.click(screen.getByTestId('note-tab-history'));

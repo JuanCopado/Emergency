@@ -33,9 +33,10 @@ export function classifyFragment(fragment: string): Cued | null {
     .map(([field, patterns]) => [field, patterns.filter(pattern => pattern.test(text)).length] as const)
     .filter(([, count]) => count > 0)
     .sort((a, b) => b[1] - a[1]);
-  if (hits.length === 0) return null;
-  if (hits.length > 1 && hits[0][1] === hits[1][1]) return null;
-  return hits[0][0];
+  const [best, second] = hits;
+  if (!best) return null;
+  if (second && best[1] === second[1]) return null;
+  return best[0];
 }
 
 type Piece = { raw: string; field: SectionField };
