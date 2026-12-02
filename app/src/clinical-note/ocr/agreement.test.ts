@@ -111,4 +111,11 @@ describe('unresolved numeric text and lost spaces', () => {
     expect(reading.fields.find(f => f.value === '2,4')).toMatchObject({ label: 'inr', unit: '' });
     expect(reading.unresolved.some(u => /Sodio/.test(u.fragment))).toBe(true);
   });
+  it('keeps the full unit and never truncates an unlisted compound unit', () => {
+    const crp = 'Analitica:\nPCR 210 mg/L';
+    expect(page(crp, crp).fields[0]).toMatchObject({ value: '210', unit: 'mg/L', status: 'proposed' });
+    const unlisted = 'Analitica:\nDosis 5 mg/kg';
+    const reading = page(unlisted, unlisted);
+    expect(reading.fields.some(f => f.unit === 'mg' && f.value === '5')).toBe(false);
+  });
 });

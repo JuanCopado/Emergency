@@ -17,9 +17,9 @@ export type OcrEngineRun = {
 };
 
 /** Units recognised for acceptance. Anything outside this list is never proposed (it stays «ilegible / revisar»). */
-export const OCR_UNITS = ['mg/dL', 'g/dL', 'mmol/L', 'mEq/L', 'ng/mL', 'ng/L', 'pg/mL', 'µg/L', 'ug/L', '/uL', '/µL', 'mg', 'mcg', 'UI', '%', 'mmHg', 'bpm', 'lpm', 'kg', 'mL', 'h', 'g/L', 'mL/min'] as const;
+export const OCR_UNITS = ['mg/dL', 'g/dL', 'mmol/L', 'mEq/L', 'ng/mL', 'ng/L', 'pg/mL', 'µg/L', 'ug/L', '/uL', '/µL', 'mg', 'mcg', 'UI', '%', 'mmHg', 'bpm', 'lpm', 'kg', 'mL', 'h', 'g/L', 'mg/L', 'mL/min'] as const;
 const UNIT_ALT = [...OCR_UNITS].sort((a, b) => b.length - a.length).map(unit => unit.replace(/[/.%]/g, '\\$&')).join('|');
-const PAIR = new RegExp(`(\\d+(?:[.,]\\d+)*)\\s*(${UNIT_ALT})(?![A-Za-z])`, 'g');
+const PAIR = new RegExp(`(\\d+(?:[.,]\\d+)*)\\s*(${UNIT_ALT})(?![A-Za-z]|[/·][A-Za-zµμ0-9])`, 'g');
 
 export type Pair = { value: string; unit: string; raw: string };
 /** Analytes that are written without a unit by definition; accepted as a pair with an empty unit and only when the label is written right before the value. */
