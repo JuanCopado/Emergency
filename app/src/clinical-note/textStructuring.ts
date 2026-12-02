@@ -177,7 +177,28 @@ export type FinalReplacePlan = {
   changed: NoteField[];
   /** Sections of the final document that have no note field (tests, evolution, text without heading). */
   ignored: number;
+  ignoredFields: SectionField[];
+  /** Explicitly empty headings whose existing note content is preserved. */
+  emptyFields: NoteField[];
 };
+
+export type FinalReplaceUndo = Partial<Record<NoteField, { before: string; applied: string }>>;
+
+/** Undo only our own replacement. Later edits, including an intentional deletion, take precedence. */
+export function planFinalUndo(snapshot: FinalReplaceUndo, current: Record<NoteField, string>) {
+  const next = { ...current };
+  const restored: NoteField[] = [];
+  const preserved: NoteField[] = [];
+  for (const field of NOTE_FIELDS) {
+    const previous = snapshot[field];
+    if (!previous) continue;
+    if (current[field] !== previous.applied) { preserved.push(field); continue; }
+    if (current[field] === previous.before) continue;
+    next[field] = previous.before;
+    restored.push(field);
+  }
+  return { next, restored, preserved };
+}
 
 /**
  * Plan for «use the final text in the note»: the reviewed final document is the source of truth for every note field
@@ -190,11 +211,16 @@ export function planFinalReplace(
 ): FinalReplacePlan {
   const text = labels ? canonicalizeHeadings(finalText, labels) : finalText;
   const grouped = new Map<NoteField, string[]>();
+  const ignoredFields = new Set<SectionField>();
+  const emptyHeadings = new Set<NoteField>();
   let ignored = 0;
   for (const section of structureText(text)) {
     const body = section.body.trim();
-    if (!body) continue;
-    if (!isNoteField(section.field)) { ignored += 1; continue; }
+    if (!body) {
+      if (section.heading && isNoteField(section.field) && current[section.field].trim()) emptyHeadings.add(section.field);
+      continue;
+    }
+    if (!isNoteField(section.field)) { ignored += 1; ignoredFields.add(section.field); continue; }
     grouped.set(section.field, [...(grouped.get(section.field) ?? []), body]);
   }
   const next = { ...current };
@@ -203,7 +229,7 @@ export function planFinalReplace(
     const value = parts.join('\n');
     if (value !== current[field]) { next[field] = value; changed.push(field); }
   }
-  return { next, changed, ignored };
+  return { next, changed, ignored, ignoredFields: [...ignoredFields], emptyFields: [...emptyHeadings].filter(field => !grouped.has(field)) };
 }
 
 const CANONICAL_HEADING: Partial<Record<SectionField, string>> = {

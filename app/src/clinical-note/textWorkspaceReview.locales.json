@@ -1,0 +1,156 @@
+{
+ "es": {
+  "finalReviewTitle": "Revise qué llegará a la nota",
+  "finalPendingWarning": "Hay cambios pendientes de aplicar en: {{fields}}.",
+  "finalIgnoredWarning": "Esta acción no sustituye estos bloques: {{fields}}. Revise su contenido en el apartado correspondiente de la nota.",
+  "finalEmptyWarning": "Estos apartados están vacíos en el documento final, pero la nota conserva su contenido: {{fields}}.",
+  "finalReviewHint": "Puede conservar el documento completo copiándolo o descargándolo como texto. Compruebe la nota antes de exportarla.",
+  "finalGoReview": "Revisar texto final",
+  "undoRestored": "Se ha restaurado el contenido anterior de: {{fields}}.",
+  "undoPreserved": "Se han conservado las ediciones posteriores de: {{fields}}.",
+  "undoNothing": "No se ha sobrescrito ningún apartado."
+ },
+ "en": {
+  "finalReviewTitle": "Review what reaches the note",
+  "finalPendingWarning": "Changes have not yet been applied to: {{fields}}.",
+  "finalIgnoredWarning": "This action does not replace these blocks: {{fields}}. Review their content in the corresponding note section.",
+  "finalEmptyWarning": "These sections are empty in the final document, but the note retains their content: {{fields}}.",
+  "finalReviewHint": "You can keep the complete document by copying it or downloading it as text. Check the note before exporting it.",
+  "finalGoReview": "Review final text",
+  "undoRestored": "Previous content restored in: {{fields}}.",
+  "undoPreserved": "Later edits preserved in: {{fields}}.",
+  "undoNothing": "No section was overwritten."
+ },
+ "pt": {
+  "finalReviewTitle": "Reveja o que será incluído na nota",
+  "finalPendingWarning": "Há alterações por aplicar em: {{fields}}.",
+  "finalIgnoredWarning": "Esta ação não substitui estes blocos: {{fields}}. Reveja o conteúdo na secção correspondente da nota.",
+  "finalEmptyWarning": "Estas secções estão vazias no documento final, mas a nota mantém o seu conteúdo: {{fields}}.",
+  "finalReviewHint": "Pode guardar o documento completo copiando-o ou descarregando-o como texto. Verifique a nota antes de a exportar.",
+  "finalGoReview": "Rever texto final",
+  "undoRestored": "Conteúdo anterior restaurado em: {{fields}}.",
+  "undoPreserved": "Alterações posteriores preservadas em: {{fields}}.",
+  "undoNothing": "Nenhuma secção foi sobrescrita."
+ },
+ "zh": {
+  "finalReviewTitle": "检查将写入病历的内容",
+  "finalPendingWarning": "以下部分的修改尚未应用：{{fields}}。",
+  "finalIgnoredWarning": "此操作不会替换以下内容块：{{fields}}。请在病历的相应部分检查其内容。",
+  "finalEmptyWarning": "以下部分在最终文档中为空，但病历仍保留原有内容：{{fields}}。",
+  "finalReviewHint": "您可以复制完整文档或将其下载为文本以保留内容。导出前请检查病历。",
+  "finalGoReview": "检查最终文本",
+  "undoRestored": "已恢复以下部分的先前内容：{{fields}}。",
+  "undoPreserved": "已保留以下部分后续所做的修改：{{fields}}。",
+  "undoNothing": "未覆盖任何部分。"
+ },
+ "fr": {
+  "finalReviewTitle": "Vérifiez le contenu repris dans la note",
+  "finalPendingWarning": "Des modifications restent à appliquer à : {{fields}}.",
+  "finalIgnoredWarning": "Cette action ne remplace pas ces blocs : {{fields}}. Vérifiez leur contenu dans la section correspondante de la note.",
+  "finalEmptyWarning": "Ces sections sont vides dans le document final, mais la note conserve leur contenu : {{fields}}.",
+  "finalReviewHint": "Vous pouvez conserver le document complet en le copiant ou en le téléchargeant au format texte. Vérifiez la note avant de l’exporter.",
+  "finalGoReview": "Vérifier le texte final",
+  "undoRestored": "Contenu précédent restauré dans : {{fields}}.",
+  "undoPreserved": "Modifications ultérieures conservées dans : {{fields}}.",
+  "undoNothing": "Aucune section n’a été écrasée."
+ },
+ "de": {
+  "finalReviewTitle": "Überprüfen Sie den in die Notiz übernommenen Inhalt",
+  "finalPendingWarning": "Änderungen wurden noch nicht übernommen in: {{fields}}.",
+  "finalIgnoredWarning": "Diese Aktion ersetzt folgende Blöcke nicht: {{fields}}. Prüfen Sie ihren Inhalt im entsprechenden Abschnitt der Notiz.",
+  "finalEmptyWarning": "Diese Abschnitte sind im endgültigen Dokument leer, ihr Inhalt bleibt jedoch in der Notiz erhalten: {{fields}}.",
+  "finalReviewHint": "Sie können das vollständige Dokument kopieren oder als Text herunterladen. Prüfen Sie die Notiz vor dem Export.",
+  "finalGoReview": "Endgültigen Text prüfen",
+  "undoRestored": "Vorheriger Inhalt wiederhergestellt in: {{fields}}.",
+  "undoPreserved": "Spätere Änderungen beibehalten in: {{fields}}.",
+  "undoNothing": "Kein Abschnitt wurde überschrieben."
+ },
+ "it": {
+  "finalReviewTitle": "Verifica il contenuto trasferito nella nota",
+  "finalPendingWarning": "Ci sono modifiche ancora da applicare a: {{fields}}.",
+  "finalIgnoredWarning": "Questa azione non sostituisce questi blocchi: {{fields}}. Verifica il loro contenuto nella sezione corrispondente della nota.",
+  "finalEmptyWarning": "Queste sezioni sono vuote nel documento finale, ma la nota ne conserva il contenuto: {{fields}}.",
+  "finalReviewHint": "Puoi conservare l’intero documento copiandolo o scaricandolo come testo. Controlla la nota prima di esportarla.",
+  "finalGoReview": "Rivedi il testo finale",
+  "undoRestored": "Contenuto precedente ripristinato in: {{fields}}.",
+  "undoPreserved": "Modifiche successive conservate in: {{fields}}.",
+  "undoNothing": "Nessuna sezione è stata sovrascritta."
+ },
+ "ru": {
+  "finalReviewTitle": "Проверьте, что будет перенесено в запись",
+  "finalPendingWarning": "Изменения ещё не применены к разделам: {{fields}}.",
+  "finalIgnoredWarning": "Это действие не заменяет следующие блоки: {{fields}}. Проверьте их содержимое в соответствующем разделе записи.",
+  "finalEmptyWarning": "Эти разделы пусты в итоговом документе, но запись сохраняет их содержимое: {{fields}}.",
+  "finalReviewHint": "Чтобы сохранить весь документ, скопируйте его или скачайте как текст. Проверьте запись перед экспортом.",
+  "finalGoReview": "Проверить итоговый текст",
+  "undoRestored": "Предыдущее содержимое восстановлено в разделах: {{fields}}.",
+  "undoPreserved": "Последующие изменения сохранены в разделах: {{fields}}.",
+  "undoNothing": "Ни один раздел не был перезаписан."
+ },
+ "ja": {
+  "finalReviewTitle": "診療記録に反映される内容を確認",
+  "finalPendingWarning": "次の項目に未反映の変更があります：{{fields}}。",
+  "finalIgnoredWarning": "この操作では次のブロックは置き換えられません：{{fields}}。診療記録の該当項目で内容を確認してください。",
+  "finalEmptyWarning": "次の項目は最終文書では空欄ですが、診療記録には内容が残っています：{{fields}}。",
+  "finalReviewHint": "文書全体を保存するには、コピーするかテキストとしてダウンロードしてください。エクスポート前に診療記録を確認してください。",
+  "finalGoReview": "最終テキストを確認",
+  "undoRestored": "次の項目を以前の内容に戻しました：{{fields}}。",
+  "undoPreserved": "次の項目の後から行われた編集は保持しました：{{fields}}。",
+  "undoNothing": "上書きされた項目はありません。"
+ },
+ "ko": {
+  "finalReviewTitle": "진료 기록에 반영될 내용 확인",
+  "finalPendingWarning": "다음 항목에 아직 적용되지 않은 변경 사항이 있습니다: {{fields}}.",
+  "finalIgnoredWarning": "이 작업은 다음 블록을 대체하지 않습니다: {{fields}}. 진료 기록의 해당 항목에서 내용을 확인하세요.",
+  "finalEmptyWarning": "다음 항목은 최종 문서에서 비어 있지만 진료 기록에는 내용이 남아 있습니다: {{fields}}.",
+  "finalReviewHint": "전체 문서를 보관하려면 복사하거나 텍스트로 다운로드하세요. 내보내기 전에 진료 기록을 확인하세요.",
+  "finalGoReview": "최종 텍스트 검토",
+  "undoRestored": "다음 항목의 이전 내용을 복원했습니다: {{fields}}.",
+  "undoPreserved": "다음 항목에서 나중에 수정한 내용은 유지했습니다: {{fields}}.",
+  "undoNothing": "덮어쓴 항목이 없습니다."
+ },
+ "hi": {
+  "finalReviewTitle": "नोट में शामिल होने वाली सामग्री जाँचें",
+  "finalPendingWarning": "इन अनुभागों में बदलाव अभी लागू नहीं हुए हैं: {{fields}}।",
+  "finalIgnoredWarning": "इस कार्रवाई से ये ब्लॉक नहीं बदले जाते: {{fields}}। नोट के संबंधित अनुभाग में उनकी सामग्री जाँचें।",
+  "finalEmptyWarning": "अंतिम दस्तावेज़ में ये अनुभाग खाली हैं, लेकिन नोट में उनकी सामग्री बनी हुई है: {{fields}}।",
+  "finalReviewHint": "पूरा दस्तावेज़ सुरक्षित रखने के लिए उसे कॉपी करें या टेक्स्ट के रूप में डाउनलोड करें। निर्यात करने से पहले नोट जाँचें।",
+  "finalGoReview": "अंतिम टेक्स्ट की समीक्षा करें",
+  "undoRestored": "इन अनुभागों में पिछली सामग्री बहाल की गई: {{fields}}।",
+  "undoPreserved": "इन अनुभागों में बाद में किए गए बदलाव सुरक्षित रखे गए: {{fields}}।",
+  "undoNothing": "किसी अनुभाग को ओवरराइट नहीं किया गया।"
+ },
+ "tr": {
+  "finalReviewTitle": "Nota aktarılacak içeriği gözden geçirin",
+  "finalPendingWarning": "Şu bölümlerde henüz uygulanmamış değişiklikler var: {{fields}}.",
+  "finalIgnoredWarning": "Bu işlem şu blokları değiştirmez: {{fields}}. İçeriklerini notun ilgili bölümünde gözden geçirin.",
+  "finalEmptyWarning": "Son belgede şu bölümler boş, ancak notta içerikleri korunuyor: {{fields}}.",
+  "finalReviewHint": "Belgenin tamamını kopyalayarak veya metin olarak indirerek saklayabilirsiniz. Dışa aktarmadan önce notu kontrol edin.",
+  "finalGoReview": "Son metni gözden geçir",
+  "undoRestored": "Şu bölümlerde önceki içerik geri yüklendi: {{fields}}.",
+  "undoPreserved": "Şu bölümlerde daha sonra yapılan düzenlemeler korundu: {{fields}}.",
+  "undoNothing": "Hiçbir bölümün üzerine yazılmadı."
+ },
+ "id": {
+  "finalReviewTitle": "Tinjau isi yang akan dimasukkan ke catatan",
+  "finalPendingWarning": "Perubahan belum diterapkan pada: {{fields}}.",
+  "finalIgnoredWarning": "Tindakan ini tidak mengganti blok berikut: {{fields}}. Tinjau isinya pada bagian catatan yang sesuai.",
+  "finalEmptyWarning": "Bagian berikut kosong dalam dokumen akhir, tetapi catatan tetap menyimpan isinya: {{fields}}.",
+  "finalReviewHint": "Anda dapat menyimpan seluruh dokumen dengan menyalinnya atau mengunduhnya sebagai teks. Periksa catatan sebelum mengekspornya.",
+  "finalGoReview": "Tinjau teks akhir",
+  "undoRestored": "Isi sebelumnya dipulihkan pada: {{fields}}.",
+  "undoPreserved": "Suntingan yang dibuat setelahnya dipertahankan pada: {{fields}}.",
+  "undoNothing": "Tidak ada bagian yang ditimpa."
+ },
+ "ar": {
+  "finalReviewTitle": "راجع المحتوى الذي سيُنقل إلى الملاحظة",
+  "finalPendingWarning": "لم تُطبَّق التغييرات بعد على: {{fields}}.",
+  "finalIgnoredWarning": "هذا الإجراء لا يستبدل هذه المقاطع: {{fields}}. راجع محتواها في القسم المقابل من الملاحظة.",
+  "finalEmptyWarning": "هذه الأقسام فارغة في المستند النهائي، لكن الملاحظة تحتفظ بمحتواها: {{fields}}.",
+  "finalReviewHint": "يمكنك الاحتفاظ بالمستند كاملًا بنسخه أو تنزيله كنص. راجع الملاحظة قبل تصديرها.",
+  "finalGoReview": "مراجعة النص النهائي",
+  "undoRestored": "تمت استعادة المحتوى السابق في: {{fields}}.",
+  "undoPreserved": "تم الاحتفاظ بالتعديلات اللاحقة في: {{fields}}.",
+  "undoNothing": "لم تتم الكتابة فوق أي قسم."
+ }
+}

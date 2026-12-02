@@ -19,6 +19,7 @@ import TestsCalculationPanel, { type TestsCalcState } from '../clinical-note/Tes
 import { testsFlowParameters } from '../clinical-note/testsFlowFacts';
 import { applyFlowProposal, applyReviewedTestNote, flowRequestSnapshot, isCurrentFlowResponse, noteRequestSnapshot } from '../clinical-note/therapeuticFlow';
 import FreeTextWorkspace from '../clinical-note/FreeTextWorkspace';
+import FinalTextExportNotice from '../clinical-note/FinalTextExportNotice';
 import IntegrationPanel from '../clinical-note/IntegrationPanel';
 import { useTextWorkspaceCopy } from '../clinical-note/textWorkspaceCopy';
 import type { NoteField } from '../clinical-note/textStructuring';
@@ -147,6 +148,8 @@ function ClinicalNoteEditor(){
  // Output language of the note is its own choice; by default it follows the interface language.
  const noteLanguage = outputLanguage!=='ui' ? outputLanguage : (noteLanguages[i18n.resolvedLanguage as LangCode] ?? 'en');
  const [tab,setTab]=useNoteDraftField('tab');
+ const workspaceRoot=useRef<HTMLDivElement>(null);
+ const finalReviewRequested=useRef(false);
  const treatmentEntry = useRef<string|null>(null);
  useEffect(()=>{
    if(location.hash!=='#treatment'||treatmentEntry.current===location.key) return;
@@ -156,6 +159,12 @@ function ClinicalNoteEditor(){
  const tabsNav=useRef<HTMLElement>(null);
  // Keep the active tab visible in the horizontally scrollable bar (small screens, deep links).
  useEffect(()=>{const active=tabsNav.current?.querySelector('[aria-current="page"]') as HTMLElement|null;active?.scrollIntoView?.({inline:'center',block:'nearest'});},[tab]);
+ // Run after the tab-bar scroll so the requested editor remains in view.
+ useEffect(()=>{
+   if(tab!=='text'||!finalReviewRequested.current) return;
+   finalReviewRequested.current=false;
+   workspaceRoot.current?.querySelector<HTMLTextAreaElement>('[data-testid="free-text-final"]')?.focus();
+ },[tab]);
  const [searchParams,setSearchParams]=useSearchParams();
  // Deep link from the home (?tab=mcdt): opens the requested tab once, only for known tabs.
  useEffect(()=>{const wanted=searchParams.get('tab');if(wanted&&tabs.some(([id])=>id===wanted)) setTab(wanted as NoteTab);},[]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -939,7 +948,9 @@ function ClinicalNoteEditor(){
     <button className="btn-ghost mt-4" disabled={!clinicianReviewed} onClick={()=>{setDischarge(current=>({...current,report:current.report||buildDischargeReportDraft({chief,hpi,pmh,allergies,chronicMedications:meds,exam,problems,episodeTreatment:therapeuticPlan&&therapyReviewValid?THERAPEUTIC_SECTION_KEYS.filter(key=>key!=='disposition').map(key=>({title:therapyCopy[key],text:therapeuticPlan.sections[key]})):[],planDisposition:therapeuticPlan&&therapyReviewValid?therapeuticPlan.sections.disposition:'',reviewedTests:[...(testsResult&&testsResultCurrent?[`${testsResult.calculator}: ${testsResult.value} ${testsResult.unit}`]:[]),...fastCalcs.map(fastCalculationLine)],reassessments:reassessments.map(entry=>formatReassessmentLine(entry,reassessmentLabels(reassessmentCopy)))},{chief:ui('Motivo de consulta'),hpi:ui('Enfermedad actual'),pmh:ui('Antecedentes'),allergies:ui('Alergias'),chronicMedications:ui('Medicación crónica'),exam:ui('Exploración'),problems:ui('Problemas activos'),episodeTreatment:ui('Tratamiento durante el episodio (no se traslada al alta)'),planDisposition:ui('Destino y seguimiento del plan validado (revise antes de usarlo en el alta)'),reviewedTests:ui('Resultados revisados de TESTS (cálculos sobre datos revisados)'),reassessments:reassessmentCopy.title})}));touchDischarge()}}>{ui('Copiar datos revisados de la nota')}</button>
     <button className="btn-primary ms-2 mt-4" onClick={()=>setTab('export')}>{ui('Revisar y exportar')}</button>
    </section>}
-   {tab==='export'&&<section className={card}><h2 className="text-lg font-bold">{ui("Revisão e exportação")}</h2><div className="mt-4 grid gap-2 text-sm">
+   {tab==='export'&&<section className={card}><h2 className="text-lg font-bold">{ui("Revisão e exportação")}</h2>
+    <FinalTextExportNotice current={{chief,hpi,pmh,meds,allergies,exam,problems,plan}} onReview={()=>{finalReviewRequested.current=true;setTab('text')}}/>
+    <div className="mt-4 grid gap-2 text-sm">
     <label className="flex items-center gap-2"><input type="checkbox" checked={privacyAck} onChange={e=>changePrivacy(e.target.checked)}/>{ui("Identificadores diretos removidos; texto livre, metadados e privacidade revistos.")}</label>
     <label className="flex items-center gap-2"><input type="checkbox" checked={clinicianReviewed} onChange={e=>{setClinicianReviewed(e.target.checked);noteRevision.current+=1;}}/>{ui("Médico reviu e valida o conteúdo clínico atual.")}</label>
     {therapyRequired&&!therapyReviewValid&&<div role="status" className="rounded-xl border border-danger p-3 text-danger"><p>{therapyCopy.reviewNeeded}</p><button type="button" className="btn-ghost mt-2" onClick={()=>setTab('plan')}>{therapyCopy.reviewPlan}</button></div>}
@@ -953,7 +964,7 @@ function ClinicalNoteEditor(){
      <p className="text-xs text-muted">{ui('El documento del paciente contiene solo el texto que usted escribió en Alta; no se genera ningún contenido clínico.')}</p>{patientPlaceholders&&<p role="alert" className="text-xs font-semibold text-danger" data-testid="patient-placeholders">{ui('Hay textos entre corchetes [ ] sin completar en el documento del paciente: complételos o elimínelos para exportarlo.')}</p>}{!discharge.instructions.trim()&&<p className="text-xs text-muted" data-testid="patient-document-hint">{ui('Escriba las instrucciones en Alta para habilitar el documento del paciente.')}</p>}</div>{exportBlocked&&<p role="status" className="mt-3 text-sm font-semibold text-danger">{ui("Exportação bloqueada até cumprir privacidade, revisão médica e resolução dos MCDT pendentes.")}</p>}</section>}
  </>;
 
- return <div className="space-y-4" data-testid="clinical-note-workspace">
+ return <div ref={workspaceRoot} className="space-y-4" data-testid="clinical-note-workspace">
    <section className={card}>
     <div className="flex flex-wrap items-center gap-2">
       <h1 className="me-auto min-w-0 text-xl font-extrabold">{t('nav.clinicalNote')}</h1>

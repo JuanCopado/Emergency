@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { useNoteDraftField } from './draft';
-import { assembleDocument, planApplication, planFinalReplace, SECTION_FIELDS, structureText, type NoteField, type SectionField, type WorkspaceSection } from './textStructuring';
+import { assembleDocument, planApplication, planFinalReplace, planFinalUndo, SECTION_FIELDS, structureText, type NoteField, type SectionField, type WorkspaceSection } from './textStructuring';
 import { suggestFields } from './suggestFields';
 import { useTextWorkspaceCopy } from './textWorkspaceCopy';
 
@@ -35,7 +35,7 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, onGo
   const [finalText, setFinalText] = useNoteDraftField('workspaceFinal');
   const [finalEdited, setFinalEdited] = useNoteDraftField('workspaceFinalEdited');
   const [status, setStatus] = useState('');
-  // Values the last «use the final text» replaced, so the clinician can take it back (corrections are never lost).
+  // Keep both sides of the replacement so undo can preserve later edits.
   const [undoSnapshot, setUndoSnapshot] = useNoteDraftField('workspaceUndo');
   const proposalHeading = useRef<HTMLHeadingElement>(null);
   const composing = useRef(false);
@@ -114,6 +114,7 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, onGo
 
   const finalPlan = finalText.trim() ? planFinalReplace(finalText, current, labels) : null;
   const pendingFinal = Boolean(finalPlan && finalPlan.changed.length);
+  const hasFinalWarnings = Boolean(finalPlan && (finalPlan.ignored || finalPlan.emptyFields.length));
 
   // The reviewed final document is the source of truth for the note fields it contains; Word/PDF/JSON are built from those fields.
   function useFinalInNote() {
@@ -121,17 +122,20 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, onGo
     if (!finalPlan.changed.length) { setStatus(copy.replaceSame); return; }
     const names = finalPlan.changed.map(field => labels[field]).join(', ');
     if (!window.confirm(fill(copy.replaceConfirm, { fields: names }))) return;
-    setUndoSnapshot(Object.fromEntries(finalPlan.changed.map(field => [field, current[field]])));
+    setUndoSnapshot(Object.fromEntries(finalPlan.changed.map(field => [field, { before: current[field], applied: finalPlan.next[field] }])));
     onApply(finalPlan.next, finalPlan.changed);
     setStatus(fill(copy.replaceDone, { count: finalPlan.changed.length }) + (finalPlan.ignored ? fill(copy.replaceIgnored, { ignored: finalPlan.ignored }) : ''));
   }
 
   function undoFinalInNote() {
     if (!undoSnapshot) return;
-    const fields = Object.keys(undoSnapshot) as NoteField[];
-    onApply({ ...current, ...undoSnapshot } as Record<NoteField, string>, fields);
+    const undo = planFinalUndo(undoSnapshot, current);
+    if (undo.restored.length) onApply(undo.next, undo.restored);
     setUndoSnapshot(null);
-    setStatus(copy.undone);
+    setStatus([
+      undo.restored.length ? fill(copy.undoRestored, { fields: undo.restored.map(field => labels[field]).join(', ') }) : copy.undoNothing,
+      undo.preserved.length ? fill(copy.undoPreserved, { fields: undo.preserved.map(field => labels[field]).join(', ') }) : '',
+    ].filter(Boolean).join(' '));
   }
 
   function apply() {
@@ -254,6 +258,14 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, onGo
           <button type="button" className="btn-ghost min-h-11" onClick={() => { if (pendingFinal) setStatus(copy.editsNotExported); onGoExport(); }}>{copy.goExport}</button>
         </div>
         <p className="mt-2 text-xs text-muted">{copy.finalExportHint}</p>
+        {hasFinalWarnings && finalPlan && <aside className="mt-3 rounded-xl border border-warn p-3 text-sm" aria-labelledby="final-review-title" data-testid="free-text-final-warnings">
+          <h4 id="final-review-title" className="font-semibold">{copy.finalReviewTitle}</h4>
+          <ul className="mt-2 list-disc space-y-1 ps-5">
+            {finalPlan.ignoredFields.length > 0 && <li>{fill(copy.finalIgnoredWarning, { fields: finalPlan.ignoredFields.map(field => labels[field]).join(', ') })}</li>}
+            {finalPlan.emptyFields.length > 0 && <li>{fill(copy.finalEmptyWarning, { fields: finalPlan.emptyFields.map(field => labels[field]).join(', ') })}</li>}
+          </ul>
+          <p className="mt-2 text-muted">{copy.finalReviewHint}</p>
+        </aside>}
         <label className="mt-3 block">
           <span className="label">{copy.finalLabel}</span>
           <textarea
