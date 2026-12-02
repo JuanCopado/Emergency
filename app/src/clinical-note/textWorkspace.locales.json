@@ -62,7 +62,12 @@
   "replaceSame": "La nota ya coincide con el texto final.",
   "replaceIgnored": " {{ignored}} bloques sin apartado de la nota no se aplicaron.",
   "undoFinal": "Deshacer última sustitución",
-  "undone": "Sustitución deshecha."
+  "undone": "Sustitución deshecha.",
+  "suggest": "Sugerir apartados para el texto sin encabezados",
+  "suggestHint": "Propuesta por palabras clave, sin modificar su texto. Cada sugerencia queda sin incluir hasta que usted la confirme.",
+  "suggested": "Sugerido por reglas: confírmelo",
+  "suggestDone": "{{n}} fragmentos con apartado sugerido; revíselos e inclúyalos uno a uno.",
+  "suggestNone": "No hay texto sin encabezados que sugerir."
  },
  "en": {
   "tab": "Free text",
@@ -127,7 +132,12 @@
   "replaceSame": "The note already matches the final text.",
   "replaceIgnored": " {{ignored}} blocks with no note section were not applied.",
   "undoFinal": "Undo last replacement",
-  "undone": "Replacement undone."
+  "undone": "Replacement undone.",
+  "suggest": "Suggest sections for text without headings",
+  "suggestHint": "Proposed from keywords, without changing your text. Each suggestion stays excluded until you confirm it.",
+  "suggested": "Suggested by rules: confirm it",
+  "suggestDone": "{{n}} fragments with a suggested section; review and include them one by one.",
+  "suggestNone": "There is no text without headings to suggest for."
  },
  "pt": {
   "tab": "Texto livre",
@@ -192,7 +202,12 @@
   "replaceSame": "A nota já coincide com o texto final.",
   "replaceIgnored": " {{ignored}} blocos sem secção da nota não foram aplicados.",
   "undoFinal": "Desfazer última substituição",
-  "undone": "Substituição desfeita."
+  "undone": "Substituição desfeita.",
+  "suggest": "Sugerir secções para o texto sem títulos",
+  "suggestHint": "Proposta por palavras-chave, sem alterar o seu texto. Cada sugestão fica excluída até a confirmar.",
+  "suggested": "Sugerido por regras: confirme",
+  "suggestDone": "{{n}} fragmentos com secção sugerida; reveja-os e inclua-os um a um.",
+  "suggestNone": "Não há texto sem títulos para sugerir."
  },
  "zh": {
   "tab": "自由文本",
@@ -257,6 +272,11 @@
   "replaceSame": "病历已与最终文本一致。",
   "replaceIgnored": "{{ignored}} 个没有对应病历部分的内容块未应用。",
   "undoFinal": "撤销上次替换",
-  "undone": "已撤销替换。"
+  "undone": "已撤销替换。",
+  "suggest": "为无标题文本建议分区",
+  "suggestHint": "依据关键词提出建议，不修改您的文本。每条建议在您确认前保持未纳入。",
+  "suggested": "规则建议：请确认",
+  "suggestDone": "{{n}} 个片段已建议分区；请逐一审阅并纳入。",
+  "suggestNone": "没有可建议的无标题文本。"
  }
 }

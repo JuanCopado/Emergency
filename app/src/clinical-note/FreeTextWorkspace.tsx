@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { useNoteDraftField } from './draft';
 import { assembleDocument, planApplication, planFinalReplace, SECTION_FIELDS, structureText, type NoteField, type SectionField, type WorkspaceSection } from './textStructuring';
+import { suggestFields } from './suggestFields';
 import { useTextWorkspaceCopy } from './textWorkspaceCopy';
 
 type Props = {
@@ -52,7 +53,8 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, onGo
       const changed = (patch.body !== undefined && patch.body !== section.body)
         || (patch.field !== undefined && patch.field !== section.field)
         || (patch.include !== undefined && patch.include !== section.include);
-      return { ...section, ...patch, ...(changed ? { applied: false } : {}) };
+      const decided = patch.field !== undefined || patch.include !== undefined;
+      return { ...section, ...patch, ...(changed ? { applied: false } : {}), ...(decided ? { inferred: false } : {}) };
     }));
   }
 
@@ -66,6 +68,15 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, onGo
     const headed = next.length - unassigned;
     setStatus(headed === 0 ? copy.detectedNone : fill(copy.detected, { sections: next.length, unassigned }));
     queueMicrotask(() => proposalHeading.current?.focus());
+  }
+
+  const hasHeadless = (sections ?? []).some(section => section.field === 'unassigned' && section.heading === null && section.body.trim());
+  function suggest() {
+    if (!sections || stale) return;
+    const next = suggestFields(sections);
+    setSections(next);
+    const count = next.filter(section => section.inferred).length;
+    setStatus(count === 0 ? copy.suggestNone : fill(copy.suggestDone, { n: count }));
   }
 
   function discard() {
@@ -177,6 +188,7 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, onGo
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <button type="button" className="btn-primary min-h-11" disabled={!text.trim()} onClick={structure} data-testid="free-text-structure">{copy.structure}</button>
             <span className="text-xs text-muted">{copy.structureHint}</span>
+            {hasHeadless && <button type="button" className="btn-ghost min-h-11" disabled={stale} onClick={suggest} data-testid="free-text-suggest" title={copy.suggestHint}>{copy.suggest}</button>}
             {sections && <button type="button" className="btn-ghost min-h-11" onClick={discard}>{copy.clear}</button>}
           </div>
         </div>
@@ -203,6 +215,7 @@ export default function FreeTextWorkspace({ current, onApply, onApplyTests, onGo
                           {SECTION_FIELDS.map(field => <option key={field} value={field}>{labels[field]}</option>)}
                         </select>
                       </label>
+                      {section.inferred && <span className="chip" data-testid="free-text-inferred">{copy.suggested}</span>}
                       {edited && <span className="chip">{copy.edited}</span>}
                       {section.applied && <span className="chip text-primary">✓</span>}
                     </div>

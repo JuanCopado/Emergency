@@ -26,6 +26,8 @@ export type WorkspaceSection = {
   body: string;
   include: boolean;
   applied: boolean;
+  /** Destination proposed by suggestFields (rules, not the clinician); cleared as soon as the clinician decides. */
+  inferred?: boolean;
 };
 
 const ALIASES: Record<Exclude<SectionField, 'unassigned'>, string[]> = {

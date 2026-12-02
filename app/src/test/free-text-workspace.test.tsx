@@ -172,3 +172,23 @@ it('uses the edited final document in the note, shows the corrected value in the
   await user.click(screen.getByTestId('note-tab-history'));
   expect((screen.getByLabelText('Motivo de consulta') as HTMLTextAreaElement).value).toBe('disnea de 2 días');
 });
+
+it('suggests apartados for text without headings, keeps them excluded until confirmed and never edits the original', async () => {
+  const user = await open();
+  const HEADLESS = 'Acude por disnea de 2 días.\nHTA y DM2, exfumador.\nAlergia a penicilina.\nPaciente colaborador.\n';
+  const original = screen.getByTestId('free-text-original') as HTMLTextAreaElement;
+  fireEvent.change(original, { target: { value: HEADLESS } });
+  await user.click(screen.getByTestId('free-text-structure'));
+  await user.click(screen.getByTestId('free-text-suggest'));
+  expect(original.value).toBe(HEADLESS);
+  const chips = screen.getAllByTestId('free-text-inferred');
+  expect(chips.length).toBe(3);
+  const boxes = within(screen.getByTestId('free-text-sections')).getAllByRole('checkbox') as HTMLInputElement[];
+  expect(boxes.slice(0, 3).every(b => !b.checked)).toBe(true);
+  await user.click(boxes[0]);
+  expect(screen.getAllByTestId('free-text-inferred').length).toBe(2);
+  await user.click(screen.getByTestId('free-text-apply'));
+  await user.click(screen.getByTestId('note-tab-history'));
+  expect((screen.getByLabelText(/^Motivo/) as HTMLTextAreaElement).value).toContain('disnea');
+  expect((screen.getByLabelText(/^Antecedentes/) as HTMLTextAreaElement).value).not.toContain('HTA');
+});
