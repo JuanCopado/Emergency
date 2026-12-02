@@ -28,7 +28,7 @@ type Draft = {
   draftKind:string; draftName:string; draftOfficial:string; draftAi:string; uploadName:string;
   therapySelection: TherapySelection; therapyWeight: string; therapyAllergiesReviewed: boolean;
   therapeuticPlan: TherapeuticPlan|null; therapeuticReview: TherapeuticReview|null;
-  therapyGeneratedContext: string|null; therapyValidatedSnapshot: string|null;
+  therapyGeneratedContext: string|null; therapyGeneratedFromQuery: boolean; therapyValidatedSnapshot: string|null;
   therapyOriginalSections: TherapeuticSections|null; therapyOriginalMetadata: string|null;
   therapyConfirmations: TherapeuticConfirmations; therapyEditing: boolean; therapyIncludePrevious: boolean;
   // Free-text workspace: original text, the text it was structured from, the proposal and the reviewed copy.
@@ -51,7 +51,7 @@ function emptyDraft(): Draft {
     assessmentLanguage:null,diagnosticAlerts:[],medicationGate:null,diagnosticStale:true,
     mcdt:[],privacyAck:false,clinicianReviewed:false,draftKind:'Outro',draftName:'',draftOfficial:'',draftAi:'',uploadName:'',
     therapySelection:{label:'',module_id:null,selection:'manual'},therapyWeight:'',therapyAllergiesReviewed:false,
-    therapeuticPlan:null,therapeuticReview:null,therapyGeneratedContext:null,therapyValidatedSnapshot:null,
+    therapeuticPlan:null,therapeuticReview:null,therapyGeneratedContext:null,therapyGeneratedFromQuery:false,therapyValidatedSnapshot:null,
     therapyOriginalSections:null,therapyOriginalMetadata:null,
     therapyConfirmations:{individualized:false,medication_safety_reviewed:false},therapyEditing:false,therapyIncludePrevious:false,
     reassessments:[],

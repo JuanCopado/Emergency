@@ -285,6 +285,7 @@ describe('Exact therapeutic plan review', () => {
   it('sends pediatric age in months exclusively, uses explicit weight and requires regeneration after a context change', async () => {
     await openPlan(true); await generate(); await validate();
     const request = vi.mocked(api.generateTherapeuticFlow).mock.calls[0]![0];
+    change(THERAPY_COPY.es.flowQuery, 'SYNTHETIC_UNRELATED_QUERY');
     expect(request.note.encounter.age).toEqual({ years: null, months: 8 });
     expect(request.context).toEqual({ weight_kg: 8.2, allergies_reviewed: true });
     // Only what the physician recorded: reviewed allergies with none listed, medication not recorded (never a negative).
@@ -317,7 +318,10 @@ describe('Exact therapeutic plan review', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Usar esta propuesta' }));
     await waitFor(() => expect(screen.queryByTestId('therapy-alerts-stale')).not.toBeInTheDocument());
     expect(screen.getByLabelText(c.medications)).toHaveValue('SYNTHETIC_PROPOSED_MEDICATION');
-    expect(vi.mocked(api.generateTherapeuticFlow).mock.calls[1]![0].context.weight_kg).toBe(9);
+    const refreshed = vi.mocked(api.generateTherapeuticFlow).mock.calls[1]![0];
+    expect(refreshed.context.weight_kg).toBe(9);
+    expect(refreshed.intent.query).toBeUndefined();
+    expect(refreshed.intent.diagnosis?.module_id).toBe('synthetic-module');
   });
 
   it('discards a suggestion arriving after the case changes', async () => {
@@ -677,6 +681,52 @@ describe('Exact therapeutic plan review', () => {
     expect(api.generateTherapeuticFlow).toHaveBeenCalledTimes(2);
     change(c.flowQuery, ' ');
     expect(apply).toBeDisabled();
+  });
+
+  it.each([false, true])('regenerates an applied FAST plan from its visible query with manual selection %s', async hasSelection => {
+    const c = THERAPY_COPY.es;
+    await openPlan();
+    if (!hasSelection) {
+      change(c.module, '');
+      change(c.diagnosis, '');
+    }
+    const query = 'SYNTHETIC_FAST_QUERY';
+    change(c.flowQuery, query);
+    fireEvent.click(screen.getByRole('button', { name: c.flowRun }));
+    await screen.findByDisplayValue('SYNTHETIC_MEDICATION_REGIMEN');
+    await validate();
+
+    change(c.weight, '71');
+    const warning = within(screen.getByTestId('therapy-alerts-stale'));
+    const refresh = warning.getByRole('button', { name: c.regenerate });
+    expect(refresh).toBeEnabled();
+    change(c.flowQuery, ' ');
+    expect(refresh).toBeDisabled();
+    const currentQuery = 'SYNTHETIC_FAST_QUERY_UPDATED';
+    change(c.flowQuery, currentQuery);
+    vi.mocked(api.generateTherapeuticFlow).mockImplementationOnce(async request => {
+      const response = flowResponse(request);
+      response.plan!.sections.medications = 'SYNTHETIC_FAST_REPLACEMENT';
+      return response;
+    });
+    fireEvent.click(refresh);
+
+    const apply = within(await screen.findByTestId('flow-result')).getByRole('button', { name: c.flowApply });
+    expect(vi.mocked(api.generateTherapeuticFlow).mock.calls[1]![0]).toMatchObject({
+      intent: { query: currentQuery },
+      context: { weight_kg: 71 },
+    });
+    expect(screen.getByLabelText(c.medications)).toHaveValue('SYNTHETIC_MEDICATION_REGIMEN');
+    expect(screen.getByRole('button', { name: 'Validar pauta' })).toBeDisabled();
+    expect(apply).toBeEnabled();
+    change(c.flowQuery, 'SYNTHETIC_FAST_QUERY_AFTER_RESPONSE');
+    expect(apply).toBeDisabled();
+    change(c.flowQuery, currentQuery);
+    expect(apply).toBeEnabled();
+    fireEvent.click(apply);
+    expect(screen.getByLabelText(c.medications)).toHaveValue('SYNTHETIC_FAST_REPLACEMENT');
+    expect(screen.queryByTestId('therapy-alerts-stale')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Validar pauta' })).toBeDisabled();
   });
 
   it('discards a late FAST response when the query changed before the first plan', async () => {
