@@ -178,7 +178,9 @@ async function verifyResultUI(page, fixture, calculated) {
     }
   } else {
     for (const key of ['dose', 'dose_unit', 'withdrawal_ml', 'administration_volume_ml', 'pump_ml_h', 'duration_min']) {
-      assert.equal(await page.locator(`[data-result="${key}"]`).count(), 1, `${fixture.id}: visible calculation field ${key}`);
+      // Campos vacíos no se muestran (F-10): se exige la celda solo si el valor existe.
+      const filled = !(result[key] == null || (Array.isArray(result[key]) && result[key].length === 0));
+      assert.equal(await page.locator(`[data-result="${key}"]`).count(), filled ? 1 : 0, `${fixture.id}: visible calculation field ${key}`);
     }
   }
   // Internal keys (e.g. result_kind, decision_code, infusion_rate_mg_min) are
@@ -190,7 +192,7 @@ async function verifyResultUI(page, fixture, calculated) {
     assert.deepEqual(await structuredDisplay(page.locator(`[data-result="${key}"]`)), expected, `${fixture.id}: complete structured/localized display ${key}`);
     assert.ok(!shown.includes('[object Object]'), `${fixture.id}: unrendered structured result ${key}`);
   }
-  assert.equal(norm(await page.getByTestId('acute-warnings').innerText()), norm(result.monitoring_and_warnings));
+  assert.equal(norm(await page.getByTestId('acute-warnings').innerText()), norm(String(result.monitoring_and_warnings).replace(/\*\*/g, '').replace(/^\s*[-*]\s+/gm, '')));
   return {result_kind: resultKind, visible_result_fields: shownKeys, api_expected_fields: Object.keys(fixture.expect)};
 }
 
