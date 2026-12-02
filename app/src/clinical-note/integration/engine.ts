@@ -945,8 +945,8 @@ export function integrate(state: IntegrationState): IntegratedNote {
     for (const row of meds) {
       const drugTokens = row.key.split(/[ /]/).filter(token => token.length >= 5);
       if (row.current?.status === 'suspended') continue;
-      // Existing contract (engine.test.ts): no class inference against a prescription; the family table is not applied here.
-      if (baseTokens.some(token => drugTokens.includes(token))) {
+      // Family labels (verified ATC J01C table, owner SÍ 2026-12-01) expand to members; drug names never expand to a class.
+      if (tokens.some(token => drugTokens.includes(token))) {
         addFlag('allergy_vs_med', 'alert', [entry.key, ...row.entries.map(medEntry => medEntry.itemKey)], [...new Set(row.entries.map(medEntry => medEntry.docId))], { drug: row.display, allergen: entry.allergy?.name ?? '' });
       }
     }

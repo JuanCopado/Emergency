@@ -33,9 +33,9 @@ describe('drug families (WHO ATC J01C, flag only)', () => {
   });
 });
 
-describe('family table does not change the prescription contract', () => {
-  it('still raises no allergy_vs_med for a class allergy and a member prescription', () => {
-    const note = integrate(stateOf('Alergias: penicilina\nPlan: iniciar amoxicilina 500 mg c/8h'));
-    expect(note.flags.some(flag => flag.code === 'allergy_vs_med')).toBe(false);
+describe('family table applied to prescriptions (owner SÍ 2026-12-01)', () => {
+  it('flags a class allergy against a member prescription, but not a cephalosporin', () => {
+    expect(integrate(stateOf('Alergias: penicilina\nPlan: iniciar amoxicilina 500 mg c/8h')).flags.some(flag => flag.code === 'allergy_vs_med')).toBe(true);
+    expect(integrate(stateOf('Alergias: penicilina\nPlan: iniciar cefuroxima 500 mg c/12h')).flags.some(flag => flag.code === 'allergy_vs_med')).toBe(false);
   });
 });

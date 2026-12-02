@@ -78,11 +78,15 @@ Plan: iniciar amoxicilina 500 mg c/8h`));
     expect(note.flags.find(flag => flag.code === 'allergy_contradiction')?.severity).toBe('alert');
   });
 
-  it('flags a prescribed drug that matches a documented allergen, with no class inference', () => {
+  it('flags a prescribed drug that matches a documented allergen; a class label expands only through the verified family table', () => {
     const exact = integrate(stateOf('Alergias: amoxicilina\nPlan: iniciar amoxicilina 500 mg c/8h'));
     expect(exact.flags.some(flag => flag.code === 'allergy_vs_med')).toBe(true);
     const classOnly = integrate(stateOf('Alergias: penicilina\nPlan: iniciar amoxicilina 500 mg c/8h'));
-    expect(classOnly.flags.some(flag => flag.code === 'allergy_vs_med')).toBe(false);
+    expect(classOnly.flags.some(flag => flag.code === 'allergy_vs_med')).toBe(true);
+    const cephalosporin = integrate(stateOf('Alergias: penicilina\nPlan: iniciar cefuroxima 500 mg c/12h'));
+    expect(cephalosporin.flags.some(flag => flag.code === 'allergy_vs_med')).toBe(false);
+    const reverse = integrate(stateOf('Alergias: amoxicilina\nPlan: iniciar ampicilina 500 mg c/8h'));
+    expect(reverse.flags.some(flag => flag.code === 'allergy_vs_med')).toBe(false);
   });
 });
 
