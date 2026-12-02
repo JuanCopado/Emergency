@@ -66,6 +66,45 @@ function reviewForExport() {
 }
 
 describe('Exact therapeutic plan review', () => {
+  it('reviews the effective plan, including transferred text outside the medication section', async () => {
+    await openPlan();
+    tab('history');
+    fireEvent.change(screen.getByLabelText(/^Medicación habitual/), { target: { value: 'metformina\nenalapril' } });
+    tab('plan');
+    change('Plan médico', 'continuar metformina');
+    expect(screen.getByTestId('medication-review')).toHaveTextContent('enalapril');
+    expect(screen.getByTestId('medication-review')).not.toHaveTextContent('metformina');
+
+    await generate();
+    expect(screen.getByTestId('medication-review')).toHaveTextContent('metformina');
+    expect(screen.getByTestId('medication-review')).toHaveTextContent('enalapril');
+    await validate();
+
+    tab('text');
+    fireEvent.change(screen.getByTestId('free-text-final'), { target: { value: 'Plan:\ncontinuar enalapril' } });
+    fireEvent.click(screen.getByTestId('free-text-review-plan'));
+    fireEvent.change(screen.getByTestId('final-plan-target'), { target: { value: 'disposition' } });
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    fireEvent.click(screen.getByTestId('final-plan-apply'));
+    expect(screen.getByTestId('medication-review')).toHaveTextContent('metformina');
+    expect(screen.getByTestId('medication-review')).not.toHaveTextContent('enalapril');
+
+    reviewForExport();
+    expect(screen.getByRole('button', { name: 'JSON' })).toBeDisabled();
+    tab('plan');
+    await validate();
+    reviewForExport();
+    fireEvent.click(screen.getByRole('button', { name: 'JSON' }));
+    await waitFor(() => expect(api.exportClinicalNote).toHaveBeenCalledTimes(1));
+    const exported = vi.mocked(api.exportClinicalNote).mock.calls[0]![0];
+    expect(exported.therapeutic_plan?.sections.disposition).toBe('continuar enalapril');
+    expect(exported.assessment.treatment_suggestions).toEqual([]);
+
+    tab('plan');
+    fireEvent.click(screen.getByTestId('final-plan-undo'));
+    expect(screen.getByTestId('medication-review')).toHaveTextContent('enalapril');
+  });
+
   it('requires explicit medical confirmation, turns green, exports one plan and invalidates any later clinical edit', async () => {
     await openPlan(); await generate();
     expect(screen.getByRole('button', { name: 'Validar pauta' })).toBeDisabled();
