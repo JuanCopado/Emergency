@@ -4,8 +4,6 @@ import { Fragment, type ReactNode } from 'react';
  * Minimal, safe rendering of the Markdown subset used by the canonical texts: headings (#), **bold**,
  * bullet and numbered lists, paragraphs. React nodes only (no HTML injection); the wording is never changed.
  */
-export const hasMarkdown = (text: string) => /^\s{0,3}#{1,6}\s|\*\*[^*\n]+\*\*|^\s*[-*]\s+\S|^\s*\d+[.)]\s+\S/m.test(text);
-
 function inline(text: string): ReactNode[] {
   return text.split(/(\*\*[^*\n]+\*\*)/g).filter(Boolean).map((part, index) =>
     /^\*\*[^*\n]+\*\*$/.test(part) ? <strong key={index}>{part.slice(2, -2)}</strong> : part);

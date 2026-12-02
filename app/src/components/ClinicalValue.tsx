@@ -1,7 +1,8 @@
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import { useFormat } from '../lib/useFormat';
 import { formatCanonicalNumber } from '../lib/format';
-import MiniMarkdown, { hasMarkdown } from './MiniMarkdown';
+import MiniMarkdown from './MiniMarkdown';
+import { hasMarkdown } from '../lib/hasMarkdown';
 type Concentration = { value: number; unit: string; role?: string };
 const isConcentration = (v: unknown): v is Concentration => typeof v === 'object' && v !== null && !Array.isArray(v) &&
   typeof (v as Concentration).value === 'number' && typeof (v as Concentration).unit === 'string' && Object.keys(v).every(k => ['value', 'unit', 'role'].includes(k));

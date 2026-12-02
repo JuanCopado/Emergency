@@ -1,4 +1,5 @@
-import MiniMarkdown, { hasMarkdown } from '../components/MiniMarkdown';
+import MiniMarkdown from '../components/MiniMarkdown';
+import { hasMarkdown } from '../lib/hasMarkdown';
 import CountryReferences from '../components/CountryReferences';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
