@@ -1,4 +1,5 @@
 import { useClinicalUi } from '../i18n/useClinicalUi';
+import ClinicalValue from './ClinicalValue';
 
 type News2 = {
   components?: Record<string, number>;
@@ -33,6 +34,7 @@ export default function News2Result({ result }: { result: News2 }) {
   const band = result.trigger_band ? bands[result.trigger_band] ?? result.trigger_band : null;
   return (
     <div className="space-y-3" data-testid="news2-result">
+      <div className="space-y-3" data-testid="news2-summary">
       {band && <p className="text-lg font-semibold">{band}</p>}
       {result.single_parameter_score_3 && <p>{ui('Hay al menos un parámetro con 3 puntos.')}</p>}
       {result.spo2_scale != null && <p className="text-sm text-muted">{ui('Escala de SpO₂ utilizada: {{scale}}', { scale: result.spo2_scale })}</p>}
@@ -46,6 +48,11 @@ export default function News2Result({ result }: { result: News2 }) {
       )}
       {warning && <p className="text-sm">{warning}</p>}
       <p className="text-sm text-muted">{ui('La acción de escalada se decide según el protocolo local; esta calculadora no define acciones por banda.')}</p>
+      </div>
+      <details open>
+        <summary className="min-h-11 cursor-pointer font-semibold">{ui('Datos canónicos completos (técnico)')}</summary>
+        <ClinicalValue value={result} sourceLanguage="es" />
+      </details>
     </div>
   );
 }
