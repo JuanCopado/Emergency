@@ -312,6 +312,17 @@ function ClinicalNoteEditor(){
    changed.forEach(field=>setters[field](next[field]));
    if(changed.length) touch();
  }
+ // Analytical lines typed by the clinician in the free text: appended once as a clinician-entered laboratory report.
+ function applyFreeTextTests(bodies:string[]):number{
+   const existing=new Set(reports.laboratory.filter(r=>r.source_reference==='texto-libre').map(r=>(r.official_report||'').trim()));
+   const fresh=bodies.filter((body,i)=>!existing.has(body)&&bodies.indexOf(body)===i);
+   if(!fresh.length) return 0;
+   const items:ReportItem[]=fresh.map(body=>({kind:'laboratory_report',time_label:null,provenance:'clinician_entry',source_reference:'texto-libre',
+     official_report:body,ai_interpretation:null,findings:null,impression:null,limitations:[],privacy_checked:true,burned_in_identifiers_checked:true,routed_modules:[]}));
+   setReports(current=>({...current,laboratory:[...current.laboratory,...items]}));
+   touch();
+   return items.length;
+ }
  // Discharge documents are written after the plan: they need a new note review but do not change the clinical case.
  function touchDischarge(){setClinicianReviewed(false);}
  // The integrated report only fills an EMPTY professional report: an existing one is never overwritten.
@@ -780,7 +791,7 @@ function ClinicalNoteEditor(){
  }
 
  const content=<>
-   {tab==='text'&&<div className="space-y-4"><FreeTextWorkspace current={{chief,hpi,pmh,meds,allergies,exam,problems,plan}} onApply={applyWorkspace} onGoExport={()=>setTab('export')} hasIdentifier={hasLocalIdentifierLabel}/><IntegrationPanel current={{chief,hpi,pmh,meds,allergies,exam,problems,plan}} onApply={applyWorkspace} onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/></div>}
+   {tab==='text'&&<div className="space-y-4"><FreeTextWorkspace current={{chief,hpi,pmh,meds,allergies,exam,problems,plan}} onApply={applyWorkspace} onApplyTests={applyFreeTextTests} onGoExport={()=>setTab('export')} hasIdentifier={hasLocalIdentifierLabel}/><IntegrationPanel current={{chief,hpi,pmh,meds,allergies,exam,problems,plan}} onApply={applyWorkspace} onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/></div>}
    {tab==='history'&&<section className={card}><h2 className="text-lg font-bold">{ui("História clínica")}</h2><div className="mt-4 grid gap-4">
     <label><span className="label">{ui("Motivo de consulta")}</span><textarea className="input min-h-20" value={chief} onChange={e=>{setChief(e.target.value);touch()}}/></label>
     <label><span className="label">{ui("História da doença atual")}</span><textarea className="input min-h-32" value={hpi} onChange={e=>{setHpi(e.target.value);touch()}}/></label>

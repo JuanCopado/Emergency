@@ -8,6 +8,8 @@ type Props = {
   current: Record<NoteField, string>;
   /** Receives the full next values and the fields that really changed; the page applies them through its own setters. */
   onApply: (next: Record<NoteField, string>, changed: NoteField[]) => void;
+  /** Analytical results written by the clinician: appended as a clinician-entered laboratory report. Returns how many were new. */
+  onApplyTests?: (bodies: string[]) => number;
   onGoExport: () => void;
   /** Same local identifier screen the rest of the note uses. */
   hasIdentifier: (text: string) => boolean;
@@ -24,7 +26,7 @@ function fill(template: string, values: Record<string, string | number>) {
  * 2) a proposal that only splits that text at headings already written in it; 3) a reviewed, freely
  * editable copy. Applying to the note appends to fields and never overwrites or duplicates content.
  */
-export default function FreeTextWorkspace({ current, onApply, onGoExport, hasIdentifier }: Props) {
+export default function FreeTextWorkspace({ current, onApply, onApplyTests, onGoExport, hasIdentifier }: Props) {
   const copy = useTextWorkspaceCopy();
   const [text, setText] = useNoteDraftField('workspaceText');
   const [source, setSource] = useNoteDraftField('workspaceSource');
@@ -93,14 +95,20 @@ export default function FreeTextWorkspace({ current, onApply, onGoExport, hasIde
     if (!sections || stale) return;
     const plan = planApplication(sections, current);
     const changed = (Object.keys(plan.next) as NoteField[]).filter(field => plan.next[field] !== current[field]);
-    if (!plan.appliedIds.length && !plan.alreadyPresentIds.length) {
+    const testSections = sections.filter(section => section.include && section.body.trim() && section.field === 'tests');
+    const testIds = new Set(testSections.map(section => section.id));
+    const noTargetIds = plan.noTargetIds.filter(id => !testIds.has(id));
+    const testsAdded = testSections.length && onApplyTests ? onApplyTests(testSections.map(section => section.body.trim())) : 0;
+    const testsRouted = onApplyTests ? testSections.length : 0;
+    if (!plan.appliedIds.length && !plan.alreadyPresentIds.length && !testsRouted) {
       setStatus(copy.applyNothing);
       return;
     }
     if (changed.length) onApply(plan.next, changed);
-    const done = new Set([...plan.appliedIds, ...plan.alreadyPresentIds]);
+    const done = new Set([...plan.appliedIds, ...plan.alreadyPresentIds, ...(onApplyTests ? testIds : [])]);
     setSections(previous => (previous ?? []).map(section => (done.has(section.id) ? { ...section, applied: true } : section)));
-    setStatus(fill(copy.applyDone, { applied: plan.appliedIds.length, same: plan.alreadyPresentIds.length, none: plan.noTargetIds.length }));
+    const none = noTargetIds.length + (onApplyTests ? 0 : testSections.length);
+    setStatus(fill(copy.applyDone, { applied: plan.appliedIds.length + testsAdded, same: plan.alreadyPresentIds.length + (testsRouted - testsAdded), none }));
   }
 
   return (
