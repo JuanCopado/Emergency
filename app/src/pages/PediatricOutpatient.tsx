@@ -325,7 +325,7 @@ function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValu
       <h2 className="text-xl font-bold">{response.blocked ? ui("Cálculo bloqueado") : ui("Resultado aritmético — requiere revisión clínica")}</h2>
       <p>{response.safety.prescription_status}</p>
       {!response.blocked && <TranslationNotice translated={text.translated} />}
-      {response.safety.alerts.map((a, i) => <p key={i} className={`rounded-xl border p-3 ${a.severity === 'STOP' ? 'border-danger bg-surface text-danger' : 'border-warn bg-warn-bg text-warn'}`}><strong>{a.severity === 'STOP' ? '⛔ ' : '⚠ '}{a.severity}: </strong>{text.text(a.message)} {a.action}</p>)}
+      {response.safety.alerts.map((a, i) => <p key={i} className={`rounded-xl border p-3 ${a.severity === 'STOP' ? 'border-danger bg-surface text-danger' : 'border-warn bg-warn-bg text-warn'}`}><strong>{a.severity === 'STOP' ? '⛔ ' : '⚠ '}{a.severity}: </strong>{text.text(a.message)} {text.text(a.action)}</p>)}
       {!response.blocked && response.result && <ResultSummary result={response.result} regimen={regimen} />}
       {!response.blocked && response.result && response.export_report && calculation && <details className="border-t border-border pt-3">
         <summary className="min-h-11 cursor-pointer font-bold">{ui("Exportar o imprimir")}</summary>

@@ -16,6 +16,7 @@ interface Props {
 
 export function NumberField({ label, value, onChange, suffix, hint, error, id, testId, placeholder, large }: Props) {
   const ui = useClinicalUi();
+  const defaultHint = hint === undefined;
   hint = hint ?? ui("Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.");
   const autoId = useId();
   const inputId = id ?? autoId;
@@ -51,7 +52,7 @@ export function NumberField({ label, value, onChange, suffix, hint, error, id, t
         )}
       </div>
       {hint && !error && (
-        <p id={hintId} className="mt-1 text-xs text-muted">
+        <p id={hintId} className={defaultHint ? 'sr-only' : 'mt-1 text-xs text-muted'}>
           {hint}
         </p>
       )}
