@@ -2,6 +2,7 @@
 
 EXPORT_TRANSLATIONS = {
     "Nota Clínica de Apoio ao Diagnóstico": {"en": "Clinical note for diagnostic support", "zh": "诊断支持病历"},
+    "Relatório profissional": {"en": "Professional report", "zh": "专业报告"},
     "Contexto clínico": {"en": "Clinical context", "zh": "临床背景"},
     "História clínica": {"en": "Clinical history", "zh": "病史"},
     "Antecedentes pessoais": {"en": "Past medical history", "zh": "既往病史"},
