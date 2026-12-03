@@ -4,6 +4,7 @@ import type { ClinicalAssessment, ClinicalNotePayload, PreparedUpload, ReviewSta
 
 import type { WorkspaceSection, WorkspaceUndo } from './textStructuring';
 import type { FinalCollectionsUndo, PlanTextTransfer } from './finalDocument';
+import type { IntegrationCollectionSnapshot } from './integration/reports';
 import type { Reassessment } from './reassessment';
 import { emptyState as emptyIntegration, type IntegrationState } from './integration/engine';
 
@@ -35,11 +36,14 @@ type Draft = {
   // Free-text workspace: original text, the text it was structured from, the proposal and the reviewed copy.
   reassessments: Reassessment[];
   workspaceText: string; workspaceSource: string|null; workspaceSections: WorkspaceSection[]|null;
+  // Null for an independently written final. Corrections retain the generated source until the final is cleared.
+  workspaceFinalOrigin: { generatedFrom: string; reviewedAgainst?: string } | null;
   workspaceFinal: string; workspaceFinalEdited: boolean; workspaceUndo: WorkspaceUndo|null;
   workspacePlanTransfer: PlanTextTransfer|null;
   workspaceCollectionsUndo: FinalCollectionsUndo|null;
   // Local, in-memory integration of several documents: sources, the clinician's corrections and acknowledgements.
   integration: IntegrationState;
+  integratedCollectionSnapshot: IntegrationCollectionSnapshot;
   ocrOriginals: Record<string, OcrOriginal>;
 };
 let sequence = 0;
@@ -57,8 +61,8 @@ function emptyDraft(): Draft {
     therapyOriginalSections:null,therapyOriginalMetadata:null,
     therapyConfirmations:{individualized:false,medication_safety_reviewed:false},therapyEditing:false,therapyIncludePrevious:false,
     reassessments:[],
-    workspaceText:'',workspaceSource:null,workspaceSections:null,workspaceFinal:'',workspaceFinalEdited:false,workspaceUndo:null,workspacePlanTransfer:null,workspaceCollectionsUndo:null,
-    integration:emptyIntegration(),ocrOriginals:{},
+    workspaceText:'',workspaceSource:null,workspaceSections:null,workspaceFinal:'',workspaceFinalOrigin:null,workspaceFinalEdited:false,workspaceUndo:null,workspacePlanTransfer:null,workspaceCollectionsUndo:null,
+    integration:emptyIntegration(),integratedCollectionSnapshot:{},ocrOriginals:{},
   };
 }
 function hasContent(draft: Draft) {
@@ -92,6 +96,13 @@ export function ClinicalNoteDraftScope({children}:{children:ReactNode}) {
   const session = useContext(DraftContext);
   if (!session) return <ClinicalNoteDraftProvider><ClinicalNoteDraftScope>{children}</ClinicalNoteDraftScope></ClinicalNoteDraftProvider>;
   return <Fragment key={session.draft.encounter}>{children}</Fragment>;
+}
+
+// eslint-disable-next-line react-refresh/only-export-components
+export function useFinalSourceChanged(): boolean {
+  const { draft } = useClinicalNoteDraft();
+  const origin = draft.workspaceFinalOrigin;
+  return Boolean(origin && draft.workspaceFinal.trim() && (origin.reviewedAgainst ?? origin.generatedFrom) !== draft.workspaceText);
 }
 
 // eslint-disable-next-line react-refresh/only-export-components

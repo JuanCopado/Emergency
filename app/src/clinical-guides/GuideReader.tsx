@@ -1,10 +1,11 @@
-import {urgent,UrgentFlow} from './UrgentFlow';
+import {UrgentFlow} from './UrgentFlow';
 import {SodiumReview} from './SodiumReview';
 import frenchAxes from './axes.fr.json';
 import axes from './axes.json';
 import {DecisionPath} from './DecisionPath';
 import type { CanonicalGuide } from './canonical';
-import { ClinicalFlow, hasFlow } from './ClinicalFlow';
+import { ClinicalFlow } from './ClinicalFlow';
+import { hasFlow, urgent } from './flowAvailability';
 import { Sedation } from './StudyMap';
 
 function InlineSource({text}:{text:string}) {

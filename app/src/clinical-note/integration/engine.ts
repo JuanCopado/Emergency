@@ -84,6 +84,8 @@ export type Flag = {
 export type Override = { text?: string; deleted?: boolean; section?: Section };
 export type ManualItem = { id: string; section: Section; text: string };
 export type IntegrationState = {
+  /** Exact pasted input explicitly removed by the clinician; kept only in the episode draft. */
+  excludedPaste?: string;
   docs: SourceDoc[]; overrides: Record<string, Override>; manual: ManualItem[];
   acknowledged: string[];
   /** Documents the clinician confirmed as belonging to this patient despite an identity warning. */
@@ -107,6 +109,8 @@ export type LabSeries = { key: string; name: string; points: { date: string | nu
 export type IntegratedNote = {
   /** Visible items (corrections applied, deleted ones removed), in document order. */
   items: Item[];
+  /** Fragments removed from this draft, available for explicit restoration in the editor only. */
+  removedItems: Pick<Item, 'key' | 'section' | 'text'>[];
   flags: Flag[]; meds: MedRow[]; series: LabSeries[]; missing: Section[];
   /** Corrections whose source fragment is no longer present: kept, never dropped. */
   orphans: { key: string; override: Override }[];
@@ -384,6 +388,10 @@ function parseLabs(folded: string, ctx: Ctx, gasOnly?: boolean): Fact[] {
 const DOSE_NUM = '\\d+(?:[.,]\\d+)?(?:\\/\\d+(?:[.,]\\d+)?)?';
 const DOSE_RE = new RegExp(`(${DOSE_NUM})\\s*(mg|g|mcg|µg|ug|ui|u|ml|meq|mmol|%)(?![\\p{L}])`, 'iu');
 const CUE_PREFIX = /^(?:se\s+(?:le\s+)?(?:administra|administro|pauta|pauto|prescribe|inicia|inicio|suspende|suspendio|retira|puso|pone|reintroduce)|reintroduce|reintroducir|administrad[oa]|pautad[oa]|prescrit[oa]|iniciar|iniciad[oa]|suspendid[oa]|suspender|habitual(?:mente)?|refiere\s+tomar|refere\s+tomar|toma(?:\s+actualmente)?|tomaba|mantiene|mantem|en tratamiento con|recibio|recibe|retirad[oa])\b\s*(?:de|con|el|la)?\s*/;
+// An aside about a missing regimen may refer to a previous prescription without stating a new action.
+const MISSING_REGIMEN_ASIDE = /\((?:pauta|dosis) no consta\b[^)]*\)/g;
+// Outside those asides, suppress only the missing-regimen wording and keep any separate prescription cue.
+const MISSING_REGIMEN = /\b(?:sin (?:pauta|dosis)(?: (?:indicada|prescrita))?|no consta (?:la )?(?:pauta|dosis)|(?:pauta|dosis) (?:no consta|no documentada|no especificada|desconocida))\b/g;
 const STATUS_CUES: [MedStatus, RegExp][] = [
   ['suspended', /\b(suspend\w*|retirad\w*|retira\w*|discontinu\w*|stop|dejo de|dejar de)\b/],
   ['administered', /\b(administr\w*|recibi\w*|recibe|se\s+(?:le\s+)?(?:puso|pone)|puesto|bolo|perfusion|perfundid\w*|dosis unica)\b/],
@@ -433,8 +441,7 @@ function parseMed(text: string, section: Section, inherit?: { written: string; k
     key = drugKey(generic);
   }
   folded = folded.replace(/\s+/g, ' ');
-  // Missing regimen or dose is a statement about documentation, not a prescription cue.
-  const statusText = folded.replace(/\((?:pauta|dosis) no consta\b[^)]*\)/g, '');
+  const statusText = folded.replace(MISSING_REGIMEN_ASIDE, ' ').replace(MISSING_REGIMEN, ' ');
   const freq = (FREQ_RE.exec(folded)?.[1] ?? FREQ_RE.exec(folded)?.[2] ?? null)?.replace(/^\//, '') ?? null;
   const route = ROUTE_RE.exec(folded)?.[1] ?? null;
   return { drug: written, key, dose: dose ? `${dose[1]} ${dose[2]}` : null, freq, route, status: statusOf(statusText, section), action: MED_ACTION.test(folded) };
@@ -954,9 +961,13 @@ export function integrate(state: IntegrationState, options: IntegrationOptions =
   const orphans = Object.entries(state.overrides).filter(([key]) => !present.has(key)).map(([key, override]) => ({ key, override }));
   for (const orphan of orphans) addFlag('orphan_correction', 'warn', [orphan.key], [], {});
   const visible: Item[] = [];
+  const removedItems: IntegratedNote['removedItems'] = [];
   for (const item of items) {
     const override = state.overrides[item.key];
-    if (override?.deleted) continue;
+    if (override?.deleted) {
+      removedItems.push({ key: item.key, section: override.section ?? item.section, text: override.text?.trim() || item.raw });
+      continue;
+    }
     if (override?.section) item.section = override.section;
     if (override?.text !== undefined && override.text !== item.raw) { item.text = override.text; item.edited = true; }
     visible.push(item);
@@ -1130,7 +1141,7 @@ export function integrate(state: IntegrationState, options: IntegrationOptions =
 
   // "Not documented" is only said of a section with no text at all; text that could not be classified is reported as such.
   const missing = CORE_SECTIONS.filter(section => !visible.some(item => item.section === section && item.text.trim()));
-  return { items: visible, flags: [...flagsMap.values()], meds, series, missing, orphans, blocking: quarantined.length > 0, referenceDate, quarantined, needsReference: verdict.needsReference && quarantined.length > 0, referenceDocId: verdict.reference, docTypes, corrections, unsupported, replaced };
+  return { items: visible, removedItems, flags: [...flagsMap.values()], meds, series, missing, orphans, blocking: quarantined.length > 0, referenceDate, quarantined, needsReference: verdict.needsReference && quarantined.length > 0, referenceDocId: verdict.reference, docTypes, corrections, unsupported, replaced };
 }
 
 /** Suggested scope of a newly added document: clearly older than the current episode means "earlier report". */

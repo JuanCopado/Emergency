@@ -1,4 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 import urllib.request,json,time
 base=Path.home()/'E191fuentes'
@@ -19,5 +20,5 @@ def get(t,i):
 for t in ['medicamentos','presentaciones']:
  d=get(t,1)
  with ThreadPoolExecutor(4) as pool:
-  rows=[x for page in pool.map(lambda i:get(t,i),range(1,2+(d['totalFilas']-1)//d['tamanioPagina'])) for x in page['resultados']]
+  rows=[x for page in pool.map(partial(get, t),range(1,2+(d['totalFilas']-1)//d['tamanioPagina'])) for x in page['resultados']]
  print(t,len(rows),d['totalFilas'],flush=True)

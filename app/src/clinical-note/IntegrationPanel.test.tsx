@@ -82,6 +82,64 @@ describe('integration panel', () => {
     expect(screen.getByTestId('integration-report').textContent ?? (screen.getByTestId('integration-report') as HTMLTextAreaElement).value).not.toMatch(/normal/i);
   });
 
+  it('requires a new extraction before a changed pasted source can be used in any output', () => {
+    const onUseAsReport = vi.fn(() => 'added' as const);
+    const { onApply } = setup(onUseAsReport);
+    paste('Motivo de consulta: texto inicial');
+    fireEvent.click(screen.getByTestId('integration-extract'));
+    paste('Motivo de consulta: texto corregido');
+    const outputs = screen.getByTestId('integration-reports');
+    for (const button of ['integration-apply', 'integration-use-report', 'integration-copy']) {
+      expect(within(outputs).getByTestId(button)).toBeDisabled();
+      fireEvent.click(within(outputs).getByTestId(button));
+    }
+    expect(within(outputs).getByRole('button', { name: /JSON/ })).toBeDisabled();
+    expect(within(outputs).queryByRole('textbox')).toBeNull();
+    expect(onApply).not.toHaveBeenCalled();
+    expect(onUseAsReport).not.toHaveBeenCalled();
+    fireEvent.click(within(outputs).getByRole('button', { name: 'Extraer y estructurar' }));
+    expect((screen.getByTestId('integration-report') as HTMLTextAreaElement).value).toContain('texto corregido');
+    fireEvent.click(screen.getByTestId('integration-apply'));
+    expect(onApply).toHaveBeenCalledWith({ ...empty, chief: 'texto corregido' }, ['chief']);
+  });
+
+  it('checks a pending first paste against an imported PDF and respects an explicit removal for that exact paste', async () => {
+    setup();
+    const original = 'Nombre: UNO SINTETICO\nVarón de 70 años\nMotivo de consulta: episodio uno';
+    paste(original);
+    const pdf = delayedPdf();
+    fireEvent.change(screen.getByTestId('integration-files'), { target: { files: [new File(['%PDF'], 'dos.pdf', { type: 'application/pdf' })] } });
+    await pdf.finish(['Nombre: DOS SINTETICO', 'Mujer de 30 años', 'Motivo de consulta: episodio dos']);
+    expect(screen.getByTestId('integration-apply')).toBeDisabled();
+    fireEvent.click(screen.getByTestId('integration-extract'));
+    const quarantined = screen.getAllByTestId('integration-quarantined');
+    expect(quarantined).toHaveLength(2);
+    const pasted = quarantined.find(row => row.textContent?.includes('Texto de esta pantalla'))!;
+    fireEvent.click(within(pasted).getByRole('button', { name: 'Quitar documento' }));
+    fireEvent.click(screen.getByTestId('integration-extract'));
+    expect(screen.getByTestId('integration-apply')).toBeEnabled();
+    expect(screen.getByTestId('free-text-original')).toHaveValue(original);
+    expect((screen.getByTestId('integration-report') as HTMLTextAreaElement).value).not.toContain('episodio uno');
+    paste('Nombre: TRES SINTETICO\nMotivo de consulta: otro episodio');
+    expect(screen.getByTestId('integration-apply')).toBeDisabled();
+  });
+
+  it('can restore the last removed fragment with its edited text and original source intact', () => {
+    setup();
+    paste('Motivo de consulta: texto original');
+    fireEvent.click(screen.getByTestId('integration-extract'));
+    const item = screen.getByTestId('integration-item');
+    fireEvent.change(within(item).getByRole('textbox'), { target: { value: 'texto revisado' } });
+    fireEvent.click(within(item).getByRole('button', { name: 'Quitar' }));
+    expect(screen.queryByTestId('integration-reports')).toBeNull();
+    const removed = screen.getByText('texto revisado').closest('li')!;
+    fireEvent.click(within(removed).getByRole('button', { name: 'Restaurar' }));
+    const restored = screen.getByTestId('integration-item');
+    expect(within(restored).getByRole('textbox')).toHaveValue('texto revisado');
+    fireEvent.click(within(restored).getByRole('button', { name: /Ver en el original/ }));
+    expect(within(restored).getByTestId('integration-quote')).toHaveTextContent('texto original');
+  });
+
   it('shows the original fragment of an item and keeps the clinician edit when another document is added', async () => {
     setup();
     paste(PASTE);
@@ -257,6 +315,20 @@ describe('integration panel', () => {
     expect(screen.getByTestId('integration-note').textContent).toMatch(/cefalea/);
     fireEvent.click(screen.getByTestId('integration-apply'));
     expect(onApply).toHaveBeenCalled();
+  });
+
+  it('requests a new identity decision after replacing the pasted source that anchored an accepted conflict', async () => {
+    setup();
+    paste('Nombre: UNO SINTETICO\nVarón de 70 años\nMotivo de consulta: episodio uno');
+    fireEvent.click(screen.getByTestId('integration-extract'));
+    await upload(new File(['Nombre: DOS SINTETICO\nMujer de 30 años\nMotivo de consulta: episodio dos'], 'dos.txt', { type: 'text/plain' }));
+    fireEvent.click((await screen.findAllByTestId('integration-set-reference'))[0]!);
+    fireEvent.click(within(screen.getByTestId('integration-quarantined')).getByRole('button', { name: 'Es del mismo paciente' }));
+    expect(screen.getByTestId('integration-apply')).toBeEnabled();
+    paste('Nombre: TRES SINTETICO\nVarón de 85 años\nMotivo de consulta: episodio tres');
+    fireEvent.click(screen.getByTestId('integration-extract'));
+    expect(screen.getAllByTestId('integration-quarantined')).toHaveLength(2);
+    expect(screen.queryByTestId('integration-reports')).toBeNull();
   });
 
   it('declares a scanned PDF as not read instead of inventing its content', async () => {

@@ -20,7 +20,7 @@ const aliases:Record<string,string>={
  'bronchiolitis':'bronquiolitis|bronquiolite','pediatric-dka':'cad pediatrica','pediatric-acute-asthma':'asma pediatrica'
 };
 const rows=Object.entries(titles);
-export function planMatches(text:string){
+function planMatches(text:string){
  const q=' '+fold(text)+' ';
  if(/\b(sin|sem|no|nao|niega|nega|descartado|antecedente|previo|antigo|historico)\b/.test(q.replace(/\b(sin|sem) (alergias|medicacion|medicacao|medicamentos)\b/g,'')))return [];
  return rows.filter(([id,pair])=>[...pair,...(aliases[id]?.split('|')??[])].some(s=>q.includes(' '+fold(s)+' '))).map(([id])=>id);

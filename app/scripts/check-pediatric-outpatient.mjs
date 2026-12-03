@@ -68,7 +68,10 @@ try {
   // Use a valid synthetic weight so the request reaches the volume-rounding guard.
   await page.getByLabel('Peso ideal (kg)', {exact: true}).fill('1');
   await page.getByLabel('Concentración verificada (mg/mL)', {exact: true}).fill('1500');
+  const verifiedProduct = page.getByLabel('He verificado la concentración del producto exacto', {exact: true});
+  assert.equal(await verifiedProduct.isChecked(), false);
   await page.getByLabel('Presentación externa al registro: ficha técnica comprobada', {exact: true}).check();
+  await verifiedProduct.check();
   assert.equal(await result().count(), 0);
   const roundedZero = page.waitForResponse(response => response.url().endsWith('/api/pediatric-outpatient/calculate'));
   await calculate();

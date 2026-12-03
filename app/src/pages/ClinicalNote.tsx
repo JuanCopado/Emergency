@@ -23,8 +23,9 @@ import { applyFlowProposal, applyReviewedTestNote, flowRequestSnapshot, isCurren
 import FreeTextWorkspace from '../clinical-note/FreeTextWorkspace';
 import FinalTextExportNotice from '../clinical-note/FinalTextExportNotice';
 import FinalPlanTransferPanel from '../clinical-note/FinalPlanTransferPanel';
-import { appendProposalCollections, createPlanTransfer, FINAL_EVOLUTION_SOURCE, getFinalPlanText, PROPOSAL_EVOLUTION_SOURCE, planTransferMatches, readFinalDocumentFields, rewriteFinalDocumentFields, snapshotFinalCollections, undoFinalDocumentFields, undoPlanTransfer, type PlanTransferState } from '../clinical-note/finalDocument';
+import { appendProposalCollections, createPlanTransfer, FINAL_EVOLUTION_SOURCE, getFinalPlanText, PROPOSAL_EVOLUTION_SOURCE, planTransferMatches, readFinalDocumentFields, rewriteFinalDocumentFields, snapshotFinalCollections, undoFinalDocumentFields, undoPlanTransfer, type FinalDocumentCollections, type PlanTransferState } from '../clinical-note/finalDocument';
 import IntegrationPanel from '../clinical-note/IntegrationPanel';
+import { useIntegrationCopy } from '../clinical-note/integrationCopy';
 import { TEXT_WORKSPACE_COPY, useTextWorkspaceCopy } from '../clinical-note/textWorkspaceCopy';
 import { NOTE_FIELDS, planApplication, planFinalUndo, snapshotWorkspaceFields, type FinalNoteField, type FinalNoteValues, type NoteField, type WorkspaceSection } from '../clinical-note/textStructuring';
 import { useTherapyCopy } from '../clinical-note/therapyCopy';
@@ -34,7 +35,7 @@ import { hasTherapeuticReceipt, THERAPEUTIC_SECTION_KEYS, therapyContextSnapshot
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { connectionErrorMessage, effectiveCategoryLabel, excludedContainer, kindSourceMessage, mediaPrivacyMessages, mediaQualityMessages, reviewMessage, uploadError } from '../clinical-note/imageReview';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
-import { ClinicalNoteDraftScope, useClinicalNoteDraft, useNoteDraftField, type NoteTab, type McdtCard } from '../clinical-note/draft';
+import { ClinicalNoteDraftScope, useClinicalNoteDraft, useFinalSourceChanged, useNoteDraftField, type NoteTab, type McdtCard } from '../clinical-note/draft';
 import { useTranslation } from 'react-i18next';
 import {
   acceptClinicalUpload,
@@ -195,7 +196,10 @@ function ClinicalNoteEditor(){
    if([...searchParams.keys()].some(key=>key!=='tab')){const tab=searchParams.get('tab');setSearchParams(tab?{tab}:{},{replace:true});}
  },[]); // eslint-disable-line react-hooks/exhaustive-deps
  const workspaceCopy=useTextWorkspaceCopy();
+ const integrationCopy=useIntegrationCopy();
+ const integrationFiles=useRef<HTMLInputElement>(null);
  const [workspaceText]=useNoteDraftField('workspaceText'); const [workspaceFinal]=useNoteDraftField('workspaceFinal');
+ const finalSourceChanged=useFinalSourceChanged();
  const [workspacePlanTransfer,setWorkspacePlanTransfer]=useNoteDraftField('workspacePlanTransfer');
  const [workspaceCollectionsUndo,setWorkspaceCollectionsUndo]=useNoteDraftField('workspaceCollectionsUndo');
  const [,setWorkspaceUndo]=useNoteDraftField('workspaceUndo');
@@ -350,6 +354,7 @@ function ClinicalNoteEditor(){
  const finalCurrent:FinalNoteValues={...noteFields,...workspaceCollections,
    plan:therapeuticPlan?(finalPlanTransferred?finalPlanSource.plan:''):plan,
    evolution:finalPlanTransferred?finalPlanSource.evolution.join('\n'):workspaceCollections.evolution};
+ function reviewFinalText(){finalReviewRequested.current=true;setTab('text');}
  function reviewStructuredPlan(){finalPlanReviewRequested.current=true;setTab('plan');}
 
  function clearTherapyReview(){
@@ -366,11 +371,13 @@ function ClinicalNoteEditor(){
    setClinicianReviewed(false);
  }
 
- function applyWorkspace(next:Record<NoteField,string>,changed:NoteField[]){
+ function applyWorkspace(next:Record<NoteField,string>,changed:NoteField[],collections?:FinalDocumentCollections){
    const setters:Record<NoteField,(value:string)=>void>={chief:setChief,hpi:setHpi,pmh:setPmh,meds:setMeds,allergies:setAllergies,exam:setExam,problems:setProblems,plan:setPlan};
    const applicable=changed.filter(field=>field!=='plan'||!therapeuticPlan);
    applicable.forEach(field=>setters[field](next[field]));
-   if(applicable.length) touch();
+   if(collections && collections.reports!==reports) setReports(collections.reports);
+   if(collections && collections.timeline!==timeline) setTimeline(collections.timeline);
+   if(applicable.length||collections) touch();
  }
  function applyProposalWorkspace(sections:WorkspaceSection[]){
    const basic=planApplication(sections.filter(section=>section.field!=='tests'&&section.field!=='evolution'),noteFields);
@@ -380,10 +387,7 @@ function ClinicalNoteEditor(){
    if(changed.length||collections.changed.length){
      setWorkspaceUndo({action:'proposal',fields:snapshotWorkspaceFields(noteFields,basic.next,changed)});
      setWorkspaceCollectionsUndo(snapshotFinalCollections(before,collections.next,collections.changed));
-     applyWorkspace(basic.next,changed);
-     if(collections.changed.includes('tests')) setReports(collections.next.reports);
-     if(collections.changed.includes('evolution')) setTimeline(collections.next.timeline);
-     if(!changed.length) touch();
+     applyWorkspace(basic.next,changed,collections.changed.length?collections.next:undefined);
    }
    return {
      appliedIds:[...basic.appliedIds,...collections.appliedIds],
@@ -499,7 +503,7 @@ function ClinicalNoteEditor(){
  }
  function transferFinalPlan(field:keyof TherapeuticSections){
    // Keep the previous destination recoverable until its explicit selective undo.
-   if(!therapeuticPlan||!finalPlanText||busy||workspacePlanTransfer) return;
+   if(!therapeuticPlan||!finalPlanText||finalSourceChanged||busy||workspacePlanTransfer) return;
    const transfer=createPlanTransfer(therapeuticPlan,field,finalPlanText);
    setTherapeuticPlan(transfer.plan);
    setWorkspacePlanTransfer(transfer.receipt);
@@ -923,6 +927,12 @@ function ClinicalNoteEditor(){
    [PROPOSAL_EVOLUTION_SOURCE,workspaceCopy.proposalEvolutionSource],
    [FINAL_EVOLUTION_SOURCE,workspaceCopy.finalLabel],
  ]);
+ function timelineSourceLabel(source:string){
+   if(!source.startsWith('integration:')) return workspaceEvolutionSources.get(source)??source;
+   const [,docId]=source.split(':',2);
+   if(docId==='manual') return integrationCopy.manualChip;
+   return draftSession.draft.integration.docs.find(doc=>doc.id===docId)?.name.trim()||integrationCopy.notDocumented;
+ }
  function tabLabel(id:NoteTab,label:string){
    if(id==='text') return workspaceCopy.tab;
    if(id==='plan') return therapyCopy.navigationTreatment;
@@ -930,7 +940,19 @@ function ClinicalNoteEditor(){
  }
 
  const content=<>
-   {tab==='text'&&<div className="space-y-4"><FreeTextWorkspace current={noteFields} finalCurrent={finalCurrent} onApply={applyWorkspace} onApplyProposal={applyProposalWorkspace} onApplyFinal={applyFinalWorkspace} onUndoWorkspace={undoWorkspace} structuredPlanActive={Boolean(therapeuticPlan)} structuredPlanTransferState={structuredPlanTransferState} onReviewStructuredPlan={reviewStructuredPlan} onGoExport={()=>setTab('export')} hasIdentifier={hasLocalIdentifierLabel}/><IntegrationPanel current={noteFields} structuredPlanActive={Boolean(therapeuticPlan)} onApply={applyWorkspace} onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/></div>}
+   {tab==='text'&&<div className="space-y-4">
+    <button type="button" className="btn-ghost min-h-11" onClick={() => {
+      const input=integrationFiles.current;
+      if (!input) return;
+      if (input.disabled) {
+        workspaceRoot.current?.querySelector<HTMLElement>('#integration-import-progress')?.focus();
+        return;
+      }
+      input.focus();
+      input.click();
+    }}>{integrationCopy.addFiles}</button>
+    <FreeTextWorkspace current={noteFields} finalCurrent={finalCurrent} onApply={applyWorkspace} onApplyProposal={applyProposalWorkspace} onApplyFinal={applyFinalWorkspace} onUndoWorkspace={undoWorkspace} structuredPlanActive={Boolean(therapeuticPlan)} structuredPlanTransferState={structuredPlanTransferState} onReviewStructuredPlan={reviewStructuredPlan} onGoExport={()=>setTab('export')} hasIdentifier={hasLocalIdentifierLabel}/>
+    <IntegrationPanel fileInputRef={integrationFiles} current={noteFields} structuredPlanActive={Boolean(therapeuticPlan)} onApply={applyWorkspace} onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/></div>}
    {tab==='history'&&<section className={card}><h2 className="text-lg font-bold">{ui("História clínica")}</h2><div className="mt-4 grid gap-4">
     <label><span className="label">{ui("Motivo de consulta")}</span><textarea className="input min-h-20" value={chief} onChange={e=>{setChief(e.target.value);touch()}}/></label>
     <label><span className="label">{ui("História da doença atual")}</span><textarea className="input min-h-32" value={hpi} onChange={e=>{setHpi(e.target.value);touch()}}/></label>
@@ -1023,7 +1045,7 @@ function ClinicalNoteEditor(){
 
    {tab==='plan'&&<section className="space-y-4">
     {import.meta.env.DEV && (chief.trim()||hpi.trim()) && <QuickPlan key={JSON.stringify([chief,hpi,age,ageUnit,therapyWeight,meds,allergies])} text={[chief,hpi,age?age+(ageUnit==='years'?' años':' meses'):'',therapyWeight?therapyWeight+' kg':'',meds,allergies].join(' ')} lang={i18n.resolvedLanguage??'es'}/>}
-    {therapeuticPlan&&(finalPlanText||workspacePlanTransfer)&&<FinalPlanTransferPanel text={finalPlanText} ignoredFields={finalPlanSource.ignoredFields} sectionLabels={workspaceCopy.labels} state={structuredPlanTransferState} copy={workspaceCopy} labels={therapyCopy} current={therapeuticPlan.sections} busy={busy} canUndo={Boolean(workspacePlanTransfer)} transferredTarget={workspacePlanTransfer?.field??null} onApply={transferFinalPlan} onUndo={undoFinalPlan}/>}
+    {therapeuticPlan&&(finalPlanText||workspacePlanTransfer)&&<FinalPlanTransferPanel text={finalPlanText} ignoredFields={finalPlanSource.ignoredFields} sectionLabels={workspaceCopy.labels} state={structuredPlanTransferState} copy={workspaceCopy} labels={therapyCopy} current={therapeuticPlan.sections} busy={busy} canUndo={Boolean(workspacePlanTransfer)} transferredTarget={workspacePlanTransfer?.field??null} onReviewSource={finalSourceChanged ? reviewFinalText : undefined} onApply={transferFinalPlan} onUndo={undoFinalPlan}/>}
     <MedicationReviewCard allergies={allergies} meds={meds} plan={therapeuticPlan ? THERAPEUTIC_SECTION_KEYS.map(key => therapeuticPlan.sections[key]).join('\n\n') : plan} planState={!therapeuticPlan?'free':!therapyCaseCurrent?'stale':therapyReviewValid?'structured_reviewed':'structured_pending'}/>
     {!flowQuery.trim()&&problems.trim()!==''&&<div className={card} data-testid="diagnosis-to-treatment"><p className="text-sm text-muted">{ui('Los problemas activos que escribió están disponibles para el tratamiento. Se copian solo si usted lo indica y puede editarlos.')}</p><button type="button" className="btn-ghost mt-2 min-h-[44px]" onClick={()=>changeFlowQuery((problems.trim().split(/\r?\n/)[0]??'').slice(0,400))}>{ui('Usar el primer problema activo como consulta de tratamiento')}</button></div>}
     <TherapeuticPlanPanel
@@ -1070,7 +1092,7 @@ function ClinicalNoteEditor(){
     <button className="btn-primary ms-2 mt-4" onClick={()=>setTab('export')}>{ui('Revisar y exportar')}</button>
    </section>}
    {tab==='export'&&<section className={card}><h2 className="text-lg font-bold">{ui("Revisão e exportação")}</h2>
-    <FinalTextExportNotice current={{chief,hpi,pmh,meds,allergies,exam,problems,plan}} finalCurrent={finalCurrent} structuredPlanActive={Boolean(therapeuticPlan)} structuredPlanTransferState={structuredPlanTransferState} onReviewStructuredPlan={reviewStructuredPlan} onReview={()=>{finalReviewRequested.current=true;setTab('text')}}/>
+    <FinalTextExportNotice current={{chief,hpi,pmh,meds,allergies,exam,problems,plan}} finalCurrent={finalCurrent} structuredPlanActive={Boolean(therapeuticPlan)} structuredPlanTransferState={structuredPlanTransferState} onReviewStructuredPlan={reviewStructuredPlan} onReview={reviewFinalText}/>
     <div className="mt-4 grid gap-2 text-sm">
     <label className="flex items-center gap-2"><input type="checkbox" checked={privacyAck} onChange={e=>changePrivacy(e.target.checked)}/>{ui("Identificadores diretos removidos; texto livre, metadados e privacidade revistos.")}</label>
     <label className="flex items-center gap-2"><input type="checkbox" checked={clinicianReviewed} onChange={e=>{setClinicianReviewed(e.target.checked);noteRevision.current+=1;}}/>{ui("Médico reviu e valida o conteúdo clínico atual.")}</label>
@@ -1141,7 +1163,7 @@ function ClinicalNoteEditor(){
      <aside className={`${card} h-fit lg:sticky lg:top-24`} aria-label={ui("Timeline clínica")}>
        <div className="flex items-center gap-2"><h2 className="font-bold">{ui("Timeline")}</h2><span className="chip ms-auto">{timeline.length}</span></div>
        <div className="mt-4 space-y-3 border-s border-border ps-4">
-         {timelineItems.length?timelineItems.map((x,i)=><div key={i} className="relative text-sm"><span className="absolute -start-[21px] top-1.5 h-2 w-2 rounded-full bg-primary"/>{x.time_label&&<p className="text-xs font-semibold text-muted">{x.time_label}</p>}<p className="whitespace-pre-wrap break-words">{x.event}</p>{x.source&&<p className="mt-1 break-all text-[11px] text-muted">{ui("Proveniência:")} {workspaceEvolutionSources.get(x.source)??x.source}</p>}</div>):<p className="text-sm text-muted">{ui("Sem eventos aceites ainda.")}</p>}
+         {timelineItems.length?timelineItems.map((x,i)=><div key={i} className="relative text-sm"><span className="absolute -start-[21px] top-1.5 h-2 w-2 rounded-full bg-primary"/>{x.time_label&&<p className="text-xs font-semibold text-muted">{x.time_label}</p>}<p className="whitespace-pre-wrap break-words">{x.event}</p>{x.source&&<p className="mt-1 text-[11px] text-muted [overflow-wrap:anywhere]">{ui("Proveniência:")} {timelineSourceLabel(x.source)}</p>}</div>):<p className="text-sm text-muted">{ui("Sem eventos aceites ainda.")}</p>}
        </div>
      </aside>
    </div>

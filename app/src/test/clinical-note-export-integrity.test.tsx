@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import ClinicalNote from '../pages/ClinicalNote';
@@ -26,6 +26,66 @@ async function openExport() {
 }
 
 describe('Synthetic note export and privacy contracts', () => {
+  it('exports current integrated tests and course exactly once after explicit review', async () => {
+    vi.spyOn(api, 'preflightClinicalNote').mockResolvedValue({ blocked: false, findings: [] });
+    const exported = vi.spyOn(api, 'exportClinicalNote').mockResolvedValue({ filename: 'synthetic.pdf', blob: new Blob(['PDF']) });
+    vi.spyOn(api, 'downloadBlob').mockImplementation(() => {});
+    await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote /> }], 'pt');
+    fireEvent.click(screen.getByTestId('note-tab-text'));
+    fireEvent.change(screen.getByTestId('free-text-original'), {
+      target: { value: 'Analítica: hemoglobina 13 g/dL\nEvolución: observacion sintetica sin incidencias documentadas' },
+    });
+    fireEvent.click(screen.getByTestId('integration-extract'));
+    expect((screen.getByTestId('integration-report') as HTMLTextAreaElement).value).toContain('hemoglobina 13 g/dL');
+    fireEvent.click(screen.getByTestId('integration-apply'));
+    fireEvent.click(screen.getByTestId('integration-apply'));
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    const button = screen.getByRole('button', { name: 'PDF' });
+    expect(button).toBeDisabled();
+    fireEvent.click(screen.getByRole('checkbox', { name: /Identificadores diretos removidos/ }));
+    fireEvent.click(screen.getByRole('checkbox', { name: /Médico reviu e valida/ }));
+    fireEvent.click(button);
+    await waitFor(() => expect(exported).toHaveBeenCalledOnce());
+    const [note, format] = exported.mock.calls[0]!;
+    expect(format).toBe('pdf');
+    expect(note.complementary_tests.laboratory).toEqual([expect.objectContaining({
+      official_report: 'hemoglobina 13 g/dL', source_reference: expect.stringContaining('paste:labs:'),
+      provenance: 'external_record', ai_interpretation: null, privacy_checked: false, burned_in_identifiers_checked: false,
+    })]);
+    expect(note.timeline).toEqual([expect.objectContaining({
+      event: 'observacion sintetica sin incidencias documentadas', source: expect.stringContaining('paste:evolution:'),
+    })]);
+  });
+
+  it('previews changes to applied rows and leaves the whole transfer pending when removal is cancelled', async () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote /> }], 'es');
+    fireEvent.click(screen.getByTestId('note-tab-text'));
+    const paste = (value: string) => fireEvent.change(screen.getByTestId('free-text-original'), { target: { value } });
+    paste('Analítica: Hb 13 g/dL');
+    fireEvent.click(screen.getByTestId('integration-extract'));
+    fireEvent.click(screen.getByTestId('integration-apply'));
+    expect(confirm).not.toHaveBeenCalled();
+
+    paste('Motivo de consulta: consulta sintética\nAnalítica: Hb 13 g/dL');
+    fireEvent.click(screen.getByTestId('integration-extract'));
+    const lab = screen.getAllByTestId('integration-item').find(row => (within(row).getByRole('textbox') as HTMLTextAreaElement).value.includes('Hb'))!;
+    fireEvent.click(within(lab).getByRole('button', { name: 'Quitar' }));
+    const apply = screen.getByTestId('integration-apply');
+    expect(apply).toHaveAccessibleDescription(/1 se retirarán/);
+    fireEvent.click(apply);
+    expect(confirm).toHaveBeenCalledOnce();
+    fireEvent.click(screen.getByTestId('note-tab-history'));
+    expect(screen.getByLabelText('Motivo de consulta')).toHaveValue('');
+    fireEvent.click(screen.getByTestId('note-tab-text'));
+    fireEvent.click(within(screen.getByTestId('integration-item')).getByRole('button', { name: 'Quitar' }));
+    expect(screen.queryByTestId('integration-reports')).not.toBeInTheDocument();
+    confirm.mockReturnValueOnce(true);
+    fireEvent.click(screen.getByTestId('integration-apply'));
+    expect(screen.getByTestId('integration-status')).toHaveTextContent('retiradas de la nota: 1');
+    expect(screen.queryByTestId('integration-apply')).not.toBeInTheDocument();
+  });
+
   it.each(['json', 'pdf', 'docx'] as const)('preserves all entered fields through preflight and %s export, then invalidates review after editing', async (format) => {
     vi.spyOn(api,'generateTherapeuticFlow').mockImplementation(async request=>({blocked:false,issues:[],plan:syntheticTherapeuticPlan(request.note,{label:request.intent.diagnosis?.label??'',module_id:request.intent.diagnosis?.module_id??null,selection:request.intent.diagnosis?.origin==='episode'?'diagnostic':'manual'},request.context),flow:{completeness:'partial_coverage',recognized:{query:'',drug:null,age_years:null,weight_kg:null,diagnosis:null,unknown_drug_request:false}},context_note:request.note}));
     vi.spyOn(api,'validateTherapeuticPlan').mockResolvedValue({blocked:false,issues:[],review:syntheticTherapeuticReview('edited')});
