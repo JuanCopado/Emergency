@@ -30,8 +30,10 @@ class ProbeHandler(BaseHTTPRequestHandler):
         self.send_response(self.server.reply_status)
         if self.server.redirect_to:
             self.send_header('Location', self.server.redirect_to)
-        self.send_header('Content-Length', '0')
+        self.send_header('Content-Length', str(len(self.server.reply_body)))
         self.end_headers()
+        if self.server.reply_body:
+            self.wfile.write(self.server.reply_body)
 
 
 @contextmanager
@@ -39,6 +41,7 @@ def loopback_server():
     server = HTTPServer(('127.0.0.1', 0), ProbeHandler)
     server.requests = []
     server.reply_status = 200
+    server.reply_body = b''
     server.redirect_to = None
     thread = Thread(target=server.serve_forever, kwargs={'poll_interval': 0.01}, daemon=True)
     thread.start()
@@ -85,6 +88,20 @@ class LocalReviewHealthTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 LAUNCHER.service_ready('https://untrusted.invalid/', 5173)
             connection.assert_not_called()
+
+    def test_clinical_readiness_uses_the_api_behind_the_ui_origin(self):
+        with loopback_server() as server:
+            for body in (b'<html>App shell</html>', b'[]', b'{"status":"ok"}',
+                         b'{"status":"ok","api_version":"\\n"}', b' ' * 1024):
+                with self.subTest(body=body[:35]):
+                    server.reply_body = body
+                    self.assertIsNone(LAUNCHER.clinical_proxy_version(server.server_port))
+            server.reply_body = b'{"status":"ok","api_version":"1.0"}'
+            server.reply_status = 503
+            self.assertIsNone(LAUNCHER.clinical_proxy_version(server.server_port))
+            server.reply_status = 200
+            self.assertEqual(LAUNCHER.clinical_proxy_version(server.server_port), '1.0')
+            self.assertEqual({request['path'] for request in server.requests}, {'/api/clinical-note/health'})
 
 
 if __name__ == '__main__':

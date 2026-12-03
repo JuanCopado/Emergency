@@ -1,22 +1,24 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { useNoteDraftField } from './draft';
+import { useEffect, useId, useMemo, useRef, useState, type Ref } from 'react';
+import { useClinicalNoteDraft, useNoteDraftField } from './draft';
 import { fillCopy, useIntegrationCopy } from './integrationCopy';
 import { useTextWorkspaceCopy } from './textWorkspaceCopy';
 import {
   addManual, integrate, makeDoc, removeDoc, setOverride, sourceContext, suggestScope, upsertDoc,
-  type Flag, type Item, type ItemSource, type Scope, type SourceDoc,
+  type Flag, type IntegrationState, type Item, type ItemSource, type Scope, type SourceDoc,
 } from './integration/engine';
 import { ingestFile, newDocId } from './integration/ingest';
 import OcrReviewPanel from './OcrReviewPanel';
 import { supportOf } from './integration/docinfo';
 import { LANGUAGES } from '../i18n';
-import { buildJson, buildReport, planFieldApplication, REPORT_KINDS, type ReportKind } from './integration/reports';
+import type { FinalDocumentCollections } from './finalDocument';
+import { buildJson, buildReport, planFieldApplication, reconcileIntegratedCollections, REPORT_KINDS, type ReportKind } from './integration/reports';
 import { SECTIONS, isHistorySection, type Section } from './integration/terms';
 import type { NoteField } from './textStructuring';
 
 type Props = {
+  fileInputRef?: Ref<HTMLInputElement>;
   current: Record<NoteField, string>;
-  onApply: (next: Record<NoteField, string>, changed: NoteField[]) => void;
+  onApply: (next: Record<NoteField, string>, changed: NoteField[], collections?: FinalDocumentCollections) => void;
   structuredPlanActive?: boolean;
   /** Adds the report to the professional discharge report when it is empty. */
   onUseAsReport: (text: string) => 'added' | 'exists';
@@ -27,15 +29,25 @@ const card = 'rounded-2xl border border-border bg-surface p-4 shadow-card';
 const PASTE_ID = 'paste';
 const PICKABLE: Section[] = SECTIONS.filter(section => section !== 'unassigned');
 
+/** A decision about a source or its comparisons cannot authorize its replacement. */
+function forgetSourceIdentity(state: IntegrationState, id: string): IntegrationState {
+  const keepReference = state.referenceDocId && state.referenceDocId !== id;
+  const confirmedDocIds = (state.confirmedDocIds ?? []).filter(confirmedId =>
+    confirmedId !== id && (keepReference || state.docs.some(doc => doc.id === confirmedId && doc.ocr)));
+  return { ...state, referenceDocId: keepReference ? state.referenceDocId : null, confirmedDocIds };
+}
+
 /**
  * Multi-document integration on the existing "text" screen. The big text box above is the pasted document; more
  * documents are added here. Everything is extracted literally, shown with its source and discrepancies, and stays
  * editable. Nothing leaves the device.
  */
-export default function IntegrationPanel({ current, onApply, structuredPlanActive, onUseAsReport, hasIdentifier }: Props) {
+export default function IntegrationPanel({ fileInputRef, current, onApply, structuredPlanActive, onUseAsReport, hasIdentifier }: Props) {
   const copy = useIntegrationCopy();
   const workspaceCopy = useTextWorkspaceCopy();
   const [state, setState] = useNoteDraftField('integration');
+  const { draft } = useClinicalNoteDraft();
+  const [lastCollections, setLastCollections] = useNoteDraftField('integratedCollectionSnapshot');
   const [, setOcrOriginals] = useNoteDraftField('ocrOriginals');
   const [text] = useNoteDraftField('workspaceText');
   const [notices, setNotices] = useState<string[]>([]);
@@ -69,7 +81,8 @@ export default function IntegrationPanel({ current, onApply, structuredPlanActiv
   const note = useMemo(() => integrate(state), [state]);
   const labels = copy.sections as Record<Section, string>;
   const pasteDoc = state.docs.find(doc => doc.id === PASTE_ID);
-  const stale = (pasteDoc?.text ?? '') !== text && (text.trim() !== '' || pasteDoc !== undefined);
+  const pasteExcluded = !pasteDoc && Boolean(text.trim()) && state.excludedPaste === text;
+  const stale = pasteDoc ? pasteDoc.text !== text : Boolean(text.trim()) && !pasteExcluded;
   const flagsByItem = useMemo(() => {
     const map = new Map<string, Flag[]>();
     for (const flag of note.flags) for (const key of flag.itemKeys) map.set(key, [...(map.get(key) ?? []), flag]);
@@ -82,8 +95,20 @@ export default function IntegrationPanel({ current, onApply, structuredPlanActiv
   const identifierWarning = hasIdentifier(text) || state.docs.some(doc => hasIdentifier(doc.text));
   // A later file in this batch can still reveal an identity conflict. Permit
   // review while reading, but do not let a partial batch leave this workspace.
-  const outputsBlocked = note.blocking || importProgress !== null;
+  const outputsBlocked = note.blocking || stale || importProgress !== null;
   const pendingPlanKeys = new Set(structuredPlanActive ? note.items.filter(item => item.section === 'plan' && item.scope === 'current' && item.text.trim()).map(item => item.key) : []);
+
+  const application = useMemo(() => {
+    if (outputsBlocked) return null;
+    const eligible = structuredPlanActive ? { ...note, items: note.items.filter(item => !(item.section === 'plan' && item.scope === 'current')) } : note;
+    const plan = planFieldApplication(eligible, current, labels);
+    const changed = (Object.keys(plan.next) as NoteField[]).filter(field => plan.next[field] !== current[field]);
+    const rows = reconcileIntegratedCollections({ reports: draft.reports, timeline: draft.timeline }, lastCollections, plan.collections);
+    return { plan, changed, rows };
+  }, [outputsBlocked, structuredPlanActive, note, current, labels, draft.reports, draft.timeline, lastCollections]);
+  const collectionPreview = application?.rows.affected.size
+    ? `${[...application.rows.affected].map(field => workspaceCopy.labels[field]).join(', ')}. ` +
+      fillCopy(copy.applyCollectionChanges, { updated: application.rows.updated, removed: application.rows.removed }) : '';
 
   function flagText(flag: Flag): string {
     const template = (copy.flags as Record<string, string>)[flag.code] ?? flag.code;
@@ -98,12 +123,14 @@ export default function IntegrationPanel({ current, onApply, structuredPlanActiv
     });
   }
 
-  function extract() {
+  function extract(includeExcluded = false) {
     const trimmed = text.trim();
     if (!trimmed && state.docs.length === 0) { setStatus(copy.nothingToExtract); return; }
-    const next = trimmed
-      ? upsertDoc(state, makeDoc({ id: PASTE_ID, name: copy.docPaste, kind: 'paste', text, scope: pasteDoc?.scope ?? 'current', docDate: pasteDoc?.docDate ?? undefined }))
-      : removeDoc(state, PASTE_ID);
+    const reviewed = pasteDoc && pasteDoc.text !== text ? forgetSourceIdentity(state, PASTE_ID) : state;
+    const includePaste = trimmed && (!pasteExcluded || includeExcluded);
+    const next = includePaste
+      ? upsertDoc({ ...reviewed, excludedPaste: undefined }, makeDoc({ id: PASTE_ID, name: copy.docPaste, kind: 'paste', text, scope: pasteDoc?.scope ?? 'current', docDate: pasteDoc?.docDate ?? undefined }))
+      : removeDoc(reviewed, PASTE_ID);
     const result = integrate(next);
     setState(next);
     setStatus(fillCopy(copy.extractDone, { items: result.items.length, docs: next.docs.length, flags: result.flags.filter(flag => !flag.acknowledged).length }));
@@ -176,7 +203,11 @@ export default function IntegrationPanel({ current, onApply, structuredPlanActiv
   }
 
   function removeSource(id: string) {
-    setState(current => removeDoc(current, id));
+    setState(current => {
+      const removed = current.docs.find(doc => doc.id === id);
+      const next = removeDoc(forgetSourceIdentity(current, id), id);
+      return id === PASTE_ID ? { ...next, excludedPaste: removed?.text } : next;
+    });
     setOcrOriginals(current => Object.fromEntries(Object.entries(current).filter(([, source]) => source.document !== id)));
   }
 
@@ -184,22 +215,29 @@ export default function IntegrationPanel({ current, onApply, structuredPlanActiv
     setState(current => ({ ...current, docs: current.docs.map(doc => (doc.id === id ? { ...doc, ...change } : doc)) }));
 
   function apply() {
-    if (note.blocking || importController.current) return;
-    const eligible = pendingPlanKeys.size ? { ...note, items: note.items.filter(item => !pendingPlanKeys.has(item.key)) } : note;
-    const plan = planFieldApplication(eligible, current, labels);
-    const changed = (Object.keys(plan.next) as NoteField[]).filter(field => plan.next[field] !== current[field]);
-    if (!plan.applied.length && !plan.alreadyPresent.length) { setStatus(pendingPlanKeys.size ? workspaceCopy.planTransferPending : copy.applyNothing); return; }
-    if (changed.length) onApply(plan.next, changed);
-    setStatus(fillCopy(copy.applyDone, { applied: plan.applied.length, same: plan.alreadyPresent.length, none: plan.noTarget.length + pendingPlanKeys.size }) + (pendingPlanKeys.size ? ` ${workspaceCopy.planTransferPending}` : ''));
+    if (outputsBlocked || importController.current) return;
+    if (!application || (collectionPreview && !window.confirm(collectionPreview))) return;
+    const { plan, rows, changed } = application;
+    const applied = plan.applied.length + rows.applied.length + rows.removed;
+    const same = plan.alreadyPresent.length + rows.alreadyPresent.length;
+    const none = plan.noTarget.length + rows.protectedKeys.length + pendingPlanKeys.size;
+    if (!applied && !same && !rows.changed && !none) { setStatus(copy.applyNothing); return; }
+    if (rows.changed) {
+      onApply(plan.next, changed, rows.next);
+      setLastCollections(structuredClone(rows.snapshot));
+    } else if (changed.length) onApply(plan.next, changed);
+    setStatus(fillCopy(copy.applyDone, { applied, same, none }) +
+      (rows.removed ? ` ${fillCopy(copy.applyRemoved, { count: rows.removed })}` : '') +
+      (pendingPlanKeys.size ? ` ${workspaceCopy.planTransferPending}` : ''));
   }
 
   async function copyReport() {
-    if (note.blocking || importController.current) return;
+    if (outputsBlocked || importController.current) return;
     try { await navigator.clipboard.writeText(report.text); setStatus(copy.copied); } catch { setStatus(copy.copyFailed); }
   }
 
   function downloadJson() {
-    if (note.blocking || importController.current) return;
+    if (outputsBlocked || importController.current) return;
     const blob = new Blob([buildJson(state, note)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
@@ -208,7 +246,7 @@ export default function IntegrationPanel({ current, onApply, structuredPlanActiv
   }
 
   function useAsReport() {
-    if (note.blocking || importController.current) return;
+    if (outputsBlocked || importController.current) return;
     setStatus(onUseAsReport(report.text) === 'added' ? copy.usedAsReport : copy.usedAsReportExists);
   }
 
@@ -217,7 +255,6 @@ export default function IntegrationPanel({ current, onApply, structuredPlanActiv
   const episode = note.items.filter(item => !isHistorySection(item.section) && item.scope === 'current');
   const prior = note.items.filter(item => !isHistorySection(item.section) && item.scope === 'prior');
   const unassignedCount = episode.filter(item => item.section === 'unassigned').length;
-  const deleted = Object.entries(state.overrides).filter(([, override]) => override.deleted);
   const unacknowledged = note.flags.filter(flag => !flag.acknowledged);
   const severityLabel = { info: copy.severityInfo, warn: copy.severityWarn, alert: copy.severityAlert };
 
@@ -304,11 +341,11 @@ export default function IntegrationPanel({ current, onApply, structuredPlanActiv
         <h3 className="font-bold">{copy.docsTitle}</h3>
         <label className="mt-3 block rounded-xl border border-dashed border-border p-3">
           <span className="label">{copy.addFiles}</span>
-          <input type="file" multiple className="mt-1 w-full max-w-full" data-testid="integration-files" aria-label={copy.addFiles} aria-describedby="integration-files-hint" disabled={importProgress !== null}
+          <input type="file" ref={fileInputRef} multiple className="mt-1 w-full max-w-full" data-testid="integration-files" aria-label={copy.addFiles} aria-describedby="integration-files-hint" disabled={importProgress !== null}
             accept=".txt,.csv,.json,.xml,.pdf" onChange={event => { void addFiles(event.target.files); event.target.value = ''; }} />
           <span id="integration-files-hint" className="mt-1 block text-xs text-muted">{copy.addFilesHint}</span>
         </label>
-        <p id="integration-import-progress" role="status" aria-live="polite" aria-atomic="true" className="mt-2 break-words text-sm text-muted" data-testid="integration-import-progress">
+        <p id="integration-import-progress" tabIndex={-1} role="status" aria-live="polite" aria-atomic="true" className="mt-2 break-words text-sm text-muted" data-testid="integration-import-progress">
           {importProgress ? fillCopy(copy.importProgress, importProgress) : ''}
         </p>
         <label className="mt-3 block"><span className="label">{copy.addTextLabel}</span>
@@ -347,10 +384,14 @@ export default function IntegrationPanel({ current, onApply, structuredPlanActiv
           <p className="mt-1 text-xs text-muted">{copy.inputLanguageHint}</p>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <button type="button" className="btn-primary min-h-11" onClick={extract} data-testid="integration-extract">{copy.extract}</button>
+          <button type="button" className="btn-primary min-h-11" onClick={() => extract()} data-testid="integration-extract">{copy.extract}</button>
           <span className="text-xs text-muted">{copy.extractHint}</span>
         </div>
-        {stale && <p role="status" className="mt-2 text-xs text-warn">{copy.extractHint}</p>}
+        {pasteExcluded && <p className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+          <span>{copy.docPaste}</span>
+          <button type="button" className="btn-ghost min-h-11" onClick={() => extract(true)}>{copy.addTextButton}</button>
+        </p>}
+        {stale && <p role="status" className="mt-2 text-sm text-warn">{copy.pasteChanged}</p>}
         <p role="status" aria-live="polite" className="mt-2 text-sm text-muted" data-testid="integration-status">{status}</p>
       </div>
 
@@ -383,7 +424,7 @@ export default function IntegrationPanel({ current, onApply, structuredPlanActiv
                       {doc?.ocr
                         ? <span className="text-xs text-muted" data-testid="integration-ocr-reconfirm">{copy.ocr.reconfirm}</span>
                         : <button type="button" className="btn-ghost min-h-11" onClick={() => setState({ ...state, confirmedDocIds: [...(state.confirmedDocIds ?? []), entry.docId] })}>{copy.confirmDoc}</button>}
-                      <button type="button" className="btn-ghost min-h-11" onClick={() => setState(removeDoc(state, entry.docId))}>{copy.remove}</button>
+                      <button type="button" className="btn-ghost min-h-11" onClick={() => removeSource(entry.docId)}>{copy.remove}</button>
                     </li>
                   );
                 })}
@@ -393,20 +434,20 @@ export default function IntegrationPanel({ current, onApply, structuredPlanActiv
         </div>
       )}
 
-      {note.items.length > 0 && (
+      {(note.items.length > 0 || note.removedItems.length > 0) && (
         <div className={card} data-testid="integration-note">
           <h3 className="font-bold">{copy.structuredTitle}</h3>
           {group(copy.historyGroup, history)}
           {group(copy.episodeGroup, episode)}
           {group(copy.priorGroup, prior)}
-          {note.missing.length > 0 && (
+          {note.items.length > 0 && note.missing.length > 0 && (
             <p className="mt-4 text-sm" data-testid="integration-missing"><strong>{copy.notDocumentedTitle}:</strong> {note.missing.map(section => labels[section]).join(', ')} — {unassignedCount > 0 ? fillCopy(copy.notClassified, { count: unassignedCount }) : copy.notDocumented}.{unassignedCount > 0 && ` ${fillCopy(copy.unassignedHint, { count: unassignedCount })}`}</p>
           )}
-          {deleted.length > 0 && (
+          {note.removedItems.length > 0 && (
             <div className="mt-4 text-sm"><strong>{copy.deletedItems}</strong>
-              <ul className="mt-1 space-y-1">{deleted.map(([key]) => (
-                <li key={key} className="flex items-center gap-2"><span className="truncate">{key}</span>
-                  <button type="button" className="btn-ghost min-h-11" onClick={() => setState(setOverride(state, key, { deleted: false }))}>{copy.restoreItem}</button></li>
+              <ul className="mt-1 space-y-1">{note.removedItems.map(({ key, section, text }) => (
+                <li key={key} className="flex flex-wrap items-center gap-2"><span className="chip">{labels[section]}</span><span className="min-w-0 break-words">{text}</span>
+                  <button type="button" className="btn-ghost min-h-11" onClick={() => setState(current => setOverride(current, key, { deleted: false }))}>{copy.restoreItem}</button></li>
               ))}</ul>
             </div>
           )}
@@ -459,6 +500,10 @@ export default function IntegrationPanel({ current, onApply, structuredPlanActiv
           <ul className="mt-1 text-sm">{note.orphans.map(orphan => <li key={orphan.key}>{orphan.override.text ?? orphan.override.section ?? '—'}</li>)}</ul></div>
       )}
 
+      {collectionPreview && <p id="integration-collection-changes" role="status" className="text-sm">{collectionPreview}</p>}
+      {!note.items.length && Object.keys(lastCollections).length > 0 && (
+        <button type="button" className="btn-primary min-h-11" disabled={outputsBlocked} onClick={apply} aria-describedby={collectionPreview ? 'integration-collection-changes' : undefined} data-testid="integration-apply">{copy.applyToNote}</button>
+      )}
       {note.items.length > 0 && (
         <div className={card} data-testid="integration-reports">
           <h3 className="font-bold">{copy.reportsTitle}</h3>
@@ -469,12 +514,19 @@ export default function IntegrationPanel({ current, onApply, structuredPlanActiv
               </button>
             ))}
           </div>
-          <textarea readOnly className="input mt-3 min-h-[14rem] resize-y leading-relaxed" value={report.text} aria-label={(copy.reportKinds as Record<string, string>)[kind]} data-testid="integration-report" />
-          <div className="mt-3 flex flex-wrap gap-2" aria-describedby={importProgress ? 'integration-import-progress' : undefined}>
+          {stale ? (
+            <div className="mt-3 rounded-xl border border-warn p-3">
+              <p id="integration-stale-report" role="status" className="text-sm">{copy.pasteChanged}</p>
+              <button type="button" className="btn-primary mt-2 min-h-11" onClick={() => extract()}>{copy.extract}</button>
+            </div>
+          ) : (
+            <textarea readOnly className="input mt-3 min-h-[14rem] resize-y leading-relaxed" value={report.text} aria-label={(copy.reportKinds as Record<string, string>)[kind]} data-testid="integration-report" />
+          )}
+          <div className="mt-3 flex flex-wrap gap-2" aria-describedby={stale ? 'integration-stale-report' : importProgress ? 'integration-import-progress' : undefined}>
             <button type="button" className="btn-ghost min-h-11" disabled={outputsBlocked} onClick={() => void copyReport()} data-testid="integration-copy">{copy.copy}</button>
             <button type="button" className="btn-ghost min-h-11" disabled={outputsBlocked} onClick={downloadJson}>{copy.downloadJson}</button>
             <button type="button" className="btn-ghost min-h-11" disabled={outputsBlocked} onClick={useAsReport} data-testid="integration-use-report">{copy.useAsReport}</button>
-            <button type="button" className="btn-primary min-h-11" disabled={outputsBlocked} onClick={apply} data-testid="integration-apply">{copy.applyToNote}</button>
+            <button type="button" className="btn-primary min-h-11" disabled={outputsBlocked} onClick={apply} aria-describedby={collectionPreview ? 'integration-collection-changes' : undefined} data-testid="integration-apply">{copy.applyToNote}</button>
           </div>
           {importProgress && <p className="mt-2 break-words text-sm text-muted">{fillCopy(copy.importProgress, importProgress)}</p>}
           {pendingPlanKeys.size > 0 && <p className="mt-2 rounded-xl border border-warn p-3 text-sm" data-testid="integration-plan-pending">{workspaceCopy.planTransferPending}</p>}

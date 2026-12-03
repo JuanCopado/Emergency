@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { planFieldApplication } from './reports';
+import { INTEGRATION_COPY } from '../integrationCopy';
 import { addManual, emptyState, integrate, makeDoc, removeDoc, setOverride, sourceContext, suggestScope, upsertDoc, verifyProposals, type IntegrationState } from './engine';
 
 const stateOf = (...texts: string[]): IntegrationState => texts.reduce((state, text, index) =>
@@ -20,6 +22,26 @@ describe('extraction is literal and traceable', () => {
     const note = integrate(stateOf('Analítica: Hb 9,8 g/L, creatinina 150 µmol/L, glucosa 6,1 mmol/L'));
     const facts = note.items.flatMap(item => item.facts).map(fact => `${fact.name} ${fact.value} ${fact.unit}`);
     expect(facts).toEqual(expect.arrayContaining(['Hb 9,8 g/l', 'Creatinina 150 µmol/l', 'Glucosa 6,1 mmol/l']));
+  });
+
+  it.each([
+    ['medicacion de prueba sin pauta', 'habitual'],
+    ['fármaco (pauta no consta en la prescripción previa)', 'habitual'],
+    ['se prescribe fármaco (pauta no consta en la prescripción previa)', 'prescribed'],
+    ['fármaco (no consta la pauta)', 'habitual'],
+    ['fármaco (pauta no documentada)', 'habitual'],
+    ['fármaco (sin pauta indicada)', 'habitual'],
+    ['se pauta fármaco (sin pauta de mantenimiento)', 'prescribed'],
+  ])('preserves the literal medication and distinguishes undocumented regimen wording from a prescription: %s', (body, status) => {
+    const state = stateOf(`Tratamiento habitual: ${body}`);
+    const note = integrate(state);
+    const entry = note.items.find(item => item.section === 'meds')!;
+    expect(entry.med).toMatchObject({ status, dose: null, freq: null });
+    expect(sourceContext(state, entry.sources[0]!)?.quote).toBe(body);
+    const fields = { chief: '', hpi: '', pmh: '', meds: '', allergies: '', exam: '', problems: '', plan: '' };
+    const result = planFieldApplication(note, fields, INTEGRATION_COPY.es.sections);
+    expect(result.next.meds).toBe(status === 'habitual' ? body : '');
+    expect(status === 'habitual' ? result.applied : result.noTarget).toContain(entry.key);
   });
 
   it('does not read an absent section as a normal finding', () => {

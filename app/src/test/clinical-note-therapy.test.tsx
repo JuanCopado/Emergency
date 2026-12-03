@@ -97,6 +97,36 @@ describe('Exact therapeutic plan review', () => {
     expect(screen.getByTestId('final-plan-source').textContent).toBe('Evolução:\nMejoría parcial.\n\nPlano:\nControl sintético.');
   });
 
+  it('carries a changed source warning to Export and Plan, and keeps undo available for an earlier transfer', async () => {
+    await openPlan();
+    await generate();
+    tab('text');
+    const paste = (value: string) => fireEvent.change(screen.getByTestId('free-text-original'), { target: { value } });
+    paste('Plan: indicación sintética inicial');
+    fireEvent.click(screen.getByTestId('free-text-structure'));
+    fireEvent.click(screen.getByTestId('free-text-generate'));
+    paste('Plan: indicación sintética corregida');
+    tab('export');
+    expect(screen.getByTestId('final-text-export-notice')).toHaveTextContent('El original ha cambiado');
+    tab('plan');
+    expect(screen.getByTestId('final-plan-apply')).toBeDisabled();
+    expect(screen.getByTestId('final-plan-target')).toBeDisabled();
+    fireEvent.click(within(screen.getByTestId('final-plan-transfer')).getByRole('button', { name: 'Revisar texto final' }));
+    expect(screen.getByTestId('free-text-final')).toHaveFocus();
+    fireEvent.click(screen.getByTestId('free-text-acknowledge-source'));
+    tab('plan');
+    fireEvent.change(screen.getByTestId('final-plan-target'), { target: { value: 'disposition' } });
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    fireEvent.click(screen.getByTestId('final-plan-apply'));
+    tab('text');
+    paste('Plan: nueva revisión sintética');
+    tab('plan');
+    expect(screen.getByTestId('final-plan-undo')).toBeEnabled();
+    fireEvent.click(screen.getByTestId('final-plan-undo'));
+    expect(screen.queryByTestId('final-plan-undo')).toBeNull();
+    expect(screen.getByTestId('final-plan-target')).toBeDisabled();
+  });
+
   it('transfers final course into the selected section with a new review and presentation-only export metadata', async () => {
     const course = 'iniciar amoxicilina 500 mg cada 8 h';
     await openPlan();

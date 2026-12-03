@@ -29,6 +29,48 @@ beforeEach(async () => { await i18n.changeLanguage('es'); });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe('reviewing final-text destinations', () => {
+  it('keeps a corrected generated final pending until its new original is reviewed even after restructuring', async () => {
+    const { user, applied } = await setup();
+    const original = screen.getByTestId('free-text-original');
+    const final = screen.getByTestId('free-text-final');
+    fireEvent.change(original, { target: { value: 'Antecedentes: original A' } });
+    await user.click(screen.getByTestId('free-text-structure'));
+    await user.click(screen.getByTestId('free-text-generate'));
+    fireEvent.change(final, { target: { value: 'Antecedentes: corrección manual A' } });
+    fireEvent.change(original, { target: { value: 'Antecedentes: original B' } });
+    await user.click(screen.getByTestId('free-text-structure'));
+    for (const action of ['free-text-use-final', 'free-text-copy', 'free-text-download']) {
+      expect(screen.getByTestId(action)).toBeDisabled();
+    }
+    expect(final).toHaveValue('Antecedentes: corrección manual A');
+    fireEvent.change(final, { target: { value: 'Antecedentes: corrección manual B' } });
+    expect(screen.getByTestId('free-text-use-final')).toBeDisabled();
+    expect(applied).not.toHaveBeenCalled();
+    await user.click(screen.getByTestId('free-text-acknowledge-source'));
+    expect(screen.getByTestId('free-text-copy')).toBeEnabled();
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    await user.click(screen.getByTestId('free-text-use-final'));
+    expect(applied).toHaveBeenCalledWith(expect.objectContaining({ pmh: 'corrección manual B' }), ['pmh']);
+    fireEvent.change(original, { target: { value: 'Antecedentes: original C' } });
+    expect(screen.getByTestId('free-text-copy')).toBeDisabled();
+    await user.click(screen.getByTestId('free-text-structure'));
+    await user.click(screen.getByTestId('free-text-generate'));
+    expect((final as HTMLTextAreaElement).value).toContain('original C');
+    expect(screen.getByTestId('free-text-download')).toBeEnabled();
+  });
+
+  it('keeps a final written directly by the clinician independent of pasted originals', async () => {
+    const { user, applied } = await setup();
+    fireEvent.change(screen.getByTestId('free-text-final'), { target: { value: 'Antecedentes: final escrito a mano' } });
+    fireEvent.change(screen.getByTestId('free-text-original'), { target: { value: 'Antecedentes: otro original' } });
+    await user.click(screen.getByTestId('free-text-structure'));
+    expect(screen.queryByTestId('free-text-acknowledge-source')).toBeNull();
+    expect(screen.getByTestId('free-text-copy')).toBeEnabled();
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    await user.click(screen.getByTestId('free-text-use-final'));
+    expect(applied).toHaveBeenCalledWith(expect.objectContaining({ pmh: 'final escrito a mano' }), ['pmh']);
+  });
+
   it('shows literal before/after values for tests and course and preserves the note when replacement is cancelled', async () => {
     const { user, applied } = await setup();
     const text = 'Pruebas complementarias:\nSYNTHETIC_REVIEWED 12,1 g/dL; Na 134 mmol/L\nEvolución:\nSYNTHETIC_NO_CHANGE — sin mejoría';

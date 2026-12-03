@@ -20,7 +20,8 @@ async function open() {
   await i18n.changeLanguage('es');
   render(<MemoryRouter initialEntries={['/clinical-note']}><SettingsProvider><App /></SettingsProvider></MemoryRouter>);
   const user = userEvent.setup();
-  await user.click(await screen.findByTestId('note-tab-text'));
+  // The production note route is lazy-loaded, including its PDF reader.
+  await user.click(await screen.findByTestId('note-tab-text', {}, { timeout: 5000 }));
   return user;
 }
 
@@ -38,6 +39,21 @@ it('separates original, proposal and final document and never edits the original
   expect(original.value).toBe(SYNTHETIC);
   expect(JSON.stringify(localStorage)).not.toContain('disnea');
   expect(sessionStorage.length).toBe(0);
+});
+
+it('opens the document selector from the start of the text tab and applies the selected report once', async () => {
+  const user = await open();
+  const fileInput = screen.getByTestId('integration-files') as HTMLInputElement;
+  const opened = vi.fn();
+  fileInput.addEventListener('click', opened, { once: true });
+  await user.click(screen.getByRole('button', { name: 'Añadir PDF o ficheros de texto' }));
+  expect(opened).toHaveBeenCalledOnce();
+  expect(fileInput).toHaveFocus();
+  await user.upload(fileInput, new File(['Antecedentes: dato de prueba'], 'informe.txt', { type: 'text/plain' }));
+  await user.click(await screen.findByTestId('integration-apply'));
+  await user.click(screen.getByTestId('integration-apply'));
+  await user.click(screen.getByTestId('note-tab-history'));
+  expect(screen.getByLabelText(/^Antecedentes/)).toHaveValue('dato de prueba');
 });
 
 it('applies to the note by appending, never overwriting, and is idempotent', async () => {
@@ -101,7 +117,7 @@ it('does not structure an unfinished IME composition with Ctrl+Enter', async () 
   expect((screen.getByTestId('free-text-final') as HTMLTextAreaElement).value).toContain('未確定');
 });
 
-it('requires refreshing a stale proposal without blocking the independent editable copy or export route', async () => {
+it('keeps the generated copy editable and the export tab reachable while its original changes', async () => {
   const user = await open();
   const original = screen.getByTestId('free-text-original');
   fireEvent.change(original, { target: { value: 'Antecedentes: Sin asma. 1,5 mg' } });
@@ -110,7 +126,8 @@ it('requires refreshing a stale proposal without blocking the independent editab
   fireEvent.change(original, { target: { value: 'Antecedentes: asma. 2 mg' } });
   expect(screen.getByTestId('free-text-apply')).toBeDisabled();
   expect(screen.getByTestId('free-text-generate')).toBeDisabled();
-  expect(screen.getByTestId('free-text-copy')).toBeEnabled();
+  expect(screen.getByTestId('free-text-copy')).toBeDisabled();
+  expect(screen.getByTestId('free-text-final')).toBeEnabled();
   expect(screen.getByRole('button', { name: TEXT_WORKSPACE_COPY.es.goExport })).toBeEnabled();
   expect((screen.getByTestId('free-text-final') as HTMLTextAreaElement).value).toContain('Sin asma. 1,5 mg');
   await user.click(screen.getByTestId('free-text-structure'));
