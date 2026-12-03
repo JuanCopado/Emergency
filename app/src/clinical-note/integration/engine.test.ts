@@ -36,6 +36,15 @@ describe('extraction is literal and traceable', () => {
     expect(item.negations).toEqual(expect.arrayContaining(['dolor toracico y', 'fiebre'].map(term => expect.stringContaining(term.split(' ')[0]!))));
   });
 
+  it('starts a separate administered-treatment section at its plural Spanish heading', () => {
+    const note = integrate(stateOf('Valoración médica: incertidumbre sintética; sin diagnóstico confirmado.\nTratamientos administrados: no documentados.\nMedicación habitual: no consta.'));
+    expect(note.items.map(({ section, text }) => [section, text])).toEqual([
+      ['assessment', 'incertidumbre sintética; sin diagnóstico confirmado.'],
+      ['treatments_given', 'no documentados.'],
+      ['meds', 'no consta.'],
+    ]);
+  });
+
   it('keeps direct identifiers out of the structured note and says so', () => {
     const note = integrate(stateOf('Nombre: PACIENTE SINTETICO\nNHC: 55555\nMotivo de consulta: cefalea'));
     expect(note.items.map(item => item.raw)).toEqual(['cefalea']);

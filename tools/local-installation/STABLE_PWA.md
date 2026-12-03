@@ -14,6 +14,14 @@ The selected authenticated snapshot is fixed for the lifetime of a runtime. Inst
 
 Build with `EMERGENCY_INDIVIDUAL_BUILD=1`. This defines `VITE_INDIVIDUAL_INSTALLATION=1`, requires the same-origin API, excludes laboratory entry points, injects the individual-installation marker and changes PWA registration from automatic update to prompt mode. Other builds retain their existing automatic-update behavior.
 
+### Optional local OCR for individual evaluation
+
+The signed release contains the OCR worker, the official dependency pins and the exact installed-file index. It does not carry the native wheels or language models. The evaluation operator supplies the files listed in `ocr-addon-lock.json` from their original sources in separate wheels and models directories. Those files are installed locally without downloads, scripts or changes to the clinical runtime. Preserve their licenses with the originals.
+
+Stop the authorized evaluation instance before provisioning. Use the `prepare-ocr-addon` command of the verified active release with `--root`, `--wheelhouse` and `--models`. The command verifies the active release and all supplied bytes before publishing the separate dependency tree. It does not activate or sign a release. Restart the evaluation instance and check that the source language is offered in the OCR panel. Local availability is checked by starting both engines. An unavailable add-on leaves the PDF-with-text and reviewed transcription paths available.
+
+The isolated worker processes up to 12 MiB and 20 pages, with additional raster and response limits. It uses an inherited private pipe, reads the raster document in memory and has no listening port. The originating browser POST must match the active revision and exact loopback origin. A page image is hashed and kept in episode memory when incorporated, for on-screen review. Narrative readings remain separate until the reviewer verifies the image, identity and transcription. Numerical agreement and the existing per-field confirmation remain separate. This is evaluation only (`CLINICALLY_PENDING`, `NO_GO_CLINICAL_RELEASE`).
+
 An installed worker checks for updates on focus, reconnect and every 30 seconds. A waiting update displays a banner. Each tab requires its own explicit confirmation; the current clinical note must be empty. The same guard runs again when the worker takes control. An update activated by another tab never automatically reloads this tab. The operator must finish/export other open encounters before confirming. This acknowledgement does not inspect or adjudicate other clinical workflows or tabs.
 
 The implementation uses the installed vite-plugin-pwa 1.3 `onNeedReload` callback, which overrides its default page reload when an updated worker controls a tab. It does not silently opt in to that default reload.

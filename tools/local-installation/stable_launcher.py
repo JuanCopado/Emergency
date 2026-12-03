@@ -86,6 +86,10 @@ class StableHandler(local.StaticHandler):
             return self.respond(503, b'{"error":"ocr_runtime_not_packaged","error_code":"OCR_RUNTIME_NOT_PACKAGED"}', "application/json")
         if self.command != "POST":
             return self.respond(405, b'{"error":"method_not_allowed"}', "application/json")
+        if self.path.startswith("/api/clinical-note/ocr/") and (
+                self.headers.get_all("Origin", []) != [f"http://127.0.0.1:{self.server.server_port}"]
+                or self.headers.get_all("Sec-Fetch-Site", []) != ["same-origin"]):
+            return self.respond(403, b'{"error":"origin_rejected"}', "application/json")
         if self.headers.get_all(REVISION_HEADER, []) != [self.server.identity["source_sha"]]:
             return self.respond(409, b'{"error":"local_application_version_changed","error_code":"local_revision_mismatch"}', "application/json")
         if self.server.backend is None:

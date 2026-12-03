@@ -59,7 +59,7 @@ export const HEADING_ALIASES: Record<Exclude<Section, 'unassigned'>, string[]> =
     'exames complementares', 'meios complementares', 'microbiologia', 'hemocultivos', 'otras pruebas'],
   diagnoses: ['dx', 'diagnostico', 'diagnosticos', 'diagnostico principal', 'diagnosticos documentados', 'juicio clinico', 'impresion diagnostica',
     'orientacion diagnostica', 'diagnosis', 'diagnostico de ingreso', 'diagnostico al alta', 'problemas', 'lista de problemas', 'impressao diagnostica'],
-  treatments_given: ['tratamiento administrado', 'tratamiento en urgencias', 'tratamiento recibido', 'medicacion administrada', 'tratamiento realizado',
+  treatments_given: ['tratamiento administrado', 'tratamientos administrados', 'tratamiento en urgencias', 'tratamiento recibido', 'medicacion administrada', 'tratamiento realizado',
     'tratamiento urgencias', 'treatment given', 'medication administered', 'administrado', 'tratamento administrado'],
   evolution: ['evolucion', 'evolucion clinica', 'reevaluacion', 'reevaluaciones', 'curso clinico', 'course', 'clinical course', 'hospital course',
     'progress', 'evolucao'],

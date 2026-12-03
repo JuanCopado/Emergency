@@ -13,6 +13,7 @@ export type McdtCard = {
   provenance:string;prepared?:PreparedUpload;sourceFile?:File;privacyChecked:boolean;burnedChecked:boolean;
   sourceReference:string;findings?:string;impression?:string;
 };
+export type OcrOriginal = { document: string; name: string; page: number; image: Blob };
 type Draft = {
   encounter: string; tab: NoteTab; language:ClinicalNotePayload['language']|null; outputLanguage:ClinicalNotePayload['language']|'ui'; age: string; ageUnit: 'years'|'months'; sex: ClinicalNotePayload['encounter']['sex'];
   origin: string; chief: string; hpi: string; pmh: string; meds: string; allergies: string;
@@ -39,6 +40,7 @@ type Draft = {
   workspaceCollectionsUndo: FinalCollectionsUndo|null;
   // Local, in-memory integration of several documents: sources, the clinician's corrections and acknowledgements.
   integration: IntegrationState;
+  ocrOriginals: Record<string, OcrOriginal>;
 };
 let sequence = 0;
 function emptyDraft(): Draft {
@@ -56,7 +58,7 @@ function emptyDraft(): Draft {
     therapyConfirmations:{individualized:false,medication_safety_reviewed:false},therapyEditing:false,therapyIncludePrevious:false,
     reassessments:[],
     workspaceText:'',workspaceSource:null,workspaceSections:null,workspaceFinal:'',workspaceFinalEdited:false,workspaceUndo:null,workspacePlanTransfer:null,workspaceCollectionsUndo:null,
-    integration:emptyIntegration(),
+    integration:emptyIntegration(),ocrOriginals:{},
   };
 }
 function hasContent(draft: Draft) {
