@@ -282,8 +282,9 @@ class BackendSession:
             addon = installed_addon(installation_root, self.release_root, verified_files)
             if addon is not None:
                 launcher = 'backend/launcher/'
-                dependencies = tuple((self.release_root / (launcher + name), *verified_files[launcher + name])
-                                     for name in ('ocr_worker.py', 'ocr_engines.py', 'backend_runtime.py'))
+                # The worker adds this entire flat directory to its import path.
+                dependencies = tuple((self.release_root / path, *pin) for path, pin in verified_files.items()
+                                     if path.startswith(launcher))
                 self._ocr = OcrProcess(python=python, worker=self.release_root / (launcher + 'ocr_worker.py'),
                                        addon=addon, temporary=self.temp_directory, dependencies=dependencies)
         except (OSError, ValueError, KeyError, TypeError):
