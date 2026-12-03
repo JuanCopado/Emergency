@@ -236,39 +236,9 @@ def _validation_section(note):
     return title, validation_lines
 
 
-def note_to_sections(note, document="full", plan_course_transfer=None):
-    """document: full (default, unchanged), professional (no patient instructions) or patient (physician-authored discharge text only)."""
-    if document not in DISCHARGE_DOCUMENTS:
-        raise ValueError("document must be one of: " + ", ".join(DISCHARGE_DOCUMENTS))
-    L = _labels(note)
-    language = note.get("language")
+def _encounter_context(encounter, language):
     es = language == "es-ES"
-    e = note["encounter"]
-    h = note["history"]
-    ex = note["exam"]
-    a = note["assessment"]
-
-    X = {
-        "chief": "Motivo de consulta" if es else "Motivo de admissão / queixa principal",
-        "baseline": "Situación basal" if es else "Estado basal",
-        "surgery": "Antecedentes quirúrgicos" if es else "Antecedentes cirúrgicos",
-        "reconciliation": "Conciliación / discrepancias de medicación" if es else "Conciliação / discrepâncias de medicação",
-        "social": "Contexto social / fonte",
-        "vitals": "Constantes seriadas" if es else "Sinais vitais seriados",
-        "laboratory": "Analítica",
-        "blood_gas": "Gasometría" if es else "Gasometria",
-        "ecg": "ECG",
-        "xray": "Radiografía (Rx)" if es else "Radiografia (Rx)",
-        "ct_mri": "TC / RM",
-        "pocus": "Ecografía / POCUS" if es else "Ecografia / POCUS",
-        "microbiology": "Microbiología" if es else "Microbiologia",
-        "other_mcdt": "Otras pruebas complementarias" if es else "Outros exames complementares",
-        "image_other": "Otra imagen" if es else "Outra imagem",
-    }
-
-    X = {key: export_label(language, value) for key, value in X.items()}
-
-    age = e.get("age", {})
+    age = encounter.get("age", {})
     if age.get("years") is not None:
         age_text = f"{age['years']} años" if es else f"{age['years']} anos"
     elif age.get("months") is not None:
@@ -285,15 +255,15 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
             age_text = export_label(language, "não documentada")
 
     context = [
-        f"ID seudónimo del episodio: {e.get('encounter_id','')}" if es else f"ID pseudónimo do episódio: {e.get('encounter_id','')}",
+        f"ID seudónimo del episodio: {encounter.get('encounter_id','')}" if es else f"ID pseudónimo do episódio: {encounter.get('encounter_id','')}",
         f"Edad: {age_text}" if es else f"Idade: {age_text}",
-        f"Sexo: {_code_txt(language, e.get('sex',''))}",
+        f"Sexo: {_code_txt(language, encounter.get('sex',''))}",
     ]
     if language in {"en", "zh"}:
         context = [
-            f"{export_label(language, 'ID pseudónimo do episódio')}: {e.get('encounter_id', '')}",
+            f"{export_label(language, 'ID pseudónimo do episódio')}: {encounter.get('encounter_id', '')}",
             f"{export_label(language, 'Idade')}: {age_text}",
-            f"{export_label(language, 'Sexo')}: {_code_txt(language, e.get('sex', ''))}",
+            f"{export_label(language, 'Sexo')}: {_code_txt(language, encounter.get('sex', ''))}",
         ]
     context_fields = (
         ("origin", "Origen" if es else "Origem"),
@@ -303,11 +273,16 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
         ("living_context", "Contexto domiciliario" if es else "Contexto domiciliário"),
     )
     for key, label in context_fields:
-        if e.get(key):
-            context.append(f"{export_label(language, label)}: {e[key]}")
+        if encounter.get(key):
+            context.append(f"{export_label(language, label)}: {encounter[key]}")
+    return context
 
-    sections = [(L["title"], []), (L["encounter"], context)]
 
+def _history_and_timeline_sections(note, L, X, document, plan_course_transfer):
+    h = note["history"]
+    language = note.get("language")
+    es = language == "es-ES"
+    sections = []
     if h.get("chief_complaint"):
         sections.append((X["chief"], [h["chief_complaint"]]))
     if h.get("baseline_status"):
@@ -345,7 +320,12 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
             + (f" [{_code_txt(language, x.get('source'))}]" if x.get("source") else "")
             for x in timeline
         ]))
+    return sections
 
+
+def _exam_sections(ex, L, X, language):
+    es = language == "es-ES"
+    sections = []
     vital_lines = ["- " + _txt(v) for v in ex.get("vitals", [])]
     if vital_lines:
         sections.append((X["vitals"], vital_lines))
@@ -366,8 +346,11 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
             exam_lines.append(f"{export_label(language, label)}: {ex[key]}")
     if exam_lines:
         sections.append((L["exam"], exam_lines))
+    return sections
 
-    tests = note["complementary_tests"]
+
+def _complementary_test_sections(tests, X, language):
+    sections = []
     if tests.get("laboratory"):
         sections.append((X["laboratory"], _report_lines(tests["laboratory"], language)))
     if tests.get("blood_gas"):
@@ -394,7 +377,12 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
         sections.append((X["microbiology"], _report_lines(tests["microbiology"], language)))
     if tests.get("other"):
         sections.append((X["other_mcdt"], _report_lines(tests["other"], language)))
+    return sections
 
+
+def _assessment_and_discharge_sections(note, L):
+    a = note["assessment"]
+    sections = []
     if a.get("active_problems"):
         sections.append((L["problems"], [f"- {x}" for x in a["active_problems"]]))
     if a.get("problem_representation"):
@@ -431,7 +419,42 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
         sections.append((L["clarify"], [f"- {x}" for x in a["contradictions_to_clarify"]]))
     if a.get("limitations"):
         sections.append((L["limitations"], [f"- {x}" for x in a["limitations"]]))
+    return sections
 
+
+def note_to_sections(note, document="full", plan_course_transfer=None):
+    """document: full (default, unchanged), professional (no patient instructions) or patient (physician-authored discharge text only)."""
+    if document not in DISCHARGE_DOCUMENTS:
+        raise ValueError("document must be one of: " + ", ".join(DISCHARGE_DOCUMENTS))
+    L = _labels(note)
+    language = note.get("language")
+    es = language == "es-ES"
+
+    X = {
+        "chief": "Motivo de consulta" if es else "Motivo de admissão / queixa principal",
+        "baseline": "Situación basal" if es else "Estado basal",
+        "surgery": "Antecedentes quirúrgicos" if es else "Antecedentes cirúrgicos",
+        "reconciliation": "Conciliación / discrepancias de medicación" if es else "Conciliação / discrepâncias de medicação",
+        "social": "Contexto social / fonte",
+        "vitals": "Constantes seriadas" if es else "Sinais vitais seriados",
+        "laboratory": "Analítica",
+        "blood_gas": "Gasometría" if es else "Gasometria",
+        "ecg": "ECG",
+        "xray": "Radiografía (Rx)" if es else "Radiografia (Rx)",
+        "ct_mri": "TC / RM",
+        "pocus": "Ecografía / POCUS" if es else "Ecografia / POCUS",
+        "microbiology": "Microbiología" if es else "Microbiologia",
+        "other_mcdt": "Otras pruebas complementarias" if es else "Outros exames complementares",
+        "image_other": "Otra imagen" if es else "Outra imagem",
+    }
+
+    X = {key: export_label(language, value) for key, value in X.items()}
+
+    sections = [(L["title"], []), (L["encounter"], _encounter_context(note["encounter"], language))]
+    sections.extend(_history_and_timeline_sections(note, L, X, document, plan_course_transfer))
+    sections.extend(_exam_sections(note["exam"], L, X, language))
+    sections.extend(_complementary_test_sections(note["complementary_tests"], X, language))
+    sections.extend(_assessment_and_discharge_sections(note, L))
     sections.append(_validation_section(note))
 
     sections = [(heading, [p for p in paragraphs if p]) for heading, paragraphs in sections if heading and (paragraphs or heading == L["title"])]
