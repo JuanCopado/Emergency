@@ -1,4 +1,6 @@
-import {applicable,scoreLabel,ReviewResult,ReviewNotice,wording} from './ScoreReview';
+import { ReviewResult, ReviewNotice } from './ScoreReview';
+import { wording } from './scoreLanguage';
+import { applicable, scoreLabel } from './scoreReviewRules';
 import ScoreIndex from './ScoreIndex';
 import scoreText from '../i18n/scoreText.json';
 import { useEffect, useRef, useState, type FormEvent } from 'react';

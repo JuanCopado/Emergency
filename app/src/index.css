@@ -88,7 +88,8 @@ main section[id], main form[id] { scroll-margin-top: 6rem; }
 @media print {
   /* Preserve canonical letter sequences in extracted PDF text (fi, ffi, etc.). */
   .clinical-guide-sheet,
-  .clinical-module-sheet {
+  .clinical-module-sheet,
+  .acute-print-sheet {
     font-variant-ligatures: none;
   }
   @page {

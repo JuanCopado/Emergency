@@ -21,7 +21,9 @@ try {
     ['/guides/clinical-scores-calculators', 'clinical-scores-calculators'],
   ]) {
     const guide = guides.find((item) => item.id === id);
+    await page.emulateMedia({ media: 'screen' });
     await page.goto(`http://127.0.0.1:4173${path}`, { waitUntil: 'networkidle' });
+    await page.getByText('Abrir texto íntegro y advertencias', { exact: false }).click();
     await page.locator('.canonical-body').waitFor();
     await page.emulateMedia({ media: 'print' });
     assert.equal(await page.locator('.canonical-body').evaluate((el) => el.ownerDocument.defaultView.getComputedStyle(el).visibility), 'visible');
@@ -32,7 +34,9 @@ try {
     assert.equal(extract.status, 0, extract.stderr?.toString());
     const text = compact(extract.stdout.toString('utf8'));
     for (const raw of [guide.sharedPreamble, guide.sectionBody].filter(Boolean).join('\n\n').split('\n')) {
-      const line = raw.trim().replace(/^#{1,4} /, '').replace(/^- /, '');
+      const line = raw.trim().replace(/^#{1,4} |^- |^```$/g, '')
+        .replace(/\*\*([^*]+)\*\*|`([^`]+)`|\[([^\]]+)\]\([^)]+\)/g,
+          (_, bold, code, label) => bold ?? code ?? label);
       if (line) assert.ok(text.includes(compact(line)), `${path}: missing PDF text: ${line}`);
     }
     const sentinel = guide.sharedPreamble.split('\n').find((line) => line.startsWith('Shared gate:'));

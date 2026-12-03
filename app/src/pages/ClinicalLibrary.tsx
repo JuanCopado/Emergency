@@ -7,18 +7,19 @@ import CountryReferences from '../components/CountryReferences';
 import { useTranslation } from 'react-i18next';
 import { useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { canonicalGuides, getCanonicalGuide, type CanonicalGuide } from '../clinical-guides/canonical';
+import { canonicalGuides, getCanonicalGuide } from '../clinical-guides/canonical';
 import { getRelatedProcedures } from '../clinical-guides/relatedProcedures';
 import { ResuscitationCircuits, ResuscitationShortcut } from '../components/ResuscitationCircuits';
 import { ChestPainCircuits } from '../components/ChestPainCircuits';
 import { IvAntihypertensiveReference } from '../components/IvAntihypertensiveReference';
 
 import {GuideReader} from '../clinical-guides/GuideReader';
-import frenchTitles from '../clinical-guides/titles.fr.json';
-import titles from '../clinical-guides/titles.json';
-import frenchAxes from '../clinical-guides/axes.fr.json';
-import axes from '../clinical-guides/axes.json';
+import { guideName, guideTopics } from '../clinical-guides/guideLocale';
+
 const fold=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const pediatric = (id: string) =>
+  id.startsWith('pediatric-') || ['febrile-infant-0-90-days', 'bronchiolitis', 'croup'].includes(id);
+
 export default function ClinicalLibrary() {
   const { id } = useParams();
   const ui = useClinicalUi();
@@ -29,12 +30,8 @@ export default function ClinicalLibrary() {
 
   const lang=i18n.resolvedLanguage??'en';
   const fr=lang==='fr';
-  const idx=['es','pt'].indexOf(lang);
-  const name=(g:CanonicalGuide)=>fr?frenchTitles[g.id as keyof typeof frenchTitles]:titles[g.id as keyof typeof titles]?.[idx]??g.title;
-  const topics=(g:CanonicalGuide)=>fr?frenchAxes[g.id as keyof typeof frenchAxes].join(' · '):axes[g.id as keyof typeof axes]?.[idx]?.join(' · ')??'';
   const [params] = useSearchParams();
   const children = params.get('population')==='children';
-  const pediatric=(id:string)=>id.startsWith('pediatric-')||['febrile-infant-0-90-days','bronchiolitis','croup'].includes(id);
   const copy=(es:string,pt:string,en:string)=>fr?({'Pediatría':'Pédiatrie','Tratamientos pediátricos por diagnóstico':'Traitements pédiatriques par diagnostic','Todas las guías':'Tous les guides'} as Record<string,string>)[es]:lang==='es'?es:lang==='pt'?pt:en;
   const bundle = params.get('bundle');
   const [query, setQuery] = useState('');
@@ -46,9 +43,9 @@ export default function ClinicalLibrary() {
   const filtered = useMemo(() => {
     const q = fold(query.trim()).replace('abdomen','abdom');
     return canonicalGuides.filter((item) =>
-      (!children || pediatric(item.id)) && (!bundle || item.bundle===bundle) && (!q || [name(item), topics(item), item.id, item.title, item.bundle, item.body].some((value) => fold(value).includes(q))),
+      (!children || pediatric(item.id)) && (!bundle || item.bundle===bundle) && (!q || [guideName(item, lang), guideTopics(item, lang), item.id, item.title, item.bundle, item.body].some((value) => fold(value).includes(q))),
     );
-  }, [query,bundle,idx,children,fr]);
+  }, [query, bundle, children, lang]);
 
   const openFullscreen = async () => {
     if (!sheetRef.current) return;
@@ -77,10 +74,10 @@ export default function ClinicalLibrary() {
           {(children || showAll || query.trim() ? filtered : filtered.slice(0, 24)).map((item) => (
             <Link key={item.id} to={`/clinical/${item.id}`} className="card p-4 transition hover:border-primary/60">
               <div className="flex items-start justify-between gap-3">
-                <span className="min-w-0 font-bold">{name(item)}</span>
+                <span className="min-w-0 font-bold">{guideName(item, lang)}</span>
                 <StatusPill status={item.status} />
               </div>
-              <p className="mt-2 text-xs text-muted">{topics(item)}</p>
+              <p className="mt-2 text-xs text-muted">{guideTopics(item, lang)}</p>
             </Link>
           ))}
         </div>
@@ -111,8 +108,8 @@ export default function ClinicalLibrary() {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="section-title">Emergency · {fr?'module clinique':'módulo clínico'}</p>
-              <h1 className="mt-1 text-3xl font-black tracking-tight">{name(guide)}</h1>
-              <p className="mt-2 text-sm text-muted">{topics(guide)}</p>
+              <h1 className="mt-1 text-3xl font-black tracking-tight">{guideName(guide, lang)}</h1>
+              <p className="mt-2 text-sm text-muted">{guideTopics(guide, lang)}</p>
             </div>
             <StatusPill status={guide.status} />
           </div>

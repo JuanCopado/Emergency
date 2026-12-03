@@ -1,15 +1,11 @@
 import frenchTitles from '../clinical-guides/titles.fr.json';
 import frenchControls from '../clinical-guides/guideControls.fr.json';
 import decisionPaths from '../clinical-guides/decisionPaths.json';
-import {urgent} from '../clinical-guides/UrgentFlow';
-import {hasFlow} from '../clinical-guides/ClinicalFlow';
+import { hasFlow, urgent } from '../clinical-guides/flowAvailability';
+import { guideName } from '../clinical-guides/guideLocale';
 import { useTranslation } from 'react-i18next';
 import { GuideReader } from '../clinical-guides/GuideReader';
 import titles from '../clinical-guides/titles.json';
-function nameOf(g: CanonicalGuide, lang:string) {
-  if(lang==='fr') return frenchTitles[g.id as keyof typeof frenchTitles];
-  return titles[g.id as keyof typeof titles]?.[['es','pt'].indexOf(lang)] ?? g.title;
-}
 import { EvidenceStatusPill as StatusPill } from '../components/EvidenceStatusPill';
 import { CatalogEmptyState } from '../components/CatalogEmptyState';
 import { useClinicalUi } from '../i18n/useClinicalUi';
@@ -18,7 +14,7 @@ import CountryReferences from '../components/CountryReferences';
 import { useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { clinicalGuides, getClinicalGuide } from '../clinical-guides/guides';
-import { canonicalGuides, getCanonicalGuide, type CanonicalGuide } from '../clinical-guides/canonical';
+import { canonicalGuides, getCanonicalGuide } from '../clinical-guides/canonical';
 import { Icon } from '../components/Icon';
 import { ResuscitationCircuits, ResuscitationShortcut } from '../components/ResuscitationCircuits';
 import { ChestPainCircuits } from '../components/ChestPainCircuits';
@@ -58,7 +54,7 @@ export default function ClinicalGuides() {
     const q = query.trim().toLowerCase();
     return canonicalGuides.filter((guide) => {
       const matchesFormat = formatFilter === 'all' || guide.format === formatFilter;
-      const matchesQuery = !q || [guide.id, nameOf(guide,lang), guide.title, guide.bundle, guide.body].some((value) => value.toLowerCase().includes(q));
+      const matchesQuery = !q || [guide.id, guideName(guide, lang), guide.title, guide.bundle, guide.body].some((value) => value.toLowerCase().includes(q));
       return matchesFormat && matchesQuery;
     });
   }, [query, formatFilter, lang]);
@@ -139,7 +135,7 @@ export default function ClinicalGuides() {
               <Link key={guide.id} to={`/guides/${guide.id}`} className="card p-4 transition hover:border-primary/60">
                 <div className="flex items-start justify-between gap-3">
                   <span className="min-w-0">
-                    <span className="block break-words font-bold">{nameOf(guide,lang)}</span>
+                    <span className="block break-words font-bold">{guideName(guide, lang)}</span>
                     {!es&&!pt&&!fr&&<span className="sr-only">{guide.id}</span>}
                     <span className="mt-2 inline-flex rounded-full bg-surface-2 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-muted">
                       {guide.format === 'algorithm' ? tr('Algoritmo','Algoritmo','Algorithm') : guide.format === 'procedure' ? tr('Procedimiento','Procedimento','Procedure') : tr('Guía','Guia','Guide')}
@@ -167,7 +163,7 @@ export default function ClinicalGuides() {
 
   const path=import.meta.env.DEV && (lang==='pt'||lang==='es') && canonicalGuide ? decisionPaths[canonicalGuide.id as keyof typeof decisionPaths] : undefined;
   const diagram = canonicalGuide && (fr||canonicalGuide.id==='sedoanalgesia'||hasFlow(canonicalGuide.id,lang)||urgent(canonicalGuide.id)||!!path);
-  const title = fr && quickGuide ? shortcuts[quickGuide.id]?.[0] : pt && quickGuide ? ({'vf-pvt':'FV / TV sem pulso','asystole-pea':'Assistolia / AESP','coma':'Coma e alteração da consciência'}[quickGuide.id] ?? quickGuide.title) : quickGuide?.title ?? (canonicalGuide ? nameOf(canonicalGuide,lang) : id);
+  const title = fr && quickGuide ? shortcuts[quickGuide.id]?.[0] : pt && quickGuide ? ({'vf-pvt':'FV / TV sem pulso','asystole-pea':'Assistolia / AESP','coma':'Coma e alteração da consciência'}[quickGuide.id] ?? quickGuide.title) : quickGuide?.title ?? (canonicalGuide ? guideName(canonicalGuide, lang) : id);
   const subtitle = fr ? 'Repères cliniques · simulation' : diagram ? tr('Consulta rápida · algoritmo visual','Consulta rápida · algoritmo visual','Quick guide') : quickGuide?.subtitle ?? tr('Guía clínica exportable','Guia clínico para exportação','Printable clinical guide');
   const status = (quickGuide?.status ?? canonicalGuide?.status ?? 'yellow') as GuideStatus;
   const sourceModule = quickGuide?.sourceModule ?? canonicalGuide?.id ?? id;

@@ -1,11 +1,10 @@
 import {SodiumActions} from './SodiumActions';
 import {Link} from 'react-router-dom';
-const ids=['acute-ischemic-stroke','sodium-emergencies','pediatric-abdominal-surgical-emergencies'];
-export const urgent=(id:string)=>import.meta.env.DEV&&ids.includes(id);
+import { urgentFlowIds } from './flowAvailability';
 
 export function UrgentFlow({id,lang}:{id:string;lang:string}){
  const t=(es:string,pt:string)=>lang==='pt'?pt:es;
- const stroke=id===ids[0], sodium=id===ids[1];
+ const stroke=id===urgentFlowIds[0], sodium=id===urgentFlowIds[1];
  const [start,question,left,a,right,b,finish,source,url]=stroke?[
  t('Activar código ictus. Registrar última vez sin síntomas, glucemia, presión arterial, anticoagulante y última dosis. Estabilizar vía aérea, respiración y circulación.','Ativar Via Verde AVC. Registar última vez sem sintomas, glicemia, pressão arterial, anticoagulante e última dose. Estabilizar via aérea, respiração e circulação.'),
  t('TC urgente sin contraste y estudio vascular según disponibilidad. ¿Hay hemorragia?','TC urgente sem contraste e estudo vascular conforme disponibilidade. Há hemorragia?'),

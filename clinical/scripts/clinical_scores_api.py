@@ -97,6 +97,58 @@ def catalog():
             'evidence':evidence, 'clinical_status':'CLINICALLY_PENDING'}
 
 
+def _review_field_applies(score_id, field, inputs):
+    if score_id == 'pecarn-head-injury' and field not in ('age_years', 'gcs', 'altered_mental_status', 'severe_mechanism'):
+        younger_fields = ('palpable_skull_fracture', 'nonfrontal_scalp_hematoma', 'loc_seconds', 'acting_normally_parent')
+        return (inputs['age_years'] < 2) == (field in younger_fields)
+    if score_id == 'kings-college' and field not in ('paracetamol_related', 'inr'):
+        non_paracetamol_fields = ('age', 'unfavorable_etiology', 'jaundice_to_encephalopathy_days', 'bilirubin_umol_L')
+        return inputs['paracetamol_related'] != (field in non_paracetamol_fields)
+    if score_id == 'tokyo-biliary' and field not in ('condition', 'wbc_10e9_L') and not field.startswith('organ_dysfunction.'):
+        cholecystitis_fields = ('palpable_tender_ruq_mass', 'symptom_duration_h', 'marked_local_inflammation')
+        return (inputs['condition'] == 'acute_cholecystitis') == (field in cholecystitis_fields)
+    return True
+
+
+def _validate_form_value(field, value):
+    if field['type'] == 'number':
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+            raise ValueError(f"{field['label']}: finite number required")
+        if field['integer'] and not float(value).is_integer():
+            raise ValueError(f"{field['label']}: integer required")
+        if (field['minimum'] is not None and value < field['minimum']) or (field['maximum'] is not None and value > field['maximum']):
+            raise ValueError(f"{field['label']}: out of range")
+    elif not any(type(value) is type(option['value']) and value == option['value'] for option in field['options']):
+        raise ValueError(f"{field['label']}: unsupported value")
+
+
+def _form_inputs(score_id, values):
+    inputs = {}
+    for field in FORMS[score_id]:
+        key = field['key']
+        if EXTENDED and not _review_field_applies(score_id, key, inputs):
+            continue
+        value = values.get(key)
+        if value is None:
+            if field['optional']:
+                continue
+            raise ValueError(f"{field['label']}: required")
+        _validate_form_value(field, value)
+        parts = key.split('.')
+        target = inputs
+        for part in parts[:-1]:
+            target = target.setdefault(part, {})
+        target[parts[-1]] = value
+    if EXTENDED:
+        for key in ('item_scores', 'ais_injury_scores'):
+            if key in inputs:
+                vector = inputs[key]
+                inputs[key] = [vector[index] for index in sorted(vector, key=int)]
+        if score_id in ('map', 'abcd2') and inputs.get('DBP', inputs.get('diastolic_bp_mmHg')) > inputs.get('SBP', inputs.get('systolic_bp_mmHg')):
+            raise ValueError('DBP > SBP')
+    return inputs
+
+
 def calculate_request(payload):
     if not isinstance(payload, dict):
         raise ValueError('request must be an object')
@@ -112,45 +164,7 @@ def calculate_request(payload):
     known = {f['key'] for f in FORMS[sid]}
     if set(values)-known:
         raise ValueError('Unknown input field')
-    inputs = {}
-    for f in FORMS[sid]:
-        field = f['key']
-        if EXTENDED:
-            if sid == 'pecarn-head-injury' and field not in ('age_years','gcs','altered_mental_status','severe_mechanism'):
-                if (inputs['age_years'] < 2) != (field in ('palpable_skull_fracture','nonfrontal_scalp_hematoma','loc_seconds','acting_normally_parent')):
-                    continue
-            if sid == 'kings-college' and field not in ('paracetamol_related','inr'):
-                if inputs['paracetamol_related'] == (field in ('age','unfavorable_etiology','jaundice_to_encephalopathy_days','bilirubin_umol_L')):
-                    continue
-            if sid == 'tokyo-biliary' and field not in ('condition','wbc_10e9_L') and not field.startswith('organ_dysfunction.'):
-                if (inputs['condition']=='acute_cholecystitis') != (field in ('palpable_tender_ruq_mass','symptom_duration_h','marked_local_inflammation')):
-                    continue
-        value = values.get(field)
-        if value is None:
-            if f['optional']:
-                continue
-            raise ValueError(f"{f['label']}: required")
-        if f['type']=='number':
-            if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value):
-                raise ValueError(f"{f['label']}: finite number required")
-            if f['integer'] and not float(value).is_integer():
-                raise ValueError(f"{f['label']}: integer required")
-            if (f['minimum'] is not None and value<f['minimum']) or (f['maximum'] is not None and value>f['maximum']):
-                raise ValueError(f"{f['label']}: out of range")
-        elif not any(type(value) is type(o['value']) and value==o['value'] for o in f['options']):
-            raise ValueError(f"{f['label']}: unsupported value")
-        parts = f['key'].split('.')
-        target = inputs
-        for part in parts[:-1]:
-            target = target.setdefault(part,{})
-        target[parts[-1]] = value
-    if EXTENDED:
-        for key in ('item_scores', 'ais_injury_scores'):
-            if key in inputs:
-                vector = inputs[key]
-                inputs[key] = [vector[key] for key in sorted(vector, key=int)]
-        if sid in ('map','abcd2') and (inputs.get('DBP',inputs.get('diastolic_bp_mmHg')) > inputs.get('SBP',inputs.get('systolic_bp_mmHg'))):
-            raise ValueError('DBP > SBP')
+    inputs = _form_inputs(sid, values)
     item = next(s for s in cat['scores'] if s['id']==sid)
     if 'formula' in item:
         value, unit = calculate(sid, inputs)
