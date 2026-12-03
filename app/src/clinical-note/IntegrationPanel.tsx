@@ -36,6 +36,7 @@ export default function IntegrationPanel({ current, onApply, structuredPlanActiv
   const copy = useIntegrationCopy();
   const workspaceCopy = useTextWorkspaceCopy();
   const [state, setState] = useNoteDraftField('integration');
+  const [, setOcrOriginals] = useNoteDraftField('ocrOriginals');
   const [text] = useNoteDraftField('workspaceText');
   const [notices, setNotices] = useState<string[]>([]);
   const [status, setStatus] = useState('');
@@ -50,6 +51,7 @@ export default function IntegrationPanel({ current, onApply, structuredPlanActiv
   const sourceHeading = useRef<HTMLHeadingElement>(null);
   const sourceTrigger = useRef<HTMLButtonElement | null>(null);
   const ocrPanel = useRef<HTMLDivElement>(null);
+  const reviewedText = useRef<HTMLTextAreaElement>(null);
   const inputLanguage = useRef<HTMLSelectElement>(null);
   const originalId = useId();
   const ocrId = useId();
@@ -161,15 +163,21 @@ export default function IntegrationPanel({ current, onApply, structuredPlanActiv
 
   /** An OCR document arrives only from the OCR panel, after identity on the image and every field were confirmed there. */
   function addOcrDocument(doc: SourceDoc) {
-    const next = upsertDoc(state, { ...doc, scope: suggestScope(state, doc, text) });
-    setState({ ...next, confirmedDocIds: [...new Set([...(state.confirmedDocIds ?? []), doc.id])] });
-    setStatus(fillCopy(copy.extractDone, { items: integrate({ ...next, confirmedDocIds: [...(state.confirmedDocIds ?? []), doc.id] }).items.length, docs: next.docs.length, flags: 0 }));
+    setState(current => {
+      const next = upsertDoc(current, { ...doc, scope: suggestScope(current, doc, latestText.current) });
+      return { ...next, confirmedDocIds: [...new Set([...(next.confirmedDocIds ?? []), doc.id])] };
+    });
   }
 
   function addText() {
     if (!extraText.trim()) return;
     setState(upsertDoc(state, makeDoc({ id: newDocId(), name: copy.docDictation, kind: 'dictation', text: extraText.trim() })));
     setExtraText('');
+  }
+
+  function removeSource(id: string) {
+    setState(current => removeDoc(current, id));
+    setOcrOriginals(current => Object.fromEntries(Object.entries(current).filter(([, source]) => source.document !== id)));
   }
 
   const patch = (id: string, change: Partial<{ scope: Scope; docDate: string | null }>) =>
@@ -304,7 +312,7 @@ export default function IntegrationPanel({ current, onApply, structuredPlanActiv
           {importProgress ? fillCopy(copy.importProgress, importProgress) : ''}
         </p>
         <label className="mt-3 block"><span className="label">{copy.addTextLabel}</span>
-          <textarea className="input mt-1 min-h-20 resize-y" value={extraText} placeholder={copy.addTextPlaceholder} onChange={event => setExtraText(event.target.value)} data-testid="integration-extra-text" />
+          <textarea ref={reviewedText} className="input mt-1 min-h-20 resize-y" value={extraText} placeholder={copy.addTextPlaceholder} onChange={event => setExtraText(event.target.value)} data-testid="integration-extra-text" />
         </label>
         <button type="button" className="btn-ghost mt-2 min-h-11" disabled={!extraText.trim()} onClick={addText} data-testid="integration-add-text">{copy.addTextButton}</button>
         {notices.length > 0 && <ul role="status" className="mt-3 space-y-1 text-sm text-warn">{notices.map(message => <li key={message}>{message}</li>)}</ul>}
@@ -324,7 +332,7 @@ export default function IntegrationPanel({ current, onApply, structuredPlanActiv
                 <label className="flex items-center gap-1"><span>{copy.docDateLabel}</span>
                   <input type="date" className="input" value={doc.docDate ?? ''} onChange={event => patch(doc.id, { docDate: event.target.value || null })} />
                 </label>
-                {doc.id !== PASTE_ID && <button type="button" className="btn-ghost min-h-11" onClick={() => setState(removeDoc(state, doc.id))}>{copy.remove}</button>}
+                {doc.id !== PASTE_ID && <button type="button" className="btn-ghost min-h-11" onClick={() => removeSource(doc.id)}>{copy.remove}</button>}
               </li>
             ))}
           </ul>
@@ -347,7 +355,7 @@ export default function IntegrationPanel({ current, onApply, structuredPlanActiv
       </div>
 
       <div id={ocrId} ref={ocrPanel} tabIndex={-1} role="group" aria-label={copy.ocr.title} className="scroll-mt-4" data-testid="integration-ocr-target">
-        <OcrReviewPanel language={state.inputLanguage} onApply={addOcrDocument} />
+        <OcrReviewPanel language={state.inputLanguage} onApply={addOcrDocument} onUseText={() => reviewedText.current?.focus()} />
       </div>
 
       {(note.quarantined.length > 0 || note.referenceDocId) && (

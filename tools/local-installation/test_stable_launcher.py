@@ -116,6 +116,21 @@ class StableTests(unittest.TestCase):
             self.assertEqual(self.post(server, **{"Origin": "https://outside.invalid"})[0], 403)
             self.assertEqual(server.backend.calls, [])
 
+    def test_ocr_requires_exact_browser_origin_and_active_revision_before_dispatch(self):
+        with self.running() as server:
+            path = "/api/clinical-note/ocr/recognize"
+            headers = {"Content-Type": "application/json", stable.REVISION_HEADER: "a" * 40}
+            origin = f"http://127.0.0.1:{server.server_port}"
+            for extra in ({}, {"Origin": origin, "Sec-Fetch-Site": "same-site"},
+                          {"Origin": "http://127.0.0.1:8768", "Sec-Fetch-Site": "same-origin"}):
+                self.assertEqual(self.request(server, path, "POST", b"{}", headers | extra)[0], 403)
+            same_origin = headers | {"Origin": origin, "Sec-Fetch-Site": "same-origin"}
+            stale = same_origin | {stable.REVISION_HEADER: "b" * 40}
+            self.assertEqual(self.request(server, path, "POST", b"{}", stale)[0], 409)
+            self.assertEqual(server.backend.calls, [])
+            self.assertEqual(self.request(server, path, "POST", b"{}", same_origin)[0], 200)
+            self.assertEqual(server.backend.calls, [(path, {})])
+
     def test_duplicate_revision_header_and_foreign_host_rejected(self):
         with self.running() as server:
             for header, value in [(stable.REVISION_HEADER, "a" * 40), ("Host", "outside.invalid")]:

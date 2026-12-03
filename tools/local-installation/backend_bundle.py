@@ -115,6 +115,12 @@ def collect_backend(source_root, wheelhouse, revision=None):
     for name in ('backend_runtime.py', 'backend_bundle.py', 'local_installation.py',
                  'auth_release.py', 'stable_launcher.py', 'individual_cli.py'):
         files['backend/launcher/' + name] = blob('tools/local-installation/' + name)
+    if 'tools/local-installation/ocr_addon.py' in tracked:
+        for name in ('ocr_addon.py', 'ocr_process.py', 'ocr_worker.py'):
+            files['backend/launcher/' + name] = blob('tools/local-installation/' + name)
+        files['backend/launcher/ocr_engines.py'] = blob('app/src/clinical-note/ocr/sidecar/ocr_engines.py')
+        for name in ('ocr-addon-lock.json', 'ocr-addon-files.tsv'):
+            files['backend/ocr/' + name] = blob('tools/local-installation/' + name)
     requirements = []
     wheel_rows = []
     for name,normalized,version,sha,data in collect_wheels(wheelhouse,pins):
@@ -140,9 +146,12 @@ def collect_backend(source_root, wheelhouse, revision=None):
     return files
 
 
-def verify_backend(release_root):
+def verify_backend(release_root, verified_files=None, manifest_pin=None):
     root = no_links(release_root)
-    value = object_json(regular_bytes(root / 'backend/BACKEND_MANIFEST.json', 1024 * 1024))
+    raw = regular_bytes(root / 'backend/BACKEND_MANIFEST.json', 1024 * 1024)
+    if manifest_pin is not None:
+        require((len(raw), hashlib.sha256(raw).hexdigest()) == manifest_pin, 'Authenticated backend inventory changed')
+    value = object_json(raw)
     require(value.get('schema') == 'emergency.backend-bundle.v1' and type(value.get('files')) is list, 'Invalid backend inventory')
     require(0 < len(value['files']) <= 2048, 'Invalid backend file count')
     expected = {'backend/BACKEND_MANIFEST.json'}
@@ -158,6 +167,8 @@ def verify_backend(release_root):
         if p.is_file():
             actual.add(p.relative_to(root).as_posix())
     require(actual == expected, 'Unmanifested or missing backend file')
+    if verified_files is not None:
+        verified_files.update((row['path'], (row['bytes'], row['sha256'])) for row in value['files'])
     return object_json(regular_bytes(root / 'backend/runtime.json'))
 
 

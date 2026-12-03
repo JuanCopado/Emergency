@@ -1,5 +1,6 @@
+// @vitest-environment-options {"url":"http://127.0.0.1:49157"}
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import '../i18n';
 import { ClinicalNoteDraftProvider } from './draft';
 import IntegrationPanel from './IntegrationPanel';
@@ -30,26 +31,32 @@ function mockService(mode: Mode, a = LAB, b = LAB) {
   return calls;
 }
 beforeAll(async () => { SHA = await sha256Hex(IMAGE.buffer.slice(0) as ArrayBuffer); URL.createObjectURL = vi.fn(() => 'blob:image'); URL.revokeObjectURL = vi.fn(); });
-afterEach(() => { vi.unstubAllGlobals(); });
+beforeEach(() => { vi.stubEnv('VITE_INDIVIDUAL_INSTALLATION', '1'); vi.stubEnv('VITE_BUILD_REVISION', '1'.repeat(40)); });
+afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
 function setup(language = 'es') {
   render(<ClinicalNoteDraftProvider><IntegrationPanel current={empty} onApply={vi.fn()} onUseAsReport={() => 'added'} hasIdentifier={hasLocalIdentifierLabel} /></ClinicalNoteDraftProvider>);
   fireEvent.change(screen.getByTestId('integration-input-language'), { target: { value: language } });
 }
-const choose = (name = 'analitica.pdf', type = 'application/pdf') => fireEvent.change(screen.getByTestId('ocr-document'), { target: { files: [new File([new Uint8Array([37, 80, 68, 70, 45])], name, { type })] } });
+async function choose(name = 'analitica.pdf', type = 'application/pdf') {
+  const data = new Uint8Array([37, 80, 68, 70, 45]);
+  const file = new File([data], name, { type });
+  Object.defineProperty(file, 'arrayBuffer', { value: async () => data.buffer });
+  await screen.findByTestId('ocr-service-ready');
+  fireEvent.change(screen.getByTestId('ocr-document'), { target: { files: [file] } });
+}
 
 describe('OCR direct upload (PDF or image, local service, review on the same screen)', () => {
   it('a PDF is read by the local service and its original page appears with no JSON handled by the user', async () => {
-    const calls = mockService('ok'); setup(); choose();
+    const calls = mockService('ok'); setup(); await choose();
     expect(await screen.findByTestId('ocr-page')).toBeTruthy();
     expect(screen.getByTestId('ocr-image')).toBeTruthy();
     expect(screen.queryByTestId('ocr-image-missing')).toBeNull();
-    expect(calls.some(url => url.includes('127.0.0.1:8768/recognize?lang=es'))).toBe(true);
-    expect(calls.every(url => url.startsWith('http://127.0.0.1:8768/'))).toBe(true);
+    expect(calls).toEqual(['/api/clinical-note/ocr/health', '/api/clinical-note/ocr/recognize']);
     expect((screen.getByTestId('ocr-advanced') as HTMLDetailsElement).open).toBe(false);
   });
   it('safeguards are unchanged: nothing reaches the integration until identity and each field are confirmed', async () => {
-    mockService('ok'); setup(); choose(); await screen.findByTestId('ocr-page');
+    mockService('ok'); setup(); await choose(); await screen.findByTestId('ocr-page');
     const apply = screen.getByTestId('ocr-apply') as HTMLButtonElement;
     expect(apply.disabled).toBe(true);
     fireEvent.click(screen.getByTestId('ocr-identity-confirm'));
@@ -61,9 +68,61 @@ describe('OCR direct upload (PDF or image, local service, review on the same scr
     expect(screen.queryByTestId('integration-ocr-reconfirm')).toBeNull();
   });
   it('engines that disagree leave the field illegible also on the direct path', async () => {
-    mockService('ok', LAB, LAB.replace('1,62', '1,82')); setup(); choose(); await screen.findByTestId('ocr-page');
+    mockService('ok', LAB, LAB.replace('1,62', '1,82')); setup(); await choose(); await screen.findByTestId('ocr-page');
     const illegible = screen.getAllByTestId('ocr-field').filter(field => within(field).queryByTestId('ocr-field-confirm') === null);
     expect(illegible.length).toBeGreaterThan(0);
+  });
+  it('removes a reviewed source and its original without restoring old confirmations', async () => {
+    mockService('ok'); setup(); await choose(); await screen.findByTestId('ocr-image');
+    fireEvent.click(screen.getByTestId('ocr-identity-confirm'));
+    for (const field of screen.getAllByTestId('ocr-field')) fireEvent.click(within(field).getByTestId('ocr-field-confirm'));
+    fireEvent.click(screen.getByTestId('ocr-apply'));
+    expect(screen.getByTestId('ocr-reviewed-originals')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Quitar documento' }));
+    expect(screen.queryByTestId('ocr-reviewed-originals')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('ocr-page')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('ocr-apply')).not.toBeInTheDocument();
+    await choose(); await screen.findByTestId('ocr-image');
+    expect(screen.getByTestId('ocr-identity-confirm')).not.toBeChecked();
+    expect(screen.getByTestId('ocr-apply')).toBeDisabled();
+  });
+  it('accepts a manually reviewed transcript only after identity and keeps the verified original across remount', async () => {
+    const a = 'Historia: niega dolor torácico.';
+    const b = 'Historia: niega dolor toracico.';
+    mockService('ok', a, b);
+    const onApply = vi.fn();
+    const tree = (open: boolean) => <ClinicalNoteDraftProvider>{open && <IntegrationPanel current={empty} onApply={onApply}
+      onUseAsReport={() => 'added'} hasIdentifier={hasLocalIdentifierLabel} />}</ClinicalNoteDraftProvider>;
+    const { rerender } = render(tree(true));
+    fireEvent.change(screen.getByTestId('integration-input-language'), { target: { value: 'es' } });
+    await choose();
+    await screen.findByTestId('ocr-image');
+    const narrative = within(screen.getByTestId('ocr-transcript'));
+    fireEvent.click(narrative.getByText('Transcripción revisada', { selector: 'summary' }));
+    expect(narrative.getByText(a)).toBeVisible();
+    expect(narrative.getByText(b)).toBeVisible();
+    const edit = narrative.getByRole('textbox');
+    const textCheck = narrative.getByRole('checkbox');
+    const accept = narrative.getByRole('button');
+    expect(edit).toHaveValue('');
+    fireEvent.change(edit, { target: { value: a } });
+    expect(textCheck).toBeDisabled();
+    expect(accept).toBeDisabled();
+    fireEvent.click(screen.getByTestId('ocr-identity-confirm'));
+    fireEvent.click(textCheck);
+    expect(accept).toBeEnabled();
+    fireEvent.change(edit, { target: { value: `${a} No se registran datos personales.` } });
+    expect(textCheck).not.toBeChecked();
+    expect(accept).toBeDisabled();
+    fireEvent.click(textCheck);
+    fireEvent.click(accept);
+    expect(screen.getByTestId('integration-docs')).toHaveTextContent('analitica.pdf');
+    expect(onApply).not.toHaveBeenCalled(); // The transcript becomes a source, not an unreviewed clinical-note edit.
+    rerender(tree(false));
+    rerender(tree(true));
+    const originals = screen.getByTestId('ocr-reviewed-originals');
+    fireEvent.click(within(originals).getByText('Imágenes originales de las páginas'));
+    expect(within(originals).getByRole('img')).toHaveAttribute('src', 'blob:image');
   });
   it('without the document language chosen the direct input is disabled', () => {
     mockService('ok');
@@ -76,22 +135,24 @@ describe('OCR direct upload (PDF or image, local service, review on the same scr
     expect(calls.filter(url => url.includes('/recognize'))).toHaveLength(0);
   });
   it('a service that is not running is explained and nothing is incorporated', async () => {
-    mockService('down'); setup();
-    await screen.findByTestId('ocr-service-down');
-    choose();
-    await waitFor(() => expect(screen.getByTestId('ocr-message').textContent).toMatch(/no responde/));
+    const calls = mockService('down'); setup();
+    fireEvent.click(await screen.findByTestId('ocr-service-down'));
+    expect(screen.getByTestId('integration-extra-text')).toHaveFocus();
+    expect(screen.getByTestId('ocr-document')).toBeDisabled();
+    expect(screen.getByText(/OCR no disponible en esta instalación/)).toBeVisible();
+    expect(calls).toEqual(['/api/clinical-note/ocr/health']);
     expect(screen.queryByTestId('ocr-page')).toBeNull();
   });
   it('a page image whose SHA-256 differs from the declared one is refused', async () => {
-    mockService('mismatch'); setup(); choose();
+    mockService('mismatch'); setup(); await choose();
     await waitFor(() => expect(screen.getByTestId('ocr-message').textContent).toMatch(/SHA-256/));
     expect(screen.queryByTestId('ocr-page')).toBeNull();
   });
   it('a recognition failure and an unsupported file type are reported without a partial reading', async () => {
-    mockService('fail'); setup(); choose();
+    mockService('fail'); setup(); await choose();
     await waitFor(() => expect(screen.getByTestId('ocr-message').textContent).toMatch(/No se pudo leer/));
     expect(screen.queryByTestId('ocr-page')).toBeNull();
-    choose('notas.txt', 'text/plain');
+    await choose('notas.txt', 'text/plain');
     await waitFor(() => expect(screen.getByTestId('ocr-message').textContent).toMatch(/Formato no admitido/));
   });
   it('the interface translation is declared apart from the OCR evidence of the document language', () => {

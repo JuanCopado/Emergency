@@ -57,7 +57,7 @@ async function postJson<T>(path:string, body:unknown, timeoutMs:number=REQUEST_T
   }
 }
 
-function arrayBufferToBase64(buffer:ArrayBuffer){
+export function arrayBufferToBase64(buffer:ArrayBuffer){
   const bytes=new Uint8Array(buffer);
   let binary='';
   const chunk=0x8000;

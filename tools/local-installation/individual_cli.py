@@ -102,8 +102,18 @@ def _serve(root, expected_version):
     local.require(os.path.samefile(Path(__file__).parent, directory / "backend/launcher"), "Run the authenticated release bootstrap")
     runtime = Path(root) / "runtimes" / runtime_fingerprint(directory)
     python = verify_runtime(runtime, runtime_fingerprint(directory))
-    with make_stable_server(root, verify_release=auth.active_signed_snapshot,
-                            backend_factory=lambda d, p, r: BackendSession(d, p, r, python_executable=python)) as server:
+    manifest_pin = None
+
+    def verify_active(installation):
+        nonlocal manifest_pin
+        snapshot = auth.active_signed_snapshot(installation)
+        row = snapshot[2]["backend/BACKEND_MANIFEST.json"]
+        manifest_pin = row["size"], row["sha256"]
+        return snapshot
+
+    with make_stable_server(root, verify_release=verify_active,
+                            backend_factory=lambda d, p, r: BackendSession(d, p, r, python_executable=python,
+                                                                          installation_root=root, manifest_pin=manifest_pin)) as server:
         def stop_on_parent_exit():
             while sys.stdin.buffer.read(1):
                 pass
@@ -132,6 +142,9 @@ def main():
     prepare = commands.add_parser("prepare-runtime")
     prepare.add_argument("--version", required=True)
     prepare.add_argument("--python", default=sys.executable)
+    addon = commands.add_parser("prepare-ocr-addon")
+    addon.add_argument("--wheelhouse", required=True)
+    addon.add_argument("--models", required=True)
     for name in ("activate", "rollback"):
         commands.add_parser(name).add_argument("--version", required=True)
     commands.add_parser("serve").add_argument("--parent-gate", action="store_true")
@@ -155,6 +168,21 @@ def main():
         result.update(runtime_python=str(python), activated=False)
     elif args.command == "prepare-runtime":
         result = {"python": str(prepare_runtime(args.root, args.version, args.python))}
+    elif args.command == "prepare-ocr-addon":
+        from ocr_addon import prepare_addon
+        from stable_launcher import RuntimeLease
+        root = local.no_links(args.root)
+        lease = RuntimeLease(root)
+        try:
+            with local.writer(root):
+                directory, manifest, files, _ = auth.active_signed_snapshot(root)
+                pins = {name: (row["size"], row["sha256"]) for name, row in files.items()}
+                installed = prepare_addon(root, directory, args.wheelhouse, args.models, pins)
+                result = {"source_sha": manifest["source_sha"], "addon": installed.name,
+                          "status": "provisioned", "ready": False,
+                          "next": "explicit_restart_and_ocr_health_check"}
+        finally:
+            lease.close()
     elif args.command in {"activate", "rollback"}:
         result = auth.activate_signed(args.root, args.version, rollback=args.command == "rollback")
     elif args.command == "serve":

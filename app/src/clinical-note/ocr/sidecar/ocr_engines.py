@@ -34,13 +34,19 @@ def tesseract_read(img, lang):
 
 _RAPID = None
 def rapid_read(img):
-    global _RAPID
     from PIL import Image
+    with Image.open(img) as image:
+        return rapid_read_image(image)
+
+def rapid_read_image(image):
+    """Shared RapidOCR reading for a decoded image whose bytes were verified by the caller."""
+    global _RAPID
     import numpy as np
     if _RAPID is None:
         from rapidocr_onnxruntime import RapidOCR
         _RAPID = RapidOCR()
-    im = Image.open(img).convert('RGB'); w, h = im.size
+    from PIL import Image
+    im = image.convert('RGB'); w, h = im.size
     canvas = Image.new('RGB', (max(w, 800), max(h, 800)), (255, 255, 255)); canvas.paste(im, (0, 0))  # padding: wide strips return empty otherwise
     result, _ = _RAPID(np.asarray(canvas)[:, :, ::-1].copy())
     if not result:

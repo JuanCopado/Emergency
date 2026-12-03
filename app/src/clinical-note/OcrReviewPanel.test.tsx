@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import '../i18n';
 import { ClinicalNoteDraftProvider } from './draft';
@@ -55,8 +55,13 @@ describe('OCR review panel', () => {
   });
   it('an image whose SHA-256 differs from the one the engines read is not accepted', async () => {
     setup(); await loadSidecar();
-    fireEvent.change(screen.getByTestId('ocr-images'), { target: { files: [fileOf('other.png', new Uint8Array([9, 9, 9]), 'image/png')] } });
-    await waitFor(() => expect(URL.createObjectURL).toHaveBeenCalled());
+    const digest = vi.spyOn(crypto.subtle, 'digest');
+    await act(async () => {
+      fireEvent.change(screen.getByTestId('ocr-images'), { target: { files: [fileOf('other.png', new Uint8Array([9, 9, 9]), 'image/png')] } });
+      await waitFor(() => expect(digest).toHaveBeenCalled());
+      await Promise.all(digest.mock.results.map(result => result.value));
+    });
+    digest.mockRestore();
     expect(screen.queryByTestId('ocr-image')).toBeNull();
     expect((screen.getByTestId('ocr-identity-confirm') as HTMLInputElement).disabled).toBe(true);
   });

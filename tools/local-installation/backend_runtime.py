@@ -33,6 +33,7 @@ ALLOWED_ROUTES = frozenset({
 })
 MAX_INPUT = 26_165_824  # Canonical 12 MiB binary upload plus base64/metadata envelope.
 MAX_OUTPUT = 32 * 1024 * 1024
+OCR_OPERATIONS = {'/api/clinical-note/ocr/health': 'health', '/api/clinical-note/ocr/recognize': 'recognize'}
 
 
 class BackendUnavailable(RuntimeError):
@@ -221,7 +222,7 @@ def _worker():
 
 class BackendSession:
     """Caller MUST authenticate the outer release before constructing this object."""
-    def __init__(self, release_root, ui_port, revision, python_executable=None):
+    def __init__(self, release_root, ui_port, revision, python_executable=None, installation_root=None, manifest_pin=None):
         from backend_bundle import verify_backend, clean_environment, PACKAGES
         if type(ui_port) is not int or not 1 <= ui_port <= 65535 or not re.fullmatch('[a-f0-9]{40}', revision):
             raise BackendUnavailable('Invalid UI revision or port')
@@ -229,11 +230,13 @@ class BackendSession:
         self._process = None
         self._job = None
         self._temporary = None
+        self._ocr = None
         self._token = secrets.token_hex(32)
         self._ui_port = ui_port
         self.revision = revision
         self.release_root = Path(release_root).absolute()
-        runtime = verify_backend(self.release_root)
+        verified_files = {}
+        runtime = verify_backend(self.release_root, verified_files, manifest_pin)
         if runtime['source_sha'] != revision:
             raise BackendUnavailable('Backend and UI revision differ')
         python = str(python_executable or sys.executable)
@@ -266,13 +269,34 @@ class BackendSession:
                     or type(ready['port']) is not int or not 1 <= ready['port'] <= 65535):
                 raise BackendUnavailable('Clinical worker did not become ready')
             self._port = ready['port']
+            if installation_root is not None and manifest_pin is not None:
+                self._configure_ocr(Path(installation_root), python, verified_files)
         except (BackendUnavailable, OSError, ValueError, subprocess.SubprocessError, queue.Empty):
             self.close()
             raise BackendUnavailable('Clinical worker runtime is unavailable') from None
 
+    def _configure_ocr(self, installation_root, python, verified_files):
+        from ocr_addon import installed_addon
+        from ocr_process import OcrProcess
+        try:
+            addon = installed_addon(installation_root, self.release_root, verified_files)
+            if addon is not None:
+                launcher = 'backend/launcher/'
+                dependencies = tuple((self.release_root / (launcher + name), *verified_files[launcher + name])
+                                     for name in ('ocr_worker.py', 'ocr_engines.py', 'backend_runtime.py'))
+                self._ocr = OcrProcess(python=python, worker=self.release_root / (launcher + 'ocr_worker.py'),
+                                       addon=addon, temporary=self.temp_directory, dependencies=dependencies)
+        except (OSError, ValueError, KeyError, TypeError):
+            # A missing or changed add-on is never executed. Other local features still work.
+            self._ocr = None
+
     def request(self, path, payload):
         if self._closed or self._process is None or self._process.poll() is not None:
             raise BackendUnavailable('Clinical worker is not running')
+        if path in OCR_OPERATIONS:
+            if self._ocr is None:
+                return 503, {'error': 'ocr_runtime_not_packaged'}
+            return self._ocr.request(OCR_OPERATIONS[path], payload)
         if path not in ALLOWED_ROUTES:
             return (503 if path == '/api/clinical-note/upload/interpret' else 404), {'error':'capability_not_available_offline'}
         if type(payload) is not dict:
@@ -302,6 +326,9 @@ class BackendSession:
             connection.close()
 
     def close(self):
+        if self._ocr is not None:
+            self._ocr.close()
+            self._ocr = None
         if self._process is not None:
             if self._process.poll() is None:
                 self._process.terminate()

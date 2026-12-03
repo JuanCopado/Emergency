@@ -1,4 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
+// @vitest-environment-options {"url":"http://127.0.0.1:49157"}
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { OcrServiceError, isSupportedFile, recognizeFile, serviceHealth } from './service';
 import { sha256Hex } from './sidecarJson';
 
@@ -11,6 +12,10 @@ async function good(overrides: Record<string, unknown> = {}) {
 }
 const reply = (status: number, body: unknown): typeof fetch => vi.fn(async () => new Response(typeof body === 'string' ? body : JSON.stringify(body), { status })) as unknown as typeof fetch;
 const pdf = new File([new Uint8Array([37, 80, 68, 70])], 'a.pdf', { type: 'application/pdf' });
+Object.defineProperty(pdf, 'arrayBuffer', { value: async () => new Uint8Array([37, 80, 68, 70]).buffer });
+const revision = '1'.repeat(40);
+beforeEach(() => { vi.stubEnv('VITE_INDIVIDUAL_INSTALLATION', '1'); vi.stubEnv('VITE_BUILD_REVISION', revision); });
+afterEach(() => { vi.unstubAllEnvs(); });
 
 describe('local OCR service client', () => {
   it('accepts PDF and images by type or extension and nothing else', () => {
@@ -55,11 +60,20 @@ describe('local OCR service client', () => {
     expect(await serviceHealth(undefined, reply(404, 'nope'))).toBeNull();
     expect(await serviceHealth(undefined, vi.fn(async () => { throw new Error('x'); }) as unknown as typeof fetch)).toBeNull();
   });
-  it('the request goes to the loopback address of this computer, never to an external host', async () => {
+  it('sends to the installed origin with a revision check, no redirects or filename', async () => {
     const fetcher = reply(200, await good());
     await recognizeFile(pdf, 'es', undefined, fetcher);
-    const url = String((fetcher as unknown as ReturnType<typeof vi.fn>).mock.calls[0]?.[0]);
-    expect(url.startsWith('http://127.0.0.1:')).toBe(true);
-    expect(new URL(url).hostname).toBe('127.0.0.1');
+    expect(fetcher).toHaveBeenCalledWith('/api/clinical-note/ocr/recognize', expect.objectContaining({
+      mode: 'same-origin', redirect: 'error', method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Emergency-Revision': revision },
+      body: JSON.stringify({ language: 'es', content_base64: 'JVBERg==' }),
+    }));
+  });
+  it('does not probe or send a document from an installation not configured for local OCR', async () => {
+    vi.stubEnv('VITE_INDIVIDUAL_INSTALLATION', '0');
+    const fetcher = vi.fn();
+    await expect(serviceHealth(undefined, fetcher)).resolves.toBeNull();
+    await expect(recognizeFile(pdf, 'es', undefined, fetcher)).rejects.toMatchObject({ code: 'unavailable' });
+    expect(fetcher).not.toHaveBeenCalled();
   });
 });
