@@ -32,6 +32,7 @@ class OcrProcess:
         # The caller carries the signed expected script hashes into each launch.
         # The evaluator's base interpreter is a preverified local prerequisite.
         python_bytes = regular_bytes(self.python)
+        self._launcher_names = frozenset(path.name for path, _, _ in dependencies)
         self._launch_files = (*dependencies, (self.python, len(python_bytes), digest(python_bytes)))
         self._lock = threading.Lock()
         self._active = None
@@ -57,6 +58,10 @@ class OcrProcess:
                 return 429, {'error': 'recognition_busy'}
             options = {'creationflags': subprocess.CREATE_NO_WINDOW} if os.name == 'nt' else {'start_new_session': True}
             try:
+                # Only the signed, flat launcher inventory can participate in imports.
+                for entry in no_links(self.worker.parent).iterdir():
+                    if entry.name not in self._launcher_names:
+                        raise ValueError('Unmanifested OCR launcher entry')
                 self.addon.verify()
                 for path, size, sha in self._launch_files:
                     _verify_file(path, size, sha)
