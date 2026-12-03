@@ -159,11 +159,11 @@ export async function getDischargeTemplates(language:'es'|'en'|'pt'|'zh',moduleI
   return postJson<{templates:DischargeTemplate[]}>('/api/clinical-note/discharge/templates',{language,...(moduleId?{module_id:moduleId}:{})});
 }
 
-export type ExportDocument='full'|'professional'|'patient';
+export type ExportDocument='full'|'professional'|'patient'|'professional-report';
 export type PlanCourseTransfer = { field:keyof TherapeuticSections; source_text:string; evolution:string[] };
 export async function exportClinicalNote(note:ClinicalNotePayload,format:'docx'|'pdf'|'json',document:ExportDocument='full',planCourseTransfer?:PlanCourseTransfer){
   const body={note,format,...(document==='full'?{}:{document}),
-    ...(planCourseTransfer&&document!=='patient'&&format!=='json'?{plan_course_transfer:planCourseTransfer}:{})};
+    ...(planCourseTransfer&&(document==='full'||document==='professional')&&format!=='json'?{plan_course_transfer:planCourseTransfer}:{})};
   const result=await postJson<{filename:string;mime_type:string;content_base64:string}>('/api/clinical-note/export',body);
   return {filename:result.filename,blob:base64ToBlob(result.content_base64,result.mime_type)};
 }

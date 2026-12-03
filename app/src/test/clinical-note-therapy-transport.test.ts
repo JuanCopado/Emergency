@@ -1,6 +1,6 @@
 // Integration of PR114 transport failures with PR116's typed review refusals.
 import { afterEach, expect, it, vi } from 'vitest';
-import { calculateReviewedTest, ClinicalApiResponseError, exportClinicalNote, generateTherapeuticFlow, prepareTestCalculation, previewTherapeuticFlow, suggestTherapeuticPlan, validateTherapeuticPlan } from '../clinical-note/api';
+import { calculateReviewedTest, ClinicalApiResponseError, exportClinicalNote, generateTherapeuticFlow, prepareTestCalculation, previewTherapeuticFlow, suggestTherapeuticPlan, validateTherapeuticPlan, type PlanCourseTransfer } from '../clinical-note/api';
 import type { ClinicalNotePayload, TestCalculationCandidate, TestReportReference, TherapeuticFlowRequest } from '../clinical-note/types';
 
 const note = {} as ClinicalNotePayload;
@@ -29,16 +29,23 @@ it.each(operations)('%s preserves authoritative review error status and code', a
   expect(failure.message).toBe('Synthetic stale review');
 });
 
-it('sends the discharge document selector only for the separate documents', async () => {
+it('sends the discharge document selector and includes course-transfer metadata only in combined exports', async () => {
   const bodies: unknown[] = [];
+  const transfer: PlanCourseTransfer = { field: 'disposition', source_text: 'Synthetic source', evolution: ['Synthetic course'] };
   vi.stubGlobal('fetch', vi.fn(async (_url: string, init: RequestInit) => {
     bodies.push(JSON.parse(String(init.body)));
     return new Response(JSON.stringify({ filename: 'x.docx', mime_type: 'application/octet-stream', content_base64: 'QQ==' }), { status: 200 });
   }));
   await exportClinicalNote(note, 'docx');
-  await exportClinicalNote(note, 'docx', 'patient');
-  await exportClinicalNote(note, 'pdf', 'professional');
-  expect(bodies).toEqual([{ note, format: 'docx' }, { note, format: 'docx', document: 'patient' }, { note, format: 'pdf', document: 'professional' }]);
+  await exportClinicalNote(note, 'docx', 'patient', transfer);
+  await exportClinicalNote(note, 'pdf', 'professional', transfer);
+  await exportClinicalNote(note, 'pdf', 'professional-report', transfer);
+  expect(bodies).toEqual([
+    { note, format: 'docx' },
+    { note, format: 'docx', document: 'patient' },
+    { note, format: 'pdf', document: 'professional', plan_course_transfer: transfer },
+    { note, format: 'pdf', document: 'professional-report' },
+  ]);
 });
 
 it('sends the chosen calculator to tests/prepare and defaults to the anion gap', async () => {

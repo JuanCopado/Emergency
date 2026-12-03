@@ -36,7 +36,7 @@ from pediatric_outpatient_calculator import ZERO_ROUNDED_VOLUME_ERROR
 from patient_weight_request import parse_medication_request
 
 from clinical_note_diagnostic_engine import analyze
-from clinical_note_exporter import export_docx, export_json, export_pdf
+from clinical_note_exporter import DISCHARGE_DOCUMENTS, PROFESSIONAL_REPORT_PDF, export_docx, export_json, export_pdf
 from clinical_note_vision_adapter import (
     VisionProviderConfigError, VisionProviderResponseError, VisionProviderUnavailable,
     invoke as invoke_clinical_vision, is_configured as clinical_vision_is_configured,
@@ -518,8 +518,10 @@ def medication_preflight(payload):
 
 def export_note_bytes(note, fmt, document="full", plan_course_transfer=None):
     fmt = str(fmt or "").lower()
-    if document not in ("full", "professional", "patient"):
-        raise ValueError("document must be full, professional or patient")
+    if document not in (*DISCHARGE_DOCUMENTS, PROFESSIONAL_REPORT_PDF):
+        raise ValueError("document must be full, professional, patient or professional-report")
+    if document == PROFESSIONAL_REPORT_PDF and fmt != "pdf":
+        raise ValueError("the professional report alone is exported as PDF")
     if document != "full" and fmt not in ("docx", "pdf"):
         raise ValueError("separate discharge documents are exported as docx or pdf")
     gate = validate_for_export(note)

@@ -1,8 +1,12 @@
 """Professional discharge report and patient instructions are separate exports of physician-authored text only."""
 import base64
+from io import BytesIO
+import json
 from pathlib import Path
 import sys
 import unittest
+
+from pypdf import PdfReader
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from clinical_note_support import new_note
@@ -81,6 +85,120 @@ class DischargeDocumentTests(unittest.TestCase):
         status, body = dispatch('/api/clinical-note/export', {'note': note, 'format': 'pdf'})
         self.assertEqual(body['filename'], 'clinical-note.pdf')
         self.assertTrue(base64.b64decode(body['content_base64']).startswith(b'%PDF'))
+
+    def test_report_only_pdf_preserves_report_and_combined_pdf_remains_available(self):
+        shared = 'Niega dolor torácico. Incertidumbre documentada.'
+        report_detail = 'Sodio 140 mmol/L, muestra del 03/12/2026 09:50.'
+        note_detail = 'Detalle sintético exclusivo de la nota.'
+        note = reviewed_note({**DISCHARGE, 'report': f'{shared}\n{report_detail}'})
+        note['language'] = 'es-ES'
+        note['history'].update(present_illness=shared, chief_complaint=note_detail)
+        expected_note = json.loads(json.dumps(note))
+        output = {}
+        for document in ('professional', 'professional-report'):
+            status, body = dispatch('/api/clinical-note/export', {'note': note, 'format': 'pdf', 'document': document})
+            self.assertEqual(status, 200)
+            self.assertEqual(body['filename'], f'clinical-note-{document}.pdf')
+            pages = PdfReader(BytesIO(base64.b64decode(body['content_base64']))).pages
+            output[document] = '\n'.join(page.extract_text() for page in pages)
+
+        report_pdf = output['professional-report']
+        self.assertEqual(report_pdf.count(shared), 1)
+        self.assertIn(report_detail, report_pdf)
+        self.assertIn('Validación médica y privacidad', report_pdf)
+        self.assertNotIn(note_detail, report_pdf)
+        self.assertNotIn(note['encounter']['encounter_id'], report_pdf)
+        for key in ('instructions', 'treatment', 'follow_up', 'warning_signs'):
+            self.assertNotIn(DISCHARGE[key], report_pdf)
+
+        combined_pdf = output['professional']
+        self.assertEqual(combined_pdf.count(shared), 2)
+        self.assertIn(report_detail, combined_pdf)
+        self.assertIn(note_detail, combined_pdf)
+        self.assertEqual(note, expected_note)
+        self.assertEqual(json.loads(export_note_bytes(note, 'json')), expected_note)
+
+    def test_report_only_requires_text_and_accepts_only_pdf(self):
+        for discharge in (None, {**DISCHARGE, 'report': ' \t\n'}):
+            with self.subTest(discharge=discharge):
+                with self.assertRaisesRegex(ValueError, 'requires report text'):
+                    export_note_bytes(reviewed_note(discharge), 'pdf', 'professional-report')
+        for fmt in ('docx', 'json'):
+            with self.subTest(format=fmt):
+                with self.assertRaisesRegex(ValueError, 'exported as PDF'):
+                    export_note_bytes(reviewed_note(DISCHARGE), fmt, 'professional-report')
+
+    def test_report_only_keeps_columns_and_wraps_unicode_report_text(self):
+        long_word = 'INICIO' + 'X' * 180 + 'FIN'
+        report = '\n'.join((
+            f'{"Clave":<8}{"Oeste":<16}Este',
+            f'{"ALFA":<8}{"A":<16}B',
+            f'{"BETA":<24}C',
+            'GAMMA\t\t\tD',
+            '报告内容无误',
+            '<campo> & valor literal',
+            long_word,
+        ))
+        note = reviewed_note({**DISCHARGE, 'report': report})
+        pdf = PdfReader(BytesIO(export_note_bytes(note, 'pdf', 'professional-report')))
+        layout = '\n'.join(page.extract_text(extraction_mode='layout') for page in pdf.pages)
+        lines = layout.splitlines()
+        positions = []
+        for row, marker in (('Clave', 'Este'), ('ALFA', 'B'), ('BETA', 'C'), ('GAMMA', 'D')):
+            line = next(line for line in lines if line.lstrip().startswith(row))
+            positions.append(line.index(marker))
+        self.assertEqual(positions, [positions[0]] * len(positions))
+        self.assertIn('报告内容无误', layout)
+        self.assertIn('<campo> & valor literal', layout)
+        wrapped = next(i for i, line in enumerate(lines) if 'INICIO' in line)
+        self.assertNotIn('FIN', lines[wrapped])
+        self.assertIn(long_word, ''.join(layout.split()))
+
+    def test_report_column_positions_are_independent_of_the_preceding_font(self):
+        from reportlab.lib.styles import ParagraphStyle
+        from reportlab.pdfbase.pdfmetrics import stringWidth
+        from reportlab.platypus import Paragraph
+        from clinical_note_exporter import _pdf_fonts, _pdf_report_markup
+
+        style = ParagraphStyle('report', fontName='Courier', fontSize=10)
+        sans = _pdf_fonts()['EmergencySans'].face.charToGlyph
+        for line, expected in (
+            ('Name\tW\tE', {'W': 48, 'E': 96}),
+            ('表格\tA\tB', {'A': 48, 'B': 96}),
+            ('表格\t\tC', {'C': 96}),
+            ('表格    P       Q', {'P': 48, 'Q': 96}),
+            ('Ω\tI\tJ', {'I': 48, 'J': 96}),
+            ('12345678\tK', {'K': 96}),
+            ('表格表格\tL', {'L': 96}),
+            ('12345678 M', {'M': 54}),
+            ('表格表格 N', {'N': 54}),
+        ):
+            with self.subTest(line=line):
+                paragraph = Paragraph(_pdf_report_markup(line, sans, style.fontSize), style)
+                positions, offset = {}, 0.0
+                for fragment in paragraph.frags:
+                    for char in fragment.text:
+                        if char in expected:
+                            positions[char] = offset
+                        offset += stringWidth(char, fragment.fontName, fragment.fontSize)
+                self.assertEqual(positions.keys(), expected.keys())
+                for char, target in expected.items():
+                    self.assertAlmostEqual(positions[char], target, places=4)
+
+    def test_report_only_keeps_privacy_review_and_treatment_gates(self):
+        note = reviewed_note(DISCHARGE)
+        note['privacy']['free_text_screened'] = False
+        with self.assertRaisesRegex(ValueError, 'Free text has not been screened'):
+            export_note_bytes(note, 'pdf', 'professional-report')
+        note = reviewed_note(DISCHARGE)
+        note['clinician_validation']['reviewed'] = False
+        with self.assertRaisesRegex(ValueError, 'Clinician review is required'):
+            export_note_bytes(note, 'pdf', 'professional-report')
+        note = reviewed_note(DISCHARGE)
+        note['language'] = 'en'
+        note['assessment']['treatment_suggestions'] = [{'action': 'Synthetic plan', 'priority': 'routine'}]
+        with self.assertRaisesRegex(ValueError, 'Treatment export requires'):
+            export_note_bytes(note, 'pdf', 'professional-report')
 
 
 if __name__ == '__main__':

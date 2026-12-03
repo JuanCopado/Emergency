@@ -103,6 +103,52 @@ describe('Synthetic note export and privacy contracts', () => {
     expect(requests).toHaveLength(2);
   });
 
+  it.each([
+    ['export-professional-docx', 'docx', 'professional', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
+    ['export-professional-pdf', 'pdf', 'professional', 'application/pdf'],
+    ['export-professional-report-pdf', 'pdf', 'professional-report', 'application/pdf'],
+  ] as const)('sends the full note for preflight and the selected document for %s', async (buttonId, format, document, mime) => {
+    const requests: { path: string; body: Record<string, unknown> }[] = [];
+    vi.spyOn(api, 'getDischargeTemplates').mockResolvedValue({ templates: [] });
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
+      const path = String(input);
+      requests.push({ path, body: JSON.parse(String(init?.body)) as Record<string, unknown> });
+      if (path === '/api/clinical-note/preflight') return response({ blocked: false, findings: [] });
+      expect(path).toBe('/api/clinical-note/export');
+      return response({ filename: `synthetic.${format}`, mime_type: mime, content_base64: btoa('SYNTHETIC') });
+    });
+    const download = vi.spyOn(api, 'downloadBlob').mockImplementation(() => {});
+    const user = userEvent.setup();
+    await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote /> }], 'pt');
+    fireEvent.change(screen.getByLabelText('Motivo de consulta'), { target: { value: 'Consulta sintética' } });
+    await user.click(screen.getByTestId('note-tab-export'));
+    expect(screen.queryByRole('button', { name: 'PDF apenas do relatório' })).not.toBeInTheDocument();
+    await user.click(screen.getByTestId('note-tab-discharge'));
+    fireEvent.change(screen.getByLabelText('Relatório de alta'), { target: { value: 'Relatório sintético' } });
+    await user.click(screen.getByTestId('note-tab-export'));
+    const button = screen.getByTestId(buttonId);
+    expect(button).toBeDisabled();
+    await user.click(screen.getByRole('checkbox', { name: /Identificadores diretos removidos/ }));
+    await user.click(screen.getByRole('checkbox', { name: /Médico reviu e valida/ }));
+    expect(button).toBeEnabled();
+    await user.click(button);
+
+    await waitFor(() => expect(download).toHaveBeenCalledTimes(1));
+    const note = requests[0]?.body.note;
+    expect(note).toMatchObject({
+      history: { chief_complaint: 'Consulta sintética' },
+      discharge: { report: 'Relatório sintético' },
+      clinician_validation: { reviewed: true },
+      privacy: { direct_identifiers_removed: true, export_allowed: true },
+    });
+    expect(requests).toEqual([
+      { path: '/api/clinical-note/preflight', body: { note } },
+      { path: '/api/clinical-note/export', body: { note, format, document } },
+    ]);
+    expect(download.mock.calls[0]?.[0]).toBe(`synthetic.${format}`);
+    expect(download.mock.calls[0]?.[1].type).toBe(mime);
+  });
+
   it.each(['preflight', 'backend', 'invalid-json', 'network'] as const)('prevents a download when %s fails and restores the export control', async (mode) => {
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
       if (String(input).endsWith('/preflight')) return response({ blocked: mode === 'preflight', findings: mode === 'preflight' ? [{ severity: 'STOP', code: 'SYNTHETIC', message: 'SYNTHETIC_STOP' }] : [] });

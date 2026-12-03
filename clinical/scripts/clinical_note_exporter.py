@@ -4,7 +4,9 @@
 import html
 import io
 import json
+import math
 import re
+import unicodedata
 import zipfile
 from collections import Counter
 from itertools import groupby
@@ -163,6 +165,7 @@ def _report_lines(reports, language):
 
 
 DISCHARGE_DOCUMENTS = ("full", "professional", "patient")
+PROFESSIONAL_REPORT_PDF = "professional-report"
 PATIENT_INSTRUCTIONS_TITLE = "Instrucciones para el paciente"
 PATIENT_DOCUMENT_TITLES = (PATIENT_INSTRUCTIONS_TITLE, "Tratamiento al alta", "Seguimiento", "Signos de alarma")
 _TRANSFER_COURSE_HEADERS = {"Evolución", "Evolução", "Course", "病程"}
@@ -205,40 +208,37 @@ def _presentation_timeline(note, transfer):
             and blocks[event.get("event")] == 1 else event for event in timeline]
 
 
-def note_to_sections(note, document="full", plan_course_transfer=None):
-    """document: full (default, unchanged), professional (no patient instructions) or patient (physician-authored discharge text only)."""
-    if document not in DISCHARGE_DOCUMENTS:
-        raise ValueError("document must be one of: " + ", ".join(DISCHARGE_DOCUMENTS))
-    L = _labels(note)
+def _validation_section(note):
     language = note.get("language")
     es = language == "es-ES"
-    e = note["encounter"]
-    h = note["history"]
-    ex = note["exam"]
-    a = note["assessment"]
+    title = export_label(language, "Validación médica y privacidad" if es else "Validação médica e privacidade")
+    p = note["privacy"]
+    cv = note.get("clinician_validation", {})
+    validation_lines = [
+        ("Modo de privacidad: " if es else "Modo de privacidade: ") + str(_code_txt(language, p.get("mode"))),
+        ("Revisión clínica: " if es else "Revisão clínica: ") + ("sí" if es and cv.get("reviewed") else "sim" if cv.get("reviewed") else "no" if es else "não"),
+        ("Rol del revisor: " if es else "Função do revisor: ") + str(_code_txt(language, cv.get("reviewer_role")) or ("no registrado" if es else "não registado")),
+        ("Validado en: " if es else "Validado em: ") + str(cv.get("reviewed_at") or ("no registrado" if es else "não registado")),
+        (
+            "Los archivos clínicos originales no se incorporan al documento exportado por defecto."
+            if es else
+            "Os ficheiros clínicos originais não são incorporados no documento exportado por defeito."
+        ),
+    ]
+    if language in {"en", "zh"}:
+        validation_lines = [
+            export_label(language, "Modo de privacidade") + ": " + str(_code_txt(language, p.get("mode"))),
+            export_label(language, "Revisão clínica") + ": " + export_label(language, "sim" if cv.get("reviewed") else "não"),
+            export_label(language, "Função do revisor") + ": " + str(_code_txt(language, cv.get("reviewer_role")) or export_label(language, "não registado")),
+            export_label(language, "Validado em") + ": " + str(cv.get("reviewed_at") or export_label(language, "não registado")),
+            export_label(language, "Os ficheiros clínicos originais não são incorporados no documento exportado por defeito."),
+        ]
+    return title, validation_lines
 
-    X = {
-        "chief": "Motivo de consulta" if es else "Motivo de admissão / queixa principal",
-        "baseline": "Situación basal" if es else "Estado basal",
-        "surgery": "Antecedentes quirúrgicos" if es else "Antecedentes cirúrgicos",
-        "reconciliation": "Conciliación / discrepancias de medicación" if es else "Conciliação / discrepâncias de medicação",
-        "social": "Contexto social / fonte",
-        "vitals": "Constantes seriadas" if es else "Sinais vitais seriados",
-        "laboratory": "Analítica",
-        "blood_gas": "Gasometría" if es else "Gasometria",
-        "ecg": "ECG",
-        "xray": "Radiografía (Rx)" if es else "Radiografia (Rx)",
-        "ct_mri": "TC / RM",
-        "pocus": "Ecografía / POCUS" if es else "Ecografia / POCUS",
-        "microbiology": "Microbiología" if es else "Microbiologia",
-        "other_mcdt": "Otras pruebas complementarias" if es else "Outros exames complementares",
-        "image_other": "Otra imagen" if es else "Outra imagem",
-        "validation": "Validación médica y privacidad" if es else "Validação médica e privacidade",
-    }
 
-    X = {key: export_label(language, value) for key, value in X.items()}
-
-    age = e.get("age", {})
+def _encounter_context(encounter, language):
+    es = language == "es-ES"
+    age = encounter.get("age", {})
     if age.get("years") is not None:
         age_text = f"{age['years']} años" if es else f"{age['years']} anos"
     elif age.get("months") is not None:
@@ -255,15 +255,15 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
             age_text = export_label(language, "não documentada")
 
     context = [
-        f"ID seudónimo del episodio: {e.get('encounter_id','')}" if es else f"ID pseudónimo do episódio: {e.get('encounter_id','')}",
+        f"ID seudónimo del episodio: {encounter.get('encounter_id','')}" if es else f"ID pseudónimo do episódio: {encounter.get('encounter_id','')}",
         f"Edad: {age_text}" if es else f"Idade: {age_text}",
-        f"Sexo: {_code_txt(language, e.get('sex',''))}",
+        f"Sexo: {_code_txt(language, encounter.get('sex',''))}",
     ]
     if language in {"en", "zh"}:
         context = [
-            f"{export_label(language, 'ID pseudónimo do episódio')}: {e.get('encounter_id', '')}",
+            f"{export_label(language, 'ID pseudónimo do episódio')}: {encounter.get('encounter_id', '')}",
             f"{export_label(language, 'Idade')}: {age_text}",
-            f"{export_label(language, 'Sexo')}: {_code_txt(language, e.get('sex', ''))}",
+            f"{export_label(language, 'Sexo')}: {_code_txt(language, encounter.get('sex', ''))}",
         ]
     context_fields = (
         ("origin", "Origen" if es else "Origem"),
@@ -273,11 +273,16 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
         ("living_context", "Contexto domiciliario" if es else "Contexto domiciliário"),
     )
     for key, label in context_fields:
-        if e.get(key):
-            context.append(f"{export_label(language, label)}: {e[key]}")
+        if encounter.get(key):
+            context.append(f"{export_label(language, label)}: {encounter[key]}")
+    return context
 
-    sections = [(L["title"], []), (L["encounter"], context)]
 
+def _history_and_timeline_sections(note, L, X, document, plan_course_transfer):
+    h = note["history"]
+    language = note.get("language")
+    es = language == "es-ES"
+    sections = []
     if h.get("chief_complaint"):
         sections.append((X["chief"], [h["chief_complaint"]]))
     if h.get("baseline_status"):
@@ -315,7 +320,12 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
             + (f" [{_code_txt(language, x.get('source'))}]" if x.get("source") else "")
             for x in timeline
         ]))
+    return sections
 
+
+def _exam_sections(ex, L, X, language):
+    es = language == "es-ES"
+    sections = []
     vital_lines = ["- " + _txt(v) for v in ex.get("vitals", [])]
     if vital_lines:
         sections.append((X["vitals"], vital_lines))
@@ -336,8 +346,11 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
             exam_lines.append(f"{export_label(language, label)}: {ex[key]}")
     if exam_lines:
         sections.append((L["exam"], exam_lines))
+    return sections
 
-    tests = note["complementary_tests"]
+
+def _complementary_test_sections(tests, X, language):
+    sections = []
     if tests.get("laboratory"):
         sections.append((X["laboratory"], _report_lines(tests["laboratory"], language)))
     if tests.get("blood_gas"):
@@ -364,7 +377,12 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
         sections.append((X["microbiology"], _report_lines(tests["microbiology"], language)))
     if tests.get("other"):
         sections.append((X["other_mcdt"], _report_lines(tests["other"], language)))
+    return sections
 
+
+def _assessment_and_discharge_sections(note, L):
+    a = note["assessment"]
+    sections = []
     if a.get("active_problems"):
         sections.append((L["problems"], [f"- {x}" for x in a["active_problems"]]))
     if a.get("problem_representation"):
@@ -401,29 +419,43 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
         sections.append((L["clarify"], [f"- {x}" for x in a["contradictions_to_clarify"]]))
     if a.get("limitations"):
         sections.append((L["limitations"], [f"- {x}" for x in a["limitations"]]))
+    return sections
 
-    p = note["privacy"]
-    cv = note.get("clinician_validation", {})
-    validation_lines = [
-        ("Modo de privacidad: " if es else "Modo de privacidade: ") + str(_code_txt(language, p.get("mode"))),
-        ("Revisión clínica: " if es else "Revisão clínica: ") + ("sí" if es and cv.get("reviewed") else "sim" if cv.get("reviewed") else "no" if es else "não"),
-        ("Rol del revisor: " if es else "Função do revisor: ") + str(_code_txt(language, cv.get("reviewer_role")) or ("no registrado" if es else "não registado")),
-        ("Validado en: " if es else "Validado em: ") + str(cv.get("reviewed_at") or ("no registrado" if es else "não registado")),
-        (
-            "Los archivos clínicos originales no se incorporan al documento exportado por defecto."
-            if es else
-            "Os ficheiros clínicos originais não são incorporados no documento exportado por defeito."
-        ),
-    ]
-    if language in {"en", "zh"}:
-        validation_lines = [
-            export_label(language, "Modo de privacidade") + ": " + str(_code_txt(language, p.get("mode"))),
-            export_label(language, "Revisão clínica") + ": " + export_label(language, "sim" if cv.get("reviewed") else "não"),
-            export_label(language, "Função do revisor") + ": " + str(_code_txt(language, cv.get("reviewer_role")) or export_label(language, "não registado")),
-            export_label(language, "Validado em") + ": " + str(cv.get("reviewed_at") or export_label(language, "não registado")),
-            export_label(language, "Os ficheiros clínicos originais não são incorporados no documento exportado por defeito."),
-        ]
-    sections.append((X["validation"], validation_lines))
+
+def note_to_sections(note, document="full", plan_course_transfer=None):
+    """document: full (default, unchanged), professional (no patient instructions) or patient (physician-authored discharge text only)."""
+    if document not in DISCHARGE_DOCUMENTS:
+        raise ValueError("document must be one of: " + ", ".join(DISCHARGE_DOCUMENTS))
+    L = _labels(note)
+    language = note.get("language")
+    es = language == "es-ES"
+
+    X = {
+        "chief": "Motivo de consulta" if es else "Motivo de admissão / queixa principal",
+        "baseline": "Situación basal" if es else "Estado basal",
+        "surgery": "Antecedentes quirúrgicos" if es else "Antecedentes cirúrgicos",
+        "reconciliation": "Conciliación / discrepancias de medicación" if es else "Conciliação / discrepâncias de medicação",
+        "social": "Contexto social / fonte",
+        "vitals": "Constantes seriadas" if es else "Sinais vitais seriados",
+        "laboratory": "Analítica",
+        "blood_gas": "Gasometría" if es else "Gasometria",
+        "ecg": "ECG",
+        "xray": "Radiografía (Rx)" if es else "Radiografia (Rx)",
+        "ct_mri": "TC / RM",
+        "pocus": "Ecografía / POCUS" if es else "Ecografia / POCUS",
+        "microbiology": "Microbiología" if es else "Microbiologia",
+        "other_mcdt": "Otras pruebas complementarias" if es else "Outros exames complementares",
+        "image_other": "Otra imagen" if es else "Outra imagem",
+    }
+
+    X = {key: export_label(language, value) for key, value in X.items()}
+
+    sections = [(L["title"], []), (L["encounter"], _encounter_context(note["encounter"], language))]
+    sections.extend(_history_and_timeline_sections(note, L, X, document, plan_course_transfer))
+    sections.extend(_exam_sections(note["exam"], L, X, language))
+    sections.extend(_complementary_test_sections(note["complementary_tests"], X, language))
+    sections.extend(_assessment_and_discharge_sections(note, L))
+    sections.append(_validation_section(note))
 
     sections = [(heading, [p for p in paragraphs if p]) for heading, paragraphs in sections if heading and (paragraphs or heading == L["title"])]
     if document == "professional":
@@ -495,6 +527,14 @@ def export_pdf(note, out_path, document="full", plan_course_transfer=None):
     if gate["blocked"]:
         raise ValueError("export blocked: " + " | ".join(
             x["message"] for x in gate["findings"] if x["severity"] == "STOP"))
+    if document == PROFESSIONAL_REPORT_PDF:
+        report = (note.get("discharge") or {}).get("report", "")
+        if not report.strip():
+            raise ValueError("professional report PDF requires report text")
+        language = note.get("language")
+        title = "Informe profesional" if language == "es-ES" else export_label(language, "Relatório profissional")
+        sections = [(title, [report]), _validation_section(note)]
+        return export_sections_pdf(sections, out_path, report_body=True)
     return export_sections_pdf(note_to_sections(note, document, plan_course_transfer), out_path)
 
 
@@ -510,7 +550,55 @@ def _pdf_mixed_text(text, primary_glyphs, fallback):
     return "".join(runs)
 
 
-def export_sections_pdf(sections, out_path):
+def _pdf_report_markup(line, sans_glyphs, font_size):
+    from reportlab.pdfbase.pdfmetrics import stringWidth
+
+    cell = stringWidth(" ", "Courier", font_size)
+    tab = 8 * cell
+
+    def font_for(char):
+        code = ord(char)
+        if code >= 32 and code != 127 and char.encode("cp1252", errors="ignore"):
+            return None
+        if sans_glyphs.get(code):
+            return "EmergencySans"
+        if _pdf_fonts(cjk=True)["EmergencyCJK"].face.charToGlyph.get(code):
+            return "EmergencyCJK"
+        raise ValueError(f"PDF font does not support Unicode code point: U+{code:04X}")
+
+    runs, offset, column = [], 0.0, 0
+    for token in re.finditer(r"\t| +|[^ \t]+", line):
+        value = token[0]
+        if value == "\t" or value.startswith(" "):
+            if value == "\t":
+                # Tab stops are physical positions, independent of preceding fonts.
+                column = 8 * (max(column // 8, math.floor((offset + 1e-6) / tab)) + 1)
+                width = column * cell - offset
+                count = max(1, math.ceil((width - 1e-6) / cell))
+            else:
+                count = len(value)
+                column += count
+                # Fixed-column source text pads wide characters as two cells.
+                width = max(cell, column * cell - offset)
+            # An interior single space stays a normal word-wrap opportunity.
+            single_space = value == " " and token.start() > 0 and token.end() < len(line)
+            padding = " " if single_space else "\xa0" * count
+            size = font_size * width / (count * cell)
+            runs.append(padding if abs(size - font_size) < 1e-6 else
+                        f'<font name="Courier" size="{size:.8f}">{padding}</font>')
+            offset += width
+            continue
+        for font, characters in groupby(value, key=font_for):
+            word = "".join(characters)
+            escaped = html.escape(word)
+            runs.append(f'<font name="{font}">{escaped}</font>' if font else escaped)
+            offset += stringWidth(word, font or "Courier", font_size)
+        column += sum(0 if unicodedata.combining(ch) else 2 if unicodedata.east_asian_width(ch) in "WF" else 1
+                      for ch in value)
+    return "".join(runs)
+
+
+def export_sections_pdf(sections, out_path, *, report_body=False):
     # Lazy imports keep DOCX/JSON independent of the PDF runtime dependency.
     from reportlab.lib.styles import ParagraphStyle
     from reportlab.pdfgen.canvas import Canvas
@@ -522,12 +610,20 @@ def export_sections_pdf(sections, out_path):
         "heading": ParagraphStyle("heading", fontName="EmergencySansBold", fontSize=12, leading=18, spaceAfter=4, keepWithNext=True),
         "normal": ParagraphStyle("normal", fontName="EmergencySans", fontSize=10, leading=14, spaceAfter=4),
     }
+    if report_body:
+        styles["report"] = ParagraphStyle("report", parent=styles["normal"], fontName="Courier")
     story = []
     for index, (heading, paragraphs) in enumerate(sections):
         entries = [("title" if index == 0 else "heading", heading)]
-        entries.extend(("normal", str(p)) for p in paragraphs)
+        body_kind = "report" if report_body and index == 0 else "normal"
+        entries.extend((body_kind, str(p)) for p in paragraphs)
         for kind, text in entries:
             style = styles[kind]
+            if kind == "report":
+                sans_glyphs = fonts["EmergencySans"].face.charToGlyph
+                for line in text.splitlines():
+                    story.append(Paragraph(_pdf_report_markup(line, sans_glyphs, style.fontSize), style) if line else Spacer(1, style.leading))
+                continue
             glyphs = fonts[style.fontName].face.charToGlyph
             missing = sorted({ord(ch) for ch in text if ch not in "\n\r\t" and not glyphs.get(ord(ch))})
             fallback = None
