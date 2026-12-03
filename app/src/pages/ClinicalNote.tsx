@@ -927,6 +927,12 @@ function ClinicalNoteEditor(){
    [PROPOSAL_EVOLUTION_SOURCE,workspaceCopy.proposalEvolutionSource],
    [FINAL_EVOLUTION_SOURCE,workspaceCopy.finalLabel],
  ]);
+ function timelineSourceLabel(source:string){
+   if(!source.startsWith('integration:')) return workspaceEvolutionSources.get(source)??source;
+   const [,docId]=source.split(':',2);
+   if(docId==='manual') return integrationCopy.manualChip;
+   return draftSession.draft.integration.docs.find(doc=>doc.id===docId)?.name.trim()||integrationCopy.notDocumented;
+ }
  function tabLabel(id:NoteTab,label:string){
    if(id==='text') return workspaceCopy.tab;
    if(id==='plan') return therapyCopy.navigationTreatment;
@@ -1157,7 +1163,7 @@ function ClinicalNoteEditor(){
      <aside className={`${card} h-fit lg:sticky lg:top-24`} aria-label={ui("Timeline clínica")}>
        <div className="flex items-center gap-2"><h2 className="font-bold">{ui("Timeline")}</h2><span className="chip ms-auto">{timeline.length}</span></div>
        <div className="mt-4 space-y-3 border-s border-border ps-4">
-         {timelineItems.length?timelineItems.map((x,i)=><div key={i} className="relative text-sm"><span className="absolute -start-[21px] top-1.5 h-2 w-2 rounded-full bg-primary"/>{x.time_label&&<p className="text-xs font-semibold text-muted">{x.time_label}</p>}<p className="whitespace-pre-wrap break-words">{x.event}</p>{x.source&&<p className="mt-1 break-all text-[11px] text-muted">{ui("Proveniência:")} {workspaceEvolutionSources.get(x.source)??x.source}</p>}</div>):<p className="text-sm text-muted">{ui("Sem eventos aceites ainda.")}</p>}
+         {timelineItems.length?timelineItems.map((x,i)=><div key={i} className="relative text-sm"><span className="absolute -start-[21px] top-1.5 h-2 w-2 rounded-full bg-primary"/>{x.time_label&&<p className="text-xs font-semibold text-muted">{x.time_label}</p>}<p className="whitespace-pre-wrap break-words">{x.event}</p>{x.source&&<p className="mt-1 text-[11px] text-muted [overflow-wrap:anywhere]">{ui("Proveniência:")} {timelineSourceLabel(x.source)}</p>}</div>):<p className="text-sm text-muted">{ui("Sem eventos aceites ainda.")}</p>}
        </div>
      </aside>
    </div>

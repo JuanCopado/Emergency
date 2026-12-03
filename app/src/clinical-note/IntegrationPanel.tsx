@@ -277,8 +277,8 @@ export default function IntegrationPanel({ fileInputRef, current, onApply, struc
             onChange={event => setState(setOverride(state, item.key, { text: event.target.value === item.raw ? undefined : event.target.value }))} />
         </label>
         <div className="mt-2 flex flex-wrap items-center gap-2">
-          <label className="flex items-center gap-2 text-sm"><span>{copy.moveTo}</span>
-            <select className="input" value={item.section} onChange={event => setState(setOverride(state, item.key, { section: event.target.value as Section }))}>
+          <label className="flex min-w-0 max-w-full items-center gap-2 text-sm"><span className="shrink-0 whitespace-nowrap">{copy.moveTo}</span>
+            <select className="input min-w-0 flex-1 truncate" value={item.section} onChange={event => setState(setOverride(state, item.key, { section: event.target.value as Section }))}>
               {PICKABLE.concat(item.section === 'unassigned' ? ['unassigned'] : []).map(section => <option key={section} value={section}>{labels[section]}</option>)}
             </select>
           </label>
@@ -451,9 +451,9 @@ export default function IntegrationPanel({ fileInputRef, current, onApply, struc
               ))}</ul>
             </div>
           )}
-          <div className="mt-4 grid gap-2 sm:grid-cols-[auto_1fr_auto]">
-            <label className="flex items-center gap-2 text-sm"><span>{copy.moveTo}</span>
-              <select className="input" value={manualSection} onChange={event => setManualSection(event.target.value as Section)}>{PICKABLE.map(section => <option key={section} value={section}>{labels[section]}</option>)}</select>
+          <div className="mt-4 grid gap-2 sm:grid-cols-[minmax(0,auto)_minmax(0,1fr)_auto]">
+            <label className="flex min-w-0 max-w-full items-center gap-2 text-sm"><span className="shrink-0 whitespace-nowrap">{copy.moveTo}</span>
+              <select className="input min-w-0 flex-1 truncate" value={manualSection} onChange={event => setManualSection(event.target.value as Section)}>{PICKABLE.map(section => <option key={section} value={section}>{labels[section]}</option>)}</select>
             </label>
             <input className="input" aria-label={copy.addManualLabel} placeholder={copy.addManualPlaceholder} value={manualText} onChange={event => setManualText(event.target.value)} />
             <button type="button" className="btn-ghost min-h-11" disabled={!manualText.trim()} onClick={() => { setState(addManual(state, manualSection, manualText)); setManualText(''); }}>{copy.addManualButton}</button>
