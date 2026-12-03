@@ -1,3 +1,4 @@
+import french from '../clinical-guides/titles.fr.json';
 import titles from '../clinical-guides/titles.json';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -20,7 +21,7 @@ export function ChestPainCircuits({ moduleId, base }: {
 }) {
   const ui = useClinicalUi();
   const {i18n} = useTranslation();
-  const name = (g:{id:string;title:string}) => titles[g.id as keyof typeof titles]?.[['es','pt'].indexOf(i18n.resolvedLanguage ?? '')] ?? g.title;
+  const name = (g:{id:string;title:string}) => i18n.resolvedLanguage==='fr'?french[g.id as keyof typeof french]:titles[g.id as keyof typeof titles]?.[['es','pt'].indexOf(i18n.resolvedLanguage ?? '')] ?? g.title;
   if (moduleId !== 'non-coronary-chest-pain') return null;
   const observation = getCanonicalGuide('observation-discharge');
   return (

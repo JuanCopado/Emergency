@@ -1,3 +1,5 @@
+import frenchTitles from '../clinical-guides/titles.fr.json';
+import frenchControls from '../clinical-guides/guideControls.fr.json';
 import decisionPaths from '../clinical-guides/decisionPaths.json';
 import {urgent} from '../clinical-guides/UrgentFlow';
 import {hasFlow} from '../clinical-guides/ClinicalFlow';
@@ -5,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { GuideReader } from '../clinical-guides/GuideReader';
 import titles from '../clinical-guides/titles.json';
 function nameOf(g: CanonicalGuide, lang:string) {
+  if(lang==='fr') return frenchTitles[g.id as keyof typeof frenchTitles];
   return titles[g.id as keyof typeof titles]?.[['es','pt'].indexOf(lang)] ?? g.title;
 }
 import { EvidenceStatusPill as StatusPill } from '../components/EvidenceStatusPill';
@@ -27,16 +30,23 @@ export default function ClinicalGuides() {
   const { id } = useParams();
   const { i18n } = useTranslation();
   const lang = i18n.resolvedLanguage ?? 'en';
+  const fr = lang==='fr';
+  const shortcuts:Record<string,string[]> = {
+    'vf-pvt':['Fibrillation ventriculaire / tachycardie ventriculaire sans pouls','Arrêt cardiaque avec rythme défibrillable'],
+    'asystole-pea':['Asystolie / activité électrique sans pouls','Arrêt cardiaque avec rythme non défibrillable'],
+    coma:['Coma et troubles de la conscience','Évaluation et priorités initiales']
+  };
   const pt = lang === 'pt';
   const es = lang === 'es';
-  const tr = (spanish:string, portuguese:string, english:string) => pt ? portuguese : es ? spanish : english;
+  const tr = (spanish:string, portuguese:string, english:string) => fr ? frenchControls[spanish as keyof typeof frenchControls] : pt ? portuguese : es ? spanish : english;
   const quickPt:Record<string,[string,string]>={
     'vf-pvt':['FV / TV sem pulso','Paragem cardíaca com ritmo desfibrilhável'],
     'asystole-pea':['Assistolia / AESP','Paragem cardíaca com ritmo não desfibrilhável'],
     coma:['Coma e alteração da consciência','Avaliação inicial e prioridades na urgência']
   };
   const ui = useClinicalUi();
-  const chrome = useReferencesChrome().guides;
+  const baseChrome = useReferencesChrome().guides;
+  const chrome = fr ? {eyebrow:'Bibliothèque',title:'Guides cliniques',intro:'{{count}} modules · traductions en cours de révision',quick:'Accès rapide'} : baseChrome;
   const searchRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
   const [formatFilter, setFormatFilter] = useState<'all' | 'algorithm' | 'guide' | 'procedure'>('all');
@@ -78,7 +88,7 @@ export default function ClinicalGuides() {
 
         <section>
           <h2 className="mb-3 text-xl font-bold">{chrome.quick}</h2>
-          <p className="mb-3 text-sm text-muted">{ui('La búsqueda y el filtro se aplican a «Todos los módulos clínicos».')}</p>
+          <p className="mb-3 text-sm text-muted">{fr?'La recherche et le filtre concernent tous les modules cliniques.':ui('La búsqueda y el filtro se aplican a «Todos los módulos clínicos».')}</p>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {clinicalGuides.map((g) => (
               <Link key={g.id} to={`/guides/${g.id}`} className="card p-5 transition hover:border-primary/60">
@@ -86,9 +96,9 @@ export default function ClinicalGuides() {
                   <Icon name="book" className="text-primary" />
                   <StatusPill status={g.status} />
                 </div>
-                <h3 className="mt-4 text-xl font-bold">{pt?quickPt[g.id]?.[0]??g.title:g.title}</h3>
-                <p className="mt-1 text-sm text-muted">{pt?quickPt[g.id]?.[1]??g.subtitle:g.subtitle}</p>
-                <p className="mt-4 text-xs text-muted">{tr('Fuente','Fonte','Source')} · {titles[g.sourceModule as keyof typeof titles]?.[['es','pt'].indexOf(lang)]??g.sourceModule}</p>
+                <h3 className="mt-4 text-xl font-bold">{fr?shortcuts[g.id]?.[0]:pt?quickPt[g.id]?.[0]??g.title:g.title}</h3>
+                <p className="mt-1 text-sm text-muted">{fr?shortcuts[g.id]?.[1]:pt?quickPt[g.id]?.[1]??g.subtitle:g.subtitle}</p>
+                <p className="mt-4 text-xs text-muted">{tr('Fuente','Fonte','Source')} · {fr?frenchTitles[g.sourceModule as keyof typeof frenchTitles]:titles[g.sourceModule as keyof typeof titles]?.[['es','pt'].indexOf(lang)]??g.sourceModule}</p>
               </Link>
             ))}
           </div>
@@ -130,14 +140,14 @@ export default function ClinicalGuides() {
                 <div className="flex items-start justify-between gap-3">
                   <span className="min-w-0">
                     <span className="block break-words font-bold">{nameOf(guide,lang)}</span>
-                    {!es&&!pt&&<span className="sr-only">{guide.id}</span>}
+                    {!es&&!pt&&!fr&&<span className="sr-only">{guide.id}</span>}
                     <span className="mt-2 inline-flex rounded-full bg-surface-2 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-muted">
                       {guide.format === 'algorithm' ? tr('Algoritmo','Algoritmo','Algorithm') : guide.format === 'procedure' ? tr('Procedimiento','Procedimento','Procedure') : tr('Guía','Guia','Guide')}
                     </span>
                   </span>
                   <StatusPill status={guide.status} />
                 </div>
-                {!es&&!pt&&<p className="sr-only">{guide.bundle}</p>}
+                {!es&&!pt&&!fr&&<p className="sr-only">{guide.bundle}</p>}
               </Link>
             ))}
           </div>
@@ -156,15 +166,15 @@ export default function ClinicalGuides() {
   }
 
   const path=import.meta.env.DEV && (lang==='pt'||lang==='es') && canonicalGuide ? decisionPaths[canonicalGuide.id as keyof typeof decisionPaths] : undefined;
-  const diagram = canonicalGuide && (canonicalGuide.id==='sedoanalgesia'||hasFlow(canonicalGuide.id,lang)||urgent(canonicalGuide.id)||!!path);
-  const title = pt && quickGuide ? ({'vf-pvt':'FV / TV sem pulso','asystole-pea':'Assistolia / AESP','coma':'Coma e alteração da consciência'}[quickGuide.id] ?? quickGuide.title) : quickGuide?.title ?? (canonicalGuide ? nameOf(canonicalGuide,lang) : id);
-  const subtitle = diagram ? tr('Consulta rápida · algoritmo visual','Consulta rápida · algoritmo visual','Quick guide') : quickGuide?.subtitle ?? tr('Guía clínica exportable','Guia clínico para exportação','Printable clinical guide');
+  const diagram = canonicalGuide && (fr||canonicalGuide.id==='sedoanalgesia'||hasFlow(canonicalGuide.id,lang)||urgent(canonicalGuide.id)||!!path);
+  const title = fr && quickGuide ? shortcuts[quickGuide.id]?.[0] : pt && quickGuide ? ({'vf-pvt':'FV / TV sem pulso','asystole-pea':'Assistolia / AESP','coma':'Coma e alteração da consciência'}[quickGuide.id] ?? quickGuide.title) : quickGuide?.title ?? (canonicalGuide ? nameOf(canonicalGuide,lang) : id);
+  const subtitle = fr ? 'Repères cliniques · simulation' : diagram ? tr('Consulta rápida · algoritmo visual','Consulta rápida · algoritmo visual','Quick guide') : quickGuide?.subtitle ?? tr('Guía clínica exportable','Guia clínico para exportação','Printable clinical guide');
   const status = (quickGuide?.status ?? canonicalGuide?.status ?? 'yellow') as GuideStatus;
   const sourceModule = quickGuide?.sourceModule ?? canonicalGuide?.id ?? id;
   const sourcePath = quickGuide?.sourcePath ?? canonicalGuide?.sourcePath ?? '';
-  const reviewedAt = path?.checked ?? quickGuide?.reviewedAt ?? tr('según repositorio actual','conforme o repositório atual','current repository');
+  const reviewedAt = path?.checked ?? (fr?undefined:quickGuide?.reviewedAt) ?? tr('según repositorio actual','conforme o repositório atual','current repository');
   const format = quickGuide ? 'algorithm' : (canonicalGuide?.format ?? 'guide');
-  const formatLabel = diagram ? tr('Algoritmo visual','Algoritmo visual','Flowchart') : quickGuide ? tr('Algoritmo rápido + módulo completo','Algoritmo rápido e módulo completo','Quick algorithm and full module') : format === 'algorithm' ? tr('Algoritmo','Algoritmo','Algorithm') : format === 'procedure' ? tr('Procedimiento','Procedimento','Procedure') : tr('Guía clínica','Guia clínico','Clinical guide');
+  const formatLabel = fr ? 'Fiche de révision' : diagram ? tr('Algoritmo visual','Algoritmo visual','Flowchart') : quickGuide ? tr('Algoritmo rápido + módulo completo','Algoritmo rápido e módulo completo','Quick algorithm and full module') : format === 'algorithm' ? tr('Algoritmo','Algoritmo','Algorithm') : format === 'procedure' ? tr('Procedimiento','Procedimento','Procedure') : tr('Guía clínica','Guia clínico','Clinical guide');
 
   return (
     <div className="guide-page space-y-4">

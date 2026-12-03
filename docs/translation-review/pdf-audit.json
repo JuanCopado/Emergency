@@ -1,0 +1,3146 @@
+[
+ {
+  "id": "clinical-image-interpretation",
+  "lang": "es",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "clinical-image-interpretation",
+  "lang": "pt",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "clinical-image-interpretation",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "musculoskeletal-xray",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "musculoskeletal-xray",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "musculoskeletal-xray",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "chest-xray",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "chest-xray",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "chest-xray",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pocus-image",
+  "lang": "es",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pocus-image",
+  "lang": "pt",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pocus-image",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "ecg-image",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "ecg-image",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "ecg-image",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "blood-gas-image",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "blood-gas-image",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "blood-gas-image",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "skin-wound-image",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "skin-wound-image",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "skin-wound-image",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "ct-mri-screenshot",
+  "lang": "es",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "ct-mri-screenshot",
+  "lang": "pt",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "ct-mri-screenshot",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "ophthalmology-image",
+  "lang": "es",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "ophthalmology-image",
+  "lang": "pt",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "ophthalmology-image",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "other-clinical-image",
+  "lang": "es",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "other-clinical-image",
+  "lang": "pt",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "other-clinical-image",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-ischemic-stroke",
+  "lang": "es",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-ischemic-stroke",
+  "lang": "pt",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-ischemic-stroke",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "spontaneous-intracerebral-hemorrhage",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "spontaneous-intracerebral-hemorrhage",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "spontaneous-intracerebral-hemorrhage",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-coronary-syndrome",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-coronary-syndrome",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-coronary-syndrome",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pulmonary-embolism",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pulmonary-embolism",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pulmonary-embolism",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "sepsis-shock",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "sepsis-shock",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "sepsis-shock",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "airway-rsi",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "airway-rsi",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "airway-rsi",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-airway-rsi",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-airway-rsi",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-airway-rsi",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "arrhythmias-cardiac-arrest",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "arrhythmias-cardiac-arrest",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "arrhythmias-cardiac-arrest",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "adult-arrhythmias",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "adult-arrhythmias",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "adult-arrhythmias",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "adult-cardiac-arrest",
+  "lang": "es",
+  "pages": 3,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "adult-cardiac-arrest",
+  "lang": "pt",
+  "pages": 3,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "adult-cardiac-arrest",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "undifferentiated-shock",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "undifferentiated-shock",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "undifferentiated-shock",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "electrolytes",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "electrolytes",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "electrolytes",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "sodium-emergencies",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "sodium-emergencies",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "sodium-emergencies",
+  "lang": "fr",
+  "pages": 3,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "potassium-emergencies",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "potassium-emergencies",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "potassium-emergencies",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "calcium-magnesium-emergencies",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "calcium-magnesium-emergencies",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "calcium-magnesium-emergencies",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "sedoanalgesia",
+  "lang": "es",
+  "pages": 3,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "sedoanalgesia",
+  "lang": "pt",
+  "pages": 3,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "sedoanalgesia",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "icu-sedation-analgesia-infusions",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "icu-sedation-analgesia-infusions",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "icu-sedation-analgesia-infusions",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "empiric-antibiotics",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "empiric-antibiotics",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "empiric-antibiotics",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "anaphylaxis",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "anaphylaxis",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "anaphylaxis",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "toxicology",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "toxicology",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "toxicology",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-emergencies",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-emergencies",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-emergencies",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-procedural-sedation",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-procedural-sedation",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-procedural-sedation",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-acute-respiratory-support",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-acute-respiratory-support",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-acute-respiratory-support",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-cns-infection",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-cns-infection",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-cns-infection",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-dka",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-dka",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-dka",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-sepsis",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-sepsis",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-sepsis",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-hematology-oncology-emergencies",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-hematology-oncology-emergencies",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-hematology-oncology-emergencies",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-drowning-hypothermia",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-drowning-hypothermia",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-drowning-hypothermia",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-foreign-body-emergencies",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-foreign-body-emergencies",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-foreign-body-emergencies",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-hypertensive-emergency",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-hypertensive-emergency",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-hypertensive-emergency",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-major-trauma",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-major-trauma",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-major-trauma",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-head-injury",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-head-injury",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-head-injury",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-abdominal-surgical-emergencies",
+  "lang": "es",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-abdominal-surgical-emergencies",
+  "lang": "pt",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-abdominal-surgical-emergencies",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-adrenal-crisis",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-adrenal-crisis",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-adrenal-crisis",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-burns",
+  "lang": "es",
+  "pages": 3,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-burns",
+  "lang": "pt",
+  "pages": 3,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-burns",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-toxicology",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-toxicology",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-toxicology",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-acute-asthma",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-acute-asthma",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-acute-asthma",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-emergency-medications",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-emergency-medications",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-emergency-medications",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-outpatient-medications",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-outpatient-medications",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-outpatient-medications",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-iv-fluid-therapy",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-iv-fluid-therapy",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-iv-fluid-therapy",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-electrolyte-emergencies",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-electrolyte-emergencies",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-electrolyte-emergencies",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-blood-transfusion-major-hemorrhage",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-blood-transfusion-major-hemorrhage",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-blood-transfusion-major-hemorrhage",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "febrile-infant-0-90-days",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "febrile-infant-0-90-days",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "febrile-infant-0-90-days",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "bronchiolitis",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "bronchiolitis",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "bronchiolitis",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "croup",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "croup",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "croup",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-dehydration-shock",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-dehydration-shock",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-dehydration-shock",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-shock",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-shock",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-shock",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-arrhythmias",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-arrhythmias",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-arrhythmias",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-cardiac-arrest",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-cardiac-arrest",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-cardiac-arrest",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-status-epilepticus",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-status-epilepticus",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pediatric-status-epilepticus",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "trauma-major-hemorrhage",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "trauma-major-hemorrhage",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "trauma-major-hemorrhage",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "major-burns",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "major-burns",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "major-burns",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "smoke-inhalation-toxic-injury",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "smoke-inhalation-toxic-injury",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "smoke-inhalation-toxic-injury",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "obstetric-emergencies",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "obstetric-emergencies",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "obstetric-emergencies",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "hypertensive-emergencies",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "hypertensive-emergencies",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "hypertensive-emergencies",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "iv-antihypertensive-selection",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "iv-antihypertensive-selection",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "iv-antihypertensive-selection",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-respiratory-failure",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-respiratory-failure",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-respiratory-failure",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-severe-asthma",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-severe-asthma",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-severe-asthma",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "copd-exacerbation",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "copd-exacerbation",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "copd-exacerbation",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "life-threatening-hemoptysis",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "life-threatening-hemoptysis",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "life-threatening-hemoptysis",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "oxygen-therapy-emergency",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "oxygen-therapy-emergency",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "oxygen-therapy-emergency",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "high-flow-nasal-oxygen",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "high-flow-nasal-oxygen",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "high-flow-nasal-oxygen",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "noninvasive-ventilation",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "noninvasive-ventilation",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "noninvasive-ventilation",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "tension-pneumothorax",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "tension-pneumothorax",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "tension-pneumothorax",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "observation-discharge",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "observation-discharge",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "observation-discharge",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "status-epilepticus",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "status-epilepticus",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "status-epilepticus",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "altered-consciousness",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "altered-consciousness",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "altered-consciousness",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "headache-sah",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "headache-sah",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "headache-sah",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "cns-infection",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "cns-infection",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "cns-infection",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "traumatic-intracranial-mass-effect",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "traumatic-intracranial-mass-effect",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "traumatic-intracranial-mass-effect",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-spinal-cord-compression",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-spinal-cord-compression",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-spinal-cord-compression",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "cauda-equina-conus-emergency",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "cauda-equina-conus-emergency",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "cauda-equina-conus-emergency",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "upper-gi-bleeding",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "upper-gi-bleeding",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "upper-gi-bleeding",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "lower-gi-bleeding",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "lower-gi-bleeding",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "lower-gi-bleeding",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-mesenteric-ischemia",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-mesenteric-ischemia",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-mesenteric-ischemia",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-abdomen",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-abdomen",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-abdomen",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "abdominal-aortic-aneurysm",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "abdominal-aortic-aneurysm",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "abdominal-aortic-aneurysm",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "urologic-emergencies",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "urologic-emergencies",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "urologic-emergencies",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "endocrine-metabolic",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "endocrine-metabolic",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "endocrine-metabolic",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "adrenal-crisis",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "adrenal-crisis",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "adrenal-crisis",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "thyroid-storm",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "thyroid-storm",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "thyroid-storm",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "myxedema-coma",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "myxedema-coma",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "myxedema-coma",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "diabetic-ketoacidosis-hhs",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "diabetic-ketoacidosis-hhs",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "diabetic-ketoacidosis-hhs",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acid-base-emergencies",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acid-base-emergencies",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acid-base-emergencies",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "aki-nephrology",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "aki-nephrology",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "aki-nephrology",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "rhabdomyolysis",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "rhabdomyolysis",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "rhabdomyolysis",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-liver-failure",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-liver-failure",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-liver-failure",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pancreatitis",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pancreatitis",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pancreatitis",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "hematology-oncology",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "hematology-oncology",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "hematology-oncology",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "anticoagulation-reversal",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "anticoagulation-reversal",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "anticoagulation-reversal",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "medication-selection-safety",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "medication-selection-safety",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "medication-selection-safety",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "ophthalmology-emergencies",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "ophthalmology-emergencies",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "ophthalmology-emergencies",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "ent-emergencies",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "ent-emergencies",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "ent-emergencies",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "dermatology-severe",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "dermatology-severe",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "dermatology-severe",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "soft-tissue-infections",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "soft-tissue-infections",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "soft-tissue-infections",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "orthopedic-emergencies",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "orthopedic-emergencies",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "orthopedic-emergencies",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-musculoskeletal-pain",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-musculoskeletal-pain",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-musculoskeletal-pain",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "emergency-procedures",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "emergency-procedures",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "emergency-procedures",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "geriatric-emergencies",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "geriatric-emergencies",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "geriatric-emergencies",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "delirium",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "delirium",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "delirium",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "syncope-falls-frailty",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "syncope-falls-frailty",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "syncope-falls-frailty",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "psychiatric-emergencies",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "psychiatric-emergencies",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "psychiatric-emergencies",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "suicide-risk",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "suicide-risk",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "suicide-risk",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "alcohol-withdrawal",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "alcohol-withdrawal",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "alcohol-withdrawal",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "environmental-emergencies",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "environmental-emergencies",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "environmental-emergencies",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "emergency-infectious-diseases",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "emergency-infectious-diseases",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "emergency-infectious-diseases",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "non-coronary-chest-pain",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "non-coronary-chest-pain",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "non-coronary-chest-pain",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-heart-failure",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-heart-failure",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-heart-failure",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "cardiogenic-shock",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "cardiogenic-shock",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "cardiogenic-shock",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "vasoactive-inotrope-infusions",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "vasoactive-inotrope-infusions",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "vasoactive-inotrope-infusions",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-aortic-syndrome",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-aortic-syndrome",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "acute-aortic-syndrome",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "cardiac-tamponade-pericardial-emergency",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "cardiac-tamponade-pericardial-emergency",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "cardiac-tamponade-pericardial-emergency",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "critical-valvular-disease",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "critical-valvular-disease",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "critical-valvular-disease",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "infective-endocarditis",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "infective-endocarditis",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "infective-endocarditis",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "dvt",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "dvt",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "dvt",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "device-complications",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "device-complications",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "device-complications",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "ecg-pocus-integration",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "ecg-pocus-integration",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "ecg-pocus-integration",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pocus",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pocus",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "pocus",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "clinical-scores-calculators",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "clinical-scores-calculators",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "clinical-scores-calculators",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "clinical-note-diagnostic-support",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "clinical-note-diagnostic-support",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "clinical-note-diagnostic-support",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "final-human-review-gate",
+  "lang": "es",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "final-human-review-gate",
+  "lang": "pt",
+  "pages": 2,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ },
+ {
+  "id": "final-human-review-gate",
+  "lang": "fr",
+  "pages": 1,
+  "missingTitle": false,
+  "english": false,
+  "missingAction": false
+ }
+]

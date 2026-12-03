@@ -1,0 +1,657 @@
+{
+  "clinical-image-interpretation": [
+    "Vérifier identité et qualité",
+    "Décrire les signes visibles",
+    "Confronter au compte rendu"
+  ],
+  "musculoskeletal-xray": [
+    "Vérifier le côté et les incidences",
+    "Suivre les corticales et les axes",
+    "Rechercher une atteinte articulaire"
+  ],
+  "chest-xray": [
+    "Contrôler inspiration et rotation",
+    "Comparer les champs pulmonaires",
+    "Vérifier plèvres et dispositifs"
+  ],
+  "pocus-image": [
+    "Préciser la question clinique",
+    "Vérifier la fenêtre acoustique",
+    "Noter les limites de l’examen"
+  ],
+  "ecg-image": [
+    "Vérifier étalonnage et dérivations",
+    "Analyser rythme et intervalles",
+    "Comparer les tracés successifs"
+  ],
+  "blood-gas-image": [
+    "Identifier prélèvement et oxygénation",
+    "Examiner pH, CO₂ et bicarbonates",
+    "Confronter aux données cliniques"
+  ],
+  "skin-wound-image": [
+    "Préciser localisation et évolution",
+    "Décrire étendue et profondeur",
+    "Rechercher une extension rapide"
+  ],
+  "ct-mri-screenshot": [
+    "Identifier région et séquence",
+    "Contrôler orientation et contraste",
+    "Demander une lecture spécialisée"
+  ],
+  "ophthalmology-image": [
+    "Préciser le côté et la vision",
+    "Identifier la structure visible",
+    "Repérer les limites de l’image"
+  ],
+  "other-clinical-image": [
+    "Identifier la technique",
+    "Décrire les anomalies visibles",
+    "Préciser les examens manquants"
+  ],
+  "acute-ischemic-stroke": [
+    "Dater le dernier état normal",
+    "Évaluer le déficit et la glycémie",
+    "Activer la filière neurovasculaire et l’imagerie urgente"
+  ],
+  "spontaneous-intracerebral-hemorrhage": [
+    "Évaluer conscience et aggravation",
+    "Rechercher un anticoagulant",
+    "Coordonner imagerie et avis neurovasculaire"
+  ],
+  "acute-coronary-syndrome": [
+    "Dater la douleur et réaliser un ECG",
+    "Rechercher une instabilité",
+    "Évaluer la reperfusion et les diagnostics concurrents"
+  ],
+  "pulmonary-embolism": [
+    "Rechercher un choc",
+    "Estimer la probabilité clinique",
+    "Choisir le parcours diagnostique adapté"
+  ],
+  "sepsis-shock": [
+    "Rechercher infection et hypoperfusion",
+    "Évaluer les défaillances d’organes",
+    "Réévaluer la réponse et le contrôle du foyer"
+  ],
+  "airway-rsi": [
+    "Évaluer les difficultés et la physiologie",
+    "Préparer oxygénation et solution de secours",
+    "Confirmer la position par capnographie"
+  ],
+  "pediatric-airway-rsi": [
+    "Vérifier âge, poids et matériel",
+    "Préparer une stratégie de secours pédiatrique",
+    "Confirmer et surveiller la ventilation"
+  ],
+  "arrhythmias-cardiac-arrest": [
+    "Vérifier conscience et respiration",
+    "Distinguer présence et absence de circulation",
+    "Choisir le parcours adulte ou pédiatrique"
+  ],
+  "adult-arrhythmias": [
+    "Évaluer la tolérance",
+    "Examiner fréquence, régularité et QRS",
+    "Réévaluer le rythme et la perfusion"
+  ],
+  "adult-cardiac-arrest": [
+    "Reconnaître l’arrêt et appeler du renfort",
+    "Commencer les compressions et installer le défibrillateur",
+    "Analyser le rythme et rechercher les causes réversibles"
+  ],
+  "undifferentiated-shock": [
+    "Rechercher une hypoperfusion",
+    "Explorer les causes possibles de choc",
+    "Réévaluer la réponse hémodynamique"
+  ],
+  "electrolytes": [
+    "Confirmer le résultat et les unités",
+    "Rechercher symptômes et anomalies ECG",
+    "Surveiller la correction"
+  ],
+  "sodium-emergencies": [
+    "Évaluer les symptômes",
+    "Vérifier la tonicité",
+    "Suivre la natrémie"
+  ],
+  "potassium-emergencies": [
+    "Vérifier le prélèvement et l’ECG",
+    "Évaluer fonction rénale et médicaments",
+    "Surveiller kaliémie et rythme"
+  ],
+  "calcium-magnesium-emergencies": [
+    "Vérifier calcium ionisé et magnésium",
+    "Rechercher signes neuromusculaires et cardiaques",
+    "Contrôler l’évolution biologique"
+  ],
+  "sedoanalgesia": [
+    "Définir le geste et la profondeur souhaitée",
+    "Préparer surveillance et secours respiratoire",
+    "Vérifier le réveil et la récupération"
+  ],
+  "icu-sedation-analgesia-infusions": [
+    "Fixer les objectifs de douleur et de sédation",
+    "Vérifier concentration et débit",
+    "Réévaluer vigilance, ventilation et circulation"
+  ],
+  "empiric-antibiotics": [
+    "Identifier le foyer et la gravité",
+    "Vérifier allergies, fonction rénale et résistances locales",
+    "Réévaluer selon les prélèvements"
+  ],
+  "anaphylaxis": [
+    "Reconnaître une atteinte respiratoire ou circulatoire aiguë",
+    "Appeler du renfort et appliquer le protocole d’adrénaline intramusculaire",
+    "Réévaluer rapidement et organiser la surveillance"
+  ],
+  "toxicology": [
+    "Identifier produit, quantité et heure",
+    "Rechercher une défaillance et un toxidrome",
+    "Contacter le centre antipoison"
+  ],
+  "pediatric-emergencies": [
+    "Préciser âge et poids",
+    "Examiner respiration, circulation et comportement",
+    "Rechercher les signes de gravité"
+  ],
+  "pediatric-procedural-sedation": [
+    "Définir le geste et les risques",
+    "Préparer le matériel adapté au poids",
+    "Surveiller jusqu’au réveil complet"
+  ],
+  "pediatric-acute-respiratory-support": [
+    "Rechercher lutte et épuisement",
+    "Évaluer oxygénation et ventilation",
+    "Anticiper une assistance renforcée"
+  ],
+  "pediatric-cns-infection": [
+    "Rechercher purpura et troubles de conscience",
+    "Évaluer la stabilité avant les prélèvements",
+    "Activer le parcours infectieux pédiatrique"
+  ],
+  "pediatric-dka": [
+    "Vérifier glycémie, cétones et acidose",
+    "Évaluer hydratation et potassium",
+    "Surveiller particulièrement l’état neurologique"
+  ],
+  "pediatric-sepsis": [
+    "Rechercher une infection et une mauvaise perfusion",
+    "Évaluer les défaillances selon l’âge",
+    "Réévaluer après chaque intervention"
+  ],
+  "pediatric-hematology-oncology-emergencies": [
+    "Rechercher fièvre et neutropénie",
+    "Identifier saignement ou lyse tumorale",
+    "Coordonner avec l’équipe d’oncologie"
+  ],
+  "pediatric-drowning-hypothermia": [
+    "Préciser immersion et température",
+    "Évaluer ventilation et circulation",
+    "Prévenir les pertes de chaleur"
+  ],
+  "pediatric-foreign-body-emergencies": [
+    "Identifier objet et heure",
+    "Distinguer inhalation et ingestion",
+    "Repérer pile bouton, aimants et obstruction"
+  ],
+  "pediatric-hypertensive-emergency": [
+    "Confirmer la mesure avec un brassard adapté",
+    "Rechercher une atteinte d’organe",
+    "Organiser une surveillance pédiatrique"
+  ],
+  "pediatric-major-trauma": [
+    "Rechercher détresse respiratoire et hémorragie",
+    "Examiner selon le mécanisme",
+    "Organiser le transfert si nécessaire"
+  ],
+  "pediatric-head-injury": [
+    "Préciser mécanisme et âge",
+    "Suivre conscience, vomissements et examen neurologique",
+    "Évaluer les indications d’imagerie et de surveillance"
+  ],
+  "pediatric-abdominal-surgical-emergencies": [
+    "Rechercher vomissements bilieux et signes péritonéaux",
+    "Évaluer douleur, perfusion et hydratation",
+    "Demander un avis chirurgical en cas de signe d’alarme"
+  ],
+  "pediatric-adrenal-crisis": [
+    "Rechercher insuffisance surrénalienne ou corticothérapie",
+    "Contrôler glycémie et perfusion",
+    "Activer le protocole pédiatrique de crise"
+  ],
+  "pediatric-burns": [
+    "Rechercher une inhalation de fumée",
+    "Estimer la surface avec la méthode pédiatrique",
+    "Évaluer pertes, température et transfert spécialisé"
+  ],
+  "pediatric-toxicology": [
+    "Préciser dose potentielle par kilogramme",
+    "Rechercher une exposition à haut risque",
+    "Contacter le centre antipoison"
+  ],
+  "pediatric-acute-asthma": [
+    "Évaluer parole, tirage et saturation",
+    "Repérer épuisement ou silence auscultatoire",
+    "Réévaluer après traitement"
+  ],
+  "pediatric-emergency-medications": [
+    "Confirmer poids et indication",
+    "Vérifier dose maximale et concentration",
+    "Contrôler volume et voie"
+  ],
+  "pediatric-outpatient-medications": [
+    "Confirmer diagnostic, âge et poids",
+    "Vérifier allergies et présentation",
+    "Expliquer les prises et les signes de retour"
+  ],
+  "pediatric-iv-fluid-therapy": [
+    "Distinguer réanimation et entretien",
+    "Tenir compte des apports antérieurs",
+    "Surveiller bilan hydrique et électrolytes"
+  ],
+  "pediatric-electrolyte-emergencies": [
+    "Confirmer les unités et le prélèvement",
+    "Évaluer signes neurologiques et ECG",
+    "Utiliser les limites pédiatriques"
+  ],
+  "pediatric-blood-transfusion-major-hemorrhage": [
+    "Rechercher choc et saignement actif",
+    "Activer le protocole transfusionnel adapté au poids",
+    "Surveiller température et coagulation"
+  ],
+  "febrile-infant-0-90-days": [
+    "Préciser l’âge exact en jours",
+    "Évaluer état général et foyer",
+    "Choisir le parcours infectieux selon l’âge"
+  ],
+  "bronchiolitis": [
+    "Évaluer apnées et travail respiratoire",
+    "Vérifier prises alimentaires et hydratation",
+    "Réévaluer la nécessité d’hospitalisation"
+  ],
+  "croup": [
+    "Évaluer le stridor au repos",
+    "Limiter l’agitation et rechercher un épuisement",
+    "Réévaluer les voies aériennes"
+  ],
+  "pediatric-dehydration-shock": [
+    "Évaluer perfusion et pertes",
+    "Distinguer déshydratation et choc",
+    "Suivre diurèse et réponse"
+  ],
+  "pediatric-shock": [
+    "Rechercher une mauvaise perfusion",
+    "Préciser le mécanisme du choc",
+    "Réévaluer après chaque intervention"
+  ],
+  "pediatric-arrhythmias": [
+    "Vérifier circulation et tolérance",
+    "Analyser fréquence et QRS selon l’âge",
+    "Choisir le parcours pédiatrique adapté"
+  ],
+  "pediatric-cardiac-arrest": [
+    "Reconnaître l’arrêt et appeler du renfort",
+    "Commencer la réanimation pédiatrique",
+    "Analyser le rythme et vérifier le poids"
+  ],
+  "pediatric-status-epilepticus": [
+    "Chronométrer les convulsions",
+    "Vérifier ventilation, glycémie et doses déjà reçues",
+    "Anticiper la prise en charge des crises persistantes"
+  ],
+  "trauma-major-hemorrhage": [
+    "Contrôler l’hémorragie externe",
+    "Rechercher les saignements occultes",
+    "Coordonner hémostase et transfusion"
+  ],
+  "major-burns": [
+    "Rechercher une atteinte respiratoire",
+    "Estimer surface, profondeur et heure",
+    "Organiser la prise en charge spécialisée"
+  ],
+  "smoke-inhalation-toxic-injury": [
+    "Rechercher une exposition en espace clos",
+    "Évaluer voies aériennes et intoxication",
+    "Demander un avis spécialisé"
+  ],
+  "obstetric-emergencies": [
+    "Préciser le terme et le contexte obstétrical",
+    "Évaluer saignement et stabilité maternelle",
+    "Alerter l’équipe obstétricale"
+  ],
+  "hypertensive-emergencies": [
+    "Confirmer la pression artérielle",
+    "Rechercher une lésion aiguë d’organe",
+    "Définir la cible selon le syndrome"
+  ],
+  "iv-antihypertensive-selection": [
+    "Définir le syndrome et la cible",
+    "Vérifier contre-indications et présentation",
+    "Surveiller la réponse tensionnelle"
+  ],
+  "acute-respiratory-failure": [
+    "Évaluer travail respiratoire et conscience",
+    "Distinguer hypoxémie et hypoventilation",
+    "Réévaluer le support respiratoire"
+  ],
+  "acute-severe-asthma": [
+    "Rechercher épuisement et silence auscultatoire",
+    "Évaluer oxygénation et débit expiratoire si possible",
+    "Réévaluer après traitement"
+  ],
+  "copd-exacerbation": [
+    "Rechercher une décompensation respiratoire",
+    "Vérifier gaz du sang et causes associées",
+    "Réévaluer l’assistance ventilatoire"
+  ],
+  "life-threatening-hemoptysis": [
+    "Évaluer le retentissement respiratoire",
+    "Protéger les voies aériennes",
+    "Coordonner localisation et hémostase"
+  ],
+  "oxygen-therapy-emergency": [
+    "Définir la cible de saturation",
+    "Choisir le dispositif adapté",
+    "Réévaluer saturation et ventilation"
+  ],
+  "high-flow-nasal-oxygen": [
+    "Évaluer oxygénation et travail respiratoire",
+    "Vérifier interface et réglages",
+    "Repérer précocement un échec"
+  ],
+  "noninvasive-ventilation": [
+    "Vérifier indication et contre-indications",
+    "Évaluer interface, fuites et tolérance",
+    "Surveiller les critères d’échec"
+  ],
+  "tension-pneumothorax": [
+    "Rechercher une détresse avec asymétrie ventilatoire",
+    "Évaluer le retentissement circulatoire",
+    "Activer immédiatement le parcours de décompression si indiqué"
+  ],
+  "observation-discharge": [
+    "Rechercher des signes de gravité persistants",
+    "Réévaluer symptômes et examens en attente",
+    "Préciser suivi et motifs de retour"
+  ],
+  "status-epilepticus": [
+    "Chronométrer la crise",
+    "Vérifier glycémie, respiration et traitements reçus",
+    "Rechercher une cause et une persistance des crises"
+  ],
+  "altered-consciousness": [
+    "Évaluer voies aériennes et glycémie",
+    "Rechercher déficit focal, traumatisme et intoxication",
+    "Suivre le niveau de conscience"
+  ],
+  "headache-sah": [
+    "Préciser le délai jusqu’au maximum douloureux",
+    "Rechercher déficit et signes méningés",
+    "Choisir les examens selon le délai"
+  ],
+  "cns-infection": [
+    "Évaluer conscience et signes infectieux",
+    "Identifier les contre-indications à la ponction lombaire",
+    "Coordonner prélèvements et traitement urgent"
+  ],
+  "traumatic-intracranial-mass-effect": [
+    "Surveiller conscience et pupilles",
+    "Rechercher des signes d’engagement",
+    "Alerter la neurochirurgie"
+  ],
+  "acute-spinal-cord-compression": [
+    "Rechercher déficit moteur et niveau sensitif",
+    "Préciser troubles sphinctériens et évolution",
+    "Organiser une imagerie urgente"
+  ],
+  "cauda-equina-conus-emergency": [
+    "Rechercher anesthésie en selle",
+    "Évaluer miction et déficit moteur",
+    "Demander un avis rachidien urgent"
+  ],
+  "upper-gi-bleeding": [
+    "Évaluer stabilité et saignement actif",
+    "Rechercher une hypertension portale",
+    "Coordonner réanimation et endoscopie"
+  ],
+  "lower-gi-bleeding": [
+    "Évaluer le retentissement circulatoire",
+    "Envisager aussi une origine haute",
+    "Orienter vers imagerie ou endoscopie"
+  ],
+  "acute-mesenteric-ischemia": [
+    "Rechercher une douleur disproportionnée",
+    "Identifier le terrain vasculaire",
+    "Coordonner imagerie vasculaire et avis chirurgical"
+  ],
+  "acute-abdomen": [
+    "Rechercher instabilité et péritonisme",
+    "Préciser localisation et évolution",
+    "Orienter imagerie et avis chirurgical"
+  ],
+  "abdominal-aortic-aneurysm": [
+    "Rechercher douleur, syncope et choc",
+    "Évaluer une rupture possible",
+    "Alerter la chirurgie vasculaire"
+  ],
+  "urologic-emergencies": [
+    "Rechercher rétention, obstruction ou torsion",
+    "Vérifier infection et fonction rénale",
+    "Identifier les indications d’avis urgent"
+  ],
+  "endocrine-metabolic": [
+    "Vérifier glycémie et électrolytes",
+    "Rechercher acidose et défaillance circulatoire",
+    "Identifier le syndrome endocrinien"
+  ],
+  "adrenal-crisis": [
+    "Rechercher corticothérapie et insuffisance surrénalienne",
+    "Évaluer hypotension et hypoglycémie",
+    "Activer le protocole de crise"
+  ],
+  "thyroid-storm": [
+    "Rechercher hyperthermie et tachyarythmie",
+    "Évaluer atteintes neurologique et cardiaque",
+    "Identifier le facteur déclenchant"
+  ],
+  "myxedema-coma": [
+    "Rechercher hypothermie et confusion",
+    "Évaluer ventilation et circulation",
+    "Vérifier les causes endocriniennes associées"
+  ],
+  "diabetic-ketoacidosis-hhs": [
+    "Mesurer glycémie, cétones et pH",
+    "Vérifier potassium et osmolalité avant l’insuline",
+    "Surveiller les variations métaboliques"
+  ],
+  "acid-base-emergencies": [
+    "Vérifier le prélèvement et le pH",
+    "Analyser CO₂ et bicarbonates",
+    "Rechercher compensation et trouble mixte"
+  ],
+  "aki-nephrology": [
+    "Comparer créatinine et diurèse aux valeurs habituelles",
+    "Rechercher obstacle et médicaments néphrotoxiques",
+    "Évaluer les complications urgentes"
+  ],
+  "rhabdomyolysis": [
+    "Identifier l’agression musculaire",
+    "Vérifier potassium et fonction rénale",
+    "Surveiller diurèse et bilan hydrique"
+  ],
+  "acute-liver-failure": [
+    "Rechercher encéphalopathie et coagulopathie",
+    "Vérifier glycémie et expositions toxiques",
+    "Contacter un centre spécialisé"
+  ],
+  "pancreatitis": [
+    "Confirmer les critères diagnostiques",
+    "Rechercher une cause biliaire",
+    "Surveiller les défaillances d’organes"
+  ],
+  "hematology-oncology": [
+    "Rechercher fièvre, saignement et cytopénie",
+    "Identifier traitement et complications possibles",
+    "Coordonner avec l’équipe spécialisée"
+  ],
+  "anticoagulation-reversal": [
+    "Identifier anticoagulant et dernière prise",
+    "Évaluer gravité et fonction rénale",
+    "Choisir le protocole spécifique au produit"
+  ],
+  "medication-selection-safety": [
+    "Vérifier indication et allergies",
+    "Contrôler interactions, dose et voie",
+    "Confirmer la présentation exacte"
+  ],
+  "ophthalmology-emergencies": [
+    "Mesurer la vision de chaque œil",
+    "Rechercher traumatisme ou exposition chimique",
+    "Identifier une menace visuelle urgente"
+  ],
+  "ent-emergencies": [
+    "Évaluer la perméabilité des voies aériennes",
+    "Rechercher saignement ou infection profonde",
+    "Demander un avis spécialisé si menace respiratoire"
+  ],
+  "dermatology-severe": [
+    "Évaluer étendue et atteinte muqueuse",
+    "Rechercher signes systémiques et médicaments récents",
+    "Identifier une atteinte cutanée grave"
+  ],
+  "soft-tissue-infections": [
+    "Examiner progression et douleur",
+    "Rechercher nécrose et signes systémiques",
+    "Alerter la chirurgie si suspicion d’infection nécrosante"
+  ],
+  "orthopedic-emergencies": [
+    "Rechercher fracture ouverte et déficit vasculaire",
+    "Documenter sensibilité et motricité",
+    "Réévaluer après immobilisation"
+  ],
+  "acute-musculoskeletal-pain": [
+    "Préciser mécanisme et limitation fonctionnelle",
+    "Rechercher drapeaux rouges et atteinte neurovasculaire",
+    "Réévaluer douleur et mobilité"
+  ],
+  "emergency-procedures": [
+    "Confirmer indication et côté",
+    "Préparer matériel, surveillance et secours",
+    "Documenter résultat et complications"
+  ],
+  "geriatric-emergencies": [
+    "Préciser autonomie et cognition habituelles",
+    "Rechercher une présentation atypique",
+    "Vérifier traitements et sécurité du retour"
+  ],
+  "delirium": [
+    "Confirmer le changement par rapport à l’état habituel",
+    "Évaluer attention et fluctuations",
+    "Rechercher une cause réversible"
+  ],
+  "syncope-falls-frailty": [
+    "Préciser circonstances et prodromes",
+    "Vérifier ECG et traumatismes associés",
+    "Évaluer risque de récidive et autonomie"
+  ],
+  "psychiatric-emergencies": [
+    "Assurer la sécurité immédiate",
+    "Rechercher une cause somatique ou toxique",
+    "Évaluer le risque et organiser le relais"
+  ],
+  "suicide-risk": [
+    "Évaluer la sécurité immédiate",
+    "Explorer intention, projet et moyens accessibles",
+    "Organiser protection et évaluation spécialisée"
+  ],
+  "alcohol-withdrawal": [
+    "Dater la dernière consommation",
+    "Rechercher antécédents de crises et confusion",
+    "Surveiller la gravité du sevrage"
+  ],
+  "environmental-emergencies": [
+    "Identifier exposition et durée",
+    "Évaluer température et défaillances",
+    "Organiser les mesures spécifiques"
+  ],
+  "emergency-infectious-diseases": [
+    "Rechercher sepsis et foyer",
+    "Évaluer terrain et risque de transmission",
+    "Choisir prélèvements et précautions"
+  ],
+  "non-coronary-chest-pain": [
+    "Rechercher les causes vitales",
+    "Confronter symptômes, ECG et examen",
+    "Réévaluer avant toute décision de sortie"
+  ],
+  "acute-heart-failure": [
+    "Évaluer congestion et perfusion",
+    "Rechercher un facteur déclenchant",
+    "Surveiller la réponse respiratoire et circulatoire"
+  ],
+  "cardiogenic-shock": [
+    "Identifier hypoperfusion et congestion",
+    "Évaluer la fonction cardiaque",
+    "Coordonner la prise en charge spécialisée"
+  ],
+  "vasoactive-inotrope-infusions": [
+    "Définir la cible hémodynamique",
+    "Vérifier dilution, débit et voie",
+    "Surveiller perfusion et effets indésirables"
+  ],
+  "acute-aortic-syndrome": [
+    "Rechercher une douleur brutale et une asymétrie des pouls",
+    "Évaluer les complications d’organe",
+    "Coordonner imagerie et avis vasculaire"
+  ],
+  "cardiac-tamponade-pericardial-emergency": [
+    "Rechercher un choc obstructif",
+    "Évaluer le péricarde en échographie",
+    "Organiser un drainage urgent si indiqué"
+  ],
+  "critical-valvular-disease": [
+    "Identifier souffle et décompensation",
+    "Évaluer le mécanisme par échographie",
+    "Contacter la cardiologie"
+  ],
+  "infective-endocarditis": [
+    "Rechercher fièvre et facteurs de risque",
+    "Organiser hémocultures et échographie",
+    "Rechercher des complications emboliques"
+  ],
+  "dvt": [
+    "Estimer la probabilité clinique",
+    "Choisir les examens adaptés",
+    "Rechercher des signes d’embolie pulmonaire"
+  ],
+  "device-complications": [
+    "Identifier le dispositif",
+    "Rechercher défaillance, déplacement ou infection",
+    "Vérifier le besoin de prise en charge spécialisée"
+  ],
+  "ecg-pocus-integration": [
+    "Vérifier le contexte et la chronologie",
+    "Comparer ECG et échographie",
+    "Explorer les discordances"
+  ],
+  "pocus": [
+    "Définir la question clinique",
+    "Vérifier les fenêtres et la qualité",
+    "Confronter les résultats aux autres examens"
+  ],
+  "clinical-scores-calculators": [
+    "Choisir une échelle adaptée à la population",
+    "Vérifier entrées et unités",
+    "Interpréter le résultat et ses limites"
+  ],
+  "clinical-note-diagnostic-support": [
+    "Distinguer données et hypothèses",
+    "Signaler les données manquantes",
+    "Faire valider le raisonnement clinique"
+  ],
+  "final-human-review-gate": [
+    "Vérifier les sources",
+    "Résoudre les divergences",
+    "Documenter la décision du responsable"
+  ]
+}

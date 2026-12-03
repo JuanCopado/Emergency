@@ -24,7 +24,7 @@
 @media(max-width:720px){.guide-path{grid-template-columns:1fr;gap:1.5rem}.guide-path li{flex-direction:row;align-items:baseline}.guide-path li+li:before{content:'↓';left:50%;top:-1.95rem}}
 @media print{.guide-source::details-content{display:block;content-visibility:visible}.guide-path{break-inside:avoid}}
 
-@media print { .guide-source:not([open]){display:none!important} .clinical-flow .flow-fork{display:grid;grid-template-columns:1fr 1fr} .clinical-flow .flow-node{break-inside:avoid} }
+@media print { .guide-source:not([open]):not(.sodium-notes){display:none!important} .guide-source.sodium-notes{display:block!important} .clinical-flow .flow-fork{display:grid;grid-template-columns:1fr 1fr} .clinical-flow .flow-node{break-inside:avoid} }
 
 @media print {
   .clinical-guide-sheet:has([data-testid="decision-path"]) {page:decision; font-size:10pt}

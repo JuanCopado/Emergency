@@ -56,7 +56,7 @@ export function isUnreviewedLanguage(code: string | undefined): boolean {
 }
 
 const requestedReviewLanguage = import.meta.env.DEV && typeof window!=='undefined' ? new URLSearchParams(window.location.search).get('reviewLang') : null;
-const stored = requestedReviewLanguage!==null && ['pt','es','en','zh'].includes(requestedReviewLanguage) ? requestedReviewLanguage : readStorage(LANG_STORAGE_KEY);
+const stored = requestedReviewLanguage!==null && isLang(requestedReviewLanguage) ? requestedReviewLanguage : readStorage(LANG_STORAGE_KEY);
 void i18n.use(initReactI18next).init({
   resources,
   lng: isLang(stored) ? stored : DEFAULT_LANG,

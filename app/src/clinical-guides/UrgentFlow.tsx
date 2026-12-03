@@ -1,3 +1,4 @@
+import {SodiumActions} from './SodiumActions';
 import {Link} from 'react-router-dom';
 const ids=['acute-ischemic-stroke','sodium-emergencies','pediatric-abdominal-surgical-emergencies'];
 export const urgent=(id:string)=>import.meta.env.DEV&&ids.includes(id);
@@ -28,7 +29,7 @@ export function UrgentFlow({id,lang}:{id:string;lang:string}){
  t('RCH · dolor abdominal agudo','RCH · dor abdominal aguda'),'https://www.rch.org.au/clinicalguide/guideline_index/Abdominal_pain_-_acute/'
  ];
  return <section className="clinical-flow"><div className="flow-node start">{start}</div>
- {stroke&&<div className="flex justify-center flex-wrap my-3 gap-3"><Link className="btn-primary" to="/scores?score=nihss">{t('Abrir escala NIHSS','Abrir escala NIHSS')}</Link><a className="btn-ghost" href="https://www.ninds.nih.gov/sites/default/files/documents/NIH-Stroke-Scale_updatedFeb2024_508.pdf">NIHSS · PDF (EN)</a></div>}
+ {stroke&&<div className="flex justify-center flex-wrap my-3 gap-3"><Link className="btn-primary" to="/scores?score=nihss">{t('Abrir escala NIHSS','Abrir escala NIHSS')}</Link><a className="btn-ghost" href="https://www.ninds.nih.gov/sites/default/files/documents/NIH-Stroke-Scale_updatedFeb2024_508.pdf">NIHSS · {t('PDF externo en inglés','PDF externo em inglês')}</a></div>}
  <h2>{question}</h2><div className="flow-fork"><div className="flow-node hot"><h3>{left}</h3>{a}</div><div className="flow-node safe"><h3>{right}</h3>{b}</div></div>
- <div className="flow-node join">{finish}</div><p className="mt-3 text-sm">{t('Resumen pendiente de revisión','Resumo por rever')} · <a className="underline" href={url} target="_blank" rel="noreferrer">{source} (EN)</a></p></section>
+ {sodium&&<SodiumActions pt={lang==='pt'}/>}<div className="flow-node join">{finish}</div><p className="mt-3 text-sm">{t('Resumen pendiente de revisión','Resumo por rever')} · <a className="underline" href={url} target="_blank" rel="noreferrer">{source} · {t('Fuente externa en inglés','Fonte externa em inglês')}</a></p></section>
 }

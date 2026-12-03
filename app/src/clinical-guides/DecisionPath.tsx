@@ -29,7 +29,13 @@ export function DecisionPath({id,pt}:{id:string;pt:boolean}){
   <p className="mb-3 text-sm font-semibold text-amber-900">{t('Resumen de simulación pendiente de revisión. Consultar el original para criterios completos, excepciones y dosis.','Resumo de simulação por rever. Consultar o original para critérios completos, exceções e doses.')}</p>
   <div className="flow-node start"><h3>01 · {t('Comprobar','Verificar')}</h3><ul className="quick-check">{points?.map((point,i)=><li key={i}>{point}</li>)}</ul></div>
   <div className="flow-arrow" aria-hidden="true">↓</div><h2 className="decision-question">02 · {q}</h2>
-  <div className="flow-fork">{[yes,no].map((value,i)=><div className={'flow-node route-'+i} key={i}><h3>{i===0?t('Sí','Sim'):t('No','Não')} →</h3><ol className="quick-actions">{value?.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])/u).map((step,j)=><li key={j}>{step}</li>)}</ol></div>)}</div>
+  <div className="flow-fork">{[yes,no].map((value,i)=><div className={'flow-node route-'+i} key={i}><h3>{i===0?t('Sí','Sim'):t('No','Não')} →</h3>
+    {id==='pediatric-cardiac-arrest'&&i===0&&<aside className="rounded-lg border border-current p-2 mb-2">
+      <strong className="text-xl">4 J/kg</strong> · {t('Primer choque pediátrico por FV/TV sin pulso. Respetar el límite del equipo para adultos.','Primeiro choque pediátrico por FV/TV sem pulso. Respeitar o limite do equipamento para adultos.')}
+      <p>{t('En ritmos refractarios, confirmar la secuencia de escalada con el protocolo pediátrico local.','Nos ritmos refratários, confirmar a sequência de escalada com o protocolo pediátrico local.')}</p>
+      <a className="underline" target="_blank" rel="noreferrer" href="https://www.resus.org.uk/sites/default/files/2026-02/RCUK%20Paediatric%20emergency%20algorithms%20and%20resources%20Feb%2026%20V6.pdf#page=6">{t('Algoritmo pediátrico RCUK · pág. 6','Algoritmo pediátrico RCUK · pág. 6')}</a>
+    </aside>}
+    <ol className="quick-actions">{value?.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])/u).map((step,j)=><li key={j}>{step}</li>)}</ol></div>)}</div>
   {id==='pediatric-burns'&&<Burns pt={pt}/>}
   {id==='hypertensive-emergencies'&&<section className="flow-node warn space-y-2">
    <h3>{t('Objetivos en adultos · AHA/ACC 2025','Objetivos no adulto · AHA/ACC 2025')}</h3>

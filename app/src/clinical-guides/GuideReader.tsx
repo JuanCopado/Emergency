@@ -1,4 +1,6 @@
 import {urgent,UrgentFlow} from './UrgentFlow';
+import {SodiumReview} from './SodiumReview';
+import frenchAxes from './axes.fr.json';
 import axes from './axes.json';
 import {DecisionPath} from './DecisionPath';
 import type { CanonicalGuide } from './canonical';
@@ -29,6 +31,33 @@ export function GuideReader({guide,lang}:{guide:CanonicalGuide;lang:string}) {
       })}
     </div>)}
   </section>;
+  const sodium=import.meta.env.DEV && guide.id==='sodium-emergencies';
+  if(lang==='fr') return <>
+    {sodium ? <SodiumReview lang="fr"/> : <section className="clinical-flow" lang="fr">
+      <h2>Repères pour la simulation</h2>
+      <ol className="guide-path">{frenchAxes[guide.id as keyof typeof frenchAxes]?.map((label,i)=>
+        <li key={label}><span>0{i+1}</span><strong>{label}</strong></li>)}</ol>
+      {guide.id==='adult-cardiac-arrest' && <div className="flow-fork">
+        <div className="flow-node">
+          <h3>Asystolie ou activité électrique sans pouls</h3>
+          <p><strong>Pas de choc.</strong> Poursuivre la réanimation, administrer l’adrénaline selon le protocole adulte dès que possible et rechercher les causes réversibles. Réévaluer le rythme après 2 minutes.</p>
+        </div>
+        <div className="flow-node hot">
+        <h3>Adulte · fibrillation ventriculaire ou tachycardie ventriculaire sans pouls</h3>
+        <p>Premier choc biphasique rectiligne ou exponentiel tronqué · <strong>≥150 J</strong>. Onde biphasique pulsée · <strong>130–150 J</strong>.</p>
+        <p>Reprendre immédiatement les compressions pendant 2 minutes. Si le premier choc échoue, augmenter l’énergie des chocs suivants si le défibrillateur le permet.</p>
+        <a className="underline" href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines">Réanimation avancée de l’adulte · RCUK 2025 (anglais)</a>
+        </div>
+      </div>}
+      {guide.id==='pediatric-cardiac-arrest' && <div className="flow-node hot">
+        <h3>Enfant · fibrillation ventriculaire ou tachycardie ventriculaire sans pouls</h3>
+        <p>Premier choc · <strong>4 J/kg</strong>. Respecter la limite adulte du défibrillateur. Vérifier le protocole pédiatrique local pour les chocs ultérieurs.</p>
+        <a className="underline" href="https://www.resus.org.uk/sites/default/files/2026-02/RCUK%20Paediatric%20emergency%20algorithms%20and%20resources%20Feb%2026%20V6.pdf#page=6">Réanimation pédiatrique · RCUK, page 6 (anglais)</a>
+      </div>}
+    </section>}
+    <aside className="my-4 rounded-xl border p-4" lang="fr">La traduction intégrale est en cours de vérification. Document de simulation, sans validation clinique.</aside>
+    <details className="guide-source no-print"><summary>Consulter la source originale ({originalEs?'espagnol et anglais':'anglais'})</summary>{original}</details>
+  </>;
   if(!local) return original;
   const dedicated=hasFlow(guide.id,lang)||guide.id==='sedoanalgesia';
   return <>
@@ -38,6 +67,7 @@ export function GuideReader({guide,lang}:{guide:CanonicalGuide;lang:string}) {
         <ol className="guide-path">{steps?.map((s,i)=><li key={s}><span>0{i+1}</span><strong>{s}</strong></li>)}</ol>
         <p className="mt-3 text-sm text-slate-700">{pt?'Esquema de estudo. Consulte o texto integral para decisões, doses e alertas.':'Esquema de estudio. Consulta el texto íntegro para decisiones, dosis y alertas.'}</p>
       </section>}
+    {sodium && <SodiumReview lang={pt?'pt':'es'}/>}
     <details key={guide.id} className="guide-source my-4 rounded-xl border border-slate-300 p-4">
       <summary className="cursor-pointer font-semibold text-sky-900">{pt?'Abrir texto integral e avisos · incluir na impressão':'Abrir texto íntegro y advertencias · incluir en la impresión'} · {originalEs?'ES / EN':'EN'}</summary>
       {original}
