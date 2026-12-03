@@ -1,0 +1,61 @@
+import assessments from './assessmentLinks.json';
+import {Link} from 'react-router-dom';
+import data from './decisionPaths.json';
+import titles from './titles.json';
+import axes from './axes.json';
+
+const forms:Record<string,string>={news2:'NEWS2',sofa:'SOFA','sofa-2':'SOFA-2',heart:'HEART','grace-2':'GRACE 2.0','wells-pe':'Wells · TEP','wells-dvt':'Wells · TVP',perc:'PERC','years-pe':'YEARS','glasgow-blatchford':'Glasgow-Blatchford',curb65:'CURB-65',nihss:'NIHSS','glasgow-coma':'Glasgow'};
+const tools:Record<string,[string,string,string]>={
+ 'pediatric-outpatient-medications':['/pediatrics','Pautas domiciliarias','Tratamento domiciliário'],
+ 'emergency-procedures':['/procedures','Consultar técnicas','Consultar técnicas'],
+ 'icu-sedation-analgesia-infusions':['/drugs','Consultar perfusiones','Consultar perfusões'],
+ 'vasoactive-inotrope-infusions':['/drugs','Consultar perfusiones','Consultar perfusões'],
+ 'diabetic-ketoacidosis-hhs':['/acute-medications','Cálculo específico de crisis','Cálculo específico de crises'],
+ 'sodium-emergencies':['/acute-medications','Farmacología aguda','Farmacologia aguda'],
+ 'medication-selection-safety':['/drugs','Fármacos','Fármacos']
+};
+export function DecisionPath({id,pt}:{id:string;pt:boolean}){
+ const entry=data[id as keyof typeof data];
+ if(!entry)return null;
+ const t=(es:string,portuguese:string)=>pt?portuguese:es;
+ const [q,yes,no]=pt?entry.pt:entry.es;
+ const points=axes[id as keyof typeof axes]?.[pt?1:0];
+ const tool=tools[id];
+ const references=assessments[id as keyof typeof assessments];
+ const due=new Date(entry.checked+'T00:00:00Z').getTime()+entry.days*86400000;
+ const overdue=Date.now()>=due;
+ return <section className="clinical-flow" data-testid="decision-path" lang={pt?'pt':'es'}>
+  <p className="mb-3 text-sm font-semibold text-amber-900">{t('Resumen de simulación pendiente de revisión. Consultar el original para criterios completos, excepciones y dosis.','Resumo de simulação por rever. Consultar o original para critérios completos, exceções e doses.')}</p>
+  <div className="flow-node start"><h3>{t('Comprobar','Verificar')}</h3>{points?.join(' · ')}</div>
+  <div className="flow-arrow" aria-hidden="true">↓</div><h2>{q}</h2>
+  <div className="flow-fork">{[yes,no].map((value,i)=><div className="flow-node" key={i}><h3>{i===0?t('Sí','Sim'):t('No','Não')}</h3>{value}</div>)}</div>
+  {id==='hypertensive-emergencies'&&<section className="flow-node warn space-y-2">
+   <h3>{t('Objetivos en adultos · AHA/ACC 2025','Objetivos no adulto · AHA/ACC 2025')}</h3>
+   <p>{t('Valorar lesión neurológica, cardíaca, aórtica, renal, retiniana y complicaciones del embarazo. Una cifra elevada sin lesión aguda no define una emergencia hipertensiva.','Avaliar lesão neurológica, cardíaca, aórtica, renal, retiniana e complicações da gravidez. Um valor elevado sem lesão aguda não define uma emergência hipertensiva.')}</p>
+   <p><b>{t('Solo en emergencia hipertensiva sin indicación específica, fuera del embarazo y del ictus.','Apenas em emergência hipertensiva sem indicação específica, fora da gravidez e do AVC.')}</b> {t('No aplicar a disección aórtica, edema pulmonar, síndrome coronario agudo, preeclampsia o eclampsia.','Não aplicar a dissecção aórtica, edema pulmonar, síndrome coronária aguda, pré-eclâmpsia ou eclâmpsia.')}</p>
+   <ol className="list-decimal ps-5">
+    <li>{t('Primera hora · reducir la presión arterial sistólica (PAS) como máximo un 25 %. El porcentaje corresponde a la PAS, no a la presión arterial media (PAM).','Primeira hora · reduzir a pressão arterial sistólica (PAS) em, no máximo, 25 %. A percentagem refere-se à PAS e não à pressão arterial média (PAM).')}</li>
+    <li>{t('Durante las siguientes 2–6 h, solo si hay estabilidad clínica, buscar una presión inferior a 160/100 mmHg.','Nas 2–6 h seguintes, apenas com estabilidade clínica, procurar uma pressão inferior a 160/100 mmHg.')}</li>
+   </ol>
+   <p>{t('Elegir tratamiento intravenoso titulable según el síndrome. Comprobar contraindicaciones, cálculo de perfusión y objetivos locales. Evitar descensos bruscos, monitorizar continuamente y reevaluar con frecuencia estado neurológico y perfusión.','Escolher terapêutica intravenosa titulável segundo a síndrome. Confirmar contraindicações, cálculo da perfusão e objetivos locais. Evitar descidas bruscas, monitorizar continuamente e reavaliar frequentemente o estado neurológico e a perfusão.')}</p>
+  </section>}
+  <div className="flow-node join">{t('Si faltan datos, mantener la incertidumbre y reevaluar. No asumir una respuesta negativa.','Se faltarem dados, manter a incerteza e reavaliar. Não presumir uma resposta negativa.')}</div>
+  {entry.scores.length>0&&<div className="mt-4"><h3 className="font-bold">{t('Escalas según indicación','Escalas conforme indicação')}</h3>
+  {id==='pulmonary-embolism'&&<p>{t('Elegir una estrategia validada. PERC solo con probabilidad clínica baja. No combinar reglas de exclusión.','Escolher uma estratégia validada. PERC apenas com baixa probabilidade clínica. Não combinar regras de exclusão.')}</p>}
+  {id==='emergency-infectious-diseases'&&<p>{t('CURB-65 solo para neumonía adquirida en la comunidad.','CURB-65 apenas para pneumonia adquirida na comunidade.')}</p>}
+  {id==='acute-coronary-syndrome'&&<p>{t('HEART no debe retrasar la reperfusión. GRACE requiere su calculadora oficial.','HEART não deve atrasar a reperfusão. GRACE requer a calculadora oficial.')}</p>}
+  <div className="flex flex-wrap gap-2 mt-2">{entry.scores.map(s=><Link key={s} className="btn-primary" to={'/scores?score='+s}>{forms[s]}</Link>)}</div></div>}
+  {references&&<aside className="mt-4 space-y-2 text-sm" data-testid="assessment-references">
+   <h3 className="font-bold">{t('Escalas de consulta · sin cálculo automático','Escalas de consulta · sem cálculo automático')}</h3>
+   {references.map(item=><a key={item.key} href={item.url} className="block text-primary underline" target="_blank" rel="noreferrer">{pt?item.pt:item.es} ↗</a>)}
+  </aside>}
+  <div className="mt-4 flex flex-wrap gap-2">{tool&&<Link className="btn-primary" to={tool[0]}>{tool[pt?2:1]}</Link>}{entry.related.map(k=><Link key={k} to={'/guides/'+k} className="btn-ghost whitespace-normal">{titles[k as keyof typeof titles]?.[pt?1:0]} ↗</Link>)}</div>
+  <aside className="mt-4 border-t pt-3 text-sm space-y-1" data-testid="source-audit">
+   <h3 className="font-bold">{t('Evidencia y límites','Evidência e limites')}</h3>
+   <p>{t('Última revisión del registro','Última revisão do registo')} · {entry.checked} · {overdue?t('Revisión vencida','Revisão em atraso'):t('Revisar antes de','Rever antes de')+' '+new Date(due).toISOString().slice(0,10)}</p>
+   <p>{t('Consulta bibliográfica','Consulta bibliográfica')} · 03/12/2026 · {entry.access==='document'?t('Documento localizado','Documento localizado'):entry.access==='match'?t('Enlace localizado en búsqueda','Ligação localizada na pesquisa'):t('Verificación manual pendiente','Verificação manual pendente')}</p>
+   {entry.pending>0&&<p>{t('Enunciados de dosis sin cita directa detectada en la revisión del 30/11','Enunciados de dose sem citação direta detetada na revisão de 30/11')} · {entry.pending}</p>}
+   {[entry.reference,entry.extra].map((url,i)=>url&&<a key={i} href={url} target="_blank" rel="noreferrer" className="block underline text-primary break-words">{i?t('Referencia complementaria','Referência complementar'):t('Fuente del registro','Fonte do registo')} · {new URL(url).hostname} ↗</a>)}
+  </aside>
+ </section>
+}

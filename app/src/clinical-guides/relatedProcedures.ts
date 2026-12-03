@@ -40,13 +40,13 @@ export function getRelatedProcedures(guide: CanonicalGuide, limit = 8): RelatedP
   return canonicalProcedures
     .map((procedure) => {
       const procedureTokens = tokens([procedure.name, procedure.family].join(' '));
-      let score = 0;
+      let score = guide.id==='undifferentiated-shock' && ['PROC-VASC-001','PROC-VASC-007'].includes(procedure.id) ? 8 : 0;
       for (const token of procedureTokens) if (sourceTokens.has(token)) score += 3;
       if ([...hinted].some((prefix) => procedure.id.startsWith(prefix))) score += 4;
       if (haystack.includes(normalize(procedure.name))) score += 8;
       return { procedure, score };
     })
-    .filter(({ score }) => score > 0)
+    .filter(({ score }) => score >= 8)
     .sort((a, b) => b.score - a.score || a.procedure.id.localeCompare(b.procedure.id))
     .slice(0, limit)
     .map(({ procedure }) => procedure);

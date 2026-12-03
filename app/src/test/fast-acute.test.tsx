@@ -27,8 +27,8 @@ describe('FAST accepted acute contracts and families', () => {
     const user = userEvent.setup();
     await open('cetoacidosis diabética');
     const section = await screen.findByTestId('fast-acute');
-    expect(within(section).getByText('DKA — fase inicial')).toBeTruthy();
-    expect(within(section).getByText('HHS sin cetosis')).toBeTruthy();
+    expect(within(section).getByText('Cetoacidosis diabética (CAD) · fase inicial')).toBeTruthy();
+    expect(within(section).getByText('Estado hiperglucémico hiperosmolar (EHH) sin cetosis')).toBeTruthy();
     await user.click(screen.getByTestId('fast-acute-insulin-dka'));
     const inline = await screen.findByTestId('fast-acute-inline');
     await waitFor(() => expect((within(inline).getByTestId('acute-regimen') as HTMLSelectElement).value).toBe('insulin-dka'));

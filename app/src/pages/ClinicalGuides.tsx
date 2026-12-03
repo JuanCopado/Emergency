@@ -1,3 +1,12 @@
+import decisionPaths from '../clinical-guides/decisionPaths.json';
+import {urgent} from '../clinical-guides/UrgentFlow';
+import {hasFlow} from '../clinical-guides/ClinicalFlow';
+import { useTranslation } from 'react-i18next';
+import { GuideReader } from '../clinical-guides/GuideReader';
+import titles from '../clinical-guides/titles.json';
+function nameOf(g: CanonicalGuide, lang:string) {
+  return titles[g.id as keyof typeof titles]?.[['es','pt'].indexOf(lang)] ?? g.title;
+}
 import { EvidenceStatusPill as StatusPill } from '../components/EvidenceStatusPill';
 import { CatalogEmptyState } from '../components/CatalogEmptyState';
 import { useClinicalUi } from '../i18n/useClinicalUi';
@@ -14,30 +23,13 @@ import { IvAntihypertensiveReference } from '../components/IvAntihypertensiveRef
 
 type GuideStatus = 'green' | 'yellow' | 'red';
 
-function CanonicalBody({ guide }: { guide: CanonicalGuide }) {
-  const lines = guide.body.split('\n');
-  return (
-    <section className="canonical-body mt-5 space-y-2 text-sm leading-relaxed text-slate-800">
-      {lines.map((raw, index) => {
-        const line = raw.trim();
-        if (!line) return <div key={index} className="h-1" />;
-        if (line.startsWith('### ')) {
-          return <h2 key={index} className="break-after-avoid pt-2 text-base font-extrabold text-sky-800">{line.slice(4)}</h2>;
-        }
-        if (line.startsWith('#### ')) {
-          return <h3 key={index} className="break-after-avoid pt-1 font-bold text-slate-900">{line.slice(5)}</h3>;
-        }
-        if (line.startsWith('- ')) {
-          return <p key={index} className="break-inside-avoid ps-4"><span className="me-2 font-bold text-sky-700">•</span>{line.slice(2)}</p>;
-        }
-        return <p key={index} className="break-inside-avoid">{line}</p>;
-      })}
-    </section>
-  );
-}
-
 export default function ClinicalGuides() {
   const { id } = useParams();
+  const { i18n } = useTranslation();
+  const lang = i18n.resolvedLanguage ?? 'en';
+  const pt = lang === 'pt';
+  const es = lang === 'es';
+  const tr = (spanish:string, portuguese:string, english:string) => pt ? portuguese : es ? spanish : english;
   const ui = useClinicalUi();
   const chrome = useReferencesChrome().guides;
   const searchRef = useRef<HTMLInputElement>(null);
@@ -51,10 +43,10 @@ export default function ClinicalGuides() {
     const q = query.trim().toLowerCase();
     return canonicalGuides.filter((guide) => {
       const matchesFormat = formatFilter === 'all' || guide.format === formatFilter;
-      const matchesQuery = !q || [guide.id, guide.title, guide.bundle, guide.body].some((value) => value.toLowerCase().includes(q));
+      const matchesQuery = !q || [guide.id, nameOf(guide,lang), guide.title, guide.bundle, guide.body].some((value) => value.toLowerCase().includes(q));
       return matchesFormat && matchesQuery;
     });
-  }, [query, formatFilter]);
+  }, [query, formatFilter, lang]);
 
   const printGuide = () => window.print();
 
@@ -91,7 +83,7 @@ export default function ClinicalGuides() {
                 </div>
                 <h3 className="mt-4 text-xl font-bold">{g.title}</h3>
                 <p className="mt-1 text-sm text-muted">{g.subtitle}</p>
-                <p className="mt-4 text-xs text-muted">Fuente: {g.sourceModule}</p>
+                <p className="mt-4 text-xs text-muted">{tr('Fuente','Fonte','Source')} · {g.sourceModule}</p>
               </Link>
             ))}
           </div>
@@ -100,28 +92,28 @@ export default function ClinicalGuides() {
         <section>
           <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="text-xl font-bold">Todos los módulos clínicos</h2>
+              <h2 className="text-xl font-bold">{tr('Todos los módulos clínicos','Todos os módulos clínicos','All clinical modules')}</h2>
               <p role="status" aria-live="polite" aria-atomic="true" className="text-sm text-muted">{ui('{{count}} de {{total}} módulos', { count: filteredCanonical.length, total: canonicalGuides.length })}</p>
             </div>
             <div className="flex w-full max-w-2xl flex-col gap-2 sm:flex-row">
               <label className="min-w-0 sm:w-52">
-                <span className="sr-only">Filtrar formato</span>
+                <span className="sr-only">{tr('Filtrar formato','Filtrar formato','Filter format')}</span>
                 <select className="input" value={formatFilter} onChange={(event) => setFormatFilter(event.target.value as typeof formatFilter)}>
-                  <option value="all">Todos los formatos</option>
-                  <option value="algorithm">Algoritmo 1 página</option>
-                  <option value="guide">Guía 2–4 páginas</option>
-                  <option value="procedure">Procedimiento ilustrado</option>
+                  <option value="all">{tr('Todos los formatos','Todos os formatos','All formats')}</option>
+                  <option value="algorithm">{tr('Algoritmo 1 página','Algoritmo de 1 página','Single-page algorithm')}</option>
+                  <option value="guide">{tr('Guía 2–4 páginas','Guia de 2–4 páginas','2–4 page guide')}</option>
+                  <option value="procedure">{tr('Procedimiento ilustrado','Procedimento ilustrado','Illustrated procedure')}</option>
                 </select>
               </label>
               <label className="min-w-0 flex-1">
-                <span className="sr-only">Buscar guía clínica</span>
+                <span className="sr-only">{tr('Buscar guía clínica','Pesquisar guia clínico','Search clinical guides')}</span>
                 <input
                   ref={searchRef}
                   className="input"
                   type="search"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Buscar: sepsis, coma, hiperpotasemia, pediatría…"
+                  placeholder={tr('Buscar: sepsis, coma, hiperpotasemia, pediatría…','Pesquisar sépsis, coma, hipercaliemia…','Search sepsis, coma, hyperkalemia…')}
                 />
               </label>
             </div>
@@ -132,15 +124,15 @@ export default function ClinicalGuides() {
               <Link key={guide.id} to={`/guides/${guide.id}`} className="card p-4 transition hover:border-primary/60">
                 <div className="flex items-start justify-between gap-3">
                   <span className="min-w-0">
-                    <span className="block truncate font-bold">{guide.title}</span>
-                    <span className="mt-1 block truncate text-xs text-muted">{guide.id}</span>
+                    <span className="block truncate font-bold">{nameOf(guide,lang)}</span>
+                    <span className="sr-only">{guide.id}</span>
                     <span className="mt-2 inline-flex rounded-full bg-surface-2 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-muted">
-                      {guide.format === 'algorithm' ? 'Algoritmo' : guide.format === 'procedure' ? 'Procedimiento' : 'Guía'}
+                      {guide.format === 'algorithm' ? tr('Algoritmo','Algoritmo','Algorithm') : guide.format === 'procedure' ? tr('Procedimiento','Procedimento','Procedure') : tr('Guía','Guia','Guide')}
                     </span>
                   </span>
                   <StatusPill status={guide.status} />
                 </div>
-                <p className="mt-3 text-xs text-muted">{guide.bundle}</p>
+                <p className="sr-only">{guide.bundle}</p>
               </Link>
             ))}
           </div>
@@ -152,29 +144,31 @@ export default function ClinicalGuides() {
   if (!quickGuide && !canonicalGuide) {
     return (
       <div className="space-y-4">
-        <h1 className="text-2xl font-bold">Guía no encontrada</h1>
-        <Link to="/guides" className="btn-ghost">Volver a guías</Link>
+        <h1 className="text-2xl font-bold">{tr('Guía no encontrada','Guia não encontrado','Guide not found')}</h1>
+        <Link to="/guides" className="btn-ghost">{tr('Volver a guías','Voltar aos guias','Back to guides')}</Link>
       </div>
     );
   }
 
-  const title = quickGuide?.title ?? canonicalGuide?.title ?? id;
-  const subtitle = quickGuide?.subtitle ?? 'Guía canónica exportable';
+  const path=import.meta.env.DEV && (lang==='pt'||lang==='es') && canonicalGuide ? decisionPaths[canonicalGuide.id as keyof typeof decisionPaths] : undefined;
+  const diagram = canonicalGuide && (hasFlow(canonicalGuide.id,lang)||urgent(canonicalGuide.id)||!!path);
+  const title = pt && quickGuide ? ({'vf-pvt':'FV / TV sem pulso','asystole-pea':'Assistolia / AESP','coma':'Coma e alteração da consciência'}[quickGuide.id] ?? quickGuide.title) : quickGuide?.title ?? (canonicalGuide ? nameOf(canonicalGuide,lang) : id);
+  const subtitle = diagram ? tr('Consulta rápida · algoritmo visual','Consulta rápida · algoritmo visual','Quick guide') : quickGuide?.subtitle ?? tr('Guía clínica exportable','Guia clínico para exportação','Printable clinical guide');
   const status = (quickGuide?.status ?? canonicalGuide?.status ?? 'yellow') as GuideStatus;
   const sourceModule = quickGuide?.sourceModule ?? canonicalGuide?.id ?? id;
   const sourcePath = quickGuide?.sourcePath ?? canonicalGuide?.sourcePath ?? '';
-  const reviewedAt = quickGuide?.reviewedAt ?? 'según repositorio actual';
+  const reviewedAt = path?.checked ?? quickGuide?.reviewedAt ?? tr('según repositorio actual','conforme o repositório atual','current repository');
   const format = quickGuide ? 'algorithm' : (canonicalGuide?.format ?? 'guide');
-  const formatLabel = quickGuide ? 'Algoritmo rápido + módulo completo' : format === 'algorithm' ? 'Algoritmo' : format === 'procedure' ? 'Procedimiento ilustrado' : 'Guía clínica';
+  const formatLabel = diagram ? tr('Algoritmo visual','Algoritmo visual','Flowchart') : quickGuide ? tr('Algoritmo rápido + módulo completo','Algoritmo rápido e módulo completo','Quick algorithm and full module') : format === 'algorithm' ? tr('Algoritmo','Algoritmo','Algorithm') : format === 'procedure' ? tr('Procedimiento','Procedimento','Procedure') : tr('Guía clínica','Guia clínico','Clinical guide');
 
   return (
     <div className="guide-page space-y-4">
       <div className="no-print flex flex-wrap items-center justify-between gap-3">
-        <Link to="/guides" className="btn-ghost">← Guías</Link>
+        <Link to="/guides" className="btn-ghost">{tr('← Guías','← Guias','← Guides')}</Link>
         <div className="flex flex-wrap gap-2">
-          {canonicalGuide?.id === 'arrhythmias-cardiac-arrest' && <ResuscitationShortcut />}
-          <button type="button" className="btn-ghost" onClick={openFullscreen}>Pantalla completa</button>
-          <button type="button" className="btn-primary" onClick={printGuide}>Imprimir / guardar PDF</button>
+        {canonicalGuide?.id === 'arrhythmias-cardiac-arrest' && <ResuscitationShortcut />}
+          <button type="button" className="btn-ghost" onClick={openFullscreen}>{tr('Pantalla completa','Ecrã inteiro','Full screen')}</button>
+          <button type="button" className="btn-primary" onClick={printGuide}>{tr('Imprimir / guardar PDF','Imprimir / guardar PDF','Print / save PDF')}</button>
         </div>
       </div>
 
@@ -182,20 +176,20 @@ export default function ClinicalGuides() {
         <header className="border-b-4 border-sky-700 pb-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-700">Emergency · guía clínica</p>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-700">{tr('Emergency · guía clínica','Emergency · guia clínico','Emergency · clinical guide')}</p>
               <h1 className="mt-1 text-3xl font-black tracking-tight">{title}</h1>
               <p className="mt-1 text-sm text-slate-600">{subtitle}</p>
             </div>
-            <StatusPill status={status} />
+            <span className="rounded-lg border px-3 py-1 text-sm font-bold">{tr('Estado de la fuente','Estado da fonte','Source status')} · {status==='green'?tr('Verde','Verde','Green'):status==='yellow'?tr('Amarillo','Amarelo','Yellow'):tr('Rojo','Vermelho','Red')}</span>
           </div>
           <div className="mt-3 grid gap-1 text-xs text-slate-600 sm:grid-cols-2">
-            <p><strong>Módulo fuente:</strong> {sourceModule}</p>
-            <p><strong>Revisión:</strong> {reviewedAt}</p>
-            <p><strong>Formato:</strong> {formatLabel}</p>
+            <p hidden><strong>{tr('Módulo fuente:','Módulo de origem:','Source module:')}</strong> {sourceModule}</p>
+            <p><strong>{tr('Revisión:','Revisão:','Review:')}</strong> {reviewedAt}</p>
+            <p><strong>{tr('Formato:','Formato:','Format:')}</strong> {formatLabel}</p>
           </div>
         </header>
 
-        {quickGuide ? (
+        {quickGuide && !diagram ? (
           <>
             <section className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {quickGuide.steps.map((step) => (
@@ -207,38 +201,31 @@ export default function ClinicalGuides() {
             </section>
             <section className="mt-5 grid gap-4 md:grid-cols-2">
               <div className="break-inside-avoid rounded-xl border-2 border-red-300 bg-red-50 p-4">
-                <h2 className="font-extrabold text-red-800">STOP · puntos de alerta</h2>
+                <h2 className="font-extrabold text-red-800">{tr('STOP · puntos de alerta','Pontos de alerta','Warning signs')}</h2>
                 <ul className="mt-2 list-disc space-y-1 ps-5 text-sm text-red-950">
                   {quickGuide.stopPoints.map((point) => <li key={point}>{point}</li>)}
                 </ul>
               </div>
               <div className="break-inside-avoid rounded-xl border-2 border-emerald-300 bg-emerald-50 p-4">
-                <h2 className="font-extrabold text-emerald-800">Confirmación</h2>
+                <h2 className="font-extrabold text-emerald-800">{tr('Confirmación','Confirmação','Confirmation')}</h2>
                 <ul className="mt-2 list-disc space-y-1 ps-5 text-sm text-emerald-950">
                   {quickGuide.confirmation.map((point) => <li key={point}>{point}</li>)}
                 </ul>
               </div>
             </section>
           </>
-        ) : canonicalGuide ? (
-          <>
-            {format === 'procedure' ? (
-              <section className="procedure-visual-slot mt-5 break-inside-avoid rounded-xl border-2 border-dashed border-sky-300 bg-sky-50 p-4 text-sm text-sky-950">
-                <strong>Ilustración procedimental:</strong> esta zona utiliza únicamente un activo visual canónico que haya pasado Visual QA. Si todavía no existe uno aprobado, el PDF conserva solo el contenido textual validado.
-              </section>
-            ) : null}
-          </>
         ) : null}
 
-        <CountryReferences key={id} moduleId={id ?? ''} />
-        {canonicalGuide ? <CanonicalBody guide={canonicalGuide} /> : null}
+
+        {canonicalGuide ? <GuideReader guide={canonicalGuide} lang={lang} /> : null}
+        <CountryReferences key={id} moduleId={id} />
         {canonicalGuide?.id === 'arrhythmias-cardiac-arrest' ? <ResuscitationCircuits base="/guides" /> : null}
         {canonicalGuide && <ChestPainCircuits moduleId={canonicalGuide.id} base="/guides" />}
         {canonicalGuide && <IvAntihypertensiveReference moduleId={canonicalGuide.id} />}
 
         <footer className="mt-5 border-t border-slate-300 pt-3 text-[10px] leading-relaxed text-slate-600">
-          {quickGuide ? <p><strong>Referencias:</strong> {quickGuide.references.join(' · ')}</p> : null}
-          <p><strong>Origen:</strong> {sourcePath} · Estado {status.toUpperCase()} · La exportación PDF conserva el contenido del repositorio y no sustituye revisión humana/local.</p>
+          {quickGuide && !diagram ? <p><strong>{tr('Referencias:','Referências:','References:')}</strong> {quickGuide.references.join(' · ')}</p> : null}
+          <p><span hidden>{sourcePath}</span>{tr('El PDF no sustituye la revisión médica local.','O PDF não substitui a revisão médica local.','The PDF requires local medical review.')}</p>
         </footer>
       </div>
     </div>

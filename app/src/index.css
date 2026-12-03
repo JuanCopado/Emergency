@@ -217,3 +217,4 @@ main section[id], main form[id] { scroll-margin-top: 6rem; }
    stays left-to-right); numbers, units and code-like values are always isolated left-to-right so doses never reorder. */
 [dir='rtl'] :is(p, li, td, th, h1, h2, h3, h4, label, legend, summary, figcaption) { unicode-bidi: plaintext; }
 [dir='rtl'] :is(bdi, code, kbd, input[type='number'], .font-mono, .tabular-nums) { direction: ltr; unicode-bidi: isolate; }
+@media print { body:has(> .family-sheet) > .family-sheet { display:block !important; } }

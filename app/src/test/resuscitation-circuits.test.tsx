@@ -1,3 +1,4 @@
+import titles from '../clinical-guides/titles.json';
 import { fireEvent, screen, within } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import ClinicalGuides from '../pages/ClinicalGuides';
@@ -46,10 +47,10 @@ for (const base of ['/guides', '/clinical'] as const) {
     expect(link).toHaveAttribute('href', `${base}/${id}`);
     expect(link).toHaveTextContent(target!.status);
     fireEvent.click(link);
-    expect(await screen.findByRole('heading', { level: 1, name: target!.title })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: titles[id as keyof typeof titles][0]! })).toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: 'Circuitos de reanimación' })).not.toBeInTheDocument();
     const firstLine = target!.sectionBody.split('\n')[0];
     if (!firstLine) throw new Error('Empty destination guide');
-    expect(container.querySelector('.canonical-body')?.textContent).toContain(firstLine.slice(2));
+    expect(container.querySelector('.canonical-body')?.textContent).toContain(firstLine.slice(2).replaceAll('**',''));
   });
 }

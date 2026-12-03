@@ -129,7 +129,7 @@ export function resolveFast(input: string): FastResolution {
   if (!text) return base;
 
   const negated: string[] = [];
-  const weight = singleNumber(text, /(?<![\p{L}\p{N}.,])(\d{1,3}(?:[.,]\d+)?)\s*(?:kg(?![\p{L}\p{N}])|公斤)/u);
+  const weight = singleNumber(text, /(?<![\p{L}\p{N}.,])(\d{1,3}(?:[.,]\d+)?)\s*(?:(?:kg|kilos?|quilos?|kilogramos?|quilogramas?)(?![\p{L}\p{N}])|公斤)/u);
   const age = singleNumber(text, /(?<![\p{L}\p{N}.,])(\d{1,3}(?:[.,]\d+)?)(?:[\s-]*(?:anos|years?|yrs?|岁)|\s*y\/o(?![\p{L}\p{N}])|\s*yo(?![\p{L}\p{N}])|a(?![\p{L}\p{N}]))/u);
   const ageMonthsRead = singleNumber(text, /(?<![\p{L}\p{N}.,])(\d{1,4}(?:[.,]\d+)?)[\s-]*(?:meses|mes|months?|mos?|个月)(?![\p{L}\p{N}])/u);
   const ageMonthsValue = ageMonthsRead.value !== null && ageMonthsRead.value >= 0 && ageMonthsRead.value <= 1560 && !ageMonthsRead.conflict ? ageMonthsRead.value : null;

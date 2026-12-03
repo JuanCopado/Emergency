@@ -1,0 +1,2832 @@
+{
+  "clinical-image-interpretation": {
+    "es": [
+      "¿Faltan identidad del estudio, lateralidad o calidad diagnóstica?",
+      "Solicitar el estudio completo y verificar la correspondencia antes de interpretar.",
+      "Separar hallazgos visibles de hipótesis y contrastar con la exploración y el informe definitivo."
+    ],
+    "pt": [
+      "Faltam identificação do exame, lateralidade ou qualidade diagnóstica?",
+      "Pedir o exame completo e confirmar a correspondência antes de interpretar.",
+      "Separar achados visíveis de hipóteses e comparar com o exame clínico e relatório definitivo."
+    ],
+    "scores": [],
+    "related": [],
+    "reference": null,
+    "extra": "https://www.acr.org/-/media/ACR/Files/Practice-Parameters/CommunicationDiag.pdf",
+    "access": "missing",
+    "checked": "2026-09-17",
+    "days": 30,
+    "pending": 0
+  },
+  "musculoskeletal-xray": {
+    "es": [
+      "¿Hay deformidad, herida abierta o déficit neurovascular?",
+      "Priorizar valoración traumatológica y neurovascular urgente aunque la radiografía parezca normal.",
+      "Revisar proyecciones, alineación, corticales y articulaciones. Si persiste sospecha de fractura oculta, ampliar estudio."
+    ],
+    "pt": [
+      "Há deformidade, ferida aberta ou défice neurovascular?",
+      "Priorizar avaliação ortopédica e neurovascular urgente mesmo com radiografia aparentemente normal.",
+      "Rever incidências, alinhamento, corticais e articulações. Se persistir suspeita de fratura oculta, ampliar o estudo."
+    ],
+    "scores": [],
+    "related": [],
+    "reference": "https://www.nice.org.uk/guidance/ng38/chapter/recommendations",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-14",
+    "days": 90,
+    "pending": 1
+  },
+  "chest-xray": {
+    "es": [
+      "¿Existe deterioro respiratorio o sospecha de neumotórax a tensión?",
+      "Activar atención inmediata. No esperar el informe radiológico si hay inestabilidad compatible.",
+      "Comprobar proyección, rotación e inspiración. Revisar vía aérea, pulmones, pleura, mediastino y dispositivos."
+    ],
+    "pt": [
+      "Há deterioração respiratória ou suspeita de pneumotórax hipertensivo?",
+      "Ativar assistência imediata. Não aguardar o relatório radiológico se houver instabilidade compatível.",
+      "Confirmar incidência, rotação e inspiração. Rever via aérea, pulmões, pleura, mediastino e dispositivos."
+    ],
+    "scores": [],
+    "related": [],
+    "reference": "https://gravitas.acr.org/PPTS/DownloadPreviewDocument?DocId=129&ReleaseId=2",
+    "extra": "https://www.acr.org/-/media/ACR/Files/Practice-Parameters/ChestRad.pdf",
+    "access": "pending",
+    "checked": "2026-11-20",
+    "days": 90,
+    "pending": 0
+  },
+  "pocus-image": {
+    "es": [
+      "¿Solo se dispone de una imagen fija o una ventana insuficiente?",
+      "Obtener secuencias dinámicas y otras ventanas. Evitar excluir patología por una captura aislada.",
+      "Relacionar la ventana y el hallazgo con la pregunta clínica. Confirmar discordancias con imagen formal."
+    ],
+    "pt": [
+      "Existe apenas uma imagem estática ou uma janela insuficiente?",
+      "Obter sequências dinâmicas e outras janelas. Evitar excluir doença por uma imagem isolada.",
+      "Relacionar a janela e o achado com a questão clínica. Confirmar discordâncias por imagem formal."
+    ],
+    "scores": [],
+    "related": [],
+    "reference": "https://www.acep.org/sonoguide/basic/lung",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-20",
+    "days": 30,
+    "pending": 0
+  },
+  "ecg-image": {
+    "es": [
+      "¿Hay inestabilidad, isquemia aguda o arritmia potencialmente grave?",
+      "Solicitar lectura médica inmediata del trazado original y activar el circuito correspondiente.",
+      "Verificar calibración y derivaciones. Analizar frecuencia, ritmo, intervalos y ST-T. Comparar con ECG previos."
+    ],
+    "pt": [
+      "Há instabilidade, isquemia aguda ou arritmia potencialmente grave?",
+      "Pedir leitura médica imediata do traçado original e ativar a via adequada.",
+      "Confirmar calibração e derivações. Analisar frequência, ritmo, intervalos e ST-T. Comparar com ECG anteriores."
+    ],
+    "scores": [],
+    "related": [
+      "acute-coronary-syndrome",
+      "adult-arrhythmias"
+    ],
+    "reference": "https://doi.org/10.36660/abc.20220623",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-20",
+    "days": 30,
+    "pending": 0
+  },
+  "blood-gas-image": {
+    "es": [
+      "¿Se desconocen la muestra, unidades, hora o aporte de oxígeno?",
+      "Verificar el informe del analizador y repetir la muestra si es preciso. No inferir oxigenación arterial de sangre venosa.",
+      "Interpretar pH, CO₂ y bicarbonato, comprobar compensación y valorar lactato y electrolitos."
+    ],
+    "pt": [
+      "Desconhecem-se a amostra, unidades, hora ou oxigénio administrado?",
+      "Confirmar o relatório do analisador e repetir a amostra se necessário. Não inferir oxigenação arterial de sangue venoso.",
+      "Interpretar pH, CO₂ e bicarbonato, verificar compensação e avaliar lactato e eletrólitos."
+    ],
+    "scores": [],
+    "related": [
+      "acid-base-emergencies"
+    ],
+    "reference": "https://doi.org/10.4187/respcare.02786",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-20",
+    "days": 30,
+    "pending": 0
+  },
+  "skin-wound-image": {
+    "es": [
+      "¿Hay dolor desproporcionado, progresión rápida o pérdida funcional?",
+      "Explorar de inmediato perfusión, sensibilidad y tendones. Si se sospecha infección profunda, pedir cirugía urgente.",
+      "Describir extensión, bordes y evolución. Verificar profundidad y contaminación mediante exploración presencial."
+    ],
+    "pt": [
+      "Há dor desproporcionada, progressão rápida ou perda funcional?",
+      "Examinar de imediato perfusão, sensibilidade e tendões. Se houver suspeita de infeção profunda, pedir cirurgia urgente.",
+      "Descrever extensão, bordos e evolução. Verificar profundidade e contaminação presencialmente."
+    ],
+    "scores": [],
+    "related": [
+      "soft-tissue-infections",
+      "orthopedic-emergencies"
+    ],
+    "reference": "https://doi.org/10.1111/ajd.14599",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-20",
+    "days": 90,
+    "pending": 0
+  },
+  "ct-mri-screenshot": {
+    "es": [
+      "¿Faltan series, planos o ventanas relevantes de TC o RM?",
+      "Solicitar el estudio completo y lectura radiológica. Una captura no descarta lesiones fuera del corte.",
+      "Revisar localización, extensión y signos de compresión. Comunicar de inmediato los hallazgos críticos."
+    ],
+    "pt": [
+      "Faltam séries, planos ou janelas relevantes da TC ou RM?",
+      "Pedir o exame completo e leitura radiológica. Uma captura não exclui lesões fora do corte.",
+      "Rever localização, extensão e sinais de compressão. Comunicar de imediato achados críticos."
+    ],
+    "scores": [],
+    "related": [],
+    "reference": "https://www.facs.org/media/vgfgjpfk/best-practices-guidelines-traumatic-brain-injury.pdf",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-20",
+    "days": 30,
+    "pending": 0
+  },
+  "ophthalmology-image": {
+    "es": [
+      "¿Hay pérdida visual aguda, dolor intenso o traumatismo penetrante?",
+      "Activar atención oftalmológica urgente. Evitar presión sobre el ojo si se sospecha globo abierto.",
+      "Identificar técnica, ojo y campo visible. Contrastar con agudeza visual, pupilas y exploración ocular."
+    ],
+    "pt": [
+      "Há perda visual aguda, dor intensa ou traumatismo penetrante?",
+      "Ativar assistência oftalmológica urgente. Evitar pressão ocular se houver suspeita de globo aberto.",
+      "Identificar técnica, olho e campo visível. Comparar com acuidade visual, pupilas e exame ocular."
+    ],
+    "scores": [],
+    "related": [],
+    "reference": "https://www.college-optometrists.org/clinical-guidance/guidance/guidance-annexes/annex-4-urgency-of-referrals-table",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-20",
+    "days": 30,
+    "pending": 0
+  },
+  "other-clinical-image": {
+    "es": [
+      "¿Puede identificarse con seguridad la modalidad y la región?",
+      "Describir solo lo observable, señalar limitaciones y solicitar confirmación especializada.",
+      "Pedir identificación, contexto y estudio completo antes de emitir una interpretación."
+    ],
+    "pt": [
+      "É possível identificar com segurança a modalidade e a região?",
+      "Descrever apenas o observável, indicar limitações e pedir confirmação especializada.",
+      "Pedir identificação, contexto e exame completo antes de interpretar."
+    ],
+    "scores": [],
+    "related": [],
+    "reference": "https://www.imdrf.org/sites/default/files/2025-02/IMDRF_AIML%20WG_GMLP_N88%20Final.pdf",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-20",
+    "days": 90,
+    "pending": 0
+  },
+  "spontaneous-intracerebral-hemorrhage": {
+    "es": [
+      "¿Hay deterioro de consciencia, hidrocefalia o efecto de masa?",
+      "Activar neurocirugía y cuidados neurocríticos de inmediato. Proteger la vía aérea y repetir imagen ante deterioro.",
+      "Mantener vigilancia neurológica estrecha. Revisar presión arterial, anticoagulación y necesidad de reversión urgente en paralelo."
+    ],
+    "pt": [
+      "Há deterioração da consciência, hidrocefalia ou efeito de massa?",
+      "Ativar neurocirurgia e cuidados neurocríticos de imediato. Proteger a via aérea e repetir imagem se houver agravamento.",
+      "Manter vigilância neurológica apertada. Rever pressão arterial, anticoagulação e necessidade de reversão urgente em paralelo."
+    ],
+    "scores": [
+      "glasgow-coma"
+    ],
+    "related": [
+      "anticoagulation-reversal"
+    ],
+    "reference": "https://academic.oup.com/esj/article/10/4/1007/8377192",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 4
+  },
+  "acute-coronary-syndrome": {
+    "es": [
+      "¿El ECG sugiere oclusión coronaria o hay choque, dolor refractario o arritmia grave?",
+      "Activar cardiología y reperfusión urgente según protocolo. No esperar a la troponina para activar el circuito de oclusión.",
+      "Repetir ECG y troponina de alta sensibilidad según el ensayo local. Buscar otras causas letales antes de estratificar."
+    ],
+    "pt": [
+      "O ECG sugere oclusão coronária ou há choque, dor refratária ou arritmia grave?",
+      "Ativar cardiologia e reperfusão urgente segundo protocolo. Não aguardar troponina para ativar a via de oclusão.",
+      "Repetir ECG e troponina de alta sensibilidade segundo o método local. Procurar outras causas fatais antes de estratificar."
+    ],
+    "scores": [
+      "heart",
+      "grace-2"
+    ],
+    "related": [
+      "cardiogenic-shock",
+      "non-coronary-chest-pain"
+    ],
+    "reference": "https://doi.org/10.1093/eurheartj/ehad191",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 0
+  },
+  "pulmonary-embolism": {
+    "es": [
+      "¿Hay choque, hipotensión persistente o deterioro cardiorrespiratorio?",
+      "Activar el equipo de embolia pulmonar. Valorar ecografía inmediata, imagen urgente si es viable y opciones de reperfusión.",
+      "Estimar probabilidad previa. Usar una estrategia validada de exclusión o solicitar imagen directa si la probabilidad es alta."
+    ],
+    "pt": [
+      "Há choque, hipotensão persistente ou deterioração cardiorrespiratória?",
+      "Ativar a equipa de embolia pulmonar. Avaliar ecografia imediata, imagem urgente se viável e opções de reperfusão.",
+      "Estimar probabilidade prévia. Usar uma estratégia validada de exclusão ou pedir imagem direta se a probabilidade for alta."
+    ],
+    "scores": [
+      "wells-pe",
+      "perc",
+      "years-pe"
+    ],
+    "related": [
+      "dvt",
+      "undifferentiated-shock"
+    ],
+    "reference": "https://doi.org/10.1016/j.jacc.2025.11.005",
+    "extra": "https://professional.heart.org/en/science-news/2026-guideline-for-the-evaluation-and-management-of-acute-pulmonary-embolism",
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 1
+  },
+  "sepsis-shock": {
+    "es": [
+      "¿Hay choque o alta probabilidad de sepsis?",
+      "Iniciar reanimación y antimicrobianos sin demora. Obtener lactato y cultivos sin retrasar el tratamiento. Buscar un foco que requiera intervención.",
+      "Si la infección es posible sin choque, investigar de forma rápida, reevaluar perfusión y decidir pronto sobre antimicrobianos."
+    ],
+    "pt": [
+      "Há choque ou alta probabilidade de sépsis?",
+      "Iniciar reanimação e antimicrobianos sem demora. Colher lactato e culturas sem atrasar o tratamento. Procurar foco que exija intervenção.",
+      "Se a infeção for possível sem choque, investigar rapidamente, reavaliar perfusão e decidir cedo sobre antimicrobianos."
+    ],
+    "scores": [
+      "sofa",
+      "sofa-2",
+      "news2"
+    ],
+    "related": [
+      "empiric-antibiotics",
+      "vasoactive-inotrope-infusions"
+    ],
+    "reference": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 3
+  },
+  "airway-rsi": {
+    "es": [
+      "¿Se anticipa dificultad para intubar, oxigenar o tolerar la inducción?",
+      "Pedir ayuda experta, optimizar oxigenación y hemodinámica y acordar alternativas de rescate antes de inducir.",
+      "Preparar secuencia rápida, monitorización y rescate. Confirmar el tubo con capnografía continua y revisar la sedación posterior."
+    ],
+    "pt": [
+      "Prevê-se dificuldade em intubar, oxigenar ou tolerar a indução?",
+      "Pedir ajuda especializada, otimizar oxigenação e hemodinâmica e combinar alternativas de resgate antes de induzir.",
+      "Preparar sequência rápida, monitorização e resgate. Confirmar o tubo com capnografia contínua e rever a sedação posterior."
+    ],
+    "scores": [],
+    "related": [
+      "acute-respiratory-failure",
+      "sedoanalgesia"
+    ],
+    "reference": "https://das.uk.com/new-das-2025-intubation-guidelines/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 1
+  },
+  "pediatric-airway-rsi": {
+    "es": [
+      "¿El niño se desatura o aparece bradicardia durante el intento?",
+      "Interrumpir el intento, recuperar oxigenación y ventilación y activar ayuda pediátrica experta.",
+      "Verificar peso, tamaños y plan alternativo. Limitar intentos y confirmar posición y profundidad del tubo con capnografía y exploración."
+    ],
+    "pt": [
+      "A criança dessatura ou surge bradicardia durante a tentativa?",
+      "Interromper a tentativa, recuperar oxigenação e ventilação e ativar ajuda pediátrica especializada.",
+      "Confirmar peso, tamanhos e plano alternativo. Limitar tentativas e confirmar posição e profundidade do tubo com capnografia e exame."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-acute-respiratory-support",
+      "pediatric-procedural-sedation"
+    ],
+    "reference": "https://www.rch.org.au/clinicalguide/guideline_index/Emergency_airway_management/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 2
+  },
+  "arrhythmias-cardiac-arrest": {
+    "es": [
+      "¿Ausencia de pulso o indicación de RCP pediátrica pese a pulso detectable?",
+      "Activar reanimación por edad. En niños considerar bradicardia grave con mala perfusión pese a oxigenación y ventilación eficaces.",
+      "Si existe ritmo con perfusión, valorar inestabilidad y seguir la rama de arritmias por edad. Al nacimiento usar reanimación neonatal."
+    ],
+    "pt": [
+      "Ausência de pulso ou indicação de reanimação pediátrica apesar de pulso detetável?",
+      "Ativar reanimação por idade. Em crianças considerar bradicardia grave com má perfusão apesar de oxigenação e ventilação eficazes.",
+      "Se existir ritmo com perfusão, avaliar instabilidade e seguir a via de arritmias por idade. Ao nascer usar reanimação neonatal."
+    ],
+    "scores": [],
+    "related": [
+      "adult-arrhythmias",
+      "adult-cardiac-arrest",
+      "pediatric-arrhythmias",
+      "pediatric-cardiac-arrest"
+    ],
+    "reference": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 0
+  },
+  "adult-arrhythmias": {
+    "es": [
+      "¿La arritmia con pulso provoca choque, síncope, isquemia o insuficiencia cardíaca grave?",
+      "Pedir apoyo inmediato. En taquiarritmia valorar cardioversión sincronizada y en bradicardia activar el algoritmo específico.",
+      "Registrar ECG de 12 derivaciones, distinguir frecuencia, anchura del QRS y regularidad y corregir causas reversibles."
+    ],
+    "pt": [
+      "A arritmia com pulso provoca choque, síncope, isquemia ou insuficiência cardíaca grave?",
+      "Pedir apoio imediato. Na taquiarritmia ponderar cardioversão sincronizada e na bradicardia ativar o algoritmo específico.",
+      "Registar ECG de 12 derivações, distinguir frequência, largura do QRS e regularidade e corrigir causas reversíveis."
+    ],
+    "scores": [],
+    "related": [
+      "adult-cardiac-arrest"
+    ],
+    "reference": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 1
+  },
+  "undifferentiated-shock": {
+    "es": [
+      "¿Persiste hipoperfusión pese a las medidas iniciales?",
+      "Solicitar apoyo crítico. Buscar hemorragia, obstrucción, fallo cardíaco o vasodilatación mediante exploración y ecografía dirigida. Evitar fluidos repetidos sin valorar respuesta.",
+      "Reevaluar consciencia, relleno capilar, diuresis y lactato. Identificar y tratar la causa aunque mejore la presión."
+    ],
+    "pt": [
+      "Persiste hipoperfusão apesar das medidas iniciais?",
+      "Pedir apoio intensivo. Procurar hemorragia, obstrução, falência cardíaca ou vasodilatação por exame e ecografia dirigida. Evitar fluidos repetidos sem avaliar resposta.",
+      "Reavaliar consciência, preenchimento capilar, diurese e lactato. Identificar e tratar a causa mesmo que a pressão melhore."
+    ],
+    "scores": [
+      "sofa"
+    ],
+    "related": [
+      "sepsis-shock",
+      "cardiogenic-shock",
+      "cardiac-tamponade-pericardial-emergency"
+    ],
+    "reference": "https://www.erc.edu/science-research/guidelines/guidelines-2025/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 0
+  },
+  "electrolytes": {
+    "es": [
+      "¿Hay convulsiones, debilidad grave, arritmia o alteraciones del ECG?",
+      "Monitorizar y activar la corrección urgente específica del ion. Revisar función renal y fármacos simultáneamente.",
+      "Confirmar la muestra y la tendencia. Diferenciar alteraciones de sodio, potasio, calcio y magnesio antes de corregir."
+    ],
+    "pt": [
+      "Há convulsões, fraqueza grave, arritmia ou alterações do ECG?",
+      "Monitorizar e ativar a correção urgente específica do ião. Rever função renal e fármacos em simultâneo.",
+      "Confirmar a amostra e a tendência. Distinguir alterações de sódio, potássio, cálcio e magnésio antes de corrigir."
+    ],
+    "scores": [],
+    "related": [
+      "sodium-emergencies",
+      "potassium-emergencies",
+      "calcium-magnesium-emergencies"
+    ],
+    "reference": "https://guidelines.ukkidney.org/hyperkalaemia/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 0
+  },
+  "potassium-emergencies": {
+    "es": [
+      "¿Hay hiperpotasemia grave o cambios eléctricos compatibles?",
+      "Activar tratamiento urgente monitorizado. Ante toxicidad eléctrica priorizar protección cardíaca, después redistribución y eliminación. Vigilar glucosa y rebote.",
+      "Un ECG normal no excluye gravedad. Confirmar hemólisis, función renal y tendencia. Si el potasio está bajo, revisar magnesio y pérdidas."
+    ],
+    "pt": [
+      "Há hipercaliemia grave ou alterações elétricas compatíveis?",
+      "Ativar tratamento urgente monitorizado. Perante toxicidade elétrica priorizar proteção cardíaca, depois redistribuição e eliminação. Vigiar glicemia e recorrência.",
+      "Um ECG normal não exclui gravidade. Confirmar hemólise, função renal e tendência. Se o potássio estiver baixo, rever magnésio e perdas."
+    ],
+    "scores": [],
+    "related": [
+      "aki-nephrology"
+    ],
+    "reference": "https://www.ukkidney.org/wp-content/uploads/drupal-archive/documents/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20UPDATED%20JULY%202026_0.pdf",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 4
+  },
+  "calcium-magnesium-emergencies": {
+    "es": [
+      "¿Hay tetania, convulsiones, arritmia o QT anormal?",
+      "Monitorizar, medir calcio ionizado y magnesio y activar corrección urgente del déficit o exceso identificado.",
+      "Interpretar calcio con pH y albúmina, comprobar función renal y revisar medicación. Buscar hipomagnesemia si persiste hipocalcemia."
+    ],
+    "pt": [
+      "Há tetania, convulsões, arritmia ou QT anormal?",
+      "Monitorizar, medir cálcio ionizado e magnésio e ativar correção urgente do défice ou excesso identificado.",
+      "Interpretar cálcio com pH e albumina, confirmar função renal e rever medicação. Procurar hipomagnesemia se persistir hipocalcemia."
+    ],
+    "scores": [],
+    "related": [
+      "potassium-emergencies"
+    ],
+    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8117371/",
+    "extra": "https://www.endocrinology.org/media/4277/emergency-guidance_acute-hypercalcaemia-in-adults.pdf",
+    "access": "pending",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 7
+  },
+  "icu-sedation-analgesia-infusions": {
+    "es": [
+      "¿Existe sedación excesiva, hipotensión o bradicardia atribuible a la perfusión?",
+      "Reevaluar vía aérea y perfusión. Revisar interacciones y reducir o interrumpir el agente responsable según la situación.",
+      "Valorar dolor con autoinforme o CPOT/BPS. Documentar objetivo RASS y reevaluar sedación y delirio en cada turno."
+    ],
+    "pt": [
+      "Existe sedação excessiva, hipotensão ou bradicardia atribuível à perfusão?",
+      "Reavaliar via aérea e perfusão. Rever interações e reduzir ou interromper o agente responsável conforme a situação.",
+      "Avaliar dor por autorrelato ou CPOT/BPS. Documentar objetivo RASS e reavaliar sedação e delirium em cada turno."
+    ],
+    "scores": [],
+    "related": [
+      "sedoanalgesia"
+    ],
+    "reference": "https://sccm.org/clinical-resources/guidelines/guidelines/focused-update-padis-guideline",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 11
+  },
+  "empiric-antibiotics": {
+    "es": [
+      "¿Hay choque séptico, meningitis probable u otra infección tiempo-dependiente?",
+      "Tomar muestras si no retrasa el tratamiento e iniciar cobertura urgente según foco y protocolo local.",
+      "Definir foco, alergias, resistencias previas, función renal y riesgo de multirresistencia. Revisar cultivos para retirar o estrechar cobertura."
+    ],
+    "pt": [
+      "Há choque séptico, meningite provável ou outra infeção tempo-dependente?",
+      "Colher amostras se não atrasar o tratamento e iniciar cobertura urgente segundo foco e protocolo local.",
+      "Definir foco, alergias, resistências prévias, função renal e risco de multirresistência. Rever culturas para suspender ou reduzir o espectro."
+    ],
+    "scores": [],
+    "related": [
+      "sepsis-shock",
+      "cns-infection"
+    ],
+    "reference": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 1
+  },
+  "toxicology": {
+    "es": [
+      "¿Hay depresión respiratoria, convulsiones, arritmia o compromiso circulatorio?",
+      "Estabilizar vía aérea y circulación, medir glucemia y temperatura, monitorizar ECG y consultar toxicología para antídoto específico.",
+      "Precisar sustancia, formulación, dosis, hora y coingestas. Valorar toxicidad diferida antes del alta y evitar descontaminación indiscriminada."
+    ],
+    "pt": [
+      "Há depressão respiratória, convulsões, arritmia ou compromisso circulatório?",
+      "Estabilizar via aérea e circulação, medir glicemia e temperatura, monitorizar ECG e consultar toxicologia para antídoto específico.",
+      "Identificar substância, formulação, dose, hora e coingestões. Avaliar toxicidade tardia antes da alta e evitar descontaminação indiscriminada."
+    ],
+    "scores": [
+      "glasgow-coma"
+    ],
+    "related": [
+      "acid-base-emergencies"
+    ],
+    "reference": "https://doi.org/10.1161/CIR.0000000000001380",
+    "extra": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation",
+    "access": "pending",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 19
+  },
+  "pediatric-emergencies": {
+    "es": [
+      "¿Aspecto, respiración o circulación cutánea anormales?",
+      "Pedir ayuda pediátrica e iniciar evaluación ABCDE con intervención inmediata sobre amenazas vitales.",
+      "Registrar constantes por edad, peso en kg y glucemia según clínica. Repetir la evaluación tras cada intervención."
+    ],
+    "pt": [
+      "Aspeto, respiração ou circulação cutânea anormais?",
+      "Pedir ajuda pediátrica e iniciar avaliação ABCDE com intervenção imediata nas ameaças vitais.",
+      "Registar sinais vitais por idade, peso em kg e glicemia conforme a clínica. Repetir a avaliação após cada intervenção."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-acute-respiratory-support",
+      "pediatric-shock",
+      "pediatric-cardiac-arrest"
+    ],
+    "reference": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 0
+  },
+  "pediatric-procedural-sedation": {
+    "es": [
+      "¿Falta personal de rescate, monitorización o capacidad para manejar la vía aérea?",
+      "No iniciar sedación hasta disponer del equipo y competencias necesarios. Valorar alternativas analgésicas.",
+      "Definir profundidad mínima, comprobar riesgo de aspiración y monitorizar hasta recuperar el estado basal."
+    ],
+    "pt": [
+      "Faltam profissionais de resgate, monitorização ou capacidade para assegurar a via aérea?",
+      "Não iniciar sedação até dispor de equipamento e competências. Avaliar alternativas analgésicas.",
+      "Definir profundidade mínima, verificar risco de aspiração e monitorizar até recuperar o estado basal."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-airway-rsi"
+    ],
+    "reference": "https://www.rch.org.au/clinicalguide/guideline_index/Procedural_sedation/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 5
+  },
+  "pediatric-acute-respiratory-support": {
+    "es": [
+      "¿Hay apnea, agotamiento o ventilación ineficaz?",
+      "Ventilar con bolsa y mascarilla, pedir apoyo avanzado y preparar vía aérea definitiva.",
+      "Ajustar oxígeno y soporte según esfuerzo y saturación. Reevaluar consciencia, intercambio gaseoso y respuesta precoz."
+    ],
+    "pt": [
+      "Há apneia, exaustão ou ventilação ineficaz?",
+      "Ventilar com insuflador manual e máscara, pedir apoio avançado e preparar via aérea definitiva.",
+      "Ajustar oxigénio e suporte conforme esforço e saturação. Reavaliar consciência, trocas gasosas e resposta precoce."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-airway-rsi",
+      "pediatric-acute-asthma",
+      "bronchiolitis",
+      "croup"
+    ],
+    "reference": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 3
+  },
+  "pediatric-cns-infection": {
+    "es": [
+      "¿Hay inestabilidad o contraindicación para punción lumbar?",
+      "Estabilizar y tratar la infección sospechada sin esperar punción ni imagen. Obtener hemocultivos si no retrasa el tratamiento.",
+      "Obtener líquido cefalorraquídeo si es seguro y no retrasa antimicrobianos. Valorar encefalitis y seguir el circuito neonatal cuando corresponda."
+    ],
+    "pt": [
+      "Há instabilidade ou contraindicação para punção lombar?",
+      "Estabilizar e tratar a infeção suspeita sem aguardar punção ou imagem. Colher hemoculturas se não atrasar o tratamento.",
+      "Colher líquido cefalorraquidiano se seguro e sem atrasar antimicrobianos. Avaliar encefalite e seguir a via neonatal quando aplicável."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-sepsis",
+      "pediatric-status-epilepticus"
+    ],
+    "reference": "https://www.who.int/publications/i/item/9789240108042",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 6
+  },
+  "pediatric-dka": {
+    "es": [
+      "¿Aparecen cefalea progresiva, bradicardia o deterioro neurológico en cetoacidosis?",
+      "Activar tratamiento pediátrico urgente de posible lesión cerebral y cuidados intensivos sin esperar la TC.",
+      "Aplicar el protocolo pediátrico de fluidos, potasio e insulina. Vigilar glucemia, cetonas, sodio y consciencia. No usar la pauta adulta."
+    ],
+    "pt": [
+      "Surgem cefaleia progressiva, bradicardia ou deterioração neurológica na cetoacidose?",
+      "Ativar tratamento pediátrico urgente de possível lesão cerebral e cuidados intensivos sem aguardar TC.",
+      "Aplicar o protocolo pediátrico de fluidos, potássio e insulina. Vigiar glicemia, cetonas, sódio e consciência. Não usar o esquema de adultos."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-electrolyte-emergencies"
+    ],
+    "reference": "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 11
+  },
+  "pediatric-sepsis": {
+    "es": [
+      "¿Hay mala perfusión o disfunción orgánica con sospecha infecciosa?",
+      "Activar sepsis pediátrica sin esperar hipotensión. Administrar antimicrobianos urgentes y reevaluar sobrecarga tras cada aporte de fluidos.",
+      "Buscar foco y factores de riesgo. Repetir constantes por edad, perfusión y estado mental ante cualquier cambio."
+    ],
+    "pt": [
+      "Há má perfusão ou disfunção orgânica com suspeita de infeção?",
+      "Ativar a via de sépsis pediátrica sem esperar hipotensão. Administrar antimicrobianos urgentes e reavaliar sobrecarga após cada aporte de fluidos.",
+      "Procurar foco e fatores de risco. Repetir sinais vitais por idade, perfusão e estado mental perante alterações."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-shock",
+      "pediatric-iv-fluid-therapy"
+    ],
+    "reference": "https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-the-management-of-sepsis-and-septic-shock-in",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 5
+  },
+  "pediatric-hematology-oncology-emergencies": {
+    "es": [
+      "¿Fiebre tras quimioterapia o sospecha de neutropenia febril?",
+      "Activar circuito oncológico, tomar cultivos e iniciar antibiótico urgente sin esperar el recuento si hay alta sospecha.",
+      "Buscar sangrado, lisis tumoral, hiperleucocitosis o compresión mediastínica. Consultar hematología pediátrica."
+    ],
+    "pt": [
+      "Febre após quimioterapia ou suspeita de neutropenia febril?",
+      "Ativar a via oncológica, colher culturas e iniciar antibiótico urgente sem aguardar a contagem se a suspeita for elevada.",
+      "Procurar hemorragia, lise tumoral, hiperleucocitose ou compressão mediastínica. Consultar hematologia pediátrica."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-sepsis",
+      "pediatric-blood-transfusion-major-hemorrhage"
+    ],
+    "reference": "https://www.rch.org.au/clinicalguide/guideline_index/Fever_and_suspected_or_confirmed_neutropenia/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 8
+  },
+  "pediatric-drowning-hypothermia": {
+    "es": [
+      "¿Respiración ausente o ineficaz tras inmersión?",
+      "Priorizar ventilación y reanimación pediátrica según signos vitales. Medir temperatura central y activar ayuda especializada.",
+      "Vigilar hipoxemia y deterioro tardío, retirar ropa mojada y adaptar recalentamiento a la gravedad."
+    ],
+    "pt": [
+      "Respiração ausente ou ineficaz após submersão?",
+      "Priorizar ventilação e reanimação pediátrica conforme sinais vitais. Medir temperatura central e ativar ajuda especializada.",
+      "Vigiar hipoxemia e deterioração tardia, retirar roupa molhada e adaptar reaquecimento à gravidade."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-cardiac-arrest",
+      "pediatric-acute-respiratory-support"
+    ],
+    "reference": "https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 2
+  },
+  "pediatric-foreign-body-emergencies": {
+    "es": [
+      "¿Hay atragantamiento con tos ineficaz?",
+      "Aplicar el algoritmo de obstrucción por edad. Evitar barridos digitales a ciegas.",
+      "Distinguir aspiración de ingestión. Pilas de botón, varios imanes o síntomas esofágicos requieren valoración urgente. Una radiografía normal no excluye aspiración."
+    ],
+    "pt": [
+      "Há engasgamento com tosse ineficaz?",
+      "Aplicar o algoritmo de obstrução por idade. Evitar varrimento digital às cegas.",
+      "Distinguir aspiração de ingestão. Pilhas botão, vários ímanes ou sintomas esofágicos exigem avaliação urgente. Radiografia normal não exclui aspiração."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-airway-rsi"
+    ],
+    "reference": "https://www.rch.org.au/clinicalguide/guideline_index/Foreign_body_ingestion/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 2
+  },
+  "pediatric-hypertensive-emergency": {
+    "es": [
+      "¿Hipertensión confirmada con lesión aguda cerebral, renal o cardíaca?",
+      "Activar UCI pediátrica para reducción controlada y monitorizada. Evitar normalización brusca.",
+      "Repetir manualmente con manguito adecuado, comparar con referencias pediátricas y buscar causa secundaria."
+    ],
+    "pt": [
+      "Hipertensão confirmada com lesão cerebral, renal ou cardíaca aguda?",
+      "Ativar cuidados intensivos pediátricos para redução controlada e monitorizada. Evitar normalização brusca.",
+      "Repetir manualmente com braçadeira adequada, comparar com referências pediátricas e procurar causa secundária."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-shock"
+    ],
+    "reference": "https://www.pch.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/MedicationMonographs/Labetalol.pdf",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 8
+  },
+  "pediatric-major-trauma": {
+    "es": [
+      "¿Hemorragia importante o compromiso respiratorio tras traumatismo?",
+      "Activar trauma pediátrico, controlar hemorragia y asegurar oxigenación con protección cervical según mecanismo.",
+      "Completar exploración secundaria, prevenir hipotermia y buscar lesiones ocultas y posibles signos de maltrato."
+    ],
+    "pt": [
+      "Hemorragia importante ou compromisso respiratório após trauma?",
+      "Ativar trauma pediátrico, controlar hemorragia e assegurar oxigenação com proteção cervical conforme mecanismo.",
+      "Completar exame secundário, prevenir hipotermia e procurar lesões ocultas e possíveis sinais de maus-tratos."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-head-injury",
+      "pediatric-blood-transfusion-major-hemorrhage"
+    ],
+    "reference": "https://www.rch.org.au/clinicalguide/guideline_index/Major_paediatric_trauma_the_primary_survey/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 2
+  },
+  "pediatric-head-injury": {
+    "es": [
+      "¿Deterioro neurológico, focalidad o signos de fractura craneal?",
+      "Estabilizar, evitar hipoxia e hipotensión y solicitar imagen y valoración neuroquirúrgica urgentes según hallazgos.",
+      "Aplicar criterios pediátricos por edad y mecanismo para TC u observación. Reevaluar antes del alta y explicar signos de retorno."
+    ],
+    "pt": [
+      "Deterioração neurológica, défice focal ou sinais de fratura craniana?",
+      "Estabilizar, evitar hipóxia e hipotensão e pedir imagem e avaliação neurocirúrgica urgentes conforme achados.",
+      "Aplicar critérios pediátricos por idade e mecanismo para TC ou observação. Reavaliar antes da alta e explicar sinais de alarme."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-major-trauma"
+    ],
+    "reference": "https://www.rch.org.au/clinicalguide/guideline_index/Head_injury/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 2
+  },
+  "pediatric-adrenal-crisis": {
+    "es": [
+      "¿Insuficiencia suprarrenal posible con vómitos, hipoglucemia o choque?",
+      "Activar hidrocortisona de emergencia pediátrica y corregir perfusión y glucosa sin esperar cortisol.",
+      "Verificar tratamiento crónico, tolerancia oral y plan de estrés. Consultar endocrinología pediátrica."
+    ],
+    "pt": [
+      "Possível insuficiência suprarrenal com vómitos, hipoglicemia ou choque?",
+      "Ativar hidrocortisona de emergência pediátrica e corrigir perfusão e glicemia sem aguardar cortisol.",
+      "Verificar tratamento crónico, tolerância oral e plano de stress. Consultar endocrinologia pediátrica."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-shock"
+    ],
+    "reference": "https://www.rch.org.au/clinicalguide/guideline_index/Adrenal_crisis_and_acute_adrenal_insufficiency/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 5
+  },
+  "pediatric-burns": {
+    "es": [
+      "¿Quemadura profunda, extensa, eléctrica, química o con posible inhalación?",
+      "Activar equipo de quemados y evaluar precozmente vía aérea y perfusión. Evitar hipotermia.",
+      "Calcular extensión con Lund-Browder por edad, tratar dolor y revisar localización, mecanismo y protección del menor."
+    ],
+    "pt": [
+      "Queimadura profunda, extensa, elétrica, química ou com possível inalação?",
+      "Ativar equipa de queimados e avaliar precocemente via aérea e perfusão. Evitar hipotermia.",
+      "Calcular extensão com Lund-Browder por idade, tratar dor e rever localização, mecanismo e proteção da criança."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-major-trauma"
+    ],
+    "reference": "https://www.rch.org.au/clinicalguide/guideline_index/Burns/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 4
+  },
+  "pediatric-toxicology": {
+    "es": [
+      "¿Producto de alto riesgo, dosis desconocida o ingesta intencional?",
+      "Consultar toxicología urgente, estabilizar y monitorizar según agente. Asegurar protección y evaluación psicosocial si procede.",
+      "Verificar envase, hora, cantidad máxima posible y peso. Confirmar periodo de observación con toxicología."
+    ],
+    "pt": [
+      "Produto de alto risco, dose desconhecida ou ingestão intencional?",
+      "Consultar toxicologia urgente, estabilizar e monitorizar conforme agente. Assegurar proteção e avaliação psicossocial quando indicado.",
+      "Verificar embalagem, hora, quantidade máxima possível e peso. Confirmar período de observação com toxicologia."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-status-epilepticus"
+    ],
+    "reference": "https://www.rch.org.au/clinicalguide/guideline_index/Poisoning_-_Acute_Guidelines_For_Initial_Management/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 5
+  },
+  "pediatric-acute-asthma": {
+    "es": [
+      "¿Tórax silencioso, agotamiento, hipoxemia grave o alteración de consciencia?",
+      "Activar cuidados intensivos pediátricos y tratamiento inmediato de crisis grave. Preparar soporte ventilatorio.",
+      "Administrar broncodilatador inhalado según gravedad, valorar corticoide precoz y reevaluar trabajo respiratorio y entrada de aire."
+    ],
+    "pt": [
+      "Tórax silencioso, exaustão, hipoxemia grave ou alteração da consciência?",
+      "Ativar cuidados intensivos pediátricos e tratamento imediato da crise grave. Preparar suporte ventilatório.",
+      "Administrar broncodilatador inalado conforme gravidade, ponderar corticoide precoce e reavaliar esforço respiratório e entrada de ar."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-acute-respiratory-support"
+    ],
+    "reference": "https://ginasthma.org/2026-gina-strategy-report/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 7
+  },
+  "pediatric-emergency-medications": {
+    "es": [
+      "¿Faltan peso fiable, indicación, vía o concentración?",
+      "Detener el cálculo y verificar datos, presentación y unidad de dosis. En reanimación usar el método de estimación autorizado.",
+      "Comprobar dosis por kg, máximo por toma y acumulado. Verificar de forma independiente el volumen final."
+    ],
+    "pt": [
+      "Faltam peso fiável, indicação, via ou concentração?",
+      "Interromper o cálculo e verificar dados, apresentação e unidade de dose. Em reanimação usar o método de estimativa autorizado.",
+      "Confirmar dose por kg, máximo por toma e acumulado. Verificar de forma independente o volume final."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-iv-fluid-therapy",
+      "pediatric-electrolyte-emergencies"
+    ],
+    "reference": "https://www.erc.edu/science-research/guidelines/guidelines-2025/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 6
+  },
+  "pediatric-outpatient-medications": {
+    "es": [
+      "¿Hay signos de alarma, intolerancia oral o dudas sobre la seguridad del alta?",
+      "Reevaluar al niño antes de generar una pauta domiciliaria.",
+      "Verificar edad, peso, alergias, medicación y presentación. Explicar tomas, duración, límites y motivos de regreso al cuidador."
+    ],
+    "pt": [
+      "Há sinais de alarme, intolerância oral ou dúvidas sobre a segurança da alta?",
+      "Reavaliar a criança antes de gerar um plano domiciliário.",
+      "Confirmar idade, peso, alergias, medicação e apresentação. Explicar tomas, duração, limites e motivos de regresso ao cuidador."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-emergency-medications"
+    ],
+    "reference": "https://www.rch.org.au/clinicalguide/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 0
+  },
+  "pediatric-iv-fluid-therapy": {
+    "es": [
+      "¿El objetivo es reanimar por hipoperfusión?",
+      "Elegir fluido según causa y reevaluar perfusión y sobrecarga tras cada intervención. Separar hemorragia y cetoacidosis.",
+      "Distinguir mantenimiento, déficit y pérdidas activas. Controlar balance, peso, sodio y glucosa."
+    ],
+    "pt": [
+      "O objetivo é reanimar por hipoperfusão?",
+      "Escolher fluido conforme causa e reavaliar perfusão e sobrecarga após cada intervenção. Distinguir hemorragia e cetoacidose.",
+      "Distinguir manutenção, défice e perdas ativas. Controlar balanço, peso, sódio e glicemia."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-dehydration-shock",
+      "pediatric-shock"
+    ],
+    "reference": "https://www.nice.org.uk/guidance/ng29/chapter/recommendations",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 15
+  },
+  "pediatric-electrolyte-emergencies": {
+    "es": [
+      "¿Convulsiones, alteración del ECG o hipoglucemia sintomática?",
+      "Medir glucosa de inmediato y activar tratamiento pediátrico específico del trastorno. Monitorizar durante la corrección.",
+      "Confirmar muestra, unidades, peso y función renal. Planificar controles seriados de electrolitos y balance."
+    ],
+    "pt": [
+      "Convulsões, alterações do ECG ou hipoglicemia sintomática?",
+      "Medir glicemia de imediato e ativar tratamento pediátrico específico da alteração. Monitorizar durante a correção.",
+      "Confirmar amostra, unidades, peso e função renal. Planear controlos seriados de eletrólitos e balanço."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-dka"
+    ],
+    "reference": "https://www.rch.org.au/clinicalguide/guideline_index/Hyperkalaemia/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 9
+  },
+  "pediatric-blood-transfusion-major-hemorrhage": {
+    "es": [
+      "¿Hemorragia activa con choque o necesidad transfusional creciente?",
+      "Activar protocolo pediátrico de hemorragia masiva y control del foco. Vigilar temperatura, calcio y coagulación.",
+      "Confirmar indicación, compatibilidad y volumen por peso. Vigilar reacciones y reevaluar antes de repetir."
+    ],
+    "pt": [
+      "Hemorragia ativa com choque ou necessidade transfusional crescente?",
+      "Ativar protocolo pediátrico de hemorragia maciça e controlo do foco. Vigiar temperatura, cálcio e coagulação.",
+      "Confirmar indicação, compatibilidade e volume por peso. Vigiar reações e reavaliar antes de repetir."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-major-trauma"
+    ],
+    "reference": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 6
+  },
+  "febrile-infant-0-90-days": {
+    "es": [
+      "¿Lactante de hasta 90 días con fiebre y mal estado general?",
+      "Activar sepsis pediátrica, estabilizar y tratar sin esperar a completar el estudio.",
+      "Aunque tenga buen aspecto, estratificar por edad en días, antecedentes, orina y marcadores inflamatorios. Verificar seguimiento antes del alta."
+    ],
+    "pt": [
+      "Lactente até 90 dias com febre e mau estado geral?",
+      "Ativar a via de sépsis pediátrica, estabilizar e tratar sem esperar pelo estudo completo.",
+      "Mesmo com bom aspeto, estratificar por idade em dias, antecedentes, urina e marcadores inflamatórios. Confirmar seguimento antes da alta."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-sepsis",
+      "pediatric-cns-infection"
+    ],
+    "reference": "https://cps.ca/en/documents/position/management-of-well-appearing-febrile-young-infants-aged-90-days",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 4
+  },
+  "bronchiolitis": {
+    "es": [
+      "¿Apneas, agotamiento, hipoxemia persistente o ingesta insuficiente?",
+      "Valorar ingreso, oxígeno, hidratación y necesidad de soporte respiratorio avanzado.",
+      "Si la bronquiolitis es típica, priorizar soporte y vigilancia. Evitar pruebas y broncodilatadores sistemáticos."
+    ],
+    "pt": [
+      "Apneias, exaustão, hipoxemia persistente ou ingestão insuficiente?",
+      "Ponderar internamento, oxigénio, hidratação e necessidade de suporte respiratório avançado.",
+      "Na bronquiolite típica, priorizar suporte e vigilância. Evitar exames e broncodilatadores por rotina."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-acute-respiratory-support"
+    ],
+    "reference": "https://www.nice.org.uk/guidance/ng9/chapter/1-recommendations",
+    "extra": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+    "access": "pending",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 1
+  },
+  "croup": {
+    "es": [
+      "¿Estridor en reposo con dificultad marcada o agotamiento?",
+      "Minimizar agitación, pedir ayuda de vía aérea y tratar el crup grave con adrenalina nebulizada y corticoide según protocolo.",
+      "Valorar gravedad y corticoide. Si hay babeo, aspecto tóxico o inicio brusco, buscar otra causa de obstrucción."
+    ],
+    "pt": [
+      "Estridor em repouso com dificuldade marcada ou exaustão?",
+      "Minimizar agitação, pedir apoio de via aérea e tratar crupe grave com adrenalina nebulizada e corticoide segundo protocolo.",
+      "Avaliar gravidade e corticoide. Se houver sialorreia, aspeto tóxico ou início súbito, procurar outra causa de obstrução."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-foreign-body-emergencies"
+    ],
+    "reference": "https://www.rch.org.au/clinicalguide/guideline_index/Croup_Laryngotracheobronchitis/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 3
+  },
+  "pediatric-dehydration-shock": {
+    "es": [
+      "¿Hay deterioro de consciencia, pulsos débiles o perfusión deficiente?",
+      "Activar tratamiento del choque y reevaluar respuesta y sobrecarga antes de repetir líquidos.",
+      "Si tolera la vía digestiva, valorar rehidratación oral o por sonda y contabilizar pérdidas y diuresis."
+    ],
+    "pt": [
+      "Há alteração da consciência, pulsos fracos ou perfusão deficiente?",
+      "Ativar tratamento do choque e reavaliar resposta e sobrecarga antes de repetir fluidos.",
+      "Se tolerar a via digestiva, ponderar reidratação oral ou por sonda e contabilizar perdas e diurese."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-iv-fluid-therapy",
+      "pediatric-shock"
+    ],
+    "reference": "https://www.nice.org.uk/guidance/ng254/chapter/Antibiotic-therapy-intravenous-fluid-and-oxygen",
+    "extra": "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
+    "access": "pending",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 2
+  },
+  "pediatric-shock": {
+    "es": [
+      "¿Hay hepatomegalia, congestión o sospecha de fallo de bomba?",
+      "Solicitar apoyo intensivo, valorar ecografía y evitar bolos repetidos sin reevaluación.",
+      "Buscar pérdida de volumen, hemorragia, sepsis u obstrucción. Reevaluar respuesta por pulsos, consciencia y relleno capilar."
+    ],
+    "pt": [
+      "Há hepatomegalia, congestão ou suspeita de falência cardíaca?",
+      "Pedir apoio intensivo, ponderar ecografia e evitar bólus repetidos sem reavaliação.",
+      "Procurar perda de volume, hemorragia, sépsis ou obstrução. Reavaliar resposta por pulsos, consciência e preenchimento capilar."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-sepsis",
+      "pediatric-blood-transfusion-major-hemorrhage"
+    ],
+    "reference": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 1
+  },
+  "pediatric-arrhythmias": {
+    "es": [
+      "¿Ausencia de pulso o bradicardia grave con hipoperfusión pese a ventilación eficaz?",
+      "Activar reanimación pediátrica y corregir causas reversibles.",
+      "Si hay pulso, diferenciar taquicardia sinusal de arritmia. Ante taquiarritmia inestable valorar cardioversión sincronizada."
+    ],
+    "pt": [
+      "Ausência de pulso ou bradicardia grave com hipoperfusão apesar de ventilação eficaz?",
+      "Ativar reanimação pediátrica e corrigir causas reversíveis.",
+      "Se houver pulso, distinguir taquicardia sinusal de arritmia. Perante taquiarritmia instável ponderar cardioversão sincronizada."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-cardiac-arrest"
+    ],
+    "reference": "https://www.resus.org.uk/sites/default/files/2026-02/RCUK%20Paediatric%20emergency%20algorithms%20and%20resources%20Feb%2026%20V6.pdf",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 2
+  },
+  "pediatric-cardiac-arrest": {
+    "es": [
+      "¿El ritmo durante la RCP pediátrica es desfibrilable?",
+      "Desfibrilar según peso y protocolo pediátrico. Reanudar compresiones de inmediato, asegurar ventilación y reevaluar por ciclos.",
+      "Continuar RCP con ventilación, administrar adrenalina precoz según protocolo y buscar causas reversibles. Tras recuperar circulación, iniciar cuidados posparada."
+    ],
+    "pt": [
+      "O ritmo durante a reanimação pediátrica é desfibrilhável?",
+      "Desfibrilhar segundo peso e protocolo pediátrico. Retomar compressões de imediato, assegurar ventilação e reavaliar por ciclos.",
+      "Continuar reanimação com ventilação, administrar adrenalina precoce segundo protocolo e procurar causas reversíveis. Após recuperar circulação, iniciar cuidados pós-paragem."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-arrhythmias"
+    ],
+    "reference": "https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 2
+  },
+  "pediatric-status-epilepticus": {
+    "es": [
+      "¿Convulsión de 5 min o más o crisis repetidas sin recuperación?",
+      "Activar estado epiléptico pediátrico. Proteger vía aérea, medir glucemia y contabilizar benzodiacepinas previas antes de escalar tratamiento.",
+      "Registrar duración y recuperación. Buscar fiebre, traumatismo o tóxicos y descartar actividad persistente si no despierta."
+    ],
+    "pt": [
+      "Convulsão de 5 min ou mais ou crises repetidas sem recuperação?",
+      "Ativar a via de estado de mal epilético pediátrico. Proteger via aérea, medir glicemia e contar benzodiazepinas prévias antes de intensificar tratamento.",
+      "Registar duração e recuperação. Procurar febre, trauma ou tóxicos e excluir atividade persistente se não despertar."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-cns-infection"
+    ],
+    "reference": "https://www2.healthservice.hse.ie/files/584/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 8
+  },
+  "trauma-major-hemorrhage": {
+    "es": [
+      "¿Hemorragia traumática activa o choque hemorrágico probable?",
+      "Activar protocolo de hemorragia masiva y control inmediato del sangrado. Prevenir hipotermia y vigilar calcio y coagulación.",
+      "Buscar sangrado oculto en tórax, abdomen, pelvis y extremidades. Repetir exploración, perfusión y analítica."
+    ],
+    "pt": [
+      "Hemorragia traumática ativa ou choque hemorrágico provável?",
+      "Ativar protocolo de hemorragia maciça e controlo imediato da hemorragia. Prevenir hipotermia e vigiar cálcio e coagulação.",
+      "Procurar hemorragia oculta no tórax, abdómen, pelve e membros. Repetir exame, perfusão e análises."
+    ],
+    "scores": [
+      "glasgow-coma"
+    ],
+    "related": [
+      "traumatic-intracranial-mass-effect",
+      "anticoagulation-reversal"
+    ],
+    "reference": "https://link.springer.com/article/10.1186/s13054-023-04327-7",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 3
+  },
+  "major-burns": {
+    "es": [
+      "¿Quemadura extensa, profunda, circunferencial o en zona crítica?",
+      "Contactar unidad de quemados. Valorar vía aérea, perfusión distal y necesidad de reanimación por superficie quemada.",
+      "Detener la exposición, retirar objetos constrictivos, enfriar sin inducir hipotermia y revisar analgesia, tétanos y curas."
+    ],
+    "pt": [
+      "Queimadura extensa, profunda, circunferencial ou em zona crítica?",
+      "Contactar unidade de queimados. Avaliar via aérea, perfusão distal e necessidade de reanimação pela superfície queimada.",
+      "Interromper a exposição, retirar objetos constritivos, arrefecer sem causar hipotermia e rever analgesia, tétano e pensos."
+    ],
+    "scores": [],
+    "related": [
+      "smoke-inhalation-toxic-injury"
+    ],
+    "reference": "https://pubmed.ncbi.nlm.nih.gov/38051821/",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 3
+  },
+  "smoke-inhalation-toxic-injury": {
+    "es": [
+      "¿Humo en espacio cerrado, alteración neurológica o signos de edema de vía aérea?",
+      "Administrar oxígeno de alta concentración ante posible CO, valorar vía aérea precoz y solicitar cooximetría. Considerar cianuro si hay choque o acidosis grave.",
+      "Revisar exposición y vigilar lesión respiratoria diferida. La pulsioximetría normal no excluye intoxicación por CO."
+    ],
+    "pt": [
+      "Fumo em espaço fechado, alteração neurológica ou sinais de edema da via aérea?",
+      "Administrar oxigénio em alta concentração se houver suspeita de CO, avaliar cedo a via aérea e pedir co-oximetria. Considerar cianeto em choque ou acidose grave.",
+      "Rever exposição e vigiar lesão respiratória tardia. A oximetria normal não exclui intoxicação por CO."
+    ],
+    "scores": [],
+    "related": [
+      "airway-rsi"
+    ],
+    "reference": "https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/index.html",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 3
+  },
+  "obstetric-emergencies": {
+    "es": [
+      "¿Hemorragia, convulsión, hipertensión grave o inestabilidad materna?",
+      "Activar obstetricia y reanimación. Priorizar estabilización materna y diferenciar hemorragia, eclampsia, sepsis y embolia.",
+      "Determinar edad gestacional o días posparto, constantes, dolor y pérdidas. Valorar bienestar fetal según viabilidad."
+    ],
+    "pt": [
+      "Hemorragia, convulsão, hipertensão grave ou instabilidade materna?",
+      "Ativar obstetrícia e reanimação. Priorizar estabilização materna e distinguir hemorragia, eclâmpsia, sépsis e embolia.",
+      "Determinar idade gestacional ou dias após o parto, sinais vitais, dor e perdas. Avaliar bem-estar fetal conforme viabilidade."
+    ],
+    "scores": [],
+    "related": [
+      "hypertensive-emergencies"
+    ],
+    "reference": "https://www.acog.org/community/districts-and-sections/district-ii/programs-and-resources/safe-motherhood-initiative/severe-hypertension",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 4
+  },
+  "hypertensive-emergencies": {
+    "es": [
+      "¿La presión elevada se acompaña de lesión aguda de órgano diana?",
+      "Identificar el órgano afectado y aplicar su objetivo y velocidad de reducción con monitorización. Aorta, ictus y embarazo tienen circuitos propios.",
+      "Confirmar técnica, repetir medición y revisar síntomas, dolor y adherencia. Evitar el descenso IV brusco por una cifra aislada."
+    ],
+    "pt": [
+      "A pressão elevada acompanha-se de lesão aguda de órgão-alvo?",
+      "Identificar o órgão afetado e aplicar o respetivo objetivo e ritmo de redução com monitorização. Aorta, AVC e gravidez têm vias próprias.",
+      "Confirmar técnica, repetir medição e rever sintomas, dor e adesão. Evitar descida IV brusca por um valor isolado."
+    ],
+    "scores": [],
+    "related": [
+      "iv-antihypertensive-selection",
+      "acute-ischemic-stroke",
+      "acute-aortic-syndrome"
+    ],
+    "reference": "https://doi.org/10.1161/CIR.0000000000001356",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 0
+  },
+  "iv-antihypertensive-selection": {
+    "es": [
+      "¿Se han definido la lesión aguda y el objetivo de presión arterial?",
+      "Elegir un agente titulable según frecuencia cardíaca, función ventricular, embarazo y contraindicaciones. Monitorizar respuesta y perfusión.",
+      "Definir el síndrome antes de seleccionar perfusión. No extrapolar objetivos de disección aórtica a ictus o preeclampsia."
+    ],
+    "pt": [
+      "Estão definidas a lesão aguda e a pressão arterial alvo?",
+      "Escolher um agente titulável conforme frequência cardíaca, função ventricular, gravidez e contraindicações. Monitorizar resposta e perfusão.",
+      "Definir a síndrome antes de escolher a perfusão. Não extrapolar objetivos de dissecção aórtica para AVC ou pré-eclâmpsia."
+    ],
+    "scores": [],
+    "related": [
+      "hypertensive-emergencies"
+    ],
+    "reference": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 3
+  },
+  "acute-respiratory-failure": {
+    "es": [
+      "¿Hay agotamiento, apnea, choque o incapacidad para proteger la vía aérea?",
+      "Solicitar soporte avanzado inmediato y preparar ventilación invasiva. No prolongar un soporte no invasivo ineficaz.",
+      "Distinguir hipoxemia de hipercapnia con gasometría y exploración. Elegir soporte según causa y reevaluar precozmente."
+    ],
+    "pt": [
+      "Há exaustão, apneia, choque ou incapacidade de proteger a via aérea?",
+      "Pedir suporte avançado imediato e preparar ventilação invasiva. Não prolongar suporte não invasivo ineficaz.",
+      "Distinguir hipoxemia de hipercapnia por gasometria e exame. Escolher suporte conforme causa e reavaliar cedo."
+    ],
+    "scores": [
+      "news2"
+    ],
+    "related": [
+      "oxygen-therapy-emergency",
+      "high-flow-nasal-oxygen",
+      "noninvasive-ventilation"
+    ],
+    "reference": "https://doi.org/10.1093/ajrccm/aamag302",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 0
+  },
+  "acute-severe-asthma": {
+    "es": [
+      "¿Silencio auscultatorio, agotamiento, confusión o CO₂ en ascenso?",
+      "Activar cuidados intensivos, tratamiento broncodilatador urgente, oxígeno según objetivo y corticoide sistémico. Preparar soporte ventilatorio.",
+      "Tratar mientras se valora gravedad. Medir flujo espiratorio si es posible y reevaluar síntomas y respuesta al broncodilatador."
+    ],
+    "pt": [
+      "Silêncio auscultatório, exaustão, confusão ou CO₂ em subida?",
+      "Ativar cuidados intensivos, tratamento broncodilatador urgente, oxigénio conforme objetivo e corticoide sistémico. Preparar suporte ventilatório.",
+      "Tratar enquanto se avalia a gravidade. Medir débito expiratório se possível e reavaliar sintomas e resposta ao broncodilatador."
+    ],
+    "scores": [],
+    "related": [
+      "acute-respiratory-failure",
+      "tension-pneumothorax"
+    ],
+    "reference": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 4
+  },
+  "copd-exacerbation": {
+    "es": [
+      "¿Persiste acidosis respiratoria hipercápnica tras tratamiento inicial de la EPOC?",
+      "Valorar ventilación no invasiva si protege la vía aérea y no hay contraindicaciones. Definir criterios de intubación y repetir gasometría.",
+      "Ajustar oxígeno, broncodilatadores y corticoide. Buscar neumonía, embolia, neumotórax o insuficiencia cardíaca."
+    ],
+    "pt": [
+      "Persiste acidose respiratória hipercápnica após tratamento inicial da DPOC?",
+      "Ponderar ventilação não invasiva se proteger a via aérea e não houver contraindicações. Definir critérios de intubação e repetir gasometria.",
+      "Ajustar oxigénio, broncodilatadores e corticoide. Procurar pneumonia, embolia, pneumotórax ou insuficiência cardíaca."
+    ],
+    "scores": [],
+    "related": [
+      "oxygen-therapy-emergency",
+      "noninvasive-ventilation"
+    ],
+    "reference": "https://goldcopd.org/wp-content/uploads/2026/01/GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 4
+  },
+  "life-threatening-hemoptysis": {
+    "es": [
+      "¿La hemoptisis compromete vía aérea, intercambio gaseoso o circulación?",
+      "Activar anestesia, neumología y radiología intervencionista. Proteger el pulmón sano y colocar el lado sangrante hacia abajo si se conoce.",
+      "Confirmar origen respiratorio, revisar anticoagulación y localizar el foco por imagen según estabilidad. Vigilar recurrencia."
+    ],
+    "pt": [
+      "A hemoptise compromete via aérea, trocas gasosas ou circulação?",
+      "Ativar anestesia, pneumologia e radiologia de intervenção. Proteger o pulmão saudável e colocar o lado hemorrágico para baixo se conhecido.",
+      "Confirmar origem respiratória, rever anticoagulação e localizar o foco por imagem conforme estabilidade. Vigiar recorrência."
+    ],
+    "scores": [],
+    "related": [
+      "airway-rsi"
+    ],
+    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10289864/",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 1
+  },
+  "oxygen-therapy-emergency": {
+    "es": [
+      "¿Hay riesgo de insuficiencia respiratoria hipercápnica?",
+      "En pacientes sin situación crítica inmediata, titular habitualmente a SpO₂ de 88–92 % mientras se obtiene gasometría. Ajustar al resultado.",
+      "En la mayoría de adultos agudos buscar 94–98 %. Revisar excepciones específicas, dispositivo y respuesta. En reanimación seguir el protocolo correspondiente."
+    ],
+    "pt": [
+      "Há risco de insuficiência respiratória hipercápnica?",
+      "Em doentes sem situação crítica imediata, titular habitualmente para SpO₂ de 88–92 % enquanto se obtém gasometria. Ajustar ao resultado.",
+      "Na maioria dos adultos agudos procurar 94–98 %. Rever exceções específicas, dispositivo e resposta. Em reanimação seguir o protocolo correspondente."
+    ],
+    "scores": [],
+    "related": [
+      "acute-respiratory-failure"
+    ],
+    "reference": "https://www.brit-thoracic.org.uk/clinical-resources/clinical-information-by-subject/oxygen/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 0
+  },
+  "high-flow-nasal-oxygen": {
+    "es": [
+      "¿Persisten hipoxemia, esfuerzo intenso o deterioro durante el alto flujo?",
+      "Comprobar dispositivo y pedir evaluación de intubación sin demora. No esperar al deterioro de un índice aislado.",
+      "Ajustar flujo humidificado y FiO₂ al objetivo. Seguir frecuencia respiratoria, saturación, esfuerzo y tendencia del índice ROX cuando proceda."
+    ],
+    "pt": [
+      "Persistem hipoxemia, esforço intenso ou agravamento durante o alto fluxo?",
+      "Verificar dispositivo e pedir avaliação de intubação sem demora. Não esperar pela alteração de um índice isolado.",
+      "Ajustar fluxo humidificado e FiO₂ ao objetivo. Seguir frequência respiratória, saturação, esforço e evolução do índice ROX quando indicado."
+    ],
+    "scores": [],
+    "related": [
+      "acute-respiratory-failure",
+      "noninvasive-ventilation"
+    ],
+    "reference": "https://academic.oup.com/ajrccm/article/212/9/2135/8721554",
+    "extra": "https://publications.ersnet.org/lookup/pmid/34649974",
+    "access": "pending",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 2
+  },
+  "noninvasive-ventilation": {
+    "es": [
+      "¿Hay indicación de ventilación no invasiva y vía aérea protegida?",
+      "En acidosis por EPOC valorar dos niveles de presión. En edema cardiogénico valorar CPAP o dos niveles. Comprobar fugas, tolerancia y respuesta gasométrica precoz.",
+      "Si hay vómitos, choque, deterioro de consciencia o fracaso, solicitar soporte avanzado y valorar intubación."
+    ],
+    "pt": [
+      "Há indicação de ventilação não invasiva e via aérea protegida?",
+      "Na acidose por DPOC ponderar dois níveis de pressão. No edema cardiogénico ponderar CPAP ou dois níveis. Verificar fugas, tolerância e resposta gasométrica precoce.",
+      "Se houver vómitos, choque, alteração da consciência ou falência, pedir suporte avançado e ponderar intubação."
+    ],
+    "scores": [],
+    "related": [
+      "acute-respiratory-failure",
+      "airway-rsi"
+    ],
+    "reference": "https://academic.oup.com/ajrccm/article/212/9/2135/8721554",
+    "extra": "https://member.thoracic.org/statements/resources/cc/niv-guidelines.pdf",
+    "access": "pending",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 2
+  },
+  "tension-pneumothorax": {
+    "es": [
+      "¿Sospecha de neumotórax con inestabilidad o deterioro respiratorio grave?",
+      "Activar descompresión urgente por personal entrenado sin esperar radiografía. Reevaluar inmediatamente y organizar drenaje definitivo.",
+      "Confirmar mediante ecografía o radiografía según contexto y vigilar evolución, especialmente con presión positiva."
+    ],
+    "pt": [
+      "Suspeita de pneumotórax com instabilidade ou deterioração respiratória grave?",
+      "Ativar descompressão urgente por profissionais treinados sem aguardar radiografia. Reavaliar imediatamente e organizar drenagem definitiva.",
+      "Confirmar por ecografia ou radiografia conforme contexto e vigiar evolução, sobretudo com pressão positiva."
+    ],
+    "scores": [],
+    "related": [
+      "acute-respiratory-failure"
+    ],
+    "reference": "https://www.erc.edu/media/wwufbysp/gl2025-06-spec-circ-e.pdf",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 0
+  },
+  "observation-discharge": {
+    "es": [
+      "¿Queda un riesgo relevante, prueba pendiente o barrera para el alta?",
+      "Definir qué se observará, durante cuánto tiempo, quién revisará resultados y qué obliga a ingreso o escalada.",
+      "Documentar estabilidad, diagnóstico de trabajo, medicación, seguimiento y signos de alarma. Comprobar comprensión y apoyo en domicilio."
+    ],
+    "pt": [
+      "Persiste risco relevante, exame pendente ou obstáculo à alta?",
+      "Definir o que observar, durante quanto tempo, quem revê resultados e o que determina internamento ou escalada.",
+      "Documentar estabilidade, diagnóstico de trabalho, medicação, seguimento e sinais de alarme. Confirmar compreensão e apoio no domicílio."
+    ],
+    "scores": [],
+    "related": [
+      "geriatric-emergencies"
+    ],
+    "reference": "https://www.acep.org/siteassets/new-pdfs/policy-statements/emergency-department-observation-services.pdf",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-14",
+    "days": 90,
+    "pending": 0
+  },
+  "status-epilepticus": {
+    "es": [
+      "¿Convulsión generalizada de al menos 5 min o crisis sin recuperación intermedia?",
+      "Activar tratamiento de estado epiléptico, comprobar glucosa y administrar benzodiacepina según protocolo. Si persiste, escalar sin repetir indefinidamente.",
+      "Documentar recuperación y buscar precipitantes. Si persiste alteración de consciencia, valorar estado no convulsivo y EEG urgente."
+    ],
+    "pt": [
+      "Convulsão generalizada de pelo menos 5 min ou crises sem recuperação intermédia?",
+      "Ativar tratamento do estado de mal epilético, verificar glicemia e administrar benzodiazepina segundo protocolo. Se persistir, avançar sem repetir indefinidamente.",
+      "Documentar recuperação e procurar precipitantes. Se persistir alteração da consciência, ponderar estado não convulsivo e EEG urgente."
+    ],
+    "scores": [
+      "glasgow-coma"
+    ],
+    "related": [
+      "altered-consciousness"
+    ],
+    "reference": "https://www.nice.org.uk/guidance/ng217/chapter/treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 5
+  },
+  "headache-sah": {
+    "es": [
+      "¿Cefalea en trueno, focalidad, meningismo o disminución de consciencia?",
+      "Investigar de urgencia hemorragia subaracnoidea y otras causas secundarias. Si la TC es negativa, decidir estudios adicionales según tiempo, calidad y sospecha.",
+      "Revisar embarazo, inmunosupresión, anticoagulación y cambio de patrón antes de clasificarla como primaria."
+    ],
+    "pt": [
+      "Cefaleia em trovoada, défice focal, meningismo ou diminuição da consciência?",
+      "Investigar urgentemente hemorragia subaracnoideia e outras causas secundárias. Se a TC for negativa, decidir exames adicionais conforme tempo, qualidade e suspeita.",
+      "Rever gravidez, imunossupressão, anticoagulação e mudança de padrão antes de classificar como primária."
+    ],
+    "scores": [
+      "glasgow-coma"
+    ],
+    "related": [
+      "spontaneous-intracerebral-hemorrhage",
+      "cns-infection"
+    ],
+    "reference": "https://doi.org/10.1161/STR.0000000000000436",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 1
+  },
+  "cns-infection": {
+    "es": [
+      "¿Se sospecha meningitis bacteriana o encefalitis?",
+      "Obtener hemocultivos y tratar sin demora. Valorar cobertura antiviral ante encefalitis. Si la punción es insegura, no esperar a la imagen para tratar.",
+      "Revisar diagnósticos alternativos y repetir exploración neurológica. La ausencia de rigidez de nuca por sí sola no descarta infección."
+    ],
+    "pt": [
+      "Suspeita de meningite bacteriana ou encefalite?",
+      "Colher hemoculturas e tratar sem demora. Ponderar cobertura antiviral perante encefalite. Se a punção for insegura, não esperar pela imagem para tratar.",
+      "Rever diagnósticos alternativos e repetir exame neurológico. A ausência de rigidez da nuca isoladamente não exclui infeção."
+    ],
+    "scores": [
+      "glasgow-coma"
+    ],
+    "related": [
+      "status-epilepticus"
+    ],
+    "reference": "https://www.who.int/publications/i/item/9789240108042",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 0
+  },
+  "traumatic-intracranial-mass-effect": {
+    "es": [
+      "¿Caída de Glasgow, anisocoria nueva o signos de herniación tras traumatismo?",
+      "Activar neurocirugía y medidas de rescate. Evitar hipoxemia e hipotensión y obtener TC urgente cuando sea seguro.",
+      "Registrar componentes de Glasgow, pupilas, anticoagulantes y evolución. Repetir examen e imagen si hay deterioro."
+    ],
+    "pt": [
+      "Queda de Glasgow, anisocoria nova ou sinais de herniação após trauma?",
+      "Ativar neurocirurgia e medidas de resgate. Evitar hipoxemia e hipotensão e obter TC urgente quando seguro.",
+      "Registar componentes de Glasgow, pupilas, anticoagulantes e evolução. Repetir exame e imagem se houver agravamento."
+    ],
+    "scores": [
+      "glasgow-coma"
+    ],
+    "related": [
+      "anticoagulation-reversal"
+    ],
+    "reference": "https://www.facs.org/media/vgfgjpfk/best-practices-guidelines-traumatic-brain-injury.pdf",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 11
+  },
+  "acute-spinal-cord-compression": {
+    "es": [
+      "¿Debilidad progresiva, nivel sensitivo o disfunción esfinteriana?",
+      "Pedir RM urgente y contactar al equipo de columna. Valorar inestabilidad, cáncer, infección y hematoma.",
+      "Explorar marcha, fuerza, sensibilidad y reflejos. Ante dolor sospechoso y antecedentes de riesgo, mantener investigación dirigida."
+    ],
+    "pt": [
+      "Fraqueza progressiva, nível sensitivo ou disfunção esfincteriana?",
+      "Pedir RM urgente e contactar a equipa de coluna. Avaliar instabilidade, cancro, infeção e hematoma.",
+      "Examinar marcha, força, sensibilidade e reflexos. Perante dor suspeita e antecedentes de risco, manter investigação dirigida."
+    ],
+    "scores": [],
+    "related": [
+      "cauda-equina-conus-emergency"
+    ],
+    "reference": "https://www.nice.org.uk/guidance/ng234/resources/metastatic-spinal-cord-compression-initial-assessment-and-management-pdf-13134700768",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 3
+  },
+  "cauda-equina-conus-emergency": {
+    "es": [
+      "¿Alteración urinaria nueva, anestesia en silla de montar o déficit bilateral?",
+      "Activar RM y valoración espinal urgentes. Un residuo vesical bajo no excluye compresión.",
+      "Precisar cambios sensitivos, sexuales e intestinales. Documentar exploración y reevaluar con urgencia si progresan síntomas."
+    ],
+    "pt": [
+      "Alteração urinária nova, anestesia em sela ou défice bilateral?",
+      "Ativar RM e avaliação urgente da coluna. Um resíduo vesical baixo não exclui compressão.",
+      "Esclarecer alterações sensitivas, sexuais e intestinais. Documentar exame e reavaliar urgentemente se os sintomas progredirem."
+    ],
+    "scores": [],
+    "related": [
+      "acute-spinal-cord-compression"
+    ],
+    "reference": "https://gettingitrightfirsttime.co.uk/wp-content/uploads/2026/04/National-Suspected-Cauda-Equina-Pathway-March-2026.pdf",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 2
+  },
+  "upper-gi-bleeding": {
+    "es": [
+      "¿Hemorragia digestiva alta con choque o sangrado activo importante?",
+      "Estabilizar, valorar protección de vía aérea y activar endoscopia urgente. Si se sospechan varices, iniciar el protocolo específico.",
+      "Calcular Glasgow-Blatchford, revisar comorbilidad y antitrombóticos y planificar endoscopia y destino."
+    ],
+    "pt": [
+      "Hemorragia digestiva alta com choque ou hemorragia ativa importante?",
+      "Estabilizar, ponderar proteção da via aérea e ativar endoscopia urgente. Se houver suspeita de varizes, iniciar o protocolo específico.",
+      "Calcular Glasgow-Blatchford, rever comorbilidades e antitrombóticos e planear endoscopia e destino."
+    ],
+    "scores": [
+      "glasgow-blatchford"
+    ],
+    "related": [
+      "anticoagulation-reversal",
+      "acute-liver-failure"
+    ],
+    "reference": "https://www.esge.com/assets/downloads/pdfs/guidelines/2026_a-2863-8314.pdf",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 90,
+    "pending": 2
+  },
+  "lower-gi-bleeding": {
+    "es": [
+      "¿Hematoquecia persistente con inestabilidad?",
+      "Reanimar, considerar origen alto y valorar angio-TC para localizar sangrado activo y orientar embolización.",
+      "Revisar hemoglobina seriada, fármacos y recurrencia. Planificar estudio endoscópico según riesgo."
+    ],
+    "pt": [
+      "Hematoquézias persistentes com instabilidade?",
+      "Reanimar, considerar origem alta e ponderar angio-TC para localizar hemorragia ativa e orientar embolização.",
+      "Rever hemoglobina seriada, fármacos e recorrência. Planear estudo endoscópico conforme risco."
+    ],
+    "scores": [],
+    "related": [
+      "upper-gi-bleeding",
+      "anticoagulation-reversal"
+    ],
+    "reference": "https://www.esge.com/assets/downloads/pdfs/guidelines/2021_a_1496_8969.pdf",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 3
+  },
+  "acute-mesenteric-ischemia": {
+    "es": [
+      "¿Dolor desproporcionado, riesgo embólico o hipoperfusión con sospecha de isquemia intestinal?",
+      "Solicitar angio-TC urgente y avisar a cirugía. Un lactato normal no descarta isquemia precoz.",
+      "Reevaluar dolor, perfusión y signos peritoneales. Ampliar diagnóstico diferencial sin retrasar imagen si aumenta la sospecha."
+    ],
+    "pt": [
+      "Dor desproporcionada, risco embólico ou hipoperfusão com suspeita de isquemia intestinal?",
+      "Pedir angio-TC urgente e avisar cirurgia. Lactato normal não exclui isquemia precoce.",
+      "Reavaliar dor, perfusão e sinais peritoneais. Ampliar diagnóstico diferencial sem atrasar imagem se a suspeita aumentar."
+    ],
+    "scores": [],
+    "related": [
+      "acute-abdomen"
+    ],
+    "reference": "https://doi.org/10.1016/j.ejvs.2025.06.010",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 1
+  },
+  "acute-abdomen": {
+    "es": [
+      "¿Hay peritonismo, choque, sospecha de perforación, sangrado o estrangulación?",
+      "Reanimar, mantener ayuno, tratar dolor y solicitar cirugía inmediata. Elegir imagen según estabilidad.",
+      "Precisar localización, evolución, embarazo posible y cirugías previas. Repetir exploración después de analgesia."
+    ],
+    "pt": [
+      "Há peritonismo, choque, suspeita de perfuração, hemorragia ou estrangulamento?",
+      "Reanimar, manter jejum, tratar dor e pedir cirurgia imediata. Escolher imagem conforme estabilidade.",
+      "Definir localização, evolução, gravidez possível e cirurgias prévias. Repetir exame após analgesia."
+    ],
+    "scores": [],
+    "related": [
+      "acute-mesenteric-ischemia",
+      "abdominal-aortic-aneurysm",
+      "urologic-emergencies"
+    ],
+    "reference": "https://acsearch.acr.org/docs/69467/Narrative/",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-14",
+    "days": 90,
+    "pending": 0
+  },
+  "abdominal-aortic-aneurysm": {
+    "es": [
+      "¿Se sospecha rotura de aneurisma aórtico abdominal con inestabilidad?",
+      "Activar cirugía vascular y protocolo hemorrágico. La ecografía puede identificar el aneurisma, pero no excluir rotura. Evitar retrasar el control definitivo.",
+      "Con estabilidad y sospecha persistente, realizar angio-TC urgente y consultar cirugía vascular."
+    ],
+    "pt": [
+      "Suspeita de rotura de aneurisma da aorta abdominal com instabilidade?",
+      "Ativar cirurgia vascular e protocolo hemorrágico. A ecografia pode identificar o aneurisma, mas não excluir rotura. Evitar atrasar o controlo definitivo.",
+      "Com estabilidade e suspeita persistente, realizar angio-TC urgente e consultar cirurgia vascular."
+    ],
+    "scores": [],
+    "related": [
+      "trauma-major-hemorrhage"
+    ],
+    "reference": "https://www.sciencedirect.com/science/article/pii/S1078588423008894",
+    "extra": "https://esvs.org/guideline/2024-abdominal-aorto-iliac-artery-aneurysms-guidelines/",
+    "access": "pending",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 0
+  },
+  "urologic-emergencies": {
+    "es": [
+      "¿Obstrucción infectada, torsión testicular, gangrena perineal o priapismo isquémico?",
+      "Contactar urología urgente. Priorizar drenaje de la obstrucción infectada y evitar demorar cirugía por imagen ante torsión probable.",
+      "Valorar retención, función renal, infección, hematuria y control del dolor antes de decidir destino."
+    ],
+    "pt": [
+      "Obstrução infetada, torção testicular, gangrena perineal ou priapismo isquémico?",
+      "Contactar urologia urgente. Priorizar drenagem da obstrução infetada e evitar atrasar cirurgia por imagem perante torção provável.",
+      "Avaliar retenção, função renal, infeção, hematúria e controlo da dor antes de decidir destino."
+    ],
+    "scores": [],
+    "related": [
+      "sepsis-shock"
+    ],
+    "reference": null,
+    "extra": "https://uroweb.org/guidelines/urolithiasis/chapter/guidelines",
+    "access": "missing",
+    "checked": "2026-09-14",
+    "days": 90,
+    "pending": 0
+  },
+  "endocrine-metabolic": {
+    "es": [
+      "¿Glucemia extrema, choque o alteración neurológica?",
+      "Medir glucosa, cetonas, gasometría y electrolitos. Corregir hipoglucemia inmediata y buscar crisis diabética, suprarrenal o tiroidea.",
+      "Revisar medicación, ayuno, infección y función renal. Dirigir el estudio hormonal según el síndrome."
+    ],
+    "pt": [
+      "Glicemia extrema, choque ou alteração neurológica?",
+      "Medir glicemia, cetonas, gasometria e eletrólitos. Corrigir hipoglicemia imediata e procurar crise diabética, suprarrenal ou tiroideia.",
+      "Rever medicação, jejum, infeção e função renal. Orientar estudo hormonal conforme síndrome."
+    ],
+    "scores": [],
+    "related": [
+      "adrenal-crisis",
+      "thyroid-storm",
+      "myxedema-coma",
+      "diabetic-ketoacidosis-hhs"
+    ],
+    "reference": "https://www.endocrinology.org/clinical-practice/clinical-guidance/adrenal-crisis/",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 0
+  },
+  "adrenal-crisis": {
+    "es": [
+      "¿Choque o vómitos con insuficiencia suprarrenal posible o retirada de corticoides?",
+      "Administrar hidrocortisona de emergencia y reanimar según protocolo. No esperar cortisol. Medir glucosa, sodio y potasio.",
+      "Revisar dependencia de corticoides, tolerancia oral y necesidades durante enfermedad aguda. Consultar endocrinología."
+    ],
+    "pt": [
+      "Choque ou vómitos com possível insuficiência suprarrenal ou suspensão de corticoides?",
+      "Administrar hidrocortisona de emergência e reanimar segundo protocolo. Não aguardar cortisol. Medir glicemia, sódio e potássio.",
+      "Rever dependência de corticoides, tolerância oral e necessidades durante doença aguda. Consultar endocrinologia."
+    ],
+    "scores": [],
+    "related": [
+      "undifferentiated-shock"
+    ],
+    "reference": "https://www.endocrinology.org/clinical-practice/clinical-guidance/adrenal-crisis/",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 1
+  },
+  "thyroid-storm": {
+    "es": [
+      "¿Tirotoxicosis con fiebre, taquiarritmia y disfunción neurológica o cardíaca?",
+      "Activar UCI y endocrinología. Tratar desencadenante y seguir la secuencia específica de antitiroideo y yodo. Valorar fallo cardíaco antes del bloqueo beta.",
+      "Comprobar función tiroidea, ECG, infección y exposición farmacológica. Reevaluar aparición de disfunción orgánica."
+    ],
+    "pt": [
+      "Tireotoxicose com febre, taquiarritmia e disfunção neurológica ou cardíaca?",
+      "Ativar UCI e endocrinologia. Tratar desencadeante e seguir a sequência específica de antitiroideu e iodo. Avaliar falência cardíaca antes do bloqueio beta.",
+      "Verificar função tiroideia, ECG, infeção e exposição farmacológica. Reavaliar aparecimento de disfunção orgânica."
+    ],
+    "scores": [],
+    "related": [
+      "cardiogenic-shock"
+    ],
+    "reference": "https://doi.org/10.1530/ETJ-26-0043",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 4
+  },
+  "myxedema-coma": {
+    "es": [
+      "¿Hipotermia, hipoventilación y alteración mental con posible hipotiroidismo grave?",
+      "Activar UCI y endocrinología. Apoyar ventilación, comprobar glucosa y cubrir posible insuficiencia suprarrenal antes del tratamiento tiroideo según protocolo.",
+      "Buscar infección, sedantes y otros desencadenantes. Revisar TSH, T4 libre, sodio y evolución clínica."
+    ],
+    "pt": [
+      "Hipotermia, hipoventilação e alteração mental com possível hipotiroidismo grave?",
+      "Ativar UCI e endocrinologia. Apoiar ventilação, verificar glicemia e cobrir possível insuficiência suprarrenal antes da terapêutica tiroideia segundo protocolo.",
+      "Procurar infeção, sedativos e outros desencadeantes. Rever TSH, T4 livre, sódio e evolução clínica."
+    ],
+    "scores": [],
+    "related": [
+      "adrenal-crisis"
+    ],
+    "reference": "https://doi.org/10.1530/ETJ-26-0044",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 2
+  },
+  "diabetic-ketoacidosis-hhs": {
+    "es": [
+      "¿Hay cetosis significativa y acidosis en contexto de diabetes o hiperglucemia?",
+      "Activar cetoacidosis o crisis mixta si también hay hiperosmolalidad. Evaluar líquidos y potasio antes de insulina. Vigilar cetonas y pH hasta resolución.",
+      "Valorar estado hiperosmolar con glucemia y osmolalidad, descartando otras causas. Una glucemia aislada no define la pauta."
+    ],
+    "pt": [
+      "Há cetose significativa e acidose em contexto de diabetes ou hiperglicemia?",
+      "Ativar cetoacidose ou crise mista se também houver hiperosmolalidade. Avaliar fluidos e potássio antes da insulina. Vigiar cetonas e pH até resolução.",
+      "Avaliar estado hiperosmolar com glicemia e osmolalidade, excluindo outras causas. Uma glicemia isolada não define o esquema."
+    ],
+    "scores": [],
+    "related": [
+      "potassium-emergencies",
+      "acid-base-emergencies"
+    ],
+    "reference": "https://doi.org/10.2337/dc26-S016",
+    "extra": "https://doi.org/10.2337/dci24-0032",
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 10
+  },
+  "acid-base-emergencies": {
+    "es": [
+      "¿La compensación medida difiere de la esperada para el trastorno primario?",
+      "Buscar un segundo trastorno metabólico o respiratorio. Verificar muestra, ventilación, lactato, cetonas y función renal.",
+      "Calcular brecha aniónica y valorar albúmina si hay acidosis metabólica. Tratar la causa y repetir gasometría según evolución."
+    ],
+    "pt": [
+      "A compensação medida difere da esperada para a alteração primária?",
+      "Procurar uma segunda alteração metabólica ou respiratória. Confirmar amostra, ventilação, lactato, cetonas e função renal.",
+      "Calcular hiato aniónico e avaliar albumina se houver acidose metabólica. Tratar a causa e repetir gasometria conforme evolução."
+    ],
+    "scores": [],
+    "related": [
+      "diabetic-ketoacidosis-hhs",
+      "aki-nephrology"
+    ],
+    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6695455/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 3
+  },
+  "aki-nephrology": {
+    "es": [
+      "¿Hiperpotasemia, acidosis o sobrecarga refractarias o complicaciones urémicas?",
+      "Activar nefrología y soporte crítico para valorar depuración urgente. No decidir solo por la creatinina.",
+      "Comparar creatinina basal y diuresis, revisar perfusión y nefrotóxicos y descartar obstrucción urinaria."
+    ],
+    "pt": [
+      "Hipercaliemia, acidose ou sobrecarga refratárias ou complicações urémicas?",
+      "Ativar nefrologia e cuidados intensivos para ponderar depuração urgente. Não decidir apenas pela creatinina.",
+      "Comparar creatinina basal e diurese, rever perfusão e nefrotóxicos e excluir obstrução urinária."
+    ],
+    "scores": [],
+    "related": [
+      "potassium-emergencies",
+      "rhabdomyolysis"
+    ],
+    "reference": "https://kdigo.org/guidelines/acute-kidney-injury/",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-14",
+    "days": 90,
+    "pending": 1
+  },
+  "rhabdomyolysis": {
+    "es": [
+      "¿Hay hiperpotasemia, oliguria, arritmia o sospecha de síndrome compartimental?",
+      "Monitorizar ECG, tratar alteraciones urgentes y activar cirugía si hay compromiso compartimental.",
+      "Retirar el desencadenante, individualizar fluidos según volemia y vigilar CK, creatinina, potasio y diuresis."
+    ],
+    "pt": [
+      "Há hipercaliemia, oligúria, arritmia ou suspeita de síndrome compartimental?",
+      "Monitorizar ECG, tratar alterações urgentes e ativar cirurgia se houver compromisso compartimental.",
+      "Remover o desencadeante, individualizar fluidos segundo volemia e vigiar CK, creatinina, potássio e diurese."
+    ],
+    "scores": [],
+    "related": [
+      "aki-nephrology",
+      "orthopedic-emergencies"
+    ],
+    "reference": "https://tsaco.bmj.com/content/7/1/e000836",
+    "extra": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/",
+    "access": "pending",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 1
+  },
+  "acute-liver-failure": {
+    "es": [
+      "¿Lesión hepática aguda con coagulopatía y encefalopatía?",
+      "Contactar de inmediato con UCI y centro de trasplante. Proteger vía aérea si procede y vigilar glucemia y deterioro neurológico.",
+      "Investigar exposición a paracetamol, otras toxinas, infección y causas vasculares. Seguir INR, glucemia y consciencia de forma seriada."
+    ],
+    "pt": [
+      "Lesão hepática aguda com coagulopatia e encefalopatia?",
+      "Contactar de imediato UCI e centro de transplante. Proteger via aérea se indicado e vigiar glicemia e deterioração neurológica.",
+      "Investigar exposição a paracetamol, outras toxinas, infeção e causas vasculares. Seguir INR, glicemia e consciência de forma seriada."
+    ],
+    "scores": [
+      "glasgow-coma"
+    ],
+    "related": [
+      "toxicology"
+    ],
+    "reference": "https://doi.org/10.14309/ajg.0000000000002340",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 0
+  },
+  "pancreatitis": {
+    "es": [
+      "¿Pancreatitis con disfunción orgánica o sospecha de colangitis?",
+      "Escalar soporte y solicitar valoración digestiva urgente. Si hay colangitis, valorar drenaje biliar precoz.",
+      "Confirmar diagnóstico con dolor, enzimas e imagen cuando proceda. Buscar litiasis, alcohol y triglicéridos. Reevaluar hidratación y tolerancia oral."
+    ],
+    "pt": [
+      "Pancreatite com disfunção orgânica ou suspeita de colangite?",
+      "Intensificar suporte e pedir avaliação urgente de gastrenterologia. Se houver colangite, ponderar drenagem biliar precoce.",
+      "Confirmar diagnóstico com dor, enzimas e imagem quando indicada. Procurar litíase, álcool e triglicéridos. Reavaliar hidratação e tolerância oral."
+    ],
+    "scores": [],
+    "related": [
+      "acute-abdomen"
+    ],
+    "reference": "https://journals.lww.com/ajg/fulltext/2024/03000/american_college_of_gastroenterology_guidelines_.14.aspx",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-09-27",
+    "days": 90,
+    "pending": 1
+  },
+  "hematology-oncology": {
+    "es": [
+      "¿Fiebre con neutropenia posible o deterioro tras tratamiento oncológico?",
+      "Activar atención urgente y contactar hematología. Si se sospecha sepsis neutropénica, obtener cultivos sin retrasar antibióticos.",
+      "Buscar signos de leucostasis, lisis tumoral, compresión medular o hemorragia. Revisar hemograma, coagulación y función renal."
+    ],
+    "pt": [
+      "Febre com possível neutropenia ou deterioração após tratamento oncológico?",
+      "Ativar assistência urgente e contactar hematologia. Se houver suspeita de sépsis neutropénica, colher culturas sem atrasar antibióticos.",
+      "Procurar sinais de leucostase, lise tumoral, compressão medular ou hemorragia. Rever hemograma, coagulação e função renal."
+    ],
+    "scores": [],
+    "related": [
+      "sepsis-shock",
+      "acute-spinal-cord-compression"
+    ],
+    "reference": "https://www.nice.org.uk/guidance/cg151/resources/neutropenic-sepsis-prevention-and-management-in-people-with-cancer-pdf-35109626262469",
+    "extra": "https://www.nice.org.uk/guidance/cg151/chapter/recommendations",
+    "access": "pending",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 0
+  },
+  "anticoagulation-reversal": {
+    "es": [
+      "¿Sangrado potencialmente mortal, en órgano crítico o intervención inaplazable?",
+      "Identificar anticoagulante, última toma y función renal. Activar hemostasia y reversión específica según fármaco, disponibilidad y protocolo.",
+      "Valorar gravedad y riesgo trombótico antes de revertir. Documentar control del sangrado y plan de reinicio."
+    ],
+    "pt": [
+      "Hemorragia potencialmente fatal, em órgão crítico ou intervenção inadiável?",
+      "Identificar anticoagulante, última toma e função renal. Ativar hemostase e reversão específica segundo fármaco, disponibilidade e protocolo.",
+      "Avaliar gravidade e risco trombótico antes de reverter. Documentar controlo da hemorragia e plano de reinício."
+    ],
+    "scores": [],
+    "related": [
+      "spontaneous-intracerebral-hemorrhage",
+      "upper-gi-bleeding"
+    ],
+    "reference": "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 14
+  },
+  "medication-selection-safety": {
+    "es": [
+      "¿Hay alergia relevante, interacción, duplicidad o discrepancia de concentración?",
+      "Detener la selección y contrastar principio activo, presentación, vía y alternativa con farmacia o ficha técnica.",
+      "Verificar indicación, función renal y hepática, peso, máximo acumulado y monitorización antes de confirmar."
+    ],
+    "pt": [
+      "Há alergia relevante, interação, duplicação ou discrepância de concentração?",
+      "Interromper a seleção e confirmar substância ativa, apresentação, via e alternativa com a farmácia ou o RCM.",
+      "Verificar indicação, função renal e hepática, peso, máximo acumulado e monitorização antes de confirmar."
+    ],
+    "scores": [],
+    "related": [
+      "empiric-antibiotics"
+    ],
+    "reference": "https://www.who.int/publications/i/item/9789240062764",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 3
+  },
+  "ophthalmology-emergencies": {
+    "es": [
+      "¿Exposición química ocular?",
+      "Iniciar irrigación inmediata y comprobar pH de forma seriada. Solicitar oftalmología sin retrasar el lavado.",
+      "Comprobar agudeza visual y pupilas. La pérdida súbita de visión o sospecha de globo abierto exige atención urgente. Evitar presión si hay posible perforación."
+    ],
+    "pt": [
+      "Exposição química ocular?",
+      "Iniciar irrigação imediata e controlar pH de forma seriada. Pedir oftalmologia sem atrasar a lavagem.",
+      "Verificar acuidade visual e pupilas. Perda súbita de visão ou suspeita de globo aberto exige assistência urgente. Evitar pressão se houver possível perfuração."
+    ],
+    "scores": [],
+    "related": [
+      "ophthalmology-image"
+    ],
+    "reference": "https://www.college-optometrists.org/clinical-guidance/clinical-management-guidelines/trauma_chemical",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 0
+  },
+  "ent-emergencies": {
+    "es": [
+      "¿Estridor, incapacidad para tragar secreciones o hemorragia importante?",
+      "Activar apoyo de vía aérea y otorrinolaringología. Evitar maniobras que agraven la obstrucción.",
+      "Localizar el problema en oído, nariz o garganta. Buscar sordera súbita, infección profunda o cuerpo extraño de alto riesgo."
+    ],
+    "pt": [
+      "Estridor, incapacidade de engolir secreções ou hemorragia importante?",
+      "Ativar apoio de via aérea e otorrinolaringologia. Evitar manobras que agravem a obstrução.",
+      "Localizar o problema no ouvido, nariz ou garganta. Procurar surdez súbita, infeção profunda ou corpo estranho de alto risco."
+    ],
+    "scores": [],
+    "related": [
+      "airway-rsi"
+    ],
+    "reference": "https://www.entuk.org/_userfiles/pages/files/resources/adult_sore_throat_clinical_guideline.pdf",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 1
+  },
+  "dermatology-severe": {
+    "es": [
+      "¿Dolor cutáneo, mucosas afectadas, ampollas, púrpura o toxicidad sistémica?",
+      "Valorar reacción medicamentosa grave o infección invasiva. Revisar fármacos sospechosos y pedir valoración especializada urgente.",
+      "Documentar extensión y cronología, revisar exposición reciente y vigilar progresión o síntomas sistémicos."
+    ],
+    "pt": [
+      "Dor cutânea, mucosas afetadas, bolhas, púrpura ou toxicidade sistémica?",
+      "Avaliar reação medicamentosa grave ou infeção invasiva. Rever fármacos suspeitos e pedir avaliação especializada urgente.",
+      "Documentar extensão e cronologia, rever exposição recente e vigiar progressão ou sintomas sistémicos."
+    ],
+    "scores": [],
+    "related": [
+      "soft-tissue-infections"
+    ],
+    "reference": "https://onlinelibrary.wiley.com/doi/full/10.1111/ddg.15515",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 0
+  },
+  "soft-tissue-infections": {
+    "es": [
+      "¿Dolor desproporcionado, necrosis, progresión rápida o choque?",
+      "Sospechar infección necrosante. Activar cirugía y antibióticos urgentes sin esperar pruebas que retrasen el control del foco.",
+      "Distinguir celulitis de absceso y valorar drenaje. Revisar inmunosupresión, localización y necesidad de antibiótico."
+    ],
+    "pt": [
+      "Dor desproporcionada, necrose, progressão rápida ou choque?",
+      "Suspeitar de infeção necrosante. Ativar cirurgia e antibióticos urgentes sem aguardar exames que atrasem o controlo do foco.",
+      "Distinguir celulite de abcesso e ponderar drenagem. Rever imunossupressão, localização e necessidade de antibiótico."
+    ],
+    "scores": [],
+    "related": [
+      "sepsis-shock"
+    ],
+    "reference": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 0
+  },
+  "orthopedic-emergencies": {
+    "es": [
+      "¿Fractura abierta, déficit neurovascular, síndrome compartimental o artritis séptica probable?",
+      "Activar traumatología urgente. Documentar función neurovascular y repetir tras cualquier inmovilización o reducción.",
+      "Tratar dolor, solicitar imagen dirigida y definir estabilidad, apoyo permitido y seguimiento."
+    ],
+    "pt": [
+      "Fratura exposta, défice neurovascular, síndrome compartimental ou artrite séptica provável?",
+      "Ativar ortopedia urgente. Documentar função neurovascular e repetir após qualquer imobilização ou redução.",
+      "Tratar dor, pedir imagem dirigida e definir estabilidade, carga permitida e seguimento."
+    ],
+    "scores": [],
+    "related": [
+      "acute-musculoskeletal-pain"
+    ],
+    "reference": "https://www.nice.org.uk/guidance/ng38",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 0
+  },
+  "acute-musculoskeletal-pain": {
+    "es": [
+      "¿Hay traumatismo relevante, fiebre, déficit neurológico o incapacidad funcional marcada?",
+      "Descartar fractura, infección, compresión o lesión vascular antes de atribuir el dolor a tejidos blandos.",
+      "Valorar analgesia según comorbilidad y riesgo renal o digestivo. Revisar movilidad y explicar cuándo regresar."
+    ],
+    "pt": [
+      "Há trauma relevante, febre, défice neurológico ou incapacidade funcional marcada?",
+      "Excluir fratura, infeção, compressão ou lesão vascular antes de atribuir a dor aos tecidos moles.",
+      "Ponderar analgesia segundo comorbilidades e risco renal ou digestivo. Rever mobilidade e explicar quando regressar."
+    ],
+    "scores": [],
+    "related": [
+      "orthopedic-emergencies"
+    ],
+    "reference": "https://www.acponline.org/acp-newsroom/acp-aafp-release-new-guideline-for-treatment-of-non-low-back-pain-from-musculoskeletal-injuries-in",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-14",
+    "days": 90,
+    "pending": 0
+  },
+  "emergency-procedures": {
+    "es": [
+      "¿Falta indicación clara, material, competencia o plan de rescate?",
+      "Pedir apoyo y corregir carencias. Ante amenaza vital activar el equipo de emergencia.",
+      "Abrir la técnica correspondiente, verificar paciente y lado, definir confirmación de éxito y documentar complicaciones."
+    ],
+    "pt": [
+      "Falta indicação clara, material, competência ou plano de resgate?",
+      "Pedir apoio e corrigir lacunas. Perante ameaça vital ativar a equipa de emergência.",
+      "Abrir a técnica correspondente, verificar doente e lado, definir confirmação de sucesso e documentar complicações."
+    ],
+    "scores": [],
+    "related": [],
+    "reference": "https://www.who.int/publications/i/item/9789240121805",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 0
+  },
+  "geriatric-emergencies": {
+    "es": [
+      "¿Cambio agudo respecto a cognición, movilidad o autonomía habituales?",
+      "Contrastar con cuidador, buscar delirio, infección, lesión oculta y efectos de medicamentos. Revisar riesgo de caída.",
+      "Registrar fragilidad basal, función, apoyos y objetivos de cuidados. Confirmar seguridad del destino."
+    ],
+    "pt": [
+      "Mudança aguda face à cognição, mobilidade ou autonomia habituais?",
+      "Confirmar com cuidador, procurar delirium, infeção, lesão oculta e efeitos de medicamentos. Rever risco de queda.",
+      "Registar fragilidade basal, função, apoios e objetivos de cuidados. Confirmar segurança do destino."
+    ],
+    "scores": [],
+    "related": [
+      "delirium",
+      "syncope-falls-frailty"
+    ],
+    "reference": "https://www.bgs.org.uk/resources/silver-book-ii-holistic-assessment-of-older-people",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 90,
+    "pending": 0
+  },
+  "delirium": {
+    "es": [
+      "¿Cambio agudo o fluctuante de atención, alerta o pensamiento?",
+      "Valorar delirio con herramienta apropiada, buscar hipoxia, hipoglucemia, dolor, infección, retención y fármacos. Favorecer reorientación.",
+      "Confirmar el estado basal con familiares y repetir evaluación si fluctúa. Considerar deterioro cognitivo previo y causas neurológicas."
+    ],
+    "pt": [
+      "Mudança aguda ou flutuante da atenção, vigília ou pensamento?",
+      "Avaliar delirium com instrumento adequado, procurar hipóxia, hipoglicemia, dor, infeção, retenção e fármacos. Favorecer reorientação.",
+      "Confirmar o estado basal com familiares e repetir avaliação se houver flutuação. Considerar défice cognitivo prévio e causas neurológicas."
+    ],
+    "scores": [],
+    "related": [
+      "altered-consciousness"
+    ],
+    "reference": "https://www.nice.org.uk/guidance/cg103/chapter/Recommendations",
+    "extra": "https://www.nice.org.uk/guidance/cg103/chapter/Recommendations",
+    "access": "match",
+    "checked": "2026-11-14",
+    "days": 90,
+    "pending": 0
+  },
+  "syncope-falls-frailty": {
+    "es": [
+      "¿Síncope de esfuerzo o en decúbito, cardiopatía, ECG anormal o lesión grave?",
+      "Monitorizar e investigar causa cardíaca o enfermedad grave. Valorar ingreso y tratar las lesiones.",
+      "Reconstruir el episodio con testigos, revisar medicación y medir presión ortostática si es seguro. Evaluar marcha y apoyo domiciliario."
+    ],
+    "pt": [
+      "Síncope de esforço ou em decúbito, cardiopatia, ECG anormal ou lesão grave?",
+      "Monitorizar e investigar causa cardíaca ou doença grave. Ponderar internamento e tratar lesões.",
+      "Reconstruir o episódio com testemunhas, rever medicação e medir pressão ortostática se seguro. Avaliar marcha e apoio domiciliário."
+    ],
+    "scores": [],
+    "related": [
+      "adult-arrhythmias",
+      "geriatric-emergencies"
+    ],
+    "reference": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+    "extra": "https://www.nice.org.uk/guidance/CG109/chapter/recommendations",
+    "access": "pending",
+    "checked": "2026-11-14",
+    "days": 90,
+    "pending": 0
+  },
+  "psychiatric-emergencies": {
+    "es": [
+      "¿Hay peligro inmediato, agitación grave o alteración de consciencia?",
+      "Proteger al paciente y al equipo, pedir apoyo e iniciar desescalada. Descartar hipoxia, hipoglucemia, intoxicación y delirio.",
+      "Evaluar síntomas, capacidad, riesgo de autolesión, apoyos y necesidad de valoración de salud mental."
+    ],
+    "pt": [
+      "Há perigo imediato, agitação grave ou alteração da consciência?",
+      "Proteger o doente e a equipa, pedir apoio e iniciar desescalada. Excluir hipóxia, hipoglicemia, intoxicação e delirium.",
+      "Avaliar sintomas, capacidade, risco de autoagressão, apoios e necessidade de avaliação de saúde mental."
+    ],
+    "scores": [],
+    "related": [
+      "suicide-risk",
+      "delirium"
+    ],
+    "reference": "https://www.acep.org/siteassets/new-pdfs/clinical-policies/severe-agitation-cp.pdf",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 1
+  },
+  "suicide-risk": {
+    "es": [
+      "¿Intención suicida actual, acto reciente o imposibilidad de mantener la seguridad?",
+      "Garantizar acompañamiento y entorno seguro. Tratar lesiones o intoxicación y solicitar evaluación urgente de salud mental.",
+      "Explorar directamente ideación, plan, apoyos y factores protectores. Acordar plan de seguridad y seguimiento. No decidir el alta por una puntuación."
+    ],
+    "pt": [
+      "Intenção suicida atual, ato recente ou impossibilidade de manter a segurança?",
+      "Garantir acompanhamento e ambiente seguro. Tratar lesões ou intoxicação e pedir avaliação urgente de saúde mental.",
+      "Explorar diretamente ideação, plano, apoios e fatores protetores. Acordar plano de segurança e seguimento. Não decidir a alta por uma pontuação."
+    ],
+    "scores": [],
+    "related": [
+      "psychiatric-emergencies"
+    ],
+    "reference": "https://www.nice.org.uk/guidance/ng225/chapter/recommendations",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 0
+  },
+  "alcohol-withdrawal": {
+    "es": [
+      "¿Convulsiones, delirio, inestabilidad o abstinencia complicada previa?",
+      "Activar manejo monitorizado y buscar causas concurrentes. Evitar depender de CIWA-Ar si no puede comunicarse o presenta delirio.",
+      "Precisar última ingesta, consumo habitual y comorbilidad. Evaluar síntomas seriados, nutrición y necesidad de tiamina."
+    ],
+    "pt": [
+      "Convulsões, delirium, instabilidade ou abstinência complicada anterior?",
+      "Ativar tratamento monitorizado e procurar causas concomitantes. Evitar depender da CIWA-Ar se não conseguir comunicar ou apresentar delirium.",
+      "Determinar última ingestão, consumo habitual e comorbilidades. Avaliar sintomas seriados, nutrição e necessidade de tiamina."
+    ],
+    "scores": [],
+    "related": [
+      "status-epilepticus",
+      "delirium"
+    ],
+    "reference": "https://www.asam.org/docs/default-source/quality-science/the_asam_clinical_practice_guideline_on_alcohol-1.pdf",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 2
+  },
+  "environmental-emergencies": {
+    "es": [
+      "¿Exposición aún activa o riesgo para el equipo?",
+      "Asegurar la escena y detener la exposición de forma segura. Activar descontaminación o rescate especializado cuando corresponda.",
+      "Medir temperatura central, valorar trauma y distinguir golpe de calor, hipotermia, inmersión o intoxicación para dirigir tratamiento."
+    ],
+    "pt": [
+      "Exposição ainda ativa ou risco para a equipa?",
+      "Garantir segurança do local e interromper a exposição em segurança. Ativar descontaminação ou resgate especializado quando indicado.",
+      "Medir temperatura central, avaliar trauma e distinguir golpe de calor, hipotermia, submersão ou intoxicação para orientar tratamento."
+    ],
+    "scores": [],
+    "related": [
+      "smoke-inhalation-toxic-injury"
+    ],
+    "reference": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 0
+  },
+  "emergency-infectious-diseases": {
+    "es": [
+      "¿Hay sepsis, inmunosupresión grave o sospecha de infección transmisible de alto riesgo?",
+      "Aplicar aislamiento según vía de transmisión, activar apoyo especializado y tratar infecciones críticas sin demora.",
+      "Precisar foco, viajes, contactos, vacunación y resistencias. Seleccionar muestras y revisar resultados y seguimiento."
+    ],
+    "pt": [
+      "Há sépsis, imunossupressão grave ou suspeita de infeção transmissível de alto risco?",
+      "Aplicar isolamento conforme via de transmissão, ativar apoio especializado e tratar infeções críticas sem demora.",
+      "Definir foco, viagens, contactos, vacinação e resistências. Selecionar amostras e rever resultados e seguimento."
+    ],
+    "scores": [
+      "curb65",
+      "news2"
+    ],
+    "related": [
+      "sepsis-shock",
+      "empiric-antibiotics"
+    ],
+    "reference": "https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 0
+  },
+  "non-coronary-chest-pain": {
+    "es": [
+      "¿Persiste sospecha de síndrome coronario, embolia, disección, neumotórax o taponamiento?",
+      "Seguir la vía urgente correspondiente. Un ECG o una troponina inicial normales no excluyen todos los cuadros graves.",
+      "Valorar causas pleurales, digestivas y musculoesqueléticas. Documentar criterios de exclusión, reevaluación y destino."
+    ],
+    "pt": [
+      "Persiste suspeita de síndrome coronária, embolia, dissecção, pneumotórax ou tamponamento?",
+      "Seguir a via urgente adequada. Um ECG ou uma troponina inicial normais não excluem todos os quadros graves.",
+      "Avaliar causas pleurais, digestivas e musculoesqueléticas. Documentar critérios de exclusão, reavaliação e destino."
+    ],
+    "scores": [
+      "heart"
+    ],
+    "related": [
+      "acute-coronary-syndrome",
+      "pulmonary-embolism",
+      "acute-aortic-syndrome",
+      "cardiac-tamponade-pericardial-emergency"
+    ],
+    "reference": "https://www.jacc.org/doi/full/10.1016/j.jacc.2021.07.053",
+    "extra": "https://professional.heart.org/en/science-news/2021-guideline-for-the-evaluation-and-diagnosis-of-chest-pain",
+    "access": "pending",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 0
+  },
+  "acute-heart-failure": {
+    "es": [
+      "¿Insuficiencia cardíaca con hipoperfusión, choque o edema pulmonar grave?",
+      "Activar soporte crítico, valorar ventilación y ecocardiografía inmediata. Buscar isquemia, arritmia o lesión valvular aguda.",
+      "Clasificar congestión y perfusión. Ajustar descongestión según presión, diuresis, función renal y respuesta."
+    ],
+    "pt": [
+      "Insuficiência cardíaca com hipoperfusão, choque ou edema pulmonar grave?",
+      "Ativar suporte intensivo, avaliar ventilação e ecocardiografia imediata. Procurar isquemia, arritmia ou lesão valvular aguda.",
+      "Classificar congestão e perfusão. Ajustar descongestão conforme pressão, diurese, função renal e resposta."
+    ],
+    "scores": [],
+    "related": [
+      "cardiogenic-shock",
+      "critical-valvular-disease"
+    ],
+    "reference": "https://academic.oup.com/eurheartj/article/47/38/5346/8766302",
+    "extra": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/heart-failure",
+    "access": "pending",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 0
+  },
+  "cardiogenic-shock": {
+    "es": [
+      "¿Hipoperfusión con sospecha de fallo primario de bomba?",
+      "Activar equipo de choque, ECG y ecocardiografía urgente. Buscar infarto y complicaciones mecánicas. Valorar reperfusión y soporte avanzado.",
+      "Explorar causas obstructivas, hipovolémicas o distributivas. Repetir evaluación de perfusión aunque la presión esté conservada."
+    ],
+    "pt": [
+      "Hipoperfusão com suspeita de falência cardíaca primária?",
+      "Ativar equipa de choque, ECG e ecocardiografia urgente. Procurar enfarte e complicações mecânicas. Ponderar reperfusão e suporte avançado.",
+      "Explorar causas obstrutivas, hipovolémicas ou distributivas. Repetir avaliação da perfusão mesmo com pressão preservada."
+    ],
+    "scores": [],
+    "related": [
+      "acute-coronary-syndrome",
+      "vasoactive-inotrope-infusions"
+    ],
+    "reference": "https://www.jacc.org/doi/10.1016/j.jacc.2025.02.018",
+    "extra": "https://www.acc.org/about-acc/press-releases/2025/03/18/19/19/american-college-of-cardiology-issues-concise-clinical-guidance-on-evaluation-and-management-of-cardiogenic-shock",
+    "access": "pending",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 3
+  },
+  "vasoactive-inotrope-infusions": {
+    "es": [
+      "¿Aumentan las necesidades de soporte o aparecen arritmias o isquemia?",
+      "Revisar de inmediato bomba, acceso, concentración, volemia y causa del choque. Pedir apoyo intensivo y reevaluar función cardíaca.",
+      "Documentar objetivo de presión y perfusión, titular de forma escalonada y vigilar extremidades, diuresis y lactato."
+    ],
+    "pt": [
+      "Aumentam as necessidades de suporte ou surgem arritmias ou isquemia?",
+      "Rever de imediato bomba, acesso, concentração, volemia e causa do choque. Pedir apoio intensivo e reavaliar função cardíaca.",
+      "Documentar objetivo de pressão e perfusão, titular gradualmente e vigiar membros, diurese e lactato."
+    ],
+    "scores": [],
+    "related": [
+      "sepsis-shock",
+      "cardiogenic-shock"
+    ],
+    "reference": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 7
+  },
+  "acute-aortic-syndrome": {
+    "es": [
+      "¿Dolor brusco intenso con déficit de pulsos, focalidad, choque o aortopatía conocida?",
+      "Activar equipo aórtico y obtener imagen urgente según estabilidad. Revisar el riesgo antes de iniciar antitrombóticos.",
+      "Estimar probabilidad por antecedentes, características del dolor y exploración. No excluir disección solo por pulsos simétricos."
+    ],
+    "pt": [
+      "Dor súbita intensa com défice de pulsos, défice focal, choque ou aortopatia conhecida?",
+      "Ativar equipa aórtica e obter imagem urgente conforme estabilidade. Rever risco antes de iniciar antitrombóticos.",
+      "Estimar probabilidade por antecedentes, características da dor e exame. Não excluir dissecção apenas por pulsos simétricos."
+    ],
+    "scores": [],
+    "related": [
+      "hypertensive-emergencies"
+    ],
+    "reference": "https://academic.oup.com/eurheartj/article/45/36/3538/7738955",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 2
+  },
+  "cardiac-tamponade-pericardial-emergency": {
+    "es": [
+      "¿Derrame pericárdico con deterioro hemodinámico compatible con taponamiento?",
+      "Activar equipo experto para drenaje urgente según causa. Valorar especialmente trauma, disección y complicaciones de procedimientos.",
+      "Interpretar ecocardiografía con la clínica y la velocidad de acumulación. Repetir evaluación ante cambios de perfusión."
+    ],
+    "pt": [
+      "Derrame pericárdico com deterioração hemodinâmica compatível com tamponamento?",
+      "Ativar equipa especializada para drenagem urgente conforme causa. Avaliar sobretudo trauma, dissecção e complicações de procedimentos.",
+      "Interpretar ecocardiografia com a clínica e a velocidade de acumulação. Repetir avaliação perante alterações de perfusão."
+    ],
+    "scores": [],
+    "related": [
+      "undifferentiated-shock"
+    ],
+    "reference": "https://doi.org/10.1093/eurheartj/ehaf192",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 1
+  },
+  "critical-valvular-disease": {
+    "es": [
+      "¿Edema agudo, choque o síncope con posible lesión valvular crítica?",
+      "Solicitar ecocardiografía y cardiología urgentes. Diferenciar estenosis, insuficiencia aguda y disfunción protésica antes de ajustar precarga y poscarga.",
+      "Revisar prótesis, anticoagulación, infección y ecografías previas. Definir vigilancia y prioridad de valoración especializada."
+    ],
+    "pt": [
+      "Edema agudo, choque ou síncope com possível lesão valvular crítica?",
+      "Pedir ecocardiografia e cardiologia urgentes. Distinguir estenose, insuficiência aguda e disfunção protésica antes de ajustar pré-carga e pós-carga.",
+      "Rever próteses, anticoagulação, infeção e ecografias anteriores. Definir vigilância e prioridade de avaliação especializada."
+    ],
+    "scores": [],
+    "related": [
+      "infective-endocarditis"
+    ],
+    "reference": "https://academic.oup.com/eurheartj/article/46/44/4635/8234488",
+    "extra": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines/Valvular-Heart-Disease",
+    "access": "pending",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 0
+  },
+  "infective-endocarditis": {
+    "es": [
+      "¿Sospecha de endocarditis con sepsis, insuficiencia cardíaca, embolia o bloqueo nuevo?",
+      "Activar equipo de endocarditis, tomar hemocultivos sin retrasar tratamiento urgente y valorar cirugía precoz.",
+      "Si permanece estable, obtener hemocultivos antes del antibiótico y solicitar ecocardiografía. Una exploración inicial negativa no excluye alta sospecha."
+    ],
+    "pt": [
+      "Suspeita de endocardite com sépsis, insuficiência cardíaca, embolia ou bloqueio novo?",
+      "Ativar equipa de endocardite, colher hemoculturas sem atrasar tratamento urgente e ponderar cirurgia precoce.",
+      "Se estável, colher hemoculturas antes do antibiótico e pedir ecocardiografia. Um exame inicial negativo não exclui doença com forte suspeita."
+    ],
+    "scores": [],
+    "related": [
+      "critical-valvular-disease"
+    ],
+    "reference": "https://academic.oup.com/eurheartj/article/44/39/3948/7243107",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-13",
+    "days": 30,
+    "pending": 0
+  },
+  "dvt": {
+    "es": [
+      "¿Hay disnea, dolor torácico, síncope o amenaza para la extremidad?",
+      "Evaluar embolia pulmonar o trombosis extensa con compromiso vascular de inmediato.",
+      "En adultos elegibles estimar probabilidad de TVP y seleccionar dímero D o ecografía de compresión según protocolo. Embarazo requiere vía específica."
+    ],
+    "pt": [
+      "Há dispneia, dor torácica, síncope ou ameaça ao membro?",
+      "Avaliar imediatamente embolia pulmonar ou trombose extensa com compromisso vascular.",
+      "Em adultos elegíveis estimar probabilidade de TVP e selecionar dímero D ou ecografia de compressão conforme protocolo. Gravidez exige via específica."
+    ],
+    "scores": [
+      "wells-dvt"
+    ],
+    "related": [
+      "pulmonary-embolism"
+    ],
+    "reference": "https://www.nice.org.uk/guidance/ng158/chapter/recommendations",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-14",
+    "days": 90,
+    "pending": 5
+  },
+  "device-complications": {
+    "es": [
+      "¿Inestabilidad, descargas repetidas, síncope o sospecha de fallo del dispositivo?",
+      "Monitorizar y activar cardiología o equipo del dispositivo. Identificar modelo, dependencia y soporte de respaldo. Evitar cambios empíricos de configuración.",
+      "Revisar indicación, avisos, ECG y signos de infección. Organizar interrogación especializada y documentar incidencias."
+    ],
+    "pt": [
+      "Instabilidade, choques repetidos, síncope ou suspeita de falha do dispositivo?",
+      "Monitorizar e ativar cardiologia ou equipa do dispositivo. Identificar modelo, dependência e suporte de reserva. Evitar alterações empíricas da configuração.",
+      "Rever indicação, alertas, ECG e sinais de infeção. Organizar avaliação especializada do dispositivo e documentar ocorrências."
+    ],
+    "scores": [],
+    "related": [
+      "adult-arrhythmias",
+      "infective-endocarditis"
+    ],
+    "reference": "https://www.heartrhythmjournal.com/article/S1547-5271%2826%2902264-2/fulltext",
+    "extra": "https://professional.heart.org/en/science-news/periprocedural-management-and-multidisciplinary-care-pathways-for-patients-with-cardiac-implantable",
+    "access": "pending",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 0
+  },
+  "ecg-pocus-integration": {
+    "es": [
+      "¿ECG y ecografía dirigida son discordantes o técnicamente insuficientes?",
+      "Repetir trazado y ventanas, comprobar artefactos y solicitar confirmación experta. No descartar una emergencia por una prueba negativa.",
+      "Integrar ritmo, cambios isquémicos, función ventricular y pericardio con la probabilidad clínica. Documentar cómo cambia la decisión."
+    ],
+    "pt": [
+      "ECG e ecografia dirigida são discordantes ou tecnicamente insuficientes?",
+      "Repetir traçado e janelas, verificar artefactos e pedir confirmação especializada. Não excluir uma emergência por um exame negativo.",
+      "Integrar ritmo, alterações isquémicas, função ventricular e pericárdio com a probabilidade clínica. Documentar como muda a decisão."
+    ],
+    "scores": [],
+    "related": [
+      "ecg-image",
+      "pocus"
+    ],
+    "reference": "https://doi.org/10.1161/CIR.0000000000001106",
+    "extra": null,
+    "access": "match",
+    "checked": "2026-11-20",
+    "days": 30,
+    "pending": 0
+  },
+  "pocus": {
+    "es": [
+      "¿Se han obtenido ventanas adecuadas para la pregunta clínica?",
+      "Guardar imágenes, describir hallazgos y límites e integrar con exploración y probabilidad previa.",
+      "Registrar estudio no concluyente. Repetir con operador experto o solicitar imagen formal sin retrasar la estabilización."
+    ],
+    "pt": [
+      "Foram obtidas janelas adequadas à questão clínica?",
+      "Guardar imagens, descrever achados e limitações e integrar com exame e probabilidade prévia.",
+      "Registar exame inconclusivo. Repetir com operador experiente ou pedir imagem formal sem atrasar a estabilização."
+    ],
+    "scores": [],
+    "related": [
+      "pocus-image"
+    ],
+    "reference": "https://www.acep.org/siteassets/new-pdfs/policy-statements/ultrasound-guidelines--emergency-point-of-care-and-clinical-ultrasound-guidelines-in-medicine.pdf",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 0
+  },
+  "clinical-scores-calculators": {
+    "es": [
+      "¿La escala está validada en esta población y se conocen todos los datos?",
+      "Confirmar versión, unidades y momento de medición. Interpretar el resultado junto con las limitaciones y la evolución.",
+      "No sustituir valores ausentes por cero. Completar los datos o elegir una herramienta aplicable."
+    ],
+    "pt": [
+      "A escala está validada nesta população e são conhecidos todos os dados?",
+      "Confirmar versão, unidades e momento da medição. Interpretar o resultado com as limitações e a evolução.",
+      "Não substituir valores ausentes por zero. Completar os dados ou escolher uma ferramenta aplicável."
+    ],
+    "scores": [
+      "news2",
+      "sofa",
+      "sofa-2",
+      "heart",
+      "grace-2",
+      "wells-pe",
+      "wells-dvt",
+      "perc",
+      "years-pe",
+      "glasgow-blatchford",
+      "curb65",
+      "nihss",
+      "glasgow-coma"
+    ],
+    "related": [],
+    "reference": "https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 0
+  },
+  "clinical-note-diagnostic-support": {
+    "es": [
+      "¿Hay datos contradictorios, señales de alarma o resultados pendientes?",
+      "Destacar incertidumbres, asignar responsable y plazo de revisión y confirmar los hallazgos críticos antes de cerrar la nota.",
+      "Separar hechos, hipótesis y plan. Documentar evolución, decisiones compartidas, destino y seguimiento."
+    ],
+    "pt": [
+      "Há dados contraditórios, sinais de alarme ou resultados pendentes?",
+      "Destacar incertezas, atribuir responsável e prazo de revisão e confirmar achados críticos antes de fechar a nota.",
+      "Separar factos, hipóteses e plano. Documentar evolução, decisões partilhadas, destino e seguimento."
+    ],
+    "scores": [],
+    "related": [
+      "observation-discharge"
+    ],
+    "reference": "https://www.edpb.europa.eu/documents/guideline/guidelines-012025-on-pseudonymisation_en",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-14",
+    "days": 30,
+    "pending": 0
+  },
+  "final-human-review-gate": {
+    "es": [
+      "¿Queda alguna discrepancia clínica, traducción pendiente o fuente sin confirmar?",
+      "Mantener el módulo pendiente. Registrar la discrepancia y asignar revisión clínica y farmacéutica cuando proceda.",
+      "Documentar versión, alcance, evidencias y revisión humana. La prueba técnica no concede autorización clínica."
+    ],
+    "pt": [
+      "Persiste alguma discrepância clínica, tradução pendente ou fonte por confirmar?",
+      "Manter o módulo pendente. Registar a discrepância e atribuir revisão clínica e farmacêutica quando aplicável.",
+      "Documentar versão, âmbito, evidência e revisão humana. O teste técnico não concede autorização clínica."
+    ],
+    "scores": [],
+    "related": [
+      "medication-selection-safety"
+    ],
+    "reference": "https://github.com/JuanCopado/Emergency/blob/0d0fd3119bdd9a5cf75407849282d759353402c1/AGENTS.md",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-11-20",
+    "days": 30,
+    "pending": 0
+  }
+}

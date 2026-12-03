@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { getDrug } from '../data';
 import { sameFavorite, toggleFavorite, useFavorites, type Favorite } from '../lib/favorites';
@@ -5,12 +6,13 @@ import { useFavoritesCopy } from './favoritesCopy';
 
 /** Home shortcuts the clinician pinned. Unknown drug ids (for example from an older catalogue) are skipped, never shown broken. */
 export function QuickAccess() {
+  const { t } = useTranslation();
   const c = useFavoritesCopy();
   const list = useFavorites();
   const items = list.flatMap((favorite): { favorite: Favorite; to: string; label: string }[] => {
     if (favorite.kind === 'route') return [{ favorite, to: favorite.id, label: (c.routes as Record<string, string>)[favorite.id] ?? favorite.id }];
     const drug = getDrug(favorite.id);
-    return drug ? [{ favorite, to: `/drugs/${drug.id}`, label: drug.name }] : [];
+    return drug ? [{ favorite, to: `/drugs/${drug.id}`, label: t(`drugNames.${drug.id}`, { defaultValue: drug.name }) }] : [];
   });
   if (items.length === 0) return null;
   return (

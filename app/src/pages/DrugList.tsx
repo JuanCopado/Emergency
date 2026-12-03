@@ -1,3 +1,5 @@
+import { lazy, Suspense } from 'react';
+import registryCopy from '../registry/copy.json';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { clearCaseHandoff, peekCaseHandoff } from '../lib/caseMemory';
 import { useTranslation } from 'react-i18next';
@@ -12,12 +14,23 @@ import { SearchEmptyState } from '../components/SearchEmptyState';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import homeCoverCopy from './homeCover.locales.json';
 
+const Registry = lazy(async () => {
+  const [module, ...files] = await Promise.all([
+    import('../registry/Registry'), import('../registry/es0.json'), import('../registry/es1.json'),
+    import('../registry/es2.json'), import('../registry/pt.json'),
+  ]);
+  const rows = module.indexRows(files.flatMap(file => file.default));
+  return { default: ({ query }: { query: string }) => <module.default query={query} rows={rows} /> };
+});
+
 export default function DrugList() {
   const { t, i18n } = useTranslation();
   const acuteLabel = (homeCoverCopy[i18n.resolvedLanguage as keyof typeof homeCoverCopy] ?? homeCoverCopy.en).acuteByIndication;
+  const labels = registryCopy[i18n.resolvedLanguage as keyof typeof registryCopy] ?? registryCopy.en;
   const ui = useClinicalUi();
   const searchRef = useRef<HTMLInputElement>(null);
   const [params, setParams] = useSearchParams();
+  const [browse, setBrowse] = useState(() => params.get('view') === 'registry');
   // The search text is the physician's own writing: it stays in memory, never in the address bar.
   const [q, setQ] = useState(() => peekCaseHandoff('drugs')?.query ?? '');
   useEffect(() => {
@@ -48,7 +61,10 @@ export default function DrugList() {
     <div className="space-y-5">
       <header>
         <h1 className="catalog-title">{t('list.title')}</h1>
-        <p className="mt-1 text-muted">{t('list.subtitle')}</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button className="chip aria-pressed:bg-primary aria-pressed:text-primary-fg" aria-pressed={browse} onClick={() => setBrowse(true)}>{labels[0]}</button>
+          <button className="chip aria-pressed:bg-primary aria-pressed:text-primary-fg" aria-pressed={!browse} onClick={() => setBrowse(false)}>{t('list.subtitle')}</button>
+        </div>
         <Link className="btn-ghost mt-3 inline-block" to="/acute-medications">{acuteLabel}</Link>
       </header>
 
@@ -64,11 +80,12 @@ export default function DrugList() {
             type="search"
             className="input ps-10"
             value={q}
-            placeholder={t('search.placeholder')}
+            placeholder={browse ? labels[1] : t('search.placeholder')}
             onChange={(e) => setQ(e.target.value)}
             autoComplete="off"
           />
         </div>
+        {!browse && <>
         <fieldset>
           <legend className="section-title mb-2">{t('list.filterCategory')}</legend>
           <div className="flex flex-wrap gap-2">
@@ -101,12 +118,16 @@ export default function DrugList() {
             ))}
           </div>
         </fieldset>
+        </>}
       </div>
 
+      {browse ? <Suspense fallback={<p role="status">…</p>}><Registry query={q} /></Suspense> : <>
       <p className="text-sm text-muted" aria-live="polite" data-testid="result-count">
         {t('list.results', { count: results.length })}
       </p>
       {results.length === 0 ? (
+        <>
+        <button className="btn-ghost" onClick={() => setBrowse(true)}>{labels[0]} · ES + PT</button>
         <SearchEmptyState
           heading={t('list.empty')}
           hint={ui('Prueba otro término o restablece la búsqueda y los filtros.')}
@@ -119,6 +140,7 @@ export default function DrugList() {
             searchRef.current?.focus();
           }}
         />
+        </>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {results.map((d) => (
@@ -128,6 +150,7 @@ export default function DrugList() {
           ))}
         </ul>
       )}
+      </>}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import {IvReference} from '../components/IvReference';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { defaultPreparation, isWeightBased } from '../data';
@@ -11,7 +12,6 @@ export function DrugCard({ drug }: { drug: Drug }) {
   const f = useFormat();
   const prep = defaultPreparation(drug);
   const localName = t(`drugNames.${drug.id}`, { defaultValue: drug.name });
-  const showLocal = i18n.language !== 'en' && localName !== drug.name;
   const d = drug.dosing;
   const primary = d.start ?? d.range;
   const primaryLabel = d.start ? t('dosing.start') : t('dosing.range');
@@ -23,9 +23,9 @@ export function DrugCard({ drug }: { drug: Drug }) {
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="text-lg font-bold leading-snug">{drug.name}</h3>
+          <h3 className="text-lg font-bold leading-snug">{localName}</h3>
           <p className="truncate text-sm text-muted">
-            {showLocal ? localName : drug.synonyms.join(', ') || ' '}
+            {i18n.resolvedLanguage === 'en' ? drug.synonyms.join(', ') : null}
           </p>
         </div>
         <Icon name="chevronRight" className="mt-1 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-primary" />
@@ -36,6 +36,7 @@ export function DrugCard({ drug }: { drug: Drug }) {
           {isWeightBased(drug) ? t('drug.weightBased') : t('drug.fixedDose')}
         </span>
       </div>
+      <IvReference key={drug.id} id={drug.id} compact/>
       <dl className="mt-auto grid grid-cols-2 gap-2 rounded-xl bg-surface-2 p-3 text-sm">
         <div>
           <dt className="text-xs text-muted">{primaryLabel}</dt>

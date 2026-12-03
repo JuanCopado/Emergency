@@ -1,0 +1,1574 @@
+{
+  "clinical-image-interpretation": [
+    [
+      "Modalidad y calidad de imagen",
+      "Hallazgos que se ven con certeza",
+      "Límites y lectura especializada"
+    ],
+    [
+      "Modalidade e qualidade da imagem",
+      "Achados visíveis com segurança",
+      "Limites e leitura especializada"
+    ]
+  ],
+  "musculoskeletal-xray": [
+    [
+      "Región y proyecciones",
+      "Alineación, corticales y articulaciones",
+      "Fractura visible o sospecha persistente"
+    ],
+    [
+      "Região e incidências",
+      "Alinhamento, corticais e articulações",
+      "Fratura visível ou suspeita persistente"
+    ]
+  ],
+  "chest-xray": [
+    [
+      "Proyección y rotación",
+      "Vía aérea, pulmones y pleura",
+      "Silueta cardiaca y dispositivos"
+    ],
+    [
+      "Projeção e rotação",
+      "Via aérea, pulmões e pleura",
+      "Silhueta cardíaca e dispositivos"
+    ]
+  ],
+  "pocus-image": [
+    [
+      "Órgano, plano y orientación",
+      "Hallazgos durante el movimiento",
+      "Qué no excluye una imagen fija"
+    ],
+    [
+      "Órgão, plano e orientação",
+      "Achados em movimento",
+      "O que uma imagem fixa não exclui"
+    ]
+  ],
+  "ecg-image": [
+    [
+      "Trazado completo y calibración",
+      "Frecuencia, ritmo e intervalos",
+      "Derivaciones discordantes y artefactos"
+    ],
+    [
+      "Traçado completo e calibração",
+      "Frequência, ritmo e intervalos",
+      "Derivações discordantes e artefactos"
+    ]
+  ],
+  "blood-gas-image": [
+    [
+      "Tipo de muestra y hora",
+      "Valores medidos y unidades",
+      "Diferenciar cálculos del analizador"
+    ],
+    [
+      "Amostra e hora",
+      "Valores medidos e unidades",
+      "Cálculos do analisador"
+    ]
+  ],
+  "skin-wound-image": [
+    [
+      "Localización y fototipo",
+      "Extensión y estructuras expuestas",
+      "Temperatura y sensibilidad requieren exploración"
+    ],
+    [
+      "Localização e fototipo",
+      "Extensão e estruturas expostas",
+      "Temperatura e sensibilidade no exame físico"
+    ]
+  ],
+  "ct-mri-screenshot": [
+    [
+      "Modalidad, plano y ventana",
+      "Signos de lesión intracraneal",
+      "Revisar el estudio completo"
+    ],
+    [
+      "Modalidade, plano e janela",
+      "Sinais de lesão intracraniana",
+      "Revisão do estudo completo"
+    ]
+  ],
+  "ophthalmology-image": [
+    [
+      "Ojo afectado y tipo de imagen",
+      "Agudeza visual y síntomas",
+      "Lesiones que requieren oftalmología urgente"
+    ],
+    [
+      "Olho afetado e tipo de imagem",
+      "Acuidade visual e sintomas",
+      "Necessidade de oftalmologia urgente"
+    ]
+  ],
+  "other-clinical-image": [
+    [
+      "Modalidad y zona anatómica",
+      "Hallazgos visibles con certeza",
+      "Qué falta para interpretar la imagen"
+    ],
+    [
+      "Modalidade e região anatómica",
+      "Achados visíveis com segurança",
+      "Dados em falta para a interpretação"
+    ]
+  ],
+  "acute-ischemic-stroke": [
+    [
+      "Última vez sin síntomas",
+      "Déficit incapacitante e imagen urgente",
+      "Elegibilidad para reperfusión y vigilancia"
+    ],
+    [
+      "Última vez sem sintomas",
+      "Défice incapacitante e imagem urgente",
+      "Elegibilidade para reperfusão e vigilância"
+    ]
+  ],
+  "spontaneous-intracerebral-hemorrhage": [
+    [
+      "Inicio y antitrombóticos",
+      "Hemorragia, extensión y presión arterial",
+      "Reversión y valoración neuroquirúrgica"
+    ],
+    [
+      "Início e antitrombóticos",
+      "Extensão e pressão arterial",
+      "Reversão e neurocirurgia"
+    ]
+  ],
+  "acute-coronary-syndrome": [
+    [
+      "Síntomas y ECG inicial",
+      "Oclusión o patrón de alto riesgo",
+      "Reperfusión y reevaluación seriada"
+    ],
+    [
+      "Sintomas e ECG inicial",
+      "Oclusão ou padrão de alto risco",
+      "Reperfusão e reavaliação seriada"
+    ]
+  ],
+  "pulmonary-embolism": [
+    [
+      "Estabilidad hemodinámica",
+      "Probabilidad clínica y pruebas",
+      "Riesgo, anticoagulación y reperfusión"
+    ],
+    [
+      "Estabilidade hemodinâmica",
+      "Probabilidade clínica e exames",
+      "Risco, anticoagulação e reperfusão"
+    ]
+  ],
+  "sepsis-shock": [
+    [
+      "Hipoperfusión y foco probable",
+      "Cultivos y prioridad del antibiótico",
+      "Respuesta a fluidos y vasopresores"
+    ],
+    [
+      "Hipoperfusão e foco provável",
+      "Culturas e prioridade do antibiótico",
+      "Resposta a fluidos e vasopressores"
+    ]
+  ],
+  "airway-rsi": [
+    [
+      "Indicación y plan de rescate",
+      "Preoxigenación, inducción y bloqueo",
+      "Confirmación del tubo y cuidados posteriores"
+    ],
+    [
+      "Indicação e plano de resgate",
+      "Pré-oxigenação, indução e bloqueio",
+      "Confirmação do tubo e cuidados posteriores"
+    ]
+  ],
+  "pediatric-airway-rsi": [
+    [
+      "Edad, peso y equipo pediátrico",
+      "Oxigenación y riesgo fisiológico",
+      "Inducción, rescate y confirmación"
+    ],
+    [
+      "Idade, peso e material pediátrico",
+      "Oxigenação e risco fisiológico",
+      "Indução, resgate e confirmação"
+    ]
+  ],
+  "arrhythmias-cardiac-arrest": [
+    [
+      "Edad y presencia de pulso",
+      "Arritmia con circulación o parada",
+      "Causas reversibles y circuito específico"
+    ],
+    [
+      "Idade e pulso",
+      "Arritmia com circulação ou paragem",
+      "Causas reversíveis e circuito próprio"
+    ]
+  ],
+  "adult-arrhythmias": [
+    [
+      "Pulso y signos de inestabilidad",
+      "Anchura del QRS y regularidad",
+      "Cardioversión o tratamiento según ritmo"
+    ],
+    [
+      "Pulso e instabilidade",
+      "Largura do QRS e regularidade",
+      "Cardioversão ou tratamento conforme o ritmo"
+    ]
+  ],
+  "adult-cardiac-arrest": [
+    [
+      "Reconocer la parada",
+      "Distinguir los dos ritmos",
+      "Reevaluar tras cada ciclo"
+    ],
+    [
+      "Reconhecer a paragem",
+      "Distinguir os ritmos",
+      "Reavaliar após cada ciclo"
+    ]
+  ],
+  "undifferentiated-shock": [
+    [
+      "Perfusión y causa probable",
+      "Ecografía y respuesta a volumen",
+      "Tratamiento de la causa y reevaluación"
+    ],
+    [
+      "Perfusão e causa provável",
+      "Ecografia e resposta a volume",
+      "Tratamento da causa e reavaliação"
+    ]
+  ],
+  "electrolytes": [
+    [
+      "Fiabilidad de la muestra",
+      "Ion afectado y síntomas",
+      "Función renal y control de corrección"
+    ],
+    [
+      "Fiabilidade da amostra",
+      "Ião afetado e sintomas",
+      "Função renal e controlo da correção"
+    ]
+  ],
+  "sodium-emergencies": [
+    [
+      "Síntomas y tiempo de evolución",
+      "Glucemia, osmolalidad y orina",
+      "Velocidad de corrección y controles"
+    ],
+    [
+      "Sintomas e tempo de evolução",
+      "Glicemia, osmolalidade e urina",
+      "Velocidade de correção e vigilância"
+    ]
+  ],
+  "potassium-emergencies": [
+    [
+      "ECG y validez de la muestra",
+      "Protección miocárdica y redistribución",
+      "Eliminación, glucemia y rebote"
+    ],
+    [
+      "ECG e validade da amostra",
+      "Proteção miocárdica e redistribuição",
+      "Eliminação, glicemia e recorrência"
+    ]
+  ],
+  "calcium-magnesium-emergencies": [
+    [
+      "Síntomas y ECG",
+      "Calcio elemental y magnesio",
+      "Arritmia y respuesta a la reposición"
+    ],
+    [
+      "Sintomas e ECG",
+      "Cálcio elementar e magnésio",
+      "Arritmia e resposta à reposição"
+    ]
+  ],
+  "sedoanalgesia": [
+    [
+      "Riesgo y profundidad",
+      "Vigilancia y rescate",
+      "Recuperación y destino"
+    ],
+    [
+      "Risco e profundidade",
+      "Vigilância e resgate",
+      "Recuperação e destino"
+    ]
+  ],
+  "icu-sedation-analgesia-infusions": [
+    [
+      "Dolor en el paciente intubado",
+      "Objetivo y profundidad de sedación",
+      "Elección y reevaluación de la perfusión"
+    ],
+    [
+      "Dor no doente intubado",
+      "Objetivo e profundidade da sedação",
+      "Escolha e reavaliação da perfusão"
+    ]
+  ],
+  "empiric-antibiotics": [
+    [
+      "Foco, gravedad y alergias",
+      "Cultivos y resistencias locales",
+      "Cobertura y revisión del tratamiento"
+    ],
+    [
+      "Foco, gravidade e alergias",
+      "Culturas e resistências locais",
+      "Cobertura e revisão terapêutica"
+    ]
+  ],
+  "anaphylaxis": [
+    [
+      "Afectación respiratoria o circulatoria",
+      "Adrenalina intramuscular",
+      "Respuesta y riesgo de recurrencia"
+    ],
+    [
+      "Compromisso respiratório ou circulatório",
+      "Adrenalina intramuscular",
+      "Resposta e risco de recorrência"
+    ]
+  ],
+  "toxicology": [
+    [
+      "Exposición, cantidad y hora",
+      "Estabilización y toxíndrome",
+      "Descontaminación, antídoto y seguimiento"
+    ],
+    [
+      "Exposição, quantidade e hora",
+      "Estabilização e toxíndrome",
+      "Descontaminação, antídoto e seguimento"
+    ]
+  ],
+  "pediatric-emergencies": [
+    [
+      "Aspecto, respiración y circulación",
+      "Peso medido y dosis máximas",
+      "Reevaluación y protección del menor"
+    ],
+    [
+      "Aspeto, respiração e circulação",
+      "Peso medido e doses máximas",
+      "Reavaliação e proteção da criança"
+    ]
+  ],
+  "pediatric-procedural-sedation": [
+    [
+      "Riesgo y requisitos de sedación",
+      "Vía, monitorización y rescate",
+      "Recuperación supervisada"
+    ],
+    [
+      "Risco e condições de sedação",
+      "Via, monitorização e resgate",
+      "Recuperação supervisionada"
+    ]
+  ],
+  "pediatric-acute-respiratory-support": [
+    [
+      "Trabajo respiratorio y oxigenación",
+      "Dispositivo y flujo según peso",
+      "Respuesta y escalada del soporte"
+    ],
+    [
+      "Trabalho respiratório e oxigenação",
+      "Dispositivo e fluxo por peso",
+      "Resposta e intensificação do suporte"
+    ]
+  ],
+  "pediatric-cns-infection": [
+    [
+      "Edad y sospecha de meningitis",
+      "Muestras y prioridad del tratamiento",
+      "Cobertura según edad y evolución"
+    ],
+    [
+      "Idade e suspeita de meningite",
+      "Amostras e prioridade terapêutica",
+      "Cobertura por idade e evolução"
+    ]
+  ],
+  "pediatric-dka": [
+    [
+      "Perfusión y estado neurológico",
+      "Fluidos, insulina y potasio",
+      "Vigilancia de lesión cerebral"
+    ],
+    [
+      "Perfusão e estado neurológico",
+      "Fluidos, insulina e potássio",
+      "Vigilância de lesão cerebral"
+    ]
+  ],
+  "pediatric-sepsis": [
+    [
+      "Perfusión y grupo de edad",
+      "Foco y prioridad antimicrobiana",
+      "Respuesta y soporte circulatorio"
+    ],
+    [
+      "Perfusão e grupo etário",
+      "Foco e prioridade antimicrobiana",
+      "Resposta e suporte circulatório"
+    ]
+  ],
+  "pediatric-hematology-oncology-emergencies": [
+    [
+      "Fiebre y neutropenia",
+      "Cultivos y antibiótico precoz",
+      "Complicaciones y equipo de oncología"
+    ],
+    [
+      "Febre e neutropenia",
+      "Culturas e antibiótico precoce",
+      "Complicações e equipa de oncologia"
+    ]
+  ],
+  "pediatric-drowning-hypothermia": [
+    [
+      "Inmersión y temperatura",
+      "Oxigenación y recalentamiento",
+      "Causa de la inmersión y observación"
+    ],
+    [
+      "Imersão e temperatura",
+      "Oxigenação e reaquecimento",
+      "Causa da imersão e observação"
+    ]
+  ],
+  "pediatric-foreign-body-emergencies": [
+    [
+      "Aspiración o ingestión",
+      "Obstrucción completa o parcial",
+      "Localización y extracción especializada"
+    ],
+    [
+      "Aspiração ou ingestão",
+      "Obstrução completa ou parcial",
+      "Localização e extração especializada"
+    ]
+  ],
+  "pediatric-hypertensive-emergency": [
+    [
+      "Presión confirmada para la edad",
+      "Lesión aguda de órgano",
+      "Reducción controlada y vigilancia"
+    ],
+    [
+      "Pressão confirmada para a idade",
+      "Lesão aguda de órgão",
+      "Redução controlada e vigilância"
+    ]
+  ],
+  "pediatric-major-trauma": [
+    [
+      "Hemorragia catastrófica",
+      "Vía aérea y columna cervical",
+      "Lesiones ocultas y traslado"
+    ],
+    [
+      "Hemorragia catastrófica",
+      "Via aérea e coluna cervical",
+      "Lesões ocultas e transferência"
+    ]
+  ],
+  "pediatric-head-injury": [
+    [
+      "Mecanismo y nivel de conciencia",
+      "Criterios de imagen u observación",
+      "Deterioro neurológico y destino"
+    ],
+    [
+      "Mecanismo e consciência",
+      "Critérios de imagem ou observação",
+      "Deterioração neurológica e destino"
+    ]
+  ],
+  "pediatric-abdominal-surgical-emergencies": [
+    [
+      "Dolor y signos de alarma",
+      "Invaginación u otra causa quirúrgica",
+      "Imagen y valoración por cirugía"
+    ],
+    [
+      "Dor e sinais de alarme",
+      "Invaginação ou outra causa cirúrgica",
+      "Imagem e avaliação cirúrgica"
+    ]
+  ],
+  "pediatric-adrenal-crisis": [
+    [
+      "Antecedentes y signos de crisis",
+      "Hidrocortisona de estrés y glucemia",
+      "Shock y vigilancia hidroelectrolítica"
+    ],
+    [
+      "Antecedentes e sinais de crise",
+      "Hidrocortisona de stress e glicemia",
+      "Choque e vigilância hidroeletrolítica"
+    ]
+  ],
+  "pediatric-burns": [
+    [
+      "Enfriamiento y riesgo de hipotermia",
+      "Profundidad y superficie quemada",
+      "Fluidos y derivación especializada"
+    ],
+    [
+      "Arrefecimento e risco de hipotermia",
+      "Profundidade e superfície queimada",
+      "Fluidos e referenciação"
+    ]
+  ],
+  "pediatric-toxicology": [
+    [
+      "Producto, tiempo y cantidad por kg",
+      "Riesgo y descontaminación selectiva",
+      "Antídoto y control analítico"
+    ],
+    [
+      "Produto, tempo e quantidade por kg",
+      "Risco e descontaminação seletiva",
+      "Antídoto e controlo analítico"
+    ]
+  ],
+  "pediatric-acute-asthma": [
+    [
+      "Gravedad y signos de agotamiento",
+      "Oxígeno y broncodilatadores",
+      "Respuesta y criterios de escalada"
+    ],
+    [
+      "Gravidade e sinais de exaustão",
+      "Oxigénio e broncodilatação",
+      "Resposta e risco de falência ventilatória"
+    ]
+  ],
+  "pediatric-emergency-medications": [
+    [
+      "Peso medido y concentración",
+      "Dosis por kg y máximo permitido",
+      "Verificación independiente del volumen"
+    ],
+    [
+      "Peso medido e concentração",
+      "Dose por kg e máximo permitido",
+      "Verificação independente do volume"
+    ]
+  ],
+  "pediatric-outpatient-medications": [
+    [
+      "Indicación, edad y alergias",
+      "Presentación y cantidad por toma",
+      "Horario, duración y explicación familiar"
+    ],
+    [
+      "Indicação, idade e alergias",
+      "Apresentação e quantidade por toma",
+      "Horário, duração e explicação à família"
+    ]
+  ],
+  "pediatric-iv-fluid-therapy": [
+    [
+      "Perfusión e hidratación",
+      "Reanimación, déficit o mantenimiento",
+      "Balance, glucosa y electrolitos"
+    ],
+    [
+      "Perfusão e hidratação",
+      "Reanimação, défice ou manutenção",
+      "Balanço, glicose e eletrólitos"
+    ]
+  ],
+  "pediatric-electrolyte-emergencies": [
+    [
+      "Síntomas y ECG",
+      "Ion afectado y tratamiento específico",
+      "Controles tras la corrección"
+    ],
+    [
+      "Sintomas e ECG",
+      "Ião afetado e tratamento específico",
+      "Controlo após a correção"
+    ]
+  ],
+  "pediatric-blood-transfusion-major-hemorrhage": [
+    [
+      "Sangrado y estabilidad",
+      "Protocolo de hemorragia masiva",
+      "Componentes, antifibrinolítico y control"
+    ],
+    [
+      "Hemorragia e estabilidade",
+      "Protocolo de hemorragia maciça",
+      "Componentes, antifibrinolítico e controlo"
+    ]
+  ],
+  "febrile-infant-0-90-days": [
+    [
+      "Edad exacta en días",
+      "Aspecto y riesgo de infección invasiva",
+      "Pruebas, observación y seguimiento"
+    ],
+    [
+      "Idade exata em dias",
+      "Aspeto e risco de infeção invasiva",
+      "Exames, observação e seguimento"
+    ]
+  ],
+  "bronchiolitis": [
+    [
+      "Edad, apneas y alimentación",
+      "Esfuerzo respiratorio y saturación",
+      "Soporte y criterios de ingreso"
+    ],
+    [
+      "Idade, apneias e alimentação",
+      "Esforço respiratório e saturação",
+      "Suporte e critérios de internamento"
+    ]
+  ],
+  "croup": [
+    [
+      "Estridor en reposo",
+      "Gravedad y diagnósticos alternativos",
+      "Respuesta y tiempo de observación"
+    ],
+    [
+      "Estridor em repouso",
+      "Gravidade e diagnósticos alternativos",
+      "Resposta e período de observação"
+    ]
+  ],
+  "pediatric-dehydration-shock": [
+    [
+      "Pérdidas y estado mental",
+      "Tolerancia oral y perfusión",
+      "Rehidratación y respuesta"
+    ],
+    [
+      "Perdas e estado mental",
+      "Tolerância oral e perfusão",
+      "Reidratação e resposta"
+    ]
+  ],
+  "pediatric-shock": [
+    [
+      "Perfusión y tipo de shock",
+      "Volumen según contexto",
+      "Reevaluar sobrecarga y soporte vasoactivo"
+    ],
+    [
+      "Perfusão e tipo de choque",
+      "Volume conforme o contexto",
+      "Reavaliar sobrecarga e suporte vasoativo"
+    ]
+  ],
+  "pediatric-arrhythmias": [
+    [
+      "Peso, pulso y perfusión",
+      "Bradicardia o taquicardia",
+      "Estabilidad y circuito de reanimación"
+    ],
+    [
+      "Peso, pulso e perfusão",
+      "Bradicardia ou taquicardia",
+      "Estabilidade e circuito de reanimação"
+    ]
+  ],
+  "pediatric-cardiac-arrest": [
+    [
+      "Edad y contexto del colapso",
+      "Ritmo desfibrilable o no desfibrilable",
+      "Ciclos y causas reversibles"
+    ],
+    [
+      "Idade e contexto do colapso",
+      "Ritmo desfibrilhável ou não",
+      "Ciclos e causas reversíveis"
+    ]
+  ],
+  "pediatric-status-epilepticus": [
+    [
+      "Duración y glucemia",
+      "Plan de rescate y dosis ya recibidas",
+      "Persistencia y escalada del tratamiento"
+    ],
+    [
+      "Duração e glicemia",
+      "Plano de resgate e doses prévias",
+      "Persistência e escalada terapêutica"
+    ]
+  ],
+  "trauma-major-hemorrhage": [
+    [
+      "Control del sangrado",
+      "Activación del protocolo local",
+      "Transfusión, temperatura y coagulación"
+    ],
+    [
+      "Controlo da hemorragia",
+      "Ativação do protocolo local",
+      "Transfusão, temperatura e coagulação"
+    ]
+  ],
+  "major-burns": [
+    [
+      "Interrumpir la exposición",
+      "Profundidad y extensión",
+      "Reanimación y centro de quemados"
+    ],
+    [
+      "Interrupção da exposição",
+      "Profundidade e extensão",
+      "Reanimação e centro de queimados"
+    ]
+  ],
+  "smoke-inhalation-toxic-injury": [
+    [
+      "Humo y espacio cerrado",
+      "Vía aérea, oxígeno y monóxido de carbono",
+      "Toxicidad sistémica y observación"
+    ],
+    [
+      "Fumo e espaço fechado",
+      "Via aérea, oxigénio e monóxido de carbono",
+      "Toxicidade sistémica e observação"
+    ]
+  ],
+  "obstetric-emergencies": [
+    [
+      "Edad gestacional o puerperio",
+      "Hemorragia, hipertensión y convulsiones",
+      "Estabilización materna y equipo obstétrico"
+    ],
+    [
+      "Idade gestacional ou puerpério",
+      "Hemorragia, hipertensão e convulsões",
+      "Estabilização materna e equipa obstétrica"
+    ]
+  ],
+  "hypertensive-emergencies": [
+    [
+      "Presión y lesión aguda de órgano",
+      "Objetivo según síndrome",
+      "Titulación y vigilancia"
+    ],
+    [
+      "Pressão e lesão aguda de órgão",
+      "Objetivo conforme a síndrome",
+      "Titulação e vigilância"
+    ]
+  ],
+  "iv-antihypertensive-selection": [
+    [
+      "Síndrome y contraindicaciones",
+      "Elección del agente IV",
+      "Objetivo y respuesta hemodinámica"
+    ],
+    [
+      "Síndrome e contraindicações",
+      "Escolha do fármaco IV",
+      "Objetivo e resposta hemodinâmica"
+    ]
+  ],
+  "acute-respiratory-failure": [
+    [
+      "Hipoxemia o hipercapnia",
+      "Objetivo de saturación y soporte",
+      "Fracaso respiratorio y escalada"
+    ],
+    [
+      "Hipoxemia ou hipercapnia",
+      "Alvo de saturação e suporte",
+      "Falência respiratória e escalada"
+    ]
+  ],
+  "acute-severe-asthma": [
+    [
+      "Habla, esfuerzo y agotamiento",
+      "Oxígeno y broncodilatación",
+      "Respuesta y riesgo de fracaso ventilatorio"
+    ],
+    [
+      "Fala, esforço e exaustão",
+      "Oxigénio e broncodilatação",
+      "Resposta e risco de falência ventilatória"
+    ]
+  ],
+  "copd-exacerbation": [
+    [
+      "Síntomas y diagnósticos alternativos",
+      "Oxígeno controlado y gasometría",
+      "Broncodilatadores y soporte ventilatorio"
+    ],
+    [
+      "Sintomas e diagnósticos alternativos",
+      "Oxigénio controlado e gasimetria",
+      "Broncodilatadores e suporte ventilatório"
+    ]
+  ],
+  "life-threatening-hemoptysis": [
+    [
+      "Amenaza sobre la vía aérea",
+      "Control del sangrado y anticoagulación",
+      "Localización y tratamiento especializado"
+    ],
+    [
+      "Ameaça à via aérea",
+      "Controlo da hemorragia e anticoagulação",
+      "Localização e tratamento especializado"
+    ]
+  ],
+  "oxygen-therapy-emergency": [
+    [
+      "Riesgo de hipercapnia",
+      "Objetivo de saturación y dispositivo",
+      "Reevaluación y gasometría"
+    ],
+    [
+      "Risco de hipercapnia",
+      "Alvo de saturação e dispositivo",
+      "Reavaliação e gasimetria"
+    ]
+  ],
+  "high-flow-nasal-oxygen": [
+    [
+      "Indicación y flujo inicial",
+      "Trabajo respiratorio e índice ROX",
+      "Fracaso y escalada sin demora"
+    ],
+    [
+      "Indicação e fluxo inicial",
+      "Trabalho respiratório e índice ROX",
+      "Falência e escalada sem demora"
+    ]
+  ],
+  "noninvasive-ventilation": [
+    [
+      "Indicación y contraindicaciones",
+      "Interfaz y tolerancia",
+      "Respuesta clínica y gasométrica"
+    ],
+    [
+      "Indicação e contraindicações",
+      "Interface e tolerância",
+      "Resposta clínica e gasimétrica"
+    ]
+  ],
+  "tension-pneumothorax": [
+    [
+      "Sospecha e inestabilidad",
+      "Prioridad de la descompresión",
+      "Respuesta y drenaje definitivo"
+    ],
+    [
+      "Suspeita e instabilidade",
+      "Prioridade da descompressão",
+      "Resposta e drenagem definitiva"
+    ]
+  ],
+  "observation-discharge": [
+    [
+      "Riesgo y evolución",
+      "Pruebas pendientes y apoyo en casa",
+      "Señales de alarma y revisión"
+    ],
+    [
+      "Risco e evolução",
+      "Exames pendentes e apoio em casa",
+      "Sinais de alarme e revisão"
+    ]
+  ],
+  "status-epilepticus": [
+    [
+      "Tiempo de crisis y glucemia",
+      "Benzodiacepina y dosis previas",
+      "Persistencia, segunda línea y cuidados críticos"
+    ],
+    [
+      "Duração da crise e glicemia",
+      "Benzodiazepina e doses prévias",
+      "Persistência, segunda linha e cuidados intensivos"
+    ]
+  ],
+  "altered-consciousness": [
+    [
+      "ABC y glucosa",
+      "Causas reversibles y estructurales",
+      "Reevaluación y destino"
+    ],
+    [
+      "ABC e glicose",
+      "Causas reversíveis e estruturais",
+      "Reavaliação e destino"
+    ]
+  ],
+  "headache-sah": [
+    [
+      "Inicio súbito y signos de alarma",
+      "Tiempo hasta la TC",
+      "Riesgo residual y estudio adicional"
+    ],
+    [
+      "Início súbito e sinais de alarme",
+      "Tempo até à TC",
+      "Risco residual e estudo adicional"
+    ]
+  ],
+  "cns-infection": [
+    [
+      "Meningitis o encefalitis",
+      "Tratamiento precoz y muestras",
+      "Seguridad de la punción lumbar"
+    ],
+    [
+      "Meningite ou encefalite",
+      "Tratamento precoce e amostras",
+      "Segurança da punção lombar"
+    ]
+  ],
+  "traumatic-intracranial-mass-effect": [
+    [
+      "Deterioro y signos de herniación",
+      "Imagen y consulta neuroquirúrgica",
+      "Selección y control de medidas de rescate"
+    ],
+    [
+      "Deterioração e sinais de herniação",
+      "Imagem e neurocirurgia",
+      "Medidas de resgate e controlo"
+    ]
+  ],
+  "acute-spinal-cord-compression": [
+    [
+      "Déficit nuevo y nivel sensitivo",
+      "Origen traumático, tumoral o infeccioso",
+      "Resonancia y equipo de columna"
+    ],
+    [
+      "Défice recente e nível sensitivo",
+      "Trauma, tumor ou infeção",
+      "Ressonância e equipa de coluna"
+    ]
+  ],
+  "cauda-equina-conus-emergency": [
+    [
+      "Síntomas esfinterianos y perineales",
+      "Exploración neurológica de las piernas",
+      "Resonancia urgente y valoración especializada"
+    ],
+    [
+      "Sintomas esfincterianos e perineais",
+      "Exame neurológico dos membros inferiores",
+      "Ressonância urgente e avaliação especializada"
+    ]
+  ],
+  "upper-gi-bleeding": [
+    [
+      "Shock y hemorragia activa",
+      "Origen varicoso o no varicoso",
+      "Transfusión y endoscopia"
+    ],
+    [
+      "Choque e hemorragia ativa",
+      "Origem varicosa ou não varicosa",
+      "Transfusão e endoscopia"
+    ]
+  ],
+  "lower-gi-bleeding": [
+    [
+      "Perfusión y sangrado persistente",
+      "Estratificación del paciente estable",
+      "Angio-TC o estudio endoscópico"
+    ],
+    [
+      "Perfusão e hemorragia persistente",
+      "Estratificação do doente estável",
+      "Angio-TC ou estudo endoscópico"
+    ]
+  ],
+  "acute-mesenteric-ischemia": [
+    [
+      "Dolor, riesgo vascular y perfusión",
+      "Angio-TC y mecanismo de isquemia",
+      "Valoración quirúrgica y vascular"
+    ],
+    [
+      "Dor, risco vascular e perfusão",
+      "Angio-TC e mecanismo de isquemia",
+      "Avaliação cirúrgica e vascular"
+    ]
+  ],
+  "acute-abdomen": [
+    [
+      "Estabilidad y signos peritoneales",
+      "Embarazo y causas graves",
+      "Imagen y decisión quirúrgica"
+    ],
+    [
+      "Estabilidade e sinais peritoneais",
+      "Gravidez e causas graves",
+      "Imagem e decisão cirúrgica"
+    ]
+  ],
+  "abdominal-aortic-aneurysm": [
+    [
+      "Dolor, síncope y shock",
+      "Ecografía y estabilidad para traslado",
+      "Activación vascular y control hemodinámico"
+    ],
+    [
+      "Dor, síncope e choque",
+      "Ecografia e estabilidade para transferência",
+      "Ativação vascular e controlo hemodinâmico"
+    ]
+  ],
+  "urologic-emergencies": [
+    [
+      "Obstrucción, infección o torsión",
+      "Orina, función renal e imagen",
+      "Necesidad de drenaje o cirugía"
+    ],
+    [
+      "Obstrução, infeção ou torção",
+      "Urina, função renal e imagem",
+      "Necessidade de drenagem ou cirurgia"
+    ]
+  ],
+  "endocrine-metabolic": [
+    [
+      "Glucemia y estado circulatorio",
+      "Trastorno hormonal o metabólico",
+      "Circuito específico y controles"
+    ],
+    [
+      "Glicemia e estado circulatório",
+      "Alteração hormonal ou metabólica",
+      "Circuito específico e vigilância"
+    ]
+  ],
+  "adrenal-crisis": [
+    [
+      "Riesgo suprarrenal y shock",
+      "Glucocorticoide y restauración de volumen",
+      "Respuesta y causa precipitante"
+    ],
+    [
+      "Risco suprarrenal e choque",
+      "Glucocorticoide e reposição de volume",
+      "Resposta e causa precipitante"
+    ]
+  ],
+  "thyroid-storm": [
+    [
+      "Fiebre, taquicardia y alteración neurológica",
+      "Control hormonal y cardiovascular",
+      "Soporte y búsqueda del desencadenante"
+    ],
+    [
+      "Febre, taquicardia e alteração neurológica",
+      "Controlo hormonal e cardiovascular",
+      "Suporte e procura do desencadeante"
+    ]
+  ],
+  "myxedema-coma": [
+    [
+      "Hipotermia y deterioro mental",
+      "Cobertura suprarrenal y hormona tiroidea",
+      "Ventilación y vigilancia intensiva"
+    ],
+    [
+      "Hipotermia e alteração mental",
+      "Cobertura suprarrenal e hormona tiroideia",
+      "Ventilação e vigilância intensiva"
+    ]
+  ],
+  "diabetic-ketoacidosis-hhs": [
+    [
+      "Cetonas, acidosis y osmolalidad",
+      "Reposición de volumen y potasio",
+      "Insulina y criterios de resolución"
+    ],
+    [
+      "Cetonas, acidose e osmolalidade",
+      "Reposição de volume e potássio",
+      "Insulina e critérios de resolução"
+    ]
+  ],
+  "acid-base-emergencies": [
+    [
+      "Muestra y pH",
+      "Trastorno primario y compensación",
+      "Brecha aniónica y trastornos mixtos"
+    ],
+    [
+      "Amostra e pH",
+      "Distúrbio primário e compensação",
+      "Hiato aniónico e distúrbios mistos"
+    ]
+  ],
+  "aki-nephrology": [
+    [
+      "Creatinina basal y diuresis",
+      "Perfusión, fármacos y obstrucción",
+      "Complicaciones y soporte renal"
+    ],
+    [
+      "Creatinina basal e diurese",
+      "Perfusão, fármacos e obstrução",
+      "Complicações e suporte renal"
+    ]
+  ],
+  "rhabdomyolysis": [
+    [
+      "Lesión muscular y causa",
+      "Potasio, creatincinasa y función renal",
+      "Fluidos y síndrome compartimental"
+    ],
+    [
+      "Lesão muscular e causa",
+      "Potássio, creatina quinase e função renal",
+      "Fluidos e síndrome compartimental"
+    ]
+  ],
+  "acute-liver-failure": [
+    [
+      "Encefalopatía y coagulación",
+      "Causa y posible toxicidad por paracetamol",
+      "Edema cerebral y centro de trasplante"
+    ],
+    [
+      "Encefalopatia e coagulação",
+      "Causa e possível toxicidade por paracetamol",
+      "Edema cerebral e centro de transplante"
+    ]
+  ],
+  "pancreatitis": [
+    [
+      "Dolor, enzimas e imagen",
+      "Gravedad, analgesia y volumen",
+      "Nutrición y complicaciones"
+    ],
+    [
+      "Dor, enzimas e imagem",
+      "Gravidade, analgesia e volume",
+      "Nutrição e complicações"
+    ]
+  ],
+  "hematology-oncology": [
+    [
+      "Fiebre o deterioro en oncología",
+      "Neutropenia y lisis tumoral",
+      "Compresión o compromiso respiratorio"
+    ],
+    [
+      "Febre ou deterioração em oncologia",
+      "Neutropenia e lise tumoral",
+      "Compressão ou compromisso respiratório"
+    ]
+  ],
+  "anticoagulation-reversal": [
+    [
+      "Fármaco y última dosis",
+      "Gravedad y localización del sangrado",
+      "Reversión específica y control"
+    ],
+    [
+      "Fármaco e última dose",
+      "Gravidade e local da hemorragia",
+      "Reversão específica e controlo"
+    ]
+  ],
+  "medication-selection-safety": [
+    [
+      "Indicación y objetivo",
+      "Contraindicaciones e interacciones",
+      "Presentación, dosis y seguimiento"
+    ],
+    [
+      "Indicação e objetivo",
+      "Contraindicações e interações",
+      "Apresentação, dose e seguimento"
+    ]
+  ],
+  "ophthalmology-emergencies": [
+    [
+      "Visión y dolor",
+      "Exposición química o trauma ocular",
+      "Pérdida súbita y valoración urgente"
+    ],
+    [
+      "Visão e dor",
+      "Exposição química ou trauma ocular",
+      "Perda súbita e avaliação urgente"
+    ]
+  ],
+  "ent-emergencies": [
+    [
+      "Vía aérea y deglución",
+      "Infección profunda o hemorragia",
+      "Control local y derivación"
+    ],
+    [
+      "Via aérea e deglutição",
+      "Infeção profunda ou hemorragia",
+      "Controlo local e referenciação"
+    ]
+  ],
+  "dermatology-severe": [
+    [
+      "Piel, mucosas y extensión",
+      "Medicamentos sospechosos",
+      "Toxicidad sistémica y derivación"
+    ],
+    [
+      "Pele, mucosas e extensão",
+      "Fármacos suspeitos",
+      "Toxicidade sistémica e referenciação"
+    ]
+  ],
+  "soft-tissue-infections": [
+    [
+      "Dolor y velocidad de progresión",
+      "Absceso o infección necrosante",
+      "Drenaje y control del foco"
+    ],
+    [
+      "Dor e rapidez da progressão",
+      "Abcesso ou infeção necrosante",
+      "Drenagem e controlo do foco"
+    ]
+  ],
+  "orthopedic-emergencies": [
+    [
+      "Lesión abierta o deformidad",
+      "Estado neurovascular antes y después",
+      "Inmovilización y cirugía"
+    ],
+    [
+      "Lesão aberta ou deformidade",
+      "Estado neurovascular antes e depois",
+      "Imobilização e cirurgia"
+    ]
+  ],
+  "acute-musculoskeletal-pain": [
+    [
+      "Mecanismo y exploración",
+      "Compromiso vascular o compartimental",
+      "Analgesia y reevaluación"
+    ],
+    [
+      "Mecanismo e exame",
+      "Compromisso vascular ou compartimental",
+      "Analgesia e reavaliação"
+    ]
+  ],
+  "emergency-procedures": [
+    [
+      "Tipo de procedimiento",
+      "Preparación y recursos necesarios",
+      "Guía específica y comprobación final"
+    ],
+    [
+      "Tipo de procedimento",
+      "Preparação e recursos necessários",
+      "Guia específico e verificação final"
+    ]
+  ],
+  "geriatric-emergencies": [
+    [
+      "Función basal y fragilidad",
+      "Presentación atípica y medicación",
+      "Caídas y apoyo al alta"
+    ],
+    [
+      "Função basal e fragilidade",
+      "Apresentação atípica e medicação",
+      "Quedas e apoio após a alta"
+    ]
+  ],
+  "delirium": [
+    [
+      "Cambio agudo y fluctuación",
+      "Cribado y límites del 4AT",
+      "Causas precipitantes y seguridad"
+    ],
+    [
+      "Alteração aguda e flutuação",
+      "Rastreio e limites do 4AT",
+      "Precipitantes e segurança"
+    ]
+  ],
+  "syncope-falls-frailty": [
+    [
+      "Síncope o caída",
+      "Riesgo cardiaco y fragilidad",
+      "Observación y supervisión"
+    ],
+    [
+      "Síncope ou queda",
+      "Risco cardíaco e fragilidade",
+      "Observação e supervisão"
+    ]
+  ],
+  "psychiatric-emergencies": [
+    [
+      "Estabilidad médica y seguridad",
+      "Desescalada verbal",
+      "Valoración específica y destino"
+    ],
+    [
+      "Estabilidade médica e segurança",
+      "Desescalada verbal",
+      "Avaliação específica e destino"
+    ]
+  ],
+  "suicide-risk": [
+    [
+      "Ideación, intención y acceso a medios",
+      "Protección inmediata y atención médica",
+      "Evaluación psicosocial y plan de seguridad"
+    ],
+    [
+      "Ideação, intenção e acesso a meios",
+      "Proteção imediata e cuidados médicos",
+      "Avaliação psicossocial e plano de segurança"
+    ]
+  ],
+  "alcohol-withdrawal": [
+    [
+      "Último consumo y abstinencia previa",
+      "Gravedad y límites de las escalas",
+      "Tratamiento monitorizado y reevaluación"
+    ],
+    [
+      "Último consumo e abstinência anterior",
+      "Gravidade e limites das escalas",
+      "Tratamento monitorizado e reavaliação"
+    ]
+  ],
+  "environmental-emergencies": [
+    [
+      "Exposición y temperatura central",
+      "Calor, frío o inmersión",
+      "Soporte y vigilancia de complicaciones"
+    ],
+    [
+      "Exposição e temperatura central",
+      "Calor, frio ou imersão",
+      "Suporte e vigilância de complicações"
+    ]
+  ],
+  "emergency-infectious-diseases": [
+    [
+      "Exposición y aislamiento",
+      "Muestras y foco probable",
+      "Tratamiento empírico y control del foco"
+    ],
+    [
+      "Exposição e isolamento",
+      "Amostras e foco provável",
+      "Terapêutica empírica e controlo do foco"
+    ]
+  ],
+  "non-coronary-chest-pain": [
+    [
+      "Inestabilidad y amenazas inmediatas",
+      "Causas vasculares, pulmonares y pericárdicas",
+      "Circuito por causa y observación"
+    ],
+    [
+      "Instabilidade e ameaças imediatas",
+      "Causas vasculares, pulmonares e pericárdicas",
+      "Circuito por causa e observação"
+    ]
+  ],
+  "acute-heart-failure": [
+    [
+      "Congestión y perfusión",
+      "Ecografía y oxigenación",
+      "Presión arterial y respuesta terapéutica"
+    ],
+    [
+      "Congestão e perfusão",
+      "Ecografia e oxigenação",
+      "Pressão arterial e resposta terapêutica"
+    ]
+  ],
+  "cardiogenic-shock": [
+    [
+      "Hipoperfusión y causa cardiaca",
+      "Equipo de shock y ecografía",
+      "Soporte y tratamiento de la causa"
+    ],
+    [
+      "Hipoperfusão e causa cardíaca",
+      "Equipa de choque e ecografia",
+      "Suporte e tratamento da causa"
+    ]
+  ],
+  "vasoactive-inotrope-infusions": [
+    [
+      "Perfil hemodinámico",
+      "Acceso, bomba y concentración",
+      "Titulación y extravasación"
+    ],
+    [
+      "Perfil hemodinâmico",
+      "Acesso, bomba e concentração",
+      "Titulação e extravasamento"
+    ]
+  ],
+  "acute-aortic-syndrome": [
+    [
+      "Dolor y signos de malperfusión",
+      "Estabilidad para imagen",
+      "Control hemodinámico y equipo aórtico"
+    ],
+    [
+      "Dor e sinais de má perfusão",
+      "Estabilidade para imagem",
+      "Controlo hemodinâmico e equipa aórtica"
+    ]
+  ],
+  "cardiac-tamponade-pericardial-emergency": [
+    [
+      "Shock y derrame pericárdico",
+      "Ecografía inmediata",
+      "Drenaje y equipo especializado"
+    ],
+    [
+      "Choque e derrame pericárdico",
+      "Ecografia imediata",
+      "Drenagem e equipa especializada"
+    ]
+  ],
+  "critical-valvular-disease": [
+    [
+      "Soplo nuevo y deterioro",
+      "Lesión valvular y hemodinámica",
+      "Ecocardiografía y equipo cardiaco"
+    ],
+    [
+      "Sopro recente e deterioração",
+      "Lesão valvular e hemodinâmica",
+      "Ecocardiografia e equipa cardíaca"
+    ]
+  ],
+  "infective-endocarditis": [
+    [
+      "Fiebre y factores de riesgo",
+      "Hemocultivos y ecocardiografía",
+      "Complicaciones y tratamiento dirigido"
+    ],
+    [
+      "Febre e fatores de risco",
+      "Hemoculturas e ecocardiografia",
+      "Complicações e tratamento dirigido"
+    ]
+  ],
+  "dvt": [
+    [
+      "Probabilidad previa",
+      "Dímero D y ecografía proximal",
+      "Riesgo residual y repetición del estudio"
+    ],
+    [
+      "Probabilidade prévia",
+      "Dímero D e ecografia proximal",
+      "Risco residual e repetição do exame"
+    ]
+  ],
+  "device-complications": [
+    [
+      "Tipo de dispositivo",
+      "Fallo eléctrico, infección o desplazamiento",
+      "Estabilización y revisión especializada"
+    ],
+    [
+      "Tipo de dispositivo",
+      "Falha elétrica, infeção ou deslocação",
+      "Estabilização e revisão especializada"
+    ]
+  ],
+  "ecg-pocus-integration": [
+    [
+      "Pregunta clínica",
+      "Correlación entre ECG y ecografía",
+      "Discordancias y límites técnicos"
+    ],
+    [
+      "Questão clínica",
+      "Correlação entre ECG e ecografia",
+      "Discordâncias e limites técnicos"
+    ]
+  ],
+  "pocus": [
+    [
+      "Pregunta y ventana",
+      "Hallazgos en el contexto clínico",
+      "Limitaciones y registro del estudio"
+    ],
+    [
+      "Questão e janela",
+      "Achados no contexto clínico",
+      "Limitações e registo do exame"
+    ]
+  ],
+  "clinical-scores-calculators": [
+    [
+      "Escala adecuada a la población",
+      "Datos obligatorios y unidades",
+      "Interpretación y límites de aplicación"
+    ],
+    [
+      "Escala adequada à população",
+      "Dados obrigatórios e unidades",
+      "Interpretação e limites de aplicação"
+    ]
+  ],
+  "clinical-note-diagnostic-support": [
+    [
+      "Motivo y antecedentes",
+      "Hallazgos y diagnóstico diferencial",
+      "Incertidumbre y plan de revisión"
+    ],
+    [
+      "Motivo e antecedentes",
+      "Achados e diagnóstico diferencial",
+      "Incerteza e plano de revisão"
+    ]
+  ],
+  "final-human-review-gate": [
+    [
+      "Alcance y evidencia",
+      "Hallazgos pendientes y discrepancias",
+      "Decisión humana documentada"
+    ],
+    [
+      "Âmbito e evidência",
+      "Achados pendentes e discrepâncias",
+      "Decisão humana documentada"
+    ]
+  ]
+}

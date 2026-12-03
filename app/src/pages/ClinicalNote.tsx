@@ -1,3 +1,4 @@
+import QuickPlan from './QuickPlan';
 import type { LangCode } from '../i18n';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import ModalityEntry from '../clinical-note/ModalityEntry';
@@ -946,6 +947,7 @@ function ClinicalNoteEditor(){
    </section>}
 
    {tab==='mcdt'&&<section className="space-y-4">
+
     <FastCalculationsPanel calculations={fastCalcs} onRemove={item=>{forgetCalculation(item.source,item.id);setFastCalcs(recallCalculations());}}/>
     <TestsCalculationPanel reports={reports} selected={testsSelected} onSelect={report=>void prepareTests(report)} calculator={testsCalculator}
       onCalculatorChange={id=>{setTestsCalculator(id);setTestsCandidate(null);setTestsResult(null);setTestsIssues([]);setTestsError(null);if(testsSelected)void prepareTests(testsSelected,id);}}
@@ -1020,6 +1022,7 @@ function ClinicalNoteEditor(){
    </section>}
 
    {tab==='plan'&&<section className="space-y-4">
+    {import.meta.env.DEV && (chief.trim()||hpi.trim()) && <QuickPlan key={JSON.stringify([chief,hpi,age,ageUnit,therapyWeight,meds,allergies])} text={[chief,hpi,age?age+(ageUnit==='years'?' años':' meses'):'',therapyWeight?therapyWeight+' kg':'',meds,allergies].join(' ')} lang={i18n.resolvedLanguage??'es'}/>}
     {therapeuticPlan&&(finalPlanText||workspacePlanTransfer)&&<FinalPlanTransferPanel text={finalPlanText} ignoredFields={finalPlanSource.ignoredFields} sectionLabels={workspaceCopy.labels} state={structuredPlanTransferState} copy={workspaceCopy} labels={therapyCopy} current={therapeuticPlan.sections} busy={busy} canUndo={Boolean(workspacePlanTransfer)} transferredTarget={workspacePlanTransfer?.field??null} onApply={transferFinalPlan} onUndo={undoFinalPlan}/>}
     <MedicationReviewCard allergies={allergies} meds={meds} plan={therapeuticPlan ? THERAPEUTIC_SECTION_KEYS.map(key => therapeuticPlan.sections[key]).join('\n\n') : plan} planState={!therapeuticPlan?'free':!therapyCaseCurrent?'stale':therapyReviewValid?'structured_reviewed':'structured_pending'}/>
     {!flowQuery.trim()&&problems.trim()!==''&&<div className={card} data-testid="diagnosis-to-treatment"><p className="text-sm text-muted">{ui('Los problemas activos que escribió están disponibles para el tratamiento. Se copian solo si usted lo indica y puede editarlos.')}</p><button type="button" className="btn-ghost mt-2 min-h-[44px]" onClick={()=>changeFlowQuery((problems.trim().split(/\r?\n/)[0]??'').slice(0,400))}>{ui('Usar el primer problema activo como consulta de tratamiento')}</button></div>}

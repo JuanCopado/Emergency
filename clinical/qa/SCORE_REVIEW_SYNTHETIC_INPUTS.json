@@ -1,0 +1,1018 @@
+{
+  "abc-massive-transfusion": {
+    "heart_rate_bpm": 90,
+    "penetrating_mechanism": false,
+    "positive_fast": false,
+    "systolic_bp_mmHg": 110
+  },
+  "abcd2": {
+    "age": 50,
+    "clinical_feature": "other",
+    "diabetes": false,
+    "diastolic_bp_mmHg": 70,
+    "duration_minutes": 5,
+    "systolic_bp_mmHg": 120
+  },
+  "age-shock-index": {
+    "age": 70,
+    "heart_rate_bpm": 100,
+    "systolic_bp_mmHg": 100
+  },
+  "aims65": {
+    "age": 60,
+    "albumin_g_dL": 3.5,
+    "altered_mental_status": false,
+    "inr": 1.0,
+    "systolic_bp_mmHg": 120
+  },
+  "air-appendicitis": {
+    "crp_mg_L": 60,
+    "guarding_rebound_severity": "strong",
+    "neutrophils_percent": 90,
+    "right_iliac_fossa_pain": true,
+    "temperature_c": 39,
+    "vomiting": true,
+    "wbc_10e9_L": 16
+  },
+  "alvarado": {
+    "anorexia": true,
+    "migration_rlq": true,
+    "nausea_or_vomiting": true,
+    "neutrophil_left_shift": true,
+    "rebound_or_percussion_tenderness": true,
+    "rlq_tenderness": true,
+    "temperature_c": 38,
+    "wbc_10e9_L": 12
+  },
+  "apache2": {
+    "acute_renal_failure": false,
+    "admission_type": "nonoperative_or_emergency_postop",
+    "age": 40,
+    "arterial_ph": 7.4,
+    "creatinine_mg_dL": 1,
+    "fio2_fraction": 0.21,
+    "gcs": 15,
+    "heart_rate_bpm": 80,
+    "hematocrit_percent": 40,
+    "map_mmHg": 80,
+    "pao2_mmHg": 90,
+    "potassium_mmol_L": 4,
+    "respiratory_rate": 16,
+    "severe_chronic_health": false,
+    "sodium_mmol_L": 140,
+    "temperature_c_core": 37,
+    "wbc_10e3_uL": 8
+  },
+  "apgar": {
+    "color": "blue_or_pale",
+    "heart_rate_bpm": 0,
+    "muscle_tone": "flaccid",
+    "reflex_irritability": "no_response",
+    "respiratory_effort": "absent",
+    "time_minutes": 1
+  },
+  "aspects": {
+    "early_ischemic_change.caudate": false,
+    "early_ischemic_change.insula": false,
+    "early_ischemic_change.internal_capsule": false,
+    "early_ischemic_change.lentiform": false,
+    "early_ischemic_change.m1": false,
+    "early_ischemic_change.m2": false,
+    "early_ischemic_change.m3": false,
+    "early_ischemic_change.m4": false,
+    "early_ischemic_change.m5": false,
+    "early_ischemic_change.m6": false
+  },
+  "avpu": {
+    "state": "A"
+  },
+  "bacterial-meningitis-score": {
+    "csf_anc_per_uL": 1000,
+    "csf_protein_mg_dL": 80,
+    "peripheral_anc_per_uL": 10000,
+    "positive_csf_gram_stain": true,
+    "seizure_with_illness": true
+  },
+  "barthel": {
+    "item_points.bathing": 5,
+    "item_points.bladder": 10,
+    "item_points.bowels": 10,
+    "item_points.dressing": 10,
+    "item_points.feeding": 10,
+    "item_points.grooming": 5,
+    "item_points.mobility": 15,
+    "item_points.stairs": 10,
+    "item_points.toilet": 10,
+    "item_points.transfers": 15
+  },
+  "berlin-ards": {
+    "bilateral_opacities_not_explained_by_effusions_collapse_nodules": true,
+    "pao2_fio2_mmHg": 250,
+    "peep_or_cpap_cmH2O": 5,
+    "respiratory_failure_not_fully_explained_by_cardiac_failure_or_fluid_overload": true,
+    "within_1_week": true
+  },
+  "bisap": {
+    "age": 50,
+    "bun_mg_dL": 20,
+    "impaired_mental_status": false,
+    "pleural_effusion": false,
+    "sirs": false
+  },
+  "bishop": {
+    "consistency": "firm",
+    "dilation_cm": 0,
+    "effacement_band": "0_30",
+    "position": "posterior",
+    "station": -3
+  },
+  "bova": {
+    "heart_rate_bpm": 120,
+    "rv_dysfunction": true,
+    "systolic_bp_mmHg": 95,
+    "troponin_elevated": true
+  },
+  "bps": {
+    "facial": "grimacing",
+    "upper_limbs": "permanently_retracted",
+    "ventilation": "unable_to_control_ventilation"
+  },
+  "cam": {
+    "acute_onset_or_fluctuating_course": false,
+    "altered_level_of_consciousness": false,
+    "disorganized_thinking": false,
+    "inattention": false
+  },
+  "cam-icu": {
+    "acute_onset_or_fluctuating_course": false,
+    "altered_level_of_consciousness": false,
+    "disorganized_thinking": false,
+    "inattention": false
+  },
+  "canadian-cspine": {
+    "age": 30,
+    "ambulatory_any_time": true,
+    "can_rotate_45_left_and_right": true,
+    "dangerous_mechanism": false,
+    "delayed_neck_pain": true,
+    "eligible_alert_stable_gcs15": true,
+    "midline_cspine_tenderness": false,
+    "paresthesias_extremities": false,
+    "simple_rear_end_mvc": true,
+    "sitting_position_ed": true
+  },
+  "canadian-ct-head": {
+    "age": 70,
+    "basal_skull_fracture_sign": false,
+    "dangerous_mechanism": false,
+    "eligible_minor_head_injury": true,
+    "gcs_at_2h": 15,
+    "retrograde_amnesia_minutes": 0,
+    "suspected_open_or_depressed_skull_fracture": false,
+    "vomiting_episodes": 0
+  },
+  "canadian-syncope": {
+    "any_sbp_below90_or_above180": false,
+    "ed_diagnosis": "vasovagal",
+    "history_heart_disease": false,
+    "predisposition_vasovagal": true,
+    "qrs_axis_deg": 0,
+    "qrs_duration_ms": 100,
+    "qtc_ms": 430,
+    "troponin_above_99pct": false
+  },
+  "canadian-tia-score": {
+    "af_on_ecg": false,
+    "diastolic_bp_mmHg": 80,
+    "dysarthria_or_aphasia": false,
+    "first_tia": false,
+    "gait_disturbance": false,
+    "glucose_mmol_L": 5,
+    "history_carotid_stenosis": false,
+    "infarct_on_ct": false,
+    "on_antiplatelet": false,
+    "platelets_10e9_L": 200,
+    "symptoms_ge_10_min": false,
+    "unilateral_weakness": false,
+    "vertigo": true
+  },
+  "cha2ds2-va": {
+    "age": 76,
+    "diabetes": true,
+    "heart_failure_or_lvd": true,
+    "hypertension": true,
+    "prior_stroke_tia_thromboembolism": true,
+    "vascular_disease": true
+  },
+  "cha2ds2-vasc": {
+    "age": 76,
+    "diabetes": true,
+    "heart_failure_or_lvd": true,
+    "hypertension": true,
+    "prior_stroke_tia_thromboembolism": true,
+    "sex": "female",
+    "vascular_disease": true
+  },
+  "charlson": {
+    "conditions.cerebrovascular_disease": true,
+    "conditions.diabetes_uncomplicated": true,
+    "conditions.diabetes_with_end_organ_damage": true,
+    "conditions.hemiplegia_or_paraplegia": true,
+    "conditions.malignancy_nonmetastatic": true,
+    "conditions.metastatic_solid_tumor": true,
+    "conditions.mild_liver_disease": true,
+    "conditions.moderate_severe_liver_disease": true
+  },
+  "child-pugh": {
+    "albumin_g_dL": 4.0,
+    "ascites": "none",
+    "bilirubin_mg_dL": 1.0,
+    "encephalopathy_grade": 0,
+    "inr": 1.2
+  },
+  "cincinnati-stroke": {
+    "abnormal_speech": false,
+    "arm_drift": false,
+    "facial_droop": true
+  },
+  "cisne": {
+    "cardiovascular_disease": true,
+    "clinically_stable": true,
+    "copd": true,
+    "ecog_ge2": true,
+    "monocytes_per_uL": 100,
+    "mucositis_grade_ge2": true,
+    "solid_tumor": true,
+    "stress_hyperglycemia": true
+  },
+  "ciwa-ar": {
+    "items.agitation": 0,
+    "items.anxiety": 0,
+    "items.auditory_disturbances": 0,
+    "items.headache_fullness": 0,
+    "items.nausea_vomiting": 0,
+    "items.orientation": 0,
+    "items.paroxysmal_sweats": 0,
+    "items.tactile_disturbances": 0,
+    "items.tremor": 0,
+    "items.visual_disturbances": 0
+  },
+  "clinical-dehydration": {
+    "eyes": "very_sunken",
+    "general_appearance": "drowsy_limp_cold_sweaty_comatose",
+    "mucous_membranes": "dry",
+    "tears": "absent"
+  },
+  "clinical-frailty": {
+    "explicit_official_score": 3,
+    "permission_or_authorized_use_confirmed": true
+  },
+  "cows": {
+    "items.anxiety_irritability": 0,
+    "items.bone_joint_aches": 0,
+    "items.gi_upset": 0,
+    "items.gooseflesh": 0,
+    "items.pupil_size": 0,
+    "items.resting_pulse": 0,
+    "items.restlessness": 0,
+    "items.runny_nose_tearing": 0,
+    "items.sweating": 0,
+    "items.tremor": 0,
+    "items.yawning": 0
+  },
+  "cpot": {
+    "items.body_movements": 0,
+    "items.facial_expression": 0,
+    "items.muscle_tension": 0,
+    "items.ventilator_compliance_or_vocalization": 0
+  },
+  "crb65": {
+    "age": 64,
+    "confusion": false,
+    "diastolic_bp_mmHg": 70,
+    "respiratory_rate": 20,
+    "systolic_bp_mmHg": 120
+  },
+  "cssrs": {},
+  "decaf": {
+    "arterial_ph": 7.4,
+    "atrial_fibrillation": false,
+    "consolidation": false,
+    "emrcd_category": "below_5a",
+    "eosinophils_10e9_L": 0.1
+  },
+  "duke-iscvid": {
+    "firm_alternative_diagnosis": false,
+    "major_count": 1,
+    "minor_count": 2,
+    "pathologic_definite": false
+  },
+  "edacs": {
+    "age": 86,
+    "diaphoresis": true,
+    "known_cad_or_age18_50_ge3_risk_factors": true,
+    "palpation_reproduces": false,
+    "pleuritic": false,
+    "radiation": true,
+    "sex": "male"
+  },
+  "fast-ed": {
+    "nihss_arm_motor": 4,
+    "nihss_facial_palsy": 3,
+    "nihss_gaze": 2,
+    "nihss_language": 3,
+    "nihss_neglect": 2
+  },
+  "flacc": {
+    "activity": "arched_rigid_jerking",
+    "consolability": "difficult_to_console",
+    "cry": "steady_cry_screams_sobs",
+    "face": "frequent_frown_clenched_jaw",
+    "legs": "kicking_or_drawn_up"
+  },
+  "four-at": {
+    "acute_change_or_fluctuation": false,
+    "alertness": "normal",
+    "amt4_mistakes": 0,
+    "attention_months_backward": 8
+  },
+  "four-score": {
+    "brainstem": "pupil_and_corneal_present",
+    "eye": "tracking_or_blinking_command",
+    "motor": "thumbs_fist_peace",
+    "respiration": "regular_not_intubated"
+  },
+  "fullpiers": {
+    "ast_IU_L": 100,
+    "chest_pain_or_dyspnea": true,
+    "creatinine_umol_L": 100,
+    "gestational_age_weeks": 32,
+    "platelets_10e9_L": 100,
+    "spo2_percent": 94
+  },
+  "gad7": {
+    "item_scores.0": 3,
+    "item_scores.1": 3,
+    "item_scores.2": 3,
+    "item_scores.3": 3,
+    "item_scores.4": 3,
+    "item_scores.5": 3,
+    "item_scores.6": 3
+  },
+  "hacor": {
+    "arterial_ph": 7.2,
+    "gcs": 8,
+    "heart_rate_bpm": 130,
+    "pao2_fio2": 80,
+    "respiratory_rate": 50
+  },
+  "has-bled": {
+    "abnormal_liver_function": false,
+    "abnormal_renal_function": false,
+    "age_over_65": false,
+    "alcohol_use": false,
+    "bleeding_history_or_predisposition": false,
+    "drugs_predisposing_bleeding": false,
+    "hypertension": false,
+    "labile_inr": false,
+    "stroke_history": false
+  },
+  "hestia": {
+    "active_bleeding_or_high_bleeding_risk": false,
+    "creatinine_clearance_lt30": false,
+    "hemodynamically_unstable": false,
+    "history_heparin_induced_thrombocytopenia": false,
+    "iv_pain_medication_gt24h": false,
+    "medical_or_social_reason_hospital_gt24h": false,
+    "oxygen_gt24h_to_keep_spo2_gt90": false,
+    "pe_diagnosed_during_anticoagulation": false,
+    "pregnant": false,
+    "severe_liver_impairment": false,
+    "thrombolysis_or_embolectomy_needed": false
+  },
+  "hunt-hess": {
+    "clinical_category": "drowsy_confused_or_mild_focal_deficit"
+  },
+  "hunter-serotonin": {
+    "agitation": false,
+    "diaphoresis": false,
+    "hyperreflexia": true,
+    "hypertonia": false,
+    "inducible_clonus": false,
+    "ocular_clonus": false,
+    "serotonergic_exposure": true,
+    "spontaneous_clonus": false,
+    "temperature_c": 37,
+    "tremor": true
+  },
+  "ich-score": {
+    "age": 60,
+    "gcs": 15,
+    "ich_volume_cm3": 10,
+    "infratentorial_origin": false,
+    "intraventricular_hemorrhage": false
+  },
+  "iss": {
+    "highest_ais_by_region.abdomen_pelvic_contents": 0,
+    "highest_ais_by_region.chest": 0,
+    "highest_ais_by_region.external": 0,
+    "highest_ais_by_region.extremities_pelvic_girdle": 0,
+    "highest_ais_by_region.face": 0,
+    "highest_ais_by_region.head_neck": 0
+  },
+  "isth-dic": {
+    "dic_associated_disorder": true,
+    "fibrin_marker_multiple_uln": 6,
+    "fibrinogen_mg_dL": 80,
+    "platelets_10e9_L": 40,
+    "pt_prolongation_seconds": 7
+  },
+  "kdigo-aki": {
+    "baseline_creatinine_mg_dL": 1.0,
+    "creatinine_increase_mg_dL_48h": 0,
+    "current_creatinine_mg_dL": 1.0,
+    "rrt_started": false,
+    "urine_duration_h": 6,
+    "urine_ml_kg_h": 1.0
+  },
+  "killip-kimball": {
+    "state": "no_heart_failure"
+  },
+  "kings-college": {
+    "age": 45,
+    "arterial_ph_after_resuscitation": 7.25,
+    "bilirubin_umol_L": 350,
+    "creatinine_umol_L": 150,
+    "encephalopathy_grade": 2,
+    "hours_since_ingestion": 30,
+    "inr": 2.0,
+    "jaundice_to_encephalopathy_days": 10,
+    "lactate_mmol_L_after_resuscitation": 2.0,
+    "paracetamol_related": true,
+    "unfavorable_etiology": true
+  },
+  "lille": {
+    "age": 50,
+    "albumin_day0_g_L": 30,
+    "bilirubin_day0_umol_L": 200,
+    "bilirubin_day7_umol_L": 150,
+    "pt_seconds": 20,
+    "renal_insufficiency": false
+  },
+  "lrinec": {
+    "creatinine_mg_dL": 2,
+    "crp_mg_L": 200,
+    "glucose_mg_dL": 200,
+    "hemoglobin_g_dL": 10,
+    "sodium_mmol_L": 130,
+    "wbc_10e3_uL": 30
+  },
+  "lund-browder": {
+    "age_years": 0.5,
+    "fractions.head_anterior": 0,
+    "fractions.head_posterior": 0,
+    "fractions.left_buttock": 0,
+    "fractions.left_foot_anterior": 0,
+    "fractions.left_foot_posterior": 0,
+    "fractions.left_forearm_anterior": 0,
+    "fractions.left_forearm_posterior": 0,
+    "fractions.left_hand_anterior": 0,
+    "fractions.left_hand_posterior": 0,
+    "fractions.left_leg_anterior": 0,
+    "fractions.left_leg_posterior": 0,
+    "fractions.left_thigh_anterior": 0,
+    "fractions.left_thigh_posterior": 0,
+    "fractions.left_upper_arm_anterior": 0,
+    "fractions.left_upper_arm_posterior": 0,
+    "fractions.neck_anterior": 0,
+    "fractions.neck_posterior": 0,
+    "fractions.perineum": 0,
+    "fractions.right_buttock": 0,
+    "fractions.right_foot_anterior": 0,
+    "fractions.right_foot_posterior": 0,
+    "fractions.right_forearm_anterior": 0,
+    "fractions.right_forearm_posterior": 0,
+    "fractions.right_hand_anterior": 0,
+    "fractions.right_hand_posterior": 0,
+    "fractions.right_leg_anterior": 0,
+    "fractions.right_leg_posterior": 0,
+    "fractions.right_thigh_anterior": 0,
+    "fractions.right_thigh_posterior": 0,
+    "fractions.right_upper_arm_anterior": 0,
+    "fractions.right_upper_arm_posterior": 0,
+    "fractions.trunk_anterior": 0,
+    "fractions.trunk_posterior": 0
+  },
+  "maddrey": {
+    "PT_control": 12.0,
+    "PT_patient": 18.0,
+    "bilirubin_mg_dL": 5.0
+  },
+  "mascc": {
+    "age": 40,
+    "burden": "moderate",
+    "copd": false,
+    "dehydration_requires_iv": false,
+    "outpatient_at_fever_onset": true,
+    "solid_tumor_or_heme_no_prior_fungal": true,
+    "systolic_bp_mmHg": 110
+  },
+  "mcmahon-rhabdo": {
+    "age": 40,
+    "bicarbonate_mEq_L": 24,
+    "calcium_mg_dL": 9,
+    "ck_u_L": 10000,
+    "creatinine_mg_dL": 1.0,
+    "etiology_low_risk_group": true,
+    "phosphate_mg_dL": 3,
+    "sex": "male"
+  },
+  "meld-3": {
+    "albumin_g_dL": 2.5,
+    "bilirubin_mg_dL": 3,
+    "creatinine_mg_dL": 1.5,
+    "female": true,
+    "inr": 2,
+    "sodium_mmol_L": 130
+  },
+  "meld-na": {
+    "INR": 1.0,
+    "bilirubin_mg_dL": 1.0,
+    "creatinine_mg_dL": 1.0,
+    "cvvhd_24h_last_7_days": false,
+    "dialysis_twice_last_7_days": false,
+    "legacy_meld_na_acknowledged": true,
+    "sodium_mmol_L": 125.0
+  },
+  "meows": {
+    "avpu": "A",
+    "diastolic_bp_mmHg": 70,
+    "pulse_bpm": 80,
+    "respiratory_rate": 16,
+    "spo2_percent": 98,
+    "systolic_bp_mmHg": 120,
+    "temperature_c": 36.8,
+    "urine_output_mL_h": 50
+  },
+  "mews": {
+    "avpu": "U",
+    "heart_rate_bpm": 135,
+    "respiratory_rate": 35,
+    "systolic_bp_mmHg": 65,
+    "temperature_c": 34
+  },
+  "mmrc": {
+    "grade": 4
+  },
+  "modified-fisher": {
+    "ivh": false,
+    "sah_thickness": "none"
+  },
+  "modified-rankin": {
+    "score": 3
+  },
+  "modified-shock-index": {
+    "HR": 90.0,
+    "MAP": 75.0
+  },
+  "nexus-cspine": {
+    "eligible_blunt_cspine_assessment": true,
+    "focal_neurologic_deficit": false,
+    "intoxication": false,
+    "midline_cervical_tenderness": false,
+    "normal_alertness": true,
+    "painful_distracting_injury": false
+  },
+  "nexus-head-ct": {
+    "abnormal_alertness": false,
+    "abnormal_behavior": false,
+    "age": 40,
+    "coagulopathy": false,
+    "neurologic_deficit": false,
+    "persistent_vomiting": false,
+    "scalp_hematoma": false,
+    "skull_fracture": false
+  },
+  "niss": {
+    "ais_injury_scores.0": 5,
+    "ais_injury_scores.1": 4,
+    "ais_injury_scores.2": 3,
+    "ais_injury_scores.3": 2
+  },
+  "oakland": {
+    "age": 30,
+    "dre_blood": false,
+    "heart_rate_bpm": 60,
+    "hemoglobin_g_dL": 16,
+    "previous_lgib_admission": false,
+    "sex": "female",
+    "systolic_bp_mmHg": 170
+  },
+  "obstetric-shock-index": {
+    "heart_rate_bpm": 120,
+    "systolic_bp_mmHg": 100
+  },
+  "orbit-bleeding": {
+    "age": 80,
+    "antiplatelet": true,
+    "bleeding_history": true,
+    "egfr_mL_min_1_73m2": 40,
+    "hemoglobin_g_dL": 10,
+    "sex": "male"
+  },
+  "parc": {
+    "age_years": 15,
+    "anc_10e3_uL": 1,
+    "guarding": false,
+    "maximal_rlq_tenderness": false,
+    "migration_to_rlq": false,
+    "pain_duration_hours": 10,
+    "pain_with_walking_hopping_coughing": false,
+    "sex": "female"
+  },
+  "pawss": {
+    "autonomic_hyperactivity": true,
+    "bal_over_200": false,
+    "blackouts": false,
+    "delirium_tremens": false,
+    "downers_last_90d": false,
+    "other_substances_last_90d": false,
+    "previous_withdrawal": true,
+    "rehab_treatment": false,
+    "threshold_recent_alcohol_or_positive_bal": true,
+    "withdrawal_seizures": true
+  },
+  "pc-aspects": {
+    "left_cerebellum": false,
+    "left_pca_territory": false,
+    "left_thalamus": false,
+    "midbrain": false,
+    "pons": false,
+    "right_cerebellum": false,
+    "right_pca_territory": false,
+    "right_thalamus": false
+  },
+  "pecarn-febrile-infant": {
+    "age_days": 45,
+    "anc_per_uL": 4090,
+    "procalcitonin_ng_mL": 1.71,
+    "urinalysis_negative": true,
+    "well_appearing": true
+  },
+  "pecarn-head-injury": {
+    "acting_normally_parent": true,
+    "age_years": 1,
+    "altered_mental_status": false,
+    "basilar_skull_fracture_signs": false,
+    "gcs": 15,
+    "loc_seconds": 0,
+    "loss_of_consciousness": false,
+    "nonfrontal_scalp_hematoma": false,
+    "palpable_skull_fracture": false,
+    "severe_headache": false,
+    "severe_mechanism": false,
+    "vomiting": false
+  },
+  "pediatric-appendicitis": {
+    "anorexia": true,
+    "cough_percussion_hopping_tenderness": true,
+    "fever": true,
+    "leukocytosis": true,
+    "migration_pain": true,
+    "nausea_vomiting": true,
+    "neutrophilia": true,
+    "rlq_tenderness": true
+  },
+  "pediatric-gcs": {
+    "age_years": 1,
+    "eye": "spontaneous",
+    "motor": "obeys_or_normal_spontaneous",
+    "verbal": "alert_babbles_coos_words_usual"
+  },
+  "pediatric-trauma-score": {
+    "airway": "normal",
+    "cns": "awake",
+    "open_wound": "none",
+    "skeletal": "none",
+    "systolic_bp_mmHg": 100,
+    "weight_kg": 25
+  },
+  "pelod2": {
+    "age_months": 24,
+    "both_pupils_fixed": false,
+    "creatinine_umol_L": 40,
+    "gcs": 15,
+    "invasive_ventilation": false,
+    "lactate_mmol_L": 2,
+    "map_mmHg": 70,
+    "paco2_mmHg": 40,
+    "pao2_fio2": 100,
+    "platelets_10e9_L": 200,
+    "wbc_10e9_L": 5
+  },
+  "pesi": {
+    "age": 50,
+    "altered_mental_status": false,
+    "cancer": false,
+    "chronic_lung_disease": false,
+    "heart_failure": false,
+    "heart_rate_bpm": 80,
+    "respiratory_rate": 20,
+    "sex": "female",
+    "spo2_percent": 95,
+    "systolic_bp_mmHg": 120,
+    "temperature_c": 37
+  },
+  "pews": {
+    "age_months": 24,
+    "capillary_refill_seconds": 2,
+    "heart_rate_bpm": 100,
+    "oxygen_support_level": "room_air",
+    "respiratory_effort": "normal",
+    "respiratory_rate": 30,
+    "spo2_percent": 98,
+    "systolic_bp_mmHg": 100
+  },
+  "phoenix-sepsis": {
+    "age_months": 24,
+    "any_respiratory_support": false,
+    "d_dimer_mg_L_feu": 1,
+    "fibrinogen_mg_dL": 200,
+    "fixed_pupils_bilateral": false,
+    "gcs": 15,
+    "inr": 1.0,
+    "invasive_mechanical_ventilation": false,
+    "lactate_mmol_L": 2,
+    "map_mmHg": 60,
+    "pao2_fio2": 450,
+    "platelets_10e3_uL": 150,
+    "suspected_or_confirmed_infection": true,
+    "vasoactive_medication_count": 0
+  },
+  "phq9": {
+    "item_scores.0": 3,
+    "item_scores.1": 3,
+    "item_scores.2": 3,
+    "item_scores.3": 3,
+    "item_scores.4": 3,
+    "item_scores.5": 3,
+    "item_scores.6": 3,
+    "item_scores.7": 3,
+    "item_scores.8": 3
+  },
+  "poisoning-severity": {
+    "grade": 3
+  },
+  "pram": {
+    "air_entry": "minimal_or_absent",
+    "scalene_contraction": true,
+    "spo2_percent": 90,
+    "suprasternal_retraction": true,
+    "wheezing": "audible_or_silent_chest"
+  },
+  "psi-port": {
+    "age": 45,
+    "altered_mental_status": false,
+    "arterial_ph": 7.2,
+    "bun_mg_dL": 35,
+    "cerebrovascular_disease": false,
+    "glucose_mg_dL": 300,
+    "heart_failure": false,
+    "heart_rate_bpm": 80,
+    "hematocrit_percent": 25,
+    "liver_disease": false,
+    "neoplastic_disease": false,
+    "nursing_home": false,
+    "pao2_mmHg": 50,
+    "pleural_effusion": true,
+    "renal_disease": false,
+    "respiratory_rate": 20,
+    "sex": "male",
+    "sodium_mmol_L": 125,
+    "systolic_bp_mmHg": 120,
+    "temperature_c": 37
+  },
+  "psofa": {
+    "age_months": 24,
+    "bilirubin_mg_dL": 0.8,
+    "creatinine_mg_dL": 0.5,
+    "dobutamine_any_dose": false,
+    "dopamine_mcg_kg_min": 0,
+    "epinephrine_mcg_kg_min": 0,
+    "gcs": 15,
+    "map_mmHg": 80,
+    "norepinephrine_mcg_kg_min": 0,
+    "pao2_fio2": 450,
+    "platelets_10e3_uL": 200,
+    "respiratory_support": false
+  },
+  "puqe": {
+    "nausea_hours": 7,
+    "retching_count": 7,
+    "vomiting_count": 7
+  },
+  "qsofa": {
+    "altered_mentation": true,
+    "respiratory_rate": 22,
+    "systolic_bp_mmHg": 100
+  },
+  "race-stroke": {
+    "arm_motor": 2,
+    "cortical_item": 2,
+    "facial_palsy": 2,
+    "head_gaze_deviation": 1,
+    "leg_motor": 2
+  },
+  "ranson": {
+    "age": 60,
+    "ast_IU_L": 300,
+    "base_deficit_mEq_L_48h": 5,
+    "bun_rise_mg_dL_48h": 6,
+    "calcium_mg_dL_48h": 7,
+    "etiology": "non_gallstone",
+    "fluid_sequestration_L_48h": 7,
+    "glucose_mg_dL": 210,
+    "hematocrit_fall_percent_48h": 11,
+    "ldh_IU_L": 400,
+    "pao2_mmHg_48h": 50,
+    "wbc_per_uL": 17000
+  },
+  "rass": {
+    "score": 0
+  },
+  "revised-baux": {
+    "age": 50,
+    "inhalation_injury": true,
+    "tbsa_percent": 30
+  },
+  "revised-geneva": {
+    "active_cancer": false,
+    "age": 50,
+    "deep_vein_palpation_pain_and_unilateral_edema": false,
+    "heart_rate_bpm": 70,
+    "hemoptysis": false,
+    "previous_dvt_pe": false,
+    "surgery_ga_or_lower_limb_fracture_1mo": false,
+    "unilateral_lower_limb_pain": false
+  },
+  "rockall": {
+    "age": 85,
+    "comorbidity": "liver_failure",
+    "endoscopic_diagnosis": "upper_gi_malignancy",
+    "heart_rate_bpm": 120,
+    "stigmata": "blood_clot_visible_or_spurting_vessel",
+    "systolic_bp_mmHg": 80
+  },
+  "rox-index": {
+    "FiO2_fraction": 0.5,
+    "RR": 20.0,
+    "SpO2_percent": 95.0
+  },
+  "rts": {
+    "gcs": 15,
+    "respiratory_rate": 18,
+    "systolic_bp_mmHg": 120
+  },
+  "rule-of-nines": {
+    "fractions.anterior_trunk": 1,
+    "fractions.head_neck": 1,
+    "fractions.left_lower_limb": 1,
+    "fractions.left_upper_limb": 1,
+    "fractions.perineum": 1,
+    "fractions.posterior_trunk": 1,
+    "fractions.right_lower_limb": 1,
+    "fractions.right_upper_limb": 1
+  },
+  "rumack-matthew": {
+    "acetaminophen_mcg_mL": 150,
+    "extended_release_or_delayed_absorption": false,
+    "hours_since_ingestion": 4,
+    "single_acute_ingestion_known_time": true
+  },
+  "saps3": {
+    "saps3_score": 50
+  },
+  "scai-shock": {
+    "at_risk_condition": true,
+    "circulatory_collapse_or_extremis": false,
+    "hemodynamic_instability": false,
+    "hypoperfusion": false,
+    "initial_support_failed": false,
+    "initial_support_started": false
+  },
+  "shock-index": {
+    "HR": 80.0,
+    "SBP": 100.0
+  },
+  "sic": {
+    "platelets_10e9_L": 80,
+    "pt_inr": 1.5,
+    "sofa_four_system_score": 2
+  },
+  "sipa": {
+    "age_years": 5,
+    "heart_rate_bpm": 123,
+    "systolic_bp_mmHg": 100
+  },
+  "sirs": {
+    "bands_percent": 0,
+    "heart_rate_bpm": 100,
+    "paco2_mmHg": 40,
+    "respiratory_rate": 25,
+    "temperature_c": 39,
+    "wbc_per_uL": 13000
+  },
+  "smart-cop": {
+    "age": 40,
+    "albumin_g_L": 30,
+    "arterial_ph": 7.2,
+    "confusion": true,
+    "heart_rate_bpm": 130,
+    "multilobar_infiltrates": true,
+    "respiratory_rate": 30,
+    "spo2_percent": 90,
+    "systolic_bp_mmHg": 80
+  },
+  "spesi": {
+    "age": 81,
+    "cancer": true,
+    "chronic_cardiopulmonary_disease": true,
+    "heart_rate_bpm": 110,
+    "spo2_percent": 89,
+    "systolic_bp_mmHg": 99
+  },
+  "step-by-step-infant": {
+    "age_days": 30,
+    "anc_per_uL": 10000,
+    "crp_mg_L": 20,
+    "leukocyturia": false,
+    "procalcitonin_ng_mL": 0.49,
+    "well_appearing": true
+  },
+  "stess": {
+    "age": 70,
+    "consciousness": "comatose",
+    "previous_seizures": false,
+    "worst_seizure_type": "ncse_in_coma"
+  },
+  "timi-ua-nstemi": {
+    "age": 50,
+    "aspirin_last_7d": false,
+    "cad_risk_factor_count": 0,
+    "elevated_cardiac_markers": false,
+    "known_coronary_stenosis_ge50": false,
+    "severe_angina_ge2_episodes_24h": false,
+    "st_deviation": false
+  },
+  "tisdale-qt": {
+    "acute_mi": true,
+    "age": 70,
+    "baseline_qtc_ms": 470,
+    "female": true,
+    "heart_failure": true,
+    "loop_diuretic": true,
+    "potassium_mmol_L": 3.2,
+    "qt_prolonging_drug_count": 2,
+    "sepsis": true
+  },
+  "tokyo-biliary": {
+    "age": 54,
+    "albumin_below_0_7_lower_limit_normal": false,
+    "bilirubin_mg_dL": 1,
+    "condition": "acute_cholangitis",
+    "marked_local_inflammation": false,
+    "organ_dysfunction.cardiovascular": false,
+    "organ_dysfunction.hematological": false,
+    "organ_dysfunction.hepatic": false,
+    "organ_dysfunction.neurological": false,
+    "organ_dysfunction.renal": false,
+    "organ_dysfunction.respiratory": false,
+    "palpable_tender_ruq_mass": false,
+    "symptom_duration_h": 22,
+    "temperature_c": 37,
+    "wbc_10e9_L": 8
+  },
+  "triss": {
+    "age": 30,
+    "iss": 10,
+    "rts": 7.84,
+    "trauma_type": "blunt"
+  },
+  "westley-croup": {
+    "air_entry": "markedly_decreased",
+    "consciousness": "disoriented",
+    "cyanosis": "at_rest",
+    "retractions": "severe",
+    "stridor": "at_rest"
+  },
+  "wfns-sah": {
+    "focal_motor_deficit": false,
+    "gcs": 15
+  },
+  "wong-baker": {
+    "age_years": 5,
+    "authorized_official_scale_used": true,
+    "patient_selected_score": 8,
+    "patient_self_report_capable": true
+  }
+}

@@ -19,7 +19,7 @@ export const MODES: {id:Mode;title:string}[] = [
 export type Simulation = {
   status:'CLINICALLY_PENDING';clinicalUseAllowed:false;protocolId:string;source:string;
   action?:'pause'|'maintain'|'increase'|'reduce'|'restart'|'review';
-  blockedReason?:string;candidateRate?:number;pumpMlH?:number;trendMgDlH?:number;
+  crisisRegimen?:string;blockedReason?:string;candidateRate?:number;pumpMlH?:number;trendMgDlH?:number;
   controlMinutes?:[number,number];glucoseGrams?:[number,number];notes:string[];
   dailyIvUnits?:number;dailyScRange?:[number,number];basalRange?:[number,number];
   bolusUnits?:number;bolusMl?:number;
@@ -61,6 +61,19 @@ export function simulate(mode:Mode,v:Values):Simulation {
     r.notes.push('Suspender y aplicar el protocolo local de hipoglucemia: glucosa IV 10–20 g, controles cada 15 minutos hasta superar 100 mg/dL. El programa no elige una dosis dentro del intervalo.');
     return rateResult(0,'pause');
   }
+  if(mode==='iv-start'||mode==='iv-bolus'){
+    const crisis=g>=600||['dka','mixed','hhs'].includes(String(v.pathway));
+    if(crisis) r.notes.push('Evaluación urgente de crisis hiperglucémica. Valorar hidratación, consciencia, cetonemia, pH venoso, bicarbonato, osmolalidad, electrolitos y función renal. La glucemia aislada no distingue CAD, EHH o cuadro mixto.');
+    if(!String(v.potassium??'').trim()) return block('Falta el potasio sérico actual. Obtener y comprobar el resultado antes de iniciar insulina IV.');
+    const k=num('potassium','Potasio sérico');
+    if(k<=3.5) return block('Inicio bloqueado. Revisar y corregir la hipopotasemia según protocolo, con monitorización y nuevo control. Este circuito exige K⁺ >3,5 mmol/L antes de continuar.');
+    if(crisis){
+      if(mode==='iv-bolus'||!['dka','mixed','hhs'].includes(String(v.pathway))) return block('Descartar de urgencia una crisis hiperglucémica. Seleccionar el diagnóstico confirmado en Inicio IV antes de calcular insulina.');
+      if(v.pathway==='mixed'&&g<250) return block('Cuadro mixto con glucemia inferior a 250 mg/dL. Requiere revisión específica de la fase y el aporte de glucosa.');
+      r.crisisRegimen=v.pathway==='dka'&&g<250?'insulin-dextrose':'insulin-'+v.pathway;
+      return block('Continuar en el cálculo específico de crisis. Verificar peso, potasio, líquidos y preparación.');
+    }
+  }
   if(mode==='iv-bolus') {
     if(v.indication==='dka'||v.indication==='hhs') return block('CAD/EHH excluidos del bolo UCI general: utilizar su circuito específico.');
     if(v.indication!=='critical-hyperglycemia'&&v.indication!=='severe-unresponsive') return block('Falta una indicación médica documentada.');
@@ -73,7 +86,9 @@ export function simulate(mode:Mode,v:Values):Simulation {
   if(mode==='iv-start') {
     r.notes.push('El protocolo seleccionado no fija una dosis inicial única ni un bolo automático. No se usa una fila de incremento como dosis de inicio.');
     if(v.persistent!=='yes'||g<180) return block('No está confirmada hiperglucemia persistente ≥180 mg/dL para iniciar este circuito.');
-    return block('Ritmo inicial pendiente de prescripción explícita; no se deduce del algoritmo de mantenimiento.');
+    if(v.pathway!=='general')return block('Antes del ritmo inicial, confirmar que se han descartado CAD y EHH.');
+    if(!String(v.initialRate??'').trim())return block('ADA 2026 · Se cumple el criterio de inicio o intensificación. Introducir el ritmo inicial prescrito según protocolo validado del centro.');
+    return rateResult(num('initialRate','Ritmo inicial prescrito'),'review');
   }
   if(mode==='iv-restart') {
     const rate=num('rate','Ritmo previo a la pausa');

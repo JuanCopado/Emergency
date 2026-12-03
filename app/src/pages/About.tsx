@@ -1,3 +1,4 @@
+import {EvidenceReview} from '../components/EvidenceReview';
 import { useTranslation } from 'react-i18next';
 import { EvidenceBadge } from '../components/Badges';
 import { Icon } from '../components/Icon';
@@ -47,10 +48,10 @@ export default function About() {
           {modules.map((m) => (
             <li key={m.id} className="rounded-xl bg-surface-2 p-3 text-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <code className="font-mono text-xs font-bold">{m.id}</code>
+                <EvidenceReview id={m.id}/>
                 <EvidenceBadge status={m.evidence.status} />
               </div>
-              <p className="mt-1 font-mono text-xs text-muted">{m.bundle} · {m.evidence.storedVersion} · {m.evidence.lastChecked}</p>
+              <p className="mt-1 font-mono text-xs text-muted">{m.id} · {m.evidence.storedVersion} · {m.evidence.lastChecked}</p>
             </li>
           ))}
         </ul>

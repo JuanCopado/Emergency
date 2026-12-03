@@ -1,3 +1,4 @@
+import FamilyPlan,{type PlanForm} from '../pediatrics/FamilyPlan';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import { useEpisodeAgeMonths, useEpisodeWeight } from '../clinical-note/draft';
 import { useFormat } from '../lib/useFormat';
@@ -82,12 +83,17 @@ function RegimenPicker({ drug, onPick, onDrug }: { drug: string; onPick: (id: st
   const text = useRegimenText();
   const [query, setQuery] = useState('');
   const [all, setAll] = useState(false);
+  const language=useTranslation().i18n.resolvedLanguage;
   const pool = drug ? regimensForDrug(drug) : pediatricCatalog.regimens;
-  const q = fold(query.trim());
+  const q = fold(query.trim()).replace(/gingivoestomatitis|gengivoestomatite/, "herpes");
   const matches = pool.filter((r) => !q || fold(`${r.drug} ${text.drug(r)} ${r.diagnosis} ${text.diagnosis(r)} ${r.id}`).includes(q));
   const shown = all || q ? matches : matches.slice(0, 12);
   const drugName = drug ? pediatricCatalog.drugs.find((d) => d.id === drug)?.name : '';
   return <section className="card space-y-3 p-4" aria-label={ui("Selección de pauta")}>
+    {!drug && <div className="flex flex-wrap gap-2">
+      <Link className="btn-ghost" to="/clinical?population=children">{language==='pt'?'Guias pediátricos':language==='es'?'Guías pediátricas':'Paediatric guides'}</Link>
+      {(language==='pt'?['Otite','Febre','Asma','Herpes','Varicela']:language==='es'?['Otitis','Fiebre','Asma','Herpes','Varicela']:['Otitis','Fever','Asthma','Herpes','Varicella']).filter(k=>pool.some(r=>fold(text.diagnosis(r)).includes(fold(k)))).map(k=><button className="btn-ghost" key={k} type="button" onClick={()=>setQuery(query===k?'':k)}>{k}</button>)}
+    </div>}
     <label className="block font-semibold" htmlFor="pediatric-search">{ui("Buscar fármaco o indicación")}</label>
     <input id="pediatric-search" type="search" className="input" value={query} placeholder={ui("p. ej. salbutamol, otitis, fiebre")}
       onChange={(e) => { setQuery(e.target.value); setAll(false); }} />
@@ -158,7 +164,7 @@ function Flag({ field, title, values, change }: { field: string; title: string; 
     <span>{title}</span></label>;
 }
 
-function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValues?: Record<string, string> }) {
+function RegimenForm({regimen,initialValues,onAdd}:PlanForm) {
   const ui = useClinicalUi();
   const text = useRegimenText();
   const episodeAge = useEpisodeAgeMonths();
@@ -191,15 +197,17 @@ function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValu
   const revision = useRef(0);
   const change = (field: string, value: string) => {
     revision.current += 1;
-    setValues((old) => ({ ...old, [field]: value }));
+    setValues((old) => ({ ...old, ...(field==='concentration'?{product_verified:'',external_verified:''}:{}), [field]: value }));
     setFromEpisode((old) => { if (!old.has(field)) return old; const next = new Set(old); next.delete(field); return next; });
     setResponse(undefined); setError(''); setBusy(false);
   };
   const bands = Array.isArray(regimen.bands) ? regimen.bands as Fields[] : [];
   const basis = regimen.weight_basis;
-  const needsAge = regimen.min_age_months != null || regimen.max_age_months != null
+  const needsAge = !!onAdd || regimen.min_age_months != null || regimen.max_age_months != null
     || bands.some((b) => 'min_age_months' in b || 'max_age_months' in b);
-  const needsActual = basis === 'actual' || basis === 'ideal' || basis === 'adjusted'
+  const hsv = regimen.id === 'acyclovir-hsv-mucocutaneous-standard-renal';
+  const byWeight = hsv && !onAdd && values.hsv_mode === 'weight';
+  const needsActual = byWeight || !!onAdd || basis === 'actual' || basis === 'ideal' || basis === 'adjusted'
     || bands.some((b) => ['min_weight_kg', 'min_weight_kg_inclusive', 'max_weight_kg'].some((k) => k in b));
   const valueGates = [...(regimen.minimum_patient_values || []), ...(regimen.maximum_patient_values || [])].map((g) => g.field);
   const requiredNumbers = [...new Set([
@@ -218,7 +226,7 @@ function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValu
   const numericFields = [...requiredNumbers, ...(renalNeedsEgfr ? ['egfr_mL_min'] : [])];
   const allExcluded = redFlags.every((g) => values[g.field] === 'no' || values[g.field] === 'yes');
   const input = (field: string, title: string, type = 'text') => <label key={field} className="block">{ui(title)}
-    <input className="input mt-1" data-field={field} type={type} inputMode={type === 'text' ? 'decimal' : undefined} lang={type === 'text' ? 'en' : undefined}
+    <input readOnly={!!onAdd&&['age_months','actual_weight_kg'].includes(field)} className="input mt-1" data-field={field} type={type} inputMode={type === 'text' ? 'decimal' : undefined} lang={type === 'text' ? 'en' : undefined}
       value={values[field] || ''} onChange={(e) => change(field, e.target.value)} /></label>;
   const confirmAll = (checked: boolean) => {
     revision.current += 1;
@@ -251,6 +259,10 @@ function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValu
         const listed = (values[field] || '').split(',').map((s) => s.trim()).filter(Boolean);
         if (values[`${field}_reviewed`] === 'yes' || listed.length) patient[field] = listed;
       }
+      if (byWeight && (values.hsv_confirm !== 'yes' || !allExcluded || redFlags.some(g=>values[g.field]!=='no') ||
+          !['allergies','active_medications'].every(field=>Array.isArray(patient[field])))) {
+        throw new Error(tr('Confirma la indicación, revisa las alergias y la medicación y documenta los riesgos.','Confirme a indicação, reveja alergias e medicação e documente os riscos.'));
+      }
       const body: Fields = { regimen_id: regimen.id, patient };
       for (const [field, name] of [['selected_dose_per_kg', ui("Dosis elegida")], ['selected_duration_days', ui("Duración elegida")], ['selected_volume_ml', ui("Volumen elegido")]] as const) {
         if (values[field]?.trim()) body[field] = numericInput(values[field], ui(name));
@@ -269,7 +281,16 @@ function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValu
       if (revision.current === requestedRevision) setBusy(false);
     }
   };
-  const durationRange = Array.isArray(regimen.duration_days);
+  const pt=i18n.resolvedLanguage==='pt';
+  const tr=(es:string,portuguese:string)=>pt?portuguese:es;
+  const negativeQuestion=(gate:Gate)=>gate.field==='renal_adjustment_required'
+    ?tr('¿Se necesita ajustar la dosis por función renal?','É necessário ajustar a dose à função renal?')
+    :gate.field==='immediate_or_severe_beta_lactam_allergy'
+      ?tr('¿Hay alergia inmediata o grave a betalactámicos?','Há alergia imediata ou grave a beta-lactâmicos?')
+      :humanFlag(gate.field);
+  const concentrations=Array.isArray(regimen.verified_concentrations)?regimen.verified_concentrations.flatMap(v=>v&&typeof v==='object'&&!Array.isArray(v)&&typeof v.mg_per_ml==='number'?[v.mg_per_ml]:[]):[];
+  const external=Boolean(values.concentration?.trim())&&concentrations.length>0&&!concentrations.includes(Number(values.concentration));
+  const durationRange = Array.isArray(regimen.duration_days)||regimen.id==='clarithromycin-aom-penicillin-allergy';
   return <div className="space-y-4">
     <section id="pediatric-reference" className="card p-4 space-y-2" aria-label={ui("Ficha canónica")}>
       <h2 className="text-xl font-bold">{text.drug(regimen)}</h2>
@@ -287,6 +308,18 @@ function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValu
     </section>
     <form id="pediatric-input" onSubmit={submit} className="card p-4 space-y-4" aria-label={ui("Cálculo pediátrico")}>
       <h2 className="text-lg font-bold">{ui("Datos del paciente")}</h2>
+      {hsv && !onAdd && <fieldset className="space-y-2 rounded-xl border border-border p-3">
+        <legend className="font-bold">{tr('Aciclovir oral · elegir indicación','Aciclovir oral · escolher indicação')}</legend>
+        <select aria-label={tr('Esquema de aciclovir','Esquema de aciclovir')} className="input" value={byWeight?'weight':'age'} onChange={e=>{change('hsv_mode',e.target.value);change('hsv_confirm','')}}>
+          <option value="age">{tr('Herpes simple mucocutáneo · por edad','Herpes simples mucocutâneo · por idade')}</option>
+          <option value="weight">{tr('Gingivoestomatitis herpética · por peso (simulación)','Gengivoestomatite herpética · por peso (simulação)')}</option>
+        </select>
+        {byWeight ? <>
+          <p>{tr('Solo casos ficticios. Uso fuera de ficha técnica. Pendiente de revisión pediátrica y farmacéutica.','Apenas casos fictícios. Utilização fora do RCM. Aguarda revisão pediátrica e farmacêutica.')}</p>
+          <label className="block"><input type="checkbox" checked={values.hsv_confirm==='yes'} onChange={e=>change('hsv_confirm',e.target.checked?'yes':'')} /> {tr('Caso ficticio de gingivoestomatitis herpética en paciente inmunocompetente, sin complicaciones, con vía oral adecuada e indicación antiviral confirmada.','Caso fictício de gengivoestomatite herpética em doente imunocompetente, sem complicações, com via oral adequada e indicação antiviral confirmada.')}</label>
+          <a className="underline" href="https://www.guia-abe.es/generalidades-antivirales-de-uso-en-pediatr%C3%ADa" target="_blank" rel="noreferrer">Guía-ABE · {tr('Antivirales pediátricos (España)','Antivirais pediátricos (Espanha)')}</a>
+        </> : <p>{tr('La ficha general utiliza tramos de edad. Para gingivoestomatitis, selecciona la simulación por peso.','A ficha geral utiliza grupos etários. Para gengivoestomatite, selecione a simulação por peso.')}</p>}
+      </fieldset>}
       {requiredNumbers.some((f) => fromEpisode.has(f)) && <p className="text-sm text-muted" role="note" data-testid="episode-prefill-note">{ui("Edad o peso tomados del episodio actual; compruébelos con este paciente.")}</p>}
       {requiredNumbers.length > 0 && <div className="grid gap-3 sm:grid-cols-2">{requiredNumbers.map((f) => input(f, ui(label(f))))}</div>}
       {(regimen.dose_mg_per_kg_range || durationRange || regimen.dose_model === 'fixed_volume_band') && <div className="grid gap-3 sm:grid-cols-2">
@@ -295,11 +328,18 @@ function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValu
         {regimen.dose_model === 'fixed_volume_band' && input('selected_volume_ml', ui("Volumen elegido dentro del rango (mL)"))}
       </div>}
       {required.length > 0 && <fieldset className="space-y-1"><legend className="font-bold">{ui("Criterio necesario para esta pauta")}</legend>
-        {required.map((gate) => <label className="flex min-h-11 items-start gap-2" key={gate.field}>
+        {required.map((gate) => gate.equals===false?<label className="block space-y-2" key={gate.field}>
+          <span>{negativeQuestion(gate)}</span>
+          <select aria-label={negativeQuestion(gate)} data-field={gate.field} className="input" value={values[gate.field]??''} onChange={e=>change(gate.field,e.target.value)}>
+            <option value="">{tr('Sin confirmar','Por confirmar')}</option>
+            <option value="yes">{tr('Sí','Sim')}</option><option value="no">{tr('No','Não')}</option>
+          </select>
+          <span className="block text-sm text-muted">{tr('Si la respuesta es afirmativa o se desconoce, esta pauta estándar queda bloqueada.','Se a resposta for afirmativa ou desconhecida, este esquema padrão fica bloqueado.')}</span>
+        </label>:<label className="flex min-h-11 items-start gap-2" key={gate.field}>
           <input type="checkbox" className="mt-1" data-field={gate.field} aria-label={humanFlag(gate.field)} checked={values[gate.field] === 'yes'} onChange={(e) => change(gate.field, e.target.checked ? 'yes' : '')} />
           <span>{gate.message ? text.text(gate.message) : humanFlag(gate.field)}</span></label>)}
       </fieldset>}
-      <fieldset className="space-y-3"><legend className="font-bold">{ui("Alergias y medicación actual")}</legend>
+      <fieldset hidden={!!onAdd} className="space-y-3"><legend className="font-bold">{ui("Alergias y medicación actual")}</legend>
         {(['allergies', 'active_medications'] as const).map((f) => <div key={f} className="space-y-1">
           {input(f, f === 'allergies' ? ui("Alergias (sustancias o clases, separadas por comas)") : ui("Medicación actual (separada por comas)"), 'search')}
           <label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={noneKnown(f)} disabled={Boolean((values[f] || '').trim())}
@@ -323,6 +363,8 @@ function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValu
       {regimen.liquid_capable === true && <details className="rounded-xl border border-border p-3" open={Boolean(values.concentration)}>
         <summary className="min-h-11 cursor-pointer font-bold">{ui("Calcular volumen (mL) con la presentación exacta")}</summary>
         <div className="mt-2 space-y-2">
+          {concentrations.length>0&&<p className="text-sm">{tr('Concentraciones del registro','Concentrações do registo')} · {concentrations.map(n=>n.toLocaleString(pt?'pt-PT':'es-ES',{maximumFractionDigits:12})+' mg/mL').join(' · ')}</p>}
+          {external&&<p className="text-warn font-semibold">{tr('Concentración fuera del registro. Comprobar el envase y la ficha exacta. No cambiar la cifra para desbloquear el cálculo.','Concentração fora do registo. Confirmar a embalagem e o RCM exato. Não alterar o valor para desbloquear o cálculo.')}</p>}
           {input('concentration', ui("Concentración verificada (mg/mL)"))}
           <label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={values.product_verified === 'yes'} onChange={(e) => change('product_verified', e.target.checked ? 'yes' : '')} />{ui("He verificado la concentración del producto exacto")}</label>
           <label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={values.external_verified === 'yes'} onChange={(e) => change('external_verified', e.target.checked ? 'yes' : '')} />{ui("Presentación externa al registro: ficha técnica comprobada")}</label>
@@ -339,11 +381,16 @@ function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValu
     <div aria-live="polite" aria-atomic="true" className="sr-only">{response ? (response.blocked ? ui("Cálculo bloqueado. Revisa las alertas.") : ui("Resultado aritmético disponible. Requiere revisión clínica.")) : ''}</div>
     {response && <section ref={resultRef} tabIndex={-1} id="pediatric-result" className={`card p-4 space-y-3 ${response.blocked ? 'border-danger' : 'border-primary'}`} aria-label={ui("Resultado pediátrico")}>
       <h2 className="text-xl font-bold">{response.blocked ? ui("Cálculo bloqueado") : ui("Resultado aritmético — requiere revisión clínica")}</h2>
-      <p>{response.safety.prescription_status}</p>
+      <p>{response.blocked?tr('Pauta bloqueada por seguridad','Esquema bloqueado por segurança'):response.safety.alerts.length?tr('Revisar avisos','Rever avisos'):tr('Cálculo sin alertas','Cálculo sem alertas')}</p>
+      {response.blocked&&required.filter(g=>g.equals===false&&values[g.field]!=='no').map(g=><p key={g.field} className="font-semibold">{negativeQuestion(g)} · {values[g.field]==='yes'?tr('Se ha indicado que sí. Requiere otra valoración.','Foi indicado que sim. Requer nova avaliação.'):tr('Falta documentar la respuesta.','Falta documentar a resposta.')}</p>)}
       {!response.blocked && <TranslationNotice translated={text.translated} />}
-      {response.safety.alerts.map((a, i) => <p key={i} className={`rounded-xl border p-3 ${a.severity === 'STOP' ? 'border-danger bg-surface text-danger' : 'border-warn bg-warn-bg text-warn'}`}><strong>{a.severity === 'STOP' ? '⛔ ' : '⚠ '}{a.severity}: </strong>{text.text(a.message)} {text.text(a.action)}</p>)}
-      {!response.blocked && response.result && <ResultSummary result={response.result} regimen={regimen} />}
-      {!response.blocked && response.result && response.export_report && calculation && <details className="border-t border-border pt-3">
+      {response.safety.alerts.map((a, i) => <p key={i} className={`rounded-xl border p-3 ${a.severity === 'STOP' ? 'border-danger bg-surface text-danger' : 'border-warn bg-warn-bg text-warn'}`}><strong>{a.severity === 'STOP' ? '⛔ ' : '⚠ '}{a.severity==='STOP'?tr('Bloqueo','Bloqueio'):tr('Aviso','Aviso')} · </strong>{text.text(a.message).replace(/\bHSV\b/g,pt || i18n.resolvedLanguage==='es'?'VHS':'HSV')} {text.text(a.action)}</p>)}
+      {!byWeight && !response.blocked && response.result && <ResultSummary result={response.result} regimen={regimen} />}
+      {onAdd&&!response.blocked&&response.result&&calculation&&<><p>Para continuar, revisar las alertas, descartar todos los riesgos y verificar concentración para líquidos orales.</p><button type="button" className="btn-primary" disabled={!allExcluded||redFlags.some(g=>values[g.field]!=='no')||response.safety.alerts.some(a=>a.severity==='STOP')||(regimen.route==='PO'&&!response.result.volume_per_dose)} onClick={()=>onAdd(calculation,response.result!)}>Preparar instrucciones familiares</button></>}
+      {byWeight && !response.blocked && response.result && (response.safety.alerts.some(a=>a.code!=='PRODUCT_CONCENTRATION_REQUIRED' || a.severity==='STOP') || external
+        ? <p>{tr('Revisar avisos y presentación. Simulación por peso no disponible.','Rever avisos e apresentação. Simulação por peso indisponível.')}</p>
+        : <WeightSimulation kg={parsePatientWeight(values.actual_weight_kg ?? '')!} concentration={Number(values.concentration)||undefined} pt={pt}/>)}
+      {!byWeight && !onAdd && !response.blocked && response.result && response.export_report && calculation && <details className="border-t border-border pt-3">
         <summary className="min-h-11 cursor-pointer font-bold">{ui("Exportar o imprimir")}</summary>
         <PediatricExport report={response.export_report} calculation={calculation} result={response.result} />
       </details>}
@@ -354,6 +401,7 @@ function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValu
 export default function PediatricOutpatient({ drugId, embedded = false, initialPatient }: { drugId?: string; embedded?: boolean; initialPatient?: Record<string, string> } = {}) {
   const ui = useClinicalUi();
   const [params, setParams] = useScopedSearchParams(embedded, drugId ? { drug: drugId } : {});
+  const planText=useRegimenText();
   const selected = findRegimen(params.get('regimen') || '');
   const requestedDrug = params.get('drug');
   const drug = selected && requestedDrug !== '' ? selected.drug_id
@@ -379,8 +427,24 @@ export default function PediatricOutpatient({ drugId, embedded = false, initialP
     <header>{embedded ? <h2 className="text-xl font-bold">{ui("Pediatría ambulatoria")}</h2> : <h1 className="text-2xl font-bold">{ui("Pediatría ambulatoria")}</h1>}
       <p className="text-sm text-muted">{pediatricCatalog.inventory.regimens} {ui("regímenes ·")} {pediatricCatalog.inventory.drug_groups} {ui("fármacos o combinaciones ·")} {pediatricCatalog.inventory.diagnoses} {ui("diagnósticos. YELLOW: revisión pediátrica/farmacéutica pendiente.")}</p>
     </header>
-    {selected ? <p><button type="button" className="btn-ghost min-h-11" onClick={back}>{ui("Cambiar fármaco o pauta")}</button></p>
+    {import.meta.env.DEV && !embedded && !selected && <button className="btn-primary" onClick={()=>setParams(new URLSearchParams(params.get('plan')==='otitis'?'':'plan=otitis'))}>{params.get('plan')==='otitis'?'Volver al catálogo':'Otitis · crear plan familiar de prueba'}</button>}
+    {import.meta.env.DEV && !embedded && !selected && params.get('plan')==='otitis'?<FamilyPlan Form={RegimenForm} Summary={ResultSummary} translate={planText.text}/>:selected ? <p><button type="button" className="btn-ghost min-h-11" onClick={back}>{ui("Cambiar fármaco o pauta")}</button></p>
       : <RegimenPicker drug={drug} onPick={pick} onDrug={setDrugParam} />}
     {selected && <RegimenForm key={selected.id} regimen={selected} initialValues={initialPatient} />}
   </div>;
+}
+
+function WeightSimulation({kg,concentration,pt}:{kg:number;concentration?:number;pt:boolean}) {
+  // Guía-ABE, gingivoestomatitis herpética. Never reuse the age-band result or export.
+  if (!Number.isFinite(kg) || kg <= 0) return null;
+  const mg = Math.min(60 * kg / 4, 200);
+  const fmt = (n:number)=>n.toLocaleString(pt?'pt-PT':'es-ES',{maximumFractionDigits:6});
+  return <aside className="space-y-2 rounded-xl border border-warn p-4">
+    <h3 className="font-bold">{pt?'Simulação por peso · não administrar':'Simulación por peso · no administrar'}</h3>
+    <p>{pt?'Gengivoestomatite herpética':'Gingivoestomatitis herpética'} · {fmt(kg)} kg · 60 mg/kg/{pt?'dia':'día'} ÷ 4 · {pt?'máximo por toma':'máximo por toma'} 200 mg</p>
+    <strong>{fmt(mg)} mg {pt?'por toma oral, de 6 em 6 horas durante 7 dias':'por toma oral, cada 6 horas durante 7 días'}</strong>
+    <p>{pt?'4 tomas por dia · 28 tomas':'4 tomas al día · 28 tomas'}</p>
+    {concentration && <p>{fmt(mg/concentration)} mL {pt?'por toma a':'por toma a'} {fmt(concentration)} mg/mL · {pt?'volume teórico':'volumen teórico'}</p>}
+    <p>{pt?'Exemplo relativo ao início':'Ejemplo desde el inicio'} · 0 h → 6 h → 12 h → 18 h → 24 h ↻</p>
+  </aside>;
 }

@@ -23,7 +23,9 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_SHA256 = '7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2'
-BACKEND_PORTS = (8765, 8766, 8767)
+SCORE_REVIEW = os.environ.get('EMERGENCY_SCORE_REVIEW') == '1'
+CLINICAL_PORT, LAB_PORT, GAS_PORT = (8775, 8776, 8777) if SCORE_REVIEW else (8765, 8766, 8767)
+BACKEND_PORTS = (CLINICAL_PORT, LAB_PORT, GAS_PORT)
 
 
 def port_number(value):
@@ -60,9 +62,9 @@ def service_ready(name, ui_port):
     """Probe one fixed loopback service; redirects and ambient proxies are unused."""
     if type(ui_port) is not int or not 1024 <= ui_port <= 65535 or ui_port in BACKEND_PORTS:
         raise ValueError('Invalid local UI port')
-    endpoints = {'clinical': (8765, '/api/clinical-note/health'),
-                 'blood-gas': (8767, '/api/blood-gas/session'),
-                 't06': (8766, '/api/lab-status'), 'app': (ui_port, '/')}
+    endpoints = {'clinical': (CLINICAL_PORT, '/api/clinical-note/health'),
+                 'blood-gas': (GAS_PORT, '/api/blood-gas/session'),
+                 't06': (LAB_PORT, '/api/lab-status'), 'app': (ui_port, '/')}
     if name not in endpoints:
         raise ValueError('Unknown local service')
     port, path = endpoints[name]
@@ -149,7 +151,7 @@ def main():
     if native_extraction:
         subprocess.run([node, '-e', "require('tesseract.js'); require('tesseract.js-core')"],
                        env={**os.environ, 'NODE_PATH': str(ocr_modules)}, check=True)
-    for port in (8765, 8767, args.ui_port, *((8766,) if native_t06 else ())):
+    for port in (CLINICAL_PORT, GAS_PORT, args.ui_port, *((LAB_PORT,) if native_t06 else ())):
         with socket.socket() as probe:
             probe.bind(('127.0.0.1', port))
     if args.check:
@@ -166,16 +168,16 @@ def main():
     # Provision a fresh process credential for this launch; never log it or send it to T05/T06.
     clinical_token = secrets.token_hex(32)
     commands = {
-        'clinical': [str(blood_python), '-B', 'clinical/scripts/clinical_note_api.py', '--port', '8765',
+        'clinical': [str(blood_python), '-B', 'clinical/scripts/clinical_note_api.py', '--port', str(CLINICAL_PORT),
                      '--ui-port', str(args.ui_port)],
-        'blood-gas': [str(blood_python), '-B', 'clinical/scripts/blood_gas_local.py', '--port', '8767',
+        'blood-gas': [str(blood_python), '-B', 'clinical/scripts/blood_gas_local.py', '--port', str(GAS_PORT),
                       '--ui-port', str(args.ui_port)],
         'app': [node, 'node_modules/vite/bin/vite.js', '--host', '127.0.0.1',
                 '--port', str(args.ui_port), '--strictPort'],
     }
     if native_t06:
         commands['t06'] = [str(t06_python), '-B', 'tools/t06-localhost-lab/run_local.py',
-                           '--python', str(t06_python), '--port', '8766', '--ui-port', str(args.ui_port),
+                           '--python', str(t06_python), '--port', str(LAB_PORT), '--ui-port', str(args.ui_port),
                            '--evidence-dir', str(evidence / 't06')]
     processes, logs = {}, []
     origin = f'http://127.0.0.1:{args.ui_port}'

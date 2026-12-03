@@ -22,9 +22,9 @@ describe('Selected local ICU protocol replaces RCCC',()=>{
     expect(adjust(120,{rate:1,reduction:'2'}).candidateRate).toBeUndefined();
   });
   it('bolus never arises automatically from glucose or a perfusion criterion',()=>{
-    expect(simulate('iv-bolus',{glucose:350,indication:'critical-hyperglycemia',bolusUnits:4}).bolusUnits).toBeUndefined();
-    expect(simulate('iv-bolus',{glucose:350,indication:'severe-unresponsive',bolusUnits:4,prescribed:'yes'}).bolusMl).toBe(4);
-    expect(simulate('iv-bolus',{glucose:350,indication:'dka',bolusUnits:4,prescribed:'yes'}).bolusUnits).toBeUndefined();
+    expect(simulate('iv-bolus',{glucose:350,potassium:4,indication:'critical-hyperglycemia',bolusUnits:4}).bolusUnits).toBeUndefined();
+    expect(simulate('iv-bolus',{glucose:350,potassium:4,indication:'severe-unresponsive',bolusUnits:4,prescribed:'yes'}).bolusMl).toBe(4);
+    expect(simulate('iv-bolus',{glucose:350,potassium:4,indication:'dka',bolusUnits:4,prescribed:'yes'}).bolusUnits).toBeUndefined();
   });
   it.each([100.5,139.5,180.5,210.5])('does not round gap %s into a row',g=>{
     expect(adjust(g).blockedReason).toMatch(/intervalo/);expect(adjust(g).candidateRate).toBeUndefined();
@@ -41,9 +41,9 @@ describe('Selected local ICU protocol replaces RCCC',()=>{
     expect(parseNumber('0.7','Ritmo')).toBe(0.7);expect(adjust(144,{rate:'0.7'}).candidateRate).toBe(0.7);
   });
   it('does not infer starting dose or bolus',()=>{
-    const r=simulate('iv-start',{glucose:250,persistent:'yes'});expect(r.candidateRate).toBeUndefined();expect(r.blockedReason).toMatch(/inicial/);expect(r.notes.join(' ')).toMatch(/bolo/);
+    const r=simulate('iv-start',{glucose:250,potassium:4,persistent:'yes'});expect(r.candidateRate).toBeUndefined();expect(r.blockedReason).toMatch(/inicial/);expect(r.notes.join(' ')).toMatch(/bolo/);
   });
-  it('requires persistent hyperglycemia',()=>expect(simulate('iv-start',{glucose:250,persistent:'no'}).blockedReason).toMatch(/persistente/));
+  it('requires persistent hyperglycemia',()=>expect(simulate('iv-start',{glucose:250,potassium:4,persistent:'no'}).blockedReason).toMatch(/persistente/));
   it('transition returns a range, no arbitrarily selected percentage',()=>{
     const r=simulate('sc-transition',{meanRate:1,hours:6,stable:'yes',nutrition:'yes'});
     expect(r.dailyIvUnits).toBe(24);expect(r.dailyScRange?.[0]).toBeCloseTo(14.4);expect(r.dailyScRange?.[1]).toBeCloseTo(19.2);
@@ -69,4 +69,15 @@ describe('Selected local ICU protocol replaces RCCC',()=>{
   it('rejects nonfinite or precision overflow',()=>{
     expect(()=>adjust(220,{rate:Infinity})).toThrow();expect(()=>adjust(220,{rate:Number.MAX_SAFE_INTEGER})).toThrow();
   });
+});
+
+it('requires potassium before starting and routes confirmed crises separately',()=>{
+ for(const potassium of ['',3.4,3.5]){
+  const r=simulate('iv-start',{glucose:800,potassium,pathway:'hhs'});
+  expect(r.crisisRegimen).toBeUndefined();expect(r.candidateRate).toBeUndefined();expect(r.blockedReason).toMatch(/potas/);
+ }
+ for(const pathway of ['dka','mixed','hhs'])expect(simulate('iv-start',{glucose:800,potassium:4,pathway}).crisisRegimen).toBe('insulin-'+pathway);
+ const general={potassium:4,pathway:'general',persistent:'yes',initialRate:2};
+ expect(simulate('iv-start',{...general,glucose:800}).candidateRate).toBeUndefined();
+ expect(simulate('iv-start',{...general,glucose:220}).pumpMlH).toBe(2);
 });

@@ -25,6 +25,8 @@ if (individualInstallation && (process.env.VITE_LAB_LAYER7 === '1' || process.en
 const loopbackHost = '127.0.0.1';
 const localPeers = new Set([loopbackHost, `::ffff:${loopbackHost}`, '::1']);
 const localReview = process.env.EMERGENCY_LOCAL_REVIEW === '1';
+const scoreReview = localReview && process.env.EMERGENCY_SCORE_REVIEW === '1';
+const clinicProxy = () => scoreReview ? clinicalApiProxy('http://127.0.0.1:8775') : clinicalApiProxy();
 const reviewPort = Number(process.env.EMERGENCY_LOCAL_REVIEW_PORT ?? '5173');
 if (localReview && (!Number.isInteger(reviewPort) || reviewPort < 1024 || reviewPort > 65535)) {
   throw new Error('Invalid local review port');
@@ -58,16 +60,16 @@ export default defineConfig(({ mode }) => ({
       '../clinical/modules',
     ] } } : {}),
     proxy: {
-      '/api/clinical-note': clinicalApiProxy(),
-      '/api/pediatric-outpatient': clinicalApiProxy(),
-      '/api/clinical-scores': clinicalApiProxy(),
-      '/api/acute-medications': clinicalApiProxy(),
+      '/api/clinical-note': clinicProxy(),
+      '/api/pediatric-outpatient': clinicProxy(),
+      '/api/clinical-scores': clinicProxy(),
+      '/api/acute-medications': clinicProxy(),
       ...(localReview ? { '/api/blood-gas': {
-        target: 'http://127.0.0.1:8767',
+        target: scoreReview ? 'http://127.0.0.1:8777' : 'http://127.0.0.1:8767',
         changeOrigin: true,
       },
       '/api/t06-lab': {
-        target: 'http://127.0.0.1:8766',
+        target: scoreReview ? 'http://127.0.0.1:8776' : 'http://127.0.0.1:8766',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api\/t06-lab/, '/api'),
       } } : {}),

@@ -19,7 +19,7 @@ const NEGATION = /(?:^|[\s,;:(])(?:sin|no|not|without|sem|ni)\s+(?:\S+\s+){0,2}$
 
 const GROUP_TERMS: Record<string, string[]> = {
   anaphylaxis: ['anafilaxia', 'anafilaxis', 'anaphylaxis', 'anafilatico'],
-  insulin: ['cetoacidosis', 'ketoacidosis', 'dka', 'hhs', 'hiperosmolar'],
+  insulin: ['cetoacidosis', 'cetoacidose', 'ketoacidosis', 'cad', 'ehh', 'dka', 'hhs', 'hiperosmolar'],
   sodium: ['hiponatremia', 'hyponatremia'],
   status: ['estatus epileptico', 'status epilepticus', 'estatus convulsivo', 'crisis convulsiva'],
   reversal: ['reversion de anticoag', 'revertir anticoag', 'anticoagulant reversal', 'reversao de anticoag'],
@@ -41,7 +41,7 @@ function present(text: string, term: string): boolean {
  * Finds accepted acute contracts named by the text. A match only lists the contract; every confirmation and input
  * stays in the acute-medications screen. A negated name ("sin adrenalina") never matches.
  */
-export function matchAcuteRegimens(query: string, regimens: AcuteRegimenRef[]): AcuteRegimenRef[] {
+export function matchAcuteRegimens(query: string, regimens: AcuteRegimenRef[], lang = "es"): AcuteRegimenRef[] {
   const text = fold(query);
   if (!text.trim()) return [];
   const hits = new Map<string, AcuteRegimenRef>();
@@ -49,7 +49,7 @@ export function matchAcuteRegimens(query: string, regimens: AcuteRegimenRef[]): 
     const first = fold(regimen.drug).split(/[\s/]+/)[0] ?? '';
     const names = [...(first.length >= 5 ? [first] : []), ...(DRUG_ALIASES[first] ?? [])].filter(name => name.length >= (isCjk(name) ? 2 : 5) || name === first);
     const groupTerms = GROUP_TERMS[regimen.group] ?? [];
-    if (names.some(name => present(text, name)) || groupTerms.some(term => present(text, term))) hits.set(regimen.id, regimen);
+    if (names.some(name => present(text, name)) || groupTerms.some(term => (term!=='cad'||lang==='es'||lang==='pt')&&present(text, term))) hits.set(regimen.id, regimen);
   }
   return [...hits.values()];
 }

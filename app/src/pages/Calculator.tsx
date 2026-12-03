@@ -1,3 +1,5 @@
+import {DobutamineReview} from '../components/EvidenceReview';
+import {IvReference} from '../components/IvReference';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -323,14 +325,15 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                     .filter((d) => d.category === c)
                     .map((d) => (
                       <option key={d.id} value={d.id}>
-                        {d.name}
-                        {t(`drugNames.${d.id}`, { defaultValue: d.name }) !== d.name ? ` — ${t(`drugNames.${d.id}`)}` : ''}
+                        {t(`drugNames.${d.id}`, { defaultValue: d.name })}
                       </option>
                     ))}
                 </optgroup>
               ))}
             </select>
-            <p className="mt-1.5 text-xs">
+            {drug.id==="dobutamine"&&<DobutamineReview/>}
+            <IvReference key={drug.id} id={drug.id} />
+      <p className="mt-1.5 text-xs">
               <Link to={`/drugs/${drug.id}`} className="inline-flex min-h-11 items-center font-semibold text-primary hover:underline">
                 {t('calc.viewMonograph')}
               </Link>
@@ -611,7 +614,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
           {loading && (
             <section aria-labelledby="bolus-title" className="card p-4 sm:p-5">
               <h2 id="bolus-title" className="flex items-center gap-2 text-base font-bold">
-                <Icon name="syringe" size={18} /> {t('bolus.title')}
+                <Icon name="syringe" size={18} /> {drug.id==='midazolam' ? t('dosing.loading')+' · UCI' : t('bolus.title')}
                 {loading.optional && <span className="text-xs font-semibold text-muted">({t('bolus.optional')})</span>}
               </h2>
               <p className="mt-1 text-xs text-muted">{t('bolus.noRate')}</p>

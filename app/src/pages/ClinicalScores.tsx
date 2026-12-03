@@ -1,3 +1,6 @@
+import {applicable,scoreLabel,ReviewResult,ReviewNotice,wording} from './ScoreReview';
+import ScoreIndex from './ScoreIndex';
+import scoreText from '../i18n/scoreText.json';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -9,7 +12,7 @@ import { localRevisionHeaders } from '../lib/individualTransport';
 import ScoreDocumentInput from '../components/ScoreDocumentInput';
 import type { Field } from '../lib/score-document';
 
-type Score = {id:string;name:string;use:string;measures:string;version:string;execution_note?:string;source_url:string;fields:Field[]};
+type Score = {id:string;name:string;use:string;measures:string;version?:string;formula?:string;execution_note?:string;source_url:string;fields:Field[]};
 type Catalog = {revision:string;scores:Score[];total_scales:number;total_formulas:number;evidence:{status:string}};
 type Response = {score_id:string;revision:string;result:Record<string,unknown>;clinical_status:string};
 class ScoreServiceError extends Error {}
@@ -25,6 +28,9 @@ async function post<T>(path:string, body:unknown, signal?:AbortSignal):Promise<T
 
 export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?: string; embedded?: boolean } = {}) {
   const { t, i18n } = useTranslation();
+  const lang=i18n.resolvedLanguage??'es';
+  const local=(value:string)=>import.meta.env.DEV?scoreLabel(value,lang):value;
+  const textLang=(v:string)=>import.meta.env.DEV&&scoreLabel(v,lang)!==v?lang:import.meta.env.DEV&&lang==='pt'&&Object.hasOwn(scoreText,v)?'pt':'es';
   const [params,setParams] = useScopedSearchParams(embedded, scoreId ? { score: scoreId } : {});
   const [catalog,setCatalog] = useState<Catalog>();
   const [values,setValues] = useState<Record<string,string>>({});
@@ -37,6 +43,8 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
   const serial = useRef(0);
   const resultRef = useRef<HTMLElement>(null);
   const id = params.get('score') || 'news2';
+  const extended=import.meta.env.DEV&&catalog?.scores.length===180;
+  const tr=wording(lang);
   const score = catalog?.scores.find(s=>s.id===id);
   const clear = () => { setResetId(n=>n+1); serial.current++; setValues({}); setResult(undefined); setError(''); setBusy(false); };
   useEffect(()=>{
@@ -60,17 +68,18 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
     try {
       const inputs:Record<string,string|number|boolean> = {};
       for (const f of score.fields) {
+        if(extended&&!applicable(score.id,f.key,values))continue;
         const entry = values[f.key]?.trim() || '';
         const raw = f.type === 'number' ? entry.replace(',', '.') : entry;
-        if (!raw) { if(f.optional)continue;throw new Error(`${f.label}: ${t('scores.fieldRequired')}`); }
+        if (!raw) { if(f.optional)continue;throw new Error(`${local(f.label)}: ${t('scores.fieldRequired')}`); }
         if (f.type==='choice') {
           const option=f.options?.find(o=>JSON.stringify(o.value)===raw);
-          if(!option)throw new Error(`${f.label}: ${t('scores.invalidOption')}`);
+          if(!option)throw new Error(`${local(f.label)}: ${t('scores.invalidOption')}`);
           inputs[f.key]=option.value;
         } else {
-          if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw))throw new Error(`${f.label}: ${t('scores.invalidNumber')}`);
+          if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw))throw new Error(`${local(f.label)}: ${t('scores.invalidNumber')}`);
           const n=Number(raw);
-          if(!Number.isFinite(n)||(f.integer&&!Number.isInteger(n))||(f.minimum!=null&&n<f.minimum)||(f.maximum!=null&&n>f.maximum))throw new Error(`${f.label}: ${t('scores.outOfRange')}`);
+          if(!Number.isFinite(n)||(f.integer&&!Number.isInteger(n))||(f.minimum!=null&&n<f.minimum)||(f.maximum!=null&&n>f.maximum))throw new Error(`${local(f.label)}: ${t('scores.outOfRange')}`);
           inputs[f.key]=n;
         }
       }
@@ -84,34 +93,37 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
   }
   return <div className="space-y-5">
     {!embedded&&<h1 className="text-2xl font-bold">{t('scores.title')}</h1>}
-    <p>{t('scores.scope')}</p>
-    <p className="text-sm text-muted">{t('scores.sourceNotice')}</p>
+    {!extended&&<p>{t('scores.scope')}</p>}
+    {!extended&&<p className="text-sm text-muted">{import.meta.env.DEV && (lang==='es'||lang==='pt')?(lang==='pt'?'Formulários traduzidos para revisão. O resultado clínico original pode incluir texto em espanhol.':'Formularios para revisión. Verificar las unidades y la versión antes de interpretar el resultado.'):t('scores.sourceNotice')}</p>}
     <Link className="inline-flex min-h-11 items-center underline" to="/clinical/clinical-scores-calculators">{t('scores.reference')}</Link>
     {error&&<div role="alert" className="card border-danger p-4 text-danger">{sourceError ? <><p>{t('scores.serviceError')}</p><details><summary>{t('scores.serviceDetails')}</summary><p lang="en">{error}</p></details></> : error}</div>}
     {!catalog&&!error&&<p role="status">{t('scores.loading')}</p>}
     {catalog&&<>
-      <p>{t('scores.summary',{forms:catalog.scores.length,scales:catalog.total_scales,formulas:catalog.total_formulas,status:catalog.evidence.status.toUpperCase()})}</p>
-      {!embedded&&<label className="block">{t('scores.score')}<select className="input mt-1" value={id} onChange={e=>{clear();setParams({score:e.target.value});}}>{catalog.scores.map(s=><option key={s.id} value={s.id} lang="es">{s.name}</option>)}</select></label>}
+      {extended?<p>{tr("135 escalas y 45 fórmulas · simulación técnica. Traducciones y criterios pendientes de revisión médica.","135 escalas e 45 fórmulas · simulação técnica. Traduções e critérios aguardam revisão médica.","135 scales and 45 formulas · simulation only. Translations and criteria await medical review.","135 个量表及 45 个公式，仅供模拟。翻译和标准待医学审核。")}</p>:<p>{t('scores.summary',{forms:catalog.scores.length,scales:catalog.total_scales,formulas:catalog.total_formulas,status:catalog.evidence.status.toUpperCase()})}</p>}
+      {!embedded && import.meta.env.DEV && (lang==='es'||lang==='pt') && <ScoreIndex pt={lang==='pt'} ids={catalog.scores.map(s=>s.id)} local={local} open={score=>{clear();setParams({score});requestAnimationFrame(()=>document.getElementById('score-picker')?.scrollIntoView())}}/>}
+      {!embedded&&<label id="score-picker" className="block">{t('scores.score')}<select className="input mt-1" value={id} onChange={e=>{clear();setParams({score:e.target.value});}}>{catalog.scores.map(s=><option key={s.id} value={s.id} lang={textLang(s.name)}>{local(s.name)}</option>)}</select></label>}
       {!score?<p role="alert">{t('scores.unavailable')}</p>:<>
-        <section className="card p-4 space-y-2" lang="es"><h2 className="text-xl font-bold">{score.name}</h2><p>{score.measures}</p><p>{score.use}</p><p>{score.version}</p>{score.execution_note&&<p className="text-warn">{score.execution_note}</p>}<a className="inline-flex min-h-11 items-center underline" href={score.source_url} target="_blank" rel="noreferrer" lang={i18n.language}>{t('scores.source')}</a></section>
+        <section className="card p-4 space-y-2" lang={textLang(score.use)}><h2 className="text-xl font-bold">{local(score.name)}</h2><p>{local(score.measures)}</p><p>{local(score.use)}</p><p>{score.version?local(score.version):score.formula}</p>{score.execution_note&&<p className="text-warn">{local(score.execution_note)}</p>}<a className="inline-flex min-h-11 items-center underline" href={score.source_url} target="_blank" rel="noreferrer" lang={i18n.language}>{t('scores.source')}</a></section>
+        {extended&&<ReviewNotice id={id} lang={lang}/>}
         <fieldset className="card p-4"><legend>{t('scores.entry')}</legend>
           {(['manual','document'] as const).map(m=><label key={m} className="me-4 inline-flex min-h-[44px] items-center gap-2"><input type="radio" name="entry" checked={mode===m} onChange={()=>{clear();setMode(m);}}/> {t(m==='manual'?'scores.manual':'scores.document')}</label>)}
         </fieldset>
         {mode==='document'&&<ScoreDocumentInput key={id+resetId} fields={score.fields} onPick={edit} onValues={v=>{serial.current++;setValues(v);setResult(undefined);setError('');setBusy(false);}}/>}
-        <form noValidate onSubmit={e=>void calculate(e)} className="card p-4 space-y-4">
+        {extended&&id==='cssrs'?<a className="btn-primary" href={score.source_url} target="_blank" rel="noreferrer">{tr("Abrir C-SSRS oficial","Abrir C-SSRS oficial","Open official C-SSRS","打开官方 C-SSRS")}</a>:<form noValidate onSubmit={e=>void calculate(e)} className="card p-4 space-y-4">
           <p>{t('scores.instructions')}</p>
-          <div className="grid gap-4 md:grid-cols-2">{score.fields.map(f=><label key={f.key} className="min-w-0"><span className="label" lang="es">{f.label}{f.unit?` (${f.unit})`:''}</span>
-            {f.type==='choice'?<select data-field={f.key} className="input" value={values[f.key]||''} onChange={e=>edit(f.key,e.target.value)}><option value="">{t('scores.unrecorded')}</option>{f.options?.map((o,i)=><option key={i} value={JSON.stringify(o.value)} lang="es">{o.label}</option>)}</select>:<input data-field={f.key} className="input" inputMode="decimal" value={values[f.key]||''} onChange={e=>edit(f.key,e.target.value)}/>}
+          <div className="grid gap-4 md:grid-cols-2">{score.fields.filter(f=>!extended||applicable(score.id,f.key,values)).map(f=><label key={f.key} className="min-w-0"><span className="label" lang={textLang(f.label)}>{local(f.label)}{f.unit?` (${f.unit})`:''}</span>
+            {f.type==='choice'?<select data-field={f.key} className="input" value={values[f.key]||''} onChange={e=>edit(f.key,e.target.value)}><option value="">{t('scores.unrecorded')}</option>{f.options?.map((o,i)=><option key={i} value={JSON.stringify(o.value)} lang={textLang(o.label)}>{local(o.label)}</option>)}</select>:<input data-field={f.key} className="input" inputMode="decimal" value={values[f.key]||''} onChange={e=>edit(f.key,e.target.value)}/>}
             <span className="text-xs text-muted">{t(f.optional?'scores.optional':'scores.required')}{f.type==='number'?` · ${t(f.integer?'scores.integer':'scores.finite')}${f.minimum!=null?` ≥ ${f.minimum}`:''}${f.maximum!=null?` ≤ ${f.maximum}`:''}`:''}</span>
           </label>)}</div>
           <div className="flex gap-2"><button className="btn-primary" disabled={busy} type="submit">{t(busy?'scores.calculating':id==='grace-2'?'scores.validateGrace':'scores.calculate')}</button><button className="btn-ghost" type="button" onClick={clear}>{t('scores.reset')}</button></div>
-        </form>
+        </form>}
         {result&&<section ref={resultRef} tabIndex={-1} aria-label={t('scores.result')} aria-live="polite" className="card p-4 space-y-3">
           <h2 className="text-xl font-bold">{t('scores.result')}</h2>
+          {extended&&id!=='news2'?<ReviewResult data={result.result} lang={lang} use={local(score.use)}/>:<>
           {result.result.total!=null&&<p className="text-3xl font-bold">{t('scores.points',{value:String(result.result.total)})}</p>}
           {typeof result.result.official_calculator==='string'&&<a className="btn-primary" href={result.result.official_calculator} target="_blank" rel="noreferrer">{t('scores.officialGrace')}</a>}
           {result.result.id==='news2'?<News2Result result={result.result}/>:<ClinicalValue value={result.result} sourceLanguage="es"/>}
-          <p>{result.clinical_status}</p>
+          <p>{result.clinical_status}</p></>}
         </section>}
       </>}
     </>}

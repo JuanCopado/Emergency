@@ -526,3 +526,5 @@ El estado green/yellow corresponde al registro de evidencia, no a una declaraci�
 `/insulin-uci` se asocia al ámbito existente `endocrine-metabolic` exclusivamente
 como laboratorio sintético no prescriptivo. No añade ID, no modifica fórmulas
 canónicas ni promueve evidencia. Véase `qa/INSULIN_UCI_RCCC_2026-11-13.md`.
+
+03/12/2026 · Perfil local de revisión de 135 escalas y 45 fórmulas, activado por EMERGENCY_SCORE_REVIEW. Sin cambios de aritmética ni aprobaciones. [Índice, evidencia y límites](../docs/EMERGENCY_PR191_QA_20261203_v7.md). CLINICALLY_PENDING.

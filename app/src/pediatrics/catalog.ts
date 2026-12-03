@@ -22,7 +22,7 @@ export const pediatricCatalog = generated as unknown as Catalog;
 export const findRegimen = (id: string) => pediatricCatalog.regimens.find((r) => r.id === id);
 export const regimensForDrug = (id: string) => pediatricCatalog.regimens.filter((r) => r.drug_id === id);
 
-export type Safety = { prescription_status: string; alerts: { severity: string; message: string; action: string }[] };
+export type Safety = { prescription_status: string; alerts: { code?: string; severity: string; message: string; action: string }[] };
 export type Calculation = { blocked: boolean; export_report?: PediatricReport; result?: Fields; safety: Safety };
 
 export async function calculatePediatric(body: Fields): Promise<Calculation> {

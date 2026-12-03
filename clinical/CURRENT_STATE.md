@@ -1156,3 +1156,5 @@ Known production boundary:
 - Remaining deployment boundary: bind `CLINICAL_VISION_PROVIDER_URL`/credentials to the chosen trusted medical image/document service and run authorized modality-specific E2E validation. The repository intentionally does not invent or bundle a clinical vision model.
 
 R5 · 21/11/2026 · Estudio offline de 153 casos, corrección técnica de cercas Markdown y auditorías independientes. [Conciliación y límites](../docs/coordination/R5_INTEGRACION_20261121.md). Se conservan 131 módulos, 129 GREEN / 2 YELLOW / 0 RED y CLINICALLY_PENDING. G05 global y QA nueva permanecen pendientes.
+
+03/12/2026 · Perfil local de revisión de 135 escalas y 45 fórmulas, activado por EMERGENCY_SCORE_REVIEW. Sin cambios de aritmética ni aprobaciones. [Índice, evidencia y límites](../docs/EMERGENCY_PR191_QA_20261203_v7.md). CLINICALLY_PENDING.

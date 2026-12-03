@@ -1,0 +1,16 @@
+{
+"es":["Registro de medicamentos","Busca por principio activo, marca o vía. Ejemplo: paracetamol IV.","Consulta documental. Las vías corresponden al medicamento. Confirma el envase y la vía en la ficha original. Sin indicación ni pauta de urgencias.","Fuente oficial en idioma original","Vía pendiente de comprobar"],
+"pt":["Registo de medicamentos","Pesquise por substância ativa, marca ou via. Exemplo: paracetamol IV.","Consulta documental. As vias referem-se ao medicamento. Confirme a embalagem e a via no RCM original. Sem indicação ou posologia de urgência.","Fonte oficial na língua original","Via por confirmar"],
+"en":["Medicine register","Search by ingredient, brand or route. Example: paracetamol IV.","For reference only. Verify pack and route in the original product information. No emergency indication or dose implied.","Official source in original language","Route unconfirmed"],
+"fr":["Registre des médicaments","Substance, marque ou voie","Vérifier la présentation et la voie dans le document original. Aucune recommandation de traitement.","Source officielle en langue originale","Voie à vérifier"],
+"de":["Arzneimittelregister","Wirkstoff, Marke oder Anwendung","Packung und Anwendung in der Originalinformation prüfen. Keine Therapieempfehlung.","Amtliche Quelle in Originalsprache","Anwendung prüfen"],
+"it":["Registro dei medicinali","Principio attivo, marchio o via","Verificare confezione e via nel documento originale. Nessuna raccomandazione terapeutica.","Fonte ufficiale in lingua originale","Via da verificare"],
+"zh":["药品目录","按成分、商品名或给药途径搜索","请查阅原始说明书核对包装和给药途径。此处不提供治疗建议。","官方原文","给药途径待核实"],
+"ja":["医薬品一覧","成分、商品名、投与経路で検索","包装と投与経路は原文で確認してください。治療の推奨ではありません。","公式資料（原文）","投与経路は要確認"],
+"ko":["의약품 목록","성분, 제품명 또는 투여 경로 검색","포장과 투여 경로는 원문에서 확인하세요. 치료 권고가 아닙니다.","공식 원문","투여 경로 확인 필요"],
+"ru":["Реестр лекарств","Вещество, название или путь введения","Сверьте упаковку и путь введения с оригиналом инструкции. Не является рекомендацией по лечению.","Официальный источник на языке оригинала","Уточните путь введения"],
+"ar":["سجل الأدوية","ابحث بالمادة الفعالة أو الاسم التجاري أو طريق الإعطاء","تحقق من العبوة وطريق الإعطاء في النشرة الأصلية. ليست توصية علاجية.","المصدر الرسمي بلغته الأصلية","طريق الإعطاء غير مؤكد"],
+"tr":["İlaç kaydı","Etken madde, marka veya uygulama yolu","Ambalajı ve uygulama yolunu özgün belgede doğrulayın. Tedavi önerisi değildir.","Orijinal dilde resmî kaynak","Uygulama yolunu doğrulayın"],
+"hi":["दवा सूची","घटक, ब्रांड या दवा देने का मार्ग","पैक और मार्ग की पुष्टि मूल दस्तावेज़ से करें। यह उपचार की सलाह नहीं है।","मूल भाषा में आधिकारिक स्रोत","मार्ग की पुष्टि आवश्यक है"],
+"id":["Daftar obat","Cari zat aktif, merek atau rute","Periksa kemasan dan rute pada dokumen asli. Bukan rekomendasi pengobatan.","Sumber resmi dalam bahasa asli","Rute perlu dikonfirmasi"]
+}

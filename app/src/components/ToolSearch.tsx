@@ -33,7 +33,7 @@ export function ToolSearch({ autoFocus = false, onDone }: { autoFocus?: boolean;
     const tools = searchTools(q, tool => labelOf(tool, routes, t)).slice(0, MAX_TOOLS)
       .map(match => ({ id: `tool-${match.tool.to}`, to: match.tool.to, label: match.label, icon: match.tool.icon, kind: 'tool' as const }));
     const found = filterDrugs(drugs, { q, category: 'all', dose: 'all', localName: d => t(`drugNames.${d.id}`, { defaultValue: d.name }) }).slice(0, MAX_DRUGS)
-      .map(d => ({ id: `drug-${d.id}`, to: `/drugs/${d.id}`, label: d.name, icon: 'pill' as IconName, kind: 'drug' as const }));
+      .map(d => ({ id: `drug-${d.id}`, to: `/drugs/${d.id}`, label: t(`drugNames.${d.id}`, { defaultValue: d.name }), icon: 'pill' as IconName, kind: 'drug' as const }));
     return [...tools, ...found];
   }, [q, routes, t]);
 

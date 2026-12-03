@@ -1,0 +1,742 @@
+{
+  "Frecuencia respiratoria": [
+    "Frecuencia respiratoria",
+    "Frequência respiratória"
+  ],
+  "SpO₂": [
+    "SpO₂",
+    "SpO₂"
+  ],
+  "Oxígeno suplementario": [
+    "Oxígeno suplementario",
+    "Oxigénio suplementar"
+  ],
+  "Sí": [
+    "Sí",
+    "Sim"
+  ],
+  "No": [
+    "No",
+    "Não"
+  ],
+  "Presión sistólica": [
+    "Presión sistólica",
+    "Pressão sistólica"
+  ],
+  "Pulso": [
+    "Pulso",
+    "Pulso"
+  ],
+  "Consciencia": [
+    "Consciencia",
+    "Consciência"
+  ],
+  "Alerta": [
+    "Alerta",
+    "Alerta"
+  ],
+  "Confusión nueva": [
+    "Confusión nueva",
+    "Confusão de início recente"
+  ],
+  "Respuesta a voz": [
+    "Respuesta a voz",
+    "Resposta à voz"
+  ],
+  "Respuesta al dolor": [
+    "Respuesta al dolor",
+    "Resposta à dor"
+  ],
+  "Sin respuesta": [
+    "Sin respuesta",
+    "Sem resposta"
+  ],
+  "Temperatura": [
+    "Temperatura",
+    "Temperatura"
+  ],
+  "Escala SpO₂": [
+    "Escala SpO₂",
+    "Escala SpO₂"
+  ],
+  "Escala 2 autorizada por insuficiencia hipercápnica confirmada": [
+    "Escala 2 autorizada por insuficiencia hipercápnica confirmada",
+    "Escala 2 autorizada por insuficiência hipercápnica confirmada"
+  ],
+  "PaO₂/FiO₂": [
+    "PaO₂/FiO₂",
+    "PaO₂/FiO₂"
+  ],
+  "Soporte respiratorio": [
+    "Soporte respiratorio",
+    "Suporte respiratório"
+  ],
+  "Plaquetas": [
+    "Plaquetas",
+    "Plaquetas"
+  ],
+  "Bilirrubina": [
+    "Bilirrubina",
+    "Bilirrubina"
+  ],
+  "Presión arterial media": [
+    "Presión arterial media",
+    "Pressão arterial média"
+  ],
+  "Dopamina": [
+    "Dopamina",
+    "Dopamina"
+  ],
+  "Adrenalina": [
+    "Adrenalina",
+    "Adrenalina"
+  ],
+  "Noradrenalina": [
+    "Noradrenalina",
+    "Noradrenalina"
+  ],
+  "Dobutamina a cualquier dosis": [
+    "Dobutamina a cualquier dosis",
+    "Dobutamina em qualquer dose"
+  ],
+  "GCS": [
+    "GCS",
+    "GCS"
+  ],
+  "Creatinina": [
+    "Creatinina",
+    "Creatinina"
+  ],
+  "Diuresis": [
+    "Diuresis",
+    "Diurese"
+  ],
+  "SOFA basal": [
+    "SOFA basal",
+    "SOFA basal"
+  ],
+  "Delirium que requiere tratamiento farmacológico": [
+    "Delirium que requiere tratamiento farmacológico",
+    "Delirium que requer tratamento farmacológico"
+  ],
+  "Soporte ventilatorio avanzado": [
+    "Soporte ventilatorio avanzado",
+    "Suporte ventilatório avançado"
+  ],
+  "ECMO": [
+    "ECMO",
+    "ECMO"
+  ],
+  "Otro vasopresor o inotrópico": [
+    "Otro vasopresor o inotrópico",
+    "Outro vasopressor ou inotrópico"
+  ],
+  "Soporte circulatorio mecánico": [
+    "Soporte circulatorio mecánico",
+    "Suporte circulatório mecânico"
+  ],
+  "Diuresis <0.5 mL/kg/h durante 6–12 h": [
+    "Diuresis <0.5 mL/kg/h durante 6–12 h",
+    "Diurese <0,5 mL/kg/h durante 6–12 h"
+  ],
+  "Diuresis <0.5 mL/kg/h durante ≥12 h": [
+    "Diuresis <0.5 mL/kg/h durante ≥12 h",
+    "Diurese <0,5 mL/kg/h durante ≥12 h"
+  ],
+  "Diuresis <0.3 mL/kg/h durante ≥24 h": [
+    "Diuresis <0.3 mL/kg/h durante ≥24 h",
+    "Diurese <0,3 mL/kg/h durante ≥24 h"
+  ],
+  "Anuria ≥12 h": [
+    "Anuria ≥12 h",
+    "Anúria ≥12 h"
+  ],
+  "Recibe o cumple criterios de reemplazo renal": [
+    "Recibe o cumple criterios de reemplazo renal",
+    "Recebe ou cumpre critérios de substituição renal"
+  ],
+  "Historia — valoración clínica": [
+    "Historia — valoración clínica",
+    "História — avaliação clínica"
+  ],
+  "Poco sospechosa": [
+    "Poco sospechosa",
+    "Pouco suspeita"
+  ],
+  "Moderadamente sospechosa": [
+    "Moderadamente sospechosa",
+    "Moderadamente suspeita"
+  ],
+  "Muy sospechosa": [
+    "Muy sospechosa",
+    "Muito suspeita"
+  ],
+  "ECG — valoración clínica": [
+    "ECG — valoración clínica",
+    "ECG — avaliação clínica"
+  ],
+  "Normal": [
+    "Normal",
+    "Normal"
+  ],
+  "Repolarización inespecífica": [
+    "Repolarización inespecífica",
+    "Repolarização inespecífica"
+  ],
+  "Depresión significativa del ST": [
+    "Depresión significativa del ST",
+    "Depressão significativa do ST"
+  ],
+  "Edad": [
+    "Edad",
+    "Idade"
+  ],
+  "Número de factores de riesgo": [
+    "Número de factores de riesgo",
+    "Número de fatores de risco"
+  ],
+  "Enfermedad aterosclerótica conocida": [
+    "Enfermedad aterosclerótica conocida",
+    "Doença aterosclerótica conhecida"
+  ],
+  "Troponina / límite superior local": [
+    "Troponina / límite superior local",
+    "Troponina / limite superior local"
+  ],
+  "Frecuencia cardíaca": [
+    "Frecuencia cardíaca",
+    "Frequência cardíaca"
+  ],
+  "Clase Killip": [
+    "Clase Killip",
+    "Classe de Killip"
+  ],
+  "Parada cardíaca al ingreso": [
+    "Parada cardíaca al ingreso",
+    "Paragem cardíaca na admissão"
+  ],
+  "Desviación del ST": [
+    "Desviación del ST",
+    "Desvio do ST"
+  ],
+  "Biomarcadores cardíacos elevados": [
+    "Biomarcadores cardíacos elevados",
+    "Biomarcadores cardíacos elevados"
+  ],
+  "Signos clínicos de TVP": [
+    "Signos clínicos de TVP",
+    "Sinais clínicos de TVP"
+  ],
+  "TEP más probable que alternativa": [
+    "TEP más probable que alternativa",
+    "TEP mais provável do que a alternativa"
+  ],
+  "Inmovilización ≥3 días o cirugía en 4 semanas": [
+    "Inmovilización ≥3 días o cirugía en 4 semanas",
+    "Imobilização ≥3 dias ou cirurgia nas últimas 4 semanas"
+  ],
+  "TVP/TEP previo": [
+    "TVP/TEP previo",
+    "TVP/TEP anterior"
+  ],
+  "Hemoptisis": [
+    "Hemoptisis",
+    "Hemoptise"
+  ],
+  "Cáncer activo": [
+    "Cáncer activo",
+    "Cancro ativo"
+  ],
+  "Parálisis, paresia o inmovilización reciente con yeso": [
+    "Parálisis, paresia o inmovilización reciente con yeso",
+    "Paralisia, paresia ou imobilização recente com gesso"
+  ],
+  "Encamado ≥3 días o cirugía mayor en 12 semanas": [
+    "Encamado ≥3 días o cirugía mayor en 12 semanas",
+    "Acamado ≥3 dias ou cirurgia major nas últimas 12 semanas"
+  ],
+  "Dolor localizado del trayecto venoso profundo": [
+    "Dolor localizado del trayecto venoso profundo",
+    "Dor localizada no trajeto venoso profundo"
+  ],
+  "Toda la pierna hinchada": [
+    "Toda la pierna hinchada",
+    "Edema de toda a perna"
+  ],
+  "Aumento de perímetro de pantorrilla ≥3 cm": [
+    "Aumento de perímetro de pantorrilla ≥3 cm",
+    "Aumento do perímetro gemelar ≥3 cm"
+  ],
+  "Edema con fóvea en pierna sintomática": [
+    "Edema con fóvea en pierna sintomática",
+    "Edema depressível na perna sintomática"
+  ],
+  "Venas superficiales colaterales no varicosas": [
+    "Venas superficiales colaterales no varicosas",
+    "Veias superficiais colaterais não varicosas"
+  ],
+  "TVP previa": [
+    "TVP previa",
+    "TVP anterior"
+  ],
+  "Diagnóstico alternativo al menos igual de probable": [
+    "Diagnóstico alternativo al menos igual de probable",
+    "Diagnóstico alternativo pelo menos tão provável"
+  ],
+  "Probabilidad pretest baja confirmada": [
+    "Probabilidad pretest baja confirmada",
+    "Baixa probabilidade pré-teste confirmada"
+  ],
+  "Uso de estrógenos": [
+    "Uso de estrógenos",
+    "Uso de estrogénios"
+  ],
+  "Hinchazón unilateral de pierna": [
+    "Hinchazón unilateral de pierna",
+    "Edema unilateral da perna"
+  ],
+  "Cirugía o trauma con hospitalización en 4 semanas": [
+    "Cirugía o trauma con hospitalización en 4 semanas",
+    "Cirurgia ou trauma com internamento nas últimas 4 semanas"
+  ],
+  "TEP como diagnóstico más probable": [
+    "TEP como diagnóstico más probable",
+    "TEP como diagnóstico mais provável"
+  ],
+  "Dímero D": [
+    "Dímero D",
+    "Dímero D"
+  ],
+  "Urea": [
+    "Urea",
+    "Ureia"
+  ],
+  "BUN — usar BUN o urea, no ambos": [
+    "BUN — usar BUN o urea, no ambos",
+    "BUN — usar BUN ou ureia, nunca ambos"
+  ],
+  "Hemoglobina": [
+    "Hemoglobina",
+    "Hemoglobina"
+  ],
+  "Sexo para tabla canónica": [
+    "Sexo para tabla canónica",
+    "Sexo para a tabela de referência"
+  ],
+  "Masculino": [
+    "Masculino",
+    "Masculino"
+  ],
+  "Femenino": [
+    "Femenino",
+    "Feminino"
+  ],
+  "Melena": [
+    "Melena",
+    "Melena"
+  ],
+  "Síncope": [
+    "Síncope",
+    "Síncope"
+  ],
+  "Enfermedad hepática": [
+    "Enfermedad hepática",
+    "Doença hepática"
+  ],
+  "Insuficiencia cardíaca": [
+    "Insuficiencia cardíaca",
+    "Insuficiência cardíaca"
+  ],
+  "Confusión": [
+    "Confusión",
+    "Confusão"
+  ],
+  "Presión diastólica": [
+    "Presión diastólica",
+    "Pressão diastólica"
+  ],
+  "1a. Nivel de consciencia": [
+    "1a. Nivel de consciencia",
+    "1a. Nível de consciência"
+  ],
+  "No evaluable (UN)": [
+    "No evaluable (UN)",
+    "Não avaliável (UN)"
+  ],
+  "1b. Preguntas": [
+    "1b. Preguntas",
+    "1b. Perguntas"
+  ],
+  "1c. Órdenes": [
+    "1c. Órdenes",
+    "1c. Ordens"
+  ],
+  "2. Mirada": [
+    "2. Mirada",
+    "2. Olhar"
+  ],
+  "3. Campos visuales": [
+    "3. Campos visuales",
+    "3. Campos visuais"
+  ],
+  "4. Paresia facial": [
+    "4. Paresia facial",
+    "4. Paresia facial"
+  ],
+  "5a. Brazo izquierdo": [
+    "5a. Brazo izquierdo",
+    "5a. Braço esquerdo"
+  ],
+  "5b. Brazo derecho": [
+    "5b. Brazo derecho",
+    "5b. Braço direito"
+  ],
+  "6a. Pierna izquierda": [
+    "6a. Pierna izquierda",
+    "6a. Perna esquerda"
+  ],
+  "6b. Pierna derecha": [
+    "6b. Pierna derecha",
+    "6b. Perna direita"
+  ],
+  "7. Ataxia": [
+    "7. Ataxia",
+    "7. Ataxia"
+  ],
+  "8. Sensibilidad": [
+    "8. Sensibilidad",
+    "8. Sensibilidade"
+  ],
+  "9. Lenguaje": [
+    "9. Lenguaje",
+    "9. Linguagem"
+  ],
+  "10. Disartria": [
+    "10. Disartria",
+    "10. Disartria"
+  ],
+  "11. Extinción/inatención": [
+    "11. Extinción/inatención",
+    "11. Extinção/desatenção"
+  ],
+  "Apertura ocular": [
+    "Apertura ocular",
+    "Abertura ocular"
+  ],
+  "4 · spontaneous": [
+    "4 · espontánea",
+    "4 · espontânea"
+  ],
+  "3 · to sound": [
+    "3 · al sonido",
+    "3 · ao som"
+  ],
+  "2 · to pressure": [
+    "2 · a la presión",
+    "2 · à pressão"
+  ],
+  "1 · none": [
+    "1 · ninguna",
+    "1 · nenhuma"
+  ],
+  "No evaluable (NT)": [
+    "No evaluable (NT)",
+    "Não avaliável (NT)"
+  ],
+  "Respuesta verbal": [
+    "Respuesta verbal",
+    "Resposta verbal"
+  ],
+  "5 · oriented": [
+    "5 · orientada",
+    "5 · orientada"
+  ],
+  "5 · orientated": [
+    "5 · orientada",
+    "5 · orientada"
+  ],
+  "4 · confused": [
+    "4 · confusa",
+    "4 · confusa"
+  ],
+  "3 · words": [
+    "3 · palabras",
+    "3 · palavras"
+  ],
+  "2 · sounds": [
+    "2 · sonidos",
+    "2 · sons"
+  ],
+  "Respuesta motora": [
+    "Respuesta motora",
+    "Resposta motora"
+  ],
+  "6 · obeys commands": [
+    "6 · obedece órdenes",
+    "6 · obedece a ordens"
+  ],
+  "5 · localizing": [
+    "5 · localiza",
+    "5 · localiza"
+  ],
+  "5 · localising": [
+    "5 · localiza",
+    "5 · localiza"
+  ],
+  "4 · normal flexion": [
+    "4 · flexión normal",
+    "4 · flexão normal"
+  ],
+  "3 · abnormal flexion": [
+    "3 · flexión anormal",
+    "3 · flexão anormal"
+  ],
+  "2 · extension": [
+    "2 · extensión",
+    "2 · extensão"
+  ],
+  "NEWS2": [
+    "NEWS2",
+    "NEWS2"
+  ],
+  "Severidad fisiológica/deterioro agudo": [
+    "Severidad fisiológica/deterioro agudo",
+    "Gravidade fisiológica e deterioração aguda"
+  ],
+  "Detección y escalada de deterioro clínico": [
+    "Detección y escalada de deterioro clínico",
+    "Detetar deterioração clínica e intensificar cuidados"
+  ],
+  "NEWS2 2017": [
+    "NEWS2 2017",
+    "NEWS2 2017"
+  ],
+  "SpO2 Scale 2 requires explicit clinician authorization for confirmed hypercapnic respiratory failure.": [
+    "La escala 2 de SpO₂ requiere autorización clínica expresa por insuficiencia respiratoria hipercápnica confirmada.",
+    "A escala 2 de SpO₂ exige autorização clínica expressa por insuficiência respiratória hipercápnica confirmada."
+  ],
+  "SOFA": [
+    "SOFA",
+    "SOFA"
+  ],
+  "Disfunción de seis sistemas orgánicos": [
+    "Disfunción de seis sistemas orgánicos",
+    "Disfunção de seis sistemas orgânicos"
+  ],
+  "Seguimiento de disfunción orgánica": [
+    "Seguimiento de disfunción orgánica",
+    "Monitorizar a disfunção orgânica"
+  ],
+  "SOFA-1 / Sepsis-3 classic 2016": [
+    "SOFA clásico · Sepsis-3 2016",
+    "SOFA clássico · Sepsis-3 2016"
+  ],
+  "Do not mix with SOFA-2 (published 2025); SOFA-2 requires a separate versioned implementation.": [
+    "No mezclar con SOFA-2 de 2025. Cada versión requiere su propio cálculo.",
+    "Não misturar com SOFA-2 de 2025. Cada versão exige cálculo próprio."
+  ],
+  "SOFA-2": [
+    "SOFA-2",
+    "SOFA-2"
+  ],
+  "Disfunción contemporánea de seis sistemas orgánicos": [
+    "Disfunción contemporánea de seis sistemas orgánicos",
+    "Disfunção de seis sistemas orgânicos com critérios atualizados"
+  ],
+  "Descripción secuencial de disfunción orgánica en adultos críticos con umbrales y soportes contemporáneos": [
+    "Descripción secuencial de disfunción orgánica en adultos críticos con umbrales y soportes contemporáneos",
+    "Avaliação sequencial de adultos críticos com limiares e suportes atuais"
+  ],
+  "SOFA-2 2025": [
+    "SOFA-2 2025",
+    "SOFA-2 2025"
+  ],
+  "Mantener separado de SOFA-1/Sepsis-3. Incorpora delirium treatment, contemporary ventilatory/circulatory support, revised P/F, bilirubin, creatinine/urine/RRT and platelet thresholds.": [
+    "Separar de SOFA clásico. Incluye tratamiento del delirio, soporte ventilatorio y circulatorio actual y umbrales revisados de oxigenación, bilirrubina, creatinina, diuresis, sustitución renal y plaquetas.",
+    "Separar do SOFA clássico. Inclui tratamento do delirium, suporte ventilatório e circulatório atual e limiares revistos de oxigenação, bilirrubina, creatinina, diurese, substituição renal e plaquetas."
+  ],
+  "HEART Score": [
+    "HEART",
+    "HEART"
+  ],
+  "Riesgo de MACE en dolor torácico": [
+    "Riesgo de MACE en dolor torácico",
+    "Risco de eventos cardiovasculares graves na dor torácica"
+  ],
+  "Estratificación de dolor torácico sospechoso de SCA": [
+    "Estratificación de dolor torácico sospechoso de SCA",
+    "Estratificar dor torácica com suspeita de síndrome coronária aguda"
+  ],
+  "HEART 0-10 normalized to local troponin ULN": [
+    "HEART 0–10 · límite superior local de troponina",
+    "HEART 0–10 · limite superior local de troponina"
+  ],
+  "History and ECG categories remain clinician-assigned; troponin is normalized to the local assay upper reference limit.": [
+    "La historia y el ECG requieren valoración clínica. Normalizar la troponina al límite superior del ensayo local.",
+    "A história e o ECG exigem avaliação clínica. Normalizar a troponina pelo limite superior do método local."
+  ],
+  "GRACE 2.0": [
+    "GRACE 2.0",
+    "GRACE 2.0"
+  ],
+  "Riesgo de muerte/eventos en SCA": [
+    "Riesgo de muerte/eventos en SCA",
+    "Risco de morte ou eventos na síndrome coronária aguda"
+  ],
+  "Estratificación pronóstica SCA": [
+    "Estratificación pronóstica SCA",
+    "Estratificação prognóstica da síndrome coronária aguda"
+  ],
+  "Validates inputs and routes to official GRACE 2.0 calculator; does not approximate revised non-linear risk probabilities locally.": [
+    "Valida los datos y remite al calculador oficial. No aproxima localmente las probabilidades no lineales.",
+    "Valida os dados e remete para a calculadora oficial. Não aproxima localmente as probabilidades não lineares."
+  ],
+  "Wells PE": [
+    "Wells · TEP",
+    "Wells · TEP"
+  ],
+  "Probabilidad clínica pretest de TEP": [
+    "Probabilidad clínica pretest de TEP",
+    "Probabilidade clínica pré-teste de TEP"
+  ],
+  "Seleccionar estrategia de dímero D/imagen": [
+    "Seleccionar estrategia de dímero D/imagen",
+    "Selecionar estratégia de dímero D ou imagem"
+  ],
+  "Wells PE standard + modified interpretation": [
+    "Wells para TEP · estándar y modificado",
+    "Wells para TEP · padrão e modificado"
+  ],
+  "Implements 2026 multisociety guideline table; subjective 'PE more likely' remains clinician-entered.": [
+    "Tabla multisocietaria de 2026. Corresponde al médico decidir si el TEP es más probable que otra causa.",
+    "Tabela de várias sociedades de 2026. Cabe ao médico decidir se o TEP é mais provável do que outra causa."
+  ],
+  "Wells DVT": [
+    "Wells · TVP",
+    "Wells · TVP"
+  ],
+  "Probabilidad clínica pretest de TVP": [
+    "Probabilidad clínica pretest de TVP",
+    "Probabilidade clínica pré-teste de TVP"
+  ],
+  "Dímero D/ecografía según probabilidad": [
+    "Dímero D/ecografía según probabilidad",
+    "Dímero D ou ecografia conforme probabilidade"
+  ],
+  "2-level DVT Wells": [
+    "Wells para TVP · dos niveles",
+    "Wells para TVP · dois níveis"
+  ],
+  "PERC": [
+    "PERC",
+    "PERC"
+  ],
+  "Criterios de exclusión en TEP de muy bajo riesgo": [
+    "Criterios de exclusión en TEP de muy bajo riesgo",
+    "Critérios de exclusão de TEP em risco muito baixo"
+  ],
+  "Evitar pruebas adicionales si probabilidad clínica ya es baja y PERC=0": [
+    "Evitar pruebas adicionales si probabilidad clínica ya es baja y PERC=0",
+    "Evitar exames adicionais se a probabilidade clínica já for baixa e PERC = 0"
+  ],
+  "PERC 8-item": [
+    "PERC · 8 criterios",
+    "PERC · 8 critérios"
+  ],
+  "Fails closed unless low pretest probability is explicitly confirmed before applying PERC.": [
+    "Requiere confirmar expresamente una probabilidad previa baja.",
+    "Exige confirmar expressamente uma probabilidade prévia baixa."
+  ],
+  "YEARS": [
+    "YEARS",
+    "YEARS"
+  ],
+  "Probabilidad de TEP con umbral adaptado de dímero D": [
+    "Probabilidad de TEP con umbral adaptado de dímero D",
+    "Probabilidade de TEP com limiar adaptado de dímero D"
+  ],
+  "Estrategia diagnóstica TEP": [
+    "Estrategia diagnóstica TEP",
+    "Estratégia diagnóstica de TEP"
+  ],
+  "YEARS 2017": [
+    "YEARS 2017",
+    "YEARS 2017"
+  ],
+  "D-dimer thresholds encoded as 1000/500 ng/mL FEU; no silent DDU conversion. Pregnancy-adapted YEARS is separate.": [
+    "Umbrales de dímero D de 1000/500 ng/mL FEU. Sin conversión automática de DDU. El embarazo requiere otra versión.",
+    "Limiares de dímero D de 1000/500 ng/mL FEU. Sem conversão automática de DDU. A gravidez exige outra versão."
+  ],
+  "Glasgow-Blatchford Score": [
+    "Glasgow-Blatchford",
+    "Glasgow-Blatchford"
+  ],
+  "Necesidad de intervención/riesgo en HDA": [
+    "Necesidad de intervención/riesgo en HDA",
+    "Risco e necessidade de intervenção na hemorragia digestiva alta"
+  ],
+  "Triaje y posible alta de muy bajo riesgo": [
+    "Triaje y posible alta de muy bajo riesgo",
+    "Triagem e possível alta em risco muito baixo"
+  ],
+  "Supports urea mmol/L or BUN mg/dL (exclusive inputs) and sex-specific hemoglobin thresholds.": [
+    "Usar urea en mmol/L o BUN en mg/dL, nunca ambos. Los umbrales de hemoglobina dependen del sexo.",
+    "Usar ureia em mmol/L ou BUN em mg/dL, nunca ambos. Os limiares de hemoglobina dependem do sexo."
+  ],
+  "CURB-65": [
+    "CURB-65",
+    "CURB-65"
+  ],
+  "Severidad de neumonía adquirida en comunidad": [
+    "Severidad de neumonía adquirida en comunidad",
+    "Gravidade da pneumonia adquirida na comunidade"
+  ],
+  "Apoyo a disposición y riesgo": [
+    "Apoyo a disposición y riesgo",
+    "Apoio à avaliação de risco e destino"
+  ],
+  "Encodes confusion, urea >7 mmol/L, RR >=30, SBP <90 or DBP <=60, age >=65.": [
+    "Confusión, urea >7 mmol/L, frecuencia respiratoria ≥30, presión sistólica <90 o diastólica ≤60 y edad ≥65.",
+    "Confusão, ureia >7 mmol/L, frequência respiratória ≥30, pressão sistólica <90 ou diastólica ≤60 e idade ≥65."
+  ],
+  "NIHSS": [
+    "NIHSS",
+    "NIHSS"
+  ],
+  "Gravedad del déficit neurológico focal": [
+    "Gravedad del déficit neurológico focal",
+    "Gravidade do défice neurológico focal"
+  ],
+  "Cuantificar ictus agudo y monitorizar evolución": [
+    "Cuantificar ictus agudo y monitorizar evolución",
+    "Quantificar o AVC agudo e monitorizar a evolução"
+  ],
+  "NINDS NIH Stroke Scale updated Feb 2024": [
+    "NIHSS · NINDS, febrero de 2024",
+    "NIHSS · NINDS, fevereiro de 2024"
+  ],
+  "Requires all 15 explicit item scores; UN prevents fabricated total.": [
+    "Exige los 15 apartados. Un elemento no evaluable (UN) impide calcular el total.",
+    "Exige os 15 itens. Um item não avaliável (UN) impede calcular o total."
+  ],
+  "Glasgow Coma Scale": [
+    "Glasgow",
+    "Glasgow"
+  ],
+  "Nivel de consciencia E/V/M": [
+    "Nivel de consciencia E/V/M",
+    "Nível de consciência ocular, verbal e motor"
+  ],
+  "TCE, coma, intoxicación y deterioro neurológico": [
+    "TCE, coma, intoxicación y deterioro neurológico",
+    "Traumatismo craniano, coma, intoxicação e deterioração neurológica"
+  ],
+  "Structured Glasgow Coma Scale": [
+    "Escala de coma de Glasgow estructurada",
+    "Escala de coma de Glasgow estruturada"
+  ],
+  "Records E/V/M separately; no total is fabricated when any component is not testable.": [
+    "Registrar respuestas ocular, verbal y motora por separado. Sin total si alguna no es evaluable.",
+    "Registar respostas ocular, verbal e motora separadamente. Sem total se alguma não for avaliável."
+  ]
+}

@@ -1,3 +1,5 @@
+import AcuteMedications from './AcuteMedications';
+import {InsulinEvidence} from '../insulin/InsulinEvidence';
 import { useFormat } from '../lib/useFormat';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import { useState, type FormEvent } from 'react';
@@ -7,14 +9,15 @@ import { MODES, PROTOCOL, simulate, type Mode, type Simulation, type Values } fr
 type Field={key:string;label:string;options?:[string,string][]};
 const yesNo:[string,string][]=[['yes','Sí'],['no','No']];
 const glucose:Field={key:'glucose',label:'Glucemia actual (mg/dL)'};
+const potassium:Field={key:'potassium',label:'Potasio sérico actual (mmol/L)'};
 const fields:Record<Mode,Field[]>={
- 'iv-start':[glucose,{key:'persistent',label:'Hiperglucemia persistente confirmada',options:yesNo}],
+ 'iv-start':[glucose,potassium,{key:'pathway',label:'Diagnóstico confirmado',options:[['general','UCI general · CAD y EHH descartados'],['dka','Cetoacidosis diabética (CAD)'],['hhs','Estado hiperosmolar (EHH) sin cetosis ni acidosis significativas'],['mixed','Crisis mixta CAD/EHH']]},{key:'initialRate',label:'Ritmo inicial prescrito (UI/h)'},{key:'persistent',label:'Hiperglucemia persistente confirmada',options:yesNo}],
  'iv-adjust':[glucose,{key:'previous',label:'Glucemia previa (mg/dL)'},{key:'rate',label:'Ritmo previo (UI/h)'},{key:'minutes',label:'Minutos entre controles'},
   {key:'reduction',label:'Reducción prescrita (UI/h)',options:[['1','1 UI/h'],['2','2 UI/h']]}],
  'iv-restart':[glucose,{key:'rate',label:'Ritmo previo a la pausa (UI/h)'},{key:'pauseReason',label:'Motivo de la pausa',options:[['preventive','Pausa preventiva por glucemia 70–100 mg/dL'],['hypoglycemia','Hipoglucemia <70 mg/dL'],['other','Otra interrupción']]}],
  'sc-transition':[{key:'meanRate',label:'Ritmo medio IV (UI/h)'},{key:'hours',label:'Horas estables evaluadas'},
   {key:'stable',label:'Estabilidad clínica y hemodinámica',options:yesNo},{key:'nutrition',label:'Nutrición estable',options:yesNo}],
- 'iv-bolus':[glucose,{key:'indication',label:'Indicación médica del bolo',options:[['critical-hyperglycemia','Hiperglucemia persistente en paciente crítico'],['severe-unresponsive','Hiperglucemia grave o falta de respuesta, valoradas por el médico'],['dka','CAD: circuito específico'],['hhs','EHH: circuito específico']]},
+ 'iv-bolus':[glucose,potassium,{key:'indication',label:'Indicación médica del bolo',options:[['critical-hyperglycemia','Hiperglucemia persistente en paciente crítico'],['severe-unresponsive','Hiperglucemia grave o falta de respuesta, valoradas por el médico'],['dka','CAD: circuito específico'],['hhs','EHH: circuito específico']]},
   {key:'prescribed',label:'Existe prescripción médica explícita',options:yesNo},{key:'bolusUnits',label:'Dosis de bolo prescrita (UI)'}],
 };
 const rows=[['<70','Suspender; glucosa IV 10–20 g; controles cada 15 min'],['70–100','Pausa; control en 30–60 min'],['101–139','Reducir 1 o 2 UI/h según prescripción explícita'],['140–180','Mantener ritmo'],['181–210','Aumentar 1 UI/h'],['211–240','Aumentar 2 UI/h'],['>240','Aumentar 3 UI/h; bolo sólo con prescripción']];
@@ -34,10 +37,11 @@ export default function InsulinUci(){
    <p className="mt-2 text-muted">Protocolo local seleccionado · Marco clínico ADA 2026</p>
    <p className="mt-3 font-semibold text-danger">Simulación técnica · CLINICALLY_PENDING · No usar con pacientes</p>
   </header>
+  <InsulinEvidence/>
   <section aria-label="Ámbito y estado clínico" className="rounded-2xl border border-warning/50 bg-warning/10 p-4 space-y-2">
    <h2 className="font-bold">{ui('Protocolo local en verificación técnica')}</h2>
    <p>La tabla ha sido elegida por el propietario. La revisión clínica y de Farmacia fue comunicada el 13/11/2026. Esto no equivale a validación prospectiva del programa.</p>
-   <p>Excluye pediatría, CAD/EHH e hiperpotasemia. Para crisis hiperglucémicas: <Link className="underline" to="/acute-medications">farmacología aguda</Link>.</p>
+   <p>La tabla general excluye pediatría, CAD/EHH e hiperpotasemia. Para crisis hiperglucémicas: <Link className="underline" to="/acute-medications">farmacología aguda</Link>.</p>
   </section>
   <nav aria-label="Recorridos de insulinoterapia" className="grid gap-2 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
    {MODES.map(m=><button type="button" key={m.id} aria-pressed={mode===m.id} className={mode===m.id?'btn-primary':'btn-ghost'} onClick={()=>{reset();setMode(m.id);}}>{ui(m.title)}</button>)}
@@ -47,12 +51,14 @@ export default function InsulinUci(){
     <h2 className="text-xl font-bold">{ui(selected.title)}</h2>
     <p className="text-sm text-muted">{ui("Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.")}</p>
     {mode==='iv-adjust'&&<p>Selecciona una reducción sólo cuando corresponda a la banda 101–139 mg/dL. El programa no decide entre 1 y 2 UI/h.</p>}
-    {mode==='iv-start'&&<p>Se comprueban los criterios; no se inventa un ritmo inicial. El bolo se trata por separado.</p>}
+    {mode==='iv-start'&&<p>ADA 2026 · Comprobar glucemia y potasio antes del inicio. En crisis confirmada se abre el cálculo por peso. En UCI general se convierte el ritmo prescrito.</p>}
     {mode==='iv-bolus'&&<p>Conversión de una dosis ya prescrita. Una glucemia elevada o el aporte calórico no generan por sí solos una orden de bolo.</p>}
-    {fields[mode].map(f=><label className="block" key={f.key}><span className="block mb-1 font-semibold">{f.label}</span>
-     {f.options?<select className="input" aria-label={f.label} value={values[f.key]??''} onChange={e=>{clear();setValues(old=>({...old,[f.key]:e.target.value}));}}>
+    {mode==='iv-start'&&Number(values.glucose)>=600&&<p role="alert" className="font-bold text-danger">Glucemia ≥600 mg/dL · Evaluación urgente de crisis hiperglucémica. No esperar una segunda medición para iniciar la evaluación. Comprobar cetonas, pH, bicarbonato, osmolalidad y potasio.</p>}
+    {(mode==='iv-start'||mode==='iv-bolus')&&<p className="text-sm">Seguridad del simulador · K⁺ &gt;3,5 mmol/L. <a className="underline" href="https://doi.org/10.2337/dci24-0032" target="_blank" rel="noreferrer">Consenso ADA/EASD de crisis hiperglucémicas (2024)</a></p>}
+    {fields[mode].filter(f=>!['initialRate','persistent'].includes(f.key)||(values.pathway==='general'&&Number(values.glucose)<600)).map(f=><label className="block" key={f.key}><span className="block mb-1 font-semibold">{f.label}</span>
+     {f.options?<select className="input" aria-label={f.label} value={values[f.key]??''} onChange={e=>{clear();setValues(old=>({...old,...(f.key==='pathway'||f.key==='glucose'||f.key==='potassium'?{initialRate:'',persistent:''}:{}),[f.key]:e.target.value}));}}>
       <option value="">Sin documentar</option>{f.options.map(([value,label])=><option key={value} value={value}>{label}</option>)}
-     </select>:<input className="input" aria-label={f.label} inputMode="decimal" lang="en" autoComplete="off" value={values[f.key]??''} onChange={e=>{clear();setValues(old=>({...old,[f.key]:e.target.value}));}}/>}
+     </select>:<input className="input" aria-label={f.label} inputMode="decimal" lang="en" autoComplete="off" value={values[f.key]??''} onChange={e=>{clear();setValues(old=>({...old,...(f.key==='pathway'||f.key==='glucose'||f.key==='potassium'?{initialRate:'',persistent:''}:{}),[f.key]:e.target.value}));}}/>}
     </label>)}
     <label className="flex items-start gap-2"><input type="checkbox" checked={synthetic} className="mt-1" onChange={e=>{clear();setSynthetic(e.target.checked);}}/>
      <span>Usaré exclusivamente datos sintéticos para comprobar el programa; no genera una prescripción.</span></label>
@@ -63,9 +69,9 @@ export default function InsulinUci(){
    <div className="space-y-4">
     {result&&<section className="card p-5 space-y-3" aria-label="Resultado de simulación" aria-live="polite">
      <p className="font-bold text-danger">NO ADMINISTRABLE · CLINICALLY_PENDING</p>
-     <h2 className="text-xl font-bold">{ui(result.blockedReason?'Decisión pendiente':'Resultado del protocolo local')}</h2>
+     <h2 className="text-xl font-bold">{ui(result.crisisRegimen?'Crisis hiperglucémica':result.blockedReason?'Decisión pendiente':'Resultado del protocolo local')}</h2>
      {result.blockedReason&&<p role="alert">{result.blockedReason}</p>}
-     {result.candidateRate!==undefined&&<div className="rounded-xl bg-surface-2 p-4"><p>Ritmo calculado para revisión</p>
+     {result.candidateRate!==undefined&&<div className="rounded-xl bg-surface-2 p-4"><p>{mode==='iv-start'?'Conversión del ritmo prescrito':'Ritmo calculado para revisión'}</p>
       <p className="text-3xl font-bold" data-testid="candidate-rate">{fmt(result.candidateRate)} UI/h</p>
       <p>A {PROTOCOL.concentration} UI/mL: {fmt(result.pumpMlH!)} mL/h.</p>
      </div>}
@@ -78,6 +84,7 @@ export default function InsulinUci(){
      {result.bolusUnits!==undefined&&<p data-testid="bolus-volume">Conversión del bolo prescrito: <strong>{fmt(result.bolusUnits)} UI = {fmt(result.bolusMl!)} mL</strong>. Sin velocidad de administración calculada.</p>}
      <ul className="list-disc ps-5 space-y-2">{result.notes.map(n=><li key={n}>{n}</li>)}</ul>
     </section>}
+    {result?.crisisRegimen&&<AcuteMedications embedded initialRegimen={result.crisisRegimen} initialValues={{glucose_mg_dl:String(values.glucose),potassium_mmol_l:String(values.potassium)}}/>}
     <section className="card p-5 space-y-2" aria-label="Preparación seleccionada"><h2 className="font-bold">{ui('Preparación seleccionada')}</h2>
      <p>{PROTOCOL.totalUnits} UI de insulina humana regular hasta {PROTOCOL.finalVolumeMl} mL finales con NaCl 0,9%: <strong>1 UI/mL</strong>.</p>
      <p>Con vial U-100: 1 mL de insulina + 99 mL de SF. Cebado elegido: 20 mL antes de conectar, nunca al paciente.</p>

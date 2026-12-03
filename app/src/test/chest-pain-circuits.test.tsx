@@ -1,3 +1,4 @@
+import titles from '../clinical-guides/titles.json';
 import { fireEvent, screen, within } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import ClinicalGuides from '../pages/ClinicalGuides';
@@ -39,20 +40,20 @@ for (const base of ['/clinical', '/guides'] as const) {
     for (const id of ids) {
       const target = getCanonicalGuide(id)!;
       expect(target).toBeDefined();
-      const link = within(panel).getByRole('link', { name: new RegExp(target.title) });
+      const link = within(panel).getByRole('link', { name: new RegExp((lang === 'es' || lang === 'pt') ? titles[id][lang === 'es' ? 0 : 1]! : target.title) });
       expect(link).toHaveAttribute('href', `${base}/${id}`);
-      expect(link).toHaveTextContent(target.status);
+      expect(link).toHaveTextContent(lang==='es'?{green:'Verde',yellow:'Amarillo',red:'Rojo'}[target.status]:lang==='pt'?{green:'Verde',yellow:'Amarelo',red:'Vermelho'}[target.status]:target.status);
     }
     // Rendering the panel cannot navigate or alter the canonical clinical text.
-    expect(screen.getByRole('heading', { level: 1, name: getCanonicalGuide('non-coronary-chest-pain')!.title })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: (lang === 'es' || lang === 'pt') ? titles['non-coronary-chest-pain'][lang === 'es' ? 0 : 1]! : getCanonicalGuide('non-coronary-chest-pain')!.title })).toBeInTheDocument();
     expect(container.querySelector('.canonical-body')?.textContent).toContain('Antithrombotic treatment must follow the actual diagnosis');
   });
   it.each(ids)(`${base} manually opens existing destination %s`, async (id) => {
     await renderAt(`${base}/non-coronary-chest-pain`, routes, 'es');
     const panel = screen.getByRole('navigation', { name: labels[0][1] });
-    const target = getCanonicalGuide(id)!;
-    fireEvent.click(within(panel).getByRole('link', { name: new RegExp(target.title) }));
-    expect(await screen.findByRole('heading', { level: 1, name: target.title })).toBeInTheDocument();
+    expect(getCanonicalGuide(id)).toBeDefined();
+    fireEvent.click(within(panel).getByRole('link', { name: new RegExp(titles[id][0]!) }));
+    expect(await screen.findByRole('heading', { level: 1, name: titles[id][0]! })).toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: labels[0][1] })).not.toBeInTheDocument();
   });
   it(`${base} does not offer chest-pain pathways in an unrelated module`, async () => {

@@ -1,9 +1,10 @@
 """Form contract only. All score arithmetic/interpretation stays in the canonical engine."""
 import hashlib
+import os
 import json
 import math
 from pathlib import Path
-from clinical_calculator import load_registry, calculate_scale
+from clinical_calculator import load_registry, calculate_scale, calculate
 from core_scores_block1 import NIHSS_ITEM_MAX, GCS_EYE, GCS_VERBAL, GCS_MOTOR
 from core_scores_block8_tev import WELLS_DVT_POSITIVE_KEYS
 
@@ -77,12 +78,19 @@ FORMS = {
 }
 
 
+# Separate opt-in review profile. The signed catalogue and normal server stay unchanged.
+EXTENDED = os.getenv('EMERGENCY_LOCAL_REVIEW') == '1' and os.getenv('EMERGENCY_SCORE_REVIEW') == '1'
+if EXTENDED:
+    FORMS.update(json.loads((ROOT/'calculators/review-fields.json').read_text(encoding='utf8')))
+
+
 def catalog():
     registry = load_registry()
     evidence = json.loads((ROOT/'references/evidence-registry.json').read_text(encoding='utf-8'))['modules']['clinical-scores-calculators']
-    scores = [{**next(s for s in registry['scales'] if s['id']==sid), 'fields':fields} for sid, fields in FORMS.items()]
+    index = {s['id']:s for s in registry['scales'] + registry['formulas']}
+    scores = [{**index[sid], 'fields':fields} for sid, fields in FORMS.items()]
     digest = hashlib.sha256(json.dumps(scores, sort_keys=True).encode())
-    for name in sorted({s['engine'] for s in scores} | {'scripts/clinical_calculator.py'}):
+    for name in sorted({s['engine'] for s in scores if 'engine' in s} | {'scripts/clinical_calculator.py'}):
         digest.update((ROOT/name).read_bytes())
     return {'revision':digest.hexdigest(), 'scores':scores, 'total_scales':len(registry['scales']),
             'total_formulas':len(registry['formulas']), 'backlog':[s for s in registry['scales'] if s['id'] not in FORMS],
@@ -106,7 +114,18 @@ def calculate_request(payload):
         raise ValueError('Unknown input field')
     inputs = {}
     for f in FORMS[sid]:
-        value = values.get(f['key'])
+        field = f['key']
+        if EXTENDED:
+            if sid == 'pecarn-head-injury' and field not in ('age_years','gcs','altered_mental_status','severe_mechanism'):
+                if (inputs['age_years'] < 2) != (field in ('palpable_skull_fracture','nonfrontal_scalp_hematoma','loc_seconds','acting_normally_parent')):
+                    continue
+            if sid == 'kings-college' and field not in ('paracetamol_related','inr'):
+                if inputs['paracetamol_related'] == (field in ('age','unfavorable_etiology','jaundice_to_encephalopathy_days','bilirubin_umol_L')):
+                    continue
+            if sid == 'tokyo-biliary' and field not in ('condition','wbc_10e9_L') and not field.startswith('organ_dysfunction.'):
+                if (inputs['condition']=='acute_cholecystitis') != (field in ('palpable_tender_ruq_mass','symptom_duration_h','marked_local_inflammation')):
+                    continue
+        value = values.get(field)
         if value is None:
             if f['optional']:
                 continue
@@ -125,7 +144,19 @@ def calculate_request(payload):
         for part in parts[:-1]:
             target = target.setdefault(part,{})
         target[parts[-1]] = value
-    result = calculate_scale(sid,inputs)
+    if EXTENDED:
+        for key in ('item_scores', 'ais_injury_scores'):
+            if key in inputs:
+                vector = inputs[key]
+                inputs[key] = [vector[key] for key in sorted(vector, key=int)]
+        if sid in ('map','abcd2') and (inputs.get('DBP',inputs.get('diastolic_bp_mmHg')) > inputs.get('SBP',inputs.get('systolic_bp_mmHg'))):
+            raise ValueError('DBP > SBP')
+    item = next(s for s in cat['scores'] if s['id']==sid)
+    if 'formula' in item:
+        value, unit = calculate(sid, inputs)
+        result = dict(id=sid, status='complete', value=value, unit=unit)
+    else:
+        result = calculate_scale(sid,inputs)
     json.dumps(result, allow_nan=False)
     return {'score_id':sid, 'inputs':inputs, 'result':result, 'revision':cat['revision'],
             'evidence':cat['evidence'], 'clinical_status':'CLINICALLY_PENDING'}

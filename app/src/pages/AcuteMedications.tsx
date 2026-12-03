@@ -1,3 +1,4 @@
+import {acuteText} from '../i18n/acuteText';
 import CountryReferences from '../components/CountryReferences';
 import { localRevisionHeaders } from '../lib/individualTransport';
 import { useClinicalUi } from '../i18n/useClinicalUi';
@@ -31,7 +32,7 @@ const fieldActive = (field:Field, values:Record<string,string>) => !field.requir
 
 export default function AcuteMedications({initialRegimen, embedded = false, initialValues}:{initialRegimen?:string; embedded?:boolean; initialValues?:Record<string,string>} = {}) {
   const ui = useClinicalUi();
-  const display = (value: unknown) => value == null ? ui("No especificado en la fuente; requiere verificación profesional") : <ClinicalValue value={value} />;
+  const display = (value: unknown) => value == null ? ui("No especificado en la fuente; requiere verificación profesional") : <ClinicalValue value={typeof value==='string'?acuteLabel(value):value} />;
   const [catalog, setCatalog] = useState<Catalog>();
   const [group, setGroup] = useState('');
   const [id, setId] = useState('');
@@ -46,6 +47,7 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
   const revision = useRef(0);
   const [searchParams] = useSearchParams();
   const { i18n } = useTranslation();
+  const acuteLabel=(v:string)=>acuteText(v,i18n.resolvedLanguage);
   const unavailable = unavailableCopy[i18n.resolvedLanguage as keyof typeof unavailableCopy] ?? unavailableCopy.en;
   useEffect(() => {
     let alive = true; const counter = revision;
@@ -116,7 +118,7 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
     } catch (e) {if (current === revision.current) setError(String(e));}
     finally {if (current === revision.current) setBusy(false);}
   }
-  const groups = [...new Map(catalog?.regimens.map(r => [r.group,r.group_label]) || []).entries()];
+  const groups = [...new Map(catalog?.regimens.map(r => [r.group,acuteLabel(r.group_label)]) || []).entries()];
   const reportContent = outcome?.report?.sections.map(([heading,paragraphs],i) => <section key={i}><h3 className="font-bold mt-4">{heading}</h3>{paragraphs.map((text,j) => {
     const isDoseUnit = text.startsWith('dose_unit:') && paragraphs[j - 1]?.startsWith('dose:');
     if (isDoseUnit) return null;
@@ -132,12 +134,12 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
     <p className="text-sm text-muted">{ui("Contenido clínico y exportaciones canónicas en el idioma de la fuente; traducción clínica integral pendiente.")}</p>
     <Link className="btn-ghost" to="/insulin-uci">{ui("Insulinoterapia UCI · laboratorio de simulación")}</Link>
     <label className="block">{ui("Grupo farmacológico")}<select className="input" data-testid="acute-group" aria-label={ui("Grupo farmacológico")} value={group} onChange={e => {clear(); setGroup(e.target.value); setId(''); setValues({});}}><option value="">{ui("Selecciona grupo")}</option>{groups.map(([key,label]) => <option value={key} key={key}>{label}</option>)}</select></label>
-    {group && <label className="block">{ui("Indicación y opción")}<select className="input" data-testid="acute-regimen" aria-label={ui("Indicación y opción")} value={id} onChange={e => {clear(); setId(e.target.value); setValues({});}}><option value="">{ui("Selecciona indicación y opción")}</option>{catalog?.regimens.filter(r => r.group === group).map(r => <option key={r.id} value={r.id}>{r.label} — {r.drug}</option>)}</select></label>}
+    {group && <label className="block">{ui("Indicación y opción")}<select className="input" data-testid="acute-regimen" aria-label={ui("Indicación y opción")} value={id} onChange={e => {clear(); setId(e.target.value); setValues({});}}><option value="">{ui("Selecciona indicación y opción")}</option>{catalog?.regimens.filter(r => r.group === group).map(r => <option key={r.id} value={r.id}>{acuteLabel(r.label)} — {acuteLabel(r.drug)}</option>)}</select></label>}
     {regimen && <>
       <CountryReferences key={regimen.id} drug={regimen.drug} />
-      <section className="card p-4" aria-label={ui("Fuente y precauciones")}><h2 className="font-bold">{[regimen.drug, regimen.route, regimen.dose_unit].filter(Boolean).join(' · ')}</h2><ul>{regimen.limitations.map(t => <li key={t}>{t}</li>)}</ul><details><summary>{ui("Fuente canónica completa y advertencias")}</summary><p className="whitespace-pre-wrap">{regimen.source.preamble}</p><p className="whitespace-pre-wrap">{regimen.source.body}</p>{regimen.source.contract_review && <><h3 className="font-bold mt-4">{ui("Revisión de esta pauta y alcance de la aceptación")}</h3><p className="whitespace-pre-wrap">{regimen.source.contract_review.body}</p></>}</details></section>
+      <section className="card p-4" aria-label={ui("Fuente y precauciones")}><h2 className="font-bold">{[regimen.drug, regimen.route, regimen.dose_unit].map(v=>v&&acuteLabel(v)).filter(Boolean).join(' · ')}</h2><ul>{regimen.limitations.map(t => <li key={t}>{acuteLabel(t)}</li>)}</ul><details><summary>{ui("Fuente canónica completa y advertencias")}</summary><p className="whitespace-pre-wrap">{regimen.source.preamble}</p><p className="whitespace-pre-wrap">{regimen.source.body}</p>{regimen.source.contract_review && <><h3 className="font-bold mt-4">{ui("Revisión de esta pauta y alcance de la aceptación")}</h3><p className="whitespace-pre-wrap">{regimen.source.contract_review.body}</p></>}</details></section>
       <form onSubmit={calculate} className="card p-4 space-y-3" data-testid="acute-form" aria-label={ui("Datos farmacológicos")}>
-        {regimen.fields.filter(f => fieldActive(f, values)).map(f => <label className="block" key={f.key}>{f.label}{f.kind === 'number' ? <input className="input" aria-label={f.label} data-field={f.key} inputMode="decimal" lang="en" aria-describedby="acute-number-policy" value={values[f.key] || ''} onChange={e => {clear(); if (f.key === 'weight_kg') setWeightFromEpisode(false); setValues(v => ({...v,[f.key]:e.target.value}));}} /> : <select className="input" aria-label={f.label} data-field={f.key} value={values[f.key] || ''} onChange={e => {clear(); setValues(v => ({...v,[f.key]:e.target.value}));}}><option value="">{ui("Sin documentar")}</option>{(f.kind === 'boolean' ? ['yes','no'] : f.options || []).map(v => <option key={v} value={v}>{v === 'yes' ? ui("Sí") : v === 'no' ? ui("No") : (f.option_labels?.[v] || v)}</option>)}</select>}</label>)}
+        {regimen.fields.filter(f => fieldActive(f, values)).map(f => <label className="block" key={f.key}>{acuteLabel(f.label)}{f.kind === 'number' ? <input className="input" aria-label={acuteLabel(f.label)} data-field={f.key} inputMode="decimal" lang="en" aria-describedby="acute-number-policy" value={values[f.key] || ''} onChange={e => {clear(); if (f.key === 'weight_kg') setWeightFromEpisode(false); setValues(v => ({...v,[f.key]:e.target.value}));}} /> : <select className="input" aria-label={acuteLabel(f.label)} data-field={f.key} value={values[f.key] || ''} onChange={e => {clear(); setValues(v => ({...v,[f.key]:e.target.value}));}}><option value="">{ui("Sin documentar")}</option>{(f.kind === 'boolean' ? ['yes','no'] : f.options || []).map(v => <option key={v} value={v}>{v === 'yes' ? ui("Sí") : v === 'no' ? ui("No") : acuteLabel(f.option_labels?.[v] || v)}</option>)}</select>}</label>)}
         {weightFromEpisode && values.weight_kg === episodeWeight && <p className="text-sm text-muted" role="note" data-testid="episode-prefill-note">{ui("Peso tomado del episodio actual; compruébelo con este paciente.")}</p>}
         <button type="submit" className="btn-primary" disabled={busy}>{ui("Comprobar y calcular")}</button>
       </form>
@@ -150,7 +152,7 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
     </section> : <p role="alert" className="text-danger">{error}</p>)}
     {outcome && <section className="card p-4 space-y-3" aria-label={ui("Resultado farmacológico")}>
       <h2 className="text-xl font-bold">{outcome.blocked ? ui("Cálculo bloqueado") : outcome.result?.result_kind === 'decision_support' ? ui("Orientación clínica y siguientes pasos") : ui("Resultado del cálculo")}</h2>
-      {outcome.alerts.map(a => <p role="alert" key={a.code}>STOP: {a.message}</p>)}
+      {outcome.alerts.map(a => <p role="alert" key={a.code}>{acuteLabel(a.message)}</p>)}
       {outcome.result && <>
         {outcome.result.review_status === 'OWNER_VALIDATED_2026_11_16' && <p className="font-medium" data-testid="owner-validation">{ui("Validación del propietario registrada · 16/11/2026. Resultado condicionado a los datos y controles de este caso.")}</p>}
         {(() => {

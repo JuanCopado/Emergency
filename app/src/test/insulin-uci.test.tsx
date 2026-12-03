@@ -31,7 +31,7 @@ describe('Selected local insulin protocol UI',()=>{
  });
  it('never manufactures a bolus order from a severe glucose value',async()=>{
   await mount();fireEvent.click(screen.getByRole('button',{name:'Bolo prescrito'}));
-  fill('Glucemia actual (mg/dL)','350');fill('Indicación médica del bolo','severe-unresponsive');fill('Dosis de bolo prescrita (UI)','4');submit();
+  fill('Potasio sérico actual (mmol/L)','4');fill('Glucemia actual (mg/dL)','350');fill('Indicación médica del bolo','severe-unresponsive');fill('Dosis de bolo prescrita (UI)','4');submit();
   expect(screen.getByLabelText('Resultado de simulación')).toHaveTextContent('prescripción médica explícita');
   expect(screen.queryByTestId('bolus-volume')).not.toBeInTheDocument();
   fill('Existe prescripción médica explícita','yes');fireEvent.click(screen.getByRole('button',{name:'Simular cálculo'}));

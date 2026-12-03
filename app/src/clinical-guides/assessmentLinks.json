@@ -1,0 +1,414 @@
+{
+  "spontaneous-intracerebral-hemorrhage": [
+    {
+      "key": "ich-score",
+      "es": "ICH · gravedad de la hemorragia, sin decidir por sí sola la limitación de soporte",
+      "pt": "ICH · gravidade da hemorragia, sem decidir isoladamente a limitação de suporte",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11283388/"
+    }
+  ],
+  "pulmonary-embolism": [
+    {
+      "key": "spesi",
+      "es": "sPESI · pronóstico en embolia confirmada, no diagnóstico",
+      "pt": "sPESI · prognóstico na embolia confirmada, não diagnóstico",
+      "url": "https://www.jacc.org/doi/10.1016/j.jacc.2025.11.005"
+    },
+    {
+      "key": "hestia",
+      "es": "Hestia · valorar tratamiento ambulatorio en pacientes seleccionados",
+      "pt": "Hestia · ponderar tratamento ambulatório em doentes selecionados",
+      "url": "https://www.jacc.org/doi/10.1016/j.jacc.2025.11.005"
+    }
+  ],
+  "adult-arrhythmias": [
+    {
+      "key": "cha2ds2-va",
+      "es": "CHA₂DS₂-VA · riesgo embólico en fibrilación auricular",
+      "pt": "CHA₂DS₂-VA · risco embólico na fibrilhação auricular",
+      "url": "https://www.escardio.org/static-file/Escardio/Guidelines/Products/Essential%20Messages/2024%20EM/Essential%20Messages_2024_AFib.pdf"
+    }
+  ],
+  "undifferentiated-shock": [
+    {
+      "key": "scai-shock",
+      "es": "SCAI · estadio y evolución del choque cardiogénico",
+      "pt": "SCAI · estádio e evolução do choque cardiogénico",
+      "url": "https://www.jacc.org/doi/10.1016/j.jacc.2022.01.018"
+    }
+  ],
+  "cardiogenic-shock": [
+    {
+      "key": "scai-shock",
+      "es": "SCAI · estadio y evolución del choque cardiogénico",
+      "pt": "SCAI · estádio e evolução do choque cardiogénico",
+      "url": "https://www.jacc.org/doi/10.1016/j.jacc.2022.01.018"
+    }
+  ],
+  "icu-sedation-analgesia-infusions": [
+    {
+      "key": "rass",
+      "es": "RASS · agitación y profundidad de sedación",
+      "pt": "RASS · agitação e profundidade da sedação",
+      "url": "https://www.icudelirium.org/medical-professionals/downloads/resources-by-category"
+    },
+    {
+      "key": "cpot",
+      "es": "CPOT · dolor en adultos críticos que no pueden comunicarlo",
+      "pt": "CPOT · dor em adultos críticos sem capacidade de comunicação",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9222682/"
+    },
+    {
+      "key": "cam-icu",
+      "es": "CAM-UCI · detección de delirio en cuidados intensivos",
+      "pt": "CAM-ICU · deteção de delirium em cuidados intensivos",
+      "url": "https://www.icudelirium.org/medical-professionals/downloads/resources-by-category"
+    }
+  ],
+  "delirium": [
+    {
+      "key": "cam-icu",
+      "es": "CAM-UCI · detección de delirio en cuidados intensivos",
+      "pt": "CAM-ICU · deteção de delirium em cuidados intensivos",
+      "url": "https://www.icudelirium.org/medical-professionals/downloads/resources-by-category"
+    },
+    {
+      "key": "four-at",
+      "es": "4AT · detección de delirio",
+      "pt": "4AT · deteção de delirium",
+      "url": "https://www.the4at.com/userguide"
+    }
+  ],
+  "toxicology": [
+    {
+      "key": "rumack-matthew",
+      "es": "Rumack-Matthew · solo para ingesta aguda de paracetamol con hora conocida y criterios aplicables",
+      "pt": "Rumack-Matthew · apenas para ingestão aguda de paracetamol com hora conhecida e critérios aplicáveis",
+      "url": "https://www.merckmanuals.com/professional/injuries-poisoning/poisoning/acetaminophen-poisoning"
+    }
+  ],
+  "pediatric-toxicology": [
+    {
+      "key": "rumack-matthew",
+      "es": "Rumack-Matthew · solo para ingesta aguda de paracetamol con hora conocida y criterios aplicables",
+      "pt": "Rumack-Matthew · apenas para ingestão aguda de paracetamol com hora conhecida e critérios aplicáveis",
+      "url": "https://www.merckmanuals.com/professional/injuries-poisoning/poisoning/acetaminophen-poisoning"
+    }
+  ],
+  "pediatric-emergencies": [
+    {
+      "key": "pews",
+      "es": "PEWS · deterioro pediátrico según versión local",
+      "pt": "PEWS · deterioração pediátrica segundo a versão local",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3387627/"
+    }
+  ],
+  "pediatric-acute-respiratory-support": [
+    {
+      "key": "pews",
+      "es": "PEWS · deterioro pediátrico según versión local",
+      "pt": "PEWS · deterioração pediátrica segundo a versão local",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3387627/"
+    }
+  ],
+  "pediatric-procedural-sedation": [
+    {
+      "key": "flacc",
+      "es": "FLACC · evaluación conductual del dolor pediátrico",
+      "pt": "FLACC · avaliação comportamental da dor pediátrica",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9689143/"
+    }
+  ],
+  "pediatric-burns": [
+    {
+      "key": "flacc",
+      "es": "FLACC · evaluación conductual del dolor pediátrico",
+      "pt": "FLACC · avaliação comportamental da dor pediátrica",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9689143/"
+    },
+    {
+      "key": "lund-browder",
+      "es": "Lund-Browder · superficie quemada según edad",
+      "pt": "Lund-Browder · superfície queimada segundo idade",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8690712/"
+    }
+  ],
+  "pediatric-cns-infection": [
+    {
+      "key": "pediatric-gcs",
+      "es": "Glasgow pediátrico · consciencia según desarrollo",
+      "pt": "Glasgow pediátrico · consciência segundo desenvolvimento",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Altered_conscious_state/"
+    }
+  ],
+  "pediatric-head-injury": [
+    {
+      "key": "pediatric-gcs",
+      "es": "Glasgow pediátrico · consciencia según desarrollo",
+      "pt": "Glasgow pediátrico · consciência segundo desenvolvimento",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Altered_conscious_state/"
+    },
+    {
+      "key": "pecarn-head-injury",
+      "es": "PECARN · traumatismo craneal menor y criterios por edad",
+      "pt": "PECARN · traumatismo craniano ligeiro e critérios por idade",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19758692/"
+    }
+  ],
+  "pediatric-status-epilepticus": [
+    {
+      "key": "pediatric-gcs",
+      "es": "Glasgow pediátrico · consciencia según desarrollo",
+      "pt": "Glasgow pediátrico · consciência segundo desenvolvimento",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Altered_conscious_state/"
+    }
+  ],
+  "pediatric-sepsis": [
+    {
+      "key": "phoenix-sepsis",
+      "es": "Phoenix · disfunción orgánica pediátrica. No esperar la puntuación para tratar",
+      "pt": "Phoenix · disfunção orgânica pediátrica. Não aguardar a pontuação para tratar",
+      "url": "https://doi.org/10.1001/jama.2024.0196"
+    }
+  ],
+  "pediatric-shock": [
+    {
+      "key": "phoenix-sepsis",
+      "es": "Phoenix · disfunción orgánica pediátrica. No esperar la puntuación para tratar",
+      "pt": "Phoenix · disfunção orgânica pediátrica. Não aguardar a pontuação para tratar",
+      "url": "https://doi.org/10.1001/jama.2024.0196"
+    }
+  ],
+  "pediatric-major-trauma": [
+    {
+      "key": "pediatric-trauma-score",
+      "es": "Escala pediátrica de trauma · gravedad y traslado",
+      "pt": "Escala pediátrica de trauma · gravidade e transferência",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11065969/"
+    }
+  ],
+  "major-burns": [
+    {
+      "key": "lund-browder",
+      "es": "Lund-Browder · superficie quemada según edad",
+      "pt": "Lund-Browder · superfície queimada segundo idade",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8690712/"
+    }
+  ],
+  "pediatric-acute-asthma": [
+    {
+      "key": "pram",
+      "es": "PRAM · gravedad respiratoria en asma pediátrica",
+      "pt": "PRAM · gravidade respiratória na asma pediátrica",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18346499/"
+    }
+  ],
+  "febrile-infant-0-90-days": [
+    {
+      "key": "step-by-step-infant",
+      "es": "Evaluación secuencial del lactante febril con buen aspecto y criterios de inclusión",
+      "pt": "Avaliação sequencial do lactente febril com bom aspeto e critérios de inclusão",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27382134/"
+    }
+  ],
+  "croup": [
+    {
+      "key": "westley-croup",
+      "es": "Westley · gravedad del crup",
+      "pt": "Westley · gravidade da crupe",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK431070/table/article-20142.table1/"
+    }
+  ],
+  "pediatric-dehydration-shock": [
+    {
+      "key": "clinical-dehydration",
+      "es": "Escala clínica de deshidratación pediátrica",
+      "pt": "Escala clínica de desidratação pediátrica",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15289767/"
+    }
+  ],
+  "trauma-major-hemorrhage": [
+    {
+      "key": "abc-massive-transfusion",
+      "es": "ABC · posible necesidad de transfusión masiva en trauma",
+      "pt": "ABC · possível necessidade de transfusão maciça em trauma",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19204506/"
+    }
+  ],
+  "obstetric-emergencies": [
+    {
+      "key": "meows",
+      "es": "MEOWS · alerta precoz obstétrica",
+      "pt": "MEOWS · alerta precoce obstétrico",
+      "url": "https://www.nnuh.nhs.uk/publication/download/modified-early-obstetric-warning-score-meows-mid33-ao13-v7/"
+    },
+    {
+      "key": "obstetric-shock-index",
+      "es": "Índice de choque obstétrico",
+      "pt": "Índice de choque obstétrico",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31345740/"
+    }
+  ],
+  "copd-exacerbation": [
+    {
+      "key": "decaf",
+      "es": "DECAF · pronóstico en exacerbación de EPOC hospitalizada",
+      "pt": "DECAF · prognóstico na exacerbação de DPOC com internamento",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22895999/"
+    }
+  ],
+  "high-flow-nasal-oxygen": [
+    {
+      "key": "rox-index",
+      "es": "ROX · tendencia de oxigenación y frecuencia respiratoria con alto flujo",
+      "pt": "ROX · evolução da oxigenação e frequência respiratória com alto fluxo",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30576221/"
+    }
+  ],
+  "noninvasive-ventilation": [
+    {
+      "key": "hacor",
+      "es": "HACOR · riesgo de fracaso del soporte no invasivo",
+      "pt": "HACOR · risco de falência do suporte não invasivo",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9225644/"
+    }
+  ],
+  "status-epilepticus": [
+    {
+      "key": "stess",
+      "es": "STESS · pronóstico del estado epiléptico, sin retrasar tratamiento",
+      "pt": "STESS · prognóstico do estado de mal epilético, sem atrasar tratamento",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10839336/"
+    }
+  ],
+  "headache-sah": [
+    {
+      "key": "wfns-sah",
+      "es": "WFNS · gravedad tras confirmar hemorragia subaracnoidea",
+      "pt": "WFNS · gravidade após confirmar hemorragia subaracnoideia",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4794735/"
+    }
+  ],
+  "traumatic-intracranial-mass-effect": [
+    {
+      "key": "canadian-ct-head",
+      "es": "Regla canadiense de TC · solo traumatismo craneal menor elegible",
+      "pt": "Regra canadiana de TC · apenas traumatismo craniano ligeiro elegível",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11356436/"
+    }
+  ],
+  "lower-gi-bleeding": [
+    {
+      "key": "oakland",
+      "es": "Oakland · valoración de bajo riesgo en hemorragia digestiva baja estable",
+      "pt": "Oakland · avaliação de baixo risco na hemorragia digestiva baixa estável",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7341175/"
+    }
+  ],
+  "acute-abdomen": [
+    {
+      "key": "air-appendicitis",
+      "es": "AIR · riesgo de apendicitis",
+      "pt": "AIR · risco de apendicite",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8154764/"
+    }
+  ],
+  "aki-nephrology": [
+    {
+      "key": "kdigo-aki",
+      "es": "KDIGO · estadificación de lesión renal aguda",
+      "pt": "KDIGO · estadiamento da lesão renal aguda",
+      "url": "https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2012-AKI-Guideline-English.pdf"
+    }
+  ],
+  "rhabdomyolysis": [
+    {
+      "key": "mcmahon-rhabdo",
+      "es": "McMahon · pronóstico en rabdomiólisis",
+      "pt": "McMahon · prognóstico na rabdomiólise",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/"
+    }
+  ],
+  "acute-liver-failure": [
+    {
+      "key": "kings-college",
+      "es": "Criterios de trasplante hepático de King’s College. No retrasar la derivación",
+      "pt": "Critérios de transplante hepático de King’s College. Não atrasar a referenciação",
+      "url": "https://easl.eu/wp-content/uploads/2018/10/LiverFailure-English-report.pdf"
+    }
+  ],
+  "pancreatitis": [
+    {
+      "key": "bisap",
+      "es": "BISAP · riesgo inicial en pancreatitis aguda",
+      "pt": "BISAP · risco inicial na pancreatite aguda",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18519429/"
+    }
+  ],
+  "hematology-oncology": [
+    {
+      "key": "mascc",
+      "es": "MASCC · riesgo en neutropenia febril seleccionada",
+      "pt": "MASCC · risco na neutropenia febril selecionada",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4500479/"
+    }
+  ],
+  "geriatric-emergencies": [
+    {
+      "key": "clinical-frailty",
+      "es": "Escala clínica de fragilidad · situación basal previa",
+      "pt": "Escala clínica de fragilidade · situação basal anterior",
+      "url": "https://www.dal.ca/sites/gmr/our-tools/clinical-frailty-scale.html"
+    },
+    {
+      "key": "barthel",
+      "es": "Barthel · autonomía en actividades básicas",
+      "pt": "Barthel · autonomia nas atividades básicas",
+      "url": "https://www.sralab.org/rehabilitation-measures/barthel-index"
+    }
+  ],
+  "syncope-falls-frailty": [
+    {
+      "key": "clinical-frailty",
+      "es": "Escala clínica de fragilidad · situación basal previa",
+      "pt": "Escala clínica de fragilidade · situação basal anterior",
+      "url": "https://www.dal.ca/sites/gmr/our-tools/clinical-frailty-scale.html"
+    },
+    {
+      "key": "canadian-syncope",
+      "es": "Escala canadiense de riesgo tras la evaluación inicial del síncope",
+      "pt": "Escala canadiana de risco após avaliação inicial da síncope",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27378464/"
+    }
+  ],
+  "suicide-risk": [
+    {
+      "key": "cssrs",
+      "es": "C-SSRS · entrevista estructurada. No determina el alta",
+      "pt": "C-SSRS · entrevista estruturada. Não determina a alta",
+      "url": "https://cssrs.columbia.edu/documents/screening/"
+    }
+  ],
+  "alcohol-withdrawal": [
+    {
+      "key": "ciwa-ar",
+      "es": "CIWA-Ar · abstinencia alcohólica en paciente comunicativo",
+      "pt": "CIWA-Ar · abstinência alcoólica em doente comunicativo",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2597811/"
+    },
+    {
+      "key": "pawss",
+      "es": "PAWSS · riesgo de abstinencia complicada",
+      "pt": "PAWSS · risco de abstinência complicada",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6905615/"
+    }
+  ],
+  "infective-endocarditis": [
+    {
+      "key": "duke-iscvid",
+      "es": "Duke-ISCVID · criterios de endocarditis infecciosa",
+      "pt": "Duke-ISCVID · critérios de endocardite infeciosa",
+      "url": "https://academic.oup.com/cid/article/77/4/518/7151107"
+    }
+  ]
+}

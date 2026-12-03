@@ -1,0 +1,378 @@
+{
+  "FV/TV sin pulso — después de tres descargas": [
+    "Fibrilación ventricular o taquicardia ventricular sin pulso (FV/TV sin pulso) — después de tres descargas",
+    "Fibrilhação ventricular ou taquicardia ventricular sem pulso (FV/TV sem pulso) · após três choques"
+  ],
+  "FV/TV sin pulso — dosis adicional después de cinco descargas": [
+    "Fibrilación ventricular o taquicardia ventricular sin pulso (FV/TV sin pulso) — dosis adicional después de cinco descargas",
+    "Fibrilhação ventricular ou taquicardia ventricular sem pulso (FV/TV sem pulso) · dose adicional após cinco choques"
+  ],
+  "Con pulso — cardioversión fallida e inestabilidad persistente": [
+    "Con pulso — cardioversión fallida e inestabilidad persistente",
+    "Com pulso · cardioversão sem sucesso e instabilidade persistente"
+  ],
+  "Mantenimiento asociado a la carga del circuito de cardioversión": [
+    "Mantenimiento asociado a la carga del circuito de cardioversión",
+    "Manutenção associada à dose de carga da cardioversão"
+  ],
+  "DKA — fase inicial": [
+    "Cetoacidosis diabética (CAD) · fase inicial",
+    "Cetoacidose diabética (CAD) · fase inicial"
+  ],
+  "DKA/HHS mixto — fase inicial": [
+    "Crisis mixta · cetoacidosis diabética (CAD) y estado hiperglucémico hiperosmolar (EHH) · fase inicial",
+    "Crise mista · cetoacidose diabética (CAD) e estado hiperosmolar hiperglicémico (EHH) · fase inicial"
+  ],
+  "DKA — glucosa inferior a 250 mg/dL / euglucémica": [
+    "Cetoacidosis diabética (CAD) · glucemia inferior a 250 mg/dL o forma euglucémica",
+    "Cetoacidose diabética (CAD) · glicemia inferior a 250 mg/dL ou forma euglicémica"
+  ],
+  "HHS sin cetosis/acidosis significativa": [
+    "Estado hiperglucémico hiperosmolar (EHH) sin cetosis ni acidosis significativas",
+    "Estado hiperosmolar hiperglicémico (EHH) sem cetose ou acidose significativas"
+  ],
+  "Hiponatremia con síntomas neurológicos atribuibles": [
+    "Hiponatremia con síntomas neurológicos atribuibles",
+    "Hiponatremia com sintomas neurológicos atribuíveis"
+  ],
+  "Herniación clínica / crisis de presión intracraneal adulta": [
+    "Herniación clínica / crisis de presión intracraneal adulta",
+    "Herniação clínica ou crise de pressão intracraniana no adulto"
+  ],
+  "Primera línea — Lorazepam": [
+    "Primera línea — Lorazepam",
+    "Primeira linha · lorazepam"
+  ],
+  "Primera línea — Diazepam": [
+    "Primera línea — Diazepam",
+    "Primeira linha · diazepam"
+  ],
+  "Primera línea — Midazolam": [
+    "Primera línea — Midazolam",
+    "Primeira linha · midazolam"
+  ],
+  "Segunda línea — Levetiracetam": [
+    "Segunda línea — Levetiracetam",
+    "Segunda linha · levetiracetam"
+  ],
+  "Segunda línea — Fosfenitoína": [
+    "Segunda línea — Fosfenitoína",
+    "Segunda linha · fosfenitoína"
+  ],
+  "Segunda línea — Valproato sódico": [
+    "Segunda línea — Valproato sódico",
+    "Segunda linha · valproato de sódio"
+  ],
+  "Fenitoína IV — carga inicial adulta; dosis o preparación verificada": [
+    "Fenitoína IV — carga inicial adulta; dosis o preparación verificada",
+    "Fenitoína intravenosa (IV) · carga inicial no adulto com dose ou preparação verificada"
+  ],
+  "Estatus refractario o falta de recuperación — escalada especializada": [
+    "Estatus refractario o falta de recuperación — escalada especializada",
+    "Estado de mal refratário ou ausência de recuperação · apoio especializado"
+  ],
+  "Adulto — adrenalina IM": [
+    "Adulto — adrenalina intramuscular (IM)",
+    "Adulto · adrenalina intramuscular (IM)"
+  ],
+  "Pediatría mayor de 12 años — adrenalina IM": [
+    "Pediatría mayor de 12 años — adrenalina intramuscular (IM)",
+    "Pediatria acima dos 12 anos · adrenalina intramuscular (IM)"
+  ],
+  "Pediatría de 6 a 12 años — adrenalina IM": [
+    "Pediatría de 6 a 12 años — adrenalina intramuscular (IM)",
+    "Pediatria dos 6 aos 12 anos · adrenalina intramuscular (IM)"
+  ],
+  "Pediatría de 6 meses a menos de 6 años — adrenalina IM": [
+    "Pediatría de 6 meses a menos de 6 años — adrenalina intramuscular (IM)",
+    "Pediatria dos 6 meses a menos de 6 anos · adrenalina intramuscular (IM)"
+  ],
+  "Anafilaxia — menor de 6 meses, adrenalina IM ponderal": [
+    "Anafilaxia — menor de 6 meses, adrenalina intramuscular (IM) ponderal",
+    "Anafilaxia antes dos 6 meses · adrenalina intramuscular (IM) por peso"
+  ],
+  "Anafilaxia refractaria — inicio experto de perfusión IV": [
+    "Anafilaxia refractaria — inicio experto de perfusión intravenosa (IV)",
+    "Anafilaxia refratária · início de perfusão intravenosa (IV) por especialista"
+  ],
+  "Dabigatrán — idarucizumab": [
+    "Dabigatrán — idarucizumab",
+    "Dabigatrano · idarucizumab"
+  ],
+  "Apixaban — andexanet alfa": [
+    "Apixaban — andexanet alfa",
+    "Apixabano · andexanet alfa"
+  ],
+  "Rivaroxaban — andexanet alfa": [
+    "Rivaroxaban — andexanet alfa",
+    "Rivaroxabano · andexanet alfa"
+  ],
+  "UFH reciente — referencia de protamina": [
+    "Heparina no fraccionada (HNF) reciente · referencia de protamina",
+    "Heparina não fracionada (HNF) recente · referência de protamina"
+  ],
+  "Enoxaparina — Hasta 8 horas inclusive": [
+    "Enoxaparina — Hasta 8 horas inclusive",
+    "Enoxaparina · até 8 horas inclusive"
+  ],
+  "Enoxaparina — Más de 8 y hasta 12 horas": [
+    "Enoxaparina — Más de 8 y hasta 12 horas",
+    "Enoxaparina · mais de 8 e até 12 horas"
+  ],
+  "Enoxaparina — Segunda dosis condicionada": [
+    "Enoxaparina — Segunda dosis condicionada",
+    "Enoxaparina · segunda dose condicionada"
+  ],
+  "AVK — PCC específico o selección de producto": [
+    "Antagonista de la vitamina K (AVK) · concentrado de complejo protrombínico (CCP) específico o selección de producto",
+    "Antagonista da vitamina K (AVK) · concentrado de complexo protrombínico (CCP) específico ou seleção de produto"
+  ],
+  "Superwarfarina — toxicología, INR y seguimiento prolongado": [
+    "Superwarfarina — toxicología, INR y seguimiento prolongado",
+    "Supervarfarina · toxicologia, INR e seguimento prolongado"
+  ],
+  "Edoxabán — control hemorrágico y estrategia de reversión": [
+    "Edoxabán — control hemorrágico y estrategia de reversión",
+    "Edoxabano · controlo da hemorragia e estratégia de reversão"
+  ],
+  "Betrixabán — control hemorrágico y estrategia de reversión": [
+    "Betrixabán — control hemorrágico y estrategia de reversión",
+    "Betrixabano · controlo da hemorragia e estratégia de reversão"
+  ],
+  "Fondaparinux — contexto terapéutico y acumulación": [
+    "Fondaparinux — contexto terapéutico y acumulación",
+    "Fondaparinux · contexto terapêutico e acumulação"
+  ],
+  "Otras HBPM — dalteparina específica o revisión del agente": [
+    "Otras heparinas de bajo peso molecular (HBPM) — dalteparina específica o revisión del agente",
+    "Outras heparinas de baixo peso molecular (HBPM) · dalteparina específica ou revisão do agente"
+  ],
+  "Enoxaparina >12 h — comprobar actividad antes de protamina": [
+    "Enoxaparina >12 h — comprobar actividad antes de protamina",
+    "Enoxaparina após mais de 12 h · verificar atividade antes da protamina"
+  ],
+  "Argatrobán — detener perfusión, soporte y reevaluación": [
+    "Argatrobán — detener perfusión, soporte y reevaluación",
+    "Argatrobano · suspender perfusão, suporte e reavaliação"
+  ],
+  "Bivalirudina — detener perfusión, soporte y reevaluación": [
+    "Bivalirudina — detener perfusión, soporte y reevaluación",
+    "Bivalirudina · suspender perfusão, suporte e reavaliação"
+  ],
+  "Otros inhibidores directos de trombina — identificar y dirigir": [
+    "Otros inhibidores directos de trombina — identificar y dirigir",
+    "Outros inibidores diretos da trombina · identificar e orientar"
+  ],
+  "Danaparoide — hemostasia y aclaramiento": [
+    "Danaparoide — hemostasia y aclaramiento",
+    "Danaparoide · hemostase e depuração"
+  ],
+  "Fibrinolíticos — hemorragia sintomática y fibrinógeno": [
+    "Fibrinolíticos — hemorragia sintomática y fibrinógeno",
+    "Fibrinolíticos · hemorragia sintomática e fibrinogénio"
+  ],
+  "Antiagregantes — decisiones según localización y neurocirugía": [
+    "Antiagregantes — decisiones según localización y neurocirugía",
+    "Antiagregantes · decisões por localização e neurocirurgia"
+  ],
+  "Agente desconocido — identificar sin retrasar estabilización": [
+    "Agente desconocido — identificar sin retrasar estabilización",
+    "Agente desconhecido · identificar sem atrasar estabilização"
+  ],
+  "Dabigatrán — segunda tanda justificada de idarucizumab": [
+    "Dabigatrán — segunda tanda justificada de idarucizumab",
+    "Dabigatrano · segunda administração justificada de idarucizumab"
+  ],
+  "Población": [
+    "Población",
+    "População"
+  ],
+  "Vía": [
+    "Vía",
+    "Via"
+  ],
+  "Indicación y fase confirmadas por el profesional": [
+    "Indicación y fase confirmadas por el profesional",
+    "Indicação e fase confirmadas pelo profissional"
+  ],
+  "Alergia o contraindicación para esta opción": [
+    "Alergia o contraindicación para esta opción",
+    "Alergia ou contraindicação para esta opção"
+  ],
+  "Interacciones, función renal/hepática y embarazo revisados": [
+    "Interacciones, función renal/hepática y embarazo revisados",
+    "Interações, função renal e hepática e gravidez revistas"
+  ],
+  "Monitorización y medios de rescate disponibles": [
+    "Monitorización y medios de rescate disponibles",
+    "Monitorização e meios de resgate disponíveis"
+  ],
+  "Guía aplicable y contexto de uso verificados": [
+    "Guía aplicable y contexto de uso verificados",
+    "Guia aplicável e contexto de utilização verificados"
+  ],
+  "Peso verificado (kg)": [
+    "Peso verificado (kg)",
+    "Peso verificado (kg)"
+  ],
+  "Potasio previo a insulina (mmol/L)": [
+    "Potasio previo a insulina (mmol/L)",
+    "Potássio antes da insulina (mmol/L)"
+  ],
+  "Concentración final verificada (units/mL)": [
+    "Concentración final verificada (UI/mL)",
+    "Concentração final verificada (UI/mL)"
+  ],
+  "100 unidades en volumen FINAL de 100 mL de NaCl 0,9%; producto y cebado local verificados": [
+    "100 unidades en volumen FINAL de 100 mL de NaCl 0,9%; producto y cebado local verificados",
+    "100 unidades em volume FINAL de 100 mL de NaCl a 0,9 %. Produto e preparação da linha verificados"
+  ],
+  "DKA confirmada; no HHS aislado": [
+    "CAD confirmada; no EHH aislado",
+    "Cetoacidose diabética (CAD) confirmada, sem EHH isolado"
+  ],
+  "Glucosa (mg/dL)": [
+    "Glucosa (mg/dL)",
+    "Glicemia (mg/dL)"
+  ],
+  "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.": [
+    "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+    "Com potássio de 3,5 mmol/L o cálculo fica bloqueado. A fonte exige valor superior a 3,5 para iniciar ou retomar. Exige revisão profissional."
+  ],
+  "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.": [
+    "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+    "Não calcula reposição de potássio nem dose subcutânea de transição. Não suspender apenas por normalização da glicemia."
+  ],
+  "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos.": [
+    "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos.",
+    "O diagnóstico e a fase exigem confirmação profissional. Estes campos não permitem um diagnóstico automático."
+  ],
+  "DKA/HHS mixto confirmado": [
+    "CAD/EHH mixto confirmado",
+    "Crise mista de CAD e EHH confirmada"
+  ],
+  "DKA o DKA/HHS mixto confirmado": [
+    "CAD o CAD/EHH mixto confirmado",
+    "CAD ou crise mista de CAD e EHH confirmada"
+  ],
+  "Dextrosa 5–10% y plan de continuación hasta resolución establecidos": [
+    "Dextrosa 5–10% y plan de continuación hasta resolución establecidos",
+    "Glicose a 5–10 % e plano de continuação até resolução estabelecidos"
+  ],
+  "HHS confirmado sin cetosis/acidosis significativa": [
+    "EHH confirmado sin cetosis/acidosis significativa",
+    "EHH confirmado sem cetose ou acidose significativas"
+  ],
+  "Fluidos iniciales y control seriado de osmolalidad establecidos": [
+    "Fluidos iniciales y control seriado de osmolalidad establecidos",
+    "Fluidos iniciais e controlo seriado da osmolalidade estabelecidos"
+  ],
+  "Glucosa actual (mg/dL)": [
+    "Glucosa actual (mg/dL)",
+    "Glicemia atual (mg/dL)"
+  ],
+  "Insulina / DKA": [
+    "Insulina · crisis hiperglucémicas (CAD y EHH)",
+    "Insulina · crises hiperglicémicas (CAD e EHH)"
+  ],
+  "Insulina soluble/regular": [
+    "Insulina soluble/regular",
+    "Insulina solúvel/regular"
+  ],
+  "units/h": [
+    "UI/h",
+    "UI/h"
+  ],
+  "PCC de cuatro factores": [
+    "Concentrado de complejo protrombínico (CCP) de cuatro factores",
+    "Concentrado de complexo protrombínico (CCP) de quatro fatores"
+  ],
+  "Status epiléptico": [
+    "Estado epiléptico",
+    "Estado de mal epilético"
+  ],
+  "NaCl 3%": [
+    "Cloruro sódico (NaCl) al 3 %",
+    "Cloreto de sódio (NaCl) a 3 %"
+  ],
+  "IV": [
+    "Intravenosa (IV)",
+    "Intravenosa (IV)"
+  ],
+  "IM": [
+    "Intramuscular (IM)",
+    "Intramuscular (IM)"
+  ],
+  "SC": [
+    "Subcutánea (SC)",
+    "Subcutânea (SC)"
+  ],
+  "PO": [
+    "Oral (VO)",
+    "Oral (VO)"
+  ],
+  "adult": [
+    "Adulto",
+    "Adulto"
+  ],
+  "pediatric": [
+    "Pediatría",
+    "Pediatria"
+  ],
+  "Reversión / antídotos": [
+    "Reversión / antídotos",
+    "Reversão / antídotos"
+  ],
+  "Reversión": [
+    "Reversión",
+    "Reversão"
+  ],
+  "Cloruro sódico 3%": [
+    "Cloruro sódico 3%",
+    "Cloreto de sódio a 3 %"
+  ],
+  "Valoración y escalada; sin pauta anestésica automática": [
+    "Valoración y escalada; sin pauta anestésica automática",
+    "Avaliação e escalada sem esquema anestésico automático"
+  ],
+  "Vitamina K / hemostasia dirigida": [
+    "Vitamina K / hemostasia dirigida",
+    "Vitamina K / hemostase dirigida"
+  ],
+  "Edoxabán": [
+    "Edoxabán",
+    "Edoxabano"
+  ],
+  "Betrixabán": [
+    "Betrixabán",
+    "Betrixabano"
+  ],
+  "Protamina / estrategia por HBPM": [
+    "Protamina / estrategia por HBPM",
+    "Protamina / estratégia por HBPM"
+  ],
+  "Argatrobán": [
+    "Argatrobán",
+    "Argatrobano"
+  ],
+  "Inhibidor directo de trombina": [
+    "Inhibidor directo de trombina",
+    "Inibidor direto da trombina"
+  ],
+  "Hemostasia tras fibrinólisis": [
+    "Hemostasia tras fibrinólisis",
+    "Hemostase após fibrinólise"
+  ],
+  "Antiagregantes / hemostasia": [
+    "Antiagregantes / hemostasia",
+    "Antiagregantes / hemostase"
+  ],
+  "Agente antitrombótico no identificado": [
+    "Agente antitrombótico no identificado",
+    "Agente antitrombótico não identificado"
+  ],
+  "HHS sin cetosis": [
+    "Estado hiperglucémico hiperosmolar (EHH) sin cetosis",
+    "Estado hiperosmolar hiperglicémico (EHH) sem cetose"
+  ]
+}

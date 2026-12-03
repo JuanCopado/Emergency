@@ -1,3 +1,4 @@
+import i18n from '../i18n';
 /**
  * Generic structural labels of a preparation ("Standard", "Fluid-restricted"…) and the "Critical check:" prefix are
  * shown in the interface language. Clinical notes, doses, volumes and concentrations are never touched; any label
@@ -14,6 +15,12 @@ const GENERIC: Record<string, string> = {
 };
 
 export function prepLabel(label: string, ui: (source: string) => string): string {
+  if(import.meta.env.DEV && ['es','pt'].includes(i18n.resolvedLanguage??'')){
+    const pt=i18n.resolvedLanguage==='pt';
+    if(label==='SmPC')return pt?'RCM':'Ficha técnica';
+    if(label==='SmPC alternative')return pt?'Alternativa do RCM':'Alternativa de ficha técnica';
+    if(label.endsWith(' undiluted'))return label.replace(' undiluted',pt?' sem diluição':' sin diluir');
+  }
   const match = /^([A-Za-z -]+?)(\s*\([^)]*\))?$/.exec(label.trim());
   const key = match?.[1];
   if (!key || !(key in GENERIC)) return label;

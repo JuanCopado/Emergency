@@ -1,3 +1,5 @@
+import QuickPlan from './QuickPlan';
+import {acuteText} from '../i18n/acuteText';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { buildNoteHandoff } from '../lib/fastHandoff';
 import { recallFastText, rememberFastText, setCaseHandoff } from '../lib/caseMemory';
@@ -28,6 +30,7 @@ const COPY: Record<'es' | 'en' | 'pt' | 'zh', Copy> = copy;
 
 export default function Fast() {
   const { i18n } = useTranslation();
+  const acuteLabel=(v:string)=>acuteText(v,i18n.resolvedLanguage);
   const c = COPY[i18n.resolvedLanguage as keyof typeof COPY] ?? COPY.en;
   const therapyCopy = useTherapyCopy();
   const [acuteCatalog, setAcuteCatalog] = useState<AcuteCatalogRef | null>(null);
@@ -86,7 +89,7 @@ export default function Fast() {
     setFromVoice(false);
     setVoiceConfirmed(false);
   };
-  const acuteMatches = useMemo(() => (acuteCatalog ? matchAcuteRegimens(submitted, acuteCatalog.regimens) : []), [acuteCatalog, submitted]);
+  const acuteMatches = useMemo(() => (acuteCatalog ? matchAcuteRegimens(submitted, acuteCatalog.regimens,i18n.resolvedLanguage??'en') : []), [acuteCatalog, submitted,i18n.resolvedLanguage]);
   const inlineItems = useMemo(() => {
     const items: { key: string; kind: 'kindScore' | 'kindPediatric' | 'kindCalculator'; name: string }[] = [];
     if (resolution.drug) items.push({ key: `calc:${resolution.drug.id}`, kind: 'kindCalculator', name: resolution.drug.name });
@@ -154,6 +157,7 @@ export default function Fast() {
       {!resolution.empty && (
         <div className="space-y-4" data-testid="fast-result" aria-live="polite">
           {submitted.length > FAST_MAX_LENGTH && <p className="text-sm">{fill(c.tooLong, { max: FAST_MAX_LENGTH })}</p>}
+          {import.meta.env.DEV && draft.trim()===submitted && !fromVoice && <QuickPlan key={submitted} text={submitted} lang={i18n.resolvedLanguage??'es'}/>}
           <section aria-labelledby="fast-detected" className="rounded-2xl border border-border bg-surface-2 p-4">
             <h2 id="fast-detected" className="text-sm font-bold uppercase text-muted">{c.detected}</h2>
             {detected.length ? (
@@ -188,8 +192,8 @@ export default function Fast() {
               <ul className="grid gap-2 sm:grid-cols-2">{acuteMatches.map(regimen => (
                 <li key={regimen.id} className="space-y-2">
                   <div className="flex min-h-[56px] flex-col justify-center rounded-2xl border border-border bg-surface-2 p-3">
-                    <span className="font-semibold" lang="es">{regimen.label}</span>
-                    <span className="text-xs text-muted" lang="es">{[regimen.drug, regimen.route].filter(Boolean).join(' · ')}</span>
+                    <span className="font-semibold" lang={i18n.resolvedLanguage}>{acuteLabel(regimen.label)}</span>
+                    <span className="text-xs text-muted" lang={i18n.resolvedLanguage}>{[regimen.drug, regimen.route].map(x=>x&&acuteLabel(x)).filter(Boolean).join(' · ')}</span>
                     <span className="mt-2 flex flex-wrap gap-2">
                       <button type="button" className="btn-ghost min-h-[44px]" aria-expanded={openRegimen === regimen.id} onClick={() => setOpenRegimen(openRegimen === regimen.id ? null : regimen.id)} data-testid={`fast-acute-${regimen.id}`}>{openRegimen === regimen.id ? c.acuteClose : c.acuteInline}</button>
                       <Link to={`/acute-medications?regimen=${encodeURIComponent(regimen.id)}`} className="btn-ghost min-h-[44px]">{c.acuteOpen}</Link>

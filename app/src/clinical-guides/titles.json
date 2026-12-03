@@ -1,0 +1,526 @@
+{
+  "clinical-image-interpretation": [
+    "Interpretación de imágenes clínicas",
+    "Interpretação de imagens clínicas"
+  ],
+  "musculoskeletal-xray": [
+    "Radiografía musculoesquelética",
+    "Radiografia musculoesquelética"
+  ],
+  "chest-xray": [
+    "Radiografía de tórax",
+    "Radiografia do tórax"
+  ],
+  "pocus-image": [
+    "Ecografía clínica en imágenes",
+    "Imagens de ecografia clínica"
+  ],
+  "ecg-image": [
+    "Imagen de ECG",
+    "Imagem de ECG"
+  ],
+  "blood-gas-image": [
+    "Imagen de gasometría",
+    "Imagem de gasimetria"
+  ],
+  "skin-wound-image": [
+    "Imágenes de piel y heridas",
+    "Imagens da pele e feridas"
+  ],
+  "ct-mri-screenshot": [
+    "Capturas de TC y RM",
+    "Imagens de TC e RM"
+  ],
+  "ophthalmology-image": [
+    "Imágenes oftalmológicas",
+    "Imagens oftalmológicas"
+  ],
+  "other-clinical-image": [
+    "Otras imágenes clínicas",
+    "Outras imagens clínicas"
+  ],
+  "acute-ischemic-stroke": [
+    "Ictus isquémico agudo",
+    "AVC isquémico agudo"
+  ],
+  "spontaneous-intracerebral-hemorrhage": [
+    "Hemorragia intracerebral espontánea",
+    "Hemorragia intracerebral espontânea"
+  ],
+  "acute-coronary-syndrome": [
+    "Síndrome coronario agudo",
+    "Síndrome coronária aguda"
+  ],
+  "pulmonary-embolism": [
+    "Embolia pulmonar",
+    "Embolia pulmonar"
+  ],
+  "sepsis-shock": [
+    "Sepsis y shock",
+    "Sépsis e choque"
+  ],
+  "airway-rsi": [
+    "Vía aérea e intubación de secuencia rápida",
+    "Via aérea e intubação de sequência rápida"
+  ],
+  "pediatric-airway-rsi": [
+    "Vía aérea e intubación rápida pediátrica",
+    "Via aérea e intubação rápida pediátrica"
+  ],
+  "arrhythmias-cardiac-arrest": [
+    "Arritmias y parada cardiaca",
+    "Arritmias e paragem cardíaca"
+  ],
+  "adult-arrhythmias": [
+    "Arritmias en adultos",
+    "Arritmias no adulto"
+  ],
+  "adult-cardiac-arrest": [
+    "Parada cardiaca en adultos",
+    "Paragem cardíaca no adulto"
+  ],
+  "undifferentiated-shock": [
+    "Shock indiferenciado",
+    "Choque indiferenciado"
+  ],
+  "electrolytes": [
+    "Electrolitos",
+    "Eletrólitos"
+  ],
+  "sodium-emergencies": [
+    "Urgencias del sodio",
+    "Emergências do sódio"
+  ],
+  "potassium-emergencies": [
+    "Urgencias del potasio",
+    "Emergências do potássio"
+  ],
+  "calcium-magnesium-emergencies": [
+    "Urgencias del calcio y el magnesio",
+    "Emergências do cálcio e magnésio"
+  ],
+  "sedoanalgesia": [
+    "Sedoanalgesia",
+    "Sedoanalgesia"
+  ],
+  "icu-sedation-analgesia-infusions": [
+    "Perfusiones de sedoanalgesia en UCI",
+    "Perfusões de sedoanalgesia em cuidados intensivos"
+  ],
+  "empiric-antibiotics": [
+    "Antibioterapia empírica",
+    "Antibioterapia empírica"
+  ],
+  "anaphylaxis": [
+    "Anafilaxia",
+    "Anafilaxia"
+  ],
+  "toxicology": [
+    "Toxicología",
+    "Toxicologia"
+  ],
+  "pediatric-emergencies": [
+    "Urgencias pediátricas",
+    "Urgências pediátricas"
+  ],
+  "pediatric-procedural-sedation": [
+    "Sedación pediátrica para procedimientos",
+    "Sedação pediátrica para procedimentos"
+  ],
+  "pediatric-acute-respiratory-support": [
+    "Soporte respiratorio agudo pediátrico",
+    "Suporte respiratório agudo pediátrico"
+  ],
+  "pediatric-cns-infection": [
+    "Infección del SNC en pediatría",
+    "Infeção do SNC em pediatria"
+  ],
+  "pediatric-dka": [
+    "Cetoacidosis diabética pediátrica",
+    "Cetoacidose diabética pediátrica"
+  ],
+  "pediatric-sepsis": [
+    "Sepsis pediátrica",
+    "Sépsis pediátrica"
+  ],
+  "pediatric-hematology-oncology-emergencies": [
+    "Urgencias hematooncológicas pediátricas",
+    "Urgências hemato-oncológicas pediátricas"
+  ],
+  "pediatric-drowning-hypothermia": [
+    "Ahogamiento e hipotermia pediátricos",
+    "Afogamento e hipotermia em pediatria"
+  ],
+  "pediatric-foreign-body-emergencies": [
+    "Cuerpos extraños en pediatría",
+    "Corpos estranhos em pediatria"
+  ],
+  "pediatric-hypertensive-emergency": [
+    "Emergencia hipertensiva pediátrica",
+    "Emergência hipertensiva pediátrica"
+  ],
+  "pediatric-major-trauma": [
+    "Trauma grave pediátrico",
+    "Trauma grave pediátrico"
+  ],
+  "pediatric-head-injury": [
+    "Traumatismo craneal pediátrico",
+    "Traumatismo craniano pediátrico"
+  ],
+  "pediatric-abdominal-surgical-emergencies": [
+    "Urgencias quirúrgicas abdominales pediátricas",
+    "Urgências cirúrgicas abdominais pediátricas"
+  ],
+  "pediatric-adrenal-crisis": [
+    "Crisis suprarrenal pediátrica",
+    "Crise suprarrenal pediátrica"
+  ],
+  "pediatric-burns": [
+    "Quemaduras pediátricas",
+    "Queimaduras pediátricas"
+  ],
+  "pediatric-toxicology": [
+    "Toxicología pediátrica",
+    "Toxicologia pediátrica"
+  ],
+  "pediatric-acute-asthma": [
+    "Asma aguda pediátrica",
+    "Asma aguda pediátrica"
+  ],
+  "pediatric-emergency-medications": [
+    "Medicación de urgencias pediátricas",
+    "Medicação de urgência pediátrica"
+  ],
+  "pediatric-outpatient-medications": [
+    "Medicación ambulatoria pediátrica",
+    "Medicação de ambulatório pediátrica"
+  ],
+  "pediatric-iv-fluid-therapy": [
+    "Fluidoterapia IV pediátrica",
+    "Fluidoterapia IV pediátrica"
+  ],
+  "pediatric-electrolyte-emergencies": [
+    "Urgencias electrolíticas pediátricas",
+    "Urgências eletrolíticas pediátricas"
+  ],
+  "pediatric-blood-transfusion-major-hemorrhage": [
+    "Transfusión y hemorragia grave pediátricas",
+    "Transfusão e hemorragia grave em pediatria"
+  ],
+  "febrile-infant-0-90-days": [
+    "Lactante febril de 0 a 90 días",
+    "Lactente febril dos 0 aos 90 dias"
+  ],
+  "bronchiolitis": [
+    "Bronquiolitis",
+    "Bronquiolite"
+  ],
+  "croup": [
+    "Crup",
+    "Crupe"
+  ],
+  "pediatric-dehydration-shock": [
+    "Deshidratación y shock pediátricos",
+    "Desidratação e choque em pediatria"
+  ],
+  "pediatric-shock": [
+    "Shock pediátrico",
+    "Choque pediátrico"
+  ],
+  "pediatric-arrhythmias": [
+    "Arritmias pediátricas",
+    "Arritmias pediátricas"
+  ],
+  "pediatric-cardiac-arrest": [
+    "Parada cardiaca pediátrica",
+    "Paragem cardíaca pediátrica"
+  ],
+  "pediatric-status-epilepticus": [
+    "Estado epiléptico pediátrico",
+    "Estado de mal epilético pediátrico"
+  ],
+  "trauma-major-hemorrhage": [
+    "Traumatismo y hemorragia grave",
+    "Trauma e hemorragia grave"
+  ],
+  "major-burns": [
+    "Grandes quemados",
+    "Grandes queimados"
+  ],
+  "smoke-inhalation-toxic-injury": [
+    "Inhalación de humo y lesión tóxica",
+    "Inalação de fumo e lesão tóxica"
+  ],
+  "obstetric-emergencies": [
+    "Urgencias obstétricas",
+    "Urgências obstétricas"
+  ],
+  "hypertensive-emergencies": [
+    "Emergencias hipertensivas",
+    "Emergências hipertensivas"
+  ],
+  "iv-antihypertensive-selection": [
+    "Selección de antihipertensivos IV",
+    "Seleção de anti-hipertensores IV"
+  ],
+  "acute-respiratory-failure": [
+    "Insuficiencia respiratoria aguda",
+    "Insuficiência respiratória aguda"
+  ],
+  "acute-severe-asthma": [
+    "Asma aguda grave",
+    "Asma aguda grave"
+  ],
+  "copd-exacerbation": [
+    "Agudización de EPOC",
+    "Exacerbação da DPOC"
+  ],
+  "life-threatening-hemoptysis": [
+    "Hemoptisis de riesgo vital",
+    "Hemoptises com risco de vida"
+  ],
+  "oxygen-therapy-emergency": [
+    "Oxigenoterapia en urgencias",
+    "Oxigenoterapia na urgência"
+  ],
+  "high-flow-nasal-oxygen": [
+    "Oxígeno nasal de alto flujo",
+    "Oxigénio nasal de alto fluxo"
+  ],
+  "noninvasive-ventilation": [
+    "Ventilación no invasiva",
+    "Ventilação não invasiva"
+  ],
+  "tension-pneumothorax": [
+    "Neumotórax a tensión",
+    "Pneumotórax hipertensivo"
+  ],
+  "observation-discharge": [
+    "Observación y alta",
+    "Observação e alta"
+  ],
+  "status-epilepticus": [
+    "Estado epiléptico",
+    "Estado de mal epilético"
+  ],
+  "altered-consciousness": [
+    "Alteración de la consciencia",
+    "Alteração da consciência"
+  ],
+  "headache-sah": [
+    "Cefalea y hemorragia subaracnoidea",
+    "Cefaleia e hemorragia subaracnoideia"
+  ],
+  "cns-infection": [
+    "Infección del sistema nervioso central",
+    "Infeção do sistema nervoso central"
+  ],
+  "traumatic-intracranial-mass-effect": [
+    "Efecto de masa intracraneal traumático",
+    "Efeito de massa intracraniano traumático"
+  ],
+  "acute-spinal-cord-compression": [
+    "Compresión medular aguda",
+    "Compressão medular aguda"
+  ],
+  "cauda-equina-conus-emergency": [
+    "Cola de caballo y cono medular",
+    "Cauda equina e cone medular"
+  ],
+  "upper-gi-bleeding": [
+    "Hemorragia digestiva alta",
+    "Hemorragia digestiva alta"
+  ],
+  "lower-gi-bleeding": [
+    "Hemorragia digestiva baja",
+    "Hemorragia digestiva baixa"
+  ],
+  "acute-mesenteric-ischemia": [
+    "Isquemia mesentérica aguda",
+    "Isquemia mesentérica aguda"
+  ],
+  "acute-abdomen": [
+    "Abdomen agudo",
+    "Abdómen agudo"
+  ],
+  "abdominal-aortic-aneurysm": [
+    "Aneurisma de aorta abdominal",
+    "Aneurisma da aorta abdominal"
+  ],
+  "urologic-emergencies": [
+    "Urgencias urológicas",
+    "Urgências urológicas"
+  ],
+  "endocrine-metabolic": [
+    "Urgencias endocrinas y metabólicas",
+    "Urgências endócrinas e metabólicas"
+  ],
+  "adrenal-crisis": [
+    "Crisis suprarrenal",
+    "Crise suprarrenal"
+  ],
+  "thyroid-storm": [
+    "Tormenta tiroidea",
+    "Tempestade tiroideia"
+  ],
+  "myxedema-coma": [
+    "Coma mixedematoso",
+    "Coma mixedematoso"
+  ],
+  "diabetic-ketoacidosis-hhs": [
+    "Cetoacidosis diabética y estado hiperosmolar",
+    "Cetoacidose diabética e estado hiperosmolar"
+  ],
+  "acid-base-emergencies": [
+    "Urgencias del equilibrio ácido-base",
+    "Urgências do equilíbrio ácido-base"
+  ],
+  "aki-nephrology": [
+    "Lesión renal aguda y nefrología",
+    "Lesão renal aguda e nefrologia"
+  ],
+  "rhabdomyolysis": [
+    "Rabdomiólisis",
+    "Rabdomiólise"
+  ],
+  "acute-liver-failure": [
+    "Insuficiencia hepática aguda",
+    "Insuficiência hepática aguda"
+  ],
+  "pancreatitis": [
+    "Pancreatitis",
+    "Pancreatite"
+  ],
+  "hematology-oncology": [
+    "Hematología y oncología",
+    "Hematologia e oncologia"
+  ],
+  "anticoagulation-reversal": [
+    "Reversión de la anticoagulación",
+    "Reversão da anticoagulação"
+  ],
+  "medication-selection-safety": [
+    "Seguridad en la selección de medicamentos",
+    "Segurança na seleção de medicamentos"
+  ],
+  "ophthalmology-emergencies": [
+    "Urgencias oftalmológicas",
+    "Urgências oftalmológicas"
+  ],
+  "ent-emergencies": [
+    "Urgencias de otorrinolaringología",
+    "Urgências de otorrinolaringologia"
+  ],
+  "dermatology-severe": [
+    "Dermatología grave",
+    "Dermatologia grave"
+  ],
+  "soft-tissue-infections": [
+    "Infecciones de tejidos blandos",
+    "Infeções dos tecidos moles"
+  ],
+  "orthopedic-emergencies": [
+    "Urgencias ortopédicas",
+    "Urgências ortopédicas"
+  ],
+  "acute-musculoskeletal-pain": [
+    "Dolor musculoesquelético agudo",
+    "Dor musculoesquelética aguda"
+  ],
+  "emergency-procedures": [
+    "Procedimientos de urgencias",
+    "Procedimentos de urgência"
+  ],
+  "geriatric-emergencies": [
+    "Urgencias geriátricas",
+    "Urgências geriátricas"
+  ],
+  "delirium": [
+    "Síndrome confusional agudo",
+    "Síndrome confusional aguda"
+  ],
+  "syncope-falls-frailty": [
+    "Síncope, caídas y fragilidad",
+    "Síncope, quedas e fragilidade"
+  ],
+  "psychiatric-emergencies": [
+    "Urgencias psiquiátricas",
+    "Urgências psiquiátricas"
+  ],
+  "suicide-risk": [
+    "Riesgo de suicidio",
+    "Risco de suicídio"
+  ],
+  "alcohol-withdrawal": [
+    "Abstinencia alcohólica",
+    "Abstinência alcoólica"
+  ],
+  "environmental-emergencies": [
+    "Urgencias ambientales",
+    "Urgências ambientais"
+  ],
+  "emergency-infectious-diseases": [
+    "Enfermedades infecciosas en urgencias",
+    "Doenças infecciosas na urgência"
+  ],
+  "non-coronary-chest-pain": [
+    "Dolor torácico no coronario",
+    "Dor torácica não coronária"
+  ],
+  "acute-heart-failure": [
+    "Insuficiencia cardiaca aguda",
+    "Insuficiência cardíaca aguda"
+  ],
+  "cardiogenic-shock": [
+    "Shock cardiogénico",
+    "Choque cardiogénico"
+  ],
+  "vasoactive-inotrope-infusions": [
+    "Perfusiones de vasoactivos e inotrópicos",
+    "Perfusões de vasoativos e inotrópicos"
+  ],
+  "acute-aortic-syndrome": [
+    "Síndrome aórtico agudo",
+    "Síndrome aórtica aguda"
+  ],
+  "cardiac-tamponade-pericardial-emergency": [
+    "Taponamiento cardiaco y urgencias pericárdicas",
+    "Tamponamento cardíaco e urgências pericárdicas"
+  ],
+  "critical-valvular-disease": [
+    "Valvulopatía crítica",
+    "Valvulopatia crítica"
+  ],
+  "infective-endocarditis": [
+    "Endocarditis infecciosa",
+    "Endocardite infeciosa"
+  ],
+  "dvt": [
+    "Trombosis venosa profunda",
+    "Trombose venosa profunda"
+  ],
+  "device-complications": [
+    "Complicaciones de dispositivos",
+    "Complicações de dispositivos"
+  ],
+  "ecg-pocus-integration": [
+    "Integración de ECG y ecografía clínica",
+    "Integração de ECG e ecografia clínica"
+  ],
+  "pocus": [
+    "Ecografía clínica a pie de cama",
+    "Ecografia à cabeceira do doente"
+  ],
+  "clinical-scores-calculators": [
+    "Escalas y calculadoras clínicas",
+    "Escalas e calculadoras clínicas"
+  ],
+  "clinical-note-diagnostic-support": [
+    "Apoyo diagnóstico en la nota clínica",
+    "Apoio ao diagnóstico na nota clínica"
+  ],
+  "final-human-review-gate": [
+    "Revisión humana final",
+    "Revisão humana final"
+  ]
+}

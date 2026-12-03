@@ -42,7 +42,8 @@ it.each([
   let position = 0;
   const presented = content?.textContent ?? '';
   for (const raw of guide.body.split('\n')) {
-    const line = raw.trim().replace(/^#{1,4} /, '').replace(/^- /, '');
+    const sourceLine = raw.trim().replace(/^#{1,4} /, '').replace(/^- /, '');
+    const line = sourceLine.replace(/\*\*|\x60/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
     if (!line) continue;
     const found = presented.indexOf(line, position);
     expect(found, `Missing or reordered canonical line: ${line}`).toBeGreaterThanOrEqual(position);

@@ -1,3 +1,5 @@
+import titles from '../clinical-guides/titles.json';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { getCanonicalGuide } from '../clinical-guides/canonical';
 import { useClinicalUi } from '../i18n/useClinicalUi';
@@ -17,6 +19,8 @@ export function ChestPainCircuits({ moduleId, base }: {
   base: '/guides' | '/clinical';
 }) {
   const ui = useClinicalUi();
+  const {i18n} = useTranslation();
+  const name = (g:{id:string;title:string}) => titles[g.id as keyof typeof titles]?.[['es','pt'].indexOf(i18n.resolvedLanguage ?? '')] ?? g.title;
   if (moduleId !== 'non-coronary-chest-pain') return null;
   const observation = getCanonicalGuide('observation-discharge');
   return (
@@ -29,7 +33,7 @@ export function ChestPainCircuits({ moduleId, base }: {
           const guide = getCanonicalGuide(id);
           return guide ? (
             <Link key={id} to={`${base}/${id}`} className="rounded-lg border border-border p-3 hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-              <span className="block text-sm font-semibold">{guide.title}</span>
+              <span className="block text-sm font-semibold">{name(guide)}</span>
               <EvidenceStatusPill status={guide.status} />
             </Link>
           ) : null;
@@ -40,7 +44,7 @@ export function ChestPainCircuits({ moduleId, base }: {
       <h2 className="font-bold">{ui('Reevaluación y destino')}</h2>
       <p className="mt-1 text-sm">{ui('Acceso manual al circuito de observación; no establece una causa benigna ni autoriza el alta. Mantener los criterios de reevaluación y seguridad de la guía anterior.')}</p>
       <Link to={`${base}/${observation.id}`} className="mt-3 block rounded-lg border border-border p-3 hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-        <span className="block text-sm font-semibold">{observation.title}</span>
+        <span className="block text-sm font-semibold">{name(observation)}</span>
         <EvidenceStatusPill status={observation.status} />
       </Link>
     </nav>}

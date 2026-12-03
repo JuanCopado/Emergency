@@ -60,7 +60,10 @@ await withClinicalApp(async ({page, base, browser}) => {
           await openDetails();
           const field = byField(key);
           if (await field.count() === 0) { (record.fields_not_asked ||= []).push(key); continue; }
-          if (typeof value === 'boolean') { if (value) await field.check(); }
+          if (typeof value === 'boolean') {
+            if (await field.evaluate(el => el.tagName === 'SELECT')) await field.selectOption(value ? 'yes' : 'no');
+            else if (value) await field.check();
+          }
           else if (key === 'hepatic_severity') await field.selectOption(value);
           else await field.fill(String(value));
         }

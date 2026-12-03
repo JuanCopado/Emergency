@@ -1,0 +1,1532 @@
+[
+  {
+    "id": "nihss",
+    "name": "NIHSS",
+    "group": "Neurología",
+    "measures": "Gravedad del déficit neurológico focal",
+    "use": "Cuantificar ictus agudo y monitorizar evolución",
+    "source_url": "https://www.ninds.nih.gov/sites/default/files/documents/NIH-Stroke-Scale_updatedFeb2024_508.pdf"
+  },
+  {
+    "id": "abcd2",
+    "name": "ABCD2",
+    "group": "Neurología",
+    "measures": "Riesgo temprano tras AIT",
+    "use": "Estratificación inicial tras sospecha de AIT",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/17258668/"
+  },
+  {
+    "id": "canadian-tia-score",
+    "name": "Canadian TIA Score",
+    "group": "Neurología",
+    "measures": "Riesgo de ictus/evento vascular tras AIT",
+    "use": "Estratificación de AIT en urgencias",
+    "source_url": "https://www.bmj.com/content/372/bmj.n49"
+  },
+  {
+    "id": "aspects",
+    "name": "ASPECTS",
+    "group": "Neurología",
+    "measures": "Cambios isquémicos precoces en territorio ACM en TC",
+    "use": "Apoyo a selección/pronóstico en ictus anterior",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/10905241/"
+  },
+  {
+    "id": "pc-aspects",
+    "name": "pc-ASPECTS",
+    "group": "Neurología",
+    "measures": "Carga isquémica posterior en imagen",
+    "use": "Ictus de circulación posterior",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7051302/"
+  },
+  {
+    "id": "modified-rankin",
+    "name": "Modified Rankin Scale (mRS)",
+    "group": "Neurología",
+    "measures": "Discapacidad funcional global",
+    "use": "Estado funcional basal y evolución tras ictus",
+    "source_url": "https://manual.jointcommission.org/releases/TJC2026B/DataElem0569.html"
+  },
+  {
+    "id": "glasgow-coma",
+    "name": "Glasgow Coma Scale",
+    "group": "Neurología/Trauma",
+    "measures": "Nivel de consciencia E/V/M",
+    "use": "TCE, coma, intoxicación y deterioro neurológico",
+    "source_url": "https://www.glasgowcomascale.org/"
+  },
+  {
+    "id": "pediatric-gcs",
+    "name": "Pediatric Glasgow Coma Scale",
+    "group": "Pediatría/Neurología",
+    "measures": "Nivel de consciencia adaptado a edad",
+    "use": "TCE/coma pediátrico",
+    "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Altered_conscious_state/"
+  },
+  {
+    "id": "four-score",
+    "name": "FOUR Score",
+    "group": "Neurología/UCI",
+    "measures": "Consciencia, tronco, respiración y motricidad",
+    "use": "Coma/UCI, especialmente intubados",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/16178024/"
+  },
+  {
+    "id": "avpu",
+    "name": "AVPU",
+    "group": "Transversal",
+    "measures": "Respuesta global a estímulos",
+    "use": "Valoración rápida de consciencia",
+    "source_url": "https://hlh.who.int/docs/librariesprovider4/clinical-care/who-icrc-basic-emergency-care.pdf"
+  },
+  {
+    "id": "ich-score",
+    "name": "ICH Score",
+    "group": "Neurología",
+    "measures": "Gravedad/pronóstico de hemorragia intracerebral",
+    "use": "Estratificación inicial de HIC espontánea",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/11283388/"
+  },
+  {
+    "id": "modified-fisher",
+    "name": "Modified Fisher Scale",
+    "group": "Neurología",
+    "measures": "Carga de sangre subaracnoidea/intraventricular en TC",
+    "use": "Riesgo de vasoespasmo tras HSA",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/16823296/"
+  },
+  {
+    "id": "hunt-hess",
+    "name": "Hunt-Hess",
+    "group": "Neurología",
+    "measures": "Gravedad clínica de HSA",
+    "use": "Clasificación clínica de HSA aneurismática",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6404699/"
+  },
+  {
+    "id": "wfns-sah",
+    "name": "WFNS SAH Grade",
+    "group": "Neurología",
+    "measures": "Gravedad clínica de HSA con GCS/déficit",
+    "use": "Pronóstico/estratificación HSA",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4794735/"
+  },
+  {
+    "id": "stess",
+    "name": "STESS",
+    "group": "Neurología",
+    "measures": "Severidad/pronóstico de estatus epiléptico",
+    "use": "Estratificación en estatus epiléptico",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10839336/"
+  },
+  {
+    "id": "bacterial-meningitis-score",
+    "name": "Bacterial Meningitis Score",
+    "group": "Neurología/Pediatría",
+    "measures": "Riesgo de meningitis bacteriana en niños con pleocitosis LCR",
+    "use": "Apoyo a estratificación pediátrica seleccionada",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4543184/"
+  },
+  {
+    "id": "cincinnati-stroke",
+    "name": "Cincinnati Prehospital Stroke Scale",
+    "group": "Neurología",
+    "measures": "Signos prehospitalarios de ictus",
+    "use": "Cribado rápido prehospitalario",
+    "source_url": "https://www.stroke.org/en/professionals/stroke-resource-library/pre-hospitalems"
+  },
+  {
+    "id": "race-stroke",
+    "name": "RACE",
+    "group": "Neurología",
+    "measures": "Probabilidad de oclusión de gran vaso/severidad",
+    "use": "Triaje prehospitalario de ictus",
+    "source_url": "https://racescale.org/how-to-use/table/"
+  },
+  {
+    "id": "fast-ed",
+    "name": "FAST-ED",
+    "group": "Neurología",
+    "measures": "Probabilidad de oclusión de gran vaso",
+    "use": "Triaje de ictus para trombectomía",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4961538/"
+  },
+  {
+    "id": "heart",
+    "name": "HEART Score",
+    "group": "Cardiología",
+    "measures": "Riesgo de MACE en dolor torácico",
+    "use": "Estratificación de dolor torácico sospechoso de SCA",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6005932/"
+  },
+  {
+    "id": "grace-2",
+    "name": "GRACE 2.0",
+    "group": "Cardiología",
+    "measures": "Riesgo de muerte/eventos en SCA",
+    "use": "Estratificación pronóstica SCA",
+    "source_url": "https://www.gracescore.org/website.html"
+  },
+  {
+    "id": "timi-ua-nstemi",
+    "name": "TIMI UA/NSTEMI",
+    "group": "Cardiología",
+    "measures": "Riesgo isquémico en UA/NSTEMI",
+    "use": "Estratificación SCA sin elevación ST",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/10938172/"
+  },
+  {
+    "id": "edacs",
+    "name": "EDACS",
+    "group": "Cardiología",
+    "measures": "Riesgo de SCA/MACE en dolor torácico",
+    "use": "Rule-out acelerado junto a ECG/troponina",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10691881/"
+  },
+  {
+    "id": "cha2ds2-vasc",
+    "name": "CHA2DS2-VASc",
+    "group": "Cardiología",
+    "measures": "Riesgo tromboembólico en FA",
+    "use": "Apoyo a decisión antitrombótica según guía aplicable",
+    "source_url": "https://www.escardio.org/static-file/Escardio/Guidelines/ehw128_Addenda.pdf"
+  },
+  {
+    "id": "cha2ds2-va",
+    "name": "CHA2DS2-VA",
+    "group": "Cardiología",
+    "measures": "Riesgo tromboembólico en FA sin sexo como factor",
+    "use": "Apoyo a anticoagulación cuando la guía usa esta variante",
+    "source_url": "https://www.escardio.org/static-file/Escardio/Guidelines/Products/Essential%20Messages/2024%20EM/Essential%20Messages_2024_AFib.pdf"
+  },
+  {
+    "id": "has-bled",
+    "name": "HAS-BLED",
+    "group": "Cardiología",
+    "measures": "Factores modificables de sangrado en FA anticoagulada",
+    "use": "Identificar riesgo/áreas corregibles; no negar anticoagulación por sí solo",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/21111555/"
+  },
+  {
+    "id": "orbit-bleeding",
+    "name": "ORBIT Bleeding",
+    "group": "Cardiología",
+    "measures": "Riesgo de sangrado en FA",
+    "use": "Estimación complementaria de riesgo hemorrágico",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4670965/"
+  },
+  {
+    "id": "canadian-syncope",
+    "name": "Canadian Syncope Risk Score",
+    "group": "Cardiología",
+    "measures": "Riesgo de evento adverso tras síncope",
+    "use": "Disposición/estratificación en urgencias",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/27378464/"
+  },
+  {
+    "id": "scai-shock",
+    "name": "SCAI Shock Stage",
+    "group": "Cardiología/UCI",
+    "measures": "Severidad dinámica del shock cardiogénico",
+    "use": "Clasificar y escalar soporte",
+    "source_url": "https://www.jacc.org/doi/10.1016/j.jacc.2022.01.018"
+  },
+  {
+    "id": "killip-kimball",
+    "name": "Killip-Kimball",
+    "group": "Cardiología",
+    "measures": "Gravedad de insuficiencia cardiaca en IAM",
+    "use": "Pronóstico y estratificación en IAM",
+    "source_url": "https://academic.oup.com/eurheartj/article/26/4/384/2888056"
+  },
+  {
+    "id": "duke-iscvid",
+    "name": "Duke-ISCVID Criteria",
+    "group": "Cardiología/Infecciosas",
+    "measures": "Probabilidad diagnóstica de endocarditis infecciosa",
+    "use": "Clasificar endocarditis definitiva/posible/rechazada",
+    "source_url": "https://academic.oup.com/cid/article/77/4/518/7151107"
+  },
+  {
+    "id": "tisdale-qt",
+    "name": "Tisdale QT Risk Score",
+    "group": "Cardiología",
+    "measures": "Riesgo de prolongación QT en hospitalizados",
+    "use": "Prevención/monitorización de QT prolongado",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11765673/"
+  },
+  {
+    "id": "wells-pe",
+    "name": "Wells PE",
+    "group": "TEV",
+    "measures": "Probabilidad clínica pretest de TEP",
+    "use": "Seleccionar estrategia de dímero D/imagen",
+    "source_url": "https://www.jacc.org/doi/10.1016/j.jacc.2025.11.005"
+  },
+  {
+    "id": "revised-geneva",
+    "name": "Revised Geneva",
+    "group": "TEV",
+    "measures": "Probabilidad clínica pretest de TEP",
+    "use": "Alternativa objetiva a Wells",
+    "source_url": "https://www.jacc.org/doi/10.1016/j.jacc.2025.11.005"
+  },
+  {
+    "id": "perc",
+    "name": "PERC",
+    "group": "TEV",
+    "measures": "Criterios de exclusión en TEP de muy bajo riesgo",
+    "use": "Evitar pruebas adicionales si probabilidad clínica ya es baja y PERC=0",
+    "source_url": "https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001415"
+  },
+  {
+    "id": "years-pe",
+    "name": "YEARS",
+    "group": "TEV",
+    "measures": "Probabilidad de TEP con umbral adaptado de dímero D",
+    "use": "Estrategia diagnóstica TEP",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/28549662/"
+  },
+  {
+    "id": "pesi",
+    "name": "PESI",
+    "group": "TEV",
+    "measures": "Mortalidad/riesgo temprano en TEP confirmado",
+    "use": "Pronóstico y disposición",
+    "source_url": "https://www.jacc.org/doi/10.1016/j.jacc.2025.11.005"
+  },
+  {
+    "id": "spesi",
+    "name": "sPESI",
+    "group": "TEV",
+    "measures": "Riesgo temprano simplificado en TEP",
+    "use": "Apoyo a manejo ambulatorio/ingreso",
+    "source_url": "https://www.jacc.org/doi/10.1016/j.jacc.2025.11.005"
+  },
+  {
+    "id": "hestia",
+    "name": "Hestia Criteria",
+    "group": "TEV",
+    "measures": "Elegibilidad clínica para tratamiento ambulatorio de TEP",
+    "use": "Disposición de TEP seleccionado",
+    "source_url": "https://www.jacc.org/doi/10.1016/j.jacc.2025.11.005"
+  },
+  {
+    "id": "bova",
+    "name": "Bova Score",
+    "group": "TEV",
+    "measures": "Riesgo de deterioro en TEP normotenso",
+    "use": "Estratificación intermedia de TEP",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6421363/"
+  },
+  {
+    "id": "wells-dvt",
+    "name": "Wells DVT",
+    "group": "TEV",
+    "measures": "Probabilidad clínica pretest de TVP",
+    "use": "Dímero D/ecografía según probabilidad",
+    "source_url": "https://www.nice.org.uk/guidance/ng158/chapter/Recommendations"
+  },
+  {
+    "id": "isth-dic",
+    "name": "ISTH DIC Score",
+    "group": "Hematología",
+    "measures": "Coagulación intravascular diseminada manifiesta",
+    "use": "Diagnóstico/seguimiento de CID",
+    "source_url": "https://www.isth.org/resource/resmgr/Workshops/Chinthammitr_DIC.pdf"
+  },
+  {
+    "id": "sic",
+    "name": "Sepsis-Induced Coagulopathy",
+    "group": "Hematología/Sepsis",
+    "measures": "Coagulopatía asociada a sepsis",
+    "use": "Identificación precoz de SIC",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11415329/"
+  },
+  {
+    "id": "sofa",
+    "name": "SOFA",
+    "group": "UCI/Sepsis",
+    "measures": "Disfunción de seis sistemas orgánicos",
+    "use": "Seguimiento de disfunción orgánica",
+    "source_url": "https://jamanetwork.com/journals/jama/fullarticle/2492881"
+  },
+  {
+    "id": "sofa-2",
+    "name": "SOFA-2",
+    "group": "UCI/Sepsis",
+    "measures": "Disfunción contemporánea de seis sistemas orgánicos",
+    "use": "Descripción secuencial de disfunción orgánica en adultos críticos con umbrales y soportes contemporáneos",
+    "source_url": "https://jamanetwork.com/journals/jama/fullarticle/2840822"
+  },
+  {
+    "id": "qsofa",
+    "name": "qSOFA",
+    "group": "UCI/Sepsis",
+    "measures": "Señales clínicas asociadas a peor evolución en infección",
+    "use": "Pronóstico rápido; no usar como único cribado de sepsis",
+    "source_url": "https://jamanetwork.com/journals/jama/fullarticle/2492881"
+  },
+  {
+    "id": "news2",
+    "name": "NEWS2",
+    "group": "Transversal",
+    "measures": "Severidad fisiológica/deterioro agudo",
+    "use": "Detección y escalada de deterioro clínico",
+    "source_url": "https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/"
+  },
+  {
+    "id": "mews",
+    "name": "MEWS",
+    "group": "Transversal",
+    "measures": "Deterioro fisiológico",
+    "use": "Detección temprana de deterioro",
+    "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK543670/table/ch10.Tab1/"
+  },
+  {
+    "id": "sirs",
+    "name": "SIRS",
+    "group": "Transversal",
+    "measures": "Respuesta inflamatoria sistémica",
+    "use": "Contexto fisiológico/investigación; no definición moderna aislada de sepsis",
+    "source_url": "https://www.clevelandclinicmeded.com/medicalpubs/pharmacy/janfeb2002/table1.htm"
+  },
+  {
+    "id": "apache2",
+    "name": "APACHE II",
+    "group": "UCI",
+    "measures": "Gravedad de enfermedad crítica",
+    "use": "Pronóstico poblacional/UCI",
+    "source_url": "https://www.msdmanuals.com/professional/multimedia/table/acute-physiologic-assessment-and-chronic-health-evaluation-apache-ii-scoring-system"
+  },
+  {
+    "id": "saps3",
+    "name": "SAPS 3",
+    "group": "UCI",
+    "measures": "Gravedad y riesgo de mortalidad UCI",
+    "use": "Benchmark/pronóstico poblacional",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/16450055/"
+  },
+  {
+    "id": "shock-index",
+    "name": "Shock Index",
+    "group": "Transversal",
+    "measures": "Relación FC/TAS",
+    "use": "Detección rápida de compromiso hemodinámico",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6698590/"
+  },
+  {
+    "id": "modified-shock-index",
+    "name": "Modified Shock Index",
+    "group": "Transversal",
+    "measures": "Relación FC/PAM",
+    "use": "Valoración hemodinámica complementaria",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6698590/"
+  },
+  {
+    "id": "age-shock-index",
+    "name": "Age Shock Index",
+    "group": "Geriatría/Trauma",
+    "measures": "Shock index ajustado por edad",
+    "use": "Riesgo en trauma/ancianos",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6698590/"
+  },
+  {
+    "id": "curb65",
+    "name": "CURB-65",
+    "group": "Respiratorio",
+    "measures": "Severidad de neumonía adquirida en comunidad",
+    "use": "Apoyo a disposición y riesgo",
+    "source_url": "https://thorax.bmj.com/content/58/5/377"
+  },
+  {
+    "id": "crb65",
+    "name": "CRB-65",
+    "group": "Respiratorio",
+    "measures": "Severidad de neumonía sin urea",
+    "use": "Entornos sin laboratorio",
+    "source_url": "https://thorax.bmj.com/content/58/5/377"
+  },
+  {
+    "id": "psi-port",
+    "name": "PSI/PORT",
+    "group": "Respiratorio",
+    "measures": "Riesgo de mortalidad en neumonía",
+    "use": "Estratificación/disposición",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7135093/"
+  },
+  {
+    "id": "smart-cop",
+    "name": "SMART-COP",
+    "group": "Respiratorio",
+    "measures": "Riesgo de soporte respiratorio/vasopresor en NAC",
+    "use": "Identificar NAC grave",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7147127/"
+  },
+  {
+    "id": "decaf",
+    "name": "DECAF",
+    "group": "Respiratorio",
+    "measures": "Riesgo en exacerbación de EPOC hospitalizada",
+    "use": "Pronóstico/disposición",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/22895999/"
+  },
+  {
+    "id": "mmrc",
+    "name": "mMRC Dyspnea",
+    "group": "Respiratorio",
+    "measures": "Limitación funcional por disnea",
+    "use": "Gravedad basal respiratoria",
+    "source_url": "https://goldcopd.org/"
+  },
+  {
+    "id": "rox-index",
+    "name": "ROX Index",
+    "group": "Respiratorio",
+    "measures": "Oxigenación/trabajo respiratorio durante HFNO",
+    "use": "Predecir éxito/fracaso de HFNO",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/30576221/"
+  },
+  {
+    "id": "hacor",
+    "name": "HACOR",
+    "group": "Respiratorio",
+    "measures": "Riesgo de fracaso de NIV",
+    "use": "Reevaluación temprana de NIV",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9225644/"
+  },
+  {
+    "id": "berlin-ards",
+    "name": "Berlin ARDS Classification",
+    "group": "Respiratorio/UCI",
+    "measures": "Severidad de ARDS por oxigenación/PEEP y contexto",
+    "use": "Clasificar ARDS",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/22797452/"
+  },
+  {
+    "id": "rts",
+    "name": "Revised Trauma Score",
+    "group": "Trauma",
+    "measures": "Gravedad fisiológica del trauma",
+    "use": "Triaje/pronóstico",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5496419/"
+  },
+  {
+    "id": "iss",
+    "name": "Injury Severity Score",
+    "group": "Trauma",
+    "measures": "Gravedad anatómica del trauma",
+    "use": "Pronóstico/registro",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2568949/"
+  },
+  {
+    "id": "niss",
+    "name": "New Injury Severity Score",
+    "group": "Trauma",
+    "measures": "Gravedad anatómica usando 3 lesiones más severas",
+    "use": "Pronóstico trauma",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8858478/"
+  },
+  {
+    "id": "triss",
+    "name": "TRISS",
+    "group": "Trauma",
+    "measures": "Supervivencia estimada tras trauma",
+    "use": "Benchmark/pronóstico",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/3106646/"
+  },
+  {
+    "id": "abc-massive-transfusion",
+    "name": "ABC Massive Transfusion Score",
+    "group": "Trauma",
+    "measures": "Riesgo de transfusión masiva",
+    "use": "Activación precoz de protocolo hemorrágico",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/19204506/"
+  },
+  {
+    "id": "canadian-ct-head",
+    "name": "Canadian CT Head Rule",
+    "group": "Trauma",
+    "measures": "Necesidad de TC en TCE menor adulto seleccionado",
+    "use": "Decisión de imagen",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/11356436/"
+  },
+  {
+    "id": "nexus-head-ct",
+    "name": "NEXUS Head CT",
+    "group": "Trauma",
+    "measures": "Riesgo de lesión intracraneal que requiere TC",
+    "use": "Decisión de imagen",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5507397/"
+  },
+  {
+    "id": "canadian-cspine",
+    "name": "Canadian C-Spine Rule",
+    "group": "Trauma",
+    "measures": "Necesidad de imagen cervical",
+    "use": "Despistaje de lesión cervical en trauma alerta/estable",
+    "source_url": "https://jamanetwork.com/journals/jama/fullarticle/194296"
+  },
+  {
+    "id": "nexus-cspine",
+    "name": "NEXUS C-Spine",
+    "group": "Trauma",
+    "measures": "Bajo riesgo de lesión cervical",
+    "use": "Evitar imagen cervical en pacientes seleccionados",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5994619/"
+  },
+  {
+    "id": "glasgow-blatchford",
+    "name": "Glasgow-Blatchford Score",
+    "group": "Digestivo",
+    "measures": "Necesidad de intervención/riesgo en HDA",
+    "use": "Triaje y posible alta de muy bajo riesgo",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/11073021/"
+  },
+  {
+    "id": "rockall",
+    "name": "Rockall Score",
+    "group": "Digestivo",
+    "measures": "Riesgo de resangrado/mortalidad HDA",
+    "use": "Pronóstico pre/post endoscopia",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2660506/"
+  },
+  {
+    "id": "aims65",
+    "name": "AIMS65",
+    "group": "Digestivo",
+    "measures": "Mortalidad/riesgo en HDA",
+    "use": "Estratificación temprana",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/21907980/"
+  },
+  {
+    "id": "oakland",
+    "name": "Oakland Score",
+    "group": "Digestivo",
+    "measures": "Bajo riesgo en hemorragia digestiva baja",
+    "use": "Identificar candidatos a manejo ambulatorio seleccionado",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7341175/"
+  },
+  {
+    "id": "bisap",
+    "name": "BISAP",
+    "group": "Digestivo",
+    "measures": "Severidad/mortalidad temprana en pancreatitis",
+    "use": "Estratificación primeras 24 h",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/18519429/"
+  },
+  {
+    "id": "ranson",
+    "name": "Ranson",
+    "group": "Digestivo",
+    "measures": "Severidad de pancreatitis",
+    "use": "Pronóstico histórico/seleccionado",
+    "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK482345/"
+  },
+  {
+    "id": "alvarado",
+    "name": "Alvarado",
+    "group": "Cirugía",
+    "measures": "Probabilidad de apendicitis",
+    "use": "Apoyo diagnóstico",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/3963537/"
+  },
+  {
+    "id": "air-appendicitis",
+    "name": "AIR Score",
+    "group": "Cirugía",
+    "measures": "Probabilidad/severidad de apendicitis",
+    "use": "Estratificación diagnóstica",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8154764/"
+  },
+  {
+    "id": "tokyo-biliary",
+    "name": "Tokyo Guidelines Severity",
+    "group": "Cirugía",
+    "measures": "Gravedad de colecistitis/colangitis",
+    "use": "Decisiones de soporte y drenaje",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3429782/"
+  },
+  {
+    "id": "child-pugh",
+    "name": "Child-Pugh",
+    "group": "Hepatología",
+    "measures": "Severidad de cirrosis",
+    "use": "Pronóstico y decisiones terapéuticas",
+    "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK598240/table/table4/"
+  },
+  {
+    "id": "meld-na",
+    "name": "MELD-Na",
+    "group": "Hepatología",
+    "measures": "Riesgo de mortalidad en hepatopatía avanzada",
+    "use": "Priorización/pronóstico",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6448637/"
+  },
+  {
+    "id": "meld-3",
+    "name": "MELD 3.0",
+    "group": "Hepatología",
+    "measures": "Riesgo de mortalidad en enfermedad hepática avanzada",
+    "use": "Asignación/pronóstico contemporáneo",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8608337/"
+  },
+  {
+    "id": "maddrey",
+    "name": "Maddrey Discriminant Function",
+    "group": "Hepatología",
+    "measures": "Severidad de hepatitis alcohólica",
+    "use": "Apoyo a tratamiento/pronóstico",
+    "source_url": "https://www.aasld.org/liver-fellow-network/core-series/why-series/why-do-we-use-steroids-maddreys-discriminant-function"
+  },
+  {
+    "id": "lille",
+    "name": "Lille Score",
+    "group": "Hepatología",
+    "measures": "Respuesta a corticoides en hepatitis alcohólica",
+    "use": "Reevaluación terapéutica",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6448617/"
+  },
+  {
+    "id": "kings-college",
+    "name": "King's College Criteria",
+    "group": "Hepatología",
+    "measures": "Mal pronóstico en fallo hepático agudo",
+    "use": "Derivación/trasplante urgente",
+    "source_url": "https://easl.eu/wp-content/uploads/2018/10/LiverFailure-English-report.pdf"
+  },
+  {
+    "id": "kdigo-aki",
+    "name": "KDIGO AKI Classification",
+    "group": "Renal",
+    "measures": "Estadio de lesión renal aguda",
+    "use": "Diagnóstico/seguimiento de AKI",
+    "source_url": "https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2012-AKI-Guideline-English.pdf"
+  },
+  {
+    "id": "mcmahon-rhabdo",
+    "name": "McMahon Score",
+    "group": "Renal",
+    "measures": "Riesgo de IRA grave/RRT/muerte en rabdomiólisis",
+    "use": "Estratificación temprana",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/"
+  },
+  {
+    "id": "rumack-matthew",
+    "name": "Rumack-Matthew Nomogram",
+    "group": "Toxicología",
+    "measures": "Riesgo de hepatotoxicidad tras ingesta aguda única de paracetamol",
+    "use": "Decidir NAC cuando tiempo y nivel son válidos",
+    "source_url": "https://www.merckmanuals.com/professional/injuries-poisoning/poisoning/acetaminophen-poisoning"
+  },
+  {
+    "id": "poisoning-severity",
+    "name": "Poisoning Severity Score",
+    "group": "Toxicología",
+    "measures": "Gravedad clínica global de intoxicación",
+    "use": "Clasificación/registro",
+    "source_url": "https://www.who.int/publications/m/item/poisoning-severity-score"
+  },
+  {
+    "id": "hunter-serotonin",
+    "name": "Hunter Serotonin Toxicity Criteria",
+    "group": "Toxicología",
+    "measures": "Síndrome serotoninérgico",
+    "use": "Diagnóstico clínico en exposición serotoninérgica",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/12925718/"
+  },
+  {
+    "id": "ciwa-ar",
+    "name": "CIWA-Ar",
+    "group": "Toxicología",
+    "measures": "Severidad de abstinencia alcohólica",
+    "use": "Guiar tratamiento en pacientes apropiados",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/2597811/"
+  },
+  {
+    "id": "pawss",
+    "name": "PAWSS",
+    "group": "Toxicología",
+    "measures": "Riesgo de abstinencia alcohólica complicada",
+    "use": "Prevención/estratificación",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6905615/"
+  },
+  {
+    "id": "cows",
+    "name": "COWS",
+    "group": "Toxicología",
+    "measures": "Severidad de abstinencia opioide",
+    "use": "Guiar tratamiento y seguimiento",
+    "source_url": "https://nida.nih.gov/sites/default/files/ClinicalOpiateWithdrawalScale.pdf"
+  },
+  {
+    "id": "cssrs",
+    "name": "C-SSRS",
+    "group": "Psiquiatría",
+    "measures": "Ideación y conducta suicida",
+    "use": "Evaluación estructurada de riesgo suicida",
+    "source_url": "https://cssrs.columbia.edu/documents/screening/"
+  },
+  {
+    "id": "phq9",
+    "name": "PHQ-9",
+    "group": "Psiquiatría",
+    "measures": "Síntomas depresivos",
+    "use": "Cribado/severidad, no diagnóstico aislado",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/11556941/"
+  },
+  {
+    "id": "gad7",
+    "name": "GAD-7",
+    "group": "Psiquiatría",
+    "measures": "Síntomas de ansiedad",
+    "use": "Cribado/severidad",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/16717171/"
+  },
+  {
+    "id": "four-at",
+    "name": "4AT",
+    "group": "Geriatría",
+    "measures": "Delirium/deterioro cognitivo agudo",
+    "use": "Cribado rápido de delirium",
+    "source_url": "https://www.the4at.com/userguide"
+  },
+  {
+    "id": "cam",
+    "name": "CAM",
+    "group": "Geriatría",
+    "measures": "Características diagnósticas de delirium",
+    "use": "Identificación de delirium",
+    "source_url": "https://www.icudelirium.org/medical-professionals/downloads/resources-by-category"
+  },
+  {
+    "id": "cam-icu",
+    "name": "CAM-ICU",
+    "group": "UCI",
+    "measures": "Delirium en paciente crítico",
+    "use": "Evaluación de delirium UCI",
+    "source_url": "https://www.icudelirium.org/medical-professionals/downloads/resources-by-category"
+  },
+  {
+    "id": "rass",
+    "name": "RASS",
+    "group": "UCI",
+    "measures": "Nivel de sedación/agitación",
+    "use": "Objetivo y monitorización de sedación",
+    "source_url": "https://www.icudelirium.org/medical-professionals/downloads/resources-by-category"
+  },
+  {
+    "id": "cpot",
+    "name": "CPOT",
+    "group": "UCI",
+    "measures": "Dolor en pacientes críticos no comunicativos",
+    "use": "Monitorizar analgesia",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9222682/"
+  },
+  {
+    "id": "bps",
+    "name": "Behavioral Pain Scale",
+    "group": "UCI",
+    "measures": "Dolor conductual en ventilados",
+    "use": "Monitorizar analgesia",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2391268/"
+  },
+  {
+    "id": "mascc",
+    "name": "MASCC Risk Index",
+    "group": "Oncohematología",
+    "measures": "Riesgo de complicaciones en neutropenia febril",
+    "use": "Seleccionar bajo riesgo en adultos",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4500479/"
+  },
+  {
+    "id": "cisne",
+    "name": "CISNE",
+    "group": "Oncohematología",
+    "measures": "Riesgo de complicaciones en neutropenia febril aparentemente estable",
+    "use": "Apoyo a disposición",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6404710/"
+  },
+  {
+    "id": "lrinec",
+    "name": "LRINEC",
+    "group": "Infecciosas",
+    "measures": "Patrón analítico asociado a infección necrotizante",
+    "use": "Apoyo contextual; no descarta fascitis necrotizante",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5449710/"
+  },
+  {
+    "id": "bishop",
+    "name": "Bishop Score",
+    "group": "Obstetricia",
+    "measures": "Madurez cervical",
+    "use": "Predecir probabilidad de inducción/parto vaginal",
+    "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK615337/table/ch10.tab8/"
+  },
+  {
+    "id": "meows",
+    "name": "MEOWS",
+    "group": "Obstetricia",
+    "measures": "Deterioro fisiológico obstétrico",
+    "use": "Detección precoz de deterioro materno",
+    "source_url": "https://www.nnuh.nhs.uk/publication/download/modified-early-obstetric-warning-score-meows-mid33-ao13-v7/"
+  },
+  {
+    "id": "obstetric-shock-index",
+    "name": "Obstetric Shock Index",
+    "group": "Obstetricia",
+    "measures": "FC/TAS durante embarazo/postparto",
+    "use": "Detectar compromiso hemodinámico obstétrico",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/31345740/"
+  },
+  {
+    "id": "puqe",
+    "name": "PUQE",
+    "group": "Obstetricia",
+    "measures": "Severidad de náuseas/vómitos del embarazo",
+    "use": "Cuantificar hiperémesis",
+    "source_url": "https://www.rcog.org.uk/media/5quba1n4/nvpandhyperemesisvpeer_review.pdf"
+  },
+  {
+    "id": "fullpiers",
+    "name": "fullPIERS",
+    "group": "Obstetricia",
+    "measures": "Riesgo materno adverso en preeclampsia",
+    "use": "Estratificación especializada",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7643272/"
+  },
+  {
+    "id": "rule-of-nines",
+    "name": "Rule of Nines",
+    "group": "Quemados",
+    "measures": "Porcentaje de superficie corporal quemada adulto",
+    "use": "Estimación rápida TBSA",
+    "source_url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK609553/"
+  },
+  {
+    "id": "lund-browder",
+    "name": "Lund-Browder",
+    "group": "Quemados/Pediatría",
+    "measures": "Porcentaje de superficie corporal quemada ajustada a edad",
+    "use": "Estimación TBSA más precisa",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8690712/"
+  },
+  {
+    "id": "revised-baux",
+    "name": "Revised Baux",
+    "group": "Quemados",
+    "measures": "Riesgo/mortalidad en grandes quemados",
+    "use": "Pronóstico poblacional",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/20038856/"
+  },
+  {
+    "id": "pews",
+    "name": "PEWS",
+    "group": "Pediatría",
+    "measures": "Deterioro fisiológico pediátrico",
+    "use": "Detección precoz y escalada",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3387627/"
+  },
+  {
+    "id": "phoenix-sepsis",
+    "name": "Phoenix Sepsis Score",
+    "group": "Pediatría/Sepsis",
+    "measures": "Disfunción respiratoria, cardiovascular, coagulación y neurológica",
+    "use": "Definición contemporánea de sepsis pediátrica con sospecha de infección",
+    "source_url": "https://doi.org/10.1001/jama.2024.0196"
+  },
+  {
+    "id": "psofa",
+    "name": "pSOFA",
+    "group": "Pediatría/UCI",
+    "measures": "Disfunción orgánica pediátrica",
+    "use": "Seguimiento UCI",
+    "source_url": "https://jamanetwork.com/journals/jamapediatrics/fullarticle/2646857"
+  },
+  {
+    "id": "pelod2",
+    "name": "PELOD-2",
+    "group": "Pediatría/UCI",
+    "measures": "Disfunción orgánica/mortalidad pediátrica",
+    "use": "Pronóstico UCI",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11554295/"
+  },
+  {
+    "id": "pediatric-trauma-score",
+    "name": "Pediatric Trauma Score",
+    "group": "Pediatría/Trauma",
+    "measures": "Gravedad de trauma pediátrico",
+    "use": "Triaje/pronóstico",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11065969/"
+  },
+  {
+    "id": "sipa",
+    "name": "SIPA",
+    "group": "Pediatría/Trauma",
+    "measures": "Shock index ajustado a edad",
+    "use": "Detectar shock oculto en trauma pediátrico",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/27814956/"
+  },
+  {
+    "id": "flacc",
+    "name": "FLACC",
+    "group": "Pediatría/Dolor",
+    "measures": "Dolor conductual",
+    "use": "Evaluar dolor en niños/no comunicativos",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9689143/"
+  },
+  {
+    "id": "wong-baker",
+    "name": "Wong-Baker FACES",
+    "group": "Pediatría/Dolor",
+    "measures": "Intensidad de dolor autorreportada",
+    "use": "Cuantificar dolor cuando es apropiado por desarrollo",
+    "source_url": "https://wongbakerfaces.org/"
+  },
+  {
+    "id": "pram",
+    "name": "PRAM",
+    "group": "Pediatría/Respiratorio",
+    "measures": "Severidad de exacerbación asmática pediátrica",
+    "use": "Guiar tratamiento/reevaluación",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/18346499/"
+  },
+  {
+    "id": "westley-croup",
+    "name": "Westley Croup Score",
+    "group": "Pediatría/Respiratorio",
+    "measures": "Severidad de crup",
+    "use": "Estratificación y tratamiento",
+    "source_url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK431070/table/article-20142.table1/"
+  },
+  {
+    "id": "clinical-dehydration",
+    "name": "Clinical Dehydration Scale",
+    "group": "Pediatría",
+    "measures": "Signos clínicos de deshidratación",
+    "use": "Estimar severidad de deshidratación",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/15289767/"
+  },
+  {
+    "id": "pediatric-appendicitis",
+    "name": "Pediatric Appendicitis Score",
+    "group": "Pediatría/Cirugía",
+    "measures": "Probabilidad de apendicitis",
+    "use": "Apoyo diagnóstico",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/12037754/"
+  },
+  {
+    "id": "parc",
+    "name": "pARC",
+    "group": "Pediatría/Cirugía",
+    "measures": "Riesgo individual de apendicitis",
+    "use": "Estratificación diagnóstica",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5869337/"
+  },
+  {
+    "id": "pecarn-head-injury",
+    "name": "PECARN Head Injury",
+    "group": "Pediatría/Trauma",
+    "measures": "Riesgo de TBI clínicamente importante",
+    "use": "Decidir observación frente a TC según edad",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/19758692/"
+  },
+  {
+    "id": "pecarn-febrile-infant",
+    "name": "PECARN Febrile Infant Rule",
+    "group": "Pediatría/Infecciosas",
+    "measures": "Riesgo de infección bacteriana invasiva en lactante febril seleccionado",
+    "use": "Apoyo a estratificación",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/30776077/"
+  },
+  {
+    "id": "step-by-step-infant",
+    "name": "Step-by-Step Febrile Infant",
+    "group": "Pediatría/Infecciosas",
+    "measures": "Riesgo de infección bacteriana grave en lactante febril",
+    "use": "Estratificación clínica",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/27382134/"
+  },
+  {
+    "id": "apgar",
+    "name": "APGAR",
+    "group": "Neonatología",
+    "measures": "Adaptación neonatal inmediata",
+    "use": "Evaluación neonatal seriada; no predice por sí solo desenlace individual",
+    "source_url": "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2015/10/the-apgar-score"
+  },
+  {
+    "id": "clinical-frailty",
+    "name": "Clinical Frailty Scale",
+    "group": "Geriatría",
+    "measures": "Fragilidad basal",
+    "use": "Contextualizar reserva, pronóstico y decisiones",
+    "source_url": "https://www.dal.ca/sites/gmr/our-tools/clinical-frailty-scale.html"
+  },
+  {
+    "id": "charlson",
+    "name": "Charlson Comorbidity Index",
+    "group": "Geriatría",
+    "measures": "Carga de comorbilidad",
+    "use": "Ajuste pronóstico/investigación",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3677715/"
+  },
+  {
+    "id": "barthel",
+    "name": "Barthel Index",
+    "group": "Geriatría/Rehabilitación",
+    "measures": "Dependencia en actividades básicas",
+    "use": "Función basal/seguimiento",
+    "source_url": "https://www.sralab.org/rehabilitation-measures/barthel-index"
+  },
+  {
+    "id": "map",
+    "name": "Mean Arterial Pressure",
+    "group": "Hemodinámica",
+    "measures": "PAM aproximada",
+    "use": "Valorar perfusión",
+    "formula": "(SBP + 2*DBP)/3",
+    "unit": "mmHg",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/17351365/"
+  },
+  {
+    "id": "shock-index-formula",
+    "name": "Shock Index",
+    "group": "Hemodinámica",
+    "measures": "Relación FC/TAS",
+    "use": "Compromiso hemodinámico",
+    "formula": "HR/SBP",
+    "unit": "ratio",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/25215048/"
+  },
+  {
+    "id": "modified-shock-index-formula",
+    "name": "Modified Shock Index",
+    "group": "Hemodinámica",
+    "measures": "Relación FC/PAM",
+    "use": "Compromiso hemodinámico",
+    "formula": "HR/MAP",
+    "unit": "ratio",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/25215048/"
+  },
+  {
+    "id": "anion-gap",
+    "name": "Anion Gap",
+    "group": "Ácido-base",
+    "measures": "Aniones no medidos",
+    "use": "Clasificar acidosis metabólica",
+    "formula": "Na-(Cl+HCO3)",
+    "unit": "mmol/L",
+    "source_url": "https://aspenjournals.onlinelibrary.wiley.com/doi/full/10.1002/ncp.11328"
+  },
+  {
+    "id": "albumin-corrected-anion-gap",
+    "name": "Albumin-corrected Anion Gap",
+    "group": "Ácido-base",
+    "measures": "AG ajustado a albúmina",
+    "use": "Detectar AG elevado con hipoalbuminemia",
+    "formula": "AG+2.5*(4-albumin_g_dL)",
+    "unit": "mmol/L",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/9824071/"
+  },
+  {
+    "id": "delta-ratio",
+    "name": "Delta Ratio",
+    "group": "Ácido-base",
+    "measures": "Relación cambio AG/bicarbonato",
+    "use": "Detectar trastornos metabólicos mixtos",
+    "formula": "(AGcorr-12)/(24-HCO3)",
+    "unit": "ratio",
+    "source_url": "https://aspenjournals.onlinelibrary.wiley.com/doi/full/10.1002/ncp.11328"
+  },
+  {
+    "id": "winter-pco2",
+    "name": "Winter Expected PCO2",
+    "group": "Ácido-base",
+    "measures": "Compensación respiratoria esperada",
+    "use": "Detectar trastorno respiratorio añadido",
+    "formula": "1.5*HCO3+8",
+    "unit": "mmHg",
+    "source_url": "https://aspenjournals.onlinelibrary.wiley.com/doi/full/10.1002/ncp.11328"
+  },
+  {
+    "id": "corrected-sodium-glucose",
+    "name": "Corrected Sodium for Hyperglycemia",
+    "group": "Electrolitos",
+    "measures": "Sodio corregido por hiperglucemia",
+    "use": "Interpretar disnatremia con hiperglucemia",
+    "formula": "Na + factor*((glucose_mg_dL-100)/100)",
+    "unit": "mmol/L",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/10225241/"
+  },
+  {
+    "id": "calculated-osmolality",
+    "name": "Calculated Serum Osmolality",
+    "group": "Electrolitos",
+    "measures": "Osmolalidad sérica calculada",
+    "use": "HHS/toxicología/disnatremias",
+    "formula": "2*Na + glucose_mg_dL/18 + BUN_mg_dL/2.8",
+    "unit": "mOsm/kg",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/38907161/"
+  },
+  {
+    "id": "effective-osmolality",
+    "name": "Effective Osmolality",
+    "group": "Electrolitos",
+    "measures": "Tonicidad efectiva",
+    "use": "HHS/disnatremias",
+    "formula": "2*Na + glucose_mg_dL/18",
+    "unit": "mOsm/kg",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/38907161/"
+  },
+  {
+    "id": "free-water-deficit",
+    "name": "Free Water Deficit",
+    "group": "Electrolitos",
+    "measures": "Déficit estimado de agua libre",
+    "use": "Hipernatremia",
+    "formula": "TBW_L*((Na/140)-1)",
+    "unit": "L",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10175862/"
+  },
+  {
+    "id": "corrected-calcium",
+    "name": "Albumin-corrected Calcium",
+    "group": "Electrolitos",
+    "measures": "Calcio total ajustado por albúmina",
+    "use": "Interpretar calcio total cuando no hay ionizado",
+    "formula": "Ca_mg_dL + 0.8*(4-albumin_g_dL)",
+    "unit": "mg/dL",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11751745/"
+  },
+  {
+    "id": "cockcroft-gault",
+    "name": "Cockcroft-Gault CrCl",
+    "group": "Renal",
+    "measures": "Aclaramiento de creatinina estimado",
+    "use": "Ajuste farmacológico cuando ficha/protocolo usa CrCl",
+    "formula": "((140-age)*weight_kg)/(72*Scr_mg_dL) * sex_factor",
+    "unit": "mL/min",
+    "source_url": "https://www.drugtnt.com/ref/RenalDosing/Cockcroft_1976.pdf"
+  },
+  {
+    "id": "ckd-epi-2021",
+    "name": "CKD-EPI 2021 eGFR",
+    "group": "Renal",
+    "measures": "Filtrado glomerular estimado",
+    "use": "Clasificación renal; no sustituye CrCl cuando fármaco exige CG",
+    "formula": "equation_2021",
+    "unit": "mL/min/1.73m2",
+    "source_url": "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults"
+  },
+  {
+    "id": "bedside-schwartz",
+    "name": "Bedside Schwartz",
+    "group": "Renal/Pediatría",
+    "measures": "eGFR pediátrico",
+    "use": "Estimación renal pediátrica",
+    "formula": "0.413*height_cm/Scr_mg_dL",
+    "unit": "mL/min/1.73m2",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/19158356/"
+  },
+  {
+    "id": "fena",
+    "name": "Fractional Excretion of Sodium",
+    "group": "Renal",
+    "measures": "Fracción de sodio excretada",
+    "use": "Contexto de AKI; interpretar con diuréticos/CKD",
+    "formula": "100*(UNa*PCr)/(PNa*UCr)",
+    "unit": "%",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/947239/"
+  },
+  {
+    "id": "feurea",
+    "name": "Fractional Excretion of Urea",
+    "group": "Renal",
+    "measures": "Fracción de urea excretada",
+    "use": "Contexto de AKI, especialmente si diuréticos",
+    "formula": "100*(UUrea*PCr)/(PUrea*UCr)",
+    "unit": "%",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/12427149/"
+  },
+  {
+    "id": "pao2-fio2",
+    "name": "PaO2/FiO2 ratio",
+    "group": "Respiratorio",
+    "measures": "Eficiencia de oxigenación",
+    "use": "ARDS/insuficiencia respiratoria",
+    "formula": "PaO2_mmHg/FiO2_fraction",
+    "unit": "mmHg",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/17573487/"
+  },
+  {
+    "id": "spo2-fio2",
+    "name": "SpO2/FiO2 ratio",
+    "group": "Respiratorio",
+    "measures": "Oxigenación no invasiva aproximada",
+    "use": "Seguimiento cuando no hay PaO2",
+    "formula": "SpO2_percent/FiO2_fraction",
+    "unit": "ratio",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/17573487/"
+  },
+  {
+    "id": "rox",
+    "name": "ROX Index",
+    "group": "Respiratorio",
+    "measures": "Oxigenación ajustada a FR",
+    "use": "Reevaluar HFNO",
+    "formula": "(SpO2_percent/FiO2_fraction)/RR",
+    "unit": "ratio",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/30576221/"
+  },
+  {
+    "id": "aa-gradient",
+    "name": "A-a Oxygen Gradient",
+    "group": "Respiratorio",
+    "measures": "Gradiente alveolo-arterial de O2",
+    "use": "Caracterizar hipoxemia",
+    "formula": "PAO2-PaO2",
+    "unit": "mmHg",
+    "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK482268/"
+  },
+  {
+    "id": "alveolar-o2",
+    "name": "Alveolar Gas Equation PAO2",
+    "group": "Respiratorio",
+    "measures": "Presión alveolar de O2",
+    "use": "Calcular gradiente A-a",
+    "formula": "FiO2*(Patm-PH2O)-PaCO2/RQ",
+    "unit": "mmHg",
+    "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK482268/"
+  },
+  {
+    "id": "static-compliance",
+    "name": "Static Respiratory Compliance",
+    "group": "Ventilación",
+    "measures": "Distensibilidad estática",
+    "use": "Ventilación mecánica",
+    "formula": "VT_mL/(Pplat-PEEP)",
+    "unit": "mL/cmH2O",
+    "source_url": "https://jts.health.mil/assets/docs/cpgs/Mechnical_Ventilation_Basics_09_Apr_2025_ID92_v1.1.pdf"
+  },
+  {
+    "id": "driving-pressure",
+    "name": "Driving Pressure",
+    "group": "Ventilación",
+    "measures": "Presión de distensión",
+    "use": "Ventilación protectora",
+    "formula": "Pplat-PEEP",
+    "unit": "cmH2O",
+    "source_url": "https://jts.health.mil/assets/docs/cpgs/Mechnical_Ventilation_Basics_09_Apr_2025_ID92_v1.1.pdf"
+  },
+  {
+    "id": "minute-ventilation",
+    "name": "Minute Ventilation",
+    "group": "Ventilación",
+    "measures": "Ventilación minuto",
+    "use": "Ajuste ventilatorio",
+    "formula": "VT_L*RR",
+    "unit": "L/min",
+    "source_url": "https://jts.health.mil/assets/docs/cpgs/Mechnical_Ventilation_Basics_09_Apr_2025_ID92_v1.1.pdf"
+  },
+  {
+    "id": "ibw-devine",
+    "name": "Ideal Body Weight (Devine)",
+    "group": "Antropometría",
+    "measures": "Peso ideal",
+    "use": "Dosis/ventilación cuando corresponde",
+    "formula": "sex_specific",
+    "unit": "kg",
+    "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf16/P160013c.pdf"
+  },
+  {
+    "id": "bsa-mosteller",
+    "name": "Body Surface Area Mosteller",
+    "group": "Antropometría",
+    "measures": "Superficie corporal",
+    "use": "Dosis/oncología/hemodinámica",
+    "formula": "sqrt(height_cm*weight_kg/3600)",
+    "unit": "m2",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/3657876/"
+  },
+  {
+    "id": "bmi",
+    "name": "Body Mass Index",
+    "group": "Antropometría",
+    "measures": "Relación peso/talla",
+    "use": "Clasificación antropométrica",
+    "formula": "weight_kg/(height_m^2)",
+    "unit": "kg/m2",
+    "source_url": "https://cdn.who.int/media/docs/default-source/cardiovascular-diseases/booklet-know-your-cardiovascular-disease-risk-take-action.pdf"
+  },
+  {
+    "id": "holliday-segar",
+    "name": "Holliday-Segar Maintenance",
+    "group": "Pediatría/Fluidos",
+    "measures": "Mantenimiento hídrico pediátrico",
+    "use": "Calcular volumen diario",
+    "formula": "weight_bands",
+    "unit": "mL/day",
+    "source_url": "https://doi.org/10.1542/peds.19.5.823"
+  },
+  {
+    "id": "four-two-one",
+    "name": "4-2-1 Maintenance Rate",
+    "group": "Pediatría/Fluidos",
+    "measures": "Velocidad de mantenimiento",
+    "use": "Calcular mL/h pediátricos",
+    "formula": "weight_bands",
+    "unit": "mL/h",
+    "source_url": "https://anesthesia.utoronto.ca/sites/default/files/assets/files/anesthesia-medical-students-handbook4rd-edition01sept.pdf"
+  },
+  {
+    "id": "dehydration-deficit",
+    "name": "Dehydration Fluid Deficit",
+    "group": "Pediatría/Fluidos",
+    "measures": "Déficit por porcentaje de deshidratación",
+    "use": "Planificar reposición",
+    "formula": "weight_kg*dehydration_fraction*1000",
+    "unit": "mL",
+    "source_url": "https://www.rch.org.au/uploadedFiles/Main/Content/educationhub/180270-ViCTOR-Fluid-Chart-Paeds-web-WM.pdf"
+  },
+  {
+    "id": "parkland",
+    "name": "Parkland Burn Formula",
+    "group": "Quemados",
+    "measures": "Volumen inicial de reanimación",
+    "use": "Parkland clásico, 4 mL/kg/%SCQ. La guía ABA de 2024 para adultos con quemaduras ≥20% recomienda iniciar a 2 mL/kg/%SCQ. No extrapolar el cálculo histórico a una prescripción.",
+    "formula": "4*weight_kg*TBSA_percent",
+    "unit": "mL/24h",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/38051821/"
+  },
+  {
+    "id": "mgkg-dose",
+    "name": "Weight-based Dose",
+    "group": "Farmacología",
+    "measures": "Dosis desde mg/kg",
+    "use": "Aritmética de dosis validada",
+    "formula": "mg_per_kg*weight_kg",
+    "unit": "mg",
+    "source_url": "https://www.ismp.org/system/files/resources/2020-10/ISMP176C-Smart%20Infusion%20Pumps-100620.pdf"
+  },
+  {
+    "id": "mcgkgmin-to-mlh",
+    "name": "mcg/kg/min to mL/h",
+    "group": "Farmacología",
+    "measures": "Velocidad de bomba",
+    "use": "Convertir dosis prescrita a mL/h",
+    "formula": "dose_mcg_kg_min*weight_kg*60/concentration_mcg_mL",
+    "unit": "mL/h",
+    "source_url": "https://www.sort.nhs.uk/Media/Guidelines/Infusion-calculations.pdf"
+  },
+  {
+    "id": "mgkgh-to-mlh",
+    "name": "mg/kg/h to mL/h",
+    "group": "Farmacología",
+    "measures": "Velocidad de bomba",
+    "use": "Convertir dosis prescrita a mL/h",
+    "formula": "dose_mg_kg_h*weight_kg/concentration_mg_mL",
+    "unit": "mL/h",
+    "source_url": "https://www.ismp.org/system/files/resources/2020-10/ISMP176C-Smart%20Infusion%20Pumps-100620.pdf"
+  },
+  {
+    "id": "unitskgh-to-mlh",
+    "name": "units/kg/h to mL/h",
+    "group": "Farmacología",
+    "measures": "Velocidad de bomba",
+    "use": "Convertir unidades prescritas a mL/h",
+    "formula": "dose_units_kg_h*weight_kg/concentration_units_mL",
+    "unit": "mL/h",
+    "source_url": "https://www.ismp.org/system/files/resources/2020-10/ISMP176C-Smart%20Infusion%20Pumps-100620.pdf"
+  },
+  {
+    "id": "final-concentration",
+    "name": "Final Drug Concentration",
+    "group": "Farmacología",
+    "measures": "Concentración final",
+    "use": "Preparar perfusión de forma reproducible",
+    "formula": "drug_amount/final_volume",
+    "unit": "amount_per_mL",
+    "source_url": "https://www.ismp.org/system/files/resources/2020-10/ISMP176C-Smart%20Infusion%20Pumps-100620.pdf"
+  },
+  {
+    "id": "qtc-bazett",
+    "name": "QTc Bazett",
+    "group": "Cardiología",
+    "measures": "QT corregido por frecuencia",
+    "use": "Evaluar QT; sobrecorrige a frecuencias altas",
+    "formula": "QT_s/sqrt(RR_s)",
+    "unit": "s",
+    "source_url": "https://www.jacc.org/doi/10.1016/j.jacc.2008.12.014"
+  },
+  {
+    "id": "qtc-fridericia",
+    "name": "QTc Fridericia",
+    "group": "Cardiología",
+    "measures": "QT corregido por frecuencia",
+    "use": "Evaluar QT con menor sesgo de frecuencia que Bazett",
+    "formula": "QT_s/(RR_s^(1/3))",
+    "unit": "s",
+    "source_url": "https://www.jacc.org/doi/10.1016/j.jacc.2008.12.014"
+  },
+  {
+    "id": "cao2",
+    "name": "Arterial Oxygen Content",
+    "group": "Hemodinámica",
+    "measures": "Contenido arterial de O2",
+    "use": "Entrega de oxígeno",
+    "formula": "1.34*Hb*SaO2_fraction + 0.0031*PaO2",
+    "unit": "mL O2/dL",
+    "source_url": "https://www.uptodate.com/contents/oxygen-delivery-and-consumption"
+  },
+  {
+    "id": "do2",
+    "name": "Oxygen Delivery",
+    "group": "Hemodinámica",
+    "measures": "Entrega sistémica de O2",
+    "use": "Fisiología de shock",
+    "formula": "CO_L_min*CaO2*10",
+    "unit": "mL O2/min",
+    "source_url": "https://www.glowm.com/resources/glowm/cd/pages/v3/v3c079.html"
+  },
+  {
+    "id": "cardiac-index",
+    "name": "Cardiac Index",
+    "group": "Hemodinámica",
+    "measures": "Gasto cardiaco indexado",
+    "use": "Valorar función circulatoria",
+    "formula": "CO_L_min/BSA_m2",
+    "unit": "L/min/m2",
+    "source_url": "https://www.glowm.com/resources/glowm/cd/pages/v3/v3c079.html"
+  },
+  {
+    "id": "svr",
+    "name": "Systemic Vascular Resistance",
+    "group": "Hemodinámica",
+    "measures": "Resistencia vascular sistémica",
+    "use": "Caracterizar shock",
+    "formula": "80*(MAP-CVP)/CO_L_min",
+    "unit": "dyn*s/cm5",
+    "source_url": "https://www.glowm.com/resources/glowm/cd/pages/v3/v3c079.html"
+  },
+  {
+    "id": "meld-na-formula",
+    "name": "MELD-Na (legacy equation)",
+    "group": "Hepatología",
+    "measures": "Riesgo hepático ajustado por sodio",
+    "use": "Historical/legacy MELD-Na calculation when explicitly requested; current OPTN adult allocation uses MELD 3.0.",
+    "formula": "validated_equation",
+    "unit": "points",
+    "source_url": "https://www.hrsa.gov/sites/default/files/hrsa/optn/optn_policy_notice_07-24-2014.pdf"
+  },
+  {
+    "id": "maddrey-formula",
+    "name": "Maddrey DF",
+    "group": "Hepatología",
+    "measures": "Severidad de hepatitis alcohólica",
+    "use": "Pronóstico/decisión terapéutica",
+    "formula": "4.6*(PT_patient-PT_control)+bilirubin_mg_dL",
+    "unit": "points",
+    "source_url": "https://www.aasld.org/liver-fellow-network/core-series/why-series/why-do-we-use-steroids-maddreys-discriminant-function"
+  }
+]

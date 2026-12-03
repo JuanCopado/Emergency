@@ -1,0 +1,774 @@
+{
+  "BP every 2 minutes until target, then every 5 minutes (US label); adjust in small steps (for example 0.02-0.05 micrograms/kg/min) every 2-5 minutes to an initial MAP 65 mm Hg in septic shock (60-65 mm Hg is suggested at age 65 years or older).": [
+    "Medir la presión arterial cada 2 minutos hasta alcanzar el objetivo y después cada 5 minutos (ficha de EE. UU.). Ajustar en pequeños incrementos, por ejemplo de 0,02–0,05 microgramos/kg/min cada 2–5 minutos. En shock séptico, objetivo inicial de presión arterial media de 65 mmHg. A partir de los 65 años se sugieren 60–65 mmHg.",
+    "Medir a pressão arterial a cada 2 minutos até atingir o alvo e depois a cada 5 minutos (informação dos EUA). Ajustar em pequenos incrementos, por exemplo de 0,02–0,05 microgramas/kg/min a cada 2–5 minutos. No choque séptico, o alvo inicial de pressão arterial média é 65 mmHg. A partir dos 65 anos sugerem-se 60–65 mmHg."
+  ],
+  "Glucose 5%, sodium chloride 0.9% or glucose-saline (UK SmPC); US labelling uses dextrose-containing diluents": [
+    "Glucosa al 5 %, cloruro sódico al 0,9 % o glucosalino según la ficha británica. La ficha estadounidense emplea diluyentes con dextrosa.",
+    "Glucose a 5 %, cloreto de sódio a 0,9 % ou solução glicossalina segundo o RCM britânico. A informação dos EUA utiliza diluentes com dextrose."
+  ],
+  "8 mg norepinephrine base to a final volume of 200 mL = 40 micrograms/mL (the UK SmPC standard concentration is 40 mg/L base).": [
+    "8 mg de noradrenalina base hasta un volumen final de 200 ml = 40 microgramos/ml. La ficha británica establece 40 mg/l de base como concentración estándar.",
+    "8 mg de noradrenalina base até um volume final de 200 ml = 40 microgramas/ml. A concentração padrão do RCM britânico é de 40 mg/l de base."
+  ],
+  "Fluid-restricted alternative 8 mg/100 mL = 80 micrograms/mL.": [
+    "Alternativa con restricción de líquidos, 8 mg/100 ml = 80 microgramos/ml.",
+    "Alternativa com restrição de líquidos, 8 mg/100 ml = 80 microgramas/ml."
+  ],
+  "Titrates by 0.005 units/min every 10-15 minutes (US Vasostrict label).": [
+    "Ajustar en pasos de 0,005 unidades/min cada 10–15 minutos según la ficha estadounidense de Vasostrict.",
+    "Ajustar em incrementos de 0,005 unidades/min a cada 10–15 minutos segundo a informação de Vasostrict nos EUA."
+  ],
+  "Sodium chloride 0.9% or glucose 5%": [
+    "Cloruro sódico al 0,9 % o glucosa al 5 %.",
+    "Cloreto de sódio a 0,9 % ou glucose a 5 %."
+  ],
+  "Preparation (label): 100 units to a final volume of 100 mL = 1 unit/mL (fluid restriction).": [
+    "Según ficha, 100 unidades hasta un volumen final de 100 ml = 1 unidad/ml para restricción de líquidos.",
+    "Segundo a ficha, 100 unidades até ao volume final de 100 ml = 1 unidade/ml para restrição de líquidos."
+  ],
+  "50 units/500 mL = 0.1 unit/mL.": [
+    "50 unidades/500 ml = 0,1 unidad/ml.",
+    "50 unidades/500 ml = 0,1 unidade/ml."
+  ],
+  "Titrated every 10-15 minutes in steps of 0.05-0.2 micrograms/kg/min.": [
+    "Ajustar cada 10–15 minutos en incrementos de 0,05–0,2 microgramos/kg/min.",
+    "Ajustar a cada 10–15 minutos em incrementos de 0,05–0,2 microgramas/kg/min."
+  ],
+  "4 mg to a final volume of 100 mL = 40 micrograms/mL. US label uses glucose 5% and a 1 microgram/mL dilution, so confirm local diluent/concentration.": [
+    "4 mg hasta un volumen final de 100 ml = 40 microgramos/ml. La ficha estadounidense emplea glucosa al 5 % y dilución de 1 microgramo/ml. Confirmar diluyente y concentración locales.",
+    "4 mg até ao volume final de 100 ml = 40 microgramas/ml. A ficha dos EUA utiliza glucose a 5 % e diluição de 1 micrograma/ml. Confirmar diluente e concentração locais."
+  ],
+  "Or 8 mg/200 mL; confirm local diluent/concentration.": [
+    "Otra opción, 8 mg/200 ml. Confirmar diluyente y concentración locales.",
+    "Outra opção, 8 mg/200 ml. Confirmar diluente e concentração locais."
+  ],
+  "Titrate in 5-10 micrograms/kg/min steps to response.": [
+    "Ajustar según respuesta en incrementos de 5–10 microgramos/kg/min.",
+    "Ajustar conforme a resposta em incrementos de 5–10 microgramas/kg/min."
+  ],
+  "Premixed 400 mg/250 mL = 1,600 micrograms/mL (labelled premix; 250 mL is the common standard).": [
+    "Premezcla de 400 mg/250 ml = 1600 microgramos/ml. El volumen estándar habitual es de 250 ml.",
+    "Pré-mistura de 400 mg/250 ml = 1600 microgramas/ml. O volume padrão habitual é de 250 ml."
+  ],
+  "The label does not fix a titration interval, so use small steps (e.g. 2.5 micrograms/kg/min) with perfusion/cardiac-output reassessment per local protocol.": [
+    "La ficha no fija el intervalo de ajuste. Usar incrementos pequeños, por ejemplo de 2,5 microgramos/kg/min, y reevaluar la perfusión y el gasto cardiaco según el protocolo local.",
+    "O RCM não fixa o intervalo de ajuste. Usar pequenos incrementos, por exemplo de 2,5 microgramas/kg/min, e reavaliar a perfusão e o débito cardíaco segundo o protocolo local."
+  ],
+  "250 mg to a final volume of 100 mL = 2,500 micrograms/mL.": [
+    "250 mg hasta un volumen final de 100 ml = 2500 microgramos/ml.",
+    "250 mg até ao volume final de 100 ml = 2500 microgramas/ml."
+  ],
+  "Or 250 mg/200 mL = 1,250 micrograms/mL.": [
+    "Otra opción, 250 mg/200 ml = 1250 microgramos/ml.",
+    "Outra opção, 250 mg/200 ml = 1250 microgramas/ml."
+  ],
+  "Sodium chloride 0.45%/0.9% or glucose 5%": [
+    "Cloruro sódico al 0,45 % o al 0,9 %, o glucosa al 5 %.",
+    "Cloreto de sódio a 0,45 % ou a 0,9 %, ou glucose a 5 %."
+  ],
+  "Preparation (label): 20 mg to a final volume of 100 mL = 200 micrograms/mL.": [
+    "Según ficha, 20 mg hasta un volumen final de 100 ml = 200 microgramos/ml.",
+    "Segundo o RCM, 20 mg até ao volume final de 100 ml = 200 microgramas/ml."
+  ],
+  "Label: optional loading 50 micrograms/kg over 10 minutes; in shock or hypotension the loading dose is commonly omitted (practice, not label).": [
+    "La ficha contempla una carga opcional de 50 microgramos/kg en 10 minutos. En shock o hipotensión suele omitirse en la práctica, aunque la ficha no lo especifica.",
+    "O RCM prevê uma carga opcional de 50 microgramas/kg em 10 minutos. Em choque ou hipotensão costuma omitir-se na prática, embora o RCM não o especifique."
+  ],
+  "Glucose 5%": [
+    "Glucosa al 5 %.",
+    "Glucose a 5 %."
+  ],
+  "Preparation (SmPC): 12.5 mg (5 mL) in 500 mL glucose 5% = 25 micrograms/mL (500 mL is the labelled volume).": [
+    "Según ficha, 12,5 mg (5 ml) en 500 ml de glucosa al 5 % = 25 microgramos/ml. El volumen indicado es de 500 ml.",
+    "Segundo o RCM, 12,5 mg (5 ml) em 500 ml de glucose a 5 % = 25 microgramas/ml. O volume indicado é de 500 ml."
+  ],
+  "0.05 mg/mL is the alternative (amount and volume not stated in source).": [
+    "Alternativa de 0,05 mg/ml. La fuente no indica cantidad ni volumen.",
+    "Alternativa de 0,05 mg/ml. A fonte não indica quantidade nem volume."
+  ],
+  "EU SmPC (Simdax): loading 6-12 micrograms/kg over 10 minutes (6 micrograms/kg or omit when already on IV inotropes/vasodilators or BP is low, per SmPC caution).": [
+    "Ficha europea de Simdax. Carga de 6–12 microgramos/kg en 10 minutos. Si ya recibe inotrópicos o vasodilatadores IV o tiene presión baja, 6 microgramos/kg u omitir la carga según la advertencia de la ficha.",
+    "RCM europeu de Simdax. Carga de 6–12 microgramas/kg em 10 minutos. Se já recebe inotrópicos ou vasodilatadores IV ou tem pressão baixa, 6 microgramas/kg ou omitir a carga conforme a advertência do RCM."
+  ],
+  "Titrate to effect.": [
+    "Ajustar según el efecto.",
+    "Ajustar conforme o efeito."
+  ],
+  "Preparation (label): 10 mg in 500 mL = 20 micrograms/mL. Diluted solution use within 4 hours at room temperature or 24 hours refrigerated.": [
+    "Según ficha, 10 mg en 500 ml = 20 microgramos/ml. Utilizar la solución diluida antes de 4 horas a temperatura ambiente o de 24 horas refrigerada.",
+    "Segundo o RCM, 10 mg em 500 ml = 20 microgramas/ml. Usar a solução diluída em 4 horas à temperatura ambiente ou 24 horas sob refrigeração."
+  ],
+  "Proportionally 2 mg/100 mL gives the same concentration.": [
+    "La proporción de 2 mg/100 ml da la misma concentración.",
+    "A proporção de 2 mg/100 ml dá a mesma concentração."
+  ],
+  "Titrate every 5 minutes by up to 15 ng/kg/min; down-titrate every 5-15 minutes by up to 15 ng/kg/min.": [
+    "Aumentar cada 5 minutos hasta 15 ng/kg/min por ajuste. Reducir cada 5–15 minutos hasta 15 ng/kg/min por ajuste.",
+    "Aumentar a cada 5 minutos até 15 ng/kg/min por ajuste. Reduzir a cada 5–15 minutos até 15 ng/kg/min por ajuste."
+  ],
+  "Sodium chloride 0.9%": [
+    "Cloruro sódico al 0,9 %.",
+    "Cloreto de sódio a 0,9 %."
+  ],
+  "2.5 mg in 250 mL sodium chloride 0.9% = 10,000 ng/mL.": [
+    "2,5 mg en 250 ml de cloruro sódico al 0,9 % = 10 000 ng/ml.",
+    "2,5 mg em 250 ml de cloreto de sódio a 0,9 % = 10 000 ng/ml."
+  ],
+  "Or 2.5 mg/500 mL = 5,000 ng/mL.": [
+    "Otra opción, 2,5 mg/500 ml = 5000 ng/ml.",
+    "Outra opção, 2,5 mg/500 ml = 5000 ng/ml."
+  ],
+  "Glucose 5% or sodium chloride 0.9% (SmPC)": [
+    "Glucosa al 5 % o cloruro sódico al 0,9 % según ficha.",
+    "Glucose a 5 % ou cloreto de sódio a 0,9 % segundo o RCM."
+  ],
+  "1,000 micrograms (20 mL of 50 micrograms/mL) to a final volume of 100 mL = 10 micrograms/mL.": [
+    "1000 microgramos (20 ml de 50 microgramos/ml) hasta un volumen final de 100 ml = 10 microgramos/ml.",
+    "1000 microgramas (20 ml de 50 microgramas/ml) até ao volume final de 100 ml = 10 microgramas/ml."
+  ],
+  "Adjust by 0.025 micrograms/kg/min at intervals of at least 5 minutes.": [
+    "Ajustar en pasos de 0,025 microgramos/kg/min con intervalos de al menos 5 minutos.",
+    "Ajustar em incrementos de 0,025 microgramas/kg/min com intervalos de pelo menos 5 minutos."
+  ],
+  "5 mg to a final volume of 100 mL = 50 micrograms/mL (SmPC range 20-50 micrograms/mL).": [
+    "5 mg hasta un volumen final de 100 ml = 50 microgramos/ml. Intervalo de la ficha de 20–50 microgramos/ml.",
+    "5 mg até ao volume final de 100 ml = 50 microgramas/ml. Intervalo do RCM de 20–50 microgramas/ml."
+  ],
+  "Morphine 100 mg to 100 mL = 1 mg/mL.": [
+    "Morfina 100 mg hasta 100 ml = 1 mg/ml.",
+    "Morfina 100 mg até 100 ml = 1 mg/ml."
+  ],
+  "Hydromorphone 10 mg to 100 mL = 0.1 mg/mL.": [
+    "Hidromorfona 10 mg hasta 100 ml = 0,1 mg/ml.",
+    "Hidromorfona 10 mg até 100 ml = 0,1 mg/ml."
+  ],
+  "Increase by 5-10 micrograms/kg/min with at least 5 minutes between adjustments.": [
+    "Aumentar en 5–10 microgramos/kg/min con al menos 5 minutos entre ajustes.",
+    "Aumentar em 5–10 microgramas/kg/min com pelo menos 5 minutos entre ajustes."
+  ],
+  "Undiluted": [
+    "Sin diluir.",
+    "Sem diluição."
+  ],
+  "Undiluted 10 mg/mL (1%; 1,000 mg in a 100 mL vial).": [
+    "Sin diluir, 10 mg/ml (1 %, 1000 mg en un vial de 100 ml).",
+    "Sem diluição, 10 mg/ml (1 %, 1000 mg num frasco de 100 ml)."
+  ],
+  "20 mg/mL presentations halve the mL/h (vial size not stated in source).": [
+    "Las presentaciones de 20 mg/ml reducen a la mitad los ml/h. La fuente no especifica el tamaño del vial.",
+    "As apresentações de 20 mg/ml reduzem os ml/h para metade. A fonte não especifica o tamanho do frasco."
+  ],
+  "Adjust stepwise; a new level may take up to 1 hour.": [
+    "Ajustar gradualmente. Puede tardar hasta 1 hora en alcanzar el nuevo nivel.",
+    "Ajustar gradualmente. Pode demorar até 1 hora a atingir o novo nível."
+  ],
+  "400 micrograms (4 mL of 100 micrograms/mL) to a final volume of 100 mL = 4 micrograms/mL.": [
+    "400 microgramos (4 ml de 100 microgramos/ml) hasta un volumen final de 100 ml = 4 microgramos/ml.",
+    "400 microgramas (4 ml de 100 microgramas/ml) até ao volume final de 100 ml = 4 microgramas/ml."
+  ],
+  "SmPC allows 4 or 8 micrograms/mL (amount and volume for 8 micrograms/mL not stated in source).": [
+    "La ficha admite 4 u 8 microgramos/ml. No indica cantidad ni volumen para 8 microgramos/ml.",
+    "O RCM admite 4 ou 8 microgramas/ml. Não indica quantidade nem volume para 8 microgramas/ml."
+  ],
+  "100 mg to a final volume of 100 mL = 1 mg/mL (confirm local standard; SmPC lists compatible diluents).": [
+    "100 mg hasta un volumen final de 100 ml = 1 mg/ml. Confirmar el estándar local y consultar diluyentes compatibles en la ficha.",
+    "100 mg até ao volume final de 100 ml = 1 mg/ml. Confirmar o padrão local e consultar os diluentes compatíveis no RCM."
+  ],
+  "Loading 0.03-0.3 mg/kg in small increments only if hemodynamically appropriate (reduce/omit in hypovolemia, vasoconstriction, hypothermia, older or debilitated patients).": [
+    "Carga de 0,03–0,3 mg/kg en incrementos pequeños solo si la situación hemodinámica lo permite. Reducir u omitir en hipovolemia, vasoconstricción, hipotermia, edad avanzada o debilidad.",
+    "Carga de 0,03–0,3 mg/kg em pequenos incrementos apenas se a situação hemodinâmica permitir. Reduzir ou omitir em hipovolemia, vasoconstrição, hipotermia, idade avançada ou debilidade."
+  ],
+  "100 mg to a final volume of 100 mL = 1 mg/mL.": [
+    "100 mg hasta un volumen final de 100 ml = 1 mg/ml.",
+    "100 mg até ao volume final de 100 ml = 1 mg/ml."
+  ],
+  "0.5 mg/kg IV once, then 1-2 micrograms/kg/min.": [
+    "0,5 mg/kg IV una vez, después 1–2 microgramos/kg/min.",
+    "0,5 mg/kg IV uma vez, depois 1–2 microgramas/kg/min."
+  ],
+  "Confirm the ampoule strength and whether it is expressed as base or salt, diluent, final volume and concentration before every calculation.": [
+    "Antes de calcular, confirmar concentración de la ampolla, expresión como base o sal, diluyente, volumen final y concentración final.",
+    "Antes do cálculo, confirmar a concentração da ampola, expressão em base ou sal, diluente, volume e concentração finais."
+  ],
+  "Rate formula: mL/h = dose (micrograms/kg/min) x weight (kg) x 60 / concentration (micrograms/mL); for fixed doses mL/h = dose per hour / concentration per mL.": [
+    "Ritmo en mL/h = dosis (µg/kg/min) × peso (kg) × 60 / concentración (µg/mL). Para dosis fijas, dividir la dosis horaria por la concentración por mL.",
+    "Ritmo em mL/h = dose (µg/kg/min) × peso (kg) × 60 / concentração (µg/mL). Para doses fixas, dividir a dose horária pela concentração por mL."
+  ],
+  "Use a dedicated lumen/line, a smart pump with the local drug library, arterial pressure monitoring when escalating, and double-check preparation.": [
+    "Usar una luz exclusiva y una bomba inteligente con biblioteca local. Monitorizar la presión arterial al aumentar el soporte y verificar dos veces la preparación.",
+    "Usar uma via exclusiva e bomba inteligente com biblioteca local. Monitorizar a pressão arterial ao aumentar o suporte e fazer dupla verificação da preparação."
+  ],
+  "Worked examples use 70 kg and are arithmetic references, not a patient's prescription. Where a local/pharmacy standard concentration exists, it overrides these examples.": [
+    "Ejemplos aritméticos para 70 kg, sin valor de prescripción. Prevalece la concentración normalizada del centro o de farmacia.",
+    "Exemplos de cálculo para 70 kg, sem valor de prescrição. Prevalece a concentração padronizada do hospital ou da farmácia."
+  ],
+  "Peripheral versus central: SSC 2026 suggests starting vasopressors peripherally to restore MAP rather than delaying for central access (conditional, very low certainty); SSC 2021 qualified this as a short period through a well-functioning vein at or proximal to the antecubital fossa. Some product labels (for example the UK noradrenaline SmPC) state central venous access, and US labels say to infuse into a large vein. Therefore: peripheral start is acceptable only in a large proximal vein, with site checks at least hourly per local policy and a plan for central access if requirements persist or rise; angiotensin II labelling recommends a central line.": [
+    "Para recuperar la PAM sin esperar un acceso central, SSC 2026 sugiere iniciar vasopresores por vía periférica (condicional, certeza muy baja). SSC 2021 limita esta opción a un periodo breve en una vena funcional de la fosa antecubital o más proximal. Algunas fichas británicas de noradrenalina indican vía central y las estadounidenses, vena grande. Si se inicia por vía periférica, usar solo una vena proximal de gran calibre, revisar el punto al menos cada hora según protocolo y prever acceso central si persiste o aumenta la necesidad. Para angiotensina II se recomienda vía central.",
+    "Para recuperar a PAM sem aguardar acesso central, a SSC 2026 sugere iniciar vasopressores por via periférica (condicional, certeza muito baixa). A SSC 2021 limita esta opção a um período curto numa veia funcional na fossa antecubital ou mais proximal. Alguns RCM britânicos de noradrenalina indicam via central e as fichas dos EUA, veia de grande calibre. Se iniciar por via periférica, usar apenas uma veia proximal de grande calibre, vigiar o local pelo menos de hora a hora segundo o protocolo e prever acesso central se a necessidade persistir ou aumentar. Para angiotensina II recomenda-se via central."
+  ],
+  "Extravasation of a catecholamine vasopressor: stop the infusion at that site, restart via another line without interrupting support, and per US norepinephrine/dopamine labelling infiltrate phentolamine 5-10 mg in 10-15 mL sodium chloride 0.9% as soon as possible (most effective within 12 hours). Mark the area, escalate to plastic surgery/local extravasation protocol, and document.": [
+    "Extravasación de catecolaminas vasopresoras. Detener la perfusión en ese punto y cambiar de vía sin interrumpir el soporte. Las fichas estadounidenses de noradrenalina y dopamina indican infiltrar cuanto antes 5–10 mg de fentolamina en 10–15 mL de NaCl al 0,9 % (mayor eficacia en las primeras 12 h). Delimitar la zona, activar el protocolo local o avisar a cirugía plástica y documentar.",
+    "Extravasamento de catecolaminas vasopressoras. Parar a perfusão nesse local e mudar de via sem interromper o suporte. As fichas dos EUA de noradrenalina e dopamina indicam infiltrar logo que possível 5–10 mg de fentolamina em 10–15 mL de NaCl a 0,9 % (maior eficácia nas primeiras 12 h). Delimitar a área, ativar o protocolo local ou contactar cirurgia plástica e documentar."
+  ],
+  "Monitoring for all agents: continuous ECG, arterial pressure when escalating or on more than one agent, SpO2, mental status, capillary refill/skin mottling, urine output, lactate trend, glucose and potassium, limb/digital/mesenteric ischemia, and echocardiographic phenotype when the response is inadequate. Reassess every 5-15 minutes during titration.": [
+    "Vigilar ECG continuo, presión arterial al aumentar el soporte o combinar agentes, SpO₂, consciencia, relleno capilar, moteado, diuresis, evolución del lactato, glucemia, potasio e isquemia digital, de extremidades o mesentérica. Si la respuesta es insuficiente, caracterizar por ecocardiografía. Reevaluar cada 5–15 min durante el ajuste.",
+    "Vigiar ECG contínuo, pressão arterial ao aumentar o suporte ou associar fármacos, SpO₂, consciência, preenchimento capilar, marmoreado, diurese, evolução do lactato, glicemia, potássio e isquemia digital, dos membros ou mesentérica. Se a resposta for insuficiente, caracterizar por ecocardiografia. Reavaliar a cada 5–15 min durante o ajuste."
+  ],
+  "Hold/stop and escalate: new ventricular arrhythmia or rapid AF, myocardial ischemia, digital/mesenteric/limb ischemia, extravasation, or MAP above the individualized upper bound. Escalating requirement (for example two vasopressors, or norepinephrine at or above about 0.25 micrograms/kg/min) requires senior/ICU review, echocardiography, reassessment of volume status, source control, adrenal insufficiency/steroid use (see `sepsis-shock`, `adrenal-crisis`) and mechanical-support referral in cardiogenic shock. Wean one agent at a time in small steps, observing MAP and perfusion; follow the label taper where one exists.": [
+    "Pausar o suspender y pedir apoyo ante arritmia ventricular nueva, FA rápida, isquemia miocárdica, digital, mesentérica o de extremidades, extravasación o PAM superior al límite individual. Si aumenta el soporte (p. ej., dos vasopresores o noradrenalina desde unos 0,25 µg/kg/min), solicitar valoración sénior/UCI, ecocardiografía y revisión de volemia, control del foco, insuficiencia suprarrenal y corticoides. Consultar sepsis y crisis suprarrenal. En choque cardiogénico, derivar para valorar soporte mecánico. Retirar un agente cada vez, gradualmente, vigilando PAM y perfusión según ficha técnica.",
+    "Pausar ou suspender e pedir apoio perante arritmia ventricular nova, FA rápida, isquemia miocárdica, digital, mesentérica ou dos membros, extravasamento ou PAM superior ao limite individual. Se aumentar o suporte (p. ex., dois vasopressores ou noradrenalina a partir de cerca de 0,25 µg/kg/min), pedir avaliação sénior/UCI, ecocardiografia e revisão da volemia, controlo do foco, insuficiência suprarrenal e corticoides. Consultar sépsis e crise suprarrenal. No choque cardiogénico, referenciar para avaliação de suporte mecânico. Retirar um agente de cada vez, gradualmente, vigiando PAM e perfusão segundo o RCM."
+  ],
+  "Surviving Sepsis Campaign 2026 (Crit Care Med 2026, doi:10.1097/CCM.0000000000007075); SSC 2021; US product labels (norepinephrine, Vasostrict, epinephrine, dopamine, dobutamine, milrinone, phenylephrine, Giapreza); EU/UK SmPC (noradrenaline, Simdax)": [
+    "Campaña internacional contra la sepsis 2026 (Crit Care Med, DOI 10.1097/CCM.0000000000007075), SSC 2021, fichas de EE. UU. de noradrenalina, Vasostrict, adrenalina, dopamina, dobutamina, milrinona, fenilefrina y Giapreza, y fichas europeas y británicas de noradrenalina y Simdax.",
+    "Campanha internacional contra a sépsis 2026 (Crit Care Med, DOI 10.1097/CCM.0000000000007075), SSC 2021, fichas dos EUA de noradrenalina, Vasostrict, adrenalina, dopamina, dobutamina, milrinona, fenilefrina e Giapreza e RCM europeus e britânicos de noradrenalina e Simdax."
+  ],
+  "New draft module. SSC 2026 positions and label doses checked via accessible official summaries/labels; SSC 2026 full text (Springer/LWW) and ESC 2021 HF dose table not directly accessible. Vasopressin label start (0.01 units/min) differs from fixed 0.03 units/min practice; norepinephrine base vs tartrate labelling must be verified. Portuguese RCM/INFARMED, local concentrations and human review pending.": [
+    "Borrador original basado en resúmenes oficiales de SSC 2026 y fichas técnicas. Sin acceso directo al texto completo de SSC 2026 ni a la tabla de insuficiencia cardíaca ESC 2021. Vasopresina inicial de ficha 0,01 UI/min frente a pauta fija habitual de 0,03 UI/min. Verificar noradrenalina base o tartrato. Pendientes RCM de INFARMED, concentraciones locales y revisión humana.",
+    "Versão preliminar baseada em resumos oficiais da SSC 2026 e fichas técnicas. Sem acesso direto ao texto integral da SSC 2026 ou à tabela de insuficiência cardíaca ESC 2021. Vasopressina inicial de ficha 0,01 UI/min face à dose fixa habitual de 0,03 UI/min. Verificar noradrenalina base ou tartarato. Pendentes RCM do INFARMED, concentrações locais e revisão humana."
+  ],
+  "Analgesia first: assess pain before sedating, using self-report (0-10 NRS) when possible and CPOT or BPS when the patient cannot self-report (PADIS 2018). Use an assessment-driven, protocol-based stepwise approach and multimodal opioid-sparing adjuncts (PADIS 2018, conditional).": [
+    "Analgesia primero. Antes de sedar, valorar el dolor mediante escala numérica de 0 a 10 si puede comunicarlo o CPOT/BPS si no puede. Abordaje escalonado según evaluación y protocolo, con coadyuvantes multimodales para reducir opioides (PADIS 2018, condicional).",
+    "Analgesia primeiro. Antes de sedar, avaliar a dor por escala numérica de 0 a 10 se a pessoa conseguir comunicá-la ou CPOT/BPS se não conseguir. Abordagem gradual segundo avaliação e protocolo, com adjuvantes multimodais para reduzir opioides (PADIS 2018, condicional)."
+  ],
+  "Sedation depth: set and document a target at least daily. PADIS 2018 suggests light rather than deep sedation (conditional, low quality; light is about RASS -2 to +1). Either daily sedative interruption or nurse-protocolized targeted sedation can achieve light sedation (ungraded). Coordinate awakening with spontaneous breathing trials when safety screens are met. Deep sedation is reserved for specific indications (e.g. refractory hypoxemia with ventilator dyssynchrony, neuromuscular blockade, raised ICP, status epilepticus) and must be explicitly justified and reassessed.": [
+    "Fijar y registrar el objetivo al menos a diario. PADIS 2018 favorece sedación ligera (RASS aproximado −2 a +1, recomendación condicional de baja calidad). Puede lograrse mediante interrupción diaria o protocolo de enfermería por objetivos (sin graduación). Coordinar el despertar con pruebas de respiración espontánea si es seguro. Justificar y reevaluar la sedación profunda, reservada para hipoxemia refractaria con asincronía, bloqueo neuromuscular, hipertensión intracraneal, estado epiléptico u otras indicaciones específicas.",
+    "Definir e registar o objetivo pelo menos diariamente. PADIS 2018 favorece sedação ligeira (RASS aproximado −2 a +1, recomendação condicional de baixa qualidade). Pode obter-se por interrupção diária ou protocolo de enfermagem por objetivos (sem graduação). Coordenar o despertar com provas de respiração espontânea se for seguro. Justificar e reavaliar a sedação profunda, reservada a hipoxemia refratária com assincronia, bloqueio neuromuscular, hipertensão intracraniana, estado de mal epilético ou outras indicações específicas."
+  ],
+  "Sedative choice: PADIS 2018 suggests propofol or dexmedetomidine over benzodiazepines (conditional, low quality). The PADIS 2025 focused update suggests dexmedetomidine over propofol when light sedation and/or delirium reduction are highest priorities (conditional, moderate certainty), but not for patients needing deep sedation or at high bradycardia risk. It found insufficient evidence to recommend benzodiazepines for anxiety. Screen for delirium (e.g. CAM-ICU) every shift.": [
+    "PADIS 2018 prefiere propofol o dexmedetomidina a benzodiacepinas (condicional, calidad baja). PADIS 2025 favorece dexmedetomidina frente a propofol si se prioriza sedación ligera o reducir el delirio (condicional, certeza moderada), salvo necesidad de sedación profunda o alto riesgo de bradicardia. Evidencia insuficiente para recomendar benzodiacepinas en ansiedad. Evaluar delirio cada turno, por ejemplo con CAM-UCI.",
+    "PADIS 2018 prefere propofol ou dexmedetomidina a benzodiazepinas (condicional, qualidade baixa). PADIS 2025 favorece dexmedetomidina face a propofol se a prioridade for sedação ligeira ou reduzir o delirium (condicional, certeza moderada), salvo necessidade de sedação profunda ou alto risco de bradicardia. Evidência insuficiente para recomendar benzodiazepinas na ansiedade. Avaliar delirium em cada turno, por exemplo com CAM-ICU."
+  ],
+  "Arithmetic rules: state total drug, diluent, final volume and concentration; show mL/h = dose (micrograms/kg/min) x kg x 60 / concentration (micrograms/mL), or for per-hour doses mL/h = (dose per kg per hour x kg) / concentration. Worked 70 kg examples are arithmetic references only; local standard concentrations override.": [
+    "Indicar cantidad total, diluyente, volumen final y concentración. mL/h = dosis (µg/kg/min) × kg × 60 / concentración (µg/mL). Para dosis horarias, mL/h = dosis por kg y hora × kg / concentración. Los ejemplos de 70 kg son aritméticos. Prevalecen las concentraciones locales.",
+    "Indicar quantidade total, diluente, volume final e concentração. mL/h = dose (µg/kg/min) × kg × 60 / concentração (µg/mL). Para doses horárias, mL/h = dose por kg e hora × kg / concentração. Os exemplos de 70 kg são aritméticos. Prevalecem as concentrações locais."
+  ],
+  "Before a bolus, check BP; in shock reduce or avoid boluses and titrate slowly. Before stopping infusions of several days, taper to limit withdrawal.": [
+    "Comprobar la presión arterial antes del bolo. En choque, reducir o evitar bolos y ajustar lentamente. Tras varios días de perfusión, retirar gradualmente para limitar la abstinencia.",
+    "Verificar a pressão arterial antes do bólus. Em choque, reduzir ou evitar bólus e ajustar lentamente. Após vários dias de perfusão, reduzir gradualmente para limitar a abstinência."
+  ],
+  "Hold/stop and reassess: over-sedation below the RASS target, hypotension needing vasopressor escalation attributable to sedation, bradycardia/AV block (dexmedetomidine), PRIS features (propofol), new delirium (review benzodiazepines/anticholinergics, sleep, mobility; PADIS 2025 suggests enhanced mobilization and melatonin, and makes no recommendation for or against antipsychotics for delirium treatment). Document target, achieved RASS and CPOT/BPS every nursing assessment.": [
+    "Pausar o suspender y reevaluar si el RASS cae por debajo del objetivo, hay hipotensión atribuible a la sedación que exige más vasopresores, bradicardia o bloqueo AV con dexmedetomidina, signos de síndrome de perfusión de propofol o delirio nuevo. Revisar benzodiacepinas, anticolinérgicos, sueño y movilidad. PADIS 2025 sugiere reforzar la movilización y usar melatonina, sin recomendación a favor o en contra de antipsicóticos para el delirio. Registrar objetivo, RASS y CPOT/BPS en cada valoración de enfermería.",
+    "Pausar ou suspender e reavaliar se o RASS ficar abaixo do objetivo, houver hipotensão atribuível à sedação que exija mais vasopressores, bradicardia ou bloqueio AV com dexmedetomidina, sinais de síndrome de perfusão de propofol ou delirium novo. Rever benzodiazepinas, anticolinérgicos, sono e mobilidade. PADIS 2025 sugere reforçar a mobilização e usar melatonina, sem recomendação a favor ou contra antipsicóticos no delirium. Registar objetivo, RASS e CPOT/BPS em cada avaliação de enfermagem."
+  ],
+  "SCCM PADIS 2018 (Crit Care Med 2018;46:e825-e873) and PADIS 2025 focused update (Crit Care Med 2025;53:e711-e727); EU/UK SmPC (Dexdor, remifentanil, midazolam, fentanyl, Ketalar); US Diprivan label; KSCCM 2021 PADIS opioid table": [
+    "SCCM PADIS 2018 (Crit Care Med 46:e825–e873) y actualización 2025 (53:e711–e727), fichas europeas y británicas de Dexdor, remifentanilo, midazolam, fentanilo y Ketalar, ficha estadounidense de Diprivan y tabla de opioides KSCCM 2021.",
+    "SCCM PADIS 2018 (Crit Care Med 46:e825–e873) e atualização 2025 (53:e711–e727), RCM europeus e britânicos de Dexdor, remifentanilo, midazolam, fentanilo e Ketalar, ficha dos EUA de Diprivan e tabela de opioides KSCCM 2021."
+  ],
+  "New draft module. PADIS recommendations checked via SCCM official pages and a guideline-author handout; full PADIS texts not opened. Fentanyl/morphine/hydromorphone ICU infusion ranges rely on KSCCM 2021 table (no ICU range in SmPC). Local concentrations, Portuguese RCM and human review pending; pediatric infusions out of scope.": [
+    "Borrador basado en páginas oficiales de SCCM y material de un autor, sin consultar PADIS íntegramente. Rangos de fentanilo, morfina e hidromorfona en UCI según KSCCM 2021, ausentes en las fichas consultadas. Pendientes concentraciones locales, RCM portugués y revisión humana. Excluye perfusiones pediátricas.",
+    "Versão preliminar baseada em páginas oficiais da SCCM e material de um autor, sem consulta integral de PADIS. Intervalos de fentanilo, morfina e hidromorfona em UCI segundo KSCCM 2021, ausentes nos RCM consultados. Pendentes concentrações locais, RCM português e revisão humana. Exclui perfusões pediátricas."
+  ],
+  "Critical check: 8 mg of tartrate salt contains about 4 mg base; confirm how the ampoule is labelled.": [
+    "Verificación crítica. 8 mg de tartrato contienen unos 4 mg de base. Confirmar el etiquetado de la ampolla.",
+    "Verificação crítica. 8 mg de tartarato contêm cerca de 4 mg de base. Confirmar a rotulagem da ampola."
+  ],
+  "Rising requirements should prompt reassessment of cause, volume, cardiac function, adrenal insufficiency and source control.": [
+    "Si aumentan las necesidades, reevaluar causa, volemia, función cardíaca, insuficiencia suprarrenal y control del foco.",
+    "Se as necessidades aumentarem, reavaliar causa, volemia, função cardíaca, insuficiência suprarrenal e controlo do foco."
+  ],
+  "SSC 2026 recommends it first-line in septic shock over dopamine, epinephrine or selepressin (strong; high certainty versus dopamine) and suggests it over vasopressin or angiotensin II (conditional). It is also the usual first vasopressor when hypotension threatens perfusion in cardiogenic shock (see `cardiogenic-shock`).": [
+    "SSC 2026 recomienda noradrenalina como primera opción en choque séptico frente a dopamina, adrenalina o selepresina (fuerte, certeza alta frente a dopamina) y la sugiere frente a vasopresina o angiotensina II (condicional). Es también el vasopresor inicial habitual si la hipotensión amenaza la perfusión en choque cardiogénico.",
+    "A SSC 2026 recomenda noradrenalina como primeira opção no choque séptico face a dopamina, adrenalina ou selepressina (forte, certeza alta face à dopamina) e sugere-a face a vasopressina ou angiotensina II (condicional). É também o vasopressor inicial habitual se a hipotensão ameaçar a perfusão no choque cardiogénico."
+  ],
+  "Draft reference start 0.05-0.1 micrograms/kg/min, individualized.": [
+    "Inicio orientativo individualizado del borrador, 0,05–0,1 µg/kg/min.",
+    "Início indicativo individualizado da versão preliminar, 0,05–0,1 µg/kg/min."
+  ],
+  "No absolute labelled maximum: at about 0.25-0.5 micrograms/kg/min SSC 2021 describes adding vasopressin rather than escalating alone, and rising requirements should prompt reassessment of cause, volume, cardiac function, adrenal insufficiency and source control.": [
+    "Sin máximo absoluto en ficha. En torno a 0,25–0,5 µg/kg/min, SSC 2021 describe asociar vasopresina en vez de seguir aumentando solo la noradrenalina. Reevaluar causa, volemia, función cardíaca, insuficiencia suprarrenal y control del foco.",
+    "Sem máximo absoluto na ficha. Por volta de 0,25–0,5 µg/kg/min, a SSC 2021 descreve associar vasopressina em vez de continuar a aumentar apenas a noradrenalina. Reavaliar causa, volemia, função cardíaca, insuficiência suprarrenal e controlo do foco."
+  ],
+  "Wean gradually, never abrupt stop (label/SmPC).": [
+    "Retirar gradualmente. Nunca suspender de forma brusca según ficha técnica.",
+    "Reduzir gradualmente. Nunca interromper abruptamente segundo o RCM."
+  ],
+  "Starting dose varies by source: US label 8-12 micrograms/min then 2-4 micrograms/min maintenance; UK SmPC 0.4-0.8 mg/h base initially; ESC 2021 heart-failure table 0.2-1.0 micrograms/kg/min, a starting dose criticised as unnecessarily high, with AHA-cited 0.05 micrograms/kg/min for cardiogenic shock.": [
+    "El inicio varía según la fuente. EE. UU., 8–12 µg/min y mantenimiento de 2–4 µg/min. Reino Unido, 0,4–0,8 mg/h de base al inicio. ESC 2021 en insuficiencia cardíaca, 0,2–1,0 µg/kg/min, inicio cuestionado por excesivo. En choque cardiogénico la AHA cita 0,05 µg/kg/min.",
+    "O início varia por fonte. EUA, 8–12 µg/min e manutenção de 2–4 µg/min. Reino Unido, 0,4–0,8 mg/h de base inicialmente. ESC 2021 em insuficiência cardíaca, 0,2–1,0 µg/kg/min, início questionado por excessivo. No choque cardiogénico a AHA cita 0,05 µg/kg/min."
+  ],
+  "Watch digital/mesenteric ischemia, hyponatremia and reduced cardiac output.": [
+    "Vigilar isquemia digital o mesentérica, hiponatremia y descenso del gasto cardíaco.",
+    "Vigiar isquemia digital ou mesentérica, hiponatremia e diminuição do débito cardíaco."
+  ],
+  "Diluted solution: discard after 18 hours at room temperature or 24 hours refrigerated (label).": [
+    "Según ficha, desechar la solución diluida a las 18 h a temperatura ambiente o 24 h refrigerada.",
+    "Segundo a ficha, rejeitar a solução diluída após 18 h à temperatura ambiente ou 24 h refrigerada."
+  ],
+  "Add in septic shock on escalating norepinephrine rather than escalating norepinephrine alone (SSC 2026 conditional, moderate certainty; SSC 2021: usually started at norepinephrine 0.25-0.5 micrograms/kg/min). Not first-line. Fixed dose, not weight-based.": [
+    "En choque séptico, asociar si aumenta la necesidad de noradrenalina (SSC 2026, condicional, certeza moderada). SSC 2021 describe inicio habitual con noradrenalina a 0,25–0,5 µg/kg/min. Segunda línea, dosis fija independiente del peso.",
+    "No choque séptico, associar se aumentar a necessidade de noradrenalina (SSC 2026, condicional, certeza moderada). A SSC 2021 descreve início habitual com noradrenalina a 0,25–0,5 µg/kg/min. Segunda linha, dose fixa independente do peso."
+  ],
+  "Doses differ: the US Vasostrict label starts septic shock at 0.01 units/min, while guideline practice and trials commonly use a fixed 0.03 units/min (post-cardiotomy start 0.03 units/min).": [
+    "En choque séptico la ficha estadounidense de Vasostrict inicia con 0,01 UI/min. Guías y ensayos suelen usar 0,03 UI/min fijas. Tras cardiotomía, inicio de 0,03 UI/min.",
+    "No choque séptico a ficha dos EUA de Vasostrict inicia com 0,01 UI/min. Orientações e ensaios usam habitualmente 0,03 UI/min fixas. Após cardiotomia, início de 0,03 UI/min."
+  ],
+  "Maximum 0.07 units/min in septic shock (US label); post-cardiotomy maximum 0.1 units/min.": [
+    "Máximo en choque séptico de 0,07 UI/min según ficha estadounidense y de 0,1 UI/min tras cardiotomía.",
+    "Máximo no choque séptico de 0,07 UI/min segundo a ficha dos EUA e de 0,1 UI/min após cardiotomia."
+  ],
+  "Label taper after 8 hours at target without catecholamines: reduce 0.005 units/min every hour as tolerated.": [
+    "Tras 8 h en objetivo sin catecolaminas, la ficha indica reducir 0,005 UI/min cada hora según tolerancia.",
+    "Após 8 h no objetivo sem catecolaminas, a ficha indica reduzir 0,005 UI/min por hora conforme tolerância."
+  ],
+  "Monitor tachyarrhythmia, myocardial ischemia, hyperglycemia and a beta-2-mediated lactate rise that must not be misread in isolation as worsening perfusion.": [
+    "Vigilar taquiarritmia, isquemia miocárdica, hiperglucemia y aumento del lactato por efecto beta-2. Este último por sí solo no indica peor perfusión.",
+    "Vigiar taquiarritmia, isquemia miocárdica, hiperglicemia e aumento do lactato por efeito beta-2. Este último isoladamente não indica pior perfusão."
+  ],
+  "Third agent when MAP is inadequate despite norepinephrine plus vasopressin in septic shock (SSC 2026 conditional, very low certainty); in septic shock with cardiac dysfunction norepinephrine or epinephrine may be first-line (SSC 2026 new, very low certainty), and epinephrine alone is an alternative to norepinephrine plus dobutamine for persistent hypoperfusion. In cardiogenic shock do not use it reflexively (see `cardiogenic-shock`).": [
+    "Tercer agente si la PAM sigue baja con noradrenalina y vasopresina en choque séptico (SSC 2026, condicional, certeza muy baja). Con disfunción cardíaca pueden iniciarse noradrenalina o adrenalina (certeza muy baja). Si persiste la hipoperfusión, adrenalina sola es alternativa a noradrenalina con dobutamina. Evitar su uso reflejo en choque cardiogénico.",
+    "Terceiro agente se a PAM continuar baixa com noradrenalina e vasopressina no choque séptico (SSC 2026, condicional, certeza muito baixa). Com disfunção cardíaca pode iniciar-se noradrenalina ou adrenalina (certeza muito baixa). Se persistir hipoperfusão, adrenalina isolada é alternativa a noradrenalina com dobutamina. Evitar uso automático no choque cardiogénico."
+  ],
+  "Label: 0.05-2 micrograms/kg/min.": [
+    "Ficha técnica, 0,05–2 µg/kg/min.",
+    "Ficha técnica, 0,05–2 µg/kg/min."
+  ],
+  "After stability wean incrementally, e.g. every 30 minutes over 12-24 hours.": [
+    "Tras estabilización, reducir por etapas, por ejemplo cada 30 min durante 12–24 h.",
+    "Após estabilização, reduzir por etapas, por exemplo a cada 30 min durante 12–24 h."
+  ],
+  "Into a large vein.": [
+    "Por vena de gran calibre.",
+    "Por veia de grande calibre."
+  ],
+  "Stop for tachyarrhythmia or ischemia; extravasation as above.": [
+    "Suspender ante taquiarritmia o isquemia. En extravasación, seguir las medidas anteriores.",
+    "Suspender perante taquiarritmia ou isquemia. Em caso de extravasamento, seguir as medidas anteriores."
+  ],
+  "Not first-line in septic shock (SSC 2026 recommends norepinephrine over dopamine, strong, high certainty); consider only as an alternative when norepinephrine is unavailable, in selected patients at low tachyarrhythmia risk, or as a chronotropic bridge in bradycardia per the adult bradyarrhythmia pathway. Do not use low-dose dopamine as renal protection.": [
+    "SSC 2026 prefiere noradrenalina en choque séptico (fuerte, certeza alta). Considerar dopamina solo como alternativa si falta noradrenalina, en pacientes seleccionados con bajo riesgo de taquiarritmia o como puente cronotrópico según el algoritmo de bradicardia del adulto. No usar a dosis bajas para protección renal.",
+    "A SSC 2026 prefere noradrenalina no choque séptico (forte, certeza alta). Considerar dopamina apenas como alternativa se faltar noradrenalina, em doentes selecionados com baixo risco de taquiarritmia ou como ponte cronotrópica segundo o algoritmo de bradicardia do adulto. Não usar doses baixas para proteção renal."
+  ],
+  "Label: start 2-5 micrograms/kg/min.": [
+    "Inicio según ficha, 2–5 µg/kg/min.",
+    "Início segundo a ficha, 2–5 µg/kg/min."
+  ],
+  "Not more than 50 micrograms/kg/min.": [
+    "No superar 50 µg/kg/min.",
+    "Não exceder 50 µg/kg/min."
+  ],
+  "Wean gradually.": [
+    "Retirar gradualmente.",
+    "Reduzir gradualmente."
+  ],
+  "Reduce or stop for tachyarrhythmia, ischemia or worsening hypotension.": [
+    "Reducir o suspender ante taquiarritmia, isquemia o empeoramiento de la hipotensión.",
+    "Reduzir ou suspender perante taquiarritmia, isquemia ou agravamento da hipotensão."
+  ],
+  "Inotrope for persistent hypoperfusion with cardiac dysfunction after MAP, rhythm, preload and cause are addressed (SSC 2026 conditional; ESC 2021 advises against routine inotropes without cardiogenic shock). It can lower BP; add or increase norepinephrine rather than accept hypotension.": [
+    "Inotrópico si persiste hipoperfusión con disfunción cardíaca tras abordar PAM, ritmo, precarga y causa (SSC 2026, condicional). ESC 2021 desaconseja inotrópicos sistemáticos sin choque cardiogénico. Puede disminuir la presión arterial. Si aparece hipotensión, añadir o aumentar noradrenalina.",
+    "Inotrópico se persistir hipoperfusão com disfunção cardíaca após abordar PAM, ritmo, pré-carga e causa (SSC 2026, condicional). A ESC 2021 desaconselha inotrópicos por rotina sem choque cardiogénico. Pode baixar a pressão arterial. Se surgir hipotensão, associar ou aumentar noradrenalina."
+  ],
+  "Label: start 0.5-1 micrograms/kg/min.": [
+    "Inicio según ficha estadounidense, 0,5–1 µg/kg/min.",
+    "Início segundo a ficha dos EUA, 0,5–1 µg/kg/min."
+  ],
+  "Usual 2-20 micrograms/kg/min.": [
+    "Rango habitual de la fuente original, 2–20 µg/kg/min.",
+    "Intervalo habitual da fonte original, 2–20 µg/kg/min."
+  ],
+  "Maximum 40 micrograms/kg/min.": [
+    "Máximo de la fuente, 40 µg/kg/min.",
+    "Máximo da fonte, 40 µg/kg/min."
+  ],
+  "Long half-life: a rate change takes hours to reach steady state; monitor BP, arrhythmia, renal function and platelets.": [
+    "Semivida larga. Tras cambiar el ritmo se tardan horas en alcanzar el equilibrio. Vigilar presión arterial, arritmias, función renal y plaquetas.",
+    "Semivida longa. Após alterar o ritmo, o equilíbrio demora horas. Vigiar pressão arterial, arritmias, função renal e plaquetas."
+  ],
+  "PDE-3 inodilator for low-output states, e.g. beta-blocked patients or right-ventricular/pulmonary-vascular load under specialist guidance; not a default substitute in hypotension or renal impairment (vasodilation and renal accumulation).": [
+    "Inodilatador inhibidor de PDE-3 para bajo gasto, por ejemplo con betabloqueantes o sobrecarga ventricular derecha o vascular pulmonar, bajo supervisión especializada. Evitar la sustitución sistemática en hipotensión o insuficiencia renal por vasodilatación y acumulación renal.",
+    "Inodilatador inibidor da PDE-3 para baixo débito, por exemplo com bloqueadores beta ou sobrecarga ventricular direita ou vascular pulmonar, sob orientação especializada. Evitar substituição por rotina na hipotensão ou insuficiência renal por vasodilatação e acumulação renal."
+  ],
+  "Label: maintenance 0.375-0.75 micrograms/kg/min.": [
+    "Mantenimiento según ficha, 0,375–0,75 µg/kg/min.",
+    "Manutenção segundo a ficha, 0,375–0,75 µg/kg/min."
+  ],
+  "Renal adjustment (label, CrCl mL/min/1.73 m2): 50 -> 0.43, 40 -> 0.38, 30 -> 0.33, 20 -> 0.28, 10 -> 0.23, 5 -> 0.2 micrograms/kg/min.": [
+    "Ajuste renal según ficha. Aclaramiento de creatinina (mL/min/1,73 m²) → µg/kg/min. 50 → 0,43 · 40 → 0,38 · 30 → 0,33 · 20 → 0,28 · 10 → 0,23 · 5 → 0,2.",
+    "Ajuste renal segundo a ficha. Depuração da creatinina (mL/min/1,73 m²) → µg/kg/min. 50 → 0,43 · 40 → 0,38 · 30 → 0,33 · 20 → 0,28 · 10 → 0,23 · 5 → 0,2."
+  ],
+  "Active metabolites peak about 48 hours after stopping, so monitor for at least 3 days (5 days with mild-moderate renal/hepatic impairment).": [
+    "Los metabolitos activos alcanzan su máximo unas 48 h después de suspender. Vigilar al menos 3 días, o 5 días con insuficiencia renal o hepática leve o moderada.",
+    "Os metabolitos ativos atingem o máximo cerca de 48 h após suspensão. Vigiar pelo menos 3 dias, ou 5 dias com insuficiência renal ou hepática ligeira a moderada."
+  ],
+  "Contraindicated with severe hypotension/tachycardia, CrCl below 30 mL/min or severe hepatic impairment.": [
+    "Contraindicado con hipotensión o taquicardia graves, aclaramiento de creatinina inferior a 30 mL/min o insuficiencia hepática grave.",
+    "Contraindicado com hipotensão ou taquicardia graves, depuração da creatinina inferior a 30 mL/min ou insuficiência hepática grave."
+  ],
+  "Calcium sensitizer for selected low-output heart failure under cardiology/ICU direction; SSC 2026 suggests against it in septic shock with cardiac dysfunction (conditional, low certainty).": [
+    "Sensibilizador al calcio para insuficiencia cardíaca de bajo gasto seleccionada por cardiología/UCI. SSC 2026 desaconseja su uso en choque séptico con disfunción cardíaca (condicional, certeza baja).",
+    "Sensibilizador do cálcio para insuficiência cardíaca de baixo débito selecionada por cardiologia/UCI. A SSC 2026 desaconselha o uso no choque séptico com disfunção cardíaca (condicional, certeza baixa)."
+  ],
+  "EU SmPC (Simdax): then 0.1 micrograms/kg/min (range 0.05-0.2) for a recommended 24 hours.": [
+    "Ficha europea de Simdax. Después, 0,1 µg/kg/min (0,05–0,2) durante 24 h como duración recomendada.",
+    "RCM europeu de Simdax. Depois, 0,1 µg/kg/min (0,05–0,2) durante 24 h como duração recomendada."
+  ],
+  "Range 0.05-0.2 micrograms/kg/min for a recommended 24 hours.": [
+    "Rango de 0,05–0,2 µg/kg/min durante las 24 h recomendadas.",
+    "Intervalo de 0,05–0,2 µg/kg/min durante as 24 h recomendadas."
+  ],
+  "It can reduce cardiac output and cause reflex bradycardia.": [
+    "Puede disminuir el gasto cardíaco y causar bradicardia refleja.",
+    "Pode diminuir o débito cardíaco e causar bradicardia reflexa."
+  ],
+  "This dilute concentration is volume-heavy; higher concentrations only per pharmacy/local protocol.": [
+    "Esta dilución requiere mucho volumen. Concentraciones mayores solo según farmacia o protocolo local.",
+    "Esta diluição exige muito volume. Concentrações superiores apenas segundo a farmácia ou protocolo local."
+  ],
+  "Pure alpha-agonist with limited role; not a first-line shock vasopressor in SSC; may be considered when tachyarrhythmia limits beta-agonists or for dynamic outflow obstruction under specialist direction.": [
+    "Agonista alfa puro de uso limitado. SSC no lo considera de primera línea en choque. Valorar si la taquiarritmia limita los agonistas beta o en obstrucción dinámica del tracto de salida bajo supervisión especializada.",
+    "Agonista alfa puro de uso limitado. A SSC não o considera de primeira linha no choque. Ponderar se a taquiarritmia limitar os agonistas beta ou em obstrução dinâmica da via de saída sob orientação especializada."
+  ],
+  "US label (hypotension from vasodilation during anesthesia): infusion start 10-35 micrograms/min, titrate to effect.": [
+    "Ficha estadounidense para hipotensión por vasodilatación durante anestesia. Iniciar con 10–35 µg/min y ajustar según efecto.",
+    "Ficha dos EUA para hipotensão por vasodilatação durante anestesia. Iniciar com 10–35 µg/min e ajustar ao efeito."
+  ],
+  "Not above 200 micrograms/min.": [
+    "No superar 200 µg/min.",
+    "Não exceder 200 µg/min."
+  ],
+  "Central line recommended.": [
+    "Se recomienda vía central.",
+    "Recomenda-se via central."
+  ],
+  "Give concurrent VTE prophylaxis (thrombosis excess in trial).": [
+    "Asociar profilaxis de tromboembolia venosa por mayor frecuencia de trombosis en el ensayo.",
+    "Associar profilaxia do tromboembolismo venoso pela maior frequência de trombose no ensaio."
+  ],
+  "Only if authorised, supplied and in local protocol; EU/Portuguese availability not verified here. SSC 2026 suggests norepinephrine over angiotensin II (conditional, very low certainty).": [
+    "Solo con autorización, suministro y protocolo local. Disponibilidad en la UE y Portugal sin verificar. SSC 2026 prefiere noradrenalina a angiotensina II (condicional, certeza muy baja).",
+    "Apenas com autorização, fornecimento e protocolo local. Disponibilidade na UE e em Portugal por verificar. A SSC 2026 prefere noradrenalina à angiotensina II (condicional, certeza muito baixa)."
+  ],
+  "Label (Giapreza): start 20 ng/kg/min.": [
+    "Inicio según ficha de Giapreza, 20 ng/kg/min.",
+    "Início segundo a ficha de Giapreza, 20 ng/kg/min."
+  ],
+  "Maximum 80 ng/kg/min in the first 3 hours then 40 ng/kg/min.": [
+    "Máximo de 80 ng/kg/min durante las primeras 3 h y después 40 ng/kg/min.",
+    "Máximo de 80 ng/kg/min nas primeiras 3 h e depois 40 ng/kg/min."
+  ],
+  "Down-titrate every 5-15 minutes by up to 15 ng/kg/min.": [
+    "Reducir hasta 15 ng/kg/min por etapa cada 5–15 min.",
+    "Reduzir até 15 ng/kg/min por etapa a cada 5–15 min."
+  ],
+  "Lipophilic accumulation with prolonged infusion; CYP3A4 inhibitors increase exposure; serotonergic co-medication risk.": [
+    "Acumulación por liposolubilidad en perfusiones prolongadas. Los inhibidores de CYP3A4 aumentan la exposición. Riesgo con fármacos serotoninérgicos.",
+    "Acumulação por lipossolubilidade em perfusões prolongadas. Os inibidores da CYP3A4 aumentam a exposição. Risco com fármacos serotoninérgicos."
+  ],
+  "Preferred opioid for hemodynamic instability/renal impairment in many ICUs.": [
+    "Opioide preferido en muchas UCI ante inestabilidad hemodinámica o insuficiencia renal.",
+    "Opioide preferido em muitas UCI perante instabilidade hemodinâmica ou insuficiência renal."
+  ],
+  "Infusion range 0.7-10 micrograms/kg/h (KSCCM 2021 PADIS table; start low after titrated boluses to CPOT/BPS).": [
+    "Perfusión de 0,7–10 µg/kg/h según tabla PADIS de KSCCM 2021. Empezar en el extremo bajo tras bolos ajustados según CPOT/BPS.",
+    "Perfusão de 0,7–10 µg/kg/h segundo a tabela PADIS da KSCCM 2021. Iniciar no limite inferior após bólus ajustados segundo CPOT/BPS."
+  ],
+  "The UK SmPC infusion of about 0.1 micrograms/kg/min is written for operative anaesthesia and is not an ICU starting dose.": [
+    "La perfusión de unos 0,1 µg/kg/min de la ficha británica corresponde a anestesia quirúrgica. No es la dosis inicial de UCI.",
+    "A perfusão de cerca de 0,1 µg/kg/min do RCM britânico corresponde a anestesia cirúrgica. Não é a dose inicial em UCI."
+  ],
+  "Boluses not recommended in ICU; studied up to 3 days.": [
+    "No se recomiendan bolos en UCI. Estudiado hasta 3 días.",
+    "Não se recomendam bólus em UCI. Estudado até 3 dias."
+  ],
+  "Rapid offset causes abrupt pain: establish alternative analgesia before stopping.": [
+    "El efecto desaparece rápidamente y puede aparecer dolor brusco. Establecer analgesia alternativa antes de suspender.",
+    "O efeito desaparece rapidamente e pode surgir dor súbita. Instituir analgesia alternativa antes de suspender."
+  ],
+  "UK SmPC ICU start 0.1-0.15 micrograms/kg/min.": [
+    "Inicio en UCI según ficha británica, 0,1–0,15 µg/kg/min.",
+    "Início em UCI segundo o RCM britânico, 0,1–0,15 µg/kg/min."
+  ],
+  "SmPC range 0.006-0.74 micrograms/kg/min; if analgesia is inadequate at 0.2 micrograms/kg/min add a sedative.": [
+    "Rango de ficha de 0,006–0,74 µg/kg/min. Si la analgesia es insuficiente a 0,2 µg/kg/min, añadir un sedante.",
+    "Intervalo do RCM de 0,006–0,74 µg/kg/min. Se a analgesia for insuficiente a 0,2 µg/kg/min, associar um sedativo."
+  ],
+  "Before stopping, establish alternative analgesia and reduce by 25% decrements at least 10 minutes apart (rapid offset causes abrupt pain).": [
+    "Antes de suspender, establecer analgesia alternativa y reducir en pasos del 25 % separados al menos 10 min. El efecto desaparece rápidamente y puede aparecer dolor brusco.",
+    "Antes de suspender, instituir analgesia alternativa e reduzir em etapas de 25 % separadas por pelo menos 10 min. O efeito desaparece rapidamente e pode surgir dor súbita."
+  ],
+  "Morphine also releases histamine.": [
+    "La morfina también libera histamina.",
+    "A morfina também liberta histamina."
+  ],
+  "Accumulation of active metabolites in renal/hepatic dysfunction.": [
+    "Acumulación de metabolitos activos en disfunción renal o hepática.",
+    "Acumulação de metabolitos ativos na disfunção renal ou hepática."
+  ],
+  "Verify local restrictions before use.": [
+    "Verificar las restricciones locales antes del uso.",
+    "Verificar as restrições locais antes da utilização."
+  ],
+  "Less suitable for continuous ICU infusion when renal/hepatic function is impaired or unstable because active metabolites/parent drug accumulate (KSCCM 2021 notes accumulation in organ dysfunction).": [
+    "Menos apropiado para perfusión continua en UCI si la función renal o hepática está alterada o es inestable, por acumulación del fármaco o sus metabolitos activos (KSCCM 2021).",
+    "Menos adequado para perfusão contínua em UCI se a função renal ou hepática estiver alterada ou instável, por acumulação do fármaco ou dos metabolitos ativos (KSCCM 2021)."
+  ],
+  "Reference range (KSCCM 2021): morphine 2-30 mg/h; not weight-based.": [
+    "Morfina según KSCCM 2021, 2–30 mg/h, independiente del peso.",
+    "Morfina segundo a KSCCM 2021, 2–30 mg/h, independente do peso."
+  ],
+  "Verify the product strength (high-potency hydromorphone presentations exist) and local restrictions before use.": [
+    "Verificar concentración y restricciones locales. Existen presentaciones de hidromorfona de alta potencia.",
+    "Verificar concentração e restrições locais. Existem apresentações de hidromorfona de elevada potência."
+  ],
+  "Accumulation in renal/hepatic dysfunction.": [
+    "Acumulación en disfunción renal o hepática.",
+    "Acumulação na disfunção renal ou hepática."
+  ],
+  "Reference range (KSCCM 2021): hydromorphone 0.5-3 mg/h; not weight-based.": [
+    "Hidromorfona según KSCCM 2021, 0,5–3 mg/h, independiente del peso.",
+    "Hidromorfona segundo a KSCCM 2021, 0,5–3 mg/h, independente do peso."
+  ],
+  "Not analgesic; causes hypotension and respiratory depression.": [
+    "Sin efecto analgésico. Causa hipotensión y depresión respiratoria.",
+    "Sem efeito analgésico. Causa hipotensão e depressão respiratória."
+  ],
+  "Lipid 0.1 g/mL, about 1.1 kcal/mL: include in nutrition.": [
+    "Contabilizar en la nutrición los lípidos, 0,1 g/mL, unas 1,1 kcal/mL.",
+    "Contabilizar na nutrição os lípidos, 0,1 g/mL, cerca de 1,1 kcal/mL."
+  ],
+  "Check triglycerides at baseline/early and periodically during prolonged or high-dose use (no universal threshold verified in this review).": [
+    "Medir triglicéridos al inicio y periódicamente durante el uso prolongado o a dosis altas. Sin umbral universal verificado en esta revisión.",
+    "Medir triglicéridos no início e periodicamente durante a utilização prolongada ou em doses elevadas. Sem limiar universal verificado nesta revisão."
+  ],
+  "PRIS: suspect with unexplained metabolic acidosis, hyperkalemia, rhabdomyolysis/rising CK, arrhythmia, AKI or rising triglycerides, especially with high doses (label highlights more than 5 mg/kg/h for more than 48 hours) or concurrent catecholamines/steroids; stop propofol and switch sedative.": [
+    "Sospechar síndrome de perfusión de propofol ante acidosis metabólica inexplicada, hiperpotasemia, rabdomiólisis o aumento de CK, arritmia, lesión renal aguda o aumento de triglicéridos. Especial riesgo con dosis altas (la ficha destaca más de 5 mg/kg/h durante más de 48 h), catecolaminas o corticoides concomitantes. Suspender propofol y cambiar de sedante.",
+    "Suspeitar de síndrome de perfusão de propofol perante acidose metabólica inexplicada, hipercaliemia, rabdomiólise ou aumento da CK, arritmia, lesão renal aguda ou aumento dos triglicéridos. Risco especial com doses elevadas (a ficha destaca mais de 5 mg/kg/h durante mais de 48 h), catecolaminas ou corticoides concomitantes. Suspender propofol e mudar de sedativo."
+  ],
+  "Strict asepsis; discard tubing and product per label interval (12 hours).": [
+    "Asepsia estricta. Desechar equipo y producto según el intervalo de ficha de 12 h.",
+    "Assepsia rigorosa. Rejeitar sistema e produto segundo o intervalo de 12 h da ficha."
+  ],
+  "PADIS 2018 suggests propofol or dexmedetomidine over benzodiazepines (conditional, low quality). Not analgesic.": [
+    "PADIS 2018 sugiere propofol o dexmedetomidina antes que benzodiacepinas (condicional, calidad baja). Sin analgesia.",
+    "PADIS 2018 sugere propofol ou dexmedetomidina de preferência a benzodiazepinas (condicional, qualidade baixa). Sem analgesia."
+  ],
+  "US label ICU sedation start 5 micrograms/kg/min (0.3 mg/kg/h).": [
+    "Sedación en UCI según ficha estadounidense. Inicio de 5 µg/kg/min (0,3 mg/kg/h).",
+    "Sedação em UCI segundo a ficha dos EUA. Início de 5 µg/kg/min (0,3 mg/kg/h)."
+  ],
+  "Most patients need 5-50 micrograms/kg/min (0.3-3 mg/kg/h).": [
+    "La mayoría requiere 5–50 µg/kg/min (0,3–3 mg/kg/h).",
+    "A maioria necessita de 5–50 µg/kg/min (0,3–3 mg/kg/h)."
+  ],
+  "Do not exceed 4 mg/kg/h without careful risk-benefit review.": [
+    "No superar 4 mg/kg/h sin una valoración cuidadosa de riesgos y beneficios.",
+    "Não exceder 4 mg/kg/h sem ponderação cuidadosa dos riscos e benefícios."
+  ],
+  "A loading dose is not recommended (more adverse reactions).": [
+    "Se desaconseja la dosis de carga por mayor frecuencia de reacciones adversas.",
+    "Desaconselha-se a dose de carga pela maior frequência de reações adversas."
+  ],
+  "Bradycardia (about 25%) and hypotension (about 13%) are common.": [
+    "Son frecuentes la bradicardia (aprox. 25 %) y la hipotensión (aprox. 13 %).",
+    "São frequentes a bradicardia (cerca de 25 %) e a hipotensão (cerca de 13 %)."
+  ],
+  "The SmPC warns of increased mortality with dexmedetomidine in patients aged 65 years or younger versus alternative sedatives (SPICE III signal); weigh this in younger patients.": [
+    "La ficha advierte de mayor mortalidad con dexmedetomidina frente a otros sedantes en pacientes de 65 años o menos (señal de SPICE III). Ponderar este riesgo en los más jóvenes.",
+    "O RCM alerta para maior mortalidade com dexmedetomidina face a outros sedativos em doentes com 65 anos ou menos (sinal do SPICE III). Ponderar este risco nos mais jovens."
+  ],
+  "Contraindicated with second/third-degree AV block without pacing, uncontrolled hypotension and acute cerebrovascular conditions.": [
+    "Contraindicada en bloqueo AV de segundo o tercer grado sin marcapasos, hipotensión no controlada y enfermedad cerebrovascular aguda.",
+    "Contraindicada em bloqueio AV de segundo ou terceiro grau sem pacemaker, hipotensão não controlada e doença cerebrovascular aguda."
+  ],
+  "The PADIS 2025 focused update suggests dexmedetomidine over propofol when light sedation and/or delirium reduction are highest priorities (conditional, moderate certainty), but not for patients needing deep sedation or at high bradycardia risk. Intended for sedation no deeper than RASS 0 to -3; not suitable alone when deep sedation is required.": [
+    "PADIS 2025 favorece dexmedetomidina frente a propofol si se prioriza sedación ligera o reducir el delirio (condicional, certeza moderada), salvo necesidad de sedación profunda o riesgo alto de bradicardia. Indicada para RASS de 0 a −3. Insuficiente por sí sola para sedación profunda.",
+    "PADIS 2025 favorece dexmedetomidina face a propofol se a prioridade for sedação ligeira ou reduzir o delirium (condicional, certeza moderada), salvo necessidade de sedação profunda ou risco elevado de bradicardia. Indicada para RASS de 0 a −3. Insuficiente isoladamente para sedação profunda."
+  ],
+  "EU SmPC (Dexdor) start 0.7 micrograms/kg/h.": [
+    "Inicio según ficha europea de Dexdor, 0,7 µg/kg/h.",
+    "Início segundo o RCM europeu de Dexdor, 0,7 µg/kg/h."
+  ],
+  "Adjust stepwise within 0.2-1.4 micrograms/kg/h.": [
+    "Ajustar gradualmente entre 0,2 y 1,4 µg/kg/h.",
+    "Ajustar gradualmente entre 0,2 e 1,4 µg/kg/h."
+  ],
+  "Do not exceed 1.4 micrograms/kg/h.": [
+    "No superar 1,4 µg/kg/h.",
+    "Não exceder 1,4 µg/kg/h."
+  ],
+  "Reduce in hepatic impairment; experience beyond 14 days is limited.": [
+    "Reducir en insuficiencia hepática. Experiencia limitada más allá de 14 días.",
+    "Reduzir na insuficiência hepática. Experiência limitada para além de 14 dias."
+  ],
+  "Accumulates with renal impairment (active glucuronide), hepatic dysfunction, obesity and CYP3A4 inhibitors; taper to avoid withdrawal.": [
+    "Acumulación en insuficiencia renal (glucurónido activo), disfunción hepática, obesidad y con inhibidores de CYP3A4. Retirada gradual para evitar abstinencia.",
+    "Acumulação na insuficiência renal (glucuronídeo ativo), disfunção hepática, obesidade e com inibidores da CYP3A4. Redução gradual para evitar abstinência."
+  ],
+  "Third-line for continuous sedation; reserve for specific indications (e.g. seizures, alcohol withdrawal, need for deep sedation when propofol is unsuitable) because benzodiazepine infusions are associated with accumulation, prolonged ventilation and delirium.": [
+    "Tercera línea para sedación continua. Reservar para indicaciones específicas como convulsiones, abstinencia alcohólica o necesidad de sedación profunda si propofol no es adecuado. Las perfusiones de benzodiacepinas se asocian a acumulación, ventilación prolongada y delirio.",
+    "Terceira linha para sedação contínua. Reservar para indicações específicas como convulsões, abstinência alcoólica ou necessidade de sedação profunda se o propofol for inadequado. As perfusões de benzodiazepinas associam-se a acumulação, ventilação prolongada e delirium."
+  ],
+  "UK SmPC: maintenance 0.03-0.2 mg/kg/h.": [
+    "Mantenimiento según ficha británica, 0,03–0,2 mg/kg/h.",
+    "Manutenção segundo o RCM britânico, 0,03–0,2 mg/kg/h."
+  ],
+  "Taper to avoid withdrawal.": [
+    "Retirar gradualmente para evitar abstinencia.",
+    "Reduzir gradualmente para evitar abstinência."
+  ],
+  "Accumulates with renal impairment (active glucuronide), hepatic dysfunction, obesity and CYP3A4 inhibitors.": [
+    "Acumulación en insuficiencia renal (glucurónido activo), disfunción hepática, obesidad y con inhibidores de CYP3A4.",
+    "Acumulação na insuficiência renal (glucuronídeo ativo), disfunção hepática, obesidade e com inibidores da CYP3A4."
+  ],
+  "The SmPC warns it is not for long-term use (cystitis, hepatotoxicity reported with prolonged use).": [
+    "La ficha desaconseja el uso prolongado por casos de cistitis y hepatotoxicidad.",
+    "O RCM desaconselha a utilização prolongada por casos de cistite e hepatotoxicidade."
+  ],
+  "Watch hypertension/tachycardia, emergence phenomena and secretions.": [
+    "Vigilar hipertensión, taquicardia, fenómenos al despertar y secreciones.",
+    "Vigiar hipertensão, taquicardia, fenómenos ao despertar e secreções."
+  ],
+  "Infusion as adjunct: PADIS 2018 suggests low-dose ketamine as an opioid-sparing adjunct in post-surgical ICU adults (conditional, very low quality). It is not a stand-alone long-term sedative in this module.": [
+    "PADIS 2018 sugiere ketamina a dosis bajas como coadyuvante para reducir opioides en adultos posquirúrgicos en UCI (condicional, calidad muy baja). El módulo excluye su uso como sedante único prolongado.",
+    "PADIS 2018 sugere cetamina em doses baixas como adjuvante para reduzir opioides em adultos no pós-operatório em UCI (condicional, qualidade muito baixa). O módulo exclui a utilização como sedativo único prolongado."
+  ],
+  "0.05 x 70 x 60 = 210 micrograms/h; 210 / 40 = 5.25 mL/h": [
+    "0,05 × 70 × 60 = 210 µg/h; 210 / 40 = 5,25 mL/h",
+    "0,05 × 70 × 60 = 210 µg/h; 210 / 40 = 5,25 mL/h"
+  ],
+  "2.6 mL/h at 80 micrograms/mL": [
+    "2,6 mL/h a 80 µg/mL",
+    "2,6 mL/h a 80 µg/mL"
+  ],
+  "70 kg at 0.1 micrograms/kg/min = 10.5 mL/h at 40 micrograms/mL": [
+    "70 kg a 0,1 µg/kg/min = 10,5 mL/h a 40 µg/mL",
+    "70 kg a 0,1 µg/kg/min = 10,5 mL/h a 40 µg/mL"
+  ],
+  "0.03 units/min x 60 = 1.8 units/h = 1.8 mL/h": [
+    "0,03 UI/min × 60 = 1,8 UI/h = 1,8 mL/h",
+    "0,03 UI/min × 60 = 1,8 UI/h = 1,8 mL/h"
+  ],
+  "0.01 units/min = 0.6 mL/h": [
+    "0,01 UI/min = 0,6 mL/h",
+    "0,01 UI/min = 0,6 mL/h"
+  ],
+  "each 0.005 units/min step = 0.3 mL/h": [
+    "cada incremento de 0,005 UI/min = 0,3 mL/h",
+    "cada incremento de 0,005 UI/min = 0,3 mL/h"
+  ],
+  "0.07 units/min = 4.2 mL/h": [
+    "0,07 UI/min = 4,2 mL/h",
+    "0,07 UI/min = 4,2 mL/h"
+  ],
+  "At 0.1 unit/mL, 0.03 units/min = 18 mL/h": [
+    "a 0,1 UI/mL, 0,03 UI/min = 18 mL/h",
+    "a 0,1 UI/mL, 0,03 UI/min = 18 mL/h"
+  ],
+  "0.05 x 70 x 60 = 210 micrograms/h; 210 / 40 = 5.25 mL/h; each 0.05 micrograms/kg/min step = 5.25 mL/h": [
+    "0,05 × 70 × 60 = 210 µg/h; 210 / 40 = 5,25 mL/h; cada incremento de 0,05 µg/kg/min = 5,25 mL/h",
+    "0,05 × 70 × 60 = 210 µg/h; 210 / 40 = 5,25 mL/h; cada incremento de 0,05 µg/kg/min = 5,25 mL/h"
+  ],
+  "5 x 70 x 60 = 21,000 micrograms/h; 21,000 / 1,600 = 13.1 mL/h": [
+    "5 × 70 × 60 = 21 000 µg/h; 21 000 / 1 600 = 13,1 mL/h",
+    "5 × 70 × 60 = 21 000 µg/h; 21 000 / 1 600 = 13,1 mL/h"
+  ],
+  "2.5 x 70 x 60 = 10,500 micrograms/h; 10,500 / 2,500 = 4.2 mL/h": [
+    "2,5 × 70 × 60 = 10 500 µg/h; 10 500 / 2 500 = 4,2 mL/h",
+    "2,5 × 70 × 60 = 10 500 µg/h; 10 500 / 2 500 = 4,2 mL/h"
+  ],
+  "8.4 mL/h at 1,250 micrograms/mL": [
+    "8,4 mL/h a 1 250 µg/mL",
+    "8,4 mL/h a 1 250 µg/mL"
+  ],
+  "0.375 x 70 x 60 = 1,575 micrograms/h; 1,575 / 200 = 7.9 mL/h": [
+    "0,375 × 70 × 60 = 1 575 µg/h; 1 575 / 200 = 7,9 mL/h",
+    "0,375 × 70 × 60 = 1 575 µg/h; 1 575 / 200 = 7,9 mL/h"
+  ],
+  "loading 50 x 70 = 3,500 micrograms = 17.5 mL over 10 minutes if used": [
+    "carga 50 × 70 = 3 500 µg = 17,5 mL en 10 min si se utiliza",
+    "carga 50 × 70 = 3 500 µg = 17,5 mL em 10 min se utilizada"
+  ],
+  "0.1 x 70 x 60 = 420 micrograms/h; 420 / 25 = 16.8 mL/h": [
+    "0,1 × 70 × 60 = 420 µg/h; 420 / 25 = 16,8 mL/h",
+    "0,1 × 70 × 60 = 420 µg/h; 420 / 25 = 16,8 mL/h"
+  ],
+  "Optional 6 micrograms/kg load = 420 micrograms = 16.8 mL over 10 minutes": [
+    "Carga opcional de 6 µg/kg = 420 µg = 16,8 mL en 10 min",
+    "Carga opcional de 6 µg/kg = 420 µg = 16,8 mL em 10 min"
+  ],
+  "20 micrograms/min x 60 = 1,200 micrograms/h; 1,200 / 20 = 60 mL/h": [
+    "20 µg/min × 60 = 1 200 µg/h; 1 200 / 20 = 60 mL/h",
+    "20 µg/min × 60 = 1 200 µg/h; 1 200 / 20 = 60 mL/h"
+  ],
+  "20 x 70 x 60 = 84,000 ng/h; 84,000 / 10,000 = 8.4 mL/h": [
+    "20 × 70 × 60 = 84 000 ng/h; 84 000 / 10 000 = 8,4 mL/h",
+    "20 × 70 × 60 = 84 000 ng/h; 84 000 / 10 000 = 8,4 mL/h"
+  ],
+  "0.7 x 70 = 49 micrograms/h; 49 / 10 = 4.9 mL/h": [
+    "0,7 × 70 = 49 µg/h; 49 / 10 = 4,9 mL/h",
+    "0,7 × 70 = 49 µg/h; 49 / 10 = 4,9 mL/h"
+  ],
+  "at 1.5 micrograms/kg/h = 105 micrograms/h = 10.5 mL/h": [
+    "a 1,5 µg/kg/h = 105 µg/h = 10,5 mL/h",
+    "a 1,5 µg/kg/h = 105 µg/h = 10,5 mL/h"
+  ],
+  "0.1 x 70 x 60 = 420 micrograms/h; 420 / 50 = 8.4 mL/h": [
+    "0,1 × 70 × 60 = 420 µg/h; 420 / 50 = 8,4 mL/h",
+    "0,1 × 70 × 60 = 420 µg/h; 420 / 50 = 8,4 mL/h"
+  ],
+  "each 0.025 step = 2.1 mL/h": [
+    "cada incremento de 0,025 = 2,1 mL/h",
+    "cada incremento de 0,025 = 2,1 mL/h"
+  ],
+  "2 mg/h = 2 mL/h": [
+    "2 mg/h = 2 mL/h",
+    "2 mg/h = 2 mL/h"
+  ],
+  "0.5 mg/h = 5 mL/h": [
+    "0,5 mg/h = 5 mL/h",
+    "0,5 mg/h = 5 mL/h"
+  ],
+  "5 x 70 x 60 = 21,000 micrograms/h = 21 mg/h; 21 / 10 = 2.1 mL/h": [
+    "5 × 70 × 60 = 21 000 µg/h = 21 mg/h; 21 / 10 = 2,1 mL/h",
+    "5 × 70 × 60 = 21 000 µg/h = 21 mg/h; 21 / 10 = 2,1 mL/h"
+  ],
+  "at 25 micrograms/kg/min = 10.5 mL/h": [
+    "a 25 µg/kg/min = 10,5 mL/h",
+    "a 25 µg/kg/min = 10,5 mL/h"
+  ],
+  "at 50 micrograms/kg/min = 21 mL/h": [
+    "a 50 µg/kg/min = 21 mL/h",
+    "a 50 µg/kg/min = 21 mL/h"
+  ],
+  "4 mg/kg/h = 280 mg/h = 28 mL/h": [
+    "4 mg/kg/h = 280 mg/h = 28 mL/h",
+    "4 mg/kg/h = 280 mg/h = 28 mL/h"
+  ],
+  "0.7 x 70 = 49 micrograms/h; 49 / 4 = 12.25 mL/h": [
+    "0,7 × 70 = 49 µg/h; 49 / 4 = 12,25 mL/h",
+    "0,7 × 70 = 49 µg/h; 49 / 4 = 12,25 mL/h"
+  ],
+  "0.2 micrograms/kg/h = 3.5 mL/h": [
+    "0,2 µg/kg/h = 3,5 mL/h",
+    "0,2 µg/kg/h = 3,5 mL/h"
+  ],
+  "1.4 micrograms/kg/h = 24.5 mL/h": [
+    "1,4 µg/kg/h = 24,5 mL/h",
+    "1,4 µg/kg/h = 24,5 mL/h"
+  ],
+  "0.03 x 70 = 2.1 mg/h = 2.1 mL/h": [
+    "0,03 × 70 = 2,1 mg/h = 2,1 mL/h",
+    "0,03 × 70 = 2,1 mg/h = 2,1 mL/h"
+  ],
+  "0.1 mg/kg/h = 7 mL/h": [
+    "0,1 mg/kg/h = 7 mL/h",
+    "0,1 mg/kg/h = 7 mL/h"
+  ],
+  "0.2 mg/kg/h = 14 mL/h": [
+    "0,2 mg/kg/h = 14 mL/h",
+    "0,2 mg/kg/h = 14 mL/h"
+  ],
+  "1 x 70 x 60 = 4,200 micrograms/h = 4.2 mg/h = 4.2 mL/h": [
+    "1 × 70 × 60 = 4 200 µg/h = 4,2 mg/h = 4,2 mL/h",
+    "1 × 70 × 60 = 4 200 µg/h = 4,2 mg/h = 4,2 mL/h"
+  ],
+  "2 micrograms/kg/min = 8.4 mL/h": [
+    "2 µg/kg/min = 8,4 mL/h",
+    "2 µg/kg/min = 8,4 mL/h"
+  ],
+  "bolus 0.5 mg/kg = 35 mg": [
+    "bolo 0,5 mg/kg = 35 mg",
+    "bólus 0,5 mg/kg = 35 mg"
+  ]
+}
