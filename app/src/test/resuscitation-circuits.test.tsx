@@ -45,7 +45,8 @@ for (const base of ['/guides', '/clinical'] as const) {
     expect(target).toBeDefined();
     const link = within(nav).getByRole('link', { name: new RegExp(label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) });
     expect(link).toHaveAttribute('href', `${base}/${id}`);
-    expect(link).toHaveTextContent(target!.status);
+    expect(link).toHaveTextContent({green:'Verde',yellow:'Amarillo',red:'Rojo'}[target!.status]);
+    expect(link).not.toHaveTextContent(/\b(green|yellow|red)\b/i);
     fireEvent.click(link);
     expect(await screen.findByRole('heading', { level: 1, name: titles[id as keyof typeof titles][0]! })).toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: 'Circuitos de reanimación' })).not.toBeInTheDocument();

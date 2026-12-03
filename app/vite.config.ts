@@ -35,6 +35,7 @@ if (localReview && (!Number.isInteger(reviewPort) || reviewPort < 1024 || review
 export default defineConfig(({ mode }) => ({
   resolve: { alias: { '@r51-entry-override': entryOverride } },
   define: {
+    'import.meta.env.VITE_SCORE_REVIEW': JSON.stringify(scoreReview ? '1' : '0'),
     'import.meta.env.VITE_BUILD_REVISION': JSON.stringify(sourceIdentity.revision),
     'import.meta.env.VITE_BUILD_DIRTY': JSON.stringify(String(sourceIdentity.dirty)),
     'import.meta.env.VITE_INDIVIDUAL_INSTALLATION': JSON.stringify(individualInstallation ? '1' : '0'),

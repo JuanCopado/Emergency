@@ -30,6 +30,11 @@ export default function ClinicalGuides() {
   const pt = lang === 'pt';
   const es = lang === 'es';
   const tr = (spanish:string, portuguese:string, english:string) => pt ? portuguese : es ? spanish : english;
+  const quickPt:Record<string,[string,string]>={
+    'vf-pvt':['FV / TV sem pulso','Paragem cardíaca com ritmo desfibrilhável'],
+    'asystole-pea':['Assistolia / AESP','Paragem cardíaca com ritmo não desfibrilhável'],
+    coma:['Coma e alteração da consciência','Avaliação inicial e prioridades na urgência']
+  };
   const ui = useClinicalUi();
   const chrome = useReferencesChrome().guides;
   const searchRef = useRef<HTMLInputElement>(null);
@@ -81,9 +86,9 @@ export default function ClinicalGuides() {
                   <Icon name="book" className="text-primary" />
                   <StatusPill status={g.status} />
                 </div>
-                <h3 className="mt-4 text-xl font-bold">{g.title}</h3>
-                <p className="mt-1 text-sm text-muted">{g.subtitle}</p>
-                <p className="mt-4 text-xs text-muted">{tr('Fuente','Fonte','Source')} · {g.sourceModule}</p>
+                <h3 className="mt-4 text-xl font-bold">{pt?quickPt[g.id]?.[0]??g.title:g.title}</h3>
+                <p className="mt-1 text-sm text-muted">{pt?quickPt[g.id]?.[1]??g.subtitle:g.subtitle}</p>
+                <p className="mt-4 text-xs text-muted">{tr('Fuente','Fonte','Source')} · {titles[g.sourceModule as keyof typeof titles]?.[['es','pt'].indexOf(lang)]??g.sourceModule}</p>
               </Link>
             ))}
           </div>
@@ -124,15 +129,15 @@ export default function ClinicalGuides() {
               <Link key={guide.id} to={`/guides/${guide.id}`} className="card p-4 transition hover:border-primary/60">
                 <div className="flex items-start justify-between gap-3">
                   <span className="min-w-0">
-                    <span className="block truncate font-bold">{nameOf(guide,lang)}</span>
-                    <span className="sr-only">{guide.id}</span>
+                    <span className="block break-words font-bold">{nameOf(guide,lang)}</span>
+                    {!es&&!pt&&<span className="sr-only">{guide.id}</span>}
                     <span className="mt-2 inline-flex rounded-full bg-surface-2 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-muted">
                       {guide.format === 'algorithm' ? tr('Algoritmo','Algoritmo','Algorithm') : guide.format === 'procedure' ? tr('Procedimiento','Procedimento','Procedure') : tr('Guía','Guia','Guide')}
                     </span>
                   </span>
                   <StatusPill status={guide.status} />
                 </div>
-                <p className="sr-only">{guide.bundle}</p>
+                {!es&&!pt&&<p className="sr-only">{guide.bundle}</p>}
               </Link>
             ))}
           </div>
@@ -151,7 +156,7 @@ export default function ClinicalGuides() {
   }
 
   const path=import.meta.env.DEV && (lang==='pt'||lang==='es') && canonicalGuide ? decisionPaths[canonicalGuide.id as keyof typeof decisionPaths] : undefined;
-  const diagram = canonicalGuide && (hasFlow(canonicalGuide.id,lang)||urgent(canonicalGuide.id)||!!path);
+  const diagram = canonicalGuide && (canonicalGuide.id==='sedoanalgesia'||hasFlow(canonicalGuide.id,lang)||urgent(canonicalGuide.id)||!!path);
   const title = pt && quickGuide ? ({'vf-pvt':'FV / TV sem pulso','asystole-pea':'Assistolia / AESP','coma':'Coma e alteração da consciência'}[quickGuide.id] ?? quickGuide.title) : quickGuide?.title ?? (canonicalGuide ? nameOf(canonicalGuide,lang) : id);
   const subtitle = diagram ? tr('Consulta rápida · algoritmo visual','Consulta rápida · algoritmo visual','Quick guide') : quickGuide?.subtitle ?? tr('Guía clínica exportable','Guia clínico para exportação','Printable clinical guide');
   const status = (quickGuide?.status ?? canonicalGuide?.status ?? 'yellow') as GuideStatus;

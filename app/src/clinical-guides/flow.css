@@ -34,3 +34,18 @@
   [data-testid="decision-path"] .flow-node {padding:2.5mm}
   [data-testid="source-audit"]{break-inside:avoid}
 }
+.quick-check{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr));gap:.5rem;list-style:none;padding:0}
+.quick-check li{border-left:3px solid #62cad9;padding:.25rem .65rem}
+.decision-question{text-align:center;background:#e0f2fe;color:#10364b;padding:.75rem;border-radius:.6rem}
+.flow-fork>.route-0{background:#eef7ff;border-color:#216695}
+.flow-fork>.route-1{background:#f4f1fc;border-color:#70589d}
+.quick-actions{padding-left:1.35rem;list-style:decimal}
+.quick-actions li+li{margin-top:.4rem}
+.quick-actions li::marker{font-weight:800;color:#154e6f}
+.clinical-flow{overflow-wrap:anywhere}
+@media print{
+ .flow-node,.clinical-flow .quick-actions li,.decision-question{break-inside:avoid}
+ .decision-question,.clinical-flow h2,.clinical-flow h3{break-after:avoid}
+ .clinical-flow .quick-check{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .clinical-flow .flow-fork>.flow-node{color:#111;background:white}
+}

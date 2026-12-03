@@ -1,3 +1,4 @@
+import {Burns} from './Burns';
 import assessments from './assessmentLinks.json';
 import {Link} from 'react-router-dom';
 import data from './decisionPaths.json';
@@ -26,9 +27,10 @@ export function DecisionPath({id,pt}:{id:string;pt:boolean}){
  const overdue=Date.now()>=due;
  return <section className="clinical-flow" data-testid="decision-path" lang={pt?'pt':'es'}>
   <p className="mb-3 text-sm font-semibold text-amber-900">{t('Resumen de simulación pendiente de revisión. Consultar el original para criterios completos, excepciones y dosis.','Resumo de simulação por rever. Consultar o original para critérios completos, exceções e doses.')}</p>
-  <div className="flow-node start"><h3>{t('Comprobar','Verificar')}</h3>{points?.join(' · ')}</div>
-  <div className="flow-arrow" aria-hidden="true">↓</div><h2>{q}</h2>
-  <div className="flow-fork">{[yes,no].map((value,i)=><div className="flow-node" key={i}><h3>{i===0?t('Sí','Sim'):t('No','Não')}</h3>{value}</div>)}</div>
+  <div className="flow-node start"><h3>01 · {t('Comprobar','Verificar')}</h3><ul className="quick-check">{points?.map((point,i)=><li key={i}>{point}</li>)}</ul></div>
+  <div className="flow-arrow" aria-hidden="true">↓</div><h2 className="decision-question">02 · {q}</h2>
+  <div className="flow-fork">{[yes,no].map((value,i)=><div className={'flow-node route-'+i} key={i}><h3>{i===0?t('Sí','Sim'):t('No','Não')} →</h3><ol className="quick-actions">{value?.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])/u).map((step,j)=><li key={j}>{step}</li>)}</ol></div>)}</div>
+  {id==='pediatric-burns'&&<Burns pt={pt}/>}
   {id==='hypertensive-emergencies'&&<section className="flow-node warn space-y-2">
    <h3>{t('Objetivos en adultos · AHA/ACC 2025','Objetivos no adulto · AHA/ACC 2025')}</h3>
    <p>{t('Valorar lesión neurológica, cardíaca, aórtica, renal, retiniana y complicaciones del embarazo. Una cifra elevada sin lesión aguda no define una emergencia hipertensiva.','Avaliar lesão neurológica, cardíaca, aórtica, renal, retiniana e complicações da gravidez. Um valor elevado sem lesão aguda não define uma emergência hipertensiva.')}</p>
@@ -39,15 +41,17 @@ export function DecisionPath({id,pt}:{id:string;pt:boolean}){
    </ol>
    <p>{t('Elegir tratamiento intravenoso titulable según el síndrome. Comprobar contraindicaciones, cálculo de perfusión y objetivos locales. Evitar descensos bruscos, monitorizar continuamente y reevaluar con frecuencia estado neurológico y perfusión.','Escolher terapêutica intravenosa titulável segundo a síndrome. Confirmar contraindicações, cálculo da perfusão e objetivos locais. Evitar descidas bruscas, monitorizar continuamente e reavaliar frequentemente o estado neurológico e a perfusão.')}</p>
   </section>}
-  <div className="flow-node join">{t('Si faltan datos, mantener la incertidumbre y reevaluar. No asumir una respuesta negativa.','Se faltarem dados, manter a incerteza e reavaliar. Não presumir uma resposta negativa.')}</div>
+  <div className="flow-node join"><strong>03 · {t("Reevaluar","Reavaliar")}</strong> · {t('Si faltan datos, mantener la incertidumbre y reevaluar. No asumir una respuesta negativa.','Se faltarem dados, manter a incerteza e reavaliar. Não presumir uma resposta negativa.')}</div>
   {entry.scores.length>0&&<div className="mt-4"><h3 className="font-bold">{t('Escalas según indicación','Escalas conforme indicação')}</h3>
   {id==='pulmonary-embolism'&&<p>{t('Elegir una estrategia validada. PERC solo con probabilidad clínica baja. No combinar reglas de exclusión.','Escolher uma estratégia validada. PERC apenas com baixa probabilidade clínica. Não combinar regras de exclusão.')}</p>}
   {id==='emergency-infectious-diseases'&&<p>{t('CURB-65 solo para neumonía adquirida en la comunidad.','CURB-65 apenas para pneumonia adquirida na comunidade.')}</p>}
   {id==='acute-coronary-syndrome'&&<p>{t('HEART no debe retrasar la reperfusión. GRACE requiere su calculadora oficial.','HEART não deve atrasar a reperfusão. GRACE requer a calculadora oficial.')}</p>}
   <div className="flex flex-wrap gap-2 mt-2">{entry.scores.map(s=><Link key={s} className="btn-primary" to={'/scores?score='+s}>{forms[s]}</Link>)}</div></div>}
   {references&&<aside className="mt-4 space-y-2 text-sm" data-testid="assessment-references">
-   <h3 className="font-bold">{t('Escalas de consulta · sin cálculo automático','Escalas de consulta · sem cálculo automático')}</h3>
-   {references.map(item=><a key={item.key} href={item.url} className="block text-primary underline" target="_blank" rel="noreferrer">{pt?item.pt:item.es} ↗</a>)}
+   <h3 className="font-bold">{t('Escalas y fuentes','Escalas e fontes')}</h3>
+   {references.map(item=><div className="flex flex-wrap items-center gap-2" key={item.key}>
+   {import.meta.env.VITE_SCORE_REVIEW==='1'&&<Link className="btn-ghost" to={'/scores?score='+item.key}>{t('Abrir ficha','Abrir ficha')} · {item.key==='cssrs'?'C-SSRS':(pt?item.pt:item.es).split(' · ')[0]}</Link>}
+   <a href={item.url} className="block text-primary underline" target="_blank" rel="noreferrer">{pt?item.pt:item.es} ↗</a></div>)}
   </aside>}
   <div className="mt-4 flex flex-wrap gap-2">{tool&&<Link className="btn-primary" to={tool[0]}>{tool[pt?2:1]}</Link>}{entry.related.map(k=><Link key={k} to={'/guides/'+k} className="btn-ghost whitespace-normal">{titles[k as keyof typeof titles]?.[pt?1:0]} ↗</Link>)}</div>
   <aside className="mt-4 border-t pt-3 text-sm space-y-1" data-testid="source-audit">

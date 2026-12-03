@@ -33,7 +33,15 @@ export function StudyMap({lang,items}:{lang:string;items:string[]}) {
 }
 export function Sedation({lang}:{lang:'es'|'pt'}) {
   const content=lang==='pt'?pt:es;
-  return <section lang={lang}>
+  const tr=(es:string,pt:string)=>lang==='pt'?pt:es;
+  return <section lang={lang} className="clinical-flow">
+    <div className="flow-node start"><h3>{tr('Sedación para procedimientos','Sedação para procedimentos')}</h3>{tr('Valorar vía aérea, aspiración, profundidad prevista, edad y reserva cardiorrespiratoria.','Avaliar via aérea, aspiração, profundidade prevista, idade e reserva cardiorrespiratória.')}</div>
+    <h2 className="decision-question">{tr('¿Hay personal, vigilancia y material de rescate adecuados?','Há equipa, monitorização e material de resgate adequados?')}</h2>
+    <div className="flow-fork">
+      <div className="flow-node route-0"><h3>{tr('Sí → preparar','Sim → preparar')}</h3>{tr('Definir funciones y comprobar monitorización, oxígeno, aspiración y ventilación antes de seleccionar el fármaco.','Definir funções e verificar monitorização, oxigénio, aspiração e ventilação antes de selecionar o fármaco.')}</div>
+      <div className="flow-node route-1"><h3>{tr('No o incierto → pedir apoyo','Não ou incerto → pedir apoio')}</h3>{tr('Resolver las carencias y reevaluar el riesgo con el equipo responsable.','Resolver as lacunas e reavaliar o risco com a equipa responsável.')}</div>
+    </div>
+    <div className="flow-node join">{tr('Vigilar ventilación y vía aérea → rescate si hay deterioro → documentar recuperación y destino.','Vigiar ventilação e via aérea → resgate se houver deterioração → documentar recuperação e destino.')}</div>
     <p className="mt-4 rounded-lg bg-amber-50 p-3 font-bold text-amber-950">{lang==='pt'?'Tradução para estudo. Validação médica pendente.':'Traducción para estudio. Validación médica pendiente.'}</p>
     <StudyMap lang={lang} items={content.map(x=>x[0])}/>
     {content.map(([title,body],i)=><article key={title} tabIndex={-1} id={'study-'+i}

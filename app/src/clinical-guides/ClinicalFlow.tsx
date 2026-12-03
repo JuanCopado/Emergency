@@ -18,8 +18,22 @@ export function ClinicalFlow({id,lang}:{id:string;lang:string}) {
       {node(t('Adulto inconsciente · respiración ausente o anormal','Adulto inconsciente · respiração ausente ou anormal'),t('Activa reanimación. Inicia RCP de calidad y conecta el desfibrilador sin interrumpir las compresiones.','Ative a reanimação. Inicie RCP de qualidade e ligue o desfibrilhador sem interromper as compressões.'),'start')}
       <h2>{t('¿Qué ritmo muestra el monitor?','Qual é o ritmo no monitor?')}</h2>
       <div className="flow-fork">
-        {node(t('FV / TV sin pulso','FV / TV sem pulso'),t('1 choque → RCP inmediata durante 2 min. Tras el 3.er choque, adrenalina 1 mg IV y amiodarona 300 mg IV. Tras el 5.º, amiodarona 150 mg IV adicional.','1 choque → RCP imediata durante 2 min. Após o 3.º choque, adrenalina 1 mg IV e amiodarona 300 mg IV. Após o 5.º, mais 150 mg IV de amiodarona.'),'hot')}
-        {node(t('Asistolia / AESP','Assistolia / AESP'),t('Sin choque. RCP durante 2 min. Adrenalina 1 mg IV lo antes posible. Si cambia el ritmo, sigue la rama correspondiente.','Sem choque. RCP durante 2 min. Adrenalina 1 mg IV logo que possível. Se o ritmo mudar, siga o ramo correspondente.'))}
+        <div className="flow-node hot" data-testid="shockable-path">
+          <h3>{t('FV / TV sin pulso','FV / TV sem pulso')}</h3>
+          <p>{t('Fibrilación ventricular o taquicardia ventricular sin pulso','Fibrilhação ventricular ou taquicardia ventricular sem pulso')}</p>
+          <strong className="block my-2">{t('1 choque → RCP inmediata durante 2 min','1 choque → RCP imediata durante 2 min')}</strong>
+          <ol className="space-y-2">
+            <li className="border-t pt-2"><b>{t('Tras el 3.er choque','Após o 3.º choque')}</b><br/>{t('Adrenalina 1 mg IV y amiodarona 300 mg IV.','Adrenalina 1 mg IV e amiodarona 300 mg IV.')}</li>
+            <li className="border-t pt-2"><b>{t('Tras el 5.º choque','Após o 5.º choque')}</b><br/>{t('Amiodarona 150 mg IV adicional.','Amiodarona 150 mg IV adicional.')}</li>
+          </ol>
+          <p className="mt-2 text-sm">{t('Contar también los choques por recurrencia. La serie inicial excepcional de choques consecutivos cuenta como uno para la medicación.','Contar também os choques por recorrência. A série inicial excecional de choques consecutivos conta como um para a medicação.')}</p>
+        </div>
+        <div className="flow-node route-1" data-testid="nonshockable-path">
+          <h3>{t('Asistolia / AESP','Assistolia / AESP')}</h3>
+          <p>{t('Asistolia o actividad eléctrica sin pulso','Assistolia ou atividade elétrica sem pulso')}</p>
+          <strong className="block my-2">{t('Sin choque → RCP durante 2 min','Sem choque → RCP durante 2 min')}</strong>
+          <p className="border-t pt-2">{t('Adrenalina 1 mg IV lo antes posible. Si cambia el ritmo, seguir la rama correspondiente.','Adrenalina 1 mg IV logo que possível. Se o ritmo mudar, seguir o ramo correspondente.')}</p>
+        </div>
       </div>
       {node(t('↻ Reevaluar el ritmo cada 2 min','↻ Reavaliar o ritmo a cada 2 min'),t('Una vez iniciada, repetir adrenalina cada 3–5 min durante el soporte avanzado. Tratar causas reversibles en paralelo.','Depois de iniciada, repetir adrenalina a cada 3–5 min durante o suporte avançado. Tratar causas reversíveis em paralelo.'),'join')}
       {arrow}
