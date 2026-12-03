@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CASES } from './__fixtures__/corpus';
-import { emptyState, integrate, makeDoc, setOverride, upsertDoc } from './engine';
+import { emptyState, integrate, makeDoc, setOverride, sourceContext, upsertDoc } from './engine';
 import { buildJson, buildReport, planFieldApplication, REPORT_KINDS, type ReportLabels } from './reports';
 import { SECTIONS, type Section } from './terms';
 
@@ -12,6 +12,95 @@ const labels: ReportLabels = {
 const stateOf = (id: string) => CASES.find(testCase => testCase.id.startsWith(id))!.docs.reduce(upsertDoc, emptyState());
 
 describe('reports', () => {
+  it('keeps the written episode timestamp reviewable and distinct from the sample time', () => {
+    // Original synthetic documentary report, including its CRLF and final newline.
+    const text = [
+      'INFORME SINTETICO WORK LOOP - NO USO ASISTENCIAL',
+      'Fecha del episodio: 03/12/2026 10:15',
+      'Motivo de consulta: evaluacion de importacion documental.',
+      'Historia: niega dolor torácico. No se registran datos personales.',
+      'Antecedentes personales: antecedente sintetico, fecha 01/12/2026.',
+      'Alergias: no constan en el informe previo; pendientes de confirmar.',
+      'Medicación habitual: no documentada; no afirmar ausencia.',
+      'Exploración física: datos no aportados.',
+      'Constantes vitales: frecuencia cardiaca 80 lpm; temperatura 36.5 C.',
+      'Analítica: sodio 140 mmol/L, muestra del 03/12/2026 09:50.',
+      'Valoración médica: incertidumbre sintetica; sin diagnostico confirmado.',
+      'Tratamientos administrados: no documentados.',
+      'Evolución: pendiente de reevaluacion.',
+      'Plan: revisar el texto original; sin recomendaciones terapeuticas.',
+      '',
+    ].join('\r\n');
+    const header = 'Fecha del episodio: 03/12/2026 10:15';
+    const doc = makeDoc({ id: 'synthetic', name: 'Informe sintético', kind: 'text', text });
+    const state = upsertDoc(emptyState(), doc);
+    const note = integrate(state);
+    const item = note.items.find(candidate => candidate.raw === header)!;
+    const start = text.indexOf(header);
+    expect(item).toMatchObject({
+      section: 'unassigned', guessed: false, text: header, date: '2026-12-03', time: '10:15',
+      facts: [], med: null, allergy: null, sources: [{ docId: doc.id, start, end: start + header.length }],
+    });
+    expect(sourceContext(state, item.sources[0]!)).toMatchObject({ docName: doc.name, quote: header });
+    const lab = note.items.find(candidate => candidate.section === 'labs' && candidate.raw.includes('140 mmol/L'));
+    expect(lab).toMatchObject({ time: '09:50', facts: [expect.objectContaining({ value: '140', time: '09:50' })] });
+    const history = note.items.find(candidate => candidate.raw.startsWith('Historia: niega'))!;
+    const reviewedState = setOverride(state, history.key, { section: 'hpi' });
+    const reviewed = integrate(reviewedState);
+    const trace = JSON.parse(buildJson(reviewedState, reviewed));
+    expect(trace.items.filter((entry: { original: string }) => entry.original === header)).toMatchObject([{
+      text: header, section: 'unassigned', sources: [{ document: doc.id, start, end: start + header.length }],
+    }]);
+    expect(trace.documents[0].text).toBeUndefined();
+    const report = buildReport('emergency', reviewed, labels, reviewedState);
+    expect(report.text.match(/10:15/g)).toHaveLength(1);
+    expect(report.text).toContain(`- ${header}`);
+    expect(report.text).toContain('sodio 140 mmol/L, muestra del 03/12/2026 09:50.');
+    const fields = { chief: '', hpi: '', pmh: '', meds: '', allergies: '', exam: '', problems: '', plan: '' };
+    const applied = planFieldApplication(reviewed, fields, sections);
+    expect(applied.next.hpi).toContain(history.raw);
+    expect(applied.noTarget).toContain(item.key);
+    expect(Object.values(applied.next).join('\n')).not.toContain(header);
+  });
+
+  it.each([
+    ['Data do episódio：03/12/2026 10:15 h', '10:15'],
+    ['Date of the episode: 2026-12-03 - 10:15', '10:15'],
+    ['Fecha del episodio: 03/12/2026 h 10:15.', '10:15'],
+    ['Fecha del episodio: 03/12/2026', null],
+  ])('keeps the literal header %s with only its written time', (header, time) => {
+    const text = `${header}\nAnalítica: sodio 140 mmol/L, extracción 03/12/2026 09:50.`;
+    const doc = makeDoc({ id: 'source', name: 'source', kind: 'text', text });
+    expect(doc.docTime).toBe('09:50');
+    const note = integrate(upsertDoc(emptyState(), doc));
+    expect(note.items.find(item => item.raw === header)).toMatchObject({ section: 'unassigned', time });
+  });
+
+  it('preserves a time written with an attached hour suffix without borrowing the document time', () => {
+    const header = 'Fecha del episodio: 03/12/2026 10:15h';
+    const doc = makeDoc({ id: 'source', name: 'source', kind: 'text', text: `${header}\nFecha de extracción: 03/12/2026 09:50` });
+    const state = upsertDoc(emptyState(), doc);
+    const note = integrate(state);
+    expect(note.items.find(item => item.raw === header)).toMatchObject({ section: 'unassigned', time: null });
+    const report = buildReport('emergency', note, labels, state);
+    expect(doc.docTime).toBe('09:50');
+    expect(report.text).toContain(`- ${header}`);
+    expect(report.text).not.toContain('09:50');
+  });
+
+  it('keeps other document dates as context and excludes identifying or unexpected numeric text', () => {
+    const text = [
+      'Fecha de nacimiento: 01/01/1990', 'Fecha: 03/12/2026 10:15',
+      'Fecha del episodio: 03/12/2026 10:15 123456', 'Fecha de extracción: 03/12/2026 09:50',
+      'Analítica: sodio 140 mmol/L.',
+    ].join('\n');
+    const state = upsertDoc(emptyState(), makeDoc({ id: 'lab', name: 'lab', kind: 'text', text }));
+    const note = integrate(state);
+    expect(note.items.map(item => item.raw)).toEqual(['sodio 140 mmol/L.']);
+    expect(note.items[0]?.time).toBe('09:50');
+    expect(buildReport('emergency', note, labels, state).text).not.toMatch(/10:15|1990|123456/);
+  });
+
   it('every line of every report is an item text: nothing is generated', () => {
     for (const testCase of CASES) {
       const state = testCase.docs.reduce(upsertDoc, emptyState());
