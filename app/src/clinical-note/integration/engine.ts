@@ -170,7 +170,8 @@ function detectHeading(text: string): Heading | null {
 
 /* ---------- dates, negations, identity ---------- */
 const DATE_RE = /\b(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})\b|\b(\d{4})-(\d{2})-(\d{2})\b/g;
-const TIME_AFTER = /^\s*(?:t|[-–,]\s*|h\s*|a\s+las\s+)?\s*([01]?\d|2[0-3]):([0-5]\d)\b/i;
+const TIME_AFTER_DATE = /\s*(?:t|[-–,]\s*|h\s*|a\s+las\s+)?\s*([01]?\d|2[0-3]):([0-5]\d)/;
+const TIME_AFTER = new RegExp(`^${TIME_AFTER_DATE.source}\\b`, 'i');
 function dateFromMatch(match: RegExpMatchArray): string | null {
   let year: number; let month: number; let day: number;
   if (match[4]) { year = Number(match[4]); month = Number(match[5]); day = Number(match[6]); }
@@ -644,7 +645,8 @@ function inlineSegments(text: string, from: number, to: number): [number, number
   return bounds.slice(0, -1).map((a, i) => [from + a, from + (bounds[i + 1] ?? slice.length)] as [number, number]);
 }
 
-type Raw = { section: Section; guessed: boolean; start: number; end: number; ctx: Ctx; medicationNegated?: boolean; /** The entry's own date: dates written inside its text do not replace it. */ fixedDate?: string };
+type Raw = { section: Section; guessed: boolean; start: number; end: number; ctx: Ctx; medicationNegated?: boolean; episodeDateHeader?: true; /** The entry's own date: dates written inside its text do not replace it. */ fixedDate?: string };
+const EPISODE_DATE_HEADER = new RegExp(`^(?:fecha del episodio|data do episodio|date of (?:the )?episode)\\s*[:：]\\s*${DATE_TOKEN}(?:${TIME_AFTER_DATE.source}(?:\\s*h)?)?\\.?$`);
 /** "[2026-05-02] Urgencia: pneumonia …": a dated history entry with its own date and type label. */
 const DATED_ENTRY = /^\s*\[?(\d{4}-\d{2}-\d{2})\]?\s*[-–:]?\s*([\p{L}][\p{L} ]{2,25}?)\s*:\s*(\S.*)$/u;
 const PLAN_MEDICATION_ACTION = '(?:administrar|iniciar|pautar|prescr(?:ibir|ever)|indicar|dar|tomar|usar|reintrodu(?:cir|zir)|continuar)';
@@ -799,7 +801,12 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
     } else if (/^\s*(?:fecha|data|date)[^:：]{0,25}[:：]\s*[\d/.\-\s:hH]+$/iu.test(line.text)) {
       flushParagraph();
       const found = findDateTime(line.text);
-      if (found) ctx = { date: found.date, time: found.time };
+      if (found) {
+        ctx = { date: found.date, time: found.time };
+        if (EPISODE_DATE_HEADER.test(fold(line.text))) {
+          raws.push({ section: 'unassigned', guessed: false, start: line.start, end: line.end, ctx, episodeDateHeader: true });
+        }
+      }
       continue;
     } else if (hasLocalIdentifierLabel(line.text)) { excluded += 1; continue; }
     const dated = header ? null : DATED_ENTRY.exec(line.text);
@@ -924,7 +931,8 @@ export function integrate(state: IntegrationState, options: IntegrationOptions =
       let allergy = section === 'allergies' ? parseAllergy(text) : null;
       if (correction?.kind === 'allergy') allergy = { name: correction.to, key: drugKey(correction.to), polarity: 'allergic', reaction: correction.reaction };
       if (correction?.kind === 'med_dose') med = { drug: correction.subject, key: drugKey(correction.subject), dose: correction.to, freq: FREQ_RE.exec(folded)?.[1] ?? null, route: null, status: 'habitual', action: true };
-      previous = medicationNegated ? null : { text, med };
+      // A date header between two medication lines does not interrupt their existing attribution.
+      if (!raw.episodeDateHeader) previous = medicationNegated ? null : { text, med };
       const item: Item = {
         key, section, docId: doc.id, scope: doc.scope, start: raw.start, end: raw.end, raw: text, text, edited: false, manual: false,
         guessed: raw.guessed, negated, negations: negation.terms, date, time, superseded: null,
