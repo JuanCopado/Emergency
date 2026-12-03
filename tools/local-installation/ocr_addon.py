@@ -10,6 +10,9 @@ import sys
 import sysconfig
 import tempfile
 import zipfile
+from dataclasses import dataclass
+from collections.abc import Mapping
+from types import MappingProxyType
 
 import local_installation as local
 
@@ -20,6 +23,15 @@ LARGE_FILES = {
     'site/cv2/opencv_videoio_ffmpeg510_64.dll': 41_171_968,
 }
 LARGE_WHEEL = 'opencv_python-5.1.0.95-cp37-abi3-win_amd64.whl'
+
+
+@dataclass(frozen=True)
+class InstalledAddon:
+    directory: Path
+    files: Mapping[str, tuple[int, str]]
+
+    def verify(self):
+        _verify_tree(self.directory, self.files)
 
 
 def _safe_member(name):
@@ -44,14 +56,16 @@ def _verify_file(path, size, sha):
     return path
 
 
-def _configuration(release_root):
+def _configuration(release_root, verified_files):
     """The caller must have authenticated the outer release including both files."""
     lock = local.regular_bytes(release_root / LOCK, 32 * 1024)
+    local.require((len(lock), local.digest(lock)) == verified_files[LOCK], 'Verified OCR lock changed')
     spec = local.object_json(lock)
     local.require(spec['schema'] == 'emergency.ocr-add-on.v1'
                   and spec['python'] == list(sys.version_info[:2]) == [3, 12]
                   and spec['platform'] == sysconfig.get_platform() == 'win-amd64', 'Unsupported OCR add-on platform')
     index = local.regular_bytes(release_root / INDEX, 512 * 1024)
+    local.require((len(index), local.digest(index)) == verified_files[INDEX], 'Verified OCR file index changed')
     local.require(local.digest(index) == spec['files_index_sha256'], 'OCR file index hash differs')
     files = {}
     for line in index.decode('ascii').splitlines():
@@ -86,10 +100,10 @@ def _verify_tree(directory, files):
     return directory
 
 
-def installed_addon(root, release_root):
-    _, version, files = _configuration(release_root)
+def installed_addon(root, release_root, verified_files):
+    _, version, files = _configuration(release_root, verified_files)
     directory = local.no_links(root / 'ocr-addon' / version)
-    return _verify_tree(directory, files) if directory.is_dir() else None
+    return InstalledAddon(directory, MappingProxyType(files)) if directory.is_dir() else None
 
 
 def _unpack_wheel(wheel, stage, files, written):
@@ -107,9 +121,9 @@ def _unpack_wheel(wheel, stage, files, written):
             written.add(path)
 
 
-def prepare_addon(root, release_root, wheelhouse, models):
+def prepare_addon(root, release_root, wheelhouse, models, verified_files):
     """Assemble only the exact official bytes pinned inside the installed release."""
-    spec, version, files = _configuration(release_root)
+    spec, version, files = _configuration(release_root, verified_files)
     parent = local.no_links(root / 'ocr-addon')
     parent.mkdir(exist_ok=True)
     destination = local.no_links(parent / version)

@@ -222,7 +222,7 @@ def _worker():
 
 class BackendSession:
     """Caller MUST authenticate the outer release before constructing this object."""
-    def __init__(self, release_root, ui_port, revision, python_executable=None, installation_root=None):
+    def __init__(self, release_root, ui_port, revision, python_executable=None, installation_root=None, manifest_pin=None):
         from backend_bundle import verify_backend, clean_environment, PACKAGES
         if type(ui_port) is not int or not 1 <= ui_port <= 65535 or not re.fullmatch('[a-f0-9]{40}', revision):
             raise BackendUnavailable('Invalid UI revision or port')
@@ -235,7 +235,8 @@ class BackendSession:
         self._ui_port = ui_port
         self.revision = revision
         self.release_root = Path(release_root).absolute()
-        runtime = verify_backend(self.release_root)
+        verified_files = {}
+        runtime = verify_backend(self.release_root, verified_files, manifest_pin)
         if runtime['source_sha'] != revision:
             raise BackendUnavailable('Backend and UI revision differ')
         python = str(python_executable or sys.executable)
@@ -268,20 +269,23 @@ class BackendSession:
                     or type(ready['port']) is not int or not 1 <= ready['port'] <= 65535):
                 raise BackendUnavailable('Clinical worker did not become ready')
             self._port = ready['port']
-            if installation_root is not None:
-                self._configure_ocr(Path(installation_root), python)
+            if installation_root is not None and manifest_pin is not None:
+                self._configure_ocr(Path(installation_root), python, verified_files)
         except (BackendUnavailable, OSError, ValueError, subprocess.SubprocessError, queue.Empty):
             self.close()
             raise BackendUnavailable('Clinical worker runtime is unavailable') from None
 
-    def _configure_ocr(self, installation_root, python):
+    def _configure_ocr(self, installation_root, python, verified_files):
         from ocr_addon import installed_addon
         from ocr_process import OcrProcess
         try:
-            addon = installed_addon(installation_root, self.release_root)
+            addon = installed_addon(installation_root, self.release_root, verified_files)
             if addon is not None:
-                self._ocr = OcrProcess(python=python, worker=self.release_root / 'backend/launcher/ocr_worker.py',
-                                       addon=addon, temporary=self.temp_directory)
+                launcher = 'backend/launcher/'
+                dependencies = tuple((self.release_root / (launcher + name), *verified_files[launcher + name])
+                                     for name in ('ocr_worker.py', 'ocr_engines.py', 'backend_runtime.py'))
+                self._ocr = OcrProcess(python=python, worker=self.release_root / (launcher + 'ocr_worker.py'),
+                                       addon=addon, temporary=self.temp_directory, dependencies=dependencies)
         except (OSError, ValueError, KeyError, TypeError):
             # A missing or changed add-on is never executed. Other local features still work.
             self._ocr = None

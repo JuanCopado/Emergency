@@ -72,6 +72,20 @@ describe('OCR direct upload (PDF or image, local service, review on the same scr
     const illegible = screen.getAllByTestId('ocr-field').filter(field => within(field).queryByTestId('ocr-field-confirm') === null);
     expect(illegible.length).toBeGreaterThan(0);
   });
+  it('removes a reviewed source and its original without restoring old confirmations', async () => {
+    mockService('ok'); setup(); await choose(); await screen.findByTestId('ocr-image');
+    fireEvent.click(screen.getByTestId('ocr-identity-confirm'));
+    for (const field of screen.getAllByTestId('ocr-field')) fireEvent.click(within(field).getByTestId('ocr-field-confirm'));
+    fireEvent.click(screen.getByTestId('ocr-apply'));
+    expect(screen.getByTestId('ocr-reviewed-originals')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Quitar documento' }));
+    expect(screen.queryByTestId('ocr-reviewed-originals')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('ocr-page')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('ocr-apply')).not.toBeInTheDocument();
+    await choose(); await screen.findByTestId('ocr-image');
+    expect(screen.getByTestId('ocr-identity-confirm')).not.toBeChecked();
+    expect(screen.getByTestId('ocr-apply')).toBeDisabled();
+  });
   it('accepts a manually reviewed transcript only after identity and keeps the verified original across remount', async () => {
     const a = 'Historia: niega dolor torácico.';
     const b = 'Historia: niega dolor toracico.';

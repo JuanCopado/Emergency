@@ -102,8 +102,18 @@ def _serve(root, expected_version):
     local.require(os.path.samefile(Path(__file__).parent, directory / "backend/launcher"), "Run the authenticated release bootstrap")
     runtime = Path(root) / "runtimes" / runtime_fingerprint(directory)
     python = verify_runtime(runtime, runtime_fingerprint(directory))
-    with make_stable_server(root, verify_release=auth.active_signed_snapshot,
-                            backend_factory=lambda d, p, r: BackendSession(d, p, r, python_executable=python, installation_root=root)) as server:
+    manifest_pin = None
+
+    def verify_active(installation):
+        nonlocal manifest_pin
+        snapshot = auth.active_signed_snapshot(installation)
+        row = snapshot[2]["backend/BACKEND_MANIFEST.json"]
+        manifest_pin = row["size"], row["sha256"]
+        return snapshot
+
+    with make_stable_server(root, verify_release=verify_active,
+                            backend_factory=lambda d, p, r: BackendSession(d, p, r, python_executable=python,
+                                                                          installation_root=root, manifest_pin=manifest_pin)) as server:
         def stop_on_parent_exit():
             while sys.stdin.buffer.read(1):
                 pass
@@ -165,8 +175,9 @@ def main():
         lease = RuntimeLease(root)
         try:
             with local.writer(root):
-                directory, manifest, _, _ = auth.active_signed_snapshot(root)
-                installed = prepare_addon(root, directory, args.wheelhouse, args.models)
+                directory, manifest, files, _ = auth.active_signed_snapshot(root)
+                pins = {name: (row["size"], row["sha256"]) for name, row in files.items()}
+                installed = prepare_addon(root, directory, args.wheelhouse, args.models, pins)
                 result = {"source_sha": manifest["source_sha"], "addon": installed.name,
                           "status": "provisioned", "ready": False,
                           "next": "explicit_restart_and_ocr_health_check"}

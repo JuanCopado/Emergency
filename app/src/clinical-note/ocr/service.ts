@@ -28,7 +28,7 @@ function installedHeaders(): Record<string, string> {
 }
 
 function requestAt(path: 'health' | 'recognize', headers: Record<string, string>, body: object, signal: AbortSignal | undefined, fetcher: typeof fetch) {
-  const timeout = AbortSignal.timeout(path === 'health' ? 12_000 : 52_000);
+  const timeout = AbortSignal.timeout(path === 'health' ? 18_000 : 60_000);
   return fetcher(`${OCR_SERVICE_BASE}/${path}`, {
     method: 'POST', mode: 'same-origin', credentials: 'omit', redirect: 'error', cache: 'no-store',
     headers, body: JSON.stringify(body), signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
