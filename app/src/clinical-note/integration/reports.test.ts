@@ -13,6 +13,80 @@ const labels: ReportLabels = {
 const stateOf = (id: string) => CASES.find(testCase => testCase.id.startsWith(id))!.docs.reduce(upsertDoc, emptyState());
 
 describe('reports', () => {
+  it('A01 routes an explicit change during observation to the current timeline with its literal source', () => {
+    const event = 'Dos horas después, durante la observación en urgencias, refiere que la tos ha cedido.';
+    const doc = makeDoc({ id: 'A', name: 'A', kind: 'paste', docTime: '10:15', text: `Acude hoy por tos.\n${event}` });
+    const state = upsertDoc(emptyState(), doc);
+    const note = integrate(state, { quickPasteId: doc.id });
+    const item = note.items.find(candidate => candidate.raw === event)!;
+    expect(item).toMatchObject({ section: 'evolution', scope: 'current', time: null });
+    expect(sourceContext(state, item.sources[0]!)).toMatchObject({ docName: 'A', quote: event });
+    const fields = { chief: '', hpi: '', pmh: '', meds: '', allergies: '', exam: '', problems: '', plan: '' };
+    const transfer = planFieldApplication(note, fields, sections);
+    expect(transfer.next.hpi).toBe('Acude hoy por tos.');
+    expect(Object.values(transfer.collections)).toEqual([
+      { bucket: 'timeline', item: { event, source: `integration:${item.key}`, time_label: '' } },
+    ]);
+    const report = buildReport('evolution', note, labels, state);
+    expect(report.text).toContain(event);
+    expect(report.missing).not.toContain('evolution');
+    expect(JSON.parse(buildJson(state, note)).items).toContainEqual(expect.objectContaining({ original: event, section: 'evolution' }));
+
+    const prior = upsertDoc(emptyState(), { ...doc, scope: 'prior' });
+    const priorNote = integrate(prior, { quickPasteId: doc.id });
+    expect(Object.values(planFieldApplication(priorNote, fields, sections).collections)).toEqual([]);
+    expect(buildReport('evolution', priorNote, labels, prior).missing).toContain('evolution');
+  });
+
+  it.each([
+    ['paste', 'Dos horas después, durante la observación en urgencias, refiere que el dolor abdominal ha mejorado.'],
+    ['text', '30 minutos más tarde, en la reevaluación en urgencias, el dolor abdominal ha mejorado.'],
+    ['pdf', 'Dos horas después, durante la observación en urgencias, el dolor abdominal no ha mejorado.'],
+    ['text', 'Tras dos horas de observación en urgencias, la disnea ha mejorado.'],
+    ['pdf', 'Tras 30 minutos de observación en urgencias, la disnea no ha mejorado.'],
+  ] as const)('A01 routes a documented change from %s with its source and no inferred time', (kind, event) => {
+    const doc = makeDoc({ id: 'B', name: 'B', kind, docTime: '10:15', text: `Acude hoy por dolor abdominal.\n${event}` });
+    const state = { ...upsertDoc(emptyState(), doc), confirmedDocIds: [doc.id] };
+    const note = integrate(state, kind === 'paste' ? { quickPasteId: doc.id } : {});
+    const item = note.items.find(candidate => candidate.raw === event)!;
+    expect(item).toMatchObject({ section: 'evolution', scope: 'current', time: null });
+    expect(sourceContext(state, item.sources[0]!)).toMatchObject({ docName: 'B', quote: event });
+    expect(buildReport('evolution', note, labels, state).text).toContain(event);
+    const prior = { ...state, docs: [{ ...doc, scope: 'prior' as const }] };
+    expect(integrate(prior).items.some(candidate => candidate.section === 'evolution')).toBe(false);
+  });
+
+  it.each([
+    'Dos horas después, durante la observación en urgencias, valorar si el dolor abdominal ha mejorado.',
+    'Dos horas después, durante la observación en urgencias de la visita previa, el dolor abdominal ha mejorado.',
+    'Dos horas después, durante la observación en urgencias, el médico pregunta si ha mejorado.',
+    'Dos horas después, durante la observación en urgencias, el padre ha cedido.',
+    'Dos horas después, durante la observación en urgencias, el conflicto familiar ha mejorado.',
+    'Dos horas después, durante la observación en urgencias, el dolor del padre ha mejorado.',
+    'Tras dos horas de observación en urgencias, la disnea quizá ha mejorado.',
+    'Aquellas horas después, durante la observación en urgencias, el dolor abdominal ha mejorado.',
+  ])('A01 leaves prospective or ambiguous statements out of evolution: %s', text => {
+    const doc = makeDoc({ id: 'B', name: 'B', kind: 'pdf', text });
+    const state = { ...upsertDoc(emptyState(), doc), confirmedDocIds: [doc.id] };
+    expect(integrate(state).items.some(item => item.section === 'evolution')).toBe(false);
+  });
+
+  it('A01 preserves the explicitly selected plan heading in a current report', () => {
+    const event = 'Dos horas después, durante la observación en urgencias, el dolor abdominal ha mejorado.';
+    const doc = makeDoc({ id: 'B', name: 'B', kind: 'pdf', text: `Plan:\n${event}` });
+    const note = integrate(upsertDoc(emptyState(), doc));
+    expect(note.items.find(item => item.raw === event)).toMatchObject({ section: 'plan' });
+  });
+
+  it.each([
+    'Refiere tos desde hace dos horas, antes de acudir.',
+    'Dos horas después del inicio de la tos, refiere disnea antes de acudir.',
+  ])('A01 keeps pre-arrival symptoms out of the timeline: %s', text => {
+    const doc = makeDoc({ id: 'A', name: 'A', kind: 'paste', text });
+    const note = integrate(upsertDoc(emptyState(), doc), { quickPasteId: doc.id });
+    expect(note.items).toMatchObject([{ section: 'hpi', raw: text }]);
+  });
+
   it('keeps the written episode timestamp reviewable and distinct from the sample time', () => {
     // Original synthetic documentary report, including its CRLF and final newline.
     const text = [

@@ -66,6 +66,30 @@ it('shows the existing NEWS2 authorization condition next to the number without 
   expect(fetcher).toHaveBeenCalledTimes(1);
 });
 
+it('imports the displayed NEWS2 scale label as the canonical number', async () => {
+  const fetcher = mockFetch();
+  await renderAt('/scores?score=news2', [{ path: '/scores', element: <ClinicalScores /> }], 'es');
+  const dropdown = await screen.findByRole('combobox', { name: /^Escala SpO₂/ });
+  const authorization = screen.getByRole('combobox', { name: /Escala 2 autorizada por insuficiencia hipercápnica/ });
+  const displayedLabel = within(dropdown).getByRole('option', { name: '1 · Escala habitual' }).textContent;
+  fireEvent.click(screen.getByRole('radio', { name: 'Importar PDF o analítica' }));
+  const document = screen.getByLabelText('O pegue una analítica');
+  fireEvent.change(document, { target: { value: 'Escala SpO₂: 1' } });
+  expect(dropdown).toHaveValue('1');
+  fireEvent.change(document, { target: { value: 'Escala SpO₂: 1 · texto desconocido' } });
+  expect(dropdown).toHaveValue('');
+  fireEvent.change(document, { target: { value: `Escala SpO₂: ${displayedLabel}` } });
+  expect(dropdown).toHaveValue('1');
+  expect(authorization).toHaveValue('');
+  expect(fetcher).toHaveBeenCalledTimes(1);
+  fireEvent.change(authorization, { target: { value: 'false' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Calcular' }));
+  await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(2));
+  expect(JSON.parse(String(fetcher.mock.calls[1]?.[1]?.body)).values).toEqual({
+    spo2_scale: 1, scale2_authorized_hypercapnic_failure: false,
+  });
+});
+
 it('uses the same visible choices for FAST and preserves Spanish fallback metadata', async () => {
   mockFetch();
   await renderAt('/fast', [{ path: '/fast', element: <>

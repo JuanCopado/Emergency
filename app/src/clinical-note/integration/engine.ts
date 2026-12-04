@@ -12,7 +12,7 @@
  */
 import { hasLocalIdentifierLabel } from '../privacy';
 import { fold } from '../textStructuring';
-import { classifyFragment } from '../suggestFields';
+import { classifyFragment, QUICK_NEGATED_SYMPTOM, relativeObservation } from '../suggestFields';
 import { detectLanguage, documentTypeOf, isCorrectedReissue, supportOf } from './docinfo';
 import { judgeIdentities } from './identity';
 import { classesOf, sameListedClass } from './drugClasses';
@@ -556,7 +556,6 @@ const HISTORY_NARRATIVE = /^(?:(?:antecedente de|episodios previos de)\s+|(?:sum
 const SURGERY_NARRATIVE = /^(?:intervencion quirurgica|cirugia)\b[^.;]*\ben (?:19|20)\d{2}\b/;
 const NOW_NARRATIVE = /^acude hoy por\b/;
 const QUICK_PRESENT_NARRATIVE = /^desde (?:ayer|hoy|anoche|esta manana) (?:presenta|refiere|empezo|comenzo)\b/;
-const QUICK_NEGATED_SYMPTOM = /^(?:niega|nega|denies)\s+(?:dolor|dor|tos|tosse|disnea|dispneia|fiebre|febre|pain|cough|fever|shortness of breath)\b/;
 const ALLERGIES_UNDOCUMENTED = /^(?:(?:alergias?(?: medicamentosas)?|(?:drug )?allergies|reaccion|reacao|reaction)[: ]+)?(?:no aportad[oa]s?|no constan?|no documentad[oa]s?|nao constam?|nao documentad[oa]s?|not provided|not documented|unknown|desconocidas?|desconhecidas?)[.!]?$/;
 const MEDS_UNDOCUMENTED = /^(?:(?:(?:medicacion|medicacao|tratamiento|tratamento) habitual|home medications?)[: ]+)?(?:no aportad[oa]s?|no constan?|no documentad[oa]s?|nao consta[m]?|nao documentad[oa]s?|not provided|not documented|unknown|desconocid[oa]s?|desconhecid[oa]s?)[.!]?$/;
 
@@ -673,7 +672,7 @@ function inlineSegments(text: string, from: number, to: number): [number, number
   return bounds.slice(0, -1).map((a, i) => [from + a, from + (bounds[i + 1] ?? slice.length)] as [number, number]);
 }
 
-type Raw = { section: Section; guessed: boolean; start: number; end: number; ctx: Ctx; medicationNegated?: boolean; episodeDateHeader?: true; /** The entry's own date: dates written inside its text do not replace it. */ fixedDate?: string };
+type Raw = { section: Section; guessed: boolean; start: number; end: number; ctx: Ctx; relativeTime?: true; medicationNegated?: boolean; episodeDateHeader?: true; /** The entry's own date: dates written inside its text do not replace it. */ fixedDate?: string };
 const EPISODE_DATE_HEADER = new RegExp(`^(?:fecha del episodio|data do episodio|date of (?:the )?episode)\\s*[:：]\\s*${DATE_TOKEN}(?:${TIME_AFTER_DATE.source}(?:\\s*h)?)?\\.?$`);
 /** "[2026-05-02] Urgencia: pneumonia …": a dated history entry with its own date and type label. */
 const DATED_ENTRY = /^\s*\[?(\d{4}-\d{2}-\d{2})\]?\s*[-–:]?\s*([\p{L}][\p{L} ]{2,25}?)\s*:\s*(\S.*)$/u;
@@ -748,6 +747,13 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
         const start = a + relativeStart; const end = a + relativeEnd;
         const literal = text.slice(start, end);
         const folded = fold(literal);
+        if (doc.scope === 'current' && defaultSection === null && (effectivePlanStart === undefined || start < effectivePlanStart) && relativeObservation(folded)) {
+          flushParagraph();
+          const [eventStart, eventEnd] = trimRange(text, start, end)!;
+          addRaw({ section: 'evolution', guessed: true, start: eventStart, end: eventEnd, ctx, relativeTime: true });
+          section = 'unassigned'; guessed = false; previous = null;
+          continue;
+        }
         const canonical = classifyLine(literal)?.section;
         const narrative = quickPaste ? quickNarrativeSection(literal) : null;
         const missingMeds = quickPaste && /^(?:(?:medicacion|medicacao|tratamiento|tratamento) habitual|home medications?)\b/.test(folded) && undocumentedHistory(folded, 'meds');
@@ -817,7 +823,11 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
       pushHeadless(from, to);
       return;
     }
-    if (section === 'unassigned' || (quickPaste && guessed && defaultSection === null)) {
+    // A headingless report may follow a previously inferred section with a new observation.
+    // Explicit headings, the selected plan and modality-specific report sections keep their precedence.
+    const observationAfterInferred = guessed && defaultSection === null && doc.scope === 'current'
+      && fold(lineText).includes(' en urgencias') && sentenceRanges(text, from, to).some(([a, b]) => relativeObservation(fold(text.slice(a, b))));
+    if (section === 'unassigned' || (quickPaste && guessed && defaultSection === null) || observationAfterInferred) {
       pushHeadless(from, to);
       return;
     }
@@ -957,7 +967,7 @@ export function integrate(state: IntegrationState, options: IntegrationOptions =
         : raw.section === 'ecg' && DATED_PRIOR_ECG.test(folded) ? findDateTime(text)
         : ownDateTime(text);
       const date = own?.date ?? raw.ctx.date ?? doc.docDate;
-      const unknownTime = UNKNOWN_EVENT_TIME.test(folded);
+      const unknownTime = raw.relativeTime || UNKNOWN_EVENT_TIME.test(folded);
       const time = own ? own.time : unknownTime ? null : raw.ctx.time ?? doc.docTime ?? null;
       const factCtx: Ctx = { date, time: own || unknownTime ? time : collect?.[2] ?? time, lang: (language ?? 'es').split('-')[0] ?? 'es' };
       const negated = startsNegated(text);

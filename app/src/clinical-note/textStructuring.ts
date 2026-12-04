@@ -30,6 +30,8 @@ export type WorkspaceSection = {
   applied: boolean;
   /** Destination proposed by suggestFields (rules, not the clinician); cleared as soon as the clinician decides. */
   inferred?: boolean;
+  /** Evolution suggested from a matching event in the current pasted source. */
+  sourceObservation?: true;
 };
 
 const ALIASES: Record<Exclude<SectionField, 'unassigned'>, string[]> = {

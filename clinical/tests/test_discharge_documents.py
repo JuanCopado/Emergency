@@ -5,11 +5,13 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from xml.etree import ElementTree
+from zipfile import ZipFile
 
 from pypdf import PdfReader
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from clinical_note_support import new_note
+from clinical_note_support import add_report, new_note
 from clinical_note_exporter import note_to_sections
 from clinical_note_api import dispatch, export_note_bytes
 
@@ -117,6 +119,53 @@ class DischargeDocumentTests(unittest.TestCase):
         self.assertIn(note_detail, combined_pdf)
         self.assertEqual(note, expected_note)
         self.assertEqual(json.loads(export_note_bytes(note, 'json')), expected_note)
+
+    def test_readable_exports_label_integrated_sources_without_changing_canonical_links(self):
+        evolution = 'Dos horas después, durante la observación en urgencias, refiere que la tos ha cedido.'
+        event_source = 'integration:a01-synthetic:evolution:006f2357'
+        legacy_source = 'integration:source-legacy.pdf'
+        manual_source = 'integration:manual:evolution:ed1c0d'
+        note = reviewed_note({**DISCHARGE, 'report': f'NOTA DE EVOLUCIÓN\n{evolution}'})
+        note['language'] = 'es-ES'
+        note['timeline'] = [
+            {'event': evolution, 'time_label': '', 'source': event_source},
+            {'event': 'Evolución sintética previa.', 'time_label': '09:00', 'source': legacy_source},
+            {'event': 'Revisión sintética añadida.', 'time_label': '', 'source': manual_source},
+            {'event': 'Entrada sintética sin fuente.', 'time_label': ''},
+            {'event': 'Entrada sintética independiente.', 'time_label': '', 'source': 'Fuente revisada'},
+        ]
+        add_report(note, 'laboratory_report', 'external_record', official_report='Analítica sintética.',
+                   source_reference=legacy_source, privacy_checked=True, burned_in_identifiers_checked=True)
+        canonical = json.loads(json.dumps(note))
+        for document in ('full', 'professional'):
+            for fmt in ('pdf', 'docx'):
+                with self.subTest(document=document, format=fmt):
+                    data = BytesIO(export_note_bytes(note, fmt, document))
+                    if fmt == 'pdf':
+                        output = '\n'.join(page.extract_text() for page in PdfReader(data).pages)
+                    else:
+                        with ZipFile(data) as archive:
+                            xml = ElementTree.fromstring(archive.read('word/document.xml'))
+                        output = ' '.join(xml.itertext())
+                    actual = ' '.join(output.split())
+                    self.assertEqual(actual.count(evolution), 2)
+                    self.assertIn(f'{evolution} [Documento integrado]', actual)
+                    self.assertIn('09:00: Evolución sintética previa. [Documento integrado]', actual)
+                    self.assertIn('Revisión sintética añadida. [Añadido manualmente]', actual)
+                    self.assertNotIn('Entrada sintética sin fuente. [', actual)
+                    self.assertIn('Entrada sintética independiente. [Fuente revisada]', actual)
+                    self.assertIn('Documento integrado', actual.split('Procedencia:', 1)[1])
+                    self.assertIn('Analítica sintética.', actual)
+                    self.assertNotIn('integration:', actual)
+                    self.assertNotIn('source-legacy.pdf', actual)
+
+        report_only = ' '.join(' '.join(page.extract_text().split()) for page in
+                               PdfReader(BytesIO(export_note_bytes(note, 'pdf', 'professional-report'))).pages)
+        self.assertIn(evolution, report_only)
+        self.assertNotIn('Evolución / línea temporal', report_only)
+        self.assertNotIn('Documento integrado', report_only)
+        self.assertEqual(json.loads(export_note_bytes(note, 'json')), canonical)
+        self.assertEqual(note, canonical)
 
     def test_report_only_requires_text_and_accepts_only_pdf(self):
         for discharge in (None, {**DISCHARGE, 'report': ' \t\n'}):

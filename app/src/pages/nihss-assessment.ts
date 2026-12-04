@@ -212,3 +212,13 @@ const itemHelp: Readonly<Record<string, NihssItemHelp>> = {
 export function nihssHelpFor(scoreId: string, fieldKey: string): NihssItemHelp | undefined {
   return scoreId === 'nihss' && Object.hasOwn(itemHelp, fieldKey) ? itemHelp[fieldKey] : undefined;
 }
+
+export function nihssOptionDescription(help: NihssItemHelp, value: string | number | boolean): string | undefined {
+  if (value === 'UN') {
+    return help.untestable
+      ? 'UN · No evaluable según el instrumento (sin total)'
+      : 'UN · Abstención técnica (sin total)';
+  }
+  const anchor = typeof value === 'number' ? help.anchors[String(value)] : undefined;
+  return anchor ? `${value} · ${anchor}` : undefined;
+}

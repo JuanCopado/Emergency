@@ -26,6 +26,25 @@ async function open() {
   return user;
 }
 
+it('A01 suggests an excluded current evolution, then rechecks the source scope before transfer', async () => {
+  const user = await open();
+  const event = 'Tras dos horas de observación en urgencias, la disnea no ha mejorado.';
+  fireEvent.change(screen.getByTestId('free-text-original'), { target: { value: event } });
+  const doc = await screen.findByTestId('integration-docs');
+  await user.click(screen.getByTestId('free-text-structure'));
+  await user.click(screen.getByTestId('free-text-suggest'));
+  const proposal = within(screen.getByTestId('free-text-sections')).getByRole('article');
+  expect(within(proposal).getByRole('combobox')).toHaveValue('evolution');
+  const include = within(proposal).getByRole('checkbox');
+  expect(include).not.toBeChecked();
+  await user.click(include);
+  await user.selectOptions(within(doc).getByRole('combobox'), 'prior');
+  await user.click(screen.getByTestId('free-text-apply'));
+  expect(screen.getByTestId('free-text-status')).toHaveTextContent(TEXT_WORKSPACE_COPY.es.applyNoTarget.replace('{{none}}', '1'));
+  await user.click(screen.getByTestId('free-text-generate'));
+  expect((screen.getByTestId('free-text-final') as HTMLTextAreaElement).value).not.toContain(event);
+});
+
 it('separates original, proposal and final document and never edits the original', async () => {
   const user = await open();
   const original = screen.getByTestId('free-text-original') as HTMLTextAreaElement;

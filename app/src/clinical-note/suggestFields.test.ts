@@ -44,3 +44,16 @@ it('does not touch sections that have a heading', () => {
   const out = suggestFields(base);
   expect(out).toEqual(base);
 });
+
+it('A01 suggests an excluded evolution only when a current-source event matches the entire fragment', () => {
+  const event = 'Dos horas después, durante la observación en urgencias, refiere que la tos ha cedido.';
+  const sections = structureText(event);
+  expect(suggestFields(sections)).toMatchObject([{ field: 'unassigned' }]);
+  expect(suggestFields(sections, raw => raw === event)).toMatchObject([{ raw: event, field: 'evolution', inferred: true, include: false }]);
+  const next = 'Tras dos horas de observación en urgencias, la disnea ha mejorado.';
+  expect(suggestFields(structureText(`${event}\n${next}`), () => true).map(section => section.body)).toEqual([event, next]);
+  const headed = structureText(`Plan: ${event}`);
+  expect(suggestFields(headed, () => true)).toEqual(headed);
+  expect(classifyFragment(event.replace('la tos', 'el padre'), () => true)).toBeNull();
+  expect(classifyFragment(event.replace('la tos', 'el conflicto familiar'), () => true)).toBeNull();
+});

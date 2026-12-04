@@ -31,7 +31,8 @@ try {
         await page.locator('main h1, main h2').first().waitFor();
         const tag = `${lang.code} ${width}px ${route}`;
         const data = await page.evaluate(() => {
-          const visible = el => !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+          // Chromium can retain layout boxes inside closed details without rendering their contents.
+          const visible = el => el.checkVisibility() && !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
           const controls = [...document.querySelectorAll('input, select, textarea, button')].filter(visible);
           const unnamed = controls.filter(el => !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby') && !el.labels?.length && !(el.innerText || '').trim() && !el.getAttribute('title')).length;
           // WCAG 2.5.8: the skip link is visually hidden until focused, and a link inside a sentence is exempt (inline).

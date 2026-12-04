@@ -13,13 +13,30 @@ import { localRevisionHeaders } from '../lib/individualTransport';
 
 import ScoreDocumentInput from '../components/ScoreDocumentInput';
 import { NihssAssessmentField, NihssAssessmentIntro } from './NihssAssessment';
-import { nihssHelpFor } from './nihss-assessment';
+import { nihssHelpFor, nihssOptionDescription } from './nihss-assessment';
 import { news2SpO2ScaleLabel, visibleScoreOptions } from './score-choice-presentation';
 import type { Field } from '../lib/score-document';
 
 type Score = {id:string;name:string;use:string;measures:string;version?:string;formula?:string;execution_note?:string;source_url:string;fields:Field[]};
 type Catalog = {revision:string;scores:Score[];total_scales:number;total_formulas:number;evidence:{status:string}};
 type Response = {score_id:string;revision:string;result:Record<string,unknown>;clinical_status:string};
+
+function documentFields(score: Score): Field[] {
+  if (score.id !== 'news2' && score.id !== 'nihss') return score.fields;
+  return score.fields.map(field => {
+    if (!field.options) return field;
+    const help = nihssHelpFor(score.id, field.key);
+    const options = [...field.options];
+    for (const option of field.options) {
+      const label = help
+        ? nihssOptionDescription(help, option.value)
+        : news2SpO2ScaleLabel(score.id, field.key, option.value);
+      if (label && label !== option.label) options.push({ ...option, label });
+    }
+    return options.length === field.options.length ? field : { ...field, options };
+  });
+}
+
 class ScoreServiceError extends Error {}
 const base = (import.meta.env.VITE_CLINICAL_NOTE_API_BASE ?? '').replace(/\/$/,'');
 async function post<T>(path:string, body:unknown, signal?:AbortSignal):Promise<T> {
@@ -113,7 +130,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
         <fieldset className="card p-4"><legend>{t('scores.entry')}</legend>
           {(['manual','document'] as const).map(m=><label key={m} className="me-4 inline-flex min-h-[44px] items-center gap-2"><input type="radio" name="entry" checked={mode===m} onChange={()=>{clear();setMode(m);}}/> {t(m==='manual'?'scores.manual':'scores.document')}</label>)}
         </fieldset>
-        {mode==='document'&&<ScoreDocumentInput key={id+resetId} fields={score.fields} onPick={edit} onValues={v=>{serial.current++;setValues(v);setResult(undefined);setError('');setBusy(false);}}/>}
+        {mode==='document'&&<ScoreDocumentInput key={id+resetId} fields={documentFields(score)} onPick={edit} onValues={v=>{serial.current++;setValues(v);setResult(undefined);setError('');setBusy(false);}}/>}
         {extended&&id==='cssrs'?<a className="btn-primary" href={score.source_url} target="_blank" rel="noreferrer">{tr("Abrir C-SSRS oficial","Abrir C-SSRS oficial","Open official C-SSRS","打开官方 C-SSRS")}</a>:<form noValidate onSubmit={e=>void calculate(e)} className="card p-4 space-y-4">
           <p>{t('scores.instructions')}</p>
           {score.id === 'nihss' && <NihssAssessmentIntro />}
