@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useFinalSourceChanged, useNoteDraftField } from './draft';
 import { assembleDocument, NOTE_FIELDS, planApplication, planFinalReplace, planFinalUndo, SECTION_FIELDS, snapshotWorkspaceFields, structureText, type ApplicationPlan, type FinalNoteField, type FinalNoteValues, type NoteField, type SectionField, type WorkspaceSection } from './textStructuring';
 import { suggestFields } from './suggestFields';
@@ -6,6 +6,8 @@ import { useTextWorkspaceCopy } from './textWorkspaceCopy';
 import FinalTextChangeSummary from './FinalTextChangeSummary';
 
 type Props = {
+  /** The quick-note input owns the single editable original on the note page. */
+  sharedSource?: boolean;
   /** Current content of the structured note fields (read only here). */
   current: Record<NoteField, string>;
   /** Receives the full next values and the fields that really changed; the page applies them through its own setters. */
@@ -35,7 +37,7 @@ function fill(template: string, values: Record<string, string | number>) {
  * 2) a proposal that only splits that text at headings already written in it; 3) a reviewed, freely
  * editable copy. Applying to the note appends to fields and never overwrites or duplicates content.
  */
-export default function FreeTextWorkspace({ current, onApply, onApplyProposal, finalCurrent, onApplyFinal, onUndoWorkspace, structuredPlanActive, structuredPlanTransferState, onReviewStructuredPlan, onGoExport, hasIdentifier }: Props) {
+export default function FreeTextWorkspace({ sharedSource = false, current, onApply, onApplyProposal, finalCurrent, onApplyFinal, onUndoWorkspace, structuredPlanActive, structuredPlanTransferState, onReviewStructuredPlan, onGoExport, hasIdentifier }: Props) {
   const copy = useTextWorkspaceCopy();
   const [text, setText] = useNoteDraftField('workspaceText');
   const [source, setSource] = useNoteDraftField('workspaceSource');
@@ -50,6 +52,7 @@ export default function FreeTextWorkspace({ current, onApply, onApplyProposal, f
   const proposalHeading = useRef<HTMLHeadingElement>(null);
   const composing = useRef(false);
   const copyRevision = useRef(0);
+  useEffect(() => { copyRevision.current += 1; }, [text]);
 
   const labels = copy.labels as Record<SectionField, string>;
   const stale = source !== null && source !== text;
@@ -213,7 +216,7 @@ export default function FreeTextWorkspace({ current, onApply, onApplyProposal, f
       <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div className={`${card} min-w-0`}>
           <h3 className="font-bold">{copy.originalTitle}</h3>
-          <label className="mt-3 block">
+          {!sharedSource && <label className="mt-3 block">
             <span className="label">{copy.originalLabel}</span>
             <textarea
               data-testid="free-text-original"
@@ -231,12 +234,12 @@ export default function FreeTextWorkspace({ current, onApply, onApplyProposal, f
                 if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); structure(); }
               }}
             />
-          </label>
+          </label>}
           <p className="mt-2 text-xs text-muted">{copy.originalUntouched} · {fill(copy.counter, { chars: text.length, lines })}</p>
           {stale && <p role="status" className="mt-2 rounded-xl border border-warn p-3 text-sm" data-testid="free-text-stale">{copy.stale}</p>}
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <button type="button" className="btn-primary min-h-11" disabled={!text.trim()} onClick={structure} data-testid="free-text-structure">{copy.structure}</button>
-            <span className="text-xs text-muted">{copy.structureHint}</span>
+            {!sharedSource && <span className="text-xs text-muted">{copy.structureHint}</span>}
             {hasHeadless && <button type="button" className="btn-ghost min-h-11" disabled={stale} onClick={suggest} data-testid="free-text-suggest" title={copy.suggestHint}>{copy.suggest}</button>}
             {sections && <button type="button" className="btn-ghost min-h-11" onClick={discard}>{copy.clear}</button>}
           </div>

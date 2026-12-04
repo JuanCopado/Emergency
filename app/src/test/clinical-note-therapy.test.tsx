@@ -36,6 +36,7 @@ function change(label: string, value: string) { fireEvent.change(screen.getByLab
 function tab(name: string) { fireEvent.click(screen.getByTestId(`note-tab-${name}`)); }
 async function openPlan(months = false) {
   await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote/> }], 'es');
+  tab('history');
   if (months) change('Unidad de edad', 'months');
   change('Edad', months ? '8' : '44');
   change('Motivo de consulta', 'SYNTHETIC_CASE');
@@ -623,7 +624,7 @@ describe('Exact therapeutic plan review', () => {
 
   it('sends a manual label without a catalogue module as the canonical query, with the explicit status and origin', async () => {
     await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote/> }], 'es');
-    change('Edad', '44'); change('Motivo de consulta', 'SYNTHETIC_CASE');
+    tab('history'); change('Edad', '44'); change('Motivo de consulta', 'SYNTHETIC_CASE');
     tab('plan');
     change('Diagnóstico o patología', 'EAP');
     fireEvent.click(screen.getByRole('checkbox', { name: THERAPY_COPY.es.allergies }));

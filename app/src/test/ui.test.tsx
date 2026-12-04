@@ -597,7 +597,7 @@ describe('Clinical note diagnostic workspace', () => {
     const user = userEvent.setup();
     await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote /> }], 'pt');
     await user.type(screen.getByLabelText('Origem'), 'Nome: João da Silva');
-    expect(screen.getByRole('alert')).toHaveTextContent('STOP');
+    expect(screen.getByText(/STOP/, { selector: '[role="alert"]' })).toBeVisible();
     await user.click(screen.getByRole('button', { name: 'Exportar' }));
     expect(screen.getByRole('button', { name: 'Word (.docx)' })).toBeDisabled();
   });

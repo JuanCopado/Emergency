@@ -2,6 +2,10 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import copy from './fastScoreAnswer.locales.json';
 import ClinicalValue from '../components/ClinicalValue';
+import { NihssAssessmentField, NihssAssessmentIntro } from './NihssAssessment';
+import { nihssHelpFor } from './nihss-assessment';
+import { news2SpO2ScaleLabel, visibleScoreOptions } from './score-choice-presentation';
+import { scoreLabel } from './scoreReviewRules';
 import { calculateScore, fetchScoreCatalog, scoreInputs, type AnswerSource, type ScoreCalculation, type ScoreCatalog } from '../lib/clinicalScoresApi';
 import { extractAnswer } from '../lib/fastAnswers';
 import { forgetCalculation, recallCalculations, rememberCalculation } from '../lib/caseMemory';
@@ -22,7 +26,8 @@ const loadCatalog = (source: AnswerSource) => (catalogs[source] ??= fetchScoreCa
  */
 export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { scoreId: string; text: string; source?: AnswerSource }) {
   const { i18n } = useTranslation();
-  const c = COPY[i18n.resolvedLanguage as keyof typeof COPY] ?? COPY.en;
+  const copyLang = i18n.resolvedLanguage as keyof typeof COPY;
+  const c = COPY[copyLang] ?? COPY.en;
   const prefix = useId();
   const extraction = useMemo(() => extractAnswer({ kind: source, id: scoreId }, text), [source, scoreId, text]);
   const [catalog, setCatalog] = useState<ScoreCatalog | null>(null);
@@ -78,6 +83,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
     if (key === 'consciousness') return (c.cons as Record<string, string>)[String(value)] ?? fallback;
     const known = (c.opts as Record<string, string>)[String(value)];
     if (known) return known;
+    if (score.id === 'glasgow-coma' && (copyLang === 'es' || copyLang === 'pt')) return scoreLabel(fallback, copyLang);
     return fallback;
   };
   const edit = (key: string, value: string) => {
@@ -102,18 +108,32 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
           {fill((c.amb as Record<string, string>)[item.reason] ?? item.reason, { field: label(item.field, item.field) })}
         </p>
       ))}
+      {score.id === 'nihss' && <NihssAssessmentIntro />}
       <div className="grid gap-3 sm:grid-cols-2">
         {score.fields.map(field => {
           const id = `${prefix}-${field.key}`;
           const unit = field.unit ? ` (${field.unit})` : '';
           const note = fromText.has(field.key) ? ` · ${c.fromText}` : '';
+          const help = field.type === 'choice' ? nihssHelpFor(score.id, field.key) : undefined;
+          if (help) {
+            const title = label(field.key, field.label);
+            return <NihssAssessmentField key={field.key} field={field} help={help} label={title + unit + note}
+              labelLanguage={Object.hasOwn(c.fields, field.key) ? (c === COPY.en ? 'en' : copyLang) : 'es'}
+              unrecorded={c.choose} value={values[field.key] ?? ''} onChange={value=>edit(field.key, value)}
+              invalid={blocked.has(field.key) && !values[field.key]} testId={`fast-score-field-${field.key}`}/>;
+          }
           return (
             <div key={field.key} className="space-y-1">
               <label htmlFor={id} className="block text-sm font-semibold">{label(field.key, field.label)}{unit}{note}</label>
               {field.type === 'choice' ? (
                 <select id={id} data-testid={`fast-score-field-${field.key}`} className="input w-full" value={values[field.key] ?? ''} onChange={e => edit(field.key, e.target.value)} aria-invalid={blocked.has(field.key) && !values[field.key]}>
                   <option value="">{c.choose}</option>
-                  {field.options?.map(option => <option key={`${field.key}:${JSON.stringify(option.value)}:${option.label}`} value={JSON.stringify(option.value)}>{optionLabel(field.key, option.value, option.label)}</option>)}
+                  {visibleScoreOptions(field.options).map(option => {
+                    const explanation = news2SpO2ScaleLabel(score.id, field.key, option.value);
+                    return <option key={JSON.stringify(option.value)} value={JSON.stringify(option.value)} lang={explanation ? 'es' : undefined}>
+                      {explanation ?? optionLabel(field.key, option.value, option.label)}
+                    </option>;
+                  })}
                 </select>
               ) : (
                 <input id={id} data-testid={`fast-score-field-${field.key}`} className="input w-full" inputMode="decimal" value={values[field.key] ?? ''} onChange={e => edit(field.key, e.target.value)} aria-invalid={checked.invalid.includes(field.key) || (blocked.has(field.key) && !values[field.key])} />

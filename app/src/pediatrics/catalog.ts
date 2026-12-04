@@ -6,7 +6,7 @@ import generated from '../data/generatedPediatricOutpatient.json';
 
 export type Value = string | number | boolean | null | Value[] | { [key: string]: Value };
 export type Fields = { [key: string]: Value };
-export type Gate = { field: string; message?: string; equals?: boolean; drug?: string; minimum?: number; maximum?: number };
+export type Gate = { field: string; message?: string; equals?: boolean; drug?: string; categories?: string[]; minimum?: number; maximum?: number };
 export type Regimen = Fields & {
   id: string; drug_id: string; drug: string; diagnosis: string; route: string; weight_basis: string;
   required_patient_flags?: Gate[]; excluded_patient_flags?: Gate[];
@@ -25,15 +25,35 @@ export const regimensForDrug = (id: string) => pediatricCatalog.regimens.filter(
 export type Safety = { prescription_status: string; alerts: { code?: string; severity: string; message: string; action: string }[] };
 export type Calculation = { blocked: boolean; export_report?: PediatricReport; result?: Fields; safety: Safety };
 
-export async function calculatePediatric(body: Fields): Promise<Calculation> {
+export async function calculatePediatric(body: Fields, signal?: AbortSignal): Promise<Calculation> {
   const base = (import.meta.env.VITE_CLINICAL_NOTE_API_BASE ?? '').replace(/\/$/, '');
   const response = await fetch(`${base}/api/pediatric-outpatient/calculate`, {
     method: 'POST', headers: { 'Content-Type': 'application/json', ...localRevisionHeaders() }, cache: 'no-store',
-    body: JSON.stringify({ ...body, source_revision: pediatricCatalog.source_revision }),
+    body: JSON.stringify({ ...body, source_revision: pediatricCatalog.source_revision }), signal,
   });
   const result = await response.json();
   if (!response.ok) throw new Error(result.error || 'No se pudo calcular la pauta');
   return result as Calculation;
+}
+
+export function calculationBody(
+  regimen: Regimen, patient: Fields, values: Record<string, string>,
+  labels: { dose: string; duration: string; volume: string; concentration: string; confirmProduct: string },
+): Fields {
+  const body: Fields = { regimen_id: regimen.id, patient };
+  for (const [field, label] of [
+    ['selected_dose_per_kg', labels.dose], ['selected_duration_days', labels.duration], ['selected_volume_ml', labels.volume],
+  ] as const) {
+    if (values[field]?.trim()) body[field] = numericInput(values[field], label);
+  }
+  if (values.concentration?.trim()) {
+    if (values.product_verified !== 'yes') throw new Error(labels.confirmProduct);
+    body.product = {
+      concentration_mg_per_ml: numericInput(values.concentration, labels.concentration),
+      external_concentration_verified: values.external_verified === 'yes',
+    };
+  }
+  return body;
 }
 
 export function numericInput(text: string, label: string, allowZero = false): number {

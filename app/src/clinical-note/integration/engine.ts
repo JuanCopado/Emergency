@@ -12,6 +12,7 @@
  */
 import { hasLocalIdentifierLabel } from '../privacy';
 import { fold } from '../textStructuring';
+import { classifyFragment } from '../suggestFields';
 import { detectLanguage, documentTypeOf, isCorrectedReissue, supportOf } from './docinfo';
 import { judgeIdentities } from './identity';
 import { classesOf, sameListedClass } from './drugClasses';
@@ -554,6 +555,26 @@ const ADMINISTERED_IN_EPISODE = /^(?:durante (?:la )?(?:estancia en urgencias|ob
 const HISTORY_NARRATIVE = /^(?:(?:antecedente de|episodios previos de)\s+|(?:summary\s*\(en\)\s*:\s*)?prior visit reported\b)/;
 const SURGERY_NARRATIVE = /^(?:intervencion quirurgica|cirugia)\b[^.;]*\ben (?:19|20)\d{2}\b/;
 const NOW_NARRATIVE = /^acude hoy por\b/;
+const QUICK_PRESENT_NARRATIVE = /^desde (?:ayer|hoy|anoche|esta manana) (?:presenta|refiere|empezo|comenzo)\b/;
+const QUICK_NEGATED_SYMPTOM = /^(?:niega|nega|denies)\s+(?:dolor|dor|tos|tosse|disnea|dispneia|fiebre|febre|pain|cough|fever|shortness of breath)\b/;
+const ALLERGIES_UNDOCUMENTED = /^(?:(?:alergias?(?: medicamentosas)?|(?:drug )?allergies|reaccion|reacao|reaction)[: ]+)?(?:no aportad[oa]s?|no constan?|no documentad[oa]s?|nao constam?|nao documentad[oa]s?|not provided|not documented|unknown|desconocidas?|desconhecidas?)[.!]?$/;
+const MEDS_UNDOCUMENTED = /^(?:(?:(?:medicacion|medicacao|tratamiento|tratamento) habitual|home medications?)[: ]+)?(?:no aportad[oa]s?|no constan?|no documentad[oa]s?|nao consta[m]?|nao documentad[oa]s?|not provided|not documented|unknown|desconocid[oa]s?|desconhecid[oa]s?)[.!]?$/;
+
+function undocumentedHistory(text: string, section: Section): boolean {
+  return (section === 'allergies' && ALLERGIES_UNDOCUMENTED.test(text)) || (section === 'meds' && MEDS_UNDOCUMENTED.test(text));
+}
+
+function quickNarrativeSection(text: string): 'hpi' | 'pmh' | null {
+  if (QUICK_PRESENT_NARRATIVE.test(fold(text))) return 'hpi';
+  const destination = classifyFragment(text);
+  return destination === 'chief' ? 'hpi' : destination === 'hpi' || destination === 'pmh' ? destination : null;
+}
+
+function startsQuickHistory(text: string): boolean {
+  const literal = fold(text);
+  return QUICK_PRESENT_NARRATIVE.test(literal) || QUICK_NEGATED_SYMPTOM.test(literal)
+    || NOW_NARRATIVE.test(literal) || /^(?:antecedente(?: de)?|episodios previos de)\b/.test(literal);
+}
 const ECG_NARRATIVE = /^(?:ecg|ekg|electrocardiograma)\b/;
 const DATED_PRIOR_ECG = /^(?:ecg|ekg|electrocardiograma) (?:previo|anterior) (?:de|del) /;
 const UNKNOWN_EVENT_TIME = /\bhora (?:no|nao) (?:registrada|registada|documentada)\b/;
@@ -666,7 +687,7 @@ function startsAffirmativePlanAction(text: string): boolean {
   return CUE_PREFIX.test(folded) || PLAN_AFFIRMATIVE_ACTION.test(folded);
 }
 
-function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string | null, effectivePlanStart?: number): { raws: Raw[]; excluded: number } {
+function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string | null, effectivePlanStart?: number, quickPaste = false): { raws: Raw[]; excluded: number } {
   const raws: Raw[] = []; let excluded = 0;
   let section: Section = 'unassigned'; let guessed = false;
   let ctx: Ctx = { date: doc.docDate, time: doc.docTime ?? null };
@@ -720,6 +741,23 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
     if (!paragraph || section !== sectionNow || guessed !== guessedNow) { flushParagraph(); section = sectionNow; guessed = guessedNow; paragraph = { start: range[0], end: range[1], ctx }; }
     else paragraph = { start: paragraph.start, end: range[1], ctx: paragraph.ctx };
   };
+  const pushHeadless = (from: number, to: number) => {
+    let previous: Section | null = quickPaste && paragraph && guessed ? section : null;
+    for (const [a, b] of sentenceRanges(text, from, to)) {
+      for (const [relativeStart, relativeEnd] of splitOutside(text.slice(a, b), /;/)) {
+        const start = a + relativeStart; const end = a + relativeEnd;
+        const literal = text.slice(start, end);
+        const folded = fold(literal);
+        const canonical = classifyLine(literal)?.section;
+        const narrative = quickPaste ? quickNarrativeSection(literal) : null;
+        const missingMeds = quickPaste && /^(?:(?:medicacion|medicacao|tratamiento|tratamento) habitual|home medications?)\b/.test(folded) && undocumentedHistory(folded, 'meds');
+        const destination: Section | undefined = canonical ?? narrative
+          ?? (missingMeds ? 'meds' : previous === 'hpi' && QUICK_NEGATED_SYMPTOM.test(folded) ? 'hpi' : undefined);
+        push(start, end, destination ?? 'unassigned', Boolean(destination));
+        previous = destination ?? null;
+      }
+    }
+  };
   const handle = (from: number, to: number) => {
     const lineText = text.slice(from, to);
     if (!lineText.trim()) { flushParagraph(); return; }
@@ -733,7 +771,15 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
       const labelTime = /\b([01]?\d|2[0-3]):([0-5]\d)\b/.exec(lineText.slice(0, heading.restOffset));
       if (labelTime) ctx = { date: ctx.date, time: `${String(labelTime[1]).padStart(2, '0')}:${labelTime[2]}` };
       if (docType === 'discharge' && section === 'plan' && /^\W*(?:tratamiento|tratamento)\b/i.test(fold(lineText))) section = 'meds';
-      if (heading.rest.trim()) push(from + heading.restOffset, to, section, false);
+      if (heading.rest.trim()) {
+        const start = from + heading.restOffset;
+        // A sentence clearly about the current illness or history does not inherit
+        // an inline medication/allergy heading from an earlier sentence.
+        const boundary = quickPaste && (section === 'meds' || section === 'allergies')
+          ? sentenceRanges(text, start, to).slice(1).find(([a, b]) => startsQuickHistory(text.slice(a, b)))?.[0] : undefined;
+        push(start, boundary ?? to, section, false);
+        if (boundary !== undefined) pushHeadless(boundary, to);
+      }
       return;
     }
     const unknown = /^\s*(?:[-•*]\s*)?([\p{L}][\p{L}./ ]{0,24}?)\s*[:：]\s*([^\s\d<>].*)?$/u.exec(lineText);
@@ -767,13 +813,12 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
       }
     }
     if (section === 'unassigned' && defaultSection) { section = defaultSection; guessed = true; }
-    if (section === 'unassigned') {
-      for (const [a, b] of sentenceRanges(text, from, to)) {
-        for (const [start, end] of splitOutside(text.slice(a, b), /;/)) {
-          const found = classifyLine(text.slice(a + start, a + end));
-          push(a + start, a + end, found?.section ?? 'unassigned', Boolean(found));
-        }
-      }
+    if (quickPaste && (section === 'meds' || section === 'allergies') && startsQuickHistory(lineText)) {
+      pushHeadless(from, to);
+      return;
+    }
+    if (section === 'unassigned' || (quickPaste && guessed && defaultSection === null)) {
+      pushHeadless(from, to);
       return;
     }
     // An unrecognised "Label: text" starts its own block instead of being absorbed into the previous section.
@@ -848,6 +893,8 @@ const doubtful = (text: string) => /\[[^\]]*(?:dudos|ilegible|ilegivel|illegible
 type IntegrationOptions = {
   /** The already selected plan field starts here, at the beginning of a source line. */
   effectivePlan?: { docId: string; start: number };
+  /** Raw encounter prose from the quick-note input, never an imported record. */
+  quickPasteId?: string;
 };
 
 export function integrate(state: IntegrationState, options: IntegrationOptions = {}): IntegratedNote {
@@ -897,7 +944,8 @@ export function integrate(state: IntegrationState, options: IntegrationOptions =
     }
     if (doubtful(doc.text)) addFlag('doubtful_text', 'warn', [], [doc.id], { name: doc.name });
     const effectivePlanStart = options.effectivePlan?.docId === doc.id ? options.effectivePlan.start : undefined;
-    const { raws, excluded } = extractRaw(doc, docType, referenceDate, effectivePlanStart);
+    const quickPaste = doc.kind === 'paste' && options.quickPasteId === doc.id;
+    const { raws, excluded } = extractRaw(doc, docType, referenceDate, effectivePlanStart, quickPaste);
     if (excluded) addFlag('identifier_excluded', 'warn', [], [doc.id], { name: doc.name, count: String(excluded) });
     const collect = COLLECTION_TIME.exec(fold(doc.text));
     const seen = new Map<string, number>();
@@ -934,12 +982,15 @@ export function integrate(state: IntegrationState, options: IntegrationOptions =
       // A dose without its own drug name ("pauta actual 1 mg", "refiere tomar 2 mg") belongs to the drug named just before it.
       const bare = previous && /^[\p{L}][\p{L}\-/]{3,40}(?:\s+[\p{L}][\p{L}\-/]{2,20})?[\s.]*$/u.test(previous.text.trim()) ? previous.text.trim().replace(/[\s.]+$/, '') : null;
       const inherit: { written: string; key: string } | null = previous?.med ? { written: previous.med.drug, key: previous.med.key } : bare ? { written: bare, key: drugKey(bare) } : null;
-      let med: MedInfo | null = !medicationNegated && ['meds', 'treatments_given', 'plan', 'unassigned'].includes(section) ? parseMed(text, section, inherit) : null;
-      let allergy = section === 'allergies' ? parseAllergy(text) : null;
+      // An explicit absence of documentation is literal history, not a drug or
+      // allergen. This also holds when applied fields are later re-read for review.
+      const undocumented = undocumentedHistory(folded, section);
+      let med: MedInfo | null = !undocumented && !medicationNegated && ['meds', 'treatments_given', 'plan', 'unassigned'].includes(section) ? parseMed(text, section, inherit) : null;
+      let allergy = !undocumented && section === 'allergies' ? parseAllergy(text) : null;
       if (correction?.kind === 'allergy') allergy = { name: correction.to, key: drugKey(correction.to), polarity: 'allergic', reaction: correction.reaction };
       if (correction?.kind === 'med_dose') med = { drug: correction.subject, key: drugKey(correction.subject), dose: correction.to, freq: FREQ_RE.exec(folded)?.[1] ?? null, route: null, status: 'habitual', action: true };
       // A date header between two medication lines does not interrupt their existing attribution.
-      if (!raw.episodeDateHeader) previous = medicationNegated ? null : { text, med };
+      if (!raw.episodeDateHeader) previous = medicationNegated || undocumented ? null : { text, med };
       const item: Item = {
         key, section, docId: doc.id, scope: doc.scope, start: raw.start, end: raw.end, raw: text, text, edited: false, manual: false,
         guessed: raw.guessed, negated, negations: negation.terms, date, time, superseded: null,
