@@ -1,4 +1,4 @@
-import {strokeReview,StrokeText} from './StrokeText';
+import {guideReview,ReviewText} from './ReviewText';
 import {urgent,UrgentFlow} from './UrgentFlow';
 import {SodiumReview} from './SodiumReview';
 import frenchAxes from './axes.fr.json';
@@ -18,7 +18,7 @@ function InlineSource({text}:{text:string}) {
   })}</>;
 }
 export function GuideReader({guide,lang}:{guide:CanonicalGuide;lang:string}) {
-  const stroke=strokeReview(guide.id,lang);
+  const reviewCopy=guideReview(guide.id,lang);
   const local=lang==='es'||lang==='pt';
   const pt=lang==='pt';
   const steps=axes[guide.id as keyof typeof axes]?.[pt?1:0];
@@ -34,7 +34,7 @@ export function GuideReader({guide,lang}:{guide:CanonicalGuide;lang:string}) {
     </div>)}
   </section>;
   const sodium=import.meta.env.DEV && guide.id==='sodium-emergencies';
-  if(stroke && !local && lang!=='fr') return <StrokeText lang={lang}/>;
+  if(reviewCopy && !local && lang!=='fr') return <ReviewText id={guide.id} lang={lang}/>;
   if(lang==='fr') return <>
     {sodium ? <SodiumReview lang="fr"/> : <section className="clinical-flow" lang="fr">
       <h2>Repères pour la simulation</h2>
@@ -58,7 +58,7 @@ export function GuideReader({guide,lang}:{guide:CanonicalGuide;lang:string}) {
         <a className="underline" href="https://www.resus.org.uk/sites/default/files/2026-02/RCUK%20Paediatric%20emergency%20algorithms%20and%20resources%20Feb%2026%20V6.pdf#page=6">Réanimation pédiatrique · RCUK, page 6 (anglais)</a>
       </div>}
     </section>}
-    {stroke?<StrokeText lang={lang}/>:<>
+    {reviewCopy?<ReviewText id={guide.id} lang={lang}/>:<>
     <aside className="my-4 rounded-xl border p-4" lang="fr">La traduction intégrale est en cours de vérification. Document de simulation, sans validation clinique.</aside>
     <details className="guide-source no-print"><summary>Consulter la source originale ({originalEs?'espagnol et anglais':'anglais'})</summary>{original}</details></>}
   </>;
@@ -72,7 +72,7 @@ export function GuideReader({guide,lang}:{guide:CanonicalGuide;lang:string}) {
         <p className="mt-3 text-sm text-slate-700">{pt?'Esquema de estudo. Consulte o texto integral para decisões, doses e alertas.':'Esquema de estudio. Consulta el texto íntegro para decisiones, dosis y alertas.'}</p>
       </section>}
     {sodium && <SodiumReview lang={pt?'pt':'es'}/>}
-    {stroke?<StrokeText lang={lang}/>:<details key={guide.id} className="guide-source my-4 rounded-xl border border-slate-300 p-4">
+    {reviewCopy?<ReviewText id={guide.id} lang={lang}/>:<details key={guide.id} className="guide-source my-4 rounded-xl border border-slate-300 p-4">
       <summary className="cursor-pointer font-semibold text-sky-900">{pt?'Abrir texto integral e avisos · incluir na impressão':'Abrir texto íntegro y advertencias · incluir en la impresión'} · {originalEs?'ES / EN':'EN'}</summary>
       {original}
     </details>}

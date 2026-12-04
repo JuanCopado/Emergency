@@ -1,0 +1,119 @@
+{
+  "es": {
+    "title": "Otras imágenes clínicas",
+    "body": [
+      "Abrir primero Interpretación de imágenes clínicas. Examinar los píxeles originales, aplicar el protocolo de recepción de imágenes y distinguir lo observado, lo inferido y lo que no se puede valorar. Usar el esquema de informe establecido. Esta lista de apoyo exige consultar la serie DICOM original, el informe formal y al especialista cuando corresponda. Si faltan vistas o datos clínicos necesarios, evitar una clasificación forzada.",
+      "Ningún resultado del sistema descarta por sí solo una urgencia. Integrar la historia, la exploración directa y los estudios completos pertinentes. Si persiste la sospecha, solicitar una valoración de mayor nivel aunque la imagen parezca tranquilizadora.",
+      "Indicar la modalidad y el órgano que realmente se reconocen, los límites de la experiencia del evaluador y los datos disponibles.",
+      "Describir únicamente hallazgos visibles con certeza. Evitar extrapolaciones a preparaciones anatomopatológicas, endoscopia, medicina nuclear especializada u otras áreas. Solicitar la interpretación del especialista correspondiente."
+    ]
+  },
+  "pt": {
+    "title": "Outras imagens clínicas",
+    "body": [
+      "Abrir primeiro Interpretação de imagens clínicas. Examinar os píxeis originais, aplicar o protocolo de receção de imagens e distinguir o observado, o inferido e o que não é avaliável. Usar o modelo de relatório definido. Esta lista de apoio não substitui a série DICOM original, o relatório formal ou a avaliação especializada. Não forçar uma classificação se faltarem incidências ou dados clínicos necessários.",
+      "Nenhum resultado do sistema exclui por si só uma urgência. Integrar história clínica, exame direto e exames completos pertinentes. Se a suspeita persistir, pedir avaliação diferenciada mesmo que a imagem pareça tranquilizadora.",
+      "Indicar a modalidade e o órgão efetivamente reconhecidos, os limites da experiência do observador e dos dados fornecidos.",
+      "Descrever apenas achados visíveis seguros. Não extrapolar para lâminas de anatomia patológica, endoscopia, medicina nuclear especializada ou outras áreas. Solicitar interpretação pelo especialista adequado."
+    ]
+  },
+  "fr": {
+    "title": "Autres images cliniques",
+    "body": [
+      "Ouvrir d’abord Interprétation des images cliniques. Examiner les pixels d’origine, appliquer le protocole de réception et distinguer les observations, les déductions et les éléments non évaluables. Utiliser le modèle de compte rendu prévu. Cette liste ne remplace ni la série DICOM originale, ni le compte rendu officiel, ni l’avis spécialisé. Éviter toute classification forcée si des incidences ou des données cliniques indispensables manquent.",
+      "Aucun résultat du système ne permet à lui seul d’exclure une urgence. Intégrer les antécédents, l’examen direct et les investigations complètes pertinentes. Si le doute persiste, solliciter un avis de niveau supérieur même si l’image paraît rassurante.",
+      "Préciser la modalité et l’organe réellement reconnus ainsi que les limites de l’expérience du lecteur et des données fournies.",
+      "Décrire les signes visibles avec certitude. Ne pas extrapoler aux lames d’anatomopathologie, à l’endoscopie, à la médecine nucléaire spécialisée ou à d’autres domaines. Demander l’interprétation du spécialiste compétent."
+    ]
+  },
+  "de": {
+    "title": "Weitere klinische Bilder",
+    "body": [
+      "Zuerst den Abschnitt zur klinischen Bildinterpretation öffnen. Originalpixel prüfen, das Verfahren zur Bildannahme anwenden und Beobachtetes, Erschlossenes und nicht Beurteilbares trennen. Das vorgesehene Befundschema nutzen. Diese Prüfliste ersetzt weder die DICOM-Originalserie noch den formellen Befund oder die fachärztliche Beurteilung. Bei fehlenden Ansichten oder notwendigen klinischen Angaben keine Einordnung erzwingen.",
+      "Kein Systemergebnis allein schließt einen Notfall aus. Anamnese, direkte Untersuchung und vollständige geeignete Diagnostik einbeziehen. Bei anhaltendem Verdacht auch bei beruhigendem Bildbefund eine weiterführende Beurteilung veranlassen.",
+      "Tatsächlich erkannte Modalität und erkanntes Organ sowie Grenzen der eigenen Erfahrung und der vorliegenden Daten nennen.",
+      "Nur sicher sichtbare Merkmale beschreiben. Keine ungeprüfte Übertragung auf histologische Präparate, Endoskopie, spezielle Nuklearmedizin oder andere Gebiete. Fachkundige Beurteilung einholen."
+    ]
+  },
+  "it": {
+    "title": "Altre immagini cliniche",
+    "body": [
+      "Aprire prima Interpretazione delle immagini cliniche. Esaminare i pixel originali, applicare il protocollo di acquisizione e distinguere osservazioni, deduzioni ed elementi non valutabili. Usare lo schema di refertazione previsto. La lista non sostituisce la serie DICOM originale, il referto formale o la valutazione specialistica. Non forzare una classificazione se mancano proiezioni o dati clinici necessari.",
+      "Nessun risultato del sistema esclude da solo un’urgenza. Integrare anamnesi, esame diretto e accertamenti completi appropriati. Se il sospetto persiste richiedere una valutazione di livello superiore anche se l’immagine appare rassicurante.",
+      "Indicare la modalità e l’organo effettivamente riconosciuti e i limiti dell’esperienza del lettore e dei dati forniti.",
+      "Descrivere i reperti visibili con certezza. Evitare estrapolazioni a vetrini anatomopatologici, endoscopia, medicina nucleare specialistica o altri ambiti. Richiedere l’interpretazione dello specialista competente."
+    ]
+  },
+  "zh": {
+    "title": "其他临床图像",
+    "body": [
+      "先打开临床图像解读模块。查看原始像素，按图像接收规范区分观察所见、推断及无法评估的内容，并使用指定报告模板。检查清单不能替代原始 DICOM 序列、正式报告或专科评估。缺少必要视图或临床资料时不要强行分类。",
+      "任何系统结果都不能单独排除急症。结合病史、直接查体和适当的完整检查。若临床疑虑持续，即使图像看似正常，也应提请进一步评估。",
+      "注明实际识别的成像方式和器官，并说明阅片经验及所提供资料的局限。",
+      "仅描述确切可见的特征。不可将判断直接套用于病理切片、内镜、专科核医学或其他领域。请相应专科医生解读。"
+    ]
+  },
+  "ja": {
+    "title": "その他の臨床画像",
+    "body": [
+      "まず臨床画像の読影モジュールを開く。元の画素を確認し、画像受入手順に従い、観察所見、推定、評価不能を区別する。所定の報告様式を使う。この確認表は元のDICOMシリーズ、正式な報告書、専門医の評価に代わるものではない。必要な撮影方向や臨床情報が不足している場合は分類を強行しない。",
+      "システムの結果だけでは緊急疾患を除外できない。病歴、直接診察、必要な検査一式を総合する。画像上問題がないように見えても疑いが続けば上級医などに評価を依頼する。",
+      "実際に識別できた撮影法と臓器、読影者の経験と提供資料の限界を明記する。",
+      "確実に見える特徴を記載する。病理標本、内視鏡、専門的な核医学検査など別分野に安易に当てはめず、該当分野の専門医に判読を依頼する。"
+    ]
+  },
+  "ko": {
+    "title": "기타 임상 영상",
+    "body": [
+      "먼저 임상 영상 해석 모듈을 연다. 원본 화소를 확인하고 영상 접수 절차에 따라 관찰한 내용, 추론한 내용, 평가할 수 없는 내용을 구분한다. 지정된 보고 양식을 사용한다. 이 점검표는 원본 DICOM 영상 시리즈, 정식 판독 보고서 또는 전문의 평가를 대체할 수 없다. 필요한 촬영 방향이나 임상 자료가 부족하면 억지로 분류하지 않는다.",
+      "시스템 결과만으로 응급 질환을 배제할 수 없다. 병력, 직접 진찰 및 필요한 전체 검사 결과를 종합한다. 영상이 양호해 보여도 임상적 의심이 지속되면 상급 평가를 요청한다.",
+      "실제로 식별한 영상 기법과 장기, 판독자의 경험 및 제공 자료의 한계를 명시한다.",
+      "확실하게 보이는 특징을 기술한다. 병리 슬라이드, 내시경, 전문 핵의학 검사 등 다른 분야에 그대로 적용하지 말고 해당 전문의에게 판독을 요청한다."
+    ]
+  },
+  "ru": {
+    "title": "Другие клинические изображения",
+    "body": [
+      "Сначала открыть раздел интерпретации клинических изображений. Изучить исходные пиксели, применить правила приёма изображений, отделить наблюдения от предположений и указать, что оценить невозможно. Использовать установленную форму отчёта. Контрольный список не заменяет исходную серию DICOM, официальное заключение или консультацию специалиста. При нехватке проекций или клинических данных не навязывать классификацию.",
+      "Результат системы сам по себе не исключает неотложного состояния. Учитывать анамнез, непосредственный осмотр и полный объём необходимых исследований. Если подозрение сохраняется, запросить дополнительную оценку даже при внешне благоприятной картине.",
+      "Указать фактически распознанные метод исследования и орган, ограничения собственного опыта и предоставленных данных.",
+      "Описать достоверно видимые признаки. Не переносить выводы автоматически на гистологические препараты, эндоскопию, специализированные исследования ядерной медицины и другие области. Запросить заключение профильного специалиста."
+    ]
+  },
+  "tr": {
+    "title": "Diğer klinik görüntüler",
+    "body": [
+      "Önce klinik görüntü yorumlama bölümünü açın. Özgün pikselleri inceleyin, görüntü kabul kurallarını uygulayın, gözlem, çıkarım ve değerlendirilemeyen noktaları ayırın. Belirlenen rapor şablonunu kullanın. Kontrol listesi özgün DICOM serisinin, resmî raporun veya uzman görüşünün yerini tutmaz. Gerekli görüntüler veya klinik veriler eksikse sınıflandırmayı zorlamayın.",
+      "Sistem sonucu tek başına acil bir durumu dışlamaz. Öyküyü, doğrudan muayeneyi ve ilgili tetkiklerin tamamını birlikte değerlendirin. Görüntü güven verici olsa bile şüphe sürüyorsa ileri değerlendirme isteyin.",
+      "Gerçekten tanınan görüntüleme yöntemini ve organı, kendi deneyiminizin ve sunulan verilerin sınırlarını belirtin.",
+      "Kesin olarak görülen bulguları tanımlayın. Patoloji preparatlarına, endoskopiye, özel nükleer tıp incelemelerine veya başka alanlara doğrudan genelleme yapmayın. İlgili uzmandan yorum isteyin."
+    ]
+  },
+  "id": {
+    "title": "Gambar klinis lainnya",
+    "body": [
+      "Buka dahulu bagian interpretasi gambar klinis. Periksa piksel asli, terapkan prosedur penerimaan gambar dan bedakan pengamatan, kesimpulan sementara serta hal yang tidak dapat dinilai. Gunakan format laporan yang ditetapkan. Daftar periksa ini tidak menggantikan seri DICOM asli, laporan resmi atau penilaian spesialis. Jangan memaksakan klasifikasi jika proyeksi atau data klinis yang diperlukan tidak tersedia.",
+      "Hasil sistem saja tidak dapat menyingkirkan keadaan darurat. Padukan riwayat, pemeriksaan langsung dan pemeriksaan penunjang lengkap yang sesuai. Jika kecurigaan menetap, minta evaluasi lebih lanjut meskipun gambar tampak meyakinkan.",
+      "Nyatakan metode pencitraan dan organ yang benar-benar dikenali serta batas pengalaman penilai dan data yang tersedia.",
+      "Jelaskan ciri yang terlihat dengan pasti. Jangan langsung menerapkan kesimpulan pada preparat patologi, endoskopi, kedokteran nuklir khusus atau bidang lain. Mintalah interpretasi spesialis yang sesuai."
+    ]
+  },
+  "hi": {
+    "title": "अन्य चिकित्सकीय छवियाँ",
+    "body": [
+      "पहले चिकित्सकीय छवि व्याख्या अनुभाग खोलें। मूल पिक्सेल देखें, छवि प्राप्ति की प्रक्रिया अपनाएँ और प्रत्यक्ष निष्कर्षों, अनुमानों तथा जिन बातों का आकलन संभव नहीं है उनमें अंतर करें। निर्धारित रिपोर्ट प्रारूप का उपयोग करें। यह जाँच सूची मूल DICOM शृंखला, औपचारिक रिपोर्ट या विशेषज्ञ समीक्षा की जगह नहीं लेती। आवश्यक दृश्य या नैदानिक जानकारी न होने पर जबरन वर्गीकरण न करें।",
+      "केवल प्रणाली के परिणाम से आपात स्थिति को खारिज नहीं किया जा सकता। रोग इतिहास, प्रत्यक्ष परीक्षण और सभी प्रासंगिक जाँचों को साथ देखें। छवि आश्वस्त करने वाली हो तब भी संदेह बना रहे तो उच्च स्तर पर मूल्यांकन कराएँ।",
+      "वास्तव में पहचानी गई इमेजिंग विधि और अंग के साथ अपने अनुभव और उपलब्ध जानकारी की सीमाएँ बताएँ।",
+      "केवल स्पष्ट रूप से दिखाई देने वाली विशेषताओं का वर्णन करें। निष्कर्षों को पैथोलॉजी स्लाइड, एंडोस्कोपी, विशिष्ट नाभिकीय चिकित्सा या अन्य क्षेत्रों पर स्वतः लागू न करें। संबंधित विशेषज्ञ से व्याख्या कराएँ।"
+    ]
+  },
+  "ar": {
+    "title": "صور سريرية أخرى",
+    "body": [
+      "افتح أولًا قسم تفسير الصور السريرية. افحص وحدات البكسل الأصلية وطبّق إجراءات استلام الصور وميّز بين الملاحظات والاستنتاجات وما يتعذر تقييمه. استخدم نموذج التقرير المعتمد. لا تعوّض قائمة التحقق سلسلة صور DICOM الأصلية أو التقرير الرسمي أو مراجعة المختص. تجنّب فرض تصنيف عند غياب اللقطات أو البيانات السريرية اللازمة.",
+      "لا تستبعد أي نتيجة للنظام بمفردها وجود حالة طارئة. اجمع بين التاريخ المرضي والفحص المباشر والاستقصاءات المناسبة الكاملة. اطلب تقييمًا أعلى مستوى إذا بقي الشك السريري حتى لو بدت الصورة مطمئنة.",
+      "اذكر طريقة التصوير والعضو اللذين تعرفت إليهما فعليًا، وحدود خبرتك والبيانات المتاحة.",
+      "صف السمات المرئية المؤكدة. لا تعمّم النتائج تلقائيًا على شرائح الأنسجة أو التنظير أو الطب النووي المتخصص أو مجالات أخرى. اطلب تفسير المختص المناسب."
+    ]
+  }
+}
