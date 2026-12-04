@@ -21,6 +21,7 @@ type RegimenText = { drug: (regimen: Regimen) => string; diagnosis: (regimen: Re
 const simulation = 'SIMULACIÓN · NO USAR EN PACIENTES';
 const planTitle = 'Propuesta de plan para revisión médica';
 const interactionNotice = 'Las alertas del registro ayudan a revisar el conjunto. La revisión médica debe comprobar las interacciones con toda la medicación.';
+const resultColumns = ['Fármaco', 'Cantidad por toma', 'Vía y frecuencia', 'Duración (días)', 'Totales de la pauta'] as const;
 const separateAntipyretics = 'Paracetamol e ibuprofeno figuran como opciones alternativas o de rescate. En caso de fiebre, evita administrarlos a la vez. El plan carece de un horario de alternancia.';
 const antipyreticsSource = 'https://www.nice.org.uk/guidance/ng143/chapter/Recommendations#antipyretic-interventions';
 const knownHistoryLabel = { allergies: 'Alergias', active_medications: 'Medicación actual' };
@@ -259,15 +260,16 @@ function resultForDisplay(row: PlanResult): Fields {
 function PlanTable({ rows, Details, translate, ui, printHeader }: {
   rows: PlanResult[]; Details: Details; translate: RegimenText; ui: Ui; printHeader?: ReactNode;
 }) {
-  return <div className={printHeader ? 'family-sheet__overview' : 'overflow-x-auto'}>
-      <table className="w-full border-collapse text-start text-sm">
+  const columnLabel = (column: typeof resultColumns[number]) => printHeader ? undefined : ui(column);
+  return <div className={printHeader ? 'family-sheet__overview' : 'family-result overflow-x-auto'}>
+      <table className="w-full border-collapse text-start text-sm" role={printHeader ? undefined : 'table'}>
         <caption className="sr-only">{ui('Cálculos de las pautas elegidas')}</caption>
-        <thead>
+        <thead role={printHeader ? undefined : 'rowgroup'}>
           {printHeader && <tr><th colSpan={5} className="text-start">{printHeader}</th></tr>}
-          <tr className="border-b border-border text-start">{['Fármaco', 'Cantidad por toma', 'Vía y frecuencia', 'Duración (días)', 'Totales de la pauta'].map(title =>
+          <tr className="border-b border-border text-start" role={printHeader ? undefined : 'row'}>{resultColumns.map(title =>
             <th key={title} scope="col" className="p-2 text-start">{ui(title)}</th>)}</tr>
         </thead>
-        <tbody>{rows.map(row => {
+        <tbody role={printHeader ? undefined : 'rowgroup'}>{rows.map(row => {
           const regimen = row.regimen;
           const result = resultForDisplay(row);
           const volume = result.volume_per_dose;
@@ -275,35 +277,40 @@ function PlanTable({ rows, Details, translate, ui, printHeader }: {
           const calculated = rowCalculated(row);
           const prn = isPrn(result);
           const presentation = verifiedPresentation(row);
-          return <tr key={regimen.id} className="border-b border-border align-top">
-            <th scope="row" className="p-2 text-start">{translate.drug(regimen)}
+          return <tr key={regimen.id} className="border-b border-border align-top" role={printHeader ? undefined : 'row'}>
+            <th scope="row" className="p-2 text-start" role={printHeader ? undefined : 'rowheader'}>{translate.drug(regimen)}
               {calculated && presentation && <p className="font-normal">
                 {presentation.label ? <>{presentation.label} · </> : <>{ui('Presentación externa cotejada')} · </>}
                 <Details value={presentation.concentration} /> mg/mL
               </p>}
             </th>
             {calculated ? <>
-              <td className="p-2">
+              <td className="p-2" role={printHeader ? undefined : 'cell'} data-label={columnLabel('Cantidad por toma')}>
                 {typeof result.dose_mg === 'number' && <p><Details value={result.dose_mg} /> mg</p>}
                 {typeof exactVolume === 'number' && <p><Details value={exactVolume} /> mL</p>}
                 {typeof result.instructions === 'string' && <p>{result.instructions}</p>}
                 {regimen.liquid_capable === true && typeof exactVolume !== 'number' && <p>{ui('mL sin confirmar para esta presentación')}</p>}
                 {!result.dose_mg && !exactVolume && !result.instructions && <p>—</p>}
               </td>
-              <td className="p-2">{regimen.route === oralRoute ? ui('Oral') : regimen.route === 'otic' ? ui('Ótica') : ui('Tópica')}
+              <td className="p-2" role={printHeader ? undefined : 'cell'} data-label={columnLabel('Vía y frecuencia')}>
+                {regimen.route === oralRoute ? ui('Oral') : regimen.route === 'otic' ? ui('Ótica') : ui('Tópica')}
                 {typeof result.frequency === 'string' && <p>{translate.text(result.frequency)}</p>}
                 {typeof result.doses_per_day === 'number' && <p><Details value={result.doses_per_day} /> {ui('tomas/día')}
                   {prn && <> · {ui('máximo teórico')}</>}</p>}
               </td>
-              <td className="p-2"><Details value={result.duration_days ?? null} /></td>
-              <td className="p-2">
+              <td className="p-2" role={printHeader ? undefined : 'cell'} data-label={columnLabel('Duración (días)')}>
+                <Details value={result.duration_days ?? null} />
+              </td>
+              <td className="p-2" role={printHeader ? undefined : 'cell'} data-label={columnLabel('Totales de la pauta')}>
                 {prn && (result.total_doses != null || result.estimated_total_course_ml != null) &&
                   <p className="font-semibold">{ui('Máximo teórico si se usa a demanda')}</p>}
                 {typeof result.total_doses === 'number' && <p><Details value={result.total_doses} /> {ui('tomas')}</p>}
                 {typeof result.estimated_total_course_ml === 'number' && <p><Details value={result.estimated_total_course_ml} /> mL</p>}
                 {result.total_doses == null && result.estimated_total_course_ml == null && <p>—</p>}
               </td>
-            </> : <td colSpan={4} className="p-2 text-danger">{ui(row.error ? 'Línea sin resultado' : 'Cálculo bloqueado')}</td>}
+            </> : <td colSpan={4} className="p-2 text-danger" role={printHeader ? undefined : 'cell'}>
+              {ui(row.error ? 'Línea sin resultado' : 'Cálculo bloqueado')}
+            </td>}
           </tr>;
         })}</tbody>
       </table>
