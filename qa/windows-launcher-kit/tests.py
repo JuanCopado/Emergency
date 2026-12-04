@@ -6,6 +6,8 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import re
+import time
 import tempfile
 import urllib.request
 
@@ -145,3 +147,32 @@ with tempfile.TemporaryDirectory(prefix='Emergency QA con espacios ') as work:
         assert str(uv/'python.exe').casefold() in full.stdout.casefold()
     assert REV in full.stdout and 'PREREQUISITES_OK' in full.stdout,full.stdout[-1200:]
     print('PASS actual-kit-cmd-check',os.environ.get('QA_CASE'),flush=True)
+
+    if bundled_case and os.environ.get('QA_HTTP')=='1':
+        # The launcher itself chooses the free port. Read its announced endpoint, never guess one.
+        logfile=home/'arranque-normal.log'
+        env['BROWSER']=str(blank/'where.exe')+' %s'
+        with logfile.open('wb') as stdout:
+            proc=subprocess.Popen([str(cmd),'/d','/c','call',str(kit/'ABRIR_EMERGENCY.cmd')],cwd=Path(os.environ['SystemRoot'])/'System32',env=env,stdin=subprocess.DEVNULL,
+                                  stdout=stdout,stderr=subprocess.STDOUT)
+        try:
+            until=time.monotonic()+120
+            note_url=None
+            while time.monotonic()<until and proc.poll() is None:
+                text=logfile.read_text(encoding='utf-8',errors='replace')
+                link=re.search(r'http://127[.]0[.]0[.]1:[0-9]+/clinical-note(?:[?][^\s]*)?',text)
+                if link: note_url=link.group(); break
+                time.sleep(0.5)
+            assert note_url,logfile.read_text(encoding='utf-8',errors='replace')[-2300:]
+            origin=note_url.split('/clinical-note')[0]
+            with urllib.request.urlopen(origin+'/clinical-note',timeout=15) as result:
+                assert result.status==200 and b'<html' in result.read().lower()
+                print('PASS native normal launcher',origin+'/clinical-note',result.status,flush=True)
+            with urllib.request.urlopen(origin+'/api/clinical-note/health',timeout=15) as result:
+                data=json.load(result)
+                assert result.status==200 and data.get('api_version'),data
+                print('PASS native normal launcher clinical health',result.status,data.get('api_version'),flush=True)
+        finally:
+            if proc.poll() is None:
+                run([str(Path(os.environ['SystemRoot'])/'System32/taskkill.exe'),'/pid',str(proc.pid),'/t','/f'],capture_output=True,timeout=30)
+                proc.wait(timeout=30)

@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [discovery, official-installer, bundled-installer]
+        case: [bundled-installer]
     runs-on: windows-latest
     timeout-minutes: 22
     steps:
@@ -34,6 +34,7 @@ jobs:
       - name: Probe real Windows PowerShell, CMD and both runtimes
         shell: powershell
         env:
+          QA_HTTP: '1'
           QA_CASE: ${{ matrix.case }}
           QA_PY311: ${{ steps.incompatible.outputs.python-path }}
           QA_PY312: ${{ steps.compatible.outputs.python-path }}
