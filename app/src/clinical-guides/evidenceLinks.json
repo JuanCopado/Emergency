@@ -1,0 +1,242 @@
+{
+  "sepsis-shock": [
+    [
+      "765cd75fd570dd",
+      "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+      "SSC 2026 · Antibióticos · 1 h o 3 h según probabilidad y choque",
+      "SSC 2026 · Antibióticos · 1 h ou 3 h conforme probabilidade e choque"
+    ],
+    [
+      "99a5d2b6a1c456",
+      "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+      "SSC 2026 · Fluidos iniciales · sugerencia condicional, reevaluar",
+      "SSC 2026 · Fluidos iniciais · sugestão condicional, reavaliar"
+    ],
+    [
+      "882fe2c68c9d4a",
+      "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+      "SSC 2026 · Noradrenalina y objetivo inicial de presión arterial media",
+      "SSC 2026 · Noradrenalina e objetivo inicial de pressão arterial média"
+    ]
+  ],
+  "adult-cardiac-arrest": [
+    [
+      "a4cf474c2162c5",
+      "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines",
+      "RCUK 2025 · Adrenalina · inicio y repetición",
+      "RCUK 2025 · Adrenalina · início e repetição"
+    ],
+    [
+      "6124854189a0c0",
+      "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines",
+      "RCUK 2025 · Amiodarona · tercera y quinta descargas",
+      "RCUK 2025 · Amiodarona · terceiro e quinto choques"
+    ]
+  ],
+  "anaphylaxis": [
+    [
+      "5061ca81ef6363",
+      "https://www.resus.org.uk/sites/default/files/2021-05/Emergency%20Treatment%20of%20Anaphylaxis%20May%202021_0.pdf#page=31",
+      "RCUK · Cristaloides en adultos y niños · pág. 31",
+      "RCUK · Cristaloides em adultos e crianças · pág. 31"
+    ],
+    [
+      "23f51b5ac766c2",
+      "https://www.nice.org.uk/guidance/ng258/resources/anaphylaxis-assessment-and-referral-after-emergency-treatment-pdf-66144023784133#page=8",
+      "NICE NG258 · Observación según riesgo · 2, 6 y 12 h",
+      "NICE NG258 · Observação conforme o risco · 2, 6 e 12 h"
+    ]
+  ],
+  "pediatric-dka": [
+    [
+      "1fab7b460d0788",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Tríada diagnóstica pediátrica",
+      "RCH · Tríade diagnóstica pediátrica"
+    ],
+    [
+      "56a124aa9e36d5",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Expansión inicial con signos de hipoperfusión",
+      "RCH · Expansão inicial com sinais de hipoperfusão"
+    ],
+    [
+      "e631d1b9284458",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Potasio, diuresis y límites de reposición",
+      "RCH · Potássio, diurese e limites de reposição"
+    ],
+    [
+      "bcef1aff7b1a3b",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Insulina tras la primera hora de hidratación",
+      "RCH · Insulina após a primeira hora de hidratação"
+    ],
+    [
+      "ea5415ebc68793",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Concentraciones de insulina y preparación para bomba",
+      "RCH · Concentrações de insulina e preparação para bomba"
+    ],
+    [
+      "333fe90006a7bd",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Aporte de glucosa según glucemia y acidosis",
+      "RCH · Aporte de glicose conforme glicemia e acidose"
+    ],
+    [
+      "5a95c656d828e1",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Hipoglucemia durante el tratamiento",
+      "RCH · Hipoglicemia durante o tratamento"
+    ],
+    [
+      "9513367f010ba4",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Corrección del sodio por glucemia",
+      "RCH · Correção do sódio pela glicemia"
+    ],
+    [
+      "595db4a187d62c",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Sospecha de lesión cerebral y terapia hiperosmolar",
+      "RCH · Suspeita de lesão cerebral e terapêutica hiperosmolar"
+    ],
+    [
+      "304b07afffdd1a",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Transición a insulina rápida subcutánea",
+      "RCH · Transição para insulina rápida subcutânea"
+    ],
+    [
+      "cb47cdd342a3f8",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Control de potasio y solapamiento de insulina rápida",
+      "RCH · Vigilância do potássio e sobreposição de insulina rápida"
+    ]
+  ],
+  "pediatric-iv-fluid-therapy": [
+    [
+      "e3ef70a1d8f2cc",
+      "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
+      "NICE NG29 §1.3 · Sodio del cristaloide de reanimación",
+      "NICE NG29 §1.3 · Sódio do cristaloide de reanimação"
+    ],
+    [
+      "0d567fae2a13b1",
+      "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
+      "NICE NG29 §1.3 · Bolo IV, reevaluación y consulta intensiva",
+      "NICE NG29 §1.3 · Bólus IV, reavaliação e consulta intensiva"
+    ],
+    [
+      "e561f06ee3dae0",
+      "https://www.nice.org.uk/guidance/CG84/chapter/recommendations",
+      "NICE CG84 · Menores de 5 años · rehidratación oral",
+      "NICE CG84 · Menores de 5 anos · reidratação oral"
+    ],
+    [
+      "5b6965dc1ee89c",
+      "https://www.nice.org.uk/guidance/CG84/chapter/recommendations",
+      "NICE CG84 §1.3.3 · Menores de 5 años · choque y reevaluación",
+      "NICE CG84 §1.3.3 · Menores de 5 anos · choque e reavaliação"
+    ],
+    [
+      "7b068a5fb9d285",
+      "https://www.nice.org.uk/guidance/CG84/chapter/recommendations",
+      "NICE CG84 §1.3.3 · Menores de 5 años · reposición IV sin hipernatremia",
+      "NICE CG84 §1.3.3 · Menores de 5 anos · reposição IV sem hipernatremia"
+    ],
+    [
+      "e7cfa45d6988e0",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Hypernatraemia/",
+      "RCH · Límite de descenso de sodio en hipernatremia",
+      "RCH · Limite de descida do sódio na hipernatremia"
+    ],
+    [
+      "1a46f7f654e4b7",
+      "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
+      "NICE NG29 · Hiponatremia aguda sintomática · NaCl al 2,7 %",
+      "NICE NG29 · Hiponatremia aguda sintomática · NaCl a 2,7 %"
+    ],
+    [
+      "3a257ea9087886",
+      "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
+      "NICE NG29 §1.4 · Holliday-Segar diario",
+      "NICE NG29 §1.4 · Holliday-Segar diário"
+    ],
+    [
+      "32bee954b08856",
+      "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
+      "NICE NG29 · Concentración específica del 2,7 %, sin conversión al 3 %",
+      "NICE NG29 · Concentração específica de 2,7 %, sem conversão para 3 %"
+    ],
+    [
+      "fd24c8f08ced99",
+      "https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-the-management-of-sepsis-and-septic-shock-in",
+      "SSC pediátrica 2026 · Bolos según hipotensión y acceso a UCI",
+      "SSC pediátrica 2026 · Bólus conforme hipotensão e acesso a cuidados intensivos"
+    ]
+  ],
+  "diabetic-ketoacidosis-hhs": [
+    [
+      "099db1d1847cb0",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "ADA/EASD 2024 · Criterios de cetoacidosis · figura 2A",
+      "ADA/EASD 2024 · Critérios de cetoacidose · figura 2A"
+    ],
+    [
+      "80a81ffa632daf",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "ADA/EASD 2024 · Estado hiperosmolar · figura 2B",
+      "ADA/EASD 2024 · Estado hiperosmolar · figura 2B"
+    ],
+    [
+      "a665387221bcc4",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "ADA/EASD 2024 · Cristaloides iniciales y riesgo de sobrecarga",
+      "ADA/EASD 2024 · Cristaloides iniciais e risco de sobrecarga"
+    ],
+    [
+      "369b959cb685a1",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "ADA/EASD 2024 · Potasio antes de iniciar insulina",
+      "ADA/EASD 2024 · Potássio antes de iniciar insulina"
+    ],
+    [
+      "606955b5f20689",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "ADA/EASD 2024 · Insulina en cetoacidosis y cuadros mixtos",
+      "ADA/EASD 2024 · Insulina na cetoacidose e em quadros mistos"
+    ],
+    [
+      "d3b44f62a61408",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "ADA/EASD 2024 · Adición de glucosa y ajuste de insulina",
+      "ADA/EASD 2024 · Adição de glicose e ajuste de insulina"
+    ],
+    [
+      "7279b0163d266b",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "ADA/EASD 2024 · Insulina en estado hiperosmolar sin acidosis",
+      "ADA/EASD 2024 · Insulina no estado hiperosmolar sem acidose"
+    ],
+    [
+      "836f3d3eae9846",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "ADA/EASD 2024 · Intervalos de control metabólico",
+      "ADA/EASD 2024 · Intervalos de controlo metabólico"
+    ],
+    [
+      "643a3613d1dad8",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "ADA/EASD 2024 · Indicaciones restringidas de bicarbonato y fosfato",
+      "ADA/EASD 2024 · Indicações restritas de bicarbonato e fosfato"
+    ],
+    [
+      "ef8c03a841414b",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "ADA/EASD 2024 · Criterios de resolución de ambas crisis",
+      "ADA/EASD 2024 · Critérios de resolução das duas crises"
+    ]
+  ]
+}

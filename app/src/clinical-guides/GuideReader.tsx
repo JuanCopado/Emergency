@@ -1,3 +1,5 @@
+import commonReview from './commonReview.json';
+import evidenceLinks from './evidenceLinks.json';
 import {Empiric,EmpiricReview} from './Empiric';
 import {guideReview,ReviewText} from './ReviewText';
 import {urgent,UrgentFlow} from './UrgentFlow';
@@ -36,6 +38,12 @@ export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;
       })}
     </div>)}
   </section>;
+  const languageIndex=lang==='es'?0:lang==='pt'?1:lang==='fr'?2:-1;
+  const family=commonReview[guide.sharedPreamble.split('\n')[0]?.slice(2) as keyof typeof commonReview];
+  const precautions=languageIndex>=0&&family?.length>1&&<details className="my-3 rounded-xl border border-border p-3" data-testid="common-precautions">
+    <summary className="cursor-pointer font-semibold">{lang==='es'?'Precauciones generales':lang==='pt'?'Precauções gerais':'Précautions générales'} · {family[0]?.[languageIndex]}</summary>
+    {family.slice(1).map((row,i)=><p key={i} className="mt-2">{row[languageIndex]}</p>)}
+  </details>;
   const sodium=import.meta.env.DEV && guide.id==='sodium-emergencies';
   if(reviewCopy && !local && lang!=='fr') return <ReviewText id={guide.id} lang={lang}/>;
   if(lang==='fr') return <>{energy}
@@ -62,6 +70,7 @@ export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;
       </div>}
     </section>}
     {reviewCopy?<ReviewText id={guide.id} lang={lang}/>:<>
+    {precautions}
     <aside className="my-4 rounded-xl border p-4" lang="fr">La traduction intégrale est en cours de vérification. Document de simulation, sans validation clinique.</aside>
     <details className="guide-source no-print"><summary>Consulter la source originale ({originalEs?'espagnol et anglais':'anglais'})</summary>{original}</details></>}
   </>;
@@ -70,6 +79,7 @@ export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;
     <Empiric pt={pt} id={guide.id}/><EmpiricReview pt={pt}/>
     <details className="no-print guide-source"><summary>{pt?'Fonte original em inglês para auditoria':'Fuente original en inglés para auditoría'}</summary>{original}</details>
   </>;
+  const linked=evidenceLinks[guide.id as keyof typeof evidenceLinks];
   const dedicated=hasFlow(guide.id,lang)||guide.id==='sedoanalgesia';
   return <>
     {energy}
@@ -80,6 +90,11 @@ export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;
         <ol className="guide-path">{steps?.map((s,i)=><li key={s}><span>0{i+1}</span><strong>{s}</strong></li>)}</ol>
         <p className="mt-3 text-sm text-slate-700">{pt?'Esquema de estudo. Consulte o texto integral para decisões, doses e alertas.':'Esquema de estudio. Consulta el texto íntegro para decisiones, dosis y alertas.'}</p>
       </section>}
+    {precautions}
+    {linked&&<details className="my-3 space-y-2 rounded-lg border border-border p-3" data-testid="evidence-links">
+      <summary className="cursor-pointer font-bold">{linked.length} · {pt?'Referências por indicação · revisão clínica pendente':'Referencias por indicación · revisión clínica pendiente'}</summary>
+      {linked.map(([key,url,es,port])=><a key={key} href={url} className="block underline" target="_blank" rel="noreferrer">{pt?port:es} ↗</a>)}
+    </details>}
     {sodium && <SodiumReview lang={pt?'pt':'es'}/>}
     {reviewCopy?<ReviewText id={guide.id} lang={lang}/>:<details key={guide.id} className="guide-source my-4 rounded-xl border border-slate-300 p-4">
       <summary className="cursor-pointer font-semibold text-sky-900">{pt?'Abrir texto integral e avisos · incluir na impressão':'Abrir texto íntegro y advertencias · incluir en la impresión'} · {originalEs?'ES / EN':'EN'}</summary>

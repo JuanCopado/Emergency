@@ -1,3 +1,4 @@
+import {RiskOptions} from './RiskOptions';
 import {useState} from 'react';
 import {Link} from 'react-router-dom';
 const pr='https://guiaprioam.com/adultos-';
@@ -41,10 +42,15 @@ export function Empiric({pt,id}:{pt:boolean;id:string}){
  <h2 className="text-xl font-bold">{t('Antibióticos por foco · adultos','Antibióticos por foco · adultos')}</h2>
  <p className="rounded-lg border border-warn p-3 font-semibold">{t('Simulación · ejemplos de las fuentes indicadas, sin validación local. Función renal y hepática conservada. Antes de elegir, revisar alergias, embarazo, inmunosupresión, peso, cultivos previos y resistencias locales.','Simulação · exemplos das fontes indicadas, sem validação local. Função renal e hepática preservada. Antes de escolher, rever alergias, gravidez, imunossupressão, peso, culturas anteriores e resistências locais.')}</p>
  <p>{t('Choque séptico o sepsis probable o confirmada → tratar de inmediato, idealmente en 1 h. Cultivos antes si no retrasan. No esperar al antibiograma.','Choque séptico ou sépsis provável ou confirmada → tratar de imediato, idealmente em 1 h. Colher culturas antes se não atrasar. Não aguardar o antibiograma.')}</p>
+ <aside className="rounded-lg border border-indigo-500 p-3">
+ <strong>{t('¿Qué reacción tuvo y a qué antibiótico?','Que reação teve e a que antibiótico?')}</strong>
+ <p>{t('Confirmar síntomas, tiempo hasta la reacción y tolerancias posteriores. Náuseas aisladas no demuestran alergia. Ante anafilaxia, evitar el causante y revisar reactividad cruzada. Ante Stevens-Johnson, necrólisis, DRESS o lesión orgánica por betalactámico, evitar betalactámicos y solicitar valoración experta urgente. No hacer pruebas de exposición en este circuito.','Confirmar sintomas, intervalo até à reação e tolerâncias posteriores. Náuseas isoladas não comprovam alergia. Perante anafilaxia, evitar o agente e rever reatividade cruzada. Perante Stevens-Johnson, necrólise, DRESS ou lesão orgânica por betalactâmico, evitar betalactâmicos e solicitar avaliação especializada urgente. Não fazer provas de exposição neste circuito.')}</p>
+ <a target="_blank" rel="noreferrer" className="underline" href="https://www.cdc.gov/std/treatment-guidelines/penicillin-allergy.htm">{t('CDC · alergia a penicilina','CDC · alergia à penicilina')} ↗</a></aside>
  <div className="no-print flex flex-wrap gap-2">{rows.map(([key,name])=><button key={key} type="button" className={selected===key?'btn-primary':'btn-ghost'} aria-pressed={selected===key} onClick={()=>pick(selected===key?'':key)}>{name}</button>)}<button type="button" className="underline" onClick={()=>pick('')}>{t('Ver todos','Ver todos')}</button></div>
  {rows.filter(([key])=>!selected||key===selected).map(([key,,name,choices,warning,source,url,guide])=><section key={key} data-focus={key} className="break-inside-avoid space-y-2 rounded-xl border border-border p-3">
  <h3 className="text-lg font-bold">{name}</h3><p className="font-medium">{warning}</p>
  {choices.map(([when,what,how])=><div className="space-y-1 border-s-4 border-sky-600 ps-3" key={when}><p>{when}</p><strong className="block text-lg">{what}</strong><p>{how}</p></div>)}
+ <RiskOptions focus={key} pt={pt}/>
  <div className="flex flex-wrap gap-3 text-sm underline"><a href={url} target="_blank" rel="noreferrer">{source} ↗</a>{key==='urine'&&<a href="https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/" target="_blank" rel="noreferrer">IDSA 2025 ↗</a>}{guide!==id&&<Link className="no-print" to={'/guides/'+guide}>{t('Guía relacionada','Guia relacionado')}</Link>}</div>
  </section>)}
  <p>{t('Revisar en 24–48 h o antes con microbiología. Confirmar foco, ajustar dosis y vía, reducir cobertura o suspender y definir duración.','Rever em 24–48 h ou antes com microbiologia. Confirmar foco, ajustar dose e via, reduzir cobertura ou suspender e definir duração.')}</p>

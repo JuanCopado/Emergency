@@ -40,6 +40,13 @@ def check(a,b):
  if a==b and len(a)>40:flags.append('=')
  if len(a)>90 and (len(b)<.16*len(a) or len(b)>4*len(a)):flags.append('…')
  return flags
+revisions={l:{} for l in ('es','pt','fr')}
+for line in (root/'shared-v15.txt').read_text(encoding='utf-8-sig').splitlines():
+ key,index,*translations=line.split('|')
+ assert len(translations)==3
+ original=source[key]['blocks'][int(index)]
+ for language,text in zip(revisions,translations):
+  if text: revisions[language][original]=text
 manifest={}
 for lang in languages:
  l=lang['code']
@@ -63,6 +70,7 @@ for lang in languages:
      blocks.append(' '.join(pieces) if all(pieces) else '')
   assert len(blocks)==len(o['blocks']),(k,l)
   if not title or not all(x.strip() for x in blocks):continue
+  blocks=[revisions.get(l,{}).get(a,b) for a,b in zip(o['blocks'],blocks)]
   flags=[check(a,b) for a,b in zip(o['blocks'],blocks)]
   docs[k]=dict(title=title,blocks=blocks,flags=flags)
  if not docs:continue

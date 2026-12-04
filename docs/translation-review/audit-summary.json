@@ -1,7 +1,7 @@
 {
   "es": {
     "guides": 131,
-    "pages": 522,
+    "pages": 519,
     "blocks": 1799,
     "issues": [],
     "flaggedBlocks": 175
@@ -29,10 +29,10 @@
   },
   "fr": {
     "guides": 131,
-    "pages": 542,
+    "pages": 538,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 2
+    "flaggedBlocks": 0
   },
   "de": {
     "guides": 131,
