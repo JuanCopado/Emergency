@@ -4,7 +4,7 @@ import copy from './fastScoreAnswer.locales.json';
 import ClinicalValue from '../components/ClinicalValue';
 import { NihssAssessmentField, NihssAssessmentIntro } from './NihssAssessment';
 import { nihssHelpFor } from './nihss-assessment';
-import { news2SpO2ScaleLabel, visibleScoreOptions } from './score-choice-presentation';
+import { dropIncompatible, eligibleOptions, news2SpO2ScaleLabel, visibleScoreOptions } from './score-choice-presentation';
 import { scoreLabel } from './scoreReviewRules';
 import { calculateScore, fetchScoreCatalog, scoreInputs, type AnswerSource, type ScoreCalculation, type ScoreCatalog } from '../lib/clinicalScoresApi';
 import { extractAnswer } from '../lib/fastAnswers';
@@ -83,12 +83,13 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
     if (key === 'consciousness') return (c.cons as Record<string, string>)[String(value)] ?? fallback;
     const known = (c.opts as Record<string, string>)[String(value)];
     if (known) return known;
+    if (score.id === 'pediatric-gcs') return scoreLabel(fallback, copyLang);
     if (score.id === 'glasgow-coma' && (copyLang === 'es' || copyLang === 'pt')) return scoreLabel(fallback, copyLang);
     return fallback;
   };
   const edit = (key: string, value: string) => {
     forgetCalculation(source, scoreId);
-    setValues(current => ({ ...current, [key]: value }));
+    setValues(current => dropIncompatible(score.fields, { ...current, [key]: value }));
     setFromText(current => { const next = new Set(current); next.delete(key); return next; });
   };
   const blocked = new Set(extraction.ambiguities.map(a => a.field));
@@ -128,7 +129,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
               {field.type === 'choice' ? (
                 <select id={id} data-testid={`fast-score-field-${field.key}`} className="input w-full" value={values[field.key] ?? ''} onChange={e => edit(field.key, e.target.value)} aria-invalid={blocked.has(field.key) && !values[field.key]}>
                   <option value="">{c.choose}</option>
-                  {visibleScoreOptions(field.options).map(option => {
+                  {visibleScoreOptions(eligibleOptions(field, values)).map(option => {
                     const explanation = news2SpO2ScaleLabel(score.id, field.key, option.value);
                     return <option key={JSON.stringify(option.value)} value={JSON.stringify(option.value)} lang={explanation ? 'es' : undefined}>
                       {explanation ?? optionLabel(field.key, option.value, option.label)}

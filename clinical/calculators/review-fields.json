@@ -580,130 +580,182 @@
    "type": "number",
    "unit": "",
    "minimum": 0,
-   "maximum": 130,
+   "maximum": null,
+   "maximum_exclusive": 18,
    "integer": false,
    "optional": false
   },
   {
    "key": "eye",
-   "label": "eye",
+   "label": "Apertura ocular",
    "type": "choice",
    "options": [
     {
-     "value": "none",
-     "label": "none"
-    },
-    {
-     "value": "not_testable",
-     "label": "not testable"
-    },
-    {
-     "value": "nt",
-     "label": "nt"
-    },
-    {
      "value": "spontaneous",
-     "label": "spontaneous"
-    },
-    {
-     "value": "to_pain",
-     "label": "to pain"
+     "label": "4 · Espontánea"
     },
     {
      "value": "to_voice",
-     "label": "to voice"
+     "label": "3 · Al estímulo verbal"
+    },
+    {
+     "value": "to_pain",
+     "label": "2 · Al dolor"
+    },
+    {
+     "value": "none",
+     "label": "1 · Sin respuesta al dolor"
+    },
+    {
+     "value": "nt",
+     "label": "No evaluable (NT)"
+    },
+    {
+     "value": "not_testable",
+     "label": "No evaluable (NT)",
+     "alias_of": "nt"
     },
     {
      "value": "untestable",
-     "label": "untestable"
+     "label": "No evaluable (NT)",
+     "alias_of": "nt"
     }
    ],
    "optional": false
   },
   {
    "key": "verbal",
-   "label": "verbal",
+   "label": "Respuesta verbal",
    "type": "choice",
+   "age_field": "age_years",
    "options": [
     {
      "value": "alert_babbles_coos_words_usual",
-     "label": "alert babbles coos words usual"
-    },
-    {
-     "value": "cries_only_to_pain",
-     "label": "cries only to pain"
+     "label": "5 · Alerta; balbucea, arrulla o dice palabras como es habitual",
+     "age_years_max_exclusive": 4
     },
     {
      "value": "less_than_usual_words_or_irritable_cry",
-     "label": "less than usual words or irritable cry"
+     "label": "4 · Menos palabras de lo habitual o llanto irritable espontáneo",
+     "age_years_max_exclusive": 4
+    },
+    {
+     "value": "cries_only_to_pain",
+     "label": "3 · Llora solo ante el dolor",
+     "age_years_max_exclusive": 4
     },
     {
      "value": "moans_to_pain",
-     "label": "moans to pain"
+     "label": "2 · Gime ante el dolor",
+     "age_years_max_exclusive": 4
+    },
+    {
+     "value": "oriented",
+     "label": "5 · Orientado y conversa",
+     "age_years_min": 4
+    },
+    {
+     "value": "confused",
+     "label": "4 · Confuso y conversa",
+     "age_years_min": 4
+    },
+    {
+     "value": "inappropriate_words",
+     "label": "3 · Palabras inapropiadas",
+     "age_years_min": 4
+    },
+    {
+     "value": "incomprehensible_sounds",
+     "label": "2 · Sonidos incomprensibles",
+     "age_years_min": 4
     },
     {
      "value": "none",
-     "label": "none"
-    },
-    {
-     "value": "not_testable",
-     "label": "not testable"
+     "label": "1 · Sin respuesta al dolor"
     },
     {
      "value": "nt",
-     "label": "nt"
+     "label": "No evaluable (NT)"
+    },
+    {
+     "value": "not_testable",
+     "label": "No evaluable (NT)",
+     "alias_of": "nt"
     },
     {
      "value": "untestable",
-     "label": "untestable"
+     "label": "No evaluable (NT)",
+     "alias_of": "nt"
     }
    ],
    "optional": false
   },
   {
    "key": "motor",
-   "label": "motor",
+   "label": "Respuesta motora",
    "type": "choice",
+   "age_field": "age_years",
    "options": [
     {
-     "value": "abnormal_flexion",
-     "label": "abnormal flexion"
-    },
-    {
-     "value": "extension",
-     "label": "extension"
-    },
-    {
-     "value": "localizes_pain",
-     "label": "localizes pain"
-    },
-    {
-     "value": "none",
-     "label": "none"
-    },
-    {
-     "value": "not_testable",
-     "label": "not testable"
-    },
-    {
-     "value": "nt",
-     "label": "nt"
+     "value": "obeys_or_normal_spontaneous",
+     "label": "6 · Movimiento espontáneo u obedece órdenes verbales",
+     "age_years_max_exclusive": 4
     },
     {
      "value": "obeys_or_normal_spontaneous",
-     "label": "obeys or normal spontaneous"
+     "label": "6 · Obedece órdenes verbales",
+     "age_years_min": 4
     },
     {
-     "value": "untestable",
-     "label": "untestable"
-    },
-    {
-     "value": "withdraws_pain",
-     "label": "withdraws pain"
+     "value": "localizes_pain",
+     "label": "5 · Localiza el dolor",
+     "age_years_max_exclusive": 4
     },
     {
      "value": "withdraws_to_touch",
-     "label": "withdraws to touch"
+     "label": "5 · Retira al tacto",
+     "age_years_max_exclusive": 4
+    },
+    {
+     "value": "localizes_pain",
+     "label": "5 · Localiza el estímulo",
+     "age_years_min": 4
+    },
+    {
+     "value": "withdraws_pain",
+     "label": "4 · Retira ante el dolor",
+     "age_years_max_exclusive": 4
+    },
+    {
+     "value": "withdraws_pain",
+     "label": "4 · Retira ante el estímulo",
+     "age_years_min": 4
+    },
+    {
+     "value": "abnormal_flexion",
+     "label": "3 · Flexión anormal al dolor (decorticación)"
+    },
+    {
+     "value": "extension",
+     "label": "2 · Extensión anormal al dolor (descerebración)"
+    },
+    {
+     "value": "none",
+     "label": "1 · Sin respuesta al dolor"
+    },
+    {
+     "value": "nt",
+     "label": "No evaluable (NT)"
+    },
+    {
+     "value": "not_testable",
+     "label": "No evaluable (NT)",
+     "alias_of": "nt"
+    },
+    {
+     "value": "untestable",
+     "label": "No evaluable (NT)",
+     "alias_of": "nt"
     }
    ],
    "optional": false
