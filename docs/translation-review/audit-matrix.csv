@@ -91,7 +91,7 @@ es,endocrine-metabolic,8,0,3,390,0,pending
 es,adrenal-crisis,6,0,2,390,0,pending
 es,thyroid-storm,8,0,3,390,0,pending
 es,myxedema-coma,8,0,3,390,0,pending
-es,diabetic-ketoacidosis-hhs,15,1,5,390,0,pending
+es,diabetic-ketoacidosis-hhs,15,0,5,390,0,pending
 es,acid-base-emergencies,11,0,4,390,0,pending
 es,aki-nephrology,8,0,2,390,0,pending
 es,rhabdomyolysis,6,0,2,390,0,pending
@@ -159,7 +159,7 @@ en,sedoanalgesia,11,0,3,390,0,pending
 en,icu-sedation-analgesia-infusions,23,0,10,390,0,pending
 en,empiric-antibiotics,15,0,4,390,0,pending
 en,anaphylaxis,16,0,6,390,0,pending
-en,toxicology,97,11,19,390,0,pending
+en,toxicology,97,0,19,390,0,pending
 en,pediatric-emergencies,6,0,1,390,0,pending
 en,pediatric-procedural-sedation,16,0,4,390,0,pending
 en,pediatric-acute-respiratory-support,17,0,4,390,0,pending
@@ -229,7 +229,7 @@ en,rhabdomyolysis,6,0,2,390,0,pending
 en,acute-liver-failure,7,0,2,390,0,pending
 en,pancreatitis,7,0,2,390,0,pending
 en,hematology-oncology,7,0,3,390,0,pending
-en,anticoagulation-reversal,68,5,15,390,0,pending
+en,anticoagulation-reversal,68,0,15,390,0,pending
 en,medication-selection-safety,22,0,6,390,0,pending
 en,ophthalmology-emergencies,8,0,3,390,0,pending
 en,ent-emergencies,14,0,5,390,0,pending
@@ -237,7 +237,7 @@ en,dermatology-severe,8,0,2,390,0,pending
 en,soft-tissue-infections,5,0,1,390,0,pending
 en,orthopedic-emergencies,8,0,2,390,0,pending
 en,acute-musculoskeletal-pain,10,0,3,390,0,pending
-en,emergency-procedures,18,1,4,390,0,pending
+en,emergency-procedures,18,0,4,390,0,pending
 en,geriatric-emergencies,9,0,3,390,0,pending
 en,delirium,12,0,3,390,0,pending
 en,syncope-falls-frailty,10,0,3,390,0,pending
@@ -258,7 +258,7 @@ en,dvt,15,0,5,390,0,pending
 en,device-complications,9,0,2,390,0,pending
 en,ecg-pocus-integration,4,0,1,390,0,pending
 en,pocus,6,0,2,390,0,pending
-en,clinical-scores-calculators,51,4,8,390,0,pending
+en,clinical-scores-calculators,51,0,8,390,0,pending
 en,clinical-note-diagnostic-support,78,0,10,390,0,pending
 en,final-human-review-gate,10,0,2,390,0,pending
 pt,clinical-image-interpretation,36,0,9,390,0,pending
@@ -360,7 +360,7 @@ pt,rhabdomyolysis,6,0,2,390,0,pending
 pt,acute-liver-failure,7,0,2,390,0,pending
 pt,pancreatitis,7,0,2,390,0,pending
 pt,hematology-oncology,7,0,3,390,0,pending
-pt,anticoagulation-reversal,68,1,15,390,0,pending
+pt,anticoagulation-reversal,68,0,15,390,0,pending
 pt,medication-selection-safety,22,0,6,390,0,pending
 pt,ophthalmology-emergencies,8,0,3,390,0,pending
 pt,ent-emergencies,14,0,6,390,0,pending
@@ -499,7 +499,7 @@ zh,dermatology-severe,8,0,2,390,0,pending
 zh,soft-tissue-infections,5,0,1,390,0,pending
 zh,orthopedic-emergencies,8,0,2,390,0,pending
 zh,acute-musculoskeletal-pain,10,0,3,390,0,pending
-zh,emergency-procedures,18,1,4,390,0,pending
+zh,emergency-procedures,18,0,4,390,0,pending
 zh,geriatric-emergencies,9,1,3,390,0,pending
 zh,delirium,12,1,3,390,0,pending
 zh,syncope-falls-frailty,10,0,3,390,0,pending
@@ -761,7 +761,7 @@ de,dermatology-severe,8,0,2,390,0,pending
 de,soft-tissue-infections,5,0,1,390,0,pending
 de,orthopedic-emergencies,8,0,2,390,0,pending
 de,acute-musculoskeletal-pain,10,0,4,390,0,pending
-de,emergency-procedures,18,1,4,390,0,pending
+de,emergency-procedures,18,0,4,390,0,pending
 de,geriatric-emergencies,9,0,3,390,0,pending
 de,delirium,12,0,4,390,0,pending
 de,syncope-falls-frailty,10,0,3,390,0,pending
@@ -782,7 +782,7 @@ de,dvt,15,0,6,390,0,pending
 de,device-complications,9,0,3,390,0,pending
 de,ecg-pocus-integration,4,0,1,390,0,pending
 de,pocus,6,0,2,390,0,pending
-de,clinical-scores-calculators,51,4,9,390,0,pending
+de,clinical-scores-calculators,51,4,8,390,0,pending
 de,clinical-note-diagnostic-support,78,0,11,390,0,pending
 de,final-human-review-gate,10,0,2,390,0,pending
 it,clinical-image-interpretation,36,0,9,390,0,pending
@@ -892,7 +892,7 @@ it,dermatology-severe,8,0,2,390,0,pending
 it,soft-tissue-infections,5,0,1,390,0,pending
 it,orthopedic-emergencies,8,0,2,390,0,pending
 it,acute-musculoskeletal-pain,10,0,3,390,0,pending
-it,emergency-procedures,18,1,4,390,0,pending
+it,emergency-procedures,18,0,4,390,0,pending
 it,geriatric-emergencies,9,0,3,390,0,pending
 it,delirium,12,0,4,390,0,pending
 it,syncope-falls-frailty,10,0,3,390,0,pending
@@ -914,7 +914,7 @@ it,device-complications,9,0,3,390,0,pending
 it,ecg-pocus-integration,4,0,1,390,0,pending
 it,pocus,6,0,2,390,0,pending
 it,clinical-scores-calculators,51,4,8,390,0,pending
-it,clinical-note-diagnostic-support,78,2,11,390,0,pending
+it,clinical-note-diagnostic-support,78,1,11,390,0,pending
 it,final-human-review-gate,10,1,2,390,0,pending
 ru,clinical-image-interpretation,36,0,9,390,0,pending
 ru,musculoskeletal-xray,13,0,4,390,0,pending
@@ -1023,7 +1023,7 @@ ru,dermatology-severe,8,1,2,390,0,pending
 ru,soft-tissue-infections,5,0,1,390,0,pending
 ru,orthopedic-emergencies,8,0,2,390,0,pending
 ru,acute-musculoskeletal-pain,10,0,5,390,0,pending
-ru,emergency-procedures,18,1,4,390,0,pending
+ru,emergency-procedures,18,0,4,390,0,pending
 ru,geriatric-emergencies,9,0,3,390,0,pending
 ru,delirium,12,0,4,390,0,pending
 ru,syncope-falls-frailty,10,0,3,390,0,pending
@@ -1044,7 +1044,7 @@ ru,dvt,15,0,6,390,0,pending
 ru,device-complications,9,0,3,390,0,pending
 ru,ecg-pocus-integration,4,0,1,390,0,pending
 ru,pocus,6,0,2,390,0,pending
-ru,clinical-scores-calculators,51,4,9,390,0,pending
+ru,clinical-scores-calculators,51,4,8,390,0,pending
 ru,clinical-note-diagnostic-support,78,1,12,390,0,pending
 ru,final-human-review-gate,10,0,2,390,0,pending
 ja,clinical-image-interpretation,36,3,8,390,0,pending
@@ -1154,7 +1154,7 @@ ja,dermatology-severe,8,1,2,390,0,pending
 ja,soft-tissue-infections,5,0,1,390,0,pending
 ja,orthopedic-emergencies,8,0,2,390,0,pending
 ja,acute-musculoskeletal-pain,10,0,3,390,0,pending
-ja,emergency-procedures,18,1,4,390,0,pending
+ja,emergency-procedures,18,0,4,390,0,pending
 ja,geriatric-emergencies,9,1,3,390,0,pending
 ja,delirium,12,0,3,390,0,pending
 ja,syncope-falls-frailty,10,0,3,390,0,pending
@@ -1175,7 +1175,7 @@ ja,dvt,15,4,5,390,0,pending
 ja,device-complications,9,0,2,390,0,pending
 ja,ecg-pocus-integration,4,1,1,390,0,pending
 ja,pocus,6,0,2,390,0,pending
-ja,clinical-scores-calculators,51,4,9,390,0,pending
+ja,clinical-scores-calculators,51,4,8,390,0,pending
 ja,clinical-note-diagnostic-support,78,2,11,390,0,pending
 ja,final-human-review-gate,10,1,2,390,0,pending
 ko,clinical-image-interpretation,36,3,8,390,0,pending
@@ -1285,7 +1285,7 @@ ko,dermatology-severe,8,1,2,390,0,pending
 ko,soft-tissue-infections,5,0,1,390,0,pending
 ko,orthopedic-emergencies,8,1,2,390,0,pending
 ko,acute-musculoskeletal-pain,10,1,3,390,0,pending
-ko,emergency-procedures,18,1,4,390,0,pending
+ko,emergency-procedures,18,0,4,390,0,pending
 ko,geriatric-emergencies,9,1,3,390,0,pending
 ko,delirium,12,1,3,390,0,pending
 ko,syncope-falls-frailty,10,0,3,390,0,pending
@@ -1306,7 +1306,7 @@ ko,dvt,15,4,5,390,0,pending
 ko,device-complications,9,0,2,390,0,pending
 ko,ecg-pocus-integration,4,1,1,390,0,pending
 ko,pocus,6,0,2,390,0,pending
-ko,clinical-scores-calculators,51,4,9,390,0,pending
+ko,clinical-scores-calculators,51,4,8,390,0,pending
 ko,clinical-note-diagnostic-support,78,0,11,390,0,pending
 ko,final-human-review-gate,10,0,2,390,0,pending
 hi,clinical-image-interpretation,36,0,8,390,0,pending
@@ -1416,7 +1416,7 @@ hi,dermatology-severe,8,0,2,390,0,pending
 hi,soft-tissue-infections,5,0,1,390,0,pending
 hi,orthopedic-emergencies,8,0,2,390,0,pending
 hi,acute-musculoskeletal-pain,10,0,3,390,0,pending
-hi,emergency-procedures,18,1,4,390,0,pending
+hi,emergency-procedures,18,0,4,390,0,pending
 hi,geriatric-emergencies,9,0,3,390,0,pending
 hi,delirium,12,1,3,390,0,pending
 hi,syncope-falls-frailty,10,0,3,390,0,pending
@@ -1547,7 +1547,7 @@ tr,dermatology-severe,8,0,2,390,0,pending
 tr,soft-tissue-infections,5,0,1,390,0,pending
 tr,orthopedic-emergencies,8,0,2,390,0,pending
 tr,acute-musculoskeletal-pain,10,0,3,390,0,pending
-tr,emergency-procedures,18,1,4,390,0,pending
+tr,emergency-procedures,18,0,4,390,0,pending
 tr,geriatric-emergencies,9,0,3,390,0,pending
 tr,delirium,12,0,3,390,0,pending
 tr,syncope-falls-frailty,10,0,3,390,0,pending
@@ -1568,7 +1568,7 @@ tr,dvt,15,2,5,390,0,pending
 tr,device-complications,9,0,2,390,0,pending
 tr,ecg-pocus-integration,4,0,1,390,0,pending
 tr,pocus,6,0,2,390,0,pending
-tr,clinical-scores-calculators,51,4,9,390,0,pending
+tr,clinical-scores-calculators,51,4,8,390,0,pending
 tr,clinical-note-diagnostic-support,78,2,11,390,0,pending
 tr,final-human-review-gate,10,1,2,390,0,pending
 id,clinical-image-interpretation,36,1,9,390,0,pending
@@ -1678,7 +1678,7 @@ id,dermatology-severe,8,0,2,390,0,pending
 id,soft-tissue-infections,5,0,1,390,0,pending
 id,orthopedic-emergencies,8,0,2,390,0,pending
 id,acute-musculoskeletal-pain,10,0,3,390,0,pending
-id,emergency-procedures,18,1,4,390,0,pending
+id,emergency-procedures,18,0,4,390,0,pending
 id,geriatric-emergencies,9,0,3,390,0,pending
 id,delirium,12,1,4,390,0,pending
 id,syncope-falls-frailty,10,0,3,390,0,pending
@@ -1699,12 +1699,12 @@ id,dvt,15,1,5,390,0,pending
 id,device-complications,9,0,3,390,0,pending
 id,ecg-pocus-integration,4,0,1,390,0,pending
 id,pocus,6,0,2,390,0,pending
-id,clinical-scores-calculators,51,4,10,390,0,pending
+id,clinical-scores-calculators,51,4,8,390,0,pending
 id,clinical-note-diagnostic-support,78,0,11,390,0,pending
 id,final-human-review-gate,10,0,2,390,0,pending
-ar,clinical-image-interpretation,36,3,8,390,0,pending
-ar,musculoskeletal-xray,13,1,3,390,0,pending
-ar,chest-xray,9,2,2,390,0,pending
+ar,clinical-image-interpretation,36,2,8,390,0,pending
+ar,musculoskeletal-xray,13,0,3,390,0,pending
+ar,chest-xray,9,1,2,390,0,pending
 ar,pocus-image,10,0,3,390,0,pending
 ar,ecg-image,9,0,2,390,0,pending
 ar,blood-gas-image,11,2,3,390,0,pending
@@ -1739,7 +1739,7 @@ ar,pediatric-cns-infection,13,6,3,390,0,pending
 ar,pediatric-dka,17,10,4,390,0,pending
 ar,pediatric-sepsis,20,9,5,390,0,pending
 ar,pediatric-hematology-oncology-emergencies,22,11,6,390,0,pending
-ar,pediatric-drowning-hypothermia,17,7,4,390,0,pending
+ar,pediatric-drowning-hypothermia,17,6,4,390,0,pending
 ar,pediatric-foreign-body-emergencies,17,4,4,390,0,pending
 ar,pediatric-hypertensive-emergency,19,8,5,390,0,pending
 ar,pediatric-major-trauma,18,3,4,390,0,pending
@@ -1749,7 +1749,7 @@ ar,pediatric-adrenal-crisis,12,5,3,390,0,pending
 ar,pediatric-burns,15,5,4,390,0,pending
 ar,pediatric-toxicology,13,1,3,390,0,pending
 ar,pediatric-acute-asthma,17,9,4,390,0,pending
-ar,pediatric-emergency-medications,26,7,8,390,0,pending
+ar,pediatric-emergency-medications,26,6,8,390,0,pending
 ar,pediatric-outpatient-medications,24,2,5,390,0,pending
 ar,pediatric-iv-fluid-therapy,23,13,7,390,0,pending
 ar,pediatric-electrolyte-emergencies,16,8,4,390,0,pending
@@ -1809,7 +1809,7 @@ ar,dermatology-severe,8,0,2,390,0,pending
 ar,soft-tissue-infections,5,0,1,390,0,pending
 ar,orthopedic-emergencies,8,0,2,390,0,pending
 ar,acute-musculoskeletal-pain,10,0,3,390,0,pending
-ar,emergency-procedures,18,2,4,390,0,pending
+ar,emergency-procedures,18,1,4,390,0,pending
 ar,geriatric-emergencies,9,0,3,390,0,pending
 ar,delirium,12,1,3,390,0,pending
 ar,syncope-falls-frailty,10,0,3,390,0,pending
@@ -1824,12 +1824,12 @@ ar,cardiogenic-shock,10,2,3,390,0,pending
 ar,vasoactive-inotrope-infusions,27,15,13,390,0,pending
 ar,acute-aortic-syndrome,10,4,3,390,0,pending
 ar,cardiac-tamponade-pericardial-emergency,10,0,3,390,0,pending
-ar,critical-valvular-disease,11,1,2,390,0,pending
+ar,critical-valvular-disease,11,0,2,390,0,pending
 ar,infective-endocarditis,7,0,2,390,0,pending
 ar,dvt,15,4,5,390,0,pending
 ar,device-complications,9,0,2,390,0,pending
 ar,ecg-pocus-integration,4,0,1,390,0,pending
 ar,pocus,6,1,2,390,0,pending
 ar,clinical-scores-calculators,51,8,8,390,0,pending
-ar,clinical-note-diagnostic-support,78,4,11,390,0,pending
+ar,clinical-note-diagnostic-support,78,3,11,390,0,pending
 ar,final-human-review-gate,10,0,2,390,0,pending

@@ -47,12 +47,13 @@ for line in (root/'shared-v15.txt').read_text(encoding='utf-8-sig').splitlines()
  original=source[key]['blocks'][int(index)]
  for language,text in zip(revisions,translations):
   if text: revisions[language][original]=text
-for guide,edits in get(root/'corrections-v17.json').items():
- for index,corrections in edits.items():
-  original=source[guide]['blocks'][int(index)]
-  for code,value in corrections.items():
-   assert digits(original)==digits(value) and signs(original)==signs(value),(guide,index,code)
-   revisions.setdefault(code,{})[original]=value
+for patch in ('corrections-v17.json','corrections-v19.json'):
+ for guide,edits in get(root/patch).items():
+  for index,corrections in edits.items():
+   original=source[guide]['blocks'][int(index)]
+   for code,value in corrections.items():
+    assert digits(original)==digits(value) and signs(original)==signs(value),(guide,index,code)
+    revisions.setdefault(code,{})[original]=value
 manifest={}
 for lang in languages:
  l=lang['code']

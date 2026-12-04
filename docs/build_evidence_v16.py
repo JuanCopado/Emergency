@@ -91,11 +91,11 @@ extra.update({
 'e0c55083b6605c':('https://www.medicines.org.uk/emc/files/pil.3813.pdf#page=7','Desferal · Intoxicación aguda por hierro, ritmo inicial y reducción','Desferal · Intoxicação aguda por ferro, velocidade inicial e redução')})
 from sys import argv
 version='v16'
-if '--v17' in argv or '--v18' in argv:
- version='v18' if '--v18' in argv else 'v17'
+if any(v in argv for v in ('--v17','--v18','--v19')):
+ version='v19' if '--v19' in argv else 'v18' if '--v18' in argv else 'v17'
  additional=read('docs/evidence_v17.json')
- if version=='v18':
-  patch=read('docs/evidence_v18.json')
+ for revision in range(18,int(version[1:])+1):
+  patch=read(f'docs/evidence_v{revision}.json')
   for key in ('sources','fields'):
    assert not additional[key].keys() & patch[key].keys()
    additional[key].update(patch[key])
@@ -125,6 +125,6 @@ with (root/f'docs/EMERGENCY_EVIDENCIA_320_{version}.csv').open('w',encoding='utf
  w=csv.writer(f,lineterminator='\n')
  w.writerow(['id','modulo','lote','clasificacion_orientativa','ubicacion','texto_integro','fuente_general_no_equivale_a_cita','fuente_contrastada','alcance_cotejado','estado'])
  w.writerows(out)
-if version=='v18':(root/'app/src/clinical-guides/evidenceLinks.json').write_text(json.dumps(links,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+if version=='v19':(root/'app/src/clinical-guides/evidenceLinks.json').write_text(json.dumps(links,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 from collections import Counter
 print(len(out),Counter(x[3] for x in out),sum('#L' in x[4] for x in out))

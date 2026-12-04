@@ -4,28 +4,28 @@
     "pages": 519,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 1
+    "flaggedBlocks": 0
   },
   "en": {
     "guides": 131,
     "pages": 486,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 21
+    "flaggedBlocks": 0
   },
   "pt": {
     "guides": 131,
     "pages": 524,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 1
+    "flaggedBlocks": 0
   },
   "zh": {
     "guides": 131,
     "pages": 496,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 312
+    "flaggedBlocks": 311
   },
   "fr": {
     "guides": 131,
@@ -36,65 +36,65 @@
   },
   "de": {
     "guides": 131,
-    "pages": 552,
+    "pages": 551,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 45
+    "flaggedBlocks": 44
   },
   "it": {
     "guides": 131,
     "pages": 518,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 46
+    "flaggedBlocks": 44
   },
   "ru": {
     "guides": 131,
-    "pages": 580,
+    "pages": 579,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 57
+    "flaggedBlocks": 56
   },
   "ja": {
+    "guides": 131,
+    "pages": 489,
+    "blocks": 1799,
+    "issues": [],
+    "flaggedBlocks": 310
+  },
+  "ko": {
     "guides": 131,
     "pages": 490,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 311
-  },
-  "ko": {
-    "guides": 131,
-    "pages": 491,
-    "blocks": 1799,
-    "issues": [],
-    "flaggedBlocks": 284
+    "flaggedBlocks": 283
   },
   "hi": {
     "guides": 131,
     "pages": 490,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 205
+    "flaggedBlocks": 204
   },
   "tr": {
     "guides": 131,
-    "pages": 489,
+    "pages": 488,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 244
+    "flaggedBlocks": 243
   },
   "id": {
     "guides": 131,
-    "pages": 507,
+    "pages": 505,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 273
+    "flaggedBlocks": 272
   },
   "ar": {
     "guides": 131,
     "pages": 491,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 392
+    "flaggedBlocks": 384
   }
 }

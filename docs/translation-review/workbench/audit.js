@@ -21,6 +21,12 @@ const storage='emergency.audit.v1'
 let notes=JSON.parse(localStorage.getItem(storage)||'{}'),lang,items,id,seq=0
 const el=(tag,str)=>{let x=document.createElement(tag);x.textContent=str;return x}
 for(const [code,meta] of Object.entries(languages))$('lang').add(new Option(meta.label+' · '+meta.count,code))
+const only={es:'Solo español',pt:'Só português',en:'English only',fr:'Français uniquement',de:'Nur Deutsch',it:'Solo italiano',ru:'Только русский',ar:'العربية فقط',ja:'日本語のみ',ko:'한국어만',zh:'仅中文',hi:'केवल हिन्दी',tr:'Yalnızca Türkçe',id:'Hanya bahasa Indonesia'}
+$('single').onclick=()=>{
+ const active=document.body.classList.toggle('single')
+ $('single').setAttribute('aria-pressed',String(active))
+ $('single').textContent=(active?'✓ ':'')+only[lang]
+}
 function render(key){
  if(!Object.hasOwn(items,key))return
  id=key
@@ -32,6 +38,7 @@ function render(key){
  document.querySelector('h1').dir=meta.dir
  $('alert').textContent=$('stamp').textContent=warnings[lang]
  $('alert').dir=meta.dir
+ $('single').textContent=(document.body.classList.contains('single')?'✓ ':'')+only[lang]
  $('print').textContent=meta.controls.print
  document.querySelector('summary').textContent=meta.controls.summary+' · '+doc.blocks.length
  document.querySelector('details').open=true

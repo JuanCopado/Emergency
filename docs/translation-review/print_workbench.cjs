@@ -7,6 +7,10 @@ const output=process.argv[2]
 if(!output || !path.isAbsolute(output))throw Error('Supply an absolute output directory')
 const manifest=read('manifest'),source=read('source')
 const targets=process.argv.slice(3)
+if(process.env.QA_SAMPLE && fs.existsSync(output) && fs.readdirSync(output).length)throw Error('Use an empty sample directory')
+if(process.env.QA_SINGLE==='1' && fs.existsSync(output) && fs.readdirSync(output).length && !fs.existsSync(path.join(output,'.single')))throw Error('Use a separate directory for single-language output')
+if(process.env.QA_SINGLE==='1'){fs.mkdirSync(output,{recursive:true});fs.writeFileSync(path.join(output,'.single'),'QA')}
+else if(fs.existsSync(path.join(output,'.single')))throw Error('Use a separate comparison directory')
 async function run(){
  const browser=await chromium.launch({channel:'msedge'})
  try{
@@ -18,19 +22,23 @@ async function run(){
   p.setDefaultTimeout(15000)
   await p.goto('http://127.0.0.1:5192/#'+l+'/clinical-image-interpretation')
   await p.waitForSelector('article')
+  const single=process.env.QA_SINGLE==='1'
+  if(single)await p.click('#single')
   const selected=process.env.QA_REPRINT?.split(',')
   const log=selected?JSON.parse(fs.readFileSync(path.join(output,l+'.json'),'utf8')).filter(x=>!selected.includes(x.id)):[]
   for(const [id,item] of Object.entries(docs)){
    if(selected&&!selected.includes(id))continue
+   if(process.env.QA_SAMPLE && id!==process.env.QA_SAMPLE)continue
    if(!/^[a-z0-9-]+$/.test(id))throw Error(id)
    await p.selectOption('#list',id)
-   const stats=await p.evaluate(({blocks,orig})=>{
+   const stats=await p.evaluate(({blocks,orig,single})=>{
     const nodes=[...document.querySelectorAll('article')]
+    if(single && nodes.some(node=>node.querySelector('p').getClientRects().length || !node.querySelector('p:last-child').getClientRects().length))throw Error('Language visibility')
     const equal=nodes.length===blocks.length && nodes.every((node,i)=>node.querySelector('p').textContent===orig[i] && node.querySelector('p:last-child').textContent===blocks[i])
     const width=document.documentElement.scrollWidth
     document.querySelector('details').open=false
     return {equal,width}
-   },{blocks:item.blocks,orig:source[id].blocks})
+   },{single,blocks:item.blocks,orig:source[id].blocks})
    if(!stats.equal)throw Error(l+'/'+id)
    const pdf=await p.pdf({format:'A4',preferCSSPageSize:true,path:path.join(folder,'QA-'+id+'.pdf')})
    const pages=(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length
