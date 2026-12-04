@@ -520,8 +520,8 @@ zh,dvt,15,3,5,390,0,pending
 zh,device-complications,9,0,2,390,0,pending
 zh,ecg-pocus-integration,4,0,1,390,0,pending
 zh,pocus,6,0,2,390,0,pending
-zh,clinical-scores-calculators,51,5,8,390,0,pending
-zh,clinical-note-diagnostic-support,78,8,10,390,0,pending
+zh,clinical-scores-calculators,51,3,8,390,0,pending
+zh,clinical-note-diagnostic-support,78,3,10,390,0,pending
 zh,final-human-review-gate,10,6,2,390,0,pending
 fr,clinical-image-interpretation,36,0,9,390,0,pending
 fr,musculoskeletal-xray,13,0,4,390,0,pending
@@ -782,7 +782,7 @@ de,dvt,15,0,6,390,0,pending
 de,device-complications,9,0,3,390,0,pending
 de,ecg-pocus-integration,4,0,1,390,0,pending
 de,pocus,6,0,2,390,0,pending
-de,clinical-scores-calculators,51,4,8,390,0,pending
+de,clinical-scores-calculators,51,3,8,390,0,pending
 de,clinical-note-diagnostic-support,78,0,11,390,0,pending
 de,final-human-review-gate,10,0,2,390,0,pending
 it,clinical-image-interpretation,36,0,9,390,0,pending
@@ -913,7 +913,7 @@ it,dvt,15,1,5,390,0,pending
 it,device-complications,9,0,3,390,0,pending
 it,ecg-pocus-integration,4,0,1,390,0,pending
 it,pocus,6,0,2,390,0,pending
-it,clinical-scores-calculators,51,4,8,390,0,pending
+it,clinical-scores-calculators,51,3,8,390,0,pending
 it,clinical-note-diagnostic-support,78,1,11,390,0,pending
 it,final-human-review-gate,10,1,2,390,0,pending
 ru,clinical-image-interpretation,36,0,9,390,0,pending
@@ -1044,8 +1044,8 @@ ru,dvt,15,0,6,390,0,pending
 ru,device-complications,9,0,3,390,0,pending
 ru,ecg-pocus-integration,4,0,1,390,0,pending
 ru,pocus,6,0,2,390,0,pending
-ru,clinical-scores-calculators,51,4,8,390,0,pending
-ru,clinical-note-diagnostic-support,78,1,12,390,0,pending
+ru,clinical-scores-calculators,51,3,8,390,0,pending
+ru,clinical-note-diagnostic-support,78,0,12,390,0,pending
 ru,final-human-review-gate,10,0,2,390,0,pending
 ja,clinical-image-interpretation,36,3,8,390,0,pending
 ja,musculoskeletal-xray,13,0,3,390,0,pending
@@ -1175,8 +1175,8 @@ ja,dvt,15,4,5,390,0,pending
 ja,device-complications,9,0,2,390,0,pending
 ja,ecg-pocus-integration,4,1,1,390,0,pending
 ja,pocus,6,0,2,390,0,pending
-ja,clinical-scores-calculators,51,4,8,390,0,pending
-ja,clinical-note-diagnostic-support,78,2,11,390,0,pending
+ja,clinical-scores-calculators,51,3,8,390,0,pending
+ja,clinical-note-diagnostic-support,78,2,10,390,0,pending
 ja,final-human-review-gate,10,1,2,390,0,pending
 ko,clinical-image-interpretation,36,3,8,390,0,pending
 ko,musculoskeletal-xray,13,0,3,390,0,pending
@@ -1238,9 +1238,9 @@ ko,pediatric-shock,13,2,4,390,0,pending
 ko,pediatric-arrhythmias,11,4,3,390,0,pending
 ko,pediatric-cardiac-arrest,14,3,4,390,0,pending
 ko,pediatric-status-epilepticus,14,3,4,390,0,pending
-ko,trauma-major-hemorrhage,15,2,4,390,0,pending
-ko,major-burns,11,2,3,390,0,pending
-ko,smoke-inhalation-toxic-injury,10,2,3,390,0,pending
+ko,trauma-major-hemorrhage,15,1,4,390,0,pending
+ko,major-burns,11,1,3,390,0,pending
+ko,smoke-inhalation-toxic-injury,10,1,3,390,0,pending
 ko,obstetric-emergencies,12,2,3,390,0,pending
 ko,hypertensive-emergencies,5,1,2,390,0,pending
 ko,iv-antihypertensive-selection,12,1,4,390,0,pending
@@ -1260,11 +1260,11 @@ ko,cns-infection,6,0,2,390,0,pending
 ko,traumatic-intracranial-mass-effect,25,8,8,390,0,pending
 ko,acute-spinal-cord-compression,10,1,3,390,0,pending
 ko,cauda-equina-conus-emergency,8,0,2,390,0,pending
-ko,upper-gi-bleeding,13,5,5,390,0,pending
-ko,lower-gi-bleeding,12,1,4,390,0,pending
-ko,acute-mesenteric-ischemia,11,3,4,390,0,pending
-ko,acute-abdomen,10,2,4,390,0,pending
-ko,abdominal-aortic-aneurysm,8,2,2,390,0,pending
+ko,upper-gi-bleeding,13,4,5,390,0,pending
+ko,lower-gi-bleeding,12,0,4,390,0,pending
+ko,acute-mesenteric-ischemia,11,2,4,390,0,pending
+ko,acute-abdomen,10,1,4,390,0,pending
+ko,abdominal-aortic-aneurysm,8,1,2,390,0,pending
 ko,urologic-emergencies,5,0,1,390,0,pending
 ko,endocrine-metabolic,8,1,3,390,0,pending
 ko,adrenal-crisis,6,2,2,390,0,pending
@@ -1275,7 +1275,7 @@ ko,acid-base-emergencies,11,3,4,390,0,pending
 ko,aki-nephrology,8,0,2,390,0,pending
 ko,rhabdomyolysis,6,0,2,390,0,pending
 ko,acute-liver-failure,7,0,2,390,0,pending
-ko,pancreatitis,7,1,2,390,0,pending
+ko,pancreatitis,7,0,2,390,0,pending
 ko,hematology-oncology,7,0,3,390,0,pending
 ko,anticoagulation-reversal,68,14,15,390,0,pending
 ko,medication-selection-safety,22,2,6,390,0,pending
@@ -1283,8 +1283,8 @@ ko,ophthalmology-emergencies,8,0,3,390,0,pending
 ko,ent-emergencies,14,3,5,390,0,pending
 ko,dermatology-severe,8,1,2,390,0,pending
 ko,soft-tissue-infections,5,0,1,390,0,pending
-ko,orthopedic-emergencies,8,1,2,390,0,pending
-ko,acute-musculoskeletal-pain,10,1,3,390,0,pending
+ko,orthopedic-emergencies,8,0,2,390,0,pending
+ko,acute-musculoskeletal-pain,10,0,3,390,0,pending
 ko,emergency-procedures,18,0,4,390,0,pending
 ko,geriatric-emergencies,9,1,3,390,0,pending
 ko,delirium,12,1,3,390,0,pending
@@ -1306,7 +1306,7 @@ ko,dvt,15,4,5,390,0,pending
 ko,device-complications,9,0,2,390,0,pending
 ko,ecg-pocus-integration,4,1,1,390,0,pending
 ko,pocus,6,0,2,390,0,pending
-ko,clinical-scores-calculators,51,4,8,390,0,pending
+ko,clinical-scores-calculators,51,3,8,390,0,pending
 ko,clinical-note-diagnostic-support,78,0,11,390,0,pending
 ko,final-human-review-gate,10,0,2,390,0,pending
 hi,clinical-image-interpretation,36,0,8,390,0,pending
@@ -1437,7 +1437,7 @@ hi,dvt,15,2,5,390,0,pending
 hi,device-complications,9,0,2,390,0,pending
 hi,ecg-pocus-integration,4,0,1,390,0,pending
 hi,pocus,6,0,2,390,0,pending
-hi,clinical-scores-calculators,51,5,8,390,0,pending
+hi,clinical-scores-calculators,51,4,8,390,0,pending
 hi,clinical-note-diagnostic-support,78,0,11,390,0,pending
 hi,final-human-review-gate,10,0,2,390,0,pending
 tr,clinical-image-interpretation,36,1,8,390,0,pending
@@ -1568,7 +1568,7 @@ tr,dvt,15,2,5,390,0,pending
 tr,device-complications,9,0,2,390,0,pending
 tr,ecg-pocus-integration,4,0,1,390,0,pending
 tr,pocus,6,0,2,390,0,pending
-tr,clinical-scores-calculators,51,4,8,390,0,pending
+tr,clinical-scores-calculators,51,3,8,390,0,pending
 tr,clinical-note-diagnostic-support,78,2,11,390,0,pending
 tr,final-human-review-gate,10,1,2,390,0,pending
 id,clinical-image-interpretation,36,1,9,390,0,pending
@@ -1699,7 +1699,7 @@ id,dvt,15,1,5,390,0,pending
 id,device-complications,9,0,3,390,0,pending
 id,ecg-pocus-integration,4,0,1,390,0,pending
 id,pocus,6,0,2,390,0,pending
-id,clinical-scores-calculators,51,4,8,390,0,pending
+id,clinical-scores-calculators,51,3,8,390,0,pending
 id,clinical-note-diagnostic-support,78,0,11,390,0,pending
 id,final-human-review-gate,10,0,2,390,0,pending
 ar,clinical-image-interpretation,36,2,8,390,0,pending
@@ -1830,6 +1830,6 @@ ar,dvt,15,4,5,390,0,pending
 ar,device-complications,9,0,2,390,0,pending
 ar,ecg-pocus-integration,4,0,1,390,0,pending
 ar,pocus,6,1,2,390,0,pending
-ar,clinical-scores-calculators,51,8,8,390,0,pending
-ar,clinical-note-diagnostic-support,78,3,11,390,0,pending
+ar,clinical-scores-calculators,51,6,8,390,0,pending
+ar,clinical-note-diagnostic-support,78,0,11,390,0,pending
 ar,final-human-review-gate,10,0,2,390,0,pending

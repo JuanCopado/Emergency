@@ -1,3 +1,11 @@
+import imageTitles from './imageTitles.json';
+
+export function imageGuideTitle(id:string,lang:string) {
+  if(!import.meta.env.DEV || !Object.hasOwn(imageTitles,lang)) return undefined;
+  const table=imageTitles[lang as keyof typeof imageTitles];
+  return Object.hasOwn(table,id)?table[id as keyof typeof table]:undefined;
+}
+
 import imageTexts from './other-image.review.json';
 import translations from './stroke.review.json';
 

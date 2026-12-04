@@ -1,5 +1,5 @@
 import {infectionTerms} from '../clinical-guides/Empiric';
-import {guideReview} from '../clinical-guides/ReviewText';
+import {guideReview,imageGuideTitle} from '../clinical-guides/ReviewText';
 import frenchTitles from '../clinical-guides/titles.fr.json';
 import frenchControls from '../clinical-guides/guideControls.fr.json';
 import decisionPaths from '../clinical-guides/decisionPaths.json';
@@ -9,6 +9,8 @@ import { useTranslation } from 'react-i18next';
 import { GuideReader } from '../clinical-guides/GuideReader';
 import titles from '../clinical-guides/titles.json';
 function nameOf(g: CanonicalGuide, lang:string) {
+  const imageTitle=imageGuideTitle(g.id,lang);
+  if(imageTitle)return imageTitle;
   const reviewCopy=guideReview(g.id,lang);
   if(reviewCopy) return reviewCopy.title;
   if(lang==='fr') return frenchTitles[g.id as keyof typeof frenchTitles];
@@ -170,6 +172,7 @@ export default function ClinicalGuides() {
   }
 
   const path=import.meta.env.DEV && (lang==='pt'||lang==='es') && canonicalGuide ? decisionPaths[canonicalGuide.id as keyof typeof decisionPaths] : undefined;
+  const auditLabels:Record<string,string>={"es": "Auditoría lingüística", "pt": "Auditoria linguística", "en": "Language review", "fr": "Révision linguistique", "it": "Revisione linguistica", "de": "Sprachprüfung", "ru": "Проверка перевода", "zh": "翻译审核", "ja": "翻訳の確認", "ko": "번역 검토", "ar": "مراجعة الترجمة", "hi": "अनुवाद समीक्षा", "tr": "Çeviri incelemesi", "id": "Tinjauan terjemahan"};
   const reviewCopy=guideReview(canonicalGuide?.id,lang);
   const diagram = canonicalGuide && (fr||canonicalGuide.id==='sedoanalgesia'||hasFlow(canonicalGuide.id,lang)||urgent(canonicalGuide.id)||!!path);
   const title = fr && quickGuide ? shortcuts[quickGuide.id]?.[0] : pt && quickGuide ? ({'vf-pvt':'FV / TV sem pulso','asystole-pea':'Assistolia / AESP','coma':'Coma e alteração da consciência'}[quickGuide.id] ?? quickGuide.title) : quickGuide?.title ?? (canonicalGuide ? nameOf(canonicalGuide,lang) : id);
@@ -187,6 +190,8 @@ export default function ClinicalGuides() {
         <Link to="/guides" className="btn-ghost">{reviewCopy?.back??tr('← Guías','← Guias','← Guides')}</Link>
         <div className="flex flex-wrap gap-2">
         {canonicalGuide?.id === 'arrhythmias-cardiac-arrest' && <ResuscitationShortcut />}
+          {import.meta.env.DEV && canonicalGuide && auditLabels[lang] && window.location.hostname==='127.0.0.1' &&
+            <a className="btn-ghost" target="_blank" rel="noopener noreferrer" href={`http://127.0.0.1:5192/?view=single#${lang}/${canonicalGuide.id}`}>{auditLabels[lang]} ↗</a>}
           <button type="button" className="btn-ghost" onClick={openFullscreen}>{reviewCopy?.fullscreen??tr('Pantalla completa','Ecrã inteiro','Full screen')}</button>
           <button type="button" className="btn-primary" onClick={printGuide}>{reviewCopy?.print??tr('Imprimir / guardar PDF','Imprimir / guardar PDF','Print / save PDF')}</button>
         </div>

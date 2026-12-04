@@ -97,6 +97,44 @@
       "Desferal · Intoxicação aguda por ferro, velocidade inicial e redução"
     ]
   ],
+  "pediatric-cns-infection": [
+    [
+      "c9258a24df486e",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Meningitis_encephalitis/",
+      "RCH. Plazo desde la decisión de tratar. Esta cita no verifica el plazo de NICE desde la llegada.",
+      "RCH. Prazo a partir da decisão de tratar. Esta referência não verifica o prazo do NICE desde a chegada."
+    ],
+    [
+      "bbbc5d9d1d1501",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Meningitis_encephalitis/",
+      "Meningitis desde los 2 meses. Alternativas, intervalos y máximos de ceftriaxona y cefotaxima y criterio microbiológico para añadir vancomicina.",
+      "Meningite a partir dos 2 meses. Alternativas, intervalos e limites de ceftriaxona e cefotaxima e critério microbiológico para adicionar vancomicina."
+    ],
+    [
+      "c1eda3d76befba",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Meningitis_encephalitis/",
+      "Lactante menor de 2 meses. La tabla distingue más de 4 semanas por edad exacta. Comprobar restricciones de ceftriaxona y edad gestacional.",
+      "Lactente com menos de 2 meses. A tabela distingue a idade superior a 4 semanas. Verificar as restrições da ceftriaxona e a idade gestacional."
+    ],
+    [
+      "59d54281965bf5",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Acute_meningococcal_disease/",
+      "Enfermedad meningocócica. Ceftriaxona y cefotaxima según edad y límites de la tabla del RCH.",
+      "Doença meningocócica. Ceftriaxona e cefotaxima conforme a idade e os limites da tabela do RCH."
+    ],
+    [
+      "5361edeeddf901",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Meningitis_encephalitis/",
+      "Dexametasona adyuvante desde los 2 meses. Dosis, máximo, intervalo y duración para sospecha de meningitis bacteriana.",
+      "Dexametasona adjuvante a partir dos 2 meses. Dose, limite, intervalo e duração na suspeita de meningite bacteriana."
+    ],
+    [
+      "53cc12b38c4dee",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Meningitis_encephalitis/",
+      "Encefalitis. La pauta de aciclovir distingue edad gestacional y corregida. No generalizar el intervalo de 8 h a prematuros de menos de 30 semanas.",
+      "Encefalite. O esquema de aciclovir distingue a idade gestacional e a corrigida. Não generalizar o intervalo de 8 h a prematuros com menos de 30 semanas."
+    ]
+  ],
   "pediatric-dka": [
     [
       "1fab7b460d0788",
@@ -263,6 +301,50 @@
       "https://pch.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/MedicationMonographs/Hydralazine.pdf#page=2",
       "Hidralazina. Máximo diario habitual en la página 2 y dilución con cloruro sódico en la página 3.",
       "Hidralazina. Máximo diário habitual na página 2 e diluição com cloreto de sódio na página 3."
+    ]
+  ],
+  "pediatric-acute-asthma": [
+    [
+      "2dc4ac76909549",
+      "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=225",
+      "Discrepancia en menores de 6 años. La expresión «4 o más» omite los límites por gravedad y respuesta. Ver la pauta diferenciada antes de usar el resumen.",
+      "Divergência em menores de 6 anos. A expressão «4 ou mais» omite os limites por gravidade e resposta. Consultar o esquema diferenciado antes de usar o resumo."
+    ],
+    [
+      "c18792bd478b35",
+      "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=226",
+      "Ipratropio en niños de hasta 5 años. Presentación inhalada y nebulizada como complemento del broncodilatador.",
+      "Ipratrópio em crianças até aos 5 anos. Formulações inalada e nebulizada como complemento do broncodilatador."
+    ],
+    [
+      "6f853420d342ad",
+      "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=228",
+      "Corticoide sistémico hasta los 5 años. Límites distintos antes y después de cumplir los 2 años.",
+      "Corticosteroide sistémico até aos 5 anos. Limites diferentes antes e a partir dos 2 anos."
+    ],
+    [
+      "f90e0911f4c17a",
+      "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=178",
+      "Corticoides sistémicos de 6 a 11 años. Alternativas orales, máximos y duración.",
+      "Corticosteroides sistémicos dos 6 aos 11 anos. Alternativas orais, limites e duração."
+    ],
+    [
+      "a1b23514837634",
+      "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=226",
+      "Magnesio IV en la crisis grave desde los 2 años. Dosis única, máximo y tiempo de perfusión en el apartado de menores de 6 años.",
+      "Magnésio IV na crise grave a partir dos 2 anos. Dose única, máximo e tempo de perfusão na secção de menores de 6 anos."
+    ],
+    [
+      "3558d43d325e4c",
+      "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=226",
+      "Reevaluación de la respuesta, saturación y necesidad persistente de broncodilatador en menores de 6 años.",
+      "Reavaliação da resposta, saturação e necessidade persistente de broncodilatador em menores de 6 anos."
+    ],
+    [
+      "72eb986cbf861f",
+      "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=179",
+      "Prioridad de la adrenalina en anafilaxia con asma y secuencia del broncodilatador. No cubre todos los criterios de alta.",
+      "Prioridade da adrenalina na anafilaxia com asma e sequência do broncodilatador. Não abrange todos os critérios de alta."
     ]
   ],
   "pediatric-iv-fluid-therapy": [

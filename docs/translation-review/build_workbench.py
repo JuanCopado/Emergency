@@ -47,13 +47,14 @@ for line in (root/'shared-v15.txt').read_text(encoding='utf-8-sig').splitlines()
  original=source[key]['blocks'][int(index)]
  for language,text in zip(revisions,translations):
   if text: revisions[language][original]=text
-for patch in ('corrections-v17.json','corrections-v19.json'):
+for patch in ('corrections-v17.json','corrections-v19.json','corrections-v20.json'):
  for guide,edits in get(root/patch).items():
   for index,corrections in edits.items():
    original=source[guide]['blocks'][int(index)]
    for code,value in corrections.items():
     assert digits(original)==digits(value) and signs(original)==signs(value),(guide,index,code)
     revisions.setdefault(code,{})[original]=value
+review_titles=get(src/'clinical-guides/imageTitles.json')
 manifest={}
 for lang in languages:
  l=lang['code']
@@ -76,6 +77,7 @@ for lang in languages:
      if l!='en':pieces=[m.get(s,'') for s in pieces]
      blocks.append(' '.join(pieces) if all(pieces) else '')
   assert len(blocks)==len(o['blocks']),(k,l)
+  title=review_titles[l].get(k,title)
   if not title or not all(x.strip() for x in blocks):continue
   blocks=[revisions.get(l,{}).get(a,b) for a,b in zip(o['blocks'],blocks)]
   # Only the section body of the five Spanish originals uses the Spanish pivot.

@@ -94,6 +94,11 @@ export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;
         <p className="mt-3 text-sm text-slate-700">{pt?'Esquema de estudo. Consulte o texto integral para decisões, doses e alertas.':'Esquema de estudio. Consulta el texto íntegro para decisiones, dosis y alertas.'}</p>
       </section>}
     {precautions}
+    {guide.id==='pediatric-acute-asthma' && <aside className="my-3 rounded-lg border-2 border-amber-600 p-3">
+      <strong>{pt?'Salbutamol até aos 5 anos · divergência em revisão':'Salbutamol hasta los 5 años · discrepancia en revisión'}</strong>
+      <p>{pt?'Não usar «4 ou mais» como pauta aberta. GINA distingue a gravidade e a resposta.':'No usar «4 o más» como pauta abierta. GINA distingue la gravedad y la respuesta.'}</p>
+      <a className="underline" href="https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=225" target="_blank" rel="noreferrer">GINA 2026 · p. 225 ↗</a>
+    </aside>}
     {linked&&<details className="my-3 space-y-2 rounded-lg border border-border p-3" data-testid="evidence-links">
       <summary className="cursor-pointer font-bold">{linked.length} · {pt?'Referências por indicação · revisão clínica pendente':'Referencias por indicación · revisión clínica pendiente'}</summary>
       {linked.map(([key,url,es,port])=><a key={key} href={url} className="block underline" target="_blank" rel="noreferrer">{pt?port:es} ↗</a>)}

@@ -90,4 +90,9 @@ window.onbeforeprint=()=>{openBefore=document.querySelector('details').open;docu
 window.onafterprint=()=>{document.querySelector('details').open=openBefore}
 $('export').onclick=()=>{let a=el('a','');a.download='Emergency-QA.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(notes,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 const [code,key]=location.hash.slice(1).split('/')
+if(new URLSearchParams(location.search).get('view')==='single'){
+ if(!Object.hasOwn(languages,code)||!Object.hasOwn(source,key))throw Error('Unknown review language or guide')
+ document.body.classList.add('single')
+ $('single').setAttribute('aria-pressed','true')
+}
 await load(Object.hasOwn(languages,code)?code:'es',key)

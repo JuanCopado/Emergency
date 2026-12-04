@@ -1,5 +1,5 @@
 import {infectionTerms} from '../clinical-guides/Empiric';
-import {guideReview} from '../clinical-guides/ReviewText';
+import {guideReview,imageGuideTitle} from '../clinical-guides/ReviewText';
 import {levelLabel} from '../clinical-guides/levelLabel';
 import { EvidenceStatusPill as StatusPill } from '../components/EvidenceStatusPill';
 import { CatalogEmptyState } from '../components/CatalogEmptyState';
@@ -32,7 +32,7 @@ export default function ClinicalLibrary() {
   const lang=i18n.resolvedLanguage??'en';
   const fr=lang==='fr';
   const idx=['es','pt'].indexOf(lang);
-  const name=(g:CanonicalGuide)=>guideReview(g.id,lang)?.title??(fr?frenchTitles[g.id as keyof typeof frenchTitles]:titles[g.id as keyof typeof titles]?.[idx]??g.title);
+  const name=(g:CanonicalGuide)=>imageGuideTitle(g.id,lang)??guideReview(g.id,lang)?.title??(fr?frenchTitles[g.id as keyof typeof frenchTitles]:titles[g.id as keyof typeof titles]?.[idx]??g.title);
   const topics=(g:CanonicalGuide)=>fr?frenchAxes[g.id as keyof typeof frenchAxes].join(' · '):axes[g.id as keyof typeof axes]?.[idx]?.join(' · ')??'';
   const [params] = useSearchParams();
   const children = params.get('population')==='children';
