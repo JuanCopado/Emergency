@@ -53,6 +53,21 @@ function render(key){
   let field=el('textarea',''),k=[lang,id,orig.sha,i+1].join('/')
   field.placeholder='✎  '+(i+1);field.setAttribute('aria-label',controls[lang][5]+' '+(i+1));field.dir=meta.dir;field.value=notes[k]||''
   field.oninput=()=>{if(field.value.trim())notes[k]=field.value;else delete notes[k];try{localStorage.setItem(storage,JSON.stringify(notes));$('notice').textContent='✓ '+Object.keys(notes).length}catch{$('notice').textContent=controls[lang][6]}}
+  const issue=doc.cautions?.[i]
+  if(issue){
+   const notice=el('aside','⚠ '+issue.text+' ')
+   notice.dir=meta.dir
+   notice.lang=lang
+   notice.style.cssText='border-inline-start:4px solid #bf5000;padding:.5rem;font-weight:bold;break-after:avoid;overflow-wrap:anywhere'
+   const ref=new URL(issue.url)
+   if(ref.protocol!=='https:')throw Error('Invalid reference')
+   const link=el('a',ref.hostname+' ↗')
+   link.href=ref.href
+   link.target='_blank'
+   link.rel='noreferrer'
+   notice.append(link)
+   box.append(notice)
+  }
   const caution=el('small',warnings[lang]);caution.className='caution';caution.dir=meta.dir;box.append(caution,row,field);$('blocks').append(box)
  })
  $('links').replaceChildren()

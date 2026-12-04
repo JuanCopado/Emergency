@@ -8,24 +8,24 @@
   },
   "en": {
     "guides": 131,
-    "pages": 486,
+    "pages": 487,
     "blocks": 1799,
     "issues": [],
     "flaggedBlocks": 0
   },
   "pt": {
     "guides": 131,
-    "pages": 524,
+    "pages": 545,
     "blocks": 1799,
     "issues": [],
     "flaggedBlocks": 0
   },
   "zh": {
     "guides": 131,
-    "pages": 494,
+    "pages": 495,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 268
+    "flaggedBlocks": 261
   },
   "fr": {
     "guides": 131,
@@ -39,62 +39,62 @@
     "pages": 551,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 27
+    "flaggedBlocks": 25
   },
   "it": {
     "guides": 131,
-    "pages": 518,
+    "pages": 540,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 26
+    "flaggedBlocks": 25
   },
   "ru": {
     "guides": 131,
-    "pages": 579,
+    "pages": 604,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 39
+    "flaggedBlocks": 38
   },
   "ja": {
     "guides": 131,
-    "pages": 488,
+    "pages": 489,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 281
+    "flaggedBlocks": 274
   },
   "ko": {
     "guides": 131,
-    "pages": 490,
+    "pages": 491,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 243
+    "flaggedBlocks": 236
   },
   "hi": {
     "guides": 131,
-    "pages": 490,
+    "pages": 491,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 151
+    "flaggedBlocks": 147
   },
   "tr": {
     "guides": 131,
-    "pages": 488,
+    "pages": 490,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 215
+    "flaggedBlocks": 210
   },
   "id": {
     "guides": 131,
     "pages": 505,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 248
+    "flaggedBlocks": 244
   },
   "ar": {
     "guides": 131,
-    "pages": 491,
+    "pages": 492,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 338
+    "flaggedBlocks": 332
   }
 }

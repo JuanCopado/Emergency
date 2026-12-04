@@ -40,7 +40,19 @@ async function run(){
     return {equal,width}
    },{single,blocks:item.blocks,orig:source[id].blocks})
    if(!stats.equal)throw Error(l+'/'+id)
+   const expected=require('../../app/src/clinical-guides/reviewConflicts.json')[id]||{}
+   if(Object.keys(expected).length){
+    await p.emulateMedia({media:'print'})
+    if(await p.locator('header').isVisible()||await p.locator('#list').isVisible())throw Error('Print controls visible '+l+'/'+id)
+    const label=require('../../app/src/clinical-guides/reviewNotes.json')[l][id]
+    for(const [index,url] of Object.entries(expected)){
+     const aside=p.locator('article').nth(Number(index)).locator('aside')
+     if(!await aside.isVisible()||!(await aside.textContent()).includes(label)||await aside.locator('a').getAttribute('href')!==url)throw Error('Missing clinical caution '+l+'/'+id+'/'+index)
+    }
+
+   }
    const pdf=await p.pdf({format:'A4',preferCSSPageSize:true,path:path.join(folder,'QA-'+id+'.pdf')})
+   if(Object.keys(expected).length)await p.emulateMedia({media:null})
    const pages=(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length
    if(!pages||pdf.length<3000)throw Error('PDF '+id)
    log.push({id,blocks:item.blocks.length,pages,width:stats.width})

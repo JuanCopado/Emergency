@@ -62,7 +62,7 @@ for line in (root/'shared-v15.txt').read_text(encoding='utf-8-sig').splitlines()
  original=source[key]['blocks'][int(index)]
  for language,text in zip(revisions,translations):
   if text: revisions[language][original]=text
-for patch in ('corrections-v17.json','corrections-v19.json','corrections-v20.json','corrections-v21.json','corrections-v22.json','corrections-v23.json','corrections-v24.json','corrections-v25.json'):
+for patch in ('corrections-v17.json','corrections-v19.json','corrections-v20.json','corrections-v21.json','corrections-v22.json','corrections-v23.json','corrections-v24.json','corrections-v25.json','corrections-v26.json'):
  for guide,edits in get(root/patch).items():
   for index,corrections in edits.items():
    original=source[guide]['blocks'][int(index)]
@@ -101,6 +101,8 @@ for lang in languages:
   origins=['es' if j==1 and k in native else 'en' for j,group in enumerate(raw[k]) for _ in group]
   flags=[check(a,b,lang0,l) for a,b,lang0 in zip(o['blocks'],blocks,origins,strict=True)]
   docs[k]=dict(title=title,blocks=blocks,flags=flags)
+  if k in conflicts:
+   docs[k]['cautions']={i:dict(text=notes[l][k],url=url) for i,url in conflicts[k].items()}
  if not docs:continue
  write(l,docs)
  manifest[l]=dict(label=lang['label'],dir=lang['dir'],count=len(docs),flagged=sum(any(x['flags']) for x in docs.values()),controls={k:ui[l][k] for k in ('back','print','warning','summary')})
