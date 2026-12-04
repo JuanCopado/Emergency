@@ -33,6 +33,12 @@ for g in guides:
 conflicts=get(src/'clinical-guides/reviewConflicts.json')
 expected={'empiric-antibiotics':{12:'Review at 24'},'pediatric-burns':{8:'If presentation is delayed'},'status-epilepticus':{5:'Reviewed adult phenytoin'},'pediatric-acute-asthma':{6:'Salbutamol/albuterol'},'toxicology':{26:'Sulfonilureas:',76:'| Sulfonilurea |'}}
 assert conflicts.keys()==expected.keys()
+notes=get(src/'clinical-guides/reviewNotes.json')
+assert set(notes)=={language['code'] for language in languages}
+for lng,note in notes.items():
+ assert note.keys()==expected.keys()
+ for key,value in note.items():
+  assert value.strip() and re.findall(r'\d+',value)==re.findall(r'\d+',notes['en'][key]),(lng,key)
 for guide,markers in expected.items():
  assert set(map(int,conflicts[guide]))==set(markers)
  for i,prefix in markers.items():
@@ -56,7 +62,7 @@ for line in (root/'shared-v15.txt').read_text(encoding='utf-8-sig').splitlines()
  original=source[key]['blocks'][int(index)]
  for language,text in zip(revisions,translations):
   if text: revisions[language][original]=text
-for patch in ('corrections-v17.json','corrections-v19.json','corrections-v20.json','corrections-v21.json','corrections-v22.json','corrections-v23.json','corrections-v24.json'):
+for patch in ('corrections-v17.json','corrections-v19.json','corrections-v20.json','corrections-v21.json','corrections-v22.json','corrections-v23.json','corrections-v24.json','corrections-v25.json'):
  for guide,edits in get(root/patch).items():
   for index,corrections in edits.items():
    original=source[guide]['blocks'][int(index)]

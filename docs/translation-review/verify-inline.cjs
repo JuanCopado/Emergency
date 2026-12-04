@@ -43,7 +43,7 @@ fs.mkdirSync(out,{recursive:true})
   const markers=await root.locator('section aside:visible').evaluateAll(nodes=>nodes.map(node=>[node.closest('section').querySelector('p').textContent,node.querySelector('a').href,node.textContent]))
   assert.equal(markers.length,Object.keys(conflicts).length)
   for(const [index,url] of Object.entries(conflicts)){
-    assert(markers.some(([text,href,label])=>text===docs[key].blocks[index]&&url===href&&label.length>new URL(url).hostname.length+8))
+    assert(markers.some(([text,href,label])=>text===docs[key].blocks[index]&&url===href&&label.includes(require('../../app/src/clinical-guides/reviewNotes.json')[lang][key])))
   }
   await page.pdf({format:'A4',path:path.join(folder,(full?key:lang)+'.pdf')})
   await page.emulateMedia({media:'screen'})

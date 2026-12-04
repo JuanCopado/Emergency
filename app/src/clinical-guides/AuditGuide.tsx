@@ -1,3 +1,4 @@
+import notes from './reviewNotes.json';
 import conflicts from './reviewConflicts.json';
 const labels:Record<string,string>={
  es:'Fuentes discrepantes. No aplicar esta pauta.',pt:'Fontes divergentes. Não aplicar este esquema.',
@@ -54,7 +55,7 @@ export function AuditGuide({lang,id}:{lang:string;id:string}){
   const body=doc.blocks.map((text,i)=><section key={i} className="my-3 border-s-4 ps-3 [overflow-wrap:anywhere]">
     <small className="font-bold">{i+1} / {doc.blocks.length} {!!doc.flags[i]?.length && <mark>⚠ {doc.flags[i]?.join(' · ')}</mark>}</small>
     {affected[i] && <aside className="border-s-4 border-red-700 p-2 font-bold [break-after:avoid]">
-      ⚠ {labels[lang]} <a href={affected[i]} rel="noreferrer" target="_blank" className="underline">{new URL(affected[i]).hostname} ↗</a>
+      ⚠ {labels[lang]} <span>{notes[lang as keyof typeof notes]?.[id as keyof typeof notes.es]}</span> <a href={affected[i]} rel="noreferrer" target="_blank" className="underline">{new URL(affected[i]).hostname} ↗</a>
     </aside>}
     <p>{text}</p>
   </section>);
