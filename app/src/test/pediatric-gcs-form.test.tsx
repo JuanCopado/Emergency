@@ -91,6 +91,22 @@ describe('Pediatric GCS source fidelity across age bands', () => {
     const before = { age_years: '3', motor: json('nt') };
     expect(dropIncompatible(fields, { ...before, age_years: '5' }, before).motor).toBe(before.motor);
   });
+  it('does not silently select the only parseable age when another age literal is unresolved', () => {
+    const f = fields as Field[];
+    for (const other of ['18', 'no consta', '3,999']) {
+      const valid = 'Edad (años): 5';
+      const unresolved = 'Edad (años): ' + other;
+      for (const source of [[valid, unresolved], [unresolved, valid]]) {
+        const match = candidates(f, [...source, older]);
+        expect(match.age_years).toBeUndefined();
+        expect(match.motor).toBeUndefined();
+        expect(candidates(f, [...source, 'Respuesta motora: No evaluable (NT)']).motor)
+          .toEqual([{ value: json('nt'), source: 'Respuesta motora: No evaluable (NT)' }]);
+      }
+    }
+    expect(candidates(f, ['Edad (años): 3', 'Edad (años): 5']).age_years).toHaveLength(2);
+    expect(candidates(f, ['Edad (años): 5', older]).age_years).toEqual([{value: '5', source: 'Edad (años): 5'}]);
+  });
   it('imports matching literal and age together; retains ambiguity instead of transferring an incompatible choice', () => {
     const f = fields as Field[];
     expect(candidates(f, ['Edad (años): 5', younger]).motor).toBeUndefined();
@@ -135,6 +151,24 @@ describe('/scores Pediatric GCS journey', () => {
     fireEvent.change(select(container, 'motor'), { target: { value: json('obeys_or_normal_spontaneous') } });
     fireEvent.click(screen.getByRole('button', { name: 'Calcular' }));
     await waitFor(() => expect(posted).toEqual([{ age_years: 5, eye: 'spontaneous', verbal: 'oriented', motor: 'obeys_or_normal_spontaneous' }]));
+    expect(container.querySelector('pre')?.textContent).toBe(source);
+  });
+
+  it('leaves age unresolved when an invalid age and a valid age coexist and blocks calculation', async () => {
+    const fetcher = stubFetch();
+    const { container } = await renderAt('/scores?score=pediatric-gcs&mode=document', [{ path: '/scores', element: <ClinicalScores /> }], 'es');
+    await waitFor(() => expect(select(container, 'age_years')).not.toBeNull());
+    const source = ['Edad (años): 18', 'Edad (años): 5', 'Apertura ocular: 4 · Espontánea', 'Respuesta verbal: 1 · Sin respuesta al dolor', 'Respuesta motora: No evaluable (NT)'].join('\n');
+    fireEvent.change(container.querySelector('textarea')!, { target: { value: source } });
+    expect(select(container, 'age_years').value).toBe('');
+    expect(select(container, 'motor').value).toBe(json('nt'));
+    expect(container.querySelector('pre')?.textContent).toBe(source);
+    fireEvent.click(screen.getByRole('button', { name: 'Calcular' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(/Edad/);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    fireEvent.change(select(container, 'age_years'), { target: { value: '5' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Calcular' }));
+    await waitFor(() => expect(posted).toEqual([{ age_years: 5, eye: 'spontaneous', verbal: 'none', motor: 'nt' }]));
     expect(container.querySelector('pre')?.textContent).toBe(source);
   });
 

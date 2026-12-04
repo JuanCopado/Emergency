@@ -38,6 +38,17 @@ export function candidates(fields:Field[], lines:string[]) {
       (found[field.key] ??= []).push({value,source});
     }
   }
+  // Never transfer a parsed age automatically when another age literal in the same block is unresolved.
+  const ageKeys = new Set(fields.map(field => field.age_field).filter(Boolean));
+  for (const ageField of fields) {
+    if (!ageKeys.has(ageField.key) || !found[ageField.key]) continue;
+    const labels = [ageField.label,...(aliases[ageField.key] ?? [])].map(fold);
+    const ageLines = lines.filter(source => {
+      const line = fold(source);
+      return labels.some(label => line.startsWith(label) && /^[\s:=]/.test(line.slice(label.length)));
+    });
+    if (ageLines.length !== found[ageField.key]!.length) delete found[ageField.key];
+  }
   // Age-specific descriptions are evidence, not interchangeable just because their IDs match.
   // With missing or ambiguous age, only age-independent choices may be transferred automatically.
   for (const field of fields) {
