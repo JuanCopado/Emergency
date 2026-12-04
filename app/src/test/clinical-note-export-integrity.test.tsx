@@ -69,7 +69,8 @@ describe('Synthetic note export and privacy contracts', () => {
 
     paste('Motivo de consulta: consulta sintética\nAnalítica: Hb 13 g/dL');
     fireEvent.click(screen.getByTestId('integration-extract'));
-    const lab = screen.getAllByTestId('integration-item').find(row => (within(row).getByRole('textbox') as HTMLTextAreaElement).value.includes('Hb'))!;
+    const lab = screen.getAllByTestId('integration-item').find(row => row.querySelector('p')?.textContent === 'Hb 13 g/dL')!;
+    fireEvent.click(within(lab).getByText('Editar fragmento'));
     fireEvent.click(within(lab).getByRole('button', { name: 'Quitar' }));
     const apply = screen.getByTestId('integration-apply');
     expect(apply).toHaveAccessibleDescription(/1 se retirarán/);
@@ -78,11 +79,13 @@ describe('Synthetic note export and privacy contracts', () => {
     fireEvent.click(screen.getByTestId('note-tab-history'));
     expect(screen.getByLabelText('Motivo de consulta')).toHaveValue('');
     fireEvent.click(screen.getByTestId('note-tab-text'));
-    fireEvent.click(within(screen.getByTestId('integration-item')).getByRole('button', { name: 'Quitar' }));
+    const remaining = screen.getByTestId('integration-item');
+    fireEvent.click(within(remaining).getByText('Editar fragmento'));
+    fireEvent.click(within(remaining).getByRole('button', { name: 'Quitar' }));
     expect(screen.queryByTestId('integration-reports')).not.toBeInTheDocument();
     confirm.mockReturnValueOnce(true);
     fireEvent.click(screen.getByTestId('integration-apply'));
-    expect(screen.getByTestId('integration-status')).toHaveTextContent('retiradas de la nota: 1');
+    expect(screen.getByTestId('integration-apply-status')).toHaveTextContent('retiradas de la nota: 1');
     expect(screen.queryByTestId('integration-apply')).not.toBeInTheDocument();
   });
 
@@ -102,6 +105,7 @@ describe('Synthetic note export and privacy contracts', () => {
     const user = userEvent.setup();
     await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote /> }], 'pt');
     const change = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
+    await user.click(screen.getByTestId('note-tab-history'));
     change('Idade', '44'); change('Sexo', 'female'); change('Origem', 'Contexto sintético');
     change('Motivo de consulta', 'Cenário sintético');
     change('História da doença atual', 'Texto sintético\nsem dados reais');
@@ -180,6 +184,7 @@ describe('Synthetic note export and privacy contracts', () => {
     const download = vi.spyOn(api, 'downloadBlob').mockImplementation(() => {});
     const user = userEvent.setup();
     await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote /> }], 'pt');
+    await user.click(screen.getByTestId('note-tab-history'));
     fireEvent.change(screen.getByLabelText('Motivo de consulta'), { target: { value: 'Consulta sintética' } });
     await user.click(screen.getByTestId('note-tab-export'));
     expect(screen.queryByRole('button', { name: 'PDF apenas do relatório' })).not.toBeInTheDocument();

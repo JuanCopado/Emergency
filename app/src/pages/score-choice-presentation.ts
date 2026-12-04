@@ -1,0 +1,20 @@
+import type { ScoreField } from '../lib/clinicalScoresApi';
+
+export function visibleScoreOptions(options: ScoreField['options']) {
+  const seen = new Set<string>();
+  return options?.filter(option => {
+    const value = JSON.stringify(option.value);
+    if (seen.has(value)) return false;
+    seen.add(value);
+    return true;
+  }) ?? [];
+}
+
+// The RCP source is already linked in the NEWS2 form. The canonical calculation still
+// requires explicit clinician authorization for confirmed hypercapnic respiratory failure.
+export function news2SpO2ScaleLabel(scoreId: string, key: string, value: number | string | boolean) {
+  if (scoreId !== 'news2' || key !== 'spo2_scale') return undefined;
+  if (value === 1) return '1 · Escala habitual';
+  if (value === 2) return '2 · Insuficiencia respiratoria hipercápnica confirmada y autorización clínica';
+  return undefined;
+}

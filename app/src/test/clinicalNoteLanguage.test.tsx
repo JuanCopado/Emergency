@@ -18,6 +18,7 @@ it.each([
   });
   await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote /> }], language);
   const ui = (text: string) => String(i18n.t(text, { ns: 'clinicalUi', keySeparator: false, nsSeparator: false }));
+  await user.click(screen.getByTestId('note-tab-history'));
   await user.type(screen.getByLabelText(ui('Motivo de consulta')), 'Possible ST elevation. Nausea.');
   await user.click(screen.getByRole('button', { name: ui('Apoio diagnóstico') }));
   await user.click(screen.getByRole('button', { name: ui('Atualizar apoio diagnóstico') }));
@@ -48,6 +49,7 @@ it('requires a diagnostic refresh after a language change while retaining the wr
   });
   await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote /> }], 'es');
   const ui = (text: string) => String(i18n.t(text, { ns: 'clinicalUi', keySeparator: false, nsSeparator: false }));
+  await user.click(screen.getByTestId('note-tab-history'));
   await user.type(screen.getByLabelText(ui('Motivo de consulta')), 'Synthetic unchanged text');
   await user.click(screen.getByRole('button', { name: ui('Apoio diagnóstico') }));
   await user.click(screen.getByRole('button', { name: ui('Atualizar apoio diagnóstico') }));

@@ -1,5 +1,13 @@
 {
   "es": {
+    "quickEntry": {
+      "title": "Nota rápida",
+      "intro": "Escriba la historia y añada resultados del mismo episodio. El borrador local se actualiza al dejar de escribir.",
+      "draft": "Borrador de urgencias",
+      "edit": "Editar fragmento",
+      "advanced": "Edición por apartados y documento final",
+      "updating": "Actualizando el borrador…"
+    },
     "unassignedHint": "Hay {{count}} fragmentos sin clasificar que pueden contener datos de estos apartados: asígnelos si procede.",
     "tab": "Integración de información",
     "title": "Integración inteligente de información clínica",
@@ -277,6 +285,14 @@
     }
   },
   "en": {
+    "quickEntry": {
+      "title": "Quick note",
+      "intro": "Write the history and add results from the same encounter. The local draft updates when you pause typing.",
+      "draft": "Emergency note draft",
+      "edit": "Edit fragment",
+      "advanced": "Section editor and final document",
+      "updating": "Updating the draft…"
+    },
     "unassignedHint": "There are {{count}} unclassified fragments that may contain data for these sections: assign them if appropriate.",
     "tab": "Information integration",
     "title": "Intelligent integration of clinical information",
@@ -554,6 +570,14 @@
     }
   },
   "pt": {
+    "quickEntry": {
+      "title": "Nota rápida",
+      "intro": "Escreva a história e adicione resultados do mesmo episódio. O rascunho local atualiza quando parar de escrever.",
+      "draft": "Rascunho de urgência",
+      "edit": "Editar fragmento",
+      "advanced": "Edição por secções e documento final",
+      "updating": "A atualizar o rascunho…"
+    },
     "unassignedHint": "Há {{count}} fragmentos sem classificação que podem conter dados destes campos: atribua-os se for caso disso.",
     "tab": "Integração de informação",
     "title": "Integração inteligente de informação clínica",
@@ -831,6 +855,14 @@
     }
   },
   "zh": {
+    "quickEntry": {
+      "title": "快速记录",
+      "intro": "填写病史，并添加同次就诊的检查结果。暂停输入后，本地草稿会更新。",
+      "draft": "急诊记录草稿",
+      "edit": "编辑片段",
+      "advanced": "分节编辑和最终文档",
+      "updating": "正在更新草稿…"
+    },
     "unassignedHint": "有 {{count}} 个未分类片段，可能包含这些部分的数据：请酌情归类。",
     "tab": "信息整合",
     "title": "临床信息智能整合",
@@ -1108,6 +1140,14 @@
     }
   },
   "fr": {
+    "quickEntry": {
+      "title": "Note rapide",
+      "intro": "Saisissez l’anamnèse et ajoutez les résultats de la même consultation. Le brouillon local se met à jour quand vous cessez de saisir.",
+      "draft": "Brouillon de la note d’urgences",
+      "edit": "Modifier le fragment",
+      "advanced": "Édition par section et document final",
+      "updating": "Mise à jour du brouillon…"
+    },
     "unassignedHint": "{{count}} fragments non classés peuvent contenir des données pour ces sections : attribuez-les si nécessaire.",
     "tab": "Intégration des informations",
     "title": "Intégration intelligente des informations cliniques",
@@ -1385,6 +1425,14 @@
     }
   },
   "de": {
+    "quickEntry": {
+      "title": "Schnellnotiz",
+      "intro": "Erfassen Sie die Anamnese und fügen Sie Befunde desselben Falls hinzu. Der lokale Entwurf wird in Schreibpausen aktualisiert.",
+      "draft": "Entwurf der Notaufnahmenotiz",
+      "edit": "Abschnitt bearbeiten",
+      "advanced": "Abschnittseditor und Enddokument",
+      "updating": "Entwurf wird aktualisiert…"
+    },
     "unassignedHint": "Es gibt {{count}} nicht klassifizierte Fragmente, die Daten für diese Abschnitte enthalten könnten: Ordnen Sie sie gegebenenfalls zu.",
     "tab": "Informationsintegration",
     "title": "Intelligente Integration klinischer Informationen",
@@ -1662,6 +1710,14 @@
     }
   },
   "it": {
+    "quickEntry": {
+      "title": "Nota rapida",
+      "intro": "Scriva l’anamnesi e aggiunga i risultati dello stesso episodio. La bozza locale si aggiorna quando si interrompe la digitazione.",
+      "draft": "Bozza della nota di pronto soccorso",
+      "edit": "Modifica frammento",
+      "advanced": "Modifica delle sezioni e documento finale",
+      "updating": "Aggiornamento della bozza…"
+    },
     "unassignedHint": "Ci sono {{count}} frammenti non classificati che potrebbero contenere dati per queste sezioni: assegnali se opportuno.",
     "tab": "Integrazione delle informazioni",
     "title": "Integrazione intelligente delle informazioni cliniche",
@@ -1939,6 +1995,14 @@
     }
   },
   "ru": {
+    "quickEntry": {
+      "title": "Быстрая запись",
+      "intro": "Введите анамнез и добавьте результаты того же обращения. Локальный черновик обновится после паузы ввода.",
+      "draft": "Черновик записи неотложной помощи",
+      "edit": "Редактировать фрагмент",
+      "advanced": "Разделы и итоговый документ",
+      "updating": "Обновление черновика…"
+    },
     "unassignedHint": "Есть {{count}} неклассифицированных фрагментов, которые могут содержать данные для этих разделов: при необходимости распределите их.",
     "tab": "Интеграция информации",
     "title": "Интеллектуальная интеграция клинической информации",
@@ -2216,6 +2280,14 @@
     }
   },
   "ja": {
+    "quickEntry": {
+      "title": "クイックノート",
+      "intro": "病歴を入力し、同じ受診の検査結果を追加します。入力を止めるとローカルの下書きが更新されます。",
+      "draft": "救急記録の下書き",
+      "edit": "断片を編集",
+      "advanced": "項目ごとの編集と最終文書",
+      "updating": "下書きを更新しています…"
+    },
     "unassignedHint": "これらのセクションのデータを含む可能性がある未分類の断片が{{count}}件あります。適切であれば割り当ててください。",
     "tab": "情報の統合",
     "title": "臨床情報のインテリジェント統合",
@@ -2493,6 +2565,14 @@
     }
   },
   "ko": {
+    "quickEntry": {
+      "title": "빠른 기록",
+      "intro": "병력을 입력하고 같은 진료의 검사 결과를 추가하세요. 입력을 멈추면 로컬 초안이 업데이트됩니다.",
+      "draft": "응급 진료 기록 초안",
+      "edit": "항목 편집",
+      "advanced": "항목별 편집과 최종 문서",
+      "updating": "초안 업데이트 중…"
+    },
     "unassignedHint": "이 섹션에 해당하는 데이터가 포함되어 있을 수 있는 미분류 조각이 {{count}}개 있습니다. 적절하다면 직접 지정하십시오.",
     "tab": "정보 통합",
     "title": "임상 정보의 지능형 통합",
@@ -2770,6 +2850,14 @@
     }
   },
   "hi": {
+    "quickEntry": {
+      "title": "त्वरित नोट",
+      "intro": "इतिहास लिखें और उसी मुलाक़ात के परिणाम जोड़ें। लिखना रोकने पर स्थानीय मसौदा अपडेट हो जाता है।",
+      "draft": "आपातकालीन नोट का मसौदा",
+      "edit": "अंश संपादित करें",
+      "advanced": "खंड संपादन और अंतिम दस्तावेज़",
+      "updating": "मसौदा अपडेट हो रहा है…"
+    },
     "unassignedHint": "{{count}} अवर्गीकृत अंश हैं जिनमें इन अनुभागों के लिए डेटा हो सकता है: उचित लगे तो उन्हें असाइन करें।",
     "tab": "सूचना एकीकरण",
     "title": "नैदानिक सूचना का बुद्धिमान एकीकरण",
@@ -3047,6 +3135,14 @@
     }
   },
   "tr": {
+    "quickEntry": {
+      "title": "Hızlı not",
+      "intro": "Öyküyü yazın ve aynı başvurunun sonuçlarını ekleyin. Yazmayı duraklattığınızda yerel taslak güncellenir.",
+      "draft": "Acil servis not taslağı",
+      "edit": "Parçayı düzenle",
+      "advanced": "Bölüm düzenleme ve son belge",
+      "updating": "Taslak güncelleniyor…"
+    },
     "unassignedHint": "Bu bölümlere ait veriler içerebilecek {{count}} sınıflandırılmamış parça var: uygunsa atayın.",
     "tab": "Bilgi entegrasyonu",
     "title": "Klinik bilgilerin akıllı entegrasyonu",
@@ -3324,6 +3420,14 @@
     }
   },
   "id": {
+    "quickEntry": {
+      "title": "Catatan cepat",
+      "intro": "Tulis riwayat dan tambahkan hasil dari kunjungan yang sama. Draf lokal diperbarui saat Anda berhenti mengetik.",
+      "draft": "Draf catatan gawat darurat",
+      "edit": "Sunting fragmen",
+      "advanced": "Penyunting bagian dan dokumen akhir",
+      "updating": "Memperbarui draf…"
+    },
     "unassignedHint": "Ada {{count}} fragmen yang belum diklasifikasikan dan mungkin berisi data untuk bagian-bagian ini: tetapkan jika sesuai.",
     "tab": "Integrasi informasi",
     "title": "Integrasi cerdas informasi klinis",
@@ -3601,6 +3705,14 @@
     }
   },
   "ar": {
+    "quickEntry": {
+      "title": "ملاحظة سريعة",
+      "intro": "اكتب القصة المرضية وأضف نتائج الزيارة نفسها. تُحدَّث المسودة محليًا عند التوقف عن الكتابة.",
+      "draft": "مسودة ملاحظة الطوارئ",
+      "edit": "تحرير المقتطف",
+      "advanced": "تحرير الأقسام والمستند النهائي",
+      "updating": "جارٍ تحديث المسودة…"
+    },
     "unassignedHint": "هناك {{count}} من المقاطع غير المصنفة التي قد تحتوي على بيانات لهذه الأقسام: أسندها إلى القسم المناسب إن لزم.",
     "tab": "تكامل المعلومات",
     "title": "التكامل الذكي للمعلومات السريرية",
