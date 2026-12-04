@@ -1,4 +1,4 @@
-export type Field = { key:string; label:string; type:'number'|'choice'; unit?:string; minimum?:number|null; maximum?:number|null; integer?:boolean; optional:boolean; options?:{value:string|number|boolean;label:string}[] };
+export type Field = { key:string; label:string; type:'number'|'choice'; unit?:string; minimum?:number|null; maximum?:number|null; maximum_exclusive?:number|null; integer?:boolean; optional:boolean; age_field?:string; options?:{value:string|number|boolean;label:string;age_years_min?:number;age_years_max_exclusive?:number;alias_of?:string|number|boolean}[] };
 export type Candidate = { value:string; source:string };
 export type Sample = { label:string; lines:string[]; blockNumber:number; pageNumber?:number };
 const canonicalMicro = (s:string) => s.replaceAll('μ','µ');

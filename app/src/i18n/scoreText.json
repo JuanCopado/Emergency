@@ -738,5 +738,131 @@
   "Records E/V/M separately; no total is fabricated when any component is not testable.": [
     "Registrar respuestas ocular, verbal y motora por separado. Sin total si alguna no es evaluable.",
     "Registar respostas ocular, verbal e motora separadamente. Sem total se alguma não for avaliável."
+  ],
+  "4 · Espontánea": [
+    "4 · Espontánea",
+    "4 · Espontânea",
+    "4 · Spontaneous",
+    "4 · 自发睁眼"
+  ],
+  "3 · Al estímulo verbal": [
+    "3 · Al estímulo verbal",
+    "3 · Ao estímulo verbal",
+    "3 · To verbal stimuli",
+    "3 · 对言语刺激睁眼"
+  ],
+  "2 · Al dolor": [
+    "2 · Al dolor",
+    "2 · À dor",
+    "2 · To pain",
+    "2 · 对疼痛睁眼"
+  ],
+  "1 · Sin respuesta al dolor": [
+    "1 · Sin respuesta al dolor",
+    "1 · Sem resposta à dor",
+    "1 · No response to pain",
+    "1 · 对疼痛无反应"
+  ],
+  "5 · Alerta; balbucea, arrulla o dice palabras como es habitual": [
+    "5 · Alerta; balbucea, arrulla o dice palabras como es habitual",
+    "5 · Alerta; balbucia, arrulha ou diz palavras como habitual",
+    "5 · Alert; babbles, coos or says words as usual",
+    "5 · 清醒；按平常水平咿呀、发出咕咕声或说话"
+  ],
+  "4 · Menos palabras de lo habitual o llanto irritable espontáneo": [
+    "4 · Menos palabras de lo habitual o llanto irritable espontáneo",
+    "4 · Menos palavras do que o habitual ou choro irritável espontâneo",
+    "4 · Fewer words than usual or spontaneous irritable cry",
+    "4 · 说话少于平常或自发易激惹哭闹"
+  ],
+  "3 · Llora solo ante el dolor": [
+    "3 · Llora solo ante el dolor",
+    "3 · Chora apenas à dor",
+    "3 · Cries only to pain",
+    "3 · 仅对疼痛哭泣"
+  ],
+  "2 · Gime ante el dolor": [
+    "2 · Gime ante el dolor",
+    "2 · Geme à dor",
+    "2 · Moans to pain",
+    "2 · 对疼痛呻吟"
+  ],
+  "5 · Orientado y conversa": [
+    "5 · Orientado y conversa",
+    "5 · Orientado e conversa",
+    "5 · Orientated and converses",
+    "5 · 定向正常并能交谈"
+  ],
+  "4 · Confuso y conversa": [
+    "4 · Confuso y conversa",
+    "4 · Confuso e conversa",
+    "4 · Confused and converses",
+    "4 · 意识模糊但能交谈"
+  ],
+  "3 · Palabras inapropiadas": [
+    "3 · Palabras inapropiadas",
+    "3 · Palavras inapropriadas",
+    "3 · Inappropriate words",
+    "3 · 言语不当"
+  ],
+  "2 · Sonidos incomprensibles": [
+    "2 · Sonidos incomprensibles",
+    "2 · Sons incompreensíveis",
+    "2 · Incomprehensible sounds",
+    "2 · 发出无法理解的声音"
+  ],
+  "6 · Movimiento espontáneo u obedece órdenes verbales": [
+    "6 · Movimiento espontáneo u obedece órdenes verbales",
+    "6 · Movimento espontâneo ou obedece a ordens verbais",
+    "6 · Spontaneous movement or obeys verbal commands",
+    "6 · 自发运动或服从口头指令"
+  ],
+  "6 · Obedece órdenes verbales": [
+    "6 · Obedece órdenes verbales",
+    "6 · Obedece a ordens verbais",
+    "6 · Obeys verbal commands",
+    "6 · 服从口头指令"
+  ],
+  "5 · Localiza el dolor": [
+    "5 · Localiza el dolor",
+    "5 · Localiza a dor",
+    "5 · Localises to pain",
+    "5 · 定位疼痛"
+  ],
+  "5 · Retira al tacto": [
+    "5 · Retira al tacto",
+    "5 · Retira ao toque",
+    "5 · Withdraws to touch",
+    "5 · 触碰时回缩"
+  ],
+  "5 · Localiza el estímulo": [
+    "5 · Localiza el estímulo",
+    "5 · Localiza o estímulo",
+    "5 · Localises to stimuli",
+    "5 · 定位刺激"
+  ],
+  "4 · Retira ante el dolor": [
+    "4 · Retira ante el dolor",
+    "4 · Retira à dor",
+    "4 · Withdraws from pain",
+    "4 · 对疼痛回缩"
+  ],
+  "4 · Retira ante el estímulo": [
+    "4 · Retira ante el estímulo",
+    "4 · Retira ao estímulo",
+    "4 · Withdraws to stimuli",
+    "4 · 对刺激回缩"
+  ],
+  "3 · Flexión anormal al dolor (decorticación)": [
+    "3 · Flexión anormal al dolor (decorticación)",
+    "3 · Flexão anormal à dor (decorticação)",
+    "3 · Abnormal flexion to pain (decorticate)",
+    "3 · 对疼痛异常屈曲（去皮质）"
+  ],
+  "2 · Extensión anormal al dolor (descerebración)": [
+    "2 · Extensión anormal al dolor (descerebración)",
+    "2 · Extensão anormal à dor (descerebração)",
+    "2 · Abnormal extension to pain (decerebrate)",
+    "2 · 对疼痛异常伸展（去大脑）"
   ]
 }

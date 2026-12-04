@@ -110,15 +110,29 @@ def _review_field_applies(score_id, field, inputs):
     return True
 
 
-def _validate_form_value(field, value):
+def _eligible_options(field, inputs):
+    """Options of a choice field valid for the already validated age; age-independent fields keep all options."""
+    age_key = field.get('age_field')
+    if age_key is None:
+        return field['options']
+    age = inputs.get(age_key)
+    if age is None:
+        raise ValueError(f"{field['label']}: {age_key} required")
+    return [option for option in field['options']
+            if age >= option.get('age_years_min', 0) and age < option.get('age_years_max_exclusive', math.inf)]
+
+
+def _validate_form_value(field, value, inputs=None):
     if field['type'] == 'number':
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
             raise ValueError(f"{field['label']}: finite number required")
         if field['integer'] and not float(value).is_integer():
             raise ValueError(f"{field['label']}: integer required")
-        if (field['minimum'] is not None and value < field['minimum']) or (field['maximum'] is not None and value > field['maximum']):
+        upper = field.get('maximum_exclusive')
+        if (field['minimum'] is not None and value < field['minimum']) or (field['maximum'] is not None and value > field['maximum']) \
+                or (upper is not None and value >= upper):
             raise ValueError(f"{field['label']}: out of range")
-    elif not any(type(value) is type(option['value']) and value == option['value'] for option in field['options']):
+    elif not any(type(value) is type(option['value']) and value == option['value'] for option in _eligible_options(field, inputs or {})):
         raise ValueError(f"{field['label']}: unsupported value")
 
 
@@ -133,7 +147,7 @@ def _form_inputs(score_id, values):
             if field['optional']:
                 continue
             raise ValueError(f"{field['label']}: required")
-        _validate_form_value(field, value)
+        _validate_form_value(field, value, inputs)
         parts = key.split('.')
         target = inputs
         for part in parts[:-1]:

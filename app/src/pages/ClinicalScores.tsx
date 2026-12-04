@@ -14,7 +14,7 @@ import { localRevisionHeaders } from '../lib/individualTransport';
 import ScoreDocumentInput from '../components/ScoreDocumentInput';
 import { NihssAssessmentField, NihssAssessmentIntro } from './NihssAssessment';
 import { nihssHelpFor, nihssOptionDescription } from './nihss-assessment';
-import { news2SpO2ScaleLabel, visibleScoreOptions } from './score-choice-presentation';
+import { dropIncompatible, eligibleOptions, news2SpO2ScaleLabel, visibleScoreOptions } from './score-choice-presentation';
 import type { Field } from '../lib/score-document';
 
 type Score = {id:string;name:string;use:string;measures:string;version?:string;formula?:string;execution_note?:string;source_url:string;fields:Field[]};
@@ -79,7 +79,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
   useEffect(()=>{if(result)resultRef.current?.focus();},[result]);
   function edit(key:string,value:string) {
     serial.current++;
-    setValues(v=>({...v,[key]:value}));
+    setValues(v=>dropIncompatible(score?.fields??[],{...v,[key]:value}));
     setResult(undefined);setError('');setBusy(false);
   }
   async function calculate(event:FormEvent) {
@@ -95,13 +95,13 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
         const raw = f.type === 'number' ? entry.replace(',', '.') : entry;
         if (!raw) { if(f.optional)continue;throw new Error(`${local(f.label)}: ${t('scores.fieldRequired')}`); }
         if (f.type==='choice') {
-          const option=f.options?.find(o=>JSON.stringify(o.value)===raw);
+          const option=eligibleOptions(f,values).find(o=>JSON.stringify(o.value)===raw);
           if(!option)throw new Error(`${local(f.label)}: ${t('scores.invalidOption')}`);
           inputs[f.key]=option.value;
         } else {
           if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw))throw new Error(`${local(f.label)}: ${t('scores.invalidNumber')}`);
           const n=Number(raw);
-          if(!Number.isFinite(n)||(f.integer&&!Number.isInteger(n))||(f.minimum!=null&&n<f.minimum)||(f.maximum!=null&&n>f.maximum))throw new Error(`${local(f.label)}: ${t('scores.outOfRange')}`);
+          if(!Number.isFinite(n)||(f.integer&&!Number.isInteger(n))||(f.minimum!=null&&n<f.minimum)||(f.maximum!=null&&n>f.maximum)||(f.maximum_exclusive!=null&&n>=f.maximum_exclusive))throw new Error(`${local(f.label)}: ${t('scores.outOfRange')}`);
           inputs[f.key]=n;
         }
       }
@@ -130,7 +130,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
         <fieldset className="card p-4"><legend>{t('scores.entry')}</legend>
           {(['manual','document'] as const).map(m=><label key={m} className="me-4 inline-flex min-h-[44px] items-center gap-2"><input type="radio" name="entry" checked={mode===m} onChange={()=>{clear();setMode(m);}}/> {t(m==='manual'?'scores.manual':'scores.document')}</label>)}
         </fieldset>
-        {mode==='document'&&<ScoreDocumentInput key={id+resetId} fields={documentFields(score)} onPick={edit} onValues={v=>{serial.current++;setValues(v);setResult(undefined);setError('');setBusy(false);}}/>}
+        {mode==='document'&&<ScoreDocumentInput key={id+resetId} fields={documentFields(score)} onPick={edit} onValues={v=>{serial.current++;setValues(dropIncompatible(score.fields,v));setResult(undefined);setError('');setBusy(false);}}/>}
         {extended&&id==='cssrs'?<a className="btn-primary" href={score.source_url} target="_blank" rel="noreferrer">{tr("Abrir C-SSRS oficial","Abrir C-SSRS oficial","Open official C-SSRS","打开官方 C-SSRS")}</a>:<form noValidate onSubmit={e=>void calculate(e)} className="card p-4 space-y-4">
           <p>{t('scores.instructions')}</p>
           {score.id === 'nihss' && <NihssAssessmentIntro />}
@@ -140,11 +140,11 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
               labelLanguage={textLang(f.label)} unrecorded={t('scores.unrecorded')} value={values[f.key] || ''}
               onChange={value=>edit(f.key,value)} requirement={t(f.optional?'scores.optional':'scores.required')}/>;
             return <label key={f.key} className="min-w-0"><span className="label" lang={textLang(f.label)}>{local(f.label)}{f.unit?` (${f.unit})`:''}</span>
-            {f.type==='choice'?<select data-field={f.key} className="input" value={values[f.key]||''} onChange={e=>edit(f.key,e.target.value)}><option value="">{t('scores.unrecorded')}</option>{visibleScoreOptions(f.options).map(o=>{
+            {f.type==='choice'?<select data-field={f.key} className="input" value={values[f.key]||''} onChange={e=>edit(f.key,e.target.value)}><option value="">{t('scores.unrecorded')}</option>{visibleScoreOptions(eligibleOptions(f,values)).map(o=>{
               const explanation = news2SpO2ScaleLabel(score.id, f.key, o.value);
               return <option key={JSON.stringify(o.value)} value={JSON.stringify(o.value)} lang={explanation ? 'es' : textLang(o.label)}>{explanation ?? local(o.label)}</option>;
             })}</select>:<input data-field={f.key} className="input" inputMode="decimal" value={values[f.key]||''} onChange={e=>edit(f.key,e.target.value)}/>}
-            <span className="text-xs text-muted">{t(f.optional?'scores.optional':'scores.required')}{f.type==='number'?` · ${t(f.integer?'scores.integer':'scores.finite')}${f.minimum!=null?` ≥ ${f.minimum}`:''}${f.maximum!=null?` ≤ ${f.maximum}`:''}`:''}</span>
+            <span className="text-xs text-muted">{t(f.optional?'scores.optional':'scores.required')}{f.type==='number'?` · ${t(f.integer?'scores.integer':'scores.finite')}${f.minimum!=null?` ≥ ${f.minimum}`:''}${f.maximum!=null?` ≤ ${f.maximum}`:''}${f.maximum_exclusive!=null?` < ${f.maximum_exclusive}`:''}`:''}</span>
           </label>})}</div>
           <div className="flex gap-2"><button className="btn-primary" disabled={busy} type="submit">{t(busy?'scores.calculating':id==='grace-2'?'scores.validateGrace':'scores.calculate')}</button><button className="btn-ghost" type="button" onClick={clear}>{t('scores.reset')}</button></div>
         </form>}

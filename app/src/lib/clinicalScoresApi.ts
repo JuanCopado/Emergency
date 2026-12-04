@@ -1,6 +1,8 @@
 import { localRevisionHeaders } from './individualTransport';
+import { eligibleOptions } from './scoreAgeOptions';
 
-export type ScoreField = { key: string; label: string; type: 'number' | 'choice'; unit?: string | null; minimum?: number | null; maximum?: number | null; integer?: boolean; optional?: boolean; nonzero?: boolean; options?: { value: string | number | boolean; label: string }[] };
+export type ScoreOption = { value: string | number | boolean; label: string; age_years_min?: number; age_years_max_exclusive?: number; alias_of?: string | number | boolean };
+export type ScoreField = { key: string; label: string; type: 'number' | 'choice'; unit?: string | null; minimum?: number | null; maximum?: number | null; maximum_exclusive?: number | null; integer?: boolean; optional?: boolean; nonzero?: boolean; age_field?: string; options?: ScoreOption[] };
 export type ScoreEntry = { id: string; name: string; use: string; measures: string; execution_note?: string; source_url: string; fields: ScoreField[] };
 export type ScoreCatalog = { revision: string; scores: ScoreEntry[] };
 export type ScoreCalculation = { score_id: string; revision: string; result: Record<string, unknown>; clinical_status: string };
@@ -30,14 +32,14 @@ export function scoreInputs(fields: ScoreField[], values: Record<string, string>
     const entry = (values[field.key] ?? '').trim();
     if (!entry) { if (!field.optional) missing.push(field.key); continue; }
     if (field.type === 'choice') {
-      const option = field.options?.find(o => JSON.stringify(o.value) === entry);
+      const option = eligibleOptions(field, values).find(o => JSON.stringify(o.value) === entry);
       if (!option) { invalid.push(field.key); continue; }
       inputs[field.key] = option.value;
       continue;
     }
     const raw = entry.replace(',', '.');
     const n = Number(raw);
-    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw) || !Number.isFinite(n) || (field.integer && !Number.isInteger(n)) || (field.minimum != null && n < field.minimum) || (field.maximum != null && n > field.maximum) || (field.nonzero && n === 0)) { invalid.push(field.key); continue; }
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw) || !Number.isFinite(n) || (field.integer && !Number.isInteger(n)) || (field.minimum != null && n < field.minimum) || (field.maximum != null && n > field.maximum) || (field.maximum_exclusive != null && n >= field.maximum_exclusive) || (field.nonzero && n === 0)) { invalid.push(field.key); continue; }
     inputs[field.key] = n;
   }
   return { inputs, missing, invalid };
