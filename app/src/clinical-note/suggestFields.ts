@@ -12,6 +12,20 @@ import { fold, type SectionField, type WorkspaceSection } from './textStructurin
 
 type Cued = Exclude<SectionField, 'unassigned'>;
 
+// Spanish symptom heads already recognized in negated histories; restrict modifiers to explicit forms.
+const PAIN = 'dolor(?: (?:abdominal|toracico))?';
+const OTHER_ES_SYMPTOMS = '(?:tos|disnea|fiebre)';
+export const QUICK_NEGATED_SYMPTOM = new RegExp(String.raw`^(?:niega|nega|denies)\s+(?:${PAIN}|${OTHER_ES_SYMPTOMS}|dor|tosse|dispneia|febre|pain|cough|fever|shortness of breath)\b`);
+const INTERVAL = '(?:\\d+|un|una|media|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez) (?:horas?|minutos?)';
+const OBSERVATION_CONTEXT = new RegExp(`^(?:${INTERVAL} (?:despues|mas tarde),? (?:durante la observacion|en la reevaluacion)|tras ${INTERVAL} de observacion) en urgencias,? `);
+const SYMPTOM_CHANGE = new RegExp(`^(?:refiere que )?(?:el ${PAIN}|la ${OTHER_ES_SYMPTOMS}) (?:no )?(?:ha (?:cedido|mejorado|empeorado)|persiste)[.!]?$`);
+
+/** null: unrelated wording; false: an observation frame with no confirmed symptom change. */
+export function relativeObservation(folded: string): boolean | null {
+  const context = OBSERVATION_CONTEXT.exec(folded);
+  return context ? SYMPTOM_CHANGE.test(folded.slice(context[0].length)) : null;
+}
+
 const CUES: Record<Cued, RegExp[]> = {
   allergies: [/\balerg(?:ia|ias|ico|ica|icos|icas)\b/, /\bnkda\b/, /\ballerg/, /\bsin alergias\b/],
   meds: [/\ben tratamiento con\b/, /\b(?:medicacion|tratamiento|terapeutica) habitual\b/, /\btoma habitual\b/, /\bhabitualmente (?:toma|recibe)\b/, /\bhome medications?\b/, /\bmedicacao habitual\b/],
@@ -26,9 +40,11 @@ const CUES: Record<Cued, RegExp[]> = {
 };
 
 /** Returns the single apartado the fragment points to, or null when absent or ambiguous. */
-export function classifyFragment(fragment: string): Cued | null {
+export function classifyFragment(fragment: string, isCurrentEvent?: (raw: string) => boolean): Cued | null {
   const text = fold(fragment);
   if (!text) return null;
+  const observation = relativeObservation(text);
+  if (observation !== null) return observation && isCurrentEvent?.(fragment.trim()) ? 'evolution' : null;
   const hits = (Object.entries(CUES) as [Cued, RegExp[]][])
     .map(([field, patterns]) => [field, patterns.filter(pattern => pattern.test(text)).length] as const)
     .filter(([, count]) => count > 0)
@@ -39,19 +55,21 @@ export function classifyFragment(fragment: string): Cued | null {
   return best[0];
 }
 
-type Piece = { raw: string; field: SectionField };
+type Piece = { raw: string; field: SectionField; relativeEvent: boolean };
 
 /** Splits headless sections into fragments with suggested destinations; headed sections are untouched. */
-export function suggestFields(sections: WorkspaceSection[]): WorkspaceSection[] {
+export function suggestFields(sections: WorkspaceSection[], isCurrentEvent?: (raw: string) => boolean): WorkspaceSection[] {
   const out: Piece[][] = [];
   const result: WorkspaceSection[] = [];
   for (const section of sections) {
     if (section.field !== 'unassigned' || section.heading !== null) { result.push(section); out.push([]); continue; }
     const pieces: Piece[] = [];
     for (const raw of section.raw.split(/(?<=\n)|(?<=[.;]\s)/)) {
-      const field: SectionField = classifyFragment(raw) ?? 'unassigned';
+      const field: SectionField = classifyFragment(raw, isCurrentEvent) ?? 'unassigned';
       const last = pieces[pieces.length - 1];
-      if (last && last.field === field) last.raw += raw; else pieces.push({ raw, field });
+      const relativeEvent = field === 'evolution' && relativeObservation(fold(raw)) === true;
+      if (last && last.field === field && !last.relativeEvent && !relativeEvent) last.raw += raw;
+      else pieces.push({ raw, field, relativeEvent });
     }
     // Whitespace-only fragments follow the previous piece so no stray empty sections appear.
     const merged: Piece[] = [];
@@ -65,6 +83,7 @@ export function suggestFields(sections: WorkspaceSection[]): WorkspaceSection[] 
       result.push({
         id: '', field: piece.field, heading: null, raw: piece.raw, proposed: body, body,
         include: !inferred && body.length > 0 ? section.include : false, applied: false, inferred,
+        ...(piece.relativeEvent ? { sourceObservation: true as const } : {}),
       });
     }
   }

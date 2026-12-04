@@ -12,7 +12,7 @@
  */
 import { hasLocalIdentifierLabel } from '../privacy';
 import { fold } from '../textStructuring';
-import { classifyFragment } from '../suggestFields';
+import { classifyFragment, QUICK_NEGATED_SYMPTOM, relativeObservation } from '../suggestFields';
 import { detectLanguage, documentTypeOf, isCorrectedReissue, supportOf } from './docinfo';
 import { judgeIdentities } from './identity';
 import { classesOf, sameListedClass } from './drugClasses';
@@ -556,18 +556,6 @@ const HISTORY_NARRATIVE = /^(?:(?:antecedente de|episodios previos de)\s+|(?:sum
 const SURGERY_NARRATIVE = /^(?:intervencion quirurgica|cirugia)\b[^.;]*\ben (?:19|20)\d{2}\b/;
 const NOW_NARRATIVE = /^acude hoy por\b/;
 const QUICK_PRESENT_NARRATIVE = /^desde (?:ayer|hoy|anoche|esta manana) (?:presenta|refiere|empezo|comenzo)\b/;
-// A relative interval needs both the ED observation context and a documented change.
-const REASSESSMENT_CONTEXT = /^(?:\d+|un|una|media|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez) (?:horas?|minutos?) (?:despues|mas tarde),? (?:durante la observacion|en la reevaluacion) en urgencias,? /;
-const OBSERVED_CHANGE = /^(?:refiere que )?(?:el|la|los|las) ([a-z]+(?: [a-z]+){0,3}?) (?:no )?(?:han? (?:cedido|mejorado|empeorado)|persisten?)[.!]?$/;
-const UNCERTAIN_OR_PRIOR = /\b(?:si|que|quizas?|posiblemente|probablemente|antes|ayer|previ[oa]s?|anterior(?:es)?)\b/;
-
-function relativeObservation(folded: string): boolean {
-  const context = REASSESSMENT_CONTEXT.exec(folded);
-  if (!context) return false;
-  const subject = OBSERVED_CHANGE.exec(folded.slice(context[0].length))?.[1];
-  return Boolean(subject && !UNCERTAIN_OR_PRIOR.test(subject));
-}
-const QUICK_NEGATED_SYMPTOM = /^(?:niega|nega|denies)\s+(?:dolor|dor|tos|tosse|disnea|dispneia|fiebre|febre|pain|cough|fever|shortness of breath)\b/;
 const ALLERGIES_UNDOCUMENTED = /^(?:(?:alergias?(?: medicamentosas)?|(?:drug )?allergies|reaccion|reacao|reaction)[: ]+)?(?:no aportad[oa]s?|no constan?|no documentad[oa]s?|nao constam?|nao documentad[oa]s?|not provided|not documented|unknown|desconocidas?|desconhecidas?)[.!]?$/;
 const MEDS_UNDOCUMENTED = /^(?:(?:(?:medicacion|medicacao|tratamiento|tratamento) habitual|home medications?)[: ]+)?(?:no aportad[oa]s?|no constan?|no documentad[oa]s?|nao consta[m]?|nao documentad[oa]s?|not provided|not documented|unknown|desconocid[oa]s?|desconhecid[oa]s?)[.!]?$/;
 

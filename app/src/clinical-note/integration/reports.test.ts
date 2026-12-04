@@ -42,6 +42,8 @@ describe('reports', () => {
     ['paste', 'Dos horas después, durante la observación en urgencias, refiere que el dolor abdominal ha mejorado.'],
     ['text', '30 minutos más tarde, en la reevaluación en urgencias, el dolor abdominal ha mejorado.'],
     ['pdf', 'Dos horas después, durante la observación en urgencias, el dolor abdominal no ha mejorado.'],
+    ['text', 'Tras dos horas de observación en urgencias, la disnea ha mejorado.'],
+    ['pdf', 'Tras 30 minutos de observación en urgencias, la disnea no ha mejorado.'],
   ] as const)('A01 routes a documented change from %s with its source and no inferred time', (kind, event) => {
     const doc = makeDoc({ id: 'B', name: 'B', kind, docTime: '10:15', text: `Acude hoy por dolor abdominal.\n${event}` });
     const state = { ...upsertDoc(emptyState(), doc), confirmedDocIds: [doc.id] };
@@ -58,6 +60,10 @@ describe('reports', () => {
     'Dos horas después, durante la observación en urgencias, valorar si el dolor abdominal ha mejorado.',
     'Dos horas después, durante la observación en urgencias de la visita previa, el dolor abdominal ha mejorado.',
     'Dos horas después, durante la observación en urgencias, el médico pregunta si ha mejorado.',
+    'Dos horas después, durante la observación en urgencias, el padre ha cedido.',
+    'Dos horas después, durante la observación en urgencias, el conflicto familiar ha mejorado.',
+    'Dos horas después, durante la observación en urgencias, el dolor del padre ha mejorado.',
+    'Tras dos horas de observación en urgencias, la disnea quizá ha mejorado.',
     'Aquellas horas después, durante la observación en urgencias, el dolor abdominal ha mejorado.',
   ])('A01 leaves prospective or ambiguous statements out of evolution: %s', text => {
     const doc = makeDoc({ id: 'B', name: 'B', kind: 'pdf', text });

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useFinalSourceChanged, useNoteDraftField } from './draft';
 import { assembleDocument, NOTE_FIELDS, planApplication, planFinalReplace, planFinalUndo, SECTION_FIELDS, snapshotWorkspaceFields, structureText, type ApplicationPlan, type FinalNoteField, type FinalNoteValues, type NoteField, type SectionField, type WorkspaceSection } from './textStructuring';
 import { suggestFields } from './suggestFields';
+import { integrate } from './integration/engine';
 import { useTextWorkspaceCopy } from './textWorkspaceCopy';
 import FinalTextChangeSummary from './FinalTextChangeSummary';
 
@@ -40,6 +41,7 @@ function fill(template: string, values: Record<string, string | number>) {
 export default function FreeTextWorkspace({ sharedSource = false, current, onApply, onApplyProposal, finalCurrent, onApplyFinal, onUndoWorkspace, structuredPlanActive, structuredPlanTransferState, onReviewStructuredPlan, onGoExport, hasIdentifier }: Props) {
   const copy = useTextWorkspaceCopy();
   const [text, setText] = useNoteDraftField('workspaceText');
+  const [integration] = useNoteDraftField('integration');
   const [source, setSource] = useNoteDraftField('workspaceSource');
   const [sections, setSections] = useNoteDraftField('workspaceSections');
   const [finalText, setFinalText] = useNoteDraftField('workspaceFinal');
@@ -67,7 +69,7 @@ export default function FreeTextWorkspace({ sharedSource = false, current, onApp
         || (patch.field !== undefined && patch.field !== section.field)
         || (patch.include !== undefined && patch.include !== section.include);
       const decided = patch.field !== undefined || patch.include !== undefined;
-      return { ...section, ...patch, ...(changed ? { applied: false } : {}), ...(decided ? { inferred: false } : {}) };
+      return { ...section, ...patch, ...(patch.field !== undefined && patch.field !== section.field ? { sourceObservation: undefined } : {}), ...(changed ? { applied: false } : {}), ...(decided ? { inferred: false } : {}) };
     }));
   }
 
@@ -85,10 +87,26 @@ export default function FreeTextWorkspace({ sharedSource = false, current, onApp
   }
 
   const hasHeadless = (sections ?? []).some(section => section.field === 'unassigned' && section.heading === null && section.body.trim());
+  function currentPastedEvents(): Set<string> {
+    const doc = integration.docs.find(entry => entry.kind === 'paste' && entry.scope === 'current' && entry.text === text);
+    if (!doc) return new Set();
+    const note = integrate(integration, { quickPasteId: doc.id });
+    return new Set(note.items.filter(item => item.section === 'evolution' && item.scope === 'current'
+      && item.text === item.raw && item.sources.some(ref => ref.docId === doc.id)).map(item => item.raw));
+  }
+
+  function unavailableObservations(proposal: WorkspaceSection[]): Set<string> {
+    const relative = proposal.filter(section => section.include && section.sourceObservation && section.field === 'evolution');
+    if (!relative.length) return new Set();
+    const events = currentPastedEvents();
+    return new Set(relative.filter(section => !events.has(section.raw.trim())).map(section => section.id));
+  }
+
   function suggest() {
     if (!sections || stale) return;
     setStatusAtFinal(false);
-    const next = suggestFields(sections);
+    let events: Set<string> | undefined;
+    const next = suggestFields(sections, raw => (events ??= currentPastedEvents()).has(raw));
     setSections(next);
     const count = next.filter(section => section.inferred).length;
     setStatus(count === 0 ? copy.suggestNone : fill(copy.suggestDone, { n: count }));
@@ -103,6 +121,12 @@ export default function FreeTextWorkspace({ sharedSource = false, current, onApp
   function generate() {
     if (!sections || stale) return;
     if (finalEdited && !window.confirm(copy.regenerateConfirm)) return;
+    const unavailable = unavailableObservations(sections);
+    if (unavailable.size) {
+      setStatusAtFinal(false);
+      setStatus(fill(copy.applyNoTarget, { none: unavailable.size }));
+      return;
+    }
     setFinalText(assembleDocument(sections, labels));
     setFinalOrigin({ generatedFrom: text });
     setStatusAtFinal(true);
@@ -189,9 +213,12 @@ export default function FreeTextWorkspace({ sharedSource = false, current, onApp
     if (!sections || stale) return;
     setStatusAtFinal(false);
     const lockedPlanIds = new Set(sections.filter(section => structuredPlanActive && section.include && section.field === 'plan' && section.body.trim()).map(section => section.id));
-    const proposal = sections.filter(section => !lockedPlanIds.has(section.id));
+    // Scope and source review may have changed since a suggestion was accepted.
+    const unavailable = unavailableObservations(sections);
+    const proposal = sections.filter(section => !lockedPlanIds.has(section.id) && !unavailable.has(section.id));
     const plan = onApplyProposal ? onApplyProposal(proposal) : applyBasicProposal(proposal);
-    const { appliedIds, alreadyPresentIds, noTargetIds } = plan;
+    const { appliedIds, alreadyPresentIds } = plan;
+    const noTargetIds = [...plan.noTargetIds, ...unavailable];
     if (!appliedIds.length && !alreadyPresentIds.length && !noTargetIds.length) {
       setStatus(lockedPlanIds.size ? copy.planTransferPending : copy.applyNothing);
       return;
