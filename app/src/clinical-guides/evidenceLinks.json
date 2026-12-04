@@ -165,6 +165,64 @@
       "RCH · Vigilância do potássio e sobreposição de insulina rápida"
     ]
   ],
+  "pediatric-hematology-oncology-emergencies": [
+    [
+      "eb82fc48307fda",
+      "https://www.rch.org.au/clinicalguide/guideline_index/febrile_neutropenia/",
+      "RCH. Definición de fiebre y neutropenia en oncología pediátrica.",
+      "RCH. Definição de febre e neutropenia em oncologia pediátrica."
+    ],
+    [
+      "dc0c35beab925f",
+      "https://www.rch.org.au/clinicalguide/guideline_index/febrile_neutropenia/",
+      "Primer antibiótico IV en 30 min con sepsis o compromiso sistémico y en 60 min si estable.",
+      "Primeiro antibiótico IV em 30 min com sépsis ou compromisso sistémico e em 60 min se estável."
+    ],
+    [
+      "a37dc3016eeb11",
+      "https://www.rch.org.au/clinicalguide/guideline_index/febrile_neutropenia/",
+      "RCH. Pauta del paciente estable y alternativas ante alergia no grave. Verificar resistencias locales.",
+      "RCH. Esquema para doente estável e alternativas em caso de alergia não grave. Verificar resistências locais."
+    ],
+    [
+      "dd57193576012f",
+      "https://www.rch.org.au/clinicalguide/guideline_index/febrile_neutropenia/",
+      "Alergia inmediata grave. Dosis, intervalos y máximos de ciprofloxacino y vancomicina del RCH. Monitorizar vancomicina.",
+      "Alergia imediata grave. Doses, intervalos e limites de ciprofloxacina e vancomicina do RCH. Monitorizar vancomicina."
+    ],
+    [
+      "2aad2fee2b4b62",
+      "https://www.rch.org.au/clinicalguide/guideline_index/febrile_neutropenia/",
+      "Amikacina adicional según riesgo, edad y límite por dosis. Revisar función renal y compatibilidad de la vía.",
+      "Amicacina adicional conforme o risco, idade e limite por dose. Rever função renal e compatibilidade da via."
+    ],
+    [
+      "d17bdd1052b2dc",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Oncological_emergencies__Hyperleukocytosis/",
+      "Hiperleucocitosis. Hidratación por superficie corporal sin potasio añadido.",
+      "Hiperleucocitose. Hidratação por superfície corporal sem adição de potássio."
+    ],
+    [
+      "63788eb8856df1",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Oncological_emergencies__Hyperleukocytosis/",
+      "Riesgo de hiperviscosidad. Solo si son imprescindibles, hematíes en alícuotas de 5–10 mL/kg con oncología.",
+      "Risco de hiperviscosidade. Apenas se indispensáveis, eritrócitos em alíquotas de 5–10 mL/kg com oncologia."
+    ],
+    [
+      "0c075c36ba59bc",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Sickle_cell_disease/",
+      "Dolor vasooclusivo. Morfina IV por dosis. La cita no fija un calendario automático de repetición.",
+      "Dor vaso-oclusiva. Morfina IV por dose. A referência não define um esquema automático de repetição."
+    ]
+  ],
+  "pediatric-hypertensive-emergency": [
+    [
+      "3c62456d4510e1",
+      "https://publications.aap.org/pediatrics/article-pdf/140/3/e20171904/1104403/peds_20171904.pdf#page=45",
+      "AAP. En las primeras 8 h, como máximo el 25 % del descenso previsto, no de la presión inicial.",
+      "AAP. Nas primeiras 8 h, no máximo 25 % da redução planeada, não da pressão inicial."
+    ]
+  ],
   "pediatric-iv-fluid-therapy": [
     [
       "e3ef70a1d8f2cc",
@@ -333,6 +391,56 @@
       "HSE · Lacosamida e valproato sob supervisão especializada"
     ]
   ],
+  "traumatic-intracranial-mass-effect": [
+    [
+      "dd043982e8fb4d",
+      "https://www.globalpointofcare.abbott/us/en/product-details/apoc/istat-tbi.html",
+      "i-STAT TBI · Sangre venosa con EDTA, Glasgow 13–15 y ventana de 24 h",
+      "i-STAT TBI · Sangue venoso com EDTA, Glasgow 13–15 e janela de 24 h"
+    ],
+    [
+      "aa8915ba9ffb74",
+      "https://www.globalpointofcare.abbott/us/en/product-details/apoc/istat-tbi.html",
+      "i-STAT TBI · Prueba complementaria para decidir TC, sin autorización de alta",
+      "i-STAT TBI · Teste complementar para decidir TC, sem autorização de alta"
+    ],
+    [
+      "88b6b6a6e1cd40",
+      "https://braintrauma.org/coma/guidelines/severe-tbi",
+      "BTF · Umbrales de presión sistólica por edad en TCE grave",
+      "BTF · Limiares de pressão sistólica por idade no TCE grave"
+    ],
+    [
+      "341d51ae22857b",
+      "https://braintrauma.org/coma/guidelines/severe-tbi",
+      "BTF · Presión intracraneal y perfusión cerebral",
+      "BTF · Pressão intracraniana e perfusão cerebral"
+    ],
+    [
+      "bbf334de9cecaa",
+      "https://cima.aemps.es/cima/dochtml/ft/60975/FichaTecnica_60975.html",
+      "AEMPS 60975 · Titulación de nicardipino. No avala su uso rutinario en TCE",
+      "AEMPS 60975 · Titulação de nicardipina. Não valida utilização por rotina no TCE"
+    ],
+    [
+      "57df2c5becc9ec",
+      "https://www.neurocriticalcare.org/Portals/0/ENLS%205.0/ENLS%206.0/Protocol%20V6_0_Pharmacotherapy.pdf?ver=oSUQC-5gI_Z9RZ6mij-KJg%3D%3D#page=13",
+      "ENLS 6.0 · Salino hipertónico al 3 % en adultos, volumen y tiempo",
+      "ENLS 6.0 · Solução hipertónica a 3 % em adultos, volume e tempo"
+    ],
+    [
+      "7b077bfb26da58",
+      "https://www.nice.org.uk/guidance/ng232/chapter/recommendations",
+      "NICE NG232 §1.5 · Criterios de TC a partir de 16 años",
+      "NICE NG232 §1.5 · Critérios de TC a partir dos 16 anos"
+    ],
+    [
+      "511cc29853db0d",
+      "https://pubmed.ncbi.nlm.nih.gov/38316735/",
+      "NCS 2024 · Duración corta si se elige profilaxis anticonvulsiva",
+      "NCS 2024 · Duração curta se for escolhida profilaxia anticonvulsivante"
+    ]
+  ],
   "diabetic-ketoacidosis-hhs": [
     [
       "099db1d1847cb0",
@@ -393,6 +501,92 @@
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
       "ADA/EASD 2024 · Criterios de resolución de ambas crisis",
       "ADA/EASD 2024 · Critérios de resolução das duas crises"
+    ]
+  ],
+  "anticoagulation-reversal": [
+    [
+      "149408adc9a50c",
+      "https://ashpublications.org/bloodadvances/article-pdf/2/22/3257/1630010/advances024893cg.pdf#page=3",
+      "ASH · Antagonistas de vitamina K en tromboembolia venosa con INR >4,5 y <10 sin hemorragia relevante",
+      "ASH · Antagonistas da vitamina K em tromboembolismo venoso com INR >4,5 e <10 sem hemorragia relevante"
+    ],
+    [
+      "508e6578413678",
+      "https://www.ema.europa.eu/en/documents/product-information/praxbind-epar-product-information_en.pdf#page=2",
+      "EMA · Idarucizumab, dosis inicial en dos viales",
+      "EMA · Idarucizumab, dose inicial em dois frascos"
+    ],
+    [
+      "2ea491de16a1df",
+      "https://www.ema.europa.eu/en/documents/product-information/praxbind-epar-product-information_en.pdf#page=2",
+      "EMA §4.2 · Repetición excepcional y pruebas de coagulación",
+      "EMA §4.2 · Repetição excecional e provas de coagulação"
+    ],
+    [
+      "ca36438936e6ee",
+      "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf#page=3",
+      "EMA · Andexanet, pauta baja, tabla 1",
+      "EMA · Andexanet, esquema baixo, tabela 1"
+    ],
+    [
+      "44f34d4309a836",
+      "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf#page=3",
+      "EMA · Andexanet, pauta alta, tabla 1",
+      "EMA · Andexanet, esquema alto, tabela 1"
+    ],
+    [
+      "89f7f843d19b50",
+      "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf#page=3",
+      "EMA · Apixabán, dosis y tiempo desde la toma, tabla 2",
+      "EMA · Apixabano, dose e tempo desde a toma, tabela 2"
+    ],
+    [
+      "2c697d1012e162",
+      "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf#page=3",
+      "EMA · Rivaroxabán, dosis y tiempo desde la toma, tabla 3",
+      "EMA · Rivaroxabano, dose e tempo desde a toma, tabela 3"
+    ],
+    [
+      "065dbd1393c3bd",
+      "https://doi.org/10.1186/s13054-023-04327-7",
+      "Guía europea de trauma 2023 · Concentrado de complejo protrombínico por peso en hemorragia traumática vital. No verifica la dosis fija",
+      "Guia europeu de trauma 2023 · Concentrado de complexo protrombínico por peso em hemorragia traumática com risco de vida. Não valida a dose fixa"
+    ],
+    [
+      "0673192c37ebb3",
+      "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=62cfd1bb-894f-4429-b362-1e40981dccc6&type=display",
+      "Ficha estadounidense · Protamina, equivalencia y límite por 10 minutos",
+      "Ficha dos EUA · Protamina, equivalência e limite por 10 minutos"
+    ],
+    [
+      "65e3a104b25bf9",
+      "https://cima.aemps.es/cima/dochtml/ft/63002/FT_63002.html",
+      "AEMPS §4.9 · Enoxaparina en las primeras 8 h",
+      "AEMPS §4.9 · Enoxaparina nas primeiras 8 h"
+    ],
+    [
+      "6a9ea8c27a34b3",
+      "https://cima.aemps.es/cima/dochtml/ft/63002/FT_63002.html",
+      "AEMPS §4.9 · Enoxaparina después de 8 h",
+      "AEMPS §4.9 · Enoxaparina após 8 h"
+    ],
+    [
+      "10e38a89b9b1f9",
+      "https://cima.aemps.es/cima/dochtml/ft/63002/FT_63002.html",
+      "AEMPS §4.9 · Segunda dosis de protamina si se precisa",
+      "AEMPS §4.9 · Segunda dose de protamina se necessária"
+    ],
+    [
+      "8c5634298f52d8",
+      "https://www.medicines.org.uk/emc/product/1695/smpc",
+      "Ficha británica · Enoxaparina tras 12 h y neutralización parcial",
+      "Ficha britânica · Enoxaparina após 12 h e neutralização parcial"
+    ],
+    [
+      "48d07f9cc4dd1c",
+      "https://www.medicines.org.uk/emc/product/4248/smpc",
+      "Fragmin §4.9 · Dalteparina, equivalencia y neutralización parcial. No extrapolar",
+      "Fragmin §4.9 · Dalteparina, equivalência e neutralização parcial. Não extrapolar"
     ]
   ]
 }

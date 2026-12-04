@@ -89,6 +89,15 @@ extra.update({
 'df28d1d9f39e69':(ema+'methylthioninium-chloride-proveblue-epar-product-information_en.pdf#page=2','EMA · Azul de metileno, concentración, dosis y tiempo','EMA · Azul de metileno, concentração, dose e tempo'),
 'f0e059f6439364':('https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c045b5a8-b220-4f0a-a831-155b29c19454','DailyMed · Fomepizol, carga, mantenimiento y diálisis','DailyMed · Fomepizol, carga, manutenção e diálise'),
 'e0c55083b6605c':('https://www.medicines.org.uk/emc/files/pil.3813.pdf#page=7','Desferal · Intoxicación aguda por hierro, ritmo inicial y reducción','Desferal · Intoxicação aguda por ferro, velocidade inicial e redução')})
+from sys import argv
+version='v16'
+if '--v17' in argv:
+ version='v17'
+ additional=read('docs/evidence_v17.json')
+ for tag,entry in additional['fields'].items():
+  assert tag not in extra
+  code,es,pt=entry
+  extra[tag]=(additional['sources'][code],es,pt)
 out=[];links={}
 for row in audit.values() if isinstance(audit,dict) else audit:
  k=row['module_id']
@@ -106,11 +115,11 @@ for row in audit.values() if isinstance(audit,dict) else audit:
   kind='masa o unidades' if re.search(r'\d\s*(?:mg|mcg|µg|mmol|mEq|IU|units?|g)\b',s,re.I) else 'volumen' if re.search(r'\d\s*mL\b',s,re.I) else 'energía' if re.search(r'\d\s*J\b',s) else 'tiempo, umbral u otro'
   out.append([tag,k,'308' if k in paths else '12',kind,source,s,reg[k]['primary_source_url'],ref[1] if ref else '',ref[2] if ref else 'Sin cotejar','Pendiente de revisión clínica'])
 assert len(out)==len({x[0] for x in out})==320 and sum(x[2]=='308' for x in out)==308
-assert sum(map(len,links.values()))==63
-with (root/'docs/EMERGENCY_EVIDENCIA_320_v16.csv').open('w',encoding='utf-8-sig',newline='') as f:
+assert sum(map(len,links.values()))==63+(len(additional['fields']) if version=='v17' else 0)
+with (root/f'docs/EMERGENCY_EVIDENCIA_320_{version}.csv').open('w',encoding='utf-8-sig',newline='') as f:
  w=csv.writer(f,lineterminator='\n')
  w.writerow(['id','modulo','lote','clasificacion_orientativa','ubicacion','texto_integro','fuente_general_no_equivale_a_cita','fuente_contrastada','alcance_cotejado','estado'])
  w.writerows(out)
-(root/'app/src/clinical-guides/evidenceLinks.json').write_text(json.dumps(links,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+if version=='v17':(root/'app/src/clinical-guides/evidenceLinks.json').write_text(json.dumps(links,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 from collections import Counter
 print(len(out),Counter(x[3] for x in out),sum('#L' in x[4] for x in out))

@@ -26,6 +26,7 @@ for file in sorted(out.glob('??.json')):
    t=page.get_textpage().get_text_bounded()
    if len(t.strip())<25:issues.append([k,i+1,'short page'])
    numbers.extend(int(v) for v in re.findall(r'(?m)(?:^|\x02)(\d{2,3})[ \t]*·',t))
+   if l=="ar":numbers.extend(int(v) for v in re.findall(r"(?m)^(?:· |(?:(?:≤|123|=) · )+)(\d{2,3})\r?$",t))
    page.close()
   doc.close()
   if not set(range(1,row['blocks']+1)).issubset(numbers):issues.append([k,'paragraph marker extraction'])

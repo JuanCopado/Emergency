@@ -1,3 +1,4 @@
+import {ReversalPriority} from './ReversalPriority';
 import {PediatricPriorities} from './PediatricPriorities';
 import commonReview from './commonReview.json';
 import evidenceLinks from './evidenceLinks.json';
@@ -23,7 +24,7 @@ function InlineSource({text}:{text:string}) {
 }
 import {ShockEnergy} from './ShockEnergy';
 export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;lang:string;hideEnergy?:boolean}) {
-  const priorities=<PediatricPriorities id={guide.id} lang={lang}/>;
+  const priorities=guide.id==='anticoagulation-reversal'?<ReversalPriority lang={lang}/>:<PediatricPriorities id={guide.id} lang={lang}/>;
   const energy=!hideEnergy&&<ShockEnergy id={guide.id} lang={lang}/>;
   const reviewCopy=guideReview(guide.id,lang);
   const local=lang==='es'||lang==='pt';
