@@ -218,4 +218,20 @@ main section[id], main form[id] { scroll-margin-top: 6rem; }
    stays left-to-right); numbers, units and code-like values are always isolated left-to-right so doses never reorder. */
 [dir='rtl'] :is(p, li, td, th, h1, h2, h3, h4, label, legend, summary, figcaption) { unicode-bidi: plaintext; }
 [dir='rtl'] :is(bdi, code, kbd, input[type='number'], .font-mono, .tabular-nums) { direction: ltr; unicode-bidi: isolate; }
-@media print { body:has(> .family-sheet) > .family-sheet { display:block !important; } }
+@media print {
+  .family-sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .family-sheet thead { display: table-header-group; break-inside: avoid; }
+  .family-sheet tr { break-inside: avoid; }
+  .family-sheet__context { padding-bottom: 2mm; border-bottom: 1px solid #767676; font-weight: normal; }
+  .family-sheet__context h3 { font-weight: bold; margin-block: 1mm; }
+  .family-sheet__notice { margin-top: 3mm; }
+  .family-sheet__chapter { break-before: page; }
+  .family-sheet__detail tbody th, .family-sheet__detail td {
+    padding: 1mm 2mm;
+    border-bottom: 1px solid #b5b5b5;
+    text-align: start;
+    vertical-align: top;
+  }
+  .family-sheet__field-name { width: 31%; }
+  .family-sheet__detail .text-warn, .family-sheet__detail .text-danger { color: #000; }
+}

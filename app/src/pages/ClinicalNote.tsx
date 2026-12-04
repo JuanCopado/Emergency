@@ -154,6 +154,7 @@ function ClinicalNoteEditor(){
  // Output language of the note is its own choice; by default it follows the interface language.
  const noteLanguage = outputLanguage!=='ui' ? outputLanguage : (noteLanguages[i18n.resolvedLanguage as LangCode] ?? 'en');
  const [tab,setTab]=useNoteDraftField('tab');
+ const [advancedTextOpen,setAdvancedTextOpen]=useState(false);
  const workspaceRoot=useRef<HTMLDivElement>(null);
  const finalReviewRequested=useRef(false);
  const finalPlanReviewRequested=useRef(false);
@@ -175,7 +176,10 @@ function ClinicalNoteEditor(){
    }
    if(tab!=='text'||!finalReviewRequested.current) return;
    finalReviewRequested.current=false;
-   workspaceRoot.current?.querySelector<HTMLTextAreaElement>('[data-testid="free-text-final"]')?.focus();
+   const editor=workspaceRoot.current?.querySelector<HTMLTextAreaElement>('[data-testid="free-text-final"]');
+   const details=editor?.closest('details');
+   if(details) details.open=true;
+   editor?.focus();
  },[tab]);
  const [searchParams,setSearchParams]=useSearchParams();
  // Deep link from the home (?tab=mcdt): opens the requested tab once, only for known tabs.
@@ -197,7 +201,6 @@ function ClinicalNoteEditor(){
  },[]); // eslint-disable-line react-hooks/exhaustive-deps
  const workspaceCopy=useTextWorkspaceCopy();
  const integrationCopy=useIntegrationCopy();
- const integrationFiles=useRef<HTMLInputElement>(null);
  const [workspaceText]=useNoteDraftField('workspaceText'); const [workspaceFinal]=useNoteDraftField('workspaceFinal');
  const finalSourceChanged=useFinalSourceChanged();
  const [workspacePlanTransfer,setWorkspacePlanTransfer]=useNoteDraftField('workspacePlanTransfer');
@@ -354,7 +357,7 @@ function ClinicalNoteEditor(){
  const finalCurrent:FinalNoteValues={...noteFields,...workspaceCollections,
    plan:therapeuticPlan?(finalPlanTransferred?finalPlanSource.plan:''):plan,
    evolution:finalPlanTransferred?finalPlanSource.evolution.join('\n'):workspaceCollections.evolution};
- function reviewFinalText(){finalReviewRequested.current=true;setTab('text');}
+ function reviewFinalText(){finalReviewRequested.current=true;setAdvancedTextOpen(true);setTab('text');}
  function reviewStructuredPlan(){finalPlanReviewRequested.current=true;setTab('plan');}
 
  function clearTherapyReview(){
@@ -934,25 +937,19 @@ function ClinicalNoteEditor(){
    return draftSession.draft.integration.docs.find(doc=>doc.id===docId)?.name.trim()||integrationCopy.notDocumented;
  }
  function tabLabel(id:NoteTab,label:string){
-   if(id==='text') return workspaceCopy.tab;
+   if(id==='text') return integrationCopy.quickEntry.title;
    if(id==='plan') return therapyCopy.navigationTreatment;
    return ui(label);
  }
 
  const content=<>
    {tab==='text'&&<div className="space-y-4">
-    <button type="button" className="btn-ghost min-h-11" onClick={() => {
-      const input=integrationFiles.current;
-      if (!input) return;
-      if (input.disabled) {
-        workspaceRoot.current?.querySelector<HTMLElement>('#integration-import-progress')?.focus();
-        return;
-      }
-      input.focus();
-      input.click();
-    }}>{integrationCopy.addFiles}</button>
-    <FreeTextWorkspace current={noteFields} finalCurrent={finalCurrent} onApply={applyWorkspace} onApplyProposal={applyProposalWorkspace} onApplyFinal={applyFinalWorkspace} onUndoWorkspace={undoWorkspace} structuredPlanActive={Boolean(therapeuticPlan)} structuredPlanTransferState={structuredPlanTransferState} onReviewStructuredPlan={reviewStructuredPlan} onGoExport={()=>setTab('export')} hasIdentifier={hasLocalIdentifierLabel}/>
-    <IntegrationPanel fileInputRef={integrationFiles} current={noteFields} structuredPlanActive={Boolean(therapeuticPlan)} onApply={applyWorkspace} onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/></div>}
+    <IntegrationPanel quickEntry current={noteFields} structuredPlanActive={Boolean(therapeuticPlan)} onApply={applyWorkspace} onDraftChange={touchDischarge} onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/>
+    <details className={card} data-testid="note-advanced-text" open={advancedTextOpen} onToggle={event=>setAdvancedTextOpen(event.currentTarget.open)}>
+      <summary className="min-h-11 cursor-pointer py-3 font-semibold">{integrationCopy.quickEntry.advanced}</summary>
+      <FreeTextWorkspace sharedSource current={noteFields} finalCurrent={finalCurrent} onApply={applyWorkspace} onApplyProposal={applyProposalWorkspace} onApplyFinal={applyFinalWorkspace} onUndoWorkspace={undoWorkspace} structuredPlanActive={Boolean(therapeuticPlan)} structuredPlanTransferState={structuredPlanTransferState} onReviewStructuredPlan={reviewStructuredPlan} onGoExport={()=>setTab('export')} hasIdentifier={hasLocalIdentifierLabel}/>
+    </details>
+   </div>}
    {tab==='history'&&<section className={card}><h2 className="text-lg font-bold">{ui("História clínica")}</h2><div className="mt-4 grid gap-4">
     <label><span className="label">{ui("Motivo de consulta")}</span><textarea className="input min-h-20" value={chief} onChange={e=>{setChief(e.target.value);touch()}}/></label>
     <label><span className="label">{ui("História da doença atual")}</span><textarea className="input min-h-32" value={hpi} onChange={e=>{setHpi(e.target.value);touch()}}/></label>
@@ -1113,6 +1110,12 @@ function ClinicalNoteEditor(){
      <p className="text-xs text-muted">{ui('El documento del paciente contiene solo el texto que usted escribió en Alta; no se genera ningún contenido clínico.')}</p>{patientPlaceholders&&<p role="alert" className="text-xs font-semibold text-danger" data-testid="patient-placeholders">{ui('Hay textos entre corchetes [ ] sin completar en el documento del paciente: complételos o elimínelos para exportarlo.')}</p>}{!discharge.instructions.trim()&&<p className="text-xs text-muted" data-testid="patient-document-hint">{ui('Escriba las instrucciones en Alta para habilitar el documento del paciente.')}</p>}</div>{exportBlocked&&<p role="status" className="mt-3 text-sm font-semibold text-danger">{ui("Exportação bloqueada até cumprir privacidade, revisão médica e resolução dos MCDT pendentes.")}</p>}</section>}
  </>;
 
+ const encounterFields=<div className="mt-4 grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-2"><label><span className="label">{ui("Idade")}</span><input aria-label={ui("Idade")} className="input" inputMode="decimal" lang="en" aria-invalid={numericStop || undefined} aria-describedby="note-number-policy" value={age} onChange={e=>{setAge(e.target.value);touch()}} placeholder={ageUnit==='years'?therapyCopy.years:therapyCopy.months}/></label><label><span className="label">{therapyCopy.ageUnit}</span><select className="input" value={ageUnit} onChange={e=>{setAgeUnit(e.target.value as 'years'|'months');setAge('');touch();}}><option value="years">{therapyCopy.years}</option><option value="months">{therapyCopy.months}</option></select></label></div>
+      <label><span className="label">{ui("Sexo")}</span><select aria-label={ui("Sexo")} className="input" value={sex} onChange={e=>{setSex(e.target.value as ClinicalNotePayload['encounter']['sex']);touch()}}><option value="unknown">{ui("Não registado")}</option><option value="female">{ui("Feminino")}</option><option value="male">{ui("Masculino")}</option><option value="intersex">{ui("Intersexo")}</option></select></label>
+      <label><span className="label">{ui("Origem / transferência")}</span><input data-testid="note-origin" aria-label={ui("Origem")} className="input" value={origin} onChange={e=>{setOrigin(e.target.value);touch()}} placeholder={ui("Sem identificadores diretos")}/></label>
+ </div>;
+
  return <div ref={workspaceRoot} className="space-y-4" data-testid="clinical-note-workspace">
    <section className={card}>
     <div className="flex flex-wrap items-center gap-2">
@@ -1142,12 +1145,9 @@ function ClinicalNoteEditor(){
       <p className="mt-1 text-xs text-muted">{t('noteLanguage.help')}</p>
       <p className="mt-2 text-sm text-muted">{t('noteDraft.memoryOnly')}</p>
       <p className="mt-1 text-sm text-muted">{ui("Contenido clínico y exportaciones canónicas en el idioma de la fuente; traducción clínica integral pendiente.")}</p>
+      {tab==='text'&&encounterFields}
     </details>
-    <div className="mt-4 grid gap-3 sm:grid-cols-3">
-      <div className="grid grid-cols-2 gap-2"><label><span className="label">{ui("Idade")}</span><input aria-label={ui("Idade")} className="input" inputMode="decimal" lang="en" aria-invalid={numericStop || undefined} aria-describedby="note-number-policy" value={age} onChange={e=>{setAge(e.target.value);touch()}} placeholder={ageUnit==='years'?therapyCopy.years:therapyCopy.months}/></label><label><span className="label">{therapyCopy.ageUnit}</span><select className="input" value={ageUnit} onChange={e=>{setAgeUnit(e.target.value as 'years'|'months');setAge('');touch();}}><option value="years">{therapyCopy.years}</option><option value="months">{therapyCopy.months}</option></select></label></div>
-      <label><span className="label">{ui("Sexo")}</span><select aria-label={ui("Sexo")} className="input" value={sex} onChange={e=>{setSex(e.target.value as ClinicalNotePayload['encounter']['sex']);touch()}}><option value="unknown">{ui("Não registado")}</option><option value="female">{ui("Feminino")}</option><option value="male">{ui("Masculino")}</option><option value="intersex">{ui("Intersexo")}</option></select></label>
-      <label><span className="label">{ui("Origem / transferência")}</span><input data-testid="note-origin" aria-label={ui("Origem")} className="input" value={origin} onChange={e=>{setOrigin(e.target.value);touch()}} placeholder={ui("Sem identificadores diretos")}/></label>
-    </div>
+    {tab!=='text'&&encounterFields}
    </section>
 
    {numericStop&&<p role="alert" className="text-danger">{ui('{{label}}: introduce un número finito con punto decimal.', {label:ui('Idade')})}</p>}
