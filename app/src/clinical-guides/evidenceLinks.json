@@ -303,6 +303,58 @@
       "Hidralazina. Máximo diário habitual na página 2 e diluição com cloreto de sódio na página 3."
     ]
   ],
+  "pediatric-adrenal-crisis": [
+    [
+      "d180463e687b14",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Adrenal_crisis_and_acute_adrenal_insufficiency/",
+      "Hidrocortisona inicial IV o IM por edad en crisis suprarrenal. Priorizar el plan individual.",
+      "Hidrocortisona inicial IV ou IM por idade na crise suprarrenal. Dar prioridade ao plano individual."
+    ],
+    [
+      "9adacd7f9433c2",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Adrenal_crisis_and_acute_adrenal_insufficiency/",
+      "Hidrocortisona posterior por edad cada seis horas. No confundir con la dosis inicial.",
+      "Hidrocortisona subsequente por idade de seis em seis horas. Distinguir da dose inicial."
+    ],
+    [
+      "9543e8cf6bbabc",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Adrenal_crisis_and_acute_adrenal_insufficiency/",
+      "Choque o deshidratación moderada a grave. Bolo, reevaluación y composición del líquido para déficit restante y mantenimiento.",
+      "Choque ou desidratação moderada a grave. Bólus, reavaliação e composição da solução para o défice restante e manutenção."
+    ],
+    [
+      "37deb0254a213d",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Adrenal_crisis_and_acute_adrenal_insufficiency/",
+      "Plan individual, control de glucemia y límite de aumento de sodio en 24 horas. La cita no compara regímenes de otros centros.",
+      "Plano individual, controlo da glicemia e limite de subida do sódio em 24 horas. A referência não compara esquemas de outros centros."
+    ]
+  ],
+  "pediatric-burns": [
+    [
+      "7409558eb9b3b2",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Burns/",
+      "Enfriamiento con agua corriente, ventana temporal y prevención de hipotermia.",
+      "Arrefecimento com água corrente, intervalo temporal e prevenção de hipotermia."
+    ],
+    [
+      "96e5bd509c688c",
+      "https://www.rch.org.au/uploadedFiles/Main/Content/clinicalguide/guideline_index/burns_assessment.pdf#page=1",
+      "Fórmula inicial por peso y superficie quemada y mitad del volumen. La lámina no valida el cálculo de mantenimiento adicional.",
+      "Fórmula inicial por peso e superfície queimada e metade do volume. O esquema não valida o cálculo da manutenção adicional."
+    ],
+    [
+      "637f57c3c64cc3",
+      "https://www.rch.org.au/uploadedFiles/Main/Content/clinicalguide/guideline_index/burns_assessment.pdf#page=1",
+      "Discrepancia. El esquema RCH descuenta los líquidos previos y limita a 7 h el tiempo transcurrido usado en el cálculo. No extrapolar la fórmula del resumen al final de la octava hora.",
+      "Divergência. O esquema RCH desconta os fluidos anteriores e limita a 7 h o tempo decorrido usado no cálculo. Não extrapolar a fórmula do resumo para o final da oitava hora."
+    ],
+    [
+      "e7350b72ca78e5",
+      "https://www.rch.org.au/uploadedFiles/Main/Content/clinicalguide/guideline_index/burns_assessment.pdf#page=1",
+      "Reevaluación tras una a dos horas y objetivo pediátrico de diuresis. Ajustar con el equipo de quemados.",
+      "Reavaliação após uma a duas horas e objetivo pediátrico de diurese. Ajustar com a equipa de queimados."
+    ]
+  ],
   "pediatric-acute-asthma": [
     [
       "2dc4ac76909549",
@@ -361,6 +413,18 @@
       "NICE NG29 §1.3 · Bólus IV, reavaliação e consulta intensiva"
     ],
     [
+      "c8b56e3ed44e97",
+      "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "Choque cardiogénico. Individualizar la necesidad de líquidos. El bolo reducido es un ejemplo condicionado.",
+      "Choque cardiogénico. Individualizar a necessidade de fluidos. O bólus reduzido é um exemplo condicionado."
+    ],
+    [
+      "85c39fc7ebe6aa",
+      "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "Choque hemorrágico. Límite de cristaloides y prioridad de los hemoderivados tan pronto como estén disponibles.",
+      "Choque hemorrágico. Limite de cristaloides e prioridade dos componentes sanguíneos assim que disponíveis."
+    ],
+    [
       "e561f06ee3dae0",
       "https://www.nice.org.uk/guidance/CG84/chapter/recommendations",
       "NICE CG84 · Menores de 5 años · rehidratación oral",
@@ -379,6 +443,12 @@
       "NICE CG84 §1.3.3 · Menores de 5 anos · reposição IV sem hipernatremia"
     ],
     [
+      "0f3b103790b2ef",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Intravenous_Fluids/",
+      "Deshidratación sin un protocolo específico. Fracción del déficit que se repone en las primeras 24 horas y reevaluación.",
+      "Desidratação sem protocolo específico. Fração do défice a repor nas primeiras 24 horas e reavaliação."
+    ],
+    [
       "e7cfa45d6988e0",
       "https://www.rch.org.au/clinicalguide/guideline_index/Hypernatraemia/",
       "RCH · Límite de descenso de sodio en hipernatremia",
@@ -391,10 +461,22 @@
       "NICE NG29 · Hiponatremia aguda sintomática · NaCl a 2,7 %"
     ],
     [
+      "9bf39f5411146f",
+      "https://www.ispad.org/static/6dd62eae-c8cb-4b4a-84e1efc768505746/Ch11PediatricDiabetes.pdf#page=2",
+      "Cetoacidosis diabética. Secuencia de líquidos antes de la insulina, duración del bolo y reposición posterior. No verifica los umbrales específicos del RCH.",
+      "Cetoacidose diabética. Sequência de fluidos antes da insulina, duração do bólus e reposição posterior. Não verifica os limiares específicos do RCH."
+    ],
+    [
       "3a257ea9087886",
       "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
       "NICE NG29 §1.4 · Holliday-Segar diario",
       "NICE NG29 §1.4 · Holliday-Segar diário"
+    ],
+    [
+      "0842a8837ce867",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Intravenous_Fluids/",
+      "Método de mantenimiento y déficit. Ejemplos aritméticos recalculados. Esta fuente no confirma el tiempo del bolo ni la pauta oral.",
+      "Método de manutenção e défice. Exemplos aritméticos recalculados. Esta referência não confirma o tempo do bólus nem o esquema oral."
     ],
     [
       "32bee954b08856",

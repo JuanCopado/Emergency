@@ -47,7 +47,7 @@ for line in (root/'shared-v15.txt').read_text(encoding='utf-8-sig').splitlines()
  original=source[key]['blocks'][int(index)]
  for language,text in zip(revisions,translations):
   if text: revisions[language][original]=text
-for patch in ('corrections-v17.json','corrections-v19.json','corrections-v20.json'):
+for patch in ('corrections-v17.json','corrections-v19.json','corrections-v20.json','corrections-v21.json'):
  for guide,edits in get(root/patch).items():
   for index,corrections in edits.items():
    original=source[guide]['blocks'][int(index)]
@@ -80,6 +80,8 @@ for lang in languages:
   title=review_titles[l].get(k,title)
   if not title or not all(x.strip() for x in blocks):continue
   blocks=[revisions.get(l,{}).get(a,b) for a,b in zip(o['blocks'],blocks)]
+  # A table row containing only decimal values has no prose to translate.
+  blocks=[a if re.fullmatch(r'\|(?: *[0-9]+(?:[.,][0-9]+)? *\|)+',a) else b for a,b in zip(o['blocks'],blocks,strict=True)]
   # Only the section body of the five Spanish originals uses the Spanish pivot.
   origins=['es' if j==1 and k in native else 'en' for j,group in enumerate(raw[k]) for _ in group]
   flags=[check(a,b,lang0,l) for a,b,lang0 in zip(o['blocks'],blocks,origins,strict=True)]
