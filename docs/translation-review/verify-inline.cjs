@@ -6,7 +6,8 @@ fs.mkdirSync(out,{recursive:true})
 ;(async()=>{
  const browser=await chromium.launch({channel:'msedge'})
  try{
- for(const lang of Object.keys(require('./workbench/manifest.json'))){
+ const languages=Object.keys(require('./workbench/manifest.json'))
+ async function run(lang){
   const docs=require('./workbench/'+lang+'.json')
   const page=await browser.newPage({viewport:{width:390,height:850}})
   page.setDefaultTimeout(9000)
@@ -28,15 +29,23 @@ fs.mkdirSync(out,{recursive:true})
    return results
   },docs)
   assert.equal(checked.length,131)
-  await root.locator('select').selectOption('pediatric-burns')
+  const full=process.argv.includes('--all')
+  const folder=full?path.join(out,lang):out
+  fs.mkdirSync(folder,{recursive:true})
+  for(const key of full?Object.keys(docs).filter(k=>!process.env.QA_REPRINT||process.env.QA_REPRINT.split(',').includes(k)):['pediatric-burns']){
+  await root.locator('select').selectOption(key)
+  await page.waitForFunction(k=>location.pathname.endsWith('/'+k)&&document.querySelector('[data-testid=audit-reader] select')?.value===k,key)
   await root.locator('details').evaluate(d=>d.open=false)
   await page.emulateMedia({media:'print'})
   const visible=await root.locator('section p:visible').allTextContents()
-  assert.deepEqual(visible,docs['pediatric-burns'].blocks)
-  await page.pdf({format:'A4',path:path.join(out,lang+'.pdf')})
+  assert.deepEqual(visible,docs[key].blocks)
+  await page.pdf({format:'A4',path:path.join(folder,(full?key:lang)+'.pdf')})
+  await page.emulateMedia({media:'screen'})
+  }
   fs.writeFileSync(path.join(out,lang+'.json'),JSON.stringify(checked))
   console.log(lang,checked.length,Math.max(...checked.map(r=>r[2])))
   await page.close()
  }
+ for(let i=0;i<languages.length;i+=3)await Promise.all(languages.slice(i,i+3).map(run))
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

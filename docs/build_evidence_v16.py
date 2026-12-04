@@ -91,8 +91,8 @@ extra.update({
 'e0c55083b6605c':('https://www.medicines.org.uk/emc/files/pil.3813.pdf#page=7','Desferal · Intoxicación aguda por hierro, ritmo inicial y reducción','Desferal · Intoxicação aguda por ferro, velocidade inicial e redução')})
 from sys import argv
 version='v16'
-if any(v in argv for v in ('--v17','--v18','--v19','--v20','--v21','--v22')):
- version=next(f'v{n}' for n in range(22,16,-1) if f'--v{n}' in argv)
+if any(v in argv for v in ('--v17','--v18','--v19','--v20','--v21','--v22','--v23')):
+ version=next(f'v{n}' for n in range(23,16,-1) if f'--v{n}' in argv)
  additional=read('docs/evidence_v17.json')
  for revision in range(18,int(version[1:])+1):
   patch=read(f'docs/evidence_v{revision}.json')
@@ -123,8 +123,23 @@ assert len(out)==len({x[0] for x in out})==320 and sum(x[2]=='308' for x in out)
 assert sum(map(len,links.values()))==63+(len(additional['fields']) if version!='v16' else 0)
 with (root/f'docs/EMERGENCY_EVIDENCIA_320_{version}.csv').open('w',encoding='utf-8-sig',newline='') as f:
  w=csv.writer(f,lineterminator='\n')
- w.writerow(['id','modulo','lote','clasificacion_orientativa','ubicacion','texto_integro','fuente_general_no_equivale_a_cita','fuente_contrastada','alcance_cotejado','estado'])
+ header=['id','modulo','lote','clasificacion_orientativa','ubicacion','texto_integro','fuente_general_no_equivale_a_cita','fuente_contrastada','alcance_cotejado','estado']
+ if version=='v23':
+  from urllib.parse import urlparse
+  assert len(out)==sum(len(v) for v in links.values())==320
+  assert len(set(r[0] for r in out))==320
+  header += ['procedencia','limite_de_revision']
+  for r in out:
+   u=urlparse(r[7])
+   assert u.scheme=='https' and u.hostname and r[8] and r[8]!='Sin cotejar',r[0]
+   internal=u.hostname=='github.com'
+   limit='Cotejo limitado al alcance indicado. No implica aprobación.'
+   if 'v136-horta-tce' in r[7]:limit='Bloqueado. Falta protocolo institucional vigente, fechado y versionado.'
+   elif r[0] in {'d0b1b9e7d1ea25','0b7854c322e549','2a62e74b0c5ccb','2dc4ac76909549','637f57c3c64cc3'}:limit='Discrepancia pendiente de resolución clínica.'
+   elif internal:limit='Trazabilidad interna. Pendiente de comprobación independiente.'
+   r.extend(['Documento interno' if internal else 'Referencia externa',limit])
+ w.writerow(header)
  w.writerows(out)
-if version=='v22':(root/'app/src/clinical-guides/evidenceLinks.json').write_text(json.dumps(links,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+if version=='v23':(root/'app/src/clinical-guides/evidenceLinks.json').write_text(json.dumps(links,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 from collections import Counter
 print(len(out),Counter(x[3] for x in out),sum('#L' in x[4] for x in out))

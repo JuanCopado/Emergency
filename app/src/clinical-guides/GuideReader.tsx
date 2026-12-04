@@ -79,10 +79,10 @@ export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;
   </>;
   if(!local) return original;
   if(guide.id==='empiric-antibiotics')return <>
-    <Empiric pt={pt} id={guide.id}/><EmpiricReview pt={pt}/>
+    <Empiric pt={pt} id={guide.id}/><EvidenceScope id={guide.id} pt={pt}/><EmpiricReview pt={pt}/>
     <details className="no-print guide-source"><summary>{pt?'Fonte original em inglês para auditoria':'Fuente original en inglés para auditoría'}</summary>{original}</details>
   </>;
-  const linked=evidenceLinks[guide.id as keyof typeof evidenceLinks];
+
   const dedicated=hasFlow(guide.id,lang)||guide.id==='sedoanalgesia';
   return <>
     {energy}{priorities}
@@ -104,14 +104,35 @@ export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;
       <p>{pt?'Não usar «4 ou mais» como pauta aberta. GINA distingue a gravidade e a resposta.':'No usar «4 o más» como pauta abierta. GINA distingue la gravedad y la respuesta.'}</p>
       <a className="underline" href="https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=225" target="_blank" rel="noreferrer">GINA 2026 · p. 225 ↗</a>
     </aside>}
-    {linked&&<details className="my-3 space-y-2 rounded-lg border border-border p-3" data-testid="evidence-links">
-      <summary className="cursor-pointer font-bold">{linked.length} · {pt?'Referências por indicação · revisão clínica pendente':'Referencias por indicación · revisión clínica pendiente'}</summary>
-      {linked.map(([key,url,es,port])=><a key={key} href={url} className="block underline" target="_blank" rel="noreferrer">{pt?port:es} ↗</a>)}
-    </details>}
+    <EvidenceScope id={guide.id} pt={pt}/>
     {sodium && <SodiumReview lang={pt?'pt':'es'}/>}
     {reviewCopy?<ReviewText id={guide.id} lang={lang}/>:<details key={guide.id} className="guide-source my-4 rounded-xl border border-slate-300 p-4">
       <summary className="cursor-pointer font-semibold text-sky-900">{pt?'Abrir texto integral e avisos · incluir na impressão':'Abrir texto íntegro y advertencias · incluir en la impresión'} · {originalEs?'ES / EN':'EN'}</summary>
       {original}
     </details>}
+  </>;
+}
+
+function EvidenceScope({id,pt}:{id:string;pt:boolean}){
+  const linked=evidenceLinks[id as keyof typeof evidenceLinks];
+  if(!linked)return null;
+  const items=linked.map(([key,url,es,port])=>url&&<li className="my-2 break-inside-avoid" key={key}>
+    <a href={url} className="underline" target="_blank" rel="noreferrer">
+      {url.startsWith('https://github.com/')?'Documento interno':new URL(url).hostname} · {pt?port:es} ↗
+    </a>
+  </li>);
+  const heading=linked.length+' · '+(pt?'Referências por indicação · revisão clínica pendente':'Referencias por indicación · revisión clínica pendiente');
+  return <>
+    {id==='toxicology'&&<aside className="my-3 rounded-lg border-2 border-amber-600 p-3">
+      <strong>{pt?'Octreótido · confirmar a via':'Octreótido · confirmar la vía'}</strong>
+      <p>{pt?'A referência distingue doses subcutâneas intermitentes de bólus intravenoso seguido de perfusão. Não aplicar automaticamente o mesmo intervalo às duas vias. Confirmar com toxicologia.':'La referencia distingue dosis subcutáneas intermitentes de bolo intravenoso seguido de perfusión. No aplicar automáticamente el mismo intervalo a ambas vías. Confirmar con toxicología.'}</p>
+    </aside>}
+    {id==='traumatic-intracranial-mass-effect'&&<aside className="my-3 rounded-lg border-2 border-amber-600 p-3">
+      {pt?'Horta · a fotografia transcrita não indica versão nem data de aprovação. Confirmar o protocolo vigente antes de aplicar os critérios locais.':'Horta · la fotografía transcrita no indica versión ni fecha de aprobación. Confirmar el protocolo vigente antes de aplicar los criterios locales.'}
+    </aside>}
+    <details className="no-print my-3 rounded-lg border border-border p-3" data-testid="evidence-links">
+      <summary className="cursor-pointer font-bold">{heading}</summary><ol>{items}</ol>
+    </details>
+    <section className="hidden print:block"><h3>{heading}</h3><ol>{items}</ol></section>
   </>;
 }

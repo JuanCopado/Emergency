@@ -64,7 +64,7 @@ export function DecisionPath({id,pt}:{id:string;pt:boolean}){
    <h3 className="font-bold">{t('Evidencia y límites','Evidência e limites')}</h3>
    <p>{t('Última revisión del registro','Última revisão do registo')} · {entry.checked} · {overdue?t('Revisión vencida','Revisão em atraso'):t('Revisar antes de','Rever antes de')+' '+new Date(due).toISOString().slice(0,10)}</p>
    <p>{t('Consulta bibliográfica','Consulta bibliográfica')} · 03/12/2026 · {entry.access==='document'?t('Documento localizado','Documento localizado'):entry.access==='match'?t('Enlace localizado en búsqueda','Ligação localizada na pesquisa'):t('Verificación manual pendiente','Verificação manual pendente')}</p>
-   {entry.pending>0&&<p>{t('Enunciados de dosis sin cita directa detectada en la revisión del 30/11','Enunciados de dose sem citação direta detetada na revisão de 30/11')} · {entry.pending}</p>}
+   {entry.pending>0&&<p>{t('Auditoría del 30/11 · enunciados señalados originalmente, con referencias posteriores de alcance limitado','Auditoria de 30/11 · enunciados assinalados inicialmente, com referências posteriores de âmbito limitado')} · {entry.pending}</p>}
    {[entry.reference,entry.extra].map((url,i)=>url&&<a key={i} href={url} target="_blank" rel="noreferrer" className="block underline text-primary break-words">{i?t('Referencia complementaria','Referência complementar'):t('Fuente del registro','Fonte do registo')} · {new URL(url).hostname} ↗</a>)}
   </aside>
  </section>

@@ -61,7 +61,7 @@ export function Empiric({pt,id}:{pt:boolean;id:string}){
 export function EmpiricReview({pt}:{pt:boolean}){
  const t=(es:string,port:string)=>pt?port:es;
  return <section className="my-4 space-y-3 rounded-xl border border-border p-4">
- <p className="font-semibold">{t('El registro original mantiene una afirmación de dosis sin cita directa. Estas fichas tienen referencias propias y requieren revisión clínica local.','O registo original mantém uma afirmação de dose sem citação direta. Estas fichas têm referências próprias e exigem revisão clínica local.')}</p>
+ <p className="font-semibold">{t('El proyecto propone revisar a las 24–48 h. La referencia británica utiliza 48–72 h. Confirmar el protocolo local y revisar antes si llegan resultados.','O projeto propõe revisão às 24–48 h. A referência britânica utiliza 48–72 h. Confirmar o protocolo local e rever antes se houver resultados.')}</p>
  <h3 className="font-bold">{t('Decisiones que cambian la pauta','Decisões que alteram o esquema')}</h3>
  <ul className="list-disc space-y-2 ps-5">
  <li>{t('Posible sepsis sin choque → investigar de inmediato y, si la sospecha persiste, iniciar antibióticos dentro de las 3 h desde la primera sospecha. No usar la procalcitonina aislada para decidir el inicio.','Possível sépsis sem choque → investigar de imediato e, se persistir a suspeita, iniciar antibióticos nas primeiras 3 h desde a suspeita inicial. Não decidir o início com base apenas na procalcitonina.')}</li>
