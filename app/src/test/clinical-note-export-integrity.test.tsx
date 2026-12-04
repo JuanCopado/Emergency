@@ -36,6 +36,8 @@ describe('Synthetic note export and privacy contracts', () => {
       target: { value: 'Analítica: hemoglobina 13 g/dL\nEvolución: observacion sintetica sin incidencias documentadas' },
     });
     fireEvent.click(screen.getByTestId('integration-extract'));
+    expect(screen.getByTestId('integration-apply')).toBeDisabled();
+    for (const review of screen.getAllByTestId('live-review-item')) fireEvent.click(review);
     expect((screen.getByTestId('integration-report') as HTMLTextAreaElement).value).toContain('hemoglobina 13 g/dL');
     fireEvent.click(screen.getByTestId('integration-apply'));
     fireEvent.click(screen.getByTestId('integration-apply'));
@@ -64,6 +66,7 @@ describe('Synthetic note export and privacy contracts', () => {
     const paste = (value: string) => fireEvent.change(screen.getByTestId('free-text-original'), { target: { value } });
     paste('Analítica: Hb 13 g/dL');
     fireEvent.click(screen.getByTestId('integration-extract'));
+    fireEvent.click(screen.getByTestId('live-review-item'));
     fireEvent.click(screen.getByTestId('integration-apply'));
     expect(confirm).not.toHaveBeenCalled();
 
@@ -72,6 +75,7 @@ describe('Synthetic note export and privacy contracts', () => {
     const lab = screen.getAllByTestId('integration-item').find(row => row.querySelector('p')?.textContent === 'Hb 13 g/dL')!;
     fireEvent.click(within(lab).getByText('Editar fragmento'));
     fireEvent.click(within(lab).getByRole('button', { name: 'Quitar' }));
+    fireEvent.click(screen.getByTestId('live-review-item'));
     const apply = screen.getByTestId('integration-apply');
     expect(apply).toHaveAccessibleDescription(/1 se retirarán/);
     fireEvent.click(apply);

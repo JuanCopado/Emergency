@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import ClinicalNote from '../pages/ClinicalNote';
 import { INTEGRATION_COPY } from '../clinical-note/integrationCopy';
 import { emptyState, integrate, makeDoc, upsertDoc } from '../clinical-note/integration/engine';
@@ -10,7 +10,10 @@ const original = 'Hace 2 días tos seca. Niega dolor torácico. Antecedente asma
 const labels = INTEGRATION_COPY.es.sections;
 const findFragment = (text: string) => screen.getAllByTestId('integration-item').find(row => row.querySelector('p')?.textContent?.includes(text));
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+
+// The live document exposes each section once, as the heading above its fragments.
+const sectionOf = (row: HTMLElement | undefined) => row?.closest('ul')?.parentElement?.querySelector('h5');
 
 it('opens one quick note, integrates a dated result without copying it automatically, and preserves corrections', async () => {
   const user = userEvent.setup();
@@ -25,11 +28,11 @@ it('opens one quick note, integrates a dated result without copying it automatic
 
   const history = findFragment('Antecedente asma')!;
   const illness = findFragment('Hace 2 días tos seca')!;
-  expect(history).toHaveTextContent(labels.pmh);
-  expect(illness).toHaveTextContent(labels.hpi);
+  expect(sectionOf(history)).toHaveTextContent(labels.pmh);
+  expect(sectionOf(illness)).toHaveTextContent(labels.hpi);
   expect(illness).toHaveTextContent('Niega dolor torácico.');
-  expect(findFragment('Alergias no constan')).toHaveTextContent(labels.allergies);
-  expect(findFragment('Medicación habitual no aportada')).toHaveTextContent(labels.meds);
+  expect(sectionOf(findFragment('Alergias no constan'))).toHaveTextContent(labels.allergies);
+  expect(sectionOf(findFragment('Medicación habitual no aportada'))).toHaveTextContent(labels.meds);
   expect(screen.queryByTestId('integration-meds')).not.toBeInTheDocument();
 
   await user.click(within(history).getByText('Editar fragmento'));
@@ -39,8 +42,8 @@ it('opens one quick note, integrates a dated result without copying it automatic
   expect(originalInput).toHaveValue(original);
   fireEvent.change(originalInput, { target: { value: `${original}\nFragmento ambiguo.` } });
   expect(screen.getByTestId('integration-apply')).toBeDisabled();
-  await waitFor(() => expect(findFragment('Fragmento ambiguo')).toHaveTextContent(labels.unassigned));
-  expect(findFragment('Antecedente de asma, corregido.')).toHaveTextContent(labels.pmh);
+  await waitFor(() => expect(sectionOf(findFragment('Fragmento ambiguo'))).toHaveTextContent(labels.unassigned));
+  expect(sectionOf(findFragment('Antecedente de asma, corregido.'))).toHaveTextContent(labels.pmh);
 
   await user.upload(screen.getByTestId('integration-files'), new File(
     ['Fecha de toma de muestra: 2026-12-03 08:15\nAnalítica: Hb 13 g/dL'],
@@ -55,6 +58,9 @@ it('opens one quick note, integrates a dated result without copying it automatic
   await user.click(screen.getByTestId('note-tab-history'));
   expect(screen.getByLabelText(/^Antecedentes/)).toHaveValue('');
   await user.click(screen.getByTestId('note-tab-text'));
+  expect(screen.getByTestId('integration-apply')).toBeDisabled();
+  vi.spyOn(window, 'confirm').mockReturnValueOnce(true);
+  await user.click(screen.getByTestId('live-review-routine'));
   await user.click(screen.getByTestId('integration-apply'));
   await user.click(screen.getByTestId('integration-apply'));
   await user.click(screen.getByTestId('note-tab-history'));
