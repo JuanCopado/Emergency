@@ -115,3 +115,27 @@ it('shows a localized unavailable state with working alternatives when the catal
   expect(screen.getAllByRole('alert')).toHaveLength(1);
   expect(screen.getByRole('alert')).toHaveTextContent('Local API session is not configured.');
 });
+
+it.each(['es','pt'])('starts with the clinical problem and clears the previous phase in %s',async lang=>{
+ const options=['initial','mixed'].map(id=>({...catalog.regimens[0],id,label:id,group:'insulin',fields:[
+   {key:'weight_kg',kind:'number',label:'kg'},
+   {key:'potassium_mmol_l',kind:'number',label:'K+'},
+   {key:'allergy_contraindication_present',kind:'boolean',label:'Alergia'}
+ ]}));
+ const api=vi.spyOn(globalThis,'fetch').mockResolvedValue(response({...catalog,regimens:options}));
+ const {container}=await renderAt('/acute-medications',[{path:'/acute-medications',element:<AcuteMedications/>}],lang);
+ await screen.findByTestId('acute-path');
+ expect(screen.queryByTestId('acute-form')).toBeNull();
+ fireEvent.click(container.querySelector('[data-group="insulin"]')!);
+ expect(container.querySelectorAll('[data-regimen]')).toHaveLength(2);
+ fireEvent.click(container.querySelector('[data-regimen="initial"]')!);
+ expect(container.querySelectorAll('[data-field]')).toHaveLength(3);
+ fireEvent.change(screen.getByLabelText('kg'),{target:{value:'70'}});
+ fireEvent.click(screen.getByRole('button',{name:/primer dato|primeiro dado/i}));
+ expect(document.activeElement).toBe(screen.getByLabelText('K+'));
+ fireEvent.click(screen.getByRole('button',{name:/Cambiar pauta|Mudar esquema/i}));
+ fireEvent.click(container.querySelector('[data-regimen="mixed"]')!);
+ expect(screen.getByLabelText('kg')).toHaveValue('');
+ expect(screen.getByLabelText('Alergia')).toHaveValue('');
+ expect(api).toHaveBeenCalledTimes(1);
+});

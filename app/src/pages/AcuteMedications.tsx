@@ -119,6 +119,26 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
     finally {if (current === revision.current) setBusy(false);}
   }
   const groups = [...new Map(catalog?.regimens.map(r => [r.group,acuteLabel(r.group_label)]) || []).entries()];
+  const pt=i18n.resolvedLanguage==='pt';
+  const tr=(es:string,portuguese:string)=>pt?portuguese:es;
+  const problems:Record<string,string>={
+    amiodarone:tr('Arritmias y parada · amiodarona','Arritmias e paragem · amiodarona'),
+    insulin:tr('Crisis hiperglucémicas · insulina','Crises hiperglicémicas · insulina'),
+    sodium:tr('Hiponatremia · salino al 3 %','Hiponatremia · soro a 3 %'),
+    status:tr('Estado epiléptico','Estado de mal epilético'),
+    anaphylaxis:tr('Anafilaxia · adrenalina','Anafilaxia · adrenalina'),
+    reversal:tr('Hemorragia y reversión de antitrombóticos','Hemorragia e reversão de antitrombóticos')
+  };
+  const guided=import.meta.env.DEV&&(pt||i18n.resolvedLanguage==='es')&&groups.length>0&&groups.every(([key])=>!!problems[key]);
+  const chooseGroup=(key:string)=>{clear();setGroup(key);setId('');setValues({});setWeightFromEpisode(false)};
+  const chooseRegimen=(key:string)=>{clear();setId(key);setValues({});setWeightFromEpisode(false)};
+  const options=catalog?.regimens.filter(r=>r.group===group)??[];
+  const visible=regimen?.fields.filter(f=>fieldActive(f,values))??[];
+  const pending=visible.filter(f=>!values[f.key]?.trim());
+  const sections=guided?[
+    {name:tr('Datos del caso','Dados do caso'),fields:visible.filter(f=>f.kind==='number'||['population','route'].includes(f.key))},
+    {name:tr('Comprobaciones de seguridad','Verificações de segurança'),fields:visible.filter(f=>f.kind!=='number'&&!['population','route'].includes(f.key))}
+  ]:[{name:'',fields:visible}];
   const reportContent = outcome?.report?.sections.map(([heading,paragraphs],i) => <section key={i}><h3 className="font-bold mt-4">{heading}</h3>{paragraphs.map((text,j) => {
     const isDoseUnit = text.startsWith('dose_unit:') && paragraphs[j - 1]?.startsWith('dose:');
     if (isDoseUnit) return null;
@@ -129,17 +149,50 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
       : <p className="whitespace-pre-wrap break-words" key={j}>{text}</p>;
   })}</section>);
   return <div className="space-y-5">
-    <header>{!embedded && <h1 className="text-2xl font-bold">{ui("Farmacología aguda")}</h1>}<p>{ui("CLINICALLY_PENDING · Cálculos y apoyo de decisión según la guía aplicable y los datos del caso. Selecciona una indicación y una opción; las alternativas no se administran juntas por defecto.")}</p></header>
-    <p id="acute-number-policy" className="text-sm text-muted">{ui("Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.")}</p>
-    <p className="text-sm text-muted">{ui("Contenido clínico y exportaciones canónicas en el idioma de la fuente; traducción clínica integral pendiente.")}</p>
+    <header>{!embedded && <h1 className="text-2xl font-bold">{ui("Farmacología aguda")}</h1>}<p>{guided?tr('Simulación pendiente de validación médica. Elige una sola pauta. Las alternativas no se combinan por defecto.','Simulação a aguardar validação médica. Escolha um esquema. As alternativas não se combinam por defeito.'):ui("CLINICALLY_PENDING · Cálculos y apoyo de decisión según la guía aplicable y los datos del caso. Selecciona una indicación y una opción; las alternativas no se administran juntas por defecto.")}</p></header>
+    {(!guided||regimen)&&<p id="acute-number-policy" className="text-sm text-muted">{ui("Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.")}</p>}
+    {(!guided||regimen)&&<p className="text-sm text-muted">{ui("Contenido clínico y exportaciones canónicas en el idioma de la fuente; traducción clínica integral pendiente.")}</p>}
+    {guided?<section className="space-y-3 rounded-xl border border-border p-3" data-testid="acute-path">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="font-bold">{group?'1 · '+problems[group]:tr('1 · ¿Qué estás tratando?','1 · O que está a tratar?')}</h2>
+        {group&&<button type="button" className="btn-ghost" onClick={()=>chooseGroup('')}>{tr('Cambiar problema','Mudar problema')}</button>}
+      </div>
+      {!group&&<div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{groups.map(([key])=>
+        <button key={key} type="button" data-group={key} className="rounded-xl border border-border bg-surface-2 p-3 text-start font-semibold hover:border-primary" onClick={()=>chooseGroup(key)}>{problems[key]} →</button>)}</div>}
+      {group&&<>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-semibold">{regimen?'2 · '+acuteLabel(regimen.label):group==='insulin'?tr('2 · ¿Qué diagnóstico y fase has confirmado?','2 · Que diagnóstico e fase confirmou?'):tr('2 · Elige la indicación y el tratamiento','2 · Escolha a indicação e o tratamento')}</h3>
+          {id&&<button type="button" className="btn-ghost" onClick={()=>chooseRegimen('')}>{tr('Cambiar pauta','Mudar esquema')}</button>}
+        </div>
+        {!regimen&&<div className="grid gap-2 sm:grid-cols-2">{options.map(r=>
+          <button key={r.id} type="button" data-regimen={r.id} className="rounded-lg border border-border p-3 text-start hover:border-primary" onClick={()=>chooseRegimen(r.id)}>
+            <strong>{acuteLabel(r.label)}</strong><span className="block text-sm">{acuteLabel(r.drug)} · {r.route&&acuteLabel(r.route)}</span>
+          </button>)}</div>}
+      </>}
+      {(!group||group==='insulin')&&<Link className="inline-block text-sm underline" to="/insulin-uci">{tr('Insulina en UCI · simulador independiente','Insulina em cuidados intensivos · simulador separado')}</Link>}
+    </section>:<>
     <Link className="btn-ghost" to="/insulin-uci">{ui("Insulinoterapia UCI · laboratorio de simulación")}</Link>
     <label className="block">{ui("Grupo farmacológico")}<select className="input" data-testid="acute-group" aria-label={ui("Grupo farmacológico")} value={group} onChange={e => {clear(); setGroup(e.target.value); setId(''); setValues({});}}><option value="">{ui("Selecciona grupo")}</option>{groups.map(([key,label]) => <option value={key} key={key}>{label}</option>)}</select></label>
     {group && <label className="block">{ui("Indicación y opción")}<select className="input" data-testid="acute-regimen" aria-label={ui("Indicación y opción")} value={id} onChange={e => {clear(); setId(e.target.value); setValues({});}}><option value="">{ui("Selecciona indicación y opción")}</option>{catalog?.regimens.filter(r => r.group === group).map(r => <option key={r.id} value={r.id}>{acuteLabel(r.label)} — {acuteLabel(r.drug)}</option>)}</select></label>}
+    </>}
     {regimen && <>
       <CountryReferences key={regimen.id} drug={regimen.drug} />
       <section className="card p-4" aria-label={ui("Fuente y precauciones")}><h2 className="font-bold">{[regimen.drug, regimen.route, regimen.dose_unit].map(v=>v&&acuteLabel(v)).filter(Boolean).join(' · ')}</h2><ul>{regimen.limitations.map(t => <li key={t}>{acuteLabel(t)}</li>)}</ul><details><summary>{ui("Fuente canónica completa y advertencias")}</summary><p className="whitespace-pre-wrap">{regimen.source.preamble}</p><p className="whitespace-pre-wrap">{regimen.source.body}</p>{regimen.source.contract_review && <><h3 className="font-bold mt-4">{ui("Revisión de esta pauta y alcance de la aceptación")}</h3><p className="whitespace-pre-wrap">{regimen.source.contract_review.body}</p></>}</details></section>
       <form onSubmit={calculate} className="card p-4 space-y-3" data-testid="acute-form" aria-label={ui("Datos farmacológicos")}>
-        {regimen.fields.filter(f => fieldActive(f, values)).map(f => <label className="block" key={f.key}>{acuteLabel(f.label)}{f.kind === 'number' ? <input className="input" aria-label={acuteLabel(f.label)} data-field={f.key} inputMode="decimal" lang="en" aria-describedby="acute-number-policy" value={values[f.key] || ''} onChange={e => {clear(); if (f.key === 'weight_kg') setWeightFromEpisode(false); setValues(v => ({...v,[f.key]:e.target.value}));}} /> : <select className="input" aria-label={acuteLabel(f.label)} data-field={f.key} value={values[f.key] || ''} onChange={e => {clear(); setValues(v => ({...v,[f.key]:e.target.value}));}}><option value="">{ui("Sin documentar")}</option>{(f.kind === 'boolean' ? ['yes','no'] : f.options || []).map(v => <option key={v} value={v}>{v === 'yes' ? ui("Sí") : v === 'no' ? ui("No") : acuteLabel(f.option_labels?.[v] || v)}</option>)}</select>}</label>)}
+        {guided&&<div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-bold">{tr('3 · Completa y verifica','3 · Preencher e verificar')}</h2>
+          <span className="text-sm" role="status">{visible.length-pending.length} / {visible.length} {tr('campos documentados','campos documentados')}</span>
+        </div>}
+        {sections.filter(section=>section.fields.length).map(section=><fieldset className="min-w-0" key={section.name}>
+          {guided&&<legend className="mb-2 font-semibold">{section.name}</legend>}
+          <div className={guided?'grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-3':'space-y-3'}>
+        {section.fields.map(f => <label className="block min-w-0 text-sm" key={f.key}>{acuteLabel(f.label)}{f.kind === 'number' ? <input className="input" aria-label={acuteLabel(f.label)} data-field={f.key} inputMode="decimal" lang="en" aria-describedby="acute-number-policy" value={values[f.key] || ''} onChange={e => {clear(); if (f.key === 'weight_kg') setWeightFromEpisode(false); setValues(v => ({...v,[f.key]:e.target.value}));}} /> : <select className="input" aria-label={acuteLabel(f.label)} data-field={f.key} value={values[f.key] || ''} onChange={e => {clear(); setValues(v => ({...v,[f.key]:e.target.value}));}}><option value="">{ui("Sin documentar")}</option>{(f.kind === 'boolean' ? ['yes','no'] : f.options || []).map(v => <option key={v} value={v}>{v === 'yes' ? ui("Sí") : v === 'no' ? ui("No") : acuteLabel(f.option_labels?.[v] || v)}</option>)}</select>}</label>)}
+          </div>
+        </fieldset>)}
+        {guided&&pending[0]&&<button type="button" className="text-start text-sm underline" onClick={e=>{
+          const control=Array.from(e.currentTarget.form?.querySelectorAll<HTMLElement>('[data-field]')??[]).find(x=>x.dataset.field===pending[0]?.key);
+          control?.focus();
+        }}>{tr('Ir al primer dato pendiente','Ir para o primeiro dado em falta')} · {acuteLabel(pending[0].label)}</button>}
         {weightFromEpisode && values.weight_kg === episodeWeight && <p className="text-sm text-muted" role="note" data-testid="episode-prefill-note">{ui("Peso tomado del episodio actual; compruébelo con este paciente.")}</p>}
         <button type="submit" className="btn-primary" disabled={busy}>{ui("Comprobar y calcular")}</button>
       </form>
