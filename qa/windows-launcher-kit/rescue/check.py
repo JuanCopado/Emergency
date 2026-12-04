@@ -57,7 +57,8 @@ with tempfile.TemporaryDirectory(prefix='QA rescate HISTTON ') as tmp:
         folder_line=next(line for line in res.stdout.splitlines() if line.startswith('Carpeta extraida: '))
         folder=Path(folder_line.split(': ',1)[1].strip())
         assert folder.is_dir() and folder.parent.resolve()==work.resolve()
-        assert 'ZIP verificado: '+str(genuine) in res.stdout
+        located=next(line.split(': ',1)[1] for line in res.stdout.splitlines() if line.startswith('ZIP verificado: '))
+        assert Path(located).samefile(genuine), (located,genuine)
         files={f.relative_to(folder).as_posix():f for f in folder.rglob('*') if f.is_file()}
         assert {n:sha(f.read_bytes()) for n,f in files.items()}==expected
         assert (folder/'REVISION.txt').read_text().strip()==rev
