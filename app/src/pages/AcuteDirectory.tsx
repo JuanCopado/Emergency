@@ -1,3 +1,5 @@
+import {useSearchParams} from 'react-router-dom';
+import {infectionTerms} from '../clinical-guides/Empiric';
 import {useState} from 'react';
 import titles from '../clinical-guides/titles.json';
 import {GuideReader} from '../clinical-guides/GuideReader';
@@ -14,12 +16,15 @@ const related:Partial<Record<Id,Id[]>>={
  'acute-coronary-syndrome':['cardiogenic-shock','adult-arrhythmias','adult-cardiac-arrest'],
  'acute-ischemic-stroke':['iv-antihypertensive-selection','spontaneous-intracerebral-hemorrhage']
 };
-const shortcuts:Id[]=['sepsis-shock','trauma-major-hemorrhage','acute-coronary-syndrome','acute-ischemic-stroke','acute-respiratory-failure','acute-abdomen','pediatric-sepsis','pediatric-major-trauma','acute-severe-asthma','toxicology','upper-gi-bleeding','obstetric-emergencies'];
-const aliases:Partial<Record<Id,string>>={'trauma-major-hemorrhage':'politraumatismo politraumatizado accidente acidente','pediatric-major-trauma':'politraumatismo infantil','acute-respiratory-failure':'disnea dispneia','acute-coronary-syndrome':'dolor toracico dor toracica infarto enfarte','status-epilepticus':'convulsiones convulsoes','acute-abdomen':'dolor abdominal dor abdominal','acute-ischemic-stroke':'ictus avc'};
+const shortcuts:Id[]=['empiric-antibiotics','sepsis-shock','trauma-major-hemorrhage','acute-coronary-syndrome','acute-ischemic-stroke','acute-respiratory-failure','acute-abdomen','pediatric-sepsis','pediatric-major-trauma','acute-severe-asthma','toxicology','upper-gi-bleeding','obstetric-emergencies'];
+const aliases:Partial<Record<Id,string>>={'empiric-antibiotics':infectionTerms,'trauma-major-hemorrhage':'politraumatismo politraumatizado accidente acidente','pediatric-major-trauma':'politraumatismo infantil','acute-respiratory-failure':'disnea dispneia','acute-coronary-syndrome':'dolor toracico dor toracica infarto enfarte','status-epilepticus':'convulsiones convulsoes','acute-abdomen':'dolor abdominal dor abdominal','acute-ischemic-stroke':'ictus avc'};
 const fold=(s:string)=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 export default function AcuteDirectory({pt,rows,select,renderCase}:{renderCase:(id:string)=>React.ReactNode;pt:boolean;rows:{module?:string|undefined;id:string;title:string}[];select:(id:string)=>void}){
+ const [params]=useSearchParams();
+ const key=params.get('guide');
+ const initial=key&&Object.hasOwn(titles,key)?key as Id:undefined;
  const [caseId,setCase]=useState("");
- const [query,setQuery]=useState(''),[root,pick]=useState<Id>(),[tab,open]=useState<Id|'pump'>(),[all,expand]=useState(false);
+ const [query,setQuery]=useState(''),[root,pick]=useState<Id|undefined>(initial),[tab,open]=useState<Id|'pump'|undefined>(initial),[all,expand]=useState(false);
  const t=(a:string,b:string)=>pt?b:a,title=(id:Id)=>titles[id][pt?1:0];
  const ids=Object.keys(titles) as Id[],q=fold(query.trim()),match=(s:string)=>q.split(/\s+/).every(w=>fold(s).includes(w));
  const found=q?ids.filter(id=>match(titles[id].join(' ')+' '+(aliases[id]??''))):all?ids:shortcuts;

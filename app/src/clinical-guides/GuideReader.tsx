@@ -1,3 +1,4 @@
+import {Empiric,EmpiricReview} from './Empiric';
 import {guideReview,ReviewText} from './ReviewText';
 import {urgent,UrgentFlow} from './UrgentFlow';
 import {SodiumReview} from './SodiumReview';
@@ -56,7 +57,7 @@ export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;
       </div>}
       {guide.id==='pediatric-cardiac-arrest' && <div className="flow-node hot">
         <h3>Enfant · fibrillation ventriculaire ou tachycardie ventriculaire sans pouls</h3>
-        <p>Premier choc · <strong>4 J/kg</strong>. Respecter la limite adulte du défibrillateur. Vérifier le protocole pédiatrique local pour les chocs ultérieurs.</p>
+        <p>ERC/RCUK 2025 · Premier choc · <strong>4 J/kg</strong>. Respecter la limite adulte du défibrillateur. Vérifier le protocole pédiatrique local pour les chocs ultérieurs.</p>
         <a className="underline" href="https://www.resus.org.uk/sites/default/files/2026-02/RCUK%20Paediatric%20emergency%20algorithms%20and%20resources%20Feb%2026%20V6.pdf#page=6">Réanimation pédiatrique · RCUK, page 6 (anglais)</a>
       </div>}
     </section>}
@@ -65,9 +66,14 @@ export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;
     <details className="guide-source no-print"><summary>Consulter la source originale ({originalEs?'espagnol et anglais':'anglais'})</summary>{original}</details></>}
   </>;
   if(!local) return original;
+  if(guide.id==='empiric-antibiotics')return <>
+    <Empiric pt={pt} id={guide.id}/><EmpiricReview pt={pt}/>
+    <details className="no-print guide-source"><summary>{pt?'Fonte original em inglês para auditoria':'Fuente original en inglés para auditoría'}</summary>{original}</details>
+  </>;
   const dedicated=hasFlow(guide.id,lang)||guide.id==='sedoanalgesia';
   return <>
     {energy}
+    <Empiric key={guide.id} id={guide.id} pt={pt}/>
     {urgent(guide.id)?<UrgentFlow id={guide.id} lang={lang}/>:guide.id==='sedoanalgesia'?<Sedation lang={lang}/>:dedicated?<ClinicalFlow id={guide.id} lang={lang}/>:import.meta.env.DEV?<DecisionPath id={guide.id} pt={pt}/>:
       <section className="clinical-flow" data-testid="guide-overview">
         <h2>{pt?'Questões para a revisão':'Claves para la revisión'}</h2>

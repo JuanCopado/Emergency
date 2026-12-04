@@ -1,3 +1,4 @@
+import {infectionTerms} from '../clinical-guides/Empiric';
 import {guideReview} from '../clinical-guides/ReviewText';
 import frenchTitles from '../clinical-guides/titles.fr.json';
 import frenchControls from '../clinical-guides/guideControls.fr.json';
@@ -61,7 +62,7 @@ export default function ClinicalGuides() {
     const q = query.trim().toLowerCase();
     return canonicalGuides.filter((guide) => {
       const matchesFormat = formatFilter === 'all' || guide.format === formatFilter;
-      const matchesQuery = !q || [guide.id, nameOf(guide,lang), guide.title, guide.bundle, guide.body].some((value) => value.toLowerCase().includes(q));
+      const matchesQuery = !q || [guide.id, guide.id==='empiric-antibiotics'?infectionTerms:'', nameOf(guide,lang), guide.title, guide.bundle, guide.body].some((value) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q.normalize('NFD').replace(/[\u0300-\u036f]/g,'')));
       return matchesFormat && matchesQuery;
     });
   }, [query, formatFilter, lang]);
@@ -208,6 +209,10 @@ export default function ClinicalGuides() {
           </div>
         </header>}
 
+        {import.meta.env.DEV&&canonicalGuide&&['es','pt'].includes(lang)&&id!=='asystole-pea'&&<nav className="no-print flex flex-wrap gap-2 py-2" data-testid="guide-actions">
+          <Link className="btn-ghost" to={'/acute-medications?guide='+canonicalGuide.id}>{lang==='pt'?'Abrir em farmacologia aguda':'Abrir en farmacología aguda'}</Link>
+          {['sepsis-shock','soft-tissue-infections','cns-infection','acute-abdomen','emergency-infectious-diseases'].includes(canonicalGuide.id)&&<Link className="btn-ghost" to="/guides/empiric-antibiotics">{lang==='pt'?'Antibióticos por foco':'Antibióticos por foco'}</Link>}
+        </nav>}
         {quickGuide && !diagram ? (
           <>
             <section className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

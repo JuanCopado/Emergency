@@ -1,3 +1,4 @@
+import {infectionTerms} from '../clinical-guides/Empiric';
 import titles from '../clinical-guides/titles.json';
 import {useEffect,useState} from 'react';
 import {Link} from 'react-router-dom';
@@ -8,7 +9,7 @@ import {fetchAcuteCatalog,type AcuteRegimenRef} from '../lib/fastAcute';
 import SingleDose,{singleDoseDrugs} from './SingleDose';
 
 const fold=(v:string)=>v.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
-const aliases:Record<string,string>={
+const aliases:Record<string,string>={'empiric-antibiotics':infectionTerms,
  ketamine:'ketamina cetamina ketalar ketolar ketamine',fentanyl:'fentanilo fentanil fentanyl',morphine:'morfina morphine',midazolam:'midazolam dormicum',
  norepinephrine:'noradrenalina norepinefrina',epinephrine:'adrenalina epinefrina',
  'acute-coronary-syndrome':'dolor toracico dor toracica infarto enfarte iam scacest stemi',

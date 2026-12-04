@@ -198,7 +198,7 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
       <section className="card p-4" aria-label={ui("Fuente y precauciones")}><h2 className="font-bold">{[regimen.drug, regimen.route, regimen.dose_unit].map(v=>v&&acuteLabel(v)).filter(Boolean).join(' · ')}</h2><ul>{regimen.limitations.filter(t=>!guided||regimen.id==="status-fosphenytoin"||!t.startsWith("PE significa")).map(t => <li key={t}>{acuteLabel(t)}</li>)}</ul><details><summary>{ui("Fuente canónica completa y advertencias")}</summary><p className="whitespace-pre-wrap">{regimen.source.preamble}</p><p className="whitespace-pre-wrap">{regimen.source.body}</p>{regimen.source.contract_review && <><h3 className="font-bold mt-4">{ui("Revisión de esta pauta y alcance de la aceptación")}</h3><p className="whitespace-pre-wrap">{regimen.source.contract_review.body}</p></>}</details></section>
       <details key={regimen.id} open={!guided||embedded||undefined}>
       <summary hidden={!guided||embedded} className="cursor-pointer font-semibold p-3">{tr('Comprobar caso individual y calcular','Verificar caso individual e calcular')}</summary>
-      <form onSubmit={calculate} className="card p-4 space-y-3" data-testid="acute-form" aria-label={ui("Datos farmacológicos")}>
+      <form onSubmit={calculate} className="card p-4 space-y-3" data-testid="acute-form" data-selected-regimen={regimen.id} aria-label={ui("Datos farmacológicos")}>
         {guided&&<div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-bold">{tr('3 · Completa y verifica','3 · Preencher e verificar')}</h2>
           <span className="text-sm" role="status">{visible.length-pending.length} / {visible.length} {tr('campos documentados','campos documentados')}</span>

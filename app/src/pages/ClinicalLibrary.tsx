@@ -1,3 +1,4 @@
+import {infectionTerms} from '../clinical-guides/Empiric';
 import {guideReview} from '../clinical-guides/ReviewText';
 import {levelLabel} from '../clinical-guides/levelLabel';
 import { EvidenceStatusPill as StatusPill } from '../components/EvidenceStatusPill';
@@ -47,7 +48,7 @@ export default function ClinicalLibrary() {
   const filtered = useMemo(() => {
     const q = fold(query.trim()).replace('abdomen','abdom');
     return canonicalGuides.filter((item) =>
-      (!children || pediatric(item.id)) && (!bundle || item.bundle===bundle) && (!q || [name(item), topics(item), item.id, item.title, item.bundle, item.body].some((value) => fold(value).includes(q))),
+      (!children || pediatric(item.id)) && (!bundle || item.bundle===bundle) && (!q || [name(item), item.id==='empiric-antibiotics'?infectionTerms:'', topics(item), item.id, item.title, item.bundle, item.body].some((value) => fold(value).includes(q))),
     );
   }, [query,bundle,idx,children,fr,lang]);
 
