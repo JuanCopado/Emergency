@@ -79,7 +79,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
   useEffect(()=>{if(result)resultRef.current?.focus();},[result]);
   function edit(key:string,value:string) {
     serial.current++;
-    setValues(v=>dropIncompatible(score?.fields??[],{...v,[key]:value}));
+    setValues(v=>dropIncompatible(score?.fields??[],{...v,[key]:value},v));
     setResult(undefined);setError('');setBusy(false);
   }
   async function calculate(event:FormEvent) {

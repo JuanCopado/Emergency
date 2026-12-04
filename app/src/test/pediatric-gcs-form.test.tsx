@@ -6,6 +6,7 @@ import FastScoreAnswer from '../pages/FastScoreAnswer';
 import { scoreInputs, type ScoreField } from '../lib/clinicalScoresApi';
 import { dropIncompatible, eligibleOptions, visibleScoreOptions } from '../pages/score-choice-presentation';
 import { renderAt } from './render';
+import { candidates, type Field } from '../lib/score-document';
 
 // Synthetic, no patient data. Fields come from the real review catalogue so UI and API share one source.
 const fields = (reviewFields as Record<string, unknown>)['pediatric-gcs'] as ScoreField[];
@@ -77,10 +78,56 @@ describe('Pediatric GCS option helpers', () => {
   });
 });
 
+describe('Pediatric GCS source fidelity across age bands', () => {
+  const younger = 'Respuesta motora: 6 · Movimiento espontáneo u obedece órdenes verbales';
+  const older = 'Respuesta motora: 6 · Obedece órdenes verbales';
+  it('clears only age-dependent selections whose label changes, including shared canonical IDs', () => {
+    for (const motor of ['obeys_or_normal_spontaneous', 'localizes_pain', 'withdraws_pain']) {
+      const before = { age_years: '3', eye: json('spontaneous'), verbal: json('none'), motor: json(motor) };
+      expect(dropIncompatible(fields, { ...before, age_years: '5' }, before)).toEqual({ age_years: '5', eye: before.eye, verbal: before.verbal });
+      expect(dropIncompatible(fields, { ...before, age_years: '3.5' }, before).motor).toBe(before.motor);
+      expect(dropIncompatible(fields, { ...before, age_years: '' }, before).motor).toBeUndefined();
+    }
+    const before = { age_years: '3', motor: json('nt') };
+    expect(dropIncompatible(fields, { ...before, age_years: '5' }, before).motor).toBe(before.motor);
+  });
+  it('imports matching literal and age together; retains ambiguity instead of transferring an incompatible choice', () => {
+    const f = fields as Field[];
+    expect(candidates(f, ['Edad (años): 5', younger]).motor).toBeUndefined();
+    expect(candidates(f, ['Edad (años): 3', older]).motor).toBeUndefined();
+    expect(candidates(f, ['Edad (años): 5', older]).motor).toEqual([{ value: json('obeys_or_normal_spontaneous'), source: older }]);
+    expect(candidates(f, ['Edad (años): 3,99', younger]).motor).toEqual([{ value: json('obeys_or_normal_spontaneous'), source: younger }]);
+    expect(candidates(f, ['Edad (años): 3', 'Edad (años): 5', younger]).motor).toBeUndefined();
+    expect(candidates(f, ['Edad (años): 5', older, younger]).motor).toBeUndefined();
+    expect(candidates(f, ['Edad (años): 18', 'Edad (años): 5', older]).motor).toBeUndefined();
+    expect(candidates(f, [younger]).motor).toBeUndefined();
+    expect(candidates(f, ['Edad (años): 18', older]).age_years).toBeUndefined();
+    expect(candidates(f, ['Edad (años): 5', older, 'Respuesta motora: 5 · Localiza el estímulo']).motor).toHaveLength(2);
+  });
+});
+
 const select = (container: HTMLElement, key: string) => container.querySelector<HTMLSelectElement>(`[data-field="${key}"]`)!;
 const optionTexts = (el: HTMLSelectElement) => Array.from(el.options).map(o => o.textContent);
 
 describe('/scores Pediatric GCS journey', () => {
+  it('requires a new manual response for mismatched document age and preserves both source literals', async () => {
+    const fetcher = stubFetch();
+    const { container } = await renderAt('/scores?score=pediatric-gcs&mode=document', [{ path: '/scores', element: <ClinicalScores /> }], 'es');
+    await waitFor(() => expect(select(container, 'age_years')).not.toBeNull());
+    const source = ['Edad (años): 5', 'Apertura ocular: 4 · Espontánea', 'Respuesta verbal: 5 · Orientado y conversa', 'Respuesta motora: 6 · Movimiento espontáneo u obedece órdenes verbales', 'Respuesta motora: 6 · Obedece órdenes verbales'].join('\n');
+    fireEvent.change(container.querySelector('textarea')!, { target: { value: source } });
+    expect(select(container, 'age_years').value).toBe('5');
+    expect(select(container, 'motor').value).toBe('');
+    expect(container.querySelector('pre')?.textContent).toBe(source);
+    fireEvent.click(screen.getByRole('button', { name: 'Calcular' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(/Respuesta motora/);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    fireEvent.change(select(container, 'motor'), { target: { value: json('obeys_or_normal_spontaneous') } });
+    fireEvent.click(screen.getByRole('button', { name: 'Calcular' }));
+    await waitFor(() => expect(posted).toEqual([{ age_years: 5, eye: 'spontaneous', verbal: 'oriented', motor: 'obeys_or_normal_spontaneous' }]));
+    expect(container.querySelector('pre')?.textContent).toBe(source);
+  });
+
   it('shows options for the age typed, clears only incompatible choices and refuses 18', async () => {
     const fetcher = stubFetch();
     const { container } = await renderAt('/scores?score=pediatric-gcs', [{ path: '/scores', element: <ClinicalScores /> }], 'es');
@@ -105,7 +152,7 @@ describe('/scores Pediatric GCS journey', () => {
     fireEvent.change(select(container, 'verbal'), { target: { value: json('oriented') } });
     fireEvent.change(select(container, 'motor'), { target: { value: json('obeys_or_normal_spontaneous') } });
     fireEvent.change(age, { target: { value: '3,99' } });
-    expect(select(container, 'motor').value).toBe(json('obeys_or_normal_spontaneous'));
+    expect(select(container, 'motor').value).toBe('');
     expect(select(container, 'verbal').value).toBe('');
 
     fireEvent.change(age, { target: { value: '18' } });
@@ -115,6 +162,7 @@ describe('/scores Pediatric GCS journey', () => {
 
     fireEvent.change(age, { target: { value: '17,99' } });
     fireEvent.change(select(container, 'verbal'), { target: { value: json('oriented') } });
+    fireEvent.change(select(container, 'motor'), { target: { value: json('obeys_or_normal_spontaneous') } });
     fireEvent.click(screen.getByRole('button', { name: 'Calcular' }));
     await waitFor(() => expect(posted).toHaveLength(1));
     expect(posted).toEqual([{ age_years: 17.99, eye: 'spontaneous', verbal: 'oriented', motor: 'obeys_or_normal_spontaneous' }]);
@@ -150,7 +198,7 @@ describe('FAST Pediatric GCS journey', () => {
 
     fireEvent.change(age, { target: { value: '3' } });
     expect(f('verbal').value).toBe('');
-    expect(f('motor').value).toBe(json('obeys_or_normal_spontaneous'));
+    expect(f('motor').value).toBe('');
     expect(f('eye').value).toBe(json('spontaneous'));
     expect(optionTexts(f('motor'))).toContain('5 · Retira al tacto');
     expect(optionTexts(f('motor'))).toContain('6 · Movimiento espontáneo u obedece órdenes verbales');

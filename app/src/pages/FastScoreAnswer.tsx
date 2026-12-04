@@ -89,7 +89,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
   };
   const edit = (key: string, value: string) => {
     forgetCalculation(source, scoreId);
-    setValues(current => dropIncompatible(score.fields, { ...current, [key]: value }));
+    setValues(current => dropIncompatible(score.fields, { ...current, [key]: value }, current));
     setFromText(current => { const next = new Set(current); next.delete(key); return next; });
   };
   const blocked = new Set(extraction.ambiguities.map(a => a.field));
@@ -114,7 +114,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
         {score.fields.map(field => {
           const id = `${prefix}-${field.key}`;
           const unit = field.unit ? ` (${field.unit})` : '';
-          const note = fromText.has(field.key) ? ` · ${c.fromText}` : '';
+          const note = fromText.has(field.key) && values[field.key] ? ` · ${c.fromText}` : '';
           const help = field.type === 'choice' ? nihssHelpFor(score.id, field.key) : undefined;
           if (help) {
             const title = label(field.key, field.label);
