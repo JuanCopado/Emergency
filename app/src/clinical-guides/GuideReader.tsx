@@ -94,6 +94,11 @@ export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;
         <p className="mt-3 text-sm text-slate-700">{pt?'Esquema de estudo. Consulte o texto integral para decisões, doses e alertas.':'Esquema de estudio. Consulta el texto íntegro para decisiones, dosis y alertas.'}</p>
       </section>}
     {precautions}
+    {guide.id==='status-epilepticus' && <aside className="my-3 rounded-lg border-2 border-amber-600 p-3" data-testid="phenytoin-review">
+      <strong>{pt?'Fenitoína IV em adultos · divergência de dose de carga':'Fenitoína IV en adultos · discrepancia en la dosis de carga'}</strong>
+      <p>{pt?'A dose do projeto difere da ficha britânica. Confirmar o produto e o protocolo local antes do cálculo. Não confundir com fosfenitoína.':'La dosis del proyecto difiere de la ficha británica. Confirmar el producto y el protocolo local antes del cálculo. No confundir con fosfenitoína.'}</p>
+      <a className="underline" href="https://www.medicines.org.uk/emc/medicine/27054/spc" target="_blank" rel="noreferrer">Phenytoin Sodium · 4.2 ↗</a>
+    </aside>}
     {guide.id==='pediatric-acute-asthma' && <aside className="my-3 rounded-lg border-2 border-amber-600 p-3">
       <strong>{pt?'Salbutamol até aos 5 anos · divergência em revisão':'Salbutamol hasta los 5 años · discrepancia en revisión'}</strong>
       <p>{pt?'Não usar «4 ou mais» como pauta aberta. GINA distingue a gravidade e a resposta.':'No usar «4 o más» como pauta abierta. GINA distingue la gravedad y la respuesta.'}</p>

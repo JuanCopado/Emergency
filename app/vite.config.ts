@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { defineConfig } from 'vitest/config';
 import type { ViteDevServer } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -102,6 +103,15 @@ export default defineConfig(({ mode }) => ({
               !localPeers.has(request.socket.remoteAddress ?? '')) {
             response.writeHead(403, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' });
             response.end('Local review requires its exact loopback origin.');
+            return;
+          }
+          const pack = /^\/review-guides\/(es|pt|en|fr|it|de|ar|ja|ko|zh|hi|tr|id|ru|manifest)\.json$/.exec(request.url ?? '');
+          if(pack && request.method==='GET'){
+            const url = new URL('../docs/translation-review/workbench/'+pack[1]+'.json',import.meta.url);
+            response.setHeader('Cache-Control','no-store');
+            response.setHeader('Content-Type','application/json');
+            response.setHeader('X-Content-Type-Options','nosniff');
+            void readFile(url).then(data=>response.end(data),()=>{response.statusCode=404;response.end('{}')});
             return;
           }
           next();

@@ -421,7 +421,7 @@ zh,sedoanalgesia,11,3,3,390,0,pending
 zh,icu-sedation-analgesia-infusions,23,10,10,390,0,pending
 zh,empiric-antibiotics,15,3,4,390,0,pending
 zh,anaphylaxis,16,1,6,390,0,pending
-zh,toxicology,97,16,20,390,0,pending
+zh,toxicology,97,15,20,390,0,pending
 zh,pediatric-emergencies,6,0,1,390,0,pending
 zh,pediatric-procedural-sedation,16,4,4,390,0,pending
 zh,pediatric-acute-respiratory-support,17,3,4,390,0,pending
@@ -491,7 +491,7 @@ zh,rhabdomyolysis,6,0,2,390,0,pending
 zh,acute-liver-failure,7,0,2,390,0,pending
 zh,pancreatitis,7,0,2,390,0,pending
 zh,hematology-oncology,7,0,3,390,0,pending
-zh,anticoagulation-reversal,68,10,16,390,0,pending
+zh,anticoagulation-reversal,68,9,16,390,0,pending
 zh,medication-selection-safety,22,1,6,390,0,pending
 zh,ophthalmology-emergencies,8,0,3,390,0,pending
 zh,ent-emergencies,14,3,5,390,0,pending
@@ -683,7 +683,7 @@ de,sedoanalgesia,11,0,4,390,0,pending
 de,icu-sedation-analgesia-infusions,23,2,11,390,0,pending
 de,empiric-antibiotics,15,0,5,390,0,pending
 de,anaphylaxis,16,1,7,390,0,pending
-de,toxicology,97,6,21,390,0,pending
+de,toxicology,97,4,21,390,0,pending
 de,pediatric-emergencies,6,0,2,390,0,pending
 de,pediatric-procedural-sedation,16,0,5,390,0,pending
 de,pediatric-acute-respiratory-support,17,0,5,390,0,pending
@@ -753,7 +753,7 @@ de,rhabdomyolysis,6,0,2,390,0,pending
 de,acute-liver-failure,7,0,2,390,0,pending
 de,pancreatitis,7,0,2,390,0,pending
 de,hematology-oncology,7,0,3,390,0,pending
-de,anticoagulation-reversal,68,4,16,390,0,pending
+de,anticoagulation-reversal,68,3,16,390,0,pending
 de,medication-selection-safety,22,0,7,390,0,pending
 de,ophthalmology-emergencies,8,0,4,390,0,pending
 de,ent-emergencies,14,0,6,390,0,pending
@@ -814,7 +814,7 @@ it,sedoanalgesia,11,0,3,390,0,pending
 it,icu-sedation-analgesia-infusions,23,0,10,390,0,pending
 it,empiric-antibiotics,15,0,4,390,0,pending
 it,anaphylaxis,16,0,6,390,0,pending
-it,toxicology,97,6,20,390,0,pending
+it,toxicology,97,4,20,390,0,pending
 it,pediatric-emergencies,6,0,2,390,0,pending
 it,pediatric-procedural-sedation,16,1,5,390,0,pending
 it,pediatric-acute-respiratory-support,17,0,5,390,0,pending
@@ -884,7 +884,7 @@ it,rhabdomyolysis,6,0,2,390,0,pending
 it,acute-liver-failure,7,0,2,390,0,pending
 it,pancreatitis,7,0,2,390,0,pending
 it,hematology-oncology,7,0,3,390,0,pending
-it,anticoagulation-reversal,68,4,15,390,0,pending
+it,anticoagulation-reversal,68,3,15,390,0,pending
 it,medication-selection-safety,22,1,6,390,0,pending
 it,ophthalmology-emergencies,8,0,3,390,0,pending
 it,ent-emergencies,14,0,6,390,0,pending
@@ -945,7 +945,7 @@ ru,sedoanalgesia,11,0,4,390,0,pending
 ru,icu-sedation-analgesia-infusions,23,4,13,390,0,pending
 ru,empiric-antibiotics,15,0,5,390,0,pending
 ru,anaphylaxis,16,1,8,390,0,pending
-ru,toxicology,97,6,22,390,0,pending
+ru,toxicology,97,4,22,390,0,pending
 ru,pediatric-emergencies,6,0,2,390,0,pending
 ru,pediatric-procedural-sedation,16,0,5,390,0,pending
 ru,pediatric-acute-respiratory-support,17,0,5,390,0,pending
@@ -1015,7 +1015,7 @@ ru,rhabdomyolysis,6,0,2,390,0,pending
 ru,acute-liver-failure,7,0,2,390,0,pending
 ru,pancreatitis,7,0,2,390,0,pending
 ru,hematology-oncology,7,0,3,390,0,pending
-ru,anticoagulation-reversal,68,5,16,390,0,pending
+ru,anticoagulation-reversal,68,4,16,390,0,pending
 ru,medication-selection-safety,22,0,6,390,0,pending
 ru,ophthalmology-emergencies,8,0,4,390,0,pending
 ru,ent-emergencies,14,0,6,390,0,pending
@@ -1076,7 +1076,7 @@ ja,sedoanalgesia,11,1,3,390,0,pending
 ja,icu-sedation-analgesia-infusions,23,13,10,390,0,pending
 ja,empiric-antibiotics,15,1,4,390,0,pending
 ja,anaphylaxis,16,5,6,390,0,pending
-ja,toxicology,97,16,19,390,0,pending
+ja,toxicology,97,14,19,390,0,pending
 ja,pediatric-emergencies,6,0,1,390,0,pending
 ja,pediatric-procedural-sedation,16,3,4,390,0,pending
 ja,pediatric-acute-respiratory-support,17,5,4,390,0,pending
@@ -1146,7 +1146,7 @@ ja,rhabdomyolysis,6,0,2,390,0,pending
 ja,acute-liver-failure,7,0,2,390,0,pending
 ja,pancreatitis,7,0,2,390,0,pending
 ja,hematology-oncology,7,0,3,390,0,pending
-ja,anticoagulation-reversal,68,13,15,390,0,pending
+ja,anticoagulation-reversal,68,12,15,390,0,pending
 ja,medication-selection-safety,22,2,6,390,0,pending
 ja,ophthalmology-emergencies,8,0,3,390,0,pending
 ja,ent-emergencies,14,3,5,390,0,pending
@@ -1207,7 +1207,7 @@ ko,sedoanalgesia,11,2,3,390,0,pending
 ko,icu-sedation-analgesia-infusions,23,12,10,390,0,pending
 ko,empiric-antibiotics,15,2,4,390,0,pending
 ko,anaphylaxis,16,5,6,390,0,pending
-ko,toxicology,97,15,19,390,0,pending
+ko,toxicology,97,13,19,390,0,pending
 ko,pediatric-emergencies,6,0,1,390,0,pending
 ko,pediatric-procedural-sedation,16,2,4,390,0,pending
 ko,pediatric-acute-respiratory-support,17,3,4,390,0,pending
@@ -1277,7 +1277,7 @@ ko,rhabdomyolysis,6,0,2,390,0,pending
 ko,acute-liver-failure,7,0,2,390,0,pending
 ko,pancreatitis,7,0,2,390,0,pending
 ko,hematology-oncology,7,0,3,390,0,pending
-ko,anticoagulation-reversal,68,13,15,390,0,pending
+ko,anticoagulation-reversal,68,12,15,390,0,pending
 ko,medication-selection-safety,22,2,6,390,0,pending
 ko,ophthalmology-emergencies,8,0,3,390,0,pending
 ko,ent-emergencies,14,3,5,390,0,pending
@@ -1338,7 +1338,7 @@ hi,sedoanalgesia,11,1,3,390,0,pending
 hi,icu-sedation-analgesia-infusions,23,7,10,390,0,pending
 hi,empiric-antibiotics,15,1,4,390,0,pending
 hi,anaphylaxis,16,2,6,390,0,pending
-hi,toxicology,97,10,19,390,0,pending
+hi,toxicology,97,8,19,390,0,pending
 hi,pediatric-emergencies,6,0,1,390,0,pending
 hi,pediatric-procedural-sedation,16,4,4,390,0,pending
 hi,pediatric-acute-respiratory-support,17,2,4,390,0,pending
@@ -1408,7 +1408,7 @@ hi,rhabdomyolysis,6,0,2,390,0,pending
 hi,acute-liver-failure,7,0,2,390,0,pending
 hi,pancreatitis,7,0,2,390,0,pending
 hi,hematology-oncology,7,0,3,390,0,pending
-hi,anticoagulation-reversal,68,7,15,390,0,pending
+hi,anticoagulation-reversal,68,6,15,390,0,pending
 hi,medication-selection-safety,22,0,6,390,0,pending
 hi,ophthalmology-emergencies,8,0,3,390,0,pending
 hi,ent-emergencies,14,4,5,390,0,pending
@@ -1469,7 +1469,7 @@ tr,sedoanalgesia,11,1,3,390,0,pending
 tr,icu-sedation-analgesia-infusions,23,9,10,390,0,pending
 tr,empiric-antibiotics,15,1,4,390,0,pending
 tr,anaphylaxis,16,4,6,390,0,pending
-tr,toxicology,97,14,19,390,0,pending
+tr,toxicology,97,12,19,390,0,pending
 tr,pediatric-emergencies,6,0,1,390,0,pending
 tr,pediatric-procedural-sedation,16,3,4,390,0,pending
 tr,pediatric-acute-respiratory-support,17,3,4,390,0,pending
@@ -1539,7 +1539,7 @@ tr,rhabdomyolysis,6,0,2,390,0,pending
 tr,acute-liver-failure,7,0,2,390,0,pending
 tr,pancreatitis,7,0,2,390,0,pending
 tr,hematology-oncology,7,0,3,390,0,pending
-tr,anticoagulation-reversal,68,7,15,390,0,pending
+tr,anticoagulation-reversal,68,6,15,390,0,pending
 tr,medication-selection-safety,22,0,6,390,0,pending
 tr,ophthalmology-emergencies,8,0,3,390,0,pending
 tr,ent-emergencies,14,3,5,390,0,pending
@@ -1600,7 +1600,7 @@ id,sedoanalgesia,11,1,3,390,0,pending
 id,icu-sedation-analgesia-infusions,23,8,10,390,0,pending
 id,empiric-antibiotics,15,2,4,390,0,pending
 id,anaphylaxis,16,4,6,390,0,pending
-id,toxicology,97,6,20,390,0,pending
+id,toxicology,97,4,20,390,0,pending
 id,pediatric-emergencies,6,0,1,390,0,pending
 id,pediatric-procedural-sedation,16,6,4,390,0,pending
 id,pediatric-acute-respiratory-support,17,5,4,390,0,pending
@@ -1670,7 +1670,7 @@ id,rhabdomyolysis,6,0,2,390,0,pending
 id,acute-liver-failure,7,0,2,390,0,pending
 id,pancreatitis,7,1,2,390,0,pending
 id,hematology-oncology,7,0,3,390,0,pending
-id,anticoagulation-reversal,68,7,15,390,0,pending
+id,anticoagulation-reversal,68,6,15,390,0,pending
 id,medication-selection-safety,22,0,6,390,0,pending
 id,ophthalmology-emergencies,8,0,3,390,0,pending
 id,ent-emergencies,14,1,6,390,0,pending
@@ -1731,7 +1731,7 @@ ar,sedoanalgesia,11,2,3,390,0,pending
 ar,icu-sedation-analgesia-infusions,23,12,10,390,0,pending
 ar,empiric-antibiotics,15,3,4,390,0,pending
 ar,anaphylaxis,16,6,6,390,0,pending
-ar,toxicology,97,15,19,390,0,pending
+ar,toxicology,97,13,19,390,0,pending
 ar,pediatric-emergencies,6,0,1,390,0,pending
 ar,pediatric-procedural-sedation,16,6,4,390,0,pending
 ar,pediatric-acute-respiratory-support,17,7,5,390,0,pending
@@ -1746,7 +1746,7 @@ ar,pediatric-major-trauma,18,3,4,390,0,pending
 ar,pediatric-head-injury,17,11,4,390,0,pending
 ar,pediatric-abdominal-surgical-emergencies,14,3,4,390,0,pending
 ar,pediatric-adrenal-crisis,12,5,3,390,0,pending
-ar,pediatric-burns,15,5,4,390,0,pending
+ar,pediatric-burns,15,0,4,390,0,pending
 ar,pediatric-toxicology,13,1,3,390,0,pending
 ar,pediatric-acute-asthma,17,9,4,390,0,pending
 ar,pediatric-emergency-medications,26,6,8,390,0,pending
@@ -1801,7 +1801,7 @@ ar,rhabdomyolysis,6,0,2,390,0,pending
 ar,acute-liver-failure,7,0,2,390,0,pending
 ar,pancreatitis,7,0,2,390,0,pending
 ar,hematology-oncology,7,0,3,390,0,pending
-ar,anticoagulation-reversal,68,10,15,390,0,pending
+ar,anticoagulation-reversal,68,9,15,390,0,pending
 ar,medication-selection-safety,22,1,6,390,0,pending
 ar,ophthalmology-emergencies,8,0,3,390,0,pending
 ar,ent-emergencies,14,2,5,390,0,pending

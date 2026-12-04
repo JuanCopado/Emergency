@@ -1,0 +1,34 @@
+{
+  "sources": {
+    "AES24": "https://aesnet.org/docs/default-source/pdfs-clinical/42981132_aes_summary_of_antiseizure_medications_available_in_the_united_states_4th_edition_april_2024.pdf?sfvrsn%3D65016203_1=#page=25",
+    "ESETT": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7241415/",
+    "PHTUK": "https://www.medicines.org.uk/emc/medicine/27054/spc"
+  },
+  "fields": {
+    "451cf0a144d4db": [
+      "AES24",
+      "AES, tabla 3. Dosis IV, máximos y repetición de lorazepam y diazepam. No cubre todos los supuestos del enunciado.",
+      "AES, tabela 3. Doses IV, limites e repetição de lorazepam e diazepam. Não abrange todas as situações do enunciado."
+    ],
+    "3aed7f74f40077": [
+      "ESETT",
+      "ESETT. Levetiracetam tras benzodiacepinas, dosis por peso y máximo estudiados desde los 2 años.",
+      "ESETT. Levetiracetam após benzodiazepinas, dose por peso e limite estudados a partir dos 2 anos."
+    ],
+    "415b6c99db7446": [
+      "ESETT",
+      "ESETT. Fosfenitoína desde los 2 años. Dosis y máximo expresados en equivalentes de fenitoína.",
+      "ESETT. Fosfenitoína a partir dos 2 anos. Dose e limite em equivalentes de fenitoína."
+    ],
+    "97301125a06c61": [
+      "ESETT",
+      "ESETT. Valproato desde los 2 años, dosis y máximo del ensayo. Verificar contraindicaciones específicas.",
+      "ESETT. Valproato a partir dos 2 anos, dose e limite do ensaio. Verificar contraindicações específicas."
+    ],
+    "2a62e74b0c5ccb": [
+      "PHTUK",
+      "Discrepancia. La ficha británica respalda el límite de velocidad IV en adultos. Su carga de 10–15 mg/kg difiere de los 20 mg/kg del proyecto. No valida el máximo ni la duración local.",
+      "Divergência. O resumo britânico confirma o limite da velocidade IV em adultos. A carga de 10–15 mg/kg difere dos 20 mg/kg do projeto. Não valida o limite nem a duração local."
+    ]
+  }
+}

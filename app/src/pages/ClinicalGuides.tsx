@@ -1,3 +1,4 @@
+import { AuditGuide } from '../clinical-guides/AuditGuide';
 import {infectionTerms} from '../clinical-guides/Empiric';
 import {guideReview,imageGuideTitle} from '../clinical-guides/ReviewText';
 import frenchTitles from '../clinical-guides/titles.fr.json';
@@ -174,6 +175,10 @@ export default function ClinicalGuides() {
   const path=import.meta.env.DEV && (lang==='pt'||lang==='es') && canonicalGuide ? decisionPaths[canonicalGuide.id as keyof typeof decisionPaths] : undefined;
   const auditLabels:Record<string,string>={"es": "Auditoría lingüística", "pt": "Auditoria linguística", "en": "Language review", "fr": "Révision linguistique", "it": "Revisione linguistica", "de": "Sprachprüfung", "ru": "Проверка перевода", "zh": "翻译审核", "ja": "翻訳の確認", "ko": "번역 검토", "ar": "مراجعة الترجمة", "hi": "अनुवाद समीक्षा", "tr": "Çeviri incelemesi", "id": "Tinjauan terjemahan"};
   const reviewCopy=guideReview(canonicalGuide?.id,lang);
+  const auditEnabled=import.meta.env.DEV && !!document.querySelector('meta[name="emergency-local-review"][content="synthetic-only"]');
+  if(auditEnabled && canonicalGuide && new URLSearchParams(window.location.search).get('audit')==='1'){
+    return <AuditGuide key={lang} lang={lang} id={canonicalGuide.id}/>;
+  }
   const diagram = canonicalGuide && (fr||canonicalGuide.id==='sedoanalgesia'||hasFlow(canonicalGuide.id,lang)||urgent(canonicalGuide.id)||!!path);
   const title = fr && quickGuide ? shortcuts[quickGuide.id]?.[0] : pt && quickGuide ? ({'vf-pvt':'FV / TV sem pulso','asystole-pea':'Assistolia / AESP','coma':'Coma e alteração da consciência'}[quickGuide.id] ?? quickGuide.title) : quickGuide?.title ?? (canonicalGuide ? nameOf(canonicalGuide,lang) : id);
   const subtitle = fr ? 'Repères cliniques · simulation' : diagram ? tr('Consulta rápida · algoritmo visual','Consulta rápida · algoritmo visual','Quick guide') : quickGuide?.subtitle ?? tr('Guía clínica exportable','Guia clínico para exportação','Printable clinical guide');
@@ -189,6 +194,8 @@ export default function ClinicalGuides() {
       <div className="no-print flex flex-wrap items-center justify-between gap-3">
         <Link to="/guides" className="btn-ghost">{reviewCopy?.back??tr('← Guías','← Guias','← Guides')}</Link>
         <div className="flex flex-wrap gap-2">
+        {auditEnabled && canonicalGuide && auditLabels[lang] &&
+          <Link className="btn-ghost" data-testid="audit-inline" to={`/guides/${canonicalGuide.id}?reviewLang=${lang}&audit=1`}>{auditLabels[lang]} · PDF</Link>}
         {canonicalGuide?.id === 'arrhythmias-cardiac-arrest' && <ResuscitationShortcut />}
           {import.meta.env.DEV && canonicalGuide && auditLabels[lang] && window.location.hostname==='127.0.0.1' &&
             <a className="btn-ghost" target="_blank" rel="noopener noreferrer" href={`http://127.0.0.1:5192/?view=single#${lang}/${canonicalGuide.id}`}>{auditLabels[lang]} ↗</a>}
