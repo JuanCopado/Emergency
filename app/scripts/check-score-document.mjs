@@ -5,7 +5,9 @@ export async function checkDocument({page,browser,inputs,expected,button}) {
   for (const [key,value] of Object.entries(inputs)) {
     const field = page.locator(`[data-field="${key}"]`);
     const line = await field.evaluate((el,value)=>{
-      const caption = el.closest('label').querySelector('.label').textContent;
+      const label = el.labels?.[0];
+      const caption = (label?.querySelector('.label') ?? label)?.textContent;
+      if (!caption) throw new Error(`Missing form label for ${el.dataset.field}`);
       if (el.tagName === 'SELECT') return caption+': '+el.selectedOptions[0].textContent;
       const parts = /^(.*?) \(([^()]+)\)$/.exec(caption);
       return parts ? parts[1]+': '+value+' '+parts[2] : caption+': '+value;

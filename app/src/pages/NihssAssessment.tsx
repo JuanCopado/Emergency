@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import type { ScoreField } from '../lib/clinicalScoresApi';
-import { nihssBooklet, type NihssItemHelp } from './nihss-assessment';
+import { nihssBooklet, nihssOptionDescription, type NihssItemHelp } from './nihss-assessment';
 
 export function NihssAssessmentIntro() {
   return (
@@ -28,13 +28,11 @@ type Props = {
 export function NihssAssessmentField({ field, help, label, labelLanguage, unrecorded, value, onChange, requirement, invalid, testId }: Props) {
   const id = useId();
   const guidanceId = `${id}-guidance`;
-  const options = field.options?.map(option => {
-    const anchor = typeof option.value === 'number' ? help.anchors[String(option.value)] : undefined;
-    const description = option.value === 'UN'
-      ? (help.untestable ? 'UN · No evaluable según el instrumento (sin total)' : 'UN · Abstención técnica (sin total)')
-      : (anchor ? `${option.value} · ${anchor}` : undefined);
-    return { value: JSON.stringify(option.value), label: option.label, description };
-  });
+  const options = field.options?.map(option => ({
+    value: JSON.stringify(option.value),
+    label: option.label,
+    description: nihssOptionDescription(help, option.value),
+  }));
 
   return (
     <div className="min-w-0 space-y-1 rounded-xl border border-border p-3">

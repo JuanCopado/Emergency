@@ -115,6 +115,16 @@ it('keeps documentary entry keyed to the canonical labels in the embedded form',
   expect(screen.getByRole('combobox', { name: '1a. Nivel de consciencia' })).toHaveValue('1');
   expect(screen.getByRole('combobox', { name: '5a. Brazo izquierdo' })).toHaveValue(JSON.stringify('UN'));
   expect(screen.getByRole('combobox', { name: '5b. Brazo derecho' })).toHaveValue('');
+  const alertness = screen.getByRole('combobox', { name: '1a. Nivel de consciencia' });
+  const leftArm = screen.getByRole('combobox', { name: '5a. Brazo izquierdo' });
+  const numericLabel = within(alertness).getByRole('option', { name: '1 · Despierta con estímulo leve' }).textContent;
+  const abstentionLabel = within(leftArm).getByRole('option', { name: /No evaluable según el instrumento/ }).textContent;
+  fireEvent.change(screen.getByLabelText('O pegue una analítica'), {
+    target: { value: `1a. Nivel de consciencia: ${numericLabel}\n5a. Brazo izquierdo: ${abstentionLabel}` },
+  });
+  expect(alertness).toHaveValue('1');
+  expect(leftArm).toHaveValue(JSON.stringify('UN'));
+  expect(screen.getByRole('combobox', { name: '5b. Brazo derecho' })).toHaveValue('');
   expect(fetcher).toHaveBeenCalledTimes(1);
 });
 
