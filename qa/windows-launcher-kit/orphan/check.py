@@ -82,10 +82,10 @@ with tempfile.TemporaryDirectory(prefix='QA archivo comprimido ') as tmp:
             incomplete('partial extraction missing '+missing,'--solo-buscar-python')
             (part/present).unlink()
     step_env=dict(env,QA_ZIP=str(candidates['v3']),QA_DIR=str(extraction))
-    extracted=call([ps,'-NoProfile','-NonInteractive','-Command','Expand-Archive -LiteralPath $env:QA_ZIP -DestinationPath $env:QA_DIR -ErrorAction Stop'],env=step_env)
+    extracted=call([ps,'-NoProfile','-NonInteractive','-Command',"$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::ExtractToDirectory($env:QA_ZIP,$env:QA_DIR)"],env=step_env)
     assert extracted.returncode==0,extracted.stdout
     for n in ('ABRIR_EMERGENCY.cmd',*components): mark(extraction/n)
     assert sha((extraction/'ABRIR_EMERGENCY.cmd').read_bytes())==fingerprints['v3']
     opened=launch(extraction/'ABRIR_EMERGENCY.cmd','--solo-buscar-python',dict(env,VIRTUAL_ENV=''))
     assert opened.returncode==0 and 'Python 3.12 x64:' in opened.stdout and 'KIT_INCOMPLETO' not in opened.stdout,opened.stdout
-    print('PASS Windows Expand-Archive into spaced folder, exact v3 CMD launches from System32 and selects valid CPython',flush=True)
+    print('PASS native Windows .NET ZIP extraction into spaced folder, exact v3 CMD launches from System32 and selects valid CPython',flush=True)
