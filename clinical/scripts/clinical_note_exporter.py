@@ -76,6 +76,8 @@ _CODE_TEXT = {
     "texto-libre:evolution": {"es": "Evolución de la propuesta de texto libre", "pt": "Evolução da proposta de texto livre", "en": "Course from the free-text proposal", "zh": "自由文本建议中的病程"},
     "texto-final-revisado:tests": {"es": "Pruebas del texto final revisado", "pt": "Exames do texto final revisto", "en": "Investigations from the reviewed final text", "zh": "已审核最终文本中的检查"},
     "texto-final-revisado:evolution": {"es": "Evolución del texto final revisado", "pt": "Evolução do texto final revisto", "en": "Course from the reviewed final text", "zh": "已审核最终文本中的病程"},
+    "integrated_document": {"es": "Documento integrado", "pt": "Documento integrado", "en": "Integrated document", "zh": "已整合文档"},
+    "integrated_manual_entry": {"es": "Añadido manualmente", "pt": "Adicionado manualmente", "en": "Added manually", "zh": "手动添加"},
     "course_in_plan": {"es": "Evolución incluida en la sección elegida de la pauta.", "pt": "Evolução incluída na secção escolhida do plano.", "en": "Course included in the selected treatment plan section.", "zh": "病程已包含在所选治疗计划部分中。"},
 }
 
@@ -88,7 +90,12 @@ def _code_txt(language, value):
     key = language if language in {"en", "zh"} else ("es" if str(language).lower().startswith("es") else "pt")
     return entry[key]
 
-
+def _source_txt(language, source):
+    """Keep internal integration references in the audit record, outside rendered documents."""
+    if isinstance(source, str) and source.startswith("integration:"):
+        document_id = source.split(":", 2)[1]
+        source = "integrated_manual_entry" if document_id == "manual" else "integrated_document"
+    return _code_txt(language, source)
 
 def _allergy_txt(value):
     """Allergy entry as readable text: the internal field names (substance, class...) are not shown in the export."""
@@ -147,7 +154,7 @@ def _report_lines(reports, language):
         provenance = report.get("provenance")
         source_ref = report.get("source_reference")
         if provenance:
-            suffix = f" · {_code_txt(language, source_ref)}" if source_ref else ""
+            suffix = f" · {_source_txt(language, source_ref)}" if source_ref else ""
             out.append(f"   {labels['provenance']}: {_code_txt(language, provenance)}{suffix}")
         if report.get("official_report"):
             out.append(f"   {labels['official']}: {report['official_report']}")
@@ -317,7 +324,7 @@ def _history_and_timeline_sections(note, L, X, document, plan_course_transfer):
     if timeline:
         sections.append((L["timeline"], [
             "- " + (f"{x['time_label']}: " if x.get("time_label") else "") + str(x.get("event", ""))
-            + (f" [{_code_txt(language, x.get('source'))}]" if x.get("source") else "")
+            + (f" [{_source_txt(language, x['source'])}]" if x.get("source") else "")
             for x in timeline
         ]))
     return sections
