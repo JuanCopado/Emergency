@@ -39,14 +39,43 @@ const patientWeightFields = new Set(['actual_weight_kg', 'ideal_weight_kg', 'adj
 const omitted = new Set(['id', 'drug_id', 'drug', 'diagnosis', 'dose_model', 'liquid_capable', 'source_url',
   'medication_safety', 'prescription_status', 'status', 'regimen_id']);
 
-function Details({ value }: { value: Value }) {
+const familyLabels: Record<string, string> = {
+  mode: 'Tipo de ajuste', minimum_egfr: 'Filtrado renal mínimo (mL/min)', message: 'Condición de la ficha',
+  detail: 'Nota de la fuente', block_if_severe: 'Bloqueo si el deterioro es grave', instructions: 'Instrucciones',
+  drops_per_dose: 'Gotas por toma', doses_per_day_range: 'Intervalo de tomas por día',
+  volume_per_administration_ml: 'Volumen por aplicación (mL)', applications_per_day: 'Aplicaciones por día',
+  repeat_after_days: 'Repetición después de (días)', min_weight_kg: 'Peso inferior excluido (kg)',
+  min_weight_kg_inclusive: 'Peso mínimo incluido (kg)', max_weight_kg: 'Peso máximo (kg)',
+  mg_per_drop: 'Cantidad por gota (mg)', drops_per_ml: 'Gotas por mL', exact_product_name: 'Nombre del producto exacto',
+  drop_factor_source_url: 'Fuente del factor de goteo', warning: 'Advertencia',
+  volume_status: 'Estado del cálculo de volumen', drops_status: 'Estado del cálculo en gotas',
+};
+const familyValues: Record<string, string> = {
+  actual: 'Peso real', ideal: 'Peso ideal', adjusted: 'Peso ajustado',
+  standard_if_egfr_at_least: 'Pauta estándar según filtrado renal mínimo',
+  block_standard_regimen: 'Pauta estándar bloqueada con este criterio',
+  none_required: 'La ficha no indica ajuste',
+  no_specific_adjustment_encoded: 'Sin ajuste específico en el registro',
+  caution_no_specific_reduction: 'Precaución sin reducción específica',
+  concentration_required_for_ml: 'Falta la concentración para calcular mL',
+  verified_exact_product_drop_factor_required: 'Falta verificar el factor de goteo del producto',
+};
+const familyLabel = (key: string) => familyLabels[key] ?? label(key);
+
+function Details({ value, sourceText }: { value: Value; sourceText?: (source: string) => string }) {
   const ui = useClinicalUi();
   const f = useFormat();
   if (typeof value === 'number') return <span>{formatCanonicalNumber(value, f.locale)}</span>;
   if (value == null) return <span>{ui("No consta en la fuente")}</span>;
-  if (Array.isArray(value)) return <ul className="space-y-1">{value.map((v, i) => <li key={i}><Details value={v} /></li>)}</ul>;
+  if (Array.isArray(value)) return <ul className={sourceText ? 'list-disc space-y-1 ps-5' : 'space-y-1'}>{value.map((v, i) =>
+    <li key={i}><Details value={v} sourceText={sourceText} /></li>)}</ul>;
   if (typeof value === 'object') return <dl className="space-y-2">{Object.entries(value).filter(([k]) => !omitted.has(k)).map(([k, v]) =>
-    <div key={k}><dt className="font-semibold">{ui(label(k))}</dt><dd className="ms-3"><Details value={v} /></dd></div>)}</dl>;
+    <div key={k}><dt className="font-semibold">{ui(sourceText ? familyLabel(k) : label(k))}</dt>
+      <dd className="ms-3"><Details value={v} sourceText={sourceText} /></dd></div>)}</dl>;
+  if (sourceText && typeof value === 'string') {
+    const translated = Object.hasOwn(familyValues, value) ? ui(familyValues[value]!) : sourceText(value);
+    return <span lang={translated === value && /[A-Za-z]/.test(value) ? 'en' : undefined} dir="auto">{translated}</span>;
+  }
   return <span>{typeof value === 'boolean' ? (value ? ui("Sí") : ui("No")) : String(value)}</span>;
 }
 
@@ -117,7 +146,7 @@ const summaryKeys = ['puffs', 'dose_mg', 'volume_per_dose', 'dosing_weight_kg', 
   'administration'];
 const isEmpty = (v: Value | undefined) => v == null || (Array.isArray(v) && v.length === 0);
 
-function ResultSummary({ result, regimen, maximumIfNeeded = false, print }: PlanSummaryProps) {
+function ResultSummary({ result, regimen, maximumIfNeeded = false, family, print }: PlanSummaryProps) {
   const ui = useClinicalUi();
   const text = useRegimenText();
   const merged: Fields = { ...result };
@@ -136,14 +165,16 @@ function ResultSummary({ result, regimen, maximumIfNeeded = false, print }: Plan
   }
   if (!['actual', 'ideal', 'adjusted'].includes(String(merged.weight_basis))) delete merged.weight_basis;
   if (typeof merged.route === 'string' && routeWords[merged.route]) merged.route = ui(routeWords[merged.route]!);
-  for (const key of ['frequency', 'administration'] as const) if (typeof merged[key] === 'string') merged[key] = text.text(merged[key]);
+  if (!family) for (const key of ['frequency', 'administration'] as const)
+    if (typeof merged[key] === 'string') merged[key] = text.text(merged[key]);
   const primary = summaryKeys.filter((key) => !isEmpty(merged[key]));
   const detail = Object.entries(result).filter(([key]) => flattened.has(key) || !primary.includes(key));
   const rest = Object.fromEntries(detail.filter(([, v]) => !isEmpty(v)));
   const absent = Object.keys(rest).filter((k) => rest[k] == null);
   const present = Object.fromEntries(Object.entries(rest).filter(([, v]) => v != null));
+  const display = (value: Value) => <Details value={value} sourceText={family ? text.text : undefined} />;
   const heading = (key: string) => <>
-    {ui(label(key))}
+    {ui(family ? familyLabel(key) : label(key))}
     {maximumIfNeeded && ['total_doses', 'estimated_total_course_ml'].includes(key) && <> · {ui('máximo teórico')}</>}
   </>;
   if (print) return <table className="family-sheet__detail">
@@ -151,21 +182,21 @@ function ResultSummary({ result, regimen, maximumIfNeeded = false, print }: Plan
     <thead><tr><th colSpan={2} className="text-start">{print.header}</th></tr></thead>
     <tbody>
       {print.alerts && <tr><th scope="row">{ui('Revisar avisos')}</th><td>{print.alerts}</td></tr>}
-      {primary.map(key => <tr key={key}><th scope="row">{heading(key)}</th><td><Details value={merged[key] ?? null} /></td></tr>)}
+      {primary.map(key => <tr key={key}><th scope="row">{heading(key)}</th><td>{display(merged[key] ?? null)}</td></tr>)}
       {Object.entries(present).filter(([key]) => !omitted.has(key) || key === 'source_url').map(([key, value]) =>
-        <tr key={key}><th scope="row">{heading(key)}</th><td><Details value={value} /></td></tr>)}
+        <tr key={key}><th scope="row">{heading(key)}</th><td>{display(value)}</td></tr>)}
     </tbody>
   </table>;
   return <>
     <dl className="grid gap-3 sm:grid-cols-2" aria-label={ui("Cálculo y pauta")}>
       {primary.map((key) => <div className="rounded-xl border border-primary/30 bg-surface-2 p-3" key={key}>
-        <dt className="font-bold">{heading(key)}</dt><dd className="mt-1 text-lg"><Details value={merged[key] ?? null} /></dd>
+        <dt className="font-bold">{heading(key)}</dt><dd className="mt-1 text-lg">{display(merged[key] ?? null)}</dd>
       </div>)}
     </dl>
     {detail.length > 0 && <details className="border-t border-border pt-3">
       <summary className="min-h-11 cursor-pointer font-bold">{ui("Detalle, precauciones y fuente")}</summary>
       <div className="mt-2 space-y-2">
-        <Details value={present} />
+        {display(present)}
         {absent.length > 0 && <p className="text-sm text-muted">{ui("Sin dato en la fuente")}: {absent.map((k) => ui(label(k))).join(', ')}</p>}
       </div>
     </details>}

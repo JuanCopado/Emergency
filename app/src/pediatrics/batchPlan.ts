@@ -28,6 +28,8 @@ export const planGroups = [
 ] as const;
 
 export const analgesia = planGroups[2];
+const isAnalgesic = (id: string) => analgesia.ids.some(candidate => candidate === id);
+export const hasBothAntipyretics = (ids: readonly string[]) => analgesia.ids.every(id => ids.includes(id));
 const urticariaRegimens: readonly string[] = planGroups[3].ids;
 const nonsteroidalPainRegimen = 'ibuprofen-pain-fever-home';
 export const historyFields = ['allergies', 'active_medications'] as const;
@@ -84,6 +86,12 @@ export function concentrationsFor(regimen: Regimen) {
     ? [{ concentration: value.mg_per_ml, label: value.label }] : []);
 }
 
+function proposedPresentation(regimen: Regimen): string {
+  const concentrations = concentrationsFor(regimen);
+  if (!concentrations.length || regimen.liquid_capable !== true) return '';
+  return String(Math.max(...concentrations.map(item => item.concentration)));
+}
+
 function renalMode(regimen: Regimen) {
   return typeof regimen.renal_adjustment === 'object' && regimen.renal_adjustment && !Array.isArray(regimen.renal_adjustment)
     ? regimen.renal_adjustment.mode : undefined;
@@ -136,25 +144,55 @@ function duplicateRegimens(regimens: Regimen[]) {
       groups.slice(i + 1).some(other => other?.components.includes(component))));
 }
 
-export function planLines(group: string, primaryId: string, painId: string, local: Record<string, Line['values']>) {
+export function planLines(group: string, primaryId: string, painIds: readonly string[], local: Record<string, Line['values']>) {
   const primaryGroup = planGroups.find(item => item.key === group);
-  if (!primaryGroup?.ids.some(id => id === primaryId) ||
-      (painId && (group === analgesia.key || !analgesia.ids.some(id => id === painId)))) return [];
-  return [primaryId, painId].filter(Boolean).flatMap(id => {
+  if (!primaryGroup || painIds.some(id => !isAnalgesic(id)) ||
+      (group !== analgesia.key && !primaryGroup.ids.some(id => id === primaryId))) return [];
+  const ids = group === analgesia.key ? painIds : [primaryId, ...painIds];
+  return ids.flatMap(id => {
     const regimen = findRegimen(id);
-    const values = local[id] ?? {};
-    return regimen ? [{ regimen, values, indicated: values.indication === 'yes' }] : [];
+    if (!regimen) return [];
+    const proposed = proposedPresentation(regimen);
+    const values = { product_selection: regimen.liquid_capable === true ? proposed : 'topical', concentration: proposed, ...local[id] };
+    return [{ regimen, values, indicated: false }];
   });
+}
+
+export function proposedContext(lines: Line[], values: Answers): Answers {
+  const proposed = { ...values };
+  for (const field of historyFields) proposed[`${field}_status`] ??= 'none';
+  for (const [field, rules] of sharedFacts(lines)) {
+    if (!rules.some(rule => rule.required || rule.equals === false)) proposed[field] ??= 'no';
+  }
+  return proposed;
+}
+
+export function contextNeedsAttention(lines: Line[], proposed: Answers) {
+  return !historyFields.every(field => checkedHistory(proposed, field) !== undefined) ||
+    [...sharedFacts(lines).keys()].some(field => proposed[field] !== 'yes' && proposed[field] !== 'no');
+}
+
+export function confirmedBatch(lines: Line[], values: Answers, confirmed: boolean, text: (s: string) => string): RequestLine[] {
+  if (!confirmed) throw new Error(text('Confirma los criterios, antecedentes e indicaciones antes de calcular.'));
+  const proposed = proposedContext(lines, values);
+  if (contextNeedsAttention(lines, proposed))
+    throw new Error(text('Aclara los antecedentes y criterios pendientes antes de calcular.'));
+  return snapshotPlan(lines.map(line => ({
+    ...line, indicated: true, values: {
+      ...line.values, product_verified: line.regimen.liquid_capable === true ? (line.values.concentration ? 'yes' : '') :
+        line.values.product_selection === 'topical' ? 'yes' : '',
+    },
+  })), { ...proposed, weight_reviewed: 'yes' }, text);
 }
 
 export function snapshotPlan(lines: Line[], values: Answers, text: (s: string) => string): RequestLine[] {
   const ids = lines.map(line => line.regimen.id);
   if (!ids.length || duplicateRegimens(lines.map(line => line.regimen)))
     throw new Error(text('Elige al menos una pauta compatible, sin principios activos duplicados.'));
-  const painCount = ids.filter(id => analgesia.ids.some(candidate => candidate === id)).length;
-  if (painCount > 1 || ids.length - painCount > 1 ||
+  const painCount = ids.filter(isAnalgesic).length;
+  if (ids.length - painCount > 1 ||
       ids.some(id => !planGroups.some(group => group.ids.some(candidate => candidate === id))))
-    throw new Error(text('Elige una pauta principal y como máximo una analgesia independiente.'));
+    throw new Error(text('Elige una sola pauta principal. Puedes cotejar las alternativas analgésicas por separado.'));
   const restriction = combinationRestriction(ids);
   if (restriction) throw new Error(text(restriction));
   const age = parsePlanAge(values.age_months);
