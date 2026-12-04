@@ -12,7 +12,7 @@ it.each([['es','5,3'],['pt','5,3'],['en','5.3'],['zh','5.3']])('P3 %s renders ca
 it.each([['en','Privacy STOP'],['es','STOP de privacidad'],['pt','STOP privacidade'],['zh','隐私 STOP']])('P4 %s translates privacy STOP and preserves export blocking', async (lang, stop) => {
   await renderAt('/clinical-note',[{path:'/clinical-note',element:<ClinicalNote/>}],lang);
   fireEvent.change(screen.getByTestId('note-origin'),{target:{value:'Name: Synthetic fixture'}});
-  expect(screen.getByRole('alert')).toHaveTextContent('STOP');expect(screen.getByText(stop)).toBeVisible();
+  expect(screen.getByText(/STOP/, { selector: '[role="alert"]' })).toBeVisible();expect(screen.getByText(stop)).toBeVisible();
   fireEvent.click(screen.getByTestId('note-tab-export'));expect(screen.getByRole('button',{name:'PDF'})).toBeDisabled();
 });
 it.each([['en','Calculation blocked'],['es','Cálculo bloqueado'],['pt','Cálculo bloqueado'],['zh','计算已阻止']])('P4 %s translates the acute block without changing the canonical alert', async (lang, heading) => {
