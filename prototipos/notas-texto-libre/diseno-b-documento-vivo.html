@@ -79,6 +79,9 @@ kbd{font:600 11px var(--mono);border:1px solid var(--line);border-bottom-width:2
 .ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .ev{margin-top:10px;border-inline-start:3px solid var(--accent);background:#FBFAFF;padding:10px 12px;border-radius:0 6px 6px 0}
 .ev h4{margin:0 0 6px;font:700 13px var(--sans)}
+.txt .cite{font-size:15px;color:var(--muted)}
+.addendum{margin-top:8px;border:1px solid var(--line);border-inline-start:4px solid var(--accent);border-radius:0 6px 6px 0;padding:8px 10px;font:400 16px/1.55 var(--serif);background:#FBFAFF;white-space:pre-wrap}
+.addendum b{font-family:var(--sans);font-size:13px}
 .ev blockquote{margin:0 0 8px;font:400 15.5px/1.6 var(--serif);white-space:pre-wrap}
 .ev mark{background:var(--mark);color:var(--ink);padding:0 2px;border-radius:2px;box-shadow:0 0 0 1px #CDA000}
 .ev .prov{font-size:12.5px;color:var(--muted);margin:0 0 8px}
@@ -262,15 +265,23 @@ var SECTIONS = [
   {id:'plan',title:'Plan',dest:'Tratamiento',type:'nodoc',text:'No documentado.',cites:[]}
 ];
 var CONFLICT_SINGLE = 'Sodio 134 mmol/L a las 10:15 (Fuente A).';
-var CONFLICT_BOTH = 'Sodio 134 mmol/L a las 10:15 (Fuente A) / Sodio 139 mmol/L a las 10:15 (Fuente B). Discrepancia entre fuentes no resuelta.';
+/* Material trazable del conflicto: se calcula siempre desde las fuentes y no es editable.
+   Una decisión manual se añade como adenda y nunca sustituye valores, horas, fuentes, citas ni estado. */
+function conflictText(addendum){
+  return 'Sodio 134 mmol/L a las 10:15 (Fuente A) / Sodio 139 mmol/L a las 10:15 (Fuente B).\n'+
+    'Cita literal Fuente A (texto pegado): «Sodio 134 mmol/L a las 10:15.»\n'+
+    'Cita literal Fuente B (informe importado): «Sodio 139 mmol/L a las 10:15.»\n'+
+    (addendum ? 'Estado: discrepancia entre fuentes conservada; decisión manual registrada como adenda.\nAdenda del profesional (no sustituye los valores de origen): '+addendum
+              : 'Estado: discrepancia entre fuentes no resuelta.');
+}
 
 var st={sources:[],structured:false,rev:{},txt:{},decision:{},open:{},editing:null,deciding:null,cur:null,applied:null,edited:false};
 var $=function(id){return document.getElementById(id);};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function hasB(){return st.sources.indexOf('B')>=0;}
 function secs(){return SECTIONS.map(function(s){var c=Object.assign({},s);
-  if(s.id==='pruebas'){ if(!hasB()){c.type='ok';c.cites=[s.cites[0]];c.text=CONFLICT_SINGLE;} else c.text=CONFLICT_BOTH; }
-  if(st.txt[s.id]!=null){c.text=st.txt[s.id]; if(c.type==='nodoc'&&c.text!=='No documentado.') c.type='ok';}
+  if(s.id==='pruebas'){ if(!hasB()){c.type='ok';c.cites=[s.cites[0]];c.text=CONFLICT_SINGLE;} else c.text=conflictText(st.decision.pruebas); }
+  if(st.txt[s.id]!=null && c.type!=='conflict'){c.text=st.txt[s.id]; if(c.type==='nodoc'&&c.text!=='No documentado.') c.type='ok';}
   return c;});}
 function byId(id){return secs().filter(function(s){return s.id===id;})[0];}
 function nRev(){return secs().filter(function(s){return st.rev[s.id];}).length;}
@@ -296,9 +307,11 @@ function trayLabel(s){
 }
 function txtHtml(s){
   if(s.type==='nodoc') return '<span class="nd">No documentado</span>';
-  if(s.id==='pruebas' && hasB() && st.txt[s.id]==null){
-    return 'Sodio <span class="cv">134 mmol/L</span> a las 10:15 (Fuente A) / Sodio <span class="cv">139 mmol/L</span> a las 10:15 (Fuente B). <span class="nd" style="font-style:normal">Discrepancia entre fuentes no resuelta</span>.'+
-      (st.decision[s.id]?'\nDecisión registrada por el profesional: '+esc(st.decision[s.id]):'');
+  if(s.type==='conflict'){
+    var d=st.decision[s.id];
+    return 'Sodio <span class="cv">134 mmol/L</span> a las 10:15 (Fuente A) / Sodio <span class="cv">139 mmol/L</span> a las 10:15 (Fuente B).\n'+
+      '<span class="cite">Cita literal Fuente A (texto pegado): «Sodio 134 mmol/L a las 10:15.»\nCita literal Fuente B (informe importado): «Sodio 139 mmol/L a las 10:15.»</span>\n'+
+      '<span class="nd" style="font-style:normal">'+(d?'Estado: discrepancia entre fuentes conservada; decisión manual registrada como adenda.':'Estado: discrepancia entre fuentes no resuelta.')+'</span>';
   }
   if(s.type==='absent') return '<span class="lit">'+esc(s.text)+'</span>';
   return esc(s.text);
@@ -312,7 +325,7 @@ function evHtml(s){
       '<tr><td data-l="Fuente">Fuente B · informe importado</td><td class="l" data-l="Literal">«Sodio 139 mmol/L a las 10:15.»</td><td class="v" data-l="Valor">139 mmol/L</td><td data-l="Hora">10:15</td></tr></tbody></table>'+
       '<p class="prov">El sistema no elige ningún valor. Procedencia: Fuente A pegada por el profesional; Fuente B importada (simulado).</p>'+
       (st.deciding===s.id
-        ? '<div class="dec"><label for="dec-'+s.id+'">Decisión clínica (texto libre). Ambos valores y su procedencia se conservan.</label><textarea id="dec-'+s.id+'">'+esc(st.decision[s.id]||'')+'</textarea><p class="hint" id="decHint">Obligatorio para registrar la decisión.</p><div class="ctl"><button class="btn sm pri" type="button" data-a="savedec" data-s="'+s.id+'">Registrar decisión</button><button class="btn sm" type="button" data-a="cancel" data-s="'+s.id+'">Cancelar</button></div></div>'
+        ? '<div class="dec"><label for="dec-'+s.id+'">Decisión manual o adenda (texto libre). Se añade debajo: los valores 134 y 139 mmol/L, la hora 10:15, las fuentes A y B, sus citas literales y el estado se conservan íntegros.</label><textarea id="dec-'+s.id+'">'+esc(st.decision[s.id]||'')+'</textarea><p class="hint" id="decHint">Obligatorio para registrar la decisión.</p><div class="ctl"><button class="btn sm pri" type="button" data-a="savedec" data-s="'+s.id+'">Registrar decisión</button><button class="btn sm" type="button" data-a="cancel" data-s="'+s.id+'">Cancelar</button></div></div>'
         : '<div class="ctl"><button class="btn sm" type="button" data-a="keep" data-s="'+s.id+'">Conservar ambos valores y marcar revisado</button><button class="btn sm" type="button" data-a="decide" data-s="'+s.id+'">Registrar decisión manual</button></div>')+
       '</div>';
   }
@@ -330,10 +343,11 @@ function secHtml(s){
     h+='<div class="edit"><label for="ed-'+s.id+'">Texto del apartado (destino: '+esc(s.dest)+')</label><textarea id="ed-'+s.id+'">'+esc(s.type==='nodoc'?'':s.text)+'</textarea><div class="ctl"><button class="btn sm pri" type="button" data-a="save" data-s="'+s.id+'">Guardar corrección</button><button class="btn sm" type="button" data-a="cancel" data-s="'+s.id+'">Cancelar</button></div></div>';
   } else {
     h+='<p class="txt">'+txtHtml(s)+'</p>';
+    if(s.type==='conflict' && st.decision[s.id]) h+='<div class="addendum"><b>Adenda del profesional</b> (no sustituye los valores de origen)\n'+esc(st.decision[s.id])+'</div>';
     if(r==='edited') h+='<p class="hint">Editado por usted. El origen se mantiene como referencia.</p>';
     h+='<div class="ctl">'+
       '<button class="btn sm" type="button" data-a="ev" data-s="'+s.id+'" aria-expanded="'+open+'" aria-controls="ev-'+s.id+'">'+(open?'Ocultar origen':'Ver origen')+' ('+s.cites.length+')</button>'+
-      '<button class="btn sm" type="button" data-a="edit" data-s="'+s.id+'">'+(s.type==='nodoc'?'Añadir texto':'Editar')+'</button>'+
+      '<button class="btn sm" type="button" data-a="edit" data-s="'+s.id+'">'+(s.type==='nodoc'?'Añadir texto':(s.type==='conflict'?'Editar: añadir adenda':'Editar'))+'</button>'+
       (s.type==='conflict'&&!r?'':'<button class="btn sm" type="button" data-a="rev" data-s="'+s.id+'" aria-pressed="'+(!!r)+'">'+(r?'✓ Revisado':(s.type==='nodoc'?'Confirmar «No documentado»':'Marcar revisado'))+'</button>')+
       '</div>';
     if(open) h+=evHtml(s);
@@ -380,7 +394,13 @@ function renderChips(){
 }
 $('paste').addEventListener('input',function(){var v=this.value.trim(),i=st.sources.indexOf('A'); if(v&&i<0) st.sources.unshift('A'); if(!v&&i>=0) st.sources.splice(i,1); st.edited=v&&this.value!==CASE_TEXT_A; renderChips();});
 $('fillExample').addEventListener('click',function(){$('paste').value=CASE_TEXT_A;$('paste').dispatchEvent(new Event('input'));say('Caso de ejemplo pegado como Fuente A.');});
-$('importB').addEventListener('click',function(){if(!hasB()){st.sources.push('B');renderChips();this.disabled=true;say('Fuente B importada: informe de laboratorio (simulado).'); if(st.structured){render();}}});
+$('importB').addEventListener('click',function(){if(!hasB()){st.sources.push('B');renderChips();this.disabled=true;
+  var msg='Fuente B importada: informe de laboratorio (simulado).';
+  if(st.structured){ /* Una fuente nueva invalida la revisión y cualquier edición previa de Pruebas. */
+    delete st.txt.pruebas; delete st.rev.pruebas; delete st.decision.pruebas; st.applied=null; $('undoBtn').hidden=true; st.editing=null;
+    msg+=' Pruebas complementarias vuelve a pendiente: hay una discrepancia de sodio entre fuentes.'; render();
+  }
+  say(msg);}});
 $('structure').addEventListener('click',function(){
   st.structured=true; st.rev={}; st.txt={}; st.decision={}; st.open={}; st.applied=null; st.editing=st.deciding=null;
   $('entry').open=false; render(); var first=queue()[0]; focusSec(first.id);
@@ -392,6 +412,7 @@ function say(m){$('status').textContent=m;}
 function act(a,id){
   var s=byId(id);
   if(a==='ev'){st.open[id]=!st.open[id]; st.cur=id; render(); var b=document.querySelector('[data-a="ev"][data-s="'+id+'"]'); if(b) b.focus();}
+  else if((a==='edit'||a==='save') && s.type==='conflict'){st.editing=null; act('decide',id);}
   else if(a==='edit'){st.editing=id; st.cur=id; render(); $('ed-'+id).focus();}
   else if(a==='save'){var v=$('ed-'+id).value.trim(); st.txt[id]=v||'No documentado.'; st.rev[id]='edited'; st.editing=null; st.applied=null; render(); focusSec(id,false); say('«'+s.title+'» corregido y marcado como revisado.');}
   else if(a==='cancel'){st.editing=null; st.deciding=null; render(); focusSec(id,false);}
@@ -433,7 +454,7 @@ document.querySelectorAll('dialog').forEach(function(d){
   d.addEventListener('close',function(){ if(lastOpener && document.contains(lastOpener)) lastOpener.focus(); });
   d.addEventListener('click',function(e){ if(e.target.closest('[data-close]')) d.close(); if(e.target===d) d.close(); });
 });
-function finalText(){return secs().map(function(s){return s.title.toUpperCase()+(st.rev[s.id]?'':' [PENDIENTE DE REVISIÓN]')+'\n'+s.text+(st.decision[s.id]?' Decisión registrada por el profesional: '+st.decision[s.id]:'');}).join('\n\n');}
+function finalText(){return secs().map(function(s){return s.title.toUpperCase()+(st.rev[s.id]?'':' [PENDIENTE DE REVISIÓN]')+'\n'+s.text;}).join('\n\n');}
 $('exportBtn').addEventListener('click',function(){
   var p=queue().length;
   $('expState').innerHTML = p

@@ -103,9 +103,10 @@ Sodio 139 mmol/L a las 10:15.</div>
   <section>
     <h2>Verificación realizada (Chromium headless, 1440×900 y 390×844)</h2>
     <ul>
-      <li>69 comprobaciones automáticas superadas, 0 fallidas: flujo completo pegar → importar → estructurar → revisar → aplicar → exportar en ambos diseños y en ambos anchos.</li>
+      <li>69 comprobaciones automáticas generales superadas, 0 fallidas: flujo completo pegar → importar → estructurar → revisar → aplicar → exportar en ambos diseños y en ambos anchos.</li>
       <li>Teclado: todos los apartados revisados solo con teclado. En A: foco movido al título de cada paso, Escape cierra la hoja móvil y el foco vuelve a «Ver cita». En B: J/K, Intro, E, R, ? y Escape; el foco vuelve a «Exportar» al cerrar el diálogo. Foco visible comprobado.</li>
       <li>Conflicto: R (B) y «Confirmar» (A) no cierran el conflicto; una decisión manual vacía queda bloqueada con mensaje; ambos valores permanecen en el texto exportado.</li>
+      <li>Trazabilidad del conflicto: el texto del conflicto (134 y 139 mmol/L, 10:15, Fuentes A y B, citas literales y estado) se calcula desde las fuentes y no se puede editar. «Editar» y la tecla E (B) abren una decisión manual o adenda que se añade etiquetada y nunca lo sustituye. Si se importa una fuente después de estructurar, Pruebas vuelve a pendiente y se descarta cualquier edición previa. Regresión específica: 26 comprobaciones superadas (la versión anterior fallaba 22), incluidas la tecla E, solo teclado, reaplicar y la exportación simulada, a 1440 y 390 px.</li>
       <li>Exportación simulada: indica «revisión completada» con 8/8 y «revisión pendiente (1)» tras reabrir un apartado; el texto final marca [PENDIENTE DE REVISIÓN].</li>
       <li>Sin scroll horizontal a 390 px, sin errores de JavaScript y sin peticiones de red.</li>
       <li>Contraste de los pares texto/fondo de las paletas ≥ 5,8:1; anillos de foco ≥ 4,8:1.</li>
