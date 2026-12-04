@@ -7,6 +7,7 @@ import { noteTextReport, type FinalDocumentCollections } from '../finalDocument'
 import type { ReportItem } from '../types';
 import { isHistorySection, type Section } from './terms';
 import type { IntegratedNote, IntegrationState, Item } from './engine';
+import type { LiveConflict, LiveReview } from './liveReview';
 
 export type ReportKind = 'emergency' | 'evolution' | 'discharge' | 'transfer';
 export const REPORT_KINDS: readonly ReportKind[] = ['emergency', 'evolution', 'discharge', 'transfer'];
@@ -18,6 +19,10 @@ export type ReportLabels = {
   notDocumented: string;
   /** Used instead of `notDocumented` when text exists that could not be classified (absence is then NOT claimed). */
   notClassified?: string;
+  pending?: string;
+  discrepancy?: string;
+  addendum?: string;
+  source?: string;
 };
 
 const TESTS: Section[] = ['labs', 'blood_gas', 'ecg', 'radiology', 'ultrasound', 'other_tests'];
@@ -38,25 +43,58 @@ const EXPECTED: Record<ReportKind, Section[]> = {
 
 const bullet = (item: Item) => `- ${item.text.trim().replace(/\n+/g, ' ')}`;
 
+function conflictText(conflict: LiveConflict, review: LiveReview,
+  labels: Pick<ReportLabels, 'discrepancy' | 'addendum' | 'source' | 'pending'> & { prior?: string }): string {
+  const pending = conflict.itemKeys.some(key => !review.items[key]?.reviewed);
+  const head = [pending ? labels.pending ?? 'Pendiente de revisión' : null,
+    labels.discrepancy ?? 'Discrepancia sin resolver', conflict.name, conflict.date, conflict.time].filter(Boolean).join(' · ');
+  const lines = conflict.points.flatMap(point => {
+    const value = [point.value, point.unit].filter(Boolean).join(' ');
+    const context = [value, point.scope === 'prior' ? labels.prior ?? 'Informe previo' : '', conflict.kind === 'clinical' ? point.date : null,
+      conflict.kind === 'clinical' ? point.time : null].filter(Boolean);
+    if (!point.sources.length) return [`- ${[...context, point.literal].join(' · ')}`];
+    return point.sources.map(source => `- ${[...context, `${labels.source ?? 'Fuente'} ${source.number}`].join(' · ')} — ${source.literal}`);
+  });
+  const addenda = conflict.itemKeys.flatMap(key => review.items[key]?.addenda ?? []);
+  return [head, ...lines, ...addenda.map(entry => `${labels.addendum ?? 'Adenda'}: ${entry.text}`)].join('\n');
+}
+
 export type BuiltReport = { text: string; missing: Section[]; itemKeys: string[] };
 
-export function buildReport(kind: ReportKind, note: IntegratedNote, labels: ReportLabels, state?: IntegrationState): BuiltReport {
+export function buildReport(kind: ReportKind, note: IntegratedNote, labels: ReportLabels, state?: IntegrationState, options: { reviewedOnly?: boolean } = {}): BuiltReport {
   const order = ORDER[kind];
   const itemKeys: string[] = [];
+  const review = note.liveReview;
+  const conflicts = (review?.conflicts ?? []).filter(conflict => !options.reviewedOnly || conflict.itemKeys.every(key => review?.items[key]?.reviewed));
+  const groupedKeys = new Set(review?.conflicts.flatMap(conflict => conflict.itemKeys));
+  const reportItems = options.reviewedOnly ? note.items.filter(item => review?.items[item.key]?.reviewed) : note.items;
   const block = (items: Item[], section: Section) => {
-    const own = items.filter(item => item.section === section && item.text.trim());
+    const own = items.filter(item => item.section === section && item.text.trim() && !groupedKeys.has(item.key));
     if (!own.length) return '';
     itemKeys.push(...own.map(item => item.key));
-    return `${labels.sections[section]}\n${own.map(bullet).join('\n')}`;
+    return `${labels.sections[section]}\n${own.map(item =>
+      review && !review.items[item.key]?.reviewed ? `- [${labels.pending ?? 'Pendiente de revisión'}] ${item.text.trim().replace(/\n+/g, ' ')}` : bullet(item),
+    ).join('\n')}`;
   };
-  const history = note.items.filter(item => isHistorySection(item.section));
-  const episode = note.items.filter(item => !isHistorySection(item.section) && item.scope === 'current');
-  const prior = note.items.filter(item => !isHistorySection(item.section) && item.scope === 'prior');
+  const history = reportItems.filter(item => isHistorySection(item.section));
+  const episode = reportItems.filter(item => !isHistorySection(item.section) && item.scope === 'current');
+  const prior = reportItems.filter(item => !isHistorySection(item.section) && item.scope === 'prior');
   const parts: string[] = [labels.title[kind]];
 
   const historyBlocks = order.filter(isHistorySection).map(section => block(history, section)).filter(Boolean);
+  if (review) for (const conflict of conflicts.filter(conflict => conflict.kind === 'clinical' && order.includes(conflict.section))) {
+    itemKeys.push(...conflict.itemKeys);
+    historyBlocks.push(`${labels.sections[conflict.section]}\n${conflictText(conflict, review, { ...labels, prior: labels.groups.prior })}`);
+  }
   if (historyBlocks.length) parts.push(`${labels.groups.history}\n\n${historyBlocks.join('\n\n')}`);
-  const episodeBlocks = order.filter(section => !isHistorySection(section)).map(section => block(episode, section)).filter(Boolean);
+  const episodeBlocks = order.filter(section => !isHistorySection(section)).flatMap(section => {
+    const ordinary = block(episode, section);
+    const conflicting = review ? conflicts.filter(conflict => conflict.kind === 'result' && conflict.section === section).map(conflict => {
+      itemKeys.push(...conflict.itemKeys);
+      return conflictText(conflict, review, labels);
+    }) : [];
+    return [ordinary, ...conflicting].filter(Boolean);
+  });
   const loose = block(episode, 'unassigned');
   if (loose && kind !== 'evolution') episodeBlocks.push(`${labels.groups.unassigned}\n${loose.split('\n').slice(1).join('\n')}`);
   if (episodeBlocks.length) parts.push(`${labels.groups.episode}\n\n${episodeBlocks.join('\n\n')}`);
@@ -71,12 +109,12 @@ export function buildReport(kind: ReportKind, note: IntegratedNote, labels: Repo
   }).filter(Boolean);
   if (priorBlocks.length) parts.push(`${labels.groups.prior}\n\n${priorBlocks.join('\n\n')}`);
 
-  const present = new Set(note.items.filter(item => item.text.trim()).map(item => item.section));
+  const present = new Set([...reportItems.filter(item => item.text.trim()).map(item => item.section), ...conflicts.map(conflict => conflict.section)]);
   const missing = EXPECTED[kind].filter(section => !present.has(section));
   const unclassified = note.items.filter(item => item.section === 'unassigned' && item.text.trim()).length;
   const heading = unclassified > 0 && labels.notClassified ? labels.notClassified.replace('{{count}}', String(unclassified)) : labels.notDocumented;
   if (missing.length) parts.push(`${heading}: ${missing.map(section => labels.sections[section]).join(', ')}`);
-  return { text: parts.join('\n\n'), missing, itemKeys };
+  return { text: parts.join('\n\n'), missing, itemKeys: [...new Set(itemKeys)] };
 }
 
 /** Traceable JSON of the integrated note. Source text is omitted by default (it may contain identifiers). */
@@ -94,7 +132,7 @@ export function buildJson(state: IntegrationState, note: IntegratedNote, options
     items: note.items.map(item => ({
       key: item.key, section: item.section, scope: item.scope, text: item.text, original: item.raw, edited: item.edited, manual: item.manual,
       section_inferred: item.guessed, negated: item.negated, date: item.date,
-      facts: item.facts.map(fact => ({ name: fact.name, value: fact.value, unit: fact.unit })),
+      facts: item.facts.map(fact => ({ name: fact.name, value: fact.value, unit: fact.unit, ...(note.liveReview ? { time: fact.time, date: fact.date } : {}) })),
       medication: item.med, allergy: item.allergy,
       sources: item.sources.map(source => ({ document: source.docId, start: source.start, end: source.end })),
     })),
@@ -103,6 +141,11 @@ export function buildJson(state: IntegrationState, note: IntegratedNote, options
     laboratory_series: note.series,
     not_documented: note.missing,
     corrections_without_source: note.orphans,
+    ...(note.liveReview ? { live_review: {
+      items: Object.fromEntries(Object.entries(note.liveReview.items).map(([key, item]) => [key, { reviewed: item.reviewed, locked: item.locked }])),
+      conflicts: note.liveReview.conflicts,
+      addenda: state.liveAddenda ?? [],
+    } } : {}),
   };
   return `${JSON.stringify(body, null, 2)}\n`;
 }
@@ -186,14 +229,28 @@ export function reconcileIntegratedCollections(
 }
 
 /** Which items reach which structured note field. Never overwrites, never duplicates, current episode and history only. */
-export function planFieldApplication(note: IntegratedNote, current: Record<NoteField, string>, sectionLabels: Record<Section, string>) {
+export function planFieldApplication(note: IntegratedNote, current: Record<NoteField, string>, sectionLabels: Record<Section, string>,
+  options: { reviewedOnly?: boolean; conflictLabel?: string; addendumLabel?: string; sourceLabel?: string } = {}) {
   const next = { ...current };
   const collections: IntegrationCollectionSnapshot = {};
   const replaced = new Set(note.replaced.map(entry => entry.itemKey));
   const applied: string[] = []; const alreadyPresent: string[] = []; const noTarget: string[] = [];
   const prefixed: Section[] = ['pmh_family', 'pmh_surgical', 'habits', 'baseline', 'vitals', 'assessment'];
+  const review = note.liveReview;
+  const reviewedOnly = options.reviewedOnly === true || review !== undefined;
+  const groupedKeys = new Set(review?.conflicts.filter(conflict => conflict.kind === 'result').flatMap(conflict => conflict.itemKeys));
+  if (review) for (const conflict of review.conflicts) {
+    if (conflict.kind !== 'result') continue;
+    if (!conflict.itemKeys.every(key => review.items[key]?.reviewed)) continue;
+    const key = `live-conflict:${conflict.id}`;
+    const text = conflictText(conflict, review, { discrepancy: options.conflictLabel, addendum: options.addendumLabel, source: options.sourceLabel });
+    collections[key] = { bucket: conflict.section === 'blood_gas' ? 'blood_gas' : 'laboratory',
+      item: noteTextReport(text, `integration:${key}`, 'external_record', false) };
+  }
   for (const item of note.items) {
     if (!item.text.trim()) continue;
+    if (reviewedOnly && !review?.items[item.key]?.reviewed) { noTarget.push(item.key); continue; }
+    if (groupedKeys.has(item.key)) continue;
     const bucket = TEST_BUCKET[item.section];
     if (item.scope === 'current' && !item.superseded && !replaced.has(item.key) && (bucket || item.section === 'evolution')) {
       const source = `integration:${item.key}`;

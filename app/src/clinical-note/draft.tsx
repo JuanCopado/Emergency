@@ -15,6 +15,14 @@ export type McdtCard = {
   sourceReference:string;findings?:string;impression?:string;
 };
 export type OcrOriginal = { document: string; name: string; page: number; image: Blob };
+/** Local, immutable source revision. The references are only meaningful inside the episode provider. */
+export type IntegratedTransferSource = { integration: IntegrationState; pastedText: string };
+type IntegratedReportReceipt = {
+  source: IntegratedTransferSource;
+  generatedText: string;
+  appliedText: string;
+  manualText?: string;
+};
 type Draft = {
   encounter: string; tab: NoteTab; language:ClinicalNotePayload['language']|null; outputLanguage:ClinicalNotePayload['language']|'ui'; age: string; ageUnit: 'years'|'months'; sex: ClinicalNotePayload['encounter']['sex'];
   origin: string; chief: string; hpi: string; pmh: string; meds: string; allergies: string;
@@ -43,6 +51,8 @@ type Draft = {
   workspaceCollectionsUndo: FinalCollectionsUndo|null;
   // Local, in-memory integration of several documents: sources, the clinician's corrections and acknowledgements.
   integration: IntegrationState;
+  integratedReportReceipt: IntegratedReportReceipt | null;
+  integratedCollectionsSource: IntegratedTransferSource | null;
   integratedCollectionSnapshot: IntegrationCollectionSnapshot;
   integratedTransferUndo: { fields: WorkspaceUndo['fields']; before: IntegrationCollectionSnapshot; applied: IntegrationCollectionSnapshot } | null;
   ocrOriginals: Record<string, OcrOriginal>;
@@ -63,7 +73,7 @@ function emptyDraft(): Draft {
     therapyConfirmations:{individualized:false,medication_safety_reviewed:false},therapyEditing:false,therapyIncludePrevious:false,
     reassessments:[],
     workspaceText:'',workspaceSource:null,workspaceSections:null,workspaceFinal:'',workspaceFinalOrigin:null,workspaceFinalEdited:false,workspaceUndo:null,workspacePlanTransfer:null,workspaceCollectionsUndo:null,
-    integration:emptyIntegration(),integratedCollectionSnapshot:{},integratedTransferUndo:null,ocrOriginals:{},
+    integration:emptyIntegration(),integratedReportReceipt:null,integratedCollectionsSource:null,integratedCollectionSnapshot:{},integratedTransferUndo:null,ocrOriginals:{},
   };
 }
 function hasContent(draft: Draft) {

@@ -26,6 +26,7 @@ import FinalPlanTransferPanel from '../clinical-note/FinalPlanTransferPanel';
 import { appendProposalCollections, createPlanTransfer, FINAL_EVOLUTION_SOURCE, getFinalPlanText, PROPOSAL_EVOLUTION_SOURCE, planTransferMatches, readFinalDocumentFields, rewriteFinalDocumentFields, snapshotFinalCollections, undoFinalDocumentFields, undoPlanTransfer, type FinalDocumentCollections, type PlanTransferState } from '../clinical-note/finalDocument';
 import IntegrationPanel from '../clinical-note/IntegrationPanel';
 import { useIntegrationCopy } from '../clinical-note/integrationCopy';
+import { useLiveDocumentCopy } from '../clinical-note/liveDocumentCopy';
 import { TEXT_WORKSPACE_COPY, useTextWorkspaceCopy } from '../clinical-note/textWorkspaceCopy';
 import { NOTE_FIELDS, planApplication, planFinalUndo, snapshotWorkspaceFields, type FinalNoteField, type FinalNoteValues, type NoteField, type WorkspaceSection } from '../clinical-note/textStructuring';
 import { useTherapyCopy } from '../clinical-note/therapyCopy';
@@ -35,7 +36,7 @@ import { hasTherapeuticReceipt, THERAPEUTIC_SECTION_KEYS, therapyContextSnapshot
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { connectionErrorMessage, effectiveCategoryLabel, excludedContainer, kindSourceMessage, mediaPrivacyMessages, mediaQualityMessages, reviewMessage, uploadError } from '../clinical-note/imageReview';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
-import { ClinicalNoteDraftScope, useClinicalNoteDraft, useFinalSourceChanged, useNoteDraftField, type NoteTab, type McdtCard } from '../clinical-note/draft';
+import { ClinicalNoteDraftScope, useClinicalNoteDraft, useFinalSourceChanged, useNoteDraftField, type IntegratedTransferSource, type NoteTab, type McdtCard } from '../clinical-note/draft';
 import { useTranslation } from 'react-i18next';
 import {
   acceptClinicalUpload,
@@ -138,6 +139,16 @@ const noteLanguages: Record<LangCode, ClinicalNotePayload['language']> = {
   pt: 'pt-PT', es: 'es-ES', en: 'en', zh: 'zh',
 };
 type PreviewRequest = { revision: number; snapshot: string };
+type IntegratedReportReconciliation = {
+  source: IntegratedTransferSource;
+  previousReport: string;
+  generatedText: string;
+  manualText: string;
+};
+
+function sameIntegratedSource(source: IntegratedTransferSource | null, current: IntegratedTransferSource): boolean {
+  return source?.integration === current.integration && source.pastedText === current.pastedText;
+}
 
 export default function ClinicalNote(){
   return <ClinicalNoteDraftScope><ClinicalNoteEditor /></ClinicalNoteDraftScope>;
@@ -201,6 +212,7 @@ function ClinicalNoteEditor(){
  },[]); // eslint-disable-line react-hooks/exhaustive-deps
  const workspaceCopy=useTextWorkspaceCopy();
  const integrationCopy=useIntegrationCopy();
+ const liveCopy=useLiveDocumentCopy();
  const [workspaceText]=useNoteDraftField('workspaceText'); const [workspaceFinal]=useNoteDraftField('workspaceFinal');
  const finalSourceChanged=useFinalSourceChanged();
  const [workspacePlanTransfer,setWorkspacePlanTransfer]=useNoteDraftField('workspacePlanTransfer');
@@ -303,6 +315,7 @@ function ClinicalNoteEditor(){
  },[tab,therapyCatalogRequested]);
  const [mcdt,setMcdt]=useNoteDraftField('mcdt'); const [privacyAck,setPrivacyAck]=useNoteDraftField('privacyAck');
  const [discharge,setDischarge]=useNoteDraftField('discharge');
+ const [reportReconciliation,setReportReconciliation]=useState<IntegratedReportReconciliation|null>(null);
  const [draftKind,setDraftKind]=useNoteDraftField('draftKind'); const [draftName,setDraftName]=useNoteDraftField('draftName');
  const [draftOfficial,setDraftOfficial]=useNoteDraftField('draftOfficial'); const [draftAi,setDraftAi]=useNoteDraftField('draftAi');
  const [uploadName,setUploadName]=useNoteDraftField('uploadName'); const [apiBusy,setApiBusy]=useState(false);
@@ -320,6 +333,17 @@ function ClinicalNoteEditor(){
  },[reviewFocus,tab]);
  const encounter=draftSession.draft.encounter;
  const allAccepted=Object.values(reports).flat();
+ const {integratedReportReceipt,integratedCollectionsSource}=draftSession.draft;
+ const integratedSource={integration:draftSession.draft.integration,pastedText:workspaceText};
+ const hasIntegratedCollections=allAccepted.some(item=>item.source_reference?.startsWith('integration:'))||
+   timeline.some(item=>item.source?.startsWith('integration:'));
+ const integratedReportOutdated=Boolean(integratedReportReceipt&&discharge.report.trim()&&
+   !sameIntegratedSource(integratedReportReceipt.source,integratedSource));
+ const integratedCollectionsOutdated=hasIntegratedCollections&&!sameIntegratedSource(integratedCollectionsSource,integratedSource);
+ const professionalTransferOutdated=integratedReportOutdated||integratedCollectionsOutdated;
+ const professionalExportSnapshot={integratedSource,integratedReportReceipt,integratedCollectionsSource,report:discharge.report,hasIntegratedCollections};
+ const latestProfessionalExport=useRef(professionalExportSnapshot);
+ latestProfessionalExport.current=professionalExportSnapshot;
  const therapySourceUnchanged=Boolean(therapeuticPlan&&therapyOriginalMetadata===therapySourceSnapshot(therapeuticPlan));
  // Only exact source strings returned by the service avoid the local free-text
  // heuristic. Edits are scanned normally; the server re-verifies source/token.
@@ -343,6 +367,8 @@ function ClinicalNoteEditor(){
  const therapyReviewValid=Boolean(therapyCaseCurrent&&hasTherapeuticReceipt(therapeuticReview)&&therapyValidatedSnapshot===therapyReviewSnapshot(buildNote()));
  const therapyRequired=Boolean(therapeuticPlan||plan.trim()||assessment?.treatment_suggestions.length);
  const exportBlocked=baseExportBlocked||(therapyRequired&&!therapyReviewValid);
+ const professionalReportExportBlocked=exportBlocked||integratedReportOutdated;
+ const professionalNoteExportBlocked=professionalReportExportBlocked||integratedCollectionsOutdated;
  const canSuggestTherapy=Boolean(age.trim()&&!numericStop&&!therapyWeightInvalid&&!privacyStop&&privacyAck&&!busy);
  const canValidateTherapy=Boolean(therapeuticPlan&&therapyCaseCurrent&&!privacyStop&&!numericStop&&!therapyWeightInvalid&&
    THERAPEUTIC_SECTION_KEYS.every(key=>therapeuticPlan.sections[key].trim())&&
@@ -424,11 +450,39 @@ function ClinicalNoteEditor(){
  }
  // Discharge documents are written after the plan: they need a new note review but do not change the clinical case.
  function touchDischarge(){setClinicianReviewed(false);}
- // The integrated report only fills an EMPTY professional report: an existing one is never overwritten.
- function useIntegratedReport(text:string):'added'|'exists'{
-   if(discharge.report.trim()) return 'exists';
-   setDischarge(current=>({...current,report:text}));
-   touchDischarge();
+ function recordIntegratedCollections(_collections:FinalDocumentCollections,publishable:boolean){
+   draftSession.setDraft(current=>current.encounter===encounter&&sameIntegratedSource(integratedSource,
+     {integration:current.integration,pastedText:current.workspaceText})
+       ? {...current,integratedCollectionsSource:publishable?integratedSource:null}
+       : current);
+ }
+ function recordIntegratedReport(source:IntegratedTransferSource,previousReport:string,generatedText:string,manualText?:string){
+   const appliedText=manualText?.trim() ? `${generatedText.trimEnd()}\n\n${liveCopy.addendum}\n${manualText.trim()}` : generatedText;
+   draftSession.setDraft(current=>{
+     if(current.encounter!==encounter||current.discharge.report!==previousReport||
+       !sameIntegratedSource(source,{integration:current.integration,pastedText:current.workspaceText})) return current;
+     return {...current,discharge:{...current.discharge,report:appliedText},clinicianReviewed:false,
+       integratedReportReceipt:{source,generatedText,appliedText,manualText}};
+   });
+   setReportReconciliation(null);
+ }
+ function useIntegratedReport(text:string):'added'|'exists'|'reconcile'{
+   const previousReport=discharge.report;
+   if(previousReport.trim()){
+     // A report written before any transfer remains independent and cannot be replaced here.
+     if(!integratedReportReceipt) return 'exists';
+     if(previousReport!==integratedReportReceipt.generatedText){
+       // Retain clinician edits, and omit a byte-identical old generated prefix when possible.
+       const manualText=previousReport===integratedReportReceipt.appliedText&&integratedReportReceipt.manualText!==undefined
+         ? integratedReportReceipt.manualText
+         : previousReport.startsWith(`${integratedReportReceipt.generatedText.trimEnd()}\n`)
+           ? previousReport.slice(integratedReportReceipt.generatedText.trimEnd().length).trimStart()
+           : previousReport;
+       setReportReconciliation({source:integratedSource,previousReport,generatedText:text,manualText});
+       return 'reconcile';
+     }
+   }
+   recordIntegratedReport(integratedSource,previousReport,text);
    return 'added';
  }
  function touch(){
@@ -900,11 +954,22 @@ function ClinicalNoteEditor(){
    }
  }
  async function doExport(format:'docx'|'pdf'|'json',part:ExportDocument='full'){
-   if (exportBlocked) return;
+   if(part==='patient'?exportBlocked:part==='professional-report'?professionalReportExportBlocked:professionalNoteExportBlocked) return;
    const revision=noteRevision.current;
    const planCourseTransfer=finalPlanTransferred&&workspacePlanTransfer&&finalPlanSource.evolution.length&&format!=='json'&&part!=='patient'
      ? {field:workspacePlanTransfer.field,source_text:workspacePlanTransfer.sourceText,evolution:finalPlanSource.evolution} : undefined;
-   const isCurrent=()=>active.current&&revision===noteRevision.current;
+   const isCurrent=()=>{
+     if(!active.current||revision!==noteRevision.current) return false;
+     if(part==='patient') return true;
+     const latest=latestProfessionalExport.current;
+     const includesCollections=part!=='professional-report';
+     const fromIntegration=integratedReportReceipt||latest.integratedReportReceipt||
+       (includesCollections&&(hasIntegratedCollections||latest.hasIntegratedCollections));
+     if(!fromIntegration) return true;
+     return sameIntegratedSource(integratedSource,latest.integratedSource)&&latest.report===discharge.report&&
+       latest.integratedReportReceipt===integratedReportReceipt&&(!includesCollections||
+         (latest.integratedCollectionsSource===integratedCollectionsSource&&latest.hasIntegratedCollections===hasIntegratedCollections));
+   };
    setApiError('');setApiBusy(true);
    try{
      const note=buildNote(true);
@@ -944,7 +1009,19 @@ function ClinicalNoteEditor(){
 
  const content=<>
    {tab==='text'&&<div className="space-y-4">
-    <IntegrationPanel quickEntry current={noteFields} structuredPlanActive={Boolean(therapeuticPlan)} onApply={applyWorkspace} onDraftChange={touchDischarge} onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/>
+    {reportReconciliation&&<section className={card} aria-labelledby="integrated-report-reconciliation-title" data-testid="integrated-report-reconciliation">
+     <h2 id="integrated-report-reconciliation-title" className="text-lg font-bold">{liveCopy.reconcileReport}</h2>
+     <div className="mt-3 grid gap-3 md:grid-cols-2">
+      <label><span className="label">{integrationCopy.reportsTitle}</span><textarea className="input min-h-32" readOnly value={reportReconciliation.generatedText}/></label>
+      <label><span className="label">{liveCopy.addendum}</span><textarea className="input min-h-32" value={reportReconciliation.manualText} onChange={event=>setReportReconciliation({...reportReconciliation,manualText:event.target.value})}/></label>
+     </div>
+     <div className="mt-3 flex flex-wrap gap-2">
+      <button type="button" className="btn-primary" disabled={!sameIntegratedSource(reportReconciliation.source,integratedSource)||reportReconciliation.previousReport!==discharge.report}
+       onClick={()=>recordIntegratedReport(reportReconciliation.source,reportReconciliation.previousReport,reportReconciliation.generatedText,reportReconciliation.manualText)}>{liveCopy.reconcileReport}</button>
+      <button type="button" className="btn-ghost" onClick={()=>setReportReconciliation(null)}>{ui('Cancelar')}</button>
+     </div>
+    </section>}
+    <IntegrationPanel quickEntry current={noteFields} structuredPlanActive={Boolean(therapeuticPlan)} onApply={applyWorkspace} onDraftChange={touchDischarge} onUseAsReport={useIntegratedReport} onReviewedCollections={recordIntegratedCollections} hasIdentifier={hasLocalIdentifierLabel}/>
     <details className={card} data-testid="note-advanced-text" open={advancedTextOpen} onToggle={event=>setAdvancedTextOpen(event.currentTarget.open)}>
       <summary className="min-h-11 cursor-pointer py-3 font-semibold">{integrationCopy.quickEntry.advanced}</summary>
       <FreeTextWorkspace sharedSource current={noteFields} finalCurrent={finalCurrent} onApply={applyWorkspace} onApplyProposal={applyProposalWorkspace} onApplyFinal={applyFinalWorkspace} onUndoWorkspace={undoWorkspace} structuredPlanActive={Boolean(therapeuticPlan)} structuredPlanTransferState={structuredPlanTransferState} onReviewStructuredPlan={reviewStructuredPlan} onGoExport={()=>setTab('export')} hasIdentifier={hasLocalIdentifierLabel}/>
@@ -1097,13 +1174,15 @@ function ClinicalNoteEditor(){
     <p>{pending===0?ui("✓ Sem cartões MCDT pendentes"):ui("STOP: {{count}} MCDT pendente(s) de aceitar/editar/rejeitar.", {count:pending})}</p>
     {assessmentLanguageChanged&&<p className="text-warn">{ui("O idioma mudou; atualize o apoio diagnóstico antes de exportar.")}</p>}
     {diagnosticStale&&assessment&&!assessmentLanguageChanged&&<p className="text-warn">{ui("A análise diagnóstica está desatualizada; pode exportar apenas se o médico aceitar explicitamente o estado atual.")}</p>}
-   </div><div className="mt-4 flex flex-wrap gap-2"><button disabled={exportBlocked} className="btn-primary" onClick={()=>void doExport('docx')}>Word (.docx)</button><button disabled={exportBlocked} className="btn-primary" onClick={()=>void doExport('pdf')}>PDF</button><button disabled={exportBlocked} className="btn-ghost" onClick={()=>void doExport('json')}>JSON</button></div>
+   </div>{professionalTransferOutdated&&<div role="status" className="mt-3 rounded-xl border border-warn p-3 text-warn" data-testid="integrated-transfer-outdated">
+     <p>{liveCopy.outdatedTransfer}</p><button type="button" className="btn-ghost mt-2" onClick={()=>setTab('text')}>{liveCopy.title}</button>
+   </div>}<div className="mt-4 flex flex-wrap gap-2"><button disabled={professionalNoteExportBlocked} className="btn-primary" onClick={()=>void doExport('docx')}>Word (.docx)</button><button disabled={professionalNoteExportBlocked} className="btn-primary" onClick={()=>void doExport('pdf')}>PDF</button><button disabled={professionalNoteExportBlocked} className="btn-ghost" onClick={()=>void doExport('json')}>JSON</button></div>
     <div className="mt-4 space-y-2" role="group" aria-label={ui('Documentos de alta (se exportan por separado)')} data-testid="discharge-documents"><p className="text-sm font-semibold">{ui('Documentos de alta (se exportan por separado)')}</p>
      <div className="flex flex-wrap items-center gap-2">
       <span className="text-sm">{ui('Informe profesional')}</span>
-      <button disabled={exportBlocked} className="btn-ghost" data-testid="export-professional-docx" aria-label={`${ui('Informe profesional')} · Word (.docx)`} onClick={()=>void doExport('docx','professional')}>Word (.docx)</button>
-      <button disabled={exportBlocked} className="btn-ghost" data-testid="export-professional-pdf" onClick={()=>void doExport('pdf','professional')}>{ui('PDF de la nota y el informe')}</button>
-      {discharge.report.trim()&&<button disabled={exportBlocked} className="btn-ghost" data-testid="export-professional-report-pdf" aria-describedby="professional-report-pdf-scope" onClick={()=>void doExport('pdf','professional-report')}>{ui('PDF solo del informe')}</button>}
+      <button disabled={professionalNoteExportBlocked} className="btn-ghost" data-testid="export-professional-docx" aria-label={`${ui('Informe profesional')} · Word (.docx)`} onClick={()=>void doExport('docx','professional')}>Word (.docx)</button>
+      <button disabled={professionalNoteExportBlocked} className="btn-ghost" data-testid="export-professional-pdf" onClick={()=>void doExport('pdf','professional')}>{ui('PDF de la nota y el informe')}</button>
+      {discharge.report.trim()&&<button disabled={professionalReportExportBlocked} className="btn-ghost" data-testid="export-professional-report-pdf" aria-describedby="professional-report-pdf-scope" onClick={()=>void doExport('pdf','professional-report')}>{ui('PDF solo del informe')}</button>}
      </div>
      {discharge.report.trim()&&<p id="professional-report-pdf-scope" className="text-xs text-muted">{ui('Incluye el texto revisado del informe. Para incluir los campos de la nota, elija el PDF de la nota y el informe.')}</p>}
      <div className="flex flex-wrap items-center gap-2"><span className="text-sm">{ui('Instrucciones para el paciente (documento aparte)')}</span><button disabled={exportBlocked||!discharge.instructions.trim()||patientPlaceholders} className="btn-ghost" data-testid="export-patient-docx" aria-label={`${ui('Instrucciones para el paciente (documento aparte)')} · Word (.docx)`} onClick={()=>void doExport('docx','patient')}>Word (.docx)</button><button disabled={exportBlocked||!discharge.instructions.trim()||patientPlaceholders} className="btn-ghost" data-testid="export-patient-pdf" aria-label={`${ui('Instrucciones para el paciente (documento aparte)')} · PDF`} onClick={()=>void doExport('pdf','patient')}>PDF</button></div>
@@ -1158,9 +1237,9 @@ function ClinicalNoteEditor(){
     {tabs.map(([id,label])=><button key={id} data-testid={`note-tab-${id}`} onClick={()=>setTab(id)} className={`min-h-[44px] rounded-lg px-3 py-2 text-sm font-semibold ${tab===id?'bg-primary text-primary-fg':'text-muted hover:bg-surface-2'}`} aria-current={tab===id?'page':undefined}>{tabLabel(id,label)}{id==='mcdt'&&pending>0?` (${pending})`:''}</button>)}
    </div></nav>
 
-   <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
+   <div className={`grid gap-4 ${tab==='text'?'':'lg:grid-cols-[minmax(0,1fr)_18rem]'}`}>
      <div className="min-w-0">{content}</div>
-     <aside className={`${card} h-fit lg:sticky lg:top-24`} aria-label={ui("Timeline clínica")}>
+     <aside className={`${card} h-fit ${tab==='text'?'':'lg:sticky lg:top-24'}`} aria-label={ui("Timeline clínica")}>
        <div className="flex items-center gap-2"><h2 className="font-bold">{ui("Timeline")}</h2><span className="chip ms-auto">{timeline.length}</span></div>
        <div className="mt-4 space-y-3 border-s border-border ps-4">
          {timelineItems.length?timelineItems.map((x,i)=><div key={i} className="relative text-sm"><span className="absolute -start-[21px] top-1.5 h-2 w-2 rounded-full bg-primary"/>{x.time_label&&<p className="text-xs font-semibold text-muted">{x.time_label}</p>}<p className="whitespace-pre-wrap break-words">{x.event}</p>{x.source&&<p className="mt-1 text-[11px] text-muted [overflow-wrap:anywhere]">{ui("Proveniência:")} {timelineSourceLabel(x.source)}</p>}</div>):<p className="text-sm text-muted">{ui("Sem eventos aceites ainda.")}</p>}

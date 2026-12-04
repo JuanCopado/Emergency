@@ -16,6 +16,8 @@ import { classifyFragment, QUICK_NEGATED_SYMPTOM, relativeObservation } from '..
 import { detectLanguage, documentTypeOf, isCorrectedReissue, supportOf } from './docinfo';
 import { judgeIdentities } from './identity';
 import { classesOf, sameListedClass } from './drugClasses';
+import { buildLiveReview, liveClinicalConflicts, liveConflicts, type LiveAddendum, type LiveReview } from './liveReview';
+export { addItemAddendum, setItemReviewed } from './liveReview';
 import {
   ANALYTES, CORE_SECTIONS, DRUG_SYNONYMS, HEADING_ALIASES, KNOWN_UNITS, LIST_SECTIONS, VITAL_RANGES,
   type Analyte, type Section,
@@ -97,6 +99,8 @@ export type IntegrationState = {
   inputLanguage?: string | null;
   /** ISO date of the current episode; defaults to the latest date of the current documents. */
   episodeDate: string | null;
+  liveReviewed?: Record<string, string>;
+  liveAddenda?: LiveAddendum[];
 };
 export type MedEntry = { itemKey: string; docId: string; scope: Scope; status: MedStatus; dose: string | null; freq: string | null; route: string | null; date: string | null; superseded: boolean; action: boolean };
 export type MedRow = {
@@ -129,6 +133,7 @@ export type IntegratedNote = {
   unsupported: string | null;
   /** Laboratory values replaced by a corrected re-issue of the same report (kept visible, marked as replaced). */
   replaced: { itemKey: string; factKey: string; byDocId: string }[];
+  liveReview?: LiveReview;
 };
 
 export const emptyState = (): IntegrationState => ({ docs: [], overrides: {}, manual: [], acknowledged: [], confirmedDocIds: [], inputLanguage: null, episodeDate: null });
@@ -348,10 +353,11 @@ const analyteRegex = (analyte: Analyte) => {
 const ANALYTE_RES = ANALYTES.map(analyte => ({ analyte, re: analyteRegex(analyte) }));
 const UNIT_RE = /^\s*((?:x\s*)?10\s*[\^e]\s*\d\s*\/\s*[µμu]?l|\/\s*(?:[µμu]l|mm3|mm³)|[a-zµμ%][a-zµμ0-9%/^.·]{0,12})/iu;
 const COLLECTION_AFTER = new RegExp(`^\\s*\\(?\\s*${COLLECTION_TOKEN}\\s+(?:${DATE_TOKEN}\\s+)?(\\d{1,2}:\\d{2})`);
+const INLINE_RESULT_TIME = /^\s*\(?\s*(?:a las|as|at)\s+([01]?\d|2[0-3]):([0-5]\d)\b/u;
 const sampleOf = (folded: string): Fact['sample'] =>
   /\b(?:arterial|gsa|abg)\b/.test(folded) ? 'arterial' : /\b(?:venos[ao]|venous|vbg)\b/.test(folded) ? 'venous' : /\b(?:capilar|capillary)\b/.test(folded) ? 'capillary' : null;
 
-function parseLabs(folded: string, ctx: Ctx, gasOnly?: boolean): Fact[] {
+function parseLabs(folded: string, ctx: Ctx, gasOnly?: boolean, liveDocument = false): Fact[] {
   const facts: Fact[] = [];
   const sample = sampleOf(folded);
   for (const { analyte, re } of ANALYTE_RES) {
@@ -363,13 +369,16 @@ function parseLabs(folded: string, ctx: Ctx, gasOnly?: boolean): Fact[] {
       const candidate = unitMatch ? canonUnit((unitMatch[1] ?? '').replace(/[.,;:]+$/, '')) : '';
       const known = candidate && (KNOWN_UNITS.has(candidate) || candidate in (analyte.units ?? {})) ? candidate : null;
       if (gasOnly === true && !analyte.gas) continue;
+      const afterUnit = known && unitMatch ? after.slice(unitMatch[0].length) : after;
       const tail = COLLECTION_AFTER.exec(unitMatch ? after.slice(unitMatch[0].length) : after);
+      const inlineTime = liveDocument ? INLINE_RESULT_TIME.exec(afterUnit) : null;
       const own = match[1] ? toIso(match[1]) : null;
       const thousands = known !== null && /^\/µl$/.test(known) && /^\d{1,3}(?:\.\d{3})+$/.test(value);
       facts.push({
         kind: analyte.gas ? 'gas' : 'lab', key: analyte.key, name: analyte.label, value: `${match[4] ?? ''}${value}`, unit: known,
         numeric: thousands ? Number(value.replace(/\./g, '')) : ambiguousNumber(value) ? null : toNumber(value),
-        date: own ?? (tail?.[1] ? toIso(tail[1]) : null) ?? ctx.date, time: match[2] ? match[2].padStart(5, '0') : tail?.[2] ?? (own ? null : ctx.time),
+        date: own ?? (tail?.[1] ? toIso(tail[1]) : null) ?? ctx.date,
+        time: match[2] ? match[2].padStart(5, '0') : tail?.[2] ?? (inlineTime ? `${inlineTime[1]!.padStart(2, '0')}:${inlineTime[2]}` : own ? null : ctx.time),
         sample: analyte.gas ? sample : null, relative: match[3] ? match[3].replace(/\s+/g, ' ') : null, unitImplied: null,
       });
     }
@@ -905,9 +914,20 @@ type IntegrationOptions = {
   effectivePlan?: { docId: string; start: number };
   /** Raw encounter prose from the quick-note input, never an imported record. */
   quickPasteId?: string;
+  liveDocument?: boolean;
 };
 
 export function integrate(state: IntegrationState, options: IntegrationOptions = {}): IntegratedNote {
+  if (options.liveDocument && Object.keys(state.overrides).length) {
+    // An override from an older draft must not hide a participant before the canonical conflicts are evaluated.
+    const original = integrateWithOverrides({ ...state, overrides: {} }, options);
+    const locked = new Set(original.liveReview?.conflicts.flatMap(conflict => conflict.itemKeys));
+    return integrateWithOverrides(state, options, locked);
+  }
+  return integrateWithOverrides(state, options);
+}
+
+function integrateWithOverrides(state: IntegrationState, options: IntegrationOptions, locked: Set<string> = new Set()): IntegratedNote {
   const flagsMap = new Map<string, Flag>();
   const addFlag = (code: FlagCode, severity: Flag['severity'], itemKeys: string[], docIds: string[], params: Record<string, string> = {}) => {
     const id = flagId(code, [...itemKeys, ...docIds, ...Object.values(params)]);
@@ -977,10 +997,11 @@ export function integrate(state: IntegrationState, options: IntegrationOptions =
       let section = raw.section;
       if (correction) section = correction.kind === 'allergy' ? 'allergies' : 'meds';
       const facts = section === 'vitals' || section === 'labs' || section === 'blood_gas' || section === 'unassigned' || section === 'other_tests' || section === 'ecg' || section === 'ultrasound'
-        ? [...parseVitals(folded, { ...factCtx, time }), ...parseLabs(folded, factCtx)] : [];
+        ? [...parseVitals(folded, { ...factCtx, time }), ...parseLabs(folded, factCtx, undefined, options.liveDocument)] : [];
       const negation = detectNegations(folded);
       const key = itemKeyOf(doc.id, section, text, seen);
-      const dupKey = `${section}|${doc.scope}|${norm(text)}${medicationNegated ? '|medication-negated' : ''}`;
+      const resultTimes = options.liveDocument ? facts.filter(fact => fact.kind !== 'vital').map(fact => [fact.date, fact.time, fact.relative]) : [];
+      const dupKey = `${section}|${doc.scope}|${norm(text)}${medicationNegated ? '|medication-negated' : ''}${resultTimes.length ? JSON.stringify(resultTimes) : ''}`;
       const marked = /\bduplicad\w*|\bduplicate\b|registro duplicado/.test(folded);
       if (marked) {
         const core = norm(text).replace(/\(?\s*(?:duplicad\w*|registro duplicado|duplicate\w*)[^)]*\)?/g, '').replace(/[.\s]+$/, '');
@@ -1023,8 +1044,10 @@ export function integrate(state: IntegrationState, options: IntegrationOptions =
   for (const orphan of orphans) addFlag('orphan_correction', 'warn', [orphan.key], [], {});
   const visible: Item[] = [];
   const removedItems: IntegratedNote['removedItems'] = [];
+  const conflicts = options.liveDocument ? liveConflicts(state, items) : [];
+  for (const conflict of conflicts) for (const key of conflict.itemKeys) locked.add(key);
   for (const item of items) {
-    const override = state.overrides[item.key];
+    const override = locked.has(item.key) ? undefined : state.overrides[item.key];
     if (override?.deleted) {
       removedItems.push({ key: item.key, section: override.section ?? item.section, text: override.text?.trim() || item.raw });
       continue;
@@ -1202,7 +1225,9 @@ export function integrate(state: IntegrationState, options: IntegrationOptions =
 
   // "Not documented" is only said of a section with no text at all; text that could not be classified is reported as such.
   const missing = CORE_SECTIONS.filter(section => !visible.some(item => item.section === section && item.text.trim()));
-  return { items: visible, removedItems, flags: [...flagsMap.values()], meds, series, missing, orphans, blocking: quarantined.length > 0, referenceDate, quarantined, needsReference: verdict.needsReference && quarantined.length > 0, referenceDocId: verdict.reference, docTypes, corrections, unsupported, replaced };
+  if (options.liveDocument) conflicts.push(...liveClinicalConflicts(state, visible, flagsMap.values()));
+  return { items: visible, removedItems, flags: [...flagsMap.values()], meds, series, missing, orphans, blocking: quarantined.length > 0, referenceDate, quarantined, needsReference: verdict.needsReference && quarantined.length > 0, referenceDocId: verdict.reference, docTypes, corrections, unsupported, replaced,
+    ...(options.liveDocument ? { liveReview: buildLiveReview(state, visible, conflicts) } : {}) };
 }
 
 /** Suggested scope of a newly added document: clearly older than the current episode means "earlier report". */
@@ -1214,7 +1239,8 @@ export function suggestScope(state: IntegrationState, doc: SourceDoc, pastedText
 }
 
 /* ---------- keeping the clinician's work across re-extraction ---------- */
-export function setOverride(state: IntegrationState, key: string, patch: Override): IntegrationState {
+export function setOverride(state: IntegrationState, key: string, patch: Override, note?: IntegratedNote): IntegrationState {
+  if (note?.liveReview?.items[key]?.locked) return state;
   const next = { ...state.overrides[key], ...patch };
   const empty = next.text === undefined && !next.deleted && !next.section;
   const overrides = { ...state.overrides };

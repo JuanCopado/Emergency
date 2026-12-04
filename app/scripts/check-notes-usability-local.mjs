@@ -76,18 +76,22 @@ try {
     page.getByRole('button', { name: copy.addFiles, exact: true }).first().click(),
   ]);
   await chooser.setFiles(fixture);
-  await page.getByTestId('integration-docs').getByText('INFORME_SINTETICO.pdf', { exact: true }).waitFor();
+  await page.getByTestId('integration-docs').locator('strong').filter({ hasText: 'INFORME_SINTETICO.pdf' }).waitFor();
   await page.getByTestId('integration-extract').click();
+  assert.equal(await page.getByTestId('integration-apply').isDisabled(), true);
+  await page.getByTestId('live-review-routine').click();
   const integrated = page.getByTestId('integration-report');
   await integrated.waitFor();
   const extracted = await integrated.inputValue();
   for (const literal of ['asma sintetica', 'medicacion de prueba sin pauta', 'tos sintetica', 'hemoglobina 13 g/dL']) assert.ok(extracted.includes(literal), `missing PDF literal: ${literal}`);
   report.journeys.push({ id: 'shortcut-real-pdf-parser', result: 'PASS' });
 
+  await page.getByTestId('live-toggle-sources').click();
   await page.getByTestId('free-text-original').fill('Motivo de consulta: revision del texto pegado');
   assert.equal(await page.getByTestId('integration-apply').isDisabled(), true);
   assert.equal(await page.getByTestId('integration-copy').isDisabled(), true);
   await page.getByTestId('integration-extract').click();
+  await page.getByTestId('live-review-routine').click();
   assert.ok((await integrated.inputValue()).includes('revision del texto pegado'));
   await page.getByTestId('integration-apply').click();
   await page.getByTestId('integration-apply').click();
@@ -149,16 +153,20 @@ for literal in ['asma sintetica', 'revision del texto pegado', 'medicacion de pr
   await page.getByTestId('integration-extract').click();
   let item = page.getByTestId('integration-item');
   assert.equal(await item.count(), 1);
+  await item.locator('summary').filter({ hasText: copy.quickEntry.edit }).click();
   await item.getByRole('textbox').fill('texto corregido sintetico');
   await item.getByRole('button', { name: copy.deleteItem, exact: true }).click();
   assert.equal(await page.getByTestId('integration-item').count(), 0);
   await page.getByRole('button', { name: copy.restoreItem, exact: true }).click();
   item = page.getByTestId('integration-item');
+  await item.locator('summary').filter({ hasText: copy.quickEntry.edit }).click();
   assert.equal(await item.getByRole('textbox').inputValue(), 'texto corregido sintetico');
   await item.getByRole('button', { name: new RegExp(copy.consult) }).click();
   assert.ok((await page.getByTestId('integration-quote').innerText()).includes('texto original sintetico'));
   report.journeys.push({ id: 'restore-last-fragment-and-original-quote', result: 'PASS' });
 
+  await page.getByTestId('live-toggle-sources').click();
+  await page.getByTestId('note-advanced-text').locator('summary').click();
   await page.getByTestId('free-text-structure').click();
   await page.getByTestId('free-text-generate').click();
   const final = await page.getByTestId('free-text-final').inputValue();

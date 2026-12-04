@@ -67,7 +67,9 @@ it('opens the document selector from the start of the text tab and applies the s
   expect(fileInput).toBeVisible();
   expect(fileInput).toHaveAccessibleName('Añadir PDF o ficheros de texto');
   await user.upload(fileInput, new File(['Antecedentes: dato de prueba'], 'informe.txt', { type: 'text/plain' }));
-  await user.click(await screen.findByTestId('integration-apply'));
+  expect(await screen.findByTestId('integration-apply')).toBeDisabled();
+  await user.click(screen.getByTestId('live-review-item'));
+  await user.click(screen.getByTestId('integration-apply'));
   await user.click(screen.getByTestId('integration-apply'));
   await user.click(screen.getByTestId('note-tab-history'));
   expect(screen.getByLabelText(/^Antecedentes/)).toHaveValue('dato de prueba');
