@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.request
 
 ROOT = Path(__file__).resolve().parent
 REV = 'e3ea4dc41d2f92d69fad0bad99c9460d948cc640'
@@ -54,7 +55,8 @@ with tempfile.TemporaryDirectory(prefix='Emergency QA con espacios ') as work:
     filt=dict(os.environ,LOCALAPPDATA=str(home/'local'),APPDATA=str(home/'roaming'),OneDrive=str(home/'One Drive'),
               ProgramFiles=str(home/'programs'),ProgramW6432=str(home/'programs'),SystemDrive=str(home/'disk'),VIRTUAL_ENV='',
               SystemRoot=str(fake_win),COMSPEC=str(cmd),PATH=str(blank))
-    installer_case = os.environ.get('QA_CASE') == 'official-installer'
+    bundled_case = os.environ.get('QA_CASE') == 'bundled-installer'
+    installer_case = os.environ.get('QA_CASE') in ('official-installer','bundled-installer')
     if not installer_case:
         run([bad,'-I','-c','import sys; assert sys.version_info[:2]==(3,11)'],check=True)
         rejected('no-runtime-clear-diagnostic',probe(probe_kit,filt))
@@ -85,36 +87,57 @@ with tempfile.TemporaryDirectory(prefix='Emergency QA con espacios ') as work:
     assert run(['git','cat-file','-t',REV],capture_output=True,check=True).stdout.strip()=='commit'
     run(['git','-c','core.autocrlf=false','clone','--quiet','--no-checkout','--no-hardlinks','.',app],check=True)
     run(['git','-C',app,'config','core.autocrlf','false'],check=True)
+    run(['git','-C',app,'config','core.longpaths','true'],check=True)
     run(['git','-C',app,'checkout','--quiet','--detach',REV],check=True)
     run(['git','-C',app,'remote','set-url','origin','https://github.com/JuanCopado/Emergency.git'],check=True)
     # Apply an actual Internet Zone.Identifier ADS to the extracted fixture.
     for f in kit_files:
         with open(str(kit/f)+':Zone.Identifier','w',encoding='ascii') as marker:
             marker.write('[ZoneTransfer]\nZoneId=3\n')
+    assert not run(['git','-C',app,'status','--porcelain'],check=True,capture_output=True).stdout, 'seed checkout must be clean'
     env=dict(os.environ,LOCALAPPDATA=filt['LOCALAPPDATA'],APPDATA=filt['APPDATA'],VIRTUAL_ENV='')
     if not installer_case: env['PATH']=str(broken)+os.pathsep+env['PATH']
     if installer_case:
-        # Windows hosted images have global tooling. Use a disposable user directory,
-        # ignore the host Python registry via a probe-only reg.exe in the kit directory,
-        # and expose the genuine System32 tools while masking the optional global py.exe.
-        # The real PS, curl, signed installer, CPython, cmd, Git, Node and pip all run natively.
+        # Dedicated hosted VM; retain its authentic Windows and Program Files for MSI.
+        # Only the CMD discovery probes get an empty search result for its pre-existing registry.
         shutil.copyfile(blank/'where.exe',kit/'reg.exe')
-        run([cmd,'/d','/c','mklink','/J',str(fake_win/'System32'),str(Path(os.environ['SystemRoot'])/'System32')],check=True)
-        system32=Path(os.environ['SystemRoot'])/'System32'
+        system_root=Path(os.environ['SystemRoot'])
+        system32=system_root/'System32'
         git_dir=Path(shutil.which('git.exe')).parent
         node_dir=Path(shutil.which('node.exe')).parent
-        env.update(filt)
         env.update(PATH=os.pathsep.join(map(str,[blank,git_dir,node_dir,system32])),COMSPEC=str(cmd))
-        env['SystemRoot']=str(fake_win)
+        # Temporarily hide only the global py launcher if this disposable VM has one.
+        # atexit restores it even on an assertion or exception; runner itself is discarded.
+        import atexit
+        global_py=system_root/'py.exe'
+        if global_py.exists():
+            backup=global_py.with_suffix('.pr196-qa-backup')
+            assert not backup.exists()
+            global_py.rename(backup)
+            atexit.register(backup.rename,global_py)
+        if bundled_case:
+            filename='python-3.12.10-amd64.exe'
+            package=kit/filename
+            with urllib.request.urlopen('https://www.python.org/ftp/python/3.12.10/'+filename,timeout=120) as source, package.open('wb') as dest:
+                shutil.copyfileobj(source,dest)
+            fingerprint=hashlib.sha256(package.read_bytes()).hexdigest()
+            assert package.stat().st_size==26964224 and fingerprint=='67b5635e80ea51072b87941312d00ec8927c4db9ba18938f7ad2d27b328b95fb'
+            with open(str(package)+':Zone.Identifier','w',encoding='ascii') as marker:
+                marker.write('[ZoneTransfer]\nZoneId=3\n')
+            print('Adjacent official installer:',package.stat().st_size,'bytes',fingerprint,flush=True)
         # Independent check that no candidate exists before installation.
         no_python=probe(kit,env)
         rejected('no-visible-python-before-real-install',no_python)
         print('BEGIN real installer with empty private runtime and no visible interpreter',flush=True)
     full=run([cmd,'/d','/c','call ABRIR_EMERGENCY.cmd --check'],cwd=kit,env=env,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=900)
     print(full.stdout,flush=True)
+    if full.returncode and installer_case:
+        for log in (Path(filt['LOCALAPPDATA'])/'Emergency-Evaluaciones/Entornos').glob('instalacion-*/instalacion.log'):
+            print('INSTALLER LOG',log.read_text(encoding='utf-8-sig',errors='replace')[-5500:],flush=True)
     assert full.returncode==0,full.returncode
     if installer_case:
-        assert 'Descargando el instalador oficial' in full.stdout and 'Preparando Python 3.12 x64' in full.stdout
+        assert ('Descargando el instalador oficial' in full.stdout) is (not bundled_case)
+        assert 'Preparando Python 3.12 x64' in full.stdout
         installed=list((Path(filt['LOCALAPPDATA'])/'Emergency-Evaluaciones/Entornos').glob('CPython-3.12-x64*/python.exe'))
         assert len(installed)==1,installed
         run([installed[0],'-I','-c',"import sys,sysconfig;print(sys.executable,sys.version,sysconfig.get_platform());assert sys.version_info[:3]==(3,12,10) and sysconfig.get_platform()=='win-amd64'"],check=True)

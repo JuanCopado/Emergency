@@ -67,11 +67,13 @@ def clean_environment():
 def prepare_source(folder, revision, git, env, repository=REPOSITORY):
     source = managed_path(folder / 'copia')
     if not source.exists():
-        with tempfile.TemporaryDirectory(prefix='.descarga-', dir=folder) as temp:
+        with tempfile.TemporaryDirectory(prefix='.descarga-', dir=folder.parent) as temp:
             staging = Path(temp) / 'copia'
             run([git, 'init', '--quiet', '--template=', str(staging)], folder, env)
             run([git, 'remote', 'add', 'origin', repository], staging, env)
             run([git, 'config', '--local', 'core.autocrlf', 'false'], staging, env)
+            if WINDOWS:
+                run([git, 'config', '--local', 'core.longpaths', 'true'], staging, env)
             run([git, 'fetch', '--depth=1', '--no-tags', 'origin', revision], staging, env)
             actual = run([git, 'rev-parse', 'FETCH_HEAD^{commit}'], staging, env, capture=True).strip()
             if actual != revision:
