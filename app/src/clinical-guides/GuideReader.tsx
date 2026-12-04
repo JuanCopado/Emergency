@@ -17,7 +17,9 @@ function InlineSource({text}:{text:string}) {
     return part;
   })}</>;
 }
-export function GuideReader({guide,lang}:{guide:CanonicalGuide;lang:string}) {
+import {ShockEnergy} from './ShockEnergy';
+export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;lang:string;hideEnergy?:boolean}) {
+  const energy=!hideEnergy&&<ShockEnergy id={guide.id} lang={lang}/>;
   const reviewCopy=guideReview(guide.id,lang);
   const local=lang==='es'||lang==='pt';
   const pt=lang==='pt';
@@ -35,7 +37,7 @@ export function GuideReader({guide,lang}:{guide:CanonicalGuide;lang:string}) {
   </section>;
   const sodium=import.meta.env.DEV && guide.id==='sodium-emergencies';
   if(reviewCopy && !local && lang!=='fr') return <ReviewText id={guide.id} lang={lang}/>;
-  if(lang==='fr') return <>
+  if(lang==='fr') return <>{energy}
     {sodium ? <SodiumReview lang="fr"/> : <section className="clinical-flow" lang="fr">
       <h2>Repères pour la simulation</h2>
       <ol className="guide-path">{frenchAxes[guide.id as keyof typeof frenchAxes]?.map((label,i)=>
@@ -47,7 +49,7 @@ export function GuideReader({guide,lang}:{guide:CanonicalGuide;lang:string}) {
         </div>
         <div className="flow-node hot">
         <h3>Adulte · fibrillation ventriculaire ou tachycardie ventriculaire sans pouls</h3>
-        <p>Premier choc biphasique rectiligne ou exponentiel tronqué · <strong>≥150 J</strong>. Onde biphasique pulsée · <strong>130–150 J</strong>.</p>
+        <p>ERC/RCUK 2025 · Premier choc biphasique rectiligne ou exponentiel tronqué · <strong>≥150 J</strong>. Onde biphasique pulsée · <strong>130–150 J</strong>.</p>
         <p>Reprendre immédiatement les compressions pendant 2 minutes. Si le premier choc échoue, augmenter l’énergie des chocs suivants si le défibrillateur le permet.</p>
         <a className="underline" href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines">Réanimation avancée de l’adulte · RCUK 2025 (anglais)</a>
         </div>
@@ -65,6 +67,7 @@ export function GuideReader({guide,lang}:{guide:CanonicalGuide;lang:string}) {
   if(!local) return original;
   const dedicated=hasFlow(guide.id,lang)||guide.id==='sedoanalgesia';
   return <>
+    {energy}
     {urgent(guide.id)?<UrgentFlow id={guide.id} lang={lang}/>:guide.id==='sedoanalgesia'?<Sedation lang={lang}/>:dedicated?<ClinicalFlow id={guide.id} lang={lang}/>:import.meta.env.DEV?<DecisionPath id={guide.id} pt={pt}/>:
       <section className="clinical-flow" data-testid="guide-overview">
         <h2>{pt?'Questões para a revisão':'Claves para la revisión'}</h2>

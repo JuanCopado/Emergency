@@ -1,3 +1,4 @@
+import {ShockEnergy} from '../clinical-guides/ShockEnergy';
 import {levelLabel} from '../clinical-guides/levelLabel';
 import {Ventilation} from '../components/Ventilation';
 import MiniMarkdown from '../components/MiniMarkdown';
@@ -56,7 +57,7 @@ export default function Procedures() {
   const sheet=original&&i18n.resolvedLanguage==='es'&&import.meta.env.DEV?{...original,provenance:{...original.provenance,family_preamble:readEs(original.provenance.family_preamble),sections:Object.fromEntries(Object.entries(original.provenance.sections).map(([k,v])=>[k,readEs(v)]))}}:original;
   if (id) return <div lang="es" className="space-y-4">
     <Link className="btn-ghost" to="/procedures">← Procedimientos</Link>
-    {!procedure ? <h1 className="text-2xl font-bold">Procedimiento no encontrado</h1> : <article className="space-y-4">
+    {!procedure ? <h1 className="text-2xl font-bold">Procedimiento no encontrado</h1> : <article className="clinical-guide-sheet space-y-4">
       <header className="card p-5 space-y-2">
         <p className="section-title">{procedure.id} · {levelLabel(procedure.level,i18n.resolvedLanguage)}</p>
         <h1 className="text-2xl font-extrabold">{sheet?.name || procedure.name}</h1>
@@ -69,7 +70,8 @@ export default function Procedures() {
       </div>
       {import.meta.env.DEV&&procedure.id==="PROC-AIR-021"&&<Ventilation/>}
       {sheet ? <>
-        <nav className="flex flex-wrap gap-2" aria-label="Secciones del procedimiento">
+        <ShockEnergy id={id} lang="es"/>
+        <nav className="no-print flex flex-wrap gap-2" aria-label="Secciones del procedimiento">
           {['STOP', 'Confirmación', 'Técnica paso a paso', 'Complicaciones', 'Fuentes'].map(title => <a key={title} href={`#${sectionId(title)}`} className="btn-ghost">{title==="STOP"?"Detener y reevaluar":title}</a>)}
         </nav>
         <p className="text-sm text-muted">Ficha de consulta · revisión clínica pendiente · no sustituye entrenamiento ni revisión clínica.</p>

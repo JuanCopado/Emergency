@@ -236,7 +236,7 @@ export default function ClinicalGuides() {
         ) : null}
 
 
-        {canonicalGuide ? <GuideReader guide={canonicalGuide} lang={lang} /> : null}
+        {canonicalGuide ? <GuideReader hideEnergy={id==='asystole-pea'} guide={canonicalGuide} lang={lang} /> : null}
         <CountryReferences key={id} moduleId={id} />
         {canonicalGuide?.id === 'arrhythmias-cardiac-arrest' ? <ResuscitationCircuits base="/guides" /> : null}
         {canonicalGuide && <ChestPainCircuits moduleId={canonicalGuide.id} base="/guides" />}
