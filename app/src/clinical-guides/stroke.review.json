@@ -1,0 +1,197 @@
+{
+  "es": {
+    "title": "Ictus isquémico agudo",
+    "back": "Guías",
+    "fullscreen": "Pantalla completa",
+    "print": "Imprimir / guardar PDF",
+    "warning": "Simulación · pendiente de validación médica",
+    "summary": "Texto íntegro y precauciones",
+    "body": [
+      "Registrar el inicio o la última vez en el estado habitual, glucemia, temperatura, oxigenación, anticoagulantes, convulsiones, traumatismo y capacidad funcional previa. Repetir la exploración neurológica dirigida. Proteger la vía aérea si procede sin retrasar el diagnóstico urgente.",
+      "Activar inmediatamente el código ictus. Obtener imágenes cerebrales sin contraste y estudios vasculares según los recursos locales, sin demoras evitables.",
+      "Valorar déficit incapacitante, hemorragia, oclusión de gran vaso y cuadros que imitan un ictus. Una puntuación baja en la escala de ictus NIHSS no descarta por sí sola un déficit incapacitante.",
+      "Verificar el trombolítico vigente, la dosis por peso, la ventana temporal o los criterios de imagen, los requisitos de presión arterial y las contraindicaciones. Evaluar la trombectomía independientemente de la elegibilidad para trombólisis.",
+      "Vigilar vía aérea, glucemia, temperatura, presión arterial y evolución neurológica. Ingresar o trasladar a una unidad capacitada para atender ictus."
+    ]
+  },
+  "pt": {
+    "title": "Acidente vascular cerebral isquémico agudo",
+    "back": "Guias",
+    "fullscreen": "Ecrã inteiro",
+    "print": "Imprimir / guardar PDF",
+    "warning": "Simulação · aguarda validação médica",
+    "summary": "Texto integral e precauções",
+    "body": [
+      "Registar o início ou a última vez no estado habitual, glicemia, temperatura, oxigenação, anticoagulantes, convulsões, traumatismo e autonomia prévia. Repetir o exame neurológico dirigido. Proteger a via aérea quando necessário sem atrasar o diagnóstico urgente.",
+      "Ativar imediatamente a Via Verde AVC. Obter imagem cerebral sem contraste e estudo vascular de acordo com os recursos locais, sem atrasos evitáveis.",
+      "Avaliar défice incapacitante, hemorragia, oclusão de grande vaso e situações que simulam AVC. Uma pontuação baixa na escala NIHSS não exclui, por si só, um défice incapacitante.",
+      "Confirmar o trombolítico em vigor, a dose por peso, a janela temporal ou os critérios de imagem, os requisitos de pressão arterial e as contraindicações. Avaliar a trombectomia independentemente da elegibilidade para trombólise.",
+      "Vigiar via aérea, glicemia, temperatura, pressão arterial e evolução neurológica. Internar ou transferir para uma unidade com capacidade para tratar AVC."
+    ]
+  },
+  "fr": {
+    "title": "Accident vasculaire cérébral ischémique aigu",
+    "back": "Guides",
+    "fullscreen": "Plein écran",
+    "print": "Imprimer / enregistrer en PDF",
+    "warning": "Simulation · validation médicale en attente",
+    "summary": "Texte intégral et précautions",
+    "body": [
+      "Préciser le début ou le dernier moment où le patient était dans son état habituel, la glycémie, la température, l’oxygénation, les anticoagulants, les convulsions, les traumatismes et l’autonomie antérieure. Répéter l’examen neurologique ciblé. Protéger les voies aériennes si nécessaire sans retarder le diagnostic urgent.",
+      "Activer immédiatement la filière neurovasculaire. Obtenir sans délai évitable une imagerie cérébrale sans contraste et une imagerie vasculaire selon les moyens disponibles.",
+      "Évaluer le caractère invalidant du déficit, rechercher une hémorragie, une occlusion d’un gros vaisseau et les diagnostics différentiels. Un score NIHSS faible ne suffit pas à exclure un déficit invalidant.",
+      "Vérifier le thrombolytique recommandé, la dose selon le poids, la fenêtre temporelle ou les critères d’imagerie, les exigences tensionnelles et les contre-indications. Évaluer la possibilité d’une thrombectomie indépendamment de l’éligibilité à la thrombolyse.",
+      "Surveiller les voies aériennes, la glycémie, la température, la pression artérielle et l’évolution neurologique. Hospitaliser ou transférer dans une unité adaptée à la prise en charge des AVC."
+    ]
+  },
+  "de": {
+    "title": "Akuter ischämischer Schlaganfall",
+    "back": "Leitfäden",
+    "fullscreen": "Vollbild",
+    "print": "Drucken / als PDF speichern",
+    "warning": "Simulation · ärztliche Prüfung ausstehend",
+    "summary": "Volltext und Vorsichtsmaßnahmen",
+    "body": [
+      "Symptombeginn oder letzten Zeitpunkt im gewohnten Zustand, Blutzucker, Temperatur, Oxygenierung, Antikoagulation, Krampfanfälle, Trauma und vorheriges Funktionsniveau erfassen. Gezielt und wiederholt neurologisch untersuchen. Bei Bedarf die Atemwege sichern, ohne die dringliche Diagnostik zu verzögern.",
+      "Sofort den Schlaganfallalarm auslösen. Unverzüglich zerebrale Bildgebung ohne Kontrastmittel und je nach örtlichen Möglichkeiten Gefäßbildgebung veranlassen.",
+      "Auf behindernde Ausfälle, Blutung, Verschluss eines großen Gefäßes und Erkrankungen mit ähnlichen Symptomen prüfen. Ein niedriger NIHSS-Wert allein schließt einen behindernden Ausfall nicht aus.",
+      "Aktuell empfohlenes Thrombolytikum, gewichtsbezogene Dosis, Zeitfenster oder Bildgebungskriterien, Blutdruckvorgaben und Kontraindikationen prüfen. Die Eignung zur Thrombektomie unabhängig von der Eignung zur Thrombolyse beurteilen.",
+      "Atemwege, Blutzucker, Temperatur, Blutdruck und neurologischen Verlauf überwachen. In eine für Schlaganfallversorgung geeignete Einheit aufnehmen oder verlegen."
+    ]
+  },
+  "it": {
+    "title": "Ictus ischemico acuto",
+    "back": "Guide",
+    "fullscreen": "Schermo intero",
+    "print": "Stampa / salva PDF",
+    "warning": "Simulazione · in attesa di validazione medica",
+    "summary": "Testo integrale e precauzioni",
+    "body": [
+      "Registrare esordio o ultimo momento noto nelle condizioni abituali, glicemia, temperatura, ossigenazione, anticoagulanti, convulsioni, traumi e autonomia precedente. Ripetere l’esame neurologico mirato. Se necessario proteggere le vie aeree senza ritardare la diagnosi urgente.",
+      "Attivare subito il percorso ictus. Eseguire senza ritardi evitabili esami di neuroimmagine senza contrasto e uno studio vascolare secondo le risorse locali.",
+      "Valutare deficit invalidanti, emorragia, occlusione di un grosso vaso e condizioni che simulano un ictus. Un punteggio NIHSS basso da solo non esclude un deficit invalidante.",
+      "Verificare il trombolitico attualmente raccomandato, la dose in base al peso, la finestra temporale o i criteri radiologici, i requisiti pressori e le controindicazioni. Valutare la trombectomia indipendentemente dall’idoneità alla trombolisi.",
+      "Monitorare vie aeree, glicemia, temperatura, pressione arteriosa ed evoluzione neurologica. Ricoverare o trasferire in un’unità attrezzata per l’ictus."
+    ]
+  },
+  "zh": {
+    "title": "急性缺血性卒中",
+    "back": "指南",
+    "fullscreen": "全屏",
+    "print": "打印或保存为 PDF",
+    "warning": "仅供模拟，尚待医学审核",
+    "summary": "全文与注意事项",
+    "body": [
+      "明确发病时间或最后一次处于平常状态的时间，评估血糖、体温、氧合、抗凝药使用情况、惊厥、外伤和既往功能状态。反复进行有针对性的神经系统检查。必要时保护气道，避免延误紧急诊断。",
+      "立即启动卒中流程。根据当地条件尽快完成脑部平扫和血管成像，避免不必要的延误。",
+      "评估致残性神经功能缺损、出血、大血管闭塞及卒中模拟疾病。不能仅因美国国立卫生研究院卒中量表（NIHSS）评分低而排除致残性缺损。",
+      "核实当前推荐的溶栓药、按体重计算的剂量、时间窗或影像学标准、血压要求及禁忌证。无论是否适合溶栓，均应独立评估取栓的适应性。",
+      "监测气道、血糖、体温、血压和神经功能变化。收入或转至具备卒中救治能力的病区。"
+    ]
+  },
+  "ja": {
+    "title": "急性期脳梗塞",
+    "back": "ガイド",
+    "fullscreen": "全画面",
+    "print": "印刷・PDF保存",
+    "warning": "シミュレーション用・医学的検証待ち",
+    "summary": "全文と注意事項",
+    "body": [
+      "発症時刻または最終健常確認時刻、血糖、体温、酸素化、抗凝固薬、けいれん、外傷、発症前の生活機能を確認する。神経学的診察を繰り返し、必要時には緊急診断を遅らせずに気道を確保する。",
+      "直ちに脳卒中診療体制を起動する。施設の体制に応じて頭部単純画像検査と血管画像検査を遅滞なく行う。",
+      "生活に支障を来す神経脱落症状、出血、主幹動脈閉塞、脳卒中に似た病態を評価する。脳卒中重症度尺度（NIHSS）の低値だけで生活に支障を来す障害を否定しない。",
+      "現在推奨される血栓溶解薬、体重別用量、時間枠または画像基準、血圧要件、禁忌を確認する。血栓溶解療法の適否とは別に血栓回収療法の適応を評価する。",
+      "気道、血糖、体温、血圧、神経症状の変化を監視する。脳卒中に対応できる病棟に入院または転送する。"
+    ]
+  },
+  "ko": {
+    "title": "급성 허혈성 뇌졸중",
+    "back": "지침",
+    "fullscreen": "전체 화면",
+    "print": "인쇄 / PDF 저장",
+    "warning": "모의 훈련용 · 의학적 검토 대기 중",
+    "summary": "전문 및 주의사항",
+    "body": [
+      "증상 발생 시각 또는 마지막 정상 확인 시각, 혈당, 체온, 산소화, 항응고제 복용, 경련, 외상 및 발병 전 기능 상태를 확인한다. 신경학적 진찰을 반복하고 필요할 때는 응급 진단을 지연시키지 않으면서 기도를 확보한다.",
+      "즉시 뇌졸중 대응 체계를 가동한다. 기관 여건에 따라 지체 없이 비조영 뇌 영상 검사와 혈관 영상 검사를 시행한다.",
+      "일상생활에 지장을 주는 신경학적 결손, 출혈, 대혈관 폐색 및 뇌졸중 유사 질환을 평가한다. 뇌졸중 척도(NIHSS) 점수가 낮다는 이유만으로 장애를 초래하는 결손을 배제하지 않는다.",
+      "현재 권장되는 혈전용해제, 체중별 용량, 시간 범위 또는 영상 기준, 혈압 요건 및 금기 사항을 확인한다. 혈전용해술 가능 여부와 별개로 혈전제거술 적응증을 평가한다.",
+      "기도, 혈당, 체온, 혈압 및 신경학적 변화를 감시한다. 뇌졸중 치료가 가능한 병동에 입원시키거나 이송한다."
+    ]
+  },
+  "ru": {
+    "title": "Острый ишемический инсульт",
+    "back": "Руководства",
+    "fullscreen": "На весь экран",
+    "print": "Печать / сохранить в PDF",
+    "warning": "Только для моделирования · ожидается врачебная проверка",
+    "summary": "Полный текст и меры предосторожности",
+    "body": [
+      "Уточнить время начала симптомов или последний момент, когда состояние было обычным, уровень глюкозы, температуру, оксигенацию, приём антикоагулянтов, судороги, травмы и исходную самостоятельность. Повторять целевой неврологический осмотр. При необходимости обеспечить проходимость дыхательных путей, не задерживая срочную диагностику.",
+      "Немедленно активировать протокол инсульта. Без промедления провести бесконтрастную визуализацию головного мозга и исследование сосудов с учётом местных возможностей.",
+      "Оценить дефицит, ограничивающий повседневную активность, наличие кровоизлияния, окклюзии крупного сосуда и состояний, имитирующих инсульт. Низкий балл по шкале NIHSS сам по себе не исключает инвалидизирующий дефицит.",
+      "Проверить рекомендованный тромболитик, дозу по массе тела, временное окно или критерии визуализации, требования к артериальному давлению и противопоказания. Оценить показания к тромбэктомии независимо от возможности тромболизиса.",
+      "Контролировать проходимость дыхательных путей, глюкозу, температуру, артериальное давление и неврологическую динамику. Госпитализировать или перевести в отделение для лечения инсульта."
+    ]
+  },
+  "tr": {
+    "title": "Akut iskemik inme",
+    "back": "Kılavuzlar",
+    "fullscreen": "Tam ekran",
+    "print": "Yazdır / PDF olarak kaydet",
+    "warning": "Simülasyon · tıbbi inceleme bekleniyor",
+    "summary": "Tam metin ve önlemler",
+    "body": [
+      "Belirtilerin başlangıcını veya hastanın en son olağan durumunda görüldüğü zamanı, kan şekerini, sıcaklığı, oksijenlenmeyi, antikoagülan kullanımını, nöbetleri, travmayı ve önceki işlev düzeyini değerlendirin. Odaklı nörolojik muayeneyi tekrarlayın. Gerekiyorsa acil tanıyı geciktirmeden hava yolunu güvenceye alın.",
+      "İnme protokolünü hemen başlatın. Yerel olanaklara göre kontrastsız beyin görüntülemesini ve damar görüntülemesini gecikmeden yapın.",
+      "İşlev kaybına yol açan nörolojik bulguları, kanamayı, büyük damar tıkanıklığını ve inmeyi taklit eden durumları değerlendirin. Düşük NIHSS puanı tek başına işlev kaybına yol açan bir defisiti dışlamaz.",
+      "Güncel trombolitik ilacı, kiloya göre dozu, zaman aralığını veya görüntüleme ölçütlerini, tansiyon koşullarını ve kontrendikasyonları doğrulayın. Trombolize uygunluktan bağımsız olarak trombektomiye uygunluğu değerlendirin.",
+      "Hava yolunu, kan şekerini, sıcaklığı, tansiyonu ve nörolojik değişiklikleri izleyin. Hastayı inme tedavisi yapabilen bir birime yatırın veya nakledin."
+    ]
+  },
+  "id": {
+    "title": "Stroke iskemik akut",
+    "back": "Panduan",
+    "fullscreen": "Layar penuh",
+    "print": "Cetak / simpan PDF",
+    "warning": "Simulasi · menunggu validasi medis",
+    "summary": "Teks lengkap dan tindakan pencegahan",
+    "body": [
+      "Pastikan waktu mulai gejala atau waktu terakhir pasien diketahui dalam kondisi biasanya, kadar glukosa, suhu, oksigenasi, penggunaan antikoagulan, kejang, trauma, dan kemampuan fungsional sebelumnya. Ulangi pemeriksaan neurologis terarah. Lindungi jalan napas bila perlu tanpa menunda diagnosis darurat.",
+      "Segera aktifkan jalur penanganan stroke. Lakukan pencitraan otak tanpa kontras dan pencitraan pembuluh darah sesuai kemampuan setempat tanpa penundaan yang dapat dihindari.",
+      "Nilai defisit yang mengganggu fungsi, perdarahan, sumbatan pembuluh besar, dan kondisi yang menyerupai stroke. Skor NIHSS rendah saja tidak menyingkirkan defisit yang mengganggu fungsi.",
+      "Verifikasi obat trombolitik yang berlaku, dosis berdasarkan berat badan, rentang waktu atau kriteria pencitraan, persyaratan tekanan darah, dan kontraindikasi. Nilai kelayakan trombektomi terlepas dari kelayakan trombolisis.",
+      "Pantau jalan napas, glukosa, suhu, tekanan darah, dan perubahan neurologis. Rawat atau pindahkan pasien ke unit yang mampu menangani stroke."
+    ]
+  },
+  "hi": {
+    "title": "तीव्र इस्कीमिक स्ट्रोक",
+    "back": "मार्गदर्शिकाएँ",
+    "fullscreen": "पूर्ण स्क्रीन",
+    "print": "प्रिंट करें / PDF सहेजें",
+    "warning": "केवल अभ्यास के लिए · चिकित्सकीय समीक्षा लंबित",
+    "summary": "पूरा पाठ और सावधानियाँ",
+    "body": [
+      "लक्षण शुरू होने का समय या अंतिम बार सामान्य स्थिति में देखे जाने का समय, रक्त शर्करा, तापमान, ऑक्सीजन की स्थिति, रक्त का थक्का बनने से रोकने वाली दवाएँ, दौरे, चोट और पहले की कार्यक्षमता जाँचें। केंद्रित तंत्रिका परीक्षण बार-बार करें। आवश्यकता होने पर तत्काल निदान में देरी किए बिना वायुमार्ग सुरक्षित करें।",
+      "स्ट्रोक प्रोटोकॉल तुरंत सक्रिय करें। स्थानीय संसाधनों के अनुसार बिना अनावश्यक देरी के मस्तिष्क की बिना कंट्रास्ट वाली इमेजिंग और रक्त वाहिकाओं की इमेजिंग करें।",
+      "दैनिक कार्यों को प्रभावित करने वाली तंत्रिका संबंधी कमी, रक्तस्राव, बड़ी रक्त वाहिका में अवरोध और स्ट्रोक जैसी अन्य स्थितियों का आकलन करें। केवल कम NIHSS स्कोर के आधार पर कार्यक्षमता को प्रभावित करने वाली कमी को खारिज न करें।",
+      "वर्तमान अनुशंसित थक्का घोलने वाली दवा, वजन के अनुसार खुराक, समय सीमा या इमेजिंग मानदंड, रक्तचाप की आवश्यकताएँ और निषेध जाँचें। थ्रोम्बोलाइसिस की पात्रता से स्वतंत्र रूप से थ्रोम्बेक्टॉमी की पात्रता का आकलन करें।",
+      "वायुमार्ग, रक्त शर्करा, तापमान, रक्तचाप और तंत्रिका संबंधी बदलावों की निगरानी करें। स्ट्रोक उपचार में सक्षम इकाई में भर्ती करें या स्थानांतरित करें।"
+    ]
+  },
+  "ar": {
+    "title": "السكتة الدماغية الإقفارية الحادة",
+    "back": "الأدلة",
+    "fullscreen": "ملء الشاشة",
+    "print": "طباعة أو حفظ بصيغة PDF",
+    "warning": "للمحاكاة فقط · بانتظار المراجعة الطبية",
+    "summary": "النص الكامل والاحتياطات",
+    "body": [
+      "حدّد وقت بدء الأعراض أو آخر وقت كان فيه المريض بحالته المعتادة، وتحقق من سكر الدم والحرارة والأكسجة واستعمال مضادات التخثر والاختلاجات والرضوض والحالة الوظيفية السابقة. كرّر الفحص العصبي الموجّه واحمِ مجرى الهواء عند الحاجة دون تأخير التشخيص العاجل.",
+      "فعّل مسار السكتة الدماغية فورًا. أجرِ تصوير الدماغ دون مادة تباين وتصوير الأوعية وفق الإمكانات المحلية دون تأخير يمكن تجنبه.",
+      "قيّم العجز المؤثر في الأداء الوظيفي والنزف وانسداد الأوعية الكبيرة والحالات المشابهة للسكتة. لا تستبعد العجز المعطّل للوظائف لمجرد انخفاض الدرجة على مقياس السكتة الدماغية NIHSS.",
+      "تحقق من الدواء الحالّ للخثرة المعتمد حاليًا والجرعة حسب الوزن والنافذة الزمنية أو معايير التصوير ومتطلبات ضغط الدم وموانع الاستعمال. قيّم أهلية استخراج الخثرة بشكل مستقل عن أهلية إذابتها دوائيًا.",
+      "راقب مجرى الهواء وسكر الدم والحرارة وضغط الدم والتغيرات العصبية. أدخل المريض إلى وحدة مؤهلة لعلاج السكتات الدماغية أو انقله إليها."
+    ]
+  }
+}
