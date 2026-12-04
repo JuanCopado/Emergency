@@ -7,3 +7,24 @@ Cada clave identifica una guía de generatedClinicalGuides.json. sourceHashes.js
 La revisión debe cotejar cada párrafo con el original y la fuente primaria, incluidos población, contraindicaciones, unidades, vías, tiempos, límites, excepciones y derivación. Registrar revisor, alcance, fecha, discrepancias y referencia. No trasladar automáticamente el estado de la fuente a una traducción.
 
 El informe de impresión examina resúmenes con el original cerrado. No acredita traducción íntegra ni revisión visual. Para repetir el análisis desde la raíz con Python y pypdf, ejecutar python docs/translation-review/check_pdf.py CARPETA_PDF. Los documentos de entrada deben llamarse identificador-idioma.pdf.
+
+## Visor local de auditoría comparativa
+
+Uso exclusivo de traductores y revisores. Los textos de workbench son borradores experimentales, incluidos títulos y referencias. Pueden contener errores de medicamento, indicación, signo, unidad, negación, cifra o sentido. No prescribir, tratar, exportar a pacientes ni incorporar estos archivos a la aplicación. Los avisos de cada párrafo no se pueden interpretar como una validación de los demás párrafos.
+
+Desde la raíz del repositorio, ejecutar en una terminal independiente
+
+    python -m http.server 5192 --bind 127.0.0.1 --directory docs/translation-review/workbench
+
+Abrir http://127.0.0.1:5192/#es/sodium-emergencies y elegir idioma y guía. La columna de origen contiene el texto normalizado de los módulos, principalmente en inglés y en parte en español. El procesamiento separa marcas de formato y destinos de enlaces. Las referencias detectadas quedan al final. Para verificar fórmulas, tablas, enlaces o Markdown se debe cotejar también el fichero identificado en el encabezado. Una marca 123 indica diferencia en secuencias numéricas. El símbolo ≤ señala diferencias de operadores. La marca = señala un fragmento largo idéntico y … una diferencia extrema de longitud. Pueden quedar errores clínicos sin marcar.
+
+Los comentarios se guardan en localStorage del navegador y puerto actuales. Sin datos de pacientes. Exportar las notas como JSON antes de cambiar de equipo. Una nota identifica idioma, guía, huella de origen y número de bloque. No otorga aprobación. La impresión conserva las dos columnas y excluye las anotaciones. En este visor de auditoría se incluyen también las versiones automáticas de los dos módulos que ya disponen de un borrador redactado aparte en el lector de desarrollo.
+
+Los paquetes de comparación se leen directamente desde los JSON versionados. build_workbench.py es una utilidad de preparación para la caché de traducción de este PC. No es necesaria para consultar los paquetes. Se usaron modelos Argos locales con CTranslate2 y segmentación por frases, con paso intermedio por inglés para las secciones españolas que lo requerían. No se enviaron los textos a un servicio de traducción externo. La herramienta de auditoría previa que compara unidades solo cubre los tres archivos full.*.json.
+
+Para reproducir las pruebas de impresión con el servidor anterior activo, Edge y playwright-core disponibles, ejecutar desde la raíz
+
+    node docs/translation-review/print_workbench.cjs RUTA_ABSOLUTA_DE_SALIDA
+    python docs/translation-review/check_workbench.py RUTA_ABSOLUTA_DE_SALIDA
+
+El segundo comando necesita pypdfium2. Las comprobaciones cubren presencia en el DOM, ancho a 390 píxeles, recuento de páginas y marcadores extraíbles. No certifican corrección lingüística, legibilidad de todos los glifos ni equivalencia clínica. Los PDF de comparación solo se generan en la carpeta local indicada.

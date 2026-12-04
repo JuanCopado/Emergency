@@ -1,3 +1,5 @@
+import administrationPT from '../i18n/acuteAdministration.json';
+import AcuteDirectory from './AcuteDirectory';
 import {acuteText} from '../i18n/acuteText';
 import CountryReferences from '../components/CountryReferences';
 import { localRevisionHeaders } from '../lib/individualTransport';
@@ -13,7 +15,7 @@ import { useTranslation } from 'react-i18next';
 import unavailableCopy from './acuteUnavailable.locales.json';
 
 type Field = {key:string; label:string; kind:'number'|'boolean'|'choice'; integer?:boolean; expected?:unknown; options?:string[]; option_labels?:Record<string,string>; required_if?:{key:string; equals:string}; minimum?:number; maximum?:number; exclusive_minimum?:number; exclusive_maximum?:number};
-type Regimen = {id:string; label:string; group:string; group_label:string; drug:string; route:string|null; dose_unit:string|null; fields:Field[]; source:{body:string; preamble:string; contract_review?:{body:string}}; limitations:string[]};
+type Regimen = {administration?:string; model?:string; dose?:number|null; maximum?:{value:number}|null;id:string; label:string; group:string; group_label:string; drug:string; route:string|null; dose_unit:string|null; fields:Field[]; source:{module?:string;body:string; preamble:string; contract_review?:{body:string}}; limitations:string[]};
 type Catalog = {source_revision:string; regimens:Regimen[]};
 type Result = Record<string, unknown>;
 type Report = {snapshot:Result; sections:[string,string[]][]};
@@ -157,6 +159,8 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
         <h2 className="font-bold">{group?'1 · '+problems[group]:tr('1 · ¿Qué estás tratando?','1 · O que está a tratar?')}</h2>
         {group&&<button type="button" className="btn-ghost" onClick={()=>chooseGroup('')}>{tr('Cambiar problema','Mudar problema')}</button>}
       </div>
+      {!group&&!embedded&&<AcuteDirectory pt={pt} renderCase={key=><AcuteMedications key={key} initialRegimen={key} embedded/>} rows={(catalog?.regimens??[]).map(r=>({id:r.id,module:r.source.module,title:acuteLabel(r.label)+' · '+acuteLabel(r.drug)}))} select={key=>{const row=catalog?.regimens.find(r=>r.id===key);if(row){chooseGroup(row.group);chooseRegimen(key)}}}/>}
+      {!group&&<h3 className="font-bold">{tr('Pautas con cálculo o apoyo a la decisión','Esquemas com cálculo ou apoio à decisão')} · {catalog?.regimens.length}</h3>}
       {!group&&<div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{groups.map(([key])=>
         <button key={key} type="button" data-group={key} className="rounded-xl border border-border bg-surface-2 p-3 text-start font-semibold hover:border-primary" onClick={()=>chooseGroup(key)}>{problems[key]} →</button>)}</div>}
       {group&&<>
@@ -176,8 +180,24 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
     {group && <label className="block">{ui("Indicación y opción")}<select className="input" data-testid="acute-regimen" aria-label={ui("Indicación y opción")} value={id} onChange={e => {clear(); setId(e.target.value); setValues({});}}><option value="">{ui("Selecciona indicación y opción")}</option>{catalog?.regimens.filter(r => r.group === group).map(r => <option key={r.id} value={r.id}>{acuteLabel(r.label)} — {acuteLabel(r.drug)}</option>)}</select></label>}
     </>}
     {regimen && <>
+      {guided&&regimen.id==='status-diazepam'&&<aside className="card space-y-2 p-4" data-testid="diazepam-reference">
+        <strong>{tr('Adultos · estado epiléptico convulsivo · referencia AES','Adultos · estado de mal epilético convulsivo · referência AES')}</strong>
+        <p className="text-xl font-bold">Diazepam IV · 0,15–0,2 mg/kg · {tr('máximo 10 mg por dosis','máximo 10 mg por dose')}</p>
+        <p>{tr('Ejemplo de simulación con 90 kg → 10 mg por el límite por dosis. Administración IV muy lenta. Contar las benzodiacepinas ya administradas, vigilar la respiración y preparar soporte ventilatorio. No repetir automáticamente ni sumar alternativas.','Exemplo de simulação com 90 kg → 10 mg pelo limite por dose. Administração IV muito lenta. Contabilizar as benzodiazepinas já administradas, vigiar a respiração e preparar suporte ventilatório. Não repetir automaticamente nem somar alternativas.')}</p>
+        <a className="underline" href="https://aesnet.org/docs/default-source/pdfs-clinical/42981132_aes_summary_of_antiseizure_medications_available_in_the_united_states_4th_edition_april_2024.pdf#page=25" target="_blank" rel="noreferrer">AES 2024</a> · <a className="underline" href="https://cima.aemps.es/cima/dochtml/ft/39943/FT_39943.html" target="_blank" rel="noreferrer">{tr('Ficha española con pauta diferente. No mezclar protocolos.','Ficha espanhola com esquema diferente. Não combinar protocolos.')}</a>
+      </aside>}
+      {guided&&regimen.administration&&regimen.id!=='status-diazepam'&&<aside className="card space-y-2 p-3" data-testid="acute-reference">
+        <strong>{acuteLabel(regimen.drug)} · {regimen.route&&acuteLabel(regimen.route)}</strong>
+        {regimen.model==='weight'&&regimen.dose!=null&&regimen.maximum&&<p className="text-xl font-bold">{String(regimen.dose).replace('.',',')} {regimen.dose_unit}/kg · {tr('máximo','máximo')} {regimen.maximum.value} {regimen.dose_unit}</p>}
+        {regimen.model==='adrenaline_im'&&regimen.dose!=null&&regimen.id!=='anaphylaxis-over12'&&<p className="text-xl font-bold">{regimen.dose} {tr('microgramos','microgramas')} IM · 1 mg/mL</p>}
+        {regimen.group==='insulin'&&<strong className="block">{tr('Antes de iniciar o reanudar, comprobar potasio >3,5 mmol/L.','Antes de iniciar ou retomar, verificar potássio >3,5 mmol/L.')}</strong>}
+        {regimen.id.startsWith('amiodarone-arrest')&&<p>{tr('Contar choques del algoritmo. La serie inicial de descargas consecutivas en la excepción monitorizada cuenta como un choque.','Contar choques do algoritmo. A série inicial de choques consecutivos na exceção monitorizada conta como um choque.')}</p>}
+        <p>{regimen.id==='anaphylaxis-refractory'?tr('Precisa equipo experto y concentración verificada antes del cálculo.','Requer equipa especializada e concentração verificada antes do cálculo.'):pt?administrationPT[regimen.administration as keyof typeof administrationPT]??'Consultar o esquema completo.':regimen.administration}</p>
+      </aside>}
       <CountryReferences key={regimen.id} drug={regimen.drug} />
-      <section className="card p-4" aria-label={ui("Fuente y precauciones")}><h2 className="font-bold">{[regimen.drug, regimen.route, regimen.dose_unit].map(v=>v&&acuteLabel(v)).filter(Boolean).join(' · ')}</h2><ul>{regimen.limitations.map(t => <li key={t}>{acuteLabel(t)}</li>)}</ul><details><summary>{ui("Fuente canónica completa y advertencias")}</summary><p className="whitespace-pre-wrap">{regimen.source.preamble}</p><p className="whitespace-pre-wrap">{regimen.source.body}</p>{regimen.source.contract_review && <><h3 className="font-bold mt-4">{ui("Revisión de esta pauta y alcance de la aceptación")}</h3><p className="whitespace-pre-wrap">{regimen.source.contract_review.body}</p></>}</details></section>
+      <section className="card p-4" aria-label={ui("Fuente y precauciones")}><h2 className="font-bold">{[regimen.drug, regimen.route, regimen.dose_unit].map(v=>v&&acuteLabel(v)).filter(Boolean).join(' · ')}</h2><ul>{regimen.limitations.filter(t=>!guided||regimen.id==="status-fosphenytoin"||!t.startsWith("PE significa")).map(t => <li key={t}>{acuteLabel(t)}</li>)}</ul><details><summary>{ui("Fuente canónica completa y advertencias")}</summary><p className="whitespace-pre-wrap">{regimen.source.preamble}</p><p className="whitespace-pre-wrap">{regimen.source.body}</p>{regimen.source.contract_review && <><h3 className="font-bold mt-4">{ui("Revisión de esta pauta y alcance de la aceptación")}</h3><p className="whitespace-pre-wrap">{regimen.source.contract_review.body}</p></>}</details></section>
+      <details key={regimen.id} open={!guided||embedded||undefined}>
+      <summary hidden={!guided||embedded} className="cursor-pointer font-semibold p-3">{tr('Comprobar caso individual y calcular','Verificar caso individual e calcular')}</summary>
       <form onSubmit={calculate} className="card p-4 space-y-3" data-testid="acute-form" aria-label={ui("Datos farmacológicos")}>
         {guided&&<div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-bold">{tr('3 · Completa y verifica','3 · Preencher e verificar')}</h2>
@@ -195,7 +215,7 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
         }}>{tr('Ir al primer dato pendiente','Ir para o primeiro dado em falta')} · {acuteLabel(pending[0].label)}</button>}
         {weightFromEpisode && values.weight_kg === episodeWeight && <p className="text-sm text-muted" role="note" data-testid="episode-prefill-note">{ui("Peso tomado del episodio actual; compruébelo con este paciente.")}</p>}
         <button type="submit" className="btn-primary" disabled={busy}>{ui("Comprobar y calcular")}</button>
-      </form>
+      </form></details>
     </>}
     {error && (!catalog ? <section className="card space-y-3 border-danger p-4" aria-label={unavailable.title} data-testid="acute-unavailable">
       <h2 className="font-bold">{unavailable.title}</h2>

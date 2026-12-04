@@ -129,6 +129,7 @@ it.each(['es','pt'])('starts with the clinical problem and clears the previous p
  fireEvent.click(container.querySelector('[data-group="insulin"]')!);
  expect(container.querySelectorAll('[data-regimen]')).toHaveLength(2);
  fireEvent.click(container.querySelector('[data-regimen="initial"]')!);
+ fireEvent.click(screen.getByText(/caso individual/i));
  expect(container.querySelectorAll('[data-field]')).toHaveLength(3);
  fireEvent.change(screen.getByLabelText('kg'),{target:{value:'70'}});
  fireEvent.click(screen.getByRole('button',{name:/primer dato|primeiro dado/i}));

@@ -73,6 +73,18 @@ export default function Procedures() {
           {['STOP', 'Confirmación', 'Técnica paso a paso', 'Complicaciones', 'Fuentes'].map(title => <a key={title} href={`#${sectionId(title)}`} className="btn-ghost">{title==="STOP"?"Detener y reevaluar":title}</a>)}
         </nav>
         <p className="text-sm text-muted">Ficha de consulta · revisión clínica pendiente · no sustituye entrenamiento ni revisión clínica.</p>
+        {import.meta.env.DEV&&<section className="card space-y-3 p-4" data-testid="procedure-actions">
+          <h2 className="font-bold">Secuencia de actuación</h2>
+          <div className="grid gap-2 sm:grid-cols-3">{['Material','Preparación','Técnica paso a paso','Confirmación','Después','Documentación'].map((k,i)=><a key={k} className="rounded-lg border border-border p-2" href={'#'+sectionId(k)}>{i+1} · {k}</a>)}</div>
+          <p className="font-semibold text-warn">Detener y reevaluar · {sheet.provenance.sections.STOP}</p>
+          <div id="medicacion" className="flex flex-wrap gap-2">
+          {id==='PROC-AIR-011'&&<a className="btn-ghost" href="#topica">Lidocaína tópica y sedación mínima</a>}
+          {/sedaci|sedoanalges|analgesia/i.test([sheet.provenance.sections.Preparación,sheet.provenance.sections['Técnica paso a paso']].join(' '))&&<Link className="btn-ghost" to={/pediátric|lactante/i.test(sheet.name+sheet.family)?'/guides/pediatric-procedural-sedation':'/guides/sedoanalgesia'}>Consultar sedoanalgesia</Link>}
+          <Link className="btn-ghost" to="/drugs">Consultar fármacos</Link>
+          <Link className="btn-ghost" to="/acute-medications">Pautas de urgencias</Link>
+          <Link className="btn-ghost" to="/calculator">Dosis y perfusiones</Link>
+          </div>
+        </section>}
         <section className="card p-4" aria-label="Preámbulo canónico">{hasMarkdown(sheet.provenance.family_preamble) ? <MiniMarkdown text={sheet.provenance.family_preamble} /> : <p className="whitespace-pre-line">{sheet.provenance.family_preamble}</p>}</section>
         {/* Every source section is rendered verbatim once. Safety boxes lead the technique. */}
         {['Objetivo', 'Indicaciones', 'Contraindicaciones/precauciones', 'STOP', 'Confirmación', ...Object.keys(sheet.provenance.sections).filter(k => !['Objetivo', 'Indicaciones', 'Contraindicaciones/precauciones', 'STOP', 'Confirmación', 'Fuentes', 'QA'].includes(k))].map(title => {
@@ -81,7 +93,20 @@ export default function Procedures() {
           const tone = title === 'STOP' ? 'border-danger text-danger' : title === 'Confirmación' ? 'border-ok' : title === 'Contraindicaciones/precauciones' ? 'border-warn' : '';
           return <section id={sectionId(title)} key={title} className={`card p-4 ${tone}`} aria-label={title}>
             <h2 className="text-lg font-bold">{title === 'STOP' ? '⛔ ' : title === 'Confirmación' ? '✓ ' : ''}{title==='STOP'?'Detener y reevaluar':title}</h2>
-            <div className="mt-2 leading-relaxed">{hasMarkdown(content) ? <MiniMarkdown text={content} /> : <p className="whitespace-pre-line">{content}</p>}</div>
+            {import.meta.env.DEV&&id==='PROC-AIR-011'&&title==='Técnica paso a paso'?<div className="space-y-3">
+              <p className="font-bold">Intubación traqueal con el paciente despierto · adultos · equipo experto</p>
+              <ol className="list-decimal space-y-3 ps-6">
+                <li>Explicar la técnica y obtener consentimiento. Acordar quién dirige, quién vigila y qué hacer si fracasa. Comprobar aspiración, dispositivo, tubo y material de rescate.</li>
+                <li>Posicionar al paciente, monitorizar ECG, presión arterial, saturación y capnografía. Administrar oxígeno durante todo el procedimiento. Mantener comunicación y ventilación espontánea.</li>
+                <li id="topica"><strong>Anestesia tópica.</strong> Registrar concentración, volumen y dosis acumulada de lidocaína de todas las vías. DAS establece un límite superior de 9 mg/kg de peso magro, nunca una dosis objetivo. Respetar límites inferiores de ficha técnica o protocolo. Comprobar la eficacia antes de instrumentar.</li>
+                <li><strong>Sedación opcional.</strong> Si se precisa, titulación mínima por otro profesional, manteniendo respuesta verbal. Nunca compensar con sedación una anestesia tópica insuficiente. <Link className="underline" to="/guides/sedoanalgesia">Revisar sedoanalgesia</Link>.</li>
+                <li>Con fibrobroncoscopio flexible o videolaringoscopio, identificar la glotis y avanzar bajo visión. Si se pierde visión, cooperación u oxigenación, detenerse y recuperar condiciones seguras.</li>
+                <li><strong>Antes de inducir anestesia, confirmar por dos métodos.</strong> Visualizar la tráquea con el fibrobroncoscopio o el paso del tubo entre las cuerdas con el videolaringoscopio y comprobar una curva capnográfica sostenida. Si hay duda, no inducir. <Link className="underline" to="/procedures/PROC-AIR-013">Capnografía</Link>.</li>
+              </ol>
+              <p className="rounded-lg border border-warn p-3"><strong>Si falla</strong> · Pedir ayuda, oxigenar y reevaluar tras cada intento. Máximo de tres intentos y uno adicional por un operador más experto. Si fracasa y es posible aplazar, suspender el procedimiento. Ante deterioro, activar el <Link className="underline" to="/procedures/PROC-AIR-012">algoritmo de vía aérea difícil</Link>.</p>
+              <a className="underline" target="_blank" rel="noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7078877/">DAS · Intubación traqueal despierta en adultos · recomendaciones y medicación</a>
+              <details><summary>Resumen de la ficha original</summary><p>{content}</p></details>
+            </div>:<div className="mt-2 leading-relaxed">{hasMarkdown(content) ? <MiniMarkdown text={content} /> : <p className="whitespace-pre-line">{content}</p>}</div>}
           </section>;
         })}
         {(sheet.rescue?.length || sheet.escalation?.length) ? <section className="card border-warn p-4" aria-label="Rescate y escalada">

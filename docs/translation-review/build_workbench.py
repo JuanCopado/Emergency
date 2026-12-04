@@ -1,0 +1,72 @@
+"""Prepare isolated side-by-side linguistic review packs, never app resources."""
+from pathlib import Path
+import sys,json,re,hashlib,os
+root=Path(__file__).resolve().parent
+src=root.parents[1]/'app/src'
+dest=root/'workbench'
+cache=Path(sys.argv[1])
+def get(p):return json.loads(p.read_text(encoding='utf8'))
+def write(name,v):
+ p=dest/(name+'.json')
+ tmp=p.with_suffix('.tmp')
+ tmp.write_text(json.dumps(v,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8')
+ os.replace(tmp,p)
+guides=get(src/'data/generatedClinicalGuides.json')
+languages=get(src/'i18n/locales/languages.json')
+hashes=get(root/'sourceHashes.json')
+raw=get(cache/'graw.json')
+pivot=get(cache/'es_inter.json')
+native={'toxicology','anticoagulation-reversal','emergency-procedures','clinical-scores-calculators','pediatric-outpatient-medications'}
+titles=get(src/'clinical-guides/titles.json')
+fr=get(src/'clinical-guides/titles.fr.json')
+ui=get(src/'clinical-guides/stroke.review.json')
+ui['en']=dict(back='Guides',print='Print / save PDF',summary='Full text and precautions',warning='Simulation only · medical review pending')
+images=get(src/'clinical-guides/other-image.review.json')
+source={}
+for g in guides:
+ k=g['id'];original=g['sharedPreamble']+'\n'+g['sectionBody']
+ assert hashlib.sha256(original.encode()).hexdigest()==hashes[k],k
+ blocks=[' '.join(parts) for group in raw[k] for heading,parts in group]
+ assert all(blocks)
+ source[k]=dict(title=g['title'],blocks=blocks,refs=list(dict.fromkeys(re.findall(r'\]\(([^)]+)\)',original))),sha=hashes[k],path=g['sourcePath'])
+write('source',source)
+def digits(s):return re.findall(r'\d+',s)
+def signs(s):return re.findall(r'>=|<=|[<>±%]',s.replace('≥','>=').replace('≤','<=').replace('->','→'))
+def check(a,b):
+ flags=[]
+ if not b.strip():flags.append('∅')
+ if digits(a)!=digits(b):flags.append('123')
+ if signs(a)!=signs(b):flags.append('≤')
+ if a==b and len(a)>40:flags.append('=')
+ if len(a)>90 and (len(b)<.16*len(a) or len(b)>4*len(a)):flags.append('…')
+ return flags
+manifest={}
+for lang in languages:
+ l=lang['code']
+ file=cache/f'all4-{l}.json'
+ if l not in ('en','es','pt','fr') and not file.exists():continue
+ m=get(file) if file.exists() else {}
+ old=get(root/f'full.{l}.json') if l in ('es','pt','fr') else {}
+ docs={}
+ for g in guides:
+  k=g['id'];o=source[k];title=g['title']
+  if l in ('es','pt'):title=titles[k][int(l=='pt')]
+  elif l=='fr':title=fr[k]
+  elif l!='en':title=m.get(title,'')
+  if l in ('es','pt','fr'):blocks=old[k]
+  else:
+   blocks=[]
+   for j,group in enumerate(raw[k]):
+    for heading,parts in group:
+     pieces=[pivot[s] if j==1 and k in native else s for s in parts]
+     if l!='en':pieces=[m.get(s,'') for s in pieces]
+     blocks.append(' '.join(pieces) if all(pieces) else '')
+  assert len(blocks)==len(o['blocks']),(k,l)
+  if not title or not all(x.strip() for x in blocks):continue
+  flags=[check(a,b) for a,b in zip(o['blocks'],blocks)]
+  docs[k]=dict(title=title,blocks=blocks,flags=flags)
+ if not docs:continue
+ write(l,docs)
+ manifest[l]=dict(label=lang['label'],dir=lang['dir'],count=len(docs),flagged=sum(any(x['flags']) for x in docs.values()),controls={k:ui[l][k] for k in ('back','print','warning','summary')})
+print({k:v['count'] for k,v in manifest.items()})
+write('manifest',manifest)
