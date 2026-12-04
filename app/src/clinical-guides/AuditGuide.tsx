@@ -1,3 +1,12 @@
+import conflicts from './reviewConflicts.json';
+const labels:Record<string,string>={
+ es:'Fuentes discrepantes. No aplicar esta pauta.',pt:'Fontes divergentes. Não aplicar este esquema.',
+ en:'Conflicting sources. Do not use this regimen.',fr:'Sources divergentes. Ne pas appliquer ce protocole.',
+ it:'Fonti discordanti. Non applicare questo schema.',de:'Widersprüchliche Quellen. Dieses Schema nicht anwenden.',
+ ar:'تعارض بين المراجع. لا تستخدم هذه الخطة العلاجية.',zh:'来源不一致。请勿使用此方案。',ja:'資料間に相違があります。この治療法は使用しないでください。',
+ ko:'출처 간 차이가 있습니다. 이 치료 방식을 사용하지 마세요.',hi:'स्रोतों में मतभेद हैं। इस उपचार योजना का प्रयोग न करें।',
+ tr:'Kaynaklar farklılık gösteriyor. Bu tedavi şemasını uygulamayın.',id:'Sumber berbeda. Jangan gunakan regimen ini.',
+ ru:'Источники расходятся. Не применять эту схему.'};
 import {useEffect, useState} from 'react';
 import {Link, useNavigate} from 'react-router-dom';
 
@@ -41,8 +50,12 @@ export function AuditGuide({lang,id}:{lang:string;id:string}){
     return <p role="status">{failed||pack?'⚠':'…'} {warnings[lang]} <Link to="/guides">↩</Link></p>;
   const {controls}=pack;
   const flagged=doc.flags.filter(f=>f.length).length;
+  const affected:Record<string,string>=conflicts[id as keyof typeof conflicts] ?? {};
   const body=doc.blocks.map((text,i)=><section key={i} className="my-3 border-s-4 ps-3 [overflow-wrap:anywhere]">
     <small className="font-bold">{i+1} / {doc.blocks.length} {!!doc.flags[i]?.length && <mark>⚠ {doc.flags[i]?.join(' · ')}</mark>}</small>
+    {affected[i] && <aside className="border-s-4 border-red-700 p-2 font-bold [break-after:avoid]">
+      ⚠ {labels[lang]} <a href={affected[i]} rel="noreferrer" target="_blank" className="underline">{new URL(affected[i]).hostname} ↗</a>
+    </aside>}
     <p>{text}</p>
   </section>);
   return <article lang={lang} dir={lang==='ar'?'rtl':'ltr'} className="guide-page clinical-guide-sheet min-w-0" data-testid="audit-reader">

@@ -29,6 +29,15 @@ for g in guides:
  blocks=[' '.join(parts) for group in raw[k] for heading,parts in group]
  assert all(blocks)
  source[k]=dict(title=g['title'],blocks=blocks,refs=list(dict.fromkeys(re.findall(r'\]\(([^)]+)\)',original))),sha=hashes[k],path=g['sourcePath'])
+# These printed cautions must stay attached to their original statements.
+conflicts=get(src/'clinical-guides/reviewConflicts.json')
+expected={'empiric-antibiotics':{12:'Review at 24'},'pediatric-burns':{8:'If presentation is delayed'},'status-epilepticus':{5:'Reviewed adult phenytoin'},'pediatric-acute-asthma':{6:'Salbutamol/albuterol'},'toxicology':{26:'Sulfonilureas:',76:'| Sulfonilurea |'}}
+assert conflicts.keys()==expected.keys()
+for guide,markers in expected.items():
+ assert set(map(int,conflicts[guide]))==set(markers)
+ for i,prefix in markers.items():
+  assert source[guide]['blocks'][i].startswith(prefix),(guide,i)
+  assert conflicts[guide][str(i)].startswith('https://')
 write('source',source)
 def digits(s):return re.findall(r'\d+',s)
 def signs(s):return re.findall(r'>=|<=|[<>±%]',s.replace('≥','>=').replace('≤','<=').replace('->','→'))
@@ -47,7 +56,7 @@ for line in (root/'shared-v15.txt').read_text(encoding='utf-8-sig').splitlines()
  original=source[key]['blocks'][int(index)]
  for language,text in zip(revisions,translations):
   if text: revisions[language][original]=text
-for patch in ('corrections-v17.json','corrections-v19.json','corrections-v20.json','corrections-v21.json','corrections-v22.json','corrections-v23.json'):
+for patch in ('corrections-v17.json','corrections-v19.json','corrections-v20.json','corrections-v21.json','corrections-v22.json','corrections-v23.json','corrections-v24.json'):
  for guide,edits in get(root/patch).items():
   for index,corrections in edits.items():
    original=source[guide]['blocks'][int(index)]

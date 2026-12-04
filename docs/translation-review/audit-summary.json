@@ -25,7 +25,7 @@
     "pages": 495,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 291
+    "flaggedBlocks": 274
   },
   "fr": {
     "guides": 131,
@@ -46,7 +46,7 @@
     "pages": 518,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 29
+    "flaggedBlocks": 28
   },
   "ru": {
     "guides": 131,
@@ -60,41 +60,41 @@
     "pages": 488,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 292
+    "flaggedBlocks": 286
   },
   "ko": {
     "guides": 131,
     "pages": 490,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 254
+    "flaggedBlocks": 248
   },
   "hi": {
     "guides": 131,
     "pages": 490,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 186
+    "flaggedBlocks": 156
   },
   "tr": {
     "guides": 131,
     "pages": 488,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 227
+    "flaggedBlocks": 221
   },
   "id": {
     "guides": 131,
     "pages": 505,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 257
+    "flaggedBlocks": 253
   },
   "ar": {
     "guides": 131,
     "pages": 491,
     "blocks": 1799,
     "issues": [],
-    "flaggedBlocks": 360
+    "flaggedBlocks": 344
   }
 }

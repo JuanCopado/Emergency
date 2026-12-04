@@ -125,7 +125,7 @@ function EvidenceScope({id,pt}:{id:string;pt:boolean}){
   return <>
     {id==='toxicology'&&<aside className="my-3 rounded-lg border-2 border-amber-600 p-3">
       <strong>{pt?'Octreótido · confirmar a via':'Octreótido · confirmar la vía'}</strong>
-      <p>{pt?'A referência distingue doses subcutâneas intermitentes de bólus intravenoso seguido de perfusão. Não aplicar automaticamente o mesmo intervalo às duas vias. Confirmar com toxicologia.':'La referencia distingue dosis subcutáneas intermitentes de bolo intravenoso seguido de perfusión. No aplicar automáticamente el mismo intervalo a ambas vías. Confirmar con toxicología.'}</p>
+      <p>{pt?'Adultos com hipoglicemia por sulfonilureias. O centro antivenenos canadiano admite o esquema intermitente do projeto por via subcutânea (preferencial) ou intravenosa. A perfusão contínua é uma estratégia distinta para hipoglicemia refratária. Confirmar a via com toxicologia.':'Adultos con hipoglucemia por sulfonilureas. El centro toxicológico canadiense admite la pauta intermitente del proyecto por vía subcutánea (preferida) o intravenosa. La perfusión continua es una estrategia distinta para hipoglucemia refractaria. Confirmar la vía con toxicología.'}</p>
     </aside>}
     {id==='traumatic-intracranial-mass-effect'&&<aside className="my-3 rounded-lg border-2 border-amber-600 p-3">
       {pt?'Horta · a fotografia transcrita não indica versão nem data de aprovação. Confirmar o protocolo vigente antes de aplicar os critérios locais.':'Horta · la fotografía transcrita no indica versión ni fecha de aprobación. Confirmar el protocolo vigente antes de aplicar los criterios locales.'}

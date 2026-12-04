@@ -91,6 +91,7 @@ extra.update({
 'e0c55083b6605c':('https://www.medicines.org.uk/emc/files/pil.3813.pdf#page=7','Desferal · Intoxicación aguda por hierro, ritmo inicial y reducción','Desferal · Intoxicação aguda por ferro, velocidade inicial e redução')})
 from sys import argv
 version='v16'
+if '--v24' in argv and '--v23' not in argv:argv.append('--v23')
 if any(v in argv for v in ('--v17','--v18','--v19','--v20','--v21','--v22','--v23')):
  version=next(f'v{n}' for n in range(23,16,-1) if f'--v{n}' in argv)
  additional=read('docs/evidence_v17.json')
@@ -103,6 +104,10 @@ if any(v in argv for v in ('--v17','--v18','--v19','--v20','--v21','--v22','--v2
   assert tag not in extra
   code,es,pt=entry
   extra[tag]=(additional['sources'][code],es,pt)
+if '--v24' in argv:
+ assert version=='v23', 'use --v23 --v24'
+ version='v24'
+ reconciliation=read('docs/reconciliation-v24.json')
 out=[];links={}
 for row in audit.values() if isinstance(audit,dict) else audit:
  k=row['module_id']
@@ -116,6 +121,7 @@ for row in audit.values() if isinstance(audit,dict) else audit:
   tag=hashlib.sha256((k+'\n'+s).encode()).hexdigest()[:14]
   ref=next((r for r in refs.get(k,[]) if s.startswith(r[0])),None)
   if tag in extra:ref=(None,*extra[tag])
+  if version=='v24' and tag in reconciliation:ref=(None,*reconciliation[tag])
   if ref:links.setdefault(k,[]).append([tag,*ref[1:]])
   kind='masa o unidades' if re.search(r'\d\s*(?:mg|mcg|µg|mmol|mEq|IU|units?|g)\b',s,re.I) else 'volumen' if re.search(r'\d\s*mL\b',s,re.I) else 'energía' if re.search(r'\d\s*J\b',s) else 'tiempo, umbral u otro'
   out.append([tag,k,'308' if k in paths else '12',kind,source,s,reg[k]['primary_source_url'],ref[1] if ref else '',ref[2] if ref else 'Sin cotejar','Pendiente de revisión clínica'])
@@ -124,7 +130,7 @@ assert sum(map(len,links.values()))==63+(len(additional['fields']) if version!='
 with (root/f'docs/EMERGENCY_EVIDENCIA_320_{version}.csv').open('w',encoding='utf-8-sig',newline='') as f:
  w=csv.writer(f,lineterminator='\n')
  header=['id','modulo','lote','clasificacion_orientativa','ubicacion','texto_integro','fuente_general_no_equivale_a_cita','fuente_contrastada','alcance_cotejado','estado']
- if version=='v23':
+ if version in ('v23','v24'):
   from urllib.parse import urlparse
   assert len(out)==sum(len(v) for v in links.values())==320
   assert len(set(r[0] for r in out))==320
@@ -135,11 +141,12 @@ with (root/f'docs/EMERGENCY_EVIDENCIA_320_{version}.csv').open('w',encoding='utf
    internal=u.hostname=='github.com'
    limit='Cotejo limitado al alcance indicado. No implica aprobación.'
    if 'v136-horta-tce' in r[7]:limit='Bloqueado. Falta protocolo institucional vigente, fechado y versionado.'
+   elif version=='v24' and r[0] in reconciliation:limit='Fuentes diferenciadas. Selección clínica local pendiente.'
    elif r[0] in {'d0b1b9e7d1ea25','0b7854c322e549','2a62e74b0c5ccb','2dc4ac76909549','637f57c3c64cc3'}:limit='Discrepancia pendiente de resolución clínica.'
    elif internal:limit='Trazabilidad interna. Pendiente de comprobación independiente.'
    r.extend(['Documento interno' if internal else 'Referencia externa',limit])
  w.writerow(header)
  w.writerows(out)
-if version=='v23':(root/'app/src/clinical-guides/evidenceLinks.json').write_text(json.dumps(links,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+if version in ('v23','v24'):(root/'app/src/clinical-guides/evidenceLinks.json').write_text(json.dumps(links,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 from collections import Counter
 print(len(out),Counter(x[3] for x in out),sum('#L' in x[4] for x in out))
