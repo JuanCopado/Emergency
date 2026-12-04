@@ -32,12 +32,12 @@ for g in guides:
 write('source',source)
 def digits(s):return re.findall(r'\d+',s)
 def signs(s):return re.findall(r'>=|<=|[<>±%]',s.replace('≥','>=').replace('≤','<=').replace('->','→'))
-def check(a,b):
+def check(a,b,source_lang,target_lang):
  flags=[]
  if not b.strip():flags.append('∅')
  if digits(a)!=digits(b):flags.append('123')
  if signs(a)!=signs(b):flags.append('≤')
- if a==b and len(a)>40:flags.append('=')
+ if source_lang!=target_lang and a==b and len(a)>40:flags.append('=')
  if len(a)>90 and (len(b)<.16*len(a) or len(b)>4*len(a)):flags.append('…')
  return flags
 revisions={l:{} for l in ('es','pt','fr')}
@@ -77,7 +77,9 @@ for lang in languages:
   assert len(blocks)==len(o['blocks']),(k,l)
   if not title or not all(x.strip() for x in blocks):continue
   blocks=[revisions.get(l,{}).get(a,b) for a,b in zip(o['blocks'],blocks)]
-  flags=[check(a,b) for a,b in zip(o['blocks'],blocks)]
+  # Only the section body of the five Spanish originals uses the Spanish pivot.
+  origins=['es' if j==1 and k in native else 'en' for j,group in enumerate(raw[k]) for _ in group]
+  flags=[check(a,b,lang0,l) for a,b,lang0 in zip(o['blocks'],blocks,origins,strict=True)]
   docs[k]=dict(title=title,blocks=blocks,flags=flags)
  if not docs:continue
  write(l,docs)
