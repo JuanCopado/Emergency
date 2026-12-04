@@ -239,6 +239,12 @@ try {
       errors = []; await page.goBack(); await verify(parent, 'back');
       errors = []; await page.goForward(); await verify(contract.example, 'forward');
     }
+    await goto('/clinical-note');
+    await page.getByTestId('note-tab-history').click();
+    const noteAge = page.getByLabel('Edad', { exact: true });
+    await noteAge.fill('42');
+    assert.equal(await noteAge.inputValue(), '42');
+    report.clinical_note_history = { age_editable: true, status: 'PASS' };
     await goto('/corticosteroids'); await verify('/corticosteroids', 'comparator-ready');
     await checkCorticosteroidComparator(page);
     await verify('/corticosteroids', 'comparator-interactive');
