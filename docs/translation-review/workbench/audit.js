@@ -1,3 +1,4 @@
+import {controls} from './controls.js'
 const $=id=>document.getElementById(id)
 const warnings={
 es:'Traducción automática sin validar · solo auditoría · prohibido el uso clínico',
@@ -34,25 +35,25 @@ function render(key){
  $('print').textContent=meta.controls.print
  document.querySelector('summary').textContent=meta.controls.summary+' · '+doc.blocks.length
  document.querySelector('details').open=true
- $('count').textContent=orig.title+' · '+orig.path+' · '+orig.sha.slice(0,12)
+ $('count').textContent=doc.title+' · '+orig.path+' · '+orig.sha.slice(0,12)
  $('blocks').replaceChildren()
  doc.blocks.forEach((v,i)=>{
   let box=el('article',''),row=el('div',''),right=el('p',v)
   row.className='row';right.lang=lang;right.dir=meta.dir
-  row.append(el('p',orig.blocks[i]),right)
+  const left=el('p',orig.blocks[i]);left.dir='auto';row.append(left,right)
   box.append(el('b',String(i+1).padStart(2,'0')+' · '))
   if(doc.flags[i].length){let span=el('span',doc.flags[i].join(' · '));span.className='flag';box.append(span)}
   let field=el('textarea',''),k=[lang,id,orig.sha,i+1].join('/')
-  field.placeholder='✎  '+(i+1);field.setAttribute('aria-label','Incidencia '+(i+1));field.value=notes[k]||''
-  field.oninput=()=>{if(field.value.trim())notes[k]=field.value;else delete notes[k];try{localStorage.setItem(storage,JSON.stringify(notes));$('notice').textContent='✓ '+Object.keys(notes).length}catch{$('notice').textContent='No guardado. Exporta JSON.'}}
+  field.placeholder='✎  '+(i+1);field.setAttribute('aria-label',controls[lang][5]+' '+(i+1));field.dir=meta.dir;field.value=notes[k]||''
+  field.oninput=()=>{if(field.value.trim())notes[k]=field.value;else delete notes[k];try{localStorage.setItem(storage,JSON.stringify(notes));$('notice').textContent='✓ '+Object.keys(notes).length}catch{$('notice').textContent=controls[lang][6]}}
   const caution=el('small',warnings[lang]);caution.className='caution';caution.dir=meta.dir;box.append(caution,row,field);$('blocks').append(box)
  })
  $('links').replaceChildren()
  for(const ref of orig.refs){let link=el('a',ref);if(/^https:\/\//i.test(ref)){link.href=ref;link.target='_blank';link.rel='noreferrer'}$('links').append(link)}
 }
 function filter(key){
- const q=$('query').value.toLocaleLowerCase()
- const keys=Object.keys(items).filter(k=>[k,source[k].title,items[k].title].some(t=>t.toLocaleLowerCase().includes(q)))
+ const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase(lang);const q=normalize($('query').value.trim())
+ const keys=Object.keys(items).filter(k=>[k,source[k].title,items[k].title].some(t=>normalize(t).includes(q)))
  $('list').replaceChildren(...keys.map(k=>new Option(items[k].title,k)))
  $('notice').textContent=keys.length+' / '+Object.keys(items).length
  if(!keys.length){$('blocks').replaceChildren();$('links').replaceChildren();document.querySelector('h1').textContent='—';$('print').disabled=true;return}
@@ -62,6 +63,14 @@ async function load(code,key){
  const n=++seq
  const content=await read(code)
  if(n!==seq)return
+ const ui=controls[code]
+ document.documentElement.lang=code
+ document.documentElement.dir=languages[code].dir
+ for(const [i,key] of ['lang','query','list','prev','next'].entries())$(key).setAttribute('aria-label',ui[i])
+ $('query').placeholder=ui[1]+'…'
+ $('help').textContent=ui[7]+'  123 · ≤ · = · …'
+ $('prev').textContent=code==='ar'?'→':'←'
+ $('next').textContent=code==='ar'?'←':'→'
  lang=code;items=content;$('lang').value=code;$('query').value='';filter(key)
 }
 $('lang').onchange=()=>load($('lang').value,id)

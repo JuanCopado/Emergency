@@ -47,6 +47,56 @@
       "NICE NG258 · Observação conforme o risco · 2, 6 e 12 h"
     ]
   ],
+  "toxicology": [
+    [
+      "5005f268429de9",
+      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=472f158a-5ab9-4308-8e49-1116e6ea3d39",
+      "DailyMed · Paracetamol, nomograma y comienzo de acetilcisteína",
+      "DailyMed · Paracetamol, nomograma e início de acetilcisteína"
+    ],
+    [
+      "5deaad8f3ab55d",
+      "https://www.ciusss-capitalenationale.gouv.qc.ca/sites/d8/files/Microsites/CAPQ/Webinaires/02-Diagnostic-differentiel-et-approche-de-l%E2%80%99acidose-metabolique-des-trous-anioniques-et-osmolaires.pdf#page=19",
+      "CAPQ · Piridoxina y convulsiones por isoniazida en adultos",
+      "CAPQ · Piridoxina e convulsões por isoniazida em adultos"
+    ],
+    [
+      "b2ce381f191ced",
+      "https://www.extrip-workgroup.org/metformin",
+      "EXTRIP · Metformina, criterios de tratamiento extracorpóreo",
+      "EXTRIP · Metformina, critérios de tratamento extracorporal"
+    ],
+    [
+      "27be52c35f6018",
+      "https://www.ema.europa.eu/en/documents/product-information/voraxaze-epar-product-information_en.pdf#page=3",
+      "EMA · Glucarpidasa, dosis y tiempo de administración",
+      "EMA · Glucarpidase, dose e tempo de administração"
+    ],
+    [
+      "4e46f84eafd51e",
+      "https://www.ema.europa.eu/en/documents/overview/cyanokit-epar-summary-public_en.pdf#page=1",
+      "EMA · Cianuro, dosis inicial de hidroxocobalamina y duración",
+      "EMA · Cianeto, dose inicial de hidroxocobalamina e duração"
+    ],
+    [
+      "df28d1d9f39e69",
+      "https://www.ema.europa.eu/en/documents/product-information/methylthioninium-chloride-proveblue-epar-product-information_en.pdf#page=2",
+      "EMA · Azul de metileno, concentración, dosis y tiempo",
+      "EMA · Azul de metileno, concentração, dose e tempo"
+    ],
+    [
+      "f0e059f6439364",
+      "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c045b5a8-b220-4f0a-a831-155b29c19454",
+      "DailyMed · Fomepizol, carga, mantenimiento y diálisis",
+      "DailyMed · Fomepizol, carga, manutenção e diálise"
+    ],
+    [
+      "e0c55083b6605c",
+      "https://www.medicines.org.uk/emc/files/pil.3813.pdf#page=7",
+      "Desferal · Intoxicación aguda por hierro, ritmo inicial y reducción",
+      "Desferal · Intoxicação aguda por ferro, velocidade inicial e redução"
+    ]
+  ],
   "pediatric-dka": [
     [
       "1fab7b460d0788",
@@ -175,6 +225,112 @@
       "https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-the-management-of-sepsis-and-septic-shock-in",
       "SSC pediátrica 2026 · Bolos según hipotensión y acceso a UCI",
       "SSC pediátrica 2026 · Bólus conforme hipotensão e acesso a cuidados intensivos"
+    ]
+  ],
+  "pediatric-electrolyte-emergencies": [
+    [
+      "37ea70b084315c",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Hyperkalaemia/",
+      "RCH · Calcio y monitorización en hiperpotasemia",
+      "RCH · Cálcio e monitorização na hipercaliemia"
+    ],
+    [
+      "aceea9924402b0",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Hyperkalaemia/",
+      "RCH · Insulina y glucosa para hiperpotasemia grave",
+      "RCH · Insulina e glicose na hipercaliemia grave"
+    ],
+    [
+      "c10736b8312d60",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Hypokalaemia/",
+      "RCH · Reposición oral de potasio",
+      "RCH · Reposição oral de potássio"
+    ],
+    [
+      "809d500215569b",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Hypokalaemia/",
+      "RCH · Límites de perfusión de potasio según área asistencial",
+      "RCH · Limites de perfusão de potássio por área assistencial"
+    ],
+    [
+      "8594d446a229da",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Hypomagnesaemia/",
+      "RCH · Magnesio por vía oral e intravenosa",
+      "RCH · Magnésio por via oral e intravenosa"
+    ],
+    [
+      "6a34c47a60be06",
+      "https://www.medicines.org.uk/emc/product/6264/smpc",
+      "Ficha británica · Gluconato cálcico al 10 % en hipocalcemia sintomática",
+      "Ficha britânica · Gluconato de cálcio a 10 % na hipocalcemia sintomática"
+    ],
+    [
+      "d366b2e6135566",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Hypernatraemia/",
+      "RCH · Corrección gradual de hipernatremia",
+      "RCH · Correção gradual da hipernatremia"
+    ],
+    [
+      "43ef8b8ffdcf41",
+      "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
+      "NICE NG29 · Hiponatremia sintomática durante fluidoterapia IV",
+      "NICE NG29 · Hiponatremia sintomática durante fluidoterapia IV"
+    ],
+    [
+      "4d5309199decd1",
+      "https://www.rch.org.au/clinicalguide/guideline_index/hypoglycaemia_guideline/",
+      "RCH · Hipoglucemia grave, glucosa intravenosa",
+      "RCH · Hipoglicemia grave, glicose intravenosa"
+    ]
+  ],
+  "pediatric-status-epilepticus": [
+    [
+      "388f4b98592a21",
+      "https://www2.healthservice.hse.ie/files/584/#page=6",
+      "HSE · Reconocimiento de una convulsión prolongada",
+      "HSE · Identificação de uma convulsão prolongada"
+    ],
+    [
+      "4479e7c6909785",
+      "https://www2.healthservice.hse.ie/files/584/#page=6",
+      "HSE · Glucosa durante una convulsión y nuevo control",
+      "HSE · Glicose durante a convulsão e reavaliação"
+    ],
+    [
+      "712ea3148a7b82",
+      "https://www2.healthservice.hse.ie/files/584/#page=7",
+      "HSE · Midazolam bucal por peso o tramo de edad",
+      "HSE · Midazolam bucal por peso ou grupo etário"
+    ],
+    [
+      "e6ad1bebd97e3f",
+      "https://www2.healthservice.hse.ie/files/584/#page=7",
+      "HSE · Lorazepam IV y dilución",
+      "HSE · Lorazepam IV e diluição"
+    ],
+    [
+      "e303e14ee2bd6b",
+      "https://www2.healthservice.hse.ie/files/584/#page=7",
+      "HSE · Diazepam rectal y límite por dosis",
+      "HSE · Diazepam retal e limite por dose"
+    ],
+    [
+      "0442f5f8e6665d",
+      "https://www2.healthservice.hse.ie/files/584/#page=8",
+      "HSE · Levetiracetam tras dos dosis de benzodiacepina",
+      "HSE · Levetiracetam após duas doses de benzodiazepina"
+    ],
+    [
+      "8d37e7daa702cd",
+      "https://www2.healthservice.hse.ie/files/584/#page=9",
+      "HSE · Fenitoína IV después de levetiracetam",
+      "HSE · Fenitoína IV após levetiracetam"
+    ],
+    [
+      "27a1362793598d",
+      "https://www2.healthservice.hse.ie/files/584/#page=10",
+      "HSE · Lacosamida y valproato bajo supervisión especializada",
+      "HSE · Lacosamida e valproato sob supervisão especializada"
     ]
   ],
   "diabetic-ketoacidosis-hhs": [

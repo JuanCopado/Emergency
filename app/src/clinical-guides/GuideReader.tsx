@@ -1,3 +1,4 @@
+import {PediatricPriorities} from './PediatricPriorities';
 import commonReview from './commonReview.json';
 import evidenceLinks from './evidenceLinks.json';
 import {Empiric,EmpiricReview} from './Empiric';
@@ -22,6 +23,7 @@ function InlineSource({text}:{text:string}) {
 }
 import {ShockEnergy} from './ShockEnergy';
 export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;lang:string;hideEnergy?:boolean}) {
+  const priorities=<PediatricPriorities id={guide.id} lang={lang}/>;
   const energy=!hideEnergy&&<ShockEnergy id={guide.id} lang={lang}/>;
   const reviewCopy=guideReview(guide.id,lang);
   const local=lang==='es'||lang==='pt';
@@ -46,7 +48,7 @@ export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;
   </details>;
   const sodium=import.meta.env.DEV && guide.id==='sodium-emergencies';
   if(reviewCopy && !local && lang!=='fr') return <ReviewText id={guide.id} lang={lang}/>;
-  if(lang==='fr') return <>{energy}
+  if(lang==='fr') return <>{energy}{priorities}
     {sodium ? <SodiumReview lang="fr"/> : <section className="clinical-flow" lang="fr">
       <h2>Repères pour la simulation</h2>
       <ol className="guide-path">{frenchAxes[guide.id as keyof typeof frenchAxes]?.map((label,i)=>
@@ -82,7 +84,7 @@ export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;
   const linked=evidenceLinks[guide.id as keyof typeof evidenceLinks];
   const dedicated=hasFlow(guide.id,lang)||guide.id==='sedoanalgesia';
   return <>
-    {energy}
+    {energy}{priorities}
     <Empiric key={guide.id} id={guide.id} pt={pt}/>
     {urgent(guide.id)?<UrgentFlow id={guide.id} lang={lang}/>:guide.id==='sedoanalgesia'?<Sedation lang={lang}/>:dedicated?<ClinicalFlow id={guide.id} lang={lang}/>:import.meta.env.DEV?<DecisionPath id={guide.id} pt={pt}/>:
       <section className="clinical-flow" data-testid="guide-overview">
