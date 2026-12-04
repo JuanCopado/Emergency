@@ -1,11 +1,11 @@
-name: Isolated Windows compressed-folder acceptance
+name: Windows native verified rescue acceptance
 on:
   push:
     branches: ['qa/pr196-native-kit-20261204']
 permissions:
   contents: read
 jobs:
-  compressed-folder:
+  verified-rescue:
     runs-on: windows-latest
     timeout-minutes: 5
     steps:
@@ -16,5 +16,5 @@ jobs:
         with:
           python-version: '3.12'
           architecture: x64
-      - name: Windows native orphaned CMD and complete extraction
-        run: python qa/windows-launcher-kit/orphan/check.py
+      - name: Run final rescue CMD on both exact shipping ZIP archives
+        run: python qa/windows-launcher-kit/rescue/check.py
