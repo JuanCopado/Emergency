@@ -52,6 +52,13 @@ export function candidates(fields:Field[], lines:string[]) {
     const values = ages?.length === 1 && ageLines.length === 1 ? { [field.age_field]: ages[0]!.value } : {};
     const options = eligibleOptions(field, values);
     const matches = found[field.key]!;
+    const fieldLines = lines.filter(source => {
+      const line = fold(source);
+      return [field.label,...(aliases[field.key] ?? [])].map(fold).some(label =>
+        line.startsWith(label) && /^[\s:=]/.test(line.slice(label.length)));
+    });
+    // An unrecognized literal for this field is also unresolved source evidence.
+    if (fieldLines.length !== matches.length) { delete found[field.key]; continue; }
     const compatible = matches.filter(candidate => {
       const line = fold(candidate.source);
       const name = [field.label,...(aliases[field.key] ?? [])].map(fold).find(label =>
