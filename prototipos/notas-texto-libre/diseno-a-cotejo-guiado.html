@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diseño A · Cotejo guiado · Nota rápida (prototipo)</title>
+<style>
+:root{
+  --bg:#F5F7F9;--surface:#FFFFFF;--text:#14212B;--muted:#4A5A68;--border:#CBD5DD;
+  --primary:#0B6E69;--primary-weak:#E3F2F1;--focus:#1D4ED8;
+  --conf:#9A3412;--conf-bg:#FFF1E6;--nod:#5B4B8A;--nod-bg:#F2EFFA;
+  --ok:#166534;--ok-bg:#E8F5EC;--pend:#4A5A68;--pend-bg:#EEF2F5;--mark:#FFE58A;
+  --radius:10px;--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.5 var(--font);font-variant-numeric:tabular-nums}
+a{color:var(--primary)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:10px 14px;border:2px solid var(--focus);z-index:50}
+.skip:focus{left:8px}
+.appbar{display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--border)}
+.appbar strong{font-size:1.05rem}
+.proto{margin-inline-start:auto;font-size:.8rem;font-weight:600;color:var(--conf);background:var(--conf-bg);border:1px solid #F3C9A8;border-radius:999px;padding:3px 10px}
+.wrap{max-width:1312px;margin:0 auto;padding:16px 20px 120px}
+.ctx{font-size:.875rem;color:var(--muted);margin:0 0 12px}
+.tabsbar{display:flex;gap:4px;overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:4px;margin-bottom:16px}
+.tabsbar span{white-space:nowrap;padding:10px 12px;border-radius:8px;font-size:.875rem;font-weight:600;color:var(--muted)}
+.tabsbar span[aria-current]{background:var(--primary);color:#fff}
+/* Stepper */
+.steps{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;counter-reset:s}
+.steps button{width:100%;min-height:56px;display:flex;align-items:center;gap:10px;text-align:start;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;font:inherit;color:var(--text);cursor:pointer}
+.steps .n{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--muted);font-weight:700;font-size:.875rem}
+.steps .lbl{display:flex;flex-direction:column;line-height:1.2}
+.steps .lbl b{font-size:.95rem}
+.steps .lbl small{color:var(--muted);font-size:.78rem}
+.steps button[aria-current="step"]{border:2px solid var(--primary);background:var(--primary-weak)}
+.steps button[aria-current="step"] .n{background:var(--primary);border-color:var(--primary);color:#fff}
+.steps button.done .n{border-color:var(--ok);color:var(--ok)}
+.steps button:disabled{cursor:not-allowed;opacity:.75;background:#FAFBFC}
+.mstep{display:none;font-weight:700;margin:0 0 12px}
+h1{font-size:1.5rem;line-height:1.25;margin:0 0 4px}
+h2{font-size:1.25rem;line-height:1.3;margin:0}
+h3{font-size:1rem;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.stack>*+*{margin-top:16px}
+label{font-weight:600;display:block;margin-bottom:6px}
+textarea{width:100%;min-height:150px;font:inherit;line-height:1.5;padding:12px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text);resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:600 .95rem/1.2 var(--font);cursor:pointer}
+.btn:hover{background:#EEF2F5}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.primary:hover{background:#095C58}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.srclist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.srclist li{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);border-radius:8px;padding:12px;background:#FBFCFD}
+.srctag{flex:none;font-weight:700;font-size:.8rem;border:1px solid var(--primary);color:var(--primary);border-radius:6px;padding:2px 8px}
+.srclist p{margin:2px 0 0;white-space:pre-wrap;font-size:.9rem;color:var(--muted)}
+.hint{font-size:.875rem;color:var(--muted);margin:6px 0 0}
+.status{min-height:1.5em;font-size:.9rem;font-weight:600;color:var(--ok);margin:8px 0 0}
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid transparent;white-space:nowrap}
+.b-pend{color:var(--pend);background:var(--pend-bg);border-color:#C9D3DB}
+.b-ok{color:var(--ok);background:var(--ok-bg);border-color:#A9D6B7}
+.b-conf{color:var(--conf);background:var(--conf-bg);border-color:#F3C9A8}
+.b-nod{color:var(--nod);background:var(--nod-bg);border-color:#CFC6EA;border-style:dashed}
+/* Review layout */
+.review{display:grid;grid-template-columns:15rem minmax(0,1fr) minmax(0,26rem);gap:16px;align-items:start}
+.progress{margin-bottom:12px}
+.bar{height:8px;background:#E3E9EE;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--primary);width:0}
+.seclist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.seclist button{width:100%;text-align:start;display:flex;flex-direction:column;gap:4px;padding:10px 12px;min-height:44px;border-radius:8px;border:1px solid var(--border);background:var(--surface);font:inherit;color:var(--text);cursor:pointer}
+.seclist button[aria-current="true"]{border:2px solid var(--primary);background:var(--primary-weak)}
+.seclist .t{font-weight:600;font-size:.92rem}
+.review>nav{min-width:0}
+.seclist .badge{white-space:normal;max-width:100%}
+.sheet .evh{display:none}
+.dest{font-size:.85rem;color:var(--muted);margin:4px 0 12px}
+.proposal{border:1px solid var(--border);border-radius:8px;padding:14px;background:#FBFCFD;white-space:pre-wrap}
+.proposal.nodoc{border-style:dashed;border-color:#B9AEDD;background:var(--nod-bg)}
+.proposal.conf{border-color:#F3C9A8;background:var(--conf-bg)}
+.note{font-size:.875rem;border-inline-start:4px solid var(--muted);padding:6px 10px;background:#F1F4F6;margin:12px 0 0}
+.note.conf{border-color:var(--conf);background:var(--conf-bg)}
+.note.nod{border-color:var(--nod);background:var(--nod-bg)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.evidence{position:sticky;top:12px}
+.evtabs{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+.evtabs button{min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);font:600 .85rem var(--font);cursor:pointer;color:var(--text)}
+.evtabs button[aria-selected="true"]{background:var(--text);color:#fff;border-color:var(--text)}
+.srcdoc{white-space:pre-wrap;font-size:.95rem;line-height:1.6;border:1px solid var(--border);border-radius:8px;padding:12px;background:#FBFCFD;max-height:340px;overflow:auto}
+.srcdoc mark{background:var(--mark);color:var(--text);padding:1px 2px;border-radius:3px;outline:2px solid #D4A400}
+.prov{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+.nocite{border:1px dashed #B9AEDD;background:var(--nod-bg);color:var(--nod);border-radius:8px;padding:12px;font-weight:600}
+.showcite{display:none}
+/* Sheet (mobile evidence) */
+.sheet-bg{position:fixed;inset:0;background:rgba(20,33,43,.45);display:none;z-index:40}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:80vh;overflow:auto;background:var(--surface);border-radius:16px 16px 0 0;padding:16px 16px 24px;display:none;z-index:41;box-shadow:0 -8px 24px rgba(0,0,0,.18)}
+.sheet.open,.sheet-bg.open{display:block}
+.sheet header{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sheet header .btn{margin-inline-start:auto}
+/* Apply + export */
+.sumbanner{display:flex;gap:12px;align-items:flex-start;border-radius:var(--radius);padding:14px 16px;border:2px solid}
+.sumbanner.pend{border-color:var(--conf);background:var(--conf-bg);color:var(--conf)}
+.sumbanner.done{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.sumbanner b{display:block;font-size:1.05rem}
+.sumbanner span{color:var(--text)}
+pre.final{white-space:pre-wrap;font:400 .95rem/1.6 var(--font);background:#FBFCFD;border:1px solid var(--border);border-radius:8px;padding:14px;margin:0}
+.log{list-style:none;margin:8px 0 0;padding:0;font-size:.9rem}
+.log li{padding:6px 0;border-bottom:1px dashed var(--border)}
+.navbar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);padding:10px 20px;display:flex;gap:8px;align-items:center;z-index:30}
+.navbar .sp{flex:1;font-size:.875rem;color:var(--muted)}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:1100px){
+  .review{grid-template-columns:minmax(0,1fr)}
+  .seclist{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}
+  .seclist li{flex:none;width:12.5rem}
+  .evidence.inline{display:none}
+  .showcite{display:inline-flex}
+}
+@media (max-width:640px){
+  .wrap{padding:12px 12px 140px}
+  .appbar{padding:10px 12px}
+  .steps{gap:4px;margin-bottom:8px}
+  .steps button{flex-direction:column;justify-content:center;gap:2px;padding:6px 2px;min-height:56px;text-align:center}
+  .steps .lbl b{font-size:.72rem}
+  .steps .lbl small{display:none}
+  .mstep{display:block}
+  h1{font-size:1.3rem}
+  .card{padding:14px}
+  .navbar{padding:8px 12px;flex-wrap:wrap}
+  .navbar .sp{flex-basis:100%;order:-1}
+  .navbar .btn{flex:1}
+  table, thead, tbody, tr, th, td{display:block}
+  thead{position:absolute;left:-9999px}
+  tr{border:1px solid var(--border);border-radius:8px;margin-bottom:8px;padding:6px}
+  td{border:0;padding:4px 6px}
+  td[data-l]::before{content:attr(data-l) ": ";font-weight:700;color:var(--muted);font-size:.8rem}
+}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .25s ease}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="appbar">
+  <strong>Emergency · Nota clínica</strong>
+  <span class="proto">Diseño A · prototipo · caso ficticio</span>
+</header>
+
+<div class="wrap">
+  <p class="ctx">Prototipo de interfaz sin conexión ni uso clínico. Caso enteramente ficticio, sin datos personales. La verificación automática es limitada: revise el texto antes de aplicar o exportar.</p>
+  <div class="tabsbar" aria-label="Secciones de la nota (referencia de la vista real, no interactiva)">
+    <span aria-current="page">Nota rápida</span><span>Historia</span><span>Exploración</span><span>MCDT</span><span>Problemas</span><span>Apoyo diagnóstico</span><span>Tratamiento</span><span>Alta</span><span>Exportar</span>
+  </div>
+
+  <nav aria-label="Pasos de la nota rápida">
+    <ol class="steps" id="steps"></ol>
+    <p class="mstep" id="mstep" aria-hidden="true"></p>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <!-- STEP 1 -->
+    <section id="step1" aria-labelledby="h-step1" class="stack">
+      <div>
+        <h1 id="h-step1" tabindex="-1">1 · Pegar o importar</h1>
+        <p class="lead">Escriba o pegue la historia y añada informes del mismo episodio. Nada se envía: el prototipo trabaja en memoria.</p>
+      </div>
+      <div class="card stack">
+        <div>
+          <label for="paste">Texto de la historia (Fuente A)</label>
+          <textarea id="paste" aria-describedby="paste-hint" placeholder="Pegue aquí el texto…"></textarea>
+          <p class="hint" id="paste-hint">Prototipo: la estructuración usa siempre el caso de ejemplo; si edita el texto se le avisará.</p>
+        </div>
+        <div class="row">
+          <button class="btn" id="fillExample" type="button">Pegar caso de ejemplo</button>
+          <button class="btn" id="importB" type="button">Importar informe de laboratorio (simulado)</button>
+        </div>
+        <div>
+          <h3 id="h-src">Fuentes del episodio</h3>
+          <ul class="srclist" id="srclist" aria-labelledby="h-src"></ul>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="structure" type="button">Estructurar y revisar</button>
+        </div>
+        <p class="status" id="s1status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section id="step2" aria-labelledby="h-step2" hidden>
+      <h1 id="h-step2" tabindex="-1">2 · Revisar apartados y cotejar la cita</h1>
+      <p class="lead">Revise cada apartado frente al texto de origen. Los conflictos se conservan con su procedencia hasta que usted decida.</p>
+      <div class="progress">
+        <p class="hint" id="progtext" style="margin:0 0 6px;font-weight:600;color:var(--text)"></p>
+        <div class="bar" role="progressbar" aria-labelledby="progtext" id="bar" aria-valuemin="0"><i></i></div>
+      </div>
+      <div class="review">
+        <nav aria-label="Apartados propuestos"><ul class="seclist" id="seclist"></ul></nav>
+        <article class="card" id="seccard" aria-labelledby="sec-title"></article>
+        <aside class="card evidence inline" aria-labelledby="ev-title" id="evInline"></aside>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section id="step3" aria-labelledby="h-step3" hidden class="stack">
+      <div>
+        <h1 id="h-step3" tabindex="-1">3 · Corregir y aplicar a la nota</h1>
+        <p class="lead">Solo se aplican los apartados revisados. Los pendientes quedan en el borrador y no se trasladan.</p>
+      </div>
+      <div class="card">
+        <table>
+          <caption class="vh">Destino de cada apartado y estado de revisión</caption>
+          <thead><tr><th scope="col">Apartado</th><th scope="col">Destino</th><th scope="col">Estado</th><th scope="col">Acción</th></tr></thead>
+          <tbody id="applyrows"></tbody>
+        </table>
+        <div class="actions">
+          <button class="btn primary" id="applyBtn" type="button">Aplicar revisados a los apartados de la nota (simulado)</button>
+          <button class="btn" id="undoBtn" type="button" hidden>Deshacer aplicación</button>
+        </div>
+        <p class="status" id="s3status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section id="step4" aria-labelledby="h-step4" hidden class="stack">
+      <div>
+        <h1 id="h-step4" tabindex="-1">4 · Exportar</h1>
+        <p class="lead">Exportación simulada: no se genera ni se envía ningún archivo.</p>
+      </div>
+      <div id="exportBanner"></div>
+      <div class="card stack">
+        <h2>Vista previa del texto</h2>
+        <pre class="final" id="finalText" tabindex="0" aria-label="Vista previa del texto final"></pre>
+        <div class="row">
+          <button class="btn primary" type="button" data-exp="Texto copiado">Copiar texto (simulado)</button>
+          <button class="btn" type="button" data-exp="TXT">Descargar TXT (simulado)</button>
+          <button class="btn" type="button" data-exp="PDF">Generar PDF (simulado)</button>
+        </div>
+        <p class="status" id="s4status" role="status" aria-live="polite"></p>
+        <div>
+          <h3>Registro de exportaciones simuladas</h3>
+          <ul class="log" id="explog"><li>Sin exportaciones.</li></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="navbar" role="region" aria-label="Navegación de pasos">
+  <span class="sp" id="navinfo"></span>
+  <button class="btn" id="prev" type="button">Anterior</button>
+  <button class="btn primary" id="next" type="button">Siguiente</button>
+</div>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <header><h2 id="sheet-title">Cita de origen</h2><button class="btn" id="sheetClose" type="button">Cerrar</button></header>
+  <div id="evSheet"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ---------- Caso ficticio (idéntico en Diseño A y B) ---------- */
+var CASE_TEXT_A = 'Consulta por tos. Niega disnea. Antecedente de migraña. Medicación habitual no consta. Sodio 134 mmol/L a las 10:15.\nDos horas después, durante la observación en urgencias, refiere que la tos ha cedido.';
+var SOURCES = {
+  A:{id:'A',label:'Fuente A',name:'Texto pegado · anamnesis de urgencias',origin:'Pegado por el profesional',text:CASE_TEXT_A},
+  B:{id:'B',label:'Fuente B',name:'Informe importado · laboratorio',origin:'Importado (simulado)',text:'Bioquímica · datos ficticios de demostración.\nSodio 139 mmol/L a las 10:15.'}
+};
+var SECTIONS = [
+  {id:'motivo',title:'Motivo de consulta',dest:'Historia',type:'ok',text:'Tos.',cites:[{src:'A',q:'Consulta por tos.'}]},
+  {id:'actual',title:'Enfermedad actual',dest:'Historia',type:'ok',text:'Tos. Niega disnea.',cites:[{src:'A',q:'Consulta por tos. Niega disnea.'}],note:'Negación conservada literalmente: «Niega disnea».'},
+  {id:'antecedentes',title:'Antecedentes personales',dest:'Historia',type:'ok',text:'Migraña.',cites:[{src:'A',q:'Antecedente de migraña.'}]},
+  {id:'medicacion',title:'Medicación habitual',dest:'Historia',type:'absent',text:'Medicación habitual no consta.',cites:[{src:'A',q:'Medicación habitual no consta.'}],note:'La fuente afirma literalmente que no consta. No se completa ni se deduce.'},
+  {id:'exploracion',title:'Exploración física',dest:'Exploración',type:'nodoc',text:'No documentado.',cites:[]},
+  {id:'pruebas',title:'Pruebas complementarias',dest:'MCDT',type:'conflict',text:'',cites:[{src:'A',q:'Sodio 134 mmol/L a las 10:15.'},{src:'B',q:'Sodio 139 mmol/L a las 10:15.'}]},
+  {id:'evolucion',title:'Evolución y reevaluación',dest:'Evolución',type:'temporal',text:'Dos horas después, durante la observación en urgencias, refiere que la tos ha cedido.',cites:[{src:'A',q:'Dos horas después, durante la observación en urgencias, refiere que la tos ha cedido.'}],note:'Dato posterior a la consulta: se registra en Evolución y no modifica el motivo de consulta. Hora: no documentada (no se infiere).'},
+  {id:'plan',title:'Plan',dest:'Tratamiento',type:'nodoc',text:'No documentado.',cites:[]}
+];
+var CONFLICT_SINGLE = 'Sodio 134 mmol/L a las 10:15 (Fuente A).';
+var CONFLICT_BOTH = 'Sodio 134 mmol/L a las 10:15 (Fuente A) / Sodio 139 mmol/L a las 10:15 (Fuente B). Discrepancia entre fuentes no resuelta.';
+
+/* ---------- Estado ---------- */
+var st = {step:1, sources:[], structured:false, edited:false, cur:0, rev:{}, txt:{}, decision:{}, applied:null, evSrc:null, editing:false, deciding:false};
+var $ = function(id){return document.getElementById(id);};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function hasB(){return st.sources.indexOf('B')>=0;}
+function secs(){return SECTIONS.map(function(s){
+  var c = Object.assign({},s);
+  if(s.id==='pruebas'){ if(!hasB()){c.type='ok';c.cites=[s.cites[0]];c.text=CONFLICT_SINGLE;} else {c.text=CONFLICT_BOTH;} }
+  if(st.txt[s.id]!=null) c.text = st.txt[s.id];
+  return c;
+});}
+function reviewed(id){return !!st.rev[id];}
+function countRev(){return secs().filter(function(s){return reviewed(s.id);}).length;}
+
+function badge(s){
+  var r = st.rev[s.id];
+  if(s.type==='conflict') return r ? '<span class="badge b-conf">◆ Conflicto conservado · revisado</span>' : '<span class="badge b-conf">◆ Conflicto · pendiente</span>';
+  if(s.type==='nodoc') return r ? '<span class="badge b-nod">○ No documentado · confirmado</span>' : '<span class="badge b-nod">○ No documentado · pendiente</span>';
+  if(s.type==='absent') return r ? '<span class="badge b-nod">○ No consta en la fuente · revisado</span>' : '<span class="badge b-nod">○ No consta en la fuente · pendiente</span>';
+  if(r==='edited') return '<span class="badge b-ok">✓ Revisado · editado</span>';
+  if(r) return '<span class="badge b-ok">✓ Revisado</span>';
+  return '<span class="badge b-pend">• Pendiente de revisar</span>';
+}
+
+/* ---------- Stepper ---------- */
+var STEPS=[['Pegar o importar','Fuentes'],['Revisar y cotejar','Apartados y citas'],['Corregir y aplicar','A la nota'],['Exportar','Simulado']];
+function canGo(n){return n===1 || st.structured;}
+function renderSteps(){
+  $('steps').innerHTML = STEPS.map(function(x,i){
+    var n=i+1, cur=st.step===n, done=(n===1&&st.structured)||(n===2&&st.structured&&countRev()===secs().length)||(n===3&&st.applied);
+    var state = cur?'paso actual':(done?'completado':(canGo(n)?'disponible':'no disponible hasta estructurar'));
+    return '<li><button type="button" data-step="'+n+'" '+(cur?'aria-current="step"':'')+' class="'+(done?'done':'')+'" '+(canGo(n)?'':'disabled')+'>'+
+      '<span class="n" aria-hidden="true">'+(done&&!cur?'✓':n)+'</span><span class="lbl"><b>'+x[0]+'</b><small>'+(done?'Completado':x[1])+'</small></span>'+
+      '<span class="vh">, '+state+'</span></button></li>';
+  }).join('');
+  $('mstep').textContent = 'Paso '+st.step+' de 4 · '+STEPS[st.step-1][0];
+  $('prev').disabled = st.step===1;
+  $('next').disabled = st.step===4 || !canGo(st.step+1);
+  $('next').textContent = st.step===1 ? 'Estructurar y revisar' : 'Siguiente';
+  $('navinfo').textContent = st.structured ? ('Revisados '+countRev()+' de '+secs().length+(st.applied?' · aplicado':'')) : 'Añada al menos una fuente';
+}
+function go(n,focus){
+  if(!canGo(n)) return;
+  st.step=n; closeSheet(false);
+  [1,2,3,4].forEach(function(i){$('step'+i).hidden = i!==n;});
+  if(n===2) renderReview();
+  if(n===3) renderApply();
+  if(n===4) renderExport();
+  renderSteps();
+  if(focus!==false) $('h-step'+n).focus();
+  window.scrollTo(0,0);
+}
+
+/* ---------- Step 1 ---------- */
+function renderSources(){
+  $('srclist').innerHTML = st.sources.length ? st.sources.map(function(k){var s=SOURCES[k];
+    var txt = k==='A' ? $('paste').value : s.text;
+    return '<li><span class="srctag">'+s.label+'</span><div><b>'+esc(s.name)+'</b><br><small>'+esc(s.origin)+'</small><p>'+esc(txt)+'</p></div></li>';}).join('')
+    : '<li><div>Sin fuentes todavía. Pegue la historia o importe un informe.</div></li>';
+  $('structure').disabled = !st.sources.length;
+  renderSteps();
+}
+$('paste').addEventListener('input',function(){
+  var v=this.value.trim(); var i=st.sources.indexOf('A');
+  if(v && i<0) st.sources.unshift('A'); if(!v && i>=0) st.sources.splice(i,1);
+  st.edited = v && this.value!==CASE_TEXT_A; renderSources();
+});
+$('fillExample').addEventListener('click',function(){$('paste').value=CASE_TEXT_A;$('paste').dispatchEvent(new Event('input'));$('s1status').textContent='Caso de ejemplo pegado como Fuente A.';});
+$('importB').addEventListener('click',function(){
+  if(!hasB()){st.sources.push('B');renderSources();$('s1status').textContent='Fuente B importada: informe de laboratorio (simulado).';this.disabled=true;}
+});
+function structure(){
+  if(!st.sources.length) return;
+  st.structured=true; st.rev={}; st.txt={}; st.decision={}; st.applied=null; st.cur=0;
+  $('s1status').textContent = st.edited ? 'Aviso de prototipo: el texto editado no se analiza; se muestra el caso de ejemplo.' : '';
+  go(2);
+}
+$('structure').addEventListener('click',structure);
+
+/* ---------- Step 2 ---------- */
+function renderProgress(){
+  var n=countRev(), t=secs().length;
+  $('progtext').textContent = 'Revisados '+n+' de '+t+' apartados';
+  $('bar').setAttribute('aria-valuemax',t); $('bar').setAttribute('aria-valuenow',n);
+  $('bar').firstElementChild.style.width = (100*n/t)+'%';
+}
+function renderList(){
+  var S=secs();
+  $('seclist').innerHTML = S.map(function(s,i){
+    return '<li><button type="button" data-sec="'+i+'" '+(i===st.cur?'aria-current="true"':'')+'><span class="t">'+esc(s.title)+'</span>'+badge(s)+'</button></li>';
+  }).join('');
+}
+function proposalHtml(s){
+  if(s.type==='conflict'){
+    return '<table><caption class="vh">Valores discrepantes de sodio por fuente</caption><thead><tr><th scope="col">Fuente</th><th scope="col">Valor</th><th scope="col">Hora del informe</th><th scope="col">Texto literal</th></tr></thead><tbody>'+
+      '<tr><td data-l="Fuente">Fuente A · texto pegado</td><td data-l="Valor"><b>134 mmol/L</b></td><td data-l="Hora">10:15</td><td data-l="Literal">«Sodio 134 mmol/L a las 10:15.»</td></tr>'+
+      '<tr><td data-l="Fuente">Fuente B · informe importado</td><td data-l="Valor"><b>139 mmol/L</b></td><td data-l="Hora">10:15</td><td data-l="Literal">«Sodio 139 mmol/L a las 10:15.»</td></tr></tbody></table>'+
+      '<p class="note conf"><b>Conflicto:</b> dos fuentes dan valores distintos para la misma hora. El sistema no elige ninguno. Texto que se aplicará:</p>'+
+      '<div class="proposal conf" style="margin-top:8px">'+esc(s.text)+(st.decision[s.id]?'\nDecisión registrada por el profesional: '+esc(st.decision[s.id]):'')+'</div>';
+  }
+  var cls = (s.type==='nodoc'||s.type==='absent')?'proposal nodoc':'proposal';
+  var h = '<div class="'+cls+'">'+esc(s.text)+'</div>';
+  if(s.type==='nodoc') h += '<p class="note nod"><b>No documentado:</b> ninguna fuente contiene este apartado. No se rellena automáticamente.</p>';
+  if(s.note) h += '<p class="note'+(s.type==='absent'?' nod':'')+'">'+esc(s.note)+'</p>';
+  if(st.rev[s.id]==='edited') h += '<p class="note">Editado por usted. La cita de origen se mantiene como referencia.</p>';
+  return h;
+}
+function renderCard(){
+  var s=secs()[st.cur], last=st.cur===secs().length-1, card=$('seccard');
+  var html = '<div class="row" style="justify-content:space-between"><h2 id="sec-title" tabindex="-1">'+esc(s.title)+'</h2>'+badge(s)+'</div>'+
+    '<p class="dest">Destino en la nota: <b>'+esc(s.dest)+'</b> · Apartado '+(st.cur+1)+' de '+secs().length+'</p>';
+  if(st.editing){
+    html += '<label for="edit">Texto del apartado</label><textarea id="edit">'+esc(s.text)+'</textarea>'+
+      '<div class="actions"><button class="btn primary" type="button" data-act="save">Guardar corrección</button><button class="btn" type="button" data-act="cancel">Cancelar</button></div>';
+  } else if(st.deciding){
+    html += proposalHtml(s)+'<label for="decision" style="margin-top:12px">Decisión clínica (texto libre). Ambos valores y su procedencia se conservan.</label><textarea id="decision" style="min-height:90px">'+esc(st.decision[s.id]||'')+'</textarea>'+
+      '<p class="hint" id="decHint">Obligatorio para registrar la decisión.</p>'+
+      '<div class="actions"><button class="btn primary" type="button" data-act="savedec">Registrar decisión</button><button class="btn" type="button" data-act="cancel">Cancelar</button></div>';
+  } else {
+    html += proposalHtml(s)+'<div class="actions">';
+    if(s.type==='conflict'){
+      html += '<button class="btn primary" type="button" data-act="keep">Conservar ambos valores y marcar revisado</button><button class="btn" type="button" data-act="decide">Registrar decisión manual</button>';
+    } else if(s.type==='nodoc'){
+      html += '<button class="btn primary" type="button" data-act="confirm">Confirmar «No documentado»</button><button class="btn" type="button" data-act="edit">Añadir texto</button>';
+    } else {
+      html += '<button class="btn primary" type="button" data-act="confirm">Confirmar</button><button class="btn" type="button" data-act="edit">Editar</button>';
+    }
+    if(st.rev[s.id]) html += '<button class="btn" type="button" data-act="reopen">Reabrir</button>';
+    html += '<button class="btn showcite" type="button" data-act="cite" aria-haspopup="dialog">Ver cita de origen</button>';
+    html += '<button class="btn" type="button" data-act="nextpend">'+(last?'Ir al primer pendiente':'Siguiente apartado')+'</button></div>';
+  }
+  card.innerHTML = html;
+}
+function evidenceHtml(s, idp){
+  if(!s.cites.length) return '<h2 class="evh" id="'+idp+'title">Cita de origen</h2><p class="nocite" style="margin-top:10px">○ Sin cita: ninguna fuente documenta «'+esc(s.title)+'».</p>';
+  var srcs = s.cites.map(function(c){return c.src;}).filter(function(v,i,a){return a.indexOf(v)===i;});
+  var active = (st.evSrc && srcs.indexOf(st.evSrc)>=0) ? st.evSrc : srcs[0];
+  var h = '<h2 class="evh" id="'+idp+'title">Cita de origen</h2><p class="hint" style="margin:2px 0 10px">'+(srcs.length>1?'Este apartado procede de '+srcs.length+' fuentes. Compárelas una a una.':'Fragmento resaltado en el texto de la fuente.')+'</p>';
+  if(srcs.length>1){
+    h += '<div class="evtabs" role="tablist" aria-label="Fuentes del apartado">'+srcs.map(function(k){
+      return '<button type="button" role="tab" id="'+idp+'tab'+k+'" aria-controls="'+idp+'panel" aria-selected="'+(k===active)+'" tabindex="'+(k===active?0:-1)+'" data-evsrc="'+k+'">'+SOURCES[k].label+'</button>';}).join('')+'</div>';
+  }
+  var src = SOURCES[active], text = src.text, body = esc(text);
+  s.cites.filter(function(c){return c.src===active;}).forEach(function(c){
+    var q=esc(c.q); body = body.replace(q,'<mark id="'+idp+'mark">'+q+'</mark>');
+  });
+  h += '<div '+(srcs.length>1?'role="tabpanel" aria-labelledby="'+idp+'tab'+active+'"':'')+' id="'+idp+'panel"><p style="margin:0 0 6px;font-weight:700">'+src.label+' · '+esc(src.name)+'</p>'+
+       '<div class="srcdoc" tabindex="0" aria-label="Texto completo de '+src.label+'">'+body+'</div>'+
+       '<p class="prov">Procedencia: '+esc(src.origin)+'. Texto conservado sin modificar.</p></div>';
+  return h;
+}
+function renderEvidence(){
+  var s=secs()[st.cur];
+  $('evInline').innerHTML = evidenceHtml(s,'evi-');
+  $('evInline').setAttribute('aria-labelledby','evi-title');
+  if($('sheet').classList.contains('open')) $('evSheet').innerHTML = evidenceHtml(s,'evs-');
+  ['evi-mark','evs-mark'].forEach(function(id){var m=$(id); if(m&&m.parentElement){var p=m.parentElement; p.scrollTop = Math.max(0,m.offsetTop - p.offsetTop - 40);}});
+}
+function renderReview(){renderProgress();renderList();renderCard();renderEvidence();renderSteps();}
+function selectSec(i,focus){st.cur=i;st.editing=false;st.deciding=false;st.evSrc=null;renderReview(); if(focus!==false) $('sec-title').focus();}
+function nextPending(){
+  var S=secs(), n=S.length;
+  for(var k=1;k<=n;k++){var j=(st.cur+k)%n; if(!reviewed(S[j].id)){selectSec(j);return;}}
+  selectSec(Math.min(st.cur+1,n-1));
+  if(countRev()===n){$('progtext').textContent='Revisados '+n+' de '+n+' apartados · revisión completada';}
+}
+$('seclist').addEventListener('click',function(e){var b=e.target.closest('[data-sec]'); if(b) selectSec(+b.dataset.sec);});
+$('seclist').addEventListener('keydown',function(e){
+  var b=e.target.closest('[data-sec]'); if(!b) return;
+  var i=+b.dataset.sec, n=secs().length, j=null;
+  if(e.key==='ArrowDown'||e.key==='ArrowRight') j=(i+1)%n; if(e.key==='ArrowUp'||e.key==='ArrowLeft') j=(i-1+n)%n;
+  if(j!==null){e.preventDefault(); $('seclist').querySelector('[data-sec="'+j+'"]').focus();}
+});
+$('seccard').addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]'); if(!b) return; var s=secs()[st.cur], a=b.dataset.act;
+  if(a==='confirm'||a==='keep'){st.rev[s.id]=true;st.applied=null;renderReview();nextPending();}
+  else if(a==='edit'){st.editing=true;renderCard();$('edit').focus();}
+  else if(a==='save'){var v=$('edit').value.trim(); st.txt[s.id]=v||'No documentado.'; if(s.type==='nodoc'&&v){SECTIONS.filter(function(x){return x.id===s.id;})[0].type='ok';} st.rev[s.id]='edited'; st.editing=false; st.applied=null; renderReview(); $('sec-title').focus();}
+  else if(a==='cancel'){st.editing=false;st.deciding=false;renderCard();$('sec-title').focus();}
+  else if(a==='decide'){st.deciding=true;renderCard();$('decision').focus();}
+  else if(a==='savedec'){var d=$('decision').value.trim(); if(!d){$('decHint').textContent='Escriba la decisión antes de registrarla. Ambos valores se conservarán.';$('decHint').style.color='var(--conf)';$('decision').focus();return;} st.decision[s.id]=d; st.rev[s.id]=true; st.deciding=false; st.applied=null; renderReview(); $('sec-title').focus();}
+  else if(a==='reopen'){delete st.rev[s.id]; st.applied=null; renderReview(); $('sec-title').focus();}
+  else if(a==='nextpend'){nextPending();}
+  else if(a==='cite'){openSheet(b);}
+});
+function evTab(e){
+  var b=e.target.closest('[data-evsrc]'); if(!b) return;
+  if(e.type==='click'){st.evSrc=b.dataset.evsrc;renderEvidence();var t=document.querySelector('#'+e.currentTarget.id+' [data-evsrc="'+st.evSrc+'"]'); if(t) t.focus();}
+  if(e.type==='keydown'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){
+    var tabs=[].slice.call(e.currentTarget.querySelectorAll('[data-evsrc]')), i=tabs.indexOf(b), j=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+    st.evSrc=tabs[j].dataset.evsrc; renderEvidence(); var t2=e.currentTarget.querySelector('[data-evsrc="'+st.evSrc+'"]'); if(t2) t2.focus(); e.preventDefault();
+  }
+}
+['evInline','evSheet'].forEach(function(id){$(id).addEventListener('click',evTab);$(id).addEventListener('keydown',evTab);});
+
+/* ---------- Sheet ---------- */
+var sheetOpener=null;
+function openSheet(opener){sheetOpener=opener; $('evSheet').innerHTML=evidenceHtml(secs()[st.cur],'evs-'); $('sheet').classList.add('open'); $('sheetBg').classList.add('open'); renderEvidence(); $('sheetClose').focus();}
+function closeSheet(restore){if(!$('sheet').classList.contains('open')) return; $('sheet').classList.remove('open'); $('sheetBg').classList.remove('open'); if(restore!==false){var o=$('seccard').querySelector('[data-act="cite"]')||sheetOpener; if(o) o.focus();}}
+$('sheetClose').addEventListener('click',function(){closeSheet();});
+$('sheetBg').addEventListener('click',function(){closeSheet();});
+document.addEventListener('keydown',function(e){
+  if(!$('sheet').classList.contains('open')) return;
+  if(e.key==='Escape'){closeSheet();return;}
+  if(e.key==='Tab'){var f=[].slice.call($('sheet').querySelectorAll('button,[tabindex="0"]')).filter(function(x){return x.offsetParent!==null;}); if(!f.length) return;
+    var first=f[0], last=f[f.length-1]; if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();} else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+});
+
+/* ---------- Step 3 ---------- */
+function renderApply(){
+  var S=secs();
+  $('applyrows').innerHTML = S.map(function(s,i){
+    var applied = st.applied && st.applied.indexOf(s.id)>=0;
+    return '<tr><th scope="row" data-l="Apartado" style="text-transform:none;letter-spacing:0;color:var(--text);font-size:.92rem">'+esc(s.title)+'</th><td data-l="Destino">'+esc(s.dest)+'</td><td data-l="Estado">'+badge(s)+(applied?' <span class="badge b-ok">Aplicado</span>':'')+'</td>'+
+      '<td data-l="Acción"><button class="btn" type="button" data-fix="'+i+'">'+(reviewed(s.id)?'Corregir':'Revisar')+'</button></td></tr>';
+  }).join('');
+  $('undoBtn').hidden = !st.applied;
+}
+$('applyrows').addEventListener('click',function(e){var b=e.target.closest('[data-fix]'); if(!b) return; go(2,false); selectSec(+b.dataset.fix);});
+$('applyBtn').addEventListener('click',function(){
+  var S=secs(), ok=S.filter(function(s){return reviewed(s.id);}), pend=S.length-ok.length;
+  if(!ok.length){$('s3status').textContent='No hay apartados revisados que aplicar.';return;}
+  st.applied = ok.map(function(s){return s.id;});
+  renderApply(); renderSteps();
+  $('s3status').textContent = 'Cambios aplicados (simulado): '+ok.length+'. Sin revisar, no aplicados: '+pend+'.';
+  $('undoBtn').focus();
+});
+$('undoBtn').addEventListener('click',function(){st.applied=null;renderApply();renderSteps();$('s3status').textContent='Aplicación deshecha. El borrador conserva sus revisiones.';$('applyBtn').focus();});
+
+/* ---------- Step 4 ---------- */
+function finalText(){
+  return secs().map(function(s){
+    var flag = reviewed(s.id)?'':' [PENDIENTE DE REVISIÓN]';
+    var t = s.text + (st.decision[s.id]?' Decisión registrada por el profesional: '+st.decision[s.id]:'');
+    return s.title.toUpperCase()+flag+'\n'+t;
+  }).join('\n\n');
+}
+function pendingCount(){return secs().length-countRev();}
+function renderExport(){
+  var p=pendingCount();
+  $('exportBanner').innerHTML = p
+    ? '<div class="sumbanner pend" role="status"><div><b>• Revisión pendiente: '+p+' apartado(s) sin revisar</b><span>Puede exportar el borrador, pero quedará marcado como pendiente. '+(st.applied?'':'Aún no se ha aplicado a la nota.')+'</span></div></div>'
+    : '<div class="sumbanner done" role="status"><div><b>✓ Revisión completada: '+secs().length+' de '+secs().length+' apartados</b><span>'+(hasB()?'La discrepancia de sodio se conserva con su procedencia. ':'')+(st.applied?'Aplicado a la nota.':'Aún no se ha aplicado a la nota (paso 3).')+'</span></div></div>';
+  $('finalText').textContent = finalText();
+}
+document.querySelectorAll('[data-exp]').forEach(function(b){b.addEventListener('click',function(){
+  var p=pendingCount(), when=new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
+  var msg = b.dataset.exp+' (simulado) · '+(p?'revisión pendiente ('+p+')':'revisión completada');
+  $('s4status').textContent = msg+'. No se ha creado ningún archivo.';
+  var log=$('explog'); if(log.firstElementChild && log.firstElementChild.textContent==='Sin exportaciones.') log.innerHTML='';
+  var li=document.createElement('li'); li.textContent=when+' — '+msg; log.prepend(li);
+});});
+
+/* ---------- Navegación ---------- */
+$('steps').addEventListener('click',function(e){var b=e.target.closest('[data-step]'); if(b&&!b.disabled) go(+b.dataset.step);});
+$('prev').addEventListener('click',function(){go(st.step-1);});
+$('next').addEventListener('click',function(){ if(st.step===1){structure();} else go(st.step+1);});
+
+renderSources(); renderSteps();
+})();
+</script>
+</body>
+</html>

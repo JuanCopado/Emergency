@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diseño B · Documento vivo con bandeja · Nota rápida (prototipo)</title>
+<style>
+:root{
+  --paper:#FAF7F2;--surface:#FFFFFF;--ink:#1F1B16;--muted:#5C554B;--line:#DDD5C8;
+  --accent:#3730A3;--accent-weak:#ECEBFA;--focus:#C2410C;
+  --conf:#8A4B00;--conf-bg:#FFF3D6;--nod:#475569;--nod-bg:#F1F3F6;--ok:#1E6B3A;--ok-bg:#E9F5EC;--mark:#FFE08A;
+  --serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--sans)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:6px;background:#fff;padding:8px 12px;border:2px solid var(--focus);z-index:60}
+.skip:focus{left:6px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+.appbar{display:flex;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--surface)}
+.appbar .proto{margin-inline-start:auto;font-size:12px;font-weight:700;color:var(--conf);background:var(--conf-bg);border:1px solid #EBCB8B;border-radius:999px;padding:2px 10px}
+.toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 20px;background:rgba(250,247,242,.97);border-bottom:1px solid var(--line)}
+.toolbar h1{font:700 18px/1.2 var(--sans);margin:0 12px 0 0}
+.meter{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.meter .track{width:120px;height:6px;background:#E7E0D4;border-radius:999px;overflow:hidden}
+.meter .track i{display:block;height:100%;background:var(--accent);width:0}
+.toolbar .grow{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 12px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px/1.2 var(--sans);cursor:pointer}
+.btn:hover{background:#F3EFE8}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{background:#2E2890}
+.btn.sm{min-height:36px;padding:6px 10px;font-size:13px}
+.btn[aria-pressed="true"]{background:var(--ok-bg);border-color:#9CCBAA;color:var(--ok)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+kbd{font:600 11px var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:#fff;color:var(--muted)}
+.status{font-size:13px;font-weight:600;color:var(--ok);min-height:1.4em;margin:0;padding:4px 20px}
+.page{max-width:1280px;margin:0 auto;padding:12px 20px 110px;display:grid;grid-template-columns:minmax(0,1fr) 20rem;gap:24px;align-items:start}
+.intro{grid-column:1/-1;font-size:13px;color:var(--muted);margin:0}
+/* Entry */
+.entry{grid-column:1/-1;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.entry>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;padding:8px 16px;font-weight:700;list-style:none}
+.entry>summary::-webkit-details-marker{display:none}
+.entry>summary::before{content:"▸";color:var(--muted)}
+.entry[open]>summary::before{content:"▾"}
+.entry .in{padding:0 16px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.entry label{display:block;font-weight:700;margin-bottom:4px}
+.entry textarea{width:100%;min-height:130px;font:400 15px/1.55 var(--serif);padding:10px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:#FFFEFB;resize:vertical}
+.chips{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13px;background:#FFFEFB}
+.chips b{color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+/* Document */
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:28px 32px 32px 0;min-width:0}
+.doc-head{margin-inline-start:150px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:8px}
+.doc-head h2{font:700 22px/1.2 var(--serif);margin:0}
+.doc-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.empty{margin-inline-start:150px;color:var(--muted);font-family:var(--serif);font-size:17px;padding:24px 0}
+.sec{display:grid;grid-template-columns:150px minmax(0,1fr);border-radius:6px;padding:12px 0;scroll-margin-top:80px}
+.sec.cur{background:linear-gradient(90deg,var(--accent-weak) 0,var(--accent-weak) 6px,transparent 6px)}
+.sec:focus{outline:none}
+.sec:focus-visible .body{outline:3px solid var(--focus);outline-offset:4px}
+.margin{padding:2px 12px 0 18px;text-align:end}
+.tag{display:inline-block;font:700 11.5px/1.3 var(--sans);letter-spacing:.02em;border-radius:4px;padding:3px 6px;border:1px solid}
+.t-pend{color:var(--muted);border-color:var(--line);background:#fff}
+.t-ok{color:var(--ok);background:var(--ok-bg);border-color:#9CCBAA}
+.t-conf{color:var(--conf);background:var(--conf-bg);border-color:#EBCB8B}
+.t-nod{color:var(--nod);background:var(--nod-bg);border-color:#94A3B8;border-style:dashed}
+.t-tmp{color:var(--accent);background:var(--accent-weak);border-color:#B9B5EC}
+.margin .tag+.tag{margin-top:4px}
+.body h3{font:700 13px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:2px 0 4px}
+.body .txt{font:400 17px/1.6 var(--serif);margin:0;white-space:pre-wrap}
+.txt .nd{font-style:italic;color:var(--nod);border:1px dashed #94A3B8;border-radius:3px;padding:0 4px;background:var(--nod-bg)}
+.txt .cv{font-family:var(--mono);font-size:15px;text-decoration:underline wavy #B26A00;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.txt .lit{background:linear-gradient(transparent 62%,#E4E1F8 62%)}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ev{margin-top:10px;border-inline-start:3px solid var(--accent);background:#FBFAFF;padding:10px 12px;border-radius:0 6px 6px 0}
+.ev h4{margin:0 0 6px;font:700 13px var(--sans)}
+.ev blockquote{margin:0 0 8px;font:400 15.5px/1.6 var(--serif);white-space:pre-wrap}
+.ev mark{background:var(--mark);color:var(--ink);padding:0 2px;border-radius:2px;box-shadow:0 0 0 1px #CDA000}
+.ev .prov{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+.ev.conf{border-color:var(--conf);background:#FFFBF0}
+.ev.none{border-color:#94A3B8;background:var(--nod-bg);color:var(--nod);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:4px 0 10px}
+th,td{text-align:start;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td.v{font-family:var(--mono);font-weight:700}
+td.l{font-family:var(--serif)}
+.edit textarea,.dec textarea{width:100%;min-height:80px;font:400 16px/1.55 var(--serif);padding:8px;border:1px solid var(--line);border-radius:6px}
+.edit label,.dec label{font-weight:700;font-size:13px;display:block;margin:6px 0 4px}
+/* Tray */
+.tray{position:sticky;top:64px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px}
+.tray h2{font:700 15px var(--sans);margin:0 0 2px}
+.tray .sub{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.tray ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tray li button{width:100%;text-align:start;min-height:44px;border:1px solid var(--line);border-radius:6px;background:#fff;padding:8px 10px;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.tray li button[aria-current="true"]{border:2px solid var(--accent);background:var(--accent-weak)}
+.tray li .what{font-size:13.5px;font-weight:600}
+.tray details{margin-top:12px;font-size:13px}
+.tray details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-weight:600}
+.keys{font-size:12.5px;color:var(--muted);margin:12px 0 0;line-height:1.9}
+.mbar{display:none}
+dialog{border:1px solid var(--line);border-radius:10px;padding:0;max-width:760px;width:calc(100% - 24px);color:var(--ink);background:var(--surface)}
+dialog::backdrop{background:rgba(31,27,22,.45)}
+.dlg{padding:18px 20px}
+.dlg header{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.dlg header h2{font:700 18px var(--sans);margin:0}
+.dlg header .btn{margin-inline-start:auto}
+.state{border:2px solid;border-radius:8px;padding:10px 12px;font-weight:700;margin-bottom:12px}
+.state.pend{border-color:var(--conf);background:var(--conf-bg);color:var(--conf)}
+.state.done{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.state span{display:block;font-weight:400;color:var(--ink);font-size:14px}
+pre.final{white-space:pre-wrap;font:400 15px/1.6 var(--serif);border:1px solid var(--line);border-radius:6px;padding:12px;max-height:40vh;overflow:auto;background:#FFFEFB;margin:0}
+.log{list-style:none;padding:0;margin:8px 0 0;font-size:13px}
+.log li{padding:4px 0;border-bottom:1px dashed var(--line)}
+.keytable td:first-child{white-space:nowrap}
+@media (max-width:1000px){
+  .page{grid-template-columns:minmax(0,1fr)}
+  .tray.side{display:none}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding:8px 12px;gap:8px;align-items:center}
+  .mbar .info{flex:1;font-size:13px;font-weight:700;min-width:0}
+  .mbar .btn{min-height:44px}
+}
+@media (max-width:640px){
+  .appbar,.toolbar{padding-inline:12px}
+  .toolbar h1{font-size:16px;flex-basis:100%}
+  .toolbar .grow{display:none}
+  .toolbar .meter{flex-basis:100%}
+  .toolbar .btn{min-height:44px;flex:1}
+  .toolbar .kbtn{display:none}
+  .page{padding:8px 12px 120px;gap:12px}
+  .entry .in{grid-template-columns:1fr}
+  .doc{padding:16px 14px 20px}
+  .doc-head,.empty{margin-inline-start:0}
+  .sec{grid-template-columns:1fr;padding:12px 0 12px 10px}
+  .margin{text-align:start;padding:0 0 6px;display:flex;flex-wrap:wrap;gap:4px}
+  .margin .tag+.tag{margin-top:0}
+  .body .txt{font-size:17px}
+  .ctl .btn{min-height:44px}
+  table,thead,tbody,tr,th,td{display:block}
+  thead{position:absolute;left:-9999px}
+  tr{border:1px solid var(--line);border-radius:6px;margin-bottom:6px;padding:4px}
+  td{border:0;padding:3px 6px}
+  td[data-l]::before{content:attr(data-l) ": ";font:700 12px var(--sans);color:var(--muted)}
+  .keys{display:none}
+}
+@media (prefers-reduced-motion:no-preference){.meter .track i{transition:width .25s}.sec{transition:background .2s}}
+</style>
+</head>
+<body>
+<a class="skip" href="#doc">Saltar al documento</a>
+<header class="appbar"><strong>Emergency · Nota clínica</strong><span class="proto">Diseño B · prototipo · caso ficticio</span></header>
+
+<div class="toolbar" role="region" aria-label="Acciones de la nota rápida">
+  <h1>Nota rápida</h1>
+  <div class="meter"><span id="meterText">Sin estructurar</span><span class="track" role="progressbar" aria-labelledby="meterText" id="meter" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><i></i></span></div>
+  <span class="grow"></span>
+  <button class="btn" id="applyBtn" type="button" disabled>Aplicar a la nota</button>
+  <button class="btn" id="undoBtn" type="button" hidden>Deshacer</button>
+  <button class="btn pri" id="exportBtn" type="button" disabled aria-haspopup="dialog">Exportar…</button>
+  <button class="btn kbtn" id="keysBtn" type="button" aria-haspopup="dialog">Atajos <kbd>?</kbd></button>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+
+<div class="page">
+  <p class="intro">Prototipo de interfaz sin conexión ni uso clínico. Caso enteramente ficticio, sin datos personales. La verificación automática es limitada: revise el texto antes de aplicar o exportar.</p>
+
+  <details class="entry" id="entry" open>
+    <summary>Entrada: pegar o importar <span class="hint" id="entrySum" style="margin:0;font-weight:400"></span></summary>
+    <div class="in">
+      <div>
+        <label for="paste">Texto de la historia (Fuente A)</label>
+        <textarea id="paste" placeholder="Pegue aquí el texto…" aria-describedby="pasteHint"></textarea>
+        <p class="hint" id="pasteHint">Prototipo: la estructuración usa siempre el caso de ejemplo.</p>
+        <div class="row">
+          <button class="btn sm" id="fillExample" type="button">Pegar caso de ejemplo</button>
+          <button class="btn sm" id="importB" type="button">Importar informe de laboratorio (simulado)</button>
+        </div>
+      </div>
+      <div>
+        <p style="font-weight:700;margin:0 0 4px" id="srcH">Fuentes del episodio</p>
+        <ul class="chips" id="chips" aria-labelledby="srcH"></ul>
+        <div class="row"><button class="btn pri" id="structure" type="button" disabled>Estructurar en el documento</button></div>
+      </div>
+    </div>
+  </details>
+
+  <main class="doc" id="doc" tabindex="-1" aria-labelledby="docTitle">
+    <div class="doc-head"><h2 id="docTitle">Borrador de urgencias</h2><p>Cada afirmación se puede cotejar con su origen. Las marcas del margen indican el estado con texto.</p></div>
+    <div id="secs"><p class="empty">Todavía no hay borrador. Pegue o importe una fuente y pulse «Estructurar en el documento».</p></div>
+  </main>
+
+  <aside class="tray side" aria-labelledby="trayH" id="tray">
+    <h2 id="trayH">Bandeja de revisión</h2>
+    <p class="sub" id="traySub">Sin elementos.</p>
+    <ol id="trayList"></ol>
+    <details id="closedWrap"><summary id="closedSum">Cerrados (0)</summary><ol id="closedList" style="margin-top:6px"></ol></details>
+    <p class="keys"><kbd>J</kbd>/<kbd>K</kbd> siguiente/anterior · <kbd>Intro</kbd> origen · <kbd>E</kbd> editar · <kbd>R</kbd> revisado · <kbd>?</kbd> ayuda</p>
+  </aside>
+</div>
+
+<div class="mbar" role="region" aria-label="Bandeja de revisión (móvil)">
+  <span class="info" id="mInfo">Sin borrador</span>
+  <button class="btn" id="mPrev" type="button" aria-label="Elemento anterior de la bandeja">Anterior</button>
+  <button class="btn pri" id="mNext" type="button" aria-label="Siguiente elemento de la bandeja">Siguiente</button>
+  <button class="btn" id="mList" type="button" aria-haspopup="dialog">Lista</button>
+</div>
+
+<dialog id="exportDlg" aria-labelledby="expH"><div class="dlg">
+  <header><h2 id="expH">Exportar (simulado)</h2><button class="btn sm" type="button" data-close>Cerrar</button></header>
+  <div id="expState"></div>
+  <pre class="final" id="finalText" tabindex="0" aria-label="Vista previa del texto final"></pre>
+  <div class="row" style="margin-top:12px">
+    <button class="btn pri" type="button" data-exp="Texto copiado">Copiar texto (simulado)</button>
+    <button class="btn" type="button" data-exp="TXT">Descargar TXT (simulado)</button>
+    <button class="btn" type="button" data-exp="PDF">Generar PDF (simulado)</button>
+  </div>
+  <p class="status" id="expStatus" role="status" aria-live="polite" style="padding:6px 0 0"></p>
+  <p style="font-weight:700;margin:10px 0 0">Registro de exportaciones simuladas</p>
+  <ul class="log" id="expLog"><li>Sin exportaciones.</li></ul>
+</div></dialog>
+
+<dialog id="keysDlg" aria-labelledby="keysH"><div class="dlg">
+  <header><h2 id="keysH">Atajos de teclado</h2><button class="btn sm" type="button" data-close>Cerrar</button></header>
+  <table class="keytable"><caption class="vh">Atajos disponibles fuera de los campos de texto</caption><tbody>
+    <tr><td><kbd>J</kbd></td><td>Siguiente elemento de la bandeja</td></tr>
+    <tr><td><kbd>K</kbd></td><td>Elemento anterior</td></tr>
+    <tr><td><kbd>Intro</kbd></td><td>Mostrar u ocultar el origen del apartado enfocado</td></tr>
+    <tr><td><kbd>E</kbd></td><td>Editar el apartado actual</td></tr>
+    <tr><td><kbd>R</kbd></td><td>Marcar o desmarcar como revisado</td></tr>
+    <tr><td><kbd>?</kbd></td><td>Abrir esta ayuda</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Cerrar el diálogo o cancelar la edición</td></tr>
+  </tbody></table>
+  <p class="hint">Los atajos se desactivan mientras escribe en un campo. Todo lo que hacen los atajos tiene también un botón visible.</p>
+</div></dialog>
+
+<dialog id="listDlg" aria-labelledby="listH"><div class="dlg">
+  <header><h2 id="listH">Bandeja de revisión</h2><button class="btn sm" type="button" data-close>Cerrar</button></header>
+  <ol id="mTrayList" style="list-style:none;padding:0;margin:0;display:grid;gap:6px" class="tray-m"></ol>
+</div></dialog>
+
+<script>
+(function(){
+'use strict';
+/* ---------- Caso ficticio (idéntico en Diseño A y B) ---------- */
+var CASE_TEXT_A = 'Consulta por tos. Niega disnea. Antecedente de migraña. Medicación habitual no consta. Sodio 134 mmol/L a las 10:15.\nDos horas después, durante la observación en urgencias, refiere que la tos ha cedido.';
+var SOURCES = {
+  A:{id:'A',label:'Fuente A',name:'Texto pegado · anamnesis de urgencias',origin:'Pegado por el profesional',text:CASE_TEXT_A},
+  B:{id:'B',label:'Fuente B',name:'Informe importado · laboratorio',origin:'Importado (simulado)',text:'Bioquímica · datos ficticios de demostración.\nSodio 139 mmol/L a las 10:15.'}
+};
+var SECTIONS = [
+  {id:'motivo',title:'Motivo de consulta',dest:'Historia',type:'ok',text:'Tos.',cites:[{src:'A',q:'Consulta por tos.'}]},
+  {id:'actual',title:'Enfermedad actual',dest:'Historia',type:'ok',text:'Tos. Niega disnea.',cites:[{src:'A',q:'Consulta por tos. Niega disnea.'}],note:'Negación conservada literalmente: «Niega disnea».'},
+  {id:'antecedentes',title:'Antecedentes personales',dest:'Historia',type:'ok',text:'Migraña.',cites:[{src:'A',q:'Antecedente de migraña.'}]},
+  {id:'medicacion',title:'Medicación habitual',dest:'Historia',type:'absent',text:'Medicación habitual no consta.',cites:[{src:'A',q:'Medicación habitual no consta.'}],note:'La fuente afirma literalmente que no consta. No se completa ni se deduce.'},
+  {id:'exploracion',title:'Exploración física',dest:'Exploración',type:'nodoc',text:'No documentado.',cites:[]},
+  {id:'pruebas',title:'Pruebas complementarias',dest:'MCDT',type:'conflict',text:'',cites:[{src:'A',q:'Sodio 134 mmol/L a las 10:15.'},{src:'B',q:'Sodio 139 mmol/L a las 10:15.'}]},
+  {id:'evolucion',title:'Evolución y reevaluación',dest:'Evolución',type:'temporal',text:'Dos horas después, durante la observación en urgencias, refiere que la tos ha cedido.',cites:[{src:'A',q:'Dos horas después, durante la observación en urgencias, refiere que la tos ha cedido.'}],note:'Dato posterior a la consulta: se registra en Evolución y no modifica el motivo de consulta. Hora: no documentada (no se infiere).'},
+  {id:'plan',title:'Plan',dest:'Tratamiento',type:'nodoc',text:'No documentado.',cites:[]}
+];
+var CONFLICT_SINGLE = 'Sodio 134 mmol/L a las 10:15 (Fuente A).';
+var CONFLICT_BOTH = 'Sodio 134 mmol/L a las 10:15 (Fuente A) / Sodio 139 mmol/L a las 10:15 (Fuente B). Discrepancia entre fuentes no resuelta.';
+
+var st={sources:[],structured:false,rev:{},txt:{},decision:{},open:{},editing:null,deciding:null,cur:null,applied:null,edited:false};
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function hasB(){return st.sources.indexOf('B')>=0;}
+function secs(){return SECTIONS.map(function(s){var c=Object.assign({},s);
+  if(s.id==='pruebas'){ if(!hasB()){c.type='ok';c.cites=[s.cites[0]];c.text=CONFLICT_SINGLE;} else c.text=CONFLICT_BOTH; }
+  if(st.txt[s.id]!=null){c.text=st.txt[s.id]; if(c.type==='nodoc'&&c.text!=='No documentado.') c.type='ok';}
+  return c;});}
+function byId(id){return secs().filter(function(s){return s.id===id;})[0];}
+function nRev(){return secs().filter(function(s){return st.rev[s.id];}).length;}
+var PRIORITY={conflict:0,nodoc:1,absent:2,temporal:3,ok:4};
+function queue(){return secs().filter(function(s){return !st.rev[s.id];}).sort(function(a,b){return PRIORITY[a.type]-PRIORITY[b.type];});}
+function closed(){return secs().filter(function(s){return st.rev[s.id];});}
+
+function tags(s){
+  var t='', r=st.rev[s.id];
+  if(s.type==='conflict') t+='<span class="tag t-conf">◆ Conflicto · 2 fuentes</span><br>';
+  if(s.type==='nodoc') t+='<span class="tag t-nod">○ No documentado</span><br>';
+  if(s.type==='absent') t+='<span class="tag t-nod">○ No consta (literal)</span><br>';
+  if(s.type==='temporal') t+='<span class="tag t-tmp">↳ Posterior · sin hora</span><br>';
+  t += r ? '<span class="tag t-ok">✓ Revisado'+(r==='edited'?' · editado':'')+'</span>' : '<span class="tag t-pend">• Pendiente</span>';
+  return t;
+}
+function trayLabel(s){
+  if(s.type==='conflict') return ['◆ Conflicto','Sodio: 134 (A) frente a 139 (B), ambas 10:15'];
+  if(s.type==='nodoc') return ['○ No documentado',s.title];
+  if(s.type==='absent') return ['○ No consta en la fuente',s.title];
+  if(s.type==='temporal') return ['↳ Dato posterior sin hora',s.title];
+  return ['• Pendiente de revisar',s.title];
+}
+function txtHtml(s){
+  if(s.type==='nodoc') return '<span class="nd">No documentado</span>';
+  if(s.id==='pruebas' && hasB() && st.txt[s.id]==null){
+    return 'Sodio <span class="cv">134 mmol/L</span> a las 10:15 (Fuente A) / Sodio <span class="cv">139 mmol/L</span> a las 10:15 (Fuente B). <span class="nd" style="font-style:normal">Discrepancia entre fuentes no resuelta</span>.'+
+      (st.decision[s.id]?'\nDecisión registrada por el profesional: '+esc(st.decision[s.id]):'');
+  }
+  if(s.type==='absent') return '<span class="lit">'+esc(s.text)+'</span>';
+  return esc(s.text);
+}
+function evHtml(s){
+  if(!s.cites.length) return '<div class="ev none" id="ev-'+s.id+'">○ Sin origen: ninguna fuente documenta «'+esc(s.title)+'». No se rellena automáticamente.</div>';
+  if(s.type==='conflict'){
+    return '<div class="ev conf" id="ev-'+s.id+'"><h4>Origen · dos fuentes discrepan</h4>'+
+      '<table><caption class="vh">Comparación de valores de sodio por fuente</caption><thead><tr><th scope="col">Fuente</th><th scope="col">Texto literal</th><th scope="col">Valor</th><th scope="col">Hora del informe</th></tr></thead><tbody>'+
+      '<tr><td data-l="Fuente">Fuente A · texto pegado</td><td class="l" data-l="Literal">«Sodio 134 mmol/L a las 10:15.»</td><td class="v" data-l="Valor">134 mmol/L</td><td data-l="Hora">10:15</td></tr>'+
+      '<tr><td data-l="Fuente">Fuente B · informe importado</td><td class="l" data-l="Literal">«Sodio 139 mmol/L a las 10:15.»</td><td class="v" data-l="Valor">139 mmol/L</td><td data-l="Hora">10:15</td></tr></tbody></table>'+
+      '<p class="prov">El sistema no elige ningún valor. Procedencia: Fuente A pegada por el profesional; Fuente B importada (simulado).</p>'+
+      (st.deciding===s.id
+        ? '<div class="dec"><label for="dec-'+s.id+'">Decisión clínica (texto libre). Ambos valores y su procedencia se conservan.</label><textarea id="dec-'+s.id+'">'+esc(st.decision[s.id]||'')+'</textarea><p class="hint" id="decHint">Obligatorio para registrar la decisión.</p><div class="ctl"><button class="btn sm pri" type="button" data-a="savedec" data-s="'+s.id+'">Registrar decisión</button><button class="btn sm" type="button" data-a="cancel" data-s="'+s.id+'">Cancelar</button></div></div>'
+        : '<div class="ctl"><button class="btn sm" type="button" data-a="keep" data-s="'+s.id+'">Conservar ambos valores y marcar revisado</button><button class="btn sm" type="button" data-a="decide" data-s="'+s.id+'">Registrar decisión manual</button></div>')+
+      '</div>';
+  }
+  return '<div class="ev" id="ev-'+s.id+'">'+s.cites.map(function(c){
+    var src=SOURCES[c.src], body=esc(src.text).replace(esc(c.q),'<mark>'+esc(c.q)+'</mark>');
+    return '<h4>'+src.label+' · '+esc(src.name)+'</h4><blockquote>'+body+'</blockquote><p class="prov">Procedencia: '+esc(src.origin)+'. Texto conservado sin modificar.</p>';
+  }).join('')+(s.note?'<p class="prov" style="color:var(--ink)">'+esc(s.note)+'</p>':'')+'</div>';
+}
+function secHtml(s){
+  var r=st.rev[s.id], open=!!st.open[s.id], h='';
+  h+='<section class="sec'+(st.cur===s.id?' cur':'')+'" id="s-'+s.id+'" tabindex="-1" data-sec="'+s.id+'" aria-labelledby="h-'+s.id+'">';
+  h+='<div class="margin" aria-hidden="false">'+tags(s)+'</div><div class="body">';
+  h+='<h3 id="h-'+s.id+'">'+esc(s.title)+' <span class="vh">· destino '+esc(s.dest)+'</span></h3>';
+  if(st.editing===s.id){
+    h+='<div class="edit"><label for="ed-'+s.id+'">Texto del apartado (destino: '+esc(s.dest)+')</label><textarea id="ed-'+s.id+'">'+esc(s.type==='nodoc'?'':s.text)+'</textarea><div class="ctl"><button class="btn sm pri" type="button" data-a="save" data-s="'+s.id+'">Guardar corrección</button><button class="btn sm" type="button" data-a="cancel" data-s="'+s.id+'">Cancelar</button></div></div>';
+  } else {
+    h+='<p class="txt">'+txtHtml(s)+'</p>';
+    if(r==='edited') h+='<p class="hint">Editado por usted. El origen se mantiene como referencia.</p>';
+    h+='<div class="ctl">'+
+      '<button class="btn sm" type="button" data-a="ev" data-s="'+s.id+'" aria-expanded="'+open+'" aria-controls="ev-'+s.id+'">'+(open?'Ocultar origen':'Ver origen')+' ('+s.cites.length+')</button>'+
+      '<button class="btn sm" type="button" data-a="edit" data-s="'+s.id+'">'+(s.type==='nodoc'?'Añadir texto':'Editar')+'</button>'+
+      (s.type==='conflict'&&!r?'':'<button class="btn sm" type="button" data-a="rev" data-s="'+s.id+'" aria-pressed="'+(!!r)+'">'+(r?'✓ Revisado':(s.type==='nodoc'?'Confirmar «No documentado»':'Marcar revisado'))+'</button>')+
+      '</div>';
+    if(open) h+=evHtml(s);
+  }
+  h+='</div></section>';
+  return h;
+}
+function trayItems(list,curId){
+  return list.map(function(s){var l=trayLabel(s); return '<li><button type="button" data-go="'+s.id+'" '+(s.id===curId?'aria-current="true"':'')+'><span class="tag '+({conflict:'t-conf',nodoc:'t-nod',absent:'t-nod',temporal:'t-tmp',ok:'t-pend'})[s.type]+'">'+l[0]+'</span><span class="what">'+esc(l[1])+'</span></button></li>';}).join('');
+}
+function render(){
+  var S=secs(), q=queue(), c=closed();
+  if(!st.structured){ updateMeter(); return; }
+  $('secs').innerHTML=S.map(secHtml).join('');
+  $('trayList').innerHTML = q.length ? trayItems(q,st.cur) : '<li><p style="margin:0;color:var(--ok);font-weight:700">✓ Revisión completada. Nada pendiente.</p></li>';
+  $('mTrayList').innerHTML = $('trayList').innerHTML;
+  $('closedList').innerHTML = trayItems(c,st.cur);
+  $('closedSum').textContent='Cerrados ('+c.length+')';
+  $('traySub').textContent = q.length ? q.length+' pendiente(s), ordenados por prioridad: conflictos, no documentados, resto.' : 'Todos los apartados están revisados.';
+  updateMeter();
+}
+function updateMeter(){
+  var t=SECTIONS.length, n=st.structured?nRev():0;
+  $('meterText').textContent = st.structured ? 'Revisados '+n+'/'+t : 'Sin estructurar';
+  $('meter').setAttribute('aria-valuenow',n); $('meter').firstElementChild.style.width=(100*n/t)+'%';
+  $('applyBtn').disabled=!st.structured; $('exportBtn').disabled=!st.structured;
+  var q=st.structured?queue().length:0;
+  $('mInfo').textContent = !st.structured ? 'Sin borrador' : (q? q+' pendiente(s)'+(st.cur?' · '+byId(st.cur).title:'') : '✓ Revisión completada');
+  $('mPrev').disabled=$('mNext').disabled=!st.structured||!q;
+}
+function focusSec(id,scroll){st.cur=id; render(); var el=$('s-'+id); if(el){el.focus({preventScroll:true}); if(scroll!==false) el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}}
+function step(dir){
+  var q=queue(); if(!q.length){ if(st.cur) focusSec(st.cur); return; }
+  var i=q.map(function(s){return s.id;}).indexOf(st.cur);
+  var j = i<0 ? (dir>0?0:q.length-1) : (i+dir+q.length)%q.length;
+  focusSec(q[j].id);
+}
+
+/* ---------- Entrada ---------- */
+function renderChips(){
+  $('chips').innerHTML = st.sources.length ? st.sources.map(function(k){var s=SOURCES[k];return '<li><b>'+s.label+'</b> · '+esc(s.name)+'<br><span style="color:var(--muted)">'+esc(s.origin)+'</span></li>';}).join('') : '<li>Sin fuentes todavía.</li>';
+  $('structure').disabled=!st.sources.length;
+  $('entrySum').textContent = st.sources.length ? '· '+st.sources.length+' fuente(s)' : '';
+}
+$('paste').addEventListener('input',function(){var v=this.value.trim(),i=st.sources.indexOf('A'); if(v&&i<0) st.sources.unshift('A'); if(!v&&i>=0) st.sources.splice(i,1); st.edited=v&&this.value!==CASE_TEXT_A; renderChips();});
+$('fillExample').addEventListener('click',function(){$('paste').value=CASE_TEXT_A;$('paste').dispatchEvent(new Event('input'));say('Caso de ejemplo pegado como Fuente A.');});
+$('importB').addEventListener('click',function(){if(!hasB()){st.sources.push('B');renderChips();this.disabled=true;say('Fuente B importada: informe de laboratorio (simulado).'); if(st.structured){render();}}});
+$('structure').addEventListener('click',function(){
+  st.structured=true; st.rev={}; st.txt={}; st.decision={}; st.open={}; st.applied=null; st.editing=st.deciding=null;
+  $('entry').open=false; render(); var first=queue()[0]; focusSec(first.id);
+  say((st.edited?'Aviso de prototipo: el texto editado no se analiza; se muestra el caso de ejemplo. ':'')+'Borrador estructurado: '+SECTIONS.length+' apartados, '+queue().length+' pendientes.');
+});
+function say(m){$('status').textContent=m;}
+
+/* ---------- Acciones del documento ---------- */
+function act(a,id){
+  var s=byId(id);
+  if(a==='ev'){st.open[id]=!st.open[id]; st.cur=id; render(); var b=document.querySelector('[data-a="ev"][data-s="'+id+'"]'); if(b) b.focus();}
+  else if(a==='edit'){st.editing=id; st.cur=id; render(); $('ed-'+id).focus();}
+  else if(a==='save'){var v=$('ed-'+id).value.trim(); st.txt[id]=v||'No documentado.'; st.rev[id]='edited'; st.editing=null; st.applied=null; render(); focusSec(id,false); say('«'+s.title+'» corregido y marcado como revisado.');}
+  else if(a==='cancel'){st.editing=null; st.deciding=null; render(); focusSec(id,false);}
+  else if(a==='rev'){ if(st.rev[id]){delete st.rev[id]; say('«'+s.title+'» vuelve a pendiente.');} else {st.rev[id]=true; say('«'+s.title+'» marcado como revisado. Quedan '+(queue().length-1)+'.');} st.applied=null; render(); var b2=document.querySelector('[data-a="rev"][data-s="'+id+'"]'); if(b2) b2.focus();}
+  else if(a==='keep'){st.rev[id]=true; st.applied=null; render(); focusSec(id,false); say('Conflicto conservado con ambos valores y su procedencia. Marcado como revisado.');}
+  else if(a==='decide'){st.deciding=id; st.open[id]=true; render(); $('dec-'+id).focus();}
+  else if(a==='savedec'){var d=$('dec-'+id).value.trim(); if(!d){var h=$('decHint'); h.textContent='Escriba la decisión antes de registrarla. Ambos valores se conservarán.'; h.style.color='var(--conf)'; $('dec-'+id).focus(); return;} st.decision[id]=d; st.rev[id]=true; st.deciding=null; st.applied=null; render(); focusSec(id,false); say('Decisión registrada. Los dos valores de sodio siguen visibles con su procedencia.');}
+}
+$('secs').addEventListener('click',function(e){var b=e.target.closest('[data-a]'); if(b){act(b.dataset.a,b.dataset.s);return;} var sec=e.target.closest('[data-sec]'); if(sec && !e.target.closest('textarea,table')){st.cur=sec.dataset.sec; render();}});
+function trayClick(e){var b=e.target.closest('[data-go]'); if(!b) return; if($('listDlg').open){lastOpener=null; $('listDlg').close();} focusSec(b.dataset.go);}
+$('trayList').addEventListener('click',trayClick); $('closedList').addEventListener('click',trayClick); $('mTrayList').addEventListener('click',trayClick);
+
+/* ---------- Teclado ---------- */
+document.addEventListener('keydown',function(e){
+  var t=e.target, typing=/^(TEXTAREA|INPUT|SELECT)$/.test(t.tagName);
+  if(e.key==='Escape' && typing && (st.editing||st.deciding)){var id=st.editing||st.deciding; act('cancel',id); return;}
+  if(typing || e.metaKey || e.ctrlKey || e.altKey || document.querySelector('dialog[open]')) return;
+  if(e.key==='?'){e.preventDefault(); openDlg('keysDlg',$('keysBtn')); return;}
+  if(!st.structured) return;
+  var k=e.key.toLowerCase();
+  if(k==='j'){e.preventDefault(); step(1);}
+  else if(k==='k'){e.preventDefault(); step(-1);}
+  else if(k==='e' && st.cur){e.preventDefault(); act('edit',st.cur);}
+  else if(k==='r' && st.cur){e.preventDefault(); var s=byId(st.cur); if(s.type==='conflict'&&!st.rev[s.id]){st.open[s.id]=true; render(); focusSec(s.id,false); say('Conflicto: elija «Conservar ambos valores» o «Registrar decisión manual».');} else act('rev',st.cur);}
+  else if(e.key==='Enter' && t.classList && t.classList.contains('sec')){e.preventDefault(); act('ev',t.dataset.sec);}
+});
+
+/* ---------- Aplicar / Exportar ---------- */
+$('applyBtn').addEventListener('click',function(){
+  var ok=closed(), p=queue().length;
+  if(!ok.length){say('No hay apartados revisados que aplicar.');return;}
+  st.applied=ok.map(function(s){return s.id;}); $('undoBtn').hidden=false;
+  say('Cambios aplicados a la nota (simulado): '+ok.length+'. Sin revisar, quedan en el borrador: '+p+'.');
+});
+$('undoBtn').addEventListener('click',function(){st.applied=null; this.hidden=true; say('Aplicación deshecha. Las revisiones se conservan.'); $('applyBtn').focus();});
+var lastOpener=null;
+function openDlg(id,opener){lastOpener=opener||document.activeElement; var d=$(id); d.showModal(); var f=d.querySelector('[data-close]'); if(f) f.focus();}
+document.querySelectorAll('dialog').forEach(function(d){
+  d.addEventListener('close',function(){ if(lastOpener && document.contains(lastOpener)) lastOpener.focus(); });
+  d.addEventListener('click',function(e){ if(e.target.closest('[data-close]')) d.close(); if(e.target===d) d.close(); });
+});
+function finalText(){return secs().map(function(s){return s.title.toUpperCase()+(st.rev[s.id]?'':' [PENDIENTE DE REVISIÓN]')+'\n'+s.text+(st.decision[s.id]?' Decisión registrada por el profesional: '+st.decision[s.id]:'');}).join('\n\n');}
+$('exportBtn').addEventListener('click',function(){
+  var p=queue().length;
+  $('expState').innerHTML = p
+    ? '<div class="state pend">• Revisión pendiente: '+p+' apartado(s)<span>Puede exportar, pero el texto queda marcado como pendiente. '+(st.applied?'Aplicado parcialmente a la nota.':'Aún no aplicado a la nota.')+'</span></div>'
+    : '<div class="state done">✓ Revisión completada: '+SECTIONS.length+'/'+SECTIONS.length+'<span>'+(hasB()?'La discrepancia de sodio se conserva con su procedencia. ':'')+(st.applied?'Aplicado a la nota.':'Aún no aplicado a la nota.')+'</span></div>';
+  $('finalText').textContent=finalText(); $('expStatus').textContent='';
+  openDlg('exportDlg',this);
+});
+document.querySelectorAll('[data-exp]').forEach(function(b){b.addEventListener('click',function(){
+  var p=queue().length, when=new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
+  var msg=b.dataset.exp+' (simulado) · '+(p?'revisión pendiente ('+p+')':'revisión completada');
+  $('expStatus').textContent=msg+'. No se ha creado ningún archivo.';
+  var log=$('expLog'); if(log.firstElementChild&&log.firstElementChild.textContent==='Sin exportaciones.') log.innerHTML='';
+  var li=document.createElement('li'); li.textContent=when+' — '+msg; log.prepend(li);
+});});
+$('keysBtn').addEventListener('click',function(){openDlg('keysDlg',this);});
+$('mNext').addEventListener('click',function(){step(1);});
+$('mPrev').addEventListener('click',function(){step(-1);});
+$('mList').addEventListener('click',function(){render(); openDlg('listDlg',this);});
+
+renderChips(); updateMeter();
+})();
+</script>
+</body>
+</html>

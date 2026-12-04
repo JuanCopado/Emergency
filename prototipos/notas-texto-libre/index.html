@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nota rápida · comparación de diseños A y B (prototipos)</title>
+<style>
+:root{--bg:#F5F7F9;--s:#fff;--t:#14212B;--m:#4A5A68;--b:#CBD5DD;--a:#0B6E69;--bb:#3730A3;--f:#1D4ED8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:400 16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+:focus-visible{outline:3px solid var(--f);outline-offset:2px;border-radius:4px}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 48px}
+h1{font-size:1.6rem;margin:0 0 4px}
+h2{font-size:1.2rem;margin:0 0 8px}
+.lead{color:var(--m);margin:0 0 20px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.card{background:var(--s);border:1px solid var(--b);border-radius:10px;padding:18px}
+.card.a{border-top:6px solid var(--a)}
+.card.b{border-top:6px solid var(--bb);background:#FFFEFB}
+.card p{margin:0 0 12px;color:var(--m)}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:8px;color:#fff;font-weight:700;text-decoration:none}
+.a .go{background:var(--a)}.b .go{background:var(--bb)}
+.sw{display:flex;gap:4px;margin:0 0 12px}
+.sw span{width:28px;height:28px;border-radius:6px;border:1px solid rgba(0,0,0,.15)}
+table{width:100%;border-collapse:collapse;background:var(--s);border:1px solid var(--b);border-radius:10px;overflow:hidden;font-size:.95rem}
+th,td{text-align:start;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--b)}
+thead th{background:#EEF2F5;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--m)}
+tbody th{font-weight:700;width:18%}
+section{margin-top:24px}
+ul,ol{padding-inline-start:1.2em}
+code{font-size:.9em;background:#EEF2F5;padding:1px 4px;border-radius:4px}
+.case{background:var(--s);border:1px solid var(--b);border-radius:10px;padding:14px 18px;white-space:pre-wrap;font-size:.95rem}
+@media (max-width:760px){
+  .cards{grid-template-columns:1fr}
+  table,thead,tbody,tr,th,td{display:block}
+  thead{position:absolute;left:-9999px}
+  tr{border-bottom:2px solid var(--b)}
+  td,tbody th{border:0;width:auto;padding:6px 12px}
+  td[data-l]::before{content:attr(data-l) ": ";font-weight:700;color:var(--m)}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Nota rápida (<code>/clinical-note?tab=text</code>): dos direcciones de diseño</h1>
+  <p class="lead">Prototipos HTML autocontenidos, sin recursos externos ni conexión, sobre un caso enteramente ficticio. Son alternativas de evaluación: no sustituyen el producto actual ni tienen uso clínico. Las exportaciones son simuladas.</p>
+
+  <div class="cards">
+    <article class="card a">
+      <h2>Diseño A · Cotejo guiado</h2>
+      <div class="sw" aria-hidden="true"><span style="background:#F5F7F9"></span><span style="background:#14212B"></span><span style="background:#0B6E69"></span><span style="background:#9A3412"></span><span style="background:#5B4B8A"></span><span style="background:#166534"></span></div>
+      <p>Asistente lineal en 4 pasos con un apartado activo cada vez y la cita de origen siempre visible al lado, resaltada dentro del texto fuente. Pensado para revisar con seguridad y sin perder el hilo.</p>
+      <a class="go" href="diseno-a-cotejo-guiado.html">Abrir diseño A</a>
+    </article>
+    <article class="card b">
+      <h2>Diseño B · Documento vivo con bandeja</h2>
+      <div class="sw" aria-hidden="true"><span style="background:#FAF7F2"></span><span style="background:#1F1B16"></span><span style="background:#3730A3"></span><span style="background:#8A4B00"></span><span style="background:#475569"></span><span style="background:#1E6B3A"></span></div>
+      <p>Una sola pantalla con la nota completa en tipografía de lectura, marcas en el margen y una bandeja de incidencias por prioridad. La evidencia se despliega bajo cada frase. Atajos de teclado para quien revisa rápido.</p>
+      <a class="go" href="diseno-b-documento-vivo.html">Abrir diseño B</a>
+    </article>
+  </div>
+
+  <table>
+    <caption style="text-align:start;font-weight:700;padding:0 0 8px">Diferencias que cambian la decisión</caption>
+    <thead><tr><th scope="col">Criterio</th><th scope="col">A · Cotejo guiado</th><th scope="col">B · Documento vivo</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Flujo</th><td data-l="A">Lineal: Pegar/importar → Revisar → Aplicar → Exportar. Se puede volver a cualquier paso ya disponible.</td><td data-l="B">No lineal: entrada plegable, documento y bandeja a la vez. Aplicar y Exportar están siempre en la barra superior.</td></tr>
+      <tr><th scope="row">Evidencia</th><td data-l="A">Panel lateral permanente con el texto completo de la fuente y la cita resaltada; pestañas por fuente. En móvil, hoja inferior.</td><td data-l="B">En línea, bajo cada apartado y a demanda («Ver origen»). Si hay conflicto, tabla comparativa por fuente.</td></tr>
+      <tr><th scope="row">Interacción</th><td data-l="A">Botones grandes por apartado: Confirmar, Editar, Conservar discrepancia, Registrar decisión. Barra de progreso.</td><td data-l="B">Bandeja ordenada (conflictos primero) y teclado: J/K, Intro, E, R, ?. Todo atajo tiene un botón visible equivalente.</td></tr>
+      <tr><th scope="row">Densidad</th><td data-l="A">Cómoda: objetivos ≥ 44 px y un apartado por pantalla.</td><td data-l="B">Compacta: la nota completa a la vista, con controles de 36–40 px en escritorio y 44 px en móvil.</td></tr>
+      <tr><th scope="row">390 px</th><td data-l="A">Indicador «Paso n de 4», apartados en carrusel horizontal, cita en hoja inferior modal y navegación fija abajo.</td><td data-l="B">Margen convertido en etiquetas sobre el título, barra inferior «n pendientes · Anterior · Siguiente · Lista» y evidencia en el propio texto.</td></tr>
+      <tr><th scope="row">Riesgo principal</th><td data-l="A">Más clics para notas largas; la vista global del documento solo aparece en la exportación.</td><td data-l="B">Hace falta disciplina para cerrar la bandeja; los atajos requieren aprendizaje.</td></tr>
+    </tbody>
+  </table>
+
+  <section>
+    <h2>Caso ficticio común (mismos textos y valores en A y B)</h2>
+    <div class="case"><b>Fuente A · texto pegado (anamnesis):</b>
+Consulta por tos. Niega disnea. Antecedente de migraña. Medicación habitual no consta. Sodio 134 mmol/L a las 10:15.
+Dos horas después, durante la observación en urgencias, refiere que la tos ha cedido.
+
+<b>Fuente B · informe importado (laboratorio, simulado):</b>
+Bioquímica · datos ficticios de demostración.
+Sodio 139 mmol/L a las 10:15.</div>
+    <ul>
+      <li>La discrepancia de sodio (134 frente a 139, ambas a las 10:15) se conserva con su texto literal, la hora de cada informe y la procedencia por separado. Nunca se resuelve automáticamente: solo «Conservar ambos» o una decisión manual escrita por el profesional.</li>
+      <li>La reevaluación («Dos horas después…») se registra en Evolución, sin hora inferida, y no altera el motivo de consulta.</li>
+      <li>Exploración física y Plan: «No documentado», sin relleno. Medicación habitual: «No consta», literal de la fuente.</li>
+      <li>No contiene recomendaciones clínicas ni datos personales.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Cómo abrir y probar</h2>
+    <ol>
+      <li>Abra este archivo, o cualquiera de los dos HTML, directamente en el navegador. No necesita servidor ni red.</li>
+      <li>Pulse «Pegar caso de ejemplo» e «Importar informe de laboratorio (simulado)»; después, «Estructurar».</li>
+      <li>Revise los apartados, abra la cita de origen, resuelva el conflicto conservando ambos valores, aplique y exporte. La exportación indica «revisión pendiente (n)» o «revisión completada».</li>
+      <li>Para comprobar el diseño móvil, use las herramientas del navegador con 390 px de ancho.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Verificación realizada (Chromium headless, 1440×900 y 390×844)</h2>
+    <ul>
+      <li>69 comprobaciones automáticas superadas, 0 fallidas: flujo completo pegar → importar → estructurar → revisar → aplicar → exportar en ambos diseños y en ambos anchos.</li>
+      <li>Teclado: todos los apartados revisados solo con teclado. En A: foco movido al título de cada paso, Escape cierra la hoja móvil y el foco vuelve a «Ver cita». En B: J/K, Intro, E, R, ? y Escape; el foco vuelve a «Exportar» al cerrar el diálogo. Foco visible comprobado.</li>
+      <li>Conflicto: R (B) y «Confirmar» (A) no cierran el conflicto; una decisión manual vacía queda bloqueada con mensaje; ambos valores permanecen en el texto exportado.</li>
+      <li>Exportación simulada: indica «revisión completada» con 8/8 y «revisión pendiente (1)» tras reabrir un apartado; el texto final marca [PENDIENTE DE REVISIÓN].</li>
+      <li>Sin scroll horizontal a 390 px, sin errores de JavaScript y sin peticiones de red.</li>
+      <li>Contraste de los pares texto/fondo de las paletas ≥ 5,8:1; anillos de foco ≥ 4,8:1.</li>
+      <li>Literales del caso presentes en A, B y la portada, con datos idénticos en A y B; el valor de sodio de la versión anterior del caso ya no aparece en ningún archivo.</li>
+      <li>No verificado: lectores de pantalla reales (NVDA, VoiceOver), Safari/Firefox ni zoom al 200 %.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
