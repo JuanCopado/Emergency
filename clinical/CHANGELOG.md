@@ -1,3 +1,4 @@
+05/12/2026 - AG-L50: comparador documental offline integrado en `qa/zh-clinical-image-20261205` (PR203 @ `e41f005`) tras PR204, que porta de #201 las correcciones de lint y de pruebas de navegador; CI verde en ambos SHA. Sin cambios clínicos; CLINICALLY_PENDING.
 02/12/2026 - Incremento aislado sobre PR184 c8a02ae: alertas terapéuticas legibles, seis textos estáticos localizados por coincidencia exacta y originales accesibles, tipos/procedencias de pruebas y dirección mixta; estados obsoletos propagados y consulta FAST vinculada a su respuesta/aplicación para descartar propuestas anteriores. 66/66 pruebas focales, TypeScript, lint y build PASS; evidencia de navegador y CI por SHA en el recibo. Work v5 depositado en carpeta común. Sin cambios clínicos canónicos ni pins MCP. docs/coordination/therapy-ui-harden-20261202/RESULTADO.md. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 ## 2026-12-02 — Cierre focal de usabilidad de la pauta sobre PR185
