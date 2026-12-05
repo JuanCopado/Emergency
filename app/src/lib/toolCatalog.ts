@@ -13,7 +13,7 @@ const fold = (text: string): string => text.normalize('NFD').replace(/\p{M}/gu, 
 export const PRIMARY_ROUTES = ['/calculator', '/clinical-note', '/drugs'] as const;
 
 export type ToolGroup = 'care' | 'reference' | 'app';
-export type Tool = { to: string; icon: IconName; group: ToolGroup; aliases: string; labelKey?: string };
+export type Tool = { to: string; icon: IconName; group: ToolGroup; aliases: string; labelKey?: string; label?: string };
 
 export const TOOLS: readonly Tool[] = [
   { to: '/calculator', icon: 'drip', group: 'care', aliases: 'perfusion perfusiones infusion infusiones perfusao ml/h bomba dilucion diluyente concentracion peso dosis drip' },
@@ -29,13 +29,16 @@ export const TOOLS: readonly Tool[] = [
   { to: '/blood-gas', icon: 'flask', group: 'care', aliases: 'gasometria gasometry blood gas ph pco2 po2 bicarbonato' },
   { to: '/corticosteroids', icon: 'pill', group: 'care', aliases: 'corticoides corticosteroides esteroides prednisona dexametasona hidrocortisona' },
   { to: '/insulin-uci', icon: 'drip', group: 'care', aliases: 'insulina uci glucemia hiperglucemia insulin' },
+  // Local evaluation only: the plan viewer exists only in development builds and is Spanish-only simulation content.
+  ...(import.meta.env?.DEV ? [{ to: '/treatment-plans', icon: 'note', group: 'care', label: 'Planes del adulto · simulación',
+    aliases: 'plan planes tratamiento tratamientos patologia adulto simulacion treatment plans' } satisfies Tool] : []),
   { to: '/settings', icon: 'settings', group: 'app', aliases: 'ajustes configuracion idioma tema settings preferencias', labelKey: 'nav.settings' },
   { to: '/about', icon: 'info', group: 'app', aliases: 'acerca aviso legal about legal', labelKey: 'nav.about' },
 ];
 
 /** Routes that already have a translated label in the favourites copy; the others use their own key. */
 export const labelOf = (tool: Tool, routes: Record<string, string>, t: (key: string) => string): string =>
-  tool.labelKey ? t(tool.labelKey) : routes[tool.to] ?? tool.to;
+  tool.label ?? (tool.labelKey ? t(tool.labelKey) : routes[tool.to] ?? tool.to);
 
 export type ToolMatch = { tool: Tool; label: string; score: number };
 

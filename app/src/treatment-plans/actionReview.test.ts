@@ -8,8 +8,8 @@ import {emptyFrequentContext,frequentEvidence,verifiedFrequentPlan,type Frequent
 const common:Partial<FourContext>={caseText:'CASO SINTÉTICO',weight:'70',crcl:'80',sbp:'120',spo2:'96',allergy:'none',scope:'standard',
   respiratoryRisk:'no',contextReviewed:true,preparationVerified:true,bleeding:'no',recentAnticoagulant:'no',hit:'no',riskReviewed:true};
 const frequent:Partial<FrequentContext>={caseText:'CASO SINTÉTICO',age:'35',weight:'70',scope:'standard',allergy:'none',redFlags:'no',reviewed:true,products:true,criteria:true};
-const checks:Record<string,{patch:Partial<FrequentContext>;line:string}> = {
-  'asma-adulto':{patch:{swallow:'unsafe'},line:'prednisolone'},
+const checks:Record<string,{patch:Partial<FrequentContext>;line:string;omitted?:[string,string]}> = {
+  'asma-adulto':{patch:{swallow:'unsafe'},line:'prednisolone',omitted:['asthma-steroid-route','PENDIENTE DE DATOS']},
   'epoc-agudizado':{patch:{branch:'failure'},line:'salbutamol'},
   'nac-no-grave':{patch:{crcl:''},line:'amoxicillin'},
   'cistitis-no-complicada':{patch:{egfr:''},line:'nitrofurantoin'},
@@ -19,7 +19,7 @@ const checks:Record<string,{patch:Partial<FrequentContext>;line:string}> = {
   'migrana-aguda':{patch:{metoclopSafe:'yes'},line:'metoclopramide'},
   'urticaria-aguda':{patch:{egfr:''},line:'cetirizine'},
   'anafilaxia-adulto':{patch:{previousIM:'1',elapsedIM:'4'},line:'adrenaline-im'},
-  'hipoglucemia-adulto':{patch:{swallow:'unsafe'},line:'oral-glucose'},
+  'hipoglucemia-adulto':{patch:{swallow:'unsafe'},line:'oral-glucose',omitted:['hypo-oral-route','CONTRAINDICADO']},
   'gastroenteritis-adulto':{patch:{diarrheaRisk:'yes'},line:'loperamide'},
 };
 
@@ -48,7 +48,11 @@ describe('action eligibility across the eighteen adult plans',()=>{
     expect(ready.filter(action=>action.id.startsWith('treatment:')).map(action=>action.id.slice(10))).toEqual(ids);
     const neg=checks[key]!;
     const pending=projected(verifiedFrequentPlan(key,{...emptyFrequentContext,...frequent,...patch,...neg.patch}));
-    expect(pending.find(action=>action.id==='treatment:'+neg.line)?.status).toBe('PENDIENTE DE DATOS');
+    if(neg.omitted){
+      // PLAN-02: an unsafe oral route hides the oral dosing card and states the omission as an explicit decision.
+      expect(pending.some(action=>action.id==='treatment:'+neg.line)).toBe(false);
+      expect(pending.find(action=>action.id==='decision:'+neg.omitted![0])?.status).toBe(neg.omitted[1]);
+    }else expect(pending.find(action=>action.id==='treatment:'+neg.line)?.status).toBe('PENDIENTE DE DATOS');
     expect(pending.some(action=>action.id.startsWith('initial:')&&allowActionReview(action))).toBe(true);
   });
   it('separates urgent sepsis actions from a weight-dependent load and validates the concordant EAP pathway',()=>{

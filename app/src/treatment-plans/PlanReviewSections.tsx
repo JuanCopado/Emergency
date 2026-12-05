@@ -8,8 +8,8 @@ type Review = ReturnType<typeof usePlanReview>;
 type Sources = Record<string,{title:string;url:string}>;
 type ActionSection = {items:readonly ReviewAction[];sources:Sources;review:Review};
 
-export function PlanTreatments({lines,items,sources,review,description,empty}:ActionSection&
-  {lines:readonly TreatmentLine[];description:string;empty?:string}) {
+export function PlanTreatments({lines,items,sources,review,description,empty,omitted=[]}:ActionSection&
+  {lines:readonly TreatmentLine[];description:string;empty?:string;omitted?:readonly ReviewAction[]}) {
   const actions=new Map(items.map(item=>[item.id,item]));
   return <section className="card space-y-4 p-4" aria-label="Plan conjunto con dosis">
     <h2 className="text-lg font-bold">Tratamiento conjunto</h2>
@@ -29,7 +29,13 @@ export function PlanTreatments({lines,items,sources,review,description,empty}:Ac
         {action&&<ActionReviewControl action={action} review={review}/>}
       </article>;
     })}
-    {lines.length===0&&empty&&<p>{empty}</p>}
+    {omitted.map(action=><article key={action.id} data-omitted={action.id.replace(/^decision:/,'')} role="note"
+      className="rounded-xl border border-warn p-4 [overflow-wrap:anywhere]">
+      <h3 className="mb-1 font-bold">No incluido en la propuesta: {clinicalText(action.title)}</h3>
+      <p><strong>{action.status}</strong> · sin dosis mostrada. {clinicalText(action.detail)}</p>
+      {!!action.reasons.length&&<ul className="list-disc ps-5 text-warn">{action.reasons.map(reason=><li key={reason}>{clinicalText(reason)}</li>)}</ul>}
+    </article>)}
+    {lines.length===0&&omitted.length===0&&empty&&<p>{empty}</p>}
   </section>;
 }
 
