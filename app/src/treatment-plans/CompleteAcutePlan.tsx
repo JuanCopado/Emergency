@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { adultSources, type AdultSource } from './adultPlanModel';
-import { acuteEvidence, emptyAcuteContext, sepsisFoci, verifiedAcutePlan, type AcuteCondition, type AcuteContext } from './verifiedAcutePlan';
+import { acuteEvidence, emptyAcuteContext, nitrateConfirmation, sepsisFoci, verifiedAcutePlan, type AcuteCondition, type AcuteContext } from './verifiedAcutePlan';
 
 export const clinicalText=(text:string)=>text.replace(/([a-záéíóúñ])(?=\d)/gu,'$1 ').replace(/(\d)(?=[a-záéíóúñµ])/gu,'$1 ');
 
@@ -11,7 +11,7 @@ export default function CompleteAcutePlan({source,caseText,onCaseChange,onCondit
   const plan=verifiedAcutePlan(source.key as AcuteCondition,context);
   const snapshot=JSON.stringify({plan,version,canonical:source.source});
   const reviewed=review?.snapshot===snapshot;
-  const update=(patch:Partial<AcuteContext>)=>{setReview(null);setVersion(v=>v+1);setContext(c=>({...c,...patch,contextReviewed:false}));};
+  const update=(patch:Partial<AcuteContext>)=>{setReview(null);setVersion(v=>v+1);setContext(c=>({...c,...patch,...(patch.sbp!==undefined||patch.phenotype!==undefined?{nitrateHemodynamics:''}:{}),contextReviewed:false}));};
   const input=(key:keyof AcuteContext,label:string)=> <label className="block space-y-1"><span>{clinicalText(label)}</span><input className="input" inputMode="decimal" value={String(context[key])} onChange={event=>update({[key]:event.target.value})}/></label>;
   const select=(key:keyof AcuteContext,label:string,options:readonly(readonly[string,string])[])=> <label className="block space-y-1"><span>{clinicalText(label)}</span><select className="input" value={String(context[key])} onChange={event=>update({[key]:event.target.value})}><option value="">Por aclarar</option>{options.map(([value,text])=><option key={value} value={value}>{clinicalText(text)}</option>)}</select></label>;
   const check=(key:keyof AcuteContext,label:string)=> <label className="flex min-h-11 items-start gap-2"><input type="checkbox" className="mt-1" checked={context[key]===true} onChange={event=>update({[key]:event.target.checked})}/><span>{label}</span></label>;
@@ -38,6 +38,7 @@ export default function CompleteAcutePlan({source,caseText,onCaseChange,onCondit
         {context.phenotype==='shock'&&check('congestion','Congestión confirmada pese al shock: incluir diurético tras revisar perfusión')}
         {(context.phenotype!=='shock'||context.congestion)&&<div className="grid gap-3 sm:grid-cols-2">{select('priorLoop','Diurético de asa previo',[['no','No'],['yes','Sí · perfil ACC por equivalente oral diario']])}{context.priorLoop==='no'&&input('furoDose','Furosemida IV inicial elegida (mg)')}{context.priorLoop==='yes'&&<>{input('priorDose','Equivalente oral DIARIO de furosemida revisado (mg/24 h)')}{select('loopFactor','Factor de total diario IV elegido por el médico',[['1','1 vez'],['2','2 veces'],['2.5','2,5 veces']])}</>}</div>}
         {context.priorLoop==='no'&&<p className="text-sm">Referencia de ficha:20–40 mg IV. Elegir20 o40 mg según el caso; la dosis no se decide por la aplicación.</p>}
+        {context.phenotype==='hypertensive'&&select('nitrateHemodynamics','Conciliación de la indicación con PAS y perfusión',[[nitrateConfirmation(context.sbp),'Fenotipo e indicación confirmados con la PA y perfusión actuales'],['incompatible','Presión o perfusión incompatibles · reevaluar']])}
         {context.phenotype==='hypertensive'&&select('nitrateContra','Contraindicaciones de nitratos, PDE5/riociguat y lesiones obstructivas',[['no','Excluidas tras revisión'],['yes','Presentes · no validar esta rama con nitrato']])}
         {context.phenotype==='shock'&&check('dobutamine','Bajo gasto persistente tras corregir presión/precarga: incluir dobutamina')}
       </>}

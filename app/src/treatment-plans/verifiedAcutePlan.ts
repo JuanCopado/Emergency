@@ -6,13 +6,13 @@ export type AcuteContext = {
   caseText: string; weight: string; crcl: string; sbp: string; spo2: string;
   allergy: string; scope: string; phenotype: string; focus: string; resistance: string; mrsa: string;
   fluid: boolean; obesity: string; resuscitationWeight: string; respiratoryRisk: string;
-  nitrateContra: string; priorLoop: string; priorDose: string; furoDose: string; congestion: boolean;
+  nitrateContra: string; nitrateHemodynamics: string; priorLoop: string; priorDose: string; furoDose: string; congestion: boolean;
   vasopressin: boolean; hydrocortisone: boolean; dobutamine: boolean; preparationVerified: boolean;
   contextReviewed: boolean; betaMode:string; betaReason:string; loopFactor:string;
 };
 export const emptyAcuteContext: AcuteContext = {
   caseText:'',weight:'',crcl:'',sbp:'',spo2:'',allergy:'',scope:'',phenotype:'',focus:'',resistance:'',mrsa:'',
-  fluid:false,obesity:'',resuscitationWeight:'',respiratoryRisk:'',nitrateContra:'',priorLoop:'',priorDose:'',
+  fluid:false,obesity:'',resuscitationWeight:'',respiratoryRisk:'',nitrateContra:'',nitrateHemodynamics:'',priorLoop:'',priorDose:'',
   furoDose:'',congestion:false,vasopressin:false,hydrocortisone:false,dobutamine:false,
   preparationVerified:false,contextReviewed:false,betaMode:'',betaReason:'',loopFactor:'',
 };
@@ -27,6 +27,7 @@ export const sepsisFoci = [
 const number = (raw:string,min:number,max:number) => /^\d+(?:[.,]\d+)?$/.test(raw.trim()) && Number.isFinite(Number(raw.replace(',','.')))
   && Number(raw.replace(',','.'))>=min && Number(raw.replace(',','.'))<=max ? Number(raw.replace(',','.')) : null;
 const fmt = (n:number) => new Intl.NumberFormat('es-ES',{maximumFractionDigits:2}).format(n);
+export const nitrateConfirmation = (sbp:string) => `confirmed:${sbp}`;
 
 export function verifiedAcutePlan(condition:AcuteCondition, c:AcuteContext):VerifiedAcutePlan {
   const missing:string[]=[],warnings:string[]=[],lines:AcuteLine[]=[];
@@ -55,6 +56,11 @@ export function verifiedAcutePlan(condition:AcuteCondition, c:AcuteContext):Veri
   };
   if(condition==='sepsis-shock'){
     if(!['sepsis','shock'].includes(c.phenotype))missing.push('Elegir sepsis sin shock o shock séptico.');
+    if(c.phenotype==='sepsis'&&sbp!==null&&sbp<=90){
+      const action='Escalada urgente por PAS ≤90 mmHg. Reevaluar perfusión y conciliar el perfil hemodinámico antes de validar. Mantener la evaluación y el tratamiento urgente.';
+      initial.unshift(action);
+      missing.push(action);
+    }
     if(!sepsisFoci.some(([id])=>id===c.focus))missing.push('Elegir el foco; meningitis, endocarditis y fascitis necrosante requieren otro protocolo específico.');
     if(!['low','pseudomonas','esbl'].includes(c.resistance))missing.push('Elegir riesgo microbiológico después de revisar cultivos previos, exposición antibiótica y sensibilidad local.');
     if(!['no','yes'].includes(c.mrsa))missing.push('Aclarar si existe indicación de cobertura SARM.');
@@ -121,9 +127,18 @@ export function verifiedAcutePlan(condition:AcuteCondition, c:AcuteContext):Veri
       add({id:'furosemide',name:'Furosemida · congestión confirmada',dose:dose===null?'Dosis inicial pendiente':c.priorLoop==='yes'?`${fmt(dose)} mg por administración; ${fmt(daily!)} mg/24 h en total`:`${fmt(dose)} mg iniciales`,route:'IV lenta',timing:c.priorLoop==='yes'?'Candidato fraccionado cada12 h; reevaluar respuesta antes de mantener o escalar, no administrar el total diario en un bolo.':'Reevaluar diuresis a30–60 min; repetición/aumento solo tras revisar respuesta y perfusión.',administration:'No exceder4 mg/min; en insuficiencia renal avanzada descrita en ficha, no exceder2,5 mg/min. Volumen en mL solo tras verificar producto exacto.',condition:c.priorLoop==='yes'?`Equivalente oral previo revisado: ${c.priorDose} mg/24 h; factor elegido: ${c.loopFactor}. Perfil ACC2024 fraccionado, no pauta ESC ni conversión automática de otros diuréticos.`:'Congestión; referencia inicial20–40 mg IV de la ficha. Considerar edad, función renal, respuesta y estado de volumen.',sources:['furo','nice',...(c.priorLoop==='yes'?['accLoop' as const,'accLoopExample' as const]:[])]});
     }else warnings.push('Shock sin congestión confirmada: no se añade furosemida automáticamente. Revisar precarga/perfusión antes de diuresis.');
     if(c.phenotype==='hypertensive'){
+      warnings.push('Otras indicaciones expertas de nitratos, como isquemia concomitante o valvulopatía regurgitante, requieren su circuito y vigilancia propios.');
       if(c.nitrateContra!=='no')missing.push('Antes de nitratos, excluir PDE5/riociguat, hipovolemia/shock y demás contraindicaciones de la ficha; si alguna existe, elegir otra estrategia.');
       if(sbp!==null&&sbp<=90)missing.push('La hipotensión observada contraindica esta propuesta con nitroglicerina: cambiar el fenotipo y reevaluar.');
-      add({id:'nitroglycerin',name:'Nitroglicerina · perfusión condicionada',dose:'Inicio20–25 microgramos/min',route:'Perfusión IV con bomba; NO bolo',timing:'Titular en escalones20–25 microgramos/min cada15–30 min según respuesta; rango usual10–200 microgramos/min.',administration:'Monitorización hemodinámica estrecha, medios de cuidados avanzados y equipo compatible con nitratos. Verificar preparación exacta; no se convierte a mL/h a partir del vial sin dilución confirmada.',condition:'Hipertensión grave/isquemia u otra circunstancia adecuada de NICE. No nitratos de rutina, no reducir PAS por debajo de90 mmHg. Contraindicaciones y elección médica verificadas.',sources:['gtn','nice']});
+      const compatible=sbp!==null&&sbp>110&&c.nitrateHemodynamics===nitrateConfirmation(c.sbp);
+      if(!compatible){
+        missing.push(c.nitrateHemodynamics==='incompatible'||(sbp!==null&&sbp<=110)
+          ? 'La presión o la valoración hemodinámica no respalda la nitroglicerina en este perfil. Reevaluar y conciliar el fenotipo.'
+          : 'Confirmar la indicación de nitroglicerina y su compatibilidad con la PAS actual y la perfusión antes de validar este perfil.');
+      }
+      if(compatible&&c.nitrateContra==='no'){
+        add({id:'nitroglycerin',name:'Nitroglicerina · perfusión condicionada',dose:'Inicio20–25 microgramos/min',route:'Perfusión IV con bomba; NO bolo',timing:'Titular en escalones20–25 microgramos/min cada15–30 min según respuesta; rango usual10–200 microgramos/min.',administration:'Monitorización hemodinámica estrecha, medios de cuidados avanzados y equipo compatible con nitratos. Verificar preparación exacta; no se convierte a mL/h a partir del vial sin dilución confirmada.',condition:'Hipertensión grave/isquemia u otra circunstancia adecuada de NICE. No nitratos de rutina, no reducir PAS por debajo de90 mmHg. Contraindicaciones y elección médica verificadas.',sources:['gtn','nice','esc2026']});
+      }
     }
     if(c.phenotype==='shock'){
       noradrenaline();

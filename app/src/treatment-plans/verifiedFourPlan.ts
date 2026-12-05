@@ -70,8 +70,12 @@ export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan
      }
      if(option==='fondaparinux'){
        if(crcl!==null&&crcl<30)missing.push('Fondaparinux contraindicado si ClCr<30.');
-       const dose=weight===null?null:weight<50?5:weight<=100?7.5:10;
-       add({id:'fondaparinux',name:'Fondaparinux',dose:dose===null?'Peso pendiente':`${f(dose)} mg por dosis`,route:'SC',timing:'Cada24 h',administration:'Jeringa de la dosis exacta. No neutralizable por protamina; revisar sangrado y función renal.',condition:'Solo paciente estable elegible; no usar si se precisa reperfusión inmediata o insuficiencia renal que lo contraindique.',sources:['fondaparinux']});
+       else if(weight!==null&&weight>100&&crcl!==null&&crcl>=30&&crcl<=50){
+         missing.push('Fondaparinux con peso >100 kg y ClCr de 30 a 50 mL/min: requiere valoración individual.');
+       }else if(weight!==null&&crcl!==null){
+         const dose=weight<50?5:weight<=100?7.5:10;
+         add({id:'fondaparinux',name:'Fondaparinux',dose:`${f(dose)} mg por dosis`,route:'SC',timing:'Cada24 h',administration:'Jeringa de la dosis exacta. No neutralizable por protamina; revisar sangrado y función renal.',condition:'Solo paciente estable elegible; no usar si se precisa reperfusión inmediata o insuficiencia renal que lo contraindique.',sources:['fondaparinux']});
+       }
      }
      if(option==='ufh')add({id:'ufh',name:'Heparina no fraccionada · nomograma80/18',dose:weight===null?'Peso pendiente':`Bolo ${f(weight*80)} U (80 U/kg); perfusión inicial ${f(weight*18)} U/h (18 U/kg/h)`,route:'IV con bomba',timing:'Titular a TTPa/antiXa con laboratorio y límites del nomograma adoptado; no mantener sin controles.',administration:'Verificar unidades y concentración:1.000 frente a5.000 U/mL. No se calcula mL sin preparación final exacta. Si ya anticoagulado/procedimiento o lisis, no usar automáticamente este bolo.',condition:'Pauta inicial seleccionada, con función renal/posibilidad de procedimiento y riesgo hemorrágico revisados. No es el régimen postlisis.',sources:['ufh','pe2026']});
    }

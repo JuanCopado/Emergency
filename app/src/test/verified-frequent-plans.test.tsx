@@ -75,8 +75,8 @@ describe('frequent adult condition plans, initial and source-bound',()=>{
  it('renders all18 choices, one review button and invalidates even when an edited case is restored',()=>{
   render(<AdultTreatmentPlans/>);const picker=screen.getByLabelText('Patología del adulto',{exact:false});expect(picker.querySelectorAll('option')).toHaveLength(19);
   fireEvent.change(picker,{target:{value:'asma-adulto'}});
-  const values={caseText:'CASO SINTÉTICO',age:'35',scope:'standard',allergy:'none',branch:'moderate',spo2:'96',pef:'60',swallow:'safe'};
-  for(const [key,value]of Object.entries(values)){const label=key==='caseText'?'Caso de evaluación · entrada libre':key==='age'?'Edad (años)':key==='scope'?'Alcance del perfil':key==='allergy'?'Alergia a medicamentos/productos de ESTE plan':frequentFields('asma-adulto',patient({branch:'moderate'})).find(f=>f.key===key)!.label;fireEvent.change(screen.getByLabelText(label,{exact:true}),{target:{value}});}
+  const values={caseText:'CASO SINTÉTICO',age:'35',scope:'standard',allergy:'none',branch:'moderate',spo2:'96',pef:'60',swallow:'safe',careSetting:'ed',ipratropium:'include'};
+  for(const [key,value]of Object.entries(values)){const label=key==='caseText'?'Caso de evaluación · entrada libre':key==='age'?'Edad (años)':key==='scope'?'Alcance del perfil':key==='allergy'?'Alergia a medicamentos/productos de ESTE plan':frequentFields('asma-adulto',patient({branch:'moderate',careSetting:'ed'})).find(f=>f.key===key)!.label;fireEvent.change(screen.getByLabelText(label,{exact:true}),{target:{value}});}
   const checks=screen.getAllByRole('checkbox');for(const check of checks)fireEvent.click(check);
   const button=screen.getByRole('button',{name:'Validar plan completo'});expect(button).toBeEnabled();fireEvent.click(button);expect(screen.getByRole('status')).toHaveTextContent('Plan completo revisado');
   const note=screen.getByLabelText('Caso de evaluación · entrada libre');fireEvent.change(note,{target:{value:'EDITADO'}});fireEvent.change(note,{target:{value:'CASO SINTÉTICO'}});expect(screen.getByRole('status')).toHaveTextContent('pendiente');expect(button).toBeDisabled();

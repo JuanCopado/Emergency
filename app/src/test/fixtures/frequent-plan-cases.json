@@ -1,5 +1,5 @@
 [
- {"key":"asma-adulto","patch":{"branch":"moderate","spo2":"96","pef":"60","swallow":"safe"},"ids":["salbutamol","ipratropium","prednisolone","controller"],"doseFragment":"4–6 pulsaciones"},
+ {"key":"asma-adulto","patch":{"branch":"moderate","careSetting":"ed","ipratropium":"include","spo2":"96","pef":"60","swallow":"safe"},"ids":["salbutamol","ipratropium","prednisolone","controller"],"doseFragment":"4–6 pulsaciones"},
  {"key":"epoc-agudizado","patch":{"branch":"stable","spo2":"90","steroid":"include","antibiotic":"none"},"ids":["salbutamol","ipratropium","prednisolone"],"doseFragment":"2,5 mg"},
  {"key":"nac-no-grave","patch":{"option":"amoxicillin","crcl":"80","support":"paracetamol"},"ids":["amoxicillin","paracetamol"],"doseFragment":"1 g"},
  {"key":"cistitis-no-complicada","patch":{"sex":"woman","option":"nitrofurantoin","egfr":"80","support":"none"},"ids":["nitrofurantoin"],"doseFragment":"100 mg"},

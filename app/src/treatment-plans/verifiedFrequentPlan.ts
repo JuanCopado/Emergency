@@ -1,8 +1,8 @@
 import evidence from './frequentEvidence.json';
 import {frequentCatalog} from './frequentCatalog';
 export {evidence as frequentEvidence};
-export type FrequentContext={caseText:string;age:string;weight:string;scope:string;allergy:string;branch:string;option:string;spo2:string;pef:string;crcl:string;egfr:string;support:string;antiemetic:string;steroid:string;antibiotic:string;purulence:string;nsaidSafe:string;triptanSafe:string;metoclopSafe:string;sex:string;glucose:string;glucoseUnit:string;swallow:string;glucagonSuitable:string;previousIM:string;elapsedIM:string;shock:string;redFlags:string;diarrheaRisk:string;reviewed:boolean;products:boolean;criteria:boolean};
-export const emptyFrequentContext:FrequentContext={caseText:'',age:'',weight:'',scope:'',allergy:'',branch:'',option:'',spo2:'',pef:'',crcl:'',egfr:'',support:'',antiemetic:'',steroid:'',antibiotic:'',purulence:'',nsaidSafe:'',triptanSafe:'',metoclopSafe:'',sex:'',glucose:'',glucoseUnit:'',swallow:'',glucagonSuitable:'',previousIM:'',elapsedIM:'',shock:'',redFlags:'',diarrheaRisk:'',reviewed:false,products:false,criteria:false};
+export type FrequentContext={caseText:string;age:string;weight:string;scope:string;allergy:string;branch:string;option:string;spo2:string;pef:string;careSetting:string;ipratropium:string;crcl:string;egfr:string;support:string;antiemetic:string;steroid:string;antibiotic:string;purulence:string;nsaidSafe:string;triptanSafe:string;metoclopSafe:string;sex:string;glucose:string;glucoseUnit:string;swallow:string;glucagonSuitable:string;previousIM:string;elapsedIM:string;shock:string;redFlags:string;diarrheaRisk:string;reviewed:boolean;products:boolean;criteria:boolean};
+export const emptyFrequentContext:FrequentContext={caseText:'',age:'',weight:'',scope:'',allergy:'',branch:'',option:'',spo2:'',pef:'',careSetting:'',ipratropium:'',crcl:'',egfr:'',support:'',antiemetic:'',steroid:'',antibiotic:'',purulence:'',nsaidSafe:'',triptanSafe:'',metoclopSafe:'',sex:'',glucose:'',glucoseUnit:'',swallow:'',glucagonSuitable:'',previousIM:'',elapsedIM:'',shock:'',redFlags:'',diarrheaRisk:'',reviewed:false,products:false,criteria:false};
 export type FrequentLine={id:string;name:string;dose:string;route:string;timing:string;administration:string;condition:string;sources:string[]};
 export type PlanField={key:keyof FrequentContext;label:string;options?:readonly(readonly[string,string])[]};
 const yesNo=[['no','No, tras revisión'],['yes','Sí · revisar estrategia']] as const;
@@ -10,7 +10,12 @@ export function frequentFields(key:string,c:FrequentContext):PlanField[]{
  const fields:PlanField[]=[];
  const field=(k:PlanField['key'],label:string,options?:PlanField['options'])=>fields.push({key:k,label,options});
  if(['asma-adulto','epoc-agudizado'].includes(key))field('spo2','SpO₂ (%)');
- if(key==='asma-adulto'){field('branch','Presentación de asma',[['moderate','Moderada'],['severe','Grave · atención monitorizada']]);field('pef','PEF (% mejor/predicho; si no posible, escribir no-posible)');field('swallow','Vía oral para prednisolona',[['safe','Segura y tolerada tras revisión'],['unsafe','No segura/tolerada · individualizar vía']]);}
+ if(key==='asma-adulto'){
+  field('careSetting','Entorno de atención',[['ed','Urgencias / unidad de atención aguda'],['primary','Atención primaria']]);
+  if(['ed','primary'].includes(c.careSetting)&&['moderate','severe'].includes(c.branch)){
+   field('ipratropium','Decisión sobre ipratropio inicial',[['include',c.careSetting==='ed'?'Disponible y adecuado tras revisión':'Necesario, disponible y adecuado tras revisión'],['unavailable','No disponible'],['omit','No indicado en este caso'],['contraindicated','Contraindicación individual']]);
+  }
+  field('branch','Presentación de asma',[['moderate','Moderada'],['severe','Grave · atención monitorizada']]);field('pef','PEF (% mejor/predicho; si no posible, escribir no-posible)');field('swallow','Vía oral para prednisolona',[['safe','Segura y tolerada tras revisión'],['unsafe','No segura/tolerada · individualizar vía']]);}
  if(key==='epoc-agudizado'){
   field('branch','Situación respiratoria EPOC',[['stable','Sin insuficiencia ventilatoria que exija otra vía'],['failure','Acidosis, agotamiento o deterioro · escalar']]);
   field('steroid','Corticoide sistémico',[['include','Incluir por indicación revisada'],['omit','No indicado en este caso revisado']]);
@@ -65,7 +70,19 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
   if(pef===null&&c.pef!=='no-posible')missing.push('Indicar PEF válido o no-posible; no inferir una obstrucción leve por no medirlo.');
   if(!severe&&(saturation!==null&&saturation<92||pef!==null&&pef<50||c.pef==='no-posible'))missing.push('No asumir rama moderada con SpO₂<92,PEF<50 o imposibilidad no aclarada: reevaluar gravedad.');
   add('salbutamol','Salbutamol · pMDI100 microgramos/pulsación',severe?'6–10 pulsaciones':'4–6 pulsaciones','Inhalada con cámara','Reevaluar cada ciclo; hasta3 tratamientos separados20–30 min en la primera hora si precisa.','Una pulsación cada vez; no sumar nebulizador como otra dosis automática. Grave: ayuda/monitorización inmediata.','Rama GINA2026 seleccionada, no pauta crónica.',['gina']);
-  add('ipratropium','Ipratropio · pMDI20 microgramos/pulsación','4 pulsaciones (80 microgramos)','Inhalada con cámara','Con los ciclos iniciales de SABA, hasta3 veces20–30 min; después reevaluar.','Verificar dispositivo; no confundir80 microgramos inhalador con250/500 nebulizados. Evitar ojos y revisar glaucoma/retención.','Moderada con indicación revisada o grave; no perpetuar por defecto.',['gina']);
+  const ed=c.careSetting==='ed', primary=c.careSetting==='primary';
+  if(!ed&&!primary)missing.push('Aclarar si el episodio se atiende en urgencias o en atención primaria para decidir sobre ipratropio.');
+  if(ed)warnings.push('GINA 2026 recomienda SABA más ipratropio como tratamiento inicial del asma moderada o grave en urgencias, sujeto a disponibilidad y revisión.');
+  if(primary)warnings.push('En atención primaria la adición de ipratropio depende de necesidad y disponibilidad. En presentación grave, iniciar medidas urgentes y activar traslado.');
+  if((ed||primary)&&['moderate','severe'].includes(c.branch)){
+   if(!['include','unavailable','omit','contraindicated'].includes(c.ipratropium))missing.push('Aclarar disponibilidad y adecuación del ipratropio inicial. Mantener SABA, tratamiento antiinflamatorio y escalada según el caso.');
+   if(c.ipratropium==='unavailable')warnings.push('Ipratropio no disponible. Continuar el resto del tratamiento inicial.');
+   if(c.ipratropium==='omit')warnings.push('Ipratropio omitido por valoración clínica individual.');
+   if(c.ipratropium==='contraindicated')warnings.push('Ipratropio contraindicado en este caso. Continuar el resto del tratamiento inicial.');
+   if(c.ipratropium==='include'&&(severe||(saturation!==null&&saturation>=92&&pef!==null&&pef>=50))){
+    add('ipratropium','Ipratropio · pMDI20 microgramos/pulsación','4 pulsaciones (80 microgramos)','Inhalada con cámara','Con los ciclos iniciales de SABA, hasta3 veces20–30 min; después reevaluar.','Verificar dispositivo; no confundir80 microgramos inhalador con250/500 nebulizados. Evitar ojos y revisar glaucoma/retención.','Solo fase inicial, tras revisión y con producto disponible.',[ed?'ginaEd':'gina']);
+   }
+  }
   add('prednisolone','Prednisolona','40 mg','Oral','Cada mañana5 días, variante elegida dentro de40–50 mg/5–7 días.','Revisar tratamientos previos, diabetes/infección, riesgo adrenal y necesidad de otra vía si no tolera oral.','Curso corto por exacerbación, no tratamiento indefinido.',['gina']);
   if(saturation!==null&&saturation<92)add('oxygen','Oxígeno titulado','Ajustar dispositivo/flujo a respuesta','Inhalada','Objetivo92–95%; rescate inmediato y monitorización si grave.','No hiperoxia; riesgo hipercápnico independiente requiere valoración individual.','Hipoxemia observada, no oxígeno por rutina.',['gina']);
   add('controller','Budesonida/formoterol · fase POSTERIOR a estabilización','160/4,5 microgramos emitidos:2 inhalaciones cada12 h','Inhalada · MART variante paso4','Más1 inhalación si precisa; máximo12 inhalaciones TOTALES/24 h incluyendo mantenimiento/rescate; reevaluar si necesita más.','Equivale a200/6 dosificados, no a160/4,5 dosificados. No duplicar otro CI/LABA; comprobar dispositivo, autorización de producto y técnica.','Plan candidato postexacerbación GINA; no declara alta ni sustituye SABA inicial durante la fase grave.',['gina']);

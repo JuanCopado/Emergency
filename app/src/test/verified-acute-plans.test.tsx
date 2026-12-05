@@ -2,7 +2,7 @@ import { fireEvent,render,screen,within } from '@testing-library/react';
 import { describe,it,expect } from 'vitest';
 import AdultTreatmentPlans from '../pages/AdultTreatmentPlans';
 import { clinicalText } from '../treatment-plans/CompleteAcutePlan';
-import { acuteEvidence,emptyAcuteContext,verifiedAcutePlan,type AcuteContext } from '../treatment-plans/verifiedAcutePlan';
+import { acuteEvidence,emptyAcuteContext,nitrateConfirmation,verifiedAcutePlan,type AcuteContext } from '../treatment-plans/verifiedAcutePlan';
 
 const patient=(patch:Partial<AcuteContext>={}):AcuteContext=>({...emptyAcuteContext,caseText:'CASO SINTÉTICO',weight:'70',crcl:'80',sbp:'120',spo2:'96',allergy:'none',scope:'standard',phenotype:'sepsis',focus:'urine',resistance:'low',mrsa:'no',respiratoryRisk:'no',preparationVerified:true,contextReviewed:true,betaMode:'smpc',betaReason:'CASO SINTÉTICO: restricción de acceso para perfusión prolongada',...patch});
 const sepsis=(patch:Partial<AcuteContext>={})=>verifiedAcutePlan('sepsis-shock',patient(patch));
@@ -81,7 +81,7 @@ describe('source-bound complete initial acute proposals',()=>{
    expect(p.missing.join(' ')).toContain('hipotensión');expect(p.missing.join(' ')).toContain('PDE5');
    const q=eap({phenotype:'shock',dobutamine:true});expect(q.lines.map(l=>l.id)).toEqual(['noradrenaline','dobutamine']);
    expect(q.warnings.join(' ')).toContain('no se añade furosemida');
-   const h=eap({phenotype:'hypertensive',nitrateContra:'no',sbp:'180'});expect(h.missing).toEqual([]);
+   const h=eap({phenotype:'hypertensive',nitrateContra:'no',sbp:'180',nitrateHemodynamics:nitrateConfirmation('180')});expect(h.missing).toEqual([]);
    expect(h.lines.find(l=>l.id==='nitroglycerin')?.dose).toContain('20–25');
  });
  it('separates oxygen targets and withholds automatic oxygen in normoxaemia',()=>{
