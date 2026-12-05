@@ -12,14 +12,14 @@ Sexo: masculino (segundo o texto, entrada 2)
 
 3. ANTECEDENTES PESSOAIS, CIRÚRGICOS, FAMILIARES E HÁBITOS
 Antecedentes pessoais:
-- HTA y DM tipo 2 desde hace 10 años. (antecedente, não atual) ⟨entrada 2⟩
+- HTA y DM tipo 2 desde hace 10 años. ⟨entrada 2⟩
 - Dislipemia. ⟨entrada 2⟩
 Antecedentes cirúrgicos:
-- Colecistectomía en 2015. (antecedente, não atual) ⟨entrada 2⟩
+- Colecistectomía en 2015. ⟨entrada 2⟩
 Antecedentes familiares:
 - Padre fallecido por IAM a los 60 años. ⟨entrada 2⟩
 Hábitos:
-- Exfumador desde hace 5 años. (antecedente, não atual) ⟨entrada 2⟩
+- Exfumador desde hace 5 años. ⟨entrada 2⟩
 
 4. ALERGIAS E MEDICAÇÃO HABITUAL
 Alergias:
@@ -65,11 +65,11 @@ Marcadores cardíacos:
   Troponina: 85 ng/L (ref. fornecida 0–14; acima do intervalo fornecido) · 240 ng/L [3 h]; Tendência calculada dos valores documentados: 85 → 240 ng/L (subida)
   («Hb 13,2 g/dL, leucocitos 11,4 10^3/µL, plaquetas 245 10^3/µL.» «Glucosa 210 mg/dL (VR 70-110), creatinina 1,3 mg/dL, urea 48 mg/dL, Na 136 mmol/L, K 4,9 mmol/L.» «Troponina T 85 ng/L (VR 0-14), a las 3 h 240 ng/L.» «INR 1,1.»)
 ECG:
-- ECG: ritmo sinusal a 100 lpm, elevación del ST de 2 mm en II, III y aVF con descenso especular en I y aVL. (texto do relatório fornecido, entrada 3)
+- ECG: ritmo sinusal a 100 lpm, elevación del ST de 2 mm en II, III y aVF con descenso especular en I y aVL. (texto fornecido do resultado; não é um relatório oficial, entrada 3)
 Radiografia:
-- Rx tórax: sin condensaciones ni derrame pleural. Índice cardiotorácico normal. (texto do relatório fornecido, entrada 3)
+- Rx tórax: sin condensaciones ni derrame pleural. Índice cardiotorácico normal. (texto fornecido do resultado; não é um relatório oficial, entrada 3)
 TC:
-- TC de tórax con contraste: no se observa disección aórtica ni tromboembolismo pulmonar. (texto do relatório fornecido, entrada 3)
+- TC de tórax con contraste: no se observa disección aórtica ni tromboembolismo pulmonar. (texto fornecido do resultado; não é um relatório oficial, entrada 3)
 Nenhuma imagem foi analisada: reproduz-se o texto dos relatórios fornecidos.
 
 8. EVOLUÇÃO E TRATAMENTOS EFETUADOS

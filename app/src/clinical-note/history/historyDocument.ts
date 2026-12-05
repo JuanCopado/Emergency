@@ -11,9 +11,9 @@ type Labels = {
   sections: Record<HcSectionId, string>; notDocumented: string; notClassified: string;
   age: string; years: string; sex: string; sexValue: Record<'M' | 'F', string>; asWritten: string;
   sub: Record<'pmh' | 'pmh_surgical' | 'pmh_family' | 'habits' | 'baseline' | 'allergies' | 'meds' | 'vitals' | 'exam' | 'treatments_given' | 'evolution' | 'diagnoses' | 'assessment', string>;
-  allergiesNotDocumented: string; allergiesUnknown: string; past: string; uncertain: string; ruledOut: string; inferred: string; edited: string;
-  panels: Record<LabPanel, string>; trend: string; trendDir: Record<'up' | 'down' | 'stable', string>; unordered: string; reference: string; high: string; low: string; replaced: string; impliedUnit: string;
-  modality: Record<StudyModality, string>; reportOrigin: string; noImageAnalysis: string;
+  allergiesNotDocumented: string; allergiesUnknown: string; past: string; pastMeds: string; uncertain: string; ruledOut: string; inferred: string; edited: string;
+  panels: Record<LabPanel, string>; trend: string; trendDir: Record<'up' | 'down' | 'stable', string>; unordered: string; reference: string; high: string; low: string; replaced: string; replacedByCorrection: string; correctionValue: string; impliedUnit: string;
+  modality: Record<StudyModality, string>; reportOrigin: string; pendingStudy: string; noImageAnalysis: string;
   conflicts: string; clarify: string; conflict: (conflict: Conflict) => string; question: (conflict: Conflict) => string | null;
   unclassified: string; proposalsExcluded: string; source: (batch: number) => string;
 };
@@ -51,20 +51,26 @@ const LABELS: Record<HcLanguage, Labels> = {
       allergies: 'Alergias', meds: 'Medicación habitual', vitals: 'Constantes', exam: 'Exploración', treatments_given: 'Tratamientos realizados', evolution: 'Evolución',
       diagnoses: 'Diagnósticos', assessment: 'Valoración' },
     allergiesNotDocumented: 'Alergias: no consta (no se ha documentado; no equivale a «sin alergias»).', allergiesUnknown: 'desconocido / pendiente de confirmar',
-    past: 'antecedente, no actual', uncertain: 'no confirmado', ruledOut: 'descartado', inferred: 'sección inferida', edited: 'corregido por el médico',
+    past: 'antecedente, no actual', pastMeds: 'Medicación previa o suspendida (no actual)', uncertain: 'no confirmado', ruledOut: 'descartado', inferred: 'sección inferida', edited: 'corregido por el médico',
     panels: { cbc: 'Hemograma', chemistry: 'Bioquímica / metabolismo', renal: 'Función renal', electrolytes: 'Electrolitos', liver: 'Perfil hepático', coagulation: 'Coagulación',
       blood_gas: 'Gasometría / equilibrio ácido-base', cardiac: 'Marcadores cardíacos', inflammation: 'Marcadores inflamatorios', other: 'Otros' },
     trend: 'Tendencia calculada de los valores documentados', trendDir: { up: 'ascenso', down: 'descenso', stable: 'sin cambio' },
     unordered: 'varios valores sin orden temporal verificable', reference: 'ref. aportada', high: 'por encima del intervalo aportado', low: 'por debajo del intervalo aportado',
-    replaced: 'sustituido por informe corregido', impliedUnit: '* unidad no escrita; se muestra la habitual del parámetro',
+    replaced: 'sustituido por informe corregido', replacedByCorrection: 'sustituido por una corrección posterior', correctionValue: 'valor corregido', impliedUnit: '* unidad no escrita; se muestra la habitual del parámetro',
     modality: { ecg: 'ECG', xray: 'Radiografía', ct: 'TC', ultrasound: 'Ecografía / POCUS', mri: 'RM', imaging: 'Otra imagen', other: 'Otras pruebas' },
-    reportOrigin: 'texto del informe aportado', noImageAnalysis: 'No se ha analizado ninguna imagen: se reproduce el texto de los informes aportados.',
+    reportOrigin: 'texto aportado del resultado; no es un informe oficial', pendingStudy: 'pendiente: no consta realización ni resultado', noImageAnalysis: 'No se ha analizado ninguna imagen: se reproduce el texto de los informes aportados.',
     conflicts: 'DATOS DISCORDANTES (se conservan todas las versiones)', clarify: 'ACLARACIONES QUE APORTAN VALOR CLÍNICO',
     conflict: c => ({
       vital_value_conflict: `${param(c.params.parameter ?? '', 'es')} con valores distintos sin hora que los diferencie: ${c.params.values}`,
       demographic_conflict: `${param(c.params.field ?? '', 'es')} discordante: ${c.params.values}`,
       laterality_conflict: `lateralidad discordante (${c.params.part}): izquierda y derecha en entradas distintas`,
       allergy_unknown: 'alergias desconocidas o pendientes de confirmar',
+      med_habitual_and_suspended: `${c.params.drug}: consta como medicación habitual y como suspendido`,
+      med_status_conflict: `${c.params.drug}: estado de la medicación discordante entre entradas`,
+      med_dose_discrepancy: `${c.params.drug}: dosis distintas en entradas diferentes`,
+      number_ambiguous: `${c.params.name}: la cifra «${c.params.value}» admite dos lecturas (separador de miles o decimal); se conserva tal como está escrita`,
+      lab_value_conflict: `${c.params.name}: valores distintos con la misma fecha y hora`,
+      lab_value_undated_conflict: `${c.params.name}: valores distintos sin fecha u hora que los ordene`,
     } as Record<string, string>)[c.code] ?? `${c.code}${Object.keys(c.params).length ? ` (${Object.entries(c.params).map(([k, v]) => `${k}: ${v}`).join('; ')})` : ''}`,
     question: c => ({
       vital_value_conflict: c.params.parameter === 'weight' ? `¿Cuál es el peso actual (${c.params.values})?` : null,
@@ -72,8 +78,10 @@ const LABELS: Record<HcLanguage, Labels> = {
       laterality_conflict: `¿Qué lado es el afectado (${c.params.part})?`,
       allergy_unknown: '¿Se han podido confirmar las alergias?',
       med_dose_discrepancy: '¿Qué dosis de la medicación discordante es la vigente?',
+      med_habitual_and_suspended: `¿Toma actualmente ${c.params.drug ?? 'el fármaco'}? Consta como habitual y como suspendido.`,
       allergy_vs_med: 'Hay una alergia documentada y un fármaco relacionado en la medicación: ¿se confirma?',
       lab_value_conflict: '¿Qué valor analítico discordante es el correcto?',
+      number_ambiguous: `¿Qué cifra exacta tiene ${c.params.name} («${c.params.value}»)?`,
     } as Record<string, string | null>)[c.code] ?? null,
     unclassified: 'TEXTO NO CLASIFICADO (conservado íntegro; asígnelo o descártelo)',
     proposalsExcluded: 'Esta historia contiene solo información documentada. Las propuestas de módulos de ayuda o planes se presentan aparte y no forman parte de ella.',
@@ -91,14 +99,14 @@ LABELS.pt = {
     allergies: 'Alergias', meds: 'Medicação habitual', vitals: 'Sinais vitais', exam: 'Exame objetivo', treatments_given: 'Tratamentos efetuados', evolution: 'Evolução',
     diagnoses: 'Diagnósticos', assessment: 'Avaliação' },
   allergiesNotDocumented: 'Alergias: não consta (não documentado; não equivale a «sem alergias»).', allergiesUnknown: 'desconhecido / por confirmar',
-  past: 'antecedente, não atual', uncertain: 'não confirmado', ruledOut: 'excluído', inferred: 'secção inferida', edited: 'corrigido pelo médico',
+  past: 'antecedente, não atual', pastMeds: 'Medicação prévia ou suspensa (não atual)', uncertain: 'não confirmado', ruledOut: 'excluído', inferred: 'secção inferida', edited: 'corrigido pelo médico',
   panels: { cbc: 'Hemograma', chemistry: 'Bioquímica / metabolismo', renal: 'Função renal', electrolytes: 'Eletrólitos', liver: 'Perfil hepático', coagulation: 'Coagulação',
     blood_gas: 'Gasimetria / equilíbrio ácido-base', cardiac: 'Marcadores cardíacos', inflammation: 'Marcadores inflamatórios', other: 'Outros' },
   trend: 'Tendência calculada dos valores documentados', trendDir: { up: 'subida', down: 'descida', stable: 'sem alteração' },
   unordered: 'vários valores sem ordem temporal verificável', reference: 'ref. fornecida', high: 'acima do intervalo fornecido', low: 'abaixo do intervalo fornecido',
-  replaced: 'substituído por relatório corrigido', impliedUnit: '* unidade não escrita; mostra-se a habitual do parâmetro',
+  replaced: 'substituído por relatório corrigido', replacedByCorrection: 'substituído por uma correção posterior', correctionValue: 'valor corrigido', impliedUnit: '* unidade não escrita; mostra-se a habitual do parâmetro',
   modality: { ecg: 'ECG', xray: 'Radiografia', ct: 'TC', ultrasound: 'Ecografia / POCUS', mri: 'RM', imaging: 'Outra imagem', other: 'Outros exames' },
-  reportOrigin: 'texto do relatório fornecido', noImageAnalysis: 'Nenhuma imagem foi analisada: reproduz-se o texto dos relatórios fornecidos.',
+  reportOrigin: 'texto fornecido do resultado; não é um relatório oficial', pendingStudy: 'pendente: não consta realização nem resultado', noImageAnalysis: 'Nenhuma imagem foi analisada: reproduz-se o texto dos relatórios fornecidos.',
   conflicts: 'DADOS DISCORDANTES (conservam-se todas as versões)', clarify: 'ESCLARECIMENTOS COM VALOR CLÍNICO',
   unclassified: 'TEXTO POR CLASSIFICAR (conservado na íntegra; atribua-o ou descarte-o)',
   proposalsExcluded: 'Esta história contém apenas informação documentada. As propostas de módulos de apoio ou planos apresentam-se à parte e não fazem parte dela.',
@@ -114,14 +122,14 @@ LABELS.en = {
     allergies: 'Allergies', meds: 'Usual medication', vitals: 'Vital signs', exam: 'Examination', treatments_given: 'Treatments given', evolution: 'Course',
     diagnoses: 'Diagnoses', assessment: 'Assessment' },
   allergiesNotDocumented: 'Allergies: not documented (this is not "no known allergies").', allergiesUnknown: 'unknown / to be confirmed',
-  past: 'past, not current', uncertain: 'not confirmed', ruledOut: 'ruled out', inferred: 'section inferred', edited: 'corrected by clinician',
+  past: 'past, not current', pastMeds: 'Previous or stopped medication (not current)', uncertain: 'not confirmed', ruledOut: 'ruled out', inferred: 'section inferred', edited: 'corrected by clinician',
   panels: { cbc: 'Full blood count', chemistry: 'Chemistry / metabolism', renal: 'Renal function', electrolytes: 'Electrolytes', liver: 'Liver panel', coagulation: 'Coagulation',
     blood_gas: 'Blood gas / acid-base', cardiac: 'Cardiac markers', inflammation: 'Inflammatory markers', other: 'Other' },
   trend: 'Trend computed from documented values', trendDir: { up: 'rising', down: 'falling', stable: 'unchanged' },
   unordered: 'several values without verifiable time order', reference: 'ref. supplied', high: 'above supplied interval', low: 'below supplied interval',
-  replaced: 'replaced by corrected report', impliedUnit: '* unit not written; the usual unit of the parameter is shown',
+  replaced: 'replaced by corrected report', replacedByCorrection: 'replaced by a later correction', correctionValue: 'corrected value', impliedUnit: '* unit not written; the usual unit of the parameter is shown',
   modality: { ecg: 'ECG', xray: 'X-ray', ct: 'CT', ultrasound: 'Ultrasound / POCUS', mri: 'MRI', imaging: 'Other imaging', other: 'Other tests' },
-  reportOrigin: 'supplied report text', noImageAnalysis: 'No image was analysed: the text of the supplied reports is reproduced.',
+  reportOrigin: 'supplied result text; not an official report', pendingStudy: 'pending: not documented as performed, no result', noImageAnalysis: 'No image was analysed: the text of the supplied reports is reproduced.',
   conflicts: 'DISCORDANT DATA (all versions kept)', clarify: 'CLARIFICATIONS OF CLINICAL VALUE',
   unclassified: 'UNCLASSIFIED TEXT (kept in full; assign or discard it)',
   proposalsExcluded: 'This history contains documented information only. Proposals from support modules or plans are shown separately and are not part of it.',
@@ -130,23 +138,23 @@ LABELS.en = {
 export const hcLabels = (lang: HcLanguage) => LABELS[lang];
 
 const flat = (text: string) => text.trim().replace(/\s*\n+\s*/g, ' ');
-function qualifiers(entry: Entry, l: Labels): string {
+function qualifiers(entry: Entry, l: Labels, ownSubheading = false): string {
   const marks = [
     entry.unknown ? l.allergiesUnknown : null,
     entry.certainty === 'ruled_out' ? l.ruledOut : entry.certainty === 'suspected' && !entry.unknown ? l.uncertain : null,
-    entry.temporality === 'past' ? l.past : null, entry.edited ? l.edited : null,
+    entry.temporality === 'past' && !ownSubheading ? l.past : null, entry.edited ? l.edited : null,
   ].filter(Boolean);
   const when = [entry.date, entry.time].filter(Boolean).join(' ');
   return `${when ? ` [${when}]` : ''}${marks.length ? ` (${marks.join('; ')})` : ''}`;
 }
-const line = (entry: Entry, l: Labels, withSource: boolean) =>
-  `- ${flat(entry.text)}${qualifiers(entry, l)}${withSource ? ` ⟨${entry.provenance.map(source => l.source(source.batch)).join(', ')}⟩` : ''}`;
+const line = (entry: Entry, l: Labels, withSource: boolean, ownSubheading = false) =>
+  `- ${flat(entry.text)}${qualifiers(entry, l, ownSubheading)}${withSource ? ` ⟨${entry.provenance.map(source => l.source(source.batch)).join(', ')}⟩` : ''}`;
 
 function labLine(row: LabRow, l: Labels): string {
   const values = row.values.map(value => {
     const when = [value.relative, value.date, value.time].filter(Boolean).join(' ');
     const ref = value.reference ? ` (${l.reference} ${value.reference}${value.outOfRange ? `; ${value.outOfRange === 'high' ? l.high : l.low}` : ''})` : '';
-    return `${value.value}${value.unit ? ` ${value.unit}` : ''}${when ? ` [${when}]` : ''}${ref}${value.replaced ? ` (${l.replaced})` : ''}`;
+    return `${value.value}${value.unit ? ` ${value.unit}` : ''}${when ? ` [${when}]` : ''}${ref}${value.replaced ? ` (${value.replacedByCorrection ? l.replacedByCorrection : l.replaced})` : ''}${value.correction ? ` (${l.correctionValue})` : ''}`;
   });
   const trend = row.trend ? `; ${l.trend}: ${row.trend.text} (${l.trendDir[row.trend.direction]})` : row.unordered ? `; ${l.unordered}` : '';
   return `  ${row.name}: ${values.join(' · ')}${trend}`;
@@ -160,7 +168,8 @@ export function renderHistory(history: ClinicalHistory, options: RenderOptions):
   const src = options.withSources !== false;
   const out: string[] = [l.title, l.draft, l.pending, l.version(history.version, history.batches.length), ''];
   const empty = (id: HcSectionId) => (history.sectionStatus[id] === 'not_classified' ? l.notClassified : l.notDocumented);
-  const sub = (title: string, entries: Entry[]) => (entries.length ? [`${title}:`, ...entries.map(entry => line(entry, l, src))] : []);
+  // In background sections and under the past-medication subheading the heading already says the data is past.
+  const sub = (title: string, entries: Entry[], pastHeading = false) => (entries.length ? [`${title}:`, ...entries.map(entry => line(entry, l, src, pastHeading))] : []);
   HC_SECTIONS.forEach((id, index) => {
     out.push(`${index + 1}. ${l.sections[id].toUpperCase()}`);
     const body: string[] = [];
@@ -170,11 +179,12 @@ export function renderHistory(history: ClinicalHistory, options: RenderOptions):
       if (history.demographics.age.length) body.push(`${l.age}: ${fmt(history.demographics.age, value => `${value} ${l.years}`)}`);
       if (history.demographics.sex.length) body.push(`${l.sex}: ${fmt(history.demographics.sex, value => l.sexValue[value as 'M' | 'F'] ?? value)}`);
     } else if (id === 'background') {
-      for (const section of ['pmh', 'pmh_surgical', 'pmh_family', 'habits', 'baseline'] as const) body.push(...sub(l.sub[section], history.sections.background.filter(entry => entry.section === section)));
+      for (const section of ['pmh', 'pmh_surgical', 'pmh_family', 'habits', 'baseline'] as const) body.push(...sub(l.sub[section], history.sections.background.filter(entry => entry.section === section), true));
     } else if (id === 'allergies_meds') {
       const allergies = history.sections.allergies_meds.filter(entry => entry.section === 'allergies');
       body.push(...(allergies.length ? sub(l.sub.allergies, allergies) : [l.allergiesNotDocumented]));
-      body.push(...sub(l.sub.meds, history.sections.allergies_meds.filter(entry => entry.section === 'meds')));
+      const meds = history.sections.allergies_meds.filter(entry => entry.section === 'meds');
+      body.push(...sub(l.sub.meds, meds.filter(entry => entry.medStatus !== 'past')), ...sub(l.pastMeds, meds.filter(entry => entry.medStatus === 'past'), true));
     } else if (id === 'exam') {
       body.push(...sub(l.sub.vitals, history.vitals), ...sub(l.sub.exam, history.sections.exam));
     } else if (id === 'tests') {
@@ -188,9 +198,9 @@ export function renderHistory(history: ClinicalHistory, options: RenderOptions):
       const studies = history.studies;
       for (const modality of ['ecg', 'xray', 'ct', 'ultrasound', 'mri', 'imaging', 'other'] as StudyModality[]) {
         const own = studies.filter(study => study.modality === modality);
-        if (own.length) body.push(`${l.modality[modality]}:`, ...own.map((study: Study) => `- ${study.label ? `${study.label}: ` : ''}${flat(study.text)}${[study.date, study.time].some(Boolean) ? ` [${[study.date, study.time].filter(Boolean).join(' ')}]` : ''} (${l.reportOrigin}${src ? `, ${l.source(study.provenance.batch)}` : ''})`));
+        if (own.length) body.push(`${l.modality[modality]}:`, ...own.map((study: Study) => `- ${study.label ? `${study.label}: ` : ''}${flat(study.text)}${[study.date, study.time].some(Boolean) ? ` [${[study.date, study.time].filter(Boolean).join(' ')}]` : ''} (${study.pending ? l.pendingStudy : l.reportOrigin}${src ? `, ${l.source(study.provenance.batch)}` : ''})`));
       }
-      if (studies.some(study => study.modality !== 'other' && study.modality !== 'ecg')) body.push(l.noImageAnalysis);
+      if (studies.some(study => study.modality !== 'other' && study.modality !== 'ecg' && !study.pending)) body.push(l.noImageAnalysis);
     } else if (id === 'evolution') {
       body.push(...sub(l.sub.treatments_given, history.sections.evolution.filter(entry => entry.section === 'treatments_given')), ...sub(l.sub.evolution, history.sections.evolution.filter(entry => entry.section === 'evolution')));
     } else if (id === 'assessment') {

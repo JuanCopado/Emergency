@@ -16,7 +16,7 @@
  *  - Generated proposals (plans, recommendations) are never part of this document.
  *  - Local, deterministic, no network, no model, no storage.
  */
-import { ALLERGY_UNKNOWN, hashText, integrate, type Flag, type IntegratedNote, type IntegrationState, type Item } from '../integration/engine';
+import { ALLERGY_UNKNOWN, LAB_CORRECTION, hashText, integrate, type Flag, type IntegratedNote, type IntegrationState, type Item } from '../integration/engine';
 import { fold } from '../textStructuring';
 import { ANALYTES, type Section } from '../integration/terms';
 
@@ -33,6 +33,8 @@ export type Entry = {
   key: string; section: Section; text: string; inferred: boolean; negated: boolean; edited: boolean;
   temporality: Temporality; certainty: Certainty; unknown: boolean; date: string | null; time: string | null;
   superseded: boolean; provenance: Provenance[];
+  /** Medication entries: written status (a suspended or past drug is never shown as current medication). */
+  medStatus?: 'current' | 'past';
 };
 export type LabPanel = 'cbc' | 'chemistry' | 'renal' | 'electrolytes' | 'liver' | 'coagulation' | 'blood_gas' | 'cardiac' | 'inflammation' | 'other';
 export const LAB_PANELS: readonly LabPanel[] = ['cbc', 'chemistry', 'renal', 'electrolytes', 'liver', 'coagulation', 'blood_gas', 'cardiac', 'inflammation', 'other'];
@@ -44,12 +46,17 @@ const PANEL_OF: Record<string, LabPanel> = {
 export type LabValue = {
   value: string; unit: string | null; date: string | null; time: string | null; relative: string | null;
   reference: string | null; outOfRange: 'high' | 'low' | null; sample: string | null; replaced: boolean; provenance: Provenance;
+  /** Written as an explicit correction («Corrección: …»); earlier values of the same parameter are kept, marked as replaced. */
+  correction?: boolean; replacedByCorrection?: boolean;
   /** Offset of the value inside its fragment (written order of serial values in one sentence). */
   position: number;
 };
 export type LabRow = { panel: LabPanel; key: string; name: string; values: LabValue[]; trend: { text: string; direction: 'up' | 'down' | 'stable' } | null; unordered: boolean };
 export type StudyModality = 'ecg' | 'xray' | 'ct' | 'ultrasound' | 'mri' | 'imaging' | 'other';
-export type Study = { modality: StudyModality; label: string | null; text: string; findings: string[]; date: string | null; time: string | null; provenance: Provenance };
+export type Study = { modality: StudyModality; label: string | null; text: string; findings: string[]; date: string | null; time: string | null; provenance: Provenance;
+  /** Requested or awaited, with no result written («TC pendiente»): never shown as a performed or reported test. */
+  pending: boolean };
+const PENDING_STUDY = /\b(?:pendiente|pendente|pending|a la espera|em espera|awaiting|solicitad[oa]s?|requested|por realizar|a realizar)\b/;
 export type Demographic = { value: string; provenance: Provenance };
 export type ConflictCode = Flag['code'] | 'vital_value_conflict' | 'demographic_conflict' | 'laterality_conflict' | 'allergy_unknown';
 export type Conflict = { code: ConflictCode; severity: 'info' | 'warn' | 'alert'; params: Record<string, string>; itemKeys: string[]; docIds: string[]; material: boolean };
@@ -83,7 +90,7 @@ const SECTION_MAP: Record<Exclude<HcSectionId, 'identification' | 'tests'>, Sect
   plan: ['plan'],
 };
 
-const PAST = /\b(?:hace \d+|hace (?:un|una|dos|tres|unos|unas)\b|ha \d+|ha (?:um|uma|dois|tres)\b|previ[oa]s?|antigu[oa]|anterior(?:es|mente)?|en (?:19|20)\d{2}|em (?:19|20)\d{2}|tomo|tomou|tomaba|tomava|antecedente|years? ago|previously)\b/;
+const PAST = /\b(?:hace \d+|hace (?:un|una|dos|tres|unos|unas)\b|ha \d+|ha (?:um|uma|dois|tres)\b|previ[oa]s?|antigu[oa]|anterior(?:es|mente)?|en (?:19|20)\d{2}|em (?:19|20)\d{2}|tomo|tomou|tomaba|tomava|antecedente|years? ago|previously|suspend\w*|retirad\w*|discontinu\w*|dejo de tomar|deixou de tomar|stopped)\b/;
 const UNCERTAIN = /\b(?:probable|posible|possivel|sospecha|suspeita|a descartar|descartar|dudos[oa]|no se puede descartar|pendiente de (?:confirmar|aclarar|verificar)|a confirmar|por confirmar|compatible con|hipotese|impresiona|sugestiv[oa] de|sugiere|cannot exclude|suspected|possible)\b/;
 const RULED_OUT = /\b(?:se descarta|descartad[oa]s?|no se observa|nao se observa|sin evidencia de|sem evidencia de|excluid[oa]|excluded|ruled out|negativ[oa] para)\b/;
 
@@ -105,6 +112,7 @@ function entryOf(item: Item, state: IntegrationState, batches: Map<string, numbe
     key: item.key, section: item.section, text: item.text, inferred: item.guessed, negated: item.negated, edited: item.edited,
     temporality, certainty, unknown, date: item.date, time: item.time, superseded: item.superseded !== null,
     provenance: provenanceOf(item, state, batches),
+    ...(item.section === 'meds' ? { medStatus: item.med?.status === 'suspended' || temporality === 'past' ? 'past' as const : 'current' as const } : {}),
   };
 }
 
@@ -120,6 +128,8 @@ const AGE_PATTERNS = [
   /\b(?:varon|hombre|mujer|homem|mulher|paciente|doente|utente|masculino|femenino|feminino|male|female|nino|nina|crianca)\b[^.;]{0,30}?\b(?:de|con|com|,)?\s*(\d{1,3})\s*(?:anos|a\.|years?)\b(?!\s*(?:de evolucion|de evolucao|atras|ago))/,
   /\bedad\s*[:=]?\s*(\d{1,3})\b/, /\bidade\s*[:=]?\s*(\d{1,3})\b/, /\b(\d{1,3})\s*(?:anos|years?) de (?:edad|idade)\b/, /\b(\d{1,3})-year-old\b/,
 ];
+
+const DEMOGRAPHIC_ONLY = /^(?:(?:el |la |o |a )?(?:paciente|doente|utente)\s+)?(?:varon|hombre|mujer|homem|mulher|male|female|paciente|doente)?[\s,]*(?:de\s+|com\s+|con\s+)?\d{1,3}\s*(?:anos|a\.|years?)(?:\s+de\s+(?:edad|idade))?\.?$/;
 
 function demographicsOf(items: Item[], state: IntegrationState, batches: Map<string, number>) {
   const age: Demographic[] = []; const sex: Demographic[] = [];
@@ -180,6 +190,7 @@ function labsOf(note: IntegratedNote, state: IntegrationState, batches: Map<stri
       add(fact.key, fact.name, {
         value: fact.value, unit: unitText ?? (fact.unitImplied ? `${fact.unitImplied}*` : null), date: fact.date, time: fact.time, relative: fact.relative,
         reference: ref ? `${ref[1]}–${ref[2]}` : null, outOfRange, sample: fact.sample, replaced: replaced.has(`${item.key}|${fact.key}`), provenance: source, position: at,
+        ...(LAB_CORRECTION.test(fold(item.raw)) ? { correction: true } : {}),
       });
       // "Troponina 85 ng/L, a las 3 h 240 ng/L": a serial value written right after, same unit, with its relative time.
       if (at >= 0 && fact.unit) {
@@ -195,6 +206,10 @@ function labsOf(note: IntegratedNote, state: IntegrationState, batches: Map<stri
     }
   }
   for (const row of rows.values()) {
+    // A later explicit correction replaces earlier values of the same parameter (all stay visible).
+    const corrections = row.values.filter(value => value.correction);
+    const latest = corrections.reduce<LabValue | null>((best, value) => (!best || value.provenance.batch >= best.provenance.batch ? value : best), null);
+    if (latest) for (const value of row.values) if (value !== latest && !value.correction && value.provenance.batch <= latest.provenance.batch) { value.replaced = true; value.replacedByCorrection = true; }
     const active = row.values.filter(value => !value.replaced);
     const units = new Set(active.map(value => value.unit));
     if (active.length < 2 || units.size !== 1) { row.unordered = active.length >= 2; continue; }
@@ -219,7 +234,11 @@ function leadOf(item: Item, state: IntegrationState): string {
   const doc = state.docs.find(candidate => candidate.id === item.docId);
   if (!doc) return '';
   const lineStart = doc.text.lastIndexOf('\n', item.start - 1) + 1;
-  return doc.text.slice(lineStart, item.start).replace(/[:\-–\s]+$/, '').trim();
+  const before = doc.text.slice(lineStart, item.start);
+  // Only a heading label written just before the report ("Rx tórax: …") is its lead, never earlier clauses of the same line.
+  if (!/[:：]\s*$/.test(before)) return '';
+  const lead = before.replace(/[:：\-–\s]+$/, '').trim();
+  return lead.length <= 40 && !/[,.;]/.test(lead) ? lead : '';
 }
 function modalityOf(section: Section, text: string): StudyModality {
   const folded = fold(text);
@@ -240,7 +259,8 @@ function studiesOf(note: IntegratedNote, state: IntegrationState, batches: Map<s
     const label = lead || (inline && modalityOf(item.section, inline[1] ?? '') !== 'other' ? (inline[1] ?? '').trim() : null);
     const body = !lead && inline && label ? (inline[2] ?? '').trim() : item.text.trim();
     return [{ modality: modalityOf(item.section, `${label ?? ''} ${item.text}`), label: label || null, text: body,
-      findings: body.split(FINDING_SPLIT).map(part => part.trim()).filter(Boolean), date: item.date, time: item.time, provenance }];
+      findings: body.split(FINDING_SPLIT).map(part => part.trim()).filter(Boolean), date: item.date, time: item.time, provenance,
+      pending: PENDING_STUDY.test(fold(body)) && !/[:;]/.test(body) && fold(body).split(/\s+/).length <= 12 }];
   });
 }
 
@@ -253,9 +273,11 @@ function hcConflicts(note: IntegratedNote, demographics: ClinicalHistory['demogr
   const out: Conflict[] = [];
   const IGNORED = new Set<Flag['code']>(['section_inferred', 'duplicate_merged', 'prior_document', 'doc_date_unknown', 'identity_absent']);
   for (const flag of note.flags) {
-    if (IGNORED.has(flag.code) || flag.severity === 'info') continue;
+    // A drug written both as current and as suspended is a material discrepancy for the history, even if the engine marks it as info.
+    if (IGNORED.has(flag.code) || (flag.severity === 'info' && flag.code !== 'med_habitual_and_suspended')) continue;
+    if (flag.code === 'med_status_conflict' && note.flags.some(other => other.code === 'med_habitual_and_suspended' && other.params.drug === flag.params.drug)) continue;
     out.push({ code: flag.code, severity: flag.severity, params: flag.params, itemKeys: flag.itemKeys, docIds: flag.docIds,
-      material: ['allergy_contradiction', 'allergy_vs_med', 'med_dose_discrepancy', 'lab_value_conflict', 'negation_contradiction', 'patient_mismatch', 'identity_quarantined', 'unit_changed', 'correction_conflict', 'med_status_conflict'].includes(flag.code) });
+      material: ['allergy_contradiction', 'allergy_vs_med', 'med_dose_discrepancy', 'lab_value_conflict', 'negation_contradiction', 'patient_mismatch', 'identity_quarantined', 'unit_changed', 'correction_conflict', 'med_status_conflict', 'med_habitual_and_suspended', 'number_ambiguous'].includes(flag.code) });
   }
   // Vital values: the same parameter with different values and no time that tells them apart.
   const vitals = new Map<string, { value: string; time: string | null; date: string | null; key: string; docId: string }[]>();
@@ -323,7 +345,8 @@ export function buildClinicalHistory(state: IntegrationState): ClinicalHistory {
   const labs = labsOf(note, state, batches);
   const studies = studiesOf(note, state, batches);
   const demographics = demographicsOf(visible, state, batches);
-  const unclassified = visible.filter(item => item.section === 'unassigned').map(item => byKey.get(item.key)!);
+  // A clause that only states age and sex ("Mujer de 53 años") is fully shown under identification, not as unclassified text.
+  const unclassified = visible.filter(item => item.section === 'unassigned' && !DEMOGRAPHIC_ONLY.test(fold(item.text).trim())).map(item => byKey.get(item.key)!);
   const statusOf = (count: number): SectionStatus => (count ? 'documented' : unclassified.length ? 'not_classified' : 'not_documented');
   const status = {
     identification: statusOf(demographics.age.length + demographics.sex.length),
@@ -340,7 +363,9 @@ export function buildClinicalHistory(state: IntegrationState): ClinicalHistory {
     schema: HC_SCHEMA, release: HC_STATUS, version: historyVersion(state),
     batches: state.docs.map((doc, index) => ({ docId: doc.id, batch: index + 1, name: doc.name, hash: hashText(doc.text), characters: doc.text.length })),
     demographics, sections, labs, studies, vitals, sectionStatus: status, sectionHashes,
-    conflicts: hcConflicts(note, demographics, entries), unclassified, blocking: note.blocking, note,
+    // A laboratory discrepancy settled by an explicit later correction is shown in the value row, not as an open conflict.
+    conflicts: hcConflicts(note, demographics, entries).filter(conflict => !((conflict.code === 'lab_value_conflict' || conflict.code === 'lab_value_undated_conflict')
+      && labs.some(row => row.name === conflict.params.name && row.values.some(value => value.correction)))), unclassified, blocking: note.blocking, note,
   };
 }
 

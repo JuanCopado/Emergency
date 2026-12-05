@@ -118,7 +118,7 @@ describe('HC-LIBRE · free text -> structured clinical history', () => {
     expect(xray.label).toBe('Rx tórax');
     expect(HC01_SINGLE_PASTE).toContain(xray.text);
     const rendered = renderHistory(history, { language: 'es' });
-    expect(rendered).toContain('(texto del informe aportado, aportación 1)');
+    expect(rendered).toContain('(texto aportado del resultado; no es un informe oficial, aportación 1)');
     expect(rendered).toContain('No se ha analizado ninguna imagen');
   });
 

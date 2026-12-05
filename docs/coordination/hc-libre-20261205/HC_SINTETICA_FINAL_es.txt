@@ -12,14 +12,14 @@ Sexo: varón (según el texto, aportación 2)
 
 3. ANTECEDENTES PERSONALES, QUIRÚRGICOS, FAMILIARES Y HÁBITOS
 Antecedentes personales:
-- HTA y DM tipo 2 desde hace 10 años. (antecedente, no actual) ⟨aportación 2⟩
+- HTA y DM tipo 2 desde hace 10 años. ⟨aportación 2⟩
 - Dislipemia. ⟨aportación 2⟩
 Antecedentes quirúrgicos:
-- Colecistectomía en 2015. (antecedente, no actual) ⟨aportación 2⟩
+- Colecistectomía en 2015. ⟨aportación 2⟩
 Antecedentes familiares:
 - Padre fallecido por IAM a los 60 años. ⟨aportación 2⟩
 Hábitos:
-- Exfumador desde hace 5 años. (antecedente, no actual) ⟨aportación 2⟩
+- Exfumador desde hace 5 años. ⟨aportación 2⟩
 
 4. ALERGIAS Y MEDICACIÓN HABITUAL
 Alergias:
@@ -65,11 +65,11 @@ Marcadores cardíacos:
   Troponina: 85 ng/L (ref. aportada 0–14; por encima del intervalo aportado) · 240 ng/L [3 h]; Tendencia calculada de los valores documentados: 85 → 240 ng/L (ascenso)
   («Hb 13,2 g/dL, leucocitos 11,4 10^3/µL, plaquetas 245 10^3/µL.» «Glucosa 210 mg/dL (VR 70-110), creatinina 1,3 mg/dL, urea 48 mg/dL, Na 136 mmol/L, K 4,9 mmol/L.» «Troponina T 85 ng/L (VR 0-14), a las 3 h 240 ng/L.» «INR 1,1.»)
 ECG:
-- ECG: ritmo sinusal a 100 lpm, elevación del ST de 2 mm en II, III y aVF con descenso especular en I y aVL. (texto del informe aportado, aportación 3)
+- ECG: ritmo sinusal a 100 lpm, elevación del ST de 2 mm en II, III y aVF con descenso especular en I y aVL. (texto aportado del resultado; no es un informe oficial, aportación 3)
 Radiografía:
-- Rx tórax: sin condensaciones ni derrame pleural. Índice cardiotorácico normal. (texto del informe aportado, aportación 3)
+- Rx tórax: sin condensaciones ni derrame pleural. Índice cardiotorácico normal. (texto aportado del resultado; no es un informe oficial, aportación 3)
 TC:
-- TC de tórax con contraste: no se observa disección aórtica ni tromboembolismo pulmonar. (texto del informe aportado, aportación 3)
+- TC de tórax con contraste: no se observa disección aórtica ni tromboembolismo pulmonar. (texto aportado del resultado; no es un informe oficial, aportación 3)
 No se ha analizado ninguna imagen: se reproduce el texto de los informes aportados.
 
 8. EVOLUCIÓN Y TRATAMIENTOS REALIZADOS
