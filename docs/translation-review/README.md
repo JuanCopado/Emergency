@@ -28,3 +28,7 @@ Para reproducir las pruebas de impresión con el servidor anterior activo, Edge 
     python docs/translation-review/check_workbench.py RUTA_ABSOLUTA_DE_SALIDA
 
 El segundo comando necesita pypdfium2. Las comprobaciones cubren presencia en el DOM, ancho a 390 píxeles, recuento de páginas y marcadores extraíbles. No certifican corrección lingüística, legibilidad de todos los glifos ni equivalencia clínica. Los PDF de comparación solo se generan en la carpeta local indicada.
+
+## Revisión del borrador chino de interpretación de imágenes
+
+Se han cotejado los 36 bloques de `zh/clinical-image-interpretation` con el original identificado por `296e52c0c0a0136cde3826f2bf3c2279dc270237cab601fa74f1389ea4bd1144`. Las enmiendas reproducibles están en `corrections-zh-clinical-image.json`. El CSV v26 conserva el corte histórico. Para obtener la cola del candidato, ejecutar `python docs/translation-review/export_alerts.py alertas-actuales.csv` desde la raíz. Los bloques 4 y 33 dejan de aparecer en esa cola. Los recuentos de páginas de la matriz corresponden a la impresión v26 en Edge. La revisión clínica del módulo sigue pendiente.

@@ -392,7 +392,7 @@ pt,pocus,6,0,2,390,0,pending
 pt,clinical-scores-calculators,51,0,8,390,0,pending
 pt,clinical-note-diagnostic-support,78,0,11,390,0,pending
 pt,final-human-review-gate,10,0,2,390,0,pending
-zh,clinical-image-interpretation,36,2,8,390,0,pending
+zh,clinical-image-interpretation,36,0,8,390,0,pending
 zh,musculoskeletal-xray,13,0,3,390,0,pending
 zh,chest-xray,9,0,2,390,0,pending
 zh,pocus-image,10,0,3,390,0,pending
