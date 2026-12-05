@@ -119,7 +119,7 @@ function applyFilters(filter){
   Object.assign(state,{q:'',module:'all',language:'all',impact:'all',state:'all',discrepancy:'all',page:1},filter);
   syncControls();
   render();
-  byId('bloques').scrollIntoView();
+  byId('bloques').scrollIntoView({behavior:'instant',block:'start'});
 }
 function renderProposalIndex(){
   const box = byId('proposal-index');
@@ -413,7 +413,7 @@ function goToRecord(taskId,block){
   if(element){
     const details = element.querySelector('details');
     if(details) details.open = true;
-    element.scrollIntoView(); element.setAttribute('tabindex','-1'); element.focus();
+    element.scrollIntoView({behavior:'instant',block:'start'}); element.setAttribute('tabindex','-1'); element.focus({preventScroll:true});
   }
   return Boolean(element);
 }
