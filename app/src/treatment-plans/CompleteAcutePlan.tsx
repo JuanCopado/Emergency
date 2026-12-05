@@ -4,7 +4,7 @@ import { acuteEvidence, emptyAcuteContext, sepsisFoci, verifiedAcutePlan, type A
 
 export const clinicalText=(text:string)=>text.replace(/([a-záéíóúñ])(?=\d)/gu,'$1 ').replace(/(\d)(?=[a-záéíóúñµ])/gu,'$1 ');
 
-export default function CompleteAcutePlan({source,caseText,onCaseChange,onConditionChange}:{source:AdultSource;caseText:string;onCaseChange:(text:string)=>void;onConditionChange:(condition:string)=>void}){
+export default function CompleteAcutePlan({source,caseText,onCaseChange,onConditionChange,catalog=adultSources}:{catalog?:{key:string;title:string}[];source:AdultSource;caseText:string;onCaseChange:(text:string)=>void;onConditionChange:(condition:string)=>void}){
   const [context,setContext]=useState<AcuteContext>({...emptyAcuteContext,caseText});
   const [version,setVersion]=useState(0),[review,setReview]=useState<{snapshot:string;version:number}|null>(null);
   const sepsis=source.key==='sepsis-shock';
@@ -20,7 +20,7 @@ export default function CompleteAcutePlan({source,caseText,onCaseChange,onCondit
       <p>Tratamientos seleccionados, dosis, vías, tiempos, cuidados y reevaluación reunidos para revisar el conjunto.</p>
       <p role="note" className="rounded-xl border border-warn p-3 font-semibold">SIMULACIÓN · NO USAR EN PACIENTES. Contenido candidato aceptado por el propietario para evaluación local el {acuteEvidence.ownerAcceptance.date}; siguen vigentes los límites y la revisión de cada caso. Sin despliegue. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.</p></header>
     <section className="card space-y-4 p-4" aria-label="Caso y condiciones del plan">
-      <label className="block space-y-1"><span>Patología del adulto</span><select className="input" value={source.key} onChange={event=>onConditionChange(event.target.value)}>{adultSources.map(s=><option key={s.key} value={s.key}>{s.title}</option>)}</select></label>
+      <label className="block space-y-1"><span>Patología del adulto</span><select className="input" value={source.key} onChange={event=>onConditionChange(event.target.value)}>{catalog.map(s=><option key={s.key} value={s.key}>{s.title}</option>)}</select></label>
       <label className="block space-y-1"><span>Caso de evaluación · entrada libre</span><textarea className="input min-h-24" value={context.caseText} placeholder="Solo datos ficticios. El texto no se interpreta ni confirma automáticamente." onChange={event=>{onCaseChange(event.target.value);update({caseText:event.target.value});}}/></label>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{input('weight','Peso real (kg)')}{input('crcl','ClCr revisado (mL/min)')}{input('sbp','Presión sistólica (mmHg)')}{input('spo2','SpO₂ (%)')}</div>
       <p className="text-sm text-muted">ClCr no equivale automáticamente al eGFR indexado. Peso imprescindible si hay fluidos, vancomicina o soporte vasoactivo. Los datos se conservan solo en memoria; ninguna IA recibe el caso.</p>
