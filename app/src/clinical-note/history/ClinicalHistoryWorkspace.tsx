@@ -102,6 +102,14 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
   const restore = (doc: SourceDoc) => { setWithdrawn(list => list.filter(entry => entry.id !== doc.id)); setState(current => upsertDoc(current, doc)); };
   const regenerate = () => { setFinalText(generated); setFinalSeed({ version: history.version, hashes: history.sectionHashes }); };
 
+  // The panel shows the same status marks as the document: stopped medication, unconfirmed, ruled out, unknown.
+  const statusMarks = (entry: Entry): string[] => [
+    // In the flat background list, family history, surgery and habits are labelled so they never read as the patient's own disease.
+    entry.section === 'pmh_family' || entry.section === 'pmh_surgical' || entry.section === 'habits' || entry.section === 'baseline' ? labels.sub[entry.section] : null,
+    entry.unknown ? labels.allergiesUnknown : null,
+    entry.certainty === 'ruled_out' ? labels.ruledOut : entry.certainty === 'suspected' && !entry.unknown ? labels.uncertain : null,
+    entry.medStatus === 'past' ? labels.pastMeds.replace(/\s*\(([^)]*)\)$/, ', $1') : entry.temporality === 'past' && !['pmh', 'pmh_surgical', 'pmh_family', 'habits', 'baseline'].includes(entry.section) ? labels.past : null,
+  ].filter((mark): mark is string => Boolean(mark));
   const entryView = (entry: Entry) => (
     <li key={entry.key} className="text-sm" data-testid="hc-entry">
       {editing?.key === entry.key ? (
@@ -113,6 +121,7 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
       ) : (
         <>
           <span>{entry.text}</span>
+          {statusMarks(entry).map(mark => <span key={mark} className="ml-1 text-xs font-semibold" data-testid="hc-mark">({mark})</span>)}
           {entry.inferred && <span className="ml-1 text-xs text-muted">({copy.inferred})</span>}
           <button className="ml-2 text-xs underline" aria-expanded={openSource === entry.key} onClick={() => setOpenSource(openSource === entry.key ? null : entry.key)}>{copy.source}</button>
           <button className="ml-2 text-xs underline" onClick={() => setEditing({ key: entry.key, text: entry.text })}>{copy.correct}</button>

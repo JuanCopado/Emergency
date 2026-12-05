@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import i18n from '../../i18n';
 import ClinicalHistoryWorkspace from './ClinicalHistoryWorkspace';
 import { hasLocalIdentifierLabel } from '../privacy';
-import { HC02_BATCHES } from './__fixtures__/hcCase';
+import { HC02_BATCHES, P1_FULL_BATCHES } from './__fixtures__/hcCase';
 
 beforeAll(async () => { await i18n.changeLanguage('es'); });
 const addBatch = (text: string) => {
@@ -37,6 +37,21 @@ describe('ClinicalHistoryWorkspace (HC-LIBRE)', () => {
     expect(screen.getByTestId('hc-review-invalid').textContent).toContain('Plan, interconsultas y destino documentado');
     expect(screen.getByTestId('hc-review-invalid').textContent).not.toContain('Pruebas complementarias');
     expect((screen.getByTestId('hc-use-report') as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it('P1: the panel marks stopped medication and unconfirmed findings, and asks about the contradictory drug', () => {
+    render(<ClinicalHistoryWorkspace />);
+    for (const batch of P1_FULL_BATCHES) addBatch(batch);
+    const meds = within(screen.getByTestId('hc-section-allergies_meds'));
+    expect(meds.getByText('Suspendió el apixabán hace 4 días por gingivorragia.').parentElement?.textContent).toContain('(Medicación previa o suspendida, no actual)');
+    expect(meds.getByText('apixabán 5 mg cada 12 h').parentElement?.textContent).not.toContain('no actual');
+    expect(within(screen.getByTestId('hc-section-hpi')).getByText(/Posible síncope/).parentElement?.textContent).toContain('(no confirmado)');
+    expect(screen.getByTestId('hc-conflicts').textContent).toContain('apixabán: consta como medicación habitual y como suspendido');
+    expect((screen.getByTestId('hc-final') as HTMLTextAreaElement).value).toContain('¿Toma actualmente apixabán?');
+    expect(screen.queryByTestId('hc-unclassified')).toBeNull();
+    const background = within(screen.getByTestId('hc-section-background'));
+    expect(background.getByText('Madre con cáncer de mama.').parentElement?.textContent).toContain('(Antecedentes familiares)');
+    expect(background.getByText('hipertensión arterial, fibrilación auricular').parentElement?.textContent).not.toContain('familiares');
   });
 
   it('keeps the clinician final text when the structure changes and warns instead of overwriting', () => {
