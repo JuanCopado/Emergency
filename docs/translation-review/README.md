@@ -46,3 +46,7 @@ python -m unittest discover -s docs/translation-review/tests -p "test_agl50*.py"
 ```
 
 Instrucciones, interpretación de estados y límites: `agl50/README.md`.
+
+## WORK-AGL50-658-20261205 · aplicación documental
+
+Los 658 dictámenes se recuperaron de la matriz de Work, vinculada a `e41f0054456920be924535b4cdfe5bbbd834cead`; su aplicación exacta en esta rama cambia 657 bloques y conserva el rechazado. Véase `agl50/WORK_AGL50_658_APPLICATION.json` para huellas, clave, resultados y advertencias. El `workbench` continúa siendo material de revisión aislado, no una fuente asistencial. Los recuentos de alertas heurísticas de la matriz/resumen se actualizaron; páginas, anchos e incidencias de render conservan la evidencia histórica previa y no acreditan el nuevo texto. Las alertas restantes no se borraron artificialmente. Pendientes: pruebas Python del comparador/exportador y revisión visual focal cuando proceda. No hay nueva validación médica ni cambio de estado.
