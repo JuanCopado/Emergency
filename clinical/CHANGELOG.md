@@ -1,3 +1,7 @@
+## 2026-12-05 · Interpretación de ecografía en TEP inestable
+
+Aplicada la [decisión médica MED-PE-SHOCK-ECHO-20261205](qa/MED-PE-SHOCK-ECHO-20261205.md) al texto canónico y a la ruta de actuación. Se conserva `CLINICALLY_PENDING`.
+
 ## 2026-12-05 · Edición científica de Emergency
 
 Directriz transversal de síntesis propias con citas y adjuntos justificados. El lector y la impresión incorporan fichas de actuación, referencias por procedimiento y rutas diferenciadas de intubación adulta y pediátrica. Alcance y límites en el [informe de revisión](../docs/coordination/editorial-20261205/README.md). Revisión clínica pendiente.
