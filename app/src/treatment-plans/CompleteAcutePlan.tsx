@@ -1,11 +1,10 @@
+import {clinicalText} from './clinicalText';
 import EpisodeFactsPanel from './EpisodeFactsPanel';
 import {episodeReviewIssues,isEpisodeField,type EpisodePlanFacts} from './episodePlanFacts';
 import PlanActions from './PlanActions';
 import { useState } from 'react';
 import { adultSources, type AdultSource } from './adultPlanModel';
 import { acuteEvidence, emptyAcuteContext, nitrateConfirmation, sepsisFoci, verifiedAcutePlan, type AcuteCondition, type AcuteContext } from './verifiedAcutePlan';
-
-export const clinicalText=(text:string)=>text.replace(/([a-záéíóúñ])(?=\d)/gu,'$1 ').replace(/(\d)(?=[a-záéíóúñµ])/gu,'$1 ');
 
 export default function CompleteAcutePlan({source,episode,caseText,onCaseChange,onConditionChange,catalog=adultSources}:{catalog?:{key:string;title:string}[];source:AdultSource;episode:EpisodePlanFacts;caseText:string;onCaseChange:(text:string)=>void;onConditionChange:(condition:string)=>void}){
   const [local,setContext]=useState<AcuteContext>({...emptyAcuteContext,caseText});
@@ -21,7 +20,7 @@ export default function CompleteAcutePlan({source,episode,caseText,onCaseChange,
   const select=(key:keyof AcuteContext,label:string,options:readonly(readonly[string,string])[])=> isEpisodeField(episode,key)?null:<label className="block space-y-1"><span>{clinicalText(label)}</span><select className="input" value={String(context[key])} onChange={event=>update({[key]:event.target.value})}><option value="">Por aclarar</option>{options.map(([value,text])=><option key={value} value={value}>{clinicalText(text)}</option>)}</select></label>;
   const check=(key:keyof AcuteContext,label:string)=> <label className="flex min-h-11 items-start gap-2"><input type="checkbox" className="mt-1" checked={context[key]===true} onChange={event=>update({[key]:event.target.checked})}/><span>{label}</span></label>;
   return <div className="mx-auto max-w-5xl space-y-5 pb-8" data-testid="complete-acute-plan">
-    <header className="space-y-2"><h1 className="text-2xl font-bold">Plan inicial completo · {source.title}</h1>
+    <header className="space-y-2"><h1 className="text-2xl font-bold">Plan inicial · {source.title}</h1>
       <p>Tratamientos seleccionados, dosis, vías, tiempos, cuidados y reevaluación reunidos para revisar el conjunto.</p>
       <p role="note" className="rounded-xl border border-warn p-3 font-semibold">SIMULACIÓN · NO USAR EN PACIENTES. Contenido candidato aceptado por el propietario para evaluación local el {acuteEvidence.ownerAcceptance.date}; siguen vigentes los límites y la revisión de cada caso. Sin despliegue. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.</p></header>
   <EpisodeFactsPanel episode={episode}/>

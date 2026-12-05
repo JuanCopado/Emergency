@@ -2,7 +2,7 @@ import EpisodeFactsPanel from './EpisodeFactsPanel';
 import {episodeReviewIssues,isEpisodeField,type EpisodePlanFacts} from './episodePlanFacts';
 import PlanActions from './PlanActions';
 import {useState} from 'react';
-import {clinicalText} from './CompleteAcutePlan';
+import {clinicalText} from './clinicalText';
 import {type CatalogChoice} from './frequentCatalog';
 import {emptyFrequentContext,frequentEvidence,frequentFields,verifiedFrequentPlan,type FrequentContext} from './verifiedFrequentPlan';
 

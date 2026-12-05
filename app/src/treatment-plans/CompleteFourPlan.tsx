@@ -3,7 +3,7 @@ import {episodeReviewIssues,isEpisodeField,type EpisodePlanFacts} from './episod
 import PlanActions from './PlanActions';
 import {useState} from 'react';
 import {adultSources,type AdultSource} from './adultPlanModel';
-import {clinicalText} from './CompleteAcutePlan';
+import {clinicalText} from './clinicalText';
 import {emptyFourContext,fourEvidence,fourSources,verifiedFourPlan,type FourCondition,type FourContext} from './verifiedFourPlan';
 type SourceInfo={title:string;url:string;section:string;scope:string};
 const sources:Record<string,SourceInfo>=fourSources;
@@ -25,7 +25,7 @@ export default function CompleteFourPlan({source,episode,caseText,onCaseChange,o
  const anticoagulants: readonly (readonly [string,string])[]=c.branch==='shock'?[['alteplase','Reperfusión sistémica con alteplasa, si elegible']]:[
   ['apixaban','Apixabán · solo bajo riesgo evaluado'],['rivaroxaban','Rivaroxabán · solo bajo riesgo evaluado'],['enoxaparin','Enoxaparina'],['fondaparinux','Fondaparinux'],['ufh','HNF IV · nomograma80/18']];
  return <div className="mx-auto max-w-5xl space-y-5 pb-8" data-testid="complete-four-plan">
-  <header className="space-y-2"><h1 className="text-2xl font-bold">Plan inicial completo · {source.title}</h1><p>Una propuesta conjunta del caso: tratamientos seleccionados, dosis, vías, fases, vigilancia y fuentes.</p>
+  <header className="space-y-2"><h1 className="text-2xl font-bold">Plan inicial · {source.title}</h1><p>Una propuesta conjunta del caso: tratamientos seleccionados, dosis, vías, fases, vigilancia y fuentes.</p>
    <p role="note" className="rounded-xl border border-warn p-3 font-semibold">SIMULACIÓN · NO USAR EN PACIENTES. Contenido candidato aceptado por el propietario para evaluación local el {fourEvidence.ownerAcceptance.date}; siguen vigentes variantes, límites y revisión de cada caso. La aceptación de sepsis/EAP se conserva. Sin despliegue. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.</p></header>
   <EpisodeFactsPanel episode={episode}/>
   <PlanActions actions={plan.actions} sources={sources}/>

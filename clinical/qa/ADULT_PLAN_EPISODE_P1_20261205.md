@@ -36,3 +36,5 @@ CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 La ruta de planes tiene una comprobación de identidad específica en producción. El arnés verifica el aviso de acceso exclusivo a simulación. La prueba de identidad fallaba también en la base por falta de un contrato para esta ruta.
 
 El estado de esta entrega queda en CURRENT_STATE.md y el changelog clínico. Se restauró el STATE.md de la base tras comprobar que su resumen provisional activaba la guarda de identidad de fuentes del MCP. Los pins y el lector conservan su revisión y sus huellas.
+
+La puerta de calidad clasificó la exportación del formateador compartido desde un componente React como aviso sobre el candidato. El formateador vive en un módulo sin componentes y conserva su comportamiento. Las propuestas visibles conservan la indicación provisional mientras esperan revisión.
