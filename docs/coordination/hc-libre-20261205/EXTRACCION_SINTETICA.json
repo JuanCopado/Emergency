@@ -839,7 +839,8 @@
         "start": 5,
         "end": 106,
         "quote": "ritmo sinusal a 100 lpm, elevación del ST de 2 mm en II, III y aVF con descenso especular en I y aVL."
-      }
+      },
+      "pending": false
     },
     {
       "modality": "xray",
@@ -857,7 +858,8 @@
         "start": 117,
         "end": 185,
         "quote": "sin condensaciones ni derrame pleural. Índice cardiotorácico normal."
-      }
+      },
+      "pending": false
     },
     {
       "modality": "ct",
@@ -874,7 +876,8 @@
         "start": 186,
         "end": 273,
         "quote": "TC de tórax con contraste: no se observa disección aórtica ni tromboembolismo pulmonar."
-      }
+      },
+      "pending": false
     }
   ],
   "demografia": {

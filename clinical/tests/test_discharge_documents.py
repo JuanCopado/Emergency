@@ -105,7 +105,7 @@ class DischargeDocumentTests(unittest.TestCase):
         report_pdf = output['professional-report']
         self.assertEqual(report_pdf.count(shared), 1)
         self.assertIn(report_detail, report_pdf)
-        self.assertIn('Validación médica y privacidad', report_pdf)
+        self.assertIn('Estado de revisión y privacidad', report_pdf); self.assertIn('Autorización médica asistencial: no existe', report_pdf)  # HC-EXPORT-01
         self.assertNotIn(note_detail, report_pdf)
         self.assertNotIn(note['encounter']['encounter_id'], report_pdf)
         for key in ('instructions', 'treatment', 'follow_up', 'warning_signs'):
