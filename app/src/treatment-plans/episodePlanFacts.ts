@@ -1,3 +1,4 @@
+import type {ActionBlock} from './actionReview';
 import {integrate, makeDoc, upsertDoc, type IntegratedNote, type IntegrationState} from '../clinical-note/integration/engine';
 import type {ClinicalNotePayload} from '../clinical-note/types';
 import {reviewNoteMedication} from '../clinical-note/medicationReview';
@@ -143,17 +144,23 @@ export function isEpisodeField(facts:EpisodePlanFacts,key:string){
 }
 
 
-export function episodeReviewIssues(episode:EpisodePlanFacts, lines:{name:string;dose:string;route:string;timing:string}[]) {
-  const issues:string[]=[];
-  if(episode.blocking||episode.conflicts.length||
-    episode.values.age!==undefined&&Number(episode.values.age)<18){
-    issues.push('Conciliar datos de la historia y confirmar el alcance de adulto antes de validar.');
+export function episodeActionBlocks(episode:EpisodePlanFacts, lines:{id:string;name:string;dose:string;route:string;timing:string}[]):ActionBlock[] {
+  const blocked:ActionBlock[]=[];
+  if(episode.blocking||episode.values.age!==undefined&&Number(episode.values.age)<18){
+    blocked.push({targets:['*'],reason:'Conciliar datos de la historia y confirmar el alcance de adulto antes de validar.'});
+  }
+  if(episode.conflicts.length){
+    blocked.push({targets:['plan'],reason:'Resolver datos discordantes en la historia antes de cerrar el conjunto.'});
   }
   if(episode.allergies||episode.meds){
-    const plan=lines.map(line=>'se pauta '+line.name.split('·')[0]?.trim()+' '+line.dose+' '+line.route+' '+line.timing).join('\n');
-    issues.push(...reviewNoteMedication({allergies:episode.allergies,meds:episode.meds,plan})
-      .filter(finding=>finding.severity==='alert')
-      .map(finding=>'Resolver alerta de alergia antes de validar: '+finding.drug+' / '+finding.allergen+'.'));
+    for(const line of lines){
+      const plan='se pauta '+line.name.split('·')[0]?.trim()+' '+line.dose+' '+line.route+' '+line.timing;
+      for(const finding of reviewNoteMedication({allergies:episode.allergies,meds:episode.meds,plan})){
+        if(finding.severity==='alert'){
+          blocked.push({targets:[line.id],reason:'Resolver alerta de alergia antes de validar: '+finding.drug+' / '+finding.allergen+'.'});
+        }
+      }
+    }
   }
-  return issues;
+  return blocked;
 }

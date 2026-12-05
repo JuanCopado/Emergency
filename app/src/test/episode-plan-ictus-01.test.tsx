@@ -98,8 +98,7 @@ describe('Structured Episode → Plan',()=>{
     for(const [text,blocked] of [['PA 120/70 mmHg. SpO2 96%.',false],[original,true]] as const){
       fireEvent.change(screen.getByLabelText('Historia de prueba'),{target:{value:text}});
       fireEvent.click(screen.getByRole('button',{name:'Establecer historia de prueba'}));
-      expect(branch()).toHaveValue('');
-      fireEvent.change(branch(),{target:{value:'sepsis'}});
+      expect(branch()).toHaveValue('sepsis');
       if(blocked)expect(action('sepsis-profile')).toHaveTextContent('Escalada urgente');
       else expect(action('sepsis-profile')).toBeNull();
       expect(screen.getByRole('button',{name:'Validar plan completo'})).toBeDisabled();

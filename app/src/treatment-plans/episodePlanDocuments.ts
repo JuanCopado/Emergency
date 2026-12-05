@@ -1,3 +1,4 @@
+import type {IntegrationState} from '../clinical-note/integration/engine';
 import type {EpisodePlanReview,EpisodePlanSlot} from './episodePatient';
 
 const BEGIN='Tratamiento del episodio · propuesta revisada en evaluación local';
@@ -9,6 +10,7 @@ type State={
   adultPlanReview:EpisodePlanReview|null;adultPlanRevision:number;adultPlanDocuments:EpisodePlanDocuments|null;
   adultPlanDrafts:Record<string,EpisodePlanSlot>;workspaceText:string;workspaceFinal:string;
   workspaceFinalOrigin:{generatedFrom:string;reviewedAgainst?:string}|null;
+  integration?:IntegrationState;
   workspaceFinalEdited:boolean;plan:string;chief:string;hpi:string;pmh:string;allergies:string;meds:string;exam:string;problems:string;
   discharge:{report:string};clinicianReviewed:boolean;therapeuticReview:unknown;therapyValidatedSnapshot:string|null;
 };
@@ -38,6 +40,15 @@ function noteBase(s:State){
 /** Atomic, in-memory document contribution; never fabricates a therapeutic backend receipt. */
 export function synchronizeEpisodePlanDocuments<T extends State>(current:T,requested:T):T{
   let next=requested;
+  const identityScope=(state?:IntegrationState)=>JSON.stringify({
+    language:state?.inputLanguage??null, reference:state?.referenceDocId??null,
+    confirmed:[...(state?.confirmedDocIds??[])].sort(),
+  });
+  if(current.adultPlanRevision===next.adultPlanRevision&&identityScope(current.integration)!==identityScope(next.integration)){
+    const slots=Object.fromEntries(Object.entries(next.adultPlanDrafts).map(([id,slot])=>[id,{...slot,review:null,version:slot.version+1}]));
+    next={...next,adultPlanRevision:current.adultPlanRevision+1,adultPlanDrafts:slots,
+      adultPlanReview:next.adultPlanReview?{...next.adultPlanReview,stale:true}:null};
+  }
   const fresh=!!next.adultPlanReview&&!next.adultPlanReview.stale&&next.adultPlanReview.revision===next.adultPlanRevision;
   if(fresh&&current.adultPlanReview===next.adultPlanReview)return next;
   const previous=current.adultPlanDocuments;

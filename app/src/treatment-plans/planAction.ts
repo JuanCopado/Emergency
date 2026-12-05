@@ -6,4 +6,5 @@ export type PlanAction = {
   status: ActionStatus;
   detail: string;
   source: string;
+  treatment?: string;
 };

@@ -1,3 +1,4 @@
+import {actionChecks} from './actionReview';
 import type {PlanAction} from './planAction';
 import {frequentAssessment} from './frequentAssessment';
 import evidence from './frequentEvidence.json';
@@ -54,36 +55,40 @@ export function frequentFields(key:string,c:FrequentContext):PlanField[]{
 const num=(s:string,min=0,max=10000)=>/^\d+(?:[.,]\d+)?$/.test(s.trim())&&Number.isFinite(Number(s.replace(',','.')))&&Number(s.replace(',','.'))>=min&&Number(s.replace(',','.'))<=max?Number(s.replace(',','.')):null;
 export function verifiedFrequentPlan(key:string,c:FrequentContext){
  const definition=frequentCatalog.find(d=>d.key===key);if(!definition)throw new Error('Unknown condition');
- const missing:string[]=[],warnings:string[]=[],lines:FrequentLine[]=[];
+ const {missing,blocks,hold}=actionChecks();
+ const warnings:string[]=[],lines:FrequentLine[]=[];
  const age=num(c.age,18,120),weight=num(c.weight,1,500),crcl=num(c.crcl,0,300),egfr=num(c.egfr,0,300);
- if(!c.caseText.trim())missing.push('Añadir caso sintético concreto.');if(age===null)missing.push('Edad adulta válida obligatoria.');
- if(c.scope!=='standard')missing.push('Confirmar alcance: adulto no gestante, sin AKI/diálisis/hepatopatía grave ni situación que requiera otra pauta.');
- if(c.allergy!=='none'&&key!=='anafilaxia-adulto')missing.push('Aclarar alergia a los fármacos seleccionados; si existe, elegir estrategia apta fuera de este candidato.');
- if(key==='anafilaxia-adulto'&&!['none','present'].includes(c.allergy))missing.push('Revisar alergias/producto sin retrasar adrenalina IM, que no tiene contraindicación absoluta en anafilaxia.');
- if(!c.reviewed)missing.push('Falta revisión conjunta del caso y medicación previa.');if(!c.products)missing.push('Verificar productos exactos, preparaciones, vías y exposición diaria total.');if(!c.criteria)missing.push('Falta comprobar los criterios de esta patología.');
- if(!['anafilaxia-adulto','hipoglucemia-adulto','asma-adulto'].includes(key)&&c.redFlags!=='no')missing.push('Hay banderas rojas o están sin aclarar: no validar el perfil estable; reevaluar/escalar.');
+ if(!c.caseText.trim())hold('*','Añadir caso sintético concreto.');if(age===null)hold('treatments','Edad adulta válida obligatoria.');
+ if(c.scope!=='standard')hold('treatments','Confirmar alcance: adulto no gestante, sin AKI/diálisis/hepatopatía grave ni situación que requiera otra pauta.');
+ if(c.allergy!=='none'&&key!=='anafilaxia-adulto')hold('treatments','Aclarar alergia a los fármacos seleccionados; si existe, elegir estrategia apta fuera de este candidato.');
+ if(key==='anafilaxia-adulto'&&!['none','present'].includes(c.allergy))hold('adrenaline-im','Revisar alergias/producto sin retrasar adrenalina IM, que no tiene contraindicación absoluta en anafilaxia.');
+ if(!c.reviewed)hold('treatments','Falta revisión conjunta del caso y medicación previa.');if(!c.products)hold('treatments','Verificar productos exactos, preparaciones, vías y exposición diaria total.');if(!c.criteria)hold(['treatments','destination'],'Falta comprobar los criterios de esta patología.');
+ if(!['anafilaxia-adulto','hipoglucemia-adulto','asma-adulto'].includes(key)&&c.redFlags!=='no')hold(['treatments','destination'],'Hay banderas rojas o están sin aclarar: no validar el perfil estable; reevaluar/escalar.');
  const actions:PlanAction[]=[frequentAssessment(definition.key,c.redFlags)];
+ const omit=(id:string,title:string,source:string)=>actions.push({
+  id,title,source,status:'NO INDICADO',detail:'Omisión expresamente seleccionada para este caso.',
+ });
  const add=(id:string,name:string,dose:string,route:string,timing:string,administration:string,condition:string,sources:string[])=>lines.push({id,name,dose,route,timing,administration,condition,sources});
- const paracetamol=()=>{if(weight===null||weight<50)missing.push('Paracetamol1 g requiere peso≥50 kg y perfil hepático/nutricional apto; individualizar fuera.');add('paracetamol','Paracetamol','1 g por toma','Oral','Cada6–8 h si dolor/fiebre; máximo4 g/24 h sumando TODOS los productos.','Comprobar concentración si solución; no convertir a mL desde un nombre comercial. Menor límite en hepatopatía, alcohol/desnutrición o fragilidad: este perfil no lo automatiza.','Solo si precisa; no tratar síntomas ausentes.',['paracetamol']);};
- const ibuprofen=()=>{if(c.nsaidSafe!=='no')missing.push('El perfil AINE requiere ausencia revisada de contraindicaciones/riesgo que necesite otra estrategia o gastroprotección.');add('ibuprofen','Ibuprofeno','400 mg por toma','Oral','Cada8 h si precisa; máximo1200 mg/24 h; mínimo tiempo, revisar si persiste48–72 h.','Con agua/comida si precisa; no combinar con otro AINE. Revisar GI/renal/CV, anticoagulación, AERD y deshidratación.','No pauta indefinida ni escalada automática.',['ibuprofen']);};
+ const paracetamol=()=>{if(weight===null||weight<50)hold('paracetamol','Paracetamol1 g requiere peso≥50 kg y perfil hepático/nutricional apto; individualizar fuera.');add('paracetamol','Paracetamol','1 g por toma','Oral','Cada6–8 h si dolor/fiebre; máximo4 g/24 h sumando TODOS los productos.','Comprobar concentración si solución; no convertir a mL desde un nombre comercial. Menor límite en hepatopatía, alcohol/desnutrición o fragilidad: este perfil no lo automatiza.','Solo si precisa; no tratar síntomas ausentes.',['paracetamol']);};
+ const ibuprofen=()=>{if(c.nsaidSafe!=='no')hold('ibuprofen','El perfil AINE requiere ausencia revisada de contraindicaciones/riesgo que necesite otra estrategia o gastroprotección.');add('ibuprofen','Ibuprofeno','400 mg por toma','Oral','Cada8 h si precisa; máximo1200 mg/24 h; mínimo tiempo, revisar si persiste48–72 h.','Con agua/comida si precisa; no combinar con otro AINE. Revisar GI/renal/CV, anticoagulación, AERD y deshidratación.','No pauta indefinida ni escalada automática.',['ibuprofen']);};
  if(key==='asma-adulto'){
   const saturation=num(c.spo2,1,100),pef=num(c.pef,1,150),severe=c.branch==='severe';
-  if(!['moderate','severe'].includes(c.branch))missing.push('Elegir rama moderada/grave.');if(saturation===null)missing.push('Falta SpO₂ válida; tratar urgencia sin esperar al formulario.');
-  if(c.swallow!=='safe')missing.push('Prednisolona oral solo con vía segura y tolerada; si no, seleccionar equivalencia/vía supervisada fuera de este perfil, sin retrasar rescate.');
-  if(pef===null&&c.pef!=='no-posible')missing.push('Indicar PEF válido o no-posible; no inferir una obstrucción leve por no medirlo.');
-  if(!severe&&(saturation!==null&&saturation<92||pef!==null&&pef<50||c.pef==='no-posible'))missing.push('No asumir rama moderada con SpO₂<92,PEF<50 o imposibilidad no aclarada: reevaluar gravedad.');
+  if(!['moderate','severe'].includes(c.branch))hold(['salbutamol','ipratropium','prednisolone','controller','asthma-ipratropium'],'Elegir rama moderada/grave.');if(saturation===null)hold('oxygen','Falta SpO₂ válida; tratar urgencia sin esperar al formulario.');
+  if(c.swallow!=='safe')hold('prednisolone','Prednisolona oral solo con vía segura y tolerada; si no, seleccionar equivalencia/vía supervisada fuera de este perfil, sin retrasar rescate.');
+  if(pef===null&&c.pef!=='no-posible')hold(['salbutamol','ipratropium','controller','asthma-ipratropium','destination'],'Indicar PEF válido o no-posible; no inferir una obstrucción leve por no medirlo.');
+  if(!severe&&(saturation!==null&&saturation<92||pef!==null&&pef<50||c.pef==='no-posible'))hold(['salbutamol','ipratropium','controller','asthma-ipratropium','destination'],'No asumir rama moderada con SpO₂<92,PEF<50 o imposibilidad no aclarada: reevaluar gravedad.');
   add('salbutamol','Salbutamol · pMDI100 microgramos/pulsación',severe?'6–10 pulsaciones':'4–6 pulsaciones','Inhalada con cámara','Reevaluar cada ciclo; hasta3 tratamientos separados20–30 min en la primera hora si precisa.','Una pulsación cada vez; no sumar nebulizador como otra dosis automática. Grave: ayuda/monitorización inmediata.','Rama GINA2026 seleccionada, no pauta crónica.',['gina']);
   const ed=c.careSetting==='ed', primary=c.careSetting==='primary';
-  if(!ed&&!primary)missing.push('Aclarar si el episodio se atiende en urgencias o en atención primaria para decidir sobre ipratropio.');
-  actions.push({id:'asthma-ipratropium',title:'Ipratropio junto a SABA · fase inicial',source:ed?'ginaEd':'gina',
+  if(!ed&&!primary)hold(['ipratropium','asthma-ipratropium'],'Aclarar si el episodio se atiende en urgencias o en atención primaria para decidir sobre ipratropio.');
+  actions.push({id:'asthma-ipratropium',treatment:'ipratropium',title:'Ipratropio junto a SABA · fase inicial',source:ed?'ginaEd':'gina',
     status:!(ed||primary)||!['moderate','severe'].includes(c.branch)?'PENDIENTE DE DATOS':
       c.ipratropium==='contraindicated'?'CONTRAINDICADO':c.ipratropium==='omit'?'NO INDICADO':'CONDICIONAL',
-    detail:ed?'Combinación inicial recomendada en urgencias para asma moderada/grave. Confirmar disponibilidad, formulación y adecuación; continuar las demás medidas urgentes.':
+    detail:c.ipratropium==='unavailable'?'Ipratropio no disponible. Continuar el tratamiento inicial restante.':ed?'Combinación inicial recomendada en urgencias para asma moderada/grave. Confirmar disponibilidad, formulación y adecuación; continuar las demás medidas urgentes.':
       primary?'Valorar necesidad y disponibilidad; si la presentación es grave, activar traslado.':'Confirmar gravedad y entorno asistencial antes de seleccionar la pauta.'});
   if(ed)warnings.push('GINA 2026 recomienda SABA más ipratropio como tratamiento inicial del asma moderada o grave en urgencias, sujeto a disponibilidad y revisión.');
   if(primary)warnings.push('En atención primaria la adición de ipratropio depende de necesidad y disponibilidad. En presentación grave, iniciar medidas urgentes y activar traslado.');
   if((ed||primary)&&['moderate','severe'].includes(c.branch)){
-   if(!['include','unavailable','omit','contraindicated'].includes(c.ipratropium))missing.push('Aclarar disponibilidad y adecuación del ipratropio inicial. Mantener SABA, tratamiento antiinflamatorio y escalada según el caso.');
+   if(!['include','unavailable','omit','contraindicated'].includes(c.ipratropium))hold(['ipratropium','asthma-ipratropium'],'Aclarar disponibilidad y adecuación del ipratropio inicial. Mantener SABA, tratamiento antiinflamatorio y escalada según el caso.');
    if(c.ipratropium==='unavailable')warnings.push('Ipratropio no disponible. Continuar el resto del tratamiento inicial.');
    if(c.ipratropium==='omit')warnings.push('Ipratropio omitido por valoración clínica individual.');
    if(c.ipratropium==='contraindicated')warnings.push('Ipratropio contraindicado en este caso. Continuar el resto del tratamiento inicial.');
@@ -96,81 +101,84 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
   add('controller','Budesonida/formoterol · fase POSTERIOR a estabilización','160/4,5 microgramos emitidos:2 inhalaciones cada12 h','Inhalada · MART variante paso4','Más1 inhalación si precisa; máximo12 inhalaciones TOTALES/24 h incluyendo mantenimiento/rescate; reevaluar si necesita más.','Equivale a200/6 dosificados, no a160/4,5 dosificados. No duplicar otro CI/LABA; comprobar dispositivo, autorización de producto y técnica.','Plan candidato postexacerbación GINA; no declara alta ni sustituye SABA inicial durante la fase grave.',['gina']);
   warnings.push('Rescate con magnesio/ventilación y causas de mala respuesta: seguir módulo canónico y experto; este perfil no inventa pautas de UCI.');
  }else if(key==='epoc-agudizado'){
-  const saturation=num(c.spo2,1,100);if(saturation===null)missing.push('Falta SpO₂ válida.');if(c.branch!=='stable')missing.push('Acidosis/agotamiento o perfil sin aclarar requiere soporte y otra vía, no validar como exacerbación estable.');
+  const saturation=num(c.spo2,1,100);if(saturation===null)hold('oxygen','Falta SpO₂ válida.');if(c.branch!=='stable')hold(['salbutamol','ipratropium','prednisolone','amoxicillin','doxycycline','destination'],'Acidosis/agotamiento o perfil sin aclarar requiere soporte y otra vía, no validar como exacerbación estable.');
   add('salbutamol','Salbutamol nebulizado · producto1 mg/mL','2,5 mg (2,5 mL del producto verificado)','Nebulizada','Dosis inicial; si responde, hasta4 veces/día (referencia cada6 h).','No repetir ciclo de asma por copia; necesidades más frecuentes o fracaso requieren ajuste monitorizado experto. En retenedorCO₂, nebulizador con aire y oxígeno controlado separado.','SABA inicial de ficha, no broncodilatación de UCI ilimitada.',['salbutamol','gold']);
   add('ipratropium','Ipratropio nebulizado','500 microgramos (2 mL de250 microgramos/mL)','Nebulizada','Cada6–8 h si precisa; reevaluar, no exceder2 mg/día sin supervisión.','No duplicar anticolinérgicos sin revisar mantenimiento; vigilar ojos y retención urinaria.','Combinación seleccionada SABA/SAMA en exacerbación.',['ipratropium','gold']);
-  if(!['include','omit'].includes(c.steroid))missing.push('Decidir corticoide explícitamente.');
+  if(!['include','omit'].includes(c.steroid))hold('prednisolone','Decidir corticoide explícitamente.');
+  if(c.steroid==='omit')omit('copd-steroid','Corticoide sistémico','gold');
   if(c.steroid==='include')add('prednisolone','Prednisolona/prednisona equivalente','40 mg','Oral','Cada24 h durante5 días.','Revisar glucosa, infección y tratamiento crónico; no retirada brusca de una dependencia previa ni prolongación automática.','Indicación de exacerbación revisada, no corticoide a todo síntoma.',['gold']);
-  if(!['none','amoxicillin','doxycycline'].includes(c.antibiotic))missing.push('Decidir antibiótico: no indicado o UNA pauta.');
+  if(c.antibiotic==='none')omit('copd-antibiotic','Antibiótico en exacerbación de EPOC','copdAbx');
+  if(!['none','amoxicillin','doxycycline'].includes(c.antibiotic))hold(['amoxicillin','doxycycline'],'Decidir antibiótico: no indicado o UNA pauta.');
   if(c.antibiotic!==''&&c.antibiotic!=='none'){
-   if(c.purulence!=='yes')missing.push('Faltan criterios bacterianos/sensibilidad que justifiquen antibiótico.');if(crcl===null||crcl<60)missing.push('Este perfil antimicrobiano sin ajuste requiere ClCr≥60; individualizar fuera (no contraindicación universal).');
+   if(c.purulence!=='yes')hold(['amoxicillin','doxycycline'],'Faltan criterios bacterianos/sensibilidad que justifiquen antibiótico.');if(crcl===null||crcl<60)hold(['amoxicillin','doxycycline'],'Este perfil antimicrobiano sin ajuste requiere ClCr≥60; individualizar fuera (no contraindicación universal).');
    if(c.antibiotic==='amoxicillin')add('amoxicillin','Amoxicilina','500 mg','Oral','Cada8 h5 días; revisar respuesta/sensibilidad.','No trasladar a neumonía ni perfil resistente sin reevaluar.','Antibiótico indicado y producto apto.',['copdAbx']);
    if(c.antibiotic==='doxycycline')add('doxycycline','Doxiciclina · variante NG114','200 mg día1;100 mg/día días2–5','Oral','Una toma diaria; total5 días, no la pauta ATS100 mg/12 h.','Agua suficiente y no acostarse enseguida; separar hierro/calcio/antiácidos. No gestación.','Alternativa, no sumar amoxicilina.',['copdAbx']);
   }
   if(saturation!==null&&saturation<88)add('oxygen','Oxígeno controlado','Titular a SpO₂88–92%','Inhalada','Revisar gasometría y respuesta; no hiperoxia.','No asumir que una saturación normal descarta hipercapnia/acidosis.','Hipoxemia, con escalada si no responde.',['gold']);
  }else if(key==='nac-no-grave'){
-  if(crcl===null||crcl<60)missing.push('Perfil NAC sin ajuste: ClCr≥60 revisado; fuera de ello individualizar.');
-  if(!['amoxicillin','doxycycline'].includes(c.option))missing.push('Elegir UN antibiótico ATS para el perfil sin comorbilidad/riesgo resistente.');
+  if(crcl===null||crcl<60)hold(['amoxicillin','doxycycline'],'Perfil NAC sin ajuste: ClCr≥60 revisado; fuera de ello individualizar.');
+  if(!['amoxicillin','doxycycline'].includes(c.option))hold(['amoxicillin','doxycycline'],'Elegir UN antibiótico ATS para el perfil sin comorbilidad/riesgo resistente.');
   if(c.option==='amoxicillin')add('amoxicillin','Amoxicilina · variante ATS/IDSA','1 g','Oral','Cada8 h, curso inicial5 días y revisar estabilidad.','No confundir con500 mg NG250; producto/dosis y función renal verificadas.','Solo perfil ambulatorio sin comorbilidad ni riesgo resistente.',['atsAbx','atsDuration']);
   if(c.option==='doxycycline')add('doxycycline','Doxiciclina · variante ATS/IDSA','100 mg','Oral','Cada12 h, curso elegido5 días y reevaluación.','No convertir a pauta NG114100 mg/día. Agua, postura e interacciones con cationes revisadas.','Alternativa elegida, no añadir macrólido por defecto.',['atsAbx','atsDuration']);
  }else if(key==='cistitis-no-complicada'){
-  if(c.sex!=='woman')missing.push('Este perfil solo cubre mujer adulta no gestante con cistitis no complicada.');
-  if(!['fosfomycin','nitrofurantoin'].includes(c.option))missing.push('Elegir UN antibiótico cistitis.');
+  if(c.sex!=='woman')hold(['fosfomycin','nitrofurantoin','destination'],'Este perfil solo cubre mujer adulta no gestante con cistitis no complicada.');
+  if(!['fosfomycin','nitrofurantoin'].includes(c.option))hold(['fosfomycin','nitrofurantoin'],'Elegir UN antibiótico cistitis.');
   if(c.option==='fosfomycin'){
-   if(crcl===null||crcl<10)missing.push('Fosfomicina: ClCr conocido≥10; no recomendada<10.');
+   if(crcl===null||crcl<10)hold('fosfomycin','Fosfomicina: ClCr conocido≥10; no recomendada<10.');
    add('fosfomycin','Fosfomicina trometamol','3 g, dosis ÚNICA','Oral','Una vez, ayunas2–3 h de comida; preferible tras vaciar vejiga.','Disolver el sobre3 g en agua y tomar enseguida. No combinar con metoclopramida ni otra pauta antibiótica sin reevaluar.','Solo cistitis, no pielonefritis ni profilaxis prostática.',['eau','fosfomycin']);
   }else if(c.option==='nitrofurantoin'){
-   if(egfr===null||egfr<45)missing.push('Nitrofurantoína: eGFR≥45 en este perfil ordinario. No automatiza excepción30–44.');
+   if(egfr===null||egfr<45)hold('nitrofurantoin','Nitrofurantoína: eGFR≥45 en este perfil ordinario. No automatiza excepción30–44.');
    add('nitrofurantoin','Nitrofurantoína mono/macrocristales o MR','100 mg','Oral','Cada12 h5 días · variante EAU, no3 días NG109.','Con comida; verificar formulación100 mg/12 h (no intercambiar por macrocristales de4 tomas). Revisar G6PD y toxicidad pulmonar/hepática.','No infección alta/sistémica ni resistencia.',['eau','nitroRenal']);
   }
  }else if(key==='pielonefritis-estable'){
-  if(crcl===null||crcl<60)missing.push('Cefalexina sin ajuste de este perfil requiere ClCr≥60; individualizar si menor.');
+  if(crcl===null||crcl<60)hold('cefalexin','Cefalexina sin ajuste de este perfil requiere ClCr≥60; individualizar si menor.');
   add('cefalexin','Cefalexina · perfil NG111','500 mg','Oral','Cada8 h7 días; revisar cultivo a48 h y duración7–10 según evolución.','Comprobar sensibilidad/alergia y función renal; no añadir nitrofurantoína/fosfomicina para infección alta.','Solo estable con tolerancia oral, sin sepsis/obstrucción.',['pyelo']);
  }else if(key==='colico-renal'||key==='lumbalgia-aguda')ibuprofen();
  else if(key==='migrana-aguda'){
-  const choices=['sumatriptan-ibuprofen','sumatriptan-paracetamol','sumatriptan','ibuprofen','paracetamol'];if(!choices.includes(c.option))missing.push('Elegir tratamiento de migraña.');
+  const choices=['sumatriptan-ibuprofen','sumatriptan-paracetamol','sumatriptan','ibuprofen','paracetamol'];if(!choices.includes(c.option))hold(['sumatriptan','ibuprofen','paracetamol'],'Elegir tratamiento de migraña.');
   if(c.option.includes('sumatriptan')){
-   if(age===null||age>65||c.triptanSafe!=='no')missing.push('Sumatriptán de este producto:18–65 años, sin contraindicaciones/interacciones revisadas.');
+   if(age===null||age>65||c.triptanSafe!=='no')hold('sumatriptan','Sumatriptán de este producto:18–65 años, sin contraindicaciones/interacciones revisadas.');
    add('sumatriptan','Sumatriptán','50 mg inicial','Oral','Si respondió y recurre: otra dosis tras≥2 h; máximo300 mg/24 h. NO repetir del mismo ataque si no respondió.','No ergóticos/otro triptán ni IMAO en plazo de ficha; revisar CV/ictus/HTA, serotonérgicos y presentación.','Solo diagnóstico claro, no aura aislada ni cefalea secundaria.',['sumatriptan','migraine']);
   }
   if(c.option.includes('ibuprofen'))ibuprofen();if(c.option.includes('paracetamol'))paracetamol();
-  if(!['none','metoclopramide'].includes(c.antiemetic))missing.push('Decidir antiemético.');
+  if(c.antiemetic==='none')omit('migraine-antiemetic','Antiemético','migraine');
+  if(!['none','metoclopramide'].includes(c.antiemetic))hold('metoclopramide','Decidir antiemético.');
   if(c.antiemetic==='metoclopramide'){
-   if(weight===null||weight<20||crcl===null||crcl<=60||c.metoclopSafe!=='no')missing.push('Metoclopramida10 mg requiere peso conocido≥20 kg,ClCr>60 y contraindicaciones aclaradas; individualizar si ajuste renal/peso.');
+   if(weight===null||weight<20||crcl===null||crcl<=60||c.metoclopSafe!=='no')hold('metoclopramide','Metoclopramida10 mg requiere peso conocido≥20 kg,ClCr>60 y contraindicaciones aclaradas; individualizar si ajuste renal/peso.');
    add('metoclopramide','Metoclopramida · náuseas','10 mg, una dosis inicial','Oral','No repetir automáticamente. Si se prescribe después: intervalo≥6 h, máximo el MENOR de30 mg o0,5 mg/kg/24 h;≤5 días.','No redosificar por vómito precoz. Parkinson, epilepsia, distonía, obstrucción/sangrado, levodopa y otros riesgos excluidos.','Síntoma presente y vía segura.',['metoclopramide','migraine']);
   }
  }else if(key==='urticaria-aguda'){
-  if(egfr===null||egfr<60)missing.push('Este perfil cetirizina10 mg requiere función renal≥60; no usa automáticamente tabla antigua ni ajuste aquí.');
+  if(egfr===null||egfr<60)hold('cetirizine','Este perfil cetirizina10 mg requiere función renal≥60; no usa automáticamente tabla antigua ni ajuste aquí.');
   add('cetirizine','Cetirizina','10 mg','Oral','Cada24 h mientras síntomas; reevaluar48–72 h, no curso indefinido.','Puede sedar; revisar conducción, alcohol y otros antihistamínicos. Ajuste renal si corresponde fuera de este perfil.','Urticaria sin anafilaxia, no tratamiento de compromiso ABC.',['urticaria','cetirizine']);
  }else if(key==='anafilaxia-adulto'){
-  const count=num(c.previousIM,0,20),elapsed=num(c.elapsedIM,0,1440);if(count===null||!Number.isInteger(count))missing.push('Registrar número válido de dosis IM previas sin reiniciar contador.');
-  if(count!==null&&count>=1&&(elapsed===null||elapsed<5))missing.push('Repetición IM calculable solo tras≥5 min; persistencia/deterioro requiere experto sin esperar al formulario.');
-  if(count!==null&&count>=2)missing.push('Compromiso tras2 dosis: circuito refractario experto del canon; este registro inicial no sustituye su revisión.');
-  if(!['yes','no'].includes(c.shock))missing.push('Valorar hipoperfusión/shock para fluidos.');
+  const count=num(c.previousIM,0,20),elapsed=num(c.elapsedIM,0,1440);if(count===null||!Number.isInteger(count))hold('adrenaline-im','Registrar número válido de dosis IM previas sin reiniciar contador.');
+  if(count!==null&&count>=1&&(elapsed===null||elapsed<5))hold('adrenaline-im','Repetición IM calculable solo tras≥5 min; persistencia/deterioro requiere experto sin esperar al formulario.');
+  if(count!==null&&count>=2)hold('adrenaline-im','Compromiso tras2 dosis: circuito refractario experto del canon; este registro inicial no sustituye su revisión.');
+  if(!['yes','no'].includes(c.shock))hold('crystalloid','Valorar hipoperfusión/shock para fluidos.');
   add('adrenaline-im','Adrenalina IM · primera línea','500 microgramos =0,5 mg =0,5 mL de1 mg/mL','IM muslo anterolateral','Administrar de inmediato si ABC comprometido; repetir a5 min si persiste.','NO diluir a0,1 mg/mL ni usar bolo IV. Alergias/riesgos relativos no deben retrasar este tratamiento vital.','Dosis del contrato ya aceptado, no nueva aprobación de ese contrato.',['anaphylaxis']);
   if(c.shock==='yes')add('crystalloid','Cristaloide isotónico','500 mL inicial, reevaluar hacia500–1000 mL según respuesta','IV','Bolo rápido en shock; reevaluar perfusión/congestión antes de repetir.','No sustituye adrenalina ni impone litros acumulados a todo paciente.','Solo hipoperfusión, producto y vía revisados.',['anaphylaxis']);
  }else if(key==='hipoglucemia-adulto'){
   const raw=num(c.glucose,0.1,1000),glucose=raw===null?null:c.glucoseUnit==='mgdl'?raw/18:c.glucoseUnit==='mmol'?raw:null;
-  if(glucose===null||glucose>=4)missing.push('Este tratamiento corrector requiere glucemia medida<4 mmol/L (72 mg/dL) y unidad explícita; no tratar una cifra normal.');
-  if(!['safe','unsafe'].includes(c.swallow))missing.push('Aclarar deglución/consciencia.');if(!['oral','iv10','iv20','glucagon'].includes(c.option))missing.push('Elegir UNA vía de corrección.');
+  if(glucose===null||glucose>=4)hold(['oral-glucose','iv-glucose','glucagon'],'Este tratamiento corrector requiere glucemia medida<4 mmol/L (72 mg/dL) y unidad explícita; no tratar una cifra normal.');
+  if(!['safe','unsafe'].includes(c.swallow))hold(['oral-glucose','iv-glucose','glucagon'],'Aclarar deglución/consciencia.');if(!['oral','iv10','iv20','glucagon'].includes(c.option))hold(['oral-glucose','iv-glucose','glucagon'],'Elegir UNA vía de corrección.');
   if(c.option==='oral'){
-   if(c.swallow!=='safe')missing.push('No administrar hidrato oral si deglución no segura.');
+   if(c.swallow!=='safe')hold('oral-glucose','No administrar hidrato oral si deglución no segura.');
    add('oral-glucose','Glucosa/hidrato rápido','15–20 g de hidrato rápido','Oral si seguro','Recontrol10–15 min; repetir según glucemia y reevaluar tras3 ciclos.','Verificar gramos por comprimido/gel/bebida, no asumir equivalencia por volumen o marca.','No dar por boca con alteración de consciencia.',['jbds']);
   }
   if(c.option==='iv10'||c.option==='iv20')add('iv-glucose','Glucosa IV · UNA concentración',c.option==='iv10'?'20 g =200 mL al10%':'20 g =100 mL al20%','IV con acceso comprobado','Durante15 min; referencia de bomba'+(c.option==='iv10'?'800':'400')+' mL/h; recontrol10–15 min.','Comprobar concentración, extravasación y respuesta. No es una orden de administrar ambos volúmenes.','Vía elegida según caso; no se retrasa rescate por no completar la app.',['jbds']);
   if(c.option==='glucagon'){
-   if(c.glucagonSuitable!=='yes')missing.push('Glucagón: aclarar perfil apto; buscar acceso IV si no apto o no responde.');
+   if(c.glucagonSuitable!=='yes')hold('glucagon','Glucagón: aclarar perfil apto; buscar acceso IV si no apto o no responde.');
    add('glucagon','Glucagón · rescate sin IV','1 mg','IM','Dosis inicial mientras se obtiene IV; reevaluar respuesta y glucemia10–15 min.','Puede fallar con reservas bajas, alcohol, sulfonilurea o hepatopatía. No repetir indefinidamente ni dar comida hasta deglución segura.','Perfil insulinodependiente apto; no reemplaza glucosa IV necesaria.',['jbds']);
   }
  }else if(key==='gastroenteritis-adulto'){
-  if(!['ors','loperamide'].includes(c.option))missing.push('Elegir rehidratación sola o con tratamiento sintomático apto.');
+  if(!['ors','loperamide'].includes(c.option))hold(['ors','loperamide'],'Elegir rehidratación sola o con tratamiento sintomático apto.');
   add('ors','Solución de rehidratación oral hipoosmolar','Reposición oral de pérdidas y sed en pequeños sorbos','Oral','Reevaluar tolerancia/diuresis; ajustar volumen al caso, no pauta fija de litros para todos.','Preparar el producto exacto en el volumen de agua de SU envase; no asumir que todos los sobres son para1 L.','Solo vía oral segura, sin shock/fracaso oral. El volumen es objetivo de reposición, no una dosis farmacológica fija.',['diarrhea']);
   if(c.option==='loperamide'){
-   if(c.diarrheaRisk!=='no')missing.push('No loperamida con fiebre, sangre, infección invasiva/C.difficile, colitis o íleo, ni si está sin aclarar.');
+   if(c.diarrheaRisk!=='no')hold('loperamide','No loperamida con fiebre, sangre, infección invasiva/C.difficile, colitis o íleo, ni si está sin aclarar.');
    add('loperamide','Loperamida · producto2 mg, máximo12 mg','4 mg inicial;2 mg tras cada deposición líquida','Oral','Máximo12 mg/24 h, no16 mg de otras fichas. Suspender/revisar si no mejora48 h.','Retirar con estreñimiento/distensión. Revisar QT/interacciones y no superar dosis.','Solo diarrea acuosa inmunocompetente apta; nunca sustituye SRO.',['loperamide','diarrhea']);
   }
  }
- if(['nac-no-grave','cistitis-no-complicada','pielonefritis-estable'].includes(key)){if(!['none','paracetamol'].includes(c.support))missing.push('Decidir tratamiento sintomático: no necesario o paracetamol apto.');if(c.support==='paracetamol')paracetamol();}
+ if(['nac-no-grave','cistitis-no-complicada','pielonefritis-estable'].includes(key)){if(!['none','paracetamol'].includes(c.support))hold('paracetamol','Decidir tratamiento sintomático: no necesario o paracetamol apto.');if(c.support==='paracetamol')paracetamol();else if(c.support==='none')omit('symptomatic-treatment','Fármaco sintomático por dolor o fiebre','paracetamol');}
  warnings.push('Plan inicial y fases condicionadas; no administrar todas las alternativas ni confundir registro de revisión con prescripción/alta automática.');
- return {definition,lines,actions,missing:[...new Set(missing)],warnings,sources:[...new Set([...definition.sources,...actions.map(action=>action.source),...lines.flatMap(l=>l.sources)])],revision:evidence.revision,runtimeAllowed:false as const,context:{...c}};
+ return {definition,lines,actions,blocks,missing:[...new Set(missing)],warnings,sources:[...new Set([...definition.sources,...actions.map(action=>action.source),...lines.flatMap(l=>l.sources)])],revision:evidence.revision,runtimeAllowed:false as const,context:{...c}};
 }

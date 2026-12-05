@@ -1,5 +1,7 @@
 # P1 · planes de episodio para simulación
 
+Registro de la primera entrega. La [segunda entrega de revisión y transferencia](ADULT_PLAN_ACTION_REVIEW_P1_20261205.md) recoge el receptor y las comprobaciones posteriores.
+
 Base de contenido `c7577d15649c3c09f5776e3004986c5b15d7b6c3`, árbol `33146192d2d62031bade5989fb17c4857db1b5c4`. El registro de aceptación `1d89b7ac3a5d6637c53f5bd9d97785e32b3b450f` autoriza el contenido candidato para evaluación local. La primera entrega aplica [las cuatro decisiones aprobadas](ADULT_PLAN_APPROVED_GUARDS_20261205.md).
 
 El adaptador utiliza la extracción estructurada de nota existente y conserva literal y procedencia. La proyección del plan reconoce escalas y tiempos explícitos de ICTUS-01, junto con medidas de PA, SpO₂, glucemia y otros datos de episodio. Una discordancia impide la revisión ordinaria y deja accesibles cuidados urgentes. El cambio de episodio descarta la revisión previa. Solo se usan datos sintéticos.

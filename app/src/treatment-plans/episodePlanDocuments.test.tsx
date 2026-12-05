@@ -1,7 +1,6 @@
 import {afterEach,it,expect} from 'vitest';
 import {cleanup,fireEvent,render,screen} from '@testing-library/react';
 import {ClinicalNoteDraftProvider,useClinicalNoteDraft} from '../clinical-note/draft';
-import {useEpisodePlan} from './EpisodePlanConnection';
 import {episodePlanDocumentsCurrent,restoreLinkedDocumentBase} from './episodePlanDocuments';
 import FreeTextWorkspace from '../clinical-note/FreeTextWorkspace';
 afterEach(cleanup);
@@ -9,11 +8,11 @@ const raw='Paciente de 35 años, 70 kg\nAlergias: Sin alergias conocidas\nMedica
 const treatment='PLAN SINTÉTICO\nDosis: DOSE_SYNTHETIC_A\nFuentes: https://example.invalid/verified-source';
 function Probe({editor=false}:{editor?:boolean}){
  const{draft,setDraft,reset}=useClinicalNoteDraft();
- const p=useEpisodePlan('synthetic',{caseText:'',weight:'',allergy:''});
  return <>
  <button onClick={()=>setDraft(s=>({...s,workspaceText:raw,plan:'Plan previo',workspaceFinal:'Nota final previa',discharge:{...s.discharge,report:'Informe previo',treatment:'Tratamiento domiciliario previo',instructions:'Instrucciones previas'}}))}>Existing</button>
  <button onClick={()=>setDraft(s=>({...s,workspaceText:raw}))}>Raw only</button>
- <button onClick={()=>{p.setReview({snapshot:'snapshot',version:p.version});p.saveReview('SYNTHETIC',treatment);}}>Validate</button>
+ <button onClick={()=>setDraft(s=>({...s,adultPlanReview:{condition:'synthetic',title:'SYNTHETIC',text:treatment,
+   revision:s.adultPlanRevision,stale:false,reviewedActionIds:['treatment:synthetic'],medicationSafetyReviewed:true}}))}>Validate</button>
  <button onClick={()=>setDraft(s=>({...s,therapyWeight:'80'}))}>Weight</button>
  <button onClick={()=>setDraft(s=>({...s,therapyWeight:''}))}>Restore weight</button>
  <button onClick={()=>setDraft(s=>({...s,workspaceText:raw+'\nExploración: dato nuevo.'}))}>New case</button>

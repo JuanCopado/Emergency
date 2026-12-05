@@ -1,3 +1,5 @@
+05/12 · Segunda entrega P1 sobre 3be00f5. Revisión por acción de los 18 planes de adulto y transferencia a nota, alta profesional y PDF/DOCX con el receptor de Claude Code. Una revisión obsoleta bloquea la exportación. [Alcance y comprobaciones](qa/ADULT_PLAN_ACTION_REVIEW_P1_20261205.md). CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
 05/12 · Candidato P1 de planes integrales sobre c7577d15. Guardas PR211–214, acciones diagnósticas y de seguimiento de los 18 perfiles y lectura local de hechos de historia desde el plan. La revisión y el exportador de la nota mantienen su titular y circuito. Alcance y pendientes en clinical/qa/ADULT_PLAN_EPISODE_P1_20261205.md. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 05/12 · MED-PLAN-FREQUENT-20261205 v1: ampliación candidata de6 a18 planes conjuntos del adulto; doce proyecciones de módulos existentes con dosis atribuidas y una revisión del caso. [Alcance y diferencias](references/adult-frequent-plans-20261205.md). Aceptaciones anteriores conservadas; contenido nuevo PENDING_OWNER_ACCEPTANCE. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.

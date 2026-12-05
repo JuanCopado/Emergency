@@ -96,7 +96,9 @@ describe('source-bound complete initial acute proposals',()=>{
    for(const [name,value] of Object.entries(fields))fireEvent.change(screen.getByLabelText(name),{target:{value}});
    fireEvent.click(screen.getByRole('checkbox',{name:/He comprobado productos/}));
    fireEvent.click(screen.getByRole('checkbox',{name:/He revisado el caso completo/}));
-   const button=screen.getByRole('button',{name:'Validar plan completo'});expect(button).toBeEnabled();
+   const button=screen.getByRole('button',{name:'Validar plan completo'});expect(button).toBeDisabled();
+   for(const action of document.querySelectorAll('[data-review-action]'))fireEvent.click(action);
+   expect(button).toBeEnabled();
    expect(within(screen.getByRole('region',{name:'Plan conjunto con dosis'})).getByText('2 g por dosis')).toBeVisible();
    fireEvent.click(button);expect(screen.getByRole('status')).toHaveTextContent('Plan completo revisado en simulación');
    fireEvent.change(screen.getByLabelText('ClCr revisado (mL/min)'),{target:{value:'20'}});

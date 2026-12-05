@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import {ClinicalNoteDraftScope,useClinicalNoteDraft} from '../clinical-note/draft';
+import {ClinicalNoteDraftScope,useClinicalNoteDraft,useNoteDraftField} from '../clinical-note/draft';
 import {episodePlanFacts} from '../treatment-plans/episodePlanFacts';
 import EpisodeFactsPanel from '../treatment-plans/EpisodeFactsPanel';
 import { adultSources, adultSourceFor } from '../treatment-plans/adultPlanModel';
@@ -14,7 +14,7 @@ export default function AdultTreatmentPlans() {
 }
 
 function AdultTreatmentPlanEpisode(){
-  const {draft}=useClinicalNoteDraft();
+  const {draft,setDraft}=useClinicalNoteDraft();
   const {workspaceText,integration,age,ageUnit,therapyWeight,allergies,meds,vitalSets}=draft;
   const episode=useMemo(()=>episodePlanFacts({workspaceText,integration,age,ageUnit,therapyWeight,allergies,meds,vitalSets}),
     [workspaceText,integration,age,ageUnit,therapyWeight,allergies,meds,vitalSets]);
@@ -24,7 +24,13 @@ function AdultTreatmentPlanEpisode(){
     setBoundEpisode(episode);
     setEpisodeVersion(version=>version+1);
   }
-  const [condition,setCondition]=useState('');
+  const [condition,writeCondition]=useNoteDraftField('adultPlanCondition');
+  const setCondition=(next:string)=>{
+    const current=draft.adultPlanReview;
+    if(current&&!current.stale&&current.condition!==next){
+      setDraft(prev=>prev.adultPlanReview===current?{...prev,adultPlanCondition:next,adultPlanReview:{...current,stale:true}}:prev);
+    }else writeCondition(next);
+  };
   const [caseText,setCaseText]=useState('');
   const source=adultSourceFor(condition);
   if(frequentCatalog.some(item=>item.key===condition))return <CompleteFrequentPlan key={condition+episodeVersion} episode={episode} condition={condition} catalog={catalog} caseText={caseText} onCaseChange={setCaseText} onConditionChange={setCondition}/>;
