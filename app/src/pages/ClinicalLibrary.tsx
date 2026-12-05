@@ -1,3 +1,4 @@
+import readerControls from '../clinical-guides/readerControls.json';
 import {infectionTerms} from '../clinical-guides/Empiric';
 import {guideReview,imageGuideTitle} from '../clinical-guides/guideReview';
 import {levelLabel} from '../clinical-guides/levelLabel';
@@ -30,6 +31,7 @@ export default function ClinicalLibrary() {
   const searchRef = useRef<HTMLInputElement>(null);
 
   const lang=i18n.resolvedLanguage??'en';
+  const labels=readerControls[lang as keyof typeof readerControls] ?? readerControls.en;
   const fr=lang==='fr';
   const idx=['es','pt'].indexOf(lang);
   const name = useCallback((g:CanonicalGuide)=>imageGuideTitle(g.id,lang)??guideReview(g.id,lang)?.title??(fr?frenchTitles[g.id as keyof typeof frenchTitles]:titles[g.id as keyof typeof titles]?.[idx]??g.title), [fr, idx, lang]);
@@ -98,13 +100,13 @@ export default function ClinicalLibrary() {
   return (
     <div className="space-y-4">
       <div className="no-print flex flex-wrap items-center justify-between gap-3">
-        <Link to="/clinical" className="btn-ghost">← {fr?'Pathologies':lang==="pt"?"Patologias":"Patologías"}</Link>
+        <Link to="/clinical" className="btn-ghost">← {t('nav.clinical')}</Link>
         <div className="flex flex-wrap gap-2">
           {guide.id === 'arrhythmias-cardiac-arrest' && <ResuscitationShortcut />}
-          <Link to={`/guides/${guide.id}`} className="btn-primary">{fr?'Guide':guide.format === 'algorithm' ? 'Algoritmo' : lang==='pt'?'Guia':'Guía'}</Link>
-          <button type="button" className="btn-ghost" onClick={openFullscreen}>{fr?'Plein écran':lang==="pt"?"Ecrã inteiro":"Pantalla completa"}</button>
-          <button type="button" className="btn-ghost" onClick={() => window.print()}>{fr?'Imprimer / PDF':'PDF / imprimir'}</button>
-          <a href="#related-procedures" className="btn-ghost">{fr?'Procédures associées':lang==="pt"?"Procedimentos relacionados":"Procedimientos relacionados"}</a>
+          <Link to={`/guides/${guide.id}`} className="btn-primary">{guide.format === 'algorithm' ? labels.algorithm : labels.guide}</Link>
+          <button type="button" className="btn-ghost" onClick={openFullscreen}>{labels.fullscreen}</button>
+          <button type="button" className="btn-ghost" onClick={() => window.print()}>{labels.print}</button>
+          <a href="#related-procedures" className="btn-ghost">{labels.related}</a>
         </div>
       </div>
 
@@ -112,7 +114,7 @@ export default function ClinicalLibrary() {
         <header className="border-b border-border pb-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="section-title">Emergency · {fr?'module clinique':'módulo clínico'}</p>
+              <p className="section-title">Emergency · {labels.module}</p>
               <h1 className="mt-1 text-3xl font-black tracking-tight">{name(guide)}</h1>
               <p className="mt-2 text-sm text-muted">{topics(guide)}</p>
             </div>
@@ -120,6 +122,7 @@ export default function ClinicalLibrary() {
           </div>
         </header>
 
+        <p className="hidden text-sm font-bold print:block" data-testid="printed-clinical-status">{t('draft.short')}</p>
         <GuideReader key={"reader-"+guide.id} guide={guide} lang={lang}/>
         <CountryReferences key={guide.id} moduleId={guide.id} />
         {guide.id === 'arrhythmias-cardiac-arrest' ? <ResuscitationCircuits base="/clinical" /> : null}
@@ -127,8 +130,8 @@ export default function ClinicalLibrary() {
         <IvAntihypertensiveReference moduleId={guide.id} />
 
         <section id="related-procedures" className="mt-7 border-t border-border pt-5">
-          <h2 className="text-xl font-bold">{fr?'Procédures associées':lang==="pt"?"Procedimentos relacionados":"Procedimientos relacionados"}</h2>
-          <p className="mt-1 text-sm text-muted">{fr?'Consulter la fiche complète avant de réaliser la procédure.':lang==='pt'?'Consultar a ficha completa antes de realizar o procedimento.':'Consultar la ficha completa antes de realizar el procedimiento.'}</p>
+          <h2 className="text-xl font-bold">{labels.related}</h2>
+          <p className="mt-1 text-sm text-muted">{labels.procedurePrompt}</p>
           {related.length ? (
             <div className="mt-4 grid gap-3 md:grid-cols-2">
               {related.map((proc) => (
@@ -143,11 +146,11 @@ export default function ClinicalLibrary() {
                 </Link>
               ))}
             </div>
-          ) : <p className="mt-3 text-sm text-muted">{fr?'Aucune procédure associée.':lang==='pt'?'Sem procedimentos associados.':'Sin procedimientos asociados.'}</p>}
+          ) : <p className="mt-3 text-sm text-muted">{labels.noProcedures}</p>}
         </section>
 
         <footer className="mt-6 border-t border-border pt-3 text-xs text-muted">
-          {fr?'L’exportation nécessite une validation clinique locale.':lang==='pt'?'A exportação requer revisão clínica local.':'La exportación requiere revisión clínica local.'}
+          {labels.review}
         </footer>
       </div>
     </div>

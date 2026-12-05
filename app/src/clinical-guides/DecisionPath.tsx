@@ -26,7 +26,7 @@ export function DecisionPath({id,pt}:{id:string;pt:boolean}){
  const due=new Date(entry.checked+'T00:00:00Z').getTime()+entry.days*86400000;
  const overdue=Date.now()>=due;
  return <section className="clinical-flow" data-testid="decision-path" lang={pt?'pt':'es'}>
-  <p className="mb-3 text-sm font-semibold text-amber-900">{t('Resumen de simulación pendiente de revisión. Consultar el original para criterios completos, excepciones y dosis.','Resumo de simulação por rever. Consultar o original para critérios completos, exceções e doses.')}</p>
+  <p className="mb-3 text-sm font-semibold text-amber-900">{t('Resumen de simulación pendiente de revisión. Comprueba los criterios de aplicación y las dosis en las referencias de la indicación.','Resumo de simulação por rever. Confirme os critérios de aplicação e as doses nas referências da indicação.')}</p>
   <div className="flow-node start"><h3>01 · {t('Comprobar','Verificar')}</h3><ul className="quick-check">{points?.map((point,i)=><li key={i}>{point}</li>)}</ul></div>
   <div className="flow-arrow" aria-hidden="true">↓</div><h2 className="decision-question">02 · {q}</h2>
   <div className="flow-fork">{[yes,no].map((value,i)=><div className={'flow-node route-'+i} key={i}><h3>{i===0?t('Sí','Sim'):t('No','Não')} →</h3>

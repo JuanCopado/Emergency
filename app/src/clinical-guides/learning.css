@@ -1,0 +1,26 @@
+.guide-learning { margin-block: 1.25rem; color: inherit; }
+.guide-learning h2 { font-size: 1.25rem; font-weight: 700; }
+.guide-learning p { margin-block: .5rem; }
+.guide-learning .learning-language, .guide-learning .source-locator { font-size: .875rem; overflow-wrap: anywhere; }
+.learning-steps { padding-inline-start: 2.75rem; margin-block: .9rem; list-style: decimal; }
+.learning-steps > li { position: relative; padding: .55rem .75rem; border-inline-start: 2px solid #5e8292; }
+.learning-steps > li::marker { font-weight: 700; font-variant-numeric: tabular-nums; }
+.learning-sources { font-size: .9rem; border-block-start: 1px solid #9aaab0; padding-block: .5rem; }
+.learning-sources summary { cursor: pointer; font-weight: 650; }
+.learning-sources ul { padding-inline-start: 1.5rem; list-style: disc; }
+.learning-sources a { text-decoration: underline; text-underline-offset: .15em; }
+.learning-decision { margin-block: .75rem 1rem; }
+.learning-decision h3 { font-weight: 650; padding-block: .5rem; }
+.learning-branches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .65rem; align-items: start; }
+.learning-branches details { border: 1px solid #879ba3; border-radius: .45rem; padding: .55rem .8rem; }
+.learning-branches summary { cursor: pointer; font-weight: 650; }
+@media print {
+  .learning-steps > li, .learning-sources li { break-inside: avoid; }
+  .learning-sources::details-content, .learning-branches details::details-content { display: block; content-visibility: visible; }
+  .learning-sources summary { list-style: none; }
+}
+
+.learning-teaching { margin-block: 1rem; }
+.learning-teaching h3 { font-weight: 700; }
+.learning-teaching li { margin-block: .5rem; padding-inline-start: .75rem; border-inline-start: 2px solid #5e8292; break-inside: avoid; }
+.learning-teaching a { font-size: .875rem; text-decoration: underline; text-underline-offset: .15em; overflow-wrap: anywhere; }

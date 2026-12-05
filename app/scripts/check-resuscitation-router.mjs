@@ -16,13 +16,12 @@ try {
  for(const base of ['/guides','/clinical'])for(const id of targets){
   await page.goto(`http://127.0.0.1:${port}${base}/arrhythmias-cardiac-arrest`);
   const nav=page.getByRole('navigation',{name:'Circuitos de reanimación'});await nav.waitFor();assert.equal(await nav.getByRole('link').count(),4);
-  // Exercise the real user action: the canonical source is collapsed by default in Spanish.
-  const canonical=page.locator('.canonical-body');
-  const source=page.locator('details.guide-source').filter({has:canonical});
-  await source.locator('summary').click();
-  await canonical.waitFor({state:'visible'});
-  assert.equal(await source.getAttribute('open'),'');
-  const body=await canonical.innerText();assert.ok(body.includes('even if a pulse remains detectable'));assert.ok(body.includes('transition at birth'));
+  const safety=page.getByTestId('guide-safety-context');
+  await safety.waitFor();
+  const body=await safety.innerText();
+  assert.ok(body.includes('<60/min y mala perfusión persistente pese a soporte respiratorio adecuado'));
+  assert.ok(body.includes('aunque el pulso sea detectable'));
+  assert.ok(body.includes('transición al nacer requiere el circuito neonatal'));
   const guide=guides.find(x=>x.id===id);assert.ok(guide);
   const link=nav.locator(`a[href="${base}/${id}"]`);
   const pill=link.locator('.evidence-status-pill');await pill.waitFor({state:'visible'});

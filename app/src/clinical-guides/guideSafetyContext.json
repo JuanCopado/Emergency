@@ -1,0 +1,26 @@
+{
+  "arrhythmias-cardiac-arrest": {
+    "source": "RCUK 2025 · Paediatric Life Support",
+    "href": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+    "es": ["¿Hay indicación de RCP pediátrica aunque se palpe pulso?", "En un niño con frecuencia cardíaca <60/min y mala perfusión persistente pese a soporte respiratorio adecuado, comienza las compresiones aunque el pulso sea detectable. La transición al nacer requiere el circuito neonatal."],
+    "pt": ["Quando iniciar RCP pediátrica mesmo com pulso?", "Numa criança com frequência cardíaca <60/min e má perfusão persistente apesar de suporte respiratório adequado, inicia compressões mesmo com pulso palpável. Na transição ao nascer, segue o circuito neonatal."],
+    "fr": ["Quand commencer la réanimation pédiatrique malgré un pouls perceptible ?", "Chez l’enfant, commencer les compressions si la fréquence cardiaque est <60/min et si la perfusion reste mauvaise malgré une assistance respiratoire adéquate, même en présence d’un pouls. À la naissance, appliquer le parcours néonatal."],
+    "en": ["When can a child need chest compressions with a pulse?", "Start compressions if the child’s heart rate is <60/min and perfusion remains poor after adequate respiratory support, even with a detectable pulse. During transition at birth, use the newborn resuscitation pathway."]
+  },
+  "non-coronary-chest-pain": {
+    "source": "AHA/ACC 2021 · Evaluation and Diagnosis of Chest Pain",
+    "href": "https://professional.heart.org/en/science-news/2021-guideline-for-the-evaluation-and-diagnosis-of-chest-pain",
+    "es": ["¿Qué cambia la decisión sobre antitrombóticos?", "Valora la causa del dolor y el riesgo hemorrágico antes de elegir un antitrombótico. El síntoma por sí solo no justifica una orden común para todos los pacientes."],
+    "pt": ["O que condiciona a escolha de um antitrombótico?", "Avalia a causa da dor e o risco hemorrágico antes de escolher um antitrombótico. A dor torácica isolada não justifica uma prescrição comum para todos os doentes."],
+    "fr": ["Quels éléments guident le choix d’un antithrombotique ?", "Évaluer la cause de la douleur et le risque hémorragique avant de choisir un antithrombotique. Une douleur thoracique isolée ne justifie pas une prescription systématique."],
+    "en": ["What guides the decision on antithrombotics?", "Establish the likely cause of chest pain and assess bleeding risk before choosing an antithrombotic. Chest pain alone does not justify a standing order."]
+  },
+  "hypertensive-emergencies": {
+    "source": "AHA/ACC 2025 · High Blood Pressure, §6.2",
+    "href": "https://doi.org/10.1016/j.jacc.2025.05.007",
+    "es": ["¿Cuándo se aplican los dos objetivos de presión arterial?", "Confirma lesión aguda de órgano y valora el síndrome. En adultos sin embarazo, ictus ni otra indicación específica, limita el descenso de la presión sistólica a un máximo del 25 % en la primera hora. Solo si hay estabilidad clínica, busca una presión inferior a 160/100 mmHg durante las siguientes 2–6 horas. Reevalúa el estado neurológico y la perfusión. Disección aórtica, ictus, edema pulmonar, síndrome coronario agudo y preeclampsia o eclampsia requieren sus propios objetivos y tiempos."],
+    "pt": ["Quando se aplicam os dois objetivos de pressão arterial?", "Confirma lesão aguda de órgão e avalia a síndrome. Em adultos sem gravidez, AVC ou outra indicação específica, limita a descida da pressão sistólica a um máximo de 25 % na primeira hora. Só com estabilidade clínica procura uma pressão inferior a 160/100 mmHg nas 2–6 horas seguintes. Reavalia o estado neurológico e a perfusão. Dissecção aórtica, AVC, edema pulmonar, síndrome coronária aguda e pré-eclâmpsia ou eclâmpsia exigem objetivos e tempos próprios."],
+    "fr": ["Quand appliquer les deux objectifs tensionnels ?", "Confirmer l’atteinte aiguë d’un organe et évaluer le syndrome. Chez l’adulte hors grossesse, sans AVC ni autre indication spécifique, limiter la baisse de pression systolique à 25 % au maximum durant la première heure. Si l’état clinique reste stable, viser une pression inférieure à 160/100 mmHg dans les 2–6 heures suivantes. Réévaluer l’état neurologique et la perfusion. Dissection aortique, AVC, œdème pulmonaire, syndrome coronarien aigu et prééclampsie ou éclampsie imposent des objectifs et des délais spécifiques."],
+    "en": ["When do the two blood pressure targets apply?", "Confirm acute target-organ injury and identify the syndrome. In nonpregnant adults without stroke or another compelling indication, limit the fall in systolic pressure to 25% or less in the first hour. Only if clinically stable, target BP below 160/100 mm Hg during the following 2 to 6 hours. Reassess neurological status and perfusion. Aortic dissection, acute stroke, pulmonary edema, ACS and pre-eclampsia/eclampsia require syndrome-specific targets and timing."]
+  }
+}

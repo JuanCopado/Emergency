@@ -8,41 +8,39 @@ import { ReviewText } from './ReviewText';
 import { hasFlow, urgent } from './flowRegistry';
 import { UrgentFlow } from './UrgentFlow';
 import {SodiumReview} from './SodiumReview';
-import frenchAxes from './axes.fr.json';
-import axes from './axes.json';
 import {DecisionPath} from './DecisionPath';
+import decisionPaths from './decisionPaths.json';
 import type { CanonicalGuide } from './canonical';
 import { ClinicalFlow } from './ClinicalFlow';
 import { Sedation } from './StudyMap';
 
-function InlineSource({text}:{text:string}) {
-  return <>{text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g).map((part,i)=>{
-    if (part.startsWith('**') && part.endsWith('**')) return <strong key={i}>{part.slice(2,-2)}</strong>;
-    if (part.startsWith('`') && part.endsWith('`')) return <span key={i}>{part.slice(1,-1)}</span>;
-    const link=/^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
-    if (link) return link[2]?.startsWith('https://') ? <a key={i} className="underline" target="_blank" rel="noreferrer" href={link[2]}>{link[1]}</a> : <span key={i}>{link[1]}</span>;
-    return part;
-  })}</>;
+import { ShockEnergy } from './ShockEnergy';
+import { GuideLearningOverview } from './GuideLearningOverview';
+import { RapidSequenceIntubation } from './RapidSequenceIntubation';
+import { PediatricAirwayBrief } from './PediatricAirwayBrief';
+import { GuideSafetyContext } from './GuideSafetyContext';
+
+type ReaderProps = { guide: CanonicalGuide; lang: string; hideEnergy?: boolean };
+
+export function GuideReader(props: ReaderProps) {
+  const {guide, lang} = props;
+  if (guide.id === 'airway-rsi') return <RapidSequenceIntubation lang={lang}/>;
+  const fullDecision = import.meta.env.DEV && Object.hasOwn(decisionPaths, guide.id) && (lang === 'es' || lang === 'pt')
+    && !urgent(guide.id) && !hasFlow(guide.id, lang) && !['sedoanalgesia', 'empiric-antibiotics'].includes(guide.id);
+  return <>
+    <GuideLearningOverview guide={guide} lang={lang} showDecision={!fullDecision}/>
+    {guide.id === 'pediatric-airway-rsi' && <PediatricAirwayBrief lang={lang}/>}
+    <GuideSafetyContext id={guide.id} language={lang}/>
+    <GuideDetails {...props} fullDecision={fullDecision}/>
+  </>;
 }
-import {ShockEnergy} from './ShockEnergy';
-export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;lang:string;hideEnergy?:boolean}) {
+
+function GuideDetails({guide,lang,hideEnergy=false,fullDecision}:ReaderProps & {fullDecision: boolean}) {
   const priorities=guide.id==='anticoagulation-reversal'?<ReversalPriority lang={lang}/>:<PediatricPriorities id={guide.id} lang={lang}/>;
   const energy=!hideEnergy&&<ShockEnergy id={guide.id} lang={lang}/>;
   const reviewCopy=guideReview(guide.id,lang);
   const local=lang==='es'||lang==='pt';
   const pt=lang==='pt';
-  const steps=axes[guide.id as keyof typeof axes]?.[pt?1:0];
-  const originalEs=['toxicology','pediatric-outpatient-medications','anticoagulation-reversal','emergency-procedures','clinical-scores-calculators'].includes(guide.id);
-  const original=<section className="canonical-body mt-4 space-y-3 break-words text-sm leading-relaxed" dir="ltr">
-    {[guide.sharedPreamble,guide.sectionBody].map((part,j)=><div key={j} className="space-y-3" lang={j===1&&originalEs?'es':'en'}>
-      {part.split(/\n(?=#+ |[-] |\n)/).map((block,i)=>{
-        const clean=block.trim().replace(/^#{1,4} |^- /,'');
-        if(!clean) return null;
-        return block.trim().startsWith('#')?<h3 className="text-lg font-bold" key={i}><InlineSource text={clean}/></h3>:
-          <p key={i} className="border-s-2 border-sky-200 ps-3"><InlineSource text={clean}/></p>;
-      })}
-    </div>)}
-  </section>;
   const languageIndex=lang==='es'?0:lang==='pt'?1:lang==='fr'?2:-1;
   const family=commonReview[guide.sharedPreamble.split('\n')[0]?.slice(2) as keyof typeof commonReview];
   const precautions=languageIndex>=0&&family?.length>1&&<details className="my-3 rounded-xl border border-border p-3" data-testid="common-precautions">
@@ -52,10 +50,7 @@ export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;
   const sodium=import.meta.env.DEV && guide.id==='sodium-emergencies';
   if(reviewCopy && !local && lang!=='fr') return <ReviewText id={guide.id} lang={lang}/>;
   if(lang==='fr') return <>{energy}{priorities}
-    {sodium ? <SodiumReview lang="fr"/> : <section className="clinical-flow" lang="fr">
-      <h2>Repères pour la simulation</h2>
-      <ol className="guide-path">{frenchAxes[guide.id as keyof typeof frenchAxes]?.map((label,i)=>
-        <li key={label}><span>0{i+1}</span><strong>{label}</strong></li>)}</ol>
+    {sodium && <SodiumReview lang="fr"/>}
       {guide.id==='adult-cardiac-arrest' && <div className="flow-fork">
         <div className="flow-node">
           <h3>Asystolie ou activité électrique sans pouls</h3>
@@ -73,28 +68,18 @@ export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;
         <p>ERC/RCUK 2025 · Premier choc · <strong>4 J/kg</strong>. Respecter la limite adulte du défibrillateur. Vérifier le protocole pédiatrique local pour les chocs ultérieurs.</p>
         <a className="underline" href="https://www.resus.org.uk/sites/default/files/2026-02/RCUK%20Paediatric%20emergency%20algorithms%20and%20resources%20Feb%2026%20V6.pdf#page=6">Réanimation pédiatrique · RCUK, page 6 (anglais)</a>
       </div>}
-    </section>}
-    {reviewCopy?<ReviewText id={guide.id} lang={lang}/>:<>
-    {precautions}
-    <aside className="my-4 rounded-xl border p-4" lang="fr">La traduction intégrale est en cours de vérification. Document de simulation, sans validation clinique.</aside>
-    <details className="guide-source no-print"><summary>Consulter la source originale ({originalEs?'espagnol et anglais':'anglais'})</summary>{original}</details></>}
+    {reviewCopy?<ReviewText id={guide.id} lang={lang}/>:precautions}
   </>;
-  if(!local) return original;
+  if(!local) return null;
   if(guide.id==='empiric-antibiotics')return <>
     <Empiric pt={pt} id={guide.id}/><EvidenceScope id={guide.id} pt={pt}/><EmpiricReview pt={pt}/>
-    <details className="no-print guide-source"><summary>{pt?'Fonte original em inglês para auditoria':'Fuente original en inglés para auditoría'}</summary>{original}</details>
   </>;
 
   const dedicated=hasFlow(guide.id,lang)||guide.id==='sedoanalgesia';
   return <>
     {energy}{priorities}
     <Empiric key={guide.id} id={guide.id} pt={pt}/>
-    {urgent(guide.id)?<UrgentFlow id={guide.id} lang={lang}/>:guide.id==='sedoanalgesia'?<Sedation lang={lang}/>:dedicated?<ClinicalFlow id={guide.id} lang={lang}/>:import.meta.env.DEV?<DecisionPath id={guide.id} pt={pt}/>:
-      <section className="clinical-flow" data-testid="guide-overview">
-        <h2>{pt?'Questões para a revisão':'Claves para la revisión'}</h2>
-        <ol className="guide-path">{steps?.map((s,i)=><li key={s}><span>0{i+1}</span><strong>{s}</strong></li>)}</ol>
-        <p className="mt-3 text-sm text-slate-700">{pt?'Esquema de estudo. Consulte o texto integral para decisões, doses e alertas.':'Esquema de estudio. Consulta el texto íntegro para decisiones, dosis y alertas.'}</p>
-      </section>}
+    {urgent(guide.id)?<UrgentFlow id={guide.id} lang={lang}/>:guide.id==='sedoanalgesia'?<Sedation lang={lang}/>:dedicated?<ClinicalFlow id={guide.id} lang={lang}/>:fullDecision?<DecisionPath id={guide.id} pt={pt}/>:null}
     {precautions}
     {guide.id==='status-epilepticus' && <aside className="my-3 rounded-lg border-2 border-amber-600 p-3" data-testid="phenytoin-review">
       <strong>{pt?'Fenitoína IV em adultos · divergência de dose de carga':'Fenitoína IV en adultos · discrepancia en la dosis de carga'}</strong>
@@ -108,10 +93,7 @@ export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;
     </aside>}
     <EvidenceScope id={guide.id} pt={pt}/>
     {sodium && <SodiumReview lang={pt?'pt':'es'}/>}
-    {reviewCopy?<ReviewText id={guide.id} lang={lang}/>:<details key={guide.id} className="guide-source my-4 rounded-xl border border-slate-300 p-4">
-      <summary className="cursor-pointer font-semibold text-sky-900">{pt?'Abrir texto integral e avisos · incluir na impressão':'Abrir texto íntegro y advertencias · incluir en la impresión'} · {originalEs?'ES / EN':'EN'}</summary>
-      {original}
-    </details>}
+    {reviewCopy && <ReviewText id={guide.id} lang={lang}/>}
   </>;
 }
 

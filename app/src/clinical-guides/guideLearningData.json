@@ -1,0 +1,3023 @@
+{
+  "clinical-image-interpretation": {
+    "source": {
+      "label": "ACR · communication of diagnostic imaging findings",
+      "href": "https://gravitas.acr.org/PPTS/GetDocumentView?docId=74"
+    },
+    "es": [
+      "Una imagen responde a una pregunta clínica concreta.",
+      "Identifica modalidad, región y calidad antes de describir los hallazgos.",
+      "Si los síntomas y la imagen discrepan, conserva la incertidumbre y solicita el estudio completo.",
+      "Si una imagen parece tranquilizadora pero persiste una señal clínica de alarma, reevalúa al paciente y solicita la prueba confirmatoria apropiada."
+    ],
+    "pt": [
+      "Uma imagem responde a uma pergunta clínica concreta.",
+      "Identifique a modalidade, a região e a qualidade antes de descrever os achados.",
+      "Se a clínica e a imagem divergirem, registe a incerteza e peça o exame completo.",
+      "Quando a imagem parece tranquilizadora mas persiste um sinal clínico de alarme, reavalie o doente e peça o exame confirmatório adequado."
+    ],
+    "en": [
+      "An image answers a specific clinical question.",
+      "Identify the modality, region and technical limitations before describing findings.",
+      "Resolve disagreement with the examination by obtaining the complete study and expert review.",
+      "When an image looks reassuring but a clinical red flag persists, reassess the patient and obtain the appropriate confirmatory study."
+    ]
+  },
+  "musculoskeletal-xray": {
+    "source": {
+      "label": "NICE NG38 · fracture assessment",
+      "href": "https://www.nice.org.uk/guidance/ng38/chapter/recommendations"
+    },
+    "es": [
+      "Una proyección normal puede ocultar una fractura de escafoides.",
+      "Localiza el dolor y comprueba que las proyecciones muestran esa zona.",
+      "Mantén la sospecha y organiza imagen adicional si la exploración sigue siendo sugestiva."
+    ],
+    "pt": [
+      "Uma projeção normal pode ocultar uma fratura do escafoide.",
+      "Localize a dor e confirme que as incidências mostram essa zona.",
+      "Mantenha a suspeita e organize outro exame se a avaliação clínica continuar sugestiva."
+    ],
+    "en": [
+      "A normal projection can miss a scaphoid fracture.",
+      "Match focal tenderness to the supplied views.",
+      "Persistent clinical suspicion warrants protection and further assessment."
+    ]
+  },
+  "chest-xray": {
+    "source": {
+      "label": "ACR–SPR–STR · chest radiography",
+      "href": "https://gravitas.acr.org/PPTS/DownloadPreviewDocument?DocId=129&ReleaseId=2"
+    },
+    "es": [
+      "Rotación, inspiración y proyección pueden alterar el aspecto del mediastino y de los pulmones.",
+      "Comprueba esas condiciones y sigue cada dispositivo hasta su extremo.",
+      "Contrasta aire pleural, consolidación o derrame con la situación respiratoria."
+    ],
+    "pt": [
+      "A rotação, a inspiração e a projeção podem alterar o aspeto do mediastino e dos pulmões.",
+      "Verifique essas condições e siga cada dispositivo até à extremidade.",
+      "Confronte ar pleural, condensação ou derrame com o estado respiratório."
+    ],
+    "en": [
+      "Rotation, inspiration and projection affect the appearance of the mediastinum and lungs.",
+      "Check technique and trace each visible device to its tip.",
+      "Interpret pleural air, opacity or fluid alongside respiratory status."
+    ]
+  },
+  "pocus-image": {
+    "source": {
+      "label": "ACEP Sonoguide · lung ultrasound",
+      "href": "https://www.acep.org/sonoguide/basic/lung"
+    },
+    "es": [
+      "El movimiento pleural solo puede valorarse en una secuencia dinámica.",
+      "Identifica la ventana y la orientación de la sonda.",
+      "Si falta el movimiento o la cobertura necesarios para la pregunta, consigna un estudio no concluyente."
+    ],
+    "pt": [
+      "O movimento pleural exige uma sequência dinâmica.",
+      "Identifique a janela e a orientação da sonda.",
+      "Se faltar o movimento ou a cobertura necessários, registe o exame como inconclusivo."
+    ],
+    "en": [
+      "Pleural movement requires a dynamic view.",
+      "Identify the probe orientation and window.",
+      "If acquisition cannot answer the question, record an indeterminate examination."
+    ],
+    "additionalReferences": [
+      {
+        "label": "ACEP · point-of-care ultrasound guidelines",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/37596025/"
+      }
+    ]
+  },
+  "ecg-image": {
+    "source": {
+      "label": "SBC · electrocardiographic reports",
+      "href": "https://www.scielo.br/j/abc/a/4QcQvX3T6kZBjNQLzrt5cXj/"
+    },
+    "es": [
+      "La velocidad, la ganancia y las derivaciones condicionan la lectura del trazado.",
+      "Verifica esas marcas antes de medir intervalos o atribuir cambios de ST.",
+      "Ante un hallazgo urgente o una foto cortada, recupera el ECG original."
+    ],
+    "pt": [
+      "A velocidade, o ganho e as derivações condicionam a leitura do traçado.",
+      "Confirme esses elementos antes de medir intervalos ou interpretar o ST.",
+      "Perante um achado urgente ou uma fotografia incompleta, obtenha o ECG original."
+    ],
+    "en": [
+      "Paper speed, gain and lead labels determine how to read the tracing.",
+      "Verify calibration before measuring intervals or interpreting ST changes.",
+      "Retrieve the original ECG for urgent or incomplete findings."
+    ]
+  },
+  "blood-gas-image": {
+    "source": {
+      "label": "AARC · blood gas analysis and hemoximetry",
+      "href": "https://doi.org/10.4187/respcare.02786"
+    },
+    "es": [
+      "El tipo de muestra cambia el significado de la presión de oxígeno.",
+      "Confirma origen arterial o venoso, hora y oxígeno administrado.",
+      "Interpreta pH, CO₂ y bicarbonato juntos y coteja los valores con el analizador."
+    ],
+    "pt": [
+      "O tipo de amostra altera o significado da pressão de oxigénio.",
+      "Confirme a origem arterial ou venosa, a hora e o oxigénio administrado.",
+      "Interprete pH, CO₂ e bicarbonato em conjunto e confira os valores no analisador."
+    ],
+    "en": [
+      "Oxygen tension depends on specimen type.",
+      "Confirm arterial or venous origin, sampling time and oxygen support.",
+      "Read pH, CO₂ and bicarbonate together and verify the analyzer report."
+    ]
+  },
+  "skin-wound-image": {
+    "source": {
+      "label": "Australasian College of Dermatologists · teledermatology",
+      "href": "https://doi.org/10.1111/ajd.14599"
+    },
+    "es": [
+      "Una fotografía muestra la superficie y no permite palpar ni valorar la perfusión profunda.",
+      "Describe distribución, bordes, color y evolución.",
+      "El dolor desproporcionado o la progresión rápida requieren exploración presencial urgente."
+    ],
+    "pt": [
+      "Uma fotografia mostra a superfície e não permite palpação nem avaliação da perfusão profunda.",
+      "Descreva a distribuição, os bordos, a cor e a evolução.",
+      "Dor desproporcionada ou progressão rápida exigem avaliação presencial urgente."
+    ],
+    "en": [
+      "A photograph shows the surface but cannot establish deep perfusion or tenderness.",
+      "Describe distribution, margins, colour and evolution.",
+      "Disproportionate pain or rapid progression requires urgent bedside assessment."
+    ],
+    "additionalReferences": [
+      {
+        "label": "IDSA · soft tissue infection and necrotizing infection",
+        "href": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+      }
+    ]
+  },
+  "ct-mri-screenshot": {
+    "source": {
+      "label": "ACS · traumatic brain injury imaging",
+      "href": "https://www.facs.org/media/vgfgjpfk/best-practices-guidelines-traumatic-brain-injury.pdf"
+    },
+    "es": [
+      "Una captura aislada omite otros cortes, ventanas y secuencias.",
+      "Identifica región, plano y limitaciones del material visible.",
+      "Solicita la serie completa y comunica los signos de compresión o desplazamiento que se aprecien."
+    ],
+    "pt": [
+      "Uma captura isolada omite outros cortes, janelas e sequências.",
+      "Identifique a região, o plano e as limitações do material visível.",
+      "Peça a série completa e comunique sinais visíveis de compressão ou desvio."
+    ],
+    "en": [
+      "A screenshot omits other slices, windows and sequences.",
+      "Identify the region, plane and limits of what is shown.",
+      "Obtain the complete study and communicate visible signs of mass effect."
+    ]
+  },
+  "ophthalmology-image": {
+    "source": {
+      "label": "College of Optometrists · urgency of referrals",
+      "href": "https://www.college-optometrists.org/clinical-guidance/guidance/guidance-annexes/annex-4-urgency-of-referrals-table"
+    },
+    "es": [
+      "Una imagen del ojo no mide la función visual.",
+      "Anota agudeza visual, pupilas, lado y técnica de adquisición.",
+      "La pérdida visual súbita exige valoración urgente aun con una fotografía poco llamativa."
+    ],
+    "pt": [
+      "Uma imagem ocular não mede a função visual.",
+      "Registe a acuidade visual, as pupilas, o lado e a técnica de aquisição.",
+      "A perda visual súbita exige avaliação urgente mesmo com uma fotografia pouco sugestiva."
+    ],
+    "en": [
+      "An ocular photograph does not measure visual function.",
+      "Record visual acuity, pupils, side and acquisition technique.",
+      "Sudden loss of vision warrants urgent assessment even if the photograph looks unremarkable."
+    ]
+  },
+  "other-clinical-image": {
+    "source": {
+      "label": "IMDRF · good machine learning practice, scope and limitations",
+      "href": "https://www.imdrf.org/sites/default/files/2025-02/IMDRF_AIML%20WG_GMLP_N88%20Final.pdf"
+    },
+    "es": [
+      "Sin conocer el método de adquisición, un patrón visual puede tener significados distintos.",
+      "Pide modalidad, región y pregunta clínica.",
+      "Separa lo observado de lo inferido y señala qué información permitiría confirmarlo."
+    ],
+    "pt": [
+      "Sem conhecer o método de aquisição, um padrão visual pode ter significados distintos.",
+      "Peça a modalidade, a região e a pergunta clínica.",
+      "Distinga a observação da inferência e indique como a confirmar."
+    ],
+    "en": [
+      "An unidentified acquisition method makes visual patterns ambiguous.",
+      "Ask for the modality, region and clinical question.",
+      "Separate direct observations from hypotheses and identify the missing confirmation."
+    ]
+  },
+  "acute-ischemic-stroke": {
+    "source": {
+      "label": "AHA/ASA · early management of acute ischemic stroke",
+      "href": "https://professional.heart.org/en/science-news/2026-guideline-for-the-early-management-of-patients-with-acute-ischemic-stroke"
+    },
+    "es": [
+      "La hora de última normalidad y el carácter incapacitante del déficit orientan la valoración de reperfusión.",
+      "Registra ambos, mide la glucemia y activa la imagen cerebral urgente.",
+      "Valora por separado la oclusión de gran vaso y la elegibilidad para cada modalidad de reperfusión.",
+      "Una NIHSS baja puede acompañar un déficit incapacitante, por ejemplo una afasia. Describe el impacto funcional individual."
+    ],
+    "pt": [
+      "A última hora sem défice e o impacto funcional orientam a avaliação para reperfusão.",
+      "Registe ambos, meça a glicemia e ative a imagiologia cerebral urgente.",
+      "Avalie separadamente a oclusão de grande vaso e a elegibilidade para cada modalidade de reperfusão.",
+      "Uma NIHSS baixa pode acompanhar um défice incapacitante, como afasia. Documente o impacto funcional individual."
+    ],
+    "en": [
+      "Last-known-well time and disabling symptoms guide reperfusion assessment.",
+      "Record both, check glucose and activate urgent brain imaging.",
+      "Assess large-vessel occlusion and eligibility for each reperfusion pathway separately.",
+      "A low NIHSS can accompany a disabling deficit such as aphasia. Document the individual functional impact."
+    ],
+    "focusedDecision": {
+      "es": {
+        "question": "¿La imagen cerebral muestra hemorragia intracraneal?",
+        "yes": "Activa la vía de hemorragia y consulta al equipo de ictus. La trombólisis para ictus isquémico no procede ante hemorragia intracraneal.",
+        "no": "Si persiste sospecha de isquemia, establece última normalidad, déficit incapacitante e imagen vascular para valorar reperfusión y diagnósticos alternativos."
+      },
+      "pt": {
+        "question": "A imagem cerebral mostra hemorragia intracraniana?",
+        "yes": "Ative a via de hemorragia e consulte a equipa de AVC. A trombólise para AVC isquémico não está indicada perante hemorragia intracraniana.",
+        "no": "Se persistir suspeita de isquemia, determine a última hora sem défice, o défice incapacitante e a imagem vascular para avaliar reperfusão e diagnósticos alternativos."
+      },
+      "en": {
+        "question": "Does brain imaging show intracranial hemorrhage?",
+        "yes": "Activate the hemorrhage pathway and stroke team. Ischemic-stroke thrombolysis is inappropriate in intracranial hemorrhage.",
+        "no": "If ischemia remains suspected, assess last-known-well time, disabling deficit and vascular imaging for reperfusion and alternative diagnoses."
+      }
+    }
+  },
+  "spontaneous-intracerebral-hemorrhage": {
+    "source": {
+      "label": "ESO/EANS · spontaneous intracerebral haemorrhage",
+      "href": "https://eso-stroke.org/wp-content/uploads/2025-ESO-ICH-guideline-ESOC.pdf"
+    },
+    "es": [
+      "El deterioro neurológico puede indicar expansión del hematoma o hidrocefalia.",
+      "Compara exploración e imagen con la situación inicial.",
+      "Revisa exposición a anticoagulantes y coordina valoración neurocrítica ante un cambio."
+    ],
+    "pt": [
+      "O agravamento neurológico pode indicar expansão do hematoma ou hidrocefalia.",
+      "Compare o exame clínico e a imagem com a situação inicial.",
+      "Reveja os anticoagulantes e articule a avaliação neurocrítica perante uma alteração."
+    ],
+    "en": [
+      "Neurological decline can signal hematoma expansion or hydrocephalus.",
+      "Compare examination and imaging with baseline.",
+      "Review anticoagulant exposure and obtain urgent neurocritical assessment after deterioration."
+    ]
+  },
+  "acute-coronary-syndrome": {
+    "source": {
+      "label": "ESC · acute coronary syndromes",
+      "href": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/acute-coronary-syndromes/"
+    },
+    "es": [
+      "Un ECG inicial puede preceder a los cambios de una isquemia en evolución.",
+      "Relaciona dolor, ECG seriados y troponinas con la hora de inicio.",
+      "Ante signos de oclusión o inestabilidad, activa la vía urgente sin esperar una nueva troponina."
+    ],
+    "pt": [
+      "Um ECG inicial pode preceder as alterações de uma isquemia em evolução.",
+      "Relacione a dor, os ECG seriados e as troponinas com a hora de início.",
+      "Perante sinais de oclusão ou instabilidade, ative a via urgente sem esperar nova troponina."
+    ],
+    "en": [
+      "An initial ECG can precede evolving ischemic changes.",
+      "Relate symptoms, serial ECGs and troponin to onset.",
+      "When occlusion or instability is evident, activate the emergency pathway without waiting for another troponin."
+    ]
+  },
+  "pulmonary-embolism": {
+    "source": {
+      "label": "AHA/ACC · acute pulmonary embolism",
+      "href": "https://doi.org/10.1016/j.jacc.2025.11.005"
+    },
+    "es": [
+      "La estabilidad hemodinámica determina cuánto tiempo hay para confirmar una embolia pulmonar.",
+      "En el paciente estable, estima la probabilidad antes de elegir dímero D o imagen.",
+      "Con choque, moviliza al equipo y adapta la investigación a la tolerancia al traslado.",
+      "Con probabilidad clínica alta, un dímero D aislado no es una estrategia de exclusión. Selecciona la vía de imagen adecuada."
+    ],
+    "pt": [
+      "A estabilidade hemodinâmica determina o tempo disponível para confirmar uma embolia pulmonar.",
+      "No doente estável, estime a probabilidade antes de escolher D-dímeros ou imagiologia.",
+      "Em choque, mobilize a equipa e adapte a investigação à tolerância ao transporte.",
+      "Com probabilidade clínica elevada, os D-dímeros isolados não permitem excluir embolia. Selecione a via de imagiologia adequada."
+    ],
+    "en": [
+      "Hemodynamic stability determines how much time is available to confirm pulmonary embolism.",
+      "In stable patients establish probability before selecting D-dimer or imaging.",
+      "In shock, mobilize expertise and assess transfer safety.",
+      "At high clinical probability, D-dimer alone is not a rule-out strategy. Use the appropriate imaging pathway."
+    ]
+  },
+  "sepsis-shock": {
+    "source": {
+      "label": "Surviving Sepsis Campaign · adults",
+      "href": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    },
+    "es": [
+      "La presión arterial aislada describe de forma incompleta la perfusión.",
+      "Relaciona estado mental, relleno capilar, diuresis y lactato con su tendencia.",
+      "Busca el foco y reevalúa perfusión y congestión después de cada intervención.",
+      "Si persiste hipoperfusión o aparece congestión tras administrar líquido, revisa la respuesta y el mecanismo antes de repetirlo."
+    ],
+    "pt": [
+      "A pressão arterial isolada descreve a perfusão de forma incompleta.",
+      "Relacione o estado mental, o preenchimento capilar, a diurese e o lactato com a sua evolução.",
+      "Procure o foco e reavalie a perfusão e a congestão após cada intervenção.",
+      "Se a hipoperfusão persistir ou surgir congestão após fluidos, reveja a resposta e o mecanismo antes de repetir o aporte."
+    ],
+    "en": [
+      "Arterial pressure alone incompletely describes tissue perfusion.",
+      "Track mentation, capillary refill, urine output and lactate together.",
+      "Identify the source and reassess both perfusion and congestion after intervention.",
+      "If hypoperfusion persists or congestion appears after fluid, reassess response and mechanism before giving more."
+    ]
+  },
+  "airway-rsi": {
+    "source": {
+      "label": "Difficult Airway Society · adult tracheal intubation",
+      "href": "https://das.uk.com/new-das-2025-intubation-guidelines/"
+    },
+    "es": [
+      "La reserva de oxígeno y la tolerancia hemodinámica cambian el riesgo de la inducción.",
+      "Anticipa la dificultad para intubar y para oxigenar.",
+      "Acuerda un plan de rescate antes de empezar y confirma el tubo mediante capnografía con onda."
+    ],
+    "pt": [
+      "A reserva de oxigénio e a tolerância hemodinâmica alteram o risco da indução.",
+      "Antecipe a dificuldade em intubar e em oxigenar.",
+      "Combine um plano de resgate antes de começar e confirme o tubo por capnografia com curva."
+    ],
+    "en": [
+      "Oxygen reserve and hemodynamic tolerance affect induction risk.",
+      "Anticipate difficulty with both intubation and oxygenation.",
+      "Agree a rescue plan before induction and confirm placement with waveform capnography."
+    ]
+  },
+  "pediatric-airway-rsi": {
+    "source": {
+      "label": "RCH · emergency airway management",
+      "href": "https://www.rch.org.au/clinicalguide/guideline_index/Emergency_airway_management/"
+    },
+    "es": [
+      "La desaturación o la bradicardia durante un intento señalan pérdida de reserva en el niño.",
+      "Comprueba peso, material por tamaño y posibilidad de ventilación de rescate.",
+      "Interrumpe un intento mal tolerado para recuperar oxigenación y pedir ayuda experta.",
+      "Tras la colocación del tubo, documenta la curva de capnografía y vuelve a comprobar posición y profundidad después de mover al niño."
+    ],
+    "pt": [
+      "A dessaturação ou a bradicardia durante uma tentativa indicam perda de reserva na criança.",
+      "Confirme peso, material adequado e possibilidade de ventilação de resgate.",
+      "Interrompa uma tentativa mal tolerada para recuperar a oxigenação e pedir ajuda diferenciada.",
+      "Após colocar o tubo, documente a curva de capnografia e confirme de novo a posição e a profundidade depois de mobilizar a criança."
+    ],
+    "en": [
+      "Desaturation or bradycardia during an attempt signals loss of reserve in a child.",
+      "Check weight, equipment size and rescue ventilation.",
+      "Interrupt a poorly tolerated attempt to restore oxygenation and obtain expert support.",
+      "After placement, document the capnography waveform and recheck tube position and depth after moving the child."
+    ]
+  },
+  "arrhythmias-cardiac-arrest": {
+    "source": {
+      "label": "RCUK · resuscitation by age and rhythm",
+      "href": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines"
+    },
+    "es": [
+      "El ritmo en el monitor no demuestra que exista circulación eficaz.",
+      "Evalúa pulso y perfusión y elige la vía correspondiente a la edad.",
+      "En pediatría, comprueba la respuesta a oxigenación y ventilación en la bradicardia grave con mala perfusión."
+    ],
+    "pt": [
+      "O ritmo no monitor não demonstra circulação eficaz.",
+      "Avalie o pulso e a perfusão e escolha a via adequada à idade.",
+      "Na criança com bradicardia grave e má perfusão, confirme a resposta à oxigenação e à ventilação."
+    ],
+    "en": [
+      "An electrical rhythm does not prove effective circulation.",
+      "Assess pulse and perfusion and choose the age-appropriate pathway.",
+      "In pediatric bradycardia with poor perfusion, assess the response to effective oxygenation and ventilation."
+    ],
+    "additionalReferences": [
+      {
+        "label": "RCUK · paediatric basic and advanced life support",
+        "href": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines"
+      }
+    ]
+  },
+  "adult-arrhythmias": {
+    "source": {
+      "label": "RCUK · adult advanced life support",
+      "href": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines"
+    },
+    "es": [
+      "La misma frecuencia puede ser bien tolerada o comprometer la perfusión.",
+      "Comprueba pulso, consciencia, dolor isquémico y signos de choque.",
+      "En quien permanece estable, registra el ECG y caracteriza regularidad y anchura del QRS."
+    ],
+    "pt": [
+      "A mesma frequência pode ser bem tolerada ou comprometer a perfusão.",
+      "Verifique pulso, consciência, dor isquémica e sinais de choque.",
+      "No doente estável, registe o ECG e caracterize a regularidade e a largura do QRS."
+    ],
+    "en": [
+      "The same rate can be tolerated or impair perfusion.",
+      "Check pulse, mentation, ischemic pain and shock.",
+      "In a stable patient document the ECG, regularity and QRS width."
+    ]
+  },
+  "adult-cardiac-arrest": {
+    "source": {
+      "label": "RCUK · adult advanced life support",
+      "href": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines"
+    },
+    "es": [
+      "La desfibrilación corresponde a fibrilación ventricular o taquicardia ventricular sin pulso.",
+      "Inicia RCP de calidad y coloca el desfibrilador con interrupciones mínimas.",
+      "Reevalúa el ritmo según el algoritmo y busca causas reversibles durante la reanimación."
+    ],
+    "pt": [
+      "A desfibrilhação está indicada na fibrilhação ventricular ou taquicardia ventricular sem pulso.",
+      "Inicie RCP de qualidade e coloque o desfibrilhador com interrupções mínimas.",
+      "Reavalie o ritmo segundo o algoritmo e procure causas reversíveis durante a reanimação."
+    ],
+    "en": [
+      "Defibrillation is indicated for ventricular fibrillation or pulseless ventricular tachycardia.",
+      "Begin high-quality CPR and attach the defibrillator with minimal interruptions.",
+      "Reassess rhythm per the algorithm and seek reversible causes during resuscitation."
+    ],
+    "focusedDecision": {
+      "es": {
+        "question": "En una parada adulta confirmada, ¿el ritmo es fibrilación ventricular o taquicardia ventricular sin pulso?",
+        "yes": "Sigue la vía desfibrilable, descarga según el algoritmo y reanuda compresiones de inmediato.",
+        "no": "En asistolia o actividad eléctrica sin pulso, sigue la vía no desfibrilable y busca causas reversibles mientras continúa la RCP."
+      },
+      "pt": {
+        "question": "Numa paragem cardíaca confirmada no adulto, o ritmo é fibrilhação ventricular ou taquicardia ventricular sem pulso?",
+        "yes": "Siga a via desfibrilhável, aplique o choque segundo o algoritmo e retome imediatamente as compressões.",
+        "no": "Em assistolia ou atividade elétrica sem pulso, siga a via não desfibrilhável e procure causas reversíveis durante a RCP."
+      },
+      "en": {
+        "question": "In confirmed adult arrest, is the rhythm ventricular fibrillation or pulseless ventricular tachycardia?",
+        "yes": "Follow the shockable pathway, deliver the indicated shock and immediately resume compressions.",
+        "no": "For asystole or pulseless electrical activity, follow the nonshockable pathway and look for reversible causes during CPR."
+      }
+    }
+  },
+  "undifferentiated-shock": {
+    "source": {
+      "label": "ERC · resuscitation guidelines",
+      "href": "https://www.erc.edu/science-research/guidelines/guidelines-2025/"
+    },
+    "es": [
+      "Hipovolemia, vasodilatación, obstrucción y fallo de bomba pueden coexistir.",
+      "Contrasta perfusión, yugulares, pulmón y ecografía dirigida.",
+      "Reevalúa el mecanismo si la respuesta al tratamiento difiere de la esperada."
+    ],
+    "pt": [
+      "Hipovolemia, vasodilatação, obstrução e falência de bomba podem coexistir.",
+      "Confronte perfusão, jugulares, pulmão e ecografia dirigida.",
+      "Reavalie o mecanismo se a resposta ao tratamento divergir da esperada."
+    ],
+    "en": [
+      "Hypovolemia, vasodilation, obstruction and pump failure can coexist.",
+      "Compare perfusion, neck veins, lungs and focused ultrasound.",
+      "Reconsider the mechanism if response differs from expectation."
+    ]
+  },
+  "electrolytes": {
+    "source": {
+      "label": "UK Kidney Association · hyperkalaemia",
+      "href": "https://guidelines.ukkidney.org/hyperkalaemia/"
+    },
+    "es": [
+      "Un resultado inesperado puede reflejar un problema de muestra o un trastorno urgente.",
+      "Relaciona el ion alterado con síntomas, ECG, función renal y medicación.",
+      "Comprueba la evolución con la misma unidad y distingue correcciones simultáneas."
+    ],
+    "pt": [
+      "Um resultado inesperado pode refletir um problema da amostra ou uma alteração urgente.",
+      "Relacione o ião alterado com sintomas, ECG, função renal e medicação.",
+      "Acompanhe a evolução na mesma unidade e identifique correções simultâneas."
+    ],
+    "en": [
+      "An unexpected result may reflect a specimen problem or a dangerous disturbance.",
+      "Relate the affected ion to symptoms, ECG, renal function and medication.",
+      "Track the change in consistent units and account for simultaneous corrections."
+    ]
+  },
+  "sodium-emergencies": {
+    "source": {
+      "label": "Society for Endocrinology · symptomatic hyponatraemia in adults",
+      "href": "https://www.endocrinology.org/media/xhrhxhxm/emergency-management-of-severe-and-moderately-severely-symptomatic-hyponatraemia-in-adult-patients-2022.pdf"
+    },
+    "es": [
+      "La repercusión neurológica y la velocidad del cambio importan tanto como la cifra de sodio.",
+      "Comprueba síntomas, glucosa, tonicidad y duración probable.",
+      "Si se trata una hiponatremia, vigila diuresis y sodio seriado para detectar sobrecorrección."
+    ],
+    "pt": [
+      "A repercussão neurológica e a rapidez da alteração importam tanto como o valor do sódio.",
+      "Confirme sintomas, glicemia, tonicidade e duração provável.",
+      "Durante o tratamento da hiponatremia, vigie a diurese e o sódio seriado para detetar sobrecorreção."
+    ],
+    "en": [
+      "Neurological impact and rate of change matter alongside the sodium concentration.",
+      "Check symptoms, glucose, tonicity and likely duration.",
+      "During hyponatremia treatment, follow urine output and serial sodium to detect overcorrection."
+    ],
+    "focusedDecision": {
+      "es": {
+        "question": "¿Hay hiponatremia confirmada con síntomas neurológicos graves plausiblemente relacionados?",
+        "yes": "Activa el protocolo monitorizado de hiponatremia sintomática y vigila respuesta neurológica, diuresis y variación seriada del sodio.",
+        "no": "Comprueba dirección de la alteración, tonicidad, duración y otras causas de los síntomas. Una hipernatremia requiere otra estrategia."
+      },
+      "pt": {
+        "question": "Existe hiponatremia confirmada com sintomas neurológicos graves plausivelmente relacionados?",
+        "yes": "Ative o protocolo monitorizado de hiponatremia sintomática e vigie a resposta neurológica, a diurese e a variação seriada do sódio.",
+        "no": "Confirme a direção da alteração, a tonicidade, a duração e outras causas dos sintomas. A hipernatremia requer outra estratégia."
+      },
+      "en": {
+        "question": "Is hyponatremia confirmed with severe neurological symptoms plausibly attributable to it?",
+        "yes": "Activate the monitored symptomatic-hyponatremia pathway and track neurological response, urine output and serial sodium.",
+        "no": "Confirm the direction of the disturbance, tonicity, duration and alternative causes of symptoms. Hypernatremia requires a different strategy."
+      }
+    }
+  },
+  "potassium-emergencies": {
+    "source": {
+      "label": "UK Kidney Association · management of hyperkalaemia",
+      "href": "https://www.ukkidney.org/wp-content/uploads/drupal-archive/documents/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20UPDATED%20JULY%202026_0.pdf"
+    },
+    "es": [
+      "La protección cardíaca y el desplazamiento intracelular del potasio no eliminan potasio del organismo.",
+      "Revisa ECG, función renal, hemólisis y exposición farmacológica.",
+      "Comprueba la respuesta y el posible rebote tras una corrección inicial.",
+      "Si se utiliza insulina con glucosa para redistribuir el potasio, vigila la glucemia tras la intervención por riesgo de hipoglucemia tardía."
+    ],
+    "pt": [
+      "A proteção cardíaca e a deslocação intracelular do potássio não o eliminam do organismo.",
+      "Reveja o ECG, a função renal, a hemólise e a exposição a fármacos.",
+      "Verifique a resposta e a possibilidade de nova subida após a correção inicial.",
+      "Se usar insulina com glicose para redistribuir potássio, vigie a glicemia após a intervenção pelo risco de hipoglicemia tardia."
+    ],
+    "en": [
+      "Cardiac protection and intracellular shifting do not remove potassium from the body.",
+      "Review ECG, renal function, hemolysis and drug exposure.",
+      "Recheck response and watch for rebound after initial correction.",
+      "When insulin with glucose is used to shift potassium, monitor glucose after treatment for delayed hypoglycemia."
+    ]
+  },
+  "calcium-magnesium-emergencies": {
+    "source": {
+      "label": "Society for Endocrinology · acute hypocalcaemia",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8117371/"
+    },
+    "es": [
+      "El calcio total puede discrepar del calcio ionizado cuando cambian albúmina o pH.",
+      "Relaciona tetania, convulsiones y alteraciones del QT con el calcio ionizado.",
+      "Comprueba magnesio y función renal ante hipocalcemia persistente."
+    ],
+    "pt": [
+      "O cálcio total pode divergir do cálcio ionizado perante alterações da albumina ou do pH.",
+      "Relacione tetania, convulsões e alterações do QT com o cálcio ionizado.",
+      "Verifique o magnésio e a função renal se a hipocalcemia persistir."
+    ],
+    "en": [
+      "Total calcium may diverge from ionized calcium as albumin or pH changes.",
+      "Relate tetany, seizures and QT changes to ionized calcium.",
+      "Check magnesium and renal function when hypocalcemia persists."
+    ]
+  },
+  "sedoanalgesia": {
+    "source": {
+      "label": "ACEP multidisciplinary consensus · procedural sedation",
+      "href": "https://www.acmt.net/wp-content/uploads/2026/08/Part-2-Unscheduled-Procedural-Sedation.pdf"
+    },
+    "es": [
+      "La sedación puede profundizarse durante el procedimiento y la recuperación.",
+      "Define el objetivo, el personal de vigilancia y el plan de rescate ventilatorio.",
+      "Documenta recuperación de la vía aérea, del estado basal y de criterios de destino."
+    ],
+    "pt": [
+      "A sedação pode aprofundar-se durante o procedimento e a recuperação.",
+      "Defina o objetivo, quem vigia e o plano de resgate ventilatório.",
+      "Documente a recuperação da via aérea, do estado basal e os critérios de destino."
+    ],
+    "en": [
+      "Sedation can deepen during the procedure and recovery.",
+      "Define the target, dedicated observation and a ventilation rescue plan.",
+      "Document airway recovery, return toward baseline and disposition criteria."
+    ],
+    "focusedDecision": {
+      "es": {
+        "question": "¿Están disponibles la vigilancia y el rescate necesarios para la profundidad prevista?",
+        "yes": "Asigna funciones, verifica la analgesia y monitoriza ventilación y nivel de consciencia hasta la recuperación.",
+        "no": "Consigue el apoyo o el material que falta, o elige una técnica alternativa que pueda realizarse con seguridad."
+      },
+      "pt": {
+        "question": "Estão disponíveis a vigilância e o resgate necessários para a profundidade prevista?",
+        "yes": "Distribua funções, confirme a analgesia e monitorize ventilação e consciência até à recuperação.",
+        "no": "Obtenha o apoio ou o material em falta ou escolha uma técnica alternativa que possa ser realizada em segurança."
+      },
+      "en": {
+        "question": "Are monitoring and rescue capabilities adequate for the intended sedation depth?",
+        "yes": "Assign roles, verify analgesia and monitor ventilation and consciousness through recovery.",
+        "no": "Obtain the missing expertise or equipment, or choose an alternative that can be performed safely."
+      }
+    }
+  },
+  "icu-sedation-analgesia-infusions": {
+    "source": {
+      "label": "SCCM · PADIS focused update",
+      "href": "https://sccm.org/clinical-resources/guidelines/guidelines/focused-update-padis-guideline"
+    },
+    "es": [
+      "Dolor y profundidad de sedación son objetivos distintos en cuidados intensivos.",
+      "Mide el dolor con una herramienta apropiada y registra el nivel de sedación deseado.",
+      "Compara el nivel observado y la tolerancia hemodinámica con el objetivo.",
+      "Una disminución inesperada del nivel de consciencia exige revisar dosis acumuladas, bolos recientes, ventilación y otras causas de deterioro."
+    ],
+    "pt": [
+      "A dor e a profundidade da sedação são objetivos distintos em cuidados intensivos.",
+      "Avalie a dor com um instrumento adequado e registe a sedação pretendida.",
+      "Compare o nível observado e a tolerância hemodinâmica com o objetivo.",
+      "Uma diminuição inesperada da consciência exige rever doses acumuladas, bólus recentes, ventilação e outras causas de deterioração."
+    ],
+    "en": [
+      "Pain and sedation depth are distinct ICU targets.",
+      "Assess pain with an appropriate instrument and document the sedation goal.",
+      "Compare observed depth and hemodynamic tolerance with that goal.",
+      "An unexpected fall in consciousness warrants review of cumulative doses, recent boluses, ventilation and other causes of deterioration."
+    ]
+  },
+  "empiric-antibiotics": {
+    "source": {
+      "label": "Surviving Sepsis Campaign · adult sepsis",
+      "href": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    },
+    "es": [
+      "El foco probable, los aislamientos previos y la resistencia local cambian la cobertura empírica.",
+      "Recoge muestras si ello no retrasa una intervención urgente.",
+      "Revisa resultados microbiológicos y evolución para ajustar o retirar el antibiótico."
+    ],
+    "pt": [
+      "O foco provável, os isolamentos prévios e as resistências locais alteram a cobertura empírica.",
+      "Colha amostras se tal não atrasar uma intervenção urgente.",
+      "Reveja a microbiologia e a evolução para ajustar ou suspender o antibiótico."
+    ],
+    "en": [
+      "Likely source, prior isolates and local resistance shape empirical coverage.",
+      "Collect specimens when this will not delay urgent care.",
+      "Review microbiology and clinical progress to tailor or discontinue treatment."
+    ]
+  },
+  "anaphylaxis": {
+    "source": {
+      "label": "RCUK · emergency treatment of anaphylaxis",
+      "href": "https://www.resus.org.uk/library/additional-guidance/guidance-anaphylaxis/emergency-treatment-anaphylactic-reactions"
+    },
+    "es": [
+      "La anafilaxia puede comprometer vía aérea, respiración o circulación sin erupción cutánea.",
+      "Reconoce la evolución rápida y activa el tratamiento de emergencia con adrenalina intramuscular según protocolo.",
+      "Reevalúa la respuesta y adapta observación y seguimiento al riesgo.",
+      "Si persisten problemas respiratorios o circulatorios pese a adrenalina intramuscular repetida, activa el circuito de anafilaxia refractaria y apoyo experto."
+    ],
+    "pt": [
+      "A anafilaxia pode comprometer via aérea, respiração ou circulação sem exantema.",
+      "Reconheça a evolução rápida e ative o tratamento de emergência com adrenalina intramuscular segundo o protocolo.",
+      "Reavalie a resposta e adapte a observação e o seguimento ao risco.",
+      "Se persistirem problemas respiratórios ou circulatórios apesar de adrenalina intramuscular repetida, ative a via de anafilaxia refratária e peça ajuda diferenciada."
+    ],
+    "en": [
+      "Anaphylaxis may compromise the airway, breathing or circulation without a rash.",
+      "Recognize rapid deterioration and initiate protocol-based emergency intramuscular adrenaline.",
+      "Reassess response and tailor observation and follow-up to risk.",
+      "Persistent breathing or circulatory problems despite repeated intramuscular adrenaline warrant the refractory-anaphylaxis pathway and expert help."
+    ],
+    "focusedDecision": {
+      "es": {
+        "question": "Ante una reacción aguda compatible, ¿hay compromiso de vía aérea, respiración o circulación?",
+        "yes": "Activa la vía de anafilaxia y administra la adrenalina intramuscular indicada sin esperar a que aparezca urticaria.",
+        "no": "Reevalúa la evolución y otras causas. Si aparecen signos de compromiso respiratorio o circulatorio, activa de inmediato la vía de anafilaxia."
+      },
+      "pt": {
+        "question": "Perante uma reação aguda compatível, existe compromisso da via aérea, respiração ou circulação?",
+        "yes": "Ative a via de anafilaxia e administre a adrenalina intramuscular indicada sem aguardar o aparecimento de urticária.",
+        "no": "Reavalie a evolução e outras causas. Se surgirem sinais de compromisso respiratório ou circulatório, ative imediatamente a via de anafilaxia."
+      },
+      "en": {
+        "question": "In a compatible acute reaction, is the airway, breathing or circulation compromised?",
+        "yes": "Activate the anaphylaxis pathway and give indicated intramuscular adrenaline without waiting for hives.",
+        "no": "Reassess the evolving reaction and alternative causes. Activate the anaphylaxis pathway immediately if airway, breathing or circulatory compromise develops."
+      }
+    }
+  },
+  "toxicology": {
+    "source": {
+      "label": "AHA · special circumstances of resuscitation",
+      "href": "https://pubmed.ncbi.nlm.nih.gov/41122889/"
+    },
+    "es": [
+      "La formulación y las coingestas modifican la aparición y duración de la toxicidad.",
+      "Identifica producto, cantidad, hora, formulación y síntomas.",
+      "Ante toxicidad grave o una exposición incierta, integra ECG y asesoramiento toxicológico."
+    ],
+    "pt": [
+      "A formulação e as coingestões alteram o início e a duração da toxicidade.",
+      "Identifique o produto, a quantidade, a hora, a formulação e os sintomas.",
+      "Perante toxicidade grave ou exposição incerta, integre o ECG e a orientação toxicológica."
+    ],
+    "en": [
+      "Formulation and coingestants alter the onset and duration of toxicity.",
+      "Establish product, amount, time, formulation and symptoms.",
+      "Use ECG findings and poison-service advice for severe or uncertain exposures."
+    ]
+  },
+  "pediatric-emergencies": {
+    "source": {
+      "label": "RCUK · paediatric life support",
+      "href": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines"
+    },
+    "es": [
+      "El aspecto, la respiración y la circulación cutánea permiten reconocer deterioro antes de completar la anamnesis.",
+      "Interpreta las constantes según edad y registra el peso en kg.",
+      "Repite la evaluación después de intervenir."
+    ],
+    "pt": [
+      "O aspeto, a respiração e a circulação cutânea ajudam a reconhecer deterioração antes da história completa.",
+      "Interprete os sinais vitais segundo a idade e registe o peso em kg.",
+      "Repita a avaliação depois de intervir."
+    ],
+    "en": [
+      "Appearance, breathing and skin circulation can reveal deterioration before the history is complete.",
+      "Interpret vital signs by age and document weight in kg.",
+      "Repeat the assessment after intervening."
+    ]
+  },
+  "pediatric-procedural-sedation": {
+    "source": {
+      "label": "RCH · procedural sedation",
+      "href": "https://www.rch.org.au/clinicalguide/guideline_index/Procedural_sedation/"
+    },
+    "es": [
+      "La profundidad necesaria depende del procedimiento y de la cooperación del niño.",
+      "Define la analgesia y quién vigilará la ventilación durante la técnica.",
+      "Comprueba capacidad de rescate y recuperación hasta el estado basal."
+    ],
+    "pt": [
+      "A profundidade necessária depende do procedimento e da colaboração da criança.",
+      "Defina a analgesia e quem vigiará a ventilação durante a técnica.",
+      "Verifique a capacidade de resgate e a recuperação até ao estado basal."
+    ],
+    "en": [
+      "The procedure and the child's cooperation determine the required sedation depth.",
+      "Plan analgesia and assign responsibility for ventilation monitoring.",
+      "Confirm rescue capability and recovery to baseline."
+    ]
+  },
+  "pediatric-acute-respiratory-support": {
+    "source": {
+      "label": "RCUK · paediatric life support",
+      "href": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines"
+    },
+    "es": [
+      "Una menor frecuencia respiratoria durante el deterioro puede expresar agotamiento.",
+      "Observa tiraje, expansión torácica, ventilación y estado de alerta.",
+      "Ante apnea o ventilación ineficaz, solicita apoyo avanzado y restablece ventilación."
+    ],
+    "pt": [
+      "Uma frequência respiratória menor durante o agravamento pode traduzir exaustão.",
+      "Observe tiragem, expansão torácica, ventilação e estado de alerta.",
+      "Perante apneia ou ventilação ineficaz, peça apoio avançado e restabeleça a ventilação."
+    ],
+    "en": [
+      "A falling respiratory rate during deterioration may indicate exhaustion.",
+      "Assess recession, chest expansion, ventilation and alertness.",
+      "Apnea or ineffective ventilation requires ventilatory support and advanced help."
+    ]
+  },
+  "pediatric-cns-infection": {
+    "source": {
+      "label": "WHO · meningitis diagnosis, treatment and care",
+      "href": "https://www.who.int/publications/i/item/9789240108042"
+    },
+    "es": [
+      "La seguridad de la punción lumbar depende de la situación clínica del niño.",
+      "Busca inestabilidad y signos neurológicos antes del procedimiento.",
+      "Si la punción debe aplazarse, evita retrasar el tratamiento de la infección sospechada."
+    ],
+    "pt": [
+      "A segurança da punção lombar depende do estado clínico da criança.",
+      "Procure instabilidade e sinais neurológicos antes do procedimento.",
+      "Se a punção for adiada, evite atrasar o tratamento da infeção suspeita."
+    ],
+    "en": [
+      "Lumbar puncture safety depends on the child's clinical condition.",
+      "Look for instability and neurological warning signs before the procedure.",
+      "If lumbar puncture is deferred, avoid delaying treatment of suspected infection."
+    ]
+  },
+  "pediatric-dka": {
+    "source": {
+      "label": "RCH · diabetic ketoacidosis",
+      "href": "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/"
+    },
+    "es": [
+      "La evolución neurológica puede advertir de lesión cerebral durante una cetoacidosis pediátrica.",
+      "Registra consciencia, cefalea y constantes junto con cetonas, pH y electrolitos.",
+      "El deterioro neurológico exige actuación urgente según el protocolo pediátrico.",
+      "Si aparecen cefalea progresiva, bradicardia o descenso de consciencia, solicita cuidados intensivos e inicia el manejo específico sin esperar confirmación por TC."
+    ],
+    "pt": [
+      "A evolução neurológica pode sinalizar lesão cerebral durante a cetoacidose pediátrica.",
+      "Registe a consciência, a cefaleia e os sinais vitais a par das cetonas, do pH e dos eletrólitos.",
+      "A deterioração neurológica exige atuação urgente segundo o protocolo pediátrico.",
+      "Perante cefaleia progressiva, bradicardia ou queda do nível de consciência, peça cuidados intensivos e inicie a abordagem específica sem esperar confirmação por TC."
+    ],
+    "en": [
+      "Neurological change can signal cerebral injury during pediatric ketoacidosis.",
+      "Track consciousness, headache and vital signs alongside ketones, pH and electrolytes.",
+      "Respond urgently to neurological deterioration using the pediatric protocol.",
+      "Progressive headache, bradycardia or declining consciousness warrants critical care and the cerebral-injury pathway without waiting for CT confirmation."
+    ]
+  },
+  "pediatric-sepsis": {
+    "source": {
+      "label": "Surviving Sepsis Campaign · paediatric sepsis",
+      "href": "https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-the-management-of-sepsis-and-septic-shock-in"
+    },
+    "es": [
+      "La hipotensión puede aparecer tarde en el choque séptico infantil.",
+      "Busca alteración de perfusión, consciencia o diuresis con sospecha infecciosa.",
+      "Reevalúa respuesta y signos de sobrecarga tras los aportes de líquido."
+    ],
+    "pt": [
+      "A hipotensão pode surgir tardiamente no choque séptico pediátrico.",
+      "Procure alterações da perfusão, consciência ou diurese perante suspeita de infeção.",
+      "Reavalie a resposta e os sinais de sobrecarga após administrar fluidos."
+    ],
+    "en": [
+      "Hypotension can be a late finding in pediatric septic shock.",
+      "Look for altered perfusion, mentation or urine output in suspected infection.",
+      "Reassess response and signs of overload after fluids."
+    ]
+  },
+  "pediatric-hematology-oncology-emergencies": {
+    "source": {
+      "label": "RCH · fever and suspected or confirmed neutropenia",
+      "href": "https://www.rch.org.au/clinicalguide/guideline_index/Fever_and_suspected_or_confirmed_neutropenia/"
+    },
+    "es": [
+      "La fiebre tras quimioterapia puede ser la primera manifestación de una infección invasiva.",
+      "Confirma tratamiento reciente, accesos venosos y antecedentes microbiológicos.",
+      "Activa el circuito de neutropenia febril ante sospecha clínica."
+    ],
+    "pt": [
+      "A febre após quimioterapia pode ser a primeira manifestação de uma infeção invasiva.",
+      "Confirme terapêutica recente, acessos venosos e antecedentes microbiológicos.",
+      "Ative o circuito de neutropenia febril perante suspeita clínica."
+    ],
+    "en": [
+      "Fever after chemotherapy can be the first sign of invasive infection.",
+      "Check recent treatment, vascular access and previous microbiology.",
+      "Activate the febrile-neutropenia pathway when suspected."
+    ]
+  },
+  "pediatric-drowning-hypothermia": {
+    "source": {
+      "label": "ERC · paediatric life support",
+      "href": "https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf"
+    },
+    "es": [
+      "La hipoxia es una amenaza inmediata tras la inmersión.",
+      "Comprueba respiración efectiva y temperatura central e identifica traumatismos asociados.",
+      "Reevalúa oxigenación y trabajo respiratorio durante la observación."
+    ],
+    "pt": [
+      "A hipóxia é uma ameaça imediata após submersão.",
+      "Verifique a respiração efetiva e a temperatura central e identifique traumatismos associados.",
+      "Reavalie a oxigenação e o esforço respiratório durante a observação."
+    ],
+    "en": [
+      "Hypoxia is an immediate threat after submersion.",
+      "Check effective breathing, core temperature and associated trauma.",
+      "Follow oxygenation and work of breathing during observation."
+    ]
+  },
+  "pediatric-foreign-body-emergencies": {
+    "source": {
+      "label": "RCH · foreign body ingestion",
+      "href": "https://www.rch.org.au/clinicalguide/guideline_index/Foreign_body_ingestion/"
+    },
+    "es": [
+      "La aspiración y la ingestión tienen riesgos distintos. Una pila de botón es especialmente urgente.",
+      "Distingue atragantamiento y tos de disfagia, dolor o babeo.",
+      "Identifica el objeto, su número y ubicación y busca asesoramiento urgente cuando sea de alto riesgo.",
+      "Aunque la radiografía inicial sea normal, un relato convincente de atragantamiento con tos o sibilancia unilateral exige valorar aspiración."
+    ],
+    "pt": [
+      "A aspiração e a ingestão têm riscos diferentes. Uma pilha botão é especialmente urgente.",
+      "Distinga engasgamento e tosse de disfagia, dor ou sialorreia.",
+      "Identifique o objeto, o número e a localização e peça apoio urgente se for de alto risco.",
+      "Mesmo com radiografia inicial normal, história convincente de engasgamento com tosse ou pieira unilateral exige ponderar aspiração."
+    ],
+    "en": [
+      "Aspiration and ingestion pose different risks, and button batteries require particular urgency.",
+      "Distinguish choking and cough from dysphagia, pain or drooling.",
+      "Identify the object, number and location and obtain urgent advice for high-risk objects.",
+      "Even with a normal initial radiograph, a compelling choking history with cough or unilateral wheeze warrants evaluation for aspiration."
+    ],
+    "additionalReferences": [
+      {
+        "label": "RCH · foreign body inhalation",
+        "href": "https://www.rch.org.au/clinicalguide/guideline_index/Foreign_body_inhalation/"
+      }
+    ]
+  },
+  "pediatric-hypertensive-emergency": {
+    "source": {
+      "label": "RCH · hypertension in children and adolescents, ages 1–17",
+      "href": "https://www.rch.org.au/clinicalguide/guideline_index/Hypertension_in_children_and_adolescents/"
+    },
+    "es": [
+      "La lesión aguda de órgano distingue una emergencia hipertensiva pediátrica.",
+      "Repite la medida con manguito adecuado e interprétala según la edad.",
+      "Busca afectación neurológica, cardíaca o renal para guiar la atención monitorizada."
+    ],
+    "pt": [
+      "A lesão aguda de órgão distingue uma emergência hipertensiva pediátrica.",
+      "Repita a medição com braçadeira adequada e interprete-a segundo a idade.",
+      "Procure compromisso neurológico, cardíaco ou renal para orientar a abordagem monitorizada."
+    ],
+    "en": [
+      "Acute organ injury distinguishes a pediatric hypertensive emergency.",
+      "Repeat measurement with an appropriate cuff and interpret it by age.",
+      "Look for neurological, cardiac or renal involvement to guide monitored care."
+    ]
+  },
+  "pediatric-major-trauma": {
+    "source": {
+      "label": "RCH · paediatric trauma primary survey",
+      "href": "https://www.rch.org.au/clinicalguide/guideline_index/Major_paediatric_trauma_the_primary_survey/"
+    },
+    "es": [
+      "Un niño puede mantener la presión arterial pese a una hemorragia importante.",
+      "Busca sangrado, ventilación ineficaz y alteración de perfusión en la evaluación primaria.",
+      "Repite la exploración y protege del enfriamiento durante el traslado."
+    ],
+    "pt": [
+      "A criança pode manter a pressão arterial apesar de hemorragia importante.",
+      "Procure hemorragia, ventilação ineficaz e alteração da perfusão na avaliação primária.",
+      "Repita o exame e previna o arrefecimento durante o transporte."
+    ],
+    "en": [
+      "A child can maintain arterial pressure despite major bleeding.",
+      "Look for bleeding, ineffective ventilation and poor perfusion during the primary survey.",
+      "Repeat examination and prevent cooling during transfer."
+    ]
+  },
+  "pediatric-head-injury": {
+    "source": {
+      "label": "RCH · head injury",
+      "href": "https://www.rch.org.au/clinicalguide/guideline_index/Head_injury/"
+    },
+    "es": [
+      "El mecanismo y la evolución neurológica modifican el riesgo tras un traumatismo craneal infantil.",
+      "Documenta estado basal, nivel de consciencia y signos focales.",
+      "Aplica criterios de imagen u observación adecuados a la edad y reevalúa si aparecen cambios.",
+      "Un descenso de consciencia o una nueva focalidad durante la observación cambia el plan y exige reevaluación urgente."
+    ],
+    "pt": [
+      "O mecanismo e a evolução neurológica alteram o risco após traumatismo craniano pediátrico.",
+      "Documente o estado basal, a consciência e os sinais focais.",
+      "Use critérios de imagiologia ou observação adequados à idade e reavalie se surgirem alterações.",
+      "Uma diminuição da consciência ou nova focalidade durante a observação altera o plano e exige reavaliação urgente."
+    ],
+    "en": [
+      "Mechanism and neurological trajectory alter risk after pediatric head trauma.",
+      "Document baseline behavior, consciousness and focal signs.",
+      "Use age-appropriate imaging or observation criteria and reassess after any change.",
+      "Declining consciousness or a new focal deficit during observation changes the plan and requires urgent reassessment."
+    ]
+  },
+  "pediatric-abdominal-surgical-emergencies": {
+    "source": {
+      "label": "RCH · intussusception",
+      "href": "https://www.rch.org.au/clinicalguide/guideline_index/Intussusception/"
+    },
+    "es": [
+      "En la invaginación puede haber intervalos sin dolor o letargo aislado.",
+      "Pregunta por episodios de dolor, palidez y vómitos, incluso si el niño parece bien entre ellos.",
+      "Ante sospecha de invaginación, la ecografía es el estudio inicial y se requiere coordinación pediátrica y quirúrgica."
+    ],
+    "pt": [
+      "Na invaginação intestinal pode haver intervalos sem dor ou letargia isolada.",
+      "Pergunte por episódios de dor, palidez e vómitos, mesmo que a criança pareça bem nos intervalos.",
+      "Perante suspeita de invaginação, a ecografia é o exame inicial e deve articular-se com pediatria e cirurgia."
+    ],
+    "en": [
+      "Intussusception can present with symptom-free intervals or isolated lethargy.",
+      "Ask about episodic pain, pallor and vomiting even when the child seems well between episodes.",
+      "Suspected intussusception warrants initial ultrasound and coordinated pediatric and surgical care."
+    ],
+    "focusedDecision": {
+      "es": {
+        "question": "Ante sospecha de invaginación, ¿hay choque, peritonismo o posible perforación?",
+        "yes": "Prioriza estabilización y cirugía pediátrica urgente. En este contexto no se debe intentar reducción por enema.",
+        "no": "Con sospecha persistente en un niño estable, coordina ecografía y consulta pediátrica y quirúrgica para confirmar el diagnóstico y valorar reducción."
+      },
+      "pt": {
+        "question": "Perante suspeita de invaginação, há choque, peritonismo ou possível perfuração?",
+        "yes": "Priorize a estabilização e a cirurgia pediátrica urgente. Neste contexto não se deve tentar redução por enema.",
+        "no": "Se persistir a suspeita numa criança estável, articule ecografia e consulta pediátrica e cirúrgica para confirmar o diagnóstico e avaliar a redução."
+      },
+      "en": {
+        "question": "In suspected intussusception, are shock, peritonism or possible perforation present?",
+        "yes": "Prioritize stabilization and urgent pediatric surgery. Do not attempt enema reduction in this setting.",
+        "no": "If suspicion persists in a stable child, coordinate ultrasound and pediatric surgical assessment to confirm the diagnosis and consider reduction."
+      }
+    }
+  },
+  "pediatric-adrenal-crisis": {
+    "source": {
+      "label": "RCH · adrenal crisis and acute adrenal insufficiency",
+      "href": "https://www.rch.org.au/clinicalguide/guideline_index/Adrenal_crisis_and_acute_adrenal_insufficiency/"
+    },
+    "es": [
+      "Vómitos e infección pueden impedir que el niño dependiente de corticoides cubra sus necesidades.",
+      "Comprueba el plan de estrés, la última dosis y la tolerancia oral.",
+      "Ante choque o hipoglucemia, activa el protocolo pediátrico de crisis suprarrenal."
+    ],
+    "pt": [
+      "Vómitos e infeção podem deixar a criança dependente de corticoides sem cobertura adequada.",
+      "Confirme o plano de stress, a última dose e a tolerância oral.",
+      "Perante choque ou hipoglicemia, ative o protocolo pediátrico de crise suprarrenal."
+    ],
+    "en": [
+      "Vomiting and illness can interrupt steroid coverage in a dependent child.",
+      "Check the sick-day plan, last dose and oral tolerance.",
+      "Shock or hypoglycemia warrants the pediatric adrenal-crisis pathway."
+    ]
+  },
+  "pediatric-burns": {
+    "source": {
+      "label": "RCH · burns, acute management",
+      "href": "https://www.rch.org.au/clinicalguide/guideline_index/Burns/"
+    },
+    "es": [
+      "Las proporciones corporales del niño cambian con la edad y afectan a la estimación de superficie quemada.",
+      "Usa un esquema pediátrico y registra profundidad, localización y hora de la lesión.",
+      "Comprueba la temperatura y los líquidos ya administrados al reevaluar la perfusión.",
+      "En una consulta tardía, registra la hora real de la quemadura y los líquidos ya recibidos. Evita compensar automáticamente un volumen calculado como pendiente."
+    ],
+    "pt": [
+      "As proporções corporais da criança variam com a idade e alteram a estimativa da área queimada.",
+      "Use um esquema pediátrico e registe profundidade, localização e hora da lesão.",
+      "Verifique temperatura e fluidos já administrados ao reavaliar a perfusão.",
+      "Numa apresentação tardia, registe a hora real da queimadura e os fluidos já recebidos. Evite compensar automaticamente um volume calculado como em falta."
+    ],
+    "en": [
+      "Age-dependent body proportions affect burn surface estimates in children.",
+      "Use a pediatric chart and record depth, location and time of injury.",
+      "Check temperature and account for fluid already given when reassessing perfusion.",
+      "For delayed presentations, document actual burn time and fluid already received. Do not automatically catch up a calculated deficit."
+    ]
+  },
+  "pediatric-toxicology": {
+    "source": {
+      "label": "RCH · poisoning, initial management",
+      "href": "https://www.rch.org.au/clinicalguide/guideline_index/Poisoning_-_Acute_Guidelines_For_Initial_Management/"
+    },
+    "es": [
+      "En el niño, el riesgo depende de la sustancia concreta y de la exposición por kg.",
+      "Identifica el envase, la cantidad máxima posible y el peso medido.",
+      "Consulta toxicología ante dosis incierta, formulación retardada o producto de alto riesgo."
+    ],
+    "pt": [
+      "Na criança, o risco depende da substância e da exposição por kg.",
+      "Identifique a embalagem, a quantidade máxima possível e o peso medido.",
+      "Consulte toxicologia perante dose incerta, formulação de libertação prolongada ou produto de alto risco."
+    ],
+    "en": [
+      "Pediatric poisoning risk depends on the substance and exposure per kilogram.",
+      "Establish the container, maximum possible amount and measured weight.",
+      "Consult toxicology for uncertain amounts, sustained-release formulations or high-risk products."
+    ]
+  },
+  "pediatric-acute-asthma": {
+    "source": {
+      "label": "GINA · asthma strategy report",
+      "href": "https://ginasthma.org/2026-gina-strategy-report/"
+    },
+    "es": [
+      "Una disminución del sibilante puede acompañar un flujo de aire peligrosamente bajo.",
+      "Valora entrada de aire, esfuerzo respiratorio, habla y alerta.",
+      "Reevalúa tras cada intervención y busca ayuda si disminuye la entrada de aire o aparece agotamiento.",
+      "Ante respuesta insuficiente al broncodilatador, comprueba técnica, dispositivo, gravedad y diagnóstico antes de repetir administraciones de forma automática."
+    ],
+    "pt": [
+      "A diminuição da pieira pode acompanhar uma redução perigosa do fluxo de ar.",
+      "Avalie a entrada de ar, o esforço respiratório, a fala e o estado de alerta.",
+      "Reavalie após cada intervenção e peça apoio se a entrada de ar diminuir ou surgir exaustão.",
+      "Perante resposta insuficiente ao broncodilatador, confirme técnica, dispositivo, gravidade e diagnóstico antes de repetir administrações automaticamente."
+    ],
+    "en": [
+      "Quieter wheeze can accompany critically low airflow.",
+      "Assess air entry, work of breathing, speech and alertness.",
+      "Reassess after intervention and escalate falling air entry or exhaustion.",
+      "For an inadequate bronchodilator response, check technique, device, severity and diagnosis before automatically repeating treatment."
+    ]
+  },
+  "pediatric-emergency-medications": {
+    "source": {
+      "label": "ERC · paediatric resuscitation guidelines",
+      "href": "https://www.erc.edu/science-research/guidelines/guidelines-2025/"
+    },
+    "es": [
+      "Un error de unidad o concentración puede multiplicar el volumen de un fármaco pediátrico.",
+      "Confirma indicación, peso en kg, unidad de dosis, límite y presentación.",
+      "Comprueba por separado la cantidad de principio activo y el volumen final."
+    ],
+    "pt": [
+      "Um erro de unidade ou concentração pode multiplicar o volume de um fármaco pediátrico.",
+      "Confirme indicação, peso em kg, unidade da dose, limite e apresentação.",
+      "Verifique separadamente a quantidade de princípio ativo e o volume final."
+    ],
+    "en": [
+      "A unit or concentration error can multiply the volume of a pediatric drug.",
+      "Confirm indication, weight in kg, dose unit, limit and formulation.",
+      "Check the active ingredient amount separately from the final volume."
+    ],
+    "additionalReferences": [
+      {
+        "label": "WHO · concentrated injectable medicines",
+        "href": "https://www.who.int/docs/default-source/patient-safety/high5s/cim-factsheet.pdf"
+      }
+    ]
+  },
+  "pediatric-outpatient-medications": {
+    "source": {
+      "label": "RCH · paediatric clinical practice guidelines",
+      "href": "https://www.rch.org.au/clinicalguide/"
+    },
+    "es": [
+      "Una pauta domiciliaria solo es reproducible si la familia identifica producto y concentración.",
+      "Concilia los medicamentos ya usados para evitar duplicidades de principio activo.",
+      "Confirma volumen medible, frecuencia, duración y signos de retorno con la familia."
+    ],
+    "pt": [
+      "Um regime domiciliário só é reproduzível se a família identificar produto e concentração.",
+      "Reconcilie a medicação já usada para evitar duplicação de princípio ativo.",
+      "Confirme com a família o volume mensurável, a frequência, a duração e os sinais de alarme."
+    ],
+    "en": [
+      "A home regimen is reproducible only if the family can identify the product and concentration.",
+      "Reconcile existing medicines for duplicate active ingredients.",
+      "Confirm measurable volume, timing, duration and return precautions with the family."
+    ]
+  },
+  "pediatric-iv-fluid-therapy": {
+    "source": {
+      "label": "NICE NG29 · intravenous fluid therapy in children",
+      "href": "https://www.nice.org.uk/guidance/ng29/resources/intravenous-fluid-therapy-in-children-and-young-people-in-hospital-pdf-1837340295109"
+    },
+    "es": [
+      "Reanimación, reposición de pérdidas y mantenimiento cubren necesidades diferentes.",
+      "Identifica qué indicación explica cada aporte y contabiliza lo ya administrado.",
+      "Reevalúa perfusión, balance, peso y electrolitos antes de ajustar el plan."
+    ],
+    "pt": [
+      "Reanimação, reposição de perdas e manutenção respondem a necessidades diferentes.",
+      "Identifique a indicação de cada aporte e contabilize os fluidos já administrados.",
+      "Reavalie perfusão, balanço, peso e eletrólitos antes de ajustar o plano."
+    ],
+    "en": [
+      "Resuscitation, replacement and maintenance address different needs.",
+      "Assign each fluid input a purpose and account for previous fluid.",
+      "Reassess perfusion, balance, weight and electrolytes before adjusting the plan."
+    ]
+  },
+  "pediatric-electrolyte-emergencies": {
+    "source": {
+      "label": "RCH · paediatric hyperkalaemia",
+      "href": "https://www.rch.org.au/clinicalguide/guideline_index/Hyperkalaemia/"
+    },
+    "es": [
+      "La urgencia de una alteración electrolítica depende de síntomas, magnitud y velocidad del cambio.",
+      "Relaciona ion, ECG, estado neurológico y función renal.",
+      "Comprueba unidades y tendencia antes de trasladar una corrección al siguiente turno."
+    ],
+    "pt": [
+      "A urgência de uma alteração eletrolítica depende dos sintomas, magnitude e rapidez da alteração.",
+      "Relacione ião, ECG, estado neurológico e função renal.",
+      "Confirme unidades e tendência antes de transmitir a correção ao turno seguinte."
+    ],
+    "en": [
+      "Urgency depends on symptoms, magnitude and rate of electrolyte change.",
+      "Relate the ion to ECG, neurological status and renal function.",
+      "Confirm units and trend before handing over an active correction."
+    ]
+  },
+  "pediatric-blood-transfusion-major-hemorrhage": {
+    "source": {
+      "label": "RCUK · paediatric life support",
+      "href": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines"
+    },
+    "es": [
+      "La pérdida de sangre se interpreta en relación con el tamaño del niño.",
+      "Reconoce hemorragia activa y perfusión comprometida y activa el circuito pediátrico.",
+      "Registra los hemoderivados administrados y vigila temperatura, coagulación y respuesta."
+    ],
+    "pt": [
+      "A perda de sangue deve ser interpretada em relação ao tamanho da criança.",
+      "Reconheça hemorragia ativa e perfusão comprometida e ative o circuito pediátrico.",
+      "Registe os hemocomponentes administrados e vigie temperatura, coagulação e resposta."
+    ],
+    "en": [
+      "Blood loss must be judged relative to the child's size.",
+      "Recognize active bleeding and impaired perfusion and activate the pediatric hemorrhage pathway.",
+      "Track blood components, temperature, coagulation and response."
+    ]
+  },
+  "febrile-infant-0-90-days": {
+    "source": {
+      "label": "Canadian Paediatric Society · well-appearing febrile infants",
+      "href": "https://cps.ca/en/documents/position/management-of-well-appearing-febrile-young-infants-aged-90-days"
+    },
+    "es": [
+      "La edad exacta en días cambia la evaluación del lactante pequeño con fiebre.",
+      "Confirma edad, temperatura documentada y aspecto general.",
+      "Usa la vía de lactante de buen aspecto únicamente cuando cumple sus criterios."
+    ],
+    "pt": [
+      "A idade exata em dias altera a avaliação do lactente pequeno com febre.",
+      "Confirme idade, temperatura documentada e estado geral.",
+      "Use a via do lactente com bom estado geral apenas quando os seus critérios se verificam."
+    ],
+    "en": [
+      "Exact age in days changes the evaluation of a young febrile infant.",
+      "Confirm age, documented temperature and clinical appearance.",
+      "Apply a well-appearing infant pathway only within its eligibility criteria."
+    ]
+  },
+  "bronchiolitis": {
+    "source": {
+      "label": "NICE NG9 · bronchiolitis in children",
+      "href": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations"
+    },
+    "es": [
+      "El esfuerzo respiratorio y la capacidad de alimentarse ayudan a valorar gravedad en la bronquiolitis.",
+      "Pregunta por apneas, ingesta y diuresis y observa el trabajo respiratorio.",
+      "Reevalúa oxigenación, hidratación y apoyo disponible antes de decidir el destino."
+    ],
+    "pt": [
+      "O esforço respiratório e a capacidade para se alimentar ajudam a avaliar a gravidade da bronquiolite.",
+      "Pergunte por apneias, ingestão e diurese e observe o esforço respiratório.",
+      "Reavalie oxigenação, hidratação e apoio disponível antes de decidir o destino."
+    ],
+    "en": [
+      "Work of breathing and feeding ability help establish bronchiolitis severity.",
+      "Ask about apnea, intake and urine output and observe breathing.",
+      "Reassess oxygenation, hydration and home support before disposition."
+    ]
+  },
+  "croup": {
+    "source": {
+      "label": "RCH · croup",
+      "href": "https://www.rch.org.au/clinicalguide/guideline_index/Croup_Laryngotracheobronchitis/"
+    },
+    "es": [
+      "El estridor en reposo y el esfuerzo respiratorio reflejan la repercusión de la obstrucción laríngea.",
+      "Observa respiración y alerta procurando mantener al niño tranquilo.",
+      "El agotamiento o el empeoramiento pese al tratamiento requieren ayuda experta de vía aérea."
+    ],
+    "pt": [
+      "O estridor em repouso e o esforço respiratório traduzem o impacto da obstrução laríngea.",
+      "Observe a respiração e o estado de alerta procurando manter a criança calma.",
+      "A exaustão ou o agravamento apesar do tratamento exigem apoio diferenciado de via aérea."
+    ],
+    "en": [
+      "Stridor at rest and respiratory effort indicate the impact of upper-airway obstruction.",
+      "Observe breathing and alertness while keeping the child calm.",
+      "Exhaustion or deterioration despite treatment requires expert airway support."
+    ]
+  },
+  "pediatric-dehydration-shock": {
+    "source": {
+      "label": "NICE NG254 · fluid therapy in suspected sepsis",
+      "href": "https://www.nice.org.uk/guidance/ng254/chapter/Managing-suspected-sepsis"
+    },
+    "es": [
+      "Deshidratación y choque describen problemas relacionados, pero requieren decisiones diferentes.",
+      "Compara ingesta, pérdidas y diuresis con pulso, relleno capilar y consciencia.",
+      "Reevalúa el patrón de perfusión y busca sobrecarga tras la intervención."
+    ],
+    "pt": [
+      "Desidratação e choque descrevem problemas relacionados, mas exigem decisões diferentes.",
+      "Compare ingestão, perdas e diurese com pulso, preenchimento capilar e consciência.",
+      "Reavalie a perfusão e procure sobrecarga após intervir."
+    ],
+    "en": [
+      "Dehydration and shock overlap but require different decisions.",
+      "Compare intake, losses and urine output with pulse, capillary refill and mentation.",
+      "Reassess the perfusion pattern and check for overload after intervention."
+    ],
+    "additionalReferences": [
+      {
+        "label": "NICE NG29 · intravenous fluid therapy",
+        "href": "https://www.nice.org.uk/guidance/ng29/chapter/recommendations"
+      }
+    ]
+  },
+  "pediatric-shock": {
+    "source": {
+      "label": "RCUK · paediatric life support",
+      "href": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines"
+    },
+    "es": [
+      "Una presión conservada puede coexistir con hipoperfusión en el niño.",
+      "Compara pulsos, temperatura distal, relleno capilar, consciencia y diuresis.",
+      "Revisa la posible causa y la respuesta antes de repetir intervenciones."
+    ],
+    "pt": [
+      "Uma pressão preservada pode coexistir com hipoperfusão na criança.",
+      "Compare pulsos, temperatura distal, preenchimento capilar, consciência e diurese.",
+      "Reveja a causa e a resposta antes de repetir intervenções."
+    ],
+    "en": [
+      "Preserved blood pressure can coexist with pediatric hypoperfusion.",
+      "Compare pulses, extremity temperature, capillary refill, mentation and urine output.",
+      "Reassess cause and response before repeating interventions."
+    ]
+  },
+  "pediatric-arrhythmias": {
+    "source": {
+      "label": "RCUK · paediatric emergency algorithms",
+      "href": "https://www.resus.org.uk/sites/default/files/2026-02/RCUK%20Paediatric%20emergency%20algorithms%20and%20resources%20Feb%2026%20V6.pdf"
+    },
+    "es": [
+      "La perfusión guía la urgencia de una arritmia pediátrica.",
+      "Distingue ritmo con pulso, bradicardia con mala perfusión y parada.",
+      "Ante deterioro, comprueba oxigenación y ventilación y activa el algoritmo apropiado para la edad."
+    ],
+    "pt": [
+      "A perfusão determina a urgência de uma arritmia pediátrica.",
+      "Distinga ritmo com pulso, bradicardia com má perfusão e paragem.",
+      "Perante deterioração, verifique oxigenação e ventilação e ative o algoritmo adequado à idade."
+    ],
+    "en": [
+      "Perfusion determines the urgency of a pediatric arrhythmia.",
+      "Distinguish a perfusing rhythm, bradycardia with poor perfusion and arrest.",
+      "With deterioration, check oxygenation and ventilation and activate the age-appropriate algorithm."
+    ]
+  },
+  "pediatric-cardiac-arrest": {
+    "source": {
+      "label": "ERC · paediatric life support",
+      "href": "https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf"
+    },
+    "es": [
+      "La ventilación eficaz es especialmente importante en la parada pediátrica.",
+      "Reconoce la parada, moviliza al equipo y coordina ventilación y compresiones.",
+      "Identifica el ritmo y sigue la secuencia pediátrica de desfibrilación si es desfibrilable."
+    ],
+    "pt": [
+      "A ventilação eficaz é particularmente importante na paragem pediátrica.",
+      "Reconheça a paragem, mobilize a equipa e coordene ventilação e compressões.",
+      "Identifique o ritmo e siga a sequência pediátrica de desfibrilhação quando indicada."
+    ],
+    "en": [
+      "Effective ventilation is particularly important in pediatric cardiac arrest.",
+      "Recognize arrest, summon the team and coordinate ventilation with compressions.",
+      "Identify the rhythm and use the pediatric shock sequence when indicated."
+    ]
+  },
+  "pediatric-status-epilepticus": {
+    "source": {
+      "label": "HSE · paediatric status epilepticus",
+      "href": "https://www2.healthservice.hse.ie/files/584/"
+    },
+    "es": [
+      "El tiempo desde el inicio y las dosis previas cambian el siguiente paso en una convulsión persistente.",
+      "Anota el inicio y toda medicación administrada antes de llegar.",
+      "Vigila ventilación y glucemia y escala si continúa la crisis según el circuito pediátrico.",
+      "Incluye las benzodiacepinas administradas fuera del hospital al decidir el paso siguiente y vigila depresión respiratoria."
+    ],
+    "pt": [
+      "O tempo desde o início e as doses anteriores alteram o próximo passo numa convulsão persistente.",
+      "Registe o início e a medicação administrada antes da chegada.",
+      "Vigie ventilação e glicemia e escale segundo o circuito pediátrico se a crise persistir.",
+      "Inclua as benzodiazepinas administradas antes da chegada ao decidir o passo seguinte e vigie depressão respiratória."
+    ],
+    "en": [
+      "Elapsed time and prior doses change the next step in a persistent pediatric seizure.",
+      "Record onset and all prehospital medication.",
+      "Monitor ventilation and glucose and escalate persistent seizures via the pediatric pathway.",
+      "Include prehospital benzodiazepines when deciding the next step and monitor for respiratory depression."
+    ]
+  },
+  "trauma-major-hemorrhage": {
+    "source": {
+      "label": "European guideline · major bleeding after trauma",
+      "href": "https://link.springer.com/article/10.1186/s13054-023-04327-7"
+    },
+    "es": [
+      "El control anatómico del sangrado debe avanzar en paralelo a la reanimación.",
+      "Busca hemorragia externa y fuentes ocultas torácicas, abdominales o pélvicas.",
+      "Coordina control definitivo y vigila temperatura, coagulación y perfusión."
+    ],
+    "pt": [
+      "O controlo anatómico da hemorragia deve avançar em paralelo com a reanimação.",
+      "Procure hemorragia externa e fontes ocultas torácicas, abdominais ou pélvicas.",
+      "Articule o controlo definitivo e vigie temperatura, coagulação e perfusão."
+    ],
+    "en": [
+      "Anatomical hemorrhage control proceeds alongside resuscitation.",
+      "Look for external bleeding and concealed thoracic, abdominal or pelvic sources.",
+      "Coordinate definitive control and monitor temperature, coagulation and perfusion."
+    ]
+  },
+  "major-burns": {
+    "source": {
+      "label": "American Burn Association · burn shock resuscitation",
+      "href": "https://pubmed.ncbi.nlm.nih.gov/38051821/"
+    },
+    "es": [
+      "La superficie y la profundidad de una quemadura afectan a la derivación y la reposición.",
+      "Registra extensión, profundidad, mecanismo, hora y líquidos previos.",
+      "Ajusta la valoración a perfusión y diuresis y reevalúa la vía aérea ante inhalación."
+    ],
+    "pt": [
+      "A extensão e a profundidade da queimadura influenciam a referenciação e a reposição.",
+      "Registe área, profundidade, mecanismo, hora e fluidos prévios.",
+      "Reavalie perfusão, diurese e via aérea perante suspeita de inalação."
+    ],
+    "en": [
+      "Burn extent and depth affect referral and fluid needs.",
+      "Record area, depth, mechanism, time and previous fluid.",
+      "Reassess perfusion, urine output and the airway when inhalation is suspected."
+    ]
+  },
+  "smoke-inhalation-toxic-injury": {
+    "source": {
+      "label": "CDC · carbon monoxide poisoning",
+      "href": "https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/index.html"
+    },
+    "es": [
+      "Una pulsioximetría convencional normal puede ocultar intoxicación por monóxido de carbono.",
+      "Pregunta por espacio cerrado y por otros afectados.",
+      "Interpreta cooximetría, exposición, síntomas neurológicos y cardíacos en conjunto.",
+      "La carboxihemoglobina puede disminuir tras retirar a la persona de la exposición o administrar oxígeno. Anota los tiempos antes de interpretar el resultado."
+    ],
+    "pt": [
+      "Uma oximetria de pulso convencional normal pode ocultar intoxicação por monóxido de carbono.",
+      "Pergunte por exposição em espaço fechado e por outras vítimas.",
+      "Interprete em conjunto co-oximetria, exposição e sintomas neurológicos e cardíacos.",
+      "A carboxi-hemoglobina pode baixar após afastamento da exposição ou administração de oxigénio. Registe os tempos antes de interpretar o resultado."
+    ],
+    "en": [
+      "Conventional pulse oximetry can look normal in carbon monoxide poisoning.",
+      "Ask about enclosed-space exposure and other affected people.",
+      "Interpret co-oximetry alongside exposure and neurological and cardiac findings.",
+      "Carboxyhemoglobin can fall after removal from exposure or administration of oxygen. Record timing when interpreting the result."
+    ]
+  },
+  "obstetric-emergencies": {
+    "source": {
+      "label": "ACOG · maternal safety and severe hypertension",
+      "href": "https://www.acog.org/community/districts-and-sections/district-ii/programs-and-resources/safe-motherhood-initiative/severe-hypertension"
+    },
+    "es": [
+      "La edad gestacional o el tiempo desde el parto cambian el diagnóstico diferencial de una urgencia obstétrica.",
+      "Valora sangrado, dolor, presión arterial, cefalea y síntomas neurológicos.",
+      "Coordina la estabilización materna y la valoración obstétrica según la situación."
+    ],
+    "pt": [
+      "A idade gestacional ou o tempo desde o parto alteram o diagnóstico diferencial de uma urgência obstétrica.",
+      "Avalie hemorragia, dor, pressão arterial, cefaleia e sintomas neurológicos.",
+      "Articule a estabilização materna e a avaliação obstétrica conforme a situação."
+    ],
+    "en": [
+      "Gestation or time since delivery changes the differential diagnosis of an obstetric emergency.",
+      "Assess bleeding, pain, blood pressure, headache and neurological symptoms.",
+      "Coordinate maternal stabilization and obstetric assessment."
+    ]
+  },
+  "hypertensive-emergencies": {
+    "source": {
+      "label": "AHA/ACC · high blood pressure guideline",
+      "href": "https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001356"
+    },
+    "es": [
+      "La lesión aguda de órgano, y no solo la cifra tensional, define la emergencia hipertensiva.",
+      "Identifica el órgano afectado y comprueba si hay embarazo, ictus o síndrome aórtico.",
+      "Usa el objetivo y la velocidad de descenso correspondientes al síndrome identificado."
+    ],
+    "pt": [
+      "A lesão aguda de órgão, além do valor tensional, define a emergência hipertensiva.",
+      "Identifique o órgão afetado e confirme gravidez, AVC ou síndrome aórtica.",
+      "Use o objetivo e a velocidade de redução adequados à síndrome identificada."
+    ],
+    "en": [
+      "Acute organ injury determines whether severe hypertension is a hypertensive emergency.",
+      "Identify the affected organ and assess for pregnancy, stroke or an aortic syndrome.",
+      "Use the target and rate of reduction appropriate to that syndrome."
+    ]
+  },
+  "iv-antihypertensive-selection": {
+    "source": {
+      "label": "ESC · hypertension guideline",
+      "href": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010"
+    },
+    "es": [
+      "Los antihipertensivos intravenosos difieren en efecto sobre frecuencia, precarga y poscarga.",
+      "Relaciona el síndrome y las contraindicaciones con las propiedades del fármaco.",
+      "Confirma presentación, monitorización y objetivo antes de la titulación."
+    ],
+    "pt": [
+      "Os anti-hipertensores intravenosos diferem no efeito sobre frequência cardíaca, pré-carga e pós-carga.",
+      "Relacione a síndrome e as contraindicações com as propriedades do fármaco.",
+      "Confirme apresentação, monitorização e objetivo antes da titulação."
+    ],
+    "en": [
+      "Intravenous antihypertensives differ in their effects on heart rate, preload and afterload.",
+      "Match the syndrome and contraindications to the drug's properties.",
+      "Verify formulation, monitoring and target before titration."
+    ]
+  },
+  "acute-respiratory-failure": {
+    "source": {
+      "label": "ATS · noninvasive respiratory support",
+      "href": "https://pubmed.ncbi.nlm.nih.gov/42371750/"
+    },
+    "es": [
+      "Hipoxemia y ventilación insuficiente pueden coexistir y requieren evaluaciones distintas.",
+      "Valora esfuerzo, consciencia, oxigenación y gasometría.",
+      "Ante deterioro, reevalúa la causa y la necesidad de soporte ventilatorio avanzado."
+    ],
+    "pt": [
+      "Hipoxemia e ventilação insuficiente podem coexistir e exigem avaliações distintas.",
+      "Avalie esforço, consciência, oxigenação e gasometria.",
+      "Perante agravamento, reavalie a causa e a necessidade de suporte ventilatório avançado."
+    ],
+    "en": [
+      "Hypoxemia and inadequate ventilation can coexist and need separate assessment.",
+      "Evaluate breathing effort, alertness, oxygenation and blood gases.",
+      "With deterioration reassess the cause and the need for advanced ventilatory support."
+    ]
+  },
+  "acute-severe-asthma": {
+    "source": {
+      "label": "GINA · acute asthma in adults",
+      "href": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=185"
+    },
+    "es": [
+      "Agotamiento, alteración de consciencia y escasa entrada de aire indican riesgo en el asma aguda.",
+      "Valora habla, uso muscular, saturación y flujo espiratorio cuando sea posible.",
+      "Juzga la respuesta por parámetros clínicos seriados y activa apoyo si empeora."
+    ],
+    "pt": [
+      "Exaustão, alteração da consciência e pouca entrada de ar indicam risco na asma aguda.",
+      "Avalie fala, esforço muscular, saturação e débito expiratório quando possível.",
+      "Avalie a resposta de forma seriada e peça apoio se houver agravamento."
+    ],
+    "en": [
+      "Exhaustion, altered consciousness and poor air entry signal high risk in acute asthma.",
+      "Assess speech, muscle use, saturation and expiratory flow when feasible.",
+      "Follow serial clinical response and escalate deterioration."
+    ]
+  },
+  "copd-exacerbation": {
+    "source": {
+      "label": "GOLD · COPD exacerbations",
+      "href": "https://goldcopd.org/wp-content/uploads/2025/12/GOLD-REPORT-2026-v1.3-8Dec2025_WMV.pdf#page=103"
+    },
+    "es": [
+      "La gasometría ayuda a distinguir hipoxemia de insuficiencia ventilatoria con acidosis.",
+      "Revisa situación basal, soporte domiciliario y causas alternativas de disnea.",
+      "Reevalúa esfuerzo, pH y CO₂ para decidir nivel de soporte."
+    ],
+    "pt": [
+      "A gasometria ajuda a distinguir hipoxemia de insuficiência ventilatória com acidose.",
+      "Reveja o estado basal, o suporte domiciliário e causas alternativas de dispneia.",
+      "Reavalie esforço, pH e CO₂ para decidir o nível de suporte."
+    ],
+    "en": [
+      "Blood gases help distinguish hypoxemia from ventilatory failure with acidosis.",
+      "Review baseline function, home respiratory support and alternative causes of dyspnea.",
+      "Reassess effort, pH and CO₂ to guide the level of support."
+    ]
+  },
+  "life-threatening-hemoptysis": {
+    "source": {
+      "label": "SCII · interventional management of hemoptysis",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10289864/"
+    },
+    "es": [
+      "La sangre en la vía aérea amenaza la ventilación incluso antes de que exista choque.",
+      "Valora la capacidad de eliminar sangre, la oxigenación y el posible lado del sangrado.",
+      "Coordina protección de la vía aérea y control del foco con los equipos necesarios."
+    ],
+    "pt": [
+      "O sangue na via aérea ameaça a ventilação mesmo antes de surgir choque.",
+      "Avalie a capacidade de eliminar sangue, a oxigenação e o lado provável da hemorragia.",
+      "Articule a proteção da via aérea e o controlo do foco com as equipas necessárias."
+    ],
+    "en": [
+      "Blood in the airway can threaten ventilation before shock develops.",
+      "Assess the ability to clear blood, oxygenation and the likely bleeding side.",
+      "Coordinate airway protection and source control with the appropriate teams."
+    ]
+  },
+  "oxygen-therapy-emergency": {
+    "source": {
+      "label": "BTS · emergency oxygen",
+      "href": "https://www.brit-thoracic.org.uk/clinical-resources/clinical-information-by-subject/oxygen/"
+    },
+    "es": [
+      "El oxígeno trata la hipoxemia y la saturación objetivo depende del riesgo de hipercapnia.",
+      "Documenta objetivo, dispositivo y aporte real al medir la saturación.",
+      "Si hay somnolencia o deterioro ventilatorio, contrasta con gasometría."
+    ],
+    "pt": [
+      "O oxigénio trata a hipoxemia e a saturação-alvo depende do risco de hipercapnia.",
+      "Registe objetivo, dispositivo e aporte real quando medir a saturação.",
+      "Perante sonolência ou deterioração ventilatória, avalie a gasometria."
+    ],
+    "en": [
+      "Oxygen treats hypoxemia and saturation targets depend on hypercapnia risk.",
+      "Document target, device and actual oxygen support when reading saturation.",
+      "Assess blood gases if alertness or ventilation worsens."
+    ]
+  },
+  "high-flow-nasal-oxygen": {
+    "source": {
+      "label": "ATS · noninvasive respiratory support",
+      "href": "https://pubmed.ncbi.nlm.nih.gov/42371750/"
+    },
+    "es": [
+      "Una saturación mejor con alto flujo puede coexistir con esfuerzo respiratorio creciente.",
+      "Registra flujo, fracción inspirada y frecuencia respiratoria junto con el trabajo respiratorio.",
+      "Reevalúa pronto la respuesta y los criterios de escalada.",
+      "Una necesidad creciente de oxígeno, mayor trabajo respiratorio o deterioro del estado mental exige revisión a pie de cama aunque la saturación esté en objetivo."
+    ],
+    "pt": [
+      "A melhoria da saturação sob alto fluxo pode coexistir com esforço respiratório crescente.",
+      "Registe débito, fração inspirada e frequência respiratória a par do esforço.",
+      "Reavalie precocemente a resposta e os critérios de escalada.",
+      "Necessidade crescente de oxigénio, maior esforço respiratório ou deterioração da consciência exigem reavaliação à cabeceira mesmo com saturação no alvo."
+    ],
+    "en": [
+      "Saturation may improve on high flow despite rising respiratory effort.",
+      "Record flow, inspired oxygen, respiratory rate and work of breathing.",
+      "Reassess early for response and signs that support must escalate.",
+      "Rising oxygen requirements, increasing work of breathing or declining consciousness warrant bedside reassessment even at the saturation target."
+    ]
+  },
+  "noninvasive-ventilation": {
+    "source": {
+      "label": "ATS · noninvasive respiratory support",
+      "href": "https://pubmed.ncbi.nlm.nih.gov/42371750/"
+    },
+    "es": [
+      "El éxito de la ventilación no invasiva depende de la indicación, la tolerancia y la respuesta precoz.",
+      "Comprueba protección de la vía aérea, fugas y sincronía con el ventilador.",
+      "Reevalúa esfuerzo, consciencia y gasometría y concreta el plan ante fracaso.",
+      "Si empeora la acidosis o se pierde la capacidad de proteger la vía aérea, solicita revisión inmediata del plan de escalada."
+    ],
+    "pt": [
+      "O êxito da ventilação não invasiva depende da indicação, tolerância e resposta precoce.",
+      "Verifique a proteção da via aérea, as fugas e a sincronia com o ventilador.",
+      "Reavalie esforço, consciência e gasometria e defina o plano perante falência.",
+      "Se a acidose se agravar ou se perder a capacidade de proteger a via aérea, peça revisão imediata do plano de escalada."
+    ],
+    "en": [
+      "Successful noninvasive ventilation depends on indication, tolerance and early response.",
+      "Check airway protection, leak and patient–ventilator synchrony.",
+      "Reassess effort, consciousness and blood gases with an explicit failure plan.",
+      "Worsening acidosis or loss of airway protection should trigger immediate review of the escalation plan."
+    ]
+  },
+  "tension-pneumothorax": {
+    "source": {
+      "label": "ERC · special circumstances in resuscitation",
+      "href": "https://www.erc.edu/media/wwufbysp/gl2025-06-spec-circ-e.pdf"
+    },
+    "es": [
+      "El aire pleural a presión puede comprometer a la vez ventilación y retorno venoso.",
+      "Busca deterioro respiratorio y circulatorio de inicio brusco en un contexto compatible.",
+      "En inestabilidad compatible, activa la descompresión urgente por el equipo capacitado sin esperar radiografía."
+    ],
+    "pt": [
+      "O ar pleural sob pressão pode comprometer simultaneamente a ventilação e o retorno venoso.",
+      "Procure deterioração respiratória e circulatória súbita num contexto compatível.",
+      "Perante instabilidade compatível, ative descompressão urgente por equipa habilitada sem aguardar radiografia."
+    ],
+    "en": [
+      "Pressurized pleural air can impair ventilation and venous return together.",
+      "Look for abrupt respiratory and circulatory decline in a compatible setting.",
+      "In a compatible unstable patient activate urgent decompression by a trained team without waiting for radiography."
+    ]
+  },
+  "observation-discharge": {
+    "source": {
+      "label": "ACEP · emergency department observation services",
+      "href": "https://www.acep.org/siteassets/new-pdfs/policy-statements/emergency-department-observation-services.pdf"
+    },
+    "es": [
+      "La observación permite poner a prueba una hipótesis clínica mediante cambios medibles en el tiempo.",
+      "Define qué variable se repetirá, cuándo y con qué criterio se cambiará el destino.",
+      "Documenta resultados pendientes, responsable y signos de retorno."
+    ],
+    "pt": [
+      "A observação permite testar uma hipótese clínica através de alterações mensuráveis ao longo do tempo.",
+      "Defina o parâmetro, o prazo de reavaliação e o critério que altera o destino.",
+      "Documente resultados pendentes, responsável e sinais de alarme."
+    ],
+    "en": [
+      "Observation tests a clinical hypothesis through measurable change over time.",
+      "Define what to repeat, when to repeat it and what changes disposition.",
+      "Assign ownership of pending results and document return precautions."
+    ],
+    "additionalReferences": [
+      {
+        "label": "JACEP Open · emergency department observation implementation guide",
+        "href": "https://www.sciencedirect.com/science/article/pii/S2688115224008282"
+      }
+    ]
+  },
+  "status-epilepticus": {
+    "source": {
+      "label": "NICE NG217 · status epilepticus",
+      "href": "https://www.nice.org.uk/guidance/ng217/chapter/treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures"
+    },
+    "es": [
+      "Una convulsión prolongada y las crisis repetidas sin recuperación comparten riesgo de progresión.",
+      "Registra la hora de inicio, la recuperación y el tratamiento ya administrado.",
+      "Reevalúa vía aérea, glucemia y persistencia de actividad convulsiva. Considera actividad no convulsiva si no despierta.",
+      "Ante una crisis prolongada en una persona que ya recibió benzodiacepinas, verifica fármaco, vía, cantidad y hora antes de decidir la medicación siguiente."
+    ],
+    "pt": [
+      "Uma convulsão prolongada e crises repetidas sem recuperação têm risco de progressão.",
+      "Registe a hora de início, a recuperação e o tratamento já administrado.",
+      "Reavalie via aérea, glicemia e atividade convulsiva. Considere atividade não convulsiva se não despertar.",
+      "Numa crise prolongada após benzodiazepinas, confirme fármaco, via, quantidade e hora antes de decidir a medicação seguinte."
+    ],
+    "en": [
+      "A prolonged seizure and recurrent seizures without recovery both risk progression.",
+      "Record onset, recovery and treatment already given.",
+      "Reassess the airway, glucose and seizure activity, including possible nonconvulsive activity if consciousness does not recover.",
+      "For prolonged seizure after benzodiazepines, verify the drug, route, amount and time before deciding the next medication."
+    ]
+  },
+  "altered-consciousness": {
+    "source": {
+      "label": "ACR · altered mental status, coma and delirium",
+      "href": "https://acsearch.acr.org/docs/3102409/Narrative/"
+    },
+    "es": [
+      "La alteración de conciencia puede tener causas estructurales, metabólicas, tóxicas o infecciosas.",
+      "Comprueba ventilación, oxigenación y glucemia y compara con el estado basal.",
+      "La focalidad o la sospecha de lesión intracraneal orientan hacia imagen cerebral urgente."
+    ],
+    "pt": [
+      "A alteração da consciência pode ter causa estrutural, metabólica, tóxica ou infecciosa.",
+      "Verifique ventilação, oxigenação e glicemia e compare com o estado basal.",
+      "A focalidade ou suspeita de lesão intracraniana orientam para imagiologia cerebral urgente."
+    ],
+    "en": [
+      "Altered consciousness can have structural, metabolic, toxic or infectious causes.",
+      "Check ventilation, oxygenation and glucose and establish baseline.",
+      "Focal neurological findings or suspected intracranial pathology guide urgent brain imaging."
+    ],
+    "focusedDecision": {
+      "es": {
+        "question": "¿Hay focalidad neurológica nueva o sospecha de lesión intracraneal?",
+        "yes": "Tras atender las amenazas inmediatas, activa evaluación neurológica e imagen cerebral urgente según la presentación.",
+        "no": "Investiga causas metabólicas, tóxicas e infecciosas y reevalúa. La persistencia sin explicación puede cambiar la indicación de imagen."
+      },
+      "pt": {
+        "question": "Há défice neurológico focal recente ou suspeita de lesão intracraniana?",
+        "yes": "Após tratar as ameaças imediatas, ative avaliação neurológica e imagiologia cerebral urgente segundo a apresentação.",
+        "no": "Investigue causas metabólicas, tóxicas e infeciosas e reavalie. A persistência sem explicação pode alterar a indicação de imagem."
+      },
+      "en": {
+        "question": "Is there a new focal neurological deficit or suspected intracranial pathology?",
+        "yes": "After addressing immediate threats, activate neurological assessment and urgent brain imaging appropriate to presentation.",
+        "no": "Investigate metabolic, toxic and infectious causes and reassess. Persistent unexplained impairment can change the indication for imaging."
+      }
+    }
+  },
+  "headache-sah": {
+    "source": {
+      "label": "AHA/ASA · aneurysmal subarachnoid hemorrhage",
+      "href": "https://pubmed.ncbi.nlm.nih.gov/37212182/"
+    },
+    "es": [
+      "El tiempo hasta la máxima intensidad ayuda a reconocer una cefalea en trueno.",
+      "Registra inicio, pico, exploración neurológica y momento de la TC.",
+      "Si persiste sospecha de hemorragia subaracnoidea tras la imagen inicial, completa el estudio según el contexto."
+    ],
+    "pt": [
+      "O tempo até à intensidade máxima ajuda a reconhecer uma cefaleia em trovoada.",
+      "Registe início, pico, exame neurológico e momento da TC.",
+      "Se persistir suspeita de hemorragia subaracnoide após a imagem inicial, complete a investigação segundo o contexto."
+    ],
+    "en": [
+      "Time to peak intensity helps identify thunderclap headache.",
+      "Record onset, peak, neurological findings and timing of CT.",
+      "Persistent suspicion of subarachnoid hemorrhage after initial imaging warrants further evaluation appropriate to context."
+    ]
+  },
+  "cns-infection": {
+    "source": {
+      "label": "WHO · meningitis diagnosis, treatment and care",
+      "href": "https://www.who.int/publications/i/item/9789240108042"
+    },
+    "es": [
+      "La sospecha de meningitis requiere coordinar diagnóstico microbiológico y tratamiento urgente.",
+      "Valora estabilidad y seguridad de la punción lumbar.",
+      "Obtén muestras cuando sea seguro sin retrasar el tratamiento de una infección probable."
+    ],
+    "pt": [
+      "A suspeita de meningite exige articular o diagnóstico microbiológico e o tratamento urgente.",
+      "Avalie estabilidade e segurança da punção lombar.",
+      "Colha amostras quando for seguro sem atrasar o tratamento de uma infeção provável."
+    ],
+    "en": [
+      "Suspected meningitis requires coordinated microbiological diagnosis and urgent treatment.",
+      "Assess stability and lumbar puncture safety.",
+      "Obtain specimens when safe without delaying treatment of likely infection."
+    ]
+  },
+  "traumatic-intracranial-mass-effect": {
+    "source": {
+      "label": "ACS · management of traumatic brain injury",
+      "href": "https://www.facs.org/media/vgfgjpfk/best-practices-guidelines-traumatic-brain-injury.pdf"
+    },
+    "es": [
+      "Un hematoma o edema traumático pueden provocar deterioro por compresión intracraneal.",
+      "Compara pupilas, respuesta motora y nivel de consciencia con los registros previos.",
+      "Activa reevaluación radiológica y neuroquirúrgica ante un cambio y evita hipoxia e hipotensión."
+    ],
+    "pt": [
+      "Um hematoma ou edema traumático podem causar deterioração por compressão intracraniana.",
+      "Compare pupilas, resposta motora e consciência com os registos anteriores.",
+      "Ative reavaliação imagiológica e neurocirúrgica perante alterações e evite hipóxia e hipotensão."
+    ],
+    "en": [
+      "A traumatic hematoma or edema can cause deterioration through intracranial compression.",
+      "Compare pupils, motor response and consciousness with prior findings.",
+      "Seek imaging and neurosurgical reassessment after deterioration and avoid hypoxia and hypotension."
+    ]
+  },
+  "acute-spinal-cord-compression": {
+    "source": {
+      "label": "NICE NG234 · metastatic spinal cord compression",
+      "href": "https://www.nice.org.uk/guidance/ng234/chapter/Recommendations"
+    },
+    "es": [
+      "Dolor espinal nuevo con déficit motor, sensitivo o esfinteriano puede anunciar compresión medular.",
+      "Delimita el nivel clínico, evolución y antecedentes de cáncer, trauma o infección.",
+      "Activa valoración especializada e imagen urgente según la causa sospechada."
+    ],
+    "pt": [
+      "Dor vertebral recente com défice motor, sensitivo ou esfincteriano pode indicar compressão medular.",
+      "Delimite o nível clínico, a evolução e antecedentes de cancro, trauma ou infeção.",
+      "Ative avaliação especializada e imagiologia urgente segundo a causa suspeita."
+    ],
+    "en": [
+      "New spinal pain with motor, sensory or sphincter changes may signal cord compression.",
+      "Establish the level, trajectory and history of cancer, trauma or infection.",
+      "Activate urgent specialist and imaging pathways appropriate to the suspected cause."
+    ],
+    "additionalReferences": [
+      {
+        "label": "AO Spine/Praxis · acute traumatic spinal cord injury",
+        "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10964888/"
+      }
+    ]
+  },
+  "cauda-equina-conus-emergency": {
+    "source": {
+      "label": "GIRFT · suspected cauda equina syndrome",
+      "href": "https://gettingitrightfirsttime.co.uk/wp-content/uploads/2026/04/National-Suspected-Cauda-Equina-Pathway-March-2026.pdf"
+    },
+    "es": [
+      "Las alteraciones urinarias nuevas pueden preceder a una retención completa en el síndrome de cola de caballo.",
+      "Pregunta por sensibilidad perineal, micción, función intestinal y síntomas en ambas piernas.",
+      "Si existe sospecha clínica, activa la vía de RM y valoración espinal urgente."
+    ],
+    "pt": [
+      "Alterações urinárias recentes podem preceder retenção completa na síndrome da cauda equina.",
+      "Pergunte pela sensibilidade perineal, micção, função intestinal e sintomas em ambas as pernas.",
+      "Perante suspeita clínica, ative a via de RM e avaliação urgente da coluna."
+    ],
+    "en": [
+      "New urinary symptoms may precede complete retention in cauda equina syndrome.",
+      "Ask about perineal sensation, bladder and bowel function and symptoms in both legs.",
+      "Clinical suspicion warrants the urgent MRI and spinal assessment pathway."
+    ]
+  },
+  "upper-gi-bleeding": {
+    "source": {
+      "label": "ESGE · upper gastrointestinal bleeding",
+      "href": "https://www.esge.com/assets/downloads/pdfs/guidelines/2026_a-2863-8314.pdf"
+    },
+    "es": [
+      "La repercusión de una hemorragia digestiva alta depende de la pérdida activa y de la reserva del paciente.",
+      "Evalúa perfusión, comorbilidad, fármacos y signos de hepatopatía.",
+      "Coordina estabilización y endoscopia y aplica una escala de riesgo en su población válida."
+    ],
+    "pt": [
+      "O impacto da hemorragia digestiva alta depende da perda ativa e da reserva do doente.",
+      "Avalie perfusão, comorbilidades, medicação e sinais de hepatopatia.",
+      "Articule estabilização e endoscopia e aplique uma escala de risco na população adequada."
+    ],
+    "en": [
+      "The impact of upper GI bleeding depends on active loss and physiological reserve.",
+      "Assess perfusion, comorbidity, medicines and evidence of liver disease.",
+      "Coordinate stabilization and endoscopy and use risk scores within their validated population."
+    ]
+  },
+  "lower-gi-bleeding": {
+    "source": {
+      "label": "ESGE · acute lower gastrointestinal bleeding",
+      "href": "https://www.esge.com/assets/downloads/pdfs/guidelines/2021_a_1496_8969.pdf"
+    },
+    "es": [
+      "La hematoquecia con inestabilidad también puede proceder de una hemorragia digestiva alta rápida.",
+      "Evalúa sangrado actual, perfusión y tratamientos antitrombóticos.",
+      "Coordina localización del foco según actividad del sangrado y estabilidad."
+    ],
+    "pt": [
+      "A hematoquézia com instabilidade também pode surgir de uma hemorragia digestiva alta rápida.",
+      "Avalie hemorragia em curso, perfusão e terapêutica antitrombótica.",
+      "Articule a localização do foco segundo a atividade hemorrágica e a estabilidade."
+    ],
+    "en": [
+      "Hematochezia with instability can reflect brisk upper GI bleeding.",
+      "Assess ongoing bleeding, perfusion and antithrombotic exposure.",
+      "Coordinate source localization according to activity and stability."
+    ]
+  },
+  "acute-mesenteric-ischemia": {
+    "source": {
+      "label": "ESVS · mesenteric vascular disease",
+      "href": "https://pubmed.ncbi.nlm.nih.gov/40513642/"
+    },
+    "es": [
+      "El dolor intenso con escasos hallazgos iniciales puede preceder al peritonismo en la isquemia mesentérica.",
+      "Busca factores embólicos o de bajo flujo y valora el dolor en serie.",
+      "Un lactato inicial normal no descarta la enfermedad ni debe retrasar la angio-TC si hay sospecha."
+    ],
+    "pt": [
+      "Dor intensa com poucos achados iniciais pode preceder o peritonismo na isquemia mesentérica.",
+      "Procure risco embólico ou baixo débito e reavalie a dor.",
+      "Um lactato inicial normal não exclui a doença nem deve atrasar a angio-TC perante suspeita."
+    ],
+    "en": [
+      "Severe pain with limited early findings can precede peritonism in mesenteric ischemia.",
+      "Look for embolic and low-flow risks and reassess pain.",
+      "An initially normal lactate does not exclude the condition or justify delaying CT angiography when suspected."
+    ]
+  },
+  "acute-abdomen": {
+    "source": {
+      "label": "ACR · acute nonlocalized abdominal pain",
+      "href": "https://acsearch.acr.org/docs/69467/Narrative/"
+    },
+    "es": [
+      "La localización y la evolución del dolor ayudan a distinguir mecanismos viscerales y peritoneales.",
+      "Busca inestabilidad, defensa, embarazo posible y cirugías previas.",
+      "Repite la exploración tras analgesia y elige imagen según la pregunta clínica."
+    ],
+    "pt": [
+      "A localização e a evolução da dor ajudam a distinguir mecanismos viscerais e peritoneais.",
+      "Procure instabilidade, defesa, possibilidade de gravidez e cirurgias prévias.",
+      "Repita o exame após analgesia e escolha imagem segundo a pergunta clínica."
+    ],
+    "en": [
+      "Pain location and evolution help distinguish visceral and peritoneal patterns.",
+      "Look for instability, guarding, possible pregnancy and prior surgery.",
+      "Repeat examination after analgesia and match imaging to the clinical question."
+    ]
+  },
+  "abdominal-aortic-aneurysm": {
+    "source": {
+      "label": "ESVS · abdominal aorto-iliac aneurysms",
+      "href": "https://pubmed.ncbi.nlm.nih.gov/38307694/"
+    },
+    "es": [
+      "La ecografía a pie de cama puede identificar un aneurisma sin demostrar si se ha roto.",
+      "Relaciona dolor abdominal o lumbar, síncope y perfusión con los hallazgos.",
+      "Activa valoración vascular urgente y adapta la imagen a la estabilidad del paciente."
+    ],
+    "pt": [
+      "A ecografia à cabeceira pode identificar um aneurisma sem demonstrar se ocorreu rotura.",
+      "Relacione dor abdominal ou lombar, síncope e perfusão com os achados.",
+      "Ative avaliação vascular urgente e adapte a imagiologia à estabilidade do doente."
+    ],
+    "en": [
+      "Bedside ultrasound may identify an aneurysm without establishing rupture.",
+      "Relate abdominal or back pain, syncope and perfusion to the findings.",
+      "Obtain urgent vascular assessment and tailor imaging to stability."
+    ]
+  },
+  "urologic-emergencies": {
+    "source": {
+      "label": "EAU · urolithiasis, infected obstruction",
+      "href": "https://uroweb.org/guidelines/urolithiasis/chapter/guidelines"
+    },
+    "es": [
+      "Un sistema urinario obstruido e infectado requiere control urgente del foco.",
+      "Busca fiebre, sepsis, anuria y datos de obstrucción.",
+      "Ante infección con obstrucción, coordina valoración urológica para drenaje urgente."
+    ],
+    "pt": [
+      "Um sistema urinário obstruído e infetado exige controlo urgente do foco.",
+      "Procure febre, sépsis, anúria e sinais de obstrução.",
+      "Perante infeção com obstrução, articule avaliação urológica para drenagem urgente."
+    ],
+    "en": [
+      "An infected obstructed urinary system requires urgent source control.",
+      "Look for fever, sepsis, anuria and evidence of obstruction.",
+      "Arrange urgent urological drainage assessment when infection and obstruction coexist."
+    ]
+  },
+  "endocrine-metabolic": {
+    "source": {
+      "label": "Society for Endocrinology · adrenal crisis",
+      "href": "https://www.endocrinology.org/clinical-practice/clinical-guidance/adrenal-crisis/"
+    },
+    "es": [
+      "Las crisis endocrinas pueden presentarse como choque, vómitos o alteración de consciencia.",
+      "Mide glucosa y relaciona electrolitos y equilibrio ácido-base con el contexto.",
+      "Revisa exposición a insulina, corticoides y fármacos tiroideos y dirige la investigación a la causa."
+    ],
+    "pt": [
+      "As crises endócrinas podem manifestar-se por choque, vómitos ou alteração da consciência.",
+      "Meça a glicemia e relacione os eletrólitos e o equilíbrio ácido-base com o contexto.",
+      "Reveja insulina, corticoides e fármacos tiroideus e dirija a investigação à causa."
+    ],
+    "en": [
+      "Endocrine crises can present with shock, vomiting or altered consciousness.",
+      "Check glucose and interpret electrolytes and acid–base status in context.",
+      "Review insulin, steroid and thyroid medicines to direct further investigations."
+    ]
+  },
+  "adrenal-crisis": {
+    "source": {
+      "label": "Society for Endocrinology · adrenal crisis",
+      "href": "https://www.endocrinology.org/clinical-practice/clinical-guidance/adrenal-crisis/"
+    },
+    "es": [
+      "El estrés agudo puede superar la reserva de cortisol, especialmente tras omitir corticoides.",
+      "Busca dependencia de esteroides, vómitos, hipotensión e hipoglucemia.",
+      "La sospecha de crisis exige activar el tratamiento urgente sin esperar el cortisol."
+    ],
+    "pt": [
+      "O stress agudo pode exceder a reserva de cortisol, sobretudo após omissão de corticoides.",
+      "Procure dependência de esteroides, vómitos, hipotensão e hipoglicemia.",
+      "A suspeita de crise exige ativar o tratamento urgente sem aguardar o cortisol."
+    ],
+    "en": [
+      "Acute stress can exceed cortisol reserve, particularly after omitted steroids.",
+      "Check steroid dependence, vomiting, hypotension and hypoglycemia.",
+      "Suspected adrenal crisis requires emergency treatment without waiting for cortisol results."
+    ]
+  },
+  "thyroid-storm": {
+    "source": {
+      "label": "European Thyroid Journal · thyroid storm consensus",
+      "href": "https://pubmed.ncbi.nlm.nih.gov/42554462/"
+    },
+    "es": [
+      "La presentación sistémica distingue la tormenta tiroidea de una tirotoxicosis sin descompensación.",
+      "Busca fiebre, alteración mental, insuficiencia cardíaca y un desencadenante.",
+      "Si hay fallo cardíaco o choque, revisa el riesgo hemodinámico antes de cualquier bloqueo beta."
+    ],
+    "pt": [
+      "A apresentação sistémica distingue a tempestade tiroideia de uma tirotoxicose sem descompensação.",
+      "Procure febre, alteração mental, insuficiência cardíaca e um fator precipitante.",
+      "Em insuficiência cardíaca ou choque, reveja o risco hemodinâmico antes de qualquer bloqueio beta."
+    ],
+    "en": [
+      "Systemic decompensation distinguishes thyroid storm from uncomplicated thyrotoxicosis.",
+      "Assess fever, mentation, heart failure and precipitants.",
+      "With heart failure or shock, review hemodynamic risk before beta blockade."
+    ]
+  },
+  "myxedema-coma": {
+    "source": {
+      "label": "European Thyroid Journal · decompensated hypothyroidism consensus",
+      "href": "https://pubmed.ncbi.nlm.nih.gov/42466568/"
+    },
+    "es": [
+      "La descompensación hipotiroidea grave puede manifestarse por hipoventilación, hipotermia y alteración de consciencia.",
+      "Busca infección, sedantes y otros desencadenantes y comprueba glucemia y sodio.",
+      "Activa soporte intensivo y contempla insuficiencia suprarrenal asociada al planificar tratamiento tiroideo."
+    ],
+    "pt": [
+      "A descompensação hipotiroideia grave pode apresentar-se com hipoventilação, hipotermia e alteração da consciência.",
+      "Procure infeção, sedativos e outros precipitantes e confirme glicemia e sódio.",
+      "Ative suporte intensivo e considere insuficiência suprarrenal associada ao planear terapêutica tiroideia."
+    ],
+    "en": [
+      "Severe decompensated hypothyroidism can present with hypoventilation, hypothermia and altered mentation.",
+      "Look for infection, sedatives and other triggers and check glucose and sodium.",
+      "Arrange intensive support and account for possible adrenal insufficiency when planning thyroid therapy."
+    ]
+  },
+  "diabetic-ketoacidosis-hhs": {
+    "source": {
+      "label": "ADA · diabetes care in the hospital",
+      "href": "https://doi.org/10.2337/dc26-S016"
+    },
+    "es": [
+      "Cetonemia y acidosis distinguen la cetoacidosis de una hiperglucemia aislada. Puede coexistir hiperosmolalidad.",
+      "Valora volemia, potasio, cetonas, pH y osmolalidad antes de elegir la vía clínica.",
+      "Si baja la glucemia, continúa evaluando cetosis y acidosis para establecer si se ha resuelto la crisis.",
+      "Si el potasio está bajo o sigue sin conocerse, determina su valor y aplica la vía de seguridad correspondiente antes de iniciar insulina."
+    ],
+    "pt": [
+      "Cetonemia e acidose distinguem cetoacidose de hiperglicemia isolada. Pode coexistir hiperosmolalidade.",
+      "Avalie volemia, potássio, cetonas, pH e osmolalidade antes de escolher a via clínica.",
+      "Se a glicemia baixar, continue a avaliar cetose e acidose para determinar se a crise resolveu.",
+      "Se o potássio estiver baixo ou for desconhecido, confirme o valor e aplique a via de segurança correspondente antes de iniciar insulina."
+    ],
+    "en": [
+      "Ketonemia and acidosis distinguish ketoacidosis from isolated hyperglycemia, and hyperosmolality can coexist.",
+      "Assess volume status, potassium, ketones, pH and osmolality before choosing the pathway.",
+      "Falling glucose alone does not establish resolution of ketosis or acidosis.",
+      "If potassium is low or unknown, establish its value and follow the potassium safety pathway before starting insulin."
+    ],
+    "additionalReferences": [
+      {
+        "label": "ADA/EASD and partners · hyperglycemic crises in adults",
+        "href": "https://doi.org/10.2337/dci24-0032"
+      }
+    ]
+  },
+  "acid-base-emergencies": {
+    "source": {
+      "label": "SRLF/SFMU · metabolic acidosis",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6695455/"
+    },
+    "es": [
+      "Un pH cercano al normal puede ocultar dos trastornos ácido-base opuestos.",
+      "Identifica la alteración primaria y compara la compensación observada con la esperada.",
+      "Si discrepan, busca un segundo proceso y contrasta lactato, cetonas y función renal."
+    ],
+    "pt": [
+      "Um pH próximo do normal pode ocultar duas perturbações ácido-base opostas.",
+      "Identifique a alteração primária e compare a compensação observada com a esperada.",
+      "Se divergirem, procure um segundo processo e relacione lactato, cetonas e função renal."
+    ],
+    "en": [
+      "A near-normal pH can conceal opposing acid–base disturbances.",
+      "Identify the primary disorder and compare observed with expected compensation.",
+      "If they diverge, look for a second process and assess lactate, ketones and renal function."
+    ]
+  },
+  "aki-nephrology": {
+    "source": {
+      "label": "KDIGO · acute kidney injury",
+      "href": "https://kdigo.org/guidelines/acute-kidney-injury/"
+    },
+    "es": [
+      "La creatinina cambia con retraso y debe interpretarse junto con diuresis y situación basal.",
+      "Revisa perfusión, exposición a nefrotóxicos y posible obstrucción.",
+      "Busca sobrecarga, hiperpotasemia, acidosis o complicaciones urémicas que puedan exigir soporte urgente."
+    ],
+    "pt": [
+      "A creatinina altera-se com atraso e deve ser interpretada com a diurese e o valor basal.",
+      "Reveja perfusão, exposição a nefrotóxicos e possível obstrução.",
+      "Procure sobrecarga, hipercaliemia, acidose ou complicações urémicas que possam exigir suporte urgente."
+    ],
+    "en": [
+      "Creatinine can lag behind injury and must be interpreted with urine output and baseline function.",
+      "Review perfusion, nephrotoxins and possible obstruction.",
+      "Look for overload, hyperkalemia, acidosis or uremic complications requiring urgent support."
+    ]
+  },
+  "rhabdomyolysis": {
+    "source": {
+      "label": "AAST · rhabdomyolysis clinical consensus",
+      "href": "https://pubmed.ncbi.nlm.nih.gov/35136842/"
+    },
+    "es": [
+      "El daño muscular libera potasio y mioglobina y puede acompañarse de lesión renal.",
+      "Busca inmovilización, ejercicio intenso, fármacos, trauma y signos compartimentales.",
+      "Sigue potasio, función renal, diuresis y CK y revisa la tolerancia a fluidos."
+    ],
+    "pt": [
+      "A lesão muscular liberta potássio e mioglobina e pode associar-se a lesão renal.",
+      "Procure imobilização, exercício intenso, fármacos, trauma e sinais compartimentais.",
+      "Vigie potássio, função renal, diurese e CK e reveja a tolerância aos fluidos."
+    ],
+    "en": [
+      "Muscle injury releases potassium and myoglobin and can cause kidney injury.",
+      "Check for immobilization, exertion, drugs, trauma and compartment signs.",
+      "Follow potassium, renal function, urine output and CK and reassess fluid tolerance."
+    ]
+  },
+  "acute-liver-failure": {
+    "source": {
+      "label": "ACG · acute liver failure",
+      "href": "https://doi.org/10.14309/ajg.0000000000002340"
+    },
+    "es": [
+      "La aparición de encefalopatía con coagulopatía en una lesión hepática aguda cambia el pronóstico y el destino.",
+      "Reconstruye exposiciones, especialmente paracetamol, y mide glucosa e INR.",
+      "Ante sospecha de fallo hepático agudo, contacta precozmente con cuidados intensivos y centro de trasplante."
+    ],
+    "pt": [
+      "Encefalopatia e coagulopatia numa lesão hepática aguda alteram prognóstico e destino.",
+      "Reconstitua as exposições, sobretudo paracetamol, e meça glicemia e INR.",
+      "Perante suspeita de insuficiência hepática aguda, contacte cedo cuidados intensivos e centro de transplante."
+    ],
+    "en": [
+      "Encephalopathy and coagulopathy in acute hepatic injury change prognosis and disposition.",
+      "Reconstruct exposures, particularly acetaminophen, and check glucose and INR.",
+      "Suspected acute liver failure warrants early intensive care and transplant-center contact."
+    ]
+  },
+  "pancreatitis": {
+    "source": {
+      "label": "ACG · acute pancreatitis",
+      "href": "https://pubmed.ncbi.nlm.nih.gov/38857482/"
+    },
+    "es": [
+      "La disfunción orgánica persistente identifica mayor gravedad que una elevación aislada de lipasa.",
+      "Relaciona dolor, enzimas e imagen y busca una causa biliar.",
+      "Reevalúa volemia y función orgánica. Si hay colangitis, activa valoración urgente de drenaje."
+    ],
+    "pt": [
+      "A disfunção orgânica persistente indica maior gravidade do que uma elevação isolada da lipase.",
+      "Relacione dor, enzimas e imagem e procure uma causa biliar.",
+      "Reavalie volemia e função orgânica. Perante colangite, ative avaliação urgente para drenagem."
+    ],
+    "en": [
+      "Persistent organ dysfunction conveys more severity information than lipase elevation alone.",
+      "Relate pain, enzymes and imaging and assess for a biliary cause.",
+      "Reassess volume and organ function and arrange urgent drainage assessment for cholangitis."
+    ]
+  },
+  "hematology-oncology": {
+    "source": {
+      "label": "NICE CG151 · neutropenic sepsis",
+      "href": "https://www.nice.org.uk/guidance/cg151/resources/neutropenic-sepsis-prevention-and-management-in-people-with-cancer-pdf-35109626262469"
+    },
+    "es": [
+      "La fiebre o el deterioro tras tratamiento oncológico pueden preceder a la confirmación de neutropenia.",
+      "Confirma quimioterapia reciente, signos de infección y accesos vasculares.",
+      "Activa la atención de sepsis neutropénica ante sospecha y valora otras urgencias, como lisis tumoral o leucostasis."
+    ],
+    "pt": [
+      "Febre ou agravamento após terapêutica oncológica podem preceder a confirmação de neutropenia.",
+      "Confirme quimioterapia recente, sinais de infeção e acessos vasculares.",
+      "Ative a via de sépsis neutropénica perante suspeita e avalie lise tumoral ou leucostase quando indicadas."
+    ],
+    "en": [
+      "Fever or deterioration after cancer therapy can precede laboratory confirmation of neutropenia.",
+      "Check recent chemotherapy, infection signs and vascular access.",
+      "Activate suspected neutropenic-sepsis care and assess for other emergencies such as tumor lysis or leukostasis."
+    ]
+  },
+  "anticoagulation-reversal": {
+    "source": {
+      "label": "EMA · andexanet alfa product information",
+      "href": "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf"
+    },
+    "es": [
+      "La decisión de reversión depende del anticoagulante, el sangrado y la exposición residual.",
+      "Identifica molécula exacta, última toma, función renal y localización del sangrado.",
+      "Ante hemorragia crítica, coordina hemostasia y reversión específica y reevalúa el riesgo trombótico.",
+      "Si se desconoce el fármaco o el momento de la última toma, verifica envase, prescripción y dispensación porque el antídoto depende del agente."
+    ],
+    "pt": [
+      "A decisão de reversão depende do anticoagulante, da hemorragia e da exposição residual.",
+      "Identifique a molécula exata, a última toma, a função renal e o local da hemorragia.",
+      "Perante hemorragia crítica, articule hemostase e reversão específica e reavalie o risco trombótico.",
+      "Se o fármaco ou a hora da última toma forem desconhecidos, confirme embalagem, prescrição e dispensa porque o antídoto depende do agente."
+    ],
+    "en": [
+      "Reversal depends on the anticoagulant, bleeding severity and residual exposure.",
+      "Identify the exact agent, last dose, renal function and bleeding site.",
+      "For critical bleeding coordinate hemostasis and agent-specific reversal and reassess thrombosis risk.",
+      "If the agent or last dose is unknown, verify the package, prescription and dispensing history. The appropriate reversal agent depends on the drug."
+    ],
+    "additionalReferences": [
+      {
+        "label": "ACC · management of oral anticoagulant-related bleeding",
+        "href": "https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2020/07/10/11/26/2020-acc-expert-consensus-decision-pathway-on-bleeding"
+      }
+    ]
+  },
+  "medication-selection-safety": {
+    "source": {
+      "label": "WHO · medication safety",
+      "href": "https://www.who.int/publications/i/item/9789240062764"
+    },
+    "es": [
+      "El mismo principio activo puede presentarse con distintas concentraciones, vías y límites.",
+      "Reconcilia alergias, medicación previa, indicación y función renal o hepática.",
+      "Ante una discrepancia entre volumen y dosis, detente y comprueba la presentación concreta.",
+      "Para convertir una dosis en volumen, verifica la concentración final tras la preparación. Dos viales con el mismo nombre pueden tener concentraciones distintas."
+    ],
+    "pt": [
+      "O mesmo princípio ativo pode ter concentrações, vias e limites diferentes.",
+      "Reconcilie alergias, medicação habitual, indicação e função renal ou hepática.",
+      "Perante discrepância entre volume e dose, interrompa e confira a apresentação concreta.",
+      "Para converter uma dose em volume, confirme a concentração final após a preparação. Dois frascos com o mesmo nome podem ter concentrações diferentes."
+    ],
+    "en": [
+      "The same active ingredient can have different strengths, routes and limits.",
+      "Reconcile allergies, prior medication, indication and renal or hepatic function.",
+      "If volume and dose disagree, stop and verify the exact presentation.",
+      "When converting dose to volume, verify the final concentration after preparation. Vials with the same drug name may have different strengths."
+    ],
+    "additionalReferences": [
+      {
+        "label": "WHO · concentrated injectable medicines",
+        "href": "https://www.who.int/docs/default-source/patient-safety/high5s/cim-factsheet.pdf"
+      }
+    ]
+  },
+  "ophthalmology-emergencies": {
+    "source": {
+      "label": "College of Optometrists · chemical eye trauma",
+      "href": "https://www.college-optometrists.org/clinical-guidance/clinical-management-guidelines/trauma_chemical"
+    },
+    "es": [
+      "Una quemadura química ocular sigue lesionando mientras persista el agente.",
+      "Inicia irrigación inmediata y comprueba el pH de forma seriada.",
+      "La sospecha de globo abierto requiere protección sin presión y valoración oftalmológica urgente."
+    ],
+    "pt": [
+      "Uma queimadura química ocular continua a causar lesão enquanto o agente persistir.",
+      "Inicie irrigação imediata e controle o pH de forma seriada.",
+      "A suspeita de ferida aberta do globo exige proteção sem pressão e avaliação oftalmológica urgente."
+    ],
+    "en": [
+      "A chemical eye exposure continues to injure while the agent remains.",
+      "Begin immediate irrigation and follow ocular pH.",
+      "Suspected open globe requires pressure-free protection and urgent ophthalmology assessment."
+    ]
+  },
+  "ent-emergencies": {
+    "source": {
+      "label": "ENT UK · adult severe sore throat",
+      "href": "https://www.entuk.org/_userfiles/pages/files/resources/adult_sore_throat_clinical_guideline.pdf"
+    },
+    "es": [
+      "Estridor y dificultad para manejar secreciones apuntan a posible compromiso de la vía aérea superior.",
+      "Evalúa voz, deglución, respiración y progresión del cuadro.",
+      "Solicita ayuda de vía aérea y otorrinolaringología ante obstrucción o sangrado importante."
+    ],
+    "pt": [
+      "Estridor e incapacidade para gerir secreções sugerem compromisso da via aérea superior.",
+      "Avalie voz, deglutição, respiração e progressão.",
+      "Peça apoio de via aérea e otorrinolaringologia perante obstrução ou hemorragia importante."
+    ],
+    "en": [
+      "Stridor and inability to handle secretions can indicate upper-airway compromise.",
+      "Assess voice, swallowing, breathing and progression.",
+      "Involve airway and ENT teams for obstruction or significant bleeding."
+    ]
+  },
+  "dermatology-severe": {
+    "source": {
+      "label": "S3 guideline · epidermal necrolysis",
+      "href": "https://onlinelibrary.wiley.com/doi/full/10.1111/ddg.15515"
+    },
+    "es": [
+      "El dolor cutáneo, las mucosas afectadas y el desprendimiento epidérmico orientan a una reacción cutánea grave.",
+      "Reconstruye la cronología de cada medicamento y la extensión de la lesión.",
+      "Ante progresión rápida o repercusión sistémica, activa valoración especializada urgente."
+    ],
+    "pt": [
+      "Dor cutânea, envolvimento de mucosas e descolamento epidérmico sugerem reação cutânea grave.",
+      "Reconstitua a cronologia de cada fármaco e a extensão da lesão.",
+      "Perante progressão rápida ou repercussão sistémica, ative avaliação especializada urgente."
+    ],
+    "en": [
+      "Skin pain, mucosal involvement and epidermal detachment suggest a severe cutaneous reaction.",
+      "Reconstruct the medication timeline and extent of disease.",
+      "Escalate rapid progression or systemic illness to urgent specialist assessment."
+    ]
+  },
+  "soft-tissue-infections": {
+    "source": {
+      "label": "IDSA · skin and soft tissue infections",
+      "href": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+    },
+    "es": [
+      "La infección necrosante puede extenderse bajo una piel aún poco llamativa.",
+      "Busca dolor desproporcionado, progresión rápida, necrosis o toxicidad sistémica.",
+      "Con sospecha alta, moviliza cirugía y antimicrobianos sin demorar el control del foco por pruebas de imagen."
+    ],
+    "pt": [
+      "A infeção necrosante pode estender-se sob pele ainda pouco alterada.",
+      "Procure dor desproporcionada, progressão rápida, necrose ou toxicidade sistémica.",
+      "Perante forte suspeita, mobilize cirurgia e antimicrobianos sem atrasar o controlo do foco por imagiologia."
+    ],
+    "en": [
+      "Necrotizing infection may extend beneath subtle early skin changes.",
+      "Look for disproportionate pain, rapid progression, necrosis or systemic toxicity.",
+      "When strongly suspected, mobilize surgical and antimicrobial care without delaying source control for imaging."
+    ]
+  },
+  "orthopedic-emergencies": {
+    "source": {
+      "label": "NICE NG38 · fractures",
+      "href": "https://www.nice.org.uk/guidance/ng38/resources/fractures-noncomplex-assessment-and-management-pdf-1837399081669"
+    },
+    "es": [
+      "La viabilidad de una extremidad requiere evaluar también piel, nervios y vasos.",
+      "Documenta función distal y perfusión antes y después de inmovilizar o reducir.",
+      "Una lesión abierta, déficit nuevo o sospecha compartimental requiere valoración traumatológica urgente."
+    ],
+    "pt": [
+      "A viabilidade do membro exige também avaliar pele, nervos e vasos.",
+      "Documente função distal e perfusão antes e depois de imobilizar ou reduzir.",
+      "Uma lesão aberta, défice novo ou suspeita compartimental requer avaliação ortopédica urgente."
+    ],
+    "en": [
+      "Limb viability requires assessment of skin, nerves and vessels as well as bone.",
+      "Document distal function and perfusion before and after splinting or reduction.",
+      "Open injury, new deficit or suspected compartment syndrome needs urgent orthopedic assessment."
+    ],
+    "additionalReferences": [
+      {
+        "label": "NICE NG37 · complex fractures",
+        "href": "https://www.nice.org.uk/guidance/ng37"
+      }
+    ]
+  },
+  "acute-musculoskeletal-pain": {
+    "source": {
+      "label": "ACP/AAFP · acute non-low-back musculoskeletal injury",
+      "href": "https://www.acponline.org/acp-newsroom/acp-aafp-release-new-guideline-for-treatment-of-non-low-back-pain-from-musculoskeletal-injuries-in"
+    },
+    "es": [
+      "La pérdida funcional intensa o progresiva amplía el diagnóstico diferencial del dolor musculoesquelético.",
+      "Busca trauma, fiebre, afectación neurológica y alteración de perfusión.",
+      "Reevalúa movilidad tras analgesia y estructura el seguimiento de hallazgos persistentes."
+    ],
+    "pt": [
+      "A perda funcional intensa ou progressiva alarga o diagnóstico diferencial da dor musculoesquelética.",
+      "Procure trauma, febre, alterações neurológicas e da perfusão.",
+      "Reavalie a mobilidade após analgesia e defina o seguimento dos achados persistentes."
+    ],
+    "en": [
+      "Severe or progressive functional loss broadens the differential diagnosis of musculoskeletal pain.",
+      "Check trauma, fever, neurological findings and perfusion.",
+      "Reassess mobility after analgesia and organize follow-up for persistent findings."
+    ]
+  },
+  "emergency-procedures": {
+    "source": {
+      "label": "WHO · infection prevention for intravascular catheters",
+      "href": "https://www.who.int/publications/i/item/9789240121805"
+    },
+    "es": [
+      "La indicación, el sitio, la asepsia y el plan de rescate forman parte de la seguridad de una técnica.",
+      "Confirma paciente, lado, material y capacidad de supervisión.",
+      "Después del procedimiento, documenta cómo se comprobó el resultado y qué complicaciones se vigilarán."
+    ],
+    "pt": [
+      "A indicação, o local, a assepsia e o plano de resgate fazem parte da segurança de uma técnica.",
+      "Confirme doente, lado, material e possibilidade de supervisão.",
+      "Depois do procedimento, documente como foi confirmado o resultado e que complicações se vigiam."
+    ],
+    "en": [
+      "Indication, site, asepsis and rescue planning are part of procedural safety.",
+      "Confirm patient, side, equipment and available supervision.",
+      "Afterwards document how success was confirmed and which complications require surveillance."
+    ]
+  },
+  "geriatric-emergencies": {
+    "source": {
+      "label": "British Geriatrics Society · Silver Book II",
+      "href": "https://www.bgs.org.uk/resources/silver-book-ii-holistic-assessment-of-older-people"
+    },
+    "es": [
+      "Una pérdida reciente de movilidad o autonomía puede ser la primera señal de enfermedad aguda.",
+      "Compara con el estado basal usando información del paciente y su entorno.",
+      "Revisa fármacos, delirio, caídas y capacidad real de recibir cuidados al alta."
+    ],
+    "pt": [
+      "Uma perda recente de mobilidade ou autonomia pode ser a primeira manifestação de doença aguda.",
+      "Compare com o estado basal recorrendo ao doente e a quem o acompanha.",
+      "Reveja fármacos, delirium, quedas e capacidade real de receber cuidados após a alta."
+    ],
+    "en": [
+      "New loss of mobility or independence may be the first sign of acute illness.",
+      "Establish baseline with the patient and collateral history.",
+      "Review medicines, delirium, falls and actual support available after discharge."
+    ]
+  },
+  "delirium": {
+    "source": {
+      "label": "NICE CG103 · delirium assessment and management",
+      "href": "https://www.nice.org.uk/guidance/cg103/chapter/Recommendations"
+    },
+    "es": [
+      "El delirio combina cambio agudo y fluctuación, y puede presentarse con hipoactividad.",
+      "Obtén información basal y valora atención y alerta con una herramienta adecuada.",
+      "Busca precipitantes reversibles y repite la valoración si el cuadro fluctúa."
+    ],
+    "pt": [
+      "O delirium combina alteração aguda e flutuação e pode apresentar-se com hipoatividade.",
+      "Obtenha informação basal e avalie atenção e alerta com instrumento adequado.",
+      "Procure precipitantes reversíveis e repita a avaliação perante flutuação."
+    ],
+    "en": [
+      "Delirium combines acute change and fluctuation and may be hypoactive.",
+      "Obtain baseline history and assess attention and alertness with an appropriate instrument.",
+      "Seek reversible precipitants and repeat assessment when symptoms fluctuate."
+    ]
+  },
+  "syncope-falls-frailty": {
+    "source": {
+      "label": "NICE CG109 · transient loss of consciousness",
+      "href": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations"
+    },
+    "es": [
+      "Una caída no presenciada puede ocultar una pérdida transitoria de consciencia.",
+      "Reconstruye postura, pródromos, duración y recuperación con paciente y testigos.",
+      "El síncope de esfuerzo o en decúbito, el ECG anormal o la cardiopatía orientan a valoración cardíaca prioritaria."
+    ],
+    "pt": [
+      "Uma queda não presenciada pode ocultar perda transitória da consciência.",
+      "Reconstitua postura, pródromos, duração e recuperação com o doente e testemunhas.",
+      "Síncope de esforço ou em decúbito, ECG anormal ou cardiopatia orientam para avaliação cardíaca prioritária."
+    ],
+    "en": [
+      "An unwitnessed fall can conceal transient loss of consciousness.",
+      "Reconstruct posture, prodrome, duration and recovery with the patient and witnesses.",
+      "Exertional or supine syncope, an abnormal ECG or heart disease prompts priority cardiac assessment."
+    ]
+  },
+  "psychiatric-emergencies": {
+    "source": {
+      "label": "ACEP · severe agitation",
+      "href": "https://www.acep.org/siteassets/new-pdfs/clinical-policies/severe-agitation-cp.pdf"
+    },
+    "es": [
+      "La agitación aguda puede deberse a un trastorno médico, una intoxicación o un problema psiquiátrico.",
+      "Prioriza seguridad y desescalada y comprueba oxigenación, glucemia y consciencia.",
+      "Reevalúa capacidad, riesgo de autolesión y apoyo tras controlar los peligros inmediatos."
+    ],
+    "pt": [
+      "A agitação aguda pode resultar de doença médica, intoxicação ou perturbação psiquiátrica.",
+      "Priorize segurança e desescalada e confirme oxigenação, glicemia e consciência.",
+      "Reavalie capacidade, risco de autoagressão e apoio depois de controlar os perigos imediatos."
+    ],
+    "en": [
+      "Acute agitation may reflect medical illness, intoxication or psychiatric disease.",
+      "Prioritize safety and de-escalation and check oxygenation, glucose and consciousness.",
+      "Reassess capacity, self-harm risk and support after immediate dangers are controlled."
+    ]
+  },
+  "suicide-risk": {
+    "source": {
+      "label": "NICE NG225 · self-harm assessment and management",
+      "href": "https://www.nice.org.uk/guidance/NG225/chapter/recommendations"
+    },
+    "es": [
+      "Una puntuación aislada no determina el riesgo individual ni la decisión de alta.",
+      "Explora intención actual, necesidades, apoyos y factores que permiten mantener la seguridad.",
+      "Acuerda un plan de seguridad y seguimiento después de la evaluación clínica y psicosocial."
+    ],
+    "pt": [
+      "Uma pontuação isolada não determina o risco individual nem a decisão de alta.",
+      "Explore intenção atual, necessidades, apoios e fatores que permitem manter a segurança.",
+      "Combine um plano de segurança e seguimento após a avaliação clínica e psicossocial."
+    ],
+    "en": [
+      "A score alone does not establish individual risk or determine discharge.",
+      "Explore current intent, needs, supports and ability to stay safe.",
+      "Agree a safety and follow-up plan after clinical and psychosocial assessment."
+    ]
+  },
+  "alcohol-withdrawal": {
+    "source": {
+      "label": "ASAM · alcohol withdrawal management",
+      "href": "https://www.asam.org/docs/default-source/quality-science/the_asam_clinical_practice_guideline_on_alcohol-1.pdf"
+    },
+    "es": [
+      "La abstinencia puede progresar a convulsiones o delirio. Un antecedente complicado modifica el riesgo.",
+      "Documenta última ingesta, consumo habitual, episodios previos y enfermedades concurrentes.",
+      "Si la persona no puede comunicarse, usa valoración clínica y vigilancia apropiada en vez de interpretar CIWA-Ar de forma aislada."
+    ],
+    "pt": [
+      "A abstinência pode evoluir para convulsões ou delirium. Antecedentes complicados alteram o risco.",
+      "Registe a última ingestão, o consumo habitual, episódios prévios e doenças concomitantes.",
+      "Se a pessoa não comunicar, use avaliação clínica e vigilância adequadas sem interpretar isoladamente a CIWA-Ar."
+    ],
+    "en": [
+      "Withdrawal can progress to seizures or delirium, and prior complicated withdrawal changes risk.",
+      "Record last intake, usual consumption, previous episodes and concurrent illness.",
+      "Use clinical assessment and appropriate monitoring when communication makes CIWA-Ar unreliable."
+    ]
+  },
+  "environmental-emergencies": {
+    "source": {
+      "label": "RCUK · special circumstances in resuscitation",
+      "href": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines"
+    },
+    "es": [
+      "La exposición puede continuar durante el rescate y poner en peligro al equipo.",
+      "Asegura la escena y precisa agente, duración, inmersión, temperatura y traumatismos asociados.",
+      "Distingue hipertermia, hipotermia e intoxicación para elegir la vía de manejo correspondiente."
+    ],
+    "pt": [
+      "A exposição pode continuar durante o resgate e colocar a equipa em perigo.",
+      "Assegure a segurança do local e determine agente, duração, submersão, temperatura e traumatismos associados.",
+      "Distinga hipertermia, hipotermia e intoxicação para escolher a abordagem adequada."
+    ],
+    "en": [
+      "Exposure may continue during rescue and endanger the team.",
+      "Secure the scene and clarify agent, duration, immersion, temperature and associated trauma.",
+      "Distinguish hyperthermia, hypothermia and poisoning to select the appropriate pathway."
+    ]
+  },
+  "emergency-infectious-diseases": {
+    "source": {
+      "label": "Surviving Sepsis Campaign · adult sepsis",
+      "href": "https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    },
+    "es": [
+      "La gravedad de la infección y el riesgo de transmisión son dos decisiones simultáneas.",
+      "Pregunta por foco, inmunosupresión, viajes, contactos y exposición a antibióticos.",
+      "Aplica las precauciones de transmisión pertinentes y prioriza el tratamiento de la infección grave."
+    ],
+    "pt": [
+      "A gravidade da infeção e o risco de transmissão exigem duas decisões simultâneas.",
+      "Pergunte pelo foco, imunossupressão, viagens, contactos e exposição a antibióticos.",
+      "Aplique as precauções de transmissão adequadas e priorize o tratamento da infeção grave."
+    ],
+    "en": [
+      "Infection severity and transmission risk require parallel decisions.",
+      "Ask about source, immunosuppression, travel, contacts and antibiotic exposure.",
+      "Use appropriate transmission precautions while prioritizing treatment of severe infection."
+    ]
+  },
+  "non-coronary-chest-pain": {
+    "source": {
+      "label": "AHA/ACC · evaluation and diagnosis of chest pain",
+      "href": "https://professional.heart.org/en/science-news/2021-guideline-for-the-evaluation-and-diagnosis-of-chest-pain/"
+    },
+    "es": [
+      "Un ECG o una troponina inicial normales no excluyen causas graves de dolor torácico.",
+      "Considera síndrome aórtico, embolia, neumotórax y taponamiento según inicio, perfusión y exploración.",
+      "Ante datos de disección, revisa el diagnóstico antes de iniciar antitrombóticos."
+    ],
+    "pt": [
+      "Um ECG ou uma troponina inicial normais não excluem causas graves de dor torácica.",
+      "Considere síndrome aórtica, embolia, pneumotórax e tamponamento segundo início, perfusão e exame.",
+      "Perante sinais de dissecção, reveja o diagnóstico antes de iniciar antitrombóticos."
+    ],
+    "en": [
+      "A normal first ECG or troponin does not exclude serious causes of chest pain.",
+      "Consider aortic syndromes, embolism, pneumothorax and tamponade against onset, perfusion and examination.",
+      "When dissection is plausible, reassess before starting antithrombotics."
+    ]
+  },
+  "acute-heart-failure": {
+    "source": {
+      "label": "ESC · heart failure",
+      "href": "https://academic.oup.com/eurheartj/article/47/38/5346/8766302"
+    },
+    "es": [
+      "Congestión e hipoperfusión pueden aparecer por separado o coexistir en la insuficiencia cardíaca aguda.",
+      "Relaciona signos pulmonares y venosos con presión, diuresis y perfusión distal.",
+      "Busca isquemia, arritmia o lesión valvular aguda si hay edema brusco o choque."
+    ],
+    "pt": [
+      "Congestão e hipoperfusão podem ocorrer isoladamente ou em conjunto na insuficiência cardíaca aguda.",
+      "Relacione sinais pulmonares e venosos com pressão, diurese e perfusão distal.",
+      "Procure isquemia, arritmia ou lesão valvular aguda perante edema súbito ou choque."
+    ],
+    "en": [
+      "Congestion and hypoperfusion can occur separately or together in acute heart failure.",
+      "Interpret pulmonary and venous findings with pressure, urine output and distal perfusion.",
+      "Investigate ischemia, arrhythmia or acute valve injury with sudden edema or shock."
+    ]
+  },
+  "cardiogenic-shock": {
+    "source": {
+      "label": "ACC · cardiogenic shock consensus",
+      "href": "https://www.jacc.org/doi/10.1016/j.jacc.2025.02.018"
+    },
+    "es": [
+      "El fallo de bomba puede producir hipoperfusión antes de una caída importante de la presión.",
+      "Integra ECG, ecocardiografía, perfusión y evolución de lactato.",
+      "Ante infarto o sospecha de complicación mecánica, activa valoración cardíaca urgente."
+    ],
+    "pt": [
+      "A falência de bomba pode causar hipoperfusão antes de uma queda importante da pressão.",
+      "Integre ECG, ecocardiografia, perfusão e tendência do lactato.",
+      "Perante enfarte ou suspeita de complicação mecânica, ative avaliação cardíaca urgente."
+    ],
+    "en": [
+      "Pump failure can cause hypoperfusion before a substantial fall in pressure.",
+      "Integrate ECG, echocardiography, clinical perfusion and lactate trajectory.",
+      "Activate urgent cardiac assessment for infarction or a suspected mechanical complication."
+    ]
+  },
+  "vasoactive-inotrope-infusions": {
+    "source": {
+      "label": "Surviving Sepsis Campaign · vasopressors in sepsis",
+      "href": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    },
+    "es": [
+      "Un aumento de las necesidades de soporte puede indicar progresión del choque o un problema de administración.",
+      "Confirma bomba, vía, concentración y objetivo de perfusión.",
+      "Si aparecen isquemia o arritmias, reevalúa el fármaco, la dosis administrada y la causa del choque."
+    ],
+    "pt": [
+      "O aumento das necessidades de suporte pode indicar progressão do choque ou um problema de administração.",
+      "Confirme bomba, acesso, concentração e objetivo de perfusão.",
+      "Perante isquemia ou arritmias, reavalie o fármaco, a dose administrada e a causa do choque."
+    ],
+    "en": [
+      "Rising support requirements may reflect worsening shock or a delivery problem.",
+      "Check pump, line, concentration and perfusion target.",
+      "If ischemia or arrhythmia develops, reassess the agent, delivered dose and cause of shock."
+    ]
+  },
+  "acute-aortic-syndrome": {
+    "source": {
+      "label": "ESC · peripheral arterial and aortic diseases",
+      "href": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/peripheral-arterial-and-aortic-diseases/"
+    },
+    "es": [
+      "La distribución del dolor y los signos de malperfusión ayudan a reconocer un síndrome aórtico agudo.",
+      "Busca inicio brusco, déficit de pulsos, signos neurológicos y antecedentes de aortopatía.",
+      "Ante sospecha, activa imagen y valoración aórtica urgentes ajustadas a la estabilidad."
+    ],
+    "pt": [
+      "A distribuição da dor e os sinais de malperfusão ajudam a reconhecer uma síndrome aórtica aguda.",
+      "Procure início súbito, défice de pulsos, sinais neurológicos e antecedentes de aortopatia.",
+      "Perante suspeita, ative imagiologia e avaliação aórtica urgentes adequadas à estabilidade."
+    ],
+    "en": [
+      "Pain distribution and signs of malperfusion help identify an acute aortic syndrome.",
+      "Check for abrupt onset, pulse deficits, neurological signs and aortic disease history.",
+      "Activate urgent aortic imaging and specialist assessment tailored to stability."
+    ]
+  },
+  "cardiac-tamponade-pericardial-emergency": {
+    "source": {
+      "label": "ESC · myocarditis and pericarditis",
+      "href": "https://doi.org/10.1093/eurheartj/ehaf192"
+    },
+    "es": [
+      "La repercusión de un derrame pericárdico depende tanto de su velocidad de acumulación como de su tamaño.",
+      "Confronta signos ecocardiográficos con perfusión y contexto clínico.",
+      "El deterioro hemodinámico compatible con taponamiento exige valoración experta urgente para drenaje."
+    ],
+    "pt": [
+      "O impacto de um derrame pericárdico depende da rapidez da acumulação e do volume.",
+      "Confronte os sinais ecocardiográficos com a perfusão e o contexto clínico.",
+      "A deterioração hemodinâmica compatível com tamponamento exige avaliação especializada urgente para drenagem."
+    ],
+    "en": [
+      "The effect of a pericardial effusion depends on accumulation rate as well as size.",
+      "Interpret echocardiographic signs with perfusion and clinical context.",
+      "Hemodynamic deterioration consistent with tamponade requires urgent expert drainage assessment."
+    ]
+  },
+  "critical-valvular-disease": {
+    "source": {
+      "label": "ESC/EACTS · valvular heart disease",
+      "href": "https://academic.oup.com/eurheartj/article/46/44/4635/8234488"
+    },
+    "es": [
+      "Una insuficiencia valvular aguda puede causar edema pulmonar o choque con un soplo poco llamativo.",
+      "Busca inicio brusco, prótesis, fiebre, síncope y antecedentes ecocardiográficos.",
+      "Coordina ecocardiografía y cardiología urgentes si se sospecha una lesión crítica."
+    ],
+    "pt": [
+      "Uma insuficiência valvular aguda pode causar edema pulmonar ou choque com sopro discreto.",
+      "Procure início súbito, prótese, febre, síncope e ecocardiogramas prévios.",
+      "Articule ecocardiografia e cardiologia urgentes perante suspeita de lesão crítica."
+    ],
+    "en": [
+      "Acute valvular regurgitation may cause pulmonary edema or shock despite a soft murmur.",
+      "Look for abrupt onset, prostheses, fever, syncope and prior echocardiograms.",
+      "Arrange urgent echocardiography and cardiology assessment when a critical lesion is suspected."
+    ]
+  },
+  "infective-endocarditis": {
+    "source": {
+      "label": "ESC · infective endocarditis",
+      "href": "https://academic.oup.com/eurheartj/article/44/39/3948/7243107"
+    },
+    "es": [
+      "Una endocarditis puede manifestarse por embolia, insuficiencia cardíaca o trastorno nuevo de conducción.",
+      "Obtén hemocultivos antes del antibiótico cuando sea posible sin retrasar tratamiento urgente.",
+      "Si la sospecha es alta y la ecografía inicial es negativa, coordina reevaluación con el equipo de endocarditis."
+    ],
+    "pt": [
+      "A endocardite pode manifestar-se com embolia, insuficiência cardíaca ou nova perturbação da condução.",
+      "Colha hemoculturas antes do antibiótico quando possível sem atrasar tratamento urgente.",
+      "Perante forte suspeita e ecocardiograma inicial negativo, articule reavaliação com a equipa de endocardite."
+    ],
+    "en": [
+      "Endocarditis may present with embolism, heart failure or a new conduction disturbance.",
+      "Obtain cultures before antibiotics when feasible without delaying urgent treatment.",
+      "If suspicion remains high after an initially negative echocardiogram, arrange team reassessment."
+    ]
+  },
+  "dvt": {
+    "source": {
+      "label": "NICE NG158 · venous thromboembolic diseases",
+      "href": "https://www.nice.org.uk/guidance/ng158/resources/venous-thromboembolic-diseases-diagnosis-management-and-thrombophilia-testing-pdf-66141847001797"
+    },
+    "es": [
+      "La probabilidad previa determina cómo interpretar el dímero D o la ecografía en una posible trombosis venosa profunda.",
+      "Comprueba si la persona cumple los criterios de la vía diagnóstica, incluido el contexto de embarazo.",
+      "Ante disnea, síncope o dolor torácico concomitantes, investiga embolia pulmonar."
+    ],
+    "pt": [
+      "A probabilidade prévia determina como interpretar os D-dímeros ou a ecografia perante possível trombose venosa profunda.",
+      "Verifique os critérios de aplicação da via diagnóstica, incluindo o contexto de gravidez.",
+      "Perante dispneia, síncope ou dor torácica concomitantes, investigue embolia pulmonar."
+    ],
+    "en": [
+      "Pretest probability determines how to interpret D-dimer or ultrasound in suspected deep vein thrombosis.",
+      "Check that the diagnostic pathway applies, including pregnancy status.",
+      "Concurrent dyspnea, syncope or chest pain prompts evaluation for pulmonary embolism."
+    ]
+  },
+  "device-complications": {
+    "source": {
+      "label": "Heart Rhythm Society · device lead management",
+      "href": "https://www.idsociety.org/practice-guideline/cardiovascular-implantable-electronic-device-lead-management-and-extraction-2026/"
+    },
+    "es": [
+      "Las descargas repetidas o el síncope en un portador de dispositivo requieren conocer el dispositivo y su dependencia.",
+      "Registra ECG, síntomas, modelo y datos de interrogación disponibles.",
+      "Ante inestabilidad activa soporte de respaldo y evaluación experta sin reprogramación empírica."
+    ],
+    "pt": [
+      "Choques repetidos ou síncope num portador de dispositivo exigem conhecer o dispositivo e a dependência.",
+      "Registe ECG, sintomas, modelo e dados de interrogação disponíveis.",
+      "Perante instabilidade, ative suporte de reserva e avaliação especializada sem reprogramação empírica."
+    ],
+    "en": [
+      "Repeated shocks or syncope in a device carrier require identification of the device and dependence.",
+      "Record ECG, symptoms, model and available interrogation data.",
+      "With instability obtain backup support and expert assessment without empirical reprogramming."
+    ]
+  },
+  "ecg-pocus-integration": {
+    "source": {
+      "label": "ACC/AHA · aortic disease, diagnostic imaging",
+      "href": "https://doi.org/10.1161/CIR.0000000000001106"
+    },
+    "es": [
+      "El ECG y la ecografía dirigida aportan información eléctrica y mecánica complementaria.",
+      "Relaciona el ritmo y los cambios de ST con función ventricular, pericardio y perfusión.",
+      "Si los hallazgos discrepan, revisa calidad y probabilidad clínica y solicita confirmación apropiada."
+    ],
+    "pt": [
+      "O ECG e a ecografia dirigida fornecem informação elétrica e mecânica complementar.",
+      "Relacione o ritmo e as alterações de ST com a função ventricular, o pericárdio e a perfusão.",
+      "Se os achados divergirem, reveja qualidade e probabilidade clínica e peça confirmação adequada."
+    ],
+    "en": [
+      "ECG and focused ultrasound provide complementary electrical and mechanical information.",
+      "Relate rhythm and ST changes to ventricular function, pericardium and perfusion.",
+      "If findings disagree, revisit acquisition quality and clinical probability and obtain appropriate confirmation."
+    ],
+    "additionalReferences": [
+      {
+        "label": "ACEP · point-of-care ultrasound guidelines",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/37596025/"
+      },
+      {
+        "label": "AHA/ACCF/HRS · ECG standardization and interpretation",
+        "href": "https://www.ahajournals.org/doi/10.1161/circulationaha.106.180200"
+      }
+    ]
+  },
+  "pocus": {
+    "source": {
+      "label": "ACEP · point-of-care ultrasound guidelines",
+      "href": "https://pubmed.ncbi.nlm.nih.gov/37596025/"
+    },
+    "es": [
+      "La interpretación de una ecografía dirigida depende de la pregunta y de la suficiencia de las ventanas.",
+      "Formula la pregunta antes de explorar y guarda las imágenes representativas.",
+      "Documenta el límite técnico y solicita imagen formal si el estudio no resuelve una sospecha importante."
+    ],
+    "pt": [
+      "A interpretação de uma ecografia dirigida depende da pergunta e da qualidade das janelas.",
+      "Formule a pergunta antes de explorar e guarde imagens representativas.",
+      "Documente a limitação técnica e peça imagiologia formal se o exame não esclarecer uma suspeita importante."
+    ],
+    "en": [
+      "Focused ultrasound interpretation depends on the question and adequacy of the windows.",
+      "State the question before scanning and save representative images.",
+      "Document limitations and obtain formal imaging if an important concern remains unresolved."
+    ]
+  },
+  "clinical-scores-calculators": {
+    "source": {
+      "label": "Royal College of Physicians · NEWS2",
+      "href": "https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/"
+    },
+    "es": [
+      "Una puntuación solo conserva su significado en la población, variables y momento para los que se desarrolló.",
+      "Verifica versión, unidades y procedencia de cada dato antes de calcular.",
+      "Si falta un componente, recupéralo o registra que el instrumento no puede aplicarse."
+    ],
+    "pt": [
+      "Uma pontuação só mantém o significado na população, nas variáveis e no momento para os quais foi desenvolvida.",
+      "Confirme versão, unidades e proveniência de cada dado antes de calcular.",
+      "Se faltar um componente, obtenha-o ou registe que o instrumento não pode ser aplicado."
+    ],
+    "en": [
+      "A score retains its meaning only for its intended population, inputs and timing.",
+      "Confirm version, units and source of each value before calculation.",
+      "If a component is missing, obtain it or document that the instrument cannot be applied."
+    ]
+  },
+  "clinical-note-diagnostic-support": {
+    "source": {
+      "label": "EDPB · pseudonymisation, privacy scope",
+      "href": "https://www.edpb.europa.eu/documents/guideline/guidelines-012025-on-pseudonymisation_en"
+    },
+    "es": [
+      "Una nota trazable conserva la procedencia de un resultado y distingue un dato actual de un episodio previo.",
+      "Registra fuente, fecha y unidad y separa observación, hipótesis y decisión.",
+      "Conserva resultados discordantes y asigna responsable a cada resultado pendiente."
+    ],
+    "pt": [
+      "Uma nota rastreável conserva a proveniência de um resultado e distingue dados atuais de episódios prévios.",
+      "Registe fonte, data e unidade e separe observação, hipótese e decisão.",
+      "Preserve resultados discordantes e atribua um responsável a cada resultado pendente."
+    ],
+    "en": [
+      "A traceable note preserves provenance and distinguishes current findings from earlier episodes.",
+      "Record source, date and unit and separate observation, hypothesis and decision.",
+      "Retain conflicting results and assign ownership of pending results."
+    ],
+    "additionalReferences": [
+      {
+        "label": "RCP/PRSB · clinical records, investigation results and action plans",
+        "href": "https://www.rcp.ac.uk/media/3krn3jxl/prsb-structure-and-content-of-health-care-records.pdf#page=84"
+      }
+    ]
+  },
+  "final-human-review-gate": {
+    "source": {
+      "label": "Emergency · physician-owner review directive",
+      "href": "https://github.com/JuanCopado/Emergency/blob/0d0fd3119bdd9a5cf75407849282d759353402c1/AGENTS.md"
+    },
+    "es": [
+      "La revisión médica asigna una decisión explícita a una versión y un alcance clínico concretos.",
+      "Identifica la afirmación, fuente, incertidumbre e impacto antes de presentarla.",
+      "Registra la decisión del médico y conserva pendientes las cuestiones que requieren más evidencia."
+    ],
+    "pt": [
+      "A revisão médica associa uma decisão explícita a uma versão e a um âmbito clínico concretos.",
+      "Identifique a afirmação, a fonte, a incerteza e o impacto antes da apresentação.",
+      "Registe a decisão médica e mantenha pendentes as questões que exigem mais evidência."
+    ],
+    "en": [
+      "Medical review ties an explicit decision to a specific version and clinical scope.",
+      "Identify the claim, source, uncertainty and impact before submission.",
+      "Record the physician's decision and retain questions needing further evidence as pending."
+    ]
+  }
+}

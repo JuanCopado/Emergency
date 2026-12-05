@@ -1,0 +1,1152 @@
+[
+  {
+    "title": "OMS/CICR · Basic Emergency Care",
+    "url": "https://www.who.int/publications/i/item/9789241513081",
+    "procedures": [
+      "PROC-AIR-001",
+      "PROC-SP-003",
+      "PROC-SP-004",
+      "PROC-TRA-007",
+      "PROC-TRA-008",
+      "PROC-TRA-009"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "Difficult Airway Society · Intubación difícil no prevista en adultos, 2025",
+    "url": "https://doi.org/10.1016/j.bja.2025.10.006",
+    "procedures": [
+      "PROC-AIR-007",
+      "PROC-AIR-008",
+      "PROC-AIR-009",
+      "PROC-AIR-010",
+      "PROC-AIR-011",
+      "PROC-AIR-012",
+      "PROC-AIR-015",
+      "PROC-AIR-016"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "SCCM · Intubación de secuencia rápida del adulto crítico, 2023",
+    "url": "https://doi.org/10.1097/CCM.0000000000006000",
+    "procedures": [
+      "PROC-AIR-008",
+      "PROC-AIR-010",
+      "PROC-AIR-019",
+      "PROC-AIR-020"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "Difficult Airway Society · Intubación despierta del adulto",
+    "url": "https://doi.org/10.1111/anae.14904",
+    "procedures": [
+      "PROC-AIR-011"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "RCUK · Soporte vital avanzado del adulto, 2025",
+    "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines",
+    "procedures": [
+      "PROC-AIR-005",
+      "PROC-AIR-006",
+      "PROC-AIR-007",
+      "PROC-AIR-009",
+      "PROC-AIR-013",
+      "PROC-CV-001",
+      "PROC-CV-002",
+      "PROC-CV-008",
+      "PROC-CV-010"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "AHA · Soporte vital avanzado del adulto, parte 9, 2025",
+    "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support",
+    "procedures": [
+      "PROC-CV-001",
+      "PROC-CV-002",
+      "PROC-CV-004",
+      "PROC-CV-005",
+      "PROC-CV-009",
+      "PROC-CV-010",
+      "PROC-VASC-003",
+      "PROC-VASC-004"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "RCUK · Soporte vital pediátrico, 2025",
+    "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+    "procedures": [
+      "PROC-PED-001",
+      "PROC-PED-002",
+      "PROC-PED-003",
+      "PROC-PED-004"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "RCUK · Primeros auxilios, 2025",
+    "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+    "procedures": [
+      "PROC-THX-010",
+      "PROC-TRA-001",
+      "PROC-TRA-002",
+      "PROC-TRA-003",
+      "PROC-TRA-005",
+      "PROC-TRA-006",
+      "PROC-TRA-007"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "ERC/RCUK · Circunstancias especiales, 2025",
+    "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines",
+    "procedures": [
+      "PROC-SP-011",
+      "PROC-SP-012",
+      "PROC-SP-014",
+      "PROC-THX-001",
+      "PROC-THX-002",
+      "PROC-TRA-001",
+      "PROC-TRA-002",
+      "PROC-TRA-003",
+      "PROC-TRA-004",
+      "PROC-TRA-010"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "BTS · Procedimientos pleurales, 2023",
+    "url": "https://doi.org/10.1136/thorax-2022-219371",
+    "procedures": [
+      "PROC-THX-001",
+      "PROC-THX-003",
+      "PROC-THX-004",
+      "PROC-THX-005",
+      "PROC-THX-006",
+      "PROC-THX-007",
+      "PROC-THX-008",
+      "PROC-US-004",
+      "PROC-US-005"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "BTS · Corrección de la declaración sobre procedimientos pleurales, 2026",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42134858/",
+    "procedures": [
+      "PROC-THX-003",
+      "PROC-THX-004",
+      "PROC-US-004",
+      "PROC-US-005"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "CDC · Prevención de la infección asociada al catéter intravascular",
+    "url": "https://www.cdc.gov/infection-control/hcp/intravascular-catheter-related-infections/summary-recommendations.html",
+    "procedures": [
+      "PROC-US-002",
+      "PROC-VASC-001",
+      "PROC-VASC-006",
+      "PROC-VASC-007",
+      "PROC-VASC-008",
+      "PROC-VASC-014",
+      "PROC-VASC-015"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "CDC · Prevención de la infección urinaria asociada al catéter",
+    "url": "https://www.cdc.gov/infection-control/hcp/cauti/",
+    "procedures": [
+      "PROC-GU-001",
+      "PROC-GU-002"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "NICE NG240 · Meningitis bacteriana, recomendaciones de punción lumbar",
+    "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations#lumbar-puncture",
+    "procedures": [
+      "PROC-NEURO-001",
+      "PROC-PED-006"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "ACEP · Ecografía de urgencias y a pie de cama, 2023",
+    "url": "https://doi.org/10.1016/j.annemergmed.2023.06.005",
+    "procedures": [
+      "PROC-GI-003",
+      "PROC-US-001",
+      "PROC-US-002",
+      "PROC-US-003",
+      "PROC-US-004",
+      "PROC-US-005",
+      "PROC-US-006",
+      "PROC-US-008",
+      "PROC-US-009",
+      "PROC-US-010"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "Society of Hospital Medicine · Acceso vascular ecoguiado en adultos",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31561287/",
+    "procedures": [
+      "PROC-US-001",
+      "PROC-US-003",
+      "PROC-VASC-002",
+      "PROC-VASC-010",
+      "PROC-VASC-015"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "EBJIS · Artritis séptica en articulaciones nativas, 2023",
+    "url": "https://doi.org/10.5194/jbji-8-29-2023",
+    "procedures": [
+      "PROC-ORTHO-021",
+      "PROC-US-009",
+      "PROC-ORTHO-020"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "ASRA · Anestesia regional y tratamiento antitrombótico, 5.ª edición",
+    "url": "https://doi.org/10.1136/rapm-2024-105766",
+    "procedures": [
+      "PROC-US-008",
+      "PROC-WND-004",
+      "PROC-WND-005"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "ESC · Guía de miocarditis y pericarditis, 2025",
+    "url": "https://doi.org/10.1093/eurheartj/ehaf192",
+    "procedures": [
+      "PROC-CV-006"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "WSES-AAST · Urgencias anorrectales, 2021",
+    "url": "https://doi.org/10.1186/s13017-021-00384-x",
+    "procedures": [
+      "PROC-GI-005",
+      "PROC-GI-009"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "AAO EyeWiki · Lesiones químicas de la conjuntiva y la córnea",
+    "url": "https://eyewiki.aao.org/Chemical_%28Alkali_and_Acid%29_Injury_of_the_Conjunctiva_and_Cornea",
+    "procedures": [
+      "PROC-EYE-001",
+      "PROC-EYE-002"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · How To Remove a Foreign Body From the Nose",
+    "url": "https://www.msdmanuals.com/professional/ear-nose-and-throat-disorders/how-to-do-nose-procedures/how-to-remove-a-foreign-body-from-the-nose",
+    "procedures": [
+      "PROC-ENT-005"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · How To Remove a Foreign Body From the External Ear",
+    "url": "https://www.msdmanuals.com/professional/ear-nose-and-throat-disorders/how-to-do-ear-procedures/how-to-remove-a-foreign-body-from-the-external-ear",
+    "procedures": [
+      "PROC-ENT-006"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · How To Drain an Auricular Hematoma",
+    "url": "https://www.msdmanuals.com/professional/ear-nose-and-throat-disorders/how-to-do-ear-procedures/how-to-drain-an-auricular-hematoma",
+    "procedures": [
+      "PROC-ENT-009"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · How To Drain a Peritonsillar Abscess",
+    "url": "https://www.msdmanuals.com/professional/ear-nose-and-throat-disorders/how-to-do-throat-procedures/how-to-drain-a-peritonsillar-abscess",
+    "procedures": [
+      "PROC-ENT-010"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · How To Do an Inferior Alveolar Nerve Block",
+    "url": "https://www.msdmanuals.com/professional/dental-disorders/how-to-do-dental-procedures/how-to-do-an-inferior-alveolar-nerve-block",
+    "procedures": [
+      "PROC-ENT-014"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · How To Reduce Posterior Shoulder Dislocations",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-posterior-shoulder-dislocations",
+    "procedures": [
+      "PROC-ORTHO-002"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · How To Reduce a Posterior Elbow Dislocation",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-a-posterior-elbow-dislocation",
+    "procedures": [
+      "PROC-ORTHO-003"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · How To Reduce a Radial Head Subluxation",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-a-radial-head-subluxation-nursemaid-elbow",
+    "procedures": [
+      "PROC-ORTHO-004"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · How To Reduce an Ankle Dislocation",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-an-ankle-dislocation",
+    "procedures": [
+      "PROC-ORTHO-009"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · How To Do a Digital Nerve Block",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-do-anesthesia-procedures/how-to-do-a-digital-nerve-block",
+    "procedures": [
+      "PROC-WND-002"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · How To Repair a Laceration With Simple Interrupted Sutures",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-care-for-wounds-and-lacerations/how-to-repair-a-laceration-with-simple-interrupted-sutures",
+    "procedures": [
+      "PROC-WND-009"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · How To Repair a Laceration With a Subcuticular Running Suture",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-care-for-wounds-and-lacerations/how-to-repair-a-laceration-with-a-subcuticular-running-suture",
+    "procedures": [
+      "PROC-WND-010"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · How To Repair a Laceration With Stapling",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-care-for-wounds-and-lacerations/how-to-repair-a-laceration-with-stapling",
+    "procedures": [
+      "PROC-WND-012"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · How To Repair a Laceration With Tissue Adhesive",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-care-for-wounds-and-lacerations/how-to-repair-a-laceration-with-tissue-adhesive",
+    "procedures": [
+      "PROC-WND-013"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · How To Incise and Drain an Abscess",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-do-skin-soft-tissue-and-minor-surgical-procedures/how-to-incise-and-drain-an-abscess",
+    "procedures": [
+      "PROC-WND-015"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · How To Remove a Ring Using the String Method",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-do-other-orthopedic-procedures/how-to-remove-a-ring-using-the-string-method",
+    "procedures": [
+      "PROC-WND-017"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · How To Do Nail Trephination",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-do-skin%2C-soft-tissue%2C-and-minor-surgical-procedures/how-to-do-nail-trephination",
+    "procedures": [
+      "PROC-WND-018"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "BTS · Oxigenoterapia del adulto en urgencias",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28883921/",
+    "procedures": [
+      "PROC-AIR-018"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "RCUK · Soporte vital básico del adulto, 2025",
+    "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+    "procedures": [
+      "PROC-CV-003",
+      "PROC-CV-007"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "AAO-HNSF · Epistaxis, guía clínica 2020",
+    "url": "https://www.entnet.org/quality-practice/quality-products/clinical-practice-guidelines/nosebleed-epistaxis/",
+    "procedures": [
+      "PROC-ENT-001",
+      "PROC-ENT-002",
+      "PROC-ENT-003",
+      "PROC-ENT-004"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "AAO-HNSF · Cerumen impactado, actualización 2017",
+    "url": "https://www.entnet.org/quality-practice/quality-products/clinical-practice-guidelines/cerumen-impaction/",
+    "procedures": [
+      "PROC-ENT-008"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "IADT · Avulsión del diente permanente, 2020",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32460393/",
+    "procedures": [
+      "PROC-ENT-012"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "IADT · Fracturas y luxaciones dentarias, 2020",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32475015/",
+    "procedures": [
+      "PROC-ENT-013"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "AAO EyeWiki · Extracción de cuerpos extraños corneales",
+    "url": "https://eyewiki.aao.org/Removal_of_Corneal_Foreign_Bodies",
+    "procedures": [
+      "PROC-EYE-003",
+      "PROC-EYE-004"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "AAO EyeWiki · Prueba de Seidel",
+    "url": "https://eyewiki.aao.org/Seidel_Test",
+    "procedures": [
+      "PROC-EYE-005"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "AAO EyeWiki · Traumatismo ocular penetrante y perforante",
+    "url": "https://eyewiki.aao.org/Ocular_Penetrating_and_Perforating_Injuries",
+    "procedures": [
+      "PROC-EYE-007"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "AAO EyeWiki · Síndrome compartimental orbitario",
+    "url": "https://eyewiki.org/Orbital_Compartment_Syndrome",
+    "procedures": [
+      "PROC-EYE-008"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "NHS England · Comprobación inicial de la posición de sondas enterales · alcance y estándares de seguridad",
+    "url": "https://www.england.nhs.uk/wp-content/uploads/2016/07/Resource_set_-_Initial_placement_checks_for_NG_tubes_1.pdf#page=13",
+    "procedures": [
+      "PROC-GI-001",
+      "PROC-GI-002"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "AASLD · Ascitis, peritonitis bacteriana espontánea y síndrome hepatorrenal, 2021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33942342/",
+    "procedures": [
+      "PROC-GI-004",
+      "PROC-GI-003",
+      "PROC-US-006"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "BAUS · Cateterismo suprapúbico, guía revisada de 2020",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32463982/",
+    "procedures": [
+      "PROC-GU-006"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "AUA/SMSNA · Diagnóstico y manejo del priapismo, 2022",
+    "url": "https://www.auanet.org/documents/Guidelines/PDF/priapism/Priapism.pdf#page=2",
+    "procedures": [
+      "PROC-GU-008"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "StatPearls · Evaluación y tratamiento de cuerpos extraños vaginales",
+    "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK549794/",
+    "procedures": [
+      "PROC-GU-009"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "Engelborghs et al. · Consenso sobre punción lumbar, 2017",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28603768/",
+    "procedures": [
+      "PROC-NEURO-001",
+      "PROC-NEURO-002"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "Neurocritical Care Society · Inserción y manejo del drenaje ventricular externo, 2016",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26738503/",
+    "procedures": [
+      "PROC-NEURO-003",
+      "PROC-NEURO-005"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "American Headache Society · Tratamiento de la migraña del adulto en urgencias, actualización de 2025",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41321235/",
+    "procedures": [
+      "PROC-NEURO-004"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "Brain Trauma Foundation · Traumatismo craneoencefálico grave, 4.ª edición",
+    "url": "https://braintrauma.org/coma/guidelines/severe-tbi",
+    "procedures": [
+      "PROC-NEURO-005"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "AHA/AAP · Reanimación neonatal, parte 5, 2025",
+    "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/neonatal-resuscitation",
+    "procedures": [
+      "PROC-OBS-001",
+      "PROC-OBS-002",
+      "PROC-PED-011"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "RCOG · Distocia de hombros, Green-top 42",
+    "url": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/shoulder-dystocia-green-top-guideline-no-42/",
+    "procedures": [
+      "PROC-OBS-003"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "RCOG · Prolapso del cordón umbilical, Green-top 50",
+    "url": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/umbilical-cord-prolapse-green-top-guideline-no-50/",
+    "procedures": [
+      "PROC-OBS-004"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "OMS · Prevención, diagnóstico y tratamiento de la hemorragia posparto, 2025",
+    "url": "https://www.who.int/publications/i/item/9789240115637/",
+    "procedures": [
+      "PROC-OBS-005",
+      "PROC-OBS-006",
+      "PROC-OBS-009"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "HSE · Prevención y manejo de la hemorragia posparto primaria",
+    "url": "https://www.hse.ie/eng/about/who/acute-hospitals-division/woman-infants/clinical-guidelines/prevention-and-management-of-primary-postpartum-haemorrhage1.pdf#page=48",
+    "procedures": [
+      "PROC-OBS-006",
+      "PROC-OBS-007"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "AHA · Parada cardíaca en el embarazo, circunstancias especiales, 2025",
+    "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation",
+    "procedures": [
+      "PROC-OBS-008"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "AHA/AAP · Soporte vital avanzado pediátrico, parte 8, 2025",
+    "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/pediatric-advanced-life-support/",
+    "procedures": [
+      "PROC-PED-005",
+      "PROC-PED-010",
+      "PROC-VASC-005"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "AAOS · Guía del síndrome compartimental agudo",
+    "url": "https://www.aaos.org/quality/quality-programs/acute-compartment-syndrome/",
+    "procedures": [
+      "PROC-SP-001",
+      "PROC-SP-002"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "IDSA · Infecciones de la piel y los tejidos blandos · heridas por mordedura",
+    "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/",
+    "procedures": [
+      "PROC-SP-005"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "AACT/EAPCCT · Lavado gástrico para descontaminación gastrointestinal, 2013",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23418938/",
+    "procedures": [
+      "PROC-SP-007"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "Clinical Toxicology Recommendations Collaborative · Carbón activado en la sobredosis oral aguda, 2026",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41906697/",
+    "procedures": [
+      "PROC-SP-008"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "CDC/NIOSH · Respuesta a la exposición ocupacional al fentanilo",
+    "url": "https://www.cdc.gov/niosh/substance-use/fentanyl-emergency-responders/ppe.html",
+    "procedures": [
+      "PROC-SP-010"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "EAST · Uso de REBOA en cirugía y trauma, guía clínica de 2025",
+    "url": "https://www.east.org/education-resources/practice-management-guidelines/details/resuscitative-endovascular-balloon-occlusion-of-the-aorta-in-surgical-and-trauma-patients-a-systemat",
+    "procedures": [
+      "PROC-SP-013"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "EAST · Selección para toracotomía de urgencias",
+    "url": "https://www.east.org/education-resources/practice-management-guidelines/details/emergency-department-thoracotomy",
+    "procedures": [
+      "PROC-THX-009"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "CDC · Obtención de hemocultivos en adultos",
+    "url": "https://www.cdc.gov/lab-quality/php/preventing-adult-blood-culture-contamination/collect.html",
+    "procedures": [
+      "PROC-VASC-013"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "American Burn Association · Criterios de derivación por quemaduras",
+    "url": "https://www.ameriburn.org/burn-care-team/resources/guidelines-for-burn-patient-referral",
+    "procedures": [
+      "PROC-WND-020"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "AARC · Aspiración de secreciones en vías aéreas artificiales, 2022",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35078900/",
+    "procedures": [
+      "PROC-AIR-002"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · How To Insert an Oropharyngeal Airway",
+    "url": "https://www.msdmanuals.com/professional/critical-care-medicine/how-to-do-basic-airway-procedures/how-to-insert-an-oropharyngeal-airway",
+    "procedures": [
+      "PROC-AIR-003"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · How To Insert a Nasopharyngeal Airway",
+    "url": "https://www.msdmanuals.com/professional/critical-care-medicine/how-to-do-basic-airway-procedures/how-to-insert-a-nasopharyngeal-airway",
+    "procedures": [
+      "PROC-AIR-004"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "ATS/ESICM/SCCM · Ventilación del adulto con SDRA, 2017",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28459336/",
+    "procedures": [
+      "PROC-AIR-021"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · How To Remove Cerumen Manually and With Irrigation",
+    "url": "https://www.msdmanuals.com/professional/ear-nose-and-throat-disorders/how-to-do-ear-procedures/how-to-remove-cerumen-manually-and-with-irrigation",
+    "procedures": [
+      "PROC-ENT-007"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "AAO EyeWiki · Presión intraocular y tonometría",
+    "url": "https://eyewiki.aao.org/IOP_and_Tonometry",
+    "procedures": [
+      "PROC-EYE-006"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · Constipation",
+    "url": "https://www.msdmanuals.com/professional/gastrointestinal-disorders/symptoms-of-gastrointestinal-disorders/constipation",
+    "procedures": [
+      "PROC-GI-006"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · Rectal Prolapse and Procidentia",
+    "url": "https://www.msdmanuals.com/professional/gastrointestinal-disorders/anorectal-disorders/rectal-prolapse-and-procidentia",
+    "procedures": [
+      "PROC-GI-007"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "Clinical practice guidelines for percutaneous endoscopic gastrostomy · Desplazamiento y recambio",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37430395/",
+    "procedures": [
+      "PROC-GI-008"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · How To Do Urethral Catheterization in a Male",
+    "url": "https://www.msdmanuals.com/professional/genitourinary-disorders/how-to-do-genitourinary-procedures/how-to-do-urethral-catheterization-in-a-male",
+    "procedures": [
+      "PROC-GU-003"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "AUA · Urgencias urológicas, retención por coágulos e irrigación vesical",
+    "url": "https://www.auanet.org/documents/education/medical%20student%20curriculum/Urologic-%20Emergencies-AUA-Med-Student.pdf#page=3",
+    "procedures": [
+      "PROC-GU-004",
+      "PROC-GU-005"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · How To Do Paraphimosis Reduction Without Dorsal Slit",
+    "url": "https://www.msdmanuals.com/professional/genitourinary-disorders/how-to-do-genitourinary-procedures/how-to-do-paraphimosis-reduction-without-dorsal-slit",
+    "procedures": [
+      "PROC-GU-007"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · Overview of Shoulder Dislocation Reduction Techniques",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/overview-of-shoulder-dislocation-reduction-techniques",
+    "procedures": [
+      "PROC-ORTHO-001"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · How To Reduce a Lateral Patellar Dislocation",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-a-lateral-patellar-dislocation",
+    "procedures": [
+      "PROC-ORTHO-005"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · Finger Dislocations",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/finger-dislocations",
+    "procedures": [
+      "PROC-ORTHO-006",
+      "PROC-ORTHO-007"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · Perilunate and Lunate Dislocations",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/perilunate-and-lunate-dislocations",
+    "procedures": [
+      "PROC-ORTHO-008"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · Overview of Fractures",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/fractures/overview-of-fractures",
+    "procedures": [
+      "PROC-ORTHO-010",
+      "PROC-ORTHO-011"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · How To Apply a Long Arm Splint",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-splint-or-immobilize-an-upper-limb/how-to-apply-a-long-arm-splint",
+    "procedures": [
+      "PROC-ORTHO-012"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · How To Apply a Volar Arm Splint",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-splint-or-immobilize-an-upper-limb/how-to-apply-a-volar-arm-splint",
+    "procedures": [
+      "PROC-ORTHO-013"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · How To Apply an Ulnar Gutter Splint",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-splint-or-immobilize-an-upper-limb/how-to-apply-an-ulnar-gutter-splint",
+    "procedures": [
+      "PROC-ORTHO-014"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · How To Apply a Posterior Ankle Splint",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-splint-or-immobilize-a-lower-limb/how-to-apply-a-posterior-ankle-splint",
+    "procedures": [
+      "PROC-ORTHO-015"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · How To Apply a Sugar-Tong Ankle Splint",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-splint-or-immobilize-a-lower-limb/how-to-apply-a-sugar-tong-ankle-splint",
+    "procedures": [
+      "PROC-ORTHO-016"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · How To Apply a Knee Immobilizer",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-splint-or-immobilize-a-lower-limb/how-to-apply-a-knee-immobilizer",
+    "procedures": [
+      "PROC-ORTHO-017"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · How To Apply a Shoulder Sling and Swathe",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-splint-or-immobilize-an-upper-limb/how-to-apply-a-shoulder-sling-and-swathe",
+    "procedures": [
+      "PROC-ORTHO-018"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · How To Reduce a Mandibular Dislocation",
+    "url": "https://www.msdmanuals.com/professional/dental-disorders/how-to-do-dental-procedures/how-to-reduce-a-mandibular-dislocation",
+    "procedures": [
+      "PROC-ORTHO-022",
+      "PROC-ORTHO-023"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · How To Catheterize the Bladder in a Male Child",
+    "url": "https://www.msdmanuals.com/professional/pediatrics/how-to-do-pediatric-urologic-procedures/how-to-catheterize-the-bladder-in-a-male-child",
+    "procedures": [
+      "PROC-PED-007"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · How To Catheterize the Bladder in a Female Child",
+    "url": "https://www.msdmanuals.com/professional/pediatrics/how-to-do-pediatric-urologic-procedures/how-to-catheterize-the-bladder-in-a-female-child",
+    "procedures": [
+      "PROC-PED-007"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "CDC · Descontaminación cutánea tras exposición a sustancias químicas",
+    "url": "https://www.cdc.gov/chemical-emergencies/response/get-chemical-off-body.html",
+    "procedures": [
+      "PROC-SP-009"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · Técnica de Seldinger en un acceso yugular ecoguiado",
+    "url": "https://www.msdmanuals.com/professional/critical-care-medicine/how-to-do-central-vascular-procedures/how-to-do-internal-jugular-vein-cannulation-ultrasound-guided",
+    "procedures": [
+      "PROC-VASC-009"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · How To Do Femoral Artery Cannulation (Ultrasound Guided)",
+    "url": "https://www.msdmanuals.com/professional/critical-care-medicine/how-to-do-central-vascular-procedures/how-to-do-femoral-artery-cannulation-ultrasound-guided",
+    "procedures": [
+      "PROC-VASC-011"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "OMS · Extracción de una muestra arterial para gasometría",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK138661/",
+    "procedures": [
+      "PROC-VASC-012"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · How To Do Local Wound Infiltration",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-do-anesthesia-procedures/how-to-do-local-wound-infiltration",
+    "procedures": [
+      "PROC-WND-001"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · Distal Radius Fractures",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/fractures/distal-radius-fractures",
+    "procedures": [
+      "PROC-WND-003"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "Kim et al. · Bloqueo del tronco superior frente al interescalénico · repercusión diafragmática",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31283740/",
+    "procedures": [
+      "PROC-WND-006"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · How To Cleanse, Irrigate, Debride, and Dress Wounds",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-care-for-wounds-and-lacerations/how-to-cleanse-irrigate-debride-and-dress-wounds",
+    "procedures": [
+      "PROC-WND-007",
+      "PROC-WND-008"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · How To Repair a Laceration With Horizontal Mattress Sutures",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-care-for-wounds-and-lacerations/how-to-repair-a-laceration-with-horizontal-mattress-sutures",
+    "procedures": [
+      "PROC-WND-011"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · How To Repair a Laceration With Vertical Mattress Sutures",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-care-for-wounds-and-lacerations/how-to-repair-a-laceration-with-vertical-mattress-sutures",
+    "procedures": [
+      "PROC-WND-011"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · Skin Lacerations",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/lacerations-and-abrasions/skin-lacerations",
+    "procedures": [
+      "PROC-WND-014"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "MSD Manual Professional · How To Remove a Shallow Fishhook",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-do-skin%2C-soft-tissue%2C-and-minor-surgical-procedures/how-to-remove-a-shallow-fishhook",
+    "procedures": [
+      "PROC-WND-021"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · Fingertip Fractures",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/fractures/fingertip-fractures",
+    "procedures": [
+      "PROC-WND-022"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "NTSP · Algoritmos de urgencias de la traqueostomía y la laringectomía",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22731935/",
+    "procedures": [
+      "PROC-AIR-017"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "NTSP · Algoritmo de emergencia de traqueostomía con vía aérea superior permeable",
+    "url": "https://tracheostomy.org.uk/storage/files/NTSP_GREEN_Tracheostomy_Algorithm.pdf#page=1",
+    "procedures": [
+      "PROC-AIR-017"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "BOASt · Exploración y documentación de lesiones de nervios periféricos",
+    "url": "https://www.boa.ac.uk/resource/boast-peripheral-nerve-injury.html",
+    "procedures": [
+      "PROC-ORTHO-019"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "American Family Physician · Evaluación y extracción de cuerpos extraños cutáneos, 2020",
+    "url": "https://www.aafp.org/afp/2020/0615/p740",
+    "procedures": [
+      "PROC-WND-016"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "Orgill y Piccolo · Escarotomía y descompresión en quemaduras",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19692906/",
+    "procedures": [
+      "PROC-WND-019"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "JPOSNA · Inmovilización con férula de la extremidad inferior pediátrica",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12341714/",
+    "procedures": [
+      "PROC-PED-009"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "MSD Manual Professional · Escarotomía en quemaduras",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-do-skin-soft-tissue-and-minor-surgical-procedures/how-to-do-burn-escharotomy",
+    "procedures": [
+      "PROC-WND-019"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "NHS England · Alerta de seguridad del paciente sobre posición de la sonda nasogástrica",
+    "url": "https://www.england.nhs.uk/publication/patient-safety-alert-nasogastric-tube-misplacement-continuing-risk-of-death-and-severe-harm/",
+    "procedures": [
+      "PROC-GI-001"
+    ],
+    "kind": "recorded"
+  },
+  {
+    "title": "OMS · Atención intraparto para una experiencia positiva de parto, 2018",
+    "url": "https://www.who.int/publications/i/item/9789241550215",
+    "procedures": [
+      "PROC-OBS-001"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "AARC · Evaluación del paciente ventilado · recomendación 15 sobre posición y fijación de la vía aérea",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11298231/",
+    "procedures": [
+      "PROC-AIR-014",
+      "PROC-AIR-021"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "JPOSNA · Inmovilización con férula de la extremidad superior pediátrica",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12341944/",
+    "kind": "additional",
+    "procedures": [
+      "PROC-PED-009"
+    ]
+  },
+  {
+    "title": "NICE NG37 · Documentación del estado neurovascular en las extremidades",
+    "url": "https://www.nice.org.uk/guidance/ng37/chapter/recommendations",
+    "kind": "additional",
+    "procedures": [
+      "PROC-ORTHO-019"
+    ]
+  },
+  {
+    "title": "AO Surgery Reference · Reducción de la luxación metacarpofalángica del pulgar",
+    "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/thumb/metacarpophalangeal-joint-dislocation/reduction-with-without-joint-transfixation",
+    "kind": "additional",
+    "procedures": [
+      "PROC-ORTHO-007"
+    ]
+  },
+  {
+    "title": "CHEMM · Descontaminación química en el hospital",
+    "url": "https://www.chemm.hhs.gov/plan/hospital-clinic-considerations",
+    "kind": "additional",
+    "procedures": [
+      "PROC-SP-009"
+    ]
+  },
+  {
+    "title": "Seldinger · Descripción original de la técnica sobre guía en arteriografía, 1953",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/13057644/",
+    "kind": "additional",
+    "procedures": [
+      "PROC-VASC-009"
+    ]
+  },
+  {
+    "title": "WSES-AAST · Tratamiento conservador del prolapso rectal incarcerado",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8447593/",
+    "procedures": [
+      "PROC-GI-007"
+    ],
+    "kind": "additional"
+  },
+  {
+    "title": "RA-UK · Plan A, bloqueo interescalénico ecoguiado para procedimientos de hombro, pág. 1",
+    "url": "https://www.rcoa.ac.uk/sites/default/files/documents/2020-11/Plan%20A%20-%20Upper%20%20Lower%20Limb_A0_FINAL_With%20crop%20marks.pdf#page=1",
+    "procedures": [
+      "PROC-WND-006"
+    ],
+    "kind": "additional"
+  }
+]
