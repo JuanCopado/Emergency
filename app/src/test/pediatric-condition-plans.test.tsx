@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import PediatricOutpatient from '../pages/PediatricOutpatient';
-import { doseDeviceForDisplay } from '../pediatrics/FamilyPlan';
+import { doseDeviceForDisplay } from '../pediatrics/doseDeviceDisplay';
 import { carePathways, pathwaySelectionError } from '../pediatrics/conditionPlans';
 import { findRegimen, pediatricCatalog } from '../pediatrics/catalog';
 import { factsFor, snapshotPlan, type Answers, type Line } from '../pediatrics/batchPlan';
