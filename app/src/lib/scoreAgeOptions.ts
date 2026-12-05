@@ -25,13 +25,17 @@ export function eligibleOptions<F extends AgeAware>(field: F, values: Record<str
   }) as NonNullable<F['options']>;
 }
 
-/** After an age change, drops only the selections that are no longer valid for it; valid components are kept. */
-export function dropIncompatible(fields: AgeAware[], values: Record<string, string>): Record<string, string> {
+/** Drop incompatible selections, and require reconfirmation when an age edit changes their meaning. */
+export function dropIncompatible(fields: AgeAware[], values: Record<string, string>, previous?: Record<string, string>): Record<string, string> {
   let next = values;
   for (const field of fields) {
     const current = values[field.key];
-    if (!field.age_field || !current || ageFromEntry(values[field.age_field]) === null) continue;
-    if (!eligibleOptions(field, values).some(option => JSON.stringify(option.value) === current)) {
+    if (!field.age_field || !current) continue;
+    const ageChanged = previous !== undefined && previous[field.age_field] !== values[field.age_field];
+    if (!ageChanged && ageFromEntry(values[field.age_field]) === null) continue;
+    const selected = eligibleOptions(field, values).find(option => JSON.stringify(option.value) === current);
+    const previousOption = ageChanged ? eligibleOptions(field, previous).find(option => JSON.stringify(option.value) === current) : selected;
+    if (!selected || (ageChanged && previousOption?.label !== selected.label)) {
       if (next === values) next = { ...values };
       delete next[field.key];
     }

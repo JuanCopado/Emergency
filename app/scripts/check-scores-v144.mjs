@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { checkDocument } from './check-score-document.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -53,3 +55,6 @@ await withClinicalApp(async({page,base,browser})=>{
   assert.deepEqual(report.errors,[]);
 });
 writeFileSync(new URL('V1.44_SCORE_BROWSER_RESULTS.json',qa),JSON.stringify(report,null,2)+'\n');
+
+// Run the opt-in pediatric review separately; retain the thirteen-score standard profile above.
+execFileSync(process.execPath, [fileURLToPath(new URL('./check-pediatric-gcs-review.mjs', import.meta.url))], {stdio:'inherit'});
