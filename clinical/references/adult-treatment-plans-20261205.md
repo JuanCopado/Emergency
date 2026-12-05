@@ -1,6 +1,6 @@
 # Plan inicial conjunto de sepsis/shock y EAP · candidato v1
 
-Decisión **MED-PLAN-SEPSIS-EAP-20261205**, PENDING_OWNER_ACCEPTANCE. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+Decisión **MED-PLAN-SEPSIS-EAP-20261205**, ACCEPTED_CANDIDATE_LOCAL_EVALUATION. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 Se reutilizan los IDs canónicos `sepsis-shock` y `acute-heart-failure` y el visor `/treatment-plans`. No se cambian módulos clínicos, perfiles históricos, admisiones, motores Python, contratos aceptados o los89 regímenes pediátricos.
 
@@ -26,8 +26,14 @@ Producto noradrenalina80 microgramos/mL de BASE: adultos>50 kg y vía central; n
 
 ## Qué valida el botón
 
-Revisión de UNA simulación: contexto, dosis, preparaciones, tratamientos elegidos/omitidos, vigilancia y fuentes. Cualquier edición invalida el registro, incluso restaurando el valor anterior. No autentica identidad médica ni promueve el módulo para asistencia. La aceptación del contenido nuevo corresponde al propietario y está pendiente; Farmacia es consultiva.
+Revisión de UNA simulación: contexto, dosis, preparaciones, tratamientos elegidos/omitidos, vigilancia y fuentes. Cualquier edición invalida el registro, incluso restaurando el valor anterior. No autentica identidad médica ni promueve el módulo para asistencia. El propietario ha aceptado el contenido candidato y sus límites para evaluación local el5/12/2026; no equivale a liberación asistencial. Farmacia es consultiva.
 
 **Pregunta SÍ/NO:** ¿Acepta estas propuestas iniciales dosificadas de sepsis/EAP, sus variantes expresamente atribuidas y sus límites como contenido candidato para continuar su evaluación, conservando CLINICALLY_PENDING/NO_GO_CLINICAL_RELEASE?
 
 No repetir las aceptaciones previas de19 contratos,45 fórmulas o pautas pediátricas. Sin fusión ni despliegue autorizado por este documento.
+
+## Respuesta explícita registrada
+
+Sí, acepto las propuestas iniciales de sepsis y EAP y los límites descritos como contenido candidato. Continúa con la evaluación local, sin despliegue.
+
+Recibo: [owner-acceptance-sepsis-eap-20261205.json](owner-acceptance-sepsis-eap-20261205.json). Fuente aceptada: `cfecf1d2ce671bff081c8442e4f39486eb3b743d`. La pregunta anterior queda como antecedente respondido SÍ; no se solicita de nuevo.

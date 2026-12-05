@@ -18,7 +18,7 @@ export default function CompleteAcutePlan({source,caseText,onCaseChange,onCondit
   return <div className="mx-auto max-w-5xl space-y-5 pb-8" data-testid="complete-acute-plan">
     <header className="space-y-2"><h1 className="text-2xl font-bold">Plan inicial completo · {source.title}</h1>
       <p>Tratamientos seleccionados, dosis, vías, tiempos, cuidados y reevaluación reunidos para revisar el conjunto.</p>
-      <p role="note" className="rounded-xl border border-warn p-3 font-semibold">SIMULACIÓN · NO USAR EN PACIENTES. Candidato con fuentes verificadas, pendiente de aceptación médica del contenido. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.</p></header>
+      <p role="note" className="rounded-xl border border-warn p-3 font-semibold">SIMULACIÓN · NO USAR EN PACIENTES. Contenido candidato aceptado por el propietario para evaluación local el {acuteEvidence.ownerAcceptance.date}; siguen vigentes los límites y la revisión de cada caso. Sin despliegue. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.</p></header>
     <section className="card space-y-4 p-4" aria-label="Caso y condiciones del plan">
       <label className="block space-y-1"><span>Patología del adulto</span><select className="input" value={source.key} onChange={event=>onConditionChange(event.target.value)}>{adultSources.map(s=><option key={s.key} value={s.key}>{s.title}</option>)}</select></label>
       <label className="block space-y-1"><span>Caso de evaluación · entrada libre</span><textarea className="input min-h-24" value={context.caseText} placeholder="Solo datos ficticios. El texto no se interpreta ni confirma automáticamente." onChange={event=>{onCaseChange(event.target.value);update({caseText:event.target.value});}}/></label>

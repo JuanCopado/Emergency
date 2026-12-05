@@ -1,8 +1,9 @@
 {
   "revision": "ADULT-SEPSIS-EAP-20261205-v1",
   "consulted": "2026-12-05",
-  "status": "DRAFT_FOR_OWNER_REVIEW",
+  "status": "ACCEPTED_CANDIDATE_LOCAL_EVALUATION",
   "runtimeAllowed": false,
+  "ownerAcceptance": {"decisionId": "MED-PLAN-SEPSIS-EAP-20261205", "version": 1, "response": "SI", "date": "2026-12-05", "source": "clinical/references/owner-acceptance-sepsis-eap-20261205.json", "scope": "Candidato y evaluación local; no liberación asistencial ni despliegue."},
   "sources": {
     "accLoop": {"title":"ACC · hospitalized HF pathway focused update2024","url":"https://www.jacc.org/doi/full/10.1016/j.jacc.2024.06.002","section":"In-hospital decongestion, loop diuretic dosing; DOI10.1016/j.jacc.2024.06.002","scope":"En tratamiento previo, total diario IV1–2,5 veces equivalente oral diario de furosemida, no ese total como un único bolo. Candidato fraccionado cada12 h, con factor elegido por el médico. Equivalencia oral debe estar comprobada, no se infiere de un nombre."},
     "accLoopExample": {"title":"ACC2020 · ejemplo de fraccionamiento DOSE","url":"https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2020/03/09/15/28/diuretic-therapy-for-patients-with-heart-failure","section":"Initial loop diuretic dosing","scope":"Ejemplo: furosemida oral40 mg dos veces/día → factor2,5 →100 mg IV dos veces/día. No confundir total diario con dosis por administración."},
@@ -29,6 +30,6 @@
   "resolution": {
     "sepsis":"Sustituye la casilla de antibiótico libre por candidatos dosificados por foco, ClCr y riesgo, conservando elección médica y adaptación microbiológica.",
     "eap":"Variante dosificada explícita NICE/SmPC/BTS. No se etiqueta como algoritmo ESC2026 ni se incorpora su texto al software: la licencia de reutilización ESC no está acreditada. La ficha histórica ESC permanece intacta como evidencia anterior.",
-    "clinicalAcceptance":"PENDING_OWNER_ACCEPTANCE; las pruebas sintéticas no aprueban contenido médico."
+    "clinicalAcceptance":"ACCEPTED_CANDIDATE_LOCAL_EVALUATION; respuesta explícita del propietario el2026-12-05. Las comprobaciones de cada caso/producto y los límites clínicos siguen vigentes; sin despliegue."
   }
 }
