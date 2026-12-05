@@ -1,6 +1,6 @@
 import type {ActionStatus, PlanAction} from './planAction';
 
-type TreatmentLine = {
+export type TreatmentLine = {
   id: string;
   name: string;
   dose: string;

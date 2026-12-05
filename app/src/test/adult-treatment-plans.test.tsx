@@ -78,7 +78,15 @@ describe('adult condition proposals, not clinical runtime', () => {
     for (const [name,value] of Object.entries(fields)) fireEvent.change(screen.getByLabelText(name),{target:{value}});
     fireEvent.click(screen.getByRole('checkbox',{name:/He verificado productos exactos/}));
     fireEvent.click(screen.getByRole('checkbox',{name:/He revisado el caso completo/}));
-    const button=screen.getByRole('button',{name:'Validar plan completo'});expect(button).toBeEnabled();
+    const button=screen.getByRole('button',{name:'Validar plan completo'});
+    expect(button).toBeDisabled();
+    const actions=document.querySelectorAll<HTMLButtonElement>('[data-review-action]');
+    expect(actions.length).toBeGreaterThan(3);
+    for(const action of actions){
+      expect(action).toBeEnabled();
+      fireEvent.click(action);
+    }
+    expect(button).toBeEnabled();
     const meds=screen.getByRole('region',{name:'Plan conjunto con dosis'});
     expect(within(meds).getByText('0,5 mg (500 microgramos) por bolo')).toBeVisible();
     expect(meds).not.toHaveTextContent('adenosina');

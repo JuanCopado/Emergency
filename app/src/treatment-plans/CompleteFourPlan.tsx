@@ -1,6 +1,7 @@
 import EpisodeFactsPanel from './EpisodeFactsPanel';
 import {episodeActionBlocks,isEpisodeField,type EpisodePlanFacts} from './episodePlanFacts';
-import PlanActions,{ActionReviewControl} from './PlanActions';
+import PlanActions from './PlanActions';
+import {PlanContinuationActions,PlanReviewClosure,PlanTreatments} from './PlanReviewSections';
 import {reviewProjection} from './actionReview';
 import {usePlanContext,usePlanReview} from './usePlanReview';
 import {adultSources,type AdultSource} from './adultPlanModel';
@@ -61,15 +62,9 @@ export default function CompleteFourPlan({source,episode,caseText,onCaseChange,o
    <label className="flex min-h-11 items-start gap-2"><input type="checkbox" className="mt-1" checked={c.contextReviewed} onChange={event=>{const checked=event.target.checked;setContext(old=>({...old,contextReviewed:checked}));}}/><span>He revisado el caso completo, las condiciones de cada tratamiento, alergias/medicación previa y los datos sin aclarar. La selección de un campo no acredita por sí sola elegibilidad clínica.</span></label>
   </section>
   <PlanActions title="Actuaciones iniciales" actions={items.filter(action=>action.id.startsWith("initial:"))} sources={sources} review={review}/>
-  <section className="card space-y-4 p-4" aria-label="Plan conjunto con dosis"><h2 className="text-lg font-bold">2. Tratamiento conjunto del caso</h2><p>Solo se incluyen alternativas seleccionadas y fases condicionadas. No se administran todos los medicamentos del catálogo a la vez.</p>
-   {plan.lines.map(line=><article key={line.id} data-medication={line.id} className="rounded-xl border border-border p-4 [overflow-wrap:anywhere]"><h3 className="mb-2 text-lg font-bold">{clinicalText(line.name)}</h3><dl className="space-y-2"><div><dt className="font-semibold">Dosis</dt><dd>{clinicalText(line.dose)}</dd></div><div><dt className="font-semibold">Vía y frecuencia / fase</dt><dd>{clinicalText(line.route)} · {clinicalText(line.timing)}</dd></div><div><dt className="font-semibold">Preparación y administración</dt><dd>{clinicalText(line.administration)}</dd></div><div><dt className="font-semibold">Condición y límites</dt><dd>{clinicalText(line.condition)}</dd></div></dl><p className="mt-3 text-sm">Fuente: {line.sources.map(id=><a key={id} href={sources[id]?.url} target="_blank" rel="noreferrer" className="me-3 underline">{clinicalText(sources[id]?.title??id)}</a>)}</p><ActionReviewControl action={items.find(action=>action.id==="treatment:"+line.id)!} review={review}/></article>)}
-   {!plan.lines.length&&<p>No hay fármaco indicado por defecto en esta fase. Observación, estimulación, valoración experta o vigilancia postIVT pueden constituir el plan, sin fabricar una dosis.</p>}</section>
-  <PlanActions title="Vigilancia, reevaluación y destino" actions={items.filter(action=>action.id.startsWith("monitoring:")||action.id.startsWith("destination:"))} sources={sources} review={review}/>
-  <PlanActions title="Precauciones del caso" actions={items.filter(action=>action.id.startsWith("precaution:"))} sources={sources} review={review}/>
+  <PlanTreatments lines={plan.lines} items={items} sources={sources} review={review} description="Solo se incluyen las alternativas seleccionadas y las fases condicionadas." empty="Esta fase puede consistir en observación, estimulación, valoración experta o vigilancia tras IVT."/>
+   <PlanContinuationActions items={items} sources={sources} review={review}/>
   <section className="card space-y-3 p-4"><h2 className="text-lg font-bold">4. Precauciones y fuentes</h2><details><summary className="cursor-pointer underline">Procedencia, versión y alcance</summary><div className="mt-3 space-y-3"><p>{fourEvidence.revision} · consultadas {fourEvidence.consulted}. {fourEvidence.decisionId} v1: aceptado como contenido candidato el {fourEvidence.ownerAcceptance.date}; no aprobación asistencial.</p>{plan.sourceIds.map(id=><p key={id}><a href={sources[id]?.url} target="_blank" rel="noreferrer" className="underline">{clinicalText(sources[id]?.title??id)}</a> · {clinicalText(sources[id]?.section??'')}<br/>{clinicalText(sources[id]?.scope??'')}</p>)}</div></details></section>
-  <section className="card space-y-3 p-4" aria-label="Validación del plan completo"><h2 className="text-lg font-bold">Cierre de la revisión</h2>{!!plan.missing.length&&<ul className="list-disc space-y-1 ps-5 text-warn" aria-label="Pendientes del plan">{plan.missing.map(t=><li key={t}>{clinicalText(t)}</li>)}</ul>}<p>Revisa cada actuación antes de cerrar el plan.</p>
-   <button type="button" className="btn-primary min-h-11" disabled={!review.allEligible||review.complete} onClick={review.reviewComplete}>Validar plan completo</button>
-   <p role="status" className="font-semibold">{review.complete?"Plan completo revisado en simulación.":"Plan pendiente de revisión. "+review.reviewedIds.length+" de "+items.length+" actuaciones registradas."}</p>
-   {review.transferred&&<p>Propuesta revisada vinculada a la nota y al informe.</p>}</section>
+  <PlanReviewClosure count={items.length} missing={plan.missing} review={review}/>
  </div>;
 }

@@ -1,7 +1,8 @@
 import {clinicalText} from './clinicalText';
 import EpisodeFactsPanel from './EpisodeFactsPanel';
 import {episodeActionBlocks,isEpisodeField,type EpisodePlanFacts} from './episodePlanFacts';
-import PlanActions,{ActionReviewControl} from './PlanActions';
+import PlanActions from './PlanActions';
+import {PlanContinuationActions,PlanReviewClosure,PlanTreatments} from './PlanReviewSections';
 import {reviewProjection} from './actionReview';
 import {usePlanContext,usePlanReview} from './usePlanReview';
 import { adultSources, type AdultSource } from './adultPlanModel';
@@ -53,19 +54,9 @@ export default function CompleteAcutePlan({source,episode,caseText,onCaseChange,
       <label className="flex min-h-11 items-start gap-2"><input type="checkbox" className="mt-1" checked={context.contextReviewed} onChange={event=>{const checked=event.target.checked;setContext(c=>({...c,contextReviewed:checked}));}}/><span>He revisado el caso completo, alergias/medicación, función renal y condiciones de cada tratamiento. En sepsis, también cultivos, resistencia y sensibilidad local; en EAP, perfusión, congestión y contraindicaciones.</span></label>
     </section>
   <PlanActions title="Actuaciones iniciales" actions={items.filter(action=>action.id.startsWith("initial:"))} sources={acuteEvidence.sources} review={review}/>
-    <section className="card space-y-4 p-4" aria-label="Plan conjunto con dosis"><h2 className="text-lg font-bold">2. Tratamiento conjunto del caso</h2><p>No se administran todas las alternativas del catálogo. Solo figuran la rama y adyuvantes seleccionados.</p>
-      {plan.lines.map(line=><article key={line.id} data-medication={line.id} className="rounded-xl border border-border p-4 [overflow-wrap:anywhere]"><h3 className="mb-2 text-lg font-bold">{clinicalText(line.name)}</h3><dl className="space-y-2"><div><dt className="font-semibold">Dosis</dt><dd>{clinicalText(line.dose)}</dd></div><div><dt className="font-semibold">Vía y frecuencia / velocidad</dt><dd>{clinicalText(line.route)} · {clinicalText(line.timing)}</dd></div><div><dt className="font-semibold">Preparación y administración</dt><dd>{clinicalText(line.administration)}</dd></div><div><dt className="font-semibold">Condición y límites</dt><dd>{clinicalText(line.condition)}</dd></div></dl><p className="mt-3 text-sm">Fuente: {line.sources.map(id=><a key={id} href={acuteEvidence.sources[id].url} target="_blank" rel="noreferrer" className="me-3 underline">{clinicalText(acuteEvidence.sources[id].title)}</a>)}</p><ActionReviewControl action={items.find(action=>action.id==="treatment:"+line.id)!} review={review}/></article>)}
-      {!plan.lines.length&&<p>Seleccionar la rama y el contexto para construir la propuesta.</p>}</section>
-  <PlanActions title="Vigilancia, reevaluación y destino" actions={items.filter(action=>action.id.startsWith("monitoring:")||action.id.startsWith("destination:"))} sources={acuteEvidence.sources} review={review}/>
-  <PlanActions title="Precauciones del caso" actions={items.filter(action=>action.id.startsWith("precaution:"))} sources={acuteEvidence.sources} review={review}/>
+    <PlanTreatments lines={plan.lines} items={items} sources={acuteEvidence.sources} review={review} description="Solo figuran la rama y los adyuvantes seleccionados." empty="Seleccionar la rama y el contexto para construir la propuesta."/>
+   <PlanContinuationActions items={items} sources={acuteEvidence.sources} review={review}/>
     <section className="card space-y-3 p-4"><h2 className="text-lg font-bold">4. Precauciones del conjunto</h2><details><summary className="cursor-pointer underline">Fuentes, versión y resolución del pendiente</summary><div className="mt-3 space-y-3"><p>{acuteEvidence.revision} · consultadas {acuteEvidence.consulted}</p><p>{sepsis?acuteEvidence.resolution.sepsis:acuteEvidence.resolution.eap}</p>{plan.sourceIds.map(id=><p key={id}><a href={acuteEvidence.sources[id].url} target="_blank" rel="noreferrer" className="underline">{clinicalText(acuteEvidence.sources[id].title)}</a> · {clinicalText(acuteEvidence.sources[id].section)}<br/>{clinicalText(acuteEvidence.sources[id].scope)}</p>)}</div></details></section>
-    <section className="card space-y-3 p-4" aria-label="Validación del plan completo"><h2 className="text-lg font-bold">Cierre de la revisión</h2>
-      {plan.missing.length>0&&<ul className="list-disc space-y-1 ps-5 text-warn" aria-label="Pendientes del plan">{plan.missing.map(t=><li key={t}>{clinicalText(t)}</li>)}</ul>}
-      <p>Revisa cada actuación antes de cerrar el plan.</p>
-   <button type="button" className="btn-primary min-h-11" disabled={!review.allEligible||review.complete} onClick={review.reviewComplete}>Validar plan completo</button>
-   <p role="status" className="font-semibold">{review.complete?"Plan completo revisado en simulación.":"Plan pendiente de revisión. "+review.reviewedIds.length+" de "+items.length+" actuaciones registradas."}</p>
-   {review.transferred&&<p>Propuesta revisada vinculada a la nota y al informe.</p>}
-      <p className="text-sm text-muted">Cualquier cambio invalida la revisión, incluso si después se restaura el valor previo. Registro solo en memoria; no autentica identidad médica ni habilita uso asistencial.</p>
-    </section>
+    <PlanReviewClosure count={items.length} missing={plan.missing} review={review} footer="Cualquier cambio invalida la revisión, incluso si después se restaura el valor previo. El registro queda en memoria." />
   </div>;
 }
