@@ -158,7 +158,7 @@
    "module_id": "pulmonary-embolism",
    "registry_primary_source": "AHA/ACC multisociety acute PE2026; ESC2019/ACVC2025 comparison; PRAGUE-26 NEJM2026",
    "registry_status": "green",
-   "bullets": 11,
+   "bullets": 12,
    "dose_statements": 3,
    "cited": 2,
    "pending_evidence_fields": [
