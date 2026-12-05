@@ -1,4 +1,4 @@
-export type Field = { key:string; label:string; type:'number'|'choice'; unit?:string; minimum?:number|null; maximum?:number|null; integer?:boolean; optional:boolean; options?:{value:string|number|boolean;label:string}[] };
+export type Field = { key:string; label:string; type:'number'|'choice'; unit?:string; minimum?:number|null; maximum?:number|null; integer?:boolean; optional:boolean; options?:{value:string|number|boolean;label:string;aliases?:string[]}[] };
 export type Candidate = { value:string; source:string };
 export type Sample = { label:string; lines:string[]; blockNumber:number; pageNumber?:number };
 const canonicalMicro = (s:string) => s.replaceAll('μ','µ');
@@ -19,7 +19,7 @@ export function candidates(fields:Field[], lines:string[]) {
       const raw = line.slice(name.length).replace(/^\s*[:=]?\s*/, '');
       let value:string;
       if (field.type === 'choice') {
-        const option = field.options?.find(o => fold(o.label) === raw);
+        const option = field.options?.find(o => [o.label, ...(o.aliases ?? [])].some(label => fold(label) === raw));
         if (!option) continue;
         value = JSON.stringify(option.value);
       } else {
