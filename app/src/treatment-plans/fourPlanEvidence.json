@@ -1,6 +1,7 @@
 {
- "revision":"ADULT-FOUR-20261205-v1","status":"PENDING_OWNER_ACCEPTANCE","runtimeAllowed":false,"consulted":"2026-12-05",
+ "revision":"ADULT-FOUR-20261205-v1","status":"ACCEPTED_CANDIDATE_LOCAL_EVALUATION","runtimeAllowed":false,"consulted":"2026-12-05",
  "decisionId":"MED-PLAN-FOUR-20261205",
+ "ownerAcceptance":{"decisionId":"MED-PLAN-FOUR-20261205","version":1,"response":"SI","date":"2026-12-05","acceptedSource":"05595d6df5c90e174684feb9862b276d8b367a3a","record":"clinical/references/owner-acceptance-four-plans-20261205.json","scope":"Contenido candidato y límites documentados; evaluación local, sin despliegue"},
  "sources":{
   "pe2026":{"title":"AHA/ACC y sociedades2026 · TEP agudo","url":"https://www.ahajournals.org/doi/10.1161/CIR.0000000000001415","section":"Risk categories; anticoagulation; advanced therapies","scope":"Un solo marco AHA/ACC2026, sin mezclar etiquetas con ESC. HBPM preferida si elegible; no lisis rutinaria del TEP estable. PERT y tratamiento avanzado según fallo cardiopulmonar."},
   "apixaban":{"title":"EMA · Eliquis, ficha de producto","url":"https://www.ema.europa.eu/en/documents/product-information/eliquis-epar-product-information_en.pdf","section":"Adult5 mg,4.2–4.5: DVT/PE","scope":"10 mg/12 h siete días, luego5 mg/12 h. No reducción de FA en fase aguda. Aquí solo elegibilidad oral estable revisada y ClCr≥30; interacciones, hepatopatía y sangrado excluidos."},

@@ -1,6 +1,6 @@
 # MED-PLAN-FOUR-20261205 · versión 1 · propuesta para evaluación local
 
-Estado: PENDING_OWNER_ACCEPTANCE. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+Estado: ACCEPTED_CANDIDATE_LOCAL_EVALUATION. Aceptación explícita05/12/2026 en [recibo](owner-acceptance-four-plans-20261205.json). CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 Fecha de cotejo: 05/12/2026. Base: aceptación candidata sepsis/EAP `00f71de02aab11088ae6c2e4b8d3685f6c08ff83`, que se conserva íntegra. No cambia ninguna decisión anterior ni fuente canónica admitida. Este incremento conecta las cuatro patologías ya catalogadas a planes conjuntos de evaluación; no añade otro catálogo ni cambia motores clínicos existentes.
 
@@ -21,6 +21,6 @@ No cubre embarazo, pediatría, selección experta de trombectomía/reperfusión 
 
 Revisión independiente: tres P1 iniciales de ictus se corrigen con negativos específicos (control PA sin elegibilidad, hemorragia postIVT temprana, límites NIHSS/glucemia de producto). QA por SHA, registros y capturas se entregan fuera Git; no se hereda CI/Sonar ni validación prospectiva de otra versión.
 
-## Decisión pendiente
+## Decisión recibida
 
-Pregunta preparada para el propietario: ¿acepta estos cuatro planes iniciales, variantes y límites como **contenido candidato para evaluación local**, sin despliegue? Respuesta todavía no recibida. La aceptación previa de sepsis/EAP permanece registrada y no se vuelve a pedir.
+Pregunta preparada para el propietario: ¿acepta estos cuatro planes iniciales, variantes y límites como **contenido candidato para evaluación local**, sin despliegue? Respuesta explícita SÍ recibida el05/12/2026, solo para el alcance presentado y continuación de evaluación local, sin despliegue. La aceptación previa de sepsis/EAP permanece registrada y no se vuelve a pedir.
