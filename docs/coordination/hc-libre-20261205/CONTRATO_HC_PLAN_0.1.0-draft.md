@@ -1,6 +1,6 @@
 # Contrato historia → planes · `emergency.hc-libre.plan-input` 0.1.0-draft
 
-Estado: **PROPUESTO, pendiente de acuerdo con Work** antes de que ningún componente común lo consuma. Implementación: `app/src/clinical-note/history/contract.ts` (`toPlanInput`). `runtime_allowed=false`.
+Estado: **PROPUESTO y PRESENTADO a Work** (SÍ del propietario, 05/12/2026, para presentarlo; no equivale a acuerdo). Ningún componente común lo consume hasta el acuerdo de Work; el código conserva `PROPOSED_PENDING_WORK_AGREEMENT`. Implementación: `app/src/clinical-note/history/contract.ts` (`toPlanInput`). `runtime_allowed=false`.
 
 - Dirección única: el motor de planes (#207, Codex) **puede leer**; la historia nunca depende de un plan, una enfermedad seleccionada ni un resultado de plan.
 - Contenido: solo hechos documentados con procedencia (`batch`, `start`, `end`), sección, negación, temporalidad, certeza e indicador de inferencia; demografía explícita; analítica sin valores sustituidos; informes como `origin: report_text`; discordancias abiertas.
