@@ -1,0 +1,181 @@
+import fourEvidence from './fourPlanEvidence.json';
+import {acuteEvidence,emptyAcuteContext,verifiedAcutePlan,type AcuteContext,type AcuteLine} from './verifiedAcutePlan';
+
+export const fourSources={...acuteEvidence.sources,...fourEvidence.sources};
+export {fourEvidence};
+export type FourCondition='embolia-pulmonar'|'neumonia-grave'|'bradicardia'|'ictus-isquemico';
+export type FourContext=AcuteContext & {
+ branch:string;option:string;bleeding:string;recentAnticoagulant:string;hit:string;riskReviewed:boolean;lyticClear:boolean;
+ framework:string;advancedBlock:string;atropineGiven:string;secondary:string;ischaemia:string;
+ imaging:string;onsetMinutes:string;dbp:string;glucose:string;nihss:string;disabling:string;swallow:string;
+ priorIVTHours:string;controlImaging:string;cardioembolic:string;steroid:string;steroidContra:string;capConfirmed:boolean;contraBP:string;
+};
+export const emptyFourContext:FourContext={...emptyAcuteContext,branch:'',option:'',bleeding:'',recentAnticoagulant:'',hit:'',riskReviewed:false,lyticClear:false,framework:'',advancedBlock:'',atropineGiven:'',secondary:'',ischaemia:'',imaging:'',onsetMinutes:'',dbp:'',glucose:'',nihss:'',disabling:'',swallow:'',priorIVTHours:'',controlImaging:'',cardioembolic:'',steroid:'',steroidContra:'',capConfirmed:false,contraBP:''};
+export type FourLine=Omit<AcuteLine,'sources'>&{sources:string[]};
+export type FourPlan={condition:FourCondition;revision:string;lines:FourLine[];initial:string[];monitoring:string[];destination:string[];warnings:string[];missing:string[];sourceIds:string[];runtimeAllowed:false;context:FourContext};
+const n=(raw:string,min=0,max=10000)=>/^\d+(?:[.,]\d+)?$/.test(raw.trim())&&Number.isFinite(Number(raw.replace(',','.')))&&Number(raw.replace(',','.'))>=min&&Number(raw.replace(',','.'))<=max?Number(raw.replace(',','.')):null;
+const f=(value:number)=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:2}).format(value);
+export function metalyseStrokeBand(weight:number):number{return weight<60?15:weight<70?17.5:weight<80?20:weight<90?22.5:25;}
+
+export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan{
+ const missing:string[]=[],initial:string[]=[],monitoring:string[]=[],destination:string[]=[],warnings:string[]=[];
+ let lines:FourLine[]=[];
+ const weight=n(c.weight,20,300),crcl=n(c.crcl,0,300),sbp=n(c.sbp,20,300),spo2=n(c.spo2,1,100),add=(line:FourLine)=>lines.push(line);
+ if(c.weight.trim()&&weight===null)missing.push('Peso fuera del intervalo operativo20–300 kg o no numérico: verificar dato/individualizar, no calcular automáticamente. No es una contraindicación clínica por peso.');
+ if(!c.caseText.trim())missing.push('Añadir el caso sintético concreto.');
+ if(c.scope!=='standard')missing.push('Este candidato cubre adulto no gestante, sin diálisis, lesión renal aguda ni hepatopatía grave; individualizar fuera de ese alcance.');
+ if(c.allergy!=='none')missing.push('Aclarar alergias a los tratamientos y excipientes propuestos; no hay sustitución automática.');
+ if(sbp===null||spo2===null)missing.push('Faltan presión sistólica y saturación válidas.');
+ if(!['no','yes'].includes(c.respiratoryRisk))missing.push('Aclarar riesgo hipercápnico para el soporte de oxígeno.');
+ if(!c.contextReviewed)missing.push('Confirmar revisión de datos, condiciones, medicación previa y contraindicaciones de todo el caso.');
+ if(!c.preparationVerified)missing.push('Verificar producto/presentación, preparación, compatibilidad, vías y monitorización; el idioma no determina país ni producto.');
+ const support=(pressor=false)=>{
+   const base=verifiedAcutePlan('edema-agudo-pulmon',{...c,phenotype:'shock',congestion:false,dobutamine:false});
+   lines.push(...base.lines.filter(l=>l.id==='oxygen'||(pressor&&l.id==='noradrenaline')).map(l=>({...l,sources:l.id==='noradrenaline'?['na','pe2026']:l.sources})));
+   if(pressor){missing.push(...base.missing.filter(s=>s.includes('noradrenalina')));warnings.push('Noradrenalina de referencia:80 microgramos/mL de BASE, producto listo, vía central y adulto>50 kg; no extrapolar a otra presentación ni a tartrato.');}
+ };
+ const anticoagulationClear=()=>{
+   if(c.bleeding!=='no')missing.push('Excluir hemorragia mayor activa/HIC antes de anticoagulación o lisis.');
+   if(c.recentAnticoagulant!=='no')missing.push('Hay anticoagulación/antiagregación relevante reciente o sin aclarar: revisar dosis, última toma, pruebas y transición; no duplicar tratamientos automáticamente.');
+ };
+ if(condition==='embolia-pulmonar'){
+   if(weight===null||crcl===null)missing.push('Para TEP hacen falta peso real y ClCr revisado; no sustituir por eGFR indexado.');
+   if(!['low','intermediate','incipient','shock'].includes(c.branch))missing.push('Elegir la categoría clínica del TEP en el marco AHA/ACC2026.');
+   if(!c.riskReviewed)missing.push('Confirmar estabilidad, VD/biomarcadores y riesgo clínico; bajo riesgo no equivale por sí solo a alta.');
+   if(sbp!==null&&sbp<90&&['low','intermediate'].includes(c.branch))missing.push('La presión es incompatible con asumir TEP estable sin reevaluación; revisar categoría y soporte.');
+   anticoagulationClear();
+   initial.push('Confirmar diagnóstico/estabilidad y marco AHA/ACC2026: bajo riesgo evaluado, categoríaC estable, D con fallo incipiente o E con fallo/shock; no mezclar con etiquetas ESC.',
+     'Monitorizar ECG, presión, SpO₂ y perfusión; activar PERT/experto precoz si deterioro, fallo incipiente o shock. Evitar sobrecarga de volumen y sedación/intubación no planificadas que agraven fallo del VD.');
+   const shock=c.branch==='shock';support(shock);
+   if(shock){
+     if(c.option!=='alteplase')missing.push('Elegir estrategia de reperfusión. La alternativa mecánica/quirúrgica requiere decisión experta; no tiene sustitución farmacológica automática.');
+     if(!c.lyticClear)missing.push('Fibrinólisis TEP: confirmar indicación de alto riesgo y lista completa de contraindicaciones hemorrágicas/procedimientos; no basta marcar ausencia de sangrado visible.');
+     if(c.option==='alteplase'){
+       const total=weight===null?null:Math.min(100,weight<65?1.5*weight:100);
+       add({id:'pe-alteplase',name:'Alteplasa · TEP de alto riesgo',dose:total===null?'Peso pendiente':`${f(total)} mg TOTALES:10 mg bolo y ${f(total-10)} mg de perfusión`,route:'IV',timing:'Bolo10 mg en1–2 min y resto durante2 h; total de ficha, no régimen del ictus.',administration:'Actilyse para trombólisis, nunca vial2 mg. Concentración/preparación exactas verificadas; no mezclar con heparina en frasco/catéter ni diluir con dextrosa.',condition:'TEP de alto riesgo con indicación experta y sin contraindicaciones. No se ofrece lisis sistémica de rutina en TEP estable ni se añade pauta acelerada de parada.',sources:['actilyse','pe2026']});
+       add({id:'pe-ufh-after-lysis',name:'HNF · fase POSTERIOR, no simultánea',dose:'Inicio/reanudación individual según TTPa y nomograma verificado; NO bolo automático',route:'Perfusión IV separada',timing:'Solo DESPUÉS de alteplasa y cuando TTPa<2 veces el límite superior normal.',administration:'Titular al objetivo de ficha1,5–2,5 veces control según laboratorio; verificar concentración. Este registro no declara cumplida la condición futura.',condition:'Plan secuencial: decidir y registrar dosis de reanudación tras controles; nunca ejecutar el bolo80 U/kg de la rama estable después de lisis por copia.',sources:['actilyse']});
+     }
+   }else{
+     const option=c.option;
+     if(!['apixaban','rivaroxaban','enoxaparin','fondaparinux','ufh'].includes(option))missing.push('Elegir UN anticoagulante inicial; no sumar alternativas.');
+     if(['apixaban','rivaroxaban'].includes(option)){
+       if(c.branch!=='low'||crcl===null||crcl<30)missing.push('La rama oral de este candidato solo cubre TEP de bajo riesgo estable evaluado y ClCr≥30. No usar aquí si hay deterioro o se prevé reperfusión.');
+       if(option==='apixaban')add({id:'apixaban',name:'Apixabán · tratamiento inicial TEP',dose:'10 mg por toma durante7 días; después5 mg por toma',route:'Oral',timing:'Cada12 h en ambas fases; revisar duración total, al menos3 meses según riesgo/causa.',administration:'No usar la reducción de FA2,5 mg/12 h para tratar el TEP agudo. Revisar interacciones potentes CYP3A4/P-gp, SAF triple positivo y válvula mecánica.',condition:'Única alternativa anticoagulante, sin embarazo/lactancia, coagulopatía hepática ni solapamiento no explicado. Hestia/sPESI y apoyo/seguimiento antes de considerar alta.',sources:['apixaban','pe2026']});
+       if(option==='rivaroxaban')add({id:'rivaroxaban',name:'Rivaroxabán · tratamiento inicial TEP',dose:'15 mg por toma durante21 días; después20 mg por toma',route:'Oral CON ALIMENTOS',timing:'15 mg cada12 h hasta día21; luego20 mg cada24 h.',administration:'Ambas dosis requieren alimentos. Revisar CYP3A4/P-gp, hepatopatía/coagulopatía y transición desde otros anticoagulantes. No reducir automáticamente la fase inicial.',condition:'Única alternativa anticoagulante y bajo riesgo evaluado dentro del alcance; duración y seguimiento individualizados.',sources:['rivaroxaban','pe2026']});
+     }
+     if(['enoxaparin','fondaparinux','ufh'].includes(option)&&c.hit!=='no')missing.push('Excluir TIH relevante/anticuerpos antes de heparinas; fondaparinux no se prescribe automáticamente como tratamiento de TIH en este visor.');
+     if(option==='enoxaparin'){
+       if(crcl!==null&&crcl<15)missing.push('Enoxaparina no recomendada en este alcance con ClCr<15; valorar HNF/estrategia experta.');
+       add({id:'enoxaparin',name:'Enoxaparina · pauta de TEP sintomático',dose:weight===null?'Peso pendiente':`${f(weight)} mg por dosis (1 mg/kg)`,route:'SC profunda, NO IM',timing:crcl===null?'Intervalo renal pendiente':crcl<30?'Cada24 h si ClCr15–<30; no cubierta si<15':'Cada12 h si ClCr≥30',administration:'Comprobar jeringa/graduación, TIH, sangrado y neuroaxial. No aplicar topes de dosis propios de STEMI al TEP.',condition:'Paciente elegible para HBPM sin reperfusión inmediata prevista. Si categoríaD con fallo incipiente, reevaluar con PERT antes de elegir fármaco.',sources:['enoxaparin','pe2026']});
+     }
+     if(option==='fondaparinux'){
+       if(crcl!==null&&crcl<30)missing.push('Fondaparinux contraindicado si ClCr<30.');
+       const dose=weight===null?null:weight<50?5:weight<=100?7.5:10;
+       add({id:'fondaparinux',name:'Fondaparinux',dose:dose===null?'Peso pendiente':`${f(dose)} mg por dosis`,route:'SC',timing:'Cada24 h',administration:'Jeringa de la dosis exacta. No neutralizable por protamina; revisar sangrado y función renal.',condition:'Solo paciente estable elegible; no usar si se precisa reperfusión inmediata o insuficiencia renal que lo contraindique.',sources:['fondaparinux']});
+     }
+     if(option==='ufh')add({id:'ufh',name:'Heparina no fraccionada · nomograma80/18',dose:weight===null?'Peso pendiente':`Bolo ${f(weight*80)} U (80 U/kg); perfusión inicial ${f(weight*18)} U/h (18 U/kg/h)`,route:'IV con bomba',timing:'Titular a TTPa/antiXa con laboratorio y límites del nomograma adoptado; no mantener sin controles.',administration:'Verificar unidades y concentración:1.000 frente a5.000 U/mL. No se calcula mL sin preparación final exacta. Si ya anticoagulado/procedimiento o lisis, no usar automáticamente este bolo.',condition:'Pauta inicial seleccionada, con función renal/posibilidad de procedimiento y riesgo hemorrágico revisados. No es el régimen postlisis.',sources:['ufh','pe2026']});
+   }
+   monitoring.push('Reevaluar hemodinámica, VD, oxigenación, hemoglobina/plaquetas y función renal; sangrado y respuesta de anticoagulación. No lisis rutinaria del TEP estable.',
+     'Bajo riesgo no autoriza alta automática: comprobar Hestia/sPESI, comorbilidad, acceso a medicación y seguimiento.');
+   destination.push('Observación/ingreso monitorizado según riesgo; D/E requieren evaluación avanzada PERT y críticos. Reperfusión mecánica/quirúrgica si lisis contraindicada o fracasa, según equipo.');
+ }else if(condition==='neumonia-grave'){
+   const core=verifiedAcutePlan('sepsis-shock',{...c,focus:'lung',phenotype:c.branch==='shock'?'shock':'sepsis',hydrocortisone:c.branch==='shock'&&c.steroid==='include'});
+   lines=core.lines;missing.push(...core.missing);warnings.push(...core.warnings.filter(t=>!t.startsWith('Plan inicial de los focos')));
+   if(!c.capConfirmed)missing.push('Confirmar NAC grave clínica y por imagen, gravedad y contexto bacteriano probable; no confundir con neumonía hospitalaria o paciente inmunodeprimido no cubierto.');
+   if(!['severe','shock'].includes(c.branch))missing.push('Elegir NAC grave sin shock o asociada a shock séptico.');
+   if(!['include','omit'].includes(c.steroid))missing.push('Valorar explícitamente corticoide, indicación y contraindicaciones; no se añade por defecto.');
+   if(c.steroid==='include'&&c.steroidContra!=='no')missing.push('Corticoide: excluir influenza, Aspergillus y demás contraindicaciones relevantes; no trasladar automáticamente este régimen.');
+   if(c.steroid==='include'&&c.branch==='severe')add({id:'cap-hydrocortisone',name:'Hidrocortisona · NAC bacteriana grave seleccionada',dose:'200 mg por24 h',route:'Perfusión IV continua',timing:'Régimen inicial de CAPE COD: primeros4 días; reevaluar continuación y retirada según evolución/protocolo, no suspensión automática.',administration:'Producto, estabilidad y bomba comprobados. Vigilar glucemia, sodio, infección secundaria y sangrado. No duplicar con el régimen de shock.',condition:'Candidato sin influenza/contraindicaciones, gravedad e indicación revisadas; ATS2025 condicional y SCCM2024 fuerte. No extrapolar ensayo CAPE COD a shock inicial: usar régimen de sepsis si existe shock.',sources:['ats2025','sccmCap2024','capeCod']});
+   initial.push('NAC grave: valorar soporte respiratorio y sepsis; imagen, hemocultivos y muestras respiratorias sin retrasar la primera dosis. La procalcitonina no debe descartar por sí sola tratamiento inicial.',
+     'Elegir betalactámico más cobertura atípica; SARM/Pseudomonas/BLEE solo con riesgo justificado y sensibilidad revisada. Un test viral positivo no excluye coinfección en NAC grave.');
+   if(c.branch==='shock')initial.push(...core.initial);
+   monitoring.push(...core.monitoring,'Antibióticos en NAC grave:≥5 días cuando alcanza estabilidad, ajustando por microorganismo/complicaciones; no aplicar curso corto3 días de NAC no grave. Desescalar con cultivos y reevaluación a48 h.');
+   destination.push('NAC grave requiere ingreso y valoración de UCI por ventilación/shock o criterios de gravedad; no plan ambulatorio.');
+ }else if(condition==='bradicardia'){
+   support();
+   if(!['erc','aha'].includes(c.framework))missing.push('Seleccionar un marco completo ERC/RCUK2025 o AHA2025; no mezclar dosis iniciales.');
+   if(!['stable','unstable'].includes(c.branch))missing.push('Confirmar si hay compromiso hemodinámico/signos adversos.');
+   if(!['no','yes'].includes(c.advancedBlock))missing.push('Aclarar bloqueo AV de alto grado con QRS ancho/trasplante y riesgo de asistolia.');
+   initial.push('ABCDE, ECG12 derivaciones sin demorar tratamiento, monitor ECG/PAS/SpO₂, acceso IV y búsqueda de hipoxia, isquemia, alteración electrolítica o toxicidad farmacológica.',
+     'Con shock, síncope, isquemia o IC grave: preparar estimulación transcutánea y ayuda experta. Confirmar captura MECÁNICA/pulso, no solo espiga/captura eléctrica. Analgesia/sedación titulada por equipo competente sin retrasar estimulación; su dosis no se inventa aquí.');
+   if(c.branch==='unstable'){
+     if(c.advancedBlock==='no'){
+       const dose=c.framework==='aha'?1:0.5,received=n(c.atropineGiven,0,3);
+       if(received===null||Math.abs(received/dose-Math.round(received/dose))>1e-8)missing.push('Aclarar atropina acumulada y coherencia con el marco elegido; no fabricar una dosis parcial ni reiniciar el contador.');
+       if(received!==null&&received<=3-dose)add({id:'atropine',name:`Atropina · ${c.framework==='aha'?'AHA':'ERC/RCUK'}`,dose:`${f(dose)} mg (${f(dose*1000)} microgramos) por bolo`,route:'IV',timing:`Repetir cada3–5 min si precisa; máximo acumulado3 mg. Declarado previo: ${f(received)} mg; restante hasta máximo: ${f(3-received)} mg.`,administration:'No reiniciar la dosis acumulada al cambiar el formulario; repetir solo tras valorar respuesta. Revisar presentación exacta.',condition:'Bradicardia con compromiso; no retrasar estimulación si respuesta inadecuada.',sources:[c.framework==='aha'?'ahaBrady2025':'erc2025']});
+       else if(received===3)warnings.push('Atropina acumulada3 mg: no proponer otro bolo; valorar estimulación/puente.');
+     }else warnings.push('Bloqueo de alto grado con QRS ancho/trasplante: no se propone atropina; preparar estimulación inmediata y ayuda experta, sin esperar una respuesta farmacológica.');
+     const choices=c.framework==='erc'?['none','adrenaline','isoprenaline']:c.framework==='aha'?['none','adrenaline','dopamine']:[];
+     if(!choices.includes(c.secondary))missing.push('Elegir puente: estimulación sin fármaco adicional o UNA perfusión del marco seleccionado.');
+     if(c.secondary==='adrenaline')add({id:'brady-adrenaline',name:'Adrenalina · puente condicionado',dose:'2–10 microgramos/min, FIJOS',route:'Perfusión IV con bomba',timing:'Titular a respuesta mientras se prepara estimulación; NO bolo de1 mg de parada.',administration:'Preparación final comprobada; no confundir mg con microgramos ni concentración del vial con la perfusión.',condition:'Solo si atropina ineficaz/no apropiada o como puente experto; no administración automática junto a todos los fármacos.',sources:[c.framework==='aha'?'ahaBrady2025':'erc2025']});
+     if(c.secondary==='isoprenaline'&&c.framework==='erc'){
+       if(c.ischaemia!=='no')missing.push('Isoprenalina: excluir isquemia/SCA activa; si existe, seleccionar otro puente/estimulación.');
+       add({id:'isoprenaline',name:'Isoprenalina · puente ERC',dose:'Inicio5 microgramos/min FIJOS, nunca por kg',route:'Perfusión IV',timing:'Titular a respuesta con monitorización; esquema fijo previamente aceptado por propietario.',administration:'Preparación verificada1 mg en100/250/500 mL equivale a30/75/150 mL/h respectivamente. Seleccionar producto/dilución, no sumar esas velocidades.',condition:'Puente con precaución isquémica; no sustituye estimulación/transvenoso si indicado.',sources:['erc2025']});
+     }
+     if(c.secondary==='dopamine'&&c.framework==='aha'){
+       if(weight===null)missing.push('Falta peso real para dopamina.');
+       add({id:'dopamine',name:'Dopamina · puente AHA',dose:'5–20 microgramos/kg/min',route:'Perfusión IV con bomba',timing:weight===null?'Peso pendiente':`${f(5*weight)}–${f(20*weight)} microgramos/min para ${f(weight)} kg`,administration:'Titular a respuesta y retirar gradualmente; preparación exacta comprobada. No calcular mL/h con concentración desconocida.',condition:'Atropina ineficaz/puente mientras se organiza estimulación. Alternativa a adrenalina, no combinación rutinaria.',sources:['ahaBrady2025']});
+     }
+   }
+   monitoring.push('ECG y pulso/perfusión continuos, presión frecuente, corrección de causa reversible. Si intoxicación, seguir el protocolo específico sin extrapolar esta pauta general.');
+   destination.push(c.branch==='stable'?'Observación y valoración de riesgo de asistolia; MobitzII/bloqueo completo/QRS ancho requieren ayuda experta aunque la presión sea normal.':'Ayuda experta y entorno monitorizado; estimulación transvenosa si necesaria, sin retrasarla por dosis repetidas ineficaces.');
+ }else{
+   const dbp=n(c.dbp,10,200),minutes=n(c.onsetMinutes,0,10080),glucose=n(c.glucose,1,1000),nihss=n(c.nihss,0,42);
+   if(c.imaging!=='no-bleed')missing.push('Neuroimagen debe excluir HIC antes de tratar como ictus isquémico; una hemorragia exige otro protocolo.');
+   if(dbp===null||glucose===null||minutes===null)missing.push('Faltan diastólica, glucemia en mg/dL y minutos desde última vez bien; no inferirlos del texto.');
+   if(!['ivt','antiplatelet','dapt','post-ivt','bp'].includes(c.branch))missing.push('Elegir estrategia: IVT, antiagregación sin IVT, DAPT seleccionada, postIVT o control previo de PA.');
+   initial.push('Activar código ictus; glucemia inmediata, neuroimagen urgente y evaluación neurológica estructurada/NIHSS. El texto libre no determina diagnóstico, tiempo ni elegibilidad.',
+     'Buscar oclusión de gran vaso y activar traslado/EVT con neurología. No retrasar EVT por esperar efecto de IVT, ni demorar IVT elegible por imagen multimodal adicional innecesaria. Ventanas extendidas requieren selección experta por imagen, no esta rama estándar.');
+   support();
+   if(glucose!==null&&glucose<60)missing.push('Hipoglucemia<60 mg/dL: tratar y reevaluar déficit antes de validar esta estrategia; no se confirma ictus desde una glucemia baja.');
+   if(c.bleeding!=='no')missing.push('Excluir hemorragia activa/alto riesgo y contraindicaciones antes de lítico o antiagregantes.');
+   if(c.branch==='ivt'||c.branch==='bp'){
+     if(weight===null)missing.push('Falta peso para el fibrinolítico.');
+     if(minutes===null||minutes>270)missing.push('Rama IVT estándar:≤270 min desde última vez bien. Ventana extendida/despertar requiere otra selección experta por imagen.');
+     if(c.disabling!=='yes'||!c.lyticClear)missing.push('Confirmar déficit discapacitante y elegibilidad IVT completa: neuroimagen, antecedentes, procedimientos, plaquetas/coagulación cuando proceda y medicación; NIHSS solo no decide.');
+     if(c.recentAnticoagulant!=='no')missing.push('Anticoagulante reciente o sin aclarar: resolver producto, última dosis y pruebas específicas antes de IVT; no desbloquear por una frase genérica.');
+     if(nihss===null||!Number.isInteger(nihss)||nihss>25)missing.push('Las presentaciones de lítico citadas requieren valorar ictus grave/NIHSS>25; NIHSS entero y elegibilidad de producto no pueden quedar contradichos por la confirmación global. Individualizar fuera de esta variante.');
+     if(glucose!==null&&glucose>400)missing.push('Glucemia>400 mg/dL es contraindicación de las fichas de lítico elegidas; corregir/evaluar antes de considerar esta variante, también si se plantea control de PA previo.');
+     if(c.branch==='ivt'&&(sbp===null||dbp===null||sbp>=185||dbp>=110))missing.push('Antes de IVT estándar: PA<185/110; primero controlar y documentar respuesta, no validar lisis pendiente.');
+     if(!['tenecteplase','alteplase'].includes(c.option))missing.push('Elegir UN lítico y su presentación; no sumar tenecteplasa y alteplasa.');
+     if(c.option==='tenecteplase'&&weight!==null&&weight<=50)missing.push('MetalyseEMA≤50 kg exige valoración beneficio/riesgo individual; este candidato no valida esa subpoblación automáticamente.');
+     if(c.branch==='ivt'&&c.option==='tenecteplase'){
+       const dose=weight===null?null:metalyseStrokeBand(weight);
+       add({id:'stroke-tenecteplase',name:'Tenecteplasa · tabla EMA25 mg para ICTUS',dose:dose===null?'Peso pendiente':`${f(dose)} mg (${f(dose/5)} mL a5 mg/mL)`,route:'Bolo IV único en5–10 s',timing:'Una sola dosis; tabla por bandas EMA, máximo25 mg. No cálculo continuo ni tabla IAM40/50 mg.',administration:'Producto25 mg/5000 U para ictus, reconstituido5 mg/mL; vía compatible con NaCl0,9%, no glucosa. Revisar alergia a gentamicina/excipientes y lista completa de la ficha.',condition:'Variante de producto expresamente elegida. No0,4 mg/kg ni tabla de infarto; la descripción nominal0,25 mg/kg de guías no sustituye esta tabla operativa.',sources:['metalyse25','stroke2026']});
+     }
+     if(c.branch==='ivt'&&c.option==='alteplase'){
+       const total=weight===null?null:Math.min(0.9*weight,90);
+       add({id:'stroke-alteplase',name:'Alteplasa · ICTUS, no régimen TEP',dose:total===null?'Peso pendiente':`${f(total)} mg TOTAL: ${f(total*0.1)} mg bolo + ${f(total*0.9)} mg perfusión`,route:'IV',timing:'10% en1 min;90% restante durante60 min. Dosis0,9 mg/kg, máximo90 mg.',administration:'Preparación1 mg/mL solo si se verifica ese producto exacto. No vial2 mg ni mezcla con heparina/dextrosa. Vigilar HIC/angioedema; no añadir otro lítico.',condition:'Elegible para IVT estándar; presión, tiempo y exclusiones satisfechos antes de iniciar.',sources:['actilyse','stroke2026']});
+     }
+     if(c.branch==='ivt')warnings.push('Tras IVT: no AAS, P2Y12 ni anticoagulantes las primeras24 h hasta neuroimagen de control que excluya hemorragia.');
+   }
+   if(c.branch==='antiplatelet'||c.branch==='dapt'){
+     if(c.recentAnticoagulant!=='no')missing.push('Resolver anticoagulación previa/indicación cardioembólica antes de antiagregación; no sumar automáticamente.');
+     if(c.priorIVTHours!=='none')missing.push('Esta rama exige no haber recibido IVT en el episodio; usar rama postIVT si corresponde.');
+     if(c.swallow!=='safe')missing.push('Comprobar deglución/vía antes de antiagregante oral; no administrar por boca si no es segura.');
+     if(c.cardioembolic!=='no')missing.push('Valorar etiología cardioembólica y estrategia antitrombótica; no sustituir anticoagulación indicada por DAPT.');
+     if(c.branch==='dapt'&&(nihss===null||!Number.isInteger(nihss)||nihss>3||c.disabling!=='no'||minutes===null||minutes>1440||!c.riskReviewed))missing.push('DAPT candidata: NIHSS0–3 no discapacitante/no cardioembólico,≤24 h y bajo riesgo hemorrágico revisado; fuera de ello individualizar.');
+     add({id:'aspirin',name:'Ácido acetilsalicílico · variante canadiense',dose:'Carga162 mg; después81 mg/día',route:'Oral si deglución segura',timing:'Iniciar tras descartar HIC; idealmente primeras24 h. No administrar en primeras24 h postIVT.',administration:'Comprobar alergia, sangrado y tratamientos previos. Vía alternativa si disfagia requiere producto/pauta específica, no conversión automática.',condition:'Sin IVT y estrategia antiagregante elegida; no es una orden de anticoagular FA en fase aguda.',sources:['canadianAntiplatelet']});
+     if(c.branch==='dapt')add({id:'clopidogrel',name:'Clopidogrel · DAPT seleccionada',dose:'Carga300 mg; después75 mg/día',route:'Oral',timing:'Con AAS durante21 días; después UNA monoterapia revisada, no DAPT indefinida.',administration:'Variante canadiense dentro del intervalo de carga300–600 mg; se elige300, no se suman ambos. Revisar sangrado e interacciones.',condition:'Minor no discapacitante/no cardioembólico elegible, sin IVT ni anticoagulante previo no resuelto.',sources:['canadianAntiplatelet','stroke2026']});
+   }
+   if(c.branch==='post-ivt'){
+     if(c.controlImaging==='bleed')missing.push('Hemorragia en imagen de control: activar protocolo hemorrágico y valoración urgente a cualquier hora, no validar vigilancia isquémica rutinaria.');
+     const hours=n(c.priorIVTHours,0,720);
+     if(hours===null)missing.push('Indicar horas transcurridas desde IVT para esta fase.');
+     if(hours!==null&&hours<24)warnings.push('Antes de24 h postIVT: no se incluye AAS/P2Y12/anticoagulante; vigilancia y neuroimagen urgente si deterioro.');
+     if(hours!==null&&hours>=24&&c.controlImaging==='no-bleed')warnings.push('Ya≥24 h e imagen de control sin hemorragia: decidir antitrombótico según etiología y equipo. Esta fase no agrega automáticamente AAS ni anticoagulación.');
+     if(hours!==null&&hours>=24&&c.controlImaging!=='no-bleed')missing.push('Tras24 h falta neuroimagen de control sin hemorragia antes de decidir antitrombótico.');
+   }
+   if(c.branch==='bp'){
+     if(sbp!==null&&dbp!==null&&sbp<185&&dbp<110)missing.push('La PA registrada no impide IVT por este umbral: no proponer reducción rutinaria con esta rama; revisar estrategia.');
+     if(c.contraBP!=='no')missing.push('Nicardipino: revisar contraindicaciones/producto e indicación antes de controlar PA; no bajar presión por rutina.');
+     add({id:'nicardipine',name:'Nicardipino · control de PA antes de IVT',dose:'Inicio5 mg/h',route:'Perfusión IV con bomba',timing:'Subir2,5 mg/h cada5–15 min según respuesta; máximo15 mg/h.',administration:'Monitorización estrecha; preparación exacta verificada, no convertir mL/h de una ampolla sin dilución. Evitar caída brusca y reevaluar neurología.',condition:'PA impide IVT y control clínicamente indicado. Cambiar a rama IVT solo tras registrar PA<185/110 y demás condiciones; no autoriza lisis simultánea.',sources:['enlsStroke','stroke2026']});
+   }
+   monitoring.push('Si IVT: PA<180/105 durante24 h y monitorización neurológica/hemodinámica seriada; TC urgente si deterioro, cefalea intensa, vómitos o hipertensión aguda.',
+     'No imponer PAS<140 tras EVT exitosa de gran vaso; evitar descenso intensivo perjudicial. Sin reperfusión ni otra emergencia, no bajar PA rutinariamente: reevaluar si≥220/120 y comorbilidades.',
+     'Unidad de ictus, deglución, temperatura/glucemia, complicaciones y rehabilitación precoz. No oxígeno rutinario en normoxemia.');
+   destination.push('Código ictus/neurología, unidad de ictus y EVT/traslado según oclusión, ventana e imagen. La rama postIVT es un plan de vigilancia, no debe fabricar un medicamento para permitir validar.');
+ }
+ const sourceIds=[...new Set(lines.flatMap(l=>l.sources).concat(condition==='embolia-pulmonar'?['pe2026']:condition==='neumonia-grave'?['cap','ats2025']:condition==='bradicardia'?[c.framework==='aha'?'ahaBrady2025':'erc2025']:['stroke2026','canadianAntiplatelet']))];
+ return {condition,revision:fourEvidence.revision,lines,initial,monitoring,destination,warnings,missing:[...new Set(missing)],sourceIds,runtimeAllowed:false,context:{...c}};
+}

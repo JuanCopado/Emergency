@@ -71,26 +71,19 @@ describe('adult condition proposals, not clinical runtime', () => {
     expect(adultReviewSnapshot(source, restored)).not.toBe(first);
     expect(adultProposal(source, { ...original, condition: 'foreign' }).missing.length).toBeGreaterThan(0);
   });
-  it('renders the complete source sections, records only document review, and resets it after a case edit', () => {
+  it('renders the combined bradycardia proposal and invalidates a reviewed case after editing', () => {
     render(<AdultTreatmentPlans />);
     fireEvent.change(screen.getByLabelText('Patología del adulto'), { target: { value: 'bradicardia' } });
-    const button = screen.getByRole('button', { name: 'Registrar revisión de esta propuesta' });
-    expect(button).toBeDisabled();
-    fireEvent.change(screen.getByLabelText('Caso de evaluación · entrada libre'), { target: { value: 'Escenario sintético con bradicardia' } });
-    fireEvent.change(screen.getByLabelText('Marco de bradicardia'), { target: { value: 'erc' } });
-    expect(button).toBeEnabled();
-    expect(screen.getByRole('heading', { name: '1. Acciones iniciales' })).toBeVisible();
-    expect(screen.getByRole('heading', { name: '5. Destino y escalada' })).toBeVisible();
-    const disposition = screen.getByRole('region', { name: 'Destino y escalada' });
-    expect(disposition).not.toHaveTextContent('EXCLUSIVAMENTE TSV');
-    expect(disposition).toHaveTextContent('Toda bradicardia sintomática');
-    const medicationArea = screen.getByRole('region', { name: 'Medicamentos de la propuesta' });
-    expect(within(medicationArea).queryByText(/adenosine/)).toBeNull();
-    fireEvent.click(button);
-    expect(screen.getByRole('status')).toHaveTextContent('Revisión documental registrada');
-    expect(screen.getByRole('status')).toHaveTextContent('No es una autorización clínica');
-    fireEvent.change(screen.getByLabelText('Caso de evaluación · entrada libre'), { target: { value: 'Escenario sintético modificado' } });
-    expect(screen.getByRole('status')).toHaveTextContent('pendiente');
-    expect(button).toBeEnabled();
+    const fields: Record<string,string> = {'Caso de evaluación · entrada libre':'CASO SINTÉTICO: bradicardia','Peso real (kg)':'70','Presión sistólica (mmHg)':'100','SpO₂ (%)':'96','Alergias a los tratamientos propuestos':'none','Contexto clínico de este candidato':'standard','Riesgo respiratorio hipercápnico':'no','Marco de bradicardia':'erc','Repercusión de la bradicardia':'unstable','BAV alto grado con QRS ancho o corazón trasplantado':'no','Atropina TOTAL ya administrada (mg; cero si ninguna)':'0','Puente si atropina ineficaz/no apropiada':'none'};
+    for (const [name,value] of Object.entries(fields)) fireEvent.change(screen.getByLabelText(name),{target:{value}});
+    fireEvent.click(screen.getByRole('checkbox',{name:/He verificado productos exactos/}));
+    fireEvent.click(screen.getByRole('checkbox',{name:/He revisado el caso completo/}));
+    const button=screen.getByRole('button',{name:'Validar plan completo'});expect(button).toBeEnabled();
+    const meds=screen.getByRole('region',{name:'Plan conjunto con dosis'});
+    expect(within(meds).getByText('0,5 mg (500 microgramos) por bolo')).toBeVisible();
+    expect(meds).not.toHaveTextContent('adenosina');
+    fireEvent.click(button);expect(screen.getByRole('status')).toHaveTextContent('Plan completo revisado en simulación');
+    fireEvent.change(screen.getByLabelText('Caso de evaluación · entrada libre'),{target:{value:'CASO SINTÉTICO EDITADO'}});
+    expect(screen.getByRole('status')).toHaveTextContent('pendiente');expect(button).toBeDisabled();
   });
 });
