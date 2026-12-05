@@ -3,7 +3,7 @@ import { parseFiniteDecimal } from '../lib/format';
 import { calculationBody, calculatePediatric, findRegimen, numericInput, pediatricCatalog,
   type Calculation, type Fields, type Gate, type Regimen } from './catalog';
 
-export const planGroups = [
+export const curatedPlanGroups = [
   { key: 'middle', label: 'Otitis media aguda', ids: [
     'amoxicillin-aom', 'clarithromycin-aom-penicillin-allergy', 'phenazone-lidocaine-aom-pain',
   ] },
@@ -28,10 +28,20 @@ export const planGroups = [
   { key: 'influenza', label: 'Gripe', ids: ['oseltamivir-influenza-lt1y', 'oseltamivir-influenza-ge1y'] },
 ] as const;
 
-export const analgesia = planGroups[2];
+// Every existing regimen can use the shared review. A catalogue entry is not a
+// claim of a complete multi-drug pathway or permission to combine alternatives.
+const curatedIds = new Set<string>(curatedPlanGroups.flatMap(group => [...group.ids]));
+export const planGroups: readonly { key: string; label: string; ids: readonly string[] }[] = [
+  ...curatedPlanGroups,
+  ...pediatricCatalog.regimens.filter(regimen => !curatedIds.has(regimen.id)).map(regimen => ({
+    key: `catalog:${regimen.id}`, label: regimen.diagnosis, ids: [regimen.id],
+  })),
+];
+
+export const analgesia = curatedPlanGroups[2];
 const isAnalgesic = (id: string) => analgesia.ids.some(candidate => candidate === id);
 export const hasBothAntipyretics = (ids: readonly string[]) => analgesia.ids.every(id => ids.includes(id));
-const urticariaRegimens: readonly string[] = planGroups[3].ids;
+const urticariaRegimens: readonly string[] = curatedPlanGroups[3].ids;
 const nonsteroidalPainRegimen = 'ibuprofen-pain-fever-home';
 export const historyFields = ['allergies', 'active_medications'] as const;
 export type HistoryField = typeof historyFields[number];
@@ -148,8 +158,8 @@ export function patientNumberFields(regimen: Regimen, values: Answers) {
 }
 
 export function parsePlanAge(input = '') {
-  const age = /^\d+$/.test(input.trim()) ? Number(input) : NaN;
-  return Number.isSafeInteger(age) && age >= 0 && age < 216 ? age : null;
+  const age = parseFiniteDecimal(input);
+  return age !== null && age >= 0 && age < 216 ? age : null;
 }
 
 export function ageRestriction(regimen: Regimen, age: number | null) {
@@ -305,10 +315,26 @@ export function verifiedPresentation(row: RequestLine) {
 const responseStates = new Set(['BLOCKED', 'REVIEW_REQUIRED', 'OK_WITH_CAUTIONS', 'OK']);
 const alertSeverities = new Set(['STOP', 'ALERT', 'CAUTION', 'INFO']);
 
-function completeResult(result: Fields | undefined, regimen: Regimen) {
+export function completeResult(result: Fields | undefined, regimen: Regimen) {
   if (result?.regimen_id !== regimen.id || result.status !== 'calculated') return false;
   if (regimen.dose_model === 'topical') return typeof result.instructions === 'string' && result.instructions.trim() !== '';
-  return typeof result.dose_mg === 'number' && Number.isFinite(result.dose_mg) && result.dose_mg > 0;
+  const positive = (value: unknown) => typeof value === 'number' && Number.isFinite(value) && value > 0;
+  const matchedBand = (band: unknown) => !!band && typeof band === 'object' && !Array.isArray(band) &&
+    Array.isArray(regimen.bands) && regimen.bands.some(candidate => candidate && typeof candidate === 'object' &&
+      !Array.isArray(candidate) && Object.keys(candidate).length === Object.keys(band).length &&
+      Object.entries(candidate).every(([key, value]) => JSON.stringify(value) === JSON.stringify((band as Fields)[key])));
+  if (regimen.dose_model === 'device') return matchedBand(result.device);
+  if (regimen.dose_model === 'sachet_schedule') return matchedBand(result.matched_band) &&
+    (positive(result.sachets_per_day) || (Array.isArray(result.sachet_schedule) && result.sachet_schedule.length > 0));
+  if (regimen.dose_model === 'fixed_volume_band') {
+    const volume = result.volume_per_dose;
+    return matchedBand(result.matched_band) && !!volume && typeof volume === 'object' && !Array.isArray(volume) && positive(volume.exact_ml);
+  }
+  if (regimen.dose_model === 'volume_ml_per_kg_course') return positive(result.total_rehydration_ml) &&
+    positive(result.administration_hours) && positive(result.target_ml_per_hour);
+  if (regimen.dose_model === 'fixed_schedule' || regimen.dose_model === 'schedule_by_day') return Array.isArray(result.schedule) && result.schedule.length > 0 && result.schedule.every(phase => phase &&
+      typeof phase === 'object' && !Array.isArray(phase) && positive(phase.dose_mg) && positive(phase.total_phase_doses));
+  return ['mg_per_kg_per_dose', 'fixed_dose', 'fixed_age_band', 'fixed_weight_band'].includes(String(regimen.dose_model)) && positive(result.dose_mg);
 }
 
 async function timedCalculation(line: RequestLine, signal: AbortSignal, timeoutMs: number) {

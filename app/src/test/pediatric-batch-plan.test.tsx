@@ -2,7 +2,7 @@ import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import PediatricOutpatient from '../pages/PediatricOutpatient';
 import { findRegimen, pediatricCatalog, type Fields } from '../pediatrics/catalog';
-import { ageRestriction, calculatePlan, checkedHistory, confirmedBatch, defaultAntipyretics, parsePlanAge, patientNumberFields, planGroups, planLines, planReviewable,
+import { ageRestriction, calculatePlan, checkedHistory, confirmedBatch, curatedPlanGroups, defaultAntipyretics, parsePlanAge, patientNumberFields, planLines, planReviewable,
   sharedFacts, snapshotPlan, type Answers, type Line } from '../pediatrics/batchPlan';
 import { renderAt } from './render';
 
@@ -27,8 +27,8 @@ afterEach(() => vi.restoreAllMocks());
 
 describe('canonical batch request projection', () => {
   it('offers 25 unique canonical alternatives in 11 groups while retaining the 89-record catalogue', () => {
-    expect(planGroups).toHaveLength(11);
-    const ids = planGroups.flatMap(group => [...group.ids]);
+    expect(curatedPlanGroups).toHaveLength(11);
+    const ids = curatedPlanGroups.flatMap(group => [...group.ids]);
     expect(new Set(ids).size).toBe(25);
     expect(ids.every(findRegimen)).toBe(true);
     expect(pediatricCatalog.regimens).toHaveLength(89);

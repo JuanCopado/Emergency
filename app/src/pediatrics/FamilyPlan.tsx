@@ -59,6 +59,10 @@ const answerLabel: Answers = {
   hypokalaemia_or_hypomagnesaemia: '¿Consta hipopotasemia o hipomagnesemia?',
 };
 const oralRoute = 'PO';
+const planRoutes: Record<string, string> = {
+  PO: 'Oral', otic: 'Ótica', topical: 'Tópica', inhaled: 'Inhalada', intranasal: 'Intranasal',
+  ophthalmic: 'Oftálmica', IM: 'Intramuscular', 'IM auto-injector': 'Autoinyector intramuscular', subcutaneous: 'Subcutánea',
+};
 
 function SourceText({ source, translate }: { source: string; translate: RegimenText }) {
   const body = translate.text(source);
@@ -202,7 +206,7 @@ function SharedChecks({ lines, values, change, text, ui }: {
   const required = [...facts].filter(([field, rules]) => !groupedCriterion(field, rules));
   const numberFields = [...new Set(lines.flatMap(line => patientNumberFields(line.regimen, values)))];
   const edit = ([field, rules]: typeof general[number]) => <label className="block space-y-1" key={field}>
-    <span className="font-medium">{ui(answerLabel[field] ?? 'Criterio de la ficha')}</span>
+    <span className="font-medium">{ui(answerLabel[field] ?? field.replaceAll('_', ' '))}</span>
     <select className="input" data-field={field} value={values[field] || 'unknown'} onChange={event => change(field, event.target.value)}>
       <option value="yes">{ui('Sí')}</option>
       <option value="no">{ui('No')}</option>
@@ -244,8 +248,8 @@ function resultForDisplay(row: PlanResult): Fields {
   const result = { ...row.response?.result };
   const volume = result.volume_per_dose;
   const presentation = verifiedPresentation(row);
-  if (!presentation || !volume || typeof volume !== 'object' || Array.isArray(volume) ||
-      volume.concentration_mg_per_ml !== presentation.concentration) {
+  if (row.regimen.liquid_capable === true && (!presentation || !volume || typeof volume !== 'object' || Array.isArray(volume) ||
+      volume.concentration_mg_per_ml !== presentation.concentration)) {
     delete result.volume_per_dose;
     delete result.estimated_total_course_ml;
   }
@@ -288,12 +292,19 @@ function PlanTable({ rows, Details, translate, ui, printHeader }: {
               <td className="p-2" role={printHeader ? undefined : 'cell'} data-label={columnLabel('Cantidad por toma')}>
                 {typeof result.dose_mg === 'number' && <p><Details value={result.dose_mg} /> mg</p>}
                 {typeof exactVolume === 'number' && <p><Details value={exactVolume} /> mL</p>}
+                {result.device != null && <Details value={result.device} />}
+                {result.schedule != null && <Details value={result.schedule} />}
+                {result.sachets_per_day != null && <p><Details value={result.sachets_per_day} /> {ui('sobres/día')}</p>}
+                {result.sachet_schedule != null && <Details value={result.sachet_schedule} />}
+                {typeof result.total_rehydration_ml === 'number' && <p>{ui('Volumen del ciclo')}: <Details value={result.total_rehydration_ml} /> mL</p>}
+                {typeof result.administration_hours === 'number' && <p>{ui('Administrar en')}: <Details value={result.administration_hours} /> h</p>}
+                {typeof result.target_ml_per_hour === 'number' && <p><Details value={result.target_ml_per_hour} /> mL/h</p>}
                 {typeof result.instructions === 'string' && <p>{result.instructions}</p>}
                 {regimen.liquid_capable === true && typeof exactVolume !== 'number' && <p>{ui('mL sin confirmar para esta presentación')}</p>}
-                {!result.dose_mg && !exactVolume && !result.instructions && <p>—</p>}
+                {!result.dose_mg && !exactVolume && !result.instructions && !result.device && !result.schedule && !result.sachets_per_day && !result.sachet_schedule && !result.total_rehydration_ml && <p>—</p>}
               </td>
               <td className="p-2" role={printHeader ? undefined : 'cell'} data-label={columnLabel('Vía y frecuencia')}>
-                {regimen.route === oralRoute ? ui('Oral') : regimen.route === 'otic' ? ui('Ótica') : ui('Tópica')}
+                {ui(planRoutes[regimen.route] ?? regimen.route)}
                 {typeof result.frequency === 'string' && <p>{translate.text(result.frequency)}</p>}
                 {typeof result.doses_per_day === 'number' && <p><Details value={result.doses_per_day} /> {ui('tomas/día')}
                   {prn && <> · {ui('máximo teórico')}</>}</p>}
@@ -406,7 +417,7 @@ export default function FamilyPlan({ Summary, Details, translate }: {
   const realWeight = parsePatientWeight(values.actual_weight_kg ?? '');
   const idealWeight = parsePatientWeight(values.ideal_weight_kg ?? '');
   const compareWeights = realWeight !== null && idealWeight !== null && idealWeight !== realWeight;
-  const groupLabel = group ? ui(group.label) : '';
+  const groupLabel = group ? (group.key.startsWith('catalog:') ? translate.diagnosis(findRegimen(group.ids[0] ?? '')!) : ui(group.label)) : '';
 
   function invalidate() {
     revision.current += 1;
@@ -540,7 +551,8 @@ export default function FamilyPlan({ Summary, Details, translate }: {
       <label className="block">{ui('Patología o indicación')}
         <select className="input" value={groupKey} onChange={event => chooseGroup(event.target.value)}>
           <option value="">{ui('Seleccionar indicación')}</option>
-          {planGroups.map(item => <option value={item.key} key={item.key}>{ui(item.label)}</option>)}
+          {planGroups.map(item => <option value={item.key} key={item.key}>{item.key.startsWith('catalog:')
+            ? translate.diagnosis(findRegimen(item.ids[0] ?? '')!) : ui(item.label)}</option>)}
         </select>
       </label>
     {group && <div className="space-y-4 border-t border-border pt-3">
