@@ -1,22 +1,30 @@
+import EpisodeFactsPanel from './EpisodeFactsPanel';
+import {episodeReviewIssues,isEpisodeField,type EpisodePlanFacts} from './episodePlanFacts';
+import PlanActions from './PlanActions';
 import {useState} from 'react';
 import {clinicalText} from './CompleteAcutePlan';
 import {type CatalogChoice} from './frequentCatalog';
 import {emptyFrequentContext,frequentEvidence,frequentFields,verifiedFrequentPlan,type FrequentContext} from './verifiedFrequentPlan';
 
 const sources:Record<string,{title:string;url:string;section:string;scope:string}>=frequentEvidence.sources;
-export default function CompleteFrequentPlan({condition,catalog,caseText,onCaseChange,onConditionChange}:{condition:string;catalog:CatalogChoice[];caseText:string;onCaseChange:(value:string)=>void;onConditionChange:(value:string)=>void}){
- const[c,setContext]=useState<FrequentContext>({...emptyFrequentContext,caseText});
+export default function CompleteFrequentPlan({condition,episode,catalog,caseText,onCaseChange,onConditionChange}:{condition:string;catalog:CatalogChoice[];episode:EpisodePlanFacts;caseText:string;onCaseChange:(value:string)=>void;onConditionChange:(value:string)=>void}){
+ const[local,setContext]=useState<FrequentContext>({...emptyFrequentContext,caseText});
+ const c:FrequentContext={...local,...episode.values,caseText:episode.caseText||local.caseText};
  const[version,setVersion]=useState(0),[review,setReview]=useState<string|null>(null);
- const plan=verifiedFrequentPlan(condition,c),snapshot=JSON.stringify({plan,version}),reviewed=review===snapshot;
+ const plan=verifiedFrequentPlan(condition,c);
+ plan.missing.push(...episodeReviewIssues(episode,plan.lines));
+ const snapshot=JSON.stringify({plan,version}),reviewed=review===snapshot;
  const update=(patch:Partial<FrequentContext>)=>{setReview(null);setVersion(v=>v+1);setContext(old=>({...old,...patch,...(patch.branch!==undefined||patch.careSetting!==undefined||patch.spo2!==undefined||patch.pef!==undefined?{ipratropium:''}:{}),reviewed:false}));};
- const field=(key:keyof FrequentContext,label:string,options?:readonly(readonly[string,string])[])=><label className="block space-y-1" key={key}><span>{clinicalText(label)}</span>{options?<select className="input" aria-label={label} value={String(c[key])} onChange={e=>update({[key]:e.target.value})}><option value="">Por aclarar</option>{options.map(([value,title])=><option value={value} key={value}>{clinicalText(title)}</option>)}</select>:<input className="input" aria-label={label} inputMode="decimal" value={String(c[key])} onChange={e=>update({[key]:e.target.value})}/>}</label>;
+ const field=(key:keyof FrequentContext,label:string,options?:readonly(readonly[string,string])[])=>isEpisodeField(episode,key)?null:<label className="block space-y-1" key={key}><span>{clinicalText(label)}</span>{options?<select className="input" aria-label={label} value={String(c[key])} onChange={e=>update({[key]:e.target.value})}><option value="">Por aclarar</option>{options.map(([value,title])=><option value={value} key={value}>{clinicalText(title)}</option>)}</select>:<input className="input" aria-label={label} inputMode="decimal" value={String(c[key])} onChange={e=>update({[key]:e.target.value})}/>}</label>;
  const check=(key:'reviewed'|'criteria'|'products',label:string)=><label className="flex min-h-11 items-start gap-3"><input className="mt-1" type="checkbox" checked={c[key]} onChange={e=>{if(key==='reviewed'){setReview(null);setVersion(v=>v+1);setContext(old=>({...old,reviewed:e.target.checked}));}else update({[key]:e.target.checked});}}/><span>{label}</span></label>;
  const needsWeight=c.support==='paracetamol'||condition==='migrana-aguda'&&(c.option.includes('paracetamol')||c.antiemetic==='metoclopramide');
  return <div className="mx-auto max-w-5xl space-y-5 pb-8" data-testid="complete-frequent-plan">
   <header className="space-y-2"><h1 className="text-2xl font-bold">Plan conjunto · {plan.definition.title}</h1><p>Tratamiento inicial, dosis, cuidados y seguimiento juntos. Una revisión del conjunto; alternativas y fases claramente separadas.</p><p className="rounded-xl border border-warn p-3 font-semibold" role="note">SIMULACIÓN · NO USAR EN PACIENTES. Nuevos planes candidatos pendientes de aceptación de su alcance. Se conservan las aceptaciones de los seis planes anteriores. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE. Sin despliegue.</p></header>
+  <EpisodeFactsPanel episode={episode}/>
+  <PlanActions actions={plan.actions} sources={sources}/>
   <section className="card space-y-4 p-4" aria-label="Datos de la propuesta">
    <label className="block space-y-1"><span>Patología del adulto</span><select className="input" aria-label="Patología del adulto" value={condition} onChange={e=>onConditionChange(e.target.value)}>{catalog.map(s=><option value={s.key} key={s.key}>{s.title}</option>)}</select></label>
-   <label className="block space-y-1"><span>Caso de evaluación · entrada libre</span><textarea className="input min-h-24" aria-label="Caso de evaluación · entrada libre" value={c.caseText} placeholder="Solo datos ficticios. No se infieren diagnóstico ni datos ausentes." onChange={e=>{onCaseChange(e.target.value);update({caseText:e.target.value});}}/></label>
+   {!episode.caseText&&<label className="block space-y-1"><span>Caso de evaluación · entrada libre</span><textarea className="input min-h-24" aria-label="Caso de evaluación · entrada libre" value={c.caseText} placeholder="Solo datos ficticios. No se infieren diagnóstico ni datos ausentes." onChange={e=>{onCaseChange(e.target.value);update({caseText:e.target.value});}}/></label>}
    <p className="text-sm text-muted">{plan.definition.scope} Datos solo en memoria; no IA ni envío del caso. La revisión de la app no debe retrasar tratamiento urgente.</p>
    <div className="grid gap-3 sm:grid-cols-2">
     {field('age','Edad (años)')}{needsWeight&&field('weight','Peso real (kg)')}

@@ -1,3 +1,5 @@
+import type {PlanAction} from './planAction';
+import {frequentAssessment} from './frequentAssessment';
 import evidence from './frequentEvidence.json';
 import {frequentCatalog} from './frequentCatalog';
 export {evidence as frequentEvidence};
@@ -60,6 +62,7 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
  if(key==='anafilaxia-adulto'&&!['none','present'].includes(c.allergy))missing.push('Revisar alergias/producto sin retrasar adrenalina IM, que no tiene contraindicación absoluta en anafilaxia.');
  if(!c.reviewed)missing.push('Falta revisión conjunta del caso y medicación previa.');if(!c.products)missing.push('Verificar productos exactos, preparaciones, vías y exposición diaria total.');if(!c.criteria)missing.push('Falta comprobar los criterios de esta patología.');
  if(!['anafilaxia-adulto','hipoglucemia-adulto','asma-adulto'].includes(key)&&c.redFlags!=='no')missing.push('Hay banderas rojas o están sin aclarar: no validar el perfil estable; reevaluar/escalar.');
+ const actions:PlanAction[]=[frequentAssessment(definition.key,c.redFlags)];
  const add=(id:string,name:string,dose:string,route:string,timing:string,administration:string,condition:string,sources:string[])=>lines.push({id,name,dose,route,timing,administration,condition,sources});
  const paracetamol=()=>{if(weight===null||weight<50)missing.push('Paracetamol1 g requiere peso≥50 kg y perfil hepático/nutricional apto; individualizar fuera.');add('paracetamol','Paracetamol','1 g por toma','Oral','Cada6–8 h si dolor/fiebre; máximo4 g/24 h sumando TODOS los productos.','Comprobar concentración si solución; no convertir a mL desde un nombre comercial. Menor límite en hepatopatía, alcohol/desnutrición o fragilidad: este perfil no lo automatiza.','Solo si precisa; no tratar síntomas ausentes.',['paracetamol']);};
  const ibuprofen=()=>{if(c.nsaidSafe!=='no')missing.push('El perfil AINE requiere ausencia revisada de contraindicaciones/riesgo que necesite otra estrategia o gastroprotección.');add('ibuprofen','Ibuprofeno','400 mg por toma','Oral','Cada8 h si precisa; máximo1200 mg/24 h; mínimo tiempo, revisar si persiste48–72 h.','Con agua/comida si precisa; no combinar con otro AINE. Revisar GI/renal/CV, anticoagulación, AERD y deshidratación.','No pauta indefinida ni escalada automática.',['ibuprofen']);};
@@ -72,6 +75,11 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
   add('salbutamol','Salbutamol · pMDI100 microgramos/pulsación',severe?'6–10 pulsaciones':'4–6 pulsaciones','Inhalada con cámara','Reevaluar cada ciclo; hasta3 tratamientos separados20–30 min en la primera hora si precisa.','Una pulsación cada vez; no sumar nebulizador como otra dosis automática. Grave: ayuda/monitorización inmediata.','Rama GINA2026 seleccionada, no pauta crónica.',['gina']);
   const ed=c.careSetting==='ed', primary=c.careSetting==='primary';
   if(!ed&&!primary)missing.push('Aclarar si el episodio se atiende en urgencias o en atención primaria para decidir sobre ipratropio.');
+  actions.push({id:'asthma-ipratropium',title:'Ipratropio junto a SABA · fase inicial',source:ed?'ginaEd':'gina',
+    status:!(ed||primary)||!['moderate','severe'].includes(c.branch)?'PENDIENTE DE DATOS':
+      c.ipratropium==='contraindicated'?'CONTRAINDICADO':c.ipratropium==='omit'?'NO INDICADO':'CONDICIONAL',
+    detail:ed?'Combinación inicial recomendada en urgencias para asma moderada/grave. Confirmar disponibilidad, formulación y adecuación; continuar las demás medidas urgentes.':
+      primary?'Valorar necesidad y disponibilidad; si la presentación es grave, activar traslado.':'Confirmar gravedad y entorno asistencial antes de seleccionar la pauta.'});
   if(ed)warnings.push('GINA 2026 recomienda SABA más ipratropio como tratamiento inicial del asma moderada o grave en urgencias, sujeto a disponibilidad y revisión.');
   if(primary)warnings.push('En atención primaria la adición de ipratropio depende de necesidad y disponibilidad. En presentación grave, iniciar medidas urgentes y activar traslado.');
   if((ed||primary)&&['moderate','severe'].includes(c.branch)){
@@ -164,5 +172,5 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
  }
  if(['nac-no-grave','cistitis-no-complicada','pielonefritis-estable'].includes(key)){if(!['none','paracetamol'].includes(c.support))missing.push('Decidir tratamiento sintomático: no necesario o paracetamol apto.');if(c.support==='paracetamol')paracetamol();}
  warnings.push('Plan inicial y fases condicionadas; no administrar todas las alternativas ni confundir registro de revisión con prescripción/alta automática.');
- return {definition,lines,missing:[...new Set(missing)],warnings,sources:[...new Set([...definition.sources,...lines.flatMap(l=>l.sources)])],revision:evidence.revision,runtimeAllowed:false as const,context:{...c}};
+ return {definition,lines,actions,missing:[...new Set(missing)],warnings,sources:[...new Set([...definition.sources,...actions.map(action=>action.source),...lines.flatMap(l=>l.sources)])],revision:evidence.revision,runtimeAllowed:false as const,context:{...c}};
 }

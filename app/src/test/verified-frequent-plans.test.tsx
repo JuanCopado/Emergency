@@ -10,7 +10,7 @@ const plan=(key:string,patch:Partial<FrequentContext>={})=>verifiedFrequentPlan(
 describe('frequent adult condition plans, initial and source-bound',()=>{
  it.each(fixtures)('builds the complete selected plan $key',f=>{
   const p=plan(f.key);expect(p.missing).toEqual([]);expect(p.lines.map(l=>l.id)).toEqual(f.ids);expect(p.lines.some(l=>l.dose.includes(f.doseFragment))).toBe(true);
-  expect(p.runtimeAllowed).toBe(false);expect(p.definition.initial.length).toBeGreaterThan(0);expect(p.definition.followUp.length).toBeGreaterThan(0);
+  expect(p.runtimeAllowed).toBe(false);expect(p.actions[0]?.id).toBe(f.key+"-assessment");expect(p.definition.initial.length).toBeGreaterThan(0);expect(p.definition.followUp.length).toBeGreaterThan(0);
   for(const line of p.lines)for(const s of line.sources)expect(frequentEvidence.sources).toHaveProperty(s);
  });
  it.each(fixtures)('does not clear unreviewed inputs in $key',f=>{

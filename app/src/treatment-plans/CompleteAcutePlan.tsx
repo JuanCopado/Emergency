@@ -1,27 +1,34 @@
+import EpisodeFactsPanel from './EpisodeFactsPanel';
+import {episodeReviewIssues,isEpisodeField,type EpisodePlanFacts} from './episodePlanFacts';
+import PlanActions from './PlanActions';
 import { useState } from 'react';
 import { adultSources, type AdultSource } from './adultPlanModel';
 import { acuteEvidence, emptyAcuteContext, nitrateConfirmation, sepsisFoci, verifiedAcutePlan, type AcuteCondition, type AcuteContext } from './verifiedAcutePlan';
 
 export const clinicalText=(text:string)=>text.replace(/([a-záéíóúñ])(?=\d)/gu,'$1 ').replace(/(\d)(?=[a-záéíóúñµ])/gu,'$1 ');
 
-export default function CompleteAcutePlan({source,caseText,onCaseChange,onConditionChange,catalog=adultSources}:{catalog?:{key:string;title:string}[];source:AdultSource;caseText:string;onCaseChange:(text:string)=>void;onConditionChange:(condition:string)=>void}){
-  const [context,setContext]=useState<AcuteContext>({...emptyAcuteContext,caseText});
+export default function CompleteAcutePlan({source,episode,caseText,onCaseChange,onConditionChange,catalog=adultSources}:{catalog?:{key:string;title:string}[];source:AdultSource;episode:EpisodePlanFacts;caseText:string;onCaseChange:(text:string)=>void;onConditionChange:(condition:string)=>void}){
+  const [local,setContext]=useState<AcuteContext>({...emptyAcuteContext,caseText});
+ const context:AcuteContext={...local,...episode.values,caseText:episode.caseText||local.caseText};
   const [version,setVersion]=useState(0),[review,setReview]=useState<{snapshot:string;version:number}|null>(null);
   const sepsis=source.key==='sepsis-shock';
   const plan=verifiedAcutePlan(source.key as AcuteCondition,context);
+ plan.missing.push(...episodeReviewIssues(episode,plan.lines));
   const snapshot=JSON.stringify({plan,version,canonical:source.source});
   const reviewed=review?.snapshot===snapshot;
   const update=(patch:Partial<AcuteContext>)=>{setReview(null);setVersion(v=>v+1);setContext(c=>({...c,...patch,...(patch.sbp!==undefined||patch.phenotype!==undefined?{nitrateHemodynamics:''}:{}),contextReviewed:false}));};
-  const input=(key:keyof AcuteContext,label:string)=> <label className="block space-y-1"><span>{clinicalText(label)}</span><input className="input" inputMode="decimal" value={String(context[key])} onChange={event=>update({[key]:event.target.value})}/></label>;
-  const select=(key:keyof AcuteContext,label:string,options:readonly(readonly[string,string])[])=> <label className="block space-y-1"><span>{clinicalText(label)}</span><select className="input" value={String(context[key])} onChange={event=>update({[key]:event.target.value})}><option value="">Por aclarar</option>{options.map(([value,text])=><option key={value} value={value}>{clinicalText(text)}</option>)}</select></label>;
+  const input=(key:keyof AcuteContext,label:string)=> isEpisodeField(episode,key)?null:<label className="block space-y-1"><span>{clinicalText(label)}</span><input className="input" inputMode="decimal" value={String(context[key])} onChange={event=>update({[key]:event.target.value})}/></label>;
+  const select=(key:keyof AcuteContext,label:string,options:readonly(readonly[string,string])[])=> isEpisodeField(episode,key)?null:<label className="block space-y-1"><span>{clinicalText(label)}</span><select className="input" value={String(context[key])} onChange={event=>update({[key]:event.target.value})}><option value="">Por aclarar</option>{options.map(([value,text])=><option key={value} value={value}>{clinicalText(text)}</option>)}</select></label>;
   const check=(key:keyof AcuteContext,label:string)=> <label className="flex min-h-11 items-start gap-2"><input type="checkbox" className="mt-1" checked={context[key]===true} onChange={event=>update({[key]:event.target.checked})}/><span>{label}</span></label>;
   return <div className="mx-auto max-w-5xl space-y-5 pb-8" data-testid="complete-acute-plan">
     <header className="space-y-2"><h1 className="text-2xl font-bold">Plan inicial completo · {source.title}</h1>
       <p>Tratamientos seleccionados, dosis, vías, tiempos, cuidados y reevaluación reunidos para revisar el conjunto.</p>
       <p role="note" className="rounded-xl border border-warn p-3 font-semibold">SIMULACIÓN · NO USAR EN PACIENTES. Contenido candidato aceptado por el propietario para evaluación local el {acuteEvidence.ownerAcceptance.date}; siguen vigentes los límites y la revisión de cada caso. Sin despliegue. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.</p></header>
+  <EpisodeFactsPanel episode={episode}/>
+  <PlanActions actions={plan.actions} sources={acuteEvidence.sources}/>
     <section className="card space-y-4 p-4" aria-label="Caso y condiciones del plan">
       <label className="block space-y-1"><span>Patología del adulto</span><select className="input" value={source.key} onChange={event=>onConditionChange(event.target.value)}>{catalog.map(s=><option key={s.key} value={s.key}>{s.title}</option>)}</select></label>
-      <label className="block space-y-1"><span>Caso de evaluación · entrada libre</span><textarea className="input min-h-24" value={context.caseText} placeholder="Solo datos ficticios. El texto no se interpreta ni confirma automáticamente." onChange={event=>{onCaseChange(event.target.value);update({caseText:event.target.value});}}/></label>
+      {!episode.caseText&&<label className="block space-y-1"><span>Caso de evaluación · entrada libre</span><textarea className="input min-h-24" value={context.caseText} placeholder="Solo datos ficticios. El texto no se interpreta ni confirma automáticamente." onChange={event=>{onCaseChange(event.target.value);update({caseText:event.target.value});}}/></label>}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{input('weight','Peso real (kg)')}{input('crcl','ClCr revisado (mL/min)')}{input('sbp','Presión sistólica (mmHg)')}{input('spo2','SpO₂ (%)')}</div>
       <p className="text-sm text-muted">ClCr no equivale automáticamente al eGFR indexado. Peso imprescindible si hay fluidos, vancomicina o soporte vasoactivo. Los datos se conservan solo en memoria; ninguna IA recibe el caso.</p>
       <div className="grid gap-3 sm:grid-cols-2">{select('allergy','Alergias a los tratamientos propuestos',[['none','Ninguna, tras revisión'],['present','Alguna presente · individualizar']])}

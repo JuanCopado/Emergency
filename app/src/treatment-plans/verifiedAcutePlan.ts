@@ -1,3 +1,4 @@
+import type {ActionStatus, PlanAction} from './planAction';
 import evidence from './acuteEvidence.json';
 
 export const acuteEvidence = evidence;
@@ -19,7 +20,7 @@ export const emptyAcuteContext: AcuteContext = {
 export type EvidenceId = keyof typeof evidence.sources;
 export type AcuteLine = { id:string; name:string; dose:string; route:string; timing:string; administration:string; condition:string; sources:EvidenceId[] };
 export type VerifiedAcutePlan = { condition:AcuteCondition; revision:string; lines:AcuteLine[]; initial:string[]; monitoring:string[]; destination:string[];
-  warnings:string[]; missing:string[]; sourceIds:EvidenceId[]; context:AcuteContext; runtimeAllowed:false };
+  warnings:string[]; actions:PlanAction[]; missing:string[]; sourceIds:EvidenceId[]; context:AcuteContext; runtimeAllowed:false };
 export const sepsisFoci = [
   ['lung','Pulmonar · NAC, no neumonía hospitalaria'],['urine','Urinario complicado'],['abdomen','Intraabdominal complicado'],
   ['unknown','Foco todavía no identificado · selección empírica amplia'],
@@ -30,6 +31,7 @@ const fmt = (n:number) => new Intl.NumberFormat('es-ES',{maximumFractionDigits:2
 export const nitrateConfirmation = (sbp:string) => `confirmed:${sbp}`;
 
 export function verifiedAcutePlan(condition:AcuteCondition, c:AcuteContext):VerifiedAcutePlan {
+  const actions:PlanAction[]=[];
   const missing:string[]=[],warnings:string[]=[],lines:AcuteLine[]=[];
   const weight=number(c.weight,1,500),crcl=number(c.crcl,0,300),sbp=number(c.sbp,20,300),spo2=number(c.spo2,1,100);
   const initial:string[]=[],monitoring:string[]=[],destination:string[]=[];
@@ -55,10 +57,13 @@ export function verifiedAcutePlan(condition:AcuteCondition, c:AcuteContext):Veri
     warnings.push('La vía central es la de la presentación de noradrenalina citada. La recomendación SSC de inicio periférico es una excepción con producto/protocolo y vigilancia adecuados, no una equivalencia automática.');
   };
   if(condition==='sepsis-shock'){
+    actions.push({id:'sepsis-perfusion',title:'Valorar perfusión y disfunción orgánica',status:'INDICADO',source:'ssc2026',
+      detail:'Valorar relleno capilar, estado mental y diuresis, medir lactato y revisar disfunción orgánica. Investigar foco y considerar otros tipos de shock si el cuadro no concuerda.'});
     if(!['sepsis','shock'].includes(c.phenotype))missing.push('Elegir sepsis sin shock o shock séptico.');
     if(c.phenotype==='sepsis'&&sbp!==null&&sbp<=90){
       const action='Escalada urgente por PAS ≤90 mmHg. Reevaluar perfusión y conciliar el perfil hemodinámico antes de validar. Mantener la evaluación y el tratamiento urgente.';
       initial.unshift(action);
+      actions.push({id:'sepsis-profile',title:'Conciliar el perfil hemodinámico',status:'PENDIENTE DE DATOS',source:'ssc2026',detail:action});
       missing.push(action);
     }
     if(!sepsisFoci.some(([id])=>id===c.focus))missing.push('Elegir el foco; meningitis, endocarditis y fascitis necrosante requieren otro protocolo específico.');
@@ -113,6 +118,8 @@ export function verifiedAcutePlan(condition:AcuteCondition, c:AcuteContext):Veri
     if(!['congestion','hypertensive','shock'].includes(c.phenotype))missing.push('Elegir congestión, EAP hipertensivo o shock/hipoperfusión.');
     initial.push('Valorar trabajo respiratorio, perfusión, ECG y desencadenante: isquemia, arritmia, infección o lesión mecánica. Tratar el desencadenante y solicitar ayuda de críticos/cardiología según gravedad.',
       'Disnea grave con acidemia: considerar VNI sin demora; ventilación invasiva si fracaso respiratorio, agotamiento o disminución de conciencia. No imponer VNI rutinaria a todos los casos.');
+    actions.push({id:'eap-diagnosis',title:'Precisar causa y repercusión respiratoria',status:'INDICADO',source:'nice',
+      detail:'ECG y valoración de congestión y perfusión. Según hallazgos, radiografía o ecografía, troponina, función renal/electrolitos, péptidos natriuréticos si el diagnóstico es incierto y ecocardiografía si procede. Valorar SCA, arritmia, complicación valvular y causas no cardiogénicas.'});
     oxygen();
     const giveDiuretic=c.phenotype!=='shock'||c.congestion;
     if(giveDiuretic){
@@ -131,6 +138,11 @@ export function verifiedAcutePlan(condition:AcuteCondition, c:AcuteContext):Veri
       if(c.nitrateContra!=='no')missing.push('Antes de nitratos, excluir PDE5/riociguat, hipovolemia/shock y demás contraindicaciones de la ficha; si alguna existe, elegir otra estrategia.');
       if(sbp!==null&&sbp<=90)missing.push('La hipotensión observada contraindica esta propuesta con nitroglicerina: cambiar el fenotipo y reevaluar.');
       const compatible=sbp!==null&&sbp>110&&c.nitrateHemodynamics===nitrateConfirmation(c.sbp);
+      const status:ActionStatus=c.nitrateContra==='yes'||sbp!==null&&sbp<=90?'CONTRAINDICADO':
+        sbp===null||!c.nitrateHemodynamics||c.nitrateContra!=='no'?'PENDIENTE DE DATOS':
+        compatible?'CONDICIONAL':'NO INDICADO';
+      actions.push({id:'eap-nitrate',title:'Nitroglicerina IV en el perfil hipertensivo',source:'esc2026',status,
+        detail:compatible?'Verificar indicación, contraindicaciones y vigilancia hemodinámica antes de iniciar.':'Reevaluar PAS y perfusión y conciliar el fenotipo. Considerar otras indicaciones en su circuito experto.'});
       if(!compatible){
         missing.push(c.nitrateHemodynamics==='incompatible'||(sbp!==null&&sbp<=110)
           ? 'La presión o la valoración hemodinámica no respalda la nitroglicerina en este perfil. Reevaluar y conciliar el fenotipo.'
@@ -153,6 +165,6 @@ export function verifiedAcutePlan(condition:AcuteCondition, c:AcuteContext):Veri
     warnings.push('Variante candidata NICE/SmPC/BTS explícita: no se etiqueta como algoritmo ESC2026 ni se mezclan las dosis antiguas y nuevas. No morfina, nitratos, vasopresores o inotropos rutinarios.');
   }
   if(!lines.length)missing.push('No hay tratamientos seleccionados para revisar.');
-  return {condition,revision:evidence.revision,lines,initial,monitoring,destination,warnings,missing,sourceIds:[...new Set<EvidenceId>([
+  return {condition,revision:evidence.revision,lines,initial,monitoring,destination,warnings,actions,missing,sourceIds:[...new Set<EvidenceId>([
     condition==='sepsis-shock'?'ssc2026':'nice',...lines.flatMap(line=>line.sources)])],context:{...c},runtimeAllowed:false};
 }

@@ -1,29 +1,38 @@
+import EpisodeFactsPanel from './EpisodeFactsPanel';
+import {episodeReviewIssues,isEpisodeField,type EpisodePlanFacts} from './episodePlanFacts';
+import PlanActions from './PlanActions';
 import {useState} from 'react';
 import {adultSources,type AdultSource} from './adultPlanModel';
 import {clinicalText} from './CompleteAcutePlan';
 import {emptyFourContext,fourEvidence,fourSources,verifiedFourPlan,type FourCondition,type FourContext} from './verifiedFourPlan';
 type SourceInfo={title:string;url:string;section:string;scope:string};
 const sources:Record<string,SourceInfo>=fourSources;
-export default function CompleteFourPlan({source,caseText,onCaseChange,onConditionChange,catalog=adultSources}:{catalog?:{key:string;title:string}[];source:AdultSource;caseText:string;onCaseChange:(text:string)=>void;onConditionChange:(condition:string)=>void}){
- const[c,setContext]=useState<FourContext>({...emptyFourContext,caseText});
+export default function CompleteFourPlan({source,episode,caseText,onCaseChange,onConditionChange,catalog=adultSources}:{catalog?:{key:string;title:string}[];source:AdultSource;episode:EpisodePlanFacts;caseText:string;onCaseChange:(text:string)=>void;onConditionChange:(condition:string)=>void}){
+ const[local,setContext]=useState<FourContext>({...emptyFourContext,caseText});
+ const c:FourContext={...local,...episode.values,caseText:episode.caseText||local.caseText};
+
  const[version,setVersion]=useState(0),[review,setReview]=useState<{snapshot:string;version:number}|null>(null);
- const plan=verifiedFourPlan(source.key as FourCondition,c),snapshot=JSON.stringify({plan,version,canonical:source.source});
+ const plan=verifiedFourPlan(source.key as FourCondition,c);
+ plan.missing.push(...episodeReviewIssues(episode,plan.lines));
+ const snapshot=JSON.stringify({plan,version,canonical:source.source});
  const reviewed=review?.snapshot===snapshot;
  const update=(patch:Partial<FourContext>)=>{setReview(null);setVersion(v=>v+1);setContext(old=>({...old,...patch,contextReviewed:false}));};
- const select=(key:keyof FourContext,label:string,options:readonly(readonly[string,string])[])=><label className="block space-y-1"><span>{label}</span><select className="input" aria-label={label} value={String(c[key])} onChange={event=>update({[key]:event.target.value})}><option value="">Por aclarar</option>{options.map(([value,text])=><option key={value} value={value}>{text}</option>)}</select></label>;
- const input=(key:keyof FourContext,label:string)=><label className="block space-y-1"><span>{label}</span><input className="input" inputMode="decimal" value={String(c[key])} onChange={event=>update({[key]:event.target.value})}/></label>;
+ const select=(key:keyof FourContext,label:string,options:readonly(readonly[string,string])[])=>isEpisodeField(episode,key)?null:<label className="block space-y-1"><span>{label}</span><select className="input" aria-label={label} value={String(c[key])} onChange={event=>update({[key]:event.target.value})}><option value="">Por aclarar</option>{options.map(([value,text])=><option key={value} value={value}>{text}</option>)}</select></label>;
+ const input=(key:keyof FourContext,label:string)=>isEpisodeField(episode,key)?null:<label className="block space-y-1"><span>{label}</span><input className="input" inputMode="decimal" value={String(c[key])} onChange={event=>update({[key]:event.target.value})}/></label>;
  const check=(key:keyof FourContext,label:string)=><label className="flex min-h-11 items-start gap-2"><input type="checkbox" className="mt-1" checked={c[key]===true} onChange={event=>update({[key]:event.target.checked})}/><span>{label}</span></label>;
  const noYes=[['no','No, tras revisión'],['yes','Sí · revisar la estrategia']] as const;
  const pe=source.key==='embolia-pulmonar',cap=source.key==='neumonia-grave',brady=source.key==='bradicardia',stroke=source.key==='ictus-isquemico';
- const anticoagulants=c.branch==='shock'?[['alteplase','Reperfusión sistémica con alteplasa, si elegible']]:[
+ const anticoagulants: readonly (readonly [string,string])[]=c.branch==='shock'?[['alteplase','Reperfusión sistémica con alteplasa, si elegible']]:[
   ['apixaban','Apixabán · solo bajo riesgo evaluado'],['rivaroxaban','Rivaroxabán · solo bajo riesgo evaluado'],['enoxaparin','Enoxaparina'],['fondaparinux','Fondaparinux'],['ufh','HNF IV · nomograma80/18']];
  return <div className="mx-auto max-w-5xl space-y-5 pb-8" data-testid="complete-four-plan">
   <header className="space-y-2"><h1 className="text-2xl font-bold">Plan inicial completo · {source.title}</h1><p>Una propuesta conjunta del caso: tratamientos seleccionados, dosis, vías, fases, vigilancia y fuentes.</p>
    <p role="note" className="rounded-xl border border-warn p-3 font-semibold">SIMULACIÓN · NO USAR EN PACIENTES. Contenido candidato aceptado por el propietario para evaluación local el {fourEvidence.ownerAcceptance.date}; siguen vigentes variantes, límites y revisión de cada caso. La aceptación de sepsis/EAP se conserva. Sin despliegue. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.</p></header>
+  <EpisodeFactsPanel episode={episode}/>
+  <PlanActions actions={plan.actions} sources={sources}/>
   <section className="card space-y-4 p-4" aria-label="Caso y condiciones">
    <label className="block space-y-1"><span>Patología del adulto</span><select className="input" value={source.key} onChange={event=>onConditionChange(event.target.value)}>{catalog.map(s=><option key={s.key} value={s.key}>{s.title}</option>)}</select></label>
-   <label className="block space-y-1"><span>Caso de evaluación · entrada libre</span><textarea className="input min-h-24" value={c.caseText} placeholder="Solo datos ficticios. El texto no se interpreta ni confirma automáticamente." onChange={event=>{onCaseChange(event.target.value);update({caseText:event.target.value});}}/></label>
-   <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{input('weight','Peso real (kg)')}{(pe||cap)&&input('crcl','ClCr revisado (mL/min)')}{input('sbp','Presión sistólica (mmHg)')}{input('spo2','SpO₂ (%)')}</div>
+   {!episode.caseText&&<label className="block space-y-1"><span>Caso de evaluación · entrada libre</span><textarea className="input min-h-24" value={c.caseText} placeholder="Solo datos ficticios. El texto no se interpreta ni confirma automáticamente." onChange={event=>{onCaseChange(event.target.value);update({caseText:event.target.value});}}/></label>}
+   <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{(!stroke||['ivt','bp'].includes(c.branch))&&input('weight','Peso real (kg)')}{(pe||cap)&&input('crcl','ClCr revisado (mL/min)')}{input('sbp','Presión sistólica (mmHg)')}{input('spo2','SpO₂ (%)')}</div>
    <div className="grid gap-3 sm:grid-cols-2">{select('allergy','Alergias a los tratamientos propuestos',[['none','Ninguna, tras revisar producto/excipientes'],['present','Alguna presente · individualizar']])}{select('scope','Contexto clínico de este candidato',[['standard','Adulto no gestante; sin diálisis, lesión renal aguda ni hepatopatía grave'],['complex','Situación especial · individualizar']])}{select('respiratoryRisk','Riesgo respiratorio hipercápnico',noYes)}</div>
    <p className="text-sm text-muted">Datos solo en memoria; ninguna IA recibe el caso. ClCr no equivale automáticamente a eGFR indexado. Lo desconocido no se convierte en negativo.</p>
    {pe&&<><div className="grid gap-3 sm:grid-cols-2">{select('branch','Riesgo TEP · marco AHA/ACC2026',[['low','Bajo riesgo estable evaluado'],['intermediate','CategoríaC · estable'],['incipient','CategoríaD · fallo cardiopulmonar incipiente'],['shock','CategoríaE · alto riesgo / shock']])}{select('option','Estrategia farmacológica TEP',anticoagulants)}</div>
