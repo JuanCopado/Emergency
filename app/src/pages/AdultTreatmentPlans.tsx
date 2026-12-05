@@ -159,7 +159,9 @@ export default function AdultTreatmentPlans() {
       </section>
       <section className="card space-y-3 p-4" aria-label="Contraindicaciones"><h2 className="text-lg font-bold">3. Contraindicaciones y dependencias</h2><SourceValue value={source.contraindications} /></section>
       <section className="card space-y-3 p-4" aria-label="Monitorización"><h2 className="text-lg font-bold">4. Monitorización y reevaluación</h2><SourceValue value={source.followUp.monitoring} /><SourceValue value={source.followUp.reassessment} /></section>
-      <section className="card space-y-3 p-4" aria-label="Destino y escalada"><h2 className="text-lg font-bold">5. Destino y escalada</h2><SourceValue value={source.followUp.disposition} /></section>
+      <section className="card space-y-3 p-4" aria-label="Destino y escalada"><h2 className="text-lg font-bold">5. Destino y escalada</h2><SourceValue value={source.key === 'bradicardia'
+        ? { inpatient_cardiology_or_icu: (source.followUp.disposition as AdultObject)?.inpatient_cardiology_or_icu ?? null, automatic_discharge_allowed: false }
+        : source.followUp.disposition} /></section>
       <section className="card space-y-3 p-4" aria-label="Fuentes"><h2 className="text-lg font-bold">Fuentes de la ficha</h2><ul className="space-y-3">{source.sources.map((item, index) => {
         const href = typeof item.url === 'string' ? safeUrl(item.url) : null;
         return <li key={index} className="border-s-2 border-border ps-3"><SourceValue value={item} />{href && <a className="underline" href={href} target="_blank" rel="noreferrer">Abrir fuente</a>}</li>;

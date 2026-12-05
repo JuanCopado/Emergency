@@ -245,6 +245,12 @@ function isPrn(result: Fields) {
   return typeof result.frequency === 'string' && /\bas needed\b/i.test(result.frequency);
 }
 
+export function doseDeviceForDisplay(device: Value): Value {
+  if (!device || typeof device !== 'object' || Array.isArray(device)) return device;
+  // Eligibility remains in the full calculation; it is not a quantity per dose.
+  return Object.fromEntries(Object.entries(device).filter(([key]) => !['min_age_months', 'max_age_months'].includes(key)));
+}
+
 function resultForDisplay(row: PlanResult): Fields {
   const result = { ...row.response?.result };
   const volume = result.volume_per_dose;
@@ -294,7 +300,7 @@ function PlanTable({ rows, Details, translate, ui, printHeader }: {
               <td className="p-2" role={printHeader ? undefined : 'cell'} data-label={columnLabel('Cantidad por toma')}>
                 {typeof result.dose_mg === 'number' && <p><Details value={result.dose_mg} /> mg</p>}
                 {typeof exactVolume === 'number' && <p><Details value={exactVolume} /> mL</p>}
-                {result.device != null && <Details value={result.device} />}
+                {result.device != null && <Details value={doseDeviceForDisplay(result.device)} />}
                 {result.schedule != null && <Details value={result.schedule} />}
                 {result.sachets_per_day != null && <p><Details value={result.sachets_per_day} /> {ui('sobres/día')}</p>}
                 {result.sachet_schedule != null && <Details value={result.sachet_schedule} />}

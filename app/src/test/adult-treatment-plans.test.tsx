@@ -81,6 +81,9 @@ describe('adult condition proposals, not clinical runtime', () => {
     expect(button).toBeEnabled();
     expect(screen.getByRole('heading', { name: '1. Acciones iniciales' })).toBeVisible();
     expect(screen.getByRole('heading', { name: '5. Destino y escalada' })).toBeVisible();
+    const disposition = screen.getByRole('region', { name: 'Destino y escalada' });
+    expect(disposition).not.toHaveTextContent('EXCLUSIVAMENTE TSV');
+    expect(disposition).toHaveTextContent('Toda bradicardia sintomática');
     const medicationArea = screen.getByRole('region', { name: 'Medicamentos de la propuesta' });
     expect(within(medicationArea).queryByText(/adenosine/)).toBeNull();
     fireEvent.click(button);

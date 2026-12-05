@@ -1,6 +1,7 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import PediatricOutpatient from '../pages/PediatricOutpatient';
+import { doseDeviceForDisplay } from '../pediatrics/FamilyPlan';
 import { carePathways, pathwaySelectionError } from '../pediatrics/conditionPlans';
 import { findRegimen, pediatricCatalog } from '../pediatrics/catalog';
 import { factsFor, snapshotPlan, type Answers, type Line } from '../pediatrics/batchPlan';
@@ -14,6 +15,11 @@ const context = (lines: Line[]): Answers => {
 };
 afterEach(() => vi.restoreAllMocks());
 describe('complete condition plan composition', () => {
+  it('separates device eligibility metadata from dose quantities without changing the source', () => {
+    const device = { max_age_months: 71, device: '100 microgram/puff pMDI + spacer', puffs: 6 };
+    expect(doseDeviceForDisplay(device)).toEqual({ device: device.device, puffs: 6 });
+    expect(device.max_age_months).toBe(71);
+  });
   it('covers the catalogue through forty source-bound condition plans including common analgesia', () => {
     expect(carePathways).toHaveLength(40);
     const ids = new Set(carePathways.flatMap(plan => plan.slots.flatMap(slot => [...slot.ids])));
