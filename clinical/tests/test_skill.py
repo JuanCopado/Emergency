@@ -5988,7 +5988,7 @@ class ModularCoreTests(unittest.TestCase):
             self.assertIn('ECG',xml)
             self.assertIn('Informe oficial / dados extraídos: ECG oficial: ritmo sinusal.',xml)
             self.assertIn('Interpretação IA: IA: sem alterações agudas adicionais.',xml)
-            self.assertIn('Validação médica e privacidade',xml)
+            self.assertIn('Estado de revisão e privacidade',xml); self.assertIn('NO_GO_CLINICAL_RELEASE',xml)  # HC-EXPORT-01
 
     def test_v139_clinical_note_docx_pdf_export_smoke(self):
         note=self._clean_note_for_export()

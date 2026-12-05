@@ -76,6 +76,13 @@ _CODE_TEXT = {
     "texto-libre:evolution": {"es": "Evolución de la propuesta de texto libre", "pt": "Evolução da proposta de texto livre", "en": "Course from the free-text proposal", "zh": "自由文本建议中的病程"},
     "texto-final-revisado:tests": {"es": "Pruebas del texto final revisado", "pt": "Exames do texto final revisto", "en": "Investigations from the reviewed final text", "zh": "已审核最终文本中的检查"},
     "texto-final-revisado:evolution": {"es": "Evolución del texto final revisado", "pt": "Evolução do texto final revisto", "en": "Course from the reviewed final text", "zh": "已审核最终文本中的病程"},
+    "external_record": {"es": "Registro externo aportado", "pt": "Registo externo fornecido", "en": "Supplied external record", "zh": "提供的外部记录"},
+    "official_report": {"es": "Informe oficial verificado", "pt": "Informe oficial verificado", "en": "Verified official report", "zh": "已核实的正式报告"},
+    "laboratory_system": {"es": "Sistema de laboratorio", "pt": "Sistema laboratorial", "en": "Laboratory system", "zh": "实验室系统"},
+    "device_measurement": {"es": "Medición de dispositivo", "pt": "Medição de dispositivo", "en": "Device measurement", "zh": "设备测量"},
+    "patient_or_family_report": {"es": "Referido por paciente o familia", "pt": "Referido por doente ou família", "en": "Patient or family report", "zh": "患者或家属陈述"},
+    "ai_document_extraction": {"es": "Extracción automática de documento", "pt": "Extração automática de documento", "en": "Automatic document extraction", "zh": "文件自动提取"},
+    "ai_image_interpretation": {"es": "Interpretación automática de imagen", "pt": "Interpretação automática de imagem", "en": "Automatic image interpretation", "zh": "图像自动解读"},
     "course_in_plan": {"es": "Evolución incluida en la sección elegida de la pauta.", "pt": "Evolução incluída na secção escolhida do plano.", "en": "Course included in the selected treatment plan section.", "zh": "病程已包含在所选治疗计划部分中。"},
 }
 
@@ -126,11 +133,35 @@ def _suggestion_lines(items):
         out.append(line)
     return out
 
+def _lang_key(language):
+    return language if language in {"en", "zh"} else ("es" if str(language).lower().startswith("es") else "pt")
+
+
+# HC-EXPORT-02: the label of a report text follows its recorded provenance. Only a verified official or
+# laboratory source is presented as an official report; text supplied in the note or an unverified external
+# record keeps its literal content and locator but is never called official.
+_REPORT_TEXT_LABEL = {
+    "official_report": {"es": "Informe oficial / datos extraídos", "pt": "Informe oficial / dados extraídos", "en": "Official report / extracted data", "zh": "正式报告 / 提取数据"},
+    "laboratory_system": {"es": "Resultado del sistema de laboratorio", "pt": "Resultado do sistema laboratorial", "en": "Laboratory system result", "zh": "实验室系统结果"},
+    "external_record": {"es": "Documento externo aportado (procedencia oficial no verificada)", "pt": "Documento externo fornecido (proveniência oficial não verificada)", "en": "Supplied external document (official origin not verified)", "zh": "提供的外部文件（官方来源未核实）"},
+    "device_measurement": {"es": "Lectura del dispositivo", "pt": "Leitura do dispositivo", "en": "Device reading", "zh": "设备读数"},
+    "patient_or_family_report": {"es": "Referido por el paciente o la familia", "pt": "Referido pelo doente ou pela família", "en": "Reported by the patient or family", "zh": "患者或家属陈述"},
+    "ai_document_extraction": {"es": "Texto extraído automáticamente del documento (requiere revisión)", "pt": "Texto extraído automaticamente do documento (requer revisão)", "en": "Text extracted automatically from the document (requires review)", "zh": "从文件自动提取的文本（需复核）"},
+    "ai_image_interpretation": {"es": "Texto asociado a interpretación automática (requiere revisión)", "pt": "Texto associado a interpretação automática (requer revisão)", "en": "Text linked to an automatic interpretation (requires review)", "zh": "与自动解读相关的文本（需复核）"},
+}
+_SUPPLIED_TEXT_LABEL = {"es": "Texto aportado en la nota (no es un informe oficial)", "pt": "Texto fornecido na nota (não é um informe oficial)", "en": "Text supplied in the note (not an official report)", "zh": "病历中提供的文本（非正式报告）"}
+_PENDING_TEXT = re.compile(r"(?<!\w)(pendiente|pendente|pending|a la espera|em espera|awaiting|solicitad[oa]s?|requested)(?!\w)", re.IGNORECASE)
+_PENDING_STATUS = {"es": "Estado: pendiente; no consta realización ni resultado", "pt": "Estado: pendente; não consta realização nem resultado", "en": "Status: pending; no performed study or result recorded", "zh": "状态：待完成；未记录检查实施或结果"}
+
+
+def _report_text_label(language, provenance):
+    return (_REPORT_TEXT_LABEL.get(provenance) or _SUPPLIED_TEXT_LABEL)[_lang_key(language)]
+
+
 def _report_lines(reports, language):
     es = language == "es-ES"
     labels = {
         "provenance": "Procedencia" if es else "Proveniência",
-        "official": "Informe oficial / dados extraídos" if not es else "Informe oficial / datos extraídos",
         "ai": "Interpretação IA" if not es else "Interpretación IA",
         "findings": "Achados" if not es else "Hallazgos",
         "impression": "Impressão" if not es else "Impresión",
@@ -150,7 +181,9 @@ def _report_lines(reports, language):
             suffix = f" · {_code_txt(language, source_ref)}" if source_ref else ""
             out.append(f"   {labels['provenance']}: {_code_txt(language, provenance)}{suffix}")
         if report.get("official_report"):
-            out.append(f"   {labels['official']}: {report['official_report']}")
+            out.append(f"   {_report_text_label(language, report.get('provenance'))}: {report['official_report']}")
+            if _PENDING_TEXT.search(report["official_report"]) and not (report.get("findings") or report.get("impression")):
+                out.append(f"   {_PENDING_STATUS[_lang_key(language)]}")
         if report.get("findings"):
             out.append(f"   {labels['findings']}: {report['findings']}")
         if report.get("impression"):
@@ -208,32 +241,53 @@ def _presentation_timeline(note, transfer):
             and blocks[event.get("event")] == 1 else event for event in timeline]
 
 
+# HC-EXPORT-01: this build is NO_GO. A recorded content review is shown as such and is never presented as a real
+# clinical authorization, signature or approval. The review flag, role, time and existing export gate are unchanged.
+RELEASE_STATUS = "CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE"
+_SIMULATION_BANNER = {
+    "es": "DOCUMENTO CANDIDATO EN SIMULACIÓN — sin autorización médica asistencial · " + RELEASE_STATUS,
+    "pt": "DOCUMENTO CANDIDATO EM SIMULAÇÃO — sem autorização médica assistencial · " + RELEASE_STATUS,
+    "en": "CANDIDATE DOCUMENT IN SIMULATION — no real clinical authorization · " + RELEASE_STATUS,
+    "zh": "模拟候选文件 —— 无真实临床授权 · " + RELEASE_STATUS,
+}
+_STATUS_TEXT = {
+    "es": ("Estado de revisión y privacidad", "Modo de privacidad", "Estado del documento: candidato en simulación · " + RELEASE_STATUS,
+           "Revisión de contenido registrada en simulación", ("sí", "no"), "Rol declarado (no verificado)", "Revisión registrada en", "no registrado",
+           "Autorización médica asistencial: no existe; el documento no lleva firma ni autorización médica.",
+           "Los archivos clínicos originales no se incorporan al documento exportado por defecto."),
+    "pt": ("Estado de revisão e privacidade", "Modo de privacidade", "Estado do documento: candidato em simulação · " + RELEASE_STATUS,
+           "Revisão de conteúdo registada em simulação", ("sim", "não"), "Função declarada (não verificada)", "Revisão registada em", "não registado",
+           "Autorização médica assistencial: não existe; o documento não tem assinatura nem autorização médica.",
+           "Os ficheiros clínicos originais não são incorporados no documento exportado por defeito."),
+    "en": ("Review status and privacy", "Privacy mode", "Document status: candidate in simulation · " + RELEASE_STATUS,
+           "Content review recorded in simulation", ("yes", "no"), "Declared role (not verified)", "Review recorded at", "not recorded",
+           "Real clinical authorization: none; the document carries no clinical signature or authorization.",
+           "Original clinical files are not included in the exported document by default."),
+    "zh": ("复核状态与隐私", "隐私模式", "文件状态：模拟候选 · " + RELEASE_STATUS,
+           "模拟中记录的内容复核", ("是", "否"), "声明的角色（未核实）", "复核记录时间", "未记录",
+           "真实临床授权：无；本文件不含临床签名或授权。",
+           "默认情况下，导出的文档不包含原始临床文件。"),
+}
+
+
+def simulation_banner(language):
+    return _SIMULATION_BANNER[_lang_key(language)]
+
+
 def _validation_section(note):
     language = note.get("language")
-    es = language == "es-ES"
-    title = export_label(language, "Validación médica y privacidad" if es else "Validação médica e privacidade")
+    title, privacy, status, review, yes_no, role, at, missing, authorization, originals = _STATUS_TEXT[_lang_key(language)]
     p = note["privacy"]
     cv = note.get("clinician_validation", {})
-    validation_lines = [
-        ("Modo de privacidad: " if es else "Modo de privacidade: ") + str(_code_txt(language, p.get("mode"))),
-        ("Revisión clínica: " if es else "Revisão clínica: ") + ("sí" if es and cv.get("reviewed") else "sim" if cv.get("reviewed") else "no" if es else "não"),
-        ("Rol del revisor: " if es else "Função do revisor: ") + str(_code_txt(language, cv.get("reviewer_role")) or ("no registrado" if es else "não registado")),
-        ("Validado en: " if es else "Validado em: ") + str(cv.get("reviewed_at") or ("no registrado" if es else "não registado")),
-        (
-            "Los archivos clínicos originales no se incorporan al documento exportado por defecto."
-            if es else
-            "Os ficheiros clínicos originais não são incorporados no documento exportado por defeito."
-        ),
+    return title, [
+        status,
+        f"{privacy}: {_code_txt(language, p.get('mode'))}",
+        f"{review}: {yes_no[0] if cv.get('reviewed') else yes_no[1]}",
+        f"{role}: {_code_txt(language, cv.get('reviewer_role')) or missing}",
+        f"{at}: {cv.get('reviewed_at') or missing}",
+        authorization,
+        originals,
     ]
-    if language in {"en", "zh"}:
-        validation_lines = [
-            export_label(language, "Modo de privacidade") + ": " + str(_code_txt(language, p.get("mode"))),
-            export_label(language, "Revisão clínica") + ": " + export_label(language, "sim" if cv.get("reviewed") else "não"),
-            export_label(language, "Função do revisor") + ": " + str(_code_txt(language, cv.get("reviewer_role")) or export_label(language, "não registado")),
-            export_label(language, "Validado em") + ": " + str(cv.get("reviewed_at") or export_label(language, "não registado")),
-            export_label(language, "Os ficheiros clínicos originais não são incorporados no documento exportado por defeito."),
-        ]
-    return title, validation_lines
 
 
 def _encounter_context(encounter, language):
@@ -450,7 +504,7 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
 
     X = {key: export_label(language, value) for key, value in X.items()}
 
-    sections = [(L["title"], []), (L["encounter"], _encounter_context(note["encounter"], language))]
+    sections = [(L["title"], [simulation_banner(language)]), (L["encounter"], _encounter_context(note["encounter"], language))]
     sections.extend(_history_and_timeline_sections(note, L, X, document, plan_course_transfer))
     sections.extend(_exam_sections(note["exam"], L, X, language))
     sections.extend(_complementary_test_sections(note["complementary_tests"], X, language))
@@ -466,7 +520,7 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
             raise ValueError("patient document requires physician-authored instructions")
         patient_title = {"es": "Documento para el paciente", "pt": "Documento para o doente", "en": "Patient document", "zh": "患者文件"}[
             language if language in {"en", "zh"} else ("es" if es else "pt")]
-        return [(patient_title, [])] + selected
+        return [(patient_title, [simulation_banner(language)])] + selected
     return sections
 
 
@@ -483,6 +537,7 @@ def export_sections_docx(sections, out_path):
     for idx,(heading,lines) in enumerate(sections):
         if idx==0:
             paras.append(("Title",heading))
+            for line in lines: paras.append(("Normal",line))
         else:
             paras.append(("Heading1",heading))
             for line in lines: paras.append(("Normal",line))
@@ -533,7 +588,7 @@ def export_pdf(note, out_path, document="full", plan_course_transfer=None):
             raise ValueError("professional report PDF requires report text")
         language = note.get("language")
         title = "Informe profesional" if language == "es-ES" else export_label(language, "Relatório profissional")
-        sections = [(title, [report]), _validation_section(note)]
+        sections = [(title, [simulation_banner(language), report]), _validation_section(note)]
         return export_sections_pdf(sections, out_path, report_body=True)
     return export_sections_pdf(note_to_sections(note, document, plan_course_transfer), out_path)
 

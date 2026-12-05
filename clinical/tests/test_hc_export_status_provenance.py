@@ -1,0 +1,139 @@
+"""HC-EXPORT-01/02 (Work receipt 05/12/2026, issue #208), FICTITIOUS data only.
+
+01: a recorded content review in this NO_GO build must never read as a real clinical authorization.
+02: free text supplied in the note must never be labelled as an official/external report, and a pending study
+    («TC pendiente») must stay pending, not become a performed or reported test.
+"""
+from io import BytesIO
+from pathlib import Path
+import re
+import sys
+import unittest
+import zipfile
+
+from pypdf import PdfReader
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from clinical_note_api import export_note_bytes  # noqa: E402
+from clinical_note_support import new_note  # noqa: E402
+
+CASE = ('Hb 12 g/dL', 'ECG sin cambios', 'Rx tórax sin infiltrado', 'TC pendiente', 'POCUS sin derrame')
+KINDS = ('clinical_note_text',) * 5
+
+
+def note_with(reports, reviewed=True, language='es-ES'):
+    note = new_note(age_years=53)
+    note['language'] = language
+    note['privacy'].update(direct_identifiers_removed=True, free_text_screened=True,
+                           source_metadata_checked=True, burned_in_identifiers_checked=True)
+    note['clinician_validation'].update(reviewed=reviewed, reviewer_role='treating_clinician',
+                                        reviewed_at='2026-12-05T19:30:03.123Z' if reviewed else None)
+    for provenance, text, reference in reports:
+        note['complementary_tests'].setdefault('imaging', []).append({
+            'kind': 'clinical_note_text', 'time_label': None, 'provenance': provenance, 'source_reference': reference,
+            'official_report': text, 'ai_interpretation': None, 'findings': None, 'impression': None, 'limitations': [],
+            'privacy_checked': True, 'burned_in_identifiers_checked': True, 'routed_modules': []})
+    return note
+
+
+def docx_text(data):
+    with zipfile.ZipFile(BytesIO(data)) as archive:
+        xml = archive.read('word/document.xml').decode('utf-8')
+    paragraphs = re.findall(r'<w:p[ >].*?</w:p>', xml, flags=re.S)
+    return '\n'.join(''.join(re.findall(r'<w:t[^>]*>([^<]*)</w:t>', p)) for p in paragraphs)
+
+
+def pdf_text(data):
+    return '\n'.join(page.extract_text() or '' for page in PdfReader(BytesIO(data)).pages)
+
+
+def both(note, document='full'):
+    return {'docx': docx_text(export_note_bytes(note, 'docx', document)), 'pdf': pdf_text(export_note_bytes(note, 'pdf', document))}
+
+
+def squash(text):
+    return re.sub(r'\s+', ' ', text)
+
+
+class ExportStatusTests(unittest.TestCase):
+    """HC-EXPORT-01."""
+
+    def test_reviewed_synthetic_note_is_marked_simulation_without_authorization(self):
+        for fmt, text in both(note_with([('clinician_entry', 'Hb 12 g/dL', 'texto-libre:tests')])).items():
+            flat = squash(text)
+            with self.subTest(fmt=fmt):
+                self.assertNotIn('Revisión clínica: sí', flat)
+                self.assertIn('NO_GO_CLINICAL_RELEASE', flat)
+                self.assertIn('CLINICALLY_PENDING', flat)
+                self.assertIn('simulación', flat)
+                self.assertIn('Revisión de contenido registrada en simulación: sí', flat)
+                self.assertIn('Autorización médica asistencial: no existe', flat)
+                self.assertIn('2026-12-05T19:30:03.123Z', flat)  # traceability kept
+                self.assertIn('médico responsable', flat)  # declared role kept, labelled as declared
+                self.assertIn('Rol declarado (no verificado)', flat)
+                self.assertLess(flat.index('NO_GO_CLINICAL_RELEASE'), flat.index('Contexto clínico'))  # visible at the top
+
+    def test_unreviewed_note_stays_blocked(self):
+        # The existing gate is kept: no document without a recorded content review.
+        note = note_with([('clinician_entry', 'Hb 12 g/dL', 'texto-libre:tests')], reviewed=False)
+        for fmt in ('docx', 'pdf'):
+            with self.subTest(fmt=fmt), self.assertRaisesRegex(ValueError, 'Clinician review is required'):
+                export_note_bytes(note, fmt)
+
+    def test_every_document_and_language_carries_the_banner(self):
+        note = note_with([('clinician_entry', 'Hb 12 g/dL', 'texto-libre:tests')])
+        note['discharge'] = {'report': 'Informe sintético.', 'instructions': 'Volver si empeora.', 'treatment': '',
+                             'follow_up': '', 'warning_signs': ''}
+        for document in ('full', 'professional', 'patient'):
+            for fmt, text in both(note, document).items():
+                with self.subTest(document=document, fmt=fmt):
+                    self.assertIn('NO_GO_CLINICAL_RELEASE', text)
+        report = pdf_text(export_note_bytes(note, 'pdf', 'professional-report'))
+        self.assertIn('NO_GO_CLINICAL_RELEASE', report)
+        self.assertNotIn('Revisión clínica: sí', squash(report))
+        for language, needle in (('pt-PT', 'Autorização médica assistencial: não existe'),
+                                 ('en', 'Real clinical authorization: none'), ('zh', 'NO_GO_CLINICAL_RELEASE')):
+            text = squash(docx_text(export_note_bytes(note_with([('clinician_entry', 'Hb 12 g/dL', None)], language=language), 'docx')))
+            with self.subTest(language=language):
+                self.assertIn(needle, text)
+                self.assertNotIn('Revisão clínica: sim', text)
+                self.assertNotIn('Clinical review: yes', text)
+
+
+class ExportProvenanceTests(unittest.TestCase):
+    """HC-EXPORT-02."""
+
+    def test_pasted_free_text_is_supplied_text_not_official_report(self):
+        reports = [('clinician_entry', text, f'texto-libre:tests:{index}') for index, text in enumerate(CASE)]
+        for fmt, text in both(note_with(reports)).items():
+            flat = squash(text)
+            with self.subTest(fmt=fmt):
+                self.assertNotIn('Informe oficial', flat)
+                self.assertEqual(flat.count('Texto aportado en la nota (no es un informe oficial)'), 5)
+                for literal in CASE:
+                    self.assertIn(literal, flat)  # literal kept
+
+    def test_unverified_external_record_is_not_official(self):
+        for fmt, text in both(note_with([('external_record', 'Rx tórax sin infiltrado', 'integration:paste:radiology:1')])).items():
+            flat = squash(text)
+            with self.subTest(fmt=fmt):
+                self.assertNotIn('Informe oficial', flat)
+                self.assertIn('Documento externo aportado (procedencia oficial no verificada)', flat)
+                self.assertIn('integration:paste:radiology:1', flat)  # locator kept
+
+    def test_verified_official_report_keeps_official_label(self):
+        for fmt, text in both(note_with([('official_report', 'Rx tórax sin infiltrado', 'sha256:ab')])).items():
+            with self.subTest(fmt=fmt):
+                self.assertIn('Informe oficial / datos extraídos: Rx tórax sin infiltrado', squash(text))
+
+    def test_pending_ct_stays_pending(self):
+        reports = [('clinician_entry', 'TC pendiente', 'texto-libre:tests'), ('clinician_entry', 'Rx tórax sin infiltrado', 'texto-libre:tests')]
+        for fmt, text in both(note_with(reports)).items():
+            flat = squash(text)
+            with self.subTest(fmt=fmt):
+                self.assertIn('TC pendiente', flat)
+                self.assertEqual(flat.count('Estado: pendiente; no consta realización ni resultado'), 1)
+
+
+if __name__ == '__main__':
+    unittest.main()
