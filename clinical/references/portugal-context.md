@@ -23,3 +23,9 @@ Unresolved Portuguese or institutional operational checks limit only the depende
 
 ## Access record
 2026-09-27: supplied DGS norms portal returned HTTP 403 through web retrieval. Alternate DGS index and INFARMED search were located; no individual Portuguese clinical norm was verified in this integration. This file defines a localization workflow, not completed national conformity.
+
+## SPMUE 2026 — TCE ligeiro do adulto (fonte portuguesa)
+
+- [Síntese e limites do consenso SPMUE 2026](portugal-mild-tbi-spmue-2026.md) · [fonte primária em *Acta Médica Portuguesa*](https://doi.org/10.20344/amp.24437).
+- Referência de **Portugal**; GCS 14–15 em adultos. Inclui ramo opcional GFAP/UCH-L1 e diferenças de NICE/SNC 2026. **Não** ativar exclusão de TC, alta, biomarcadores ou repetição automática antes da revisão clínica, de verificar ensaio/cut-offs e de conciliar critérios de idade.
+- Documento de procedência e preparação, não validação clínica nem certificação de disponibilidade local. `CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE`.
