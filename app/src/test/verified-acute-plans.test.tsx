@@ -1,12 +1,16 @@
 import { fireEvent,render,screen,within } from '@testing-library/react';
 import { describe,it,expect } from 'vitest';
 import AdultTreatmentPlans from '../pages/AdultTreatmentPlans';
+import { clinicalText } from '../treatment-plans/CompleteAcutePlan';
 import { acuteEvidence,emptyAcuteContext,verifiedAcutePlan,type AcuteContext } from '../treatment-plans/verifiedAcutePlan';
 
 const patient=(patch:Partial<AcuteContext>={}):AcuteContext=>({...emptyAcuteContext,caseText:'CASO SINTÉTICO',weight:'70',crcl:'80',sbp:'120',spo2:'96',allergy:'none',scope:'standard',phenotype:'sepsis',focus:'urine',resistance:'low',mrsa:'no',respiratoryRisk:'no',preparationVerified:true,contextReviewed:true,betaMode:'smpc',betaReason:'CASO SINTÉTICO: restricción de acceso para perfusión prolongada',...patch});
 const sepsis=(patch:Partial<AcuteContext>={})=>verifiedAcutePlan('sepsis-shock',patient(patch));
 const eap=(patch:Partial<AcuteContext>={})=>verifiedAcutePlan('edema-agudo-pulmon',patient({phenotype:'congestion',priorLoop:'no',furoDose:'20',...patch}));
 describe('source-bound complete initial acute proposals',()=>{
+ it('formats readable clinical quantities without changing decimal values or established abbreviations',()=>{
+   expect(clinicalText('Inicio20–25 microgramos/min cada15–30 min; ClCr20; PDE5; SpO₂; 2,5mg')).toBe('Inicio 20–25 microgramos/min cada 15–30 min; ClCr 20; PDE5; SpO₂; 2,5 mg');
+ });
  it('keeps loading and extended maintenance profiles together and blocks unsupported renal extrapolation',()=>{
    const p=sepsis({focus:'abdomen',betaMode:'extended'});expect(p.missing).toEqual([]);
    expect(p.lines[0]?.administration).toContain('inmediatamente después');expect(p.lines[0]?.timing).toContain('cada8 h');
