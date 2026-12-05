@@ -12,7 +12,9 @@ const aliases:Record<string,string[]> = {
 
 export function candidates(fields:Field[], lines:string[]) {
   const found:Record<string,Candidate[]> = {};
+  const ageKeys = new Set(fields.map(field => field.age_field).filter(Boolean));
   for (const field of fields) {
+    let hasUnknownChoice = false;
     for (const source of lines) {
       const line = fold(source);
       const name = [field.label,...(aliases[field.key] ?? [])].map(fold).find(label =>
@@ -22,7 +24,10 @@ export function candidates(fields:Field[], lines:string[]) {
       let value:string;
       if (field.type === 'choice') {
         const option = field.options?.find(o => fold(o.label) === raw);
-        if (!option) continue;
+        if (!option) {
+          hasUnknownChoice = true;
+          continue;
+        }
         value = JSON.stringify(option.value);
       } else {
         const match = /^-?\d+(?:[.,]\d+)?/.exec(raw);
@@ -37,9 +42,10 @@ export function candidates(fields:Field[], lines:string[]) {
       }
       (found[field.key] ??= []).push({value,source});
     }
+    // Every response in an age-aware form needs review when a literal for that response is unknown.
+    if (ageKeys.size > 0 && hasUnknownChoice) delete found[field.key];
   }
   // Never transfer a parsed age automatically when another age literal in the same block is unresolved.
-  const ageKeys = new Set(fields.map(field => field.age_field).filter(Boolean));
   for (const ageField of fields) {
     if (!ageKeys.has(ageField.key) || !found[ageField.key]) continue;
     const labels = [ageField.label,...(aliases[ageField.key] ?? [])].map(fold);
@@ -63,13 +69,6 @@ export function candidates(fields:Field[], lines:string[]) {
     const values = ages?.length === 1 && ageLines.length === 1 ? { [field.age_field]: ages[0]!.value } : {};
     const options = eligibleOptions(field, values);
     const matches = found[field.key]!;
-    const fieldLines = lines.filter(source => {
-      const line = fold(source);
-      return [field.label,...(aliases[field.key] ?? [])].map(fold).some(label =>
-        line.startsWith(label) && /^[\s:=]/.test(line.slice(label.length)));
-    });
-    // An unrecognized literal for this field is also unresolved source evidence.
-    if (fieldLines.length !== matches.length) { delete found[field.key]; continue; }
     const compatible = matches.filter(candidate => {
       const line = fold(candidate.source);
       const name = [field.label,...(aliases[field.key] ?? [])].map(fold).find(label =>

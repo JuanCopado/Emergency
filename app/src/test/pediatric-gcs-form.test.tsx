@@ -91,6 +91,19 @@ describe('Pediatric GCS source fidelity across age bands', () => {
     const before = { age_years: '3', motor: json('nt') };
     expect(dropIncompatible(fields, { ...before, age_years: '5' }, before).motor).toBe(before.motor);
   });
+  it.each([
+    ['eye', 'Apertura ocular: 4 · Espontánea', 'Apertura ocular: No abre los ojos'],
+    ['verbal', 'Respuesta verbal: 5 · Orientado y conversa', 'Respuesta verbal: No habla'],
+  ])('requires manual resolution of an unrecognized %s literal beside a recognized one', (key, known, unknown) => {
+    const f = fields as Field[];
+    const age = 'Edad (años): 5';
+    const source = [age, known, unknown];
+    expect(candidates(f, source)[key]).toBeUndefined();
+    expect(source).toEqual([age, known, unknown]);
+    expect(candidates(f, [age, unknown, known])[key]).toBeUndefined();
+    expect(candidates(f, [age, known, 'Otra observación: en revisión'])[key]).toHaveLength(1);
+  });
+
   it('does not silently select the only parseable age when another age literal is unresolved', () => {
     const f = fields as Field[];
     for (const other of ['18', 'no consta', '3,999']) {

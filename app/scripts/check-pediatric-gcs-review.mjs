@@ -91,6 +91,17 @@ try {
   await submit({ age_years: 5, eye: 'spontaneous', verbal: 'none', motor: 'nt' }, null, 'not_testable_component_present');
   assert.equal(await original.textContent(), conflictingAge);
   console.log('PASS pediatric-gcs review: unresolved source age, manual choice, canonical NT/null total');
+  const ocularConflict = ['Edad (años): 5', eye, 'Apertura ocular: No abre los ojos',
+    'Respuesta verbal: 5 · Orientado y conversa', older].join('\n');
+  await page.locator('textarea').fill(ocularConflict);
+  assert.equal(await field('eye').inputValue(), '');
+  assert.equal(await field('motor').inputValue(), motorId);
+  await blocked('Apertura ocular');
+  await field('eye').selectOption(JSON.stringify('none'));
+  await submit({ age_years: 5, eye: 'none', verbal: 'oriented', motor: 'obeys_or_normal_spontaneous' }, 12, 'complete');
+  assert.equal(await original.textContent(), ocularConflict);
+  console.log('PASS pediatric-gcs review: conflicting eye literals, blocked calculation, explicit manual resolution');
+
   for (const conflict of [younger, 'Respuesta motora: No obedece órdenes verbales']) {
     const source = ['Edad (años): 5', eye, 'Respuesta verbal: 5 · Orientado y conversa', conflict, older].join('\n');
     await page.locator('textarea').fill(source);
