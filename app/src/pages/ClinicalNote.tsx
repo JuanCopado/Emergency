@@ -25,6 +25,7 @@ import FinalTextExportNotice from '../clinical-note/FinalTextExportNotice';
 import FinalPlanTransferPanel from '../clinical-note/FinalPlanTransferPanel';
 import { appendProposalCollections, createPlanTransfer, FINAL_EVOLUTION_SOURCE, getFinalPlanText, PROPOSAL_EVOLUTION_SOURCE, planTransferMatches, readFinalDocumentFields, rewriteFinalDocumentFields, snapshotFinalCollections, undoFinalDocumentFields, undoPlanTransfer, type PlanTransferState } from '../clinical-note/finalDocument';
 import IntegrationPanel from '../clinical-note/IntegrationPanel';
+import ClinicalHistoryWorkspace from '../clinical-note/history/ClinicalHistoryWorkspace';
 import { TEXT_WORKSPACE_COPY, useTextWorkspaceCopy } from '../clinical-note/textWorkspaceCopy';
 import { NOTE_FIELDS, planApplication, planFinalUndo, snapshotWorkspaceFields, type FinalNoteField, type FinalNoteValues, type NoteField, type WorkspaceSection } from '../clinical-note/textStructuring';
 import { useTherapyCopy } from '../clinical-note/therapyCopy';
@@ -930,7 +931,7 @@ function ClinicalNoteEditor(){
  }
 
  const content=<>
-   {tab==='text'&&<div className="space-y-4"><FreeTextWorkspace current={noteFields} finalCurrent={finalCurrent} onApply={applyWorkspace} onApplyProposal={applyProposalWorkspace} onApplyFinal={applyFinalWorkspace} onUndoWorkspace={undoWorkspace} structuredPlanActive={Boolean(therapeuticPlan)} structuredPlanTransferState={structuredPlanTransferState} onReviewStructuredPlan={reviewStructuredPlan} onGoExport={()=>setTab('export')} hasIdentifier={hasLocalIdentifierLabel}/><IntegrationPanel current={noteFields} structuredPlanActive={Boolean(therapeuticPlan)} onApply={applyWorkspace} onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/></div>}
+   {tab==='text'&&<div className="space-y-4"><ClinicalHistoryWorkspace onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/><FreeTextWorkspace current={noteFields} finalCurrent={finalCurrent} onApply={applyWorkspace} onApplyProposal={applyProposalWorkspace} onApplyFinal={applyFinalWorkspace} onUndoWorkspace={undoWorkspace} structuredPlanActive={Boolean(therapeuticPlan)} structuredPlanTransferState={structuredPlanTransferState} onReviewStructuredPlan={reviewStructuredPlan} onGoExport={()=>setTab('export')} hasIdentifier={hasLocalIdentifierLabel}/><IntegrationPanel current={noteFields} structuredPlanActive={Boolean(therapeuticPlan)} onApply={applyWorkspace} onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/></div>}
    {tab==='history'&&<section className={card}><h2 className="text-lg font-bold">{ui("História clínica")}</h2><div className="mt-4 grid gap-4">
     <label><span className="label">{ui("Motivo de consulta")}</span><textarea className="input min-h-20" value={chief} onChange={e=>{setChief(e.target.value);touch()}}/></label>
     <label><span className="label">{ui("História da doença atual")}</span><textarea className="input min-h-32" value={hpi} onChange={e=>{setHpi(e.target.value);touch()}}/></label>
