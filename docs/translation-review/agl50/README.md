@@ -38,7 +38,7 @@ La salida no contiene marcas de tiempo. Con las mismas entradas y el mismo commi
 ## Qué comprueba
 
 1. Tamaño/SHA-256 de los ZIP oficiales cuando conservan su nombre, y tamaño/SHA de cada entrada de los manifiestos. El manifiesto de retorno admite el sufijo `(N bytes)`.
-2. Correspondencia de encargo/base, módulos, idiomas, tareas y números de bloque entre `PARES.json`, las plantillas y el retorno. Las claves duplicadas o ajenas se señalan y no se contabilizan dos veces.
+2. Correspondencia de encargo/base, módulos, idiomas, tareas y números de bloque entre `PARES.json`, las plantillas y el retorno. Las claves duplicadas o ajenas se señalan y no se contabilizan dos veces. También se contrastan las cifras resumen declaradas en el dictamen con las tablas.
 3. Conservación de señales, advertencias, totales y huellas de módulo. Una entrega parcial mantiene todos los bloques de partida y declara cobertura real, sin convertir ausencias en conformidad.
 4. Fragmentos de Antigravity: distingue coincidencia literal, abreviatura con puntos suspensivos y fragmento no literal que requiere revisión. Los fragmentos no se usan para reescribir el original.
 5. Notas entre fuentes: recupera de las fichas su texto inglés, traducción y URL, y comprueba la nota contra `PARES.json`.

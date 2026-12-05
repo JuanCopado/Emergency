@@ -294,6 +294,45 @@ def parse_ficha_warnings(html_text: str) -> dict[int, dict]:
     return warnings
 
 
+def verify_dictamen_counts(text: str, summary: dict) -> dict:
+    """Contrasta las cifras declaradas en el dictamen con las tablas devueltas."""
+    if not text.strip():
+        return {"present": False, "observed": {}, "matches": {}, "all_match": None}
+    patterns = {
+        "modules": r"Módulos cotejados:\*\*\s*\*\*(\d+)\s*/\s*\d+",
+        "blocks": r"Bloques cotejados:\*\*\s*\*\*(\d+)\s*/\s*\d+",
+        "conforme": r"`CONFORME`:\*\*\s*(\d+)",
+        "corregir": r"`CORREGIR`:\*\*\s*(\d+)",
+        "cambia la conducta": r"`cambia la conducta`:\s*\*\*(\d+)\*\*",
+        "dificulta la comprensión": r"`dificulta la comprensión`:\s*\*\*(\d+)\*\*",
+        "estilo": r"`estilo`:\s*\*\*(\d+)\*\*",
+        "duda": r"`DUDA`:\*\*\s*(\d+)",
+    }
+    observed = {}
+    for key, pattern in patterns.items():
+        match = re.search(pattern, text, re.I)
+        observed[key] = int(match.group(1)) if match else None
+    expected = {
+        "modules": summary["modules"],
+        "blocks": summary["blocks"],
+        "conforme": summary["conforme"],
+        "corregir": summary["corregir"],
+        "cambia la conducta": summary["impacts"]["cambia la conducta"],
+        "dificulta la comprensión": summary["impacts"]["dificulta la comprensión"],
+        "estilo": summary["impacts"]["estilo"],
+        "duda": summary["duda"],
+    }
+    matches = {key: observed[key] is not None and observed[key] == value for key, value in expected.items()}
+    return {
+        "present": True,
+        "observed": observed,
+        "expected": expected,
+        "matches": matches,
+        "all_match": all(matches.values()),
+        "parsed_all": all(value is not None for value in observed.values()),
+    }
+
+
 def digits(text: str) -> list[str]:
     return re.findall(r"\d+", text)
 
@@ -362,7 +401,14 @@ def _clause_for_token(spans: list[tuple[int, int]], start: int, end: int) -> int
 
 
 def literal_clause_evidence(source: str, target: str, kind: str) -> list[dict]:
-    """Localiza las cláusulas de origen/destino afectadas por cifras o signos."""
+    """Localiza el contexto de origen y destino de las cifras/signos distintos.
+
+    Los opcodes de una reordenación pueden estar muy separados. Se agrupan todas
+    las posiciones no iguales y, cuando una lengua no tiene equivalente literal
+    (p. ej. «ten-minute» frente a «10-Minuten»), la cláusula ausente se aproxima
+    por la posición relativa del cambio en el otro texto. Nunca se presenta esa
+    aproximación como una alineación lingüística demostrada.
+    """
     if kind == "cifras":
         source_tokens = _digit_tokens_with_spans(source)
         target_tokens = _digit_tokens_with_spans(target)
@@ -378,54 +424,53 @@ def literal_clause_evidence(source: str, target: str, kind: str) -> list[dict]:
         b=[token[0] for token in target_tokens],
         autojunk=False,
     )
-    evidence = []
-    seen = set()
+    operations = []
+    source_changed = []
+    target_changed = []
     for operation, i1, i2, j1, j2 in matcher.get_opcodes():
         if operation == "equal":
             continue
-        source_changed = source_tokens[i1:i2]
-        target_changed = target_tokens[j1:j2]
-        source_indexes = list(dict.fromkeys(
-            index for index in (
-                _clause_for_token(source_clauses, token[1], token[2]) for token in source_changed
-            ) if index is not None
-        ))
-        target_indexes = list(dict.fromkeys(
-            index for index in (
-                _clause_for_token(target_clauses, token[1], token[2]) for token in target_changed
-            ) if index is not None
-        ))
-        alignment = "literal"
-        if not source_indexes and target_indexes and source_clauses:
-            relative = i1 / max(1, len(source_tokens))
-            source_indexes = [min(len(source_clauses) - 1, int(relative * len(source_clauses)))]
-            alignment = "cláusula de origen aproximada"
-        if not target_indexes and source_indexes and target_clauses:
-            relative = j1 / max(1, len(target_tokens))
-            target_indexes = [min(len(target_clauses) - 1, int(relative * len(target_clauses)))]
-            alignment = "cláusula de destino aproximada"
-        source_text = "\n".join(source[source_clauses[index][0]:source_clauses[index][1]] for index in source_indexes)
-        target_text = "\n".join(target[target_clauses[index][0]:target_clauses[index][1]] for index in target_indexes)
-        if not source_text:
-            source_text = source
-            alignment = "sin cláusula de origen localizada; se muestra el bloque completo"
-        if not target_text:
-            target_text = target
-            alignment = "sin cláusula de destino localizada; se muestra el bloque completo"
-        item = {
-            "kind": kind,
-            "operation": operation,
-            "source_values": [token[0] for token in source_changed],
-            "target_values": [token[0] for token in target_changed],
-            "source_clause": source_text,
-            "target_clause": target_text,
-            "alignment": alignment,
-        }
-        marker = json.dumps(item, ensure_ascii=False, sort_keys=True)
-        if marker not in seen:
-            seen.add(marker)
-            evidence.append(item)
-    return evidence
+        operations.append(operation)
+        source_changed.extend(source_tokens[i1:i2])
+        target_changed.extend(target_tokens[j1:j2])
+    source_indexes = list(dict.fromkeys(
+        index for index in (
+            _clause_for_token(source_clauses, token[1], token[2]) for token in source_changed
+        ) if index is not None
+    ))
+    target_indexes = list(dict.fromkeys(
+        index for index in (
+            _clause_for_token(target_clauses, token[1], token[2]) for token in target_changed
+        ) if index is not None
+    ))
+    alignment = "literal"
+    if not source_indexes and source_clauses and target_changed:
+        first, last = target_changed[0][1], target_changed[-1][2]
+        ratio = ((first + last) / 2) / max(1, len(target))
+        source_indexes = [min(len(source_clauses) - 1, int(ratio * len(source_clauses)))]
+        alignment = "cláusula de origen aproximada por posición relativa del cambio"
+    if not target_indexes and target_clauses and source_changed:
+        first, last = source_changed[0][1], source_changed[-1][2]
+        ratio = ((first + last) / 2) / max(1, len(source))
+        target_indexes = [min(len(target_clauses) - 1, int(ratio * len(target_clauses)))]
+        alignment = "cláusula de destino aproximada por posición relativa del cambio"
+    source_text = "\n".join(source[source_clauses[index][0]:source_clauses[index][1]] for index in source_indexes)
+    target_text = "\n".join(target[target_clauses[index][0]:target_clauses[index][1]] for index in target_indexes)
+    if not source_text:
+        source_text = source
+        alignment = "sin cláusula de origen localizada; se muestra el bloque completo"
+    if not target_text:
+        target_text = target
+        alignment = "sin cláusula de destino localizada; se muestra el bloque completo"
+    return [{
+        "kind": kind,
+        "operation": "+".join(dict.fromkeys(operations)),
+        "source_values": [token[0] for token in source_changed],
+        "target_values": [token[0] for token in target_changed],
+        "source_clause": source_text,
+        "target_clause": target_text,
+        "alignment": alignment,
+    }]
 
 
 def literal_controls(source: str, target: str) -> dict:
@@ -1188,6 +1233,13 @@ def reconcile(
             "warnings_qa": sum(1 for issue in issues if issue["level"] == "aviso"),
             "human_review_records": sum(1 for record in records if record["human_review_reasons"]),
         }
+        dictamen_checks = verify_dictamen_counts(dictamen, summary)
+        if dictamen_checks["present"] and dictamen_checks["parsed_all"] and not dictamen_checks["all_match"]:
+            _add_issue(issues, "error", "dictamen_cifras", "Las cifras del dictamen no coinciden con las dos tablas devueltas")
+            summary["errors"] += 1
+        elif dictamen_checks["present"] and not dictamen_checks["parsed_all"]:
+            _add_issue(issues, "aviso", "dictamen_cifras_incompleto", "No se pudieron leer todas las cifras declaradas en el dictamen")
+            summary["warnings_qa"] += 1
         metadata = {
             "schema": SCHEMA,
             "assignment": assignment,
@@ -1207,6 +1259,7 @@ def reconcile(
                 "failed_checks": [check for check in return_manifest["checks"] if not check["ok"]],
             },
             "dictamen_present": bool(dictamen),
+            "dictamen_checks": dictamen_checks,
             "duplicates_index": repeat_meta,
             "catalog": catalog_info,
             "source_table_rows": len(source_block_rows),

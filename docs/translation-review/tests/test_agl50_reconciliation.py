@@ -215,6 +215,8 @@ class RealBatchTests(unittest.TestCase):
         self.assertTrue(self.data["metadata"]["return_manifest"]["ok"])
         self.assertTrue(self.data["metadata"]["source_package"]["declared_hash_matches"])
         self.assertTrue(self.data["metadata"]["return_package"]["declared_hash_matches"])
+        self.assertTrue(self.data["metadata"]["dictamen_checks"]["all_match"])
+        self.assertTrue(self.data["metadata"]["dictamen_checks"]["parsed_all"])
         self.assertTrue(self.result["checks"]["all_match"])
         self.assertEqual(len(self.data["records"]), 681)
         self.assertEqual(len({record["key"] for record in self.data["records"]}), 681)
