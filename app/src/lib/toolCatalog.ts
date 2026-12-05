@@ -29,9 +29,10 @@ export const TOOLS: readonly Tool[] = [
   { to: '/blood-gas', icon: 'flask', group: 'care', aliases: 'gasometria gasometry blood gas ph pco2 po2 bicarbonato' },
   { to: '/corticosteroids', icon: 'pill', group: 'care', aliases: 'corticoides corticosteroides esteroides prednisona dexametasona hidrocortisona' },
   { to: '/insulin-uci', icon: 'drip', group: 'care', aliases: 'insulina uci glucemia hiperglucemia insulin' },
-  // Local evaluation only: the plan viewer exists only in development builds and is Spanish-only simulation content.
-  ...(import.meta.env?.DEV ? [{ to: '/treatment-plans', icon: 'note', group: 'care', label: 'Planes del adulto · simulación',
-    aliases: 'plan planes tratamiento tratamientos patologia adulto simulacion treatment plans' } satisfies Tool] : []),
+  // The plan viewer exists only in local development builds (Spanish-only simulation content); production keeps the
+  // simulation-only notice, which the route contract requires to be reachable from navigation.
+  { to: '/treatment-plans', icon: 'note', group: 'care', label: 'Planes del adulto · simulación',
+    aliases: 'plan planes tratamiento tratamientos patologia adulto simulacion treatment plans' },
   { to: '/settings', icon: 'settings', group: 'app', aliases: 'ajustes configuracion idioma tema settings preferencias', labelKey: 'nav.settings' },
   { to: '/about', icon: 'info', group: 'app', aliases: 'acerca aviso legal about legal', labelKey: 'nav.about' },
 ];
