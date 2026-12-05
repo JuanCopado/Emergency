@@ -1,5 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from itertools import repeat
 import urllib.request,json,time
 base=Path.home()/'E191fuentes'
 base.mkdir(exist_ok=True)
@@ -19,5 +20,5 @@ def get(t,i):
 for t in ['medicamentos','presentaciones']:
  d=get(t,1)
  with ThreadPoolExecutor(4) as pool:
-  rows=[x for page in pool.map(lambda i:get(t,i),range(1,2+(d['totalFilas']-1)//d['tamanioPagina'])) for x in page['resultados']]
+  rows=[x for page in pool.map(get,repeat(t),range(1,2+(d['totalFilas']-1)//d['tamanioPagina'])) for x in page['resultados']]
  print(t,len(rows),d['totalFilas'],flush=True)

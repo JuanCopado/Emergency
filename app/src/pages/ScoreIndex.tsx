@@ -1,4 +1,4 @@
-import {official} from './ScoreReview';
+import {official} from './scoreReviewRules';
 import {useState} from 'react';
 import entries from './scoreIndex.json';
 
