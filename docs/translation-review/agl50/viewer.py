@@ -12,7 +12,7 @@ TEMPLATE = r"""<!doctype html>
 <title>Comparador AG-L50 · Emergency</title>
 <style>
 :root{--ink:#18232d;--muted:#586875;--paper:#f4f7f9;--card:#fff;--line:#d7e0e6;--blue:#155a82;--red:#9b2c2c;--amber:#845b00;--green:#226346;--violet:#64458a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e09b24;outline-offset:2px}header.top{background:#173d55;color:#fff;padding:18px 24px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0003}header.top h1{font-size:20px;margin:0 0 4px}header.top p{margin:0;color:#e2eef5}nav{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}nav a{color:#fff;font-weight:650}main{max-width:1540px;margin:auto;padding:20px}.notice{border-inline-start:6px solid var(--amber);background:#fff6db;padding:12px 16px;margin:12px 0}.notice.error{border-color:var(--red);background:#fff0f0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:14px 0}.metric{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px}.metric b{display:block;font-size:25px}.metric span{color:var(--muted)}.panel{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:14px;margin:12px 0}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;align-items:end}.filters label{font-weight:700;display:flex;flex-direction:column;gap:4px}.filters input,.filters select,.filters button{font:inherit;padding:8px;border:1px solid #9cabb6;border-radius:5px;background:#fff;color:inherit;min-height:40px}.filters button{cursor:pointer;background:#e7eff4;font-weight:700}.search{grid-column:span 2}.counts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.badge{display:inline-block;border-radius:999px;padding:2px 8px;margin:2px 3px 2px 0;background:#e8edf1;font-size:12px;font-weight:750}.badge.risk{background:#ffe4cc;color:#763200}.badge.bad{background:#ffd9d9;color:#7d1717}.badge.warn{background:#fff0bd;color:#6a4800}.badge.ok{background:#dcf2e6;color:#174d35}.badge.repeat{background:#eadffd;color:#4e2c74}.badge.version{background:#ffe1e8;color:#821c3b}.record{border:1px solid var(--line);border-inline-start:6px solid #6b8798;border-radius:9px;background:var(--card);padding:14px;margin:14px 0;scroll-margin-top:120px}.record.human{border-inline-start-color:#b06a00}.record h3{margin:0;font-size:17px}.record .meta{color:var(--muted);font-size:13px;overflow-wrap:anywhere}.triad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.text-field{min-width:0;border:1px solid var(--line);border-radius:7px;padding:9px;background:#fbfcfd}.text-field h4{margin:0 0 6px;color:#334d5e;font-size:13px;text-transform:uppercase;letter-spacing:.025em}.prose{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;min-height:2.5em;unicode-bidi:plaintext;text-align:start}.prose[dir=rtl]{text-align:right;font-size:16px}.prose.pipes{font-variant-numeric:tabular-nums;background:repeating-linear-gradient(0deg,transparent,transparent 27px,#edf2f5 28px);border-radius:4px}.proposal{border-color:#8eb8a4;background:#f3fbf6}.empty{color:var(--muted);font-style:italic}details{margin:9px 0}summary{cursor:pointer;font-weight:750}details.checks{border-top:1px dashed var(--line);padding-top:7px}.clause-pair{border:1px solid #e1c58f;background:#fffaf0;border-radius:7px;padding:9px;margin:8px 0}.clause-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fragment{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6f7;padding:7px;border-radius:4px}.positions{max-height:260px;overflow:auto;padding-inline-start:25px}.pagination{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}.pagination button{font:inherit;padding:7px 12px}.titles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px}.title-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}.title-card h3{font-size:15px;margin:0 0 6px}.issue{border-bottom:1px solid var(--line);padding:8px 0}.issue button{font:inherit;cursor:pointer}.small{font-size:13px;color:var(--muted)}.footer{padding:24px 0;color:var(--muted)}code{overflow-wrap:anywhere}@media(max-width:900px){.triad{grid-template-columns:1fr}.clause-grid{grid-template-columns:1fr}header.top{position:static}.search{grid-column:auto}main{padding:12px}.record{scroll-margin-top:10px}}@media print{header.top{position:static;background:#fff;color:#000}nav,.filters,.pagination{display:none}.record{break-inside:avoid}.triad{grid-template-columns:1fr}body{background:#fff}main{max-width:none}.prose{white-space:pre-wrap}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e09b24;outline-offset:2px}header.top{background:#173d55;color:#fff;padding:18px 24px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0003}header.top h1{font-size:20px;margin:0 0 4px}header.top p{margin:0;color:#e2eef5}nav{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}nav a{color:#fff;font-weight:650}main{max-width:1540px;margin:auto;padding:20px}.notice{border-inline-start:6px solid var(--amber);background:#fff6db;padding:12px 16px;margin:12px 0}.notice.error{border-color:var(--red);background:#fff0f0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:14px 0}.metric{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px}.metric b{display:block;font-size:25px}.metric span{color:var(--muted)}.metric.link{font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:none}.metric.link:hover{border-color:#5d7f95;box-shadow:0 1px 4px rgba(0,0,0,.12)}.metric.link span::after{content:' →'}.proposal-index{display:grid;gap:4px;max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:6px}.index-row{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:3px 0;border-bottom:1px solid var(--line)}.index-module{font:inherit;font-size:13px;font-weight:700;background:none;border:0;padding:0;cursor:pointer;text-align:left;color:inherit;text-decoration:underline;min-width:260px}.index-blocks{display:flex;flex-wrap:wrap;gap:3px}.index-block{display:inline-block;min-width:26px;text-align:center;border-radius:4px;padding:1px 4px;font-size:12px;font-weight:700;text-decoration:none;background:#e8edf1;color:#26323a}.index-block.bad{background:#ffd9d9;color:#7d1717}.index-block.warn{background:#fff0bd;color:#6a4800}.record:target,.record:focus{outline:3px solid #e09b24;outline-offset:2px}.panel{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:14px;margin:12px 0}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;align-items:end}.filters label{font-weight:700;display:flex;flex-direction:column;gap:4px}.filters input,.filters select,.filters button{font:inherit;padding:8px;border:1px solid #9cabb6;border-radius:5px;background:#fff;color:inherit;min-height:40px}.filters button{cursor:pointer;background:#e7eff4;font-weight:700}.search{grid-column:span 2}.counts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.badge{display:inline-block;border-radius:999px;padding:2px 8px;margin:2px 3px 2px 0;background:#e8edf1;font-size:12px;font-weight:750}.badge.risk{background:#ffe4cc;color:#763200}.badge.bad{background:#ffd9d9;color:#7d1717}.badge.warn{background:#fff0bd;color:#6a4800}.badge.ok{background:#dcf2e6;color:#174d35}.badge.repeat{background:#eadffd;color:#4e2c74}.badge.version{background:#ffe1e8;color:#821c3b}.record{border:1px solid var(--line);border-inline-start:6px solid #6b8798;border-radius:9px;background:var(--card);padding:14px;margin:14px 0;scroll-margin-top:120px}.record.human{border-inline-start-color:#b06a00}.record h3{margin:0;font-size:17px}.record .meta{color:var(--muted);font-size:13px;overflow-wrap:anywhere}.triad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.text-field{min-width:0;border:1px solid var(--line);border-radius:7px;padding:9px;background:#fbfcfd}.text-field h4{margin:0 0 6px;color:#334d5e;font-size:13px;text-transform:uppercase;letter-spacing:.025em}.prose{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;min-height:2.5em;unicode-bidi:plaintext;text-align:start}.prose[dir=rtl]{text-align:right;font-size:16px}.prose.pipes{font-variant-numeric:tabular-nums;background:repeating-linear-gradient(0deg,transparent,transparent 27px,#edf2f5 28px);border-radius:4px}.proposal{border-color:#8eb8a4;background:#f3fbf6}.empty{color:var(--muted);font-style:italic}details{margin:9px 0}summary{cursor:pointer;font-weight:750}details.checks{border-top:1px dashed var(--line);padding-top:7px}.clause-pair{border:1px solid #e1c58f;background:#fffaf0;border-radius:7px;padding:9px;margin:8px 0}.clause-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fragment{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6f7;padding:7px;border-radius:4px}.positions{max-height:260px;overflow:auto;padding-inline-start:25px}.pagination{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}.pagination button{font:inherit;padding:7px 12px}.titles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px}.title-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}.title-card h3{font-size:15px;margin:0 0 6px}.issue{border-bottom:1px solid var(--line);padding:8px 0}.issue button{font:inherit;cursor:pointer}.small{font-size:13px;color:var(--muted)}.footer{padding:24px 0;color:var(--muted)}code{overflow-wrap:anywhere}@media(max-width:900px){.triad{grid-template-columns:1fr}.clause-grid{grid-template-columns:1fr}header.top{position:static}.search{grid-column:auto}main{padding:12px}.record{scroll-margin-top:10px}}@media print{header.top{position:static;background:#fff;color:#000}nav,.filters,.pagination{display:none}.record{break-inside:avoid}.triad{grid-template-columns:1fr}body{background:#fff}main{max-width:none}.prose{white-space:pre-wrap}}
 </style>
 </head>
 <body>
@@ -27,6 +27,7 @@ TEMPLATE = r"""<!doctype html>
   <div class="notice"><strong>Herramienta documental, no validación clínica.</strong> La valoración de Antigravity se conserva separada de los controles de esta herramienta. Ninguna marca convierte una propuesta en aprobada ni autoriza su aplicación automática. No contiene datos de pacientes.</div>
   <div id="stats" class="cards"></div>
   <div id="literal-summary" class="panel"></div>
+  <div id="proposal-index" class="panel"></div>
   <div id="input-summary" class="panel small"></div>
 </section>
 <section id="bloques">
@@ -98,28 +99,70 @@ function valuesLine(values){
   return values && values.length ? values.join(' · ') : '∅';
 }
 function recordAnchor(record){ return 'registro-' + record.task_id + '-' + record.block; }
-function addMetric(parent,value,label,kind){
-  const card = node('div','metric ' + (kind || ''),null,parent);
+function addMetric(parent,value,label,kind,filter){
+  const card = node(filter ? 'button' : 'div','metric ' + (kind || '') + (filter ? ' link' : ''),null,parent);
   node('b','',value,card);
   node('span','',label,card);
+  if(filter){
+    card.type = 'button';
+    card.title = 'Abrir estos bloques en la lista';
+    card.addEventListener('click',() => applyFilters(filter));
+  }
+}
+const FILTER_IDS = ['module','language','impact','state','discrepancy'];
+function syncControls(){
+  byId('q').value = state.q;
+  for(const id of FILTER_IDS) byId(id).value = state[id];
+  byId('page-size').value = String(state.pageSize);
+}
+function applyFilters(filter){
+  Object.assign(state,{q:'',module:'all',language:'all',impact:'all',state:'all',discrepancy:'all',page:1},filter);
+  syncControls();
+  render();
+  byId('bloques').scrollIntoView();
+}
+function renderProposalIndex(){
+  const box = byId('proposal-index');
+  node('h3','','Abrir cualquier propuesta',box);
+  node('p','small','Cada número es un bloque CORREGIR de su módulo e idioma; abre ese registro en la lista. Rojo: cambia la conducta · ámbar: comprensión · gris: estilo · ◆ diferencia literal · ↻ original repetido.',box);
+  const list = node('div','proposal-index',null,box);
+  for(const module of modules){
+    const proposals = records.filter(r => r.task_id === module.task_id && r.state === 'CORREGIR');
+    const row = node('div','index-row',null,list);
+    const label = node('button','index-module',module.task_id + ' · ' + module.module + ' · ' + module.language_label + ' (' + proposals.length + ')',row);
+    label.type = 'button';
+    label.title = 'Ver todos los bloques de este módulo';
+    label.addEventListener('click',() => applyFilters({module:module.task_id}));
+    const blocks = node('span','index-blocks',null,row);
+    for(const record of proposals){
+      const link = node('a','index-block ' + (record.impact === 'cambia la conducta' ? 'bad' : record.impact === 'dificulta la comprensión' ? 'warn' : 'style'),String(record.block) + (record.literal_checks && record.literal_checks.any ? '◆' : '') + (record.repeat.count ? '↻' : ''),blocks);
+      link.href = '#' + recordAnchor(record);
+      link.title = record.task_id + ' · bloque ' + record.block + ' · ' + record.impact;
+      link.addEventListener('click',event => {
+        event.preventDefault();
+        history.pushState(null,'',link.getAttribute('href'));
+        goToRecord(record.task_id,record.block);
+      });
+    }
+  }
 }
 function renderSummary(){
   const s = DATA.summary;
   byId('header-assignment').textContent = DATA.metadata.assignment + ' · base ' + DATA.metadata.base_commit.slice(0,12);
   byId('base-commit').textContent = DATA.metadata.base_commit;
   const stats = byId('stats');
-  addMetric(stats,s.modules,'módulos');
-  addMetric(stats,s.blocks,'bloques');
-  addMetric(stats,s.conforme,'conformes');
-  addMetric(stats,s.propuestas,'propuestas CORREGIR');
-  addMetric(stats,s.impacts['cambia la conducta'],'cambian conducta','bad');
-  addMetric(stats,s.impacts['dificulta la comprensión'],'dificultan comprensión','warn');
-  addMetric(stats,s.impacts['estilo'],'estilo');
-  addMetric(stats,s.literal_differences.total,'diferencias literales','warn');
-  addMetric(stats,s.repeated_original_proposals,'originales repetidos');
-  addMetric(stats,s.warnings,'advertencias entre fuentes','warn');
-  addMetric(stats,s.duda,'dudas');
-  addMetric(stats,s.no_devueltos,'bloques no devueltos','bad');
+  addMetric(stats,s.modules,'módulos','',{});
+  addMetric(stats,s.blocks,'bloques','',{});
+  addMetric(stats,s.conforme,'conformes','',{state:'CONFORME'});
+  addMetric(stats,s.propuestas,'propuestas CORREGIR','',{state:'CORREGIR'});
+  addMetric(stats,s.impacts['cambia la conducta'],'cambian conducta','bad',{impact:'cambia la conducta'});
+  addMetric(stats,s.impacts['dificulta la comprensión'],'dificultan comprensión','warn',{impact:'dificulta la comprensión'});
+  addMetric(stats,s.impacts['estilo'],'estilo','',{impact:'estilo'});
+  addMetric(stats,s.literal_differences.total,'diferencias literales','warn',{discrepancy:'literal'});
+  addMetric(stats,s.repeated_original_proposals,'originales repetidos','',{state:'CORREGIR',discrepancy:'repeat'});
+  addMetric(stats,s.warnings,'advertencias entre fuentes','warn',{discrepancy:'warning'});
+  addMetric(stats,s.duda,'dudas','',{state:'DUDA'});
+  addMetric(stats,s.no_devueltos,'bloques no devueltos','bad',{discrepancy:'missing'});
   const literal = byId('literal-summary');
   node('h3','', 'Controles literales de las ' + s.propuestas + ' propuestas',literal);
   const p = node('p','','',literal);
@@ -361,12 +404,22 @@ function renderTitles(){
   }
 }
 function goToRecord(taskId,block){
-  Object.assign(state,{q:taskId,module:'all',language:'all',impact:'all',state:'all',discrepancy:'all',page:1});
-  byId('q').value = taskId;
-  for(const id of ['module','language','impact','state','discrepancy']) byId(id).value = 'all';
+  Object.assign(state,{q:'',module:taskId,language:'all',impact:'all',state:'all',discrepancy:'all',page:1});
+  const position = filteredRecords().findIndex(r => String(r.block) === String(block));
+  if(position >= 0) state.page = Math.floor(position / state.pageSize) + 1;
+  syncControls();
   render();
   const element = byId('registro-' + taskId + '-' + block);
-  if(element){ element.scrollIntoView(); element.setAttribute('tabindex','-1'); element.focus(); }
+  if(element){
+    const details = element.querySelector('details');
+    if(details) details.open = true;
+    element.scrollIntoView(); element.setAttribute('tabindex','-1'); element.focus();
+  }
+  return Boolean(element);
+}
+function openFromHash(){
+  const match = /^#registro-(.+)-(\d+)$/.exec(decodeURIComponent(location.hash));
+  if(match) goToRecord(match[1],match[2]);
 }
 function renderIssues(){
   const container = byId('issues'); container.textContent = '';
@@ -410,8 +463,11 @@ function render(){
 indexSearch();
 renderSummary();
 setupFilters();
+renderProposalIndex();
 renderIssues();
 render();
+window.addEventListener('hashchange',openFromHash);
+openFromHash();
 </script>
 </body>
 </html>

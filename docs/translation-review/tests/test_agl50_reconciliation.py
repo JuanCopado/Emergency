@@ -300,6 +300,23 @@ class RealBatchTests(unittest.TestCase):
         self.assertTrue(all(row["original_title"] and row["title_observation"] for row in titles))
         self.assertEqual(len(self.result["checks"]["observed"]), len(self.result["checks"]["expected"]))
 
+    def test_every_proposal_can_be_opened_from_summary(self):
+        html = (self.output / "index.html").read_text(encoding="utf-8")
+        summary = html.split('<section id="resumen">', 1)[1].split("</section>", 1)[0]
+        self.assertIn('id="proposal-index"', summary)
+        for marker in (
+            "renderProposalIndex();", "addEventListener('hashchange',openFromHash)",
+            "{state:'CORREGIR'}", "{state:'CONFORME'}", "{discrepancy:'literal'}",
+            "{state:'CORREGIR',discrepancy:'repeat'}", "link.href = '#' + recordAnchor(record)",
+        ):
+            self.assertIn(marker, html)
+        anchors = [f"registro-{r['task_id']}-{r['block']}" for r in self.data["records"]]
+        self.assertEqual(len(set(anchors)), 681)
+        proposals = [r for r in self.data["records"] if r["state"] == "CORREGIR"]
+        self.assertEqual(len(proposals), 658)
+        self.assertEqual(sum(m["counts"]["corregir"] for m in self.data["modules"]), 658)
+        self.assertLessEqual({r["task_id"] for r in proposals}, {m["task_id"] for m in self.data["modules"]})
+
     def test_all_outputs_are_byte_identical_on_second_run(self):
         second = Path(self.temp.name) / "salida-2"
         data2 = reconcile(REAL_SOURCE, REAL_RETURN)
