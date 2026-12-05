@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { completeResult, curatedPlanGroups, planGroups, planLines, confirmedBatch, type Answers } from '../pediatrics/batchPlan';
 import { pediatricCatalog, type Fields } from '../pediatrics/catalog';
 import fixtures from '../../../clinical/qa/V1.44_PEDIATRIC_BROWSER_CASES.json';
+import archived from '../../../clinical/qa/V1.44_PEDIATRIC_COMPLETE_BROWSER_RESULTS.json';
 
 describe('shared review coverage for the existing catalogue', () => {
   it('indexes all 89 canonical IDs once without replacing the 11 curated groups', () => {
@@ -56,5 +57,14 @@ describe('shared review coverage for the existing catalogue', () => {
     const schedule = pediatricCatalog.regimens.find(regimen => regimen.dose_model === 'schedule_by_day')!;
     expect(completeResult({ regimen_id: schedule.id, status: 'calculated', schedule: [{ dose_mg: 100, total_phase_doses: 1 }] }, schedule)).toBe(true);
     expect(completeResult({ regimen_id: schedule.id, status: 'calculated', schedule: [{ dose_mg: -1, total_phase_doses: 1 }] }, schedule)).toBe(false);
+  });
+  it('accepts the archived canonical response shapes only for the unchanged source revision', () => {
+    expect(archived.source_revision).toBe(pediatricCatalog.source_revision);
+    for (const regimen of pediatricCatalog.regimens) {
+      const record = (archived.cases as unknown as Fields[]).find(row => row.regimen_id === regimen.id &&
+        row.scenario === 'nominal' && row.http_status === 200 && row.blocked === false);
+      expect(record, regimen.id).toBeDefined();
+      expect(completeResult(record!.result as Fields, regimen), regimen.id).toBe(true);
+    }
   });
 });
