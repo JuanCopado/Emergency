@@ -2,7 +2,7 @@
 
 **Estado:** FONTE_VERIFICADA / ADAPTAÇÃO_DOCUMENTAL_CANDIDATA / REVISÃO_CLÍNICA_PENDENTE.  
 **Ativação de regras clínicas e alta automática:** NÃO. `runtime_allowed=false`; `CLINICALLY_PENDING`; `NO_GO_CLINICAL_RELEASE`.  
-**Perfil:** Portugal (opcional); urgência de adultos, **idade ≥18 anos**, GCS 14–15. **Não aplicar** a menores ou a GCS ≤13; não inferir Portugal da língua do utilizador.
+**Perfil:** Portugal (opcional); urgência de adultos, **GCS 14–15**. A elegibilidade biomarcadora exatamente aos 18 anos requer cotejo (a fonte refere «mais de 18 anos» para o estudo), pelo que o limite etário não fica automatizado. **Não aplicar** a crianças ou a GCS ≤13; não inferir Portugal da língua do utilizador.
 
 ## Proveniência e direitos
 
@@ -41,7 +41,7 @@ Regresso a GCS 15/basal; ausência de indicação de TC ou TC sem lesão aguda r
 
 ## Discrepâncias e bloqueios materiais a resolver **antes de gerar regras automáticas**
 
-1. **Idade 65 anos:** a Figura 2 mostra «>65 anos» como critério intermédio, enquanto a secção do idoso e outros textos usam «≥65 anos». O **limite no aniversário de 65 anos está por conciliar**; não codificar silenciosamente um dos dois.
+1. **Fronteira dos 18 anos para biomarcadores:** o artigo refere aplicação estudada em adultos «com mais de 18 anos» e não valida crianças; rever a elegibilidade exatamente aos 18 anos antes de codificar o limite.\n2. **Idade 65 anos:** a Figura 2 mostra «>65 anos» como critério intermédio, enquanto a secção do idoso e outros textos usam «≥65 anos». O **limite no aniversário de 65 anos está por conciliar**; não codificar silenciosamente um dos dois.
 2. **Cinética GFAP/UCH-L1:** um trecho da fonte inverte a ordem dos picos (8 h/20 h) relativamente à sua figura e ao texto posterior de repetição. Documentar o conflito; não transferir esse trecho ambíguo para cálculos de tempo automáticos.
 3. **Disponibilidade e limiares reais:** identificar ensaio comercial, plataforma analítica, **cut-offs**, amostra, validação e disponibilidade no hospital; o consenso não certifica stock ou protocolo local. Sem confirmação, indicar «biomarcadores indisponíveis/desconhecidos» e aplicar avaliação clínica/imagiológica alternativa validada, **sem inferir marcador negativo**.
 4. **Idade e biomarcadores:** o consenso português permite a abordagem por biomarcadores no risco intermédio com referência explícita a idosos, mas as [recomendações escandinavas de 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13769473/) delimitam a exclusão por GFAP/UCH-L1 a adultos **≤65 anos** no contexto selecionado. Uma política unificada requer revisão médica do alcance e não se pode chamar equivalentes às duas regras.
