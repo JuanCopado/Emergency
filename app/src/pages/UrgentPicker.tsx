@@ -6,7 +6,8 @@ import {useTranslation} from 'react-i18next';
 import {drugs} from '../data';
 import {acuteText} from '../i18n/acuteText';
 import {fetchAcuteCatalog,type AcuteRegimenRef} from '../lib/fastAcute';
-import SingleDose,{singleDoseDrugs} from './SingleDose';
+import SingleDose from './SingleDose';
+import { singleDoseDrugs } from './singleDoseDrugs';
 
 const fold=(v:string)=>v.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
 const aliases:Record<string,string>={'empiric-antibiotics':infectionTerms,

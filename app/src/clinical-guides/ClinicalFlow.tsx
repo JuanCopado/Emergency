@@ -1,15 +1,9 @@
 import './flow.css';
-const sources = {
-  'adult-cardiac-arrest': ['ERC / RCUK 2025','https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines'],
-  'altered-consciousness': ['ACR 2024 · TC','https://acsearch.acr.org/docs/3102409/Narrative/'],
-  anaphylaxis: ['RCUK 2021','https://www.resus.org.uk/sites/default/files/2021-05/Emergency%20Treatment%20of%20Anaphylaxis%20May%202021_0.pdf'],
-} as const;
-export function hasFlow(id:string,lang:string) {
-  return (lang==='es'||lang==='pt') && Object.hasOwn(sources,id);
-}
+import { flowSources } from './flowRegistry';
+
 export function ClinicalFlow({id,lang}:{id:string;lang:string}) {
   const t=(es:string,pt:string)=>lang==='pt'?pt:es;
-  const [name,url]=sources[id as keyof typeof sources];
+  const [name,url]=flowSources[id as keyof typeof flowSources];
   const node=(title:string,body:string,kind='')=><div className={'flow-node '+kind}><h3>{title}</h3><p>{body}</p></div>;
   const arrow=<div className="flow-arrow" aria-hidden="true">↓</div>;
   return <section className="clinical-flow" lang={lang}>
