@@ -1,5 +1,7 @@
 # Emergency — entrada para Gemini y auditoría independiente
 
+Aplica la [norma editorial permanente de Emergency](AGENTS.md#norma-editorial-permanente-de-emergency) al crear y revisar contenido de cualquier módulo, informe o exportación. Inclúyela en el encargo y en la revisión de la entrega.
+
 La validación clínica del proyecto corresponde al Dr. Juan Copado Ceballos. Preparar la evidencia y presentar una pregunta SÍ/NO por decisión según `AGENTS.md`. Farmacia es consultiva.
 
 Leer `AGENTS.md`, `docs/INTERNATIONAL_SCOPE.md` y `STATE.md`. La directriz vigente del propietario define Emergency como proyecto internacional y ampliable; no presuponer Hospital da Horta ni Portugal como ámbito del producto.

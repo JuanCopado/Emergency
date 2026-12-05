@@ -1,5 +1,7 @@
 # Emergency — reglas de sesión
 
+Aplica la [norma editorial permanente de Emergency](AGENTS.md#norma-editorial-permanente-de-emergency) al crear y revisar contenido de cualquier módulo, informe o exportación. Inclúyela en el encargo y en la revisión de la entrega.
+
 La validación clínica del proyecto corresponde al Dr. Juan Copado Ceballos. Preparar la evidencia y presentar una pregunta SÍ/NO por decisión según `AGENTS.md`. Farmacia es consultiva.
 
 Idioma: español. Respuestas breves, sin introducción ni resumen final.

@@ -1,5 +1,7 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+Aplica la [norma editorial permanente de Emergency](../AGENTS.md#norma-editorial-permanente-de-emergency) al crear y revisar contenido de cualquier módulo, informe o exportación. Inclúyela en el encargo y en la revisión de la entrega.
+
 ## Regeneración de una pauta procedente de FAST · 02/12/2026
 
 - Continuación aislada desde PR186 `9e994d9c4ce7ae9163482c679329c3b555d509a7`. Se reprodujeron dos caminos de P1-2: la acción adyacente se deshabilitaba con selección manual vacía y usaba la ruta manual cuando había etiqueta. El 4/4 de CI de PR186 permanece como evidencia de ese SHA.
