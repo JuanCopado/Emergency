@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import CompleteAcutePlan from '../treatment-plans/CompleteAcutePlan';
 import { adultSources, adultSourceFor, adultProposal, adultReviewSnapshot, branchLabels, branchName,
   emptyAdultSelection, medicationId, objectArray, sourceOptions, sourceStrata, updateAdultSelection,
   type AdultObject, type AdultSelection, type AdultValue } from '../treatment-plans/adultPlanModel';
@@ -89,6 +90,8 @@ export default function AdultTreatmentPlans() {
     ? objectArray(stratum?.medications) : [];
   const extraTreatment = source && Object.fromEntries(Object.entries(source.treatment).filter(([key]) =>
     !['initial_measures', 'medications', 'regimen_strata_mutually_exclusive'].includes(key)));
+  if(source && ['sepsis-shock','edema-agudo-pulmon'].includes(source.key)) return <CompleteAcutePlan key={source.key} source={source}
+    caseText={selection.caseText} onCaseChange={caseText=>change({caseText})} onConditionChange={choose}/>;
   return <div className="mx-auto max-w-5xl space-y-5 pb-8" data-testid="adult-treatment-plans">
     <header className="space-y-2">
       <h1 className="text-2xl font-bold">Plan de urgencias del adulto por patología</h1>
