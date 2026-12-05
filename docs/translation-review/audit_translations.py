@@ -1,7 +1,7 @@
 """Review queue only. A matching token sequence cannot establish clinical equivalence."""
-from collections import Counter
 from pathlib import Path
 import json, hashlib, re
+from translation_tokens import patterns, tokens
 base=Path(__file__).resolve().parent
 src=base.parents[1]/'app/src'
 def read(p): return json.loads(p.read_text(encoding='utf-8'))
@@ -11,13 +11,6 @@ drafts={l:read(base/f'full.{l}.json') for l in ('es','pt','fr')}
 hashes=read(base/'sourceHashes.json')
 stroke=read(src/'clinical-guides/stroke.review.json')
 image=read(src/'clinical-guides/other-image.review.json')
-patterns={'numbers':r'\d+(?:[.,]\d+)?','bounds':r'<=|>=|<|>|±|%','units':r'(?<![^\W\d_])(?:mg|mcg|g|kg|ml|mmol|meq|mmhg|mL/h|mg/dL|mg/kg|mmol/L|J/kg|J)(?![^\W\d_])'}
-def tokens(text,pattern):
- text=re.sub(r'\[([^\]]+)\]\([^)]+\)',r'\1',text)
- text=text.replace('e.g.', ' ').replace('mgBASE','mg BASE')
- text=text.replace('->','→').replace('=>','⇒')
- text=text.replace('≤','<=').replace('≥','>=').replace('μg','mcg').replace('µg','mcg')
- return Counter(x.lower().replace(',','.') for x in re.findall(pattern,text,re.I))
 rows=[]
 for g in guides:
  k=g['id']
