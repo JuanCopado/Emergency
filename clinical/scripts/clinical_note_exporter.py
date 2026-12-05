@@ -475,6 +475,13 @@ def _xml_escape(s): return html.escape(str(s), quote=False)
 def export_docx(note, out_path, document="full", plan_course_transfer=None):
     gate=validate_for_export(note)
     if gate["blocked"]: raise ValueError("export blocked: "+" | ".join(x["message"] for x in gate["findings"] if x["severity"]=="STOP"))
+    if document == PROFESSIONAL_REPORT_PDF:
+        report = (note.get("discharge") or {}).get("report", "")
+        if not report.strip():
+            raise ValueError("professional report DOCX requires report text")
+        language = note.get("language")
+        title = "Informe profesional" if language == "es-ES" else export_label(language, "Relatório profissional")
+        return export_sections_docx([(title, []), (title, [report]), _validation_section(note)], out_path)
     return export_sections_docx(note_to_sections(note, document, plan_course_transfer), out_path)
 
 
@@ -487,7 +494,11 @@ def export_sections_docx(sections, out_path):
             paras.append(("Heading1",heading))
             for line in lines: paras.append(("Normal",line))
     def pxml(style,text):
-        return f'<w:p><w:pPr><w:pStyle w:val="{style}"/></w:pPr><w:r><w:t xml:space="preserve">{_xml_escape(text)}</w:t></w:r></w:p>'
+        # OOXML requires explicit breaks; raw newlines inside w:t are not a
+        # reliable line break in Word, especially for a complete regimen block.
+        parts = str(text).replace('\r\n', '\n').replace('\r', '\n').split('\n')
+        runs = '<w:br/>'.join(f'<w:t xml:space="preserve">{_xml_escape(part)}</w:t>' for part in parts)
+        return f'<w:p><w:pPr><w:pStyle w:val="{style}"/></w:pPr><w:r>{runs}</w:r></w:p>'
     body="".join(pxml(st,tx) for st,tx in paras)
     document=f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>{body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr></w:body></w:document>'''
     styles='''<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr><w:sz w:val="20"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:rPr><w:b/><w:sz w:val="30"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="Heading 1"/><w:rPr><w:b/><w:sz w:val="24"/></w:rPr></w:style></w:styles>'''

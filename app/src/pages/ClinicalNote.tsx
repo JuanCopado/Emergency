@@ -1,3 +1,6 @@
+import {createCandidateExportBridge} from '../treatment-plans/candidatePlanExport';
+import {episodePlanDocumentsCurrent} from '../treatment-plans/episodePlanDocuments';
+import {EpisodePlanInNote,EpisodePlanDocumentsStatus} from '../treatment-plans/EpisodePlanConnection';
 import QuickPlan from './QuickPlan';
 import type { LangCode } from '../i18n';
 import { useClinicalUi } from '../i18n/useClinicalUi';
@@ -342,7 +345,12 @@ function ClinicalNoteEditor(){
  const therapyCaseCurrent=therapyCaseSnapshot!==null&&therapyGeneratedContext===therapyCaseSnapshot;
  const therapyReviewValid=Boolean(therapyCaseCurrent&&hasTherapeuticReceipt(therapeuticReview)&&therapyValidatedSnapshot===therapyReviewSnapshot(buildNote()));
  const therapyRequired=Boolean(therapeuticPlan||plan.trim()||assessment?.treatment_suggestions.length);
- const exportBlocked=baseExportBlocked||(therapyRequired&&!therapyReviewValid);
+ const linkedPlanPending=Boolean(draftSession.draft.adultPlanReview)&&!episodePlanDocumentsCurrent(draftSession.draft);
+ const canPrepareLinkedExport=Boolean(!therapeuticPlan&&episodePlanDocumentsCurrent(draftSession.draft)&&!finalSourceChanged);
+ const exportBlocked=baseExportBlocked||linkedPlanPending||(therapyRequired&&!therapyReviewValid&&!canPrepareLinkedExport);
+ const linkedExportBridge=useRef(createCandidateExportBridge());
+ const linkedRevisionRef=useRef(draftSession.draft.adultPlanRevision);linkedRevisionRef.current=draftSession.draft.adultPlanRevision;
+ const linkedReviewRef=useRef(draftSession.draft.adultPlanReview);linkedReviewRef.current=draftSession.draft.adultPlanReview;
  const canSuggestTherapy=Boolean(age.trim()&&!numericStop&&!therapyWeightInvalid&&!privacyStop&&privacyAck&&!busy);
  const canValidateTherapy=Boolean(therapeuticPlan&&therapyCaseCurrent&&!privacyStop&&!numericStop&&!therapyWeightInvalid&&
    THERAPEUTIC_SECTION_KEYS.every(key=>therapeuticPlan.sections[key].trim())&&
@@ -904,18 +912,21 @@ function ClinicalNoteEditor(){
    const revision=noteRevision.current;
    const planCourseTransfer=finalPlanTransferred&&workspacePlanTransfer&&finalPlanSource.evolution.length&&format!=='json'&&part!=='patient'
      ? {field:workspacePlanTransfer.field,source_text:workspacePlanTransfer.sourceText,evolution:finalPlanSource.evolution} : undefined;
-   const isCurrent=()=>active.current&&revision===noteRevision.current;
+   const linkedRevision=linkedRevisionRef.current,linkedReview=linkedReviewRef.current;
+   const isCurrent=()=>active.current&&revision===noteRevision.current&&linkedRevision===linkedRevisionRef.current&&linkedReview===linkedReviewRef.current;
    setApiError('');setApiBusy(true);
    try{
-     const note=buildNote(true);
+     let note=buildNote(true);
+     if(canPrepareLinkedExport&&!therapyReviewValid){note=await linkedExportBridge.current.prepare(note,draftSession.draft,workspaceCopy.labels);if(!isCurrent())return;}
      const preflight=await preflightClinicalNote(note);
      if(!isCurrent()) return;
-     if(preflight.blocked){revokeTherapyAuthorization();setApiError(preflight.findings.map(x=>x.message).join(' · '));return;}
+     if(preflight.blocked){linkedExportBridge.current.clear();revokeTherapyAuthorization();setApiError(preflight.findings.map(x=>x.message).join(' · '));return;}
      const out=await exportClinicalNote(note,format,part,planCourseTransfer);
      if(!isCurrent()) return;
      downloadBlob(out.filename,out.blob);
    }catch(e){
      if(isCurrent()){
+       linkedExportBridge.current.clear();
        // A server rejection can revoke a previously valid source/receipt after a
        // backend restart or source change. Network failures do not claim that.
        if(e instanceof ClinicalApiResponseError&&((e.status>=400&&e.status<500)||/THERAPY_|RECEIPT|SOURCE/i.test(e.code??''))) revokeTherapyAuthorization();
@@ -944,6 +955,7 @@ function ClinicalNoteEditor(){
 
  const content=<>
    {tab==='text'&&<div className="space-y-4">
+    {import.meta.env.DEV&&<EpisodePlanInNote/>}
     <IntegrationPanel quickEntry current={noteFields} structuredPlanActive={Boolean(therapeuticPlan)} onApply={applyWorkspace} onDraftChange={touchDischarge} onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/>
     <details className={card} data-testid="note-advanced-text" open={advancedTextOpen} onToggle={event=>setAdvancedTextOpen(event.currentTarget.open)}>
       <summary className="min-h-11 cursor-pointer py-3 font-semibold">{integrationCopy.quickEntry.advanced}</summary>
@@ -1076,10 +1088,11 @@ function ClinicalNoteEditor(){
    </section>}
 
    {tab==='discharge'&&<section className={card} data-testid="discharge-editor"><h2 className="text-lg font-bold">{ui('Informe de alta')}</h2>
+    <EpisodePlanDocumentsStatus/>
     <p className="mt-2 text-sm text-muted">{ui('Documentación profesional de esta nota. Las instrucciones para el paciente se revisan aparte; el módulo pediátrico existente está disponible como herramienta independiente.')}</p>
     <Link className="btn-ghost mt-2 inline-flex" to="/pediatrics">{ui('Abrir módulo pediátrico ambulatorio')}</Link>
     <p className="mt-2 text-sm text-muted">{ui('Revise el destino, el tratamiento y las instrucciones para este paciente. No se generan recomendaciones automáticamente.')}</p>
-    <p className="mt-2 text-sm font-semibold" role="note" data-testid="discharge-no-promotion">{ui('El tratamiento del episodio no se traslada automáticamente al alta. Una perfusión intravenosa no se convierte en tratamiento domiciliario: indique el tratamiento al alta de forma explícita.')}</p>
+    <p className="mt-2 text-sm font-semibold" role="note" data-testid="discharge-no-promotion">{ui('El plan revisado se incorpora al informe como propuesta del episodio, sin acreditar administración. Una perfusión intravenosa no se convierte en tratamiento domiciliario: indique el tratamiento al alta de forma explícita.')}</p>
     <DischargeTemplates moduleId={therapeuticPlan?.diagnosis.module_id??null} onInsert={insertDischargeLines}/>
     <div className="mt-4 grid gap-3">{([
       ['report','Informe de alta'],['instructions','Instrucciones para el paciente'],
@@ -1093,7 +1106,9 @@ function ClinicalNoteEditor(){
     <div className="mt-4 grid gap-2 text-sm">
     <label className="flex items-center gap-2"><input type="checkbox" checked={privacyAck} onChange={e=>changePrivacy(e.target.checked)}/>{ui("Identificadores diretos removidos; texto livre, metadados e privacidade revistos.")}</label>
     <label className="flex items-center gap-2"><input type="checkbox" checked={clinicianReviewed} onChange={e=>{setClinicianReviewed(e.target.checked);noteRevision.current+=1;}}/>{ui("Médico reviu e valida o conteúdo clínico atual.")}</label>
-    {therapyRequired&&!therapyReviewValid&&<div role="status" className="rounded-xl border border-danger p-3 text-danger"><p>{therapyCopy.reviewNeeded}</p><button type="button" className="btn-ghost mt-2" onClick={()=>setTab('plan')}>{therapyCopy.reviewPlan}</button></div>}
+    {linkedPlanPending&&<div role="alert">El tratamiento vinculado cambió: vuelve a revisar y validar el plan completo antes de exportar.</div>}
+    {canPrepareLinkedExport&&<p role="note">El plan conjunto y sus fuentes se incluirán tras las comprobaciones de revisión médica y privacidad de esta versión.</p>}
+    {therapyRequired&&!therapyReviewValid&&!canPrepareLinkedExport&&<div role="status" className="rounded-xl border border-danger p-3 text-danger"><p>{therapyCopy.reviewNeeded}</p><button type="button" className="btn-ghost mt-2" onClick={()=>setTab('plan')}>{therapyCopy.reviewPlan}</button></div>}
     <p>{pending===0?ui("✓ Sem cartões MCDT pendentes"):ui("STOP: {{count}} MCDT pendente(s) de aceitar/editar/rejeitar.", {count:pending})}</p>
     {assessmentLanguageChanged&&<p className="text-warn">{ui("O idioma mudou; atualize o apoio diagnóstico antes de exportar.")}</p>}
     {diagnosticStale&&assessment&&!assessmentLanguageChanged&&<p className="text-warn">{ui("A análise diagnóstica está desatualizada; pode exportar apenas se o médico aceitar explicitamente o estado atual.")}</p>}
@@ -1103,6 +1118,7 @@ function ClinicalNoteEditor(){
       <span className="text-sm">{ui('Informe profesional')}</span>
       <button disabled={exportBlocked} className="btn-ghost" data-testid="export-professional-docx" aria-label={`${ui('Informe profesional')} · Word (.docx)`} onClick={()=>void doExport('docx','professional')}>Word (.docx)</button>
       <button disabled={exportBlocked} className="btn-ghost" data-testid="export-professional-pdf" onClick={()=>void doExport('pdf','professional')}>{ui('PDF de la nota y el informe')}</button>
+      {discharge.report.trim()&&<button disabled={exportBlocked} className="btn-ghost" data-testid="export-professional-report-docx" onClick={()=>void doExport('docx','professional-report')}>Word solo del informe</button>}
       {discharge.report.trim()&&<button disabled={exportBlocked} className="btn-ghost" data-testid="export-professional-report-pdf" aria-describedby="professional-report-pdf-scope" onClick={()=>void doExport('pdf','professional-report')}>{ui('PDF solo del informe')}</button>}
      </div>
      {discharge.report.trim()&&<p id="professional-report-pdf-scope" className="text-xs text-muted">{ui('Incluye el texto revisado del informe. Para incluir los campos de la nota, elija el PDF de la nota y el informe.')}</p>}

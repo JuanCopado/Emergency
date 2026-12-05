@@ -1,5 +1,6 @@
+import {episodePlanDocumentsCurrent} from '../treatment-plans/episodePlanDocuments';
 import { useEffect, useRef, useState } from 'react';
-import { useFinalSourceChanged, useNoteDraftField } from './draft';
+import { useClinicalNoteDraft, useFinalSourceChanged, useNoteDraftField } from './draft';
 import { assembleDocument, NOTE_FIELDS, planApplication, planFinalReplace, planFinalUndo, SECTION_FIELDS, snapshotWorkspaceFields, structureText, type ApplicationPlan, type FinalNoteField, type FinalNoteValues, type NoteField, type SectionField, type WorkspaceSection } from './textStructuring';
 import { suggestFields } from './suggestFields';
 import { useTextWorkspaceCopy } from './textWorkspaceCopy';
@@ -39,6 +40,8 @@ function fill(template: string, values: Record<string, string | number>) {
  */
 export default function FreeTextWorkspace({ sharedSource = false, current, onApply, onApplyProposal, finalCurrent, onApplyFinal, onUndoWorkspace, structuredPlanActive, structuredPlanTransferState, onReviewStructuredPlan, onGoExport, hasIdentifier }: Props) {
   const copy = useTextWorkspaceCopy();
+  const {draft}=useClinicalNoteDraft();
+  const linkedPlanPending=Boolean(draft.adultPlanReview)&&!episodePlanDocumentsCurrent(draft);
   const [text, setText] = useNoteDraftField('workspaceText');
   const [source, setSource] = useNoteDraftField('workspaceSource');
   const [sections, setSections] = useNoteDraftField('workspaceSections');
@@ -52,7 +55,7 @@ export default function FreeTextWorkspace({ sharedSource = false, current, onApp
   const proposalHeading = useRef<HTMLHeadingElement>(null);
   const composing = useRef(false);
   const copyRevision = useRef(0);
-  useEffect(() => { copyRevision.current += 1; }, [text]);
+  useEffect(() => { copyRevision.current += 1; }, [text,finalText,draft.adultPlanRevision]);
 
   const labels = copy.labels as Record<SectionField, string>;
   const stale = source !== null && source !== text;
@@ -112,7 +115,7 @@ export default function FreeTextWorkspace({ sharedSource = false, current, onApp
   }
 
   async function copyFinal() {
-    if (finalSourceChanged) return;
+    if (finalSourceChanged || linkedPlanPending) return;
     const revision = copyRevision.current;
     try {
       await navigator.clipboard.writeText(finalText);
@@ -124,7 +127,7 @@ export default function FreeTextWorkspace({ sharedSource = false, current, onApp
 
   // Local file only: the reviewed text never leaves the browser and is not added to the note exports.
   function downloadFinal() {
-    if (finalSourceChanged) return;
+    if (finalSourceChanged || linkedPlanPending) return;
     const url = URL.createObjectURL(new Blob([finalText], { type: 'text/plain;charset=utf-8' }));
     const anchor = document.createElement('a');
     anchor.href = url; anchor.download = 'documento-final.txt'; anchor.click();
@@ -148,7 +151,7 @@ export default function FreeTextWorkspace({ sharedSource = false, current, onApp
 
   // The reviewed final document is the source of truth for the note fields it contains; Word/PDF/JSON are built from those fields.
   function useFinalInNote() {
-    if (!finalPlan || finalSourceChanged) return;
+    if (!finalPlan || finalSourceChanged || linkedPlanPending) return;
     setStatusAtFinal(true);
     if (!finalPlan.changed.length) { setStatus(copy.replaceSame); return; }
     const names = finalPlan.changed.map(field => labels[field]).join(', ');
@@ -327,6 +330,7 @@ export default function FreeTextWorkspace({ sharedSource = false, current, onApp
             }}
           />
         </label>
+        {linkedPlanPending&&<p role="alert">Tratamiento pendiente de nueva validación. Revisa el conjunto antes de aplicar, copiar o descargar esta nota.</p>}
         {finalSourceChanged && <div className="mt-3 rounded-xl border border-warn p-3 text-sm">
           <p id="free-text-source-warning" role="status">{copy.finalSourceChanged}</p>
           <button type="button" className="btn-ghost mt-2 min-h-11" data-testid="free-text-acknowledge-source"
@@ -346,7 +350,7 @@ export default function FreeTextWorkspace({ sharedSource = false, current, onApp
         </aside>}
         {planTransferCurrent && <p className="mt-3 rounded-xl border border-border p-3 text-sm" data-testid="free-text-plan-transfer-state">{structuredPlanTransferState === 'reviewed' ? copy.planTransferReviewed : copy.planTransferApplied}</p>}
         <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-          <button type="button" className="btn-primary min-h-11" disabled={!pendingFinal || finalSourceChanged} onClick={useFinalInNote} data-testid="free-text-use-final" title={copy.applyFinalHint}>{copy.applyFinal}</button>
+          <button type="button" className="btn-primary min-h-11" disabled={!pendingFinal || finalSourceChanged || linkedPlanPending} onClick={useFinalInNote} data-testid="free-text-use-final" title={copy.applyFinalHint}>{copy.applyFinal}</button>
           {undoAction?.action === 'final' && <button type="button" className="btn-ghost min-h-11" onClick={undoInNote} data-testid="free-text-undo-final">{copy.undoFinal}</button>}
           <button type="button" className="btn-ghost min-h-11" onClick={() => { if (pendingFinal) { setStatusAtFinal(true); setStatus(copy.editsNotExported); } onGoExport(); }}>{copy.goExport}</button>
         </div>
@@ -354,8 +358,8 @@ export default function FreeTextWorkspace({ sharedSource = false, current, onApp
         <div className="mt-4 border-t border-border pt-3" role="group" aria-label={copy.finalTextTools}>
           <p className="text-xs font-semibold text-muted">{copy.finalTextTools}</p>
           <div className="mt-1 flex flex-wrap gap-2">
-            <button type="button" className="btn-ghost min-h-11" disabled={!finalText.trim() || finalSourceChanged} onClick={() => void copyFinal()} data-testid="free-text-copy">{copy.copy}</button>
-            <button type="button" className="btn-ghost min-h-11" disabled={!finalText.trim() || finalSourceChanged} onClick={downloadFinal} data-testid="free-text-download">{copy.downloadFinal}</button>
+            <button type="button" className="btn-ghost min-h-11" disabled={!finalText.trim() || finalSourceChanged || linkedPlanPending} onClick={() => void copyFinal()} data-testid="free-text-copy">{copy.copy}</button>
+            <button type="button" className="btn-ghost min-h-11" disabled={!finalText.trim() || finalSourceChanged || linkedPlanPending} onClick={downloadFinal} data-testid="free-text-download">{copy.downloadFinal}</button>
           </div>
         </div>
       </div>
