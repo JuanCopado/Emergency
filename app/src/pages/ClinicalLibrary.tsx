@@ -1,5 +1,5 @@
 import {infectionTerms} from '../clinical-guides/Empiric';
-import {guideReview,imageGuideTitle} from '../clinical-guides/ReviewText';
+import {guideReview,imageGuideTitle} from '../clinical-guides/guideReview';
 import {levelLabel} from '../clinical-guides/levelLabel';
 import { EvidenceStatusPill as StatusPill } from '../components/EvidenceStatusPill';
 import { CatalogEmptyState } from '../components/CatalogEmptyState';
@@ -7,7 +7,7 @@ import { useClinicalUi } from '../i18n/useClinicalUi';
 import { useReferencesChrome } from './referencesChrome';
 import CountryReferences from '../components/CountryReferences';
 import { useTranslation } from 'react-i18next';
-import { useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { canonicalGuides, getCanonicalGuide, type CanonicalGuide } from '../clinical-guides/canonical';
 import { getRelatedProcedures } from '../clinical-guides/relatedProcedures';
@@ -32,8 +32,8 @@ export default function ClinicalLibrary() {
   const lang=i18n.resolvedLanguage??'en';
   const fr=lang==='fr';
   const idx=['es','pt'].indexOf(lang);
-  const name=(g:CanonicalGuide)=>imageGuideTitle(g.id,lang)??guideReview(g.id,lang)?.title??(fr?frenchTitles[g.id as keyof typeof frenchTitles]:titles[g.id as keyof typeof titles]?.[idx]??g.title);
-  const topics=(g:CanonicalGuide)=>fr?frenchAxes[g.id as keyof typeof frenchAxes].join(' · '):axes[g.id as keyof typeof axes]?.[idx]?.join(' · ')??'';
+  const name = useCallback((g:CanonicalGuide)=>imageGuideTitle(g.id,lang)??guideReview(g.id,lang)?.title??(fr?frenchTitles[g.id as keyof typeof frenchTitles]:titles[g.id as keyof typeof titles]?.[idx]??g.title), [fr, idx, lang]);
+  const topics = useCallback((g:CanonicalGuide)=>fr?frenchAxes[g.id as keyof typeof frenchAxes].join(' · '):axes[g.id as keyof typeof axes]?.[idx]?.join(' · ')??'', [fr, idx]);
   const [params] = useSearchParams();
   const children = params.get('population')==='children';
   const pediatric=(id:string)=>id.startsWith('pediatric-')||['febrile-infant-0-90-days','bronchiolitis','croup'].includes(id);
@@ -50,7 +50,7 @@ export default function ClinicalLibrary() {
     return canonicalGuides.filter((item) =>
       (!children || pediatric(item.id)) && (!bundle || item.bundle===bundle) && (!q || [name(item), item.id==='empiric-antibiotics'?infectionTerms:'', topics(item), item.id, item.title, item.bundle, item.body].some((value) => fold(value).includes(q))),
     );
-  }, [query,bundle,idx,children,fr,lang]);
+  }, [query, bundle, children, name, topics]);
 
   const openFullscreen = async () => {
     if (!sheetRef.current) return;
