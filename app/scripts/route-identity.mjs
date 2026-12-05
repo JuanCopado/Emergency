@@ -20,7 +20,7 @@ export const ROUTE_CONTRACTS = [
   ['/scores', '/scores', '^Scores clínicos$', { 'main form [data-field]': 1, 'main select': 1 }],
   ['/pediatrics', '/pediatrics', '^Pediatría ambulatoria$', { 'main header, main section[aria-label="Selección de pauta"], main form#pediatric-input': 2 }],
   ['/procedures', '/procedures', '^Procedimientos$', { 'main input[type="search"]': 1, 'main a[href^="/procedures/"]': 1 }],
-  ['/procedures/:id', '/procedures/PROC-VASC-007', '.+', { 'nav[aria-label="Secciones del procedimiento"]': 1, 'section[aria-label="STOP"]': 1 }],
+  ['/procedures/:id', '/procedures/PROC-VASC-007', '.+', { 'main [data-testid="procedure-actions"] nav[aria-label="Recorrido del procedimiento"]': 1, 'main [data-testid="procedure-actions"] nav a[href="#procedure-stop"]': 1, 'section[aria-label="STOP"]': 1, 'section[aria-label="Confirmación"]': 1 }],
   ['/fast', '/fast', '^Consulta rápida$', { '[data-testid="fast-input"]': 1 }],
   ['/clinical-note', '/clinical-note', '^Nota clínica$', { '[data-testid="clinical-note-workspace"]': 1, 'main input[aria-label="Edad"]': 1 }],
   ['/blood-gas', '/blood-gas', '^Revisión de gasometrías$', { 'main input[aria-label="Documento sintético"]': 1 }],
