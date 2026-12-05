@@ -1007,3 +1007,5 @@ R24 · 23/11/2026 · R8-PDF (etiqueta visible PDF/Documento) y R8-ORACLE (oracle
 - 2026-12-02: excelencia asistencial (4): nota clínica — «Revisión de medicación habitual frente al plan» en la pestaña Plan (solo lectura; reutiliza el motor de integración: alergia frente a medicación, dosis o estado en conflicto y medicación habitual que el plan no menciona; sin vocabulario ni recomendaciones nuevas; no escribe en la nota). CLINICALLY_PENDING.
 
 03/12/2026 · Perfil local de revisión de 135 escalas y 45 fórmulas, activado por EMERGENCY_SCORE_REVIEW. Sin cambios de aritmética ni aprobaciones. [Índice, evidencia y límites](../docs/EMERGENCY_PR191_QA_20261203_v7.md). CLINICALLY_PENDING.
+
+05/12/2026 · HC-LIBRE (#208): historia clínica de 10 secciones desde texto libre en varias tandas (es/pt/en), extensión opcional del motor extractivo, procedencia, discordancias focales, revisión por versión y exportación por el circuito existente. Rama aislada; contrato con planes 0.1.0-draft pendiente de Work. [Entrega](../docs/coordination/hc-libre-20261205/README.md). CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.
