@@ -32,3 +32,5 @@ La dosis y las alternativas proceden de los modelos existentes. La corrección d
 La coordinación de solo lectura con Claude Code identificó el punto de entrada estructurado. El adaptador pertenece al plan y la rama no toca archivos de nota. La composición con el receptor de Claude Code para transferir el plan revisado a nota, alta y exportación sigue pendiente. Los recorridos de nota y exportación existentes solo acreditan su propia regresión. La detección de diagnósticos, interpretación completa de texto libre y las variantes que queden fuera de los perfiles revisados exigen trabajo de completitud y evaluación adicional. No se admiten datos clínicos reales en este candidato.
 
 CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+La ruta de planes tiene una comprobación de identidad específica en producción. El arnés verifica el aviso de acceso exclusivo a simulación. La prueba de identidad fallaba también en la base por falta de un contrato para esta ruta.

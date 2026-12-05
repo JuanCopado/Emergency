@@ -7,6 +7,7 @@ export const ROUTE_CONTRACTS = [
   ['/drugs', '/drugs', '^Fármacos$', { '#drug-search': 1, '[data-testid^="drug-card-"]': 1 }],
   ['/drugs/:id', '/drugs/norepinephrine', '.+', { '#drug-title': 1, '[data-testid="open-calculator"]': 1 }],
   ['/calculator', '/calculator', '^Calculadora de perfusiones$', { '#calc-drug': 1, 'main form': 1 }],
+  ['/treatment-plans', '/treatment-plans', '^Planes de tratamiento$', { 'main [data-testid="treatment-plans-simulation-only"]': 1 }],
   ['/acute-medications', '/acute-medications', '^Farmacología aguda$', { '[data-testid="acute-group"]': 1 }],
   ['/corticosteroids', '/corticosteroids', '^Corticoides$', {
     'main form[aria-label="Comparador de equivalencias"] select': 4,
