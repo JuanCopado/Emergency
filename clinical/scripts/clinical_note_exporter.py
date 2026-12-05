@@ -158,7 +158,29 @@ def _report_text_label(language, provenance):
     return (_REPORT_TEXT_LABEL.get(provenance) or _SUPPLIED_TEXT_LABEL)[_lang_key(language)]
 
 
-def _report_lines(reports, language):
+_TRACE_TEXT = {
+    "es": ("Trazabilidad de procedencia (localizadores técnicos)", "sección"),
+    "pt": ("Rastreabilidade da proveniência (localizadores técnicos)", "secção"),
+    "en": ("Provenance traceability (technical locators)", "section"),
+    "zh": ("来源可追溯性（技术定位符）", "部分"),
+}
+# HC-EXPORT-03: a written report with no structured modality is grouped by its own leading words only.
+_TEXT_MODALITY = (
+    ("xray", re.compile(r"^\s*(?:rx\b|radiograf|radiograph|x-?ray|chest x)", re.I)),
+    ("ct_mri", re.compile(r"^\s*(?:angio-?\s*tc\b|angio-?\s*tac\b|tc\b|tac\b|ct\b|ctpa\b|rm\b|rmn\b|mri\b|tomograf|resonancia|resson)", re.I)),
+    ("pocus", re.compile(r"^\s*(?:pocus\b|eco(?:grafía|grafia|cardiograma|cardio)?\b|ecograf|ultrasound|us\b)", re.I)),
+)
+
+
+def _text_modality(report):
+    text = report.get("official_report") or report.get("findings") or ""
+    for key, pattern in _TEXT_MODALITY:
+        if pattern.search(text):
+            return key
+    return None
+
+
+def _report_lines(reports, language, trace=None, section=None):
     es = language == "es-ES"
     labels = {
         "provenance": "Procedencia" if es else "Proveniência",
@@ -178,7 +200,11 @@ def _report_lines(reports, language):
         provenance = report.get("provenance")
         source_ref = report.get("source_reference")
         if provenance:
-            suffix = f" · {_code_txt(language, source_ref)}" if source_ref else ""
+            if trace is not None and source_ref:
+                trace.append(f"{section} {index}: {source_ref}")
+                suffix = ""
+            else:
+                suffix = f" · {_code_txt(language, source_ref)}" if source_ref else ""
             out.append(f"   {labels['provenance']}: {_code_txt(language, provenance)}{suffix}")
         if report.get("official_report"):
             out.append(f"   {_report_text_label(language, report.get('provenance'))}: {report['official_report']}")
@@ -405,12 +431,17 @@ def _exam_sections(ex, L, X, language):
 
 def _complementary_test_sections(tests, X, language):
     sections = []
+    trace = []
+
+    def add(key, reports):
+        sections.append((X[key], _report_lines(reports, language, trace, X[key])))
+
     if tests.get("laboratory"):
-        sections.append((X["laboratory"], _report_lines(tests["laboratory"], language)))
+        add("laboratory", tests["laboratory"])
     if tests.get("blood_gas"):
-        sections.append((X["blood_gas"], _report_lines(tests["blood_gas"], language)))
+        add("blood_gas", tests["blood_gas"])
     if tests.get("ecg"):
-        sections.append((X["ecg"], _report_lines(tests["ecg"], language)))
+        add("ecg", tests["ecg"])
 
     imaging_groups = {"xray": [], "ct_mri": [], "pocus": [], "image_other": []}
     for report in tests.get("imaging", []):
@@ -422,15 +453,17 @@ def _complementary_test_sections(tests, X, language):
         elif kind in {"pocus", "ultrasound"}:
             imaging_groups["pocus"].append(report)
         else:
-            imaging_groups["image_other"].append(report)
+            imaging_groups[_text_modality(report) or "image_other"].append(report)
     for key in ("xray", "ct_mri", "pocus", "image_other"):
         if imaging_groups[key]:
-            sections.append((X[key], _report_lines(imaging_groups[key], language)))
+            add(key, imaging_groups[key])
 
     if tests.get("microbiology"):
-        sections.append((X["microbiology"], _report_lines(tests["microbiology"], language)))
+        add("microbiology", tests["microbiology"])
     if tests.get("other"):
-        sections.append((X["other_mcdt"], _report_lines(tests["other"], language)))
+        add("other_mcdt", tests["other"])
+    if trace:
+        sections.append((_TRACE_TEXT[_lang_key(language)][0], trace))
     return sections
 
 
@@ -657,7 +690,7 @@ def export_sections_pdf(sections, out_path, *, report_body=False):
     # Lazy imports keep DOCX/JSON independent of the PDF runtime dependency.
     from reportlab.lib.styles import ParagraphStyle
     from reportlab.pdfgen.canvas import Canvas
-    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
+    from reportlab.platypus import KeepTogether, Paragraph, SimpleDocTemplate, Spacer
 
     fonts = _pdf_fonts()
     styles = {
@@ -668,7 +701,15 @@ def export_sections_pdf(sections, out_path, *, report_body=False):
     if report_body:
         styles["report"] = ParagraphStyle("report", parent=styles["normal"], fontName="Courier")
     story = []
+    keep_together = {texts[0] for texts in _STATUS_TEXT.values()}
     for index, (heading, paragraphs) in enumerate(sections):
+        if story and isinstance(story[-1], list):
+            group = story.pop()
+            story.append(KeepTogether(group))
+        if heading in keep_together:
+            outer, story = story, []
+        else:
+            outer = None
         entries = [("title" if index == 0 else "heading", heading)]
         body_kind = "report" if report_body and index == 0 else "normal"
         entries.extend((body_kind, str(p)) for p in paragraphs)
@@ -701,6 +742,12 @@ def export_sections_pdf(sections, out_path, *, report_body=False):
                     story.append(Paragraph(markup, style))
                 else:
                     story.append(Spacer(1, style.leading))
+        if outer is not None:
+            # HC-EXPORT-03: the review/status block is never split across pages.
+            outer.append(story)
+            story = outer
+    if story and isinstance(story[-1], list):
+        story.append(KeepTogether(story.pop()))
     buffer = io.BytesIO()
     document = SimpleDocTemplate(buffer, pagesize=(595, 842), leftMargin=50,
                                  rightMargin=50, topMargin=42, bottomMargin=45,

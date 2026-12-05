@@ -135,5 +135,38 @@ class ExportProvenanceTests(unittest.TestCase):
                 self.assertEqual(flat.count('Estado: pendiente; no consta realización ni resultado'), 1)
 
 
+class ExportEditorialTests(unittest.TestCase):
+    """HC-EXPORT-03."""
+
+    def test_written_imaging_reports_are_grouped_by_their_own_modality(self):
+        reports = [('clinician_entry', t, f'texto-libre:tests:{i}') for i, t in enumerate(CASE[2:])]
+        reports.append(('clinician_entry', 'Gammagrafía sin hallazgos', 'texto-libre:tests:9'))
+        flat = squash(docx_text(export_note_bytes(note_with(reports), 'docx')))
+        for heading, literal in (('Radiografía (Rx)', 'Rx tórax sin infiltrado'), ('TC / RM', 'TC pendiente'),
+                                 ('Ecografía / POCUS', 'POCUS sin derrame')):
+            self.assertLess(flat.index(heading), flat.index(literal))
+        self.assertLess(flat.index('Otra imagen'), flat.index('Gammagrafía sin hallazgos'))  # unknown stays unclassified
+        self.assertEqual(flat.count('Otra imagen 1. Pruebas de la nota'), 1)  # one unclassified group only
+
+    def test_technical_locators_leave_the_clinical_body_but_stay_traceable(self):
+        note = note_with([('external_record', 'Rx tórax sin infiltrado', 'integration:paste:radiology:1')])
+        for fmt, text in both(note).items():
+            flat = squash(text)
+            with self.subTest(fmt=fmt):
+                self.assertNotIn('Registro externo aportado · integration', flat)
+                self.assertIn('Trazabilidad de procedencia (localizadores técnicos)', flat)
+                self.assertIn('Radiografía (Rx) 1: integration:paste:radiology:1', flat)
+
+    def test_review_block_is_not_split_across_pages(self):
+        reports = [('clinician_entry', f'Rx tórax control {i}: sin cambios respecto al previo.', f'texto-libre:tests:{i}')
+                   for i in range(14)]
+        reader = PdfReader(BytesIO(export_note_bytes(note_with(reports), 'pdf')))
+        pages = [squash(page.extract_text() or '') for page in reader.pages]
+        holder = [i for i, page in enumerate(pages) if 'Estado de revisión y privacidad' in page]
+        self.assertEqual(len(holder), 1)
+        self.assertIn('Los archivos clínicos originales no se incorporan', pages[holder[0]])
+        self.assertIn('Autorización médica asistencial: no existe', pages[holder[0]])
+
+
 if __name__ == '__main__':
     unittest.main()
