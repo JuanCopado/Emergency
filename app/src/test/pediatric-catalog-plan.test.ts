@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { completeResult, curatedPlanGroups, planGroups, planLines, confirmedBatch, type Answers } from '../pediatrics/batchPlan';
+import { completeResult, curatedPlanGroups, planGroups, planLines, confirmedBatch, planReviewable, type Answers, type PlanResult } from '../pediatrics/batchPlan';
 import { pediatricCatalog, type Fields } from '../pediatrics/catalog';
 import fixtures from '../../../clinical/qa/V1.44_PEDIATRIC_BROWSER_CASES.json';
 import archived from '../../../clinical/qa/V1.44_PEDIATRIC_COMPLETE_BROWSER_RESULTS.json';
@@ -65,6 +65,15 @@ describe('shared review coverage for the existing catalogue', () => {
         row.scenario === 'nominal' && row.http_status === 200 && row.blocked === false);
       expect(record, regimen.id).toBeDefined();
       expect(completeResult(record!.result as Fields, regimen), regimen.id).toBe(true);
+      const input = record!.input as Fields;
+      const row = { regimen, body: input, readyForReview: true, productVerified: true,
+        response: { blocked: false, result: record!.result, safety: { prescription_status: 'OK', alerts: [] } } } as PlanResult;
+      expect(planReviewable([row]), `${regimen.id} needs a checked product for a liquid calculation`)
+        .toBe(regimen.liquid_capable !== true || Boolean(input.product));
+      if (regimen.liquid_capable === true) {
+        const missing = { ...row, body: {} };
+        expect(planReviewable([missing]), `${regimen.id} still needs a checked concentration`).toBe(false);
+      }
     }
   });
 });

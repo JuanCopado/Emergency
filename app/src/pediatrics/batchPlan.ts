@@ -395,12 +395,15 @@ export function rowCalculated(row: PlanResult) {
 export function planReviewable(rows: PlanResult[]) {
   return rows.length > 0 && rows.every(row => {
     if (!rowCalculated(row) || !row.readyForReview) return false;
-    if (row.regimen.route !== 'PO') return true;
+    if (row.regimen.route !== 'PO' || row.regimen.liquid_capable !== true) return true;
     const volume = row.response?.result?.volume_per_dose;
     const presentation = verifiedPresentation(row);
-    return Boolean(presentation && volume && typeof volume === 'object' && !Array.isArray(volume) &&
-      volume.concentration_mg_per_ml === presentation.concentration &&
-      typeof volume.exact_ml === 'number' && Number.isFinite(volume.exact_ml) && volume.exact_ml > 0);
+    const checkedVolume = (value: unknown) => !!presentation && !!value && typeof value === 'object' &&
+      !Array.isArray(value) && (value as Fields).concentration_mg_per_ml === presentation.concentration &&
+      typeof (value as Fields).exact_ml === 'number' && Number.isFinite((value as Fields).exact_ml) && Number((value as Fields).exact_ml) > 0;
+    if (Array.isArray(row.response?.result?.schedule)) return row.response.result.schedule.length > 0 &&
+      row.response.result.schedule.every(phase => phase && typeof phase === 'object' && !Array.isArray(phase) && checkedVolume(phase.volume_per_dose));
+    return checkedVolume(volume);
   });
 }
 
