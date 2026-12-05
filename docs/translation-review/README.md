@@ -28,3 +28,21 @@ Para reproducir las pruebas de impresión con el servidor anterior activo, Edge 
     python docs/translation-review/check_workbench.py RUTA_ABSOLUTA_DE_SALIDA
 
 El segundo comando necesita pypdfium2. Las comprobaciones cubren presencia en el DOM, ancho a 390 píxeles, recuento de páginas y marcadores extraíbles. No certifican corrección lingüística, legibilidad de todos los glifos ni equivalencia clínica. Los PDF de comparación solo se generan en la carpeta local indicada.
+
+## Revisión del borrador chino de interpretación de imágenes
+
+Se han cotejado los 36 bloques de `zh/clinical-image-interpretation` con el original identificado por `296e52c0c0a0136cde3826f2bf3c2279dc270237cab601fa74f1389ea4bd1144`. Las enmiendas reproducibles están en `corrections-zh-clinical-image.json`. El CSV v26 conserva el corte histórico. Para obtener la cola del candidato, ejecutar `python docs/translation-review/export_alerts.py alertas-actuales.csv` desde la raíz. Los bloques 4 y 33 dejan de aparecer en esa cola. Los recuentos de páginas de la matriz corresponden a la impresión v26 en Edge. La revisión clínica del módulo sigue pendiente.
+
+## Comparador del lote AG-L50
+
+`agl50/reconcile.py` reconcilia los dos ZIP (o directorios) de AG-L50 sin red ni dependencias externas y genera un `index.html` autónomo con original, borrador, propuesta, filtros, títulos, advertencias con URL, repetidos, diferencias literales y versiones posteriores, además de JSON/CSV y manifiesto SHA-256. No modifica los catálogos ni los textos clínicos.
+
+```powershell
+python docs/translation-review/agl50/reconcile.py `
+  C:\Users\juanc\CC-L50-RECON-20261205\input\EMERGENCY_AG_L50_REVISION_IDIOMAS_20261205.zip `
+  C:\Users\juanc\CC-L50-RECON-20261205\input\ANTIGRAVITY_AG-L50-20261205_ENTREGA_FINAL.zip `
+  --output C:\Users\juanc\CC-L50-RECON-20261205\output --open
+python -m unittest discover -s docs/translation-review/tests -p "test_agl50*.py" -v
+```
+
+Instrucciones, interpretación de estados y límites: `agl50/README.md`.

@@ -62,7 +62,7 @@ for line in (root/'shared-v15.txt').read_text(encoding='utf-8-sig').splitlines()
  original=source[key]['blocks'][int(index)]
  for language,text in zip(revisions,translations):
   if text: revisions[language][original]=text
-for patch in ('corrections-v17.json','corrections-v19.json','corrections-v20.json','corrections-v21.json','corrections-v22.json','corrections-v23.json','corrections-v24.json','corrections-v25.json','corrections-v26.json'):
+for patch in ('corrections-v17.json','corrections-v19.json','corrections-v20.json','corrections-v21.json','corrections-v22.json','corrections-v23.json','corrections-v24.json','corrections-v25.json','corrections-v26.json','corrections-zh-clinical-image.json'):
  for guide,edits in get(root/patch).items():
   for index,corrections in edits.items():
    original=source[guide]['blocks'][int(index)]

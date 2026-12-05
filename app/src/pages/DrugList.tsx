@@ -15,11 +15,11 @@ import { useClinicalUi } from '../i18n/useClinicalUi';
 import homeCoverCopy from './homeCover.locales.json';
 
 const Registry = lazy(async () => {
-  const [module, ...files] = await Promise.all([
-    import('../registry/Registry'), import('../registry/es0.json'), import('../registry/es1.json'),
+  const [module, { indexRows }, ...files] = await Promise.all([
+    import('../registry/Registry'), import('../registry/registryIndex'), import('../registry/es0.json'), import('../registry/es1.json'),
     import('../registry/es2.json'), import('../registry/pt.json'),
   ]);
-  const rows = module.indexRows(files.flatMap(file => file.default));
+  const rows = indexRows(files.flatMap(file => file.default));
   return { default: ({ query }: { query: string }) => <module.default query={query} rows={rows} /> };
 });
 
