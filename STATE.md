@@ -1,7 +1,3 @@
-# 5 de diciembre de 2026 · Edición científica para todo Emergency
-
-La [norma editorial permanente](AGENTS.md#norma-editorial-permanente-de-emergency) se aplica al contenido existente y nuevo. La entrega editorial abarca el lector de guías, el catálogo de procedimientos y los recorridos de intubación. El [informe de revisión](docs/coordination/editorial-20261205/README.md) delimita las pruebas, las fuentes y la revisión clínica pendiente. Los demás frentes conservan sus estados.
-
 27/11 · Laboratorio funcional aislado sobre receptor fa2381dc (PR127 integrada por autorización expresa). RAG extractivo de gobernanza propia/fixtures separados; FHIR/HL7/DICOM sintéticos sin red hospitalaria; guarda de finalidad dermatológica sin admisión de píxeles. QA focal observada, CI/auditoría del candidato por registrar. Sin dosis, cálculos, last_checked ni validación clínica nueva. docs/coordination/functional-lab-20261127/README.md. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.
 28/11 · UI/UX (rama `claude/uiux-design-20261128`, sin fusión): nueva pestaña «Texto libre» en la nota clínica: original inmutable, propuesta de estructura por encabezados ya escritos (es/pt/en, determinista, sin pérdida) y documento final editable; «Aplicar a la nota» solo añade, sin sobrescribir ni duplicar. Solo en memoria, sin almacenamiento. Sin cambios de dosis, motor ni decisiones clínicas. Pendiente: portada, sistema de diseño, a11y. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.
 

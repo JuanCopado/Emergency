@@ -2,6 +2,10 @@
 
 Aplica la [norma editorial permanente de Emergency](../AGENTS.md#norma-editorial-permanente-de-emergency) al crear y revisar contenido de cualquier módulo, informe o exportación. Inclúyela en el encargo y en la revisión de la entrega.
 
+## Revisión editorial de todo Emergency · 05/12/2026
+
+El lector de 131 guías, los 196 procedimientos y la impresión incorporan síntesis propias, decisiones y fuentes con su alcance. La [revisión editorial](coordination/editorial-20261205/README.md) recoge las verificaciones y la cobertura bibliográfica por ficha. La revisión médica sigue pendiente.
+
 ## Regeneración de una pauta procedente de FAST · 02/12/2026
 
 - Continuación aislada desde PR186 `9e994d9c4ce7ae9163482c679329c3b555d509a7`. Se reprodujeron dos caminos de P1-2: la acción adyacente se deshabilitaba con selección manual vacía y usaba la ruta manual cuando había etiqueta. El 4/4 de CI de PR186 permanece como evidencia de ese SHA.
