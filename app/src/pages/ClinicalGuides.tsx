@@ -1,11 +1,10 @@
 import { AuditGuide } from '../clinical-guides/AuditGuide';
 import {infectionTerms} from '../clinical-guides/Empiric';
-import {guideReview,imageGuideTitle} from '../clinical-guides/ReviewText';
+import {guideReview,imageGuideTitle} from '../clinical-guides/guideReview';
 import frenchTitles from '../clinical-guides/titles.fr.json';
 import frenchControls from '../clinical-guides/guideControls.fr.json';
 import decisionPaths from '../clinical-guides/decisionPaths.json';
-import {urgent} from '../clinical-guides/UrgentFlow';
-import {hasFlow} from '../clinical-guides/ClinicalFlow';
+import { hasFlow, urgent } from '../clinical-guides/flowRegistry';
 import { useTranslation } from 'react-i18next';
 import { GuideReader } from '../clinical-guides/GuideReader';
 import titles from '../clinical-guides/titles.json';

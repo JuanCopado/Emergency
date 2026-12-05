@@ -1,8 +1,8 @@
 import ClinicalValue from '../components/ClinicalValue';
-import dictionary from '../i18n/scoreReview.json';
-import base from '../i18n/scoreText.json';
+import { official } from './scoreReviewRules';
+import { scoreLabel, wording } from './scoreLanguage';
+import {formulaContext} from './FormulaContext';
 
-export const official = new Set(['grace-2','cssrs','clinical-frailty','poisoning-severity','mmrc','wong-baker','saps3','barthel']);
 const references:Record<string,string>={
  news2:'https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/',
  'meld-na':'https://www.hrsa.gov/optn/data-calculators/allocation-calculators/meld-calculator',
@@ -13,22 +13,6 @@ const references:Record<string,string>={
  'ckd-epi-2021':'https://www.kidney.org/professionals/ckd-epi-creatinine-equation-2021',
  'cockcroft-gault':'https://www.kidney.org/professionals/kdoqi/cockcroft-gault-equation-estimating-creatinine-clearance'
 };
-import {wording} from './scoreLanguage';
-export {wording};
-import {formulaContext} from './FormulaContext';
-export function scoreLabel(text:string,lang:string){
- const i=['es','pt','en','zh'].indexOf(lang);
- return base[text as keyof typeof base]?.[i]??dictionary[text as keyof typeof dictionary]?.[i]??text;
-}
-export function applicable(id:string,key:string,v:Record<string,string>){
- if(id==='pecarn-head-injury'&&!['age_years','gcs','altered_mental_status','severe_mechanism'].includes(key))
-  return !!v.age_years&&(Number(v.age_years.replace(',','.'))<2)===['palpable_skull_fracture','nonfrontal_scalp_hematoma','loc_seconds','acting_normally_parent'].includes(key);
- if(id==='kings-college'&&!['paracetamol_related','inr'].includes(key))
-  return !!v.paracetamol_related&&(v.paracetamol_related==='true')!==['age','unfavorable_etiology','jaundice_to_encephalopathy_days','bilirubin_umol_L'].includes(key);
- if(id==='tokyo-biliary'&&!['condition','wbc_10e9_L'].includes(key)&&!key.startsWith('organ_dysfunction.'))
-  return !!v.condition&&(v.condition==='"acute_cholecystitis"')===['palpable_tender_ruq_mass','symptom_duration_h','marked_local_inflammation'].includes(key);
- return true;
-}
 export function ReviewNotice({id,lang}:{id:string;lang:string}){
  const t=wording(lang);
  return <div className="space-y-2 text-sm">

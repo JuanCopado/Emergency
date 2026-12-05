@@ -1,5 +1,5 @@
 import { expect,it } from 'vitest';
-import { summary } from './ProductReview';
+import { summary } from './productSummary';
 it('does not apply a regimen to another strength or route',()=>{
   expect(summary('', 'Toradol · Solução injetável · 10 mg/1 ml','pt')).toBeUndefined();
   expect(summary('47633','NOLOTIL 575 mg','es')).toBeUndefined();

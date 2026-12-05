@@ -3,14 +3,16 @@ import {PediatricPriorities} from './PediatricPriorities';
 import commonReview from './commonReview.json';
 import evidenceLinks from './evidenceLinks.json';
 import {Empiric,EmpiricReview} from './Empiric';
-import {guideReview,ReviewText} from './ReviewText';
-import {urgent,UrgentFlow} from './UrgentFlow';
+import { guideReview } from './guideReview';
+import { ReviewText } from './ReviewText';
+import { hasFlow, urgent } from './flowRegistry';
+import { UrgentFlow } from './UrgentFlow';
 import {SodiumReview} from './SodiumReview';
 import frenchAxes from './axes.fr.json';
 import axes from './axes.json';
 import {DecisionPath} from './DecisionPath';
 import type { CanonicalGuide } from './canonical';
-import { ClinicalFlow, hasFlow } from './ClinicalFlow';
+import { ClinicalFlow } from './ClinicalFlow';
 import { Sedation } from './StudyMap';
 
 function InlineSource({text}:{text:string}) {

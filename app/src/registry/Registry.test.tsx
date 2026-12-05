@@ -2,7 +2,7 @@ import { fireEvent, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import DrugList from '../pages/DrugList';
 import { renderAt } from '../test/render';
-import { normalize } from './Registry';
+import { normalize } from './registryIndex';
 import es0 from './es0.json';
 import es1 from './es1.json';
 import es2 from './es2.json';

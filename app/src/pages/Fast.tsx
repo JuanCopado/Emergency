@@ -1,4 +1,5 @@
-import SingleDose,{singleDoseDrugs} from './SingleDose';
+import SingleDose from './SingleDose';
+import { singleDoseDrugs } from './singleDoseDrugs';
 import QuickPlan from './QuickPlan';
 import {acuteText} from '../i18n/acuteText';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
