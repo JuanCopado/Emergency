@@ -475,6 +475,7 @@ export default function PediatricOutpatient({ drugId, embedded = false, initialP
       <p className="text-sm text-muted">{pediatricCatalog.inventory.regimens} {ui("regímenes ·")} {pediatricCatalog.inventory.drug_groups} {ui("fármacos o combinaciones ·")} {pediatricCatalog.inventory.diagnoses} {ui("diagnósticos. YELLOW: revisión pediátrica/farmacéutica pendiente.")}</p>
     </header>
     {planAvailable && <button type="button" className="btn-primary" onClick={togglePlan}>{planOpen ? ui('Volver al catálogo') : ui('Plan pediátrico por patología · simulación')}</button>}
+    {planOpen && <p><Link className="btn-ghost" to="/treatment-plans">{ui('Planes por patología · urgencias del adulto')}</Link></p>}
     {planOpen ? <FamilyPlan Summary={ResultSummary} Details={Details} translate={planText} /> : selected ? <p><button type="button" className="btn-ghost min-h-11" onClick={back}>{ui("Cambiar fármaco o pauta")}</button></p>
       : <RegimenPicker drug={drug} onPick={pick} onDrug={setDrugParam} />}
     {selected && <RegimenForm key={selected.id} regimen={selected} initialValues={initialPatient} />}

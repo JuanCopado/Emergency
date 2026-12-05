@@ -1,5 +1,6 @@
 import { parsePatientWeight } from '../lib/patientWeight';
 import { parseFiniteDecimal } from '../lib/format';
+import { carePathway, pathwaySelectionError, sequentialPair } from './conditionPlans';
 import { calculationBody, calculatePediatric, findRegimen, numericInput, pediatricCatalog,
   type Calculation, type Fields, type Gate, type Regimen } from './catalog';
 
@@ -48,7 +49,7 @@ export type HistoryField = typeof historyFields[number];
 export type Answers = Record<string, string>;
 export type Line = { regimen: Regimen; values: Answers; indicated: boolean };
 type GatedFact = Gate & { equals: boolean; required: boolean };
-export type RequestLine = { regimen: Regimen; body: Fields; productVerified: boolean; readyForReview: boolean };
+export type RequestLine = { regimen: Regimen; body: Fields; productVerified: boolean; readyForReview: boolean; stage?: string };
 export type PlanResult = RequestLine & ({ response: Calculation; error?: never } | { response?: never; error: string });
 
 const organFacts: GatedFact[] = [
@@ -131,7 +132,7 @@ export function externalProductConcentration(values: Answers) {
   return concentration !== null && concentration > 0 ? concentration : undefined;
 }
 
-function proposedPresentation(regimen: Regimen): Answers {
+export function proposedPresentation(regimen: Regimen): Answers {
   if (regimen.liquid_capable !== true) return { product_selection: 'topical' };
   const concentrations = concentrationsFor(regimen);
   const external = preferredExternalConcentration(regimen);
@@ -178,7 +179,8 @@ export function combinationRestriction(regimenIds: readonly string[]) {
 }
 
 export function defaultAntipyretics(group: string, age: number | null) {
-  const selection = planGroups.find(item => item.key === group);
+  const care = carePathway(group);
+  const selection = care ? { ids: care.slots.flatMap(slot => [...slot.ids]) } : planGroups.find(item => item.key === group);
   if (!selection) return [];
   return analgesia.ids.filter(id => {
     const regimen = findRegimen(id);
@@ -232,7 +234,7 @@ export function contextNeedsAttention(lines: Line[], proposed: Answers) {
 }
 
 export function confirmedBatch(lines: Line[], values: Answers, confirmed: boolean, text: (s: string) => string,
-  externalReviewed = false): RequestLine[] {
+  externalReviewed = false, pathwayKey?: string): RequestLine[] {
   if (!confirmed) throw new Error(text('Confirma los criterios, antecedentes e indicaciones antes de calcular.'));
   const proposed = proposedContext(lines, values);
   if (contextNeedsAttention(lines, proposed))
@@ -243,16 +245,20 @@ export function confirmedBatch(lines: Line[], values: Answers, confirmed: boolea
         line.values.product_selection === 'topical' ? 'yes' : '',
       external_verified: externalReviewed && externalProductConcentration(line.values) !== undefined ? 'yes' : '',
     },
-  })), { ...proposed, weight_reviewed: 'yes' }, text);
+  })), { ...proposed, weight_reviewed: 'yes' }, text, pathwayKey);
 }
 
-export function snapshotPlan(lines: Line[], values: Answers, text: (s: string) => string): RequestLine[] {
+export function snapshotPlan(lines: Line[], values: Answers, text: (s: string) => string, pathwayKey?: string): RequestLine[] {
   const ids = lines.map(line => line.regimen.id);
-  if (!ids.length || duplicateRegimens(lines.map(line => line.regimen)))
+  if (pathwayKey) {
+    const error = pathwaySelectionError(pathwayKey, ids);
+    if (error) throw new Error(text(error));
+  } else if (!ids.length || duplicateRegimens(lines.map(line => line.regimen)))
     throw new Error(text('Elige al menos una pauta compatible, sin principios activos duplicados.'));
   const painCount = ids.filter(isAnalgesic).length;
-  if (ids.length - painCount > 1 ||
+  if (!pathwayKey && (ids.length - painCount > 1 ||
       ids.some(id => !planGroups.some(group => group.ids.some(candidate => candidate === id))))
+    )
     throw new Error(text('Elige una sola pauta principal. Puedes cotejar las alternativas analgésicas por separado.'));
   const restriction = combinationRestriction(ids);
   if (restriction) throw new Error(text(restriction));
@@ -268,7 +274,8 @@ export function snapshotPlan(lines: Line[], values: Answers, text: (s: string) =
     if (!indicated) throw new Error(text('Confirma expresamente la indicación de cada pauta elegida.'));
     const patient: Fields = {
       age_months: age, actual_weight_kg: weight, allergies,
-      active_medications: [...medications, ...lines.filter(other => other.regimen.id !== regimen.id).map(other => other.regimen.drug)],
+      active_medications: [...medications, ...new Set(lines.filter(other => other.regimen.id !== regimen.id &&
+        !sequentialPair(pathwayKey, regimen.id, other.regimen.id)).map(other => other.regimen.drug))],
     };
     if (regimen.weight_basis === 'ideal') {
       const ideal = parsePatientWeight(values.ideal_weight_kg ?? '');
@@ -297,7 +304,8 @@ export function snapshotPlan(lines: Line[], values: Answers, text: (s: string) =
       concentration: text('Concentración'), confirmProduct: text('Confirma la presentación exacta antes de calcular mL'),
     });
     const productVerified = regimen.liquid_capable === true ? Boolean(body.product) : local.product_verified === 'yes';
-    return { regimen, body, productVerified, readyForReview: productVerified &&
+    const stage = pathwayKey ? carePathway(pathwayKey)?.slots.find(slot => slot.ids.includes(regimen.id))?.stage ?? undefined : undefined;
+    return { regimen, body, productVerified, stage, readyForReview: productVerified &&
       facts.every(fact => patient[fact.field] === (fact.required ? fact.equals : !fact.equals)) };
   });
 }

@@ -19,6 +19,7 @@ const PediatricOutpatient = lazy(() => import('./pages/PediatricOutpatient'));
 const Procedures = lazy(() => import('./pages/Procedures'));
 const ClinicalScores = lazy(() => import('./pages/ClinicalScores'));
 const AcuteMedications = lazy(() => import('./pages/AcuteMedications'));
+const AdultTreatmentPlans = lazy(() => import('./pages/AdultTreatmentPlans'));
 const InsulinUci = lazy(() => import('./pages/InsulinUci'));
 const BloodGas = lazy(() => import('./pages/BloodGas'));
 const Corticosteroids = lazy(() => import('./pages/Corticosteroids'));
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="drugs/:id" element={<DrugDetail />} />
           <Route path="calculator" element={<Calculator />} />
           <Route path="acute-medications" element={<AcuteMedications />} />
+          <Route path="treatment-plans" element={import.meta.env.DEV ? <AdultTreatmentPlans /> : <p>Visor de propuestas disponible únicamente en evaluación local. No habilita uso clínico.</p>} />
           <Route path="corticosteroids" element={<Corticosteroids />} />
           <Route path="insulin-uci" element={<InsulinUci />} />
           <Route path="scores" element={<ClinicalScores />} />

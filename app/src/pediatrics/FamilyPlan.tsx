@@ -3,11 +3,12 @@ import { createPortal, flushSync } from 'react-dom';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import { parsePatientWeight } from '../lib/patientWeight';
 import { findRegimen, type Fields, type Regimen, type Value } from './catalog';
+import { carePathway, carePathways, coSelectionRestriction } from './conditionPlans';
 import { ageRestriction, analgesia, calculatePlan, checkedHistory, combinationRestriction, concentrationsFor, confirmedBatch,
   contextNeedsAttention, defaultAntipyretics, durationRange, externalProductConcentration, groupedCriterion, hasBothAntipyretics,
   historyFields, isExternalProduct,
-  parsePlanAge, patientNumberFields, planGroups, planLines, planReviewable, rowCalculated,
-  preferredExternalConcentration, proposedContext, sameCalculations, sharedFacts, verifiedPresentation,
+  parsePlanAge, patientNumberFields, planReviewable, rowCalculated,
+  preferredExternalConcentration, proposedContext, proposedPresentation, sameCalculations, sharedFacts, verifiedPresentation,
   type Answers, type HistoryField, type Line, type PlanResult } from './batchPlan';
 
 type Ui = ReturnType<typeof useClinicalUi>;
@@ -119,9 +120,9 @@ function History({ field, values, change, ui }: {
   </div>;
 }
 
-function Options({ label, ids, age, selected, pick, text, ui, relatedIds, multiple = false }: {
+function Options({ label, ids, age, selected, pick, text, ui, relatedIds, multiple = false, restriction }: {
   label: string; ids: readonly string[]; age: number | null; selected: readonly string[];
-  pick: (id: string) => void; text: RegimenText; ui: Ui; relatedIds?: readonly string[]; multiple?: boolean;
+  pick: (id: string) => void; text: RegimenText; ui: Ui; relatedIds?: readonly string[]; multiple?: boolean; restriction?: (id: string) => string;
 }) {
   return <fieldset className="space-y-2">
     <legend className="font-bold">{label}</legend>
@@ -129,7 +130,7 @@ function Options({ label, ids, age, selected, pick, text, ui, relatedIds, multip
     {ids.map(id => {
       const regimen = findRegimen(id);
       if (!regimen) return null;
-      const unavailable = ageRestriction(regimen, age) || (relatedIds ? combinationRestriction([id, ...relatedIds]) : '');
+      const unavailable = ageRestriction(regimen, age) || restriction?.(id) || (relatedIds ? combinationRestriction([id, ...relatedIds]) : '');
       const descriptionId = `family-plan-${id}-description`;
       return <div key={id} className="rounded-xl border border-border p-3">
         <label className="flex min-h-11 items-center gap-2 font-semibold">
@@ -283,6 +284,7 @@ function PlanTable({ rows, Details, translate, ui, printHeader }: {
           const presentation = verifiedPresentation(row);
           return <tr key={regimen.id} className="border-b border-border align-top" role={printHeader ? undefined : 'row'}>
             <th scope="row" className="p-2 text-start" role={printHeader ? undefined : 'rowheader'}>{translate.drug(regimen)}
+              {row.stage && <p className="font-semibold">{ui(row.stage)}</p>}
               {calculated && presentation && <p className="font-normal">
                 {presentation.label ? <>{presentation.label} · </> : <>{ui('Presentación externa cotejada')} · </>}
                 <Details value={presentation.concentration} /> mg/mL
@@ -340,9 +342,11 @@ function PlanReview({ rows, group, Summary, Details, translate, ui }: {
 }) {
   return <>
     <h3 className="text-lg font-bold">{ui(planTitle)} · {group}</h3>
+    <PlanCare label={group} ui={ui} />
     <p className="text-sm">{ui(interactionNotice)}</p>
     {hasBothAntipyretics(rows.map(row => row.regimen.id)) && <AntipyreticNotice ui={ui} />}
-    <PlanTable rows={rows} Details={Details} translate={translate} ui={ui} />
+    {rows.length ? <PlanTable rows={rows} Details={Details} translate={translate} ui={ui} />
+      : <p>{ui('No se incluyen medicamentos en esta propuesta. Revisa las medidas y el seguimiento.')}</p>}
     {rows.map(row => <section key={row.regimen.id} className="space-y-2 border-t border-border pt-3" style={{ breakInside: 'avoid' }}>
       <h4 className="font-bold">{translate.drug(row.regimen)}</h4>
       {row.error && <p role="alert" className="text-danger">{ui(row.error)}</p>}
@@ -358,6 +362,18 @@ function PlanReview({ rows, group, Summary, Details, translate, ui }: {
   </>;
 }
 
+function PlanCare({ label, ui, printing = false }: { label: string; ui: Ui; printing?: boolean }) {
+  const plan = carePathways.find(item => item.label === label);
+  if (!plan) return null;
+  const sources = <ul className="list-disc ps-5">{plan.sources.map(url => <li key={url} className="break-words"><a className="underline" href={url} target="_blank" rel="noreferrer">{url}</a></li>)}</ul>;
+  return <section className="space-y-2 rounded-xl border border-border p-3">
+    <h4 className="font-semibold">{ui('Medidas de apoyo, seguimiento y reevaluación')}</h4>
+    <ul className="list-disc space-y-2 ps-5">{plan.care.map(text => <li key={text}>{ui(text)}</li>)}</ul>
+    <p className="text-sm">{ui('Las opciones no incluidas no forman parte del tratamiento propuesto. Comprueba los motivos y las condiciones de cada bloque al validar.')}</p>
+    {printing ? <>{ui('Fuentes del plan y de sus alternativas')}{sources}</> : <details><summary>{ui('Fuentes del plan y de sus alternativas')}</summary>{sources}</details>}
+  </section>;
+}
+
 function PlanPrint({ rows, group, patientContext, Summary, Details, translate, ui }: {
   rows: PlanResult[]; group: string; patientContext: ReactNode; Summary: Summary; Details: Details; translate: RegimenText; ui: Ui;
 }) {
@@ -369,6 +385,8 @@ function PlanPrint({ rows, group, patientContext, Summary, Details, translate, u
     {hasBothAntipyretics(rows.map(row => row.regimen.id)) && <AntipyreticNotice linked={false} ui={ui} />}
   </div>;
   return <article className="pediatric-print-sheet family-sheet">
+    <table className="family-sheet__detail"><thead><tr><th>{header(`${ui('Medidas de apoyo y seguimiento')} · ${group}`)}</th></tr></thead>
+      <tbody><tr><td><PlanCare label={group} ui={ui} printing /></td></tr></tbody></table>
     <PlanTable rows={rows} Details={Details} translate={translate} ui={ui} printHeader={header(`${ui(planTitle)} · ${group}`)} />
     <p className="family-sheet__notice">{ui(interactionNotice)}</p>
     {rows.map(row => <section key={row.regimen.id} className="family-sheet__chapter">
@@ -387,7 +405,7 @@ export default function FamilyPlan({ Summary, Details, translate }: {
   const ui = useClinicalUi();
   const [values, setValues] = useState<Answers>({});
   const [groupKey, setGroup] = useState('');
-  const [primaryId, setPrimary] = useState('');
+  const [slotIds, setSlots] = useState<Record<string, string>>({});
   const [painIds, setPain] = useState<string[]>([]);
   const [local, setLocal] = useState<Record<string, Answers>>({});
   const [result, setResult] = useState<PlanResult[]>([]);
@@ -396,6 +414,7 @@ export default function FamilyPlan({ Summary, Details, translate }: {
   const [review, setReview] = useState(false);
   const [approved, setApproved] = useState(false);
   const [printable, setPrintable] = useState(false);
+  const [prepared, setPrepared] = useState(false);
   const [contextConfirmed, setContextConfirmed] = useState(false);
   const [externalReviewed, setExternalReviewed] = useState(false);
   const revision = useRef(0);
@@ -404,9 +423,12 @@ export default function FamilyPlan({ Summary, Details, translate }: {
     revision.current += 1;
     request.current?.abort();
   }, []);
-  const group = planGroups.find(item => item.key === groupKey);
+  const group = carePathway(groupKey);
   const age = parsePlanAge(values.age_months);
-  const lines = planLines(groupKey, primaryId, painIds, local);
+  const lines: Line[] = [...Object.values(slotIds), ...painIds].filter(Boolean).flatMap(id => {
+    const regimen = findRegimen(id);
+    return regimen ? [{ regimen, values: { ...proposedPresentation(regimen), ...local[id] }, indicated: false }] : [];
+  });
   const externalProducts = lines.flatMap(({ regimen, values }) => {
     const concentration = externalProductConcentration(values);
     return concentration === undefined ? [] : [{ regimen, concentration }];
@@ -417,7 +439,7 @@ export default function FamilyPlan({ Summary, Details, translate }: {
   const realWeight = parsePatientWeight(values.actual_weight_kg ?? '');
   const idealWeight = parsePatientWeight(values.ideal_weight_kg ?? '');
   const compareWeights = realWeight !== null && idealWeight !== null && idealWeight !== realWeight;
-  const groupLabel = group ? (group.key.startsWith('catalog:') ? translate.diagnosis(findRegimen(group.ids[0] ?? '')!) : ui(group.label)) : '';
+  const groupLabel = group?.label ?? '';
 
   function invalidate() {
     revision.current += 1;
@@ -429,11 +451,14 @@ export default function FamilyPlan({ Summary, Details, translate }: {
     setPrintable(false);
     setContextConfirmed(false);
     setResult([]);
+    setPrepared(false);
   }
 
   function resetSelections(group: string, months: number | null) {
-    setPrimary('');
-    setPain(defaultAntipyretics(group, months));
+    const plan = carePathway(group);
+    setSlots(Object.fromEntries((plan?.slots ?? []).map(slot => [slot.key, slot.optional ? '' :
+      slot.ids.find(id => { const regimen = findRegimen(id); return regimen && !ageRestriction(regimen, months); }) ?? ''])));
+    setPain(plan?.pain ? defaultAntipyretics(group, months) : []);
     setLocal({});
     setExternalReviewed(false);
   }
@@ -458,15 +483,15 @@ export default function FamilyPlan({ Summary, Details, translate }: {
     setGroup(key);
   }
 
-  function pickPrimary(id: string) {
+  function pickSlot(slot: string, id: string) {
     invalidate();
     setExternalReviewed(false);
     setLocal(old => {
       const next = { ...old };
-      delete next[primaryId];
+      delete next[slotIds[slot] ?? ''];
       return next;
     });
-    setPrimary(id);
+    setSlots(old => ({ ...old, [slot]: id }));
   }
 
   function pickPain(id: string) {
@@ -507,17 +532,19 @@ export default function FamilyPlan({ Summary, Details, translate }: {
     setError('');
     if (!print) {
       setResult([]);
+      setPrepared(false);
       setReview(false);
       setApproved(false);
     }
     try {
       if (print && !approved) return;
-      const snapshot = confirmedBatch(lines, values, contextConfirmed, ui, externalReviewed);
+      const snapshot = confirmedBatch(lines, values, contextConfirmed, ui, externalReviewed, groupKey);
       const fresh = await calculatePlan(snapshot, controller.signal);
       if (revision.current !== token) return;
       if (!print) {
         setResult(fresh);
-      } else if (!sameCalculations(result, fresh)) {
+        setPrepared(true);
+      } else if ((result.length || fresh.length) && !sameCalculations(result, fresh)) {
         setResult(fresh);
         setReview(false);
         setApproved(false);
@@ -537,7 +564,7 @@ export default function FamilyPlan({ Summary, Details, translate }: {
     }
   }
 
-  const reviewable = planReviewable(result);
+  const reviewable = prepared && (result.length ? planReviewable(result) : group?.slots.every(slot => slot.optional));
   return <div className="space-y-4">
     <section className="card space-y-3 p-4">
       <h2 className="text-xl font-bold">{ui('Plan pediátrico por patología')}</h2>
@@ -551,20 +578,21 @@ export default function FamilyPlan({ Summary, Details, translate }: {
       <label className="block">{ui('Patología o indicación')}
         <select className="input" value={groupKey} onChange={event => chooseGroup(event.target.value)}>
           <option value="">{ui('Seleccionar indicación')}</option>
-          {planGroups.map(item => <option value={item.key} key={item.key}>{item.key.startsWith('catalog:')
-            ? translate.diagnosis(findRegimen(item.ids[0] ?? '')!) : ui(item.label)}</option>)}
+          {carePathways.map(item => <option value={item.key} key={item.key}>{ui(item.label)}</option>)}
         </select>
       </label>
     {group && <div className="space-y-4 border-t border-border pt-3">
-      {group.key !== analgesia.key && <Options label={groupLabel} ids={group.ids} selected={[primaryId]} age={age}
-        pick={pickPrimary} text={translate} ui={ui} />}
-      <Options label={ui('Analgesia o antitérmicos para valorar')}
-        ids={analgesia.ids} selected={painIds} age={age} pick={pickPain} text={translate} ui={ui} relatedIds={group.ids} multiple />
+      <PlanCare label={groupLabel} ui={ui} />
+      {group.slots.map(slot => <Options key={slot.key} label={ui(slot.label)} ids={slot.ids}
+        selected={slotIds[slot.key] ? [slotIds[slot.key]!] : []} age={age} pick={id => pickSlot(slot.key, id)} text={translate} ui={ui}
+        restriction={id => coSelectionRestriction(groupKey,[id,...Object.entries(slotIds).filter(([key])=>key!==slot.key).map(([,value])=>value)])} />)}
+      {group.pain && <Options label={ui('Analgesia o antitérmicos para valorar')}
+        ids={analgesia.ids} selected={painIds} age={age} pick={pickPain} text={translate} ui={ui} multiple />}
       <p className="text-sm">{ui('Revisa las opciones preseleccionadas y desmarca las que no correspondan al caso simulado.')}</p>
       {hasBothAntipyretics(painIds) && <AntipyreticNotice ui={ui} />}
     </div>}
     </section>
-    {lines.length > 0 && <section className="card space-y-4 p-4">
+    {group && <section className="card space-y-4 p-4">
       <h3 className="font-bold">{ui('Presentaciones y confirmación')}</h3>
       <p className="text-sm">{ui('Comprueba el envase de cada presentación propuesta. Las preferencias externas requieren además cotejar la ficha técnica exacta antes de mostrar mL.')}</p>
       {needsIdeal && <div className="space-y-1">
@@ -587,24 +615,23 @@ export default function FamilyPlan({ Summary, Details, translate }: {
         checked={contextConfirmed} disabled={pendingContext} change={yes => { invalidate(); setContextConfirmed(yes); }} />
       {pendingContext && <p className="text-sm text-warn">{ui('Aclara los antecedentes o criterios pendientes para poder confirmar el conjunto.')}</p>}
     </section>}
-    <button type="button" className="btn-primary min-h-11" disabled={busy || !lines.length || !contextConfirmed} onClick={() => void execute()}>
+    <button type="button" className="btn-primary min-h-11" disabled={busy || !group || !contextConfirmed} onClick={() => void execute()}>
       {busy ? ui('Calculando…') : ui('Calcular seleccionados')}
     </button>
     {error && <p role="alert" className="text-danger">{error}</p>}
-    {result.length > 0 && <section className="card space-y-3 p-4" aria-label={ui('Propuesta de plan para revisión médica')}>
+    {prepared && <section className="card space-y-3 p-4" aria-label={ui('Propuesta de plan para revisión médica')}>
       <PlanReview rows={result} group={groupLabel} Summary={Summary} Details={Details} translate={translate} ui={ui} />
       {reviewable ? <>
-        <Check label={ui('He revisado todas las pautas, presentaciones, alertas, alergias, duplicidades e interacciones de la simulación.')}
-          checked={review} disabled={busy} change={yes => { setReview(yes); setApproved(false); }} />
+        <p id="whole-plan-review" className="text-sm">{ui('Al validar confirmo mi revisión del plan completo: medidas, medicamentos elegidos y no incluidos, presentaciones, alertas, interacciones y seguimiento. Alcance exclusivo de esta simulación.')}</p>
         <div className="flex flex-wrap gap-2">
-          <button type="button" className="btn-primary" disabled={!review || busy || approved} onClick={() => setApproved(true)}>
-            {ui('Validar conjunto para revisión médica')}
+          <button type="button" className="btn-primary" aria-describedby="whole-plan-review" disabled={busy || approved} onClick={() => { setReview(true); setApproved(true); }}>
+            {ui('Validar plan completo')}
           </button>
           {approved && <button type="button" className="btn-ghost" disabled={busy} onClick={() => void execute(true)}>
             {ui('Imprimir o guardar PDF de simulación')}
           </button>}
         </div>
-        {approved && <p role="status">{ui('Propuesta revisada en simulación. No constituye una orden ni autoriza el uso clínico.')}</p>}
+        {approved && review && <p role="status">{ui('Propuesta revisada en simulación. No constituye una orden ni autoriza el uso clínico.')}</p>}
       </> : <p className="font-semibold text-warn">{ui('El conjunto no está listo para validarse. Completa las líneas y revisa los bloqueos.')}</p>}
     </section>}
     {printable && createPortal(<PlanPrint rows={result} group={groupLabel}

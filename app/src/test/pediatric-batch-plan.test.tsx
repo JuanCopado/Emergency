@@ -299,6 +299,8 @@ describe('plan through the development entry point', () => {
   it('keeps excluded alternatives mutually exclusive and visibly abstains at the exact edge', async () => {
     await baseUi();
     selectOtitis();
+    expect(screen.getByRole('radio', { name: /(?:fenazona|phenazone)/i })).toBeDisabled();
+    fireEvent.click(within(screen.getByRole('group', {name:'Antibiótico · solo si está indicado'})).getByRole('button',{name:'Quitar selección de este grupo'}));
     fireEvent.click(screen.getByRole('radio', { name: /(?:fenazona|phenazone)/i }));
     expect(screen.getByRole('radio', { name: /^amoxicilina$/i })).not.toBeChecked();
     expect(screen.getByRole('radio', { name: /(?:fenazona|phenazone)/i })).toBeChecked();
@@ -316,15 +318,12 @@ describe('plan through the development entry point', () => {
     expect(screen.getByRole('checkbox', { name: /^ibuprofeno$/i })).toBeChecked();
     change(screen.getByLabelText('Patología o indicación'), 'urticaria');
     expect(screen.getByLabelText('Peso real (kg)')).toHaveValue('15');
-    expect(screen.getByRole('checkbox', { name: /^ibuprofeno$/i })).toBeDisabled();
+    expect(screen.queryByRole('checkbox', { name: /^ibuprofeno$/i })).not.toBeInTheDocument();
     const eligible = screen.getAllByRole('radio', { name: /^cetirizin[ae]$/i }).find(radio => !(radio as HTMLInputElement).disabled);
     expect(eligible).toBeDefined();
     if (eligible) fireEvent.click(eligible);
-    const excluded = screen.getByRole('checkbox', { name: /^ibuprofeno$/i });
-    expect(excluded).not.toBeChecked();
-    expect(excluded).toBeDisabled();
-    expect(screen.getByRole('checkbox', { name: /^paracetamol$/i })).toBeEnabled();
-    expect(screen.getByText(/precaución sobre AINE/)).toBeVisible();
+    expect(screen.queryByRole('checkbox', { name: /^ibuprofeno$/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('checkbox', { name: /^paracetamol$/i })).not.toBeInTheDocument();
   });
 
   it('revalidates the reviewed snapshot and blocks PDF if safety changed', async () => {
@@ -341,8 +340,7 @@ describe('plan through the development entry point', () => {
     fireEvent.click(confirmContext());
     calculate();
     await screen.findByRole('table');
-    fireEvent.click(screen.getByLabelText(/He revisado todas/));
-    fireEvent.click(screen.getByRole('button', { name: /Validar conjunto/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Validar plan completo/ }));
     expect(document.querySelector('.family-sheet')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /Imprimir o guardar/ }));
     await screen.findByText(/El resultado o las alertas cambiaron/);
@@ -368,14 +366,14 @@ describe('plan through the development entry point', () => {
     fireEvent.click(confirmContext());
     calculate();
     await screen.findByRole('table');
-    fireEvent.click(screen.getByLabelText(/He revisado todas/));
-    fireEvent.click(screen.getByRole('button', { name: /Validar conjunto/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Validar plan completo/ }));
     fireEvent.click(screen.getByRole('button', { name: /Imprimir o guardar/ }));
     await waitFor(() => expect(print).toHaveBeenCalledTimes(1));
     expect(fetcher).toHaveBeenCalledTimes(2);
     expect(captured?.querySelector('details')).toBeNull();
     expect(captured?.querySelector('.family-sheet__overview thead')).toHaveTextContent('SIMULACIÓN · NO USAR EN PACIENTES');
-    const details = captured?.querySelector('.family-sheet__detail');
+    expect(captured?.querySelector('.family-sheet__detail')).toHaveTextContent('Medidas de apoyo y seguimiento');
+    const details = captured?.querySelector('.family-sheet__chapter .family-sheet__detail');
     expect(details?.querySelector('thead')).toHaveTextContent(/SIMULACIÓN.*amoxicilina.*Edad en meses 60.*15/i);
     expect(details?.querySelector('tbody')).toHaveTextContent('Fuente sintética');
     expect(details?.querySelector('tbody')).toHaveTextContent('https://example.invalid/source');
