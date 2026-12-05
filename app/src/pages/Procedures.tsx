@@ -1,3 +1,4 @@
+import publications from '../clinical-guides/procedurePublications.json';
 import {ShockEnergy} from '../clinical-guides/ShockEnergy';
 import {levelLabel} from '../clinical-guides/levelLabel';
 import {Ventilation} from '../components/Ventilation';
@@ -42,6 +43,19 @@ function readEs(text=''){
    .replaceAll('ERC/RCUK 2025 ALS','ERC/RCUK 2025 de soporte vital avanzado')
    .replaceAll('pulsed biphasic','onda bifásica pulsada').replaceAll('FV/pVT','FV/TV sin pulso').replace(/\bROSC\b/g,'recuperación de la circulación espontánea').replaceAll('Adult ALS','soporte vital avanzado del adulto').replace(/\bALS\b/g,'soporte vital avanzado').replaceAll('YELLOW','Amarillo').replaceAll('ARDS','SDRA');
 }
+
+function ProcedureText({ text, technique = false }: { text: string; technique?: boolean }) {
+  // Only the author's explicit numbering defines ordered steps. Preserve conditions and alternatives together.
+  if (technique && text.startsWith('1) ')) {
+    const steps = text.split(/;\s+(?=\d+\)\s)/);
+    if (steps.length > 1 && steps.every((step, index) => step.startsWith(`${index + 1}) `))) {
+      return <ol className="list-decimal space-y-2 ps-6">{steps.map((step, index) =>
+        <li key={index}>{step.slice(step.indexOf(') ') + 2)}</li>)}</ol>;
+    }
+  }
+  return hasMarkdown(text) ? <MiniMarkdown text={text} /> : <p className="whitespace-pre-line">{text}</p>;
+}
+
 export default function Procedures() {
   const { i18n } = useTranslation();
   const ui = useClinicalUi();
@@ -53,8 +67,9 @@ export default function Procedures() {
   const [level, setLevel] = useState('');
   const [showAll, setShowAll] = useState(false);
   const procedure = id ? getCanonicalProcedure(id.toUpperCase()) : undefined;
-  const original=procedure && getProcedureSheet(procedure.id);
-  const sheet=original&&i18n.resolvedLanguage==='es'&&import.meta.env.DEV?{...original,provenance:{...original.provenance,family_preamble:readEs(original.provenance.family_preamble),sections:Object.fromEntries(Object.entries(original.provenance.sections).map(([k,v])=>[k,readEs(v)]))}}:original;
+  const sheet = procedure && getProcedureSheet(procedure.id);
+  const displayText = i18n.resolvedLanguage === 'es' && import.meta.env.DEV ? readEs : (text: string) => text;
+  const references = procedure ? publications.filter(entry => entry.procedures.includes(procedure.id)) : [];
   if (id) return <div lang="es" className="space-y-4">
     <Link className="btn-ghost" to="/procedures">← Procedimientos</Link>
     {!procedure ? <h1 className="text-2xl font-bold">Procedimiento no encontrado</h1> : <article className="clinical-guide-sheet space-y-4">
@@ -70,32 +85,61 @@ export default function Procedures() {
       </div>
       {import.meta.env.DEV&&procedure.id==="PROC-AIR-021"&&<Ventilation/>}
       {sheet ? <>
-        <ShockEnergy id={id} lang="es"/>
-        <nav className="no-print flex flex-wrap gap-2" aria-label="Secciones del procedimiento">
-          {['STOP', 'Confirmación', 'Técnica paso a paso', 'Complicaciones', 'Fuentes'].map(title => <a key={title} href={`#${sectionId(title)}`} className="btn-ghost">{title==="STOP"?"Detener y reevaluar":title}</a>)}
-        </nav>
-        <p className="text-sm text-muted">Ficha de consulta · revisión clínica pendiente · no sustituye entrenamiento ni revisión clínica.</p>
-        {import.meta.env.DEV&&<section className="card space-y-3 p-4" data-testid="procedure-actions">
-          <h2 className="font-bold">Secuencia de actuación</h2>
-          <div className="grid gap-2 sm:grid-cols-3">{['Material','Preparación','Técnica paso a paso','Confirmación','Después','Documentación'].map((k,i)=><a key={k} className="rounded-lg border border-border p-2" href={'#'+sectionId(k)}>{i+1} · {k}</a>)}</div>
-          <p className="font-semibold text-warn">Detener y reevaluar · {sheet.provenance.sections.STOP}</p>
-          <div id="medicacion" className="flex flex-wrap gap-2">
-          {id==='PROC-AIR-011'&&<a className="btn-ghost" href="#topica">Lidocaína tópica y sedación mínima</a>}
+        <ShockEnergy id={procedure.id} lang="es"/>
+        <section className="card space-y-3 p-4" data-testid="procedure-actions" aria-labelledby="procedure-sequence">
+          <h2 id="procedure-sequence" className="text-lg font-bold">Secuencia de actuación</h2>
+          <nav aria-label="Recorrido del procedimiento">
+            <ol className="grid gap-2 sm:grid-cols-3">
+              <li className="rounded-lg border border-border p-3"><a className="font-semibold underline" href={'#'+sectionId('Indicaciones')}>1. Valorar la indicación</a>
+                <a className="block underline" href={'#'+sectionId('Contraindicaciones/precauciones')}>Revisar las precauciones</a></li>
+              <li className="rounded-lg border border-border p-3"><a className="font-semibold underline" href={'#'+sectionId('Preparación')}>2. Preparar y realizar</a>
+                <a className="block underline" href={'#'+sectionId('Técnica paso a paso')}>Técnica paso a paso</a></li>
+              <li className="rounded-lg border border-border p-3"><a className="font-semibold underline" href={'#'+sectionId('Confirmación')}>3. Comprobar el resultado</a>
+                <a className="block underline" href={'#'+sectionId('Después')}>Cuidados posteriores</a></li>
+            </ol>
+            <div className="mt-2 flex flex-wrap gap-3"><a className="font-semibold text-danger underline" href={'#'+sectionId('STOP')}>Cuándo detenerse y reevaluar</a>
+              <a className="underline" href={'#'+sectionId('Complicaciones')}>Complicaciones</a>
+              <a className="underline" href={'#'+sectionId('Fuentes')}>Referencias de esta técnica</a></div>
+          </nav>
+          {procedure.id === 'PROC-AIR-010' && <Link className="btn-primary" to="/guides/airway-rsi">Intubación de secuencia rápida del adulto · algoritmo y fármacos</Link>}
+          {import.meta.env.DEV && <div id="medicacion" className="flex flex-wrap gap-2">
+          {procedure.id==='PROC-AIR-011'&&<a className="btn-ghost" href="#topica">Lidocaína tópica y sedación mínima</a>}
           {/sedaci|sedoanalges|analgesia/i.test([sheet.provenance.sections.Preparación,sheet.provenance.sections['Técnica paso a paso']].join(' '))&&<Link className="btn-ghost" to={/pediátric|lactante/i.test(sheet.name+sheet.family)?'/guides/pediatric-procedural-sedation':'/guides/sedoanalgesia'}>Consultar sedoanalgesia</Link>}
           <Link className="btn-ghost" to="/drugs">Consultar fármacos</Link>
           <Link className="btn-ghost" to="/acute-medications">Pautas de urgencias</Link>
           <Link className="btn-ghost" to="/calculator">Dosis y perfusiones</Link>
-          </div>
-        </section>}
-        <section className="card p-4" aria-label="Preámbulo canónico">{hasMarkdown(sheet.provenance.family_preamble) ? <MiniMarkdown text={sheet.provenance.family_preamble} /> : <p className="whitespace-pre-line">{sheet.provenance.family_preamble}</p>}</section>
-        {/* Every source section is rendered verbatim once. Safety boxes lead the technique. */}
-        {['Objetivo', 'Indicaciones', 'Contraindicaciones/precauciones', 'STOP', 'Confirmación', ...Object.keys(sheet.provenance.sections).filter(k => !['Objetivo', 'Indicaciones', 'Contraindicaciones/precauciones', 'STOP', 'Confirmación', 'Fuentes', 'QA'].includes(k))].map(title => {
-          const content = sheet.provenance.sections[title];
-          if (!content) return null;
-          const tone = title === 'STOP' ? 'border-danger text-danger' : title === 'Confirmación' ? 'border-ok' : title === 'Contraindicaciones/precauciones' ? 'border-warn' : '';
+          </div>}
+        </section>
+        <section className="card p-4" aria-label="Preámbulo canónico">
+          <ProcedureText text={displayText(sheet.provenance.family_preamble)} />
+        </section>
+        {['Objetivo', 'Indicaciones', 'Contraindicaciones/precauciones', 'decision', 'Material', 'Anatomía', 'Preparación', 'Técnica paso a paso',
+          ...Object.keys(sheet.provenance.sections).filter(title => !['Objetivo', 'Indicaciones', 'Contraindicaciones/precauciones', 'Material', 'Anatomía', 'Preparación', 'Técnica paso a paso', 'STOP', 'Confirmación', 'Fuentes', 'QA'].includes(title))].map(title => {
+          if (title === 'decision') return <section key={title} aria-labelledby="procedure-decisions" className="card space-y-3 p-4">
+            <h2 id="procedure-decisions" className="text-lg font-bold">Puntos de decisión durante la técnica</h2>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <section id={sectionId('STOP')} aria-label="STOP" className="rounded-lg border-s-4 border-danger p-3">
+                <h3 className="font-bold text-danger">Detener y reevaluar</h3>
+                <ProcedureText text={displayText(sheet.provenance.sections.STOP ?? '')} />
+                <a className="underline" href={sheet.rescue?.length || sheet.escalation?.length ? '#procedure-rescue' : '#'+sectionId('Complicaciones')}>
+                  {sheet.rescue?.length || sheet.escalation?.length ? 'Ver rescate y escalada' : 'Revisar complicaciones'}
+                </a>
+              </section>
+              <section id={sectionId('Confirmación')} aria-label="Confirmación" className="rounded-lg border-s-4 border-ok p-3">
+                <h3 className="font-bold">Confirmar el resultado</h3>
+                <ProcedureText text={displayText(sheet.provenance.sections.Confirmación ?? '')} />
+                <a className="underline" href={'#'+sectionId('Después')}>Cuidados tras la confirmación</a>
+              </section>
+            </div>
+          </section>;
+          const source = sheet.provenance.sections[title];
+          if (!source) return null;
+          const content = displayText(source);
+          const tone = title === 'Contraindicaciones/precauciones' ? 'border-warn' : '';
           return <section id={sectionId(title)} key={title} className={`card p-4 ${tone}`} aria-label={title}>
-            <h2 className="text-lg font-bold">{title === 'STOP' ? '⛔ ' : title === 'Confirmación' ? '✓ ' : ''}{title==='STOP'?'Detener y reevaluar':title}</h2>
-            {import.meta.env.DEV&&id==='PROC-AIR-011'&&title==='Técnica paso a paso'?<div className="space-y-3">
+            <h2 className="text-lg font-bold">{title}</h2>
+            {import.meta.env.DEV&&procedure.id==='PROC-AIR-011'&&title==='Técnica paso a paso'?<div className="space-y-3">
+              <ProcedureText text={content} />
               <p className="font-bold">Intubación traqueal con el paciente despierto · adultos · equipo experto</p>
               <ol className="list-decimal space-y-3 ps-6">
                 <li>Explicar la técnica y obtener consentimiento. Acordar quién dirige, quién vigila y qué hacer si fracasa. Comprobar aspiración, dispositivo, tubo y material de rescate.</li>
@@ -107,21 +151,38 @@ export default function Procedures() {
               </ol>
               <p className="rounded-lg border border-warn p-3"><strong>Si falla</strong> · Pedir ayuda, oxigenar y reevaluar tras cada intento. Máximo de tres intentos y uno adicional por un operador más experto. Si fracasa y es posible aplazar, suspender el procedimiento. Ante deterioro, activar el <Link className="underline" to="/procedures/PROC-AIR-012">algoritmo de vía aérea difícil</Link>.</p>
               <a className="underline" target="_blank" rel="noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7078877/">DAS · Intubación traqueal despierta en adultos · recomendaciones y medicación</a>
-              <details><summary>Resumen de la ficha original</summary><p>{content}</p></details>
-            </div>:<div className="mt-2 leading-relaxed">{hasMarkdown(content) ? <MiniMarkdown text={content} /> : <p className="whitespace-pre-line">{content}</p>}</div>}
+            </div>:<div className="mt-2 leading-relaxed"><ProcedureText text={content} technique={title === 'Técnica paso a paso'} /></div>}
           </section>;
         })}
-        {(sheet.rescue?.length || sheet.escalation?.length) ? <section className="card border-warn p-4" aria-label="Rescate y escalada">
+        {(sheet.rescue?.length || sheet.escalation?.length) ? <section id="procedure-rescue" className="card border-warn p-4" aria-label="Rescate y escalada">
           <h2 className="text-lg font-bold">⚠ Rescate / escalada</h2>
-          {(['rescue', 'escalation'] as const).filter(key => sheet[key]?.length).map(key => <div key={key} className="mt-2"><h3 className="font-semibold">{key === 'rescue' ? 'Rescate' : 'Escalada'}</h3>{sheet[key]?.map((line, i) => <p key={i}>{readEs(line)}</p>)}</div>)}
+          {(['rescue', 'escalation'] as const).map(key => {
+            const lines = sheet[key]?.filter(line => key === 'rescue' || !sheet.rescue?.includes(line));
+            return lines?.length ? <div key={key} className="mt-2">
+              <h3 className="font-semibold">{key === 'rescue' ? 'Rescate' : 'Escalada'}</h3>
+              {lines.map((line, i) => <p key={i}>{displayText(line)}</p>)}
+            </div> : null;
+          })}
         </section> : null}
-        <details open id={sectionId('Fuentes')} className="card p-4">
-          <summary className="min-h-[44px] cursor-pointer font-bold">Fuentes y estado de revisión</summary>
-          <div className="mt-2">{hasMarkdown(sheet.provenance.sections.Fuentes ?? '') ? <MiniMarkdown text={sheet.provenance.sections.Fuentes ?? ''} /> : <p className="whitespace-pre-line">{sheet.provenance.sections.Fuentes}</p>}</div>
-          <p className="mt-2">{sheet.provenance.sections.QA}</p>
-          <p className="mt-2 text-sm">Fuente canónica: clinical/{sheet.provenance.source_path}</p>
-          {original&&sheet!==original&&<details><summary>Consultar fuente original sin adaptar</summary>{[original.provenance.family_preamble,...Object.values(original.provenance.sections),...(original.rescue??[]),...(original.escalation??[])].map((text,i)=><div key={i}>{hasMarkdown(text)?<MiniMarkdown text={text}/>:<p>{text}</p>}</div>)}</details>}
-        </details>
+        <section id={sectionId('Fuentes')} className="card space-y-2 p-4" aria-labelledby="procedure-bibliography">
+          <h2 id="procedure-bibliography" className="text-lg font-bold">Referencias y revisión de la técnica</h2>
+          <ProcedureText text={sheet.provenance.sections.Fuentes ?? ''} />
+          {(['recorded', 'additional'] as const).map(kind => {
+            const entries = references.filter(reference => reference.kind === kind);
+            if (!entries.length) return null;
+            return <div key={kind}>
+              <h3 className="font-semibold">{kind === 'recorded' ? 'Referencias de la ficha' : 'Lecturas complementarias de alcance específico'}</h3>
+              <ul className="mt-1 list-disc space-y-1 ps-5">
+                {entries.map(reference => <li key={reference.url}>
+                  <a className="underline" href={reference.url} target="_blank" rel="noreferrer">{reference.title}</a>
+                  <span className="hidden break-all text-xs print:inline"> · {reference.url}</span>
+                </li>)}
+              </ul>
+            </div>;
+          })}
+          <p>{sheet.provenance.sections.QA}</p>
+          <p className="text-sm">Ficha de Emergency · {procedure.id} · {procedure.family}</p>
+        </section>
       </> : <p role="alert">Ficha canónica no disponible. No se puede mostrar la técnica.</p>}
     </article>}
   </div>;

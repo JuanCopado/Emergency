@@ -9,7 +9,7 @@ import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 const app = fileURLToPath(new URL('..', import.meta.url));
 const dist = resolve(app, 'dist');
 const compact = (value) => value.replace(/\s+/g, '');
-const needle = 'BP below 160/100 mm Hg within the next 2 to 6 hours';
+const needle = 'BP below 160/100 mm Hg during the following 2 to 6 hours';
 const warnings = [];
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
@@ -24,6 +24,7 @@ const result = {
 };
 try {
   const context = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1366, height: 900 } });
+  await context.addInitScript(() => localStorage.setItem('emergency.lang', 'en'));
   await context.route('**/*', async (route) => {
     const url = new URL(route.request().url());
     if (url.origin !== 'https://cardio04.test') return route.abort();
@@ -39,10 +40,10 @@ try {
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(`https://cardio04.test${prefix}/hypertensive-emergencies`, { waitUntil: 'networkidle' });
-    const body = await page.locator('.canonical-body').innerText();
-    for (const fragment of [needle, 'only if clinically stable', 'nonpregnant, nonstroke adults', 'SBP by no more than 25% within the first hour', 'aortic dissection, acute stroke, pulmonary edema, ACS or pre-eclampsia/eclampsia']) assert.ok(body.includes(fragment), `DOM missing ${fragment}`);
+    const body = await page.getByTestId('guide-safety-context').innerText();
+    for (const fragment of [needle, 'Only if clinically stable', 'nonpregnant adults without stroke', 'systolic pressure to 25% or less in the first hour', 'Aortic dissection, acute stroke, pulmonary edema, ACS and pre-eclampsia/eclampsia']) assert.ok(body.includes(fragment), `DOM missing ${fragment}`);
     await page.emulateMedia({ media: 'print' });
-    assert.equal(await page.locator('.canonical-body').evaluate((el) => el.ownerDocument.defaultView.getComputedStyle(el).visibility), 'visible');
+    assert.equal(await page.getByTestId('guide-safety-context').evaluate((el) => el.ownerDocument.defaultView.getComputedStyle(el).visibility), 'visible');
     const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
     assert.ok(pdf.subarray(0, 5).toString() === '%PDF-');
     const loadingTask = getDocument({ data: new Uint8Array(pdf), disableFontFace: true, useSystemFonts: true });
@@ -53,8 +54,8 @@ try {
       extracted += content.items.map((item) => item.str || '').join(' ') + '\n';
     }
     assert.ok(compact(extracted).includes(compact(needle)), 'PDF must retain strict below operator, unit and subsequent interval');
-    assert.ok(compact(extracted).includes(compact('only if clinically stable')));
-    assert.ok(compact(extracted).includes(compact('nonpregnant, nonstroke adults')));
+    assert.ok(compact(extracted).includes(compact('Only if clinically stable')));
+    assert.ok(compact(extracted).includes(compact('nonpregnant adults without stroke')));
     assert.equal(errors.length, 0, JSON.stringify(errors));
     result.states.push({ path: `${prefix}/hypertensive-emergencies`, dom: 'PASS', print_media: 'PASS', pdf_text: 'PASS', pdf_bytes: pdf.length, pdf_sha256: createHash('sha256').update(pdf).digest('hex'), pdf_pages: document.numPages, strict_operator_unit_interval_retained: true, errors });
     await loadingTask.destroy();

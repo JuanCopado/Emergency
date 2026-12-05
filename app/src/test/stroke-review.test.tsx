@@ -17,7 +17,7 @@ it.each(Object.entries(texts))('retains all stroke paragraphs in print after col
   expect(entry.body).toHaveLength(5);
   for(const paragraph of entry.body){
     expect(details.textContent).toContain(paragraph);
-    expect(sheet.querySelector('[class~="print:block"]')?.textContent).toContain(paragraph);
+    expect(details.parentElement?.querySelector(':scope > [class~="print:block"]')?.textContent).toContain(paragraph);
   }
   expect(sheet.textContent).not.toContain('Shared gate');
 });

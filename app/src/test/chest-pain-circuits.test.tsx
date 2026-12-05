@@ -44,9 +44,11 @@ for (const base of ['/clinical', '/guides'] as const) {
       expect(link).toHaveAttribute('href', `${base}/${id}`);
       expect(link).toHaveTextContent(lang==='es'?{green:'Verde',yellow:'Amarillo',red:'Rojo'}[target.status]:lang==='pt'?{green:'Verde',yellow:'Amarelo',red:'Vermelho'}[target.status]:target.status);
     }
-    // Rendering the panel cannot navigate or alter the canonical clinical text.
+    // Manual links leave the clinical decision with the reader.
     expect(screen.getByRole('heading', { level: 1, name: (lang === 'es' || lang === 'pt') ? titles['non-coronary-chest-pain'][lang === 'es' ? 0 : 1]! : getCanonicalGuide('non-coronary-chest-pain')!.title })).toBeInTheDocument();
-    expect(container.querySelector('.canonical-body')?.textContent).toContain('Antithrombotic treatment must follow the actual diagnosis');
+    const safety = container.querySelector('[data-testid=guide-safety-context]');
+    expect(safety).toHaveTextContent(lang === 'es' ? /causa del dolor y el riesgo hemorrágico/ : lang === 'pt' ? /causa da dor e o risco hemorrágico/ : /cause of chest pain and assess bleeding risk/);
+    expect(container.querySelector('.canonical-body')).toBeNull();
   });
   it.each(ids)(`${base} manually opens existing destination %s`, async (id) => {
     await renderAt(`${base}/non-coronary-chest-pain`, routes, 'es');

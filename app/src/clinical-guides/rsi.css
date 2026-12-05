@@ -1,0 +1,37 @@
+.rsi-learning { line-height: 1.5; overflow-wrap: anywhere; }
+.rsi-learning h2 { font-size: 1.45rem; font-weight: 750; margin-block: .65rem; }
+.rsi-learning h3,.rsi-rescue figcaption { font-size: 1.12rem; font-weight: 700; margin-block: 1.25rem .5rem; }
+.rsi-steps { list-style: decimal; padding-inline-start: 1.75rem; }
+.rsi-steps li { padding: .4rem .65rem; border-inline-start: 2px solid #678795; }
+.rsi-steps li::marker { font-weight: 700; }
+.rsi-learning p { margin-block: .3rem; }
+.rsi-cites { white-space: normal; font-size: .73em; }
+.rsi-cites a,.rsi-refs a { text-decoration: underline; text-underline-offset: .15em; }
+.rsi-cites a + a { margin-inline-start: .18em; }
+.rsi-drugs { width: 100%; table-layout: fixed; border-collapse: collapse; margin-block: .75rem; font-size: .94em; }
+.rsi-drugs th,.rsi-drugs td { text-align: start; padding: .55rem; vertical-align: top; border-bottom: 1px solid #86949c; }
+.rsi-drugs th:first-child { width: 24%; } .rsi-drugs th:nth-child(2) { width: 18%; }
+.rsi-caution { border-inline-start: .25rem solid #ad7015; padding-inline-start: .75rem; }
+.rsi-rescue { margin: 1.25rem 0; }
+.rsi-question { border: 1px solid #748690; padding: .6rem; font-weight: 650; text-align: center; }
+.rsi-rescue ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem; padding: 0; list-style: none; }
+.rsi-rescue li { border: 1px solid #748690; padding: .7rem; position: relative; margin-top: .75rem; }
+.rsi-rescue li::before { content: ''; position: absolute; height: .8rem; border-inline-start: 1px solid #748690; left: 50%; bottom: 100%; }
+.rsi-refs ol { padding-inline-start: 1.6rem; list-style: decimal; font-size: .87em; }
+.rsi-refs li { padding-block: .16rem; }
+@media screen and (max-width: 650px) {
+  .rsi-rescue ul { grid-template-columns: 1fr; gap: .4rem; border-inline-start: 1px solid #748690; margin-inline-start: .4rem; padding-inline-start: 1rem; }
+  .rsi-rescue li { margin-top: 0; }
+  .rsi-rescue li::before { left: -1rem; width: 1rem; top: 1.15rem; height: 0; border: 0; border-top: 1px solid #748690; }
+  .rsi-drugs th,.rsi-drugs td { padding: .35rem; }
+}
+@media print {
+  .rsi-learning { font-size: 10pt; }
+  .rsi-learning h2,.rsi-learning h3,.rsi-rescue figcaption,.rsi-question { break-after: avoid; }
+  .rsi-drugs tr,.rsi-steps li,.rsi-rescue li,.rsi-refs li { break-inside: avoid; }
+  .rsi-drugs thead { display: table-header-group; }
+  .rsi-cites a::after,.rsi-refs a::after { content: none !important; }
+}
+@media (min-width: 651px), print {
+  .rsi-rescue .rsi-pediatric-paths { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

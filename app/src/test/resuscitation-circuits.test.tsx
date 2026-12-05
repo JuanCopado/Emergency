@@ -36,9 +36,10 @@ for (const base of ['/guides', '/clinical'] as const) {
     }], 'es');
     // A child may require CPR while a pulse is still detectable: the entry must
     // retain this exception and the neonatal exclusion before navigation.
-    const master = container.querySelector('.canonical-body');
-    expect(master?.textContent).toContain('despite adequate respiratory support, even if a pulse remains detectable');
-    expect(master?.textContent).toContain('transition at birth follows neonatal life support');
+    const safety = container.querySelector('[data-testid=guide-safety-context]');
+    expect(safety).toHaveTextContent('<60/min y mala perfusión persistente pese a soporte respiratorio adecuado');
+    expect(safety).toHaveTextContent('aunque el pulso sea detectable');
+    expect(safety).toHaveTextContent('La transición al nacer requiere el circuito neonatal');
     const nav = screen.getByRole('navigation', { name: 'Circuitos de reanimación' });
     expect(within(nav).getAllByRole('link')).toHaveLength(4);
     const target = getCanonicalGuide(id);
@@ -50,8 +51,7 @@ for (const base of ['/guides', '/clinical'] as const) {
     fireEvent.click(link);
     expect(await screen.findByRole('heading', { level: 1, name: titles[id as keyof typeof titles][0]! })).toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: 'Circuitos de reanimación' })).not.toBeInTheDocument();
-    const firstLine = target!.sectionBody.split('\n')[0];
-    if (!firstLine) throw new Error('Empty destination guide');
-    expect(container.querySelector('.canonical-body')?.textContent).toContain(firstLine.slice(2).replaceAll('**',''));
+    expect(container.querySelector('[data-testid=guide-learning-steps] li')).toBeInTheDocument();
+    expect(container.querySelector('.canonical-body')).toBeNull();
   });
 }

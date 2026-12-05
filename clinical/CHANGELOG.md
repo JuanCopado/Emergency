@@ -1,3 +1,7 @@
+## 2026-12-05 · Edición científica de Emergency
+
+Directriz transversal de síntesis propias con citas y adjuntos justificados. El lector y la impresión incorporan fichas de actuación, referencias por procedimiento y rutas diferenciadas de intubación adulta y pediátrica. Alcance y límites en el [informe de revisión](../docs/coordination/editorial-20261205/README.md). Revisión clínica pendiente.
+
 02/12/2026 - Incremento aislado sobre PR184 c8a02ae: alertas terapéuticas legibles, seis textos estáticos localizados por coincidencia exacta y originales accesibles, tipos/procedencias de pruebas y dirección mixta; estados obsoletos propagados y consulta FAST vinculada a su respuesta/aplicación para descartar propuestas anteriores. 66/66 pruebas focales, TypeScript, lint y build PASS; evidencia de navegador y CI por SHA en el recibo. Work v5 depositado en carpeta común. Sin cambios clínicos canónicos ni pins MCP. docs/coordination/therapy-ui-harden-20261202/RESULTADO.md. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 ## 2026-12-02 — Cierre focal de usabilidad de la pauta sobre PR185

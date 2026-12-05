@@ -25,6 +25,6 @@ it.each(['fr','pt','es'])('keeps the adult sodium review visible in %s',async la
   if(lang==='fr'){
     expect(action?.textContent).toContain('Prévenir une correction excessive');
     expect(container.querySelector('h1')?.textContent).toBe('Urgences liées à la natrémie');
-    expect(container.querySelector('.guide-source.no-print')?.hasAttribute('open')).toBe(false);
+    expect(container.querySelector('.canonical-body, .guide-source.no-print')).toBeNull();
   }
 });

@@ -1,0 +1,156 @@
+{
+  "es": {
+    "module": "Módulo clínico",
+    "guide": "Guía clínica",
+    "fullscreen": "Pantalla completa",
+    "print": "Imprimir / guardar PDF",
+    "related": "Procedimientos relacionados",
+    "procedurePrompt": "Consulta la ficha técnica antes de realizar el procedimiento.",
+    "noProcedures": "Sin procedimientos asociados.",
+    "review": "La exportación requiere revisión clínica local.",
+    "algorithm": "Algoritmo"
+  },
+  "pt": {
+    "module": "Módulo clínico",
+    "guide": "Guia clínico",
+    "fullscreen": "Ecrã inteiro",
+    "print": "Imprimir / guardar PDF",
+    "related": "Procedimentos relacionados",
+    "procedurePrompt": "Consulta a ficha técnica antes de realizar o procedimento.",
+    "noProcedures": "Sem procedimentos associados.",
+    "review": "A exportação requer revisão clínica local.",
+    "algorithm": "Algoritmo"
+  },
+  "en": {
+    "module": "Clinical module",
+    "guide": "Clinical guide",
+    "fullscreen": "Full screen",
+    "print": "Print / save PDF",
+    "related": "Related procedures",
+    "procedurePrompt": "Read the procedure guide before performing the procedure.",
+    "noProcedures": "No linked procedures.",
+    "review": "Local clinical review is required for this export.",
+    "algorithm": "Algorithm"
+  },
+  "fr": {
+    "module": "Module clinique",
+    "guide": "Guide clinique",
+    "fullscreen": "Plein écran",
+    "print": "Imprimer / enregistrer le PDF",
+    "related": "Procédures associées",
+    "procedurePrompt": "Consulter la fiche technique avant de réaliser le geste.",
+    "noProcedures": "Aucune procédure associée.",
+    "review": "Une vérification clinique locale est nécessaire avant d’utiliser cette exportation.",
+    "algorithm": "Algorithme"
+  },
+  "it": {
+    "module": "Modulo clinico",
+    "guide": "Guida clinica",
+    "fullscreen": "Schermo intero",
+    "print": "Stampa / salva PDF",
+    "related": "Procedure correlate",
+    "procedurePrompt": "Consulta la scheda tecnica prima di eseguire la procedura.",
+    "noProcedures": "Nessuna procedura collegata.",
+    "review": "Il documento esportato richiede una verifica clinica locale.",
+    "algorithm": "Algoritmo"
+  },
+  "de": {
+    "module": "Klinisches Modul",
+    "guide": "Klinischer Leitfaden",
+    "fullscreen": "Vollbild",
+    "print": "Drucken / PDF speichern",
+    "related": "Zugehörige Verfahren",
+    "procedurePrompt": "Vor der Durchführung die Verfahrensanleitung lesen.",
+    "noProcedures": "Keine zugehörigen Verfahren.",
+    "review": "Das exportierte Dokument erfordert eine klinische Prüfung vor Ort.",
+    "algorithm": "Algorithmus"
+  },
+  "ru": {
+    "module": "Клинический модуль",
+    "guide": "Клиническое руководство",
+    "fullscreen": "Во весь экран",
+    "print": "Печать / сохранить PDF",
+    "related": "Связанные процедуры",
+    "procedurePrompt": "Перед процедурой изучите руководство по её выполнению.",
+    "noProcedures": "Связанных процедур нет.",
+    "review": "Экспортированный документ требует клинической проверки на месте.",
+    "algorithm": "Алгоритм"
+  },
+  "zh": {
+    "module": "临床模块",
+    "guide": "临床指南",
+    "fullscreen": "全屏",
+    "print": "打印 / 保存 PDF",
+    "related": "相关操作",
+    "procedurePrompt": "执行操作前，请查阅相应操作指南。",
+    "noProcedures": "没有关联的操作。",
+    "review": "导出的文档须经本地临床审核。",
+    "algorithm": "流程图"
+  },
+  "ja": {
+    "module": "臨床モジュール",
+    "guide": "臨床ガイド",
+    "fullscreen": "全画面",
+    "print": "印刷／PDF 保存",
+    "related": "関連する手技",
+    "procedurePrompt": "実施前に該当する手技ガイドを確認してください。",
+    "noProcedures": "関連する手技はありません。",
+    "review": "出力文書は使用前に施設での臨床レビューが必要です。",
+    "algorithm": "アルゴリズム"
+  },
+  "ko": {
+    "module": "임상 모듈",
+    "guide": "임상 안내서",
+    "fullscreen": "전체 화면",
+    "print": "인쇄 / PDF 저장",
+    "related": "관련 시술",
+    "procedurePrompt": "시술 전에 해당 시술 안내서를 확인하세요.",
+    "noProcedures": "연결된 시술이 없습니다.",
+    "review": "내보낸 문서는 현지 임상 검토가 필요합니다.",
+    "algorithm": "알고리즘"
+  },
+  "ar": {
+    "module": "الوحدة السريرية",
+    "guide": "الدليل السريري",
+    "fullscreen": "ملء الشاشة",
+    "print": "طباعة / حفظ PDF",
+    "related": "الإجراءات ذات الصلة",
+    "procedurePrompt": "راجع دليل الإجراء قبل تنفيذه.",
+    "noProcedures": "لا توجد إجراءات مرتبطة.",
+    "review": "تتطلب الوثيقة المُصدّرة مراجعة سريرية محلية.",
+    "algorithm": "الخوارزمية"
+  },
+  "hi": {
+    "module": "नैदानिक मॉड्यूल",
+    "guide": "नैदानिक मार्गदर्शिका",
+    "fullscreen": "पूर्ण स्क्रीन",
+    "print": "प्रिंट करें / PDF सहेजें",
+    "related": "संबंधित प्रक्रियाएँ",
+    "procedurePrompt": "प्रक्रिया करने से पहले उसकी मार्गदर्शिका पढ़ें।",
+    "noProcedures": "कोई संबंधित प्रक्रिया नहीं है।",
+    "review": "निर्यात किए गए दस्तावेज़ की स्थानीय नैदानिक समीक्षा आवश्यक है।",
+    "algorithm": "एल्गोरिदम"
+  },
+  "tr": {
+    "module": "Klinik modül",
+    "guide": "Klinik rehber",
+    "fullscreen": "Tam ekran",
+    "print": "Yazdır / PDF kaydet",
+    "related": "İlgili işlemler",
+    "procedurePrompt": "İşlemi uygulamadan önce ilgili işlem rehberini okuyun.",
+    "noProcedures": "Bağlantılı işlem yok.",
+    "review": "Dışa aktarılan belge yerel klinik değerlendirme gerektirir.",
+    "algorithm": "Algoritma"
+  },
+  "id": {
+    "module": "Modul klinis",
+    "guide": "Panduan klinis",
+    "fullscreen": "Layar penuh",
+    "print": "Cetak / simpan PDF",
+    "related": "Prosedur terkait",
+    "procedurePrompt": "Baca panduan prosedur sebelum melakukannya.",
+    "noProcedures": "Tidak ada prosedur terkait.",
+    "review": "Dokumen hasil ekspor memerlukan tinjauan klinis setempat.",
+    "algorithm": "Algoritme"
+  }
+}

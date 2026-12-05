@@ -1,0 +1,214 @@
+{
+  "pulmonary-embolism": [
+    {
+      "es": "Ante sospecha de embolia, empieza por la estabilidad. Con choque o parada, la ecografía a pie de cama puede orientar la actuación; un resultado negativo no excluye la embolia. Si el paciente está estable, la probabilidad clínica previa orienta el uso del dímero D o de imagen. Reserva PERC para una probabilidad muy baja.",
+      "pt": "Na suspeita de embolia, começa pela estabilidade. No choque ou na paragem, a ecografia à cabeceira pode orientar a abordagem; um exame negativo não exclui embolia. Num doente estável, a probabilidade clínica pré-teste orienta o uso de dímeros D ou de imagiologia. Reserva a regra PERC para probabilidade muito baixa.",
+      "en": "In suspected PE, first assess stability. During shock or arrest, bedside ultrasound can guide immediate care, but a negative study cannot exclude PE. In a stable patient, use pretest probability to choose D-dimer testing or imaging. Reserve PERC for very low clinical probability.",
+      "label": "ESC/ERS 2019 · Diagnostic strategy, sections 4 and 7",
+      "href": "https://doi.org/10.1093/eurheartj/ehz405"
+    },
+    {
+      "es": "Con la embolia confirmada, reevalúa perfusión, función del ventrículo derecho y biomarcadores. Si la perfusión empeora, pide valoración especializada antes de que la hipotensión sea persistente. El fallo cardiopulmonar incipiente corresponde a la categoría D de AHA/ACC y requiere ingreso.",
+      "pt": "Com embolia confirmada, reavalia a perfusão, a função ventricular direita e os biomarcadores. Se a perfusão se agravar, pede avaliação especializada antes de a hipotensão se tornar persistente. A falência cardiopulmonar incipiente corresponde à categoria D da AHA/ACC e exige internamento.",
+      "en": "Once PE is confirmed, reassess perfusion, right ventricular function and biomarkers. Seek specialist input as perfusion worsens, before hypotension becomes persistent. Incipient cardiopulmonary failure is AHA/ACC category D and requires hospitalization.",
+      "label": "AHA/ACC 2026 · Acute PE clinical categories C–E",
+      "href": "https://professional.heart.org/en/science-news/2026-guideline-for-the-evaluation-and-management-of-acute-pulmonary-embolism-in-adults/"
+    },
+    {
+      "es": "Con riesgo intermedio-alto y estabilidad hemodinámica, monitoriza y prepara una estrategia de rescate si se deteriora. La trombólisis sistémica a dosis plena no es rutinaria. Cuando se plantea reperfusión, el riesgo hemorrágico, las contraindicaciones y la experiencia del equipo pesan en la elección.",
+      "pt": "Perante risco intermédio-alto com estabilidade hemodinâmica, monitoriza e prepara uma estratégia de resgate se houver deterioração. A trombólise sistémica em dose plena não é de rotina. Ao ponderar reperfusão, considera o risco hemorrágico, as contraindicações e a experiência da equipa.",
+      "en": "For hemodynamically stable intermediate-high-risk PE, monitor and plan how to provide rescue reperfusion if deterioration occurs. Full-dose systemic thrombolysis is not routine in this group. When considering reperfusion, weigh bleeding risk, contraindications and local expertise.",
+      "label": "ESC/ERS 2019 · Treatment of intermediate-risk pulmonary embolism, section 7.2.2",
+      "href": "https://doi.org/10.1093/eurheartj/ehz405"
+    },
+    {
+      "es": "Pensar en alta precoz exige confirmar bajo riesgo con una estrategia validada y revisar el riesgo de sangrado, la posibilidad de seguir la anticoagulación y el acceso a seguimiento. Una presión normal o una puntuación favorable, por sí solas, no completan esa decisión.",
+      "pt": "Para ponderar alta precoce, confirma baixo risco por uma estratégia validada e revê o risco hemorrágico, a possibilidade de manter a anticoagulação e o acesso a seguimento. Uma pressão normal ou uma pontuação favorável, isoladamente, não completam essa decisão.",
+      "en": "Before early discharge, establish low risk with a validated strategy and assess bleeding risk, the ability to continue anticoagulation and reliable follow-up. Normal blood pressure or a favorable score alone does not establish outpatient eligibility.",
+      "label": "AHA/ACC 2026 · Risk assessment and outpatient eligibility, Table 6",
+      "href": "https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001415#page=17"
+    }
+  ],
+  "acute-coronary-syndrome": [
+    {
+      "es": "Si reaparece el dolor, repite el ECG y compáralo con el trazado inicial. Añade derivaciones posteriores o derechas cuando la clínica y el ECG sugieran esa localización. Un trazado inicial no concluyente no cierra el estudio.",
+      "pt": "Se a dor reaparecer, repete o ECG e compara-o com o traçado inicial. Acrescenta derivações posteriores ou direitas quando a apresentação e o ECG sugerirem essa localização. Um primeiro traçado inconclusivo não encerra a avaliação.",
+      "en": "If pain recurs, repeat the ECG and compare it with the initial tracing. Record posterior or right-sided leads when the presentation and ECG suggest that location. An inconclusive first tracing leaves the assessment open.",
+      "label": "ESC 2023 · Acute coronary syndromes, section 3.2",
+      "href": "https://doi.org/10.1093/eurheartj/ehad191"
+    },
+    {
+      "es": "Busca patrones de oclusión sin elevación clásica del ST. En de Winter, el descenso ascendente del ST en precordiales continúa en ondas T altas y simétricas. Solicita valoración coronaria inmediata sin esperar la serie de troponinas.",
+      "pt": "Procura padrões de oclusão sem supradesnivelamento clássico de ST. No padrão de de Winter, o infradesnivelamento ascendente de ST nas precordiais continua em ondas T altas e simétricas. Solicita avaliação coronária imediata sem aguardar a série de troponinas.",
+      "en": "Look for occlusion patterns without classic ST elevation. In de Winter’s pattern, upsloping precordial ST depression leads into tall, symmetric T waves. Seek immediate coronary assessment without waiting for serial troponins.",
+      "label": "ACC 2022 · Emergency department chest pain pathway, Table 1 and section 5.2.1",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10691881/"
+    },
+    {
+      "es": "En un intervalo sin dolor tras angina reciente, las ondas T bifásicas o profundamente negativas y simétricas en V2–V3 sugieren Wellens. La mejoría del dolor puede acompañar una lesión crítica de la descendente anterior. Prioriza la valoración por cardiología y evita una prueba de esfuerzo para descartar isquemia.",
+      "pt": "Num intervalo sem dor após angina recente, ondas T bifásicas ou profundamente negativas e simétricas em V2–V3 sugerem Wellens. A melhoria da dor pode coexistir com uma lesão crítica da descendente anterior. Prioriza a avaliação por cardiologia e evita uma prova de esforço para excluir isquemia.",
+      "en": "During a pain-free interval after recent angina, biphasic or deeply inverted symmetric T waves in V2–V3 suggest Wellens syndrome. Pain may resolve despite critical LAD disease. Prioritize cardiology assessment and avoid using an exercise stress test to rule out ischemia.",
+      "label": "ACC 2023 · Wellens syndrome, ECG and testing, points 4–9",
+      "href": "https://www.acc.org/Latest-in-Cardiology/ten-points-to-remember/2023/01/20/17/59/wellens-syndrome"
+    },
+    {
+      "es": "Durante la espera o el traslado, reevalúa ritmo, perfusión y oxigenación. Choque, arritmia grave o sospecha de complicación mecánica requieren escalada inmediata. Administra oxígeno ante hipoxemia y comprueba la indicación y las contraindicaciones antes de elegir tratamiento antitrombótico.",
+      "pt": "Durante a espera ou a transferência, reavalia o ritmo, a perfusão e a oxigenação. Choque, arritmia grave ou suspeita de complicação mecânica exigem intervenção imediata. Administra oxigénio se houver hipoxemia e confirma a indicação e as contraindicações antes de escolher terapêutica antitrombótica.",
+      "en": "While awaiting treatment or transfer, reassess rhythm, perfusion and oxygenation. Escalate immediately for shock, a dangerous arrhythmia or a suspected mechanical complication. Give oxygen for hypoxemia and verify indications and contraindications before selecting antithrombotic therapy.",
+      "label": "ESC 2023 · Acute coronary syndromes, initial management and complications",
+      "href": "https://doi.org/10.1093/eurheartj/ehad191"
+    }
+  ],
+  "acute-ischemic-stroke": [
+    {
+      "es": "Describe qué función ha perdido el paciente y cuándo fue visto por última vez sin ese déficit. Una afasia puede ser incapacitante con NIHSS baja. Mide la glucemia al activar el código ictus, porque la hipoglucemia puede imitar un déficit focal.",
+      "pt": "Descreve a função perdida e a última vez em que o doente foi observado sem esse défice. Uma afasia pode ser incapacitante com NIHSS baixa. Mede a glicemia ao ativar a via verde do AVC, pois a hipoglicemia pode simular um défice focal.",
+      "en": "Document which function was lost and when the patient was last known to be free of that deficit. Aphasia may be disabling despite a low NIHSS. Check glucose when activating the stroke pathway because hypoglycemia can mimic a focal deficit.",
+      "label": "AHA/ASA 2026 · Acute ischemic stroke, glucose and thrombolysis decision-making",
+      "href": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+    },
+    {
+      "es": "La TC craneal sin contraste permite buscar hemorragia. Si se sospecha oclusión de gran vaso, activa la imagen vascular urgente y coordina la valoración para trombectomía. Una contraindicación para trombólisis intravenosa no resuelve la elegibilidad para tratamiento endovascular.",
+      "pt": "A TC craniana sem contraste permite procurar hemorragia. Se houver suspeita de oclusão de grande vaso, ativa a imagiologia vascular urgente e articula a avaliação para trombectomia. Uma contraindicação para trombólise intravenosa não determina a elegibilidade para tratamento endovascular.",
+      "en": "Noncontrast head CT assesses for hemorrhage. If large-vessel occlusion is suspected, obtain urgent vascular imaging and coordinate thrombectomy assessment. A contraindication to intravenous thrombolysis does not settle eligibility for endovascular treatment.",
+      "label": "AHA/ASA 2026 · Brain and vessel imaging for reperfusion decisions",
+      "href": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513?download=true#page=28"
+    },
+    {
+      "es": "Para trombólisis, comprueba la ventana temporal o los criterios de imagen aplicables, la presión arterial, las contraindicaciones y el peso para el fármaco seleccionado. Durante la evaluación y el traslado, vigila vía aérea, temperatura y cambios neurológicos y comunica de inmediato el deterioro al equipo de ictus.",
+      "pt": "Para trombólise, confirma a janela temporal ou os critérios de imagem aplicáveis, a pressão arterial, as contraindicações e o peso para o fármaco escolhido. Durante a avaliação e a transferência, vigia a via aérea, a temperatura e alterações neurológicas e comunica de imediato a deterioração à equipa de AVC.",
+      "en": "For thrombolysis, verify the applicable time or imaging criteria, blood pressure, contraindications and body weight for the selected agent. During assessment and transfer, monitor the airway, temperature and neurological changes and communicate deterioration promptly to the stroke team.",
+      "label": "AHA/ASA 2026 · Early management of acute ischemic stroke, supportive care and IV thrombolysis",
+      "href": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+    }
+  ],
+  "sepsis-shock": [
+    {
+      "es": "Si hay choque séptico o sepsis probable o definida, inicia antimicrobianos de inmediato, idealmente en la primera hora. Con sepsis posible sin choque, investiga rápidamente y adminístralos dentro de tres horas si persiste la sospecha. Si la infección es improbable, mantén vigilancia y reevaluación estrechas.",
+      "pt": "No choque séptico ou na sépsis provável ou definida, inicia antimicrobianos de imediato, idealmente na primeira hora. Na sépsis possível sem choque, investiga rapidamente e administra-os nas primeiras três horas se a suspeita persistir. Se a infeção for improvável, mantém vigilância e reavaliação próximas.",
+      "en": "For septic shock or probable or definite sepsis, start antimicrobials immediately, ideally within one hour. For possible sepsis without shock, investigate promptly and treat within three hours if concern persists. When infection is unlikely, maintain close observation and reassessment.",
+      "label": "Surviving Sepsis Campaign 2026 · Adult antibiotic timing framework",
+      "href": "https://www.sccm.org/SCCM/media/SCCM/PDFs/SSC-Adult-Antibiotic-Timing-Framework-Infographic-2026.pdf#page=1"
+    },
+    {
+      "es": "Obtén hemocultivos lo antes posible, preferiblemente antes del antibiótico si ello no retrasa el tratamiento. En paralelo, identifica el foco y organiza su control cuando proceda. Ajusta la cobertura según el foco, la epidemiología local y los resultados microbiológicos.",
+      "pt": "Colhe hemoculturas o mais cedo possível, idealmente antes do antibiótico se isso não atrasar o tratamento. Em paralelo, identifica o foco e organiza o seu controlo quando indicado. Ajusta a cobertura ao foco, à epidemiologia local e aos resultados microbiológicos.",
+      "en": "Collect blood cultures as early as possible, preferably before antibiotics when this will not delay treatment. At the same time, identify the infection site and arrange source control when indicated. Reassess coverage against the suspected site, local epidemiology and microbiology results.",
+      "label": "Surviving Sepsis Campaign 2026 · Blood cultures, source control and antimicrobial de-escalation",
+      "href": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    },
+    {
+      "es": "Tras cada aporte de cristaloide, revisa la respuesta hemodinámica con medidas dinámicas cuando sea posible, además de la perfusión y la congestión. Interpreta la tendencia del lactato en contexto: su persistencia aislada no justifica seguir administrando líquidos.",
+      "pt": "Depois de cada administração de cristaloide, avalia a resposta hemodinâmica com medidas dinâmicas quando possível, bem como a perfusão e a congestão. Interpreta a evolução do lactato no contexto clínico: a sua elevação persistente, isoladamente, não justifica continuar os fluidos.",
+      "en": "After each crystalloid increment, assess the hemodynamic response using dynamic measures when feasible, alongside perfusion and congestion. Interpret the lactate trend in context: persistent elevation alone is not a reason to keep giving fluid.",
+      "label": "Surviving Sepsis Campaign 2026 · Fluid resuscitation, dynamic measures and lactate",
+      "href": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    },
+    {
+      "es": "Ante hipotensión persistente o choque inestable, la noradrenalina es el vasopresor de primera línea. Cuando está indicada, puede iniciarse por una vía periférica adecuada y vigilada mientras se organiza el acceso central. En el choque inestable puede ser necesario iniciar vasopresor y líquidos en paralelo.",
+      "pt": "Perante hipotensão persistente ou choque instável, a noradrenalina é o vasopressor de primeira linha. Quando indicada, pode iniciar-se por um acesso periférico adequado e vigiado enquanto se organiza o acesso central. No choque instável pode ser necessário iniciar vasopressor e fluidos em paralelo.",
+      "en": "For persistent hypotension or unstable septic shock, norepinephrine is the first-line vasopressor. When indicated, it can be started through a suitable, monitored peripheral IV while central access is being arranged. In unstable shock, vasopressors and fluids may need to start together.",
+      "label": "Surviving Sepsis Campaign 2026 · Initial resuscitation and vasopressor administration",
+      "href": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    }
+  ],
+  "sedoanalgesia": [
+    {
+      "es": "Antes de sedar, concreta qué necesita el procedimiento: analgesia, inmovilidad o ambas. Revisa la vía aérea, la reserva respiratoria y hemodinámica, la ingesta reciente y los fármacos ya administrados. Si el procedimiento es urgente, sopesa el riesgo de aspiración frente al perjuicio de retrasarlo. Asigna quién vigilará al paciente y quién se hará cargo de la ventilación si falla.",
+      "pt": "Antes da sedação, define o que o procedimento exige: analgesia, imobilidade ou ambas. Avalia a via aérea, a reserva respiratória e hemodinâmica, a ingestão recente e os fármacos já administrados. Se o procedimento for urgente, pondera o risco de aspiração e as consequências do adiamento. Define quem vigiará o doente e quem assegurará a ventilação se esta falhar.",
+      "en": "Before sedation, decide whether the procedure requires analgesia, immobility or both. Assess the airway, respiratory and circulatory reserve, recent intake and drugs already given. For urgent procedures, weigh aspiration risk against the consequences of delay. Identify who will monitor the patient and who will provide ventilation if needed.",
+      "label": "RCEM 2022 · Procedural Sedation in the Emergency Department, Box 2",
+      "href": "https://rcem.ac.uk/wp-content/uploads/2022/08/RCEM_BPC_Procedural_Sedation_Final_Aug_22.pdf#page=12"
+    },
+    {
+      "es": "El propofol proporciona hipnosis sin analgesia y puede causar apnea e hipotensión. Para una maniobra dolorosa, planifica cómo aliviar el dolor antes de profundizar la sedación. La ketamina aporta analgesia y disociación. Incluso con ketamina, hay que poder reconocer y tratar una obstrucción de la vía aérea o un laringoespasmo.",
+      "pt": "O propofol produz hipnose sem analgesia e pode causar apneia e hipotensão. Numa manobra dolorosa, planeia o controlo da dor antes de aprofundar a sedação. A cetamina proporciona analgesia e dissociação. Mesmo com cetamina, é preciso saber reconhecer e tratar uma obstrução da via aérea ou um laringospasmo.",
+      "en": "Propofol provides hypnosis without analgesia and can cause apnoea and hypotension. For a painful manoeuvre, plan pain relief before deepening sedation. Ketamine provides analgesia and dissociation. A team using ketamine must still be able to recognise and treat airway obstruction or laryngospasm.",
+      "label": "RCEM 2022 · Sedative agents and adverse effects",
+      "href": "https://rcem.ac.uk/wp-content/uploads/2022/08/RCEM_BPC_Procedural_Sedation_Final_Aug_22.pdf"
+    },
+    {
+      "es": "Al combinar midazolam con un opioide como fentanilo, aumenta la depresión respiratoria. Antes de repetir un sedante, comprueba el efecto del anterior y valora la ventilación. Ante hipoventilación o apnea, interrumpe la maniobra, abre la vía aérea y asiste la ventilación según la respuesta. Prepara el antagonista correspondiente sin demorar el soporte ventilatorio.",
+      "pt": "A associação de midazolam a um opioide como o fentanilo aumenta a depressão respiratória. Antes de repetir um sedativo, verifica o efeito da administração anterior e avalia a ventilação. Perante hipoventilação ou apneia, interrompe a manobra, permeabiliza a via aérea e assiste a ventilação conforme a resposta. Prepara o antagonista adequado sem atrasar o suporte ventilatório.",
+      "en": "Combining midazolam with an opioid such as fentanyl increases respiratory depression. Before giving more sedative, check the effect of the previous administration and assess ventilation. If hypoventilation or apnoea develops, pause the procedure, open the airway and assist ventilation as needed. Prepare the appropriate reversal agent without delaying ventilatory support.",
+      "label": "RCEM 2022 · Monitoring, rescue equipment and sedative agents",
+      "href": "https://rcem.ac.uk/wp-content/uploads/2022/08/RCEM_BPC_Procedural_Sedation_Final_Aug_22.pdf"
+    },
+    {
+      "es": "Al terminar, sigue valorando respiración, conciencia y constantes: el estímulo doloroso ha cesado, pero el efecto farmacológico puede persistir. Para el alta deben recuperarse el estado mental y las constantes basales, con dolor y náuseas controlados y cuidados apropiados en casa. Tras usar un antagonista, prolonga la vigilancia por posible resedación.",
+      "pt": "Após o procedimento, continua a avaliar a respiração, a consciência e os sinais vitais: o estímulo doloroso terminou, mas o efeito dos fármacos pode persistir. Para a alta, o doente deve recuperar o estado de consciência e os sinais vitais habituais, ter dor e náuseas controladas e dispor de apoio adequado em casa. Após um antagonista, prolonga a vigilância devido ao risco de nova sedação.",
+      "en": "After the procedure, continue checking breathing, consciousness and vital signs: the painful stimulus has ended while drug effects may persist. Discharge requires recovery of baseline mental status and vital signs, control of pain and nausea, and appropriate support at home. Extend monitoring after a reversal agent because sedation can recur.",
+      "label": "RCEM 2022 · Recovery and discharge criteria",
+      "href": "https://rcem.ac.uk/wp-content/uploads/2022/08/RCEM_BPC_Procedural_Sedation_Final_Aug_22.pdf"
+    }
+  ],
+  "anaphylaxis": [
+    {
+      "es": "Tras una exposición compatible, la aparición brusca de estridor, broncoespasmo o colapso circulatorio obliga a considerar anafilaxia aunque no haya urticaria. Retira el desencadenante cuando sea posible, pide ayuda y administra adrenalina intramuscular en la cara anterolateral del muslo. Revalora la vía aérea, la ventilación y la perfusión.",
+      "pt": "Após uma exposição compatível, estridor, broncospasmo ou colapso circulatório de início súbito obrigam a considerar anafilaxia mesmo sem urticária. Afasta o desencadeante quando possível, pede ajuda e administra adrenalina intramuscular na face anterolateral da coxa. Reavalia a via aérea, a ventilação e a perfusão.",
+      "en": "Following a compatible exposure, sudden stridor, bronchospasm or circulatory collapse should raise suspicion of anaphylaxis even without hives. Remove the trigger when possible, call for help and give intramuscular adrenaline into the anterolateral thigh. Reassess the airway, ventilation and perfusion.",
+      "label": "World Allergy Organization 2020 · Acute treatment of anaphylaxis",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7607509/"
+    },
+    {
+      "es": "Si persisten los problemas respiratorios o circulatorios a los 5 minutos, repite la adrenalina intramuscular. Si persisten pese a dos dosis intramusculares apropiadas, trata la reacción como refractaria. Solicita apoyo inmediato de críticos para una perfusión intravenosa monitorizada y continúa la adrenalina intramuscular según el algoritmo mientras se prepara.",
+      "pt": "Se persistirem problemas respiratórios ou circulatórios ao fim de 5 minutos, repete a adrenalina intramuscular. Se persistirem apesar de duas doses intramusculares adequadas, trata a reação como refratária. Pede apoio imediato de cuidados intensivos para uma perfusão intravenosa monitorizada e mantém a adrenalina intramuscular segundo o algoritmo enquanto a perfusão é preparada.",
+      "en": "If breathing or circulatory problems persist at 5 minutes, repeat intramuscular adrenaline. Persistence after two appropriate intramuscular doses indicates refractory anaphylaxis. Seek critical care help immediately for a monitored intravenous infusion. Continue intramuscular adrenaline according to the algorithm while the infusion is being prepared.",
+      "label": "RCUK · Refractory anaphylaxis algorithm",
+      "href": "https://www.resus.org.uk/sites/default/files/2021-04/Refractory%20anaphylaxis%20algorithm%202021.pdf"
+    },
+    {
+      "es": "El salbutamol inhalado puede aliviar el broncoespasmo residual después de la adrenalina, pero no corrige el edema laríngeo ni el shock. Reserva los antihistamínicos para síntomas cutáneos una vez estabilizado el paciente. Los corticoides no forman parte del tratamiento inicial habitual y su administración no debe retrasar otra dosis de adrenalina.",
+      "pt": "O salbutamol inalado pode aliviar o broncospasmo residual após a adrenalina, mas não corrige o edema laríngeo nem o choque. Reserva os anti-histamínicos para os sintomas cutâneos após estabilização. Os corticosteroides não fazem parte do tratamento inicial habitual e a sua administração não deve atrasar outra dose de adrenalina.",
+      "en": "Inhaled salbutamol can relieve residual bronchospasm after adrenaline but does not reverse laryngeal oedema or shock. Reserve antihistamines for skin symptoms after stabilisation. Corticosteroids have no routine role in initial treatment and should never delay another indicated dose of adrenaline.",
+      "label": "RCUK 2021 · Bronchodilators, antihistamines and corticosteroids",
+      "href": "https://www.resus.org.uk/sites/default/files/2021-05/Emergency%20Treatment%20of%20Anaphylaxis%20May%202021_0.pdf"
+    }
+  ],
+  "diabetic-ketoacidosis-hhs": [
+    {
+      "es": "En un adulto tratado con un inhibidor de SGLT2, náuseas, vómitos o taquipnea pueden señalar cetoacidosis aunque la glucemia sea inferior a 200 mg/dL. La medición de β-hidroxibutirato y el pH venoso o bicarbonato aclaran si coexisten cetosis y acidosis. Suspende el inhibidor durante el episodio y busca el desencadenante.",
+      "pt": "Num adulto medicado com um inibidor do SGLT2, náuseas, vómitos ou taquipneia podem indicar cetoacidose mesmo com glicemia inferior a 200 mg/dL. O β-hidroxibutirato e o pH venoso ou bicarbonato permitem avaliar se coexistem cetose e acidose. Suspende o inibidor durante o episódio e procura o fator precipitante.",
+      "en": "In an adult taking an SGLT2 inhibitor, nausea, vomiting or tachypnoea may signal ketoacidosis even when glucose is below 200 mg/dL. Check β-hydroxybutyrate and venous pH or bicarbonate to assess for both ketosis and acidosis. Withhold the SGLT2 inhibitor during the episode and look for the precipitant.",
+      "label": "ADA/EASD/JBDS/AACE/DTS 2024 · Diagnosis and SGLT2 inhibitors",
+      "href": "https://doi.org/10.2337/dci24-0032"
+    },
+    {
+      "es": "La insulina desplaza potasio hacia el interior celular. Si el potasio inicial es inferior a 3,5 mmol/L, inicia su corrección y retrasa la insulina hasta comprobar que supera 3,5 mmol/L. Esta verificación previene arritmias graves y debilidad respiratoria. Revisa el potasio de forma seriada durante el tratamiento.",
+      "pt": "A insulina desloca potássio para o interior das células. Se o potássio inicial for inferior a 3,5 mmol/L, inicia a correção e adia a insulina até confirmares um valor superior a 3,5 mmol/L. Esta verificação reduz o risco de arritmias graves e de fraqueza dos músculos respiratórios. Vigia o potássio ao longo do tratamento.",
+      "en": "Insulin shifts potassium into cells. If initial potassium is below 3.5 mmol/L, begin replacement and delay insulin until a repeat result is above 3.5 mmol/L. This limits the risk of serious arrhythmia and respiratory muscle weakness. Continue serial potassium measurements during treatment.",
+      "label": "ADA/EASD/JBDS/AACE/DTS 2024 · Potassium",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/"
+    },
+    {
+      "es": "La glucemia suele corregirse antes que la cetosis. Al bajar de 250 mg/dL, añadir glucosa intravenosa y ajustar la insulina permite seguir suprimiendo la producción de cetonas con menor riesgo de hipoglucemia. Para considerar resuelta la cetoacidosis se requieren β-hidroxibutirato inferior a 0,6 mmol/L y, además, pH venoso de al menos 7,3 o bicarbonato de al menos 18 mmol/L.",
+      "pt": "A glicemia costuma corrigir-se antes da cetose. Quando desce abaixo de 250 mg/dL, a introdução de glicose intravenosa e o ajuste da insulina permitem continuar a suprimir a produção de corpos cetónicos com menor risco de hipoglicemia. A resolução exige β-hidroxibutirato inferior a 0,6 mmol/L e, além disso, pH venoso de pelo menos 7,3 ou bicarbonato de pelo menos 18 mmol/L.",
+      "en": "Glucose usually falls before ketosis resolves. Below 250 mg/dL, adding intravenous dextrose and adjusting insulin allows ketone suppression to continue while limiting hypoglycaemia. Resolution requires β-hydroxybutyrate below 0.6 mmol/L together with either venous pH of at least 7.3 or bicarbonate of at least 18 mmol/L.",
+      "label": "ADA/EASD/JBDS/AACE/DTS 2024 · Insulin therapy and criteria for resolution",
+      "href": "https://diabetesjournals.org/care/article/47/8/1257/156750/Hyperglycemic-Crises-in-Adults-With-Diabetes-A"
+    }
+  ],
+  "acute-abdomen": [
+    {
+      "es": "Al valorar dolor abdominal agudo, comprueba primero perfusión y signos de irritación peritoneal. La inestabilidad, la defensa involuntaria o la rigidez requieren reanimación y valoración urgente de una causa quirúrgica. Ofrece analgesia y repite la exploración: que disminuya el dolor no elimina los hallazgos previos ni descarta una causa grave.",
+      "pt": "Perante dor abdominal aguda, avalia primeiro a perfusão e os sinais de irritação peritoneal. Instabilidade, defesa involuntária ou rigidez exigem reanimação e avaliação urgente de uma possível causa cirúrgica. Oferece analgesia e repete o exame: a melhoria da dor não anula os achados prévios nem exclui uma causa grave.",
+      "en": "For acute abdominal pain, first assess perfusion and look for peritoneal irritation. Instability, involuntary guarding or rigidity calls for resuscitation and urgent assessment for a surgical cause. Provide analgesia and repeat the examination. Pain relief does not invalidate earlier findings or exclude serious disease.",
+      "label": "American Family Physician 2023 · Acute Abdominal Pain in Adults",
+      "href": "https://www.aafp.org/afp/2023/0600/acute-abdominal-pain-adults"
+    },
+    {
+      "es": "Ante dolor intenso desproporcionado a la exploración, especialmente con fibrilación auricular o enfermedad vascular, considera isquemia mesentérica. Un lactato normal no permite descartarla en su fase inicial. Si la sospecha es fundada, activa la angio-TC sin demora y avisa al equipo quirúrgico; el peritonismo franco requiere valorar una intervención inmediata.",
+      "pt": "Perante dor intensa desproporcionada ao exame, sobretudo com fibrilhação auricular ou doença vascular, considera isquemia mesentérica. Um lactato normal não permite excluí-la numa fase inicial. Se a suspeita for fundada, solicita angio-TC sem demora e avisa a equipa cirúrgica; sinais claros de peritonite exigem avaliação para intervenção imediata.",
+      "en": "Severe pain out of proportion to examination findings, particularly with atrial fibrillation or vascular disease, should raise concern for mesenteric ischaemia. Normal lactate cannot exclude it early. Obtain CT angiography without delay when suspicion is meaningful and alert the surgical team. Overt peritonitis calls for immediate operative assessment.",
+      "label": "WSES 2022 · Acute mesenteric ischemia, recommendations 1, 5, 7 and 9",
+      "href": "https://doi.org/10.1186/s13017-022-00443-x"
+    },
+    {
+      "es": "Si existe posibilidad de embarazo, compruébalo también ante síntomas digestivos. Dolor con síncope, signos de shock o irritación peritoneal obliga a considerar un ectópico roto y activar atención ginecológica urgente. En una paciente estable con embarazo de localización desconocida, la evolución clínica guía la urgencia; una cifra aislada de hCG no establece dónde está el embarazo.",
+      "pt": "Se houver possibilidade de gravidez, verifica-a mesmo perante sintomas digestivos. Dor com síncope, sinais de choque ou irritação peritoneal obriga a considerar rotura de gravidez ectópica e a ativar avaliação ginecológica urgente. Numa doente estável com gravidez de localização desconhecida, a evolução clínica orienta a urgência; um valor isolado de hCG não localiza a gravidez.",
+      "en": "Check for possible pregnancy even when symptoms appear gastrointestinal. Pain with syncope, shock or peritoneal irritation raises concern for ruptured ectopic pregnancy and requires urgent gynaecological assessment. In a stable patient with a pregnancy of unknown location, clinical changes guide urgency; a single hCG value cannot locate the pregnancy.",
+      "label": "NICE NG126 · Ectopic pregnancy, initial assessment and pregnancy of unknown location",
+      "href": "https://www.nice.org.uk/guidance/ng126/chapter/recommendations"
+    }
+  ]
+}

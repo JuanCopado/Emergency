@@ -1,5 +1,7 @@
 # Instrucciones de continuidad
 
+Aplica la [norma editorial permanente de Emergency](../AGENTS.md#norma-editorial-permanente-de-emergency) al crear y revisar contenido de cualquier módulo, informe o exportación. Inclúyela en el encargo y en la revisión de la entrega.
+
 La validación clínica del proyecto corresponde al Dr. Juan Copado Ceballos. Preparar la evidencia y presentar una pregunta SÍ/NO por decisión según `../AGENTS.md`. Farmacia es consultiva.
 
 Aplicar primero `../AGENTS.md` y `../docs/INTERNATIONAL_SCOPE.md` (directriz del propietario, 16/11/2026). Emergency tiene alcance internacional y ampliable. Portugal/Azores/Horta son perfiles de aplicación; no valores por defecto del núcleo. Leer `references/international-context.md` cuando país, producto, centro o recursos afecten a la tarea.
