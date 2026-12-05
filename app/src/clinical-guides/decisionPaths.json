@@ -260,12 +260,12 @@
   "pulmonary-embolism": {
     "es": [
       "¿Hay choque, hipotensión persistente o deterioro cardiorrespiratorio?",
-      "Activar el equipo de embolia pulmonar. Valorar ecografía inmediata, imagen urgente si es viable y opciones de reperfusión.",
+      "Activar el equipo de embolia pulmonar. Valorar ecografía inmediata, imagen urgente si es viable y opciones de reperfusión. Un POCUS negativo o limitado no descarta el TEP. Si la sospecha es de alto riesgo y una ecocardiografía diagnóstica adecuada no muestra sobrecarga ni disfunción del ventrículo derecho, es poco probable que el TEP explique el choque. Seguir buscando otras causas y confirmar el diagnóstico con imagen específica cuando sea viable y proceda.",
       "Estimar probabilidad previa. Usar una estrategia validada de exclusión o solicitar imagen directa si la probabilidad es alta."
     ],
     "pt": [
       "Há choque, hipotensão persistente ou deterioração cardiorrespiratória?",
-      "Ativar a equipa de embolia pulmonar. Avaliar ecografia imediata, imagem urgente se viável e opções de reperfusão.",
+      "Ativar a equipa de embolia pulmonar. Avaliar ecografia imediata, imagem urgente se viável e opções de reperfusão. Um POCUS negativo ou limitado não exclui TEP. Se a suspeita for de alto risco e uma ecocardiografia de qualidade diagnóstica não mostrar sobrecarga nem disfunção do ventrículo direito, é pouco provável que o TEP explique o choque. Continuar a investigar outras causas e confirmar o diagnóstico com imagiologia específica quando for viável e adequado.",
       "Estimar probabilidade prévia. Usar uma estratégia validada de exclusão ou pedir imagem direta se a probabilidade for alta."
     ],
     "scores": [
