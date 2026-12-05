@@ -24,7 +24,11 @@ try {
   assert.equal(await source.getAttribute('open'),'');
   const body=await canonical.innerText();assert.ok(body.includes('even if a pulse remains detectable'));assert.ok(body.includes('transition at birth'));
   const guide=guides.find(x=>x.id===id);assert.ok(guide);
-  const link=nav.locator(`a[href="${base}/${id}"]`);assert.equal((await link.locator('span').last().innerText()).trim(),statusLabels[guide.status]);await link.click();
+  const link=nav.locator(`a[href="${base}/${id}"]`);
+  const pill=link.locator('.evidence-status-pill');await pill.waitFor({state:'visible'});
+  // Check exact localized DOM text, not CSS-transformed innerText (e.g. VERDE).
+  assert.equal((await pill.textContent()).trim(),statusLabels[guide.status]);
+  await link.click();
   await page.waitForURL(`**${base}/${id}`);await page.getByRole('heading',{level:1,name:titles[id][0],exact:true}).waitFor();assert.equal(await page.getByRole('navigation',{name:'Circuitos de reanimación'}).count(),0);
   results.push({base,target:id,target_status:guide.status,result:'PASS'});
  }
