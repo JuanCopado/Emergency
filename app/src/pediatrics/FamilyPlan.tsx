@@ -4,9 +4,10 @@ import { useClinicalUi } from '../i18n/useClinicalUi';
 import { parsePatientWeight } from '../lib/patientWeight';
 import { findRegimen, type Fields, type Regimen, type Value } from './catalog';
 import { ageRestriction, analgesia, calculatePlan, checkedHistory, combinationRestriction, concentrationsFor, confirmedBatch,
-  contextNeedsAttention, durationRange, hasBothAntipyretics, historyFields,
+  contextNeedsAttention, defaultAntipyretics, durationRange, externalProductConcentration, groupedCriterion, hasBothAntipyretics,
+  historyFields, isExternalProduct,
   parsePlanAge, patientNumberFields, planGroups, planLines, planReviewable, rowCalculated,
-  proposedContext, sameCalculations, sharedFacts, verifiedPresentation,
+  preferredExternalConcentration, proposedContext, sameCalculations, sharedFacts, verifiedPresentation,
   type Answers, type HistoryField, type Line, type PlanResult } from './batchPlan';
 
 type Ui = ReturnType<typeof useClinicalUi>;
@@ -114,9 +115,9 @@ function History({ field, values, change, ui }: {
   </div>;
 }
 
-function Options({ label, ids, age, selected, pick, text, ui, pairedId, multiple = false }: {
+function Options({ label, ids, age, selected, pick, text, ui, relatedIds, multiple = false }: {
   label: string; ids: readonly string[]; age: number | null; selected: readonly string[];
-  pick: (id: string) => void; text: RegimenText; ui: Ui; pairedId?: string; multiple?: boolean;
+  pick: (id: string) => void; text: RegimenText; ui: Ui; relatedIds?: readonly string[]; multiple?: boolean;
 }) {
   return <fieldset className="space-y-2">
     <legend className="font-bold">{label}</legend>
@@ -124,7 +125,7 @@ function Options({ label, ids, age, selected, pick, text, ui, pairedId, multiple
     {ids.map(id => {
       const regimen = findRegimen(id);
       if (!regimen) return null;
-      const unavailable = ageRestriction(regimen, age) || (pairedId ? combinationRestriction([id, pairedId]) : '');
+      const unavailable = ageRestriction(regimen, age) || (relatedIds ? combinationRestriction([id, ...relatedIds]) : '');
       const descriptionId = `family-plan-${id}-description`;
       return <div key={id} className="rounded-xl border border-border p-3">
         <label className="flex min-h-11 items-center gap-2 font-semibold">
@@ -158,7 +159,8 @@ function LineFields({ line: { regimen, values }, change, text, ui }: {
 }) {
   const concentrations = concentrationsFor(regimen);
   const ranges = durationRange(regimen);
-  const external = values.product_selection === 'external';
+  const external = isExternalProduct(values.product_selection);
+  const preference = preferredExternalConcentration(regimen);
   const rangeText = (range: unknown[]) => range.join('–');
   return <fieldset className="space-y-2 rounded-xl border border-border p-3">
     <legend className="font-bold">{text.drug(regimen)}</legend>
@@ -173,6 +175,9 @@ function LineFields({ line: { regimen, values }, change, text, ui }: {
       <label className="block">{ui('Presentación exacta')}
         <select className="input" value={values.product_selection ?? ''} onChange={event => change('product_selection', event.target.value)}>
           <option value="">{ui('Envase sin cotejar · cálculo sin mL')}</option>
+          {preference && <option value="preferred-external">
+            {ui('Preferida solicitada')} · {preference.label} · {ui('comprobar producto')}
+          </option>}
           {concentrations.map(item => <option value={item.concentration} key={item.concentration}>{item.label} · {item.concentration} mg/mL</option>)}
           <option value="external">{ui('Otra presentación · comprobar ficha exacta')}</option>
         </select>
@@ -186,8 +191,6 @@ function LineFields({ line: { regimen, values }, change, text, ui }: {
         <option value="">{ui('Envase sin cotejar')}</option>
       </select>
     </label>}
-    {external && <Check label={ui('He comprobado también la ficha técnica exacta de la presentación externa.')}
-      checked={values.external_verified === 'yes'} change={value => change('external_verified', value ? 'yes' : '')} />}
   </fieldset>;
 }
 
@@ -195,10 +198,9 @@ function SharedChecks({ lines, values, change, text, ui }: {
   lines: Line[]; values: Answers; change: (name: string, value: string) => void; text: RegimenText; ui: Ui;
 }) {
   const facts = sharedFacts(lines);
-  const general = [...facts].filter(([, rules]) => rules.every(rule => !rule.required && rule.equals));
-  const required = [...facts].filter(([field]) => !general.some(([other]) => other === field));
+  const general = [...facts].filter(([field, rules]) => groupedCriterion(field, rules));
+  const required = [...facts].filter(([field, rules]) => !groupedCriterion(field, rules));
   const numberFields = [...new Set(lines.flatMap(line => patientNumberFields(line.regimen, values)))];
-  const response = (field: string) => ui(values[field] === 'no' ? 'No' : values[field] === 'yes' ? 'Sí' : 'Por aclarar');
   const edit = ([field, rules]: typeof general[number]) => <label className="block space-y-1" key={field}>
     <span className="font-medium">{ui(answerLabel[field] ?? 'Criterio de la ficha')}</span>
     <select className="input" data-field={field} value={values[field] || 'unknown'} onChange={event => change(field, event.target.value)}>
@@ -210,30 +212,28 @@ function SharedChecks({ lines, values, change, text, ui }: {
       <SourceText source={rule.message} translate={text} />
     </span>)}
   </label>;
-  return <fieldset className="space-y-3">
-    <legend className="font-bold">{ui('Aptitud ambulatoria y criterios específicos')}</legend>
-    <p className="text-sm">{ui('Revisa las respuestas propuestas y corrige cualquier excepción antes de confirmar el plan.')}</p>
-    <ul className="grid gap-x-5 gap-y-1 text-sm sm:grid-cols-2">
-      {general.map(([field]) => <li key={field}>{ui(answerLabel[field] ?? 'Criterio de la ficha')} <strong>{response(field)}</strong></li>)}
-    </ul>
+  return <div className="space-y-3">
     <details className="rounded-xl border border-border p-3">
-      <summary className="min-h-11 cursor-pointer font-semibold">{ui('Editar excepciones y ver criterios de la fuente')}</summary>
-      <div className="grid gap-2 sm:grid-cols-2">{general.map(edit)}</div>
+      <summary className="cursor-pointer font-semibold">{ui('Precauciones y excepciones')}</summary>
+      <p className="py-2 text-sm">{ui('Valora la idoneidad ambulatoria. Cambia las respuestas propuestas si hay excepciones.')}</p>
+      <div className="grid gap-2 sm:grid-cols-2">
+        {general.map(edit)}
+        {values.known_hepatic_impairment === 'yes' && <label className="block">{ui('Gravedad de insuficiencia hepática')}
+          <select className="input" value={values.hepatic_severity ?? ''} onChange={event => change('hepatic_severity', event.target.value)}>
+            <option value="">{ui('Por aclarar')}</option>
+            <option value="mild">{ui('Leve')}</option>
+            <option value="moderate">{ui('Moderada')}</option>
+            <option value="severe">{ui('Grave')}</option>
+          </select>
+        </label>}
+      </div>
     </details>
-    <div className="grid gap-2 sm:grid-cols-2">
+    {(required.length > 0 || numberFields.length > 0) && <div className="grid gap-2 sm:grid-cols-2">
       {required.map(edit)}
       {numberFields.map(field => <Input key={field} name={field} label={ui(field === 'egfr_mL_min' ? 'Filtrado renal (mL/min)' : 'Valor requerido por la ficha')}
         value={values[field]} change={change} decimal />)}
-      {values.known_hepatic_impairment === 'yes' && <label className="block">{ui('Gravedad de insuficiencia hepática')}
-        <select className="input" value={values.hepatic_severity ?? ''} onChange={event => change('hepatic_severity', event.target.value)}>
-          <option value="">{ui('Por aclarar')}</option>
-          <option value="mild">{ui('Leve')}</option>
-          <option value="moderate">{ui('Moderada')}</option>
-          <option value="severe">{ui('Grave')}</option>
-        </select>
-      </label>}
-    </div>
-  </fieldset>;
+    </div>}
+  </div>;
 }
 
 function isPrn(result: Fields) {
@@ -386,6 +386,7 @@ export default function FamilyPlan({ Summary, Details, translate }: {
   const [approved, setApproved] = useState(false);
   const [printable, setPrintable] = useState(false);
   const [contextConfirmed, setContextConfirmed] = useState(false);
+  const [externalReviewed, setExternalReviewed] = useState(false);
   const revision = useRef(0);
   const request = useRef<AbortController>();
   useEffect(() => () => {
@@ -395,6 +396,10 @@ export default function FamilyPlan({ Summary, Details, translate }: {
   const group = planGroups.find(item => item.key === groupKey);
   const age = parsePlanAge(values.age_months);
   const lines = planLines(groupKey, primaryId, painIds, local);
+  const externalProducts = lines.flatMap(({ regimen, values }) => {
+    const concentration = externalProductConcentration(values);
+    return concentration === undefined ? [] : [{ regimen, concentration }];
+  });
   const proposed = proposedContext(lines, values);
   const pendingContext = contextNeedsAttention(lines, proposed);
   const needsIdeal = lines.some(line => line.regimen.weight_basis === 'ideal');
@@ -415,10 +420,11 @@ export default function FamilyPlan({ Summary, Details, translate }: {
     setResult([]);
   }
 
-  function clearSelections() {
+  function resetSelections(group: string, months: number | null) {
     setPrimary('');
-    setPain([]);
+    setPain(defaultAntipyretics(group, months));
     setLocal({});
+    setExternalReviewed(false);
   }
 
   function keepPatientContext(old: Answers): Answers {
@@ -429,13 +435,13 @@ export default function FamilyPlan({ Summary, Details, translate }: {
   function change(name: string, value: string) {
     invalidate();
     const contextChanged = name === 'age_months' || name === 'actual_weight_kg';
-    if (contextChanged) clearSelections();
+    if (contextChanged) resetSelections(groupKey, name === 'age_months' ? parsePlanAge(value) : age);
     setValues(old => ({ ...(contextChanged ? keepPatientContext(old) : old), [name]: value }));
   }
 
   function chooseGroup(key: string) {
     invalidate();
-    clearSelections();
+    resetSelections(key, age);
     // Preserve the common history, but not an answer about an entirely different indication.
     setValues(keepPatientContext);
     setGroup(key);
@@ -443,21 +449,18 @@ export default function FamilyPlan({ Summary, Details, translate }: {
 
   function pickPrimary(id: string) {
     invalidate();
+    setExternalReviewed(false);
     setLocal(old => {
       const next = { ...old };
       delete next[primaryId];
-      if (!id) for (const pain of painIds) delete next[pain];
       return next;
     });
     setPrimary(id);
-    if (!id) {
-      setPain([]);
-      setValues(old => ({ ...old, ideal_weight_kg: '' }));
-    }
   }
 
   function pickPain(id: string) {
     invalidate();
+    setExternalReviewed(false);
     const selected = painIds.includes(id);
     setPain(analgesia.ids.filter(candidate => candidate === id ? !selected : painIds.includes(candidate)));
     if (!selected) return;
@@ -471,10 +474,15 @@ export default function FamilyPlan({ Summary, Details, translate }: {
 
   function changeLine(id: string, field: string, value: string) {
     invalidate();
+    if (field === 'product_selection' || field === 'concentration') setExternalReviewed(false);
+    const regimen = lines.find(line => line.regimen.id === id)?.regimen;
+    const preferred = regimen ? preferredExternalConcentration(regimen)?.concentration : undefined;
     setLocal(old => ({
       ...old, [id]: {
-        ...old[id], ...(field === 'product_selection' || field === 'concentration' ? { external_verified: '' } : {}),
-        ...(field === 'product_selection' ? { concentration: value === 'external' ? '' : value } : {}), [field]: value,
+        ...old[id],
+        ...(field === 'product_selection' ? { concentration: value === 'preferred-external' && preferred != null
+          ? String(preferred) : value === 'external' ? '' : value } : {}),
+        ...(field === 'concentration' ? { product_selection: 'external' } : {}), [field]: value,
       },
     }));
   }
@@ -493,7 +501,7 @@ export default function FamilyPlan({ Summary, Details, translate }: {
     }
     try {
       if (print && !approved) return;
-      const snapshot = confirmedBatch(lines, values, contextConfirmed, ui);
+      const snapshot = confirmedBatch(lines, values, contextConfirmed, ui, externalReviewed);
       const fresh = await calculatePlan(snapshot, controller.signal);
       if (revision.current !== token) return;
       if (!print) {
@@ -535,17 +543,18 @@ export default function FamilyPlan({ Summary, Details, translate }: {
           {planGroups.map(item => <option value={item.key} key={item.key}>{ui(item.label)}</option>)}
         </select>
       </label>
-    </section>
-    {group && <section className="card space-y-4 p-4">
+    {group && <div className="space-y-4 border-t border-border pt-3">
       {group.key !== analgesia.key && <Options label={groupLabel} ids={group.ids} selected={[primaryId]} age={age}
         pick={pickPrimary} text={translate} ui={ui} />}
-      {(group.key === analgesia.key || primaryId) && <Options label={ui('Analgesia o antitérmicos para valorar')}
-        ids={analgesia.ids} selected={painIds} age={age} pick={pickPain} text={translate} ui={ui} pairedId={primaryId} multiple />}
+      <Options label={ui('Analgesia o antitérmicos para valorar')}
+        ids={analgesia.ids} selected={painIds} age={age} pick={pickPain} text={translate} ui={ui} relatedIds={group.ids} multiple />
+      <p className="text-sm">{ui('Revisa las opciones preseleccionadas y desmarca las que no correspondan al caso simulado.')}</p>
       {hasBothAntipyretics(painIds) && <AntipyreticNotice ui={ui} />}
-    </section>}
+    </div>}
+    </section>
     {lines.length > 0 && <section className="card space-y-4 p-4">
-      <h3 className="font-bold">{ui('Presentaciones y datos de las pautas elegidas')}</h3>
-      <p className="text-sm">{ui('Cada pauta propone la mayor concentración registrada en su ficha. Comprueba el envase y cambia la selección si corresponde.')}</p>
+      <h3 className="font-bold">{ui('Presentaciones y confirmación')}</h3>
+      <p className="text-sm">{ui('Comprueba el envase de cada presentación propuesta. Las preferencias externas requieren además cotejar la ficha técnica exacta antes de mostrar mL.')}</p>
       {needsIdeal && <div className="space-y-1">
         <Input name="ideal_weight_kg" label={ui('Peso ideal explícito (kg)')} decimal value={values.ideal_weight_kg} change={change} />
         {compareWeights && <p className="text-sm">{ui('Coteja ambos pesos en la confirmación: {{actual}} kg reales y {{ideal}} kg ideales.', {
@@ -553,8 +562,16 @@ export default function FamilyPlan({ Summary, Details, translate }: {
         })}</p>}
       </div>}
       {lines.map(line => <LineFields key={line.regimen.id} line={line} change={(name, value) => changeLine(line.regimen.id, name, value)} text={translate} ui={ui} />)}
+      {externalProducts.length > 0 && <div className="space-y-1 rounded-xl border border-border p-3">
+        <p className="font-semibold">{ui('Presentaciones externas para cotejar')}</p>
+        <ul className="list-disc ps-5">{externalProducts.map(({ regimen, concentration }) => <li key={regimen.id}>
+          {translate.drug(regimen)} · <Details value={concentration} /> mg/mL
+        </li>)}</ul>
+        <Check label={ui('He comprobado los envases y las fichas técnicas exactas de estas presentaciones externas.')}
+          checked={externalReviewed} change={yes => { invalidate(); setExternalReviewed(yes); }} />
+      </div>}
       <SharedChecks lines={lines} values={proposed} change={change} text={translate} ui={ui} />
-      <Check label={ui('Confirmo los antecedentes, criterios e indicaciones de las pautas elegidas y he cotejado los pesos y los envases indicados.')}
+      <Check label={ui('He valorado la idoneidad ambulatoria y los criterios de las pautas elegidas. Confirmo las indicaciones, antecedentes, pesos y envases cotejados.')}
         checked={contextConfirmed} disabled={pendingContext} change={yes => { invalidate(); setContextConfirmed(yes); }} />
       {pendingContext && <p className="text-sm text-warn">{ui('Aclara los antecedentes o criterios pendientes para poder confirmar el conjunto.')}</p>}
     </section>}

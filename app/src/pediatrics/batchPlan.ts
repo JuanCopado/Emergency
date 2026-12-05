@@ -1,4 +1,5 @@
 import { parsePatientWeight } from '../lib/patientWeight';
+import { parseFiniteDecimal } from '../lib/format';
 import { calculationBody, calculatePediatric, findRegimen, numericInput, pediatricCatalog,
   type Calculation, type Fields, type Gate, type Regimen } from './catalog';
 
@@ -44,6 +45,18 @@ const organFacts: GatedFact[] = [
   { field: 'known_renal_impairment', equals: true, required: false },
   { field: 'known_hepatic_impairment', equals: true, required: false },
 ];
+const outpatientEligibilityFields = new Set([
+  'home_analgesia_antipyresis_appropriate', 'cap_outpatient_criteria_met',
+  'cellulitis_outpatient_criteria_met', 'croup_discharge_criteria_met',
+]);
+
+function proposedCriterion(field: string, rules: GatedFact[]) {
+  if (outpatientEligibilityFields.has(field) && rules.every(rule => rule.required && rule.equals)) return 'yes';
+  if (rules.every(rule => !rule.required && rule.equals)) return 'no';
+  return undefined;
+}
+
+export const groupedCriterion = (field: string, rules: GatedFact[]) => proposedCriterion(field, rules) !== undefined;
 
 function gatedFacts(gates: Gate[] | undefined, required: boolean): GatedFact[] {
   return (gates ?? []).map(gate => ({ ...gate, equals: gate.equals ?? true, required }));
@@ -86,10 +99,37 @@ export function concentrationsFor(regimen: Regimen) {
     ? [{ concentration: value.mg_per_ml, label: value.label }] : []);
 }
 
-function proposedPresentation(regimen: Regimen): string {
+// Owner preferences for this development simulation. These are not catalogue entries.
+const requestedConcentrations: Record<string, { concentration: number; label: string }> = {
+  amoxicillin: { concentration: 100, label: '500 mg/5 mL' },
+  paracetamol: { concentration: 40, label: '200 mg/5 mL' },
+};
+
+export function preferredExternalConcentration(regimen: Regimen) {
+  const preference = requestedConcentrations[regimen.drug_id];
+  if (regimen.liquid_capable !== true || !preference ||
+      concentrationsFor(regimen).some(item => item.concentration === preference.concentration)) return undefined;
+  return preference;
+}
+
+export const isExternalProduct = (selection: string | undefined) =>
+  selection === 'external' || selection === 'preferred-external';
+
+export function externalProductConcentration(values: Answers) {
+  if (!isExternalProduct(values.product_selection)) return undefined;
+  const concentration = parseFiniteDecimal(values.concentration ?? '');
+  return concentration !== null && concentration > 0 ? concentration : undefined;
+}
+
+function proposedPresentation(regimen: Regimen): Answers {
+  if (regimen.liquid_capable !== true) return { product_selection: 'topical' };
   const concentrations = concentrationsFor(regimen);
-  if (!concentrations.length || regimen.liquid_capable !== true) return '';
-  return String(Math.max(...concentrations.map(item => item.concentration)));
+  const external = preferredExternalConcentration(regimen);
+  if (external) return { product_selection: 'preferred-external', concentration: String(external.concentration) };
+  const preferred = requestedConcentrations[regimen.drug_id]?.concentration;
+  const registered = concentrations.find(item => item.concentration === preferred)?.concentration ??
+    (concentrations.length ? Math.max(...concentrations.map(item => item.concentration)) : '');
+  return { product_selection: String(registered), concentration: String(registered) };
 }
 
 function renalMode(regimen: Regimen) {
@@ -127,6 +167,15 @@ export function combinationRestriction(regimenIds: readonly string[]) {
     ? 'La ficha de urticaria incluye una precaución sobre AINE. Revisa esta combinación en el catálogo individual.' : '';
 }
 
+export function defaultAntipyretics(group: string, age: number | null) {
+  const selection = planGroups.find(item => item.key === group);
+  if (!selection) return [];
+  return analgesia.ids.filter(id => {
+    const regimen = findRegimen(id);
+    return regimen && !ageRestriction(regimen, age) && !combinationRestriction([id, ...selection.ids]);
+  });
+}
+
 const unknownTerms = /^(?:no|none|unknown|n\/?a|nil|nenhum[ao]s?|nenhum|ningun[ao]s?(?: conocid[ao]s?)?|não|nao|desconocid[ao]s?|desconhecid[ao]s?|sin datos|no documentad[ao]|não documentado|not known|not reviewed|no consta|no se sabe|no known allergies|no current medications)$/i;
 
 export function checkedHistory(values: Answers, field: HistoryField): string[] | undefined {
@@ -152,8 +201,7 @@ export function planLines(group: string, primaryId: string, painIds: readonly st
   return ids.flatMap(id => {
     const regimen = findRegimen(id);
     if (!regimen) return [];
-    const proposed = proposedPresentation(regimen);
-    const values = { product_selection: regimen.liquid_capable === true ? proposed : 'topical', concentration: proposed, ...local[id] };
+    const values = { ...proposedPresentation(regimen), ...local[id] };
     return [{ regimen, values, indicated: false }];
   });
 }
@@ -162,7 +210,8 @@ export function proposedContext(lines: Line[], values: Answers): Answers {
   const proposed = { ...values };
   for (const field of historyFields) proposed[`${field}_status`] ??= 'none';
   for (const [field, rules] of sharedFacts(lines)) {
-    if (!rules.some(rule => rule.required || rule.equals === false)) proposed[field] ??= 'no';
+    const answer = proposedCriterion(field, rules);
+    if (answer) proposed[field] ??= answer;
   }
   return proposed;
 }
@@ -172,7 +221,8 @@ export function contextNeedsAttention(lines: Line[], proposed: Answers) {
     [...sharedFacts(lines).keys()].some(field => proposed[field] !== 'yes' && proposed[field] !== 'no');
 }
 
-export function confirmedBatch(lines: Line[], values: Answers, confirmed: boolean, text: (s: string) => string): RequestLine[] {
+export function confirmedBatch(lines: Line[], values: Answers, confirmed: boolean, text: (s: string) => string,
+  externalReviewed = false): RequestLine[] {
   if (!confirmed) throw new Error(text('Confirma los criterios, antecedentes e indicaciones antes de calcular.'));
   const proposed = proposedContext(lines, values);
   if (contextNeedsAttention(lines, proposed))
@@ -181,6 +231,7 @@ export function confirmedBatch(lines: Line[], values: Answers, confirmed: boolea
     ...line, indicated: true, values: {
       ...line.values, product_verified: line.regimen.liquid_capable === true ? (line.values.concentration ? 'yes' : '') :
         line.values.product_selection === 'topical' ? 'yes' : '',
+      external_verified: externalReviewed && externalProductConcentration(line.values) !== undefined ? 'yes' : '',
     },
   })), { ...proposed, weight_reviewed: 'yes' }, text);
 }
@@ -226,7 +277,7 @@ export function snapshotPlan(lines: Line[], values: Answers, text: (s: string) =
     }
     if (values.known_hepatic_impairment === 'yes' && values.hepatic_severity) patient.hepatic_severity = values.hepatic_severity;
     const list = concentrationsFor(regimen);
-    const external = local.product_selection === 'external' ||
+    const external = isExternalProduct(local.product_selection) ||
       !list.some(preset => String(preset.concentration) === local.concentration);
     const verified = local.product_verified === 'yes' && (!external || local.external_verified === 'yes');
     const body = calculationBody(regimen, patient, {

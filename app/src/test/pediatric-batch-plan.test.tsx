@@ -2,7 +2,7 @@ import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import PediatricOutpatient from '../pages/PediatricOutpatient';
 import { findRegimen, pediatricCatalog, type Fields } from '../pediatrics/catalog';
-import { ageRestriction, calculatePlan, checkedHistory, confirmedBatch, parsePlanAge, patientNumberFields, planGroups, planLines, planReviewable,
+import { ageRestriction, calculatePlan, checkedHistory, confirmedBatch, defaultAntipyretics, parsePlanAge, patientNumberFields, planGroups, planLines, planReviewable,
   sharedFacts, snapshotPlan, type Answers, type Line } from '../pediatrics/batchPlan';
 import { renderAt } from './render';
 
@@ -107,20 +107,38 @@ describe('canonical batch request projection', () => {
       .toHaveProperty('product', { concentration_mg_per_ml: 21, external_concentration_verified: true });
   });
 
-  it('offers the highest exact concentration for each indication and only commits proposals after the global confirmation', () => {
+  it('keeps external preferences separate from the registry and omits product until the exact sheet is checked', () => {
     const otitis = planLines('middle', amoxicillin, [], {});
     const throat = planLines('gas', 'amoxicillin-gas-sore-throat-adherence', [], {});
     const pain = planLines('pain', '', [paracetamol, ibuprofen], {});
-    expect(otitis[0]?.values.concentration).toBe('50');
-    expect(throat[0]?.values.concentration).toBe('100');
-    expect(pain.map(row => row.values.concentration)).toEqual(['24', '20']);
+    expect(otitis[0]?.values).toMatchObject({ concentration: '100', product_selection: 'preferred-external' });
+    expect(throat[0]?.values).toMatchObject({ concentration: '100', product_selection: '100' });
+    expect(pain.map(row => row.values.concentration)).toEqual(['40', '20']);
     expect(() => confirmedBatch(otitis, context, false, text)).toThrow(/antes de calcular/);
     expect(() => confirmedBatch(otitis, { ...context, requires_admission: 'unknown' }, true, text)).toThrow(/pendientes/);
     const confirmed = confirmedBatch(otitis, context, true, text)[0]?.body;
     expect(confirmed?.patient).toMatchObject({ requires_admission: false, clinically_unstable: false });
-    expect(confirmed?.product).toEqual({ concentration_mg_per_ml: 50, external_concentration_verified: false });
+    expect(confirmed).not.toHaveProperty('product');
+    expect(confirmedBatch(otitis, context, true, text, true)[0]?.body.product)
+      .toEqual({ concentration_mg_per_ml: 100, external_concentration_verified: true });
+    const recorded = planLines('middle', amoxicillin, [], { [amoxicillin]: { concentration: '50', product_selection: '50' } });
+    expect(confirmedBatch(recorded, context, true, text)[0]?.body.product)
+      .toEqual({ concentration_mg_per_ml: 50, external_concentration_verified: false });
+    const onlyPain = confirmedBatch(pain, { ...context, ideal_weight_kg: '14' }, true, text);
+    expect(onlyPain[0]?.body.patient).toHaveProperty('home_analgesia_antipyresis_appropriate', true);
+    expect(onlyPain[0]?.body).not.toHaveProperty('product');
+    const influenza = planLines('influenza', 'oseltamivir-influenza-ge1y', [], {});
+    expect(() => confirmedBatch(influenza, context, true, text)).toThrow(/pendientes/);
     const exception = confirmedBatch(otitis, { ...context, requires_admission: 'yes' }, true, text)[0]?.body;
     expect(exception?.patient).toHaveProperty('requires_admission', true);
+  });
+
+  it('defaults only the eligible compatible antipyretics for each age and indication', () => {
+    expect(defaultAntipyretics('middle', 60)).toEqual([paracetamol, ibuprofen]);
+    expect(defaultAntipyretics('pain', 2)).toEqual([paracetamol]);
+    expect(defaultAntipyretics('urticaria', 60)).toEqual([paracetamol]);
+    expect(defaultAntipyretics('middle', 0)).toEqual([]);
+    expect(defaultAntipyretics('middle', null)).toEqual([]);
   });
 
   it('keeps the registry NSAID caution in the urticaria plan and asks for its separate review', () => {
@@ -196,12 +214,17 @@ const baseUi = async () => {
   change(screen.getByLabelText('Alergias'), 'none');
   change(screen.getByLabelText('Medicación actual'), 'none');
 };
-const selectOtitis = () => {
+const selectOtitis = (keepPreferences = false) => {
   change(screen.getByLabelText('Patología o indicación'), 'middle');
   fireEvent.click(screen.getByRole('radio', { name: /^amoxicilina$/i }));
+  if (!keepPreferences) {
+    fireEvent.click(screen.getByRole('checkbox', { name: /^paracetamol$/i }));
+    fireEvent.click(screen.getByRole('checkbox', { name: /^ibuprofeno$/i }));
+    change(within(screen.getByRole('group', { name: /^amoxicilina$/i })).getByLabelText(/Presentación exacta/), '50');
+  }
 };
 const calculate = () => fireEvent.click(screen.getByRole('button', { name: 'Calcular seleccionados' }));
-const confirmContext = () => screen.getByRole('checkbox', { name: /Confirmo los antecedentes, criterios e indicaciones/ });
+const confirmContext = () => screen.getByRole('checkbox', { name: /He valorado la idoneidad ambulatoria/ });
 
 describe('plan through the development entry point', () => {
   it('sends three reciprocal lines after one confirmation, labels PRN, and clears results when the product changes', async () => {
@@ -215,20 +238,26 @@ describe('plan through the development entry point', () => {
     });
     await baseUi();
     expect(screen.getByRole('button', { name: 'Calcular seleccionados' })).toBeDisabled();
-    selectOtitis();
-    fireEvent.click(screen.getByRole('checkbox', { name: /^ibuprofeno$/i }));
-    fireEvent.click(screen.getByRole('checkbox', { name: /^paracetamol$/i }));
+    selectOtitis(true);
+    expect(screen.getByRole('checkbox', { name: /^ibuprofeno$/i })).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: /^paracetamol$/i })).toBeChecked();
     const antibiotic = within(screen.getByRole('group', { name: /^amoxicilina$/i }));
     const pain = within(screen.getByRole('group', { name: /^ibuprofeno$/i }));
     const parac = within(screen.getByRole('group', { name: /^paracetamol$/i }));
-    expect(antibiotic.getByLabelText(/Presentación exacta/)).toHaveValue('50');
+    expect(antibiotic.getByLabelText(/Presentación exacta/)).toHaveValue('preferred-external');
+    expect(antibiotic.getByLabelText(/Concentración de la presentación externa/)).toHaveValue('100');
     expect(pain.getByLabelText(/Presentación exacta/)).toHaveValue('20');
-    expect(parac.getByLabelText(/Presentación exacta/)).toHaveValue('24');
+    expect(parac.getByLabelText(/Presentación exacta/)).toHaveValue('preferred-external');
+    expect(parac.getByLabelText(/Concentración de la presentación externa/)).toHaveValue('40');
+    const external = screen.getByLabelText(/He comprobado los envases y las fichas técnicas/);
+    expect(external).not.toBeChecked();
+    fireEvent.click(external);
     change(pain.getByLabelText(/Duración elegida/), '2');
     change(parac.getByLabelText(/Duración elegida/), '2');
     expect(screen.getByLabelText('Peso ideal explícito (kg)')).toHaveValue('');
     change(screen.getByLabelText('Peso ideal explícito (kg)'), '14');
-    change(screen.getByRole('combobox', { name: /Es apropiada la analgesia/ }), 'yes');
+    expect(screen.getByText('Precauciones y excepciones')).toBeVisible();
+    expect(screen.getByText(/¿Requiere ingreso\?/)).not.toBeVisible();
     calculate();
     expect(fetcher).not.toHaveBeenCalled();
     fireEvent.click(confirmContext());
@@ -247,6 +276,7 @@ describe('plan through the development entry point', () => {
     expect(within(screen.getByRole('table')).queryByText(/envases/)).not.toBeInTheDocument();
     change(antibiotic.getByLabelText(/Presentación exacta/), 'external');
     expect(confirmContext()).not.toBeChecked();
+    expect(external).not.toBeChecked();
     expect(screen.queryByRole('table')).not.toBeInTheDocument();
   });
 
@@ -286,7 +316,7 @@ describe('plan through the development entry point', () => {
     expect(screen.getByRole('checkbox', { name: /^ibuprofeno$/i })).toBeChecked();
     change(screen.getByLabelText('Patología o indicación'), 'urticaria');
     expect(screen.getByLabelText('Peso real (kg)')).toHaveValue('15');
-    expect(screen.queryByRole('checkbox', { name: /^ibuprofeno$/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: /^ibuprofeno$/i })).toBeDisabled();
     const eligible = screen.getAllByRole('radio', { name: /^cetirizin[ae]$/i }).find(radio => !(radio as HTMLInputElement).disabled);
     expect(eligible).toBeDefined();
     if (eligible) fireEvent.click(eligible);
