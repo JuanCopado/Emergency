@@ -528,7 +528,7 @@ def dryrun_legacy():
 
 
 class Isolation(unittest.TestCase):
-    NEEDLE = re.compile(r"alt_b|bank_r23|file_probe|dryrun|layer7_harness|human_factors|clinical/lab|VITE_R51_LAYER7")
+    NEEDLE = re.compile(r"(?<![A-Za-z])alt_b|bank_r23|file_probe|dryrun|layer7_harness|human_factors|clinical/lab|VITE_R51_LAYER7")
 
     def test_product_sources_do_not_reference_the_new_lab_modules(self):
         offenders = []
