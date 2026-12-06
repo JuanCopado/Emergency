@@ -118,15 +118,39 @@ class DischargeDocumentTests(unittest.TestCase):
         self.assertEqual(note, expected_note)
         self.assertEqual(json.loads(export_note_bytes(note, 'json')), expected_note)
 
-    def test_report_only_requires_text_and_accepts_only_pdf(self):
-        for discharge in (None, {**DISCHARGE, 'report': ' \t\n'}):
-            with self.subTest(discharge=discharge):
-                with self.assertRaisesRegex(ValueError, 'requires report text'):
-                    export_note_bytes(reviewed_note(discharge), 'pdf', 'professional-report')
-        for fmt in ('docx', 'json'):
-            with self.subTest(format=fmt):
-                with self.assertRaisesRegex(ValueError, 'exported as PDF'):
-                    export_note_bytes(reviewed_note(DISCHARGE), fmt, 'professional-report')
+    def test_report_only_requires_text_and_accepts_pdf_and_docx(self):
+        for fmt in ('pdf', 'docx'):
+            for discharge in (None, {**DISCHARGE, 'report': ' \t\n'}):
+                with self.subTest(format=fmt, discharge=discharge):
+                    with self.assertRaisesRegex(ValueError, 'requires report text'):
+                        export_note_bytes(reviewed_note(discharge), fmt, 'professional-report')
+        with self.assertRaisesRegex(ValueError, 'separate discharge documents'):
+            export_note_bytes(reviewed_note(DISCHARGE), 'json', 'professional-report')
+
+    def test_report_only_pdf_and_docx_share_title_warning_and_status(self):
+        # Encargo PR220 (06/12/2026): one title, the simulation warning first, the report text, the status; no signature.
+        import zipfile
+        from xml.etree import ElementTree
+        note = {**reviewed_note(DISCHARGE), 'language': 'es-ES'}
+        with zipfile.ZipFile(BytesIO(export_note_bytes(note, 'docx', 'professional-report'))) as archive:
+            body = ElementTree.fromstring(archive.read('word/document.xml'))
+        ns = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+        docx_lines = [''.join(p.itertext()) for p in body.iter(f'{ns}p') if ''.join(p.itertext()).strip()]
+        pdf_lines = [line for page in PdfReader(BytesIO(export_note_bytes(note, 'pdf', 'professional-report'))).pages
+                     for line in page.extract_text().splitlines() if line.strip()]
+        for label, lines in (('docx', docx_lines), ('pdf', pdf_lines)):
+            with self.subTest(format=label):
+                text = '\n'.join(lines)
+                self.assertEqual(lines[0], 'Informe profesional')
+                self.assertEqual(text.count('Informe profesional'), 1)
+                self.assertTrue(lines[1].startswith('DOCUMENTO CANDIDATO EN SIMULACIÓN'))
+                self.assertEqual(text.count('DOCUMENTO CANDIDATO EN SIMULACIÓN'), 1)
+                self.assertIn('Estado de revisión y privacidad', text)
+                self.assertIn('no lleva firma ni autorización médica', text)
+                self.assertNotIn(DISCHARGE['instructions'], text)
+        for line in DISCHARGE['report'].splitlines():
+            if line.strip():
+                self.assertIn(line.strip(), docx_lines)
 
     def test_report_only_keeps_columns_and_wraps_unicode_report_text(self):
         long_word = 'INICIO' + 'X' * 180 + 'FIN'
