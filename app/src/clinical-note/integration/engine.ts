@@ -16,6 +16,7 @@ import { classifyFragment } from '../suggestFields';
 import { detectLanguage, documentTypeOf, isCorrectedReissue, supportOf } from './docinfo';
 import { judgeIdentities } from './identity';
 import { classesOf, sameListedClass } from './drugClasses';
+import { STATUS_ONLY_CLAUSE } from '../history/studyStatus';
 import {
   ANALYTES, CORE_SECTIONS, DRUG_SYNONYMS, HEADING_ALIASES, KNOWN_UNITS, LIST_SECTIONS, VITAL_RANGES,
   type Analyte, type Section,
@@ -608,9 +609,12 @@ const NARRATIVE_RULES: readonly [RegExp, Section][] = [
   [/\b(?:fumador[a]?|exfumador[a]?|ex-fumador[a]?|ex fumador[a]?|tabaquismo|tabaco|fuma|fumaba|fumo|cigarrillos|paquetes[- ]ano|enolismo|alcohol|bebedor[a]?|drogas|cocaina|cannabis|fumante|ex-fumante|tabagismo|alcool|habitos toxicos|smoker)\b/u, 'habits'],
   [MED_NEGATED, 'meds'],
   [MED_PAST, 'pmh'],
-  [/^(?:toma|tomando|toma habitualmente|toma diariamente|en tratamiento (?:con|habitual)|tratamiento (?:habitual|cronico)|medicacion habitual|faz|esta a tomar|takes)\b/u, 'meds'],
+  [/^(?:(?:ultima|last) (?:dosis|dose|toma) (?:de|do|da|of)\b|(?:en (?:su )?domicilio|em casa|no domicilio|at home)\s+(?:toma|tomaba|tomava|takes|took|was taking)\b|toma|tomando|toma habitualmente|toma diariamente|en tratamiento (?:con|habitual)|tratamiento (?:habitual|cronico)|medicacion habitual|faz|esta a tomar|takes)\b/u, 'meds'],
   [/^(?:suspendio|suspendido|ha suspendido|se suspendio|dejo de tomar|deixou de tomar|suspendeu|stopped|tomaba|tomava|took)\b/u, 'meds'],
   [/\b(?:\p{L}{3,}ectomia|\p{L}{3,}plastia|intervenid[oa]|operad[oa]|cirugia|cirurgia|bypass|protesis|protese|amputacion|amputacao)\b/u, 'pmh_surgical'],
+  // REG-CONC-03B: a condition of the current episode written with its time of evolution («Ictus isquémico agudo de 90 min de
+  // evolución») is the presenting illness, never a past history item, even when it names a chronic-sounding disease.
+  [/\b\d+(?:[.,]\d+)?\s*(?:min|minutos|h|horas?|hours?|minutes?)\s+(?:de\s+evolucion|de\s+evolucao|of\s+evolution)\b|\b(?:agud[oa]|acute)\b[^.]{0,40}\b(?:de|com|with|of)\s+\d+(?:[.,]\d+)?\s*(?:min|minutos|h|horas?|hours?|minutes?)\b/u, 'hpi'],
   [/\b(?:hta|hipertens\p{L}*|dm|dm2|diabet\p{L}*|dislipemi\p{L}*|dislipidemi\p{L}*|hipercolesterolemi\p{L}*|epoc|dpoc|asma|fibrilacion auricular|fibrilhacao auricular|cardiopatia\p{L}*|insuficiencia (?:cardiaca|renal)|erc|irc|ictus|avc|acv|cancer|neoplasia|carcinoma|hipotiroidismo|hipertiroidismo|demencia|epilepsia|cirrosis|cirrose|vih|obesidad|obesidade|osteoporosis|conocid[oa] de|antecedentes? (?:de|personales)|diagnosticad[oa])\b/u, 'pmh'],
   [/^(?:consciente|orientad|desorientad|alerta|vigil|sudoros|palid|normocolorea|normohidrat|eupneic|taquipneic|bien perfundid|bem perfundid|corad|hidratad|ac\b|ap\b|auscultacion|auscultacao|abdomen|abdome|blando|depresible|mv\b|murmullo|rha\b|extremidades|edemas?\b|pulsos|neurologic|pupilas|exploracion|exame (?:fisico|objetivo)|(?:sin|sem) (?:edemas|focalidad|defice|soplos|crepitantes|rigidez|signos de))/u, 'exam'],
   [/^(?:se (?:le )?(?:administra|administran|administro|pauta|pautan|pauto|inicia|inicio|canaliza|realiza|coloca|activa|transfunde|pone)|recibe|recibio|administrou-se|foi administrad|e administrad|iniciou-se|inicia-se|fez|realizou-se|was given|given|(?:se ha |ha sido |foi |e )?(?:iniciad[oa]s?|administrad[oa]s?|pautad[oa]s?|colocad[oa]s?|started|administered)\b)/u, 'treatments_given'],
@@ -664,7 +668,7 @@ function classifyLine(text: string, narrative = false): { section: Section; gues
   if (parseVitals(folded, NO_CTX).length >= 2) return { section: 'vitals', guessed: true };
   if (ECG_NARRATIVE.test(folded)) return { section: 'ecg', guessed: true };
   if (/^(gasometr|gsa\b|abg\b|vbg\b)/.test(folded) || parseLabs(folded, NO_CTX, true).length >= 2) return { section: 'blood_gas', guessed: true };
-  if (/^(rx|radiograf|tc\b|tac\b|tomograf|resonanc|rm\b)/.test(folded)) return { section: 'radiology', guessed: true };
+  if (/^(rx|radiograf|tc\b|tac\b|angio-?ta?c\b|tomograf|resonanc|rm\b|ct\b|ctpa\b|cta\b|mri\b|(?:chest )?x-?ray\b)/.test(folded)) return { section: 'radiology', guessed: true };
   if (/^(eco\b|ecograf|pocus|ecoscop)/.test(folded)) return { section: 'ultrasound', guessed: true };
   if (folded.length <= 200 && ALLERGY_CUE.test(folded)) return { section: 'allergies', guessed: true };
   if (parseLabs(folded, NO_CTX).some(fact => fact.kind === 'lab')) return { section: 'labs', guessed: true };
@@ -831,11 +835,11 @@ const FREE_FAMILY = new RegExp(String.raw`^(?:af\s*(?:[:.]|de\b)|antecedentes? f
 const FREE_MARKERS: [Section, RegExp][] = [
   ['pmh_surgical', /^(?:aq\s*[:.]|iqx\b|iq\s*:|intervenid[oa]s?\s+(?:de|por|em|en)\b|operad[oa]s?\s+(?:de|por|em|en)\b|antecedentes? (?:quirurgicos?|cirurgicos?)\b|cirugias? previas?\b|cirurgias? previas?\b)/],
   ['allergies', /^(?:alerg|namc\b|nkda\b|(?:sin|sem|niega|nega|no|nao)\s+(?:(?:refiere|tiene|presenta|tem|conocen?)\s+)?(?:alerg|reac\w* alergic))/],
-  ['meds', /^(?:(?:no\s+|nao\s+)?(?:toma|tomaba)\b(?!\s+de\b)|en tratamiento con\b|em tratamento com\b|(?:tratamiento|tto\.?|medicacion|medicacao|terapeutica|tratamento) (?:habitual|cronic[oa]|domiciliari[oa])\b|medicad[oa] com\b|(?:sin|sem) (?:tratamiento|tratamento|medicacion|medicacao)(?: habitual| cronic[oa])?\b|habitualmente toma\b|refiere tomar\b|refere tomar\b)/],
+  ['meds', /^(?:(?:ultima|last) (?:dosis|dose|toma) (?:de |do |da |of )?[a-z]|(?:en (?:su )?domicilio|em casa|no domicilio|at home)\s+(?:toma|tomaba|tomava|takes|took|was taking)\b|(?:no\s+|nao\s+)?(?:toma|tomaba)\b(?!\s+de\b)|en tratamiento con\b|em tratamento com\b|(?:tratamiento|tto\.?|medicacion|medicacao|terapeutica|tratamento) (?:habitual|cronic[oa]|domiciliari[oa])\b|medicad[oa] com\b|(?:sin|sem) (?:tratamiento|tratamento|medicacion|medicacao)(?: habitual| cronic[oa])?\b|habitualmente toma\b|refiere tomar\b|refere tomar\b)/],
   ['vitals', /^(?:(?:ta|pa|tas|fc|fr|sat\w*|spo2|sato2|glasgow|gcs)\s*[:=]?\s*[<>]?\s*\d|t[ªa°]?\s*[:=]?\s*(?:3\d|4[0-2])(?:[.,]\d)?\s*(?:º|°|ºc|°c|c)?(?![\d/]))/],
   ['exam', /^(?:a la exploracion\b|ao exame\b|exploracion(?: fisica)?\b|exame (?:fisico|objetivo|objectivo)\b|ef\s*[:.]|eo\s*[:.]|consciente\b|lucid[oa]\b|orientad[oa]\b|desorientad[oa]\b|ac\s*[:.]|acp\s*[:.]|auscultacion\b|auscultacao\b|ap\s*:?\s*(?:mvc|mv\b|murmullo|crepitantes|roncus|sibilancias)|abdomen\s*(?::|blando|depresible|globuloso|distendido|doloroso|no doloroso)|mmii\b|eeii\b|murmullo vesicular\b|eupneic|taquipneic|normocoloread|normohidratad|bien perfundid|bem perfundid|afebril\b|apiretic)/],
   ['ecg', /^(?:ecg|ekg|electrocardiograma|eletrocardiograma)\b/],
-  ['radiology', /^(?:rx\b|radiografia\b|tc\b|tac\b|angio-?tc\b|angio-?tac\b|tomografia\b|rm\b|rmn\b|resonancia\b|ressonancia\b)/],
+  ['radiology', /^(?:rx\b|radiografia\b|tc\b|tac\b|angio-?tc\b|angio-?tac\b|tomografia\b|rm\b|rmn\b|resonancia\b|ressonancia\b|ct\b|ctpa\b|cta\b|mri\b|(?:chest )?x-?ray\b)/],
   ['ultrasound', /^(?:pocus\b|eco\b|ecografia\b|ecoscopia\b|ecocardiograma\b|ecocardio\b)/],
   ['blood_gas', /^(?:gasometria\b|gsa\b|gsv\b)/],
   ['labs', /^(?:analitica\b|analisis de sangre\b|analises\b|laboratorio\b|labs?\b|hemograma\b|bioquimica\b|coagulacion\b)/],
@@ -913,6 +917,26 @@ const FREE_UNCERTAIN = /\b(?:posibles?|probables?|sospecha|sospechos[oa]s?|a des
 
 /** Clauses of quick free text: sentences and semicolons, then commas or lower-case full stops followed by an unambiguous
  *  marker of a different kind of data. Parentheses are never cut. */
+const STATUS_CONTINUES: ReadonlySet<Section> = new Set<Section>(['radiology', 'ecg', 'ultrasound', 'other_tests', 'labs', 'blood_gas']);
+/**
+ * REG-TEST-01/05/07/08 (Gemini P1 matrix): a clause that only states the status of the test written just before it on the
+ * same line ("TC no realizada; pendiente de realización", "CT performed; report pending", "Na 134 mmol/L; pendiente de
+ * repetición") stays in that test's fragment, so the status is read on the whole statement with one provenance. It is never
+ * a separate study, a plan item or unclassified text.
+ */
+function mergeStatusClauses(text: string, raws: Raw[]): Raw[] {
+  const out: Raw[] = [];
+  for (const raw of raws) {
+    const last = out[out.length - 1];
+    if (last && STATUS_CONTINUES.has(last.section) && raw.start >= last.end
+      && /^[\s;,]*$/.test(text.slice(last.end, raw.start)) && STATUS_ONLY_CLAUSE.test(fold(text.slice(raw.start, raw.end)).trim())) {
+      out[out.length - 1] = { ...last, end: raw.end };
+      continue;
+    }
+    out.push(raw);
+  }
+  return out;
+}
 function freeClauses(text: string, from: number, to: number): [number, number][] {
   const out: [number, number][] = [];
   for (const [a, b] of sentenceRanges(text, from, to)) {
@@ -1423,7 +1447,7 @@ export function integrate(state: IntegrationState, options: IntegrationOptions =
     const effectivePlanStart = options.effectivePlan?.docId === doc.id ? options.effectivePlan.start : undefined;
     const quickPaste = doc.kind === 'paste' && options.quickPasteId === doc.id;
     const { raws: extracted, excluded } = extractRaw(doc, docType, referenceDate, effectivePlanStart, quickPaste, options.narrative === true);
-    const raws = refineRaws(doc.text, extracted);
+    const raws = mergeStatusClauses(doc.text, refineRaws(doc.text, extracted));
     if (excluded) addFlag('identifier_excluded', 'warn', [], [doc.id], { name: doc.name, count: String(excluded) });
     const collect = COLLECTION_TIME.exec(fold(doc.text));
     const seen = new Map<string, number>();

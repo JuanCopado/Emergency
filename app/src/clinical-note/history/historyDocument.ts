@@ -4,6 +4,7 @@
  */
 import type { ClinicalHistory, Conflict, Entry, HcSectionId, LabPanel, LabRow, Study, StudyModality } from './clinicalHistory';
 import { HC_SECTIONS, LAB_PANELS } from './clinicalHistory';
+import { STUDY_STATUS_TEXT, WITH_RESULT } from './studyStatus';
 
 export type HcLanguage = 'es' | 'pt' | 'en';
 type Labels = {
@@ -225,9 +226,15 @@ export function renderHistory(history: ClinicalHistory, options: RenderOptions):
       const labItems = history.note.items.filter(item => item.section === 'labs' || item.section === 'blood_gas');
       if (src && labItems.length) body.push(`  (${labItems.map(item => `«${flat(item.text)}»`).join(' ')})`);
       const studies = history.studies;
+      // REG-TEST-01..09: the written status of each test (same reading as the PDF/DOCX exporter); a supplied result keeps
+      // its «not an official report» origin, a test without a result never reads as performed or reported.
+      const statusText = STUDY_STATUS_TEXT[options.language];
+      // A plainly pending study keeps the established wording; the finer exporter states (REG-TEST) use the exporter's labels.
+      const studyOrigin = (study: Study) => (study.status === null ? l.reportOrigin : study.status === 'pending' ? l.pendingStudy
+        : WITH_RESULT.has(study.status) ? `${l.reportOrigin}; ${statusText[study.status]}` : statusText[study.status]);
       for (const modality of ['ecg', 'xray', 'ct', 'ultrasound', 'mri', 'imaging', 'other'] as StudyModality[]) {
         const own = studies.filter(study => study.modality === modality);
-        if (own.length) body.push(`${l.modality[modality]}:`, ...own.map((study: Study) => `- ${study.label ? `${study.label}: ` : ''}${flat(study.text)}${[study.date, study.time].some(Boolean) ? ` [${[study.date, study.time].filter(Boolean).join(' ')}]` : ''} (${study.pending ? l.pendingStudy : l.reportOrigin}${src ? `, ${l.source(study.provenance.batch)}` : ''})`));
+        if (own.length) body.push(`${l.modality[modality]}:`, ...own.map((study: Study) => `- ${study.label ? `${study.label}: ` : ''}${flat(study.text)}${[study.date, study.time].some(Boolean) ? ` [${[study.date, study.time].filter(Boolean).join(' ')}]` : ''} (${studyOrigin(study)}${src ? `, ${l.source(study.provenance.batch)}` : ''})`));
       }
       if (studies.some(study => study.modality !== 'other' && study.modality !== 'ecg' && !study.pending)) body.push(l.noImageAnalysis);
     } else if (id === 'evolution') {

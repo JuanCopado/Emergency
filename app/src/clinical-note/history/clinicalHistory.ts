@@ -20,6 +20,8 @@ import { ALLERGY_UNKNOWN, LAB_CORRECTION, NOT_EXCLUDED, hashText, integrate, typ
 import { fold } from '../textStructuring';
 import { ANALYTES, type Section } from '../integration/terms';
 import { reconcile, type ReconField, type ReconReceipt, type Reconciliation } from '../factReconciliation';
+import { NOT_DONE, studyStatus, type StudyStatus } from './studyStatus';
+const PENDING_STATUSES: ReadonlySet<StudyStatus> = new Set<StudyStatus>(['pending', 'not_performed_pending']);
 
 export const HC_SCHEMA = 'emergency.hc-libre.structured-history/0.1.0';
 export const HC_STATUS = { clinical: 'CLINICALLY_PENDING', release: 'NO_GO_CLINICAL_RELEASE', runtime_allowed: false } as const;
@@ -66,8 +68,10 @@ export type LabRow = { panel: LabPanel; key: string; name: string; values: LabVa
 export type StudyModality = 'ecg' | 'xray' | 'ct' | 'ultrasound' | 'mri' | 'imaging' | 'other';
 export type Study = { modality: StudyModality; label: string | null; text: string; findings: string[]; date: string | null; time: string | null; provenance: Provenance;
   /** Requested or awaited, with no result written («TC pendiente»): never shown as a performed or reported test. */
-  pending: boolean };
-const PENDING_STUDY = /\b(?:pendiente|pendente|pending|a la espera|em espera|awaiting|solicitad[oa]s?|requested|por realizar|a realizar)\b/;
+  pending: boolean;
+  /** Status read from the whole written statement (same reading as the PDF/DOCX exporter); null when it states none. */
+  status: StudyStatus | null };
+const PENDING_STUDY = /\b(?:por realizar|a realizar)\b/;
 export type Demographic = { value: string; provenance: Provenance };
 export type ConflictCode = Flag['code'] | 'vital_value_conflict' | 'demographic_conflict' | 'laterality_conflict' | 'allergy_unknown' | 'fact_reconciliation';
 export type Conflict = { code: ConflictCode; severity: 'info' | 'warn' | 'alert'; params: Record<string, string>; itemKeys: string[]; docIds: string[]; material: boolean };
@@ -109,6 +113,14 @@ const SECTION_MAP: Record<Exclude<HcSectionId, 'identification' | 'tests'>, Sect
   plan: ['plan'],
 };
 
+/**
+ * REG-CONC-06A: «En domicilio tomaba enalapril 10 mg/día» is the usual home medication up to this episode (current home
+ * medication), not a past antecedent, unless the same text says it was stopped or dates it in the past.
+ */
+/** REG-CONC-02B: «eGFR 42 en informe previo vs ClCr estimado 28 mL/min» compares a previous and a current value: never labelled past as a whole. */
+const MIXED_COMPARISON = /\b(?:vs\.?|versus|frente a|face a|compared with)\s/;
+const HOME_MED = /^(?:en (?:su )?domicilio|em casa|no domicilio|at home)\s+(?:toma|tomaba|tomava|takes|took|was taking)\b/;
+const HOME_MED_STOPPED = /\b(?:suspend\w*|retirad\w*|discontinu\w*|dejo de tomar|deixou de tomar|stopped|hace \d+|hace (?:un|una|dos|tres|unos|unas)\b|ha \d+|years? ago|months? ago)\b/;
 const PAST = /\b(?:hace \d+|hace (?:un|una|dos|tres|unos|unas)\b|ha \d+|ha (?:um|uma|dois|tres)\b|previ[oa]s?|antigu[oa]|anterior(?:es|mente)?|en (?:19|20)\d{2}|em (?:19|20)\d{2}|tomo|tomou|tomaba|tomava|antecedente|years? ago|previously|suspend\w*|retirad\w*|discontinu\w*|dejo de tomar|deixou de tomar|stopped)\b/;
 const UNCERTAIN = /\b(?:probable|posible|possivel|sospecha|suspeita|a descartar|descartar|dudos[oa]|no se puede descartar|pendiente de (?:confirmar|aclarar|verificar)|a confirmar|por confirmar|compatible con|hipotese|impresiona|sugestiv[oa] de|sugiere|cannot exclude|suspected|possible)\b/;
 /** «Acude por … desde hace 3 horas»: onset of the current illness, never a past history. */
@@ -130,7 +142,7 @@ function entryOf(item: Item, state: IntegrationState, batches: Map<string, numbe
   // «No se descarta / Não se descarta TEP» is an open suspicion: checked before «se descarta», which it contains.
   const certainty: Certainty = NOT_EXCLUDED.test(folded) || UNCERTAIN.test(folded) ? 'suspected' : RULED_OUT.test(folded) ? 'ruled_out' : 'documented';
   const unknown = ALLERGY_UNKNOWN.test(folded);
-  const past = PAST.test(folded) && !NOT_PAST_SECTIONS.includes(item.section) && !CURRENT_ONSET.test(folded);
+  const past = PAST.test(folded) && !NOT_PAST_SECTIONS.includes(item.section) && !CURRENT_ONSET.test(folded) && !(HOME_MED.test(folded) && !HOME_MED_STOPPED.test(folded)) && !MIXED_COMPARISON.test(folded);
   const temporality: Temporality = unknown || certainty === 'suspected' ? 'uncertain' : past ? 'past' : 'current';
   return {
     key: item.key, section: item.section, text: item.text, inferred: item.guessed, negated: item.negated, edited: item.edited,
@@ -269,14 +281,14 @@ function modalityOf(section: Section, text: string): StudyModality {
   const folded = fold(text);
   if (section === 'ecg' || /^(?:ecg|ekg|electrocardiograma)\b/.test(folded)) return 'ecg';
   if (section === 'ultrasound' || /\b(?:eco|ecografia|ecografia|pocus|ultrasound)\b/.test(folded)) return 'ultrasound';
-  if (/\b(?:tc|tac|tomografia|angio-?tc|ct)\b/.test(folded)) return 'ct';
+  if (/\b(?:tc|tac|tomografia|angio-?tc|ct|ctpa|cta)\b/.test(folded)) return 'ct';
   if (/\b(?:rm|rmn|resonancia|ressonancia|mri)\b/.test(folded)) return 'mri';
   if (/\b(?:rx|radiografia|x-ray)\b/.test(folded)) return 'xray';
   return section === 'radiology' ? 'imaging' : 'other';
 }
 const FINDING_SPLIT = /(?<=[.;])\s+/;
 function studiesOf(note: IntegratedNote, state: IntegrationState, batches: Map<string, number>): Study[] {
-  return note.items.filter(item => ['ecg', 'radiology', 'ultrasound', 'other_tests'].includes(item.section)).flatMap(item => {
+  const studies: Study[] = note.items.filter(item => ['ecg', 'radiology', 'ultrasound', 'other_tests'].includes(item.section)).flatMap(item => {
     const [provenance] = provenanceOf(item, state, batches);
     if (!provenance) return [];
     const lead = leadOf(item, state);
@@ -285,8 +297,34 @@ function studiesOf(note: IntegratedNote, state: IntegrationState, batches: Map<s
     const body = !lead && inline && label ? (inline[2] ?? '').trim() : item.text.trim();
     return [{ modality: modalityOf(item.section, `${label ?? ''} ${item.text}`), label: label || null, text: body,
       findings: body.split(FINDING_SPLIT).map(part => part.trim()).filter(Boolean), date: item.date, time: item.time, provenance,
-      pending: PENDING_STUDY.test(fold(body)) && !/[:;]/.test(body) && fold(body).split(/\s+/).length <= 12 }];
+      ...statusFields(studyStatus(body) ?? (PENDING_STUDY.test(fold(body)) ? 'pending' : null)) }];
   });
+  return markStatusConflicts(studies);
+}
+const statusFields = (status: StudyStatus | null) => ({ status, pending: status !== null && PENDING_STATUSES.has(status) });
+/** Words that name the study itself ("angio-tc", "tc craneal"); status and finding words end the name. */
+const NAME_STOP = /^(?:pendientes?|pendentes?|pending|realizad[oa]s?|efectuad[oa]s?|performed|done|no|nao|not|ya|ja|sin|sem|without|con|com|with|de|do|da|del|of|informe|report|relatorio|resultado|result|normal|negativ[oa]|positiv[oa]|y|e|and|[.:;,]+)$/;
+function studyKey(study: Study): string {
+  const words = fold(`${study.label ?? ''} ${study.text}`).replace(/[.:;,()]/g, ' ').split(/\s+/).filter(Boolean);
+  const name: string[] = [];
+  for (const word of words) { if (NAME_STOP.test(word) || name.length === 2) break; name.push(word); }
+  return `${study.modality}|${name.join(' ')}`;
+}
+/**
+ * REG-TEST-09: mentions of the same study that disagree («Angio-TC pendiente» and «Angio-TC sin TEP») are all kept with
+ * their provenance and marked contradictory; none is chosen by order of entry and no result is assumed.
+ */
+function markStatusConflicts(studies: Study[]): Study[] {
+  const groups = new Map<string, Study[]>();
+  for (const study of studies) if (study.modality !== 'other') groups.set(studyKey(study), [...(groups.get(studyKey(study)) ?? []), study]);
+  const conflicted = new Set<Study>();
+  for (const [key, group] of groups) {
+    if (group.length < 2 || key.endsWith('|')) continue;
+    const notDone = group.some(study => study.status !== null && (NOT_DONE.has(study.status) || study.status === 'no_longer_pending'));
+    const done = group.some(study => study.status === null || !(NOT_DONE.has(study.status) || study.status === 'no_longer_pending' || study.status === 'unresolved'));
+    if (notDone && done) group.forEach(study => conflicted.add(study));
+  }
+  return studies.map(study => (conflicted.has(study) ? { ...study, status: 'conflicted' as const, pending: false } : study));
 }
 
 /* ---------- discordant data ---------- */

@@ -840,6 +840,7 @@
         "end": 106,
         "quote": "ritmo sinusal a 100 lpm, elevación del ST de 2 mm en II, III y aVF con descenso especular en I y aVL."
       },
+      "status": null,
       "pending": false
     },
     {
@@ -859,6 +860,7 @@
         "end": 185,
         "quote": "sin condensaciones ni derrame pleural. Índice cardiotorácico normal."
       },
+      "status": null,
       "pending": false
     },
     {
@@ -877,6 +879,7 @@
         "end": 273,
         "quote": "TC de tórax con contraste: no se observa disección aórtica ni tromboembolismo pulmonar."
       },
+      "status": null,
       "pending": false
     }
   ],
@@ -919,7 +922,7 @@
     "history_schema": "emergency.hc-libre.structured-history/0.1.0",
     "history_version": "hc-5ca75839",
     "episode": "episode-local",
-    "review_hash": "rv-e96fa4e7",
+    "review_hash": "rv-310cc3ba",
     "clinical_status": "CLINICALLY_PENDING",
     "release": "NO_GO_CLINICAL_RELEASE",
     "demographics": {
@@ -1984,6 +1987,6 @@
       "reviewer_role": null,
       "rejection": null
     },
-    "content_hash": "255d5962"
+    "content_hash": "11749abd"
   }
 }
