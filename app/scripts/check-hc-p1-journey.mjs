@@ -209,6 +209,7 @@ try {
   assert.equal(payload.receipt.history_version, payload.history_version);
   assert.equal(payload.receipt.review_hash, payload.review_hash);
   assert.equal(payload.receipt.rejection, null);
+  assert.match(String(payload.content_hash), /^[0-9a-f]{6,}$/, 'payload carries the content hash the gate recomputes');
   assert.equal(payload.clinical_status, 'CLINICALLY_PENDING');
   pass('confirmation of 80 kg bound to the fingerprint; JSON v0.2.0-draft keeps 78 kg as superseded, runtime_allowed=false');
   await shoot(page, '02-peso-80-confirmado');

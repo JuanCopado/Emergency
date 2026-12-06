@@ -56,7 +56,14 @@ export type HcPlanInput = {
   critical: CriticalValue[];
   open_conflicts: { code: string; material: boolean; fact_ids: string[] }[];
   receipt: HumanReceipt;
+  /** Hash of the data carried (not of the receipt): a consumer detects any value changed after review. */
+  content_hash: string;
 };
+
+/** Recomputed by the gate: any fact, lab, study, critical value or conflict edited after the payload was built changes it. */
+export function payloadContentHash(input: Pick<HcPlanInput, 'episode' | 'history_version' | 'review_hash' | 'demographics' | 'facts' | 'labs' | 'studies' | 'critical' | 'open_conflicts'>): string {
+  return hashText(JSON.stringify([input.episode, input.history_version, input.review_hash, input.demographics, input.facts, input.labs, input.studies, input.critical, input.open_conflicts]));
+}
 
 const sourceOf = (list: Provenance[]): PlanFact['source'] => list.map(entry => ({ batch: entry.batch, doc: entry.docId, start: entry.start, end: entry.end, quote: entry.quote }));
 const idOf = (kind: string, provenance: Provenance[], extra = '') => `${kind}-${hashText(JSON.stringify([provenance.map(entry => [entry.docId, entry.start, entry.end]), extra]))}`;
@@ -100,7 +107,7 @@ export function toPlanInput(history: ClinicalHistory, review: ReviewReceiptInput
     };
   });
   const byItem = (keys: string[]) => keys.map(key => factId.get(key)).filter((id): id is string => Boolean(id));
-  return {
+  const input: Omit<HcPlanInput, 'content_hash'> = {
     contract: HC_PLAN_CONTRACT, history_schema: history.schema, history_version: history.version, episode, review_hash: hash,
     clinical_status: 'CLINICALLY_PENDING', release: 'NO_GO_CLINICAL_RELEASE',
     demographics: {
@@ -119,6 +126,7 @@ export function toPlanInput(history: ClinicalHistory, review: ReviewReceiptInput
     open_conflicts: history.conflicts.map(conflict => ({ code: conflict.code, material: conflict.material, fact_ids: byItem(conflict.itemKeys) })),
     receipt: { reviewed, episode: reviewed ? episode : null, history_version: reviewed ? history.version : null, review_hash: reviewed ? hash : null, reviewer_role: reviewed ? 'clinician' : null, rejection },
   };
+  return { ...input, content_hash: payloadContentHash(input) };
 }
 
 /**
@@ -127,6 +135,12 @@ export function toPlanInput(history: ClinicalHistory, review: ReviewReceiptInput
  */
 export function planInputGate(input: HcPlanInput): { calculationsAllowed: false; reasons: string[] } {
   const reasons = ['contract_not_agreed'];
+  const contract = (input as { contract?: { id?: unknown; version?: unknown } }).contract;
+  if (contract?.id !== HC_PLAN_CONTRACT.id || contract?.version !== HC_PLAN_CONTRACT.version) reasons.push('unknown_contract');
+  const unsourced = [...input.demographics.age, ...input.demographics.sex, ...input.facts, ...input.labs, ...input.studies]
+    .some(item => !Array.isArray(item.source) || item.source.length === 0 || item.source.some(source => !source.doc || !source.quote));
+  if (unsourced) reasons.push('facts_without_provenance');
+  if (input.content_hash !== payloadContentHash(input)) reasons.push('content_changed_after_review');
   if (!input.receipt.reviewed || input.receipt.review_hash !== input.review_hash || input.receipt.episode !== input.episode
     || input.receipt.history_version !== input.history_version) reasons.push('no_valid_human_receipt');
   if (input.receipt.rejection) reasons.push(`receipt_rejected:${input.receipt.rejection}`);

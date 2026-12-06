@@ -133,6 +133,22 @@ class ExportProvenanceTests(unittest.TestCase):
                     self.assertNotIn('Informe oficial', flat)
                     self.assertIn('Informe declarado oficial (procedencia no acreditada): Rx tórax sin infiltrado', flat)
 
+    def test_declared_official_keeps_text_date_source_trace_and_review_state(self):
+        # CIERRE TÉCNICO P1 tarea B: a valid-looking SHA-256 is not origin evidence; nothing else is dropped.
+        note = note_with([('official_report', 'TC craneal: sin hallazgos agudos', 'sha256:' + 'ab' * 32)])
+        note['complementary_tests']['imaging'][0]['time_label'] = '06/12 10:40'
+        for fmt, text in both(note).items():
+            flat = squash(text)
+            with self.subTest(fmt=fmt):
+                self.assertIn('Informe declarado oficial (procedencia no acreditada): TC craneal: sin hallazgos agudos', flat)
+                self.assertIn('Declarado informe oficial (no verificado)', flat)
+                self.assertIn('06/12 10:40', flat)
+                self.assertIn('sha256:' + 'ab' * 32, flat)
+                self.assertIn('Revisión de contenido registrada en simulación: sí', flat)
+                self.assertIn('Autorización médica asistencial: no existe', flat)
+                self.assertNotIn('Informe oficial verificado', flat)
+                self.assertNotIn('firma digital', flat.lower())
+
     def test_pending_ct_stays_pending(self):
         reports = [('clinician_entry', 'TC pendiente', 'texto-libre:tests'), ('clinician_entry', 'Rx tórax sin infiltrado', 'texto-libre:tests')]
         for fmt, text in both(note_with(reports)).items():
@@ -153,21 +169,21 @@ class ExportPendingContextTests(unittest.TestCase):
             with self.subTest(fmt=fmt):
                 self.assertIn('TC realizada, informe sin hallazgos; control pendiente', flat)
                 self.assertNotIn('no consta realización ni resultado', flat)
-                self.assertIn('Estado: realizada, con resultado aportado; control o repetición posterior pendiente', flat)
+                self.assertIn('Estado: realizada, con informe o resultado aportado; control, seguimiento o repetición posterior pendiente', flat)
 
     def test_no_longer_pending_is_not_pending_and_not_performed(self):
         for fmt, flat in self.export('TC ya no pendiente').items():
             with self.subTest(fmt=fmt):
                 self.assertNotIn('Estado: pendiente', flat)
                 self.assertNotIn('Estado: realizada', flat)
-                self.assertIn('Estado: ya no figura como pendiente; este texto no acredita realización ni resultado', flat)
+                self.assertIn('Estado: no determinado; ya no figura como pendiente y no consta realización ni resultado', flat)
 
     def test_existing_results_with_pending_repeat_keep_results(self):
         for fmt, flat in self.export('Na 134/139 mmol/L a las 10:15; pendiente de repetición').items():
             with self.subTest(fmt=fmt):
                 self.assertIn('Na 134/139 mmol/L a las 10:15; pendiente de repetición', flat)
                 self.assertNotIn('no consta realización ni resultado', flat)
-                self.assertIn('control o repetición posterior pendiente', flat)
+                self.assertIn('control, seguimiento o repetición posterior pendiente', flat)
 
     def test_angio_ct_pending_execution_stays_pending(self):
         for fmt, flat in self.export('Angio-TC pendiente de realización').items():
@@ -182,7 +198,7 @@ class ExportPendingContextTests(unittest.TestCase):
             for fmt, flat in self.export(literal).items():
                 with self.subTest(literal=literal, fmt=fmt):
                     self.assertIn(squash(literal), flat)
-                    self.assertIn('Estado: pendiente; no consta realización ni resultado', flat)
+                    self.assertIn('Estado: no realizada; pendiente de realización; no consta resultado', flat)
                     self.assertNotIn('Estado: realizada', flat)
 
     def test_report_pending_after_the_noun_is_report_pending(self):
@@ -190,7 +206,7 @@ class ExportPendingContextTests(unittest.TestCase):
             for fmt, flat in self.export(literal).items():
                 with self.subTest(literal=literal, fmt=fmt):
                     self.assertIn('Estado: realizada; informe o resultado pendiente', flat)
-                    self.assertNotIn('con resultado aportado', flat)
+                    self.assertNotIn('resultado aportado', flat)
 
     def test_negation_next_to_another_performed_study_stays_undetermined(self):
         for literal in ('TC no realizada; Rx realizada, sin hallazgos; TC pendiente',
@@ -207,10 +223,52 @@ class ExportPendingContextTests(unittest.TestCase):
         for fmt, flat in self.export('TC realizada; control pendiente').items():
             with self.subTest(fmt=fmt):
                 self.assertIn('Estado: realizada; resultado no aportado en este texto; control o repetición posterior pendiente', flat)
-                self.assertNotIn('con resultado aportado', flat)
+                self.assertNotIn('con informe o resultado aportado', flat)
         for fmt, flat in self.export('Rx realizada; pendiente').items():
             with self.subTest(fmt=fmt):
                 self.assertIn('Estado: no determinado', flat)
+
+    def test_work_status_matrix_cierre_tecnico(self):
+        # CIERRE TÉCNICO P1 (06/12): study status, report status and later controls are kept apart.
+        matrix = (
+            ('TC no realizada; pendiente de realización', 'Estado: no realizada; pendiente de realización; no consta resultado'),
+            ('TC não realizada; pendente de realização', 'Estado: no realizada; pendiente de realización; no consta resultado'),
+            ('CT not performed; pending', 'Estado: no realizada; pendiente de realización; no consta resultado'),
+            ('TC realizada; informe pendiente', 'Estado: realizada; informe o resultado pendiente'),
+            ('TC realizada; pendiente de informe', 'Estado: realizada; informe o resultado pendiente'),
+            ('TC ya no pendiente', 'Estado: no determinado; ya no figura como pendiente y no consta realización ni resultado'),
+            ('TC realizada, informe sin hallazgos; control pendiente', 'Estado: realizada, con informe o resultado aportado; control, seguimiento o repetición posterior pendiente'),
+            ('Angio-TC pendiente de realización', 'Estado: pendiente; no consta realización ni resultado'),
+            ('TC no realizada', 'Estado: no realizada; no consta resultado'),
+            ('TC ya no pendiente; realizada', 'Estado: realizada; resultado no aportado en este texto; no figura como pendiente'),
+            ('TC ya no pendiente; realizada, sin hallazgos', 'Estado: realizada, con informe o resultado aportado; no figura como pendiente'),
+        )
+        for literal, expected in matrix:
+            for fmt, flat in self.export(literal).items():
+                with self.subTest(literal=literal, fmt=fmt):
+                    self.assertIn(squash(literal), flat)
+                    self.assertIn(expected, flat)
+                    self.assertEqual(flat.count('Estado: '), 1)  # exactly one test status line
+
+    def test_several_tests_in_one_sentence(self):
+        cases = (
+            ('Rx y TC pendientes', 'Estado: pendiente; no consta realización ni resultado'),
+            ('Rx e TC pendentes', 'Estado: pendiente; no consta realización ni resultado'),
+            ('X-ray and CT pending', 'Estado: pendiente; no consta realización ni resultado'),
+            ('TC y Rx no realizadas; pendientes', 'Estado: no realizada; pendiente de realización; no consta resultado'),
+            ('TC e Rx não realizadas; pendentes', 'Estado: no realizada; pendiente de realización; no consta resultado'),
+            ('CT and X-ray not done; pending', 'Estado: no realizada; pendiente de realización; no consta resultado'),
+            ('TC realizada; Rx pendiente', 'Estado: no determinado'),
+            ('Rx realizada sin hallazgos y TC no realizada, pendiente', 'Estado: no determinado'),
+            ('Rx efetuada sem achados e TAC não realizada, pendente', 'Estado: no determinado'),
+            ('X-ray done, no findings, and CT not performed, pending', 'Estado: no determinado'),
+        )
+        for literal, expected in cases:
+            for fmt, flat in self.export(literal).items():
+                with self.subTest(literal=literal, fmt=fmt):
+                    self.assertIn(squash(literal), flat)
+                    self.assertIn(expected, flat)
+                    self.assertNotIn('resultado aportado', flat)
 
     def test_text_without_pending_gets_no_status(self):
         for fmt, flat in self.export('Rx tórax sin infiltrado').items():

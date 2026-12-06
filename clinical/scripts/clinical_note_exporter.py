@@ -149,21 +149,25 @@ _REPORT_TEXT_LABEL = {
     "ai_image_interpretation": {"es": "Texto asociado a interpretación automática (requiere revisión)", "pt": "Texto associado a interpretação automática (requer revisão)", "en": "Text linked to an automatic interpretation (requires review)", "zh": "与自动解读相关的文本（需复核）"},
 }
 _SUPPLIED_TEXT_LABEL = {"es": "Texto aportado en la nota (no es un informe oficial)", "pt": "Texto fornecido na nota (não é um informe oficial)", "en": "Text supplied in the note (not an official report)", "zh": "病历中提供的文本（非正式报告）"}
-_PENDING_TEXT = re.compile(r"(?<!\w)(pendiente|pendente|pending|a la espera|em espera|awaiting|solicitad[oa]s?|requested)(?!\w)", re.IGNORECASE)
+_PENDING_TEXT = re.compile(r"(?<!\w)(pendientes?|pendentes?|pending|a la espera|em espera|awaiting|solicitad[oa]s?|requested)(?!\w)", re.IGNORECASE)
 _PENDING_STATUS = {"es": "Estado: pendiente; no consta realización ni resultado", "pt": "Estado: pendente; não consta realização nem resultado", "en": "Status: pending; no performed study or result recorded", "zh": "状态：待完成；未记录检查实施或结果"}
 # PR217 negatives (Antigravity 05/12 and A01 06/12): «pendiente» is read in context, never as a bare word.
 _REPORT_STATUS_TEXT = {
     "pending": _PENDING_STATUS,
-    "done_followup_pending": {"es": "Estado: realizada, con resultado aportado; control o repetición posterior pendiente", "pt": "Estado: realizado, com resultado fornecido; controlo ou repetição posterior pendente", "en": "Status: performed, result supplied; later follow-up or repeat pending", "zh": "状态：已完成并提供结果；后续复查或重复待完成"},
+    "done_followup_pending": {"es": "Estado: realizada, con informe o resultado aportado; control, seguimiento o repetición posterior pendiente", "pt": "Estado: realizado, com relatório ou resultado fornecido; controlo, seguimento ou repetição posterior pendente", "en": "Status: performed, report or result supplied; later check, follow-up or repeat pending", "zh": "状态：已完成并提供报告或结果；后续检查、随访或重复待完成"},
+    "not_performed_pending": {"es": "Estado: no realizada; pendiente de realización; no consta resultado", "pt": "Estado: não realizado; pendente de realização; não consta resultado", "en": "Status: not performed; pending; no result recorded", "zh": "状态：未实施；待实施；未记录结果"},
+    "performed_reported": {"es": "Estado: realizada, con informe o resultado aportado; no figura como pendiente", "pt": "Estado: realizado, com relatório ou resultado fornecido; não consta como pendente", "en": "Status: performed, report or result supplied; not listed as pending", "zh": "状态：已完成并提供报告或结果；未列为待完成"},
+    "performed_no_result": {"es": "Estado: realizada; resultado no aportado en este texto; no figura como pendiente", "pt": "Estado: realizado; resultado não fornecido neste texto; não consta como pendente", "en": "Status: performed; no result supplied in this text; not listed as pending", "zh": "状态：已完成；本文本未提供结果；未列为待完成"},
+    "not_performed": {"es": "Estado: no realizada; no consta resultado", "pt": "Estado: não realizado; não consta resultado", "en": "Status: not performed; no result recorded", "zh": "状态：未实施；未记录结果"},
     "done_report_pending": {"es": "Estado: realizada; informe o resultado pendiente", "pt": "Estado: realizado; relatório ou resultado pendente", "en": "Status: performed; report or result pending", "zh": "状态：已完成；报告或结果待出"},
-    "no_longer_pending": {"es": "Estado: ya no figura como pendiente; este texto no acredita realización ni resultado", "pt": "Estado: já não consta como pendente; este texto não comprova realização nem resultado", "en": "Status: no longer listed as pending; this text does not establish that it was performed or a result", "zh": "状态：不再列为待完成；本文本不能证明已实施或有结果"},
+    "no_longer_pending": {"es": "Estado: no determinado; ya no figura como pendiente y no consta realización ni resultado", "pt": "Estado: não determinado; já não consta como pendente e não consta realização nem resultado", "en": "Status: undetermined; no longer listed as pending and no performed study or result is recorded", "zh": "状态：无法确定；不再列为待完成，且未记录实施或结果"},
     "performed_followup_pending": {"es": "Estado: realizada; resultado no aportado en este texto; control o repetición posterior pendiente", "pt": "Estado: realizado; resultado não fornecido neste texto; controlo ou repetição posterior pendente", "en": "Status: performed; no result supplied in this text; later follow-up or repeat pending", "zh": "状态：已完成；本文本未提供结果；后续复查或重复待完成"},
     "unresolved": {"es": "Estado: no determinado; el texto mezcla elementos realizados, no realizados o pendientes que no se pueden atribuir; revisar el original. No se infiere realización ni resultado", "pt": "Estado: não determinado; o texto mistura elementos realizados, não realizados ou pendentes que não é possível atribuir; rever o original. Não se infere realização nem resultado", "en": "Status: undetermined; the text mixes performed, not performed or pending items that cannot be attributed; check the original. No performed study or result is inferred", "zh": "状态：无法确定；文本混合了已完成、未完成或待完成且无法归属的项目；请核对原件。不推断已实施或结果"},
 }
-_NOT_PENDING = re.compile(r"(?<!\w)(?:ya no|no|não|nao|já não|ja nao|no longer|not)\s+(?:está\s+|esta\s+|está\s+ya\s+|é\s+|e\s+|is\s+)?(?:pendiente|pendente|pending)(?!\w)", re.IGNORECASE)
-_FOLLOWUP_PENDING = re.compile(r"(?<!\w)(?:control|controlo|seguimiento|seguimento|repetici[oó]n|repeti[cç][aã]o|repetir|repeat|reevaluaci[oó]n|follow-?up|revisi[oó]n)\s+(?:posterior\s+)?(?:pendiente|pendente|pending)|(?:pendiente|pendente|pending)\s+(?:de\s+|a\s+)?(?:control|controlo|seguimiento|seguimento|repetici[oó]n|repeti[cç][aã]o|repetir|repeat|reevaluaci[oó]n|follow-?up|revisi[oó]n)", re.IGNORECASE)
+_NOT_PENDING = re.compile(r"(?<!\w)(?:ya no|no|não|nao|já não|ja nao|no longer|not)\s+(?:está\s+|esta\s+|está\s+ya\s+|é\s+|e\s+|is\s+)?(?:pendientes?|pendentes?|pending)(?!\w)", re.IGNORECASE)
+_FOLLOWUP_PENDING = re.compile(r"(?<!\w)(?:control|controlo|seguimiento|seguimento|repetici[oó]n|repeti[cç][aã]o|repetir|repeat|reevaluaci[oó]n|follow-?up|revisi[oó]n)\s+(?:posterior\s+)?(?:pendientes?|pendentes?|pending)|(?:pendientes?|pendentes?|pending)\s+(?:de\s+|a\s+)?(?:control|controlo|seguimiento|seguimento|repetici[oó]n|repeti[cç][aã]o|repetir|repeat|reevaluaci[oó]n|follow-?up|revisi[oó]n)", re.IGNORECASE)
 _REPORT_WORD = r"(?:informe|informar|relat[oó]rio|resultado|result|report|lectura|leitura)"
-_REPORT_PENDING = re.compile(r"(?:pendiente|pendente|pending)\s+(?:de\s+|do\s+|the\s+)?" + _REPORT_WORD + r"|(?<!\w)" + _REPORT_WORD + r"\s+(?:a[uú]n\s+|ainda\s+|still\s+)?(?:pendiente|pendente|pending)(?!\w)", re.IGNORECASE)
+_REPORT_PENDING = re.compile(r"(?:pendientes?|pendentes?|pending)\s+(?:de\s+|do\s+|the\s+)?" + _REPORT_WORD + r"|(?<!\w)" + _REPORT_WORD + r"\s+(?:a[uú]n\s+|ainda\s+|still\s+)?(?:pendientes?|pendentes?|pending)(?!\w)", re.IGNORECASE)
 # HC-EXPORT-STATUS-NEG (Work 06/12): a negated participle («no realizada», «não foi realizada», «not performed»)
 # is never evidence of performance; it is removed before looking for performance or result.
 _NEGATED_DONE = re.compile(r"(?<!\w)(?:no|não|nao|not|sin|sem|por|never|nunca)\s+(?:(?:yet|a[uú]n|ainda|se|foi|fue|ha|han|has|have|had|been|was|were|sido|is|é)\s+){0,3}(?:realiz\w*|efectu\w*|efetu\w*|hech[oa]s?|feit[oa]s?|performed|done|informad[oa]s?|reported)(?!\w)", re.IGNORECASE)
@@ -180,16 +184,20 @@ def _report_status(text):
     """
     if not text:
         return None
-    if _NOT_PENDING.search(text) and not _PENDING_TEXT.search(_NOT_PENDING.sub(" ", text)):
-        return "no_longer_pending"
-    if not _PENDING_TEXT.search(text):
-        return None
     negated = bool(_NEGATED_DONE.search(text))
     affirmative = _NEGATED_DONE.sub(" ", text)
     result = bool(_RESULT_EVIDENCE.search(affirmative))
     performed = result or bool(_PERFORMED.search(affirmative))
+    if _NOT_PENDING.search(text) and not _PENDING_TEXT.search(_NOT_PENDING.sub(" ", text)):
+        if negated:
+            return "unresolved" if performed else "not_performed"
+        if performed:
+            return "performed_reported" if result else "performed_no_result"
+        return "no_longer_pending"
+    if not _PENDING_TEXT.search(text):
+        return "not_performed" if negated and not performed else None
     if not performed:
-        return "pending"
+        return "not_performed_pending" if negated else "pending"
     if negated:
         return "unresolved"
     if _FOLLOWUP_PENDING.search(affirmative):
@@ -263,7 +271,7 @@ def _report_lines(reports, language, trace=None, section=None):
         if report.get("official_report"):
             out.append(f"   {_report_text_label(language, report.get('provenance'))}: {report['official_report']}")
             status = _report_status(report["official_report"])
-            if status == "pending" and (report.get("findings") or report.get("impression")):
+            if status in ("pending", "not_performed_pending", "not_performed") and (report.get("findings") or report.get("impression")):
                 # Structured findings next to a text that still reads pending: the pending item is not attributable.
                 status = "unresolved"
             if status:

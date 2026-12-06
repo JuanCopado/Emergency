@@ -8,20 +8,20 @@
     "runtime_allowed": false
   },
   "history_schema": "emergency.hc-libre.structured-history/0.1.0",
-  "history_version": "hc-6e76c421",
-  "episode": "ep-a5723f36",
-  "review_hash": "rv-1ffa6730",
+  "history_version": "hc-1942034c",
+  "episode": "ep-ffd4a6e8",
+  "review_hash": "rv-60034afc",
   "clinical_status": "CLINICALLY_PENDING",
   "release": "NO_GO_CLINICAL_RELEASE",
   "demographics": {
     "age": [
       {
         "value": "64",
-        "fact_id": "age-08a5f79b",
+        "fact_id": "age-7cdc60a3",
         "source": [
           {
             "batch": 1,
-            "doc": "c2a8e1fa-8b73-4153-b2bd-a04c46915403",
+            "doc": "26503a1b-7e26-46c3-b012-728ba982a599",
             "start": 0,
             "end": 15,
             "quote": "Mulher 64 anos."
@@ -32,11 +32,11 @@
     "sex": [
       {
         "value": "F",
-        "fact_id": "sex-49067deb",
+        "fact_id": "sex-c0b1e5a3",
         "source": [
           {
             "batch": 1,
-            "doc": "c2a8e1fa-8b73-4153-b2bd-a04c46915403",
+            "doc": "26503a1b-7e26-46c3-b012-728ba982a599",
             "start": 0,
             "end": 15,
             "quote": "Mulher 64 anos."
@@ -47,13 +47,13 @@
   },
   "facts": [
     {
-      "fact_id": "f-c1f515c7",
+      "fact_id": "f-a4b1b477",
       "section": "chief",
       "text": "Acude por disnea súbita y dolor torácico pleurítico desde hace 3 horas.",
       "source": [
         {
           "batch": 1,
-          "doc": "c2a8e1fa-8b73-4153-b2bd-a04c46915403",
+          "doc": "26503a1b-7e26-46c3-b012-728ba982a599",
           "start": 16,
           "end": 87,
           "quote": "Acude por disnea súbita y dolor torácico pleurítico desde hace 3 horas."
@@ -72,13 +72,13 @@
       "conflicts_with": []
     },
     {
-      "fact_id": "f-5995d487",
+      "fact_id": "f-459441c7",
       "section": "pmh",
       "text": "HTA, DM2 en tratamiento con metformina 850 mg/12h.",
       "source": [
         {
           "batch": 1,
-          "doc": "c2a8e1fa-8b73-4153-b2bd-a04c46915403",
+          "doc": "26503a1b-7e26-46c3-b012-728ba982a599",
           "start": 88,
           "end": 138,
           "quote": "HTA, DM2 en tratamiento con metformina 850 mg/12h."
@@ -97,13 +97,13 @@
       "conflicts_with": []
     },
     {
-      "fact_id": "f-3d8ecb73",
+      "fact_id": "f-3a943f07",
       "section": "meds",
       "text": "Tomaba apixabán el año pasado.",
       "source": [
         {
           "batch": 1,
-          "doc": "c2a8e1fa-8b73-4153-b2bd-a04c46915403",
+          "doc": "26503a1b-7e26-46c3-b012-728ba982a599",
           "start": 139,
           "end": 169,
           "quote": "Tomaba apixabán el año pasado."
@@ -122,13 +122,13 @@
       "conflicts_with": []
     },
     {
-      "fact_id": "f-a2d346bf",
+      "fact_id": "f-fdf0b01b",
       "section": "allergies",
       "text": "Alergia a penicilina.",
       "source": [
         {
           "batch": 1,
-          "doc": "c2a8e1fa-8b73-4153-b2bd-a04c46915403",
+          "doc": "26503a1b-7e26-46c3-b012-728ba982a599",
           "start": 170,
           "end": 191,
           "quote": "Alergia a penicilina."
@@ -147,13 +147,13 @@
       "conflicts_with": []
     },
     {
-      "fact_id": "f-f89189c3",
+      "fact_id": "f-a102050b",
       "section": "allergies",
       "text": "Nega alergia à dipirona.",
       "source": [
         {
           "batch": 2,
-          "doc": "8e985206-879d-4d64-85a7-492e76133c92",
+          "doc": "d23324e4-7f60-416c-9241-28c2f6ab8f8c",
           "start": 0,
           "end": 24,
           "quote": "Nega alergia à dipirona."
@@ -172,13 +172,13 @@
       "conflicts_with": []
     },
     {
-      "fact_id": "f-494c6759",
+      "fact_id": "f-771c63f5",
       "section": "treatments_given",
       "text": "Iniciado O2 em cânula nasal 3 L/min, paracetamol 1 g EV.",
       "source": [
         {
           "batch": 1,
-          "doc": "c2a8e1fa-8b73-4153-b2bd-a04c46915403",
+          "doc": "26503a1b-7e26-46c3-b012-728ba982a599",
           "start": 307,
           "end": 363,
           "quote": "Iniciado O2 em cânula nasal 3 L/min, paracetamol 1 g EV."
@@ -197,13 +197,13 @@
       "conflicts_with": []
     },
     {
-      "fact_id": "f-a7eaba32",
+      "fact_id": "f-5f1d2e92",
       "section": "diagnoses",
       "text": "Não se descarta tromboembolismo pulmonar.",
       "source": [
         {
           "batch": 1,
-          "doc": "c2a8e1fa-8b73-4153-b2bd-a04c46915403",
+          "doc": "26503a1b-7e26-46c3-b012-728ba982a599",
           "start": 265,
           "end": 306,
           "quote": "Não se descarta tromboembolismo pulmonar."
@@ -222,13 +222,13 @@
       "conflicts_with": []
     },
     {
-      "fact_id": "f-f62e0c1f",
+      "fact_id": "f-2ac653cf",
       "section": "vitals",
       "text": "Peso 78 kg.",
       "source": [
         {
           "batch": 1,
-          "doc": "c2a8e1fa-8b73-4153-b2bd-a04c46915403",
+          "doc": "26503a1b-7e26-46c3-b012-728ba982a599",
           "start": 192,
           "end": 203,
           "quote": "Peso 78 kg."
@@ -247,13 +247,13 @@
       "conflicts_with": []
     },
     {
-      "fact_id": "f-9e8c8e6d",
+      "fact_id": "f-acc63463",
       "section": "unassigned",
       "text": "Correção: peso real medido 80 kg (não 78 kg).",
       "source": [
         {
           "batch": 2,
-          "doc": "8e985206-879d-4d64-85a7-492e76133c92",
+          "doc": "d23324e4-7f60-416c-9241-28c2f6ab8f8c",
           "start": 25,
           "end": 70,
           "quote": "Correção: peso real medido 80 kg (não 78 kg)."
@@ -275,7 +275,7 @@
   "labs": [],
   "studies": [
     {
-      "fact_id": "study-dc67f9b3",
+      "fact_id": "study-7f250deb",
       "modality": "ultrasound",
       "label": "POCUS",
       "text": "ventrículo derecho dilatado, sin derrame pericárdico.",
@@ -284,7 +284,7 @@
       "source": [
         {
           "batch": 1,
-          "doc": "c2a8e1fa-8b73-4153-b2bd-a04c46915403",
+          "doc": "26503a1b-7e26-46c3-b012-728ba982a599",
           "start": 211,
           "end": 264,
           "quote": "ventrículo derecho dilatado, sin derrame pericárdico."
@@ -301,14 +301,14 @@
       "options": [
         "80"
       ],
-      "fingerprint": "weight-e416781d",
+      "fingerprint": "weight-0e940d35",
       "fact_ids": [
-        "f-f62e0c1f",
-        "f-9e8c8e6d"
+        "f-2ac653cf",
+        "f-acc63463"
       ],
       "superseded_fact_ids": [
-        "f-f62e0c1f",
-        "f-9e8c8e6d"
+        "f-2ac653cf",
+        "f-acc63463"
       ],
       "calc_allowed_by_history": true
     },
@@ -320,7 +320,7 @@
       "options": [
         "64"
       ],
-      "fingerprint": "age-425fc7fd",
+      "fingerprint": "age-f6579f0d",
       "fact_ids": [],
       "superseded_fact_ids": [],
       "calc_allowed_by_history": true
@@ -329,10 +329,11 @@
   "open_conflicts": [],
   "receipt": {
     "reviewed": true,
-    "episode": "ep-a5723f36",
-    "history_version": "hc-6e76c421",
-    "review_hash": "rv-1ffa6730",
+    "episode": "ep-ffd4a6e8",
+    "history_version": "hc-1942034c",
+    "review_hash": "rv-60034afc",
     "reviewer_role": "clinician",
     "rejection": null
-  }
+  },
+  "content_hash": "875e0e54"
 }
