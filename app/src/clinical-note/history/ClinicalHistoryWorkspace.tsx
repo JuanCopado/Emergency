@@ -1,10 +1,12 @@
-import { useId, useMemo, useState } from 'react';
+import { useId, useMemo, useState, type SetStateAction } from 'react';
 import { useTranslation } from 'react-i18next';
-import { emptyState, makeDoc, removeDoc, setOverride, upsertDoc, type IntegrationState, type SourceDoc } from '../integration/engine';
+import { makeDoc, removeDoc, setOverride, upsertDoc, type IntegrationState, type SourceDoc } from '../integration/engine';
+import { emptyHcLibreSlot, useOptionalNoteDraftField, type HcLibreSlot } from '../draft';
+import type { ReconFieldState } from '../factReconciliation';
 import { newDocId } from '../integration/ingest';
 import { buildClinicalHistory, changedSections, HC_SECTIONS, type Entry, type HcSectionId } from './clinicalHistory';
 import { hcLabels, renderHistory, type HcLanguage } from './historyDocument';
-import { toPlanInput } from './contract';
+import { reviewHash, toPlanInput } from './contract';
 
 type Props = {
   /** Sends the reviewed history to the professional report (existing DOCX/PDF export circuit). */
@@ -17,6 +19,8 @@ type Copy = {
   outputLanguage: string; structured: string; source: string; correct: string; save: string; cancel: string; finalDoc: string; regenerate: string;
   staleFinal: (sections: string) => string; reviewed: string; reviewInvalid: (sections: string) => string; exportTxt: string; exportJson: string;
   useAsReport: string; added: string; exists: string; identifier: string; local: string; empty: string; inferred: string; chars: string;
+  recon: string; reconIntro: string; confirm: (value: string) => string; use: (value: string) => string; superseded: string; confirmed: string; pending: string; conflicted: string;
+  field: Record<string, string>;
 };
 const COPY: Record<HcLanguage, Copy> = {
   es: {
@@ -29,6 +33,9 @@ const COPY: Record<HcLanguage, Copy> = {
     useAsReport: 'Usar como informe (exportación DOCX/PDF existente)', added: 'Añadido al informe profesional.', exists: 'El informe profesional ya tiene texto; no se ha sobrescrito.',
     identifier: 'El texto contiene una etiqueta de identificador directo: esas líneas no se incorporan a la historia.', local: 'Procesamiento local en este dispositivo · sin modelos externos · sin almacenamiento.',
     empty: 'Aún no hay información.', inferred: 'inferida', chars: 'caracteres',
+    recon: 'Datos críticos por conciliar', reconIntro: 'Ningún cálculo dependiente usa estos datos hasta su confirmación. Se conservan todas las versiones; un cambio posterior invalida la confirmación.',
+    confirm: v => `Confirmar ${v}`, use: v => `Usar ${v} como vigente`, superseded: 'sustituido', confirmed: 'vigente confirmado', pending: 'corrección pendiente de confirmar', conflicted: 'discordante sin conciliar',
+    field: { weight: 'Peso', age: 'Edad', bp: 'Presión arterial', glucose: 'Glucemia', crcl: 'Aclaramiento de creatinina', creatinine: 'Creatinina', onsetMinutes: 'Hora de inicio', allergy: 'Alergias', anticoagulation: 'Anticoagulación' },
   },
   pt: {
     title: 'História clínica a partir de texto livre', intro: 'Escreva, cole ou dite a informação em qualquer ordem e em várias entradas. O original conserva-se na íntegra; a história estrutura-se automaticamente e cada dado liga ao seu fragmento de origem.',
@@ -40,6 +47,9 @@ const COPY: Record<HcLanguage, Copy> = {
     useAsReport: 'Usar como relatório (exportação DOCX/PDF existente)', added: 'Adicionado ao relatório profissional.', exists: 'O relatório profissional já tem texto; não foi substituído.',
     identifier: 'O texto contém uma etiqueta de identificador direto: essas linhas não entram na história.', local: 'Processamento local neste dispositivo · sem modelos externos · sem armazenamento.',
     empty: 'Ainda não há informação.', inferred: 'inferida', chars: 'caracteres',
+    recon: 'Dados críticos por conciliar', reconIntro: 'Nenhum cálculo dependente usa estes dados até à sua confirmação. Conservam-se todas as versões; uma alteração posterior invalida a confirmação.',
+    confirm: v => `Confirmar ${v}`, use: v => `Usar ${v} como vigente`, superseded: 'substituído', confirmed: 'vigente confirmado', pending: 'correção por confirmar', conflicted: 'discordante não conciliado',
+    field: { weight: 'Peso', age: 'Idade', bp: 'Pressão arterial', glucose: 'Glicemia', crcl: 'Depuração de creatinina', creatinine: 'Creatinina', onsetMinutes: 'Hora de início', allergy: 'Alergias', anticoagulation: 'Anticoagulação' },
   },
   en: {
     title: 'Clinical history from free text', intro: 'Type, paste or dictate information in any order and in several batches. The original is kept intact; the history is structured automatically and every item links to its source fragment.',
@@ -51,6 +61,9 @@ const COPY: Record<HcLanguage, Copy> = {
     useAsReport: 'Use as report (existing DOCX/PDF export)', added: 'Added to the professional report.', exists: 'The professional report already has text; it was not overwritten.',
     identifier: 'The text contains a direct identifier label: those lines are not included in the history.', local: 'Local processing on this device · no external models · no storage.',
     empty: 'No information yet.', inferred: 'inferred', chars: 'characters',
+    recon: 'Critical data to reconcile', reconIntro: 'No dependent calculation uses these data until confirmed. All versions are kept; a later change invalidates the confirmation.',
+    confirm: v => `Confirm ${v}`, use: v => `Use ${v} as current`, superseded: 'replaced', confirmed: 'current, confirmed', pending: 'correction pending confirmation', conflicted: 'discordant, not reconciled',
+    field: { weight: 'Weight', age: 'Age', bp: 'Blood pressure', glucose: 'Glucose', crcl: 'Creatinine clearance', creatinine: 'Creatinine', onsetMinutes: 'Onset time', allergy: 'Allergies', anticoagulation: 'Anticoagulation' },
   },
 };
 
@@ -70,36 +83,43 @@ function download(name: string, text: string, type: string) {
  */
 export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier }: Props) {
   const { i18n } = useTranslation();
-  const [language, setLanguage] = useState<HcLanguage>(languageOf(i18n.resolvedLanguage));
+  // HC-LIBRE-01: everything the clinician entered lives in the episode draft (in memory), so a tab change never loses it.
+  const [slot, setSlot] = useOptionalNoteDraftField('hcLibre', emptyHcLibreSlot);
+  const field = <K extends keyof HcLibreSlot>(key: K) => (action: SetStateAction<HcLibreSlot[K]>) =>
+    setSlot(current => ({ ...current, [key]: typeof action === 'function' ? (action as (previous: HcLibreSlot[K]) => HcLibreSlot[K])(current[key]) : action }));
+  const { draft, state, withdrawn, finalText, finalSeed, review, receipts } = slot;
+  const setDraft = field('draft'); const setState = field('state'); const setWithdrawn = field('withdrawn');
+  const setFinalText = field('finalText'); const setFinalSeed = field('finalSeed'); const setReview = field('review'); const setReceipts = field('receipts');
+  const language: HcLanguage = slot.language ?? languageOf(i18n.resolvedLanguage);
+  const setLanguage = (value: HcLanguage) => field('language')(value);
   const copy = COPY[languageOf(i18n.resolvedLanguage)];
   const labels = hcLabels(language);
   const inputId = useId();
-  const [draft, setDraft] = useState('');
-  const [state, setState] = useState<IntegrationState>(emptyState);
-  const [withdrawn, setWithdrawn] = useState<SourceDoc[]>([]);
   const [openSource, setOpenSource] = useState<string | null>(null);
   const [editing, setEditing] = useState<{ key: string; text: string } | null>(null);
-  const [finalText, setFinalText] = useState('');
-  const [finalSeed, setFinalSeed] = useState<{ version: string; hashes: Record<HcSectionId, string> } | null>(null);
-  const [review, setReview] = useState<{ version: string; hashes: Record<HcSectionId, string> } | null>(null);
   const [message, setMessage] = useState('');
 
-  const history = useMemo(() => buildClinicalHistory(state), [state]);
+  const history = useMemo(() => buildClinicalHistory(state, receipts), [state, receipts]);
   const generated = useMemo(() => renderHistory(history, { language }), [history, language]);
-  const reviewedCurrent = review?.version === history.version;
+  const currentHash = useMemo(() => reviewHash(history), [history]);
+  const reviewedCurrent = review?.version === history.version && review.hash === currentHash;
+  const reconFields = Object.values(history.reconciliation).filter((entry: ReconFieldState) => entry.needsReview || entry.status === 'reconciled');
   const staleFinal = finalSeed && finalSeed.version !== history.version ? changedSections(finalSeed.hashes, history.sectionHashes) : [];
   const invalidated = review && !reviewedCurrent ? changedSections(review.hashes, history.sectionHashes) : [];
+  const unitOf = (entry: ReconFieldState) => entry.observations.find(observation => observation.unit)?.unit;
+  const show = (entry: ReconFieldState, value: string) => { const written = entry.written[value] ?? value; return unitOf(entry) && !/\p{L}/u.test(written) ? `${written} ${unitOf(entry)}` : written; };
   const names = (ids: HcSectionId[]) => ids.map(id => labels.sections[id]).join(', ');
   const docText = finalSeed ? finalText : generated;
 
   const add = () => {
     const text = draft.replace(/\r\n?/g, '\n');
     if (!text.trim()) return;
-    setState(current => upsertDoc(current, makeDoc({ id: newDocId(), name: `${current.docs.length + 1}`, kind: 'paste', text })));
+    setState((current: IntegrationState) => upsertDoc(current, makeDoc({ id: newDocId(), name: `${current.docs.length + 1}`, kind: 'paste', text })));
     setDraft(''); setMessage('');
   };
-  const withdraw = (doc: SourceDoc) => { setWithdrawn(list => [...list, doc]); setState(current => removeDoc(current, doc.id)); };
-  const restore = (doc: SourceDoc) => { setWithdrawn(list => list.filter(entry => entry.id !== doc.id)); setState(current => upsertDoc(current, doc)); };
+  const withdraw = (doc: SourceDoc) => { setWithdrawn((list: SourceDoc[]) => [...list, doc]); setState((current: IntegrationState) => removeDoc(current, doc.id)); };
+  const restore = (doc: SourceDoc) => { setWithdrawn((list: SourceDoc[]) => list.filter(entry => entry.id !== doc.id)); setState((current: IntegrationState) => upsertDoc(current, doc)); };
+  const confirmValue = (entry: ReconFieldState, value: string) => setReceipts(list => [...list, { field: entry.field, value, fingerprint: entry.fingerprint }]);
   const regenerate = () => { setFinalText(generated); setFinalSeed({ version: history.version, hashes: history.sectionHashes }); };
 
   // The panel shows the same status marks as the document: stopped medication, unconfirmed, ruled out, unknown.
@@ -115,7 +135,7 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
       {editing?.key === entry.key ? (
         <span className="flex flex-wrap gap-2">
           <input className="input min-w-[16rem] flex-1" aria-label={copy.correct} value={editing.text} onChange={event => setEditing({ key: entry.key, text: event.target.value })} />
-          <button className="btn-primary" onClick={() => { setState(current => setOverride(current, entry.key, { text: editing.text })); setEditing(null); }}>{copy.save}</button>
+          <button className="btn-primary" onClick={() => { setState((current: IntegrationState) => setOverride(current, entry.key, { text: editing.text })); setEditing(null); }}>{copy.save}</button>
           <button className="btn-ghost" onClick={() => setEditing(null)}>{copy.cancel}</button>
         </span>
       ) : (
@@ -193,6 +213,27 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
               ))}
             </ol>
           )}
+          {reconFields.length > 0 && (
+            <div className="mt-3 rounded border border-danger p-2" role="alert" data-testid="hc-recon">
+              <h4 className="text-sm font-semibold">{copy.recon}</h4>
+              <p className="text-xs text-muted">{copy.reconIntro}</p>
+              <ul className="mt-1 space-y-2 text-sm">
+                {reconFields.map(entry => (
+                  <li key={entry.field} data-testid={`hc-recon-${entry.field}`} className="break-words">
+                    <span className="font-semibold">{copy.field[entry.field] ?? entry.field}: </span>
+                    {[...new Set(entry.superseded.map(observation => observation.value))].filter(value => !entry.options.includes(value)).map(value => <span key={value} className="mr-2 line-through" data-testid="hc-recon-superseded">{show(entry, value)} ({copy.superseded})</span>)}
+                    {entry.status === 'reconciled' && entry.value
+                      ? <span data-testid="hc-recon-confirmed">{show(entry, entry.value)} ({copy.confirmed})</span>
+                      : <span>({entry.status === 'conflicted' ? copy.conflicted : copy.pending}) </span>}
+                    {entry.needsReview && (entry.status === 'conflicted' ? entry.options : entry.candidate ? [entry.candidate] : []).map(value => (
+                      <button key={value} type="button" className="btn-ghost ml-1 min-h-[44px]" data-testid={`hc-recon-confirm-${entry.field}`}
+                        onClick={() => confirmValue(entry, value)}>{entry.status === 'conflicted' ? copy.use(show(entry, value)) : copy.confirm(entry.field === 'allergy' || entry.field === 'anticoagulation' ? '' : show(entry, value)).trim()}</button>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {history.conflicts.length > 0 && (
             <div className="mt-3 rounded border border-warning p-2" role="alert" data-testid="hc-conflicts">
               <h4 className="text-sm font-semibold">{labels.conflicts}</h4>
@@ -213,13 +254,13 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
             onChange={event => { if (!finalSeed) setFinalSeed({ version: history.version, hashes: history.sectionHashes }); setFinalText(event.target.value); }} />
           <label className="mt-2 flex items-center gap-2 text-sm">
             <input type="checkbox" data-testid="hc-reviewed" disabled={!state.docs.length} checked={reviewedCurrent}
-              onChange={event => setReview(event.target.checked ? { version: history.version, hashes: history.sectionHashes } : null)} />
+              onChange={event => setReview(event.target.checked ? { version: history.version, hash: currentHash, hashes: history.sectionHashes } : null)} />
             {copy.reviewed}
           </label>
           {invalidated.length > 0 && <p className="text-sm text-warning" role="status" data-testid="hc-review-invalid">{copy.reviewInvalid(names(invalidated))}</p>}
           <div className="mt-2 flex flex-wrap gap-2">
             <button className="btn-ghost" data-testid="hc-export-txt" disabled={!reviewedCurrent} onClick={() => download(`historia-clinica-${history.version}.txt`, docText, 'text/plain;charset=utf-8')}>{copy.exportTxt}</button>
-            <button className="btn-ghost" data-testid="hc-export-json" disabled={!reviewedCurrent} onClick={() => download(`historia-clinica-${history.version}.json`, JSON.stringify(toPlanInput(history, review?.version ?? null), null, 2), 'application/json')}>{copy.exportJson}</button>
+            <button className="btn-ghost" data-testid="hc-export-json" disabled={!reviewedCurrent} onClick={() => download(`historia-clinica-${history.version}.json`, JSON.stringify(toPlanInput(history, reviewedCurrent && review ? { version: review.version, hash: review.hash } : null), null, 2), 'application/json')}>{copy.exportJson}</button>
             {onUseAsReport && <button className="btn-primary" data-testid="hc-use-report" disabled={!reviewedCurrent} onClick={() => setMessage(onUseAsReport(docText) === 'added' ? copy.added : copy.exists)}>{copy.useAsReport}</button>}
           </div>
           {message && <p className="mt-1 text-sm" role="status">{message}</p>}

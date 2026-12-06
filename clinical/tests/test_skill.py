@@ -5974,7 +5974,9 @@ class ModularCoreTests(unittest.TestCase):
             note,'ecg','official_report',
             official_report='ECG oficial: ritmo sinusal.',
             ai_interpretation='IA: sem alterações agudas adicionais.',
-            privacy_checked=True,burned_in_identifiers_checked=True
+            privacy_checked=True,burned_in_identifiers_checked=True,
+            # HC-EXPORT-02: the official label requires the SHA-256 of the source document (fictitious synthetic source).
+            source_reference='sha256:'+__import__('hashlib').sha256(b'ECG oficial: ritmo sinusal.').hexdigest()
         )
         review_synthetic_therapy(note)
         with tempfile.TemporaryDirectory() as directory:

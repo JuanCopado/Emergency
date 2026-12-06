@@ -152,9 +152,48 @@ _REPORT_TEXT_LABEL = {
 _SUPPLIED_TEXT_LABEL = {"es": "Texto aportado en la nota (no es un informe oficial)", "pt": "Texto fornecido na nota (não é um informe oficial)", "en": "Text supplied in the note (not an official report)", "zh": "病历中提供的文本（非正式报告）"}
 _PENDING_TEXT = re.compile(r"(?<!\w)(pendiente|pendente|pending|a la espera|em espera|awaiting|solicitad[oa]s?|requested)(?!\w)", re.IGNORECASE)
 _PENDING_STATUS = {"es": "Estado: pendiente; no consta realización ni resultado", "pt": "Estado: pendente; não consta realização nem resultado", "en": "Status: pending; no performed study or result recorded", "zh": "状态：待完成；未记录检查实施或结果"}
+# PR217 negatives (Antigravity 05/12 and A01 06/12): «pendiente» is read in context, never as a bare word.
+_REPORT_STATUS_TEXT = {
+    "pending": _PENDING_STATUS,
+    "done_followup_pending": {"es": "Estado: realizada, con resultado aportado; control o repetición posterior pendiente", "pt": "Estado: realizado, com resultado fornecido; controlo ou repetição posterior pendente", "en": "Status: performed, result supplied; later follow-up or repeat pending", "zh": "状态：已完成并提供结果；后续复查或重复待完成"},
+    "done_report_pending": {"es": "Estado: realizada; informe o resultado pendiente", "pt": "Estado: realizado; relatório ou resultado pendente", "en": "Status: performed; report or result pending", "zh": "状态：已完成；报告或结果待出"},
+    "no_longer_pending": {"es": "Estado: ya no figura como pendiente; este texto no acredita realización ni resultado", "pt": "Estado: já não consta como pendente; este texto não comprova realização nem resultado", "en": "Status: no longer listed as pending; this text does not establish that it was performed or a result", "zh": "状态：不再列为待完成；本文本不能证明已实施或有结果"},
+}
+_NOT_PENDING = re.compile(r"(?<!\w)(?:ya no|no|não|nao|já não|ja nao|no longer|not)\s+(?:está\s+|esta\s+|está\s+ya\s+|é\s+|e\s+|is\s+)?(?:pendiente|pendente|pending)(?!\w)", re.IGNORECASE)
+_FOLLOWUP_PENDING = re.compile(r"(?<!\w)(?:control|controlo|seguimiento|seguimento|repetici[oó]n|repeti[cç][aã]o|repetir|repeat|reevaluaci[oó]n|follow-?up|revisi[oó]n)\s+(?:posterior\s+)?(?:pendiente|pendente|pending)|(?:pendiente|pendente|pending)\s+(?:de\s+|a\s+)?(?:control|controlo|seguimiento|seguimento|repetici[oó]n|repeti[cç][aã]o|repetir|repeat|reevaluaci[oó]n|follow-?up|revisi[oó]n)", re.IGNORECASE)
+_REPORT_PENDING = re.compile(r"(?:pendiente|pendente|pending)\s+(?:de\s+|do\s+|the\s+)?(?:informe|informar|relat[oó]rio|resultado|result|report|lectura|leitura)", re.IGNORECASE)
+_DONE_EVIDENCE = re.compile(r"(?<!\w)(?:realizad[oa]s?|realizou-se|efectuad[oa]s?|efetuad[oa]s?|hech[oa]|performed|done|informad[oa]s?|sin hallazgos|sem achados|no findings|hallazgos?\s*:|achados?\s*:|resultado\s*:|muestra|mostra|se observa|observa-se|shows)(?!\w)|\d+(?:[.,]\d+)?(?:\s*/\s*\d+(?:[.,]\d+)?)?\s*(?:mmol/l|mg/dl|g/dl|meq/l|ng/l|ng/ml|µg/l|ug/l|u/l|ui/l|%|mmhg)(?!\w)", re.IGNORECASE)
 
 
-def _report_text_label(language, provenance):
+def _report_status(text):
+    """Status of a written test text: None when it says nothing about pending work."""
+    if not text:
+        return None
+    if _NOT_PENDING.search(text) and not _PENDING_TEXT.search(_NOT_PENDING.sub(" ", text)):
+        return "no_longer_pending"
+    if not _PENDING_TEXT.search(text):
+        return None
+    done = bool(_DONE_EVIDENCE.search(text))
+    if done and _FOLLOWUP_PENDING.search(text):
+        return "done_followup_pending"
+    if done and _REPORT_PENDING.search(text):
+        return "done_report_pending"
+    if done:
+        # A written result with an unspecified pending item: the result is never hidden behind «no result».
+        return "done_followup_pending"
+    return "pending"
+
+
+# HC-EXPORT-02 (residual risk, Antigravity 05/12): «official_report» declared by the producer is not accreditation.
+# The official label is kept only when the report carries the SHA-256 of its source document; otherwise it is shown
+# as declared official with unverified provenance. This links the text to a source; it is not a signature check.
+_ACCREDITED_SOURCE = re.compile(r"^sha256:[0-9a-f]{64}$")
+_DECLARED_OFFICIAL_LABEL = {"es": "Informe declarado oficial (procedencia no acreditada)", "pt": "Informe declarado oficial (proveniência não acreditada)", "en": "Report declared official (provenance not accredited)", "zh": "声明为正式的报告（来源未经认证）"}
+
+
+def _report_text_label(language, provenance, source_reference=None):
+    if provenance == "official_report" and not _ACCREDITED_SOURCE.match(str(source_reference or "")):
+        return _DECLARED_OFFICIAL_LABEL[_lang_key(language)]
     return (_REPORT_TEXT_LABEL.get(provenance) or _SUPPLIED_TEXT_LABEL)[_lang_key(language)]
 
 
@@ -207,9 +246,12 @@ def _report_lines(reports, language, trace=None, section=None):
                 suffix = f" · {_code_txt(language, source_ref)}" if source_ref else ""
             out.append(f"   {labels['provenance']}: {_code_txt(language, provenance)}{suffix}")
         if report.get("official_report"):
-            out.append(f"   {_report_text_label(language, report.get('provenance'))}: {report['official_report']}")
-            if _PENDING_TEXT.search(report["official_report"]) and not (report.get("findings") or report.get("impression")):
-                out.append(f"   {_PENDING_STATUS[_lang_key(language)]}")
+            out.append(f"   {_report_text_label(language, report.get('provenance'), source_ref)}: {report['official_report']}")
+            status = _report_status(report["official_report"])
+            if status == "pending" and (report.get("findings") or report.get("impression")):
+                status = "done_followup_pending"
+            if status:
+                out.append(f"   {_REPORT_STATUS_TEXT[status][_lang_key(language)]}")
         if report.get("findings"):
             out.append(f"   {labels['findings']}: {report['findings']}")
         if report.get("impression"):
@@ -574,9 +616,16 @@ def export_sections_docx(sections, out_path):
         else:
             paras.append(("Heading1",heading))
             for line in lines: paras.append(("Normal",line))
-    def pxml(style,text):
-        return f'<w:p><w:pPr><w:pStyle w:val="{style}"/></w:pPr><w:r><w:t xml:space="preserve">{_xml_escape(text)}</w:t></w:r></w:p>'
-    body="".join(pxml(st,tx) for st,tx in paras)
+    def pxml(style,text,keep_next=False):
+        keep='<w:keepNext/><w:keepLines/>' if keep_next else '<w:keepLines/>'
+        return f'<w:p><w:pPr><w:pStyle w:val="{style}"/>{keep}</w:pPr><w:r><w:t xml:space="preserve">{_xml_escape(text)}</w:t></w:r></w:p>'
+    def block_xml(style,text):
+        # A01 (06/12/2026): a multi-line text keeps its paragraph structure; the lines of one block (no blank line
+        # between them) stay together when they fit. Word/LibreOffice may still paginate differently; no data is hidden.
+        lines=str(text).split("\n")
+        return "".join(pxml(style,line,keep_next=index+1<len(lines) and bool(line.strip()) and bool(lines[index+1].strip()))
+                       for index,line in enumerate(lines))
+    body="".join(pxml(st,tx,keep_next=True) if st in ("Title","Heading1") else block_xml(st,tx) for st,tx in paras)
     document=f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>{body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr></w:body></w:document>'''
     styles='''<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr><w:sz w:val="20"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:rPr><w:b/><w:sz w:val="30"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="Heading 1"/><w:rPr><w:b/><w:sz w:val="24"/></w:rPr></w:style></w:styles>'''
     content_types='''<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/></Types>'''
@@ -622,8 +671,8 @@ def export_pdf(note, out_path, document="full", plan_course_transfer=None):
         language = note.get("language")
         title = "Informe profesional" if language == "es-ES" else export_label(language, "Relatório profissional")
         sections = [(title, [simulation_banner(language), report]), _validation_section(note)]
-        return export_sections_pdf(sections, out_path, report_body=True)
-    return export_sections_pdf(note_to_sections(note, document, plan_course_transfer), out_path)
+        return export_sections_pdf(sections, out_path, report_body=True, language=language)
+    return export_sections_pdf(note_to_sections(note, document, plan_course_transfer), out_path, language=note.get("language"))
 
 
 
@@ -686,7 +735,59 @@ def _pdf_report_markup(line, sans_glyphs, font_size):
     return "".join(runs)
 
 
-def export_sections_pdf(sections, out_path, *, report_body=False):
+_DISCREPANCY_HEADER = re.compile(r"discrepan|discrepân|discrepancy|conflict|conflito|conflicto|不一致", re.IGNORECASE)
+_CONTINUATION = {"es": " (continuación)", "pt": " (continuação)", "en": " (continued)", "zh": "（续）"}
+
+
+def _pdf_block(paragraphs, frame_height, continuation_style, language_key="es"):
+    """A01: lines of one block stay on one page when they fit; a block longer than a page continues on the next
+    page with its discrepancy heading repeated, so the context of the values is never lost. Nothing is hidden."""
+    from reportlab.platypus import Flowable, Paragraph
+
+    class Block(Flowable):
+        def __init__(self, items, repeat_header):
+            super().__init__()
+            self.items, self.repeat_header = items, repeat_header
+            self._sizes = []
+
+        def wrap(self, aW, aH):
+            self._sizes = [item.wrap(aW, aH) for item in self.items]
+            self.width = aW
+            self.height = sum(h + item.getSpaceAfter() for item, (_, h) in zip(self.items, self._sizes))
+            return self.width, self.height
+
+        def split(self, aW, aH):
+            self.wrap(aW, aH)
+            if self.height <= frame_height:
+                return []  # fits on a fresh page: move whole
+            used, cut = 0, 0
+            for item, (_, h) in zip(self.items, self._sizes):
+                if used + h > aH:
+                    break
+                used += h + item.getSpaceAfter()
+                cut += 1
+            if cut < 2:
+                return []
+            rest = self.items[cut:]
+            if self.repeat_header is not None:
+                rest = [Paragraph(self.repeat_header, continuation_style)] + rest
+            return [Block(self.items[:cut], None), Block(rest, self.repeat_header)]
+
+        def draw(self):
+            y = self.height
+            for item, (_, h) in zip(self.items, self._sizes):
+                y -= h
+                item.drawOn(self.canv, 0, y)
+                y -= item.getSpaceAfter()
+
+    first = paragraphs[0]
+    header_text = getattr(first, "text", "") or ""
+    # `text` is the already escaped markup of the first line: append the escaped suffix only.
+    repeat = header_text + html.escape(_CONTINUATION.get(language_key, _CONTINUATION["es"])) if _DISCREPANCY_HEADER.search(header_text) else None
+    return Block(list(paragraphs), repeat)
+
+
+def export_sections_pdf(sections, out_path, *, report_body=False, language=None):
     # Lazy imports keep DOCX/JSON independent of the PDF runtime dependency.
     from reportlab.lib.styles import ParagraphStyle
     from reportlab.pdfgen.canvas import Canvas
@@ -701,6 +802,7 @@ def export_sections_pdf(sections, out_path, *, report_body=False):
     if report_body:
         styles["report"] = ParagraphStyle("report", parent=styles["normal"], fontName="Courier")
     story = []
+    frame_height = 842 - 42 - 45 - 12  # page minus margins and default frame padding
     keep_together = {texts[0] for texts in _STATUS_TEXT.values()}
     for index, (heading, paragraphs) in enumerate(sections):
         if story and isinstance(story[-1], list):
@@ -717,8 +819,19 @@ def export_sections_pdf(sections, out_path, *, report_body=False):
             style = styles[kind]
             if kind == "report":
                 sans_glyphs = fonts["EmergencySans"].face.charToGlyph
-                for line in text.splitlines():
-                    story.append(Paragraph(_pdf_report_markup(line, sans_glyphs, style.fontSize), style) if line else Spacer(1, style.leading))
+                report_block = []
+                for line in text.splitlines() + [""]:
+                    if line:
+                        report_block.append(Paragraph(_pdf_report_markup(line, sans_glyphs, style.fontSize), style))
+                        continue
+                    # A01: header, values, units, time, sources and addendum of one block stay together when they fit.
+                    if len(report_block) > 1:
+                        story.append(_pdf_block(report_block, frame_height, style, _lang_key(language)))
+                    else:
+                        story.extend(report_block)
+                    report_block = []
+                    story.append(Spacer(1, style.leading))
+                story.pop()  # sentinel blank line
                 continue
             glyphs = fonts[style.fontName].face.charToGlyph
             missing = sorted({ord(ch) for ch in text if ch not in "\n\r\t" and not glyphs.get(ord(ch))})
@@ -733,15 +846,24 @@ def export_sections_pdf(sections, out_path, *, report_body=False):
                     raise ValueError("PDF font does not support Unicode code points: " + codes)
                 style = ParagraphStyle(style.name + "CJK", parent=style, wordWrap="CJK")
             # Escape user text before ReportLab's paragraph markup; never reinterpret it.
+            block = []
+            def flush():
+                if len(block) > 1 and kind not in {"title", "heading"}:
+                    story.append(_pdf_block(block[:], frame_height, style, _lang_key(language)))
+                else:
+                    story.extend(block)
+                block.clear()
             for line in text.splitlines() or [""]:
                 if line:
                     line = line.replace("\t", "    ")
                     markup = html.escape(line)
                     if fallback:
                         markup = _pdf_mixed_text(line, primary_glyphs, fallback)
-                    story.append(Paragraph(markup, style))
+                    block.append(Paragraph(markup, style))
                 else:
+                    flush()
                     story.append(Spacer(1, style.leading))
+            flush()
         if outer is not None:
             # HC-EXPORT-03: the review/status block is never split across pages.
             outer.append(story)

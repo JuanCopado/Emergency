@@ -275,7 +275,9 @@ function possiblyAffirms(folded: string, spans: [number, number][], finding: str
   }
   return false;
 }
-const startsNegated = (text: string) => /^(?:sin|niega|nega|nao\s|no\s|ausencia\s+de|descarta|sem\s|denies|without)\b/.test(fold(text));
+/** HC-CLASIF-01: «No se descarta TEP» / «Não se descarta» / «cannot exclude» is an open suspicion, never a negation. */
+export const NOT_EXCLUDED = /^(?:no|nao|not)\s+(?:se\s+)?(?:(?:puede|pode|can|debe|deve)\s+(?:ser\s+)?)?(?:descarta|descartar|descartado|descartada|excluir|exclui|excluido|excluida|exclude|excluded)\b|^(?:cannot|can't)\s+(?:be\s+)?(?:exclude|excluded|ruled out)\b/;
+const startsNegated = (text: string) => { const folded = fold(text); return !NOT_EXCLUDED.test(folded) && /^(?:sin|niega|nega|nao\s|no\s|ausencia\s+de|descarta|sem\s|denies|without)\b/.test(folded); };
 
 /* ---------- facts (vitals, laboratory, blood gas) ---------- */
 const NUM = '(-?\\d+(?:[.,]\\d+)?)';
@@ -385,7 +387,7 @@ const DOSE_NUM = '\\d+(?:[.,]\\d+)?(?:\\/\\d+(?:[.,]\\d+)?)?';
 const DOSE_RE = new RegExp(`(${DOSE_NUM})\\s*(mg|g|mcg|µg|ug|ui|u|ml|meq|mmol|%)(?![\\p{L}])`, 'iu');
 const CUE_PREFIX = /^(?:se\s+(?:le\s+)?(?:administra|administro|pauta|pauto|prescribe|inicia|inicio|suspende|suspendio|retira|puso|pone|reintroduce)|reintroduce|reintroducir|administrad[oa]|pautad[oa]|prescrit[oa]|iniciar|iniciad[oa]|suspendid[oa]|suspender|habitual(?:mente)?|refiere\s+tomar|refere\s+tomar|toma(?:\s+actualmente)?|tomaba|tomava|mantiene|mantem|en tratamiento con|recibio|recibe|retirad[oa]|suspendio|ha suspendido|dejo de tomar|deixou de tomar|suspendeu|stopped)\b\s*(?:(?:de|con|el|la|o|a)\s+)?/;
 const STATUS_CUES: [MedStatus, RegExp][] = [
-  ['suspended', /\b(suspend\w*|retirad\w*|retira\w*|discontinu\w*|stop|stopped|dejo de|dejar de|deixou de)\b|\b(?:tomaba|tomava|took)\b[^.;]*\b(?:hasta|ate|until)\b/],
+  ['suspended', /\b(suspend\w*|retirad\w*|retira\w*|discontinu\w*|stop|stopped|dejo de|dejar de|deixou de)\b|\b(?:tomaba|tomava|took)\b[^.;]*\b(?:hasta|ate|until|hace|ha|el ano pasado|o ano passado|el mes pasado|o mes passado|anteriormente|previamente|last year|ago|en (?:19|20)\d{2}|em (?:19|20)\d{2})\b/],
   ['administered', /\b(administr\w*|recibi\w*|recibe|se\s+(?:le\s+)?(?:puso|pone)|puesto|bolo|perfusion|perfundid\w*|dosis unica)\b/],
   ['prescribed', /\b(paut\w*|prescri\w*|iniciar|se inicia|indicad\w*)\b/],
   ['habitual', /\b(habitual\w*|toma\b|tomaba|en tratamiento con|domicili\w*|reintroduc\w*|mantiene|mantem|terapeutica ao alta|tratamiento al alta)\b/],
@@ -571,9 +573,9 @@ const NARRATIVE_RULES: readonly [RegExp, Section][] = [
   [/\b(?:\p{L}{3,}ectomia|\p{L}{3,}plastia|intervenid[oa]|operad[oa]|cirugia|cirurgia|bypass|protesis|protese|amputacion|amputacao)\b/u, 'pmh_surgical'],
   [/\b(?:hta|hipertens\p{L}*|dm|dm2|diabet\p{L}*|dislipemi\p{L}*|dislipidemi\p{L}*|hipercolesterolemi\p{L}*|epoc|dpoc|asma|fibrilacion auricular|fibrilhacao auricular|cardiopatia\p{L}*|insuficiencia (?:cardiaca|renal)|erc|irc|ictus|avc|acv|cancer|neoplasia|carcinoma|hipotiroidismo|hipertiroidismo|demencia|epilepsia|cirrosis|cirrose|vih|obesidad|obesidade|osteoporosis|conocid[oa] de|antecedentes? (?:de|personales)|diagnosticad[oa])\b/u, 'pmh'],
   [/^(?:consciente|orientad|desorientad|alerta|vigil|sudoros|palid|normocolorea|normohidrat|eupneic|taquipneic|bien perfundid|bem perfundid|corad|hidratad|ac\b|ap\b|auscultacion|auscultacao|abdomen|abdome|blando|depresible|mv\b|murmullo|rha\b|extremidades|edemas?\b|pulsos|neurologic|pupilas|exploracion|exame (?:fisico|objetivo)|(?:sin|sem) (?:edemas|focalidad|defice|soplos|crepitantes|rigidez|signos de))/u, 'exam'],
-  [/^(?:se (?:le )?(?:administra|administran|pauta|pautan|inicia|canaliza|realiza|coloca|activa|transfunde|pone)|recibe|recibio|administrou-se|foi administrad|e administrad|iniciou-se|inicia-se|fez|realizou-se|was given|given)\b/u, 'treatments_given'],
+  [/^(?:se (?:le )?(?:administra|administran|administro|pauta|pautan|pauto|inicia|inicio|canaliza|realiza|coloca|activa|transfunde|pone)|recibe|recibio|administrou-se|foi administrad|e administrad|iniciou-se|inicia-se|fez|realizou-se|was given|given|(?:se ha |ha sido |foi |e )?(?:iniciad[oa]s?|administrad[oa]s?|pautad[oa]s?|colocad[oa]s?|started|administered)\b)/u, 'treatments_given'],
   [/^(?:evolucion|evoluciona|evolui|a evolucao|tras |apos |posteriormente|a las \d|as \d+ ?h|reevaluacion|reavaliacao|en (?:la )?reevaluacion|mejoria|mejora|empeora|persiste|se mantiene|mantiene|melhoria|melhora|piora|on reassessment)/u, 'evolution'],
-  [/^(?:juicio clinico|impresion diagnostica|diagnostico|sospecha|compatible con|probable|hipotese|orientacion diagnostica|impression)/u, 'diagnoses'],
+  [/^(?:juicio clinico|impresion diagnostica|diagnostico|sospecha|suspeita|compatible con|probable|provavel|hipotese|orientacion diagnostica|impression)|^(?:no|nao|not)\s+(?:se\s+)?(?:(?:puede|pode|can)\s+(?:ser\s+)?)?(?:descarta|descartar|excluir|exclui|exclude)\b|^(?:cannot|can't)\s+(?:be\s+)?(?:exclude|ruled out)/u, 'diagnoses'],
   [/^(?:plan|se decide|decidimos|ingres[ao]|ingresa|alta\b|traslado|se traslada|interconsulta|valoracion por|se comenta con|control (?:en|por)|derivacion|derivar|seguimiento|seguimento|internamento|internar|transferencia|transferir|pendiente de (?:resultado|valoracion|ingreso|cama)|observacion en)/u, 'plan'],
   [/^(?:no|nao|sin|sem)\s+(?:refiere|presenta|ha presentado|relata|refere|apresenta|tiene|nota)\b/u, 'hpi'],
   [/^(?:(?:el |la |o |a )?(?:paciente|doente|utente)\s+(?:refiere|refere|relata|conta|presenta|apresenta|niega|nega|cuenta)\b|refiere|presenta|cuenta|relata|niega|desde hace|hace \d|inicio|comenzo|comienza|refere|apresenta|conta|queixa|nega|ha \d|cuadro de|quadro de|episodio de|dolor|dor\b|disnea|dispneia|fiebre|febre|tos\b|nauseas|vomitos|sincope|reports?|denies)/u, 'hpi'],

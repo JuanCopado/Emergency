@@ -110,10 +110,10 @@ describe('HC-LIBRE P1 · complete case in three batches', () => {
     const repeated = buildClinicalHistory(upsertDoc(state, makeDoc({ id: 'b4', name: 'Aportación 4', kind: 'paste', text: P1_FULL_BATCHES[1] ?? '' })));
     expect(rowOf(repeated, 'creat')?.values.filter(value => value.value === '1,6')).toHaveLength(1);
     const reviewed = toPlanInput(history, history.version);
-    expect(reviewed.clinician_reviewed).toBe(true);
+    expect(reviewed.receipt.reviewed).toBe(true);
     const changed = buildClinicalHistory(upsertDoc(state, makeDoc({ id: 'b5', name: 'Aportación 5', kind: 'paste', text: 'FC 96 lpm a las 4 h.' })));
     expect(changed.version).not.toBe(history.version);
-    expect(toPlanInput(changed, history.version).clinician_reviewed).toBe(false);
+    expect(toPlanInput(changed, history.version).receipt.reviewed).toBe(false);
   });
 });
 

@@ -5,6 +5,7 @@
     («TC pendiente») must stay pending, not become a performed or reported test.
 """
 from io import BytesIO
+import hashlib
 from pathlib import Path
 import re
 import sys
@@ -122,9 +123,19 @@ class ExportProvenanceTests(unittest.TestCase):
                 self.assertIn('integration:paste:radiology:1', flat)  # locator kept
 
     def test_verified_official_report_keeps_official_label(self):
-        for fmt, text in both(note_with([('official_report', 'Rx tórax sin infiltrado', 'sha256:ab')])).items():
+        reference = 'sha256:' + hashlib.sha256('Rx tórax sin infiltrado'.encode()).hexdigest()
+        for fmt, text in both(note_with([('official_report', 'Rx tórax sin infiltrado', reference)])).items():
             with self.subTest(fmt=fmt):
                 self.assertIn('Informe oficial / datos extraídos: Rx tórax sin infiltrado', squash(text))
+
+    def test_declared_official_without_accredited_source_is_not_official(self):
+        # Antigravity 05/12 residual risk: a producer-declared «official_report» is not accreditation.
+        for reference in (None, 'sha256:ab', 'integration:paste:radiology:1', 'sha256:' + 'z' * 64):
+            for fmt, text in both(note_with([('official_report', 'Rx tórax sin infiltrado', reference)])).items():
+                flat = squash(text)
+                with self.subTest(reference=reference, fmt=fmt):
+                    self.assertNotIn('Informe oficial / datos extraídos', flat)
+                    self.assertIn('Informe declarado oficial (procedencia no acreditada): Rx tórax sin infiltrado', flat)
 
     def test_pending_ct_stays_pending(self):
         reports = [('clinician_entry', 'TC pendiente', 'texto-libre:tests'), ('clinician_entry', 'Rx tórax sin infiltrado', 'texto-libre:tests')]
@@ -133,6 +144,47 @@ class ExportProvenanceTests(unittest.TestCase):
             with self.subTest(fmt=fmt):
                 self.assertIn('TC pendiente', flat)
                 self.assertEqual(flat.count('Estado: pendiente; no consta realización ni resultado'), 1)
+
+
+class ExportPendingContextTests(unittest.TestCase):
+    """PR217 residual cases (order CIERRE EJECUTIVO P1, 06/12/2026): «pendiente» is read in context."""
+
+    def export(self, text):
+        return {fmt: squash(value) for fmt, value in both(note_with([('clinician_entry', text, 'texto-libre:tests')])).items()}
+
+    def test_performed_ct_with_pending_control_is_not_pending_without_result(self):
+        for fmt, flat in self.export('TC realizada, informe sin hallazgos; control pendiente').items():
+            with self.subTest(fmt=fmt):
+                self.assertIn('TC realizada, informe sin hallazgos; control pendiente', flat)
+                self.assertNotIn('no consta realización ni resultado', flat)
+                self.assertIn('Estado: realizada, con resultado aportado; control o repetición posterior pendiente', flat)
+
+    def test_no_longer_pending_is_not_pending_and_not_performed(self):
+        for fmt, flat in self.export('TC ya no pendiente').items():
+            with self.subTest(fmt=fmt):
+                self.assertNotIn('Estado: pendiente', flat)
+                self.assertNotIn('Estado: realizada', flat)
+                self.assertIn('Estado: ya no figura como pendiente; este texto no acredita realización ni resultado', flat)
+
+    def test_existing_results_with_pending_repeat_keep_results(self):
+        for fmt, flat in self.export('Na 134/139 mmol/L a las 10:15; pendiente de repetición').items():
+            with self.subTest(fmt=fmt):
+                self.assertIn('Na 134/139 mmol/L a las 10:15; pendiente de repetición', flat)
+                self.assertNotIn('no consta realización ni resultado', flat)
+                self.assertIn('control o repetición posterior pendiente', flat)
+
+    def test_angio_ct_pending_execution_stays_pending(self):
+        for fmt, flat in self.export('Angio-TC pendiente de realización').items():
+            with self.subTest(fmt=fmt):
+                self.assertIn('Estado: pendiente; no consta realización ni resultado', flat)
+                self.assertNotIn('Estado: realizada', flat)
+
+    def test_text_without_pending_gets_no_status(self):
+        for fmt, flat in self.export('Rx tórax sin infiltrado').items():
+            with self.subTest(fmt=fmt):
+                self.assertNotIn('Estado: pendiente', flat)
+                self.assertNotIn('Estado: realizada', flat)
+                self.assertNotIn('ya no figura', flat)
 
 
 class ExportEditorialTests(unittest.TestCase):
@@ -170,3 +222,64 @@ class ExportEditorialTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+A01_BLOCK = ('Discrepancia de sodio entre fuentes:',
+             'Na 134 mmol/L a las 10:15 (fuente: analítica urgencias)',
+             'Na 139 mmol/L a las 10:15 (fuente: gasometría venosa)',
+             'Adenda: pendiente de repetición; no se reinterpreta.')
+
+
+def discharge_note(report):
+    note = note_with([], reviewed=True)
+    note['discharge'] = {'report': report, 'instructions': '', 'treatment': '', 'follow_up': '', 'warning_signs': ''}
+    return note
+
+
+def pdf_pages(data):
+    return [squash(page.extract_text() or '') for page in PdfReader(BytesIO(data)).pages]
+
+
+class ExportA01LayoutTests(unittest.TestCase):
+    """A01 (06/12/2026): the discrepancy block of the report is never split while it fits; DOCX keeps paragraphs."""
+
+    def test_pdf_discrepancy_block_stays_on_one_page_wherever_it_falls(self):
+        split_before = 0
+        for filler in range(18, 32):
+            report = '\n\n'.join([f'Línea previa {i}.' for i in range(filler)] + ['\n'.join(A01_BLOCK), 'Fin del informe.'])
+            for document in ('professional-report', 'full'):
+                pages = pdf_pages(export_note_bytes(discharge_note(report), 'pdf', document))
+                holders = [index for index, page in enumerate(pages) if A01_BLOCK[0] in page]
+                with self.subTest(filler=filler, document=document):
+                    self.assertEqual(len(holders), 1)
+                    for line in A01_BLOCK:
+                        self.assertIn(squash(line), pages[holders[0]])
+                if holders[0] > 0:
+                    split_before += 1
+        self.assertGreater(split_before, 0)  # the range really reaches a page boundary
+
+    def test_pdf_block_longer_than_a_page_repeats_its_heading_and_hides_nothing(self):
+        values = [f'Na {130 + i % 10} mmol/L a las 10:{i % 60:02d} (fuente {i})' for i in range(80)]
+        report = '\n'.join([A01_BLOCK[0], *values, A01_BLOCK[3]])
+        pages = pdf_pages(export_note_bytes(discharge_note(report), 'pdf', 'professional-report'))
+        joined = ' '.join(pages)
+        self.assertGreater(len(pages), 1)
+        for value in values:
+            self.assertIn(value, joined)
+        self.assertIn('Discrepancia de sodio entre fuentes: (continuación)', pages[1])
+        self.assertIn(A01_BLOCK[3], joined)
+
+    def test_docx_keeps_one_paragraph_per_line_and_block_kept_together(self):
+        report = 'Línea previa.\n\n' + '\n'.join(A01_BLOCK)
+        data = export_note_bytes(discharge_note(report), 'docx', 'full')
+        with zipfile.ZipFile(BytesIO(data)) as archive:
+            xml = archive.read('word/document.xml').decode('utf-8')
+        paragraphs = re.findall(r'<w:p>.*?</w:p>', xml, flags=re.S)
+        texts = [''.join(re.findall(r'<w:t[^>]*>([^<]*)</w:t>', p)) for p in paragraphs]
+        for line in A01_BLOCK:
+            self.assertIn(line, texts)  # each line is its own paragraph, nothing flattened
+        start = texts.index(A01_BLOCK[0])
+        for offset in range(len(A01_BLOCK) - 1):
+            self.assertIn('<w:keepNext/>', paragraphs[start + offset])
+        self.assertNotIn('<w:keepNext/>', paragraphs[start + len(A01_BLOCK) - 1])
+        self.assertNotIn('\n', ''.join(texts))

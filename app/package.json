@@ -20,6 +20,7 @@
     "pediatrics:check": "python ../clinical/scripts/build_pediatric_catalog.py --check",
     "pediatrics:browser-check": "node scripts/check-pediatric-outpatient.mjs",
     "insulin:browser-check": "node scripts/check-insulin-uci.mjs",
+    "hc:browser-check": "node scripts/check-hc-p1-journey.mjs",
     "test:coverage": "vitest run --coverage --maxWorkers=2",
     "postinstall": "node scripts/picomatch-mitigation.mjs --apply",
     "security:picomatch:apply": "node scripts/picomatch-mitigation.mjs --apply",
