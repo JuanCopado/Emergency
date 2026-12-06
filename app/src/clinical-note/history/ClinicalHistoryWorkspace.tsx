@@ -213,6 +213,8 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
                   {id === 'identification' && [...history.demographics.age.map(entry => `${labels.age}: ${entry.value} ${labels.years}`), ...history.demographics.sex.map(entry => `${labels.sex}: ${labels.sexValue[entry.value as 'M' | 'F']}`)].map(text => <p key={text} className="text-sm">{text}</p>)}
                   {id === 'tests' && <pre className="whitespace-pre-wrap text-xs">{generated.split(/\n(?=\d+\. )/).find(part => part.startsWith(`7. `))?.split('\n').slice(1).join('\n')}</pre>}
                   <ul className="ml-4 list-disc">{sectionEntries(id).map(entryView)}</ul>
+                  {id === 'chief' && !history.sections.chief.length && (history.chiefFromHpi ?? []).map(entry => <p key={`same-${entry.key}`} className="text-sm" data-testid="hc-chief-from-hpi">{entry.text} <span className="text-xs text-muted">({labels.sameAsHpi})</span></p>)}
+                  {id === 'hpi' && !history.sections.hpi.length && (history.hpiFromChief ?? []).map(entry => <p key={`same-${entry.key}`} className="text-sm" data-testid="hc-hpi-from-chief">{entry.text} <span className="text-xs text-muted">({labels.sameAsChief})</span></p>)}
                   {history.sectionStatus[id] !== 'documented' && <p className="text-xs text-muted">{history.sectionStatus[id] === 'not_classified' ? labels.notClassified : labels.notDocumented}</p>}
                 </li>
               ))}

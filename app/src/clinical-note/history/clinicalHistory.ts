@@ -43,10 +43,14 @@ export type Entry = {
 };
 /** Current medication written inside another sentence («HTA, DM2 en tratamiento con metformina 850 mg/12h»): exact fragment. */
 export type MedMention = { text: string; provenance: Provenance; itemKey: string };
+/** HC-CLS-04: wording that states the course of the illness (duration, onset), es/pt. */
+// HC-CLS-04 (history only): an arrival sentence kept in the present illness is referenced as the reason for consultation.
+const HPI_ARRIVAL = /^(?:(?:el |la |o |a )?(?:paciente|doente|utente|varon|mujer|homem|mulher)\s+)?(?:acude|consulta|viene|vem|veio|recorre|llega|chega)\s+(?:(?:hoy|hoje)\s+)?(?:(?:a|al|ao)\s+(?:urgencias|su|servicio de urgencias|servico de urgencia)\s+)?por\b/u;
+const CHIEF_COURSE = /\b(?:de evolucion|de evolucao|desde (?:hace|ha|ayer|anoche|hoy|esta|ontem|hoje)|hace \d|ha \d|(?:\d+|un|una|uma|dos|duas|tres|cuatro|quatro|cinco|seis|varios|varias|varios|unas?)\s+(?:horas?|dias?|semanas?|meses|minutos?))\b/u;
 export type LabPanel = 'cbc' | 'chemistry' | 'renal' | 'electrolytes' | 'liver' | 'coagulation' | 'blood_gas' | 'cardiac' | 'inflammation' | 'other';
 export const LAB_PANELS: readonly LabPanel[] = ['cbc', 'chemistry', 'renal', 'electrolytes', 'liver', 'coagulation', 'blood_gas', 'cardiac', 'inflammation', 'other'];
 const PANEL_OF: Record<string, LabPanel> = {
-  hb: 'cbc', hto: 'cbc', leuc: 'cbc', plaq: 'cbc', glu: 'chemistry', creat: 'renal', urea: 'renal', na: 'electrolytes', k: 'electrolytes', cl: 'electrolytes',
+  hb: 'cbc', hto: 'cbc', leuc: 'cbc', plaq: 'cbc', glu: 'chemistry', creat: 'renal', clcr: 'renal', urea: 'renal', na: 'electrolytes', k: 'electrolytes', cl: 'electrolytes',
   lact: 'chemistry', bili: 'liver', ast: 'liver', alt: 'liver', inr: 'coagulation', ddim: 'coagulation', ph: 'blood_gas', pco2: 'blood_gas', po2: 'blood_gas', hco3: 'blood_gas',
   be: 'blood_gas', fio2: 'blood_gas', tn: 'cardiac', ntprobnp: 'cardiac', pcr: 'inflammation', pct: 'inflammation',
 };
@@ -78,6 +82,10 @@ export type ClinicalHistory = {
   sections: Record<Exclude<HcSectionId, 'identification' | 'tests'>, Entry[]>;
   labs: LabRow[]; studies: Study[]; vitals: Entry[];
   sectionStatus: Record<HcSectionId, SectionStatus>;
+  /** HC-CLS-04: reason-for-consultation fragments that also document the course of the illness; shown under the present
+   * illness as the same literal fragment (never a new fact) when nothing else was classified there. */
+  hpiFromChief?: Entry[];
+  chiefFromHpi?: Entry[];
   /** Hash of the content of each section: a change invalidates only the review of the sections that changed. */
   sectionHashes: Record<HcSectionId, string>;
   conflicts: Conflict[];
@@ -407,11 +415,13 @@ export function buildClinicalHistory(state: IntegrationState, receipts: ReconRec
   // A clause that only states age and sex ("Mujer de 53 años") is fully shown under identification, not as unclassified text.
   const unclassified = visible.filter(item => item.section === 'unassigned' && !vitalCorrections.has(item.key) && !DEMOGRAPHIC_ONLY.test(fold(item.text).trim())).map(item => byKey.get(item.key)!);
   const medMentions = medMentionsOf(visible, state, batches);
+  const hpiFromChief = sections.hpi.length ? [] : sections.chief.filter(entry => CHIEF_COURSE.test(fold(entry.text)));
+  const chiefFromHpi = sections.chief.length ? [] : sections.hpi.filter(entry => HPI_ARRIVAL.test(fold(entry.text).trim()) && !/[¿?]/u.test(entry.text));
   const statusOf = (count: number): SectionStatus => (count ? 'documented' : unclassified.length ? 'not_classified' : 'not_documented');
   const status = {
     identification: statusOf(demographics.age.length + demographics.sex.length),
-    chief: statusOf(sections.chief.length), background: statusOf(sections.background.length), allergies_meds: statusOf(sections.allergies_meds.length),
-    hpi: statusOf(sections.hpi.length), exam: statusOf(sections.exam.length + vitals.length), tests: statusOf(labs.length + studies.length + visible.filter(item => item.section === 'labs' || item.section === 'blood_gas').length),
+    chief: statusOf(sections.chief.length + chiefFromHpi.length), background: statusOf(sections.background.length), allergies_meds: statusOf(sections.allergies_meds.length),
+    hpi: statusOf(sections.hpi.length + hpiFromChief.length), exam: statusOf(sections.exam.length + vitals.length), tests: statusOf(labs.length + studies.length + visible.filter(item => item.section === 'labs' || item.section === 'blood_gas').length),
     evolution: statusOf(sections.evolution.length), assessment: statusOf(sections.assessment.length), plan: statusOf(sections.plan.length),
   } satisfies Record<HcSectionId, SectionStatus>;
   const hash = (value: unknown) => hashText(JSON.stringify(value));
@@ -422,7 +432,7 @@ export function buildClinicalHistory(state: IntegrationState, receipts: ReconRec
   return {
     schema: HC_SCHEMA, release: HC_STATUS, version: historyVersion(state),
     batches: state.docs.map((doc, index) => ({ docId: doc.id, batch: index + 1, name: doc.name, hash: hashText(doc.text), characters: doc.text.length })),
-    demographics, sections, labs, studies, vitals, sectionStatus: status, sectionHashes,
+    demographics, sections, labs, studies, vitals, sectionStatus: status, sectionHashes, hpiFromChief, chiefFromHpi,
     // A laboratory discrepancy settled by an explicit later correction is shown in the value row, not as an open conflict.
     conflicts: [...hcConflicts(note, demographics, entries).filter(conflict => !((conflict.code === 'lab_value_conflict' || conflict.code === 'lab_value_undated_conflict')
       && labs.some(row => row.name === conflict.params.name && row.values.some(value => value.correction)))

@@ -625,16 +625,22 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
 
 def _xml_escape(s): return html.escape(str(s), quote=False)
 
+def professional_report_sections(note):
+    """Professional report alone (PDF and DOCX share it): one title, the simulation warning first, the reviewed report
+    text unchanged, then the review/privacy status. No signature; the export gate is applied by the callers."""
+    report = (note.get("discharge") or {}).get("report", "")
+    if not report.strip():
+        raise ValueError("professional report requires report text")
+    language = note.get("language")
+    title = "Informe profesional" if language == "es-ES" else export_label(language, "Relatório profissional")
+    return [(title, [simulation_banner(language), report]), _validation_section(note)]
+
+
 def export_docx(note, out_path, document="full", plan_course_transfer=None):
     gate=validate_for_export(note)
     if gate["blocked"]: raise ValueError("export blocked: "+" | ".join(x["message"] for x in gate["findings"] if x["severity"]=="STOP"))
     if document == PROFESSIONAL_REPORT_PDF:
-        report = (note.get("discharge") or {}).get("report", "")
-        if not report.strip():
-            raise ValueError("professional report DOCX requires report text")
-        language = note.get("language")
-        title = "Informe profesional" if language == "es-ES" else export_label(language, "Relatório profissional")
-        return export_sections_docx([(title, []), (title, [report]), _validation_section(note)], out_path)
+        return export_sections_docx(professional_report_sections(note), out_path)
     return export_sections_docx(note_to_sections(note, document, plan_course_transfer), out_path)
 
 
@@ -700,13 +706,7 @@ def export_pdf(note, out_path, document="full", plan_course_transfer=None):
         raise ValueError("export blocked: " + " | ".join(
             x["message"] for x in gate["findings"] if x["severity"] == "STOP"))
     if document == PROFESSIONAL_REPORT_PDF:
-        report = (note.get("discharge") or {}).get("report", "")
-        if not report.strip():
-            raise ValueError("professional report PDF requires report text")
-        language = note.get("language")
-        title = "Informe profesional" if language == "es-ES" else export_label(language, "Relatório profissional")
-        sections = [(title, [simulation_banner(language), report]), _validation_section(note)]
-        return export_sections_pdf(sections, out_path, report_body=True, language=language)
+        return export_sections_pdf(professional_report_sections(note), out_path, report_body=True, language=note.get("language"))
     return export_sections_pdf(note_to_sections(note, document, plan_course_transfer), out_path, language=note.get("language"))
 
 
