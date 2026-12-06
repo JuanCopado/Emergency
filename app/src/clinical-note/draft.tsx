@@ -1,3 +1,4 @@
+import type {PlanFactReceipt} from '../treatment-plans/episodePlanFacts';
 import { parsePatientWeight } from '../lib/patientWeight';
 import type {EpisodePlanSlot,EpisodePlanReview} from '../treatment-plans/episodePatient';
 import {synchronizeEpisodePlanDocuments,type EpisodePlanDocuments} from '../treatment-plans/episodePlanDocuments';
@@ -9,7 +10,6 @@ import type { FinalCollectionsUndo, PlanTextTransfer } from './finalDocument';
 import type { IntegrationCollectionSnapshot } from './integration/reports';
 import type { Reassessment } from './reassessment';
 import { emptyState as emptyIntegration, type IntegrationState, type SourceDoc } from './integration/engine';
-import type {PlanFactReceipt} from '../treatment-plans/episodePlanFacts';
 import type { ReconReceipt } from './factReconciliation';
 import type { HcSectionId } from './history/clinicalHistory';
 import type { HcLanguage } from './history/historyDocument';
