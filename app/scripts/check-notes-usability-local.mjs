@@ -6,6 +6,12 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { chromiumPath } from './chromium.mjs';
 
+// UX-PR220-01: the classic note entry is optional and collapsed by default; open it (idempotent) before using it.
+const openClassicEntry = async page => {
+  const classic = page.getByTestId('note-classic-entry');
+  if (!(await classic.evaluate(node => node.open))) await classic.locator(':scope > summary').click();
+};
+
 // Actual local API, PDF parser, browser and export transport. Only synthetic text.
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const evidence = path.join(process.env.EMERGENCY_NOTES_QA_DIR || path.join(root, '.local-review'), `notes-usability-${new Date().toISOString().replace(/[:.]/g, '-')}`);
@@ -70,6 +76,7 @@ try {
   page.on('pageerror', error => report.errors.push(error.message));
   page.on('dialog', dialog => dialog.accept());
   await page.goto(`${base}/clinical-note?tab=text`);
+  await openClassicEntry(page);
   await page.getByTestId('free-text-original').waitFor();
   const [chooser] = await Promise.all([
     page.waitForEvent('filechooser'),
@@ -145,6 +152,7 @@ for literal in ['asma sintetica', 'revision del texto pegado', 'medicacion de pr
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.getByRole('button', { name: 'Nueva nota', exact: true }).click();
   await page.getByTestId('note-tab-text').click();
+  await openClassicEntry(page);
   await page.getByTestId('free-text-original').fill('Motivo de consulta: texto original sintetico');
   await page.getByTestId('integration-extract').click();
   let item = page.getByTestId('integration-item');
@@ -162,6 +170,7 @@ for literal in ['asma sintetica', 'revision del texto pegado', 'medicacion de pr
   await page.getByTestId('free-text-structure').click();
   await page.getByTestId('free-text-generate').click();
   const final = await page.getByTestId('free-text-final').inputValue();
+  await openClassicEntry(page);
   await page.getByTestId('free-text-original').fill('Motivo de consulta: nuevo original sintetico');
   await page.getByTestId('free-text-final').fill(`${final}\nCorreccion manual para conservar.`);
   assert.equal(await page.getByTestId('free-text-use-final').isDisabled(), true);

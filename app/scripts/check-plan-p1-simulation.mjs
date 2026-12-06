@@ -15,7 +15,9 @@ try {
  for(const width of [1280,375]){
   const page=await browser.newPage({viewport:{width,height:812},serviceWorkers:'block'});page.setDefaultTimeout(8000);
   await page.addInitScript(()=>localStorage.setItem('emergency.lang','es'));
-  await page.goto(server.resolvedUrls.local[0]+'clinical-note');const input=page.getByTestId('free-text-original');
+  await page.goto(server.resolvedUrls.local[0]+'clinical-note');
+  // UX-PR220-01: the classic note entry is optional and collapsed by default; open it before using its free text.
+  await page.getByTestId('note-classic-entry').locator(':scope > summary').click();const input=page.getByTestId('free-text-original');
   await input.fill(note);await input.press('Control+Enter');await input.fill(note+'\n'+correction);await input.press('Control+Enter');
   const toPlan=()=>page.getByRole('link',{name:'Elegir y revisar tratamiento completo'}).first().click();
   const toNote=()=>page.getByRole('link',{name:'Ir a la historia del episodio'}).click();
