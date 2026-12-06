@@ -314,7 +314,7 @@
   "STOP: possível identificador direto no texto. Remova-o antes de análise/exportação.": "STOP: possível identificador direto no texto. Remova-o antes de análise/exportação.",
   "Secções da nota": "Secções da nota",
   "Timeline clínica": "Timeline clínica",
-  "Timeline": "Timeline",
+  "Timeline": "Cronologia",
   "Sem eventos aceites ainda.": "Sem eventos aceites ainda.",
   "STOP: {{count}} MCDT pendente(s) de aceitar/editar/rejeitar.": "STOP: {{count}} MCDT pendente(s) de aceitar/editar/rejeitar.",
   "1. [ativo] …\n2. [por esclarecer] …": "1. [ativo] …\n2. [por esclarecer] …",
@@ -519,5 +519,10 @@
   "Se compara con una pauta estructurada desactualizada.": "Comparação com um plano estruturado desatualizado.",
   "Alerta.": "Alerta.",
   "Advertencia.": "Aviso.",
-  "Información.": "Informação."
+  "Información.": "Informação.",
+  "Alta": "Alta",
+  "Instrucciones para el paciente": "Instruções para o doente",
+  "Tratamiento al alta": "Tratamento na alta",
+  "Seguimiento": "Seguimento",
+  "Signos de alarma": "Sinais de alarme"
 }

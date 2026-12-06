@@ -519,5 +519,10 @@
   "Se compara con una pauta estructurada desactualizada.": "Se compara con una pauta estructurada desactualizada.",
   "Alerta.": "Alerta.",
   "Advertencia.": "Advertencia.",
-  "Información.": "Información."
+  "Información.": "Información.",
+  "Alta": "Alta",
+  "Instrucciones para el paciente": "Instrucciones para el paciente",
+  "Tratamiento al alta": "Tratamiento al alta",
+  "Seguimiento": "Seguimiento",
+  "Signos de alarma": "Signos de alarma"
 }

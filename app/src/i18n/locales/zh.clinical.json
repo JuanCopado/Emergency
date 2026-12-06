@@ -519,5 +519,10 @@
   "Se compara con una pauta estructurada desactualizada.": "正在与已过期的结构化治疗计划进行比较。",
   "Alerta.": "警报。",
   "Advertencia.": "警告。",
-  "Información.": "信息。"
+  "Información.": "信息。",
+  "Alta": "出院",
+  "Instrucciones para el paciente": "患者出院须知",
+  "Tratamiento al alta": "出院治疗方案",
+  "Seguimiento": "随访计划",
+  "Signos de alarma": "警示症状"
 }

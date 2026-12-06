@@ -46,7 +46,7 @@ export function MoreMenu({ placement }: { placement: 'above' | 'below' }) {
             {items.map(tool => (
               <li key={tool.to}>
                 <Link to={tool.to} aria-current={pathname === tool.to ? 'page' : undefined}
-                  className={`flex min-h-12 items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold hover:bg-surface-2 ${pathname === tool.to ? 'text-primary' : ''}`}>
+                  className={`flex min-h-12 items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold hover:bg-surface-2 ${pathname === tool.to ? 'bg-surface-2 text-primary' : ''}`}>
                   <Icon name={tool.icon} size={18} className="shrink-0 text-muted" />
                   <span className="min-w-0 hyphens-auto break-words leading-tight">{labelOf(tool, routes, t)}</span>
                 </Link>

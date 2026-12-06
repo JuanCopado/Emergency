@@ -519,5 +519,10 @@
   "Se compara con una pauta estructurada desactualizada.": "Compared with an outdated structured plan.",
   "Alerta.": "Alert.",
   "Advertencia.": "Warning.",
-  "Información.": "Information."
+  "Información.": "Information.",
+  "Alta": "Discharge",
+  "Instrucciones para el paciente": "Patient instructions",
+  "Tratamiento al alta": "Discharge treatment",
+  "Seguimiento": "Follow-up",
+  "Signos de alarma": "Warning signs"
 }

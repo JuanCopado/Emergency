@@ -149,6 +149,7 @@ const CLASSIC_ENTRY_COPY = {
   es: { title: 'Nota clásica (opcional): documentos, OCR y extracción a los apartados', intro: 'La entrada del episodio es la historia clínica de arriba. Estas herramientas rellenan los apartados de la nota clásica y no modifican esa historia.' },
   pt: { title: 'Nota clássica (opcional): documentos, OCR e extração para as secções', intro: 'A entrada do episódio é a história clínica acima. Estas ferramentas preenchem as secções da nota clássica e não alteram essa história.' },
   en: { title: 'Classical note (optional): documents, OCR and extraction into sections', intro: 'The episode entry is the clinical history above. These tools fill the classical note sections and do not change that history.' },
+  zh: { title: '经典病历（可选）：文档、OCR 与分栏提取', intro: '本次就诊的主入口是上方的临床病史。这些工具仅填充经典病历分栏，不会修改上方病史。' },
 } as const;
 
 export default function ClinicalNote(){
@@ -169,7 +170,7 @@ function ClinicalNoteEditor(){
  const [advancedTextOpen,setAdvancedTextOpen]=useState(false);
  // UX-PR220-01: classical note tools start collapsed unless this episode already uses them.
  const [classicEntryOpen,setClassicEntryOpen]=useState(()=>draftSession.draft.integration.docs.length>0||draftSession.draft.integration.manual.length>0);
- const classicEntryCopy=CLASSIC_ENTRY_COPY[(i18n.resolvedLanguage??'es').startsWith('pt')?'pt':(i18n.resolvedLanguage??'es').startsWith('en')?'en':'es'];
+ const classicEntryCopy=CLASSIC_ENTRY_COPY[(i18n.resolvedLanguage??'es').startsWith('pt')?'pt':(i18n.resolvedLanguage??'es').startsWith('en')?'en':(i18n.resolvedLanguage??'es').startsWith('zh')?'zh':'es'];
  const workspaceRoot=useRef<HTMLDivElement>(null);
  const finalReviewRequested=useRef(false);
  const finalPlanReviewRequested=useRef(false);
