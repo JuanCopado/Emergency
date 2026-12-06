@@ -16,7 +16,7 @@ describe('HC → plan · same synthetic source, independent human review, closed
    const hc=buildClinicalHistory(docs);
    const hcWeight=hc.reconciliation.weight;
    expect(hcWeight.candidate).toBe('80');
-   const reviewed=buildClinicalHistory(docs,[{field:'weight',value:'80',episodeId:'synthetic-A',sourceRevision:3,fingerprint:hcWeight.fingerprint}]);
+   const reviewed=buildClinicalHistory(docs,[{field:'weight',value:'80',fingerprint:hcWeight.fingerprint}]);
    expect(planInputGate(toPlanInput(reviewed)).calculationsAllowed).toBe(false);
    const pending=episodePlanFacts({...raw,integration:docs});
    expect(amount(pending)).not.toMatch(/\d+ mg/);
