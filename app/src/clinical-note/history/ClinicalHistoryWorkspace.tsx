@@ -218,21 +218,7 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <div>
           <h3 className="font-semibold">{copy.structured} · {history.version}</h3>
-          {!state.docs.length ? <p className="text-sm text-muted">{copy.empty}</p> : (
-            <ol className="mt-2 space-y-3" data-testid="hc-structured">
-              {HC_SECTIONS.map((id, index) => (
-                <li key={id} data-testid={`hc-section-${id}`}>
-                  <h4 className="text-sm font-semibold">{index + 1}. {labels.sections[id]}</h4>
-                  {id === 'identification' && [...history.demographics.age.map(entry => `${labels.age}: ${entry.value} ${labels.years}`), ...history.demographics.sex.map(entry => `${labels.sex}: ${labels.sexValue[entry.value as 'M' | 'F']}`)].map(text => <p key={text} className="text-sm">{text}</p>)}
-                  {id === 'tests' && <pre className="whitespace-pre-wrap text-xs">{generated.split(/\n(?=\d+\. )/).find(part => part.startsWith(`7. `))?.split('\n').slice(1).join('\n')}</pre>}
-                  <ul className="ml-4 list-disc">{sectionEntries(id).map(entryView)}</ul>
-                  {id === 'chief' && !history.sections.chief.length && (history.chiefFromHpi ?? []).map(entry => <p key={`same-${entry.key}`} className="text-sm" data-testid="hc-chief-from-hpi">{entry.text} <span className="text-xs text-muted">({labels.sameAsHpi})</span></p>)}
-                  {id === 'hpi' && !history.sections.hpi.length && (history.hpiFromChief ?? []).map(entry => <p key={`same-${entry.key}`} className="text-sm" data-testid="hc-hpi-from-chief">{entry.text} <span className="text-xs text-muted">({labels.sameAsChief})</span></p>)}
-                  {history.sectionStatus[id] !== 'documented' && <p className="text-xs text-muted">{history.sectionStatus[id] === 'not_classified' ? labels.notClassified : labels.notDocumented}</p>}
-                </li>
-              ))}
-            </ol>
-          )}
+          {/* UX-PR220-01/02: critical data first, above the ten sections, so they are visible without scrolling. */}
           {reconFields.length > 0 && (
             <div id="hc-recon" className={`mt-3 rounded border p-2 ${reconOpen ? 'border-danger' : 'border-ok'}`} role={reconOpen ? 'alert' : 'status'} data-testid="hc-recon" data-open={reconOpen}>
               <h4 className="text-sm font-semibold">{reconOpen ? copy.recon : copy.reconResolved}</h4>
@@ -253,6 +239,21 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
                 ))}
               </ul>
             </div>
+          )}
+          {!state.docs.length ? <p className="text-sm text-muted">{copy.empty}</p> : (
+            <ol className="mt-2 space-y-3" data-testid="hc-structured">
+              {HC_SECTIONS.map((id, index) => (
+                <li key={id} data-testid={`hc-section-${id}`}>
+                  <h4 className="text-sm font-semibold">{index + 1}. {labels.sections[id]}</h4>
+                  {id === 'identification' && [...history.demographics.age.map(entry => `${labels.age}: ${entry.value} ${labels.years}`), ...history.demographics.sex.map(entry => `${labels.sex}: ${labels.sexValue[entry.value as 'M' | 'F']}`)].map(text => <p key={text} className="text-sm">{text}</p>)}
+                  {id === 'tests' && <pre className="whitespace-pre-wrap text-xs">{generated.split(/\n(?=\d+\. )/).find(part => part.startsWith(`7. `))?.split('\n').slice(1).join('\n')}</pre>}
+                  <ul className="ml-4 list-disc">{sectionEntries(id).map(entryView)}</ul>
+                  {id === 'chief' && !history.sections.chief.length && (history.chiefFromHpi ?? []).map(entry => <p key={`same-${entry.key}`} className="text-sm" data-testid="hc-chief-from-hpi">{entry.text} <span className="text-xs text-muted">({labels.sameAsHpi})</span></p>)}
+                  {id === 'hpi' && !history.sections.hpi.length && (history.hpiFromChief ?? []).map(entry => <p key={`same-${entry.key}`} className="text-sm" data-testid="hc-hpi-from-chief">{entry.text} <span className="text-xs text-muted">({labels.sameAsChief})</span></p>)}
+                  {history.sectionStatus[id] !== 'documented' && <p className="text-xs text-muted">{history.sectionStatus[id] === 'not_classified' ? labels.notClassified : labels.notDocumented}</p>}
+                </li>
+              ))}
+            </ol>
           )}
           {history.conflicts.length > 0 && (
             <div className="mt-3 rounded border border-warning p-2" role="alert" data-testid="hc-conflicts">

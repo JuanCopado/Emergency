@@ -688,6 +688,12 @@ const FACT_LABELS = new Set([...ANALYTES.flatMap(analyte => analyte.names), 'ta'
 const NARRATIVE = (section: Section) => !LIST_SECTIONS.includes(section);
 /** A line that follows a heading but is clearly another kind of data (vitals, a laboratory line, an ECG, a drug given). */
 function reclassify(text: string, current: Section): { section: Section; guessed: true } | null {
+  // UX-PR220-01/FLX-03: after an inline «Analítica: …» label, a line without any laboratory value that reads as a treatment
+  // given or an evolution note («Iniciado O2 en cánula nasal 3 L/min, paracetamol 1 g EV.») is not a laboratory result.
+  if ((current === 'labs' || current === 'blood_gas') && !parseLabs(fold(text), NO_CTX).length) {
+    const narrative = classifyLine(text, true);
+    if (narrative && (narrative.section === 'treatments_given' || narrative.section === 'evolution')) return { section: narrative.section, guessed: true };
+  }
   const found = classifyLine(text);
   if (!found || found.section === current) return null;
   if ((current === 'ecg' || current === 'ultrasound' || current === 'radiology') && (found.section === 'vitals' || found.section === 'labs' || found.section === 'blood_gas')) return null;

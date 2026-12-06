@@ -179,17 +179,21 @@ function labLine(row: LabRow, l: Labels): string {
   return `  ${row.name}: ${values.join(' · ')}${trend}`;
 }
 
-export type RenderOptions = { language: HcLanguage; withSources?: boolean };
+/** `sections`: read-only projection of some sections (UX-PR220-01). Same renderer as the document, so every view shows the
+ * same text; conflicts and unclassified text are always included and the document header is left to the host view. */
+export type RenderOptions = { language: HcLanguage; withSources?: boolean; sections?: readonly HcSectionId[] };
 
 /** The structured clinical history as a professional, editable plain-text document. */
 export function renderHistory(history: ClinicalHistory, options: RenderOptions): string {
   const l = LABELS[options.language];
   const src = options.withSources !== false;
-  const out: string[] = [l.title, l.draft, l.pending, l.version(history.version, history.batches.length), ''];
+  const only = options.sections ? new Set(options.sections) : null;
+  const out: string[] = only ? [] : [l.title, l.draft, l.pending, l.version(history.version, history.batches.length), ''];
   const empty = (id: HcSectionId) => (history.sectionStatus[id] === 'not_classified' ? l.notClassified : l.notDocumented);
   // In background sections and under the past-medication subheading the heading already says the data is past.
   const sub = (title: string, entries: Entry[], pastHeading = false) => (entries.length ? [`${title}:`, ...entries.map(entry => line(entry, l, src, pastHeading))] : []);
   HC_SECTIONS.forEach((id, index) => {
+    if (only && !only.has(id)) return;
     out.push(`${index + 1}. ${l.sections[id].toUpperCase()}`);
     const body: string[] = [];
     if (id === 'identification') {
@@ -247,6 +251,6 @@ export function renderHistory(history: ClinicalHistory, options: RenderOptions):
     if (questions.length) out.push(l.clarify, ...[...new Set(questions)].map(question => `- ${question}`), '');
   }
   if (history.unclassified.length) out.push(l.unclassified, ...history.unclassified.map(entry => line(entry, l, src)), '');
-  out.push(l.proposalsExcluded);
+  if (!only) out.push(l.proposalsExcluded);
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }

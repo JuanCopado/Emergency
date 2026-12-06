@@ -1,0 +1,145 @@
+/**
+ * UX-PR220-01 (P1, Antigravity retest of 02c9162a) and Gemini FLX-01/02/04/05: ONE free-text entry for the episode feeds
+ * read-only, traceable views of the same history in every tab and in plans, without copying, rewriting or confirming
+ * anything, and without opening the HC→PLAN 0.2.0-draft contract. Fictitious data only.
+ */
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeAll, describe, expect, it } from 'vitest';
+import i18n from '../i18n';
+import ClinicalNote from '../pages/ClinicalNote';
+import { ClinicalNoteDraftProvider } from '../clinical-note/draft';
+import ClinicalHistoryWorkspace from '../clinical-note/history/ClinicalHistoryWorkspace';
+import { EpisodeHistoryPlanFacts } from '../clinical-note/history/EpisodeHistoryProjection';
+import { renderAt } from './render';
+
+const BATCH_1 = [
+  'Varón de 64 años. Acude por disnea súbita de tres horas de evolución.',
+  'Paciente con HTA y DM2 en tratamiento habitual con metformina 850 mg/12 h.',
+  'Alergia a penicilina.',
+  'Peso 78 kg.',
+  'Analítica: Hb 13,8 g/dL. ECG: ritmo sinusal, sin alteraciones agudas.',
+  'ClCr 44 mL/min. FGe 58 mL/min/1,73 m2 en informe previo.',
+  'Iniciado O2 en cánula nasal 3 L/min, paracetamol 1 g EV.',
+].join('\n');
+const BATCH_2 = 'Nega alergia à dipirona.\nCorreção: peso real medido 80 kg (não 78 kg).';
+
+const addBatch = (text: string) => {
+  fireEvent.change(screen.getByTestId('hc-input'), { target: { value: text } });
+  fireEvent.click(screen.getByTestId('hc-add'));
+};
+const textOf = (testId: string) => screen.getByTestId(testId).textContent ?? '';
+
+beforeAll(async () => { await i18n.changeLanguage('es'); });
+afterEach(cleanup);
+
+describe('UX-PR220-01 · single episode entry', () => {
+  it('shows one free-text entry; the classical note tools are collapsed and subordinate', async () => {
+    await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote /> }], 'es');
+    expect(screen.getAllByTestId('hc-input')).toHaveLength(1);
+    expect(screen.getByTestId('note-classic-entry')).not.toHaveAttribute('open');
+    expect(screen.getByTestId('note-advanced-text')).not.toHaveAttribute('open');
+    expect(screen.queryByTestId('hc-projection')).toBeNull();
+  });
+
+  it('projects the same history, read-only, into details, history, exam, tests, timeline and export without rewriting the note fields', async () => {
+    await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote /> }], 'es');
+    addBatch(BATCH_1);
+    addBatch(BATCH_2);
+
+    // Critical data come before the ten sections (visible without scrolling).
+    const recon = screen.getByTestId('hc-recon');
+    expect(recon.compareDocumentPosition(screen.getByTestId('hc-section-identification')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(textOf('hc-projection-details')).toMatch(/64/);
+
+    fireEvent.click(screen.getByTestId('note-tab-history'));
+    const history = textOf('hc-projection-text');
+    expect(history).toMatch(/disnea súbita/);
+    expect(history).toMatch(/metformina 850 mg\/12 h/);
+    expect(history).toMatch(/Alergia a penicilina/);
+    // The specific denial stays a denial, never an allergy nor a global «no allergies».
+    expect(history).toMatch(/Nega alergia à dipirona/);
+    expect(screen.getByTestId('hc-projection-review')).toHaveTextContent('Pendiente de revisión médica');
+    expect(screen.getByTestId('hc-projection-recon')).toHaveTextContent('1 dato(s) crítico(s)');
+    // Nothing is copied into the classical note fields: the projection is not a second source.
+    for (const field of screen.getAllByRole('textbox')) expect((field as HTMLTextAreaElement).value).toBe('');
+
+    fireEvent.click(screen.getByTestId('note-tab-exam'));
+    expect(textOf('hc-projection-text')).toMatch(/78 kg[^\n]*sustituido/);
+    expect(textOf('hc-projection-text')).toMatch(/80 kg[^\n]*corrección pendiente/);
+
+    fireEvent.click(screen.getByTestId('note-tab-mcdt'));
+    const tests = textOf('hc-projection-text');
+    expect(tests).toMatch(/Hb/);
+    expect(tests).toMatch(/ECG/);
+    // FLX-05: ClCr and indexed eGFR remain two different analytes; one is never turned into the other.
+    expect(tests).toMatch(/44 mL\/min/);
+    expect(tests).toMatch(/58 mL\/min\/1,73/);
+
+    expect(textOf('hc-projection-timeline-text')).toMatch(/paracetamol 1 g EV/);
+
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    expect(textOf('hc-projection-export-text')).toMatch(/^1\. DATOS IDENTIFICATIVOS/);
+    expect(textOf('hc-projection-export-text')).toMatch(/10\. PLAN/i);
+  });
+
+  it('a confirmation or a new batch in the single entry is reflected everywhere; a later change invalidates the review', async () => {
+    await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote /> }], 'es');
+    addBatch(BATCH_1);
+    addBatch(BATCH_2);
+    fireEvent.click(screen.getByTestId('hc-recon-confirm-weight'));
+    fireEvent.click(screen.getByTestId('hc-reviewed'));
+    fireEvent.click(screen.getByTestId('note-tab-exam'));
+    expect(textOf('hc-projection-text')).toMatch(/80 kg[^\n]*valor vigente confirmado por el médico/);
+    expect(screen.getByTestId('hc-projection')).toHaveAttribute('data-review', 'reviewed');
+    expect(screen.queryByTestId('hc-projection-recon')).toBeNull();
+
+    fireEvent.click(screen.getByTestId('note-tab-text'));
+    addBatch('Peso medido 82 kg.');
+    fireEvent.click(screen.getByTestId('note-tab-exam'));
+    expect(screen.getByTestId('hc-projection')).toHaveAttribute('data-review', 'invalidated');
+    expect(screen.getByTestId('hc-projection-recon')).toBeInTheDocument();
+    expect(textOf('hc-projection-text')).toMatch(/82 kg/);
+  });
+});
+
+describe('UX-PR220-01 · plans read-only facts (contract 0.2.0-draft closed)', () => {
+  const Harness = () => <ClinicalNoteDraftProvider><ClinicalHistoryWorkspace /><EpisodeHistoryPlanFacts /></ClinicalNoteDraftProvider>;
+
+  it('lists the critical values with their state and keeps every calculation blocked, even after confirmation and review', () => {
+    render(<Harness />);
+    expect(screen.queryByTestId('hc-plan-facts')).toBeNull();
+    addBatch(BATCH_1);
+    addBatch(BATCH_2);
+    const weight = within(screen.getByTestId('hc-plan-critical')).getByText(/^Peso/);
+    expect(weight).toHaveTextContent('corrección pendiente de confirmar');
+    expect(weight).toHaveTextContent('sustituido: 78');
+    expect(weight.closest('li')).toHaveAttribute('data-state', 'correction_pending_review');
+    const gate = screen.getByTestId('hc-plan-gate');
+    expect(gate).toHaveAttribute('data-calculations-allowed', 'false');
+    expect(gate).toHaveTextContent('sin revisión médica vigente');
+    expect(gate).toHaveTextContent('datos críticos sin conciliar');
+    expect(textOf('hc-plan-facts-text')).toMatch(/Nega alergia à dipirona/);
+
+    fireEvent.click(screen.getByTestId('hc-recon-confirm-weight'));
+    fireEvent.click(screen.getByTestId('hc-reviewed'));
+    const confirmed = within(screen.getByTestId('hc-plan-critical')).getByText(/^Peso/);
+    expect(confirmed.closest('li')).toHaveAttribute('data-state', 'reconciled');
+    expect(confirmed).toHaveTextContent('80');
+    // Confirmation and review do not open the contract: the gate stays closed by design.
+    expect(gate).toHaveAttribute('data-calculations-allowed', 'false');
+    expect(gate).toHaveTextContent('contrato en borrador');
+    expect(gate).not.toHaveTextContent('sin revisión médica vigente');
+  });
+});
+
+describe('FLX-03 · treatment given after an inline laboratory label', () => {
+  it('moves a treatment line out of the laboratory section and keeps real laboratory lines in it', async () => {
+    const { buildClinicalHistory } = await import('../clinical-note/history/clinicalHistory');
+    const { emptyState, makeDoc, upsertDoc } = await import('../clinical-note/integration/engine');
+    const text = 'Analítica: Hb 13,8 g/dL.\nLeucocitos 12000 /µL\nIniciado O2 en cánula nasal 3 L/min, paracetamol 1 g EV.';
+    const history = buildClinicalHistory(upsertDoc(emptyState(), makeDoc({ id: 'b1', name: '1', kind: 'paste', text })));
+    expect(history.sections.evolution.map(entry => entry.text)).toEqual(['Iniciado O2 en cánula nasal 3 L/min, paracetamol 1 g EV.']);
+    expect(history.labs.map(row => row.key)).toEqual(expect.arrayContaining(['hb']));
+    expect(history.labs.length).toBeGreaterThanOrEqual(2);
+  });
+});

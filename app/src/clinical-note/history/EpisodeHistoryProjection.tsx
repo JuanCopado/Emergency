@@ -1,0 +1,132 @@
+import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { emptyHcLibreSlot, useOptionalNoteDraftField } from '../draft';
+import type { ReconField, ReconStatus } from '../factReconciliation';
+import { buildClinicalHistory, type ClinicalHistory, type HcSectionId } from './clinicalHistory';
+import { renderHistory, type HcLanguage } from './historyDocument';
+import { episodeRef, planInputGate, reviewHash, toPlanInput } from './contract';
+
+/**
+ * UX-PR220-01: the episode has ONE free-text source (the HC-LIBRE slot of the note draft). Every other view (history fields,
+ * exam, tests, assessment, timeline, export and plans) shows a read-only projection of that same source, rendered by the same
+ * renderer as the history document: nothing is copied, rewritten or confirmed here, and no value reaches a calculation
+ * (the HC→PLAN contract 0.2.0-draft stays closed: `planInputGate` always answers calculationsAllowed: false).
+ */
+export type HistoryReviewState = 'reviewed' | 'pending' | 'invalidated';
+type Copy = {
+  title: string; intro: string; open: string; review: Record<HistoryReviewState, string>; recon: (n: number) => string;
+  planTitle: string; planIntro: string; critical: string; state: Record<Exclude<ReconStatus, 'absent'>, string>; superseded: (values: string) => string;
+  gate: string; reasons: Record<string, string>; field: Record<ReconField, string>;
+};
+const COPY: Record<HcLanguage, Copy> = {
+  es: {
+    title: 'Historia del episodio · vista de solo lectura', open: 'Ir a la historia del episodio',
+    intro: 'Origen único: se muestra lo escrito en la historia clínica del episodio, sin copiarlo ni reescribirlo. Para añadir o corregir, use la historia.',
+    review: { reviewed: 'Revisada por el médico en esta versión.', pending: 'Pendiente de revisión médica.', invalidated: 'Revisión invalidada: la historia cambió después de revisarla.' },
+    recon: n => `${n} dato(s) crítico(s) por conciliar en la historia.`,
+    planTitle: 'Hechos de la historia del episodio · referencia de solo lectura',
+    planIntro: 'Referencia informativa: no rellena los campos del plan ni calcula dosis. El contrato emergency.hc-libre.plan-input 0.2.0-draft sigue cerrado.',
+    critical: 'Datos críticos', superseded: v => `sustituido: ${v}`, gate: 'Cálculo desde la historia bloqueado',
+    state: { single: 'documentado, sin confirmar', correction_pending_review: 'corrección pendiente de confirmar', conflicted: 'discordante sin conciliar', reconciled: 'vigente confirmado' },
+    reasons: {
+      contract_not_agreed: 'contrato en borrador, sin acuerdo técnico', unknown_contract: 'contrato desconocido', facts_without_provenance: 'hechos sin procedencia',
+      content_changed_after_review: 'contenido cambiado tras la revisión', no_valid_human_receipt: 'sin revisión médica vigente de esta versión',
+      critical_values_unreconciled: 'datos críticos sin conciliar', material_conflicts_open: 'discrepancias materiales abiertas',
+    },
+    field: { weight: 'Peso', age: 'Edad', bp: 'Presión arterial', glucose: 'Glucemia', crcl: 'Aclaramiento de creatinina', creatinine: 'Creatinina', onsetMinutes: 'Hora de inicio', allergy: 'Alergias', anticoagulation: 'Anticoagulación' },
+  },
+  pt: {
+    title: 'História do episódio · vista só de leitura', open: 'Ir para a história do episódio',
+    intro: 'Origem única: mostra-se o que foi escrito na história clínica do episódio, sem o copiar nem reescrever. Para acrescentar ou corrigir, use a história.',
+    review: { reviewed: 'Revista pelo médico nesta versão.', pending: 'Pendente de revisão médica.', invalidated: 'Revisão invalidada: a história mudou depois de revista.' },
+    recon: n => `${n} dado(s) crítico(s) por conciliar na história.`,
+    planTitle: 'Factos da história do episódio · referência só de leitura',
+    planIntro: 'Referência informativa: não preenche os campos do plano nem calcula doses. O contrato emergency.hc-libre.plan-input 0.2.0-draft continua fechado.',
+    critical: 'Dados críticos', superseded: v => `substituído: ${v}`, gate: 'Cálculo a partir da história bloqueado',
+    state: { single: 'documentado, não confirmado', correction_pending_review: 'correção por confirmar', conflicted: 'discordante não conciliado', reconciled: 'vigente confirmado' },
+    reasons: {
+      contract_not_agreed: 'contrato em rascunho, sem acordo técnico', unknown_contract: 'contrato desconhecido', facts_without_provenance: 'factos sem proveniência',
+      content_changed_after_review: 'conteúdo alterado após a revisão', no_valid_human_receipt: 'sem revisão médica vigente desta versão',
+      critical_values_unreconciled: 'dados críticos por conciliar', material_conflicts_open: 'discrepâncias materiais em aberto',
+    },
+    field: { weight: 'Peso', age: 'Idade', bp: 'Pressão arterial', glucose: 'Glicemia', crcl: 'Depuração de creatinina', creatinine: 'Creatinina', onsetMinutes: 'Hora de início', allergy: 'Alergias', anticoagulation: 'Anticoagulação' },
+  },
+  en: {
+    title: 'Episode history · read-only view', open: 'Go to the episode history',
+    intro: 'Single source: this shows what was written in the episode clinical history, without copying or rewriting it. To add or correct, use the history.',
+    review: { reviewed: 'Reviewed by the clinician in this version.', pending: 'Clinician review pending.', invalidated: 'Review invalidated: the history changed after it was reviewed.' },
+    recon: n => `${n} critical item(s) to reconcile in the history.`,
+    planTitle: 'Episode history facts · read-only reference',
+    planIntro: 'Information only: it does not fill the plan fields or calculate doses. The emergency.hc-libre.plan-input 0.2.0-draft contract remains closed.',
+    critical: 'Critical data', superseded: v => `replaced: ${v}`, gate: 'Calculation from the history blocked',
+    state: { single: 'documented, not confirmed', correction_pending_review: 'correction pending confirmation', conflicted: 'discordant, not reconciled', reconciled: 'current, confirmed' },
+    reasons: {
+      contract_not_agreed: 'draft contract, no technical agreement', unknown_contract: 'unknown contract', facts_without_provenance: 'facts without provenance',
+      content_changed_after_review: 'content changed after review', no_valid_human_receipt: 'no current clinician review of this version',
+      critical_values_unreconciled: 'critical data not reconciled', material_conflicts_open: 'material discrepancies open',
+    },
+    field: { weight: 'Weight', age: 'Age', bp: 'Blood pressure', glucose: 'Glucose', crcl: 'Creatinine clearance', creatinine: 'Creatinine', onsetMinutes: 'Onset time', allergy: 'Allergies', anticoagulation: 'Anticoagulation' },
+  },
+};
+const languageOf = (code: string | undefined): HcLanguage => (code?.startsWith('pt') ? 'pt' : code?.startsWith('en') ? 'en' : 'es');
+
+/** The single episode history, or null when nothing was entered. Read-only: it never writes to the draft. */
+// eslint-disable-next-line react-refresh/only-export-components
+export function useEpisodeHistory(): { history: ClinicalHistory; language: HcLanguage; uiLanguage: HcLanguage; review: HistoryReviewState; episode: string } | null {
+  const { i18n } = useTranslation();
+  const [slot] = useOptionalNoteDraftField('hcLibre', emptyHcLibreSlot);
+  const [encounter] = useOptionalNoteDraftField('encounter', () => 'episode-local');
+  const { state, receipts, review, language } = slot;
+  const history = useMemo(() => buildClinicalHistory(state, receipts), [state, receipts]);
+  if (!state.docs.length) return null;
+  const current = !review?.stale && review?.version === history.version && review.hash === reviewHash(history);
+  const uiLanguage = languageOf(i18n.resolvedLanguage);
+  return { history, language: language ?? uiLanguage, uiLanguage, review: !review ? 'pending' : current ? 'reviewed' : 'invalidated', episode: episodeRef(encounter) };
+}
+
+type Props = { sections: readonly HcSectionId[]; onOpenHistory?: () => void; testId?: string };
+
+export default function EpisodeHistoryProjection({ sections, onOpenHistory, testId = 'hc-projection' }: Props) {
+  const episode = useEpisodeHistory();
+  if (!episode) return null;
+  const { history, language, uiLanguage, review } = episode;
+  const copy = COPY[uiLanguage];
+  const open = Object.values(history.reconciliation).filter(field => field.needsReview).length;
+  return <aside className="space-y-2 rounded-xl border border-border bg-surface-2 p-3 text-sm" data-testid={testId} data-review={review} aria-label={copy.title}>
+    <h3 className="font-semibold">{copy.title}</h3>
+    <p className="text-xs text-muted">{copy.intro}</p>
+    <p role="status" className={review === 'reviewed' ? 'text-ok' : 'font-semibold text-danger'} data-testid={`${testId}-review`}>{copy.review[review]}</p>
+    {open > 0 && <p role="alert" className="font-semibold text-danger" data-testid={`${testId}-recon`}>{copy.recon(open)}</p>}
+    <pre className="whitespace-pre-wrap break-words font-sans text-sm" data-testid={`${testId}-text`}>{renderHistory(history, { language, sections })}</pre>
+    {onOpenHistory && <button type="button" className="btn-ghost min-h-11" onClick={onOpenHistory}>{copy.open}</button>}
+  </aside>;
+}
+
+/** Plans: read-only summary of the history facts with their state. It never fills a plan field nor unlocks a dose. */
+export function EpisodeHistoryPlanFacts() {
+  const episode = useEpisodeHistory();
+  if (!episode) return null;
+  const { history, language, uiLanguage, review, episode: ref } = episode;
+  const copy = COPY[uiLanguage];
+  // Only a review bound to this exact episode, version and hash is offered as receipt; the gate stays closed anyway.
+  const input = toPlanInput(history, review === 'reviewed' ? { episode: ref, version: history.version, hash: reviewHash(history) } : null, ref);
+  const gate = planInputGate(input);
+  // Distinct replaced values (as the history panel shows them), not the number of fragments that mention them.
+  const replacedValues = (key: ReconField) => { const entry = history.reconciliation[key]; return entry ? [...new Set(entry.superseded.map(observation => observation.value))].filter(value => !entry.options.includes(value)) : []; };
+  return <section className="space-y-2 rounded-xl border border-border p-3 text-sm" data-testid="hc-plan-facts" aria-label={copy.planTitle}>
+    <h2 className="font-semibold">{copy.planTitle}</h2>
+    <p>{copy.planIntro}</p>
+    <p role="status" className={review === 'reviewed' ? 'text-ok' : 'font-semibold text-danger'}>{copy.review[review]}</p>
+    {!!input.critical.length && <div><h3 className="font-semibold">{copy.critical}</h3><ul className="list-disc ps-5" data-testid="hc-plan-critical">
+      {input.critical.map(field => <li key={field.field} data-state={field.state}>
+        {copy.field[field.field]}: {field.value ?? field.candidate ?? field.options.join(' / ')} · {copy.state[field.state as Exclude<ReconStatus, 'absent'>] ?? field.state}
+        {replacedValues(field.field).length ? ` · ${copy.superseded(replacedValues(field.field).join(', '))}` : ''}
+      </li>)}
+    </ul></div>}
+    <pre className="whitespace-pre-wrap break-words font-sans" data-testid="hc-plan-facts-text">{renderHistory(history, { language, sections: ['identification', 'allergies_meds', 'tests'] })}</pre>
+    <div role="note" className="rounded border border-danger p-2" data-testid="hc-plan-gate" data-calculations-allowed={String(gate.calculationsAllowed)}>
+      <p className="font-semibold text-danger">{copy.gate}</p>
+      <ul className="list-disc ps-5">{gate.reasons.map(reason => <li key={reason}>{copy.reasons[reason.split(':')[0] ?? reason] ?? reason}</li>)}</ul>
+    </div>
+  </section>;
+}

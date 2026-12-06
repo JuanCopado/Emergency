@@ -30,6 +30,8 @@ import { appendProposalCollections, createPlanTransfer, FINAL_EVOLUTION_SOURCE, 
 import IntegrationPanel from '../clinical-note/IntegrationPanel';
 import { useIntegrationCopy } from '../clinical-note/integrationCopy';
 import ClinicalHistoryWorkspace from '../clinical-note/history/ClinicalHistoryWorkspace';
+import EpisodeHistoryProjection from '../clinical-note/history/EpisodeHistoryProjection';
+import { HC_SECTIONS } from '../clinical-note/history/clinicalHistory';
 import { TEXT_WORKSPACE_COPY, useTextWorkspaceCopy } from '../clinical-note/textWorkspaceCopy';
 import { NOTE_FIELDS, planApplication, planFinalUndo, snapshotWorkspaceFields, type FinalNoteField, type FinalNoteValues, type NoteField, type WorkspaceSection } from '../clinical-note/textStructuring';
 import { useTherapyCopy } from '../clinical-note/therapyCopy';
@@ -142,6 +144,12 @@ const noteLanguages: Record<LangCode, ClinicalNotePayload['language']> = {
   pt: 'pt-PT', es: 'es-ES', en: 'en', zh: 'zh',
 };
 type PreviewRequest = { revision: number; snapshot: string };
+// UX-PR220-01: wording of the collapsed classical note tools under the single episode history entry.
+const CLASSIC_ENTRY_COPY = {
+  es: { title: 'Nota clásica (opcional): documentos, OCR y extracción a los apartados', intro: 'La entrada del episodio es la historia clínica de arriba. Estas herramientas rellenan los apartados de la nota clásica y no modifican esa historia.' },
+  pt: { title: 'Nota clássica (opcional): documentos, OCR e extração para as secções', intro: 'A entrada do episódio é a história clínica acima. Estas ferramentas preenchem as secções da nota clássica e não alteram essa história.' },
+  en: { title: 'Classical note (optional): documents, OCR and extraction into sections', intro: 'The episode entry is the clinical history above. These tools fill the classical note sections and do not change that history.' },
+} as const;
 
 export default function ClinicalNote(){
   return <ClinicalNoteDraftScope><ClinicalNoteEditor /></ClinicalNoteDraftScope>;
@@ -159,6 +167,9 @@ function ClinicalNoteEditor(){
  const noteLanguage = outputLanguage!=='ui' ? outputLanguage : (noteLanguages[i18n.resolvedLanguage as LangCode] ?? 'en');
  const [tab,setTab]=useNoteDraftField('tab');
  const [advancedTextOpen,setAdvancedTextOpen]=useState(false);
+ // UX-PR220-01: classical note tools start collapsed unless this episode already uses them.
+ const [classicEntryOpen,setClassicEntryOpen]=useState(()=>draftSession.draft.integration.docs.length>0||draftSession.draft.integration.manual.length>0);
+ const classicEntryCopy=CLASSIC_ENTRY_COPY[(i18n.resolvedLanguage??'es').startsWith('pt')?'pt':(i18n.resolvedLanguage??'es').startsWith('en')?'en':'es'];
  const workspaceRoot=useRef<HTMLDivElement>(null);
  const finalReviewRequested=useRef(false);
  const finalPlanReviewRequested=useRef(false);
@@ -958,19 +969,27 @@ function ClinicalNoteEditor(){
    {tab==='text'&&<div className="space-y-4">
     {import.meta.env.DEV&&<EpisodePlanInNote/>}
     <ClinicalHistoryWorkspace onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/>
-    <IntegrationPanel quickEntry current={noteFields} structuredPlanActive={Boolean(therapeuticPlan)} onApply={applyWorkspace} onDraftChange={touchDischarge} onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/>
+    {/* UX-PR220-01: the episode history above is the single free-text entry. The classical note tools (documents, OCR and
+        extraction into the note fields) stay available but collapsed and subordinate, so no second free-text box competes with it. */}
+    <details className={card} data-testid="note-classic-entry" open={classicEntryOpen} onToggle={event=>setClassicEntryOpen(event.currentTarget.open)}>
+      <summary className="min-h-11 cursor-pointer py-3 font-semibold">{classicEntryCopy.title}</summary>
+      <p className="mb-3 text-sm text-muted">{classicEntryCopy.intro}</p>
+      <IntegrationPanel quickEntry current={noteFields} structuredPlanActive={Boolean(therapeuticPlan)} onApply={applyWorkspace} onDraftChange={touchDischarge} onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/>
+    </details>
     <details className={card} data-testid="note-advanced-text" open={advancedTextOpen} onToggle={event=>setAdvancedTextOpen(event.currentTarget.open)}>
       <summary className="min-h-11 cursor-pointer py-3 font-semibold">{integrationCopy.quickEntry.advanced}</summary>
       <FreeTextWorkspace sharedSource current={noteFields} finalCurrent={finalCurrent} onApply={applyWorkspace} onApplyProposal={applyProposalWorkspace} onApplyFinal={applyFinalWorkspace} onUndoWorkspace={undoWorkspace} structuredPlanActive={Boolean(therapeuticPlan)} structuredPlanTransferState={structuredPlanTransferState} onReviewStructuredPlan={reviewStructuredPlan} onGoExport={()=>setTab('export')} hasIdentifier={hasLocalIdentifierLabel}/>
     </details>
    </div>}
    {tab==='history'&&<section className={card}><h2 className="text-lg font-bold">{ui("História clínica")}</h2><div className="mt-4 grid gap-4">
+    <EpisodeHistoryProjection sections={['identification','chief','hpi','background','allergies_meds']} onOpenHistory={()=>setTab('text')}/>
     <label><span className="label">{ui("Motivo de consulta")}</span><textarea className="input min-h-20" value={chief} onChange={e=>{setChief(e.target.value);touch()}}/></label>
     <label><span className="label">{ui("História da doença atual")}</span><textarea className="input min-h-32" value={hpi} onChange={e=>{setHpi(e.target.value);touch()}}/></label>
     <div className="grid gap-4 md:grid-cols-3"><label><span className="label">{ui("Antecedentes · um por linha")}</span><textarea className="input min-h-24" value={pmh} onChange={e=>{setPmh(e.target.value);touch()}}/></label><label><span className="label">{ui("Medicação habitual · um por linha")}</span><textarea className="input min-h-24" value={meds} onChange={e=>{setMeds(e.target.value);touch()}}/></label><label><span className="label">{ui("Alergias · uma por linha")}</span><textarea className="input min-h-24" value={allergies} onChange={e=>{setAllergies(e.target.value);touch()}} placeholder={ui("Fármaco + reação; ou desconhecido")}/></label></div>
    </div></section>}
 
    {tab==='exam'&&<section className="space-y-4">
+    <EpisodeHistoryProjection sections={['exam']} onOpenHistory={()=>setTab('text')}/>
     <div className={card}><h2 className="text-lg font-bold">{ui("Constantes seriadas")}</h2><div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {([['time',ui("Hora")],['bp',ui("TA")],['hr',ui("FC")],['rr',ui("FR")],['spo2','SpO₂'],['oxygen',ui("O₂ / dispositivo")],['temp',ui("T °C")],['gcs','GCS']] as const).map(([key,label])=><label key={key}><span className="label">{label}</span><input className="input" value={vitalDraft[key]} onChange={e=>setVitalDraft(v=>({...v,[key]:e.target.value}))}/></label>)}
     </div><button className="btn-primary mt-3" onClick={addVital}>{ui("Adicionar constantes")}</button>
@@ -980,6 +999,7 @@ function ClinicalNoteEditor(){
    </section>}
 
    {tab==='mcdt'&&<section className="space-y-4">
+    <EpisodeHistoryProjection sections={['tests']} onOpenHistory={()=>setTab('text')}/>
 
     <FastCalculationsPanel calculations={fastCalcs} onRemove={item=>{forgetCalculation(item.source,item.id);setFastCalcs(recallCalculations());}}/>
     <TestsCalculationPanel reports={reports} selected={testsSelected} onSelect={report=>void prepareTests(report)} calculator={testsCalculator}
@@ -1024,7 +1044,7 @@ function ClinicalNoteEditor(){
     })}
    </section>}
 
-   {tab==='problems'&&<section className={card}><h2 className="text-lg font-bold">{ui("Problemas")}</h2><p className="mt-1 text-sm text-muted">{ui("Lista numerada editável: ativo · a melhorar · resolvido · por esclarecer.")}</p><textarea className="input mt-4 min-h-56" aria-label={ui("Problemas")} value={problems} onChange={e=>{setProblems(e.target.value);touch()}} placeholder={ui("1. [ativo] …\n2. [por esclarecer] …")}/>{assessment?.active_problems.length? <div className="mt-4 rounded-xl border border-border p-3"><p className="text-xs font-bold uppercase text-muted">{ui("Problemas sugeridos pelo motor · requer revisão")}</p><ul className="mt-2 space-y-1 text-sm">{assessment.active_problems.map((x,i)=><li key={i}>• {x}</li>)}</ul></div>:null}</section>}
+   {tab==='problems'&&<section className={card}><h2 className="text-lg font-bold">{ui("Problemas")}</h2><p className="mt-1 text-sm text-muted">{ui("Lista numerada editável: ativo · a melhorar · resolvido · por esclarecer.")}</p><div className="mt-3"><EpisodeHistoryProjection sections={['assessment','plan']} onOpenHistory={()=>setTab('text')}/></div><textarea className="input mt-4 min-h-56" aria-label={ui("Problemas")} value={problems} onChange={e=>{setProblems(e.target.value);touch()}} placeholder={ui("1. [ativo] …\n2. [por esclarecer] …")}/>{assessment?.active_problems.length? <div className="mt-4 rounded-xl border border-border p-3"><p className="text-xs font-bold uppercase text-muted">{ui("Problemas sugeridos pelo motor · requer revisão")}</p><ul className="mt-2 space-y-1 text-sm">{assessment.active_problems.map((x,i)=><li key={i}>• {x}</li>)}</ul></div>:null}</section>}
 
    {tab==='diagnostic'&&<section className="space-y-4">
     <div className={card}><div className="flex flex-wrap items-center gap-3"><div><h2 className="text-lg font-bold">{ui("Apoio diagnóstico")}</h2><p className="text-sm text-muted">{ui("Executado apenas sobre dados aceites e após preflight de privacidade.")}</p></div><button className="btn-primary ms-auto" disabled={busy||privacyStop||numericStop} onClick={()=>void runDiagnostic()}>{busy?ui("A processar…"):ui("Atualizar apoio diagnóstico")}</button></div>{diagnosticStale&&assessment&&<p className="mt-3 text-sm font-semibold text-warn">{ui("Os dados mudaram desde a última análise; resultado marcado como desatualizado.")}</p>}</div>
@@ -1104,6 +1124,7 @@ function ClinicalNoteEditor(){
     <button className="btn-primary ms-2 mt-4" onClick={()=>setTab('export')}>{ui('Revisar y exportar')}</button>
    </section>}
    {tab==='export'&&<section className={card}><h2 className="text-lg font-bold">{ui("Revisão e exportação")}</h2>
+    <div className="mt-3"><EpisodeHistoryProjection sections={HC_SECTIONS} testId="hc-projection-export" onOpenHistory={()=>setTab('text')}/></div>
     <FinalTextExportNotice current={{chief,hpi,pmh,meds,allergies,exam,problems,plan}} finalCurrent={finalCurrent} structuredPlanActive={Boolean(therapeuticPlan)} structuredPlanTransferState={structuredPlanTransferState} onReviewStructuredPlan={reviewStructuredPlan} onReview={reviewFinalText}/>
     <div className="mt-4 grid gap-2 text-sm">
     <label className="flex items-center gap-2"><input type="checkbox" checked={privacyAck} onChange={e=>changePrivacy(e.target.checked)}/>{ui("Identificadores diretos removidos; texto livre, metadados e privacidade revistos.")}</label>
@@ -1164,6 +1185,7 @@ function ClinicalNoteEditor(){
       <p className="mt-2 text-sm text-muted">{t('noteDraft.memoryOnly')}</p>
       <p className="mt-1 text-sm text-muted">{ui("Contenido clínico y exportaciones canónicas en el idioma de la fuente; traducción clínica integral pendiente.")}</p>
       {tab==='text'&&encounterFields}
+      <div className="mt-3"><EpisodeHistoryProjection sections={['identification']} testId="hc-projection-details"/></div>
     </details>
     {tab!=='text'&&encounterFields}
    </section>
@@ -1183,6 +1205,7 @@ function ClinicalNoteEditor(){
        <div className="mt-4 space-y-3 border-s border-border ps-4">
          {timelineItems.length?timelineItems.map((x,i)=><div key={i} className="relative text-sm"><span className="absolute -start-[21px] top-1.5 h-2 w-2 rounded-full bg-primary"/>{x.time_label&&<p className="text-xs font-semibold text-muted">{x.time_label}</p>}<p className="whitespace-pre-wrap break-words">{x.event}</p>{x.source&&<p className="mt-1 text-[11px] text-muted [overflow-wrap:anywhere]">{ui("Proveniência:")} {timelineSourceLabel(x.source)}</p>}</div>):<p className="text-sm text-muted">{ui("Sem eventos aceites ainda.")}</p>}
        </div>
+       <div className="mt-4"><EpisodeHistoryProjection sections={['evolution']} testId="hc-projection-timeline" onOpenHistory={()=>setTab('text')}/></div>
      </aside>
    </div>
  </div>

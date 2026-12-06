@@ -1,3 +1,4 @@
+import {EpisodeHistoryPlanFacts} from '../clinical-note/history/EpisodeHistoryProjection';
 import {Link} from 'react-router-dom';
 import { useMemo, useState } from 'react';
 import {ClinicalNoteDraftScope,useClinicalNoteDraft,useNoteDraftField} from '../clinical-note/draft';
@@ -53,6 +54,7 @@ function AdultTreatmentPlanEpisode(){
   if(draft.hcLibre.state.docs.length || draft.hcLibre.draft.trim() || draft.hcLibre.withdrawn.length)
     return <>{caseBar}<section className="card p-4" role="status"><h1>Historia libre pendiente de integración</h1>
       <p>El contrato de transferencia está en borrador. Este episodio conserva la historia y no permite calcular un plan desde ella.</p>
+      <EpisodeHistoryPlanFacts/>
       <Link to="/clinical-note">Volver a la historia del episodio</Link></section></>;
   if(frequentCatalog.some(item=>item.key===condition))return <>{caseBar}<CompleteFrequentPlan key={condition+episodeVersion} episode={episode} condition={condition} catalog={catalog} caseText={caseText} onCaseChange={setCaseText} onConditionChange={setCondition}/></>;
   if(source && ['sepsis-shock','edema-agudo-pulmon'].includes(source.key)) return <>{caseBar}<CompleteAcutePlan key={source.key+episodeVersion} episode={episode}

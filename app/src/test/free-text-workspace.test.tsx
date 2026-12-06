@@ -44,6 +44,10 @@ it('separates original, proposal and final document and never edits the original
 
 it('opens the document selector from the start of the text tab and applies the selected report once', async () => {
   const user = await open();
+  // UX-PR220-01: the classic note entry is subordinate to the episode history and collapsed by default.
+  const classic = screen.getByTestId('note-classic-entry') as HTMLDetailsElement;
+  expect(classic.open).toBe(false);
+  await user.click(within(classic).getByText(/Nota clásica \(opcional\)/));
   const fileInput = screen.getByTestId('integration-files') as HTMLInputElement;
   expect(fileInput).toBeVisible();
   expect(fileInput).toHaveAccessibleName('Añadir PDF o ficheros de texto');
