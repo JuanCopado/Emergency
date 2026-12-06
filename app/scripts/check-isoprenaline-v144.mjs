@@ -14,7 +14,9 @@ await withClinicalApp(async ({ page, base, browser }) => {
   page.on('pageerror', error => report.errors.push(error.message));
   await page.goto(`${base}/clinical-note?tab=plan`);
   await page.getByLabel(copy.flowQuery).fill('perfusión de isoprenalina bloqueo AV completo');
-  await page.getByLabel('Edad', { exact: true }).first().fill('70');
+  await page.getByTestId('note-tab-history').click();
+  await page.getByLabel('Edad', { exact: true }).fill('70');
+  await page.getByTestId('note-tab-plan').click();
   await page.getByLabel('He retirado identificadores', { exact: false }).check();
   await page.getByLabel('He revisado las alergias de este caso', { exact: true }).check();
   await page.getByRole('radio', { name: 'Establecido por el médico', exact: true }).check();
