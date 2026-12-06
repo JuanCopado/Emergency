@@ -3,6 +3,7 @@ import {integrate, makeDoc, upsertDoc, type IntegratedNote, type IntegrationStat
 import type {ClinicalNotePayload} from '../clinical-note/types';
 import {reviewNoteMedication} from '../clinical-note/medicationReview';
 import {resolveFast} from '../lib/fastResolver';
+import {reconcile, type ReconField, type ReconFieldState, type ReconReceipt, type ReconSource} from '../clinical-note/factReconciliation';
 
 type Field = 'age'|'weight'|'sbp'|'dbp'|'spo2'|'glucose'|'glucoseUnit'|'crcl'|'onsetMinutes'|'nihss'|'careSetting'|'allergy';
 type Provenance = {value:string; literal:string; document:string; date:string|null; time:string|null};
@@ -14,6 +15,10 @@ export type EpisodePlanFacts = {
   blocking:boolean;
   allergies:string;
   meds:string;
+  /** HC-PLAN-01: written corrections and incompatible values per critical field (never resolved automatically). */
+  reconciliation:Partial<Record<ReconField,ReconFieldState>>;
+  /** Fields whose value is withheld until a clinician confirms it (receipt bound to the exact fingerprint). */
+  needsReview:ReconField[];
 };
 
 const names:Record<Field,string>={
@@ -31,7 +36,13 @@ type ContextSource = {
   allergies:string;
   meds:string;
   vitalSets?:ClinicalNotePayload['exam']['vitals'];
+  /** Clinician confirmations of a corrected value; invalid as soon as the underlying facts change. */
+  reconciliationReceipts?:ReconReceipt[];
 };
+
+// Plan fields that depend on each reconciled critical field.
+const RECON_TO_FIELDS:Partial<Record<ReconField,Field[]>>={weight:['weight'],age:['age'],bp:['sbp','dbp'],glucose:['glucose','glucoseUnit'],crcl:['crcl'],onsetMinutes:['onsetMinutes'],allergy:['allergy']};
+const none=/^(?:sin alergias(?: medicamentosas)?(?: conocidas)?|niega alergias(?: medicamentosas)?|sem alergias(?: medicamentosas)?(?: conhecidas)?|nega alergias(?: medicamentosas)?)[.!]?$/iu;
 
 const recent = /\b(?:previa|previo|anterior|habitual|basal|ontem|ayer|estimad[oa]|peso seco|ideal|ajustad[oa]|objetivo)\b/iu;
 const uncertain = /\b(?:posible|poss[ií]vel|desconocid[oa]|incertidumbre|pendiente|no consta|sin confirmar|n[aã]o confirmad[oa])\b/iu;
@@ -79,7 +90,9 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     if(vital.spo2!==null&&Number.isFinite(vital.spo2))add('spo2',String(vital.spo2),{...provenance,literal:vital.spo2+' %'});
   }
   const allergyConflict=note.flags.some(flag=>flag.code==='allergy_contradiction');
-  const structuredAllergy=current.flatMap(item=>item.allergy?[item.text]:[]);
+  // HC-PT-01: a specific denial («Nega alergia à dipirona») is not an allergy and is never passed as one; a general
+  // denial keeps its literal so that the explicit «none» rule below still applies.
+  const structuredAllergy=current.flatMap(item=>item.allergy&&(!(item.negated||item.allergy.polarity==='none')||none.test(item.text.trim()))?[item.text]:[]);
   const allergies=[...new Set([source.allergies,...structuredAllergy].filter(Boolean))].join('\n');
   const meds=[...new Set([source.meds,...current.filter(item=>item.med&&item.med.status==='habitual').map(item=>item.text)].filter(Boolean))].join('\n');
 
@@ -120,7 +133,6 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
       if(/\b(?:atenci[oó]n primaria|cuidados (?:de sa[uú]de )?prim[aá]rios)\b/iu.test(item.text))add('careSetting','primary',provenance);
     }
   }
-  const none=/^(?:sin alergias(?: medicamentosas)?(?: conocidas)?|niega alergias(?: medicamentosas)?|sem alergias(?: medicamentosas)?(?: conhecidas)?|nega alergias(?: medicamentosas)?)[.!]?$/iu;
   if(!allergyConflict&&allergies&&allergies.split('\n').every(text=>none.test(text.trim()))){
     add('allergy','none',{...episodeField,literal:allergies});
   }
@@ -130,13 +142,37 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     if(unique.size>1)conflicts.push(key);
     else if(!blocking)values[key]=facts[key]?.[0]?.value;
   }
+  // HC-PLAN-01: reconcile written corrections across the form value and every current text item, in order. A corrected
+  // or incompatible critical value is withheld (no calculation) until a clinician confirms it; only the confirmed value
+  // is then used, and any later change invalidates the confirmation. The superseded value is never used.
+  const reconSources:ReconSource[]=[];
+  if(/^\d+(?:[.,]\d+)?$/u.test(source.therapyWeight))reconSources.push({id:'form-weight',text:source.therapyWeight,docId:'episode',order:0,field:'weight'});
+  note.items.filter(item=>item.scope==='current'&&!item.resolved&&!item.superseded).forEach((item,index)=>reconSources.push({id:item.key,text:item.raw||item.text,docId:item.docId,order:index+1}));
+  const reconciliation:EpisodePlanFacts['reconciliation']={};
+  const needsReview:ReconField[]=[];
+  for(const state of Object.values(reconcile(reconSources,source.reconciliationReceipts??[]))){
+    if(state.status==='absent'||state.status==='single')continue;
+    reconciliation[state.field]=state;
+    const targets=RECON_TO_FIELDS[state.field]??[];
+    if(state.needsReview){
+      needsReview.push(state.field);
+      for(const key of targets){delete values[key];if(!conflicts.includes(key))conflicts.push(key);}
+      continue;
+    }
+    if(state.status==='reconciled'&&state.value){
+      for(const key of targets){const at=conflicts.indexOf(key);if(at>=0)conflicts.splice(at,1);}
+      if(state.field==='bp'){const [sbp,dbp]=state.value.split('/');if(!blocking&&sbp&&dbp){values.sbp=sbp;values.dbp=dbp;}}
+      else if(state.field==='glucose'){const glucose=/^(\d+(?:\.\d+)?)\s*(mg\/dl|mmol\/l)$/u.exec(state.value);if(!blocking&&glucose?.[1]&&glucose[2]){values.glucose=glucose[1];values.glucoseUnit=glucose[2]==='mg/dl'?'mgdl':'mmol';}}
+      else if(state.field!=='allergy'&&targets[0]&&!blocking&&/^\d+(?:\.\d+)?$/u.test(state.value))values[targets[0]]=state.value;
+    }
+  }
   if(conflicts.includes('glucoseUnit')||conflicts.includes('glucose')){
     delete values.glucose;
     delete values.glucoseUnit;
   }
   const usableText=source.workspaceText===source.integration.excludedPaste||source.integration.docs.some(doc=>doc.id==='paste'&&doc.scope==='prior')?'':source.workspaceText;
   return {caseText:usableText||current.map(item=>item.text).join('\n'),values,facts,conflicts,
-    blocking:blocking||allergyConflict,allergies,meds};
+    blocking:blocking||allergyConflict||needsReview.some(field=>field==='allergy'||field==='anticoagulation'),allergies,meds,reconciliation,needsReview};
 }
 
 export function isEpisodeField(facts:EpisodePlanFacts,key:string){
