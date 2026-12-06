@@ -760,18 +760,26 @@ def _pdf_block(paragraphs, frame_height, continuation_style, language_key="es"):
             self.wrap(aW, aH)
             if self.height <= frame_height:
                 return []  # fits on a fresh page: move whole
-            used, cut = 0, 0
-            for item, (_, h) in zip(self.items, self._sizes, strict=True):
-                if used + h > aH:
-                    break
-                used += h + item.getSpaceAfter()
-                cut += 1
-            if cut < 2:
-                return []
-            rest = self.items[cut:]
+            used, head, tail = 0, [], []
+            for index, (item, (_, h)) in enumerate(zip(self.items, self._sizes, strict=True)):
+                step = h + item.getSpaceAfter()
+                if used + step <= aH:
+                    head.append(item)
+                    used += step
+                    continue
+                # A line longer than the remaining space (or than a page) is split by ReportLab itself.
+                pieces = item.split(aW, aH - used - item.getSpaceAfter())
+                if len(pieces) > 1:
+                    head.append(pieces[0])
+                    tail = list(pieces[1:]) + self.items[index + 1:]
+                else:
+                    tail = self.items[index:]
+                break
+            if not head:
+                return []  # nothing fits in this frame: continue on the next page
             if self.repeat_header is not None:
-                rest = [Paragraph(self.repeat_header, continuation_style)] + rest
-            return [Block(self.items[:cut], None), Block(rest, self.repeat_header)]
+                tail = [Paragraph(self.repeat_header, continuation_style)] + tail
+            return [Block(head, None), Block(tail, self.repeat_header)]
 
         def draw(self):
             y = self.height

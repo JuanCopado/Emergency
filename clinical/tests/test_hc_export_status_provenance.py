@@ -283,3 +283,24 @@ class ExportA01LayoutTests(unittest.TestCase):
             self.assertIn('<w:keepNext/>', paragraphs[start + offset])
         self.assertNotIn('<w:keepNext/>', paragraphs[start + len(A01_BLOCK) - 1])
         self.assertNotIn('\n', ''.join(texts))
+
+    def test_pdf_blocks_never_raise_layout_errors(self):
+        # CI 06/12 (acute-medication export, 500): a block whose first part only fits without its spacing, or with one
+        # line longer than a page, must still lay out, with all of its text.
+        from clinical_note_exporter import export_sections_pdf
+        import tempfile
+        giant = 'Fuente: ' + ' '.join(f'palabra{i}' for i in range(2500))
+        cases = {
+            'giant-line': [('Informe', ['Discrepancia de sodio entre fuentes:\n' + giant])],
+            'bottom-fit': [('Informe', ['\n\n'.join(f'Línea {i}.' for i in range(n)) + '\n\n' + '\n'.join(A01_BLOCK)]) for n in range(1)]
+            + [('Informe', ['\n'.join(f'Fila {i} de una tabla larga' for i in range(150))])],
+        }
+        for n in range(20, 34):
+            cases[f'filler-{n}'] = [('Informe', ['\n\n'.join(f'Línea {i}.' for i in range(n)) + '\n\n' + '\n'.join(A01_BLOCK)])]
+        for name, sections in cases.items():
+            with self.subTest(case=name), tempfile.TemporaryDirectory() as tmp:
+                target = Path(tmp) / 'x.pdf'
+                export_sections_pdf(sections, target)
+                text = squash(' '.join(page.extract_text() or '' for page in PdfReader(str(target)).pages))
+                if name == 'giant-line':
+                    self.assertIn('palabra2499', text)
