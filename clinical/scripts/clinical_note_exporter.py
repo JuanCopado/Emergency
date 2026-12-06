@@ -77,7 +77,7 @@ _CODE_TEXT = {
     "texto-final-revisado:tests": {"es": "Pruebas del texto final revisado", "pt": "Exames do texto final revisto", "en": "Investigations from the reviewed final text", "zh": "已审核最终文本中的检查"},
     "texto-final-revisado:evolution": {"es": "Evolución del texto final revisado", "pt": "Evolução do texto final revisto", "en": "Course from the reviewed final text", "zh": "已审核最终文本中的病程"},
     "external_record": {"es": "Registro externo aportado", "pt": "Registo externo fornecido", "en": "Supplied external record", "zh": "提供的外部记录"},
-    "official_report": {"es": "Informe oficial verificado", "pt": "Informe oficial verificado", "en": "Verified official report", "zh": "已核实的正式报告"},
+    "official_report": {"es": "Declarado informe oficial (no verificado)", "pt": "Declarado informe oficial (não verificado)", "en": "Declared official report (not verified)", "zh": "声明为正式报告（未核实）"},
     "laboratory_system": {"es": "Sistema de laboratorio", "pt": "Sistema laboratorial", "en": "Laboratory system", "zh": "实验室系统"},
     "device_measurement": {"es": "Medición de dispositivo", "pt": "Medição de dispositivo", "en": "Device measurement", "zh": "设备测量"},
     "patient_or_family_report": {"es": "Referido por paciente o familia", "pt": "Referido por doente ou família", "en": "Patient or family report", "zh": "患者或家属陈述"},
@@ -137,11 +137,10 @@ def _lang_key(language):
     return language if language in {"en", "zh"} else ("es" if str(language).lower().startswith("es") else "pt")
 
 
-# HC-EXPORT-02: the label of a report text follows its recorded provenance. Only a verified official or
-# laboratory source is presented as an official report; text supplied in the note or an unverified external
-# record keeps its literal content and locator but is never called official.
+# HC-EXPORT-02: the label of a report text follows its recorded provenance. No text is presented as an official
+# report (see _report_text_label); text supplied in the note or an unverified external record keeps its literal
+# content and locator but is never called official.
 _REPORT_TEXT_LABEL = {
-    "official_report": {"es": "Informe oficial / datos extraídos", "pt": "Informe oficial / dados extraídos", "en": "Official report / extracted data", "zh": "正式报告 / 提取数据"},
     "laboratory_system": {"es": "Resultado del sistema de laboratorio", "pt": "Resultado do sistema laboratorial", "en": "Laboratory system result", "zh": "实验室系统结果"},
     "external_record": {"es": "Documento externo aportado (procedencia oficial no verificada)", "pt": "Documento externo fornecido (proveniência oficial não verificada)", "en": "Supplied external document (official origin not verified)", "zh": "提供的外部文件（官方来源未核实）"},
     "device_measurement": {"es": "Lectura del dispositivo", "pt": "Leitura do dispositivo", "en": "Device reading", "zh": "设备读数"},
@@ -158,41 +157,57 @@ _REPORT_STATUS_TEXT = {
     "done_followup_pending": {"es": "Estado: realizada, con resultado aportado; control o repetición posterior pendiente", "pt": "Estado: realizado, com resultado fornecido; controlo ou repetição posterior pendente", "en": "Status: performed, result supplied; later follow-up or repeat pending", "zh": "状态：已完成并提供结果；后续复查或重复待完成"},
     "done_report_pending": {"es": "Estado: realizada; informe o resultado pendiente", "pt": "Estado: realizado; relatório ou resultado pendente", "en": "Status: performed; report or result pending", "zh": "状态：已完成；报告或结果待出"},
     "no_longer_pending": {"es": "Estado: ya no figura como pendiente; este texto no acredita realización ni resultado", "pt": "Estado: já não consta como pendente; este texto não comprova realização nem resultado", "en": "Status: no longer listed as pending; this text does not establish that it was performed or a result", "zh": "状态：不再列为待完成；本文本不能证明已实施或有结果"},
+    "performed_followup_pending": {"es": "Estado: realizada; resultado no aportado en este texto; control o repetición posterior pendiente", "pt": "Estado: realizado; resultado não fornecido neste texto; controlo ou repetição posterior pendente", "en": "Status: performed; no result supplied in this text; later follow-up or repeat pending", "zh": "状态：已完成；本文本未提供结果；后续复查或重复待完成"},
+    "unresolved": {"es": "Estado: no determinado; el texto mezcla elementos realizados, no realizados o pendientes que no se pueden atribuir; revisar el original. No se infiere realización ni resultado", "pt": "Estado: não determinado; o texto mistura elementos realizados, não realizados ou pendentes que não é possível atribuir; rever o original. Não se infere realização nem resultado", "en": "Status: undetermined; the text mixes performed, not performed or pending items that cannot be attributed; check the original. No performed study or result is inferred", "zh": "状态：无法确定；文本混合了已完成、未完成或待完成且无法归属的项目；请核对原件。不推断已实施或结果"},
 }
 _NOT_PENDING = re.compile(r"(?<!\w)(?:ya no|no|não|nao|já não|ja nao|no longer|not)\s+(?:está\s+|esta\s+|está\s+ya\s+|é\s+|e\s+|is\s+)?(?:pendiente|pendente|pending)(?!\w)", re.IGNORECASE)
 _FOLLOWUP_PENDING = re.compile(r"(?<!\w)(?:control|controlo|seguimiento|seguimento|repetici[oó]n|repeti[cç][aã]o|repetir|repeat|reevaluaci[oó]n|follow-?up|revisi[oó]n)\s+(?:posterior\s+)?(?:pendiente|pendente|pending)|(?:pendiente|pendente|pending)\s+(?:de\s+|a\s+)?(?:control|controlo|seguimiento|seguimento|repetici[oó]n|repeti[cç][aã]o|repetir|repeat|reevaluaci[oó]n|follow-?up|revisi[oó]n)", re.IGNORECASE)
-_REPORT_PENDING = re.compile(r"(?:pendiente|pendente|pending)\s+(?:de\s+|do\s+|the\s+)?(?:informe|informar|relat[oó]rio|resultado|result|report|lectura|leitura)", re.IGNORECASE)
-_DONE_EVIDENCE = re.compile(r"(?<!\w)(?:realizad[oa]s?|realizou-se|efectuad[oa]s?|efetuad[oa]s?|hech[oa]|performed|done|informad[oa]s?|sin hallazgos|sem achados|no findings|hallazgos?\s*:|achados?\s*:|resultado\s*:|muestra|mostra|se observa|observa-se|shows)(?!\w)|\d+(?:[.,]\d+)?(?:\s*/\s*\d+(?:[.,]\d+)?)?\s*(?:mmol/l|mg/dl|g/dl|meq/l|ng/l|ng/ml|µg/l|ug/l|u/l|ui/l|%|mmhg)(?!\w)", re.IGNORECASE)
+_REPORT_WORD = r"(?:informe|informar|relat[oó]rio|resultado|result|report|lectura|leitura)"
+_REPORT_PENDING = re.compile(r"(?:pendiente|pendente|pending)\s+(?:de\s+|do\s+|the\s+)?" + _REPORT_WORD + r"|(?<!\w)" + _REPORT_WORD + r"\s+(?:a[uú]n\s+|ainda\s+|still\s+)?(?:pendiente|pendente|pending)(?!\w)", re.IGNORECASE)
+# HC-EXPORT-STATUS-NEG (Work 06/12): a negated participle («no realizada», «não foi realizada», «not performed»)
+# is never evidence of performance; it is removed before looking for performance or result.
+_NEGATED_DONE = re.compile(r"(?<!\w)(?:no|não|nao|not|sin|sem|por|never|nunca)\s+(?:(?:yet|a[uú]n|ainda|se|foi|fue|ha|han|has|have|had|been|was|were|sido|is|é)\s+){0,3}(?:realiz\w*|efectu\w*|efetu\w*|hech[oa]s?|feit[oa]s?|performed|done|informad[oa]s?|reported)(?!\w)", re.IGNORECASE)
+_PERFORMED = re.compile(r"(?<!\w)(?:realizad[oa]s?|realizou-se|efectuad[oa]s?|efetuad[oa]s?|hech[oa]s?|feit[oa]s?|performed|done)(?!\w)", re.IGNORECASE)
+_RESULT_EVIDENCE = re.compile(r"(?<!\w)(?:informad[oa]s?|sin hallazgos|sem achados|no findings|hallazgos?\s*:|achados?\s*:|resultado\s*:|result\s*:|muestra|mostra|se observa|observa-se|shows)(?!\w)|\d+(?:[.,]\d+)?(?:\s*/\s*\d+(?:[.,]\d+)?)?\s*(?:mmol/l|mg/dl|g/dl|meq/l|ng/l|ng/ml|µg/l|ug/l|u/l|ui/l|%|mmhg)(?!\w)", re.IGNORECASE)
 
 
 def _report_status(text):
-    """Status of a written test text: None when it says nothing about pending work."""
+    """Status of a written test text: None when it says nothing about pending work.
+
+    Performance and result are read only from affirmative wording; when the text cannot be attributed
+    (a negated study next to a performed one, or a pending item that is neither report nor follow-up)
+    the status stays undetermined instead of inferring a performed study or a result.
+    """
     if not text:
         return None
     if _NOT_PENDING.search(text) and not _PENDING_TEXT.search(_NOT_PENDING.sub(" ", text)):
         return "no_longer_pending"
     if not _PENDING_TEXT.search(text):
         return None
-    done = bool(_DONE_EVIDENCE.search(text))
-    if done and _FOLLOWUP_PENDING.search(text):
-        return "done_followup_pending"
-    if done and _REPORT_PENDING.search(text):
+    negated = bool(_NEGATED_DONE.search(text))
+    affirmative = _NEGATED_DONE.sub(" ", text)
+    result = bool(_RESULT_EVIDENCE.search(affirmative))
+    performed = result or bool(_PERFORMED.search(affirmative))
+    if not performed:
+        return "pending"
+    if negated:
+        return "unresolved"
+    if _FOLLOWUP_PENDING.search(affirmative):
+        return "done_followup_pending" if result else "performed_followup_pending"
+    if _REPORT_PENDING.search(affirmative):
         return "done_report_pending"
-    if done:
-        # A written result with an unspecified pending item: the result is never hidden behind «no result».
-        return "done_followup_pending"
-    return "pending"
+    return "unresolved"
 
 
-# HC-EXPORT-02 (residual risk, Antigravity 05/12): «official_report» declared by the producer is not accreditation.
-# The official label is kept only when the report carries the SHA-256 of its source document; otherwise it is shown
-# as declared official with unverified provenance. This links the text to a source; it is not a signature check.
-_ACCREDITED_SOURCE = re.compile(r"^sha256:[0-9a-f]{64}$")
+# HC-EXPORT-02 (Antigravity 05/12; Work 06/12): «official_report» declared by the producer is not accreditation, and
+# a SHA-256 string is only a format: it proves neither the original bytes nor their origin (64 zeros pass a format
+# check). No route of this app collates an official original (uploads are recorded as «external_record»), so a
+# declared official report is always exported as declared, with its provenance not accredited.
 _DECLARED_OFFICIAL_LABEL = {"es": "Informe declarado oficial (procedencia no acreditada)", "pt": "Informe declarado oficial (proveniência não acreditada)", "en": "Report declared official (provenance not accredited)", "zh": "声明为正式的报告（来源未经认证）"}
 
 
-def _report_text_label(language, provenance, source_reference=None):
-    if provenance == "official_report" and not _ACCREDITED_SOURCE.match(str(source_reference or "")):
+def _report_text_label(language, provenance):
+    if provenance == "official_report":
         return _DECLARED_OFFICIAL_LABEL[_lang_key(language)]
     return (_REPORT_TEXT_LABEL.get(provenance) or _SUPPLIED_TEXT_LABEL)[_lang_key(language)]
 
@@ -246,10 +261,11 @@ def _report_lines(reports, language, trace=None, section=None):
                 suffix = f" · {_code_txt(language, source_ref)}" if source_ref else ""
             out.append(f"   {labels['provenance']}: {_code_txt(language, provenance)}{suffix}")
         if report.get("official_report"):
-            out.append(f"   {_report_text_label(language, report.get('provenance'), source_ref)}: {report['official_report']}")
+            out.append(f"   {_report_text_label(language, report.get('provenance'))}: {report['official_report']}")
             status = _report_status(report["official_report"])
             if status == "pending" and (report.get("findings") or report.get("impression")):
-                status = "done_followup_pending"
+                # Structured findings next to a text that still reads pending: the pending item is not attributable.
+                status = "unresolved"
             if status:
                 out.append(f"   {_REPORT_STATUS_TEXT[status][_lang_key(language)]}")
         if report.get("findings"):

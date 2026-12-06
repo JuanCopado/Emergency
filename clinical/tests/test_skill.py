@@ -5975,7 +5975,7 @@ class ModularCoreTests(unittest.TestCase):
             official_report='ECG oficial: ritmo sinusal.',
             ai_interpretation='IA: sem alterações agudas adicionais.',
             privacy_checked=True,burned_in_identifiers_checked=True,
-            # HC-EXPORT-02: the official label requires the SHA-256 of the source document (fictitious synthetic source).
+            # HC-EXPORT-02: a SHA-256 string does not accredit an official origin (Work 06/12); it stays declared.
             source_reference='sha256:'+__import__('hashlib').sha256(b'ECG oficial: ritmo sinusal.').hexdigest()
         )
         review_synthetic_therapy(note)
@@ -5988,7 +5988,7 @@ class ModularCoreTests(unittest.TestCase):
             self.assertIn('Sinais vitais seriados',xml)
             self.assertIn('Radiografia (Rx)',xml)
             self.assertIn('ECG',xml)
-            self.assertIn('Informe oficial / dados extraídos: ECG oficial: ritmo sinusal.',xml)
+            self.assertIn('Informe declarado oficial (proveniência não acreditada): ECG oficial: ritmo sinusal.',xml); self.assertNotIn('Informe oficial /',xml)
             self.assertIn('Interpretação IA: IA: sem alterações agudas adicionais.',xml)
             self.assertIn('Estado de revisão e privacidade',xml); self.assertIn('NO_GO_CLINICAL_RELEASE',xml)  # HC-EXPORT-01
 

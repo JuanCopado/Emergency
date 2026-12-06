@@ -158,10 +158,17 @@ describe('HC-LIBRE · free text -> structured clinical history', () => {
     expect(payload.contract).toEqual(HC_PLAN_CONTRACT);
     expect(payload).toMatchObject({ clinical_status: 'CLINICALLY_PENDING', release: 'NO_GO_CLINICAL_RELEASE', receipt: { reviewed: false }, history_version: history.version });
     // v0.2.0-draft: the receipt is bound to the exact version AND review hash; the gate never opens while the contract is a draft.
-    expect(toPlanInput(history, { version: history.version, hash: reviewHash(history) }).receipt.reviewed).toBe(true);
-    expect(toPlanInput(history, { version: history.version, hash: 'rv-other' }).receipt.reviewed).toBe(false);
-    expect(toPlanInput(history, 'hc-older').receipt.reviewed).toBe(false);
-    expect(planInputGate(toPlanInput(history, { version: history.version, hash: reviewHash(history) })).calculationsAllowed).toBe(false);
+    const bound = { episode: 'ep-a', version: history.version, hash: reviewHash(history) };
+    expect(toPlanInput(history, bound, 'ep-a').receipt).toMatchObject({ reviewed: true, episode: 'ep-a', rejection: null });
+    expect(planInputGate(toPlanInput(history, bound, 'ep-a')).calculationsAllowed).toBe(false);
+    // Work 06/12: rejection by episode, version and hash; the legacy bare version string is never accredited.
+    expect(toPlanInput(history, bound, 'ep-b').receipt).toMatchObject({ reviewed: false, episode: null, rejection: 'episode_mismatch' });
+    expect(toPlanInput(history, { ...bound, version: 'hc-older' }, 'ep-a').receipt).toMatchObject({ reviewed: false, rejection: 'version_mismatch' });
+    expect(toPlanInput(history, { ...bound, hash: 'rv-other' }, 'ep-a').receipt).toMatchObject({ reviewed: false, rejection: 'hash_mismatch' });
+    const legacy = toPlanInput(history, history.version as never, 'ep-a');
+    expect(legacy.receipt).toMatchObject({ reviewed: false, history_version: null, review_hash: null, rejection: 'legacy_unaccredited' });
+    expect(planInputGate(legacy).reasons).toContain('receipt_rejected:legacy_unaccredited');
+    expect(toPlanInput(history, { version: history.version, hash: reviewHash(history) } as never, 'ep-a').receipt.rejection).toBe('legacy_unaccredited');
     expect(JSON.stringify(payload)).not.toMatch(/recommend|propuesta|proposal/i);
     expect(renderHistory(history, { language: 'es' })).toContain('Las propuestas de módulos de ayuda o planes se presentan aparte');
   });

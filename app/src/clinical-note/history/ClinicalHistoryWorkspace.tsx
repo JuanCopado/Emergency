@@ -6,7 +6,7 @@ import type { ReconFieldState } from '../factReconciliation';
 import { newDocId } from '../integration/ingest';
 import { buildClinicalHistory, changedSections, HC_SECTIONS, type Entry, type HcSectionId } from './clinicalHistory';
 import { hcLabels, renderHistory, type HcLanguage } from './historyDocument';
-import { reviewHash, toPlanInput } from './contract';
+import { episodeRef, reviewHash, toPlanInput } from './contract';
 
 type Props = {
   /** Sends the reviewed history to the professional report (existing DOCX/PDF export circuit). */
@@ -85,6 +85,8 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
   const { i18n } = useTranslation();
   // HC-LIBRE-01: everything the clinician entered lives in the episode draft (in memory), so a tab change never loses it.
   const [slot, setSlot] = useOptionalNoteDraftField('hcLibre', emptyHcLibreSlot);
+  const [encounter] = useOptionalNoteDraftField('encounter', () => 'episode-local');
+  const episode = useMemo(() => episodeRef(encounter), [encounter]);
   const field = <K extends keyof HcLibreSlot>(key: K) => (action: SetStateAction<HcLibreSlot[K]>) =>
     setSlot(current => ({ ...current, [key]: typeof action === 'function' ? (action as (previous: HcLibreSlot[K]) => HcLibreSlot[K])(current[key]) : action }));
   const { draft, state, withdrawn, finalText, finalSeed, review, receipts } = slot;
@@ -260,7 +262,7 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
           {invalidated.length > 0 && <p className="text-sm text-warning" role="status" data-testid="hc-review-invalid">{copy.reviewInvalid(names(invalidated))}</p>}
           <div className="mt-2 flex flex-wrap gap-2">
             <button className="btn-ghost" data-testid="hc-export-txt" disabled={!reviewedCurrent} onClick={() => download(`historia-clinica-${history.version}.txt`, docText, 'text/plain;charset=utf-8')}>{copy.exportTxt}</button>
-            <button className="btn-ghost" data-testid="hc-export-json" disabled={!reviewedCurrent} onClick={() => download(`historia-clinica-${history.version}.json`, JSON.stringify(toPlanInput(history, reviewedCurrent && review ? { version: review.version, hash: review.hash } : null), null, 2), 'application/json')}>{copy.exportJson}</button>
+            <button className="btn-ghost" data-testid="hc-export-json" disabled={!reviewedCurrent} onClick={() => download(`historia-clinica-${history.version}.json`, JSON.stringify(toPlanInput(history, reviewedCurrent && review ? { episode, version: review.version, hash: review.hash } : null, episode), null, 2), 'application/json')}>{copy.exportJson}</button>
             {onUseAsReport && <button className="btn-primary" data-testid="hc-use-report" disabled={!reviewedCurrent} onClick={() => setMessage(onUseAsReport(docText) === 'added' ? copy.added : copy.exists)}>{copy.useAsReport}</button>}
           </div>
           {message && <p className="mt-1 text-sm" role="status">{message}</p>}

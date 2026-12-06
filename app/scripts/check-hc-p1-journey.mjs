@@ -203,6 +203,12 @@ try {
   assert.equal(critical.value, '80');
   assert.ok(critical.superseded_fact_ids.length > 0, 'superseded 78 kg kept with provenance');
   assert.equal(payload.receipt.reviewed, true);
+  // Work 06/12: the receipt is bound to the pseudonymous episode, the exact version and the review hash.
+  assert.match(payload.episode, /^ep-/);
+  assert.equal(payload.receipt.episode, payload.episode);
+  assert.equal(payload.receipt.history_version, payload.history_version);
+  assert.equal(payload.receipt.review_hash, payload.review_hash);
+  assert.equal(payload.receipt.rejection, null);
   assert.equal(payload.clinical_status, 'CLINICALLY_PENDING');
   pass('confirmation of 80 kg bound to the fingerprint; JSON v0.2.0-draft keeps 78 kg as superseded, runtime_allowed=false');
   await shoot(page, '02-peso-80-confirmado');

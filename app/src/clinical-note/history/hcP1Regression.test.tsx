@@ -64,7 +64,7 @@ describe('HC-PLAN-01 · corrected weight 78 -> 80 kg', () => {
   it('the plan contract 0.2.0-draft never opens calculations, even reviewed and reconciled', () => {
     const receipt = { field: 'weight' as const, value: '80', fingerprint: history.reconciliation.weight.fingerprint };
     const confirmed = buildClinicalHistory(stateOf(AG_BATCH_1, AG_BATCH_2), [receipt]);
-    const payload = toPlanInput(confirmed, { version: confirmed.version, hash: reviewHash(confirmed) });
+    const payload = toPlanInput(confirmed, { episode: 'ep-p1', version: confirmed.version, hash: reviewHash(confirmed) }, 'ep-p1');
     expect(payload.contract).toMatchObject({ version: '0.2.0-draft', runtime_allowed: false });
     expect(payload.receipt.reviewed).toBe(true);
     expect(payload.critical.find(field => field.field === 'weight')).toMatchObject({ state: 'reconciled', value: '80', calc_allowed_by_history: true });

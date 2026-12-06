@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { emptyState, integrate, makeDoc, upsertDoc, type IntegrationState } from '../integration/engine';
 import { buildClinicalHistory, type ClinicalHistory } from './clinicalHistory';
 import { renderHistory } from './historyDocument';
-import { toPlanInput } from './contract';
+import { reviewHash, toPlanInput } from './contract';
 import { P1_FULL_BATCHES, P1_RUN_ON } from './__fixtures__/hcCase';
 
 const stateOf = (texts: string[]): IntegrationState =>
@@ -109,11 +109,11 @@ describe('HC-LIBRE P1 · complete case in three batches', () => {
   it('integrates a repeated batch without duplicates and invalidates a review when a new batch changes the history', () => {
     const repeated = buildClinicalHistory(upsertDoc(state, makeDoc({ id: 'b4', name: 'Aportación 4', kind: 'paste', text: P1_FULL_BATCHES[1] ?? '' })));
     expect(rowOf(repeated, 'creat')?.values.filter(value => value.value === '1,6')).toHaveLength(1);
-    const reviewed = toPlanInput(history, history.version);
+    const reviewed = toPlanInput(history, { episode: 'ep-l1', version: history.version, hash: reviewHash(history) }, 'ep-l1');
     expect(reviewed.receipt.reviewed).toBe(true);
     const changed = buildClinicalHistory(upsertDoc(state, makeDoc({ id: 'b5', name: 'Aportación 5', kind: 'paste', text: 'FC 96 lpm a las 4 h.' })));
     expect(changed.version).not.toBe(history.version);
-    expect(toPlanInput(changed, history.version).receipt.reviewed).toBe(false);
+    expect(toPlanInput(changed, { episode: 'ep-l1', version: history.version, hash: reviewHash(history) }, 'ep-l1').receipt).toMatchObject({ reviewed: false, rejection: 'version_mismatch' });
   });
 });
 

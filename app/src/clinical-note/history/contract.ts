@@ -35,7 +35,14 @@ export type CriticalValue = {
   /** True only after a clinician receipt bound to `fingerprint`. Even then the consumer gate below stays closed while the contract is a draft. */
   calc_allowed_by_history: boolean;
 };
-export type HumanReceipt = { reviewed: boolean; history_version: string | null; review_hash: string | null; reviewer_role: 'clinician' | null };
+/** Why a receipt offered with the payload was not accepted. A bare version string (legacy) is never a receipt in 0.2. */
+export type ReceiptRejection = 'legacy_unaccredited' | 'episode_mismatch' | 'version_mismatch' | 'hash_mismatch';
+/** A clinician review is bound to the episode, the exact history version and the hash of everything reviewed. */
+export type ReviewReceiptInput = { episode: string; version: string; hash: string };
+export type HumanReceipt = {
+  reviewed: boolean; episode: string | null; history_version: string | null; review_hash: string | null; reviewer_role: 'clinician' | null;
+  rejection: ReceiptRejection | null;
+};
 export type HcPlanInput = {
   contract: typeof HC_PLAN_CONTRACT; history_schema: string; history_version: string;
   /** Pseudonymous episode reference generated locally (no identifiers, no persistence). */
@@ -59,10 +66,25 @@ export function reviewHash(history: ClinicalHistory): string {
   return `rv-${hashText(JSON.stringify([history.version, history.sectionHashes, Object.values(history.reconciliation).map(field => [field.field, field.status, field.fingerprint, field.value])]))}`;
 }
 
+/** Pseudonymous episode reference derived from the local encounter id (no identifiers, never persisted). */
+export const episodeRef = (encounter: string) => `ep-${hashText(encounter)}`;
+
+/** Work 06/12: the legacy path (a bare version string, or a receipt without episode or hash) is never accredited. */
+function receiptRejection(review: unknown, episode: string, version: string, hash: string): ReceiptRejection | null {
+  if (typeof review !== 'object' || review === null) return 'legacy_unaccredited';
+  const offered = review as Partial<Record<keyof ReviewReceiptInput, unknown>>;
+  if (typeof offered.episode !== 'string' || typeof offered.version !== 'string' || typeof offered.hash !== 'string') return 'legacy_unaccredited';
+  if (offered.episode !== episode) return 'episode_mismatch';
+  if (offered.version !== version) return 'version_mismatch';
+  if (offered.hash !== hash) return 'hash_mismatch';
+  return null;
+}
+
 /** Payload proposed to a plan engine. Never consumed operationally while the contract is a draft (see `planInputGate`). */
-export function toPlanInput(history: ClinicalHistory, review: { version: string; hash: string } | string | null = null, episode = 'episode-local'): HcPlanInput {
+export function toPlanInput(history: ClinicalHistory, review: ReviewReceiptInput | null = null, episode = 'episode-local'): HcPlanInput {
   const hash = reviewHash(history);
-  const reviewed = review !== null && (typeof review === 'string' ? review === history.version : review.version === history.version && review.hash === hash);
+  const rejection = review === null ? null : receiptRejection(review, episode, history.version, hash);
+  const reviewed = review !== null && rejection === null;
   const entries: Entry[] = [...Object.values(history.sections).flat(), ...history.vitals, ...history.unclassified];
   const factId = new Map(entries.map(entry => [entry.key, idOf('f', entry.provenance, entry.key)]));
   const conflictMembers = history.conflicts.map(conflict => conflict.itemKeys.map(key => factId.get(key)).filter((id): id is string => Boolean(id)));
@@ -95,7 +117,7 @@ export function toPlanInput(history: ClinicalHistory, review: { version: string;
       calc_allowed_by_history: field.calcAllowed,
     })),
     open_conflicts: history.conflicts.map(conflict => ({ code: conflict.code, material: conflict.material, fact_ids: byItem(conflict.itemKeys) })),
-    receipt: { reviewed, history_version: reviewed ? history.version : null, review_hash: reviewed ? hash : null, reviewer_role: reviewed ? 'clinician' : null },
+    receipt: { reviewed, episode: reviewed ? episode : null, history_version: reviewed ? history.version : null, review_hash: reviewed ? hash : null, reviewer_role: reviewed ? 'clinician' : null, rejection },
   };
 }
 
@@ -105,7 +127,9 @@ export function toPlanInput(history: ClinicalHistory, review: { version: string;
  */
 export function planInputGate(input: HcPlanInput): { calculationsAllowed: false; reasons: string[] } {
   const reasons = ['contract_not_agreed'];
-  if (!input.receipt.reviewed || input.receipt.review_hash !== input.review_hash) reasons.push('no_valid_human_receipt');
+  if (!input.receipt.reviewed || input.receipt.review_hash !== input.review_hash || input.receipt.episode !== input.episode
+    || input.receipt.history_version !== input.history_version) reasons.push('no_valid_human_receipt');
+  if (input.receipt.rejection) reasons.push(`receipt_rejected:${input.receipt.rejection}`);
   if (input.critical.some(field => !field.calc_allowed_by_history)) reasons.push('critical_values_unreconciled');
   if (input.open_conflicts.some(conflict => conflict.material)) reasons.push('material_conflicts_open');
   return { calculationsAllowed: false, reasons };
