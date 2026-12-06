@@ -5,7 +5,23 @@ import type { ClinicalAssessment, ClinicalNotePayload, PreparedUpload, ReviewSta
 import type { WorkspaceSection, WorkspaceUndo } from './textStructuring';
 import type { FinalCollectionsUndo, PlanTextTransfer } from './finalDocument';
 import type { Reassessment } from './reassessment';
-import { emptyState as emptyIntegration, type IntegrationState } from './integration/engine';
+import { emptyState as emptyIntegration, type IntegrationState, type SourceDoc } from './integration/engine';
+import type { ReconReceipt } from './factReconciliation';
+import type { HcSectionId } from './history/clinicalHistory';
+import type { HcLanguage } from './history/historyDocument';
+
+/**
+ * HC-LIBRE-01: the free-text clinical history of the episode (batches, corrections, reconciliation receipts, final text and
+ * review). Kept in the episode draft so that changing tab never loses it; «new episode» starts from an empty slot.
+ */
+export type HcLibreSlot = {
+  draft: string; state: IntegrationState; withdrawn: SourceDoc[]; language: HcLanguage | null;
+  finalText: string; finalSeed: { version: string; hashes: Record<HcSectionId, string> } | null;
+  review: { version: string; hash: string; hashes: Record<HcSectionId, string> } | null;
+  receipts: ReconReceipt[];
+};
+// eslint-disable-next-line react-refresh/only-export-components
+export const emptyHcLibreSlot = (): HcLibreSlot => ({ draft: '', state: emptyIntegration(), withdrawn: [], language: null, finalText: '', finalSeed: null, review: null, receipts: [] });
 
 export type NoteTab = 'text'|'history'|'exam'|'mcdt'|'problems'|'diagnostic'|'plan'|'discharge'|'export';
 export type McdtCard = {
@@ -40,6 +56,7 @@ type Draft = {
   workspaceCollectionsUndo: FinalCollectionsUndo|null;
   // Local, in-memory integration of several documents: sources, the clinician's corrections and acknowledgements.
   integration: IntegrationState;
+  hcLibre: HcLibreSlot;
   ocrOriginals: Record<string, OcrOriginal>;
 };
 let sequence = 0;
@@ -58,7 +75,7 @@ function emptyDraft(): Draft {
     therapyConfirmations:{individualized:false,medication_safety_reviewed:false},therapyEditing:false,therapyIncludePrevious:false,
     reassessments:[],
     workspaceText:'',workspaceSource:null,workspaceSections:null,workspaceFinal:'',workspaceFinalEdited:false,workspaceUndo:null,workspacePlanTransfer:null,workspaceCollectionsUndo:null,
-    integration:emptyIntegration(),ocrOriginals:{},
+    integration:emptyIntegration(),hcLibre:emptyHcLibreSlot(),ocrOriginals:{},
   };
 }
 function hasContent(draft: Draft) {
@@ -67,7 +84,7 @@ function hasContent(draft: Draft) {
     .some(Boolean) || draft.sex!=='unknown' || draft.vitalSets.length>0 || draft.mcdt.length>0 || draft.assessment!==null ||
     draft.timeline.length>0 || Object.values(draft.reports).some(items=>items.length>0) ||
     draft.therapySelection.label.trim()!=='' || draft.therapyWeight!=='' || draft.therapeuticPlan!==null || draft.reassessments.length>0 ||
-    draft.integration.docs.length>0 || draft.integration.manual.length>0;
+    draft.integration.docs.length>0 || draft.integration.manual.length>0 || draft.hcLibre.state.docs.length>0 || draft.hcLibre.draft.trim()!=='';
 }
 type Session = { draft:Draft; setDraft:Dispatch<SetStateAction<Draft>>; reset:()=>void; hasContent:boolean };
 const DraftContext = createContext<Session|null>(null);
@@ -134,4 +151,25 @@ export function useNoteDraftField<K extends keyof Draft>(key:K):[Draft[K],Dispat
     });
   },[encounter,key,setDraft]);
   return [draft[key],update];
+}
+
+/**
+ * Same as useNoteDraftField inside an episode; a standalone render (tests, isolated tools) keeps the value locally.
+ * Never touches browser storage or the network.
+ */
+// eslint-disable-next-line react-refresh/only-export-components
+export function useOptionalNoteDraftField<K extends keyof Draft>(key:K, fallback:()=>Draft[K]):[Draft[K],Dispatch<SetStateAction<Draft[K]>>] {
+  const session = useContext(DraftContext);
+  const [local,setLocal] = useState<Draft[K]>(fallback);
+  const encounter = session?.draft.encounter;
+  const setDraft = session?.setDraft;
+  const update = useCallback<Dispatch<SetStateAction<Draft[K]>>>(action => {
+    if (!setDraft) { setLocal(action); return; }
+    setDraft(current => {
+      if (current.encounter!==encounter) return current;
+      const value = typeof action==='function' ? (action as (previous:Draft[K])=>Draft[K])(current[key]) : action;
+      return {...current,[key]:value};
+    });
+  },[encounter,key,setDraft]);
+  return session ? [session.draft[key],update] : [local,update];
 }

@@ -8,3 +8,5 @@ docs/coordination/owner-decisions-20261127/MED_RES_PROT_01_ORIGINAL_V1.md -text
 clinical/modules/cardiovascular.md text eol=lf
 # Generated catalogs are written with LF by the build scripts. A Windows checkout (core.autocrlf=true) must hold the same bytes, or the build leaves the tree dirty.
 app/src/data/generated*.json text eol=lf
+# HC-LIBRE delivered outputs are compared byte for byte with what the code produces (deliverables.test.ts); keep LF on Windows checkouts.
+docs/coordination/hc-libre-20261205/* text eol=lf

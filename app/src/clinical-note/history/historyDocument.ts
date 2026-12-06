@@ -11,7 +11,8 @@ type Labels = {
   sections: Record<HcSectionId, string>; notDocumented: string; notClassified: string;
   age: string; years: string; sex: string; sexValue: Record<'M' | 'F', string>; asWritten: string;
   sub: Record<'pmh' | 'pmh_surgical' | 'pmh_family' | 'habits' | 'baseline' | 'allergies' | 'meds' | 'vitals' | 'exam' | 'treatments_given' | 'evolution' | 'diagnoses' | 'assessment', string>;
-  allergiesNotDocumented: string; allergiesUnknown: string; past: string; pastMeds: string; uncertain: string; ruledOut: string; inferred: string; edited: string;
+  allergiesNotDocumented: string; allergiesUnknown: string; allergiesDenied: string; medMentioned: string; sameAsChief: string; sameAsHpi: string;
+  superseded: string; correctionPending: string; correctionConfirmed: string; reconConflicted: string; reconField: Record<string, string>; past: string; pastMeds: string; uncertain: string; ruledOut: string; inferred: string; edited: string;
   panels: Record<LabPanel, string>; trend: string; trendDir: Record<'up' | 'down' | 'stable', string>; unordered: string; reference: string; high: string; low: string; replaced: string; replacedByCorrection: string; correctionValue: string; impliedUnit: string;
   modality: Record<StudyModality, string>; reportOrigin: string; pendingStudy: string; noImageAnalysis: string;
   conflicts: string; clarify: string; conflict: (conflict: Conflict) => string; question: (conflict: Conflict) => string | null;
@@ -51,6 +52,10 @@ const LABELS: Record<HcLanguage, Labels> = {
       allergies: 'Alergias', meds: 'Medicación habitual', vitals: 'Constantes', exam: 'Exploración', treatments_given: 'Tratamientos realizados', evolution: 'Evolución',
       diagnoses: 'Diagnósticos', assessment: 'Valoración' },
     allergiesNotDocumented: 'Alergias: no consta (no se ha documentado; no equivale a «sin alergias»).', allergiesUnknown: 'desconocido / pendiente de confirmar',
+    allergiesDenied: 'Alergias negadas expresamente (negación específica; no equivale a «sin alergias»)', medMentioned: 'Medicación actual citada en antecedentes (fragmento literal)', sameAsChief: 'misma frase que el motivo de consulta', sameAsHpi: 'misma frase que la enfermedad actual',
+    superseded: 'sustituido por una corrección posterior; no se usa en cálculos', correctionPending: 'corrección pendiente de confirmación médica; ningún cálculo dependiente hasta confirmarla',
+    correctionConfirmed: 'valor vigente confirmado por el médico', reconConflicted: 'valor discordante sin conciliar; ningún cálculo dependiente',
+    reconField: { weight: 'peso', age: 'edad', bp: 'presión arterial', glucose: 'glucemia', crcl: 'aclaramiento de creatinina', creatinine: 'creatinina', onsetMinutes: 'hora de inicio', allergy: 'alergias', anticoagulation: 'anticoagulación' },
     past: 'antecedente, no actual', pastMeds: 'Medicación previa o suspendida (no actual)', uncertain: 'no confirmado', ruledOut: 'descartado', inferred: 'sección inferida', edited: 'corregido por el médico',
     panels: { cbc: 'Hemograma', chemistry: 'Bioquímica / metabolismo', renal: 'Función renal', electrolytes: 'Electrolitos', liver: 'Perfil hepático', coagulation: 'Coagulación',
       blood_gas: 'Gasometría / equilibrio ácido-base', cardiac: 'Marcadores cardíacos', inflammation: 'Marcadores inflamatorios', other: 'Otros' },
@@ -71,6 +76,9 @@ const LABELS: Record<HcLanguage, Labels> = {
       number_ambiguous: `${c.params.name}: la cifra «${c.params.value}» admite dos lecturas (separador de miles o decimal); se conserva tal como está escrita`,
       lab_value_conflict: `${c.params.name}: valores distintos con la misma fecha y hora`,
       lab_value_undated_conflict: `${c.params.name}: valores distintos sin fecha u hora que los ordene`,
+      fact_reconciliation: c.params.status === 'conflicted'
+        ? `${LABELS.es.reconField[c.params.field ?? ''] ?? c.params.field}: valores discordantes sin conciliar (${c.params.options}); cálculo dependiente bloqueado`
+        : `${LABELS.es.reconField[c.params.field ?? ''] ?? c.params.field}: corrección escrita${c.params.candidate && c.params.field !== 'allergy' && c.params.field !== 'anticoagulation' ? ` a ${c.params.candidate}` : ''}${c.params.superseded ? ` (sustituye a ${c.params.superseded})` : ''}; pendiente de confirmación médica, cálculo dependiente bloqueado`,
     } as Record<string, string>)[c.code] ?? `${c.code}${Object.keys(c.params).length ? ` (${Object.entries(c.params).map(([k, v]) => `${k}: ${v}`).join('; ')})` : ''}`,
     question: c => ({
       vital_value_conflict: c.params.parameter === 'weight' ? `¿Cuál es el peso actual (${c.params.values})?` : null,
@@ -82,6 +90,8 @@ const LABELS: Record<HcLanguage, Labels> = {
       allergy_vs_med: 'Hay una alergia documentada y un fármaco relacionado en la medicación: ¿se confirma?',
       lab_value_conflict: '¿Qué valor analítico discordante es el correcto?',
       number_ambiguous: `¿Qué cifra exacta tiene ${c.params.name} («${c.params.value}»)?`,
+      fact_reconciliation: c.params.status === 'conflicted' ? `¿Cuál es el valor vigente de ${LABELS.es.reconField[c.params.field ?? ''] ?? c.params.field} (${c.params.options})?`
+        : `¿Confirma la corrección de ${LABELS.es.reconField[c.params.field ?? ''] ?? c.params.field}${c.params.candidate && c.params.field !== 'allergy' && c.params.field !== 'anticoagulation' ? ` (${c.params.candidate})` : ''}?`,
     } as Record<string, string | null>)[c.code] ?? null,
     unclassified: 'TEXTO NO CLASIFICADO (conservado íntegro; asígnelo o descártelo)',
     proposalsExcluded: 'Esta historia contiene solo información documentada. Las propuestas de módulos de ayuda o planes se presentan aparte y no forman parte de ella.',
@@ -99,6 +109,10 @@ LABELS.pt = {
     allergies: 'Alergias', meds: 'Medicação habitual', vitals: 'Sinais vitais', exam: 'Exame objetivo', treatments_given: 'Tratamentos efetuados', evolution: 'Evolução',
     diagnoses: 'Diagnósticos', assessment: 'Avaliação' },
   allergiesNotDocumented: 'Alergias: não consta (não documentado; não equivale a «sem alergias»).', allergiesUnknown: 'desconhecido / por confirmar',
+  allergiesDenied: 'Alergias negadas expressamente (negação específica; não equivale a «sem alergias»)', medMentioned: 'Medicação atual citada nos antecedentes (fragmento literal)', sameAsChief: 'mesma frase do motivo de consulta', sameAsHpi: 'mesma frase da doença atual',
+  superseded: 'substituído por uma correção posterior; não é usado em cálculos', correctionPending: 'correção pendente de confirmação médica; nenhum cálculo dependente até a confirmar',
+  correctionConfirmed: 'valor vigente confirmado pelo médico', reconConflicted: 'valor discordante não conciliado; nenhum cálculo dependente',
+  reconField: { weight: 'peso', age: 'idade', bp: 'pressão arterial', glucose: 'glicemia', crcl: 'depuração de creatinina', creatinine: 'creatinina', onsetMinutes: 'hora de início', allergy: 'alergias', anticoagulation: 'anticoagulação' },
   past: 'antecedente, não atual', pastMeds: 'Medicação prévia ou suspensa (não atual)', uncertain: 'não confirmado', ruledOut: 'excluído', inferred: 'secção inferida', edited: 'corrigido pelo médico',
   panels: { cbc: 'Hemograma', chemistry: 'Bioquímica / metabolismo', renal: 'Função renal', electrolytes: 'Eletrólitos', liver: 'Perfil hepático', coagulation: 'Coagulação',
     blood_gas: 'Gasimetria / equilíbrio ácido-base', cardiac: 'Marcadores cardíacos', inflammation: 'Marcadores inflamatórios', other: 'Outros' },
@@ -122,6 +136,10 @@ LABELS.en = {
     allergies: 'Allergies', meds: 'Usual medication', vitals: 'Vital signs', exam: 'Examination', treatments_given: 'Treatments given', evolution: 'Course',
     diagnoses: 'Diagnoses', assessment: 'Assessment' },
   allergiesNotDocumented: 'Allergies: not documented (this is not "no known allergies").', allergiesUnknown: 'unknown / to be confirmed',
+  allergiesDenied: 'Allergies explicitly denied (specific denial; this is not "no known allergies")', medMentioned: 'Current medication mentioned in the history (literal fragment)', sameAsChief: 'same sentence as the presenting complaint', sameAsHpi: 'same sentence as the present illness',
+  superseded: 'replaced by a later correction; not used for calculations', correctionPending: 'correction pending clinician confirmation; no dependent calculation until confirmed',
+  correctionConfirmed: 'current value confirmed by the clinician', reconConflicted: 'discordant value not reconciled; no dependent calculation',
+  reconField: { weight: 'weight', age: 'age', bp: 'blood pressure', glucose: 'glucose', crcl: 'creatinine clearance', creatinine: 'creatinine', onsetMinutes: 'onset time', allergy: 'allergies', anticoagulation: 'anticoagulation' },
   past: 'past, not current', pastMeds: 'Previous or stopped medication (not current)', uncertain: 'not confirmed', ruledOut: 'ruled out', inferred: 'section inferred', edited: 'corrected by clinician',
   panels: { cbc: 'Full blood count', chemistry: 'Chemistry / metabolism', renal: 'Renal function', electrolytes: 'Electrolytes', liver: 'Liver panel', coagulation: 'Coagulation',
     blood_gas: 'Blood gas / acid-base', cardiac: 'Cardiac markers', inflammation: 'Inflammatory markers', other: 'Other' },
@@ -143,6 +161,7 @@ function qualifiers(entry: Entry, l: Labels, ownSubheading = false): string {
     entry.unknown ? l.allergiesUnknown : null,
     entry.certainty === 'ruled_out' ? l.ruledOut : entry.certainty === 'suspected' && !entry.unknown ? l.uncertain : null,
     entry.temporality === 'past' && !ownSubheading ? l.past : null, entry.edited ? l.edited : null,
+    entry.reconciliation ? { superseded: l.superseded, correction_pending: l.correctionPending, correction_confirmed: l.correctionConfirmed, conflicted: l.reconConflicted }[entry.reconciliation.role] : null,
   ].filter(Boolean);
   const when = [entry.date, entry.time].filter(Boolean).join(' ');
   return `${when ? ` [${when}]` : ''}${marks.length ? ` (${marks.join('; ')})` : ''}`;
@@ -181,10 +200,16 @@ export function renderHistory(history: ClinicalHistory, options: RenderOptions):
     } else if (id === 'background') {
       for (const section of ['pmh', 'pmh_surgical', 'pmh_family', 'habits', 'baseline'] as const) body.push(...sub(l.sub[section], history.sections.background.filter(entry => entry.section === section), true));
     } else if (id === 'allergies_meds') {
+      // HC-PT-01: a documented allergy and a specific written denial are never listed together.
       const allergies = history.sections.allergies_meds.filter(entry => entry.section === 'allergies');
-      body.push(...(allergies.length ? sub(l.sub.allergies, allergies) : [l.allergiesNotDocumented]));
+      const denied = allergies.filter(entry => entry.allergyPolarity === 'denied');
+      const positive = allergies.filter(entry => entry.allergyPolarity !== 'denied');
+      body.push(...(positive.length ? sub(l.sub.allergies, positive) : denied.length ? [] : [l.allergiesNotDocumented]), ...sub(l.allergiesDenied, denied));
+      if (!positive.length && denied.length) body.push(l.allergiesNotDocumented);
       const meds = history.sections.allergies_meds.filter(entry => entry.section === 'meds');
-      body.push(...sub(l.sub.meds, meds.filter(entry => entry.medStatus !== 'past')), ...sub(l.pastMeds, meds.filter(entry => entry.medStatus === 'past'), true));
+      body.push(...sub(l.sub.meds, meds.filter(entry => entry.medStatus !== 'past')));
+      if (history.medMentions.length) body.push(`${l.medMentioned}:`, ...history.medMentions.map(mention => `- ${flat(mention.text)}${src ? ` ⟨${l.source(mention.provenance.batch)}⟩` : ''}`));
+      body.push(...sub(l.pastMeds, meds.filter(entry => entry.medStatus === 'past'), true));
     } else if (id === 'exam') {
       body.push(...sub(l.sub.vitals, history.vitals), ...sub(l.sub.exam, history.sections.exam));
     } else if (id === 'tests') {
@@ -205,6 +230,12 @@ export function renderHistory(history: ClinicalHistory, options: RenderOptions):
       body.push(...sub(l.sub.treatments_given, history.sections.evolution.filter(entry => entry.section === 'treatments_given')), ...sub(l.sub.evolution, history.sections.evolution.filter(entry => entry.section === 'evolution')));
     } else if (id === 'assessment') {
       body.push(...sub(l.sub.diagnoses, history.sections.assessment.filter(entry => entry.section === 'diagnoses')), ...sub(l.sub.assessment, history.sections.assessment.filter(entry => entry.section === 'assessment')));
+    } else if (id === 'chief' && !history.sections.chief.length) {
+      body.push(...(history.chiefFromHpi ?? []).map(entry => `${line(entry, l, src)} (${l.sameAsHpi})`));
+    } else if (id === 'hpi' && !history.sections.hpi.length) {
+      // HC-CLS-04: a reason for consultation that already documents its course is not «not documented» here; it is
+      // referenced literally (same fragment, same source), never duplicated as a new fact.
+      body.push(...(history.hpiFromChief ?? []).map(entry => `${line(entry, l, src)} (${l.sameAsChief})`));
     } else {
       body.push(...history.sections[id].map(entry => line(entry, l, src)));
     }

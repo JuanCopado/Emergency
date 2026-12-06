@@ -275,7 +275,9 @@ function possiblyAffirms(folded: string, spans: [number, number][], finding: str
   }
   return false;
 }
-const startsNegated = (text: string) => /^(?:sin|niega|nega|nao\s|no\s|ausencia\s+de|descarta|sem\s|denies|without)\b/.test(fold(text));
+/** HC-CLASIF-01: «No se descarta TEP» / «Não se descarta» / «cannot exclude» is an open suspicion, never a negation. */
+export const NOT_EXCLUDED = /^(?:no|nao|not)\s+(?:se\s+)?(?:(?:puede|pode|can|debe|deve)\s+(?:ser\s+)?)?(?:descarta|descartar|descartado|descartada|excluir|exclui|excluido|excluida|exclude|excluded)\b|^(?:cannot|can't)\s+(?:be\s+)?(?:exclude|excluded|ruled out)\b/;
+const startsNegated = (text: string) => { const folded = fold(text); return !NOT_EXCLUDED.test(folded) && /^(?:sin|niega|nega|nao\s|no\s|ausencia\s+de|descarta|sem\s|denies|without)\b/.test(folded); };
 
 /* ---------- facts (vitals, laboratory, blood gas) ---------- */
 const NUM = '(-?\\d+(?:[.,]\\d+)?)';
@@ -358,6 +360,8 @@ function parseLabs(folded: string, ctx: Ctx, gasOnly?: boolean): Fact[] {
       const candidate = unitMatch ? canonUnit((unitMatch[1] ?? '').replace(/[.,;:]+$/, '')) : '';
       const known = candidate && (KNOWN_UNITS.has(candidate) || candidate in (analyte.units ?? {})) ? candidate : null;
       if (gasOnly === true && !analyte.gas) continue;
+      // HC-CLS-03: «aclaramiento de creatinina 60 mL/min» is a clearance, never a creatinine value.
+      if (analyte.key === 'creat' && /(?:aclaramiento|depuracion|depuracao|clearance)\s+(?:de\s+)?$/.test(folded.slice(0, match.index ?? 0))) continue;
       const tail = COLLECTION_AFTER.exec(unitMatch ? after.slice(unitMatch[0].length) : after);
       const own = match[1] ? toIso(match[1]) : null;
       const thousands = known !== null && /^\/µl$/.test(known) && /^\d{1,3}(?:\.\d{3})+$/.test(value);
@@ -385,7 +389,7 @@ const DOSE_NUM = '\\d+(?:[.,]\\d+)?(?:\\/\\d+(?:[.,]\\d+)?)?';
 const DOSE_RE = new RegExp(`(${DOSE_NUM})\\s*(mg|g|mcg|µg|ug|ui|u|ml|meq|mmol|%)(?![\\p{L}])`, 'iu');
 const CUE_PREFIX = /^(?:se\s+(?:le\s+)?(?:administra|administro|pauta|pauto|prescribe|inicia|inicio|suspende|suspendio|retira|puso|pone|reintroduce)|reintroduce|reintroducir|administrad[oa]|pautad[oa]|prescrit[oa]|iniciar|iniciad[oa]|suspendid[oa]|suspender|habitual(?:mente)?|refiere\s+tomar|refere\s+tomar|toma(?:\s+actualmente)?|tomaba|tomava|mantiene|mantem|en tratamiento con|recibio|recibe|retirad[oa]|suspendio|ha suspendido|dejo de tomar|deixou de tomar|suspendeu|stopped)\b\s*(?:(?:de|con|el|la|o|a)\s+)?/;
 const STATUS_CUES: [MedStatus, RegExp][] = [
-  ['suspended', /\b(suspend\w*|retirad\w*|retira\w*|discontinu\w*|stop|stopped|dejo de|dejar de|deixou de)\b|\b(?:tomaba|tomava|took)\b[^.;]*\b(?:hasta|ate|until)\b/],
+  ['suspended', /\b(suspend\w*|retirad\w*|retira\w*|discontinu\w*|stop|stopped|dejo de|dejar de|deixou de)\b|\b(?:tomaba|tomava|took)\b[^.;]*\b(?:hasta|ate|until|hace|ha|el ano pasado|o ano passado|el mes pasado|o mes passado|anteriormente|previamente|last year|ago|en (?:19|20)\d{2}|em (?:19|20)\d{2})\b/],
   ['administered', /\b(administr\w*|recibi\w*|recibe|se\s+(?:le\s+)?(?:puso|pone)|puesto|bolo|perfusion|perfundid\w*|dosis unica)\b/],
   ['prescribed', /\b(paut\w*|prescri\w*|iniciar|se inicia|indicad\w*)\b/],
   ['habitual', /\b(habitual\w*|toma\b|tomaba|en tratamiento con|domicili\w*|reintroduc\w*|mantiene|mantem|terapeutica ao alta|tratamiento al alta)\b/],
@@ -571,9 +575,9 @@ const NARRATIVE_RULES: readonly [RegExp, Section][] = [
   [/\b(?:\p{L}{3,}ectomia|\p{L}{3,}plastia|intervenid[oa]|operad[oa]|cirugia|cirurgia|bypass|protesis|protese|amputacion|amputacao)\b/u, 'pmh_surgical'],
   [/\b(?:hta|hipertens\p{L}*|dm|dm2|diabet\p{L}*|dislipemi\p{L}*|dislipidemi\p{L}*|hipercolesterolemi\p{L}*|epoc|dpoc|asma|fibrilacion auricular|fibrilhacao auricular|cardiopatia\p{L}*|insuficiencia (?:cardiaca|renal)|erc|irc|ictus|avc|acv|cancer|neoplasia|carcinoma|hipotiroidismo|hipertiroidismo|demencia|epilepsia|cirrosis|cirrose|vih|obesidad|obesidade|osteoporosis|conocid[oa] de|antecedentes? (?:de|personales)|diagnosticad[oa])\b/u, 'pmh'],
   [/^(?:consciente|orientad|desorientad|alerta|vigil|sudoros|palid|normocolorea|normohidrat|eupneic|taquipneic|bien perfundid|bem perfundid|corad|hidratad|ac\b|ap\b|auscultacion|auscultacao|abdomen|abdome|blando|depresible|mv\b|murmullo|rha\b|extremidades|edemas?\b|pulsos|neurologic|pupilas|exploracion|exame (?:fisico|objetivo)|(?:sin|sem) (?:edemas|focalidad|defice|soplos|crepitantes|rigidez|signos de))/u, 'exam'],
-  [/^(?:se (?:le )?(?:administra|administran|pauta|pautan|inicia|canaliza|realiza|coloca|activa|transfunde|pone)|recibe|recibio|administrou-se|foi administrad|e administrad|iniciou-se|inicia-se|fez|realizou-se|was given|given)\b/u, 'treatments_given'],
+  [/^(?:se (?:le )?(?:administra|administran|administro|pauta|pautan|pauto|inicia|inicio|canaliza|realiza|coloca|activa|transfunde|pone)|recibe|recibio|administrou-se|foi administrad|e administrad|iniciou-se|inicia-se|fez|realizou-se|was given|given|(?:se ha |ha sido |foi |e )?(?:iniciad[oa]s?|administrad[oa]s?|pautad[oa]s?|colocad[oa]s?|started|administered)\b)/u, 'treatments_given'],
   [/^(?:evolucion|evoluciona|evolui|a evolucao|tras |apos |posteriormente|a las \d|as \d+ ?h|reevaluacion|reavaliacao|en (?:la )?reevaluacion|mejoria|mejora|empeora|persiste|se mantiene|mantiene|melhoria|melhora|piora|on reassessment)/u, 'evolution'],
-  [/^(?:juicio clinico|impresion diagnostica|diagnostico|sospecha|compatible con|probable|hipotese|orientacion diagnostica|impression)/u, 'diagnoses'],
+  [/^(?:juicio clinico|impresion diagnostica|diagnostico|sospecha|suspeita|compatible con|probable|provavel|hipotese|orientacion diagnostica|impression)|^(?:no|nao|not)\s+(?:se\s+)?(?:(?:puede|pode|can)\s+(?:ser\s+)?)?(?:descarta|descartar|excluir|exclui|exclude)\b|^(?:cannot|can't)\s+(?:be\s+)?(?:exclude|ruled out)/u, 'diagnoses'],
   [/^(?:plan|se decide|decidimos|ingres[ao]|ingresa|alta\b|traslado|se traslada|interconsulta|valoracion por|se comenta con|control (?:en|por)|derivacion|derivar|seguimiento|seguimento|internamento|internar|transferencia|transferir|pendiente de (?:resultado|valoracion|ingreso|cama)|observacion en)/u, 'plan'],
   [/^(?:no|nao|sin|sem)\s+(?:refiere|presenta|ha presentado|relata|refere|apresenta|tiene|nota)\b/u, 'hpi'],
   [/^(?:(?:el |la |o |a )?(?:paciente|doente|utente)\s+(?:refiere|refere|relata|conta|presenta|apresenta|niega|nega|cuenta)\b|refiere|presenta|cuenta|relata|niega|desde hace|hace \d|inicio|comenzo|comienza|refere|apresenta|conta|queixa|nega|ha \d|cuadro de|quadro de|episodio de|dolor|dor\b|disnea|dispneia|fiebre|febre|tos\b|nauseas|vomitos|sincope|reports?|denies)/u, 'hpi'],
@@ -653,6 +657,83 @@ function reclassify(text: string, current: Section): { section: Section; guessed
   if (family(found.section) === family(current)) return null;
   if (NARRATIVE(current) && !STRICT_START.test(fold(text)) && !/^(ecg|ekg|electrocardiograma|rx|radiograf|eco\b|ecograf|pocus)/.test(fold(text))) return null;
   return found;
+}
+
+/* ---------- HC-CLS-01..04 (06/12/2026): literal refinement of extracted fragments ----------
+ * Applied once to the fragments of every extraction mode (history, note, quick paste). It only moves cut points and
+ * destinations: every resulting fragment is an exact substring of the immutable original, with its own offsets.
+ * A sentence with a negation, an uncertainty or a past/suspension cue is left untouched. */
+const CLS_STUDY = /(?<=^|[.,;:]\s{0,3}|\s)(ecg|ekg|electrocardiograma|rx|radiografia|tc|tac|ecografia|ecocardiograma|eco|pocus)(?![\p{L}\p{N}])/gu;
+const CLS_STUDY_SECTION = (label: string): Section => (/^(?:ecg|ekg|electro)/.test(label) ? 'ecg' : /^(?:rx|radio|tc|tac)/.test(label) ? 'radiology' : 'ultrasound');
+const CLS_TREATED = /^(?:(?:el |la |o |a )?(?:paciente|doente|utente|varon|mujer|homem|mulher)\s+)?(?:con|com)\s+(.+?),?\s+(?:en tratamiento|em tratamento)(?:\s+(?:habitual|cronico|domiciliario|domiciliario))?\s+(?:con|com)\s+(.+?)\s*\.?$/du;
+const CLS_UNSAFE = /\b(?:sin|sem|no|nao|niega|nega|ni|nem|descart\w*|posibles?|probables?|sospecha|suspeita|tomaba|tomava|previ[oa]s?|previamente|anteriormente|hasta|ate|hace|ha \d|suspend\w*|retirad\w*|dejo|deixou|antiguo|antigo|antes)\b|[¿?]/u;
+const CLS_ACRONYM = /^[A-ZÁÉÍÓÚÑÇ][A-ZÁÉÍÓÚÑÇ0-9-]{1,7}$/u;
+const CLS_ARRIVAL = /^(?:(?:el |la |o |a )?(?:paciente|doente|utente)\s+)?(?:acude|consulta|viene|vem|veio|recorre|llega|chega)\s+(?:(?:a|al|ao)\s+(?:urgencias|su|servicio de urgencias|servico de urgencia)\s+)?por\b/u;
+const CLS_PERTINENT_NEGATIVE = /\b(?:sin|sem|niega|nega|no|nao|ni|nem|without|denies)\b/u;
+const CLS_ARRIVAL_SOURCES: readonly Section[] = ['hpi', 'unassigned', 'pmh'];
+const CLS_TREATED_SOURCES: readonly Section[] = ['pmh', 'unassigned', 'meds', 'hpi'];
+
+function refineRaws(text: string, raws: Raw[]): Raw[] {
+  const out: Raw[] = [];
+  const piece = (raw: Raw, start: number, end: number, section: Section): Raw | null => {
+    let a = start; let b = end;
+    while (a < b && /[\s,;]/u.test(text.charAt(a))) a += 1;
+    while (b > a && /[\s,;]/u.test(text.charAt(b - 1))) b -= 1;
+    return b > a ? { ...raw, start: a, end: b, section, guessed: section === raw.section ? raw.guessed : true } : null;
+  };
+  for (const raw of raws) {
+    const literal = text.slice(raw.start, raw.end);
+    const folded = foldPos(literal);
+    if (folded.length !== literal.length) { out.push(raw); continue; }
+    // HC-CLS-02: a laboratory fragment never carries the ECG or imaging text written after it.
+    // Only a fragment that starts with a laboratory value is cut; a run-on dictation stays whole (gold corpus behaviour).
+    if ((raw.section === 'labs' || raw.section === 'blood_gas' || raw.section === 'other_tests') && STRICT_START.test(folded)) {
+      const cuts = [...folded.matchAll(CLS_STUDY)].map(match => ({ at: match.index ?? 0, label: match[1] ?? '' }))
+        .filter(cut => cut.at > 0 && parseLabs(folded.slice(0, cut.at), NO_CTX).length > 0);
+      if (cuts.length) {
+        const first = piece(raw, raw.start, raw.start + cuts[0]!.at, raw.section);
+        if (first) out.push(first);
+        cuts.forEach((cut, index) => {
+          const next = piece(raw, raw.start + cut.at, raw.start + (cuts[index + 1]?.at ?? literal.length), CLS_STUDY_SECTION(cut.label));
+          if (next) out.push(next);
+        });
+        continue;
+      }
+    }
+    // HC-CLS-01: «Paciente con HTA y DM2 en tratamiento habitual con metformina 850 mg/12 h» → history + habitual drug.
+    const treated = CLS_TREATED_SOURCES.includes(raw.section) && !CLS_UNSAFE.test(folded) ? CLS_TREATED.exec(folded) : null;
+    const [dxSpan, medSpan] = treated?.indices?.slice(1) ?? [];
+    if (treated && dxSpan && medSpan && parseMed(literal.slice(medSpan[0]), 'meds')?.drug) {
+      const dxText = literal.slice(dxSpan[0], dxSpan[1]);
+      // Split only a list of acronyms («HTA y DM2», «HTA, DL y FA»); any other wording stays one literal fragment.
+      const parts = [...dxText.matchAll(/(?:^|,\s*|\s+(?:y|e)\s+)([^,\s]+)(?=\s*,|\s+(?:y|e)\s+|\s*$)/dgu)].map(match => match.indices![1]!);
+      const rest = parts.reduceRight((acc, [a, b]) => acc.slice(0, a) + acc.slice(b), dxText).replace(/,|\s(?:y|e)\s|\s/gu, '');
+      const acronyms = parts.length > 1 && rest === '' && parts.every(([a, b]) => CLS_ACRONYM.test(dxText.slice(a, b)));
+      const dx = acronyms
+        ? parts.map(([a, b]) => piece(raw, raw.start + dxSpan[0] + a, raw.start + dxSpan[0] + b, 'pmh'))
+        : [piece(raw, raw.start + dxSpan[0], raw.start + dxSpan[1], 'pmh')];
+      const med = piece(raw, raw.start + medSpan[0], raw.end, 'meds');
+      if (med && dx.every(Boolean)) { out.push(...(dx as Raw[]), { ...med, medicationNegated: false }); continue; }
+    }
+    // HC-CLS-04: «Acude por disnea súbita de tres horas de evolución» is the reason for consultation. «Acude hoy por…»
+    // keeps its validated present-illness destination (NOW_NARRATIVE, gold corpus FID-02), and so does an arrival sentence
+    // that carries pertinent negatives («…, niega disnea»; quick-paste contract): the history references it as the reason.
+    if (CLS_ARRIVAL_SOURCES.includes(raw.section)) {
+      const sentences = sentenceRanges(text, raw.start, raw.end);
+      const isArrival = ([a, b]: [number, number]) => CLS_ARRIVAL.test(foldPos(text.slice(a, b))) && !/[¿?]/u.test(text.slice(a, b));
+      const arrival = sentences.filter(range => isArrival(range) && !CLS_PERTINENT_NEGATIVE.test(foldPos(text.slice(range[0], range[1]))));
+      const withNegatives = raw.section === 'unassigned' ? sentences.filter(range => isArrival(range) && !arrival.includes(range)) : [];
+      if (arrival.length || withNegatives.length) {
+        for (const [a, b] of sentences) {
+          const next = piece(raw, a, b, arrival.some(([x]) => x === a) ? 'chief' : withNegatives.some(([x]) => x === a) ? 'hpi' : raw.section);
+          if (next) out.push(next);
+        }
+        continue;
+      }
+    }
+    out.push(raw);
+  }
+  return out;
 }
 
 /* ---------- identity header and inline headings ---------- */
@@ -1047,7 +1128,8 @@ export function integrate(state: IntegrationState, options: IntegrationOptions =
     }
     if (doubtful(doc.text)) addFlag('doubtful_text', 'warn', [], [doc.id], { name: doc.name });
     const effectivePlanStart = options.effectivePlan?.docId === doc.id ? options.effectivePlan.start : undefined;
-    const { raws, excluded } = extractRaw(doc, docType, referenceDate, effectivePlanStart, options.narrative === true);
+    const { raws: extracted, excluded } = extractRaw(doc, docType, referenceDate, effectivePlanStart, options.narrative === true);
+    const raws = refineRaws(doc.text, extracted);
     if (excluded) addFlag('identifier_excluded', 'warn', [], [doc.id], { name: doc.name, count: String(excluded) });
     const collect = COLLECTION_TIME.exec(fold(doc.text));
     const seen = new Map<string, number>();
