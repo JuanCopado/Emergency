@@ -65,6 +65,15 @@ describe('REG matrix · critical facts', () => {
     expect(text).toMatch(/Medicación habitual:\n- En domicilio tomaba enalapril 10 mg\/día\./);
     expect(text).not.toContain('enalapril 10 mg/día. (antecedente, no actual)');
   });
+  it('REG-CONC-01B/01C: discordances and clarification questions are written in the report language (PT/EN)', () => {
+    const pt = render('pt', 'Peso 78 kg.', 'Correção: peso real medido 80 kg (não 78 kg).');
+    expect(pt).toContain('peso: correção escrita para 80 kg (substitui 78 kg); pendente de confirmação médica, cálculo dependente bloqueado');
+    expect(pt).toContain('Confirma a correção de peso (80 kg)?');
+    expect(pt).not.toMatch(/corrección escrita|¿Confirma/);
+    const en = render('en', 'Weight 78 kg.', 'Weight 80 kg.');
+    expect(en).toContain('What is the current weight (78 kg / 80 kg)?');
+    expect(en).not.toMatch(/¿|valores distintos/);
+  });
   it('the plan-input gate stays closed for every row', () => {
     for (const texts of [['TC no realizada; pendiente de realización.'], ['Glucemia 310 mg/dL.'], ['En tratamiento con apixabán 5 mg/12h.']]) {
       expect(planInputGate(toPlanInput(build(...texts), null as never, 'ep')).calculationsAllowed).toBe(false);

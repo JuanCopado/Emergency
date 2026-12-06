@@ -125,6 +125,41 @@ LABELS.pt = {
   conflicts: 'DADOS DISCORDANTES (conservam-se todas as versões)', clarify: 'ESCLARECIMENTOS COM VALOR CLÍNICO',
   unclassified: 'TEXTO POR CLASSIFICAR (conservado na íntegra; atribua-o ou descarte-o)',
   proposalsExcluded: 'Esta história contém apenas informação documentada. As propostas de módulos de apoio ou planos apresentam-se à parte e não fazem parte dela.',
+  conflict: c => {
+    const field = LABELS.pt.reconField[c.params.field ?? ''] ?? c.params.field;
+    const named = c.params.candidate && c.params.field !== 'allergy' && c.params.field !== 'anticoagulation';
+    return ({
+      vital_value_conflict: `${param(c.params.parameter ?? '', 'pt')} com valores diferentes sem hora que os distinga: ${c.params.values}`,
+      demographic_conflict: `${param(c.params.field ?? '', 'pt')} discordante: ${c.params.values}`,
+      laterality_conflict: `lateralidade discordante (${c.params.part}): esquerda e direita em entradas diferentes`,
+      allergy_unknown: 'alergias desconhecidas ou por confirmar',
+      med_habitual_and_suspended: `${c.params.drug}: consta como medicação habitual e como suspenso`,
+      med_status_conflict: `${c.params.drug}: estado da medicação discordante entre entradas`,
+      med_dose_discrepancy: `${c.params.drug}: doses diferentes em entradas distintas`,
+      number_ambiguous: `${c.params.name}: o número «${c.params.value}» admite duas leituras (separador de milhares ou decimal); conserva-se tal como está escrito`,
+      lab_value_conflict: `${c.params.name}: valores diferentes com a mesma data e hora`,
+      lab_value_undated_conflict: `${c.params.name}: valores diferentes sem data ou hora que os ordene`,
+      fact_reconciliation: c.params.status === 'conflicted'
+        ? `${field}: valores discordantes por conciliar (${c.params.options}); cálculo dependente bloqueado`
+        : `${field}: correção escrita${named ? ` para ${c.params.candidate}` : ''}${c.params.superseded ? ` (substitui ${c.params.superseded})` : ''}; pendente de confirmação médica, cálculo dependente bloqueado`,
+    } as Record<string, string>)[c.code] ?? LABELS.es.conflict(c);
+  },
+  question: c => {
+    const field = LABELS.pt.reconField[c.params.field ?? ''] ?? c.params.field;
+    const named = c.params.candidate && c.params.field !== 'allergy' && c.params.field !== 'anticoagulation';
+    return ({
+      vital_value_conflict: c.params.parameter === 'weight' ? `Qual é o peso atual (${c.params.values})?` : null,
+      demographic_conflict: `Qual é o dado correto de ${param(c.params.field ?? '', 'pt')} (${c.params.values})?`,
+      laterality_conflict: `Qual é o lado afetado (${c.params.part})?`,
+      allergy_unknown: 'Foi possível confirmar as alergias?',
+      med_dose_discrepancy: 'Qual das doses discordantes está em vigor?',
+      med_habitual_and_suspended: `Toma atualmente ${c.params.drug ?? 'o fármaco'}? Consta como habitual e como suspenso.`,
+      allergy_vs_med: 'Há uma alergia documentada e um fármaco relacionado na medicação: confirma-se?',
+      lab_value_conflict: 'Qual é o valor analítico correto?',
+      number_ambiguous: `Qual é o número exato de ${c.params.name} («${c.params.value}»)?`,
+      fact_reconciliation: c.params.status === 'conflicted' ? `Qual é o valor vigente de ${field} (${c.params.options})?` : `Confirma a correção de ${field}${named ? ` (${c.params.candidate})` : ''}?`,
+    } as Record<string, string | null>)[c.code] ?? null;
+  },
   source: batch => `entrada ${batch}`,
 };
 LABELS.en = {
@@ -152,6 +187,41 @@ LABELS.en = {
   conflicts: 'DISCORDANT DATA (all versions kept)', clarify: 'CLARIFICATIONS OF CLINICAL VALUE',
   unclassified: 'UNCLASSIFIED TEXT (kept in full; assign or discard it)',
   proposalsExcluded: 'This history contains documented information only. Proposals from support modules or plans are shown separately and are not part of it.',
+  conflict: c => {
+    const field = LABELS.en.reconField[c.params.field ?? ''] ?? c.params.field;
+    const named = c.params.candidate && c.params.field !== 'allergy' && c.params.field !== 'anticoagulation';
+    return ({
+      vital_value_conflict: `${param(c.params.parameter ?? '', 'en')} with different values and no time to tell them apart: ${c.params.values}`,
+      demographic_conflict: `discordant ${param(c.params.field ?? '', 'en')}: ${c.params.values}`,
+      laterality_conflict: `discordant laterality (${c.params.part}): left and right in different batches`,
+      allergy_unknown: 'allergies unknown or awaiting confirmation',
+      med_habitual_and_suspended: `${c.params.drug}: recorded both as usual medication and as stopped`,
+      med_status_conflict: `${c.params.drug}: medication status differs between batches`,
+      med_dose_discrepancy: `${c.params.drug}: different doses in different batches`,
+      number_ambiguous: `${c.params.name}: the figure «${c.params.value}» has two readings (thousands or decimal separator); kept as written`,
+      lab_value_conflict: `${c.params.name}: different values with the same date and time`,
+      lab_value_undated_conflict: `${c.params.name}: different values with no date or time to order them`,
+      fact_reconciliation: c.params.status === 'conflicted'
+        ? `${field}: unreconciled discordant values (${c.params.options}); dependent calculation blocked`
+        : `${field}: written correction${named ? ` to ${c.params.candidate}` : ''}${c.params.superseded ? ` (replaces ${c.params.superseded})` : ''}; awaiting clinician confirmation, dependent calculation blocked`,
+    } as Record<string, string>)[c.code] ?? LABELS.es.conflict(c);
+  },
+  question: c => {
+    const field = LABELS.en.reconField[c.params.field ?? ''] ?? c.params.field;
+    const named = c.params.candidate && c.params.field !== 'allergy' && c.params.field !== 'anticoagulation';
+    return ({
+      vital_value_conflict: c.params.parameter === 'weight' ? `What is the current weight (${c.params.values})?` : null,
+      demographic_conflict: `What is the correct ${param(c.params.field ?? '', 'en')} (${c.params.values})?`,
+      laterality_conflict: `Which side is affected (${c.params.part})?`,
+      allergy_unknown: 'Have the allergies been confirmed?',
+      med_dose_discrepancy: 'Which of the discordant doses is current?',
+      med_habitual_and_suspended: `Is ${c.params.drug ?? 'the drug'} currently taken? It is recorded as usual and as stopped.`,
+      allergy_vs_med: 'There is a documented allergy and a related drug in the medication: is it confirmed?',
+      lab_value_conflict: 'Which discordant laboratory value is correct?',
+      number_ambiguous: `What is the exact figure of ${c.params.name} («${c.params.value}»)?`,
+      fact_reconciliation: c.params.status === 'conflicted' ? `What is the current value of ${field} (${c.params.options})?` : `Do you confirm the correction of ${field}${named ? ` (${c.params.candidate})` : ''}?`,
+    } as Record<string, string | null>)[c.code] ?? null;
+  },
   source: batch => `batch ${batch}`,
 };
 export const hcLabels = (lang: HcLanguage) => LABELS[lang];
