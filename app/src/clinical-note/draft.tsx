@@ -9,7 +9,23 @@ import type { WorkspaceSection, WorkspaceUndo } from './textStructuring';
 import type { FinalCollectionsUndo, PlanTextTransfer } from './finalDocument';
 import type { IntegrationCollectionSnapshot } from './integration/reports';
 import type { Reassessment } from './reassessment';
-import { emptyState as emptyIntegration, type IntegrationState } from './integration/engine';
+import { emptyState as emptyIntegration, type IntegrationState, type SourceDoc } from './integration/engine';
+import type { ReconReceipt } from './factReconciliation';
+import type { HcSectionId } from './history/clinicalHistory';
+import type { HcLanguage } from './history/historyDocument';
+
+/**
+ * HC-LIBRE-01: the free-text clinical history of the episode (batches, corrections, reconciliation receipts, final text and
+ * review). Kept in the episode draft so that changing tab never loses it; «new episode» starts from an empty slot.
+ */
+export type HcLibreSlot = {
+  draft: string; state: IntegrationState; withdrawn: SourceDoc[]; language: HcLanguage | null;
+  finalText: string; finalSeed: { version: string; hashes: Record<HcSectionId, string> } | null;
+  review: { stale?: boolean; version: string; hash: string; hashes: Record<HcSectionId, string> } | null;
+  receipts: ReconReceipt[];
+};
+// eslint-disable-next-line react-refresh/only-export-components
+export const emptyHcLibreSlot = (): HcLibreSlot => ({ draft: '', state: emptyIntegration(), withdrawn: [], language: null, finalText: '', finalSeed: null, review: null, receipts: [] });
 
 export type NoteTab = 'text'|'history'|'exam'|'mcdt'|'problems'|'diagnostic'|'plan'|'discharge'|'export';
 export type McdtCard = {
@@ -52,6 +68,7 @@ export type Draft = {
   integration: IntegrationState;
   integratedCollectionSnapshot: IntegrationCollectionSnapshot;
   integratedTransferUndo: { fields: WorkspaceUndo['fields']; before: IntegrationCollectionSnapshot; applied: IntegrationCollectionSnapshot } | null;
+  hcLibre: HcLibreSlot;
   ocrOriginals: Record<string, OcrOriginal>;
 };
 let sequence = 0;
@@ -71,7 +88,7 @@ function emptyDraft(): Draft {
     therapyConfirmations:{individualized:false,medication_safety_reviewed:false},therapyEditing:false,therapyIncludePrevious:false,
     reassessments:[],
     workspaceText:'',workspaceSource:null,workspaceSections:null,workspaceFinal:'',workspaceFinalOrigin:null,workspaceFinalEdited:false,workspaceUndo:null,workspacePlanTransfer:null,workspaceCollectionsUndo:null,
-    integration:emptyIntegration(),integratedCollectionSnapshot:{},integratedTransferUndo:null,ocrOriginals:{},
+    integration:emptyIntegration(),hcLibre:emptyHcLibreSlot(),integratedCollectionSnapshot:{},integratedTransferUndo:null,ocrOriginals:{},
   };
 }
 function hasContent(draft: Draft) {
@@ -80,7 +97,7 @@ function hasContent(draft: Draft) {
     .some(Boolean) || draft.sex!=='unknown' || draft.vitalSets.length>0 || draft.mcdt.length>0 || draft.assessment!==null ||
     draft.timeline.length>0 || Object.values(draft.reports).some(items=>items.length>0) ||
     draft.therapySelection.label.trim()!=='' || draft.therapyWeight!=='' || draft.therapeuticPlan!==null || draft.reassessments.length>0 ||
-    draft.integration.docs.length>0 || draft.integration.manual.length>0 || !!draft.adultPlanReview || Object.keys(draft.adultPlanDrafts).length>0;
+    draft.integration.docs.length>0 || draft.integration.manual.length>0 || !!draft.adultPlanReview || Object.keys(draft.adultPlanDrafts).length>0 || draft.hcLibre.state.docs.length>0 || draft.hcLibre.draft.trim()!=='';
 }
 type Session = { draft:Draft; setDraft:Dispatch<SetStateAction<Draft>>; reset:()=>void; hasContent:boolean };
 const DraftContext = createContext<Session|null>(null);
@@ -100,7 +117,7 @@ export function ClinicalNoteDraftProvider({children}:{children:ReactNode}) {
     let next=typeof action==='function'?action(current):action;
     if(next.encounter!==current.encounter)return next;
     // Every actual edit invalidates, including A -> B -> A. Reviews never revive by matching text.
-    const relevant: (keyof Draft)[]=['age','ageUnit','sex','therapyWeight','allergies','meds','chief','hpi','pmh','exam','problems','plan','therapeuticPlan','workspaceText','workspaceFinal','vitalDraft','vitalSets','reports','mcdt'];
+    const relevant: (keyof Draft)[]=['age','ageUnit','sex','therapyWeight','allergies','meds','chief','hpi','pmh','exam','problems','plan','therapeuticPlan','workspaceText','workspaceFinal','vitalDraft','vitalSets','reports','mcdt','hcLibre'];
     const sourceChanged=next.integration!==current.integration&&treatmentSources(next.integration)!==treatmentSources(current.integration);
     const reportChanged=next.discharge.report!==current.discharge.report;
     const sourceEdited=sourceChanged||reportChanged||relevant.some(key=>next[key]!==current[key]);
@@ -174,4 +191,25 @@ export function useNoteDraftField<K extends keyof Draft>(key:K):[Draft[K],Dispat
     });
   },[encounter,key,setDraft]);
   return [draft[key],update];
+}
+
+/**
+ * Same as useNoteDraftField inside an episode; a standalone render (tests, isolated tools) keeps the value locally.
+ * Never touches browser storage or the network.
+ */
+// eslint-disable-next-line react-refresh/only-export-components
+export function useOptionalNoteDraftField<K extends keyof Draft>(key:K, fallback:()=>Draft[K]):[Draft[K],Dispatch<SetStateAction<Draft[K]>>] {
+  const session = useContext(DraftContext);
+  const [local,setLocal] = useState<Draft[K]>(fallback);
+  const encounter = session?.draft.encounter;
+  const setDraft = session?.setDraft;
+  const update = useCallback<Dispatch<SetStateAction<Draft[K]>>>(action => {
+    if (!setDraft) { setLocal(action); return; }
+    setDraft(current => {
+      if (current.encounter!==encounter) return current;
+      const value = typeof action==='function' ? (action as (previous:Draft[K])=>Draft[K])(current[key]) : action;
+      return {...current,[key]:value};
+    });
+  },[encounter,key,setDraft]);
+  return session ? [session.draft[key],update] : [local,update];
 }
