@@ -34,7 +34,7 @@ try {
     await page.getByLabel(/He revisado el caso completo/).check();
   };
   await gate();assert.doesNotMatch(await text(),/(?:78|80) mg por dosis/i);
-  const shoot=async s=>{if(process.env.UI_QA_SCREENSHOTS){mkdirSync(process.env.UI_QA_SCREENSHOTS,{recursive:true});await page.screenshot({path:join(process.env.UI_QA_SCREENSHOTS,s+'-'+width+'.png')});}};
+  const shoot=async s=>{if(process.env.UI_QA_SCREENSHOTS){mkdirSync(process.env.UI_QA_SCREENSHOTS,{recursive:true});await recon.screenshot({path:join(process.env.UI_QA_SCREENSHOTS,s+'-'+width+'.png')});if(s==='peso-confirmado')await page.getByText(/80 mg por dosis/i).first().screenshot({path:join(process.env.UI_QA_SCREENSHOTS,'dosis-vigente-'+width+'.png')});}};
   await shoot('peso-pendiente');await recon.getByRole('button',{name:/Confirmar 80/}).click();
   await gate();await page.getByText(/80 mg por dosis/i).first().waitFor();
   assert.doesNotMatch(await text(),/78 mg por dosis/i);await shoot('peso-confirmado');
