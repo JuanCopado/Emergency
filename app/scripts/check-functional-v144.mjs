@@ -96,6 +96,7 @@ try {
     const row = { id: entry.id };
     try {
       await page.goto('http://127.0.0.1:4177/clinical-note');
+      await page.getByTestId('note-tab-history').click();
       await page.getByLabel(ui('Idade'), { exact: true }).fill(String(c.age_years));
       await page.getByLabel(ui('Sexo'), { exact: true }).selectOption(c.sex || 'unknown');
       await page.getByLabel(ui('Motivo de consulta')).fill(c.chief_complaint);
@@ -186,7 +187,7 @@ try {
             await binary.saveAs(join(process.env.FUNCTIONAL_QA_DOWNLOAD_DIR, `synthetic-acs.${format}`));
           }
           const verifier = spawnSync(process.env.CLINICAL_QA_PYTHON || 'python', ['-B', '-c',
-            'import sys,zipfile; from xml.etree import ElementTree; from pypdf import PdfReader; p,fmt,expected=sys.argv[1:]; text="\\n".join(x.extract_text() for x in PdfReader(p).pages) if fmt=="pdf" else "".join(ElementTree.fromstring(zipfile.ZipFile(p).read("word/document.xml")).itertext()); assert expected in text; assert "Validación médica" in text',
+            'import sys,zipfile; from xml.etree import ElementTree; from pypdf import PdfReader; p,fmt,expected=sys.argv[1:]; text="\\n".join(x.extract_text() for x in PdfReader(p).pages) if fmt=="pdf" else "".join(ElementTree.fromstring(zipfile.ZipFile(p).read("word/document.xml")).itertext()); assert expected in text; assert "Estado de revisión" in text; assert "NO_GO_CLINICAL_RELEASE" in text; assert "Validación médica" not in text',
             await binary.path(), format, c.expected_likely,
           ], { windowsHide: true, encoding: 'utf8', timeout: 15000 });
           assert.equal(verifier.status, 0, verifier.stderr || verifier.error?.message);

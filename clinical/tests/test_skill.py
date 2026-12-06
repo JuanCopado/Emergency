@@ -5974,7 +5974,9 @@ class ModularCoreTests(unittest.TestCase):
             note,'ecg','official_report',
             official_report='ECG oficial: ritmo sinusal.',
             ai_interpretation='IA: sem alterações agudas adicionais.',
-            privacy_checked=True,burned_in_identifiers_checked=True
+            privacy_checked=True,burned_in_identifiers_checked=True,
+            # HC-EXPORT-02: a SHA-256 string does not accredit an official origin (Work 06/12); it stays declared.
+            source_reference='sha256:'+__import__('hashlib').sha256(b'ECG oficial: ritmo sinusal.').hexdigest()
         )
         review_synthetic_therapy(note)
         with tempfile.TemporaryDirectory() as directory:
@@ -5986,9 +5988,9 @@ class ModularCoreTests(unittest.TestCase):
             self.assertIn('Sinais vitais seriados',xml)
             self.assertIn('Radiografia (Rx)',xml)
             self.assertIn('ECG',xml)
-            self.assertIn('Informe oficial / dados extraídos: ECG oficial: ritmo sinusal.',xml)
+            self.assertIn('Informe declarado oficial (proveniência não acreditada): ECG oficial: ritmo sinusal.',xml); self.assertNotIn('Informe oficial /',xml)
             self.assertIn('Interpretação IA: IA: sem alterações agudas adicionais.',xml)
-            self.assertIn('Validação médica e privacidade',xml)
+            self.assertIn('Estado de revisão e privacidade',xml); self.assertIn('NO_GO_CLINICAL_RELEASE',xml)  # HC-EXPORT-01
 
     def test_v139_clinical_note_docx_pdf_export_smoke(self):
         note=self._clean_note_for_export()

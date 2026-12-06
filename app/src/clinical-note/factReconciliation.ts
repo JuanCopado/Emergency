@@ -140,11 +140,13 @@ function stateOf(field: ReconField, observations: ReconObservation[], receipts: 
     const candidates = [...new Set(latest.map(entry => entry.value))];
     // Everything written before the latest correction (and the values it names as replaced) is superseded, never deleted.
     const superseded = observations.filter(entry => !latest.includes(entry) && (entry.order <= latestOrder || entry.role === 'correction_old'));
-    const after = observations.filter(entry => entry.order > latestOrder && entry.role !== 'correction_old');
+    const namedOld=new Set(observations.filter(entry=>entry.role==='correction_old'&&entry.order===latestOrder).map(entry=>entry.value));
+    const independent=observations.filter(entry=>entry.docId==='episode' && !candidates.includes(entry.value) && !namedOld.has(entry.value));
+    const after = observations.filter(entry => entry.order > latestOrder && entry.role !== 'correction_old').concat(independent);
     const options = [...new Set([...candidates, ...after.map(entry => entry.value)])];
     if (options.length > 1) {
       const chosen = receipt && options.includes(receipt.value) ? receipt.value : null;
-      return { ...empty, superseded, status: chosen ? 'reconciled' : 'conflicted', value: chosen, candidate: chosen, options, calcAllowed: Boolean(chosen), needsReview: !chosen };
+      return { ...empty, superseded:superseded.filter(entry=>!independent.includes(entry)), status: chosen ? 'reconciled' : 'conflicted', value: chosen, candidate: chosen, options, calcAllowed: Boolean(chosen), needsReview: !chosen };
     }
     const candidate = candidates[0] ?? null;
     const confirmed = Boolean(receipt && receipt.value === candidate);

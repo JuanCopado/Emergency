@@ -1,5 +1,5 @@
 import EpisodeFactsPanel from './EpisodeFactsPanel';
-import {episodeActionBlocks,isEpisodeField,type EpisodePlanFacts} from './episodePlanFacts';
+import {contextForPlan,episodeActionBlocks,isEpisodeField,type EpisodePlanFacts} from './episodePlanFacts';
 import PlanActions from './PlanActions';
 import {PlanContinuationActions,PlanReviewClosure,PlanTreatments} from './PlanReviewSections';
 import {omittedTreatments,reviewProjection} from './actionReview';
@@ -11,7 +11,7 @@ import {emptyFrequentContext,frequentEvidence,frequentFields,verifiedFrequentPla
 const sources:Record<string,{title:string;url:string;section:string;scope:string}>=frequentEvidence.sources;
 export default function CompleteFrequentPlan({condition,episode,catalog,caseText,onCaseChange,onConditionChange}:{condition:string;catalog:CatalogChoice[];episode:EpisodePlanFacts;caseText:string;onCaseChange:(value:string)=>void;onConditionChange:(value:string)=>void}){
  const [local,setContext]=usePlanContext<FrequentContext>(condition,{...emptyFrequentContext,caseText});
- const c:FrequentContext={...local,...episode.values,caseText:episode.caseText||local.caseText};
+ const c:FrequentContext=contextForPlan(local,episode);
  const plan=verifiedFrequentPlan(condition,c);
  const episodeBlocks=episodeActionBlocks(episode,plan.lines);
  plan.missing.push(...episodeBlocks.map(block=>block.reason));

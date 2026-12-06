@@ -29,6 +29,7 @@ import FinalPlanTransferPanel from '../clinical-note/FinalPlanTransferPanel';
 import { appendProposalCollections, createPlanTransfer, FINAL_EVOLUTION_SOURCE, getFinalPlanText, PROPOSAL_EVOLUTION_SOURCE, planTransferMatches, readFinalDocumentFields, rewriteFinalDocumentFields, snapshotFinalCollections, undoFinalDocumentFields, undoPlanTransfer, type FinalDocumentCollections, type PlanTransferState } from '../clinical-note/finalDocument';
 import IntegrationPanel from '../clinical-note/IntegrationPanel';
 import { useIntegrationCopy } from '../clinical-note/integrationCopy';
+import ClinicalHistoryWorkspace from '../clinical-note/history/ClinicalHistoryWorkspace';
 import { TEXT_WORKSPACE_COPY, useTextWorkspaceCopy } from '../clinical-note/textWorkspaceCopy';
 import { NOTE_FIELDS, planApplication, planFinalUndo, snapshotWorkspaceFields, type FinalNoteField, type FinalNoteValues, type NoteField, type WorkspaceSection } from '../clinical-note/textStructuring';
 import { useTherapyCopy } from '../clinical-note/therapyCopy';
@@ -956,6 +957,7 @@ function ClinicalNoteEditor(){
  const content=<>
    {tab==='text'&&<div className="space-y-4">
     {import.meta.env.DEV&&<EpisodePlanInNote/>}
+    <ClinicalHistoryWorkspace onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/>
     <IntegrationPanel quickEntry current={noteFields} structuredPlanActive={Boolean(therapeuticPlan)} onApply={applyWorkspace} onDraftChange={touchDischarge} onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/>
     <details className={card} data-testid="note-advanced-text" open={advancedTextOpen} onToggle={event=>setAdvancedTextOpen(event.currentTarget.open)}>
       <summary className="min-h-11 cursor-pointer py-3 font-semibold">{integrationCopy.quickEntry.advanced}</summary>

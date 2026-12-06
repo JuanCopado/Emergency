@@ -1,0 +1,90 @@
+HISTORIA CLÍNICA
+Borrador estructurado automáticamente a partir de texto libre · requiere revisión médica
+CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · sin validación clínica de uso
+Versión hc-5ca75839 · 4 aportación(es) de texto · procesamiento local, sin modelos externos
+
+1. DATOS IDENTIFICATIVOS Y DEMOGRÁFICOS
+Edad: 68 años (según el texto, aportación 2)
+Sexo: varón (según el texto, aportación 2)
+
+2. MOTIVO DE CONSULTA
+- Varón de 68 años que acude por dolor torácico opresivo de 2 horas de evolución, irradiado a brazo izquierdo, con cortejo vegetativo. ⟨aportación 2⟩
+
+3. ANTECEDENTES PERSONALES, QUIRÚRGICOS, FAMILIARES Y HÁBITOS
+Antecedentes personales:
+- HTA y DM tipo 2 desde hace 10 años. ⟨aportación 2⟩
+- Dislipemia. ⟨aportación 2⟩
+Antecedentes quirúrgicos:
+- Colecistectomía en 2015. ⟨aportación 2⟩
+Antecedentes familiares:
+- Padre fallecido por IAM a los 60 años. ⟨aportación 2⟩
+Hábitos:
+- Exfumador desde hace 5 años. ⟨aportación 2⟩
+
+4. ALERGIAS Y MEDICACIÓN HABITUAL
+Alergias:
+- Alergia a penicilina (exantema). ⟨aportación 2⟩
+Medicación habitual:
+- Toma metformina 850 mg cada 12 h ⟨aportación 2⟩
+- enalapril 10 mg/día ⟨aportación 2⟩
+- atorvastatina 40 mg por la noche. ⟨aportación 2⟩
+- No toma anticoagulantes. ⟨aportación 2⟩
+- Nega tomar outros medicamentos. ⟨aportación 4⟩
+
+5. ENFERMEDAD ACTUAL
+- Refiere disnea leve. ⟨aportación 2⟩
+- Niega fiebre. ⟨aportación 2⟩
+- Doente refere que a dor começou em repouso. ⟨aportación 4⟩
+
+6. EXPLORACIÓN FÍSICA Y CONSTANTES
+Constantes:
+- TA 158/92 mmHg, FC 104 lpm, FR 20 rpm, SatO2 95%, Tª 36,8 ºC. ⟨aportación 2⟩
+Exploración:
+- Consciente, sudoroso. ⟨aportación 2⟩
+- AC rítmica sin soplos. ⟨aportación 2⟩
+- AP murmullo vesicular conservado sin crepitantes. ⟨aportación 2⟩
+- Abdomen blando, no doloroso. ⟨aportación 2⟩
+- Sin edemas. ⟨aportación 2⟩
+
+7. PRUEBAS COMPLEMENTARIAS
+Hemograma:
+  Hb: 13,2 g/dL
+  Leucocitos: 11,4 10^3/µL
+  Plaquetas: 245 10^3/µL
+Bioquímica / metabolismo:
+  Glucosa: 210 mg/dL (ref. aportada 70–110; por encima del intervalo aportado)
+Función renal:
+  Creatinina: 1,3 mg/dL
+  Urea: 48 mg/dL
+Electrolitos:
+  Na: 136 mmol/L
+  K: 4,9 mmol/L
+Coagulación:
+  INR: 1,1
+Marcadores cardíacos:
+  Troponina: 85 ng/L (ref. aportada 0–14; por encima del intervalo aportado) · 240 ng/L [3 h]; Tendencia calculada de los valores documentados: 85 → 240 ng/L (ascenso)
+  («Hb 13,2 g/dL, leucocitos 11,4 10^3/µL, plaquetas 245 10^3/µL.» «Glucosa 210 mg/dL (VR 70-110), creatinina 1,3 mg/dL, urea 48 mg/dL, Na 136 mmol/L, K 4,9 mmol/L.» «Troponina T 85 ng/L (VR 0-14), a las 3 h 240 ng/L.» «INR 1,1.»)
+ECG:
+- ECG: ritmo sinusal a 100 lpm, elevación del ST de 2 mm en II, III y aVF con descenso especular en I y aVL. (texto aportado del resultado; no es un informe oficial, aportación 3)
+Radiografía:
+- Rx tórax: sin condensaciones ni derrame pleural. Índice cardiotorácico normal. (texto aportado del resultado; no es un informe oficial, aportación 3)
+TC:
+- TC de tórax con contraste: no se observa disección aórtica ni tromboembolismo pulmonar. (texto aportado del resultado; no es un informe oficial, aportación 3)
+No se ha analizado ninguna imagen: se reproduce el texto de los informes aportados.
+
+8. EVOLUCIÓN Y TRATAMIENTOS REALIZADOS
+Tratamientos realizados:
+- Se administra AAS 300 mg vo y nitroglicerina sublingual con mejoría parcial del dolor. ⟨aportación 3⟩
+- Se activa código infarto. ⟨aportación 3⟩
+Evolución:
+- Tras la nitroglicerina persiste dolor leve. ⟨aportación 3⟩
+
+9. VALORACIÓN CLÍNICA Y PROBLEMAS ACTIVOS
+Diagnósticos:
+- síndrome coronario agudo con elevación del ST inferior. ⟨aportación 3⟩
+
+10. PLAN, INTERCONSULTAS Y DESTINO DOCUMENTADO
+- traslado a hemodinámica para angioplastia primaria. ⟨aportación 3⟩
+- Ingreso en unidad coronaria. ⟨aportación 3⟩
+
+Esta historia contiene solo información documentada. Las propuestas de módulos de ayuda o planes se presentan aparte y no forman parte de ella.

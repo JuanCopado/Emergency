@@ -18,6 +18,8 @@ const BANK = process.env.NOTES_BANK_DIR;
 const OUT = process.env.NOTES_BANK_OUT;
 // NOTES_BANK_ANCHOR=none runs WITHOUT the simulated clinician choice of the episode patient (measures the blocking behaviour).
 const NO_ANCHOR = process.env.NOTES_BANK_ANCHOR === 'none';
+// NOTES_BANK_NARRATIVE=1 runs the HC-LIBRE free-text mode (headingless sentences placed by lexical cues, marked as inferred).
+const NARRATIVE = process.env.NOTES_BANK_NARRATIVE === '1';
 /** Path of ocr/sidecar/ocr_engines.py: scanned PDFs are then read by the local two-engine OCR.
  *  NOTES_BANK_OCR_IDENTITY=none (default) is the AUTOMATIC run: the OCR document keeps its identity unconfirmed and stays in quarantine.
  *  NOTES_BANK_OCR_IDENTITY=physician simulates the physician confirming identity on the image and every proposed field one by one:
@@ -60,11 +62,11 @@ describe.skipIf(!BANK || !OUT)('bank runner', () => {
       const versions: { hechos: ReturnType<typeof factsOf> }[] = [];
       for (const doc of docs) {
         state = engine.upsertDoc(state, doc);
-        const step = engine.integrate(state);
+        const step = engine.integrate(state, { narrative: NARRATIVE });
         const quarantined = new Set<string>(((step as { quarantined?: { docId: string }[] }).quarantined ?? []).map(entry => entry.docId));
         versions.push({ hechos: factsOf(step, quarantined, language) });
       }
-      const note = engine.integrate(state);
+      const note = engine.integrate(state, { narrative: NARRATIVE });
       for (const doc of docs) types[doc.id] = (note as { docTypes?: Record<string, string | null> }).docTypes?.[doc.id] ?? null;
       const candidate = toCandidate(expected.escenario, language, docs, note, (performance.now() - started) / 1000, types);
       candidate.versiones = versions;

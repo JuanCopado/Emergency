@@ -46,7 +46,7 @@ export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan
  };
  if(condition==='embolia-pulmonar'){
    if(weight===null||crcl===null)hold(['apixaban','rivaroxaban','enoxaparin','fondaparinux','ufh'],'Para TEP hacen falta peso real y ClCr revisado; no sustituir por eGFR indexado.');
-   if(!['low','intermediate','incipient','shock'].includes(c.branch))hold('destination','Elegir la categoría clínica del TEP en el marco AHA/ACC2026.');
+   if(!['low','intermediate','incipient','shock'].includes(c.branch))hold(['destination','enoxaparin','ufh','fondaparinux'],'Elegir la categoría clínica del TEP en el marco AHA/ACC2026.');
    if(!c.riskReviewed)hold(['pe-rv','destination','pe-alteplase','apixaban','rivaroxaban','enoxaparin','fondaparinux','ufh'],'Confirmar estabilidad, VD/biomarcadores y riesgo clínico; bajo riesgo no equivale por sí solo a alta.');
    if(sbp!==null&&sbp<90&&['low','intermediate'].includes(c.branch))hold(['apixaban','rivaroxaban','enoxaparin','fondaparinux','ufh','destination'],'La presión es incompatible con asumir TEP estable sin reevaluación; revisar categoría y soporte.');
    anticoagulationClear();
@@ -74,9 +74,10 @@ export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan
        if(option==='rivaroxaban')add({id:'rivaroxaban',name:'Rivaroxabán · tratamiento inicial TEP',dose:'15 mg por toma durante21 días; después20 mg por toma',route:'Oral CON ALIMENTOS',timing:'15 mg cada12 h hasta día21; luego20 mg cada24 h.',administration:'Ambas dosis requieren alimentos. Revisar CYP3A4/P-gp, hepatopatía/coagulopatía y transición desde otros anticoagulantes. No reducir automáticamente la fase inicial.',condition:'Única alternativa anticoagulante y bajo riesgo evaluado dentro del alcance; duración y seguimiento individualizados.',sources:['rivaroxaban','pe2026']});
      }
      if(['enoxaparin','fondaparinux','ufh'].includes(option)&&c.hit!=='no')hold(['enoxaparin','fondaparinux','ufh'],'Excluir TIH relevante/anticuerpos antes de heparinas; fondaparinux no se prescribe automáticamente como tratamiento de TIH en este visor.');
+     const allowed=(drug:string)=>!blocks.some(block=>block.targets.some(id=>['*','treatments',drug].includes(id)));
      if(option==='enoxaparin'){
        if(crcl!==null&&crcl<15)hold('enoxaparin','Enoxaparina no recomendada en este alcance con ClCr<15; valorar HNF/estrategia experta.');
-       add({id:'enoxaparin',name:'Enoxaparina · pauta de TEP sintomático',dose:weight===null?'Peso pendiente':`${f(weight)} mg por dosis (1 mg/kg)`,route:'SC profunda, NO IM',timing:crcl===null?'Intervalo renal pendiente':crcl<30?'Cada24 h si ClCr15–<30; no cubierta si<15':'Cada12 h si ClCr≥30',administration:'Comprobar jeringa/graduación, TIH, sangrado y neuroaxial. No aplicar topes de dosis propios de STEMI al TEP.',condition:'Paciente elegible para HBPM sin reperfusión inmediata prevista. Si categoríaD con fallo incipiente, reevaluar con PERT antes de elegir fármaco.',sources:['enoxaparin','pe2026']});
+       add({id:'enoxaparin',name:'Enoxaparina · pauta de TEP sintomático',dose:weight===null?'Peso pendiente':!allowed('enoxaparin')?'Cálculo bloqueado hasta verificar los requisitos':`${f(weight)} mg por dosis (1 mg/kg)`,route:'SC profunda, NO IM',timing:crcl===null?'Intervalo renal pendiente':crcl<30?'Cada24 h si ClCr15–<30; no cubierta si<15':'Cada12 h si ClCr≥30',administration:'Comprobar jeringa/graduación, TIH, sangrado y neuroaxial. No aplicar topes de dosis propios de STEMI al TEP.',condition:'Paciente elegible para HBPM sin reperfusión inmediata prevista. Si categoríaD con fallo incipiente, reevaluar con PERT antes de elegir fármaco.',sources:['enoxaparin','pe2026']});
      }
      if(option==='fondaparinux'){
        const individual=weight!==null&&weight>100&&crcl!==null&&crcl>=30&&crcl<=50;
@@ -85,12 +86,12 @@ export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan
        if(crcl!==null&&crcl<30)hold('fondaparinux','Fondaparinux contraindicado si ClCr<30.');
        else if(individual){
          hold('fondaparinux','Fondaparinux con peso >100 kg y ClCr de 30 a 50 mL/min: requiere valoración individual.');
-       }else if(weight!==null&&crcl!==null){
+       }else if(weight!==null&&crcl!==null&&allowed('fondaparinux')){
          const dose=weight<50?5:weight<=100?7.5:10;
          add({id:'fondaparinux',name:'Fondaparinux',dose:`${f(dose)} mg por dosis`,route:'SC',timing:'Cada24 h',administration:'Jeringa de la dosis exacta. No neutralizable por protamina; revisar sangrado y función renal.',condition:'Solo paciente estable elegible; no usar si se precisa reperfusión inmediata o insuficiencia renal que lo contraindique.',sources:['fondaparinux']});
        }
      }
-     if(option==='ufh')add({id:'ufh',name:'Heparina no fraccionada · nomograma80/18',dose:weight===null?'Peso pendiente':`Bolo ${f(weight*80)} U (80 U/kg); perfusión inicial ${f(weight*18)} U/h (18 U/kg/h)`,route:'IV con bomba',timing:'Titular a TTPa/antiXa con laboratorio y límites del nomograma adoptado; no mantener sin controles.',administration:'Verificar unidades y concentración:1.000 frente a5.000 U/mL. No se calcula mL sin preparación final exacta. Si ya anticoagulado/procedimiento o lisis, no usar automáticamente este bolo.',condition:'Pauta inicial seleccionada, con función renal/posibilidad de procedimiento y riesgo hemorrágico revisados. No es el régimen postlisis.',sources:['ufh','pe2026']});
+     if(option==='ufh')add({id:'ufh',name:'Heparina no fraccionada · nomograma80/18',dose:weight===null?'Peso pendiente':!allowed('ufh')?'Cálculo bloqueado hasta verificar los requisitos':`Bolo ${f(weight*80)} U (80 U/kg); perfusión inicial ${f(weight*18)} U/h (18 U/kg/h)`,route:'IV con bomba',timing:'Titular a TTPa/antiXa con laboratorio y límites del nomograma adoptado; no mantener sin controles.',administration:'Verificar unidades y concentración:1.000 frente a5.000 U/mL. No se calcula mL sin preparación final exacta. Si ya anticoagulado/procedimiento o lisis, no usar automáticamente este bolo.',condition:'Pauta inicial seleccionada, con función renal/posibilidad de procedimiento y riesgo hemorrágico revisados. No es el régimen postlisis.',sources:['ufh','pe2026']});
    }
    monitoring.push('Reevaluar hemodinámica, VD, oxigenación, hemoglobina/plaquetas y función renal; sangrado y respuesta de anticoagulación. No lisis rutinaria del TEP estable.',
      'Bajo riesgo no autoriza alta automática: comprobar Hestia/sPESI, comorbilidad, acceso a medicación y seguimiento.');

@@ -76,6 +76,13 @@ _CODE_TEXT = {
     "texto-libre:evolution": {"es": "Evolución de la propuesta de texto libre", "pt": "Evolução da proposta de texto livre", "en": "Course from the free-text proposal", "zh": "自由文本建议中的病程"},
     "texto-final-revisado:tests": {"es": "Pruebas del texto final revisado", "pt": "Exames do texto final revisto", "en": "Investigations from the reviewed final text", "zh": "已审核最终文本中的检查"},
     "texto-final-revisado:evolution": {"es": "Evolución del texto final revisado", "pt": "Evolução do texto final revisto", "en": "Course from the reviewed final text", "zh": "已审核最终文本中的病程"},
+    "external_record": {"es": "Registro externo aportado", "pt": "Registo externo fornecido", "en": "Supplied external record", "zh": "提供的外部记录"},
+    "official_report": {"es": "Declarado informe oficial (no verificado)", "pt": "Declarado informe oficial (não verificado)", "en": "Declared official report (not verified)", "zh": "声明为正式报告（未核实）"},
+    "laboratory_system": {"es": "Sistema de laboratorio", "pt": "Sistema laboratorial", "en": "Laboratory system", "zh": "实验室系统"},
+    "device_measurement": {"es": "Medición de dispositivo", "pt": "Medição de dispositivo", "en": "Device measurement", "zh": "设备测量"},
+    "patient_or_family_report": {"es": "Referido por paciente o familia", "pt": "Referido por doente ou família", "en": "Patient or family report", "zh": "患者或家属陈述"},
+    "ai_document_extraction": {"es": "Extracción automática de documento", "pt": "Extração automática de documento", "en": "Automatic document extraction", "zh": "文件自动提取"},
+    "ai_image_interpretation": {"es": "Interpretación automática de imagen", "pt": "Interpretação automática de imagem", "en": "Automatic image interpretation", "zh": "图像自动解读"},
     "course_in_plan": {"es": "Evolución incluida en la sección elegida de la pauta.", "pt": "Evolução incluída na secção escolhida do plano.", "en": "Course included in the selected treatment plan section.", "zh": "病程已包含在所选治疗计划部分中。"},
 }
 
@@ -126,11 +133,119 @@ def _suggestion_lines(items):
         out.append(line)
     return out
 
-def _report_lines(reports, language):
+def _lang_key(language):
+    return language if language in {"en", "zh"} else ("es" if str(language).lower().startswith("es") else "pt")
+
+
+# HC-EXPORT-02: the label of a report text follows its recorded provenance. No text is presented as an official
+# report (see _report_text_label); text supplied in the note or an unverified external record keeps its literal
+# content and locator but is never called official.
+_REPORT_TEXT_LABEL = {
+    "laboratory_system": {"es": "Resultado del sistema de laboratorio", "pt": "Resultado do sistema laboratorial", "en": "Laboratory system result", "zh": "实验室系统结果"},
+    "external_record": {"es": "Documento externo aportado (procedencia oficial no verificada)", "pt": "Documento externo fornecido (proveniência oficial não verificada)", "en": "Supplied external document (official origin not verified)", "zh": "提供的外部文件（官方来源未核实）"},
+    "device_measurement": {"es": "Lectura del dispositivo", "pt": "Leitura do dispositivo", "en": "Device reading", "zh": "设备读数"},
+    "patient_or_family_report": {"es": "Referido por el paciente o la familia", "pt": "Referido pelo doente ou pela família", "en": "Reported by the patient or family", "zh": "患者或家属陈述"},
+    "ai_document_extraction": {"es": "Texto extraído automáticamente del documento (requiere revisión)", "pt": "Texto extraído automaticamente do documento (requer revisão)", "en": "Text extracted automatically from the document (requires review)", "zh": "从文件自动提取的文本（需复核）"},
+    "ai_image_interpretation": {"es": "Texto asociado a interpretación automática (requiere revisión)", "pt": "Texto associado a interpretação automática (requer revisão)", "en": "Text linked to an automatic interpretation (requires review)", "zh": "与自动解读相关的文本（需复核）"},
+}
+_SUPPLIED_TEXT_LABEL = {"es": "Texto aportado en la nota (no es un informe oficial)", "pt": "Texto fornecido na nota (não é um informe oficial)", "en": "Text supplied in the note (not an official report)", "zh": "病历中提供的文本（非正式报告）"}
+_PENDING_TEXT = re.compile(r"(?<!\w)(pendientes?|pendentes?|pending|a la espera|em espera|awaiting|solicitad[oa]s?|requested)(?!\w)", re.IGNORECASE)
+_PENDING_STATUS = {"es": "Estado: pendiente; no consta realización ni resultado", "pt": "Estado: pendente; não consta realização nem resultado", "en": "Status: pending; no performed study or result recorded", "zh": "状态：待完成；未记录检查实施或结果"}
+# PR217 negatives (Antigravity 05/12 and A01 06/12): «pendiente» is read in context, never as a bare word.
+_REPORT_STATUS_TEXT = {
+    "pending": _PENDING_STATUS,
+    "done_followup_pending": {"es": "Estado: realizada, con informe o resultado aportado; control, seguimiento o repetición posterior pendiente", "pt": "Estado: realizado, com relatório ou resultado fornecido; controlo, seguimento ou repetição posterior pendente", "en": "Status: performed, report or result supplied; later check, follow-up or repeat pending", "zh": "状态：已完成并提供报告或结果；后续检查、随访或重复待完成"},
+    "not_performed_pending": {"es": "Estado: no realizada; pendiente de realización; no consta resultado", "pt": "Estado: não realizado; pendente de realização; não consta resultado", "en": "Status: not performed; pending; no result recorded", "zh": "状态：未实施；待实施；未记录结果"},
+    "performed_reported": {"es": "Estado: realizada, con informe o resultado aportado; no figura como pendiente", "pt": "Estado: realizado, com relatório ou resultado fornecido; não consta como pendente", "en": "Status: performed, report or result supplied; not listed as pending", "zh": "状态：已完成并提供报告或结果；未列为待完成"},
+    "performed_no_result": {"es": "Estado: realizada; resultado no aportado en este texto; no figura como pendiente", "pt": "Estado: realizado; resultado não fornecido neste texto; não consta como pendente", "en": "Status: performed; no result supplied in this text; not listed as pending", "zh": "状态：已完成；本文本未提供结果；未列为待完成"},
+    "not_performed": {"es": "Estado: no realizada; no consta resultado", "pt": "Estado: não realizado; não consta resultado", "en": "Status: not performed; no result recorded", "zh": "状态：未实施；未记录结果"},
+    "done_report_pending": {"es": "Estado: realizada; informe o resultado pendiente", "pt": "Estado: realizado; relatório ou resultado pendente", "en": "Status: performed; report or result pending", "zh": "状态：已完成；报告或结果待出"},
+    "no_longer_pending": {"es": "Estado: no determinado; ya no figura como pendiente y no consta realización ni resultado", "pt": "Estado: não determinado; já não consta como pendente e não consta realização nem resultado", "en": "Status: undetermined; no longer listed as pending and no performed study or result is recorded", "zh": "状态：无法确定；不再列为待完成，且未记录实施或结果"},
+    "performed_followup_pending": {"es": "Estado: realizada; resultado no aportado en este texto; control o repetición posterior pendiente", "pt": "Estado: realizado; resultado não fornecido neste texto; controlo ou repetição posterior pendente", "en": "Status: performed; no result supplied in this text; later follow-up or repeat pending", "zh": "状态：已完成；本文本未提供结果；后续复查或重复待完成"},
+    "unresolved": {"es": "Estado: no determinado; el texto mezcla elementos realizados, no realizados o pendientes que no se pueden atribuir; revisar el original. No se infiere realización ni resultado", "pt": "Estado: não determinado; o texto mistura elementos realizados, não realizados ou pendentes que não é possível atribuir; rever o original. Não se infere realização nem resultado", "en": "Status: undetermined; the text mixes performed, not performed or pending items that cannot be attributed; check the original. No performed study or result is inferred", "zh": "状态：无法确定；文本混合了已完成、未完成或待完成且无法归属的项目；请核对原件。不推断已实施或结果"},
+}
+_NOT_PENDING = re.compile(r"(?<!\w)(?:ya no|no|não|nao|já não|ja nao|no longer|not)\s+(?:está\s+|esta\s+|está\s+ya\s+|é\s+|e\s+|is\s+)?(?:pendientes?|pendentes?|pending)(?!\w)", re.IGNORECASE)
+_FOLLOWUP_PENDING = re.compile(r"(?<!\w)(?:control|controlo|seguimiento|seguimento|repetici[oó]n|repeti[cç][aã]o|repetir|repeat|reevaluaci[oó]n|follow-?up|revisi[oó]n)\s+(?:posterior\s+)?(?:pendientes?|pendentes?|pending)|(?:pendientes?|pendentes?|pending)\s+(?:de\s+|a\s+)?(?:control|controlo|seguimiento|seguimento|repetici[oó]n|repeti[cç][aã]o|repetir|repeat|reevaluaci[oó]n|follow-?up|revisi[oó]n)", re.IGNORECASE)
+_REPORT_WORD = r"(?:informe|informar|relat[oó]rio|resultado|result|report|lectura|leitura)"
+_REPORT_PENDING = re.compile(r"(?:pendientes?|pendentes?|pending)\s+(?:de\s+|do\s+|the\s+)?" + _REPORT_WORD + r"|(?<!\w)" + _REPORT_WORD + r"\s+(?:a[uú]n\s+|ainda\s+|still\s+)?(?:pendientes?|pendentes?|pending)(?!\w)", re.IGNORECASE)
+# HC-EXPORT-STATUS-NEG (Work 06/12): a negated participle («no realizada», «não foi realizada», «not performed»)
+# is never evidence of performance; it is removed before looking for performance or result.
+_NEGATED_DONE = re.compile(r"(?<!\w)(?:no|não|nao|not|sin|sem|por|never|nunca)\s+(?:(?:yet|a[uú]n|ainda|se|foi|fue|ha|han|has|have|had|been|was|were|sido|is|é)\s+){0,3}(?:realiz\w*|efectu\w*|efetu\w*|hech[oa]s?|feit[oa]s?|performed|done|informad[oa]s?|reported)(?!\w)", re.IGNORECASE)
+_PERFORMED = re.compile(r"(?<!\w)(?:realizad[oa]s?|realizou-se|efectuad[oa]s?|efetuad[oa]s?|hech[oa]s?|feit[oa]s?|performed|done)(?!\w)", re.IGNORECASE)
+_RESULT_EVIDENCE = re.compile(r"(?<!\w)(?:informad[oa]s?|sin hallazgos|sem achados|no findings|hallazgos?\s*:|achados?\s*:|resultado\s*:|result\s*:|muestra|mostra|se observa|observa-se|shows)(?!\w)|\d+(?:[.,]\d+)?(?:\s*/\s*\d+(?:[.,]\d+)?)?\s*(?:mmol/l|mg/dl|g/dl|meq/l|ng/l|ng/ml|µg/l|ug/l|u/l|ui/l|%|mmhg)(?!\w)", re.IGNORECASE)
+
+
+def _report_status(text):
+    """Status of a written test text: None when it says nothing about pending work.
+
+    Performance and result are read only from affirmative wording; when the text cannot be attributed
+    (a negated study next to a performed one, or a pending item that is neither report nor follow-up)
+    the status stays undetermined instead of inferring a performed study or a result.
+    """
+    if not text:
+        return None
+    negated = bool(_NEGATED_DONE.search(text))
+    affirmative = _NEGATED_DONE.sub(" ", text)
+    result = bool(_RESULT_EVIDENCE.search(affirmative))
+    performed = result or bool(_PERFORMED.search(affirmative))
+    if _NOT_PENDING.search(text) and not _PENDING_TEXT.search(_NOT_PENDING.sub(" ", text)):
+        if negated:
+            return "unresolved" if performed else "not_performed"
+        if performed:
+            return "performed_reported" if result else "performed_no_result"
+        return "no_longer_pending"
+    if not _PENDING_TEXT.search(text):
+        return "not_performed" if negated and not performed else None
+    if not performed:
+        return "not_performed_pending" if negated else "pending"
+    if negated:
+        return "unresolved"
+    if _FOLLOWUP_PENDING.search(affirmative):
+        return "done_followup_pending" if result else "performed_followup_pending"
+    if _REPORT_PENDING.search(affirmative):
+        return "done_report_pending"
+    return "unresolved"
+
+
+# HC-EXPORT-02 (Antigravity 05/12; Work 06/12): «official_report» declared by the producer is not accreditation, and
+# a SHA-256 string is only a format: it proves neither the original bytes nor their origin (64 zeros pass a format
+# check). No route of this app collates an official original (uploads are recorded as «external_record»), so a
+# declared official report is always exported as declared, with its provenance not accredited.
+_DECLARED_OFFICIAL_LABEL = {"es": "Informe declarado oficial (procedencia no acreditada)", "pt": "Informe declarado oficial (proveniência não acreditada)", "en": "Report declared official (provenance not accredited)", "zh": "声明为正式的报告（来源未经认证）"}
+
+
+def _report_text_label(language, provenance):
+    if provenance == "official_report":
+        return _DECLARED_OFFICIAL_LABEL[_lang_key(language)]
+    return (_REPORT_TEXT_LABEL.get(provenance) or _SUPPLIED_TEXT_LABEL)[_lang_key(language)]
+
+
+_TRACE_TEXT = {
+    "es": ("Trazabilidad de procedencia (localizadores técnicos)", "sección"),
+    "pt": ("Rastreabilidade da proveniência (localizadores técnicos)", "secção"),
+    "en": ("Provenance traceability (technical locators)", "section"),
+    "zh": ("来源可追溯性（技术定位符）", "部分"),
+}
+# HC-EXPORT-03: a written report with no structured modality is grouped by its own leading words only.
+_TEXT_MODALITY = (
+    ("xray", re.compile(r"^\s*(?:rx\b|radiograf|radiograph|x-?ray|chest x)", re.I)),
+    ("ct_mri", re.compile(r"^\s*(?:angio-?\s*tc\b|angio-?\s*tac\b|tc\b|tac\b|ct\b|ctpa\b|rm\b|rmn\b|mri\b|tomograf|resonancia|resson)", re.I)),
+    ("pocus", re.compile(r"^\s*(?:pocus\b|eco(?:grafía|grafia|cardiograma|cardio)?\b|ecograf|ultrasound|us\b)", re.I)),
+)
+
+
+def _text_modality(report):
+    text = report.get("official_report") or report.get("findings") or ""
+    for key, pattern in _TEXT_MODALITY:
+        if pattern.search(text):
+            return key
+    return None
+
+
+def _report_lines(reports, language, trace=None, section=None):
     es = language == "es-ES"
     labels = {
         "provenance": "Procedencia" if es else "Proveniência",
-        "official": "Informe oficial / dados extraídos" if not es else "Informe oficial / datos extraídos",
         "ai": "Interpretação IA" if not es else "Interpretación IA",
         "findings": "Achados" if not es else "Hallazgos",
         "impression": "Impressão" if not es else "Impresión",
@@ -147,10 +262,20 @@ def _report_lines(reports, language):
         provenance = report.get("provenance")
         source_ref = report.get("source_reference")
         if provenance:
-            suffix = f" · {_code_txt(language, source_ref)}" if source_ref else ""
+            if trace is not None and source_ref:
+                trace.append(f"{section} {index}: {source_ref}")
+                suffix = ""
+            else:
+                suffix = f" · {_code_txt(language, source_ref)}" if source_ref else ""
             out.append(f"   {labels['provenance']}: {_code_txt(language, provenance)}{suffix}")
         if report.get("official_report"):
-            out.append(f"   {labels['official']}: {report['official_report']}")
+            out.append(f"   {_report_text_label(language, report.get('provenance'))}: {report['official_report']}")
+            status = _report_status(report["official_report"])
+            if status in ("pending", "not_performed_pending", "not_performed") and (report.get("findings") or report.get("impression")):
+                # Structured findings next to a text that still reads pending: the pending item is not attributable.
+                status = "unresolved"
+            if status:
+                out.append(f"   {_REPORT_STATUS_TEXT[status][_lang_key(language)]}")
         if report.get("findings"):
             out.append(f"   {labels['findings']}: {report['findings']}")
         if report.get("impression"):
@@ -208,32 +333,53 @@ def _presentation_timeline(note, transfer):
             and blocks[event.get("event")] == 1 else event for event in timeline]
 
 
+# HC-EXPORT-01: this build is NO_GO. A recorded content review is shown as such and is never presented as a real
+# clinical authorization, signature or approval. The review flag, role, time and existing export gate are unchanged.
+RELEASE_STATUS = "CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE"
+_SIMULATION_BANNER = {
+    "es": "DOCUMENTO CANDIDATO EN SIMULACIÓN — sin autorización médica asistencial · " + RELEASE_STATUS,
+    "pt": "DOCUMENTO CANDIDATO EM SIMULAÇÃO — sem autorização médica assistencial · " + RELEASE_STATUS,
+    "en": "CANDIDATE DOCUMENT IN SIMULATION — no real clinical authorization · " + RELEASE_STATUS,
+    "zh": "模拟候选文件 —— 无真实临床授权 · " + RELEASE_STATUS,
+}
+_STATUS_TEXT = {
+    "es": ("Estado de revisión y privacidad", "Modo de privacidad", "Estado del documento: candidato en simulación · " + RELEASE_STATUS,
+           "Revisión de contenido registrada en simulación", ("sí", "no"), "Rol declarado (no verificado)", "Revisión registrada en", "no registrado",
+           "Autorización médica asistencial: no existe; el documento no lleva firma ni autorización médica.",
+           "Los archivos clínicos originales no se incorporan al documento exportado por defecto."),
+    "pt": ("Estado de revisão e privacidade", "Modo de privacidade", "Estado do documento: candidato em simulação · " + RELEASE_STATUS,
+           "Revisão de conteúdo registada em simulação", ("sim", "não"), "Função declarada (não verificada)", "Revisão registada em", "não registado",
+           "Autorização médica assistencial: não existe; o documento não tem assinatura nem autorização médica.",
+           "Os ficheiros clínicos originais não são incorporados no documento exportado por defeito."),
+    "en": ("Review status and privacy", "Privacy mode", "Document status: candidate in simulation · " + RELEASE_STATUS,
+           "Content review recorded in simulation", ("yes", "no"), "Declared role (not verified)", "Review recorded at", "not recorded",
+           "Real clinical authorization: none; the document carries no clinical signature or authorization.",
+           "Original clinical files are not included in the exported document by default."),
+    "zh": ("复核状态与隐私", "隐私模式", "文件状态：模拟候选 · " + RELEASE_STATUS,
+           "模拟中记录的内容复核", ("是", "否"), "声明的角色（未核实）", "复核记录时间", "未记录",
+           "真实临床授权：无；本文件不含临床签名或授权。",
+           "默认情况下，导出的文档不包含原始临床文件。"),
+}
+
+
+def simulation_banner(language):
+    return _SIMULATION_BANNER[_lang_key(language)]
+
+
 def _validation_section(note):
     language = note.get("language")
-    es = language == "es-ES"
-    title = export_label(language, "Validación médica y privacidad" if es else "Validação médica e privacidade")
+    title, privacy, status, review, yes_no, role, at, missing, authorization, originals = _STATUS_TEXT[_lang_key(language)]
     p = note["privacy"]
     cv = note.get("clinician_validation", {})
-    validation_lines = [
-        ("Modo de privacidad: " if es else "Modo de privacidade: ") + str(_code_txt(language, p.get("mode"))),
-        ("Revisión clínica: " if es else "Revisão clínica: ") + ("sí" if es and cv.get("reviewed") else "sim" if cv.get("reviewed") else "no" if es else "não"),
-        ("Rol del revisor: " if es else "Função do revisor: ") + str(_code_txt(language, cv.get("reviewer_role")) or ("no registrado" if es else "não registado")),
-        ("Validado en: " if es else "Validado em: ") + str(cv.get("reviewed_at") or ("no registrado" if es else "não registado")),
-        (
-            "Los archivos clínicos originales no se incorporan al documento exportado por defecto."
-            if es else
-            "Os ficheiros clínicos originais não são incorporados no documento exportado por defeito."
-        ),
+    return title, [
+        status,
+        f"{privacy}: {_code_txt(language, p.get('mode'))}",
+        f"{review}: {yes_no[0] if cv.get('reviewed') else yes_no[1]}",
+        f"{role}: {_code_txt(language, cv.get('reviewer_role')) or missing}",
+        f"{at}: {cv.get('reviewed_at') or missing}",
+        authorization,
+        originals,
     ]
-    if language in {"en", "zh"}:
-        validation_lines = [
-            export_label(language, "Modo de privacidade") + ": " + str(_code_txt(language, p.get("mode"))),
-            export_label(language, "Revisão clínica") + ": " + export_label(language, "sim" if cv.get("reviewed") else "não"),
-            export_label(language, "Função do revisor") + ": " + str(_code_txt(language, cv.get("reviewer_role")) or export_label(language, "não registado")),
-            export_label(language, "Validado em") + ": " + str(cv.get("reviewed_at") or export_label(language, "não registado")),
-            export_label(language, "Os ficheiros clínicos originais não são incorporados no documento exportado por defeito."),
-        ]
-    return title, validation_lines
 
 
 def _encounter_context(encounter, language):
@@ -351,12 +497,17 @@ def _exam_sections(ex, L, X, language):
 
 def _complementary_test_sections(tests, X, language):
     sections = []
+    trace = []
+
+    def add(key, reports):
+        sections.append((X[key], _report_lines(reports, language, trace, X[key])))
+
     if tests.get("laboratory"):
-        sections.append((X["laboratory"], _report_lines(tests["laboratory"], language)))
+        add("laboratory", tests["laboratory"])
     if tests.get("blood_gas"):
-        sections.append((X["blood_gas"], _report_lines(tests["blood_gas"], language)))
+        add("blood_gas", tests["blood_gas"])
     if tests.get("ecg"):
-        sections.append((X["ecg"], _report_lines(tests["ecg"], language)))
+        add("ecg", tests["ecg"])
 
     imaging_groups = {"xray": [], "ct_mri": [], "pocus": [], "image_other": []}
     for report in tests.get("imaging", []):
@@ -368,15 +519,17 @@ def _complementary_test_sections(tests, X, language):
         elif kind in {"pocus", "ultrasound"}:
             imaging_groups["pocus"].append(report)
         else:
-            imaging_groups["image_other"].append(report)
+            imaging_groups[_text_modality(report) or "image_other"].append(report)
     for key in ("xray", "ct_mri", "pocus", "image_other"):
         if imaging_groups[key]:
-            sections.append((X[key], _report_lines(imaging_groups[key], language)))
+            add(key, imaging_groups[key])
 
     if tests.get("microbiology"):
-        sections.append((X["microbiology"], _report_lines(tests["microbiology"], language)))
+        add("microbiology", tests["microbiology"])
     if tests.get("other"):
-        sections.append((X["other_mcdt"], _report_lines(tests["other"], language)))
+        add("other_mcdt", tests["other"])
+    if trace:
+        sections.append((_TRACE_TEXT[_lang_key(language)][0], trace))
     return sections
 
 
@@ -450,7 +603,7 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
 
     X = {key: export_label(language, value) for key, value in X.items()}
 
-    sections = [(L["title"], []), (L["encounter"], _encounter_context(note["encounter"], language))]
+    sections = [(L["title"], [simulation_banner(language)]), (L["encounter"], _encounter_context(note["encounter"], language))]
     sections.extend(_history_and_timeline_sections(note, L, X, document, plan_course_transfer))
     sections.extend(_exam_sections(note["exam"], L, X, language))
     sections.extend(_complementary_test_sections(note["complementary_tests"], X, language))
@@ -466,7 +619,7 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
             raise ValueError("patient document requires physician-authored instructions")
         patient_title = {"es": "Documento para el paciente", "pt": "Documento para o doente", "en": "Patient document", "zh": "患者文件"}[
             language if language in {"en", "zh"} else ("es" if es else "pt")]
-        return [(patient_title, [])] + selected
+        return [(patient_title, [simulation_banner(language)])] + selected
     return sections
 
 
@@ -490,16 +643,24 @@ def export_sections_docx(sections, out_path):
     for idx,(heading,lines) in enumerate(sections):
         if idx==0:
             paras.append(("Title",heading))
+            for line in lines: paras.append(("Normal",line))
         else:
             paras.append(("Heading1",heading))
             for line in lines: paras.append(("Normal",line))
-    def pxml(style,text):
-        # OOXML requires explicit breaks; raw newlines inside w:t are not a
-        # reliable line break in Word, especially for a complete regimen block.
-        parts = str(text).replace('\r\n', '\n').replace('\r', '\n').split('\n')
-        runs = '<w:br/>'.join(f'<w:t xml:space="preserve">{_xml_escape(part)}</w:t>' for part in parts)
-        return f'<w:p><w:pPr><w:pStyle w:val="{style}"/></w:pPr><w:r>{runs}</w:r></w:p>'
-    body="".join(pxml(st,tx) for st,tx in paras)
+    def pxml(style,text,keep_next=False):
+        keep='<w:keepNext/><w:keepLines/>' if keep_next else '<w:keepLines/>'
+        runs = '<w:br/>'.join(f'<w:t xml:space="preserve">{_xml_escape(line)}</w:t>' for line in text.split('\n'))
+        return f'<w:p><w:pPr><w:pStyle w:val="{style}"/>{keep}</w:pPr><w:r>{runs}</w:r></w:p>'
+    def block_xml(style,text):
+        # A01 (06/12/2026): a multi-line text keeps its paragraph structure; the lines of one block (no blank line
+        # between them) stay together when they fit. Word/LibreOffice may still paginate differently; no data is hidden.
+        lines=str(text).replace("\r\n", "\n").replace("\r", "\n").split("\n")
+        if all(line.strip() for line in lines):
+            # A single logical paragraph keeps its explicit line breaks and can be copied as one regimen.
+            return pxml(style, "\n".join(lines))
+        return "".join(pxml(style,line,keep_next=index+1<len(lines) and bool(line.strip()) and bool(lines[index+1].strip()))
+                       for index,line in enumerate(lines))
+    body="".join(pxml(st,tx,keep_next=True) if st in ("Title","Heading1") else block_xml(st,tx) for st,tx in paras)
     document=f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>{body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr></w:body></w:document>'''
     styles='''<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr><w:sz w:val="20"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:rPr><w:b/><w:sz w:val="30"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="Heading 1"/><w:rPr><w:b/><w:sz w:val="24"/></w:rPr></w:style></w:styles>'''
     content_types='''<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/></Types>'''
@@ -544,9 +705,9 @@ def export_pdf(note, out_path, document="full", plan_course_transfer=None):
             raise ValueError("professional report PDF requires report text")
         language = note.get("language")
         title = "Informe profesional" if language == "es-ES" else export_label(language, "Relatório profissional")
-        sections = [(title, [report]), _validation_section(note)]
-        return export_sections_pdf(sections, out_path, report_body=True)
-    return export_sections_pdf(note_to_sections(note, document, plan_course_transfer), out_path)
+        sections = [(title, [simulation_banner(language), report]), _validation_section(note)]
+        return export_sections_pdf(sections, out_path, report_body=True, language=language)
+    return export_sections_pdf(note_to_sections(note, document, plan_course_transfer), out_path, language=note.get("language"))
 
 
 
@@ -609,11 +770,99 @@ def _pdf_report_markup(line, sans_glyphs, font_size):
     return "".join(runs)
 
 
-def export_sections_pdf(sections, out_path, *, report_body=False):
+_DISCREPANCY_HEADER = re.compile(r"discrepan|discrepân|discrepancy|conflict|conflito|conflicto|不一致", re.IGNORECASE)
+_CONTINUATION = {"es": " (continuación)", "pt": " (continuação)", "en": " (continued)", "zh": "（续）"}
+
+
+def _pdf_block(paragraphs, frame_height, continuation_style, language_key="es"):
+    """A01: lines of one block stay on one page when they fit; a block longer than a page continues on the next
+    page with its discrepancy heading repeated, so the context of the values is never lost. Nothing is hidden."""
+    from reportlab.platypus import Flowable, Paragraph
+
+    class Block(Flowable):
+        def __init__(self, items, repeat_header):
+            super().__init__()
+            self.items, self.repeat_header = items, repeat_header
+            self._sizes = []
+
+        def wrap(self, aW, aH):
+            self._sizes = [item.wrap(aW, aH) for item in self.items]
+            self.width = aW
+            self.height = sum(h + item.getSpaceAfter() for item, (_, h) in zip(self.items, self._sizes, strict=True))
+            return self.width, self.height
+
+        def split(self, aW, aH):
+            self.wrap(aW, aH)
+            if self.height <= frame_height:
+                return []  # fits on a fresh page: move whole
+            used, head, tail = 0, [], []
+            for index, (item, (_, h)) in enumerate(zip(self.items, self._sizes, strict=True)):
+                step = h + item.getSpaceAfter()
+                if used + step <= aH:
+                    head.append(item)
+                    used += step
+                    continue
+                # A line longer than the remaining space (or than a page) is split by ReportLab itself.
+                pieces = item.split(aW, aH - used - item.getSpaceAfter())
+                if len(pieces) > 1:
+                    head.append(pieces[0])
+                    tail = list(pieces[1:]) + self.items[index + 1:]
+                else:
+                    tail = self.items[index:]
+                break
+            if not head:
+                return []  # nothing fits in this frame: continue on the next page
+            if self.repeat_header is not None:
+                tail = [Paragraph(self.repeat_header, continuation_style)] + tail
+            return [Block(head, None), Block(tail, self.repeat_header)]
+
+        def draw(self):
+            y = self.height
+            for item, (_, h) in zip(self.items, self._sizes, strict=True):
+                y -= h
+                item.drawOn(self.canv, 0, y)
+                y -= item.getSpaceAfter()
+
+    first = paragraphs[0]
+    header_text = getattr(first, "text", "") or ""
+    # `text` is the already escaped markup of the first line: append the escaped suffix only.
+    repeat = header_text + html.escape(_CONTINUATION.get(language_key, _CONTINUATION["es"])) if _DISCREPANCY_HEADER.search(header_text) else None
+    return Block(list(paragraphs), repeat)
+
+
+def _pdf_plain_markup(line, primary_glyphs, fallback):
+    line = line.replace("\t", "    ")
+    return _pdf_mixed_text(line, primary_glyphs, fallback) if fallback else html.escape(line)
+
+
+def _pdf_line_flowables(lines, markup, style, frame_height, language_key, group):
+    """One Paragraph per non-empty line, a Spacer per blank line; consecutive lines form an A01 block when `group`."""
+    from reportlab.platypus import Paragraph, Spacer
+
+    out, block = [], []
+
+    def flush():
+        if group and len(block) > 1:
+            out.append(_pdf_block(block[:], frame_height, style, language_key))
+        else:
+            out.extend(block)
+        block.clear()
+
+    for line in lines:
+        if line:
+            block.append(Paragraph(markup(line), style))
+        else:
+            flush()
+            out.append(Spacer(1, style.leading))
+    flush()
+    return out
+
+
+def export_sections_pdf(sections, out_path, *, report_body=False, language=None):
     # Lazy imports keep DOCX/JSON independent of the PDF runtime dependency.
     from reportlab.lib.styles import ParagraphStyle
     from reportlab.pdfgen.canvas import Canvas
-    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
+    from reportlab.platypus import KeepTogether, SimpleDocTemplate
 
     fonts = _pdf_fonts()
     styles = {
@@ -624,16 +873,24 @@ def export_sections_pdf(sections, out_path, *, report_body=False):
     if report_body:
         styles["report"] = ParagraphStyle("report", parent=styles["normal"], fontName="Courier")
     story = []
+    frame_height = 842 - 42 - 45 - 12  # page minus margins and default frame padding
+    keep_together = {texts[0] for texts in _STATUS_TEXT.values()}
     for index, (heading, paragraphs) in enumerate(sections):
+        if story and isinstance(story[-1], list):
+            group = story.pop()
+            story.append(KeepTogether(group))
+        if heading in keep_together:
+            outer, story = story, []
+        else:
+            outer = None
         entries = [("title" if index == 0 else "heading", heading)]
         body_kind = "report" if report_body and index == 0 else "normal"
         entries.extend((body_kind, str(p)) for p in paragraphs)
         for kind, text in entries:
             style = styles[kind]
             if kind == "report":
-                sans_glyphs = fonts["EmergencySans"].face.charToGlyph
-                for line in text.splitlines():
-                    story.append(Paragraph(_pdf_report_markup(line, sans_glyphs, style.fontSize), style) if line else Spacer(1, style.leading))
+                markup = partial(_pdf_report_markup, sans_glyphs=fonts["EmergencySans"].face.charToGlyph, font_size=style.fontSize)
+                story.extend(_pdf_line_flowables(text.splitlines(), markup, style, frame_height, _lang_key(language), True))
                 continue
             glyphs = fonts[style.fontName].face.charToGlyph
             missing = sorted({ord(ch) for ch in text if ch not in "\n\r\t" and not glyphs.get(ord(ch))})
@@ -648,15 +905,15 @@ def export_sections_pdf(sections, out_path, *, report_body=False):
                     raise ValueError("PDF font does not support Unicode code points: " + codes)
                 style = ParagraphStyle(style.name + "CJK", parent=style, wordWrap="CJK")
             # Escape user text before ReportLab's paragraph markup; never reinterpret it.
-            for line in text.splitlines() or [""]:
-                if line:
-                    line = line.replace("\t", "    ")
-                    markup = html.escape(line)
-                    if fallback:
-                        markup = _pdf_mixed_text(line, primary_glyphs, fallback)
-                    story.append(Paragraph(markup, style))
-                else:
-                    story.append(Spacer(1, style.leading))
+            markup = partial(_pdf_plain_markup, primary_glyphs=primary_glyphs, fallback=fallback)
+            story.extend(_pdf_line_flowables(text.splitlines() or [""], markup, style, frame_height, _lang_key(language),
+                                             kind not in {"title", "heading"}))
+        if outer is not None:
+            # HC-EXPORT-03: the review/status block is never split across pages.
+            outer.append(story)
+            story = outer
+    if story and isinstance(story[-1], list):
+        story.append(KeepTogether(story.pop()))
     buffer = io.BytesIO()
     document = SimpleDocTemplate(buffer, pagesize=(595, 842), leftMargin=50,
                                  rightMargin=50, topMargin=42, bottomMargin=45,

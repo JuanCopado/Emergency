@@ -1,5 +1,5 @@
 import EpisodeFactsPanel from './EpisodeFactsPanel';
-import {episodeActionBlocks,isEpisodeField,type EpisodePlanFacts} from './episodePlanFacts';
+import {contextForPlan,episodeActionBlocks,isEpisodeField,type EpisodePlanFacts} from './episodePlanFacts';
 import PlanActions from './PlanActions';
 import {PlanContinuationActions,PlanReviewClosure,PlanTreatments} from './PlanReviewSections';
 import {omittedTreatments,reviewProjection} from './actionReview';
@@ -11,7 +11,7 @@ type SourceInfo={title:string;url:string;section:string;scope:string};
 const sources:Record<string,SourceInfo>=fourSources;
 export default function CompleteFourPlan({source,episode,caseText,onCaseChange,onConditionChange,catalog=adultSources}:{catalog?:{key:string;title:string}[];source:AdultSource;episode:EpisodePlanFacts;caseText:string;onCaseChange:(text:string)=>void;onConditionChange:(condition:string)=>void}){
  const [local,setContext]=usePlanContext<FourContext>(source.key,{...emptyFourContext,caseText});
- const c:FourContext={...local,...episode.values,caseText:episode.caseText||local.caseText};
+ const c:FourContext=contextForPlan(local,episode);
 
  const plan=verifiedFourPlan(source.key as FourCondition,c);
  const episodeBlocks=episodeActionBlocks(episode,plan.lines);
