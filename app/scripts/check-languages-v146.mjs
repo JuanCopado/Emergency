@@ -17,6 +17,17 @@ const problems = [];
 const expect = (ok, message) => { checks++; if (!ok) problems.push(message); };
 try {
   browser = await chromium.launch({ executablePath: chromiumPath(), headless: true, args: ['--no-sandbox'] });
+  const visibilityPage = await browser.newPage();
+  await visibilityPage.setContent('<details><summary>Open</summary><button></button></details><button aria-label="Visible"></button>');
+  const unnamedVisible = () => [...document.querySelectorAll('button')]
+    .filter(el => el.checkVisibility({ checkVisibilityCSS: true }))
+    .filter(el => !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby') && !el.labels?.length && !(el.innerText || '').trim() && !el.getAttribute('title')).length;
+  expect(await visibilityPage.evaluate(unnamedVisible) === 0, 'closed details control is not exposed');
+  await visibilityPage.locator('summary').click();
+  expect(await visibilityPage.evaluate(unnamedVisible) === 1, 'opened details control is exposed');
+  await visibilityPage.setContent('<button></button>');
+  expect(await visibilityPage.evaluate(unnamedVisible) === 1, 'visible unnamed control is still rejected');
+  await visibilityPage.close();
   for (const lang of manifest) {
     for (const [width, height] of viewports) {
       const context = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block' });
@@ -31,7 +42,8 @@ try {
         await page.locator('main h1, main h2').first().waitFor();
         const tag = `${lang.code} ${width}px ${route}`;
         const data = await page.evaluate(() => {
-          const visible = el => !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+          // Layout boxes alone include controls inside a closed <details>; they are not exposed to the user.
+          const visible = el => el.checkVisibility({ checkVisibilityCSS: true });
           const controls = [...document.querySelectorAll('input, select, textarea, button')].filter(visible);
           const unnamed = controls.filter(el => !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby') && !el.labels?.length && !(el.innerText || '').trim() && !el.getAttribute('title')).length;
           // WCAG 2.5.8: the skip link is visually hidden until focused, and a link inside a sentence is exempt (inline).
