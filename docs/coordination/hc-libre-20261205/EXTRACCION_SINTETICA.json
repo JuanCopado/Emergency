@@ -55,7 +55,7 @@
       "texto": "HTA y DM tipo 2 desde hace 10 años.",
       "inferida": true,
       "negada": false,
-      "temporalidad": "past",
+      "temporalidad": "current",
       "certeza": "documented",
       "desconocido": false,
       "procedencia": [
@@ -127,7 +127,7 @@
       "texto": "Exfumador desde hace 5 años.",
       "inferida": true,
       "negada": false,
-      "temporalidad": "past",
+      "temporalidad": "current",
       "certeza": "documented",
       "desconocido": false,
       "procedencia": [
@@ -840,6 +840,7 @@
         "end": 106,
         "quote": "ritmo sinusal a 100 lpm, elevación del ST de 2 mm en II, III y aVF con descenso especular en I y aVL."
       },
+      "status": null,
       "pending": false
     },
     {
@@ -859,6 +860,7 @@
         "end": 185,
         "quote": "sin condensaciones ni derrame pleural. Índice cardiotorácico normal."
       },
+      "status": null,
       "pending": false
     },
     {
@@ -877,6 +879,7 @@
         "end": 273,
         "quote": "TC de tórax con contraste: no se observa disección aórtica ni tromboembolismo pulmonar."
       },
+      "status": null,
       "pending": false
     }
   ],
@@ -910,619 +913,1080 @@
   "contrato_planes": {
     "contract": {
       "id": "emergency.hc-libre.plan-input",
-      "version": "0.1.0-draft",
-      "status": "PROPOSED_PENDING_WORK_AGREEMENT",
+      "version": "0.2.0-draft",
+      "status": "PROPOSED_PENDING_WORK_AND_CONSUMER_AGREEMENT",
+      "supersedes": "0.1.0-draft",
       "direction": "history->plan (read-only, optional)",
       "runtime_allowed": false
     },
     "history_schema": "emergency.hc-libre.structured-history/0.1.0",
     "history_version": "hc-5ca75839",
+    "episode": "episode-local",
+    "review_hash": "rv-310cc3ba",
     "clinical_status": "CLINICALLY_PENDING",
     "release": "NO_GO_CLINICAL_RELEASE",
     "demographics": {
       "age": [
-        "68"
+        {
+          "value": "68",
+          "fact_id": "age-a23f1152",
+          "source": [
+            {
+              "batch": 2,
+              "doc": "aportacion-2",
+              "start": 0,
+              "end": 132,
+              "quote": "Varón de 68 años que acude por dolor torácico opresivo de 2 horas de evolución, irradiado a brazo izquierdo, con cortejo vegetativo."
+            }
+          ]
+        }
       ],
       "sex": [
-        "M"
-      ]
-    },
-    "facts": {
-      "chief": [
         {
-          "text": "Varón de 68 años que acude por dolor torácico opresivo de 2 horas de evolución, irradiado a brazo izquierdo, con cortejo vegetativo.",
-          "section": "chief",
-          "negated": false,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
+          "value": "M",
+          "fact_id": "sex-bf518bc1",
+          "source": [
             {
               "batch": 2,
+              "doc": "aportacion-2",
               "start": 0,
-              "end": 132
-            }
-          ]
-        }
-      ],
-      "background": [
-        {
-          "text": "HTA y DM tipo 2 desde hace 10 años.",
-          "section": "pmh",
-          "negated": false,
-          "temporality": "past",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 2,
-              "start": 168,
-              "end": 203
-            }
-          ]
-        },
-        {
-          "text": "Dislipemia.",
-          "section": "pmh",
-          "negated": false,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 2,
-              "start": 204,
-              "end": 215
-            }
-          ]
-        },
-        {
-          "text": "Colecistectomía en 2015.",
-          "section": "pmh_surgical",
-          "negated": false,
-          "temporality": "past",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 2,
-              "start": 216,
-              "end": 240
-            }
-          ]
-        },
-        {
-          "text": "Padre fallecido por IAM a los 60 años.",
-          "section": "pmh_family",
-          "negated": false,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 2,
-              "start": 241,
-              "end": 279
-            }
-          ]
-        },
-        {
-          "text": "Exfumador desde hace 5 años.",
-          "section": "habits",
-          "negated": false,
-          "temporality": "past",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 2,
-              "start": 280,
-              "end": 308
-            }
-          ]
-        }
-      ],
-      "allergies_meds": [
-        {
-          "text": "Alergia a penicilina (exantema).",
-          "section": "allergies",
-          "negated": false,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 2,
-              "start": 309,
-              "end": 341
-            }
-          ]
-        },
-        {
-          "text": "Toma metformina 850 mg cada 12 h",
-          "section": "meds",
-          "negated": false,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 2,
-              "start": 342,
-              "end": 374
-            }
-          ]
-        },
-        {
-          "text": "enalapril 10 mg/día",
-          "section": "meds",
-          "negated": false,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 2,
-              "start": 376,
-              "end": 395
-            }
-          ]
-        },
-        {
-          "text": "atorvastatina 40 mg por la noche.",
-          "section": "meds",
-          "negated": false,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 2,
-              "start": 398,
-              "end": 431
-            }
-          ]
-        },
-        {
-          "text": "No toma anticoagulantes.",
-          "section": "meds",
-          "negated": true,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 2,
-              "start": 432,
-              "end": 456
-            }
-          ]
-        },
-        {
-          "text": "Nega tomar outros medicamentos.",
-          "section": "meds",
-          "negated": true,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 4,
-              "start": 44,
-              "end": 75
-            }
-          ]
-        }
-      ],
-      "hpi": [
-        {
-          "text": "Refiere disnea leve.",
-          "section": "hpi",
-          "negated": false,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 2,
-              "start": 133,
-              "end": 153
-            }
-          ]
-        },
-        {
-          "text": "Niega fiebre.",
-          "section": "hpi",
-          "negated": true,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 2,
-              "start": 154,
-              "end": 167
-            }
-          ]
-        },
-        {
-          "text": "Doente refere que a dor começou em repouso.",
-          "section": "hpi",
-          "negated": false,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 4,
-              "start": 0,
-              "end": 43
-            }
-          ]
-        }
-      ],
-      "exam": [
-        {
-          "text": "Consciente, sudoroso.",
-          "section": "exam",
-          "negated": false,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 2,
-              "start": 519,
-              "end": 540
-            }
-          ]
-        },
-        {
-          "text": "AC rítmica sin soplos.",
-          "section": "exam",
-          "negated": false,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 2,
-              "start": 541,
-              "end": 563
-            }
-          ]
-        },
-        {
-          "text": "AP murmullo vesicular conservado sin crepitantes.",
-          "section": "exam",
-          "negated": false,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 2,
-              "start": 564,
-              "end": 613
-            }
-          ]
-        },
-        {
-          "text": "Abdomen blando, no doloroso.",
-          "section": "exam",
-          "negated": false,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 2,
-              "start": 614,
-              "end": 642
-            }
-          ]
-        },
-        {
-          "text": "Sin edemas.",
-          "section": "exam",
-          "negated": true,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 2,
-              "start": 643,
-              "end": 654
-            }
-          ]
-        }
-      ],
-      "evolution": [
-        {
-          "text": "Se administra AAS 300 mg vo y nitroglicerina sublingual con mejoría parcial del dolor.",
-          "section": "treatments_given",
-          "negated": false,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 3,
-              "start": 274,
-              "end": 360
-            }
-          ]
-        },
-        {
-          "text": "Se activa código infarto.",
-          "section": "treatments_given",
-          "negated": false,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 3,
-              "start": 361,
-              "end": 386
-            }
-          ]
-        },
-        {
-          "text": "Tras la nitroglicerina persiste dolor leve.",
-          "section": "evolution",
-          "negated": false,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 3,
-              "start": 387,
-              "end": 430
-            }
-          ]
-        }
-      ],
-      "assessment": [
-        {
-          "text": "síndrome coronario agudo con elevación del ST inferior.",
-          "section": "diagnoses",
-          "negated": false,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": false,
-          "provenance": [
-            {
-              "batch": 3,
-              "start": 447,
-              "end": 502
-            }
-          ]
-        }
-      ],
-      "plan": [
-        {
-          "text": "traslado a hemodinámica para angioplastia primaria.",
-          "section": "plan",
-          "negated": false,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": false,
-          "provenance": [
-            {
-              "batch": 3,
-              "start": 509,
-              "end": 560
-            }
-          ]
-        },
-        {
-          "text": "Ingreso en unidad coronaria.",
-          "section": "plan",
-          "negated": false,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": false,
-          "provenance": [
-            {
-              "batch": 3,
-              "start": 561,
-              "end": 589
-            }
-          ]
-        }
-      ],
-      "vitals": [
-        {
-          "text": "TA 158/92 mmHg, FC 104 lpm, FR 20 rpm, SatO2 95%, Tª 36,8 ºC.",
-          "section": "vitals",
-          "negated": false,
-          "temporality": "current",
-          "certainty": "documented",
-          "inferred": true,
-          "provenance": [
-            {
-              "batch": 2,
-              "start": 457,
-              "end": 518
+              "end": 132,
+              "quote": "Varón de 68 años que acude por dolor torácico opresivo de 2 horas de evolución, irradiado a brazo izquierdo, con cortejo vegetativo."
             }
           ]
         }
       ]
     },
+    "facts": [
+      {
+        "fact_id": "f-9f3a149e",
+        "section": "chief",
+        "text": "Varón de 68 años que acude por dolor torácico opresivo de 2 horas de evolución, irradiado a brazo izquierdo, con cortejo vegetativo.",
+        "source": [
+          {
+            "batch": 2,
+            "doc": "aportacion-2",
+            "start": 0,
+            "end": 132,
+            "quote": "Varón de 68 años que acude por dolor torácico opresivo de 2 horas de evolución, irradiado a brazo izquierdo, con cortejo vegetativo."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-71556efe",
+        "section": "pmh",
+        "text": "HTA y DM tipo 2 desde hace 10 años.",
+        "source": [
+          {
+            "batch": 2,
+            "doc": "aportacion-2",
+            "start": 168,
+            "end": 203,
+            "quote": "HTA y DM tipo 2 desde hace 10 años."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-38d88ef1",
+        "section": "pmh",
+        "text": "Dislipemia.",
+        "source": [
+          {
+            "batch": 2,
+            "doc": "aportacion-2",
+            "start": 204,
+            "end": 215,
+            "quote": "Dislipemia."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-7c51bd82",
+        "section": "pmh_surgical",
+        "text": "Colecistectomía en 2015.",
+        "source": [
+          {
+            "batch": 2,
+            "doc": "aportacion-2",
+            "start": 216,
+            "end": 240,
+            "quote": "Colecistectomía en 2015."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "past",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-ec1fb564",
+        "section": "pmh_family",
+        "text": "Padre fallecido por IAM a los 60 años.",
+        "source": [
+          {
+            "batch": 2,
+            "doc": "aportacion-2",
+            "start": 241,
+            "end": 279,
+            "quote": "Padre fallecido por IAM a los 60 años."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-91403bbf",
+        "section": "habits",
+        "text": "Exfumador desde hace 5 años.",
+        "source": [
+          {
+            "batch": 2,
+            "doc": "aportacion-2",
+            "start": 280,
+            "end": 308,
+            "quote": "Exfumador desde hace 5 años."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-17d0b57a",
+        "section": "allergies",
+        "text": "Alergia a penicilina (exantema).",
+        "source": [
+          {
+            "batch": 2,
+            "doc": "aportacion-2",
+            "start": 309,
+            "end": 341,
+            "quote": "Alergia a penicilina (exantema)."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-97ef6737",
+        "section": "meds",
+        "text": "Toma metformina 850 mg cada 12 h",
+        "source": [
+          {
+            "batch": 2,
+            "doc": "aportacion-2",
+            "start": 342,
+            "end": 374,
+            "quote": "Toma metformina 850 mg cada 12 h"
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-53e1f6a2",
+        "section": "meds",
+        "text": "enalapril 10 mg/día",
+        "source": [
+          {
+            "batch": 2,
+            "doc": "aportacion-2",
+            "start": 376,
+            "end": 395,
+            "quote": "enalapril 10 mg/día"
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-f2175218",
+        "section": "meds",
+        "text": "atorvastatina 40 mg por la noche.",
+        "source": [
+          {
+            "batch": 2,
+            "doc": "aportacion-2",
+            "start": 398,
+            "end": 431,
+            "quote": "atorvastatina 40 mg por la noche."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-f5a9aa74",
+        "section": "meds",
+        "text": "No toma anticoagulantes.",
+        "source": [
+          {
+            "batch": 2,
+            "doc": "aportacion-2",
+            "start": 432,
+            "end": 456,
+            "quote": "No toma anticoagulantes."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": true,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-9fc00643",
+        "section": "meds",
+        "text": "Nega tomar outros medicamentos.",
+        "source": [
+          {
+            "batch": 4,
+            "doc": "aportacion-4",
+            "start": 44,
+            "end": 75,
+            "quote": "Nega tomar outros medicamentos."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": true,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-6aaf9a8f",
+        "section": "hpi",
+        "text": "Refiere disnea leve.",
+        "source": [
+          {
+            "batch": 2,
+            "doc": "aportacion-2",
+            "start": 133,
+            "end": 153,
+            "quote": "Refiere disnea leve."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-12ec8372",
+        "section": "hpi",
+        "text": "Niega fiebre.",
+        "source": [
+          {
+            "batch": 2,
+            "doc": "aportacion-2",
+            "start": 154,
+            "end": 167,
+            "quote": "Niega fiebre."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": true,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-e7323c6d",
+        "section": "hpi",
+        "text": "Doente refere que a dor começou em repouso.",
+        "source": [
+          {
+            "batch": 4,
+            "doc": "aportacion-4",
+            "start": 0,
+            "end": 43,
+            "quote": "Doente refere que a dor começou em repouso."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-2aeb5a12",
+        "section": "exam",
+        "text": "Consciente, sudoroso.",
+        "source": [
+          {
+            "batch": 2,
+            "doc": "aportacion-2",
+            "start": 519,
+            "end": 540,
+            "quote": "Consciente, sudoroso."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-62b33c53",
+        "section": "exam",
+        "text": "AC rítmica sin soplos.",
+        "source": [
+          {
+            "batch": 2,
+            "doc": "aportacion-2",
+            "start": 541,
+            "end": 563,
+            "quote": "AC rítmica sin soplos."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-2eed8697",
+        "section": "exam",
+        "text": "AP murmullo vesicular conservado sin crepitantes.",
+        "source": [
+          {
+            "batch": 2,
+            "doc": "aportacion-2",
+            "start": 564,
+            "end": 613,
+            "quote": "AP murmullo vesicular conservado sin crepitantes."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-6c27f651",
+        "section": "exam",
+        "text": "Abdomen blando, no doloroso.",
+        "source": [
+          {
+            "batch": 2,
+            "doc": "aportacion-2",
+            "start": 614,
+            "end": 642,
+            "quote": "Abdomen blando, no doloroso."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-b9502abf",
+        "section": "exam",
+        "text": "Sin edemas.",
+        "source": [
+          {
+            "batch": 2,
+            "doc": "aportacion-2",
+            "start": 643,
+            "end": 654,
+            "quote": "Sin edemas."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": true,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-8b8aeaae",
+        "section": "treatments_given",
+        "text": "Se administra AAS 300 mg vo y nitroglicerina sublingual con mejoría parcial del dolor.",
+        "source": [
+          {
+            "batch": 3,
+            "doc": "aportacion-3",
+            "start": 274,
+            "end": 360,
+            "quote": "Se administra AAS 300 mg vo y nitroglicerina sublingual con mejoría parcial del dolor."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-7584c683",
+        "section": "treatments_given",
+        "text": "Se activa código infarto.",
+        "source": [
+          {
+            "batch": 3,
+            "doc": "aportacion-3",
+            "start": 361,
+            "end": 386,
+            "quote": "Se activa código infarto."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-b2927728",
+        "section": "evolution",
+        "text": "Tras la nitroglicerina persiste dolor leve.",
+        "source": [
+          {
+            "batch": 3,
+            "doc": "aportacion-3",
+            "start": 387,
+            "end": 430,
+            "quote": "Tras la nitroglicerina persiste dolor leve."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-2bc995cd",
+        "section": "diagnoses",
+        "text": "síndrome coronario agudo con elevación del ST inferior.",
+        "source": [
+          {
+            "batch": 3,
+            "doc": "aportacion-3",
+            "start": 447,
+            "end": 502,
+            "quote": "síndrome coronario agudo con elevación del ST inferior."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": false,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-53eee888",
+        "section": "plan",
+        "text": "traslado a hemodinámica para angioplastia primaria.",
+        "source": [
+          {
+            "batch": 3,
+            "doc": "aportacion-3",
+            "start": 509,
+            "end": 560,
+            "quote": "traslado a hemodinámica para angioplastia primaria."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": false,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-1b12c33a",
+        "section": "plan",
+        "text": "Ingreso en unidad coronaria.",
+        "source": [
+          {
+            "batch": 3,
+            "doc": "aportacion-3",
+            "start": 561,
+            "end": 589,
+            "quote": "Ingreso en unidad coronaria."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": false,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      },
+      {
+        "fact_id": "f-84e37f81",
+        "section": "vitals",
+        "text": "TA 158/92 mmHg, FC 104 lpm, FR 20 rpm, SatO2 95%, Tª 36,8 ºC.",
+        "source": [
+          {
+            "batch": 2,
+            "doc": "aportacion-2",
+            "start": 457,
+            "end": 518,
+            "quote": "TA 158/92 mmHg, FC 104 lpm, FR 20 rpm, SatO2 95%, Tª 36,8 ºC."
+          }
+        ],
+        "value": null,
+        "unit": null,
+        "date": null,
+        "time": null,
+        "negated": false,
+        "certainty": "documented",
+        "temporality": "current",
+        "inferred": true,
+        "edited": false,
+        "state": "documented",
+        "conflicts_with": []
+      }
+    ],
     "labs": [
       {
+        "fact_id": "lab-043fe119",
         "key": "hb",
         "panel": "cbc",
-        "values": [
+        "value": "13,2",
+        "unit": "g/dL",
+        "relative": null,
+        "date": null,
+        "time": null,
+        "reference": null,
+        "state": "documented",
+        "source": [
           {
-            "value": "13,2",
-            "unit": "g/dL",
-            "relative": null,
-            "date": null,
-            "time": null,
-            "reference": null
+            "batch": 1,
+            "doc": "aportacion-1",
+            "start": 0,
+            "end": 61,
+            "quote": "Hb 13,2 g/dL, leucocitos 11,4 10^3/µL, plaquetas 245 10^3/µL."
           }
         ]
       },
       {
+        "fact_id": "lab-329abbb8",
         "key": "leuc",
         "panel": "cbc",
-        "values": [
+        "value": "11,4",
+        "unit": "10^3/µL",
+        "relative": null,
+        "date": null,
+        "time": null,
+        "reference": null,
+        "state": "documented",
+        "source": [
           {
-            "value": "11,4",
-            "unit": "10^3/µL",
-            "relative": null,
-            "date": null,
-            "time": null,
-            "reference": null
+            "batch": 1,
+            "doc": "aportacion-1",
+            "start": 0,
+            "end": 61,
+            "quote": "Hb 13,2 g/dL, leucocitos 11,4 10^3/µL, plaquetas 245 10^3/µL."
           }
         ]
       },
       {
+        "fact_id": "lab-f1694671",
         "key": "plaq",
         "panel": "cbc",
-        "values": [
+        "value": "245",
+        "unit": "10^3/µL",
+        "relative": null,
+        "date": null,
+        "time": null,
+        "reference": null,
+        "state": "documented",
+        "source": [
           {
-            "value": "245",
-            "unit": "10^3/µL",
-            "relative": null,
-            "date": null,
-            "time": null,
-            "reference": null
+            "batch": 1,
+            "doc": "aportacion-1",
+            "start": 0,
+            "end": 61,
+            "quote": "Hb 13,2 g/dL, leucocitos 11,4 10^3/µL, plaquetas 245 10^3/µL."
           }
         ]
       },
       {
+        "fact_id": "lab-c56d828b",
         "key": "glu",
         "panel": "chemistry",
-        "values": [
+        "value": "210",
+        "unit": "mg/dL",
+        "relative": null,
+        "date": null,
+        "time": null,
+        "reference": "70–110",
+        "state": "documented",
+        "source": [
           {
-            "value": "210",
-            "unit": "mg/dL",
-            "relative": null,
-            "date": null,
-            "time": null,
-            "reference": "70–110"
+            "batch": 1,
+            "doc": "aportacion-1",
+            "start": 62,
+            "end": 158,
+            "quote": "Glucosa 210 mg/dL (VR 70-110), creatinina 1,3 mg/dL, urea 48 mg/dL, Na 136 mmol/L, K 4,9 mmol/L."
           }
         ]
       },
       {
+        "fact_id": "lab-ae08f0c4",
         "key": "creat",
         "panel": "renal",
-        "values": [
+        "value": "1,3",
+        "unit": "mg/dL",
+        "relative": null,
+        "date": null,
+        "time": null,
+        "reference": null,
+        "state": "documented",
+        "source": [
           {
-            "value": "1,3",
-            "unit": "mg/dL",
-            "relative": null,
-            "date": null,
-            "time": null,
-            "reference": null
+            "batch": 1,
+            "doc": "aportacion-1",
+            "start": 62,
+            "end": 158,
+            "quote": "Glucosa 210 mg/dL (VR 70-110), creatinina 1,3 mg/dL, urea 48 mg/dL, Na 136 mmol/L, K 4,9 mmol/L."
           }
         ]
       },
       {
+        "fact_id": "lab-c8e42b8b",
         "key": "urea",
         "panel": "renal",
-        "values": [
+        "value": "48",
+        "unit": "mg/dL",
+        "relative": null,
+        "date": null,
+        "time": null,
+        "reference": null,
+        "state": "documented",
+        "source": [
           {
-            "value": "48",
-            "unit": "mg/dL",
-            "relative": null,
-            "date": null,
-            "time": null,
-            "reference": null
+            "batch": 1,
+            "doc": "aportacion-1",
+            "start": 62,
+            "end": 158,
+            "quote": "Glucosa 210 mg/dL (VR 70-110), creatinina 1,3 mg/dL, urea 48 mg/dL, Na 136 mmol/L, K 4,9 mmol/L."
           }
         ]
       },
       {
+        "fact_id": "lab-5877672a",
         "key": "na",
         "panel": "electrolytes",
-        "values": [
+        "value": "136",
+        "unit": "mmol/L",
+        "relative": null,
+        "date": null,
+        "time": null,
+        "reference": null,
+        "state": "documented",
+        "source": [
           {
-            "value": "136",
-            "unit": "mmol/L",
-            "relative": null,
-            "date": null,
-            "time": null,
-            "reference": null
+            "batch": 1,
+            "doc": "aportacion-1",
+            "start": 62,
+            "end": 158,
+            "quote": "Glucosa 210 mg/dL (VR 70-110), creatinina 1,3 mg/dL, urea 48 mg/dL, Na 136 mmol/L, K 4,9 mmol/L."
           }
         ]
       },
       {
+        "fact_id": "lab-a916f72d",
         "key": "k",
         "panel": "electrolytes",
-        "values": [
+        "value": "4,9",
+        "unit": "mmol/L",
+        "relative": null,
+        "date": null,
+        "time": null,
+        "reference": null,
+        "state": "documented",
+        "source": [
           {
-            "value": "4,9",
-            "unit": "mmol/L",
-            "relative": null,
-            "date": null,
-            "time": null,
-            "reference": null
+            "batch": 1,
+            "doc": "aportacion-1",
+            "start": 62,
+            "end": 158,
+            "quote": "Glucosa 210 mg/dL (VR 70-110), creatinina 1,3 mg/dL, urea 48 mg/dL, Na 136 mmol/L, K 4,9 mmol/L."
           }
         ]
       },
       {
+        "fact_id": "lab-fc206d90",
         "key": "inr",
         "panel": "coagulation",
-        "values": [
+        "value": "1,1",
+        "unit": null,
+        "relative": null,
+        "date": null,
+        "time": null,
+        "reference": null,
+        "state": "documented",
+        "source": [
           {
-            "value": "1,1",
-            "unit": null,
-            "relative": null,
-            "date": null,
-            "time": null,
-            "reference": null
+            "batch": 1,
+            "doc": "aportacion-1",
+            "start": 210,
+            "end": 218,
+            "quote": "INR 1,1."
           }
         ]
       },
       {
+        "fact_id": "lab-14582ede",
         "key": "tn",
         "panel": "cardiac",
-        "values": [
+        "value": "85",
+        "unit": "ng/L",
+        "relative": null,
+        "date": null,
+        "time": null,
+        "reference": "0–14",
+        "state": "documented",
+        "source": [
           {
-            "value": "85",
-            "unit": "ng/L",
-            "relative": null,
-            "date": null,
-            "time": null,
-            "reference": "0–14"
-          },
+            "batch": 1,
+            "doc": "aportacion-1",
+            "start": 159,
+            "end": 209,
+            "quote": "Troponina T 85 ng/L (VR 0-14), a las 3 h 240 ng/L."
+          }
+        ]
+      },
+      {
+        "fact_id": "lab-7f1ffed2",
+        "key": "tn",
+        "panel": "cardiac",
+        "value": "240",
+        "unit": "ng/L",
+        "relative": "3 h",
+        "date": null,
+        "time": null,
+        "reference": null,
+        "state": "documented",
+        "source": [
           {
-            "value": "240",
-            "unit": "ng/L",
-            "relative": "3 h",
-            "date": null,
-            "time": null,
-            "reference": null
+            "batch": 1,
+            "doc": "aportacion-1",
+            "start": 159,
+            "end": 209,
+            "quote": "Troponina T 85 ng/L (VR 0-14), a las 3 h 240 ng/L."
           }
         ]
       }
     ],
     "studies": [
       {
+        "fact_id": "study-4ec2a09d",
         "modality": "ecg",
         "label": "ECG",
         "text": "ritmo sinusal a 100 lpm, elevación del ST de 2 mm en II, III y aVF con descenso especular en I y aVL.",
-        "origin": "report_text"
+        "pending": false,
+        "origin": "report_text",
+        "source": [
+          {
+            "batch": 3,
+            "doc": "aportacion-3",
+            "start": 5,
+            "end": 106,
+            "quote": "ritmo sinusal a 100 lpm, elevación del ST de 2 mm en II, III y aVF con descenso especular en I y aVL."
+          }
+        ]
       },
       {
+        "fact_id": "study-d5f10838",
         "modality": "xray",
         "label": "Rx tórax",
         "text": "sin condensaciones ni derrame pleural. Índice cardiotorácico normal.",
-        "origin": "report_text"
+        "pending": false,
+        "origin": "report_text",
+        "source": [
+          {
+            "batch": 3,
+            "doc": "aportacion-3",
+            "start": 117,
+            "end": 185,
+            "quote": "sin condensaciones ni derrame pleural. Índice cardiotorácico normal."
+          }
+        ]
       },
       {
+        "fact_id": "study-9ffb8a66",
         "modality": "ct",
         "label": "TC de tórax con contraste",
         "text": "no se observa disección aórtica ni tromboembolismo pulmonar.",
-        "origin": "report_text"
+        "pending": false,
+        "origin": "report_text",
+        "source": [
+          {
+            "batch": 3,
+            "doc": "aportacion-3",
+            "start": 186,
+            "end": 273,
+            "quote": "TC de tórax con contraste: no se observa disección aórtica ni tromboembolismo pulmonar."
+          }
+        ]
+      }
+    ],
+    "critical": [
+      {
+        "field": "age",
+        "state": "single",
+        "value": "68",
+        "candidate": "68",
+        "options": [
+          "68"
+        ],
+        "fingerprint": "age-3e42722c",
+        "fact_ids": [
+          "f-9f3a149e"
+        ],
+        "superseded_fact_ids": [],
+        "calc_allowed_by_history": true
+      },
+      {
+        "field": "bp",
+        "state": "single",
+        "value": "158/92",
+        "candidate": "158/92",
+        "options": [
+          "158/92"
+        ],
+        "fingerprint": "bp-b320534a",
+        "fact_ids": [
+          "f-84e37f81"
+        ],
+        "superseded_fact_ids": [],
+        "calc_allowed_by_history": true
+      },
+      {
+        "field": "glucose",
+        "state": "single",
+        "value": "210 mg/dl",
+        "candidate": "210 mg/dl",
+        "options": [
+          "210 mg/dl"
+        ],
+        "fingerprint": "glucose-eb9199f7",
+        "fact_ids": [],
+        "superseded_fact_ids": [],
+        "calc_allowed_by_history": true
+      },
+      {
+        "field": "creatinine",
+        "state": "single",
+        "value": "1.3 mg/dl",
+        "candidate": "1.3 mg/dl",
+        "options": [
+          "1.3 mg/dl"
+        ],
+        "fingerprint": "creatinine-cecd6c88",
+        "fact_ids": [],
+        "superseded_fact_ids": [],
+        "calc_allowed_by_history": true
       }
     ],
     "open_conflicts": [],
-    "clinician_reviewed": false
+    "receipt": {
+      "reviewed": false,
+      "episode": null,
+      "history_version": null,
+      "review_hash": null,
+      "reviewer_role": null,
+      "rejection": null
+    },
+    "content_hash": "11749abd"
   }
 }

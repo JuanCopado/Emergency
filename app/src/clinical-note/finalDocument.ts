@@ -77,11 +77,11 @@ function isWorkspaceEvolution(item: StoredEvent['item']): boolean {
   return item.source === FINAL_EVOLUTION_SOURCE || item.source === PROPOSAL_EVOLUTION_SOURCE;
 }
 
-function workspaceTest(text: string, source: string): ReportItem {
+export function noteTextReport(text: string, source: string, provenance: 'clinician_entry' | 'external_record', privacyChecked: boolean): ReportItem {
   return {
-    kind: 'clinical_note_text', time_label: null, provenance: 'clinician_entry', source_reference: source,
+    kind: 'clinical_note_text', time_label: null, provenance, source_reference: source,
     official_report: text, ai_interpretation: null, findings: null, impression: null, limitations: [],
-    privacy_checked: true, burned_in_identifiers_checked: true, routed_modules: [],
+    privacy_checked: privacyChecked, burned_in_identifiers_checked: privacyChecked, routed_modules: [],
   };
 }
 
@@ -99,7 +99,7 @@ export function appendProposalCollections(current: FinalDocumentCollections, sec
     if (section.field === 'tests') {
       if (existingTests.has(body)) { alreadyPresentIds.push(section.id); continue; }
       existingTests.add(body);
-      reports.push(workspaceTest(body, PROPOSAL_TESTS_SOURCE));
+      reports.push(noteTextReport(body, PROPOSAL_TESTS_SOURCE, 'clinician_entry', true));
     } else if (section.field === 'evolution') {
       if (existingCourse.some(text => !appendToField(text, body).changed)) { alreadyPresentIds.push(section.id); continue; }
       existingCourse.push(body);
@@ -139,7 +139,7 @@ export function rewriteFinalDocumentFields(
     for (const bucket of Object.keys(current.reports) as (keyof typeof current.reports)[]) {
       next.reports[bucket] = current.reports[bucket].filter(item => !isWorkspaceTest(item));
     }
-    if (values.tests) next.reports.other.push(workspaceTest(values.tests, FINAL_TESTS_SOURCE));
+    if (values.tests) next.reports.other.push(noteTextReport(values.tests, FINAL_TESTS_SOURCE, 'clinician_entry', true));
   }
   if (changed.includes('evolution')) {
     next.timeline = current.timeline.filter(item => !isWorkspaceEvolution(item));

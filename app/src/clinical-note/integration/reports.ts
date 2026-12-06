@@ -3,6 +3,8 @@
  * extracted or corrected; nothing is generated. Empty sections are listed as "not documented", never as normal.
  */
 import { appendToField, type NoteField } from '../textStructuring';
+import { noteTextReport, type FinalDocumentCollections } from '../finalDocument';
+import type { ReportItem } from '../types';
 import { isHistorySection, type Section } from './terms';
 import type { IntegratedNote, IntegrationState, Item } from './engine';
 
@@ -110,13 +112,97 @@ const FIELD_OF: Partial<Record<Section, NoteField>> = {
   allergies: 'allergies', meds: 'meds', vitals: 'exam', exam: 'exam', diagnoses: 'problems', assessment: 'problems', plan: 'plan',
 };
 
+type Bucket = keyof FinalDocumentCollections['reports'];
+const TEST_BUCKET: Partial<Record<Section, Bucket>> = {
+  labs: 'laboratory', blood_gas: 'blood_gas', ecg: 'ecg', radiology: 'imaging', ultrasound: 'imaging', other_tests: 'other',
+};
+type CollectionRow =
+  | { bucket: Bucket; item: ReportItem }
+  | { bucket: 'timeline'; item: FinalDocumentCollections['timeline'][number] };
+export type IntegrationCollectionSnapshot = Record<string, CollectionRow>;
+
+const sourceOf = (row: CollectionRow) => row.bucket === 'timeline' ? row.item.source : row.item.source_reference;
+
+// Compare only records created by the integration action. A response from the backend
+// may reorder properties. Array order and every field added by another writer matter.
+function sameRow(left: CollectionRow, right: CollectionRow) {
+  const keys = [...new Set([...Object.keys(left.item), ...Object.keys(right.item)])].sort();
+  return left.bucket === right.bucket && JSON.stringify(left.item, keys) === JSON.stringify(right.item, keys);
+}
+
+/** Refresh the last explicit transfer, leaving all other reports, events and subsequent independent edits alone. */
+export function reconcileIntegratedCollections(
+  current: FinalDocumentCollections, previous: IntegrationCollectionSnapshot, desired: IntegrationCollectionSnapshot,
+) {
+  const remaining = new Map(Object.entries(desired));
+  const applied: string[] = [];
+  const alreadyPresent: string[] = [];
+  const protectedKeys: string[] = [];
+  const snapshot: IntegrationCollectionSnapshot = {};
+  const next: FinalDocumentCollections = { reports: { ...current.reports }, timeline: [] };
+  const add = (row: CollectionRow) => {
+    if (row.bucket === 'timeline') next.timeline.push(row.item);
+    else next.reports[row.bucket].push(row.item);
+  };
+  const prefix = 'integration:';
+  let changed = false;
+  let removed = 0;
+  let updated = 0;
+  const affected = new Set<'tests' | 'evolution'>();
+  const visit = (row: CollectionRow) => {
+    const ref = sourceOf(row);
+    if (!ref?.startsWith(prefix)) { add(row); return; }
+    const key = ref.slice(prefix.length);
+    const original = previous[key];
+    const wanted = remaining.get(key);
+    if (original && sameRow(original, row)) {
+      if (!wanted) {
+        affected.add(row.bucket === 'timeline' ? 'evolution' : 'tests');
+        changed = true; removed++; return;
+      }
+      snapshot[key] = wanted;
+      if (sameRow(wanted, row)) { alreadyPresent.push(key); add(row); }
+      else {
+        affected.add(row.bucket === 'timeline' ? 'evolution' : 'tests');
+        affected.add(wanted.bucket === 'timeline' ? 'evolution' : 'tests');
+        applied.push(key); changed = true; updated++; add(wanted);
+      }
+    } else {
+      add(row);
+      if (wanted) protectedKeys.push(key);
+      if (original) snapshot[key] = original;
+    }
+    remaining.delete(key);
+  };
+  const buckets = Object.keys(next.reports) as Bucket[];
+  for (const bucket of buckets) next.reports[bucket] = [];
+  for (const bucket of buckets) for (const item of current.reports[bucket]) visit({ bucket, item });
+  for (const item of current.timeline) visit({ bucket: 'timeline', item });
+  for (const [key, row] of remaining) {
+    if (previous[key]) { protectedKeys.push(key); snapshot[key] = previous[key]; continue; }
+    applied.push(key); snapshot[key] = row; changed = true; add(row);
+  }
+  return { next: changed ? next : current, changed, removed, updated, affected, snapshot, applied, alreadyPresent, protectedKeys };
+}
+
 /** Which items reach which structured note field. Never overwrites, never duplicates, current episode and history only. */
 export function planFieldApplication(note: IntegratedNote, current: Record<NoteField, string>, sectionLabels: Record<Section, string>) {
   const next = { ...current };
+  const collections: IntegrationCollectionSnapshot = {};
+  const replaced = new Set(note.replaced.map(entry => entry.itemKey));
   const applied: string[] = []; const alreadyPresent: string[] = []; const noTarget: string[] = [];
   const prefixed: Section[] = ['pmh_family', 'pmh_surgical', 'habits', 'baseline', 'vitals', 'assessment'];
   for (const item of note.items) {
     if (!item.text.trim()) continue;
+    const bucket = TEST_BUCKET[item.section];
+    if (item.scope === 'current' && !item.superseded && !replaced.has(item.key) && (bucket || item.section === 'evolution')) {
+      const source = `integration:${item.key}`;
+      const body = item.text.trim();
+      collections[item.key] = bucket
+        ? { bucket, item: noteTextReport(body, source, item.manual ? 'clinician_entry' : 'external_record', false) }
+        : { bucket: 'timeline', item: { event: body, source, time_label: '' } };
+      continue;
+    }
     const field = FIELD_OF[item.section];
     const usable = isHistorySection(item.section) || item.scope === 'current';
     if (!field || !usable) { noTarget.push(item.key); continue; }
@@ -126,5 +212,5 @@ export function planFieldApplication(note: IntegratedNote, current: Record<NoteF
     next[field] = result.value;
     (result.changed ? applied : alreadyPresent).push(item.key);
   }
-  return { next, applied, alreadyPresent, noTarget };
+  return { next, applied, alreadyPresent, noTarget, collections };
 }

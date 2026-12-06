@@ -1,4 +1,4 @@
-import FamilyPlan,{type PlanForm} from '../pediatrics/FamilyPlan';
+import FamilyPlan, { type PlanSummaryProps } from '../pediatrics/FamilyPlan';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import { useEpisodeAgeMonths, useEpisodeWeight } from '../clinical-note/draft';
 import { useFormat } from '../lib/useFormat';
@@ -11,7 +11,7 @@ import { useScopedSearchParams } from '../lib/useScopedSearchParams';
 import { useTranslation } from 'react-i18next';
 import errorCopy from './pediatricError.locales.json';
 import labelsEsFile from '../pediatrics/labels.es.json';
-import { calculatePediatric, findRegimen, numericInput, pediatricCatalog, regimensForDrug,
+import { calculationBody, calculatePediatric, findRegimen, numericInput, pediatricCatalog, regimensForDrug,
   type Calculation, type Fields, type Gate, type Regimen, type Value } from '../pediatrics/catalog';
 
 const labels: Record<string, string> = {
@@ -27,7 +27,7 @@ const labels: Record<string, string> = {
   mg_per_ml: 'mg/mL', label: 'Presentación', product_strength: 'Concentración / presentación',
   volume_per_dose: 'Volumen por toma', exact_ml: 'Volumen exacto (mL)', rounded_0_1_ml: 'Volumen redondeado (mL)',
   concentration_mg_per_ml: 'Concentración (mg/mL)', estimated_total_course_ml: 'Volumen total del curso (mL)',
-  renal_adjustment: 'Función renal', hepatic_adjustment: 'Función hepática', source: 'Fuente',
+  renal_adjustment: 'Función renal', hepatic_adjustment: 'Función hepática', source: 'Fuente', source_url: 'Enlace de la fuente',
   bands: 'Bandas de edad/peso y pauta', schedule: 'Pauta por fases', topical_instructions: 'Instrucciones tópicas',
   device: 'Dispositivo', puffs: 'Inhalaciones (puffs)', matched_band: 'Banda aplicable', dosing_instructions: 'Instrucciones',
   required_patient_flags: 'Criterios clínicos necesarios', excluded_patient_flags: 'Exclusiones clínicas',
@@ -39,14 +39,43 @@ const patientWeightFields = new Set(['actual_weight_kg', 'ideal_weight_kg', 'adj
 const omitted = new Set(['id', 'drug_id', 'drug', 'diagnosis', 'dose_model', 'liquid_capable', 'source_url',
   'medication_safety', 'prescription_status', 'status', 'regimen_id']);
 
-function Details({ value }: { value: Value }) {
+const familyLabels: Record<string, string> = {
+  mode: 'Tipo de ajuste', minimum_egfr: 'Filtrado renal mínimo (mL/min)', message: 'Condición de la ficha',
+  detail: 'Nota de la fuente', block_if_severe: 'Bloqueo si el deterioro es grave', instructions: 'Instrucciones',
+  drops_per_dose: 'Gotas por toma', doses_per_day_range: 'Intervalo de tomas por día',
+  volume_per_administration_ml: 'Volumen por aplicación (mL)', applications_per_day: 'Aplicaciones por día',
+  repeat_after_days: 'Repetición después de (días)', min_weight_kg: 'Peso inferior excluido (kg)',
+  min_weight_kg_inclusive: 'Peso mínimo incluido (kg)', max_weight_kg: 'Peso máximo (kg)',
+  mg_per_drop: 'Cantidad por gota (mg)', drops_per_ml: 'Gotas por mL', exact_product_name: 'Nombre del producto exacto',
+  drop_factor_source_url: 'Fuente del factor de goteo', warning: 'Advertencia',
+  volume_status: 'Estado del cálculo de volumen', drops_status: 'Estado del cálculo en gotas',
+};
+const familyValues: Record<string, string> = {
+  actual: 'Peso real', ideal: 'Peso ideal', adjusted: 'Peso ajustado',
+  standard_if_egfr_at_least: 'Pauta estándar según filtrado renal mínimo',
+  block_standard_regimen: 'Pauta estándar bloqueada con este criterio',
+  none_required: 'La ficha no indica ajuste',
+  no_specific_adjustment_encoded: 'Sin ajuste específico en el registro',
+  caution_no_specific_reduction: 'Precaución sin reducción específica',
+  concentration_required_for_ml: 'Falta la concentración para calcular mL',
+  verified_exact_product_drop_factor_required: 'Falta verificar el factor de goteo del producto',
+};
+const familyLabel = (key: string) => familyLabels[key] ?? label(key);
+
+function Details({ value, sourceText }: { value: Value; sourceText?: (source: string) => string }) {
   const ui = useClinicalUi();
   const f = useFormat();
   if (typeof value === 'number') return <span>{formatCanonicalNumber(value, f.locale)}</span>;
   if (value == null) return <span>{ui("No consta en la fuente")}</span>;
-  if (Array.isArray(value)) return <ul className="space-y-1">{value.map((v, i) => <li key={i}><Details value={v} /></li>)}</ul>;
+  if (Array.isArray(value)) return <ul className={sourceText ? 'list-disc space-y-1 ps-5' : 'space-y-1'}>{value.map((v, i) =>
+    <li key={i}><Details value={v} sourceText={sourceText} /></li>)}</ul>;
   if (typeof value === 'object') return <dl className="space-y-2">{Object.entries(value).filter(([k]) => !omitted.has(k)).map(([k, v]) =>
-    <div key={k}><dt className="font-semibold">{ui(label(k))}</dt><dd className="ms-3"><Details value={v} /></dd></div>)}</dl>;
+    <div key={k}><dt className="font-semibold">{ui(sourceText ? familyLabel(k) : label(k))}</dt>
+      <dd className="ms-3"><Details value={v} sourceText={sourceText} /></dd></div>)}</dl>;
+  if (sourceText && typeof value === 'string') {
+    const translated = Object.hasOwn(familyValues, value) ? ui(familyValues[value]!) : sourceText(value);
+    return <span lang={translated === value && /[A-Za-z]/.test(value) ? 'en' : undefined} dir="auto">{translated}</span>;
+  }
   return <span>{typeof value === 'boolean' ? (value ? ui("Sí") : ui("No")) : String(value)}</span>;
 }
 
@@ -117,7 +146,7 @@ const summaryKeys = ['puffs', 'dose_mg', 'volume_per_dose', 'dosing_weight_kg', 
   'administration'];
 const isEmpty = (v: Value | undefined) => v == null || (Array.isArray(v) && v.length === 0);
 
-function ResultSummary({ result, regimen }: { result: Fields; regimen: Regimen }) {
+function ResultSummary({ result, regimen, maximumIfNeeded = false, family, print }: PlanSummaryProps) {
   const ui = useClinicalUi();
   const text = useRegimenText();
   const merged: Fields = { ...result };
@@ -136,22 +165,38 @@ function ResultSummary({ result, regimen }: { result: Fields; regimen: Regimen }
   }
   if (!['actual', 'ideal', 'adjusted'].includes(String(merged.weight_basis))) delete merged.weight_basis;
   if (typeof merged.route === 'string' && routeWords[merged.route]) merged.route = ui(routeWords[merged.route]!);
-  for (const key of ['frequency', 'administration'] as const) if (typeof merged[key] === 'string') merged[key] = text.text(merged[key]);
+  if (!family) for (const key of ['frequency', 'administration'] as const)
+    if (typeof merged[key] === 'string') merged[key] = text.text(merged[key]);
   const primary = summaryKeys.filter((key) => !isEmpty(merged[key]));
   const detail = Object.entries(result).filter(([key]) => flattened.has(key) || !primary.includes(key));
   const rest = Object.fromEntries(detail.filter(([, v]) => !isEmpty(v)));
   const absent = Object.keys(rest).filter((k) => rest[k] == null);
   const present = Object.fromEntries(Object.entries(rest).filter(([, v]) => v != null));
+  const display = (value: Value) => <Details value={value} sourceText={family ? text.text : undefined} />;
+  const heading = (key: string) => <>
+    {ui(family ? familyLabel(key) : label(key))}
+    {maximumIfNeeded && ['total_doses', 'estimated_total_course_ml'].includes(key) && <> · {ui('máximo teórico')}</>}
+  </>;
+  if (print) return <table className="family-sheet__detail">
+    <colgroup><col className="family-sheet__field-name" /><col /></colgroup>
+    <thead><tr><th colSpan={2} className="text-start">{print.header}</th></tr></thead>
+    <tbody>
+      {print.alerts && <tr><th scope="row">{ui('Revisar avisos')}</th><td>{print.alerts}</td></tr>}
+      {primary.map(key => <tr key={key}><th scope="row">{heading(key)}</th><td>{display(merged[key] ?? null)}</td></tr>)}
+      {Object.entries(present).filter(([key]) => !omitted.has(key) || key === 'source_url').map(([key, value]) =>
+        <tr key={key}><th scope="row">{heading(key)}</th><td>{display(value)}</td></tr>)}
+    </tbody>
+  </table>;
   return <>
     <dl className="grid gap-3 sm:grid-cols-2" aria-label={ui("Cálculo y pauta")}>
       {primary.map((key) => <div className="rounded-xl border border-primary/30 bg-surface-2 p-3" key={key}>
-        <dt className="font-bold">{ui(label(key))}</dt><dd className="mt-1 text-lg"><Details value={merged[key] ?? null} /></dd>
+        <dt className="font-bold">{heading(key)}</dt><dd className="mt-1 text-lg">{display(merged[key] ?? null)}</dd>
       </div>)}
     </dl>
     {detail.length > 0 && <details className="border-t border-border pt-3">
       <summary className="min-h-11 cursor-pointer font-bold">{ui("Detalle, precauciones y fuente")}</summary>
       <div className="mt-2 space-y-2">
-        <Details value={present} />
+        {display(present)}
         {absent.length > 0 && <p className="text-sm text-muted">{ui("Sin dato en la fuente")}: {absent.map((k) => ui(label(k))).join(', ')}</p>}
       </div>
     </details>}
@@ -164,7 +209,7 @@ function Flag({ field, title, values, change }: { field: string; title: string; 
     <span>{title}</span></label>;
 }
 
-function RegimenForm({regimen,initialValues,onAdd}:PlanForm) {
+function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValues?: Record<string, string> }) {
   const ui = useClinicalUi();
   const text = useRegimenText();
   const episodeAge = useEpisodeAgeMonths();
@@ -203,11 +248,11 @@ function RegimenForm({regimen,initialValues,onAdd}:PlanForm) {
   };
   const bands = Array.isArray(regimen.bands) ? regimen.bands as Fields[] : [];
   const basis = regimen.weight_basis;
-  const needsAge = !!onAdd || regimen.min_age_months != null || regimen.max_age_months != null
+  const needsAge = regimen.min_age_months != null || regimen.max_age_months != null
     || bands.some((b) => 'min_age_months' in b || 'max_age_months' in b);
   const hsv = regimen.id === 'acyclovir-hsv-mucocutaneous-standard-renal';
-  const byWeight = hsv && !onAdd && values.hsv_mode === 'weight';
-  const needsActual = byWeight || !!onAdd || basis === 'actual' || basis === 'ideal' || basis === 'adjusted'
+  const byWeight = hsv && values.hsv_mode === 'weight';
+  const needsActual = byWeight || basis === 'actual' || basis === 'ideal' || basis === 'adjusted'
     || bands.some((b) => ['min_weight_kg', 'min_weight_kg_inclusive', 'max_weight_kg'].some((k) => k in b));
   const valueGates = [...(regimen.minimum_patient_values || []), ...(regimen.maximum_patient_values || [])].map((g) => g.field);
   const requiredNumbers = [...new Set([
@@ -226,7 +271,7 @@ function RegimenForm({regimen,initialValues,onAdd}:PlanForm) {
   const numericFields = [...requiredNumbers, ...(renalNeedsEgfr ? ['egfr_mL_min'] : [])];
   const allExcluded = redFlags.every((g) => values[g.field] === 'no' || values[g.field] === 'yes');
   const input = (field: string, title: string, type = 'text') => <label key={field} className="block">{ui(title)}
-    <input readOnly={!!onAdd&&['age_months','actual_weight_kg'].includes(field)} className="input mt-1" data-field={field} type={type} inputMode={type === 'text' ? 'decimal' : undefined} lang={type === 'text' ? 'en' : undefined}
+    <input className="input mt-1" data-field={field} type={type} inputMode={type === 'text' ? 'decimal' : undefined} lang={type === 'text' ? 'en' : undefined}
       value={values[field] || ''} onChange={(e) => change(field, e.target.value)} /></label>;
   const confirmAll = (checked: boolean) => {
     revision.current += 1;
@@ -263,15 +308,10 @@ function RegimenForm({regimen,initialValues,onAdd}:PlanForm) {
           !['allergies','active_medications'].every(field=>Array.isArray(patient[field])))) {
         throw new Error(tr('Confirma la indicación, revisa las alergias y la medicación y documenta los riesgos.','Confirme a indicação, reveja alergias e medicação e documente os riscos.'));
       }
-      const body: Fields = { regimen_id: regimen.id, patient };
-      for (const [field, name] of [['selected_dose_per_kg', ui("Dosis elegida")], ['selected_duration_days', ui("Duración elegida")], ['selected_volume_ml', ui("Volumen elegido")]] as const) {
-        if (values[field]?.trim()) body[field] = numericInput(values[field], ui(name));
-      }
-      if (values.concentration?.trim()) {
-        if (values.product_verified !== 'yes') throw new Error(ui("Confirma la presentación exacta antes de calcular mL"));
-        body.product = { concentration_mg_per_ml: numericInput(values.concentration, ui("Concentración")),
-          external_concentration_verified: values.external_verified === 'yes' };
-      }
+      const body = calculationBody(regimen, patient, values, {
+        dose: ui("Dosis elegida"), duration: ui("Duración elegida"), volume: ui("Volumen elegido"),
+        concentration: ui("Concentración"), confirmProduct: ui("Confirma la presentación exacta antes de calcular mL"),
+      });
       setBusy(true);
       const result = await calculatePediatric(body);
       if (revision.current === requestedRevision) { setCalculation(body); setResponse(result); }
@@ -308,7 +348,7 @@ function RegimenForm({regimen,initialValues,onAdd}:PlanForm) {
     </section>
     <form id="pediatric-input" onSubmit={submit} className="card p-4 space-y-4" aria-label={ui("Cálculo pediátrico")}>
       <h2 className="text-lg font-bold">{ui("Datos del paciente")}</h2>
-      {hsv && !onAdd && <fieldset className="space-y-2 rounded-xl border border-border p-3">
+      {hsv && <fieldset className="space-y-2 rounded-xl border border-border p-3">
         <legend className="font-bold">{tr('Aciclovir oral · elegir indicación','Aciclovir oral · escolher indicação')}</legend>
         <select aria-label={tr('Esquema de aciclovir','Esquema de aciclovir')} className="input" value={byWeight?'weight':'age'} onChange={e=>{change('hsv_mode',e.target.value);change('hsv_confirm','')}}>
           <option value="age">{tr('Herpes simple mucocutáneo · por edad','Herpes simples mucocutâneo · por idade')}</option>
@@ -339,7 +379,7 @@ function RegimenForm({regimen,initialValues,onAdd}:PlanForm) {
           <input type="checkbox" className="mt-1" data-field={gate.field} aria-label={humanFlag(gate.field)} checked={values[gate.field] === 'yes'} onChange={(e) => change(gate.field, e.target.checked ? 'yes' : '')} />
           <span>{gate.message ? text.text(gate.message) : humanFlag(gate.field)}</span></label>)}
       </fieldset>}
-      <fieldset hidden={!!onAdd} className="space-y-3"><legend className="font-bold">{ui("Alergias y medicación actual")}</legend>
+      <fieldset className="space-y-3"><legend className="font-bold">{ui("Alergias y medicación actual")}</legend>
         {(['allergies', 'active_medications'] as const).map((f) => <div key={f} className="space-y-1">
           {input(f, f === 'allergies' ? ui("Alergias (sustancias o clases, separadas por comas)") : ui("Medicación actual (separada por comas)"), 'search')}
           <label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={noneKnown(f)} disabled={Boolean((values[f] || '').trim())}
@@ -386,11 +426,10 @@ function RegimenForm({regimen,initialValues,onAdd}:PlanForm) {
       {!response.blocked && <TranslationNotice translated={text.translated} />}
       {response.safety.alerts.map((a, i) => <p key={i} className={`rounded-xl border p-3 ${a.severity === 'STOP' ? 'border-danger bg-surface text-danger' : 'border-warn bg-warn-bg text-warn'}`}><strong>{a.severity === 'STOP' ? '⛔ ' : '⚠ '}{a.severity==='STOP'?tr('Bloqueo','Bloqueio'):tr('Aviso','Aviso')} · </strong>{text.text(a.message).replace(/\bHSV\b/g,pt || i18n.resolvedLanguage==='es'?'VHS':'HSV')} {text.text(a.action)}</p>)}
       {!byWeight && !response.blocked && response.result && <ResultSummary result={response.result} regimen={regimen} />}
-      {onAdd&&!response.blocked&&response.result&&calculation&&<><p>Para continuar, revisar las alertas, descartar todos los riesgos y verificar concentración para líquidos orales.</p><button type="button" className="btn-primary" disabled={!allExcluded||redFlags.some(g=>values[g.field]!=='no')||response.safety.alerts.some(a=>a.severity==='STOP')||(regimen.route==='PO'&&!response.result.volume_per_dose)} onClick={()=>onAdd(calculation,response.result!)}>Preparar instrucciones familiares</button></>}
       {byWeight && !response.blocked && response.result && (response.safety.alerts.some(a=>a.code!=='PRODUCT_CONCENTRATION_REQUIRED' || a.severity==='STOP') || external
         ? <p>{tr('Revisar avisos y presentación. Simulación por peso no disponible.','Rever avisos e apresentação. Simulação por peso indisponível.')}</p>
         : <WeightSimulation kg={parsePatientWeight(values.actual_weight_kg ?? '')!} concentration={Number(values.concentration)||undefined} pt={pt}/>)}
-      {!byWeight && !onAdd && !response.blocked && response.result && response.export_report && calculation && <details className="border-t border-border pt-3">
+      {!byWeight && !response.blocked && response.result && response.export_report && calculation && <details className="border-t border-border pt-3">
         <summary className="min-h-11 cursor-pointer font-bold">{ui("Exportar o imprimir")}</summary>
         <PediatricExport report={response.export_report} calculation={calculation} result={response.result} />
       </details>}
@@ -423,12 +462,21 @@ export default function PediatricOutpatient({ drugId, embedded = false, initialP
     next.delete('regimen');
     setParams(next);
   };
+  const planAvailable = import.meta.env.DEV && !embedded && !selected;
+  const planOpen = planAvailable && params.get('plan') === 'otitis';
+  const togglePlan = () => {
+    const next = new URLSearchParams(params);
+    if (planOpen) next.delete('plan');
+    else next.set('plan', 'otitis');
+    setParams(next);
+  };
   return <div className="space-y-4">
     <header>{embedded ? <h2 className="text-xl font-bold">{ui("Pediatría ambulatoria")}</h2> : <h1 className="text-2xl font-bold">{ui("Pediatría ambulatoria")}</h1>}
       <p className="text-sm text-muted">{pediatricCatalog.inventory.regimens} {ui("regímenes ·")} {pediatricCatalog.inventory.drug_groups} {ui("fármacos o combinaciones ·")} {pediatricCatalog.inventory.diagnoses} {ui("diagnósticos. YELLOW: revisión pediátrica/farmacéutica pendiente.")}</p>
     </header>
-    {import.meta.env.DEV && !embedded && !selected && <button className="btn-primary" onClick={()=>setParams(new URLSearchParams(params.get('plan')==='otitis'?'':'plan=otitis'))}>{params.get('plan')==='otitis'?'Volver al catálogo':'Otitis · crear plan familiar de prueba'}</button>}
-    {import.meta.env.DEV && !embedded && !selected && params.get('plan')==='otitis'?<FamilyPlan Form={RegimenForm} Summary={ResultSummary} translate={planText.text}/>:selected ? <p><button type="button" className="btn-ghost min-h-11" onClick={back}>{ui("Cambiar fármaco o pauta")}</button></p>
+    {planAvailable && <button type="button" className="btn-primary" onClick={togglePlan}>{planOpen ? ui('Volver al catálogo') : ui('Plan pediátrico por patología · simulación')}</button>}
+    {planOpen && <p><Link className="btn-ghost" to="/treatment-plans">{ui('Planes por patología · urgencias del adulto')}</Link></p>}
+    {planOpen ? <FamilyPlan Summary={ResultSummary} Details={Details} translate={planText} /> : selected ? <p><button type="button" className="btn-ghost min-h-11" onClick={back}>{ui("Cambiar fármaco o pauta")}</button></p>
       : <RegimenPicker drug={drug} onPick={pick} onDrug={setDrugParam} />}
     {selected && <RegimenForm key={selected.id} regimen={selected} initialValues={initialPatient} />}
   </div>;

@@ -20,7 +20,9 @@ async function open() {
   await i18n.changeLanguage('es');
   render(<MemoryRouter initialEntries={['/clinical-note']}><SettingsProvider><App /></SettingsProvider></MemoryRouter>);
   const user = userEvent.setup();
-  await user.click(await screen.findByTestId('note-tab-text'));
+  // The production note route is lazy-loaded, including its PDF reader.
+  expect(await screen.findByTestId('note-tab-text', {}, { timeout: 5000 })).toHaveAttribute('aria-current', 'page');
+  await user.click(screen.getByText('Edición por apartados y documento final'));
   return user;
 }
 
@@ -38,6 +40,22 @@ it('separates original, proposal and final document and never edits the original
   expect(original.value).toBe(SYNTHETIC);
   expect(JSON.stringify(localStorage)).not.toContain('disnea');
   expect(sessionStorage.length).toBe(0);
+});
+
+it('opens the document selector from the start of the text tab and applies the selected report once', async () => {
+  const user = await open();
+  // UX-PR220-01: the classic note entry is subordinate to the episode history and collapsed by default.
+  const classic = screen.getByTestId('note-classic-entry') as HTMLDetailsElement;
+  expect(classic.open).toBe(false);
+  await user.click(within(classic).getByText(/Nota clásica \(opcional\)/));
+  const fileInput = screen.getByTestId('integration-files') as HTMLInputElement;
+  expect(fileInput).toBeVisible();
+  expect(fileInput).toHaveAccessibleName('Añadir PDF o ficheros de texto');
+  await user.upload(fileInput, new File(['Antecedentes: dato de prueba'], 'informe.txt', { type: 'text/plain' }));
+  await user.click(await screen.findByTestId('integration-apply'));
+  await user.click(screen.getByTestId('integration-apply'));
+  await user.click(screen.getByTestId('note-tab-history'));
+  expect(screen.getByLabelText(/^Antecedentes/)).toHaveValue('dato de prueba');
 });
 
 it('applies to the note by appending, never overwriting, and is idempotent', async () => {
@@ -93,15 +111,16 @@ it('does not structure an unfinished IME composition with Ctrl+Enter', async () 
   fireEvent.change(original, { target: { value: 'Plan: texto sintético 未確定' } });
   fireEvent.compositionStart(original);
   fireEvent.keyDown(original, { key: 'Enter', ctrlKey: true, isComposing: true, keyCode: 229 });
-  expect(screen.queryByTestId('free-text-sections')).toBeNull();
+  expect(screen.queryByTestId('integration-note')).toBeNull();
   fireEvent.compositionEnd(original);
   fireEvent.keyDown(original, { key: 'Enter', ctrlKey: true });
-  expect(screen.getByTestId('free-text-sections')).toBeInTheDocument();
+  expect(screen.getByTestId('integration-note')).toHaveTextContent('未確定');
+  await user.click(screen.getByTestId('free-text-structure'));
   await user.click(screen.getByTestId('free-text-generate'));
   expect((screen.getByTestId('free-text-final') as HTMLTextAreaElement).value).toContain('未確定');
 });
 
-it('requires refreshing a stale proposal without blocking the independent editable copy or export route', async () => {
+it('keeps the generated copy editable and the export tab reachable while its original changes', async () => {
   const user = await open();
   const original = screen.getByTestId('free-text-original');
   fireEvent.change(original, { target: { value: 'Antecedentes: Sin asma. 1,5 mg' } });
@@ -110,7 +129,8 @@ it('requires refreshing a stale proposal without blocking the independent editab
   fireEvent.change(original, { target: { value: 'Antecedentes: asma. 2 mg' } });
   expect(screen.getByTestId('free-text-apply')).toBeDisabled();
   expect(screen.getByTestId('free-text-generate')).toBeDisabled();
-  expect(screen.getByTestId('free-text-copy')).toBeEnabled();
+  expect(screen.getByTestId('free-text-copy')).toBeDisabled();
+  expect(screen.getByTestId('free-text-final')).toBeEnabled();
   expect(screen.getByRole('button', { name: TEXT_WORKSPACE_COPY.es.goExport })).toBeEnabled();
   expect((screen.getByTestId('free-text-final') as HTMLTextAreaElement).value).toContain('Sin asma. 1,5 mg');
   await user.click(screen.getByTestId('free-text-structure'));
@@ -150,7 +170,7 @@ it('opens the requested tab from the home deep link and ignores unknown values',
   expect((await screen.findByTestId('note-tab-mcdt')).getAttribute('aria-current')).toBe('page');
   unmount();
   render(<MemoryRouter initialEntries={['/clinical-note?tab=desconocida']}><SettingsProvider><App /></SettingsProvider></MemoryRouter>);
-  expect((await screen.findByTestId('note-tab-history')).getAttribute('aria-current')).toBe('page');
+  expect((await screen.findByTestId('note-tab-text')).getAttribute('aria-current')).toBe('page');
 });
 
 it('uses the edited final document in the note, shows the corrected value in the fields, and can undo it', async () => {

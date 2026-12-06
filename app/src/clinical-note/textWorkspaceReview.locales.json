@@ -1,5 +1,7 @@
 {
  "es": {
+  "finalSourceChanged": "El original ha cambiado. Compare el documento final con el original actual y confirme la revisión, o vuelva a estructurar y generar el documento.",
+  "confirmFinalSource": "He comparado el documento final con el original actual",
   "finalReviewTitle": "Revise qué llegará a la nota",
   "finalPendingWarning": "Hay cambios pendientes de aplicar en: {{fields}}.",
   "finalIgnoredWarning": "Esta acción no sustituye estos bloques: {{fields}}. Revise su contenido en el apartado correspondiente de la nota.",
@@ -36,6 +38,8 @@
   "proposalEvolutionSource": "Propuesta de texto libre"
  },
  "en": {
+  "finalSourceChanged": "The original has changed. Compare the final document with the current original and confirm your review, or structure the text again and regenerate the document.",
+  "confirmFinalSource": "I have compared the final document with the current original",
   "finalReviewTitle": "Review what reaches the note",
   "finalPendingWarning": "Changes have not yet been applied to: {{fields}}.",
   "finalIgnoredWarning": "This action does not replace these blocks: {{fields}}. Review their content in the corresponding note section.",
@@ -72,6 +76,8 @@
   "proposalEvolutionSource": "Free-text proposal"
  },
  "pt": {
+  "finalSourceChanged": "O original mudou. Compare o documento final com o original atual e confirme a revisão, ou volte a estruturar o texto e a gerar o documento.",
+  "confirmFinalSource": "Comparei o documento final com o original atual",
   "finalReviewTitle": "Reveja o que será incluído na nota",
   "finalPendingWarning": "Há alterações por aplicar em: {{fields}}.",
   "finalIgnoredWarning": "Esta ação não substitui estes blocos: {{fields}}. Reveja o conteúdo na secção correspondente da nota.",
@@ -108,6 +114,8 @@
   "proposalEvolutionSource": "Proposta de texto livre"
  },
  "zh": {
+  "finalSourceChanged": "原文已更改。请将最终文档与当前原文核对后确认，或重新整理文本并生成文档。",
+  "confirmFinalSource": "我已将最终文档与当前原文核对",
   "finalReviewTitle": "检查将写入病历的内容",
   "finalPendingWarning": "以下部分的修改尚未应用：{{fields}}。",
   "finalIgnoredWarning": "此操作不会替换以下内容块：{{fields}}。请在病历的相应部分检查其内容。",
@@ -144,6 +152,8 @@
   "proposalEvolutionSource": "自由文本建议"
  },
  "fr": {
+  "finalSourceChanged": "Le texte original a changé. Comparez le document final avec le texte original actuel et confirmez votre vérification, ou restructurez le texte et générez à nouveau le document.",
+  "confirmFinalSource": "J’ai comparé le document final avec le texte original actuel",
   "finalReviewTitle": "Vérifiez le contenu repris dans la note",
   "finalPendingWarning": "Des modifications restent à appliquer à : {{fields}}.",
   "finalIgnoredWarning": "Cette action ne remplace pas ces blocs : {{fields}}. Vérifiez leur contenu dans la section correspondante de la note.",
@@ -180,6 +190,8 @@
   "proposalEvolutionSource": "Proposition en texte libre"
  },
  "de": {
+  "finalSourceChanged": "Der Ausgangstext hat sich geändert. Vergleichen Sie das fertige Dokument mit dem aktuellen Ausgangstext und bestätigen Sie die Prüfung, oder strukturieren Sie den Text neu und erstellen Sie das Dokument erneut.",
+  "confirmFinalSource": "Ich habe das fertige Dokument mit dem aktuellen Ausgangstext verglichen",
   "finalReviewTitle": "Überprüfen Sie den in die Notiz übernommenen Inhalt",
   "finalPendingWarning": "Änderungen wurden noch nicht übernommen in: {{fields}}.",
   "finalIgnoredWarning": "Diese Aktion ersetzt folgende Blöcke nicht: {{fields}}. Prüfen Sie ihren Inhalt im entsprechenden Abschnitt der Notiz.",
@@ -216,6 +228,8 @@
   "proposalEvolutionSource": "Freitextvorschlag"
  },
  "it": {
+  "finalSourceChanged": "Il testo originale è cambiato. Confronta il documento finale con il testo originale attuale e conferma la verifica, oppure struttura di nuovo il testo e rigenera il documento.",
+  "confirmFinalSource": "Ho confrontato il documento finale con il testo originale attuale",
   "finalReviewTitle": "Verifica il contenuto trasferito nella nota",
   "finalPendingWarning": "Ci sono modifiche ancora da applicare a: {{fields}}.",
   "finalIgnoredWarning": "Questa azione non sostituisce questi blocchi: {{fields}}. Verifica il loro contenuto nella sezione corrispondente della nota.",
@@ -252,6 +266,8 @@
   "proposalEvolutionSource": "Proposta di testo libero"
  },
  "ru": {
+  "finalSourceChanged": "Исходный текст изменился. Сравните итоговый документ с текущим исходным текстом и подтвердите проверку или заново структурируйте текст и сформируйте документ.",
+  "confirmFinalSource": "Я сравнил(а) итоговый документ с текущим исходным текстом",
   "finalReviewTitle": "Проверьте, что будет перенесено в запись",
   "finalPendingWarning": "Изменения ещё не применены к разделам: {{fields}}.",
   "finalIgnoredWarning": "Это действие не заменяет следующие блоки: {{fields}}. Проверьте их содержимое в соответствующем разделе записи.",
@@ -288,6 +304,8 @@
   "proposalEvolutionSource": "Предложение из свободного текста"
  },
  "ja": {
+  "finalSourceChanged": "原文が変更されました。最終文書を現在の原文と照合して確認するか、テキストを再度構造化して文書を生成し直してください。",
+  "confirmFinalSource": "最終文書を現在の原文と照合しました",
   "finalReviewTitle": "診療記録に反映される内容を確認",
   "finalPendingWarning": "次の項目に未反映の変更があります：{{fields}}。",
   "finalIgnoredWarning": "この操作では次のブロックは置き換えられません：{{fields}}。診療記録の該当項目で内容を確認してください。",
@@ -324,6 +342,8 @@
   "proposalEvolutionSource": "自由記述の提案"
  },
  "ko": {
+  "finalSourceChanged": "원문이 변경되었습니다. 최종 문서를 현재 원문과 대조한 후 검토를 확인하거나, 텍스트를 다시 구조화하고 문서를 다시 생성하세요.",
+  "confirmFinalSource": "최종 문서를 현재 원문과 대조했습니다",
   "finalReviewTitle": "진료 기록에 반영될 내용 확인",
   "finalPendingWarning": "다음 항목에 아직 적용되지 않은 변경 사항이 있습니다: {{fields}}.",
   "finalIgnoredWarning": "이 작업은 다음 블록을 대체하지 않습니다: {{fields}}. 진료 기록의 해당 항목에서 내용을 확인하세요.",
@@ -360,6 +380,8 @@
   "proposalEvolutionSource": "자유 텍스트 제안"
  },
  "hi": {
+  "finalSourceChanged": "मूल पाठ बदल गया है। अंतिम दस्तावेज़ की वर्तमान मूल पाठ से तुलना करके समीक्षा की पुष्टि करें, या पाठ को फिर से व्यवस्थित करके दस्तावेज़ बनाएँ।",
+  "confirmFinalSource": "मैंने अंतिम दस्तावेज़ की तुलना वर्तमान मूल पाठ से कर ली है",
   "finalReviewTitle": "नोट में शामिल होने वाली सामग्री जाँचें",
   "finalPendingWarning": "इन अनुभागों में बदलाव अभी लागू नहीं हुए हैं: {{fields}}।",
   "finalIgnoredWarning": "इस कार्रवाई से ये ब्लॉक नहीं बदले जाते: {{fields}}। नोट के संबंधित अनुभाग में उनकी सामग्री जाँचें।",
@@ -396,6 +418,8 @@
   "proposalEvolutionSource": "मुक्त पाठ का प्रस्ताव"
  },
  "tr": {
+  "finalSourceChanged": "Özgün metin değişti. Son belgeyi güncel özgün metinle karşılaştırıp incelemenizi onaylayın veya metni yeniden yapılandırıp belgeyi yeniden oluşturun.",
+  "confirmFinalSource": "Son belgeyi güncel özgün metinle karşılaştırdım",
   "finalReviewTitle": "Nota aktarılacak içeriği gözden geçirin",
   "finalPendingWarning": "Şu bölümlerde henüz uygulanmamış değişiklikler var: {{fields}}.",
   "finalIgnoredWarning": "Bu işlem şu blokları değiştirmez: {{fields}}. İçeriklerini notun ilgili bölümünde gözden geçirin.",
@@ -432,6 +456,8 @@
   "proposalEvolutionSource": "Serbest metin önerisi"
  },
  "id": {
+  "finalSourceChanged": "Teks asli telah berubah. Bandingkan dokumen akhir dengan teks asli saat ini dan konfirmasikan peninjauan, atau susun kembali teks dan buat ulang dokumen.",
+  "confirmFinalSource": "Saya telah membandingkan dokumen akhir dengan teks asli saat ini",
   "finalReviewTitle": "Tinjau isi yang akan dimasukkan ke catatan",
   "finalPendingWarning": "Perubahan belum diterapkan pada: {{fields}}.",
   "finalIgnoredWarning": "Tindakan ini tidak mengganti blok berikut: {{fields}}. Tinjau isinya pada bagian catatan yang sesuai.",
@@ -468,6 +494,8 @@
   "proposalEvolutionSource": "Usulan teks bebas"
  },
  "ar": {
+  "finalSourceChanged": "تغيّر النص الأصلي. قارِن المستند النهائي بالنص الأصلي الحالي وأكّد المراجعة، أو أعِد تنظيم النص وإنشاء المستند.",
+  "confirmFinalSource": "قارنتُ المستند النهائي بالنص الأصلي الحالي",
   "finalReviewTitle": "راجع المحتوى الذي سيُنقل إلى الملاحظة",
   "finalPendingWarning": "لم تُطبَّق التغييرات بعد على: {{fields}}.",
   "finalIgnoredWarning": "هذا الإجراء لا يستبدل هذه المقاطع: {{fields}}. راجع محتواها في القسم المقابل من الملاحظة.",

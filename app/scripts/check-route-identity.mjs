@@ -10,6 +10,7 @@ export async function inspectRoute(page, path, httpStatus, errors = []) {
   await page.locator('main h1').filter({ hasText: new RegExp(`${contract.heading}|no encontrad[oa]|not found`, 'i') }).first().waitFor();
   const heading = (await page.locator('main h1').first().innerText()).trim();
   if (new RegExp(contract.heading).test(heading) && !/no encontrad[oa]|not found/i.test(heading)) {
+    if (contract.pattern === '/clinical-note') await page.getByTestId('note-tab-history').click();
     for (const selector of Object.keys(contract.controls)) await page.locator(selector).first().waitFor();
   }
   const probes = {};

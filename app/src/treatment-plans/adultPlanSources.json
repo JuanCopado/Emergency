@@ -1,0 +1,1176 @@
+[
+  {
+    "key": "edema-agudo-pulmon",
+    "title": "Edema agudo de pulmón",
+    "profileId": "tx-eap-acute-pulmonary-edema-adult",
+    "profileVersion": "v3",
+    "source": {
+      "path": "clinical/references/profile-candidates-v5/profile_admission_ready_tx_eap_adult_v3.json",
+      "sha256": "7eb9f36f1710711a264d0b500b06ef1c107e708f7db967a41813952531f651fc",
+      "revision": "4eb50cac7b789826b73a8b7dee6a74a859d5e3df"
+    },
+    "runtimeAllowed": false,
+    "admissionStatus": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+    "clinicalStatus": "CLINICALLY_PENDING",
+    "requiredInputs": [
+      "champit_precipitants_screened (SCA/IAMCEST -> `CONF-01`, emergencia HTA, arritmia/FA RVR, causa mecánica, TEP, infección, taponamiento)",
+      "sbp_mmhg_and_perfusion_status (distinguir EAP hipertensivo PAS >110 vs normotenso vs shock cardiogénico PAS <90)",
+      "spo2_percent_and_respiratory_rate_min",
+      "chronic_loop_diuretic_oral_dose_mg_day (naive vs usuario crónico de furosemida)",
+      "serum_creatinine_mg_dl_and_potassium",
+      "pde5_inhibitor_or_riociguat_use_last_24_48h (sildenafilo/vardenafilo <24 h; tadalafilo <48 h -> contraindicación absoluta de nitratos)",
+      "copd_hypercapnic_risk (`CONF-11`)",
+      "severe_aortic_or_mitral_stenosis_and_rv_infarct_excluded",
+      "ufh_concomitant (`CONF-02`)"
+    ],
+    "treatment": {
+      "initial_measures": [
+        "Descartar de inmediato causas tiempo-dependientes **CHAMPIT** (en particular IAMCEST -> `CONF-01`, arritmia grave, insuficiencia valvular aguda/rotura, TEP, taponamiento). Posición sentada/incorporada, ECG 12 derivaciones, monitorización continua (ECG, SpO2, PA frecuente, diuresis).",
+        "Oxigenoterapia: administrar ÚNICAMENTE si **SpO2 < 90 %** o PaO2 < 60 mmHg (evitar hiperoxia rutinaria; si EPOC retenedor de CO2 aplicar `CONF-11`: objetivo estricto SpO2 88–92 %).",
+        "Ventilación no invasiva (**CPAP o BiPAP**, ESC 2021 Clase IIa B): iniciar precozmente si distrés respiratorio (**`FR > 25 rpm` y `SpO2 < 90 %`**) en ausencia de contraindicaciones (parada, incapacidad de proteger vía aérea, vómitos incoercibles, neumotórax no drenado o shock refractario).",
+        "**NO administrar opioides/morfina de rutina** (ESC 2021 Clase III: asociados a mayor necesidad de ventilación mecánica, ingreso en UCI y mortalidad; reservar únicamente para dolor/ansiedad intratable muy seleccionados bajo vigilancia estrecha)."
+      ],
+      "medications": [
+        {
+          "med_id": "eap-furosemide-iv",
+          "drug": "furosemide_iv",
+          "regimen": "Diurético de asa IV en todo EAP con sobrecarga de volumen (ESC 2021 Clase I C): paciente **naive** -> bolo inicial **`20–40 mg` IV**; usuario **crónico de diurético oral** -> dosis IV inicial **`1–2×` su dosis oral diaria habitual** (ESC 2021).",
+          "preparation_and_rate_es_pt": [
+            "ES (`CIMA 69097`, Fresenius Kabi `20 mg/2 mL`; excluido el revocado `CIMA 82722`): velocidad máxima **`<= 4 mg/min`**; si insuficiencia renal grave (**`Cr > 5 mg/dL`**) reducir a **`<= 2,5 mg/min`** para prevenir ototoxicidad (`ALR-EAP-FURO-RATE-RENAL`).",
+            "PT (`Lasix 20 mg/2 mL`, INFARMED `27-05-2019`): `5,98 mg Na+`/ampolla de 2 mL; estable 24 h diluida en SF 0,9 % o Ringer protegida de la luz.",
+            "Evaluación precoz de respuesta diurética (ESC 2021): sodio urinario spot a las 2 h (`< 50–70 mEq/L` = respuesta insuficiente) y/o diuresis horaria a las 6 h (`< 100–150 mL/h`) -> doblar dosis IV o valorar bloqueo secuencial de nefrona (tiazida/acetazolamida según protocolo hospitalario).",
+            "Disponibilidad ES/PT: **Torasemida IV** carece de FT IV verificada en ES (`local_preparation_contract: null`)."
+          ]
+        },
+        {
+          "med_id": "eap-nitroglycerin-iv",
+          "drug": "nitroglycerin_iv",
+          "condition": "EAP con **`PAS > 110 mmHg`** (ESC 2021 Clase IIb B; especialmente fenotipo hipertensivo/vascular), habiendo descartado IAM de VD (`CONF-01`), estenosis aórtica/mitral grave y uso reciente de iPDE-5/riociguat.",
+          "regimen": "Iniciar a `10–20 µg/min` en perfusión continua IV y titular cada 3–5 min según PA y disnea (rango ESC 2021 y Pfizer PT: hasta `200 µg/min`; **techo FT ES `CIMA 57127` Solinitrina Fuerte: máximo excepcional `10 mg/h` ≈ `167 µg/min`**).",
+          "preparation_and_line_safety_es_pt": [
+            "INCOMPATIBLE CON PVC (absorción del 40–80 %): preparar y administrar EXCLUSIVAMENTE en envases/sistemas de **vidrio, polietileno o polipropileno/policarbonato** (nunca bolsas ni equipos de PVC).",
+            "ES (`Solinitrina Fuerte 50 mg/10 mL`, `CIMA 57127`): `5 mg/mL`, contiene `789 mg/mL` etanol; §4.5 puede reducir el efecto anticoagulante de heparina (`CONF-02`).",
+            "PT (`Gtn 25 mg/5 mL` Pfizer, Reg. `2585081`, rev. `11/2022`): `5 mg/mL`, contiene `527,84 mg/mL` etanol + **`44,72 mg/mL` propilenoglicol** (riesgo hiperosmolaridad/hemólisis/acidosis láctica -> **NO prolongar > 3 días consecutivos**); estable 72 h a `< 25 °C` en SG 5 % protegida de la luz; disponibilidad comercial vigente en farmacia hospitalaria PT pendiente de confirmar en Infomed (`CARDIO05`).",
+            "Disponibilidad ES/PT: **Dinitrato de isosorbida (ISDN) IV** carece de FT IV verificada en ES (`local_preparation_contract: null`)."
+          ]
+        },
+        {
+          "med_id": "eap-nitroprusside-iv-selected",
+          "drug": "sodium_nitroprusside_iv",
+          "condition": "EAP hipertensivo grave refractario o insuficiencia mitral/aórtica aguda con poscarga muy elevada bajo monitorización arterial continua en UCI/críticos.",
+          "regimen": "Iniciar a `0,3–0,5 µg/kg/min` y titular con prudencia (rango FT `CIMA 54575`: `0,5–8 µg/kg/min`; ancianos más sensibles; evitar dosis altas/prolongadas por toxicidad cianuro/tiocianato).",
+          "preparation_and_line_safety_es": "ES (`Nitroprussiat Fides 50 mg`, `CIMA 54575`): reconstituir vial (`~10 mg/mL`) y diluir **EXCLUSIVAMENTE en suero glucosado estéril 4,7–5 %** (PROHIBIDA inyección directa y prohibido SF como diluyente en FT); **TOTALMENTE INCOMPATIBLE con cualquier otro medicamento** -> **lumen/vía dedicada aislada**; **proteger inmediatamente de la luz** envolviendo frasco/bolsa con el papel de aluminio incluido; vigilar toxicidad por cianuro y tiocianato (semivida tiocianato hasta 9 días en IR; dializable) y metahemoglobinemia."
+        },
+        {
+          "med_id": "eap-inotrope-vasopressor-shock-only",
+          "drug": "norepinephrine_and_or_dobutamine",
+          "condition": "ÚNICAMENTE si shock cardiogénico / hipoperfusión con hipotensión (`PAS < 90 mmHg`, `SCAI C–E`); NO usar inotropos en EAP normotenso/hipertenso.",
+          "regimen": "Enrutar a contratos deterministas canónicos de `app/src/data/drugs.json` (`norepinephrine`, `dobutamine`) y soporte de UCI/Cardiología."
+        }
+      ]
+    },
+    "contraindications": {
+      "resolved_normalized_references": [
+        {
+          "id": "ALR-EAP-FURO-RATE-RENAL",
+          "resolution": "Furosemida IV `<= 4 mg/min` (`<= 2,5 mg/min` si `Cr > 5 mg/dL`, `CIMA 69097`); producto revocado `CIMA 82722` excluido."
+        },
+        {
+          "id": "CONF-01-EAP-PLUS-STEMI-HEMODYNAMIC",
+          "resolution": "En EAP + IAMCEST inferior/VD o `PAS <= 110 mmHg`: bloquear nitratos IV, exigir V3R–V4R y priorizar reperfusión."
+        },
+        {
+          "id": "CONF-02-EAP-GTN-PLUS-STEMI-UFH",
+          "resolution": "GTN IV + HNF IV: advertencia de monitorización ACT/TTPa (`CIMA 57127 §4.5`)."
+        },
+        {
+          "id": "CONF-11-EAP-PLUS-COPD-OXYGEN-TARGET",
+          "resolution": "En EAP + EPOC hipercápnico: SpO2 controlada `88–92 %`, priorizar VNI y gasometría a los 30–60 min."
+        }
+      ],
+      "pharmacological_discrepancy_refs": [
+        {
+          "id": "DISC-PARACETAMOL-IV-SODIUM-LOAD",
+          "resolution": "Si el paciente en EAP requiere paracetamol IV concomitante, verificar especialidad comercial: `CIMA 71530` (Normon) aporta `241 mg Na+/100 mL` frente a `CIMA 80682` (Combino Pharm) `< 23 mg Na+/100 mL`."
+        }
+      ],
+      "resolved_additional_alerts": [
+        {
+          "id": "CONTRA-GTN-PDE5-RIOCIGUAT",
+          "resolution": "Contraindicación absoluta de nitratos tras sildenafilo/vardenafilo (<24 h), tadalafilo (<48 h) o riociguat (`CIMA 57127` / `Pfizer PT §4.5`)."
+        },
+        {
+          "id": "ALR-GTN-PVC-AND-PROPYLENE-GLYCOL",
+          "resolution": "Prohibido PVC; en PT `Gtn Pfizer` límite <= 3 días por propilenoglicol (`44,72 mg/mL`)."
+        },
+        {
+          "id": "ALR-NITROPRUSSIDE-D5W-LIGHT-DEDICATED",
+          "resolution": "Solo SG 5 %, vía dedicada aislada, protección lumínica inmediata con aluminio y vigilancia de cianuro/tiocianato (`CIMA 54575`)."
+        }
+      ]
+    },
+    "followUp": {
+      "monitoring": [
+        "ECG continuo, SpO2, FR, PA frecuente (arterial invasiva si nitroprusiato o shock), diuresis horaria y balance hídrico, sodio urinario a 2 h si disponible, creatinina/K+/Na+ seriados, gasometría a 30–60 min tras VNI y `hacor`."
+      ],
+      "reassessment": [
+        "Evaluar disnea, trabajo respiratorio y PA cada 15–30 min durante la 1.ª hora; reevaluar respuesta diurética a las 2 h y 6 h; escalar a UCI/intubación si fracaso de VNI, hipoxemia refractaria, acidosis progresiva o evolución a shock cardiogénico (`SCAI C–E`)."
+      ],
+      "disposition": {
+        "primary_destination": "Ingreso hospitalario monitorizado (Cardiología / Medicina Interna / Unidad de Semicríticos) o UCI si requiere VNI prolongada, nitroprusiato, inotropos/vasopresores o shock cardiogénico.",
+        "home_discharge": "NO aplicable alta domiciliaria directa en fase aguda de EAP. Al alta hospitalaria posterior aplicar continuidad rápida pre/postalta `STRONG-HF` (ESC 2023 Clase I B) sin convertir nunca perfusiones IV en órdenes domiciliarias.",
+        "automatic_discharge_allowed": false
+      }
+    },
+    "sources": [
+      {
+        "id": "ESC-HF-2021",
+        "citation": "McDonagh TA et al. 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure. Eur Heart J. 2021;42:3599-3726.",
+        "doi": "10.1093/eurheartj/ehab368"
+      },
+      {
+        "id": "ESC-HF-2023-UPDATE",
+        "citation": "McDonagh TA et al. 2023 Focused Update of the 2021 ESC Guidelines for Heart Failure (STRONG-HF Class I B). Eur Heart J. 2023;44:3627-3639.",
+        "doi": "10.1093/eurheartj/ehad195"
+      },
+      {
+        "id": "CIMA-69097",
+        "product": "Furosemida Fresenius Kabi 20 mg/2 mL IV ES (§4.2 <=4 mg/min; <=2,5 mg/min si Cr >5 mg/dL; excluido revocado CIMA 82722)",
+        "url": "https://cima.aemps.es/cima/dochtml/ft/69097/FichaTecnica_69097.html"
+      },
+      {
+        "id": "INFARMED-LASIX-PT",
+        "product": "Lasix 20 mg/2 mL solução injetável PT (aprovado 27-05-2019; 5,98 mg Na+/ampolla 2 mL; máx 1500 mg/d)",
+        "url": "https://diluir.me/files/Furosemida.pdf"
+      },
+      {
+        "id": "CIMA-57127-35534",
+        "product": "Solinitrina Fuerte 5 mg/mL (50 mg/10 mL, etanol 789 mg/mL, máx excepcional 10 mg/h ~167 µg/min, §4.5 interacción heparina, incompatible PVC) & Solinitrina 5 mg/5 mL ES",
+        "url": "https://cima.aemps.es/cima/dochtml/ft/57127/FT_57127.html"
+      },
+      {
+        "id": "INFARMED-2585081-GTN-PT",
+        "product": "Gtn 5 mg/mL (25 mg/5 mL) Pfizer PT — Infomed d0f741a5 (2026-11-29): Autorizado (28/10/1997), Ampola 5×5 mL, **Comercializado**; RCM titular Pfizer rev. 11/2022 (PDF RCM directo Infomed no descargado -> rcm_infomed_pdf_pending)",
+        "url": "https://labeling.pfizer.com/ShowLabeling.aspx?id=6583"
+      },
+      {
+        "id": "CIMA-54575",
+        "product": "Nitroprussiat Fides 50 mg/vial polvo liofilizado ES (reconstituido ~10 mg/mL; SOLO infusión en SG 4,7–5 %; totalmente incompatible con otros fármacos; proteger inmediatamente de luz con papel aluminio; 0,5–8 µg/kg/min)",
+        "url": "https://cima.aemps.es/cima/dochtml/ft/54575/FichaTecnica_54575.html"
+      },
+      {
+        "id": "AHA-ACC-HFSA-2022-HF",
+        "citation": "Heidenreich PA, Bozkurt B, Aguilar D, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure. Circulation. 2022;145:e895-e1032.",
+        "doi": "10.1161/CIR.0000000000001062"
+      },
+      {
+        "id": "ACEP-2022-AHF",
+        "citation": "ACEP Clinical Policy: Critical Issues in the Evaluation and Management of Adult Patients Presenting to the Emergency Department With Acute Heart Failure Syndromes (2022 — Class C high-dose GTN in hypertensive AHF/SCAPE)."
+      }
+    ],
+    "externalGates": [
+      "Descargar PDF RCM directo de `Gtn 5 mg/mL` (Reg. `2585081`) en Infomed PT para confirmar si existe revisión posterior a `11/2022` y cerrar la discrepancia §4.2/§4.3 (niños/mayores) de `PR128`/`CARDIO05`.",
+      "Segunda valoración clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+    ],
+    "canonicalReference": {
+      "moduleId": "acute-heart-failure",
+      "path": "clinical/modules/cardiovascular.md",
+      "sha256": "bb4a7ff6179f2a55fd73133c217ad3ba50839b5fdfee42f3458a46d34d75ebab",
+      "body": "- Use the acute bridge recommendations in ESC 2026 heart-failure guidance and the 2026 ACVC/HFA/EUSEM emergency consensus. Identify pulmonary edema, hypoxemia, shock, ACS, arrhythmia, mechanical/valvular cause and precipitant.\n- Use lung/cardiac POCUS, ECG, radiography and biomarkers in context. NIV may help appropriate pulmonary edema; avoid it when airway protection or shock makes it unsafe.\n- Give oxygen for hypoxemia rather than routinely. Use IV loop diuretic for clinically significant congestion; consider a titratable vasodilator when BP is adequate, especially in hypertensive pulmonary edema. Do not use inotropes routinely: reserve them for low-output hypoperfusion after correcting reversible causes; use norepinephrine preferentially when vasopressor support is required.\n- Before nitrates, diuresis or positive-pressure ventilation, look for critical aortic stenosis, right-ventricular infarction, obstructive shock and preload dependence. Choose therapy from congestion, blood pressure and perfusion rather than the label of heart failure alone.\n- Track work of breathing, urine output, renal function, electrolytes and perfusion; admit high-risk patients and escalate shock or respiratory failure. After stabilization, arrange congestion reassessment, appropriate disease-modifying treatment review and a safe follow-up/disposition plan; the initial resuscitation pathway alone is not a discharge clearance.",
+      "preamble": "# Cardiovascular modules\n\nShared gate: establish ABC status, perfusion, symptom onset, ECG timing, vascular\naccess, glucose, pregnancy possibility, bleeding risk, renal function and current\nantithrombotic therapy. Use serial examinations; a single normal ECG, troponin or\nPOCUS study does not exclude time-critical disease."
+    }
+  },
+  {
+    "key": "embolia-pulmonar",
+    "title": "Embolia pulmonar",
+    "profileId": "tx-pulmonary-embolism-dvt-adult",
+    "profileVersion": "v3",
+    "source": {
+      "path": "clinical/references/profile-candidates-v5/profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v4.json",
+      "sha256": "cc098e9f9c4bbea9581e9dbc90e4bb38db969962dc0c6e748fc57e6f7a3ddea9",
+      "revision": "4eb50cac7b789826b73a8b7dee6a74a859d5e3df"
+    },
+    "runtimeAllowed": false,
+    "admissionStatus": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+    "clinicalStatus": "CLINICALLY_PENDING",
+    "requiredInputs": [
+      "hemodynamic_stability_and_shock (shock/hipotensión PAS <90 mmHg >=15 min o parada = alto riesgo / categoría E)",
+      "risk_framework_selected (ESC_2019_or_AHA_ACC_2026 — PROHIBIDO mezclar etiquetas A–E con grupos ESC)",
+      "rv_dysfunction_and_troponin_bnp (ecocardio/angio-TC VD/VI + troponina/BNP)",
+      "active_major_bleed_or_thrombolysis_contraindications (`CONF-13`)",
+      "weight_kg_and_crcl_cockcroft_gault_ml_min (OBLIGATORIO; nunca sustituir por eGFR `CONF-14`)",
+      "pregnancy_or_breastfeeding (si embarazo: HBPM de elección; ACOD y AVK contraindicados)",
+      "active_cancer_or_antiphospholipid_syndrome (SAF triple positivo: contraindicados ACOD)",
+      "current_anticoagulation (`DUP-03`) e inhibidores/inductores potentes CYP3A4+P-gp",
+      "hestia_and_spesi_criteria (obligatorios antes de plantear alta ambulatoria)"
+    ],
+    "treatment": {
+      "initial_measures": [
+        "Clasificar primero la estabilidad hemodinámica usando un marco completo único (**AHA/ACC 2026 categorías A–E** O **ESC 2019 bajo / intermedio-bajo / intermedio-alto / alto**; no mezclar etiquetas).",
+        "Activar precozmente equipo **PERT** en categoría C de alto riesgo, categoría D (fallo cardiopulmonar incipiente) y categoría E (shock/parada) (o riesgo intermedio-alto / alto ESC) sin esperar a hipotensión persistente ante fallo cardiopulmonar incipiente (categoría D).",
+        "Soporte oxigenatorio si SpO2 < 90 %, monitorización continua y **manejo conservador de volumen** (evitar sobrecarga excesiva de fluidos que distienda el VD y empeore el gasto cardiaco; noradrenalina precoz si hipotensión refractaria vía `app/src/data/drugs.json#norepinephrine`).",
+        "Si hemorragia mayor activa o HIC coexistente (`CONF-13`): BLOQUEAR anticoagulación terapéutica y trombólisis sistémica; priorizar hemostasia y PERT (filtro VCI recuperable / extracción mecánica sin lítico)."
+      ],
+      "regimen_strata_mutually_exclusive": [
+        {
+          "stratum_id": "pe-dvt-low-risk-or-stable-oral-doac",
+          "eligibility": "TVP no complicada o TEP de bajo riesgo hemodinámicamente estable (categoría A/B o `spesi == 0` y `hestia == 0` sin disfunción de VD), sin contraindicación hemorrágica, `CrCl >= 30 mL/min` (precaución 15–29), sin embarazo/lactancia, sin válvula mecánica ni SAF triple positivo",
+          "options": [
+            {
+              "drug": "apixaban_po",
+              "regimen": "**Apixabán (`Eliquis` EMA, act. 10/04/2026):** `10 mg` VO cada 12 h durante **7 días**, seguido de `5 mg` VO cada 12 h (con o sin alimentos).",
+              "critical_guards": "**PROHIBIDO aplicar la reducción de dosis de fibrilación auricular (`2,5 mg c/12 h`)** en fase aguda de TEP/TVP. No recomendado si `CrCl < 15 mL/min` (`cockcroft-gault`; ensayos excluyeron `< 25`), Child-Pugh C o inhibidores duales potentes CYP3A4+P-gp."
+            },
+            {
+              "drug": "rivaroxaban_po",
+              "regimen": "**Rivaroxabán (EMA, act. 06/11/2026):** `15 mg` VO cada 12 h durante **21 días**, seguido de `20 mg` VO cada 24 h.",
+              "critical_guards": "**OBLIGATORIO administrar `15 mg` y `20 mg` CON ALIMENTOS** (`+39 %` AUC). No recomendado si `CrCl < 15 mL/min` (`cockcroft-gault`); en `CrCl 15–49 mL/min` mantener `15 mg c/12 h × 21 d` y considerar `15 mg/24 h` después solo si riesgo hemorrágico supera recurrencia. Contraindicado en Child-Pugh B/C con coagulopatía e inhibidores/inductores potentes CYP3A4+P-gp."
+            }
+          ]
+        },
+        {
+          "stratum_id": "pe-dvt-parenteral-initial-stable-or-intermediate",
+          "eligibility": "TEP de riesgo intermedio (categoría C estable y categoría D con fallo cardiopulmonar incipiente evaluadas por separado), necesidad de terapia parenteral inicial (embarazo, cáncer activo, intolerancia oral, duda de escalada) o TVP extensa",
+          "options": [
+            {
+              "drug": "enoxaparin_sc_vte",
+              "regimen": "**Enoxaparina (`Inhixa` EMA / `Clexane` `CIMA 62472`):** AHA/ACC 2026 prefiere HBPM sobre HNF en pacientes elegibles sin indicación inmediata de fibrinólisis ni insuficiencia renal grave (clasificación de subcategorías y grado de recomendación verificados contra texto íntegro de guía). `CrCl >= 30 mL/min`: **`1 mg/kg` SC cada 12 h** (preferida en TEP sintomático, cáncer activo, obesidad o trombosis extensa) O `1,5 mg/kg` SC cada 24 h (TVP/TEP no complicado de bajo riesgo). **`CrCl 15–30 mL/min`**: **`1 mg/kg` SC cada 24 h**. **`CrCl < 15 mL/min`**: **NO RECOMENDADA** -> usar HNF IV (`CONF-14`).",
+              "preparation_guards": "Inyección SC profunda SIN purgar burbuja de aire; prohibida vía IM; contraindicada en TIH < 100 d o anticuerpos, hemorragia activa y neuroaxial `< 24 h` (`>= 48 h` en `CrCl 15–30`)."
+            },
+            {
+              "drug": "fondaparinux_sc_vte",
+              "regimen": "**Fondaparinux (`Arixtra` EMA):** `< 50 kg`: **`5 mg/24 h`** SC; `50–100 kg`: **`7,5 mg/24 h`** SC; `> 100 kg`: **`10 mg/24 h`** SC.",
+              "preparation_guards": "**CONTRAINDICADO si `CrCl < 30 mL/min`** (`cockcroft-gault`; aclaramiento reducido 55 %); jeringas precargadas distintas por dosis (`5 / 7,5 / 10 mg`); sin reversión por protamina."
+            },
+            {
+              "drug": "ufh_iv_vte",
+              "condition": "Elección preferente si **`CrCl < 30 mL/min`** (`CONF-14`), obesidad extrema, alto riesgo hemorrágico que requiera reversibilidad rápida (protamina `MED-RES-PROT-01v1`) o probabilidad inminente de trombólisis/procedimiento.",
+              "regimen": "Bolo IV `80 UI/kg` seguido de perfusión `18 UI/kg/h` ajustada a TTPa/anti-Xa institucional (verificar estrictamente vial **1 % `1.000 UI/mL`** vs **5 % `5.000 UI/mL`** — peligro 5×)."
+            }
+          ],
+          "intermediate_risk_hard_guard": "**PROHIBIDA trombólisis sistémica a dosis completa de rutina en TEP de riesgo intermedio hemodinámicamente estable** (solo rescate ante deterioro hemodinámico o evaluación PERT avanzada en D1–D2)."
+        },
+        {
+          "stratum_id": "pe-high-risk-shock-reperfusion",
+          "eligibility": "TEP confirmado de ALTO RIESGO / categoría E (shock, hipotensión persistente o parada cardiaca compatible con TEP) sin contraindicación absoluta a fibrinólisis",
+          "medications": [
+            {
+              "drug": "ufh_iv_with_reperfusion",
+              "regimen": "Iniciar **HNF IV** (bolo `80 UI/kg` + perfusión; durante infusión trombolítica las guías no establecen superioridad de HBPM sobre HNF; vigilar vial `1 %` vs `5 %`)."
+            },
+            {
+              "drug": "alteplase_actilyse_iv",
+              "regimen": "**Alteplasa (`Actilyse`, `CIMA 59494`, rev. Abr 2026 §4.2 Embolia pulmonar aguda masiva):** peso `>= 65 kg`: **`100 mg` IV en `2 horas`** (`10 mg` bolo IV en 1–2 min + `90 mg` perfusión en 2 h); peso `< 65 kg`: dosis total máxima **`1,5 mg/kg`**. En parada cardiaca / deterioro extremo: pauta acelerada `0,6 mg/kg` en 15 min (máx `50 mg`, ACVC 2025). Si trombólisis contraindicada o falla -> **terapia dirigida por catéter o embolectomía quirúrgica urgente con PERT**.",
+              "preparation_guards": "Reconstitución `1 mg/mL` (o `2 mg/mL` con mitad de API mediante jeringa); dilución adicional SOLO en NaCl 0,9 % hasta `>= 0,2 mg/mL`; PROHIBIDO mezclar con otros fármacos en mismo frasco o catéter (**NI SIQUIERA CON HEPARINA**, §6.2) y NO diluir con dextrosa/API adicional; PROHIBIDOS frascos de `2 mg` (Cathflo); vigilar **angioedema hasta 24 h**; polisorbato 80 (1/2/5 mg); **0 menciones a gentamicina verificado en ES (`CIMA 59494` Abr 2026) Y en PT (`Infomed d0f741a5` 24-06-2026)**."
+            }
+          ]
+        }
+      ]
+    },
+    "contraindications": {
+      "resolved_normalized_references": [
+        {
+          "id": "CONF-13-PE-PLUS-ACTIVE-MAJOR-BLEED",
+          "resolution": "Hemorragia mayor activa o HIC -> bloquea anticoagulación terapéutica y trombólisis; priorizar hemostasia y PERT (filtro VCI recuperable / extracción mecánica)."
+        },
+        {
+          "id": "CONF-14-PE-PLUS-SEVERE-RENAL-IMPAIRMENT",
+          "resolution": "`CrCl < 30 mL/min` (`cockcroft-gault`) -> bloquea fondaparinux, evita ACOD/HBPM estándar y prioriza HNF IV; nunca sustituir silenciosamente por `ckd-epi-2021`."
+        },
+        {
+          "id": "DUP-03-THERAPEUTIC-ANTICOAG-OVERLAP",
+          "resolution": "Alertar solapamiento no explicado de 2 anticoagulantes terapéuticos; excluir transiciones documentadas (p. ej. puente AVK)."
+        }
+      ],
+      "resolved_additional_alerts": [
+        {
+          "id": "ALR-DOAC-VTE-WRONG-AF-REDUCTION",
+          "resolution": "Prohibido aplicar la reducción de apixabán de FA (`2,5 mg c/12 h`) en TEP/TVP agudo; rivaroxabán `15/20 mg` obligatorio con comida."
+        },
+        {
+          "id": "ALR-UFH-1PCT-VS-5PCT-CONCENTRATION",
+          "resolution": "Doble chequeo obligatorio de viales de heparina sódica `1 %` (`1.000 UI/mL`) vs `5 %` (`5.000 UI/mL`)."
+        },
+        {
+          "id": "ALR-ACTILYSE-PE-WEIGHT-AND-ANGIOEDEMA",
+          "resolution": "Tope `1,5 mg/kg` si `< 65 kg` y vigilancia de angioedema durante 24 h (`CIMA 59494`)."
+        }
+      ]
+    },
+    "followUp": {
+      "monitoring": [
+        "ECG continuo, PA, FC, SpO2, FR, signos de fracaso de VD / shock, Hb/plaquetas seriadas, signos hemorrágicos/neurológicos (y angioedema 24 h si Actilyse), `cockcroft-gault` y TTPa si HNF."
+      ],
+      "reassessment": [
+        "En riesgo intermedio-alto (categoría C de mayor riesgo y categoría D con fallo cardiopulmonar incipiente): vigilancia estrecha continua; ante cualquier descenso de PA, aumento de lactato o empeoramiento respiratorio, activar PERT / reperfusión de rescate sin esperar parada o shock establecido."
+      ],
+      "disposition": {
+        "outpatient": "EXCLUSIVAMENTE TEP de bajo riesgo (`hestia == 0` y `spesi == 0`, sin disfunción de VD, sin sangrado, sin hipoxemia, acceso garantizado al anticoagulante y control en 24–72 h) o TVP no complicada seleccionada.",
+        "inpatient_monitored": "TEP de riesgo intermedio (categoría C monitorizada o categoría D con vigilancia estrecha PERT) o TVP complicada/comorbilidad.",
+        "icu": "TEP alto riesgo / categoría E, trombólisis sistémica o procedimiento avanzado PERT.",
+        "automatic_discharge_allowed": false
+      }
+    },
+    "sources": [
+      {
+        "id": "AHA-ACC-2026-PE",
+        "citation": "2026 AHA/ACC Multisociety Guideline for Acute Pulmonary Embolism (categorías clínicas A–E; HBPM preferida sobre HNF en TEP agudo elegible sin inestabilidad refractaria ni insuficiencia renal grave).",
+        "url": "https://www.jacc.org/doi/10.1016/j.jacc.2025.11.005"
+      },
+      {
+        "id": "ESC-ERS-2019-PE",
+        "citation": "Konstantinides SV et al. 2019 ESC/ERS Guidelines for the diagnosis and management of acute pulmonary embolism. Eur Heart J. 2020;41:543-603."
+      },
+      {
+        "id": "ACVC-2025-TOOLKIT",
+        "citation": "2025 ESC ACVC Clinical Decision-Making Toolkit (alteplase 100 mg/2 h or 0,6 mg/kg in 15 min max 50 mg)."
+      },
+      {
+        "id": "EMA-INHIXA",
+        "product": "Inhixa (enoxaparina, centralizado EMA ES+PT EU/1/16/1132, act. 16/07/2026 §4.2 TVP/TEP: 1,5 mg/kg c/24 h o 1 mg/kg c/12 h; ClCr 15–30: 1 mg/kg c/24 h; <15 no recomendada)",
+        "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/inhixa"
+      },
+      {
+        "id": "EMA-ARIXTRA",
+        "product": "Arixtra (fondaparinux, centralizado EMA ES+PT: <50 kg 5 mg; 50–100 kg 7,5 mg; >100 kg 10 mg SC c/24 h; CONTRAINDICADO ClCr <30 mL/min)",
+        "url": "https://www.ema.europa.eu/en/documents/product-information/arixtra-epar-product-information_en.pdf"
+      },
+      {
+        "id": "EMA-ELIQUIS",
+        "product": "Eliquis (apixabán, centralizado EMA ES+PT, act. 10/04/2026: 10 mg c/12 h × 7 d -> 5 mg c/12 h; NO reducción FA; <15 mL/min no recomendado)",
+        "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/eliquis"
+      },
+      {
+        "id": "EMA-RIVAROXABAN",
+        "product": "Rivaroxaban Viatris/Xarelto (centralizado EMA ES+PT, act. 06/11/2026: 15 mg c/12 h × 21 d -> 20 mg c/24 h CON ALIMENTOS; <15 mL/min no recomendado)",
+        "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/rivaroxaban-viatris"
+      },
+      {
+        "id": "CIMA-59494",
+        "product": "Actilyse 10/20/50 mg ES (CIMA 59494 Abr 2026) & PT Infomed original (d0f741a5, §10 24-06-2026, AIMs 2275881/8734301/8734319 — 0 menciones a gentamicina; polisorbato 80; incompatible dextrosa y heparina en mismo catéter)",
+        "url": "https://cima.aemps.es/cima/pdfs/es/ft/59494/FT_59494.html.pdf"
+      },
+      {
+        "id": "ASH-2020-VTE",
+        "citation": "Ortel TL et al. ASH 2020 Guidelines for Management of VTE: Treatment of DVT and PE. Blood Adv. 2020;4(19):4693-4738.",
+        "doi": "10.1182/bloodadvances.2020001830"
+      },
+      {
+        "id": "CHEST-2021-VTE",
+        "citation": "Stevens SM et al. Antithrombotic Therapy for VTE Disease: Second Update of the CHEST Guideline. Chest. 2021;160(6):e545-e608.",
+        "doi": "10.1016/j.chest.2021.07.055"
+      },
+      {
+        "id": "NICE-NG158-2023",
+        "citation": "NICE Guideline NG158: Venous thromboembolic diseases (updated Aug 2023).",
+        "url": "https://www.nice.org.uk/guidance/ng158"
+      }
+    ],
+    "externalGates": [
+      "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+    ],
+    "canonicalReference": {
+      "moduleId": "pulmonary-embolism",
+      "path": "clinical/modules/cardiovascular.md",
+      "sha256": "bb4a7ff6179f2a55fd73133c217ad3ba50839b5fdfee42f3458a46d34d75ebab",
+      "body": "- Scope: suspected or confirmed acute pulmonary embolism in adults. Reconcile the **2026 AHA/ACC multisociety acute PE guideline** with the **2019 ESC/ERS acute PE guideline** and **2025 ACVC Clinical Decision-Making Toolkit**. The ESC framework is not the only current formal guideline. AHA/ACC categories A--E are not one-to-one replacements for ESC risk groups; classify with a complete framework rather than mix labels.\n- AHA/ACC 2026 distinguishes asymptomatic/low-severity presentations (A/B), elevated-severity symptomatic disease (C), incipient cardiopulmonary failure (D) and persistent-hypotension cardiopulmonary failure (E). Hospitalize C--E and request early PERT review; outpatient care still needs validated eligibility, bleeding assessment and reliable follow-up. Do not wait for persistent hypotension before escalating evolving cardiopulmonary failure.\n- **First classify haemodynamic instability.** Shock/hypotension or cardiac arrest compatible with PE defines a high-risk pathway. Evaluate ACS, aortic disease, tamponade, sepsis and other causes of shock in parallel. In an unstable patient, bedside echocardiography and venous ultrasound may support immediate management, but a negative bedside study does not exclude PE.\n- **Stable suspected PE:** use validated pre-test probability; PERC only in an appropriate very-low-risk population; use D-dimer when indicated and CTPA/VQ according to probability, contraindications and local availability. Do not use D-dimer to delay imaging in a high-probability or unstable patient.\n- **Stable confirmed PE:** stratify early mortality risk using clinical status plus RV dysfunction and cardiac biomarkers. Intermediate-high-risk PE requires monitored care and readiness for rescue reperfusion if haemodynamic deterioration develops; routine full-dose systemic thrombolysis is not recommended in an otherwise stable intermediate-risk patient.\n- **High-risk confirmed PE:** if there is shock/hypotension and no absolute thrombolysis contraindication, urgent reperfusion assessment is required. Systemic IV thrombolysis remains an accepted strategy; AHA/ACC 2026 also supports selected advanced options according to category, bleeding risk and expertise, rather than a single universal modality. The 2025 ACVC toolkit lists alteplase **100 mg IV over 2 h** or **0.6 mg/kg over 15 min (max 50 mg)** as accepted regimens. Verify contraindications and the local fibrinolysis protocol before administration.\n- **Advanced reperfusion:** if thrombolysis is contraindicated or fails, urgently assess catheter treatment or surgical embolectomy. AHA/ACC 2026 permits selected advanced therapy in E1 and consideration in D1--D2; it is not restricted in every case to rescue after established shock. Selection requires the complete clinical category, bleeding/contraindication assessment and PERT expertise. Do not give routine full-dose systemic thrombolysis to otherwise stable intermediate-risk patients.\n- **Initial anticoagulation:** AHA/ACC 2026 recommends LMWH over UFH for eligible patients in categories C1--E1 needing initial parenteral therapy (Class I, B-R). Renal function, bleeding, planned reperfusion and reversibility may require another choice; during thrombolytic infusion the guideline does not establish LMWH superiority over UFH. If the team selects UFH, the ACVC reference is **80 IU/kg bolus then 18 IU/kg/h**, adjusted by the verified local monitoring protocol; it is not an automatic order for every unstable patient. For eligible oral therapy, DOACs are preferred over VKA unless contraindicated.\n- **Selected stable outpatient-type regimens listed by ACVC 2025:** enoxaparin **1 mg/kg SC BID** or **1.5 mg/kg once daily**; rivaroxaban **15 mg BID for 3 weeks then 20 mg daily**; apixaban **10 mg BID for 7 days then 5 mg BID**. Do not transplant these regimens into pregnancy, severe renal dysfunction, extremes of age/weight, active bleeding or other special populations without the relevant pathway.\n- Avoid excess positive-pressure ventilation and unnecessary preload reduction in RV failure/shock. Correct hypoxaemia, maintain perfusion and seek multidisciplinary PE/ICU/interventional support early in high-risk or deteriorating cases.\n- **Evidence boundary:** PRAGUE-26 (NEJM 2026, DOI 10.1056/NEJMoa2608012), published after the AHA/ACC guideline, supports less short-term deterioration with selected catheter-directed thrombolysis. It does not establish a blanket mortality benefit or routine intervention for all intermediate-high-risk PE; intracranial hemorrhage occurred in the intervention group. Local PERT adoption and patient selection remain necessary.",
+      "preamble": "# Cardiovascular modules\n\nShared gate: establish ABC status, perfusion, symptom onset, ECG timing, vascular\naccess, glucose, pregnancy possibility, bleeding risk, renal function and current\nantithrombotic therapy. Use serial examinations; a single normal ECG, troponin or\nPOCUS study does not exclude time-critical disease."
+    }
+  },
+  {
+    "key": "neumonia-grave",
+    "title": "Neumonía adquirida en la comunidad",
+    "profileId": "tx-cap-adult",
+    "profileVersion": "v6",
+    "source": {
+      "path": "clinical/references/profile-candidates-v5/profile_admission_ready_tx_cap_adult_v6.json",
+      "sha256": "db7b67c0cfc57320427afe0d4e6647abac9d4a8b803ae8950d0f21f1a0191dc4",
+      "revision": "4eb50cac7b789826b73a8b7dee6a74a859d5e3df"
+    },
+    "runtimeAllowed": false,
+    "admissionStatus": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+    "clinicalStatus": "CLINICALLY_PENDING",
+    "requiredInputs": [
+      "radiologic_infiltrate_confirmed",
+      "immunocompromised_status (si true -> fuera de alcance ATS 2025 curso corto)",
+      "severity_tier (outpatient_healthy | outpatient_comorbid | inpatient_nonsevere | inpatient_severe_icu)",
+      "curb65_or_psi_score",
+      "spo2_room_air_percent",
+      "allergies_with_phenotype_and_severity",
+      "pregnancy_or_breastfeeding",
+      "renal_function_crcl_cockcroft_gault",
+      "hepatic_status_child_pugh",
+      "current_medications (especialmente ticagrelor, corticoides, prolongadores QT, metotrexato, retinoides, colchicina)",
+      "complicated_infection_or_mdr_risk (empiema/absceso/necrosante/SARM/Pseudomonas)",
+      "respiratory_viral_test_result_if_done"
+    ],
+    "treatment": {
+      "initial_measures": [
+        "Confirmar infiltrado compatible en imagen (RX/TC/eco pulmonar según contexto), evaluar oxigenación (objetivo SpO2 >=92 %; 88–92 % si riesgo hipercápnico/EPOC), estabilidad hemodinámica y estratificar con `curb65`/`psi-port`/`smart-cop`.",
+        "No demorar el antibiótico empírico en NAC confirmada a la espera de procalcitonina; obtener hemocultivos/cultivo de esputo en NAC grave o con cobertura SARM/Pseudomonas sin retrasar la primera dosis (`CONF-06`).",
+        "ATS 2025 (test viral positivo): en NAC ambulatoria sin comorbilidades con test viral positivo puede considerarse diferir antibiótico empírico (condicional); en comorbilidades o ingreso iniciar antibiótico empírico por riesgo de coinfección.",
+        "Corticoides sistémicos (ATS 2025): recomendación FUERTE EN CONTRA en NAC hospitalizada no grave; considerar (condicional) en NAC grave."
+      ],
+      "regimen_strata_mutually_exclusive": [
+        {
+          "stratum_id": "cap-outpatient-healthy",
+          "eligibility": "Ambulatorio inmunocompetente SIN comorbilidades mayores ni antibióticos últimos 90 días ni riesgo MDR (CURB-65 0–1, SpO2 >=90–92 % aire ambiente, tolerancia oral)",
+          "options": [
+            {
+              "drug": "amoxicillin_po",
+              "regimen": "1 g VO cada 8 h (CIMA 62880/60524/64117).",
+              "preparation_and_admin": "Comprimidos 1000 mg: ranura NO divide en dosis iguales (§3), contiene 0,31 mg alcohol bencílico/comp.; sobres 1000 mg: reconstituir en 10–20 mL agua y tomar inmediatamente (contienen 3,58–5 g sacarosa; evitar en intolerancia hereditaria a fructosa). Independiente de comidas."
+            },
+            {
+              "drug": "doxycycline_po",
+              "regimen": "100 mg VO cada 12 h (CIMA 50404/46406).",
+              "preparation_and_admin": "Tomar DURANTE una comida con vaso grande de agua y permanecer erguido AL MENOS 1 HORA antes de tumbarse (prevención úlcera esofágica). Contraindicada en embarazo, lactancia, <8 años y con retinoides/isotretinoína."
+            },
+            {
+              "drug": "azithromycin_po_restricted",
+              "regimen": "500 mg/día VO × 3 días (o 500 mg día 1 + 250 mg días 2–5) SOLO si resistencia local de S. pneumoniae a macrólidos < 25 % (en España/Portugal la resistencia suele superar el 25 % -> NO usar como monoterapia de rutina en ES/PT).",
+              "preparation_and_admin": "CIMA 65600/65748; revisar QTc (`qtc-fridericia`) y contraindicación con ergotamínicos y colchicina P-gp."
+            }
+          ]
+        },
+        {
+          "stratum_id": "cap-outpatient-comorbid",
+          "eligibility": "Ambulatorio con comorbilidades (cardiopatía, EPOC, hepatopatía, ERC, diabetes, alcoholismo, neoplasia, asplenia) sin criterios de ingreso",
+          "options": [
+            {
+              "drug": "amoxicillin_clavulanate_plus_macrolide_or_doxycycline",
+              "regimen": "Amoxicilina/clavulánico 875/125 mg VO cada 8–12 h (ES CIMA 80066 / PT Pentafarma-Clavamox DT 12/12 h) + Azitromicina 500 mg/24 h (o Doxiciclina 100 mg c/12 h).",
+              "preparation_and_admin": "Administrar amoxicilina/clavulánico al INICIO de una comida para optimizar absorción y reducir intolerancia GI; no prolongar >14 días sin revisión; vigilar INR si AVK y toxicidad si metotrexato."
+            },
+            {
+              "drug": "respiratory_fluoroquinolone_monotherapy",
+              "regimen": "Solo si alergia/intolerancia a betalactámicos o indicación específica: Levofloxacino VO — **CONFIRMADA (`DEC-CAP-LEVO-EU-US-01`)**: en ES/PT (`CIMA 75614`, 500 mg) **`500 mg c/12–24 h`** según gravedad/protocolo local; en jurisdicciones con 750 mg **`750 mg/24 h`** (ATS/IDSA). Alternativa: Moxifloxacino 400 mg VO c/24 h (`CIMA 77662`).",
+              "preparation_and_admin": "Levofloxacino: divisible por ranura para ajuste renal según tabla exacta `CIMA 69386 §4.2` (dosis inicial 500 mg; 50–20 mL/min: 250 mg c/12–24 h; 19–10 mL/min: 125 mg c/12–24 h; **< 10 mL/min incl. HD/DPCA: `125 mg/24 h` en ambas pautas**, sin dosis extra tras diálisis); separar >=2 h de hierro/zinc/antiácidos Mg-Al/sucralfato; evitar con corticoides. Moxifloxacino: tragar entero, sin ajuste renal, PROHIBIDO iniciar VO en NAC grave."
+            }
+          ]
+        },
+        {
+          "stratum_id": "cap-inpatient-nonsevere",
+          "eligibility": "Ingreso en planta no grave (CURB-65 >=2, necesidad de O2 o intolerancia oral; sin criterios de UCI ni riesgo SARM/Pseudomonas)",
+          "options": [
+            {
+              "drug": "ceftriaxone_or_cefotaxime_iv_plus_azithromycin_or_doxycycline",
+              "regimen": "Ceftriaxona 1–2 g IV cada 24 h (CIMA 62635 / PT armonizado) O Cefotaxima 1–2 g IV cada 8 h (CIMA 57720/65346/82886) + Azitromicina 500 mg IV/VO cada 24 h (o Doxiciclina 100 mg c/12 h).",
+              "preparation_and_admin": "Ceftriaxona IV: NUNCA usar diluyentes cálcicos ni administrar simultáneamente con Ringer Lactato/calcio IV incluso por vías distintas (`INTER-CEFTRIAXONE-CALCIUM-IV`); perfusión en >=30 min. Cefotaxima IV: reconstituir 1 g en 4 mL API (2 g en 10 mL API = 200 mg/mL) y diluir en 40–100 mL para perfusión en 20–60 min; si inyección IV directa, LENTA en 3–5 min (riesgo de arritmias fatales por inyección rápida en CVC); contiene ~50,6 mg Na+/g; estable 8 h a 25 °C / 24 h a 2–8 °C; ajuste renal solo si CrCl <=5 mL/min."
+            },
+            {
+              "drug": "respiratory_fluoroquinolone_iv_or_po",
+              "regimen": "Monoterapia si alergia betalactámica grave: Levofloxacino IV/VO — **CONFIRMADA (`DEC-CAP-LEVO-EU-US-01`)**: ES/PT `500 mg c/12–24 h` (perfusión IV >=60 min para 500 mg; >=30 min para 250 mg; aporta 354 mg Na+/100 mL, `CIMA 69386`; ajuste renal <50 mL/min) o `750 mg/24 h` donde exista presentación 750 mg; o Moxifloxacino 400 mg IV/24 h (verificando QTc y Child-Pugh)."
+            }
+          ]
+        },
+        {
+          "stratum_id": "cap-inpatient-severe-icu",
+          "eligibility": "NAC grave (>=1 criterio mayor ATS/IDSA: shock séptico o VM; o >=3 menores)",
+          "options": [
+            {
+              "drug": "beta_lactam_iv_plus_macrolide_or_fluoroquinolone_iv",
+              "regimen": "Betalactámico IV (Ceftriaxona 2 g IV/24 h o Cefotaxima 2 g IV/8 h) + Azitromicina IV (o Levofloxacino IV). NO monoterapia con fluoroquinolona ni moxifloxacino oral. Añadir cobertura anti-SARM o antipseudomónica SOLO ante factores de riesgo locales validados/aislamiento previo; desescalar a 48 h con cultivos.",
+              "preparation_and_admin": "Aplicar `CONF-06`: primera dosis de carga completa sin demora (<=1 h si shock séptico); valorar corticoide sistémico condicional (ATS 2025) evitando asociarlo con fluoroquinolona por riesgo tendinoso si hay alternativa."
+            }
+          ]
+        }
+      ],
+      "duration_and_clinical_stability_rule": {
+        "nonsevere_immunocompetent": "3–5 días (<5 d, mín. 3 d) SOLO si se alcanza estabilidad clínica documentada y existe seguimiento fiable 48–72 h (`DEC-CAP-DURATION-ATS2025-01`).",
+        "severe_cap": ">=5 días (recomendación fuerte, 100 % consenso).",
+        "ats_2025_table_6_study_definitions_note": "ATS 2025 (10.1164/rccm.202507-1692ST, Table 6) define la estabilidad clínica remitiendo a las definiciones de los ensayos incluidos y NO impone un umbral único rígido; se trazan explícitamente los tres referentes primarios:",
+        "stability_definition_frameworks": {
+          "halm_1998_and_ats_idsa_2007_table_10_reference": {
+            "temperature_c": "<= 37.8",
+            "heart_rate_bpm": "<= 100",
+            "respiratory_rate_min": "<= 24",
+            "systolic_bp_mmhg": ">= 90",
+            "oxygenation_room_air": "SpO2 >= 90 % o PaO2 >= 60 mmHg",
+            "mental_status": "normal_or_baseline"
+          },
+          "dinh_2021_ptc_lancet_3day_trial": {
+            "pmid": "33773631",
+            "evaluation_time": "Al día 3 (72 h de tratamiento betalactámico)",
+            "requirement": "Cumplir TODOS los criterios simultáneamente (apirexia < 37,8 °C, FC < 100 lpm, FR < 24 rpm, PAS >= 90 mmHg, SpO2 >= 90 % aire ambiente y estado mental normal); excluye NAC grave, absceso/derrame masivo, inmunodepresión, Legionella e intracelulares."
+          },
+          "uranga_2016_trial_and_cms_measure": {
+            "requirement": "Afebril (<= 37,8 °C) durante 48 horas y <= 1 signo de inestabilidad clínica asociada a NAC (FC > 100, FR > 24, PAS < 90, SpO2 < 90 % o alteración mental)."
+          }
+        },
+        "operational_boundary_policy": "Para `HR == 100` o `RR == 24` exactos: cumple el criterio estándar `Halm 1998 / ATS-IDSA 2007 (<=100 / <=24)` pero queda en la frontera estricta del ensayo `Dinh 2021 PTC (<100 / <24)` -> marcar `borderline_stability_verify_clinician` antes de suspender en día 3.",
+        "mandatory_exclusions_from_short_course": [
+          "Inmunodepresión (fuera de alcance ATS 2025)",
+          "NAC grave",
+          "Empiema, absceso pulmonar, neumonía necrosante, bacteriemia complicada, endocarditis/meningitis o infección por SARM / P. aeruginosa / Legionella"
+        ],
+        "verified_stability_thresholds": {
+          "primary_reference": "ATS 2025 CAP Guideline (doi:10.1164/rccm.202507-1692ST, Table 6) / Dinh 2021 PTC (PMID 33773631)",
+          "temperature_c_max": 37.8,
+          "heart_rate_bpm_strict_lt": 100,
+          "respiratory_rate_min_strict_lt": 24,
+          "systolic_bp_mmhg_min": 90,
+          "spo2_room_air_pct_min": 90,
+          "mental_status": "normal_or_baseline",
+          "exact_boundary_policy": "Cumple criterios fisiológicos estrictos ATS 2025 Tabla 6 / Dinh 2021 cuando T <= 37.8 °C, FC < 100 lpm, FR < 24 rpm, PAS >= 90 mmHg, SpO2 >= 90 % aire ambiente y estado mental basal (6 filas fisiológicas literales de ATS 2025 Tabla 6, alineadas con el evaluador canónico del repositorio); en la frontera exacta HR == 100 o RR == 24 (admitida por Halm 1998 / ATS-IDSA 2007 <=100 / <=24) marcar borderline_stability_verify_clinician antes de suspender al día 3."
+        },
+        "ats_2025_table_6_primary_verification_v12": {
+          "detector_id": "CAP_ORAL_INTAKE_CRITERION_UNVERIFIED",
+          "doi": "10.1164/rccm.202507-1692ST",
+          "url": "https://academic.oup.com/ajrccm/article/212/1/24/8435770?login=false",
+          "locator": "Table 6 and Table 6 footnote",
+          "structural_fix_applied": "Conservadas exclusivamente las 6 filas fisiológicas literales de ATS 2025 Tabla 6 dentro del bloque de estabilidad; la evaluación práctica de tolerancia para paso a vía oral se aloja en el objeto hermano independiente practical_oral_switch_and_discharge_safety_check."
+        }
+      },
+      "levofloxacin_exact_renal_table_cima_69386": {
+        "source": "CIMA 69386 (Levofloxacino Normon 5 mg/mL IV) & CIMA 91030 (Levofloxacino Basi 5 mg/mL IV) §4.2 verbatim",
+        "normal_crcl_gt_50": {
+          "regimen_250_q24h": "250 mg/24 h",
+          "regimen_500_q24h": "500 mg/24 h",
+          "regimen_500_q12h": "500 mg/12 h"
+        },
+        "crcl_50_to_20": {
+          "loading_dose": {
+            "250_q24h": "250 mg",
+            "500_q24h": "500 mg",
+            "500_q12h": "500 mg"
+          },
+          "maintenance": {
+            "250_q24h": "125 mg/24 h",
+            "500_q24h": "250 mg/24 h",
+            "500_q12h": "250 mg/12 h"
+          }
+        },
+        "crcl_19_to_10": {
+          "loading_dose": {
+            "250_q24h": "250 mg",
+            "500_q24h": "500 mg",
+            "500_q12h": "500 mg"
+          },
+          "maintenance": {
+            "250_q24h": "125 mg/48 h",
+            "500_q24h": "125 mg/24 h",
+            "500_q12h": "125 mg/12 h"
+          }
+        },
+        "crcl_lt_10_including_hd_and_capd": {
+          "loading_dose": {
+            "250_q24h": "250 mg",
+            "500_q24h": "500 mg",
+            "500_q12h": "500 mg"
+          },
+          "maintenance": {
+            "250_q24h": "125 mg/48 h",
+            "500_q24h": "125 mg/24 h",
+            "500_q12h": "125 mg/24 h"
+          },
+          "dialysis_supplement_note": "No se precisan dosis adicionales tras hemodiálisis o diálisis peritoneal continua ambulatoria (DPCA)."
+        }
+      },
+      "practical_oral_switch_and_discharge_safety_check": {
+        "scope": "Criterio práctico independiente de paso a vía oral y seguridad de alta ambulatoria (NO forma parte de las filas de estabilidad fisiológica de ATS 2025 Tabla 6).",
+        "oral_tolerance_required_for_oral_switch_or_outpatient_discharge": true,
+        "source_note": "En ATS 2025 (`doi:10.1164/rccm.202507-1692ST`), la tolerancia/ingesta oral figura únicamente en la nota al pie de Tabla 6 describiendo la elegibilidad del ensayo el Moussaoui et al., no como fila independiente de estabilidad clínica."
+      }
+    },
+    "contraindications": {
+      "resolved_normalized_references": [
+        {
+          "id": "ALR-ALLERGY-BETALACTAM-R1",
+          "resolution": "SCAR previo -> bloqueo duro; anafilaxia previa a betalactámico -> contraindicación en CIMA 62880/62635/65346; R1 distinto en reacción leve no-SCAR requiere valoración contextual; etiqueta inespecífica -> `not_evaluable`."
+        },
+        {
+          "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+          "resolution": "Dosis de carga completa sin demora (<=1 h en shock/sepsis probable); ajuste renal solo en MANTENIMIENTO vía `cockcroft-gault` (levofloxacino <50 mL/min; cefotaxima <=5 mL/min; hemodiálisis en amoxicilina/cefotaxima)."
+        },
+        {
+          "id": "CONF-12-CAP-PLUS-STEMI-MACROLIDE-P2Y12",
+          "resolution": "Prohibida claritromicina con ticagrelor; preferir azitromicina o doxiciclina y revisar QTc."
+        },
+        {
+          "id": "INTER-CEFTRIAXONE-CALCIUM-IV",
+          "resolution": "Prohibida coadministración simultánea de ceftriaxona IV y calcio IV/Ringer Lactato incluso por vías distintas (CIMA 62635 / PT armonizado)."
+        },
+        {
+          "id": "INTER-QT-PROLONGING-STACK",
+          "resolution": "Evaluar `qtc-fridericia` (en segundos) y `tisdale-qt` antes de azitromicina/levofloxacino/moxifloxacino; moxifloxacino contraindicado si QT prolongado, hipopotasemia no corregida, bradicardia relevante o IC con FEVI reducida (CIMA 77662 §4.3)."
+        }
+      ],
+      "resolved_additional_alerts": [
+        {
+          "id": "ALR-LEVOFLOXACIN-TENDON-EPILEPSY-RENAL-MYOCLONUS",
+          "resolution": "Contraindicado en epilepsia, tendinopatía previa por quinolonas y <18 años; evitar corticosteroides concomitantes; ajuste obligatorio si CrCl <50 mL/min; separar >=2 h de cationes divalentes/antiácidos/sucralfato; no en SARM ni miastenia gravis (CIMA 75614/71386)."
+        },
+        {
+          "id": "ALR-MOXIFLOXACIN-HEPATIC-QT-TB-MASKING",
+          "resolution": "Contraindicado en Child-Pugh C o transaminasas >5× LSN, QT prolongado, hipopotasemia, bradicardia, HFrEF y <18 años; no iniciar VO en NAC grave; puede dar falsos negativos en cultivo de Mycobacterium spp. (CIMA 77662)."
+        },
+        {
+          "id": "ALR-CEFOTAXIME-RAPID-CVC-ARRHYTHMIA",
+          "resolution": "Inyección IV lenta 3–5 min o perfusión 20–60 min; arritmias fatales notificadas por inyección rápida en CVC; ~50,6 mg Na+/g (CIMA 57720/65346)."
+        },
+        {
+          "id": "ALR-DOXYCYCLINE-PREG-RETINOIDS-ESOPHAGUS",
+          "resolution": "Contraindicada en embarazo, lactancia, <8 años, retinoides orales/isotretinoína y metoxiflurano; erguido >=1 h tras ingesta con agua y comida (CIMA 50404/46406)."
+        }
+      ]
+    },
+    "followUp": {
+      "monitoring": [
+        "SpO2, FR, FC, PA, temperatura, estado mental, tolerancia oral, hidratación, balance hídrico en ingresados, creatinina/CrCl y ECG/QTc si macrólido o fluoroquinolona."
+      ],
+      "reassessment": [
+        "Evaluar estabilidad clínica (umbrales ATS 2025 Table 6) a las 48–72 h; paso precoz a VO en ingresados estables con tolerancia oral; si falta de respuesta a 72 h, buscar complicación (derrame/empiema), patógeno resistente o diagnóstico alternativo."
+      ],
+      "disposition": {
+        "outpatient": "CURB-65 0–1 (o PSI I–II), SpO2 >=90–92 % aire ambiente, hemodinámica estable, tolerancia oral y seguimiento fiable en 48–72 h.",
+        "inpatient_ward": "CURB-65 >=2, hipoxemia que precisa O2, intolerancia oral, derrame pleural o comorbilidad descompensada.",
+        "icu": ">=1 criterio mayor o >=3 menores ATS/IDSA, shock séptico o insuficiencia respiratoria progresiva.",
+        "automatic_discharge_allowed": false
+      }
+    },
+    "sources": [
+      {
+        "id": "ATS-2025-CAP",
+        "citation": "ATS Official Clinical Practice Guideline on CAP. Am J Respir Crit Care Med. 2026;212(1):24-44 (Epub 2025-07-18).",
+        "doi": "10.1164/rccm.202507-1692ST",
+        "url": "https://academic.oup.com/ajrccm/article/212/1/24/8435770"
+      },
+      {
+        "id": "ATS-IDSA-2019-CAP",
+        "citation": "Metlay JP et al. Am J Respir Crit Care Med. 2019;200(7):e45-e67.",
+        "doi": "10.1164/rccm.201908-1581ST",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/"
+      },
+      {
+        "id": "ATS-IDSA-2007-HALM-1998",
+        "citation": "IDSA/ATS 2007 Table 10 & Halm EA et al. JAMA 1998;279(18):1452-1457."
+      },
+      {
+        "id": "DGS-PT-045-2011",
+        "citation": "Norma DGS Portugal 045/2011 — Antibioterapia na PAC em Adultos Imunocompetentes (contexto PT).",
+        "url": "https://normas.dgs.min-saude.pt/wp-content/uploads/2019/09/antibioterapia-na-pneumonia-adquirida-na-comunidade-em-adultos-imunocompetentes.pdf"
+      },
+      {
+        "id": "CIMA-62880-60524-64117",
+        "product": "Amoxicilina 1000 mg ES (comprimidos/sobres)",
+        "url": "https://cima.aemps.es/cima/dochtml/ft/62880/FichaTecnica_62880.html"
+      },
+      {
+        "id": "CIMA-80066",
+        "product": "Amoxicilina/Ácido clavulánico 875/125 mg ES",
+        "url": "https://cima.aemps.es/cima/dochtml/ft/80066/FichaTecnica_80066.html"
+      },
+      {
+        "id": "INFARMED-AMOXCLAV-PT",
+        "product": "Amoxicilina+Ácido Clavulânico Pentafarma 875/125 mg (16-07-2021) & Clavamox DT Bial (06/2025)",
+        "url": "https://www.tecnimede.com/sites/default/files/portfolio/dosages/AMOXICILINA_ACIDO%20CLAVULANICO_RCM.pdf"
+      },
+      {
+        "id": "CIMA-50404-46406-46554",
+        "product": "Doxiclat / Vibracina 100 mg ES",
+        "url": "https://cima.aemps.es/cima/dochtml/ft/50404/FichaTecnica_50404.html"
+      },
+      {
+        "id": "CIMA-65600-65748-82364",
+        "product": "Azitromicina 500 mg ES",
+        "url": "https://cima.aemps.es/cima/dochtml/ft/65600/FichaTecnica_65600.html"
+      },
+      {
+        "id": "CIMA-75614-72904-71386",
+        "product": "Levofloxacino 500 mg ES (§4.2 NAC: 500 mg c/12–24 h)",
+        "url": "https://cima.aemps.es/cima/dochtml/ft/75614/FichaTecnica_75614.html"
+      },
+      {
+        "id": "CIMA-77662",
+        "product": "Moxifloxacino Cinfa 400 mg ES",
+        "url": "https://cima.aemps.es/cima/dochtml/ft/77662/FichaTecnica_77662.html"
+      },
+      {
+        "id": "CIMA-62635",
+        "product": "Ceftriaxona Normon 1000 mg ES (Mar 2026) + RCM armonizado INFARMED PT",
+        "url": "https://cima.aemps.es/cima/dochtml/ft/62635/FichaTecnica_62635.html"
+      },
+      {
+        "id": "CIMA-57720-65346-82886",
+        "product": "Cefotaxima 1 g / 2 g IV ES",
+        "url": "https://cima.aemps.es/cima/dochtml/ft/57720/FT_57720.html"
+      },
+      {
+        "id": "CIMA-69386",
+        "product": "Levofloxacino 5 mg/mL solución para perfusión IV ES (500 mg/100 mL; perfusión >=60 min; 354 mg Na+/100 mL; tabla ajuste renal <50 mL/min)",
+        "url": "https://cima.aemps.es/cima/pdfs/es/ft/69386/69386_ft.pdf"
+      },
+      {
+        "id": "ERS-ESCMID-CAP",
+        "citation": "ERS/ESCMID Guidelines for the management of adult lower respiratory tract infections / Martin-Loeches I et al. ERS/ESICM/ESCMID/ALAT Severe CAP Guidelines 2023 (Eur Respir J 2023;61:2200735)."
+      },
+      {
+        "id": "NICE-NG250-NG191",
+        "citation": "NICE Pneumonia in adults: diagnosis and management (CRB65 / CURB65 stratification, 5-day base course, beta-lactam first-line)."
+      }
+    ],
+    "externalGates": [
+      "Validación clínica independiente humana de la ficha completa antes de cambiar `runtime_allowed_in_pr152` a `true`."
+    ],
+    "canonicalReference": null
+  },
+  {
+    "key": "sepsis-shock",
+    "title": "Sepsis y shock séptico",
+    "profileId": "tx-sepsis-septic-shock-adult",
+    "profileVersion": "v4",
+    "source": {
+      "path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_sepsis_septic_shock_adult_v4.json",
+      "sha256": "9effde7dc0454c524c9ac385f7f2881fd4c3f42a5388062f4d64eb3cfc22bd14",
+      "revision": "4eb50cac7b789826b73a8b7dee6a74a859d5e3df"
+    },
+    "runtimeAllowed": false,
+    "admissionStatus": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+    "clinicalStatus": "CLINICALLY_PENDING",
+    "requiredInputs": [
+      "sepsis_likelihood_and_shock_status (shock séptico: vasopresor para PAM >= 65 mmHg + lactato > 2 mmol/L pese a fluidos -> antibiótico <= 1 h)",
+      "suspected_infection_source_and_source_control_need (absceso, obstrucción urinaria `CONF-10`, colangitis, perforación, infección necrosante -> drenaje/cirugía urgente)",
+      "lactate_mmol_l_and_capillary_refill_time (reevaluar aclaramiento de lactato y relleno capilar)",
+      "weight_kg_and_volume_overload_risk (30 mL/kg cristaloides equilibrados en 3 h modulados dinámicamente si IC/ERC/SDRA)",
+      "mdr_mrsa_fungal_risk_factors (para decidir cobertura SARM, doble cobertura Gram-negativos o antifúngico empírico)",
+      "allergies_with_phenotype (`ALR-ALLERGY-BETALACTAM-R1`)",
+      "renal_function_crcl_cockcroft_gault (solo para mantenimiento; NUNCA retrasar/reducir 1.ª dosis `CONF-06`)",
+      "vasopressor_dosing_unit_convention (OBLIGATORIO distinguir mg/µg de norepinefrina BASE vs BITARTRATO — factor 2×)"
+    ],
+    "treatment": {
+      "initial_measures": [
+        "**PAQUETE DE 1.ª HORA (SSC 2021):** obtener `>= 2` juegos de hemocultivos (y cultivos del foco) SIN retrasar antibióticos, medir lactato sérico y relleno capilar, iniciar antibiótico IV empírico de amplio espectro en **`<= 1 hora`** ante shock séptico o alta probabilidad de sepsis (si baja probabilidad SIN shock, reevaluación rápida diagnóstica en `<= 3 h`).",
+        "**CONTROL DEL FOCO (Best Practice Statement):** identificar y resolver de forma emergente cualquier foco drenable/quirúrgico (obstrucción urinaria `CONF-10`, fascitis necrosante, empiema, colangitis, catéter infectado).",
+        "**FLUIDOTERAPIA (SSC 2021):** sugerir al menos **`30 mL/kg`** de **cristaloides equilibrados** (preferidos sobre NaCl 0,9 %) en las primeras `3 horas` ante hipoperfusión/shock séptico, guiando la fluidoterapia posterior mediante medidas dinámicas de respuesta a volumen (evitar sobrecarga hídrica en IC/SDRA).",
+        "**GLUCEMIA Y BICARBONATO:** iniciar insulina IV si glucemia `>= 180 mg/dL` (objetivo `144–180 mg/dL`). NO usar bicarbonato sódico rutinario para acidemia láctica por hipoperfusión (solo considerar si `pH <= 7,2` + AKI estadio 2–3).",
+        "**ACTUALIZACIÓN SSC 2026 (`sccm.org`, 23/03/2026):** control anatómico del foco idealmente **`<= 6 horas`** tras el diagnóstico (stmt 24); en shock séptico adulto objetivo inicial **`PAM 65 mmHg`** (Fuerte, certeza moderada), con rango inicial razonable **`60–65 mmHg` en adultos `>= 65 años`** (Condicional, certeza baja); corticoides IV en shock séptico con necesidad continua de vasopresores (**SSC 2026 rec. 79**, Condicional, certeza baja)."
+      ],
+      "regimen_strata_mutually_exclusive": [
+        {
+          "stratum_id": "sepsis-empiric-antimicrobials-first-hour",
+          "eligibility": "Shock séptico o alta probabilidad de sepsis (iniciar `<= 1 h`; `CONF-06`: 1.ª dosis de carga COMPLETA sin reducción renal)",
+          "medications": [
+            {
+              "drug": "broad_spectrum_beta_lactam_by_source_and_mdr",
+              "regimen": "Seleccionar betalactámico IV según foco anatómico y ecología local (módulo canónico `empiric-antibiotics`): p. ej. Ceftriaxona `2 g` IV (`CIMA 62635`, `INTER-CEFTRIAXONE-CALCIUM-IV`) en foco comunitario sin riesgo de Pseudomonas, O Piperacilina/tazobactam / Cefepime / Meropenem en riesgo MDR/nosocomial. Añadir 2.º agente anti-Gram-negativo SOLO si alto riesgo MDR (SSC 2021) y desescalar a diario con antibiograma."
+            },
+            {
+              "drug": "mrsa_coverage_conditional_vancomycin",
+              "condition": "Añadir ÚNICAMENTE si alto riesgo de SARM (SSC 2021 Fuerte).",
+              "regimen": "**Vancomicina IV (`CIMA 73785/85651`):** dosis de carga **`25–30 mg/kg`** de peso corporal total en críticos (máx `2 g` por dosis según FT CIMA; perfusión lenta **`<= 10 mg/min`** -> `>= 60 min` para `1 g`, `>= 120–200 min` para `2 g`), seguida de `15–20 mg/kg` c/8–12 h guiada por niveles séricos y `cockcroft-gault`."
+            }
+          ]
+        },
+        {
+          "stratum_id": "septic-shock-vasopressors-and-steroids",
+          "eligibility": "Hipotensión persistente (`PAM < 65 mmHg`) pese a fluidoterapia inicial o hipotensión profunda que amenaza perfusión orgánica",
+          "medications": [
+            {
+              "drug": "norepinephrine_first_line_vasopressor",
+              "regimen": "**Noradrenalina IV de 1.ª línea (SSC 2021 Fuerte):** titular para objetivo inicial **`PAM >= 65 mmHg`** (rango habitual `0,05–0,5 µg/kg/min` de base). **NO retrasar el inicio esperando vía venosa central:** iniciar perfusión periférica temporal en vena proximal (fosa antecubital o proximal) bien vigilada mientras se canaliza vía central.",
+              "critical_salt_base_2x_guard": "**PELIGRO DE ERROR 2× SAL VS BASE (`CIMA 70000/62002` ES):** cada ampolla de `10 mL` contiene **`5 mg` de norepinefrina BASE = `10 mg` de bitartrato** (`0,5 mg/mL` base = `1 mg/mL` bitartrato; contiene `0,5 mg` metabisulfito E-223 y `34,3 mg` Na+). Declarar explícitamente en toda orden y bomba si la dosis está expresada en **BASE** o en **BITARTRATO**; si ocurre extravasación -> detener perfusión e infiltrar fentolamina."
+            },
+            {
+              "drug": "vasopressin_second_line_adjunct",
+              "condition": "PAM inadecuada pese a noradrenalina en rango **`0,25–0,5 µg/kg/min`** (SSC 2021 Débil/Moderada).",
+              "regimen": "Añadir **Vasopresina IV** a dosis fija (`0,03 UI/min`) en lugar de escalar indefinidamente la noradrenalina. Si persiste shock refractario -> añadir **Adrenalina IV** (3.ª línea). **Sugerencia EN CONTRA de terlipresina** en shock séptico (SSC 2021)."
+            },
+            {
+              "drug": "hydrocortisone_iv_refractory_shock",
+              "condition": "Shock séptico con requerimiento sostenido de vasopresores (p. ej. noradrenalina `>= 0,25 µg/kg/min` durante `>= 4 h`, SSC 2021).",
+              "regimen": "**Hidrocortisona `200 mg/día` IV** (`50 mg` IV cada 6 h o perfusión continua). **ALERTA SAL/BASE ES (`ALR-HYDROCORTISONE-SALT-BASE-ES-PT`):** verificar vial (`Actocortina 75 mg CIMA 28824` = `74,53 mg` base vs `Hidrocortisona Lorien 100 mg CIMA 86292` / `Solu-Cortef 100 mg` PT = `100 mg` base)."
+            }
+          ]
+        }
+      ]
+    },
+    "contraindications": {
+      "resolved_normalized_references": [
+        {
+          "id": "CONF-06-INFECTION-SEPSIS-PLUS-RENAL-IMPAIRMENT",
+          "resolution": "Dosis de carga antibiótica completa en <= 1 h sin retraso por AKI/creatinina pendiente; ajuste renal únicamente en mantenimiento."
+        },
+        {
+          "id": "INTER-CEFTRIAXONE-CALCIUM-IV",
+          "resolution": "Prohibida coadministración simultánea de ceftriaxona IV con Ringer Lactato o calcio IV incluso por vías distintas (`CIMA 62635`)."
+        },
+        {
+          "id": "ALR-ALLERGY-BETALACTAM-R1",
+          "resolution": "SCAR -> bloqueo duro; anafilaxia -> alternativa segura sin demorar la hora de oro."
+        }
+      ],
+      "resolved_additional_alerts": [
+        {
+          "id": "ALR-NOREPINEPHRINE-BASE-VS-BITARTRATE-2X",
+          "resolution": "Error crítico 2×: `1 mg` norepinefrina base = `2 mg` bitartrato (`CIMA 70000/62002`: `5 mg base / 10 mL` = `10 mg bitartrato / 10 mL`). Exigir unidad explícita en bomba y calculadora `mcgkgmin-to-mlh`."
+        },
+        {
+          "id": "ALR-VANCOMYCIN-INFUSION-RATE-10MGMIN",
+          "resolution": "Perfundir vancomicina a `<= 10 mg/min` (`>= 60 min` por gramo) y evitar soluciones alcalinas (`CIMA 73785/85651`)."
+        }
+      ]
+    },
+    "followUp": {
+      "monitoring": [
+        "Monitorización hemodinámica continua (PAM >= 65 mmHg, línea arterial en shock), SpO2, diuresis horaria, lactato seriado cada 2–4 h, relleno capilar, `sofa` y glucemia capilar."
+      ],
+      "reassessment": [
+        "Reevaluación clínica y de respuesta a fluidos a los 30–60 min; ingreso en **UCI en `<= 6 horas`** si precisa vasopresores, VMI o disfunción multiorgánica (SSC 2021)."
+      ],
+      "disposition": {
+        "primary_destination": "Ingreso hospitalario monitorizado o **UCI (`<= 6 h`)** en shock séptico o disfunción orgánica grave.",
+        "home_discharge": "CONTRAINDICADA desde urgencias en sepsis con disfunción orgánica o shock séptico (A14).",
+        "automatic_discharge_allowed": false
+      }
+    },
+    "sources": [
+      {
+        "id": "SSC-2026-SEPSIS",
+        "citation": "Prescott H, Antonelli M, Alhazzani W, et al. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026. Crit Care Med. 2026 Mar (publicado 23/03/2026).",
+        "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+        "pmcid_commentary": "PMC13268726",
+        "verified_locator": "Statements on antimicrobial timing (<=1 h / <=3 h), source control (<=6 h), MAP 65 mmHg (strong, moderate) & 60–65 mmHg if >=65 y (conditional, low), corticosteroids Rec. 79 (conditional, low certainty)"
+      },
+      {
+        "id": "SSC-2021-SEPSIS",
+        "citation": "Evans L, Rhodes A, Alhazzani W, et al. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021. Intensive Care Med. 2021;47:1181-1247.",
+        "doi": "10.1007/s00134-021-06506-y",
+        "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-guidelines-2021"
+      },
+      {
+        "id": "CIMA-70000-62002",
+        "product": "Noradrenalina Normon (`CIMA 70000`, rev. 10/2024) & B. Braun (`CIMA 62002`) 0,5 mg/mL concentrado para perfusión ES — 1 mL = 0,5 mg L-norepinefrina BASE = 1 mg bitartrato (ampolla 10 mL = 5 mg base = 10 mg bitartrato; 0,5 mg metabisulfito E-223; 34,3 mg Na+/amp.)",
+        "url": "https://cima.aemps.es/cima/dochtml/ft/70000/FT_70000.html"
+      },
+      {
+        "id": "CIMA-73785-85651",
+        "product": "Vancomicina Pfizer (`CIMA 73785`) & Normon (`CIMA 85651`) 1000 mg polvo para concentrado ES — carga 25–30 mg/kg peso total en críticos (<= 2 g/dosis en FT; mant. 15–20 mg/kg c/8–12 h; perfusión lenta <= 10 mg/min; evitar soluciones alcalinas)",
+        "url": "https://cima.aemps.es/cima/dochtml/ft/85651/FT_85651.html"
+      },
+      {
+        "id": "CIMA-28824-86292-SOLUCORTEF",
+        "product": "Hidrocortisona IV: `Actocortina 75 mg` (`CIMA 28824`: 74,53 mg base = 100 mg fosfato) vs `Hidrocortisona Lorien 100 mg` (`CIMA 86292`: 100 mg base) vs `Solu-Cortef 100 mg/2 mL` PT (100 mg base)"
+      },
+      {
+        "id": "CIMA-62635-57720",
+        "product": "Ceftriaxona Normon 1000 mg (`CIMA 62635`, `INTER-CEFTRIAXONE-CALCIUM-IV`) & Cefotaxima (`CIMA 57720`, perfusión 20–60 min)"
+      },
+      {
+        "id": "FDA-LEVOPHED-VASOSTRICT",
+        "product": "US FDA reference: Levophed (norepinephrine bitartrate injection, labeled in base equivalents `1 mg/mL` = `4 mg/4 mL` base) & Vasostrict (vasopressin injection `20 units/mL`, fixed `0.03 units/min`)"
+      },
+      {
+        "id": "INFOMED-PT-717384-644684-NORADRENALINA",
+        "agency": "INFARMED Infomed (RCM PDF direto 2026-12-01)",
+        "jurisdiction": "PT",
+        "product": "Noradrenalina Aguettant 1 mg/ml (id 717384, Reg. 5907571/5907563; 4 e 8 ml) & Noradrenalina Kalceks 1 mg/ml (id 644684, Reg. 5801733–5801808; 1/2/4/5/8/10 ml) concentrado para perfusão PT — ATENÇÃO CONCENTRAÇÃO 2× vs ES: 1 ml = 1 mg BASE (= 2 mg tartarato/bitartarato; em ES 0,5 mg/ml base); diluição padrão 2 ml + 48 ml = 40 µg/ml base; SEM SULFITOS (§6.1); interação formal com linezolida e propofol (PRIS); Kalceks §6.2 incompatível com bicarbonato sódio/barbitúricos/fenitoína."
+      },
+      {
+        "id": "INFOMED-PT-54829-VANCOMICINA-HIKMA",
+        "agency": "INFARMED Infomed (RCM PDF direto 2026-12-01, §10 07/2026)",
+        "jurisdiction": "PT",
+        "product": "Vancomicina Hikma 500/1000 mg (id 54829, Reg. 5569876–5570437, §10 07/2026) — carga críticos 25–30 mg/kg peso total (não reduzir na IR), <= 5 mg/ml, <= 10 mg/min em >= 60 min, incompatível beta-lactâmicos (§6.2), alerta AKI com pip/tazo (§4.5), Kounis/VROH."
+      },
+      {
+        "id": "INFOMED-PT-47071-666965-46907-BETALACTAMS",
+        "agency": "INFARMED Infomed (RCM PDFs diretos 2026-12-01)",
+        "jurisdiction": "PT",
+        "product": "Piperacilina+Tazobactam Aurobindo 4 g/0,5 g (id 47071, Reg. 5247077/5247101, 19-12-2022: 216 mg Na+, nota MERINO ESBL, incompatível LR e bicarbonato, AKI vancomicina); Meropenem Atral 500/1000 mg (id 666965: 90 mg Na+/1 g, evitar valproato, usar imediato em D5%; §8/§10 em branco); Cefepima Kabi 1 g (id 46907, APROVADO 28-06-2017: 2 frascos para dose 2 g, incompatível metronidazol, neurotoxicidade IR)."
+      }
+    ],
+    "externalGates": [
+      "Verificar PDFs RCM directos en Infomed PT para noradrenalina IV, vasopresina IV y vancomicina IV antes de vincular product_id comerciales PT.",
+      "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+    ],
+    "canonicalReference": {
+      "moduleId": "sepsis-shock",
+      "path": "clinical/modules/infection-respiratory.md",
+      "sha256": "51088118b8ece034b010c9a0b90c3680eee1b116889e42691120a5b73b6f50d3",
+      "body": "- Sepsis/shock is an emergency: obtain lactate and blood cultures as soon as possible, ideally before antimicrobials, but never delay antimicrobial treatment, hemodynamic support or source control for sampling.\n- Give antimicrobials immediately, ideally within 1 hour, for septic shock or probable/definite sepsis. For possible sepsis without shock, complete a rapid time-limited investigation and give antimicrobials within 3 hours if concern persists; when infection is unlikely, defer with close monitoring rather than treating reflexively.\n- For sepsis-induced hypoperfusion or septic shock, consider at least 30 mL/kg IV crystalloid in the first 3 hours, but individualize and reassess after each increment. Use balanced crystalloid, dynamic response measures and signs of congestion; do not continue fluid solely to normalize lactate. In unstable shock, vasopressor and fluid may need to start concurrently.\n- Start norepinephrine first-line for persistent or unstable hypotension, including through a short, well-sited, frequently checked peripheral line rather than delaying for central access. Initially target MAP 65 mm Hg; in adults aged 65 years or older, 60--65 mm Hg is a reasonable initial range when clinically appropriate. Verify preparation and show infusion arithmetic.\n- Choose empiric antimicrobials from suspected source, severity, MDR risk, allergy, renal/hepatic function and local ecology; de-escalate when data allow. Escalate source control and ICU placement early.\n- **Adult septic shock — corticosteroids:** [SSC 2026 recommendation 79](https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026) conditionally suggests IV corticosteroids (low-certainty evidence). Consider hydrocortisone in ongoing vasopressor-dependent septic shock with reassessment; this is not routine treatment for sepsis without shock and does not replace fluids, vasopressors, antimicrobials or source control. A common adult regimen in [SCCM 2024 Table 4](https://doi.org/10.1097/CCM.0000000000006172) is **200 mg IV per 24 h**, continuously or **50 mg IV every 6 h**. Monitor hemodynamic response, glucose and sodium; choose duration and withdrawal from the evolving clinical context. Avoid high-dose/short-course regimens (>400 mg/day hydrocortisone equivalent for <3 days). For a prescribed infusion at verified concentration C mg/mL, the pump rate is `(200/24)/C mL/h`; confirm product, compatible diluent and stability before preparing it.\n- This is the **adult** recommendation. For children use `pediatric-sepsis` and the [pediatric corticosteroid reference](../references/corticosteroids.md): SSC pediatric 2026 does not support transferring the adult regimen. Suspected adrenal crisis is a separate indication with its own adult/pediatric regimen.",
+      "preamble": "# Infection, allergy and respiratory modules\n\nShared gate: assess airway, breathing, circulation, immune status, recent healthcare\nexposure, cultures, source control, allergies and prior resistant organisms. Do not\ndelay stabilization for diagnostic certainty."
+    }
+  },
+  {
+    "key": "bradicardia",
+    "title": "Bradicardia sintomática",
+    "profileId": "tx-bradyarrhythmia-and-tachyarrhythmia-adult",
+    "profileVersion": "v1",
+    "source": {
+      "path": "clinical/references/profile-candidates-p1-batch4/profile_admission_ready_tx_bradyarrhythmia_and_tachyarrhythmia_adult_v1.json",
+      "sha256": "eacc7405d5234e8b5db5cd488554b3a01068a360e3514d0d1c9cf6ffa6934527",
+      "revision": "4eb50cac7b789826b73a8b7dee6a74a859d5e3df"
+    },
+    "runtimeAllowed": false,
+    "admissionStatus": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+    "clinicalStatus": "CLINICALLY_PENDING",
+    "requiredInputs": [
+      "hemodynamic_instability_signs (shock/hipotensión, alteración consciencia, dolor torácico isquémico, IC aguda -> **tratamiento eléctrico INMEDIATO**)",
+      "rhythm_classification (bradyarrhythmia_av_block | regular_narrow_svt | regular_wide_vt_assumed | irregular_wide_wpw_af | polymorphic_vt_torsades)",
+      "ecg_12_lead_and_qtc_fridericia_s",
+      "asthma_or_dipyridamole_or_heart_transplant (contraindicación/ajuste de adenosina y atropina)",
+      "acute_coronary_ischemia_present (`CONF-04`: precaución/evitar isoprenalina en SCA activo)",
+      "potassium_and_magnesium_levels_and_qt_drugs (`INTER-QT-PROLONGING-STACK`)"
+    ],
+    "treatment": {
+      "initial_measures": [
+        "**PRIMER FILTRO SIEMPRE — ESTABILIDAD HEMODINÁMICA:** si existe shock, síncope, isquemia miocárdica aguda o EAP: (a) **Taquiarritmia con pulso inestable** -> **cardioversión eléctrica sincronizada inmediata** (con sedoanalgesia monitorizada y rescate de vía aérea `DUP-05`); (b) **Bradiarritmia inestable** -> **Atropina IV** y preparación inmediata de **marcapasos transcutáneo**.",
+        "**NOTA DE ALCANCE:** para FA con RVR ver perfil dedicado `tx-atrial-fibrillation-rvr-adult`; toda taquicardia regular de QRS ancho sin diagnóstico cierto debe tratarse como **TV monomorfa**."
+      ],
+      "regimen_strata_mutually_exclusive": [
+        {
+          "stratum_id": "arrhythmia-symptomatic-bradycardia",
+          "eligibility": "Bradicardia sintomática o inestable (sinusal grave o bloqueo AV)",
+          "medications": [
+            {
+              "drug": "atropine_iv_first_line",
+              "regimen": "**Atropina IV:** `1 mg` IV cada 3–5 min hasta máx `3 mg` (AHA 2020/2025; ERC `0,5 mg` c/3–5 min máx `3 mg`). **AVISO:** habitualmente ineficaz (y no debe retrasar el marcapasos) en **BAV 2.º grado Mobitz II**, **BAV completo con escape ancho** y **corazón trasplantado**."
+            },
+            {
+              "drug": "transcutaneous_pacing_and_isoprenaline_fixed_mcgmin",
+              "condition": "Bradicardia inestable o BAV completo refractario a atropina (puente a marcapasos transvenoso definitivo).",
+              "regimen": "**Marcapasos transcutáneo** (con analgosedación) Y/O **Isoprenalina IV (`OWNER-ISOPRENALINE-FIXED-20261129`):** iniciar a **`5 mcg/min` FIJOS (NUNCA por peso)** usando concentración estándar `1 mg` (`5 amp. × 0,2 mg`, `CIMA 47131/91119` ES / `Macure` PT) en `100 / 250 / 500 mL` = **`30 / 75 / 150 mL/h`**, titulando a respuesta clínica (**EVITAR/PRECAUCIÓN EXTREMA en SCA/isquemia activa `CONF-04`** -> usar adrenalina `2–10 mcg/min` o marcapasos)."
+            }
+          ]
+        },
+        {
+          "stratum_id": "arrhythmia-stable-regular-narrow-svt",
+          "eligibility": "Taquicardia supraventricular regular de QRS estrecho hemodinámicamente estable (AVNRT/AVRT)",
+          "medications": [
+            {
+              "drug": "modified_valsalva_and_adenosine_iv",
+              "regimen": "1.º **Maniobra de Valsalva modificada** (ESC 2019 Clase I B — decúbito supino inmediato + elevación pasiva de piernas 45°). 2.º Si falla: **Adenosina IV (`Adenocor 6 mg/2 mL`, `CIMA 59762`):** bolo rápido (`<= 2 s`) por vena proximal con lavado inmediato de `20 mL` NaCl 0,9 % y monitorización ECG continua: **`6 mg` -> `12 mg` -> `12 mg` (`18 mg` en ESC 2019)** cada `1–2 min`.",
+              "critical_guards": "**CONTRAINDICADA** en broncoespasmo/asma activa grave (`CIMA 59762 §4.3`), BAV 2.º–3.º, QT largo y **FA preexcitada irregular (WPW)**. Reducir dosis inicial a **`3 mg`** si paciente en tratamiento con dipiridamol, carbamazepina o vía central/corazón trasplantado."
+            }
+          ]
+        },
+        {
+          "stratum_id": "arrhythmia-stable-monomorphic-vt-or-tdp",
+          "eligibility": "Taquicardia regular de QRS ancho estable (asumir TV) O TV polimorfa / Torsades de Pointes con QT largo",
+          "medications": [
+            {
+              "drug": "monomorphic_vt_procainamide_amiodarone_or_dccv",
+              "regimen": "**TV monomorfa estable (ESC 2022):** **Cardioversión eléctrica sincronizada** bajo sedación (Clase I) O **Procainamida IV** (`10 mg/kg` en 20 min, Clase IIa si sin IC grave ni IAM) O **Amiodarona IV** (`300 mg` diluidos exclusivamente en **SG 5 %** en `20–60 min`, `Trangorex CIMA 54723` / `Cordarone` PT). **PROHIBIDO administrar verapamilo o diltiazem en taquicardia de QRS ancho no filiada** (colapso hemodinámico/FV)."
+            },
+            {
+              "drug": "torsades_de_pointes_magnesium_iv",
+              "condition": "TV polimorfa con QT largo (`Torsades de Pointes`; si sin pulso/inestable -> **desfibrilación inmediata**).",
+              "regimen": "**Sulfato de magnesio `2 g` (`8 mmol`) IV** en `10–15 min` (ES `15 %` = **`13,33 mL`** `CIMA 78350`; PT exigir selección de concentración `10/20/25/50 %` Labesfal — `ALR-MGSO4-CONCENTRATION-AND-RENAL`), corregir **K+ a `> 4,0–4,5 mmol/L`**, suspender fármacos QT (`INTER-QT-PROLONGING-STACK`) y marcapasos temporal / isoprenalina en TdP bradicardia-dependiente adquirida (NO en QT largo congénito ni isquemia)."
+            }
+          ]
+        }
+      ]
+    },
+    "contraindications": {
+      "resolved_normalized_references": [
+        {
+          "id": "CONF-04-BRADYCARDIA-ISO-PLUS-ACS-ARRHYTHMIA",
+          "resolution": "En bradicardia + SCA/isquemia activa: evitar isoprenalina por aumento de consumo miocárdico de O2 y arritmias -> priorizar marcapasos."
+        },
+        {
+          "id": "DUP-05-VERAPAMIL-BB-AND-MIDAZOLAM-OPIOID-SPLIT",
+          "resolution": "Sedoanalgesia para cardioversión eléctrica bajo monitorización y soporte de vía aérea; bloqueo verapamilo IV + BB IV."
+        },
+        {
+          "id": "INTER-QT-PROLONGING-STACK",
+          "resolution": "Suspender prolongadores de QT en TdP y medir `qtc-fridericia`."
+        },
+        {
+          "id": "ALR-MGSO4-CONCENTRATION-AND-RENAL",
+          "resolution": "Verificar concentración de ampolla MgSO4 (ES 15 % = 13,33 mL vs PT 10/20/25/50 %)."
+        }
+      ],
+      "resolved_additional_alerts": [
+        {
+          "id": "ALR-ISOPRENALINE-FIXED-MCGMIN-NO-WEIGHT",
+          "resolution": "Regla bloqueada `OWNER-ISOPRENALINE-FIXED-20261129`: isoprenalina SOLO en `mcg/min` fijos desde `5 mcg/min`, NUNCA por peso (`1 mg` en `100/250/500 mL` = `30/75/150 mL/h`)."
+        },
+        {
+          "id": "ALR-WIDE-COMPLEX-NO-VERAPAMIL-AND-ADENOSINE-ASTHMA",
+          "resolution": "PROHIBIDO verapamilo/diltiazem en taquicardia regular de QRS ancho no filiada; PROHIBIDA adenosina en broncoespasmo activo grave y en FA preexcitada irregular (WPW)."
+        }
+      ]
+    },
+    "followUp": {
+      "monitoring": [
+        "Monitorización ECG continua con parches de desfibrilador/marcapasos colocados, PA frecuente, SpO2, K+/Mg2+ y ECG 12 derivaciones post-conversión (buscar onda delta WPW, Brugada, QT largo o isquemia)."
+      ],
+      "reassessment": [
+        "Confirmar captura mecánica (pulso femoral/arterial) si marcapasos transcutáneo; reevaluar ritmo tras cada maniobra/bolo."
+      ],
+      "disposition": {
+        "home_discharge": "EXCLUSIVAMENTE TSV regular de QRS estrecho resuelta a ritmo sinusal normal, sin cardiopatía estructural, SIN onda delta/WPW ni QT largo en ECG basal, asintomática y con seguimiento en Cardiología.",
+        "inpatient_cardiology_or_icu": "Toda bradicardia sintomática/BAV avanzado, toda TV monomorfa o polimorfa/TdP, toda cardioversión por inestabilidad o hallazgo de preexcitación/cardiopatía.",
+        "automatic_discharge_allowed": false
+      }
+    },
+    "sources": [
+      {
+        "id": "ESC-2019-SVT",
+        "citation": "Brugada J et al. 2019 ESC Guidelines for the management of patients with supraventricular tachycardia. Eur Heart J. 2020;41(5):655-720.",
+        "doi": "10.1093/eurheartj/ehz467"
+      },
+      {
+        "id": "ESC-2022-VA-SCD",
+        "citation": "Zeppenfeld K et al. 2022 ESC Guidelines for the management of patients with ventricular arrhythmias and the prevention of sudden cardiac death. Eur Heart J. 2022;43(40):3997-4126.",
+        "doi": "10.1093/eurheartj/ehac262"
+      },
+      {
+        "id": "AHA-ACLS-ERC-ALS",
+        "citation": "AHA Guidelines for CPR and Emergency Cardiovascular Care (Adult Bradycardia & Tachycardia Algorithms) & ERC ALS Guidelines."
+      },
+      {
+        "id": "CIMA-59762-ADENOCOR",
+        "product": "Adenocor `6 mg / 2 mL` solución inyectable ES (`CIMA 59762`: bolo IV rápido `<= 2 s` + lavado inmediato NaCl 0,9 %; contraindicada en BAV 2.º–3.º, enfermedad seno sin marcapasos, QT largo, hipotensión grave y EPOC/asma con broncoespasmo activo)"
+      },
+      {
+        "id": "CIMA-47131-91119-ISOPRENALINA",
+        "product": "Aleudrina `0,2 mg/mL` (`CIMA 47131`) & Isoprenalina (`CIMA 91119`) ES + Macure PT — `OWNER-ISOPRENALINE-FIXED-20261129` (`5 mcg/min` fijo, NUNCA por peso; `CONF-04` isquemia)"
+      },
+      {
+        "id": "CIMA-54723-78350-LABESFAL",
+        "product": "Trangorex `150 mg/3 mL` (`CIMA 54723`: solo SG 5 %, `60 mg` alcohol bencílico/amp.) & MgSO4 `15 %` ES (`CIMA 78350`: `2 g = 13,33 mL`) / Labesfal PT (`10/20/25/50 %`)"
+      }
+    ],
+    "externalGates": [
+      "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+    ],
+    "canonicalReference": {
+      "moduleId": "adult-arrhythmias",
+      "path": "clinical/modules/cardiovascular.md",
+      "sha256": "bb4a7ff6179f2a55fd73133c217ad3ba50839b5fdfee42f3458a46d34d75ebab",
+      "body": "- Confirm pulse, ABC compromise and life-threatening features (shock with hypotension/poor perfusion, syncope, myocardial ischaemia, or heart failure/pulmonary oedema); attach monitor/defibrillator, obtain IV access and a 12-lead ECG if this does not delay treatment. Correct hypoxia, ischaemia, electrolyte/temperature disturbance and toxicologic causes.\n- **Unstable tachyarrhythmia with a pulse:** synchronized cardioversion is preferred. Sedate/anaesthetize a conscious patient if feasible without delaying treatment, recognizing that sedation may worsen haemodynamics. Synchronize to the R wave; if synchronization cannot be achieved in an unstable VT, use unsynchronized shocks rather than prolonging delay. If the patient becomes pulseless, switch immediately to `adult-cardiac-arrest`.\n- **Cardioversion energies (ERC/RCUK 2025):** atrial fibrillation: an initial synchronized shock at the defibrillator's maximum output is a reasonable strategy; atrial flutter or paroxysmal SVT: 70--120 J initially, then stepwise escalation; VT with a pulse: 120--150 J initially, then stepwise escalation. If cardioversion fails and instability persists, consider procainamide 10--15 mg/kg (max 1 g) over 20 min or amiodarone 300 mg IV over 10--20 min according to local availability/protocol, then re-attempt cardioversion; amiodarone may be followed by 900 mg over 24 h.\n- **Stable regular narrow-complex tachycardia:** use vagal manoeuvres then protocol-based adenosine when appropriate. Do not give reflex adenosine for irregular broad-complex tachycardia; avoid AV-nodal blockers in pre-excited atrial fibrillation. Stable monomorphic VT with structural heart disease or uncertain substrate still warrants expert review and electrical cardioversion is recommended by ERC/RCUK 2025.\n- **Bradycardia with adverse signs:** atropine 500 micrograms IV, repeat every 3--5 min to a maximum of 3 mg. Do **not** give atropine in high-degree AV block with a wide QRS because it is ineffective and may worsen the block; do not use it in cardiac-transplant patients. If atropine is ineffective, consider isoprenaline starting at 5 micrograms/min or adrenaline 2--10 micrograms/min while arranging pacing. For beta-blocker or calcium-channel-blocker toxicity, consider glucagon and use the toxicology pathway.\n- **Pacing:** establish early transvenous pacing in unstable symptomatic bradycardia refractory to drug therapy; transcutaneous pacing is a bridge or alternative when transvenous pacing is not immediately available. Do not delay pacing for repeated ineffective drug doses in a deteriorating patient.\n- For torsades/long-QT, toxicologic rhythms or device-related rhythms, use the matching special-circumstance pathway and verify drug/electrical details against current ERC/local protocol.\n- After conversion, document rhythm, cause, recurrence risk and disposition; seek cardiology input for new, recurrent, wide-complex or structurally associated arrhythmia.\n- Reconfirm whether the rhythm is compensatory sinus tachycardia, regular SVT, AF/flutter or VT before applying the corresponding branch. Assess AF onset/duration and thromboembolic risk around cardioversion, without delaying immediately necessary treatment of life-threatening instability. Verify the actual defibrillator waveform/maximum output and synchronization after each attempt; sedation and IV preparation must not delay rescue.\n- These are ERC/RCUK2025 reference doses, not certification of local pump preparations or pacing capability. For any continuous isoprenaline/adrenaline/amiodarone infusion use the verified product/concentration, compatible preparation and monitored pathway in `medication-selection-safety`/`vasoactive-inotrope-infusions`; do not invent mL/h from a drug name.",
+      "preamble": "# Cardiovascular modules\n\nShared gate: establish ABC status, perfusion, symptom onset, ECG timing, vascular\naccess, glucose, pregnancy possibility, bleeding risk, renal function and current\nantithrombotic therapy. Use serial examinations; a single normal ECG, troponin or\nPOCUS study does not exclude time-critical disease."
+    }
+  },
+  {
+    "key": "ictus-isquemico",
+    "title": "Ictus isquémico agudo",
+    "profileId": "tx-acute-ischemic-stroke-adult",
+    "profileVersion": "v2",
+    "source": {
+      "path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_acute_ischemic_stroke_adult_v2.json",
+      "sha256": "0a6165864299bc3d096984d8a3e74d64278fdf022e95ec0f8306e35257f009c0",
+      "revision": "4eb50cac7b789826b73a8b7dee6a74a859d5e3df"
+    },
+    "runtimeAllowed": false,
+    "admissionStatus": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+    "clinicalStatus": "CLINICALLY_PENDING",
+    "requiredInputs": [
+      "last_known_well_time_and_window (<= 4,5 h estándar vs 4,5–24 h / despertar guiado por perfusión o mismatch DWI-FLAIR)",
+      "noncontrast_head_ct_ich_excluded (OBLIGATORIO antes de cualquier trombólisis o antiagregante; añadir angio-TC para detectar oclusión de gran vaso LVO)",
+      "capillary_glucose_mg_dl (OBLIGATORIO antes de IVT: descartar hipoglucemia simuladora `< 60 mg/dL`)",
+      "blood_pressure_mmhg (umbral estricto `< 185/110` antes de IVT; `< 180/105` durante 24 h post-IVT; permisiva `< 220/120` sin IVT)",
+      "weight_kg (OBLIGATORIO para 0,25 mg/kg TNK máx 25 mg o 0,9 mg/kg alteplasa máx 90 mg)",
+      "anticoagulants_inr_platelets (AVK con INR > 1,7 [o > 1,3 en RCM Actilyse PT §4.3], ACOD últimas 48 h sin ensayo normal, plaquetas < 100.000/µL)",
+      "hemorrhage_contraindications (HIC previa, cirugía intracraneal/espinal < 3 m, sangrado activo, disección aórtica)",
+      "lvo_endovascular_thrombectomy_candidacy (no demorar IVT en espera de trombectomía ni retrasar trombectomía por evaluar respuesta a IVT)"
+    ],
+    "treatment": {
+      "initial_measures": [
+        "**ACTIVACIÓN INMEDIATA DE CÓDIGO ICTUS:** TC craneal sin contraste urgente (`<= 25 min` puerta-TC) + angio-TC para cribado de oclusión de gran vaso (LVO), glucemia capilar inmediata (tratar hipoglucemia `< 60 mg/dL` antes de trombolisar), evaluación neurológica estructurada (NIHSS) y monitorización ECG/SpO2 (O2 solo si SpO2 `< 94 %`).",
+        "**CONTROL ESTRICTO DE PRESIÓN ARTERIAL ANTES Y DESPUÉS DE IVT:** si candidato a trombólisis IV, reducir suavemente la PA hasta **`< 185/110 mmHg`** antes del bolo (p. ej. labetalol IV o nicardipino/urapidil IV) y mantener **`< 180/105 mmHg`** durante las `24 h` posteriores. Si NO candidato a IVT/EVT: **hipertensión permisiva** (no tratar salvo **`>= 220/120 mmHg`** o comorbilidad aguda como disección/EAP/SCA, bajando como máximo `~15 %` en 24 h).",
+        "**TROMBECTOMÍA MECÁNICA (EVT):** activar Neurointervencionismo de inmediato ante LVO elegible (`0–6 h` y `6–24 h` seleccionada por imagen avanzada); administrar IVT primero sin demorar el traslado a sala."
+      ],
+      "regimen_strata_mutually_exclusive": [
+        {
+          "stratum_id": "ais-iv-thrombolysis-eligible",
+          "eligibility": "Ictus isquémico discapacitante `<= 4,5 h` desde última vez visto bien (o ventana extendida seleccionada por imagen avanzada), HIC descartada en TC, `PA < 185/110 mmHg` y sin contraindicación hemorrágica/anticoagulante",
+          "medications": [
+            {
+              "drug": "tenecteplase_ais_0_25_mg_kg",
+              "regimen": "**Tenecteplasa `0,25 mg/kg` IV en bolo único de 5–10 s — TECHO MÁXIMO ABSOLUTO `25 mg` (`5 mL`)** (AHA/ASA 2026 / EMA `Metalyse 25 mg` / FDA `TNKase 25 mg` Mar 2025). **PROHIBIDO usar `0,4 mg/kg`** (ensayo NOR-TEST 2A detenido por exceso de HIC sintomática).",
+              "critical_vial_confusion_guard": "**PELIGRO CRÍTICO DE SOBREDOSIS 2× (VIAL `25 mg` ICTUS vs `50 mg` IAMCEST):** utilizar exclusivamente el vial **`25 mg` (`5.000 U`, reconstituido en `5 mL` API = `5 mg/mL`)** para ictus; NUNCA aplicar la tabla de IAMCEST (`30–50 mg`). Incompatible con soluciones glucosadas (`INTER-TENECTEPLASE-GLUCOSE-METALYSE-ONLY`: lavar vía con NaCl 0,9 %); verificar hipersensibilidad a gentamicina (`ALR-ALLERGY-GENTAMICIN-METALYSE-ONLY`)."
+            },
+            {
+              "drug": "alteplase_ais_0_9_mg_kg",
+              "regimen": "**Alteplasa (`Actilyse`, `CIMA 59494` ES / `Infomed d0f741a5` PT / `Activase` US):** **`0,9 mg/kg` IV — TECHO MÁXIMO ABSOLUTO `90 mg`**: administrar **`10 %` en bolo IV en 1 minuto** + **`90 %` restante en perfusión continua durante `60 minutos`**.",
+              "preparation_and_guards": "Reconstituir a `1 mg/mL`; NO diluir con dextrosa ni mezclar en el mismo catéter con heparina ni otros fármacos (§6.2); `0` menciones a gentamicina verificadas en ES+PT; vigilar **angioedema orolingual** durante `24 h` (mayor riesgo con IECA)."
+            }
+          ]
+        },
+        {
+          "stratum_id": "ais-no-ivt-antiplatelet-and-support",
+          "eligibility": "NO elegible para trombólisis IV (fuera de ventana, contraindicación o decisión clínica), con HIC descartada en TC",
+          "medications": [
+            {
+              "drug": "aspirin_or_short_dapt_non_ivt",
+              "regimen": "Aspirina `160–325 mg` VO/rectal en las primeras `24–48 h` tras descartar HIC (o DAPT corta `21 días` con AAS + clopidogrel en ictus isquémico minor no cardioembólico / AIT de alto riesgo). **SI SE ADMINISTRÓ IVT: PROHIBIDOS AAS, P2Y12 Y ANTICOAGULANTES DURANTE LAS PRIMERAS `24 HORAS`** hasta TC/RM de control sin hemorragia."
+            }
+          ]
+        }
+      ]
+    },
+    "contraindications": {
+      "resolved_normalized_references": [
+        {
+          "id": "INTER-TENECTEPLASE-GLUCOSE-METALYSE-ONLY",
+          "resolution": "Metalyse incompatible con dextrosa/soluciones glucosadas (`EMA §6.2`); administrar solo por vía con NaCl 0,9 %."
+        },
+        {
+          "id": "ALR-ALLERGY-GENTAMICIN-METALYSE-ONLY",
+          "resolution": "Aplica exclusivamente a Metalyse (trazas de gentamicina); Actilyse ES/PT verificado con 0 gentamicina."
+        }
+      ],
+      "resolved_additional_alerts": [
+        {
+          "id": "ALR-STROKE-TNK-25MG-VS-STEMI-50MG-AND-NO-0_4MGKG",
+          "resolution": "Bloqueo duro: dosis de tenecteplasa en ictus es `0,25 mg/kg` máx **`25 mg`** (vial `25 mg`), NUNCA `0,4 mg/kg` ni tabla IAMCEST (`30–50 mg`)."
+        },
+        {
+          "id": "ALR-STROKE-NO-ANTITHROMBOTICS-24H-POST-IVT-AND-BP-185-110",
+          "resolution": "Bloqueo duro de IVT si `PA >= 185/110 mmHg` o TC sin descartar HIC; bloqueo duro de AAS/heparina/ACOD durante las primeras **`24 h`** tras trombólisis hasta neuroimagen de control sin sangrado."
+        }
+      ]
+    },
+    "followUp": {
+      "monitoring": [
+        "Monitorización neurológica (NIHSS) y PA cada `15 min × 2 h`, cada `30 min × 6 h` y horario hasta `24 h` post-IVT; vigilancia de angioedema orolingual y signos de HIC (cefalea súbita, vómitos, empeoramiento NIHSS, pico hipertensivo)."
+      ],
+      "reassessment": [
+        "Ante sospecha de HIC post-IVT: detener infusión de alteplasa inmediatamente, TC craneal urgente y protocolo de reversión (crioprecipitado/fibrinógeno + antifibrinolítico según protocolo). TC/RM de control a las `24 h` antes de iniciar cualquier antitrombótico."
+      ],
+      "disposition": {
+        "primary_destination": "Unidad de Ictus / UCI neurológica (y sala de Neurointervencionismo si LVO).",
+        "home_discharge": "CONTRAINDICADA desde urgencias en ictus isquémico agudo.",
+        "automatic_discharge_allowed": false
+      }
+    },
+    "sources": [
+      {
+        "id": "AHA-ASA-2026-AIS",
+        "citation": "2026 AHA/ASA Guideline for the Early Management of Patients With Acute Ischemic Stroke (Jan 2026; endorses tenecteplase 0.25 mg/kg or alteplase 0.9 mg/kg within 4.5 h).",
+        "url": "https://dig.pharmacy.uic.edu/faqs/2026-2/april-2026-faqs/update-what-are-major-pharmacotherapy-updates-from-the-2026-aha-asa-stroke-guidelines/"
+      },
+      {
+        "id": "ESO-2021-IVT-AND-TNK-TRIALS",
+        "citation": "Berge E et al. ESO Guidelines on intravenous thrombolysis for acute ischaemic stroke (Eur Stroke J 2021, PMC7995316) + AcT (Lancet 2022;400:161), TRACE-2 (Lancet 2023;401:645), ATTEST-2 (Lancet Neurol 2024;23:1087) & NOR-TEST 2A (Lancet Neurol 2022;21:511 — halted 0.4 mg/kg for sICH).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7995316/"
+      },
+      {
+        "id": "EMA-METALYSE-25MG-AIS",
+        "product": "Metalyse 25 mg (5.000 U) polvo para solución inyectable (EMA EU/1/00/169 — indicación ictus isquémico agudo <= 4,5 h: 0,25 mg/kg en 5 bandas ponderales, máx 25 mg / 5 mL; reconstituir en 5 mL API; incompatible glucosa; contiene trazas gentamicina)"
+      },
+      {
+        "id": "CIMA-59494-PT-ACTILYSE",
+        "product": "Actilyse 10/20/50 mg ES (`CIMA 59494` Abr 2026) & PT Infomed (`d0f741a5`, §10 `24-06-2026`, AIMs `2275881/8734301/8734319`) — 0,9 mg/kg (máx 90 mg: 10 % bolo 1 min + 90 % en 60 min); 0 gentamicina; incompatible dextrosa/heparina mismo catéter; vigilar angioedema 24 h",
+        "url": "https://cima.aemps.es/cima/pdfs/es/ft/59494/FT_59494.html.pdf"
+      },
+      {
+        "id": "FDA-TNKASE-AIS-2025",
+        "product": "TNKase 25 mg (tenecteplase, Genentech BLA 103909 — FDA-approved March 2025 for AIS: 0.25 mg/kg IV single bolus over 5 s, max 25 mg / 5 mL; NO heparin or aspirin for 24 h post-IVT)",
+        "url": "https://www.tnkase.com/acute-ischemic-stroke/dosing-and-administration/recommended-dose.html"
+      }
+    ],
+    "externalGates": [
+      "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+    ],
+    "canonicalReference": {
+      "moduleId": "acute-ischemic-stroke",
+      "path": "clinical/modules/neurologic.md",
+      "sha256": "f66db1dc92f5c4b7cbf149b080223a97920eb9448ddd7249f0fd32f418420d4d",
+      "body": "- Activate the stroke pathway immediately; obtain noncontrast brain imaging and vascular imaging according to local capability without avoidable delay.\n- Evaluate disabling deficit, hemorrhage, large-vessel occlusion and mimics. Do not use a low NIHSS alone to dismiss a disabling presentation.\n- Verify the current thrombolytic agent, weight-based dose, time/imaging window, blood-pressure requirement and contraindications. Pursue thrombectomy assessment independently of thrombolysis eligibility.\n- Monitor airway, glucose, temperature, BP and neurologic change; admit/transfer to a stroke-capable unit.",
+      "preamble": "# Neurologic modules\n\nShared gate: establish last-known-well/onset, glucose, temperature, oxygenation,\nanticoagulants, seizure activity, trauma and baseline function. Perform serial\nfocused neurologic examinations; protect the airway when needed without obscuring\ntime-critical diagnosis."
+    }
+  }
+]

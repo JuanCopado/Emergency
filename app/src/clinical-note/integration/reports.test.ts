@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { CASES } from './__fixtures__/corpus';
 import { emptyState, integrate, makeDoc, setOverride, sourceContext, upsertDoc } from './engine';
-import { buildJson, buildReport, planFieldApplication, REPORT_KINDS, type ReportLabels } from './reports';
+import { buildJson, buildReport, planFieldApplication, reconcileIntegratedCollections, REPORT_KINDS, type ReportLabels } from './reports';
+import { rewriteFinalDocumentFields, type FinalDocumentCollections } from '../finalDocument';
 import { SECTIONS, type Section } from './terms';
 
 const sections = Object.fromEntries(SECTIONS.map(section => [section, section.toUpperCase()])) as Record<Section, string>;
@@ -151,6 +152,54 @@ describe('reports', () => {
     expect(plain.documents[0].text).toBeUndefined();
     expect(plain.items.every((item: { sources: unknown[] }) => item.sources.length > 0)).toBe(true);
     expect(JSON.parse(buildJson(state, note, { includeSourceText: true })).documents[0].text).toBe(state.docs[0]!.text);
+  });
+
+  it('reconciles only its own current collection rows and protects other contributions and later edits', () => {
+    const fields = { chief: '', hpi: '', pmh: '', meds: '', allergies: '', exam: '', problems: '', plan: '' };
+    const current = makeDoc({ id: 'new', name: 'synthetic.txt', kind: 'text', text: 'Analítica: Hb 13 g/dL\nEvolución: control sintético' });
+    const previous = makeDoc({ id: 'old', name: 'previous.txt', kind: 'text', scope: 'prior', text: 'Analítica: Hb 9 g/dL\nEvolución: texto del episodio previo' });
+    const state = [current, previous].reduce(upsertDoc, emptyState());
+    const integrated = integrate(state);
+    const desired = planFieldApplication(integrated, fields, sections).collections;
+    const baseline: FinalDocumentCollections = {
+      reports: { laboratory: [], blood_gas: [], ecg: [], imaging: [], microbiology: [], other: [] },
+      timeline: [{ time_label: '', event: 'evento independiente', source: 'external-source' }],
+    };
+    const first = reconcileIntegratedCollections(baseline, {}, desired);
+    expect(first.next.reports.laboratory.map(row => row.official_report)).toEqual(['Hb 13 g/dL']);
+    expect(first.next.timeline.map(row => row.event)).toEqual(['evento independiente', 'control sintético']);
+    const repeat = reconcileIntegratedCollections(first.next, first.snapshot, desired);
+    expect(repeat.changed).toBe(false);
+    expect(repeat.alreadyPresent).toHaveLength(2);
+
+    const withFinal = rewriteFinalDocumentFields(first.next, { tests: 'prueba independiente', evolution: 'evolución independiente' }, ['tests', 'evolution']);
+    const labKey = integrated.items.find(item => item.docId === 'new' && item.section === 'labs')!.key;
+    const corrected = planFieldApplication(integrate(setOverride(state, labKey, { text: 'Hb 12,8 g/dL' })), fields, sections).collections;
+    const updated = reconcileIntegratedCollections(withFinal, first.snapshot, corrected);
+    expect(updated.updated).toBe(1);
+    expect(updated.next.reports.laboratory.map(row => row.official_report)).toEqual(['Hb 12,8 g/dL']);
+    expect(updated.next.reports.other).toEqual(withFinal.reports.other);
+
+    const nowPrior = integrate({ ...state, docs: state.docs.map(doc => ({ ...doc, scope: 'prior' })) });
+    const priorOnly = planFieldApplication(nowPrior, fields, sections);
+    expect(priorOnly.collections).toEqual({});
+    const cleared = reconcileIntegratedCollections(updated.next, updated.snapshot, priorOnly.collections);
+    expect(cleared.removed).toBe(2);
+    expect(cleared.next.reports.laboratory).toEqual([]);
+    expect(cleared.next.reports.other).toEqual(withFinal.reports.other);
+    expect(cleared.next.timeline.map(row => row.event)).toEqual(['evento independiente', 'evolución independiente']);
+
+    const independent = structuredClone(first.next);
+    independent.reports.laboratory[0]!.limitations.push('posterior revisión independiente');
+    const protectedEdit = reconcileIntegratedCollections(independent, first.snapshot, corrected);
+    expect(protectedEdit.changed).toBe(false);
+    expect(protectedEdit.protectedKeys).toEqual([labKey]);
+    expect(protectedEdit.next.reports.laboratory[0]).toEqual(independent.reports.laboratory[0]);
+
+    // A mixed fragment containing a superseded result remains whole in the integrated report.
+    const reissued = { ...integrated, replaced: [{ itemKey: labKey, factKey: 'hb', byDocId: 'corrected' }] };
+    expect(planFieldApplication(reissued, fields, sections).noTarget).toContain(labKey);
+    expect(planFieldApplication(reissued, fields, sections).collections[labKey]).toBeUndefined();
   });
 
   it('applies to the note fields without overwriting, duplicating or using earlier reports', () => {

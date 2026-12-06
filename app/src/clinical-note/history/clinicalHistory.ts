@@ -16,9 +16,12 @@
  *  - Generated proposals (plans, recommendations) are never part of this document.
  *  - Local, deterministic, no network, no model, no storage.
  */
-import { ALLERGY_UNKNOWN, LAB_CORRECTION, hashText, integrate, type Flag, type IntegratedNote, type IntegrationState, type Item } from '../integration/engine';
+import { ALLERGY_UNKNOWN, LAB_CORRECTION, NOT_EXCLUDED, hashText, integrate, type Flag, type IntegratedNote, type IntegrationState, type Item } from '../integration/engine';
 import { fold } from '../textStructuring';
 import { ANALYTES, type Section } from '../integration/terms';
+import { reconcile, type ReconField, type ReconReceipt, type Reconciliation } from '../factReconciliation';
+import { NOT_DONE, studyStatus, type StudyStatus } from './studyStatus';
+const PENDING_STATUSES: ReadonlySet<StudyStatus> = new Set<StudyStatus>(['pending', 'not_performed_pending']);
 
 export const HC_SCHEMA = 'emergency.hc-libre.structured-history/0.1.0';
 export const HC_STATUS = { clinical: 'CLINICALLY_PENDING', release: 'NO_GO_CLINICAL_RELEASE', runtime_allowed: false } as const;
@@ -35,11 +38,21 @@ export type Entry = {
   superseded: boolean; provenance: Provenance[];
   /** Medication entries: written status (a suspended or past drug is never shown as current medication). */
   medStatus?: 'current' | 'past';
+  /** Allergy entries: written polarity. «Nega alergia à dipirona» is a specific denial, never «no allergies» nor an allergy. */
+  allergyPolarity?: 'allergic' | 'denied' | 'tolerates' | 'unknown';
+  /** HC-PLAN-01: role of the entry in the reconciliation of a critical value (never deleted, never silently replaced). */
+  reconciliation?: { role: 'superseded' | 'correction_pending' | 'correction_confirmed' | 'conflicted'; fields: ReconField[] };
 };
+/** Current medication written inside another sentence («HTA, DM2 en tratamiento con metformina 850 mg/12h»): exact fragment. */
+export type MedMention = { text: string; provenance: Provenance; itemKey: string };
+/** HC-CLS-04: wording that states the course of the illness (duration, onset), es/pt. */
+// HC-CLS-04 (history only): an arrival sentence kept in the present illness is referenced as the reason for consultation.
+const HPI_ARRIVAL = /^(?:(?:el |la |o |a )?(?:paciente|doente|utente|varon|mujer|homem|mulher)\s+)?(?:acude|consulta|viene|vem|veio|recorre|llega|chega)\s+(?:(?:hoy|hoje)\s+)?(?:(?:a|al|ao)\s+(?:urgencias|su|servicio de urgencias|servico de urgencia)\s+)?por\b/u;
+const CHIEF_COURSE = /\b(?:de evolucion|de evolucao|desde (?:hace|ha|ayer|anoche|hoy|esta|ontem|hoje)|hace \d|ha \d|(?:\d+|un|una|uma|dos|duas|tres|cuatro|quatro|cinco|seis|varios|varias|varios|unas?)\s+(?:horas?|dias?|semanas?|meses|minutos?))\b/u;
 export type LabPanel = 'cbc' | 'chemistry' | 'renal' | 'electrolytes' | 'liver' | 'coagulation' | 'blood_gas' | 'cardiac' | 'inflammation' | 'other';
 export const LAB_PANELS: readonly LabPanel[] = ['cbc', 'chemistry', 'renal', 'electrolytes', 'liver', 'coagulation', 'blood_gas', 'cardiac', 'inflammation', 'other'];
 const PANEL_OF: Record<string, LabPanel> = {
-  hb: 'cbc', hto: 'cbc', leuc: 'cbc', plaq: 'cbc', glu: 'chemistry', creat: 'renal', urea: 'renal', na: 'electrolytes', k: 'electrolytes', cl: 'electrolytes',
+  hb: 'cbc', hto: 'cbc', leuc: 'cbc', plaq: 'cbc', glu: 'chemistry', creat: 'renal', clcr: 'renal', urea: 'renal', na: 'electrolytes', k: 'electrolytes', cl: 'electrolytes',
   lact: 'chemistry', bili: 'liver', ast: 'liver', alt: 'liver', inr: 'coagulation', ddim: 'coagulation', ph: 'blood_gas', pco2: 'blood_gas', po2: 'blood_gas', hco3: 'blood_gas',
   be: 'blood_gas', fio2: 'blood_gas', tn: 'cardiac', ntprobnp: 'cardiac', pcr: 'inflammation', pct: 'inflammation',
 };
@@ -55,10 +68,12 @@ export type LabRow = { panel: LabPanel; key: string; name: string; values: LabVa
 export type StudyModality = 'ecg' | 'xray' | 'ct' | 'ultrasound' | 'mri' | 'imaging' | 'other';
 export type Study = { modality: StudyModality; label: string | null; text: string; findings: string[]; date: string | null; time: string | null; provenance: Provenance;
   /** Requested or awaited, with no result written («TC pendiente»): never shown as a performed or reported test. */
-  pending: boolean };
-const PENDING_STUDY = /\b(?:pendiente|pendente|pending|a la espera|em espera|awaiting|solicitad[oa]s?|requested|por realizar|a realizar)\b/;
+  pending: boolean;
+  /** Status read from the whole written statement (same reading as the PDF/DOCX exporter); null when it states none. */
+  status: StudyStatus | null };
+const PENDING_STUDY = /\b(?:por realizar|a realizar)\b/;
 export type Demographic = { value: string; provenance: Provenance };
-export type ConflictCode = Flag['code'] | 'vital_value_conflict' | 'demographic_conflict' | 'laterality_conflict' | 'allergy_unknown';
+export type ConflictCode = Flag['code'] | 'vital_value_conflict' | 'demographic_conflict' | 'laterality_conflict' | 'allergy_unknown' | 'fact_reconciliation';
 export type Conflict = { code: ConflictCode; severity: 'info' | 'warn' | 'alert'; params: Record<string, string>; itemKeys: string[]; docIds: string[]; material: boolean };
 export type SectionStatus = 'documented' | 'not_documented' | 'not_classified';
 
@@ -71,10 +86,18 @@ export type ClinicalHistory = {
   sections: Record<Exclude<HcSectionId, 'identification' | 'tests'>, Entry[]>;
   labs: LabRow[]; studies: Study[]; vitals: Entry[];
   sectionStatus: Record<HcSectionId, SectionStatus>;
+  /** HC-CLS-04: reason-for-consultation fragments that also document the course of the illness; shown under the present
+   * illness as the same literal fragment (never a new fact) when nothing else was classified there. */
+  hpiFromChief?: Entry[];
+  chiefFromHpi?: Entry[];
   /** Hash of the content of each section: a change invalidates only the review of the sections that changed. */
   sectionHashes: Record<HcSectionId, string>;
   conflicts: Conflict[];
   unclassified: Entry[];
+  /** Current medication mentioned inside background sentences (exact fragments, not duplicated as new statements). */
+  medMentions: MedMention[];
+  /** HC-PLAN-01: reconciliation of critical values. A value is usable for a calculation only when `calcAllowed`. */
+  reconciliation: Reconciliation;
   blocking: boolean;
   note: IntegratedNote;
 };
@@ -90,8 +113,19 @@ const SECTION_MAP: Record<Exclude<HcSectionId, 'identification' | 'tests'>, Sect
   plan: ['plan'],
 };
 
+/**
+ * REG-CONC-06A: «En domicilio tomaba enalapril 10 mg/día» is the usual home medication up to this episode (current home
+ * medication), not a past antecedent, unless the same text says it was stopped or dates it in the past.
+ */
+/** REG-CONC-02B: «eGFR 42 en informe previo vs ClCr estimado 28 mL/min» compares a previous and a current value: never labelled past as a whole. */
+const MIXED_COMPARISON = /\b(?:vs\.?|versus|frente a|face a|compared with)\s/;
+const HOME_MED = /^(?:en (?:su )?domicilio|em casa|no domicilio|at home)\s+(?:toma|tomaba|tomava|takes|took|was taking)\b/;
+const HOME_MED_STOPPED = /\b(?:suspend\w*|retirad\w*|discontinu\w*|dejo de tomar|deixou de tomar|stopped|hace \d+|hace (?:un|una|dos|tres|unos|unas)\b|ha \d+|years? ago|months? ago)\b/;
 const PAST = /\b(?:hace \d+|hace (?:un|una|dos|tres|unos|unas)\b|ha \d+|ha (?:um|uma|dois|tres)\b|previ[oa]s?|antigu[oa]|anterior(?:es|mente)?|en (?:19|20)\d{2}|em (?:19|20)\d{2}|tomo|tomou|tomaba|tomava|antecedente|years? ago|previously|suspend\w*|retirad\w*|discontinu\w*|dejo de tomar|deixou de tomar|stopped)\b/;
 const UNCERTAIN = /\b(?:probable|posible|possivel|sospecha|suspeita|a descartar|descartar|dudos[oa]|no se puede descartar|pendiente de (?:confirmar|aclarar|verificar)|a confirmar|por confirmar|compatible con|hipotese|impresiona|sugestiv[oa] de|sugiere|cannot exclude|suspected|possible)\b/;
+/** «Acude por … desde hace 3 horas»: onset of the current illness, never a past history. */
+const CURRENT_ONSET = /\bdesde hace\b|\bha \d+\s*(?:h|horas?|min)|\bhace \d+\s*(?:h|horas?|min|minutos?)\b|\bsince\b|\bfor the (?:last|past)\b/;
+const NOT_PAST_SECTIONS: Section[] = ['chief', 'hpi', 'treatments_given', 'evolution', 'diagnoses', 'assessment', 'plan'];
 const RULED_OUT = /\b(?:se descarta|descartad[oa]s?|no se observa|nao se observa|sin evidencia de|sem evidencia de|excluid[oa]|excluded|ruled out|negativ[oa] para)\b/;
 
 const batchOf = (state: IntegrationState) => new Map(state.docs.map((doc, index) => [doc.id, index + 1]));
@@ -105,14 +139,17 @@ function provenanceOf(item: Item, state: IntegrationState, batches: Map<string, 
 
 function entryOf(item: Item, state: IntegrationState, batches: Map<string, number>): Entry {
   const folded = fold(item.text);
-  const certainty: Certainty = RULED_OUT.test(folded) ? 'ruled_out' : UNCERTAIN.test(folded) ? 'suspected' : 'documented';
+  // «No se descarta / Não se descarta TEP» is an open suspicion: checked before «se descarta», which it contains.
+  const certainty: Certainty = NOT_EXCLUDED.test(folded) || UNCERTAIN.test(folded) ? 'suspected' : RULED_OUT.test(folded) ? 'ruled_out' : 'documented';
   const unknown = ALLERGY_UNKNOWN.test(folded);
-  const temporality: Temporality = unknown || certainty === 'suspected' ? 'uncertain' : PAST.test(folded) && item.section !== 'hpi' ? 'past' : 'current';
+  const past = PAST.test(folded) && !NOT_PAST_SECTIONS.includes(item.section) && !CURRENT_ONSET.test(folded) && !(HOME_MED.test(folded) && !HOME_MED_STOPPED.test(folded)) && !MIXED_COMPARISON.test(folded);
+  const temporality: Temporality = unknown || certainty === 'suspected' ? 'uncertain' : past ? 'past' : 'current';
   return {
     key: item.key, section: item.section, text: item.text, inferred: item.guessed, negated: item.negated, edited: item.edited,
     temporality, certainty, unknown, date: item.date, time: item.time, superseded: item.superseded !== null,
     provenance: provenanceOf(item, state, batches),
     ...(item.section === 'meds' ? { medStatus: item.med?.status === 'suspended' || temporality === 'past' ? 'past' as const : 'current' as const } : {}),
+    ...(item.section === 'allergies' ? { allergyPolarity: unknown ? 'unknown' as const : item.negated || item.allergy?.polarity === 'none' ? 'denied' as const : item.allergy?.polarity === 'tolerates' ? 'tolerates' as const : 'allergic' as const } : {}),
   };
 }
 
@@ -244,14 +281,14 @@ function modalityOf(section: Section, text: string): StudyModality {
   const folded = fold(text);
   if (section === 'ecg' || /^(?:ecg|ekg|electrocardiograma)\b/.test(folded)) return 'ecg';
   if (section === 'ultrasound' || /\b(?:eco|ecografia|ecografia|pocus|ultrasound)\b/.test(folded)) return 'ultrasound';
-  if (/\b(?:tc|tac|tomografia|angio-?tc|ct)\b/.test(folded)) return 'ct';
+  if (/\b(?:tc|tac|tomografia|angio-?tc|ct|ctpa|cta)\b/.test(folded)) return 'ct';
   if (/\b(?:rm|rmn|resonancia|ressonancia|mri)\b/.test(folded)) return 'mri';
   if (/\b(?:rx|radiografia|x-ray)\b/.test(folded)) return 'xray';
   return section === 'radiology' ? 'imaging' : 'other';
 }
 const FINDING_SPLIT = /(?<=[.;])\s+/;
 function studiesOf(note: IntegratedNote, state: IntegrationState, batches: Map<string, number>): Study[] {
-  return note.items.filter(item => ['ecg', 'radiology', 'ultrasound', 'other_tests'].includes(item.section)).flatMap(item => {
+  const studies: Study[] = note.items.filter(item => ['ecg', 'radiology', 'ultrasound', 'other_tests'].includes(item.section)).flatMap(item => {
     const [provenance] = provenanceOf(item, state, batches);
     if (!provenance) return [];
     const lead = leadOf(item, state);
@@ -260,8 +297,34 @@ function studiesOf(note: IntegratedNote, state: IntegrationState, batches: Map<s
     const body = !lead && inline && label ? (inline[2] ?? '').trim() : item.text.trim();
     return [{ modality: modalityOf(item.section, `${label ?? ''} ${item.text}`), label: label || null, text: body,
       findings: body.split(FINDING_SPLIT).map(part => part.trim()).filter(Boolean), date: item.date, time: item.time, provenance,
-      pending: PENDING_STUDY.test(fold(body)) && !/[:;]/.test(body) && fold(body).split(/\s+/).length <= 12 }];
+      ...statusFields(studyStatus(body) ?? (PENDING_STUDY.test(fold(body)) ? 'pending' : null)) }];
   });
+  return markStatusConflicts(studies);
+}
+const statusFields = (status: StudyStatus | null) => ({ status, pending: status !== null && PENDING_STATUSES.has(status) });
+/** Words that name the study itself ("angio-tc", "tc craneal"); status and finding words end the name. */
+const NAME_STOP = /^(?:pendientes?|pendentes?|pending|realizad[oa]s?|efectuad[oa]s?|performed|done|no|nao|not|ya|ja|sin|sem|without|con|com|with|de|do|da|del|of|informe|report|relatorio|resultado|result|normal|negativ[oa]|positiv[oa]|y|e|and|[.:;,]+)$/;
+function studyKey(study: Study): string {
+  const words = fold(`${study.label ?? ''} ${study.text}`).replace(/[.:;,()]/g, ' ').split(/\s+/).filter(Boolean);
+  const name: string[] = [];
+  for (const word of words) { if (NAME_STOP.test(word) || name.length === 2) break; name.push(word); }
+  return `${study.modality}|${name.join(' ')}`;
+}
+/**
+ * REG-TEST-09: mentions of the same study that disagree («Angio-TC pendiente» and «Angio-TC sin TEP») are all kept with
+ * their provenance and marked contradictory; none is chosen by order of entry and no result is assumed.
+ */
+function markStatusConflicts(studies: Study[]): Study[] {
+  const groups = new Map<string, Study[]>();
+  for (const study of studies) if (study.modality !== 'other') groups.set(studyKey(study), [...(groups.get(studyKey(study)) ?? []), study]);
+  const conflicted = new Set<Study>();
+  for (const [key, group] of groups) {
+    if (group.length < 2 || key.endsWith('|')) continue;
+    const notDone = group.some(study => study.status !== null && (NOT_DONE.has(study.status) || study.status === 'no_longer_pending'));
+    const done = group.some(study => study.status === null || !(NOT_DONE.has(study.status) || study.status === 'no_longer_pending' || study.status === 'unresolved'));
+    if (notDone && done) group.forEach(study => conflicted.add(study));
+  }
+  return studies.map(study => (conflicted.has(study) ? { ...study, status: 'conflicted' as const, pending: false } : study));
 }
 
 /* ---------- discordant data ---------- */
@@ -322,16 +385,58 @@ function hcConflicts(note: IntegratedNote, demographics: ClinicalHistory['demogr
   return out;
 }
 
+/* ---------- current medication written inside background sentences ---------- */
+const MED_MENTION = /\b(?:en tratamiento (?:habitual )?con|em tratamento com|tratad[oa] con|tratad[oa] com|toma(?:ndo)? habitualmente|on treatment with|treated with)\s+/;
+function medMentionsOf(items: Item[], state: IntegrationState, batches: Map<string, number>): MedMention[] {
+  return items.filter(item => ['pmh', 'baseline', 'unassigned'].includes(item.section) && !item.negated).flatMap(item => {
+    const folded = fold(item.text);
+    const match = MED_MENTION.exec(folded);
+    if (!match || PAST.test(folded.slice(match.index))) return [];
+    // fold() keeps the length of the text, so offsets map back to the written fragment.
+    const start = match.index + match[0].length;
+    const tail = item.text.slice(start).replace(/[.;]\s*$/, '');
+    const end = start + (/[.;](?!\d)/.exec(tail)?.index ?? tail.length);
+    const text = item.text.slice(start, end).trim();
+    const [source] = provenanceOf(item, state, batches);
+    if (!text || !source || !/\d/.test(text) && text.split(/\s+/).length > 4) return [];
+    const offset = item.text === source.quote ? start : Math.max(0, source.quote.indexOf(text));
+    return [{ text, itemKey: item.key, provenance: { ...source, start: source.start + offset, end: source.start + offset + text.length, quote: text } }];
+  });
+}
+
+/* ---------- HC-PLAN-01: reconciliation of critical values ---------- */
+function reconciliationOf(items: Item[], batches: Map<string, number>, receipts: ReconReceipt[]): Reconciliation {
+  return reconcile(items.map(item => ({ id: item.key, text: item.text, docId: item.docId, order: (batches.get(item.docId) ?? 0) * 1e7 + item.start, offset: item.start })), receipts);
+}
+
 export function historyVersion(state: IntegrationState): string {
   return `hc-${hashText(JSON.stringify({ docs: state.docs.map(doc => [doc.id, hashText(doc.text), doc.scope, doc.docDate]), overrides: state.overrides, manual: state.manual }))}`;
 }
 
 /** Build the structured clinical history from all batches entered so far (any order, any number of batches). */
-export function buildClinicalHistory(state: IntegrationState): ClinicalHistory {
+export function buildClinicalHistory(state: IntegrationState, receipts: ReconReceipt[] = []): ClinicalHistory {
   const note = integrate(state, { narrative: true });
   const batches = batchOf(state);
   const visible = note.items.filter(item => item.text.trim());
-  const entries = visible.map(item => entryOf(item, state, batches));
+  const reconciliation = reconciliationOf(visible, batches, receipts);
+  const roles = new Map<string, NonNullable<Entry['reconciliation']>>();
+  for (const field of Object.values(reconciliation)) {
+    if (field.status === 'absent' || field.status === 'single') continue;
+    const mark = (key: string, role: NonNullable<Entry['reconciliation']>['role']) => {
+      const current = roles.get(key);
+      roles.set(key, { role: current?.role ?? role, fields: [...new Set([...(current?.fields ?? []), field.field])] });
+    };
+    for (const observation of field.observations) {
+      const correction = observation.role === 'correction_new' || observation.role === 'correction_mention' || observation.role === 'correction_old';
+      if (correction) mark(observation.sourceId, field.status === 'reconciled' ? 'correction_confirmed' : field.status === 'conflicted' ? 'conflicted' : 'correction_pending');
+      else if (field.superseded.includes(observation)) mark(observation.sourceId, 'superseded');
+      else if (field.status === 'conflicted') mark(observation.sourceId, 'conflicted');
+    }
+  }
+  const entries = visible.map(item => ({ ...entryOf(item, state, batches), ...(roles.has(item.key) ? { reconciliation: roles.get(item.key)! } : {}) }));
+  // A written correction of a vital value («Correção: peso real medido 80 kg (não 78 kg)») is shown with the vital it corrects.
+  const vitalCorrections = new Set(Object.values(reconciliation).filter(field => field.field === 'weight' || field.field === 'bp')
+    .flatMap(field => field.observations.filter(observation => observation.role === 'correction_new' || observation.role === 'correction_old').map(observation => observation.sourceId)));
   const byKey = new Map(entries.map(entry => [entry.key, entry]));
   const chronological = (list: Entry[]) => [...list].sort((a, b) => {
     const ka = a.date ? `${a.date}T${a.time ?? '00:00'}` : ''; const kb = b.date ? `${b.date}T${b.time ?? '00:00'}` : '';
@@ -341,32 +446,52 @@ export function buildClinicalHistory(state: IntegrationState): ClinicalHistory {
     const list = visible.filter(item => own.includes(item.section)).map(item => byKey.get(item.key)!);
     return [id, id === 'hpi' || id === 'evolution' ? chronological(list) : list];
   })) as ClinicalHistory['sections'];
-  const vitals = visible.filter(item => item.section === 'vitals').map(item => byKey.get(item.key)!);
+  const vitals = visible.filter(item => item.section === 'vitals' || (item.section === 'unassigned' && vitalCorrections.has(item.key))).map(item => byKey.get(item.key)!);
   const labs = labsOf(note, state, batches);
   const studies = studiesOf(note, state, batches);
   const demographics = demographicsOf(visible, state, batches);
   // A clause that only states age and sex ("Mujer de 53 años") is fully shown under identification, not as unclassified text.
-  const unclassified = visible.filter(item => item.section === 'unassigned' && !DEMOGRAPHIC_ONLY.test(fold(item.text).trim())).map(item => byKey.get(item.key)!);
+  const unclassified = visible.filter(item => item.section === 'unassigned' && !vitalCorrections.has(item.key) && !DEMOGRAPHIC_ONLY.test(fold(item.text).trim())).map(item => byKey.get(item.key)!);
+  const medMentions = medMentionsOf(visible, state, batches);
+  const hpiFromChief = sections.hpi.length ? [] : sections.chief.filter(entry => CHIEF_COURSE.test(fold(entry.text)));
+  const chiefFromHpi = sections.chief.length ? [] : sections.hpi.filter(entry => HPI_ARRIVAL.test(fold(entry.text).trim()) && !/[¿?]/u.test(entry.text));
   const statusOf = (count: number): SectionStatus => (count ? 'documented' : unclassified.length ? 'not_classified' : 'not_documented');
   const status = {
     identification: statusOf(demographics.age.length + demographics.sex.length),
-    chief: statusOf(sections.chief.length), background: statusOf(sections.background.length), allergies_meds: statusOf(sections.allergies_meds.length),
-    hpi: statusOf(sections.hpi.length), exam: statusOf(sections.exam.length + vitals.length), tests: statusOf(labs.length + studies.length + visible.filter(item => item.section === 'labs' || item.section === 'blood_gas').length),
+    chief: statusOf(sections.chief.length + chiefFromHpi.length), background: statusOf(sections.background.length), allergies_meds: statusOf(sections.allergies_meds.length),
+    hpi: statusOf(sections.hpi.length + hpiFromChief.length), exam: statusOf(sections.exam.length + vitals.length), tests: statusOf(labs.length + studies.length + visible.filter(item => item.section === 'labs' || item.section === 'blood_gas').length),
     evolution: statusOf(sections.evolution.length), assessment: statusOf(sections.assessment.length), plan: statusOf(sections.plan.length),
   } satisfies Record<HcSectionId, SectionStatus>;
   const hash = (value: unknown) => hashText(JSON.stringify(value));
   const sectionHashes = {
     identification: hash(demographics), chief: hash(sections.chief), background: hash(sections.background), allergies_meds: hash(sections.allergies_meds),
-    hpi: hash(sections.hpi), exam: hash([sections.exam, vitals]), tests: hash([labs, studies]), evolution: hash(sections.evolution), assessment: hash(sections.assessment), plan: hash(sections.plan),
+    hpi: hash(sections.hpi), exam: hash([sections.exam, vitals, reconciliation.weight.status, reconciliation.bp.status]), tests: hash([labs, studies]), evolution: hash(sections.evolution), assessment: hash(sections.assessment), plan: hash(sections.plan),
   } satisfies Record<HcSectionId, string>;
   return {
     schema: HC_SCHEMA, release: HC_STATUS, version: historyVersion(state),
     batches: state.docs.map((doc, index) => ({ docId: doc.id, batch: index + 1, name: doc.name, hash: hashText(doc.text), characters: doc.text.length })),
-    demographics, sections, labs, studies, vitals, sectionStatus: status, sectionHashes,
+    demographics, sections, labs, studies, vitals, sectionStatus: status, sectionHashes, hpiFromChief, chiefFromHpi,
     // A laboratory discrepancy settled by an explicit later correction is shown in the value row, not as an open conflict.
-    conflicts: hcConflicts(note, demographics, entries).filter(conflict => !((conflict.code === 'lab_value_conflict' || conflict.code === 'lab_value_undated_conflict')
-      && labs.some(row => row.name === conflict.params.name && row.values.some(value => value.correction)))), unclassified, blocking: note.blocking, note,
+    conflicts: [...hcConflicts(note, demographics, entries).filter(conflict => !((conflict.code === 'lab_value_conflict' || conflict.code === 'lab_value_undated_conflict')
+      && labs.some(row => row.name === conflict.params.name && row.values.some(value => value.correction)))
+      // The weight discrepancy is carried by the reconciliation below (with its review), not twice.
+      && !(conflict.code === 'vital_value_conflict' && conflict.params.parameter === 'weight' && reconciliation.weight.status !== 'conflicted')),
+    // Two weights without a correction are already the material vital conflict above (with its question): not listed twice.
+    ...reconciliationConflicts(reconciliation).filter(conflict => !(conflict.params.field === 'weight' && conflict.params.status === 'conflicted'
+      && hcConflicts(note, demographics, entries).some(other => other.code === 'vital_value_conflict' && other.params.parameter === 'weight')))], unclassified, medMentions, reconciliation, blocking: note.blocking, note,
   };
+}
+
+function reconciliationConflicts(state: Reconciliation): Conflict[] {
+  return Object.values(state).filter(field => field.needsReview).map(field => ({ field, unit: field.observations.find(observation => observation.unit)?.unit ?? null })).map(({ field, unit }) => {
+    const shown = (value: string) => { const written = field.written[value] ?? value; return unit && !/\p{L}/u.test(written) ? `${written} ${unit}` : written; };
+    return {
+    code: 'fact_reconciliation' as const, severity: 'alert' as const, material: true,
+    params: { field: field.field, status: field.status, candidate: field.candidate ? shown(field.candidate) : '',
+      options: field.options.map(shown).join(' / '),
+      superseded: [...new Set(field.superseded.map(observation => observation.value))].filter(value => !field.options.includes(value)).map(shown).join(' / ') },
+    itemKeys: [...new Set(field.observations.map(observation => observation.sourceId))], docIds: [...new Set(field.observations.map(observation => observation.docId))],
+  }; });
 }
 
 /** Sections whose content changed between two versions: only their review is invalidated. */

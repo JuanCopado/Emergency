@@ -27,15 +27,25 @@ const loopbackHost = '127.0.0.1';
 const localPeers = new Set([loopbackHost, `::ffff:${loopbackHost}`, '::1']);
 const localReview = process.env.EMERGENCY_LOCAL_REVIEW === '1';
 const scoreReview = localReview && process.env.EMERGENCY_SCORE_REVIEW === '1';
-const clinicProxy = () => scoreReview ? clinicalApiProxy('http://127.0.0.1:8775') : clinicalApiProxy();
+const notesOnlyReview = localReview && process.env.EMERGENCY_LOCAL_REVIEW_NOTES_ONLY === '1';
 const reviewPort = Number(process.env.EMERGENCY_LOCAL_REVIEW_PORT ?? '5173');
 if (localReview && (!Number.isInteger(reviewPort) || reviewPort < 1024 || reviewPort > 65535)) {
   throw new Error('Invalid local review port');
 }
+const defaultClinicalPort = scoreReview ? 8775 : 8765;
+const clinicalPort = notesOnlyReview
+  ? Number(process.env.EMERGENCY_LOCAL_CLINICAL_PORT ?? defaultClinicalPort)
+  : defaultClinicalPort;
+if (notesOnlyReview && (!Number.isInteger(clinicalPort) || clinicalPort < 1024 ||
+    clinicalPort > 65535 || clinicalPort === reviewPort)) {
+  throw new Error('Invalid local clinical review port');
+}
+const clinicProxy = () => clinicalApiProxy(`http://127.0.0.1:${clinicalPort}`);
 
 export default defineConfig(({ mode }) => ({
   resolve: { alias: { '@r51-entry-override': entryOverride } },
   define: {
+    ...(localReview ? { 'import.meta.env.VITE_CLINICAL_NOTE_API_BASE': JSON.stringify('') } : {}),
     'import.meta.env.VITE_SCORE_REVIEW': JSON.stringify(scoreReview ? '1' : '0'),
     'import.meta.env.VITE_BUILD_REVISION': JSON.stringify(sourceIdentity.revision),
     'import.meta.env.VITE_BUILD_DIRTY': JSON.stringify(String(sourceIdentity.dirty)),
@@ -66,7 +76,7 @@ export default defineConfig(({ mode }) => ({
       '/api/pediatric-outpatient': clinicProxy(),
       '/api/clinical-scores': clinicProxy(),
       '/api/acute-medications': clinicProxy(),
-      ...(localReview ? { '/api/blood-gas': {
+      ...(localReview && !notesOnlyReview ? { '/api/blood-gas': {
         target: scoreReview ? 'http://127.0.0.1:8777' : 'http://127.0.0.1:8767',
         changeOrigin: true,
       },
@@ -105,6 +115,11 @@ export default defineConfig(({ mode }) => ({
             response.end('Local review requires its exact loopback origin.');
             return;
           }
+          if (notesOnlyReview && /^\/api\/(?:blood-gas|t06-lab)(?:\/|\?|$)/.test(request.url ?? '')) {
+            response.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            response.end(JSON.stringify({ error: 'This local review session does not start T05 or T06.' }));
+            return;
+          }
           const pack = /^\/review-guides\/(es|pt|en|fr|it|de|ar|ja|ko|zh|hi|tr|id|ru|manifest)\.json$/.exec(request.url ?? '');
           if(pack && request.method==='GET'){
             const url = new URL('../docs/translation-review/workbench/'+pack[1]+'.json',import.meta.url);
@@ -121,7 +136,9 @@ export default defineConfig(({ mode }) => ({
         tag: 'meta', attrs: { name: 'emergency-local-review', content: 'synthetic-only' }, injectTo: 'head' as const,
       }, {
         tag: 'meta', attrs: { name: 'emergency-local-platform', content: process.platform }, injectTo: 'head' as const,
-      }],
+      }, ...(notesOnlyReview ? [{
+        tag: 'meta', attrs: { name: 'emergency-local-review-notes-only', content: 'enabled' }, injectTo: 'head' as const,
+      }] : [])],
     }] : []),
     VitePWA({
       registerType: individualInstallation ? 'prompt' : 'autoUpdate',
