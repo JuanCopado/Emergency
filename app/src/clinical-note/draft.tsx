@@ -9,6 +9,7 @@ import type { FinalCollectionsUndo, PlanTextTransfer } from './finalDocument';
 import type { IntegrationCollectionSnapshot } from './integration/reports';
 import type { Reassessment } from './reassessment';
 import { emptyState as emptyIntegration, type IntegrationState, type SourceDoc } from './integration/engine';
+import type {PlanFactReceipt} from '../treatment-plans/episodePlanFacts';
 import type { ReconReceipt } from './factReconciliation';
 import type { HcSectionId } from './history/clinicalHistory';
 import type { HcLanguage } from './history/historyDocument';
@@ -34,7 +35,7 @@ export type McdtCard = {
 };
 export type OcrOriginal = { document: string; name: string; page: number; image: Blob };
 export type Draft = {
-  planFactReceipts:ReconReceipt[];
+  planFactReceipts:PlanFactReceipt[];planFactSourceRevision:number;
   adultPlanCondition:string; adultPlanDrafts:Record<string,EpisodePlanSlot>;
   adultPlanRevision:number; adultPlanReview:EpisodePlanReview|null;
   adultPlanDocuments:EpisodePlanDocuments|null;
@@ -73,7 +74,7 @@ export type Draft = {
 let sequence = 0;
 function emptyDraft(): Draft {
   return {
-    planFactReceipts:[],adultPlanCondition:'',adultPlanDrafts:{},adultPlanRevision:0,adultPlanReview:null,adultPlanDocuments:null,
+    planFactReceipts:[],planFactSourceRevision:0,adultPlanCondition:'',adultPlanDrafts:{},adultPlanRevision:0,adultPlanReview:null,adultPlanDocuments:null,
     encounter: globalThis.crypto.randomUUID?.() ?? `enc-${Date.now()}-${++sequence}`,
     tab:'text',language:null,outputLanguage:'ui',age:'',ageUnit:'years',sex:'unknown',origin:'',chief:'',hpi:'',pmh:'',meds:'',allergies:'',exam:'',problems:'',plan:'',
     discharge:{report:'',instructions:'',treatment:'',followUp:'',warningSigns:''},
@@ -116,12 +117,13 @@ export function ClinicalNoteDraftProvider({children}:{children:ReactNode}) {
     let next=typeof action==='function'?action(current):action;
     if(next.encounter!==current.encounter)return next;
     // Every actual edit invalidates, including A -> B -> A. Reviews never revive by matching text.
-    const relevant: (keyof Draft)[]=['age','ageUnit','sex','therapyWeight','allergies','meds','chief','hpi','pmh','exam','problems','plan','therapeuticPlan','workspaceText','workspaceFinal','vitalDraft','vitalSets','reports','mcdt','hcLibre','planFactReceipts'];
+    const relevant: (keyof Draft)[]=['age','ageUnit','sex','therapyWeight','allergies','meds','chief','hpi','pmh','exam','problems','plan','therapeuticPlan','workspaceText','workspaceFinal','vitalDraft','vitalSets','reports','mcdt','hcLibre'];
     const sourceChanged=next.integration!==current.integration&&treatmentSources(next.integration)!==treatmentSources(current.integration);
     const reportChanged=next.discharge.report!==current.discharge.report;
-    if(!sourceChanged&&!reportChanged&&!relevant.some(key=>next[key]!==current[key]))return synchronizeEpisodePlanDocuments(current,next);
+    const sourceEdited=sourceChanged||reportChanged||relevant.some(key=>next[key]!==current[key]);
+    if(!sourceEdited&&next.planFactReceipts===current.planFactReceipts)return synchronizeEpisodePlanDocuments(current,next);
     const slots=Object.fromEntries(Object.entries(next.adultPlanDrafts).map(([id,slot])=>[id,{...slot,review:null,version:slot.version+1,context:Object.fromEntries(Object.entries(slot.context).map(([key,value])=>[key,['weight','age','sbp','dbp','spo2','glucose','glucoseUnit','crcl','egfr','onsetMinutes','nihss','allergy','recentAnticoagulant','priorIVTHours','priorDose','resuscitationWeight','nitrateHemodynamics'].includes(key)?'':typeof value==='boolean'?false:value]))}]));
-    next={...next,planFactReceipts:next.planFactReceipts===current.planFactReceipts?[]:next.planFactReceipts,adultPlanRevision:current.adultPlanRevision+1,adultPlanDrafts:slots,adultPlanReview:next.adultPlanReview?{...next.adultPlanReview,stale:true}:null};
+    next={...next,planFactReceipts:sourceEdited?[]:next.planFactReceipts,planFactSourceRevision:current.planFactSourceRevision+(sourceEdited?1:0),adultPlanRevision:current.adultPlanRevision+1,adultPlanDrafts:slots,adultPlanReview:next.adultPlanReview?{...next.adultPlanReview,stale:true}:null};
     return synchronizeEpisodePlanDocuments(current,next);
   }),[]);
   const dirty = hasContent(draft);

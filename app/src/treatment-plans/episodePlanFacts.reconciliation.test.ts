@@ -3,7 +3,7 @@ import {describe, expect, it} from 'vitest';
 import {episodeActionBlocks, episodePlanFacts} from './episodePlanFacts';
 import {emptyState, makeDoc, upsertDoc} from '../clinical-note/integration/engine';
 
-const blank={workspaceText:'',integration:emptyState(),age:'',ageUnit:'years' as const,therapyWeight:'',allergies:'',meds:''};
+const blank={episodeId:'synthetic-A',sourceRevision:3,workspaceText:'',integration:emptyState(),age:'',ageUnit:'years' as const,therapyWeight:'',allergies:'',meds:''};
 const CORRECTION='Correção: peso real medido 80 kg (não 78 kg).';
 const twoDocs=(second=CORRECTION)=>{
   let state=upsertDoc(emptyState(),makeDoc({id:'n1',name:'Nota 1',kind:'paste',text:'Mulher 64 anos. Peso 78 kg.'}));
@@ -31,16 +31,16 @@ describe('HC-PLAN-01 · the corrected weight never feeds a calculation before re
 
   it('after a receipt bound to the fingerprint only 80 kg is used; a receipt for 78 kg is rejected', () => {
     const pending=episodePlanFacts(twoDocs()).reconciliation.weight!;
-    const confirmed=episodePlanFacts({...twoDocs(),reconciliationReceipts:[{field:'weight',value:'80',fingerprint:pending.fingerprint}]});
+    const confirmed=episodePlanFacts({...twoDocs(),reconciliationReceipts:[{field:'weight',value:'80',episodeId:'synthetic-A',sourceRevision:3,fingerprint:pending.fingerprint}]});
     expect(confirmed.values.weight).toBe('80');
     expect(confirmed.conflicts).not.toContain('weight');
-    const wrong=episodePlanFacts({...twoDocs(),reconciliationReceipts:[{field:'weight',value:'78',fingerprint:pending.fingerprint}]});
+    const wrong=episodePlanFacts({...twoDocs(),reconciliationReceipts:[{field:'weight',value:'78',episodeId:'synthetic-A',sourceRevision:3,fingerprint:pending.fingerprint}]});
     expect(wrong.values.weight).toBeUndefined();
   });
 
   it('a later change invalidates the confirmation', () => {
     const pending=episodePlanFacts(twoDocs()).reconciliation.weight!;
-    const receipts=[{field:'weight' as const,value:'80',fingerprint:pending.fingerprint}];
+    const receipts=[{field:'weight' as const,value:'80',episodeId:'synthetic-A',sourceRevision:3,fingerprint:pending.fingerprint}];
     let state=twoDocs().integration;
     state=upsertDoc(state,makeDoc({id:'n3',name:'Nota 3',kind:'paste',text:'Peso 82 kg.'}));
     const changed=episodePlanFacts({...blank,integration:state,reconciliationReceipts:receipts});

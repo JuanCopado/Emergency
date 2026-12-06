@@ -22,7 +22,7 @@ export default function EpisodeFactsPanel({episode}:{episode:EpisodePlanFacts}){
       {state.needsReview&&<p>Dato pendiente de conciliación.</p>}
       {state.needsReview && !episode.blocking && state.options.map(value=><button key={value} className="btn-ghost" type="button"
         onClick={()=>setDraft(prev=>prev.encounter!==draft.encounter||prev.adultPlanRevision!==draft.adultPlanRevision?prev:
-          {...prev,planFactReceipts:[...prev.planFactReceipts.filter(r=>r.field!==state.field),{field:state.field,value,fingerprint:state.fingerprint}]})}>
+          {...prev,planFactReceipts:[...prev.planFactReceipts.filter(r=>r.field!==state.field),{field:state.field,value,fingerprint:state.fingerprint,episodeId:prev.encounter,sourceRevision:prev.planFactSourceRevision}]})}>
         Confirmar {state.written[value]??value}</button>)}
       {state.status==='reconciled'&&<p>Vigente confirmado · {state.written[state.value!]??state.value}</p>}
     </div>)}

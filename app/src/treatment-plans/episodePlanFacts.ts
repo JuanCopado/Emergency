@@ -27,7 +27,9 @@ const names:Record<Field,string>={
 };
 export {names as episodeFactNames};
 
+export type PlanFactReceipt = ReconReceipt & {episodeId:string;sourceRevision:number};
 type ContextSource = {
+  episodeId?:string;sourceRevision?:number;
   workspaceText:string;
   integration:IntegrationState;
   age:string;
@@ -37,7 +39,7 @@ type ContextSource = {
   meds:string;
   vitalSets?:ClinicalNotePayload['exam']['vitals'];
   /** Clinician confirmations of a corrected value; invalid as soon as the underlying facts change. */
-  reconciliationReceipts?:ReconReceipt[];
+  reconciliationReceipts?:PlanFactReceipt[];
 };
 
 // Plan fields that depend on each reconciled critical field.
@@ -157,7 +159,9 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   }
   const reconciliation:EpisodePlanFacts['reconciliation']={};
   const needsReview:ReconField[]=[];
-  for(const state of Object.values(reconcile(reconSources,source.reconciliationReceipts??[]))){
+  const receipts=(source.reconciliationReceipts??[]).filter(r=>Boolean(source.episodeId)&&Number.isSafeInteger(source.sourceRevision)&&
+    r.episodeId===source.episodeId&&r.sourceRevision===source.sourceRevision);
+  for(const state of Object.values(reconcile(reconSources,receipts))){
     if(state.status==='absent'||state.status==='single')continue;
     reconciliation[state.field]=state;
     const targets=RECON_TO_FIELDS[state.field]??[];
