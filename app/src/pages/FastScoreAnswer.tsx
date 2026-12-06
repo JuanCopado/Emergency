@@ -5,7 +5,7 @@ import ClinicalValue from '../components/ClinicalValue';
 import { NihssAssessmentField, NihssAssessmentIntro } from './NihssAssessment';
 import { nihssHelpFor } from './nihss-assessment';
 import { news2SpO2ScaleLabel, visibleScoreOptions } from './score-choice-presentation';
-import { scoreLabel } from './scoreReviewRules';
+import { scoreLabel } from './scoreLanguage';
 import { calculateScore, fetchScoreCatalog, scoreInputs, type AnswerSource, type ScoreCalculation, type ScoreCatalog } from '../lib/clinicalScoresApi';
 import { extractAnswer } from '../lib/fastAnswers';
 import { forgetCalculation, recallCalculations, rememberCalculation } from '../lib/caseMemory';

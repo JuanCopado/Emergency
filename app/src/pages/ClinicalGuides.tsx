@@ -1,11 +1,21 @@
+import { AuditGuide } from '../clinical-guides/AuditGuide';
+import {infectionTerms} from '../clinical-guides/Empiric';
+import {guideReview,imageGuideTitle} from '../clinical-guides/guideReview';
 import frenchTitles from '../clinical-guides/titles.fr.json';
 import frenchControls from '../clinical-guides/guideControls.fr.json';
 import decisionPaths from '../clinical-guides/decisionPaths.json';
-import { hasFlow, urgent } from '../clinical-guides/flowAvailability';
-import { guideName } from '../clinical-guides/guideLocale';
+import { hasFlow, urgent } from '../clinical-guides/flowRegistry';
 import { useTranslation } from 'react-i18next';
 import { GuideReader } from '../clinical-guides/GuideReader';
 import titles from '../clinical-guides/titles.json';
+function nameOf(g: CanonicalGuide, lang:string) {
+  const imageTitle=imageGuideTitle(g.id,lang);
+  if(imageTitle)return imageTitle;
+  const reviewCopy=guideReview(g.id,lang);
+  if(reviewCopy) return reviewCopy.title;
+  if(lang==='fr') return frenchTitles[g.id as keyof typeof frenchTitles];
+  return titles[g.id as keyof typeof titles]?.[['es','pt'].indexOf(lang)] ?? g.title;
+}
 import { EvidenceStatusPill as StatusPill } from '../components/EvidenceStatusPill';
 import { CatalogEmptyState } from '../components/CatalogEmptyState';
 import { useClinicalUi } from '../i18n/useClinicalUi';
@@ -14,7 +24,7 @@ import CountryReferences from '../components/CountryReferences';
 import { useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { clinicalGuides, getClinicalGuide } from '../clinical-guides/guides';
-import { canonicalGuides, getCanonicalGuide } from '../clinical-guides/canonical';
+import { canonicalGuides, getCanonicalGuide, type CanonicalGuide } from '../clinical-guides/canonical';
 import { Icon } from '../components/Icon';
 import { ResuscitationCircuits, ResuscitationShortcut } from '../components/ResuscitationCircuits';
 import { ChestPainCircuits } from '../components/ChestPainCircuits';
@@ -54,7 +64,7 @@ export default function ClinicalGuides() {
     const q = query.trim().toLowerCase();
     return canonicalGuides.filter((guide) => {
       const matchesFormat = formatFilter === 'all' || guide.format === formatFilter;
-      const matchesQuery = !q || [guide.id, guideName(guide, lang), guide.title, guide.bundle, guide.body].some((value) => value.toLowerCase().includes(q));
+      const matchesQuery = !q || [guide.id, guide.id==='empiric-antibiotics'?infectionTerms:'', nameOf(guide,lang), guide.title, guide.bundle, guide.body].some((value) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q.normalize('NFD').replace(/[\u0300-\u036f]/g,'')));
       return matchesFormat && matchesQuery;
     });
   }, [query, formatFilter, lang]);
@@ -135,7 +145,7 @@ export default function ClinicalGuides() {
               <Link key={guide.id} to={`/guides/${guide.id}`} className="card p-4 transition hover:border-primary/60">
                 <div className="flex items-start justify-between gap-3">
                   <span className="min-w-0">
-                    <span className="block break-words font-bold">{guideName(guide, lang)}</span>
+                    <span className="block break-words font-bold">{nameOf(guide,lang)}</span>
                     {!es&&!pt&&!fr&&<span className="sr-only">{guide.id}</span>}
                     <span className="mt-2 inline-flex rounded-full bg-surface-2 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-muted">
                       {guide.format === 'algorithm' ? tr('Algoritmo','Algoritmo','Algorithm') : guide.format === 'procedure' ? tr('Procedimiento','Procedimento','Procedure') : tr('Guía','Guia','Guide')}
@@ -162,8 +172,14 @@ export default function ClinicalGuides() {
   }
 
   const path=import.meta.env.DEV && (lang==='pt'||lang==='es') && canonicalGuide ? decisionPaths[canonicalGuide.id as keyof typeof decisionPaths] : undefined;
+  const auditLabels:Record<string,string>={"es": "Auditoría lingüística", "pt": "Auditoria linguística", "en": "Language review", "fr": "Révision linguistique", "it": "Revisione linguistica", "de": "Sprachprüfung", "ru": "Проверка перевода", "zh": "翻译审核", "ja": "翻訳の確認", "ko": "번역 검토", "ar": "مراجعة الترجمة", "hi": "अनुवाद समीक्षा", "tr": "Çeviri incelemesi", "id": "Tinjauan terjemahan"};
+  const reviewCopy=guideReview(canonicalGuide?.id,lang);
+  const auditEnabled=import.meta.env.DEV && !!document.querySelector('meta[name="emergency-local-review"][content="synthetic-only"]');
+  if(auditEnabled && canonicalGuide && new URLSearchParams(window.location.search).get('audit')==='1'){
+    return <AuditGuide key={lang} lang={lang} id={canonicalGuide.id}/>;
+  }
   const diagram = canonicalGuide && (fr||canonicalGuide.id==='sedoanalgesia'||hasFlow(canonicalGuide.id,lang)||urgent(canonicalGuide.id)||!!path);
-  const title = fr && quickGuide ? shortcuts[quickGuide.id]?.[0] : pt && quickGuide ? ({'vf-pvt':'FV / TV sem pulso','asystole-pea':'Assistolia / AESP','coma':'Coma e alteração da consciência'}[quickGuide.id] ?? quickGuide.title) : quickGuide?.title ?? (canonicalGuide ? guideName(canonicalGuide, lang) : id);
+  const title = fr && quickGuide ? shortcuts[quickGuide.id]?.[0] : pt && quickGuide ? ({'vf-pvt':'FV / TV sem pulso','asystole-pea':'Assistolia / AESP','coma':'Coma e alteração da consciência'}[quickGuide.id] ?? quickGuide.title) : quickGuide?.title ?? (canonicalGuide ? nameOf(canonicalGuide,lang) : id);
   const subtitle = fr ? 'Repères cliniques · simulation' : diagram ? tr('Consulta rápida · algoritmo visual','Consulta rápida · algoritmo visual','Quick guide') : quickGuide?.subtitle ?? tr('Guía clínica exportable','Guia clínico para exportação','Printable clinical guide');
   const status = (quickGuide?.status ?? canonicalGuide?.status ?? 'yellow') as GuideStatus;
   const sourceModule = quickGuide?.sourceModule ?? canonicalGuide?.id ?? id;
@@ -175,16 +191,20 @@ export default function ClinicalGuides() {
   return (
     <div className="guide-page space-y-4">
       <div className="no-print flex flex-wrap items-center justify-between gap-3">
-        <Link to="/guides" className="btn-ghost">{tr('← Guías','← Guias','← Guides')}</Link>
+        <Link to="/guides" className="btn-ghost">{reviewCopy?.back??tr('← Guías','← Guias','← Guides')}</Link>
         <div className="flex flex-wrap gap-2">
+        {auditEnabled && canonicalGuide && auditLabels[lang] &&
+          <Link className="btn-ghost" data-testid="audit-inline" to={`/guides/${canonicalGuide.id}?reviewLang=${lang}&audit=1`}>{auditLabels[lang]} · PDF</Link>}
         {canonicalGuide?.id === 'arrhythmias-cardiac-arrest' && <ResuscitationShortcut />}
-          <button type="button" className="btn-ghost" onClick={openFullscreen}>{tr('Pantalla completa','Ecrã inteiro','Full screen')}</button>
-          <button type="button" className="btn-primary" onClick={printGuide}>{tr('Imprimir / guardar PDF','Imprimir / guardar PDF','Print / save PDF')}</button>
+          {import.meta.env.DEV && canonicalGuide && auditLabels[lang] && window.location.hostname==='127.0.0.1' &&
+            <a className="btn-ghost" target="_blank" rel="noopener noreferrer" href={`http://127.0.0.1:5192/?view=single#${lang}/${canonicalGuide.id}`}>{auditLabels[lang]} ↗</a>}
+          <button type="button" className="btn-ghost" onClick={openFullscreen}>{reviewCopy?.fullscreen??tr('Pantalla completa','Ecrã inteiro','Full screen')}</button>
+          <button type="button" className="btn-primary" onClick={printGuide}>{reviewCopy?.print??tr('Imprimir / guardar PDF','Imprimir / guardar PDF','Print / save PDF')}</button>
         </div>
       </div>
 
       <div ref={sheetRef} className={`clinical-guide-sheet guide-format-${format} rounded-2xl border border-border bg-white p-5 text-slate-950 shadow-card sm:p-7`}>
-        <header className="border-b-4 border-sky-700 pb-4">
+        {reviewCopy?<header className="border-b-4 border-sky-700 pb-4"><h1 className="text-3xl font-black">{reviewCopy.title}</h1><p>{reviewCopy.warning}</p></header>:<header className="border-b-4 border-sky-700 pb-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-700">{tr('Emergency · guía clínica','Emergency · guia clínico','Emergency · clinical guide')}</p>
@@ -198,8 +218,12 @@ export default function ClinicalGuides() {
             <p><strong>{tr('Revisión:','Revisão:','Review:')}</strong> {reviewedAt}</p>
             <p><strong>{tr('Formato:','Formato:','Format:')}</strong> {formatLabel}</p>
           </div>
-        </header>
+        </header>}
 
+        {import.meta.env.DEV&&canonicalGuide&&['es','pt'].includes(lang)&&id!=='asystole-pea'&&<nav className="no-print flex flex-wrap gap-2 py-2" data-testid="guide-actions">
+          <Link className="btn-ghost" to={'/acute-medications?guide='+canonicalGuide.id}>{lang==='pt'?'Abrir em farmacologia aguda':'Abrir en farmacología aguda'}</Link>
+          {['sepsis-shock','soft-tissue-infections','cns-infection','acute-abdomen','emergency-infectious-diseases'].includes(canonicalGuide.id)&&<Link className="btn-ghost" to="/guides/empiric-antibiotics">{lang==='pt'?'Antibióticos por foco':'Antibióticos por foco'}</Link>}
+        </nav>}
         {quickGuide && !diagram ? (
           <>
             <section className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -228,7 +252,7 @@ export default function ClinicalGuides() {
         ) : null}
 
 
-        {canonicalGuide ? <GuideReader guide={canonicalGuide} lang={lang} /> : null}
+        {canonicalGuide ? <GuideReader hideEnergy={id==='asystole-pea'} guide={canonicalGuide} lang={lang} /> : null}
         <CountryReferences key={id} moduleId={id} />
         {canonicalGuide?.id === 'arrhythmias-cardiac-arrest' ? <ResuscitationCircuits base="/guides" /> : null}
         {canonicalGuide && <ChestPainCircuits moduleId={canonicalGuide.id} base="/guides" />}
@@ -236,7 +260,7 @@ export default function ClinicalGuides() {
 
         <footer className="mt-5 border-t border-slate-300 pt-3 text-[10px] leading-relaxed text-slate-600">
           {quickGuide && !diagram ? <p><strong>{tr('Referencias:','Referências:','References:')}</strong> {quickGuide.references.join(' · ')}</p> : null}
-          <p><span hidden>{sourcePath}</span>{tr('El PDF no sustituye la revisión médica local.','O PDF não substitui a revisão médica local.','The PDF requires local medical review.')}</p>
+          <p><span hidden>{sourcePath}</span>{reviewCopy?.warning??tr('El PDF no sustituye la revisión médica local.','O PDF não substitui a revisão médica local.','The PDF requires local medical review.')}</p>
         </footer>
       </div>
     </div>

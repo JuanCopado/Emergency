@@ -1,6 +1,6 @@
 import {SodiumActions} from './SodiumActions';
 import {Link} from 'react-router-dom';
-import { urgentFlowIds } from './flowAvailability';
+import { urgentFlowIds } from './flowRegistry';
 
 export function UrgentFlow({id,lang}:{id:string;lang:string}){
  const t=(es:string,pt:string)=>lang==='pt'?pt:es;

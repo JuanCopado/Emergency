@@ -4,7 +4,6 @@ const label = {
   es: ['Revisión documental · adultos · sin validar','Indicación y vía','Dosis de referencia','Preparación y administración','Precauciones','Consultar el original antes de usar. No cubre todas las contraindicaciones, interacciones ni ajustes.'],
   pt: ['Revisão documental · adultos · por validar','Indicação e via','Dose de referência','Preparação e administração','Precauções','Consulte o original antes de utilizar. Não abrange todas as contraindicações, interações ou ajustes.'],
 };
-
 export function ProductReview({reg,product,lang}:{reg:string;product:string;lang:string}) {
   if (lang!=='es' && lang!=='pt') return null;
   const info=summary(reg,product,lang);

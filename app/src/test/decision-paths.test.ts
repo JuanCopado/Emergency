@@ -1,7 +1,7 @@
 import {expect,it} from 'vitest';
 import {canonicalGuides} from '../clinical-guides/canonical';
 import paths from '../clinical-guides/decisionPaths.json';
-import { hasFlow, urgent } from '../clinical-guides/flowAvailability';
+import { hasFlow, urgent } from '../clinical-guides/flowRegistry';
 import titles from '../clinical-guides/titles.json';
 import registry from '../../../clinical/references/evidence-registry.json';
 const remaining=canonicalGuides.filter(g=>!hasFlow(g.id,'es')&&!urgent(g.id)&&g.id!=='sedoanalgesia');
