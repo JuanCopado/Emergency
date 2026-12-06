@@ -1,0 +1,1162 @@
+{
+  "languages": [
+    "es",
+    "en",
+    "pt",
+    "zh",
+    "fr",
+    "de",
+    "it",
+    "ru",
+    "ja",
+    "ko",
+    "hi",
+    "tr",
+    "id",
+    "ar"
+  ],
+  "guides": [
+    {
+      "id": "clinical-image-interpretation",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "musculoskeletal-xray",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "chest-xray",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pocus-image",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "ecg-image",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "blood-gas-image",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "skin-wound-image",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "ct-mri-screenshot",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "ophthalmology-image",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "other-clinical-image",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [
+        "es",
+        "pt",
+        "fr",
+        "de",
+        "it",
+        "zh",
+        "ja",
+        "ko",
+        "ru",
+        "tr",
+        "id",
+        "hi",
+        "ar"
+      ],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "acute-ischemic-stroke",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [
+        "es",
+        "pt",
+        "fr",
+        "de",
+        "it",
+        "zh",
+        "ja",
+        "ko",
+        "ru",
+        "tr",
+        "id",
+        "hi",
+        "ar"
+      ],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "spontaneous-intracerebral-hemorrhage",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "acute-coronary-syndrome",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pulmonary-embolism",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "sepsis-shock",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "airway-rsi",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-airway-rsi",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "arrhythmias-cardiac-arrest",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "adult-arrhythmias",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "adult-cardiac-arrest",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "undifferentiated-shock",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "electrolytes",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "sodium-emergencies",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "potassium-emergencies",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "calcium-magnesium-emergencies",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "sedoanalgesia",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "icu-sedation-analgesia-infusions",
+      "sourceChanged": false,
+      "draftFlags": {
+        "pt": {
+          "numbers": {
+            "source_only": {
+              "21.000": 1
+            },
+            "draft_only": {
+              "21": 1,
+              "000": 1
+            }
+          },
+          "notationCandidate": "thousands grouping, verify in context"
+        },
+        "fr": {
+          "numbers": {
+            "source_only": {
+              "1.000": 2,
+              "21.000": 1,
+              "4.200": 1
+            },
+            "draft_only": {
+              "1": 2,
+              "000": 3,
+              "4": 1,
+              "21": 1,
+              "200": 1
+            }
+          },
+          "notationCandidate": "thousands grouping, verify in context"
+        }
+      },
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "empiric-antibiotics",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "anaphylaxis",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "toxicology",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-emergencies",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-procedural-sedation",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-acute-respiratory-support",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-cns-infection",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-dka",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-sepsis",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-hematology-oncology-emergencies",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-drowning-hypothermia",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-foreign-body-emergencies",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-hypertensive-emergency",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-major-trauma",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-head-injury",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-abdominal-surgical-emergencies",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-adrenal-crisis",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-burns",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-toxicology",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-acute-asthma",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-emergency-medications",
+      "sourceChanged": false,
+      "draftFlags": {
+        "fr": {
+          "numbers": {
+            "source_only": {
+              "1.600": 1
+            },
+            "draft_only": {
+              "1": 1,
+              "600": 1
+            }
+          },
+          "notationCandidate": "thousands grouping, verify in context"
+        }
+      },
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-outpatient-medications",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-iv-fluid-therapy",
+      "sourceChanged": false,
+      "draftFlags": {
+        "fr": {
+          "numbers": {
+            "source_only": {
+              "1.600": 1,
+              "1.000": 1
+            },
+            "draft_only": {
+              "1": 2,
+              "600": 1,
+              "000": 1
+            }
+          },
+          "notationCandidate": "thousands grouping, verify in context"
+        }
+      },
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-electrolyte-emergencies",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-blood-transfusion-major-hemorrhage",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "febrile-infant-0-90-days",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "bronchiolitis",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "croup",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-dehydration-shock",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-shock",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-arrhythmias",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-cardiac-arrest",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pediatric-status-epilepticus",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "trauma-major-hemorrhage",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "major-burns",
+      "sourceChanged": false,
+      "draftFlags": {
+        "fr": {
+          "numbers": {
+            "source_only": {
+              "4.800": 1
+            },
+            "draft_only": {
+              "4": 1,
+              "800": 1
+            }
+          },
+          "notationCandidate": "thousands grouping, verify in context"
+        }
+      },
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "smoke-inhalation-toxic-injury",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "obstetric-emergencies",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "hypertensive-emergencies",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "iv-antihypertensive-selection",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "acute-respiratory-failure",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "acute-severe-asthma",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "copd-exacerbation",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "life-threatening-hemoptysis",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "oxygen-therapy-emergency",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "high-flow-nasal-oxygen",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "noninvasive-ventilation",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "tension-pneumothorax",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "observation-discharge",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "status-epilepticus",
+      "sourceChanged": false,
+      "draftFlags": {
+        "fr": {
+          "numbers": {
+            "source_only": {
+              "4.500": 1,
+              "1.500": 1
+            },
+            "draft_only": {
+              "4": 1,
+              "500": 2,
+              "1": 1
+            }
+          },
+          "notationCandidate": "thousands grouping, verify in context"
+        }
+      },
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "altered-consciousness",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "headache-sah",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "cns-infection",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "traumatic-intracranial-mass-effect",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "acute-spinal-cord-compression",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "cauda-equina-conus-emergency",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "upper-gi-bleeding",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "lower-gi-bleeding",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "acute-mesenteric-ischemia",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "acute-abdomen",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "abdominal-aortic-aneurysm",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "urologic-emergencies",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "endocrine-metabolic",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "adrenal-crisis",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "thyroid-storm",
+      "sourceChanged": false,
+      "draftFlags": {
+        "fr": {
+          "numbers": {
+            "source_only": {
+              "1.000": 1
+            },
+            "draft_only": {
+              "1": 1,
+              "000": 1
+            }
+          },
+          "notationCandidate": "thousands grouping, verify in context"
+        }
+      },
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "myxedema-coma",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "diabetic-ketoacidosis-hhs",
+      "sourceChanged": false,
+      "draftFlags": {
+        "es": {
+          "bounds": {
+            "source_only": {},
+            "draft_only": {
+              ">=": 3,
+              ">": 2,
+              "<": 2
+            }
+          },
+          "notationCandidate": "verbal inequalities in source, mathematical symbols in Spanish"
+        }
+      },
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "acid-base-emergencies",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "aki-nephrology",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "rhabdomyolysis",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "acute-liver-failure",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pancreatitis",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "hematology-oncology",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "anticoagulation-reversal",
+      "sourceChanged": false,
+      "draftFlags": {
+        "fr": {
+          "numbers": {
+            "source_only": {
+              "2.000": 1
+            },
+            "draft_only": {
+              "2": 1,
+              "000": 1
+            }
+          },
+          "notationCandidate": "thousands grouping, verify in context"
+        }
+      },
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "medication-selection-safety",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "ophthalmology-emergencies",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "ent-emergencies",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "dermatology-severe",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "soft-tissue-infections",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "orthopedic-emergencies",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "acute-musculoskeletal-pain",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "emergency-procedures",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "geriatric-emergencies",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "delirium",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "syncope-falls-frailty",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "psychiatric-emergencies",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "suicide-risk",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "alcohol-withdrawal",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "environmental-emergencies",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "emergency-infectious-diseases",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "non-coronary-chest-pain",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "acute-heart-failure",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "cardiogenic-shock",
+      "sourceChanged": false,
+      "draftFlags": {
+        "fr": {
+          "numbers": {
+            "source_only": {
+              "2.500": 1,
+              "1.250": 1
+            },
+            "draft_only": {
+              "250": 1,
+              "2": 1,
+              "500": 1,
+              "1": 1
+            }
+          },
+          "notationCandidate": "thousands grouping, verify in context"
+        }
+      },
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "vasoactive-inotrope-infusions",
+      "sourceChanged": false,
+      "draftFlags": {
+        "pt": {
+          "numbers": {
+            "source_only": {
+              "21.000": 1
+            },
+            "draft_only": {
+              "21": 1,
+              "000": 1
+            }
+          },
+          "notationCandidate": "thousands grouping, verify in context"
+        },
+        "fr": {
+          "numbers": {
+            "source_only": {
+              "1.600": 2,
+              "21.000": 2,
+              "2.500": 2,
+              "1.250": 2,
+              "10.500": 2,
+              "3.500": 1,
+              "1.200": 2,
+              "10.000": 2,
+              "5.000": 1,
+              "84.000": 2
+            },
+            "draft_only": {
+              "5": 1,
+              "10": 4,
+              "2": 2,
+              "200": 2,
+              "1": 6,
+              "500": 5,
+              "250": 2,
+              "600": 2,
+              "21": 2,
+              "000": 7,
+              "3": 1,
+              "84": 2
+            }
+          },
+          "notationCandidate": "thousands grouping, verify in context"
+        }
+      },
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "acute-aortic-syndrome",
+      "sourceChanged": false,
+      "draftFlags": {
+        "fr": {
+          "numbers": {
+            "source_only": {
+              "20.000": 1
+            },
+            "draft_only": {
+              "20": 1,
+              "000": 1
+            }
+          },
+          "notationCandidate": "thousands grouping, verify in context"
+        }
+      },
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "cardiac-tamponade-pericardial-emergency",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "critical-valvular-disease",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "infective-endocarditis",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "dvt",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "device-complications",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "ecg-pocus-integration",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "pocus",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "clinical-scores-calculators",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "clinical-note-diagnostic-support",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    },
+    {
+      "id": "final-human-review-gate",
+      "sourceChanged": false,
+      "draftFlags": {},
+      "reviewTranslations": [],
+      "clinicalSignoffForNewTranslations": false
+    }
+  ]
+}

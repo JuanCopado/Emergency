@@ -1,3 +1,5 @@
+import SingleDose from './SingleDose';
+import { singleDoseDrugs } from './singleDoseDrugs';
 import QuickPlan from './QuickPlan';
 import {acuteText} from '../i18n/acuteText';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
@@ -90,13 +92,15 @@ export default function Fast() {
     setVoiceConfirmed(false);
   };
   const acuteMatches = useMemo(() => (acuteCatalog ? matchAcuteRegimens(submitted, acuteCatalog.regimens,i18n.resolvedLanguage??'en') : []), [acuteCatalog, submitted,i18n.resolvedLanguage]);
+  const language=i18n.resolvedLanguage??'en';
+  const drugLabel=resolution.drug?i18n.t('drugNames.'+resolution.drug.id,{defaultValue:resolution.drug.name}):'';
   const inlineItems = useMemo(() => {
     const items: { key: string; kind: 'kindScore' | 'kindPediatric' | 'kindCalculator'; name: string }[] = [];
-    if (resolution.drug) items.push({ key: `calc:${resolution.drug.id}`, kind: 'kindCalculator', name: resolution.drug.name });
+    if (resolution.drug) items.push({ key: `calc:${resolution.drug.id}`, kind: 'kindCalculator', name: drugLabel });
     for (const score of matchScores(submitted)) items.push({ key: `score:${score.id}`, kind: 'kindScore', name: score.name });
     for (const drug of matchPediatricDrugs(submitted)) items.push({ key: `ped:${drug.id}`, kind: 'kindPediatric', name: drug.name });
     return items;
-  }, [resolution.drug, submitted]);
+  }, [resolution.drug, submitted,drugLabel]);
   const families = useMemo(() => matchFastFamilies(submitted), [submitted]);
   const answers = useMemo(() => detectAnswers(submitted), [submitted]);
   const askEngine = async () => {
@@ -123,14 +127,20 @@ export default function Fast() {
       acute: { ...(weight ? { weight_kg: weight } : {}), ...(years !== null ? { age_years: String(years) } : {}), ...(months !== null ? { age_months: String(months) } : {}) },
     };
   }, [resolution]);
+  const showSingle=import.meta.env.DEV && draft.trim()===submitted && !fromVoice &&
+    resolution.drug && singleDoseDrugs.includes(resolution.drug.id) &&
+    !resolution.ambiguities.length && !resolution.negated.length &&
+    (resolution.ageYears===null||resolution.ageYears>=18) &&
+    (resolution.ageMonths===null||resolution.ageMonths>=216) &&
+    !/niñ|pedi[aá]|beb[eé]|lactante|crianç|enfant|infant|child|neonat|adolesc/i.test(submitted);
   const detected: [string, string][] = [];
-  if (resolution.drug) detected.push([c.drug, resolution.drug.name]);
+  if (resolution.drug) detected.push([c.drug, drugLabel]);
   if (resolution.weightKg !== null) detected.push([c.weight, `${resolution.weightKg} kg`]);
   if (resolution.ageYears !== null) detected.push([c.age, String(resolution.ageYears)]);
   return (
     <div className="space-y-5" data-testid="fast-page">
       <h1 className="text-2xl font-bold">{c.title}</h1>
-      <p className="text-sm text-muted">{c.lead}</p>
+      <p className="text-sm text-muted">{import.meta.env.DEV && language==='es'?'Escribe el fármaco o la consulta. Para los fármacos disponibles puedes comprobar una dosis única IV prescrita o abrir la calculadora de perfusiones.':import.meta.env.DEV && language==='pt'?'Escreve o medicamento ou a questão. Quando disponível, verifica uma dose única IV prescrita ou abre a calculadora de perfusões.':c.lead}</p>
       <form onSubmit={onSubmit} className="flex max-w-2xl gap-2" role="search" aria-label={c.title}>
         <label className="flex-1">
           <span className="sr-only">{c.label}</span>
@@ -157,6 +167,7 @@ export default function Fast() {
       {!resolution.empty && (
         <div className="space-y-4" data-testid="fast-result" aria-live="polite">
           {submitted.length > FAST_MAX_LENGTH && <p className="text-sm">{fill(c.tooLong, { max: FAST_MAX_LENGTH })}</p>}
+          {showSingle && resolution.drug && <SingleDose key={'single:'+submitted} id={resolution.drug.id} name={drugLabel} lang={language} initialWeight={prefill.acute.weight_kg??''}/>}
           {import.meta.env.DEV && draft.trim()===submitted && !fromVoice && <QuickPlan key={submitted} text={submitted} lang={i18n.resolvedLanguage??'es'}/>}
           <section aria-labelledby="fast-detected" className="rounded-2xl border border-border bg-surface-2 p-4">
             <h2 id="fast-detected" className="text-sm font-bold uppercase text-muted">{c.detected}</h2>
@@ -211,7 +222,7 @@ export default function Fast() {
               {Object.keys(prefill.pediatric).length > 0 && <p className="text-sm" data-testid="fast-prefill-note">{c.prefillNote}</p>}
               <ul className="grid gap-2 sm:grid-cols-2">{inlineItems.map(item => (
                 <li key={item.key} className="rounded-2xl border border-border bg-surface-2 p-3">
-                  <span className="block font-semibold" lang="es">{item.name}</span>
+                  <span className="block font-semibold" lang={language}>{item.name}</span>
                   <span className="block text-xs text-muted">{c[item.kind]}</span>
                   <button type="button" className="btn-ghost mt-2 min-h-[44px]" aria-expanded={openInline === item.key} onClick={() => setOpenInline(openInline === item.key ? null : item.key)} data-testid={`fast-inline-${item.key}`}>{openInline === item.key ? c.acuteClose : c.acuteInline}</button>
                 </li>))}
@@ -253,7 +264,7 @@ export default function Fast() {
                 <li key={`${d.kind}:${d.to}`}>
                   <Link to={d.to} onClick={() => setCaseHandoff(d.handoff)} className="flex min-h-[56px] flex-col justify-center rounded-2xl border border-border bg-surface-2 p-3 hover:border-primary" data-testid={`fast-dest-${d.kind}`}>
                     <span className="font-semibold">{c.kind[d.kind]}</span>
-                    {d.kind !== 'tests' && d.kind !== 'therapy' && <span className="text-xs text-muted" lang="es">{d.label}</span>}
+                    {d.kind !== 'tests' && d.kind !== 'therapy' && <span className="text-xs text-muted" lang={language}>{(d.kind==='drug'||d.kind==='infusion')&&drugLabel?drugLabel:d.label}</span>}
                   </Link>
                 </li>
               ))}

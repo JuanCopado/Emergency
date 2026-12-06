@@ -1,0 +1,44 @@
+{
+  "sources": {
+    "PCHH": "https://pch.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/MedicationMonographs/Hydralazine.pdf#page=2",
+    "PCHL": "https://pch.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/MedicationMonographs/Labetalol.pdf#page=2",
+    "PCHP": "https://pch.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/MedicationMonographs/Labetalol.pdf#page=3"
+  },
+  "fields": {
+    "212a712d473e64": [
+      "PCHL",
+      "Labetalol IV desde 4 semanas. Intervalo de perfusión y límite de velocidad inicial, no dosis de inicio.",
+      "Labetalol IV a partir das 4 semanas. Intervalo de perfusão e limite da velocidade inicial, não dose inicial."
+    ],
+    "684a5fdd1584fd": [
+      "PCHP",
+      "Concentraciones de labetalol según acceso periférico o central y volumen final.",
+      "Concentrações de labetalol conforme o acesso periférico ou central e volume final."
+    ],
+    "fd18d109bd385a": [
+      "PCHH",
+      "Hidralazina IV intermitente. Dosis por peso, máximo por dosis e intervalo habitual.",
+      "Hidralazina IV intermitente. Dose por peso, máximo por dose e intervalo habitual."
+    ],
+    "a49727347f18e3": [
+      "PCHH",
+      "Hidralazina en perfusión. Diferenciar hasta 50 kg inclusive de más de 50 kg. Las unidades cambian.",
+      "Hidralazina em perfusão. Distinguir até 50 kg inclusive de mais de 50 kg. As unidades mudam."
+    ],
+    "4b0d0a125010af": [
+      "PCHP",
+      "Concentraciones del PCH. Ejemplo de 10 kg recalculado por separado, no pauta del hospital.",
+      "Concentrações do PCH. Exemplo de 10 kg recalculado separadamente, não é um esquema do hospital."
+    ],
+    "dc5384eba3547f": [
+      "PCHP",
+      "Preparación de labetalol por acceso y líquidos compatibles. La compatibilidad no demuestra estabilidad.",
+      "Preparação de labetalol por acesso e soluções compatíveis. A compatibilidade não demonstra estabilidade."
+    ],
+    "6a18085412bad2": [
+      "PCHH",
+      "Hidralazina. Máximo diario habitual en la página 2 y dilución con cloruro sódico en la página 3.",
+      "Hidralazina. Máximo diário habitual na página 2 e diluição com cloreto de sódio na página 3."
+    ]
+  }
+}

@@ -1,5 +1,13 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Comparador AG-L50 y correcciones de lint en la base QA · 05/12/2026
+
+- Integrado en `qa/zh-clinical-image-20261205` @ `e41f005` el comparador offline de conciliación de idiomas AG-L50 (`docs/translation-review/agl50/`, documental, `runtime_allowed=false`; PR203, CI 12/12 verde en `9bd0eb8`).
+- Antes, PR204 (`0af573f`) portó literalmente de #201 las correcciones de los 16 hallazgos de lint preexistentes y de dos pruebas de navegador (CI 13/13 verde en `caad9ad`).
+- 17 pruebas focales con ZIP reales documentadas en la entrega original y 9 sintéticas reejecutadas. Work conserva los 658 dictámenes y Antigravity los otros lotes. Sin cambios en `main`, catálogos, dosis ni decisiones clínicas.
+- `STATE.md` no se modifica: es una de las 26 fuentes fijadas por el MCP de solo lectura (`SOURCE_CHANGED` reproducido en `stdio-contract` en `91ccd8b`). Se sigue el precedente de `c8a02ae`. Recibos `CLAUDE_CC-L50-CIERRE_20261205_v2` y `CLAUDE_LINT-BASE-ZH_20261205_v1` en la carpeta común.
+- `CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE`.
+
 ## Regeneración de una pauta procedente de FAST · 02/12/2026
 
 - Continuación aislada desde PR186 `9e994d9c4ce7ae9163482c679329c3b555d509a7`. Se reprodujeron dos caminos de P1-2: la acción adyacente se deshabilitaba con selección manual vacía y usaba la ruta manual cuando había etiqueta. El 4/4 de CI de PR186 permanece como evidencia de ese SHA.

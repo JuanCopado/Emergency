@@ -1,0 +1,54 @@
+{
+  "clinical-scores-calculators": {
+    "38": {
+      "de": "Bei Kindern mit Infektionsverdacht gilt ein Phoenix-Score ≥2 nach den Kriterien von 2024 als Sepsis.",
+      "it": "Nei bambini con sospetta infezione un punteggio Phoenix ≥2 identifica la sepsi secondo i criteri del 2024.",
+      "ru": "У детей с подозрением на инфекцию результат по шкале Phoenix ≥2 соответствует сепсису по критериям 2024 года.",
+      "zh": "对于疑似感染的儿童，Phoenix 评分 ≥2 符合 2024 年脓毒症诊断标准。",
+      "ja": "感染が疑われる小児では、Phoenixスコア ≥2 が2024年の敗血症の基準を満たす。",
+      "ko": "감염이 의심되는 소아에서 Phoenix 점수 ≥2는 2024년 패혈증 기준을 충족한다.",
+      "hi": "संदिग्ध संक्रमण वाले बच्चों में Phoenix स्कोर ≥2 होने पर 2024 के मानदंडों के अनुसार सेप्सिस की पहचान होती है।",
+      "tr": "Enfeksiyon şüphesi olan çocuklarda Phoenix skoru ≥2 ise 2024 ölçütlerine göre sepsis tanımlanır.",
+      "id": "Pada anak dengan dugaan infeksi, skor Phoenix ≥2 menunjukkan sepsis menurut kriteria 2024.",
+      "ar": "عند الاشتباه بالعدوى لدى الأطفال، تشير درجة فينيكس ≥2 إلى الإنتان وفق معايير عام 2024."
+    }
+  },
+  "toxicology": {
+    "79": {
+      "de": "| Serotoninsyndrom | Cyproheptadin | 12 mg oral oder über Magensonde, dann 2–4 mg alle 2 h. Höchstens 32 mg/24 h einschließlich Initialdosis. Rücksprache bei >24 h |",
+      "it": "| Sindrome serotoninergica | Ciproeptadina | 12 mg per bocca o sondino nasogastrico, poi 2–4 mg ogni 2 h. Massimo 32 mg/24 h inclusa la dose di carico. Consultare lo specialista se >24 h |",
+      "ru": "| Серотониновый синдром | Ципрогептадин | 12 mg внутрь или через назогастральный зонд, затем 2–4 мг каждые 2 ч. Максимум 32 мг/24 ч с учётом нагрузочной дозы. При длительности >24 ч нужна консультация |",
+      "zh": "| 血清素综合征 | 赛庚啶 | 12 mg 口服或经鼻胃管给药，随后每次2–4 mg，每2小时一次。含负荷剂量在内最多32 mg/24小时。若疗程>24小时，请会诊 |",
+      "ja": "| セロトニン症候群 | シプロヘプタジン | 12 mg 経口または経鼻胃管で投与し、以後は2–4 mgを2時間ごとに投与。負荷量を含め最大32 mg/24時間。投与期間が>24時間なら専門医に相談 |",
+      "ko": "| 세로토닌 증후군 | 시프로헵타딘 | 12 mg 경구 또는 비위관으로 투여한 후 2–4 mg을 2시간마다 투여. 부하 용량 포함 최대 32 mg/24시간. 투여 기간 >24시간이면 전문가와 상의 |",
+      "hi": "| सेरोटोनिन सिंड्रोम | साइप्रोहेप्टाडीन | 12 mg मुख या नासोगैस्ट्रिक नली से, फिर 2–4 mg हर 2 घंटे। आरंभिक खुराक सहित अधिकतम 32 mg/24 घंटे। अवधि >24 घंटे हो तो परामर्श लें |",
+      "tr": "| Serotonin sendromu | Siproheptadin | 12 mg ağızdan veya nazogastrik tüple, sonra 2–4 mg her 2 saatte bir. Yükleme dahil en fazla 32 mg/24 saat. Süre >24 saat ise danışın |",
+      "id": "| Sindrom serotonin | Siproheptadin | 12 mg oral atau melalui selang nasogastrik, lalu 2–4 mg tiap 2 jam. Maksimal 32 mg/24 jam termasuk dosis muatan. Konsultasikan bila >24 jam |",
+      "ar": "| متلازمة السيروتونين | سيبروهيبتادين | 12 mg بالفم أو بالأنبوب الأنفي المعدي، ثم 2–4 ملغ كل 2 ساعة. الحد الأقصى 32 ملغ خلال 24 ساعة شاملة جرعة التحميل. استشر المختص إذا كانت المدة >24 ساعة |"
+    },
+    "80": {
+      "de": "| Ausgewählte reine anticholinerge Vergiftung | Physostigmin | 0.5 mg IV langsam, alle 20–30 min wiederholen. Höchstens 2 mg in der ersten Stunde. EKG und Gegenanzeigen prüfen |",
+      "it": "| Intossicazione anticolinergica pura in casi selezionati | Fisostigmina | 0.5 mg IV lenta, ripetere ogni 20–30 min. Massimo 2 mg nella prima ora. Verificare ECG e controindicazioni |",
+      "ru": "| Отдельные случаи чистого антихолинергического отравления | Физостигмин | 0.5 mg IV медленно, повторять каждые 20–30 мин. Максимум 2 мг за первый час. Проверить ЭКГ и противопоказания |",
+      "zh": "| 经筛选的单纯抗胆碱能中毒 | 毒扁豆碱 | 0.5 mg IV 缓慢注射，每20–30分钟重复。首小时最多2 mg。检查心电图和禁忌证 |",
+      "ja": "| 選択された純粋な抗コリン薬中毒 | フィゾスチグミン | 0.5 mg IV 緩徐に投与。20–30分ごとに反復。最初の一時間に最大2 mg。心電図と禁忌を確認 |",
+      "ko": "| 선별된 순수 항콜린성 중독 | 피소스티그민 | 0.5 mg IV 천천히 투여하고 20–30분마다 반복. 첫 한 시간 최대 2 mg. 심전도와 금기 확인 |",
+      "hi": "| शुद्ध एंटीकोलिनर्जिक विषाक्तता के चयनित मामले | फिजोस्टिग्मीन | 0.5 mg IV धीरे दें, हर 20–30 मिनट में दोहराएँ। पहले घंटे में अधिकतम 2 mg। ईसीजी और निषेध जाँचें |",
+      "tr": "| Seçilmiş saf antikolinerjik zehirlenme | Fizostigmin | 0.5 mg IV yavaş uygulayın, 20–30 dakikada bir tekrarlayın. İlk saatte en fazla 2 mg. EKG ve kontrendikasyonları kontrol edin |",
+      "id": "| Kasus terpilih keracunan antikolinergik murni | Fisostigmin | 0.5 mg IV perlahan, ulangi tiap 20–30 menit. Maksimal 2 mg pada jam pertama. Periksa EKG dan kontraindikasi |",
+      "ar": "| حالات مختارة من التسمم بمضادات الكولين وحدها | فيزوستيغمين | 0.5 mg IV ببطء، وتكرر الجرعة كل 20–30 دقيقة. الحد الأقصى 2 ملغ في الساعة الأولى. تحقق من تخطيط القلب وموانع الاستعمال |"
+    },
+    "28": {
+      "de": "Metformin. Kein Antidot. Unterstützende Maßnahmen und frühzeitige Hämodialyse bei schwerer Laktatazidose. EXTRIP empfiehlt sie bei Laktat >20 mmol/L, pH ≤7.0 oder Versagen der unterstützenden Therapie. Niedrigere Schwelle bei Schock, akuter Nierenschädigung oder Leberversagen.",
+      "it": "Metformina. Nessun antidoto. Supporto ed emodialisi precoce nell’acidosi lattica grave. EXTRIP la raccomanda con lattato >20 mmol/L, pH ≤7.0 o fallimento del supporto. Soglia inferiore in caso di shock, danno renale acuto o insufficienza epatica.",
+      "ru": "Метформин. Антидота нет. Поддерживающая терапия и ранний гемодиализ при тяжёлом лактацидозе. EXTRIP рекомендует диализ при лактате >20 ммоль/л, pH ≤7.0 или неэффективности поддержки. Порог ниже при шоке, остром повреждении почек или печёночной недостаточности.",
+      "zh": "二甲双胍。无特效解毒剂。严重乳酸性酸中毒时给予支持治疗并尽早血液透析。EXTRIP 强烈建议在乳酸>20 mmol/L、pH ≤7.0 或支持治疗无效时透析。休克、急性肾损伤或肝衰竭时降低透析阈值。",
+      "ja": "メトホルミン。解毒薬なし。重度の乳酸アシドーシスには支持療法と早期血液透析。EXTRIPは乳酸値>20 mmol/L、pH ≤7.0、または支持療法が無効な場合に透析を強く推奨する。ショック、急性腎障害、肝不全では開始の閾値を下げる。",
+      "ko": "메트포르민. 해독제 없음. 중증 젖산산증에는 지지요법 및 조기 혈액투석. EXTRIP은 젖산 >20 mmol/L, pH ≤7.0 또는 지지요법 실패 시 투석을 강력히 권고한다. 쇼크, 급성 신손상 또는 간부전에서는 시작 기준을 낮춘다.",
+      "hi": "मेटफॉर्मिन। कोई प्रतिविष नहीं। गंभीर लैक्टिक एसिडोसिस में सहायक उपचार और शीघ्र हीमोडायलिसिस। लैक्टेट >20 mmol/L, pH ≤7.0 या सहायक उपचार विफल होने पर EXTRIP डायलिसिस की प्रबल सिफारिश करता है। शॉक, तीव्र गुर्दा क्षति या यकृत विफलता में सीमा कम रखें।",
+      "tr": "Metformin. Antidot yoktur. Ağır laktik asidozda destek tedavisi ve erken hemodiyaliz. EXTRIP laktat >20 mmol/L, pH ≤7.0 veya destek tedavisinin başarısızlığı durumunda diyalizi güçlü biçimde önerir. Şok, akut böbrek hasarı veya karaciğer yetmezliğinde eşik daha düşüktür.",
+      "id": "Metformin. Tidak ada antidot. Terapi suportif dan hemodialisis dini pada asidosis laktat berat. EXTRIP sangat menganjurkan dialisis bila laktat >20 mmol/L, pH ≤7.0 atau terapi suportif gagal. Ambang lebih rendah pada syok, cedera ginjal akut atau gagal hati.",
+      "ar": "ميتفورمين. لا ترياق نوعي له. علاج داعم وغسيل دموي مبكر في الحماض اللبني الشديد. توصي مجموعة EXTRIP بشدة بالغسيل عند لاكتات >20 مليمول/لتر أو درجة حموضة ≤7.0 أو فشل الدعم. تُخفض العتبة عند الصدمة أو الإصابة الكلوية الحادة أو الفشل الكبدي."
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "toxicology": {
+    "69": {
+      "de": "| Paracetamol | NAC | Bestätigtes Schema ≥300 mg/kg · 20–24 h · klassisch IV 150 + 50 + 100 mg/kg |",
+      "it": "| Paracetamolo | NAC | Schema validato ≥300 mg/kg · 20–24 h · classico IV 150 + 50 + 100 mg/kg |",
+      "ru": "| Парацетамол | NAC | Проверенная схема ≥300 mg/kg · 20–24 h · классическая схема IV 150 + 50 + 100 mg/kg |",
+      "zh": "| 对乙酰氨基酚 | NAC | 经验证的方案 ≥300 mg/kg · 20–24 h · 经典方案 IV 150 + 50 + 100 mg/kg |",
+      "ja": "| アセトアミノフェン | NAC | 検証済みの投与法 ≥300 mg/kg · 20–24 h · 従来法 IV 150 + 50 + 100 mg/kg |",
+      "ko": "| 아세트아미노펜 | NAC | 검증된 용법 ≥300 mg/kg · 20–24 h · 기존 용법 IV 150 + 50 + 100 mg/kg |",
+      "hi": "| पैरासिटामोल | NAC | सत्यापित पद्धति ≥300 mg/kg · 20–24 h · पारंपरिक पद्धति IV 150 + 50 + 100 mg/kg |",
+      "tr": "| Parasetamol | NAC | Doğrulanmış şema ≥300 mg/kg · 20–24 h · klasik IV 150 + 50 + 100 mg/kg |",
+      "id": "| Parasetamol | NAC | Regimen tervalidasi ≥300 mg/kg · 20–24 h · klasik IV 150 + 50 + 100 mg/kg |",
+      "ar": "| باراسيتامول | NAC | نظام معتمد ≥300 mg/kg · 20–24 h · النظام التقليدي IV 150 + 50 + 100 mg/kg |"
+    },
+    "75": {
+      "de": "| Organophosphate | Pralidoxim | 1–2 g IV · 15–30 min · danach Infusion oder Wiederholung nach Protokoll |",
+      "it": "| Organofosfati | Pralidossima | 1–2 g IV · 15–30 min · poi infusione o ripetizione secondo protocollo |",
+      "ru": "| Фосфорорганические соединения | Пралидоксим | 1–2 g IV · 15–30 min · затем инфузия или повтор по протоколу |",
+      "zh": "| 有机磷化合物 | 解磷定 | 1–2 g IV · 15–30 min · 随后按方案输注或重复给药 |",
+      "ja": "| 有機リン化合物 | プラリドキシム | 1–2 g IV · 15–30 min · 以後は手順に従い持続投与または再投与 |",
+      "ko": "| 유기인 화합물 | 프랄리독심 | 1–2 g IV · 15–30 min · 이후 지침에 따라 지속 주입 또는 반복 투여 |",
+      "hi": "| ऑर्गेनोफॉस्फेट | प्रालिडॉक्सिम | 1–2 g IV · 15–30 min · फिर प्रोटोकॉल के अनुसार इन्फ्यूज़न या पुनः खुराक |",
+      "tr": "| Organofosfat | Pralidoksim | 1–2 g IV · 15–30 min · ardından protokole göre infüzyon veya tekrar |",
+      "id": "| Organofosfat | Pralidoksim | 1–2 g IV · 15–30 min · lalu infus atau ulangi sesuai protokol |",
+      "ar": "| مركبات الفوسفات العضوية | براليدوكسيم | 1–2 g IV · 15–30 min · ثم التسريب أو تكرار الجرعة حسب البروتوكول |"
+    },
+    "76": {
+      "de": "| Sulfonylharnstoff | Octreotid | 50 mcg SC/IV q6 h + Glukose, Anpassung mit der Toxikologie |",
+      "it": "| Sulfonilurea | Octreotide | 50 mcg SC/IV q6 h + glucosio, adeguare con il tossicologo |",
+      "ru": "| Производные сульфонилмочевины | Октреотид | 50 mcg SC/IV q6 h + глюкоза, коррекция совместно с токсикологом |",
+      "zh": "| 磺脲类 | 奥曲肽 | 50 mcg SC/IV q6 h + 葡萄糖，与中毒专科协商调整 |",
+      "ja": "| スルホニル尿素薬 | オクトレオチド | 50 mcg SC/IV q6 h + ブドウ糖、中毒専門医と調整 |",
+      "ko": "| 설포닐우레아 | 옥트레오타이드 | 50 mcg SC/IV q6 h + 포도당, 독성학 전문가와 조정 |",
+      "hi": "| सल्फोनिलयूरिया | ऑक्ट्रियोटाइड | 50 mcg SC/IV q6 h + ग्लूकोज़, विष विशेषज्ञ से परामर्श कर समायोजित करें |",
+      "tr": "| Sülfonilüre | Oktreotid | 50 mcg SC/IV q6 h + dekstroz, toksikoloji ile ayarlayın |",
+      "id": "| Sulfonilurea | Oktreotid | 50 mcg SC/IV q6 h + dekstrosa, sesuaikan bersama ahli toksikologi |",
+      "ar": "| سلفونيل يوريا | أوكتريوتيد | 50 mcg SC/IV q6 h + غلوكوز، وتعدّل الجرعة بالتشاور مع اختصاصي السموم |"
+    },
+    "81": {
+      "de": "| LAST | Lipidemulsion 20% | <70 kg · Bolus 1.5 mL/kg + 0.25 mL/kg/min · Gesamthöchstdosis 12 mL/kg |",
+      "it": "| LAST | Emulsione lipidica 20% | <70 kg · bolo 1.5 mL/kg + 0.25 mL/kg/min · massimo totale 12 mL/kg |",
+      "ru": "| LAST | Липидная эмульсия 20% | <70 kg · болюс 1.5 mL/kg + 0.25 mL/kg/min · суммарный максимум 12 mL/kg |",
+      "zh": "| LAST | 脂肪乳剂 20% | <70 kg · 快速注射 1.5 mL/kg + 0.25 mL/kg/min · 总量上限 12 mL/kg |",
+      "ja": "| LAST | 脂肪乳剤 20% | <70 kg · 急速投与 1.5 mL/kg + 0.25 mL/kg/min · 総量上限 12 mL/kg |",
+      "ko": "| LAST | 지질 유제 20% | <70 kg · 일시 주입 1.5 mL/kg + 0.25 mL/kg/min · 최대 총량 12 mL/kg |",
+      "hi": "| LAST | लिपिड इमल्शन 20% | <70 kg · बोलस 1.5 mL/kg + 0.25 mL/kg/min · कुल अधिकतम 12 mL/kg |",
+      "tr": "| LAST | Lipit emülsiyonu 20% | <70 kg · bolus 1.5 mL/kg + 0.25 mL/kg/min · toplam üst sınır 12 mL/kg |",
+      "id": "| LAST | Emulsi lipid 20% | <70 kg · bolus 1.5 mL/kg + 0.25 mL/kg/min · batas total 12 mL/kg |",
+      "ar": "| LAST | مستحلب دهني 20% | <70 kg · دفعة واحدة 1.5 mL/kg + 0.25 mL/kg/min · الحد الأقصى الكلي 12 mL/kg |"
+    },
+    "84": {
+      "de": "| Natriumkanalblockade | Natriumbicarbonat | 1–2 mEq/kg IV · Wiederholung nach QRS und pH |",
+      "it": "| Blocco dei canali del sodio | Bicarbonato di sodio | 1–2 mEq/kg IV · ripetere in base a QRS e pH |",
+      "ru": "| Блокада натриевых каналов | Бикарбонат натрия | 1–2 mEq/kg IV · повтор по QRS и pH |",
+      "zh": "| 钠通道阻滞 | 碳酸氢钠 | 1–2 mEq/kg IV · 根据QRS和pH决定是否重复给药 |",
+      "ja": "| ナトリウムチャネル遮断 | 炭酸水素ナトリウム | 1–2 mEq/kg IV · QRSとpHに応じて再投与 |",
+      "ko": "| 나트륨 통로 차단 | 탄산수소나트륨 | 1–2 mEq/kg IV · QRS와 pH에 따라 반복 투여 |",
+      "hi": "| सोडियम चैनल अवरोध | सोडियम बाइकार्बोनेट | 1–2 mEq/kg IV · QRS और pH के अनुसार दोहराएँ |",
+      "tr": "| Sodyum kanalı blokajı | Sodyum bikarbonat | 1–2 mEq/kg IV · QRS ve pH değerine göre tekrarlayın |",
+      "id": "| Blokade kanal natrium | Natrium bikarbonat | 1–2 mEq/kg IV · ulangi berdasarkan QRS dan pH |",
+      "ar": "| حصار قنوات الصوديوم | بيكربونات الصوديوم | 1–2 mEq/kg IV · تكرار الجرعة حسب مركب QRS ودرجة الحموضة |"
+    }
+  },
+  "anticoagulation-reversal": {
+    "60": {
+      "de": "| Thrombolytikum | Kein einheitliches Antidot | Fibrinogen/Kryopräzipitat ± Antifibrinolytikum nach Protokoll |",
+      "it": "| Trombolitico | Nessun antidoto unico | Fibrinogeno/crioprecipitato ± antifibrinolitico secondo protocollo |",
+      "ru": "| Тромболитик | Единого антидота нет | Фибриноген/криопреципитат ± антифибринолитик по протоколу |",
+      "zh": "| 溶栓药 | 无单一解毒剂 | 纤维蛋白原或冷沉淀 ± 按方案使用抗纤溶药 |",
+      "ja": "| 血栓溶解薬 | 単一の解毒薬なし | フィブリノゲンまたはクリオプレシピテート ± 手順に従い抗線溶薬を使用 |",
+      "ko": "| 혈전용해제 | 단일 해독제 없음 | 피브리노겐 또는 동결침전제제 ± 지침에 따른 항섬유소용해제 |",
+      "hi": "| थ्रोम्बोलाइटिक | कोई एक प्रतिविष नहीं | फाइब्रिनोजन या क्रायोप्रेसिपिटेट ± प्रोटोकॉल के अनुसार एंटीफाइब्रिनोलाइटिक |",
+      "tr": "| Trombolitik | Tek bir antidot yok | Fibrinojen/kriyopresipitat ± protokole göre antifibrinolitik |",
+      "id": "| Trombolitik | Tidak ada antidot tunggal | Fibrinogen/kriopresipitat ± antifibrinolitik sesuai protokol |",
+      "ar": "| مذيب الخثرة | لا يوجد ترياق وحيد | فيبرينوجين أو راسب بردي ± مضاد انحلال الفيبرين حسب البروتوكول |"
+    }
+  },
+  "clinical-scores-calculators": {
+    "20": {
+      "de": "Vorhofflimmern → `cha2ds2-vasc` oder `cha2ds2-va` (je nach Leitlinie) + `has-bled` / gewählte Alternative.",
+      "it": "Fibrillazione atriale → `cha2ds2-vasc` o `cha2ds2-va` (secondo la linea guida) + `has-bled` / alternativa selezionata.",
+      "ru": "Фибрилляция предсердий → `cha2ds2-vasc` или `cha2ds2-va` (по рекомендациям) + `has-bled` / выбранная альтернатива.",
+      "zh": "心房颤动 → `cha2ds2-vasc` 或 `cha2ds2-va` (根据指南) + `has-bled` / 选定的替代方案.",
+      "ja": "心房細動 → `cha2ds2-vasc` または `cha2ds2-va` (ガイドラインに従う) + `has-bled` / 選択した代替法.",
+      "ko": "심방세동 → `cha2ds2-vasc` 또는 `cha2ds2-va` (지침에 따라 선택) + `has-bled` / 선택한 대안.",
+      "hi": "एट्रियल फिब्रिलेशन → `cha2ds2-vasc` या `cha2ds2-va` (दिशानिर्देश के अनुसार) + `has-bled` / चुना गया विकल्प.",
+      "tr": "Atriyal fibrilasyon → `cha2ds2-vasc` veya `cha2ds2-va` (kılavuza göre) + `has-bled` / seçilen alternatif.",
+      "id": "Fibrilasi atrium → `cha2ds2-vasc` atau `cha2ds2-va` (sesuai pedoman) + `has-bled` / alternatif yang dipilih.",
+      "ar": "الرجفان الأذيني → `cha2ds2-vasc` أو `cha2ds2-va` (حسب الدليل) + `has-bled` / البديل المختار."
+    }
+  }
+}

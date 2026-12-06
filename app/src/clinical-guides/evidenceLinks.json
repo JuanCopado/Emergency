@@ -1,0 +1,2082 @@
+{
+  "musculoskeletal-xray": [
+    [
+      "1e3b4660c7660a",
+      "https://www.nice.org.uk/guidance/ng38/chapter/recommendations",
+      "NG38. Sospecha de fractura de escafoides y resonancia inicial tras exploración. No cubre la rama de cadera.",
+      "NG38. Suspeita de fratura do escafoide e ressonância inicial após exame. Não abrange a anca."
+    ]
+  ],
+  "spontaneous-intracerebral-hemorrhage": [
+    [
+      "f74a2fcf18dc20",
+      "https://www.heart.org/en/-/media/Files/Professional/Quality-Improvement/Hemorrhagic--Stroke/2022-Guideline-for-the-Management-of-Patients-With-Spontaneous-ICH-Clinical-Update-Slides.pdf#page=12",
+      "AHA/ASA. Rango de presión sistólica en hemorragia intracerebral espontánea leve o moderada. No extrapolar a casos graves.",
+      "AHA/ASA. Intervalo de pressão sistólica na hemorragia intracerebral espontânea ligeira ou moderada. Não extrapolar para casos graves."
+    ],
+    [
+      "15991c7d3f2fbe",
+      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=9ffe6b6f-b8bc-413f-9bec-7639e9d71d3d",
+      "Nicardipino IV. Presentación y velocidad de ajuste de la ficha consultada. Confirmar dilución en farmacia.",
+      "Nicardipina IV. Apresentação e velocidade de ajuste do produto consultado. Confirmar diluição na farmácia."
+    ],
+    [
+      "260143d6506991",
+      "https://www.heart.org/-/media/CPR2-Files/Private/2022-Guideline-for-the-Management-of-Patients-With-Spontaneous-Intracerebral-Hemorrhage-1.pdf#page=42",
+      "Criterios de evacuación urgente en hemorragia cerebelosa, incluido el volumen.",
+      "Critérios de evacuação urgente na hemorragia cerebelosa, incluindo o volume."
+    ],
+    [
+      "525a6f477d1d57",
+      "https://professional.heart.org/-/media/Files/Professional/Quality-Improvement/Hemorrhagic--Stroke/2022-Guideline-for-the-Management-of-Patients-With-Spontaneous-ICH-Clinical-Update-Slides.pdf#page=18",
+      "Compresión neumática desde el diagnóstico y momento de valorar profilaxis farmacológica.",
+      "Compressão pneumática desde o diagnóstico e momento de ponderar profilaxia farmacológica."
+    ]
+  ],
+  "pulmonary-embolism": [
+    [
+      "010526b43d0d52",
+      "https://www.escardio.org/static-file/Escardio/Subspecialty/ACCA/Publications/Toolkit/ACVC%20TOOLKIT%202025/Toolkit_2025-CHAPTER7-HD.pdf#page=15",
+      "ACVC 2025. Anticoagulación en pacientes seleccionados con embolia pulmonar estable. No acredita por sí sola el alta.",
+      "ACVC 2025. Anticoagulação em doentes selecionados com embolia pulmonar estável. Não confirma por si só a alta."
+    ]
+  ],
+  "sepsis-shock": [
+    [
+      "765cd75fd570dd",
+      "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+      "SSC 2026 · Antibióticos · 1 h o 3 h según probabilidad y choque",
+      "SSC 2026 · Antibióticos · 1 h ou 3 h conforme probabilidade e choque"
+    ],
+    [
+      "99a5d2b6a1c456",
+      "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+      "SSC 2026 · Fluidos iniciales · sugerencia condicional, reevaluar",
+      "SSC 2026 · Fluidos iniciais · sugestão condicional, reavaliar"
+    ],
+    [
+      "882fe2c68c9d4a",
+      "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+      "SSC 2026 · Noradrenalina y objetivo inicial de presión arterial media",
+      "SSC 2026 · Noradrenalina e objetivo inicial de pressão arterial média"
+    ]
+  ],
+  "airway-rsi": [
+    [
+      "0c6959266c117e",
+      "https://www.sccm.org/clinical-resources/guidelines/guidelines/guidelines-rapid-sequence-intubation",
+      "SCCM. Uso conjunto de inductor y bloqueante neuromuscular. Las dosis individuales necesitan ficha específica.",
+      "SCCM. Utilização conjunta de indutor e bloqueador neuromuscular. As doses individuais exigem ficha específica."
+    ]
+  ],
+  "pediatric-airway-rsi": [
+    [
+      "3d0a0596e45caa",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Emergency_airway_management/",
+      "Inducción para intubación urgente. Intervalo de ketamina del RCH.",
+      "Indução para intubação urgente. Intervalo de cetamina do RCH."
+    ],
+    [
+      "cce4465effcc8e",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Emergency_airway_management/",
+      "Rocuronio para intubación urgente. No aporta sedación.",
+      "Rocurónio para intubação urgente. Não assegura sedação."
+    ]
+  ],
+  "adult-arrhythmias": [
+    [
+      "3427f7c892fdb6",
+      "https://www.resus.org.uk/sites/default/files/2025-10/Adult%20bradyarrhythmia%202025.pdf#page=1",
+      "Algoritmo RCUK de bradicardia del adulto. Atropina, repetición y máximo acumulado.",
+      "Algoritmo RCUK de bradicardia do adulto. Atropina, repetição e limite acumulado."
+    ]
+  ],
+  "adult-cardiac-arrest": [
+    [
+      "a4cf474c2162c5",
+      "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines",
+      "RCUK 2025 · Adrenalina · inicio y repetición",
+      "RCUK 2025 · Adrenalina · início e repetição"
+    ],
+    [
+      "6124854189a0c0",
+      "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines",
+      "RCUK 2025 · Amiodarona · tercera y quinta descargas",
+      "RCUK 2025 · Amiodarona · terceiro e quinto choques"
+    ]
+  ],
+  "sodium-emergencies": [
+    [
+      "2588fca14fa153",
+      "https://academic.oup.com/ejendo/article/170/3/G1/6668028",
+      "Hiponatremia sintomática. Concentración, volumen y duración del primer bolo según la guía europea.",
+      "Hiponatremia sintomática. Concentração, volume e duração do primeiro bólus segundo a orientação europeia."
+    ],
+    [
+      "1701d30ec5f113",
+      "https://academic.oup.com/ejendo/article/170/3/G1/6668028",
+      "Límites de corrección y control seriado después de la respuesta inicial.",
+      "Limites de correção e controlo seriado após a resposta inicial."
+    ],
+    [
+      "6af64b8c34b3a1",
+      "https://academic.oup.com/ejendo/article/170/3/G1/6668028",
+      "Apartado 7.5. Intervención ante sobrecorrección, incluida consulta especializada antes de desmopresina.",
+      "Secção 7.5. Intervenção em caso de sobrecorreção, incluindo consulta especializada antes da desmopressina."
+    ],
+    [
+      "0acd33401a4d64",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10175862/",
+      "Hipernatremia en adultos. Prioridad de la reanimación en choque y ajuste por duración y pérdidas.",
+      "Hipernatremia em adultos. Prioridade da reanimação no choque e ajuste por duração e perdas."
+    ],
+    [
+      "c3b46f07612a7b",
+      "https://github.com/JuanCopado/Emergency/blob/408b4156c01047c4b4c6a97274d5060216fbc5a9/clinical/qa/SODIUM_20PCT_MIXTURE_VERIFICATION_2026-11-14.md",
+      "Verificación aritmética interna de las tres mezclas. No certifica la preparación real, la esterilidad ni el volumen de la bolsa.",
+      "Verificação aritmética interna das três misturas. Não certifica a preparação real, a esterilidade nem o volume do saco."
+    ],
+    [
+      "67821052668c9c",
+      "https://academic.oup.com/ejendo/article/170/3/G1/6668028",
+      "Volumen y tiempo de referencia. Conversión aritmética del bolo verificada, sin autorizar perfusión continua.",
+      "Volume e duração de referência. Conversão aritmética do bólus verificada, sem autorizar perfusão contínua."
+    ]
+  ],
+  "potassium-emergencies": [
+    [
+      "42e6cd67a52a73",
+      "https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=14",
+      "UKKA 16.2. Sal de calcio y equivalencia en toxicidad electrocardiográfica por hiperpotasemia.",
+      "UKKA 16.2. Sal de cálcio e equivalência na toxicidade eletrocardiográfica por hipercaliemia."
+    ],
+    [
+      "08b41f51d40574",
+      "https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=14",
+      "UKKA 16.3. Insulina soluble y glucosa en hiperpotasemia grave, con vigilancia de hipoglucemia.",
+      "UKKA 16.3. Insulina solúvel e glicose na hipercaliemia grave, com vigilância da hipoglicemia."
+    ],
+    [
+      "5e0466216940b1",
+      "https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=14",
+      "UKKA 16.4. Salbutamol nebulizado como complemento. No sustituye el tratamiento principal.",
+      "UKKA 16.4. Salbutamol nebulizado como adjuvante. Não substitui o tratamento principal."
+    ],
+    [
+      "c4aa9b6e4cdf51",
+      "https://sps.nhs.uk/articles/hypokalaemia/",
+      "Reposición de potasio en adultos. Selección de vía y precauciones con la vía IV.",
+      "Reposição de potássio em adultos. Escolha da via e precauções com a via IV."
+    ]
+  ],
+  "calcium-magnesium-emergencies": [
+    [
+      "a69fbb998348d3",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8117371/",
+      "Hipocalcemia sintomática. Gluconato cálcico inicial, dilución y monitorización electrocardiográfica.",
+      "Hipocalcemia sintomática. Gluconato de cálcio inicial, diluição e monitorização eletrocardiográfica."
+    ],
+    [
+      "f1485c9fa637cd",
+      "https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=14",
+      "Equivalencia de calcio elemental del algoritmo UKKA. Confirmar la concentración de cada producto.",
+      "Equivalência de cálcio elementar do algoritmo UKKA. Confirmar a concentração de cada produto."
+    ],
+    [
+      "b26c96e13e2078",
+      "https://www.resus.org.uk/sites/default/files/2026-03/Adult%20tachyarrhythmia%20algorithm%20V3%20March%202026.pdf?wpmobileexternal=true#page=1",
+      "RCUK de marzo de 2026. Magnesio en taquicardia ventricular polimórfica con QT largo y pulso.",
+      "RCUK de março de 2026. Magnésio na taquicardia ventricular polimórfica com QT longo e pulso."
+    ],
+    [
+      "4c963e779e8fc2",
+      "https://www.erc.edu/media/wwufbysp/gl2025-06-spec-circ-e.pdf?channel=MSN#page=19",
+      "Tabla de circunstancias especiales del ERC. Hipomagnesemia grave sintomática, distinta de la pauta para torsades.",
+      "Tabela de circunstâncias especiais do ERC. Hipomagnesemia grave sintomática, distinta do esquema para torsades."
+    ],
+    [
+      "2b9cc3568692a3",
+      "https://www.medicines.org.uk/emc/product/13170/smpc",
+      "Composición del sulfato de magnesio heptahidratado y equivalencia por mL. No confirma existencias locales.",
+      "Composição do sulfato de magnésio hepta-hidratado e equivalência por mL. Não confirma disponibilidade local."
+    ],
+    [
+      "9105cc17d7ceb5",
+      "https://www.medicines.org.uk/emc/product/13170/smpc",
+      "Toxicidad por magnesio. Disponibilidad inmediata de gluconato cálcico. No valida por sí sola toda la pauta de rescate.",
+      "Toxicidade por magnésio. Disponibilidade imediata de gluconato de cálcio. Não valida isoladamente todo o esquema de resgate."
+    ],
+    [
+      "8bb4632855f348",
+      "https://www.medicines.org.uk/emc/product/6264/smpc",
+      "Incompatibilidad del gluconato cálcico con bicarbonatos, fosfatos y sulfatos. No determina estabilidad de otras mezclas.",
+      "Incompatibilidade do gluconato de cálcio com bicarbonatos, fosfatos e sulfatos. Não determina estabilidade de outras misturas."
+    ]
+  ],
+  "sedoanalgesia": [
+    [
+      "a238da7dc84113",
+      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7faaedb3-227b-408d-b772-6b326638b00e",
+      "Naloxona. Titulación IV para depresión respiratoria posoperatoria. No cubre flumazenilo ni todas las intoxicaciones.",
+      "Naloxona. Titulação IV para depressão respiratória pós-operatória. Não abrange flumazenilo nem todas as intoxicações."
+    ]
+  ],
+  "icu-sedation-analgesia-infusions": [
+    [
+      "67fe9d2f2c1846",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8918705/",
+      "KSCCM. Intervalo de perfusión de fentanilo en UCI de adultos. Revisar acumulación.",
+      "KSCCM. Intervalo de perfusão de fentanilo na UCI de adultos. Rever acumulação."
+    ],
+    [
+      "4d1b53ec9ff0d0",
+      "https://www.medicines.org.uk/emc/product/3333/smpc",
+      "Ficha británica de remifentanilo. Inicio e incrementos de perfusión en adultos ventilados.",
+      "Resumo britânico de remifentanilo. Início e incrementos da perfusão em adultos ventilados."
+    ],
+    [
+      "5feadd5a1dc94c",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8918705/",
+      "Tabla de opioides de la KSCCM. Morfina e hidromorfona y riesgo de acumulación según función orgánica.",
+      "Tabela de opioides da KSCCM. Morfina e hidromorfona e risco de acumulação conforme a função orgânica."
+    ],
+    [
+      "79e9a077203990",
+      "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de351d5f-581d-4768-a4af-fbd8e5bce264",
+      "Ficha estadounidense de propofol para sedación en UCI de adultos. No extrapolar a pediatría.",
+      "Informação norte-americana de propofol para sedação na UCI de adultos. Não extrapolar para pediatria."
+    ],
+    [
+      "79053c4e0b7033",
+      "https://www.ema.europa.eu/en/documents/product-information/dexdor-epar-product-information_en.pdf#page=2",
+      "Dexdor. Cambio a dexmedetomidina en pacientes intubados ya sedados y límites de ajuste.",
+      "Dexdor. Transição para dexmedetomidina em doentes intubados já sedados e limites de ajuste."
+    ],
+    [
+      "0630c85f858e05",
+      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0c8b6cd-9efc-4344-9212-fbdd3b8e2f9b",
+      "Ficha de midazolam. Perfusión continua en adultos. La posición como tercera línea es del proyecto.",
+      "Informação do midazolam. Perfusão contínua em adultos. A posição como terceira linha pertence ao projeto."
+    ],
+    [
+      "2bfd565134c044",
+      "https://www.sccm.org/SCCM/media/SCCM/PDFs/Diretrizes-de-Dor-Agitacao-Delirium-Imobilidade-e-Sono-PADIS-Guidelines-Portuguese-Translation.pdf#page=9",
+      "PADIS 2018. Ketamina adyuvante para reducir opioides en adultos posquirúrgicos. No generalizar a inducción.",
+      "PADIS 2018. Cetamina adjuvante para reduzir opioides em adultos no pós-operatório. Não generalizar à indução."
+    ],
+    [
+      "f536faba06cd14",
+      "https://github.com/JuanCopado/Emergency/blob/408b4156c01047c4b4c6a97274d5060216fbc5a9/clinical/qa/INFUSION_PRODUCT_RECONCILIATION_2026-11-14.md",
+      "Documento interno de conciliación de fichas 10–17. No certifica estabilidad de mezclas distintas.",
+      "Documento interno de conciliação das fichas 10–17. Não certifica a estabilidade de misturas diferentes."
+    ],
+    [
+      "7f99dd7fa5869c",
+      "https://github.com/JuanCopado/Emergency/blob/408b4156c01047c4b4c6a97274d5060216fbc5a9/clinical/qa/UPLOADED_ICU_INFUSION_PNT_REVIEW_2026-11-14.md",
+      "Revisión interna del borrador de procedimiento. Distinguir propuesta de concentración y preparación aprobada.",
+      "Revisão interna da proposta de procedimento. Distinguir concentração proposta e preparação aprovada."
+    ],
+    [
+      "59d90a166991e3",
+      "https://github.com/JuanCopado/Emergency/blob/408b4156c01047c4b4c6a97274d5060216fbc5a9/clinical/qa/LOCAL_INFUSION_DECISIONS_2026-11-14.md",
+      "Decisión interna sobre recambio y límites específicos de Lipuro. Aplicar los límites más restrictivos del producto.",
+      "Decisão interna sobre substituição e limites específicos de Lipuro. Aplicar os limites mais restritivos do produto."
+    ],
+    [
+      "6f41e034824255",
+      "https://github.com/JuanCopado/Emergency/blob/408b4156c01047c4b4c6a97274d5060216fbc5a9/clinical/qa/INFUSION_SEVEN_POINT_CLOSURE_2026-11-14.md",
+      "Registro interno de siete decisiones de perfusión. No equivale a comprobación independiente de bombas ni de estabilidad.",
+      "Registo interno de sete decisões de perfusão. Não equivale a verificação independente das bombas nem da estabilidade."
+    ]
+  ],
+  "empiric-antibiotics": [
+    [
+      "0b7854c322e549",
+      "https://www.gov.uk/government/publications/antimicrobial-stewardship-start-smart-then-focus/start-smart-then-focus-antimicrobial-stewardship-toolkit-for-inpatient-care-settings",
+      "Reevaluación, ajuste y retirada del antibiótico. La revisión británica a las 48–72 h no confirma el intervalo local de 24–48 h.",
+      "Reavaliação, ajuste e suspensão do antibiótico. A revisão britânica às 48–72 h não confirma o intervalo local de 24–48 h."
+    ]
+  ],
+  "anaphylaxis": [
+    [
+      "5061ca81ef6363",
+      "https://www.resus.org.uk/sites/default/files/2021-05/Emergency%20Treatment%20of%20Anaphylaxis%20May%202021_0.pdf#page=31",
+      "RCUK · Cristaloides en adultos y niños · pág. 31",
+      "RCUK · Cristaloides em adultos e crianças · pág. 31"
+    ],
+    [
+      "23f51b5ac766c2",
+      "https://www.nice.org.uk/guidance/ng258/resources/anaphylaxis-assessment-and-referral-after-emergency-treatment-pdf-66144023784133#page=8",
+      "NICE NG258 · Observación según riesgo · 2, 6 y 12 h",
+      "NICE NG258 · Observação conforme o risco · 2, 6 e 12 h"
+    ]
+  ],
+  "toxicology": [
+    [
+      "5a0cb27e06393d",
+      "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation",
+      "Intoxicación por cocaína. Sedación de la agitación grave y manejo de hipertermia. No valida cada dosis del resumen.",
+      "Intoxicação por cocaína. Sedação da agitação grave e abordagem da hipertermia. Não valida cada dose do resumo."
+    ],
+    [
+      "dc0f8c936d8cb1",
+      "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation",
+      "Opioides. Prioridad del soporte ventilatorio y papel de la naloxona según situación respiratoria y circulatoria.",
+      "Opioides. Prioridade do suporte ventilatório e papel da naloxona conforme a situação respiratória e circulatória."
+    ],
+    [
+      "86c572d8ea40ea",
+      "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation",
+      "Flumazenilo. Selección en exposición aislada y riesgos de convulsión o arritmia. Sin beneficio en parada.",
+      "Flumazenilo. Seleção na exposição isolada e risco de convulsão ou arritmia. Sem benefício na paragem."
+    ],
+    [
+      "da800edac3fa92",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC2464814/",
+      "Síndrome serotoninérgico. Soporte y uso descrito de ciproheptadina con evidencia limitada. No garantiza eficacia.",
+      "Síndrome serotoninérgica. Suporte e uso descrito de cipro-heptadina com evidência limitada. Não garante eficácia."
+    ],
+    [
+      "ca4a3ecb87e5f2",
+      "https://poisoncontrol.utah.edu/news/2024/02/physostigmine-or-rivastigmine-anticholinergic-toxicity",
+      "Fisostigmina. Selección toxicológica, evaluación electrocardiográfica y exclusión de bloqueadores del canal de sodio.",
+      "Fisostigmina. Seleção toxicológica, avaliação eletrocardiográfica e exclusão de bloqueadores dos canais de sódio."
+    ],
+    [
+      "5005f268429de9",
+      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=472f158a-5ab9-4308-8e49-1116e6ea3d39",
+      "DailyMed · Paracetamol, nomograma y comienzo de acetilcisteína",
+      "DailyMed · Paracetamol, nomograma e início de acetilcisteína"
+    ],
+    [
+      "b39e581e16e3a9",
+      "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation",
+      "Bicarbonato en cardiotoxicidad por bloqueo de canales de sodio. Diferenciar tricíclicos y otros agentes.",
+      "Bicarbonato na cardiotoxicidade por bloqueio dos canais de sódio. Distinguir tricíclicos de outros agentes."
+    ],
+    [
+      "62cc23f07b6729",
+      "https://jknjohor.moh.gov.my/jknj/wp-content/uploads/2025/01/Essential-Guidelines-for-Emergency-Drugs-Preparation-and-Administration-in-Johor-EMTS.pdf#page=151",
+      "Valproato. La fuente incluye la alternativa de levocarnitina cada cuatro horas. No confirma por sí sola el máximo acumulado local.",
+      "Valproato. A fonte inclui a alternativa de levocarnitina de quatro em quatro horas. Não confirma isoladamente o limite acumulado local."
+    ],
+    [
+      "5deaad8f3ab55d",
+      "https://www.ciusss-capitalenationale.gouv.qc.ca/sites/d8/files/Microsites/CAPQ/Webinaires/02-Diagnostic-differentiel-et-approche-de-l%E2%80%99acidose-metabolique-des-trous-anioniques-et-osmolaires.pdf#page=19",
+      "CAPQ · Piridoxina y convulsiones por isoniazida en adultos",
+      "CAPQ · Piridoxina e convulsões por isoniazida em adultos"
+    ],
+    [
+      "d0b1b9e7d1ea25",
+      "https://atlanticcanadapoisoncentre.ca/octreotide-adult.html",
+      "Adultos con hipoglucemia por sulfonilureas. El centro toxicológico canadiense admite la pauta intermitente del proyecto por vía subcutánea (preferida) o intravenosa. La perfusión continua es una estrategia distinta para hipoglucemia refractaria. Confirmar la vía con toxicología.",
+      "Adultos com hipoglicemia por sulfonilureias. O centro antivenenos canadiano admite o esquema intermitente do projeto por via subcutânea (preferencial) ou intravenosa. A perfusão contínua é uma estratégia distinta para hipoglicemia refratária. Confirmar a via com toxicologia."
+    ],
+    [
+      "b2ce381f191ced",
+      "https://www.extrip-workgroup.org/metformin",
+      "EXTRIP · Metformina, criterios de tratamiento extracorpóreo",
+      "EXTRIP · Metformina, critérios de tratamento extracorporal"
+    ],
+    [
+      "27be52c35f6018",
+      "https://www.ema.europa.eu/en/documents/product-information/voraxaze-epar-product-information_en.pdf#page=3",
+      "EMA · Glucarpidasa, dosis y tiempo de administración",
+      "EMA · Glucarpidase, dose e tempo de administração"
+    ],
+    [
+      "14bff9e1865285",
+      "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation",
+      "Intoxicación grave por antagonistas del calcio con hipotensión. Indicación de insulina a dosis altas y soporte hemodinámico.",
+      "Intoxicação grave por antagonistas do cálcio com hipotensão. Indicação de insulina em doses elevadas e suporte hemodinâmico."
+    ],
+    [
+      "4e46f84eafd51e",
+      "https://www.ema.europa.eu/en/documents/overview/cyanokit-epar-summary-public_en.pdf#page=1",
+      "EMA · Cianuro, dosis inicial de hidroxocobalamina y duración",
+      "EMA · Cianeto, dose inicial de hidroxocobalamina e duração"
+    ],
+    [
+      "df28d1d9f39e69",
+      "https://www.ema.europa.eu/en/documents/product-information/methylthioninium-chloride-proveblue-epar-product-information_en.pdf#page=2",
+      "EMA · Azul de metileno, concentración, dosis y tiempo",
+      "EMA · Azul de metileno, concentração, dose e tempo"
+    ],
+    [
+      "f0e059f6439364",
+      "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c045b5a8-b220-4f0a-a831-155b29c19454",
+      "DailyMed · Fomepizol, carga, mantenimiento y diálisis",
+      "DailyMed · Fomepizol, carga, manutenção e diálise"
+    ],
+    [
+      "c96d971c7d81c2",
+      "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation",
+      "Organofosforados y carbamatos. Atropina inmediata y objetivos clínicos. Distinguir indicaciones de oximas.",
+      "Organofosforados e carbamatos. Atropina imediata e objetivos clínicos. Distinguir indicações das oximas."
+    ],
+    [
+      "73c07dd550fa03",
+      "https://www.chop.edu/sites/default/files/mushroom-poisoning-pcc-treatment-tips.pdf#page=2",
+      "Setas hepatotóxicas. Consulta toxicológica, soporte y papel propuesto de silibinina y acetilcisteína.",
+      "Cogumelos hepatotóxicos. Consulta de toxicologia, suporte e papel proposto da silibinina e da acetilcisteína."
+    ],
+    [
+      "e0c55083b6605c",
+      "https://www.medicines.org.uk/emc/files/pil.3813.pdf#page=7",
+      "Desferal · Intoxicación aguda por hierro, ritmo inicial y reducción",
+      "Desferal · Intoxicação aguda por ferro, velocidade inicial e redução"
+    ]
+  ],
+  "pediatric-procedural-sedation": [
+    [
+      "52f66f986adfd9",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Ketamine_use_for_procedural_sedation/",
+      "Ketamina IV para sedación de procedimientos pediátricos. Dosis inicial, duración, incrementos y límites del RCH.",
+      "Cetamina IV para sedação em procedimentos pediátricos. Dose inicial, duração, incrementos e limites do RCH."
+    ],
+    [
+      "7778e5c79ac4a6",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Ketamine_use_for_procedural_sedation/",
+      "Ketamina IM. Dosis inicial y repetición condicionada a sedación insuficiente. No trasladar a la vía IV.",
+      "Cetamina IM. Dose inicial e repetição em caso de sedação insuficiente. Não transpor para a via IV."
+    ],
+    [
+      "67c3a1026e7431",
+      "https://www.rch.org.au/clinicalguide/guideline_index/nitrous_oxide_oxygen_mix/",
+      "Óxido nitroso en mezcla de flujo continuo. Intervalo de concentraciones del equipo descrito por RCH.",
+      "Protóxido de azoto em mistura de fluxo contínuo. Intervalo de concentrações do equipamento descrito pelo RCH."
+    ],
+    [
+      "dc60e3019cf858",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Intranasal_fentanyl/",
+      "Fentanilo intranasal. Dosis inicial y segunda dosis. Los máximos dependen de la concentración disponible.",
+      "Fentanilo intranasal. Dose inicial e segunda dose. Os limites dependem da concentração disponível."
+    ],
+    [
+      "2dcdd9cd0f114a",
+      "https://www.rch.org.au/clinicalguide/guideline_index/nitrous_oxide_oxygen_mix/",
+      "Contraindicaciones por expansión de gas atrapado. Confirmar evaluación de vía aérea y monitorización local.",
+      "Contraindicações por expansão de gás retido. Confirmar avaliação da via aérea e monitorização local."
+    ]
+  ],
+  "pediatric-acute-respiratory-support": [
+    [
+      "d66a2504f1488b",
+      "https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/High_flow_nasal_prong_%28HFNP%29_therapy/",
+      "Alto flujo. Solicitar revisión por cuidados intensivos si no hay estabilización en dos horas.",
+      "Alto fluxo. Pedir avaliação por cuidados intensivos na ausência de estabilização em duas horas."
+    ],
+    [
+      "ab81207fb4cfcb",
+      "https://www.resus.org.uk/print/pdf/node/36439#page=44",
+      "Ventilación del niño previamente sano. Volumen corriente por peso ideal y presión positiva al final de la espiración.",
+      "Ventilação da criança previamente saudável. Volume corrente por peso ideal e pressão positiva no fim da expiração."
+    ],
+    [
+      "c91cf3490d9699",
+      "https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/High_flow_nasal_prong_%28HFNP%29_therapy/",
+      "Revisión a las dos horas y consideración de traslado a las cuatro. No demorar la escalada ante deterioro.",
+      "Revisão às duas horas e ponderação de transferência às quatro. Não atrasar a escalada em caso de deterioração."
+    ]
+  ],
+  "pediatric-cns-infection": [
+    [
+      "c9258a24df486e",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Meningitis_encephalitis/",
+      "RCH. Plazo desde la decisión de tratar. Esta cita no verifica el plazo de NICE desde la llegada.",
+      "RCH. Prazo a partir da decisão de tratar. Esta referência não verifica o prazo do NICE desde a chegada."
+    ],
+    [
+      "bbbc5d9d1d1501",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Meningitis_encephalitis/",
+      "Meningitis desde los 2 meses. Alternativas, intervalos y máximos de ceftriaxona y cefotaxima y criterio microbiológico para añadir vancomicina.",
+      "Meningite a partir dos 2 meses. Alternativas, intervalos e limites de ceftriaxona e cefotaxima e critério microbiológico para adicionar vancomicina."
+    ],
+    [
+      "c1eda3d76befba",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Meningitis_encephalitis/",
+      "Lactante menor de 2 meses. La tabla distingue más de 4 semanas por edad exacta. Comprobar restricciones de ceftriaxona y edad gestacional.",
+      "Lactente com menos de 2 meses. A tabela distingue a idade superior a 4 semanas. Verificar as restrições da ceftriaxona e a idade gestacional."
+    ],
+    [
+      "59d54281965bf5",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Acute_meningococcal_disease/",
+      "Enfermedad meningocócica. Ceftriaxona y cefotaxima según edad y límites de la tabla del RCH.",
+      "Doença meningocócica. Ceftriaxona e cefotaxima conforme a idade e os limites da tabela do RCH."
+    ],
+    [
+      "5361edeeddf901",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Meningitis_encephalitis/",
+      "Dexametasona adyuvante desde los 2 meses. Dosis, máximo, intervalo y duración para sospecha de meningitis bacteriana.",
+      "Dexametasona adjuvante a partir dos 2 meses. Dose, limite, intervalo e duração na suspeita de meningite bacteriana."
+    ],
+    [
+      "53cc12b38c4dee",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Meningitis_encephalitis/",
+      "Encefalitis. La pauta de aciclovir distingue edad gestacional y corregida. No generalizar el intervalo de 8 h a prematuros de menos de 30 semanas.",
+      "Encefalite. O esquema de aciclovir distingue a idade gestacional e a corrigida. Não generalizar o intervalo de 8 h a prematuros com menos de 30 semanas."
+    ]
+  ],
+  "pediatric-dka": [
+    [
+      "1fab7b460d0788",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Tríada diagnóstica pediátrica",
+      "RCH · Tríade diagnóstica pediátrica"
+    ],
+    [
+      "56a124aa9e36d5",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Expansión inicial con signos de hipoperfusión",
+      "RCH · Expansão inicial com sinais de hipoperfusão"
+    ],
+    [
+      "e631d1b9284458",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Potasio, diuresis y límites de reposición",
+      "RCH · Potássio, diurese e limites de reposição"
+    ],
+    [
+      "bcef1aff7b1a3b",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Insulina tras la primera hora de hidratación",
+      "RCH · Insulina após a primeira hora de hidratação"
+    ],
+    [
+      "ea5415ebc68793",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Concentraciones de insulina y preparación para bomba",
+      "RCH · Concentrações de insulina e preparação para bomba"
+    ],
+    [
+      "333fe90006a7bd",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Aporte de glucosa según glucemia y acidosis",
+      "RCH · Aporte de glicose conforme glicemia e acidose"
+    ],
+    [
+      "5a95c656d828e1",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Hipoglucemia durante el tratamiento",
+      "RCH · Hipoglicemia durante o tratamento"
+    ],
+    [
+      "9513367f010ba4",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Corrección del sodio por glucemia",
+      "RCH · Correção do sódio pela glicemia"
+    ],
+    [
+      "595db4a187d62c",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Sospecha de lesión cerebral y terapia hiperosmolar",
+      "RCH · Suspeita de lesão cerebral e terapêutica hiperosmolar"
+    ],
+    [
+      "304b07afffdd1a",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Transición a insulina rápida subcutánea",
+      "RCH · Transição para insulina rápida subcutânea"
+    ],
+    [
+      "cb47cdd342a3f8",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+      "RCH · Control de potasio y solapamiento de insulina rápida",
+      "RCH · Vigilância do potássio e sobreposição de insulina rápida"
+    ]
+  ],
+  "pediatric-sepsis": [
+    [
+      "0c284a8586a7e3",
+      "https://www.nice.org.uk/guidance/ng254/resources/suspected-sepsis-in-under-16s-recognition-diagnosis-and-early-management-pdf-66144017065669#page=33",
+      "NG254, apartado 1.8.8. Ceftriaxona para sepsis comunitaria desde los 28 días hasta antes de los 16 años.",
+      "NG254, secção 1.8.8. Ceftriaxona para sépsis comunitária a partir dos 28 dias e antes dos 16 anos."
+    ],
+    [
+      "86a355f6d9fb99",
+      "https://www.nice.org.uk/guidance/ng254/resources/suspected-sepsis-in-under-16s-recognition-diagnosis-and-early-management-pdf-66144017065669#page=33",
+      "NG254, apartado 1.8.6. Requisitos de edad corregida y calcio IV en neonatos. Comprobar las restricciones adicionales del producto.",
+      "NG254, secção 1.8.6. Idade corrigida e cálcio IV em recém-nascidos. Verificar as restrições adicionais do produto."
+    ],
+    [
+      "248292cbb059b8",
+      "https://www.nice.org.uk/guidance/ng254/resources/suspected-sepsis-in-under-16s-recognition-diagnosis-and-early-management-pdf-66144017065669#page=33",
+      "Criterio de edad de NG254. La concordancia de ambos catálogos se documenta por separado en la revisión interna del 16/11/2026.",
+      "Critério etário da NG254. A concordância dos dois catálogos consta da revisão interna de 16/11/2026."
+    ],
+    [
+      "1392237a77962c",
+      "https://www.medicines.org.uk/emc/product/15101/smpc",
+      "Ficha de ceftriaxona, apartado 4.2. Selección de pauta de adulto a partir de 50 kg según indicación.",
+      "Resumo da ceftriaxona, secção 4.2. Seleção de esquema de adulto a partir de 50 kg conforme a indicação."
+    ],
+    [
+      "cfb06961ec96f5",
+      "https://www.medicines.org.uk/emc/product/15101/smpc",
+      "Restricciones de reconstitución y administración con calcio IV. Contraindicación neonatal si se prevé calcio IV.",
+      "Restrições de reconstituição e administração com cálcio IV. Contraindicação neonatal se estiver previsto cálcio IV."
+    ]
+  ],
+  "pediatric-hematology-oncology-emergencies": [
+    [
+      "eb82fc48307fda",
+      "https://www.rch.org.au/clinicalguide/guideline_index/febrile_neutropenia/",
+      "RCH. Definición de fiebre y neutropenia en oncología pediátrica.",
+      "RCH. Definição de febre e neutropenia em oncologia pediátrica."
+    ],
+    [
+      "dc0c35beab925f",
+      "https://www.rch.org.au/clinicalguide/guideline_index/febrile_neutropenia/",
+      "Primer antibiótico IV en 30 min con sepsis o compromiso sistémico y en 60 min si estable.",
+      "Primeiro antibiótico IV em 30 min com sépsis ou compromisso sistémico e em 60 min se estável."
+    ],
+    [
+      "a37dc3016eeb11",
+      "https://www.rch.org.au/clinicalguide/guideline_index/febrile_neutropenia/",
+      "RCH. Pauta del paciente estable y alternativas ante alergia no grave. Verificar resistencias locales.",
+      "RCH. Esquema para doente estável e alternativas em caso de alergia não grave. Verificar resistências locais."
+    ],
+    [
+      "dd57193576012f",
+      "https://www.rch.org.au/clinicalguide/guideline_index/febrile_neutropenia/",
+      "Alergia inmediata grave. Dosis, intervalos y máximos de ciprofloxacino y vancomicina del RCH. Monitorizar vancomicina.",
+      "Alergia imediata grave. Doses, intervalos e limites de ciprofloxacina e vancomicina do RCH. Monitorizar vancomicina."
+    ],
+    [
+      "2aad2fee2b4b62",
+      "https://www.rch.org.au/clinicalguide/guideline_index/febrile_neutropenia/",
+      "Amikacina adicional según riesgo, edad y límite por dosis. Revisar función renal y compatibilidad de la vía.",
+      "Amicacina adicional conforme o risco, idade e limite por dose. Rever função renal e compatibilidade da via."
+    ],
+    [
+      "d17bdd1052b2dc",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Oncological_emergencies__Hyperleukocytosis/",
+      "Hiperleucocitosis. Hidratación por superficie corporal sin potasio añadido.",
+      "Hiperleucocitose. Hidratação por superfície corporal sem adição de potássio."
+    ],
+    [
+      "63788eb8856df1",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Oncological_emergencies__Hyperleukocytosis/",
+      "Riesgo de hiperviscosidad. Solo si son imprescindibles, hematíes en alícuotas de 5–10 mL/kg con oncología.",
+      "Risco de hiperviscosidade. Apenas se indispensáveis, eritrócitos em alíquotas de 5–10 mL/kg com oncologia."
+    ],
+    [
+      "0c075c36ba59bc",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Sickle_cell_disease/",
+      "Dolor vasooclusivo. Morfina IV por dosis. La cita no fija un calendario automático de repetición.",
+      "Dor vaso-oclusiva. Morfina IV por dose. A referência não define um esquema automático de repetição."
+    ]
+  ],
+  "pediatric-drowning-hypothermia": [
+    [
+      "91c5bcc2554ebf",
+      "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "Hipotermia entre 30 y 35 °C. Intervalos específicos de adrenalina y amiodarona.",
+      "Hipotermia entre 30 e 35 °C. Intervalos específicos de adrenalina e amiodarona."
+    ],
+    [
+      "294796bd60505a",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Near_Drowning/",
+      "Ahogamiento. Observación desde el momento del incidente y criterios de alta del RCH.",
+      "Afogamento. Observação desde o momento do incidente e critérios de alta do RCH."
+    ]
+  ],
+  "pediatric-foreign-body-emergencies": [
+    [
+      "4357ecbec49087",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Foreign_body_ingestion/",
+      "Pila de botón en esófago. Extracción urgente y ventana de dos horas.",
+      "Pilha botão no esófago. Remoção urgente e janela de duas horas."
+    ],
+    [
+      "b96cc6cc1abbac",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Foreign_body_ingestion/",
+      "Miel durante la espera de extracción de pila esofágica. Edad, tiempo desde la ingesta y límite de dosis. No retrasar la extracción.",
+      "Mel enquanto se aguarda remoção de pilha esofágica. Idade, tempo desde a ingestão e limite de doses. Não atrasar a remoção."
+    ]
+  ],
+  "pediatric-hypertensive-emergency": [
+    [
+      "3c62456d4510e1",
+      "https://publications.aap.org/pediatrics/article-pdf/140/3/e20171904/1104403/peds_20171904.pdf#page=45",
+      "AAP. En las primeras 8 h, como máximo el 25 % del descenso previsto, no de la presión inicial.",
+      "AAP. Nas primeiras 8 h, no máximo 25 % da redução planeada, não da pressão inicial."
+    ],
+    [
+      "212a712d473e64",
+      "https://pch.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/MedicationMonographs/Labetalol.pdf#page=2",
+      "Labetalol IV desde 4 semanas. Intervalo de perfusión y límite de velocidad inicial, no dosis de inicio.",
+      "Labetalol IV a partir das 4 semanas. Intervalo de perfusão e limite da velocidade inicial, não dose inicial."
+    ],
+    [
+      "684a5fdd1584fd",
+      "https://pch.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/MedicationMonographs/Labetalol.pdf#page=3",
+      "Concentraciones de labetalol según acceso periférico o central y volumen final.",
+      "Concentrações de labetalol conforme o acesso periférico ou central e volume final."
+    ],
+    [
+      "fd18d109bd385a",
+      "https://pch.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/MedicationMonographs/Hydralazine.pdf#page=2",
+      "Hidralazina IV intermitente. Dosis por peso, máximo por dosis e intervalo habitual.",
+      "Hidralazina IV intermitente. Dose por peso, máximo por dose e intervalo habitual."
+    ],
+    [
+      "a49727347f18e3",
+      "https://pch.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/MedicationMonographs/Hydralazine.pdf#page=2",
+      "Hidralazina en perfusión. Diferenciar hasta 50 kg inclusive de más de 50 kg. Las unidades cambian.",
+      "Hidralazina em perfusão. Distinguir até 50 kg inclusive de mais de 50 kg. As unidades mudam."
+    ],
+    [
+      "4b0d0a125010af",
+      "https://pch.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/MedicationMonographs/Labetalol.pdf#page=3",
+      "Concentraciones del PCH. Ejemplo de 10 kg recalculado por separado, no pauta del hospital.",
+      "Concentrações do PCH. Exemplo de 10 kg recalculado separadamente, não é um esquema do hospital."
+    ],
+    [
+      "dc5384eba3547f",
+      "https://pch.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/MedicationMonographs/Labetalol.pdf#page=3",
+      "Preparación de labetalol por acceso y líquidos compatibles. La compatibilidad no demuestra estabilidad.",
+      "Preparação de labetalol por acesso e soluções compatíveis. A compatibilidade não demonstra estabilidade."
+    ],
+    [
+      "6a18085412bad2",
+      "https://pch.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/MedicationMonographs/Hydralazine.pdf#page=2",
+      "Hidralazina. Máximo diario habitual en la página 2 y dilución con cloruro sódico en la página 3.",
+      "Hidralazina. Máximo diário habitual na página 2 e diluição com cloreto de sódio na página 3."
+    ]
+  ],
+  "pediatric-major-trauma": [
+    [
+      "da23e8c6dfdb62",
+      "https://www.rch.org.au/trauma-service/manual/primary-and-secondary-survey/",
+      "Traumatismo infantil. Elección de líquido inicial según sangrado y volumen de concentrado de hematíes.",
+      "Trauma pediátrico. Escolha do fluido inicial conforme a hemorragia e volume de concentrado eritrocitário."
+    ],
+    [
+      "60d55d784356b7",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Trauma__Tertiary_Survey/",
+      "RCH especifica iniciar la valoración terciaria en 24 horas desde la llegada. No establece en esa frase el plazo de finalización.",
+      "O RCH indica iniciar a avaliação terciária nas 24 horas após a chegada. Essa frase não fixa o prazo de conclusão."
+    ]
+  ],
+  "pediatric-head-injury": [
+    [
+      "5410949269a2c8",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Head_injury/",
+      "Traumatismo craneal leve con factores de riesgo. Duración de observación e intervalo inicial de controles neurológicos.",
+      "Traumatismo craniano ligeiro com fatores de risco. Duração da observação e intervalo inicial dos controlos neurológicos."
+    ],
+    [
+      "ac0fdf99fbe36d",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Head_injury/",
+      "Alta tras observación. Recuperación de conciencia y conducta habituales y tolerancia oral.",
+      "Alta após observação. Recuperação da consciência e do comportamento habituais e tolerância oral."
+    ]
+  ],
+  "pediatric-abdominal-surgical-emergencies": [
+    [
+      "756bfa4adf363b",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Acute_scrotal_pain_or_swelling/",
+      "Sospecha de torsión testicular. Valoración quirúrgica urgente y ventana temporal de viabilidad.",
+      "Suspeita de torção testicular. Avaliação cirúrgica urgente e janela temporal de viabilidade."
+    ]
+  ],
+  "pediatric-adrenal-crisis": [
+    [
+      "d180463e687b14",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Adrenal_crisis_and_acute_adrenal_insufficiency/",
+      "Hidrocortisona inicial IV o IM por edad en crisis suprarrenal. Priorizar el plan individual.",
+      "Hidrocortisona inicial IV ou IM por idade na crise suprarrenal. Dar prioridade ao plano individual."
+    ],
+    [
+      "9adacd7f9433c2",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Adrenal_crisis_and_acute_adrenal_insufficiency/",
+      "Hidrocortisona posterior por edad cada seis horas. No confundir con la dosis inicial.",
+      "Hidrocortisona subsequente por idade de seis em seis horas. Distinguir da dose inicial."
+    ],
+    [
+      "9543e8cf6bbabc",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Adrenal_crisis_and_acute_adrenal_insufficiency/",
+      "Choque o deshidratación moderada a grave. Bolo, reevaluación y composición del líquido para déficit restante y mantenimiento.",
+      "Choque ou desidratação moderada a grave. Bólus, reavaliação e composição da solução para o défice restante e manutenção."
+    ],
+    [
+      "5a460887151ae3",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Adrenal_crisis_and_acute_adrenal_insufficiency/",
+      "RCH. Ajuste oral por enfermedad leve o moderada y transición a vía parenteral si persisten los vómitos.",
+      "RCH. Ajuste oral na doença ligeira ou moderada e transição para via parentérica se persistirem os vómitos."
+    ],
+    [
+      "37deb0254a213d",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Adrenal_crisis_and_acute_adrenal_insufficiency/",
+      "Plan individual, control de glucemia y límite de aumento de sodio en 24 horas. La cita no compara regímenes de otros centros.",
+      "Plano individual, controlo da glicemia e limite de subida do sódio em 24 horas. A referência não compara esquemas de outros centros."
+    ]
+  ],
+  "pediatric-burns": [
+    [
+      "7409558eb9b3b2",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Burns/",
+      "Enfriamiento con agua corriente, ventana temporal y prevención de hipotermia.",
+      "Arrefecimento com água corrente, intervalo temporal e prevenção de hipotermia."
+    ],
+    [
+      "96e5bd509c688c",
+      "https://www.rch.org.au/uploadedFiles/Main/Content/clinicalguide/guideline_index/burns_assessment.pdf#page=1",
+      "Fórmula inicial por peso y superficie quemada y mitad del volumen. La lámina no valida el cálculo de mantenimiento adicional.",
+      "Fórmula inicial por peso e superfície queimada e metade do volume. O esquema não valida o cálculo da manutenção adicional."
+    ],
+    [
+      "637f57c3c64cc3",
+      "https://www.rch.org.au/uploadedFiles/Main/Content/clinicalguide/guideline_index/burns_assessment.pdf#page=1",
+      "Discrepancia. El esquema RCH descuenta los líquidos previos y limita a 7 h el tiempo transcurrido usado en el cálculo. No extrapolar la fórmula del resumen al final de la octava hora.",
+      "Divergência. O esquema RCH desconta os fluidos anteriores e limita a 7 h o tempo decorrido usado no cálculo. Não extrapolar a fórmula do resumo para o final da oitava hora."
+    ],
+    [
+      "e7350b72ca78e5",
+      "https://www.rch.org.au/uploadedFiles/Main/Content/clinicalguide/guideline_index/burns_assessment.pdf#page=1",
+      "Reevaluación tras una a dos horas y objetivo pediátrico de diuresis. Ajustar con el equipo de quemados.",
+      "Reavaliação após uma a duas horas e objetivo pediátrico de diurese. Ajustar com a equipa de queimados."
+    ]
+  ],
+  "pediatric-toxicology": [
+    [
+      "0e711549a67c5f",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Use_of_Activated_Charcoal_in_Poisonings/",
+      "Carbón activado en pediatría. Uso muy limitado y consulta previa a toxicología.",
+      "Carvão ativado em pediatria. Utilização muito limitada e consulta prévia de toxicologia."
+    ],
+    [
+      "ab7d9608df8078",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Paracetamol_Poisoning/",
+      "Paracetamol de liberación inmediata. Momento de la analítica y excepción de formulaciones líquidas en niños pequeños.",
+      "Paracetamol de libertação imediata. Momento da análise e exceção para formulações líquidas em crianças pequenas."
+    ],
+    [
+      "4110078a498c09",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Paracetamol_Poisoning/",
+      "Acetilcisteína IV en dos etapas. Dosis, tiempos y volúmenes máximos de cada etapa. No mezclar esquemas.",
+      "Acetilcisteína IV em duas etapas. Doses, tempos e volumes máximos de cada etapa. Não misturar esquemas."
+    ],
+    [
+      "aa201eb210031e",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Tricyclic_Antidepressant_%28TCA%29_Poisoning/",
+      "Antidepresivos tricíclicos. Indicación de bicarbonato por ensanchamiento del QRS o arritmia ventricular y dosis inicial.",
+      "Antidepressivos tricíclicos. Indicação de bicarbonato por alargamento do QRS ou arritmia ventricular e dose inicial."
+    ],
+    [
+      "f1519eae8ba3dd",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Paracetamol_Poisoning/",
+      "Ingesta potencialmente tóxica. Evitar retrasar acetilcisteína si el resultado no estará disponible en ocho horas.",
+      "Ingestão potencialmente tóxica. Evitar atrasar a acetilcisteína se o resultado não estiver disponível em oito horas."
+    ]
+  ],
+  "pediatric-acute-asthma": [
+    [
+      "2dc4ac76909549",
+      "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=225",
+      "Discrepancia en menores de 6 años. La expresión «4 o más» omite los límites por gravedad y respuesta. Ver la pauta diferenciada antes de usar el resumen.",
+      "Divergência em menores de 6 anos. A expressão «4 ou mais» omite os limites por gravidade e resposta. Consultar o esquema diferenciado antes de usar o resumo."
+    ],
+    [
+      "c18792bd478b35",
+      "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=226",
+      "Ipratropio en niños de hasta 5 años. Presentación inhalada y nebulizada como complemento del broncodilatador.",
+      "Ipratrópio em crianças até aos 5 anos. Formulações inalada e nebulizada como complemento do broncodilatador."
+    ],
+    [
+      "6f853420d342ad",
+      "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=228",
+      "Corticoide sistémico hasta los 5 años. Límites distintos antes y después de cumplir los 2 años.",
+      "Corticosteroide sistémico até aos 5 anos. Limites diferentes antes e a partir dos 2 anos."
+    ],
+    [
+      "f90e0911f4c17a",
+      "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=178",
+      "Corticoides sistémicos de 6 a 11 años. Alternativas orales, máximos y duración.",
+      "Corticosteroides sistémicos dos 6 aos 11 anos. Alternativas orais, limites e duração."
+    ],
+    [
+      "a1b23514837634",
+      "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=226",
+      "Magnesio IV en la crisis grave desde los 2 años. Dosis única, máximo y tiempo de perfusión en el apartado de menores de 6 años.",
+      "Magnésio IV na crise grave a partir dos 2 anos. Dose única, máximo e tempo de perfusão na secção de menores de 6 anos."
+    ],
+    [
+      "3558d43d325e4c",
+      "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=226",
+      "Reevaluación de la respuesta, saturación y necesidad persistente de broncodilatador en menores de 6 años.",
+      "Reavaliação da resposta, saturação e necessidade persistente de broncodilatador em menores de 6 anos."
+    ],
+    [
+      "72eb986cbf861f",
+      "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=179",
+      "Prioridad de la adrenalina en anafilaxia con asma y secuencia del broncodilatador. No cubre todos los criterios de alta.",
+      "Prioridade da adrenalina na anafilaxia com asma e sequência do broncodilatador. Não abrange todos os critérios de alta."
+    ]
+  ],
+  "pediatric-emergency-medications": [
+    [
+      "e4565bccc3b515",
+      "https://sccm.org/SCCM/media/SCCM/PDFs/Portuguese-Translation-PANDEM-Guidelines.pdf#page=14",
+      "PANDEM. Límites de dosis y tiempo de la sugerencia pediátrica. No elimina las restricciones de la ficha de propofol.",
+      "PANDEM. Limites de dose e tempo da sugestão pediátrica. Não elimina as restrições da ficha de propofol."
+    ],
+    [
+      "f30a2caecc2ba8",
+      "https://www.resus.org.uk/sites/default/files/2025-12/Paediatric%20advanced%20life%20support%20algorithm%20Nov%202025%20V2.pdf#page=1",
+      "Bradicardia pediátrica y mala perfusión. Comprobar respuesta a oxigenación y ventilación antes de aplicar el umbral.",
+      "Bradicardia pediátrica e má perfusão. Verificar resposta à oxigenação e ventilação antes de aplicar o limiar."
+    ],
+    [
+      "b468dfb6dd5a07",
+      "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
+      "Mantenimiento pediátrico diario según Holliday y Segar. Diferenciar de reanimación y reposición de déficit.",
+      "Manutenção pediátrica diária segundo Holliday e Segar. Distinguir de reanimação e reposição do défice."
+    ],
+    [
+      "2d8a597eda3bfb",
+      "https://www.nice.org.uk/guidance/CG84/chapter/recommendations",
+      "Gastroenteritis en menores de cinco años. Déficit IV diferenciado según choque inicial, sin hipernatremia.",
+      "Gastroenterite em menores de cinco anos. Défice IV diferenciado conforme o choque inicial, sem hipernatremia."
+    ],
+    [
+      "003784cb3a9808",
+      "https://github.com/JuanCopado/Emergency/blob/408b4156c01047c4b4c6a97274d5060216fbc5a9/clinical/qa/PEDIATRIC_OUTPATIENT_PEDIATRIC_CLINICAL_REVIEW.md",
+      "Registro interno de revisión del catálogo ambulatorio pediátrico. No valida cada pauta individual ni la concentración dispensada.",
+      "Registo interno de revisão do catálogo pediátrico ambulatório. Não valida cada esquema individual nem a concentração dispensada."
+    ],
+    [
+      "ddc891ba3a0b04",
+      "https://www.resus.org.uk/sites/default/files/2025-12/Paediatric%20advanced%20life%20support%20algorithm%20Nov%202025%20V2.pdf#page=1",
+      "Dosis de adrenalina por peso en parada pediátrica. Ejemplo de 20 kg recalculado, volumen condicionado a la concentración exacta.",
+      "Dose de adrenalina por peso na paragem pediátrica. Exemplo de 20 kg recalculado, volume condicionado à concentração exata."
+    ]
+  ],
+  "pediatric-iv-fluid-therapy": [
+    [
+      "e3ef70a1d8f2cc",
+      "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
+      "NICE NG29 §1.3 · Sodio del cristaloide de reanimación",
+      "NICE NG29 §1.3 · Sódio do cristaloide de reanimação"
+    ],
+    [
+      "0d567fae2a13b1",
+      "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
+      "NICE NG29 §1.3 · Bolo IV, reevaluación y consulta intensiva",
+      "NICE NG29 §1.3 · Bólus IV, reavaliação e consulta intensiva"
+    ],
+    [
+      "c8b56e3ed44e97",
+      "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "Choque cardiogénico. Individualizar la necesidad de líquidos. El bolo reducido es un ejemplo condicionado.",
+      "Choque cardiogénico. Individualizar a necessidade de fluidos. O bólus reduzido é um exemplo condicionado."
+    ],
+    [
+      "85c39fc7ebe6aa",
+      "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "Choque hemorrágico. Límite de cristaloides y prioridad de los hemoderivados tan pronto como estén disponibles.",
+      "Choque hemorrágico. Limite de cristaloides e prioridade dos componentes sanguíneos assim que disponíveis."
+    ],
+    [
+      "e561f06ee3dae0",
+      "https://www.nice.org.uk/guidance/CG84/chapter/recommendations",
+      "NICE CG84 · Menores de 5 años · rehidratación oral",
+      "NICE CG84 · Menores de 5 anos · reidratação oral"
+    ],
+    [
+      "5b6965dc1ee89c",
+      "https://www.nice.org.uk/guidance/CG84/chapter/recommendations",
+      "NICE CG84 §1.3.3 · Menores de 5 años · choque y reevaluación",
+      "NICE CG84 §1.3.3 · Menores de 5 anos · choque e reavaliação"
+    ],
+    [
+      "7b068a5fb9d285",
+      "https://www.nice.org.uk/guidance/CG84/chapter/recommendations",
+      "NICE CG84 §1.3.3 · Menores de 5 años · reposición IV sin hipernatremia",
+      "NICE CG84 §1.3.3 · Menores de 5 anos · reposição IV sem hipernatremia"
+    ],
+    [
+      "0f3b103790b2ef",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Intravenous_Fluids/",
+      "Deshidratación sin un protocolo específico. Fracción del déficit que se repone en las primeras 24 horas y reevaluación.",
+      "Desidratação sem protocolo específico. Fração do défice a repor nas primeiras 24 horas e reavaliação."
+    ],
+    [
+      "e7cfa45d6988e0",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Hypernatraemia/",
+      "RCH · Límite de descenso de sodio en hipernatremia",
+      "RCH · Limite de descida do sódio na hipernatremia"
+    ],
+    [
+      "1a46f7f654e4b7",
+      "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
+      "NICE NG29 · Hiponatremia aguda sintomática · NaCl al 2,7 %",
+      "NICE NG29 · Hiponatremia aguda sintomática · NaCl a 2,7 %"
+    ],
+    [
+      "9bf39f5411146f",
+      "https://www.ispad.org/static/6dd62eae-c8cb-4b4a-84e1efc768505746/Ch11PediatricDiabetes.pdf#page=2",
+      "Cetoacidosis diabética. Secuencia de líquidos antes de la insulina, duración del bolo y reposición posterior. No verifica los umbrales específicos del RCH.",
+      "Cetoacidose diabética. Sequência de fluidos antes da insulina, duração do bólus e reposição posterior. Não verifica os limiares específicos do RCH."
+    ],
+    [
+      "3a257ea9087886",
+      "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
+      "NICE NG29 §1.4 · Holliday-Segar diario",
+      "NICE NG29 §1.4 · Holliday-Segar diário"
+    ],
+    [
+      "0842a8837ce867",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Intravenous_Fluids/",
+      "Método de mantenimiento y déficit. Ejemplos aritméticos recalculados. Esta fuente no confirma el tiempo del bolo ni la pauta oral.",
+      "Método de manutenção e défice. Exemplos aritméticos recalculados. Esta referência não confirma o tempo do bólus nem o esquema oral."
+    ],
+    [
+      "32bee954b08856",
+      "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
+      "NICE NG29 · Concentración específica del 2,7 %, sin conversión al 3 %",
+      "NICE NG29 · Concentração específica de 2,7 %, sem conversão para 3 %"
+    ],
+    [
+      "fd24c8f08ced99",
+      "https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-the-management-of-sepsis-and-septic-shock-in",
+      "SSC pediátrica 2026 · Bolos según hipotensión y acceso a UCI",
+      "SSC pediátrica 2026 · Bólus conforme hipotensão e acesso a cuidados intensivos"
+    ]
+  ],
+  "pediatric-electrolyte-emergencies": [
+    [
+      "37ea70b084315c",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Hyperkalaemia/",
+      "RCH · Calcio y monitorización en hiperpotasemia",
+      "RCH · Cálcio e monitorização na hipercaliemia"
+    ],
+    [
+      "aceea9924402b0",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Hyperkalaemia/",
+      "RCH · Insulina y glucosa para hiperpotasemia grave",
+      "RCH · Insulina e glicose na hipercaliemia grave"
+    ],
+    [
+      "c10736b8312d60",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Hypokalaemia/",
+      "RCH · Reposición oral de potasio",
+      "RCH · Reposição oral de potássio"
+    ],
+    [
+      "809d500215569b",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Hypokalaemia/",
+      "RCH · Límites de perfusión de potasio según área asistencial",
+      "RCH · Limites de perfusão de potássio por área assistencial"
+    ],
+    [
+      "8594d446a229da",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Hypomagnesaemia/",
+      "RCH · Magnesio por vía oral e intravenosa",
+      "RCH · Magnésio por via oral e intravenosa"
+    ],
+    [
+      "6a34c47a60be06",
+      "https://www.medicines.org.uk/emc/product/6264/smpc",
+      "Ficha británica · Gluconato cálcico al 10 % en hipocalcemia sintomática",
+      "Ficha britânica · Gluconato de cálcio a 10 % na hipocalcemia sintomática"
+    ],
+    [
+      "d366b2e6135566",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Hypernatraemia/",
+      "RCH · Corrección gradual de hipernatremia",
+      "RCH · Correção gradual da hipernatremia"
+    ],
+    [
+      "43ef8b8ffdcf41",
+      "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
+      "NICE NG29 · Hiponatremia sintomática durante fluidoterapia IV",
+      "NICE NG29 · Hiponatremia sintomática durante fluidoterapia IV"
+    ],
+    [
+      "4d5309199decd1",
+      "https://www.rch.org.au/clinicalguide/guideline_index/hypoglycaemia_guideline/",
+      "RCH · Hipoglucemia grave, glucosa intravenosa",
+      "RCH · Hipoglicemia grave, glicose intravenosa"
+    ]
+  ],
+  "pediatric-blood-transfusion-major-hemorrhage": [
+    [
+      "f2860f242cc4b1",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Major_paediatric_trauma_the_primary_survey/",
+      "Traumatismo pediátrico. Concentrado de hematíes ante sangrado persistente visible o sospecha de hemorragia oculta.",
+      "Trauma pediátrico. Concentrado eritrocitário em caso de hemorragia visível persistente ou suspeita de hemorragia oculta."
+    ],
+    [
+      "41025281f55aa2",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Blood_product_prescription/",
+      "Hematíes en menores de 20 kg sin sangrado activo. Fórmula con incremento de hemoglobina en g/L.",
+      "Eritrócitos em crianças com menos de 20 kg sem hemorragia ativa. Fórmula com aumento da hemoglobina em g/L."
+    ],
+    [
+      "36c37140221016",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Blood_product_prescription/",
+      "Plaquetas. La tabla distingue menos de 15 kg y más de 15 kg. Confirmar localmente la pauta para exactamente 15 kg.",
+      "Plaquetas. A tabela distingue menos de 15 kg e mais de 15 kg. Confirmar localmente o esquema para exatamente 15 kg."
+    ],
+    [
+      "64b67d78b5f2d4",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Blood_product_prescription/",
+      "Plasma fresco congelado. Indicaciones, volumen por peso y velocidad habitual en la tabla de prescripción.",
+      "Plasma fresco congelado. Indicações, volume por peso e velocidade habitual na tabela de prescrição."
+    ],
+    [
+      "70cc9921e1707b",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Blood_product_prescription/",
+      "Crioprecipitado. Volumen, fibrinógeno en hemorragia activa e hiperfibrinólisis en hemorragia masiva.",
+      "Crioprecipitado. Volume, fibrinogénio na hemorragia ativa e hiperfibrinólise na hemorragia maciça."
+    ],
+    [
+      "8a3033c0807dae",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Blood_product_prescription/",
+      "Ejemplo publicado de 10 kg sin hemorragia. El ejemplo traumático de 12 kg se recalculó a partir de la guía de trauma citada por separado.",
+      "Exemplo publicado de 10 kg sem hemorragia. O exemplo de trauma de 12 kg foi recalculado a partir da orientação de trauma citada em separado."
+    ]
+  ],
+  "febrile-infant-0-90-days": [
+    [
+      "710845babf7ee6",
+      "https://cps.ca/en/documents/position/management-of-well-appearing-febrile-young-infants-aged-90-days",
+      "CPS. Alcance hasta los 90 días, temperatura rectal y distinción del lactante con mal estado general.",
+      "CPS. Âmbito até aos 90 dias, temperatura retal e distinção do lactente com mau estado geral."
+    ],
+    [
+      "b88c149bf1b813",
+      "https://cps.ca/en/documents/position/management-of-well-appearing-febrile-young-infants-aged-90-days",
+      "Lactantes de 0 a 28 días. Estudios iniciales y decisión sobre punción lumbar según riesgo.",
+      "Lactentes dos 0 aos 28 dias. Estudos iniciais e decisão de punção lombar conforme o risco."
+    ],
+    [
+      "0cac2d974d31e4",
+      "https://cps.ca/en/documents/position/management-of-well-appearing-febrile-young-infants-aged-90-days",
+      "Lactantes de 29 a 60 días. Estratificación validada y conducta según riesgo de infección invasiva.",
+      "Lactentes dos 29 aos 60 dias. Estratificação validada e conduta conforme o risco de infeção invasiva."
+    ],
+    [
+      "95eb0e3430b122",
+      "https://cps.ca/en/documents/position/management-of-well-appearing-febrile-young-infants-aged-90-days",
+      "Lactantes de 61 a 90 días. Estudio mínimo de orina y posibilidad de utilizar la vía de 29 a 60 días.",
+      "Lactentes dos 61 aos 90 dias. Estudo mínimo de urina e possibilidade de aplicar a abordagem dos 29 aos 60 dias."
+    ]
+  ],
+  "bronchiolitis": [
+    [
+      "334d02aa3b156b",
+      "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+      "Bronquiolitis. Criterios de alta y saturación según edad y enfermedad subyacente, incluido un periodo de sueño.",
+      "Bronquiolite. Critérios de alta e saturação conforme a idade e a doença subjacente, incluindo um período de sono."
+    ]
+  ],
+  "croup": [
+    [
+      "437c014726c398",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Croup_Laryngotracheobronchitis/",
+      "Crup. Estratificación por gravedad y elección de corticoide, dosis y vía.",
+      "Crupe. Estratificação por gravidade e escolha de corticosteroide, dose e via."
+    ],
+    [
+      "27b3f1b3bbcc10",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Croup_Laryngotracheobronchitis/",
+      "Observación tras adrenalina nebulizada y ausencia de estridor en reposo antes del alta.",
+      "Observação após adrenalina nebulizada e ausência de estridor em repouso antes da alta."
+    ],
+    [
+      "d3c33458fdbf34",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Croup_Laryngotracheobronchitis/",
+      "Periodo mínimo de observación y circunstancias que justifican prolongarlo tras adrenalina nebulizada.",
+      "Período mínimo de observação e circunstâncias que justificam o seu prolongamento após adrenalina nebulizada."
+    ]
+  ],
+  "pediatric-dehydration-shock": [
+    [
+      "16845492607500",
+      "https://www.nice.org.uk/guidance/ng254/resources/suspected-sepsis-in-under-16s-recognition-diagnosis-and-early-management-pdf-66144017065669#page=34",
+      "Volumen, plazo y límite por bolo en sepsis pediátrica. No extrapolar a otros tipos de choque.",
+      "Volume, duração e limite por bólus na sépsis pediátrica. Não extrapolar para outros tipos de choque."
+    ],
+    [
+      "16f4186395f2d8",
+      "https://www.nice.org.uk/guidance/ng254/resources/suspected-sepsis-in-under-16s-recognition-diagnosis-and-early-management-pdf-66144017065669#page=34",
+      "NG254. Límite de 250 mL por bolo y ajuste por enfermedad cardiaca o renal.",
+      "NG254. Limite de 250 mL por bólus e ajuste por doença cardíaca ou renal."
+    ]
+  ],
+  "pediatric-shock": [
+    [
+      "4b8628f9075fa6",
+      "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "Choque hemorrágico. Limitar cristaloides y priorizar sangre o componentes disponibles sin esperar a alcanzar el límite.",
+      "Choque hemorrágico. Limitar cristaloides e dar prioridade ao sangue ou componentes disponíveis sem esperar pelo limite."
+    ]
+  ],
+  "pediatric-arrhythmias": [
+    [
+      "c0b60e921fe554",
+      "https://www.resus.org.uk/sites/default/files/2025-12/Paediatric%20advanced%20life%20support%20algorithm%20Nov%202025%20V2.pdf#page=1",
+      "Bradicardia con perfusión deficiente. Umbral para iniciar compresiones tras soporte respiratorio adecuado.",
+      "Bradicardia com perfusão deficiente. Limiar para iniciar compressões após suporte respiratório adequado."
+    ],
+    [
+      "87b5d27787bb03",
+      "https://www.resus.org.uk/sites/default/files/2025-10/Paediatric%20arrhythmia%20algorithm%202025.pdf#page=1",
+      "Taquiarritmia descompensada. Cardioversión sincronizada y energía inicial por peso.",
+      "Taquiarritmia descompensada. Cardioversão sincronizada e energia inicial por peso."
+    ]
+  ],
+  "pediatric-cardiac-arrest": [
+    [
+      "bb9fd7fe2d8f8b",
+      "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "Ritmo no desfibrilable. Adrenalina precoz IV o intraósea, límite por dosis e intervalo.",
+      "Ritmo não desfibrilhável. Adrenalina precoce IV ou intraóssea, limite por dose e intervalo."
+    ],
+    [
+      "89fe87d6361015",
+      "https://www.resus.org.uk/sites/default/files/2025-12/Paediatric%20advanced%20life%20support%20algorithm%20Nov%202025%20V2.pdf#page=1",
+      "Parada pediátrica. Secuencia de adrenalina y amiodarona y máximos distintos tras la tercera y quinta descargas.",
+      "Paragem pediátrica. Sequência de adrenalina e amiodarona e limites distintos após o terceiro e o quinto choques."
+    ]
+  ],
+  "pediatric-status-epilepticus": [
+    [
+      "388f4b98592a21",
+      "https://www2.healthservice.hse.ie/files/584/#page=6",
+      "HSE · Reconocimiento de una convulsión prolongada",
+      "HSE · Identificação de uma convulsão prolongada"
+    ],
+    [
+      "4479e7c6909785",
+      "https://www2.healthservice.hse.ie/files/584/#page=6",
+      "HSE · Glucosa durante una convulsión y nuevo control",
+      "HSE · Glicose durante a convulsão e reavaliação"
+    ],
+    [
+      "712ea3148a7b82",
+      "https://www2.healthservice.hse.ie/files/584/#page=7",
+      "HSE · Midazolam bucal por peso o tramo de edad",
+      "HSE · Midazolam bucal por peso ou grupo etário"
+    ],
+    [
+      "e6ad1bebd97e3f",
+      "https://www2.healthservice.hse.ie/files/584/#page=7",
+      "HSE · Lorazepam IV y dilución",
+      "HSE · Lorazepam IV e diluição"
+    ],
+    [
+      "e303e14ee2bd6b",
+      "https://www2.healthservice.hse.ie/files/584/#page=7",
+      "HSE · Diazepam rectal y límite por dosis",
+      "HSE · Diazepam retal e limite por dose"
+    ],
+    [
+      "0442f5f8e6665d",
+      "https://www2.healthservice.hse.ie/files/584/#page=8",
+      "HSE · Levetiracetam tras dos dosis de benzodiacepina",
+      "HSE · Levetiracetam após duas doses de benzodiazepina"
+    ],
+    [
+      "8d37e7daa702cd",
+      "https://www2.healthservice.hse.ie/files/584/#page=9",
+      "HSE · Fenitoína IV después de levetiracetam",
+      "HSE · Fenitoína IV após levetiracetam"
+    ],
+    [
+      "27a1362793598d",
+      "https://www2.healthservice.hse.ie/files/584/#page=10",
+      "HSE · Lacosamida y valproato bajo supervisión especializada",
+      "HSE · Lacosamida e valproato sob supervisão especializada"
+    ]
+  ],
+  "trauma-major-hemorrhage": [
+    [
+      "305cc1d7d8cd28",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977110/",
+      "Guía europea de trauma, recomendación 23. Selección, ventana y administración del ácido tranexámico.",
+      "Orientação europeia de trauma, recomendação 23. Seleção, janela e administração de ácido tranexâmico."
+    ],
+    [
+      "41403f3a8f9768",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977110/",
+      "Hemorragia mayor con déficit de fibrinógeno. Umbral por Clauss o signos viscoelásticos.",
+      "Hemorragia major com défice de fibrinogénio. Limiar por Clauss ou sinais viscoelásticos."
+    ],
+    [
+      "6b4ba378acf4dc",
+      "https://ccforum.biomedcentral.com/counter/pdf/10.1186/s13054-023-04327-7#page=32",
+      "Recomendación 31. Control de calcio ionizado y corrección de hipocalcemia en trauma mayor.",
+      "Recomendação 31. Monitorização do cálcio ionizado e correção da hipocalcemia no trauma major."
+    ]
+  ],
+  "major-burns": [
+    [
+      "b00f616a871d9e",
+      "https://pubmed.ncbi.nlm.nih.gov/38051821/",
+      "Estimación inicial de la American Burn Association para adultos con superficie quemada de al menos el 20 %.",
+      "Estimativa inicial da American Burn Association para adultos com superfície queimada de pelo menos 20 %."
+    ],
+    [
+      "f66541fafc5a40",
+      "https://pubmed.ncbi.nlm.nih.gov/38051821/",
+      "Ejemplo propio de 80 kg y 30 % recalculado. La referencia respalda el factor inicial, no un ritmo fijo.",
+      "Exemplo próprio de 80 kg e 30 % recalculado. A referência fundamenta o fator inicial, não um débito fixo."
+    ],
+    [
+      "2566b77ffb62ae",
+      "https://aci.health.nsw.gov.au/networks/burn-injury/resources/patient-management/fluid-resuscitation",
+      "Objetivo de diuresis en adultos y ajuste según respuesta. No adoptar el factor de volumen de otro protocolo.",
+      "Objetivo de diurese em adultos e ajuste pela resposta. Não adotar o fator de volume de outro protocolo."
+    ]
+  ],
+  "smoke-inhalation-toxic-injury": [
+    [
+      "1e853d82bef375",
+      "https://www.ema.europa.eu/en/documents/product-information/cyanokit-epar-product-information_en.pdf#page=16",
+      "Exposición a humo en recinto cerrado. Contexto clínico y lactato como indicios de intoxicación por cianuro.",
+      "Exposição a fumo em recinto fechado. Contexto clínico e lactato como indícios de intoxicação por cianeto."
+    ],
+    [
+      "0adb3c0927236c",
+      "https://www.ema.europa.eu/en/documents/product-information/cyanokit-epar-product-information_en.pdf#page=3",
+      "Hidroxocobalamina en adultos. Dosis inicial y volumen de reconstitución del producto de 5 g.",
+      "Hidroxocobalamina em adultos. Dose inicial e volume de reconstituição do produto de 5 g."
+    ],
+    [
+      "f11d390ae6bd8e",
+      "https://www.ema.europa.eu/en/documents/product-information/cyanokit-epar-product-information_en.pdf#page=16",
+      "Precauciones tras exposición a humo. Seguimiento renal durante siete días tras hidroxocobalamina.",
+      "Precauções após exposição a fumo. Vigilância renal durante sete dias após hidroxocobalamina."
+    ]
+  ],
+  "obstetric-emergencies": [
+    [
+      "ff2c6aeac30d92",
+      "https://saferbirth.org/wp-content/uploads/Team-Review-and-Debriefing-Form-Severe-Hypertension-V2-3.2021.pdf#page=4",
+      "Hipertensión grave durante el embarazo y puerperio. Reevaluación a los 15 minutos y tratamiento urgente.",
+      "Hipertensão grave na gravidez e no puerpério. Reavaliação aos 15 minutos e tratamento urgente."
+    ],
+    [
+      "1ca713ce13f8d2",
+      "https://saferbirth.org/wp-content/uploads/ObER_COL_Sesion-5-Version-to-Share-.pdf#page=29",
+      "Algoritmo obstétrico. Secuencia de labetalol, reevaluación y alternativas según acceso venoso.",
+      "Algoritmo obstétrico. Sequência de labetalol, reavaliação e alternativas conforme o acesso venoso."
+    ],
+    [
+      "5fef83ebb4bf34",
+      "https://saferbirth.org/wp-content/uploads/Team-Review-and-Debriefing-Form-Severe-Hypertension-V2-3.2021.pdf#page=4",
+      "Sulfato de magnesio para prevenir convulsiones y precauciones renales. Verificar el esquema completo con obstetricia.",
+      "Sulfato de magnésio para prevenir convulsões e precauções renais. Confirmar o esquema completo com obstetrícia."
+    ],
+    [
+      "a8235456fceaa0",
+      "https://www.health.qld.gov.au/__data/assets/pdf_file/0034/139948/ghdp.pdf#page=35",
+      "Vigilancia obstétrica del magnesio y actuación ante signos de toxicidad. Confirmar presentación de calcio.",
+      "Vigilância obstétrica do magnésio e atuação perante sinais de toxicidade. Confirmar apresentação de cálcio."
+    ]
+  ],
+  "iv-antihypertensive-selection": [
+    [
+      "5b975d5a4bd1a3",
+      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d7c53b1c-b6a5-482a-a7c8-7425d9cd9ef8",
+      "Ficha de labetalol inyectable. Dosis IV sucesivas y límites. Verificar contraindicaciones y objetivo por síndrome.",
+      "Informação do labetalol injetável. Doses IV sucessivas e limites. Verificar contraindicações e objetivo por síndrome."
+    ],
+    [
+      "5131e951065c9e",
+      "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?name=CLEVIPREX&setid=f9290625-b723-4eda-bab8-a97bef6041f6#page=3",
+      "Cleviprex. Concentración de la emulsión y pauta inicial. Comprobar disponibilidad y producto local.",
+      "Cleviprex. Concentração da emulsão e esquema inicial. Confirmar disponibilidade e produto local."
+    ],
+    [
+      "2b196fed546320",
+      "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=457a026c-ebce-4701-9deb-2d7652759a99",
+      "Nitroglicerina IV. Influencia del sistema de administración y ajuste por respuesta. Las mezclas locales requieren verificación.",
+      "Nitroglicerina IV. Influência do sistema de administração e ajuste pela resposta. As misturas locais exigem verificação."
+    ]
+  ],
+  "acute-severe-asthma": [
+    [
+      "3e6950726b0873",
+      "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=187",
+      "GINA 2026, figura 9-6. Salbutamol según gravedad en urgencias. Distinguir riesgo vital de presentación grave.",
+      "GINA 2026, figura 9-6. Salbutamol conforme a gravidade na urgência. Distinguir risco de vida de apresentação grave."
+    ],
+    [
+      "378450302883c7",
+      "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=187",
+      "GINA 2026, figura 9-6. Ipratropio junto a salbutamol y diferencias entre cámara y nebulización.",
+      "GINA 2026, figura 9-6. Ipratrópio associado a salbutamol e diferenças entre câmara e nebulização."
+    ],
+    [
+      "70d1ac51212f1d",
+      "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=178",
+      "Prednisona o prednisolona oral en adultos. Intervalo diario y duración habituales.",
+      "Prednisona ou prednisolona oral em adultos. Intervalo diário e duração habituais."
+    ],
+    [
+      "4930447a665987",
+      "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=189",
+      "Magnesio IV en pacientes seleccionados con mala respuesta. Dosis única y duración. No valida el ejemplo de preparación.",
+      "Magnésio IV em doentes selecionados com resposta insuficiente. Dose única e duração. Não valida o exemplo de preparação."
+    ]
+  ],
+  "copd-exacerbation": [
+    [
+      "fda5cc861138a0",
+      "https://goldcopd.org/wp-content/uploads/2025/11/GOLD-Pocket-Guide-2026-v1.1-20Nov2025_WMV.pdf#page=44",
+      "GOLD. Broncodilatadores de acción corta como tratamiento inicial de la exacerbación.",
+      "GOLD. Broncodilatadores de curta duração como tratamento inicial da exacerbação."
+    ],
+    [
+      "67f74b1cf1f1ca",
+      "https://goldcopd.org/wp-content/uploads/2026/03/GOLD-2026-guidelines-SPANISH-full-version_Final_WMV.pdf#page=115",
+      "GOLD 2026. Equivalente de prednisona y duración del ciclo en la exacerbación de EPOC.",
+      "GOLD 2026. Equivalente de prednisona e duração do ciclo na exacerbação da DPOC."
+    ],
+    [
+      "f5afe34069a3fe",
+      "https://goldcopd.org/wp-content/uploads/2025/11/GOLD-REPORT-2026-v1.2-20Nov2025_WMV.pdf#page=115",
+      "GOLD 2026. Combinación de síntomas que incluye esputo purulento para considerar antibiótico. No selecciona el producto local.",
+      "GOLD 2026. Combinação de sintomas incluindo expetoração purulenta para ponderar antibiótico. Não seleciona o produto local."
+    ],
+    [
+      "f1a0c0f7ccb105",
+      "https://publications.ersnet.org/lookup/pmid/28860265",
+      "ERS/ATS. Ventilación no invasiva binivel en acidosis respiratoria aguda por exacerbación de EPOC.",
+      "ERS/ATS. Ventilação não invasiva binível na acidose respiratória aguda por exacerbação de DPOC."
+    ]
+  ],
+  "life-threatening-hemoptysis": [
+    [
+      "cd534a6a3aebfb",
+      "https://pubmed.ncbi.nlm.nih.gov/30321510/",
+      "Ensayo de tranexámico inhalado en hemoptisis no masiva. Se excluyó la inestabilidad. No extrapolar como tratamiento definitivo.",
+      "Ensaio de ácido tranexâmico inalado na hemoptise não maciça. Excluiu instabilidade. Não extrapolar como tratamento definitivo."
+    ]
+  ],
+  "high-flow-nasal-oxygen": [
+    [
+      "bdd01da80c415b",
+      "https://pubmed.ncbi.nlm.nih.gov/30576221/",
+      "Definición del índice ROX y población de validación con neumonía.",
+      "Definição do índice ROX e população de validação com pneumonia."
+    ],
+    [
+      "5e2a55fa319db6",
+      "https://pubmed.ncbi.nlm.nih.gov/30576221/",
+      "Umbrales temporales del estudio de validación. No son criterios únicos de intubación.",
+      "Limiares temporais do estudo de validação. Não constituem critérios isolados de intubação."
+    ]
+  ],
+  "noninvasive-ventilation": [
+    [
+      "76ae9855082dfd",
+      "https://thorax.bmj.com/content/71/Suppl_2/ii1",
+      "BTS/ICS. Escalada de presión inspiratoria en EPOC y corrección de fugas. No valida una configuración inicial universal.",
+      "BTS/ICS. Aumento da pressão inspiratória na DPOC e correção de fugas. Não valida uma configuração inicial universal."
+    ],
+    [
+      "079a3c6c15ec7a",
+      "https://thorax.bmj.com/content/71/Suppl_2/ii1",
+      "BTS/ICS. Objetivo de saturación del 88–92 % en insuficiencia hipercápnica aguda con ventilación no invasiva.",
+      "BTS/ICS. Objetivo de saturação de 88–92 % em insuficiência hipercápnica aguda com ventilação não invasiva."
+    ]
+  ],
+  "status-epilepticus": [
+    [
+      "451cf0a144d4db",
+      "https://aesnet.org/docs/default-source/pdfs-clinical/42981132_aes_summary_of_antiseizure_medications_available_in_the_united_states_4th_edition_april_2024.pdf?sfvrsn%3D65016203_1=#page=25",
+      "AES, tabla 3. Dosis IV, máximos y repetición de lorazepam y diazepam. No cubre todos los supuestos del enunciado.",
+      "AES, tabela 3. Doses IV, limites e repetição de lorazepam e diazepam. Não abrange todas as situações do enunciado."
+    ],
+    [
+      "3aed7f74f40077",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7241415/",
+      "ESETT. Levetiracetam tras benzodiacepinas, dosis por peso y máximo estudiados desde los 2 años.",
+      "ESETT. Levetiracetam após benzodiazepinas, dose por peso e limite estudados a partir dos 2 anos."
+    ],
+    [
+      "415b6c99db7446",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7241415/",
+      "ESETT. Fosfenitoína desde los 2 años. Dosis y máximo expresados en equivalentes de fenitoína.",
+      "ESETT. Fosfenitoína a partir dos 2 anos. Dose e limite em equivalentes de fenitoína."
+    ],
+    [
+      "97301125a06c61",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7241415/",
+      "ESETT. Valproato desde los 2 años, dosis y máximo del ensayo. Verificar contraindicaciones específicas.",
+      "ESETT. Valproato a partir dos 2 anos, dose e limite do ensaio. Verificar contraindicações específicas."
+    ],
+    [
+      "2a62e74b0c5ccb",
+      "https://www.rightdecisions.scot.nhs.uk/media/02dp40bt/2022-08-status-epilepticus-in-adults-qrg.pdf#page=1",
+      "Fenitoína en adultos con estado epiléptico convulsivo. La guía escocesa respalda la carga de 20 mg/kg, máximo 2 g y límite de 50 mg/min. Los 40 min mínimos son una decisión del proyecto. La ficha británica del producto indica otra carga (10–15 mg/kg). Verificar el protocolo y el producto antes de elegir.",
+      "Fenitoína em adultos com estado de mal epilético convulsivo. A orientação escocesa sustenta a carga de 20 mg/kg, máximo de 2 g e limite de 50 mg/min. A duração mínima de 40 min é uma decisão do projeto. O resumo britânico das características do medicamento indica outra carga (10–15 mg/kg). Verificar o protocolo e o medicamento antes de escolher."
+    ]
+  ],
+  "headache-sah": [
+    [
+      "6171c0c204afde",
+      "https://www.nice.org.uk/guidance/ng228/chapter/Recommendations",
+      "NG228. Tiempo desde el inicio hasta la TC y condiciones para valorar punción lumbar.",
+      "NG228. Tempo desde o início até à TC e condições para ponderar punção lombar."
+    ]
+  ],
+  "traumatic-intracranial-mass-effect": [
+    [
+      "dd043982e8fb4d",
+      "https://www.globalpointofcare.abbott/us/en/product-details/apoc/istat-tbi.html",
+      "i-STAT TBI · Sangre venosa con EDTA, Glasgow 13–15 y ventana de 24 h",
+      "i-STAT TBI · Sangue venoso com EDTA, Glasgow 13–15 e janela de 24 h"
+    ],
+    [
+      "aa8915ba9ffb74",
+      "https://www.globalpointofcare.abbott/us/en/product-details/apoc/istat-tbi.html",
+      "i-STAT TBI · Prueba complementaria para decidir TC, sin autorización de alta",
+      "i-STAT TBI · Teste complementar para decidir TC, sem autorização de alta"
+    ],
+    [
+      "dc7021bdc58aec",
+      "https://github.com/JuanCopado/Emergency/blob/408b4156c01047c4b4c6a97274d5060216fbc5a9/clinical/updates/v136-horta-tce-reconciliation-2026-10-02.md#L3-L16",
+      "Pendiente de original vigente. Transcripción local de fotografía sin versión visible. Solo permite cotejar estabilización y umbrales transcritos.",
+      "Pendente do original vigente. Transcrição local de fotografia sem versão visível. Apenas permite conferir estabilização e limiares transcritos."
+    ],
+    [
+      "c54bfcb7c5dcce",
+      "https://github.com/JuanCopado/Emergency/blob/408b4156c01047c4b4c6a97274d5060216fbc5a9/clinical/updates/v136-horta-tce-reconciliation-2026-10-02.md#L3-L16",
+      "Pendiente de original vigente. Transcripción de criterios de TC y vigilancia en traumatismo leve. No acredita toda la lista de riesgos.",
+      "Pendente do original vigente. Transcrição dos critérios de TC e vigilância no traumatismo ligeiro. Não confirma toda a lista de riscos."
+    ],
+    [
+      "b5bed6533e9c65",
+      "https://github.com/JuanCopado/Emergency/blob/408b4156c01047c4b4c6a97274d5060216fbc5a9/clinical/updates/v136-horta-tce-reconciliation-2026-10-02.md#L3-L16",
+      "Pendiente de original vigente. La transcripción registra la excepción de vigilancia en anticoagulados. Confirmar con el hospital antes de aplicarla.",
+      "Pendente do original vigente. A transcrição regista a exceção de vigilância em anticoagulados. Confirmar com o hospital antes de a aplicar."
+    ],
+    [
+      "88b6b6a6e1cd40",
+      "https://braintrauma.org/coma/guidelines/severe-tbi",
+      "BTF · Umbrales de presión sistólica por edad en TCE grave",
+      "BTF · Limiares de pressão sistólica por idade no TCE grave"
+    ],
+    [
+      "341d51ae22857b",
+      "https://braintrauma.org/coma/guidelines/severe-tbi",
+      "BTF · Presión intracraneal y perfusión cerebral",
+      "BTF · Pressão intracraniana e perfusão cerebral"
+    ],
+    [
+      "bbf334de9cecaa",
+      "https://cima.aemps.es/cima/dochtml/ft/60975/FichaTecnica_60975.html",
+      "AEMPS 60975 · Titulación de nicardipino. No avala su uso rutinario en TCE",
+      "AEMPS 60975 · Titulação de nicardipina. Não valida utilização por rotina no TCE"
+    ],
+    [
+      "57df2c5becc9ec",
+      "https://www.neurocriticalcare.org/Portals/0/ENLS%205.0/ENLS%206.0/Protocol%20V6_0_Pharmacotherapy.pdf?ver=oSUQC-5gI_Z9RZ6mij-KJg%3D%3D#page=13",
+      "ENLS 6.0 · Salino hipertónico al 3 % en adultos, volumen y tiempo",
+      "ENLS 6.0 · Solução hipertónica a 3 % em adultos, volume e tempo"
+    ],
+    [
+      "7b077bfb26da58",
+      "https://www.nice.org.uk/guidance/ng232/chapter/recommendations",
+      "NICE NG232 §1.5 · Criterios de TC a partir de 16 años",
+      "NICE NG232 §1.5 · Critérios de TC a partir dos 16 anos"
+    ],
+    [
+      "511cc29853db0d",
+      "https://pubmed.ncbi.nlm.nih.gov/38316735/",
+      "NCS 2024 · Duración corta si se elige profilaxis anticonvulsiva",
+      "NCS 2024 · Duração curta se for escolhida profilaxia anticonvulsivante"
+    ]
+  ],
+  "acute-spinal-cord-compression": [
+    [
+      "211e7020185426",
+      "https://www.nice.org.uk/guidance/ng234/resources/metastatic-spinal-cord-compression-initial-assessment-and-management-pdf-13134700768#page=1",
+      "Compresión medular metastásica. Resonancia urgente en un máximo de 24 horas. No extrapolar a otros mecanismos.",
+      "Compressão medular metastática. Ressonância urgente no máximo em 24 horas. Não extrapolar para outros mecanismos."
+    ],
+    [
+      "454c85eec3f87c",
+      "https://www.nice.org.uk/guidance/ng234/resources/metastatic-spinal-cord-compression-initial-assessment-and-management-pdf-13134700768#page=1",
+      "Dexametasona ante signos neurológicos de compresión medular metastásica mientras se espera el tratamiento definitivo.",
+      "Dexametasona perante sinais neurológicos de compressão medular metastática enquanto se aguarda tratamento definitivo."
+    ],
+    [
+      "5b7c41f05fccef",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10964894/",
+      "Lesión medular traumática. Límites sugeridos de presión arterial media durante el soporte, con evidencia de baja certeza.",
+      "Lesão medular traumática. Limites sugeridos de pressão arterial média durante o suporte, com evidência de baixa certeza."
+    ]
+  ],
+  "cauda-equina-conus-emergency": [
+    [
+      "9ee272951e2964",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9117366/",
+      "El residuo posmiccional bajo no excluye síndrome de cola de caballo incompleto. No retrasar la resonancia por este dato.",
+      "O resíduo pós-miccional baixo não exclui síndrome da cauda equina incompleta. Não atrasar a ressonância por este dado."
+    ],
+    [
+      "d0374f1ea38c9c",
+      "https://doclibrary-rcht.cornwall.nhs.uk/DocumentsLibrary/RoyalCornwallHospitalsTrust/Clinical/EmergencyDepartment/EmergencyDepartmentCaudaEquinaSyndromePathwayClinicalGuideline.pdf#page=5",
+      "El protocolo de Cornualles indica cuatro horas desde la solicitud de resonancia. No acredita por sí solo una norma nacional de 2026.",
+      "O protocolo da Cornualha indica quatro horas desde o pedido de ressonância. Não comprova por si só uma norma nacional de 2026."
+    ]
+  ],
+  "upper-gi-bleeding": [
+    [
+      "d258c7d1edb367",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11090185/",
+      "Baveno VII. Inicio de vasoactivos en sospecha de hemorragia varicosa y profilaxis antibiótica en cirrosis.",
+      "Baveno VII. Início de vasoativos na suspeita de hemorragia varicosa e profilaxia antibiótica na cirrose."
+    ],
+    [
+      "650cfc0529a898",
+      "https://www.journal-of-hepatology.eu/cms/10.1016/j.jhep.2026.07.030/attachment/90bfb286-92c7-432b-99b4-a7da61cd1eec/mmc3.pdf#page=9",
+      "Baveno VIII, apartados sobre hemorragia varicosa. Inicio y duración de vasoactivos y condiciones para acortar el tratamiento.",
+      "Baveno VIII, secções sobre hemorragia varicosa. Início e duração dos vasoativos e condições para encurtar o tratamento."
+    ]
+  ],
+  "lower-gi-bleeding": [
+    [
+      "d36bafcc97010a",
+      "https://www.esge.com/diagnosis-and-management-of-acute-lower-gastrointestinal-bleeding-esge-guideline",
+      "ESGE. Umbral restrictivo en pacientes estables sin enfermedad cardiovascular.",
+      "ESGE. Limiar restritivo em doentes estáveis sem doença cardiovascular."
+    ],
+    [
+      "0de73415ce0ca1",
+      "https://www.esge.com/diagnosis-and-management-of-acute-lower-gastrointestinal-bleeding-esge-guideline",
+      "ESGE. Colonoscopia durante el ingreso una vez estabilizado el paciente.",
+      "ESGE. Colonoscopia durante o internamento após estabilização."
+    ],
+    [
+      "8732ea7bd8f2b7",
+      "https://www.esge.com/assets/downloads/pdfs/guidelines/2022_a-1973-3796.pdf#page=5",
+      "ESGE. Momento de la cápsula endoscópica en sangrado manifiesto de probable origen en intestino delgado.",
+      "ESGE. Momento da cápsula endoscópica em hemorragia manifesta de provável origem no intestino delgado."
+    ]
+  ],
+  "acute-mesenteric-ischemia": [
+    [
+      "58292d2024cacf",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9580452/",
+      "WSES. Anticoagulación en isquemia mesentérica según mecanismo. No aporta una pauta universal de heparina.",
+      "WSES. Anticoagulação na isquemia mesentérica segundo o mecanismo. Não fornece esquema universal de heparina."
+    ]
+  ],
+  "adrenal-crisis": [
+    [
+      "49de1ec301c050",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5314805/",
+      "Crisis suprarrenal en adultos. Hidrocortisona parenteral inmediata y continuación durante 24 horas.",
+      "Crise suprarrenal em adultos. Hidrocortisona parentérica imediata e continuação durante 24 horas."
+    ]
+  ],
+  "thyroid-storm": [
+    [
+      "f2f2ee9bd4b570",
+      "https://eguideline.guidelinecentral.com/i/751899-hyperthyroidism/10",
+      "Tabla ATA de tormenta tiroidea. Carga y continuación del propiltiouracilo.",
+      "Tabela ATA de tempestade tiroideia. Carga e continuação do propiltiouracilo."
+    ],
+    [
+      "f8be733562b6bf",
+      "https://eguideline.guidelinecentral.com/i/751899-hyperthyroidism/10",
+      "Secuencia de antitiroideo e yodo en la pauta ATA. No intercambiar el orden.",
+      "Sequência do antitiroideu e iodo no esquema ATA. Não inverter a ordem."
+    ],
+    [
+      "25d48893acf23e",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13506520/",
+      "Consenso de 2026. Hidrocortisona inicial y continuación. Mantener separada la alternativa ATA.",
+      "Consenso de 2026. Hidrocortisona inicial e continuação. Manter separada a alternativa ATA."
+    ],
+    [
+      "8a7fce02f1cde1",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13506520/",
+      "Disfunción hepática y elección de antitiroideo, con excepciones por embarazo y gravedad.",
+      "Disfunção hepática e escolha de antitiroideu, com exceções por gravidez e gravidade."
+    ]
+  ],
+  "myxedema-coma": [
+    [
+      "a3b4bae4363865",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452032/",
+      "Cobertura glucocorticoide empírica y evaluación del eje suprarrenal en coma mixedematoso.",
+      "Cobertura empírica com corticosteroide e avaliação do eixo suprarrenal no coma mixedematoso."
+    ],
+    [
+      "55b56f50f3e963",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452032/",
+      "Carga IV de levotiroxina y reducción en pacientes de riesgo. No confirma una alternativa enteral equivalente.",
+      "Carga IV de levotiroxina e redução em doentes de risco. Não confirma uma alternativa entérica equivalente."
+    ]
+  ],
+  "diabetic-ketoacidosis-hhs": [
+    [
+      "099db1d1847cb0",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "ADA/EASD 2024 · Criterios de cetoacidosis · figura 2A",
+      "ADA/EASD 2024 · Critérios de cetoacidose · figura 2A"
+    ],
+    [
+      "80a81ffa632daf",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "ADA/EASD 2024 · Estado hiperosmolar · figura 2B",
+      "ADA/EASD 2024 · Estado hiperosmolar · figura 2B"
+    ],
+    [
+      "a665387221bcc4",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "ADA/EASD 2024 · Cristaloides iniciales y riesgo de sobrecarga",
+      "ADA/EASD 2024 · Cristaloides iniciais e risco de sobrecarga"
+    ],
+    [
+      "369b959cb685a1",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "ADA/EASD 2024 · Potasio antes de iniciar insulina",
+      "ADA/EASD 2024 · Potássio antes de iniciar insulina"
+    ],
+    [
+      "606955b5f20689",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "ADA/EASD 2024 · Insulina en cetoacidosis y cuadros mixtos",
+      "ADA/EASD 2024 · Insulina na cetoacidose e em quadros mistos"
+    ],
+    [
+      "d3b44f62a61408",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "ADA/EASD 2024 · Adición de glucosa y ajuste de insulina",
+      "ADA/EASD 2024 · Adição de glicose e ajuste de insulina"
+    ],
+    [
+      "7279b0163d266b",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "ADA/EASD 2024 · Insulina en estado hiperosmolar sin acidosis",
+      "ADA/EASD 2024 · Insulina no estado hiperosmolar sem acidose"
+    ],
+    [
+      "836f3d3eae9846",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "ADA/EASD 2024 · Intervalos de control metabólico",
+      "ADA/EASD 2024 · Intervalos de controlo metabólico"
+    ],
+    [
+      "643a3613d1dad8",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "ADA/EASD 2024 · Indicaciones restringidas de bicarbonato y fosfato",
+      "ADA/EASD 2024 · Indicações restritas de bicarbonato e fosfato"
+    ],
+    [
+      "ef8c03a841414b",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "ADA/EASD 2024 · Criterios de resolución de ambas crisis",
+      "ADA/EASD 2024 · Critérios de resolução das duas crises"
+    ]
+  ],
+  "acid-base-emergencies": [
+    [
+      "1206b1014c2f1c",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10101555/",
+      "Interpretación de la brecha aniónica y efecto de la albúmina. Verificar el intervalo del analizador.",
+      "Interpretação do hiato aniónico e efeito da albumina. Confirmar o intervalo do analisador."
+    ],
+    [
+      "783f3c4992a73a",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12067511/",
+      "Fórmula de Winter para estimar compensación respiratoria de la acidosis metabólica.",
+      "Fórmula de Winter para estimar a compensação respiratória da acidose metabólica."
+    ],
+    [
+      "7ed5821bcde081",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10101555/",
+      "Compensación del bicarbonato en alteraciones respiratorias agudas y crónicas.",
+      "Compensação do bicarbonato em alterações respiratórias agudas e crónicas."
+    ]
+  ],
+  "aki-nephrology": [
+    [
+      "c243d4e48f3afb",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4057151/",
+      "Criterios KDIGO de lesión renal aguda por creatinina, tiempo y diuresis.",
+      "Critérios KDIGO de lesão renal aguda por creatinina, tempo e diurese."
+    ]
+  ],
+  "rhabdomyolysis": [
+    [
+      "4e1aafa339d0b3",
+      "https://tsaco.bmj.com/content/7/1/e000836",
+      "Consenso AAST sobre rabdomiólisis. Ajuste de cristaloides a diuresis y riesgo de sobrecarga.",
+      "Consenso AAST sobre rabdomiólise. Ajuste de cristaloides à diurese e risco de sobrecarga."
+    ]
+  ],
+  "pancreatitis": [
+    [
+      "fab32cb562b649",
+      "https://webfiles.gi.org/links/journals/AJG-Clinical-Guidelines-Highlights-Acute-Pancreatitis-2024-FINAL.pdf#page=1",
+      "ACG. Realimentación oral precoz con dieta baja en grasa en pancreatitis leve, según tolerancia.",
+      "ACG. Realimentação oral precoce com dieta pobre em gordura na pancreatite ligeira, conforme tolerância."
+    ]
+  ],
+  "anticoagulation-reversal": [
+    [
+      "149408adc9a50c",
+      "https://ashpublications.org/bloodadvances/article-pdf/2/22/3257/1630010/advances024893cg.pdf#page=3",
+      "ASH · Antagonistas de vitamina K en tromboembolia venosa con INR >4,5 y <10 sin hemorragia relevante",
+      "ASH · Antagonistas da vitamina K em tromboembolismo venoso com INR >4,5 e <10 sem hemorragia relevante"
+    ],
+    [
+      "508e6578413678",
+      "https://www.ema.europa.eu/en/documents/product-information/praxbind-epar-product-information_en.pdf#page=2",
+      "EMA · Idarucizumab, dosis inicial en dos viales",
+      "EMA · Idarucizumab, dose inicial em dois frascos"
+    ],
+    [
+      "2ea491de16a1df",
+      "https://www.ema.europa.eu/en/documents/product-information/praxbind-epar-product-information_en.pdf#page=2",
+      "EMA §4.2 · Repetición excepcional y pruebas de coagulación",
+      "EMA §4.2 · Repetição excecional e provas de coagulação"
+    ],
+    [
+      "ca36438936e6ee",
+      "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf#page=3",
+      "EMA · Andexanet, pauta baja, tabla 1",
+      "EMA · Andexanet, esquema baixo, tabela 1"
+    ],
+    [
+      "44f34d4309a836",
+      "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf#page=3",
+      "EMA · Andexanet, pauta alta, tabla 1",
+      "EMA · Andexanet, esquema alto, tabela 1"
+    ],
+    [
+      "89f7f843d19b50",
+      "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf#page=3",
+      "EMA · Apixabán, dosis y tiempo desde la toma, tabla 2",
+      "EMA · Apixabano, dose e tempo desde a toma, tabela 2"
+    ],
+    [
+      "2c697d1012e162",
+      "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf#page=3",
+      "EMA · Rivaroxabán, dosis y tiempo desde la toma, tabla 3",
+      "EMA · Rivaroxabano, dose e tempo desde a toma, tabela 3"
+    ],
+    [
+      "065dbd1393c3bd",
+      "https://doi.org/10.1186/s13054-023-04327-7",
+      "Guía europea de trauma 2023 · Concentrado de complejo protrombínico por peso en hemorragia traumática vital. No verifica la dosis fija",
+      "Guia europeu de trauma 2023 · Concentrado de complexo protrombínico por peso em hemorragia traumática com risco de vida. Não valida a dose fixa"
+    ],
+    [
+      "0673192c37ebb3",
+      "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=62cfd1bb-894f-4429-b362-1e40981dccc6&type=display",
+      "Ficha estadounidense · Protamina, equivalencia y límite por 10 minutos",
+      "Ficha dos EUA · Protamina, equivalência e limite por 10 minutos"
+    ],
+    [
+      "65e3a104b25bf9",
+      "https://cima.aemps.es/cima/dochtml/ft/63002/FT_63002.html",
+      "AEMPS §4.9 · Enoxaparina en las primeras 8 h",
+      "AEMPS §4.9 · Enoxaparina nas primeiras 8 h"
+    ],
+    [
+      "6a9ea8c27a34b3",
+      "https://cima.aemps.es/cima/dochtml/ft/63002/FT_63002.html",
+      "AEMPS §4.9 · Enoxaparina después de 8 h",
+      "AEMPS §4.9 · Enoxaparina após 8 h"
+    ],
+    [
+      "10e38a89b9b1f9",
+      "https://cima.aemps.es/cima/dochtml/ft/63002/FT_63002.html",
+      "AEMPS §4.9 · Segunda dosis de protamina si se precisa",
+      "AEMPS §4.9 · Segunda dose de protamina se necessária"
+    ],
+    [
+      "8c5634298f52d8",
+      "https://www.medicines.org.uk/emc/product/1695/smpc",
+      "Ficha británica · Enoxaparina tras 12 h y neutralización parcial",
+      "Ficha britânica · Enoxaparina após 12 h e neutralização parcial"
+    ],
+    [
+      "48d07f9cc4dd1c",
+      "https://www.medicines.org.uk/emc/product/4248/smpc",
+      "Fragmin §4.9 · Dalteparina, equivalencia y neutralización parcial. No extrapolar",
+      "Fragmin §4.9 · Dalteparina, equivalência e neutralização parcial. Não extrapolar"
+    ]
+  ],
+  "medication-selection-safety": [
+    [
+      "049462968527f4",
+      "https://ismpcanada.ca/wp-content/uploads/ISMPCanadaDoNotUseList-2025-11X17.pdf#page=1",
+      "ISMP Canadá. Cero inicial, ausencia de cero decimal final y abreviaturas peligrosas. No valida conversiones de producto.",
+      "ISMP Canadá. Zero inicial, ausência de zero decimal final e abreviaturas perigosas. Não valida conversões de produto."
+    ],
+    [
+      "c4e7acf26fa49d",
+      "https://www.ashp.org/-/media/assets/pharmacy-practice/s4s/docs/Adult-Infusion-Standards.pdf?rev=1671fea487c14355b0b36251328a9aee#page=1",
+      "ASHP. Concentraciones y unidades estandarizadas de perfusión en adultos. No confirma una preferencia universal de volumen.",
+      "ASHP. Concentrações e unidades padronizadas de perfusão em adultos. Não confirma preferência universal de volume."
+    ],
+    [
+      "4dd1124d5f23ea",
+      "https://braintrauma.org/coma/guidelines/severe-tbi",
+      "Traumatismo craneal grave. Umbrales de presión sistólica y perfusión cerebral. No aplicar una meta antihipertensiva genérica.",
+      "Traumatismo craniano grave. Limiares de pressão sistólica e perfusão cerebral. Não aplicar uma meta anti-hipertensora genérica."
+    ]
+  ],
+  "ent-emergencies": [
+    [
+      "3f9fcbacbfff10",
+      "https://www.nice.org.uk/guidance/qs185/chapter/Quality-statement-2-Sudden-onset-of-hearing-loss",
+      "NICE. Plazo de derivación según rapidez de aparición y antigüedad de la pérdida auditiva.",
+      "NICE. Prazo de referenciação conforme rapidez de instalação e duração da perda auditiva."
+    ]
+  ],
+  "psychiatric-emergencies": [
+    [
+      "b13b9e7a8cd5b2",
+      "https://www.ema.europa.eu/en/documents/product-information/zyprexa-epar-product-information_en.pdf#page=20",
+      "Ficha europea de olanzapina IM. Riesgos y separación respecto a benzodiacepinas parenterales.",
+      "Resumo europeu de olanzapina IM. Riscos e intervalo relativamente a benzodiazepinas parentéricas."
+    ]
+  ],
+  "alcohol-withdrawal": [
+    [
+      "4b427bfbac0ea2",
+      "https://www.asam.org/docs/default-source/quality-science/the_asam_clinical_practice_guideline_on_alcohol-1.pdf#page=49",
+      "ASAM. Ejemplo de carga oral de diazepam con monitorización. No automatizar repeticiones.",
+      "ASAM. Exemplo de carga oral de diazepam com monitorização. Não automatizar repetições."
+    ],
+    [
+      "f67a08a2cdffb5",
+      "https://www.gov.uk/guidance/clinical-guidelines-for-alcohol-treatment/16-alcohol-care-in-acute-hospitals",
+      "Recomendaciones británicas. Diferenciar profilaxis y tratamiento de encefalopatía de Wernicke y reevaluar diariamente.",
+      "Recomendações britânicas. Distinguir profilaxia e tratamento da encefalopatia de Wernicke e reavaliar diariamente."
+    ]
+  ],
+  "cardiogenic-shock": [
+    [
+      "c7afbb59e77492",
+      "https://academic.oup.com/eurjhf/article/24/1/4/8364349",
+      "ESC. Oxígeno ante hipoxemia en insuficiencia cardiaca aguda y precauciones con el soporte ventilatorio.",
+      "ESC. Oxigénio na hipoxemia em insuficiência cardíaca aguda e precauções com o suporte ventilatório."
+    ],
+    [
+      "bfd0b6b2c71ce2",
+      "https://academic.oup.com/eurjhf/article/24/1/4/8364349",
+      "ESC. Noradrenalina como opción preferente de vasopresor en choque cardiogénico con hipotensión.",
+      "ESC. Noradrenalina como opção preferencial de vasopressor no choque cardiogénico com hipotensão."
+    ],
+    [
+      "214315df20135c",
+      "https://academic.oup.com/eurjhf/article/24/1/4/8364349",
+      "ESC. Inotrópicos en hipoperfusión seleccionada. No justifica uso sistemático ni valida una mezcla local.",
+      "ESC. Inotrópicos em casos selecionados de hipoperfusão. Não justifica uso sistemático nem valida uma mistura local."
+    ]
+  ],
+  "vasoactive-inotrope-infusions": [
+    [
+      "4d124e31a94554",
+      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=759807dd-61a8-4f6f-8bf5-f6ee773c81bc",
+      "Noradrenalina. Advertencia de extravasación y pauta de fentolamina del producto estadounidense.",
+      "Noradrenalina. Advertência de extravasamento e esquema de fentolamina do produto norte-americano."
+    ],
+    [
+      "5db9e13821f657",
+      "https://github.com/JuanCopado/Emergency/blob/408b4156c01047c4b4c6a97274d5060216fbc5a9/clinical/qa/INFUSION_SEVEN_POINT_CLOSURE_2026-11-14.md",
+      "Decisión interna 3. Empressin a 1 UI/mL y tabla de conversión local, separada de la dilución alternativa.",
+      "Decisão interna 3. Empressin a 1 UI/mL e tabela de conversão local, separada da diluição alternativa."
+    ],
+    [
+      "fc06bb0a7e733c",
+      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07dddead-22ed-004c-e063-6294a90a76fc",
+      "Milrinona. Intervalo de perfusión y ajustes renales de la ficha. No establece la selección clínica local.",
+      "Milrinona. Intervalo de perfusão e ajustes renais da ficha. Não estabelece a seleção clínica local."
+    ],
+    [
+      "61bc82638d637a",
+      "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c2ba1b3e-94bc-494d-b0fe-4ab9dd61dddc",
+      "Fenilefrina. Indicaciones y dosificación del producto consultado. No implica prioridad sobre noradrenalina.",
+      "Fenilefrina. Indicações e posologia do produto consultado. Não implica prioridade sobre a noradrenalina."
+    ],
+    [
+      "89e0d9e9435776",
+      "https://github.com/JuanCopado/Emergency/blob/408b4156c01047c4b4c6a97274d5060216fbc5a9/clinical/qa/INFUSION_PRODUCT_RECONCILIATION_2026-11-14.md",
+      "Conciliación interna de productos 1–9. Distinguir base y sal. No confirma existencias actuales.",
+      "Conciliação interna de produtos 1–9. Distinguir base e sal. Não confirma existências atuais."
+    ],
+    [
+      "0fa93d6b4ee36f",
+      "https://github.com/JuanCopado/Emergency/blob/408b4156c01047c4b4c6a97274d5060216fbc5a9/clinical/qa/INFUSION_SEVEN_POINT_CLOSURE_2026-11-14.md",
+      "Decisión interna 2. Noradrenalina expresada como base y ejemplos para la concentración elegida.",
+      "Decisão interna 2. Noradrenalina expressa como base e exemplos para a concentração escolhida."
+    ],
+    [
+      "5b18f1ef8843cb",
+      "https://github.com/JuanCopado/Emergency/blob/408b4156c01047c4b4c6a97274d5060216fbc5a9/clinical/qa/INFUSION_SEVEN_POINT_CLOSURE_2026-11-14.md",
+      "Registro interno de las siete decisiones locales, compatibilidad en Y y manejo de residuos. Sin certificación independiente.",
+      "Registo interno das sete decisões locais, compatibilidade em Y e gestão de resíduos. Sem certificação independente."
+    ]
+  ],
+  "acute-aortic-syndrome": [
+    [
+      "9e6c2a2f6b560c",
+      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fdc9cea8-0eb4-4930-9e1c-d44bfa9346d2",
+      "Ficha de esmolol. Dosis inicial y escalado por respuesta. No acredita la concentración preparada localmente ni la indicación aórtica.",
+      "Informação do esmolol. Dose inicial e titulação pela resposta. Não confirma a concentração preparada localmente nem a indicação aórtica."
+    ],
+    [
+      "755d1501549f72",
+      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d7c53b1c-b6a5-482a-a7c8-7425d9cd9ef8",
+      "Labetalol IV. Administración lenta y repetición según respuesta. Confirmar el régimen aórtico y la mezcla local.",
+      "Labetalol IV. Administração lenta e repetição conforme a resposta. Confirmar o esquema aórtico e a mistura local."
+    ]
+  ],
+  "cardiac-tamponade-pericardial-emergency": [
+    [
+      "9525d2f8dec99e",
+      "https://www.escardio.org/communities/councils/cardiology-practice/scientific-documents-and-publications/ejournal/volume-15/Pericardiocentesis-in-cardiac-tamponade-indications-and-practical-aspects",
+      "Taponamiento. Expansión limitada solo en hipotensión con hipovolemia como puente al drenaje.",
+      "Tamponamento. Expansão limitada apenas em hipotensão com hipovolemia como ponte para drenagem."
+    ]
+  ],
+  "dvt": [
+    [
+      "4b5db6b0e8bf48",
+      "https://www.nice.org.uk/guidance/ng158/chapter/recommendations",
+      "Wells de dos niveles y plazos de ecografía según probabilidad de trombosis venosa profunda.",
+      "Wells de dois níveis e prazos da ecografia conforme a probabilidade de trombose venosa profunda."
+    ],
+    [
+      "ebc8879d34699f",
+      "https://www.nice.org.uk/guidance/ng158/resources/visual-summary-pdf-11193380893#page=1",
+      "Ecografía proximal negativa y dímero D positivo. Repetición en 6–8 días en la rama indicada. Respetar las excepciones de anticoagulación.",
+      "Ecografia proximal negativa e dímero D positivo. Repetição em 6–8 dias no ramo indicado. Respeitar as exceções de anticoagulação."
+    ],
+    [
+      "6d58c69fe56aea",
+      "https://www.nice.org.uk/guidance/ng158/chapter/recommendations",
+      "Umbral ajustado por edad y analítica basal con revisión en 24 h. Verificar las unidades con el laboratorio local.",
+      "Limiar ajustado à idade e análises iniciais com revisão em 24 h. Confirmar as unidades com o laboratório local."
+    ],
+    [
+      "c6fe235b39b9bf",
+      "https://www.ema.europa.eu/en/documents/product-information/eliquis-epar-product-information_en.pdf#page=37",
+      "Ficha europea de apixabán. Tratamiento oral de la trombosis venosa profunda en adultos, fase inicial y continuación.",
+      "Resumo europeu do apixabano. Tratamento oral da trombose venosa profunda em adultos, fase inicial e continuação."
+    ],
+    [
+      "83f092ffe2aabe",
+      "https://www.ema.europa.eu/en/documents/product-information/xarelto-epar-product-information_en.pdf#page=217",
+      "Ficha europea de rivaroxabán. Fase inicial, cambio después del día 21 y administración con alimentos.",
+      "Resumo europeu do rivaroxabano. Fase inicial, mudança após o dia 21 e administração com alimentos."
+    ]
+  ]
+}
