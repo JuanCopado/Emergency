@@ -5,7 +5,7 @@ import {reviewNoteMedication} from '../clinical-note/medicationReview';
 import {resolveFast} from '../lib/fastResolver';
 import {reconcile, type ReconField, type ReconFieldState, type ReconReceipt, type ReconSource} from '../clinical-note/factReconciliation';
 
-type Field = 'age'|'weight'|'sbp'|'dbp'|'spo2'|'glucose'|'glucoseUnit'|'crcl'|'onsetMinutes'|'nihss'|'careSetting'|'allergy';
+type Field = 'age'|'weight'|'sbp'|'dbp'|'spo2'|'glucose'|'glucoseUnit'|'crcl'|'onsetMinutes'|'nihss'|'careSetting'|'allergy'|'recentAnticoagulant'|'egfr';
 type Provenance = {value:string; literal:string; document:string; date:string|null; time:string|null};
 export type EpisodePlanFacts = {
   caseText:string;
@@ -23,11 +23,13 @@ export type EpisodePlanFacts = {
 
 const names:Record<Field,string>={
   age:'Edad',weight:'Peso real',sbp:'PAS',dbp:'PAD',spo2:'SpO₂',glucose:'Glucemia',glucoseUnit:'Unidad de glucemia',
-  crcl:'ClCr',onsetMinutes:'Última vez bien (min)',nihss:'NIHSS',careSetting:'Entorno',allergy:'Alergias',
+  crcl:'ClCr',onsetMinutes:'Última vez bien (min)',nihss:'NIHSS',careSetting:'Entorno',allergy:'Alergias',recentAnticoagulant:'Anticoagulación y última dosis',egfr:'Filtrado estimado',
 };
 export {names as episodeFactNames};
 
+export type PlanFactReceipt = ReconReceipt & {episodeId:string;sourceRevision:number};
 type ContextSource = {
+  episodeId?:string;sourceRevision?:number;
   workspaceText:string;
   integration:IntegrationState;
   age:string;
@@ -37,11 +39,11 @@ type ContextSource = {
   meds:string;
   vitalSets?:ClinicalNotePayload['exam']['vitals'];
   /** Clinician confirmations of a corrected value; invalid as soon as the underlying facts change. */
-  reconciliationReceipts?:ReconReceipt[];
+  reconciliationReceipts?:PlanFactReceipt[];
 };
 
 // Plan fields that depend on each reconciled critical field.
-const RECON_TO_FIELDS:Partial<Record<ReconField,Field[]>>={weight:['weight'],age:['age'],bp:['sbp','dbp'],glucose:['glucose','glucoseUnit'],crcl:['crcl'],onsetMinutes:['onsetMinutes'],allergy:['allergy']};
+const RECON_TO_FIELDS:Partial<Record<ReconField,Field[]>>={weight:['weight'],age:['age'],bp:['sbp','dbp'],glucose:['glucose','glucoseUnit'],crcl:['crcl'],onsetMinutes:['onsetMinutes'],allergy:['allergy'],anticoagulation:['recentAnticoagulant'],creatinine:['crcl','egfr']};
 const none=/^(?:sin alergias(?: medicamentosas)?(?: conocidas)?|niega alergias(?: medicamentosas)?|sem alergias(?: medicamentosas)?(?: conhecidas)?|nega alergias(?: medicamentosas)?)[.!]?$/iu;
 
 const recent = /\b(?:previa|previo|anterior|habitual|basal|ontem|ayer|estimad[oa]|peso seco|ideal|ajustad[oa]|objetivo)\b/iu;
@@ -147,10 +149,19 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   // is then used, and any later change invalidates the confirmation. The superseded value is never used.
   const reconSources:ReconSource[]=[];
   if(/^\d+(?:[.,]\d+)?$/u.test(source.therapyWeight))reconSources.push({id:'form-weight',text:source.therapyWeight,docId:'episode',order:0,field:'weight'});
-  note.items.filter(item=>item.scope==='current'&&!item.resolved&&!item.superseded).forEach((item,index)=>reconSources.push({id:item.key,text:item.raw||item.text,docId:item.docId,order:index+1}));
+  const staleItems=new Set(note.flags.filter(flag=>flag.code==='outdated').flatMap(flag=>flag.itemKeys));
+  current.filter(item=>!staleItems.has(item.key)&&(!note.referenceDate||!item.date||item.date===note.referenceDate))
+    .forEach((item,index)=>reconSources.push({id:item.key,text:item.text,docId:item.docId,offset:item.start,order:index+1}));
+  // Include independently entered demographics and measured vitals in the same review footprint.
+  if(facts.age?.some(f=>f.document===episodeField.document))reconSources.unshift({id:'form-age',text:String(age),docId:'episode',order:0,field:'age'});
+  for(const [index,vital] of (source.vitalSets??[]).entries()){
+    if(vital.bp)reconSources.unshift({id:'vital-'+index,text:vital.bp.replace(/\s*(?:mmHg)?\s*$/iu,'').replace(/\s/g,''),docId:'episode',order:0,field:'bp'});
+  }
   const reconciliation:EpisodePlanFacts['reconciliation']={};
   const needsReview:ReconField[]=[];
-  for(const state of Object.values(reconcile(reconSources,source.reconciliationReceipts??[]))){
+  const receipts=(source.reconciliationReceipts??[]).filter(r=>Boolean(source.episodeId)&&Number.isSafeInteger(source.sourceRevision)&&
+    r.episodeId===source.episodeId&&r.sourceRevision===source.sourceRevision);
+  for(const state of Object.values(reconcile(reconSources,receipts))){
     if(state.status==='absent'||state.status==='single')continue;
     reconciliation[state.field]=state;
     const targets=RECON_TO_FIELDS[state.field]??[];
@@ -160,19 +171,56 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
       continue;
     }
     if(state.status==='reconciled'&&state.value){
+      // A receipt for a textual creatinine/medication statement cannot resolve an independent numeric conflict.
+      if(['creatinine','anticoagulation','allergy'].includes(state.field))continue;
       for(const key of targets){const at=conflicts.indexOf(key);if(at>=0)conflicts.splice(at,1);}
       if(state.field==='bp'){const [sbp,dbp]=state.value.split('/');if(!blocking&&sbp&&dbp){values.sbp=sbp;values.dbp=dbp;}}
       else if(state.field==='glucose'){const glucose=/^(\d+(?:\.\d+)?)\s*(mg\/dl|mmol\/l)$/u.exec(state.value);if(!blocking&&glucose?.[1]&&glucose[2]){values.glucose=glucose[1];values.glucoseUnit=glucose[2]==='mg/dl'?'mgdl':'mmol';}}
-      else if(state.field!=='allergy'&&targets[0]&&!blocking&&/^\d+(?:\.\d+)?$/u.test(state.value))values[targets[0]]=state.value;
+      else if(!['allergy','creatinine','anticoagulation'].includes(state.field)&&targets[0]&&!blocking&&/^\d+(?:\.\d+)?$/u.test(state.value))values[targets[0]]=state.value;
     }
   }
+  // Unknown or unconfirmed observations invalidate competing values. Never substitute an indexed eGFR for ClCr.
+  const unavailable=(key:Field)=>{delete values[key];if(!conflicts.includes(key))conflicts.push(key);};
+  const uncertainFields:[RegExp,Field[]][]=[
+    [/\b(?:peso|weight)\b/iu,['weight']], [/\b(?:edad|idade|age)\b/iu,['age']],
+    [/\b(?:clcr|crcl|aclaramiento|depuração)\b/iu,['crcl']], [/\b(?:egfr|fg|filtrado)\b/iu,['egfr']],
+    [/\b(?:glucemia|glicemia|glucosa|glucose)\b/iu,['glucose','glucoseUnit']],
+    [/\b(?:presión arterial|pressão arterial|pa|ta)\b/iu,['sbp','dbp']],
+    [/\b(?:última vez bien|last known well|início dos sintomas)\b/iu,['onsetMinutes']],
+    [/\b(?:anticoagul\p{L}*|apixab[aá]n|rivaroxab[aá]n|[uú]ltima (?:dosis|dose|toma))\b/iu,['recentAnticoagulant']],
+    [/\b(?:alerg\p{L}*|allerg\p{L}*)\b/iu,['allergy']],
+  ];
+  for(const item of current){
+    for(const clause of item.text.split(/[;\n]|[.!?]\s+/u)){
+      if(!uncertain.test(clause))continue;
+      for(const [pattern,keys] of uncertainFields)if(pattern.test(clause))keys.forEach(unavailable);
+    }
+  }
+  if(allergyConflict)unavailable('allergy');
+  if(note.flags.some(f=>f.code==='med_dose_discrepancy'&&current.some(i=>f.itemKeys.includes(i.key)&&/anticoagul|apixab|rivaroxab|heparin|warfarin/iu.test(i.text))))unavailable('recentAnticoagulant');
   if(conflicts.includes('glucoseUnit')||conflicts.includes('glucose')){
     delete values.glucose;
     delete values.glucoseUnit;
   }
   const usableText=source.workspaceText===source.integration.excludedPaste||source.integration.docs.some(doc=>doc.id==='paste'&&doc.scope==='prior')?'':source.workspaceText;
   return {caseText:usableText||current.map(item=>item.text).join('\n'),values,facts,conflicts,
-    blocking:blocking||allergyConflict||needsReview.some(field=>field==='allergy'||field==='anticoagulation'),allergies,meds,reconciliation,needsReview};
+    blocking,allergies,meds,reconciliation,needsReview};
+}
+
+/** Apply episode restrictions after merging so persisted manual values cannot reappear at calculation time. */
+export function contextForPlan<T extends Record<string,string|boolean>>(local:T,episode:EpisodePlanFacts):T {
+  const merged:Record<string,string|boolean>={...local,...episode.values,caseText:episode.caseText||local.caseText};
+  for(const key of episode.conflicts)merged[key]='';
+  if(episode.conflicts.includes('weight'))merged.resuscitationWeight='';
+  if(episode.conflicts.includes('age')){merged.age='';merged.scope='';merged.weight='';}
+  if(episode.conflicts.includes('sbp'))merged.nitrateHemodynamics='';
+  if(episode.conflicts.includes('recentAnticoagulant'))merged.lyticClear=false;
+  if(episode.needsReview.includes('anticoagulation'))merged.recentAnticoagulant='';
+  if(episode.needsReview.includes('creatinine')){merged.crcl='';merged.egfr='';}
+  if(episode.blocking || (episode.values.age!==undefined && Number(episode.values.age)<18)){
+    for(const key of Object.keys(merged))if(key!=='caseText')merged[key]=typeof merged[key]==='boolean'?false:'';
+  }
+  return merged as T;
 }
 
 export function isEpisodeField(facts:EpisodePlanFacts,key:string){

@@ -1,6 +1,6 @@
 import {clinicalText} from './clinicalText';
 import EpisodeFactsPanel from './EpisodeFactsPanel';
-import {episodeActionBlocks,isEpisodeField,type EpisodePlanFacts} from './episodePlanFacts';
+import {contextForPlan,episodeActionBlocks,isEpisodeField,type EpisodePlanFacts} from './episodePlanFacts';
 import PlanActions from './PlanActions';
 import {PlanContinuationActions,PlanReviewClosure,PlanTreatments} from './PlanReviewSections';
 import {omittedTreatments,reviewProjection} from './actionReview';
@@ -10,7 +10,7 @@ import { acuteEvidence, emptyAcuteContext, nitrateConfirmation, sepsisFoci, veri
 
 export default function CompleteAcutePlan({source,episode,caseText,onCaseChange,onConditionChange,catalog=adultSources}:{catalog?:{key:string;title:string}[];source:AdultSource;episode:EpisodePlanFacts;caseText:string;onCaseChange:(text:string)=>void;onConditionChange:(condition:string)=>void}){
   const [local,setContext]=usePlanContext<AcuteContext>(source.key,{...emptyAcuteContext,caseText});
- const context:AcuteContext={...local,...episode.values,caseText:episode.caseText||local.caseText};
+ const context:AcuteContext=contextForPlan(local,episode);
   const sepsis=source.key==='sepsis-shock';
   const plan=verifiedAcutePlan(source.key as AcuteCondition,context);
  const episodeBlocks=episodeActionBlocks(episode,plan.lines);

@@ -208,6 +208,10 @@ jobs:
           CHROMIUM_PATH: /usr/bin/google-chrome
           UI_QA_SCREENSHOTS: ${{ runner.temp }}/therapeutic-review
         run: npm run therapy:browser-check
+      - name: Verify corrected weight at the plan calculation boundary in Chromium
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: node scripts/check-plan-p1-simulation.mjs
       - name: Publish route navigation evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
