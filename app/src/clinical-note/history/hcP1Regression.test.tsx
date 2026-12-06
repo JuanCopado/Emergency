@@ -176,3 +176,31 @@ describe('HC-LIBRE-01 · the history survives tab changes; a new episode starts 
     expect(screen.getAllByTestId('hc-recon-confirm-weight').map(button => button.textContent)).toEqual(['Usar 80 kg como vigente', 'Usar 83 kg como vigente']);
   });
 });
+
+describe('UX-PR220-02/03/06 (Antigravity UX retest 06/12/2026) · reconciliation state, allergy polarity and touch targets', () => {
+  it('shows a jump link while data are open, a resolved panel after confirmation, marks the superseded figure, distinguishes allergy from denial and gives 44 px summaries', () => {
+    render(<ClinicalNoteDraftProvider><Harness /></ClinicalNoteDraftProvider>);
+    addBatch(AG_BATCH_1);
+    addBatch(AG_BATCH_2);
+    const panel = screen.getByTestId('hc-recon');
+    expect(panel.getAttribute('role')).toBe('alert');
+    expect(panel.className).toContain('border-danger');
+    expect(screen.getByTestId('hc-recon-jump').getAttribute('href')).toBe('#hc-recon');
+    // The replaced 78 kg sentence carries the same mark as the document; the correction is pending.
+    const exam = within(screen.getByTestId('hc-section-exam'));
+    expect(exam.getByText('Peso 78 kg.').parentElement?.textContent).toMatch(/sustituido por una corrección posterior/);
+    expect(exam.getByText(/^Correção: peso real/).parentElement?.textContent).toMatch(/corrección pendiente de confirmación médica/);
+    const allergies = within(screen.getByTestId('hc-section-allergies_meds'));
+    expect(allergies.getByText('Alergia a penicilina.').parentElement?.querySelector('[data-testid="hc-allergy-active"]')?.textContent).toBe('alergia');
+    expect(allergies.getByText('Nega alergia à dipirona.').parentElement?.querySelector('[data-testid="hc-allergy-denied"]')?.textContent).toBe('negada');
+    expect(allergies.getByText('Alergia a penicilina.').parentElement?.querySelector('[data-testid="hc-allergy-denied"]')).toBeNull();
+    for (const summary of screen.getByTestId('hc-workspace').querySelectorAll('summary')) expect(summary.className).toContain('min-h-[44px]');
+    fireEvent.click(screen.getByTestId('hc-recon-confirm-weight'));
+    expect(panel.getAttribute('role')).toBe('status');
+    expect(panel.className).toContain('border-ok');
+    expect(panel.textContent).toContain('Datos críticos confirmados');
+    expect(panel.textContent).not.toContain('hasta su confirmación');
+    expect(screen.queryByTestId('hc-recon-jump')).toBeNull();
+    expect(exam.getByText(/^Correção: peso real/).parentElement?.textContent).toMatch(/valor vigente confirmado por el médico/);
+  });
+});

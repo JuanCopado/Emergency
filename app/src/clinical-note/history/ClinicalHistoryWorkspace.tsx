@@ -19,7 +19,8 @@ type Copy = {
   outputLanguage: string; structured: string; source: string; correct: string; save: string; cancel: string; finalDoc: string; regenerate: string;
   staleFinal: (sections: string) => string; reviewed: string; reviewInvalid: (sections: string) => string; exportTxt: string; exportJson: string;
   useAsReport: string; added: string; exists: string; identifier: string; local: string; empty: string; inferred: string; chars: string;
-  recon: string; reconIntro: string; confirm: (value: string) => string; use: (value: string) => string; superseded: string; confirmed: string; pending: string; conflicted: string;
+  recon: string; reconIntro: string; reconResolved: string; reconResolvedIntro: string; reconJump: (n: number) => string;
+  allergyActive: string; allergyDenied: string; confirm: (value: string) => string; use: (value: string) => string; superseded: string; confirmed: string; pending: string; conflicted: string;
   field: Record<string, string>;
 };
 const COPY: Record<HcLanguage, Copy> = {
@@ -34,6 +35,8 @@ const COPY: Record<HcLanguage, Copy> = {
     identifier: 'El texto contiene una etiqueta de identificador directo: esas líneas no se incorporan a la historia.', local: 'Procesamiento local en este dispositivo · sin modelos externos · sin almacenamiento.',
     empty: 'Aún no hay información.', inferred: 'inferida', chars: 'caracteres',
     recon: 'Datos críticos por conciliar', reconIntro: 'Ningún cálculo dependiente usa estos datos hasta su confirmación. Se conservan todas las versiones; un cambio posterior invalida la confirmación.',
+    reconResolved: 'Datos críticos confirmados', reconResolvedIntro: 'Valores vigentes confirmados por el médico para esta versión. Se conservan todas las versiones; un cambio posterior invalida la confirmación.',
+    reconJump: n => `${n} dato(s) crítico(s) por conciliar: ver`, allergyActive: 'alergia', allergyDenied: 'negada',
     confirm: v => `Confirmar ${v}`, use: v => `Usar ${v} como vigente`, superseded: 'sustituido', confirmed: 'vigente confirmado', pending: 'corrección pendiente de confirmar', conflicted: 'discordante sin conciliar',
     field: { weight: 'Peso', age: 'Edad', bp: 'Presión arterial', glucose: 'Glucemia', crcl: 'Aclaramiento de creatinina', creatinine: 'Creatinina', onsetMinutes: 'Hora de inicio', allergy: 'Alergias', anticoagulation: 'Anticoagulación' },
   },
@@ -48,6 +51,8 @@ const COPY: Record<HcLanguage, Copy> = {
     identifier: 'O texto contém uma etiqueta de identificador direto: essas linhas não entram na história.', local: 'Processamento local neste dispositivo · sem modelos externos · sem armazenamento.',
     empty: 'Ainda não há informação.', inferred: 'inferida', chars: 'caracteres',
     recon: 'Dados críticos por conciliar', reconIntro: 'Nenhum cálculo dependente usa estes dados até à sua confirmação. Conservam-se todas as versões; uma alteração posterior invalida a confirmação.',
+    reconResolved: 'Dados críticos confirmados', reconResolvedIntro: 'Valores vigentes confirmados pelo médico para esta versão. Conservam-se todas as versões; uma alteração posterior invalida a confirmação.',
+    reconJump: n => `${n} dado(s) crítico(s) por conciliar: ver`, allergyActive: 'alergia', allergyDenied: 'negada',
     confirm: v => `Confirmar ${v}`, use: v => `Usar ${v} como vigente`, superseded: 'substituído', confirmed: 'vigente confirmado', pending: 'correção por confirmar', conflicted: 'discordante não conciliado',
     field: { weight: 'Peso', age: 'Idade', bp: 'Pressão arterial', glucose: 'Glicemia', crcl: 'Depuração de creatinina', creatinine: 'Creatinina', onsetMinutes: 'Hora de início', allergy: 'Alergias', anticoagulation: 'Anticoagulação' },
   },
@@ -62,6 +67,8 @@ const COPY: Record<HcLanguage, Copy> = {
     identifier: 'The text contains a direct identifier label: those lines are not included in the history.', local: 'Local processing on this device · no external models · no storage.',
     empty: 'No information yet.', inferred: 'inferred', chars: 'characters',
     recon: 'Critical data to reconcile', reconIntro: 'No dependent calculation uses these data until confirmed. All versions are kept; a later change invalidates the confirmation.',
+    reconResolved: 'Critical data confirmed', reconResolvedIntro: 'Current values confirmed by the clinician for this version. All versions are kept; a later change invalidates the confirmation.',
+    reconJump: n => `${n} critical item(s) to reconcile: view`, allergyActive: 'allergy', allergyDenied: 'denied',
     confirm: v => `Confirm ${v}`, use: v => `Use ${v} as current`, superseded: 'replaced', confirmed: 'current, confirmed', pending: 'correction pending confirmation', conflicted: 'discordant, not reconciled',
     field: { weight: 'Weight', age: 'Age', bp: 'Blood pressure', glucose: 'Glucose', crcl: 'Creatinine clearance', creatinine: 'Creatinine', onsetMinutes: 'Onset time', allergy: 'Allergies', anticoagulation: 'Anticoagulation' },
   },
@@ -106,6 +113,7 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
   const currentHash = useMemo(() => reviewHash(history), [history]);
   const reviewedCurrent = review?.version === history.version && review.hash === currentHash;
   const reconFields = Object.values(history.reconciliation).filter((entry: ReconFieldState) => entry.needsReview || entry.status === 'reconciled');
+  const reconOpen = reconFields.filter(entry => entry.needsReview).length;
   const staleFinal = finalSeed && finalSeed.version !== history.version ? changedSections(finalSeed.hashes, history.sectionHashes) : [];
   const invalidated = review && !reviewedCurrent ? changedSections(review.hashes, history.sectionHashes) : [];
   const unitOf = (entry: ReconFieldState) => entry.observations.find(observation => observation.unit)?.unit;
@@ -130,6 +138,8 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
     entry.section === 'pmh_family' || entry.section === 'pmh_surgical' || entry.section === 'habits' || entry.section === 'baseline' ? labels.sub[entry.section] : null,
     entry.unknown ? labels.allergiesUnknown : null,
     entry.certainty === 'ruled_out' ? labels.ruledOut : entry.certainty === 'suspected' && !entry.unknown ? labels.uncertain : null,
+    // Reconciliation role (superseded figure, correction pending or confirmed), as in the document, so a replaced value never reads as current.
+    entry.reconciliation ? { superseded: labels.superseded, correction_pending: labels.correctionPending, correction_confirmed: labels.correctionConfirmed, conflicted: labels.reconConflicted }[entry.reconciliation.role] : null,
     entry.medStatus === 'past' ? labels.pastMeds.replace(/\s*\(([^)]*)\)$/, ', $1') : entry.temporality === 'past' && !['pmh', 'pmh_surgical', 'pmh_family', 'habits', 'baseline'].includes(entry.section) ? labels.past : null,
   ].filter((mark): mark is string => Boolean(mark));
   const entryView = (entry: Entry) => (
@@ -144,6 +154,8 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
         <>
           <span>{entry.text}</span>
           {statusMarks(entry).map(mark => <span key={mark} className="ml-1 text-xs font-semibold" data-testid="hc-mark">({mark})</span>)}
+          {entry.allergyPolarity === 'denied' && <span className="ml-1 rounded border border-border px-1 text-xs" data-testid="hc-allergy-denied">{copy.allergyDenied}</span>}
+          {entry.allergyPolarity === 'allergic' && <span className="ml-1 rounded border border-danger px-1 text-xs font-semibold text-danger" data-testid="hc-allergy-active">{copy.allergyActive}</span>}
           {entry.inferred && <span className="ml-1 text-xs text-muted">({copy.inferred})</span>}
           <button className="ml-2 text-xs underline" aria-expanded={openSource === entry.key} onClick={() => setOpenSource(openSource === entry.key ? null : entry.key)}>{copy.source}</button>
           <button className="ml-2 text-xs underline" onClick={() => setEditing({ key: entry.key, text: entry.text })}>{copy.correct}</button>
@@ -168,6 +180,7 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
       {hasIdentifier?.(draft) && <p className="mt-1 text-sm text-warning" role="status">{copy.identifier}</p>}
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <button className="btn-primary" data-testid="hc-add" disabled={!draft.trim()} onClick={add}>{copy.add}</button>
+        {reconOpen > 0 && <a href="#hc-recon" className="text-sm font-semibold text-danger underline" data-testid="hc-recon-jump">{copy.reconJump(reconOpen)}</a>}
         <label className="text-sm">{copy.outputLanguage}{' '}
           <select className="input" data-testid="hc-language" value={language} onChange={event => setLanguage(event.target.value as HcLanguage)}>
             <option value="es">Español</option><option value="pt">Português</option><option value="en">English</option>
@@ -183,7 +196,7 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
               const doc = state.docs.find(entry => entry.id === batch.docId)!;
               return (
                 <li key={batch.docId} className="text-sm" data-testid="hc-batch">
-                  <details><summary>{labels.source(batch.batch)} · {batch.characters} {copy.chars} · #{batch.hash}</summary>
+                  <details><summary className="min-h-[44px] cursor-pointer py-3">{labels.source(batch.batch)} · {batch.characters} {copy.chars} · #{batch.hash}</summary>
                     <pre className="mt-1 whitespace-pre-wrap rounded border border-border bg-surface-2 p-2 text-xs" data-testid="hc-original">{doc.text}</pre>
                   </details>
                   <button className="text-xs underline" onClick={() => withdraw(doc)}>{copy.withdraw}</button>
@@ -218,9 +231,9 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
             </ol>
           )}
           {reconFields.length > 0 && (
-            <div className="mt-3 rounded border border-danger p-2" role="alert" data-testid="hc-recon">
-              <h4 className="text-sm font-semibold">{copy.recon}</h4>
-              <p className="text-xs text-muted">{copy.reconIntro}</p>
+            <div id="hc-recon" className={`mt-3 rounded border p-2 ${reconOpen ? 'border-danger' : 'border-ok'}`} role={reconOpen ? 'alert' : 'status'} data-testid="hc-recon" data-open={reconOpen}>
+              <h4 className="text-sm font-semibold">{reconOpen ? copy.recon : copy.reconResolved}</h4>
+              <p className="text-xs text-muted">{reconOpen ? copy.reconIntro : copy.reconResolvedIntro}</p>
               <ul className="mt-1 space-y-2 text-sm">
                 {reconFields.map(entry => (
                   <li key={entry.field} data-testid={`hc-recon-${entry.field}`} className="break-words">
