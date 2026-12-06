@@ -753,7 +753,7 @@ def _pdf_block(paragraphs, frame_height, continuation_style, language_key="es"):
         def wrap(self, aW, aH):
             self._sizes = [item.wrap(aW, aH) for item in self.items]
             self.width = aW
-            self.height = sum(h + item.getSpaceAfter() for item, (_, h) in zip(self.items, self._sizes))
+            self.height = sum(h + item.getSpaceAfter() for item, (_, h) in zip(self.items, self._sizes, strict=True))
             return self.width, self.height
 
         def split(self, aW, aH):
@@ -761,7 +761,7 @@ def _pdf_block(paragraphs, frame_height, continuation_style, language_key="es"):
             if self.height <= frame_height:
                 return []  # fits on a fresh page: move whole
             used, cut = 0, 0
-            for item, (_, h) in zip(self.items, self._sizes):
+            for item, (_, h) in zip(self.items, self._sizes, strict=True):
                 if used + h > aH:
                     break
                 used += h + item.getSpaceAfter()
@@ -775,7 +775,7 @@ def _pdf_block(paragraphs, frame_height, continuation_style, language_key="es"):
 
         def draw(self):
             y = self.height
-            for item, (_, h) in zip(self.items, self._sizes):
+            for item, (_, h) in zip(self.items, self._sizes, strict=True):
                 y -= h
                 item.drawOn(self.canv, 0, y)
                 y -= item.getSpaceAfter()
@@ -787,11 +787,39 @@ def _pdf_block(paragraphs, frame_height, continuation_style, language_key="es"):
     return Block(list(paragraphs), repeat)
 
 
+def _pdf_plain_markup(line, primary_glyphs, fallback):
+    line = line.replace("\t", "    ")
+    return _pdf_mixed_text(line, primary_glyphs, fallback) if fallback else html.escape(line)
+
+
+def _pdf_line_flowables(lines, markup, style, frame_height, language_key, group):
+    """One Paragraph per non-empty line, a Spacer per blank line; consecutive lines form an A01 block when `group`."""
+    from reportlab.platypus import Paragraph, Spacer
+
+    out, block = [], []
+
+    def flush():
+        if group and len(block) > 1:
+            out.append(_pdf_block(block[:], frame_height, style, language_key))
+        else:
+            out.extend(block)
+        block.clear()
+
+    for line in lines:
+        if line:
+            block.append(Paragraph(markup(line), style))
+        else:
+            flush()
+            out.append(Spacer(1, style.leading))
+    flush()
+    return out
+
+
 def export_sections_pdf(sections, out_path, *, report_body=False, language=None):
     # Lazy imports keep DOCX/JSON independent of the PDF runtime dependency.
     from reportlab.lib.styles import ParagraphStyle
     from reportlab.pdfgen.canvas import Canvas
-    from reportlab.platypus import KeepTogether, Paragraph, SimpleDocTemplate, Spacer
+    from reportlab.platypus import KeepTogether, SimpleDocTemplate
 
     fonts = _pdf_fonts()
     styles = {
@@ -818,20 +846,8 @@ def export_sections_pdf(sections, out_path, *, report_body=False, language=None)
         for kind, text in entries:
             style = styles[kind]
             if kind == "report":
-                sans_glyphs = fonts["EmergencySans"].face.charToGlyph
-                report_block = []
-                for line in text.splitlines() + [""]:
-                    if line:
-                        report_block.append(Paragraph(_pdf_report_markup(line, sans_glyphs, style.fontSize), style))
-                        continue
-                    # A01: header, values, units, time, sources and addendum of one block stay together when they fit.
-                    if len(report_block) > 1:
-                        story.append(_pdf_block(report_block, frame_height, style, _lang_key(language)))
-                    else:
-                        story.extend(report_block)
-                    report_block = []
-                    story.append(Spacer(1, style.leading))
-                story.pop()  # sentinel blank line
+                markup = partial(_pdf_report_markup, sans_glyphs=fonts["EmergencySans"].face.charToGlyph, font_size=style.fontSize)
+                story.extend(_pdf_line_flowables(text.splitlines(), markup, style, frame_height, _lang_key(language), True))
                 continue
             glyphs = fonts[style.fontName].face.charToGlyph
             missing = sorted({ord(ch) for ch in text if ch not in "\n\r\t" and not glyphs.get(ord(ch))})
@@ -846,24 +862,9 @@ def export_sections_pdf(sections, out_path, *, report_body=False, language=None)
                     raise ValueError("PDF font does not support Unicode code points: " + codes)
                 style = ParagraphStyle(style.name + "CJK", parent=style, wordWrap="CJK")
             # Escape user text before ReportLab's paragraph markup; never reinterpret it.
-            block = []
-            def flush():
-                if len(block) > 1 and kind not in {"title", "heading"}:
-                    story.append(_pdf_block(block[:], frame_height, style, _lang_key(language)))
-                else:
-                    story.extend(block)
-                block.clear()
-            for line in text.splitlines() or [""]:
-                if line:
-                    line = line.replace("\t", "    ")
-                    markup = html.escape(line)
-                    if fallback:
-                        markup = _pdf_mixed_text(line, primary_glyphs, fallback)
-                    block.append(Paragraph(markup, style))
-                else:
-                    flush()
-                    story.append(Spacer(1, style.leading))
-            flush()
+            markup = partial(_pdf_plain_markup, primary_glyphs=primary_glyphs, fallback=fallback)
+            story.extend(_pdf_line_flowables(text.splitlines() or [""], markup, style, frame_height, _lang_key(language),
+                                             kind not in {"title", "heading"}))
         if outer is not None:
             # HC-EXPORT-03: the review/status block is never split across pages.
             outer.append(story)
