@@ -5,7 +5,8 @@ export async function checkDocument({page,browser,inputs,expected,button}) {
   for (const [key,value] of Object.entries(inputs)) {
     const field = page.locator(`[data-field="${key}"]`);
     const line = await field.evaluate((el,value)=>{
-      const caption = el.closest('label').querySelector('.label').textContent;
+      const host = el.labels?.[0] ?? el.closest('label');
+      const caption = (host.querySelector('.label') ?? host).textContent;
       if (el.tagName === 'SELECT') return caption+': '+el.selectedOptions[0].textContent;
       const parts = /^(.*?) \(([^()]+)\)$/.exec(caption);
       return parts ? parts[1]+': '+value+' '+parts[2] : caption+': '+value;

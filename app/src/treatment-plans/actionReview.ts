@@ -82,3 +82,14 @@ export function reviewedActionsText(actions: readonly ReviewAction[], sourceMap:
     ...action.sources.map(id=>sourceMap[id]).filter(source=>source!==undefined).map(source=>source.title+' · '+source.url),
   ].join('\n')).join('\n\n');
 }
+
+/**
+ * Treatment decisions whose dosing card is not in the proposal (PLAN-01/02): the omission is shown explicitly in the
+ * treatment section with its status and reasons, instead of a silent absence. It adds no dose and no review control.
+ */
+export function omittedTreatments(actions: readonly PlanAction[], lines: readonly TreatmentLine[], items: readonly ReviewAction[]): ReviewAction[] {
+  const shown=new Set(lines.map(line=>line.id));
+  const byId=new Map(items.map(item=>[item.id,item]));
+  return actions.filter(action=>action.treatment!==undefined&&!shown.has(action.treatment))
+    .map(action=>byId.get('decision:'+action.id)).filter((item):item is ReviewAction=>item!==undefined);
+}

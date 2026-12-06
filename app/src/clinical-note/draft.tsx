@@ -1,3 +1,4 @@
+import type {PlanFactReceipt} from '../treatment-plans/episodePlanFacts';
 import { parsePatientWeight } from '../lib/patientWeight';
 import type {EpisodePlanSlot,EpisodePlanReview} from '../treatment-plans/episodePatient';
 import {synchronizeEpisodePlanDocuments,type EpisodePlanDocuments} from '../treatment-plans/episodePlanDocuments';
@@ -18,6 +19,7 @@ export type McdtCard = {
 };
 export type OcrOriginal = { document: string; name: string; page: number; image: Blob };
 export type Draft = {
+  planFactReceipts:PlanFactReceipt[];planFactSourceRevision:number;
   adultPlanCondition:string; adultPlanDrafts:Record<string,EpisodePlanSlot>;
   adultPlanRevision:number; adultPlanReview:EpisodePlanReview|null;
   adultPlanDocuments:EpisodePlanDocuments|null;
@@ -55,7 +57,7 @@ export type Draft = {
 let sequence = 0;
 function emptyDraft(): Draft {
   return {
-    adultPlanCondition:'',adultPlanDrafts:{},adultPlanRevision:0,adultPlanReview:null,adultPlanDocuments:null,
+    planFactReceipts:[],planFactSourceRevision:0,adultPlanCondition:'',adultPlanDrafts:{},adultPlanRevision:0,adultPlanReview:null,adultPlanDocuments:null,
     encounter: globalThis.crypto.randomUUID?.() ?? `enc-${Date.now()}-${++sequence}`,
     tab:'text',language:null,outputLanguage:'ui',age:'',ageUnit:'years',sex:'unknown',origin:'',chief:'',hpi:'',pmh:'',meds:'',allergies:'',exam:'',problems:'',plan:'',
     discharge:{report:'',instructions:'',treatment:'',followUp:'',warningSigns:''},
@@ -101,9 +103,10 @@ export function ClinicalNoteDraftProvider({children}:{children:ReactNode}) {
     const relevant: (keyof Draft)[]=['age','ageUnit','sex','therapyWeight','allergies','meds','chief','hpi','pmh','exam','problems','plan','therapeuticPlan','workspaceText','workspaceFinal','vitalDraft','vitalSets','reports','mcdt'];
     const sourceChanged=next.integration!==current.integration&&treatmentSources(next.integration)!==treatmentSources(current.integration);
     const reportChanged=next.discharge.report!==current.discharge.report;
-    if(!sourceChanged&&!reportChanged&&!relevant.some(key=>next[key]!==current[key]))return synchronizeEpisodePlanDocuments(current,next);
-    const slots=Object.fromEntries(Object.entries(next.adultPlanDrafts).map(([id,slot])=>[id,{...slot,review:null,version:slot.version+1,context:Object.fromEntries(Object.entries(slot.context).map(([key,value])=>[key,key==='allergy'?'':typeof value==='boolean'?false:value]))}]));
-    next={...next,adultPlanRevision:current.adultPlanRevision+1,adultPlanDrafts:slots,adultPlanReview:next.adultPlanReview?{...next.adultPlanReview,stale:true}:null};
+    const sourceEdited=sourceChanged||reportChanged||relevant.some(key=>next[key]!==current[key]);
+    if(!sourceEdited&&next.planFactReceipts===current.planFactReceipts)return synchronizeEpisodePlanDocuments(current,next);
+    const slots=Object.fromEntries(Object.entries(next.adultPlanDrafts).map(([id,slot])=>[id,{...slot,review:null,version:slot.version+1,context:Object.fromEntries(Object.entries(slot.context).map(([key,value])=>[key,['weight','age','sbp','dbp','spo2','glucose','glucoseUnit','crcl','egfr','onsetMinutes','nihss','allergy','recentAnticoagulant','priorIVTHours','priorDose','resuscitationWeight','nitrateHemodynamics'].includes(key)?'':typeof value==='boolean'?false:value]))}]));
+    next={...next,planFactReceipts:sourceEdited?[]:next.planFactReceipts,planFactSourceRevision:current.planFactSourceRevision+(sourceEdited?1:0),adultPlanRevision:current.adultPlanRevision+1,adultPlanDrafts:slots,adultPlanReview:next.adultPlanReview?{...next.adultPlanReview,stale:true}:null};
     return synchronizeEpisodePlanDocuments(current,next);
   }),[]);
   const dirty = hasContent(draft);

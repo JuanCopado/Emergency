@@ -14,7 +14,7 @@ import { localRevisionHeaders } from '../lib/individualTransport';
 import ScoreDocumentInput from '../components/ScoreDocumentInput';
 import { NihssAssessmentField, NihssAssessmentIntro } from './NihssAssessment';
 import { nihssHelpFor } from './nihss-assessment';
-import { news2SpO2ScaleLabel, visibleScoreOptions } from './score-choice-presentation';
+import { news2SpO2ScaleLabel, visibleScoreOptions, withPresentedOptionLabels } from './score-choice-presentation';
 import type { Field } from '../lib/score-document';
 
 type Score = {id:string;name:string;use:string;measures:string;version?:string;formula?:string;execution_note?:string;source_url:string;fields:Field[]};
@@ -113,7 +113,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
         <fieldset className="card p-4"><legend>{t('scores.entry')}</legend>
           {(['manual','document'] as const).map(m=><label key={m} className="me-4 inline-flex min-h-[44px] items-center gap-2"><input type="radio" name="entry" checked={mode===m} onChange={()=>{clear();setMode(m);}}/> {t(m==='manual'?'scores.manual':'scores.document')}</label>)}
         </fieldset>
-        {mode==='document'&&<ScoreDocumentInput key={id+resetId} fields={score.fields} onPick={edit} onValues={v=>{serial.current++;setValues(v);setResult(undefined);setError('');setBusy(false);}}/>}
+        {mode==='document'&&<ScoreDocumentInput key={id+resetId} fields={withPresentedOptionLabels(score.id,score.fields)} onPick={edit} onValues={v=>{serial.current++;setValues(v);setResult(undefined);setError('');setBusy(false);}}/>}
         {extended&&id==='cssrs'?<a className="btn-primary" href={score.source_url} target="_blank" rel="noreferrer">{tr("Abrir C-SSRS oficial","Abrir C-SSRS oficial","Open official C-SSRS","打开官方 C-SSRS")}</a>:<form noValidate onSubmit={e=>void calculate(e)} className="card p-4 space-y-4">
           <p>{t('scores.instructions')}</p>
           {score.id === 'nihss' && <NihssAssessmentIntro />}

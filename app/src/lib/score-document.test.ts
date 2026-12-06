@@ -1,4 +1,4 @@
-import { expect,it } from 'vitest';
+import { describe,expect,it } from 'vitest';
 import { candidates,samples,type Field } from './score-document';
 
 const urea:Field={key:'urea_mmol_L',label:'Urea',type:'number',unit:'mmol/L',minimum:0,optional:false};
@@ -25,4 +25,22 @@ it('accepts explicit clinical choices and rejects contradictory or fractional co
   expect(candidates([age],['Edad: -1 años','Edad: 121 años','Edad: 2,5 años'])).toEqual({});
   const count:Field={key:'count',label:'Recuento',type:'number',optional:true};
   expect(candidates([count],['Recuento=2']).count?.[0]?.value).toBe('2');
+});
+
+describe('displayed option labels', () => {
+  it('imports the NEWS2 SpO2 scale from the label shown on screen and keeps the canonical label', async () => {
+    const { withPresentedOptionLabels } = await import('../pages/score-choice-presentation');
+    const field: Field = { key: 'spo2_scale', label: 'Escala SpO₂', type: 'choice', optional: false, options: [{ value: 1, label: '1' }, { value: 2, label: '2' }] };
+    const [news2] = withPresentedOptionLabels('news2', [field]);
+    expect(candidates([news2!], ['Escala SpO₂: 1 · Escala habitual']).spo2_scale?.[0]?.value).toBe('1');
+    expect(candidates([news2!], ['Escala SpO₂: 2']).spo2_scale?.[0]?.value).toBe('2');
+    expect(candidates([field], ['Escala SpO₂: 1 · Escala habitual']).spo2_scale).toBeUndefined();
+    const loc: Field = { key: 'items.1a_loc', label: '1a. Nivel de consciencia', type: 'choice', optional: false, options: [{ value: 0, label: '0' }, { value: 1, label: '1' }] };
+    const [nihss] = withPresentedOptionLabels('nihss', [loc]);
+    const shown = nihss!.options![0]!.aliases![0]!;
+    expect(shown).toMatch(/^0 · /);
+    expect(candidates([nihss!], [`1a. Nivel de consciencia: ${shown}`])['items.1a_loc']?.[0]?.value).toBe('0');
+    const [other] = withPresentedOptionLabels('qsofa', [field]);
+    expect(candidates([other!], ['Escala SpO₂: 1 · Escala habitual']).spo2_scale).toBeUndefined();
+  });
 });

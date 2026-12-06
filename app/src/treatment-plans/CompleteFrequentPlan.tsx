@@ -1,8 +1,8 @@
 import EpisodeFactsPanel from './EpisodeFactsPanel';
-import {episodeActionBlocks,isEpisodeField,type EpisodePlanFacts} from './episodePlanFacts';
+import {contextForPlan,episodeActionBlocks,isEpisodeField,type EpisodePlanFacts} from './episodePlanFacts';
 import PlanActions from './PlanActions';
 import {PlanContinuationActions,PlanReviewClosure,PlanTreatments} from './PlanReviewSections';
-import {reviewProjection} from './actionReview';
+import {omittedTreatments,reviewProjection} from './actionReview';
 import {usePlanContext,usePlanReview} from './usePlanReview';
 import {clinicalText} from './clinicalText';
 import {type CatalogChoice} from './frequentCatalog';
@@ -11,7 +11,7 @@ import {emptyFrequentContext,frequentEvidence,frequentFields,verifiedFrequentPla
 const sources:Record<string,{title:string;url:string;section:string;scope:string}>=frequentEvidence.sources;
 export default function CompleteFrequentPlan({condition,episode,catalog,caseText,onCaseChange,onConditionChange}:{condition:string;catalog:CatalogChoice[];episode:EpisodePlanFacts;caseText:string;onCaseChange:(value:string)=>void;onConditionChange:(value:string)=>void}){
  const [local,setContext]=usePlanContext<FrequentContext>(condition,{...emptyFrequentContext,caseText});
- const c:FrequentContext={...local,...episode.values,caseText:episode.caseText||local.caseText};
+ const c:FrequentContext=contextForPlan(local,episode);
  const plan=verifiedFrequentPlan(condition,c);
  const episodeBlocks=episodeActionBlocks(episode,plan.lines);
  plan.missing.push(...episodeBlocks.map(block=>block.reason));
@@ -32,13 +32,13 @@ export default function CompleteFrequentPlan({condition,episode,catalog,caseText
    <div className="grid gap-3 sm:grid-cols-2">
     {field('age','Edad (años)')}{needsWeight&&field('weight','Peso real (kg)')}
     {field('allergy','Alergia a medicamentos/productos de ESTE plan',[['none','Ninguna relevante tras revisión'],['present','Presente · revisar estrategia/producto']])}
-    {field('scope','Alcance del perfil',[['standard','Adulto no gestante; sin AKI/diálisis/hepatopatía grave que exija otra pauta'],['complex','Situación fuera del perfil · individualizar']])}
+    {field('scope','Alcance del perfil',[['standard','Dentro del perfil (criterios debajo)'],['complex','Situación fuera del perfil · individualizar']])}<p className="text-sm text-muted" data-testid="scope-criteria">Perfil: adulto no gestante, sin lesión renal aguda, diálisis ni hepatopatía grave que exija otra pauta.</p>
     {!['anafilaxia-adulto','hipoglucemia-adulto','asma-adulto'].includes(condition)&&field('redFlags','Banderas rojas del perfil',[['no','Excluidas tras revisión clínica'],['yes','Presentes o sospechadas · otra estrategia']])}
     {frequentFields(condition,c).map(f=>field(f.key,f.label,f.options))}
    </div>
   </section>
   <PlanActions title="Actuaciones iniciales" actions={items.filter(action=>action.id.startsWith("initial:"))} sources={sources} review={review}/>
-  <PlanTreatments lines={plan.lines} items={items} sources={sources} review={review} description="Las dosis visibles son propuestas. Resuelve los pendientes antes de registrar la revisión."/>
+  <PlanTreatments lines={plan.lines} items={items} omitted={omittedTreatments(plan.actions,plan.lines,items)} sources={sources} review={review} description="Las dosis visibles son propuestas. Resuelve los pendientes antes de registrar la revisión."/>
    <PlanContinuationActions items={items} sources={sources} review={review}/>
 
   <PlanReviewClosure count={items.length} missing={plan.missing} review={review}>

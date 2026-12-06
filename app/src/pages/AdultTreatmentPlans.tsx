@@ -14,10 +14,10 @@ export default function AdultTreatmentPlans() {
 }
 
 function AdultTreatmentPlanEpisode(){
-  const {draft,setDraft}=useClinicalNoteDraft();
-  const {workspaceText,integration,age,ageUnit,therapyWeight,allergies,meds,vitalSets}=draft;
-  const episode=useMemo(()=>episodePlanFacts({workspaceText,integration,age,ageUnit,therapyWeight,allergies,meds,vitalSets}),
-    [workspaceText,integration,age,ageUnit,therapyWeight,allergies,meds,vitalSets]);
+  const {draft,setDraft,reset}=useClinicalNoteDraft();
+  const {workspaceText,integration,age,ageUnit,therapyWeight,allergies,meds,vitalSets,planFactReceipts,encounter,planFactSourceRevision}=draft;
+  const episode=useMemo(()=>episodePlanFacts({workspaceText,integration,age,ageUnit,therapyWeight,allergies,meds,vitalSets,episodeId:encounter,sourceRevision:planFactSourceRevision,reconciliationReceipts:planFactReceipts}),
+    [workspaceText,integration,age,ageUnit,therapyWeight,allergies,meds,vitalSets,planFactReceipts,encounter,planFactSourceRevision]);
   const [boundEpisode,setBoundEpisode]=useState(episode);
   const [episodeVersion,setEpisodeVersion]=useState(0);
   if(episode!==boundEpisode){
@@ -25,7 +25,12 @@ function AdultTreatmentPlanEpisode(){
     setEpisodeVersion(version=>version+1);
   }
   const [condition,writeCondition]=useNoteDraftField('adultPlanCondition');
+  // PLAN-05: a pathology change keeps the same case (text and episode) and invalidates the previous plan review;
+  // a different case is only started through the explicit, confirmed «Nuevo caso». Nothing is cleared silently.
+  const [changedFrom,setChangedFrom]=useState('');
+  const [confirmNewCase,setConfirmNewCase]=useState(false);
   const setCondition=(next:string)=>{
+    if(condition&&next!==condition)setChangedFrom(condition);
     const current=draft.adultPlanReview;
     if(current&&!current.stale&&current.condition!==next){
       setDraft(prev=>prev.adultPlanReview===current?{...prev,adultPlanCondition:next,adultPlanReview:{...current,stale:true}}:prev);
@@ -33,11 +38,20 @@ function AdultTreatmentPlanEpisode(){
   };
   const [caseText,setCaseText]=useState('');
   const source=adultSourceFor(condition);
-  if(frequentCatalog.some(item=>item.key===condition))return <CompleteFrequentPlan key={condition+episodeVersion} episode={episode} condition={condition} catalog={catalog} caseText={caseText} onCaseChange={setCaseText} onConditionChange={setCondition}/>;
-  if(source && ['sepsis-shock','edema-agudo-pulmon'].includes(source.key)) return <CompleteAcutePlan key={source.key+episodeVersion} episode={episode}
-    source={source} catalog={catalog} caseText={caseText} onCaseChange={setCaseText} onConditionChange={setCondition}/>;
-  if(source) return <CompleteFourPlan key={source.key+episodeVersion} episode={episode} source={source} catalog={catalog} caseText={caseText}
-    onCaseChange={setCaseText} onConditionChange={setCondition}/>;
+  const titleOf=(key:string)=>catalog.find(item=>item.key===key)?.title??key;
+  const caseBar=<section className="mx-auto mb-4 max-w-5xl space-y-2 rounded-xl border border-border p-3" aria-label="Caso en evaluación" data-testid="plan-case-bar">
+    {changedFrom&&condition&&changedFrom!==condition&&<p role="status" data-testid="plan-condition-changed">Cambio de patología en el mismo caso ({titleOf(changedFrom)} → {titleOf(condition)}): se conservan el texto del caso y los datos del episodio; la revisión del plan anterior queda invalidada. Si se trata de otro paciente o caso, use «Nuevo caso».</p>}
+    {confirmNewCase
+      ?<div className="flex flex-wrap items-center gap-2"><p className="font-semibold">Se borrarán el texto del caso, los datos de todos los planes y la nota de este episodio.</p>
+        <button type="button" className="btn-primary min-h-11" onClick={()=>{setConfirmNewCase(false);setChangedFrom('');reset();}}>Confirmar nuevo caso</button>
+        <button type="button" className="btn-ghost min-h-11" onClick={()=>setConfirmNewCase(false)}>Cancelar</button></div>
+      :<button type="button" className="btn-ghost min-h-11" onClick={()=>setConfirmNewCase(true)}>Nuevo caso</button>}
+  </section>;
+  if(frequentCatalog.some(item=>item.key===condition))return <>{caseBar}<CompleteFrequentPlan key={condition+episodeVersion} episode={episode} condition={condition} catalog={catalog} caseText={caseText} onCaseChange={setCaseText} onConditionChange={setCondition}/></>;
+  if(source && ['sepsis-shock','edema-agudo-pulmon'].includes(source.key)) return <>{caseBar}<CompleteAcutePlan key={source.key+episodeVersion} episode={episode}
+    source={source} catalog={catalog} caseText={caseText} onCaseChange={setCaseText} onConditionChange={setCondition}/></>;
+  if(source) return <>{caseBar}<CompleteFourPlan key={source.key+episodeVersion} episode={episode} source={source} catalog={catalog} caseText={caseText}
+    onCaseChange={setCaseText} onConditionChange={setCondition}/></>;
   return <div className="mx-auto max-w-5xl space-y-5 pb-8" data-testid="adult-treatment-plans">
     <header className="space-y-2"><h1 className="text-2xl font-bold">Plan de urgencias del adulto por patología</h1>
       <p>18 planes: seis candidatos ya aceptados y doce nuevos. Tratamientos, dosis, cuidados y seguimiento juntos; una revisión del conjunto por caso.</p>

@@ -1,0 +1,172 @@
+/**
+ * HC-PLAN-01 (issue #208/#207): reconciliation of critical facts written in free text before any dependent calculation.
+ *
+ * Pure, local and deterministic. It never chooses a value on its own:
+ *  - Every observation keeps its literal, source and written order; nothing is deleted.
+ *  - An explicit correction («Correção: peso real medido 80 kg (não 78 kg)») marks the earlier value as superseded and the
+ *    corrected value as a CANDIDATE. No calculation may use the superseded value, and the candidate is usable only after a
+ *    clinician receipt bound to the exact fingerprint of the observations of that field.
+ *  - Two different values without a correction are CONFLICTED: no calculation until the clinician reconciles one of them.
+ *  - Any later change of the observations of a field changes its fingerprint: earlier receipts stop applying.
+ *  - Corrections touching allergies, anticoagulation or other critical data are flagged for review in the same way.
+ * It does not decide doses, does not modify clinical rules and does not promote any clinical state.
+ */
+
+export type ReconField = 'weight' | 'age' | 'bp' | 'glucose' | 'crcl' | 'creatinine' | 'onsetMinutes' | 'allergy' | 'anticoagulation';
+export const RECON_FIELDS: readonly ReconField[] = ['weight', 'age', 'bp', 'glucose', 'crcl', 'creatinine', 'onsetMinutes', 'allergy', 'anticoagulation'];
+
+/** One written fragment (an engine item, a line or a value typed in a form field). */
+export type ReconSource = {
+  id: string; text: string; docId: string;
+  /** Written order of the fragment across batches (batch first, then offset). */
+  order: number;
+  /** Offset of the fragment inside its document, when known. */
+  offset?: number;
+  /** Structured value typed by the clinician in a form field (already in the field unit). */
+  field?: ReconField;
+};
+export type ReconRole = 'stated' | 'correction_new' | 'correction_old' | 'correction_mention';
+export type ReconObservation = {
+  field: ReconField; value: string; unit: string | null; literal: string; sourceId: string; docId: string; order: number; offset: number; role: ReconRole;
+  /** The value exactly as written («1,6 mg/dL», «80 kg»). */
+  written: string;
+};
+export type ReconStatus = 'absent' | 'single' | 'correction_pending_review' | 'conflicted' | 'reconciled';
+export type ReconFieldState = {
+  field: ReconField; status: ReconStatus;
+  /** Value a calculation may use. Null unless `calcAllowed`. */
+  value: string | null;
+  /** Value proposed for confirmation (corrected value or the clinician's pick); never usable without a receipt. */
+  candidate: string | null;
+  /** Distinct values written for the field that are still open (conflict) or the corrected value. */
+  options: string[];
+  /** Normalised value -> value as first written, for display. */
+  written: Record<string, string>;
+  superseded: ReconObservation[]; observations: ReconObservation[];
+  calcAllowed: boolean; needsReview: boolean; fingerprint: string;
+};
+/** Clinician receipt: valid only for the exact fingerprint and value it names. */
+export type ReconReceipt = { field: ReconField; value: string; fingerprint: string };
+export type Reconciliation = Record<ReconField, ReconFieldState>;
+
+const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const num = (value: string) => String(Number(value.replace(',', '.')));
+
+function fnv(text: string): string {
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < text.length; index++) { hash ^= text.charCodeAt(index); hash = Math.imul(hash, 0x01000193) >>> 0; }
+  return hash.toString(16).padStart(8, '0');
+}
+
+/** Explicit correction of an earlier statement (es/pt/en). */
+export const CORRECTION = /(?:^|[\s(¡¿"«])(?:correc(?:c)?ion|correcao|correction|corrigido|corrigida|corrijo|corrige|se corrige|rectificacion|rectifico|retificacao|errata|fe de erratas|dato corregido|amended|corrected)\b/;
+/** A value written as the one being replaced inside a correction: «(não 78 kg)», «en lugar de 78 kg», «antes 78 kg». */
+const OLD_MARK = /(?:\b(?:no|nao|not|en lugar de|em vez de|instead of|antes|previamente|en vez de|no es|nao e|era|erroneamente|erroneo|errado)\s*[:=]?\s*$)/;
+/** Weights that are not the current measured weight (previous, usual, ideal, estimated, dry...). */
+const NOT_CURRENT_WEIGHT = /\b(?:previ[oa]|anterior|habitual|basal|ontem|ayer|estimad[oa]|peso seco|ideal|ajustad[oa]|objetivo|hace \d|ha \d|havia)\b/;
+const NEGATED_LINE = /^\s*(?:no|nao|sin|sem|niega|nega)\b/;
+
+type Pattern = { field: ReconField; re: RegExp; context?: RegExp; unit: string | null; value: (match: RegExpMatchArray) => string };
+const PATTERNS: Pattern[] = [
+  { field: 'weight', re: /(?<![\d.,])(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:kg|kgs|quilos?|kilos?)\b/g, unit: 'kg', value: m => num(m[1] ?? '') },
+  { field: 'age', re: /(?<![\d.,])(\d{1,3})\s*(?:anos|a\.|years?)\b(?!\s*(?:de evolucion|de evolucao|atras|ago))/g, context: /\b(?:edad|idade|age|paciente|doente|varon|hombre|mujer|homem|mulher|male|female|anos de edad)\b/, unit: 'years', value: m => num(m[1] ?? '') },
+  { field: 'bp', re: /(?<![\d.,])(\d{2,3})\s*\/\s*(\d{2,3})(?:\s*mm\s*hg)?/g, context: /\b(?:pa|ta|tension|presion|pressao|bp|mm\s*hg)\b/, unit: 'mmHg', value: m => `${m[1]}/${m[2]}` },
+  { field: 'glucose', re: /(?<![\d.,])(\d{1,4}(?:[.,]\d+)?)\s*(mg\s*\/\s*dl|mmol\s*\/\s*l)\b/g, context: /\b(?:glucemia|glicemia|glucosa|glicose|glucose|glu|bmtest|dextro)\b/, unit: null, value: m => `${num(m[1] ?? '')} ${fold(m[2] ?? '').replace(/\s/g, '')}` },
+  { field: 'crcl', re: /(?<![\d.,])(\d{1,3}(?:[.,]\d+)?)\s*ml\s*\/\s*min\b(?!\s*(?:\/|por)\s*1)/g, context: /\b(?:clcr|crcl|aclaramiento|depuracao|clearance)\b/, unit: 'mL/min', value: m => num(m[1] ?? '') },
+  { field: 'creatinine', re: /(?<![\d.,])(\d{1,2}(?:[.,]\d+)?)\s*(mg\s*\/\s*dl|[µu]mol\s*\/\s*l)\b/g, context: /\b(?:creatinina|creatinine|cr)\b/, unit: null, value: m => `${num(m[1] ?? '')} ${fold(m[2] ?? '').replace(/\s/g, '').replace('µ', 'u')}` },
+  { field: 'onsetMinutes', re: /(?<![\d.,])(\d{1,4})\s*min(?:utos?)?\b/g, context: /\b(?:ultima vez|last known well|inicio|comienzo|onset)\b/, unit: 'min', value: m => num(m[1] ?? '') },
+];
+const MENTIONS: [ReconField, RegExp][] = [
+  ['allergy', /\b(?:alergi\w*|alerg\w*|allerg\w*)\b/],
+  ['anticoagulation', /\b(?:anticoagul\w*|apixaban\w*|rivaroxaban\w*|edoxaban\w*|dabigatran\w*|warfarin\w*|varfarin\w*|acenocumarol\w*|sintrom|heparina\w*|enoxaparina\w*|fondaparinux|tinzaparina\w*|bemiparina\w*)\b/],
+];
+
+/** Observations of critical fields written in one fragment, with their role (stated value, corrected value, replaced value). */
+export function observationsOf(source: ReconSource): ReconObservation[] {
+  const offset = source.offset ?? 0;
+  const base = { sourceId: source.id, docId: source.docId, order: source.order, literal: source.text };
+  if (source.field) {
+    const value = source.text.trim();
+    return value ? [{ ...base, field: source.field, value: source.field === 'weight' || source.field === 'age' ? num(value) : value, unit: null, offset, role: 'stated', written: value }] : [];
+  }
+  const folded = fold(source.text);
+  // A correction cue applies only to its own sentence: «Corrección: la creatinina es 1,6 mg/dL. Peso 62 kg.» corrects creatinine only.
+  const sentences: [number, number][] = [];
+  { let from = 0; for (const cut of folded.matchAll(/[.;!?](?=\s+\S)/g)) { const end = (cut.index ?? 0) + 1; sentences.push([from, end]); from = end; } sentences.push([from, folded.length]); }
+  const correctionAt = (at: number) => sentences.some(([a, b]) => at >= a && at < b && CORRECTION.test(folded.slice(a, b)));
+  const correction = CORRECTION.test(folded);
+  const out: ReconObservation[] = [];
+  for (const pattern of PATTERNS) {
+    for (const match of folded.matchAll(pattern.re)) {
+      const at = match.index ?? 0;
+      // The parameter name must be written just before its value: «Glucemia 110 mg/dL, creatinina 1,2 mg/dL» is not two glucoses.
+      if (pattern.context) {
+        const prefix = folded.slice(Math.max(0, at - 40), at);
+        const clause = prefix.slice(Math.max(...[...prefix.matchAll(/;|,(?!\d)|\.\s/g)].map(entry => (entry.index ?? -1) + 1), 0));
+        if (!pattern.context.test(clause)) continue;
+      }
+      const before = folded.slice(Math.max(0, at - 24), at);
+      const insideNegatedParen = /\(\s*(?:no|nao|not)\b[^)]*$/.test(folded.slice(0, at));
+      const corrected = correction && correctionAt(at);
+      if (pattern.field === 'weight' && !corrected && (NOT_CURRENT_WEIGHT.test(folded) || NEGATED_LINE.test(folded))) continue;
+      const old = corrected && (OLD_MARK.test(before) || insideNegatedParen);
+      out.push({ ...base, field: pattern.field, value: pattern.value(match), unit: pattern.unit, offset: offset + at, role: corrected ? (old ? 'correction_old' : 'correction_new') : 'stated',
+        written: source.text.slice(at, at + match[0].length).trim() });
+    }
+  }
+  if (correction) {
+    for (const [field, re] of MENTIONS) {
+      const sentence = sentences.find(([a, b]) => CORRECTION.test(folded.slice(a, b)) && re.test(folded.slice(a, b)));
+      if (sentence) { const text = source.text.slice(...sentence).trim(); out.push({ ...base, field, value: text, unit: null, offset: offset + sentence[0], role: 'correction_mention', written: text }); }
+    }
+  }
+  return out;
+}
+
+const fingerprintOf = (observations: ReconObservation[]) =>
+  `${observations[0]?.field ?? 'none'}-${fnv(JSON.stringify(observations.map(entry => [entry.value, entry.role, entry.docId, entry.offset, entry.sourceId])))}`;
+
+function stateOf(field: ReconField, observations: ReconObservation[], receipts: ReconReceipt[]): ReconFieldState {
+  const fingerprint = fingerprintOf(observations);
+  const receipt = [...receipts].reverse().find(entry => entry.field === field && entry.fingerprint === fingerprint);
+  const written: Record<string, string> = {};
+  for (const entry of observations) written[entry.value] ??= entry.written;
+  const empty = { field, observations, fingerprint, written, superseded: [] as ReconObservation[] };
+  if (!observations.length) return { ...empty, status: 'absent', value: null, candidate: null, options: [], calcAllowed: false, needsReview: false };
+  const corrections = observations.filter(entry => entry.role === 'correction_new' || entry.role === 'correction_mention');
+  if (corrections.length) {
+    const latestOrder = Math.max(...corrections.map(entry => entry.order));
+    const latest = corrections.filter(entry => entry.order === latestOrder);
+    const candidates = [...new Set(latest.map(entry => entry.value))];
+    // Everything written before the latest correction (and the values it names as replaced) is superseded, never deleted.
+    const superseded = observations.filter(entry => !latest.includes(entry) && (entry.order <= latestOrder || entry.role === 'correction_old'));
+    const namedOld=new Set(observations.filter(entry=>entry.role==='correction_old'&&entry.order===latestOrder).map(entry=>entry.value));
+    const independent=observations.filter(entry=>entry.docId==='episode' && !candidates.includes(entry.value) && !namedOld.has(entry.value));
+    const after = observations.filter(entry => entry.order > latestOrder && entry.role !== 'correction_old').concat(independent);
+    const options = [...new Set([...candidates, ...after.map(entry => entry.value)])];
+    if (options.length > 1) {
+      const chosen = receipt && options.includes(receipt.value) ? receipt.value : null;
+      return { ...empty, superseded:superseded.filter(entry=>!independent.includes(entry)), status: chosen ? 'reconciled' : 'conflicted', value: chosen, candidate: chosen, options, calcAllowed: Boolean(chosen), needsReview: !chosen };
+    }
+    const candidate = candidates[0] ?? null;
+    const confirmed = Boolean(receipt && receipt.value === candidate);
+    return { ...empty, superseded, status: confirmed ? 'reconciled' : 'correction_pending_review', value: confirmed ? candidate : null, candidate, options, calcAllowed: confirmed, needsReview: !confirmed };
+  }
+  const options = [...new Set(observations.map(entry => entry.value))];
+  if (options.length > 1) {
+    const chosen = receipt && options.includes(receipt.value) ? receipt.value : null;
+    return { ...empty, status: chosen ? 'reconciled' : 'conflicted', value: chosen, candidate: chosen, options, calcAllowed: Boolean(chosen), needsReview: !chosen };
+  }
+  return { ...empty, status: 'single', value: options[0] ?? null, candidate: options[0] ?? null, options, calcAllowed: true, needsReview: false };
+}
+
+/** Reconcile every critical field from the written fragments of one episode. */
+export function reconcile(sources: ReconSource[], receipts: ReconReceipt[] = []): Reconciliation {
+  const all = [...sources].sort((a, b) => a.order - b.order || (a.offset ?? 0) - (b.offset ?? 0)).flatMap(observationsOf);
+  return Object.fromEntries(RECON_FIELDS.map(field => [field, stateOf(field, all.filter(entry => entry.field === field), receipts)])) as Reconciliation;
+}
+
+/** Fields whose dependent calculations must stay blocked (pending correction review or unresolved conflict). */
+export function blockedFields(state: Reconciliation, fields: readonly ReconField[] = RECON_FIELDS): ReconField[] {
+  return fields.filter(field => state[field].needsReview);
+}

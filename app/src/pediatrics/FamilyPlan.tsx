@@ -3,6 +3,7 @@ import { createPortal, flushSync } from 'react-dom';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import { parsePatientWeight } from '../lib/patientWeight';
 import { findRegimen, type Fields, type Regimen, type Value } from './catalog';
+import { doseDeviceForDisplay } from './doseDeviceDisplay';
 import { carePathway, carePathways, coSelectionRestriction } from './conditionPlans';
 import { ageRestriction, analgesia, calculatePlan, checkedHistory, combinationRestriction, concentrationsFor, confirmedBatch,
   contextNeedsAttention, defaultAntipyretics, durationRange, externalProductConcentration, groupedCriterion, hasBothAntipyretics,
@@ -245,11 +246,6 @@ function isPrn(result: Fields) {
   return typeof result.frequency === 'string' && /\bas needed\b/i.test(result.frequency);
 }
 
-export function doseDeviceForDisplay(device: Value): Value {
-  if (!device || typeof device !== 'object' || Array.isArray(device)) return device;
-  // Eligibility remains in the full calculation; it is not a quantity per dose.
-  return Object.fromEntries(Object.entries(device).filter(([key]) => !['min_age_months', 'max_age_months'].includes(key)));
-}
 
 function resultForDisplay(row: PlanResult): Fields {
   const result = { ...row.response?.result };
