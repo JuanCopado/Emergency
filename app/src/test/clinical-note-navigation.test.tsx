@@ -15,7 +15,7 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 async function open() {
   await i18n.changeLanguage('pt');
   const rendered = render(<MemoryRouter initialEntries={['/clinical-note']}><SettingsProvider><App /></SettingsProvider></MemoryRouter>);
-  await screen.findByLabelText('Motivo de consulta');
+  fireEvent.click(await screen.findByTestId('note-tab-history'));
   return rendered;
 }
 
@@ -45,6 +45,8 @@ it('requires deliberate discard and clears the entire episode with a new identit
   expect(confirm).toHaveBeenCalledTimes(1);
   expect(screen.getByLabelText('Motivo de consulta')).toHaveValue('SYNTHETIC_EPISODE_A');
   fireEvent.click(screen.getByRole('button', { name: 'Nova nota' }));
+  expect(screen.getByTestId('note-tab-text')).toHaveAttribute('aria-current', 'page');
+  fireEvent.click(screen.getByTestId('note-tab-history'));
   expect(screen.getByLabelText('Motivo de consulta')).toHaveValue('');
   expect(screen.getByLabelText('Idade')).toHaveValue('');
   expect(screen.getByTestId('note-encounter').textContent).not.toBe(id);

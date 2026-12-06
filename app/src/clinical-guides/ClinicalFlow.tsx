@@ -1,9 +1,9 @@
 import './flow.css';
-import { flowSources } from './flowRegistry';
+import { clinicalFlowSources } from './flowAvailability';
 
 export function ClinicalFlow({id,lang}:{id:string;lang:string}) {
   const t=(es:string,pt:string)=>lang==='pt'?pt:es;
-  const [name,url]=flowSources[id as keyof typeof flowSources];
+  const [name,url]=clinicalFlowSources[id as keyof typeof clinicalFlowSources];
   const node=(title:string,body:string,kind='')=><div className={'flow-node '+kind}><h3>{title}</h3><p>{body}</p></div>;
   const arrow=<div className="flow-arrow" aria-hidden="true">↓</div>;
   return <section className="clinical-flow" lang={lang}>
@@ -16,7 +16,7 @@ export function ClinicalFlow({id,lang}:{id:string;lang:string}) {
           <h3>{t('FV / TV sin pulso','FV / TV sem pulso')}</h3>
           <p>{t('Fibrilación ventricular o taquicardia ventricular sin pulso','Fibrilhação ventricular ou taquicardia ventricular sem pulso')}</p>
           <div className="my-2 rounded-lg border border-current p-2" data-testid="adult-shock-energy">
-            <b>ERC/RCUK 2025 · {t('Primer choque · adulto','Primeiro choque · adulto')}</b>
+            <b>{t('Primer choque · adulto','Primeiro choque · adulto')}</b>
             <p><strong className="text-xl">≥150 J</strong> · {t('Bifásica rectilínea o exponencial truncada','Bifásica retilínea ou exponencial truncada')}</p>
             <p><strong className="text-xl">130–150 J</strong> · {t('Bifásica pulsada','Bifásica pulsada')}</p>
             <p>{t('Si falla, considerar aumentar la energía en los siguientes choques si el equipo lo permite.','Se falhar, ponderar aumentar a energia nos choques seguintes se o equipamento o permitir.')}</p>

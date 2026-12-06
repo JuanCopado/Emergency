@@ -16,7 +16,8 @@ import homeCoverCopy from './homeCover.locales.json';
 
 const Registry = lazy(async () => {
   const [module, { indexRows }, ...files] = await Promise.all([
-    import('../registry/Registry'), import('../registry/registryIndex'), import('../registry/es0.json'), import('../registry/es1.json'),
+    import('../registry/Registry'), import('../registry/registryRows'),
+    import('../registry/es0.json'), import('../registry/es1.json'),
     import('../registry/es2.json'), import('../registry/pt.json'),
   ]);
   const rows = indexRows(files.flatMap(file => file.default));

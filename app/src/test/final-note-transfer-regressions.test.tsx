@@ -36,6 +36,7 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 async function reviewedPlan() {
   await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote /> }], 'es');
+  tab('history');
   change('Edad', '44');
   change('Motivo de consulta', 'SYNTHETIC_CASE');
   tab('plan');

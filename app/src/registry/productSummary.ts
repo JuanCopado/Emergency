@@ -1,5 +1,6 @@
 type Lang = 'es' | 'pt';
 type Summary = [string,string,string,string];
+
 const para = {
  es: ['Dolor moderado o fiebre a corto plazo si se justifica la vía IV por urgencia o imposibilidad de otra vía.','Solo >50 kg. 1 g (100 ml) por perfusión, intervalo ≥4 h, máximo 4 dosis y 4 g en 24 h. Con riesgo de hepatotoxicidad, máximo 3 g en 24 h.','Sumar todas las fuentes de paracetamol. Verificar mg y ml. En insuficiencia renal grave, intervalo ≥6 h. Contraindicado en insuficiencia hepatocelular grave.'],
  pt: ['Dor moderada ou febre de curta duração quando a via IV se justifica por urgência ou impossibilidade de outra via.','Apenas >50 kg. 1 g (100 ml) por perfusão, intervalo ≥4 h, máximo de 4 doses e 4 g em 24 h. Com risco de hepatotoxicidade, máximo de 3 g em 24 h.','Somar todas as fontes de paracetamol. Confirmar mg e ml. Na insuficiência renal grave, intervalo ≥6 h. Contraindicado na insuficiência hepatocelular grave.'],

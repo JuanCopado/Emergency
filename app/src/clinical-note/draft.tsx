@@ -1,9 +1,13 @@
+import type {PlanFactReceipt} from '../treatment-plans/episodePlanFacts';
 import { parsePatientWeight } from '../lib/patientWeight';
+import type {EpisodePlanSlot,EpisodePlanReview} from '../treatment-plans/episodePatient';
+import {synchronizeEpisodePlanDocuments,type EpisodePlanDocuments} from '../treatment-plans/episodePlanDocuments';
 import { createContext, Fragment, useCallback, useContext, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import type { ClinicalAssessment, ClinicalNotePayload, PreparedUpload, ReviewState, TherapeuticConfirmations, TherapeuticPlan, TherapeuticReview, TherapeuticSections, TherapySelection } from './types';
 
 import type { WorkspaceSection, WorkspaceUndo } from './textStructuring';
 import type { FinalCollectionsUndo, PlanTextTransfer } from './finalDocument';
+import type { IntegrationCollectionSnapshot } from './integration/reports';
 import type { Reassessment } from './reassessment';
 import { emptyState as emptyIntegration, type IntegrationState, type SourceDoc } from './integration/engine';
 import type { ReconReceipt } from './factReconciliation';
@@ -17,7 +21,7 @@ import type { HcLanguage } from './history/historyDocument';
 export type HcLibreSlot = {
   draft: string; state: IntegrationState; withdrawn: SourceDoc[]; language: HcLanguage | null;
   finalText: string; finalSeed: { version: string; hashes: Record<HcSectionId, string> } | null;
-  review: { version: string; hash: string; hashes: Record<HcSectionId, string> } | null;
+  review: { stale?: boolean; version: string; hash: string; hashes: Record<HcSectionId, string> } | null;
   receipts: ReconReceipt[];
 };
 // eslint-disable-next-line react-refresh/only-export-components
@@ -30,7 +34,11 @@ export type McdtCard = {
   sourceReference:string;findings?:string;impression?:string;
 };
 export type OcrOriginal = { document: string; name: string; page: number; image: Blob };
-type Draft = {
+export type Draft = {
+  planFactReceipts:PlanFactReceipt[];planFactSourceRevision:number;
+  adultPlanCondition:string; adultPlanDrafts:Record<string,EpisodePlanSlot>;
+  adultPlanRevision:number; adultPlanReview:EpisodePlanReview|null;
+  adultPlanDocuments:EpisodePlanDocuments|null;
   encounter: string; tab: NoteTab; language:ClinicalNotePayload['language']|null; outputLanguage:ClinicalNotePayload['language']|'ui'; age: string; ageUnit: 'years'|'months'; sex: ClinicalNotePayload['encounter']['sex'];
   origin: string; chief: string; hpi: string; pmh: string; meds: string; allergies: string;
   exam: string; problems: string; plan: string;
@@ -51,19 +59,24 @@ type Draft = {
   // Free-text workspace: original text, the text it was structured from, the proposal and the reviewed copy.
   reassessments: Reassessment[];
   workspaceText: string; workspaceSource: string|null; workspaceSections: WorkspaceSection[]|null;
+  // Null for an independently written final. Corrections retain the generated source until the final is cleared.
+  workspaceFinalOrigin: { generatedFrom: string; reviewedAgainst?: string } | null;
   workspaceFinal: string; workspaceFinalEdited: boolean; workspaceUndo: WorkspaceUndo|null;
   workspacePlanTransfer: PlanTextTransfer|null;
   workspaceCollectionsUndo: FinalCollectionsUndo|null;
   // Local, in-memory integration of several documents: sources, the clinician's corrections and acknowledgements.
   integration: IntegrationState;
+  integratedCollectionSnapshot: IntegrationCollectionSnapshot;
+  integratedTransferUndo: { fields: WorkspaceUndo['fields']; before: IntegrationCollectionSnapshot; applied: IntegrationCollectionSnapshot } | null;
   hcLibre: HcLibreSlot;
   ocrOriginals: Record<string, OcrOriginal>;
 };
 let sequence = 0;
 function emptyDraft(): Draft {
   return {
+    planFactReceipts:[],planFactSourceRevision:0,adultPlanCondition:'',adultPlanDrafts:{},adultPlanRevision:0,adultPlanReview:null,adultPlanDocuments:null,
     encounter: globalThis.crypto.randomUUID?.() ?? `enc-${Date.now()}-${++sequence}`,
-    tab:'history',language:null,outputLanguage:'ui',age:'',ageUnit:'years',sex:'unknown',origin:'',chief:'',hpi:'',pmh:'',meds:'',allergies:'',exam:'',problems:'',plan:'',
+    tab:'text',language:null,outputLanguage:'ui',age:'',ageUnit:'years',sex:'unknown',origin:'',chief:'',hpi:'',pmh:'',meds:'',allergies:'',exam:'',problems:'',plan:'',
     discharge:{report:'',instructions:'',treatment:'',followUp:'',warningSigns:''},
     vitalDraft:{time:'',bp:'',hr:'',rr:'',spo2:'',oxygen:'',temp:'',gcs:''},vitalSets:[],timeline:[],
     reports:{laboratory:[],blood_gas:[],ecg:[],imaging:[],microbiology:[],other:[]},assessment:null,
@@ -74,8 +87,8 @@ function emptyDraft(): Draft {
     therapyOriginalSections:null,therapyOriginalMetadata:null,
     therapyConfirmations:{individualized:false,medication_safety_reviewed:false},therapyEditing:false,therapyIncludePrevious:false,
     reassessments:[],
-    workspaceText:'',workspaceSource:null,workspaceSections:null,workspaceFinal:'',workspaceFinalEdited:false,workspaceUndo:null,workspacePlanTransfer:null,workspaceCollectionsUndo:null,
-    integration:emptyIntegration(),hcLibre:emptyHcLibreSlot(),ocrOriginals:{},
+    workspaceText:'',workspaceSource:null,workspaceSections:null,workspaceFinal:'',workspaceFinalOrigin:null,workspaceFinalEdited:false,workspaceUndo:null,workspacePlanTransfer:null,workspaceCollectionsUndo:null,
+    integration:emptyIntegration(),hcLibre:emptyHcLibreSlot(),integratedCollectionSnapshot:{},integratedTransferUndo:null,ocrOriginals:{},
   };
 }
 function hasContent(draft: Draft) {
@@ -84,15 +97,35 @@ function hasContent(draft: Draft) {
     .some(Boolean) || draft.sex!=='unknown' || draft.vitalSets.length>0 || draft.mcdt.length>0 || draft.assessment!==null ||
     draft.timeline.length>0 || Object.values(draft.reports).some(items=>items.length>0) ||
     draft.therapySelection.label.trim()!=='' || draft.therapyWeight!=='' || draft.therapeuticPlan!==null || draft.reassessments.length>0 ||
-    draft.integration.docs.length>0 || draft.integration.manual.length>0 || draft.hcLibre.state.docs.length>0 || draft.hcLibre.draft.trim()!=='';
+    draft.integration.docs.length>0 || draft.integration.manual.length>0 || !!draft.adultPlanReview || Object.keys(draft.adultPlanDrafts).length>0 || draft.hcLibre.state.docs.length>0 || draft.hcLibre.draft.trim()!=='';
 }
 type Session = { draft:Draft; setDraft:Dispatch<SetStateAction<Draft>>; reset:()=>void; hasContent:boolean };
 const DraftContext = createContext<Session|null>(null);
 
+function treatmentSources(state:IntegrationState){
+  // The pasted text is already tracked as workspaceText. Its delayed automatic
+  // structuring must not invalidate a review merely because the note is reopened.
+  return JSON.stringify({docs:state.docs.filter(d=>d.id!=='paste'),pasteScope:state.docs.find(d=>d.id==='paste')?.scope??'current',
+    manual:state.manual,overrides:state.overrides,excludedPaste:state.excludedPaste,episodeDate:state.episodeDate});
+}
+
 // A single episode stays only in this mounted application tree. No browser storage,
 // global patient store or server persistence is used; closing the page destroys it.
 export function ClinicalNoteDraftProvider({children}:{children:ReactNode}) {
-  const [draft,setDraft] = useState(emptyDraft);
+  const [draft,storeDraft] = useState(emptyDraft);
+  const setDraft:Dispatch<SetStateAction<Draft>>=useCallback(action=>storeDraft(current=>{
+    let next=typeof action==='function'?action(current):action;
+    if(next.encounter!==current.encounter)return next;
+    // Every actual edit invalidates, including A -> B -> A. Reviews never revive by matching text.
+    const relevant: (keyof Draft)[]=['age','ageUnit','sex','therapyWeight','allergies','meds','chief','hpi','pmh','exam','problems','plan','therapeuticPlan','workspaceText','workspaceFinal','vitalDraft','vitalSets','reports','mcdt','hcLibre'];
+    const sourceChanged=next.integration!==current.integration&&treatmentSources(next.integration)!==treatmentSources(current.integration);
+    const reportChanged=next.discharge.report!==current.discharge.report;
+    const sourceEdited=sourceChanged||reportChanged||relevant.some(key=>next[key]!==current[key]);
+    if(!sourceEdited&&next.planFactReceipts===current.planFactReceipts)return synchronizeEpisodePlanDocuments(current,next);
+    const slots=Object.fromEntries(Object.entries(next.adultPlanDrafts).map(([id,slot])=>[id,{...slot,review:null,version:slot.version+1,context:Object.fromEntries(Object.entries(slot.context).map(([key,value])=>[key,['weight','age','sbp','dbp','spo2','glucose','glucoseUnit','crcl','egfr','onsetMinutes','nihss','allergy','recentAnticoagulant','priorIVTHours','priorDose','resuscitationWeight','nitrateHemodynamics'].includes(key)?'':typeof value==='boolean'?false:value]))}]));
+    next={...next,planFactReceipts:sourceEdited?[]:next.planFactReceipts,planFactSourceRevision:current.planFactSourceRevision+(sourceEdited?1:0),adultPlanRevision:current.adultPlanRevision+1,adultPlanDrafts:slots,adultPlanReview:next.adultPlanReview?{...next.adultPlanReview,stale:true}:null};
+    return synchronizeEpisodePlanDocuments(current,next);
+  }),[]);
   const dirty = hasContent(draft);
   useEffect(() => {
     if (!dirty) return;
@@ -109,6 +142,13 @@ export function ClinicalNoteDraftScope({children}:{children:ReactNode}) {
   const session = useContext(DraftContext);
   if (!session) return <ClinicalNoteDraftProvider><ClinicalNoteDraftScope>{children}</ClinicalNoteDraftScope></ClinicalNoteDraftProvider>;
   return <Fragment key={session.draft.encounter}>{children}</Fragment>;
+}
+
+// eslint-disable-next-line react-refresh/only-export-components
+export function useFinalSourceChanged(): boolean {
+  const { draft } = useClinicalNoteDraft();
+  const origin = draft.workspaceFinalOrigin;
+  return Boolean(origin && draft.workspaceFinal.trim() && (origin.reviewedAgainst ?? origin.generatedFrom) !== draft.workspaceText);
 }
 
 // eslint-disable-next-line react-refresh/only-export-components

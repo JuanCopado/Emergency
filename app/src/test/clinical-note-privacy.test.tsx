@@ -44,7 +44,7 @@ it.each([['es', 'Nombre: Persona Sintética'], ['pt', 'Doente: Pessoa Sintética
   expect(screen.getByText(ui('Sem identificadores detetados localmente'))).toBeVisible();
   expect(screen.getByText(ui('A verificação automática é limitada. Reveja o texto e os ficheiros antes de aceitar ou exportar.'))).toBeVisible();
   fireEvent.change(screen.getByTestId('note-origin'), { target: { value } });
-  expect(screen.getByRole('alert')).toHaveTextContent('STOP');
+  expect(screen.getByText(ui('STOP: possível identificador direto no texto. Remova-o antes de análise/exportação.'))).toHaveAttribute('role', 'alert');
   fireEvent.click(screen.getByTestId('note-tab-export'));
   expect(screen.getByRole('button', { name: 'PDF' })).toBeDisabled();
   expect(fetcher).not.toHaveBeenCalled();

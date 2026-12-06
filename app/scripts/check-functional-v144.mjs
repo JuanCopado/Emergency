@@ -96,6 +96,7 @@ try {
     const row = { id: entry.id };
     try {
       await page.goto('http://127.0.0.1:4177/clinical-note');
+      await page.getByTestId('note-tab-history').click();
       await page.getByLabel(ui('Idade'), { exact: true }).fill(String(c.age_years));
       await page.getByLabel(ui('Sexo'), { exact: true }).selectOption(c.sex || 'unknown');
       await page.getByLabel(ui('Motivo de consulta')).fill(c.chief_complaint);

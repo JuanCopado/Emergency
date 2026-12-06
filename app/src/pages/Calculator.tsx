@@ -1,4 +1,3 @@
-import UrgentPicker from './UrgentPicker';
 import {DobutamineReview} from '../components/EvidenceReview';
 import {IvReference} from '../components/IvReference';
 import { useEffect, useMemo, useState } from 'react';
@@ -58,8 +57,6 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   const [params, setParams] = useScopedSearchParams(embedded || Boolean(handoff), seed);
 
   const initialDrug = getDrug(params.get('drug')) ?? getDrug('norepinephrine') ?? (drugs[0] as Drug);
-  const [panel,setPanel]=useState(false);
-  const review=import.meta.env.DEV&&!embedded&&['es','pt'].includes(i18n.resolvedLanguage??'');
   const [drugId, setDrugId] = useState(initialDrug.id);
   const drug = getDrug(drugId) ?? initialDrug;
 
@@ -309,15 +306,12 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
 
   return (
     <div className="space-y-4">
-      {review?<><h1 className="text-xl font-bold">{i18n.resolvedLanguage==='pt'?'Medicação de urgência':'Medicación de urgencias'}</h1>
-        <UrgentPicker active={panel} onPanel={setPanel} onInfusion={selectDrug}/>
-        {!panel&&<h2 className="text-base font-bold">{t('calc.title')}</h2>}
-      </>:<header>
+      <header>
         {embedded ? <h2 className="text-xl font-bold">{t('calc.title')}</h2> : <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{t('calc.title')}</h1>}
         <p className="mt-1 text-muted">{t('calc.subtitle')}</p>
-      </header>}
+      </header>
 
-      {(!review||!panel)&&<div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         {/* ------- Inputs ------- */}
         <form className="card space-y-5 p-4 sm:p-5" onSubmit={(e) => e.preventDefault()} aria-label={t('calc.inputs')}>
           <div>
@@ -714,7 +708,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
             )}
           </section>
         </div>
-      </div>}
+      </div>
     </div>
   );
 }
@@ -738,12 +732,8 @@ function DoseUnitSelect({ options, value, onChange, label }: { options: DoseUnit
   );
 }
 
-function translatedFormula(formula:string,lang?:string){
- if(lang!=='es'&&lang!=='pt')return formula;
- return formula.replace(/\bdose\b/g,lang==='pt'?'dose':'dosis').replace(/\bweight\b/g,'peso').replace(/\bconcentration\b/g,lang==='pt'?'concentração':'concentración').replace(/\brate\b/g,lang==='pt'?'débito':'ritmo');
-}
 function NeedsWeight({ formula }: { formula: string }) {
-  const { t,i18n } = useTranslation();
+  const { t } = useTranslation();
   const f = useFormat();
   return (
     <div className="p-5" data-testid="needs-weight">
@@ -751,18 +741,18 @@ function NeedsWeight({ formula }: { formula: string }) {
         <Icon name="alert" size={20} /> {t('calc.noWeightTitle')}
       </p>
       <p className="mt-1 text-sm text-muted">{t('calc.noWeightBody')}</p>
-      <p className="mt-3 rounded-xl bg-surface-2 p-3 font-mono text-sm">{f.unit(translatedFormula(formula,i18n.resolvedLanguage))}</p>
+      <p className="mt-3 rounded-xl bg-surface-2 p-3 font-mono text-sm">{f.unit(formula)}</p>
     </div>
   );
 }
 
 function Steps({ steps, formula, render, label }: { steps: CalcStep[]; formula: string; render: (s: CalcStep) => string; label: (s: CalcStep) => string }) {
-  const { t,i18n } = useTranslation();
+  const { t } = useTranslation();
   const f = useFormat();
   return (
     <div className="p-5">
       <p className="section-title">{t('calc.arithmetic')}</p>
-      <p className="mt-2 rounded-lg bg-surface-2 px-3 py-2 font-mono text-xs text-muted">{f.unit(translatedFormula(formula,i18n.resolvedLanguage))}</p>
+      <p className="mt-2 rounded-lg bg-surface-2 px-3 py-2 font-mono text-xs text-muted">{f.unit(formula)}</p>
       <ol className="mt-3 space-y-2">
         {steps.map((s, i) => (
           <li key={i} className="flex gap-3 text-sm">

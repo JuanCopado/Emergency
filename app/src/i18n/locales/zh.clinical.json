@@ -410,6 +410,7 @@
   "Peso introducido: de {{minimum}} a {{maximum}} kg, ambos incluidos; se conservan los límites propios de cada pauta.": "输入体重：{{minimum}} 至 {{maximum}} kg（含两端）；各方案保留各自的限制。",
   "El peso debe estar entre 1 y 180 kg, ambos incluidos.": "体重必须在 1 至 180 kg 之间（含两端）。",
   "El peso no cumple los límites específicos de esta pauta.": "体重不符合该方案的特定限制。",
+  "El plan revisado se incorpora al informe como propuesta del episodio, sin acreditar administración. Una perfusión intravenosa no se convierte en tratamiento domiciliario: indique el tratamiento al alta de forma explícita.": "已审核的方案作为本次就诊的建议纳入报告。报告中的方案不能证明已实际给药。静脉输注不会转为居家治疗。请明确写明出院治疗。",
   "El tratamiento del episodio no se traslada automáticamente al alta. Una perfusión intravenosa no se convierte en tratamiento domiciliario: indique el tratamiento al alta de forma explícita.": "本次就诊的治疗不会自动转入出院医嘱。静脉输注不会转为居家治疗：请明确写明出院时的治疗。",
   "Documentos de alta (se exportan por separado)": "出院文件（单独导出）",
   "Informe profesional": "专业报告",

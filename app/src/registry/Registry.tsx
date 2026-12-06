@@ -2,7 +2,7 @@ import { ProductReview } from './ProductReview';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import copy from './copy.json';
-import { type indexRows, normalize, routeLabel } from './registryIndex';
+import { type indexRows, normalize, routeLabel } from './registryRows';
 
 export default function Registry({query,rows}: {query: string; rows: ReturnType<typeof indexRows>}) {
   const {i18n,t} = useTranslation();

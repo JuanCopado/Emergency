@@ -1,0 +1,35 @@
+{
+  "decision_id": "MED-PLAN-FOUR-20261205",
+  "version": 1,
+  "response": "SI",
+  "status": "ACCEPTED_CANDIDATE_LOCAL_EVALUATION",
+  "owner": "Dr. Juan Copado Ceballos",
+  "decision_date": "2026-12-05",
+  "recorded_utc": "2026-12-05T14:11:01.007183+00:00",
+  "human_source": "Mensaje explícito del propietario en la conversación activa",
+  "literal": "Sí, acepto los cuatro planes de TEP, neumonía grave, bradicardia e ictus como contenido candidato, con las variantes y límites documentados. Continúa con la evaluación local, sin despliegue.",
+  "accepted_source": "05595d6df5c90e174684feb9862b276d8b367a3a",
+  "evidence_revision": "ADULT-FOUR-20261205-v1",
+  "accepted_paths_git_blob_sha256": {
+    "app/src/treatment-plans/fourPlanEvidence.json": "e81c351341432da536cf63109cf143a4edcd58369c64afeaf53e1b017ccbc5b7",
+    "app/src/treatment-plans/verifiedFourPlan.ts": "2c9a905e5e7d16e4acc260dacb460e280b12d4bb22c1d52b508681b4154e1920",
+    "app/src/treatment-plans/CompleteFourPlan.tsx": "6c4ac3dbda0b13446a2a384348ae45d1173fb775a1ff6f10a4860f0439ad338d",
+    "clinical/references/adult-four-plans-20261205.md": "fab17b13da894406498ace8b35cb46e9e045b4dd086be38949deab4f133d8f95"
+  },
+  "scope": [
+    "Planes iniciales conjuntos TEP, neumonía grave comunitaria, bradicardia e ictus",
+    "Variantes de fuentes/productos y límites documentados",
+    "Evaluación local con casos sintéticos y revisión conjunta por caso"
+  ],
+  "excluded": [
+    "Despliegue",
+    "Liberación asistencial",
+    "Fusión protegida",
+    "Aprobación automática por caso/producto",
+    "Poblaciones, variantes o rescates no cubiertos"
+  ],
+  "clinical_status": "CLINICALLY_PENDING",
+  "release": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "reopens_prior_decisions": false
+}

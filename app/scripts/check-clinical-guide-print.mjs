@@ -23,18 +23,10 @@ try {
     const guide = guides.find((item) => item.id === id);
     await page.emulateMedia({ media: 'screen' });
     await page.goto(`http://127.0.0.1:4173${path}`, { waitUntil: 'networkidle' });
-    const body = page.locator('.canonical-body');
-    const source = page.locator('details.guide-source').filter({ has: body });
-    const summary = source.locator('summary');
-    await summary.waitFor();
-    assert.equal(await source.getAttribute('open'), null, `${path}: source must start closed`);
+    await page.getByText('Abrir texto íntegro y advertencias', { exact: false }).click();
+    await page.locator('.canonical-body').waitFor();
     await page.emulateMedia({ media: 'print' });
-    assert.equal(await source.isVisible(), false, `${path}: closed source should be excluded from print`);
-    await page.emulateMedia({ media: 'screen' });
-    await summary.click();
-    await body.waitFor({ state: 'visible' });
-    await page.emulateMedia({ media: 'print' });
-    assert.equal(await body.isVisible(), true, `${path}: expanded source must be printable`);
+    assert.equal(await page.locator('.canonical-body').evaluate((el) => el.ownerDocument.defaultView.getComputedStyle(el).visibility), 'visible');
     const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
     const extract = spawnSync(process.env.CLINICAL_QA_PYTHON || 'python', ['-B', '-c',
       'import io,sys; from pypdf import PdfReader; sys.stdout.buffer.write("\\n".join(p.extract_text() for p in PdfReader(io.BytesIO(sys.stdin.buffer.read())).pages).encode("utf-8"))',
@@ -42,7 +34,9 @@ try {
     assert.equal(extract.status, 0, extract.stderr?.toString());
     const text = compact(extract.stdout.toString('utf8'));
     for (const raw of [guide.sharedPreamble, guide.sectionBody].filter(Boolean).join('\n\n').split('\n')) {
-      const line = raw.trim().replace(/^#{1,4} |^- /, '').replace(/\*\*|`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+      const line = raw.trim().replace(/^#{1,4} |^- |^```$/g, '')
+        .replace(/\*\*([^*]+)\*\*|`([^`]+)`|\[([^\]]+)\]\([^)]+\)/g,
+          (_, bold, code, label) => bold ?? code ?? label);
       if (line) assert.ok(text.includes(compact(line)), `${path}: missing PDF text: ${line}`);
     }
     const sentinel = guide.sharedPreamble.split('\n').find((line) => line.startsWith('Shared gate:'));

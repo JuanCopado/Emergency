@@ -31,6 +31,7 @@ const carry = () => rememberCalculation({ source: 'formula', id: 'cockcroft-gaul
 
 async function prepare() {
   await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote /> }], 'es');
+  tab('history');
   change('Edad', '70'); change('Motivo de consulta', 'SYNTHETIC_CASE');
   tab('plan');
   await screen.findByRole('option', { name: 'SYNTHETIC_REFERENCE' });

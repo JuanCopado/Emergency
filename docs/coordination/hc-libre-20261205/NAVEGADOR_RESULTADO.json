@@ -1,7 +1,0 @@
-{
-  "url": "http://localhost:5179/clinical-note",
-  "errors": [],
-  "review_invalid": "Revisión invalidada: cambiaron Exploración física y constantes.",
-  "conflicts": "DATOS DISCORDANTES (se conservan todas las versiones)peso con valores distintos sin hora que los diferencie: 82 kg / 78 kg",
-  "chromium": "158.0.8127.88"
-}

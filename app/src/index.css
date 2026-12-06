@@ -88,7 +88,8 @@ main section[id], main form[id] { scroll-margin-top: 6rem; }
 @media print {
   /* Preserve canonical letter sequences in extracted PDF text (fi, ffi, etc.). */
   .clinical-guide-sheet,
-  .clinical-module-sheet {
+  .clinical-module-sheet,
+  .acute-print-sheet {
     font-variant-ligatures: none;
   }
   @page {
@@ -184,6 +185,34 @@ main section[id], main form[id] { scroll-margin-top: 6rem; }
 }
 
 .pediatric-print-sheet { display: none; }
+@media screen and (max-width: 639px) {
+  .family-result { overflow: visible; }
+  .family-result :is(table, tbody, tr, th, td) { display: block; overflow-wrap: normal; word-break: normal; }
+  .family-result thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .family-result tbody tr {
+    margin-bottom: .75rem;
+    padding: .5rem .75rem;
+    border: 1px solid rgb(var(--c-border));
+    border-radius: .75rem;
+  }
+  .family-result tbody th { font-size: 1rem; }
+  .family-result tbody th p { font-size: .875rem; }
+  .family-result tbody td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: .125rem;
+    font-weight: 600;
+  }
+  .family-result tbody td:not([data-label])::before { content: none; }
+}
 @media print {
   body:has(> .pediatric-print-sheet) > :not(.pediatric-print-sheet) { display: none !important; }
   .pediatric-print-sheet, .pediatric-print-sheet * { visibility: visible; }
@@ -217,4 +246,20 @@ main section[id], main form[id] { scroll-margin-top: 6rem; }
    stays left-to-right); numbers, units and code-like values are always isolated left-to-right so doses never reorder. */
 [dir='rtl'] :is(p, li, td, th, h1, h2, h3, h4, label, legend, summary, figcaption) { unicode-bidi: plaintext; }
 [dir='rtl'] :is(bdi, code, kbd, input[type='number'], .font-mono, .tabular-nums) { direction: ltr; unicode-bidi: isolate; }
-@media print { body:has(> .family-sheet) > .family-sheet { display:block !important; } }
+@media print {
+  .family-sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .family-sheet thead { display: table-header-group; break-inside: avoid; }
+  .family-sheet tr { break-inside: avoid; }
+  .family-sheet__context { padding-bottom: 2mm; border-bottom: 1px solid #767676; font-weight: normal; }
+  .family-sheet__context h3 { font-weight: bold; margin-block: 1mm; }
+  .family-sheet__notice { margin-top: 3mm; }
+  .family-sheet__chapter { break-before: page; }
+  .family-sheet__detail tbody th, .family-sheet__detail td {
+    padding: 1mm 2mm;
+    border-bottom: 1px solid #b5b5b5;
+    text-align: start;
+    vertical-align: top;
+  }
+  .family-sheet__field-name { width: 31%; }
+  .family-sheet__detail .text-warn, .family-sheet__detail .text-danger { color: #000; }
+}

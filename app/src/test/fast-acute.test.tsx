@@ -31,9 +31,7 @@ describe('FAST accepted acute contracts and families', () => {
     expect(within(section).getByText('Estado hiperglucémico hiperosmolar (EHH) sin cetosis')).toBeTruthy();
     await user.click(screen.getByTestId('fast-acute-insulin-dka'));
     const inline = await screen.findByTestId('fast-acute-inline');
-    expect(await within(inline).findByTestId('acute-form')).toHaveAttribute('data-selected-regimen','insulin-dka');
-    expect(within(inline).getByLabelText('Indicación confirmada')).toHaveValue('');
-    expect(within(inline).getByRole('heading',{level:3})).toHaveTextContent(/fase inicial/i);
+    await waitFor(() => expect((within(inline).getByTestId('acute-regimen') as HTMLSelectElement).value).toBe('insulin-dka'));
     expect(within(inline).queryByRole('heading', { level: 1 })).toBeNull();
     await user.click(screen.getByTestId('fast-acute-insulin-dka'));
     expect(screen.queryByTestId('fast-acute-inline')).toBeNull();

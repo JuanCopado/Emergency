@@ -31,7 +31,7 @@ export function DecisionPath({id,pt}:{id:string;pt:boolean}){
   <div className="flow-arrow" aria-hidden="true">↓</div><h2 className="decision-question">02 · {q}</h2>
   <div className="flow-fork">{[yes,no].map((value,i)=><div className={'flow-node route-'+i} key={i}><h3>{i===0?t('Sí','Sim'):t('No','Não')} →</h3>
     {id==='pediatric-cardiac-arrest'&&i===0&&<aside className="rounded-lg border border-current p-2 mb-2">
-      <strong>ERC/RCUK 2025 · </strong><strong className="text-xl">4 J/kg</strong> · {t('Primer choque pediátrico por FV/TV sin pulso. Respetar el límite del equipo para adultos.','Primeiro choque pediátrico por FV/TV sem pulso. Respeitar o limite do equipamento para adultos.')}
+      <strong className="text-xl">4 J/kg</strong> · {t('Primer choque pediátrico por FV/TV sin pulso. Respetar el límite del equipo para adultos.','Primeiro choque pediátrico por FV/TV sem pulso. Respeitar o limite do equipamento para adultos.')}
       <p>{t('En ritmos refractarios, confirmar la secuencia de escalada con el protocolo pediátrico local.','Nos ritmos refratários, confirmar a sequência de escalada com o protocolo pediátrico local.')}</p>
       <a className="underline" target="_blank" rel="noreferrer" href="https://www.resus.org.uk/sites/default/files/2026-02/RCUK%20Paediatric%20emergency%20algorithms%20and%20resources%20Feb%2026%20V6.pdf#page=6">{t('Algoritmo pediátrico RCUK · pág. 6','Algoritmo pediátrico RCUK · pág. 6')}</a>
     </aside>}
@@ -64,7 +64,7 @@ export function DecisionPath({id,pt}:{id:string;pt:boolean}){
    <h3 className="font-bold">{t('Evidencia y límites','Evidência e limites')}</h3>
    <p>{t('Última revisión del registro','Última revisão do registo')} · {entry.checked} · {overdue?t('Revisión vencida','Revisão em atraso'):t('Revisar antes de','Rever antes de')+' '+new Date(due).toISOString().slice(0,10)}</p>
    <p>{t('Consulta bibliográfica','Consulta bibliográfica')} · 03/12/2026 · {entry.access==='document'?t('Documento localizado','Documento localizado'):entry.access==='match'?t('Enlace localizado en búsqueda','Ligação localizada na pesquisa'):t('Verificación manual pendiente','Verificação manual pendente')}</p>
-   {entry.pending>0&&<p>{t('Auditoría del 30/11 · enunciados señalados originalmente, con referencias posteriores de alcance limitado','Auditoria de 30/11 · enunciados assinalados inicialmente, com referências posteriores de âmbito limitado')} · {entry.pending}</p>}
+   {entry.pending>0&&<p>{t('Enunciados de dosis sin cita directa detectada en la revisión del 30/11','Enunciados de dose sem citação direta detetada na revisão de 30/11')} · {entry.pending}</p>}
    {[entry.reference,entry.extra].map((url,i)=>url&&<a key={i} href={url} target="_blank" rel="noreferrer" className="block underline text-primary break-words">{i?t('Referencia complementaria','Referência complementar'):t('Fuente del registro','Fonte do registo')} · {new URL(url).hostname} ↗</a>)}
   </aside>
  </section>

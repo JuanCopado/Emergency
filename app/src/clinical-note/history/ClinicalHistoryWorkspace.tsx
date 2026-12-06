@@ -97,7 +97,10 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
   const field = <K extends keyof HcLibreSlot>(key: K) => (action: SetStateAction<HcLibreSlot[K]>) =>
     setSlot(current => ({ ...current, [key]: typeof action === 'function' ? (action as (previous: HcLibreSlot[K]) => HcLibreSlot[K])(current[key]) : action }));
   const { draft, state, withdrawn, finalText, finalSeed, review, receipts } = slot;
-  const setDraft = field('draft'); const setState = field('state'); const setWithdrawn = field('withdrawn');
+  const setDraft = field('draft');
+  const setState = (update:(current:IntegrationState)=>IntegrationState) => setSlot(current=>({
+    ...current,state:update(current.state),receipts:[],review:current.review?{...current.review,stale:true}:null,
+  })); const setWithdrawn = field('withdrawn');
   const setFinalText = field('finalText'); const setFinalSeed = field('finalSeed'); const setReview = field('review'); const setReceipts = field('receipts');
   const language: HcLanguage = slot.language ?? languageOf(i18n.resolvedLanguage);
   const setLanguage = (value: HcLanguage) => field('language')(value);
@@ -111,7 +114,7 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
   const history = useMemo(() => buildClinicalHistory(state, receipts), [state, receipts]);
   const generated = useMemo(() => renderHistory(history, { language }), [history, language]);
   const currentHash = useMemo(() => reviewHash(history), [history]);
-  const reviewedCurrent = review?.version === history.version && review.hash === currentHash;
+  const reviewedCurrent = !review?.stale && review?.version === history.version && review.hash === currentHash;
   const reconFields = Object.values(history.reconciliation).filter((entry: ReconFieldState) => entry.needsReview || entry.status === 'reconciled');
   const reconOpen = reconFields.filter(entry => entry.needsReview).length;
   const staleFinal = finalSeed && finalSeed.version !== history.version ? changedSections(finalSeed.hashes, history.sectionHashes) : [];

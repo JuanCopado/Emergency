@@ -1,0 +1,62 @@
+import type {Draft} from '../clinical-note/draft';
+import type {ClinicalNotePayload,TherapeuticPlan,TherapeuticReview} from '../clinical-note/types';
+import {structureFinalText,type SectionField} from '../clinical-note/textStructuring';
+import {appendProposalCollections} from '../clinical-note/finalDocument';
+import {suggestTherapeuticPlan,validateTherapeuticPlan} from '../clinical-note/api';
+import {hasTherapeuticReceipt,therapyReviewSnapshot} from '../clinical-note/therapeuticReview';
+import {episodePlanFacts} from './episodePlanFacts';
+import {episodePlanDocumentsCurrent} from './episodePlanDocuments';
+
+/** Physician-supplied manual plan, not a claim that the backend generated/verified these doses. */
+export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,labels:Partial<Record<SectionField,string>>){
+  if(!episodePlanDocumentsCurrent(draft)||note.therapeutic_plan)throw new Error('El plan conjunto necesita nueva revisión o ya existe otro plan estructurado.');
+  if(!note.clinician_validation.reviewed||!note.privacy.direct_identifiers_removed||!note.privacy.free_text_screened)throw new Error('Completa revisión médica y privacidad antes de exportar.');
+  const patient=episodePlanFacts(draft),review=draft.adultPlanReview!,docs=draft.adultPlanDocuments!;
+  if(!review.medicationSafetyReviewed||!review.reviewedActionIds?.length)throw new Error('Revisa las actuaciones y confirma la seguridad de la medicación del conjunto antes de exportar.');
+  if(!patient.values.age||Number(patient.values.age)<18||patient.blocking||patient.conflicts.length)throw new Error('Datos del episodio sin aclarar.');
+  const sections=structureFinalText(draft.workspaceFinal,labels);
+  const text=(field:SectionField)=>sections.filter(s=>s.field===field).map(s=>s.body.trim()).filter(Boolean).join('\n');
+  const unassigned=text('unassigned');
+  const hpi=[text('hpi')||note.history.present_illness,unassigned?`Texto del clínico sin sección (literal):\n${unassigned}`:''].filter(Boolean).join('\n\n');
+  const list=(s:string)=>s.split(/\r?\n/u).map(v=>v.trim()).filter(Boolean);
+  const medications=text('meds')||patient.meds,allergies=text('allergies')||patient.allergies;
+  const collections=appendProposalCollections({reports:note.complementary_tests,timeline:note.timeline},sections).next;
+  const cleanPlan=[docs.parts.plan.base,review.text].filter(Boolean).join('\n\n');
+  const cleanReport=[docs.parts.report.base,`Plan revisado del episodio (no acredita administración ni pauta domiciliaria):\n${review.text}`].filter(Boolean).join('\n\n');
+  const projected:ClinicalNotePayload={...note,
+    encounter:{...note.encounter,age:{years:Number(patient.values.age),months:null}},
+    history:{...note.history,chief_complaint:text('chief')||note.history.chief_complaint,present_illness:hpi||null,
+      past_medical_history:text('pmh')?list(text('pmh')):note.history.past_medical_history,
+      chronic_medications:medications?list(medications).map(name=>({name,dose:null,schedule:null,source:'clinician_entry'})):note.history.chronic_medications,
+      allergies:allergies?list(allergies).map(substance=>({substance,class:null,reaction:null,severity:null,confirmed:null})):note.history.allergies},
+    exam:{...note.exam,general:text('exam')||note.exam.general},
+    complementary_tests:collections.reports,timeline:collections.timeline,
+    assessment:{...note.assessment,active_problems:text('problems')?list(text('problems')):note.assessment.active_problems},
+    ...(note.discharge?{discharge:{...note.discharge,report:cleanReport}}:{})};
+  return {note:projected,selection:{label:`Plan conjunto revisado · ${review.title}`.slice(0,200),module_id:null,selection:'manual' as const},
+    context:{weight_kg:patient.values.weight?Number(patient.values.weight):null,allergies_reviewed:review.medicationSafetyReviewed},
+    confirmations:{individualized:true,medication_safety_reviewed:review.medicationSafetyReviewed},
+    sections:{initial_actions:'Plan conjunto aportado y revisado por el médico. Se reproduce íntegro en la sección de tratamientos, con fases y fuentes.',
+      medications:cleanPlan,monitoring:'La vigilancia y las precauciones son las indicadas en el conjunto reproducido; no se añaden instrucciones.',
+      reassessment:'La reevaluación y el seguimiento constan en el conjunto reproducido; no se infiere alta.',
+      disposition:'Se conserva el destino y los límites descritos en el conjunto. El plan del episodio no se convierte en tratamiento domiciliario.'}};
+}
+
+export function createCandidateExportBridge(){
+  let cached:{key:string;plan:TherapeuticPlan;review:TherapeuticReview}|null=null;
+  return {clear:()=>{cached=null;},prepare:async(note:ClinicalNotePayload,draft:Draft,labels:Partial<Record<SectionField,string>>)=>{
+    const p=candidateExportProjection(note,draft,labels);
+    const key=JSON.stringify({revision:draft.adultPlanRevision,case:therapyReviewSnapshot(p.note),selection:p.selection,context:p.context,sections:p.sections,actions:draft.adultPlanReview?.reviewedActionIds});
+    if(cached?.key===key)return {...p.note,therapeutic_plan:cached.plan,therapeutic_review:cached.review};
+    const suggested=await suggestTherapeuticPlan(p.note,p.selection,p.context);
+    if(suggested.blocked||!suggested.plan)throw new Error(suggested.issues.map(i=>i.message).join(' · ')||'No se pudo preparar la revisión de esta versión.');
+    const plan={...suggested.plan,sections:p.sections};
+    // Reuse the real server workflow. Generation metadata/source refs remain untouched;
+    // the receipt explicitly records an edited, physician-supplied manual plan.
+    const candidate={...p.note,therapeutic_plan:plan};
+    const checked=await validateTherapeuticPlan(candidate,p.confirmations);
+    if(checked.blocked||!hasTherapeuticReceipt(checked.review))throw new Error(checked.issues.map(i=>i.message).join(' · ')||'Revisión terapéutica no confirmada por el servicio local.');
+    cached={key,plan,review:checked.review};
+    return {...candidate,therapeutic_review:checked.review};
+  }};
+}

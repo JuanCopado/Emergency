@@ -215,6 +215,7 @@ describe('Existing TREATMENT panel entry and scope', () => {
   it('retains the note when the reference catalogue fails and does not invent a treatment', async () => {
     vi.mocked(api.getTherapyCatalog).mockRejectedValueOnce(new Error('SYNTHETIC_OFFLINE'));
     await renderAt('/clinical-note', routes, 'es');
+    tab('history');
     change('Motivo de consulta', 'SYNTHETIC_PRESERVED_NOTE');
     tab('plan');
     expect(await screen.findByText(THERAPY_COPY.es.errorCatalog)).toBeInTheDocument();

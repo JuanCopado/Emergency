@@ -30,7 +30,7 @@ export function MoreMenu({ placement }: { placement: 'above' | 'below' }) {
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onPointer); };
   }, [open]);
 
-  const place = placement === 'above' ? 'fixed inset-x-2 bottom-[calc(64px+env(safe-area-inset-bottom))] max-h-[70vh]' : 'absolute end-0 top-full mt-2 w-80 max-h-[70vh]';
+  const place = placement === 'above' ? 'fixed inset-x-2 bottom-[calc(64px+env(safe-area-inset-bottom))] max-h-[70vh]' : 'absolute end-0 top-full mt-2 w-96 max-w-[calc(100vw-1rem)] max-h-[70vh]';
   return (
     <div ref={box} className={placement === 'below' ? 'relative' : undefined} data-testid={`more-menu-${placement}`}>
       <button ref={button} type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(value => !value)}
@@ -48,7 +48,7 @@ export function MoreMenu({ placement }: { placement: 'above' | 'below' }) {
                 <Link to={tool.to} aria-current={pathname === tool.to ? 'page' : undefined}
                   className={`flex min-h-12 items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold hover:bg-surface-2 ${pathname === tool.to ? 'text-primary' : ''}`}>
                   <Icon name={tool.icon} size={18} className="shrink-0 text-muted" />
-                  <span className="min-w-0 break-words leading-tight">{labelOf(tool, routes, t)}</span>
+                  <span className="min-w-0 hyphens-auto break-words leading-tight">{labelOf(tool, routes, t)}</span>
                 </Link>
               </li>
             ))}

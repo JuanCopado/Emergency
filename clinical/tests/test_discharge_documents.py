@@ -119,13 +119,36 @@ class DischargeDocumentTests(unittest.TestCase):
         self.assertEqual(json.loads(export_note_bytes(note, 'json')), expected_note)
 
     def test_report_only_requires_text_and_accepts_pdf_and_docx(self):
-        for fmt in ('pdf', 'docx'):
-            for discharge in (None, {**DISCHARGE, 'report': ' \t\n'}):
-                with self.subTest(format=fmt, discharge=discharge):
-                    with self.assertRaisesRegex(ValueError, 'requires report text'):
-                        export_note_bytes(reviewed_note(discharge), fmt, 'professional-report')
+        for discharge in (None, {**DISCHARGE, 'report': ' \t\n'}):
+            with self.subTest(discharge=discharge):
+                with self.assertRaisesRegex(ValueError, 'requires report text'):
+                    export_note_bytes(reviewed_note(discharge), 'pdf', 'professional-report')
         with self.assertRaisesRegex(ValueError, 'separate discharge documents'):
             export_note_bytes(reviewed_note(DISCHARGE), 'json', 'professional-report')
+        import zipfile
+        from xml.etree import ElementTree
+        docx = export_note_bytes(reviewed_note(DISCHARGE), 'docx', 'professional-report')
+        with zipfile.ZipFile(BytesIO(docx)) as archive:
+            document = ElementTree.fromstring(archive.read('word/document.xml'))
+            content = ''.join(document.itertext())
+            self.assertIn(DISCHARGE['report'], content)
+            self.assertNotIn(DISCHARGE['instructions'], content)
+        for discharge in (None, {**DISCHARGE, 'report': ''}):
+            with self.assertRaisesRegex(ValueError, 'requires report text'):
+                export_note_bytes(reviewed_note(discharge), 'docx', 'professional-report')
+
+    def test_docx_preserves_explicit_breaks_in_regimens_sources_and_report_text(self):
+        import zipfile
+        from xml.etree import ElementTree
+        source = 'SYNTHETIC_DOSE\r\nSYNTHETIC_ROUTE\nhttps://example.invalid/source'
+        for kind in ('full', 'professional-report'):
+            data = export_note_bytes(reviewed_note({**DISCHARGE, 'report': source}), 'docx', kind)
+            with zipfile.ZipFile(BytesIO(data)) as archive:
+                doc = ElementTree.fromstring(archive.read('word/document.xml'))
+                ns = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
+                paragraph = next(p for p in doc.findall('.//w:p', ns) if 'SYNTHETIC_DOSE' in ''.join(p.itertext()))
+                self.assertEqual(len(paragraph.findall('.//w:br', ns)), 2)
+                self.assertEqual([t.text for t in paragraph.findall('.//w:t', ns)], source.replace('\r\n', '\n').split('\n'))
 
     def test_report_only_pdf_and_docx_share_title_warning_and_status(self):
         # Encargo PR220 (06/12/2026): one title, the simulation warning first, the report text, the status; no signature.

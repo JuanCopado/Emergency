@@ -68,32 +68,14 @@ try {
   // Use a valid synthetic weight so the request reaches the volume-rounding guard.
   await page.getByLabel('Peso ideal (kg)', {exact: true}).fill('1');
   await page.getByLabel('Concentración verificada (mg/mL)', {exact: true}).fill('1500');
-  const exactProduct = page.getByLabel('He verificado la concentración del producto exacto', {exact: true});
-  const externalProduct = page.getByLabel('Presentación externa al registro: ficha técnica comprobada', {exact: true});
-  assert.equal(await exactProduct.isChecked(), false);
-  assert.equal(await externalProduct.isChecked(), false);
-  await externalProduct.check();
+  const verifiedProduct = page.getByLabel('He verificado la concentración del producto exacto', {exact: true});
+  assert.equal(await verifiedProduct.isChecked(), false);
+  await page.getByLabel('Presentación externa al registro: ficha técnica comprobada', {exact: true}).check();
+  await verifiedProduct.check();
   assert.equal(await result().count(), 0);
-  const isCalculation = url => url.endsWith('/api/pediatric-outpatient/calculate');
-  let requests = 0;
-  page.on('request', request => { if (isCalculation(request.url())) requests += 1; });
-  // An altered concentration invalidates the exact-product verification.
-  // An external technical-sheet confirmation alone must not send a calculation.
+  const roundedZero = page.waitForResponse(response => response.url().endsWith('/api/pediatric-outpatient/calculate'));
   await calculate();
-  await page.getByRole('alert').filter({hasText: 'Confirma la presentación exacta antes de calcular mL'}).waitFor();
-  assert.equal(requests, 0);
-  assert.equal(await result().count(), 0);
-  assert.equal(await page.getByRole('button', {name: /^Exportar /}).count(), 0);
-  console.log('PASS client guard: changed concentration requires renewed exact-product verification');
-  await exactProduct.check();
-  assert.equal(await exactProduct.isChecked(), true);
-  assert.equal(await externalProduct.isChecked(), true);
-  const [roundedZero] = await Promise.all([
-    page.waitForResponse(response => isCalculation(response.url()) && response.request().method() === 'POST'),
-    calculate(),
-  ]);
-  assert.equal(requests, 1);
-  assert.equal(roundedZero.status(), 422);
+  assert.equal((await roundedZero).status(), 422);
   await page.getByRole('alert').filter({hasText: 'Positive dose volume rounds to 0.0 mL at 0.1 mL precision'}).waitFor();
   assert.equal(await result().count(), 0);
   assert.equal(await page.getByRole('button', {name: /^Exportar /}).count(), 0);

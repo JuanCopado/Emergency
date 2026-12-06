@@ -655,11 +655,15 @@ def export_sections_docx(sections, out_path):
             for line in lines: paras.append(("Normal",line))
     def pxml(style,text,keep_next=False):
         keep='<w:keepNext/><w:keepLines/>' if keep_next else '<w:keepLines/>'
-        return f'<w:p><w:pPr><w:pStyle w:val="{style}"/>{keep}</w:pPr><w:r><w:t xml:space="preserve">{_xml_escape(text)}</w:t></w:r></w:p>'
+        runs = '<w:br/>'.join(f'<w:t xml:space="preserve">{_xml_escape(line)}</w:t>' for line in text.split('\n'))
+        return f'<w:p><w:pPr><w:pStyle w:val="{style}"/>{keep}</w:pPr><w:r>{runs}</w:r></w:p>'
     def block_xml(style,text):
         # A01 (06/12/2026): a multi-line text keeps its paragraph structure; the lines of one block (no blank line
         # between them) stay together when they fit. Word/LibreOffice may still paginate differently; no data is hidden.
-        lines=str(text).split("\n")
+        lines=str(text).replace("\r\n", "\n").replace("\r", "\n").split("\n")
+        if all(line.strip() for line in lines):
+            # A single logical paragraph keeps its explicit line breaks and can be copied as one regimen.
+            return pxml(style, "\n".join(lines))
         return "".join(pxml(style,line,keep_next=index+1<len(lines) and bool(line.strip()) and bool(lines[index+1].strip()))
                        for index,line in enumerate(lines))
     body="".join(pxml(st,tx,keep_next=True) if st in ("Title","Heading1") else block_xml(st,tx) for st,tx in paras)

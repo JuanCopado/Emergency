@@ -1,7 +1,7 @@
 import ClinicalValue from '../components/ClinicalValue';
-import { official } from './scoreReviewRules';
-import { scoreLabel, wording } from './scoreLanguage';
-import {formulaContext} from './FormulaContext';
+import { formulaContext } from './FormulaContext';
+import { wording } from './scoreLanguage';
+import { official, scoreLabel } from './scoreReviewRules';
 
 const references:Record<string,string>={
  news2:'https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/',
