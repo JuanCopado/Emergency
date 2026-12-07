@@ -4,13 +4,10 @@ import type { CanonicalGuide } from './canonical';
 import { canonicalBlocks, guideLanguageState, translationCatalog } from './guideLanguage';
 import { InlineSource } from './InlineSource';
 import copyTable from './potassiumCheckCopy.json';
-import { checkPotassium, POTASSIUM_BLOCKS, type Population, type PotassiumUnit } from './potassiumCheck';
+import { checkPotassium, POTASSIUM_BLOCKS, potassiumPopulation, type PotassiumUnit } from './potassiumCheck';
 
 type Copy = (typeof copyTable)['es'];
 const ITEM_KEY: Record<string, keyof Copy> = { age: 'age', weight: 'weightItem', renal: 'renal', urine: 'urine', ecg: 'ecg', magnesium: 'magnesium', formulation: 'formulation', access: 'access', contraindications: 'contraindications' };
-
-export const potassiumPopulation = (id: string): Population | undefined =>
-  (Object.keys(POTASSIUM_BLOCKS) as Population[]).find((population) => POTASSIUM_BLOCKS[population].guide === id);
 
 /** Canonical blocks of one branch in the active language: source text, translation (draft or reviewed) or nothing. */
 function branchBlocks(guide: CanonicalGuide, lang: string, indices: number[], sourceLanguage?: string): { texts: string[]; draft: boolean } | undefined {

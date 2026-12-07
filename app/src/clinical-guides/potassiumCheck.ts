@@ -46,3 +46,7 @@ export const POTASSIUM_BLOCKS: Record<Population, { guide: string; general: numb
   adult: { guide: 'potassium-emergencies', general: [0], hyper: [1, 2, 3], hypo: [4] },
   pediatric: { guide: 'pediatric-electrolyte-emergencies', general: [0], hyper: [1, 2, 3], hypo: [4, 5] },
 };
+
+/** Population fixed by the guide itself: the adult and paediatric modules are never interchangeable. */
+export const potassiumPopulation = (id: string): Population | undefined =>
+  (Object.keys(POTASSIUM_BLOCKS) as Population[]).find((population) => POTASSIUM_BLOCKS[population].guide === id);
