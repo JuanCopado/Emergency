@@ -136,8 +136,13 @@ export function addendumConflicts(lines: readonly string[], reconciliation: Reco
   const conflicts: AddendumConflict[] = [];
   const fields = Object.entries(FIELD_WORDS) as [ReconField, RegExp][];
   const reportLines = (report ?? lines.join('\n')).split('\n').map(line => line.trim()).filter(Boolean);
+  // Gemini 07/12 (retest 7212e1eb, EXTRA-08): lines come in report order, so a repeated line is found from the previous
+  // match onwards; indexOf from the start would give the first copy and lose the field name before the second one.
+  let cursor = 0;
   for (const line of lines) {
-    conflicts.push(...continuationConflicts(line, reportLines[reportLines.indexOf(line) - 1], reconciliation));
+    const index = reportLines.indexOf(line, cursor);
+    if (index >= 0) cursor = index + 1;
+    conflicts.push(...continuationConflicts(line, index > 0 ? reportLines[index - 1] : undefined, reconciliation));
     const folded = fold(line);
     const { segments, clauses } = parse(line, folded);
     const masked = markExact(line, folded, segments, reconciliation);

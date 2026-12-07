@@ -160,6 +160,9 @@ describe('addendum review against the reconciled history', () => {
     expect(addendumConflicts(['28 mL/min.'], crcl, 'Situación al alta.\nClCr al alta:\n28 mL/min.')).toHaveLength(1);
     expect(addendumConflicts(['Peso al alta:', '- 78 kg'], both).map(item => item.field)).toEqual(['weight']);
     expect(addendumConflicts(['Aclaramiento de creatinina', '28'], crcl)).toHaveLength(1);
+    // Gemini 07/12 (retest 7212e1eb, EXTRA-08): the same value line written twice; the second one follows the field name.
+    expect(addendumConflicts(['28 mL/min.', 'ClCr al alta:', '28 mL/min.'], crcl)).toEqual([{ field: 'crcl', line: '28 mL/min.', stale: '28 mL/min', current: '45 mL/min', at: 9 }]);
+    expect(addendumConflicts(['28 mL/min.', '28 mL/min.'], crcl, '28 mL/min.\nClCr al alta:\n28 mL/min.')).toHaveLength(1);
     for (const lines of [['ClCr previo:', '28 mL/min.'], ['ClCr al alta:', '45 mL/min.'], ['ClCr al alta:', '28 mL/min (no vigente).'],
       ['ClCr al alta:', `28 mL/min ${addendumLabel('es', 'crcl', '28 mL/min', '45 mL/min')}.`], ['Paciente pluripatológico:', '28 mL/min.'],
       ['ClCr al alta:', '28 años.'], ['ClCr 45 mL/min al alta.', '28 mL/min.']]) expect(addendumConflicts(lines, crcl), lines.join(' / ')).toEqual([]);
