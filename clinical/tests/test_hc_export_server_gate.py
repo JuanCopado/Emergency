@@ -93,6 +93,46 @@ class HcExportServerGateTests(unittest.TestCase):
         del value['history_review']
         self.assertIn('HC_REVIEW_MISSING', codes(value))
 
+    def test_work_c2_new_attestation_cannot_restate_a_reconciled_away_value(self):
+        """Work retest C2 (07/12) on e628389e: a NEW attestation over a contradictory addendum was issued and exported."""
+        stale = '\n- ClCr: 28 mL/min (no vigente tras la conciliación del médico; no se usa en cálculos)'
+        reviewed = HISTORY + stale  # as the app renders a reconciled field: the replaced value stays, labelled
+        for addendum in ('\nAdenda: ClCr: 28 mL/min.', '\nClCr al alta:\n28 mL/min.', '\nClCr vigente 28,0 mL/min.'):
+            report = reviewed + addendum
+            with self.subTest(addendum=addendum), self.assertRaises(ValueError):
+                attested(report, reviewed)
+            # Even with a token issued another way, export repeats the check on the attested text.
+            self.assertIn('HC_ADDENDUM_CONFLICT', codes(note(report, reviewed_text=reviewed, attestation=None)))
+        # pt / en renderings and a weight replaced by a later correction.
+        for history, addendum in (
+                ('1. DADOS DE IDENTIFICAÇÃO E DEMOGRÁFICOS\n- Peso: 78 kg (substituído por uma correção posterior; não é usado em cálculos)', '\nPeso 78,0 kg.'),
+                ('1. IDENTIFICATION AND DEMOGRAPHICS\n- CrCl: 28 mL/min (not current after the clinician\'s reconciliation; not used for calculations)', '\nCrCl 28 mL/min.')):
+            with self.subTest(history=history[:20]), self.assertRaises(ValueError):
+                attested(history + addendum, history)
+
+    def test_work_c2_legitimate_addenda_stay_attestable(self):
+        stale = '\n- ClCr: 28 mL/min (no vigente tras la conciliación del médico; no se usa en cálculos)'
+        reviewed = HISTORY + stale
+        for addendum in ('\nComentario del médico: estable.', '\nAl alta ClCr: 45 mL/min.', '\nClCr: 128 mL/min.',
+                         '\nAdenda: ClCr: 28 mL/min [ClCr: dato no vigente 28 mL/min; valor vigente confirmado: 45 mL/min].',
+                         '\nAdenda: (ClCr 28 mL/min) [ClCr: dato no vigente 28 mL/min; valor vigente confirmado: 45 mL/min].',
+                         '\nClCr 28 mL/min no vigente.', '\nClCr previo 28 mL/min.', '\nClCr 28 mL/min (dato no vigente).'):
+            report = reviewed + addendum
+            with self.subTest(addendum=addendum):
+                value = note(report, reviewed_text=reviewed, attestation=attested(report, reviewed))
+                self.assertFalse(validate_for_export(value)['blocked'], codes(value))
+        for history, addendum in (
+                ('1. DADOS DE IDENTIFICAÇÃO E DEMOGRÁFICOS\n- Peso: 78 kg (substituído por uma correção posterior; não é usado em cálculos)',
+                 '\nPeso 78 kg [peso: dado não vigente 78 kg; valor vigente confirmado: 72 kg].'),
+                ('1. IDENTIFICATION AND DEMOGRAPHICS\n- CrCl: 28 mL/min (not current after the clinician\'s reconciliation; not used for calculations)',
+                 '\nCrCl 28 mL/min [CrCl: not current 28 mL/min; confirmed current value: 45 mL/min].')):
+            with self.subTest(history=history[:20]):
+                self.assertTrue(attested(history + addendum, history))
+        # A manual report without generated history is outside this gate and keeps exporting.
+        manual = note('Informe manual: estable. ClCr: 28 mL/min.')
+        del manual['history_review']
+        self.assertFalse(validate_for_export(manual)['blocked'])
+
     def test_attestation_endpoint(self):
         status, body = dispatch('/api/clinical-note/history-review/attest',
                                 {'reviewed_text': HISTORY, 'version': '3', 'hash': 'h-3', 'report': HISTORY + '\nNota.'})
