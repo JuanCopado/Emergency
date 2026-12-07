@@ -130,7 +130,7 @@ export function useEpisodeHistory(): { history: ClinicalHistory; language: HcLan
 type Props = {
   sections: readonly HcSectionId[]; onOpenHistory?: () => void; testId?: string; notInExport?: boolean; staleReport?: 'inserted' | 'appended' | 'edited' | null;
   pendingAddendum?: HcReportAddendum | null; onAckAddendum?: () => void;
-  addendumConflicts?: readonly AddendumConflict[]; onLabelConflict?: (line: string, at: number, label: string) => void;
+  addendumConflicts?: readonly AddendumConflict[]; onLabelConflict?: (line: string, at: number, label: string, row?: number) => void;
 };
 
 export default function EpisodeHistoryProjection({ sections, onOpenHistory, testId = 'hc-projection', notInExport = false, staleReport = null, pendingAddendum = null, onAckAddendum, addendumConflicts = [], onLabelConflict }: Props) {
@@ -159,7 +159,7 @@ export default function EpisodeHistoryProjection({ sections, onOpenHistory, test
       <p className="font-semibold text-danger">{copy.conflictTitle}</p>
       <ul className="space-y-1">{addendumConflicts.map(conflict => <li key={`${conflict.field}-${conflict.at}-${conflict.line}`} data-testid={`hc-report-addendum-conflict-${conflict.field}`}>
         <span>{copy.conflict(conflict.line, copy.field[conflict.field], conflict.stale, conflict.current)}</span>
-        {onLabelConflict && <button type="button" className="btn-ghost min-h-11" data-testid={`hc-report-addendum-label-${conflict.field}`} onClick={() => onLabelConflict(conflict.line, conflict.at, copy.conflictLabel(conflict.field, conflict.stale, conflict.current))}>{copy.conflictLabelButton}</button>}
+        {onLabelConflict && <button type="button" className="btn-ghost min-h-11" data-testid={`hc-report-addendum-label-${conflict.field}`} onClick={() => onLabelConflict(conflict.line, conflict.at, copy.conflictLabel(conflict.field, conflict.stale, conflict.current), conflict.row)}>{copy.conflictLabelButton}</button>}
       </li>)}</ul>
     </div>}
     <pre className="whitespace-pre-wrap break-words font-sans text-sm" data-testid={`${testId}-text`}>{renderHistory(history, { language, sections })}</pre>

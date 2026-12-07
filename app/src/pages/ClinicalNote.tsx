@@ -478,7 +478,9 @@ function ClinicalNoteEditor(){
  // Work 07/12 (70721ee4): explicit, clinician-initiated label after a line the clinician added; the statement itself is kept verbatim.
  // Work 07/12 (391f94f7): the label is inserted right after the stale value it resolves (`at`, an offset in the trimmed line),
  // so it cannot be read as a label for another field of the same line. The clinician's words are kept as written.
- function labelAddendumLine(line:string,at:number,label:string){
+ // Gemini 07/12 (DUP-07): with `row` (the conflict's position among the non-empty report lines) the label goes on that exact
+ // copy; a copy with the same text that is not in conflict is left untouched.
+ function labelAddendumLine(line:string,at:number,label:string,row?:number){
    if(!hcReport) return;
    const historyText=hcReport.text;
    setDischarge(current=>{
@@ -486,7 +488,8 @@ function ClinicalNoteEditor(){
      // Work 07/12 (retest 2c9eae94): the line is found among the positions addendumConflicts reviewed (ordered diff),
      // never by excluding every string present in the history, so a repeated or moved history line can be labelled.
      const rows:number[]=[];lines.forEach((item,position)=>{if(item.trim())rows.push(position);});
-     const index=reviewedLineIndices(current.report,historyText).map(position=>rows[position]??-1).find(position=>position>=0&&lines[position]?.trim()===line)??-1;
+     const reviewed=reviewedLineIndices(current.report,historyText);
+     const index=row!==undefined?(reviewed.includes(row)&&lines[rows[row]??-1]?.trim()===line?rows[row]!:-1):reviewed.map(position=>rows[position]??-1).find(position=>position>=0&&lines[position]?.trim()===line)??-1;
      if(index<0) return current;
      const raw=lines[index]??'';
      const offset=raw.indexOf(line)+at;

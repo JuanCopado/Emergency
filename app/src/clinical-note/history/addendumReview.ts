@@ -7,7 +7,9 @@ import { replacedValues, type ReconField, type Reconciliation } from '../factRec
  * corrects it or labels it; the original statement, its unit and anything around it are kept.
  */
 /** `at`: offset in `line` right after the stale value (and its unit), where an explicit label for this occurrence goes. */
-export type AddendumConflict = { field: ReconField; line: string; stale: string; current: string; at: number };
+// `row`: position of the line among the non-empty trimmed lines of the report (Gemini 07/12, DUP-07: the label button
+// targets that exact copy, not the first line with the same text). Absent when the line is not found in the report.
+export type AddendumConflict = { field: ReconField; line: string; stale: string; current: string; at: number; row?: number };
 
 /** Length-preserving fold (accents removed, lower case), so offsets in the folded text are offsets in the line. */
 const fold = (text: string) => text.split('').map(char => {
@@ -190,12 +192,13 @@ export function addendumConflicts(lines: readonly string[], reconciliation: Reco
     ? addedLineIndices(report, historyText).map(index => ({ line: reportLines[index]!, index }))
     : lines.map(line => { const index = reportLines.indexOf(line, cursor); if (index >= 0) cursor = index + 1; return { line, index }; });
   const addedAt = new Set(items.map(item => item.index));
+  const atRow = (row: number) => (conflict: AddendumConflict): AddendumConflict => (row >= 0 ? { ...conflict, row } : conflict);
   for (const { line, index } of items) {
-    conflicts.push(...continuationConflicts(line, index > 0 ? reportLines[index - 1] : undefined, reconciliation));
+    conflicts.push(...continuationConflicts(line, index > 0 ? reportLines[index - 1] : undefined, reconciliation).map(atRow(index)));
     // An unchanged history line right after an added field name is read in that new context («ClCr al alta:» inserted
     // before the history line «28 mL/min.»): it blocks like an added continuation line.
     const next = index >= 0 && !addedAt.has(index + 1) ? reportLines[index + 1] : undefined;
-    if (next !== undefined) conflicts.push(...continuationConflicts(next, line, reconciliation));
+    if (next !== undefined) conflicts.push(...continuationConflicts(next, line, reconciliation).map(atRow(index + 1)));
     const folded = fold(line);
     const { segments, clauses } = parse(line, folded);
     const masked = markExact(line, folded, segments, reconciliation);
@@ -219,7 +222,7 @@ export function addendumConflicts(lines: readonly string[], reconciliation: Reco
             const rank = ranks.get(at) ?? 0;
             ranks.set(at, rank + 1);
             if (!resolved(field, value, { folded, masked, segments, clause, keywords, start, at, rank })) {
-              conflicts.push({ field, line, stale: entry.written[value] ?? value, current, at });
+              conflicts.push(atRow(index)({ field, line, stale: entry.written[value] ?? value, current, at }));
             }
           }
         }
