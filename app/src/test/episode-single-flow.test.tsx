@@ -305,7 +305,7 @@ describe('Work 07/12 · the report taken from the history follows its reviewed v
     expect(screen.queryByTestId('hc-report-addendum-conflicts')).toBeNull();
     fireEvent.click(screen.getByTestId('note-tab-discharge'));
     // Work 07/12 (391f94f7): the label goes right after the value it resolves and names it, so it cannot cover another field.
-    expect(report().value).toContain('ClCr vigente: 28 mL/min [dato no vigente: 28 mL/min; valor vigente confirmado: 45 mL/min].');
+    expect(report().value).toContain('ClCr vigente: 28 mL/min [ClCr: dato no vigente 28 mL/min; valor vigente confirmado: 45 mL/min].');
     expect(report().value).toContain('\nControl en 24 h.');
     fireEvent.click(screen.getByTestId('note-tab-export'));
     expectAllExportsDisabled();

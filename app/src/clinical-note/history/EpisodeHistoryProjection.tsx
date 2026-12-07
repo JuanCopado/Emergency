@@ -4,7 +4,7 @@ import { emptyHcLibreSlot, useOptionalNoteDraftField, type HcReportAddendum } fr
 import { replacedValues, type ReconField, type ReconStatus } from '../factReconciliation';
 import { buildClinicalHistory, type ClinicalHistory, type HcSectionId } from './clinicalHistory';
 import { renderHistory, type HcLanguage } from './historyDocument';
-import type { AddendumConflict } from './addendumReview';
+import { addendumLabel, type AddendumConflict } from './addendumReview';
 import { episodeRef, planInputGate, reviewHash, toPlanInput } from './contract';
 
 /**
@@ -21,7 +21,7 @@ type Copy = {
   staleReport: string; staleReportAppended: string; staleReportEdited: string;
   addendumPending: (from: string) => string; addendumText: string; addendumChanges: string; addendumAck: string;
   conflictTitle: string; conflict: (line: string, field: string, stale: string, current: string) => string;
-  conflictLabel: (stale: string, current: string) => string; conflictLabelButton: string; conflictAckBlocked: string;
+  conflictLabel: (field: ReconField, stale: string, current: string) => string; conflictLabelButton: string; conflictAckBlocked: string;
 };
 const COPY: Record<HcLanguage, Copy> = {
   es: {
@@ -48,7 +48,7 @@ const COPY: Record<HcLanguage, Copy> = {
     addendumAck: 'He revisado mi texto añadido frente a estos cambios',
     conflictTitle: 'Texto añadido con un valor crítico no vigente. Exportación bloqueada: corrija la frase en el informe de alta o márquela como dato no vigente. No se corrige nada automáticamente.',
     conflict: (line, field, stale, current) => `«${line}» · ${field}: ${stale} no está vigente (valor vigente confirmado: ${current}).`,
-    conflictLabel: (stale, current) => `[dato no vigente: ${stale}; valor vigente confirmado: ${current}]`,
+    conflictLabel: (field, stale, current) => addendumLabel('es', field, stale, current),
     conflictLabelButton: 'Marcar esta frase como dato no vigente',
     conflictAckBlocked: 'Resuelva antes los valores críticos no vigentes.',
   },
@@ -76,7 +76,7 @@ const COPY: Record<HcLanguage, Copy> = {
     addendumAck: 'Revi o meu texto acrescentado face a estas alterações',
     conflictTitle: 'Texto acrescentado com um valor crítico não vigente. Exportação bloqueada: corrija a frase no relatório de alta ou marque-a como dado não vigente. Nada é corrigido automaticamente.',
     conflict: (line, field, stale, current) => `«${line}» · ${field}: ${stale} não está vigente (valor vigente confirmado: ${current}).`,
-    conflictLabel: (stale, current) => `[dado não vigente: ${stale}; valor vigente confirmado: ${current}]`,
+    conflictLabel: (field, stale, current) => addendumLabel('pt', field, stale, current),
     conflictLabelButton: 'Marcar esta frase como dado não vigente',
     conflictAckBlocked: 'Resolva antes os valores críticos não vigentes.',
   },
@@ -104,7 +104,7 @@ const COPY: Record<HcLanguage, Copy> = {
     addendumAck: 'I have reviewed my appended text against these changes',
     conflictTitle: 'Appended text states a critical value that is no longer current. Export blocked: correct the sentence in the discharge report or label it as not current. Nothing is corrected automatically.',
     conflict: (line, field, stale, current) => `«${line}» · ${field}: ${stale} is not current (confirmed current value: ${current}).`,
-    conflictLabel: (stale, current) => `[not current: ${stale}; confirmed current value: ${current}]`,
+    conflictLabel: (field, stale, current) => addendumLabel('en', field, stale, current),
     conflictLabelButton: 'Label this sentence as not current',
     conflictAckBlocked: 'Resolve the non-current critical values first.',
   },
@@ -157,7 +157,7 @@ export default function EpisodeHistoryProjection({ sections, onOpenHistory, test
       <p className="font-semibold text-danger">{copy.conflictTitle}</p>
       <ul className="space-y-1">{addendumConflicts.map(conflict => <li key={`${conflict.field}-${conflict.at}-${conflict.line}`} data-testid={`hc-report-addendum-conflict-${conflict.field}`}>
         <span>{copy.conflict(conflict.line, copy.field[conflict.field], conflict.stale, conflict.current)}</span>
-        {onLabelConflict && <button type="button" className="btn-ghost min-h-11" data-testid={`hc-report-addendum-label-${conflict.field}`} onClick={() => onLabelConflict(conflict.line, conflict.at, copy.conflictLabel(conflict.stale, conflict.current))}>{copy.conflictLabelButton}</button>}
+        {onLabelConflict && <button type="button" className="btn-ghost min-h-11" data-testid={`hc-report-addendum-label-${conflict.field}`} onClick={() => onLabelConflict(conflict.line, conflict.at, copy.conflictLabel(conflict.field, conflict.stale, conflict.current))}>{copy.conflictLabelButton}</button>}
       </li>)}</ul>
     </div>}
     <pre className="whitespace-pre-wrap break-words font-sans text-sm" data-testid={`${testId}-text`}>{renderHistory(history, { language, sections })}</pre>
