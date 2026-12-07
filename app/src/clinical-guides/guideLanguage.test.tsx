@@ -77,6 +77,9 @@ describe('issue #209 · treatment coverage in the active language', () => {
     expect(protectedTokens('-2 mmol/L')).toBe(protectedTokens('−2 mmol/L'));
     expect(protectedTokens('>5 mg; <5 g')).not.toBe(protectedTokens('<5 mg; >5 g'));
     expect(protectedTokens('<-2 mmol/L')).not.toBe(protectedTokens('<2 mmol/L'));
+    expect(protectedTokens('-2 mmol/L; 2 mg')).not.toBe(protectedTokens('2 mmol/L; -2 mg'));
+    expect(protectedTokens('−2 mmol/L; 2 mg')).toBe(protectedTokens('-2 mmol/L; 2 mg'));
+    expect(protectedTokens('beta-2 mg')).toBe(protectedTokens('beta 2 mg'));
     expect(protectedTokens('10 - 12 mmol/L')).toBe(protectedTokens('10–12 mmol/L'));
     expect(protectedTokens('COVID-19, 6,0-6,4 mmol/L')).toBe(protectedTokens('COVID-19, 6.0–6.4 mmol/L'));
     // Declared limits that stay with semantic review: translated unit words and negations.

@@ -48,7 +48,8 @@ export function protectedTokens(text: string): string {
   const plain = text.replace(/\*\*/g, '').replace(/<=/g, '≤').replace(/>=/g, '≥').replace(/[−‒]/g, '-').replace(/(\d)\s*(?:--|-|–|—)\s*(\d)/g, '$1-$2');
   const numbers = (text.match(/\d+(?:[.,]\d+)?/g) ?? []).map(norm).sort();
   const routes = (text.match(/`([a-z0-9-]+)`/g) ?? []).sort();
-  const pairs = [...plain.matchAll(new RegExp(String.raw`(?<![\w.^])${NUM}(?:-${NUM})?\s?${UNIT}(?![A-Za-zÀ-ÿ0-9])`, 'g'))].map((m) => norm(m[0].replace(/\s+/g, '').replace(',', '.'))).sort();
+  // The sign belongs to the value-unit tuple: '-2 mmol/L; 2 mg' must differ from '2 mmol/L; -2 mg'.
+  const pairs = [...plain.matchAll(new RegExp(String.raw`(?:(?<![\w.,)\]-])(-))?(?<![\w.^])${NUM}(?:-${NUM})?\s?${UNIT}(?![A-Za-zÀ-ÿ0-9])`, 'g'))].map((m) => (m[1] ?? '') + norm(m[0].slice(m[1] ? 1 : 0).replace(/\s+/g, '').replace(',', '.'))).sort();
   const signed = [...plain.matchAll(new RegExp(String.raw`(?<![\w.,)\]-])-(${NUM})`, 'g'))].map((m) => '-' + norm(m[1]!)).sort();
   // Operator, value and unit are one tuple: '>5 mg; <5 g' must differ from '<5 mg; >5 g'.
   const operators = [...plain.matchAll(new RegExp(String.raw`([≤≥<>])\s?(-?${NUM})(?:\s?(${UNIT})(?![A-Za-zÀ-ÿ0-9]))?`, 'g'))].map((m) => m[1]! + norm(m[2]!) + (m[3] ?? '')).sort();
