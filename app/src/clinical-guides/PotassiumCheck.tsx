@@ -94,6 +94,7 @@ export function PotassiumCheck({ guide, lang, sourceLanguage }: { guide: Canonic
         {(result.kind === 'hypo' || result.kind === 'hyper') && <>
           <p className="text-base font-bold" data-testid="potassium-direction">{result.kind === 'hypo' ? copy.hypo : copy.hyper}</p>
           {result.kind === 'hyper' && result.ukkaSevere && <p className="font-semibold" data-testid="potassium-ukka">{copy.ukka}</p>}
+          {result.intervalInvalid && <p className="text-sm font-semibold text-danger" data-testid="potassium-interval-warning">{copy.invalidInterval}</p>}
           {result.kind === 'hypo' && <p className="text-sm font-semibold" data-testid="potassium-severity" data-severity={result.severity}>{copy[SEVERITY_KEY[result.severity]]}{result.severity !== 'below_interval' && ` (${severitySource(population)})`}</p>}
           {result.kind === 'hypo' && result.immediate && <div className="mt-2 rounded-lg border-2 border-danger bg-red-50 p-3" role="alert" data-testid="potassium-immediate">
             <p className="font-bold text-danger">{copy.immediateTitle}</p>

@@ -35,13 +35,36 @@ describe('issue #209 · K value check (logic)', () => {
     expect(checkPotassium({ ...base, population: 'pediatric', value: '7.0' })).toMatchObject({ kind: 'hyper', ukkaSevere: false });
     expect(checkPotassium({ ...base, unit: 'other' })).toEqual({ kind: 'invalid', issue: 'unit' });
     for (const value of ['', 'abc', '-1.2', '0', '1.2.3']) expect(checkPotassium({ ...base, value })).toEqual({ kind: 'invalid', issue: 'value' });
-    expect(checkPotassium({ ...base, lower: '' })).toEqual({ kind: 'invalid', issue: 'interval' });
+    expect(checkPotassium({ ...base, value: '4.2', lower: '' })).toEqual({ kind: 'invalid', issue: 'interval' });
     expect(checkPotassium({ ...base, lower: '', upper: '' })).toMatchObject({ kind: 'hypo', severity: 'severe', immediate: true });
     expect(checkPotassium({ ...base, value: '4.2', lower: '', upper: '' })).toEqual({ kind: 'needs_interval', k: 4.2 });
     expect(checkPotassium({ ...base, population: 'pediatric', value: '7.0', lower: '', upper: '' })).toEqual({ kind: 'needs_interval', k: 7 });
     expect(checkPotassium({ ...base, value: '6.5', lower: '', upper: '' })).toMatchObject({ kind: 'hyper', ukkaSevere: true });
-    expect(checkPotassium({ ...base, lower: '5.1', upper: '3.5' })).toEqual({ kind: 'invalid', issue: 'interval' });
+    expect(checkPotassium({ ...base, value: '4.2', lower: '5.1', upper: '3.5' })).toEqual({ kind: 'invalid', issue: 'interval' });
     expect(checkPotassium({ ...base, doubtful: true })).toMatchObject({ kind: 'hypo', doubtful: true });
+  });
+  it('Work retest 07/12: an erroneous optional interval never hides a literal-threshold alert; it is flagged instead', () => {
+    for (const [lower, upper] of [['3.5', ''], ['', '5.1'], ['5', '3.5'], ['3.5', '3.5'], ['abc', '5.1'], ['9'.repeat(310), '5.1']] as [string, string][]) {
+      expect(checkPotassium({ ...base, lower, upper }), `${lower}|${upper}`).toMatchObject({ kind: 'hypo', severity: 'severe', immediate: true, intervalInvalid: true });
+      expect(checkPotassium({ ...base, population: 'pediatric', lower, upper })).toMatchObject({ kind: 'hypo', severity: 'critical', immediate: true, intervalInvalid: true });
+      expect(checkPotassium({ ...base, value: '6.5', lower, upper })).toMatchObject({ kind: 'hyper', ukkaSevere: true, intervalInvalid: true });
+      // Without a literal-threshold result the erroneous interval stays an error: no classification is inferred from it.
+      expect(checkPotassium({ ...base, value: '4.2', lower, upper })).toEqual({ kind: 'invalid', issue: 'interval' });
+      expect(checkPotassium({ ...base, population: 'pediatric', value: '7.0', lower, upper })).toEqual({ kind: 'invalid', issue: 'interval' });
+      expect(checkPotassium({ ...base, population: 'pediatric', ageGroup: 'neonate', lower, upper })).toEqual({ kind: 'out_of_scope', k: 1.2 });
+    }
+    expect(checkPotassium(base)).not.toHaveProperty('intervalInvalid');
+    expect(checkPotassium({ ...base, lower: '', upper: '' })).not.toHaveProperty('intervalInvalid');
+  });
+  it('Work retest 07/12: non-finite numbers are rejected for K, weight and interval', () => {
+    const huge = '9'.repeat(310);
+    expect(Number(huge)).toBe(Infinity);
+    expect(checkPotassium({ ...base, value: huge })).toEqual({ kind: 'invalid', issue: 'value' });
+    expect(checkPotassium({ ...base, value: `${huge}.5`, lower: '', upper: '' })).toEqual({ kind: 'invalid', issue: 'value' });
+    expect(checkPotassium({ ...base, value: '4.2', upper: huge })).toEqual({ kind: 'invalid', issue: 'interval' });
+    const child = checkPotassium({ ...base, population: 'pediatric', weightKg: huge });
+    expect(child.kind === 'hypo' && child.missing).toContain('weight');
+    for (const value of ['Infinity', 'NaN', '1e3', '0x10']) expect(checkPotassium({ ...base, value })).toEqual({ kind: 'invalid', issue: 'value' });
   });
   it('K 1.2 without interval, weight or forms: severe (adult, SPS) and critical (child, RCH), immediate in both', () => {
     const adult = checkPotassium({ population: 'adult', value: '1,2', unit: 'mmol/L', lower: '', upper: '', doubtful: false });
@@ -156,9 +179,22 @@ describe('issue #209 · K value check in the guide DOM', () => {
     expect(screen.queryByTestId('potassium-blocks')).toBeNull();
     enter({ value: '1.2', unit: 'other' });
     expect(screen.getByTestId('potassium-result')).toHaveAttribute('data-kind', 'invalid');
-    enter({ unit: 'mmol/L', lower: '' });
+    enter({ value: '4.2', unit: 'mmol/L', lower: '' });
     expect(screen.getByTestId('potassium-result')).toHaveAttribute('data-kind', 'invalid');
-    enter({ lower: '3.5' });
+    // Work retest 07/12: the same erroneous interval with K 1.2 keeps the critical alert and shows the interval warning.
+    enter({ value: '1.2' });
+    expect(screen.getByTestId('potassium-result')).toHaveAttribute('data-kind', 'hypo');
+    expect(screen.getByTestId('potassium-immediate')).toBeInTheDocument();
+    expect(screen.getByTestId('potassium-interval-warning')).toBeInTheDocument();
+    expect(screen.getByTestId('potassium-order-blocked')).toBeInTheDocument();
+    enter({ lower: '5', upper: '3.5' });
+    expect(screen.getByTestId('potassium-immediate')).toBeInTheDocument();
+    expect(screen.getByTestId('potassium-interval-warning')).toBeInTheDocument();
+    enter({ value: '9'.repeat(310), lower: '3.5', upper: '5.1' });
+    expect(screen.getByTestId('potassium-result')).toHaveAttribute('data-kind', 'invalid');
+    expect(screen.queryByTestId('potassium-direction')).toBeNull();
+    enter({ value: '1.2', lower: '3.5' });
+    expect(screen.queryByTestId('potassium-interval-warning')).toBeNull();
     fireEvent.click(screen.getByTestId('potassium-doubtful'));
     expect(screen.getByTestId('potassium-doubtful-note')).toBeInTheDocument();
     const items = within(screen.getByTestId('potassium-blocks')).getAllByRole('listitem').map((li) => li.textContent);

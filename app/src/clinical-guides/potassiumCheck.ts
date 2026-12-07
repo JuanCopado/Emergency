@@ -16,8 +16,8 @@ export type PotassiumResult =
   | { kind: 'out_of_scope'; k: number }
   | { kind: 'normal'; k: number }
   | { kind: 'needs_interval'; k: number }
-  | { kind: 'hypo'; k: number; severity: HypoSeverity; immediate: boolean; missing: string[]; doubtful: boolean }
-  | { kind: 'hyper'; k: number; ukkaSevere: boolean; missing: string[]; doubtful: boolean };
+  | { kind: 'hypo'; k: number; severity: HypoSeverity; immediate: boolean; missing: string[]; doubtful: boolean; intervalInvalid?: true }
+  | { kind: 'hyper'; k: number; ukkaSevere: boolean; missing: string[]; doubtful: boolean; intervalInvalid?: true };
 
 /** Safety data required before any specific replacement or treatment can be ordered. */
 export const SAFETY_DATA = ['age', 'weight', 'renal', 'urine', 'ecg', 'magnesium', 'formulation', 'access', 'contraindications'] as const;
@@ -41,7 +41,8 @@ const number = (raw: string | undefined): number | undefined => {
   const text = (raw ?? '').trim().replace(',', '.');
   if (!/^\d+(?:\.\d+)?$/.test(text)) return undefined;
   const value = Number(text);
-  return value > 0 ? value : undefined;
+  // Work retest 07/12: a 310-digit entry overflows to Infinity; non-finite values are rejected (K, weight, interval).
+  return Number.isFinite(value) && value > 0 ? value : undefined;
 };
 
 export function checkPotassium(input: PotassiumInput): PotassiumResult {
@@ -51,18 +52,22 @@ export function checkPotassium(input: PotassiumInput): PotassiumResult {
   // The interval is optional; if given it must be complete and ordered. No interval is ever assumed.
   const hasLower = (input.lower ?? '').trim() !== '', hasUpper = (input.upper ?? '').trim() !== '';
   const lower = number(input.lower), upper = number(input.upper);
-  const interval = hasLower || hasUpper;
-  if (interval && (lower === undefined || upper === undefined || lower >= upper)) return { kind: 'invalid', issue: 'interval' };
   // Neonates are outside the paediatric (beyond neonatal transition) pathway.
   if (input.population === 'pediatric' && input.ageGroup === 'neonate') return { kind: 'out_of_scope', k };
+  // Work retest 07/12: an erroneous optional interval must not hide an alert defined by literal source thresholds.
+  // It is then ignored for classification and flagged; without a literal-threshold result it stays invalid.
+  const intervalInvalid = (hasLower || hasUpper) && (lower === undefined || upper === undefined || lower >= upper);
+  const interval = (hasLower || hasUpper) && !intervalInvalid;
+  const flag = intervalInvalid ? ({ intervalInvalid: true } as const) : {};
   // mmol/L and mEq/L are identical for the monovalent K+ ion: no conversion is performed.
   const weight = number(input.weightKg);
   const missing: string[] = SAFETY_DATA.filter((item) => item !== 'weight' || (input.population === 'pediatric' && weight === undefined));
   const severity = hypoSeverity(input.population, k);
-  if (severity) return { kind: 'hypo', k, severity, immediate: severity === 'severe' || severity === 'critical', missing, doubtful: input.doubtful };
+  if (severity) return { kind: 'hypo', k, severity, immediate: severity === 'severe' || severity === 'critical', missing, doubtful: input.doubtful, ...flag };
   if (interval && k < lower!) return { kind: 'hypo', k, severity: 'below_interval', immediate: false, missing, doubtful: input.doubtful };
   const ukkaSevere = input.population === 'adult' && k >= UKKA_ADULT_SEVERE_HYPERK;
-  if ((interval && k > upper!) || ukkaSevere) return { kind: 'hyper', k, ukkaSevere, missing, doubtful: input.doubtful };
+  if ((interval && k > upper!) || ukkaSevere) return { kind: 'hyper', k, ukkaSevere, missing, doubtful: input.doubtful, ...flag };
+  if (intervalInvalid) return { kind: 'invalid', issue: 'interval' };
   return interval ? { kind: 'normal', k } : { kind: 'needs_interval', k };
 }
 
