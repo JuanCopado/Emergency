@@ -16,6 +16,7 @@ import { ClinicalFlow } from './ClinicalFlow';
 import { Sedation } from './StudyMap';
 import { InlineSource } from './InlineSource';
 import { ActiveLanguageTreatment } from './ActiveLanguageTreatment';
+import { PotassiumCheck } from './PotassiumCheck';
 import { guideLanguageState } from './guideLanguage';
 
 import {ShockEnergy} from './ShockEnergy';
@@ -46,8 +47,9 @@ export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;
   const sodium=import.meta.env.DEV && guide.id==='sodium-emergencies';
   // Issue #209: every language shows its real treatment coverage first; no silent fallback to another language.
   const sourceLanguage=originalEs?'es':undefined;
-  const treatment=<ActiveLanguageTreatment guide={guide} lang={lang} sourceLanguage={sourceLanguage} source={original}/>;
-  const localTreatment=<ActiveLanguageTreatment guide={guide} lang={lang} sourceLanguage={sourceLanguage}/>;
+  const potassium=<PotassiumCheck guide={guide} lang={lang} sourceLanguage={sourceLanguage}/>;
+  const treatment=<><ActiveLanguageTreatment guide={guide} lang={lang} sourceLanguage={sourceLanguage} source={original}/>{potassium}</>;
+  const localTreatment=<><ActiveLanguageTreatment guide={guide} lang={lang} sourceLanguage={sourceLanguage}/>{potassium}</>;
   if(reviewCopy && !local && lang!=='fr') return <>{localTreatment}<ReviewText id={guide.id} lang={lang}/></>;
   if(lang==='fr') return <>{localTreatment}{energy}{priorities}
     {sodium ? <SodiumReview lang="fr"/> : <section className="clinical-flow" lang="fr">
