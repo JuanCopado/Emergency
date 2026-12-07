@@ -218,7 +218,21 @@ describe('issue #209 · K value check in the guide DOM', () => {
     expect(screen.getByTestId('potassium-ukka')).toBeInTheDocument();
   });
 
-  it.each(LANGUAGES.filter((l) => !['es', 'pt', 'en'].includes(l.code)).map((l) => l.code))('%s · labels in the active language, clinical branch marked pending, no English paragraphs', async (code) => {
+  it('ZH paediatric · K 1.2 → hypo draft paragraphs in Chinese (DEC-209-A phase 1), still labelled draft, no English, order gate blocked', async () => {
+    await act(async () => { await i18n.changeLanguage('zh'); });
+    view('pediatric-electrolyte-emergencies', 'zh');
+    enter({ value: '1.2', lower: '3.5', upper: '5.1' });
+    const result = screen.getByTestId('potassium-result');
+    expect(result).toHaveAttribute('data-kind', 'hypo');
+    expect(within(result).getByTestId('potassium-draft-tag')).toBeInTheDocument();
+    const items = within(within(result).getByTestId('potassium-blocks')).getAllByRole('listitem').map((li) => li.textContent ?? '');
+    expect(items).toHaveLength(POTASSIUM_BLOCKS.pediatric.general.length + POTASSIUM_BLOCKS.pediatric.hypo.length);
+    expect(items.join(' ')).toContain('0.2 mmol/kg/h，持续 3 h，最大 10 mmol/h');
+    expect(result.textContent).not.toContain('IV potassium is high-risk');
+    expect(screen.getByTestId('potassium-order-blocked')).toBeInTheDocument();
+  });
+
+  it.each(LANGUAGES.filter((l) => !['es', 'pt', 'en', 'zh'].includes(l.code)).map((l) => l.code))('%s · labels in the active language, clinical branch marked pending, no English paragraphs', async (code) => {
     await act(async () => { await i18n.changeLanguage(code); });
     view('potassium-emergencies', code);
     const table = copyTable as unknown as Record<string, Record<string, string>>;

@@ -19,6 +19,9 @@ const BATCH4 = ['pediatric-emergency-medications', 'pediatric-iv-fluid-therapy',
 const DRAFTED_GUIDES = [...P1, ...BATCH2, ...BATCH3, ...BATCH4];
 const guide = (id: string) => getCanonicalGuide(id) as CanonicalGuide;
 const DRAFTED = ['es', 'pt'];
+// Owner decision DEC-209-A (07/12/2026): further languages in phases, as unreviewed drafts. Phase 1: Simplified Chinese for the P1 batch.
+const PHASE1_ZH = P1;
+const draftedFor = (id: string) => (PHASE1_ZH.includes(id) ? [...DRAFTED, 'zh'] : DRAFTED);
 
 describe('issue #209 · treatment coverage in the active language', () => {
   it('the catalog holds exactly the drafted batches; nothing is marked reviewed', () => {
@@ -33,8 +36,9 @@ describe('issue #209 · treatment coverage in the active language', () => {
   it.each(DRAFTED_GUIDES)('%s · classifies all 14 languages as complete, pending or blocked', (id) => {
     const states = Object.fromEntries(LANGUAGES.map((l) => [l.code, guideLanguageState(guide(id), l.code)]));
     expect(states.en).toMatchObject({ coverage: 'complete', reason: 'source_language' });
-    for (const code of DRAFTED) expect(states[code]).toMatchObject({ coverage: 'pending', reason: 'draft' });
-    for (const l of LANGUAGES.filter((l) => !['en', ...DRAFTED].includes(l.code))) expect(states[l.code]).toMatchObject({ coverage: 'pending', reason: 'no_translation' });
+    for (const code of draftedFor(id)) expect(states[code]).toMatchObject({ coverage: 'pending', reason: 'draft' });
+    for (const l of LANGUAGES.filter((l) => !['en', ...draftedFor(id)].includes(l.code))) expect(states[l.code]).toMatchObject({ coverage: 'pending', reason: 'no_translation' });
+    expect(Object.keys(translationCatalog[id]!.locales).sort()).toEqual([...draftedFor(id)].sort());
   });
 
   it.each(DRAFTED_GUIDES)('%s · each draft is aligned 1:1 with the canonical blocks and keeps numbers and routes', (id) => {
@@ -123,13 +127,29 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
     expect(box.closest('details')).toBeNull();
   });
 
-  it.each(LANGUAGES.filter((l) => !['en', 'es', 'pt', 'fr'].includes(l.code)).map((l) => l.code))('%s · no English treatment is shown until the user chooses it', (code) => {
+  it.each(LANGUAGES.filter((l) => !['en', 'es', 'pt', 'fr', 'zh'].includes(l.code)).map((l) => l.code))('%s · no English treatment is shown until the user chooses it', (code) => {
     view('pediatric-shock', code);
     const box = screen.getByTestId('guide-locale-treatment');
     expect(box.dataset.coverage).toBe('pending');
     expect(document.body.textContent).not.toContain('balanced isotonic crystalloid');
     fireEvent.click(screen.getByTestId('guide-locale-show-source'));
     expect(screen.getByTestId('guide-locale-source').textContent).toContain('balanced isotonic crystalloid');
+  });
+
+  it('Chinese shows the P1 draft labelled unreviewed and no English treatment until chosen (DEC-209-A phase 1)', () => {
+    view('pediatric-electrolyte-emergencies', 'zh');
+    const box = screen.getByTestId('guide-locale-treatment');
+    expect(box.dataset.coverage).toBe('pending');
+    expect(box.textContent).toContain('0.2 mmol/kg/h，持续 3 h，最大 10 mmol/h');
+    expect(box.textContent).toContain('绝不可静脉推注钾');
+    expect(document.body.textContent).not.toContain('IV potassium is high-risk');
+    expect(screen.getByTestId('guide-locale-notice').textContent?.length).toBeGreaterThan(0);
+  });
+
+  it('Chinese without a draft (non-P1 guide) stays pending with no translated or English treatment shown', () => {
+    view('pediatric-sepsis', 'zh');
+    expect(screen.getByTestId('guide-locale-treatment').dataset.coverage).toBe('pending');
+    expect(document.body.textContent).not.toContain('Community-acquired sepsis');
   });
 
   it('the language switch is explicit and persisted', async () => {

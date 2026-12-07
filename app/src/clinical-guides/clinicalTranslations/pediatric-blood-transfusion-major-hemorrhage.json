@@ -147,6 +147,78 @@
      "text": "**Pesos limite e tempos:** a tabela do RCH citada identifica os ramos de eritrócitos como <20 e >20 kg e os de plaquetas como <15 e >15 kg. Com exatamente 20 kg (eritrócitos) ou 15 kg (plaquetas), obter uma prescrição explícita em mL ou unidades com a medicina transfusional; não adivinhar um ramo nem codificar um novo limiar. O limite de quatro horas do RCH conta desde que o produto sai do serviço de sangue, não desde o início da transfusão. Os volumes locais dos componentes e o pacote de hemorragia maciça continuam específicos da fonte ou do protocolo."
     }
    ]
+  },
+  "zh": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "2fc146d5",
+     "text": "范围：急性出血/创伤儿童的血制品支持及按体重开具的成分输血。将**危重出血**与稳定/无出血患儿的输血区分开；不要对失血性休克采用常规的慢速输血速度。"
+    },
+    {
+     "source": "7e51bc81",
+     "text": "**大出血：**首先控制外部/内部出血，启动大出血路径，并尽早联系外科、介入放射科和输血医学科。ERC/RCUK 2025：出血性休克时尽量减少晶体液（**最多约 20 mL/kg**），一旦可用即给予血制品或全血。"
+    },
+    {
+     "source": "349f6017",
+     "text": "**创伤初始用血：**RCH 创伤指南在持续可见出血，或怀疑隐匿性出血且循环不足时使用浓缩红细胞 **10 mL/kg**。将其视为早期创伤参考，而非完整的大量输血包。"
+    },
+    {
+     "source": "d7b7fc06",
+     "text": "**TXA：**ERC/RCUK 2025：需要输血的创伤或危及生命的出血，给予 **15--20 mg/kg 静脉注射，最大 1 g，用时 10 min**，随后 **2 mg/kg/h**，持续至少 **8 h 或直至出血停止**，尽早并在受伤后 3 h 内开始。不要重复使用旧版本地大出血文件中的另一种 TXA 方案。"
+    },
+    {
+     "source": "a19db624",
+     "text": "**成分输血包边界：**儿科大量出血输血包及 RBC:血浆:血小板比例因体系而异。不要把某一机构的输血包硬编码为通用方案。当方案要求时，系统应计算个体化的成分容量，并保留方案来源。"
+    },
+    {
+     "source": "653a9dce",
+     "text": "**非失控危重出血时的红细胞：**无出血的儿童 **<20 kg**，RCH 使用：`RBC volume (mL) = weight (kg) x 0.5 x desired Hb rise (g/L)`，Hb 通常最大增幅为 **20 g/L**。常用速度 **5 mL/kg/h**，前 15 min 常先较慢；**4 h** 内输完。>20 kg 时输注一个单位红细胞后复评，而不是无限地按 mL/kg 自动放大。"
+    },
+    {
+     "source": "ddaef0c4",
+     "text": "**血小板：**儿童 **<15 kg** 用 **10 mL/kg**。>15 kg 时 RCH 一般使用一个单位血小板。非危重情况下常用速度 **10--20 mL/kg/h**。血小板阈值取决于出血严重程度：轻微出血约 **30 x10^9/L**，中度出血 **50 x10^9/L**，严重出血/大出血方案 **75 x10^9/L**，颅内或视网膜出血 **100 x10^9/L**。"
+    },
+    {
+     "source": "cfa1a45d",
+     "text": "**新鲜冰冻血浆：**有临床意义的出血伴凝血障碍或其他有依据的适应证时 **10--20 mL/kg**。非危重情况下常用速度 **10--20 mL/kg/h**。不要仅为纠正无出血患儿轻度异常的 INR/APTT 而输注 FFP。"
+    },
+    {
+     "source": "1605fe36",
+     "text": "**冷沉淀：****5--10 mL/kg**。用于活动性出血/大出血且纤维蛋白原 **<1.5 g/L** 或存在高纤溶时；非危重情况下常用速度 **10--20 mL/kg/h**。"
+    },
+    {
+     "source": "cd1ad11e",
+     "text": "**危重出血时的速度：**在失血性/危重出血期间，**按临床需要尽快**输血，使用与患儿体型和通路相适应的血液加温器/快速输注；常规非危重速度不适用。所有制品仍须在制品/医院规定的最长悬挂时间内输完。"
+    },
+    {
+     "source": "1d51d25b",
+     "text": "**钙/体温/凝血：**预防低体温；反复监测离子钙、血气、Hb、血小板、PT/INR/APTT 和纤维蛋白原。按儿科电解质路径纠正低钙血症。不要等实验室指标完全恢复正常再进行出血源控制。"
+    },
+    {
+     "source": "e012a990",
+     "text": "**目标取决于具体情况：**避免孤立地按实验室阈值治疗。颅内出血、先天性心脏病、ECMO、肿瘤、新生儿和长期输血方案可能需要不同的阈值/制品。"
+    },
+    {
+     "source": "b28f09e4",
+     "text": "**特殊制品安全：**辐照/CMV 阴性/表型匹配/HLA 匹配制品取决于适应证。本模块不推断这些要求；请遵循输血医学指导。"
+    },
+    {
+     "source": "82f298ca",
+     "text": "**计算示例：**12 kg 创伤患者 -> 初始红细胞参考量 **120 mL**。稳定的 10 kg 儿童，Hb 60 g/L，期望 Hb 80 g/L -> `10 x 0.5 x 20 = 100 mL RBC`；按 5 mL/kg/h = **50 mL/h**，约 2 h。12 kg 儿童需 FFP 10--20 mL/kg -> **120--240 mL**。冷沉淀 5--10 mL/kg -> **60--120 mL**。"
+    },
+    {
+     "source": "b35411b2",
+     "text": "**TXA 上限说明：**在所选的 ERC 2025 参考中，1 g 最大量针对的是负荷剂量。该句并未规定每小时或累计维持剂量上限；不要自行设定，也不要把负荷剂量上限套用于持续输注。使用有来源支持的配制和处方疗程；本次文本审核不扩展自动化药物登记库。"
+    },
+    {
+     "source": "df57b259",
+     "text": "**边界体重与时间：**所引 RCH 表格将红细胞分支标为 <20 与 >20 kg，血小板分支标为 <15 与 >15 kg。恰好 20 kg（红细胞）或 15 kg（血小板）时，须与输血医学科取得明确的 mL/单位医嘱；不要猜测分支或编码新阈值。RCH 的四小时时限自制品离开血库时起算，而非自开始输血时起算。本地成分容量和大出血输血包仍以来源/方案为准。"
+    }
+   ]
   }
  }
 }

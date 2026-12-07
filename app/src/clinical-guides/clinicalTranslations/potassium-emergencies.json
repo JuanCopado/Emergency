@@ -59,6 +59,34 @@
      "text": "Na hipocaliemia, identificar sintomas, alterações no ECG, défice de magnésio, função renal e perdas em curso. Preferir a reposição oral quando segura. Para o potássio IV, usar uma solução pré-preparada sempre que possível; uma velocidade monitorizada habitual é 10 mmol/h e uma velocidade urgente curta até 20 mmol/h exige ECG contínuo, bomba controlada e concentração/acesso aprovados por protocolo. Nunca administrar potássio IV em bólus e nunca prescrever potássio apenas em mL sem mmol e concentração final."
     }
    ]
+  },
+  "zh": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "32690e7b",
+     "text": "严重血钾紊乱时立即做 12 导联心电图并持续监护。对意外的非紧急结果，用未溶血样本复查；但对严重高钾血症、相符的心电图改变、肌无力或濒临心脏骤停的生理状态，不要因复查而延误治疗。"
+    },
+    {
+     "source": "c5929212",
+     "text": "心脏骤停以外出现高钾血症心电图毒性时，给予 10% 葡萄糖酸钙 30 mL 静脉注射，用时 10 分钟；心脏骤停或濒临骤停时，给予 10% 氯化钙 10 mL 静脉注射，用时 5 分钟。复评心电图，并根据反应或方案重复给钙。钙剂可稳定心肌，但不降低血钾。UKKA July 2026 保留这些剂量和适用情形，但将钙剂剂量推荐降级为 2C；不要把其证据描述为高确定性。"
+    },
+    {
+     "source": "7e011728",
+     "text": "严重高钾血症（K 至少 6.5 mmol/L）时，采用 UKKA July 2026 医院流程：可溶性胰岛素 10 单位静脉注射，加葡萄糖 25 g 静脉输注，用时 15--30 分钟；K 6.0--6.4 时可根据情况考虑同一方案。独立的附录 4b 描述的是专门使用 50 mL 50% 葡萄糖、经大静脉 5--15 分钟注射；不要把该注射时间推广到所有葡萄糖制剂，也不要在不说明的情况下改变给药方式。本模块默认采用医院输注流程，并核实本地配制和静脉通路。写明可用葡萄糖的浓度和容量：50 mL 的 50%、125 mL 的 20% 或 250 mL 的 10%，各含 25 g。若治疗前血糖低于 7 mmol/L，UKKA 建议在初始方案后以 50 mL/h 输注 10% 葡萄糖，持续 5 小时。在胰岛素-葡萄糖治疗前及治疗后 30、60、90、120、180、240、300 和 360 分钟检测血糖；临床风险需要时延长监测。在发现或治疗后至少 1、2、4、6 和 24 小时检测血钾，以发现反跳。"
+    },
+    {
+     "source": "dcb7961b",
+     "text": "中度或重度高钾血症时加用雾化沙丁胺醇 10--20 mg，但绝不可单用。有指征时以透析清除钾；急性严重高钾血症可考虑环硅酸锆钠，并按经核实的本地路径使用现行钾结合剂。结合剂不能替代即时心肌保护、转移治疗或有指征的透析。不常规使用聚苯乙烯磺酸钙；除非另有酸碱指征，碳酸氢盐不属常规治疗。"
+    },
+    {
+     "source": "6ecbed08",
+     "text": "低钾血症时，评估症状、心电图改变、镁缺乏、肾功能和持续丢失。安全时首选口服补充。静脉补钾时尽量使用预配制溶液；通常监护下速度为 10 mmol/h，短时紧急速度最高 20 mmol/h，须持续心电监护、使用受控输液泵及方案批准的浓度和通路。绝不可静脉推注钾，也绝不可只按 mL 开具钾而不写明 mmol 和最终浓度。"
+    }
+   ]
   }
  }
 }

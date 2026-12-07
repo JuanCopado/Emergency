@@ -139,6 +139,74 @@
      "text": "**Reconciliação 2026:** usar o módulo pediátrico de hemorragia para o momento de administração, o limite de dose e a perfusão de TXA; não estender o limite da dose de carga a todo o tratamento. Reavaliar após cada intervenção com fluidos/sangue e escalar o choque hemorrágico persistente em vez de repetir cristaloide. Um eFAST negativo ou sinais vitais iniciais normais não excluem lesão oculta; a imagem definitiva é escolhida pela equipa de trauma sem atrasar cirurgia ou transferência tempo-dependentes."
     }
    ]
+  },
+  "zh": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "ff4ca629",
+     "text": "范围：婴儿、儿童和青少年的严重钝性或穿透性创伤。采用并行的 **<c>ABCDE** 初级评估：灾难性出血、气道并控制颈椎、呼吸、循环、神经功能障碍、暴露/环境。尽早启动创伤/转运资源，并尽可能在患儿到达前准备好与体重相适应的设备和药物。"
+    },
+    {
+     "source": "ef95fd9b",
+     "text": "**灾难性出血：**直接压迫为一线；危及生命的肢体出血使用止血带。不要反复揭开有效的敷料。怀疑骨盆骨折伴血流动力学受损时使用骨盆带。适当时尽早启动大出血路径。"
+    },
+    {
+     "source": "6d073bd5",
+     "text": "**气道/颈椎：**处理气道威胁时保持中立轴线位。<8 岁儿童仰卧时相对较大的枕部可使颈部屈曲；适当时抬高胸背部/调整头位以达到中立对线。RCH 指出，由于压伤、躁动、呼吸影响及可能升高颅内压，不常规推荐硬质颈托；尽量减少移动，仅在可耐受且临床适当时使用软颈托/固定块。"
+    },
+    {
+     "source": "269c9df3",
+     "text": "大多数儿童颈椎可通过临床排除损伤。持续颈痛/压痛、神经系统异常、无法可靠沟通或高危受伤机制，需上级医师评估并考虑影像学检查。不要使用屈伸位 X 线片。若初始影像正常或不确定而症状持续，继续脊柱保护并考虑 MRI/专科评估。"
+    },
+    {
+     "source": "46e9f52d",
+     "text": "**呼吸：**暴露胸部，评估对称性、进气和呼吸做功，并立即处理张力性气胸、开放性气胸或大量血胸。气管插管患儿持续监测呼气末二氧化碳；置入口胃管以减轻可能影响通气的胃胀气。"
+    },
+    {
+     "source": "47d5457e",
+     "text": "**循环：**查找胸腔、腹腔、骨盆、腹膜后、长骨以及婴儿头皮/颅内的隐匿性出血。eFAST 在儿科创伤中的**排除作用有限**；阴性结果不能令人放心地排除重要的腹腔内损伤。"
+    },
+    {
+     "source": "7e51e219",
+     "text": "若循环不足且尚未确定为出血，RCH 在复评的同时使用 **0.9% 氯化钠 10 mL/kg**。持续可见出血或怀疑隐匿性出血时，一旦可用即给予浓缩红细胞 **10 mL/kg**，并转入 `pediatric-blood-transfusion-major-hemorrhage`；不要继续单纯晶体液策略。"
+    },
+    {
+     "source": "05188f90",
+     "text": "**TXA：**RCH 初级评估指南在血流动力学受损系怀疑出血所致时使用 **15 mg/kg 静脉注射**。专门的儿科大出血模块收录 ERC/RCUK 2025 创伤方案 **15--20 mg/kg 静脉注射，最大 1 g，用时 10 min**，随后持续输注；保留来源差异，不要在不说明的情况下混合方案。"
+    },
+    {
+     "source": "50ae367d",
+     "text": "**神经功能障碍：**评估 AVPU，异常时进行正式 GCS 评分，并检查瞳孔、肢体活动和床旁血糖。怀疑颅内损伤时转至 `pediatric-head-injury`。创伤性脑损伤时避免低氧血症和低血压。"
+    },
+    {
+     "source": "74f1a9f8",
+     "text": "**暴露/环境：**充分暴露以发现损伤，然后主动预防低体温。有指征时加温液体/血液，并采用与年龄相适应的体温管理。"
+    },
+    {
+     "source": "eecf82fa",
+     "text": "**二级评估：**一旦控制了即刻危及生命的情况，进行系统的从头到脚、从前到后的检查，仅在安全时进行轴线翻身，并为每处损伤制定处理计划。任何恶化都应立即回到初级评估。"
+    },
+    {
+     "source": "5ecd8965",
+     "text": "**三级评估：**严重创伤应在 **24 h** 内完成并记录三级评估，以减少漏诊损伤。为此，RCH 将严重创伤定义为启动创伤团队、收入 PICU 或至少由两个专科团队进行确定性创伤处理。"
+    },
+    {
+     "source": "fbc5abbe",
+     "text": "每例儿科创伤都要考虑非意外伤害，尤其是病史不一致、与发育水平不符、延迟就医、特征性损伤或不同时期的多处损伤。"
+    },
+    {
+     "source": "ecbe97ca",
+     "text": "转运/接送：所有符合严重创伤标准，或疑似/确诊颈椎损伤且所需处理超出本地能力的儿童，都应尽早与儿科严重创伤中心讨论。稳定病情与转运准备应同时进行，而不是在全部检查完成后再依次进行。"
+    },
+    {
+     "source": "28d13f28",
+     "text": "**2026 协调：**TXA 的给药时间、剂量上限和持续输注以儿科出血模块为准；不要把负荷剂量上限扩展到整个疗程。每次液体/血液干预后复评，对持续的出血性休克应升级处理，而不是重复给予晶体液。eFAST 阴性或初始生命体征正常不能排除隐匿性损伤；确定性影像检查由创伤团队选择，不得延误时间紧迫的手术/转运。"
+    }
+   ]
   }
  }
 }

@@ -75,6 +75,42 @@
      "text": "Contabilizar todos os bólus pré-hospitalares e da urgência e reavaliar após cada um a perfusão, o esforço respiratório, a hepatomegalia/achados pulmonares e o débito urinário. É necessária discussão precoce com especialista/UCIP na ausência de resposta ou sobrecarga; não esperar por atingir um total cumulativo fixo de fluidos para escalar. Incluir na passagem de turno peso, tipo de fluido, total/velocidade, perdas e sódio/glicose medidos; a correção da hipernatremia e da CAD segue os respetivos módulos pediátricos."
     }
    ]
+  },
+  "zh": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "cbca969f",
+     "text": "评估精神状态、心率、脉搏质量、毛细血管再充盈、体温/肢端、呼吸做功、血压（低血压出现较晚）、黏膜/泪液、尿量、摄入/丢失及近期体重。有可靠近期体重时，首选按体重变化估算脱水程度。识别钠/血糖风险、DKA、脓毒症、出血、心脏/肾脏疾病和营养不良；不要把胃肠炎补液方案用于这些综合征。"
+    },
+    {
+     "source": "aafe3114",
+     "text": "无休克的轻中度脱水：一线为少量多次口服补液盐；口服失败且无禁忌时经鼻胃管补液。继续母乳喂养或适龄喂养，并补充持续丢失。重度脱水、静脉补液、小婴儿/大量丢失、神经系统体征或合并症时检查血糖/电解质。"
+    },
+    {
+     "source": "433a5293",
+     "text": "休克/灌注不良：先区分可能病因；疑似心源性休克不属于常规液体推注路径。ABC、监护、建立静脉/骨内通路、查血糖及针对病因的检查，寻求上级儿科支持。给予不含葡萄糖的等渗晶体液 10 mL/kg 静脉/骨内注射，用时 <10 min，然后立即复评（依据 NICE 儿科脓毒症/静脉补液指南；疑似脓毒症时 NG254 将每次推注上限定为 250 mL）。仅在休克持续且无超负荷时重复，每次推注后复评，并尽早升级至血管活性药/PICU；出血性休克用血，心脏/肾脏疾病或营养不良时用较小或个体化的分次量。避免未经复评地反复大量推注。"
+    },
+    {
+     "source": "87e9677c",
+     "text": "若灌注恢复正常，计算缺失量 + 维持量 + 持续丢失量，尽可能选择口服/鼻胃管，并根据实测化验和本地方案使用含葡萄糖/电解质的等渗静脉液。高钠性脱水需要控制性纠正并连续监测血钠；DKA、烧伤、脓毒症和新生儿补液路径优先于本通用模块。"
+    },
+    {
+     "source": "af824587",
+     "text": "干预后复评生命体征、灌注、精神状态、尿量、血糖和电解质；记录反应和升级触发条件。休克、重度脱水/电解质紊乱、持续呕吐、肠内补液失败、高危年龄/合并症或随访不安全时，收住院或转运。"
+    },
+    {
+     "source": "a7c4273d",
+     "text": "所选的 **10 mL/kg、最大 250 mL** 脓毒症推注适用于 16 岁以下非新生儿脓毒症情境；新生儿复苏采用其自身的年龄特异方案。NICE NG29 对足月新生儿保留 **10–20 mL/kg**，因此通用的儿童推注不得抹去这一区别。250 mL 上限是脓毒症路径的上限，不是所有适应证的最大量，也不是常规维持/缺失剂量。"
+    },
+    {
+     "source": "b8e1b5f7",
+     "text": "统计所有院前/急诊推注，并在每次推注后复评灌注、呼吸做功、肝大/肺部体征和尿量。无反应或超负荷时须尽早与专家/PICU 讨论；不要等到达到固定的累计液体总量才升级。交接时包括体重、液体种类、总量/速度、丢失量以及实测血钠/血糖；高钠血症和 DKA 的纠正遵循各自的儿科模块。"
+    }
+   ]
   }
  }
 }
