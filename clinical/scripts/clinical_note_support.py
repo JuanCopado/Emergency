@@ -424,6 +424,98 @@ def _hc_review_addendum(report, reviewed_text):
     return report[len(reviewed_text):].strip() if report.startswith(reviewed_text) else None
 
 
+# Work retest C2 (07/12): the server cannot see the clinician's reconciliation, but the reviewed history it attests says
+# which values were reconciled away: the app renders them with a "not used for calculations" / "replaced by" label
+# (historyDocument.ts, es/pt/en). Text added after the history that restates one of those values, without a label that
+# it is not current, is the conflict the interface blocks (addendumReview.ts); the server refuses it from the text alone.
+_HC_FIELD_WORDS = {
+    "weight": re.compile(r"\bpeso\b|\bweight\b|\bkg\b"),
+    "crcl": re.compile(r"clcr|crcl|aclaramiento|clearance|depuracao|filtrado glomerular|\btfg\b|\bfge\b|\begfr\b"),
+    "creatinine": re.compile(r"creatinin"),
+    "glucose": re.compile(r"gluc|glic|glyc"),
+    "bp": re.compile(r"\bta\b|\bpa\b|tension arterial|presion arterial|pressao arterial|blood pressure|\bbp\b"),
+    "age": re.compile(r"\bedad\b|\banos\b|\bidade\b|\bage\b|\byears\b"),
+}
+_HC_STALE_MARK = re.compile(r"\((?:[^()]*?)(?:no se usa en calculos|nao e usado em calculos|not used for calculations"
+                            r"|sustituido por|substituido por|replaced by)")
+_HC_LABEL_WORD = (r"(?:no vigente|nao vigente|not current|no longer current|no actual|nao atual|histori\w*|previ[oa]s?(?!\s+(?:a|al)\b)"
+                  r"|previous|former|anterior(?:es)?(?!\s+(?:a|al)\b)|sustituid\w*|substituid\w*|superseded|corregid\w*|corrigid\w*"
+                  r"|corrected|descartad\w*|discarded|erroneo\w*|erroneous|outdated|desactualizad\w*|desatualizad\w*)")
+_HC_LABEL = re.compile(_HC_LABEL_WORD)
+_HC_LABEL_FILLER = re.compile(r"\b(?:dato|dado|valor|value|data|el|la|lo|los|las|o|os|a|as|um|uma|un|una|the|an|de|do|da|del|dos"
+                              r"|das|of|y|e|and|ya|ja|already)\b")
+_HC_CURRENT = re.compile(r"\b(?:vigente|actual|atual|current|presente|confirmad\w*)\b")
+_HC_NUMBER = r"\d+(?:[.,]\d+)?(?:/\d+(?:[.,]\d+)?)?"
+_HC_UNIT = re.compile(r"\s*(?:ml/min(?:/1[.,]73\s*m2)?|mg/dl|mmol/l|[µu]mol/l|kg|mmhg|anos|years)(?![^\W\d_])")
+
+
+def _hc_number(value):
+    """Same figure however written: «78», «78,0» and «78.0» are one value (as num() in factReconciliation.ts)."""
+    return "/".join(format(float(part.replace(",", ".")), "g") for part in value.split("/"))
+
+
+def _hc_stale_values(reviewed_text):
+    """Values the reviewed history labels as reconciled away, per critical field (folded text)."""
+    stale = {}
+    for line in _fold(normalize_report_text(reviewed_text)).split("\n"):
+        mark = _HC_STALE_MARK.search(line)
+        if not mark:
+            continue
+        before = re.sub(r"/1[.,]73\s*m2\s*$", "", re.sub(r"\[[^\]]*\]", " ", line[:mark.start()]).rstrip())
+        value = re.search(rf"({_HC_NUMBER})\s*[^\d\s]*\s*$", before)
+        if not value:
+            continue
+        for field, words in _HC_FIELD_WORDS.items():
+            if words.search(before[:value.start()]):
+                stale.setdefault(field, set()).add(_hc_number(value.group(1)))
+    return stale
+
+
+def _hc_occurrence_labelled(line, keyword_end, start, end):
+    """A label right after the value (and unit), or between the field word and the value, resolves that occurrence."""
+    after = line[end:]
+    after = after[_HC_UNIT.match(after).end():] if _HC_UNIT.match(after) else after
+    if re.match(rf"\s*[\-–:(]?\s*{_HC_LABEL_WORD}", after) or re.match(r"\s*[)\]]?\s*\x00", after):
+        return True
+    bracket = re.match(r"\s*[(\[]([^()\[\]\d]*)[)\]]", after)  # «(dato no vigente)»: only label and filler words
+    if bracket and _HC_LABEL.search(bracket.group(1)) and not re.search(
+            r"[^\W\d_]", _HC_LABEL_FILLER.sub(" ", _HC_LABEL.sub(" ", bracket.group(1)))):
+        return True
+    between = line[keyword_end:start]
+    if re.search(r"[\d,;()\[\]]", between) or not _HC_LABEL.search(between):
+        return False
+    return not _HC_CURRENT.search(_HC_LABEL.sub(" ", between))
+
+
+def hc_addendum_conflicts(reviewed_text, addendum):
+    """Lines added after the reviewed history that restate a reconciled-away value without labelling it not current."""
+    stale = _hc_stale_values(reviewed_text)
+    if not stale or not addendum:
+        return []
+    last = _fold(normalize_report_text(reviewed_text)).rstrip().split("\n")[-1]
+    conflicts, previous = [], last
+    for raw in _fold(normalize_report_text(addendum)).split("\n"):
+        if not raw.strip():
+            continue
+        # The exact bracket label the interface inserts ("[ClCr: dato no vigente 28 mL/min; ...]") is hidden from the scan
+        # and marks the occurrence right before it as labelled.
+        line = re.sub(r"\[[^\]]*(?:no vigente|nao vigente|not current)[^\]]*\]", "\x00", raw)
+        # A field named alone on the previous line gives its context to a bare value on this one.
+        context = previous if not re.search(r"\d", previous) else ""
+        for field, values in stale.items():
+            keywords = [m.end() for m in _HC_FIELD_WORDS[field].finditer(line)]
+            if not keywords and not _HC_FIELD_WORDS[field].search(context):
+                continue
+            for match in re.finditer(rf"(?<![\d.,/]){_HC_NUMBER}(?![\d/]|[.,]\d)", line):
+                if _hc_number(match.group()) not in values:
+                    continue
+                keyword_end = max((k for k in keywords if k <= match.start()), default=0)
+                if not _hc_occurrence_labelled(line, keyword_end, match.start(), match.end()):
+                    conflicts.append({"field": field, "value": _hc_number(match.group())})
+        previous = raw
+    return conflicts
+
+
 def history_review_attestation(reviewed_text, version, history_hash, addendum):
     payload = json.dumps({"text": normalize_report_text(reviewed_text), "version": version, "hash": history_hash,
                           "addendum": normalize_report_text(addendum).strip()},
@@ -441,7 +533,14 @@ def attest_history_review(payload):
 
     Called by the interface once the history version is reviewed and the report has no pending or conflicting addendum.
     It binds the reviewed text, the history version/hash and the exact text appended after it; export refuses any other
-    text. It records that review step and integrity, not professional identity (same limit as the therapy receipt).
+    text. Text appended after the history that restates a value the reviewed history labels as reconciled away is refused.
+
+    Trust boundary (Work retest C2): the history, its reconciliation and the version/hash are built in the browser from
+    the source documents; the server never receives them, so it cannot recompute the hash or prove the reconciliation.
+    The attestation proves integrity of what was attested and that the review step was taken in this session (local
+    token, loopback origin); it does not prove professional identity, nor that a client holding the session token sent
+    the history the clinician actually reviewed. Server-side verification of the reconciliation itself would require
+    the server to build the history from the documents (HC→PLAN contract, a draft that stays inactive).
     """
     text, version, history_hash, report = (payload.get(key) for key in ("reviewed_text", "version", "hash", "report"))
     if not all(isinstance(value, str) and value.strip() for value in (text, version, history_hash, report)):
@@ -451,6 +550,8 @@ def attest_history_review(payload):
     addendum = _hc_review_addendum(report, text)
     if addendum is None:
         raise ValueError("the report does not start with the reviewed clinical-history text")
+    if hc_addendum_conflicts(text, addendum):
+        raise ValueError("the text added after the reviewed history restates a value that is no longer current")
     return {"attestation": history_review_attestation(text, version, history_hash, addendum)}
 
 
@@ -504,7 +605,7 @@ def history_review_findings(note):
                                      "The reviewed clinical-history text, its version or the text added after it was not attested by the server at review time."))
     if review.get("addendum_pending") is not False:
         findings.append(stop("HC_ADDENDUM_UNREVIEWED", "Text added to the clinical history has not been reviewed."))
-    if type(conflicts) is not int or conflicts != 0:
+    if type(conflicts) is not int or conflicts != 0 or (addendum and hc_addendum_conflicts(text, addendum)):
         findings.append(stop("HC_ADDENDUM_CONFLICT", "Added text states a value that is no longer current."))
     return findings
 
