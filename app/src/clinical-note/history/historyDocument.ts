@@ -14,7 +14,7 @@ type Labels = {
   sub: Record<'pmh' | 'pmh_surgical' | 'pmh_family' | 'habits' | 'baseline' | 'allergies' | 'meds' | 'vitals' | 'exam' | 'treatments_given' | 'evolution' | 'diagnoses' | 'assessment', string>;
   allergiesNotDocumented: string; allergiesUnknown: string; allergiesDenied: string; medMentioned: string; sameAsChief: string; sameAsHpi: string;
   superseded: string; correctionPending: string; correctionConfirmed: string; reconConflicted: string; reconField: Record<string, string>; past: string; pastMeds: string; uncertain: string; ruledOut: string; inferred: string; edited: string;
-  panels: Record<LabPanel, string>; trend: string; trendDir: Record<'up' | 'down' | 'stable', string>; unordered: string; reference: string; high: string; low: string; replaced: string; replacedByCorrection: string; correctionValue: string; impliedUnit: string;
+  panels: Record<LabPanel, string>; trend: string; trendDir: Record<'up' | 'down' | 'stable', string>; unordered: string; reference: string; high: string; low: string; replaced: string; replacedByCorrection: string; correctionValue: string; notCurrent: string; impliedUnit: string;
   modality: Record<StudyModality, string>; reportOrigin: string; pendingStudy: string; noImageAnalysis: string;
   conflicts: string; clarify: string; conflict: (conflict: Conflict) => string; question: (conflict: Conflict) => string | null;
   unclassified: string; proposalsExcluded: string; source: (batch: number) => string;
@@ -62,7 +62,7 @@ const LABELS: Record<HcLanguage, Labels> = {
       blood_gas: 'Gasometría / equilibrio ácido-base', cardiac: 'Marcadores cardíacos', inflammation: 'Marcadores inflamatorios', other: 'Otros' },
     trend: 'Tendencia calculada de los valores documentados', trendDir: { up: 'ascenso', down: 'descenso', stable: 'sin cambio' },
     unordered: 'varios valores sin orden temporal verificable', reference: 'ref. aportada', high: 'por encima del intervalo aportado', low: 'por debajo del intervalo aportado',
-    replaced: 'sustituido por informe corregido', replacedByCorrection: 'sustituido por una corrección posterior', correctionValue: 'valor corregido', impliedUnit: '* unidad no escrita; se muestra la habitual del parámetro',
+    replaced: 'sustituido por informe corregido', replacedByCorrection: 'sustituido por una corrección posterior', correctionValue: 'valor corregido', notCurrent: 'no vigente tras la conciliación del médico; no se usa en cálculos', impliedUnit: '* unidad no escrita; se muestra la habitual del parámetro',
     modality: { ecg: 'ECG', xray: 'Radiografía', ct: 'TC', ultrasound: 'Ecografía / POCUS', mri: 'RM', imaging: 'Otra imagen', other: 'Otras pruebas' },
     reportOrigin: 'texto aportado del resultado; no es un informe oficial', pendingStudy: 'pendiente: no consta realización ni resultado', noImageAnalysis: 'No se ha analizado ninguna imagen: se reproduce el texto de los informes aportados.',
     conflicts: 'DATOS DISCORDANTES (se conservan todas las versiones)', clarify: 'ACLARACIONES QUE APORTAN VALOR CLÍNICO',
@@ -119,7 +119,7 @@ LABELS.pt = {
     blood_gas: 'Gasimetria / equilíbrio ácido-base', cardiac: 'Marcadores cardíacos', inflammation: 'Marcadores inflamatórios', other: 'Outros' },
   trend: 'Tendência calculada dos valores documentados', trendDir: { up: 'subida', down: 'descida', stable: 'sem alteração' },
   unordered: 'vários valores sem ordem temporal verificável', reference: 'ref. fornecida', high: 'acima do intervalo fornecido', low: 'abaixo do intervalo fornecido',
-  replaced: 'substituído por relatório corrigido', replacedByCorrection: 'substituído por uma correção posterior', correctionValue: 'valor corrigido', impliedUnit: '* unidade não escrita; mostra-se a habitual do parâmetro',
+  replaced: 'substituído por relatório corrigido', replacedByCorrection: 'substituído por uma correção posterior', correctionValue: 'valor corrigido', notCurrent: 'não vigente após a conciliação do médico; não é usado em cálculos', impliedUnit: '* unidade não escrita; mostra-se a habitual do parâmetro',
   modality: { ecg: 'ECG', xray: 'Radiografia', ct: 'TC', ultrasound: 'Ecografia / POCUS', mri: 'RM', imaging: 'Outra imagem', other: 'Outros exames' },
   reportOrigin: 'texto fornecido do resultado; não é um relatório oficial', pendingStudy: 'pendente: não consta realização nem resultado', noImageAnalysis: 'Nenhuma imagem foi analisada: reproduz-se o texto dos relatórios fornecidos.',
   conflicts: 'DADOS DISCORDANTES (conservam-se todas as versões)', clarify: 'ESCLARECIMENTOS COM VALOR CLÍNICO',
@@ -181,7 +181,7 @@ LABELS.en = {
     blood_gas: 'Blood gas / acid-base', cardiac: 'Cardiac markers', inflammation: 'Inflammatory markers', other: 'Other' },
   trend: 'Trend computed from documented values', trendDir: { up: 'rising', down: 'falling', stable: 'unchanged' },
   unordered: 'several values without verifiable time order', reference: 'ref. supplied', high: 'above supplied interval', low: 'below supplied interval',
-  replaced: 'replaced by corrected report', replacedByCorrection: 'replaced by a later correction', correctionValue: 'corrected value', impliedUnit: '* unit not written; the usual unit of the parameter is shown',
+  replaced: 'replaced by corrected report', replacedByCorrection: 'replaced by a later correction', correctionValue: 'corrected value', notCurrent: 'not current after the clinician\'s reconciliation; not used for calculations', impliedUnit: '* unit not written; the usual unit of the parameter is shown',
   modality: { ecg: 'ECG', xray: 'X-ray', ct: 'CT', ultrasound: 'Ultrasound / POCUS', mri: 'MRI', imaging: 'Other imaging', other: 'Other tests' },
   reportOrigin: 'supplied result text; not an official report', pendingStudy: 'pending: not documented as performed, no result', noImageAnalysis: 'No image was analysed: the text of the supplied reports is reproduced.',
   conflicts: 'DISCORDANT DATA (all versions kept)', clarify: 'CLARIFICATIONS OF CLINICAL VALUE',
@@ -244,7 +244,7 @@ function labLine(row: LabRow, l: Labels): string {
   const values = row.values.map(value => {
     const when = [value.relative, value.date, value.time].filter(Boolean).join(' ');
     const ref = value.reference ? ` (${l.reference} ${value.reference}${value.outOfRange ? `; ${value.outOfRange === 'high' ? l.high : l.low}` : ''})` : '';
-    return `${value.value}${value.unit ? ` ${value.unit}` : ''}${when ? ` [${when}]` : ''}${ref}${value.replaced ? ` (${value.replacedByCorrection ? l.replacedByCorrection : l.replaced})` : ''}${value.correction ? ` (${l.correctionValue})` : ''}`;
+    return `${value.value}${value.unit ? ` ${value.unit}` : ''}${when ? ` [${when}]` : ''}${ref}${value.notCurrent ? ` (${l.notCurrent})` : value.replaced ? ` (${value.replacedByCorrection ? l.replacedByCorrection : l.replaced})` : ''}${value.confirmed ? ` (${l.correctionConfirmed})` : value.correction ? ` (${l.correctionValue})` : ''}`;
   });
   const trend = row.trend ? `; ${l.trend}: ${row.trend.text} (${l.trendDir[row.trend.direction]})` : row.unordered ? `; ${l.unordered}` : '';
   return `  ${row.name}: ${values.join(' · ')}${trend}`;

@@ -180,6 +180,35 @@ describe('HC-LIBRE · free text -> structured clinical history', () => {
   });
 });
 
+describe('Dictamen PR222 caso 06 · a laboratory value confirmed in the reconciliation is the current one in the tests section', () => {
+  const batches = ['Mujer de 64 años. Alergia a penicilina. Peso 78 kg. Analítica: creatinina 1,6 mg/dL, ClCr 28 mL/min.', 'Corrección: peso 80 kg. ClCr 45 mL/min.'];
+  const crclLine = (history: ClinicalHistory) => renderHistory(history, { language: 'es' }).split('\n').find(line => line.includes('ClCr (aclaramiento')) ?? '';
+  const confirm = (value: string) => {
+    const pending = buildClinicalHistory(stateOf(batches));
+    return buildClinicalHistory(stateOf(batches), [{ field: 'crcl', value, fingerprint: pending.reconciliation.crcl.fingerprint }]);
+  };
+
+  it('pending: both values stay discordant, listed as a conflict, with no current value', () => {
+    const pending = buildClinicalHistory(stateOf(batches));
+    expect(pending.reconciliation.crcl).toMatchObject({ status: 'conflicted', value: null, calcAllowed: false });
+    expect(crclLine(pending)).not.toContain('vigente');
+    expect(pending.conflicts.some(conflict => conflict.params.field === 'crcl' || conflict.params.name?.startsWith('ClCr'))).toBe(true);
+  });
+
+  it.each([['45', '28'], ['28', '45']])('confirming %s mL/min marks it current and %s mL/min not current, and the conflict is closed', (chosen, other) => {
+    const history = confirm(chosen);
+    expect(history.reconciliation.crcl).toMatchObject({ status: 'reconciled', value: chosen, calcAllowed: true });
+    const row = history.labs.find(lab => lab.key === 'clcr')!;
+    expect(row.values.find(value => value.value === chosen)).toMatchObject({ confirmed: true });
+    expect(row.values.find(value => value.value === other)).toMatchObject({ notCurrent: true, replaced: true });
+    expect(row.unordered).toBe(false);
+    expect(crclLine(history)).toContain(`${chosen} mL/min (valor vigente confirmado por el médico)`);
+    expect(crclLine(history)).toContain(`${other} mL/min (no vigente tras la conciliación del médico; no se usa en cálculos)`);
+    expect(history.conflicts.some(conflict => conflict.params.field === 'crcl' || conflict.params.name?.startsWith('ClCr'))).toBe(false);
+    expect(history.sectionHashes.tests).not.toBe(buildClinicalHistory(stateOf(batches)).sectionHashes.tests);
+  });
+});
+
 describe('Antigravity UX-02 · a value confirmed by the clinician is the only one shown as current', () => {
   const batches = ['Varón de 70 años con TEP. Peso 78 kg.', 'Corrección de peso: peso actual 80 kg.', 'Nuevo pesaje confirmado: peso 82 kg.'];
   const roleOf = (history: ClinicalHistory, text: string) => [...history.vitals, ...history.unclassified].find(entry => entry.text.includes(text))?.reconciliation?.role;

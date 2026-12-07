@@ -382,8 +382,11 @@ def _validation_section(note):
     ]
 
 
-def _encounter_context(encounter, language):
+def _encounter_context(encounter, language, report=False):
     es = language == "es-ES"
+    # With a professional report attached, an empty structured field is not stated as undocumented: the report may document it.
+    unstructured = ("sin registrar en los campos estructurados; consultar el informe" if es
+                    else export_label(language, "sem registo nos campos estruturados; consultar o relatório")) if report else None
     age = encounter.get("age", {})
     if age.get("years") is not None:
         age_text = f"{age['years']} años" if es else f"{age['years']} anos"
@@ -399,17 +402,20 @@ def _encounter_context(encounter, language):
             age_text = f"{age['months']} {export_label(language, 'meses')}"
         else:
             age_text = export_label(language, "não documentada")
+    if unstructured and age.get("years") is None and age.get("months") is None:
+        age_text = unstructured
+    sex_text = unstructured if unstructured and encounter.get("sex") in (None, "", "unknown") else _code_txt(language, encounter.get("sex", ""))
 
     context = [
         f"ID seudónimo del episodio: {encounter.get('encounter_id','')}" if es else f"ID pseudónimo do episódio: {encounter.get('encounter_id','')}",
         f"Edad: {age_text}" if es else f"Idade: {age_text}",
-        f"Sexo: {_code_txt(language, encounter.get('sex',''))}",
+        f"Sexo: {sex_text}",
     ]
     if language in {"en", "zh"}:
         context = [
             f"{export_label(language, 'ID pseudónimo do episódio')}: {encounter.get('encounter_id', '')}",
             f"{export_label(language, 'Idade')}: {age_text}",
-            f"{export_label(language, 'Sexo')}: {_code_txt(language, encounter.get('sex', ''))}",
+            f"{export_label(language, 'Sexo')}: {sex_text}",
         ]
     context_fields = (
         ("origin", "Origen" if es else "Origem"),
@@ -422,6 +428,10 @@ def _encounter_context(encounter, language):
         if encounter.get(key):
             context.append(f"{export_label(language, label)}: {encounter[key]}")
     return context
+
+
+def _has_report(note):
+    return bool(str((note.get("discharge") or {}).get("report") or "").strip())
 
 
 def _history_and_timeline_sections(note, L, X, document, plan_course_transfer):
@@ -446,7 +456,12 @@ def _history_and_timeline_sections(note, L, X, document, plan_course_transfer):
         sections.append((X["reconciliation"], [f"- {x}" for x in h["medication_discrepancies"]]))
 
     allergy_lines = [f"- {_allergy_txt(x)}" for x in h.get("allergies", [])]
-    if not allergy_lines:
+    if not allergy_lines and _has_report(note):
+        allergy_lines = [
+            "Alergias sin registrar en los campos estructurados; comprobar las alergias del informe antes de prescribir." if es
+            else export_label(language, "Alergias sem registo nos campos estruturados; verificar as alergias do relatório antes de prescrever.")
+        ]
+    elif not allergy_lines:
         allergy_lines = [
             "Alergias no documentadas; confirmar revisión." if es
             else export_label(language, "Alergias não documentadas; confirmar revisão.")
@@ -603,7 +618,7 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
 
     X = {key: export_label(language, value) for key, value in X.items()}
 
-    sections = [(L["title"], [simulation_banner(language)]), (L["encounter"], _encounter_context(note["encounter"], language))]
+    sections = [(L["title"], [simulation_banner(language)]), (L["encounter"], _encounter_context(note["encounter"], language, _has_report(note)))]
     sections.extend(_history_and_timeline_sections(note, L, X, document, plan_course_transfer))
     sections.extend(_exam_sections(note["exam"], L, X, language))
     sections.extend(_complementary_test_sections(note["complementary_tests"], X, language))

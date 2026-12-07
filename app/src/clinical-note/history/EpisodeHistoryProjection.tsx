@@ -16,7 +16,7 @@ export type HistoryReviewState = 'reviewed' | 'pending' | 'invalidated';
 type Copy = {
   title: string; intro: string; open: string; review: Record<HistoryReviewState, string>; recon: (n: number) => string;
   planTitle: string; planIntro: string; critical: string; state: Record<Exclude<ReconStatus, 'absent'>, string>; superseded: (values: string) => string;
-  gate: string; reasons: Record<string, string>; field: Record<ReconField, string>;
+  gate: string; reasons: Record<string, string>; field: Record<ReconField, string>; notExported: string;
 };
 const COPY: Record<HcLanguage, Copy> = {
   es: {
@@ -34,6 +34,7 @@ const COPY: Record<HcLanguage, Copy> = {
       critical_values_unreconciled: 'datos críticos sin conciliar', material_conflicts_open: 'discrepancias materiales abiertas',
     },
     field: { weight: 'Peso', age: 'Edad', bp: 'Presión arterial', glucose: 'Glucemia', crcl: 'Aclaramiento de creatinina', creatinine: 'Creatinina', onsetMinutes: 'Hora de inicio', allergy: 'Alergias', anticoagulation: 'Anticoagulación' },
+    notExported: 'Esta historia no está en el PDF ni en el Word: el documento solo lleva los campos de la nota. Para incluirla, revísela y pulse «Usar como informe» en la historia.',
   },
   pt: {
     title: 'História do episódio · vista só de leitura', open: 'Ir para a história do episódio',
@@ -50,6 +51,7 @@ const COPY: Record<HcLanguage, Copy> = {
       critical_values_unreconciled: 'dados críticos por conciliar', material_conflicts_open: 'discrepâncias materiais em aberto',
     },
     field: { weight: 'Peso', age: 'Idade', bp: 'Pressão arterial', glucose: 'Glicemia', crcl: 'Depuração de creatinina', creatinine: 'Creatinina', onsetMinutes: 'Hora de início', allergy: 'Alergias', anticoagulation: 'Anticoagulação' },
+    notExported: 'Esta história não está no PDF nem no Word: o documento só leva os campos da nota. Para a incluir, reveja-a e prima «Usar como relatório» na história.',
   },
   en: {
     title: 'Episode history · read-only view', open: 'Go to the episode history',
@@ -66,6 +68,7 @@ const COPY: Record<HcLanguage, Copy> = {
       critical_values_unreconciled: 'critical data not reconciled', material_conflicts_open: 'material discrepancies open',
     },
     field: { weight: 'Weight', age: 'Age', bp: 'Blood pressure', glucose: 'Glucose', crcl: 'Creatinine clearance', creatinine: 'Creatinine', onsetMinutes: 'Onset time', allergy: 'Allergies', anticoagulation: 'Anticoagulation' },
+    notExported: 'This history is not in the PDF or Word file: the document only carries the note fields. To include it, review it and press «Use as report» in the history.',
   },
 };
 const languageOf = (code: string | undefined): HcLanguage => (code?.startsWith('pt') ? 'pt' : code?.startsWith('en') ? 'en' : 'es');
@@ -84,9 +87,9 @@ export function useEpisodeHistory(): { history: ClinicalHistory; language: HcLan
   return { history, language: language ?? uiLanguage, uiLanguage, review: !review ? 'pending' : current ? 'reviewed' : 'invalidated', episode: episodeRef(encounter) };
 }
 
-type Props = { sections: readonly HcSectionId[]; onOpenHistory?: () => void; testId?: string };
+type Props = { sections: readonly HcSectionId[]; onOpenHistory?: () => void; testId?: string; notInExport?: boolean };
 
-export default function EpisodeHistoryProjection({ sections, onOpenHistory, testId = 'hc-projection' }: Props) {
+export default function EpisodeHistoryProjection({ sections, onOpenHistory, testId = 'hc-projection', notInExport = false }: Props) {
   const episode = useEpisodeHistory();
   if (!episode) return null;
   const { history, language, uiLanguage, review } = episode;
@@ -97,6 +100,7 @@ export default function EpisodeHistoryProjection({ sections, onOpenHistory, test
     <p className="text-xs text-muted">{copy.intro}</p>
     <p role="status" className={review === 'reviewed' ? 'text-ok' : 'font-semibold text-danger'} data-testid={`${testId}-review`}>{copy.review[review]}</p>
     {open > 0 && <p role="alert" className="font-semibold text-danger" data-testid={`${testId}-recon`}>{copy.recon(open)}</p>}
+    {notInExport && <p role="alert" className="font-semibold text-danger" data-testid={`${testId}-not-exported`}>{copy.notExported}</p>}
     <pre className="whitespace-pre-wrap break-words font-sans text-sm" data-testid={`${testId}-text`}>{renderHistory(history, { language, sections })}</pre>
     {onOpenHistory && <button type="button" className="btn-ghost min-h-11" onClick={onOpenHistory}>{copy.open}</button>}
   </aside>;

@@ -80,6 +80,14 @@ describe('UX-PR220-01 · single episode entry', () => {
     fireEvent.click(screen.getByTestId('note-tab-export'));
     expect(textOf('hc-projection-export-text')).toMatch(/^1\. DATOS IDENTIFICATIVOS/);
     expect(textOf('hc-projection-export-text')).toMatch(/10\. PLAN/i);
+    // Dictamen PR222 caso 06: the export tab says plainly that the history is not in the PDF/Word until it is used as report.
+    expect(screen.getByTestId('hc-projection-export-not-exported')).toHaveTextContent('no está en el PDF ni en el Word');
+    fireEvent.click(screen.getByTestId('note-tab-text'));
+    fireEvent.click(screen.getByTestId('hc-recon-confirm-weight'));
+    fireEvent.click(screen.getByTestId('hc-reviewed'));
+    fireEvent.click(screen.getByTestId('hc-use-report'));
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    expect(screen.queryByTestId('hc-projection-export-not-exported')).toBeNull();
   });
 
   it('a confirmation or a new batch in the single entry is reflected everywhere; a later change invalidates the review', async () => {

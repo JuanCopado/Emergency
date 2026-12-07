@@ -61,6 +61,8 @@ export type LabValue = {
   reference: string | null; outOfRange: 'high' | 'low' | null; sample: string | null; replaced: boolean; provenance: Provenance;
   /** Written as an explicit correction («Corrección: …»); earlier values of the same parameter are kept, marked as replaced. */
   correction?: boolean; replacedByCorrection?: boolean;
+  /** Set by the clinician's reconciliation of the same parameter: the confirmed value, or one that is no longer current. */
+  confirmed?: boolean; notCurrent?: boolean;
   /** Offset of the value inside its fragment (written order of serial values in one sentence). */
   position: number;
 };
@@ -192,6 +194,8 @@ function demographicsOf(items: Item[], state: IntegrationState, batches: Map<str
 const NUM = String.raw`(-?\d+(?:[.,]\d+)?)`;
 const REF_RE = new RegExp(String.raw`^\s*\(\s*(?:vr|v\.r\.|ref\.?|referencia|n|normal|rango|intervalo|ir)?\s*[:=]?\s*${NUM}\s*[-–]\s*${NUM}\s*\)`, 'iu');
 const toNumber = (value: string) => Number(value.replace(',', '.'));
+/** Laboratory parameters that the fact reconciliation also tracks. */
+const LAB_RECON: Partial<Record<string, ReconField>> = { clcr: 'crcl', creat: 'creatinine', glu: 'glucose' };
 const analyteOf = (key: string) => ANALYTES.find(analyte => analyte.key === key);
 const displayUnit = (key: string, unit: string | null) => (unit ? analyteOf(key)?.display[unit] ?? unit : null);
 
@@ -456,6 +460,16 @@ export function buildClinicalHistory(state: IntegrationState, receipts: ReconRec
   })) as ClinicalHistory['sections'];
   const vitals = visible.filter(item => item.section === 'vitals' || (item.section === 'unassigned' && vitalCorrections.has(item.key))).map(item => byKey.get(item.key)!);
   const labs = labsOf(note, state, batches);
+  // A laboratory value confirmed in the reconciliation is the only current one in its row; the others stay visible as not current.
+  for (const row of labs) {
+    const field = LAB_RECON[row.key] ? reconciliation[LAB_RECON[row.key]!] : undefined;
+    if (field?.status !== 'reconciled' || !field.value) continue;
+    const [number, unit] = field.value.split(' ');
+    const matches = (value: LabValue) => toNumber(value.value) === toNumber(number ?? '') && (!unit || fold(value.unit ?? '').replace(/\s/g, '').replace('µ', 'u') === unit);
+    if (!row.values.some(matches)) continue;
+    for (const value of row.values) if (matches(value)) value.confirmed = true; else { value.notCurrent = true; value.replaced = true; }
+    row.trend = null; row.unordered = false;
+  }
   const studies = studiesOf(note, state, batches);
   const demographics = demographicsOf(visible, state, batches);
   // A clause that only states age and sex ("Mujer de 53 años") is fully shown under identification, not as unclassified text.
@@ -481,7 +495,7 @@ export function buildClinicalHistory(state: IntegrationState, receipts: ReconRec
     demographics, sections, labs, studies, vitals, sectionStatus: status, sectionHashes, hpiFromChief, chiefFromHpi,
     // A laboratory discrepancy settled by an explicit later correction is shown in the value row, not as an open conflict.
     conflicts: [...hcConflicts(note, demographics, entries).filter(conflict => !((conflict.code === 'lab_value_conflict' || conflict.code === 'lab_value_undated_conflict')
-      && labs.some(row => row.name === conflict.params.name && row.values.some(value => value.correction)))
+      && labs.some(row => row.name === conflict.params.name && row.values.some(value => value.correction || value.confirmed)))
       // The weight discrepancy is carried by the reconciliation below (with its review), not twice.
       && !(conflict.code === 'vital_value_conflict' && conflict.params.parameter === 'weight' && reconciliation.weight.status !== 'conflicted')),
     // Two weights without a correction are already the material vital conflict above (with its question): not listed twice.
