@@ -53,6 +53,7 @@ import {
   type ExportDocument,
   interpretClinicalUpload,
   preflightClinicalNote,
+  attestHistoryReview,
   prepareClinicalUpload,
   getTherapyCatalog,
   generateTherapeuticFlow,
@@ -380,7 +381,22 @@ function ClinicalNoteEditor(){
  const numericStop=Boolean(age.trim()) && (numberOrNull(age)===null || (numberOrNull(age) ?? 0)<0);
  const assessmentLanguageChanged=Boolean(assessment&&assessmentLanguage!==noteLanguage);
  const hcReconOpen=episodeHistory?Object.values(episodeHistory.history.reconciliation).filter(field=>field.needsReview).length:0;
- const baseExportBlocked=hcReconOpen>0||Boolean(hcReportStale)||Boolean(hcAddendumPending)||hcAddendumConflicts.length>0||numericStop||privacyStop||!privacyAck||!clinicianReviewed||pending>0||busy||assessmentLanguageChanged;
+ // HC-EXPORT-SERVER (Work retest C1): once the report is the reviewed history with no open reconciliation and no pending or
+ // conflicting addendum, the server attests that exact text, the history version/hash and the text appended after it. Any
+ // later edit changes the request and needs a new attestation, which is only requested in this same reviewed state.
+ const hcAttestKey=hcReportCurrent&&hcReport&&!hcAddendumPending&&hcAddendumConflicts.length===0&&hcReconOpen===0
+   ?JSON.stringify({reviewed_text:hcReport.text,version:hcReport.version,hash:hcReport.hash,report:discharge.report}):null;
+ const [hcAttestation,setHcAttestation]=useState<{key:string;token:string}|null>(null);
+ useEffect(()=>{
+   if(!hcAttestKey) return;
+   let current=true;
+   attestHistoryReview(JSON.parse(hcAttestKey)).then(result=>{
+     if(current&&active.current&&typeof result?.attestation==='string') setHcAttestation({key:hcAttestKey,token:result.attestation});
+   }).catch(()=>{});
+   return()=>{current=false;};
+ },[hcAttestKey]);
+ const hcAttestationToken=hcAttestation&&hcAttestation.key===hcAttestKey?hcAttestation.token:null;
+ const baseExportBlocked=hcReconOpen>0||Boolean(hcReportStale)||Boolean(hcAddendumPending)||hcAddendumConflicts.length>0||numericStop||privacyStop||!privacyAck||!clinicianReviewed||pending>0||busy||assessmentLanguageChanged||Boolean(hcAttestKey&&!hcAttestationToken);
  const weightNumber=numberOrNull(therapyWeight);
  const therapyWeightInvalid=Boolean(therapyWeight.trim())&&(weightNumber===null||weightNumber<=0);
  const therapyContext:TherapyContext={weight_kg:weightNumber,allergies_reviewed:therapyAllergiesReviewed};
@@ -563,7 +579,8 @@ function ClinicalNoteEditor(){
      ...(therapeuticReview?{therapeutic_review:therapeuticReview}:{}),
      // HC-EXPORT-SERVER: the same clinical-history gate the interface applies, for the server to check again before export.
      ...(episodeHistory||hcReport?{history_review:{schema:'hc-review/1',reconciliation_open:hcReconOpen,linked:hcReportLinked,reviewed:Boolean(hcReportCurrent),
-       reviewed_text:hcReportLinked&&hcReport?hcReport.text:null,addendum_pending:Boolean(hcAddendumPending),addendum_conflicts:hcAddendumConflicts.length}}:{}),
+       reviewed_text:hcReportLinked&&hcReport?hcReport.text:null,addendum_pending:Boolean(hcAddendumPending),addendum_conflicts:hcAddendumConflicts.length,
+       version:hcReportLinked&&hcReport?hcReport.version:null,hash:hcReportLinked&&hcReport?hcReport.hash:null,attestation:hcAttestationToken}}:{}),
      clinician_validation:{
        reviewed:clinicianReviewed,reviewer_role:clinicianReviewed?'treating_clinician':null,
        reviewed_at:clinicianReviewed?new Date().toISOString():null,
