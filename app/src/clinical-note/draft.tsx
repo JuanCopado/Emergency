@@ -69,6 +69,8 @@ export type Draft = {
   integratedCollectionSnapshot: IntegrationCollectionSnapshot;
   integratedTransferUndo: { fields: WorkspaceUndo['fields']; before: IntegrationCollectionSnapshot; applied: IntegrationCollectionSnapshot } | null;
   hcLibre: HcLibreSlot;
+  // Work 07/12: the history version a discharge report was taken from (null for a report written by hand).
+  hcReport: { version: string; hash: string; text: string } | null;
   ocrOriginals: Record<string, OcrOriginal>;
 };
 let sequence = 0;
@@ -88,7 +90,7 @@ function emptyDraft(): Draft {
     therapyConfirmations:{individualized:false,medication_safety_reviewed:false},therapyEditing:false,therapyIncludePrevious:false,
     reassessments:[],
     workspaceText:'',workspaceSource:null,workspaceSections:null,workspaceFinal:'',workspaceFinalOrigin:null,workspaceFinalEdited:false,workspaceUndo:null,workspacePlanTransfer:null,workspaceCollectionsUndo:null,
-    integration:emptyIntegration(),hcLibre:emptyHcLibreSlot(),integratedCollectionSnapshot:{},integratedTransferUndo:null,ocrOriginals:{},
+    integration:emptyIntegration(),hcLibre:emptyHcLibreSlot(),hcReport:null,integratedCollectionSnapshot:{},integratedTransferUndo:null,ocrOriginals:{},
   };
 }
 function hasContent(draft: Draft) {

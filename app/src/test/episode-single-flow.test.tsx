@@ -172,3 +172,84 @@ describe('FLX-03 · treatment given after an inline laboratory label', () => {
     expect(history.labs.length).toBeGreaterThanOrEqual(2);
   });
 });
+
+describe('Work 07/12 · the report taken from the history follows its reviewed version', () => {
+  const CASE_06 = 'Mujer de 64 años. Alergia a penicilina. Peso 78 kg. Analítica: creatinina 1,6 mg/dL, ClCr 28 mL/min.';
+  const reviewAndUse = () => {
+    fireEvent.click(screen.getByTestId('hc-reviewed'));
+    fireEvent.click(screen.getByTestId('hc-use-report'));
+  };
+  const confirmCrcl = (value: string) => fireEvent.click(screen.getAllByTestId('hc-recon-confirm-crcl').find(button => button.textContent?.includes(value))!);
+  const report = () => (screen.getByLabelText('Informe de alta') as HTMLTextAreaElement);
+  const open = async () => { await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote /> }], 'es'); };
+
+  it('a later source makes the inserted report stale: export is blocked until the reviewed history replaces it', async () => {
+    await open();
+    addBatch(CASE_06);
+    reviewAndUse();
+    fireEvent.click(screen.getByTestId('note-tab-discharge'));
+    expect(report().value).toMatch(/ClCr[^\n]*28 mL\/min/);
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    expect(screen.queryByTestId('hc-report-stale')).toBeNull();
+    expect(screen.queryByTestId('hc-projection-export-not-exported')).toBeNull();
+
+    fireEvent.click(screen.getByTestId('note-tab-text'));
+    addBatch('ClCr 45 mL/min.');
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    // The projection already shows the new data; the report still carries 28 as the only value: never silenced.
+    expect(screen.getByTestId('hc-report-stale')).toHaveTextContent('versión anterior de la historia');
+    expect(screen.getByTestId('hc-projection-export-not-exported')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('note-tab-text'));
+    confirmCrcl('45');
+    reviewAndUse();
+    expect(screen.getByText('Informe actualizado con la historia revisada vigente.')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('note-tab-discharge'));
+    expect(report().value).toMatch(/45 mL\/min[^\n]*valor vigente confirmado/);
+    expect(report().value).toMatch(/28 mL\/min[^\n]*no vigente/);
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    expect(screen.queryByTestId('hc-report-stale')).toBeNull();
+    expect(screen.queryByTestId('hc-projection-export-not-exported')).toBeNull();
+  });
+
+  it('a report edited by the clinician is never overwritten: the stale state needs an explicit confirmation against the reviewed history', async () => {
+    await open();
+    addBatch(CASE_06);
+    reviewAndUse();
+    fireEvent.click(screen.getByTestId('note-tab-discharge'));
+    fireEvent.change(report(), { target: { value: `${report().value}\nComentario del médico.` } });
+    fireEvent.click(screen.getByTestId('note-tab-text'));
+    addBatch('ClCr 45 mL/min.');
+    confirmCrcl('45');
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    // The history changed but is not reviewed yet: no confirmation is possible.
+    expect(screen.getByTestId('hc-report-stale-confirm')).toBeDisabled();
+    fireEvent.click(screen.getByTestId('note-tab-text'));
+    reviewAndUse();
+    expect(screen.getByText('El informe profesional ya tiene texto; no se ha sobrescrito.')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('note-tab-discharge'));
+    expect(report().value).toMatch(/Comentario del médico\./);
+    expect(report().value).toMatch(/28 mL\/min/);
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    expect(screen.getByTestId('hc-report-stale')).toHaveTextContent('editado');
+    fireEvent.click(screen.getByTestId('hc-report-stale-confirm'));
+    expect(screen.queryByTestId('hc-report-stale')).toBeNull();
+    fireEvent.click(screen.getByTestId('note-tab-discharge'));
+    expect(report().value).toMatch(/Comentario del médico\./);
+  });
+
+  it('an unrelated report written by hand does not hide that the history is outside the PDF/Word', async () => {
+    await open();
+    fireEvent.click(screen.getByTestId('note-tab-discharge'));
+    fireEvent.change(report(), { target: { value: 'Informe manual sin relación con la historia.' } });
+    fireEvent.click(screen.getByTestId('note-tab-text'));
+    addBatch(CASE_06);
+    reviewAndUse();
+    expect(screen.getByText('El informe profesional ya tiene texto; no se ha sobrescrito.')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    expect(screen.getByTestId('hc-projection-export-not-exported')).toBeInTheDocument();
+    expect(screen.queryByTestId('hc-report-stale')).toBeNull();
+    fireEvent.click(screen.getByTestId('note-tab-discharge'));
+    expect(report().value).toBe('Informe manual sin relación con la historia.');
+  });
+});

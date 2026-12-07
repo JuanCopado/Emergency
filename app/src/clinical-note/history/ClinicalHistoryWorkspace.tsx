@@ -10,7 +10,7 @@ import { episodeRef, reviewHash, toPlanInput } from './contract';
 
 type Props = {
   /** Sends the reviewed history to the professional report (existing DOCX/PDF export circuit). */
-  onUseAsReport?: (text: string) => 'added' | 'exists';
+  onUseAsReport?: (text: string, source?: { version: string; hash: string }) => 'added' | 'updated' | 'exists';
   hasIdentifier?: (text: string) => boolean;
 };
 
@@ -18,7 +18,7 @@ type Copy = {
   title: string; intro: string; placeholder: string; add: string; batches: string; original: string; withdraw: string; restore: string; withdrawn: string;
   outputLanguage: string; structured: string; source: string; correct: string; save: string; cancel: string; finalDoc: string; regenerate: string;
   staleFinal: (sections: string) => string; reviewed: string; reviewInvalid: (sections: string) => string; exportTxt: string; exportJson: string;
-  useAsReport: string; added: string; exists: string; identifier: string; local: string; empty: string; inferred: string; chars: string;
+  useAsReport: string; added: string; updated: string; exists: string; identifier: string; local: string; empty: string; inferred: string; chars: string;
   recon: string; reconIntro: string; reconResolved: string; reconResolvedIntro: string; reconJump: (n: number) => string;
   allergyActive: string; allergyDenied: string; confirm: (value: string) => string; use: (value: string) => string; superseded: string; confirmed: string; pending: string; conflicted: string;
   field: Record<string, string>;
@@ -31,7 +31,7 @@ const COPY: Record<HcLanguage, Copy> = {
     outputLanguage: 'Idioma del documento', structured: 'Historia estructurada', source: 'Fuente', correct: 'Corregir', save: 'Guardar', cancel: 'Cancelar',
     finalDoc: 'Documento final (editable)', regenerate: 'Regenerar desde la estructura', staleFinal: s => `La estructura cambió (${s}). Su texto final no se ha sobrescrito: regenere o revise.`,
     reviewed: 'He revisado esta versión de la historia', reviewInvalid: s => `Revisión invalidada: cambiaron ${s}.`, exportTxt: 'Descargar TXT', exportJson: 'Descargar JSON (contrato)',
-    useAsReport: 'Usar como informe (exportación DOCX/PDF existente)', added: 'Añadido al informe profesional.', exists: 'El informe profesional ya tiene texto; no se ha sobrescrito.',
+    useAsReport: 'Usar como informe (exportación DOCX/PDF existente)', added: 'Añadido al informe profesional.', updated: 'Informe actualizado con la historia revisada vigente.', exists: 'El informe profesional ya tiene texto; no se ha sobrescrito.',
     identifier: 'El texto contiene una etiqueta de identificador directo: esas líneas no se incorporan a la historia.', local: 'Procesamiento local en este dispositivo · sin modelos externos · sin almacenamiento.',
     empty: 'Aún no hay información.', inferred: 'inferida', chars: 'caracteres',
     recon: 'Datos críticos por conciliar', reconIntro: 'Ningún cálculo dependiente usa estos datos hasta su confirmación. Se conservan todas las versiones; un cambio posterior invalida la confirmación.',
@@ -47,7 +47,7 @@ const COPY: Record<HcLanguage, Copy> = {
     outputLanguage: 'Idioma do documento', structured: 'História estruturada', source: 'Fonte', correct: 'Corrigir', save: 'Guardar', cancel: 'Cancelar',
     finalDoc: 'Documento final (editável)', regenerate: 'Regenerar a partir da estrutura', staleFinal: s => `A estrutura mudou (${s}). O texto final não foi substituído: regenere ou reveja.`,
     reviewed: 'Revi esta versão da história', reviewInvalid: s => `Revisão invalidada: mudaram ${s}.`, exportTxt: 'Descarregar TXT', exportJson: 'Descarregar JSON (contrato)',
-    useAsReport: 'Usar como relatório (exportação DOCX/PDF existente)', added: 'Adicionado ao relatório profissional.', exists: 'O relatório profissional já tem texto; não foi substituído.',
+    useAsReport: 'Usar como relatório (exportação DOCX/PDF existente)', added: 'Adicionado ao relatório profissional.', updated: 'Relatório atualizado com a história revista vigente.', exists: 'O relatório profissional já tem texto; não foi substituído.',
     identifier: 'O texto contém uma etiqueta de identificador direto: essas linhas não entram na história.', local: 'Processamento local neste dispositivo · sem modelos externos · sem armazenamento.',
     empty: 'Ainda não há informação.', inferred: 'inferida', chars: 'caracteres',
     recon: 'Dados críticos por conciliar', reconIntro: 'Nenhum cálculo dependente usa estes dados até à sua confirmação. Conservam-se todas as versões; uma alteração posterior invalida a confirmação.',
@@ -63,7 +63,7 @@ const COPY: Record<HcLanguage, Copy> = {
     outputLanguage: 'Document language', structured: 'Structured history', source: 'Source', correct: 'Correct', save: 'Save', cancel: 'Cancel',
     finalDoc: 'Final document (editable)', regenerate: 'Regenerate from structure', staleFinal: s => `The structure changed (${s}). Your final text was not overwritten: regenerate or review.`,
     reviewed: 'I have reviewed this version of the history', reviewInvalid: s => `Review invalidated: ${s} changed.`, exportTxt: 'Download TXT', exportJson: 'Download JSON (contract)',
-    useAsReport: 'Use as report (existing DOCX/PDF export)', added: 'Added to the professional report.', exists: 'The professional report already has text; it was not overwritten.',
+    useAsReport: 'Use as report (existing DOCX/PDF export)', added: 'Added to the professional report.', updated: 'Report updated with the current reviewed history.', exists: 'The professional report already has text; it was not overwritten.',
     identifier: 'The text contains a direct identifier label: those lines are not included in the history.', local: 'Local processing on this device · no external models · no storage.',
     empty: 'No information yet.', inferred: 'inferred', chars: 'characters',
     recon: 'Critical data to reconcile', reconIntro: 'No dependent calculation uses these data until confirmed. All versions are kept; a later change invalidates the confirmation.',
@@ -282,7 +282,7 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
           <div className="mt-2 flex flex-wrap gap-2">
             <button className="btn-ghost" data-testid="hc-export-txt" disabled={!reviewedCurrent} onClick={() => download(`historia-clinica-${history.version}.txt`, docText, 'text/plain;charset=utf-8')}>{copy.exportTxt}</button>
             <button className="btn-ghost" data-testid="hc-export-json" disabled={!reviewedCurrent} onClick={() => download(`historia-clinica-${history.version}.json`, JSON.stringify(toPlanInput(history, reviewedCurrent && review ? { episode, version: review.version, hash: review.hash } : null, episode), null, 2), 'application/json')}>{copy.exportJson}</button>
-            {onUseAsReport && <button className="btn-primary" data-testid="hc-use-report" disabled={!reviewedCurrent} onClick={() => setMessage(onUseAsReport(docText) === 'added' ? copy.added : copy.exists)}>{copy.useAsReport}</button>}
+            {onUseAsReport && <button className="btn-primary" data-testid="hc-use-report" disabled={!reviewedCurrent} onClick={() => setMessage(copy[onUseAsReport(docText, { version: history.version, hash: currentHash })])}>{copy.useAsReport}</button>}
           </div>
           {message && <p className="mt-1 text-sm" role="status">{message}</p>}
         </div>
