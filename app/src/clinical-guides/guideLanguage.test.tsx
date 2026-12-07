@@ -71,6 +71,19 @@ describe('issue #209 · treatment coverage in the active language', () => {
     expect(protectedTokens('10 mmol/h')).not.toBe(protectedTokens('10 mmol/kg/h'));
   });
 
+  // Work retest of da8d877c (owner, 07/12): sign and operator-value-unit tuple; synthetic mutations, not observed defects.
+  it('protected tokens keep the sign and bind operator, value and unit as one tuple', () => {
+    expect(protectedTokens('−2 mmol/L')).not.toBe(protectedTokens('2 mmol/L'));
+    expect(protectedTokens('-2 mmol/L')).toBe(protectedTokens('−2 mmol/L'));
+    expect(protectedTokens('>5 mg; <5 g')).not.toBe(protectedTokens('<5 mg; >5 g'));
+    expect(protectedTokens('<-2 mmol/L')).not.toBe(protectedTokens('<2 mmol/L'));
+    expect(protectedTokens('10 - 12 mmol/L')).toBe(protectedTokens('10–12 mmol/L'));
+    expect(protectedTokens('COVID-19, 6,0-6,4 mmol/L')).toBe(protectedTokens('COVID-19, 6.0–6.4 mmol/L'));
+    // Declared limits that stay with semantic review: translated unit words and negations.
+    expect(protectedTokens('5 mg/kg/day')).toBe(protectedTokens('5 mg/kg/dose'));
+    expect(protectedTokens('do not give 5 mg')).toBe(protectedTokens('give 5 mg'));
+  });
+
   it('a draft is never reported complete without a recorded clinical reviewer', () => {
     const entry = translationCatalog['pediatric-shock']!.locales.pt!;
     const saved = { review: entry.review, reviewedBy: entry.reviewedBy };

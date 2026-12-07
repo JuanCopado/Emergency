@@ -41,17 +41,19 @@ const UNIT = String.raw`(?:mmol|mEq|mmHg|mcg|µg|ng|mg|kg|dL|mL|g|L|IU|min|h|%)(
 const norm = (n: string) => n.replace(',', '.');
 /**
  * Tokens that must survive translation unchanged: numbers (decimal comma or point), route identifiers in backticks,
- * value-unit pairs, comparison operators bound to a value and numeric ranges. Equal tokens do not prove clinical
- * equivalence (negations, populations and contraindications need semantic review).
+ * value-unit pairs, signed values, operator-value-unit tuples and numeric ranges. Equal tokens do not prove clinical
+ * equivalence (negations, populations, contraindications and translated unit words such as day/dose need semantic review).
  */
 export function protectedTokens(text: string): string {
-  const plain = text.replace(/\*\*/g, '').replace(/<=/g, '≤').replace(/>=/g, '≥').replace(/(\d)\s*(?:--|–|—)\s*(\d)/g, '$1-$2');
+  const plain = text.replace(/\*\*/g, '').replace(/<=/g, '≤').replace(/>=/g, '≥').replace(/[−‒]/g, '-').replace(/(\d)\s*(?:--|-|–|—)\s*(\d)/g, '$1-$2');
   const numbers = (text.match(/\d+(?:[.,]\d+)?/g) ?? []).map(norm).sort();
   const routes = (text.match(/`([a-z0-9-]+)`/g) ?? []).sort();
   const pairs = [...plain.matchAll(new RegExp(String.raw`(?<![\w.^])${NUM}(?:-${NUM})?\s?${UNIT}(?![A-Za-zÀ-ÿ0-9])`, 'g'))].map((m) => norm(m[0].replace(/\s+/g, '').replace(',', '.'))).sort();
-  const operators = [...plain.matchAll(new RegExp(String.raw`([≤≥<>])\s?(${NUM})`, 'g'))].map((m) => m[1]! + norm(m[2]!)).sort();
+  const signed = [...plain.matchAll(new RegExp(String.raw`(?<![\w.,)\]-])-(${NUM})`, 'g'))].map((m) => '-' + norm(m[1]!)).sort();
+  // Operator, value and unit are one tuple: '>5 mg; <5 g' must differ from '<5 mg; >5 g'.
+  const operators = [...plain.matchAll(new RegExp(String.raw`([≤≥<>])\s?(-?${NUM})(?:\s?(${UNIT})(?![A-Za-zÀ-ÿ0-9]))?`, 'g'))].map((m) => m[1]! + norm(m[2]!) + (m[3] ?? '')).sort();
   const ranges = [...plain.matchAll(new RegExp(String.raw`(?<![\d.,^])${NUM}-${NUM}`, 'g'))].map((m) => m[0].replace(/,/g, '.')).sort();
-  return [...numbers, '|', ...routes, '|', ...pairs, '|', ...operators, '|', ...ranges].join(' ');
+  return [...numbers, '|', ...routes, '|', ...pairs, '|', ...signed, '|', ...operators, '|', ...ranges].join(' ');
 }
 
 /** `canonicalLanguage` overrides the source language for the few guides whose canonical section is written in Spanish. */
