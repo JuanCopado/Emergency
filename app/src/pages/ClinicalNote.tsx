@@ -327,7 +327,9 @@ function ClinicalNoteEditor(){
  // Work 07/12: a report taken from the history is current only for the reviewed version it came from.
  const hcReportLinked=Boolean(episodeHistory&&hcReport&&discharge.report.trim());
  const hcReportCurrent=hcReportLinked&&episodeHistory?.review==='reviewed'&&hcReport?.version===episodeHistory.history.version&&hcReport?.hash===historyHash;
- const hcReportStale:'inserted'|'edited'|null=hcReportLinked&&!hcReportCurrent?(discharge.report===hcReport?.text?'inserted':'edited'):null;
+ // Work 07/12 (2e6fbe9c): no global confirmation; text appended after the history is kept by «Usar como informe», an edit
+ // inside the history text keeps export blocked until the clinician redoes the report.
+ const hcReportStale:'inserted'|'appended'|'edited'|null=hcReportLinked&&!hcReportCurrent?(discharge.report===hcReport?.text?'inserted':discharge.report.startsWith(hcReport?.text??'\u0000')?'appended':'edited'):null;
  const [draftKind,setDraftKind]=useNoteDraftField('draftKind'); const [draftName,setDraftName]=useNoteDraftField('draftName');
  const [draftOfficial,setDraftOfficial]=useNoteDraftField('draftOfficial'); const [draftAi,setDraftAi]=useNoteDraftField('draftAi');
  const [uploadName,setUploadName]=useNoteDraftField('uploadName'); const [apiBusy,setApiBusy]=useState(false);
@@ -455,15 +457,16 @@ function ClinicalNoteEditor(){
  // Discharge documents are written after the plan: they need a new note review but do not change the clinical case.
  function touchDischarge(){setClinicianReviewed(false);}
  // The integrated report only fills an EMPTY professional report: an existing one is never overwritten. Work 07/12: a report
- // taken from the history and left unedited is replaced by a newer reviewed version; an edited or hand-written one never is.
- function useIntegratedReport(text:string,source?:{version:string;hash:string}):'added'|'updated'|'exists'{
-   const inserted=Boolean(source&&hcReport&&discharge.report===hcReport.text);
-   if(discharge.report.trim()&&!inserted) return 'exists';
-   if(inserted&&hcReport?.version===source?.version&&hcReport?.hash===source?.hash&&discharge.report===text) return 'exists';
-   setDischarge(current=>({...current,report:text}));
+ // taken from the history is replaced by a newer reviewed version; text the clinician APPENDED after it is kept verbatim at the
+ // end. A report edited inside the history text, or written by hand, is never overwritten.
+ function useIntegratedReport(text:string,source?:{version:string;hash:string}):'added'|'updated'|'updatedKept'|'exists'{
+   const appended=source&&hcReport&&discharge.report.trim()&&discharge.report.startsWith(hcReport.text)?discharge.report.slice(hcReport.text.length):null;
+   if(discharge.report.trim()&&appended===null) return 'exists';
+   if(appended!==null&&hcReport?.version===source?.version&&hcReport?.hash===source?.hash&&hcReport?.text===text) return 'exists';
+   setDischarge(current=>({...current,report:text+(appended??'')}));
    setHcReport(source?{...source,text}:null);
    touchDischarge();
-   return inserted?'updated':'added';
+   return appended===null?'added':appended?'updatedKept':'updated';
  }
  function touch(){
    noteRevision.current+=1;
@@ -1138,7 +1141,7 @@ function ClinicalNoteEditor(){
     <button className="btn-primary ms-2 mt-4" onClick={()=>setTab('export')}>{ui('Revisar y exportar')}</button>
    </section>}
    {tab==='export'&&<section className={card}><h2 className="text-lg font-bold">{ui("Revisão e exportação")}</h2>
-    <div className="mt-3"><EpisodeHistoryProjection sections={HC_SECTIONS} testId="hc-projection-export" notInExport={!hcReportCurrent} staleReport={hcReportStale} onConfirmReport={()=>{if(episodeHistory&&historyHash){setHcReport({version:episodeHistory.history.version,hash:historyHash,text:discharge.report});touchDischarge();}}} onOpenHistory={()=>setTab('text')}/></div>
+    <div className="mt-3"><EpisodeHistoryProjection sections={HC_SECTIONS} testId="hc-projection-export" notInExport={!hcReportCurrent} staleReport={hcReportStale}onOpenHistory={()=>setTab('text')}/></div>
     <FinalTextExportNotice current={{chief,hpi,pmh,meds,allergies,exam,problems,plan}} finalCurrent={finalCurrent} structuredPlanActive={Boolean(therapeuticPlan)} structuredPlanTransferState={structuredPlanTransferState} onReviewStructuredPlan={reviewStructuredPlan} onReview={reviewFinalText}/>
     <div className="mt-4 grid gap-2 text-sm">
     <label className="flex items-center gap-2"><input type="checkbox" checked={privacyAck} onChange={e=>changePrivacy(e.target.checked)}/>{ui("Identificadores diretos removidos; texto livre, metadados e privacidade revistos.")}</label>

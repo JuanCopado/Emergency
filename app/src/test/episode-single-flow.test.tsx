@@ -212,7 +212,7 @@ describe('Work 07/12 · the report taken from the history follows its reviewed v
     expect(screen.queryByTestId('hc-projection-export-not-exported')).toBeNull();
   });
 
-  it('a report edited by the clinician is never overwritten: the stale state needs an explicit confirmation against the reviewed history', async () => {
+  it('a comment appended to the inserted report is kept verbatim; no global confirmation certifies the old history as current', async () => {
     await open();
     addBatch(CASE_06);
     reviewAndUse();
@@ -222,20 +222,44 @@ describe('Work 07/12 · the report taken from the history follows its reviewed v
     addBatch('ClCr 45 mL/min.');
     confirmCrcl('45');
     fireEvent.click(screen.getByTestId('note-tab-export'));
-    // The history changed but is not reviewed yet: no confirmation is possible.
-    expect(screen.getByTestId('hc-report-stale-confirm')).toBeDisabled();
+    expect(screen.getByTestId('hc-report-stale')).toHaveTextContent('texto añadido');
+    // Work 07/12 (2e6fbe9c): a global «I compared it» button does not prove the content agrees; it no longer exists.
+    expect(screen.queryByTestId('hc-report-stale-confirm')).toBeNull();
     fireEvent.click(screen.getByTestId('note-tab-text'));
     reviewAndUse();
-    expect(screen.getByText('El informe profesional ya tiene texto; no se ha sobrescrito.')).toBeInTheDocument();
+    expect(screen.getByText('Historia del informe actualizada; su texto añadido se conserva íntegro al final.')).toBeInTheDocument();
     fireEvent.click(screen.getByTestId('note-tab-discharge'));
-    expect(report().value).toMatch(/Comentario del médico\./);
-    expect(report().value).toMatch(/28 mL\/min/);
+    expect(report().value).toMatch(/28 mL\/min[^\n]*no vigente/);
+    expect(report().value).toMatch(/45 mL\/min[^\n]*valor vigente confirmado/);
+    expect(report().value.endsWith('\nComentario del médico.')).toBe(true);
     fireEvent.click(screen.getByTestId('note-tab-export'));
-    expect(screen.getByTestId('hc-report-stale')).toHaveTextContent('editado');
-    fireEvent.click(screen.getByTestId('hc-report-stale-confirm'));
     expect(screen.queryByTestId('hc-report-stale')).toBeNull();
+    expect(screen.queryByTestId('hc-projection-export-not-exported')).toBeNull();
+  });
+
+  it('an edit inside the history text is never overwritten nor confirmed in bulk: export stays blocked until the report is redone', async () => {
+    await open();
+    addBatch(CASE_06);
+    reviewAndUse();
     fireEvent.click(screen.getByTestId('note-tab-discharge'));
-    expect(report().value).toMatch(/Comentario del médico\./);
+    fireEvent.change(report(), { target: { value: report().value.replace('28 mL/min', '28 mL/min (dato del médico)') } });
+    fireEvent.click(screen.getByTestId('note-tab-text'));
+    addBatch('ClCr 45 mL/min.');
+    confirmCrcl('45');
+    reviewAndUse();
+    expect(screen.getByText('El informe profesional ya tiene texto; no se ha sobrescrito.')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    expect(screen.getByTestId('hc-report-stale')).toHaveTextContent('dentro del texto de la historia');
+    expect(screen.queryByTestId('hc-report-stale-confirm')).toBeNull();
+    fireEvent.click(screen.getByTestId('note-tab-discharge'));
+    expect(report().value).toMatch(/28 mL\/min \(dato del médico\)/);
+    // Explicit resolution: the clinician empties the report and uses the reviewed history again.
+    fireEvent.change(report(), { target: { value: '' } });
+    fireEvent.click(screen.getByTestId('note-tab-text'));
+    fireEvent.click(screen.getByTestId('hc-use-report'));
+    expect(screen.getByText('Añadido al informe profesional.')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    expect(screen.queryByTestId('hc-report-stale')).toBeNull();
   });
 
   it('an unrelated report written by hand does not hide that the history is outside the PDF/Word', async () => {

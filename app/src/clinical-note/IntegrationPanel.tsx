@@ -23,7 +23,7 @@ type Props = {
   onApply: (next: Record<NoteField, string>, changed: NoteField[], collections?: FinalDocumentCollections) => void;
   structuredPlanActive?: boolean;
   /** Adds the report to the professional discharge report when it is empty. */
-  onUseAsReport: (text: string) => 'added' | 'updated' | 'exists';
+  onUseAsReport: (text: string) => 'added' | 'updated' | 'updatedKept' | 'exists';
   hasIdentifier: (text: string) => boolean;
 };
 
