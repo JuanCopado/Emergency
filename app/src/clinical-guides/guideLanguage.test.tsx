@@ -45,6 +45,32 @@ describe('issue #209 · treatment coverage in the active language', () => {
     } finally { entry.blocks[1]!.text = original; }
   });
 
+  // Work retest 07/12 (PR223): unit, value-unit, operator and range controls; negation stays a semantic-review limit.
+  it.each([
+    ['unit mmol/L → mg/dL', (t: string) => t.replace('6,5 mmol/L', '6,5 mg/dL'), 'blocked'],
+    ['range endpoint order 6,0–6,4 → 6,4–6,0', (t: string) => t.replace('6,0–6,4', '6,4–6,0'), 'blocked'],
+    ['unit g → mg', (t: string) => t.replace('glucosa 25 g en', 'glucosa 25 mg en'), 'blocked'],
+    ['negation removed (semantic limit)', (t: string) => t.replace('no generalizar', 'generalizar'), 'pending'],
+  ] as const)('ES potassium draft · %s', (_name, mutate, expected) => {
+    const base = guide('potassium-emergencies');
+    const entry = translationCatalog['potassium-emergencies']!.locales.es!;
+    const original = entry.blocks[2]!.text;
+    const mutated = mutate(original);
+    expect(mutated).not.toBe(original);
+    try {
+      entry.blocks[2]!.text = mutated;
+      expect(guideLanguageState(base, 'es')).toMatchObject(expected === 'blocked' ? { coverage: 'blocked', reason: 'protected_tokens_mismatch' } : { coverage: 'pending', reason: 'draft' });
+    } finally { entry.blocks[2]!.text = original; }
+  });
+
+  it('protected tokens bind values to units, operators and ranges, with ASCII and typographic forms equivalent', () => {
+    expect(protectedTokens('**2.5 mg if <=25 kg**, 10--12 mmol/L')).toBe(protectedTokens('**2,5 mg si ≤25 kg**, 10–12 mmol/L'));
+    expect(protectedTokens('5 mmol/kg/day')).toBe(protectedTokens('5 mmol/kg/día'));
+    expect(protectedTokens('For >20 kg, one unit')).not.toBe(protectedTokens('Por encima de 20 kg, una unidad'));
+    expect(protectedTokens('30 g')).not.toBe(protectedTokens('30 mg'));
+    expect(protectedTokens('10 mmol/h')).not.toBe(protectedTokens('10 mmol/kg/h'));
+  });
+
   it('a draft is never reported complete without a recorded clinical reviewer', () => {
     const entry = translationCatalog['pediatric-shock']!.locales.pt!;
     const saved = { review: entry.review, reviewedBy: entry.reviewedBy };
