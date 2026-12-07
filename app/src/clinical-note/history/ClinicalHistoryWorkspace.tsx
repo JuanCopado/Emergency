@@ -162,8 +162,8 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
           {entry.allergyPolarity === 'denied' && <span className="ml-1 rounded border border-border px-1 text-xs" data-testid="hc-allergy-denied">{copy.allergyDenied}</span>}
           {entry.allergyPolarity === 'allergic' && <span className="ml-1 rounded border border-danger px-1 text-xs font-semibold text-danger" data-testid="hc-allergy-active">{copy.allergyActive}</span>}
           {entry.inferred && <span className="ml-1 text-xs text-muted">({copy.inferred})</span>}
-          <button className="ml-2 text-xs underline" aria-expanded={openSource === entry.key} onClick={() => setOpenSource(openSource === entry.key ? null : entry.key)}>{copy.source}</button>
-          <button className="ml-2 text-xs underline" onClick={() => setEditing({ key: entry.key, text: entry.text })}>{copy.correct}</button>
+          <button className="ml-1 inline-flex min-h-[44px] min-w-[44px] items-center px-2 text-xs underline" aria-expanded={openSource === entry.key} onClick={() => setOpenSource(openSource === entry.key ? null : entry.key)}>{copy.source}</button>
+          <button className="ml-1 inline-flex min-h-[44px] min-w-[44px] items-center px-2 text-xs underline" onClick={() => setEditing({ key: entry.key, text: entry.text })}>{copy.correct}</button>
           {openSource === entry.key && (
             <span className="mt-1 block rounded border border-border bg-surface-2 p-2 text-xs" data-testid="hc-source">
               {entry.provenance.map(source => <span key={`${source.docId}:${source.start}`} className="block">{labels.source(source.batch)} [{source.start}–{source.end}]: «{source.quote}»</span>)}
@@ -204,14 +204,14 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
                   <details><summary className="min-h-[44px] cursor-pointer py-3">{labels.source(batch.batch)} · {batch.characters} {copy.chars} · #{batch.hash}</summary>
                     <pre className="mt-1 whitespace-pre-wrap rounded border border-border bg-surface-2 p-2 text-xs" data-testid="hc-original">{doc.text}</pre>
                   </details>
-                  <button className="text-xs underline" onClick={() => withdraw(doc)}>{copy.withdraw}</button>
+                  <button className="inline-flex min-h-[44px] min-w-[44px] items-center px-2 text-xs underline" onClick={() => withdraw(doc)}>{copy.withdraw}</button>
                 </li>
               );
             })}
           </ol>
           {withdrawn.length > 0 && (
             <div className="mt-2 text-sm"><span className="font-semibold">{copy.withdrawn}: </span>
-              {withdrawn.map(doc => <button key={doc.id} className="mr-2 text-xs underline" onClick={() => restore(doc)}>{copy.restore} ({doc.text.slice(0, 30)}…)</button>)}
+              {withdrawn.map(doc => <button key={doc.id} className="mr-2 inline-flex min-h-[44px] min-w-[44px] items-center px-2 text-xs underline" onClick={() => restore(doc)}>{copy.restore} ({doc.text.slice(0, 30)}…)</button>)}
             </div>
           )}
         </div>

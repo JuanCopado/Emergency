@@ -91,9 +91,9 @@ function DrugDetailView({ drug }: { drug: Drug }) {
         )}
       </header>
       {drug.id==="dobutamine"&&<DobutamineReview/>}
-      <IvReference key={drug.id} id={drug.id}/>
+      <IvReference key={`iv-${drug.id}`} id={drug.id}/>
 
-      <CountryReferences key={drug.id} drug={drug.name} />
+      <CountryReferences key={`country-${drug.id}`} drug={drug.name} />
       <Section id="sec-cautions" title={t('drug.cautions')}>
         {drug.contraindications.length > 0 && (
           <>
