@@ -16,7 +16,7 @@ import { ClinicalFlow } from './ClinicalFlow';
 import { Sedation } from './StudyMap';
 import { InlineSource } from './InlineSource';
 import { ActiveLanguageTreatment } from './ActiveLanguageTreatment';
-import { PotassiumCheck } from './PotassiumCheck';
+import { PotassiumCheck } from './PotassiumCheckPanel';
 import { guideLanguageState } from './guideLanguage';
 
 import {ShockEnergy} from './ShockEnergy';
