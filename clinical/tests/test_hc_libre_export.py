@@ -22,6 +22,9 @@ def reviewed_note(discharge):
                            source_metadata_checked=True, burned_in_identifiers_checked=True)
     note['clinician_validation'].update(reviewed=True, reviewer_role='treating_clinician')
     note['discharge'] = dict(discharge)
+    # HC-EXPORT-SERVER: a generated history is exported only with its linked, reviewed state.
+    note['history_review'] = {'schema': 'hc-review/1', 'reconciliation_open': 0, 'linked': True, 'reviewed': True,
+                              'reviewed_text': discharge['report'], 'addendum_pending': False, 'addendum_conflicts': 0}
     return note
 
 

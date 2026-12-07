@@ -561,6 +561,9 @@ function ClinicalNoteEditor(){
      assessment:baseAssessment,
      ...(therapeuticPlan?{therapeutic_plan:therapeuticPlan}:{}),
      ...(therapeuticReview?{therapeutic_review:therapeuticReview}:{}),
+     // HC-EXPORT-SERVER: the same clinical-history gate the interface applies, for the server to check again before export.
+     ...(episodeHistory||hcReport?{history_review:{schema:'hc-review/1',reconciliation_open:hcReconOpen,linked:hcReportLinked,reviewed:Boolean(hcReportCurrent),
+       reviewed_text:hcReportLinked&&hcReport?hcReport.text:null,addendum_pending:Boolean(hcAddendumPending),addendum_conflicts:hcAddendumConflicts.length}}:{}),
      clinician_validation:{
        reviewed:clinicianReviewed,reviewer_role:clinicianReviewed?'treating_clinician':null,
        reviewed_at:clinicianReviewed?new Date().toISOString():null,

@@ -1,0 +1,88 @@
+"""HC-EXPORT-SERVER (PR222): the server repeats the clinical-history review gate before any export, so a request that
+skips the interface cannot export an unreviewed or altered history. FICTITIOUS data only."""
+from copy import deepcopy
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from clinical_note_api import export_note_bytes
+from clinical_note_support import new_note, validate_for_export
+
+HISTORY = ('1. DATOS IDENTIFICATIVOS Y DEMOGRÁFICOS\nMujer de 79 años.\n2. MOTIVO DE CONSULTA\nFiebre.\n'
+           '7. PRUEBAS COMPLEMENTARIAS\nClCr: 45 mL/min (valor vigente confirmado).')
+
+
+def note(report=HISTORY, **review):
+    value = new_note(age_years=79)
+    value['privacy'].update(direct_identifiers_removed=True, free_text_screened=True,
+                            source_metadata_checked=True, burned_in_identifiers_checked=True)
+    value['clinician_validation'].update(reviewed=True, reviewer_role='treating_clinician')
+    value['discharge'] = {'report': report, 'instructions': '', 'treatment': '', 'follow_up': '', 'warning_signs': ''}
+    state = {'schema': 'hc-review/1', 'reconciliation_open': 0, 'linked': True, 'reviewed': True,
+             'reviewed_text': HISTORY, 'addendum_pending': False, 'addendum_conflicts': 0}
+    state.update(review)
+    value['history_review'] = state
+    return value
+
+
+def codes(value):
+    return {finding['code'] for finding in validate_for_export(value)['findings'] if finding['severity'] == 'STOP'}
+
+
+class HcExportServerGateTests(unittest.TestCase):
+    def test_reviewed_history_exports_in_every_format(self):
+        value = note()
+        self.assertFalse(validate_for_export(value)['blocked'])
+        for fmt, magic in (('pdf', b'%PDF'), ('docx', b'PK')):
+            self.assertTrue(export_note_bytes(value, fmt, 'professional').startswith(magic))
+        # Text the clinician adds after the reviewed history, without conflicts, stays exportable.
+        self.assertFalse(validate_for_export(note(HISTORY + '\nComentario del médico: estable.'))['blocked'])
+
+    def test_each_unreviewed_state_blocks_export_server_side(self):
+        cases = {
+            'HC_RECONCILIATION_OPEN': note(reconciliation_open=1),
+            'HC_REPORT_NOT_REVIEWED': note(reviewed=False),
+            'HC_REPORT_MODIFIED': note(HISTORY.replace('45 mL/min', '28 mL/min')),
+            'HC_ADDENDUM_UNREVIEWED': note(addendum_pending=True),
+            'HC_ADDENDUM_CONFLICT': note(addendum_conflicts=1),
+        }
+        for code, value in cases.items():
+            with self.subTest(code=code):
+                self.assertIn(code, codes(value))
+                for fmt in ('pdf', 'docx', 'json'):
+                    with self.assertRaisesRegex(ValueError, 'export blocked'):
+                        export_note_bytes(value, fmt)
+
+    def test_generated_history_without_review_state_is_refused(self):
+        value = note()
+        del value['history_review']
+        self.assertIn('HC_REVIEW_MISSING', codes(value))
+        self.assertIn('HC_REVIEW_MISSING', codes(note(linked=False)))
+        for language in ('1. DADOS DE IDENTIFICAÇÃO E DEMOGRÁFICOS', '1. IDENTIFICATION AND DEMOGRAPHICS'):
+            other = note(language + '\nTexto.')
+            del other['history_review']
+            self.assertIn('HC_REVIEW_MISSING', codes(other), language)
+
+    def test_malformed_review_states_are_refused(self):
+        for bad in ({'schema': 'other'}, {'reconciliation_open': -1}, {'reconciliation_open': '0'}, {'linked': 'yes'},
+                    {'reviewed_text': ''}, {'reviewed_text': None}, {'addendum_conflicts': None}, {'addendum_pending': None}):
+            with self.subTest(bad=bad):
+                self.assertTrue(validate_for_export(note(**bad))['blocked'])
+        value = note()
+        value['history_review'] = 'reviewed'
+        self.assertIn('HC_REVIEW_INVALID', codes(value))
+
+    def test_manual_report_and_unlinked_history_without_signature_keep_existing_gates(self):
+        value = note('Informe redactado por el médico.')
+        del value['history_review']
+        self.assertFalse(validate_for_export(value)['blocked'])
+        self.assertFalse(validate_for_export(note('Informe redactado por el médico.', linked=False))['blocked'])
+        # The existing clinician gate is unchanged.
+        unreviewed = deepcopy(value)
+        unreviewed['clinician_validation']['reviewed'] = False
+        self.assertIn('CLINICIAN_REVIEW_REQUIRED', codes(unreviewed))
+
+
+if __name__ == '__main__':
+    unittest.main()
