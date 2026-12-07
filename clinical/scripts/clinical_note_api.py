@@ -543,6 +543,13 @@ def export_note_bytes(note, fmt, document="full", plan_course_transfer=None):
         return out.read_bytes()
 
 
+# Routes that only pass the request payload to one function (kept out of dispatch's branch count).
+_PAYLOAD_ROUTES = {
+    "/api/clinical-note/history-review/attest": attest_history_review,
+    "/api/clinical-note/medication/preflight": lambda payload: medication_preflight(payload),
+}
+
+
 def dispatch(path, payload):
     if not isinstance(payload, dict):
         raise ValueError("request payload must be an object")
@@ -651,10 +658,8 @@ def dispatch(path, payload):
     if path == "/api/clinical-note/therapy/validate":
         from therapeutic_plan_workflow import validate
         return HTTPStatus.OK, validate(payload)
-    if path == "/api/clinical-note/history-review/attest":
-        return HTTPStatus.OK, attest_history_review(payload)
-    if path == "/api/clinical-note/medication/preflight":
-        return HTTPStatus.OK, medication_preflight(payload)
+    if path in _PAYLOAD_ROUTES:
+        return HTTPStatus.OK, _PAYLOAD_ROUTES[path](payload)
     if path == "/api/clinical-note/export":
         fmt = payload.get("format")
         document = payload.get("document", "full")
