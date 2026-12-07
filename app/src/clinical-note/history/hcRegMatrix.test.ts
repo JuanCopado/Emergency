@@ -74,6 +74,13 @@ describe('REG matrix · critical facts', () => {
     expect(en).toContain('What is the current weight (78 kg / 80 kg)?');
     expect(en).not.toMatch(/¿|valores distintos/);
   });
+  it('REG-PLAN-TEP-01 (Gemini ADV-06): «78 kg vs 80 kg» and «ClCr 28 vs 45 mL/min» keep both values of each field, flagged and blocked', () => {
+    const history = build('TEP confirmado; peso contradictorio (78 kg vs 80 kg) o ClCr contradictorio (28 vs 45 mL/min).');
+    expect(history.reconciliation.weight).toMatchObject({ status: 'conflicted', options: ['78', '80'], calcAllowed: false });
+    expect(history.reconciliation.crcl).toMatchObject({ status: 'conflicted', options: ['28', '45'], calcAllowed: false });
+    expect(history.conflicts.map(conflict => conflict.params.field)).toEqual(['weight', 'crcl']);
+    expect(planInputGate(toPlanInput(history, null as never, 'ep')).reasons).toEqual(expect.arrayContaining(['critical_values_unreconciled', 'material_conflicts_open']));
+  });
   it('the plan-input gate stays closed for every row', () => {
     for (const texts of [['TC no realizada; pendiente de realización.'], ['Glucemia 310 mg/dL.'], ['En tratamiento con apixabán 5 mg/12h.']]) {
       expect(planInputGate(toPlanInput(build(...texts), null as never, 'ep')).calculationsAllowed).toBe(false);

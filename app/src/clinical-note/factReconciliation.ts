@@ -108,7 +108,7 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
   const out: ReconObservation[] = [];
   for (const pattern of PATTERNS) {
     for (const found of folded.matchAll(pattern.re)) {
-      // HC-PR221-CLN-01 (ADV-06): «ClCr 28 vs 45 mL/min», «Peso 78 vs 80 kg», «28-45 mL/min»: every value that shares the unit
+      // HC-PR221-CLN-01 (Gemini ADV-06; not the identity ADV-06 of engine.defects): «ClCr 28 vs 45 mL/min», «Peso 78 vs 80 kg», «28-45 mL/min»: every value that shares the unit
       // written after the last one is read too, with that unit, so both reach the reconciliation (conflict) instead of only the last.
       const chain: RegExpMatchArray[] = [found];
       if (SHARED_UNIT.has(pattern.field)) {

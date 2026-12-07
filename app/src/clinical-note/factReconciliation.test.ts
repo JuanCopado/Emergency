@@ -79,7 +79,7 @@ describe('equivalent protection for other critical fields', () => {
   });
 });
 
-describe('HC-PR221-CLN-01 · ADV-06 · values sharing one unit', () => {
+describe('HC-PR221-CLN-01 · Gemini ADV-06 · values sharing one unit', () => {
   const values = (text: string) => observationsOf(src('s', text, 1)).map(entry => [entry.field, entry.value, entry.unit, entry.written]);
 
   it('reads both clearances of «28 vs 45 mL/min» with their unit and literal; conflicted, no calculation', () => {

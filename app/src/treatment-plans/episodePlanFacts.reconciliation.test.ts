@@ -1,6 +1,6 @@
 // HC-PLAN-01 / HC-PT-01 on the legacy plan adapter (order CIERRE EJECUTIVO P1, 06/12/2026). Synthetic data only.
 import {describe, expect, it} from 'vitest';
-import {episodeActionBlocks, episodePlanFacts} from './episodePlanFacts';
+import {contextForPlan, episodeActionBlocks, episodePlanFacts} from './episodePlanFacts';
 import {emptyState, makeDoc, upsertDoc} from '../clinical-note/integration/engine';
 
 const blank={episodeId:'synthetic-A',sourceRevision:3,workspaceText:'',integration:emptyState(),age:'',ageUnit:'years' as const,therapyWeight:'',allergies:'',meds:''};
@@ -73,5 +73,17 @@ describe('HC-PT-01 · a specific allergy denial is not an allergy', () => {
 
   it('negative: a general denial still yields the explicit «none»', () => {
     expect(episodePlanFacts({...blank,workspaceText:'Sin alergias medicamentosas conocidas.'}).values.allergy).toBe('none');
+  });
+});
+
+describe('HC-PR221-CLN-01 · Gemini ADV-06 · values sharing one unit never reach a plan calculation', () => {
+  it('TEP with «78 kg vs 80 kg» and «ClCr 28 vs 45 mL/min»: weight and ClCr are withheld and the plan is blocked', () => {
+    const facts=episodePlanFacts({...blank,workspaceText:'TEP confirmado; peso contradictorio (78 kg vs 80 kg) o ClCr contradictorio (28 vs 45 mL/min).'});
+    expect(facts.values.weight).toBeUndefined();
+    expect(facts.values.crcl).toBeUndefined();
+    expect(facts.conflicts).toEqual(expect.arrayContaining(['weight','crcl']));
+    expect(facts.reconciliation.crcl).toMatchObject({status:'conflicted',options:['28','45'],calcAllowed:false});
+    expect(contextForPlan({weight:'80',crcl:'45',caseText:''},facts)).toMatchObject({weight:'',crcl:''});
+    expect(episodeActionBlocks(facts,[]).some(block=>block.targets.includes('plan'))).toBe(true);
   });
 });
