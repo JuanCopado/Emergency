@@ -219,6 +219,8 @@ export type ClinicalNotePayload = {
     reviewed_at: string | null;
     changes_made: string | null;
   };
+  /** HC-EXPORT-SERVER: review state of the linked clinical history, re-checked by the server before any export. */
+  history_review?: HistoryReviewState;
   privacy: {
     mode: 'clinical_pseudonymized' | 'external_anonymized';
     direct_identifiers_removed: boolean;
@@ -228,6 +230,11 @@ export type ClinicalNotePayload = {
     export_allowed: boolean;
     privacy_notes: string[];
   };
+};
+
+export type HistoryReviewState = {
+  schema: 'hc-review/1'; reconciliation_open: number; linked: boolean; reviewed: boolean;
+  reviewed_text: string | null; addendum_pending: boolean; addendum_conflicts: number;
 };
 
 export type PreparedUpload = {
