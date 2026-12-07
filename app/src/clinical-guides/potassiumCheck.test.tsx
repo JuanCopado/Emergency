@@ -56,6 +56,30 @@ describe('issue #209 · K value check (logic)', () => {
     expect(checkPotassium(base)).not.toHaveProperty('intervalInvalid');
     expect(checkPotassium({ ...base, lower: '', upper: '' })).not.toHaveProperty('intervalInvalid');
   });
+
+  it('Work retest 07/12 (7492670599): a valid but contradictory interval never inverts a literal-threshold alert; it is flagged', () => {
+    // Adult UKKA K ≥6.5: an interval placing K below its lower limit must not turn hyperkalaemia into hypokalaemia.
+    for (const [value, lower, upper] of [['6.5', '7', '8'], ['7', '7.1', '8'], ['6,5', '6,6', '9']] as [string, string, string][]) {
+      const r = checkPotassium({ ...base, value, lower, upper });
+      expect(r, `${value}|${lower}|${upper}`).toMatchObject({ kind: 'hyper', ukkaSevere: true, intervalConflict: true });
+      expect(r).not.toHaveProperty('intervalInvalid');
+    }
+    // Literal hypokalaemia (SPS/RCH): an interval placing K above its upper limit must not turn it into hyperkalaemia.
+    expect(checkPotassium({ ...base, value: '2.4', lower: '1', upper: '2' })).toMatchObject({ kind: 'hypo', severity: 'severe', immediate: true, intervalConflict: true });
+    expect(checkPotassium({ ...base, population: 'pediatric', value: '1.2', lower: '0.5', upper: '1' })).toMatchObject({ kind: 'hypo', severity: 'critical', immediate: true, intervalConflict: true });
+    // Controls from the retest and consistent intervals: unchanged, no conflict flag.
+    for (const [lower, upper] of [['3.5', '5.1'], ['6.5', '8'], ['', '']] as [string, string][]) {
+      const r = checkPotassium({ ...base, value: '6.5', lower, upper });
+      expect(r, `${lower}|${upper}`).toMatchObject({ kind: 'hyper', ukkaSevere: true });
+      expect(r).not.toHaveProperty('intervalConflict');
+    }
+    expect(checkPotassium(base)).not.toHaveProperty('intervalConflict');
+    expect(checkPotassium({ ...base, value: '3.6', lower: '3.7', upper: '5.1' })).toEqual(expect.objectContaining({ kind: 'hypo', severity: 'below_interval' }));
+    expect(checkPotassium({ ...base, value: '3.6', lower: '3.7', upper: '5.1' })).not.toHaveProperty('intervalConflict');
+    expect(checkPotassium({ ...base, value: '5.5', lower: '3.5', upper: '5.1' })).toMatchObject({ kind: 'hyper', ukkaSevere: false });
+    // Thresholds are unchanged and paediatrics has no UKKA threshold: the interval alone still governs there.
+    expect(checkPotassium({ ...base, population: 'pediatric', value: '7', lower: '7.1', upper: '8' })).toMatchObject({ kind: 'hypo', severity: 'below_interval' });
+  });
   it('Work retest 07/12: non-finite numbers are rejected for K, weight and interval', () => {
     const huge = '9'.repeat(310);
     expect(Number(huge)).toBe(Infinity);
@@ -276,6 +300,30 @@ describe('issue #209 · K value check in the guide DOM', () => {
     expect(screen.getByTestId('potassium-order-pending')).toHaveTextContent('CLINICALLY_PENDING');
     expect(result.textContent).not.toMatch(/\d\s?mL\/h/);
     if (code === 'en') expect(screen.queryByTestId('potassium-protocol-draft')).toBeNull();
+  });
+
+  it.each(['en', 'es'])('%s adult · K 6.5 with a contradictory interval 7–8: hyperkalaemia kept (UKKA), explicit warning, never hypo, no order', async (code) => {
+    await act(async () => { await i18n.changeLanguage(code); });
+    view('potassium-emergencies', code);
+    enter({ value: '6.5', lower: '7', upper: '8' });
+    const result = screen.getByTestId('potassium-result');
+    expect(result).toHaveAttribute('data-kind', 'hyper');
+    expect(screen.getByTestId('potassium-ukka')).toBeInTheDocument();
+    expect(screen.getByTestId('potassium-interval-conflict')).toHaveTextContent(copyTable[code as 'en' | 'es'].intervalConflict);
+    expect(screen.queryByTestId('potassium-severity')).toBeNull();
+    expect(screen.queryByTestId('potassium-order')).toBeNull();
+    expect(screen.getByTestId('potassium-no-order')).toBeInTheDocument();
+  });
+
+  it('adult · literal hypokalaemia with a contradictory interval: hypo kept, warning, order blocked even after confirming every gate item', async () => {
+    await act(async () => { await i18n.changeLanguage('en'); });
+    view('potassium-emergencies', 'en');
+    enter({ value: '2.4', lower: '1', upper: '2' });
+    expect(screen.getByTestId('potassium-result')).toHaveAttribute('data-kind', 'hypo');
+    expect(screen.getByTestId('potassium-interval-conflict')).toBeInTheDocument();
+    for (const item of ['renal', 'urine', 'magnesium', 'ecg', 'product']) fireEvent.click(screen.getByTestId(`potassium-gate-${item}`));
+    expect(screen.getByTestId('potassium-order-blocked').getAttribute('data-missing')).toBe('interval');
+    expect(screen.getByTestId('potassium-order-blocked')).toHaveTextContent(copyTable.en.gateInterval);
   });
 
   it('paediatric · K 1.2 with no interval and no weight: critical alert, paediatric algorithm only, age and weight block the order; neonate out of scope', async () => {

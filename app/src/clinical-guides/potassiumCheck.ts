@@ -16,8 +16,8 @@ export type PotassiumResult =
   | { kind: 'out_of_scope'; k: number }
   | { kind: 'normal'; k: number }
   | { kind: 'needs_interval'; k: number }
-  | { kind: 'hypo'; k: number; severity: HypoSeverity; immediate: boolean; missing: string[]; doubtful: boolean; intervalInvalid?: true }
-  | { kind: 'hyper'; k: number; ukkaSevere: boolean; missing: string[]; doubtful: boolean; intervalInvalid?: true };
+  | { kind: 'hypo'; k: number; severity: HypoSeverity; immediate: boolean; missing: string[]; doubtful: boolean; intervalInvalid?: true; intervalConflict?: true }
+  | { kind: 'hyper'; k: number; ukkaSevere: boolean; missing: string[]; doubtful: boolean; intervalInvalid?: true; intervalConflict?: true };
 
 /** Safety data required before any specific replacement or treatment can be ordered. */
 export const SAFETY_DATA = ['age', 'weight', 'renal', 'urine', 'ecg', 'magnesium', 'formulation', 'access', 'contraindications'] as const;
@@ -63,10 +63,15 @@ export function checkPotassium(input: PotassiumInput): PotassiumResult {
   const weight = number(input.weightKg);
   const missing: string[] = SAFETY_DATA.filter((item) => item !== 'weight' || (input.population === 'pediatric' && weight === undefined));
   const severity = hypoSeverity(input.population, k);
-  if (severity) return { kind: 'hypo', k, severity, immediate: severity === 'severe' || severity === 'critical', missing, doubtful: input.doubtful, ...flag };
-  if (interval && k < lower!) return { kind: 'hypo', k, severity: 'below_interval', immediate: false, missing, doubtful: input.doubtful };
   const ukkaSevere = input.population === 'adult' && k >= UKKA_ADULT_SEVERE_HYPERK;
-  if ((interval && k > upper!) || ukkaSevere) return { kind: 'hyper', k, ukkaSevere, missing, doubtful: input.doubtful, ...flag };
+  // Work retest 07/12 (comment 7492670599): a valid but contradictory interval must not invert an alert defined by a
+  // literal source threshold (adult K 6.5 with 7–8 was reported as hypo). The threshold result is kept and flagged;
+  // thresholds are unchanged.
+  const conflict = interval && ((severity !== undefined && k > upper!) || (ukkaSevere && k < lower!)) ? ({ intervalConflict: true } as const) : {};
+  if (severity) return { kind: 'hypo', k, severity, immediate: severity === 'severe' || severity === 'critical', missing, doubtful: input.doubtful, ...flag, ...conflict };
+  if (ukkaSevere) return { kind: 'hyper', k, ukkaSevere, missing, doubtful: input.doubtful, ...flag, ...conflict };
+  if (interval && k < lower!) return { kind: 'hypo', k, severity: 'below_interval', immediate: false, missing, doubtful: input.doubtful };
+  if (interval && k > upper!) return { kind: 'hyper', k, ukkaSevere, missing, doubtful: input.doubtful };
   if (intervalInvalid) return { kind: 'invalid', issue: 'interval' };
   return interval ? { kind: 'normal', k } : { kind: 'needs_interval', k };
 }
