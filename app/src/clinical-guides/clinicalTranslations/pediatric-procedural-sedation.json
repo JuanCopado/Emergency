@@ -1,0 +1,128 @@
+{
+ "guideId": "pediatric-procedural-sedation",
+ "sourcePath": "clinical/modules/special-populations.md",
+ "sourceLanguage": "en",
+ "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "62b8f88d",
+     "text": "Alcance: sedación/analgesia para procedimientos en niños en urgencias/atención aguda. **No** es una secuencia rápida de intubación ni sedación continua en UCIP. Definir el objetivo del procedimiento: ansiólisis, analgesia, inmovilidad, amnesia o disociación; usar apoyo no farmacológico y anestesia local/regional siempre que proceda."
+    },
+    {
+     "source": "9fdc0873",
+     "text": "**Requisitos de seguridad:** clínico formado en sedación pediátrica, personal experto en vía aérea, equipo de reanimación disponible de inmediato, FC/FR/PA/SpO2 basales, observación continua de la vía aérea/movimiento torácico, pulsioximetría y monitorización cardiorrespiratoria adecuada a la profundidad/fármaco. La combinación de opioides + sedantes aumenta el riesgo respiratorio."
+    },
+    {
+     "source": "e4797598",
+     "text": "**Ketamina IV:** guía de sedación para procedimientos de RCH: inicial **1--1,5 mg/kg IV en 1--2 min** inmediatamente antes del procedimiento; adicional **0,25--0,5 mg/kg IV cada 10 min** si es necesario. Máximo acumulado **4,5 mg/kg**, pero las dosis >2,5 mg/kg se asocian a más efectos adversos y deben llevar a reconsiderar la estrategia."
+    },
+    {
+     "source": "289d5e44",
+     "text": "**Ketamina IM:** inicial **4 mg/kg IM**; puede administrarse una repetición de **2 mg/kg IM a los 10 min** si la sedación es insuficiente. RCH indica una referencia de máximo acumulado de **6 mg/kg**. La sedación para procedimientos con ketamina está contraindicada de forma absoluta en lactantes **<3 meses** en esta guía y requiere revisión por un sénior en lactantes <12 meses y en situaciones de mayor riesgo de vía aérea/respiratorio/cardiaco."
+    },
+    {
+     "source": "d395390c",
+     "text": "**Monitorización/recuperación con ketamina:** cabe esperar disociación, nistagmo y un leve aumento de FC/PA. Estar preparado para vómitos, laringoespasmo transitorio y, raramente, apnea/depresión respiratoria. No dar el alta hasta que el niño haya vuelto a su situación neurológica basal premórbida y pueda moverse/hablar a su nivel basal según su desarrollo."
+    },
+    {
+     "source": "5a8cec6b",
+     "text": "**Óxido nitroso/oxígeno:** útil para procedimientos breves dolorosos/angustiantes; RCH respalda mezclas de flujo continuo titulables de **30--70% de óxido nitroso**, e indica que es seguro empezar al **70%** con la monitorización adecuada. Puede usarse a demanda un sistema premezclado de nitroso/oxígeno 50:50. Los procedimientos >30 min tienen más vómitos/efectos secundarios."
+    },
+    {
+     "source": "514e21bd",
+     "text": "**Fentanilo intranasal:** en niños **≥12 meses** con dolor moderado/intenso y sin acceso IV, RCH: primera dosis **1,5 microgramos/kg IN**; repetir **0,75--1,5 microgramos/kg a los 5--10 min** si es necesario. RCH limita la primera dosis a **100 microgramos** con la solución de 300 microgramos/mL (máximo habitual **75 microgramos** con 50 microgramos/mL); el máximo de la dosis de repetición es **75--100 microgramos** según el producto. Usar el peso ideal en niños con sobrepeso; reevaluar tras dos dosis en lugar de continuar una secuencia abierta. El producto/concentración importa: RCH describe actualmente una solución nasal hospitalaria de **300 microgramos/mL** para administrar menor volumen; no usar automáticamente por vía intranasal una presentación IV antigua de 50 microgramos/mL sin verificar el producto."
+    },
+    {
+     "source": "5e5ba9a2",
+     "text": "**Rescate de opioides:** la sedación excesiva/depresión respiratoria requiere soporte de la vía aérea y naloxona según la vía pediátrica de toxicidad por opioides. No confiar en la naloxona en lugar de la ventilación."
+    },
+    {
+     "source": "62407113",
+     "text": "**Selección del fármaco:** la ketamina es adecuada para procedimientos breves dolorosos que requieren inmovilización (por ejemplo, reducción de fracturas, reparación de laceraciones, drenaje de abscesos, extracción de cuerpos extraños). El óxido nitroso es adecuado para procedimientos breves con necesidades analgésicas moderadas. El midazolam proporciona ansiólisis/amnesia pero analgesia limitada; no sustituirlo por analgesia en un procedimiento doloroso."
+    },
+    {
+     "source": "febaa4d5",
+     "text": "**Ayuno:** deben considerarse la urgencia y el riesgo de aspiración, pero los procedimientos tiempo-dependientes no deben retrasarse solo para cumplir un intervalo de ayuno arbitrario. Seguir la guía vigente de sedación/anestesia pediátrica y documentar el balance riesgo-beneficio."
+    },
+    {
+     "source": "1669b67e",
+     "text": "**Fracaso/escalada:** si no puede alcanzarse con seguridad la sedación objetivo dentro del margen de dosis de la fuente, dejar de acumular dosis y reevaluar el plan; implicar a anestesia para sedación más profunda/anestesia general cuando sea necesario."
+    },
+    {
+     "source": "2434c1ae",
+     "text": "**Conciliación de monitorización/recuperación (AAP/AAPD reafirmada en junio de 2025):** designar un observador formado y personal capaz de rescatar de una sedación más profunda de la prevista. Usar monitorización continua de la oxigenación y la ventilación; la capnografía es obligatoria en la sedación profunda, con excepciones documentadas cuando no sea factible. Registrar con hora las constantes vitales y todas las dosis hasta la recuperación. Continuar la observación tras naloxona/flumazenilo porque la resedación puede durar más que el antagonista. Dar el alta solo en situación basal, con un adulto responsable e instrucciones escritas. Esta referencia no certifica la dotación de personal/equipos local ni autoriza combinaciones de sedantes sin restricción."
+    },
+    {
+     "source": "46acd719",
+     "text": "**Seguridad específica del nitroso:** excluir compromiso de la vía aérea y situaciones con gas atrapado (por ejemplo neumotórax/obstrucción intestinal), y no usar con GCS<15 tras un traumatismo craneal. Administrar oxígeno al100% durante3--5min tras suspenderlo y vigilar la saturación durante la recuperación. Las concentraciones más altas de nitroso o las combinaciones con otros sedantes requieren la capacidad de monitorización/rescate de sedación más profunda."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "62b8f88d",
+     "text": "Âmbito: sedação/analgesia para procedimentos em crianças na urgência/cuidados agudos. **Não** é uma sequência rápida de intubação nem sedação contínua em UCIP. Definir o objetivo do procedimento: ansiólise, analgesia, imobilidade, amnésia ou dissociação; usar apoio não farmacológico e anestesia local/regional sempre que apropriado."
+    },
+    {
+     "source": "9fdc0873",
+     "text": "**Pré-requisitos de segurança:** clínico com formação em sedação pediátrica, pessoal com competência em via aérea, equipamento de reanimação imediatamente disponível, FC/FR/PA/SpO2 basais, observação contínua da via aérea/movimento torácico, oximetria de pulso e monitorização cardiorrespiratória adequada à profundidade/fármaco. A associação de opioides + sedativos aumenta o risco respiratório."
+    },
+    {
+     "source": "e4797598",
+     "text": "**Cetamina IV:** orientação de sedação para procedimentos do RCH: inicial **1--1,5 mg/kg IV em 1--2 min** imediatamente antes do procedimento; adicional **0,25--0,5 mg/kg IV a cada 10 min** se necessário. Máximo cumulativo **4,5 mg/kg**, mas doses >2,5 mg/kg associam-se a mais efeitos adversos e devem levar a reconsiderar a estratégia."
+    },
+    {
+     "source": "289d5e44",
+     "text": "**Cetamina IM:** inicial **4 mg/kg IM**; pode administrar-se uma repetição de **2 mg/kg IM após 10 min** se a sedação for insuficiente. O RCH indica uma referência de máximo cumulativo de **6 mg/kg**. A sedação para procedimentos com cetamina está absolutamente contraindicada em lactentes **<3 meses** nesta norma e requer revisão sénior em lactentes <12 meses e em situações de maior risco da via aérea/respiratório/cardíaco."
+    },
+    {
+     "source": "d395390c",
+     "text": "**Monitorização/recuperação com cetamina:** esperar dissociação, nistagmo e ligeira subida de FC/PA. Estar preparado para vómitos, laringospasmo transitório e, raramente, apneia/depressão respiratória. Não dar alta até a criança ter regressado ao seu estado neurológico basal pré-mórbido e conseguir mobilizar-se/verbalizar ao nível basal adequado ao desenvolvimento."
+    },
+    {
+     "source": "5a8cec6b",
+     "text": "**Óxido nitroso/oxigénio:** útil para procedimentos breves dolorosos/angustiantes; o RCH suporta misturas de fluxo contínuo tituláveis de **30--70% de óxido nitroso**, e refere que é seguro começar a **70%** com monitorização adequada. Pode usar-se a pedido um sistema pré-misturado de nitroso/oxigénio 50:50. Os procedimentos >30 min têm mais vómitos/efeitos secundários."
+    },
+    {
+     "source": "514e21bd",
+     "text": "**Fentanilo intranasal:** em crianças **≥12 meses** com dor moderada/intensa e sem acesso IV, RCH: primeira dose **1,5 microgramas/kg IN**; repetir **0,75--1,5 microgramas/kg após 5--10 min** se necessário. O RCH limita a primeira dose a **100 microgramas** com a solução de 300 microgramas/mL (máximo habitual **75 microgramas** com 50 microgramas/mL); o máximo da dose de repetição é **75--100 microgramas** conforme o produto. Usar o peso ideal em crianças com excesso de peso; reavaliar após duas doses em vez de continuar uma sequência aberta. O produto/concentração importa: o RCH descreve atualmente uma solução nasal hospitalar de **300 microgramas/mL** para administração de menor volume; não usar automaticamente por via intranasal uma apresentação IV antiga de 50 microgramas/mL sem verificar o produto."
+    },
+    {
+     "source": "5e5ba9a2",
+     "text": "**Resgate de opioides:** a sedação excessiva/depressão respiratória exige suporte da via aérea e naloxona segundo a via pediátrica de toxicidade por opioides. Não confiar na naloxona em vez da ventilação."
+    },
+    {
+     "source": "62407113",
+     "text": "**Seleção do fármaco:** a cetamina é adequada para procedimentos breves dolorosos que exigem imobilização (por exemplo, redução de fraturas, reparação de lacerações, drenagem de abcessos, remoção de corpos estranhos). O óxido nitroso adequa-se a procedimentos breves com necessidades analgésicas modestas. O midazolam proporciona ansiólise/amnésia mas analgesia limitada; não o usar em substituição da analgesia num procedimento doloroso."
+    },
+    {
+     "source": "febaa4d5",
+     "text": "**Jejum:** devem considerar-se a urgência e o risco de aspiração, mas os procedimentos tempo-dependentes não devem ser atrasados apenas para cumprir um intervalo de jejum arbitrário. Seguir a orientação atual de sedação/anestesia pediátrica e documentar a relação risco-benefício."
+    },
+    {
+     "source": "1669b67e",
+     "text": "**Falência/escalada:** se a sedação alvo não puder ser atingida com segurança dentro do intervalo de doses da fonte, parar de acumular doses e reavaliar o plano; envolver a anestesia para sedação mais profunda/anestesia geral quando necessário."
+    },
+    {
+     "source": "2434c1ae",
+     "text": "**Conciliação de monitorização/recuperação (AAP/AAPD reafirmada em junho de 2025):** designar um observador com formação e pessoal capaz de resgatar de uma sedação mais profunda do que a pretendida. Usar monitorização contínua da oxigenação e da ventilação; a capnografia é obrigatória na sedação profunda, com exceções documentadas quando não for exequível. Registar com hora os sinais vitais e todas as doses até à recuperação. Manter a observação após naloxona/flumazenil porque a ressedação pode durar mais do que o antagonista. Dar alta apenas no estado basal, com um adulto responsável e instruções escritas. Esta referência não certifica a dotação local de pessoal/equipamento nem autoriza associações de sedativos sem restrição."
+    },
+    {
+     "source": "46acd719",
+     "text": "**Segurança específica do nitroso:** excluir compromisso da via aérea e situações com gás aprisionado (por exemplo pneumotórax/oclusão intestinal), e não usar com GCS<15 após traumatismo craniano. Administrar oxigénio a100% durante3--5min após suspender e monitorizar a saturação durante a recuperação. Concentrações mais altas de nitroso ou associações com outros sedativos exigem a capacidade de monitorização/resgate de sedação mais profunda."
+    }
+   ]
+  }
+ }
+}

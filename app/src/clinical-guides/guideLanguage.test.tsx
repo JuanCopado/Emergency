@@ -12,7 +12,9 @@ import { GuideReader } from './GuideReader';
 const P1 = ['pediatric-blood-transfusion-major-hemorrhage', 'pediatric-shock', 'pediatric-dehydration-shock', 'pediatric-major-trauma', 'potassium-emergencies', 'pediatric-electrolyte-emergencies'];
 // Issue #209 · batch 2 (risk order): time-critical paediatric therapeutic guides.
 const BATCH2 = ['pediatric-cardiac-arrest', 'pediatric-status-epilepticus', 'pediatric-sepsis'];
-const DRAFTED_GUIDES = [...P1, ...BATCH2];
+// Issue #209 · batch 3 (risk order): anaphylaxis and time-critical paediatric DKA, acute asthma and procedural sedation.
+const BATCH3 = ['anaphylaxis', 'pediatric-dka', 'pediatric-acute-asthma', 'pediatric-procedural-sedation'];
+const DRAFTED_GUIDES = [...P1, ...BATCH2, ...BATCH3];
 const guide = (id: string) => getCanonicalGuide(id) as CanonicalGuide;
 const DRAFTED = ['es', 'pt'];
 
