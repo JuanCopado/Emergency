@@ -14,7 +14,7 @@ const crcl = reconciliation({ crcl: { status: 'reconciled', value: '45', options
 
 describe('addendum review against the reconciled history', () => {
   it('flags an unlabelled statement of the value no longer current, with the confirmed value', () => {
-    expect(addendumConflicts(['ClCr vigente: 28 mL/min.'], crcl)).toEqual([{ field: 'crcl', line: 'ClCr vigente: 28 mL/min.', stale: '28 mL/min', current: '45 mL/min' }]);
+    expect(addendumConflicts(['ClCr vigente: 28 mL/min.'], crcl)).toEqual([{ field: 'crcl', line: 'ClCr vigente: 28 mL/min.', stale: '28 mL/min', current: '45 mL/min', at: 23 }]);
     expect(addendumConflicts(['Aclaramiento de creatinina 28,0 mL/min'], crcl)).toHaveLength(1);
   });
   it('accepts the current value, a labelled historical value, other fields and other numbers', () => {
@@ -31,6 +31,57 @@ describe('addendum review against the reconciled history', () => {
     const creatinine = reconciliation({ creatinine: { status: 'reconciled', value: '1.2', options: ['1.6', '1.2'], written: { '1.6': '1,6 mg/dL', '1.2': '1,2 mg/dL' } } });
     expect(addendumConflicts(['Creatinina 1,6 mg/dL.'], creatinine)).toHaveLength(1);
     expect(addendumConflicts(['Creatinina 1,2 mg/dL.'], creatinine)).toEqual([]);
+  });
+  // Work 07/12 (retest of 391f94f7): a historical word of another proposition, or a label written for another field, must
+  // not exempt a stale value; each label resolves one field at one occurrence.
+  const both = reconciliation({
+    crcl: { status: 'reconciled', value: '45', options: ['28', '45'], written: { 28: '28 mL/min', 45: '45 mL/min' } },
+    weight: { status: 'reconciled', value: '80', options: ['78', '80'], written: { 78: '78 kg', 80: '80 kg' } },
+  });
+  const fields = (line: string) => addendumConflicts([line], both).map(conflict => conflict.field).sort();
+  it('does not let a historical word of another proposition exempt the value (es, pt, en)', () => {
+    expect(fields('Antecedente de tos previa; ClCr vigente: 28 mL/min.')).toEqual(['crcl']);
+    expect(fields('Tosse anterior; ClCr atual: 28 mL/min.')).toEqual(['crcl']);
+    expect(fields('Previous cough; current clearance: 28 mL/min.')).toEqual(['crcl']);
+    expect(fields('Antecedente de tos previa, ClCr vigente 28 mL/min.')).toEqual(['crcl']);
+    expect(fields('ClCr 28 mL/min previo a la diálisis.')).toEqual(['crcl']);
+  });
+  it('does not let the label of one field exempt another field of the same line', () => {
+    expect(fields('ClCr previo 28 mL/min (no vigente); peso vigente: 78 kg.')).toEqual(['weight']);
+    // A bracket confirming 45 mL/min after the weight sentence labels neither the weight nor the ClCr stated before «;».
+    expect(fields('ClCr vigente: 28 mL/min; peso vigente: 78 kg. [dato no vigente; valor vigente confirmado: 45 mL/min]')).toEqual(['crcl', 'weight']);
+    // One label word for two fields is ambiguous: both stay blocked.
+    expect(fields('ClCr y peso previos: 28 mL/min y 78 kg.')).toEqual(['crcl', 'weight']);
+    // A label word that belongs to another number.
+    expect(fields('ClCr previo 45 y actual 28 mL/min.')).toEqual(['crcl']);
+  });
+  it('accepts a label tied to the field and the occurrence, in es, pt and en', () => {
+    expect(fields('ClCr previo 28 mL/min; peso anterior 78 kg.')).toEqual([]);
+    expect(fields('ClCr não vigente: 28 mL/min.')).toEqual([]);
+    expect(fields('Previous clearance 28 mL/min; weight 78 kg (not current).')).toEqual([]);
+    expect(fields('ClCr 28 mL/min [dato no vigente: 28 mL/min; valor vigente confirmado: 45 mL/min]; peso 78 kg [dato no vigente: 78 kg; valor vigente confirmado: 80 kg].')).toEqual([]);
+  });
+  it('resolves two fields only when each one is labelled, in either order', () => {
+    const line = 'ClCr vigente: 28 mL/min; peso vigente: 78 kg.';
+    const label = (text: string, field: 'crcl' | 'weight', tag: string) => {
+      const conflict = addendumConflicts([text], both).find(item => item.field === field)!;
+      return `${text.slice(0, conflict.at)} ${tag}${text.slice(conflict.at)}`;
+    };
+    const crclTag = '[dato no vigente: 28 mL/min; valor vigente confirmado: 45 mL/min]';
+    const weightTag = '[dato no vigente: 78 kg; valor vigente confirmado: 80 kg]';
+    const crclFirst = label(line, 'crcl', crclTag);
+    expect(fields(crclFirst)).toEqual(['weight']);
+    const weightFirst = label(line, 'weight', weightTag);
+    expect(fields(weightFirst)).toEqual(['crcl']);
+    expect(fields(label(crclFirst, 'weight', weightTag))).toEqual([]);
+    expect(fields(label(weightFirst, 'crcl', crclTag))).toEqual([]);
+    expect(label(weightFirst, 'crcl', crclTag)).toBe(`ClCr vigente: 28 mL/min ${crclTag}; peso vigente: 78 kg ${weightTag}.`);
+    // A label for the other field's value, in the wrong place, resolves nothing.
+    expect(fields(`ClCr vigente: 28 mL/min ${weightTag}; peso vigente: 78 kg ${crclTag}.`)).toEqual(['crcl', 'weight']);
+  });
+  it('re-evaluates labels against the current reconciliation', () => {
+    const relabelled = reconciliation({ crcl: { status: 'reconciled', value: '50', options: ['28', '45', '50'], written: { 28: '28 mL/min', 45: '45 mL/min', 50: '50 mL/min' } } });
+    expect(addendumConflicts(['ClCr 28 mL/min [dato no vigente: 28 mL/min; valor vigente confirmado: 45 mL/min].'], relabelled).map(item => item.stale)).toEqual(['28 mL/min']);
   });
   it('lists only the lines the clinician added to the history text', () => {
     expect(addedLines('A\nB (28 no vigente)\nNota\n', 'A\nB (28 no vigente)')).toEqual(['Nota']);

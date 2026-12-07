@@ -475,14 +475,18 @@ function ClinicalNoteEditor(){
  // Discharge documents are written after the plan: they need a new note review but do not change the clinical case.
  function touchDischarge(){setClinicianReviewed(false);}
  // Work 07/12 (70721ee4): explicit, clinician-initiated label after a line the clinician added; the statement itself is kept verbatim.
- function labelAddendumLine(line:string,label:string){
+ // Work 07/12 (391f94f7): the label is inserted right after the stale value it resolves (`at`, an offset in the trimmed line),
+ // so it cannot be read as a label for another field of the same line. The clinician's words are kept as written.
+ function labelAddendumLine(line:string,at:number,label:string){
    if(!hcReport) return;
    const base=new Set(hcReport.text.split('\n').map(item=>item.trim()));
    setDischarge(current=>{
      const lines=current.report.split('\n');
      const index=lines.findIndex(item=>item.trim()===line&&!base.has(item.trim()));
      if(index<0) return current;
-     lines[index]=`${lines[index]} ${label}`;
+     const raw=lines[index]??'';
+     const offset=raw.indexOf(line)+at;
+     lines[index]=`${raw.slice(0,offset)} ${label}${raw.slice(offset)}`;
      return {...current,report:lines.join('\n')};
    });
    touchDischarge();
