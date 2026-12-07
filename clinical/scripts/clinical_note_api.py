@@ -44,6 +44,7 @@ from clinical_note_vision_adapter import (
 import image_upload_guard
 from clinical_note_support import (
     add_report,
+    attest_history_review,
     new_note,
     require_boolean,
     require_contract,
@@ -650,6 +651,8 @@ def dispatch(path, payload):
     if path == "/api/clinical-note/therapy/validate":
         from therapeutic_plan_workflow import validate
         return HTTPStatus.OK, validate(payload)
+    if path == "/api/clinical-note/history-review/attest":
+        return HTTPStatus.OK, attest_history_review(payload)
     if path == "/api/clinical-note/medication/preflight":
         return HTTPStatus.OK, medication_preflight(payload)
     if path == "/api/clinical-note/export":

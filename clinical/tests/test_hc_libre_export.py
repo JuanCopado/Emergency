@@ -11,7 +11,7 @@ from pypdf import PdfReader
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from clinical_note_api import export_note_bytes  # noqa: E402
-from clinical_note_support import new_note  # noqa: E402
+from clinical_note_support import attest_history_review, new_note  # noqa: E402
 
 DOC = Path(__file__).resolve().parents[2] / 'docs' / 'coordination' / 'hc-libre-20261205' / 'HC_SINTETICA_FINAL_es.txt'
 
@@ -24,7 +24,10 @@ def reviewed_note(discharge):
     note['discharge'] = dict(discharge)
     # HC-EXPORT-SERVER: a generated history is exported only with its linked, reviewed state.
     note['history_review'] = {'schema': 'hc-review/1', 'reconciliation_open': 0, 'linked': True, 'reviewed': True,
-                              'reviewed_text': discharge['report'], 'addendum_pending': False, 'addendum_conflicts': 0}
+                              'reviewed_text': discharge['report'], 'addendum_pending': False, 'addendum_conflicts': 0,
+                              'version': '1', 'hash': 'h-synthetic'}
+    note['history_review'].update(attest_history_review({'reviewed_text': discharge['report'], 'version': '1',
+                                                         'hash': 'h-synthetic', 'report': discharge['report']}))
     return note
 
 

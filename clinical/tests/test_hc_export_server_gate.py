@@ -6,22 +6,32 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from clinical_note_api import export_note_bytes
-from clinical_note_support import new_note, validate_for_export
+from clinical_note_api import dispatch, export_note_bytes
+from clinical_note_support import attest_history_review, new_note, validate_for_export
 
 HISTORY = ('1. DATOS IDENTIFICATIVOS Y DEMOGRÁFICOS\nMujer de 79 años.\n2. MOTIVO DE CONSULTA\nFiebre.\n'
            '7. PRUEBAS COMPLEMENTARIAS\nClCr: 45 mL/min (valor vigente confirmado).')
 
 
-def note(report=HISTORY, **review):
+def attested(report, reviewed_text=HISTORY, version='3', history_hash='h-3'):
+    """What the interface obtains from the server once the clinician has reviewed the report."""
+    return attest_history_review({'reviewed_text': reviewed_text, 'version': version, 'hash': history_hash, 'report': report})['attestation']
+
+
+def note(report=HISTORY, attest_report=None, **review):
     value = new_note(age_years=79)
     value['privacy'].update(direct_identifiers_removed=True, free_text_screened=True,
                             source_metadata_checked=True, burned_in_identifiers_checked=True)
     value['clinician_validation'].update(reviewed=True, reviewer_role='treating_clinician')
     value['discharge'] = {'report': report, 'instructions': '', 'treatment': '', 'follow_up': '', 'warning_signs': ''}
     state = {'schema': 'hc-review/1', 'reconciliation_open': 0, 'linked': True, 'reviewed': True,
-             'reviewed_text': HISTORY, 'addendum_pending': False, 'addendum_conflicts': 0}
+             'reviewed_text': HISTORY, 'addendum_pending': False, 'addendum_conflicts': 0, 'version': '3', 'hash': 'h-3'}
     state.update(review)
+    if 'attestation' not in review:
+        try:
+            state['attestation'] = attested(report if attest_report is None else attest_report, state['reviewed_text'])
+        except (ValueError, TypeError):  # the server attests nothing for a report that is not the reviewed history
+            state['attestation'] = None
     value['history_review'] = state
     return value
 
@@ -36,14 +46,16 @@ class HcExportServerGateTests(unittest.TestCase):
         self.assertFalse(validate_for_export(value)['blocked'])
         for fmt, magic in (('pdf', b'%PDF'), ('docx', b'PK')):
             self.assertTrue(export_note_bytes(value, fmt, 'professional').startswith(magic))
-        # Text the clinician adds after the reviewed history, without conflicts, stays exportable.
+        # Text the clinician adds after the reviewed history, without conflicts and attested at review, stays exportable.
         self.assertFalse(validate_for_export(note(HISTORY + '\nComentario del médico: estable.'))['blocked'])
+        # CRLF in the report or the reviewed text does not change what was reviewed.
+        self.assertFalse(validate_for_export(note(HISTORY.replace('\n', '\r\n'), attest_report=HISTORY))['blocked'])
 
     def test_each_unreviewed_state_blocks_export_server_side(self):
         cases = {
             'HC_RECONCILIATION_OPEN': note(reconciliation_open=1),
             'HC_REPORT_NOT_REVIEWED': note(reviewed=False),
-            'HC_REPORT_MODIFIED': note(HISTORY.replace('45 mL/min', '28 mL/min')),
+            'HC_REPORT_MODIFIED': note(HISTORY.replace('45 mL/min', '28 mL/min'), attest_report=HISTORY),
             'HC_ADDENDUM_UNREVIEWED': note(addendum_pending=True),
             'HC_ADDENDUM_CONFLICT': note(addendum_conflicts=1),
         }
@@ -53,6 +65,44 @@ class HcExportServerGateTests(unittest.TestCase):
                 for fmt in ('pdf', 'docx', 'json'):
                     with self.assertRaisesRegex(ValueError, 'export blocked'):
                         export_note_bytes(value, fmt)
+
+    def test_work_c1_counterexamples_are_refused(self):
+        """Work retest C1 (07/12) on 82932829: three requests that the isolated gate let through without STOP."""
+        # A) report reviewed with ClCr 45, then a contradictory addendum (ClCr 28) keeping the previous review state.
+        added = note(HISTORY + '\nAdenda: ClCr: 28 mL/min.', attest_report=HISTORY)
+        self.assertIn('HC_ADDENDUM_UNREVIEWED', codes(added))
+        # A previously reviewed addendum replaced by another one is not the reviewed text either.
+        swapped = note(HISTORY + '\nAdenda: ClCr: 28 mL/min.', attest_report=HISTORY + '\nComentario: estable.')
+        self.assertIn('HC_REVIEW_NOT_ATTESTED', codes(swapped))
+        # B) the same figure changed in the report and in the client-declared reviewed text.
+        forged = HISTORY.replace('45 mL/min', '30 mL/min')
+        self.assertIn('HC_REVIEW_NOT_ATTESTED',
+                      codes(note(forged, reviewed_text=forged, attestation=attested(HISTORY))))
+        self.assertIn('HC_REVIEW_NOT_ATTESTED', codes(note(forged, reviewed_text=forged, attestation=None)))
+        # The attestation binds the history version and hash too.
+        self.assertIn('HC_REVIEW_NOT_ATTESTED', codes(note(version='4')))
+        self.assertIn('HC_REVIEW_NOT_ATTESTED', codes(note(hash='h-other')))
+        # C) a generated history without review state, with CRLF line endings, or lower case / indented headings.
+        for report in (HISTORY.replace('\n', '\r\n'), HISTORY.replace('\n', '\r'), '\ufeff' + HISTORY,
+                       HISTORY.lower(), '  ' + HISTORY.replace('\n', '\n  ')):
+            value = note(report)
+            del value['history_review']
+            self.assertIn('HC_REVIEW_MISSING', codes(value), repr(report[:40]))
+        # Not only the first heading: two numbered section headings of the app also mark a generated history.
+        value = note('2. MOTIVO DE CONSULTA\nFiebre.\n7. PRUEBAS COMPLEMENTARIAS\nClCr: 28 mL/min.')
+        del value['history_review']
+        self.assertIn('HC_REVIEW_MISSING', codes(value))
+
+    def test_attestation_endpoint(self):
+        status, body = dispatch('/api/clinical-note/history-review/attest',
+                                {'reviewed_text': HISTORY, 'version': '3', 'hash': 'h-3', 'report': HISTORY + '\nNota.'})
+        self.assertEqual(200, status)
+        self.assertFalse(validate_for_export(note(HISTORY + '\nNota.', attestation=body['attestation']))['blocked'])
+        for bad in ({'reviewed_text': HISTORY, 'version': '3', 'hash': 'h-3', 'report': 'Otro informe.'},
+                    {'reviewed_text': '', 'version': '3', 'hash': 'h-3', 'report': HISTORY},
+                    {'reviewed_text': HISTORY, 'version': None, 'hash': 'h-3', 'report': HISTORY}):
+            with self.subTest(bad=list(bad.values())[0:1]), self.assertRaises(ValueError):
+                dispatch('/api/clinical-note/history-review/attest', bad)
 
     def test_generated_history_without_review_state_is_refused(self):
         value = note()
