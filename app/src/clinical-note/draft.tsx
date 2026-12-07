@@ -23,9 +23,11 @@ export type HcLibreSlot = {
   finalText: string; finalSeed: { version: string; hashes: Record<HcSectionId, string> } | null;
   review: { stale?: boolean; version: string; hash: string; hashes: Record<HcSectionId, string> } | null;
   receipts: ReconReceipt[];
+  /** HC-WITHDRAW-01: ids of the batches in the order they were added, so a restored batch returns to its place. */
+  order?: string[];
 };
 // eslint-disable-next-line react-refresh/only-export-components
-export const emptyHcLibreSlot = (): HcLibreSlot => ({ draft: '', state: emptyIntegration(), withdrawn: [], language: null, finalText: '', finalSeed: null, review: null, receipts: [] });
+export const emptyHcLibreSlot = (): HcLibreSlot => ({ draft: '', state: emptyIntegration(), withdrawn: [], language: null, finalText: '', finalSeed: null, review: null, receipts: [], order: [] });
 
 export type NoteTab = 'text'|'history'|'exam'|'mcdt'|'problems'|'diagnostic'|'plan'|'discharge'|'export';
 export type McdtCard = {

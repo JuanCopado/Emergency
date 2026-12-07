@@ -7,6 +7,7 @@ import { newDocId } from '../integration/ingest';
 import { buildClinicalHistory, changedSections, HC_SECTIONS, type Entry, type HcSectionId } from './clinicalHistory';
 import { hcLabels, renderHistory, type HcLanguage } from './historyDocument';
 import { episodeRef, reviewHash, toPlanInput } from './contract';
+import { addToOrder, restoreInOrder } from './withdrawal';
 
 type Props = {
   /** Sends the reviewed history to the professional report (existing DOCX/PDF export circuit). */
@@ -129,11 +130,15 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
   const add = () => {
     const text = draft.replace(/\r\n?/g, '\n');
     if (!text.trim()) return;
-    setState((current: IntegrationState) => upsertDoc(current, makeDoc({ id: newDocId(), name: `${current.docs.length + 1}`, kind: 'paste', text })));
+    const id = newDocId();
+    setState((current: IntegrationState) => upsertDoc(current, makeDoc({ id, name: `${current.docs.length + 1}`, kind: 'paste', text })));
+    field('order')(order => addToOrder(order, id));
     setDraft(''); setMessage('');
   };
   const withdraw = (doc: SourceDoc) => { setWithdrawn((list: SourceDoc[]) => [...list, doc]); setState((current: IntegrationState) => removeDoc(current, doc.id)); };
-  const restore = (doc: SourceDoc) => { setWithdrawn((list: SourceDoc[]) => list.filter(entry => entry.id !== doc.id)); setState((current: IntegrationState) => upsertDoc(current, doc)); };
+  // HC-WITHDRAW-01: the restored batch returns to its original position (same batch number, value, provenance and time);
+  // like any change of the batches, it invalidates the review and the confirmed reconciliation receipts.
+  const restore = (doc: SourceDoc) => { setWithdrawn((list: SourceDoc[]) => list.filter(entry => entry.id !== doc.id)); setState((current: IntegrationState) => restoreInOrder(current, slot.order ?? [], doc)); };
   const confirmValue = (entry: ReconFieldState, value: string) => setReceipts(list => [...list, { field: entry.field, value, fingerprint: entry.fingerprint }]);
   const regenerate = () => { setFinalText(generated); setFinalSeed({ version: history.version, hashes: history.sectionHashes }); };
 
@@ -193,7 +198,8 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
         </label>
       </div>
 
-      {state.docs.length > 0 && (
+      {/* HC-WITHDRAW-01: shown while any batch is withdrawn, even when none is left, so a withdrawn batch can always be recovered. */}
+      {(state.docs.length > 0 || withdrawn.length > 0) && (
         <div className="mt-4">
           <h3 className="font-semibold">{copy.batches}</h3>
           <ol className="mt-1 space-y-1">
@@ -204,14 +210,14 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
                   <details><summary className="min-h-[44px] cursor-pointer py-3">{labels.source(batch.batch)} · {batch.characters} {copy.chars} · #{batch.hash}</summary>
                     <pre className="mt-1 whitespace-pre-wrap rounded border border-border bg-surface-2 p-2 text-xs" data-testid="hc-original">{doc.text}</pre>
                   </details>
-                  <button className="inline-flex min-h-[44px] min-w-[44px] items-center px-2 text-xs underline" onClick={() => withdraw(doc)}>{copy.withdraw}</button>
+                  <button className="inline-flex min-h-[44px] min-w-[44px] items-center px-2 text-xs underline" data-testid="hc-withdraw" onClick={() => withdraw(doc)}>{copy.withdraw}</button>
                 </li>
               );
             })}
           </ol>
           {withdrawn.length > 0 && (
-            <div className="mt-2 text-sm"><span className="font-semibold">{copy.withdrawn}: </span>
-              {withdrawn.map(doc => <button key={doc.id} className="mr-2 inline-flex min-h-[44px] min-w-[44px] items-center px-2 text-xs underline" onClick={() => restore(doc)}>{copy.restore} ({doc.text.slice(0, 30)}…)</button>)}
+            <div className="mt-2 text-sm" data-testid="hc-withdrawn"><span className="font-semibold">{copy.withdrawn}: </span>
+              {withdrawn.map(doc => <button key={doc.id} className="mr-2 inline-flex min-h-[44px] min-w-[44px] items-center px-2 text-xs underline" data-testid="hc-restore" aria-label={`${copy.restore}: ${doc.text}`} onClick={() => restore(doc)}>{copy.restore} ({doc.text.slice(0, 30)}…)</button>)}
             </div>
           )}
         </div>
