@@ -11,7 +11,7 @@ type Copy = (typeof copyTable)['es'];
 type Step = { id: string; phase: string; sources: string[]; text: Record<string, string> };
 const SOURCES = protocol.sources as Record<string, { label: string; title: string; version: string; url: string }>;
 const SEVERITY_KEY: Record<HypoSeverity, keyof Copy> = { mild: 'sevMild', moderate: 'sevModerate', severe: 'sevSevere', critical: 'sevCritical', below_interval: 'sevBelow' };
-const GATE_KEY: Record<string, keyof Copy> = { age: 'gateAge', weight: 'gateWeight', renal: 'gateRenal', urine: 'gateUrine', magnesium: 'gateMagnesium', ecg: 'gateEcg', product: 'gateProduct' };
+const GATE_KEY: Record<string, keyof Copy> = { age: 'gateAge', weight: 'gateWeight', renal: 'gateRenal', urine: 'gateUrine', magnesium: 'gateMagnesium', ecg: 'gateEcg', product: 'gateProduct', interval: 'gateInterval' };
 const ACTIONS: (keyof Copy)[] = ['actAbcde', 'actEcg', 'actRenal', 'actUrine', 'actMg', 'actCauses', 'actConsult', 'actConfirm'];
 const severitySource = (population: Population) => (population === 'adult' ? 'SPS' : 'RCH');
 
@@ -68,6 +68,8 @@ export function PotassiumCheck({ guide, lang, sourceLanguage }: { guide: Canonic
   const field = 'mt-1 min-h-[44px] w-full rounded-lg border border-border px-2';
   const weightOk = /^\d+(?:[.,]\d+)?$/.test(weightKg.trim()) && Number(weightKg.trim().replace(',', '.')) > 0;
   const gateMissing = ORDER_GATE[population].filter((item) => (item === 'age' ? ageGroup !== 'child' : item === 'weight' ? !weightOk : !confirmed[item]));
+  // An erroneous or contradictory interval blocks the order outright: it cannot be cleared by confirming the gate.
+  if (result && (result.kind === 'hypo' || result.kind === 'hyper') && (result.intervalInvalid || result.intervalConflict)) gateMissing.push('interval');
   return (
     <section className="my-4 rounded-xl border-2 border-sky-700 p-4" data-testid="potassium-check" data-population={population} lang={entry?.htmlLang ?? lang} dir={entry?.dir ?? 'ltr'}>
       <h2 className="text-lg font-bold">{copy.title}</h2>
@@ -95,6 +97,7 @@ export function PotassiumCheck({ guide, lang, sourceLanguage }: { guide: Canonic
           <p className="text-base font-bold" data-testid="potassium-direction">{result.kind === 'hypo' ? copy.hypo : copy.hyper}</p>
           {result.kind === 'hyper' && result.ukkaSevere && <p className="font-semibold" data-testid="potassium-ukka">{copy.ukka}</p>}
           {result.intervalInvalid && <p className="text-sm font-semibold text-danger" data-testid="potassium-interval-warning">{copy.invalidInterval}</p>}
+          {result.intervalConflict && <p className="text-sm font-semibold text-danger" role="alert" data-testid="potassium-interval-conflict">{copy.intervalConflict}</p>}
           {result.kind === 'hypo' && <p className="text-sm font-semibold" data-testid="potassium-severity" data-severity={result.severity}>{copy[SEVERITY_KEY[result.severity]]}{result.severity !== 'below_interval' && ` (${severitySource(population)})`}</p>}
           {result.kind === 'hypo' && result.immediate && <div className="mt-2 rounded-lg border-2 border-danger bg-red-50 p-3" role="alert" data-testid="potassium-immediate">
             <p className="font-bold text-danger">{copy.immediateTitle}</p>
