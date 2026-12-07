@@ -1,13 +1,14 @@
 import { describe, expect, it, beforeEach } from 'vitest';
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { I18nextProvider } from 'react-i18next';
 import { MemoryRouter } from 'react-router-dom';
 import i18n, { LANGUAGES } from '../i18n';
 import { getCanonicalGuide, type CanonicalGuide } from './canonical';
-import { canonicalBlocks, translationCatalog } from './guideLanguage';
+import { canonicalBlocks, protectedTokens, translationCatalog } from './guideLanguage';
 import { GuideReader } from './GuideReader';
 import copyTable from './potassiumCheckCopy.json';
-import { checkPotassium, POTASSIUM_BLOCKS, type PotassiumInput } from './potassiumCheck';
+import protocol from './hypokalaemiaProtocol.json';
+import { checkPotassium, hypoSeverity, ORDER_GATE, POTASSIUM_BLOCKS, type PotassiumInput } from './potassiumCheck';
 
 const guide = (id: string) => getCanonicalGuide(id) as CanonicalGuide;
 const base: PotassiumInput = { population: 'adult', value: '1.2', unit: 'mmol/L', lower: '3.5', upper: '5.1', doubtful: false };
@@ -35,8 +36,54 @@ describe('issue #209 · K value check (logic)', () => {
     expect(checkPotassium({ ...base, unit: 'other' })).toEqual({ kind: 'invalid', issue: 'unit' });
     for (const value of ['', 'abc', '-1.2', '0', '1.2.3']) expect(checkPotassium({ ...base, value })).toEqual({ kind: 'invalid', issue: 'value' });
     expect(checkPotassium({ ...base, lower: '' })).toEqual({ kind: 'invalid', issue: 'interval' });
+    expect(checkPotassium({ ...base, lower: '', upper: '' })).toMatchObject({ kind: 'hypo', severity: 'severe', immediate: true });
+    expect(checkPotassium({ ...base, value: '4.2', lower: '', upper: '' })).toEqual({ kind: 'needs_interval', k: 4.2 });
+    expect(checkPotassium({ ...base, population: 'pediatric', value: '7.0', lower: '', upper: '' })).toEqual({ kind: 'needs_interval', k: 7 });
+    expect(checkPotassium({ ...base, value: '6.5', lower: '', upper: '' })).toMatchObject({ kind: 'hyper', ukkaSevere: true });
     expect(checkPotassium({ ...base, lower: '5.1', upper: '3.5' })).toEqual({ kind: 'invalid', issue: 'interval' });
     expect(checkPotassium({ ...base, doubtful: true })).toMatchObject({ kind: 'hypo', doubtful: true });
+  });
+  it('K 1.2 without interval, weight or forms: severe (adult, SPS) and critical (child, RCH), immediate in both', () => {
+    const adult = checkPotassium({ population: 'adult', value: '1,2', unit: 'mmol/L', lower: '', upper: '', doubtful: false });
+    const child = checkPotassium({ population: 'pediatric', value: '1.2', unit: 'mmol/L', lower: '', upper: '', doubtful: false });
+    expect(adult).toMatchObject({ kind: 'hypo', severity: 'severe', immediate: true });
+    expect(child).toMatchObject({ kind: 'hypo', severity: 'critical', immediate: true });
+    expect(child.kind === 'hypo' && child.missing).toContain('weight');
+  });
+  it('severity thresholds come from the cited source of each population', () => {
+    expect([3.4, 3.0, 2.9, 2.5, 2.4].map((k) => hypoSeverity('adult', k))).toEqual(['mild', 'mild', 'moderate', 'moderate', 'severe']);
+    expect([3.4, 3.1, 3.0, 2.5, 2.4, 2.0, 1.9].map((k) => hypoSeverity('pediatric', k))).toEqual(['mild', 'mild', 'moderate', 'moderate', 'severe', 'severe', 'critical']);
+    expect(hypoSeverity('adult', 3.5)).toBeUndefined();
+    expect(checkPotassium({ ...base, value: '3.6', lower: '3.7', upper: '5.1' })).toMatchObject({ kind: 'hypo', severity: 'below_interval', immediate: false });
+  });
+  it('neonates are out of scope; the paediatric order gate requires age group and weight, the adult one never weight', () => {
+    expect(checkPotassium({ ...base, population: 'pediatric', ageGroup: 'neonate' })).toEqual({ kind: 'out_of_scope', k: 1.2 });
+    expect(ORDER_GATE.pediatric).toEqual(expect.arrayContaining(['age', 'weight', 'renal', 'urine', 'magnesium', 'ecg', 'product']));
+    expect(ORDER_GATE.adult).not.toContain('weight');
+    expect(ORDER_GATE.adult).toEqual(expect.arrayContaining(['renal', 'urine', 'magnesium', 'ecg', 'product']));
+  });
+  it('protocol JSON: candidate, unreviewed, every step in 14 languages with the protected tokens of English', () => {
+    expect(protocol._meta).toMatchObject({ status: 'candidate', review: 'pending_clinical_review', runtime_allowed: false, reviewedBy: null, clinicalStatus: 'CLINICALLY_PENDING' });
+    for (const step of [...protocol.adult, ...protocol.pediatric] as { id: string; sources: string[]; text: Record<string, string> }[]) {
+      for (const key of step.sources) expect(Object.keys(protocol.sources), step.id).toContain(key);
+      for (const l of LANGUAGES) {
+        expect(step.text[l.code], `${step.id} ${l.code}`).toBeTruthy();
+        expect(protectedTokens(step.text[l.code]!), `${step.id} ${l.code}`).toBe(protectedTokens(step.text.en!));
+      }
+    }
+  });
+  it('protocol doses match the cited canonical module blocks; no mL/h figure, arrest regimen not adopted', () => {
+    const adultBlocks = canonicalBlocks(guide('potassium-emergencies').sectionBody).join(' ');
+    const childBlocks = canonicalBlocks(guide('pediatric-electrolyte-emergencies').sectionBody).join(' ');
+    const en = (list: { id: string; text: Record<string, string> }[], id: string) => list.find((s) => s.id === id)!.text.en!;
+    expect(adultBlocks).toMatch(/10 mmol\/h/);
+    expect(adultBlocks).toMatch(/20 mmol\/h/);
+    expect(en(protocol.adult, 'a_iv_rate')).toMatch(/10 mmol\/h.*20 mmol\/h/);
+    for (const token of ['1–2 mmol/kg', '20 mmol', '5 mmol/kg', '50 mmol']) expect(en(protocol.pediatric, 'p_oral')).toContain(token);
+    for (const token of [/0\.2 mmol\/kg\/h/, /10 mmol\/h/, /0\.4 mmol\/kg\/h/, /20 mmol\/h/]) { expect(childBlocks).toMatch(token); expect(en(protocol.pediatric, 'p_iv')).toMatch(token); }
+    expect(childBlocks).toMatch(/1(?:--|[–-])2 mmol\/kg\/dose, max 20 mmol\/dose/);
+    for (const step of [...protocol.adult, ...protocol.pediatric]) expect(step.text.en).not.toMatch(/\d\s?mL\/h/);
+    expect(en(protocol.adult, 'a_arrest')).toMatch(/not adopted/);
   });
   it('branch block indices point to the hypo/hyper paragraphs of each canonical module', () => {
     const adult = canonicalBlocks(guide('potassium-emergencies').sectionBody);
@@ -130,5 +177,87 @@ describe('issue #209 · K value check in the guide DOM', () => {
     expect(screen.getByTestId('potassium-direction')).toHaveTextContent(table[code]!.hypo!);
     expect(screen.getByTestId('potassium-blocks-pending')).toBeInTheDocument();
     expect(screen.getByTestId('potassium-check').textContent).not.toContain('For hypokalemia');
+    expect(screen.getByTestId('potassium-immediate')).toHaveTextContent(table[code]!.immediateTitle!);
+    const protocolBox = screen.getByTestId('potassium-protocol');
+    expect(protocolBox).toHaveAttribute('data-lang', code);
+    expect(screen.getByTestId('potassium-protocol-draft')).toBeInTheDocument();
+    const steps = within(protocolBox).getAllByRole('listitem').filter((li) => li.hasAttribute('data-step'));
+    expect(steps.map((li) => li.getAttribute('data-step'))).toEqual(protocol.adult.map((st) => st.id));
+    steps.forEach((li, i) => {
+      const text = (protocol.adult[i]!.text as Record<string, string>);
+      expect(li.textContent).toContain(text[code]);
+      expect(li.textContent).not.toContain(text.en!.slice(0, 30));
+    });
+    expect(screen.getByTestId('potassium-order-blocked')).toHaveTextContent(table[code]!.orderBlocked!);
+  });
+
+  const adultSteps = protocol.adult.map((st) => st.id), childSteps = protocol.pediatric.map((st) => st.id);
+  const stepIds = () => within(screen.getByTestId('potassium-protocol')).getAllByRole('listitem').filter((li) => li.hasAttribute('data-step')).map((li) => li.getAttribute('data-step'));
+
+  it.each(['en', 'es'])('%s adult · K 1.2 with no interval: immediate alert, full algorithm, order blocked until gate, still not released', async (code) => {
+    await act(async () => { await i18n.changeLanguage(code); });
+    view('potassium-emergencies', code);
+    enter({ value: code === 'es' ? '1,2' : '1.2' });
+    const result = screen.getByTestId('potassium-result');
+    expect(result).toHaveAttribute('data-kind', 'hypo');
+    expect(screen.getByTestId('potassium-severity')).toHaveAttribute('data-severity', 'severe');
+    expect(screen.getByTestId('potassium-severity')).toHaveTextContent('SPS');
+    const alert = screen.getByRole('alert');
+    expect(within(alert).getAllByRole('listitem')).toHaveLength(8);
+    expect(stepIds()).toEqual(adultSteps);
+    expect(screen.getByTestId('potassium-clinical-title')).toBeInTheDocument();
+    expect(screen.getByTestId('potassium-order-blocked').getAttribute('data-missing')).toBe('renal urine magnesium ecg product');
+    for (const item of ['renal', 'urine', 'magnesium', 'ecg', 'product']) fireEvent.click(screen.getByTestId(`potassium-gate-${item}`));
+    expect(screen.queryByTestId('potassium-order-blocked')).toBeNull();
+    expect(screen.getByTestId('potassium-order-pending')).toHaveTextContent('CLINICALLY_PENDING');
+    expect(result.textContent).not.toMatch(/\d\s?mL\/h/);
+    if (code === 'en') expect(screen.queryByTestId('potassium-protocol-draft')).toBeNull();
+  });
+
+  it('paediatric · K 1.2 with no interval and no weight: critical alert, paediatric algorithm only, age and weight block the order; neonate out of scope', async () => {
+    await act(async () => { await i18n.changeLanguage('es'); });
+    view('pediatric-electrolyte-emergencies', 'es');
+    enter({ value: '1,2' });
+    expect(screen.getByTestId('potassium-severity')).toHaveAttribute('data-severity', 'critical');
+    expect(screen.getByTestId('potassium-severity')).toHaveTextContent('RCH');
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByTestId('potassium-no-weight')).toBeInTheDocument();
+    expect(stepIds()).toEqual(childSteps);
+    expect(stepIds().some((id) => adultSteps.includes(id!))).toBe(false);
+    expect(screen.getByTestId('potassium-order-blocked').getAttribute('data-missing')).toBe('age weight renal urine magnesium ecg product');
+    enter({ age: 'child', weight: '18' });
+    expect(screen.getByTestId('potassium-order-blocked').getAttribute('data-missing')).toBe('renal urine magnesium ecg product');
+    enter({ age: 'neonate' });
+    expect(screen.getByTestId('potassium-result')).toHaveAttribute('data-kind', 'out_of_scope');
+    expect(screen.getByTestId('potassium-out-of-scope')).toBeInTheDocument();
+    expect(screen.queryByTestId('potassium-protocol')).toBeNull();
+    expect(screen.queryByTestId('potassium-order')).toBeNull();
+  });
+
+  it('negative controls: no interval for normal or high value, hyperkalaemia keeps its own branch, change of patient and language', async () => {
+    await act(async () => { await i18n.changeLanguage('en'); });
+    const { unmount } = view('potassium-emergencies', 'en');
+    enter({ value: '4.2' });
+    expect(screen.getByTestId('potassium-needs-interval')).toBeInTheDocument();
+    enter({ value: '6.8' });
+    expect(screen.getByTestId('potassium-result')).toHaveAttribute('data-kind', 'hyper');
+    expect(screen.queryByTestId('potassium-protocol')).toBeNull();
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(screen.queryByTestId('potassium-order')).toBeNull();
+    enter({ value: '2,8', lower: '3.5', upper: '5.1' });
+    expect(screen.getByTestId('potassium-severity')).toHaveAttribute('data-severity', 'moderate');
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(stepIds()).toEqual(adultSteps);
+    unmount();
+    view('pediatric-electrolyte-emergencies', 'en');
+    expect((screen.getByTestId('potassium-value') as HTMLInputElement).value).toBe('');
+    enter({ value: '7.0' });
+    expect(screen.getByTestId('potassium-needs-interval')).toBeInTheDocument();
+    cleanup();
+    await act(async () => { await i18n.changeLanguage('pt'); });
+    view('pediatric-electrolyte-emergencies', 'pt');
+    enter({ value: '1,2' });
+    const steps = within(screen.getByTestId('potassium-protocol')).getAllByRole('listitem').filter((li) => li.hasAttribute('data-step'));
+    expect(steps[0]!.textContent).toContain((protocol.pediatric[0]!.text as Record<string, string>).pt);
   });
 });

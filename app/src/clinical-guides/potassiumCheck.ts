@@ -1,23 +1,41 @@
 /**
  * Issue #209 · K value check (adult `potassium-emergencies`, pediatric `pediatric-electrolyte-emergencies`).
- * Classifies direction only against the laboratory reference interval entered by the clinician, plus the
- * UKKA adult threshold already present in the canonical module (K at least 6.5 mmol/L). It never computes a
- * dose, rate or volume and never releases a therapeutic order: no numeric severe-hypokalaemia threshold exists
- * in the canonical modules, so severity stays a clinical decision (owner SÍ/NO pending).
+ * Owner order 07/12/2026 16:19 UTC: K 1.2 mmol/L must show the hypokalaemia alert and the complete pathway at once,
+ * without a laboratory interval, weight or other forms. Severity uses only the literal thresholds of the cited
+ * sources (adult: NHS SPS 24 Nov 2026; paediatric: RCH Oct 2024), both defining hypokalaemia as K <3.5 mmol/L.
+ * The hyperkalaemia branch is unchanged: laboratory interval or the canonical adult UKKA threshold (K ≥6.5 mmol/L).
+ * No dose, rate, volume or mL/h is ever computed and no therapeutic order is released (CLINICALLY_PENDING).
  */
 export type Population = 'adult' | 'pediatric';
 export type PotassiumUnit = 'mmol/L' | 'mEq/L' | 'other';
-export type PotassiumInput = { population: Population; value: string; unit: PotassiumUnit; lower: string; upper: string; weightKg?: string; doubtful: boolean };
+export type AgeGroup = 'child' | 'neonate';
+export type HypoSeverity = 'mild' | 'moderate' | 'severe' | 'critical' | 'below_interval';
+export type PotassiumInput = { population: Population; value: string; unit: PotassiumUnit; lower: string; upper: string; weightKg?: string; ageGroup?: AgeGroup; doubtful: boolean };
 export type PotassiumResult =
   | { kind: 'invalid'; issue: 'value' | 'unit' | 'interval' }
+  | { kind: 'out_of_scope'; k: number }
   | { kind: 'normal'; k: number }
-  | { kind: 'hypo'; k: number; missing: string[]; doubtful: boolean }
+  | { kind: 'needs_interval'; k: number }
+  | { kind: 'hypo'; k: number; severity: HypoSeverity; immediate: boolean; missing: string[]; doubtful: boolean }
   | { kind: 'hyper'; k: number; ukkaSevere: boolean; missing: string[]; doubtful: boolean };
 
-/** Safety data the canonical modules require before any specific replacement or treatment. */
+/** Safety data required before any specific replacement or treatment can be ordered. */
 export const SAFETY_DATA = ['age', 'weight', 'renal', 'urine', 'ecg', 'magnesium', 'formulation', 'access', 'contraindications'] as const;
 /** UKKA July 2026 (adult module): severe hyperkalaemia, K at least 6.5 mmol/L. Not applied to children. */
 export const UKKA_ADULT_SEVERE_HYPERK = 6.5;
+/** Both sources: hypokalaemia is K <3.5 mmol/L. */
+export const HYPOKALAEMIA_BELOW = 3.5;
+
+/**
+ * Literal severity bands. Adult (SPS): mild 3.0–3.5, moderate 2.5–2.9, severe <2.5.
+ * Paediatric (RCH): mild 3.0–3.4, moderate 2.5–3.0, severe 2.0–2.4, critical <2.0; the shared 3.0 boundary is
+ * assigned to the more severe band (conservative choice recorded for clinical review).
+ */
+export function hypoSeverity(population: Population, k: number): Exclude<HypoSeverity, 'below_interval'> | undefined {
+  if (k >= HYPOKALAEMIA_BELOW) return undefined;
+  if (population === 'adult') return k < 2.5 ? 'severe' : k < 3.0 ? 'moderate' : 'mild';
+  return k < 2.0 ? 'critical' : k < 2.5 ? 'severe' : k <= 3.0 ? 'moderate' : 'mild';
+}
 
 const number = (raw: string | undefined): number | undefined => {
   const text = (raw ?? '').trim().replace(',', '.');
@@ -30,15 +48,22 @@ export function checkPotassium(input: PotassiumInput): PotassiumResult {
   if (input.unit === 'other') return { kind: 'invalid', issue: 'unit' };
   const k = number(input.value);
   if (k === undefined) return { kind: 'invalid', issue: 'value' };
+  // The interval is optional; if given it must be complete and ordered. No interval is ever assumed.
+  const hasLower = (input.lower ?? '').trim() !== '', hasUpper = (input.upper ?? '').trim() !== '';
   const lower = number(input.lower), upper = number(input.upper);
-  if (lower === undefined || upper === undefined || lower >= upper) return { kind: 'invalid', issue: 'interval' };
+  const interval = hasLower || hasUpper;
+  if (interval && (lower === undefined || upper === undefined || lower >= upper)) return { kind: 'invalid', issue: 'interval' };
+  // Neonates are outside the paediatric (beyond neonatal transition) pathway.
+  if (input.population === 'pediatric' && input.ageGroup === 'neonate') return { kind: 'out_of_scope', k };
   // mmol/L and mEq/L are identical for the monovalent K+ ion: no conversion is performed.
-  if (k >= lower && k <= upper) return { kind: 'normal', k };
-  const missing: string[] = SAFETY_DATA.filter((item) => item !== 'weight' || input.population === 'pediatric');
   const weight = number(input.weightKg);
-  const pending = input.population === 'pediatric' && weight !== undefined ? missing.filter((item) => item !== 'weight') : missing;
-  if (k < lower) return { kind: 'hypo', k, missing: pending, doubtful: input.doubtful };
-  return { kind: 'hyper', k, ukkaSevere: input.population === 'adult' && k >= UKKA_ADULT_SEVERE_HYPERK, missing: pending, doubtful: input.doubtful };
+  const missing: string[] = SAFETY_DATA.filter((item) => item !== 'weight' || (input.population === 'pediatric' && weight === undefined));
+  const severity = hypoSeverity(input.population, k);
+  if (severity) return { kind: 'hypo', k, severity, immediate: severity === 'severe' || severity === 'critical', missing, doubtful: input.doubtful };
+  if (interval && k < lower!) return { kind: 'hypo', k, severity: 'below_interval', immediate: false, missing, doubtful: input.doubtful };
+  const ukkaSevere = input.population === 'adult' && k >= UKKA_ADULT_SEVERE_HYPERK;
+  if ((interval && k > upper!) || ukkaSevere) return { kind: 'hyper', k, ukkaSevere, missing, doubtful: input.doubtful };
+  return interval ? { kind: 'normal', k } : { kind: 'needs_interval', k };
 }
 
 /** Canonical block indices (0-based, `- ` items of sectionBody) shown for each branch. */
@@ -50,3 +75,9 @@ export const POTASSIUM_BLOCKS: Record<Population, { guide: string; general: numb
 /** Population fixed by the guide itself: the adult and paediatric modules are never interchangeable. */
 export const potassiumPopulation = (id: string): Population | undefined =>
   (Object.keys(POTASSIUM_BLOCKS) as Population[]).find((population) => POTASSIUM_BLOCKS[population].guide === id);
+
+/** Focal order gate: data that must be confirmed before a replacement order could even be prepared. */
+export const ORDER_GATE: Record<Population, readonly string[]> = {
+  adult: ['renal', 'urine', 'magnesium', 'ecg', 'product'],
+  pediatric: ['age', 'weight', 'renal', 'urine', 'magnesium', 'ecg', 'product'],
+};
