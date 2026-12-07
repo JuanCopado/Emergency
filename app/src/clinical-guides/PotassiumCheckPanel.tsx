@@ -5,7 +5,7 @@ import { canonicalBlocks, guideLanguageState, translationCatalog } from './guide
 import { InlineSource } from './InlineSource';
 import copyTable from './potassiumCheckCopy.json';
 import protocol from './hypokalaemiaProtocol.json';
-import { checkPotassium, ORDER_GATE, POTASSIUM_BLOCKS, potassiumPopulation, type AgeGroup, type HypoSeverity, type Population, type PotassiumUnit } from './potassiumCheck';
+import { checkPotassium, ORDER_GATE, parsePositive, POTASSIUM_BLOCKS, potassiumPopulation, type AgeGroup, type HypoSeverity, type Population, type PotassiumUnit } from './potassiumCheck';
 
 type Copy = (typeof copyTable)['es'];
 type Step = { id: string; phase: string; sources: string[]; text: Record<string, string> };
@@ -66,7 +66,8 @@ export function PotassiumCheck({ guide, lang, sourceLanguage }: { guide: Canonic
   const indices = result?.kind === 'hypo' ? [...map.general, ...map.hypo] : result?.kind === 'hyper' ? [...map.general, ...map.hyper] : [];
   const blocks = indices.length ? branchBlocks(guide, lang, indices, sourceLanguage) : undefined;
   const field = 'mt-1 min-h-[44px] w-full rounded-lg border border-border px-2';
-  const weightOk = /^\d+(?:[.,]\d+)?$/.test(weightKg.trim()) && Number(weightKg.trim().replace(',', '.')) > 0;
+  // Work retest 7494872663: the gate uses the same validator as checkPotassium (an overflowing weight is never valid).
+  const weightOk = parsePositive(weightKg) !== undefined;
   const gateMissing = ORDER_GATE[population].filter((item) => (item === 'age' ? ageGroup !== 'child' : item === 'weight' ? !weightOk : !confirmed[item]));
   // An erroneous or contradictory interval blocks the order outright: it cannot be cleared by confirming the gate.
   if (result && (result.kind === 'hypo' || result.kind === 'hyper') && (result.intervalInvalid || result.intervalConflict)) gateMissing.push('interval');

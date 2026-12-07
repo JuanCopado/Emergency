@@ -346,6 +346,26 @@ describe('issue #209 · K value check in the guide DOM', () => {
     expect(screen.queryByTestId('potassium-order')).toBeNull();
   });
 
+  it('Work retest 7494872663: an overflowing paediatric weight keeps the weight reason in the gate, as in the logic', async () => {
+    await act(async () => { await i18n.changeLanguage('en'); });
+    view('pediatric-electrolyte-emergencies', 'en');
+    const overflow = '9'.repeat(310);
+    expect(Number(overflow)).toBe(Infinity);
+    enter({ value: '1.2', age: 'child', weight: overflow });
+    expect(screen.getByTestId('potassium-result')).toHaveAttribute('data-kind', 'hypo');
+    expect(screen.getByTestId('potassium-no-weight')).toBeInTheDocument();
+    for (const item of ['renal', 'urine', 'magnesium', 'ecg', 'product']) fireEvent.click(screen.getByTestId(`potassium-gate-${item}`));
+    expect(screen.getByTestId('potassium-order-blocked').getAttribute('data-missing')).toBe('weight');
+    for (const bad of ['0', '0,0', '-3', 'abc', '']) {
+      enter({ weight: bad });
+      expect(screen.getByTestId('potassium-order-blocked').getAttribute('data-missing'), bad).toBe('weight');
+    }
+    enter({ weight: '18,5' });
+    expect(screen.queryByTestId('potassium-order-blocked')).toBeNull();
+    expect(screen.queryByTestId('potassium-no-weight')).toBeNull();
+    expect(screen.getByTestId('potassium-order-pending')).toHaveTextContent('CLINICALLY_PENDING');
+  });
+
   it('negative controls: no interval for normal or high value, hyperkalaemia keeps its own branch, change of patient and language', async () => {
     await act(async () => { await i18n.changeLanguage('en'); });
     const { unmount } = view('potassium-emergencies', 'en');
