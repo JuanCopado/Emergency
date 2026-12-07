@@ -37,7 +37,8 @@ export function hypoSeverity(population: Population, k: number): Exclude<HypoSev
   return k < 2.0 ? 'critical' : k < 2.5 ? 'severe' : k < 3.0 ? 'moderate' : 'mild';
 }
 
-const number = (raw: string | undefined): number | undefined => {
+/** Single positive-number parser for K, interval and weight, shared by the logic and the panel (Work retest 7494872663). */
+export const parsePositive = (raw: string | undefined): number | undefined => {
   const text = (raw ?? '').trim().replace(',', '.');
   if (!/^\d+(?:\.\d+)?$/.test(text)) return undefined;
   const value = Number(text);
@@ -47,11 +48,11 @@ const number = (raw: string | undefined): number | undefined => {
 
 export function checkPotassium(input: PotassiumInput): PotassiumResult {
   if (input.unit === 'other') return { kind: 'invalid', issue: 'unit' };
-  const k = number(input.value);
+  const k = parsePositive(input.value);
   if (k === undefined) return { kind: 'invalid', issue: 'value' };
   // The interval is optional; if given it must be complete and ordered. No interval is ever assumed.
   const hasLower = (input.lower ?? '').trim() !== '', hasUpper = (input.upper ?? '').trim() !== '';
-  const lower = number(input.lower), upper = number(input.upper);
+  const lower = parsePositive(input.lower), upper = parsePositive(input.upper);
   // Neonates are outside the paediatric (beyond neonatal transition) pathway.
   if (input.population === 'pediatric' && input.ageGroup === 'neonate') return { kind: 'out_of_scope', k };
   // Work retest 07/12: an erroneous optional interval must not hide an alert defined by literal source thresholds.
@@ -60,7 +61,7 @@ export function checkPotassium(input: PotassiumInput): PotassiumResult {
   const interval = (hasLower || hasUpper) && !intervalInvalid;
   const flag = intervalInvalid ? ({ intervalInvalid: true } as const) : {};
   // mmol/L and mEq/L are identical for the monovalent K+ ion: no conversion is performed.
-  const weight = number(input.weightKg);
+  const weight = parsePositive(input.weightKg);
   const missing: string[] = SAFETY_DATA.filter((item) => item !== 'weight' || (input.population === 'pediatric' && weight === undefined));
   const severity = hypoSeverity(input.population, k);
   const ukkaSevere = input.population === 'adult' && k >= UKKA_ADULT_SEVERE_HYPERK;
