@@ -70,6 +70,7 @@ def regimens():
     # Each reviewed workflow is registered once. The former permanent blocks are
     # retained in Git history, not as competing executable contract definitions.
     rows += insulin_regimens() + sodium_regimens()
+    rows += potassium_regimens()
     rows += status_regimens() + reviewed_status(contract, field)
     rows += anaphylaxis_regimens() + reviewed_anaphylaxis(contract, field)
     rows += reversal_regimens() + reviewed_reversal(contract, field)
@@ -206,7 +207,87 @@ def anaphylaxis_regimens():
     return rows
 
 
-def reversal_regimens():
+def potassium_regimens():
+    """Potassium replacement regimens for severe hypokalaemia (K < 2.5 mmol/L)."""
+    rows = []
+    # Common potassium product fields
+    kcl_product = [
+        field('concentration', 'Concentración del producto KCl (mmol/mL; ej. 15% = 2, 7.45% = 1)', 'number', positive=True),
+        field('product_verified', 'Producto KCl exacto y concentración verificada', expected=True),
+    ]
+    # Adult IV potassium replacement (emergency)
+    rows.append(contract('potassium-iv-emergency-adult', 'Hipopotasemia grave — KCl IV emergencia (adulto)',
+        'potassium', 'KCl IV', 'Cloruro potásico', 'renal-metabolic.md', 'potassium-emergencies',
+        ['KCl 20--40 mmol/h vía central con ECG continuo', 'KCl 10--20 mmol/h vía periférica (conc. ≤40 mmol/L)', 'Nunca bolo IV'],
+        kcl_product + [
+            field('weight_kg', 'Peso verificado (kg)', 'number', positive=True),
+            field('potassium_mmol_l', 'Potasio sérico actual (mmol/L)', 'number', positive=True, exclusive_maximum=2.5),
+            field('magnesium_corrected', 'Magnesio corregido o en corrección concomitante', expected=True),
+            field('access_type', 'Tipo de acceso', 'choice', options=['central', 'peripheral'], expected='central'),
+            field('concentration', 'Concentración final verificada (mmol/mL)', 'number', positive=True),
+            field('rate_mmol_h', 'Velocidad de reposición prescrita (mmol/h)', 'number', positive=True),
+            field('pump_verified', 'Bomba de perfusión controlada y verificada', expected=True),
+            field('ecg_monitoring', 'Monitorización ECG continua confirmada', expected=True),
+        ],
+        model='potassium_emergency', dose_unit='mmol/h',
+        concentration={'value': 1, 'unit': 'mmol/mL', 'role': 'final'},
+        preparation='KCl en NaCl 0.9%: verificar concentración final (mmol/mL). Ej.: KCl 20 mmol en 100 mL NaCl 0.9% = 0,2 mmol/mL; KCl 40 mmol en 100 mL = 0,4 mmol/mL. Volumen final declarado explícitamente.',
+        administration='Perfusión IV continua mediante bomba controlada. Vía central para >20 mmol/h o conc. >40 mmol/L. Vía periférica ≤20 mmol/h y ≤40 mmol/L. ECG continuo obligatorio. Revisar K sérico a 1, 2, 4, 6, 12, 24 h.',
+        limitations=['Nunca bolo IV de KCl. Nunca escribir solo mL sin mmol y concentración final.',
+                     'Vía periférica: ≤20 mmol/h, conc. ≤40 mmol/L. Vía central: ≤40 mmol/h con ECG continuo.',
+                     'Corregir magnesio primero/concomitantemente. Insuficiencia renal: reducir dosis y monitorizar estrecho.',
+                     'Detener si K >5,5 mmol/L, ECG empeora o diuresis <0,5 mL/kg/h.',
+                     'No autoriza infusión de mantenimiento sin pauta explícita.']),
+    # Adult oral potassium replacement
+    rows.append(contract('potassium-oral-adult', 'Hipopotasemia — KCl oral (adulto)',
+        'potassium', 'KCl oral', 'Cloruro potásico', 'renal-metabolic.md', 'potassium-emergencies',
+        ['KCl 10--20 mmol VO 3--4 veces/día (K > 2,5 mmol/L, absorción GI intacta)'],
+        kcl_product + [
+            field('potassium_mmol_l', 'Potasio sérico actual (mmol/L)', 'number', positive=True),
+            field('gi_absorption_intact', 'Absorción GI intacta confirmada', expected=True),
+            field('dose_mmol', 'Dosis por toma (mmol)', 'number', minimum=10, maximum=20),
+            field('frequency_daily', 'Frecuencia (veces/día)', 'number', minimum=3, maximum=4),
+        ],
+        model='potassium_oral', dose_unit='mmol',
+        administration='KCl 10--20 mmol VO 3--4 veces/día. Preferible cuando K > 2,5 mmol/L y absorción GI intacta. Contabilizar pérdidas continuas.',
+        limitations=['Solo si absorción GI intacta y K > 2,5 mmol/L. No sustituye reposición IV en emergencia.',
+                     'Monitorizar K sérico y función renal.']),
+    # Pediatric IV potassium replacement (weight-based)
+    rows.append(contract('potassium-iv-emergency-pediatric', 'Hipopotasemia grave — KCl IV emergencia (pediatría)',
+        'potassium', 'KCl IV', 'Cloruro potásico', 'renal-metabolic.md', 'potassium-emergencies',
+        ['KCl IV 0,5 mmol/kg/h (máx 1 mmol/kg/h) vía central con ECG continuo', 'Conc. ≤40 mmol/L'],
+        kcl_product + [
+            field('weight_kg', 'Peso verificado (kg)', 'number', positive=True),
+            field('age_months', 'Edad verificada (meses)', 'number', minimum=0),
+            field('potassium_mmol_l', 'Potasio sérico actual (mmol/L)', 'number', positive=True, exclusive_maximum=2.5),
+            field('magnesium_corrected', 'Magnesio corregido o en corrección concomitante', expected=True),
+            field('concentration', 'Concentración final verificada (mmol/mL; ej. KCl 7.45% = 1 mmol/mL)', 'number', positive=True),
+            field('rate_mmol_kg_h', 'Velocidad prescrita (mmol/kg/h)', 'number', minimum=0.1, maximum=1),
+            field('pump_verified', 'Bomba de perfusión controlada y verificada', expected=True),
+            field('ecg_monitoring', 'Monitorización ECG continua confirmada', expected=True),
+        ],
+        model='potassium_emergency_pediatric', dose_unit='mmol/kg/h',
+        concentration={'value': 1, 'unit': 'mmol/mL', 'role': 'final'},
+        preparation='KCl en NaCl 0.9% pediátrico: verificar concentración final. Ej.: KCl 7.45% = 1 mmol/mL. Calcular mL/h = (mmol/kg/h x peso_kg) / mmol/mL. Volumen final declarado explícitamente.',
+        administration='Perfusión IV continua mediante bomba controlada. Vía central obligada para emergencia. ECG continuo obligatorio. Revisar K sérico a 1, 2, 4, 6, 12, 24 h. Corregir magnesio concomitante.',
+        limitations=['Nunca bolo IV de KCl. Vía central obligada. Conc. ≤40 mmol/L. ECG continuo obligatorio.',
+                     'Corregir magnesio primero/concomitantemente. Dosis por peso verificada. Monitorizar K, Mg, Ca, ECG, diuresis.',
+                     'Detener si K >5,5 mmol/L, ECG empeora o diuresis <0,5 mL/kg/h.']),
+    # Pediatric oral potassium replacement
+    rows.append(contract('potassium-oral-pediatric', 'Hipopotasemia — KCl oral (pediatría)',
+        'potassium', 'KCl oral', 'Cloruro potásico', 'renal-metabolic.md', 'potassium-emergencies',
+        ['KCl 0,5--1 mmol/kg/dosis VO 3--4 veces/día (máx 1 mmol/kg/dosis)'],
+        kcl_product + [
+            field('weight_kg', 'Peso verificado (kg)', 'number', positive=True),
+            field('age_months', 'Edad verificada (meses)', 'number', minimum=0),
+            field('potassium_mmol_l', 'Potasio sérico actual (mmol/L)', 'number', positive=True),
+            field('dose_mmol_kg', 'Dosis por toma (mmol/kg)', 'number', minimum=0.5, maximum=1),
+            field('frequency_daily', 'Frecuencia (veces/día)', 'number', minimum=3, maximum=4),
+        ],
+        model='potassium_oral_pediatric', dose_unit='mmol/kg',
+        administration='KCl 0,5--1 mmol/kg/dosis VO 3--4 veces/día (máx 1 mmol/kg/dosis). Preferible si absorción GI intacta.',
+        limitations=['Solo si absorción GI intacta. No sustituye reposición IV en emergencia. Dosis por peso verificada.']),
+    return rows
     rows = []
     agents = ['dabigatran', 'apixaban', 'rivaroxaban', 'ufh', 'enoxaparin', 'edoxaban', 'fondaparinux', 'other', 'unknown']
     def add(key, label, drug, agent, anchors, extra, **values):

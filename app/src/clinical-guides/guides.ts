@@ -82,6 +82,36 @@ export const clinicalGuides: ClinicalGuide[] = [
     ],
     confirmation: ['ABCs estabilizados', 'Glucosa conocida', 'Etiologías críticas consideradas', 'Plan diagnóstico y de monitorización definido']
   },
+  {
+    id: 'hypokalemia',
+    title: 'Hipopotasemia grave (K < 2,5 mmol/L)',
+    subtitle: 'Reposición urgente de potasio en adultos y pediatría',
+    sourceModule: 'potassium-emergencies',
+    sourcePath: 'clinical/modules/renal-metabolic.md',
+    status: 'yellow',
+    reviewedAt: '2026-12-07',
+    references: ['Módulo canónico potassium-emergencies', 'UKKA 2026', 'ESC 2024', 'AHA/ACC 2023'],
+    steps: [
+      { title: '1. Confirmar gravedad', body: 'K sérico < 2,5 mmol/L (ej. 1,2 mmol/L) con síntomas (debilidad, arritmia, íleo) o cambios ECG (ondas U, depresión ST, prolongación QT, aplanamiento T). Repetir muestra no hemolizada si resultado inesperado, no retrasar tratamiento.' },
+      { title: '2. ECG y monitorización continua', body: 'Obtener ECG 12 derivaciones inmediato. Monitorización cardíaca continua obligatoria durante toda la reposición IV. Buscar ondas U prominentes, depresión ST, aplanamiento T, prolongación QT.' },
+      { title: '3. Corregir magnesio primero', body: 'Hipomagnesemia impide corrección del potasio y predispone a arritmia. Corregir Mg primero o concomitantemente: MgSO₄ 2 g (8 mmol) IV 10-15 min con monitorización ECG/TA. Sin Mg, el K no se corrige.' },
+      { title: '4. Acceso y preparación', body: 'Vía central obligada para emergencia (K 1,2 mmol/L). Vía periférica solo si K > 2,5 mmol/L y ≤20 mmol/h. Verificar producto exacto (KCl 15% = 2 mmol/mL, KCl 7,45% = 1 mmol/mL). Calcular volumen final: mmol prescritos / mmol por mL verificado.' },
+      { title: '5. Reposición IV adulto (K 1,2 mmol/L)', body: '20-40 mmol/h vía central con ECG continuo y bomba controlada. Concentración ≤40 mmol/L. Preparación práctica: KCl 40 mmol en 100 mL NaCl 0,9% (0,4 mmol/mL) a 50 mL/h = 20 mmol/h; o 20 mmol en 100 mL (0,2 mmol/mL) a 100 mL/h = 20 mmol/h. Vía periférica máx 20 mmol/h y ≤40 mmol/L. Monitorizar K a 1, 2, 4, 6, 12, 24 h.' },
+      { title: '6. Reposición IV pediatría (basada en peso)', body: '0,5 mmol/kg/h (máx 1 mmol/kg/h) vía central con ECG continuo. Conc. ≤40 mmol/L. Verificar peso, concentración producto (KCl 7,45% = 1 mmol/mL). Calcular mL/h = (mmol/kg/h × peso_kg) / mmol/mL. Monitorizar K, Mg, Ca, ECG, diuresis.' },
+      { title: '7. Reposición oral (cuando K > 2,5 mmol/L y absorción GI intacta)', body: 'Adulto: KCl 10-20 mmol VO 3-4 veces/día. Pediátrico: 0,5-1 mmol/kg/dosis VO 3-4 veces/día (máx 1 mmol/kg/dosis). Solo si absorción GI intacta y K > 2,5 mmol/L. Contabilizar pérdidas continuas.' },
+      { title: '8. Monitorización y seguridad', body: 'ECG continuo obligatorio durante reposición IV. K sérico a 1, 2, 4, 6, 12, 24 h. Mg, Ca, creatinina, diuresis, ritmo ECG. Detener/ralentizar si K > 5,5 mmol/L, ECG empeora, función renal empeora o diuresis <0,5 mL/kg/h. Nunca bolo IV. Nunca mL sin mmol y conc. final.' },
+      { title: '9. Causas y prevención', body: 'Identificar causa: diuréticos, pérdidas GI, trastornos tubulares renales, redistribución intracelular. Revisar medicación (diuréticos, laxantes, insulina, betagonistas). Plan de prevención y seguimiento.' },
+    ],
+    stopPoints: [
+      'Nunca bolo IV de potasio. Nunca escribir solo mL sin mmol y concentración final.',
+      'Vía periférica: ≤20 mmol/h, conc. ≤40 mmol/L. Vía central: ≤40 mmol/h con ECG continuo.',
+      'Corregir magnesio primero/concomitantemente. Insuficiencia renal: reducir dosis y monitorizar estrecho.',
+      'Detener si K >5,5 mmol/L, ECG empeora o diuresis <0,5 mL/kg/h.',
+      'No autoriza infusión de mantenimiento sin pauta explícita.',
+      'Pediatría: vía central obligada, dosis por peso verificada, conc. ≤40 mmol/L, ECG continuo.'
+    ],
+    confirmation: ['K sérico confirmado < 2,5 mmol/L', 'Magnesio corregido/concomitante', 'Acceso central verificado', 'ECG continuo activo', 'Bomba controlada y concentración verificada', 'K sérico a 1, 2, 4, 6, 12, 24 h programado']
+  },
 ];
 
 export const getClinicalGuide = (id: string) => clinicalGuides.find((guide) => guide.id === id);
