@@ -191,6 +191,33 @@ describe('addendum review against the reconciled history', () => {
       `${base}\nClCr al alta:\n45 mL/min.`, `${base}\nClCr al alta:\n28 mL/min ${addendumLabel('es', 'crcl', '28 mL/min', '45 mL/min')}.`,
       `Nota inicial.\n${base}`]) expect(run(report), report).toEqual([]);
   });
+  // Work 07/12 (retest 8a820375, WORK-DELETE-CONTEXT): deleting only a history line changes the context of the next one.
+  it('blocks an unchanged history line whose previous line was deleted, with neutral deletion controls', () => {
+    const base = 'ClCr al alta:\nClCr previo:\n28 mL/min.\nClCr vigente: 45 mL/min.';
+    const run = (report: string) => addendumConflicts(addedLines(report, base), crcl, report, base);
+    const deleted = 'ClCr al alta:\n28 mL/min.\nClCr vigente: 45 mL/min.';
+    expect(addedLines(deleted, base)).toEqual([]);
+    expect(run(deleted)).toEqual([{ field: 'crcl', line: '28 mL/min.', stale: '28 mL/min', current: '45 mL/min', at: 9, row: 1 }]);
+    expect(reviewedLineIndices(deleted, base)).toEqual([1]);
+    // Same text written as a new addendum blocks too (unchanged behaviour).
+    expect(run(`${base}\nClCr al alta:\n28 mL/min.`)).toHaveLength(1);
+    // Neutral deletions: an unrelated line, the last line, the first line, or a deletion that leaves a historical label before the value.
+    const neutral = 'ClCr previo:\nNota de evolución.\n28 mL/min.\nSin fiebre.\nClCr vigente: 45 mL/min.';
+    const runNeutral = (report: string) => addendumConflicts(addedLines(report, neutral), crcl, report, neutral);
+    for (const report of ['ClCr previo:\nNota de evolución.\n28 mL/min.\nClCr vigente: 45 mL/min.', 'ClCr previo:\nNota de evolución.\n28 mL/min.\nSin fiebre.',
+      'Nota de evolución.\n28 mL/min.\nSin fiebre.\nClCr vigente: 45 mL/min.', 'ClCr previo:\n28 mL/min.\nSin fiebre.\nClCr vigente: 45 mL/min.', neutral]) {
+      expect(runNeutral(report), report).toEqual([]);
+    }
+  });
+  // Work 07/12 (lectura estática de 8a820375): two identical conflicts on different rows must keep distinct React keys.
+  it('identical conflicts on different rows differ only by row, which the projection key includes', () => {
+    const base = 'Historia base.';
+    const report = `${base}\nClCr al alta:\n28 mL/min.\nClCr al alta:\n28 mL/min.`;
+    const conflicts = addendumConflicts(addedLines(report, base), crcl, report, base);
+    expect(conflicts.map(item => item.row)).toEqual([2, 4]);
+    const keys = conflicts.map(item => `${item.field}-${item.row ?? -1}-${item.at}-${item.line}`);
+    expect(new Set(keys).size).toBe(2);
+  });
   // Gemini 07/12 (retest 656babec, DUP-07): the same line added twice, once without a field name and once after one. The
   // conflict carries the position of the copy in conflict, so the label goes on that copy and not on the first match.
   it('locates the conflicting copy of a line added twice', () => {

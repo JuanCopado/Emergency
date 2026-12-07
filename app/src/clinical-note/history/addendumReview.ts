@@ -127,6 +127,11 @@ function nonEmptyLines(text: string): string[] {
  * history line written again elsewhere, or moved, is an added occurrence and is reviewed like any other added line.
  */
 export function addedLineIndices(report: string, historyText: string): number[] {
+  return lineMatches(report, historyText).flatMap((match, index) => (match < 0 ? [index] : []));
+}
+
+/** For each non-empty trimmed line of `report`, the position of the history line it is matched to in order, or -1 (added). */
+function lineMatches(report: string, historyText: string): number[] {
   const a = nonEmptyLines(report), b = nonEmptyLines(historyText);
   let head = 0;
   while (head < a.length && head < b.length && a[head] === b[head]) head++;
@@ -141,14 +146,28 @@ export function addedLineIndices(report: string, historyText: string): number[] 
       table[i * width + j] = a[head + i] === b[head + j] ? cell(i + 1, j + 1) + 1 : Math.max(cell(i + 1, j), cell(i, j + 1));
     }
   }
-  const added: number[] = [];
+  const matches = Array.from({ length: a.length }, (_, index) => (index < head ? index : -1));
+  for (let t = 0; t < tail; t++) matches[a.length - 1 - t] = b.length - 1 - t;
   let i = 0, j = 0;
   while (i < n) {
-    if (j < m && a[head + i] === b[head + j]) { i++; j++; }
+    if (j < m && a[head + i] === b[head + j]) matches[head + i++] = head + j++;
     else if (j < m && cell(i, j + 1) >= cell(i + 1, j)) j++;
-    else added.push(head + i++);
+    else i++;
   }
-  return added;
+  return matches;
+}
+
+/**
+ * Work 07/12 (retest 8a820375, WORK-DELETE-CONTEXT): unchanged history lines whose previous line changed because history
+ * lines were deleted right before them («ClCr al alta:\nClCr previo:\n28 mL/min.» with «ClCr previo:» removed). They are
+ * read in a new context like a line after an inserted field name. A line right after an added line is already reviewed.
+ */
+function recontextualizedLineIndices(report: string, historyText: string): number[] {
+  const matches = lineMatches(report, historyText);
+  return matches.flatMap((match, index) => {
+    const previous = index > 0 ? matches[index - 1]! : undefined;
+    return match >= 0 && previous !== undefined && previous >= 0 && previous !== match - 1 ? [index] : [];
+  });
 }
 
 /**
@@ -160,6 +179,7 @@ export function reviewedLineIndices(report: string, historyText: string): number
   const total = nonEmptyLines(report).length;
   const positions = new Set(added);
   for (const index of added) if (index + 1 < total) positions.add(index + 1);
+  for (const index of recontextualizedLineIndices(report, historyText)) positions.add(index);
   return [...positions].sort((a, b) => a - b);
 }
 
@@ -193,6 +213,11 @@ export function addendumConflicts(lines: readonly string[], reconciliation: Reco
     : lines.map(line => { const index = reportLines.indexOf(line, cursor); if (index >= 0) cursor = index + 1; return { line, index }; });
   const addedAt = new Set(items.map(item => item.index));
   const atRow = (row: number) => (conflict: AddendumConflict): AddendumConflict => (row >= 0 ? { ...conflict, row } : conflict);
+  if (report !== undefined && historyText !== undefined) {
+    for (const index of recontextualizedLineIndices(report, historyText)) {
+      conflicts.push(...continuationConflicts(reportLines[index]!, reportLines[index - 1], reconciliation).map(atRow(index)));
+    }
+  }
   for (const { line, index } of items) {
     conflicts.push(...continuationConflicts(line, index > 0 ? reportLines[index - 1] : undefined, reconciliation).map(atRow(index)));
     // An unchanged history line right after an added field name is read in that new context («ClCr al alta:» inserted
