@@ -15,8 +15,8 @@ export type PotassiumResult =
   | { kind: 'invalid'; issue: 'value' | 'unit' | 'interval' }
   | { kind: 'out_of_scope'; k: number }
   | { kind: 'normal'; k: number }
-  | { kind: 'needs_interval'; k: number }
-  | { kind: 'hypo'; k: number; severity: HypoSeverity; immediate: boolean; missing: string[]; doubtful: boolean; intervalInvalid?: true; intervalConflict?: true }
+  | { kind: 'needs_interval'; k: number; intervalImplausible?: true }
+  | { kind: 'hypo'; k: number; severity: HypoSeverity; immediate: boolean; missing: string[]; doubtful: boolean; intervalInvalid?: true; intervalConflict?: true; intervalImplausible?: true }
   | { kind: 'hyper'; k: number; ukkaSevere: boolean; missing: string[]; doubtful: boolean; intervalInvalid?: true; intervalConflict?: true };
 
 /** Safety data required before any specific replacement or treatment can be ordered. */
@@ -58,8 +58,12 @@ export function checkPotassium(input: PotassiumInput): PotassiumResult {
   // Work retest 07/12: an erroneous optional interval must not hide an alert defined by literal source thresholds.
   // It is then ignored for classification and flagged; without a literal-threshold result it stays invalid.
   const intervalInvalid = (hasLower || hasUpper) && (lower === undefined || upper === undefined || lower >= upper);
-  const interval = (hasLower || hasUpper) && !intervalInvalid;
-  const flag = intervalInvalid ? ({ intervalInvalid: true } as const) : {};
+  const validInterval = (hasLower || hasUpper) && !intervalInvalid;
+  // Owner decision DEC-209-E1 (07/12/2026): a paediatric interval whose lower limit is above the source hypokalaemia
+  // threshold (RCH: K <3.5 mmol/L) is implausible. It is warned and never used to classify; thresholds are unchanged.
+  const implausible = input.population === 'pediatric' && validInterval && lower! > HYPOKALAEMIA_BELOW;
+  const interval = validInterval && !implausible;
+  const flag = intervalInvalid ? ({ intervalInvalid: true } as const) : implausible ? ({ intervalImplausible: true } as const) : {};
   // mmol/L and mEq/L are identical for the monovalent K+ ion: no conversion is performed.
   const weight = parsePositive(input.weightKg);
   const missing: string[] = SAFETY_DATA.filter((item) => item !== 'weight' || (input.population === 'pediatric' && weight === undefined));
@@ -74,6 +78,7 @@ export function checkPotassium(input: PotassiumInput): PotassiumResult {
   if (interval && k < lower!) return { kind: 'hypo', k, severity: 'below_interval', immediate: false, missing, doubtful: input.doubtful };
   if (interval && k > upper!) return { kind: 'hyper', k, ukkaSevere, missing, doubtful: input.doubtful };
   if (intervalInvalid) return { kind: 'invalid', issue: 'interval' };
+  if (implausible) return { kind: 'needs_interval', k, intervalImplausible: true };
   return interval ? { kind: 'normal', k } : { kind: 'needs_interval', k };
 }
 

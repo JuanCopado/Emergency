@@ -70,7 +70,7 @@ export function PotassiumCheck({ guide, lang, sourceLanguage }: { guide: Canonic
   const weightOk = parsePositive(weightKg) !== undefined;
   const gateMissing = ORDER_GATE[population].filter((item) => (item === 'age' ? ageGroup !== 'child' : item === 'weight' ? !weightOk : !confirmed[item]));
   // An erroneous or contradictory interval blocks the order outright: it cannot be cleared by confirming the gate.
-  if (result && (result.kind === 'hypo' || result.kind === 'hyper') && (result.intervalInvalid || result.intervalConflict)) gateMissing.push('interval');
+  if (result && (result.kind === 'hypo' || result.kind === 'hyper') && (result.intervalInvalid || result.intervalConflict || (result.kind === 'hypo' && result.intervalImplausible))) gateMissing.push('interval');
   return (
     <section className="my-4 rounded-xl border-2 border-sky-700 p-4" data-testid="potassium-check" data-population={population} lang={entry?.htmlLang ?? lang} dir={entry?.dir ?? 'ltr'}>
       <h2 className="text-lg font-bold">{copy.title}</h2>
@@ -93,6 +93,7 @@ export function PotassiumCheck({ guide, lang, sourceLanguage }: { guide: Canonic
         {result.kind === 'invalid' && <p className="font-semibold text-danger">{result.issue === 'unit' ? copy.invalidUnit : result.issue === 'value' ? copy.invalidValue : copy.invalidInterval}</p>}
         {result.kind === 'normal' && <p className="font-semibold">{copy.normal}</p>}
         {result.kind === 'needs_interval' && <p className="font-semibold" data-testid="potassium-needs-interval">{copy.needsInterval}</p>}
+        {(result.kind === 'needs_interval' || result.kind === 'hypo') && result.intervalImplausible && <p className="text-sm font-semibold text-danger" role="alert" data-testid="potassium-interval-implausible">{copy.intervalImplausible}</p>}
         {result.kind === 'out_of_scope' && <p className="font-semibold text-danger" data-testid="potassium-out-of-scope">{copy.outOfScope}</p>}
         {(result.kind === 'hypo' || result.kind === 'hyper') && <>
           <p className="text-base font-bold" data-testid="potassium-direction">{result.kind === 'hypo' ? copy.hypo : copy.hyper}</p>
