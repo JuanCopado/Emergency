@@ -179,3 +179,30 @@ describe('HC-LIBRE · free text -> structured clinical history', () => {
     expect(history.sections.background).toEqual([]);
   });
 });
+
+describe('Antigravity UX-02 · a value confirmed by the clinician is the only one shown as current', () => {
+  const batches = ['Varón de 70 años con TEP. Peso 78 kg.', 'Corrección de peso: peso actual 80 kg.', 'Nuevo pesaje confirmado: peso 82 kg.'];
+  const roleOf = (history: ClinicalHistory, text: string) => [...history.vitals, ...history.unclassified].find(entry => entry.text.includes(text))?.reconciliation?.role;
+
+  it('78 → corrected 80 → new weighing 82 confirmed as 82: 82 is the confirmed vital, 78 and 80 are superseded, in the history and the document', () => {
+    const pending = buildClinicalHistory(stateOf(batches));
+    expect(pending.reconciliation.weight).toMatchObject({ status: 'conflicted', options: ['80', '82'], calcAllowed: false });
+    expect(roleOf(pending, '80 kg')).toBe('conflicted');
+    const history = buildClinicalHistory(stateOf(batches), [{ field: 'weight', value: '82', fingerprint: pending.reconciliation.weight.fingerprint }]);
+    expect(history.reconciliation.weight).toMatchObject({ status: 'reconciled', value: '82', calcAllowed: true });
+    expect([roleOf(history, '78 kg'), roleOf(history, '80 kg'), roleOf(history, '82 kg')]).toEqual(['superseded', 'superseded', 'correction_confirmed']);
+    expect(history.unclassified.some(entry => entry.text.includes('82 kg'))).toBe(false);
+    const lines = renderHistory(history, { language: 'es' }).split('\n');
+    expect(lines.find(line => line.includes('peso 82 kg'))).toContain('valor vigente confirmado por el médico');
+    expect(lines.find(line => line.includes('peso actual 80 kg'))).not.toContain('vigente');
+  });
+
+  it('choosing the corrected value keeps it confirmed and the later weighing superseded; a single correction is unchanged', () => {
+    const pending = buildClinicalHistory(stateOf(batches));
+    const history = buildClinicalHistory(stateOf(batches), [{ field: 'weight', value: '80', fingerprint: pending.reconciliation.weight.fingerprint }]);
+    expect([roleOf(history, '78 kg'), roleOf(history, '80 kg'), roleOf(history, '82 kg')]).toEqual(['superseded', 'correction_confirmed', 'superseded']);
+    const two = batches.slice(0, 2);
+    const single = buildClinicalHistory(stateOf(two), [{ field: 'weight', value: '80', fingerprint: buildClinicalHistory(stateOf(two)).reconciliation.weight.fingerprint }]);
+    expect([roleOf(single, '78 kg'), roleOf(single, '80 kg')]).toEqual(['superseded', 'correction_confirmed']);
+  });
+});

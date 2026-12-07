@@ -426,9 +426,16 @@ export function buildClinicalHistory(state: IntegrationState, receipts: ReconRec
       const current = roles.get(key);
       roles.set(key, { role: current?.role ?? role, fields: [...new Set([...(current?.fields ?? []), field.field])] });
     };
+    // Antigravity UX-02: once the clinician confirms a value, only the fragment that states it is the confirmed one; every other fragment, earlier
+    // corrections included, is superseded. «Peso 78 kg» → «Corrección: peso 80 kg» → «Nuevo pesaje: 82 kg» confirmed as 82 never shows 80 as current.
+    if (field.status === 'reconciled') {
+      const chosen = new Set(field.observations.filter(observation => observation.value === field.value && observation.role !== 'correction_old').map(observation => observation.sourceId));
+      for (const observation of field.observations) mark(observation.sourceId, chosen.has(observation.sourceId) ? 'correction_confirmed' : 'superseded');
+      continue;
+    }
     for (const observation of field.observations) {
-      const correction = observation.role === 'correction_new' || observation.role === 'correction_mention' || observation.role === 'correction_old';
-      if (correction) mark(observation.sourceId, field.status === 'reconciled' ? 'correction_confirmed' : field.status === 'conflicted' ? 'conflicted' : 'correction_pending');
+      const correction =observation.role === 'correction_new' || observation.role === 'correction_mention' || observation.role === 'correction_old';
+      if (correction) mark(observation.sourceId, field.status === 'conflicted' ? 'conflicted' : 'correction_pending');
       else if (field.superseded.includes(observation)) mark(observation.sourceId, 'superseded');
       else if (field.status === 'conflicted') mark(observation.sourceId, 'conflicted');
     }
@@ -436,7 +443,8 @@ export function buildClinicalHistory(state: IntegrationState, receipts: ReconRec
   const entries = visible.map(item => ({ ...entryOf(item, state, batches), ...(roles.has(item.key) ? { reconciliation: roles.get(item.key)! } : {}) }));
   // A written correction of a vital value («Correção: peso real medido 80 kg (não 78 kg)») is shown with the vital it corrects.
   const vitalCorrections = new Set(Object.values(reconciliation).filter(field => field.field === 'weight' || field.field === 'bp')
-    .flatMap(field => field.observations.filter(observation => observation.role === 'correction_new' || observation.role === 'correction_old').map(observation => observation.sourceId)));
+    .flatMap(field => field.observations.filter(observation => observation.role === 'correction_new' || observation.role === 'correction_old'
+      || (field.status === 'reconciled' && observation.value === field.value)).map(observation => observation.sourceId)));
   const byKey = new Map(entries.map(entry => [entry.key, entry]));
   const chronological = (list: Entry[]) => [...list].sort((a, b) => {
     const ka = a.date ? `${a.date}T${a.time ?? '00:00'}` : ''; const kb = b.date ? `${b.date}T${b.time ?? '00:00'}` : '';
