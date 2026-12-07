@@ -10,22 +10,30 @@ import { GuideReader } from './GuideReader';
 
 // Issue #209 · first P1 batch: the six existing canonical modules named by the owner.
 const P1 = ['pediatric-blood-transfusion-major-hemorrhage', 'pediatric-shock', 'pediatric-dehydration-shock', 'pediatric-major-trauma', 'potassium-emergencies', 'pediatric-electrolyte-emergencies'];
+// Issue #209 · batch 2 (risk order): time-critical paediatric therapeutic guides.
+const BATCH2 = ['pediatric-cardiac-arrest', 'pediatric-status-epilepticus', 'pediatric-sepsis'];
+const DRAFTED_GUIDES = [...P1, ...BATCH2];
 const guide = (id: string) => getCanonicalGuide(id) as CanonicalGuide;
 const DRAFTED = ['es', 'pt'];
 
 describe('issue #209 · treatment coverage in the active language', () => {
+  it('the catalog holds exactly the drafted batches; nothing is marked reviewed', () => {
+    expect(Object.keys(translationCatalog).sort()).toEqual([...DRAFTED_GUIDES].sort());
+    for (const file of Object.values(translationCatalog)) for (const locale of Object.values(file.locales)) expect(locale.reviewedBy).toBeNull();
+  });
+
   it('every manifest language has the coverage copy', () => {
     expect(Object.keys(copyTable).sort()).toEqual(LANGUAGES.map((l) => l.code).sort());
   });
 
-  it.each(P1)('%s · classifies all 14 languages as complete, pending or blocked', (id) => {
+  it.each(DRAFTED_GUIDES)('%s · classifies all 14 languages as complete, pending or blocked', (id) => {
     const states = Object.fromEntries(LANGUAGES.map((l) => [l.code, guideLanguageState(guide(id), l.code)]));
     expect(states.en).toMatchObject({ coverage: 'complete', reason: 'source_language' });
     for (const code of DRAFTED) expect(states[code]).toMatchObject({ coverage: 'pending', reason: 'draft' });
     for (const l of LANGUAGES.filter((l) => !['en', ...DRAFTED].includes(l.code))) expect(states[l.code]).toMatchObject({ coverage: 'pending', reason: 'no_translation' });
   });
 
-  it.each(P1)('%s · each draft is aligned 1:1 with the canonical blocks and keeps numbers and routes', (id) => {
+  it.each(DRAFTED_GUIDES)('%s · each draft is aligned 1:1 with the canonical blocks and keeps numbers and routes', (id) => {
     const source = canonicalBlocks(guide(id).sectionBody);
     for (const [code, locale] of Object.entries(translationCatalog[id]!.locales)) {
       expect(locale.review, code).toBe('machine_draft_unreviewed');

@@ -1,0 +1,112 @@
+{
+ "guideId": "pediatric-status-epilepticus",
+ "sourcePath": "clinical/modules/special-populations.md",
+ "sourceLanguage": "en",
+ "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c2cca156",
+     "text": "Estatus convulsivo: convulsión generalizada >=5 min o crisis recurrentes sin recuperación. Cronometrar la crisis; ABC, posición lateral/aspiración, oxígeno/SpO2 continua y monitorización cardiorrespiratoria, glucemia capilar, temperatura, acceso IV/IO sin retrasar la primera benzodiacepina. Buscar la causa (infección febril/meningitis, traumatismo, tóxicos, alteraciones metabólicas/electrolíticas, omisión de medicación anticrisis). Si no se recupera la conciencia tras cesar la crisis motora, considerar estatus no convulsivo/EEG."
+    },
+    {
+     "source": "6f217c4b",
+     "text": "**Control de glucosa HSE 2025:** si la glucemia capilar es **<2,6 mmol/L**, administrar **glucosa al 10% 3 mL/kg** y volver a medir la glucosa a los **10 min**, mientras se continúa el manejo de la crisis."
+    },
+    {
+     "source": "b7fd22ce",
+     "text": "Si existe un plan individualizado de crisis, seguirlo. Contar las benzodiacepinas prehospitalarias/domiciliarias: no administrar más de **2 dosis en total** para reducir la depresión respiratoria. Opciones de primera línea para edad >=1 mes:\n  - midazolam bucal **0,3 mg/kg**; tramos de dosis HSE: 1–3 meses 0,3 mg/kg (máx. 2,5 mg), 3–11 meses 2,5 mg, 1–4 años 5 mg, 5–9 años 7,5 mg, 10–17 años 10 mg;\n  - lorazepam IV **0,1 mg/kg (máx. 4 mg)**, diluido con un volumen igual de cloruro sódico al 0,9% y administrado lentamente;\n  - diazepam rectal **0,5 mg/kg (máx. 20 mg)** cuando no se dispone de las vías bucal/IV, usando la formulación/tramos de dosis locales.\n  Si persiste la crisis 5 min después de la primera benzodiacepina, administrar la segunda y última dosis de benzodiacepina. Vigilar la ventilación y estar preparado para soportar la vía aérea."
+    },
+    {
+     "source": "6c023066",
+     "text": "Si la crisis persiste tras 2 dosis de benzodiacepina / hacia los **15 min desde el inicio**, implicar con urgencia a pediatría sénior, anestesia/UCIP y administrar levetiracetam IV **40 mg/kg (máx. 3 g)**, diluido a **50 mg/mL** e infundido en **5 min**, según HSE 2025 y la política local de medicamentos. Puede administrarse una dosis de carga aunque el niño ya tome levetiracetam de mantenimiento."
+    },
+    {
+     "source": "00a05651",
+     "text": "Crisis persistente tras levetiracetam: el siguiente paso de HSE 2025 es fenitoína IV **20 mg/kg (máx. 2 g)** por una vena de gran calibre con monitorización ECG continua por el riesgo de arritmia/extravasación; después fenobarbital **20 mg/kg (máx. 1 g)** con anestesia/vía aérea preparadas. Un protocolo verificado y aprobado clínicamente para la organización y jurisdicción seleccionadas puede elegir otra vía equivalente de segunda/tercera línea; documentar su fuente y diferencias materiales antes del uso operativo."
+    },
+    {
+     "source": "aa01478d",
+     "text": "**Alternativas de neurología consultora en HSE 2025:** la lacosamida **10 mg/kg** puede usarse tras comentarlo con el especialista; el valproato sódico **20 mg/kg IV (máx. 3 g)** es otra opción. Evitar el valproato en disfunción hepática, enfermedad metabólica, pancreatitis, trombocitopenia, embarazo y en niños <2 años de etiología desconocida."
+    },
+    {
+     "source": "64155c13",
+     "text": "El estatus refractario requiere manejo en UCIP/cuidados críticos, control de la vía aérea cuando esté indicado y tratamiento guiado por EEG. No acumular benzodiacepinas repetidas ni permitir que la preparación de medicación o los intentos de acceso retrasen el tratamiento tiempo-dependiente."
+    },
+    {
+     "source": "5011213c",
+     "text": "Esta vía HSE abarca de **1 mes a 18 años** y excluye explícitamente a los neonatos <1 mes y a los niños con epilepsia establecida con aumento de crisis respecto a su situación basal; usar vías neonatales/especializadas individualizadas para esos grupos."
+    },
+    {
+     "source": "59476f5e",
+     "text": "Para el perfil de despliegue Portugal/Azores, la liberación operativa exige confirmar las presentaciones locales de midazolam bucal/lorazepam/diazepam, las concentraciones y estándares de infusión de levetiracetam/fenitoína/fenobarbital, la vía de traslado pediátrico/UCIP y el acceso a EEG. Estas comprobaciones se aplican a ese perfil y sus funciones dependientes; otros despliegues usan su propio contexto operativo verificado, según `references/international-context.md`."
+    },
+    {
+     "source": "df648205",
+     "text": "Selección de fuentes: mantener la vía HSE 2025 como una referencia completa. ERC/RCUK 2025/2026 usa en algunos puntos referencias distintas para hipoglucemia y carga de anticrisis; no combinar sus bolos/máximos con la secuencia HSE ni sumarlos. La infusión urgente de levetiracetam HSE de 50 mg/mL/5 min es una instrucción específica de la fuente, no una compatibilidad universal de ficha técnica ni un permiso para prepararla sin verificación farmacéutica del producto, diluyente, envase y vía reales."
+    },
+    {
+     "source": "7a6e813c",
+     "text": "Los neonatos y el aumento de frecuencia de crisis en epilepsia establecida siguen la vía separada/individualizada correspondiente; un plan de rescate individualizado no es motivo para ignorar un estatus convulsivo en curso ni retrasar el tratamiento sénior de la vía aérea. Los fármacos alternativos requieren selección por el consultor y revisión actual de contraindicaciones de producto/reproductivas/metabólicas. La verificación de fuente/dosis aquí no confirma las presentaciones locales ni la capacidad de EEG/UCIP, ni habilita un contrato de medicación bloqueado."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c2cca156",
+     "text": "Estado de mal convulsivo: convulsão generalizada >=5 min ou crises recorrentes sem recuperação. Cronometrar a crise; ABC, posição lateral/aspiração, oxigénio/SpO2 contínua e monitorização cardiorrespiratória, glicemia capilar, temperatura, acesso IV/IO sem atrasar a primeira benzodiazepina. Procurar a causa (infeção febril/meningite, trauma, tóxicos, alterações metabólicas/eletrolíticas, omissão de medicação anticrise). Se a consciência não recuperar após cessar a crise motora, considerar estado de mal não convulsivo/EEG."
+    },
+    {
+     "source": "6f217c4b",
+     "text": "**Controlo de glicose HSE 2025:** se a glicemia capilar for **<2,6 mmol/L**, administrar **glicose a 10% 3 mL/kg** e repetir a glicose aos **10 min**, mantendo a gestão da crise."
+    },
+    {
+     "source": "b7fd22ce",
+     "text": "Se existir um plano individualizado de crises, segui-lo. Contar as benzodiazepinas pré-hospitalares/domiciliárias: não administrar mais de **2 doses no total** para reduzir a depressão respiratória. Opções de primeira linha para idade >=1 mês:\n  - midazolam bucal **0,3 mg/kg**; escalões de dose HSE: 1–3 meses 0,3 mg/kg (máx. 2,5 mg), 3–11 meses 2,5 mg, 1–4 anos 5 mg, 5–9 anos 7,5 mg, 10–17 anos 10 mg;\n  - lorazepam IV **0,1 mg/kg (máx. 4 mg)**, diluído com igual volume de cloreto de sódio a 0,9% e administrado lentamente;\n  - diazepam retal **0,5 mg/kg (máx. 20 mg)** quando as vias bucal/IV não estiverem disponíveis, usando a formulação/escalões de dose locais.\n  Se a crise persistir 5 min após a primeira benzodiazepina, administrar a segunda e última dose de benzodiazepina. Vigiar a ventilação e estar preparado para suportar a via aérea."
+    },
+    {
+     "source": "6c023066",
+     "text": "Se a crise persistir após 2 doses de benzodiazepina / cerca dos **15 min desde o início**, envolver com urgência pediatria sénior, anestesia/UCIP e administrar levetiracetam IV **40 mg/kg (máx. 3 g)**, diluído a **50 mg/mL** e perfundido em **5 min**, segundo o HSE 2025 e a política local de medicamentos. Pode administrar-se uma dose de carga mesmo que a criança já faça levetiracetam de manutenção."
+    },
+    {
+     "source": "00a05651",
+     "text": "Crise persistente após levetiracetam: o passo seguinte do HSE 2025 é fenitoína IV **20 mg/kg (máx. 2 g)** por veia de grande calibre com monitorização ECG contínua devido ao risco de arritmia/extravasão; depois fenobarbital **20 mg/kg (máx. 1 g)** com anestesia/via aérea preparadas. Um protocolo verificado e clinicamente aprovado para a organização e jurisdição selecionadas pode escolher outra via equivalente de segunda/terceira linha; documentar a sua fonte e diferenças materiais antes do uso operacional."
+    },
+    {
+     "source": "aa01478d",
+     "text": "**Alternativas de neurologia consultora no HSE 2025:** a lacosamida **10 mg/kg** pode ser usada após discussão com o especialista; o valproato de sódio **20 mg/kg IV (máx. 3 g)** é outra opção. Evitar o valproato em disfunção hepática, doença metabólica, pancreatite, trombocitopenia, gravidez e em crianças <2 anos de etiologia desconhecida."
+    },
+    {
+     "source": "64155c13",
+     "text": "O estado de mal refratário exige gestão em UCIP/cuidados intensivos, controlo da via aérea quando indicado e terapêutica guiada por EEG. Não acumular benzodiazepinas repetidas nem permitir que a preparação de medicação ou as tentativas de acesso atrasem o tratamento tempo-dependente."
+    },
+    {
+     "source": "5011213c",
+     "text": "Esta via HSE abrange de **1 mês a 18 anos** e exclui explicitamente recém-nascidos <1 mês e crianças com epilepsia estabelecida com aumento de crises face ao seu estado basal; usar vias neonatais/especializadas individualizadas para esses grupos."
+    },
+    {
+     "source": "59476f5e",
+     "text": "Para o perfil de implementação Portugal/Açores, a libertação operacional exige confirmar as apresentações locais de midazolam bucal/lorazepam/diazepam, as concentrações e normas de perfusão de levetiracetam/fenitoína/fenobarbital, a via de transferência pediátrica/UCIP e o acesso a EEG. Estas verificações aplicam-se a esse perfil e às suas funções dependentes; outras implementações usam o seu próprio contexto operacional verificado, segundo `references/international-context.md`."
+    },
+    {
+     "source": "df648205",
+     "text": "Seleção de fontes: manter a via HSE 2025 como uma referência completa. O ERC/RCUK 2025/2026 usa em alguns pontos referências diferentes para hipoglicemia e carga de anticrise; não combinar os seus bólus/máximos com a sequência HSE nem somá-los. A perfusão urgente de levetiracetam HSE de 50 mg/mL/5 min é uma instrução específica da fonte, não uma compatibilidade universal de RCM nem uma autorização para a preparar sem verificação farmacêutica do produto, diluente, recipiente e via reais."
+    },
+    {
+     "source": "7a6e813c",
+     "text": "Os recém-nascidos e o aumento da frequência de crises na epilepsia estabelecida seguem a via separada/individualizada adequada; um plano de resgate individualizado não é motivo para ignorar um estado de mal convulsivo em curso nem atrasar o tratamento sénior da via aérea. Os fármacos alternativos exigem seleção pelo consultor e revisão atual de contraindicações de produto/reprodutivas/metabólicas. A verificação de fonte/dose aqui não confirma as apresentações locais nem a capacidade de EEG/UCIP, nem ativa um contrato de medicação bloqueado."
+    }
+   ]
+  }
+ }
+}

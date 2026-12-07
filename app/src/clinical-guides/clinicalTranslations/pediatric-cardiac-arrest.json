@@ -1,0 +1,112 @@
+{
+ "guideId": "pediatric-cardiac-arrest",
+ "sourcePath": "clinical/modules/special-populations.md",
+ "sourceLanguage": "en",
+ "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "d34a3124",
+     "text": "Alcance: lactantes, niños y adolescentes después de la transición neonatal. Reconocer la parada clínicamente o por pérdida monitorizada de signos vitales, avisar al equipo de reanimación, iniciar RCP y ventilación de alta calidad y colocar los parches autoadhesivos del desfibrilador lo antes posible. En un niño que presenta bradicardia **<60/min con mala perfusión pese a soporte respiratorio adecuado**, iniciar compresiones torácicas aunque todavía se detecte pulso."
+    },
+    {
+     "source": "85f29b14",
+     "text": "Distinguir ritmos desfibrilables (FV/TV sin pulso) de no desfibrilables (AESP/asistolia o bradicardia grave con mala perfusión). Usar ciclos de RCP de 2 minutos y mantener las comprobaciones de ritmo/pulso por debajo de 5 s."
+    },
+    {
+     "source": "3fd45388",
+     "text": "**Parada no desfibrilable:** obtener acceso IV/IO y administrar adrenalina **10 microgramos/kg IV/IO (máx. 1 mg) lo antes posible**; después repetir **cada 4 min** (un ciclo de 2 minutos sí y otro no), salvo que se guíe por hemodinámica invasiva."
+    },
+    {
+     "source": "21d3b05e",
+     "text": "**FV/TVsp desfibrilable:** administrar una descarga única de **4 J/kg** (sin superar el techo adulto dependiente del dispositivo, habitualmente 120–200 J para las descargas iniciales estándar), reanudar de inmediato la RCP durante 2 min y repetir la estrategia de descarga de 4 J/kg mientras el ritmo siga siendo desfibrilable. En la FV/TVsp refractaria que requiere >5 descargas, ERC 2025 permite el escalado progresivo hasta **8 J/kg (máx. 360 J)**."
+    },
+    {
+     "source": "80697715",
+     "text": "**Tras la 3.ª descarga:** administrar adrenalina **10 microgramos/kg (máx. 1 mg)** más amiodarona **5 mg/kg (máx. 300 mg)** IV/IO. **Tras la 5.ª descarga:** administrar otra dosis de adrenalina más amiodarona **5 mg/kg (máx. 150 mg)**. La lidocaína **1 mg/kg IV** es una alternativa si no se dispone de amiodarona o si la política local usa lidocaína."
+    },
+    {
+     "source": "56b0d6c9",
+     "text": "**Excepción pediátrica monitorizada detallada de ERC 2025** seleccionada: en una parada por FV/TVsp presenciada en un niño ya conectado a un desfibrilador, administrar hasta **tres descargas consecutivas**, comprobando rápidamente tras cada una. Si fracasa el tercer intento consecutivo, iniciar RCP y administrar **amiodarona tras la tercera descarga consecutiva**; administrar la primera **adrenalina a los 4 minutos**, y después continuar con descargas únicas cada 2 min/adrenalina cada 4 min, con la segunda amiodarona **tras la quinta descarga**. No trasladar las dosis pediátricas a un esquema de quinta/séptima descarga ni importar el contador adulto de descargas consecutivas. Esta excepción no es para la parada no presenciada habitual."
+    },
+    {
+     "source": "49f4e90c",
+     "text": "Usar oxígeno al 100% durante la RCP, ventilación eficaz con bolsa-mascarilla y una vía aérea avanzada solo cuando el equipo pueda colocarla sin interrumpir las compresiones. Usar capnografía de onda cuando haya una vía aérea avanzada. Ecografía a pie de cama solo durante pausas planificadas y nunca para prolongar la pausa."
+    },
+    {
+     "source": "02b38e2b",
+     "text": "Buscar y tratar las causas reversibles: hipoxia, hipovolemia/hemorragia, hiper-/hipopotasemia y otras causas metabólicas, hipotermia, neumotórax a tensión, taponamiento, tóxicos y trombosis pulmonar/coronaria. La hemorragia masiva requiere hemoderivados precoces en lugar de cristaloide repetido."
+    },
+    {
+     "source": "26e0b978",
+     "text": "Tras la RCE, pasar de inmediato a los cuidados posreanimación pediátricos: oxigenación/ventilación controladas, soporte hemodinámico, manejo de glucosa/temperatura/convulsiones y evaluación en UCIP dirigida a la causa. La reanimación del recién nacido inmediatamente después del parto sigue el soporte vital neonatal."
+    },
+    {
+     "source": "ec6f874a",
+     "text": "Conciliación de fuentes: este módulo selecciona la secuencia detallada de ERC 2025 (**adrenalina cada 4 min**, escalado en FV/TVsp refractaria cuando se necesitan **más de 5 descargas**). RCUK February2026V6 usa adrenalina cada 3–5 min y su diagrama simplificado indica escalado desde la 5.ª descarga; 4 min está dentro de ese intervalo, pero los umbrales de descarga no deben mezclarse en silencio. Seguir un algoritmo de equipo elegido explícitamente y el techo real del dispositivo, no un promedio de diagramas."
+    },
+    {
+     "source": "0cb0ae89",
+     "text": "Al iniciar el SVB pediátrico, usar 5 insuflaciones de rescate iniciales y 15:2 compresiones/ventilaciones para reanimadores entrenados sin vía aérea avanzada; una vez asegurada, se usan compresiones continuas con ventilación adecuada a la edad. Confirmar el peso estimado frente al medido y las dosis acumuladas/máximas. La revisión de referencia no certifica el carro de reanimación local, la vía de transición neonatal ni la competencia del equipo."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "d34a3124",
+     "text": "Âmbito: lactentes, crianças e adolescentes após a transição neonatal. Reconhecer a paragem clinicamente ou pela perda monitorizada de sinais vitais, chamar a equipa de reanimação, iniciar SBV e ventilação de alta qualidade e aplicar as pás autoadesivas do desfibrilhador o mais cedo possível. Numa criança que fica bradicárdica **<60/min com má perfusão apesar de suporte respiratório adequado**, iniciar compressões torácicas mesmo que ainda se detete pulso."
+    },
+    {
+     "source": "85f29b14",
+     "text": "Distinguir ritmos desfibrilháveis (FV/TV sem pulso) de não desfibrilháveis (AEsP/assistolia ou bradicardia grave com má perfusão). Usar ciclos de RCP de 2 minutos e manter as verificações de ritmo/pulso abaixo de 5 s."
+    },
+    {
+     "source": "3fd45388",
+     "text": "**Paragem não desfibrilhável:** obter acesso IV/IO e administrar adrenalina **10 microgramas/kg IV/IO (máx. 1 mg) o mais cedo possível**; depois repetir **a cada 4 min** (um ciclo de 2 minutos sim, outro não), salvo se orientado por hemodinâmica invasiva."
+    },
+    {
+     "source": "21d3b05e",
+     "text": "**FV/TVsp desfibrilhável:** administrar um choque único de **4 J/kg** (sem exceder o teto adulto dependente do dispositivo, habitualmente 120–200 J para os choques iniciais padrão), retomar de imediato a RCP durante 2 min e repetir a estratégia de choque de 4 J/kg enquanto o ritmo se mantiver desfibrilhável. Na FV/TVsp refratária que exige >5 choques, o ERC 2025 permite escalada progressiva até **8 J/kg (máx. 360 J)**."
+    },
+    {
+     "source": "80697715",
+     "text": "**Após o 3.º choque:** administrar adrenalina **10 microgramas/kg (máx. 1 mg)** mais amiodarona **5 mg/kg (máx. 300 mg)** IV/IO. **Após o 5.º choque:** administrar outra dose de adrenalina mais amiodarona **5 mg/kg (máx. 150 mg)**. A lidocaína **1 mg/kg IV** é uma alternativa se a amiodarona não estiver disponível ou se a política local usar lidocaína."
+    },
+    {
+     "source": "56b0d6c9",
+     "text": "**Exceção pediátrica monitorizada detalhada do ERC 2025** selecionada: numa paragem por FV/TVsp presenciada numa criança já ligada a um desfibrilhador, administrar até **três choques consecutivos**, verificando rapidamente após cada um. Se a terceira tentativa consecutiva falhar, iniciar RCP e administrar **amiodarona após o terceiro choque consecutivo**; administrar a primeira **adrenalina aos 4 minutos**, e depois continuar com choques únicos a cada 2 min/adrenalina a cada 4 min, com a segunda amiodarona **após o quinto choque**. Não transpor as doses pediátricas para um esquema de quinto/sétimo choque nem importar o contador adulto de choques consecutivos. Esta exceção não se destina à paragem não presenciada habitual."
+    },
+    {
+     "source": "49f4e90c",
+     "text": "Usar oxigénio a 100% durante a RCP, ventilação eficaz com insuflador e máscara e uma via aérea avançada apenas quando a equipa a conseguir colocar sem interromper as compressões. Usar capnografia de onda quando existir via aérea avançada. Ecografia à cabeceira apenas durante pausas planeadas e nunca para prolongar a pausa."
+    },
+    {
+     "source": "02b38e2b",
+     "text": "Procurar e tratar as causas reversíveis: hipoxia, hipovolemia/hemorragia, hiper-/hipocaliemia e outras causas metabólicas, hipotermia, pneumotórax hipertensivo, tamponamento, tóxicos e trombose pulmonar/coronária. A hemorragia maciça exige hemoderivados precoces em vez de cristaloide repetido."
+    },
+    {
+     "source": "26e0b978",
+     "text": "Após RCE, passar de imediato aos cuidados pós-reanimação pediátricos: oxigenação/ventilação controladas, suporte hemodinâmico, gestão de glicose/temperatura/convulsões e avaliação em UCIP dirigida à causa. A reanimação do recém-nascido imediatamente após o parto segue o suporte de vida neonatal."
+    },
+    {
+     "source": "ec6f874a",
+     "text": "Conciliação de fontes: este módulo seleciona a sequência detalhada do ERC 2025 (**adrenalina a cada 4 min**, escalada na FV/TVsp refratária quando são necessários **mais de 5 choques**). O RCUK February2026V6 usa adrenalina a cada 3–5 min e o seu diagrama simplificado indica escalada a partir do 5.º choque; 4 min está dentro desse intervalo, mas os limiares de choque não devem ser misturados em silêncio. Seguir um algoritmo de equipa escolhido explicitamente e o teto real do dispositivo, não uma média de diagramas."
+    },
+    {
+     "source": "0cb0ae89",
+     "text": "Ao iniciar o SBV pediátrico, usar 5 insuflações de resgate iniciais e 15:2 compressões/ventilações para reanimadores treinados sem via aérea avançada; uma vez assegurada, usam-se compressões contínuas com ventilação adequada à idade. Confirmar o peso estimado versus o medido e as doses cumulativas/máximas. A revisão de referência não certifica o carro de reanimação local, a via de transição neonatal nem a competência da equipa."
+    }
+   ]
+  }
+ }
+}
