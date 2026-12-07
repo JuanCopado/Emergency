@@ -71,6 +71,10 @@ const HISTORICAL_VALUE = /\b(?:hace|ha) (?:\d+|un|una|uno|unos|unas|dos|tres|var
 const DATED_FIELDS: ReadonlySet<ReconField> = new Set<ReconField>(['creatinine', 'crcl', 'glucose']);
 const NOT_CURRENT_WEIGHT = /\b(?:previ[oa]|anterior|habitual|basal|ontem|ayer|estimad[oa]|peso seco|ideal|ajustad[oa]|objetivo|hace \d|ha \d|havia)\b/;
 const NEGATED_LINE = /^\s*(?:no|nao|sin|sem|niega|nega)\b/;
+/** Fields whose unit may be written once after several values («28 vs 45 mL/min», «78 ou 80 kg», «0,9-1,6 mg/dL»). */
+const SHARED_UNIT: ReadonlySet<ReconField> = new Set<ReconField>(['weight', 'crcl', 'glucose', 'creatinine']);
+/** A bare value right before a value with unit, joined by a comparison, alternative or range word (folded text). Never «120/80». */
+const SHARED_PREVIOUS = /(?<![\d.,/])(\d{1,4}(?:[.,]\d+)?)(?:\s*(?:-|–|→|->)\s*|\s+(?:vs\.?|versus|frente a|face a|o|u|ou|or|y|e|and|a|ate|to)\s+)$/;
 
 type Pattern = { field: ReconField; re: RegExp; context?: RegExp; unit: string | null; value: (match: RegExpMatchArray) => string };
 const PATTERNS: Pattern[] = [
@@ -103,7 +107,23 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
   const correction = CORRECTION.test(folded);
   const out: ReconObservation[] = [];
   for (const pattern of PATTERNS) {
-    for (const match of folded.matchAll(pattern.re)) {
+    for (const found of folded.matchAll(pattern.re)) {
+      // HC-PR221-CLN-01 (ADV-06): «ClCr 28 vs 45 mL/min», «Peso 78 vs 80 kg», «28-45 mL/min»: every value that shares the unit
+      // written after the last one is read too, with that unit, so both reach the reconciliation (conflict) instead of only the last.
+      const chain: RegExpMatchArray[] = [found];
+      if (SHARED_UNIT.has(pattern.field)) {
+        let end = found.index ?? 0;
+        for (let step = 0; step < 4; step += 1) {
+          const from = Math.max(0, end - 40);
+          const prev = SHARED_PREVIOUS.exec(folded.slice(from, end));
+          if (!prev) break;
+          const start = from + (prev.index ?? 0);
+          const bare = Object.assign([prev[1] ?? '', prev[1] ?? '', found[2] ?? ''], { index: start }) as unknown as RegExpMatchArray;
+          chain.unshift(bare);
+          end = start;
+        }
+      }
+      for (const match of chain) {
       const at = match.index ?? 0;
       // The parameter name must be written just before its value: «Glucemia 110 mg/dL, creatinina 1,2 mg/dL» is not two glucoses.
       if (pattern.context) {
@@ -127,6 +147,7 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
       const old = corrected && (OLD_MARK.test(before) || insideNegatedParen);
       out.push({ ...base, field: pattern.field, value: pattern.value(match), unit: pattern.unit, offset: offset + at, role: corrected ? (old ? 'correction_old' : 'correction_new') : 'stated',
         written: source.text.slice(at, at + match[0].length).trim() });
+      }
     }
   }
   if (correction) {

@@ -78,3 +78,55 @@ describe('equivalent protection for other critical fields', () => {
     expect(state.creatinine).toMatchObject({ status: 'single', value: '1.2 mg/dl' });
   });
 });
+
+describe('HC-PR221-CLN-01 · ADV-06 · values sharing one unit', () => {
+  const values = (text: string) => observationsOf(src('s', text, 1)).map(entry => [entry.field, entry.value, entry.unit, entry.written]);
+
+  it('reads both clearances of «28 vs 45 mL/min» with their unit and literal; conflicted, no calculation', () => {
+    const text = 'TEP confirmado; ClCr contradictorio (28 vs 45 mL/min).';
+    expect(values(text)).toEqual([['crcl', '28', 'mL/min', '28'], ['crcl', '45', 'mL/min', '45 mL/min']]);
+    const state = reconcile([src('a', text, 1)]).crcl;
+    expect(state).toMatchObject({ status: 'conflicted', value: null, options: ['28', '45'], calcAllowed: false, needsReview: true });
+    expect(state.observations.every(entry => entry.literal === text && entry.docId === 'a')).toBe(true);
+  });
+
+  it('«Peso 78 vs 80 kg», PT «ou», EN «or», ranges and three values are all conflicted', () => {
+    for (const [text, options] of [['Peso 78 vs 80 kg.', ['78', '80']], ['Peso 78 ou 80 kg.', ['78', '80']], ['Weight 78 or 80 kg.', ['78', '80']],
+      ['Peso 78-80 kg.', ['78', '80']], ['Peso 78 vs 80 vs 82 kg.', ['78', '80', '82']], ['ClCr de 28 a 45 mL/min.', ['28', '45']]] as const) {
+      const state = reconcile([src('a', text, 1)]);
+      const field = text.startsWith('ClCr') ? state.crcl : state.weight;
+      expect(field, text).toMatchObject({ status: 'conflicted', value: null, options, calcAllowed: false });
+    }
+    expect(blockedFields(reconcile([src('a', 'Peso 78 vs 80 kg; ClCr 28 vs 45 mL/min.', 1)]))).toEqual(['weight', 'crcl']);
+  });
+
+  it('glucose and creatinine keep their unit in each value', () => {
+    expect(reconcile([src('a', 'Glucemia 110 vs 310 mg/dL.', 1)]).glucose).toMatchObject({ status: 'conflicted', options: ['110 mg/dl', '310 mg/dl'], calcAllowed: false });
+    expect(reconcile([src('a', 'Creatinina 0,9 vs 1,6 mg/dL.', 1)]).creatinine).toMatchObject({ status: 'conflicted', options: ['0.9 mg/dl', '1.6 mg/dl'] });
+  });
+
+  it('negative controls: one value, other parameters, blood pressure and dual units stay single', () => {
+    expect(reconcile([src('a', 'Peso 80 kg.', 1)]).weight).toMatchObject({ status: 'single', value: '80', calcAllowed: true });
+    expect(reconcile([src('a', 'Varón de 82 años y 48 kg.', 1)]).weight).toMatchObject({ status: 'single', value: '48' });
+    expect(reconcile([src('a', 'TA 120/85 y 80 kg.', 1)]).weight).toMatchObject({ status: 'single', value: '80' });
+    expect(reconcile([src('a', 'Peso 80 kg y talla 170 cm.', 1)]).weight).toMatchObject({ status: 'single', value: '80' });
+    expect(reconcile([src('a', 'Glucemia 435 mg/dL (24,1 mmol/L).', 1)]).glucose).toMatchObject({ status: 'single', value: '435 mg/dl' });
+  });
+
+  it('ClCr is never fed by an indexed eGFR, with or without a shared unit', () => {
+    for (const text of ['eGFR 42 vs ClCr 28 mL/min.', 'eGFR 42 mL/min/1,73 m2 vs ClCr 28 mL/min.', 'ClCr 28 mL/min vs eGFR 42 mL/min/1,73 m2.']) {
+      expect(reconcile([src('a', text, 1)]).crcl, text).toMatchObject({ status: 'single', value: '28', options: ['28'] });
+    }
+  });
+
+  it('a historical value sharing the unit is not a current fact (temporality kept per value)', () => {
+    expect(reconcile([src('a', 'Creatinina basal 0,9 vs 1,6 mg/dL actual.', 1)]).creatinine).toMatchObject({ status: 'single', value: '1.6 mg/dl' });
+    expect(reconcile([src('a', 'Peso habitual 78 vs 80 kg.', 1)]).weight.status).toBe('absent');
+  });
+
+  it('chained corrections: an earlier corrected weight stays superseded and a new shared-unit pair is conflicted', () => {
+    const state = reconcile([FIRST, CORRECTION, src('n3', 'Corrección: peso 82 vs 84 kg.', 3)]).weight;
+    expect(state).toMatchObject({ status: 'conflicted', value: null, options: ['82', '84'], calcAllowed: false });
+    expect(state.superseded.map(entry => entry.value)).toEqual(['78', '80', '78']);
+  });
+});
