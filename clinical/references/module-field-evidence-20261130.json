@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 82,
-  "dose_statements": 380,
-  "cited": 60,
-  "pending_fields": 320,
+  "dose_statements": 384,
+  "cited": 62,
+  "pending_fields": 322,
   "by_support": {
    "all_cited_in_bullet": 2,
    "module_primary_source_only": 80,
@@ -421,7 +421,7 @@
     "**Ketamine IM:** initial **4 mg/kg IM**; a repeat **2 mg/kg IM after 10 min** may be given if sedation is inadequate. RCH lists a maximum cumulative reference of **6 mg/kg**. Ketamine procedural sedation is absolutely co",
     "**Nitrous oxide/oxygen:** useful for short painful/distressing procedures; RCH supports continuous-flow mixtures titratable **30--70% nitrous oxide**, and states it is safe to start at **70%** when appropriately monitore",
     "**Intranasal fentanyl:** for children **>=12 months** with moderate/severe pain and no IV access, RCH: first dose **1.5 micrograms/kg IN**; repeat **0.75--1.5 micrograms/kg after 5--10 min** if needed. RCH caps the first",
-    "**Nitrous-specific safety:** exclude airway compromise and trapped-gas conditions (for example pneumothorax/bowel obstruction), and do not use with GCS<15 after head injury. Give100% oxygen for3--5min after stopping and "
+    "**Nitrous-specific safety:** exclude airway compromise and trapped-gas conditions (for example pneumothorax/bowel obstruction), and do not use with GCS<15 after head injury. Give 100% oxygen for 3--5 min after stopping a"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -483,8 +483,8 @@
    "registry_primary_source": "Surviving Sepsis Campaign pediatric 2026 + NICE NG254 2025",
    "registry_status": "green",
    "bullets": 17,
-   "dose_statements": 8,
-   "cited": 3,
+   "dose_statements": 9,
+   "cited": 4,
    "pending_evidence_fields": [
     "Community-acquired sepsis, age >=28 days and <16 years: NICE uses ceftriaxone **80 mg/kg IV once daily, max 4 g**. In infants <3 months add Listeria-active coverage (for example ampicillin/amoxicillin). For children <50 ",
     "Newborn <28 days with community-acquired sepsis: NICE permits ceftriaxone **50 mg/kg once daily** only when corrected gestational age is >40 weeks and the infant is not receiving IV calcium; otherwise use cefotaxime **50",
@@ -499,7 +499,7 @@
    "registry_primary_source": "RCH/PIC Fever and suspected/confirmed neutropenia + Hyperleukocytosis updated Oct 2025 + Sickle cell disease + PCH rasburicase monograph",
    "registry_status": "green",
    "bullets": 19,
-   "dose_statements": 10,
+   "dose_statements": 11,
    "cited": 2,
    "pending_evidence_fields": [
     "**Febrile neutropenia is a medical emergency.** RCH defines fever as a single temperature >=38.5 °C or >=38.0 °C sustained for 1 h, and neutropenia as ANC <500/mm3 or <1000/mm3 with predicted fall to <500/mm3 within 48 h",
@@ -509,7 +509,8 @@
     "Systemic compromise/sepsis, high-risk cancer treatment or inpatient-onset FN: add amikacin **22.5 mg/kg IV q24h** (or **18 mg/kg if >10 y**), max **1.5 g**, with drug-level/renal monitoring. Do not co-infuse aminoglycosi",
     "Hyperleukocytosis supportive care (RCH 2025): hyperhydrate at **125 mL/m2/h or about double maintenance** using **0.9% sodium chloride + 5% glucose without added potassium**; monitor FBE/electrolytes/calcium-magnesium-ph",
     "If red cells are essential in hyperleukocytosis, discuss with oncology and use small aliquots; RCH limits transfusion to about **5--10 mL/kg** to reduce hyperviscosity risk. Rasburicase/allopurinol and cytoreduction are ",
-    "Sickle vaso-occlusive pain: give analgesia promptly; RCH includes morphine **0.05 mg/kg IV per dose** for moderate-severe pain, repeated/titrated using the pediatric pain pathway. Hydration should restore euvolaemia, not"
+    "Sickle vaso-occlusive pain: give analgesia promptly; RCH includes morphine **0.05 mg/kg IV per dose** for moderate-severe pain, repeated/titrated using the pediatric pain pathway. Hydration should restore euvolaemia, not",
+    "**Disease-specific medication boundary:** the RCH febrile-neutropenia vancomycin maximum 500 mg differs from the general RCH pediatric monograph; preserve the attributed oncology regimen and use age/renal-specific specia"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -518,8 +519,8 @@
    "registry_primary_source": "ERC Paediatric Life Support 2025 drowning/hypothermia + RCH/PIC Drowning current",
    "registry_status": "green",
    "bullets": 14,
-   "dose_statements": 2,
-   "cited": 0,
+   "dose_statements": 3,
+   "cited": 1,
    "pending_evidence_fields": [
     "Between **30 and 35 °C**, prolong resuscitation-drug intervals: ERC uses adrenaline approximately **every 8 min** and delays the next amiodarone dose similarly. Above 35 °C return to the standard pediatric ALS drug/defib",
     "**Observation after drowning:** an alert/asymptomatic child does not need routine investigations. Chest X-ray findings correlate poorly with outcome. RCH discharge criteria include observation for **8 h from the drowning"
@@ -531,11 +532,12 @@
    "registry_primary_source": "RCH/PIC Foreign body ingestion current + Foreign bodies inhaled + ESPGHAN button battery position paper",
    "registry_status": "green",
    "bullets": 14,
-   "dose_statements": 2,
+   "dose_statements": 3,
    "cited": 0,
    "pending_evidence_fields": [
     "**Button battery ingestion:** obtain urgent imaging to determine location. An **oesophageal button battery requires endoscopic removal within 2 h** because severe/fatal tissue injury can develop rapidly.",
-    "While awaiting definitive removal, RCH advises **honey 10 mL every 10 min up to 6 doses** for a child **>1 year** when an oesophageal button battery was swallowed **within the previous 12 h**. Honey is a mitigation step "
+    "While awaiting definitive removal, RCH advises **honey 10 mL every 10 min up to 6 doses** for a child **>1 year** when an oesophageal button battery was swallowed **within the previous 12 h**. Honey is a mitigation step ",
+    "**ESPGHAN 2026 comparison:** oesophageal batteries need immediate removal irrespective of fasting; the 2 h target is not a permissible wait after delayed presentation. Honey is only a mitigation step when age/time criter"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -552,9 +554,9 @@
     "PCH source concentrations for labetalol infusion: **1 mg/mL** via peripheral IV (30 mg final 30 mL) or **5 mg/mL** via central access (250 mg final 50 mL). Continuous cardiac monitoring is required; check BP/HR **5--10 m",
     "**Hydralazine IV, age >=4 weeks:** intermittent **0.1--0.2 mg/kg/dose**, maximum **20 mg/dose**, typically every 4--6 h; the 2025 PCH monograph allows titration up to **0.6 mg/kg/dose, max 20 mg** when necessary. Give sl",
     "PCH hydralazine infusion reference for children <=50 kg: **1--6 micrograms/kg/min, max 300 micrograms/min**; for hypertensive emergency the monograph suggests starting **4--6 micrograms/kg/min** then reducing as tolerate",
-    "**Pump arithmetic (reference only):** labetalol mL/h = dose(mg/kg/h) x weight(kg) / concentration(mg/mL). For an illustrative10kg child,0.25mg/kg/h gives2.5mg/h =2.5mL/h at1mg/mL or0.5mL/h at5mg/mL. These concentrations ",
-    "**Preparation/administration:** the PCH labetalol reference permits NaCl0.9% or glucose5%;30mg in final30mL at1mg/mL and250mg/final50mL at5mg/mL. Its diluted solution has a6h room-temperature stability reference; do not ",
-    "**Hydralazine boundaries:** usual IV daily maximum3mg/kg/day, capped60mg/day; assess renal/hepatic interval adjustments. Its20mg/final50mL infusion uses NaCl0.9%, prepared immediately before use. At400micrograms/mL, mL/h"
+    "**Pump arithmetic (reference only):** labetalol mL/h = dose(mg/kg/h) x weight(kg) / concentration(mg/mL). For an illustrative 10 kg child, 0.25 mg/kg/h gives 2.5 mg/h = 2.5 mL/h at 1 mg/mL or 0.5 mL/h at 5 mg/mL. These c",
+    "**Preparation/administration:** the PCH labetalol reference permits NaCl 0.9% or glucose 5%; 30 mg in final 30 mL at 1 mg/mL and 250 mg/final 50 mL at 5 mg/mL. Its diluted solution has a 6 h room-temperature stability re",
+    "**Hydralazine boundaries:** usual IV daily maximum 3 mg/kg/day, capped 60 mg/day; assess renal/hepatic interval adjustments. Its 20 mg/final 50 mL infusion uses NaCl 0.9%, prepared immediately before use. At 400 microgra"
    ],
    "field_support": "module_primary_source_only"
   },
