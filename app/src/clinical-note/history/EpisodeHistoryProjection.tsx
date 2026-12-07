@@ -157,7 +157,7 @@ export default function EpisodeHistoryProjection({ sections, onOpenHistory, test
     </div>}
     {addendumConflicts.length > 0 && <div role="alert" className="space-y-1 rounded-lg border border-danger p-2" data-testid="hc-report-addendum-conflicts">
       <p className="font-semibold text-danger">{copy.conflictTitle}</p>
-      <ul className="space-y-1">{addendumConflicts.map(conflict => <li key={`${conflict.field}-${conflict.at}-${conflict.line}`} data-testid={`hc-report-addendum-conflict-${conflict.field}`}>
+      <ul className="space-y-1">{addendumConflicts.map(conflict => <li key={`${conflict.field}-${conflict.row ?? -1}-${conflict.at}-${conflict.line}`} data-testid={`hc-report-addendum-conflict-${conflict.field}`}>
         <span>{copy.conflict(conflict.line, copy.field[conflict.field], conflict.stale, conflict.current)}</span>
         {onLabelConflict && <button type="button" className="btn-ghost min-h-11" data-testid={`hc-report-addendum-label-${conflict.field}`} onClick={() => onLabelConflict(conflict.line, conflict.at, copy.conflictLabel(conflict.field, conflict.stale, conflict.current), conflict.row)}>{copy.conflictLabelButton}</button>}
       </li>)}</ul>
