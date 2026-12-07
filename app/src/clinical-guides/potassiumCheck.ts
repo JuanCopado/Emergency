@@ -16,8 +16,8 @@ export type PotassiumResult =
   | { kind: 'out_of_scope'; k: number }
   | { kind: 'normal'; k: number }
   | { kind: 'needs_interval'; k: number; intervalImplausible?: true }
-  | { kind: 'hypo'; k: number; severity: HypoSeverity; immediate: boolean; missing: string[]; doubtful: boolean; intervalInvalid?: true; intervalConflict?: true; intervalImplausible?: true }
-  | { kind: 'hyper'; k: number; ukkaSevere: boolean; missing: string[]; doubtful: boolean; intervalInvalid?: true; intervalConflict?: true };
+  | { kind: 'hypo'; k: number; severity: HypoSeverity; immediate: boolean; missing: string[]; doubtful: boolean; intervalInvalid?: true; intervalConflict?: true; intervalImplausible?: true; weightUnusual?: true }
+  | { kind: 'hyper'; k: number; ukkaSevere: boolean; missing: string[]; doubtful: boolean; intervalInvalid?: true; intervalConflict?: true; weightUnusual?: true };
 
 /** Safety data required before any specific replacement or treatment can be ordered. */
 export const SAFETY_DATA = ['age', 'weight', 'renal', 'urine', 'ecg', 'magnesium', 'formulation', 'access', 'contraindications'] as const;
@@ -36,6 +36,15 @@ export function hypoSeverity(population: Population, k: number): Exclude<HypoSev
   if (population === 'adult') return k < 2.5 ? 'severe' : k < 3.0 ? 'moderate' : 'mild';
   return k < 2.0 ? 'critical' : k < 2.5 ? 'severe' : k < 3.0 ? 'moderate' : 'mild';
 }
+
+/**
+ * Owner decision DEC-209-E3 (07/12/2026): paediatric weight plausibility 1–150 kg, warning only. A valid weight outside
+ * this range is still accepted (it does not block the order gate) but must be confirmed. Data-entry plausibility limits
+ * chosen by the owner, not clinical thresholds from the cited sources; no dose is ever computed from the weight.
+ */
+export const PEDIATRIC_WEIGHT_PLAUSIBLE_KG = { min: 1, max: 150 } as const;
+export const pediatricWeightUnusual = (weight: number | undefined): boolean =>
+  weight !== undefined && (weight < PEDIATRIC_WEIGHT_PLAUSIBLE_KG.min || weight > PEDIATRIC_WEIGHT_PLAUSIBLE_KG.max);
 
 /** Single positive-number parser for K, interval and weight, shared by the logic and the panel (Work retest 7494872663). */
 export const parsePositive = (raw: string | undefined): number | undefined => {
@@ -67,16 +76,17 @@ export function checkPotassium(input: PotassiumInput): PotassiumResult {
   // mmol/L and mEq/L are identical for the monovalent K+ ion: no conversion is performed.
   const weight = parsePositive(input.weightKg);
   const missing: string[] = SAFETY_DATA.filter((item) => item !== 'weight' || (input.population === 'pediatric' && weight === undefined));
+  const weightFlag = input.population === 'pediatric' && pediatricWeightUnusual(weight) ? ({ weightUnusual: true } as const) : {};
   const severity = hypoSeverity(input.population, k);
   const ukkaSevere = input.population === 'adult' && k >= UKKA_ADULT_SEVERE_HYPERK;
   // Work retest 07/12 (comment 7492670599): a valid but contradictory interval must not invert an alert defined by a
   // literal source threshold (adult K 6.5 with 7–8 was reported as hypo). The threshold result is kept and flagged;
   // thresholds are unchanged.
   const conflict = interval && ((severity !== undefined && k > upper!) || (ukkaSevere && k < lower!)) ? ({ intervalConflict: true } as const) : {};
-  if (severity) return { kind: 'hypo', k, severity, immediate: severity === 'severe' || severity === 'critical', missing, doubtful: input.doubtful, ...flag, ...conflict };
-  if (ukkaSevere) return { kind: 'hyper', k, ukkaSevere, missing, doubtful: input.doubtful, ...flag, ...conflict };
-  if (interval && k < lower!) return { kind: 'hypo', k, severity: 'below_interval', immediate: false, missing, doubtful: input.doubtful };
-  if (interval && k > upper!) return { kind: 'hyper', k, ukkaSevere, missing, doubtful: input.doubtful };
+  if (severity) return { kind: 'hypo', k, severity, immediate: severity === 'severe' || severity === 'critical', missing, doubtful: input.doubtful, ...flag, ...conflict, ...weightFlag };
+  if (ukkaSevere) return { kind: 'hyper', k, ukkaSevere, missing, doubtful: input.doubtful, ...flag, ...conflict, ...weightFlag };
+  if (interval && k < lower!) return { kind: 'hypo', k, severity: 'below_interval', immediate: false, missing, doubtful: input.doubtful, ...weightFlag };
+  if (interval && k > upper!) return { kind: 'hyper', k, ukkaSevere, missing, doubtful: input.doubtful, ...weightFlag };
   if (intervalInvalid) return { kind: 'invalid', issue: 'interval' };
   if (implausible) return { kind: 'needs_interval', k, intervalImplausible: true };
   return interval ? { kind: 'normal', k } : { kind: 'needs_interval', k };

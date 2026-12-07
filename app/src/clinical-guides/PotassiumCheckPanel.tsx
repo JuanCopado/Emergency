@@ -107,6 +107,7 @@ export function PotassiumCheck({ guide, lang, sourceLanguage }: { guide: Canonic
           </div>}
           {result.doubtful && <p className="text-sm font-semibold text-amber-800" data-testid="potassium-doubtful-note">{copy.doubtfulNote}</p>}
           {result.missing.includes('weight') && <p className="font-semibold text-danger" data-testid="potassium-no-weight">{copy.noWeight}</p>}
+          {result.weightUnusual && <p className="text-sm font-semibold text-amber-800" data-testid="potassium-weight-unusual">{copy.weightUnusual}</p>}
           <h3 className="mt-3 font-bold" data-testid="potassium-clinical-title">{copy.clinicalTitle}</h3>
           <p className="mt-1 text-sm font-semibold">{copy.missingTitle}</p>
           <ul className="list-disc ps-5 text-sm" data-testid="potassium-missing">{result.missing.map((item) => <li key={item} data-item={item}>{copy[ITEM_KEY[item]!]}</li>)}</ul>

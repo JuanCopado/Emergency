@@ -81,10 +81,10 @@
     },
     {
       "decision_id": "DEC-209-E3-PED-WEIGHT",
-      "response": "SÍ (límites pendientes)",
+      "response": "SÍ; aviso sin bloqueo (respuesta del propietario a la pregunta de cifras, 07/12/2026)",
       "decision_source": "Mensaje del propietario 07/12/2026 («1 si 2 si 3 si»), pregunta 3.",
-      "instruction": "Fijar un rango fisiológico de peso pediátrico en la comprobación de K⁺.",
-      "effect": "No implementado: ninguna fuente del repositorio ni de las guías citadas define el rango; las cifras se solicitan al propietario antes de aplicarlas."
+      "instruction": "Peso pediátrico fuera de 1–150 kg: mostrar aviso para confirmar el peso, aceptarlo y no bloquear la puerta de la orden.",
+      "effect": "potassiumCheck.ts PEDIATRIC_WEIGHT_PLAUSIBLE_KG {min 1, max 150}: weightUnusual en el resultado y aviso en el panel (14 idiomas, borrador). Límites de plausibilidad de entrada elegidos por el propietario, no umbrales clínicos de las fuentes; ningún cálculo de dosis usa el peso. Los pesos no válidos (no finitos, 0, texto) siguen faltando."
     }
   ]
 }
