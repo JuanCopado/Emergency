@@ -14,7 +14,9 @@ const P1 = ['pediatric-blood-transfusion-major-hemorrhage', 'pediatric-shock', '
 const BATCH2 = ['pediatric-cardiac-arrest', 'pediatric-status-epilepticus', 'pediatric-sepsis'];
 // Issue #209 · batch 3 (risk order): anaphylaxis and time-critical paediatric DKA, acute asthma and procedural sedation.
 const BATCH3 = ['anaphylaxis', 'pediatric-dka', 'pediatric-acute-asthma', 'pediatric-procedural-sedation'];
-const DRAFTED_GUIDES = [...P1, ...BATCH2, ...BATCH3];
+// Issue #209 · batch 4 (risk order): paediatric reference and time-critical therapeutic guides.
+const BATCH4 = ['pediatric-emergency-medications', 'pediatric-iv-fluid-therapy', 'pediatric-arrhythmias', 'pediatric-adrenal-crisis', 'pediatric-toxicology', 'pediatric-burns'];
+const DRAFTED_GUIDES = [...P1, ...BATCH2, ...BATCH3, ...BATCH4];
 const guide = (id: string) => getCanonicalGuide(id) as CanonicalGuide;
 const DRAFTED = ['es', 'pt'];
 

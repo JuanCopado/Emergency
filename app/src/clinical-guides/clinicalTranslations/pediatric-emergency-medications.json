@@ -1,0 +1,208 @@
+{
+ "guideId": "pediatric-emergency-medications",
+ "sourcePath": "clinical/modules/special-populations.md",
+ "sourceLanguage": "en",
+ "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "ad1fad9c",
+     "text": "Alcance: soporte transversal de dosis/volúmenes de urgencia pediátrica para niños después de la transición neonatal, en general **≥1 mes a <18 años**. No elige el diagnóstico ni la indicación; combinarlo con el módulo del síndrome (`pediatric-cardiac-arrest`, `pediatric-arrhythmias`, `pediatric-shock`, `pediatric-status-epilepticus`, `anaphylaxis`, etc.) más `medication-selection-safety`."
+    },
+    {
+     "source": "50ba2015",
+     "text": "Usar un peso medido en kg siempre que sea posible; si una estimación de urgencia es inevitable, documentar el método. Aplicar las dosis máximas del adulto cuando la fuente las especifique. RCUK/ERC 2025 advierte específicamente que muchos fármacos de reanimación pediátrica son hidrófilos y que las dosis en la obesidad pueden requerir ajuste; usar una tabla pediátrica de fármacos de urgencia establecida y evitar superar los techos del adulto."
+    },
+    {
+     "source": "88b5912a",
+     "text": "**Jerarquía de fuentes en pediatría:** usar ERC/RCUK 2025 como vía europea principal de reanimación; contrastar con AHA/AAP PALS 2025; usar SSC sepsis pediátrica 2026 para sepsis/shock, NICE para la fluidoterapia IV, HSE 2025 para el estatus convulsivo pediátrico, PANDEM 2022 para dolor/sedación/delirium en UCIP y la información oficial del producto para las restricciones de formulación. Cuando las fuentes discrepen, conservar la discrepancia en lugar de mezclar algoritmos."
+    },
+    {
+     "source": "30d5df5f",
+     "text": "**Motor aritmético:** `scripts/pediatric_emergency_calculator.py` realiza solo cálculos deterministas. Nunca selecciona el fármaco, la dosis, la concentración ni la vía. Para un bolo por peso: `dosis total = dosis/kg x peso`, y después limitar al máximo de la fuente. Para el volumen: `mL = dosis total / concentración del vial`. Para la perfusión continua: `mL/h = dosis/kg/min x peso x 60 / concentración` o `mL/h = dosis/kg/h x peso / concentración`."
+    },
+    {
+     "source": "17bd77ae",
+     "text": "**Regla pediátrica de alto riesgo:** verificar de forma independiente peso, unidades, posición decimal, concentración, dosis máxima, vía y ritmo de la bomba para vasoactivos, insulina, anticoagulantes/trombolíticos, opioides/sedantes, bloqueantes neuromusculares y electrolitos concentrados. No inferir una concentración pediátrica estándar salvo que esté respaldada explícitamente por una ficha oficial del producto, una guía vigente o una fuente reconocida de farmacología pediátrica."
+    },
+    {
+     "source": "082a0723",
+     "text": "**Conflicto de evidencia del propofol para sedación en UCI:** PANDEM 2022 permite propofol continuo a corto plazo (<4 mg/kg/h durante <48 h) como estrategia seleccionada en UCIP, mientras que algunas fichas técnicas europeas prohíben la sedación en UCI en pacientes ≤16 años. Conservarlo como conflicto entre guía y ficha del producto; no generar automáticamente una tabla rutinaria de bomba de propofol en UCI pediátrica sin revisión de producto/jurisdicción."
+    },
+    {
+     "source": "43556689",
+     "text": "**Parada cardiaca (ERC/RCUK 2025):** adrenalina **10 microgramos/kg IV/IO, máx. 1 mg**; repetir según el algoritmo de parada pediátrica. En la parada desfibrilable administrar amiodarona **5 mg/kg, máx. 300 mg tras la 3.ª descarga** y **5 mg/kg, máx. 150 mg tras la 5.ª descarga**. La lidocaína **1 mg/kg IV** es una alternativa cuando la guía de reanimación seleccionada la respalda. ERC/RCUK 2025 sigue siendo la vía europea principal; AHA/AAP PALS 2025 se sigue como comparación independiente y no debe fusionarse silenciosamente cuando los algoritmos difieren."
+    },
+    {
+     "source": "4f10c80c",
+     "text": "**Bradicardia/mala perfusión previa a la parada:** corregir primero la oxigenación/ventilación. Si la FC sigue **<60/min con mala perfusión pese a soporte respiratorio adecuado**, iniciar RCP y usar adrenalina **10 microgramos/kg IV/IO, máx. 1 mg** de `pediatric-cardiac-arrest`. El bolo pequeño de **1--2 microgramos/kg IV** es una referencia seleccionada previa a la parada antes de cumplirse el criterio de RCP; no sustituirlo una vez indicadas las compresiones. Atropina para causas vagales/de conducción seleccionadas: **20 microgramos/kg IV** con máximos por edad definidos en `pediatric-arrhythmias`."
+    },
+    {
+     "source": "35af04fd",
+     "text": "**TSV/taquiarritmia:** las dosis de adenosina y de cardioversión siguen correspondiendo a `pediatric-arrhythmias`; este módulo solo puede calcular el total/volumen por peso una vez seleccionada esa dosis."
+    },
+    {
+     "source": "c50568ce",
+     "text": "**Fluidos en el shock (ERC/RCUK 2025):** bolo estándar de reanimación de **10 mL/kg** de cristaloide isotónico con reevaluación tras cada bolo. En el shock cardiogénico, cuando se necesite fluido, usar una referencia más prudente como **5 mL/kg**. En el shock hemorrágico minimizar el cristaloide y mantener el cristaloide acumulado en **no más de 20 mL/kg**, pasando pronto a hemoderivados y a una guía vigente pediátrica/de trauma de hemorragia masiva."
+    },
+    {
+     "source": "632fe570",
+     "text": "**TXA en trauma en niños que requieren transfusión/hemorragia potencialmente mortal (RCUK/ERC 2025):** carga **15--20 mg/kg IV, máx. 1 g en 10 min**, después **2 mg/kg/h** durante al menos 8 h o hasta que cese la hemorragia, iniciado lo antes posible y en las 3 h siguientes a la lesión. El **máximo de 1 g se aplica a la dosis de carga** en el texto ERC 2025 seleccionado; no es un techo de mantenimiento verificado. No inferir de él un máximo horario ni acumulado de mantenimiento. El ritmo de perfusión en mL/h requiere una concentración final verificada con la fuente procedente de la información oficial del producto o de una fuente reconocida de farmacología pediátrica."
+    },
+    {
+     "source": "264b3851",
+     "text": "**Fluidos IV de mantenimiento rutinario (NICE NG29):** usar el mantenimiento diario de Holliday-Segar: **100 mL/kg/día para los primeros 10 kg + 50 mL/kg/día para los 10 kg siguientes + 20 mL/kg/día por cada kg por encima de 20 kg**; dividir entre 24 para obtener mL/h. El mantenimiento rutinario inicial debe usar un cristaloide isotónico; ajustar según la enfermedad, la retención de agua mediada por ADH, la enfermedad renal/cardiaca y los electrolitos/glucosa medidos en lugar de aplicar ciegamente el ritmo calculado."
+    },
+    {
+     "source": "fc7482a6",
+     "text": "**Referencia de déficit IV en gastroenteritis (NICE CG84):** cuando se requiere rehidratación IV y no hay hipernatremia, NICE usa **100 mL/kg de reposición del déficit si el niño requirió bolos por shock** o **50 mL/kg si no estuvo en shock**, añadidos al mantenimiento con reevaluación clínica/analítica continua. Es específico del síndrome y no debe trasladarse a la CAD, la insuficiencia cardiaca/renal ni la deshidratación hipernatrémica."
+    },
+    {
+     "source": "b0e3253c",
+     "text": "**Límite de la hipoglucemia:** el SVP general ERC 2025 usa **0,2 g/kg de glucosa IV = 2 mL/kg de glucosa al 10%** cuando no es posible el tratamiento oral. La vía HSE 2025 de estatus epiléptico pediátrico usa **glucosa al 10% 3 mL/kg cuando la glucosa es <2,6 mmol/L**. No fusionarlas en una dosis universal: al tratar un estatus epiléptico, seguir `pediatric-status-epilepticus`; en otro caso, usar la guía vigente de hipoglucemia pediátrica específica del síndrome."
+    },
+    {
+     "source": "c0e9dfbc",
+     "text": "**Registro canónico de bolos pediátricos:** las dosis de urgencia sin perfusión verificadas con la fuente están en `qa/pediatric-bolus-medications.json`; `scripts/pediatric_bolus_calculator.py` calcula dosis y volumen por peso solo cuando el registro contiene una concentración explícita de la fuente. Las entradas actuales cubren adrenalina IM para la anafilaxia, glucosa/insulina/electrolitos, rescate del asma aguda, secuencia rápida de intubación, analgesia y reversión de opioides."
+    },
+    {
+     "source": "61be40bd",
+     "text": "**Capa de analgesia y dosis domiciliarias:** el paracetamol y el ibuprofeno se guardan como referencias de dosis por kg sin volumen automático de jarabe porque las concentraciones comercializadas varían."
+    },
+    {
+     "source": "340a9a70",
+     "text": "**Capa pediátrica de alta/uso domiciliario:** las entradas específicas de cada situación incluyen salbutamol pMDI con cámara espaciadora tras una exacerbación asmática que mejora, dexametasona en dosis única en el crup grave, SRO de baja osmolaridad 50 mL/kg en 4 h en la gastroenteritis con deshidratación clínica, cetirizina en la urticaria aguda aislada y ondansetrón en dosis única seleccionado para los vómitos asociados a gastroenteritis. Son entradas ligadas al diagnóstico, no una lista genérica de medicación domiciliaria. La urticaria con afectación de vía aérea/respiratoria/cardiovascular/digestiva es anafilaxia mientras no se demuestre lo contrario y requiere la vía de anafilaxia/adrenalina. El ondansetrón es un complemento de la rehidratación, no un sustituto, y no convierte en benignos los vómitos biliosos ni otro diagnóstico de alarma. El fentanilo intranasal incluye una concentración de la fuente de 50 microgramos/mL y, por tanto, puede producir un volumen basado en la fuente; vigilar los efectos adversos de los opioides y reevaluar el dolor."
+    },
+    {
+     "source": "ac04d1bb",
+     "text": "**Registro canónico de antibióticos pediátricos:** las entradas específicas del síndrome verificadas con la fuente están en `qa/pediatric-antibiotics.json`; `scripts/pediatric_antibiotic_calculator.py` realiza la aritmética de dosis solo después de seleccionar la pauta específica del síndrome. Se niega a tomar prestada una dosis de otra indicación y no convierte a mL salvo que haya explícitamente una concentración de la fuente."
+    },
+    {
+     "source": "75a4ae41",
+     "text": "**Antibióticos pediátricos:** **no** construir una tabla universal de antibióticos por peso. Dirigir a la vía específica del síndrome y a la guía vigente (por ejemplo lactante febril, meningitis/infección del SNC, sepsis, neumonía, ITU, infección de piel/partes blandas) y aplicar las reglas de edad, peso, función renal, alergia, resistencias locales y dosis máxima. El volumen del antibiótico solo puede calcularse una vez seleccionados un fármaco, una dosis y una concentración del producto concretos a partir de la fuente vigente pertinente."
+    },
+    {
+     "source": "2f7f03e4",
+     "text": "**Registro canónico de perfusiones pediátricas:** los rangos de perfusión continua, modos de preparación, concentraciones, restricciones y notas de fuente verificados con la fuente están en `qa/pediatric-infusion-localization.json`. `scripts/pediatric_pump_table.py` es el único generador automático de tablas de mL/h; se bloquea por defecto ante entradas insuficientemente verificadas, fuera de ficha técnica/restringidas por producto o fuera de rango."
+    },
+    {
+     "source": "00f7d90c",
+     "text": "**Los ejemplos aritméticos resueltos no son prescripciones:** 20 kg a 10 microgramos/kg de adrenalina = 200 microgramos en total; si y solo si una preparación verificada fuera de 100 microgramos/mL, el volumen aritmético sería 2 mL. Un niño de 25 kg tiene un mantenimiento de Holliday-Segar de 1.600 mL/día = 66,7 mL/h. Un bolo de 10 mL/kg en 20 kg = 200 mL. Estos ejemplos existen para probar la aritmética, no para definir un vial/concentración universal."
+    },
+    {
+     "source": "875a5909",
+     "text": "Detenerse y reevaluar siempre que el resultado calculado entre en conflicto con un máximo del adulto, la ficha del producto, una referencia pediátrica vigente de fármacos, los límites renales/hepáticos, la respuesta hemodinámica o un máximo específico del síndrome. Los neonatos <1 mes requieren una vía específica neonatal."
+    },
+    {
+     "source": "2e51df8e",
+     "text": "**Alcance de la revisión 14 de noviembre de 2026:** GREEN se refiere a la jerarquía transversal de fuentes, las comprobaciones de unidades/techos y los límites corregidos de reanimación/trauma. No revalida cada entrada de los registros de bolos, antibióticos, ambulatorios o perfusiones. Sus restricciones de fuente/producto y sus bloqueos por defecto siguen vigentes; cargar el módulo vigente específico del síndrome antes de elegir una pauta."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "ad1fad9c",
+     "text": "Âmbito: apoio transversal de doses/volumes de emergência pediátrica para crianças após a transição neonatal, em geral **≥1 mês a <18 anos**. Não escolhe o diagnóstico nem a indicação; combiná-lo com o módulo da síndrome (`pediatric-cardiac-arrest`, `pediatric-arrhythmias`, `pediatric-shock`, `pediatric-status-epilepticus`, `anaphylaxis`, etc.) mais `medication-selection-safety`."
+    },
+    {
+     "source": "50ba2015",
+     "text": "Usar um peso medido em kg sempre que possível; se uma estimativa de emergência for inevitável, documentar o método. Aplicar as doses máximas do adulto quando a fonte as especificar. O RCUK/ERC 2025 adverte especificamente que muitos fármacos de reanimação pediátrica são hidrofílicos e que as doses na obesidade podem precisar de ajuste; usar uma tabela pediátrica de fármacos de emergência estabelecida e evitar exceder os tetos do adulto."
+    },
+    {
+     "source": "88b5912a",
+     "text": "**Hierarquia de fontes em pediatria:** usar ERC/RCUK 2025 como via europeia principal de reanimação; comparar com AHA/AAP PALS 2025; usar SSC sépsis pediátrica 2026 para sépsis/choque, NICE para a fluidoterapia IV, HSE 2025 para o estado de mal convulsivo pediátrico, PANDEM 2022 para dor/sedação/delirium em UCIP e a informação oficial do produto para as restrições de formulação. Quando as fontes divergem, preservar a divergência em vez de misturar algoritmos."
+    },
+    {
+     "source": "30d5df5f",
+     "text": "**Motor aritmético:** `scripts/pediatric_emergency_calculator.py` realiza apenas cálculos determinísticos. Nunca seleciona o fármaco, a dose, a concentração nem a via. Para um bólus por peso: `dose total = dose/kg x peso`, e depois limitar ao máximo da fonte. Para o volume: `mL = dose total / concentração do frasco`. Para a perfusão contínua: `mL/h = dose/kg/min x peso x 60 / concentração` ou `mL/h = dose/kg/h x peso / concentração`."
+    },
+    {
+     "source": "17bd77ae",
+     "text": "**Regra pediátrica de alto risco:** verificar de forma independente peso, unidades, posição decimal, concentração, dose máxima, via e débito da bomba para vasoativos, insulina, anticoagulantes/trombolíticos, opioides/sedativos, bloqueadores neuromusculares e eletrólitos concentrados. Não inferir uma concentração pediátrica padrão salvo se estiver explicitamente suportada por um RCM oficial, uma norma em vigor ou uma fonte reconhecida de farmacologia pediátrica."
+    },
+    {
+     "source": "082a0723",
+     "text": "**Conflito de evidência do propofol para sedação em UCI:** a PANDEM 2022 permite propofol contínuo de curta duração (<4 mg/kg/h durante <48 h) como estratégia selecionada em UCIP, enquanto alguns RCM europeus proíbem a sedação em UCI em doentes ≤16 anos. Preservar isto como conflito entre norma e RCM; não gerar automaticamente uma tabela de rotina de bomba de propofol em UCI pediátrica sem revisão de produto/jurisdição."
+    },
+    {
+     "source": "43556689",
+     "text": "**Paragem cardíaca (ERC/RCUK 2025):** adrenalina **10 microgramas/kg IV/IO, máx. 1 mg**; repetir segundo o algoritmo de paragem pediátrica. Na paragem desfibrilhável administrar amiodarona **5 mg/kg, máx. 300 mg após o 3.º choque** e **5 mg/kg, máx. 150 mg após o 5.º choque**. A lidocaína **1 mg/kg IV** é uma alternativa quando a norma de reanimação selecionada a suporta. ERC/RCUK 2025 continua a ser a via europeia principal; AHA/AAP PALS 2025 é acompanhada como comparação independente e não deve ser fundida silenciosamente onde os algoritmos diferem."
+    },
+    {
+     "source": "4f10c80c",
+     "text": "**Bradicardia/má perfusão pré-paragem:** corrigir primeiro a oxigenação/ventilação. Se a FC se mantiver **<60/min com má perfusão apesar de suporte respiratório adequado**, iniciar RCP e usar adrenalina **10 microgramas/kg IV/IO, máx. 1 mg** de `pediatric-cardiac-arrest`. O pequeno bólus de **1--2 microgramas/kg IV** é uma referência pré-paragem selecionada antes de cumprido o critério de RCP; não o substituir uma vez indicadas as compressões. Atropina para causas vagais/de condução selecionadas: **20 microgramas/kg IV** com máximos por idade definidos em `pediatric-arrhythmias`."
+    },
+    {
+     "source": "35af04fd",
+     "text": "**TSV/taquiarritmia:** as doses de adenosina e de cardioversão continuam a pertencer a `pediatric-arrhythmias`; este módulo só pode calcular o total/volume por peso depois de essa dose ser selecionada."
+    },
+    {
+     "source": "c50568ce",
+     "text": "**Fluidos no choque (ERC/RCUK 2025):** bólus padrão de reanimação de **10 mL/kg** de cristaloide isotónico com reavaliação após cada bólus. No choque cardiogénico, quando for necessário fluido, usar uma referência mais cautelosa como **5 mL/kg**. No choque hemorrágico minimizar o cristaloide e manter o cristaloide cumulativo em **não mais de 20 mL/kg**, passando cedo a hemoderivados e a uma norma atual pediátrica/de trauma de hemorragia major."
+    },
+    {
+     "source": "632fe570",
+     "text": "**TXA no trauma em crianças que necessitam de transfusão/hemorragia potencialmente fatal (RCUK/ERC 2025):** carga **15--20 mg/kg IV, máx. 1 g em 10 min**, depois **2 mg/kg/h** durante pelo menos 8 h ou até a hemorragia parar, iniciado o mais cedo possível e nas 3 h após a lesão. O **máximo de 1 g aplica-se à dose de carga** no texto ERC 2025 selecionado; não é um teto de manutenção verificado. Não inferir dele um máximo horário nem cumulativo de manutenção. O débito da perfusão em mL/h exige uma concentração final verificada na fonte, proveniente da informação oficial do produto ou de uma fonte reconhecida de farmacologia pediátrica."
+    },
+    {
+     "source": "264b3851",
+     "text": "**Fluidos IV de manutenção de rotina (NICE NG29):** usar a manutenção diária de Holliday-Segar: **100 mL/kg/dia para os primeiros 10 kg + 50 mL/kg/dia para os 10 kg seguintes + 20 mL/kg/dia por cada kg acima de 20 kg**; dividir por 24 para obter mL/h. A manutenção de rotina inicial deve usar um cristaloide isotónico; ajustar à doença, à retenção de água mediada por ADH, à doença renal/cardíaca e aos eletrólitos/glicose medidos em vez de aplicar cegamente o débito calculado."
+    },
+    {
+     "source": "fc7482a6",
+     "text": "**Referência de défice IV na gastroenterite (NICE CG84):** quando é necessária reidratação IV e não há hipernatremia, a NICE usa **100 mL/kg de reposição do défice se a criança precisou de bólus por choque** ou **50 mL/kg se não esteve em choque**, adicionados à manutenção com reavaliação clínica/laboratorial contínua. É específico da síndrome e não deve ser transferido para a CAD, a insuficiência cardíaca/renal nem a desidratação hipernatrémica."
+    },
+    {
+     "source": "b0e3253c",
+     "text": "**Limite da hipoglicemia:** o SAVP geral ERC 2025 usa **0,2 g/kg de glicose IV = 2 mL/kg de glicose a 10%** quando o tratamento oral não é possível. A via HSE 2025 de estado de mal epilético pediátrico usa **glicose a 10% 3 mL/kg quando a glicose é <2,6 mmol/L**. Não as fundir numa dose universal: ao tratar um estado de mal epilético, seguir `pediatric-status-epilepticus`; caso contrário, usar a orientação atual de hipoglicemia pediátrica específica da síndrome."
+    },
+    {
+     "source": "c0e9dfbc",
+     "text": "**Registo canónico de bólus pediátricos:** as doses de emergência sem perfusão verificadas na fonte estão em `qa/pediatric-bolus-medications.json`; `scripts/pediatric_bolus_calculator.py` calcula dose e volume por peso apenas quando o registo contém uma concentração explícita da fonte. As entradas atuais abrangem adrenalina IM na anafilaxia, glicose/insulina/eletrólitos, resgate da asma aguda, sequência rápida de intubação, analgesia e reversão de opioides."
+    },
+    {
+     "source": "61be40bd",
+     "text": "**Camada de analgesia e doses domiciliárias:** o paracetamol e o ibuprofeno são guardados como referências de dose por kg sem volume automático de xarope porque as concentrações comercializadas variam."
+    },
+    {
+     "source": "340a9a70",
+     "text": "**Camada pediátrica de alta/uso domiciliário:** as entradas específicas de cada situação incluem salbutamol pMDI com câmara expansora após uma exacerbação asmática em melhoria, dexametasona em dose única no crupe grave, SRO de baixa osmolaridade 50 mL/kg em 4 h na gastroenterite com desidratação clínica, cetirizina na urticária aguda isolada e ondansetrom em dose única selecionado para os vómitos associados a gastroenterite. São entradas ligadas ao diagnóstico, não uma lista genérica de medicação domiciliária. A urticária com envolvimento da via aérea/respiratório/cardiovascular/gastrointestinal é anafilaxia até prova em contrário e exige a via de anafilaxia/adrenalina. O ondansetrom é um adjuvante da reidratação, não um substituto, e não torna benignos os vómitos biliares nem outro diagnóstico de alarme. O fentanilo intranasal inclui uma concentração da fonte de 50 microgramas/mL e pode, por isso, produzir um volume baseado na fonte; monitorizar os efeitos adversos dos opioides e reavaliar a dor."
+    },
+    {
+     "source": "ac04d1bb",
+     "text": "**Registo canónico de antibióticos pediátricos:** as entradas específicas da síndrome verificadas na fonte estão em `qa/pediatric-antibiotics.json`; `scripts/pediatric_antibiotic_calculator.py` realiza a aritmética de doses apenas depois de selecionado o regime específico da síndrome. Recusa-se a usar uma dose de outra indicação e não converte para mL salvo se houver explicitamente uma concentração da fonte."
+    },
+    {
+     "source": "75a4ae41",
+     "text": "**Antibióticos pediátricos:** **não** construir uma tabela universal de antibióticos por peso. Encaminhar para a via específica da síndrome e para a norma em vigor (por exemplo lactente febril, meningite/infeção do SNC, sépsis, pneumonia, ITU, infeção da pele/tecidos moles) e aplicar as regras de idade, peso, função renal, alergia, resistências locais e dose máxima. O volume do antibiótico só pode ser calculado depois de selecionados um fármaco, uma dose e uma concentração do produto concretos a partir da fonte atual pertinente."
+    },
+    {
+     "source": "2f7f03e4",
+     "text": "**Registo canónico de perfusões pediátricas:** os intervalos de perfusão contínua, modos de preparação, concentrações, restrições e notas de fonte verificados na fonte estão em `qa/pediatric-infusion-localization.json`. `scripts/pediatric_pump_table.py` é o único gerador automático de tabelas de mL/h; bloqueia por defeito entradas insuficientemente verificadas, off-label/restritas por produto ou fora do intervalo."
+    },
+    {
+     "source": "00f7d90c",
+     "text": "**Os exemplos aritméticos resolvidos não são prescrições:** 20 kg a 10 microgramas/kg de adrenalina = 200 microgramas no total; se e só se uma preparação verificada fosse de 100 microgramas/mL, o volume aritmético seria 2 mL. Uma criança de 25 kg tem uma manutenção de Holliday-Segar de 1.600 mL/dia = 66,7 mL/h. Um bólus de 10 mL/kg em 20 kg = 200 mL. Estes exemplos existem para testar a aritmética, não para definir um frasco/concentração universal."
+    },
+    {
+     "source": "875a5909",
+     "text": "Parar e reavaliar sempre que o resultado calculado entre em conflito com um máximo do adulto, o RCM, uma referência pediátrica atual de fármacos, os limites renais/hepáticos, a resposta hemodinâmica ou um máximo específico da síndrome. Os recém-nascidos <1 mês exigem uma via específica neonatal."
+    },
+    {
+     "source": "2e51df8e",
+     "text": "**Âmbito da revisão 14 de novembro de 2026:** GREEN refere-se à hierarquia transversal de fontes, às verificações de unidades/tetos e aos limites corrigidos de reanimação/trauma. Não revalida todas as entradas dos registos de bólus, antibióticos, ambulatório ou perfusões. As suas restrições de fonte/produto e bloqueios por defeito continuam em vigor; carregar o módulo atual específico da síndrome antes de escolher um regime."
+    }
+   ]
+  }
+ }
+}
