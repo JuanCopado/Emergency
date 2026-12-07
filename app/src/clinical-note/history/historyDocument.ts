@@ -75,12 +75,14 @@ const LABELS: Record<HcLanguage, Labels> = {
       med_status_conflict: `${c.params.drug}: estado de la medicación discordante entre entradas`,
       med_dose_discrepancy: `${c.params.drug}: dosis distintas en entradas diferentes`,
       number_ambiguous: `${c.params.name}: la cifra «${c.params.value}» admite dos lecturas (separador de miles o decimal); se conserva tal como está escrita`,
+      unit_missing: `${c.params.name}: la cifra «${c.params.value}» no lleva unidad propia; se conserva tal como está escrita`,
       lab_value_conflict: `${c.params.name}: valores distintos con la misma fecha y hora`,
       lab_value_undated_conflict: `${c.params.name}: valores distintos sin fecha u hora que los ordene`,
       fact_reconciliation: c.params.status === 'conflicted'
         ? `${LABELS.es.reconField[c.params.field ?? ''] ?? c.params.field}: valores discordantes sin conciliar (${c.params.options}); cálculo dependiente bloqueado`
         : `${LABELS.es.reconField[c.params.field ?? ''] ?? c.params.field}: corrección escrita${c.params.candidate && c.params.field !== 'allergy' && c.params.field !== 'anticoagulation' ? ` a ${c.params.candidate}` : ''}${c.params.superseded ? ` (sustituye a ${c.params.superseded})` : ''}; pendiente de confirmación médica, cálculo dependiente bloqueado`,
-    } as Record<string, string>)[c.code] ?? `${c.code}${Object.keys(c.params).length ? ` (${Object.entries(c.params).map(([k, v]) => `${k}: ${v}`).join('; ')})` : ''}`,
+    // Untranslated codes keep their data, never as «key: value»: «name:» or «patient:» would trip the local identifier screen.
+    } as Record<string, string>)[c.code] ?? `${c.code}${Object.keys(c.params).length ? ` (${Object.entries(c.params).map(([k, v]) => `${k} = ${v}`).join('; ')})` : ''}`,
     question: c => ({
       vital_value_conflict: c.params.parameter === 'weight' ? `¿Cuál es el peso actual (${c.params.values})?` : null,
       demographic_conflict: `¿Cuál es el dato correcto de ${param(c.params.field ?? '', 'es')} (${c.params.values})?`,
@@ -137,6 +139,7 @@ LABELS.pt = {
       med_status_conflict: `${c.params.drug}: estado da medicação discordante entre entradas`,
       med_dose_discrepancy: `${c.params.drug}: doses diferentes em entradas distintas`,
       number_ambiguous: `${c.params.name}: o número «${c.params.value}» admite duas leituras (separador de milhares ou decimal); conserva-se tal como está escrito`,
+      unit_missing: `${c.params.name}: o número «${c.params.value}» não tem unidade própria; conserva-se tal como está escrito`,
       lab_value_conflict: `${c.params.name}: valores diferentes com a mesma data e hora`,
       lab_value_undated_conflict: `${c.params.name}: valores diferentes sem data ou hora que os ordene`,
       fact_reconciliation: c.params.status === 'conflicted'
@@ -199,6 +202,7 @@ LABELS.en = {
       med_status_conflict: `${c.params.drug}: medication status differs between batches`,
       med_dose_discrepancy: `${c.params.drug}: different doses in different batches`,
       number_ambiguous: `${c.params.name}: the figure «${c.params.value}» has two readings (thousands or decimal separator); kept as written`,
+      unit_missing: `${c.params.name}: the figure «${c.params.value}» carries no unit of its own; kept as written`,
       lab_value_conflict: `${c.params.name}: different values with the same date and time`,
       lab_value_undated_conflict: `${c.params.name}: different values with no date or time to order them`,
       fact_reconciliation: c.params.status === 'conflicted'

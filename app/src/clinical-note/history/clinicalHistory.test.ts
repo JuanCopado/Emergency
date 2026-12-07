@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { emptyState, makeDoc, setOverride, upsertDoc, type IntegrationState } from '../integration/engine';
 import { buildClinicalHistory, changedSections, HC_SECTIONS, type ClinicalHistory } from './clinicalHistory';
 import { renderHistory } from './historyDocument';
+import { hasLocalIdentifierLabel } from '../privacy';
 import { HC_PLAN_CONTRACT, toPlanInput, planInputGate, reviewHash } from './contract';
 import { HC01_SINGLE_PASTE, HC02_BATCHES, HC03_MIXED, HC04_BATCHES, HC07_SPARSE } from './__fixtures__/hcCase';
 
@@ -233,5 +234,17 @@ describe('Antigravity UX-02 · a value confirmed by the clinician is the only on
     const two = batches.slice(0, 2);
     const single = buildClinicalHistory(stateOf(two), [{ field: 'weight', value: '80', fingerprint: buildClinicalHistory(stateOf(two)).reconciliation.weight.fingerprint }]);
     expect([roleOf(single, '78 kg'), roleOf(single, '80 kg')]).toEqual(['superseded', 'correction_confirmed']);
+  });
+
+  // E2E of e2e75c42 (Gemini W01C4-GEM-03 scenario): «ClCr 28 vs 45 mL/min» left a raw «unit_missing (name: …; value: 28)» line in
+  // the discordant data; «name:» tripped the local identifier STOP and blocked export for a false privacy reason.
+  it('renders discordant data without internal keys that trip the identifier screen (es, pt, en)', () => {
+    const history = buildClinicalHistory(stateOf(['Mujer de 64 años. Peso 80 kg. Analítica: creatinina 1,6 mg/dL, ClCr 28 vs 45 mL/min.']));
+    for (const language of ['es', 'pt', 'en'] as const) {
+      const rendered = renderHistory(history, { language });
+      expect(rendered, language).not.toMatch(/\bunit_missing\b|\(name: /);
+      expect(hasLocalIdentifierLabel(rendered), language).toBe(false);
+      expect(rendered, language).toContain('28');
+    }
   });
 });
