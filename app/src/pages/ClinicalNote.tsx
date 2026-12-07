@@ -32,6 +32,7 @@ import { useIntegrationCopy } from '../clinical-note/integrationCopy';
 import ClinicalHistoryWorkspace from '../clinical-note/history/ClinicalHistoryWorkspace';
 import EpisodeHistoryProjection, { useEpisodeHistory } from '../clinical-note/history/EpisodeHistoryProjection';
 import { reviewHash } from '../clinical-note/history/contract';
+import { addedLines, addendumConflicts } from '../clinical-note/history/addendumReview';
 import { HC_SECTIONS } from '../clinical-note/history/clinicalHistory';
 import { TEXT_WORKSPACE_COPY, useTextWorkspaceCopy } from '../clinical-note/textWorkspaceCopy';
 import { NOTE_FIELDS, planApplication, planFinalUndo, snapshotWorkspaceFields, type FinalNoteField, type FinalNoteValues, type NoteField, type WorkspaceSection } from '../clinical-note/textStructuring';
@@ -339,7 +340,14 @@ function ClinicalNoteEditor(){
  // Work 07/12 (d8bbf696): text appended against an older history and kept by «Usar como informe» may contradict the new
  // facts. It is never altered; it blocks export until the clinician reviews it specifically or removes it from the report.
  const hcReportTail=hcReport&&discharge.report.startsWith(hcReport.text)?discharge.report.slice(hcReport.text.length):null;
- const hcAddendumPending=hcReportCurrent&&hcReport?.addendum&&!(hcReportTail!==null&&!hcReportTail.trim())?hcReport.addendum:null;
+ const hcAddendumLines=hcReportCurrent&&hcReport?addedLines(discharge.report,hcReport.text):[];
+ // Work 07/12 (70721ee4): the review is bound to the exact report text and history version/hash; any later edit asks again,
+ // and the alert always shows the current text, never a stale snapshot.
+ const hcAddendumReviewed=Boolean(hcReport?.addendum?.reviewed&&hcReport.addendum.reviewed.report===discharge.report&&hcReport.addendum.reviewed.version===hcReport.version&&hcReport.addendum.reviewed.hash===hcReport.hash);
+ const hcAddendumPending=hcReportCurrent&&hcReport?.addendum&&!(hcReportTail!==null&&!hcReportTail.trim())&&!hcAddendumReviewed?{...hcReport.addendum,text:hcAddendumLines.join('\n')}:null;
+ // A line the clinician added that states a reconciled-away critical value without labelling it blocks export by itself:
+ // the clinician corrects it or labels it as not current. Nothing is corrected automatically.
+ const hcAddendumConflicts=hcReportCurrent&&episodeHistory?addendumConflicts(hcAddendumLines,episodeHistory.history.reconciliation):[];
  const [draftKind,setDraftKind]=useNoteDraftField('draftKind'); const [draftName,setDraftName]=useNoteDraftField('draftName');
  const [draftOfficial,setDraftOfficial]=useNoteDraftField('draftOfficial'); const [draftAi,setDraftAi]=useNoteDraftField('draftAi');
  const [uploadName,setUploadName]=useNoteDraftField('uploadName'); const [apiBusy,setApiBusy]=useState(false);
@@ -371,7 +379,7 @@ function ClinicalNoteEditor(){
  const busy=apiBusy||diagnosticBusy||therapyBusy!==null;
  const numericStop=Boolean(age.trim()) && (numberOrNull(age)===null || (numberOrNull(age) ?? 0)<0);
  const assessmentLanguageChanged=Boolean(assessment&&assessmentLanguage!==noteLanguage);
- const baseExportBlocked=Boolean(hcReportStale)||Boolean(hcAddendumPending)||numericStop||privacyStop||!privacyAck||!clinicianReviewed||pending>0||busy||assessmentLanguageChanged;
+ const baseExportBlocked=Boolean(hcReportStale)||Boolean(hcAddendumPending)||hcAddendumConflicts.length>0||numericStop||privacyStop||!privacyAck||!clinicianReviewed||pending>0||busy||assessmentLanguageChanged;
  const weightNumber=numberOrNull(therapyWeight);
  const therapyWeightInvalid=Boolean(therapyWeight.trim())&&(weightNumber===null||weightNumber<=0);
  const therapyContext:TherapyContext={weight_kg:weightNumber,allergies_reviewed:therapyAllergiesReviewed};
@@ -466,6 +474,19 @@ function ClinicalNoteEditor(){
  }
  // Discharge documents are written after the plan: they need a new note review but do not change the clinical case.
  function touchDischarge(){setClinicianReviewed(false);}
+ // Work 07/12 (70721ee4): explicit, clinician-initiated label after a line the clinician added; the statement itself is kept verbatim.
+ function labelAddendumLine(line:string,label:string){
+   if(!hcReport) return;
+   const base=new Set(hcReport.text.split('\n').map(item=>item.trim()));
+   setDischarge(current=>{
+     const lines=current.report.split('\n');
+     const index=lines.findIndex(item=>item.trim()===line&&!base.has(item.trim()));
+     if(index<0) return current;
+     lines[index]=`${lines[index]} ${label}`;
+     return {...current,report:lines.join('\n')};
+   });
+   touchDischarge();
+ }
  // The integrated report only fills an EMPTY professional report: an existing one is never overwritten. Work 07/12: a report
  // taken from the history is replaced by a newer reviewed version; text the clinician APPENDED after it is kept verbatim at the
  // end. A report edited inside the history text, or written by hand, is never overwritten.
@@ -1158,7 +1179,7 @@ function ClinicalNoteEditor(){
     <button className="btn-primary ms-2 mt-4" onClick={()=>setTab('export')}>{ui('Revisar y exportar')}</button>
    </section>}
    {tab==='export'&&<section className={card}><h2 className="text-lg font-bold">{ui("Revisão e exportação")}</h2>
-    <div className="mt-3"><EpisodeHistoryProjection sections={HC_SECTIONS} testId="hc-projection-export" notInExport={!hcReportCurrent} staleReport={hcReportStale} pendingAddendum={hcAddendumPending} onAckAddendum={()=>setHcReport(current=>current?{...current,addendum:null}:current)} onOpenHistory={()=>setTab('text')}/></div>
+    <div className="mt-3"><EpisodeHistoryProjection sections={HC_SECTIONS} testId="hc-projection-export" notInExport={!hcReportCurrent} staleReport={hcReportStale} pendingAddendum={hcAddendumPending} addendumConflicts={hcAddendumConflicts} onAckAddendum={()=>setHcReport(current=>current?.addendum?{...current,addendum:{...current.addendum,reviewed:{report:discharge.report,version:current.version,hash:current.hash}}}:current)} onLabelConflict={labelAddendumLine} onOpenHistory={()=>setTab('text')}/></div>
     <FinalTextExportNotice current={{chief,hpi,pmh,meds,allergies,exam,problems,plan}} finalCurrent={finalCurrent} structuredPlanActive={Boolean(therapeuticPlan)} structuredPlanTransferState={structuredPlanTransferState} onReviewStructuredPlan={reviewStructuredPlan} onReview={reviewFinalText}/>
     <div className="mt-4 grid gap-2 text-sm">
     <label className="flex items-center gap-2"><input type="checkbox" checked={privacyAck} onChange={e=>changePrivacy(e.target.checked)}/>{ui("Identificadores diretos removidos; texto livre, metadados e privacidade revistos.")}</label>

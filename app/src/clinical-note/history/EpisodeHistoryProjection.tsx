@@ -4,6 +4,7 @@ import { emptyHcLibreSlot, useOptionalNoteDraftField, type HcReportAddendum } fr
 import { replacedValues, type ReconField, type ReconStatus } from '../factReconciliation';
 import { buildClinicalHistory, type ClinicalHistory, type HcSectionId } from './clinicalHistory';
 import { renderHistory, type HcLanguage } from './historyDocument';
+import type { AddendumConflict } from './addendumReview';
 import { episodeRef, planInputGate, reviewHash, toPlanInput } from './contract';
 
 /**
@@ -19,6 +20,8 @@ type Copy = {
   gate: string; reasons: Record<string, string>; field: Record<ReconField, string>; notExported: string;
   staleReport: string; staleReportAppended: string; staleReportEdited: string;
   addendumPending: (from: string) => string; addendumText: string; addendumChanges: string; addendumAck: string;
+  conflictTitle: string; conflict: (line: string, field: string, stale: string, current: string) => string;
+  conflictLabel: (current: string) => string; conflictLabelButton: string; conflictAckBlocked: string;
 };
 const COPY: Record<HcLanguage, Copy> = {
   es: {
@@ -43,6 +46,11 @@ const COPY: Record<HcLanguage, Copy> = {
     addendumPending: from => `Texto añadido por usted pendiente de revisión: lo escribió con la versión ${from} de la historia y la historia ha cambiado; puede contradecir los hechos vigentes. No se ha modificado ni borrado. Exportación bloqueada hasta que lo revise frente a los cambios; si contradice la historia vigente, corríjalo o elimínelo en el informe de alta.`,
     addendumText: 'Su texto añadido (sin modificar):', addendumChanges: 'Cambios en la historia desde que escribió su texto:',
     addendumAck: 'He revisado mi texto añadido frente a estos cambios',
+    conflictTitle: 'Texto añadido con un valor crítico no vigente. Exportación bloqueada: corrija la frase en el informe de alta o márquela como dato no vigente. No se corrige nada automáticamente.',
+    conflict: (line, field, stale, current) => `«${line}» · ${field}: ${stale} no está vigente (valor vigente confirmado: ${current}).`,
+    conflictLabel: current => `[dato no vigente; valor vigente confirmado: ${current}]`,
+    conflictLabelButton: 'Marcar esta frase como dato no vigente',
+    conflictAckBlocked: 'Resuelva antes los valores críticos no vigentes.',
   },
   pt: {
     title: 'História do episódio · vista só de leitura', open: 'Ir para a história do episódio',
@@ -66,6 +74,11 @@ const COPY: Record<HcLanguage, Copy> = {
     addendumPending: from => `Texto acrescentado por si pendente de revisão: escreveu-o com a versão ${from} da história e a história mudou; pode contradizer os factos vigentes. Não foi alterado nem apagado. Exportação bloqueada até o rever face às alterações; se contradisser a história vigente, corrija-o ou elimine-o no relatório de alta.`,
     addendumText: 'O seu texto acrescentado (sem alterações):', addendumChanges: 'Alterações na história desde que escreveu o seu texto:',
     addendumAck: 'Revi o meu texto acrescentado face a estas alterações',
+    conflictTitle: 'Texto acrescentado com um valor crítico não vigente. Exportação bloqueada: corrija a frase no relatório de alta ou marque-a como dado não vigente. Nada é corrigido automaticamente.',
+    conflict: (line, field, stale, current) => `«${line}» · ${field}: ${stale} não está vigente (valor vigente confirmado: ${current}).`,
+    conflictLabel: current => `[dado não vigente; valor vigente confirmado: ${current}]`,
+    conflictLabelButton: 'Marcar esta frase como dado não vigente',
+    conflictAckBlocked: 'Resolva antes os valores críticos não vigentes.',
   },
   en: {
     title: 'Episode history · read-only view', open: 'Go to the episode history',
@@ -89,6 +102,11 @@ const COPY: Record<HcLanguage, Copy> = {
     addendumPending: from => `Text you appended awaits review: you wrote it with version ${from} of the history and the history has changed; it may contradict the current facts. It was neither altered nor deleted. Export blocked until you review it against the changes; if it contradicts the current history, correct or remove it in the discharge report.`,
     addendumText: 'Your appended text (unchanged):', addendumChanges: 'Changes in the history since you wrote it:',
     addendumAck: 'I have reviewed my appended text against these changes',
+    conflictTitle: 'Appended text states a critical value that is no longer current. Export blocked: correct the sentence in the discharge report or label it as not current. Nothing is corrected automatically.',
+    conflict: (line, field, stale, current) => `«${line}» · ${field}: ${stale} is not current (confirmed current value: ${current}).`,
+    conflictLabel: current => `[not current; confirmed current value: ${current}]`,
+    conflictLabelButton: 'Label this sentence as not current',
+    conflictAckBlocked: 'Resolve the non-current critical values first.',
   },
 };
 const languageOf = (code: string | undefined): HcLanguage => (code?.startsWith('pt') ? 'pt' : code?.startsWith('en') ? 'en' : 'es');
@@ -110,9 +128,10 @@ export function useEpisodeHistory(): { history: ClinicalHistory; language: HcLan
 type Props = {
   sections: readonly HcSectionId[]; onOpenHistory?: () => void; testId?: string; notInExport?: boolean; staleReport?: 'inserted' | 'appended' | 'edited' | null;
   pendingAddendum?: HcReportAddendum | null; onAckAddendum?: () => void;
+  addendumConflicts?: readonly AddendumConflict[]; onLabelConflict?: (line: string, label: string) => void;
 };
 
-export default function EpisodeHistoryProjection({ sections, onOpenHistory, testId = 'hc-projection', notInExport = false, staleReport = null, pendingAddendum = null, onAckAddendum }: Props) {
+export default function EpisodeHistoryProjection({ sections, onOpenHistory, testId = 'hc-projection', notInExport = false, staleReport = null, pendingAddendum = null, onAckAddendum, addendumConflicts = [], onLabelConflict }: Props) {
   const episode = useEpisodeHistory();
   if (!episode) return null;
   const { history, language, uiLanguage, review } = episode;
@@ -131,7 +150,15 @@ export default function EpisodeHistoryProjection({ sections, onOpenHistory, test
       <blockquote className="whitespace-pre-wrap break-words border-l-4 border-border pl-2" data-testid="hc-report-addendum-text">{pendingAddendum.text}</blockquote>
       {pendingAddendum.changes.length > 0 && <><p className="text-xs font-semibold">{copy.addendumChanges}</p>
         <ul className="list-disc pl-5" data-testid="hc-report-addendum-changes">{pendingAddendum.changes.map(line => <li key={line}>{line}</li>)}</ul></>}
-      {onAckAddendum && <button type="button" className="btn-ghost min-h-11" data-testid="hc-report-addendum-ack" onClick={onAckAddendum}>{copy.addendumAck}</button>}
+      {onAckAddendum && <button type="button" className="btn-ghost min-h-11" data-testid="hc-report-addendum-ack" disabled={addendumConflicts.length > 0} aria-describedby={addendumConflicts.length > 0 ? 'hc-report-addendum-ack-blocked' : undefined} onClick={onAckAddendum}>{copy.addendumAck}</button>}
+      {onAckAddendum && addendumConflicts.length > 0 && <p id="hc-report-addendum-ack-blocked" className="text-xs">{copy.conflictAckBlocked}</p>}
+    </div>}
+    {addendumConflicts.length > 0 && <div role="alert" className="space-y-1 rounded-lg border border-danger p-2" data-testid="hc-report-addendum-conflicts">
+      <p className="font-semibold text-danger">{copy.conflictTitle}</p>
+      <ul className="space-y-1">{addendumConflicts.map(conflict => <li key={`${conflict.field}-${conflict.line}`} data-testid={`hc-report-addendum-conflict-${conflict.field}`}>
+        <span>{copy.conflict(conflict.line, copy.field[conflict.field], conflict.stale, conflict.current)}</span>
+        {onLabelConflict && <button type="button" className="btn-ghost min-h-11" data-testid={`hc-report-addendum-label-${conflict.field}`} onClick={() => onLabelConflict(conflict.line, copy.conflictLabel(conflict.current))}>{copy.conflictLabelButton}</button>}
+      </li>)}</ul>
     </div>}
     <pre className="whitespace-pre-wrap break-words font-sans text-sm" data-testid={`${testId}-text`}>{renderHistory(history, { language, sections })}</pre>
     {onOpenHistory && <button type="button" className="btn-ghost min-h-11" onClick={onOpenHistory}>{copy.open}</button>}

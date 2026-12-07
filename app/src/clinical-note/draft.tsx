@@ -35,7 +35,11 @@ export type McdtCard = {
 };
 export type OcrOriginal = { document: string; name: string; page: number; image: Blob };
 /** Work 07/12 (d8bbf696): text the clinician appended, kept verbatim across a history change and awaiting its own review. */
-export type HcReportAddendum = { text: string; fromVersion: string; changes: string[] };
+export type HcReportAddendum = {
+  text: string; fromVersion: string; changes: string[];
+  /** Work 07/12 (70721ee4): the review holds only for the exact report text and history version/hash it was given for. */
+  reviewed?: { report: string; version: string; hash: string } | null;
+};
 export type Draft = {
   planFactReceipts:PlanFactReceipt[];planFactSourceRevision:number;
   adultPlanCondition:string; adultPlanDrafts:Record<string,EpisodePlanSlot>;

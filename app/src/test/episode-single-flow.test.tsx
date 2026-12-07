@@ -181,6 +181,10 @@ describe('Work 07/12 · the report taken from the history follows its reviewed v
   };
   const confirmCrcl = (value: string) => fireEvent.click(screen.getAllByTestId('hc-recon-confirm-crcl').find(button => button.textContent?.includes(value))!);
   const report = () => (screen.getByLabelText('Informe de alta') as HTMLTextAreaElement);
+  const expectAllExportsDisabled = () => {
+    for (const id of ['export-professional-docx', 'export-professional-pdf', 'export-professional-report-docx', 'export-professional-report-pdf']) expect(screen.getByTestId(id)).toBeDisabled();
+    for (const name of ['Word (.docx)', 'PDF', 'JSON']) for (const button of screen.getAllByRole('button', { name })) expect(button).toBeDisabled();
+  };
   const open = async () => { await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote /> }], 'es'); };
 
   it('a later source makes the inserted report stale: export is blocked until the reviewed history replaces it', async () => {
@@ -284,13 +288,43 @@ describe('Work 07/12 · the report taken from the history follows its reviewed v
     const pendingAlert = screen.getByTestId('hc-report-addendum-pending');
     expect(pendingAlert).toHaveTextContent('ClCr vigente: 28 mL/min.');
     expect(screen.getByTestId('hc-report-addendum-changes')).toHaveTextContent('45 mL/min');
-    expect(screen.getByTestId('export-professional-report-pdf')).toBeDisabled();
-    expect(screen.getByTestId('export-professional-report-docx')).toBeDisabled();
-    // Specific resolution after reading the addendum against the changes: the text stays exactly as written.
+    expectAllExportsDisabled();
+    // Work 07/12 (70721ee4): a bare confirmation does not resolve a contradictory critical value.
+    expect(screen.getByTestId('hc-report-addendum-conflict-crcl')).toHaveTextContent('28 mL/min no está vigente (valor vigente confirmado: 45 mL/min)');
+    expect(screen.getByTestId('hc-report-addendum-ack')).toBeDisabled();
+
+    // Editing the addendum while pending: the alert shows the current text, never a stale snapshot.
+    fireEvent.click(screen.getByTestId('note-tab-discharge'));
+    fireEvent.change(report(), { target: { value: `${report().value}\nControl en 24 h.` } });
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    expect(screen.getByTestId('hc-report-addendum-text')).toHaveTextContent('Control en 24 h.');
+    expectAllExportsDisabled();
+
+    // Explicit labelling by the clinician: the original statement is kept verbatim, with its unit, plus the label.
+    fireEvent.click(screen.getByTestId('hc-report-addendum-label-crcl'));
+    expect(screen.queryByTestId('hc-report-addendum-conflicts')).toBeNull();
+    fireEvent.click(screen.getByTestId('note-tab-discharge'));
+    expect(report().value).toContain('ClCr vigente: 28 mL/min. [dato no vigente; valor vigente confirmado: 45 mL/min]');
+    expect(report().value).toContain('\nControl en 24 h.');
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    expectAllExportsDisabled();
     fireEvent.click(screen.getByTestId('hc-report-addendum-ack'));
     expect(screen.queryByTestId('hc-report-addendum-pending')).toBeNull();
+
+    // A later edit invalidates that review (bound to the exact text) and a new contradictory line is caught again.
     fireEvent.click(screen.getByTestId('note-tab-discharge'));
-    expect(report().value.endsWith(addendum)).toBe(true);
+    fireEvent.change(report(), { target: { value: `${report().value}\nClCr 28 mL/min al alta.` } });
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    expect(screen.getByTestId('hc-report-addendum-pending')).toBeInTheDocument();
+    expect(screen.getByTestId('hc-report-addendum-conflict-crcl')).toHaveTextContent('ClCr 28 mL/min al alta.');
+    expectAllExportsDisabled();
+    // Manual correction also resolves it; the review is asked for the new exact text.
+    fireEvent.click(screen.getByTestId('note-tab-discharge'));
+    fireEvent.change(report(), { target: { value: report().value.replace('ClCr 28 mL/min al alta.', 'ClCr 45 mL/min al alta.') } });
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    expect(screen.queryByTestId('hc-report-addendum-conflicts')).toBeNull();
+    fireEvent.click(screen.getByTestId('hc-report-addendum-ack'));
+    expect(screen.queryByTestId('hc-report-addendum-pending')).toBeNull();
   });
 
   it('removing the kept addendum clears its pending review', async () => {
