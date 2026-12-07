@@ -32,7 +32,7 @@ import { useIntegrationCopy } from '../clinical-note/integrationCopy';
 import ClinicalHistoryWorkspace from '../clinical-note/history/ClinicalHistoryWorkspace';
 import EpisodeHistoryProjection, { useEpisodeHistory } from '../clinical-note/history/EpisodeHistoryProjection';
 import { reviewHash } from '../clinical-note/history/contract';
-import { addedLines, addendumConflicts } from '../clinical-note/history/addendumReview';
+import { addedLines, addendumConflicts, reviewedLineIndices } from '../clinical-note/history/addendumReview';
 import { HC_SECTIONS } from '../clinical-note/history/clinicalHistory';
 import { TEXT_WORKSPACE_COPY, useTextWorkspaceCopy } from '../clinical-note/textWorkspaceCopy';
 import { NOTE_FIELDS, planApplication, planFinalUndo, snapshotWorkspaceFields, type FinalNoteField, type FinalNoteValues, type NoteField, type WorkspaceSection } from '../clinical-note/textStructuring';
@@ -347,7 +347,7 @@ function ClinicalNoteEditor(){
  const hcAddendumPending=hcReportCurrent&&hcReport?.addendum&&!(hcReportTail!==null&&!hcReportTail.trim())&&!hcAddendumReviewed?{...hcReport.addendum,text:hcAddendumLines.join('\n')}:null;
  // A line the clinician added that states a reconciled-away critical value without labelling it blocks export by itself:
  // the clinician corrects it or labels it as not current. Nothing is corrected automatically.
- const hcAddendumConflicts=hcReportCurrent&&episodeHistory?addendumConflicts(hcAddendumLines,episodeHistory.history.reconciliation,discharge.report):[];
+ const hcAddendumConflicts=hcReportCurrent&&episodeHistory?addendumConflicts(hcAddendumLines,episodeHistory.history.reconciliation,discharge.report,hcReport?.text):[];
  const [draftKind,setDraftKind]=useNoteDraftField('draftKind'); const [draftName,setDraftName]=useNoteDraftField('draftName');
  const [draftOfficial,setDraftOfficial]=useNoteDraftField('draftOfficial'); const [draftAi,setDraftAi]=useNoteDraftField('draftAi');
  const [uploadName,setUploadName]=useNoteDraftField('uploadName'); const [apiBusy,setApiBusy]=useState(false);
@@ -480,10 +480,13 @@ function ClinicalNoteEditor(){
  // so it cannot be read as a label for another field of the same line. The clinician's words are kept as written.
  function labelAddendumLine(line:string,at:number,label:string){
    if(!hcReport) return;
-   const base=new Set(hcReport.text.split('\n').map(item=>item.trim()));
+   const historyText=hcReport.text;
    setDischarge(current=>{
      const lines=current.report.split('\n');
-     const index=lines.findIndex(item=>item.trim()===line&&!base.has(item.trim()));
+     // Work 07/12 (retest 2c9eae94): the line is found among the positions addendumConflicts reviewed (ordered diff),
+     // never by excluding every string present in the history, so a repeated or moved history line can be labelled.
+     const rows:number[]=[];lines.forEach((item,position)=>{if(item.trim())rows.push(position);});
+     const index=reviewedLineIndices(current.report,historyText).map(position=>rows[position]??-1).find(position=>position>=0&&lines[position]?.trim()===line)??-1;
      if(index<0) return current;
      const raw=lines[index]??'';
      const offset=raw.indexOf(line)+at;

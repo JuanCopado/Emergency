@@ -115,10 +115,56 @@ function segment(folded: string, start: number, end: number): Segment {
   return { start, end, label: onlyLabel(body), exact: [] };
 }
 
-/** Lines of `report` that are not part of the history text it was taken from. */
+function nonEmptyLines(text: string): string[] {
+  return text.split('\n').map(line => line.trim()).filter(Boolean);
+}
+
+/**
+ * Work 07/12 (retest 2c9eae94): positions (in the non-empty trimmed lines of `report`) of the lines that are not part of the
+ * history text it was taken from. Lines are matched in order (longest common subsequence), never as a set of strings: a
+ * history line written again elsewhere, or moved, is an added occurrence and is reviewed like any other added line.
+ */
+export function addedLineIndices(report: string, historyText: string): number[] {
+  const a = nonEmptyLines(report), b = nonEmptyLines(historyText);
+  let head = 0;
+  while (head < a.length && head < b.length && a[head] === b[head]) head++;
+  let tail = 0;
+  while (tail < a.length - head && tail < b.length - head && a[a.length - 1 - tail] === b[b.length - 1 - tail]) tail++;
+  const n = a.length - head - tail, m = b.length - head - tail;
+  const width = m + 1;
+  const table = new Uint32Array((n + 1) * width);
+  const cell = (row: number, column: number) => table[row * width + column] ?? 0;
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = m - 1; j >= 0; j--) {
+      table[i * width + j] = a[head + i] === b[head + j] ? cell(i + 1, j + 1) + 1 : Math.max(cell(i + 1, j), cell(i, j + 1));
+    }
+  }
+  const added: number[] = [];
+  let i = 0, j = 0;
+  while (i < n) {
+    if (j < m && a[head + i] === b[head + j]) { i++; j++; }
+    else if (j < m && cell(i, j + 1) >= cell(i + 1, j)) j++;
+    else added.push(head + i++);
+  }
+  return added;
+}
+
+/**
+ * Positions (in the non-empty trimmed lines of `report`) that addendumConflicts reviews: every added line and an unchanged
+ * history line right after an added line (read in that new context). The label button resolves a conflict at one of them.
+ */
+export function reviewedLineIndices(report: string, historyText: string): number[] {
+  const added = addedLineIndices(report, historyText);
+  const total = nonEmptyLines(report).length;
+  const positions = new Set(added);
+  for (const index of added) if (index + 1 < total) positions.add(index + 1);
+  return [...positions].sort((a, b) => a - b);
+}
+
+/** Lines of `report` that are not part of the history text it was taken from (see addedLineIndices). */
 export function addedLines(report: string, historyText: string): string[] {
-  const base = new Set(historyText.split('\n').map(line => line.trim()));
-  return report.split('\n').map(line => line.trim()).filter(line => line && !base.has(line));
+  const lines = nonEmptyLines(report);
+  return addedLineIndices(report, historyText).map(index => lines[index]!);
 }
 
 /**
@@ -132,17 +178,24 @@ export function addedLines(report: string, historyText: string): string[] {
  *    and the line stays blocked). Work 07/12 (41ffa703): a word asserting a current value or a comma/bracket in between
  *    also makes it ambiguous.
  */
-export function addendumConflicts(lines: readonly string[], reconciliation: Reconciliation, report?: string): AddendumConflict[] {
+export function addendumConflicts(lines: readonly string[], reconciliation: Reconciliation, report?: string, historyText?: string): AddendumConflict[] {
   const conflicts: AddendumConflict[] = [];
   const fields = Object.entries(FIELD_WORDS) as [ReconField, RegExp][];
-  const reportLines = (report ?? lines.join('\n')).split('\n').map(line => line.trim()).filter(Boolean);
-  // Gemini 07/12 (retest 7212e1eb, EXTRA-08): lines come in report order, so a repeated line is found from the previous
-  // match onwards; indexOf from the start would give the first copy and lose the field name before the second one.
+  const reportLines = nonEmptyLines(report ?? lines.join('\n'));
+  // Work 07/12 (retest 2c9eae94): with the history text, positions come from the ordered diff (`lines` is then
+  // addedLines(report, historyText)). Without it — Gemini 07/12 (EXTRA-08) — lines come in report order and a repeated
+  // line is found from the previous match onwards, never from the start.
   let cursor = 0;
-  for (const line of lines) {
-    const index = reportLines.indexOf(line, cursor);
-    if (index >= 0) cursor = index + 1;
+  const items = report !== undefined && historyText !== undefined
+    ? addedLineIndices(report, historyText).map(index => ({ line: reportLines[index]!, index }))
+    : lines.map(line => { const index = reportLines.indexOf(line, cursor); if (index >= 0) cursor = index + 1; return { line, index }; });
+  const addedAt = new Set(items.map(item => item.index));
+  for (const { line, index } of items) {
     conflicts.push(...continuationConflicts(line, index > 0 ? reportLines[index - 1] : undefined, reconciliation));
+    // An unchanged history line right after an added field name is read in that new context («ClCr al alta:» inserted
+    // before the history line «28 mL/min.»): it blocks like an added continuation line.
+    const next = index >= 0 && !addedAt.has(index + 1) ? reportLines[index + 1] : undefined;
+    if (next !== undefined) conflicts.push(...continuationConflicts(next, line, reconciliation));
     const folded = fold(line);
     const { segments, clauses } = parse(line, folded);
     const masked = markExact(line, folded, segments, reconciliation);

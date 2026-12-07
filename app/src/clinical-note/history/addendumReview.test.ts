@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { RECON_FIELDS, reconcile, type ReconFieldState, type Reconciliation } from '../factReconciliation';
-import { addedLines, addendumConflicts, addendumLabel } from './addendumReview';
+import { addedLines, addendumConflicts, addendumLabel, reviewedLineIndices } from './addendumReview';
 
 // Work 07/12 (70721ee4): only reconciled-away critical values stated without a label are flagged; nothing is rewritten.
 function reconciliation(entries: Partial<Record<keyof Reconciliation, Partial<ReconFieldState>>>): Reconciliation {
@@ -169,5 +169,26 @@ describe('addendum review against the reconciled history', () => {
   });
   it('lists only the lines the clinician added to the history text', () => {
     expect(addedLines('A\nB (28 no vigente)\nNota\n', 'A\nB (28 no vigente)')).toEqual(['Nota']);
+    // Work 07/12 (retest 2c9eae94): occurrences are matched in order, not as a set of strings.
+    expect(addedLines('A\nB\nA', 'A\nB')).toEqual(['A']);
+    expect(addedLines('B\nA', 'A\nB')).toHaveLength(1);
+    expect(addedLines('A\nB', 'A\nB')).toEqual([]);
+  });
+  // Work 07/12 (retest 2c9eae94, WORK-REPEAT-BASE / WORK-REORDER-BASE): real path addedLines → addendumConflicts.
+  it('blocks a history line repeated or moved after a new field name, and keeps the original history and labels clean', () => {
+    const base = 'ClCr previo:\n28 mL/min.\nClCr vigente: 45 mL/min.';
+    const run = (report: string) => addendumConflicts(addedLines(report, base), crcl, report, base);
+    const repeat = `${base}\nClCr al alta:\n28 mL/min.`;
+    expect(addedLines(repeat, base)).toEqual(['ClCr al alta:', '28 mL/min.']);
+    expect(run(repeat)).toEqual([{ field: 'crcl', line: '28 mL/min.', stale: '28 mL/min', current: '45 mL/min', at: 9 }]);
+    expect(run('ClCr previo:\nClCr vigente: 45 mL/min.\nClCr al alta:\n28 mL/min.').map(item => item.field)).toEqual(['crcl']);
+    // A new field name inserted right before the unchanged history line «28 mL/min.» puts that line in a new context.
+    expect(run('ClCr previo:\nClCr al alta:\n28 mL/min.\nClCr vigente: 45 mL/min.').map(item => item.field)).toEqual(['crcl']);
+    // The label button resolves the conflict at the reviewed position, not at the history copy of the same line.
+    expect(reviewedLineIndices(repeat, base)).toEqual([3, 4]);
+    expect(reviewedLineIndices('ClCr previo:\nClCr al alta:\n28 mL/min.\nClCr vigente: 45 mL/min.', base)).toEqual([1, 2]);
+    for (const report of [base, `${base}\nNota de evolución.`, `${base}\nClCr al alta:\n28 mL/min (no vigente).`,
+      `${base}\nClCr al alta:\n45 mL/min.`, `${base}\nClCr al alta:\n28 mL/min ${addendumLabel('es', 'crcl', '28 mL/min', '45 mL/min')}.`,
+      `Nota inicial.\n${base}`]) expect(run(report), report).toEqual([]);
   });
 });
