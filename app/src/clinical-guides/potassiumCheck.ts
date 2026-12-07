@@ -28,13 +28,13 @@ export const HYPOKALAEMIA_BELOW = 3.5;
 
 /**
  * Literal severity bands. Adult (SPS): mild 3.0–3.5, moderate 2.5–2.9, severe <2.5.
- * Paediatric (RCH): mild 3.0–3.4, moderate 2.5–3.0, severe 2.0–2.4, critical <2.0; the shared 3.0 boundary is
- * assigned to the more severe band (conservative choice recorded for clinical review).
+ * Paediatric (RCH): mild 3.0–3.4, moderate 2.5–3.0, severe 2.0–2.4, critical <2.0. RCH lists exactly 3.0 in both
+ * mild and moderate; owner decision DEC-209-B4 (07/12/2026) classifies 3.0 as mild and moderate as 2.5 to <3.0.
  */
 export function hypoSeverity(population: Population, k: number): Exclude<HypoSeverity, 'below_interval'> | undefined {
   if (k >= HYPOKALAEMIA_BELOW) return undefined;
   if (population === 'adult') return k < 2.5 ? 'severe' : k < 3.0 ? 'moderate' : 'mild';
-  return k < 2.0 ? 'critical' : k < 2.5 ? 'severe' : k <= 3.0 ? 'moderate' : 'mild';
+  return k < 2.0 ? 'critical' : k < 2.5 ? 'severe' : k < 3.0 ? 'moderate' : 'mild';
 }
 
 const number = (raw: string | undefined): number | undefined => {

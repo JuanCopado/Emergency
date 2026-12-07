@@ -75,7 +75,9 @@ describe('issue #209 · K value check (logic)', () => {
   });
   it('severity thresholds come from the cited source of each population', () => {
     expect([3.4, 3.0, 2.9, 2.5, 2.4].map((k) => hypoSeverity('adult', k))).toEqual(['mild', 'mild', 'moderate', 'moderate', 'severe']);
-    expect([3.4, 3.1, 3.0, 2.5, 2.4, 2.0, 1.9].map((k) => hypoSeverity('pediatric', k))).toEqual(['mild', 'mild', 'moderate', 'moderate', 'severe', 'severe', 'critical']);
+    expect([3.4, 3.1, 3.0, 2.99, 2.5, 2.4, 2.0, 1.9].map((k) => hypoSeverity('pediatric', k))).toEqual(['mild', 'mild', 'mild', 'moderate', 'moderate', 'severe', 'severe', 'critical']);
+    // DEC-209-B4: RCH lists 3.0 in both mild and moderate; exactly 3.0 is mild, moderate is 2.5 to <3.0 (adult SPS unchanged).
+    expect(checkPotassium({ ...base, population: 'pediatric', ageGroup: 'child', value: '3,0' })).toMatchObject({ kind: 'hypo', severity: 'mild', immediate: false });
     expect(hypoSeverity('adult', 3.5)).toBeUndefined();
     expect(checkPotassium({ ...base, value: '3.6', lower: '3.7', upper: '5.1' })).toMatchObject({ kind: 'hypo', severity: 'below_interval', immediate: false });
   });
@@ -95,7 +97,7 @@ describe('issue #209 · K value check (logic)', () => {
       }
     }
   });
-  it('protocol doses match the cited canonical module blocks; no mL/h figure, arrest regimen not adopted', () => {
+  it('protocol doses match the cited canonical module blocks; no mL/h figure; RCUK arrest regimen documented only', () => {
     const adultBlocks = canonicalBlocks(guide('potassium-emergencies').sectionBody).join(' ');
     const childBlocks = canonicalBlocks(guide('pediatric-electrolyte-emergencies').sectionBody).join(' ');
     const en = (list: { id: string; text: Record<string, string> }[], id: string) => list.find((s) => s.id === id)!.text.en!;
@@ -106,7 +108,19 @@ describe('issue #209 · K value check (logic)', () => {
     for (const token of [/0\.2 mmol\/kg\/h/, /10 mmol\/h/, /0\.4 mmol\/kg\/h/, /20 mmol\/h/]) { expect(childBlocks).toMatch(token); expect(en(protocol.pediatric, 'p_iv')).toMatch(token); }
     expect(childBlocks).toMatch(/1(?:--|[–-])2 mmol\/kg\/dose, max 20 mmol\/dose/);
     for (const step of [...protocol.adult, ...protocol.pediatric]) expect(step.text.en).not.toMatch(/\d\s?mL\/h/);
-    expect(en(protocol.adult, 'a_arrest')).toMatch(/not adopted/);
+    // DEC-209-B1: RCUK 2025 adult arrest regimen as documented information, no automatic order, never with a pulse.
+    const arrest = protocol.adult.find((s) => s.id === 'a_arrest')!;
+    expect(arrest.text.en).toMatch(/20 mmol IV\/IO over 2–3 min, followed by 10 mmol over 2 min/);
+    expect(arrest.text.en).toMatch(/pending medical validation: no automatic order, volume, concentration or infusion rate/);
+    expect(arrest.text.en).toMatch(/never in a patient with a pulse; not extrapolated to children/);
+    expect(arrest.sources).toEqual(['rcuk2025', 'owner_20261207']);
+    expect(protocol.pediatric.some((s) => /20 mmol IV\/IO/.test(s.text.en!))).toBe(false);
+    // DEC-209-B2: the SPS 20–40 mmol/L figure is a concentration; no dose, volume or mL/h is derived from it.
+    expect(en(protocol.adult, 'a_iv_rate')).toMatch(/20–40 or 40 mmol\/L is a concentration: no mmol dose, volume or mL\/h is derived/);
+    // DEC-209-B3: no invented admission/transfer criteria for adults.
+    expect(en(protocol.adult, 'a_disposition')).toMatch(/not defined in the cited sources: local decision \(pending\)/);
+    // DEC-209-B4 is stated explicitly in the paediatric severity step.
+    expect(en(protocol.pediatric, 'p_severity')).toMatch(/RCH places exactly 3\.0 in both mild and moderate; Emergency classifies 3\.0 as mild and moderate as 2\.5 to <3\.0 mmol\/L/);
   });
   it('branch block indices point to the hypo/hyper paragraphs of each canonical module', () => {
     const adult = canonicalBlocks(guide('potassium-emergencies').sectionBody);

@@ -26,7 +26,7 @@
   "reviewedBy": null,
   "date": "2026-12-07",
   "scope": "Hypokalaemia: adults and children beyond the neonatal period. Neonates out of scope.",
-  "note": "Structured app reference; canonical modules remain primary. No mL/h, volume or product equivalence is derived. RCUK 2025 arrest-only regimen documented, not adopted."
+  "note": "Structured app reference; canonical modules remain primary. No mL/h, volume or product equivalence is derived. RCUK 2025 adult arrest-only regimen documented as information pending medical validation (no automatic order). Paediatric K 3.0 mmol/L classified as mild (owner decision 07/12/2026)."
  },
  "sources": {
   "sps": {
@@ -84,6 +84,14 @@
    "retrieved": "2026-12-07",
    "population": "both",
    "label": "#209"
+  },
+  "owner_20261207": {
+   "title": "Owner decisions 07/12/2026 (#209 a–d): RCUK arrest regimen documented, SPS concentration, local disposition, paediatric K 3.0",
+   "version": "DEC-209-B1..B4",
+   "url": "clinical/references/owner-decisions-2026-12-07-p1-209.json",
+   "retrieved": "2026-12-07",
+   "population": "both",
+   "label": "Owner 07/12"
   }
  },
  "adult": [
@@ -234,7 +242,8 @@
    "phase": "iv",
    "sources": [
     "module_adult",
-    "sps"
+    "sps",
+    "owner_20261207"
    ],
    "text": {
     "en": "Rate: usual monitored rate 10 mmol/h; a short emergency rate up to 20 mmol/h only with continuous ECG, controlled pump and protocol-approved concentration and access. Maximum 2–3 mmol/kg in 24 h. The SPS initial amount of 20–40 or 40 mmol/L is a concentration: no mmol dose, volume or mL/h is derived from it.",
@@ -329,7 +338,8 @@
    "phase": "disposition",
    "sources": [
     "sps",
-    "owner_209"
+    "owner_209",
+    "owner_20261207"
    ],
    "text": {
     "en": "IV potassium only in hospital with monitoring. Adult admission level and transfer criteria are not defined in the cited sources: local decision (pending).",
@@ -353,23 +363,23 @@
    "phase": "arrest",
    "sources": [
     "rcuk2025",
-    "owner_209"
+    "owner_20261207"
    ],
    "text": {
-    "en": "Hypokalaemic cardiac arrest: ALS pathway. The RCUK 2025 arrest-only potassium regimen is not adopted pending medical decision and is never applied to a patient with a pulse.",
-    "es": "Parada cardíaca por hipopotasemia: vía SVA. La pauta de potasio exclusiva de parada de RCUK 2025 no se adopta hasta decisión médica y nunca se aplica a un paciente con pulso.",
-    "pt": "Paragem cardíaca por hipocaliemia: via SAV. O esquema de potássio exclusivo de paragem do RCUK 2025 não é adotado até decisão médica e nunca se aplica a um doente com pulso.",
-    "fr": "Arrêt cardiaque hypokaliémique : filière ALS. Le schéma de potassium réservé à l'arrêt du RCUK 2025 n'est pas adopté en attente d'une décision médicale et ne s'applique jamais à un patient avec pouls.",
-    "de": "Hypokaliämischer Herzstillstand: ALS-Pfad. Das nur für den Stillstand bestimmte Kaliumschema des RCUK 2025 wird bis zur ärztlichen Entscheidung nicht übernommen und nie bei einem Patienten mit Puls angewendet.",
-    "it": "Arresto cardiaco ipokaliemico: percorso ALS. Lo schema di potassio riservato all'arresto di RCUK 2025 non è adottato in attesa di decisione medica e non si applica mai a un paziente con polso.",
-    "ru": "Остановка сердца при гипокалиемии: алгоритм ALS. Схема калия RCUK 2025, предназначенная только для остановки сердца, не принята до врачебного решения и никогда не применяется у пациента с пульсом.",
-    "tr": "Hipokalemik kardiyak arrest: ALS yolu. RCUK 2025'in yalnızca arreste özgü potasyum rejimi tıbbi karar verilene dek benimsenmez ve nabzı olan hastaya asla uygulanmaz.",
-    "id": "Henti jantung hipokalemik: jalur ALS. Regimen kalium khusus henti jantung RCUK 2025 tidak diadopsi sampai ada keputusan medis dan tidak pernah diterapkan pada pasien yang masih berdenyut nadi.",
-    "zh": "低钾性心脏骤停：ALS 流程。RCUK 2025 仅用于心脏骤停的补钾方案在医疗决定前不予采用，且绝不用于有脉搏的患者。",
-    "ja": "低カリウム血症による心停止：ALS の手順。RCUK 2025 の心停止専用カリウムレジメンは医師の判断まで採用せず、脈拍のある患者には決して適用しない。",
-    "ko": "저칼륨성 심정지: ALS 경로. RCUK 2025의 심정지 전용 칼륨 요법은 의료진 결정 전까지 채택하지 않으며 맥박이 있는 환자에게는 절대 적용하지 않는다.",
-    "hi": "हाइपोकैलिमिक कार्डियक अरेस्ट: ALS मार्ग। RCUK 2025 की केवल अरेस्ट हेतु पोटैशियम पद्धति चिकित्सीय निर्णय तक अपनाई नहीं गई है और नाड़ी वाले रोगी पर कभी लागू नहीं की जाती।",
-    "ar": "السكتة القلبية الناتجة عن نقص البوتاسيوم: مسار ALS. نظام البوتاسيوم الخاص بالسكتة فقط في RCUK 2025 غير معتمد بانتظار القرار الطبي ولا يُطبق أبدًا على مريض لديه نبض."
+    "en": "Hypokalaemic cardiac arrest (adults, RCUK 2025): ALS pathway. RCUK documents potassium chloride 20 mmol IV/IO over 2–3 min, followed by 10 mmol over 2 min, then monitoring potassium and adjusting the infusion. Documented information pending medical validation: no automatic order, volume, concentration or infusion rate is generated. Arrest only: never in a patient with a pulse; not extrapolated to children.",
+    "es": "Parada cardíaca por hipopotasemia (adultos, RCUK 2025): vía SVA. RCUK documenta cloruro potásico 20 mmol IV/IO en 2–3 min, seguido de 10 mmol en 2 min, y después vigilar el potasio y ajustar la infusión. Información documentada pendiente de validación médica: no se genera ninguna orden automática, volumen, concentración ni velocidad de infusión. Solo en parada: nunca en un paciente con pulso; no se extrapola a niños.",
+    "pt": "Paragem cardíaca por hipocaliemia (adultos, RCUK 2025): via SAV. O RCUK documenta cloreto de potássio 20 mmol IV/IO em 2–3 min, seguido de 10 mmol em 2 min, e depois monitorizar o potássio e ajustar a perfusão. Informação documentada pendente de validação médica: não é gerada nenhuma prescrição automática, volume, concentração nem velocidade de perfusão. Apenas em paragem: nunca num doente com pulso; não é extrapolado para crianças.",
+    "fr": "Arrêt cardiaque hypokaliémique (adultes, RCUK 2025) : filière ALS. Le RCUK documente le chlorure de potassium 20 mmol IV/IO en 2–3 min, suivi de 10 mmol en 2 min, puis la surveillance de la kaliémie et l'ajustement de la perfusion. Information documentée en attente de validation médicale : aucune prescription automatique, aucun volume, aucune concentration ni aucun débit de perfusion n'est généré. Arrêt uniquement : jamais chez un patient avec pouls ; non extrapolé aux enfants.",
+    "de": "Hypokaliämischer Herzstillstand (Erwachsene, RCUK 2025): ALS-Pfad. Das RCUK dokumentiert Kaliumchlorid 20 mmol IV/IO über 2–3 min, gefolgt von 10 mmol über 2 min, danach Kaliumkontrolle und Anpassung der Infusion. Dokumentierte Information, ärztliche Validierung ausstehend: Es wird keine automatische Verordnung, kein Volumen, keine Konzentration und keine Infusionsrate erzeugt. Nur im Stillstand: nie bei einem Patienten mit Puls; keine Übertragung auf Kinder.",
+    "it": "Arresto cardiaco ipokaliemico (adulti, RCUK 2025): percorso ALS. RCUK documenta potassio cloruro 20 mmol EV/IO in 2–3 min, seguito da 10 mmol in 2 min, poi monitoraggio del potassio e adeguamento dell'infusione. Informazione documentata in attesa di validazione medica: non viene generata alcuna prescrizione automatica, volume, concentrazione né velocità di infusione. Solo in arresto: mai in un paziente con polso; non estrapolato ai bambini.",
+    "ru": "Остановка сердца при гипокалиемии (взрослые, RCUK 2025): алгоритм ALS. RCUK описывает калия хлорид 20 mmol внутривенно/внутрикостно за 2–3 min, затем 10 mmol за 2 min, далее контроль калия и коррекцию инфузии. Задокументированная информация, ожидающая врачебной валидации: автоматическое назначение, объём, концентрация и скорость инфузии не формируются. Только при остановке сердца: никогда у пациента с пульсом; не переносится на детей.",
+    "tr": "Hipokalemik kardiyak arrest (erişkinler, RCUK 2025): ALS yolu. RCUK, potasyum klorür 20 mmol IV/IO 2–3 min içinde, ardından 10 mmol 2 min içinde verilmesini, sonra potasyumun izlenip infüzyonun ayarlanmasını belgeler. Tıbbi doğrulama bekleyen belgelenmiş bilgi: otomatik order, hacim, konsantrasyon veya infüzyon hızı üretilmez. Yalnızca arrestte: nabzı olan hastada asla; çocuklara genellenmez.",
+    "id": "Henti jantung hipokalemik (dewasa, RCUK 2025): jalur ALS. RCUK mendokumentasikan kalium klorida 20 mmol IV/IO selama 2–3 min, diikuti 10 mmol selama 2 min, lalu pemantauan kalium dan penyesuaian infus. Informasi terdokumentasi yang menunggu validasi medis: tidak ada order otomatis, volume, konsentrasi, atau laju infus yang dihasilkan. Hanya saat henti jantung: tidak pernah pada pasien yang masih berdenyut nadi; tidak diekstrapolasi ke anak.",
+    "zh": "低钾性心脏骤停（成人，RCUK 2025）：ALS 流程。RCUK 记载氯化钾 20 mmol 静脉/骨内于 2–3 min 内给予，随后 10 mmol 于 2 min 内给予，然后监测血钾并调整输注。此为待医疗验证的记载信息：不生成任何自动医嘱、容量、浓度或输注速度。仅用于心脏骤停：绝不用于有脉搏的患者；不外推至儿童。",
+    "ja": "低カリウム血症による心停止（成人、RCUK 2025）：ALS の手順。RCUK は塩化カリウム 20 mmol を静注/骨髄内で 2–3 min かけて、続いて 10 mmol を 2 min かけて投与し、その後カリウムを監視して輸液を調整すると記載している。医師の検証待ちの記載情報であり、自動指示、容量、濃度、投与速度は生成しない。心停止時のみ：脈拍のある患者には決して用いず、小児には外挿しない。",
+    "ko": "저칼륨성 심정지(성인, RCUK 2025): ALS 경로. RCUK는 염화칼륨 20 mmol을 정맥/골내로 2–3 min에 걸쳐, 이어서 10 mmol을 2 min에 걸쳐 투여한 뒤 칼륨을 감시하며 주입을 조정한다고 기록한다. 의료진 검증 대기 중인 기록 정보로, 자동 처방, 용량, 농도 또는 주입 속도를 생성하지 않는다. 심정지에서만: 맥박이 있는 환자에게는 절대 사용하지 않으며 소아에게 외삽하지 않는다.",
+    "hi": "हाइपोकैलिमिक कार्डियक अरेस्ट (वयस्क, RCUK 2025): ALS मार्ग। RCUK पोटैशियम क्लोराइड 20 mmol IV/IO 2–3 min में, उसके बाद 10 mmol 2 min में, फिर पोटैशियम की निगरानी और इन्फ्यूज़न समायोजन का उल्लेख करता है। चिकित्सीय सत्यापन लंबित प्रलेखित जानकारी: कोई स्वचालित आदेश, मात्रा, सांद्रता या इन्फ्यूज़न दर उत्पन्न नहीं होती। केवल अरेस्ट में: नाड़ी वाले रोगी पर कभी नहीं; बच्चों पर लागू नहीं।",
+    "ar": "السكتة القلبية الناتجة عن نقص البوتاسيوم (البالغون، RCUK 2025): مسار ALS. يوثّق RCUK كلوريد البوتاسيوم 20 mmol وريديًا/داخل العظم خلال 2–3 min، يليه 10 mmol خلال 2 min، ثم مراقبة البوتاسيوم وتعديل التسريب. معلومات موثقة بانتظار التحقق الطبي: لا يُنشأ أي أمر تلقائي أو حجم أو تركيز أو معدل تسريب. في السكتة فقط: أبدًا لدى مريض لديه نبض، ولا يُعمم على الأطفال."
    }
   }
  ],
@@ -450,23 +460,24 @@
    "id": "p_severity",
    "phase": "severity",
    "sources": [
-    "rch"
+    "rch",
+    "owner_20261207"
    ],
    "text": {
-    "en": "Severity (RCH): mild 3.0–3.4, moderate 2.5–3.0, severe 2.0–2.4, critical <2.0 mmol/L. Cardiac monitoring if K <3.0 mmol/L or IV replacement.",
-    "es": "Gravedad (RCH): leve 3,0–3,4, moderada 2,5–3,0, grave 2,0–2,4, crítica <2,0 mmol/L. Monitorización cardíaca si K <3,0 mmol/L o reposición IV.",
-    "pt": "Gravidade (RCH): ligeira 3,0–3,4, moderada 2,5–3,0, grave 2,0–2,4, crítica <2,0 mmol/L. Monitorização cardíaca se K <3,0 mmol/L ou reposição IV.",
-    "fr": "Sévérité (RCH) : légère 3,0–3,4, modérée 2,5–3,0, sévère 2,0–2,4, critique <2,0 mmol/L. Monitorage cardiaque si K <3,0 mmol/L ou supplémentation IV.",
-    "de": "Schweregrad (RCH): leicht 3,0–3,4, mittel 2,5–3,0, schwer 2,0–2,4, kritisch <2,0 mmol/L. Herzmonitoring bei K <3,0 mmol/L oder IV-Substitution.",
-    "it": "Gravità (RCH): lieve 3,0–3,4, moderata 2,5–3,0, grave 2,0–2,4, critica <2,0 mmol/L. Monitoraggio cardiaco se K <3,0 mmol/L o reintegrazione EV.",
-    "ru": "Тяжесть (RCH): лёгкая 3,0–3,4, умеренная 2,5–3,0, тяжёлая 2,0–2,4, критическая <2,0 mmol/L. Кардиомониторинг при K <3,0 mmol/L или внутривенном восполнении.",
-    "tr": "Şiddet (RCH): hafif 3,0–3,4, orta 2,5–3,0, ağır 2,0–2,4, kritik <2,0 mmol/L. K <3,0 mmol/L veya IV replasmanda kardiyak monitörizasyon.",
-    "id": "Derajat (RCH): ringan 3,0–3,4, sedang 2,5–3,0, berat 2,0–2,4, kritis <2,0 mmol/L. Pemantauan jantung bila K <3,0 mmol/L atau penggantian IV.",
-    "zh": "严重程度（RCH）：轻度 3.0–3.4，中度 2.5–3.0，重度 2.0–2.4，危急 <2.0 mmol/L。K <3.0 mmol/L 或静脉补钾时进行心电监护。",
-    "ja": "重症度（RCH）：軽症 3.0–3.4、中等症 2.5–3.0、重症 2.0–2.4、危機的 <2.0 mmol/L。K <3.0 mmol/L または静脈補充時は心電図モニタリング。",
-    "ko": "중증도(RCH): 경증 3.0–3.4, 중등증 2.5–3.0, 중증 2.0–2.4, 위급 <2.0 mmol/L. K <3.0 mmol/L 또는 정맥 보충 시 심장 감시.",
-    "hi": "गंभीरता (RCH): हल्का 3.0–3.4, मध्यम 2.5–3.0, गंभीर 2.0–2.4, गंभीर-संकट <2.0 mmol/L। K <3.0 mmol/L या IV प्रतिस्थापन पर हृदय निगरानी।",
-    "ar": "الشدة (RCH): خفيف 3.0–3.4، متوسط 2.5–3.0، شديد 2.0–2.4، حرج <2.0 mmol/L. مراقبة القلب إذا كان K <3.0 mmol/L أو عند التعويض الوريدي."
+    "en": "Severity (RCH): mild 3.0–3.4, moderate 2.5–3.0, severe 2.0–2.4, critical <2.0 mmol/L. RCH places exactly 3.0 in both mild and moderate; Emergency classifies 3.0 as mild and moderate as 2.5 to <3.0 mmol/L (owner decision 07/12/2026, pending medical validation). Cardiac monitoring if K <3.0 mmol/L or IV replacement.",
+    "es": "Gravedad (RCH): leve 3,0–3,4, moderada 2,5–3,0, grave 2,0–2,4, crítica <2,0 mmol/L. RCH sitúa exactamente 3,0 a la vez en leve y en moderada; Emergency clasifica 3,0 como leve y moderada como 2,5 a <3,0 mmol/L (decisión del propietario 07/12/2026, pendiente de validación médica). Monitorización cardíaca si K <3,0 mmol/L o reposición IV.",
+    "pt": "Gravidade (RCH): ligeira 3,0–3,4, moderada 2,5–3,0, grave 2,0–2,4, crítica <2,0 mmol/L. O RCH coloca exatamente 3,0 simultaneamente em ligeira e em moderada; o Emergency classifica 3,0 como ligeira e moderada como 2,5 a <3,0 mmol/L (decisão do proprietário 07/12/2026, pendente de validação médica). Monitorização cardíaca se K <3,0 mmol/L ou reposição IV.",
+    "fr": "Sévérité (RCH) : légère 3,0–3,4, modérée 2,5–3,0, sévère 2,0–2,4, critique <2,0 mmol/L. Le RCH place exactement 3,0 à la fois en légère et en modérée ; Emergency classe 3,0 comme légère et modérée comme 2,5 à <3,0 mmol/L (décision du propriétaire 07/12/2026, en attente de validation médicale). Monitorage cardiaque si K <3,0 mmol/L ou supplémentation IV.",
+    "de": "Schweregrad (RCH): leicht 3,0–3,4, mittel 2,5–3,0, schwer 2,0–2,4, kritisch <2,0 mmol/L. RCH ordnet genau 3,0 sowohl leicht als auch mittel zu; Emergency stuft 3,0 als leicht und mittel als 2,5 bis <3,0 mmol/L ein (Entscheidung des Eigentümers 07/12/2026, ärztliche Validierung ausstehend). Herzmonitoring bei K <3,0 mmol/L oder IV-Substitution.",
+    "it": "Gravità (RCH): lieve 3,0–3,4, moderata 2,5–3,0, grave 2,0–2,4, critica <2,0 mmol/L. RCH colloca esattamente 3,0 sia in lieve sia in moderata; Emergency classifica 3,0 come lieve e moderata come 2,5 fino a <3,0 mmol/L (decisione del titolare 07/12/2026, in attesa di validazione medica). Monitoraggio cardiaco se K <3,0 mmol/L o reintegrazione EV.",
+    "ru": "Тяжесть (RCH): лёгкая 3,0–3,4, умеренная 2,5–3,0, тяжёлая 2,0–2,4, критическая <2,0 mmol/L. RCH относит ровно 3,0 одновременно к лёгкой и умеренной; Emergency относит 3,0 к лёгкой, а умеренную определяет как 2,5 до <3,0 mmol/L (решение владельца 07/12/2026, ожидает врачебной валидации). Кардиомониторинг при K <3,0 mmol/L или внутривенном восполнении.",
+    "tr": "Şiddet (RCH): hafif 3,0–3,4, orta 2,5–3,0, ağır 2,0–2,4, kritik <2,0 mmol/L. RCH tam 3,0 değerini hem hafif hem orta gruba koyar; Emergency 3,0 değerini hafif, ortayı ise 2,5 ile <3,0 mmol/L arası olarak sınıflar (sahip kararı 07/12/2026, tıbbi doğrulama bekliyor). K <3,0 mmol/L veya IV replasmanda kardiyak monitörizasyon.",
+    "id": "Derajat (RCH): ringan 3,0–3,4, sedang 2,5–3,0, berat 2,0–2,4, kritis <2,0 mmol/L. RCH menempatkan tepat 3,0 sekaligus pada ringan dan sedang; Emergency mengklasifikasikan 3,0 sebagai ringan dan sedang sebagai 2,5 hingga <3,0 mmol/L (keputusan pemilik 07/12/2026, menunggu validasi medis). Pemantauan jantung bila K <3,0 mmol/L atau penggantian IV.",
+    "zh": "严重程度（RCH）：轻度 3.0–3.4，中度 2.5–3.0，重度 2.0–2.4，危急 <2.0 mmol/L。RCH 将恰好 3.0 同时列入轻度和中度；Emergency 将 3.0 归为轻度，中度为 2.5 至 <3.0 mmol/L（所有者决定 07/12/2026，待医疗验证）。K <3.0 mmol/L 或静脉补钾时进行心电监护。",
+    "ja": "重症度（RCH）：軽症 3.0–3.4、中等症 2.5–3.0、重症 2.0–2.4、危機的 <2.0 mmol/L。RCH はちょうど 3.0 を軽症と中等症の両方に含めている。Emergency は 3.0 を軽症とし、中等症を 2.5 以上 <3.0 mmol/L とする（所有者決定 07/12/2026、医師の検証待ち）。K <3.0 mmol/L または静脈補充時は心電図モニタリング。",
+    "ko": "중증도(RCH): 경증 3.0–3.4, 중등증 2.5–3.0, 중증 2.0–2.4, 위급 <2.0 mmol/L. RCH는 정확히 3.0을 경증과 중등증 양쪽에 포함한다. Emergency는 3.0을 경증으로, 중등증을 2.5 이상 <3.0 mmol/L로 분류한다(소유자 결정 07/12/2026, 의료진 검증 대기). K <3.0 mmol/L 또는 정맥 보충 시 심장 감시.",
+    "hi": "गंभीरता (RCH): हल्का 3.0–3.4, मध्यम 2.5–3.0, गंभीर 2.0–2.4, गंभीर-संकट <2.0 mmol/L। RCH ठीक 3.0 को हल्का और मध्यम दोनों में रखता है; Emergency 3.0 को हल्का और मध्यम को 2.5 से <3.0 mmol/L वर्गीकृत करता है (स्वामी का निर्णय 07/12/2026, चिकित्सीय सत्यापन लंबित)। K <3.0 mmol/L या IV प्रतिस्थापन पर हृदय निगरानी।",
+    "ar": "الشدة (RCH): خفيف 3.0–3.4، متوسط 2.5–3.0، شديد 2.0–2.4، حرج <2.0 mmol/L. يضع RCH القيمة 3.0 تمامًا في الخفيف والمتوسط معًا؛ ويصنف Emergency القيمة 3.0 خفيفًا والمتوسط من 2.5 إلى <3.0 mmol/L (قرار المالك 07/12/2026، بانتظار التحقق الطبي). مراقبة القلب إذا كان K <3.0 mmol/L أو عند التعويض الوريدي."
    }
   },
   {

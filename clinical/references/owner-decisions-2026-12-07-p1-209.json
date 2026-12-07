@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "recorded_on": "2026-12-07",
+  "decision_source": "Mensaje del propietario en la sesión del 07/12/2026 («Decisiones propuestas para Claude»), en respuesta a las preguntas SÍ/NO (a)–(d) del recibo del lote 4 de #209 (PR223 issuecomment-7492184910).",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "do_not_ask_again": ["DEC-209-A-LANG", "DEC-209-B1-RCUK-ARREST", "DEC-209-B2-SPS-CONC", "DEC-209-B3-DISPOSITION", "DEC-209-B4-PED-K30", "DEC-209-C-CI", "DEC-209-D-TOKENS"],
+  "decisions": [
+    {
+      "decision_id": "DEC-209-A-LANG",
+      "response": "SÍ, por fases",
+      "instruction": "Generar borradores de guías clínicas en chino y otros idiomas, empezando por los prioritarios. Nunca marcar una traducción automática como clínicamente aprobada.",
+      "effect": "Borradores machine_draft_unreviewed con reviewedBy null; el estado de idioma nunca pasa a complete sin revisión."
+    },
+    {
+      "decision_id": "DEC-209-B1-RCUK-ARREST",
+      "response": "SÍ, condicionado",
+      "instruction": "Incorporar el protocolo específico de parada hipopotasémica de RCUK 2025 como información clínica documentada, sin órdenes automáticas y pendiente de validación médica.",
+      "source_check": "RCUK Guidelines 2025, Special circumstances, apartado Hypokalaemia (leído 07/12/2026): «Give 20 mmol potassium chloride IV/IO over 2-3 min, followed by 10 mmol over 2 min in hypokalaemic cardiac arrest, then monitor K+ level and adjust infusion rate accordingly.» Guía de adultos.",
+      "effect": "hypokalaemiaProtocol.json a_arrest: pauta documentada solo en parada, nunca con pulso, sin volumen, concentración ni mL/h derivados, no extrapolada a niños."
+    },
+    {
+      "decision_id": "DEC-209-B2-SPS-CONC",
+      "response": "SÍ",
+      "instruction": "Interpretar SPS 20–40 mmol/L como concentración, no como dosis total ni velocidad. No derivar mL/h automáticamente.",
+      "source_check": "SPS «Treating acute hypokalaemia in adults» (leído 07/12/2026): «Give an initial IV dose of 20 to 40mmol/L»; grave: «initial dose of 40mmol/L».",
+      "effect": "Se mantiene el texto de a_iv_rate (ya conforme) y se añade prueba negativa."
+    },
+    {
+      "decision_id": "DEC-209-B3-DISPOSITION",
+      "response": "SÍ",
+      "instruction": "Mantener los criterios locales de ingreso y traslado pendientes de validación; no inventarlos.",
+      "effect": "a_disposition conserva «decisión local (pendiente)»; p_transfer y p_discharge conservan solo los criterios literales de RCH."
+    },
+    {
+      "decision_id": "DEC-209-B4-PED-K30",
+      "response": "NO (a la clasificación de 3,0 como moderada)",
+      "instruction": "Clasificar K = 3,0 mmol/L pediátrico como leve y reservar moderada para 2,5 a <3,0 mmol/L. Resolver explícitamente el solapamiento de RCH en 3,0.",
+      "source_check": "RCH Hypokalaemia (Oct 2024, leído 07/12/2026): tabla Mild 3.0-3.4, Moderate 2.5-3.0, Severe 2.0-2.4, Critical <2.0 (solapamiento exacto en 3,0).",
+      "effect": "potassiumCheck.ts hypoSeverity pediátrico: moderada si 2,5 ≤ K < 3,0; p_severity declara el solapamiento y la resolución. Umbrales de monitorización (<3,0), reposición (<3,0) y alta (>3,0) sin cambios."
+    },
+    {
+      "decision_id": "DEC-209-C-CI",
+      "response": "SÍ, desbloquear sin fusionar",
+      "instruction": "Reconciliar PR223 con la rama actual de PR222 en una rama aislada. No cambiar la base directamente a main ni fusionar PR222.",
+      "effect": "Rama aislada claude/agl50-reconciliacion; PR222 y main no se modifican."
+    },
+    {
+      "decision_id": "DEC-209-D-TOKENS",
+      "response": "SÍ",
+      "instruction": "Corregir espacios y formato de palabras pegadas a números en el módulo canónico, conservando exactamente cifras, unidades y significado clínico. Cambio aislado con diff y pruebas.",
+      "effect": "Commit 08b50001 (solo espacios; texto sin blancos idéntico) y re-fijado de pins MCP en de895f78."
+    }
+  ]
+}
