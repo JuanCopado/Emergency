@@ -1,0 +1,104 @@
+{
+ "guideId": "pediatric-shock",
+ "sourcePath": "clinical/modules/special-populations.md",
+ "sourceLanguage": "en",
+ "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "6c38ebd6",
+     "text": "Alcance: lactantes, niños y adolescentes tras la transición neonatal. Usar ABCDE pediátrico, peso medido o estimado en kg, constantes vitales específicas por edad y apoyo precoz de UCIP o reanimación. La hipotensión es un signo tardío; valorar la perfusión con el estado mental, la calidad del pulso, el relleno capilar, la temperatura y el color de la piel, la diuresis y la tendencia, no solo con la PA."
+    },
+    {
+     "source": "cb5021e6",
+     "text": "Clasificar el fenotipo: hipovolémico/hemorrágico, distributivo, cardiogénico, obstructivo o disociativo/mixto. Tratar la causa en paralelo; la POCUS/ecocardiografía y el lactato pueden afinar el fenotipo, pero no deben retrasar la reanimación."
+    },
+    {
+     "source": "6ddc6748",
+     "text": "**Bolo de fluidos (ERC 2025):** en el shock hipovolémico, obstructivo o distributivo, administrar cristaloide isotónico equilibrado **10 mL/kg** y reevaluar tras cada bolo. Si no hay cristaloide equilibrado, el suero salino al 0,9 % es una alternativa y puede preferirse en la CAD o en el traumatismo craneoencefálico grave. Reevaluar tras cada bolo crepitantes, aumento del borde hepático/PVY, empeoramiento del trabajo respiratorio u otros signos de sobrecarga."
+    },
+    {
+     "source": "5c1f70f1",
+     "text": "Pueden requerirse bolos repetidos de 10 mL/kg; ERC 2025 señala que pueden necesitarse **40–60 mL/kg en la primera hora** en el shock hipovolémico/distributivo, pero iniciar pronto el soporte vasoactivo y no continuar los fluidos de forma refleja. En el shock cardiogénico, individualizar los fluidos y, cuando se necesite un bolo, usar una cantidad más prudente como **5 mL/kg** con reevaluación inmediata."
+    },
+    {
+     "source": "99a5ea30",
+     "text": "**Momento del vasoactivo (vía ERC 2025 seleccionada):** iniciar pronto una perfusión vasoactiva continua según el fenotipo del shock, por una vía central o periférica dedicada cuando sea necesario, y **no más tarde de tras 3–4 bolos (30–40 mL/kg)**. Titular según la perfusión (pulso, relleno, diuresis, estado mental, lactato/eco si se dispone), no solo según la PA; buscar al menos la presión sistólica del percentil 5 para la edad."
+    },
+    {
+     "source": "3a2558a8",
+     "text": "**Posición de los fármacos:** ERC 2025 usa noradrenalina como vasopresor de primera línea, adrenalina como inotrópico de primera línea y milrinona como inodilatador de primera línea según el fenotipo del shock. **En el shock séptico pediátrico en concreto, SSC 2026 no encontró evidencia suficiente para recomendar adrenalina frente a noradrenalina como fármaco preferido de primera línea**; por tanto, no presentar una catecolamina universal obligatoria para el shock séptico. Las concentraciones locales exactas y los mL/h se remiten deliberadamente al módulo pediátrico de perfusiones/formulario porque los errores de decimales o concentración son de alto riesgo."
+    },
+    {
+     "source": "4c99aa2e",
+     "text": "**Shock hemorrágico:** controlar el sangrado, activar el protocolo local de hemorragia masiva, minimizar los cristaloides (**máx. 20 mL/kg**) y administrar hemoderivados o sangre total en cuanto estén disponibles. No usar una estrategia solo con cristaloides cuando se sospecha hemorragia masiva."
+    },
+    {
+     "source": "92bda0fa",
+     "text": "Pedir pronto consejo experto ante shock refractario, cardiopatía congénita o posible soporte extracorpóreo. Derivar a los módulos específicos de la causa según proceda: `pediatric-dehydration-shock`, `anaphylaxis`, `trauma-major-hemorrhage`, `cardiac-tamponade-pericardial-emergency`, `tension-pneumothorax`, `adrenal-crisis` u otra atención específica del síndrome."
+    },
+    {
+     "source": "84aa4d2a",
+     "text": "La reanimación del recién nacido al nacer queda fuera de este módulo; usar el soporte vital neonatal."
+    },
+    {
+     "source": "e2a8abe5",
+     "text": "**Límite SSC pediátrica 2026:** la evidencia es insuficiente para imponer el inicio de vasoactivos antes o después de 40 mL/kg, ni un objetivo de PAM en el percentil 5 frente al 50. No atribuir a SSC el momento ni el objetivo de PAS de ERC seleccionados. En sistemas sin disponibilidad de cuidados intensivos, SSC recomienda no administrar bolos de fluidos en la sepsis sin hipotensión; en el shock séptico con hipotensión sugiere hasta 40 mL/kg en alícuotas reevaluadas de 10–20 mL/kg en la primera hora. Detener los bolos si el shock se resuelve o aparece sobrecarga; no es un volumen obligatorio que deba completarse."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "6c38ebd6",
+     "text": "Âmbito: lactentes, crianças e adolescentes após a transição neonatal. Usar ABCDE pediátrico, peso medido ou estimado em kg, sinais vitais específicos da idade e apoio precoce de UCIP ou reanimação. A hipotensão é um sinal tardio; avaliar a perfusão pelo estado mental, qualidade do pulso, preenchimento capilar, temperatura e cor da pele, débito urinário e tendência, não apenas pela PA."
+    },
+    {
+     "source": "cb5021e6",
+     "text": "Classificar o fenótipo: hipovolémico/hemorrágico, distributivo, cardiogénico, obstrutivo ou dissociativo/misto. Tratar a causa em paralelo; a POCUS/ecocardiografia e o lactato podem afinar o fenótipo, mas não devem atrasar a reanimação."
+    },
+    {
+     "source": "6ddc6748",
+     "text": "**Bólus de fluidos (ERC 2025):** no choque hipovolémico, obstrutivo ou distributivo, administrar cristaloide isotónico equilibrado **10 mL/kg** e reavaliar após cada bólus. Se não houver cristaloide equilibrado, o soro fisiológico a 0,9 % é uma alternativa e pode ser preferido na CAD ou no traumatismo cranioencefálico grave. Reavaliar após cada bólus fervores, aumento do bordo hepático/PVJ, agravamento do trabalho respiratório ou outros sinais de sobrecarga."
+    },
+    {
+     "source": "5c1f70f1",
+     "text": "Podem ser necessários bólus repetidos de 10 mL/kg; o ERC 2025 refere que podem ser necessários **40–60 mL/kg na primeira hora** no choque hipovolémico/distributivo, mas iniciar cedo o suporte vasoativo e não continuar fluidos de forma reflexa. No choque cardiogénico, individualizar os fluidos e, quando for necessário um bólus, usar uma quantidade mais cautelosa como **5 mL/kg** com reavaliação imediata."
+    },
+    {
+     "source": "99a5ea30",
+     "text": "**Momento do vasoativo (via ERC 2025 selecionada):** iniciar cedo uma perfusão vasoativa contínua de acordo com o fenótipo do choque, por um acesso central ou periférico dedicado quando necessário, e **não depois de 3–4 bólus (30–40 mL/kg)**. Titular pela perfusão (pulso, preenchimento, débito urinário, estado mental, lactato/eco quando disponível), não apenas pela PA; procurar pelo menos a pressão sistólica do percentil 5 para a idade."
+    },
+    {
+     "source": "3a2558a8",
+     "text": "**Posição dos fármacos:** o ERC 2025 usa noradrenalina como vasopressor de primeira linha, adrenalina como inotrópico de primeira linha e milrinona como inodilatador de primeira linha conforme o fenótipo do choque. **No choque séptico pediátrico em particular, a SSC 2026 não encontrou evidência suficiente para recomendar adrenalina versus noradrenalina como fármaco preferido de primeira linha**; por isso, não apresentar uma catecolamina universal obrigatória para o choque séptico. As concentrações locais exatas e os mL/h são deliberadamente remetidos para o módulo pediátrico de perfusões/formulário porque os erros de casas decimais ou de concentração são de alto risco."
+    },
+    {
+     "source": "4c99aa2e",
+     "text": "**Choque hemorrágico:** controlar a hemorragia, ativar o protocolo local de hemorragia maciça, minimizar os cristaloides (**máx. 20 mL/kg**) e administrar hemoderivados ou sangue total logo que disponíveis. Não usar uma estratégia apenas com cristaloides quando se suspeita de hemorragia maciça."
+    },
+    {
+     "source": "92bda0fa",
+     "text": "Pedir cedo apoio especializado no choque refratário, cardiopatia congénita ou possível suporte extracorporal. Encaminhar para os módulos específicos da causa conforme adequado: `pediatric-dehydration-shock`, `anaphylaxis`, `trauma-major-hemorrhage`, `cardiac-tamponade-pericardial-emergency`, `tension-pneumothorax`, `adrenal-crisis` ou outros cuidados específicos da síndrome."
+    },
+    {
+     "source": "84aa4d2a",
+     "text": "A reanimação do recém-nascido ao nascer fica fora deste módulo; usar o suporte de vida neonatal."
+    },
+    {
+     "source": "e2a8abe5",
+     "text": "**Limite SSC pediátrica 2026:** a evidência é insuficiente para impor o início de vasoativos antes ou depois de 40 mL/kg, nem um alvo de PAM no percentil 5 versus 50. Não atribuir à SSC o momento nem o alvo de PAS do ERC selecionados. Em sistemas sem disponibilidade de cuidados intensivos, a SSC recomenda não administrar bólus de fluidos na sépsis sem hipotensão; no choque séptico com hipotensão sugere até 40 mL/kg em alíquotas reavaliadas de 10–20 mL/kg na primeira hora. Parar os bólus se o choque resolver ou surgir sobrecarga; não é um volume obrigatório a completar."
+    }
+   ]
+  }
+ }
+}

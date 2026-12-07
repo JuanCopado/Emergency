@@ -1,0 +1,80 @@
+{
+ "guideId": "pediatric-dehydration-shock",
+ "sourcePath": "clinical/modules/special-populations.md",
+ "sourceLanguage": "en",
+ "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "cbca969f",
+     "text": "Valorar estado mental, frecuencia cardiaca, calidad del pulso, relleno capilar, temperatura/periferia, trabajo respiratorio, presión arterial (la hipotensión es tardía), mucosas/lágrimas, diuresis, ingesta/pérdidas y peso reciente. Se prefiere estimar la deshidratación por el cambio de peso cuando existe un peso reciente fiable. Identificar riesgo de sodio/glucosa, CAD, sepsis, hemorragia, enfermedad cardiaca/renal y desnutrición; no aplicar a estos síndromes un plan de fluidos de gastroenteritis."
+    },
+    {
+     "source": "aafe3114",
+     "text": "Deshidratación leve/moderada sin shock: la solución de rehidratación oral en cantidades pequeñas y frecuentes es de primera línea; rehidratación por SNG si fracasa la vía oral y no hay contraindicación. Continuar la lactancia materna o la alimentación adecuada para la edad y reponer las pérdidas en curso. Comprobar glucosa/electrolitos ante deshidratación grave, fluidos IV, lactante pequeño/grandes pérdidas, signos neurológicos o comorbilidad."
+    },
+    {
+     "source": "433a5293",
+     "text": "Shock/mala perfusión: clasificar primero la causa probable; la sospecha de shock cardiogénico no es una vía rutinaria de bolo de fluidos. ABC, monitorizar, obtener acceso IV/IO, glucosa y pruebas dirigidas a la causa, apoyo pediátrico sénior. Administrar cristaloide isotónico sin glucosa 10 mL/kg IV/IO en <10 min y reevaluar de inmediato (según la guía pediátrica de NICE de sepsis/fluidos IV; NG254 limita cada bolo a 250 mL en sospecha de sepsis). Repetir solo si persiste el shock y no hay sobrecarga, con reevaluación tras cada bolo y escalada precoz a vasoactivos/UCIP; usar sangre en el shock hemorrágico y alícuotas menores/individualizadas en enfermedad cardiaca/renal o desnutrición. Evitar bolos grandes repetidos sin revisar."
+    },
+    {
+     "source": "87e9677c",
+     "text": "Si la perfusión se normaliza, calcular déficit + mantenimiento + pérdidas en curso, elegir vía oral/SNG cuando sea posible y usar fluidos IV isotónicos con glucosa/electrolitos guiados por la analítica medida y el protocolo local. La deshidratación hipernatrémica requiere corrección controlada y sodio seriado; las vías de CAD, quemaduras, sepsis y fluidos neonatales tienen prioridad sobre este módulo genérico."
+    },
+    {
+     "source": "af824587",
+     "text": "Reevaluar constantes, perfusión, estado mental, diuresis, glucosa y electrolitos tras la intervención; documentar la respuesta y el criterio de escalada. Ingresar/trasladar ante shock, deshidratación grave/alteración electrolítica, vómitos persistentes, fracaso de la rehidratación enteral, edad/comorbilidad de alto riesgo o seguimiento inseguro."
+    },
+    {
+     "source": "a7c4273d",
+     "text": "El bolo séptico seleccionado de **10 mL/kg, máximo 250 mL** se aplica al contexto de sepsis no neonatal en menores de 16 años; la reanimación neonatal usa su propio plan específico por edad. NICE NG29 mantiene **10–20 mL/kg** para neonatos a término, por lo que el bolo infantil genérico no debe borrar esa distinción. El tope de 250 mL es un tope de la vía de sepsis, no un máximo para toda indicación ni una dosis rutinaria de mantenimiento/déficit."
+    },
+    {
+     "source": "b8e1b5f7",
+     "text": "Contabilizar todos los bolos prehospitalarios y de urgencias y reevaluar tras cada uno la perfusión, el esfuerzo respiratorio, la hepatomegalia/hallazgos pulmonares y la diuresis. Se requiere comentar pronto con experto/UCIP ante falta de respuesta o sobrecarga; no esperar a alcanzar un total acumulado fijo de fluidos para escalar. Incluir en el traspaso peso, tipo de fluido, total/velocidad, pérdidas y sodio/glucosa medidos; la corrección de la hipernatremia y de la CAD sigue sus módulos pediátricos específicos."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "cbca969f",
+     "text": "Avaliar estado mental, frequência cardíaca, qualidade do pulso, preenchimento capilar, temperatura/periferia, trabalho respiratório, pressão arterial (a hipotensão é tardia), mucosas/lágrimas, débito urinário, ingestão/perdas e peso recente. Prefere-se estimar a desidratação pela variação de peso quando existe um peso recente fiável. Identificar risco de sódio/glicose, CAD, sépsis, hemorragia, doença cardíaca/renal e desnutrição; não aplicar a estas síndromes um plano de fluidos de gastroenterite."
+    },
+    {
+     "source": "aafe3114",
+     "text": "Desidratação ligeira/moderada sem choque: a solução de reidratação oral em pequenas quantidades frequentes é de primeira linha; reidratação por SNG se a via oral falhar e não houver contraindicação. Manter o aleitamento materno ou a alimentação adequada à idade e repor as perdas em curso. Verificar glicose/eletrólitos na desidratação grave, fluidos IV, lactente pequeno/grandes perdas, sinais neurológicos ou comorbilidade."
+    },
+    {
+     "source": "433a5293",
+     "text": "Choque/má perfusão: classificar primeiro a causa provável; a suspeita de choque cardiogénico não é uma via de rotina de bólus de fluidos. ABC, monitorizar, obter acesso IV/IO, glicemia e exames dirigidos à causa, apoio pediátrico sénior. Administrar cristaloide isotónico sem glicose 10 mL/kg IV/IO em <10 min e reavaliar de imediato (segundo a orientação pediátrica NICE de sépsis/fluidos IV; a NG254 limita cada bólus a 250 mL na suspeita de sépsis). Repetir apenas se o choque persistir e não houver sobrecarga, com reavaliação após cada bólus e escalada precoce para vasoativos/UCIP; usar sangue no choque hemorrágico e alíquotas menores/individualizadas na doença cardíaca/renal ou desnutrição. Evitar bólus grandes repetidos sem revisão."
+    },
+    {
+     "source": "87e9677c",
+     "text": "Se a perfusão normalizar, calcular défice + manutenção + perdas em curso, escolher a via oral/SNG quando possível e usar fluidos IV isotónicos com glicose/eletrólitos orientados pelas análises medidas e pelo protocolo local. A desidratação hipernatrémica exige correção controlada e sódio seriado; as vias de CAD, queimaduras, sépsis e fluidos neonatais têm prioridade sobre este módulo genérico."
+    },
+    {
+     "source": "af824587",
+     "text": "Reavaliar sinais vitais, perfusão, estado mental, débito urinário, glicemia e eletrólitos após a intervenção; documentar a resposta e o critério de escalada. Internar/transferir no choque, desidratação grave/alteração eletrolítica, vómitos persistentes, falência da reidratação entérica, idade/comorbilidade de alto risco ou seguimento inseguro."
+    },
+    {
+     "source": "a7c4273d",
+     "text": "O bólus séptico selecionado de **10 mL/kg, máximo 250 mL** aplica-se ao contexto de sépsis não neonatal em menores de 16 anos; a reanimação neonatal usa o seu próprio plano específico da idade. A NICE NG29 mantém **10–20 mL/kg** para recém-nascidos de termo, pelo que o bólus infantil genérico não deve apagar essa distinção. O limite de 250 mL é um limite da via de sépsis, não um máximo para todas as indicações nem uma dose de rotina de manutenção/défice."
+    },
+    {
+     "source": "b8e1b5f7",
+     "text": "Contabilizar todos os bólus pré-hospitalares e da urgência e reavaliar após cada um a perfusão, o esforço respiratório, a hepatomegalia/achados pulmonares e o débito urinário. É necessária discussão precoce com especialista/UCIP na ausência de resposta ou sobrecarga; não esperar por atingir um total cumulativo fixo de fluidos para escalar. Incluir na passagem de turno peso, tipo de fluido, total/velocidade, perdas e sódio/glicose medidos; a correção da hipernatremia e da CAD segue os respetivos módulos pediátricos."
+    }
+   ]
+  }
+ }
+}

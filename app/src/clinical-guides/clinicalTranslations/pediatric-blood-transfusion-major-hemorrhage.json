@@ -1,0 +1,152 @@
+{
+ "guideId": "pediatric-blood-transfusion-major-hemorrhage",
+ "sourcePath": "clinical/modules/special-populations.md",
+ "sourceLanguage": "en",
+ "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "2fc146d5",
+     "text": "Alcance: soporte con hemoderivados en niños con hemorragia aguda o traumatismo y prescripción de componentes por peso. Separar la **hemorragia crítica** de la transfusión estable o sin sangrado; no aplicar una velocidad lenta de transfusión rutinaria a la exanguinación."
+    },
+    {
+     "source": "7e51bc81",
+     "text": "**Hemorragia masiva:** controlar primero el sangrado externo o interno, activar la vía de hemorragia masiva e implicar pronto a cirugía, radiología intervencionista y medicina transfusional. ERC/RCUK 2025: minimizar el cristaloide en el shock hemorrágico (**máximo de unos 20 mL/kg**) y administrar hemoderivados o sangre total en cuanto estén disponibles."
+    },
+    {
+     "source": "349f6017",
+     "text": "**Sangre inicial en traumatismo:** la guía de trauma del RCH usa concentrado de hematíes **10 mL/kg** cuando hay sangrado visible persistente o sospecha de sangrado oculto con circulación inadecuada. Tratarlo como referencia precoz en trauma, no como un paquete completo de transfusión masiva."
+    },
+    {
+     "source": "d7b7fc06",
+     "text": "**TXA (ácido tranexámico):** ERC/RCUK 2025: en traumatismo que requiere transfusión o hemorragia con riesgo vital, administrar **15–20 mg/kg IV, máx. 1 g en 10 min**, seguido de **2 mg/kg/h** durante al menos **8 h o hasta que cese el sangrado**, lo antes posible y dentro de las 3 h desde la lesión. No duplicar otra pauta de TXA procedente de un documento local antiguo de hemorragia masiva."
+    },
+    {
+     "source": "a19db624",
+     "text": "**Límite del paquete de componentes:** los paquetes pediátricos de hemorragia masiva y los cocientes hematíes:plasma:plaquetas varían según el sistema. No fijar un paquete institucional como universal. El sistema debe calcular los volúmenes individuales de componentes cuando un protocolo los solicite y conservar la fuente del protocolo."
+    },
+    {
+     "source": "653a9dce",
+     "text": "**Hematíes fuera de la hemorragia crítica no controlada:** en el niño sin sangrado **<20 kg**, el RCH usa: `volumen de hematíes (mL) = peso (kg) x 0,5 x aumento deseado de Hb (g/L)`, con un incremento máximo habitual de Hb de **20 g/L**. Velocidad típica **5 mL/kg/h**, a menudo empezando más despacio los primeros 15 min; completar en **4 h**. Por encima de 20 kg, una unidad de hematíes y reevaluar, en lugar de escalar indefinidamente en mL/kg."
+    },
+    {
+     "source": "ddaef0c4",
+     "text": "**Plaquetas:** en niños **<15 kg**, **10 mL/kg**. Por encima de 15 kg, el RCH usa en general una unidad de plaquetas. Velocidad típica no crítica **10–20 mL/kg/h**. Los umbrales de plaquetas dependen de la gravedad del sangrado: aproximadamente **30 x10^9/L** para sangrado mínimo, **50 x10^9/L** para sangrado moderado, **75 x10^9/L** para sangrado grave o protocolo de hemorragia masiva y **100 x10^9/L** para hemorragia intracraneal o retiniana."
+    },
+    {
+     "source": "cfa1a45d",
+     "text": "**Plasma fresco congelado:** **10–20 mL/kg** cuando hay sangrado clínicamente significativo con coagulopatía u otra indicación respaldada. Velocidad típica no crítica **10–20 mL/kg/h**. No administrar PFC solo para corregir un INR/TTPA levemente alterado en un niño sin sangrado."
+    },
+    {
+     "source": "1605fe36",
+     "text": "**Crioprecipitado:** **5–10 mL/kg**. Usar en sangrado activo o hemorragia masiva cuando el fibrinógeno es **<1,5 g/L** o hay hiperfibrinólisis; velocidad típica no crítica **10–20 mL/kg/h**."
+    },
+    {
+     "source": "cd1ad11e",
+     "text": "**Velocidad en hemorragia crítica:** durante la hemorragia exanguinante o crítica, transfundir **tan rápido como esté clínicamente indicado** con calentador de sangre o infusión rápida adecuados al tamaño del paciente y al acceso; las velocidades no críticas rutinarias no se aplican. Todos los productos deben completarse igualmente dentro del tiempo máximo de colgado del producto u hospital."
+    },
+    {
+     "source": "1d51d25b",
+     "text": "**Calcio, temperatura y coagulación:** prevenir la hipotermia; monitorizar de forma repetida calcio iónico, gasometría, Hb, plaquetas, TP/INR/TTPA y fibrinógeno. Corregir la hipocalcemia con la vía pediátrica de electrolitos. No esperar a la normalización analítica completa antes del control del foco."
+    },
+    {
+     "source": "e012a990",
+     "text": "**Los objetivos dependen del contexto:** evitar tratar umbrales analíticos de forma aislada. La hemorragia intracraneal, la cardiopatía congénita, la ECMO, la oncología, los neonatos y los programas de transfusión crónica pueden requerir otros umbrales o productos."
+    },
+    {
+     "source": "b28f09e4",
+     "text": "**Seguridad de productos especiales:** los productos irradiados, CMV negativos, de fenotipo compatible o HLA compatibles dependen de la indicación. Este módulo no deduce esos requisitos; usar la orientación de medicina transfusional."
+    },
+    {
+     "source": "82f298ca",
+     "text": "**Ejemplos resueltos:** paciente traumático de 12 kg -> referencia inicial de hematíes **120 mL**. Niño estable de 10 kg con Hb 60 g/L y Hb deseada 80 g/L -> `10 x 0,5 x 20 = 100 mL de hematíes`; a 5 mL/kg/h = **50 mL/h**, unas 2 h. Niño de 12 kg que requiere PFC 10–20 mL/kg -> **120–240 mL**. Crioprecipitado 5–10 mL/kg -> **60–120 mL**."
+    },
+    {
+     "source": "b35411b2",
+     "text": "**Aclaración del tope de TXA:** en la referencia ERC 2025 seleccionada, el máximo de 1 g corresponde a la dosis de carga. Esa frase no establece un tope horario ni acumulado de mantenimiento; no inventarlo ni trasladar el tope de carga a la perfusión. Usar una preparación respaldada por la fuente y la duración prescrita; esta revisión de texto no amplía los registros automatizados de fármacos."
+    },
+    {
+     "source": "df57b259",
+     "text": "**Pesos límite y tiempos:** la tabla del RCH citada etiqueta las ramas de hematíes como <20 y >20 kg y las de plaquetas como <15 y >15 kg. Con exactamente 20 kg (hematíes) o 15 kg (plaquetas), obtener una orden explícita en mL o unidades con medicina transfusional; no adivinar una rama ni codificar un umbral nuevo. El límite de cuatro horas del RCH cuenta desde que el producto sale del banco de sangre, no desde el inicio de la transfusión. Los volúmenes locales de componentes y el paquete de hemorragia masiva siguen siendo específicos de la fuente o protocolo."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "2fc146d5",
+     "text": "Âmbito: suporte com hemoderivados em crianças com hemorragia aguda ou trauma e prescrição de componentes por peso. Separar a **hemorragia crítica** da transfusão estável ou sem hemorragia; não aplicar uma velocidade de transfusão lenta de rotina à exsanguinação."
+    },
+    {
+     "source": "7e51bc81",
+     "text": "**Hemorragia maciça:** controlar primeiro a hemorragia externa ou interna, ativar a via de hemorragia maciça e envolver precocemente cirurgia, radiologia de intervenção e medicina transfusional. ERC/RCUK 2025: minimizar o cristaloide no choque hemorrágico (**máximo de cerca de 20 mL/kg**) e administrar hemoderivados ou sangue total logo que disponíveis."
+    },
+    {
+     "source": "349f6017",
+     "text": "**Sangue inicial no trauma:** a orientação de trauma do RCH usa concentrado eritrocitário **10 mL/kg** quando há hemorragia visível persistente ou suspeita de hemorragia oculta com circulação inadequada. Tratar como referência precoce no trauma, não como um pacote completo de transfusão maciça."
+    },
+    {
+     "source": "d7b7fc06",
+     "text": "**TXA (ácido tranexâmico):** ERC/RCUK 2025: no trauma que necessita de transfusão ou hemorragia com risco de vida, administrar **15–20 mg/kg IV, máx. 1 g em 10 min**, seguido de **2 mg/kg/h** durante pelo menos **8 h ou até a hemorragia parar**, o mais cedo possível e nas 3 h após a lesão. Não duplicar outro esquema de TXA de um documento local antigo de hemorragia maciça."
+    },
+    {
+     "source": "a19db624",
+     "text": "**Limite do pacote de componentes:** os pacotes pediátricos de hemorragia maciça e as razões eritrócitos:plasma:plaquetas variam conforme o sistema. Não fixar um pacote institucional como universal. O sistema deve calcular os volumes individuais dos componentes quando um protocolo os pede e preservar a fonte do protocolo."
+    },
+    {
+     "source": "653a9dce",
+     "text": "**Eritrócitos fora da hemorragia crítica não controlada:** na criança sem hemorragia **<20 kg**, o RCH usa: `volume de eritrócitos (mL) = peso (kg) x 0,5 x subida desejada de Hb (g/L)`, com subida máxima habitual de Hb de **20 g/L**. Velocidade típica **5 mL/kg/h**, muitas vezes começando mais devagar nos primeiros 15 min; concluir em **4 h**. Acima de 20 kg, uma unidade de eritrócitos e reavaliar, em vez de escalar indefinidamente em mL/kg."
+    },
+    {
+     "source": "ddaef0c4",
+     "text": "**Plaquetas:** em crianças **<15 kg**, **10 mL/kg**. Acima de 15 kg, o RCH usa em geral uma unidade de plaquetas. Velocidade típica não crítica **10–20 mL/kg/h**. Os limiares de plaquetas dependem da gravidade da hemorragia: aproximadamente **30 x10^9/L** para hemorragia mínima, **50 x10^9/L** para hemorragia moderada, **75 x10^9/L** para hemorragia grave ou protocolo de hemorragia maciça e **100 x10^9/L** para hemorragia intracraniana ou retiniana."
+    },
+    {
+     "source": "cfa1a45d",
+     "text": "**Plasma fresco congelado:** **10–20 mL/kg** quando há hemorragia clinicamente significativa com coagulopatia ou outra indicação suportada. Velocidade típica não crítica **10–20 mL/kg/h**. Não administrar PFC apenas para corrigir um INR/aPTT ligeiramente alterado numa criança sem hemorragia."
+    },
+    {
+     "source": "1605fe36",
+     "text": "**Crioprecipitado:** **5–10 mL/kg**. Usar na hemorragia ativa ou hemorragia maciça quando o fibrinogénio é **<1,5 g/L** ou há hiperfibrinólise; velocidade típica não crítica **10–20 mL/kg/h**."
+    },
+    {
+     "source": "cd1ad11e",
+     "text": "**Velocidade na hemorragia crítica:** durante a hemorragia exsanguinante ou crítica, transfundir **tão rápido quanto clinicamente indicado** com aquecedor de sangue ou infusão rápida adequados ao tamanho do doente e ao acesso; as velocidades não críticas de rotina não se aplicam. Todos os produtos devem ainda ser concluídos dentro do tempo máximo de suspensão do produto ou do hospital."
+    },
+    {
+     "source": "1d51d25b",
+     "text": "**Cálcio, temperatura e coagulação:** prevenir a hipotermia; monitorizar repetidamente cálcio ionizado, gasimetria, Hb, plaquetas, TP/INR/aPTT e fibrinogénio. Corrigir a hipocalcemia pela via pediátrica de eletrólitos. Não esperar pela normalização laboratorial completa antes do controlo da fonte."
+    },
+    {
+     "source": "e012a990",
+     "text": "**Os alvos dependem do contexto:** evitar tratar limiares laboratoriais isoladamente. A hemorragia intracraniana, a cardiopatia congénita, a ECMO, a oncologia, os recém-nascidos e os programas de transfusão crónica podem exigir outros limiares ou produtos."
+    },
+    {
+     "source": "b28f09e4",
+     "text": "**Segurança de produtos especiais:** os produtos irradiados, CMV negativos, com fenótipo compatível ou HLA compatíveis dependem da indicação. Este módulo não deduz esses requisitos; usar a orientação de medicina transfusional."
+    },
+    {
+     "source": "82f298ca",
+     "text": "**Exemplos resolvidos:** doente de trauma com 12 kg -> referência inicial de eritrócitos **120 mL**. Criança estável de 10 kg com Hb 60 g/L e Hb desejada 80 g/L -> `10 x 0,5 x 20 = 100 mL de eritrócitos`; a 5 mL/kg/h = **50 mL/h**, cerca de 2 h. Criança de 12 kg que necessita de PFC 10–20 mL/kg -> **120–240 mL**. Crioprecipitado 5–10 mL/kg -> **60–120 mL**."
+    },
+    {
+     "source": "b35411b2",
+     "text": "**Esclarecimento do limite de TXA:** na referência ERC 2025 selecionada, o máximo de 1 g está associado à dose de carga. Essa frase não estabelece limite horário nem cumulativo de manutenção; não o inventar nem transferir o limite da carga para a perfusão. Usar uma preparação suportada pela fonte e a duração prescrita; esta revisão de texto não alarga os registos automatizados de fármacos."
+    },
+    {
+     "source": "df57b259",
+     "text": "**Pesos limite e tempos:** a tabela do RCH citada identifica os ramos de eritrócitos como <20 e >20 kg e os de plaquetas como <15 e >15 kg. Com exatamente 20 kg (eritrócitos) ou 15 kg (plaquetas), obter uma prescrição explícita em mL ou unidades com a medicina transfusional; não adivinhar um ramo nem codificar um novo limiar. O limite de quatro horas do RCH conta desde que o produto sai do serviço de sangue, não desde o início da transfusão. Os volumes locais dos componentes e o pacote de hemorragia maciça continuam específicos da fonte ou do protocolo."
+    }
+   ]
+  }
+ }
+}

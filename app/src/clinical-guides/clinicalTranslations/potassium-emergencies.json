@@ -1,0 +1,64 @@
+{
+ "guideId": "potassium-emergencies",
+ "sourcePath": "clinical/modules/renal-metabolic.md",
+ "sourceLanguage": "en",
+ "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "32690e7b",
+     "text": "Obtener de inmediato un ECG de 12 derivaciones y monitorización continua ante una alteración grave del potasio. Repetir un valor inesperado no urgente en una muestra no hemolizada, pero no retrasar el tratamiento en la hiperpotasemia grave, con cambios compatibles en el ECG, debilidad o fisiología periparada."
+    },
+    {
+     "source": "c5929212",
+     "text": "Ante toxicidad ECG por hiperpotasemia fuera de la parada cardiaca, administrar gluconato cálcico al 10 % 30 mL IV en 10 minutos; en parada o periparada, cloruro cálcico al 10 % 10 mL IV en 5 minutos. Reevaluar el ECG y repetir el calcio según la respuesta/protocolo. El calcio estabiliza el miocardio pero no reduce el potasio. UKKA julio 2026 mantiene estas dosis/contextos pero rebaja la recomendación de dosis de calcio a 2C; no presentar su evidencia como de alta certeza."
+    },
+    {
+     "source": "7e011728",
+     "text": "En la hiperpotasemia grave (K al menos 6,5 mmol/L), usar el algoritmo hospitalario UKKA julio 2026: insulina rápida 10 unidades IV más glucosa 25 g en perfusión durante 15–30 minutos; valorar la misma pauta con K 6,0–6,4 según el contexto. El anexo 4b, separado, describe una inyección de 5–15 minutos en vena gruesa específicamente con 50 mL de glucosa al 50 %; no generalizar ese tiempo de inyección a todas las formulaciones de glucosa ni cambiar en silencio el modo de administración. Usar el algoritmo hospitalario en perfusión como opción por defecto de este módulo y verificar la preparación/acceso locales. Indicar la concentración y el volumen de glucosa disponibles: 50 mL al 50 %, 125 mL al 20 % o 250 mL al 10 % aportan cada uno 25 g. Si la glucosa previa es inferior a 7 mmol/L, UKKA recomienda glucosa al 10 % a 50 mL/h durante 5 horas tras la pauta inicial. Comprobar la glucosa basal y a los 30, 60, 90, 120, 180, 240, 300 y 360 minutos tras la insulina-glucosa; vigilar más tiempo si el riesgo clínico lo requiere. Comprobar el potasio al menos a las 1, 2, 4, 6 y 24 horas tras la identificación/tratamiento para detectar rebote."
+    },
+    {
+     "source": "dcb7961b",
+     "text": "Añadir salbutamol nebulizado 10–20 mg en la hiperpotasemia moderada/grave, pero nunca como monoterapia. Eliminar potasio con diálisis cuando esté indicada; valorar ciclosilicato de sodio y circonio en la hiperpotasemia aguda grave y un quelante de potasio vigente según la vía local verificada. Los quelantes no sustituyen la cardioprotección inmediata, la terapia de redistribución ni la diálisis indicada. No usar de rutina resinas cálcicas (calcium resonium); el bicarbonato no es rutinario salvo indicación ácido-base separada."
+    },
+    {
+     "source": "6ecbed08",
+     "text": "En la hipopotasemia, identificar síntomas, cambios en el ECG, déficit de magnesio, función renal y pérdidas en curso. Preferir la reposición oral cuando sea segura. Para el potasio IV, usar una solución preparada siempre que sea posible; una velocidad monitorizada habitual es 10 mmol/h y una velocidad urgente breve de hasta 20 mmol/h requiere ECG continuo, bomba controlada y concentración/acceso aprobados por protocolo. Nunca administrar potasio IV en bolo y nunca prescribir potasio solo en mL sin mmol y concentración final."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "32690e7b",
+     "text": "Obter de imediato ECG de 12 derivações e monitorização contínua perante alteração grave do potássio. Repetir um valor inesperado não urgente numa amostra não hemolisada, mas não atrasar o tratamento na hipercaliemia grave, com alterações compatíveis no ECG, fraqueza ou fisiologia peri-paragem."
+    },
+    {
+     "source": "c5929212",
+     "text": "Perante toxicidade no ECG por hipercaliemia fora da paragem cardíaca, administrar gluconato de cálcio a 10 % 30 mL IV em 10 minutos; na paragem ou peri-paragem, cloreto de cálcio a 10 % 10 mL IV em 5 minutos. Reavaliar o ECG e repetir o cálcio conforme a resposta/protocolo. O cálcio estabiliza o miocárdio mas não baixa o potássio. A UKKA de julho de 2026 mantém estas doses/contextos mas desce a recomendação da dose de cálcio para 2C; não apresentar a sua evidência como de elevada certeza."
+    },
+    {
+     "source": "7e011728",
+     "text": "Na hipercaliemia grave (K pelo menos 6,5 mmol/L), usar o algoritmo hospitalar UKKA de julho de 2026: insulina rápida 10 unidades IV mais glicose 25 g em perfusão durante 15–30 minutos; ponderar o mesmo esquema com K 6,0–6,4 conforme o contexto. O anexo 4b, separado, descreve uma injeção de 5–15 minutos em veia de grande calibre especificamente com 50 mL de glicose a 50 %; não generalizar esse tempo de injeção a todas as formulações de glicose nem mudar silenciosamente o modo de administração. Usar o algoritmo hospitalar em perfusão como opção por defeito deste módulo e verificar a preparação/acesso locais. Indicar a concentração e o volume de glicose disponíveis: 50 mL a 50 %, 125 mL a 20 % ou 250 mL a 10 % fornecem cada um 25 g. Se a glicemia prévia for inferior a 7 mmol/L, a UKKA recomenda glicose a 10 % a 50 mL/h durante 5 horas após o esquema inicial. Verificar a glicemia basal e aos 30, 60, 90, 120, 180, 240, 300 e 360 minutos após insulina-glicose; vigiar mais tempo quando o risco clínico o exige. Verificar o potássio pelo menos às 1, 2, 4, 6 e 24 horas após identificação/tratamento para detetar rebound."
+    },
+    {
+     "source": "dcb7961b",
+     "text": "Associar salbutamol nebulizado 10–20 mg na hipercaliemia moderada/grave, mas nunca em monoterapia. Remover potássio com diálise quando indicada; ponderar ciclossilicato de zircónio e sódio na hipercaliemia aguda grave e um quelante de potássio atual segundo a via local verificada. Os quelantes não substituem a cardioproteção imediata, a terapêutica de redistribuição nem a diálise indicada. Não usar por rotina resinas de cálcio (calcium resonium); o bicarbonato não é de rotina salvo indicação ácido-base separada."
+    },
+    {
+     "source": "6ecbed08",
+     "text": "Na hipocaliemia, identificar sintomas, alterações no ECG, défice de magnésio, função renal e perdas em curso. Preferir a reposição oral quando segura. Para o potássio IV, usar uma solução pré-preparada sempre que possível; uma velocidade monitorizada habitual é 10 mmol/h e uma velocidade urgente curta até 20 mmol/h exige ECG contínuo, bomba controlada e concentração/acesso aprovados por protocolo. Nunca administrar potássio IV em bólus e nunca prescrever potássio apenas em mL sem mmol e concentração final."
+    }
+   ]
+  }
+ }
+}

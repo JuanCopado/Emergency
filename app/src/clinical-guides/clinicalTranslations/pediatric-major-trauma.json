@@ -1,0 +1,144 @@
+{
+ "guideId": "pediatric-major-trauma",
+ "sourcePath": "clinical/modules/special-populations.md",
+ "sourceLanguage": "en",
+ "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "ff4ca629",
+     "text": "Alcance: traumatismo grave contuso o penetrante en lactantes, niños y adolescentes. Usar una valoración primaria **<c>ABCDE** en paralelo: hemorragia catastrófica, vía aérea con control cervical, respiración, circulación, neurología, exposición/entorno. Activar pronto los recursos de trauma/traslado y preparar material y fármacos adecuados al peso antes de la llegada cuando sea posible."
+    },
+    {
+     "source": "ef95fd9b",
+     "text": "**Hemorragia catastrófica:** la presión directa es de primera línea; usar torniquete en el sangrado de extremidad con riesgo vital. No retirar repetidamente apósitos eficaces. Colocar un cinturón pélvico cuando se sospeche fractura pélvica con compromiso hemodinámico. Activar pronto la vía de hemorragia masiva cuando proceda."
+    },
+    {
+     "source": "6d073bd5",
+     "text": "**Vía aérea/columna cervical:** mantener la alineación neutra mientras se tratan las amenazas de la vía aérea. En niños <8 años el occipucio relativamente grande puede flexionar el cuello en decúbito supino; usar elevación torácica/posicionamiento de la cabeza para lograr la alineación neutra cuando proceda. El RCH indica que los collarines rígidos no se recomiendan de rutina por lesiones por presión, agitación, efectos respiratorios y posible aumento de la PIC; minimizar el movimiento y usar collarín blando/bloques solo cuando se toleren y sea clínicamente apropiado."
+    },
+    {
+     "source": "269c9df3",
+     "text": "La mayoría de las columnas cervicales pediátricas pueden liberarse clínicamente. El dolor/sensibilidad cervical persistente, la neurología anormal, la incapacidad de comunicarse de forma fiable o un mecanismo de alto riesgo requieren revisión sénior y valorar imagen. No usar radiografías en flexión-extensión. Mantener las precauciones espinales y valorar RM/revisión especializada cuando los síntomas persistan pese a una imagen inicial normal o no concluyente."
+    },
+    {
+     "source": "46e9f52d",
+     "text": "**Respiración:** exponer el tórax, valorar simetría/entrada de aire/trabajo respiratorio y tratar de inmediato el neumotórax a tensión, el neumotórax abierto o el hemotórax masivo. En el niño intubado usar capnografía continua; colocar una sonda orogástrica para reducir la distensión gástrica que puede comprometer la ventilación."
+    },
+    {
+     "source": "47d5457e",
+     "text": "**Circulación:** identificar el sangrado oculto en tórax, abdomen, pelvis, retroperitoneo, huesos largos y cuero cabelludo/espacio intracraneal en lactantes. El eFAST tiene un **papel limitado para descartar** en el trauma pediátrico; un estudio negativo no debe tranquilizar frente a una lesión intraabdominal importante."
+    },
+    {
+     "source": "7e51e219",
+     "text": "Si la circulación es inadecuada y la hemorragia aún no está establecida, el RCH usa **cloruro sódico al 0,9 % 10 mL/kg** mientras reevalúa. Con sangrado visible persistente o sospecha de hemorragia oculta, administrar concentrado de hematíes **10 mL/kg** en cuanto esté disponible y pasar a `pediatric-blood-transfusion-major-hemorrhage`; no continuar una estrategia solo con cristaloides."
+    },
+    {
+     "source": "05188f90",
+     "text": "**TXA:** la guía de valoración primaria del RCH usa **15 mg/kg IV** cuando el compromiso hemodinámico se debe a sospecha de hemorragia. El módulo pediátrico específico de hemorragia masiva contiene la pauta de trauma ERC/RCUK 2025 **15–20 mg/kg IV, máx. 1 g en 10 min**, seguida de perfusión; conservar la diferencia entre fuentes en lugar de mezclar pautas en silencio."
+    },
+    {
+     "source": "50ae367d",
+     "text": "**Neurología:** valorar AVPU y después GCS formal si es anormal, pupilas, movilidad de extremidades y glucemia capilar. Derivar la sospecha de lesión intracraneal a `pediatric-head-injury`. Evitar la hipoxemia y la hipotensión en el TCE."
+    },
+    {
+     "source": "74f1a9f8",
+     "text": "**Exposición/entorno:** exponer por completo para identificar lesiones y después prevenir activamente la hipotermia. Calentar fluidos/sangre cuando esté indicado y usar un manejo de la temperatura adecuado a la edad."
+    },
+    {
+     "source": "eecf82fa",
+     "text": "**Valoración secundaria:** una vez controladas las amenazas vitales inmediatas, realizar una exploración estructurada de cabeza a pies y de delante atrás, con giro en bloque solo cuando sea seguro, y elaborar un plan para cada lesión. Cualquier deterioro obliga a volver de inmediato a la valoración primaria."
+    },
+    {
+     "source": "5ecd8965",
+     "text": "**Valoración terciaria:** el trauma grave debe tener una valoración terciaria documentada en **24 h** para reducir lesiones inadvertidas. El RCH define aquí el trauma grave como activación del equipo de trauma, ingreso en UCIP o tratamiento definitivo del trauma por al menos dos equipos de especialidad."
+    },
+    {
+     "source": "fbc5abbe",
+     "text": "Considerar la lesión no accidental en toda presentación de trauma pediátrico, en especial ante historias incoherentes, discordancia con el desarrollo, retraso en consultar, lesiones con patrón o múltiples lesiones de distinta antigüedad."
+    },
+    {
+     "source": "ecbe97ca",
+     "text": "Traslado: todos los niños que cumplan criterios de trauma grave o con lesión cervical sospechada/confirmada que requiera atención más allá de la capacidad local deben comentarse pronto con un servicio de trauma grave pediátrico. La estabilización y la preparación del traslado deben hacerse en paralelo, no de forma secuencial tras el estudio completo."
+    },
+    {
+     "source": "28d13f28",
+     "text": "**Conciliación 2026:** usar el módulo pediátrico de hemorragia para el momento de administración, el tope de dosis y la perfusión de TXA; no extender el tope de la dosis de carga a todo el tratamiento. Reevaluar tras cada intervención con fluidos/sangre y escalar el shock hemorrágico persistente en lugar de repetir cristaloide. Un eFAST negativo o unas constantes iniciales normales no descartan una lesión oculta; la imagen definitiva la elige el equipo de trauma sin retrasar la cirugía o el traslado tiempo-dependientes."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "ff4ca629",
+     "text": "Âmbito: trauma grave contuso ou penetrante em lactentes, crianças e adolescentes. Usar uma avaliação primária **<c>ABCDE** em paralelo: hemorragia catastrófica, via aérea com controlo cervical, respiração, circulação, disfunção neurológica, exposição/ambiente. Ativar cedo os recursos de trauma/transporte e preparar material e fármacos adequados ao peso antes da chegada quando possível."
+    },
+    {
+     "source": "ef95fd9b",
+     "text": "**Hemorragia catastrófica:** a pressão direta é de primeira linha; usar garrote na hemorragia de membro com risco de vida. Não remover repetidamente pensos eficazes. Aplicar cinta pélvica quando se suspeita de fratura pélvica com compromisso hemodinâmico. Ativar cedo a via de hemorragia maciça quando adequado."
+    },
+    {
+     "source": "6d073bd5",
+     "text": "**Via aérea/coluna cervical:** manter alinhamento neutro enquanto se tratam as ameaças da via aérea. Em crianças <8 anos o occipital relativamente grande pode fletir o pescoço em decúbito dorsal; usar elevação torácica/posicionamento da cabeça para obter alinhamento neutro quando adequado. O RCH indica que os colares rígidos não são recomendados por rotina devido a lesões de pressão, agitação, efeitos respiratórios e possível aumento da PIC; minimizar o movimento e usar colar mole/blocos apenas quando tolerados e clinicamente adequados."
+    },
+    {
+     "source": "269c9df3",
+     "text": "A maioria das colunas cervicais pediátricas pode ser libertada clinicamente. Dor/sensibilidade cervical persistente, neurologia anormal, incapacidade de comunicar de forma fiável ou mecanismo de alto risco exigem revisão sénior e ponderar imagem. Não usar radiografias em flexão-extensão. Manter as precauções vertebrais e ponderar RM/revisão especializada quando os sintomas persistem apesar de imagem inicial normal ou inconclusiva."
+    },
+    {
+     "source": "46e9f52d",
+     "text": "**Respiração:** expor o tórax, avaliar simetria/entrada de ar/trabalho respiratório e tratar de imediato o pneumotórax hipertensivo, o pneumotórax aberto ou o hemotórax maciço. Na criança intubada usar capnografia contínua; colocar sonda orogástrica para reduzir a distensão gástrica que pode comprometer a ventilação."
+    },
+    {
+     "source": "47d5457e",
+     "text": "**Circulação:** identificar hemorragia oculta no tórax, abdómen, pelve, retroperitoneu, ossos longos e couro cabeludo/espaço intracraniano em lactentes. O eFAST tem um **papel limitado de exclusão** no trauma pediátrico; um exame negativo não deve tranquilizar contra lesão intra-abdominal importante."
+    },
+    {
+     "source": "7e51e219",
+     "text": "Se a circulação é inadequada e a hemorragia ainda não está estabelecida, o RCH usa **cloreto de sódio a 0,9 % 10 mL/kg** enquanto reavalia. Com hemorragia visível persistente ou suspeita de hemorragia oculta, administrar concentrado eritrocitário **10 mL/kg** logo que disponível e passar para `pediatric-blood-transfusion-major-hemorrhage`; não continuar uma estratégia apenas com cristaloides."
+    },
+    {
+     "source": "05188f90",
+     "text": "**TXA:** a orientação de avaliação primária do RCH usa **15 mg/kg IV** quando o compromisso hemodinâmico se deve a suspeita de hemorragia. O módulo pediátrico dedicado de hemorragia maciça contém o esquema de trauma ERC/RCUK 2025 **15–20 mg/kg IV, máx. 1 g em 10 min**, seguido de perfusão; preservar a diferença entre fontes em vez de misturar esquemas silenciosamente."
+    },
+    {
+     "source": "50ae367d",
+     "text": "**Disfunção neurológica:** avaliar AVPU e depois GCS formal se anormal, pupilas, mobilidade dos membros e glicemia capilar. Encaminhar a suspeita de lesão intracraniana para `pediatric-head-injury`. Evitar hipoxemia e hipotensão no TCE."
+    },
+    {
+     "source": "74f1a9f8",
+     "text": "**Exposição/ambiente:** expor totalmente para identificar lesões e depois prevenir ativamente a hipotermia. Aquecer fluidos/sangue quando indicado e usar gestão da temperatura adequada à idade."
+    },
+    {
+     "source": "eecf82fa",
+     "text": "**Avaliação secundária:** depois de controladas as ameaças vitais imediatas, realizar um exame estruturado da cabeça aos pés e da frente para trás, com rolamento em bloco apenas quando seguro, e criar um plano para cada lesão. Qualquer deterioração obriga a regressar de imediato à avaliação primária."
+    },
+    {
+     "source": "5ecd8965",
+     "text": "**Avaliação terciária:** o trauma grave deve ter uma avaliação terciária documentada nas **24 h** para reduzir lesões não detetadas. O RCH define aqui trauma grave como ativação da equipa de trauma, internamento em UCIP ou tratamento definitivo do trauma por pelo menos duas equipas de especialidade."
+    },
+    {
+     "source": "fbc5abbe",
+     "text": "Considerar lesão não acidental em toda a apresentação de trauma pediátrico, sobretudo com histórias incoerentes, discordância com o desenvolvimento, atraso na procura de cuidados, lesões com padrão ou múltiplas lesões de idades diferentes."
+    },
+    {
+     "source": "ecbe97ca",
+     "text": "Transferência/transporte: todas as crianças que cumprem critérios de trauma grave ou com lesão cervical suspeita/confirmada que necessite de cuidados além da capacidade local devem ser discutidas cedo com um serviço de trauma grave pediátrico. A estabilização e a preparação da transferência devem decorrer em paralelo, não sequencialmente após o estudo completo."
+    },
+    {
+     "source": "28d13f28",
+     "text": "**Reconciliação 2026:** usar o módulo pediátrico de hemorragia para o momento de administração, o limite de dose e a perfusão de TXA; não estender o limite da dose de carga a todo o tratamento. Reavaliar após cada intervenção com fluidos/sangue e escalar o choque hemorrágico persistente em vez de repetir cristaloide. Um eFAST negativo ou sinais vitais iniciais normais não excluem lesão oculta; a imagem definitiva é escolhida pela equipa de trauma sem atrasar cirurgia ou transferência tempo-dependentes."
+    }
+   ]
+  }
+ }
+}
