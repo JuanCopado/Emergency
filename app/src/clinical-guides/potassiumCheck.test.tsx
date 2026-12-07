@@ -8,7 +8,7 @@ import { canonicalBlocks, protectedTokens, translationCatalog } from './guideLan
 import { GuideReader } from './GuideReader';
 import copyTable from './potassiumCheckCopy.json';
 import protocol from './hypokalaemiaProtocol.json';
-import { checkPotassium, hypoSeverity, ORDER_GATE, POTASSIUM_BLOCKS, type PotassiumInput } from './potassiumCheck';
+import { checkPotassium, hypoSeverity, ORDER_GATE, PEDIATRIC_WEIGHT_PLAUSIBLE_KG, POTASSIUM_BLOCKS, type PotassiumInput } from './potassiumCheck';
 
 const guide = (id: string) => getCanonicalGuide(id) as CanonicalGuide;
 const base: PotassiumInput = { population: 'adult', value: '1.2', unit: 'mmol/L', lower: '3.5', upper: '5.1', doubtful: false };
@@ -77,8 +77,46 @@ describe('issue #209 · K value check (logic)', () => {
     expect(checkPotassium({ ...base, value: '3.6', lower: '3.7', upper: '5.1' })).toEqual(expect.objectContaining({ kind: 'hypo', severity: 'below_interval' }));
     expect(checkPotassium({ ...base, value: '3.6', lower: '3.7', upper: '5.1' })).not.toHaveProperty('intervalConflict');
     expect(checkPotassium({ ...base, value: '5.5', lower: '3.5', upper: '5.1' })).toMatchObject({ kind: 'hyper', ukkaSevere: false });
-    // Thresholds are unchanged and paediatrics has no UKKA threshold: the interval alone still governs there.
-    expect(checkPotassium({ ...base, population: 'pediatric', value: '7', lower: '7.1', upper: '8' })).toMatchObject({ kind: 'hypo', severity: 'below_interval' });
+    // Paediatrics has no UKKA threshold. DEC-209-E1: an interval whose lower limit is above 3.5 mmol/L is implausible
+    // and no longer turns K 7.0 into hypokalaemia (see the dedicated test below).
+    expect(checkPotassium({ ...base, population: 'pediatric', value: '7', lower: '7.1', upper: '8' })).toEqual({ kind: 'needs_interval', k: 7, intervalImplausible: true });
+  });
+  it('DEC-209-E3 · paediatric weight outside 1–150 kg: warned, still accepted (never blocks), adults unaffected', () => {
+    const ped = { ...base, population: 'pediatric' as const, value: '1.2', ageGroup: 'child' as const };
+    for (const weightKg of ['0.0001', '0,5', '0.99', '150.01', '181']) {
+      const r = checkPotassium({ ...ped, weightKg });
+      expect(r, weightKg).toMatchObject({ kind: 'hypo', severity: 'critical', weightUnusual: true });
+      expect((r as { missing: string[] }).missing, weightKg).not.toContain('weight');
+    }
+    for (const weightKg of ['1', '18', '18,5', '150']) expect(checkPotassium({ ...ped, weightKg }), weightKg).not.toHaveProperty('weightUnusual');
+    // Invalid weights stay missing and are not reported as unusual (Work retest 7494872663 unchanged).
+    for (const weightKg of ['9'.repeat(310), '0', 'abc', '']) {
+      const r = checkPotassium({ ...ped, weightKg });
+      expect(r).not.toHaveProperty('weightUnusual');
+      expect((r as { missing: string[] }).missing).toContain('weight');
+    }
+    expect(checkPotassium({ ...base, value: '1.2', weightKg: '181' })).not.toHaveProperty('weightUnusual');
+    expect(PEDIATRIC_WEIGHT_PLAUSIBLE_KG).toEqual({ min: 1, max: 150 });
+  });
+  it('DEC-209-E1 · paediatric interval with lower limit >3.5 mmol/L: warned as implausible, never used to classify; adults unchanged', () => {
+    const ped = { ...base, population: 'pediatric' as const, weightKg: '18', ageGroup: 'child' as const };
+    // Without a literal threshold the implausible interval classifies nothing (neither hypo nor hyper).
+    for (const value of ['7', '9', '4', '3.6']) expect(checkPotassium({ ...ped, value, lower: '7.1', upper: '8' }), value).toEqual({ kind: 'needs_interval', k: Number(value), intervalImplausible: true });
+    expect(checkPotassium({ ...ped, value: '3.8', lower: '4.1', upper: '5.3' })).toEqual({ kind: 'needs_interval', k: 3.8, intervalImplausible: true });
+    // Literal RCH thresholds still classify; the flag is kept.
+    expect(checkPotassium({ ...ped, value: '2.4', lower: '3.6', upper: '5' })).toMatchObject({ kind: 'hypo', severity: 'severe', immediate: true, intervalImplausible: true });
+    expect(checkPotassium({ ...ped, value: '1,2', lower: '3,6', upper: '5' })).toMatchObject({ kind: 'hypo', severity: 'critical', intervalImplausible: true });
+    // Boundary: a lower limit of exactly 3.5 mmol/L is plausible.
+    for (const [value, kind] of [['3.4', 'hypo'], ['4', 'normal'], ['5.5', 'hyper']] as const) {
+      const r = checkPotassium({ ...ped, value, lower: '3.5', upper: '5' });
+      expect(r, value).toMatchObject({ kind });
+      expect(r).not.toHaveProperty('intervalImplausible');
+    }
+    // Invalid intervals keep their own flag; adults are outside this decision.
+    expect(checkPotassium({ ...ped, value: '2.4', lower: '5', upper: '4' })).toMatchObject({ kind: 'hypo', intervalInvalid: true });
+    expect(checkPotassium({ ...base, value: '3.6', lower: '3.7', upper: '5.1' })).toEqual(expect.objectContaining({ kind: 'hypo', severity: 'below_interval' }));
+    expect(checkPotassium({ ...base, value: '7', lower: '7.1', upper: '8' })).toMatchObject({ kind: 'hyper', ukkaSevere: true, intervalConflict: true });
+    for (const r of [checkPotassium({ ...base, value: '3.6', lower: '3.7', upper: '5.1' }), checkPotassium({ ...base, value: '7', lower: '7.1', upper: '8' })]) expect(r).not.toHaveProperty('intervalImplausible');
   });
   it('Work retest 07/12: non-finite numbers are rejected for K, weight and interval', () => {
     const huge = '9'.repeat(310);
@@ -139,6 +177,16 @@ describe('issue #209 · K value check (logic)', () => {
     expect(arrest.text.en).toMatch(/never in a patient with a pulse; not extrapolated to children/);
     expect(arrest.sources).toEqual(['rcuk2025', 'owner_20261207']);
     expect(protocol.pediatric.some((s) => /20 mmol IV\/IO/.test(s.text.en!))).toBe(false);
+    // DEC-209-E2: RCUK 2025 paediatric arrest regimen, literal, as documented information; never the adult regimen.
+    const childArrest = protocol.pediatric.find((s) => s.id === 'p_arrest')!;
+    expect(childArrest.phase).toBe('arrest');
+    expect(childArrest.sources).toEqual(['rcuk2025_ped', 'owner_20261207e']);
+    expect(childArrest.text.en).toMatch(/severe hypokalaemia \(<2\.5 mmol\/L\), RCUK documents potassium 1 mmol\/kg \(max 30 mmol\) at 2 mmol\/min for 10 min, then the rest of the dose \(if necessary\) in 5–10 min/);
+    expect(childArrest.text.en).toMatch(/until serum potassium is >2\.5 mmol\/L/);
+    expect(childArrest.text.en).toMatch(/0\.5–1 mmol\/kg\/h, max 20 mmol\/h\): this differs from the RCH rates and is kept as a discrepancy, not applied outside arrest/);
+    expect(childArrest.text.en).toMatch(/pending medical validation: no automatic order, volume, concentration or infusion rate is generated; the adult regimen is not used in children/);
+    expect(protocol.sources.rcuk2025_ped.url).toBe('https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines');
+    expect(protocol.pediatric.map((s) => s.id).slice(0, 3)).toEqual(['p_scope', 'p_immediate', 'p_arrest']);
     // DEC-209-B2: the SPS 20–40 mmol/L figure is a concentration; no dose, volume or mL/h is derived from it.
     expect(en(protocol.adult, 'a_iv_rate')).toMatch(/20–40 or 40 mmol\/L is a concentration: no mmol dose, volume or mL\/h is derived/);
     // DEC-209-B3: no invented admission/transfer criteria for adults.
@@ -344,6 +392,45 @@ describe('issue #209 · K value check in the guide DOM', () => {
     expect(screen.getByTestId('potassium-out-of-scope')).toBeInTheDocument();
     expect(screen.queryByTestId('potassium-protocol')).toBeNull();
     expect(screen.queryByTestId('potassium-order')).toBeNull();
+  });
+
+  it.each(['en', 'es'])('%s paediatric · DEC-209-E1: K 7.0 with 7.1–8 is never hypokalaemia; implausible-interval alert, no algorithm, no order', async (code) => {
+    await act(async () => { await i18n.changeLanguage(code); });
+    view('pediatric-electrolyte-emergencies', code);
+    enter({ value: '7', lower: '7.1', upper: '8', age: 'child', weight: '18' });
+    expect(screen.getByTestId('potassium-result')).toHaveAttribute('data-kind', 'needs_interval');
+    expect(screen.getByTestId('potassium-interval-implausible')).toHaveTextContent(copyTable[code as 'en' | 'es'].intervalImplausible);
+    expect(screen.getByRole('alert')).toBe(screen.getByTestId('potassium-interval-implausible'));
+    expect(screen.queryByTestId('potassium-severity')).toBeNull();
+    expect(screen.queryByTestId('potassium-protocol')).toBeNull();
+    expect(screen.queryByTestId('potassium-order')).toBeNull();
+  });
+
+  it('paediatric · DEC-209-E1: literal K 2.4 with an implausible interval keeps the RCH severity and the alert; the order stays blocked by the interval', async () => {
+    await act(async () => { await i18n.changeLanguage('en'); });
+    view('pediatric-electrolyte-emergencies', 'en');
+    enter({ value: '2.4', lower: '3.6', upper: '5', age: 'child', weight: '18' });
+    expect(screen.getByTestId('potassium-severity')).toHaveAttribute('data-severity', 'severe');
+    expect(screen.getByTestId('potassium-interval-implausible')).toBeInTheDocument();
+    expect(stepIds()).toContain('p_arrest');
+    for (const item of ['renal', 'urine', 'magnesium', 'ecg', 'product']) fireEvent.click(screen.getByTestId(`potassium-gate-${item}`));
+    expect(screen.getByTestId('potassium-order-blocked').getAttribute('data-missing')).toBe('interval');
+    enter({ lower: '3.5' });
+    expect(screen.queryByTestId('potassium-interval-implausible')).toBeNull();
+    expect(screen.queryByTestId('potassium-order-blocked')).toBeNull();
+  });
+
+  it.each(['en', 'es'])('%s paediatric · DEC-209-E3: weight 181 kg shows the unusual-weight warning but does not block the order gate', async (code) => {
+    await act(async () => { await i18n.changeLanguage(code); });
+    view('pediatric-electrolyte-emergencies', code);
+    enter({ value: '1.2', age: 'child', weight: '181' });
+    expect(screen.getByTestId('potassium-weight-unusual')).toHaveTextContent(copyTable[code as 'en' | 'es'].weightUnusual);
+    expect(screen.queryByTestId('potassium-no-weight')).toBeNull();
+    for (const item of ['renal', 'urine', 'magnesium', 'ecg', 'product']) fireEvent.click(screen.getByTestId(`potassium-gate-${item}`));
+    expect(screen.queryByTestId('potassium-order-blocked')).toBeNull();
+    expect(screen.getByTestId('potassium-order-pending')).toHaveTextContent('CLINICALLY_PENDING');
+    enter({ weight: '18' });
+    expect(screen.queryByTestId('potassium-weight-unusual')).toBeNull();
   });
 
   it('Work retest 7494872663: an overflowing paediatric weight keeps the weight reason in the gate, as in the logic', async () => {

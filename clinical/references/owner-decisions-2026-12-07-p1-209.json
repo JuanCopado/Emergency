@@ -5,7 +5,18 @@
   "clinical_status": "CLINICALLY_PENDING",
   "release_status": "NO_GO_CLINICAL_RELEASE",
   "runtime_allowed": false,
-  "do_not_ask_again": ["DEC-209-A-LANG", "DEC-209-B1-RCUK-ARREST", "DEC-209-B2-SPS-CONC", "DEC-209-B3-DISPOSITION", "DEC-209-B4-PED-K30", "DEC-209-C-CI", "DEC-209-D-TOKENS"],
+  "do_not_ask_again": [
+    "DEC-209-A-LANG",
+    "DEC-209-B1-RCUK-ARREST",
+    "DEC-209-B2-SPS-CONC",
+    "DEC-209-B3-DISPOSITION",
+    "DEC-209-B4-PED-K30",
+    "DEC-209-C-CI",
+    "DEC-209-D-TOKENS",
+    "DEC-209-E1-PED-INTERVAL",
+    "DEC-209-E2-PED-ARREST",
+    "DEC-209-E3-PED-WEIGHT"
+  ],
   "decisions": [
     {
       "decision_id": "DEC-209-A-LANG",
@@ -51,6 +62,29 @@
       "response": "SÍ",
       "instruction": "Corregir espacios y formato de palabras pegadas a números en el módulo canónico, conservando exactamente cifras, unidades y significado clínico. Cambio aislado con diff y pruebas.",
       "effect": "Commit 08b50001 (solo espacios; texto sin blancos idéntico) y re-fijado de pins MCP en de895f78."
+    },
+    {
+      "decision_id": "DEC-209-E1-PED-INTERVAL",
+      "response": "SÍ",
+      "decision_source": "Mensaje del propietario 07/12/2026 («1 si 2 si 3 si») a la pregunta 1 del recibo SUPERLOOP ciclo 1 (umbral propuesto por Gemini, GEMINI_VALIDACION_CLINICA_INCREMENTAL_PR222_PR224 §5).",
+      "instruction": "Un intervalo pediátrico con límite inferior >3,5 mmol/L (umbral RCH de hipopotasemia) muestra aviso de intervalo inverosímil y no se usa para clasificar.",
+      "effect": "potassiumCheck.ts: solo pediatría; el intervalo se ignora para clasificar (needs_interval con intervalImplausible si no hay umbral literal; la gravedad RCH literal se mantiene con el aviso y la orden queda bloqueada por el intervalo). Adultos sin cambios. Límite inferior exactamente 3,5 aceptado.",
+      "residual_risk": "Algunos intervalos de laboratorio de lactantes tienen límite inferior >3,5 mmol/L: se avisarán como inverosímiles y K entre 3,5 y ese límite no se clasificará como bajo el intervalo. Pendiente de revisión clínica."
+    },
+    {
+      "decision_id": "DEC-209-E2-PED-ARREST",
+      "response": "SÍ",
+      "decision_source": "Mensaje del propietario 07/12/2026 («1 si 2 si 3 si»), pregunta 2.",
+      "instruction": "Incorporar al protocolo pediátrico la parada hipopotasémica de RCUK 2025 como información documentada, sin órdenes automáticas y pendiente de validación médica.",
+      "source_check": "RCUK Guidelines 2025, Paediatric Life Support (leído 07/12/2026): «In cardiac arrest associated with severe hypokalaemia (< 2.5 mmol L-1), give 1 mmol kg-1 (max 30 mmol) potassium at 2 mmol min-1 for 10 min followed by the rest of the dose (if necessary) in 5-10 min. Repeat, if necessary, until the serum potassium is > 2.5 mmol L-1. Consider magnesium for concomitant hypomagnesaemia.» Special circumstances añade síntomas que amenazan la vida e infusión IV posterior (p. ej. 0.5-1 mmol kg-1 h-1, máximo 20 mmol h-1). ERC 2025 PLS: la recomendación coincide (máx. 30 mmol); su sección de evidencia cita «maximum 20 mmol» (solo extractos; texto completo no verificado).",
+      "effect": "hypokalaemiaProtocol.json p_arrest (14 idiomas; en fuente, resto machine_draft_unreviewed): pauta literal solo como información; la extensión a síntomas e infusión se conserva como discrepancia con RCH sin aplicarse fuera de la parada; sin volumen, concentración ni mL/h; la pauta del adulto no se usa en niños."
+    },
+    {
+      "decision_id": "DEC-209-E3-PED-WEIGHT",
+      "response": "SÍ; aviso sin bloqueo (respuesta del propietario a la pregunta de cifras, 07/12/2026)",
+      "decision_source": "Mensaje del propietario 07/12/2026 («1 si 2 si 3 si»), pregunta 3.",
+      "instruction": "Peso pediátrico fuera de 1–150 kg: mostrar aviso para confirmar el peso, aceptarlo y no bloquear la puerta de la orden.",
+      "effect": "potassiumCheck.ts PEDIATRIC_WEIGHT_PLAUSIBLE_KG {min 1, max 150}: weightUnusual en el resultado y aviso en el panel (14 idiomas, borrador). Límites de plausibilidad de entrada elegidos por el propietario, no umbrales clínicos de las fuentes; ningún cálculo de dosis usa el peso. Los pesos no válidos (no finitos, 0, texto) siguen faltando."
     }
   ]
 }
