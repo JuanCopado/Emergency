@@ -4,7 +4,7 @@
  * anything, and without opening the HC→PLAN 0.2.0-draft contract. Fictitious data only.
  */
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import i18n from '../i18n';
 import ClinicalNote from '../pages/ClinicalNote';
 import { ClinicalNoteDraftProvider } from '../clinical-note/draft';
@@ -362,3 +362,54 @@ describe('Work 07/12 · the report taken from the history follows its reviewed v
     expect(report().value).toBe('Informe manual sin relación con la historia.');
   });
 });
+
+describe('Antigravity 07/12 (E2E of b573d85e, P1): unreconciled critical data block review, report and export', () => {
+  const open = async () => { await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote /> }], 'es'); };
+  const exportIds = ['export-professional-docx', 'export-professional-pdf', 'export-professional-report-docx', 'export-professional-report-pdf'];
+  const standard = () => ['Word (.docx)', 'PDF', 'JSON'].flatMap(name => screen.queryAllByRole('button', { name }));
+  const checkExportBoxes = () => {
+    for (const label of ['Identificadores directos eliminados; texto libre, metadatos y privacidad revisados.', 'El médico ha revisado y valida el contenido clínico actual.']) {
+      const box = screen.getByLabelText(label) as HTMLInputElement;
+      if (!box.checked) fireEvent.click(box);
+    }
+  };
+  it('cannot review, take the report or export with two critical fields open; explicit reconciliation restores the flow', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    await open();
+    addBatch('Mujer de 58 años, disnea súbita y dolor torácico desde hace 2 horas. Alergia a metamizol. Peso 64 kg. ClCr 38 mL/min.');
+    addBatch('Peso 70 kg. ClCr 55 mL/min.');
+    expect(screen.getByTestId('hc-recon')).toHaveAttribute('data-open', '2');
+    const reviewed = screen.getByTestId('hc-reviewed') as HTMLInputElement;
+    expect(reviewed).toBeDisabled();
+    expect(screen.getByTestId('hc-review-recon-blocked')).toHaveTextContent('2');
+    fireEvent.click(reviewed);
+    expect(reviewed).not.toBeChecked();
+    for (const id of ['hc-use-report', 'hc-export-txt', 'hc-export-json']) expect(screen.getByTestId(id)).toBeDisabled();
+    fireEvent.click(screen.getByTestId('note-tab-discharge'));
+    fireEvent.change(screen.getByLabelText('Informe de alta'), { target: { value: 'Informe escrito a mano.' } });
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    checkExportBoxes();
+    expect(screen.getByTestId('hc-projection-export-recon')).toBeInTheDocument();
+    for (const id of exportIds) expect(screen.getByTestId(id)).toBeDisabled();
+    expect(standard().length).toBeGreaterThanOrEqual(3);
+    for (const button of standard()) { expect(button).toBeDisabled(); fireEvent.click(button); }
+    for (const id of exportIds) fireEvent.click(screen.getByTestId(id));
+    expect(fetchSpy.mock.calls.filter(([url]) => /\/api\/clinical-note\/(export|preflight)/.test(String(url)))).toEqual([]);
+
+    // One field confirmed is not enough.
+    fireEvent.click(screen.getByTestId('note-tab-text'));
+    fireEvent.click(screen.getAllByTestId('hc-recon-confirm-weight').find(button => button.textContent?.includes('70'))!);
+    expect(screen.getByTestId('hc-reviewed')).toBeDisabled();
+    fireEvent.click(screen.getAllByTestId('hc-recon-confirm-crcl').find(button => button.textContent?.includes('55'))!);
+    expect(screen.getByTestId('hc-recon')).toHaveAttribute('data-open', '0');
+    expect(screen.getByTestId('hc-reviewed')).toBeEnabled();
+    fireEvent.click(screen.getByTestId('hc-reviewed'));
+    expect(screen.getByTestId('hc-use-report')).toBeEnabled();
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    checkExportBoxes();
+    expect(screen.queryByTestId('hc-projection-export-recon')).toBeNull();
+    for (const id of exportIds) expect(screen.getByTestId(id)).toBeEnabled();
+    fetchSpy.mockRestore();
+  });
+});
+

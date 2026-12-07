@@ -120,7 +120,9 @@ export function useEpisodeHistory(): { history: ClinicalHistory; language: HcLan
   const { state, receipts, review, language } = slot;
   const history = useMemo(() => buildClinicalHistory(state, receipts), [state, receipts]);
   if (!state.docs.length) return null;
-  const current = !review?.stale && review?.version === history.version && review.hash === reviewHash(history);
+  // An unreconciled critical value keeps the history unreviewed for every consumer (Antigravity 07/12, P1).
+  const reconOpen = Object.values(history.reconciliation).some(field => field.needsReview);
+  const current = !reconOpen && !review?.stale && review?.version === history.version && review.hash === reviewHash(history);
   const uiLanguage = languageOf(i18n.resolvedLanguage);
   return { history, language: language ?? uiLanguage, uiLanguage, review: !review ? 'pending' : current ? 'reviewed' : 'invalidated', episode: episodeRef(encounter) };
 }

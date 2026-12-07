@@ -26,6 +26,13 @@ describe('ClinicalHistoryWorkspace (HC-LIBRE)', () => {
     expect(chief.getByTestId('hc-source').textContent).toContain('aportación 2');
     // Export is gated by the review of the current version.
     expect((screen.getByTestId('hc-use-report') as HTMLButtonElement).disabled).toBe(true);
+    // Serial BP (92/54 at triage, 108/62 at 2 h) is an open critical item: review stays blocked until the clinician confirms one.
+    expect((screen.getByTestId('hc-reviewed') as HTMLInputElement).disabled).toBe(true);
+    fireEvent.click(screen.getByTestId('hc-reviewed'));
+    fireEvent.click(screen.getByTestId('hc-use-report'));
+    expect(onUseAsReport).not.toHaveBeenCalled();
+    fireEvent.click(screen.getAllByTestId('hc-recon-confirm-bp').find(button => button.textContent?.includes('108/62'))!);
+    expect(screen.queryByTestId('hc-review-recon-blocked')).toBeNull();
     fireEvent.click(screen.getByTestId('hc-reviewed'));
     fireEvent.click(screen.getByTestId('hc-use-report'));
     expect(onUseAsReport).toHaveBeenCalledTimes(1);

@@ -17,7 +17,7 @@ type Props = {
 type Copy = {
   title: string; intro: string; placeholder: string; add: string; batches: string; original: string; withdraw: string; restore: string; withdrawn: string;
   outputLanguage: string; structured: string; source: string; correct: string; save: string; cancel: string; finalDoc: string; regenerate: string;
-  staleFinal: (sections: string) => string; reviewed: string; reviewInvalid: (sections: string) => string; exportTxt: string; exportJson: string;
+  staleFinal: (sections: string) => string; reviewed: string; reviewReconBlocked: (n: number) => string; reviewInvalid: (sections: string) => string; exportTxt: string; exportJson: string;
   useAsReport: string; added: string; updated: string; updatedKept: string; exists: string; identifier: string; local: string; empty: string; inferred: string; chars: string;
   recon: string; reconIntro: string; reconResolved: string; reconResolvedIntro: string; reconJump: (n: number) => string;
   allergyActive: string; allergyDenied: string; confirm: (value: string) => string; use: (value: string) => string; superseded: string; confirmed: string; pending: string; conflicted: string;
@@ -30,7 +30,7 @@ const COPY: Record<HcLanguage, Copy> = {
     batches: 'Aportaciones (originales inmutables)', original: 'Ver original', withdraw: 'Retirar', restore: 'Recuperar', withdrawn: 'Retiradas (recuperables)',
     outputLanguage: 'Idioma del documento', structured: 'Historia estructurada', source: 'Fuente', correct: 'Corregir', save: 'Guardar', cancel: 'Cancelar',
     finalDoc: 'Documento final (editable)', regenerate: 'Regenerar desde la estructura', staleFinal: s => `La estructura cambió (${s}). Su texto final no se ha sobrescrito: regenere o revise.`,
-    reviewed: 'He revisado esta versión de la historia', reviewInvalid: s => `Revisión invalidada: cambiaron ${s}.`, exportTxt: 'Descargar TXT', exportJson: 'Descargar JSON (contrato)',
+    reviewed: 'He revisado esta versión de la historia', reviewReconBlocked: n => `No se puede marcar como revisada, usar como informe ni exportar: ${n} dato(s) crítico(s) sin conciliar. Confirme el valor vigente de cada uno.`, reviewInvalid: s => `Revisión invalidada: cambiaron ${s}.`, exportTxt: 'Descargar TXT', exportJson: 'Descargar JSON (contrato)',
     useAsReport: 'Usar como informe (exportación DOCX/PDF existente)', added: 'Añadido al informe profesional.', updated: 'Informe actualizado con la historia revisada vigente.', updatedKept: 'Historia del informe actualizada; su texto añadido se conserva íntegro al final y debe revisarlo frente a la historia vigente antes de exportar (pestaña Exportar).', exists: 'El informe profesional ya tiene texto; no se ha sobrescrito.',
     identifier: 'El texto contiene una etiqueta de identificador directo: esas líneas no se incorporan a la historia.', local: 'Procesamiento local en este dispositivo · sin modelos externos · sin almacenamiento.',
     empty: 'Aún no hay información.', inferred: 'inferida', chars: 'caracteres',
@@ -46,7 +46,7 @@ const COPY: Record<HcLanguage, Copy> = {
     batches: 'Entradas (originais imutáveis)', original: 'Ver original', withdraw: 'Retirar', restore: 'Recuperar', withdrawn: 'Retiradas (recuperáveis)',
     outputLanguage: 'Idioma do documento', structured: 'História estruturada', source: 'Fonte', correct: 'Corrigir', save: 'Guardar', cancel: 'Cancelar',
     finalDoc: 'Documento final (editável)', regenerate: 'Regenerar a partir da estrutura', staleFinal: s => `A estrutura mudou (${s}). O texto final não foi substituído: regenere ou reveja.`,
-    reviewed: 'Revi esta versão da história', reviewInvalid: s => `Revisão invalidada: mudaram ${s}.`, exportTxt: 'Descarregar TXT', exportJson: 'Descarregar JSON (contrato)',
+    reviewed: 'Revi esta versão da história', reviewReconBlocked: n => `Não é possível marcar como revista, usar como relatório nem exportar: ${n} dado(s) crítico(s) por conciliar. Confirme o valor vigente de cada um.`, reviewInvalid: s => `Revisão invalidada: mudaram ${s}.`, exportTxt: 'Descarregar TXT', exportJson: 'Descarregar JSON (contrato)',
     useAsReport: 'Usar como relatório (exportação DOCX/PDF existente)', added: 'Adicionado ao relatório profissional.', updated: 'Relatório atualizado com a história revista vigente.', updatedKept: 'História do relatório atualizada; o texto acrescentado é conservado íntegro no fim e deve revê-lo face à história vigente antes de exportar (separador Exportar).', exists: 'O relatório profissional já tem texto; não foi substituído.',
     identifier: 'O texto contém uma etiqueta de identificador direto: essas linhas não entram na história.', local: 'Processamento local neste dispositivo · sem modelos externos · sem armazenamento.',
     empty: 'Ainda não há informação.', inferred: 'inferida', chars: 'caracteres',
@@ -62,7 +62,7 @@ const COPY: Record<HcLanguage, Copy> = {
     batches: 'Batches (immutable originals)', original: 'Show original', withdraw: 'Withdraw', restore: 'Restore', withdrawn: 'Withdrawn (recoverable)',
     outputLanguage: 'Document language', structured: 'Structured history', source: 'Source', correct: 'Correct', save: 'Save', cancel: 'Cancel',
     finalDoc: 'Final document (editable)', regenerate: 'Regenerate from structure', staleFinal: s => `The structure changed (${s}). Your final text was not overwritten: regenerate or review.`,
-    reviewed: 'I have reviewed this version of the history', reviewInvalid: s => `Review invalidated: ${s} changed.`, exportTxt: 'Download TXT', exportJson: 'Download JSON (contract)',
+    reviewed: 'I have reviewed this version of the history', reviewReconBlocked: n => `Cannot mark as reviewed, use as report or export: ${n} critical item(s) not reconciled. Confirm the current value of each.`, reviewInvalid: s => `Review invalidated: ${s} changed.`, exportTxt: 'Download TXT', exportJson: 'Download JSON (contract)',
     useAsReport: 'Use as report (existing DOCX/PDF export)', added: 'Added to the professional report.', updated: 'Report updated with the current reviewed history.', updatedKept: 'Report history updated; your appended text is kept verbatim at the end and must be reviewed against the current history before export (Export tab).', exists: 'The professional report already has text; it was not overwritten.',
     identifier: 'The text contains a direct identifier label: those lines are not included in the history.', local: 'Local processing on this device · no external models · no storage.',
     empty: 'No information yet.', inferred: 'inferred', chars: 'characters',
@@ -107,6 +107,7 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
   const copy = COPY[languageOf(i18n.resolvedLanguage)];
   const labels = hcLabels(language);
   const inputId = useId();
+  const reviewBlockedId = useId();
   const [openSource, setOpenSource] = useState<string | null>(null);
   const [editing, setEditing] = useState<{ key: string; text: string } | null>(null);
   const [message, setMessage] = useState('');
@@ -114,9 +115,10 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
   const history = useMemo(() => buildClinicalHistory(state, receipts), [state, receipts]);
   const generated = useMemo(() => renderHistory(history, { language }), [history, language]);
   const currentHash = useMemo(() => reviewHash(history), [history]);
-  const reviewedCurrent = !review?.stale && review?.version === history.version && review.hash === currentHash;
   const reconFields = Object.values(history.reconciliation).filter((entry: ReconFieldState) => entry.needsReview || entry.status === 'reconciled');
   const reconOpen = reconFields.filter(entry => entry.needsReview).length;
+  // An unreconciled critical value blocks review, the report and every export of this history (Antigravity 07/12, P1).
+  const reviewedCurrent = reconOpen === 0 && !review?.stale && review?.version === history.version && review.hash === currentHash;
   const staleFinal = finalSeed && finalSeed.version !== history.version ? changedSections(finalSeed.hashes, history.sectionHashes) : [];
   const invalidated = review && !reviewedCurrent ? changedSections(review.hashes, history.sectionHashes) : [];
   const unitOf = (entry: ReconFieldState) => entry.observations.find(observation => observation.unit)?.unit;
@@ -274,15 +276,17 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
           <textarea data-testid="hc-final" aria-label={copy.finalDoc} className="input mt-2 min-h-[28rem] w-full font-mono text-xs" value={docText}
             onChange={event => { if (!finalSeed) setFinalSeed({ version: history.version, hashes: history.sectionHashes }); setFinalText(event.target.value); }} />
           <label className="mt-2 flex items-center gap-2 text-sm">
-            <input type="checkbox" data-testid="hc-reviewed" disabled={!state.docs.length} checked={reviewedCurrent}
-              onChange={event => setReview(event.target.checked ? { version: history.version, hash: currentHash, hashes: history.sectionHashes } : null)} />
+            <input type="checkbox" data-testid="hc-reviewed" disabled={!state.docs.length || reconOpen > 0} checked={reviewedCurrent}
+              aria-describedby={reconOpen > 0 ? reviewBlockedId : undefined}
+              onChange={event => { if (reconOpen > 0) return; setReview(event.target.checked ? { version: history.version, hash: currentHash, hashes: history.sectionHashes } : null); }} />
             {copy.reviewed}
           </label>
+          {reconOpen > 0 && <p id={reviewBlockedId} className="text-sm font-semibold text-danger" role="alert" data-testid="hc-review-recon-blocked">{copy.reviewReconBlocked(reconOpen)} <a href="#hc-recon" className="underline">{copy.reconJump(reconOpen)}</a></p>}
           {invalidated.length > 0 && <p className="text-sm text-warning" role="status" data-testid="hc-review-invalid">{copy.reviewInvalid(names(invalidated))}</p>}
           <div className="mt-2 flex flex-wrap gap-2">
-            <button className="btn-ghost" data-testid="hc-export-txt" disabled={!reviewedCurrent} onClick={() => download(`historia-clinica-${history.version}.txt`, docText, 'text/plain;charset=utf-8')}>{copy.exportTxt}</button>
-            <button className="btn-ghost" data-testid="hc-export-json" disabled={!reviewedCurrent} onClick={() => download(`historia-clinica-${history.version}.json`, JSON.stringify(toPlanInput(history, reviewedCurrent && review ? { episode, version: review.version, hash: review.hash } : null, episode), null, 2), 'application/json')}>{copy.exportJson}</button>
-            {onUseAsReport && <button className="btn-primary" data-testid="hc-use-report" disabled={!reviewedCurrent} onClick={() => setMessage(copy[onUseAsReport(docText, { version: history.version, hash: currentHash })])}>{copy.useAsReport}</button>}
+            <button className="btn-ghost" data-testid="hc-export-txt" disabled={!reviewedCurrent} onClick={() => reviewedCurrent && download(`historia-clinica-${history.version}.txt`, docText, 'text/plain;charset=utf-8')}>{copy.exportTxt}</button>
+            <button className="btn-ghost" data-testid="hc-export-json" disabled={!reviewedCurrent} onClick={() => reviewedCurrent && download(`historia-clinica-${history.version}.json`, JSON.stringify(toPlanInput(history, reviewedCurrent && review ? { episode, version: review.version, hash: review.hash } : null, episode), null, 2), 'application/json')}>{copy.exportJson}</button>
+            {onUseAsReport && <button className="btn-primary" data-testid="hc-use-report" disabled={!reviewedCurrent} onClick={() => reviewedCurrent && setMessage(copy[onUseAsReport(docText, { version: history.version, hash: currentHash })])}>{copy.useAsReport}</button>}
           </div>
           {message && <p className="mt-1 text-sm" role="status">{message}</p>}
         </div>
