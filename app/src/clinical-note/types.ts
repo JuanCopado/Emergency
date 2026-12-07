@@ -235,6 +235,7 @@ export type ClinicalNotePayload = {
 export type HistoryReviewState = {
   schema: 'hc-review/1'; reconciliation_open: number; linked: boolean; reviewed: boolean;
   reviewed_text: string | null; addendum_pending: boolean; addendum_conflicts: number;
+  version: string | null; hash: string | null; attestation: string | null;
 };
 
 export type PreparedUpload = {

@@ -3,7 +3,7 @@
  * read-only, traceable views of the same history in every tab and in plans, without copying, rewriting or confirming
  * anything, and without opening the HC→PLAN 0.2.0-draft contract. Fictitious data only.
  */
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import i18n from '../i18n';
 import ClinicalNote from '../pages/ClinicalNote';
@@ -186,6 +186,47 @@ describe('Work 07/12 · the report taken from the history follows its reviewed v
     for (const name of ['Word (.docx)', 'PDF', 'JSON']) for (const button of screen.getAllByRole('button', { name })) expect(button).toBeDisabled();
   };
   const open = async () => { await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote /> }], 'es'); };
+
+  it('Work retest C1 (HC-EXPORT-SERVER): the server attests the exact reviewed report; export waits for it and an edit asks again', async () => {
+    const attests: Record<string, string>[] = [];
+    let release: (() => void) | null = null;
+    const json = (value: unknown) => new Response(JSON.stringify(value), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
+      if (!String(input).endsWith('/api/clinical-note/history-review/attest')) return json({ modules: [] });
+      attests.push(JSON.parse(String(init?.body)));
+      if (attests.length > 1) await new Promise<void>(resolve => { release = resolve; });
+      return json({ attestation: String(attests.length).repeat(64) });
+    });
+    const exportIds = ['export-professional-docx', 'export-professional-pdf', 'export-professional-report-docx', 'export-professional-report-pdf'];
+    const checkExportBoxes = () => {
+      for (const label of ['Identificadores directos eliminados; texto libre, metadatos y privacidad revisados.', 'El médico ha revisado y valida el contenido clínico actual.']) {
+        const box = screen.getByLabelText(label) as HTMLInputElement;
+        if (!box.checked) fireEvent.click(box);
+      }
+    };
+    await open();
+    addBatch(CASE_06);
+    reviewAndUse();
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    checkExportBoxes();
+    await waitFor(() => expect(attests).toHaveLength(1));
+    await waitFor(() => { for (const id of exportIds) expect(screen.getByTestId(id)).toBeEnabled(); });
+    fireEvent.click(screen.getByTestId('note-tab-discharge'));
+    expect(attests[0]).toMatchObject({ reviewed_text: report().value, report: report().value });
+    expect(attests[0]?.version).toEqual(expect.any(String));
+    expect(attests[0]?.hash).toEqual(expect.any(String));
+    // Text appended after the review is attested again before export; until then export stays blocked.
+    fireEvent.change(report(), { target: { value: `${report().value}\nComentario: estable.` } });
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    checkExportBoxes();
+    await waitFor(() => expect(attests).toHaveLength(2));
+    expect(attests[1]?.reviewed_text).toBe(attests[0]?.reviewed_text);
+    expect(attests[1]?.report?.endsWith('\nComentario: estable.')).toBe(true);
+    for (const id of exportIds) expect(screen.getByTestId(id)).toBeDisabled();
+    release!();
+    await waitFor(() => { for (const id of exportIds) expect(screen.getByTestId(id)).toBeEnabled(); });
+    fetchSpy.mockRestore();
+  });
 
   it('a later source makes the inserted report stale: export is blocked until the reviewed history replaces it', async () => {
     await open();
