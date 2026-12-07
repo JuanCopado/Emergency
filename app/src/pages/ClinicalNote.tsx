@@ -347,7 +347,7 @@ function ClinicalNoteEditor(){
  const hcAddendumPending=hcReportCurrent&&hcReport?.addendum&&!(hcReportTail!==null&&!hcReportTail.trim())&&!hcAddendumReviewed?{...hcReport.addendum,text:hcAddendumLines.join('\n')}:null;
  // A line the clinician added that states a reconciled-away critical value without labelling it blocks export by itself:
  // the clinician corrects it or labels it as not current. Nothing is corrected automatically.
- const hcAddendumConflicts=hcReportCurrent&&episodeHistory?addendumConflicts(hcAddendumLines,episodeHistory.history.reconciliation):[];
+ const hcAddendumConflicts=hcReportCurrent&&episodeHistory?addendumConflicts(hcAddendumLines,episodeHistory.history.reconciliation,discharge.report):[];
  const [draftKind,setDraftKind]=useNoteDraftField('draftKind'); const [draftName,setDraftName]=useNoteDraftField('draftName');
  const [draftOfficial,setDraftOfficial]=useNoteDraftField('draftOfficial'); const [draftAi,setDraftAi]=useNoteDraftField('draftAi');
  const [uploadName,setUploadName]=useNoteDraftField('uploadName'); const [apiBusy,setApiBusy]=useState(false);

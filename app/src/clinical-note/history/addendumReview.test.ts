@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RECON_FIELDS, type ReconFieldState, type Reconciliation } from '../factReconciliation';
+import { RECON_FIELDS, reconcile, type ReconFieldState, type Reconciliation } from '../factReconciliation';
 import { addedLines, addendumConflicts, addendumLabel } from './addendumReview';
 
 // Work 07/12 (70721ee4): only reconciled-away critical values stated without a label are flagged; nothing is rewritten.
@@ -120,6 +120,49 @@ describe('addendum review against the reconciled history', () => {
     expect(label('ClCr (previo desconocido, vigente 28 mL/min).')).toBe(`ClCr (previo desconocido, vigente 28 mL/min) ${addendumLabel('es', 'crcl', '28 mL/min', '45 mL/min')}.`);
     // Two occurrences in one parenthesis need two labels.
     expect(fields(`ClCr (vigente 28 mL/min; al alta 28 mL/min) ${addendumLabel('es', 'crcl', '28 mL/min', '45 mL/min')}.`)).toEqual(['crcl']);
+  });
+  // Gemini 07/12 (audit of b573d85e, W01C4-GEM-01/02): a parenthesis, bracket or phrase that mixes a historical word with an
+  // assertion of current value, or negates the history («sin dato previo», «no histórico», «previo desconocido»), is no label.
+  it('does not take a mixed historical/current segment or phrase as a label (es, pt, en)', () => {
+    for (const line of [
+      'ClCr 28 mL/min (previo desconocido, vigente actual).',
+      'ClCr 28 mL/min (sin dato previo, valor vigente).',
+      'Clearance 28 mL/min (previous unknown, current confirmed).',
+      'ClCr 28 mL/min (anterior desconhecido, atual confirmado).',
+      'ClCr (sin dato previo, valor vigente) 28 mL/min.',
+      'ClCr 28 mL/min [sin dato previo; valor vigente confirmado].',
+      'ClCr 28 mL/min (no histórico, vigente).',
+      'ClCr 28 mL/min previo desconocido, vigente.',
+      'ClCr 28 mL/min previo, vigente.',
+      'ClCr previo desconocido 28 mL/min.',
+      'ClCr 28 mL/min (no vigente, actual).',
+    ]) expect(fields(line), line).toContain('crcl');
+    // Plain labels keep resolving the value they follow or precede.
+    for (const line of ['ClCr 28 mL/min (no vigente).', 'ClCr 28 mL/min (dato no vigente).', 'ClCr 28 mL/min (valor anterior).', 'ClCr 28 mL/min (histórico).',
+      'ClCr 28 mL/min (não vigente).', 'Clearance 28 mL/min (not current).', 'ClCr 28 mL/min no vigente.', 'ClCr previo 28 mL/min.', 'Previous clearance 28 mL/min.',
+      'ClCr 28 mL/min no vigente; vigente 45 mL/min.']) expect(fields(line), line).toEqual([]);
+  });
+  // Gemini 07/12 (W01C4-GEM-03): with «ClCr 28 vs 45 mL/min» in the history, the stale value keeps the shared unit in the
+  // conflict and in the exact label, and that label resolves the occurrence.
+  it('keeps the shared unit of «28 vs 45 mL/min» in the conflict and the label', () => {
+    const shared = reconcile([{ id: 'h', docId: 'h', order: 1, text: 'ClCr 28 vs 45 mL/min.' }]);
+    Object.assign(shared.crcl, { status: 'reconciled', value: '45' });
+    const [conflict] = addendumConflicts(['ClCr vigente: 28 mL/min.'], shared);
+    expect(conflict).toMatchObject({ field: 'crcl', stale: '28 mL/min', current: '45 mL/min' });
+    const tag = addendumLabel('es', 'crcl', conflict!.stale, conflict!.current);
+    expect(tag).toBe('[ClCr: dato no vigente 28 mL/min; valor vigente confirmado: 45 mL/min]');
+    expect(addendumConflicts([`ClCr vigente: 28 mL/min ${tag}.`], shared)).toEqual([]);
+  });
+  // Gemini 07/12 (R-ADD-01): a field name on one line and its stale value on the next line is one statement.
+  it('blocks a stale value written on the line after its field name, unless that line is a label', () => {
+    expect(addendumConflicts(['ClCr al alta:', '28 mL/min.'], crcl)).toEqual([{ field: 'crcl', line: '28 mL/min.', stale: '28 mL/min', current: '45 mL/min', at: 9 }]);
+    // The name line can come from the history text (not an added line): the full report gives the previous line.
+    expect(addendumConflicts(['28 mL/min.'], crcl, 'Situación al alta.\nClCr al alta:\n28 mL/min.')).toHaveLength(1);
+    expect(addendumConflicts(['Peso al alta:', '- 78 kg'], both).map(item => item.field)).toEqual(['weight']);
+    expect(addendumConflicts(['Aclaramiento de creatinina', '28'], crcl)).toHaveLength(1);
+    for (const lines of [['ClCr previo:', '28 mL/min.'], ['ClCr al alta:', '45 mL/min.'], ['ClCr al alta:', '28 mL/min (no vigente).'],
+      ['ClCr al alta:', `28 mL/min ${addendumLabel('es', 'crcl', '28 mL/min', '45 mL/min')}.`], ['Paciente pluripatológico:', '28 mL/min.'],
+      ['ClCr al alta:', '28 años.'], ['ClCr 45 mL/min al alta.', '28 mL/min.']]) expect(addendumConflicts(lines, crcl), lines.join(' / ')).toEqual([]);
   });
   it('lists only the lines the clinician added to the history text', () => {
     expect(addedLines('A\nB (28 no vigente)\nNota\n', 'A\nB (28 no vigente)')).toEqual(['Nota']);

@@ -30,6 +30,18 @@ const LABEL_AT_START = new RegExp(String.raw`^[\-–:]?\s*${LABEL_WORD}`);
 /** Words that assert a value IS current; next to a label word they make the scope ambiguous (Work 07/12, 41ffa703). */
 const CURRENT = /\b(?:vigente|actual|atual|current|presente|confirmad\w*)\b/;
 const LABEL_AT_END = new RegExp(String.raw`${LABEL_WORD}[\s:\-–]*$`);
+/**
+ * Gemini 07/12 (audit of b573d85e, W01C4-GEM-01/02): besides its label words a label may hold only these filler words
+ * («(dato no vigente)», «(valor anterior)»). Any other word — a current-value assertion («vigente», «actual», «confirmado»),
+ * a negated or unknown history («sin dato previo», «no histórico», «previo desconocido») — makes the scope ambiguous: no label.
+ */
+const LABEL_FILLER = /\b(?:dato|dado|valor|value|data|el|la|lo|los|las|o|os|a|as|um|uma|un|una|the|an|de|do|da|del|dos|das|of|y|e|and|ya|ja|already)\b/g;
+function onlyLabel(text: string): boolean {
+  if (!LABEL.test(text) || /\d/.test(text)) return false;
+  return !/\p{L}/u.test(text.replace(LABEL_GLOBAL, ' ').replace(LABEL_FILLER, ' '));
+}
+/** Words left between a field keyword and its value once label words and filler are removed (none for «ClCr previo 28»). */
+const strayWords = (text: string) => /\p{L}/u.test(text.replace(LABEL_GLOBAL, ' ').replace(LABEL_FILLER, ' '));
 const UNIT = /^\s*(?:ml\/min(?:\/1[.,]73\s*m2)?|mg\/dl|mmol\/l|[µu]mol\/l|kg|mmhg|anos|years)(?![\p{L}])/iu;
 
 /**
@@ -100,7 +112,7 @@ function parse(line: string, folded: string): { segments: Segment[]; clauses: Cl
 
 function segment(folded: string, start: number, end: number): Segment {
   const body = folded.slice(start, end);
-  return { start, end, label: LABEL.test(body) && !/\d/.test(body), exact: [] };
+  return { start, end, label: onlyLabel(body), exact: [] };
 }
 
 /** Lines of `report` that are not part of the history text it was taken from. */
@@ -120,26 +132,15 @@ export function addedLines(report: string, historyText: string): string[] {
  *    and the line stays blocked). Work 07/12 (41ffa703): a word asserting a current value or a comma/bracket in between
  *    also makes it ambiguous.
  */
-export function addendumConflicts(lines: readonly string[], reconciliation: Reconciliation): AddendumConflict[] {
+export function addendumConflicts(lines: readonly string[], reconciliation: Reconciliation, report?: string): AddendumConflict[] {
   const conflicts: AddendumConflict[] = [];
   const fields = Object.entries(FIELD_WORDS) as [ReconField, RegExp][];
+  const reportLines = (report ?? lines.join('\n')).split('\n').map(line => line.trim()).filter(Boolean);
   for (const line of lines) {
+    conflicts.push(...continuationConflicts(line, reportLines[reportLines.indexOf(line) - 1], reconciliation));
     const folded = fold(line);
     const { segments, clauses } = parse(line, folded);
-    for (const item of segments) {
-      const body = squash(line.slice(item.start, item.end));
-      for (const [field] of fields) {
-        const entry = reconciliation[field];
-        if (!entry || entry.status !== 'reconciled' || !entry.value) continue;
-        const current = entry.written[entry.value] ?? entry.value;
-        for (const value of replacedValues(entry)) {
-          const stale = entry.written[value] ?? value;
-          if ((['es', 'pt', 'en'] as const).some(language => squash(addendumLabel(language, field, stale, current)) === body)) item.exact.push({ field, stale: value });
-        }
-      }
-    }
-    // Only labels are hidden from the scan: a bracket or parenthesis with any other number stays ordinary text.
-    const masked = segments.reduce((text, segment) => segment.label || segment.exact.length ? text.slice(0, segment.start) + ' '.repeat(segment.end - segment.start) + text.slice(segment.end) : text, folded);
+    const masked = markExact(line, folded, segments, reconciliation);
     for (const [field, words] of fields) {
       const entry = reconciliation[field];
       if (!entry || entry.status !== 'reconciled' || !entry.value) continue;
@@ -170,6 +171,67 @@ export function addendumConflicts(lines: readonly string[], reconciliation: Reco
   return conflicts;
 }
 
+/** Marks the exact generated labels among `segments` and returns the folded line with every label hidden from the scan. */
+function markExact(line: string, folded: string, segments: Segment[], reconciliation: Reconciliation): string {
+  for (const item of segments) {
+    const body = squash(line.slice(item.start, item.end));
+    for (const field of Object.keys(FIELD_WORDS) as ReconField[]) {
+      const entry = reconciliation[field];
+      if (!entry || entry.status !== 'reconciled' || !entry.value) continue;
+      const current = entry.written[entry.value] ?? entry.value;
+      for (const value of replacedValues(entry)) {
+        const stale = entry.written[value] ?? value;
+        if ((['es', 'pt', 'en'] as const).some(language => squash(addendumLabel(language, field, stale, current)) === body)) item.exact.push({ field, stale: value });
+      }
+    }
+  }
+  // Only labels are hidden from the scan: a bracket or parenthesis with any other number stays ordinary text.
+  return segments.reduce((text, segment) => segment.label || segment.exact.length ? text.slice(0, segment.start) + ' '.repeat(segment.end - segment.start) + text.slice(segment.end) : text, folded);
+}
+
+/** Units a value of each field may carry when it is written on the line after its field name. */
+const FIELD_UNIT: Partial<Record<ReconField, RegExp>> = {
+  weight: /^kg$/, crcl: /^ml\/min/, creatinine: /^(?:mg\/dl|[µu]mol\/l)$/, glucose: /^(?:mg\/dl|mmol\/l)$/, bp: /^mmhg$/, age: /^(?:anos|years)$/,
+};
+/**
+ * Gemini 07/12 (R-ADD-01): «ClCr al alta:» on one line and «28 mL/min.» on the next added line is one statement. A line that
+ * starts with a reconciled-away value — with no unit or this field's unit — right after a line whose last proposition names
+ * the field without any number blocks like «ClCr al alta: 28 mL/min.», unless the name line is a label on its own («ClCr
+ * previo:») or the value carries a label right after it. Nothing is joined or rewritten; the label goes after the value.
+ */
+function continuationConflicts(line: string, previous: string | undefined, reconciliation: Reconciliation): AddendumConflict[] {
+  if (!previous) return [];
+  const folded = fold(line);
+  const lead = folded.match(/^[\s\-–•*]*/)?.[0].length ?? 0;
+  const number = folded.slice(lead).match(/^\d{1,4}(?:[.,]\d+)?/)?.[0];
+  if (!number) return [];
+  const prevFolded = fold(previous);
+  const prevTail = prevFolded.slice(Math.max(...[...prevFolded.matchAll(/[;,]|[.!?](?=\s)/g)].map(cut => (cut.index ?? -1) + 1), 0));
+  if (/\d/.test(prevTail)) return [];
+  const { segments, clauses } = parse(line, folded);
+  const clause = clauses[0];
+  if (!clause) return [];
+  const masked = markExact(line, folded, segments, reconciliation);
+  const out: AddendumConflict[] = [];
+  for (const [field, words] of Object.entries(FIELD_WORDS) as [ReconField, RegExp][]) {
+    const entry = reconciliation[field];
+    if (!entry || entry.status !== 'reconciled' || !entry.value) continue;
+    const keyword = [...prevTail.matchAll(words)].pop();
+    if (!keyword || new RegExp(words.source).test(folded.slice(clause.start, clause.end))) continue;
+    const name = prevTail.slice(0, keyword.index) + ' ' + prevTail.slice((keyword.index ?? 0) + keyword[0].length);
+    if (onlyLabel(name) && !CURRENT.test(name.replace(LABEL_GLOBAL, ' '))) continue;
+    const value = replacedValues(entry).find(stale => occurrences(folded.slice(lead, lead + number.length + 4), stale).some(([start]) => start === 0));
+    if (!value) continue;
+    const end = lead + number.length;
+    const unit = folded.slice(end, clause.end).match(UNIT)?.[0] ?? '';
+    if (unit && !FIELD_UNIT[field]?.test(fold(unit.trim()).replace(/\s/g, ''))) continue;
+    const at = end + unit.length;
+    if (resolved(field, value, { folded, masked, segments, clause, keywords: [], start: lead, at, rank: 0 })) continue;
+    out.push({ field, line, stale: entry.written[value] ?? value, current: entry.written[entry.value] ?? entry.value, at });
+  }
+  return out;
+}
+
 function resolved(field: ReconField, value: string, ctx: { folded: string; masked: string; segments: Segment[]; clause: Clause; keywords: ReadonlyArray<readonly [number, number]>; start: number; at: number; rank: number }): boolean {
   const { folded, masked, segments, clause, keywords, start, at, rank } = ctx;
   // 1. Right after the value (and unit): a label word, a parenthesis with a label word and no number, or the exact label.
@@ -188,9 +250,11 @@ function resolved(field: ReconField, value: string, ctx: { folded: string; maske
     }
     if (exact > rank) return true;
   } else {
-    const word = tail.slice(lead).match(LABEL_AT_START);
-    // «28 mL/min no vigente» — but not «28 mL/min, anterior 45»: no other number may follow in the same phrase.
-    if (word && !/\d/.test(tail.slice(lead + word[0].length).split(/[,;]/)[0] ?? '')) return true;
+    // «28 mL/min no vigente» — but not «28 mL/min, anterior 45» (another number in the phrase), «28 mL/min previo desconocido»
+    // (a word that is no label) or «28 mL/min previo, vigente» (a current-value assertion later in the same proposition).
+    const phrase = tail.slice(lead).split(/[,;]/)[0] ?? '';
+    const rest = masked.slice(at + lead + phrase.length, clause.end).replace(LABEL_GLOBAL, ' ');
+    if (LABEL_AT_START.test(phrase) && onlyLabel(phrase) && !CURRENT.test(rest)) return true;
   }
   // 2. Before the value, tied to this field's keyword, with nothing else in between.
   const keyword = [...keywords].reverse().find(([, kwEnd]) => kwEnd <= start);
@@ -199,7 +263,7 @@ function resolved(field: ReconField, value: string, ctx: { folded: string; maske
   const others = Object.entries(FIELD_WORDS).some(([other, words]) => other !== field && new RegExp(words.source).test(between));
   // Ambiguous scope stays blocked: another number, another field, a comma or an unmasked bracket in between, or a word that
   // asserts a current value («ClCr (previo desconocido, vigente 28)»).
-  if (/\d/.test(between) || others || /[,()[\]]/.test(between)) return false;
+  if (/\d/.test(between) || others || /[,()[\]]/.test(between) || strayWords(between)) return false;
   const window = masked.slice(keyword[0], start);
   if (CURRENT.test(window.replace(LABEL_GLOBAL, ' '))) return false;
   if (LABEL.test(window)) return true;

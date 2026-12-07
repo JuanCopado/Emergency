@@ -119,6 +119,7 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
       // HC-PR221-CLN-01 (Gemini ADV-06; not the identity ADV-06 of engine.defects): «ClCr 28 vs 45 mL/min», «Peso 78 vs 80 kg», «28-45 mL/min»: every value that shares the unit
       // written after the last one is read too, with that unit, so both reach the reconciliation (conflict) instead of only the last.
       const chain: RegExpMatchArray[] = [found];
+      const sharedUnit = source.text.slice(found.index ?? 0, (found.index ?? 0) + found[0].length).trim().replace(/^\d{1,4}(?:[.,]\d+)?\s*/, '');
       if (SHARED_UNIT.has(pattern.field)) {
         let end = found.index ?? 0;
         for (let step = 0; step < 4; step += 1) {
@@ -166,8 +167,11 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
       if ((pattern.field === 'glucose' || pattern.field === 'creatinine') && /\d\s*(?:mg\s*\/\s*dl|[µu]?mol\s*\/\s*l)\s*\(\s*(?:=|~|≈)?\s*$/.test(folded.slice(Math.max(0, at - 24), at))) continue;
       if (DATED_FIELDS.has(pattern.field) && !corrected && historicalAt(match)) continue;
       const old = corrected && (OLD_MARK.test(before) || insideNegatedParen);
+      // Gemini 07/12 (W01C4-GEM-03): a value read before the shared unit («28» of «28 vs 45 mL/min») is shown with that unit as
+      // written after the last value, so labels and choices never show a bare «28».
+      const literal = source.text.slice(at, at + match[0].length).trim();
       out.push({ ...base, field: pattern.field, value: pattern.value(match), unit: pattern.unit, offset: offset + at, role: corrected ? (old ? 'correction_old' : 'correction_new') : 'stated',
-        written: source.text.slice(at, at + match[0].length).trim() });
+        written: match === found ? literal : `${literal} ${sharedUnit}`.trim() });
       }
     }
   }

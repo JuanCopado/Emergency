@@ -84,7 +84,12 @@ describe('HC-PR221-CLN-01 · Gemini ADV-06 · values sharing one unit', () => {
 
   it('reads both clearances of «28 vs 45 mL/min» with their unit and literal; conflicted, no calculation', () => {
     const text = 'TEP confirmado; ClCr contradictorio (28 vs 45 mL/min).';
-    expect(values(text)).toEqual([['crcl', '28', 'mL/min', '28'], ['crcl', '45', 'mL/min', '45 mL/min']]);
+    // Gemini 07/12 (W01C4-GEM-03): the value written before the shared unit is shown with that unit, never as a bare «28».
+    expect(values(text)).toEqual([['crcl', '28', 'mL/min', '28 mL/min'], ['crcl', '45', 'mL/min', '45 mL/min']]);
+    for (const [line, field, value, shown] of [['Glucemia 110 vs. 310 mg/dL.', 'glucose', '110 mg/dl', '110 mg/dL'], ['Creatinina 0,9 vs 1,6 mg/dL.', 'creatinine', '0.9 mg/dl', '0,9 mg/dL'],
+      ['Peso 78 vs 80 kg.', 'weight', '78', '78 kg'], ['ClCr de 28 a 45 mL/min.', 'crcl', '28', '28 mL/min']] as const) {
+      expect(reconcile([src('a', line, 1)])[field].written[value], line).toBe(shown);
+    }
     const state = reconcile([src('a', text, 1)]).crcl;
     expect(state).toMatchObject({ status: 'conflicted', value: null, options: ['28', '45'], calcAllowed: false, needsReview: true });
     expect(state.observations.every(entry => entry.literal === text && entry.docId === 'a')).toBe(true);
