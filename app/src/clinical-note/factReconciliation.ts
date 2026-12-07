@@ -68,6 +68,8 @@ const OLD_MARK = /(?:\b(?:no|nao|not|en lugar de|em vez de|instead of|antes|prev
  * «creatinine 1.0 two months ago») is not the current value: it never becomes a critical fact. The literal stays in the history.
  */
 const HISTORICAL_VALUE = /\b(?:hace|ha) (?:\d+|un|una|uno|unos|unas|dos|tres|varios|varias|alguns|algumas) (?:dias?|semanas?|mes(?:es)?|anos?)\b|\b(?:\d+|one|two|three|several|a few) (?:days?|weeks?|months?|years?) ago\b|\b(?:previ[oa]s?|anterior(?:es)?|basal|antigu[oa]s?|historic[oa]s?|baseline|previous|prior)\b/;
+/** A value explicitly written as the current one. */
+const CURRENT_VALUE = /\b(?:actual(?:es|mente)?|ahora|hoy|current(?:ly)?|now|today|atual(?:mente)?|agora|hoje)\b/;
 const DATED_FIELDS: ReadonlySet<ReconField> = new Set<ReconField>(['creatinine', 'crcl', 'glucose']);
 const NOT_CURRENT_WEIGHT = /\b(?:previ[oa]|anterior|habitual|basal|ontem|ayer|estimad[oa]|peso seco|ideal|ajustad[oa]|objetivo|hace \d|ha \d|havia)\b/;
 const NEGATED_LINE = /^\s*(?:no|nao|sin|sem|niega|nega)\b/;
@@ -102,7 +104,7 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
   const folded = fold(source.text);
   // A correction cue applies only to its own sentence: «Corrección: la creatinina es 1,6 mg/dL. Peso 62 kg.» corrects creatinine only.
   const sentences: [number, number][] = [];
-  { let from = 0; for (const cut of folded.matchAll(/[.;!?](?=\s+\S)/g)) { const end = (cut.index ?? 0) + 1; sentences.push([from, end]); from = end; } sentences.push([from, folded.length]); }
+  { let from = 0; for (const cut of folded.matchAll(/(?:(?<!\bvs)\.|[;!?])(?=\s+\S)/g)) { const end = (cut.index ?? 0) + 1; sentences.push([from, end]); from = end; } sentences.push([from, folded.length]); }
   const correctionAt = (at: number) => sentences.some(([a, b]) => at >= a && at < b && CORRECTION.test(folded.slice(a, b)));
   const correction = CORRECTION.test(folded);
   const out: ReconObservation[] = [];
@@ -123,27 +125,40 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
           end = start;
         }
       }
+      // The parameter name must be written just before its value: «Glucemia 110 mg/dL, creatinina 1,2 mg/dL» is not two glucoses.
+      // The dot of «vs.» ends no clause (Work 07/12): «ClCr 28 vs. 45 mL/min» keeps ClCr for 45 instead of reading only 28.
+      const named = (at: number) => {
+        if (!pattern.context) return true;
+        const prefix = folded.slice(Math.max(0, at - 40), at);
+        return pattern.context.test(prefix.slice(Math.max(...[...prefix.matchAll(/;|,(?!\d)|(?<!\bvs)\.\s/g)].map(entry => (entry.index ?? -1) + 1), 0)));
+      };
+      // Values joined by one shared unit share the name written before the first of them: «ClCr calculado por Cockcroft-Gault de 28 vs 45 mL/min» is two clearances, never a lone 28.
+      const groupNamed = named(chain[0]?.index ?? 0);
+      // Own clause only: from the last separator (or «vs») before the value to the next separator after it.
+      const clauseAt = (match: RegExpMatchArray, mark: RegExp) => {
+        const at = match.index ?? 0;
+        const head = folded.slice(Math.max(0, at - 40), at);
+        const lead = head.slice(Math.max(...[...head.matchAll(/;|,(?!\d)|\.\s|\b(?:vs|versus|frente a|face a)\b/g)].map(entry => (entry.index ?? -1) + entry[0].length), 0));
+        const tail = folded.slice(at + match[0].length).split(/;|,(?!\d)|\.(?:\s|$)|\b(?:vs|versus|frente a|face a)\b/)[0] ?? '';
+        return mark.test(lead) || mark.test(tail);
+      };
+      const historicalAt = (match: RegExpMatchArray) => clauseAt(match, HISTORICAL_VALUE);
+      // A date written before the name or after the shared unit dates the whole group: «Glucemia previa 110 vs 310 mg/dL» or «Creatinina 0,9 vs 1,6 mg/dL basal»
+      // is no current value, never a lone 310 or 0,9 with calculation allowed. A value marked current keeps its own date: «basal 0,9 vs 1,6 mg/dL actual» is 1,6.
+      const first = chain[0], last = chain[chain.length - 1];
+      const groupHistorical = chain.length > 1 && DATED_FIELDS.has(pattern.field) && !!first && !!last && !(correction && correctionAt(first.index ?? 0))
+        && (historicalAt(first) || historicalAt(last)) && !chain.some(match => clauseAt(match, CURRENT_VALUE));
+      if (groupHistorical) continue;
       for (const match of chain) {
       const at = match.index ?? 0;
-      // The parameter name must be written just before its value: «Glucemia 110 mg/dL, creatinina 1,2 mg/dL» is not two glucoses.
-      if (pattern.context) {
-        const prefix = folded.slice(Math.max(0, at - 40), at);
-        const clause = prefix.slice(Math.max(...[...prefix.matchAll(/;|,(?!\d)|\.\s/g)].map(entry => (entry.index ?? -1) + 1), 0));
-        if (!pattern.context.test(clause)) continue;
-      }
+      if (!groupNamed && !named(at)) continue;
       const before = folded.slice(Math.max(0, at - 24), at);
       const insideNegatedParen = /\(\s*(?:no|nao|not)\b[^)]*$/.test(folded.slice(0, at));
       const corrected = correction && correctionAt(at);
       if (pattern.field === 'weight' && !corrected && (NOT_CURRENT_WEIGHT.test(folded) || NEGATED_LINE.test(folded))) continue;
       // REG-CONC-03B: «435 mg/dL (24,1 mmol/L)» is one value written in two units, not two discordant values.
       if ((pattern.field === 'glucose' || pattern.field === 'creatinine') && /\d\s*(?:mg\s*\/\s*dl|[µu]?mol\s*\/\s*l)\s*\(\s*(?:=|~|≈)?\s*$/.test(folded.slice(Math.max(0, at - 24), at))) continue;
-      if (DATED_FIELDS.has(pattern.field) && !corrected) {
-        // Own clause only: from the last separator (or «vs») before the value to the next separator after it.
-        const head = folded.slice(Math.max(0, at - 40), at);
-        const lead = head.slice(Math.max(...[...head.matchAll(/;|,(?!\d)|\.\s|\b(?:vs|versus|frente a|face a)\b/g)].map(entry => (entry.index ?? -1) + entry[0].length), 0));
-        const tail = folded.slice(at + match[0].length).split(/;|,(?!\d)|\.(?:\s|$)|\b(?:vs|versus|frente a|face a)\b/)[0] ?? '';
-        if (HISTORICAL_VALUE.test(lead) || HISTORICAL_VALUE.test(tail)) continue;
-      }
+      if (DATED_FIELDS.has(pattern.field) && !corrected && historicalAt(match)) continue;
       const old = corrected && (OLD_MARK.test(before) || insideNegatedParen);
       out.push({ ...base, field: pattern.field, value: pattern.value(match), unit: pattern.unit, offset: offset + at, role: corrected ? (old ? 'correction_old' : 'correction_new') : 'stated',
         written: source.text.slice(at, at + match[0].length).trim() });

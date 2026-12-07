@@ -115,6 +115,52 @@ describe('HC-PR221-CLN-01 · Gemini ADV-06 · values sharing one unit', () => {
     expect(reconcile([src('a', 'TA 120/80 mmHg; peso 80 kg.', 1)])).toMatchObject({ weight: { status: 'single', value: '80' }, bp: { status: 'single', value: '120/80' } });
   });
 
+  it('the dot of «vs.» ends no clause and chained values share one name: ClCr, glucose and creatinine stay conflicted (Work 07/12 on 4545eae3)', () => {
+    for (const [text, field, options] of [['ClCr 28 vs. 45 mL/min.', 'crcl', ['28', '45']], ['Glucemia 110 vs. 310 mg/dL.', 'glucose', ['110 mg/dl', '310 mg/dl']],
+      ['Creatinina 0,9 vs. 1,6 mg/dL.', 'creatinine', ['0.9 mg/dl', '1.6 mg/dl']], ['Peso 78 vs. 80 kg.', 'weight', ['78', '80']],
+      ['TEP. ClCr 28 vs. 45 mL/min. Peso 80 kg.', 'crcl', ['28', '45']]] as const) {
+      expect(reconcile([src('a', text, 1)])[field], text).toMatchObject({ status: 'conflicted', value: null, options, calcAllowed: false });
+    }
+    expect(blockedFields(reconcile([src('a', 'TEP. ClCr 28 vs. 45 mL/min. Peso 80 kg.', 1)]))).toEqual(['crcl']);
+    // Values sharing one unit share the name written before the first of them, however far the last one is.
+    for (const [text, field, options] of [['ClCr calculado por Cockcroft-Gault de 28 vs 45 mL/min.', 'crcl', ['28', '45']],
+      ['Glucemia capilar medida en urgencias de 110 vs 310 mg/dL.', 'glucose', ['110 mg/dl', '310 mg/dl']],
+      ['ClCr 28 versus 45 versus 50 versus 55 versus 60 mL/min.', 'crcl', ['28', '45', '50', '55', '60']]] as const) {
+      expect(reconcile([src('a', text, 1)])[field], text).toMatchObject({ status: 'conflicted', value: null, options, calcAllowed: false });
+    }
+    expect(reconcile([src('a', 'Creatinina 1,2 y 110 mg/dL.', 1)]).glucose.status).toBe('absent');
+    expect(reconcile([src('a', 'Corrección: ClCr 28 vs. 45 mL/min.', 1)]).crcl).toMatchObject({ value: null, calcAllowed: false });
+    // A real sentence end still separates parameters: no false conflict, no borrowed context.
+    expect(reconcile([src('a', 'Glucemia 110 mg/dL. Creatinina 1,6 mg/dL.', 1)])).toMatchObject({ glucose: { status: 'single', value: '110 mg/dl' }, creatinine: { status: 'single', value: '1.6 mg/dl' } });
+    expect(reconcile([src('a', 'ClCr 28. 45 mL/min.', 1)]).crcl.status).toBe('absent');
+  });
+
+  it('«vs.» in PT and EN, units on every value and a whole clause per parameter (Work 07/12, ES/PT/EN)', () => {
+    for (const [text, field, options] of [['Glicemia 110 vs. 310 mg/dL.', 'glucose', ['110 mg/dl', '310 mg/dl']], ['Depuração de creatinina 28 vs. 45 mL/min.', 'crcl', ['28', '45']],
+      ['Glucose 110 vs. 310 mg/dL.', 'glucose', ['110 mg/dl', '310 mg/dl']], ['Creatinine 0.9 vs. 1.6 mg/dL.', 'creatinine', ['0.9 mg/dl', '1.6 mg/dl']],
+      ['CrCl 28 vs. 45 mL/min.', 'crcl', ['28', '45']], ['Weight 78 vs. 80 kg.', 'weight', ['78', '80']], ['ClCr 28 mL/min vs. 45 mL/min.', 'crcl', ['28', '45']],
+      ['Peso 78 kg vs. 80 kg.', 'weight', ['78', '80']]] as const) {
+      expect(reconcile([src('a', text, 1)])[field], text).toMatchObject({ status: 'conflicted', value: null, options, calcAllowed: false });
+    }
+    const all = reconcile([src('a', 'TEP; ClCr 28 vs. 45 mL/min; glucemia 110 vs. 310 mg/dL; creatinina 0,9 vs. 1,6 mg/dL; peso 78 vs. 80 kg.', 1)]);
+    expect(blockedFields(all)).toEqual(['weight', 'glucose', 'crcl', 'creatinine']);
+    // Negative controls: a capitalised «Vs.» after a real sentence end, or a «vs.» between people, joins no values.
+    expect(reconcile([src('a', 'ClCr 28 vs. 45 mL/min; peso 80 kg.', 1)]).weight).toMatchObject({ status: 'single', value: '80', calcAllowed: true });
+    expect(reconcile([src('a', 'Paciente vs. familiar: peso 80 kg.', 1)]).weight).toMatchObject({ status: 'single', value: '80' });
+    expect(reconcile([src('a', 'Glucemia 110 mg/dL. Vs. ClCr 45 mL/min.', 1)])).toMatchObject({ glucose: { status: 'single', value: '110 mg/dl' }, crcl: { status: 'single', value: '45' } });
+  });
+
+  it('a date before the name or after the shared unit dates the whole group: no lone value is chosen', () => {
+    for (const [text, field] of [['Hace un año ClCr 28 vs. 45 mL/min.', 'crcl'], ['ClCr 28 vs 45 mL/min hace un año.', 'crcl'], ['ClCr 28 vs. 45 mL/min (previo).', 'crcl'],
+      ['Glucemia previa 110 vs 310 mg/dL.', 'glucose'], ['Creatinina basal 0,9 vs 1,6 mg/dL.', 'creatinine'], ['Creatinina 0,9 vs 1,6 mg/dL basal.', 'creatinine'],
+      ['Baseline creatinine 0.9 vs 1.6 mg/dL.', 'creatinine'], ['ClCr 28 vs 45 mL/min 2 years ago.', 'crcl']] as const) {
+      expect(reconcile([src('a', text, 1)])[field], text).toMatchObject({ status: 'absent', value: null, calcAllowed: false });
+    }
+    // A date written on one value only keeps the other, as before: «previo 28 vs actual 45» is the current 45.
+    expect(reconcile([src('a', 'ClCr previo 28 vs actual 45 mL/min.', 1)]).crcl).toMatchObject({ status: 'single', value: '45' });
+    expect(reconcile([src('a', 'Creatinina 0,9 hace un mes vs 1,6 mg/dL.', 1)]).creatinine).toMatchObject({ status: 'single', value: '1.6 mg/dl' });
+  });
+
   it('negative controls: one value, other parameters, blood pressure and dual units stay single', () => {
     expect(reconcile([src('a', 'Peso 80 kg.', 1)]).weight).toMatchObject({ status: 'single', value: '80', calcAllowed: true });
     expect(reconcile([src('a', 'Varón de 82 años y 48 kg.', 1)]).weight).toMatchObject({ status: 'single', value: '48' });
