@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { emptyHcLibreSlot, useOptionalNoteDraftField } from '../draft';
-import type { ReconField, ReconStatus } from '../factReconciliation';
+import { replacedValues, type ReconField, type ReconStatus } from '../factReconciliation';
 import { buildClinicalHistory, type ClinicalHistory, type HcSectionId } from './clinicalHistory';
 import { renderHistory, type HcLanguage } from './historyDocument';
 import { episodeRef, planInputGate, reviewHash, toPlanInput } from './contract';
@@ -116,7 +116,7 @@ export function EpisodeHistoryPlanFacts() {
   const input = toPlanInput(history, review === 'reviewed' ? { episode: ref, version: history.version, hash: reviewHash(history) } : null, ref);
   const gate = planInputGate(input);
   // Distinct replaced values (as the history panel shows them), not the number of fragments that mention them.
-  const replacedValues = (key: ReconField) => { const entry = history.reconciliation[key]; return entry ? [...new Set(entry.superseded.map(observation => observation.value))].filter(value => !entry.options.includes(value)) : []; };
+  const replaced = (key: ReconField) => { const entry = history.reconciliation[key]; return entry ? replacedValues(entry) : []; };
   return <section className="space-y-2 rounded-xl border border-border p-3 text-sm" data-testid="hc-plan-facts" aria-label={copy.planTitle}>
     <h2 className="font-semibold">{copy.planTitle}</h2>
     <p>{copy.planIntro}</p>
@@ -124,7 +124,7 @@ export function EpisodeHistoryPlanFacts() {
     {!!input.critical.length && <div><h3 className="font-semibold">{copy.critical}</h3><ul className="list-disc ps-5" data-testid="hc-plan-critical">
       {input.critical.map(field => <li key={field.field} data-state={field.state}>
         {copy.field[field.field]}: {field.value ?? field.candidate ?? field.options.join(' / ')} · {copy.state[field.state as Exclude<ReconStatus, 'absent'>] ?? field.state}
-        {replacedValues(field.field).length ? ` · ${copy.superseded(replacedValues(field.field).join(', '))}` : ''}
+        {replaced(field.field).length ? ` · ${copy.superseded(replaced(field.field).join(', '))}` : ''}
       </li>)}
     </ul></div>}
     <pre className="whitespace-pre-wrap break-words font-sans" data-testid="hc-plan-facts-text">{renderHistory(history, { language, sections: ['identification', 'allergies_meds', 'tests'] })}</pre>

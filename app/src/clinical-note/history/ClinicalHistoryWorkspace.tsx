@@ -2,7 +2,7 @@ import { useId, useMemo, useState, type SetStateAction } from 'react';
 import { useTranslation } from 'react-i18next';
 import { makeDoc, removeDoc, setOverride, upsertDoc, type IntegrationState, type SourceDoc } from '../integration/engine';
 import { emptyHcLibreSlot, useOptionalNoteDraftField, type HcLibreSlot } from '../draft';
-import type { ReconFieldState } from '../factReconciliation';
+import { replacedValues, type ReconFieldState } from '../factReconciliation';
 import { newDocId } from '../integration/ingest';
 import { buildClinicalHistory, changedSections, HC_SECTIONS, type Entry, type HcSectionId } from './clinicalHistory';
 import { hcLabels, renderHistory, type HcLanguage } from './historyDocument';
@@ -227,7 +227,7 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
                 {reconFields.map(entry => (
                   <li key={entry.field} data-testid={`hc-recon-${entry.field}`} className="break-words">
                     <span className="font-semibold">{copy.field[entry.field] ?? entry.field}: </span>
-                    {[...new Set(entry.superseded.map(observation => observation.value))].filter(value => !entry.options.includes(value)).map(value => <span key={value} className="mr-2 line-through" data-testid="hc-recon-superseded">{show(entry, value)} ({copy.superseded})</span>)}
+                    {replacedValues(entry).map(value => <span key={value} className="mr-2 line-through" data-testid="hc-recon-superseded">{show(entry, value)} ({copy.superseded})</span>)}
                     {entry.status === 'reconciled' && entry.value
                       ? <span data-testid="hc-recon-confirmed">{show(entry, entry.value)} ({copy.confirmed})</span>
                       : <span>({entry.status === 'conflicted' ? copy.conflicted : copy.pending}) </span>}

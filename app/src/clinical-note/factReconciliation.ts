@@ -49,6 +49,12 @@ export type ReconFieldState = {
 export type ReconReceipt = { field: ReconField; value: string; fingerprint: string };
 export type Reconciliation = Record<ReconField, ReconFieldState>;
 
+/** Values no longer current: those replaced by a correction and, once the clinician confirms one, every other value written. */
+export function replacedValues(entry: ReconFieldState): string[] {
+  const values = [...new Set([...entry.superseded.map(observation => observation.value), ...(entry.status === 'reconciled' ? entry.options : [])])];
+  return values.filter(value => (entry.status === 'reconciled' ? value !== entry.value : !entry.options.includes(value)));
+}
+
 const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const num = (value: string) => String(Number(value.replace(',', '.')));
 

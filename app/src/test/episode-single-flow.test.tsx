@@ -39,6 +39,14 @@ describe('UX-PR220-01 · single episode entry', () => {
     expect(screen.getByTestId('note-classic-entry')).not.toHaveAttribute('open');
     expect(screen.getByTestId('note-advanced-text')).not.toHaveAttribute('open');
     expect(screen.queryByTestId('hc-projection')).toBeNull();
+    // Antigravity A-04: the three disclosures are native <details>/<summary>; the browser exposes their expanded state
+    // (Chromium AX tree: DisclosureTriangle, expanded true/false), so no aria-expanded attribute is added.
+    const summaries = [screen.getByText('Detalles del episodio y avisos'), ...['note-classic-entry', 'note-advanced-text'].map(id => screen.getByTestId(id).querySelector(':scope > summary'))];
+    for (const summary of summaries) {
+      expect(summary?.tagName).toBe('SUMMARY');
+      expect(summary?.parentElement?.tagName).toBe('DETAILS');
+      expect(summary).not.toHaveAttribute('aria-expanded');
+    }
   });
 
   it('projects the same history, read-only, into details, history, exam, tests, timeline and export without rewriting the note fields', async () => {
@@ -137,6 +145,19 @@ describe('UX-PR220-01 · plans read-only facts (contract 0.2.0-draft closed)', (
     expect(gate).toHaveAttribute('data-calculations-allowed', 'false');
     expect(gate).toHaveTextContent('contrato en borrador');
     expect(gate).not.toHaveTextContent('sin revisión médica vigente');
+  });
+
+  it('Antigravity UX-02 in the browser: after 78 → corrected 80 → weighed 82 and confirming 82, both 78 and 80 are listed as replaced', () => {
+    render(<Harness />);
+    addBatch('Varón de 70 años con TEP. Peso 78 kg.');
+    addBatch('Corrección de peso: peso actual 80 kg.');
+    addBatch('Nuevo pesaje confirmado: peso 82 kg.');
+    expect(within(screen.getByTestId('hc-plan-critical')).getByText(/^Peso/)).toHaveTextContent('sustituido: 78');
+    fireEvent.click(screen.getAllByTestId('hc-recon-confirm-weight').find(button => button.textContent?.includes('82'))!);
+    const weight = within(screen.getByTestId('hc-plan-critical')).getByText(/^Peso/);
+    expect(weight).toHaveTextContent('Peso: 82 · vigente confirmado · sustituido: 78, 80');
+    expect(screen.getAllByTestId('hc-recon-superseded').map(node => node.textContent)).toEqual(['78 kg (sustituido)', '80 kg (sustituido)']);
+    expect(screen.getByTestId('hc-plan-gate')).toHaveAttribute('data-calculations-allowed', 'false');
   });
 });
 
