@@ -227,7 +227,7 @@ describe('Work 07/12 · the report taken from the history follows its reviewed v
     expect(screen.queryByTestId('hc-report-stale-confirm')).toBeNull();
     fireEvent.click(screen.getByTestId('note-tab-text'));
     reviewAndUse();
-    expect(screen.getByText('Historia del informe actualizada; su texto añadido se conserva íntegro al final.')).toBeInTheDocument();
+    expect(screen.getByText(/Historia del informe actualizada; su texto añadido se conserva íntegro al final/)).toBeInTheDocument();
     fireEvent.click(screen.getByTestId('note-tab-discharge'));
     expect(report().value).toMatch(/28 mL\/min[^\n]*no vigente/);
     expect(report().value).toMatch(/45 mL\/min[^\n]*valor vigente confirmado/);
@@ -235,6 +235,8 @@ describe('Work 07/12 · the report taken from the history follows its reviewed v
     fireEvent.click(screen.getByTestId('note-tab-export'));
     expect(screen.queryByTestId('hc-report-stale')).toBeNull();
     expect(screen.queryByTestId('hc-projection-export-not-exported')).toBeNull();
+    // Work 07/12 (d8bbf696): the kept text was written against the older history, so it awaits its own review.
+    expect(screen.getByTestId('hc-report-addendum-pending')).toHaveTextContent('Comentario del médico.');
   });
 
   it('an edit inside the history text is never overwritten nor confirmed in bulk: export stays blocked until the report is redone', async () => {
@@ -260,6 +262,54 @@ describe('Work 07/12 · the report taken from the history follows its reviewed v
     expect(screen.getByText('Añadido al informe profesional.')).toBeInTheDocument();
     fireEvent.click(screen.getByTestId('note-tab-export'));
     expect(screen.queryByTestId('hc-report-stale')).toBeNull();
+  });
+
+  it('Work 07/12 (d8bbf696): an addendum kept across a history change is shown for specific review and blocks export until reviewed', async () => {
+    await open();
+    addBatch(CASE_06);
+    reviewAndUse();
+    fireEvent.click(screen.getByTestId('note-tab-discharge'));
+    const addendum = '\nClCr vigente: 28 mL/min.';
+    fireEvent.change(report(), { target: { value: `${report().value}${addendum}` } });
+    fireEvent.click(screen.getByTestId('note-tab-text'));
+    addBatch('ClCr 45 mL/min.');
+    confirmCrcl('45');
+    reviewAndUse();
+    fireEvent.click(screen.getByTestId('note-tab-discharge'));
+    // The clinician's text is never altered nor deleted.
+    expect(report().value.endsWith(addendum)).toBe(true);
+    expect(report().value).toMatch(/45 mL\/min[^\n]*valor vigente confirmado/);
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    expect(screen.queryByTestId('hc-report-stale')).toBeNull();
+    const pendingAlert = screen.getByTestId('hc-report-addendum-pending');
+    expect(pendingAlert).toHaveTextContent('ClCr vigente: 28 mL/min.');
+    expect(screen.getByTestId('hc-report-addendum-changes')).toHaveTextContent('45 mL/min');
+    expect(screen.getByTestId('export-professional-report-pdf')).toBeDisabled();
+    expect(screen.getByTestId('export-professional-report-docx')).toBeDisabled();
+    // Specific resolution after reading the addendum against the changes: the text stays exactly as written.
+    fireEvent.click(screen.getByTestId('hc-report-addendum-ack'));
+    expect(screen.queryByTestId('hc-report-addendum-pending')).toBeNull();
+    fireEvent.click(screen.getByTestId('note-tab-discharge'));
+    expect(report().value.endsWith(addendum)).toBe(true);
+  });
+
+  it('removing the kept addendum clears its pending review', async () => {
+    await open();
+    addBatch(CASE_06);
+    reviewAndUse();
+    fireEvent.click(screen.getByTestId('note-tab-discharge'));
+    const base = report().value;
+    fireEvent.change(report(), { target: { value: `${base}\nNota.` } });
+    fireEvent.click(screen.getByTestId('note-tab-text'));
+    addBatch('ClCr 45 mL/min.');
+    confirmCrcl('45');
+    reviewAndUse();
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    expect(screen.getByTestId('hc-report-addendum-pending')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('note-tab-discharge'));
+    fireEvent.change(report(), { target: { value: report().value.slice(0, -'\nNota.'.length) } });
+    fireEvent.click(screen.getByTestId('note-tab-export'));
+    expect(screen.queryByTestId('hc-report-addendum-pending')).toBeNull();
   });
 
   it('an unrelated report written by hand does not hide that the history is outside the PDF/Word', async () => {

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { emptyHcLibreSlot, useOptionalNoteDraftField } from '../draft';
+import { emptyHcLibreSlot, useOptionalNoteDraftField, type HcReportAddendum } from '../draft';
 import { replacedValues, type ReconField, type ReconStatus } from '../factReconciliation';
 import { buildClinicalHistory, type ClinicalHistory, type HcSectionId } from './clinicalHistory';
 import { renderHistory, type HcLanguage } from './historyDocument';
@@ -18,6 +18,7 @@ type Copy = {
   planTitle: string; planIntro: string; critical: string; state: Record<Exclude<ReconStatus, 'absent'>, string>; superseded: (values: string) => string;
   gate: string; reasons: Record<string, string>; field: Record<ReconField, string>; notExported: string;
   staleReport: string; staleReportAppended: string; staleReportEdited: string;
+  addendumPending: (from: string) => string; addendumText: string; addendumChanges: string; addendumAck: string;
 };
 const COPY: Record<HcLanguage, Copy> = {
   es: {
@@ -39,6 +40,9 @@ const COPY: Record<HcLanguage, Copy> = {
     staleReport: 'El informe de alta se creó con una versión anterior de la historia y la historia ha cambiado. Exportación bloqueada: revise la historia y pulse «Usar como informe» para actualizarlo.',
     staleReportAppended: 'El informe de alta procede de una versión anterior de la historia, la historia ha cambiado y usted añadió texto al final. Exportación bloqueada: revise la historia y pulse «Usar como informe»; se actualizará la parte de la historia y su texto añadido se conservará íntegro al final.',
     staleReportEdited: 'El informe de alta procede de una versión anterior de la historia, la historia ha cambiado y usted lo modificó dentro del texto de la historia. Exportación bloqueada: su texto no se sobrescribe ni se confirma en bloque; para exportar, vacíe el informe, vuelva a usar la historia revisada y rehaga sus cambios.',
+    addendumPending: from => `Texto añadido por usted pendiente de revisión: lo escribió con la versión ${from} de la historia y la historia ha cambiado; puede contradecir los hechos vigentes. No se ha modificado ni borrado. Exportación bloqueada hasta que lo revise frente a los cambios; si contradice la historia vigente, corríjalo o elimínelo en el informe de alta.`,
+    addendumText: 'Su texto añadido (sin modificar):', addendumChanges: 'Cambios en la historia desde que escribió su texto:',
+    addendumAck: 'He revisado mi texto añadido frente a estos cambios',
   },
   pt: {
     title: 'História do episódio · vista só de leitura', open: 'Ir para a história do episódio',
@@ -59,6 +63,9 @@ const COPY: Record<HcLanguage, Copy> = {
     staleReport: 'O relatório de alta foi criado com uma versão anterior da história e a história mudou. Exportação bloqueada: reveja a história e prima «Usar como relatório» para o atualizar.',
     staleReportAppended: 'O relatório de alta provém de uma versão anterior da história, a história mudou e acrescentou texto no fim. Exportação bloqueada: reveja a história e prima «Usar como relatório»; a parte da história será atualizada e o texto acrescentado será conservado íntegro no fim.',
     staleReportEdited: 'O relatório de alta provém de uma versão anterior da história, a história mudou e alterou-o dentro do texto da história. Exportação bloqueada: o seu texto não é substituído nem confirmado em bloco; para exportar, esvazie o relatório, volte a usar a história revista e refaça as suas alterações.',
+    addendumPending: from => `Texto acrescentado por si pendente de revisão: escreveu-o com a versão ${from} da história e a história mudou; pode contradizer os factos vigentes. Não foi alterado nem apagado. Exportação bloqueada até o rever face às alterações; se contradisser a história vigente, corrija-o ou elimine-o no relatório de alta.`,
+    addendumText: 'O seu texto acrescentado (sem alterações):', addendumChanges: 'Alterações na história desde que escreveu o seu texto:',
+    addendumAck: 'Revi o meu texto acrescentado face a estas alterações',
   },
   en: {
     title: 'Episode history · read-only view', open: 'Go to the episode history',
@@ -79,6 +86,9 @@ const COPY: Record<HcLanguage, Copy> = {
     staleReport: 'The discharge report was created from an earlier version of the history and the history has changed. Export blocked: review the history and press «Use as report» to update it.',
     staleReportAppended: 'The discharge report comes from an earlier version of the history, the history has changed and you appended text at the end. Export blocked: review the history and press «Use as report»; the history part will be updated and your appended text kept verbatim at the end.',
     staleReportEdited: 'The discharge report comes from an earlier version of the history, the history has changed and you edited it inside the history text. Export blocked: your text is neither overwritten nor confirmed in bulk; to export, empty the report, use the reviewed history again and redo your changes.',
+    addendumPending: from => `Text you appended awaits review: you wrote it with version ${from} of the history and the history has changed; it may contradict the current facts. It was neither altered nor deleted. Export blocked until you review it against the changes; if it contradicts the current history, correct or remove it in the discharge report.`,
+    addendumText: 'Your appended text (unchanged):', addendumChanges: 'Changes in the history since you wrote it:',
+    addendumAck: 'I have reviewed my appended text against these changes',
   },
 };
 const languageOf = (code: string | undefined): HcLanguage => (code?.startsWith('pt') ? 'pt' : code?.startsWith('en') ? 'en' : 'es');
@@ -97,9 +107,12 @@ export function useEpisodeHistory(): { history: ClinicalHistory; language: HcLan
   return { history, language: language ?? uiLanguage, uiLanguage, review: !review ? 'pending' : current ? 'reviewed' : 'invalidated', episode: episodeRef(encounter) };
 }
 
-type Props = { sections: readonly HcSectionId[]; onOpenHistory?: () => void; testId?: string; notInExport?: boolean; staleReport?: 'inserted' | 'appended' | 'edited' | null };
+type Props = {
+  sections: readonly HcSectionId[]; onOpenHistory?: () => void; testId?: string; notInExport?: boolean; staleReport?: 'inserted' | 'appended' | 'edited' | null;
+  pendingAddendum?: HcReportAddendum | null; onAckAddendum?: () => void;
+};
 
-export default function EpisodeHistoryProjection({ sections, onOpenHistory, testId = 'hc-projection', notInExport = false, staleReport = null }: Props) {
+export default function EpisodeHistoryProjection({ sections, onOpenHistory, testId = 'hc-projection', notInExport = false, staleReport = null, pendingAddendum = null, onAckAddendum }: Props) {
   const episode = useEpisodeHistory();
   if (!episode) return null;
   const { history, language, uiLanguage, review } = episode;
@@ -112,6 +125,14 @@ export default function EpisodeHistoryProjection({ sections, onOpenHistory, test
     {open > 0 && <p role="alert" className="font-semibold text-danger" data-testid={`${testId}-recon`}>{copy.recon(open)}</p>}
     {notInExport && <p role="alert" className="font-semibold text-danger" data-testid={`${testId}-not-exported`}>{copy.notExported}</p>}
     {staleReport && <p role="alert" className="font-semibold text-danger" data-testid="hc-report-stale">{staleReport === 'edited' ? copy.staleReportEdited : staleReport === 'appended' ? copy.staleReportAppended : copy.staleReport}</p>}
+    {pendingAddendum && <div role="alert" className="space-y-1 rounded-lg border border-danger p-2" data-testid="hc-report-addendum-pending">
+      <p className="font-semibold text-danger">{copy.addendumPending(pendingAddendum.fromVersion)}</p>
+      <p className="text-xs font-semibold">{copy.addendumText}</p>
+      <blockquote className="whitespace-pre-wrap break-words border-l-4 border-border pl-2" data-testid="hc-report-addendum-text">{pendingAddendum.text}</blockquote>
+      {pendingAddendum.changes.length > 0 && <><p className="text-xs font-semibold">{copy.addendumChanges}</p>
+        <ul className="list-disc pl-5" data-testid="hc-report-addendum-changes">{pendingAddendum.changes.map(line => <li key={line}>{line}</li>)}</ul></>}
+      {onAckAddendum && <button type="button" className="btn-ghost min-h-11" data-testid="hc-report-addendum-ack" onClick={onAckAddendum}>{copy.addendumAck}</button>}
+    </div>}
     <pre className="whitespace-pre-wrap break-words font-sans text-sm" data-testid={`${testId}-text`}>{renderHistory(history, { language, sections })}</pre>
     {onOpenHistory && <button type="button" className="btn-ghost min-h-11" onClick={onOpenHistory}>{copy.open}</button>}
   </aside>;

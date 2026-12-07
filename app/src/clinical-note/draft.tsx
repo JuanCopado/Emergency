@@ -34,6 +34,8 @@ export type McdtCard = {
   sourceReference:string;findings?:string;impression?:string;
 };
 export type OcrOriginal = { document: string; name: string; page: number; image: Blob };
+/** Work 07/12 (d8bbf696): text the clinician appended, kept verbatim across a history change and awaiting its own review. */
+export type HcReportAddendum = { text: string; fromVersion: string; changes: string[] };
 export type Draft = {
   planFactReceipts:PlanFactReceipt[];planFactSourceRevision:number;
   adultPlanCondition:string; adultPlanDrafts:Record<string,EpisodePlanSlot>;
@@ -70,7 +72,7 @@ export type Draft = {
   integratedTransferUndo: { fields: WorkspaceUndo['fields']; before: IntegrationCollectionSnapshot; applied: IntegrationCollectionSnapshot } | null;
   hcLibre: HcLibreSlot;
   // Work 07/12: the history version a discharge report was taken from (null for a report written by hand).
-  hcReport: { version: string; hash: string; text: string } | null;
+  hcReport: { version: string; hash: string; text: string; addendum?: HcReportAddendum | null } | null;
   ocrOriginals: Record<string, OcrOriginal>;
 };
 let sequence = 0;

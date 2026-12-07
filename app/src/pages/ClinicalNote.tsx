@@ -153,6 +153,12 @@ const CLASSIC_ENTRY_COPY = {
   zh: { title: '经典病历（可选）：文档、OCR 与分栏提取', intro: '本次就诊的主入口是上方的临床病史。这些工具仅填充经典病历分栏，不会修改上方病史。' },
 } as const;
 
+/** Lines of the newer history document that were not in the one the report came from (shown, never applied). */
+function historyChanges(before:string,after:string):string[]{
+  const old=new Set(before.split('\n').map(line=>line.trim()).filter(Boolean));
+  return after.split('\n').map(line=>line.trim()).filter(line=>line&&!old.has(line));
+}
+
 export default function ClinicalNote(){
   return <ClinicalNoteDraftScope><ClinicalNoteEditor /></ClinicalNoteDraftScope>;
 }
@@ -330,6 +336,10 @@ function ClinicalNoteEditor(){
  // Work 07/12 (2e6fbe9c): no global confirmation; text appended after the history is kept by «Usar como informe», an edit
  // inside the history text keeps export blocked until the clinician redoes the report.
  const hcReportStale:'inserted'|'appended'|'edited'|null=hcReportLinked&&!hcReportCurrent?(discharge.report===hcReport?.text?'inserted':discharge.report.startsWith(hcReport?.text??'\u0000')?'appended':'edited'):null;
+ // Work 07/12 (d8bbf696): text appended against an older history and kept by «Usar como informe» may contradict the new
+ // facts. It is never altered; it blocks export until the clinician reviews it specifically or removes it from the report.
+ const hcReportTail=hcReport&&discharge.report.startsWith(hcReport.text)?discharge.report.slice(hcReport.text.length):null;
+ const hcAddendumPending=hcReportCurrent&&hcReport?.addendum&&!(hcReportTail!==null&&!hcReportTail.trim())?hcReport.addendum:null;
  const [draftKind,setDraftKind]=useNoteDraftField('draftKind'); const [draftName,setDraftName]=useNoteDraftField('draftName');
  const [draftOfficial,setDraftOfficial]=useNoteDraftField('draftOfficial'); const [draftAi,setDraftAi]=useNoteDraftField('draftAi');
  const [uploadName,setUploadName]=useNoteDraftField('uploadName'); const [apiBusy,setApiBusy]=useState(false);
@@ -361,7 +371,7 @@ function ClinicalNoteEditor(){
  const busy=apiBusy||diagnosticBusy||therapyBusy!==null;
  const numericStop=Boolean(age.trim()) && (numberOrNull(age)===null || (numberOrNull(age) ?? 0)<0);
  const assessmentLanguageChanged=Boolean(assessment&&assessmentLanguage!==noteLanguage);
- const baseExportBlocked=Boolean(hcReportStale)||numericStop||privacyStop||!privacyAck||!clinicianReviewed||pending>0||busy||assessmentLanguageChanged;
+ const baseExportBlocked=Boolean(hcReportStale)||Boolean(hcAddendumPending)||numericStop||privacyStop||!privacyAck||!clinicianReviewed||pending>0||busy||assessmentLanguageChanged;
  const weightNumber=numberOrNull(therapyWeight);
  const therapyWeightInvalid=Boolean(therapyWeight.trim())&&(weightNumber===null||weightNumber<=0);
  const therapyContext:TherapyContext={weight_kg:weightNumber,allergies_reviewed:therapyAllergiesReviewed};
@@ -464,7 +474,14 @@ function ClinicalNoteEditor(){
    if(discharge.report.trim()&&appended===null) return 'exists';
    if(appended!==null&&hcReport?.version===source?.version&&hcReport?.hash===source?.hash&&hcReport?.text===text) return 'exists';
    setDischarge(current=>({...current,report:text+(appended??'')}));
-   setHcReport(source?{...source,text}:null);
+   // Work 07/12 (d8bbf696): kept text written against the previous history is flagged with the lines that changed since.
+   const previous=hcReport;
+   const keptAddendum=appended&&appended.trim()&&previous?{
+     text:appended.replace(/^\n+/,''),
+     fromVersion:previous.addendum?.fromVersion??previous.version,
+     changes:[...new Set([...(previous.addendum?.changes??[]),...historyChanges(previous.text,text)])].slice(0,12),
+   }:null;
+   setHcReport(source?{...source,text,addendum:keptAddendum}:null);
    touchDischarge();
    return appended===null?'added':appended?'updatedKept':'updated';
  }
@@ -1141,7 +1158,7 @@ function ClinicalNoteEditor(){
     <button className="btn-primary ms-2 mt-4" onClick={()=>setTab('export')}>{ui('Revisar y exportar')}</button>
    </section>}
    {tab==='export'&&<section className={card}><h2 className="text-lg font-bold">{ui("Revisão e exportação")}</h2>
-    <div className="mt-3"><EpisodeHistoryProjection sections={HC_SECTIONS} testId="hc-projection-export" notInExport={!hcReportCurrent} staleReport={hcReportStale}onOpenHistory={()=>setTab('text')}/></div>
+    <div className="mt-3"><EpisodeHistoryProjection sections={HC_SECTIONS} testId="hc-projection-export" notInExport={!hcReportCurrent} staleReport={hcReportStale} pendingAddendum={hcAddendumPending} onAckAddendum={()=>setHcReport(current=>current?{...current,addendum:null}:current)} onOpenHistory={()=>setTab('text')}/></div>
     <FinalTextExportNotice current={{chief,hpi,pmh,meds,allergies,exam,problems,plan}} finalCurrent={finalCurrent} structuredPlanActive={Boolean(therapeuticPlan)} structuredPlanTransferState={structuredPlanTransferState} onReviewStructuredPlan={reviewStructuredPlan} onReview={reviewFinalText}/>
     <div className="mt-4 grid gap-2 text-sm">
     <label className="flex items-center gap-2"><input type="checkbox" checked={privacyAck} onChange={e=>changePrivacy(e.target.checked)}/>{ui("Identificadores diretos removidos; texto livre, metadados e privacidade revistos.")}</label>
