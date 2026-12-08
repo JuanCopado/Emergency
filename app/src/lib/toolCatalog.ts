@@ -35,7 +35,7 @@ export const TOOLS: readonly Tool[] = [
     aliases: 'plan planes tratamiento tratamientos patologia adulto simulacion treatment plans' },
   // #209 direct access: searches existing plans, guides and procedures; navigation only.
   { to: '/direct-access', icon: 'search', group: 'care', label: 'Acceso directo por cuadro clínico',
-    aliases: 'acceso directo cuadro cuadros patologia patologias sindrome sintoma sintomas buscador plan guia diagnostico urgencias' },
+    aliases: 'acceso directo cuadro cuadros patologia patologias sindrome sintoma sintomas buscador plan guia diagnostico urgencias acesso direto quadro clinico sintomas direct access condition symptom' },
   { to: '/settings', icon: 'settings', group: 'app', aliases: 'ajustes configuracion idioma tema settings preferencias', labelKey: 'nav.settings' },
   { to: '/about', icon: 'info', group: 'app', aliases: 'acerca aviso legal about legal', labelKey: 'nav.about' },
 ];

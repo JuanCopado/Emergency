@@ -8,6 +8,9 @@ import { adultSources, adultSourceFor } from '../treatment-plans/adultPlanModel'
 import CompleteAcutePlan from '../treatment-plans/CompleteAcutePlan';
 import CompleteFourPlan from '../treatment-plans/CompleteFourPlan';
 import CompleteFrequentPlan from '../treatment-plans/CompleteFrequentPlan';
+import {useTranslation} from 'react-i18next';
+import '../i18n';
+import {HTML_LANG,UI_PARAM,baseLang,copyFor,coveredLang,languageLabel,type CoveredLang} from '../direct-access/copy';
 import {frequentCatalog} from '../treatment-plans/frequentCatalog';
 const catalog=[...adultSources,...frequentCatalog];
 
@@ -55,10 +58,7 @@ function AdultTreatmentPlanEpisode(){
   // No operational consumer exists for the draft HC-LIBRE contract. Prevent mixed episodes
   // from falling through to an older quick-note or saved plan context.
   if(draft.hcLibre.state.docs.length || draft.hcLibre.draft.trim() || draft.hcLibre.withdrawn.length)
-    return withRequest(<>{caseBar}<section className="card p-4" role="status"><h1>Historia libre pendiente de integración</h1>
-      <p>El contrato de transferencia está en borrador. Este episodio conserva la historia y no permite calcular un plan desde ella.</p>
-      <EpisodeHistoryPlanFacts/>
-      <Link to="/clinical-note">Volver a la historia del episodio</Link></section></>);
+    return withRequest(<>{caseBar}<HistoryBlock/></>);
   if(frequentCatalog.some(item=>item.key===condition))return withRequest(<>{caseBar}<CompleteFrequentPlan key={condition+episodeVersion} episode={episode} condition={condition} catalog={catalog} caseText={caseText} onCaseChange={setCaseText} onConditionChange={setCondition}/></>);
   if(source && ['sepsis-shock','edema-agudo-pulmon'].includes(source.key)) return withRequest(<>{caseBar}<CompleteAcutePlan key={source.key+episodeVersion} episode={episode}
     source={source} catalog={catalog} caseText={caseText} onCaseChange={setCaseText} onConditionChange={setCondition}/></>);
@@ -88,5 +88,26 @@ function PlanRequest({keys,apply}:{keys:string[];apply:(key:string)=>void}){
     const next=new URLSearchParams(params);next.delete('plan');setParams(next,{replace:true});
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[requested]);
-  return unknown?<p role="status" className="mx-auto mb-4 max-w-5xl rounded-xl border border-warn p-3" data-testid="plan-request-unknown">El plan solicitado no existe en el catálogo; no se ha seleccionado ninguno.</p>:null;
+  const flow=useFlowLang();
+  return unknown?<p role="status" lang={HTML_LANG[flow.lang]} className="mx-auto mb-4 max-w-5xl rounded-xl border border-warn p-3" data-testid="plan-request-unknown"><FlowFallback flow={flow}/>{copyFor(flow.lang)('unknownPlan')}</p>:null;
+}
+
+/** Interface language of the plan-entry messages: the active es/pt-PT/en locale; under an uncovered locale, the language chosen
+ *  explicitly in direct access (?ui=) or Spanish, always with a visible fallback note (never a silent switch). */
+type FlowLang={lang:CoveredLang;fallbackFrom:string|null};
+function useFlowLang():FlowLang{
+  const {i18n}=useTranslation();const [params]=useSearchParams();
+  const active=i18n.resolvedLanguage??i18n.language;const covered=coveredLang(active);
+  if(covered)return {lang:covered,fallbackFrom:null};
+  return {lang:coveredLang(params.get(UI_PARAM)??'')??'es',fallbackFrom:baseLang(active)};
+}
+function FlowFallback({flow}:{flow:FlowLang}){
+  return flow.fallbackFrom?<span className="block text-sm" role="note" data-testid="plan-language-fallback">{languageLabel(flow.fallbackFrom)} → {languageLabel(flow.lang)}</span>:null;
+}
+function HistoryBlock(){
+  const flow=useFlowLang();const t=copyFor(flow.lang);
+  return <section className="card p-4" role="status" lang={HTML_LANG[flow.lang]} data-testid="plan-history-block"><FlowFallback flow={flow}/><h1>{t('hcBlockTitle')}</h1>
+    <p>{t('hcBlockBody')}</p>
+    <EpisodeHistoryPlanFacts/>
+    <Link to="/clinical-note">{t('hcBlockBack')}</Link></section>;
 }

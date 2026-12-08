@@ -14,7 +14,7 @@ export type GuideKind = 'cuadro' | 'soporte' | 'imagen' | 'procedimiento' | 'pue
 export type Population = 'adulto' | 'pediatrico' | 'general';
 export type DirectEntry =
   | { type: 'plan'; id: string; title: string; moduleId: string | null; population: 'adulto'; clinicalStatus: string; runtimeAllowed: false; terms: string }
-  | { type: 'guide'; id: string; title: string; kind: GuideKind; population: Population; reviewStatus: 'green' | 'yellow' | 'red'; planKeys: string[]; terms: string }
+  | { type: 'guide'; id: string; title: string; titles: { es: string; pt: string; en: string }; kind: GuideKind; population: Population; reviewStatus: 'green' | 'yellow' | 'red'; planKeys: string[]; terms: string }
   | { type: 'procedure'; id: string; title: string; family: string; population: Population; terms: string };
 
 export const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -62,7 +62,7 @@ const MODULE_TERMS: Record<string, string> = {
   'acute-abdomen': 'dolor abdominal dor abdominal abdomen agudo', 'acute-mesenteric-ischemia': 'dolor abdominal isquemia mesenterica',
   'abdominal-aortic-aneurysm': 'dolor abdominal dolor lumbar aneurisma', pancreatitis: 'dolor abdominal pancreatitis',
   'pediatric-abdominal-surgical-emergencies': 'dolor abdominal nino apendicitis invaginacion',
-  'urologic-emergencies': 'disuria infeccion urinaria itu colico renal dolor lumbar', 'upper-gi-bleeding': 'hematemesis melenas hemorragia digestiva',
+  'urologic-emergencies': 'disuria infeccion urinaria itu colico renal colica renal dolor lumbar', 'upper-gi-bleeding': 'hematemesis melenas hemorragia digestiva',
   'lower-gi-bleeding': 'rectorragia hematoquecia hemorragia digestiva', 'undifferentiated-shock': 'hipotension shock choque',
   'cardiogenic-shock': 'hipotension shock cardiogenico', 'pediatric-shock': 'hipotension shock nino',
   'altered-consciousness': 'confusion coma alteracion de la conciencia estupor', delirium: 'confusion agitacion delirium',
@@ -86,7 +86,7 @@ const PLAN_TERMS: Record<string, string> = {
   bradicardia: 'bradicardia bloqueo av sincope', 'ictus-isquemico': 'ictus avc deficit focal hemiparesia afasia codigo ictus',
   'asma-adulto': 'asma broncoespasmo disnea sibilancias', 'epoc-agudizado': 'epoc dpoc disnea',
   'nac-no-grave': 'neumonia pneumonia nac tos fiebre', 'cistitis-no-complicada': 'itu infeccion urinaria disuria cistite',
-  'pielonefritis-estable': 'itu infeccion urinaria fiebre dolor lumbar', 'colico-renal': 'colico nefritico litiasis dolor lumbar',
+  'pielonefritis-estable': 'itu infeccion urinaria fiebre dolor lumbar', 'colico-renal': 'colico nefritico colica renal litiasis dolor lumbar lombar',
   'lumbalgia-aguda': 'dolor lumbar lumbago lombalgia', 'migrana-aguda': 'cefalea cefaleia migrana enxaqueca',
   'urticaria-aguda': 'habones prurito urticaria', 'anafilaxia-adulto': 'anafilaxia alergia grave angioedema',
   'hipoglucemia-adulto': 'hipoglucemia hipoglicemia', 'gastroenteritis-adulto': 'diarrea vomitos deshidratacion gastroenteritis',
@@ -107,7 +107,8 @@ export const PLAN_ENTRIES: DirectEntry[] = [...adultSources, ...frequentCatalog]
 export const GUIDE_ENTRIES: DirectEntry[] = canonicalGuides.map(guide => {
   const localized = titleTable[guide.id] ?? [];
   return {
-    type: 'guide' as const, id: guide.id, title: localized[0] ?? guide.title, kind: guideKind(guide.id, guide.format),
+    type: 'guide' as const, id: guide.id, title: localized[0] ?? guide.title,
+    titles: { es: localized[0] ?? guide.title, pt: localized[1] ?? guide.title, en: guide.title }, kind: guideKind(guide.id, guide.format),
     population: guidePopulation(guide.id), reviewStatus: guide.status,
     planKeys: PLAN_ENTRIES.filter(plan => plan.type === 'plan' && plan.moduleId === guide.id).map(plan => plan.id),
     terms: fold(`${localized.join(' ')} ${guide.title} ${guide.id.replace(/-/g, ' ')} ${MODULE_TERMS[guide.id] ?? ''}`),

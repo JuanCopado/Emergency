@@ -11,6 +11,7 @@ import homeCoverCopy from './homeCover.locales.json';
 import './clinical-minimal.css';
 import { useTherapyCopy } from '../clinical-note/therapyCopy';
 import { QuickAccess } from '../components/QuickAccess';
+import { COVERED_LANGS, HTML_LANG, copyTable, coveredLang } from '../direct-access/copy';
 
 const GROUP_ICON: Record<string, IconName> = { vasoactive: 'heart', sedation: 'moon' };
 
@@ -92,7 +93,10 @@ export default function Home() {
         </ul>
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold uppercase tracking-wide text-muted">{cover.more}</span>
-          <Link to="/direct-access" className="btn-ghost" data-testid="home-direct-access">Acceso directo por cuadro clínico</Link>
+          <Link to="/direct-access" className="btn-ghost" data-testid="home-direct-access">{(code => code
+            ? <span lang={HTML_LANG[code]}>{copyTable[code].title}</span>
+            // Uncovered locale: name the screen in its three available languages, explicitly tagged; never a silent fallback.
+            : COVERED_LANGS.map((lang, index) => <span key={lang} lang={HTML_LANG[lang]}>{index > 0 && ' · '}{copyTable[lang].title}</span>))(coveredLang(i18n.resolvedLanguage))}</Link>
           <Link to="/clinical-note#treatment" className="btn-ghost">{therapyCopy.navigationTreatment}</Link>
           {import.meta.env.DEV && <Link to="/treatment-plans" className="btn-ghost" data-testid="home-treatment-plans">{cover.adultPlans}</Link>}
           <Link to="/corticosteroids" className="btn-ghost">{t('home.corticosteroids')}</Link>
