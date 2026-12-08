@@ -92,6 +92,7 @@ export default function Home() {
         </ul>
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold uppercase tracking-wide text-muted">{cover.more}</span>
+          <Link to="/direct-access" className="btn-ghost" data-testid="home-direct-access">Acceso directo por cuadro clínico</Link>
           <Link to="/clinical-note#treatment" className="btn-ghost">{therapyCopy.navigationTreatment}</Link>
           {import.meta.env.DEV && <Link to="/treatment-plans" className="btn-ghost" data-testid="home-treatment-plans">{cover.adultPlans}</Link>}
           <Link to="/corticosteroids" className="btn-ghost">{t('home.corticosteroids')}</Link>

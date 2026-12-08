@@ -1,6 +1,6 @@
 import {EpisodeHistoryPlanFacts} from '../clinical-note/history/EpisodeHistoryProjection';
-import {Link} from 'react-router-dom';
-import { useMemo, useState } from 'react';
+import {Link,useInRouterContext,useSearchParams} from 'react-router-dom';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import {ClinicalNoteDraftScope,useClinicalNoteDraft,useNoteDraftField} from '../clinical-note/draft';
 import {episodePlanFacts} from '../treatment-plans/episodePlanFacts';
 import EpisodeFactsPanel from '../treatment-plans/EpisodeFactsPanel';
@@ -39,6 +39,9 @@ function AdultTreatmentPlanEpisode(){
     }else writeCondition(next);
   };
   const [caseText,setCaseText]=useState('');
+  // #209 direct access: «?plan=<key>» selects an existing plan through the same setCondition (PLAN-05 rules apply).
+  const inRouter=useInRouterContext();
+  const withRequest=(node:ReactNode)=><>{inRouter&&<PlanRequest keys={catalog.map(item=>item.key)} apply={setCondition}/>}{node}</>;
   const source=adultSourceFor(condition);
   const titleOf=(key:string)=>catalog.find(item=>item.key===key)?.title??key;
   const caseBar=<section className="mx-auto mb-4 max-w-5xl space-y-2 rounded-xl border border-border p-3" aria-label="Caso en evaluación" data-testid="plan-case-bar">
@@ -52,16 +55,16 @@ function AdultTreatmentPlanEpisode(){
   // No operational consumer exists for the draft HC-LIBRE contract. Prevent mixed episodes
   // from falling through to an older quick-note or saved plan context.
   if(draft.hcLibre.state.docs.length || draft.hcLibre.draft.trim() || draft.hcLibre.withdrawn.length)
-    return <>{caseBar}<section className="card p-4" role="status"><h1>Historia libre pendiente de integración</h1>
+    return withRequest(<>{caseBar}<section className="card p-4" role="status"><h1>Historia libre pendiente de integración</h1>
       <p>El contrato de transferencia está en borrador. Este episodio conserva la historia y no permite calcular un plan desde ella.</p>
       <EpisodeHistoryPlanFacts/>
-      <Link to="/clinical-note">Volver a la historia del episodio</Link></section></>;
-  if(frequentCatalog.some(item=>item.key===condition))return <>{caseBar}<CompleteFrequentPlan key={condition+episodeVersion} episode={episode} condition={condition} catalog={catalog} caseText={caseText} onCaseChange={setCaseText} onConditionChange={setCondition}/></>;
-  if(source && ['sepsis-shock','edema-agudo-pulmon'].includes(source.key)) return <>{caseBar}<CompleteAcutePlan key={source.key+episodeVersion} episode={episode}
-    source={source} catalog={catalog} caseText={caseText} onCaseChange={setCaseText} onConditionChange={setCondition}/></>;
-  if(source) return <>{caseBar}<CompleteFourPlan key={source.key+episodeVersion} episode={episode} source={source} catalog={catalog} caseText={caseText}
-    onCaseChange={setCaseText} onConditionChange={setCondition}/></>;
-  return <div className="mx-auto max-w-5xl space-y-5 pb-8" data-testid="adult-treatment-plans">
+      <Link to="/clinical-note">Volver a la historia del episodio</Link></section></>);
+  if(frequentCatalog.some(item=>item.key===condition))return withRequest(<>{caseBar}<CompleteFrequentPlan key={condition+episodeVersion} episode={episode} condition={condition} catalog={catalog} caseText={caseText} onCaseChange={setCaseText} onConditionChange={setCondition}/></>);
+  if(source && ['sepsis-shock','edema-agudo-pulmon'].includes(source.key)) return withRequest(<>{caseBar}<CompleteAcutePlan key={source.key+episodeVersion} episode={episode}
+    source={source} catalog={catalog} caseText={caseText} onCaseChange={setCaseText} onConditionChange={setCondition}/></>);
+  if(source) return withRequest(<>{caseBar}<CompleteFourPlan key={source.key+episodeVersion} episode={episode} source={source} catalog={catalog} caseText={caseText}
+    onCaseChange={setCaseText} onConditionChange={setCondition}/></>);
+  return withRequest(<div className="mx-auto max-w-5xl space-y-5 pb-8" data-testid="adult-treatment-plans">
     <header className="space-y-2"><h1 className="text-2xl font-bold">Plan de urgencias del adulto por patología</h1>
       <p>18 planes: seis candidatos ya aceptados y doce nuevos. Tratamientos, dosis, cuidados y seguimiento juntos; una revisión del conjunto por caso.</p>
       <p className="rounded-xl border border-warn p-3 font-semibold">Solo evaluación sintética local. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.</p></header>
@@ -71,5 +74,19 @@ function AdultTreatmentPlanEpisode(){
         {catalog.map(s=><option key={s.key} value={s.key}>{s.title}</option>)}</select></label>
       <p>Elige una patología. El conjunto dependerá de la rama clínica, los datos revisados y las contraindicaciones; no se administran todas las alternativas del catálogo.</p>
     </section>
-  </div>;
+  </div>);
+}
+
+/** Applies a «?plan=<key>» request once, then removes it from the URL. Unknown keys select nothing and say so. */
+function PlanRequest({keys,apply}:{keys:string[];apply:(key:string)=>void}){
+  const [params,setParams]=useSearchParams();
+  const requested=params.get('plan');
+  const [unknown,setUnknown]=useState('');
+  useEffect(()=>{
+    if(!requested)return;
+    if(keys.includes(requested)){setUnknown('');apply(requested);}else setUnknown(requested);
+    const next=new URLSearchParams(params);next.delete('plan');setParams(next,{replace:true});
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[requested]);
+  return unknown?<p role="status" className="mx-auto mb-4 max-w-5xl rounded-xl border border-warn p-3" data-testid="plan-request-unknown">El plan solicitado no existe en el catálogo; no se ha seleccionado ninguno.</p>:null;
 }
