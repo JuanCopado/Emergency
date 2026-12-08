@@ -78,6 +78,40 @@ const MODULE_TERMS: Record<string, string> = {
   'trauma-major-hemorrhage': 'trauma hemorragia politrauma', 'pediatric-major-trauma': 'trauma nino politrauma',
   'hypertensive-emergencies': 'hipertension crisis hipertensiva', 'electrolytes': 'potasio sodio electrolitos',
   'alcohol-withdrawal': 'abstinencia alcohol temblor', 'dvt': 'tvp trombosis venosa edema pierna',
+  // Guide-only conditions (no interactive plan): navigation synonyms only (es/pt/en), never clinical content.
+  'arrhythmias-cardiac-arrest': 'parada cardiaca paragem pcr rcp reanimacion arritmia cardiac arrest cpr',
+  'adult-cardiac-arrest': 'parada cardiaca paragem pcr rcp reanimacion cardiac arrest cpr',
+  'sodium-emergencies': 'sodio hiponatremia hipernatremia hyponatremia hypernatremia',
+  'potassium-emergencies': 'potasio potassio hiperpotasemia hipopotasemia hiperpotassemia hipopotassemia hipercaliemia hipocaliemia hyperkalemia hypokalemia',
+  'calcium-magnesium-emergencies': 'calcio magnesio hipercalcemia hipocalcemia hipomagnesemia hypercalcemia hypocalcemia',
+  'pediatric-emergencies': 'urgencias pediatricas urgencias pediatria nino crianca paediatric',
+  'pediatric-cns-infection': 'meningitis encefalitis fiebre nino crianca',
+  'pediatric-hematology-oncology-emergencies': 'neutropenia febril drepanocitosis falciforme leucemia nino crianca',
+  'pediatric-drowning-hypothermia': 'ahogamiento afogamento hipotermia nino crianca drowning',
+  'pediatric-foreign-body-emergencies': 'cuerpo extrano corpo estranho atragantamiento aspiracion ingestion pila nino crianca foreign body',
+  'pediatric-hypertensive-emergency': 'hipertension crisis hipertensiva nino crianca',
+  'pediatric-head-injury': 'tce traumatismo craneoencefalico traumatismo craniano golpe cabeza nino crianca head injury',
+  'pediatric-adrenal-crisis': 'insuficiencia suprarrenal addison nino crianca',
+  'pediatric-electrolyte-emergencies': 'potasio sodio calcio electrolitos nino crianca',
+  'pediatric-blood-transfusion-major-hemorrhage': 'transfusion hemorragia sangrado nino crianca',
+  'pediatric-cardiac-arrest': 'parada cardiaca paragem pcr rcp reanimacion nino crianca cardiac arrest',
+  'smoke-inhalation-toxic-injury': 'humo fumo incendio monoxido carbono cianuro smoke',
+  'traumatic-intracranial-mass-effect': 'tce hematoma epidural subdural herniacion hipertension intracraneal',
+  'adrenal-crisis': 'insuficiencia suprarrenal addison corticoides',
+  'thyroid-storm': 'tirotoxicosis hipertiroidismo tiroides',
+  'myxedema-coma': 'hipotiroidismo mixedema tiroides',
+  'acid-base-emergencies': 'acidosis alcalosis gasometria acido base',
+  'aki-nephrology': 'insuficiencia renal aguda fracaso renal ira lesao renal rinon',
+  rhabdomyolysis: 'rabdomiolisis rabdomiolise cpk ck mioglobinuria',
+  'acute-liver-failure': 'insuficiencia hepatica hepatitis fulminante encefalopatia hepatica higado',
+  'hematology-oncology': 'neutropenia febril oncologia hematologia cancer leucemia',
+  'anticoagulation-reversal': 'anticoagulado anticoagulante warfarina acenocumarol sintrom doac hemorragia',
+  'soft-tissue-infections': 'celulitis celulite absceso abcesso erisipela fascitis necrotizante',
+  'orthopedic-emergencies': 'fractura fratura luxacion sindrome compartimental',
+  'geriatric-emergencies': 'anciano idoso geriatria fragilidad',
+  'environmental-emergencies': 'golpe de calor hipotermia congelacion electrocucion ahogamiento picadura mordedura',
+  'critical-valvular-disease': 'valvulopatia estenosis aortica protesis valvular insuficiencia mitral',
+  'device-complications': 'marcapasos pacemaker dai desfibrilador lvad dispositivo',
 };
 /** Plan aliases (es/pt). Plans are adult-only candidates with their own narrower scope. */
 const PLAN_TERMS: Record<string, string> = {
@@ -127,14 +161,29 @@ const TYPE_RANK = { plan: 0, guide: 1, procedure: 2 } as const;
 const KIND_RANK: Record<GuideKind, number> = { cuadro: 0, soporte: 1, procedimiento: 2, imagen: 3, puerta: 4 };
 
 export type PopulationFilter = 'todos' | 'adulto' | 'pediatrico';
+/** Availability filter: everything, entries with a full interactive plan (plans and their guides), or guides without one. */
+export type Availability = 'todo' | 'plan' | 'guia';
+export const AVAILABILITIES: readonly Availability[] = ['todo', 'plan', 'guia'];
+export const hasFullPlan = (entry: DirectEntry) => entry.type === 'plan' || (entry.type === 'guide' && entry.planKeys.length > 0);
+export const isGuideOnly = (entry: DirectEntry): entry is Extract<DirectEntry, { type: 'guide' }> => entry.type === 'guide' && entry.planKeys.length === 0;
+const matchesAvailability = (entry: DirectEntry, availability: Availability) =>
+  availability === 'todo' || (availability === 'plan' ? hasFullPlan(entry) : isGuideOnly(entry));
+const matchesPopulation = (entry: DirectEntry, population: PopulationFilter) =>
+  population === 'todos' || entry.population === 'general' || entry.population === population;
+
+/** Quick list of existing guides without an interactive plan (no query needed), conditions first, by localized title. */
+export function guideOnlyList(population: PopulationFilter = 'todos', lang: 'es' | 'pt' | 'en' = 'es', index: DirectEntry[] = DIRECT_INDEX) {
+  return index.filter(isGuideOnly).filter(entry => matchesPopulation(entry, population))
+    .sort((a, b) => KIND_RANK[a.kind] - KIND_RANK[b.kind] || a.titles[lang].localeCompare(b.titles[lang], lang));
+}
 
 /** Every query word must match (prefix of a word in the terms). Ranked by title match, then type, then kind. */
-export function searchDirect(query: string, population: PopulationFilter = 'todos', index: DirectEntry[] = DIRECT_INDEX): DirectEntry[] {
+export function searchDirect(query: string, population: PopulationFilter = 'todos', index: DirectEntry[] = DIRECT_INDEX, availability: Availability = 'todo'): DirectEntry[] {
   const words = fold(query).split(/\s+/).filter(word => word.length > 1);
   if (words.length === 0) return [];
   const hit = (text: string, word: string) => text.startsWith(word) || text.includes(` ${word}`) || text.includes(`-${word}`);
   return index
-    .filter(entry => population === 'todos' || entry.population === 'general' || entry.population === population)
+    .filter(entry => matchesPopulation(entry, population) && matchesAvailability(entry, availability))
     .filter(entry => words.every(word => hit(entry.terms, word)))
     .map(entry => ({ entry, title: words.every(word => hit(fold(entry.title), word)) ? 0 : 1 }))
     .sort((a, b) => a.title - b.title || TYPE_RANK[a.entry.type] - TYPE_RANK[b.entry.type]

@@ -22,7 +22,8 @@ import { useClinicalUi } from '../i18n/useClinicalUi';
 import { useReferencesChrome } from './referencesChrome';
 import CountryReferences from '../components/CountryReferences';
 import { useMemo, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
+import { HTML_LANG, copyFor, coveredLang } from '../direct-access/copy';
 import { clinicalGuides, getClinicalGuide } from '../clinical-guides/guides';
 import { canonicalGuides, getCanonicalGuide, type CanonicalGuide } from '../clinical-guides/canonical';
 import { Icon } from '../components/Icon';
@@ -191,7 +192,10 @@ export default function ClinicalGuides() {
   return (
     <div className="guide-page space-y-4">
       <div className="no-print flex flex-wrap items-center justify-between gap-3">
-        <Link to="/guides" className="btn-ghost">{reviewCopy?.back??tr('← Guías','← Guias','← Guides')}</Link>
+        <div className="flex flex-wrap gap-2">
+          <BackToDirectAccess lang={lang} />
+          <Link to="/guides" className="btn-ghost">{reviewCopy?.back??tr('← Guías','← Guias','← Guides')}</Link>
+        </div>
         <div className="flex flex-wrap gap-2">
         {auditEnabled && canonicalGuide && auditLabels[lang] &&
           <Link className="btn-ghost" data-testid="audit-inline" to={`/guides/${canonicalGuide.id}?reviewLang=${lang}&audit=1`}>{auditLabels[lang]} · PDF</Link>}
@@ -265,4 +269,13 @@ export default function ClinicalGuides() {
       </div>
     </div>
   );
+}
+
+/** Return link to the direct-access search (#209), restoring its query and filters, in the language the search was shown in. */
+function BackToDirectAccess({ lang }: { lang: string }) {
+  const state = useLocation().state as { directAccess?: unknown; ui?: unknown } | null;
+  const target = typeof state?.directAccess === 'string' && state.directAccess.startsWith('/direct-access') ? state.directAccess : null;
+  if (!target) return null;
+  const uiLang = coveredLang(typeof state?.ui === 'string' ? state.ui : '') ?? coveredLang(lang) ?? 'es';
+  return <Link to={target} className="btn-ghost" lang={HTML_LANG[uiLang]} data-testid="guide-back-direct-access">{copyFor(uiLang)('backToSearch')}</Link>;
 }

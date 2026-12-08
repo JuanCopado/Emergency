@@ -145,7 +145,8 @@ describe('#209 i18n · safety states in the active language', () => {
     type('sepsis');
     for (const lang of ['en', 'pt', 'zh', 'es']) {
       await act(async () => { await i18n.changeLanguage(lang); });
-      expect(screen.getByTestId('where').textContent).toBe('/direct-access');
+      // The query now lives in the URL (#209 guide access): the route and the search both survive the change.
+      expect(screen.getByTestId('where').textContent).toBe('/direct-access?q=sepsis');
       expect(screen.getByTestId('hc-probe').textContent).toBe('SYNTHETIC_FREE_HISTORY');
       expect(screen.queryByTestId('plan-case-bar')).toBeNull();
     }
