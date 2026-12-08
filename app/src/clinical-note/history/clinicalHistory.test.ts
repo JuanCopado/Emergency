@@ -248,3 +248,39 @@ describe('Antigravity UX-02 · a value confirmed by the clinician is the only on
     }
   });
 });
+
+// Work 08/12 (PR224 issuecomment-7504433909, Antigravity exports of fae82e32): «Peso 80 kg. ClCr vigente: 45 mL/min. (sustituido por una
+// corrección posterior; ...)» attached the weight mark to the whole fragment, current creatinine clearance included, in the history,
+// the reviewed text and the 7 exports. Each mark now names its field and value, one parenthesis per field; text, source and order are kept.
+describe('Work 08/12 · a reconciliation mark names the field and value it refers to', () => {
+  const run = (middle: string, extra: string[] = []) => {
+    const batches = ['Varón de 62 años con dolor torácico. Peso 78 kg.', middle, 'Pesaje definitivo en báscula: Peso 82 kg.', ...extra];
+    const pending = buildClinicalHistory(stateOf(batches));
+    return buildClinicalHistory(stateOf(batches), [{ field: 'weight', value: '82', fingerprint: pending.reconciliation.weight.fingerprint }]);
+  };
+  const lineOf = (rendered: string, text: string) => rendered.split('\n').find(row => row.includes(text)) ?? '';
+  const weight = { es: '(peso 80 kg: sustituido por una corrección posterior; no se usa en cálculos)', pt: '(peso 80 kg: substituído por uma correção posterior; não é usado em cálculos)',
+    en: '(weight 80 kg: replaced by a later correction; not used for calculations)' };
+  const crcl = { es: 'aclaramiento de creatinina', pt: 'depuração de creatinina', en: 'creatinine clearance' };
+
+  it.each(['Evolución: Peso 80 kg. ClCr vigente: 45 mL/min.', 'Evolución: ClCr vigente: 45 mL/min. Peso 80 kg.'])('%s: only the weight is marked (es, pt, en)', middle => {
+    const history = run(middle);
+    expect(history.reconciliation.crcl.status).toBe('single');
+    const entry = [...Object.values(history.sections).flat(), ...history.vitals, ...history.unclassified].find(item => item.text.includes('ClCr vigente'))!;
+    expect(entry.reconciliation?.marks).toEqual([{ field: 'weight', role: 'superseded', written: '80 kg' }]);
+    for (const language of ['es', 'pt', 'en'] as const) {
+      const row = lineOf(renderHistory(history, { language }), 'ClCr vigente');
+      expect(row, language).toContain(`${middle.replace('Evolución: ', '')} ${weight[language]}`);
+      expect(row, language).not.toContain(crcl[language]);
+      expect(lineOf(renderHistory(history, { language }), '82 kg'), language).toMatch(/\((peso|weight) 82 kg: /);
+    }
+  });
+
+  it('two fields superseded in one fragment get one mark each, in written order of reconciliation', () => {
+    const history = run('Evolución: Peso 80 kg. ClCr vigente: 45 mL/min.', ['Corrección: ClCr 52 mL/min (no 45).']);
+    const row = lineOf(renderHistory(history, { language: 'es' }), 'ClCr vigente');
+    expect(row).toContain('(peso 80 kg: sustituido por una corrección posterior; no se usa en cálculos)');
+    expect(row).toContain('(aclaramiento de creatinina 45 mL/min: sustituido por una corrección posterior; no se usa en cálculos)');
+    expect(row).not.toMatch(/\(peso 80 kg: [^)]*aclaramiento/);
+  });
+});
