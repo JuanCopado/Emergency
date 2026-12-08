@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import i18n from '../i18n';
 import DirectAccess from '../pages/DirectAccess';
 import ClinicalGuides from '../pages/ClinicalGuides';
@@ -13,7 +13,12 @@ beforeEach(async () => { await i18n.changeLanguage('es'); });
 afterEach(async () => { cleanup(); await i18n.changeLanguage('es'); });
 
 const DOSE = /\d\s*(mg|mcg|µg|g\/kg|mg\/kg|mL\/h|ml\/h|UI\/kg|mmol)\b/i;
-function Where() { const location = useLocation(); return <output data-testid="where">{location.pathname}{location.search}</output>; }
+function Where() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  return <><output data-testid="where">{location.pathname}{location.search}</output>
+    <button type="button" data-testid="browser-back" onClick={() => void navigate(-1)}>back</button></>;
+}
 async function renderFlow(lang: string, start = '/direct-access', plansAvailable = true) {
   await i18n.changeLanguage(lang);
   return render(<MemoryRouter initialEntries={[start]}><Where />
@@ -92,23 +97,35 @@ describe('#209 guide access · interface', () => {
     expect(results().every(item => item.querySelector('[data-availability="plan"]'))).toBe(true);
     expect(screen.queryByTestId('direct-guide-pediatric-sepsis')).toBeNull();
   });
-  it('production: a full plan is never advertised as available; guide-only results stay readable', async () => {
-    await renderFlow('es', '/direct-access?q=sepsis', false);
-    expect(screen.getByTestId('direct-availability-plan-sepsis-shock').textContent).toBe(copyTable.es.planUnavailable);
-    expect(screen.getByTestId('direct-guide-pediatric-sepsis').getAttribute('href')).toBe('/guides/pediatric-sepsis');
+  it.each(['es', 'pt', 'en'] as const)('%s production: the filter and badges say "plan in catalogue", never "full plan available"', async lang => {
+    await renderFlow(lang, '/direct-access', false);
+    type('sepsis');
+    const page = screen.getByTestId('direct-access');
+    expect(page.textContent).not.toContain(copyTable[lang].avail_plan);
+    expect(screen.getByLabelText(copyTable[lang].avail_plan_catalog)).toBe(screen.getByTestId('direct-access-availability-plan'));
+    expect(screen.getByTestId('direct-availability-plan-sepsis-shock').textContent).toBe(copyTable[lang].avail_plan_catalog);
+    expect(screen.getByTestId('direct-availability-guide-sepsis-shock').textContent).toBe(copyTable[lang].avail_plan_catalog);
+    expect(screen.getByTestId('direct-plan-unavailable-sepsis-shock').textContent).toBe(copyTable[lang].planUnavailable);
+    expect(screen.getByTestId('direct-plan-sepsis-shock').tagName).toBe('P');
+    fireEvent.click(screen.getByTestId('direct-access-availability-plan'));
+    expect(page.querySelectorAll('a[href^="/treatment-plans"]')).toHaveLength(0);
+    expect(screen.getByTestId('direct-guide-sepsis-shock').getAttribute('href')).toBe('/guides/sepsis-shock');
+  });
+  it('the production label differs from "full plan available" in es/pt/en', () => {
+    for (const lang of ['es', 'pt', 'en'] as const) expect(copyTable[lang].avail_plan_catalog).not.toBe(copyTable[lang].avail_plan);
   });
   it('opens a guide-only condition and returns to the same search, filters restored', async () => {
     await renderFlow('es');
     fireEvent.click(screen.getByLabelText(copyTable.es.popPaediatric));
     fireEvent.click(screen.getByTestId('direct-access-availability-guia'));
     type('cuerpo extraño');
-    expect(screen.getByTestId('where').textContent).toBe('/direct-access?q=cuerpo+extra%C3%B1o&pop=pediatrico&disp=guia');
+    expect(screen.getByTestId('where').textContent).toBe('/direct-access?pop=pediatrico&disp=guia');
     fireEvent.click(screen.getByTestId('direct-guide-pediatric-foreign-body-emergencies'));
     expect(screen.getByTestId('where').textContent).toBe('/guides/pediatric-foreign-body-emergencies');
     const back = await screen.findByTestId('guide-back-direct-access');
     expect(back.textContent).toBe(copyTable.es.backToSearch);
     fireEvent.click(back);
-    expect(screen.getByTestId('where').textContent).toBe('/direct-access?q=cuerpo+extra%C3%B1o&pop=pediatrico&disp=guia');
+    expect(screen.getByTestId('where').textContent).toBe('/direct-access?pop=pediatrico&disp=guia');
     expect((screen.getByTestId('direct-access-input') as HTMLInputElement).value).toBe('cuerpo extraño');
     expect((screen.getByTestId('direct-access-availability-guia') as HTMLInputElement).checked).toBe(true);
     expect((screen.getByLabelText(copyTable.es.popPaediatric) as HTMLInputElement).checked).toBe(true);
@@ -120,7 +137,8 @@ describe('#209 guide access · interface', () => {
     expect(screen.queryByTestId('guide-back-direct-access')).toBeNull();
   });
   it('no result: the empty state is explicit and nothing is inferred', async () => {
-    await renderFlow('es', '/direct-access?disp=guia&q=zzsintetico');
+    await renderFlow('es', '/direct-access?disp=guia');
+    type('zzsintetico');
     expect(screen.getByTestId('direct-access-empty').textContent).toContain(copyTable.es.emptyBody);
     expect(results()).toHaveLength(0);
   });
@@ -128,7 +146,8 @@ describe('#209 guide access · interface', () => {
 
 describe('#209 guide access · languages', () => {
   it.each([['pt', 'Hiperpotassemia'], ['en', 'hyperkalemia']] as const)('%s: labels, guide titles and return link in the active language', async (lang, query) => {
-    await renderFlow(lang, `/direct-access?disp=guia&q=${encodeURIComponent(query)}`);
+    await renderFlow(lang, '/direct-access?disp=guia');
+    type(query);
     expect(screen.getByLabelText(copyTable[lang].avail_guia)).toBeTruthy();
     const badge = screen.getByTestId('direct-availability-guide-potassium-emergencies');
     expect(badge.textContent).toBe(copyTable[lang].avail_guia);
@@ -137,14 +156,33 @@ describe('#209 guide access · languages', () => {
     expect(back.textContent).toBe(copyTable[lang].backToSearch);
     expect(back.getAttribute('lang')).toBe(lang === 'pt' ? 'pt-PT' : 'en');
   });
-  it('zh → Português: the return link keeps the explicitly chosen language', async () => {
+  it.each([['pt', 'pt-PT', 'tiroide'], ['en', 'en', 'thyroid']] as const)('zh → %s: a full return keeps the explicit choice, search and filters (no silent fallback)', async (lang, htmlLang, query) => {
     await renderFlow('zh');
-    fireEvent.click(screen.getByTestId('direct-access-view-pt'));
+    fireEvent.click(screen.getByTestId(`direct-access-view-${lang}`));
+    fireEvent.click(screen.getByLabelText(copyTable[lang].popAdult));
     fireEvent.click(screen.getByTestId('direct-access-availability-guia'));
-    expect(screen.getByTestId('direct-access-status').textContent).toBe(copyTable.pt.browseGuideOnly.replace('{{count}}', '117'));
+    type(query);
     fireEvent.click(screen.getByTestId('direct-guide-thyroid-storm'));
     const back = await screen.findByTestId('guide-back-direct-access');
-    expect([back.textContent, back.getAttribute('lang')]).toEqual([copyTable.pt.backToSearch, 'pt-PT']);
+    expect([back.textContent, back.getAttribute('lang')]).toEqual([copyTable[lang].backToSearch, htmlLang]);
+    fireEvent.click(back);
+    expect(screen.queryByTestId('direct-access-language-choice')).toBeNull();
+    expect(screen.getByTestId('direct-access').getAttribute('data-lang')).toBe(lang);
+    expect(screen.getByTestId('direct-access-language-fallback').textContent).toContain('→');
+    expect(screen.getByTestId('where').textContent).toBe('/direct-access?pop=adulto&disp=guia');
+    expect((screen.getByTestId('direct-access-input') as HTMLInputElement).value).toBe(query);
+    expect((screen.getByTestId('direct-access-availability-guia') as HTMLInputElement).checked).toBe(true);
+    expect((screen.getByLabelText(copyTable[lang].popAdult) as HTMLInputElement).checked).toBe(true);
+    expect(screen.getByTestId('direct-guide-thyroid-storm')).toBeTruthy();
+  });
+  it('zh → pt choice is not reused under another uncovered locale after returning', async () => {
+    await renderFlow('zh');
+    fireEvent.click(screen.getByTestId('direct-access-view-pt'));
+    type('tiroide');
+    fireEvent.click(screen.getByTestId('direct-guide-thyroid-storm'));
+    await act(async () => { await i18n.changeLanguage('ar'); });
+    fireEvent.click(await screen.findByTestId('guide-back-direct-access'));
+    expect(screen.getByTestId('direct-access-language-choice')).toBeTruthy();
   });
   it('changing language keeps the guide-only filter and selects nothing', async () => {
     await renderFlow('es', '/direct-access?disp=guia');
@@ -168,12 +206,49 @@ describe('#209 guide access · keyboard and ARIA', () => {
     expect([status.getAttribute('role'), status.getAttribute('aria-live')]).toEqual(['status', 'polite']);
     expect(status.textContent).toContain('117');
   });
-  it('typing by keyboard keeps every character and mirrors the query into the URL', async () => {
+  it('typing by keyboard keeps every character and never writes the query into the URL', async () => {
     const user = userEvent.setup();
     await renderFlow('es');
     await user.type(screen.getByTestId('direct-access-input'), 'hiperpotasemia');
     expect((screen.getByTestId('direct-access-input') as HTMLInputElement).value).toBe('hiperpotasemia');
-    expect(screen.getByTestId('where').textContent).toBe('/direct-access?q=hiperpotasemia');
+    expect(screen.getByTestId('where').textContent).toBe('/direct-access');
     expect(screen.getByTestId('direct-guide-potassium-emergencies')).toBeTruthy();
+  });
+});
+
+describe('#209 guide access · privacy of the free-text query (C22)', () => {
+  const SYNTHETIC = 'cuerpo extraño';
+  const hrefs = () => [...document.querySelectorAll('a')].map(anchor => decodeURIComponent(anchor.getAttribute('href') ?? ''));
+  it('the free text never reaches the URL: not while typing, not on the guide, not after returning', async () => {
+    await renderFlow('es', '/direct-access?disp=guia');
+    type(SYNTHETIC);
+    expect(screen.getByTestId('where').textContent).toBe('/direct-access?disp=guia');
+    const link = screen.getByTestId('direct-guide-pediatric-foreign-body-emergencies');
+    expect(link.getAttribute('href')).toBe('/guides/pediatric-foreign-body-emergencies');
+    expect(hrefs().filter(href => /cuerpo|extra/i.test(href))).toEqual([]);
+    fireEvent.click(link);
+    expect(screen.getByTestId('where').textContent).toBe('/guides/pediatric-foreign-body-emergencies');
+    const back = await screen.findByTestId('guide-back-direct-access');
+    expect(back.getAttribute('href')).toBe('/direct-access?disp=guia');
+    expect(hrefs().filter(href => /cuerpo|extra/i.test(href))).toEqual([]);
+    fireEvent.click(back);
+    expect(screen.getByTestId('where').textContent).toBe('/direct-access?disp=guia');
+    expect((screen.getByTestId('direct-access-input') as HTMLInputElement).value).toBe(SYNTHETIC);
+  });
+  it('browser back from the guide restores the query from history state, not from the URL', async () => {
+    await renderFlow('es');
+    fireEvent.click(screen.getByTestId('direct-access-availability-guia'));
+    type('tormenta tiroidea');
+    fireEvent.click(screen.getByTestId('direct-guide-thyroid-storm'));
+    expect(await screen.findByTestId('guide-back-direct-access')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('browser-back'));
+    expect(screen.getByTestId('where').textContent).toBe('/direct-access?disp=guia');
+    expect((await screen.findByTestId('direct-access-input') as HTMLInputElement).value).toBe('tormenta tiroidea');
+    expect(screen.getByTestId('direct-guide-thyroid-storm')).toBeTruthy();
+  });
+  it('a q parameter in an incoming link is ignored and removed from the URL', async () => {
+    await renderFlow('es', '/direct-access?q=SINTETICO_TOKEN_7f3a&disp=guia');
+    expect((screen.getByTestId('direct-access-input') as HTMLInputElement).value).toBe('');
+    expect(screen.getByTestId('where').textContent).toBe('/direct-access?disp=guia');
   });
 });
