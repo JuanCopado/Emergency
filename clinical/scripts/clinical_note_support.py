@@ -518,7 +518,8 @@ def _hc_stale_values(reviewed_text):
         # (valor vigente…)»): every marked value is read, not only the first.
         for mark in _HC_STALE_MARK.finditer(line):
             before = re.sub(r"\[[^\]]*\]", " ", line[:mark.start()]).rstrip()
-            value = re.search(rf"({_HC_NUMBER})\s*[^\d\s]*\s*$", before)
+            # Work C9: a recognised unit is read with its inner spaces («28 mL / min»); any other unit is one token, as before.
+            value = re.search(rf"({_HC_NUMBER})(?:{_HC_UNIT.pattern}|\s*[^\d\s]*)\s*$", before)
             keywords = _hc_keywords(before[:value.start()]) if value else []
             if keywords:
                 stale.setdefault(keywords[-1][2], set()).add(_hc_number(value.group(1)))
