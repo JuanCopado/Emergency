@@ -304,14 +304,20 @@ describe('issue #209 · K value check in the guide DOM', () => {
     expect(screen.getByTestId('potassium-order-blocked')).toBeInTheDocument();
   });
 
-  it.each(LANGUAGES.filter((l) => !['es', 'pt', 'en', 'zh'].includes(l.code)).map((l) => l.code))('%s · labels in the active language, clinical branch marked pending, no English paragraphs', async (code) => {
+  it.each(LANGUAGES.filter((l) => !['es', 'pt', 'en', 'zh'].includes(l.code)).map((l) => l.code))('%s · labels in the active language, canonical K 1.2 paragraphs as unreviewed draft (DEC-209-A phase 2), no English paragraphs', async (code) => {
     await act(async () => { await i18n.changeLanguage(code); });
     view('potassium-emergencies', code);
     const table = copyTable as unknown as Record<string, Record<string, string>>;
     expect(screen.getByTestId('potassium-check')).toHaveTextContent(table[code]!.title!);
     enter({ value: '1.2', lower: '3.5', upper: '5.1' });
     expect(screen.getByTestId('potassium-direction')).toHaveTextContent(table[code]!.hypo!);
-    expect(screen.getByTestId('potassium-blocks-pending')).toBeInTheDocument();
+    const result = screen.getByTestId('potassium-result');
+    expect(within(result).getByTestId('potassium-draft-tag')).toHaveTextContent(table[code]!.draftTag!);
+    const items = within(within(result).getByTestId('potassium-blocks')).getAllByRole('listitem').map((li) => li.textContent ?? '');
+    const { general, hypo } = POTASSIUM_BLOCKS.adult;
+    expect(items).toHaveLength(general.length + hypo.length);
+    expect(items.at(-1)).toBe(translationCatalog['potassium-emergencies']!.locales[code]!.blocks[hypo[0]!]!.text);
+    expect(protectedTokens(items.at(-1)!)).toBe(protectedTokens(canonicalBlocks(getCanonicalGuide('potassium-emergencies')!.sectionBody)[hypo[0]!]!));
     expect(screen.getByTestId('potassium-check').textContent).not.toContain('For hypokalemia');
     expect(screen.getByTestId('potassium-immediate')).toHaveTextContent(table[code]!.immediateTitle!);
     const protocolBox = screen.getByTestId('potassium-protocol');
@@ -325,6 +331,19 @@ describe('issue #209 · K value check in the guide DOM', () => {
       expect(li.textContent).not.toContain(text.en!.slice(0, 30));
     });
     expect(screen.getByTestId('potassium-order-blocked')).toHaveTextContent(table[code]!.orderBlocked!);
+  });
+
+  it('a draft whose numbers no longer match is withdrawn: K 1.2 paragraphs fall back to the pending notice, never to English', async () => {
+    await act(async () => { await i18n.changeLanguage('ru'); });
+    const entry = translationCatalog['potassium-emergencies']!.locales.ru!;
+    const original = entry.blocks[4]!.text;
+    try {
+      entry.blocks[4]!.text = original.replace('10 mmol/h', '20 mmol/h');
+      view('potassium-emergencies', 'ru');
+      enter({ value: '1.2', lower: '3.5', upper: '5.1' });
+      expect(screen.getByTestId('potassium-blocks-pending')).toBeInTheDocument();
+      expect(screen.getByTestId('potassium-check').textContent).not.toContain('For hypokalemia');
+    } finally { entry.blocks[4]!.text = original; }
   });
 
   const adultSteps = protocol.adult.map((st) => st.id), childSteps = protocol.pediatric.map((st) => st.id);
