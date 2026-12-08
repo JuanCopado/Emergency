@@ -5,7 +5,7 @@ import { emptyHcLibreSlot, useOptionalNoteDraftField, type HcLibreSlot } from '.
 import { replacedValues, type ReconFieldState } from '../factReconciliation';
 import { newDocId } from '../integration/ingest';
 import { buildClinicalHistory, changedSections, HC_SECTIONS, type Entry, type HcSectionId } from './clinicalHistory';
-import { hcLabels, renderHistory, type HcLanguage } from './historyDocument';
+import { hcLabels, reconMarks, renderHistory, type HcLanguage } from './historyDocument';
 import { episodeRef, reviewHash, toPlanInput } from './contract';
 import { addToOrder, restoreInOrder } from './withdrawal';
 
@@ -149,7 +149,7 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
     entry.unknown ? labels.allergiesUnknown : null,
     entry.certainty === 'ruled_out' ? labels.ruledOut : entry.certainty === 'suspected' && !entry.unknown ? labels.uncertain : null,
     // Reconciliation role (superseded figure, correction pending or confirmed), as in the document, so a replaced value never reads as current.
-    entry.reconciliation ? { superseded: labels.superseded, correction_pending: labels.correctionPending, correction_confirmed: labels.correctionConfirmed, conflicted: labels.reconConflicted }[entry.reconciliation.role] : null,
+    ...reconMarks(entry, labels),
     entry.medStatus === 'past' ? labels.pastMeds.replace(/\s*\(([^)]*)\)$/, ', $1') : entry.temporality === 'past' && !['pmh', 'pmh_surgical', 'pmh_family', 'habits', 'baseline'].includes(entry.section) ? labels.past : null,
   ].filter((mark): mark is string => Boolean(mark));
   const entryView = (entry: Entry) => (

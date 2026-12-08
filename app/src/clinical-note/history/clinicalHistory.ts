@@ -41,8 +41,13 @@ export type Entry = {
   /** Allergy entries: written polarity. «Nega alergia à dipirona» is a specific denial, never «no allergies» nor an allergy. */
   allergyPolarity?: 'allergic' | 'denied' | 'tolerates' | 'unknown';
   /** HC-PLAN-01: role of the entry in the reconciliation of a critical value (never deleted, never silently replaced). */
-  reconciliation?: { role: 'superseded' | 'correction_pending' | 'correction_confirmed' | 'conflicted'; fields: ReconField[] };
+  reconciliation?: { role: HcReconRole; fields: ReconField[]; marks: ReconMark[] };
 };
+export type HcReconRole = 'superseded' | 'correction_pending' | 'correction_confirmed' | 'conflicted';
+/** Work 08/12: the role of one field inside the entry. A fragment that states several values («Peso 80 kg. ClCr vigente: 45 mL/min.») is marked
+ * per field, so the weight mark never reads as applying to the creatinine clearance. `written` is the value as written when the fragment states
+ * a single value for the field. */
+export type ReconMark = { field: ReconField; role: HcReconRole; written: string | null };
 /** Current medication written inside another sentence («HTA, DM2 en tratamiento con metformina 850 mg/12h»): exact fragment. */
 export type MedMention = { text: string; provenance: Provenance; itemKey: string };
 /** HC-CLS-04: wording that states the course of the illness (duration, onset), es/pt. */
@@ -426,9 +431,12 @@ export function buildClinicalHistory(state: IntegrationState, receipts: ReconRec
   const roles = new Map<string, NonNullable<Entry['reconciliation']>>();
   for (const field of Object.values(reconciliation)) {
     if (field.status === 'absent' || field.status === 'single') continue;
-    const mark = (key: string, role: NonNullable<Entry['reconciliation']>['role']) => {
+    const mark = (key: string, role: HcReconRole) => {
       const current = roles.get(key);
-      roles.set(key, { role: current?.role ?? role, fields: [...new Set([...(current?.fields ?? []), field.field])] });
+      const own = field.observations.filter(observation => observation.sourceId === key);
+      const written = [...new Set(own.map(observation => observation.value))].length === 1 ? own[0]?.written ?? null : null;
+      const marks = current?.marks.some(entry => entry.field === field.field) ? current.marks : [...(current?.marks ?? []), { field: field.field, role, written }];
+      roles.set(key, { role: current?.role ?? role, fields: [...new Set([...(current?.fields ?? []), field.field])], marks });
     };
     // Antigravity UX-02: once the clinician confirms a value, only the fragment that states it is the confirmed one; every other fragment, earlier
     // corrections included, is superseded. «Peso 78 kg» → «Corrección: peso 80 kg» → «Nuevo pesaje: 82 kg» confirmed as 82 never shows 80 as current.

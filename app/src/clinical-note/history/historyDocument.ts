@@ -230,16 +230,22 @@ LABELS.en = {
 };
 export const hcLabels = (lang: HcLanguage) => LABELS[lang];
 
+/** Work 08/12: each reconciliation mark names the field (and the value as written) it refers to, so in «Peso 80 kg. ClCr vigente: 45 mL/min.»
+ * the superseded weight never reads as a superseded creatinine clearance. Shared by the document and the history panel. */
+export function reconMarks(entry: Entry, l: Labels): string[] {
+  const role = { superseded: l.superseded, correction_pending: l.correctionPending, correction_confirmed: l.correctionConfirmed, conflicted: l.reconConflicted };
+  return (entry.reconciliation?.marks ?? []).map(mark => `${l.reconField[mark.field] ?? mark.field}${mark.written ? ` ${mark.written}` : ''}: ${role[mark.role]}`);
+}
 const flat = (text: string) => text.trim().replace(/\s*\n+\s*/g, ' ');
 function qualifiers(entry: Entry, l: Labels, ownSubheading = false): string {
   const marks = [
     entry.unknown ? l.allergiesUnknown : null,
     entry.certainty === 'ruled_out' ? l.ruledOut : entry.certainty === 'suspected' && !entry.unknown ? l.uncertain : null,
     entry.temporality === 'past' && !ownSubheading ? l.past : null, entry.edited ? l.edited : null,
-    entry.reconciliation ? { superseded: l.superseded, correction_pending: l.correctionPending, correction_confirmed: l.correctionConfirmed, conflicted: l.reconConflicted }[entry.reconciliation.role] : null,
   ].filter(Boolean);
   const when = [entry.date, entry.time].filter(Boolean).join(' ');
-  return `${when ? ` [${when}]` : ''}${marks.length ? ` (${marks.join('; ')})` : ''}`;
+  // One parenthesis per reconciled field, so neither the reader nor the export check can attach a mark to another field of the line.
+  return `${when ? ` [${when}]` : ''}${marks.length ? ` (${marks.join('; ')})` : ''}${reconMarks(entry, l).map(mark => ` (${mark})`).join('')}`;
 }
 const line = (entry: Entry, l: Labels, withSource: boolean, ownSubheading = false) =>
   `- ${flat(entry.text)}${qualifiers(entry, l, ownSubheading)}${withSource ? ` ⟨${entry.provenance.map(source => l.source(source.batch)).join(', ')}⟩` : ''}`;

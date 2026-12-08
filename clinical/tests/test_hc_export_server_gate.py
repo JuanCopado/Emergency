@@ -36,6 +36,22 @@ def note(report=HISTORY, attest_report=None, **review):
     return value
 
 
+def exported_text(data, fmt):
+    """Text of an exported document, one line per paragraph, for content checks."""
+    import io
+    import json
+    import zipfile
+    if fmt == 'json':
+        return json.loads(data.decode('utf-8'))['discharge']['report']
+    if fmt == 'docx':
+        from xml.etree import ElementTree
+        ns = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
+        body = ElementTree.fromstring(zipfile.ZipFile(io.BytesIO(data)).read('word/document.xml'))
+        return '\n'.join(''.join(t.text or '' for t in p.iter(f"{{{ns['w']}}}t")) for p in body.iter(f"{{{ns['w']}}}p"))
+    from pypdf import PdfReader
+    return ' '.join(' '.join((page.extract_text() or '').split()) for page in PdfReader(io.BytesIO(data)).pages)
+
+
 def codes(value):
     return {finding['code'] for finding in validate_for_export(value)['findings'] if finding['severity'] == 'STOP'}
 
@@ -173,6 +189,35 @@ class HcExportServerGateTests(unittest.TestCase):
                          '\nClCr 28 mL/min (no vigente).', '\nClCr 28 mL/min - no vigente.', '\nClCr anterior: 28 mL/min.'):
             with self.subTest(addendum=addendum):
                 self.assertTrue(attested(reviewed + addendum, reviewed))
+
+    def test_work_20261208_a_reconciliation_mark_binds_to_its_named_field_only(self):
+        """Work 08/12 (PR224, Antigravity exports of fae82e32): in «Peso 80 kg. ClCr vigente: 45 mL/min. (sustituido ...)» the server
+        took the current ClCr 45 as reconciled away and missed the superseded weight 80. The app now names the field and value of each
+        mark, one parenthesis per field (historyDocument.ts reconMarks), and the server reads it."""
+        marks = {'es': ('(peso {} kg: sustituido por una corrección posterior; no se usa en cálculos)', '(peso 82 kg: valor vigente confirmado por el médico)'),
+                 'pt': ('(peso {} kg: substituído por uma correção posterior; não é usado em cálculos)', '(peso 82 kg: valor vigente confirmado pelo médico)'),
+                 'en': ('(weight {} kg: replaced by a later correction; not used for calculations)', '(weight 82 kg: current value confirmed by the clinician)')}
+        for language, (old, confirmed) in marks.items():
+            for fragment in ('Peso 80 kg. ClCr vigente: 45 mL/min.', 'ClCr vigente: 45 mL/min. Peso 80 kg.'):
+                line = f'- {fragment} {old.format(80)}'
+                reviewed = '\n'.join([HISTORY, f'- Peso 78 kg. {old.format(78)}', f'- Pesaje definitivo en báscula: Peso 82 kg. {confirmed}', line])
+                with self.subTest(language=language, fragment=fragment):
+                    for addendum in ('\nAdenda: Peso 80 kg.', '\nAdenda: Peso 78 kg.'):
+                        with self.assertRaises(ValueError):
+                            attested(reviewed + addendum, reviewed)
+                    for addendum in ('\nAdenda: ClCr 45 mL/min.', '\nAdenda: Peso 82 kg.'):
+                        self.assertTrue(attested(reviewed + addendum, reviewed))
+                    value = note(reviewed, reviewed_text=reviewed)
+                    self.assertFalse(validate_for_export(value)['blocked'], codes(value))
+                    for fmt, document in (('docx', 'full'), ('pdf', 'full'), ('json', 'full'), ('docx', 'professional'), ('pdf', 'professional'),
+                                          ('docx', 'professional-report'), ('pdf', 'professional-report')):
+                        self.assertIn(line[2:], exported_text(export_note_bytes(value, fmt, document), fmt), (fmt, document))
+        # Two fields superseded in one fragment: one mark each.
+        line = ('- Peso 80 kg. ClCr vigente: 45 mL/min. (peso 80 kg: sustituido por una corrección posterior; no se usa en cálculos) '
+                '(aclaramiento de creatinina 45 mL/min: sustituido por una corrección posterior; no se usa en cálculos)')
+        for addendum in ('\nAdenda: Peso 80 kg.', '\nAdenda: ClCr 45 mL/min.'):
+            with self.subTest(addendum=addendum), self.assertRaises(ValueError):
+                attested(HISTORY + '\n' + line + addendum, HISTORY + '\n' + line)
 
     def test_attestation_endpoint(self):
         status, body = dispatch('/api/clinical-note/history-review/attest',
