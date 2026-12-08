@@ -7,6 +7,7 @@ import DirectAccess from '../pages/DirectAccess';
 import ClinicalGuides from '../pages/ClinicalGuides';
 import { DIRECT_INDEX, guideOnlyList, hasFullPlan, isGuideOnly, searchDirect } from '../direct-access/catalog';
 import { copyTable } from '../direct-access/copy';
+import { forgetAll } from '../direct-access/transientSearch';
 
 /** #209 · quick access to existing guides that have no interactive plan. Synthetic navigation only; no clinical content. */
 beforeEach(async () => { await i18n.changeLanguage('es'); });
@@ -17,6 +18,7 @@ function Where() {
   const location = useLocation();
   const navigate = useNavigate();
   return <><output data-testid="where">{location.pathname}{location.search}</output>
+    <output data-testid="history-state">{JSON.stringify(location.state ?? null)}</output>
     <button type="button" data-testid="browser-back" onClick={() => void navigate(-1)}>back</button></>;
 }
 async function renderFlow(lang: string, start = '/direct-access', plansAvailable = true) {
@@ -175,6 +177,16 @@ describe('#209 guide access · languages', () => {
     expect((screen.getByLabelText(copyTable[lang].popAdult) as HTMLInputElement).checked).toBe(true);
     expect(screen.getByTestId('direct-guide-thyroid-storm')).toBeTruthy();
   });
+  it('zh → pt after a reload: the choice is asked again explicitly, never a silent fallback', async () => {
+    await renderFlow('zh');
+    fireEvent.click(screen.getByTestId('direct-access-view-pt'));
+    type('tiroide');
+    fireEvent.click(screen.getByTestId('direct-guide-thyroid-storm'));
+    forgetAll();
+    fireEvent.click(await screen.findByTestId('guide-back-direct-access'));
+    expect(screen.getByTestId('direct-access-language-choice')).toBeTruthy();
+    expect(screen.queryByTestId('direct-access')).toBeNull();
+  });
   it('zh → pt choice is not reused under another uncovered locale after returning', async () => {
     await renderFlow('zh');
     fireEvent.click(screen.getByTestId('direct-access-view-pt'));
@@ -235,7 +247,29 @@ describe('#209 guide access · privacy of the free-text query (C22)', () => {
     expect(screen.getByTestId('where').textContent).toBe('/direct-access?disp=guia');
     expect((screen.getByTestId('direct-access-input') as HTMLInputElement).value).toBe(SYNTHETIC);
   });
-  it('browser back from the guide restores the query from history state, not from the URL', async () => {
+  it('browser history state carries only an opaque token, never the free text', async () => {
+    await renderFlow('es', '/direct-access?disp=guia');
+    type(SYNTHETIC);
+    const state = () => screen.getByTestId('history-state').textContent ?? '';
+    expect(state()).toMatch(/^\{"directAccessToken":"da-[a-z0-9-]+"\}$/);
+    fireEvent.click(screen.getByTestId('direct-guide-pediatric-foreign-body-emergencies'));
+    expect(state()).not.toMatch(/cuerpo|extra/i);
+    fireEvent.click(await screen.findByTestId('guide-back-direct-access'));
+    expect(state()).not.toMatch(/cuerpo|extra/i);
+    expect((screen.getByTestId('direct-access-input') as HTMLInputElement).value).toBe(SYNTHETIC);
+    expect(JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage })).not.toMatch(/cuerpo|extra/i);
+  });
+  it('a reload forgets the free text (transient memory) but keeps the closed filters', async () => {
+    await renderFlow('es', '/direct-access?disp=guia');
+    type(SYNTHETIC);
+    fireEvent.click(screen.getByTestId('direct-guide-pediatric-foreign-body-emergencies'));
+    forgetAll();
+    fireEvent.click(await screen.findByTestId('guide-back-direct-access'));
+    expect(screen.getByTestId('where').textContent).toBe('/direct-access?disp=guia');
+    expect((screen.getByTestId('direct-access-input') as HTMLInputElement).value).toBe('');
+    expect((screen.getByTestId('direct-access-availability-guia') as HTMLInputElement).checked).toBe(true);
+  });
+  it('browser back from the guide restores the query from transient memory, not from the URL', async () => {
     await renderFlow('es');
     fireEvent.click(screen.getByTestId('direct-access-availability-guia'));
     type('tormenta tiroidea');

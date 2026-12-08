@@ -273,11 +273,11 @@ export default function ClinicalGuides() {
 
 /** Return link to the direct-access search (#209), restoring its query and filters, in the language the search was shown in. */
 function BackToDirectAccess({ lang }: { lang: string }) {
-  const state = useLocation().state as { directAccess?: unknown; ui?: unknown; directAccessQuery?: unknown; directAccessChoice?: unknown } | null;
+  const state = useLocation().state as { directAccess?: unknown; ui?: unknown; directAccessToken?: unknown } | null;
   const target = typeof state?.directAccess === 'string' && state.directAccess.startsWith('/direct-access') ? state.directAccess : null;
   if (!target) return null;
   const uiLang = coveredLang(typeof state?.ui === 'string' ? state.ui : '') ?? coveredLang(lang) ?? 'es';
-  // The query and an explicit language choice go back in history state only (never in the URL).
-  const back = { directAccessQuery: typeof state?.directAccessQuery === 'string' ? state.directAccessQuery : '', directAccessChoice: state?.directAccessChoice ?? null };
+  // Only the opaque token goes back; the query and language choice stay in transient memory (never URL or history).
+  const back = { directAccessToken: typeof state?.directAccessToken === 'string' ? state.directAccessToken : null };
   return <Link to={target} state={back} className="btn-ghost" lang={HTML_LANG[uiLang]} data-testid="guide-back-direct-access">{copyFor(uiLang)('backToSearch')}</Link>;
 }

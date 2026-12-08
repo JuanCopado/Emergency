@@ -3,26 +3,15 @@ import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { AVAILABILITIES, guideOnlyList, searchDirect, type Availability, type DirectEntry, type PopulationFilter } from '../direct-access/catalog';
 import { COVERED_LANGS, HTML_LANG, UI_PARAM, baseLang, copyFor, copyTable, coveredLang, languageLabel, type Copy, type CoveredLang } from '../direct-access/copy';
+import { newToken, readToken, recall, remember, type Choice } from '../direct-access/transientSearch';
 import guideLanguageCopy from '../clinical-guides/guideLanguageCopy.json';
 
 const MAX_RESULTS = 30;
-const MAX_QUERY_STATE = 200;
-
-type Choice = { locale: string; lang: CoveredLang };
 /**
- * Navigation state carried to a guide and back (C22). The free-text query and an explicit language choice travel only in
- * in-memory history state: never in the URL, so they are not shared in links, sent as referer or written to server logs.
+ * Navigation state carried to a guide and back (C22): only an opaque token. The free-text query and the explicit language
+ * choice stay in the transient in-memory store (see transientSearch.ts), never in the URL or browser history.
  */
-export type DirectAccessReturnState = { directAccess: string; ui: CoveredLang; directAccessQuery: string; directAccessChoice: Choice | null };
-const readQuery = (state: unknown): string => {
-  const value = (state as { directAccessQuery?: unknown } | null)?.directAccessQuery;
-  return typeof value === 'string' ? value.slice(0, MAX_QUERY_STATE) : '';
-};
-const readChoice = (state: unknown): Choice | null => {
-  const value = (state as { directAccessChoice?: { locale?: unknown; lang?: unknown } | null } | null)?.directAccessChoice;
-  const lang = typeof value?.lang === 'string' ? coveredLang(value.lang) : null;
-  return typeof value?.locale === 'string' && lang && value.lang === lang ? { locale: value.locale, lang } : null;
-};
+export type DirectAccessReturnState = { directAccess: string; ui: CoveredLang; directAccessToken: string };
 
 /**
  * Direct access by condition, syndrome or symptom (#209). It only navigates to plans, guides and procedure sheets
@@ -35,10 +24,11 @@ export default function DirectAccess({ plansAvailable = import.meta.env.DEV }: {
   const active = baseLang(i18n.resolvedLanguage ?? i18n.language);
   // A choice made under an uncovered locale belongs to that locale: switching to another uncovered locale asks again.
   // An explicit choice returns with the user from a guide (history state), restored only for the same uncovered locale.
-  const [chosen, setChosen] = useState<Choice | null>(() => readChoice(location.state));
+  const [token] = useState(() => readToken(location.state) ?? newToken());
+  const [chosen, setChosen] = useState<Choice | null>(() => recall(token)?.choice ?? null);
   const lang = coveredLang(active) ?? (chosen?.locale === active ? chosen.lang : null);
   if (!lang) return <LanguageChoice active={active} onChoose={choice => setChosen({ locale: active, lang: choice })} onSwitch={code => void i18n.changeLanguage(code)} />;
-  return <DirectAccessBody lang={lang} fallbackFrom={coveredLang(active) ? null : active} choice={coveredLang(active) ? null : chosen} plansAvailable={plansAvailable} onReset={() => setChosen(null)} />;
+  return <DirectAccessBody lang={lang} fallbackFrom={coveredLang(active) ? null : active} choice={coveredLang(active) ? null : chosen} token={token} plansAvailable={plansAvailable} onReset={() => setChosen(null)} />;
 }
 
 function LanguageChoice({ active, onChoose, onSwitch }: { active: string; onChoose: (lang: CoveredLang) => void; onSwitch: (code: string) => void }) {
@@ -60,31 +50,32 @@ function LanguageChoice({ active, onChoose, onSwitch }: { active: string; onChoo
   </div>;
 }
 
-function DirectAccessBody({ lang, fallbackFrom, choice, plansAvailable, onReset }: { lang: CoveredLang; fallbackFrom: string | null; choice: Choice | null; plansAvailable: boolean; onReset: () => void }) {
+function DirectAccessBody({ lang, fallbackFrom, choice, token, plansAvailable, onReset }: { lang: CoveredLang; fallbackFrom: string | null; choice: Choice | null; token: string; plansAvailable: boolean; onReset: () => void }) {
   const t = copyFor(lang);
   const uid = useId();
   const location = useLocation();
   // Query and filters are local state (immediate input). Only the two closed filters are mirrored into the URL; the free-text
-  // query is kept in history state, so returning from a guide (link or browser back) restores it without exposing it.
+  // query lives in transient memory under an opaque token, so returning from a guide (link or browser back) restores it.
   const [params, setParams] = useSearchParams();
-  const [query, setQuery] = useState(() => readQuery(location.state));
+  const [query, setQuery] = useState(() => recall(token)?.query ?? '');
   const [population, setPopulation] = useState<PopulationFilter>(() => (['todos', 'adulto', 'pediatrico'] as const).find(value => value === params.get('pop')) ?? 'todos');
   const [availability, setAvailability] = useState<Availability>(() => AVAILABILITIES.find(value => value === params.get('disp')) ?? 'todo');
   useEffect(() => {
     const next = new URLSearchParams();
     if (population !== 'todos') next.set('pop', population);
     if (availability !== 'todo') next.set('disp', availability);
-    const current = location.state as { directAccessQuery?: unknown; directAccessChoice?: unknown } | null;
-    if (next.toString() === params.toString() && readQuery(current) === query && JSON.stringify(readChoice(current)) === JSON.stringify(choice)) return;
-    setParams(next, { replace: true, state: { directAccessQuery: query, directAccessChoice: choice } });
+    remember(token, { query, choice });
+    const current = (location.state as { directAccessToken?: unknown } | null)?.directAccessToken;
+    if (next.toString() === params.toString() && current === token) return;
+    setParams(next, { replace: true, state: { directAccessToken: token } });
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query, population, availability, choice]);
+  }, [query, population, availability, choice, token]);
   const short = query.trim().length < 2;
   const browsing = short && availability === 'guia';
   const results = useMemo(() => browsing ? guideOnlyList(population, lang) : searchDirect(query, population, undefined, availability),
     [browsing, query, population, availability, lang]);
   const shown = browsing ? results : results.slice(0, MAX_RESULTS);
-  const back: DirectAccessReturnState = { directAccess: `${location.pathname}${location.search}`, ui: lang, directAccessQuery: query, directAccessChoice: choice };
+  const back: DirectAccessReturnState = { directAccess: `${location.pathname}${location.search}`, ui: lang, directAccessToken: token };
   const status = browsing ? t('browseGuideOnly', { count: results.length }) : short ? t('statusShort') : results.length === 0 ? t('statusNone') : results.length > MAX_RESULTS
     ? t('statusTruncated', { count: results.length, shown: MAX_RESULTS }) : results.length === 1 ? t('statusOne') : t('statusMany', { count: results.length });
   return <div className="mx-auto max-w-5xl space-y-5 pb-8" data-testid="direct-access" lang={HTML_LANG[lang]} data-lang={lang}>
