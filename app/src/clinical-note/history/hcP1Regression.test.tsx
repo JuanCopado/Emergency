@@ -50,8 +50,8 @@ describe('HC-PLAN-01 · corrected weight 78 -> 80 kg', () => {
     const confirmed = buildClinicalHistory(stateOf(AG_BATCH_1, AG_BATCH_2), [receipt]);
     expect(confirmed.reconciliation.weight).toMatchObject({ status: 'reconciled', value: '80', calcAllowed: true });
     expect(confirmed.conflicts.some(conflict => conflict.code === 'fact_reconciliation')).toBe(false);
-    // The correction states two weights (80, not 78): the mark names the field, not a single value.
-    expect(renderHistory(confirmed, { language: 'es' })).toContain('(não 78 kg). (peso: valor vigente confirmado por el médico)');
+    // The correction states two weights (80, not 78): each value has its own mark with its figure (Work C7).
+    expect(renderHistory(confirmed, { language: 'es' })).toContain('(não 78 kg). (peso 80 kg: valor vigente confirmado por el médico) (peso 78 kg: sustituido por una corrección posterior; no se usa en cálculos)');
     const changed = buildClinicalHistory(stateOf(AG_BATCH_1, AG_BATCH_2, 'Peso 83 kg.'), [receipt]);
     expect(changed.reconciliation.weight).toMatchObject({ status: 'conflicted', calcAllowed: false, value: null });
   });

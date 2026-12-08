@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { emptyState, makeDoc, setOverride, upsertDoc, type IntegrationState } from '../integration/engine';
 import { buildClinicalHistory, changedSections, HC_SECTIONS, type ClinicalHistory } from './clinicalHistory';
 import { renderHistory } from './historyDocument';
+import { addendumConflicts } from './addendumReview';
 import { hasLocalIdentifierLabel } from '../privacy';
 import { HC_PLAN_CONTRACT, toPlanInput, planInputGate, reviewHash } from './contract';
 import { HC01_SINGLE_PASTE, HC02_BATCHES, HC03_MIXED, HC04_BATCHES, HC07_SPARSE } from './__fixtures__/hcCase';
@@ -283,4 +284,61 @@ describe('Work 08/12 · a reconciliation mark names the field and value it refer
     expect(row).toContain('(aclaramiento de creatinina 45 mL/min: sustituido por una corrección posterior; no se usa en cálculos)');
     expect(row).not.toMatch(/\(peso 80 kg: [^)]*aclaramiento/);
   });
+});
+
+// Work C7 (PR224 issuecomment-7504964034 / -7506366795, on 639786a5): a fragment writing several values of one field read only
+// «peso: valor vigente confirmado por el médico», with no figure and no mark for the discarded value, so the server saw nothing stale;
+// «ClCr 28 vs 45 mL/min» confirmed as 45 showed a bare 28 as the laboratory value. Each value now carries its own mark and figure.
+describe('Work C7 · one reconciliation mark per field and written value', () => {
+  const confirm = (batches: string[], field: 'weight' | 'crcl', value: string) => {
+    const pending = buildClinicalHistory(stateOf(batches));
+    return buildClinicalHistory(stateOf(batches), [{ field, value, fingerprint: pending.reconciliation[field].fingerprint }]);
+  };
+  const lineOf = (rendered: string, text: string) => rendered.split('\n').find(row => row.includes(text)) ?? '';
+  const words = {
+    es: { weight: 'peso', old: 'sustituido por una corrección posterior; no se usa en cálculos', ok: 'valor vigente confirmado por el médico', lab: 'no vigente tras la conciliación del médico; no se usa en cálculos' },
+    pt: { weight: 'peso', old: 'substituído por uma correção posterior; não é usado em cálculos', ok: 'valor vigente confirmado pelo médico', lab: 'não vigente após a conciliação do médico; não é usado em cálculos' },
+    en: { weight: 'weight', old: 'replaced by a later correction; not used for calculations', ok: 'current value confirmed by the clinician', lab: 'not current after the clinician\'s reconciliation; not used for calculations' },
+  };
+  const languages = ['es', 'pt', 'en'] as const;
+
+  it('«Peso 78 vs 80 kg» confirmed as 80: 78 superseded and 80 confirmed, each with its figure (es, pt, en)', () => {
+    const history = confirm(['Varón de 62 años. Peso 78 vs 80 kg.'], 'weight', '80');
+    const entry = all(history).find(item => item.text.includes('78 vs 80'))!;
+    expect(entry.reconciliation?.marks).toEqual([{ field: 'weight', role: 'superseded', written: '78 kg' }, { field: 'weight', role: 'correction_confirmed', written: '80 kg' }]);
+    expect(entry.reconciliation?.role).toBe('correction_confirmed');
+    for (const language of languages) {
+      const w = words[language];
+      expect(lineOf(renderHistory(history, { language }), '78 vs 80'), language).toContain(`Peso 78 vs 80 kg. (${w.weight} 78 kg: ${w.old}) (${w.weight} 80 kg: ${w.ok})`);
+    }
+    expect(addendumConflicts(['Peso 78 kg.'], history.reconciliation).map(conflict => conflict.stale)).toEqual(['78 kg']);
+    expect(addendumConflicts(['Peso 80 kg.'], history.reconciliation)).toEqual([]);
+  });
+
+  it('«Corrección: peso 82 kg (no 80 kg)» confirmed as 82: the replaced 80 has its own mark in the correction too (es, pt, en)', () => {
+    const history = confirm(['Varón de 62 años. Peso 80 kg.', 'Corrección: peso 82 kg (no 80 kg).'], 'weight', '82');
+    for (const language of languages) {
+      const w = words[language];
+      expect(lineOf(renderHistory(history, { language }), 'Corrección'), language).toContain(`(no 80 kg). (${w.weight} 82 kg: ${w.ok}) (${w.weight} 80 kg: ${w.old})`);
+      expect(lineOf(renderHistory(history, { language }), '- Peso 80 kg'), language).toContain(`(${w.weight} 80 kg: ${w.old})`);
+    }
+    expect(addendumConflicts(['Peso 80 kg.'], history.reconciliation).map(conflict => conflict.stale)).toEqual(['80 kg']);
+    expect(addendumConflicts(['Peso 82 kg.'], history.reconciliation)).toEqual([]);
+  });
+
+  it.each([['ClCr 28 vs 45 mL/min.', ['28'], '45 mL/min'], ['ClCr 28 vs 30 vs 45 mL/min.', ['28', '30 mL/min'], '45 mL/min'], ['ClCr 45 vs 28 mL/min.', ['28 mL/min'], '45']])(
+    '%s confirmed as 45: every written value is in the laboratory row with its own mark (es, pt, en)', (fragment, stale, current) => {
+      const history = confirm([`Varón de 62 años. ${fragment}`], 'crcl', '45');
+      const row = history.labs.find(item => item.key === 'clcr')!;
+      expect(row.values.filter(value => value.confirmed).map(value => value.value)).toEqual(['45']);
+      expect(row.values.filter(value => value.notCurrent).map(value => `${value.value}${value.unit ? ` ${value.unit}` : ''}`)).toEqual(stale);
+      for (const language of languages) {
+        const w = words[language];
+        const line = lineOf(renderHistory(history, { language }), 'ClCr (aclaramiento de creatinina): ' + (fragment.startsWith('ClCr 45') ? '45' : '28'));
+        for (const value of stale) expect(line, language).toContain(`${value} (${w.lab})`);
+        expect(line, language).toContain(`${current} (${w.ok})`);
+      }
+      for (const value of stale) expect(addendumConflicts([`ClCr ${value.split(' ')[0]} mL/min.`], history.reconciliation), value).toHaveLength(1);
+      expect(addendumConflicts(['ClCr 45 mL/min.'], history.reconciliation)).toEqual([]);
+    });
 });
