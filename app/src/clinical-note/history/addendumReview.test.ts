@@ -232,3 +232,26 @@ describe('addendum review against the reconciled history', () => {
     expect(addendumConflicts(addedLines(moved, base), crcl, moved, base).map(item => item.row)).toEqual([2]);
   });
 });
+
+// Work C8 (PR224 issuecomment-7509514584, on 86879662): «mL / min», «mL/ min» and «mL /min» were not read as the unit, so a correctly
+// labelled stale value («ClCr 28 mL / min (no vigente)» or the exact label) still blocked. Spaces around «/» of a recognised unit are
+// ignored only to compare; a label naming another unit (mg/dL for a clearance) still resolves nothing, and the text is never rewritten.
+describe('Work C8 · unit written with spaces around «/»', () => {
+  const units = ['mL/min', 'mL / min', 'mL/ min', 'mL /min'];
+  const languages = ['es', 'pt', 'en'] as const;
+  it.each(units)('%s: stale value blocks, labelled stale value and current value pass (es, pt, en)', unit => {
+    for (const language of languages) {
+      const label = addendumLabel(language, 'crcl', `28 ${unit}`, `45 ${unit}`);
+      expect(addendumConflicts([`ClCr 28 ${unit}.`], crcl), language).toHaveLength(1);
+      expect(addendumConflicts(['ClCr al alta:', `28 ${unit}.`], crcl), language).toHaveLength(1);
+      expect(addendumConflicts([`ClCr 28 ${unit} ${label}.`], crcl), language).toEqual([]);
+      expect(addendumConflicts([`ClCr 28 ${unit} (no vigente).`], crcl), language).toEqual([]);
+      expect(addendumConflicts([`ClCr 45 ${unit}.`], crcl), language).toEqual([]);
+      // Different units are never equated: a clearance label written in mg/dL resolves nothing.
+      expect(addendumConflicts([`ClCr 28 ${unit} ${addendumLabel(language, 'crcl', '28 mg/dL', '45 mg/dL')}.`], crcl).length, language).toBeGreaterThan(0);
+    }
+  });
+  it('the original text, spaces included, is kept in the conflict', () => {
+    expect(addendumConflicts(['ClCr 28 mL / min.'], crcl)).toEqual([{ field: 'crcl', line: 'ClCr 28 mL / min.', stale: '28 mL/min', current: '45 mL/min', at: 16, row: 0 }]);
+  });
+});
