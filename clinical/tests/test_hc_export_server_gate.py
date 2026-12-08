@@ -133,6 +133,30 @@ class HcExportServerGateTests(unittest.TestCase):
         del manual['history_review']
         self.assertFalse(validate_for_export(manual)['blocked'])
 
+    def test_work_c4_each_value_is_bound_to_its_own_field_and_unit(self):
+        """Work retest C4 (08/12) on fae82e32: «1,73» taken as the stale eGFR, and an age attributed to the CrCl."""
+        egfr = HISTORY + '\n- FGe: 28 mL/min/1,73 m² (no vigente tras la conciliación del médico; no se usa en cálculos)'
+        for addendum in ('\nFGe 28 mL/min/1,73 m².', '\nFGe: 28 mL/min/1.73 m2.'):
+            with self.subTest(addendum=addendum), self.assertRaises(ValueError):
+                attested(egfr + addendum, egfr)
+        self.assertTrue(attested(egfr + '\nFGe 45 mL/min/1,73 m².', egfr))
+        # The tests line exactly as historyDocument.ts renders it once the clinician confirms 45 (Dictamen PR222 caso 06).
+        rendered = {'es': 'no vigente tras la conciliación del médico; no se usa en cálculos',
+                    'pt': 'não vigente após a conciliação do médico; não é usado em cálculos',
+                    'en': "not current after the clinician's reconciliation; not used for calculations"}
+        for language, label in rendered.items():
+            reviewed = HISTORY + f'\n  ClCr (aclaramiento de creatinina): 28 mL/min ({label}) · 45 mL/min (valor vigente confirmado)'
+            for addendum in ('\nClCr 45 mL/min; edad 28 años.', '\nClCr 45 mL/min, edad 28 años.', '\nClCr 45 mL/min, 28 años.'):
+                with self.subTest(language=language, addendum=addendum):
+                    report = reviewed + addendum
+                    self.assertFalse(validate_for_export(note(report, reviewed_text=reviewed,
+                                                              attestation=attested(report, reviewed)))['blocked'])
+            for addendum in ('\nClCr 28 mL/min.', '\nClCr: 45 mL/min; antes 28 mL/min.', '\nCreatinina 1,6 mg/dL; ClCr 28 mL/min.'):
+                with self.subTest(language=language, addendum=addendum), self.assertRaises(ValueError):
+                    attested(reviewed + addendum, reviewed)
+            # «aclaramiento de creatinina» names the clearance, never a creatinine value.
+            self.assertTrue(attested(reviewed + '\nCreatinina 28 mg/dL.', reviewed))
+
     def test_attestation_endpoint(self):
         status, body = dispatch('/api/clinical-note/history-review/attest',
                                 {'reviewed_text': HISTORY, 'version': '3', 'hash': 'h-3', 'report': HISTORY + '\nNota.'})
