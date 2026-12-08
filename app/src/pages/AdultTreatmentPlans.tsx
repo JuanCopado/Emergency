@@ -10,7 +10,7 @@ import CompleteFourPlan from '../treatment-plans/CompleteFourPlan';
 import CompleteFrequentPlan from '../treatment-plans/CompleteFrequentPlan';
 import {useTranslation} from 'react-i18next';
 import '../i18n';
-import {HTML_LANG,copyFor,coveredLang} from '../direct-access/copy';
+import {HTML_LANG,UI_PARAM,baseLang,copyFor,coveredLang,languageLabel,type CoveredLang} from '../direct-access/copy';
 import {frequentCatalog} from '../treatment-plans/frequentCatalog';
 const catalog=[...adultSources,...frequentCatalog];
 
@@ -88,15 +88,25 @@ function PlanRequest({keys,apply}:{keys:string[];apply:(key:string)=>void}){
     const next=new URLSearchParams(params);next.delete('plan');setParams(next,{replace:true});
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[requested]);
-  const lang=useFlowLang();
-  return unknown?<p role="status" lang={HTML_LANG[lang]} className="mx-auto mb-4 max-w-5xl rounded-xl border border-warn p-3" data-testid="plan-request-unknown">{copyFor(lang)('unknownPlan')}</p>:null;
+  const flow=useFlowLang();
+  return unknown?<p role="status" lang={HTML_LANG[flow.lang]} className="mx-auto mb-4 max-w-5xl rounded-xl border border-warn p-3" data-testid="plan-request-unknown"><FlowFallback flow={flow}/>{copyFor(flow.lang)('unknownPlan')}</p>:null;
 }
 
-/** Interface language of the plan-entry messages: es/pt-PT/en; other locales keep this Spanish-only simulation page in Spanish. */
-function useFlowLang(){const {i18n}=useTranslation();return coveredLang(i18n.resolvedLanguage??i18n.language)??'es';}
+/** Interface language of the plan-entry messages: the active es/pt-PT/en locale; under an uncovered locale, the language chosen
+ *  explicitly in direct access (?ui=) or Spanish, always with a visible fallback note (never a silent switch). */
+type FlowLang={lang:CoveredLang;fallbackFrom:string|null};
+function useFlowLang():FlowLang{
+  const {i18n}=useTranslation();const [params]=useSearchParams();
+  const active=i18n.resolvedLanguage??i18n.language;const covered=coveredLang(active);
+  if(covered)return {lang:covered,fallbackFrom:null};
+  return {lang:coveredLang(params.get(UI_PARAM)??'')??'es',fallbackFrom:baseLang(active)};
+}
+function FlowFallback({flow}:{flow:FlowLang}){
+  return flow.fallbackFrom?<span className="block text-sm" role="note" data-testid="plan-language-fallback">{languageLabel(flow.fallbackFrom)} → {languageLabel(flow.lang)}</span>:null;
+}
 function HistoryBlock(){
-  const lang=useFlowLang();const t=copyFor(lang);
-  return <section className="card p-4" role="status" lang={HTML_LANG[lang]} data-testid="plan-history-block"><h1>{t('hcBlockTitle')}</h1>
+  const flow=useFlowLang();const t=copyFor(flow.lang);
+  return <section className="card p-4" role="status" lang={HTML_LANG[flow.lang]} data-testid="plan-history-block"><FlowFallback flow={flow}/><h1>{t('hcBlockTitle')}</h1>
     <p>{t('hcBlockBody')}</p>
     <EpisodeHistoryPlanFacts/>
     <Link to="/clinical-note">{t('hcBlockBack')}</Link></section>;

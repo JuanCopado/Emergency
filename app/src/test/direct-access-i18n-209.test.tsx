@@ -171,6 +171,50 @@ describe('#209 i18n · explicit fallback for uncovered locales', () => {
     expect(await screen.findByRole('heading', { name: 'Acesso direto por quadro clínico' })).toBeTruthy();
     expect(i18n.resolvedLanguage).toBe('pt');
   });
+  it('zh → English → sepsis with free history: the destination block stays in English, with the fallback note', async () => {
+    await renderFlow('zh');
+    fireEvent.click(screen.getByText('seed-hc'));
+    fireEvent.click(screen.getByTestId('direct-access-view-en'));
+    type('sepsis');
+    fireEvent.click(screen.getByTestId('direct-plan-sepsis-shock'));
+    const block = await screen.findByTestId('plan-history-block');
+    expect(block.getAttribute('lang')).toBe('en');
+    expect(within(block).getByRole('heading', { name: copyTable.en.hcBlockTitle })).toBeTruthy();
+    expect(within(block).getByTestId('plan-language-fallback').textContent).toBe('简体中文 → English');
+    expect(screen.getByTestId('where').textContent).toBe('/treatment-plans?ui=en');
+    expect(screen.getByTestId('hc-probe').textContent).toBe('SYNTHETIC_FREE_HISTORY');
+    expect(screen.queryByTestId('adult-treatment-plans')).toBeNull();
+  });
+  it('zh → Português: the plan link carries the choice; a covered locale never adds it', async () => {
+    await renderFlow('zh');
+    fireEvent.click(screen.getByTestId('direct-access-view-pt'));
+    type('sepsis');
+    expect(screen.getByTestId('direct-plan-sepsis-shock').getAttribute('href')).toBe('/treatment-plans?plan=sepsis-shock&ui=pt');
+    cleanup();
+    await renderFlow('en');
+    type('sepsis');
+    expect(screen.getByTestId('direct-plan-sepsis-shock').getAttribute('href')).toBe('/treatment-plans?plan=sepsis-shock');
+  });
+  it.each([
+    ['/treatment-plans?plan=SYNTHETIC_UNKNOWN', 'es', '简体中文 → Español'],
+    ['/treatment-plans?plan=SYNTHETIC_UNKNOWN&ui=en', 'en', '简体中文 → English'],
+  ])('zh: unknown plan %s is explained with an explicit fallback note', async (start, lang, note) => {
+    await renderFlow('zh', start);
+    const message = await screen.findByTestId('plan-request-unknown');
+    expect(message.getAttribute('lang')).toBe(lang);
+    expect(within(message).getByTestId('plan-language-fallback').textContent).toBe(note);
+    expect(message.textContent).toContain(copyTable[lang as 'es' | 'en'].unknownPlan);
+    expect(screen.queryByTestId('plan-case-bar')).toBeNull();
+  });
+  it('a choice made under zh does not carry over to another uncovered locale', async () => {
+    await renderFlow('zh');
+    fireEvent.click(screen.getByTestId('direct-access-view-en'));
+    expect(screen.getByTestId('direct-access-input')).toBeTruthy();
+    await act(async () => { await i18n.changeLanguage('fr'); });
+    expect(screen.getByTestId('direct-access-language-choice')).toBeTruthy();
+    expect(screen.getByTestId('direct-access-language-uncovered').textContent).toMatch(/^Français →/);
+    expect(screen.queryByTestId('direct-access-input')).toBeNull();
+  });
 });
 
 describe('#209 i18n · keyboard and ARIA', () => {

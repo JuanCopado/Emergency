@@ -1,4 +1,5 @@
 import table from './directAccessCopy.json';
+import { LANGUAGES } from '../i18n';
 
 /** Interface copy of the direct-access flow (#209). Non-clinical text only; plans and treatments are never translated here. */
 export type CoveredLang = 'es' | 'pt' | 'en';
@@ -17,3 +18,7 @@ export function copyFor(lang: CoveredLang): Copy {
   return (key, values) => strings[key].replace(/{{(\w+)}}/g, (token, name: string) => String(values?.[name] ?? token));
 }
 export const copyTable = table as Record<CoveredLang, Record<CopyKey, string>>;
+/** Autonym of a locale code from the language manifest (used in explicit fallback notes). */
+export const languageLabel = (code: string) => LANGUAGES.find(entry => entry.code === code)?.label ?? code;
+/** URL parameter carrying an explicit direct-access language choice made under an uncovered locale. */
+export const UI_PARAM = 'ui';

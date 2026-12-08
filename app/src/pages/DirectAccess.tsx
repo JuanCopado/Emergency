@@ -2,12 +2,10 @@ import { useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { searchDirect, type DirectEntry, type PopulationFilter } from '../direct-access/catalog';
-import { COVERED_LANGS, HTML_LANG, baseLang, copyFor, copyTable, coveredLang, type Copy, type CoveredLang } from '../direct-access/copy';
+import { COVERED_LANGS, HTML_LANG, UI_PARAM, baseLang, copyFor, copyTable, coveredLang, languageLabel, type Copy, type CoveredLang } from '../direct-access/copy';
 import guideLanguageCopy from '../clinical-guides/guideLanguageCopy.json';
-import { LANGUAGES } from '../i18n';
 
 const MAX_RESULTS = 30;
-const languageLabel = (code: string) => LANGUAGES.find(entry => entry.code === code)?.label ?? code;
 
 /**
  * Direct access by condition, syndrome or symptom (#209). It only navigates to plans, guides and procedure sheets
@@ -17,9 +15,10 @@ const languageLabel = (code: string) => LANGUAGES.find(entry => entry.code === c
 export default function DirectAccess({ plansAvailable = import.meta.env.DEV }: { plansAvailable?: boolean }) {
   const { i18n } = useTranslation();
   const active = baseLang(i18n.resolvedLanguage ?? i18n.language);
-  const [chosen, setChosen] = useState<CoveredLang | null>(null);
-  const lang = coveredLang(active) ?? chosen;
-  if (!lang) return <LanguageChoice active={active} onChoose={setChosen} onSwitch={code => void i18n.changeLanguage(code)} />;
+  // A choice made under an uncovered locale belongs to that locale: switching to another uncovered locale asks again.
+  const [chosen, setChosen] = useState<{ locale: string; lang: CoveredLang } | null>(null);
+  const lang = coveredLang(active) ?? (chosen?.locale === active ? chosen.lang : null);
+  if (!lang) return <LanguageChoice active={active} onChoose={choice => setChosen({ locale: active, lang: choice })} onSwitch={code => void i18n.changeLanguage(code)} />;
   return <DirectAccessBody lang={lang} fallbackFrom={coveredLang(active) ? null : active} plansAvailable={plansAvailable} onReset={() => setChosen(null)} />;
 }
 
@@ -80,19 +79,19 @@ function DirectAccessBody({ lang, fallbackFrom, plansAvailable, onReset }: { lan
     </section>}
     <ul className="space-y-3" aria-label={t('results')} data-testid="direct-access-results">
       {shown.map(entry => <li key={`${entry.type}-${entry.id}`} className="card space-y-1 p-4" data-type={entry.type} data-id={entry.id}>
-        <ResultBody entry={entry} lang={lang} t={t} plansAvailable={plansAvailable} />
+        <ResultBody entry={entry} lang={lang} t={t} plansAvailable={plansAvailable} carryChoice={fallbackFrom !== null} />
       </li>)}
     </ul>
   </div>;
 }
 
-function ResultBody({ entry, lang, t, plansAvailable }: { entry: DirectEntry; lang: CoveredLang; t: Copy; plansAvailable: boolean }) {
+function ResultBody({ entry, lang, t, plansAvailable, carryChoice }: { entry: DirectEntry; lang: CoveredLang; t: Copy; plansAvailable: boolean; carryChoice: boolean }) {
   // Plan and procedure titles are clinical source content in Spanish: shown untranslated and tagged as such.
   const sourceLang = lang === 'es' ? undefined : 'es';
   if (entry.type === 'plan') return <>
     <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('planCategory')} · {t(`pop_${entry.population}`)}</p>
     {plansAvailable
-      ? <Link to={`/treatment-plans?plan=${encodeURIComponent(entry.id)}`} lang={sourceLang} className="text-lg font-bold underline" data-testid={`direct-plan-${entry.id}`}>{entry.title}</Link>
+      ? <Link to={`/treatment-plans?plan=${encodeURIComponent(entry.id)}${carryChoice ? `&${UI_PARAM}=${lang}` : ''}`} lang={sourceLang} className="text-lg font-bold underline" data-testid={`direct-plan-${entry.id}`}>{entry.title}</Link>
       : <p lang={sourceLang} className="text-lg font-bold" data-testid={`direct-plan-${entry.id}`}>{entry.title}</p>}
     <p className="text-sm" data-testid={`direct-plan-status-${entry.id}`}>{t('planStatus')} · {entry.clinicalStatus} · runtime_allowed=false.</p>
     {lang !== 'es' && <p className="text-sm" data-testid={`direct-plan-language-${entry.id}`}>{t('planLanguage')}</p>}
