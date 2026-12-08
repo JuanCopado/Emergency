@@ -207,6 +207,686 @@
      "text": "**2026 协调：**TXA 的给药时间、剂量上限和持续输注以儿科出血模块为准；不要把负荷剂量上限扩展到整个疗程。每次液体/血液干预后复评，对持续的出血性休克应升级处理，而不是重复给予晶体液。eFAST 阴性或初始生命体征正常不能排除隐匿性损伤；确定性影像检查由创伤团队选择，不得延误时间紧迫的手术/转运。"
     }
    ]
+  },
+  "fr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "ff4ca629",
+     "text": "Champ d'application : traumatisme majeur fermé ou pénétrant chez le nourrisson, l'enfant et l'adolescent. Utiliser un bilan primaire **<c>ABCDE** en parallèle : hémorragie catastrophique, voies aériennes avec contrôle du rachis cervical, respiration, circulation, état neurologique, exposition/environnement. Activer précocement les ressources de traumatologie/de transfert médicalisé et préparer le matériel/les médicaments adaptés au poids avant l'arrivée lorsque c'est possible."
+    },
+    {
+     "source": "ef95fd9b",
+     "text": "**Hémorragie catastrophique :** la compression directe est le traitement de première intention ; utiliser un garrot en cas de saignement d'un membre menaçant le pronostic vital. Ne pas retirer de façon répétée des pansements efficaces. Poser une ceinture pelvienne lorsqu'une fracture du bassin avec retentissement hémodynamique est suspectée. Activer précocement le parcours d'hémorragie massive lorsque c'est approprié."
+    },
+    {
+     "source": "6d073bd5",
+     "text": "**Voies aériennes/rachis cervical :** maintenir un positionnement neutre dans l'axe tout en traitant les menaces sur les voies aériennes. Chez l'enfant de <8 ans, l'occiput relativement volumineux peut fléchir le cou en décubitus dorsal ; utiliser une surélévation thoracique/un positionnement de la tête pour obtenir un alignement neutre lorsque c'est approprié. Le RCH indique que les colliers rigides/durs ne sont pas recommandés en routine en raison des lésions de pression, de l'agitation, des effets respiratoires et d'une possible augmentation de la PIC ; limiter les mouvements et n'utiliser un collier souple/des blocs que s'ils sont tolérés et cliniquement appropriés."
+    },
+    {
+     "source": "269c9df3",
+     "text": "La plupart des rachis cervicaux pédiatriques peuvent être dégagés cliniquement. Une douleur/sensibilité cervicale persistante, une neurologie anormale, une incapacité à communiquer de façon fiable ou un mécanisme à haut risque nécessitent une évaluation senior et l'envisagement d'une imagerie. Ne pas utiliser de radiographies en flexion-extension. Poursuivre les précautions rachidiennes et envisager une IRM/un avis spécialisé lorsque les symptômes persistent malgré une imagerie initiale normale/non concluante."
+    },
+    {
+     "source": "46e9f52d",
+     "text": "**Respiration :** exposer le thorax, évaluer la symétrie/l'entrée d'air/le travail respiratoire et traiter immédiatement un pneumothorax sous tension, un pneumothorax ouvert ou un hémothorax massif. Chez l'enfant intubé, utiliser une capnographie continue ; poser une sonde orogastrique pour réduire la distension gastrique susceptible de compromettre la ventilation."
+    },
+    {
+     "source": "47d5457e",
+     "text": "**Circulation :** rechercher un saignement caché dans le thorax, l'abdomen, le bassin, le rétropéritoine, les os longs et, chez le nourrisson, le cuir chevelu/l'espace intracrânien. L'eFAST a un **rôle d'exclusion limité** en traumatologie pédiatrique ; un examen négatif ne doit pas rassurer quant à l'absence de lésion intra-abdominale importante."
+    },
+    {
+     "source": "7e51e219",
+     "text": "Si la circulation est inadéquate et que l'hémorragie n'est pas encore établie, le RCH utilise **chlorure de sodium 0.9% 10 mL/kg** tout en réévaluant. En cas de saignement visible persistant ou d'hémorragie occulte suspectée, administrer des concentrés de globules rouges **10 mL/kg** dès qu'ils sont disponibles et passer au module `pediatric-blood-transfusion-major-hemorrhage` ; ne pas poursuivre une stratégie reposant uniquement sur les cristalloïdes."
+    },
+    {
+     "source": "05188f90",
+     "text": "**Acide tranexamique (TXA) :** les recommandations du RCH pour le bilan primaire utilisent **15 mg/kg IV** lorsque le retentissement hémodynamique est dû à une hémorragie suspectée. Le module pédiatrique dédié à l'hémorragie massive contient le schéma ERC/RCUK 2025 en traumatologie **15--20 mg/kg IV, max 1 g en 10 min**, suivi d'une perfusion ; conserver la différence entre les sources plutôt que de mélanger les schémas sans le signaler."
+    },
+    {
+     "source": "50ae367d",
+     "text": "**État neurologique :** évaluer l'AVPU puis le GCS formel en cas d'anomalie, les pupilles, la motricité des membres et la glycémie capillaire. Orienter toute lésion intracrânienne suspectée vers `pediatric-head-injury`. Éviter l'hypoxémie et l'hypotension en cas de traumatisme crânien (TC)."
+    },
+    {
+     "source": "74f1a9f8",
+     "text": "**Exposition/environnement :** déshabiller complètement pour identifier les lésions, puis prévenir activement l'hypothermie. Réchauffer les solutés/le sang lorsque c'est indiqué et utiliser une gestion de la température adaptée à l'âge."
+    },
+    {
+     "source": "eecf82fa",
+     "text": "**Bilan secondaire :** une fois les menaces vitales immédiates contrôlées, réaliser un examen structuré de la tête aux pieds/de l'avant vers l'arrière, avec retournement en bloc uniquement lorsqu'il est sûr, et établir un plan de prise en charge pour chaque lésion. Toute dégradation ramène immédiatement au bilan primaire."
+    },
+    {
+     "source": "5ecd8965",
+     "text": "**Bilan tertiaire :** un traumatisme grave doit faire l'objet d'un bilan tertiaire documenté dans les **24 h** afin de réduire les lésions méconnues. Le RCH définit à cette fin le traumatisme grave comme l'activation de l'équipe de traumatologie, l'admission en USIP ou une prise en charge définitive du traumatisme par au moins deux équipes de spécialité."
+    },
+    {
+     "source": "fbc5abbe",
+     "text": "Envisager une lésion non accidentelle devant toute présentation traumatique pédiatrique, en particulier en cas d'anamnèse incohérente, d'inadéquation avec le développement, de retard à consulter, de lésions à motif caractéristique ou de lésions multiples d'âges différents."
+    },
+    {
+     "source": "ecbe97ca",
+     "text": "Transfert/transport médicalisé : tous les enfants répondant aux critères de traumatisme majeur ou présentant une lésion du rachis cervical suspectée/confirmée nécessitant des soins au-delà des capacités locales doivent faire l'objet d'une discussion précoce avec un service de traumatologie majeure pédiatrique. La stabilisation et la préparation du transfert doivent se faire en parallèle, et non de façon séquentielle après le bilan complet."
+    },
+    {
+     "source": "28d13f28",
+     "text": "**Réconciliation 2026 :** utiliser le module pédiatrique d'hémorragie pour le délai d'administration, le plafond de dose et la perfusion du TXA ; ne pas étendre le plafond de la dose de charge à l'ensemble du traitement. Réévaluer après chaque intervention de remplissage/transfusion et escalader en cas de choc hémorragique persistant plutôt que de répéter les cristalloïdes. Un eFAST négatif ou des signes vitaux initiaux normaux n'excluent pas une lésion occulte ; l'imagerie définitive est choisie par l'équipe de traumatologie sans retarder une chirurgie/un transfert urgent."
+    }
+   ]
+  },
+  "de": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "ff4ca629",
+     "text": "Geltungsbereich: schweres stumpfes oder penetrierendes Trauma bei Säuglingen, Kindern und Jugendlichen. Ein paralleles **<c>ABCDE** Primary Survey verwenden: katastrophale Blutung, Atemweg mit Kontrolle der Halswirbelsäule, Atmung, Kreislauf, neurologischer Status, Entkleiden/Umgebung. Trauma-/Abholressourcen früh aktivieren und, wenn möglich, gewichtsgerechte Ausrüstung/Medikamente vor der Ankunft vorbereiten."
+    },
+    {
+     "source": "ef95fd9b",
+     "text": "**Katastrophale Blutung:** direkter Druck ist Mittel der ersten Wahl; bei lebensbedrohlicher Extremitätenblutung ein Tourniquet anlegen. Wirksame Verbände nicht wiederholt entfernen. Bei Verdacht auf Beckenfraktur mit hämodynamischer Beeinträchtigung eine Beckenschlinge anlegen. Den Massivblutungspfad gegebenenfalls früh aktivieren."
+    },
+    {
+     "source": "6d073bd5",
+     "text": "**Atemweg/Halswirbelsäule:** neutrale achsengerechte Lagerung beibehalten, während Atemwegsbedrohungen behandelt werden. Bei Kindern <8 Jahren kann das relativ große Hinterhaupt in Rückenlage den Hals beugen; wo angemessen, Thoraxerhöhung/Kopfpositionierung zur neutralen Ausrichtung nutzen. Das RCH weist darauf hin, dass starre/harte Halskrausen wegen Druckschäden, Agitation, Auswirkungen auf die Atmung und möglichem ICP-Anstieg nicht routinemäßig empfohlen werden; Bewegung minimieren und eine weiche Halskrause/Blöcke nur verwenden, wenn sie toleriert werden und klinisch angemessen sind."
+    },
+    {
+     "source": "269c9df3",
+     "text": "Die meisten pädiatrischen Halswirbelsäulen können klinisch freigegeben werden. Anhaltende Nackenschmerzen/Druckschmerz, abnorme Neurologie, Unfähigkeit zur verlässlichen Kommunikation oder ein Hochrisikomechanismus erfordern eine Beurteilung durch erfahrene Ärzte und die Erwägung einer Bildgebung. Keine Flexions-Extensions-Röntgenaufnahmen verwenden. Wirbelsäulenschutzmaßnahmen fortsetzen und MRT/Facharztbeurteilung erwägen, wenn Symptome trotz normaler/nicht eindeutiger initialer Bildgebung persistieren."
+    },
+    {
+     "source": "46e9f52d",
+     "text": "**Atmung:** den Thorax freilegen, Symmetrie/Belüftung/Atemarbeit beurteilen und Spannungspneumothorax, offenen Pneumothorax oder massiven Hämatothorax sofort behandeln. Bei einem intubierten Kind kontinuierliche Kapnografie verwenden; eine orogastrale Sonde einlegen, um eine Magendistension zu reduzieren, die die Beatmung beeinträchtigen kann."
+    },
+    {
+     "source": "47d5457e",
+     "text": "**Kreislauf:** verborgene Blutungen in Thorax, Abdomen, Becken, Retroperitoneum, langen Röhrenknochen und bei Säuglingen in Kopfhaut/intrakraniellem Raum identifizieren. eFAST hat beim pädiatrischen Trauma eine **begrenzte Ausschlussrolle**; eine negative Untersuchung darf nicht in Bezug auf relevante intraabdominelle Verletzungen beruhigen."
+    },
+    {
+     "source": "7e51e219",
+     "text": "Ist der Kreislauf unzureichend und eine Blutung noch nicht gesichert, verwendet das RCH **0.9% Natriumchlorid 10 mL/kg** unter Neubeurteilung. Bei anhaltender sichtbarer Blutung oder Verdacht auf okkulte Blutung Erythrozytenkonzentrat **10 mL/kg** geben, sobald verfügbar, und zu `pediatric-blood-transfusion-major-hemorrhage` übergehen; keine reine Kristalloidstrategie fortsetzen."
+    },
+    {
+     "source": "05188f90",
+     "text": "**TXA:** die RCH-Leitlinie zum Primary Survey verwendet **15 mg/kg IV**, wenn die hämodynamische Beeinträchtigung auf eine vermutete Blutung zurückzuführen ist. Das spezielle pädiatrische Massivblutungsmodul enthält das ERC/RCUK-2025-Traumaschema **15--20 mg/kg IV, max 1 g über 10 min**, gefolgt von einer Infusion; den Quellenunterschied beibehalten, statt Schemata stillschweigend zu vermischen."
+    },
+    {
+     "source": "50ae367d",
+     "text": "**Neurologischer Status:** AVPU beurteilen, dann bei Auffälligkeit formal den GCS, Pupillen, Extremitätenbewegung und Blutzucker am Krankenbett. Bei Verdacht auf intrakranielle Verletzung an `pediatric-head-injury` verweisen. Hypoxämie und Hypotonie beim SHT vermeiden."
+    },
+    {
+     "source": "74f1a9f8",
+     "text": "**Entkleiden/Umgebung:** vollständig entkleiden, um Verletzungen zu erkennen, dann aktiv eine Hypothermie verhindern. Flüssigkeit/Blut bei Indikation erwärmen und ein altersgerechtes Temperaturmanagement anwenden."
+    },
+    {
+     "source": "eecf82fa",
+     "text": "**Secondary Survey:** sobald unmittelbare Lebensbedrohungen kontrolliert sind, eine strukturierte Untersuchung von Kopf bis Fuß/von vorne nach hinten durchführen, einschließlich Log-Roll nur wenn sicher, und für jede Verletzung einen Behandlungsplan erstellen. Jede Verschlechterung führt sofort zurück zum Primary Survey."
+    },
+    {
+     "source": "5ecd8965",
+     "text": "**Tertiary Survey:** bei schwerem Trauma sollte innerhalb von **24 h** ein dokumentiertes Tertiary Survey erfolgen, um übersehene Verletzungen zu reduzieren. Das RCH definiert schweres Trauma hierfür als Aktivierung des Traumateams, PICU-Aufnahme oder definitive Traumaversorgung durch mindestens zwei Fachteams."
+    },
+    {
+     "source": "fbc5abbe",
+     "text": "Bei jeder pädiatrischen Traumavorstellung an eine nicht akzidentelle Verletzung denken, insbesondere bei widersprüchlicher Anamnese, Diskrepanz zum Entwicklungsstand, verzögerter Vorstellung, gemusterten Verletzungen oder mehreren Verletzungen unterschiedlichen Alters."
+    },
+    {
+     "source": "ecbe97ca",
+     "text": "Verlegung/Abholung: alle Kinder, die Kriterien für ein schweres Trauma erfüllen oder eine vermutete/bestätigte Verletzung der Halswirbelsäule haben, die eine Versorgung jenseits der lokalen Möglichkeiten erfordert, sollten frühzeitig mit einem pädiatrischen Traumazentrum besprochen werden. Stabilisierung und Verlegungsvorbereitung sollten parallel erfolgen, nicht nacheinander nach der vollständigen Diagnostik."
+    },
+    {
+     "source": "28d13f28",
+     "text": "**Abgleich 2026:** für Zeitpunkt der TXA-Gabe, Dosisobergrenze und Infusion das pädiatrische Blutungsmodul verwenden; die Obergrenze der Initialdosis nicht auf den gesamten Behandlungsverlauf ausdehnen. Nach jeder Flüssigkeits-/Blutintervention neu beurteilen und einen anhaltenden hämorrhagischen Schock eskalieren, statt Kristalloide zu wiederholen. Ein negatives eFAST oder initial normale Vitalparameter schließen eine okkulte Verletzung nicht aus; die definitive Bildgebung wählt das Traumateam aus, ohne zeitkritische Operation/Verlegung zu verzögern."
+    }
+   ]
+  },
+  "it": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "ff4ca629",
+     "text": "Ambito: trauma maggiore chiuso o penetrante in lattanti, bambini e adolescenti. Utilizzare una valutazione primaria **<c>ABCDE** in parallelo: emorragia catastrofica, vie aeree con controllo del rachide cervicale, respirazione, circolo, stato neurologico, esposizione/ambiente. Attivare precocemente le risorse di trauma/recupero e preparare attrezzature/farmaci adeguati al peso prima dell'arrivo, quando possibile."
+    },
+    {
+     "source": "ef95fd9b",
+     "text": "**Emorragia catastrofica:** la compressione diretta è di prima linea; utilizzare un tourniquet per il sanguinamento potenzialmente letale degli arti. Non rimuovere ripetutamente medicazioni efficaci. Applicare una cintura pelvica quando si sospetta una frattura pelvica con compromissione emodinamica. Attivare precocemente il percorso di emorragia massiva quando appropriato."
+    },
+    {
+     "source": "6d073bd5",
+     "text": "**Vie aeree/rachide cervicale:** mantenere un posizionamento neutro in asse durante il trattamento delle minacce alle vie aeree. Nei bambini <8 anni l'occipite relativamente grande può flettere il collo in posizione supina; utilizzare il sollevamento toracico/posizionamento del capo per ottenere un allineamento neutro quando appropriato. L'RCH indica che i collari rigidi non sono raccomandati di routine a causa di lesioni da pressione, agitazione, effetti respiratori e possibile aumento della PIC; ridurre al minimo i movimenti e utilizzare un collare morbido/blocchi solo se tollerati e clinicamente appropriati."
+    },
+    {
+     "source": "269c9df3",
+     "text": "La maggior parte dei rachidi cervicali pediatrici può essere liberata clinicamente. Dolore/dolorabilità cervicale persistente, neurologia alterata, incapacità di comunicare in modo affidabile o meccanismo ad alto rischio richiedono una valutazione senior e la considerazione dell'imaging. Non utilizzare radiografie in flesso-estensione. Proseguire le precauzioni spinali e considerare RM/valutazione specialistica quando i sintomi persistono nonostante un imaging iniziale normale/non conclusivo."
+    },
+    {
+     "source": "46e9f52d",
+     "text": "**Respirazione:** esporre il torace, valutare simmetria/ingresso d'aria/lavoro respiratorio e trattare immediatamente pneumotorace iperteso, pneumotorace aperto o emotorace massivo. In un bambino intubato utilizzare la capnografia continua; inserire un sondino orogastrico per ridurre la distensione gastrica che può compromettere la ventilazione."
+    },
+    {
+     "source": "47d5457e",
+     "text": "**Circolo:** identificare il sanguinamento nascosto in torace, addome, pelvi, retroperitoneo, ossa lunghe e cuoio capelluto/spazio intracranico nei lattanti. L'eFAST ha un **ruolo limitato di esclusione** nel trauma pediatrico; uno studio negativo non deve rassicurare riguardo a una lesione intra-addominale importante."
+    },
+    {
+     "source": "7e51e219",
+     "text": "Se il circolo è inadeguato e l'emorragia non è ancora accertata, l'RCH utilizza **sodio cloruro 0.9% 10 mL/kg** durante la rivalutazione. In presenza di sanguinamento visibile in corso o sospetta emorragia occulta, somministrare emazie concentrate **10 mL/kg** non appena disponibili e passare a `pediatric-blood-transfusion-major-hemorrhage`; non proseguire una strategia a soli cristalloidi."
+    },
+    {
+     "source": "05188f90",
+     "text": "**TXA:** le indicazioni RCH per la valutazione primaria utilizzano **15 mg/kg IV** quando la compromissione emodinamica è dovuta a sospetta emorragia. Il modulo pediatrico dedicato all'emorragia massiva contiene il regime ERC/RCUK 2025 per il trauma **15--20 mg/kg IV, max 1 g in 10 min**, seguito da infusione; conservare la differenza tra le fonti anziché fondere silenziosamente i regimi."
+    },
+    {
+     "source": "50ae367d",
+     "text": "**Stato neurologico:** valutare AVPU e poi la GCS formale se alterato, pupille, movimento degli arti e glicemia al letto del paziente. Indirizzare il sospetto trauma intracranico a `pediatric-head-injury`. Evitare ipossiemia e ipotensione nel TBI."
+    },
+    {
+     "source": "74f1a9f8",
+     "text": "**Esposizione/ambiente:** esporre completamente per identificare le lesioni, poi prevenire attivamente l'ipotermia. Riscaldare fluidi/sangue quando indicato e utilizzare una gestione della temperatura adeguata all'età."
+    },
+    {
+     "source": "eecf82fa",
+     "text": "**Valutazione secondaria:** una volta controllate le minacce vitali immediate, eseguire un esame strutturato dalla testa ai piedi/fronte-retro, incluso il log-roll solo quando sicuro, e creare un piano di gestione per ogni lesione. Qualsiasi deterioramento riporta immediatamente alla valutazione primaria."
+    },
+    {
+     "source": "5ecd8965",
+     "text": "**Valutazione terziaria:** il trauma grave deve avere una valutazione terziaria documentata entro **24 h** per ridurre le lesioni non riconosciute. L'RCH definisce a tale scopo trauma grave l'attivazione del trauma team, il ricovero in PICU o la gestione definitiva del trauma da parte di almeno due équipe specialistiche."
+    },
+    {
+     "source": "fbc5abbe",
+     "text": "Considerare la lesione non accidentale in ogni presentazione di trauma pediatrico, in particolare con anamnesi incoerenti, discordanza con lo sviluppo, ritardo nella richiesta di cure, lesioni con pattern caratteristico o lesioni multiple di epoche diverse."
+    },
+    {
+     "source": "ecbe97ca",
+     "text": "Trasferimento/recupero: tutti i bambini che soddisfano i criteri di trauma maggiore o con lesione del rachide cervicale sospetta/confermata che richiedono cure oltre le capacità locali devono essere discussi precocemente con un servizio pediatrico di trauma maggiore. Stabilizzazione e preparazione al trasferimento devono avvenire in parallelo, non in sequenza dopo l'iter diagnostico completo."
+    },
+    {
+     "source": "28d13f28",
+     "text": "**Riconciliazione 2026:** utilizzare il modulo pediatrico di emorragia per tempo di somministrazione, limite di dose e infusione del TXA; non estendere il limite della dose di carico all'intero ciclo di trattamento. Rivalutare dopo ogni intervento con fluidi/sangue ed effettuare l'escalation dello shock emorragico persistente anziché ripetere i cristalloidi. Un eFAST negativo o parametri vitali iniziali normali non escludono una lesione occulta; l'imaging definitivo è scelto dal trauma team senza ritardare chirurgia/trasferimento tempo-dipendenti."
+    }
+   ]
+  },
+  "ru": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "ff4ca629",
+     "text": "Область применения: тяжёлая тупая или проникающая травма у младенцев, детей и подростков. Проводите параллельный первичный осмотр **<c>ABCDE**: катастрофическое кровотечение, дыхательные пути с контролем шейного отдела позвоночника, дыхание, кровообращение, неврологический статус, полный осмотр/окружающая среда. Рано активируйте травматологические/транспортные ресурсы и по возможности до прибытия подготовьте оборудование/препараты, соответствующие массе тела."
+    },
+    {
+     "source": "ef95fd9b",
+     "text": "**Катастрофическое кровотечение:** прямое давление — метод первой линии; при жизнеугрожающем кровотечении из конечности используйте жгут. Не снимайте повторно эффективные повязки. Наложите тазовый бандаж при подозрении на перелом таза с гемодинамическими нарушениями. При необходимости рано активируйте протокол массивного кровотечения."
+    },
+    {
+     "source": "6d073bd5",
+     "text": "**Дыхательные пути/шейный отдел позвоночника:** поддерживайте нейтральное положение по оси, устраняя угрозы для дыхательных путей. У детей <8 лет относительно большой затылок может сгибать шею в положении лёжа на спине; при необходимости используйте подъём грудной клетки/позиционирование головы для достижения нейтрального положения. RCH указывает, что жёсткие воротники не рекомендуются рутинно из-за риска пролежней, возбуждения, влияния на дыхание и возможного повышения ВЧД; минимизируйте движения и используйте мягкий воротник/фиксирующие блоки только при хорошей переносимости и клинической уместности."
+    },
+    {
+     "source": "269c9df3",
+     "text": "Повреждение шейного отдела позвоночника у большинства детей можно исключить клинически. Сохраняющиеся боль/болезненность в шее, неврологические нарушения, невозможность надёжного общения или высокоэнергетический механизм травмы требуют осмотра старшим врачом и рассмотрения визуализации. Не используйте функциональные рентгенограммы со сгибанием-разгибанием. Продолжайте меры защиты позвоночника и рассмотрите МРТ/консультацию специалиста, если симптомы сохраняются несмотря на нормальные/неинформативные результаты первичной визуализации."
+    },
+    {
+     "source": "46e9f52d",
+     "text": "**Дыхание:** обнажите грудную клетку, оцените симметричность/проведение дыхания/работу дыхания и немедленно устраните напряжённый пневмоторакс, открытый пневмоторакс или массивный гемоторакс. У интубированного ребёнка используйте непрерывную капнографию; установите орогастральный зонд для уменьшения растяжения желудка, которое может нарушать вентиляцию."
+    },
+    {
+     "source": "47d5457e",
+     "text": "**Кровообращение:** выявляйте скрытое кровотечение в грудную клетку, брюшную полость, таз, забрюшинное пространство, длинные трубчатые кости, а у младенцев — под кожу головы/внутричерепно. eFAST играет **ограниченную роль в исключении повреждений** при педиатрической травме; отрицательный результат не должен успокаивать в отношении значимого внутрибрюшного повреждения."
+    },
+    {
+     "source": "7e51e219",
+     "text": "Если кровообращение неадекватно, а кровотечение ещё не установлено, RCH использует **0.9% раствор натрия хлорида 10 mL/kg** с повторной оценкой. При продолжающемся видимом кровотечении или подозрении на скрытое кровотечение вводите эритроцитарную массу **10 mL/kg**, как только она станет доступна, и переходите к `pediatric-blood-transfusion-major-hemorrhage`; не продолжайте стратегию только кристаллоидов."
+    },
+    {
+     "source": "05188f90",
+     "text": "**Транексамовая кислота (TXA):** рекомендации RCH по первичному осмотру предусматривают **15 mg/kg в/в**, когда гемодинамические нарушения обусловлены подозреваемым кровотечением. Специализированный педиатрический модуль массивного кровотечения содержит схему ERC/RCUK 2025 при травме **15--20 mg/kg в/в, максимум 1 g за 10 min**, с последующей инфузией; сохраняйте различие источников, а не смешивайте схемы без указания."
+    },
+    {
+     "source": "50ae367d",
+     "text": "**Неврологический статус:** оцените AVPU, затем при отклонениях — формальную шкалу GCS, зрачки, движения конечностей и глюкозу у постели больного. При подозрении на внутричерепное повреждение переходите к `pediatric-head-injury`. При ЧМТ избегайте гипоксемии и гипотензии."
+    },
+    {
+     "source": "74f1a9f8",
+     "text": "**Полный осмотр/окружающая среда:** полностью обнажите пациента для выявления повреждений, затем активно предупреждайте гипотермию. При показаниях согревайте растворы/кровь и используйте соответствующее возрасту управление температурой."
+    },
+    {
+     "source": "eecf82fa",
+     "text": "**Вторичный осмотр:** после устранения непосредственных угроз жизни проведите структурированный осмотр с головы до ног/спереди назад, включая поворот единым блоком только при условии безопасности, и составьте план ведения для каждого повреждения. При любом ухудшении немедленно вернитесь к первичному осмотру."
+    },
+    {
+     "source": "5ecd8965",
+     "text": "**Третичный осмотр:** при тяжёлой травме третичный осмотр должен быть задокументирован в течение **24 h** для уменьшения числа пропущенных повреждений. RCH для этой цели определяет тяжёлую травму как активацию травматологической бригады, госпитализацию в ОРИТ или окончательное лечение травмы как минимум двумя специализированными бригадами."
+    },
+    {
+     "source": "fbc5abbe",
+     "text": "При каждом обращении ребёнка с травмой рассматривайте возможность насильственной травмы, особенно при противоречивом анамнезе, несоответствии уровню развития, задержке обращения за помощью, повреждениях характерной формы или множественных повреждениях разной давности."
+    },
+    {
+     "source": "ecbe97ca",
+     "text": "Перевод/транспортировка: все случаи у детей, отвечающих критериям тяжёлой травмы или с подозреваемым/подтверждённым повреждением шейного отдела позвоночника, требующим помощи, выходящей за пределы местных возможностей, следует рано обсуждать с педиатрической службой тяжёлой травмы. Стабилизация и подготовка к переводу должны проводиться параллельно, а не последовательно после полного обследования."
+    },
+    {
+     "source": "28d13f28",
+     "text": "**Согласование 2026:** используйте педиатрический модуль кровотечения для времени введения TXA, ограничения дозы и инфузии; не распространяйте ограничение нагрузочной дозы на весь курс лечения. Проводите повторную оценку после каждого введения жидкости/крови и эскалируйте лечение продолжающегося геморрагического шока, а не повторяйте введение кристаллоидов. Отрицательный eFAST или исходно нормальные витальные показатели не исключают скрытое повреждение; окончательную визуализацию выбирает травматологическая бригада без задержки неотложной операции/перевода."
+    }
+   ]
+  },
+  "tr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "ff4ca629",
+     "text": "Kapsam: bebekler, çocuklar ve adolesanlarda majör künt veya penetran travma. Paralel bir **<c>ABCDE** birincil değerlendirme kullanın: katastrofik kanama, servikal omurga kontrolüyle havayolu, solunum, dolaşım, nörolojik durum, açığa çıkarma/çevre. Travma/nakil kaynaklarını erken aktive edin ve mümkün olduğunda varıştan önce ağırlığa uygun ekipman/ilaçları hazırlayın."
+    },
+    {
+     "source": "ef95fd9b",
+     "text": "**Katastrofik kanama:** doğrudan bası birinci basamaktır; hayatı tehdit eden ekstremite kanamasında turnike kullanın. Etkili pansumanları tekrar tekrar çıkarmayın. Hemodinamik bozuklukla birlikte pelvis kırığından şüphelenildiğinde pelvik kuşak uygulayın. Uygun olduğunda masif kanama yolunu erken aktive edin."
+    },
+    {
+     "source": "6d073bd5",
+     "text": "**Havayolu/servikal omurga:** havayolu tehditlerini tedavi ederken nötral hizada pozisyonu koruyun. <8 yaş çocuklarda görece büyük oksiput, sırtüstü yatarken boynu fleksiyona getirebilir; uygun olduğunda nötral hizalamayı sağlamak için torasik yükseltme/baş pozisyonlaması kullanın. RCH, bası yaralanması, ajitasyon, solunum etkileri ve olası KİB artışı nedeniyle sert boyunlukların rutin olarak önerilmediğini bildirir; hareketi en aza indirin ve yumuşak boyunluk/blokları yalnızca tolere edildiğinde ve klinik olarak uygun olduğunda kullanın."
+    },
+    {
+     "source": "269c9df3",
+     "text": "Pediatrik servikal omurgaların çoğu klinik olarak temizlenebilir. Süregelen boyun ağrısı/hassasiyeti, anormal nörolojik bulgular, güvenilir iletişim kuramama veya yüksek riskli mekanizma kıdemli değerlendirme ve görüntüleme düşünülmesini gerektirir. Fleksiyon-ekstansiyon grafileri kullanmayın. Spinal önlemleri sürdürün ve normal/sonuçsuz ilk görüntülemeye rağmen semptomlar sürerse MRG/uzman değerlendirmesini düşünün."
+    },
+    {
+     "source": "46e9f52d",
+     "text": "**Solunum:** göğsü açığa çıkarın, simetriyi/hava girişini/solunum işini değerlendirin ve tansiyon pnömotoraksı, açık pnömotoraksı veya masif hemotoraksı hemen tedavi edin. Entübe çocukta sürekli kapnografi kullanın; ventilasyonu bozabilecek gastrik distansiyonu azaltmak için orogastrik tüp yerleştirin."
+    },
+    {
+     "source": "47d5457e",
+     "text": "**Dolaşım:** göğüs, karın, pelvis, retroperiton, uzun kemikler ve bebeklerde saçlı deri/intrakraniyal alandaki gizli kanamayı belirleyin. eFAST'ın pediatrik travmada **sınırlı bir dışlama rolü** vardır; negatif bir inceleme önemli karın içi yaralanmaya karşı güvence vermemelidir."
+    },
+    {
+     "source": "7e51e219",
+     "text": "Dolaşım yetersizse ve kanama henüz kesinleşmemişse RCH, yeniden değerlendirirken **0.9% sodyum klorür 10 mL/kg** kullanır. Süregelen görünür kanama veya şüpheli gizli kanama varsa, eritrosit süspansiyonu **10 mL/kg**'ı mevcut olur olmaz verin ve `pediatric-blood-transfusion-major-hemorrhage` modülüne geçin; yalnızca kristaloide dayalı stratejiyi sürdürmeyin."
+    },
+    {
+     "source": "05188f90",
+     "text": "**TXA:** RCH birincil değerlendirme kılavuzu, hemodinamik bozukluk şüpheli kanamaya bağlı olduğunda **15 mg/kg IV** kullanır. Ayrılmış pediatrik masif kanama modülü ERC/RCUK 2025 travma rejimini, yani **15--20 mg/kg IV, max 1 g, 10 min içinde**, ardından infüzyonu içerir; rejimleri sessizce harmanlamak yerine kaynak farkını koruyun."
+    },
+    {
+     "source": "50ae367d",
+     "text": "**Nörolojik durum:** AVPU'yu, anormalse ardından resmi GKS'yi, pupillaları, ekstremite hareketini ve yatak başı glukozu değerlendirin. Şüpheli intrakraniyal yaralanmayı `pediatric-head-injury` modülüne yönlendirin. TBH'de hipoksemi ve hipotansiyondan kaçının."
+    },
+    {
+     "source": "74f1a9f8",
+     "text": "**Açığa çıkarma/çevre:** yaralanmaları belirlemek için tamamen açığa çıkarın, ardından hipotermiyi aktif olarak önleyin. Endike olduğunda sıvıları/kanı ısıtın ve yaşa uygun ısı yönetimi kullanın."
+    },
+    {
+     "source": "eecf82fa",
+     "text": "**İkincil değerlendirme:** acil hayatı tehdit eden durumlar kontrol altına alındıktan sonra, yalnızca güvenli olduğunda log-roll dahil yapılandırılmış baştan ayağa/önden arkaya bir muayene yapın ve her yaralanma için bir yönetim planı oluşturun. Herhangi bir kötüleşme hemen birincil değerlendirmeye geri döndürür."
+    },
+    {
+     "source": "5ecd8965",
+     "text": "**Üçüncül değerlendirme:** ağır travmada, atlanan yaralanmaları azaltmak için **24 h** içinde belgelenmiş bir üçüncül değerlendirme yapılmalıdır. RCH bu amaçla ağır travmayı travma ekibi aktivasyonu, PICU yatışı veya en az iki uzmanlık ekibi tarafından kesin travma yönetimi olarak tanımlar."
+    },
+    {
+     "source": "fbc5abbe",
+     "text": "Her pediatrik travma başvurusunda, özellikle tutarsız öyküler, gelişimsel uyumsuzluk, başvuruda gecikme, desenli yaralanma veya farklı yaşlarda çoklu yaralanmalar varsa kaza dışı yaralanmayı düşünün."
+    },
+    {
+     "source": "ecbe97ca",
+     "text": "Sevk/nakil: majör travma kriterlerini karşılayan veya yerel kapasitenin ötesinde bakım gerektiren şüpheli/doğrulanmış servikal omurga yaralanması olan tüm çocuklar, erkenden bir pediatrik majör travma servisiyle görüşülmelidir. Stabilizasyon ve nakil hazırlığı, tam incelemeden sonra sırayla değil, paralel olarak yapılmalıdır."
+    },
+    {
+     "source": "28d13f28",
+     "text": "**2026 uzlaştırması:** TXA uygulama zamanı, doz sınırı ve infüzyon için pediatrik kanama modülünü kullanın; yükleme dozu sınırını tüm tedavi sürecine genişletmeyin. Her sıvı/kan müdahalesinden sonra yeniden değerlendirin ve kristaloidi tekrarlamak yerine süregelen hemorajik şoku eskale edin. Negatif bir eFAST veya başlangıçtaki normal vital bulgular gizli yaralanmayı dışlamaz; kesin görüntüleme, zaman açısından kritik cerrahiyi/nakli geciktirmeden travma ekibi tarafından seçilir."
+    }
+   ]
+  },
+  "id": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "ff4ca629",
+     "text": "Cakupan: trauma tumpul atau tembus mayor pada bayi, anak dan remaja. Gunakan survei primer **<c>ABCDE** secara paralel: perdarahan katastrofik, jalan napas dengan kontrol tulang belakang servikal, pernapasan, sirkulasi, disabilitas, paparan/lingkungan. Aktifkan sumber daya trauma/penjemputan sejak dini dan siapkan peralatan/obat sesuai berat badan sebelum kedatangan bila memungkinkan."
+    },
+    {
+     "source": "ef95fd9b",
+     "text": "**Perdarahan katastrofik:** tekanan langsung adalah lini pertama; gunakan torniket untuk perdarahan ekstremitas yang mengancam jiwa. Jangan berulang kali melepas balutan yang efektif. Pasang pelvic binder bila dicurigai fraktur pelvis dengan gangguan hemodinamik. Aktifkan jalur perdarahan masif sejak dini bila sesuai."
+    },
+    {
+     "source": "6d073bd5",
+     "text": "**Jalan napas/tulang belakang servikal:** pertahankan posisi netral segaris sambil menangani ancaman jalan napas. Pada anak <8 tahun, oksiput yang relatif besar dapat memfleksikan leher saat telentang; gunakan elevasi toraks/pengaturan posisi kepala untuk mencapai kesejajaran netral bila sesuai. RCH menyarankan bahwa kolar kaku/keras tidak direkomendasikan secara rutin karena cedera tekan, agitasi, efek pernapasan dan kemungkinan peningkatan TIK; minimalkan gerakan dan gunakan kolar lunak/blok hanya bila dapat ditoleransi dan sesuai secara klinis."
+    },
+    {
+     "source": "269c9df3",
+     "text": "Sebagian besar tulang belakang servikal pediatrik dapat dinyatakan aman secara klinis. Nyeri/nyeri tekan leher persisten, neurologi abnormal, ketidakmampuan berkomunikasi secara andal atau mekanisme risiko tinggi memerlukan telaah senior dan pertimbangan pencitraan. Jangan gunakan radiografi fleksi-ekstensi. Lanjutkan kewaspadaan spinal dan pertimbangkan MRI/telaah spesialis bila gejala menetap meskipun pencitraan awal normal/tidak konklusif."
+    },
+    {
+     "source": "46e9f52d",
+     "text": "**Pernapasan:** buka dada, nilai simetri/masuknya udara/kerja napas dan segera tangani pneumotoraks tension, pneumotoraks terbuka atau hemotoraks masif. Pada anak yang diintubasi gunakan kapnografi kontinu; pasang selang orogastrik untuk mengurangi distensi lambung yang dapat mengganggu ventilasi."
+    },
+    {
+     "source": "47d5457e",
+     "text": "**Sirkulasi:** identifikasi perdarahan tersembunyi di dada, abdomen, pelvis, retroperitoneum, tulang panjang serta kulit kepala/ruang intrakranial pada bayi. eFAST memiliki **peran terbatas untuk menyingkirkan** cedera pada trauma pediatrik; pemeriksaan negatif tidak boleh menenangkan terhadap cedera intraabdomen yang penting."
+    },
+    {
+     "source": "7e51e219",
+     "text": "Jika sirkulasi tidak adekuat dan perdarahan belum dipastikan, RCH menggunakan **natrium klorida 0.9% 10 mL/kg** sambil menilai ulang. Dengan perdarahan nyata yang berlangsung atau dugaan perdarahan tersembunyi, berikan sel darah merah pekat **10 mL/kg** segera setelah tersedia dan beralih ke `pediatric-blood-transfusion-major-hemorrhage`; jangan melanjutkan strategi hanya kristaloid."
+    },
+    {
+     "source": "05188f90",
+     "text": "**TXA:** panduan survei primer RCH menggunakan **15 mg/kg IV** bila gangguan hemodinamik disebabkan oleh dugaan perdarahan. Modul perdarahan masif pediatrik khusus memuat regimen trauma ERC/RCUK 2025 **15--20 mg/kg IV, maks 1 g selama 10 min**, diikuti infus; pertahankan perbedaan sumber alih-alih menggabungkan regimen secara diam-diam."
+    },
+    {
+     "source": "50ae367d",
+     "text": "**Disabilitas:** nilai AVPU lalu GCS formal bila abnormal, pupil, gerakan ekstremitas dan glukosa di samping tempat tidur. Arahkan dugaan cedera intrakranial ke `pediatric-head-injury`. Hindari hipoksemia dan hipotensi pada COT."
+    },
+    {
+     "source": "74f1a9f8",
+     "text": "**Paparan/lingkungan:** buka pakaian sepenuhnya untuk mengidentifikasi cedera, lalu cegah hipotermia secara aktif. Hangatkan cairan/darah bila diindikasikan dan gunakan manajemen suhu sesuai usia."
+    },
+    {
+     "source": "eecf82fa",
+     "text": "**Survei sekunder:** setelah ancaman jiwa segera terkendali, lakukan pemeriksaan terstruktur dari kepala hingga kaki/depan ke belakang, termasuk log-roll hanya bila aman, dan buat rencana tata laksana untuk setiap cedera. Setiap perburukan segera kembali ke survei primer."
+    },
+    {
+     "source": "5ecd8965",
+     "text": "**Survei tersier:** trauma berat harus memiliki survei tersier terdokumentasi dalam **24 h** untuk mengurangi cedera yang terlewat. Untuk tujuan ini RCH mendefinisikan trauma berat sebagai aktivasi tim trauma, rawat inap PICU, atau tata laksana trauma definitif oleh setidaknya dua tim spesialis."
+    },
+    {
+     "source": "fbc5abbe",
+     "text": "Pertimbangkan cedera non-kecelakaan pada setiap presentasi trauma pediatrik, terutama riwayat yang tidak konsisten, ketidaksesuaian dengan tahap perkembangan, keterlambatan mencari perawatan, cedera berpola atau cedera multipel dengan usia berbeda."
+    },
+    {
+     "source": "ecbe97ca",
+     "text": "Rujukan/penjemputan: semua anak yang memenuhi kriteria trauma mayor atau dengan dugaan/konfirmasi cedera tulang belakang servikal yang memerlukan perawatan di luar kemampuan lokal harus didiskusikan sejak dini dengan layanan trauma mayor pediatrik. Stabilisasi dan persiapan rujukan harus dilakukan secara paralel, bukan berurutan setelah pemeriksaan lengkap."
+    },
+    {
+     "source": "28d13f28",
+     "text": "**Rekonsiliasi 2026:** gunakan modul perdarahan pediatrik untuk waktu pemberian TXA, batas dosis dan infus; jangan memperluas batas dosis muatan ke seluruh rangkaian terapi. Nilai ulang setelah setiap intervensi cairan/darah dan eskalasi syok hemoragik yang berlangsung alih-alih mengulang kristaloid. eFAST negatif atau tanda vital awal yang normal tidak menyingkirkan cedera tersembunyi; pencitraan definitif dipilih oleh tim trauma tanpa menunda bedah/rujukan yang kritis waktu."
+    }
+   ]
+  },
+  "ja": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "ff4ca629",
+     "text": "対象：乳児、小児および思春期の患者における重症の鈍的または穿通性外傷。並行して **<c>ABCDE** の一次評価を行う：致死的大出血、頸椎保護を伴う気道、呼吸、循環、意識障害、脱衣/環境。外傷/搬送リソースを早期に起動し、可能であれば到着前に体重に応じた器材/薬剤を準備する。"
+    },
+    {
+     "source": "ef95fd9b",
+     "text": "**致死的大出血：**直接圧迫が第一選択である。生命を脅かす四肢の出血には止血帯を用いる。有効な被覆材を繰り返し外してはならない。血行動態の悪化を伴う骨盤骨折が疑われる場合は骨盤バインダーを装着する。適切な場合は早期に大量出血経路を起動する。"
+    },
+    {
+     "source": "6d073bd5",
+     "text": "**気道/頸椎：**気道の脅威を治療しながら中間位の正中固定を維持する。<8 歳の小児では、相対的に大きな後頭部のため仰臥位で頸部が屈曲しうる。適切な場合は胸部挙上/頭部の位置調整により中間位のアライメントを得る。RCH は、圧迫損傷、興奮、呼吸への影響および ICP 上昇の可能性のため、硬性/ハードカラーはルーチンには推奨されないとしている。動きを最小限にし、耐容可能で臨床的に適切な場合にのみソフトカラー/ブロックを用いる。"
+    },
+    {
+     "source": "269c9df3",
+     "text": "小児の頸椎の多くは臨床的にクリアランスできる。持続する頸部痛/圧痛、神経学的異常、確実な意思疎通ができない場合、または高リスクの受傷機転では、上級医の評価と画像検査の検討が必要である。屈曲伸展位 X 線撮影を用いてはならない。初期画像が正常/結論が出ないにもかかわらず症状が持続する場合は、脊椎保護を継続し、MRI/専門医の評価を検討する。"
+    },
+    {
+     "source": "46e9f52d",
+     "text": "**呼吸：**胸部を露出し、左右対称性/呼吸音/呼吸仕事量を評価し、緊張性気胸、開放性気胸または大量血胸を直ちに治療する。挿管された小児では持続カプノグラフィーを用いる。換気を障害しうる胃膨満を軽減するため経口胃管を挿入する。"
+    },
+    {
+     "source": "47d5457e",
+     "text": "**循環：**胸部、腹部、骨盤、後腹膜、長管骨、および乳児では頭皮/頭蓋内腔の隠れた出血を特定する。eFAST は小児外傷において**除外の役割が限られている**。陰性の検査で重要な腹腔内損傷がないと安心してはならない。"
+    },
+    {
+     "source": "7e51e219",
+     "text": "循環が不十分で出血がまだ確定していない場合、RCH は再評価しながら **0.9% 塩化ナトリウム 10 mL/kg** を用いる。目に見える出血が持続している場合、または潜在性出血が疑われる場合は、濃厚赤血球 **10 mL/kg** を入手可能になり次第投与し、`pediatric-blood-transfusion-major-hemorrhage` に移行する。晶質液のみの戦略を継続してはならない。"
+    },
+    {
+     "source": "05188f90",
+     "text": "**TXA：**RCH の一次評価ガイダンスでは、出血が疑われることによる血行動態の悪化がある場合に **15 mg/kg IV** を用いる。専用の小児大量出血モジュールには ERC/RCUK 2025 の外傷レジメン **15--20 mg/kg IV、最大 1 g を 10 min かけて**、その後の持続投与が記載されている。レジメンを黙って混合せず、出典による違いを保持する。"
+    },
+    {
+     "source": "50ae367d",
+     "text": "**意識障害：**AVPU を評価し、異常があれば正式な GCS、瞳孔、四肢の動きおよびベッドサイド血糖を評価する。頭蓋内損傷が疑われる場合は `pediatric-head-injury` へ進む。TBI では低酸素血症と低血圧を避ける。"
+    },
+    {
+     "source": "74f1a9f8",
+     "text": "**脱衣/環境：**損傷を特定するために完全に脱衣させ、その後積極的に低体温を予防する。適応があれば輸液/血液を加温し、年齢に応じた体温管理を行う。"
+    },
+    {
+     "source": "eecf82fa",
+     "text": "**二次評価：**差し迫った生命の脅威がコントロールされたら、安全な場合にのみログロールを含めて、頭からつま先まで/前面から背面までの系統的な診察を行い、すべての損傷について管理計画を立てる。悪化があれば直ちに一次評価に戻る。"
+    },
+    {
+     "source": "5ecd8965",
+     "text": "**三次評価：**重症外傷では、見逃し損傷を減らすため **24 h** 以内に三次評価を行い記録すべきである。RCH はこの目的における重症外傷を、外傷チームの起動、PICU 入室、または少なくとも二つの専門診療科チームによる確定的外傷管理と定義している。"
+    },
+    {
+     "source": "fbc5abbe",
+     "text": "すべての小児外傷の受診において、特に病歴の矛盾、発達段階との不一致、受診の遅れ、パターン化した損傷、または受傷時期の異なる複数の損傷がある場合は、虐待による損傷を考慮する。"
+    },
+    {
+     "source": "ecbe97ca",
+     "text": "転送/搬送：重症外傷の基準を満たすすべての小児、または施設の対応能力を超える診療を要する頸椎損傷の疑い/確定例は、早期に小児重症外傷サービスと協議すべきである。安定化と転送準備は、完全な精査の後に順次行うのではなく、並行して行うべきである。"
+    },
+    {
+     "source": "28d13f28",
+     "text": "**2026 の整合：**TXA の投与時期、用量上限および持続投与については小児出血モジュールを用いる。負荷投与量の上限を治療全体に拡大してはならない。輸液/輸血の介入ごとに再評価し、晶質液を繰り返すのではなく、持続する出血性ショックはエスカレーションする。eFAST 陰性や初期の正常なバイタルサインは潜在性損傷を否定しない。確定的な画像検査は、時間的に重要な手術/転送を遅らせることなく外傷チームが選択する。"
+    }
+   ]
+  },
+  "ko": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "ff4ca629",
+     "text": "적용 범위: 영아, 소아 및 청소년의 주요 둔상 또는 관통상. 병렬적인 **<c>ABCDE** 일차 조사를 사용한다: 치명적 출혈, 경추 보호를 동반한 기도, 호흡, 순환, 신경학적 장애, 노출/환경. 외상/이송 자원을 조기에 활성화하고, 가능하면 도착 전에 체중에 맞는 장비/약물을 준비한다."
+    },
+    {
+     "source": "ef95fd9b",
+     "text": "**치명적 출혈:** 직접 압박이 일차 치료이다. 생명을 위협하는 사지 출혈에는 지혈대를 사용한다. 효과적인 드레싱을 반복적으로 제거하지 않는다. 혈역학적 손상을 동반한 골반 골절이 의심되면 골반 결착대를 적용한다. 적절한 경우 대량출혈 경로를 조기에 활성화한다."
+    },
+    {
+     "source": "6d073bd5",
+     "text": "**기도/경추:** 기도 위협을 치료하는 동안 중립 일직선 자세를 유지한다. <8 years 소아에서는 상대적으로 큰 후두부 때문에 앙와위에서 목이 굴곡될 수 있으므로, 적절한 경우 흉부 거상/머리 위치 조정으로 중립 정렬을 달성한다. RCH는 압박 손상, 초조, 호흡에 대한 영향 및 ICP 상승 가능성 때문에 경성/단단한 경추 보호대를 일상적으로 권고하지 않는다고 조언한다. 움직임을 최소화하고, 환자가 견딜 수 있고 임상적으로 적절한 경우에만 연성 보호대/블록을 사용한다."
+    },
+    {
+     "source": "269c9df3",
+     "text": "대부분의 소아 경추는 임상적으로 배제할 수 있다. 지속되는 목 통증/압통, 비정상 신경학적 소견, 신뢰할 수 있는 의사소통 불가 또는 고위험 손상 기전이 있으면 상급 의사의 검토와 영상검사 고려가 필요하다. 굴곡-신전 방사선촬영을 사용하지 않는다. 초기 영상이 정상/결론 불충분함에도 증상이 지속되면 척추 보호 조치를 계속하고 MRI/전문의 검토를 고려한다."
+    },
+    {
+     "source": "46e9f52d",
+     "text": "**호흡:** 흉부를 노출하고, 대칭성/공기 유입/호흡일을 평가하며, 긴장성 기흉, 개방성 기흉 또는 대량 혈흉을 즉시 치료한다. 삽관된 소아에서는 지속적 호기말 이산화탄소 측정을 사용한다. 환기를 저해할 수 있는 위 팽창을 줄이기 위해 구위관을 삽입한다."
+    },
+    {
+     "source": "47d5457e",
+     "text": "**순환:** 흉부, 복부, 골반, 후복막, 장골 및 영아의 두피/두개내 공간에 숨은 출혈을 찾는다. eFAST는 소아 외상에서 **배제 역할이 제한적**이다. 음성 결과가 중요한 복강 내 손상에 대해 안심시켜서는 안 된다."
+    },
+    {
+     "source": "7e51e219",
+     "text": "순환이 부적절하고 출혈이 아직 확인되지 않은 경우, RCH는 재평가하면서 **0.9% 염화나트륨 10 mL/kg**을 사용한다. 눈에 보이는 출혈이 지속되거나 잠재 출혈이 의심되면 가능한 한 빨리 농축적혈구 **10 mL/kg**을 투여하고 `pediatric-blood-transfusion-major-hemorrhage`로 전환한다. 정질액만 사용하는 전략을 계속하지 않는다."
+    },
+    {
+     "source": "05188f90",
+     "text": "**TXA:** RCH 일차 조사 지침은 출혈 의심으로 인한 혈역학적 손상이 있을 때 **15 mg/kg IV**를 사용한다. 전용 소아 대량출혈 모듈에는 ERC/RCUK 2025 외상 요법 **15--20 mg/kg IV, 최대 1 g, 10 min에 걸쳐**와 이후의 주입이 포함되어 있다. 요법을 조용히 섞기보다 출처 간 차이를 보존한다."
+    },
+    {
+     "source": "50ae367d",
+     "text": "**신경학적 장애:** AVPU를 평가하고 비정상이면 정식 GCS, 동공, 사지 움직임 및 침상 옆 혈당을 평가한다. 두개내 손상이 의심되면 `pediatric-head-injury`로 연결한다. TBI에서는 저산소혈증과 저혈압을 피한다."
+    },
+    {
+     "source": "74f1a9f8",
+     "text": "**노출/환경:** 손상을 확인하기 위해 완전히 노출한 후 저체온을 적극적으로 예방한다. 적응증이 있으면 수액/혈액을 가온하고 연령에 적합한 체온 관리를 사용한다."
+    },
+    {
+     "source": "eecf82fa",
+     "text": "**이차 조사:** 즉각적인 생명 위협이 조절되면 머리에서 발끝까지/앞에서 뒤까지 구조화된 진찰을 시행하되, 통나무 굴리기는 안전할 때에만 포함하며, 모든 손상에 대한 관리 계획을 수립한다. 어떤 악화든 즉시 일차 조사로 돌아간다."
+    },
+    {
+     "source": "5ecd8965",
+     "text": "**삼차 조사:** 중증 외상은 놓친 손상을 줄이기 위해 **24 h** 이내에 문서화된 삼차 조사를 받아야 한다. RCH는 이 목적상 중증 외상을 외상팀 활성화, PICU 입원 또는 최소 두 개 전문 진료팀에 의한 확정적 외상 관리로 정의한다."
+    },
+    {
+     "source": "fbc5abbe",
+     "text": "모든 소아 외상 내원에서 비우발적 손상을 고려한다. 특히 일관되지 않은 병력, 발달 단계와의 불일치, 진료 요청 지연, 특정 형태의 손상 또는 서로 다른 시기의 다발성 손상이 있을 때 그러하다."
+    },
+    {
+     "source": "ecbe97ca",
+     "text": "전원/이송: 주요 외상 기준을 충족하거나 현지 역량을 넘는 치료가 필요한 경추 손상이 의심/확진된 모든 소아는 조기에 소아 주요 외상 서비스와 상의해야 한다. 안정화와 전원 준비는 전체 검사가 끝난 후 순차적으로가 아니라 병렬로 이루어져야 한다."
+    },
+    {
+     "source": "28d13f28",
+     "text": "**2026 조정:** TXA 투여 시점, 용량 상한 및 주입에 대해서는 소아 출혈 모듈을 사용한다. 부하 용량 상한을 전체 치료 과정으로 확장하지 않는다. 모든 수액/혈액 중재 후 재평가하고, 정질액을 반복하기보다 지속되는 출혈성 쇼크를 상향 조치한다. 음성 eFAST 또는 초기 정상 활력징후가 잠재 손상을 배제하지 않는다. 확정적 영상검사는 시간이 중요한 수술/전원을 지연시키지 않으면서 외상팀이 선택한다."
+    }
+   ]
+  },
+  "hi": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "ff4ca629",
+     "text": "दायरा: शिशुओं, बच्चों और किशोरों में बड़ा कुंद या भेदक आघात। समानांतर **<c>ABCDE** प्राथमिक सर्वेक्षण का उपयोग करें: विनाशकारी रक्तस्राव, सर्वाइकल-स्पाइन नियंत्रण के साथ वायुमार्ग, श्वसन, परिसंचरण, अक्षमता, एक्सपोज़र/पर्यावरण। आघात/रिट्रीवल संसाधनों को जल्दी सक्रिय करें और जहाँ संभव हो, आगमन से पहले वजन-उपयुक्त उपकरण/दवाएँ तैयार करें।"
+    },
+    {
+     "source": "ef95fd9b",
+     "text": "**विनाशकारी रक्तस्राव:** सीधा दबाव प्रथम-पंक्ति है; जानलेवा अंग रक्तस्राव के लिए टूर्निकेट का उपयोग करें। प्रभावी ड्रेसिंग को बार-बार न हटाएँ। जब हीमोडायनामिक समझौते के साथ पेल्विक फ्रैक्चर का संदेह हो तो पेल्विक बाइंडर लगाएँ। उपयुक्त होने पर मेजर-हेमरेज मार्ग जल्दी सक्रिय करें।"
+    },
+    {
+     "source": "6d073bd5",
+     "text": "**वायुमार्ग/सर्वाइकल स्पाइन:** वायुमार्ग के खतरों का उपचार करते समय तटस्थ इनलाइन स्थिति बनाए रखें। <8 वर्ष के बच्चों में अपेक्षाकृत बड़ा ऑक्सिपट पीठ के बल लेटने पर गर्दन को मोड़ सकता है; उपयुक्त होने पर तटस्थ संरेखण प्राप्त करने के लिए वक्ष उठाने/सिर की स्थिति का उपयोग करें। RCH सलाह देता है कि दबाव से चोट, बेचैनी, श्वसन प्रभावों और संभावित ICP वृद्धि के कारण कठोर/सख्त कॉलर की नियमित रूप से सिफ़ारिश नहीं की जाती; गतिविधि को न्यूनतम रखें और नरम कॉलर/ब्लॉक का उपयोग केवल तभी करें जब सहन हो और नैदानिक रूप से उपयुक्त हो।"
+    },
+    {
+     "source": "269c9df3",
+     "text": "अधिकांश बाल चिकित्सा सर्वाइकल स्पाइन को नैदानिक रूप से क्लियर किया जा सकता है। लगातार गर्दन दर्द/कोमलता, असामान्य तंत्रिका-विज्ञान, विश्वसनीय रूप से संवाद करने में असमर्थता या उच्च-जोखिम तंत्र होने पर वरिष्ठ समीक्षा और इमेजिंग पर विचार आवश्यक है। फ्लेक्शन-एक्सटेंशन रेडियोग्राफ़ का उपयोग न करें। सामान्य/अनिर्णायक प्रारंभिक इमेजिंग के बावजूद लक्षण बने रहने पर स्पाइनल सावधानियाँ जारी रखें और MRI/विशेषज्ञ समीक्षा पर विचार करें।"
+    },
+    {
+     "source": "46e9f52d",
+     "text": "**श्वसन:** छाती खोलें, समरूपता/वायु प्रवेश/सांस लेने के प्रयास का आकलन करें और टेंशन न्यूमोथोरैक्स, ओपन न्यूमोथोरैक्स या मैसिव हीमोथोरैक्स का तुरंत उपचार करें। इंट्यूबेटेड बच्चे में निरंतर कैप्नोग्राफ़ी का उपयोग करें; वेंटिलेशन को बाधित कर सकने वाले गैस्ट्रिक फैलाव को कम करने के लिए ओरोगैस्ट्रिक ट्यूब डालें।"
+    },
+    {
+     "source": "47d5457e",
+     "text": "**परिसंचरण:** छाती, पेट, श्रोणि, रेट्रोपेरिटोनियम, लंबी हड्डियों और शिशुओं में स्कैल्प/इंट्राक्रेनियल स्थान में छिपे रक्तस्राव की पहचान करें। बाल चिकित्सा आघात में eFAST की **सीमित रूल-आउट भूमिका** है; नकारात्मक अध्ययन को महत्वपूर्ण अंतर-उदरीय चोट के विरुद्ध आश्वस्त नहीं करना चाहिए।"
+    },
+    {
+     "source": "7e51e219",
+     "text": "यदि परिसंचरण अपर्याप्त है और रक्तस्राव अभी स्थापित नहीं हुआ है, तो RCH पुनर्मूल्यांकन करते हुए **0.9% सोडियम क्लोराइड 10 mL/kg** का उपयोग करता है। निरंतर दृश्य रक्तस्राव या संदिग्ध छिपे रक्तस्राव के साथ, उपलब्ध होते ही पैक्ड रेड सेल्स **10 mL/kg** दें और `pediatric-blood-transfusion-major-hemorrhage` पर जाएँ; केवल-क्रिस्टलॉइड रणनीति जारी न रखें।"
+    },
+    {
+     "source": "05188f90",
+     "text": "**TXA:** RCH प्राथमिक-सर्वेक्षण मार्गदर्शन में, जब हीमोडायनामिक समझौता संदिग्ध रक्तस्राव के कारण हो, **15 mg/kg IV** का उपयोग किया जाता है। समर्पित बाल चिकित्सा मेजर-हेमरेज मॉड्यूल में ERC/RCUK 2025 आघात रेजिमेन **15--20 mg/kg IV, अधिकतम 1 g, 10 min में**, उसके बाद इन्फ्यूज़न, शामिल है; रेजिमेन को चुपचाप मिलाने के बजाय स्रोत के अंतर को संरक्षित रखें।"
+    },
+    {
+     "source": "50ae367d",
+     "text": "**अक्षमता:** AVPU का आकलन करें, फिर असामान्य होने पर औपचारिक GCS, पुतलियाँ, अंगों की गति और बेडसाइड ग्लूकोज़। संदिग्ध इंट्राक्रेनियल चोट को `pediatric-head-injury` पर भेजें। TBI में हाइपोक्सीमिया और हाइपोटेंशन से बचें।"
+    },
+    {
+     "source": "74f1a9f8",
+     "text": "**एक्सपोज़र/पर्यावरण:** चोटों की पहचान के लिए पूरी तरह से एक्सपोज़ करें, फिर हाइपोथर्मिया को सक्रिय रूप से रोकें। संकेत होने पर फ्लूइड/रक्त गर्म करें और आयु-उपयुक्त तापमान प्रबंधन का उपयोग करें।"
+    },
+    {
+     "source": "eecf82fa",
+     "text": "**द्वितीयक सर्वेक्षण:** तत्काल जानलेवा खतरे नियंत्रित होने के बाद, एक संरचित सिर-से-पैर/आगे-से-पीछे परीक्षण करें, जिसमें लॉग-रोल केवल सुरक्षित होने पर शामिल हो, और प्रत्येक चोट के लिए प्रबंधन योजना बनाएँ। किसी भी गिरावट पर तुरंत प्राथमिक सर्वेक्षण पर लौटें।"
+    },
+    {
+     "source": "5ecd8965",
+     "text": "**तृतीयक सर्वेक्षण:** छूटी चोटों को कम करने के लिए गंभीर आघात का **24 h** के भीतर दस्तावेज़ीकृत तृतीयक सर्वेक्षण होना चाहिए। RCH इस उद्देश्य के लिए गंभीर आघात को ट्रॉमा-टीम सक्रियण, PICU प्रवेश, या कम से कम दो विशेषज्ञता टीमों द्वारा निश्चित आघात प्रबंधन के रूप में परिभाषित करता है।"
+    },
+    {
+     "source": "fbc5abbe",
+     "text": "प्रत्येक बाल चिकित्सा आघात प्रस्तुति में गैर-आकस्मिक चोट पर विचार करें, विशेष रूप से असंगत इतिहास, विकासात्मक असंगति, देखभाल लेने में देरी, पैटर्न वाली चोट या विभिन्न आयु की कई चोटों में।"
+    },
+    {
+     "source": "ecbe97ca",
+     "text": "स्थानांतरण/रिट्रीवल: मेजर-ट्रॉमा मानदंडों को पूरा करने वाले या स्थानीय क्षमता से परे देखभाल की आवश्यकता वाली संदिग्ध/पुष्ट सर्वाइकल-स्पाइन चोट वाले सभी बच्चों पर बाल चिकित्सा मेजर-ट्रॉमा सेवा के साथ जल्दी चर्चा की जानी चाहिए। स्थिरीकरण और स्थानांतरण की तैयारी समानांतर रूप से होनी चाहिए, पूर्ण जाँच के बाद क्रमिक रूप से नहीं।"
+    },
+    {
+     "source": "28d13f28",
+     "text": "**2026 सामंजस्य:** TXA प्रशासन समय, खुराक सीमा और इन्फ्यूज़न के लिए बाल चिकित्सा हेमरेज मॉड्यूल का उपयोग करें; लोडिंग-खुराक सीमा को पूरे उपचार कोर्स पर विस्तारित न करें। प्रत्येक फ्लूइड/रक्त हस्तक्षेप के बाद पुनर्मूल्यांकन करें और क्रिस्टलॉइड दोहराने के बजाय चल रहे रक्तस्रावी शॉक को एस्केलेट करें। नकारात्मक eFAST या प्रारंभिक सामान्य महत्वपूर्ण संकेत छिपी चोट को क्लियर नहीं करते; निश्चित इमेजिंग का चयन ट्रॉमा टीम द्वारा समय-महत्वपूर्ण सर्जरी/स्थानांतरण में देरी किए बिना किया जाता है।"
+    }
+   ]
+  },
+  "ar": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "ff4ca629",
+     "text": "النطاق: الرضح الكبير الكليل أو النافذ لدى الرضّع والأطفال والمراهقين. استخدم مسحًا أوليًا متوازيًا **<c>ABCDE**: النزف الكارثي، والمجرى الهوائي مع التحكم بالعمود الفقري الرقبي، والتنفس، والدوران، والعجز العصبي، والتعرية/البيئة. فعّل موارد الرضح/الاسترجاع مبكرًا وجهّز المعدات/الأدوية المناسبة للوزن قبل الوصول متى أمكن."
+    },
+    {
+     "source": "ef95fd9b",
+     "text": "**النزف الكارثي:** الضغط المباشر هو الخط الأول؛ استخدم عاصبة للنزف المهدد للحياة في الأطراف. لا تُزل الضمادات الفعالة بشكل متكرر. ضع رباطًا حوضيًا عند الاشتباه في كسر حوضي مع اضطراب ديناميكي دموي. فعّل مسار النزف الكبير مبكرًا عند الاقتضاء."
+    },
+    {
+     "source": "6d073bd5",
+     "text": "**المجرى الهوائي/العمود الفقري الرقبي:** حافظ على وضعية محايدة على الخط المستقيم أثناء معالجة تهديدات المجرى الهوائي. لدى الأطفال <8 سنوات، قد يؤدي القذال الكبير نسبيًا إلى ثني الرقبة في وضعية الاستلقاء على الظهر؛ استخدم رفع الصدر/وضعية الرأس لتحقيق المحاذاة المحايدة حيثما كان ذلك مناسبًا. تنصح RCH بأن الأطواق الصلبة/القاسية لا يوصى بها روتينيًا بسبب إصابات الضغط، والهياج، والتأثيرات التنفسية، واحتمال ارتفاع الضغط داخل القحف (ICP)؛ قلّل الحركة إلى أدنى حد واستخدم طوقًا لينًا/كتلًا فقط عند تحمّلها وعندما يكون ذلك مناسبًا سريريًا."
+    },
+    {
+     "source": "269c9df3",
+     "text": "يمكن استبعاد إصابة العمود الفقري الرقبي سريريًا لدى معظم الأطفال. يتطلب استمرار ألم/إيلام الرقبة، أو الفحص العصبي غير الطبيعي، أو عدم القدرة على التواصل بشكل موثوق، أو آلية الإصابة عالية الخطورة مراجعة من طبيب كبير والنظر في التصوير. لا تستخدم صور الأشعة بالثني والبسط. واصل احتياطات العمود الفقري وفكّر في التصوير بالرنين المغناطيسي (MRI)/مراجعة اختصاصية عند استمرار الأعراض رغم التصوير الأولي الطبيعي/غير الحاسم."
+    },
+    {
+     "source": "46e9f52d",
+     "text": "**التنفس:** اكشف الصدر، وقيّم التناظر/دخول الهواء/الجهد التنفسي، وعالج فورًا استرواح الصدر الضاغط، أو استرواح الصدر المفتوح، أو تدمي الصدر الكثيف. لدى الطفل المنبَّب استخدم قياس ثاني أكسيد الكربون في هواء الزفير بشكل مستمر؛ وأدخل أنبوبًا فمويًا معديًا لتقليل انتفاخ المعدة الذي قد يعيق التهوية."
+    },
+    {
+     "source": "47d5457e",
+     "text": "**الدوران:** حدّد النزف الخفي في الصدر، والبطن، والحوض، والحيز خلف الصفاق، والعظام الطويلة، وفروة الرأس/الحيز داخل القحف لدى الرضّع. لفحص eFAST **دور محدود في الاستبعاد** في رضح الأطفال؛ ويجب ألا تبعث نتيجة سلبية على الاطمئنان إلى عدم وجود إصابة مهمة داخل البطن."
+    },
+    {
+     "source": "7e51e219",
+     "text": "إذا كان الدوران غير كافٍ ولم يُثبت النزف بعد، تستخدم RCH **كلوريد الصوديوم 0.9% 10 mL/kg** مع إعادة التقييم. عند وجود نزف مرئي مستمر أو نزف خفي مشتبه به، أعطِ كريات الدم الحمراء المركزة **10 mL/kg** فور توفرها وانتقل إلى `pediatric-blood-transfusion-major-hemorrhage`؛ لا تواصل استراتيجية تعتمد على المحاليل البلورية وحدها."
+    },
+    {
+     "source": "05188f90",
+     "text": "**حمض الترانيكساميك (TXA):** تستخدم إرشادات المسح الأولي في RCH **15 mg/kg وريديًا** عندما يكون الاضطراب الديناميكي الدموي ناجمًا عن نزف مشتبه به. وتتضمن وحدة النزف الكبير المخصصة للأطفال نظام الرضح من ERC/RCUK 2025 **15--20 mg/kg وريديًا، بحد أقصى 1 g خلال 10 min**، يليه تسريب؛ حافظ على الاختلاف بين المصادر بدلًا من دمج الأنظمة بصمت."
+    },
+    {
+     "source": "50ae367d",
+     "text": "**العجز العصبي:** قيّم AVPU ثم مقياس غلاسكو للغيبوبة (GCS) الرسمي عند وجود خلل، والحدقتين، وحركة الأطراف، والغلوكوز بجانب السرير. وجّه حالات الاشتباه في الإصابة داخل القحف إلى `pediatric-head-injury`. تجنّب نقص الأكسجة في الدم وانخفاض ضغط الدم في إصابة الدماغ الرضحية (TBI)."
+    },
+    {
+     "source": "74f1a9f8",
+     "text": "**التعرية/البيئة:** عرِّ المريض بالكامل لتحديد الإصابات، ثم امنع انخفاض الحرارة بفعالية. دفّئ السوائل/الدم عند الاستطباب واستخدم تدبير الحرارة المناسب للعمر."
+    },
+    {
+     "source": "eecf82fa",
+     "text": "**المسح الثانوي:** بعد السيطرة على التهديدات الفورية للحياة، أجرِ فحصًا منظمًا من الرأس إلى القدمين/من الأمام إلى الخلف، بما في ذلك القلب الجانبي على اللوح فقط عندما يكون آمنًا، وضع خطة تدبير لكل إصابة. أي تدهور يعيد فورًا إلى المسح الأولي."
+    },
+    {
+     "source": "5ecd8965",
+     "text": "**المسح الثالثي:** ينبغي أن يخضع الرضح الشديد لمسح ثالثي موثَّق خلال **24 h** لتقليل الإصابات الفائتة. وتعرّف RCH الرضح الشديد لهذا الغرض بأنه تفعيل فريق الرضح، أو الإدخال إلى وحدة PICU، أو التدبير النهائي للرضح من قِبل فريقين تخصصيين على الأقل."
+    },
+    {
+     "source": "fbc5abbe",
+     "text": "فكّر في الإصابة غير العرضية في كل حالة رضح لدى الأطفال، ولا سيما عند تضارب القصص، أو عدم التوافق مع مرحلة النمو، أو التأخر في طلب الرعاية، أو الإصابات ذات النمط المميز، أو الإصابات المتعددة بأعمار مختلفة."
+    },
+    {
+     "source": "ecbe97ca",
+     "text": "النقل/الاسترجاع: ينبغي مناقشة جميع الأطفال الذين يستوفون معايير الرضح الكبير أو المصابين بإصابة مشتبه بها/مؤكدة في العمود الفقري الرقبي تتطلب رعاية تتجاوز القدرات المحلية مبكرًا مع خدمة الرضح الكبير للأطفال. ينبغي أن يجري التثبيت والتحضير للنقل بالتوازي، وليس بالتتابع بعد استكمال التقييم الكامل."
+    },
+    {
+     "source": "28d13f28",
+     "text": "**مواءمة 2026:** استخدم وحدة النزف الخاصة بالأطفال لتحديد توقيت إعطاء TXA وسقف الجرعة والتسريب؛ لا تمدد سقف جرعة التحميل ليشمل كامل مسار العلاج. أعد التقييم بعد كل تدخل بالسوائل/الدم وصعّد الصدمة النزفية المستمرة بدلًا من تكرار المحاليل البلورية. لا تستبعد نتيجة eFAST السلبية أو العلامات الحيوية الطبيعية الأولية الإصابة الخفية؛ ويختار فريق الرضح التصوير النهائي دون تأخير الجراحة/النقل الحرجة زمنيًا."
+    }
+   ]
   }
  }
 }

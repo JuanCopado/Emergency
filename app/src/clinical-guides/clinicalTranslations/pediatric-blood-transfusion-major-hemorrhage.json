@@ -219,6 +219,726 @@
      "text": "**边界体重与时间：**所引 RCH 表格将红细胞分支标为 <20 与 >20 kg，血小板分支标为 <15 与 >15 kg。恰好 20 kg（红细胞）或 15 kg（血小板）时，须与输血医学科取得明确的 mL/单位医嘱；不要猜测分支或编码新阈值。RCH 的四小时时限自制品离开血库时起算，而非自开始输血时起算。本地成分容量和大出血输血包仍以来源/方案为准。"
     }
    ]
+  },
+  "fr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "2fc146d5",
+     "text": "Champ d'application : soutien transfusionnel en produits sanguins chez l'enfant présentant une hémorragie/un traumatisme aigu et prescription des composants en fonction du poids. Distinguer le **saignement critique** de la transfusion chez l'enfant stable/non hémorragique ; ne pas appliquer un débit de transfusion lent habituel à une exsanguination."
+    },
+    {
+     "source": "7e51bc81",
+     "text": "**Hémorragie massive :** contrôler d'abord le saignement externe/interne, activer le parcours d'hémorragie massive et impliquer précocement la chirurgie/la radiologie interventionnelle/la médecine transfusionnelle. ERC/RCUK 2025 : limiter les cristalloïdes dans le choc hémorragique (**maximum environ 20 mL/kg**) et administrer des produits sanguins ou du sang total dès qu'ils sont disponibles."
+    },
+    {
+     "source": "349f6017",
+     "text": "**Sang initial en traumatologie :** les recommandations de traumatologie du RCH utilisent des concentrés de globules rouges **10 mL/kg** en cas de saignement visible persistant ou de saignement occulte suspecté avec circulation inadéquate. Considérer ceci comme une référence précoce en traumatologie, et non comme un pack complet de transfusion massive."
+    },
+    {
+     "source": "d7b7fc06",
+     "text": "**Acide tranexamique (TXA) :** ERC/RCUK 2025 : en cas de traumatisme nécessitant une transfusion ou d'hémorragie menaçant le pronostic vital, administrer **15--20 mg/kg IV, max 1 g en 10 min**, puis **2 mg/kg/h** pendant au moins **8 h ou jusqu'à l'arrêt du saignement**, le plus tôt possible et dans les 3 h suivant la blessure. Ne pas dupliquer un schéma de TXA différent issu d'un document local plus ancien sur l'hémorragie massive."
+    },
+    {
+     "source": "a19db624",
+     "text": "**Limite des packs de composants :** les packs pédiatriques d'hémorragie massive et les ratios CGR:plasma:plaquettes varient selon les systèmes. Ne pas coder en dur un pack institutionnel unique comme universel. Le système doit calculer les volumes individuels de composants lorsqu'un protocole les demande et conserver la source du protocole."
+    },
+    {
+     "source": "653a9dce",
+     "text": "**Globules rouges en dehors d'un saignement critique non contrôlé :** chez un enfant non hémorragique de **<20 kg**, le RCH utilise : `RBC volume (mL) = weight (kg) x 0.5 x desired Hb rise (g/L)`, avec une augmentation maximale habituelle de l'Hb de **20 g/L**. Débit habituel **5 mL/kg/h**, souvent en commençant plus lentement pendant les premières 15 min ; terminer en **4 h**. Au-delà de >20 kg, une unité de CGR puis réévaluation plutôt qu'une extrapolation automatique et indéfinie en mL/kg."
+    },
+    {
+     "source": "ddaef0c4",
+     "text": "**Plaquettes :** chez l'enfant de **<15 kg**, **10 mL/kg**. Au-delà de >15 kg, le RCH utilise généralement une unité de plaquettes. Débit habituel hors situation critique **10--20 mL/kg/h**. Les seuils plaquettaires dépendent de la gravité du saignement : environ **30 x10^9/L** pour un saignement minime, **50 x10^9/L** pour un saignement modéré, **75 x10^9/L** pour un saignement sévère/protocole d'hémorragie massive, et **100 x10^9/L** pour une hémorragie intracrânienne ou rétinienne."
+    },
+    {
+     "source": "cfa1a45d",
+     "text": "**Plasma frais congelé :** **10--20 mL/kg** en cas de saignement cliniquement significatif avec coagulopathie ou d'une autre indication étayée. Débit habituel hors situation critique **10--20 mL/kg/h**. Ne pas administrer de PFC uniquement pour corriger un INR/TCA légèrement anormal chez un enfant non hémorragique."
+    },
+    {
+     "source": "1605fe36",
+     "text": "**Cryoprécipité :** **5--10 mL/kg**. À utiliser en cas de saignement actif/hémorragie massive lorsque le fibrinogène est **<1.5 g/L** ou en présence d'une hyperfibrinolyse ; débit habituel hors situation critique **10--20 mL/kg/h**."
+    },
+    {
+     "source": "cd1ad11e",
+     "text": "**Débit en saignement critique :** au cours d'un saignement exsanguinant/critique, transfuser **aussi vite que cliniquement indiqué** avec un réchauffeur de sang/dispositif d'administration rapide adapté à la taille du patient et à l'accès vasculaire ; les débits habituels hors situation critique ne s'appliquent pas. Tous les produits doivent néanmoins être administrés dans la durée maximale de suspension du produit/de l'hôpital."
+    },
+    {
+     "source": "1d51d25b",
+     "text": "**Calcium/température/coagulation :** prévenir l'hypothermie ; surveiller de façon répétée le calcium ionisé, les gaz du sang, l'Hb, les plaquettes, TP/INR/TCA et le fibrinogène. Corriger l'hypocalcémie selon le parcours pédiatrique des électrolytes. Ne pas attendre la normalisation complète des résultats biologiques avant le contrôle de la source."
+    },
+    {
+     "source": "e012a990",
+     "text": "**Les cibles dépendent du contexte :** éviter de traiter des seuils biologiques de manière isolée. Le saignement intracrânien, la cardiopathie congénitale, l'ECMO, l'oncologie, les nouveau-nés et les programmes de transfusion chronique peuvent nécessiter des seuils/produits différents."
+    },
+    {
+     "source": "b28f09e4",
+     "text": "**Sécurité des produits spéciaux :** les produits irradiés/CMV négatifs/phénotypés/HLA compatibles dépendent de l'indication. Ce module ne déduit pas ces exigences ; utiliser les recommandations de médecine transfusionnelle."
+    },
+    {
+     "source": "82f298ca",
+     "text": "**Exemples chiffrés :** patient traumatisé de 12 kg -> référence initiale de CGR **120 mL**. Enfant stable de 10 kg avec Hb 60 g/L et Hb souhaitée 80 g/L -> `10 x 0.5 x 20 = 100 mL RBC` ; à 5 mL/kg/h = **50 mL/h**, environ 2 h. Un enfant de 12 kg nécessitant du PFC 10--20 mL/kg -> **120--240 mL**. Cryoprécipité 5--10 mL/kg -> **60--120 mL**."
+    },
+    {
+     "source": "b35411b2",
+     "text": "**Précision sur le plafond du TXA :** dans la référence ERC 2025 retenue, le maximum de 1 g est associé à la dose de charge. Aucun plafond horaire/cumulé d'entretien n'est établi par cette phrase ; ne pas en inventer un ni transférer le plafond de la dose de charge à la perfusion. Utiliser une préparation étayée par une source et la durée prescrite ; les registres automatisés de médicaments ne sont pas étendus par cette relecture du texte."
+    },
+    {
+     "source": "df57b259",
+     "text": "**Poids limites et délais :** le tableau du RCH cité indique des branches de CGR <20 et >20 kg et des branches de plaquettes <15 et >15 kg. À exactement 20 kg (CGR) ou 15 kg (plaquettes), obtenir une prescription explicite en mL/unité avec la médecine transfusionnelle ; ne pas deviner une branche ni encoder un nouveau seuil. La limite de quatre heures du RCH court à partir de la sortie du produit de la banque de sang, et non du début de la transfusion. Les volumes locaux des composants et le pack d'hémorragie massive restent spécifiques à la source/au protocole."
+    }
+   ]
+  },
+  "de": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "2fc146d5",
+     "text": "Geltungsbereich: Unterstützung mit Blutprodukten bei Kindern mit akuter Blutung/Trauma und gewichtsbasierte Verordnung von Blutkomponenten. **Kritische Blutung** von stabiler/nicht blutender Transfusion trennen; bei Verbluten keine routinemäßige langsame Transfusionsrate anwenden."
+    },
+    {
+     "source": "7e51bc81",
+     "text": "**Massivblutung:** zuerst externe/interne Blutung kontrollieren, den Massivblutungspfad aktivieren und frühzeitig Chirurgie/interventionelle Radiologie/Transfusionsmedizin einbeziehen. ERC/RCUK 2025: Kristalloide beim hämorrhagischen Schock minimieren (**maximal etwa 20 mL/kg**) und Blutprodukte oder Vollblut geben, sobald verfügbar."
+    },
+    {
+     "source": "349f6017",
+     "text": "**Initiales Blut beim Trauma:** die RCH-Traumaleitlinie verwendet Erythrozytenkonzentrat **10 mL/kg** bei anhaltender sichtbarer Blutung oder Verdacht auf okkulte Blutung mit unzureichender Zirkulation. Dies als frühe Trauma-Referenz behandeln, nicht als vollständiges Massivtransfusionspaket."
+    },
+    {
+     "source": "d7b7fc06",
+     "text": "**TXA:** ERC/RCUK 2025: bei Trauma mit Transfusionsbedarf oder lebensbedrohlicher Blutung **15--20 mg/kg IV, max 1 g über 10 min** geben, dann **2 mg/kg/h** für mindestens **8 h oder bis die Blutung stoppt**, so früh wie möglich und innerhalb von 3 h nach der Verletzung. Kein abweichendes TXA-Schema aus einem älteren lokalen Massivblutungsdokument zusätzlich anwenden."
+    },
+    {
+     "source": "a19db624",
+     "text": "**Abgrenzung Komponentenpakete:** pädiatrische Massivblutungspakete und EK:Plasma:Thrombozyten-Verhältnisse variieren je nach System. Kein einzelnes institutionelles Paket als universell fest codieren. Das System soll individuelle Komponentenvolumina berechnen, wenn ein Protokoll sie anfordert, und die Protokollquelle beibehalten."
+    },
+    {
+     "source": "653a9dce",
+     "text": "**Erythrozyten außerhalb unkontrollierter kritischer Blutung:** für ein nicht blutendes Kind **<20 kg** verwendet das RCH: `RBC volume (mL) = weight (kg) x 0.5 x desired Hb rise (g/L)`, mit einem üblichen maximalen Hb-Anstieg von **20 g/L**. Typische Rate **5 mL/kg/h**, häufig in den ersten 15 min langsamer beginnend; innerhalb von **4 h** abschließen. Bei >20 kg eine EK-Einheit geben und dann neu beurteilen, statt mL/kg automatisch unbegrenzt hochzurechnen."
+    },
+    {
+     "source": "ddaef0c4",
+     "text": "**Thrombozyten:** für Kinder **<15 kg** **10 mL/kg**. Bei >15 kg verwendet das RCH im Allgemeinen eine Thrombozyteneinheit. Typische nicht kritische Rate **10--20 mL/kg/h**. Die Thrombozytenschwellen hängen vom Schweregrad der Blutung ab: etwa **30 x10^9/L** bei minimaler Blutung, **50 x10^9/L** bei mäßiger Blutung, **75 x10^9/L** bei schwerer Blutung/Massivblutungsprotokoll und **100 x10^9/L** bei intrakranieller oder retinaler Blutung."
+    },
+    {
+     "source": "cfa1a45d",
+     "text": "**Gefrorenes Frischplasma:** **10--20 mL/kg** bei klinisch relevanter Blutung mit Koagulopathie oder einer anderen belegten Indikation. Typische nicht kritische Rate **10--20 mL/kg/h**. FFP nicht nur zur Korrektur einer leicht abnormen INR/APTT bei einem nicht blutenden Kind geben."
+    },
+    {
+     "source": "1605fe36",
+     "text": "**Kryopräzipitat:** **5--10 mL/kg**. Bei aktiver Blutung/Massivblutung anwenden, wenn Fibrinogen **<1.5 g/L** ist oder eine Hyperfibrinolyse vorliegt; typische nicht kritische Rate **10--20 mL/kg/h**."
+    },
+    {
+     "source": "cd1ad11e",
+     "text": "**Rate bei kritischer Blutung:** bei verblutender/kritischer Blutung **so schnell wie klinisch indiziert** transfundieren, mit Blutwärmer/Schnellinfusion entsprechend Patientengröße und Zugang; routinemäßige nicht kritische Raten gelten nicht. Alle Produkte sollen dennoch innerhalb der maximalen Hängezeit des Produkts/Krankenhauses abgeschlossen werden."
+    },
+    {
+     "source": "1d51d25b",
+     "text": "**Calcium/Temperatur/Gerinnung:** Hypothermie verhindern; ionisiertes Calcium, Blutgase, Hb, Thrombozyten, PT/INR/APTT und Fibrinogen wiederholt überwachen. Hypokalzämie über den pädiatrischen Elektrolytpfad korrigieren. Vor der Blutungskontrolle nicht auf eine vollständige Normalisierung der Laborwerte warten."
+    },
+    {
+     "source": "e012a990",
+     "text": "**Ziele sind kontextabhängig:** Laborschwellen nicht isoliert behandeln. Intrakranielle Blutung, angeborene Herzfehler, ECMO, Onkologie, Neugeborene und chronische Transfusionsprogramme können andere Schwellen/Produkte erfordern."
+    },
+    {
+     "source": "b28f09e4",
+     "text": "**Sicherheit spezieller Produkte:** bestrahlte/CMV-negative/phänotypisch passende/HLA-kompatible Produkte sind indikationsabhängig. Dieses Modul leitet diese Anforderungen nicht ab; transfusionsmedizinische Empfehlungen verwenden."
+    },
+    {
+     "source": "82f298ca",
+     "text": "**Rechenbeispiele:** Traumapatient mit 12 kg -> initiale EK-Referenz **120 mL**. Stabiles Kind mit 10 kg, Hb 60 g/L und gewünschtem Hb 80 g/L -> `10 x 0.5 x 20 = 100 mL RBC`; bei 5 mL/kg/h = **50 mL/h**, etwa 2 h. Ein Kind mit 12 kg, das FFP 10--20 mL/kg benötigt -> **120--240 mL**. Kryopräzipitat 5--10 mL/kg -> **60--120 mL**."
+    },
+    {
+     "source": "b35411b2",
+     "text": "**Klarstellung zur TXA-Obergrenze:** in der gewählten ERC-2025-Referenz bezieht sich das Maximum von 1 g auf die Initialdosis. Durch diesen Satz wird keine stündliche/kumulative Obergrenze für die Erhaltungstherapie festgelegt; keine erfinden und die Obergrenze der Initialdosis nicht auf die Infusion übertragen. Eine quellengestützte Zubereitung und die verordnete Dauer verwenden; die automatisierten Arzneimittelregister werden durch diese Textüberprüfung nicht erweitert."
+    },
+    {
+     "source": "df57b259",
+     "text": "**Grenzgewichte und Zeitvorgaben:** die zitierte RCH-Tabelle bezeichnet EK-Zweige mit <20 und >20 kg und Thrombozyten-Zweige mit <15 und >15 kg. Bei genau 20 kg (EK) oder 15 kg (Thrombozyten) mit der Transfusionsmedizin eine explizite Verordnung in mL/Einheiten einholen; keinen Zweig raten und keine neue Schwelle festlegen. Die vierstündige RCH-Grenze läuft ab dem Zeitpunkt, an dem das Produkt die Blutbank verlässt, nicht ab Beginn der Transfusion. Lokale Komponentenvolumina und das Massivblutungspaket bleiben quellen-/protokollspezifisch."
+    }
+   ]
+  },
+  "it": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "2fc146d5",
+     "text": "Ambito: supporto con emocomponenti per bambini con emorragia acuta/trauma e prescrizione dei componenti in base al peso. Distinguere il **sanguinamento critico** dalla trasfusione stabile/senza sanguinamento; non applicare una velocità di trasfusione lenta di routine all'emorragia esanguinante."
+    },
+    {
+     "source": "7e51bc81",
+     "text": "**Emorragia massiva:** controllare prima il sanguinamento esterno/interno, attivare il percorso di emorragia massiva e coinvolgere precocemente chirurgia/radiologia interventistica/medicina trasfusionale. ERC/RCUK 2025: ridurre al minimo i cristalloidi nello shock emorragico (**massimo circa 20 mL/kg**) e somministrare emocomponenti o sangue intero non appena disponibili."
+    },
+    {
+     "source": "349f6017",
+     "text": "**Sangue iniziale nel trauma:** le indicazioni RCH sul trauma utilizzano emazie concentrate **10 mL/kg** in presenza di sanguinamento visibile in corso o sospetto sanguinamento occulto con circolo inadeguato. Considerarlo un riferimento precoce per il trauma, non un pacchetto completo di trasfusione massiva."
+    },
+    {
+     "source": "d7b7fc06",
+     "text": "**TXA:** ERC/RCUK 2025: nel trauma che richiede trasfusione o nell'emorragia potenzialmente letale, somministrare **15--20 mg/kg IV, max 1 g in 10 min**, poi **2 mg/kg/h** per almeno **8 h o fino all'arresto del sanguinamento**, il più presto possibile ed entro 3 h dal trauma. Non duplicare un diverso regime di TXA tratto da un documento locale di emorragia massiva più vecchio."
+    },
+    {
+     "source": "a19db624",
+     "text": "**Limite dei pacchetti di componenti:** i pacchetti pediatrici per emorragia massiva e i rapporti emazie:plasma:piastrine variano tra sistemi. Non codificare rigidamente un pacchetto istituzionale come universale. Il sistema deve calcolare i volumi dei singoli componenti quando un protocollo li richiede e conservare la fonte del protocollo."
+    },
+    {
+     "source": "653a9dce",
+     "text": "**Emazie al di fuori del sanguinamento critico non controllato:** per un bambino senza sanguinamento **<20 kg**, RCH utilizza: `RBC volume (mL) = weight (kg) x 0.5 x desired Hb rise (g/L)`, con un incremento massimo abituale di Hb di **20 g/L**. Velocità tipica **5 mL/kg/h**, spesso iniziando più lentamente per i primi 15 min; completare entro **4 h**. Per >20 kg, un'unità di emazie e poi rivalutare, anziché scalare automaticamente i mL/kg indefinitamente."
+    },
+    {
+     "source": "ddaef0c4",
+     "text": "**Piastrine:** per bambini **<15 kg**, **10 mL/kg**. Per >15 kg, RCH utilizza generalmente un'unità di piastrine. Velocità tipica non critica **10--20 mL/kg/h**. Le soglie piastriniche dipendono dalla gravità del sanguinamento: circa **30 x10^9/L** per sanguinamento minimo, **50 x10^9/L** per sanguinamento moderato, **75 x10^9/L** per sanguinamento grave/protocollo di emorragia massiva e **100 x10^9/L** per emorragia intracranica o retinica."
+    },
+    {
+     "source": "cfa1a45d",
+     "text": "**Plasma fresco congelato:** **10--20 mL/kg** in presenza di sanguinamento clinicamente significativo con coagulopatia o di un'altra indicazione supportata. Velocità tipica non critica **10--20 mL/kg/h**. Non somministrare PFC al solo scopo di correggere un INR/APTT lievemente alterato in un bambino senza sanguinamento."
+    },
+    {
+     "source": "1605fe36",
+     "text": "**Crioprecipitato:** **5--10 mL/kg**. Utilizzare nel sanguinamento attivo/emorragia massiva quando il fibrinogeno è **<1.5 g/L** o in presenza di iperfibrinolisi; velocità tipica non critica **10--20 mL/kg/h**."
+    },
+    {
+     "source": "cd1ad11e",
+     "text": "**Velocità nel sanguinamento critico:** durante un sanguinamento esanguinante/critico, trasfondere **alla velocità clinicamente indicata** con riscaldatore di sangue/infusione rapida adeguati alla taglia del paziente e all'accesso; le velocità di routine non critiche non si applicano. Tutti i prodotti devono comunque essere completati entro il tempo massimo di infusione del prodotto/ospedale."
+    },
+    {
+     "source": "1d51d25b",
+     "text": "**Calcio/temperatura/coagulazione:** prevenire l'ipotermia; monitorare ripetutamente calcio ionizzato, emogasanalisi, Hb, piastrine, PT/INR/APTT e fibrinogeno. Correggere l'ipocalcemia utilizzando il percorso pediatrico degli elettroliti. Non attendere la completa normalizzazione degli esami di laboratorio prima del controllo della fonte."
+    },
+    {
+     "source": "e012a990",
+     "text": "**Gli obiettivi dipendono dal contesto:** evitare di trattare le soglie di laboratorio isolatamente. Sanguinamento intracranico, cardiopatia congenita, ECMO, oncologia, neonati e programmi di trasfusione cronica possono richiedere soglie/prodotti diversi."
+    },
+    {
+     "source": "b28f09e4",
+     "text": "**Sicurezza dei prodotti speciali:** i prodotti irradiati/CMV-negativi/fenotipo-compatibili/HLA-compatibili dipendono dall'indicazione. Questo modulo non deduce tali requisiti; utilizzare le indicazioni della medicina trasfusionale."
+    },
+    {
+     "source": "82f298ca",
+     "text": "**Esempi pratici:** paziente traumatizzato di 12 kg -> riferimento iniziale di emazie **120 mL**. Bambino stabile di 10 kg con Hb 60 g/L e Hb desiderata 80 g/L -> `10 x 0.5 x 20 = 100 mL RBC`; a 5 mL/kg/h = **50 mL/h**, circa 2 h. Un bambino di 12 kg che richiede PFC 10--20 mL/kg -> **120--240 mL**. Crioprecipitato 5--10 mL/kg -> **60--120 mL**."
+    },
+    {
+     "source": "b35411b2",
+     "text": "**Chiarimento sul limite del TXA:** nel riferimento ERC 2025 selezionato, il massimo di 1 g è associato alla dose di carico. Tale frase non stabilisce alcun limite orario/cumulativo per il mantenimento; non inventarne uno né trasferire il limite della dose di carico all'infusione. Utilizzare una preparazione supportata dalla fonte e la durata prescritta; i registri automatizzati dei farmaci non vengono ampliati da questa revisione del testo."
+    },
+    {
+     "source": "df57b259",
+     "text": "**Pesi limite e tempistica:** la tabella RCH citata etichetta i rami delle emazie <20 e >20 kg e i rami delle piastrine <15 e >15 kg. A esattamente 20 kg (emazie) o 15 kg (piastrine), ottenere una prescrizione esplicita in mL/unità con la medicina trasfusionale; non indovinare un ramo né codificare una nuova soglia. Il limite di quattro ore dell'RCH decorre dall'uscita del prodotto dalla banca del sangue, non dall'inizio della trasfusione. I volumi locali dei componenti e il pacchetto di emorragia massiva restano specifici della fonte/del protocollo."
+    }
+   ]
+  },
+  "ru": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "2fc146d5",
+     "text": "Область применения: трансфузионная поддержка компонентами крови у детей с острым кровотечением/травмой и назначение компонентов из расчёта на массу тела. Разграничивайте **критическое кровотечение** и трансфузию у стабильных/не кровоточащих пациентов; не применяйте рутинную медленную скорость трансфузии при массивной кровопотере."
+    },
+    {
+     "source": "7e51bc81",
+     "text": "**Массивное кровотечение:** в первую очередь остановите наружное/внутреннее кровотечение, активируйте протокол массивного кровотечения и рано привлекайте хирургов/интервенционных радиологов/трансфузиологов. ERC/RCUK 2025: минимизируйте кристаллоиды при геморрагическом шоке (**максимум около 20 mL/kg**) и вводите компоненты крови или цельную кровь, как только они станут доступны."
+    },
+    {
+     "source": "349f6017",
+     "text": "**Начальная трансфузия при травме:** рекомендации RCH по травме предусматривают эритроцитарную массу **10 mL/kg** при продолжающемся видимом кровотечении или подозрении на скрытое кровотечение с неадекватным кровообращением. Рассматривайте это как ранний ориентир при травме, а не как полный пакет массивной трансфузии."
+    },
+    {
+     "source": "d7b7fc06",
+     "text": "**Транексамовая кислота (TXA):** ERC/RCUK 2025: при травме, требующей трансфузии, или жизнеугрожающем кровотечении вводите **15--20 mg/kg в/в, максимум 1 g за 10 min**, затем **2 mg/kg/h** в течение как минимум **8 h или до остановки кровотечения**, как можно раньше и в пределах 3 h после травмы. Не дублируйте другую схему TXA из более старого местного документа по массивному кровотечению."
+    },
+    {
+     "source": "a19db624",
+     "text": "**Границы пакетов компонентов:** педиатрические пакеты для массивного кровотечения и соотношения эритроциты:плазма:тромбоциты различаются в разных системах. Не закрепляйте жёстко пакет одного учреждения как универсальный. Система должна рассчитывать индивидуальные объёмы компонентов, когда этого требует протокол, и сохранять источник протокола."
+    },
+    {
+     "source": "653a9dce",
+     "text": "**Эритроциты вне неконтролируемого критического кровотечения:** для не кровоточащего ребёнка **<20 kg** RCH использует: `объём эритроцитов (mL) = масса (kg) x 0.5 x желаемый прирост Hb (g/L)`, при обычном максимальном приросте Hb **20 g/L**. Типичная скорость **5 mL/kg/h**, часто с более медленным началом в первые 15 min; завершить в течение **4 h**. При массе >20 kg — одна доза эритроцитов, затем повторная оценка, а не автоматическое неограниченное масштабирование по mL/kg."
+    },
+    {
+     "source": "ddaef0c4",
+     "text": "**Тромбоциты:** для детей **<15 kg** — **10 mL/kg**. При массе >15 kg RCH обычно использует одну дозу тромбоцитов. Типичная скорость вне критической ситуации **10--20 mL/kg/h**. Пороговые значения тромбоцитов зависят от тяжести кровотечения: примерно **30 x10^9/L** при минимальном кровотечении, **50 x10^9/L** при умеренном кровотечении, **75 x10^9/L** при тяжёлом кровотечении/протоколе массивного кровотечения и **100 x10^9/L** при внутричерепном или ретинальном кровоизлиянии."
+    },
+    {
+     "source": "cfa1a45d",
+     "text": "**Свежезамороженная плазма:** **10--20 mL/kg** при клинически значимом кровотечении с коагулопатией или другом обоснованном показании. Типичная скорость вне критической ситуации **10--20 mL/kg/h**. Не вводите СЗП лишь для коррекции слегка изменённых МНО/АЧТВ у не кровоточащего ребёнка."
+    },
+    {
+     "source": "1605fe36",
+     "text": "**Криопреципитат:** **5--10 mL/kg**. Применяйте при активном кровотечении/массивном кровотечении, когда фибриноген **<1.5 g/L** или имеется гиперфибринолиз; типичная скорость вне критической ситуации **10--20 mL/kg/h**."
+    },
+    {
+     "source": "cd1ad11e",
+     "text": "**Скорость при критическом кровотечении:** при массивной кровопотере/критическом кровотечении проводите трансфузию **так быстро, как это клинически показано**, с использованием подогревателя крови/устройств быстрой инфузии, соответствующих размеру пациента и доступу; рутинные скорости вне критической ситуации не применяются. Все компоненты по-прежнему должны быть введены в пределах максимального времени, установленного для компонента/больницей."
+    },
+    {
+     "source": "1d51d25b",
+     "text": "**Кальций/температура/коагуляция:** предупреждайте гипотермию; повторно контролируйте ионизированный кальций, газы крови, Hb, тромбоциты, ПВ/МНО/АЧТВ и фибриноген. Корригируйте гипокальциемию по педиатрическому протоколу коррекции электролитов. Не ждите полной нормализации лабораторных показателей перед остановкой источника кровотечения."
+    },
+    {
+     "source": "e012a990",
+     "text": "**Целевые значения зависят от контекста:** избегайте лечения лабораторных порогов в отрыве от клиники. При внутричерепном кровотечении, врождённых пороках сердца, ЭКМО, в онкологии, у новорождённых и в программах хронических трансфузий могут потребоваться иные пороги/компоненты."
+    },
+    {
+     "source": "b28f09e4",
+     "text": "**Безопасность особых компонентов:** облучённые/CMV-отрицательные/подобранные по фенотипу/подобранные по HLA компоненты назначаются в зависимости от показаний. Данный модуль не выводит эти требования; руководствуйтесь рекомендациями трансфузиологии."
+    },
+    {
+     "source": "82f298ca",
+     "text": "**Разобранные примеры:** пациент с травмой массой 12 kg -> начальный ориентир по эритроцитам **120 mL**. Стабильный ребёнок массой 10 kg с Hb 60 g/L и желаемым Hb 80 g/L -> `10 x 0.5 x 20 = 100 mL эритроцитов`; при 5 mL/kg/h = **50 mL/h**, около 2 h. Ребёнок массой 12 kg, которому требуется СЗП 10--20 mL/kg -> **120--240 mL**. Криопреципитат 5--10 mL/kg -> **60--120 mL**."
+    },
+    {
+     "source": "b35411b2",
+     "text": "**Уточнение по ограничению дозы TXA:** в выбранном источнике ERC 2025 максимум 1 g относится к нагрузочной дозе. Эта фраза не устанавливает ни почасового, ни суммарного ограничения для поддерживающей инфузии; не придумывайте его и не переносите ограничение нагрузочной дозы на инфузию. Используйте приготовление раствора, подтверждённое источником, и назначенную продолжительность; автоматизированные реестры препаратов в рамках этого текстового пересмотра не расширяются."
+    },
+    {
+     "source": "df57b259",
+     "text": "**Пограничная масса тела и сроки:** в цитируемой таблице RCH ветви для эритроцитов обозначены <20 и >20 kg, а для тромбоцитов — <15 и >15 kg. При массе ровно 20 kg (эритроциты) или 15 kg (тромбоциты) получите явное назначение в mL/дозах у трансфузиолога; не угадывайте ветвь и не вводите новый порог. Четырёхчасовой лимит RCH отсчитывается с момента выдачи компонента из банка крови, а не с начала трансфузии. Местные объёмы компонентов и пакет для массивного кровотечения остаются специфичными для источника/протокола."
+    }
+   ]
+  },
+  "tr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "2fc146d5",
+     "text": "Kapsam: akut kanaması/travması olan çocuklarda kan ürünü desteği ve ağırlığa dayalı bileşen reçetesi. **Kritik kanamayı** stabil/kanamasız transfüzyondan ayırın; eksanguinasyonda rutin yavaş transfüzyon hızı uygulamayın."
+    },
+    {
+     "source": "7e51bc81",
+     "text": "**Masif kanama:** önce dış/iç kanamayı kontrol edin, masif kanama yolunu aktive edin ve cerrahi/girişimsel radyoloji/transfüzyon tıbbını erken dahil edin. ERC/RCUK 2025: hemorajik şokta kristaloidi en aza indirin (**maksimum yaklaşık 20 mL/kg**) ve kan ürünlerini veya tam kanı mevcut olur olmaz verin."
+    },
+    {
+     "source": "349f6017",
+     "text": "**İlk travma kanı:** RCH travma kılavuzu, süregelen görünür kanama veya yetersiz dolaşımla birlikte şüpheli gizli kanama olduğunda eritrosit süspansiyonu **10 mL/kg** kullanır. Bunu tam bir masif transfüzyon paketi olarak değil, erken bir travma referansı olarak ele alın."
+    },
+    {
+     "source": "d7b7fc06",
+     "text": "**TXA:** ERC/RCUK 2025: transfüzyon gerektiren travma veya hayatı tehdit eden kanamada **15--20 mg/kg IV, max 1 g, 10 min içinde** verin, ardından en az **8 h boyunca veya kanama durana kadar** **2 mg/kg/h**, mümkün olduğunca erken ve yaralanmadan sonraki 3 h içinde. Daha eski bir yerel masif kanama belgesinden farklı bir TXA rejimini yinelemeyin."
+    },
+    {
+     "source": "a19db624",
+     "text": "**Bileşen paketi sınırı:** pediatrik masif kanama paketleri ve RBC:plazma:trombosit oranları sisteme göre değişir. Tek bir kurumsal paketi evrensel olarak sabit kodlamayın. Sistem, bir protokol talep ettiğinde bireysel bileşen hacimlerini hesaplamalı ve protokol kaynağını korumalıdır."
+    },
+    {
+     "source": "653a9dce",
+     "text": "**Kontrolsüz kritik kanama dışında eritrositler:** **<20 kg** kanamayan bir çocuk için RCH şunu kullanır: `RBC volume (mL) = weight (kg) x 0.5 x desired Hb rise (g/L)`; olağan maksimum Hb artışı **20 g/L**'dir. Tipik hız **5 mL/kg/h**, ilk 15 min için sıklıkla daha yavaş başlanır; **4 h** içinde tamamlayın. >20 kg için mL/kg'ı süresiz olarak otomatik ölçeklendirmek yerine bir RBC ünitesi verip yeniden değerlendirin."
+    },
+    {
+     "source": "ddaef0c4",
+     "text": "**Trombositler:** **<15 kg** çocuklar için **10 mL/kg**. >15 kg için RCH genellikle bir trombosit ünitesi kullanır. Tipik kritik olmayan hız **10--20 mL/kg/h**. Trombosit eşikleri kanama şiddetine bağlıdır: minimal kanama için yaklaşık **30 x10^9/L**, orta kanama için **50 x10^9/L**, ağır kanama/masif kanama protokolü için **75 x10^9/L** ve intrakraniyal veya retinal kanama için **100 x10^9/L**."
+    },
+    {
+     "source": "cfa1a45d",
+     "text": "**Taze donmuş plazma:** koagülopatiyle birlikte klinik olarak anlamlı kanama veya desteklenen başka bir endikasyon olduğunda **10--20 mL/kg**. Tipik kritik olmayan hız **10--20 mL/kg/h**. Kanamayan bir çocukta yalnızca hafif anormal bir INR/APTT'yi düzeltmek için TDP vermeyin."
+    },
+    {
+     "source": "1605fe36",
+     "text": "**Kriyopresipitat:** **5--10 mL/kg**. Aktif kanama/masif kanamada fibrinojen **<1.5 g/L** olduğunda veya hiperfibrinoliz varsa kullanın; tipik kritik olmayan hız **10--20 mL/kg/h**."
+    },
+    {
+     "source": "cd1ad11e",
+     "text": "**Kritik kanama hızı:** eksanguine edici/kritik kanama sırasında, hasta boyutuna ve damar erişimine uygun kan ısıtıcı/hızlı infüzyonla **klinik olarak gerektiği kadar hızlı** transfüzyon yapın; rutin kritik olmayan hızlar geçerli değildir. Tüm ürünler yine de ürünün/hastanenin maksimum askıda kalma süresi içinde tamamlanmalıdır."
+    },
+    {
+     "source": "1d51d25b",
+     "text": "**Kalsiyum/ısı/koagülasyon:** hipotermiyi önleyin; iyonize kalsiyum, kan gazı, Hb, trombositler, PT/INR/APTT ve fibrinojeni tekrar tekrar izleyin. Hipokalsemiyi pediatrik elektrolit yoluyla düzeltin. Kaynak kontrolünden önce laboratuvar değerlerinin tamamen normalleşmesini beklemeyin."
+    },
+    {
+     "source": "e012a990",
+     "text": "**Hedefler bağlama bağlıdır:** laboratuvar eşiklerini tek başına tedavi etmekten kaçının. İntrakraniyal kanama, konjenital kalp hastalığı, ECMO, onkoloji, yenidoğanlar ve kronik transfüzyon programları farklı eşikler/ürünler gerektirebilir."
+    },
+    {
+     "source": "b28f09e4",
+     "text": "**Özel ürün güvenliği:** ışınlanmış/CMV-negatif/fenotip uyumlu/HLA uyumlu ürünler endikasyona bağlıdır. Bu modül bu gereksinimleri çıkarsamaz; transfüzyon tıbbı rehberliğini kullanın."
+    },
+    {
+     "source": "82f298ca",
+     "text": "**Çalışılmış örnekler:** 12 kg travma hastası -> ilk RBC referansı **120 mL**. Hb 60 g/L olan ve hedef Hb 80 g/L olan stabil 10 kg çocuk -> `10 x 0.5 x 20 = 100 mL RBC`; 5 mL/kg/h hızında = **50 mL/h**, yaklaşık 2 h. TDP 10--20 mL/kg gerektiren 12 kg çocuk -> **120--240 mL**. Kriyopresipitat 5--10 mL/kg -> **60--120 mL**."
+    },
+    {
+     "source": "b35411b2",
+     "text": "**TXA sınırı açıklaması:** seçilen ERC 2025 referansında 1 g maksimum yükleme dozuna bağlıdır. Bu cümle saatlik/kümülatif bir idame sınırı belirlemez; böyle bir sınır uydurmayın veya yükleme sınırını infüzyona aktarmayın. Kaynakça desteklenen bir hazırlama ve reçete edilen süreyi kullanın; otomatik ilaç kayıtları bu metin incelemesiyle genişletilmemiştir."
+    },
+    {
+     "source": "df57b259",
+     "text": "**Sınır ağırlıklar ve zamanlama:** atıf yapılan RCH tablosu RBC dallarını <20 ve >20 kg, trombosit dallarını <15 ve >15 kg olarak etiketler. Tam olarak 20 kg (RBC) veya 15 kg (trombositler) ağırlıkta, transfüzyon tıbbıyla açık bir mL/ünite order'ı alın; bir dalı tahmin etmeyin veya yeni bir eşik kodlamayın. RCH dört saatlik sınırı, transfüzyonun başlamasından değil, ürünün kan bankasından çıkışından itibaren işler. Yerel bileşen hacimleri ve masif kanama paketi kaynağa/protokole özgü kalır."
+    }
+   ]
+  },
+  "id": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "2fc146d5",
+     "text": "Cakupan: dukungan produk darah untuk anak dengan perdarahan akut/trauma dan peresepan komponen berdasarkan berat badan. Pisahkan **perdarahan kritis** dari transfusi stabil/tanpa perdarahan; jangan terapkan laju transfusi lambat rutin pada eksanguinasi."
+    },
+    {
+     "source": "7e51bc81",
+     "text": "**Perdarahan masif:** kendalikan perdarahan eksternal/internal terlebih dahulu, aktifkan jalur perdarahan masif dan libatkan bedah/radiologi intervensi/kedokteran transfusi sejak dini. ERC/RCUK 2025: minimalkan kristaloid pada syok hemoragik (**maksimum sekitar 20 mL/kg**) dan berikan produk darah atau darah utuh segera setelah tersedia."
+    },
+    {
+     "source": "349f6017",
+     "text": "**Darah awal trauma:** panduan trauma RCH menggunakan sel darah merah pekat **10 mL/kg** bila terdapat perdarahan nyata yang berlangsung atau dugaan perdarahan tersembunyi dengan sirkulasi tidak adekuat. Perlakukan ini sebagai acuan trauma awal, bukan paket transfusi masif lengkap."
+    },
+    {
+     "source": "d7b7fc06",
+     "text": "**TXA:** ERC/RCUK 2025: untuk trauma yang memerlukan transfusi atau perdarahan yang mengancam jiwa, berikan **15--20 mg/kg IV, maks 1 g selama 10 min**, kemudian **2 mg/kg/h** selama setidaknya **8 h atau hingga perdarahan berhenti**, sedini mungkin dan dalam 3 h sejak cedera. Jangan menduplikasi regimen TXA yang berbeda dari dokumen perdarahan masif lokal yang lebih lama."
+    },
+    {
+     "source": "a19db624",
+     "text": "**Batas paket komponen:** paket perdarahan masif pediatrik dan rasio SDM:plasma:trombosit bervariasi antar sistem. Jangan menetapkan satu paket institusional sebagai universal. Sistem harus menghitung volume komponen individual bila protokol memintanya dan mempertahankan sumber protokol."
+    },
+    {
+     "source": "653a9dce",
+     "text": "**Sel darah merah di luar perdarahan kritis yang tidak terkendali:** untuk anak tanpa perdarahan **<20 kg**, RCH menggunakan: `RBC volume (mL) = weight (kg) x 0.5 x desired Hb rise (g/L)`, dengan kenaikan Hb maksimum yang lazim **20 g/L**. Laju tipikal **5 mL/kg/h**, sering dimulai lebih lambat selama 15 min pertama; selesaikan dalam **4 h**. Untuk >20 kg, berikan satu unit SDM lalu nilai ulang, alih-alih secara otomatis menskalakan mL/kg tanpa batas."
+    },
+    {
+     "source": "ddaef0c4",
+     "text": "**Trombosit:** untuk anak **<15 kg**, **10 mL/kg**. Untuk >15 kg, RCH umumnya menggunakan satu unit trombosit. Laju non-kritis tipikal **10--20 mL/kg/h**. Ambang trombosit bergantung pada keparahan perdarahan: sekitar **30 x10^9/L** untuk perdarahan minimal, **50 x10^9/L** untuk perdarahan sedang, **75 x10^9/L** untuk perdarahan berat/protokol perdarahan masif, dan **100 x10^9/L** untuk perdarahan intrakranial atau retina."
+    },
+    {
+     "source": "cfa1a45d",
+     "text": "**Plasma beku segar:** **10--20 mL/kg** bila terdapat perdarahan yang bermakna klinis dengan koagulopati atau indikasi lain yang didukung. Laju non-kritis tipikal **10--20 mL/kg/h**. Jangan berikan FFP hanya untuk mengoreksi INR/APTT yang sedikit abnormal pada anak tanpa perdarahan."
+    },
+    {
+     "source": "1605fe36",
+     "text": "**Kriopresipitat:** **5--10 mL/kg**. Gunakan pada perdarahan aktif/perdarahan masif bila fibrinogen **<1.5 g/L** atau terdapat hiperfibrinolisis; laju non-kritis tipikal **10--20 mL/kg/h**."
+    },
+    {
+     "source": "cd1ad11e",
+     "text": "**Laju pada perdarahan kritis:** selama perdarahan eksanguinasi/kritis, transfusikan **secepat yang diindikasikan secara klinis** dengan penghangat darah/pemberian cepat yang sesuai dengan ukuran pasien dan akses; laju non-kritis rutin tidak berlaku. Semua produk tetap harus diselesaikan dalam batas waktu gantung maksimum produk/rumah sakit."
+    },
+    {
+     "source": "1d51d25b",
+     "text": "**Kalsium/suhu/koagulasi:** cegah hipotermia; pantau kalsium terionisasi, gas darah, Hb, trombosit, PT/INR/APTT dan fibrinogen secara berulang. Koreksi hipokalsemia menggunakan jalur elektrolit pediatrik. Jangan menunggu normalisasi laboratorium lengkap sebelum kontrol sumber perdarahan."
+    },
+    {
+     "source": "e012a990",
+     "text": "**Target bergantung pada konteks:** hindari menangani ambang laboratorium secara terpisah. Perdarahan intrakranial, penyakit jantung bawaan, ECMO, onkologi, neonatus dan program transfusi kronis mungkin memerlukan ambang/produk yang berbeda."
+    },
+    {
+     "source": "b28f09e4",
+     "text": "**Keamanan produk khusus:** produk iradiasi/CMV-negatif/sesuai fenotipe/sesuai HLA bergantung pada indikasi. Modul ini tidak menyimpulkan persyaratan tersebut; gunakan panduan kedokteran transfusi."
+    },
+    {
+     "source": "82f298ca",
+     "text": "**Contoh perhitungan:** pasien trauma 12 kg -> acuan SDM awal **120 mL**. Anak stabil 10 kg dengan Hb 60 g/L dan Hb yang diinginkan 80 g/L -> `10 x 0.5 x 20 = 100 mL RBC`; pada 5 mL/kg/h = **50 mL/h**, sekitar 2 h. Anak 12 kg yang memerlukan FFP 10--20 mL/kg -> **120--240 mL**. Kriopresipitat 5--10 mL/kg -> **60--120 mL**."
+    },
+    {
+     "source": "b35411b2",
+     "text": "**Klarifikasi batas TXA:** dalam acuan ERC 2025 yang dipilih, maksimum 1 g melekat pada dosis muatan. Kalimat tersebut tidak menetapkan batas rumatan per jam/kumulatif; jangan mengarang batas atau memindahkan batas dosis muatan ke infus. Gunakan sediaan yang didukung sumber dan durasi yang diresepkan; registri obat otomatis tidak diperluas oleh telaah teks ini."
+    },
+    {
+     "source": "df57b259",
+     "text": "**Berat batas dan waktu:** tabel RCH yang dikutip memberi label cabang SDM <20 dan >20 kg serta cabang trombosit <15 dan >15 kg. Tepat pada 20 kg (SDM) atau 15 kg (trombosit), dapatkan instruksi mL/unit yang eksplisit bersama kedokteran transfusi; jangan menebak cabang atau menetapkan ambang baru. Batas empat jam RCH dihitung sejak produk meninggalkan bank darah, bukan sejak transfusi dimulai. Volume komponen lokal dan paket perdarahan masif tetap spesifik sumber/protokol."
+    }
+   ]
+  },
+  "ja": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "2fc146d5",
+     "text": "対象：急性出血/外傷のある小児に対する血液製剤支援、および体重に基づく成分製剤の処方。**危機的出血**を、安定/非出血時の輸血と区別する。失血死に至るような出血に、ルーチンの緩徐な輸血速度を適用してはならない。"
+    },
+    {
+     "source": "7e51bc81",
+     "text": "**大量出血：**まず外部/内部の出血をコントロールし、大量出血経路を起動し、早期に外科/インターベンショナルラジオロジー/輸血医学を関与させる。ERC/RCUK 2025：出血性ショックでは晶質液を最小限にとどめ（**最大約 20 mL/kg**）、血液製剤または全血を入手可能になり次第投与する。"
+    },
+    {
+     "source": "349f6017",
+     "text": "**初期の外傷時輸血：**RCH の外傷ガイダンスでは、目に見える出血が持続している場合、または循環が不十分で潜在性出血が疑われる場合に、濃厚赤血球 **10 mL/kg** を用いる。これは早期の外傷時の参照値として扱い、完全な大量輸血パックとはみなさない。"
+    },
+    {
+     "source": "d7b7fc06",
+     "text": "**TXA：**ERC/RCUK 2025：輸血を要する外傷または生命を脅かす出血では、**15--20 mg/kg IV、最大 1 g を 10 min かけて**投与し、その後 **2 mg/kg/h** を少なくとも **8 h または出血が止まるまで**、可能な限り早期に、受傷後 3 h 以内に投与する。古い施設の大量出血文書にある別の TXA レジメンと重複させてはならない。"
+    },
+    {
+     "source": "a19db624",
+     "text": "**成分製剤パックの範囲：**小児大量出血パックおよび RBC:血漿:血小板の比率は体制により異なる。一つの施設のパックを普遍的なものとしてハードコードしてはならない。システムは、プロトコルが要求した場合に個々の成分製剤量を計算し、プロトコルの出典を保持すべきである。"
+    },
+    {
+     "source": "653a9dce",
+     "text": "**制御不能な危機的出血以外での赤血球：**非出血小児で **<20 kg** の場合、RCH は `RBC volume (mL) = weight (kg) x 0.5 x desired Hb rise (g/L)` を用い、通常の Hb 上昇の上限は **20 g/L** である。標準速度は **5 mL/kg/h** で、最初の 15 min はより遅く開始することが多い。**4 h** 以内に完了する。>20 kg では、mL/kg を自動的に無制限に増量するのではなく、RBC 一単位を投与してから再評価する。"
+    },
+    {
+     "source": "ddaef0c4",
+     "text": "**血小板：**小児が **<15 kg** の場合は **10 mL/kg**。>15 kg では、RCH は一般に血小板一単位を用いる。非危機的状況での標準速度は **10--20 mL/kg/h**。血小板の閾値は出血の重症度により異なる：軽微な出血では約 **30 x10^9/L**、中等度の出血では **50 x10^9/L**、重度出血/大量出血プロトコルでは **75 x10^9/L**、頭蓋内または網膜出血では **100 x10^9/L**。"
+    },
+    {
+     "source": "cfa1a45d",
+     "text": "**新鮮凍結血漿：**凝固障害を伴う臨床的に重要な出血、または他の根拠のある適応がある場合に **10--20 mL/kg**。非危機的状況での標準速度は **10--20 mL/kg/h**。非出血小児で軽度の INR/APTT 異常を是正するためだけに FFP を投与してはならない。"
+    },
+    {
+     "source": "1605fe36",
+     "text": "**クリオプレシピテート：**用量は **5--10 mL/kg**。活動性出血/大量出血でフィブリノゲンが **<1.5 g/L** の場合、または線溶亢進がある場合に用いる。非危機的状況での標準速度は **10--20 mL/kg/h**。"
+    },
+    {
+     "source": "cd1ad11e",
+     "text": "**危機的出血時の速度：**失血死に至るような出血/危機的出血の際は、患者の体格とアクセスに適した血液加温器/急速投与を用い、**臨床的に必要な速さで**輸血する。ルーチンの非危機的速度は適用されない。それでもすべての製剤は、製剤/病院が定める最大吊り下げ時間内に投与を完了すべきである。"
+    },
+    {
+     "source": "1d51d25b",
+     "text": "**カルシウム/体温/凝固：**低体温を予防する。イオン化カルシウム、血液ガス、Hb、血小板、PT/INR/APTT およびフィブリノゲンを繰り返しモニタリングする。低カルシウム血症は小児電解質経路に従って補正する。出血源のコントロールの前に検査値の完全な正常化を待ってはならない。"
+    },
+    {
+     "source": "e012a990",
+     "text": "**目標値は状況に依存する：**検査値の閾値だけを単独で治療対象としないこと。頭蓋内出血、先天性心疾患、ECMO、腫瘍、新生児および慢性輸血プログラムでは、異なる閾値/製剤が必要となる場合がある。"
+    },
+    {
+     "source": "b28f09e4",
+     "text": "**特殊製剤の安全性：**照射/CMV 陰性/表現型適合/HLA 適合製剤は適応に依存する。本モジュールはそれらの要件を推定しない。輸血医学のガイダンスを用いる。"
+    },
+    {
+     "source": "82f298ca",
+     "text": "**計算例：**12 kg の外傷患者 -> 初期 RBC 参照量 **120 mL**。Hb 60 g/L で目標 Hb 80 g/L の安定した 10 kg の小児 -> `10 x 0.5 x 20 = 100 mL RBC`。5 mL/kg/h では **50 mL/h** で、約 2 h。FFP 10--20 mL/kg を要する 12 kg の小児 -> **120--240 mL**。クリオプレシピテート 5--10 mL/kg -> **60--120 mL**。"
+    },
+    {
+     "source": "b35411b2",
+     "text": "**TXA 上限の明確化：**選択した ERC 2025 の参照では、1 g の上限は負荷投与量に付されている。この文によって毎時/累積の維持量の上限は設定されていない。上限を新たに作ったり、負荷投与の上限を持続投与に転用したりしてはならない。出典に裏付けられた調製法と処方された投与期間を用いる。自動化された薬剤レジストリは、このテキストレビューによって拡張されない。"
+    },
+    {
+     "source": "df57b259",
+     "text": "**境界体重と時間：**引用した RCH の表では、RBC の分岐を <20 および >20 kg、血小板の分岐を <15 および >15 kg と表記している。ちょうど 20 kg（RBC）または 15 kg（血小板）の場合は、輸血医学と相談して mL/単位の明示的な指示を得る。分岐を推測したり新たな閾値を組み込んだりしてはならない。RCH の四時間の制限は、輸血開始時からではなく、製剤が血液銀行を出た時点から起算する。施設の成分製剤量および大量出血パックは、引き続き出典/プロトコルに固有である。"
+    }
+   ]
+  },
+  "ko": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "2fc146d5",
+     "text": "적용 범위: 급성 출혈/외상이 있는 소아에 대한 혈액제제 지원과 체중 기반 성분 처방. **치명적 출혈**을 안정적/비출혈 수혈과 구분한다. 대량 실혈에 일상적인 느린 수혈 속도를 적용하지 않는다."
+    },
+    {
+     "source": "7e51bc81",
+     "text": "**대량출혈:** 먼저 외부/내부 출혈을 조절하고, 대량출혈 경로를 활성화하며, 조기에 외과/중재영상의학/수혈의학을 참여시킨다. ERC/RCUK 2025: 출혈성 쇼크에서 정질액을 최소화하고(**최대 약 20 mL/kg**) 가능한 한 빨리 혈액제제 또는 전혈을 투여한다."
+    },
+    {
+     "source": "349f6017",
+     "text": "**초기 외상 혈액:** RCH 외상 지침은 눈에 보이는 출혈이 지속되거나 순환이 부적절하면서 잠재 출혈이 의심될 때 농축적혈구 **10 mL/kg**을 사용한다. 이것을 완전한 대량수혈 팩이 아니라 조기 외상 참고값으로 취급한다."
+    },
+    {
+     "source": "d7b7fc06",
+     "text": "**TXA:** ERC/RCUK 2025: 수혈이 필요한 외상 또는 생명을 위협하는 출혈에서 **15--20 mg/kg IV, 최대 1 g, 10 min에 걸쳐** 투여한 후 **2 mg/kg/h**를 최소 **8 h 동안 또는 출혈이 멈출 때까지** 투여하며, 가능한 한 조기에 그리고 손상 후 3 h 이내에 투여한다. 오래된 현지 대량출혈 문서의 다른 TXA 요법을 중복 적용하지 않는다."
+    },
+    {
+     "source": "a19db624",
+     "text": "**성분 팩의 경계:** 소아 대량출혈 팩과 RBC:혈장:혈소판 비율은 체계마다 다르다. 하나의 기관 팩을 보편적인 것으로 고정하지 않는다. 시스템은 프로토콜이 요청할 때 개별 성분 용량을 계산하고 프로토콜 출처를 보존해야 한다."
+    },
+    {
+     "source": "653a9dce",
+     "text": "**조절되지 않는 치명적 출혈 이외의 적혈구:** 출혈이 없는 **<20 kg** 소아에서 RCH는 `RBC volume (mL) = weight (kg) x 0.5 x desired Hb rise (g/L)`를 사용하며, 통상적인 최대 Hb 증가량은 **20 g/L**이다. 통상 속도는 **5 mL/kg/h**이며, 처음 15 min 동안은 더 느리게 시작하는 경우가 많다. **4 h** 이내에 완료한다. >20 kg에서는 mL/kg로 무기한 자동 증량하기보다 RBC 한 단위 투여 후 재평가한다."
+    },
+    {
+     "source": "ddaef0c4",
+     "text": "**혈소판:** **<15 kg** 소아에서는 **10 mL/kg**. >15 kg에서는 RCH가 일반적으로 혈소판 한 단위를 사용한다. 통상적인 비치명적 속도는 **10--20 mL/kg/h**. 혈소판 역치는 출혈 중증도에 따라 다르다: 최소 출혈에는 약 **30 x10^9/L**, 중등도 출혈에는 **50 x10^9/L**, 중증 출혈/대량출혈 프로토콜에는 **75 x10^9/L**, 두개내 또는 망막 출혈에는 **100 x10^9/L**."
+    },
+    {
+     "source": "cfa1a45d",
+     "text": "**신선동결혈장:** 응고병증을 동반한 임상적으로 유의한 출혈 또는 기타 근거가 있는 적응증이 있을 때 **10--20 mL/kg**. 통상적인 비치명적 속도는 **10--20 mL/kg/h**. 출혈이 없는 소아에서 경미하게 비정상적인 INR/APTT를 교정하기 위한 목적만으로 FFP를 투여하지 않는다."
+    },
+    {
+     "source": "1605fe36",
+     "text": "**동결침전제제:** **5--10 mL/kg**. 활동성 출혈/대량출혈에서 피브리노겐이 **<1.5 g/L**이거나 과섬유소용해가 있을 때 사용한다. 통상적인 비치명적 속도는 **10--20 mL/kg/h**."
+    },
+    {
+     "source": "cd1ad11e",
+     "text": "**치명적 출혈 시 속도:** 대량 실혈/치명적 출혈 중에는 환자 크기와 혈관 접근에 적합한 혈액가온기/급속 주입을 사용하여 **임상적으로 필요한 만큼 빠르게** 수혈한다. 일상적인 비치명적 속도는 적용되지 않는다. 모든 제제는 여전히 제제/병원의 최대 거치 시간 내에 완료해야 한다."
+    },
+    {
+     "source": "1d51d25b",
+     "text": "**칼슘/체온/응고:** 저체온을 예방한다. 이온화 칼슘, 혈액가스, Hb, 혈소판, PT/INR/APTT 및 피브리노겐을 반복적으로 모니터링한다. 저칼슘혈증은 소아 전해질 경로를 사용하여 교정한다. 출혈원 조절 전에 검사 결과가 완전히 정상화되기를 기다리지 않는다."
+    },
+    {
+     "source": "e012a990",
+     "text": "**목표치는 상황에 따라 다르다:** 검사 역치만을 따로 떼어 치료하지 않는다. 두개내 출혈, 선천성 심장질환, ECMO, 종양, 신생아 및 만성 수혈 프로그램은 다른 역치/제제가 필요할 수 있다."
+    },
+    {
+     "source": "b28f09e4",
+     "text": "**특수 제제 안전성:** 방사선 조사/CMV 음성/표현형 일치/HLA 일치 제제는 적응증에 따라 달라진다. 이 모듈은 이러한 요건을 추론하지 않는다. 수혈의학 지침을 사용한다."
+    },
+    {
+     "source": "82f298ca",
+     "text": "**계산 예시:** 12 kg 외상 환자 -> 초기 RBC 참고값 **120 mL**. Hb 60 g/L이고 목표 Hb가 80 g/L인 안정적인 10 kg 소아 -> `10 x 0.5 x 20 = 100 mL RBC`; 5 mL/kg/h에서 = **50 mL/h**, 약 2 h. FFP 10--20 mL/kg이 필요한 12 kg 소아 -> **120--240 mL**. 동결침전제제 5--10 mL/kg -> **60--120 mL**."
+    },
+    {
+     "source": "b35411b2",
+     "text": "**TXA 상한의 명확화:** 선택된 ERC 2025 참고문헌에서 1 g 최대량은 부하 용량에 붙어 있다. 해당 문장은 시간당/누적 유지 상한을 설정하지 않는다. 상한을 만들어내거나 부하 상한을 주입에 옮겨 적용하지 않는다. 출처가 뒷받침하는 조제법과 처방된 기간을 사용한다. 자동화된 약물 등록부는 이 텍스트 검토로 확장되지 않는다."
+    },
+    {
+     "source": "df57b259",
+     "text": "**경계 체중과 시간:** 인용된 RCH 표는 RBC 분기를 <20 및 >20 kg로, 혈소판 분기를 <15 및 >15 kg로 표기한다. 정확히 20 kg(RBC) 또는 15 kg(혈소판)인 경우 수혈의학과 함께 명시적인 mL/단위 처방을 받는다. 분기를 추측하거나 새로운 역치를 입력하지 않는다. RCH의 네 시간 제한은 수혈 시작 시점이 아니라 제제가 혈액은행을 떠난 시점부터 계산한다. 현지 성분 용량과 대량출혈 팩은 출처/프로토콜별로 유지된다."
+    }
+   ]
+  },
+  "hi": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "2fc146d5",
+     "text": "दायरा: तीव्र रक्तस्राव/आघात वाले बच्चों के लिए रक्त-उत्पाद सहायता और वजन-आधारित घटक प्रिस्क्रिप्शन। **गंभीर रक्तस्राव** को स्थिर/बिना रक्तस्राव वाले ट्रांसफ़्यूज़न से अलग करें; एक्सैंग्विनेशन पर नियमित धीमी ट्रांसफ़्यूज़न दर लागू न करें।"
+    },
+    {
+     "source": "7e51bc81",
+     "text": "**मेजर हेमरेज:** पहले बाहरी/आंतरिक रक्तस्राव नियंत्रित करें, मेजर-हेमरेज मार्ग सक्रिय करें और सर्जरी/इंटरवेंशनल रेडियोलॉजी/ट्रांसफ़्यूज़न मेडिसिन को जल्दी शामिल करें। ERC/RCUK 2025: रक्तस्रावी शॉक में क्रिस्टलॉइड न्यूनतम रखें (**अधिकतम लगभग 20 mL/kg**) और उपलब्ध होते ही रक्त उत्पाद या संपूर्ण रक्त दें।"
+    },
+    {
+     "source": "349f6017",
+     "text": "**प्रारंभिक आघात रक्त:** RCH आघात मार्गदर्शन में, जब निरंतर दृश्य रक्तस्राव हो या अपर्याप्त परिसंचरण के साथ छिपे रक्तस्राव का संदेह हो, पैक्ड रेड सेल्स **10 mL/kg** का उपयोग किया जाता है। इसे प्रारंभिक आघात संदर्भ मानें, पूर्ण मैसिव-ट्रांसफ़्यूज़न पैक नहीं।"
+    },
+    {
+     "source": "d7b7fc06",
+     "text": "**TXA:** ERC/RCUK 2025: ट्रांसफ़्यूज़न की आवश्यकता वाले आघात या जानलेवा रक्तस्राव में **15--20 mg/kg IV, अधिकतम 1 g, 10 min में** दें, फिर **2 mg/kg/h** कम से कम **8 h तक या रक्तस्राव रुकने तक**, जितनी जल्दी संभव हो और चोट के 3 h के भीतर। किसी पुराने स्थानीय मेजर-हेमरेज दस्तावेज़ से भिन्न TXA रेजिमेन की नकल न करें।"
+    },
+    {
+     "source": "a19db624",
+     "text": "**घटक-पैक सीमा:** बाल चिकित्सा मैसिव-हेमरेज पैक और RBC:प्लाज़्मा:प्लेटलेट अनुपात प्रणाली के अनुसार भिन्न होते हैं। किसी एक संस्थागत पैक को सार्वभौमिक के रूप में हार्ड-कोड न करें। जब कोई प्रोटोकॉल अनुरोध करे, तो प्रणाली को व्यक्तिगत घटक मात्राओं की गणना करनी चाहिए और प्रोटोकॉल स्रोत को संरक्षित रखना चाहिए।"
+    },
+    {
+     "source": "653a9dce",
+     "text": "**अनियंत्रित गंभीर रक्तस्राव के बाहर रेड सेल्स:** बिना रक्तस्राव वाले **<20 kg** के बच्चे के लिए RCH उपयोग करता है: `RBC volume (mL) = weight (kg) x 0.5 x desired Hb rise (g/L)`, सामान्य अधिकतम Hb वृद्धि **20 g/L** के साथ। सामान्य दर **5 mL/kg/h**, अक्सर पहले 15 min के लिए धीमी शुरुआत के साथ; **4 h** के भीतर पूरा करें। >20 kg के लिए, एक RBC यूनिट दें फिर पुनर्मूल्यांकन करें, बजाय mL/kg को अनिश्चित रूप से स्वतः बढ़ाने के।"
+    },
+    {
+     "source": "ddaef0c4",
+     "text": "**प्लेटलेट्स:** **<15 kg** के बच्चों के लिए **10 mL/kg**। >15 kg के लिए RCH सामान्यतः एक प्लेटलेट यूनिट का उपयोग करता है। सामान्य गैर-गंभीर दर **10--20 mL/kg/h**। प्लेटलेट सीमाएँ रक्तस्राव की गंभीरता पर निर्भर करती हैं: न्यूनतम रक्तस्राव के लिए लगभग **30 x10^9/L**, मध्यम रक्तस्राव के लिए **50 x10^9/L**, गंभीर रक्तस्राव/मेजर-हेमरेज प्रोटोकॉल के लिए **75 x10^9/L**, और इंट्राक्रेनियल या रेटिनल रक्तस्राव के लिए **100 x10^9/L**।"
+    },
+    {
+     "source": "cfa1a45d",
+     "text": "**फ्रेश फ्रोज़न प्लाज़्मा:** **10--20 mL/kg** जब कोएगुलोपैथी के साथ नैदानिक रूप से महत्वपूर्ण रक्तस्राव हो या कोई अन्य समर्थित संकेत हो। सामान्य गैर-गंभीर दर **10--20 mL/kg/h**। बिना रक्तस्राव वाले बच्चे में केवल हल्के असामान्य INR/APTT को ठीक करने के लिए FFP न दें।"
+    },
+    {
+     "source": "1605fe36",
+     "text": "**क्रायोप्रेसिपिटेट:** **5--10 mL/kg**। सक्रिय रक्तस्राव/मेजर हेमरेज में तब उपयोग करें जब फ़ाइब्रिनोजेन **<1.5 g/L** हो या हाइपरफ़ाइब्रिनोलिसिस हो; सामान्य गैर-गंभीर दर **10--20 mL/kg/h**।"
+    },
+    {
+     "source": "cd1ad11e",
+     "text": "**गंभीर रक्तस्राव दर:** एक्सैंग्विनेटिंग/गंभीर रक्तस्राव के दौरान, रोगी के आकार और पहुँच के अनुरूप ब्लड वॉर्मर/तीव्र डिलीवरी के साथ **नैदानिक रूप से आवश्यकतानुसार जितनी तेज़ी से** ट्रांसफ़्यूज़ करें; नियमित गैर-गंभीर दरें लागू नहीं होतीं। सभी उत्पाद फिर भी उत्पाद/अस्पताल के अधिकतम हैंग टाइम के भीतर पूरे होने चाहिए।"
+    },
+    {
+     "source": "1d51d25b",
+     "text": "**कैल्शियम/तापमान/कोएगुलेशन:** हाइपोथर्मिया को रोकें; आयनीकृत कैल्शियम, ब्लड गैस, Hb, प्लेटलेट्स, PT/INR/APTT और फ़ाइब्रिनोजेन की बार-बार निगरानी करें। हाइपोकैल्सीमिया को बाल चिकित्सा इलेक्ट्रोलाइट मार्ग का उपयोग करके ठीक करें। स्रोत नियंत्रण से पहले लैब परिणामों के पूर्ण सामान्य होने की प्रतीक्षा न करें।"
+    },
+    {
+     "source": "e012a990",
+     "text": "**लक्ष्य संदर्भ पर निर्भर हैं:** प्रयोगशाला सीमाओं का अलग-थलग उपचार करने से बचें। इंट्राक्रेनियल रक्तस्राव, जन्मजात हृदय रोग, ECMO, ऑन्कोलॉजी, नवजात और दीर्घकालिक ट्रांसफ़्यूज़न कार्यक्रमों को भिन्न सीमाओं/उत्पादों की आवश्यकता हो सकती है।"
+    },
+    {
+     "source": "b28f09e4",
+     "text": "**विशेष उत्पाद सुरक्षा:** इरेडिएटेड/CMV-नेगेटिव/फ़िनोटाइप-मिलान/HLA-मिलान उत्पाद संकेत पर निर्भर हैं। यह मॉड्यूल उन आवश्यकताओं का अनुमान नहीं लगाता; ट्रांसफ़्यूज़न-मेडिसिन मार्गदर्शन का उपयोग करें।"
+    },
+    {
+     "source": "82f298ca",
+     "text": "**हल किए गए उदाहरण:** 12 kg आघात रोगी -> प्रारंभिक RBC संदर्भ **120 mL**। Hb 60 g/L और वांछित Hb 80 g/L वाला स्थिर 10 kg बच्चा -> `10 x 0.5 x 20 = 100 mL RBC`; 5 mL/kg/h पर = **50 mL/h**, लगभग 2 h। FFP 10--20 mL/kg की आवश्यकता वाला 12 kg बच्चा -> **120--240 mL**। क्रायोप्रेसिपिटेट 5--10 mL/kg -> **60--120 mL**।"
+    },
+    {
+     "source": "b35411b2",
+     "text": "**TXA सीमा स्पष्टीकरण:** चयनित ERC 2025 संदर्भ में, 1 g की अधिकतम सीमा लोडिंग खुराक से जुड़ी है। उस वाक्य से कोई प्रति-घंटा/संचयी रखरखाव सीमा स्थापित नहीं होती; कोई सीमा गढ़ें नहीं और न ही लोडिंग सीमा को इन्फ्यूज़न पर स्थानांतरित करें। स्रोत-समर्थित तैयारी और निर्धारित अवधि का उपयोग करें; इस पाठ समीक्षा से स्वचालित दवा रजिस्ट्रियों का विस्तार नहीं होता।"
+    },
+    {
+     "source": "df57b259",
+     "text": "**सीमा वजन और समय:** उद्धृत RCH तालिका RBC शाखाओं को <20 और >20 kg तथा प्लेटलेट शाखाओं को <15 और >15 kg के रूप में चिह्नित करती है। ठीक 20 kg (RBC) या 15 kg (प्लेटलेट्स) पर, ट्रांसफ़्यूज़न मेडिसिन के साथ स्पष्ट mL/यूनिट आदेश प्राप्त करें; किसी शाखा का अनुमान न लगाएँ या नई सीमा एनकोड न करें। RCH की चार घंटे की सीमा उत्पाद के ब्लड बैंक से निकलने से गिनी जाती है, ट्रांसफ़्यूज़न शुरू करने से नहीं। स्थानीय घटक मात्राएँ और मेजर-हेमरेज पैक स्रोत/प्रोटोकॉल विशिष्ट रहते हैं।"
+    }
+   ]
+  },
+  "ar": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "2fc146d5",
+     "text": "النطاق: دعم مشتقات الدم للأطفال المصابين بنزف حاد/رضح ووصف المكونات بحسب الوزن. افصل **النزف الحرج** عن نقل الدم في الحالات المستقرة/غير النازفة؛ لا تطبّق معدل نقل بطيئًا روتينيًا على النزف المهدد بالاستنزاف."
+    },
+    {
+     "source": "7e51bc81",
+     "text": "**النزف الكبير:** سيطر أولًا على النزف الخارجي/الداخلي، وفعّل مسار النزف الكبير، وأشرك الجراحة/الأشعة التداخلية/طب نقل الدم مبكرًا. ERC/RCUK 2025: قلّل المحاليل البلورية إلى أدنى حد في الصدمة النزفية (**الحد الأقصى نحو 20 mL/kg**) وأعطِ مشتقات الدم أو الدم الكامل فور توفرها."
+    },
+    {
+     "source": "349f6017",
+     "text": "**الدم الأولي في الرضح:** تستخدم إرشادات الرضح في RCH كريات الدم الحمراء المركزة **10 mL/kg** عند وجود نزف مرئي مستمر أو نزف خفي مشتبه به مع دوران غير كافٍ. تعامل مع هذا كمرجع مبكر في الرضح، وليس كحزمة كاملة لنقل الدم الكثيف."
+    },
+    {
+     "source": "d7b7fc06",
+     "text": "**حمض الترانيكساميك (TXA):** ERC/RCUK 2025: في الرضح الذي يتطلب نقل الدم أو النزف المهدد للحياة، أعطِ **15--20 mg/kg وريديًا، بحد أقصى 1 g خلال 10 min**، ثم **2 mg/kg/h** لمدة **8 h على الأقل أو حتى توقف النزف**، في أبكر وقت ممكن وخلال 3 h من الإصابة. لا تكرر نظامًا مختلفًا من TXA مأخوذًا من وثيقة محلية أقدم للنزف الكبير."
+    },
+    {
+     "source": "a19db624",
+     "text": "**حدود حزم المكونات:** تختلف حزم النزف الكثيف لدى الأطفال ونسب كريات الدم الحمراء:البلازما:الصفيحات باختلاف الأنظمة. لا تثبّت حزمة مؤسسة واحدة برمجيًا على أنها عامة. ينبغي للنظام حساب أحجام المكونات الفردية عندما يطلبها بروتوكول ما، مع الحفاظ على مصدر البروتوكول."
+    },
+    {
+     "source": "653a9dce",
+     "text": "**كريات الدم الحمراء خارج النزف الحرج غير المسيطر عليه:** للطفل غير النازف **<20 kg**، تستخدم RCH: `RBC volume (mL) = weight (kg) x 0.5 x desired Hb rise (g/L)`، مع حد أقصى معتاد لارتفاع Hb قدره **20 g/L**. المعدل النموذجي **5 mL/kg/h**، وغالبًا يُبدأ بمعدل أبطأ في أول 15 min؛ أكمل خلال **4 h**. لمن وزنه >20 kg، وحدة واحدة من كريات الدم الحمراء ثم إعادة التقييم بدلًا من زيادة mL/kg تلقائيًا إلى ما لا نهاية."
+    },
+    {
+     "source": "ddaef0c4",
+     "text": "**الصفيحات:** للأطفال **<15 kg**، **10 mL/kg**. لمن وزنه >15 kg، تستخدم RCH عمومًا وحدة صفيحات واحدة. المعدل النموذجي في الحالات غير الحرجة **10--20 mL/kg/h**. تعتمد عتبات الصفيحات على شدة النزف: نحو **30 x10^9/L** للنزف الأدنى، و **50 x10^9/L** للنزف المتوسط، و **75 x10^9/L** للنزف الشديد/بروتوكول النزف الكبير، و **100 x10^9/L** للنزف داخل القحف أو الشبكية."
+    },
+    {
+     "source": "cfa1a45d",
+     "text": "**البلازما الطازجة المجمدة:** **10--20 mL/kg** عند وجود نزف مهم سريريًا مع اعتلال تخثر أو استطباب آخر مدعوم. المعدل النموذجي في الحالات غير الحرجة **10--20 mL/kg/h**. لا تعطِ البلازما الطازجة المجمدة (FFP) لمجرد تصحيح INR/APTT غير طبيعي بشكل طفيف لدى طفل غير نازف."
+    },
+    {
+     "source": "1605fe36",
+     "text": "**الراسب البارد:** **5--10 mL/kg**. يُستخدم في النزف النشط/النزف الكبير عندما يكون الفيبرينوجين **<1.5 g/L** أو عند وجود فرط انحلال الفيبرين؛ المعدل النموذجي في الحالات غير الحرجة **10--20 mL/kg/h**."
+    },
+    {
+     "source": "cd1ad11e",
+     "text": "**معدل النزف الحرج:** أثناء النزف الحرج/المهدد بالاستنزاف، انقل الدم **بالسرعة التي يستدعيها الوضع السريري** باستخدام مدفئ الدم/الإعطاء السريع المناسب لحجم المريض والمدخل الوعائي؛ لا تنطبق المعدلات الروتينية للحالات غير الحرجة. ومع ذلك، ينبغي إكمال جميع المشتقات ضمن الحد الأقصى لزمن التعليق الخاص بالمشتق/المستشفى."
+    },
+    {
+     "source": "1d51d25b",
+     "text": "**الكالسيوم/الحرارة/التخثر:** امنع انخفاض الحرارة؛ وراقب الكالسيوم المتأين، وغازات الدم، وHb، والصفيحات، وPT/INR/APTT، والفيبرينوجين بشكل متكرر. صحّح نقص كالسيوم الدم باستخدام مسار الكهارل الخاص بالأطفال. لا تنتظر عودة الفحوص المخبرية إلى طبيعتها بالكامل قبل السيطرة على المصدر."
+    },
+    {
+     "source": "e012a990",
+     "text": "**الأهداف تعتمد على السياق:** تجنّب معالجة العتبات المخبرية بمعزل عن غيرها. قد يحتاج النزف داخل القحف، وأمراض القلب الخلقية، والأكسجة الغشائية خارج الجسم (ECMO)، والأورام، والولدان، وبرامج نقل الدم المزمن إلى عتبات/مشتقات مختلفة."
+    },
+    {
+     "source": "b28f09e4",
+     "text": "**سلامة المشتقات الخاصة:** تعتمد المشتقات المشععة/سلبية الفيروس المضخم للخلايا (CMV)/المتوافقة في النمط الظاهري/المتوافقة في HLA على الاستطباب. لا تستنتج هذه الوحدة تلك المتطلبات؛ استخدم إرشادات طب نقل الدم."
+    },
+    {
+     "source": "82f298ca",
+     "text": "**أمثلة محلولة:** مريض رضح 12 kg -> المرجع الأولي لكريات الدم الحمراء **120 mL**. طفل مستقر 10 kg مع Hb 60 g/L وHb مرغوب 80 g/L -> `10 x 0.5 x 20 = 100 mL RBC`؛ بمعدل 5 mL/kg/h = **50 mL/h**، أي نحو 2 h. طفل 12 kg يحتاج FFP 10--20 mL/kg -> **120--240 mL**. الراسب البارد 5--10 mL/kg -> **60--120 mL**."
+    },
+    {
+     "source": "b35411b2",
+     "text": "**توضيح سقف TXA:** في مرجع ERC 2025 المختار، يرتبط الحد الأقصى 1 g بجرعة التحميل. ولا تحدد تلك الجملة أي سقف للصيانة كل ساعة/تراكمي؛ لا تخترع سقفًا ولا تنقل سقف التحميل إلى التسريب. استخدم مستحضرًا مدعومًا بالمصدر ومدة موصوفة؛ ولا تُوسَّع سجلات الأدوية الآلية بموجب هذه المراجعة النصية."
+    },
+    {
+     "source": "df57b259",
+     "text": "**أوزان الحدود والتوقيت:** يصنّف جدول RCH المستشهد به فروع كريات الدم الحمراء <20 و >20 kg وفروع الصفيحات <15 و >15 kg. عند 20 kg بالضبط (كريات الدم الحمراء) أو 15 kg (الصفيحات)، احصل على أمر صريح بالـ mL/الوحدة بالتنسيق مع طب نقل الدم؛ لا تخمّن فرعًا ولا ترمّز عتبة جديدة. يبدأ حد الساعات الأربع في RCH من لحظة خروج المشتق من بنك الدم، وليس من بدء نقل الدم. تبقى أحجام المكونات المحلية وحزمة النزف الكبير خاصة بالمصدر/البروتوكول."
+    }
+   ]
   }
  }
 }
