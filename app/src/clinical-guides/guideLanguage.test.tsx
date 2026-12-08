@@ -21,7 +21,10 @@ const guide = (id: string) => getCanonicalGuide(id) as CanonicalGuide;
 const DRAFTED = ['es', 'pt'];
 // Owner decision DEC-209-A (07/12/2026): further languages in phases, as unreviewed drafts. Phase 1: Simplified Chinese for the P1 batch.
 const PHASE1_ZH = P1;
-const draftedFor = (id: string) => (PHASE1_ZH.includes(id) ? [...DRAFTED, 'zh'] : DRAFTED);
+// DEC-209-A phase 2 (08/12/2026): K 1,2 in the active language — both potassium guides drafted in the remaining manifest languages.
+const PHASE2_K = ['potassium-emergencies', 'pediatric-electrolyte-emergencies'];
+const PHASE2_LANGS = ['fr', 'de', 'it', 'ru', 'tr', 'id', 'ja', 'ko', 'hi', 'ar'];
+const draftedFor = (id: string) => [...DRAFTED, ...(PHASE1_ZH.includes(id) ? ['zh'] : []), ...(PHASE2_K.includes(id) ? PHASE2_LANGS : [])];
 
 describe('issue #209 · treatment coverage in the active language', () => {
   it('the catalog holds exactly the drafted batches; nothing is marked reviewed', () => {
@@ -144,6 +147,27 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
     expect(box.textContent).toContain('绝不可静脉推注钾');
     expect(document.body.textContent).not.toContain('IV potassium is high-risk');
     expect(screen.getByTestId('guide-locale-notice').textContent?.length).toBeGreaterThan(0);
+  });
+
+  it('K 1,2 (DEC-209-A phase 2): every manifest language has both potassium guides as unreviewed drafts', () => {
+    for (const id of PHASE2_K) {
+      expect(Object.keys(translationCatalog[id]!.locales).sort()).toEqual(LANGUAGES.map((l) => l.code).filter((c) => c !== 'en').sort());
+      for (const l of LANGUAGES) expect(guideLanguageState(guide(id), l.code).coverage, `${id}/${l.code}`).toBe(l.code === 'en' ? 'complete' : 'pending');
+    }
+  });
+
+  it.each([
+    ['ja', 'potassium-emergencies', 'カリウムを決して静脈内ボーラス投与せず', 'Never IV-push potassium'],
+    ['ar', 'potassium-emergencies', 'لا تعطِ البوتاسيوم أبدًا دفعةً وريدية', 'Never IV-push potassium'],
+    ['hi', 'pediatric-electrolyte-emergencies', '0.2 mmol/kg/h, अधिकतम 10 mmol/h', 'IV potassium is high-risk'],
+    ['de', 'pediatric-electrolyte-emergencies', '0.2 mmol/kg/h', 'IV potassium is high-risk'],
+  ] as const)('%s · %s draft is shown labelled unreviewed and without English treatment (DEC-209-A phase 2)', (code, id, needle, english) => {
+    view(id, code);
+    const box = screen.getByTestId('guide-locale-treatment');
+    expect(box.dataset.coverage).toBe('pending');
+    expect(box.textContent).toContain(needle);
+    expect(document.body.textContent).not.toContain(english);
+    expect(screen.getByTestId('guide-locale-notice').textContent).toContain((copyTable as Record<string, { pendingDraft: string }>)[code]!.pendingDraft);
   });
 
   it('Chinese without a draft (non-P1 guide) stays pending with no translated or English treatment shown', () => {
