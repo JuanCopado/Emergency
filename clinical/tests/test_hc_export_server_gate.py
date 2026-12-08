@@ -257,6 +257,33 @@ class HcExportServerGateTests(unittest.TestCase):
                         for line in lines:
                             self.assertIn(line.strip().removeprefix('- '), text, (fmt, document))
 
+    def test_work_c8_unit_written_with_spaces_is_compared_without_them(self):
+        """Work C8 (PR224 issuecomment-7509514584, on 86879662): _HC_UNIT required «ml/min» with no inner spaces, so «28 mL / min (no
+        vigente)» or the exact label written with «mL / min» still blocked. Spaces around «/» of a recognised unit are ignored only to
+        compare; the text is kept as written and a label naming another unit (mg/dL for a clearance) still resolves nothing."""
+        rows = {'es': ('no vigente tras la conciliación del médico; no se usa en cálculos', 'valor vigente confirmado por el médico',
+                       '[ClCr: dato no vigente 28 {u}; valor vigente confirmado: 45 {u}]'),
+                'pt': ('não vigente após a conciliação do médico; não é usado em cálculos', 'valor vigente confirmado pelo médico',
+                       '[ClCr: dado não vigente 28 {u}; valor vigente confirmado: 45 {u}]'),
+                'en': ("not current after the clinician's reconciliation; not used for calculations", 'current value confirmed by the clinician',
+                       '[CrCl: not current 28 {u}; confirmed current value: 45 {u}]')}
+        for language, (old, ok, label) in rows.items():
+            reviewed = f'{HISTORY}\n  ClCr (aclaramiento de creatinina): 28 mL/min ({old}) · 45 mL/min ({ok})'
+            for unit in ('mL/min', 'mL / min', 'mL/ min', 'mL /min'):
+                with self.subTest(language=language, unit=unit):
+                    for addendum in (f'ClCr 28 {unit}.', f'ClCr 28 {unit} ' + label.format(u='mg/dL') + '.', f'ClCr 28 {unit} ' + label.format(u='kg') + '.'):
+                        with self.assertRaises(ValueError):
+                            attested(f'{reviewed}\nAdenda: {addendum}', reviewed)
+                    for addendum in (f'ClCr 28 {unit} ' + label.format(u=unit) + '.', f'ClCr 28 {unit} (no vigente).', f'ClCr 45 {unit}.'):
+                        report = f'{reviewed}\nAdenda: {addendum}'
+                        self.assertTrue(attested(report, reviewed), addendum)
+                    report = f'{reviewed}\nAdenda: ClCr 28 {unit} ' + label.format(u=unit) + '.'
+                    exported = note(report, reviewed_text=reviewed)
+                    self.assertFalse(validate_for_export(exported)['blocked'], codes(exported))
+                    for fmt, document in (('docx', 'full'), ('pdf', 'full'), ('json', 'full'), ('docx', 'professional'), ('pdf', 'professional'),
+                                          ('docx', 'professional-report'), ('pdf', 'professional-report')):
+                        self.assertIn(f'ClCr 28 {unit}', exported_text(export_note_bytes(exported, fmt, document), fmt), (fmt, document))
+
     def test_attestation_endpoint(self):
         status, body = dispatch('/api/clinical-note/history-review/attest',
                                 {'reviewed_text': HISTORY, 'version': '3', 'hash': 'h-3', 'report': HISTORY + '\nNota.'})

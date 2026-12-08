@@ -44,7 +44,10 @@ function onlyLabel(text: string): boolean {
 }
 /** Words left between a field keyword and its value once label words and filler are removed (none for «ClCr previo 28»). */
 const strayWords = (text: string) => /\p{L}/u.test(text.replace(LABEL_GLOBAL, ' ').replace(LABEL_FILLER, ' '));
-const UNIT = /^\s*(?:ml\/min(?:\/1[.,]73\s*m2)?|mg\/dl|mmol\/l|[µu]mol\/l|kg|mmhg|anos|years)(?![\p{L}])/iu;
+// Work C8 (PR224 issuecomment-7509514584): «mL / min», «mL/ min» and «mL /min» are the recognised unit mL/min written with spaces;
+// those spaces are ignored only to compare units (unitKey), the text is never rewritten.
+const UNIT = /^\s*(?:ml\s*\/\s*min(?:\s*\/\s*1[.,]73\s*m2)?|mg\s*\/\s*dl|mmol\s*\/\s*l|[µu]mol\s*\/\s*l|kg|mmhg|anos|years)(?![\p{L}])/iu;
+const unitKey = (text: string) => text.replace(/\b(ml|mg|mmol|[µu]mol)\s*\/\s*(min|dl|l)(?![\p{L}])/giu, '$1/$2').replace(/(ml\/min)\s*\/\s*(1[.,]73)/giu, '$1/$2');
 
 /**
  * The only bracket label that resolves an occurrence: exactly the text «Marcar esta frase como dato no vigente» inserts, naming
@@ -267,7 +270,7 @@ function markExact(line: string, folded: string, segments: Segment[], reconcilia
       const current = entry.written[entry.value] ?? entry.value;
       for (const value of replacedValues(entry)) {
         const stale = entry.written[value] ?? value;
-        if ((['es', 'pt', 'en'] as const).some(language => squash(addendumLabel(language, field, stale, current)) === body)) item.exact.push({ field, stale: value });
+        if ((['es', 'pt', 'en'] as const).some(language => unitKey(squash(addendumLabel(language, field, stale, current))) === unitKey(body))) item.exact.push({ field, stale: value });
       }
     }
   }
