@@ -8,6 +8,9 @@ import { adultSources, adultSourceFor } from '../treatment-plans/adultPlanModel'
 import CompleteAcutePlan from '../treatment-plans/CompleteAcutePlan';
 import CompleteFourPlan from '../treatment-plans/CompleteFourPlan';
 import CompleteFrequentPlan from '../treatment-plans/CompleteFrequentPlan';
+import {useTranslation} from 'react-i18next';
+import '../i18n';
+import {HTML_LANG,copyFor,coveredLang} from '../direct-access/copy';
 import {frequentCatalog} from '../treatment-plans/frequentCatalog';
 const catalog=[...adultSources,...frequentCatalog];
 
@@ -55,10 +58,7 @@ function AdultTreatmentPlanEpisode(){
   // No operational consumer exists for the draft HC-LIBRE contract. Prevent mixed episodes
   // from falling through to an older quick-note or saved plan context.
   if(draft.hcLibre.state.docs.length || draft.hcLibre.draft.trim() || draft.hcLibre.withdrawn.length)
-    return withRequest(<>{caseBar}<section className="card p-4" role="status"><h1>Historia libre pendiente de integración</h1>
-      <p>El contrato de transferencia está en borrador. Este episodio conserva la historia y no permite calcular un plan desde ella.</p>
-      <EpisodeHistoryPlanFacts/>
-      <Link to="/clinical-note">Volver a la historia del episodio</Link></section></>);
+    return withRequest(<>{caseBar}<HistoryBlock/></>);
   if(frequentCatalog.some(item=>item.key===condition))return withRequest(<>{caseBar}<CompleteFrequentPlan key={condition+episodeVersion} episode={episode} condition={condition} catalog={catalog} caseText={caseText} onCaseChange={setCaseText} onConditionChange={setCondition}/></>);
   if(source && ['sepsis-shock','edema-agudo-pulmon'].includes(source.key)) return withRequest(<>{caseBar}<CompleteAcutePlan key={source.key+episodeVersion} episode={episode}
     source={source} catalog={catalog} caseText={caseText} onCaseChange={setCaseText} onConditionChange={setCondition}/></>);
@@ -88,5 +88,16 @@ function PlanRequest({keys,apply}:{keys:string[];apply:(key:string)=>void}){
     const next=new URLSearchParams(params);next.delete('plan');setParams(next,{replace:true});
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[requested]);
-  return unknown?<p role="status" className="mx-auto mb-4 max-w-5xl rounded-xl border border-warn p-3" data-testid="plan-request-unknown">El plan solicitado no existe en el catálogo; no se ha seleccionado ninguno.</p>:null;
+  const lang=useFlowLang();
+  return unknown?<p role="status" lang={HTML_LANG[lang]} className="mx-auto mb-4 max-w-5xl rounded-xl border border-warn p-3" data-testid="plan-request-unknown">{copyFor(lang)('unknownPlan')}</p>:null;
+}
+
+/** Interface language of the plan-entry messages: es/pt-PT/en; other locales keep this Spanish-only simulation page in Spanish. */
+function useFlowLang(){const {i18n}=useTranslation();return coveredLang(i18n.resolvedLanguage??i18n.language)??'es';}
+function HistoryBlock(){
+  const lang=useFlowLang();const t=copyFor(lang);
+  return <section className="card p-4" role="status" lang={HTML_LANG[lang]} data-testid="plan-history-block"><h1>{t('hcBlockTitle')}</h1>
+    <p>{t('hcBlockBody')}</p>
+    <EpisodeHistoryPlanFacts/>
+    <Link to="/clinical-note">{t('hcBlockBack')}</Link></section>;
 }
