@@ -1,5 +1,5 @@
 import { describe, expect, it, beforeEach } from 'vitest';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { I18nextProvider } from 'react-i18next';
 import { MemoryRouter } from 'react-router-dom';
 import i18n, { LANGUAGES, LANG_STORAGE_KEY } from '../i18n';
@@ -21,10 +21,12 @@ const guide = (id: string) => getCanonicalGuide(id) as CanonicalGuide;
 const DRAFTED = ['es', 'pt'];
 // Owner decision DEC-209-A (07/12/2026): further languages in phases, as unreviewed drafts. Phase 1: Simplified Chinese for the P1 batch.
 const PHASE1_ZH = P1;
-// DEC-209-A phase 2 (08/12/2026): K 1,2 in the active language — both potassium guides drafted in the remaining manifest languages.
+// DEC-209-A phase 2 (08/12/2026): K 1,2 in the active language — both potassium guides drafted in the remaining manifest languages;
+// then the rest of the P1 batch (paediatric haemorrhage/transfusion, shock, dehydration shock, major trauma), in risk order.
 const PHASE2_K = ['potassium-emergencies', 'pediatric-electrolyte-emergencies'];
+const PHASE2 = P1;
 const PHASE2_LANGS = ['fr', 'de', 'it', 'ru', 'tr', 'id', 'ja', 'ko', 'hi', 'ar'];
-const draftedFor = (id: string) => [...DRAFTED, ...(PHASE1_ZH.includes(id) ? ['zh'] : []), ...(PHASE2_K.includes(id) ? PHASE2_LANGS : [])];
+const draftedFor = (id: string) => [...DRAFTED, ...(PHASE1_ZH.includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])];
 
 describe('issue #209 · treatment coverage in the active language', () => {
   it('the catalog holds exactly the drafted batches; nothing is marked reviewed', () => {
@@ -130,13 +132,13 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
     expect(box.closest('details')).toBeNull();
   });
 
-  it.each(LANGUAGES.filter((l) => !['en', 'es', 'pt', 'fr', 'zh'].includes(l.code)).map((l) => l.code))('%s · no English treatment is shown until the user chooses it', (code) => {
-    view('pediatric-shock', code);
+  it.each(LANGUAGES.filter((l) => !['en', 'es', 'pt', 'fr', 'zh'].includes(l.code)).map((l) => l.code))('%s · no English treatment is shown until the user chooses it (guide without a draft in that language)', (code) => {
+    view('pediatric-sepsis', code);
     const box = screen.getByTestId('guide-locale-treatment');
     expect(box.dataset.coverage).toBe('pending');
-    expect(document.body.textContent).not.toContain('balanced isotonic crystalloid');
+    expect(document.body.textContent).not.toContain('Community-acquired sepsis');
     fireEvent.click(screen.getByTestId('guide-locale-show-source'));
-    expect(screen.getByTestId('guide-locale-source').textContent).toContain('balanced isotonic crystalloid');
+    expect(screen.getByTestId('guide-locale-source').textContent).toContain('Community-acquired sepsis');
   });
 
   it('Chinese shows the P1 draft labelled unreviewed and no English treatment until chosen (DEC-209-A phase 1)', () => {
@@ -167,6 +169,23 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
     expect(box.dataset.coverage).toBe('pending');
     expect(box.textContent).toContain(needle);
     expect(document.body.textContent).not.toContain(english);
+    expect(screen.getByTestId('guide-locale-notice').textContent).toContain((copyTable as Record<string, { pendingDraft: string }>)[code]!.pendingDraft);
+  });
+
+  it.each(PHASE2.filter((id) => !PHASE2_K.includes(id)).flatMap((id) => PHASE2_LANGS.map((code) => [id, code] as const)))('%s · %s draft shown in full, labelled unreviewed, no English blocks (DEC-209-A phase 2, P1)', (id, code) => {
+    view(id, code);
+    const box = screen.getByTestId('guide-locale-treatment');
+    expect(box.dataset.coverage).toBe('pending');
+    expect(box.dataset.reason).toBe('draft');
+    const items = within(screen.getByTestId('guide-locale-blocks')).getAllByRole('listitem');
+    const source = canonicalBlocks(guide(id).sectionBody);
+    expect(items).toHaveLength(source.length);
+    const plain = source.find((b) => !b.includes('`'))!.replaceAll('**', '');
+    // Only an explicitly opened source (closed <details>, French reader) may hold the English text.
+    const visible = document.body.cloneNode(true) as HTMLElement;
+    visible.querySelectorAll('details').forEach((d) => d.remove());
+    expect(visible.textContent).not.toContain(plain.slice(0, 60));
+    expect(box.textContent).not.toContain(plain.slice(0, 60));
     expect(screen.getByTestId('guide-locale-notice').textContent).toContain((copyTable as Record<string, { pendingDraft: string }>)[code]!.pendingDraft);
   });
 

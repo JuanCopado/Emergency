@@ -147,6 +147,486 @@
      "text": "**SSC 儿科 2026 边界：**证据不足以强制规定在 40 mL/kg 之前或之后开始血管活性药，也不足以规定 MAP 目标为第 5 或第 50 百分位。不要把所选的 ERC 时机/收缩压目标归于 SSC。在没有重症监护条件的系统中，SSC 建议脓毒症无低血压时不进行液体推注；低血压性脓毒性休克时，建议第一小时内以经复评的 10--20 mL/kg 分次给予，总量最多 40 mL/kg。休克缓解或出现超负荷时停止推注；这不是必须完成的容量。"
     }
    ]
+  },
+  "fr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "6c38ebd6",
+     "text": "Champ d'application : nourrissons, enfants et adolescents au-delà de la transition néonatale. Utiliser l'ABCDE pédiatrique, le poids mesuré/estimé en kg, les signes vitaux spécifiques à l'âge et un recours précoce à la réanimation pédiatrique (USIP)/au soutien de réanimation. L'hypotension est un signe tardif ; évaluer la perfusion à partir de l'état de conscience, de la qualité du pouls, du temps de recoloration capillaire, de la température/couleur cutanée, de la diurèse et de leur évolution, et non de la PA seule."
+    },
+    {
+     "source": "cb5021e6",
+     "text": "Classer le phénotype : hypovolémique/hémorragique, distributif, cardiogénique, obstructif ou dissociatif/mixte. Traiter la cause en parallèle ; l'échographie au lit du patient (POCUS)/l'échocardiographie et le lactate peuvent affiner le phénotype mais ne doivent pas retarder la réanimation."
+    },
+    {
+     "source": "6ddc6748",
+     "text": "**Bolus de remplissage (ERC 2025) :** en cas de choc hypovolémique, obstructif ou distributif, administrer un cristalloïde isotonique balancé **10 mL/kg** et réévaluer après chaque bolus. Si un cristalloïde balancé n'est pas disponible, le sérum salé 0.9% est une alternative et peut être préféré en cas d'acidocétose diabétique (ACD) ou de traumatisme crânien grave. Rechercher des crépitants, une augmentation du rebord hépatique/de la pression veineuse jugulaire, une aggravation du travail respiratoire ou tout autre signe de surcharge après chaque bolus."
+    },
+    {
+     "source": "5c1f70f1",
+     "text": "Des bolus répétés de 10 mL/kg peuvent être nécessaires ; l'ERC 2025 indique que **40--60 mL/kg au cours de la première heure** peuvent être nécessaires dans le choc hypovolémique/distributif, mais il faut débuter précocement un soutien vasoactif et ne pas poursuivre le remplissage de façon réflexe. Dans le choc cardiogénique, individualiser le remplissage et, lorsqu'un bolus est nécessaire, utiliser un volume plus prudent tel que **5 mL/kg** avec réévaluation immédiate."
+    },
+    {
+     "source": "99a5ea30",
+     "text": "**Moment des vasoactifs (parcours ERC 2025 retenu) :** débuter précocement une perfusion continue de vasoactif selon le phénotype de choc, par une voie centrale ou périphérique dédiée si nécessaire, et **au plus tard après 3--4 bolus (30--40 mL/kg)**. Titrer sur la perfusion (pouls, recoloration, diurèse, état de conscience, lactate/échographie si disponibles), et non sur la PA seule ; viser au moins la pression systolique du 5e centile pour l'âge."
+    },
+    {
+     "source": "3a2558a8",
+     "text": "**Position sur les agents :** l'ERC 2025 utilise la noradrénaline comme vasopresseur de première intention, l'adrénaline comme inotrope de première intention et la milrinone comme inodilatateur de première intention selon le phénotype de choc. **Pour le choc septique pédiatrique spécifiquement, la SSC 2026 n'a pas trouvé de preuves suffisantes pour recommander l'épinéphrine plutôt que la norépinéphrine comme agent préférentiel de première intention** ; ne pas présenter par conséquent une catécholamine unique et universelle comme obligatoire dans le choc septique. Les concentrations locales exactes et les mL/h sont délibérément renvoyés au module de perfusion/formulaire pédiatrique, car les erreurs de décimale/concentration sont à haut risque."
+    },
+    {
+     "source": "4c99aa2e",
+     "text": "**Choc hémorragique :** contrôler le saignement, activer le protocole local d'hémorragie massive, limiter les cristalloïdes (**max 20 mL/kg**) et administrer des produits sanguins/du sang total dès qu'ils sont disponibles. Ne pas utiliser une stratégie reposant uniquement sur les cristalloïdes lorsqu'une hémorragie massive est suspectée."
+    },
+    {
+     "source": "92bda0fa",
+     "text": "Demander précocement un avis expert en cas de choc réfractaire, de cardiopathie congénitale ou d'assistance extracorporelle potentielle. Orienter vers les modules spécifiques de la cause selon le cas : `pediatric-dehydration-shock`, `anaphylaxis`, `trauma-major-hemorrhage`, `cardiac-tamponade-pericardial-emergency`, `tension-pneumothorax`, `adrenal-crisis`, ou toute autre prise en charge spécifique du syndrome."
+    },
+    {
+     "source": "84aa4d2a",
+     "text": "La réanimation du nouveau-né à la naissance reste en dehors de ce module ; utiliser la réanimation néonatale."
+    },
+    {
+     "source": "e2a8abe5",
+     "text": "**Limite de la SSC pédiatrique 2026 :** les preuves sont insuffisantes pour imposer l'introduction des vasoactifs avant plutôt qu'après 40 mL/kg, ou une cible de PAM au 5e plutôt qu'au 50e percentile. Ne pas attribuer à la SSC le moment/la cible de PAS retenus de l'ERC. Dans les systèmes sans accès aux soins intensifs, la SSC recommande de ne pas administrer de bolus de remplissage dans le sepsis sans hypotension ; en cas de choc septique avec hypotension, elle suggère jusqu'à 40 mL/kg en fractions de 10--20 mL/kg réévaluées au cours de la première heure. Arrêter les bolus si le choc se résout ou si une surcharge apparaît ; il ne s'agit pas d'un volume obligatoire à atteindre."
+    }
+   ]
+  },
+  "de": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "6c38ebd6",
+     "text": "Geltungsbereich: Säuglinge, Kinder und Jugendliche jenseits der neonatalen Anpassungsphase. Pädiatrisches ABCDE, gemessenes/geschätztes Gewicht in kg, altersspezifische Vitalparameter und frühzeitige Unterstützung durch PICU/Reanimationsteam verwenden. Hypotonie ist ein Spätzeichen; die Perfusion anhand von Bewusstseinszustand, Pulsqualität, Rekapillarisierungszeit, Hauttemperatur/-farbe, Urinausscheidung und Verlauf beurteilen, nicht allein anhand des Blutdrucks."
+    },
+    {
+     "source": "cb5021e6",
+     "text": "Den Phänotyp klassifizieren: hypovolämisch/hämorrhagisch, distributiv, kardiogen, obstruktiv oder dissoziativ/gemischt. Die Ursache parallel behandeln; POCUS/Echokardiografie und Laktat können den Phänotyp präzisieren, dürfen die Reanimation aber nicht verzögern."
+    },
+    {
+     "source": "6ddc6748",
+     "text": "**Flüssigkeitsbolus (ERC 2025):** bei hypovolämischem, obstruktivem oder distributivem Schock balancierte isotone Kristalloidlösung **10 mL/kg** geben und nach jedem Bolus neu beurteilen. Ist keine balancierte Kristalloidlösung verfügbar, ist 0.9% Kochsalzlösung eine Alternative und kann bei DKA oder schwerem Schädel-Hirn-Trauma bevorzugt werden. Nach jedem Bolus auf Rasselgeräusche, zunehmenden Leberrand/JVP, zunehmende Atemarbeit oder andere Zeichen der Überladung untersuchen."
+    },
+    {
+     "source": "5c1f70f1",
+     "text": "Wiederholte Boli von 10 mL/kg können erforderlich sein; der ERC 2025 weist darauf hin, dass bei hypovolämischem/distributivem Schock **40--60 mL/kg in der ersten Stunde** nötig sein können, doch vasoaktive Unterstützung früh beginnen und Flüssigkeit nicht reflexartig weitergeben. Bei kardiogenem Schock Flüssigkeit individualisieren und, wenn ein Bolus nötig ist, eine vorsichtigere Menge wie **5 mL/kg** mit sofortiger Neubeurteilung verwenden."
+    },
+    {
+     "source": "99a5ea30",
+     "text": "**Zeitpunkt der vasoaktiven Therapie (gewählter ERC-2025-Pfad):** eine kontinuierliche vasoaktive Infusion früh entsprechend dem Schockphänotyp beginnen, bei Bedarf über einen dedizierten zentralen oder peripheren Zugang, und **nicht später als nach 3--4 Boli (30--40 mL/kg)**. Nach Perfusion titrieren (Puls, Rekapillarisierung, Urinausscheidung, Bewusstseinszustand, Laktat/Echo, falls verfügbar), nicht allein nach Blutdruck; mindestens den altersspezifischen systolischen Druck der 5. Perzentile anstreben."
+    },
+    {
+     "source": "3a2558a8",
+     "text": "**Position der Substanzen:** der ERC 2025 verwendet je nach Schockphänotyp Noradrenalin als Vasopressor der ersten Wahl, Adrenalin als Inotropikum der ersten Wahl und Milrinon als Inodilatator der ersten Wahl. **Speziell für den pädiatrischen septischen Schock fand die SSC 2026 unzureichende Evidenz, um Epinephrin gegenüber Norepinephrin als bevorzugte Substanz der ersten Wahl zu empfehlen**; daher kein einzelnes universelles Katecholamin für den septischen Schock als verpflichtend darstellen. Genaue lokale Konzentrationen und mL/h werden bewusst an das pädiatrische Infusions-/Arzneimittelmodul verwiesen, da Dezimal-/Konzentrationsfehler ein hohes Risiko darstellen."
+    },
+    {
+     "source": "4c99aa2e",
+     "text": "**Hämorrhagischer Schock:** Blutung kontrollieren, das lokale Massivblutungsprotokoll aktivieren, Kristalloide minimieren (**max 20 mL/kg**) und Blutprodukte/Vollblut geben, sobald verfügbar. Bei Verdacht auf Massivblutung keine reine Kristalloidstrategie anwenden."
+    },
+    {
+     "source": "92bda0fa",
+     "text": "Bei refraktärem Schock, angeborenem Herzfehler oder möglicher extrakorporaler Unterstützung frühzeitig Expertenrat einholen. Je nach Bedarf an ursachenspezifische Module verweisen: `pediatric-dehydration-shock`, `anaphylaxis`, `trauma-major-hemorrhage`, `cardiac-tamponade-pericardial-emergency`, `tension-pneumothorax`, `adrenal-crisis` oder andere syndromspezifische Versorgung."
+    },
+    {
+     "source": "84aa4d2a",
+     "text": "Die Reanimation des Neugeborenen bei der Geburt liegt weiterhin außerhalb dieses Moduls; neonatale Lebensrettungsmaßnahmen anwenden."
+    },
+    {
+     "source": "e2a8abe5",
+     "text": "**Abgrenzung SSC pädiatrisch 2026:** die Evidenz reicht nicht aus, um den Beginn vasoaktiver Substanzen vor gegenüber nach 40 mL/kg oder ein MAP-Ziel auf der 5. gegenüber der 50. Perzentile vorzuschreiben. Den gewählten ERC-Zeitpunkt/das SBP-Ziel nicht der SSC zuschreiben. In Systemen ohne verfügbare Intensivversorgung empfiehlt die SSC, bei Sepsis ohne Hypotonie keine Flüssigkeitsboli zu geben; bei hypotensivem septischem Schock schlägt sie bis zu 40 mL/kg in neu beurteilten Portionen von 10--20 mL/kg in der ersten Stunde vor. Boli beenden, wenn der Schock sich zurückbildet oder eine Überladung auftritt; dies ist kein verpflichtend zu erreichendes Volumen."
+    }
+   ]
+  },
+  "it": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "6c38ebd6",
+     "text": "Ambito: lattanti, bambini e adolescenti oltre la transizione neonatale. Utilizzare l'ABCDE pediatrico, il peso misurato/stimato in kg, i parametri vitali specifici per età e il supporto precoce di PICU/rianimazione. L'ipotensione è un segno tardivo; valutare la perfusione mediante stato mentale, qualità del polso, refill capillare, temperatura/colorito cutaneo, diuresi e andamento, non solo la PA."
+    },
+    {
+     "source": "cb5021e6",
+     "text": "Classificare il fenotipo: ipovolemico/emorragico, distributivo, cardiogeno, ostruttivo o dissociativo/misto. Trattare la causa in parallelo; POCUS/ecocardiografia e lattato possono affinare il fenotipo ma non devono ritardare la rianimazione."
+    },
+    {
+     "source": "6ddc6748",
+     "text": "**Bolo di fluidi (ERC 2025):** nello shock ipovolemico, ostruttivo o distributivo, somministrare cristalloide isotonico bilanciato **10 mL/kg** e rivalutare dopo ogni bolo. Se il cristalloide bilanciato non è disponibile, la soluzione salina allo 0.9% è un'alternativa e può essere preferita nella DKA o nel trauma cranico grave. Rivalutare la presenza di crepitii, aumento del margine epatico/PVG, peggioramento del lavoro respiratorio o altro sovraccarico dopo ogni bolo."
+    },
+    {
+     "source": "5c1f70f1",
+     "text": "Possono essere necessari boli ripetuti da 10 mL/kg; l'ERC 2025 segnala che **40--60 mL/kg nella prima ora** possono essere necessari nello shock ipovolemico/distributivo, ma iniziare precocemente il supporto vasoattivo e non proseguire i fluidi in modo riflesso. Nello shock cardiogeno, individualizzare i fluidi e, quando è necessario un bolo, utilizzare una quantità più cauta come **5 mL/kg** con rivalutazione immediata."
+    },
+    {
+     "source": "99a5ea30",
+     "text": "**Tempistica dei vasoattivi (percorso ERC 2025 selezionato):** iniziare precocemente un'infusione vasoattiva continua in base al fenotipo di shock, tramite una linea centrale o periferica dedicata quando necessario, e **non oltre dopo 3--4 boli (30--40 mL/kg)**. Titolare in base alla perfusione (polso, refill, diuresi, stato mentale, lattato/ecocardiografia quando disponibili), non solo alla PA; puntare almeno alla pressione sistolica del 5° centile specifico per età."
+    },
+    {
+     "source": "3a2558a8",
+     "text": "**Posizione sugli agenti:** l'ERC 2025 utilizza la noradrenalina come vasopressore di prima linea, l'adrenalina come inotropo di prima linea e il milrinone come inodilatatore di prima linea in base al fenotipo di shock. **Specificamente per lo shock settico pediatrico, la SSC 2026 ha trovato evidenze insufficienti per raccomandare l'epinefrina rispetto alla norepinefrina come agente preferito di prima linea**; pertanto non presentare un'unica catecolamina universale come obbligatoria per lo shock settico. Le concentrazioni locali esatte e i mL/h sono deliberatamente rimandati al modulo pediatrico di infusioni/prontuario, perché gli errori di decimali/concentrazione sono ad alto rischio."
+    },
+    {
+     "source": "4c99aa2e",
+     "text": "**Shock emorragico:** controllare il sanguinamento, attivare il protocollo locale di emorragia massiva, ridurre al minimo i cristalloidi (**max 20 mL/kg**) e somministrare emocomponenti/sangue intero non appena disponibili. Non utilizzare una strategia a soli cristalloidi quando si sospetta un'emorragia massiva."
+    },
+    {
+     "source": "92bda0fa",
+     "text": "Richiedere precocemente il parere di un esperto in caso di shock refrattario, cardiopatia congenita o potenziale supporto extracorporeo. Indirizzare ai moduli specifici per causa, secondo il caso: `pediatric-dehydration-shock`, `anaphylaxis`, `trauma-major-hemorrhage`, `cardiac-tamponade-pericardial-emergency`, `tension-pneumothorax`, `adrenal-crisis` o altra assistenza specifica per sindrome."
+    },
+    {
+     "source": "84aa4d2a",
+     "text": "La rianimazione del neonato alla nascita resta al di fuori di questo modulo; utilizzare il supporto vitale neonatale."
+    },
+    {
+     "source": "e2a8abe5",
+     "text": "**Limite della SSC pediatrica 2026:** le evidenze sono insufficienti per imporre l'avvio dei vasoattivi prima rispetto a dopo 40 mL/kg, o un obiettivo di PAM al 5° rispetto al 50° percentile. Non attribuire alla SSC la tempistica/obiettivo di PAS selezionati dall'ERC. Nei sistemi senza disponibilità di terapia intensiva, la SSC raccomanda di non somministrare boli di fluidi nella sepsi senza ipotensione; nello shock settico ipotensivo suggerisce fino a 40 mL/kg in aliquote rivalutate da 10--20 mL/kg nella prima ora. Interrompere i boli se lo shock si risolve o compare sovraccarico; questo non è un volume obbligatorio da completare."
+    }
+   ]
+  },
+  "ru": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "6c38ebd6",
+     "text": "Область применения: младенцы, дети и подростки после периода неонатальной адаптации. Используйте педиатрический алгоритм ABCDE, измеренную/расчётную массу тела в kg, возрастные нормы витальных показателей и раннюю поддержку ОРИТ/реанимационной бригады. Гипотензия — поздний признак; оценивайте перфузию по психическому статусу, качеству пульса, времени капиллярного наполнения, температуре/цвету кожи, диурезу и динамике, а не только по АД."
+    },
+    {
+     "source": "cb5021e6",
+     "text": "Определите фенотип: гиповолемический/геморрагический, дистрибутивный, кардиогенный, обструктивный или диссоциативный/смешанный. Параллельно лечите причину; POCUS/эхокардиография и лактат могут уточнить фенотип, но не должны задерживать реанимацию."
+    },
+    {
+     "source": "6ddc6748",
+     "text": "**Болюс жидкости (ERC 2025):** при гиповолемическом, обструктивном или дистрибутивном шоке вводите сбалансированный изотонический кристаллоид **10 mL/kg** и проводите повторную оценку после каждого болюса. Если сбалансированный кристаллоид недоступен, альтернативой является 0.9% физиологический раствор, который может быть предпочтительнее при ДКА или тяжёлой черепно-мозговой травме. После каждого болюса повторно оценивайте наличие хрипов, увеличения края печени/набухания яремных вен, нарастания работы дыхания или других признаков перегрузки."
+    },
+    {
+     "source": "5c1f70f1",
+     "text": "Могут потребоваться повторные болюсы по 10 mL/kg; ERC 2025 указывает, что при гиповолемическом/дистрибутивном шоке может потребоваться **40--60 mL/kg в первый час**, однако начинайте вазоактивную поддержку рано и не продолжайте введение жидкости рефлекторно. При кардиогенном шоке объём жидкости подбирайте индивидуально и, если болюс необходим, используйте более осторожный объём, например **5 mL/kg**, с немедленной повторной оценкой."
+    },
+    {
+     "source": "99a5ea30",
+     "text": "**Сроки начала вазоактивной терапии (выбранный путь ERC 2025):** начинайте непрерывную инфузию вазоактивного препарата рано в соответствии с фенотипом шока, при необходимости через выделенный центральный или периферический доступ, и **не позднее чем после 3--4 болюсов (30--40 mL/kg)**. Титруйте по перфузии (пульс, капиллярное наполнение, диурез, психический статус, лактат/эхо при наличии), а не только по АД; стремитесь как минимум к систолическому давлению на уровне возрастного 5-го центиля."
+    },
+    {
+     "source": "3a2558a8",
+     "text": "**Позиция по препаратам:** ERC 2025 использует норадреналин как вазопрессор первой линии, адреналин как инотроп первой линии и милринон как инодилататор первой линии в соответствии с фенотипом шока. **Применительно именно к септическому шоку у детей SSC 2026 сочла доказательства недостаточными, чтобы рекомендовать эпинефрин или норэпинефрин в качестве предпочтительного препарата первой линии**; поэтому не представляйте какой-либо один катехоламин как обязательный универсальный препарат при септическом шоке. Точные локальные концентрации и mL/h намеренно вынесены в педиатрический модуль инфузий/формуляра, поскольку ошибки в десятичных знаках/концентрации сопряжены с высоким риском."
+    },
+    {
+     "source": "4c99aa2e",
+     "text": "**Геморрагический шок:** остановите кровотечение, активируйте местный протокол массивного кровотечения, минимизируйте кристаллоиды (**максимум 20 mL/kg**) и вводите компоненты крови/цельную кровь, как только они станут доступны. Не используйте стратегию только кристаллоидов при подозрении на массивное кровотечение."
+    },
+    {
+     "source": "92bda0fa",
+     "text": "Обращайтесь за консультацией эксперта рано при рефрактерном шоке, врождённом пороке сердца или возможной необходимости экстракорпоральной поддержки. При необходимости переходите к модулям, специфичным для причины: `pediatric-dehydration-shock`, `anaphylaxis`, `trauma-major-hemorrhage`, `cardiac-tamponade-pericardial-emergency`, `tension-pneumothorax`, `adrenal-crisis` или другой помощи при конкретном синдроме."
+    },
+    {
+     "source": "84aa4d2a",
+     "text": "Реанимация новорождённых при рождении остаётся вне рамок данного модуля; используйте протокол реанимации новорождённых."
+    },
+    {
+     "source": "e2a8abe5",
+     "text": "**Границы педиатрических рекомендаций SSC 2026:** доказательств недостаточно, чтобы обязать начинать вазоактивные препараты до или после 40 mL/kg, или устанавливать целевое САД на уровне 5-го или 50-го перцентиля. Не приписывайте SSC выбранные сроки/целевое САД по ERC. В системах без доступа к интенсивной терапии SSC рекомендует не вводить болюсы жидкости при сепсисе без гипотензии; при септическом шоке с гипотензией предлагается до 40 mL/kg порциями по 10--20 mL/kg с повторной оценкой в первый час. Прекратите болюсы, если шок разрешился или развилась перегрузка; это не обязательный объём, который нужно ввести полностью."
+    }
+   ]
+  },
+  "tr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "6c38ebd6",
+     "text": "Kapsam: yenidoğan geçiş döneminin ötesindeki bebekler, çocuklar ve adolesanlar. Pediatrik ABCDE, kg cinsinden ölçülmüş/tahmini ağırlık, yaşa özgü vital bulgular ve erken PICU/resüsitasyon desteği kullanın. Hipotansiyon geç bir bulgudur; perfüzyonu yalnızca KB ile değil, mental durum, nabız kalitesi, kapiller dolum, cilt ısısı/rengi, idrar çıkışı ve eğilim ile değerlendirin."
+    },
+    {
+     "source": "cb5021e6",
+     "text": "Fenotipi sınıflandırın: hipovolemik/hemorajik, distribütif, kardiyojenik, obstrüktif veya disosiyatif/mikst. Nedeni paralel olarak tedavi edin; POCUS/ekokardiyografi ve laktat fenotipi netleştirebilir ancak resüsitasyonu geciktirmemelidir."
+    },
+    {
+     "source": "6ddc6748",
+     "text": "**Sıvı bolusu (ERC 2025):** hipovolemik, obstrüktif veya distribütif şokta dengeli izotonik kristaloid **10 mL/kg** verin ve her bolustan sonra yeniden değerlendirin. Dengeli kristaloid yoksa 0.9% salin bir alternatiftir ve DKA veya ağır travmatik beyin hasarında tercih edilebilir. Her bolustan sonra raller, artan karaciğer kenarı/JVP, kötüleşen solunum işi veya diğer yüklenme bulguları açısından yeniden değerlendirin."
+    },
+    {
+     "source": "5c1f70f1",
+     "text": "Tekrarlanan 10 mL/kg bolusları gerekebilir; ERC 2025, hipovolemik/distribütif şokta **ilk saatte 40--60 mL/kg** gerekebileceğini belirtir, ancak vazoaktif desteğe erken başlayın ve sıvıları refleks olarak sürdürmeyin. Kardiyojenik şokta sıvıyı bireyselleştirin ve bolus gerektiğinde **5 mL/kg** gibi daha temkinli bir miktarı anında yeniden değerlendirmeyle kullanın."
+    },
+    {
+     "source": "99a5ea30",
+     "text": "**Vazoaktif zamanlama (seçilen ERC 2025 yolu):** şok fenotipine göre, gerektiğinde ayrılmış bir santral veya periferik hat üzerinden sürekli vazoaktif infüzyona erken başlayın ve **3--4 bolustan (30--40 mL/kg) sonrasından daha geç olmamak üzere**. Yalnızca KB'ye göre değil, perfüzyona göre (nabız, dolum, idrar çıkışı, mental durum, mevcutsa laktat/eko) titre edin; en az yaşa özgü 5. persentil sistolik basıncı hedefleyin."
+    },
+    {
+     "source": "3a2558a8",
+     "text": "**Ajan konumu:** ERC 2025, şok fenotipine göre birinci basamak vazopresör olarak noradrenalini, birinci basamak inotrop olarak adrenalini ve birinci basamak inodilatör olarak milrinonu kullanır. **Özellikle pediatrik septik şok için SSC 2026, tercih edilen birinci basamak ajan olarak epinefrinin norepinefrine karşı önerilmesi için kanıtı yetersiz bulmuştur**; bu nedenle tek bir evrensel septik şok katekolaminini zorunlu olarak sunmayın. Kesin yerel konsantrasyonlar ve mL/h bilerek pediatrik infüzyon/formüler modülüne bırakılmıştır, çünkü ondalık/konsantrasyon hataları yüksek risklidir."
+    },
+    {
+     "source": "4c99aa2e",
+     "text": "**Hemorajik şok:** kanamayı kontrol edin, yerel masif kanama protokolünü aktive edin, kristaloidleri en aza indirin (**max 20 mL/kg**) ve kan ürünlerini/tam kanı mevcut olur olmaz verin. Masif kanamadan şüphelenildiğinde yalnızca kristaloide dayalı bir strateji kullanmayın."
+    },
+    {
+     "source": "92bda0fa",
+     "text": "Refrakter şok, konjenital kalp hastalığı veya olası ekstrakorporeal destek için erken uzman görüşü alın. Uygun olduğunda nedene özgü modüllere yönlendirin: `pediatric-dehydration-shock`, `anaphylaxis`, `trauma-major-hemorrhage`, `cardiac-tamponade-pericardial-emergency`, `tension-pneumothorax`, `adrenal-crisis` veya sendroma özgü diğer bakım."
+    },
+    {
+     "source": "84aa4d2a",
+     "text": "Doğumda yenidoğan resüsitasyonu bu modülün kapsamı dışında kalır; yenidoğan yaşam desteğini kullanın."
+    },
+    {
+     "source": "e2a8abe5",
+     "text": "**SSC pediatrik 2026 sınırı:** vazoaktiflere 40 mL/kg öncesinde mi sonrasında mı başlanacağını veya 5. persentile karşı 50. persentilde bir OAB hedefini zorunlu kılmak için kanıt yetersizdir. Seçilen ERC zamanlamasını/SKB hedefini SSC'ye atfetmeyin. Yoğun bakım olanağı bulunmayan sistemlerde SSC, hipotansiyonu olmayan sepsiste bolus sıvılara karşı öneride bulunur; hipotansif septik şokta ilk saatte yeniden değerlendirilen 10--20 mL/kg'lık porsiyonlar halinde 40 mL/kg'a kadar önerir. Şok düzelirse veya yüklenme gelişirse bolusları durdurun; bu, tamamlanması zorunlu bir hacim değildir."
+    }
+   ]
+  },
+  "id": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "6c38ebd6",
+     "text": "Cakupan: bayi, anak dan remaja setelah masa transisi neonatus. Gunakan ABCDE pediatrik, berat badan terukur/perkiraan dalam kg, tanda vital sesuai usia, dan dukungan PICU/resusitasi sejak dini. Hipotensi adalah tanda lambat; nilai perfusi menggunakan status mental, kualitas nadi, pengisian kapiler, suhu/warna kulit, produksi urine dan trennya, bukan hanya tekanan darah."
+    },
+    {
+     "source": "cb5021e6",
+     "text": "Klasifikasikan fenotipe: hipovolemik/hemoragik, distributif, kardiogenik, obstruktif atau disosiatif/campuran. Tangani penyebabnya secara paralel; POCUS/ekokardiografi dan laktat dapat memperjelas fenotipe tetapi tidak boleh menunda resusitasi."
+    },
+    {
+     "source": "6ddc6748",
+     "text": "**Bolus cairan (ERC 2025):** pada syok hipovolemik, obstruktif atau distributif, berikan kristaloid isotonik seimbang **10 mL/kg** dan nilai ulang setelah setiap bolus. Jika kristaloid seimbang tidak tersedia, salin 0.9% merupakan alternatif dan dapat lebih dipilih pada KAD atau cedera otak traumatik berat. Nilai ulang adanya ronki, pembesaran tepi hati/peningkatan JVP, perburukan kerja napas atau tanda kelebihan cairan lain setelah setiap bolus."
+    },
+    {
+     "source": "5c1f70f1",
+     "text": "Bolus berulang 10 mL/kg mungkin diperlukan; ERC 2025 mencatat bahwa **40--60 mL/kg pada jam pertama** mungkin dibutuhkan pada syok hipovolemik/distributif, tetapi mulailah dukungan vasoaktif sejak dini dan jangan melanjutkan cairan secara refleks. Pada syok kardiogenik, individualisasikan cairan dan, bila bolus diperlukan, gunakan jumlah yang lebih hati-hati seperti **5 mL/kg** dengan penilaian ulang segera."
+    },
+    {
+     "source": "99a5ea30",
+     "text": "**Waktu vasoaktif (jalur ERC 2025 terpilih):** mulai infus vasoaktif kontinu sejak dini sesuai fenotipe syok, melalui jalur sentral atau perifer khusus bila perlu, dan **tidak lebih lambat dari setelah 3--4 bolus (30--40 mL/kg)**. Titrasi berdasarkan perfusi (nadi, pengisian kapiler, produksi urine, status mental, laktat/ekokardiografi bila tersedia), bukan hanya tekanan darah; targetkan setidaknya tekanan sistolik persentil ke-5 sesuai usia."
+    },
+    {
+     "source": "3a2558a8",
+     "text": "**Posisi agen:** ERC 2025 menggunakan noradrenalin sebagai vasopresor lini pertama, adrenalin sebagai inotrop lini pertama, dan milrinon sebagai inodilator lini pertama sesuai fenotipe syok. **Khusus untuk syok septik pediatrik, SSC 2026 menemukan bukti yang tidak memadai untuk merekomendasikan epinefrin dibandingkan norepinefrin sebagai agen lini pertama yang lebih dipilih**; oleh karena itu jangan menyajikan satu katekolamin syok septik universal sebagai wajib. Konsentrasi lokal yang tepat dan mL/h sengaja dialihkan ke modul infus/formularium pediatrik karena kesalahan desimal/konsentrasi berisiko tinggi."
+    },
+    {
+     "source": "4c99aa2e",
+     "text": "**Syok hemoragik:** kendalikan perdarahan, aktifkan protokol perdarahan masif lokal, minimalkan kristaloid (**maks 20 mL/kg**) dan berikan produk darah/darah utuh segera setelah tersedia. Jangan gunakan strategi hanya kristaloid bila dicurigai perdarahan masif."
+    },
+    {
+     "source": "92bda0fa",
+     "text": "Cari saran ahli sejak dini untuk syok refrakter, penyakit jantung bawaan atau kemungkinan dukungan ekstrakorporeal. Arahkan ke modul spesifik penyebab sesuai kebutuhan: `pediatric-dehydration-shock`, `anaphylaxis`, `trauma-major-hemorrhage`, `cardiac-tamponade-pericardial-emergency`, `tension-pneumothorax`, `adrenal-crisis`, atau perawatan spesifik sindrom lainnya."
+    },
+    {
+     "source": "84aa4d2a",
+     "text": "Resusitasi bayi baru lahir saat kelahiran tetap berada di luar modul ini; gunakan bantuan hidup neonatus."
+    },
+    {
+     "source": "e2a8abe5",
+     "text": "**Batas SSC pediatrik 2026:** bukti tidak memadai untuk mewajibkan memulai vasoaktif sebelum versus sesudah 40 mL/kg, atau target MAP pada persentil ke-5 versus ke-50. Jangan mengatribusikan waktu/target TDS ERC yang dipilih kepada SSC. Pada sistem tanpa ketersediaan perawatan intensif, SSC merekomendasikan untuk tidak memberikan bolus cairan pada sepsis tanpa hipotensi; pada syok septik dengan hipotensi, SSC menyarankan hingga 40 mL/kg dalam alikuot 10--20 mL/kg yang dinilai ulang pada jam pertama. Hentikan bolus jika syok teratasi atau timbul kelebihan cairan; ini bukan volume wajib yang harus diselesaikan."
+    }
+   ]
+  },
+  "ja": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "6c38ebd6",
+     "text": "対象：新生児移行期を過ぎた乳児、小児および思春期の患者。小児 ABCDE、実測または推定体重（kg）、年齢別バイタルサインを用い、早期に PICU/蘇生支援を求める。低血圧は晩期徴候である。血圧のみでなく、意識状態、脈の性状、毛細血管再充満、皮膚温/皮膚色、尿量およびその推移で灌流を評価する。"
+    },
+    {
+     "source": "cb5021e6",
+     "text": "表現型を分類する：循環血液量減少性/出血性、血液分布異常性、心原性、閉塞性、または解離性/混合性。原因の治療を並行して行う。POCUS/心エコーおよび乳酸値は表現型の精緻化に役立つことがあるが、蘇生を遅らせてはならない。"
+    },
+    {
+     "source": "6ddc6748",
+     "text": "**輸液ボーラス（ERC 2025）：**循環血液量減少性、閉塞性または血液分布異常性ショックでは、バランス型等張晶質液 **10 mL/kg** を投与し、各ボーラス後に再評価する。バランス型晶質液が利用できない場合は 0.9% 生理食塩液が代替となり、DKA または重症外傷性脳損傷では優先されることがある。各ボーラス後に、断続性ラ音、肝縁/JVP の上昇、呼吸仕事量の悪化、またはその他の過負荷の徴候を再評価する。"
+    },
+    {
+     "source": "5c1f70f1",
+     "text": "10 mL/kg のボーラスを繰り返す必要がある場合がある。ERC 2025 は循環血液量減少性/血液分布異常性ショックで**最初の一時間に 40--60 mL/kg** が必要となりうるとしているが、血管作動薬による支持を早期に開始し、反射的に輸液を継続してはならない。心原性ショックでは輸液を個別化し、ボーラスが必要な場合は **5 mL/kg** などより慎重な量を用い、直ちに再評価する。"
+    },
+    {
+     "source": "99a5ea30",
+     "text": "**血管作動薬の開始時期（選択した ERC 2025 経路）：**ショックの表現型に応じて、必要に応じ専用の中心静脈または末梢ラインから、持続血管作動薬投与を早期に開始し、**遅くとも 3--4 回のボーラス（30--40 mL/kg）後までに**開始する。血圧のみでなく灌流（脈拍、再充満、尿量、意識状態、可能であれば乳酸/心エコー）を指標に調節する。少なくとも年齢別の 5 パーセンタイル収縮期血圧を目標とする。"
+    },
+    {
+     "source": "3a2558a8",
+     "text": "**薬剤の位置づけ：**ERC 2025 はショックの表現型に応じて、ノルアドレナリンを第一選択の昇圧薬、アドレナリンを第一選択の強心薬、ミルリノンを第一選択の強心性血管拡張薬としている。**小児敗血症性ショックに限っては、SSC 2026 はエピネフリンとノルエピネフリンのいずれを第一選択薬として推奨するにも十分なエビデンスがないとした**。したがって、敗血症性ショックに対して単一の普遍的なカテコラミンを必須として提示してはならない。小数点/濃度の誤りは高リスクであるため、施設ごとの正確な濃度および mL/h は意図的に小児持続投与/処方集モジュールに委ねている。"
+    },
+    {
+     "source": "4c99aa2e",
+     "text": "**出血性ショック：**出血をコントロールし、施設の大量出血プロトコルを起動し、晶質液を最小限にとどめ（**最大 20 mL/kg**）、血液製剤/全血を入手可能になり次第投与する。大量出血が疑われる場合は、晶質液のみの戦略を用いてはならない。"
+    },
+    {
+     "source": "92bda0fa",
+     "text": "難治性ショック、先天性心疾患、または体外循環補助の可能性がある場合は、早期に専門家の助言を求める。必要に応じて原因別モジュールへ進む：`pediatric-dehydration-shock`、`anaphylaxis`、`trauma-major-hemorrhage`、`cardiac-tamponade-pericardial-emergency`、`tension-pneumothorax`、`adrenal-crisis`、またはその他の症候群別診療。"
+    },
+    {
+     "source": "84aa4d2a",
+     "text": "出生時の新生児蘇生は本モジュールの対象外である。新生児蘇生法を用いる。"
+    },
+    {
+     "source": "e2a8abe5",
+     "text": "**SSC 小児 2026 の範囲：**血管作動薬の開始を 40 mL/kg の前とするか後とするか、また MAP 目標を 5 パーセンタイルとするか 50 パーセンタイルとするかを義務づけるにはエビデンスが不十分である。選択した ERC の開始時期/SBP 目標を SSC に帰属させてはならない。集中治療が利用できない体制では、SSC は低血圧を伴わない敗血症でのボーラス輸液を行わないよう推奨している。低血圧を伴う敗血症性ショックでは、最初の一時間に、再評価しながら 10--20 mL/kg ずつ分割して最大 40 mL/kg までを提案している。ショックが改善するか過負荷が生じた場合はボーラスを中止する。これは完了すべき必須量ではない。"
+    }
+   ]
+  },
+  "ko": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "6c38ebd6",
+     "text": "적용 범위: 신생아 전환기 이후의 영아, 소아 및 청소년. 소아 ABCDE, 측정 또는 추정 체중(kg), 연령별 활력징후를 사용하고 조기에 PICU/소생술 지원을 요청한다. 저혈압은 늦게 나타나는 징후이므로 혈압만이 아니라 의식 상태, 맥박의 질, 모세혈관 재충전, 피부 온도/색, 소변량 및 그 추세로 관류를 평가한다."
+    },
+    {
+     "source": "cb5021e6",
+     "text": "표현형을 분류한다: 저혈량성/출혈성, 분포성, 심장성, 폐쇄성 또는 해리성/혼합형. 원인 치료를 병행한다. POCUS/심초음파와 젖산은 표현형을 구체화할 수 있으나 소생술을 지연시켜서는 안 된다."
+    },
+    {
+     "source": "6ddc6748",
+     "text": "**수액 볼루스(ERC 2025):** 저혈량성, 폐쇄성 또는 분포성 쇼크에서는 균형 등장성 정질액 **10 mL/kg**을 투여하고 매 볼루스 후 재평가한다. 균형 정질액을 사용할 수 없으면 0.9% 생리식염수가 대안이며, DKA 또는 중증 외상성 뇌손상에서는 이를 선호할 수 있다. 매 볼루스 후 수포음, 간 경계/JVP 상승, 호흡일 악화 또는 기타 과부하 징후를 재평가한다."
+    },
+    {
+     "source": "5c1f70f1",
+     "text": "10 mL/kg 볼루스의 반복이 필요할 수 있다. ERC 2025는 저혈량성/분포성 쇼크에서 **첫 한 시간에 40--60 mL/kg**이 필요할 수 있다고 언급하지만, 혈관작용제 지원을 조기에 시작하고 수액을 반사적으로 계속 투여하지 않는다. 심장성 쇼크에서는 수액을 개별화하고, 볼루스가 필요할 때는 **5 mL/kg**와 같이 더 신중한 양을 사용하며 즉시 재평가한다."
+    },
+    {
+     "source": "99a5ea30",
+     "text": "**혈관작용제 시작 시점(선택된 ERC 2025 경로):** 쇼크 표현형에 따라 지속 혈관작용제 주입을 조기에 시작하고, 필요한 경우 전용 중심 또는 말초 정맥로를 통해 투여하며, **볼루스 3--4회(30--40 mL/kg) 이후보다 늦어서는 안 된다**. 혈압만이 아니라 관류(맥박, 재충전, 소변량, 의식 상태, 가능한 경우 젖산/심초음파)에 맞추어 적정한다. 최소한 연령별 5th 백분위수 수축기압을 목표로 한다."
+    },
+    {
+     "source": "3a2558a8",
+     "text": "**약제 위치:** ERC 2025는 쇼크 표현형에 따라 노르아드레날린을 일차 혈관수축제로, 아드레날린을 일차 강심제로, 밀리논을 일차 강심혈관확장제로 사용한다. **특히 소아 패혈성 쇼크에 대해 SSC 2026은 에피네프린과 노르에피네프린 중 어느 것을 선호되는 일차 약제로 권고할 근거가 불충분하다고 판단했다**. 따라서 하나의 보편적인 패혈성 쇼크 카테콜아민을 필수로 제시하지 않는다. 정확한 현지 농도와 mL/h는 소수점/농도 오류의 위험이 높으므로 의도적으로 소아 주입/처방집 모듈에 위임한다."
+    },
+    {
+     "source": "4c99aa2e",
+     "text": "**출혈성 쇼크:** 출혈을 조절하고, 현지 대량출혈 프로토콜을 활성화하며, 정질액을 최소화하고(**최대 20 mL/kg**) 가능한 한 빨리 혈액제제/전혈을 투여한다. 대량출혈이 의심될 때는 정질액만 사용하는 전략을 사용하지 않는다."
+    },
+    {
+     "source": "92bda0fa",
+     "text": "불응성 쇼크, 선천성 심장질환 또는 체외순환 지원 가능성이 있는 경우 조기에 전문가 자문을 구한다. 적절히 원인별 모듈로 연결한다: `pediatric-dehydration-shock`, `anaphylaxis`, `trauma-major-hemorrhage`, `cardiac-tamponade-pericardial-emergency`, `tension-pneumothorax`, `adrenal-crisis` 또는 기타 증후군별 진료."
+    },
+    {
+     "source": "84aa4d2a",
+     "text": "출생 시 신생아 소생술은 이 모듈의 범위에 포함되지 않는다. 신생아 소생술 지침을 사용한다."
+    },
+    {
+     "source": "e2a8abe5",
+     "text": "**SSC 소아 2026의 경계:** 40 mL/kg 이전 대비 이후에 혈관작용제를 시작하도록 하거나, MAP 목표를 5th 대비 50th 백분위수로 하도록 의무화할 근거는 불충분하다. 선택된 ERC의 시작 시점/SBP 목표를 SSC의 것으로 귀속시키지 않는다. 집중치료를 이용할 수 없는 체계에서 SSC는 저혈압이 없는 패혈증에서 볼루스 수액을 권고하지 않는다. 저혈압성 패혈성 쇼크에서는 첫 한 시간 동안 재평가하면서 10--20 mL/kg 분할량으로 최대 40 mL/kg까지를 제안한다. 쇼크가 해소되거나 과부하가 발생하면 볼루스를 중단한다. 이것은 반드시 채워야 하는 용량이 아니다."
+    }
+   ]
+  },
+  "hi": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "6c38ebd6",
+     "text": "दायरा: नवजात संक्रमण-काल के बाद के शिशु, बच्चे और किशोर। बाल चिकित्सा ABCDE, kg में मापा/अनुमानित वजन, आयु-विशिष्ट महत्वपूर्ण संकेतों और प्रारंभिक PICU/पुनर्जीवन सहायता का उपयोग करें। हाइपोटेंशन एक देर से प्रकट होने वाला संकेत है; परफ्यूज़न का आकलन मानसिक स्थिति, नाड़ी की गुणवत्ता, कैपिलरी रिफिल, त्वचा के तापमान/रंग, मूत्र उत्पादन और रुझान से करें, केवल BP से नहीं।"
+    },
+    {
+     "source": "cb5021e6",
+     "text": "फ़िनोटाइप का वर्गीकरण करें: हाइपोवोलेमिक/रक्तस्रावी, डिस्ट्रिब्यूटिव, कार्डियोजेनिक, ऑब्सट्रक्टिव या डिसोसिएटिव/मिश्रित। कारण का उपचार समानांतर रूप से करें; POCUS/इकोकार्डियोग्राफी और लैक्टेट फ़िनोटाइप को परिष्कृत कर सकते हैं, लेकिन इनसे पुनर्जीवन में देरी नहीं होनी चाहिए।"
+    },
+    {
+     "source": "6ddc6748",
+     "text": "**फ्लूइड बोलस (ERC 2025):** हाइपोवोलेमिक, ऑब्सट्रक्टिव या डिस्ट्रिब्यूटिव शॉक में संतुलित आइसोटोनिक क्रिस्टलॉइड **10 mL/kg** दें और प्रत्येक बोलस के बाद पुनर्मूल्यांकन करें। यदि संतुलित क्रिस्टलॉइड उपलब्ध नहीं है, तो 0.9% सलाइन एक विकल्प है और DKA या गंभीर अभिघातजन्य मस्तिष्क चोट में इसे प्राथमिकता दी जा सकती है। प्रत्येक बोलस के बाद क्रैकल्स, बढ़ते लिवर किनारे/JVP, सांस लेने के बढ़ते प्रयास या अन्य ओवरलोड के लिए पुनर्मूल्यांकन करें।"
+    },
+    {
+     "source": "5c1f70f1",
+     "text": "बार-बार 10 mL/kg बोलस की आवश्यकता हो सकती है; ERC 2025 के अनुसार हाइपोवोलेमिक/डिस्ट्रिब्यूटिव शॉक में **पहले घंटे में 40--60 mL/kg** की आवश्यकता हो सकती है, लेकिन वैसोएक्टिव सहायता जल्दी शुरू करें और यंत्रवत् फ्लूइड जारी न रखें। कार्डियोजेनिक शॉक में फ्लूइड को व्यक्तिगत बनाएं और जब बोलस आवश्यक हो, तो तत्काल पुनर्मूल्यांकन के साथ अधिक सावधान मात्रा जैसे **5 mL/kg** का उपयोग करें।"
+    },
+    {
+     "source": "99a5ea30",
+     "text": "**वैसोएक्टिव का समय (चयनित ERC 2025 मार्ग):** शॉक फ़िनोटाइप के अनुसार निरंतर वैसोएक्टिव इन्फ्यूज़न जल्दी शुरू करें, आवश्यक होने पर समर्पित सेंट्रल या पेरिफेरल लाइन से, और **3--4 बोलस (30--40 mL/kg) के बाद से अधिक देर नहीं**। परफ्यूज़न (नाड़ी, रिफिल, मूत्र उत्पादन, मानसिक स्थिति, उपलब्ध होने पर लैक्टेट/इको) के अनुसार टाइट्रेट करें, केवल BP के अनुसार नहीं; कम से कम आयु-विशिष्ट 5वें सेंटाइल के सिस्टोलिक दबाव का लक्ष्य रखें।"
+    },
+    {
+     "source": "3a2558a8",
+     "text": "**एजेंट की स्थिति:** ERC 2025 शॉक फ़िनोटाइप के अनुसार नॉरएड्रेनालाईन को प्रथम-पंक्ति वैसोप्रेसर, एड्रेनालाईन को प्रथम-पंक्ति इनोट्रोप और मिलरिनोन को प्रथम-पंक्ति इनोडाइलेटर के रूप में उपयोग करता है। **विशेष रूप से बाल चिकित्सा सेप्टिक शॉक के लिए, SSC 2026 को पसंदीदा प्रथम-पंक्ति एजेंट के रूप में एपिनेफ्रीन बनाम नॉरएपिनेफ्रीन की सिफ़ारिश करने के लिए अपर्याप्त प्रमाण मिले**; इसलिए किसी एक सार्वभौमिक सेप्टिक-शॉक कैटेकोलामाइन को अनिवार्य के रूप में प्रस्तुत न करें। सटीक स्थानीय सांद्रता और mL/h को जानबूझकर बाल चिकित्सा इन्फ्यूज़न/फ़ॉर्मूलरी मॉड्यूल पर छोड़ा गया है, क्योंकि दशमलव/सांद्रता की त्रुटियाँ उच्च-जोखिम वाली होती हैं।"
+    },
+    {
+     "source": "4c99aa2e",
+     "text": "**रक्तस्रावी शॉक:** रक्तस्राव नियंत्रित करें, स्थानीय मेजर-हेमरेज प्रोटोकॉल सक्रिय करें, क्रिस्टलॉइड को न्यूनतम रखें (**अधिकतम 20 mL/kg**) और उपलब्ध होते ही रक्त उत्पाद/संपूर्ण रक्त दें। जब मेजर हेमरेज का संदेह हो तो केवल-क्रिस्टलॉइड रणनीति का उपयोग न करें।"
+    },
+    {
+     "source": "92bda0fa",
+     "text": "रिफ्रैक्टरी शॉक, जन्मजात हृदय रोग या संभावित एक्स्ट्राकॉर्पोरियल सहायता के लिए जल्दी विशेषज्ञ सलाह लें। उपयुक्तता के अनुसार कारण-विशिष्ट मॉड्यूल पर भेजें: `pediatric-dehydration-shock`, `anaphylaxis`, `trauma-major-hemorrhage`, `cardiac-tamponade-pericardial-emergency`, `tension-pneumothorax`, `adrenal-crisis`, या अन्य सिंड्रोम-विशिष्ट देखभाल।"
+    },
+    {
+     "source": "84aa4d2a",
+     "text": "जन्म के समय नवजात पुनर्जीवन इस मॉड्यूल के दायरे से बाहर रहता है; नवजात जीवन सहायता का उपयोग करें।"
+    },
+    {
+     "source": "e2a8abe5",
+     "text": "**SSC बाल चिकित्सा 2026 सीमा:** 40 mL/kg से पहले बनाम बाद में वैसोएक्टिव शुरू करने को, या 5वें बनाम 50वें पर्सेंटाइल पर MAP लक्ष्य को अनिवार्य करने के लिए प्रमाण अपर्याप्त हैं। चयनित ERC समय/SBP लक्ष्य का श्रेय SSC को न दें। जिन प्रणालियों में गहन देखभाल उपलब्ध नहीं है, वहाँ SSC हाइपोटेंशन रहित सेप्सिस में बोलस फ्लूइड के विरुद्ध सिफ़ारिश करता है; हाइपोटेंसिव सेप्टिक शॉक में यह पहले घंटे में पुनर्मूल्यांकित 10--20 mL/kg की खुराकों में 40 mL/kg तक का सुझाव देता है। यदि शॉक ठीक हो जाए या ओवरलोड विकसित हो तो बोलस रोक दें; यह पूरी करने के लिए कोई अनिवार्य मात्रा नहीं है।"
+    }
+   ]
+  },
+  "ar": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "6c38ebd6",
+     "text": "النطاق: الرضّع والأطفال والمراهقون بعد مرحلة الانتقال الوليدي. استخدم تقييم ABCDE الخاص بالأطفال، والوزن المقيس/المقدَّر بالـ kg، والعلامات الحيوية الخاصة بالعمر، ودعم وحدة العناية المركزة للأطفال (PICU)/الإنعاش المبكر. انخفاض ضغط الدم علامة متأخرة؛ قيّم التروية باستخدام الحالة الذهنية، وجودة النبض، وإعادة امتلاء الشعيرات، وحرارة الجلد/لونه، والنتاج البولي واتجاه التغير، وليس ضغط الدم وحده."
+    },
+    {
+     "source": "cb5021e6",
+     "text": "صنّف النمط الظاهري: نقص حجم الدم/نزفي، أو توزيعي، أو قلبي المنشأ، أو انسدادي، أو تفارقي/مختلط. عالج السبب بالتوازي؛ قد يُحسّن التصوير بالموجات فوق الصوتية في نقطة الرعاية (POCUS)/تخطيط صدى القلب واللاكتات تحديد النمط الظاهري، لكن يجب ألا يؤخرا الإنعاش."
+    },
+    {
+     "source": "6ddc6748",
+     "text": "**جرعة السوائل السريعة (ERC 2025):** في صدمة نقص حجم الدم أو الصدمة الانسدادية أو التوزيعية، أعطِ محلولًا بلوريًا متساوي التوتر متوازنًا **10 mL/kg** وأعد التقييم بعد كل جرعة سريعة. إذا لم يتوفر المحلول البلوري المتوازن، فإن المحلول الملحي 0.9% بديل وقد يُفضَّل في الحماض الكيتوني السكري (DKA) أو إصابة الدماغ الرضحية الشديدة. أعد التقييم بحثًا عن الخراخر، أو ازدياد حافة الكبد/ضغط الوريد الوداجي (JVP)، أو تفاقم الجهد التنفسي أو غير ذلك من علامات فرط الحمل بعد كل جرعة سريعة."
+    },
+    {
+     "source": "5c1f70f1",
+     "text": "قد تلزم جرعات سريعة متكررة من 10 mL/kg؛ ويشير ERC 2025 إلى أنه قد يلزم **40--60 mL/kg في الساعة الأولى** في صدمة نقص حجم الدم/الصدمة التوزيعية، لكن ابدأ الدعم بالأدوية الفعالة وعائيًا مبكرًا ولا تواصل إعطاء السوائل بشكل تلقائي. في الصدمة القلبية المنشأ، خصّص السوائل لكل حالة، وعند الحاجة إلى جرعة سريعة استخدم كمية أكثر حذرًا مثل **5 mL/kg** مع إعادة تقييم فورية."
+    },
+    {
+     "source": "99a5ea30",
+     "text": "**توقيت الأدوية الفعالة وعائيًا (مسار ERC 2025 المختار):** ابدأ تسريبًا مستمرًا لدواء فعال وعائيًا مبكرًا وفقًا للنمط الظاهري للصدمة، عبر خط مركزي أو محيطي مخصص عند الضرورة، و **في موعد لا يتجاوز ما بعد 3--4 جرعات سريعة (30--40 mL/kg)**. عايِر وفقًا للتروية (النبض، إعادة الامتلاء، النتاج البولي، الحالة الذهنية، اللاكتات/صدى القلب عند توفرهما)، وليس وفقًا لضغط الدم وحده؛ واستهدف على الأقل الضغط الانقباضي عند المئين الـ 5 الخاص بالعمر."
+    },
+    {
+     "source": "3a2558a8",
+     "text": "**موقع الأدوية:** يستخدم ERC 2025 النورأدرينالين كقابض وعائي من الخط الأول، والأدرينالين كمقوٍّ لعضلة القلب من الخط الأول، والميلرينون كمقوٍّ وموسّع وعائي من الخط الأول وفقًا للنمط الظاهري للصدمة. **أما في الصدمة الإنتانية لدى الأطفال تحديدًا، فقد وجدت SSC 2026 أن الأدلة غير كافية للتوصية بالإبينفرين مقابل النورإبينفرين كدواء مفضل من الخط الأول**؛ لذلك لا تقدّم أي كاتيكولامين واحد للصدمة الإنتانية على أنه إلزامي بشكل عام. تُرجأ التراكيز المحلية الدقيقة ومعدلات mL/h عمدًا إلى وحدة التسريب/دليل الأدوية الخاص بالأطفال لأن أخطاء الفواصل العشرية/التركيز عالية الخطورة."
+    },
+    {
+     "source": "4c99aa2e",
+     "text": "**الصدمة النزفية:** سيطر على النزف، وفعّل البروتوكول المحلي للنزف الكبير، وقلّل المحاليل البلورية إلى أدنى حد (**الحد الأقصى 20 mL/kg**)، وأعطِ مشتقات الدم/الدم الكامل فور توفرها. لا تستخدم استراتيجية تعتمد على المحاليل البلورية وحدها عند الاشتباه في نزف كبير."
+    },
+    {
+     "source": "92bda0fa",
+     "text": "اطلب مشورة الخبراء مبكرًا في الصدمة المعندة، أو أمراض القلب الخلقية، أو عند احتمال الحاجة إلى الدعم خارج الجسم. وجّه الحالة إلى الوحدات الخاصة بالسبب حسب الاقتضاء: `pediatric-dehydration-shock`، `anaphylaxis`، `trauma-major-hemorrhage`، `cardiac-tamponade-pericardial-emergency`، `tension-pneumothorax`، `adrenal-crisis`، أو رعاية أخرى خاصة بالمتلازمة."
+    },
+    {
+     "source": "84aa4d2a",
+     "text": "يبقى إنعاش المولود عند الولادة خارج نطاق هذه الوحدة؛ استخدم دعم الحياة الوليدي."
+    },
+    {
+     "source": "e2a8abe5",
+     "text": "**حدود SSC الخاصة بالأطفال 2026:** الأدلة غير كافية لفرض بدء الأدوية الفعالة وعائيًا قبل 40 mL/kg مقابل بعدها، أو هدف لمتوسط الضغط الشرياني (MAP) عند المئين الـ 5 مقابل المئين الـ 50. لا تنسب توقيت ERC المختار/هدف الضغط الانقباضي (SBP) إلى SSC. في الأنظمة التي لا تتوفر فيها العناية المركزة، توصي SSC بعدم إعطاء جرعات سوائل سريعة في الإنتان دون انخفاض ضغط الدم؛ وفي الصدمة الإنتانية مع انخفاض ضغط الدم تقترح ما يصل إلى 40 mL/kg على دفعات من 10--20 mL/kg مع إعادة التقييم في الساعة الأولى. أوقف الجرعات السريعة إذا زالت الصدمة أو ظهر فرط الحمل؛ فهذا ليس حجمًا إلزاميًا يجب إكماله."
+    }
+   ]
   }
  }
 }

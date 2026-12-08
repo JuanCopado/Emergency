@@ -111,6 +111,366 @@
      "text": "统计所有院前/急诊推注，并在每次推注后复评灌注、呼吸做功、肝大/肺部体征和尿量。无反应或超负荷时须尽早与专家/PICU 讨论；不要等到达到固定的累计液体总量才升级。交接时包括体重、液体种类、总量/速度、丢失量以及实测血钠/血糖；高钠血症和 DKA 的纠正遵循各自的儿科模块。"
     }
    ]
+  },
+  "fr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "cbca969f",
+     "text": "Évaluer l'état de conscience, la fréquence cardiaque, la qualité du pouls, le temps de recoloration capillaire, la température/les extrémités, le travail respiratoire, la pression artérielle (l'hypotension est tardive), les muqueuses/les larmes, la diurèse, les apports/pertes et le poids récent. L'estimation de la déshydratation par la variation de poids est préférée lorsqu'un poids récent fiable est disponible. Identifier le risque lié au sodium/au glucose, l'acidocétose diabétique (ACD), le sepsis, l'hémorragie, une maladie cardiaque/rénale et la malnutrition ; ne pas appliquer à ces syndromes un plan de remplissage de gastro-entérite."
+    },
+    {
+     "source": "aafe3114",
+     "text": "Déshydratation légère/modérée sans choc : la solution de réhydratation orale en petites quantités fréquentes est le traitement de première intention ; réhydratation par sonde nasogastrique (SNG) si la prise orale échoue et en l'absence de contre-indication. Poursuivre l'allaitement maternel/l'alimentation adaptée à l'âge et compenser les pertes en cours. Contrôler la glycémie/les électrolytes en cas de déshydratation sévère, de solutés IV, de jeune nourrisson/pertes importantes, de signes neurologiques ou de comorbidité."
+    },
+    {
+     "source": "433a5293",
+     "text": "Choc/mauvaise perfusion : classer d'abord la cause probable ; un choc cardiogénique suspecté ne relève pas d'un parcours de bolus de remplissage systématique. ABC, monitorage, obtenir un accès IV/IO, glycémie et examens orientés vers la cause, soutien pédiatrique senior. Administrer un cristalloïde isotonique sans glucose 10 mL/kg IV/IO en <10 min, puis réévaluer immédiatement (selon les recommandations NICE sur le sepsis pédiatrique/les solutés IV ; la NG254 plafonne chaque bolus à 250 mL en cas de sepsis suspecté). Ne répéter qu'en cas de choc persistant et en l'absence de surcharge, avec réévaluation après chaque bolus et escalade précoce vers les vasoactifs/l'USIP ; utiliser du sang en cas de choc hémorragique et des fractions plus petites/individualisées en cas de maladie cardiaque/rénale ou de malnutrition. Éviter des bolus importants répétés sans réévaluation."
+    },
+    {
+     "source": "87e9677c",
+     "text": "Si la perfusion se normalise, calculer déficit + entretien + pertes en cours, choisir la voie orale/SNG si possible, et utiliser des solutés IV isotoniques avec glucose/électrolytes guidés par les résultats biologiques mesurés et le protocole local. La déshydratation hypernatrémique nécessite une correction contrôlée et des natrémies répétées ; les parcours de remplissage de l'ACD, des brûlures, du sepsis et du nouveau-né priment sur ce module générique."
+    },
+    {
+     "source": "af824587",
+     "text": "Réévaluer les signes vitaux, la perfusion, l'état neurologique, la diurèse, la glycémie et les électrolytes après l'intervention ; documenter la réponse et le critère d'escalade. Hospitaliser/transférer en cas de choc, de déshydratation sévère/trouble électrolytique, de vomissements persistants, d'échec de la réhydratation entérale, d'âge/comorbidité à haut risque ou de suivi non sécurisé."
+    },
+    {
+     "source": "a7c4273d",
+     "text": "Le bolus septique retenu de **10 mL/kg, maximum 250 mL** s'applique au contexte du sepsis non néonatal chez les moins de 16 ans ; la réanimation néonatale utilise son propre plan spécifique à l'âge. La NICE NG29 conserve **10–20 mL/kg** pour les nouveau-nés à terme ; le bolus générique de l'enfant ne doit donc pas effacer cette distinction. Le plafond de 250 mL est un plafond du parcours sepsis, et non un maximum pour toutes les indications ni une dose systématique d'entretien/de déficit."
+    },
+    {
+     "source": "b8e1b5f7",
+     "text": "Comptabiliser tous les bolus préhospitaliers/aux urgences et réévaluer la perfusion, l'effort respiratoire, l'hépatomégalie/les signes pulmonaires et la diurèse après chacun. Une discussion précoce avec un expert/l'USIP est requise en cas d'absence de réponse ou de surcharge ; ne pas attendre d'atteindre un total cumulé fixe de remplissage avant l'escalade. Inclure dans la transmission le poids, le type de soluté, le total/le débit, les pertes et la natrémie/glycémie mesurées ; la correction de l'hypernatrémie et de l'ACD suit leurs modules pédiatriques spécifiques."
+    }
+   ]
+  },
+  "de": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "cbca969f",
+     "text": "Bewusstseinszustand, Herzfrequenz, Pulsqualität, Rekapillarisierungszeit, Temperatur/Peripherie, Atemarbeit, Blutdruck (Hypotonie ist spät), Schleimhäute/Tränen, Urinausscheidung, Zufuhr/Verluste und aktuelles Gewicht beurteilen. Die Schätzung der Dehydratation anhand der Gewichtsveränderung wird bevorzugt, wenn ein verlässliches aktuelles Gewicht vorliegt. Natrium-/Glukoserisiko, DKA, Sepsis, Blutung, Herz-/Nierenerkrankung und Mangelernährung erkennen; keinen Gastroenteritis-Flüssigkeitsplan auf diese Syndrome anwenden."
+    },
+    {
+     "source": "aafe3114",
+     "text": "Leichte/mittelschwere Dehydratation ohne Schock: orale Rehydratationslösung in kleinen, häufigen Mengen ist Mittel der ersten Wahl; NG-Rehydratation, wenn die orale Aufnahme scheitert und keine Kontraindikation besteht. Stillen/altersgerechte Ernährung fortsetzen und laufende Verluste ersetzen. Glukose/Elektrolyte kontrollieren bei schwerer Dehydratation, IV-Flüssigkeit, jungem Säugling/großen Verlusten, neurologischen Zeichen oder Komorbidität."
+    },
+    {
+     "source": "433a5293",
+     "text": "Schock/schlechte Perfusion: zuerst die wahrscheinliche Ursache klassifizieren; ein vermuteter kardiogener Schock ist kein routinemäßiger Flüssigkeitsbolus-Pfad. ABC, Monitoring, IV/IO-Zugang anlegen, Glukose und ursachengerichtete Tests, Unterstützung durch erfahrene Pädiater. Glukosefreie isotone Kristalloidlösung 10 mL/kg IV/IO über <10 min geben, dann sofort neu beurteilen (gemäß NICE-Leitlinie zu pädiatrischer Sepsis/IV-Flüssigkeit; NG254 begrenzt jeden Bolus bei Verdacht auf Sepsis auf 250 mL). Nur bei persistierendem Schock und fehlender Überladung wiederholen, mit Neubeurteilung nach jedem Bolus und früher Eskalation zu vasoaktiver Therapie/PICU; bei hämorrhagischem Schock Blut verwenden und bei Herz-/Nierenerkrankung oder Mangelernährung kleinere/individualisierte Portionen. Ungeprüfte wiederholte große Boli vermeiden."
+    },
+    {
+     "source": "87e9677c",
+     "text": "Normalisiert sich die Perfusion, Defizit + Erhaltungsbedarf + laufende Verluste berechnen, wenn möglich oral/NG wählen und isotone IV-Flüssigkeiten mit Glukose/Elektrolyten verwenden, gesteuert durch gemessene Laborwerte und das lokale Protokoll. Hypernatriämische Dehydratation erfordert eine kontrollierte Korrektur und serielle Natriumbestimmungen; DKA-, Verbrennungs-, Sepsis- und neonatale Flüssigkeitspfade haben Vorrang vor diesem allgemeinen Modul."
+    },
+    {
+     "source": "af824587",
+     "text": "Nach der Intervention Vitalparameter, Perfusion, Bewusstseinszustand, Urinausscheidung, Glukose und Elektrolyte neu beurteilen; Ansprechen und Eskalationskriterium dokumentieren. Aufnahme/Verlegung bei Schock, schwerer Dehydratation/Elektrolytstörung, anhaltendem Erbrechen, gescheiterter enteraler Rehydratation, Hochrisikoalter/Komorbidität oder nicht gesicherter Nachsorge."
+    },
+    {
+     "source": "a7c4273d",
+     "text": "Der gewählte septische Bolus von **10 mL/kg, maximal 250 mL** gilt für den Kontext der nicht-neonatalen Sepsis unter 16; die Neugeborenenreanimation verwendet einen eigenen altersspezifischen Plan. NICE NG29 behält **10–20 mL/kg** für reife Neugeborene bei, daher darf der allgemeine Bolus für Kinder diese Unterscheidung nicht aufheben. Die Obergrenze von 250 mL ist eine Obergrenze des Sepsispfades, kein Maximum für jede Indikation und keine routinemäßige Erhaltungs-/Defizitdosis."
+    },
+    {
+     "source": "b8e1b5f7",
+     "text": "Alle präklinischen/in der Notaufnahme gegebenen Boli zählen und nach jedem Perfusion, Atemanstrengung, Hepatomegalie/Lungenbefund und Urinausscheidung neu beurteilen. Bei fehlendem Ansprechen oder Überladung ist eine frühe Rücksprache mit Experten/PICU erforderlich; vor der Eskalation nicht abwarten, bis eine feste kumulative Gesamtflüssigkeitsmenge erreicht ist. Gewicht, Flüssigkeitsart, Gesamtmenge/Rate, Verluste und gemessenes Natrium/Glukose in die Übergabe aufnehmen; die Korrektur von Hypernatriämie und DKA folgt den jeweiligen pädiatrischen Modulen."
+    }
+   ]
+  },
+  "it": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "cbca969f",
+     "text": "Valutare stato mentale, frequenza cardiaca, qualità del polso, refill capillare, temperatura/estremità, lavoro respiratorio, pressione arteriosa (l'ipotensione è tardiva), mucose/lacrime, diuresi, apporti/perdite e peso recente. La stima della disidratazione in base alla variazione di peso è preferibile quando esiste un peso recente affidabile. Identificare rischio di alterazioni di sodio/glucosio, DKA, sepsi, emorragia, malattia cardiaca/renale e malnutrizione; non applicare a queste sindromi un piano di fluidi per gastroenterite."
+    },
+    {
+     "source": "aafe3114",
+     "text": "Disidratazione lieve/moderata senza shock: la soluzione reidratante orale in piccole quantità frequenti è di prima linea; reidratazione tramite SNG se l'assunzione orale fallisce e non vi sono controindicazioni. Proseguire l'allattamento al seno/l'alimentazione adeguata all'età e reintegrare le perdite in corso. Controllare glucosio/elettroliti in caso di disidratazione grave, fluidi IV, lattante piccolo/perdite abbondanti, segni neurologici o comorbilità."
+    },
+    {
+     "source": "433a5293",
+     "text": "Shock/scarsa perfusione: classificare prima la causa probabile; lo shock cardiogeno sospetto non è un percorso di bolo di fluidi di routine. ABC, monitoraggio, ottenere accesso IV/IO, glucosio ed esami orientati alla causa, supporto pediatrico senior. Somministrare cristalloide isotonico senza glucosio 10 mL/kg IV/IO in <10 min, quindi rivalutare immediatamente (secondo le indicazioni NICE su sepsi pediatrica/fluidi IV; NG254 limita ogni bolo a 250 mL nella sepsi sospetta). Ripetere solo in caso di shock persistente e assenza di sovraccarico, con rivalutazione dopo ogni bolo ed escalation precoce a vasoattivi/PICU; utilizzare sangue nello shock emorragico e aliquote più piccole/individualizzate in caso di malattia cardiaca/renale o malnutrizione. Evitare boli abbondanti ripetuti non rivalutati."
+    },
+    {
+     "source": "87e9677c",
+     "text": "Se la perfusione si normalizza, calcolare deficit + mantenimento + perdite in corso, scegliere la via orale/SNG quando possibile e utilizzare fluidi IV isotonici con glucosio/elettroliti guidati dagli esami misurati e dal protocollo locale. La disidratazione ipernatriemica richiede una correzione controllata e sodio seriato; i percorsi per DKA, ustioni, sepsi e fluidi neonatali hanno la precedenza su questo modulo generico."
+    },
+    {
+     "source": "af824587",
+     "text": "Rivalutare parametri vitali, perfusione, stato mentale, diuresi, glucosio ed elettroliti dopo l'intervento; documentare la risposta e il criterio di escalation. Ricoverare/trasferire in caso di shock, disidratazione/alterazione elettrolitica grave, vomito persistente, fallimento della reidratazione enterale, età/comorbilità ad alto rischio o follow-up non sicuro."
+    },
+    {
+     "source": "a7c4273d",
+     "text": "Il bolo settico selezionato di **10 mL/kg, massimo 250 mL** si applica al contesto della sepsi non neonatale under 16; la rianimazione neonatale utilizza un proprio piano specifico per età. NICE NG29 mantiene **10–20 mL/kg** per i neonati a termine, quindi il bolo generico del bambino non deve cancellare tale distinzione. Il limite di 250 mL è un limite del percorso sepsi, non un massimo per ogni indicazione né una dose di routine di mantenimento/deficit."
+    },
+    {
+     "source": "b8e1b5f7",
+     "text": "Contare tutti i boli preospedalieri/in PS e rivalutare perfusione, sforzo respiratorio, epatomegalia/reperti polmonari e diuresi dopo ciascuno. In caso di mancata risposta o sovraccarico è necessaria una discussione precoce con un esperto/PICU; non attendere di raggiungere un totale cumulativo fisso di fluidi prima dell'escalation. Includere nel passaggio di consegne peso, tipo di fluido, totale/velocità, perdite e sodio/glucosio misurati; la correzione di ipernatriemia e DKA segue i rispettivi moduli pediatrici specifici."
+    }
+   ]
+  },
+  "ru": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "cbca969f",
+     "text": "Оцените психический статус, ЧСС, качество пульса, время капиллярного наполнения, температуру/периферию, работу дыхания, артериальное давление (гипотензия — поздний признак), слизистые/слёзы, диурез, поступление/потери жидкости и недавнюю массу тела. При наличии достоверной недавней массы тела предпочтительна оценка дегидратации по изменению массы. Выявите риск нарушений натрия/глюкозы, ДКА, сепсис, кровотечение, заболевания сердца/почек и недостаточность питания; не применяйте план инфузионной терапии при гастроэнтерите к этим синдромам."
+    },
+    {
+     "source": "aafe3114",
+     "text": "Лёгкая/умеренная дегидратация без шока: препарат первой линии — раствор для пероральной регидратации небольшими частыми порциями; назогастральная регидратация, если пероральный приём не удаётся и нет противопоказаний. Продолжайте грудное вскармливание/соответствующее возрасту питание и возмещайте продолжающиеся потери. Контролируйте глюкозу/электролиты при тяжёлой дегидратации, внутривенной инфузионной терапии, у младенцев раннего возраста/при больших потерях, неврологических симптомах или сопутствующих заболеваниях."
+    },
+    {
+     "source": "433a5293",
+     "text": "Шок/нарушение перфузии: сначала определите вероятную причину; при подозрении на кардиогенный шок рутинная тактика болюсного введения жидкости не применяется. ABC, мониторинг, обеспечение в/в или в/к доступа, глюкоза и обследования, направленные на причину, поддержка старшего педиатра. Введите изотонический кристаллоид без глюкозы 10 mL/kg в/в или в/к за <10 min, затем немедленно проведите повторную оценку (согласно рекомендациям NICE по сепсису у детей/инфузионной терапии; NG254 ограничивает каждый болюс 250 mL при подозрении на сепсис). Повторяйте только при сохраняющемся шоке и отсутствии перегрузки, с повторной оценкой после каждого болюса и ранней эскалацией до вазоактивной терапии/ОРИТ; при геморрагическом шоке используйте кровь, а при заболеваниях сердца/почек или недостаточности питания — меньшие/индивидуально подобранные порции. Избегайте непересмотренных повторных больших болюсов."
+    },
+    {
+     "source": "87e9677c",
+     "text": "Если перфузия нормализовалась, рассчитайте дефицит + поддерживающую потребность + продолжающиеся потери, по возможности выбирайте пероральный/назогастральный путь и используйте изотонические внутривенные растворы с глюкозой/электролитами под контролем измеренных лабораторных показателей и в соответствии с местным протоколом. Гипернатриемическая дегидратация требует контролируемой коррекции и серийного определения натрия; протоколы инфузионной терапии при ДКА, ожогах, сепсисе и у новорождённых имеют приоритет над этим общим модулем."
+    },
+    {
+     "source": "af824587",
+     "text": "После вмешательства повторно оцените витальные показатели, перфузию, психический статус, диурез, глюкозу и электролиты; документируйте ответ и критерий эскалации. Госпитализируйте/переводите при шоке, тяжёлой дегидратации/нарушении электролитов, упорной рвоте, неэффективной энтеральной регидратации, возрасте/сопутствующих заболеваниях высокого риска или небезопасном последующем наблюдении."
+    },
+    {
+     "source": "a7c4273d",
+     "text": "Выбранный септический болюс **10 mL/kg, максимум 250 mL** применяется в контексте сепсиса у пациентов младше 16 лет вне неонатального периода; при реанимации новорождённых используется собственный возрастной план. NICE NG29 сохраняет **10–20 mL/kg** для доношенных новорождённых, поэтому общий детский болюс не должен стирать это различие. Ограничение 250 mL относится к протоколу сепсиса и не является максимумом для любого показания или рутинной дозой для поддерживающей терапии/возмещения дефицита."
+    },
+    {
+     "source": "b8e1b5f7",
+     "text": "Учитывайте все болюсы, введённые на догоспитальном этапе и в отделении неотложной помощи, и после каждого повторно оценивайте перфузию, дыхательное усилие, гепатомегалию/данные исследования лёгких и диурез. При отсутствии ответа или перегрузке требуется раннее обсуждение с экспертом/ОРИТ; не ждите достижения фиксированного суммарного объёма жидкости, прежде чем эскалировать. При передаче пациента укажите массу тела, тип жидкости, общий объём/скорость, потери и измеренные натрий/глюкозу; коррекция гипернатриемии и ДКА проводится по соответствующим специализированным педиатрическим модулям."
+    }
+   ]
+  },
+  "tr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "cbca969f",
+     "text": "Mental durumu, kalp hızını, nabız kalitesini, kapiller dolumu, ısı/periferleri, solunum işini, kan basıncını (hipotansiyon geç bulgudur), mukoza/gözyaşlarını, idrar çıkışını, alım/kayıpları ve yakın tarihli ağırlığı değerlendirin. Güvenilir yakın tarihli bir ağırlık mevcut olduğunda dehidratasyonun ağırlık değişimiyle tahmini tercih edilir. Sodyum/glukoz riskini, DKA'yı, sepsisi, kanamayı, kardiyak/renal hastalığı ve malnütrisyonu belirleyin; bu sendromlara gastroenterit sıvı planı uygulamayın."
+    },
+    {
+     "source": "aafe3114",
+     "text": "Şoksuz hafif/orta dehidratasyon: küçük, sık miktarlarda oral rehidratasyon solüsyonu birinci basamaktır; oral alım başarısız olursa ve kontrendikasyon yoksa NG rehidratasyon. Emzirmeye/yaşa uygun beslenmeye devam edin ve süregelen kayıpları yerine koyun. Ağır dehidratasyon, IV sıvılar, küçük bebek/büyük kayıplar, nörolojik bulgular veya komorbidite varsa glukoz/elektrolitleri kontrol edin."
+    },
+    {
+     "source": "433a5293",
+     "text": "Şok/kötü perfüzyon: önce olası nedeni sınıflandırın; şüpheli kardiyojenik şok rutin bir sıvı bolusu yolu değildir. ABC, monitörizasyon, IV/IO erişim sağlayın, glukoz ve nedene yönelik testler, kıdemli pediatri desteği. Glukozsuz izotonik kristaloid 10 mL/kg IV/IO'yu <10 min içinde verin, ardından hemen yeniden değerlendirin (NICE pediatrik sepsis/IV sıvı kılavuzuna göre; NG254 şüpheli sepsiste her bolusu 250 mL ile sınırlar). Yalnızca şok sürüyorsa ve yüklenme yoksa tekrarlayın, her bolustan sonra yeniden değerlendirme ve erken vazoaktif/PICU eskalasyonu ile; hemorajik şokta kan, kardiyak/renal hastalık veya malnütrisyonda daha küçük/bireyselleştirilmiş porsiyonlar kullanın. Gözden geçirilmemiş tekrarlanan büyük boluslardan kaçının."
+    },
+    {
+     "source": "87e9677c",
+     "text": "Perfüzyon normale dönerse açık + idame + süregelen kayıpları hesaplayın, mümkün olduğunda oral/NG yolu seçin ve ölçülen laboratuvar değerleri ile yerel protokole göre glukoz/elektrolit içeren izotonik IV sıvılar kullanın. Hipernatremik dehidratasyon kontrollü düzeltme ve seri sodyum ölçümü gerektirir; DKA, yanık, sepsis ve yenidoğan sıvı yolları bu genel modülden önceliklidir."
+    },
+    {
+     "source": "af824587",
+     "text": "Müdahale sonrası vitalleri, perfüzyonu, mental durumu, idrar çıkışını, glukozu ve elektrolitleri yeniden değerlendirin; yanıtı ve eskalasyon tetikleyicisini kaydedin. Şok, ağır dehidratasyon/elektrolit bozukluğu, süregelen kusma, başarısız enteral rehidratasyon, yüksek riskli yaş/komorbidite veya güvensiz takip durumunda yatırın/sevk edin."
+    },
+    {
+     "source": "a7c4273d",
+     "text": "Seçilen **10 mL/kg, maksimum 250 mL** septik bolus, 16 yaş altı yenidoğan dışı sepsis bağlamı için geçerlidir; yenidoğan resüsitasyonu kendi yaşa özgü planını kullanır. NICE NG29 term yenidoğanlar için **10–20 mL/kg** dozunu korur, bu nedenle genel çocuk bolusu bu ayrımı silmemelidir. 250 mL sınırı bir sepsis yolu sınırıdır; her endikasyon için bir maksimum veya rutin idame/açık dozu değildir."
+    },
+    {
+     "source": "b8e1b5f7",
+     "text": "Tüm hastane öncesi/acil servis boluslarını sayın ve her birinden sonra perfüzyonu, solunum çabasını, hepatomegali/akciğer bulgularını ve idrar çıkışını yeniden değerlendirin. Yanıtsızlık veya yüklenme durumunda erken uzman/PICU görüşmesi gereklidir; eskalasyon için sabit bir kümülatif sıvı toplamına ulaşmayı beklemeyin. Devir tesliminde ağırlığı, sıvı tipini, toplam/hızı, kayıpları ve ölçülen sodyum/glukozu belirtin; hipernatremi ve DKA düzeltmesi kendi özel pediatrik modüllerini izler."
+    }
+   ]
+  },
+  "id": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "cbca969f",
+     "text": "Nilai status mental, denyut jantung, kualitas nadi, pengisian kapiler, suhu/perifer, kerja napas, tekanan darah (hipotensi adalah tanda lambat), mukosa/air mata, produksi urine, asupan/kehilangan dan berat badan terkini. Perkiraan dehidrasi berdasarkan perubahan berat badan lebih dipilih bila tersedia berat badan terkini yang andal. Identifikasi risiko natrium/glukosa, KAD, sepsis, perdarahan, penyakit jantung/ginjal dan malnutrisi; jangan terapkan rencana cairan gastroenteritis pada sindrom-sindrom ini."
+    },
+    {
+     "source": "aafe3114",
+     "text": "Dehidrasi ringan/sedang tanpa syok: oralit dalam jumlah kecil dan sering adalah lini pertama; rehidrasi NG jika asupan oral gagal dan tidak ada kontraindikasi. Lanjutkan ASI/makanan sesuai usia dan ganti kehilangan yang sedang berlangsung. Periksa glukosa/elektrolit bila terdapat dehidrasi berat, cairan IV, bayi muda/kehilangan besar, tanda neurologis atau komorbiditas."
+    },
+    {
+     "source": "433a5293",
+     "text": "Syok/perfusi buruk: pertama klasifikasikan kemungkinan penyebab; dugaan syok kardiogenik bukan jalur bolus cairan rutin. ABC, pemantauan, pasang akses IV/IO, glukosa dan pemeriksaan sesuai penyebab, dukungan pediatrik senior. Berikan kristaloid isotonik bebas glukosa 10 mL/kg IV/IO dalam <10 min, lalu nilai ulang segera (sesuai panduan NICE sepsis pediatrik/cairan IV; NG254 membatasi setiap bolus pada 250 mL pada dugaan sepsis). Ulangi hanya jika syok menetap dan tidak ada kelebihan cairan, dengan penilaian ulang setelah setiap bolus dan eskalasi vasoaktif/PICU sejak dini; gunakan darah untuk syok hemoragik dan alikuot lebih kecil/individual pada penyakit jantung/ginjal atau malnutrisi. Hindari bolus besar berulang tanpa telaah."
+    },
+    {
+     "source": "87e9677c",
+     "text": "Jika perfusi kembali normal, hitung defisit + rumatan + kehilangan yang sedang berlangsung, pilih oral/NG bila memungkinkan, dan gunakan cairan IV isotonik dengan glukosa/elektrolit berdasarkan hasil laboratorium terukur dan protokol lokal. Dehidrasi hipernatremik memerlukan koreksi terkendali dan natrium serial; jalur cairan KAD, luka bakar, sepsis dan neonatus lebih diutamakan daripada modul umum ini."
+    },
+    {
+     "source": "af824587",
+     "text": "Nilai ulang tanda vital, perfusi, status mental, produksi urine, glukosa dan elektrolit setelah intervensi; dokumentasikan respons dan pemicu eskalasi. Rawat inap/rujuk untuk syok, dehidrasi berat/gangguan elektrolit, muntah persisten, kegagalan rehidrasi enteral, usia/komorbiditas risiko tinggi atau tindak lanjut yang tidak aman."
+    },
+    {
+     "source": "a7c4273d",
+     "text": "Bolus septik terpilih **10 mL/kg, maksimum 250 mL** berlaku untuk konteks sepsis non-neonatus usia di bawah 16; resusitasi neonatus menggunakan rencana tersendiri sesuai usia. NICE NG29 tetap menggunakan **10–20 mL/kg** untuk neonatus cukup bulan, sehingga bolus anak umum tidak boleh menghapus perbedaan tersebut. Batas 250 mL adalah batas jalur sepsis, bukan maksimum untuk setiap indikasi atau dosis rumatan/defisit rutin."
+    },
+    {
+     "source": "b8e1b5f7",
+     "text": "Hitung semua bolus prarumah sakit/IGD dan nilai ulang perfusi, upaya napas, hepatomegali/temuan paru dan produksi urine setelah setiap bolus. Diskusi dini dengan ahli/PICU diperlukan bila tidak ada respons atau terjadi kelebihan cairan; jangan menunggu tercapainya total cairan kumulatif tetap sebelum eskalasi. Sertakan berat badan, jenis cairan, total/laju, kehilangan serta natrium/glukosa terukur dalam serah terima; koreksi hipernatremia dan KAD mengikuti modul pediatrik spesifiknya."
+    }
+   ]
+  },
+  "ja": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "cbca969f",
+     "text": "意識状態、心拍数、脈の性状、毛細血管再充満、体温/末梢、呼吸仕事量、血圧（低血圧は晩期所見）、粘膜/涙、尿量、摂取量/喪失量および最近の体重を評価する。信頼できる最近の体重がある場合は、体重変化による脱水の推定が望ましい。ナトリウム/血糖のリスク、DKA、敗血症、出血、心/腎疾患および栄養失調を特定する。これらの症候群に胃腸炎の輸液計画を適用してはならない。"
+    },
+    {
+     "source": "aafe3114",
+     "text": "ショックを伴わない軽度/中等度の脱水：経口補水液を少量頻回で投与するのが第一選択である。経口摂取が不成功で禁忌がない場合は経鼻胃管による補水を行う。母乳/年齢に応じた食事を継続し、進行中の喪失を補充する。重度脱水、静脈輸液、乳児早期/大量喪失、神経学的徴候または併存疾患がある場合は、血糖/電解質を確認する。"
+    },
+    {
+     "source": "433a5293",
+     "text": "ショック/灌流不良：まず可能性の高い原因を分類する。心原性ショックが疑われる場合は、ルーチンの輸液ボーラス経路の対象ではない。ABC、モニタリング、IV/IO アクセスの確保、血糖および原因に応じた検査、上級小児科医の支援を行う。ブドウ糖を含まない等張晶質液 10 mL/kg を IV/IO で <10 min かけて投与し、直ちに再評価する（NICE 小児敗血症/静脈輸液ガイダンスに基づく。NG254 は敗血症疑いでは各ボーラスの上限を 250 mL としている）。ショックが持続し過負荷がない場合にのみ反復し、各ボーラス後に再評価し、早期に血管作動薬/PICU へエスカレーションする。出血性ショックには血液を用い、心/腎疾患または栄養失調ではより少量/個別化した分割量を用いる。レビューされていない大量ボーラスの反復は避ける。"
+    },
+    {
+     "source": "87e9677c",
+     "text": "灌流が正常化した場合は、欠乏量 + 維持量 + 進行中の喪失量を計算し、可能な限り経口/経鼻胃管を選択し、実測の検査値と施設のプロトコルに従ってブドウ糖/電解質を含む等張静脈輸液を用いる。高ナトリウム血症性脱水では、管理された補正と血清ナトリウムの連続測定が必要である。DKA、熱傷、敗血症および新生児の輸液経路は、この汎用モジュールより優先される。"
+    },
+    {
+     "source": "af824587",
+     "text": "介入後にバイタルサイン、灌流、意識状態、尿量、血糖および電解質を再評価し、反応とエスカレーションの基準を記録する。ショック、重度脱水/電解質異常、持続する嘔吐、経腸補水の不成功、高リスクの年齢/併存疾患、または安全なフォローアップが困難な場合は入院/転送とする。"
+    },
+    {
+     "source": "a7c4273d",
+     "text": "選択した **10 mL/kg、最大 250 mL** の敗血症ボーラスは、16 歳未満の新生児以外の敗血症の状況に適用される。新生児蘇生は独自の年齢別計画を用いる。NICE NG29 は正期産新生児に **10–20 mL/kg** を維持しており、汎用の小児ボーラスがこの区別を消してはならない。250 mL の上限は敗血症経路の上限であり、すべての適応に対する最大量でも、ルーチンの維持/欠乏補充量でもない。"
+    },
+    {
+     "source": "b8e1b5f7",
+     "text": "病院前/救急外来でのすべてのボーラスを合計し、各ボーラス後に灌流、呼吸努力、肝腫大/肺所見および尿量を再評価する。反応がない場合や過負荷がある場合は、早期に専門家/PICU と協議する必要がある。エスカレーション前に一定の累積輸液総量に達するのを待ってはならない。申し送りには体重、輸液の種類、総量/速度、喪失量および実測のナトリウム/血糖を含める。高ナトリウム血症および DKA の補正は、それぞれの小児モジュールに従う。"
+    }
+   ]
+  },
+  "ko": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "cbca969f",
+     "text": "의식 상태, 심박수, 맥박의 질, 모세혈관 재충전, 체온/말초, 호흡일, 혈압(저혈압은 늦게 나타남), 점막/눈물, 소변량, 섭취/손실량 및 최근 체중을 평가한다. 신뢰할 수 있는 최근 체중이 있으면 체중 변화에 의한 탈수 추정을 선호한다. 나트륨/포도당 위험, DKA, 패혈증, 출혈, 심장/신장 질환 및 영양실조를 확인한다. 이러한 증후군에는 위장관염 수액 계획을 적용하지 않는다."
+    },
+    {
+     "source": "aafe3114",
+     "text": "쇼크가 없는 경증/중등도 탈수: 소량씩 자주 투여하는 경구 수분보충용액이 일차 치료이다. 경구 섭취에 실패하고 금기가 없으면 NG 수분보충을 시행한다. 모유수유/연령에 맞는 수유를 계속하고 지속적인 손실을 보충한다. 중증 탈수, 정맥 수액, 어린 영아/대량 손실, 신경학적 징후 또는 동반질환이 있으면 포도당/전해질을 확인한다."
+    },
+    {
+     "source": "433a5293",
+     "text": "쇼크/관류 저하: 먼저 가능성 있는 원인을 분류한다. 심장성 쇼크가 의심되면 일상적인 수액 볼루스 경로에 해당하지 않는다. ABC, 모니터링, IV/IO 접근 확보, 포도당 및 원인 지향 검사, 상급 소아과 지원. 포도당이 없는 등장성 정질액 10 mL/kg을 IV/IO로 <10 min에 걸쳐 투여한 후 즉시 재평가한다(NICE 소아 패혈증/정맥 수액 지침에 따름; NG254는 패혈증 의심 시 각 볼루스를 250 mL로 제한한다). 쇼크가 지속되고 과부하가 없을 때에만 반복하며, 매 볼루스 후 재평가하고 조기에 혈관작용제/PICU로 상향한다. 출혈성 쇼크에는 혈액을 사용하고, 심장/신장 질환 또는 영양실조에서는 더 작거나 개별화된 분할량을 사용한다. 검토되지 않은 대용량 볼루스의 반복을 피한다."
+    },
+    {
+     "source": "87e9677c",
+     "text": "관류가 정상화되면 결핍량 + 유지량 + 지속 손실량을 계산하고, 가능하면 경구/NG를 선택하며, 측정된 검사 결과와 현지 프로토콜에 따라 포도당/전해질을 포함한 등장성 정맥 수액을 사용한다. 고나트륨성 탈수는 조절된 교정과 연속적인 나트륨 측정이 필요하다. DKA, 화상, 패혈증 및 신생아 수액 경로가 이 일반 모듈보다 우선한다."
+    },
+    {
+     "source": "af824587",
+     "text": "중재 후 활력징후, 관류, 의식 상태, 소변량, 포도당 및 전해질을 재평가하고, 반응과 상향 기준을 기록한다. 쇼크, 중증 탈수/전해질 이상, 지속적 구토, 장관 수분보충 실패, 고위험 연령/동반질환 또는 안전하지 않은 추적관찰의 경우 입원/전원한다."
+    },
+    {
+     "source": "a7c4273d",
+     "text": "선택된 **10 mL/kg, 최대 250 mL** 패혈증 볼루스는 under 16 비신생아 패혈증 상황에 적용된다. 신생아 소생술은 자체의 연령별 계획을 사용한다. NICE NG29는 만삭 신생아에 대해 **10–20 mL/kg**을 유지하므로, 일반 소아 볼루스가 이 구분을 지워서는 안 된다. 250 mL 상한은 패혈증 경로의 상한이며, 모든 적응증에 대한 최대량이나 일상적인 유지/결핍 용량이 아니다."
+    },
+    {
+     "source": "b8e1b5f7",
+     "text": "모든 병원 전/응급실 볼루스를 합산하고, 매 볼루스 후 관류, 호흡 노력, 간비대/폐 소견 및 소변량을 재평가한다. 무반응 또는 과부하 시 조기에 전문가/PICU와 상의해야 한다. 상향하기 전에 고정된 누적 수액 총량에 도달할 때까지 기다리지 않는다. 인계 시 체중, 수액 종류, 총량/속도, 손실량 및 측정된 나트륨/포도당을 포함한다. 고나트륨혈증과 DKA 교정은 각각의 소아 모듈을 따른다."
+    }
+   ]
+  },
+  "hi": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "cbca969f",
+     "text": "मानसिक स्थिति, हृदय गति, नाड़ी की गुणवत्ता, कैपिलरी रिफिल, तापमान/परिधीय अंग, सांस लेने का प्रयास, रक्तचाप (हाइपोटेंशन देर से होता है), म्यूकोसा/आँसू, मूत्र उत्पादन, सेवन/हानि और हाल के वजन का आकलन करें। जब विश्वसनीय हालिया वजन उपलब्ध हो, तो वजन परिवर्तन द्वारा अनुमानित डिहाइड्रेशन को प्राथमिकता दी जाती है। सोडियम/ग्लूकोज़ जोखिम, DKA, सेप्सिस, रक्तस्राव, हृदय/गुर्दा रोग और कुपोषण की पहचान करें; इन सिंड्रोमों पर गैस्ट्रोएंटेराइटिस फ्लूइड योजना लागू न करें।"
+    },
+    {
+     "source": "aafe3114",
+     "text": "शॉक रहित हल्का/मध्यम डिहाइड्रेशन: थोड़ी-थोड़ी मात्रा में बार-बार ओरल रिहाइड्रेशन सॉल्यूशन प्रथम-पंक्ति है; यदि मुँह से सेवन विफल हो और कोई प्रतिनिषेध न हो तो NG रिहाइड्रेशन। स्तनपान/आयु-उपयुक्त आहार जारी रखें और चल रही हानियों की पूर्ति करें। गंभीर डिहाइड्रेशन, IV फ्लूइड, छोटे शिशु/बड़ी हानियों, तंत्रिका संबंधी संकेतों या सहरुग्णता होने पर ग्लूकोज़/इलेक्ट्रोलाइट्स जाँचें।"
+    },
+    {
+     "source": "433a5293",
+     "text": "शॉक/खराब परफ्यूज़न: पहले संभावित कारण का वर्गीकरण करें; संदिग्ध कार्डियोजेनिक शॉक नियमित फ्लूइड-बोलस मार्ग नहीं है। ABC, मॉनिटर, IV/IO पहुँच प्राप्त करें, ग्लूकोज़ और कारण-निर्देशित जाँचें, वरिष्ठ बाल चिकित्सा सहायता। ग्लूकोज़-रहित आइसोटोनिक क्रिस्टलॉइड 10 mL/kg IV/IO <10 min में दें, फिर तुरंत पुनर्मूल्यांकन करें (NICE बाल चिकित्सा सेप्सिस/IV-फ्लूइड मार्गदर्शन के अनुसार; NG254 संदिग्ध सेप्सिस में प्रत्येक बोलस को 250 mL तक सीमित करता है)। केवल लगातार शॉक और ओवरलोड न होने पर दोहराएँ, प्रत्येक बोलस के बाद पुनर्मूल्यांकन और प्रारंभिक वैसोएक्टिव/PICU एस्केलेशन के साथ; रक्तस्रावी शॉक के लिए रक्त का उपयोग करें और हृदय/गुर्दा रोग या कुपोषण में छोटी/व्यक्तिगत खुराकों का। बिना समीक्षा के बार-बार बड़े बोलस से बचें।"
+    },
+    {
+     "source": "87e9677c",
+     "text": "यदि परफ्यूज़न सामान्य हो जाए, तो कमी + रखरखाव + चल रही हानियों की गणना करें, जहाँ संभव हो मुँह/NG चुनें, और मापे गए लैब परिणामों तथा स्थानीय प्रोटोकॉल द्वारा निर्देशित ग्लूकोज़/इलेक्ट्रोलाइट्स सहित आइसोटोनिक IV फ्लूइड का उपयोग करें। हाइपरनेट्रेमिक डिहाइड्रेशन में नियंत्रित सुधार और क्रमिक सोडियम की आवश्यकता होती है; DKA, जलन, सेप्सिस और नवजात फ्लूइड मार्ग इस सामान्य मॉड्यूल पर वरीयता रखते हैं।"
+    },
+    {
+     "source": "af824587",
+     "text": "हस्तक्षेप के बाद महत्वपूर्ण संकेतों, परफ्यूज़न, मानसिक स्थिति, मूत्र उत्पादन, ग्लूकोज़ और इलेक्ट्रोलाइट्स का पुनर्मूल्यांकन करें; प्रतिक्रिया और एस्केलेशन ट्रिगर दर्ज करें। शॉक, गंभीर डिहाइड्रेशन/इलेक्ट्रोलाइट गड़बड़ी, लगातार उल्टी, विफल एंटरल रिहाइड्रेशन, उच्च-जोखिम आयु/सहरुग्णता या असुरक्षित फ़ॉलो-अप होने पर भर्ती/स्थानांतरण करें।"
+    },
+    {
+     "source": "a7c4273d",
+     "text": "चयनित **10 mL/kg, अधिकतम 250 mL** सेप्टिक बोलस 16 वर्ष से कम आयु के गैर-नवजात सेप्सिस संदर्भ पर लागू होता है; नवजात पुनर्जीवन अपनी आयु-विशिष्ट योजना का उपयोग करता है। NICE NG29 पूर्ण-अवधि नवजातों के लिए **10–20 mL/kg** बनाए रखता है, इसलिए सामान्य बाल बोलस को इस भेद को मिटाना नहीं चाहिए। 250 mL की सीमा सेप्सिस-मार्ग की सीमा है, न कि प्रत्येक संकेत के लिए अधिकतम या नियमित रखरखाव/कमी की खुराक।"
+    },
+    {
+     "source": "b8e1b5f7",
+     "text": "सभी प्रीहॉस्पिटल/ED बोलस गिनें और प्रत्येक के बाद परफ्यूज़न, श्वसन प्रयास, हेपेटोमेगाली/फेफड़ों के निष्कर्षों और मूत्र उत्पादन का पुनर्मूल्यांकन करें। प्रतिक्रिया न होने या ओवरलोड होने पर जल्दी विशेषज्ञ/PICU चर्चा आवश्यक है; एस्केलेट करने से पहले किसी निश्चित संचयी फ्लूइड कुल तक पहुँचने की प्रतीक्षा न करें। हैंडओवर में वजन, फ्लूइड का प्रकार, कुल/दर, हानियाँ और मापा गया सोडियम/ग्लूकोज़ शामिल करें; हाइपरनेट्रेमिया और DKA का सुधार उनके विशिष्ट बाल चिकित्सा मॉड्यूल के अनुसार होता है।"
+    }
+   ]
+  },
+  "ar": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "cbca969f",
+     "text": "قيّم الحالة الذهنية، ومعدل ضربات القلب، وجودة النبض، وإعادة امتلاء الشعيرات، والحرارة/الأطراف، والجهد التنفسي، وضغط الدم (انخفاض الضغط علامة متأخرة)، والأغشية المخاطية/الدموع، والنتاج البولي، والمدخول/الفقد، والوزن الحديث. يُفضَّل تقدير التجفاف بتغير الوزن عند وجود وزن حديث موثوق. حدّد خطر اضطراب الصوديوم/الغلوكوز، والحماض الكيتوني السكري (DKA)، والإنتان، والنزف، وأمراض القلب/الكلى، وسوء التغذية؛ لا تطبّق خطة سوائل التهاب المعدة والأمعاء على هذه المتلازمات."
+    },
+    {
+     "source": "aafe3114",
+     "text": "التجفاف الخفيف/المتوسط دون صدمة: محلول الإماهة الفموي بكميات صغيرة ومتكررة هو الخط الأول؛ والإماهة عبر الأنبوب الأنفي المعدي (NG) إذا فشل المدخول الفموي ولم يوجد مانع. واصل الرضاعة الطبيعية/التغذية المناسبة للعمر وعوّض الفقد المستمر. افحص الغلوكوز/الكهارل عند وجود تجفاف شديد، أو سوائل وريدية، أو رضيع صغير/فقد كبير، أو علامات عصبية، أو مرض مرافق."
+    },
+    {
+     "source": "433a5293",
+     "text": "الصدمة/ضعف التروية: صنّف أولًا السبب المرجح؛ فالصدمة القلبية المنشأ المشتبه بها ليست مسارًا روتينيًا للجرعات السريعة من السوائل. ABC، والمراقبة، والحصول على مدخل وريدي/داخل العظم (IV/IO)، والغلوكوز والفحوص الموجهة حسب السبب، ودعم كبير أطباء الأطفال. أعطِ محلولًا بلوريًا متساوي التوتر خاليًا من الغلوكوز 10 mL/kg وريديًا/داخل العظم خلال <10 min، ثم أعد التقييم فورًا (وفق إرشادات NICE للإنتان/السوائل الوريدية لدى الأطفال؛ يحدد NG254 سقف كل جرعة سريعة عند 250 mL في الإنتان المشتبه به). كرّر فقط عند استمرار الصدمة وعدم وجود فرط حمل، مع إعادة التقييم بعد كل جرعة سريعة والتصعيد المبكر إلى الأدوية الفعالة وعائيًا/وحدة PICU؛ استخدم الدم في الصدمة النزفية ودفعات أصغر/مخصصة لكل حالة في أمراض القلب/الكلى أو سوء التغذية. تجنّب الجرعات السريعة الكبيرة المتكررة دون مراجعة."
+    },
+    {
+     "source": "87e9677c",
+     "text": "إذا عادت التروية إلى طبيعتها، احسب العجز + الصيانة + الفقد المستمر، واختر الطريق الفموي/الأنفي المعدي حيثما أمكن، واستخدم سوائل وريدية متساوية التوتر مع الغلوكوز/الكهارل بتوجيه من الفحوص المخبرية المقيسة والبروتوكول المحلي. يتطلب التجفاف المصحوب بفرط صوديوم الدم تصحيحًا مضبوطًا وقياسًا متسلسلًا للصوديوم؛ وتأخذ مسارات السوائل الخاصة بالحماض الكيتوني السكري والحروق والإنتان والولدان الأولوية على هذه الوحدة العامة."
+    },
+    {
+     "source": "af824587",
+     "text": "أعد تقييم العلامات الحيوية، والتروية، والحالة الذهنية، والنتاج البولي، والغلوكوز والكهارل بعد التدخل؛ ووثّق الاستجابة ومحفّز التصعيد. أدخل المريض المستشفى/انقله في حالات الصدمة، أو التجفاف الشديد/اضطراب الكهارل، أو القيء المستمر، أو فشل الإماهة المعوية، أو العمر/المرض المرافق عالي الخطورة، أو المتابعة غير الآمنة."
+    },
+    {
+     "source": "a7c4273d",
+     "text": "تنطبق الجرعة السريعة المختارة للإنتان **10 mL/kg، بحد أقصى 250 mL** على سياق الإنتان لدى من هم دون 16 من غير الولدان؛ أما إنعاش الولدان فيستخدم خطته الخاصة بالعمر. ويحتفظ NICE NG29 بجرعة **10–20 mL/kg** للولدان مكتملي الحمل، لذا يجب ألا تمحو الجرعة السريعة العامة للأطفال هذا التمييز. سقف 250 mL هو سقف خاص بمسار الإنتان، وليس حدًا أقصى لكل استطباب ولا جرعة روتينية للصيانة/العجز."
+    },
+    {
+     "source": "b8e1b5f7",
+     "text": "احسب جميع الجرعات السريعة قبل المستشفى/في قسم الطوارئ وأعد تقييم التروية، والجهد التنفسي، وتضخم الكبد/موجودات الرئة، والنتاج البولي بعد كل منها. تلزم مناقشة مبكرة مع الخبراء/وحدة PICU عند عدم الاستجابة أو فرط الحمل؛ لا تنتظر بلوغ إجمالي تراكمي ثابت من السوائل قبل التصعيد. ضمّن في التسليم الوزن، ونوع السائل، والإجمالي/المعدل، والفقد، والصوديوم/الغلوكوز المقيسين؛ ويتبع تصحيح فرط صوديوم الدم والحماض الكيتوني السكري وحداتهما الخاصة بالأطفال."
+    }
+   ]
   }
  }
 }
