@@ -157,6 +157,23 @@ class HcExportServerGateTests(unittest.TestCase):
             # «aclaramiento de creatinina» names the clearance, never a creatinine value.
             self.assertTrue(attested(reviewed + '\nCreatinina 28 mg/dL.', reviewed))
 
+    def test_gemini_srv_09_11_only_the_exact_label_of_this_field_and_value_resolves(self):
+        """Gemini retest (08/12) on fae82e32: three ambiguous labels the interface blocks were attested by the server."""
+        reviewed = HISTORY + '\n- ClCr: 28 mL/min (no vigente tras la conciliación del médico; no se usa en cálculos)'
+        for addendum in ('\nClCr vigente: 28 mL/min [dato no vigente: 28 mL/min; peso vigente confirmado: 45 kg].',
+                         '\nClCr vigente: 28 mL/min [dato no vigente: 45 mL/min; valor vigente confirmado: 28 mL/min].',
+                         '\nClCr 28 mL/min (previo desconocido, vigente actual).',
+                         '\nClCr 28 mL/min previo desconocido.', '\nClCr 28 mL/min previo, vigente.',
+                         '\nClCr previo desconocido 28 mL/min.',
+                         '\nPeso 80 kg; ClCr 28 mL/min [peso: dato no vigente 28 kg; valor vigente confirmado: 45 kg].',
+                         '\nClCr 28 mL/min [ClCr: dato no vigente 28 mL/min; valor vigente confirmado: 28 mL/min].'):
+            with self.subTest(addendum=addendum), self.assertRaises(ValueError):
+                attested(reviewed + addendum, reviewed)
+        for addendum in ('\nClCr vigente: 28 mL/min [ClCr: dato no vigente 28 mL/min; valor vigente confirmado: 45 mL/min].',
+                         '\nClCr 28 mL/min (no vigente).', '\nClCr 28 mL/min - no vigente.', '\nClCr anterior: 28 mL/min.'):
+            with self.subTest(addendum=addendum):
+                self.assertTrue(attested(reviewed + addendum, reviewed))
+
     def test_attestation_endpoint(self):
         status, body = dispatch('/api/clinical-note/history-review/attest',
                                 {'reviewed_text': HISTORY, 'version': '3', 'hash': 'h-3', 'report': HISTORY + '\nNota.'})

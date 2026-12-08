@@ -495,20 +495,56 @@ def _hc_stale_values(reviewed_text):
     return stale
 
 
-def _hc_occurrence_labelled(line, keyword_end, start, end):
+def _hc_only_label(text):
+    """Label words and filler only («dato no vigente», «valor anterior»): no number, no other word (onlyLabel, addendumReview.ts)."""
+    return bool(_HC_LABEL.search(text)) and not re.search(r"\d", text) and not re.search(
+        r"[^\W\d_]", _HC_LABEL_FILLER.sub(" ", _HC_LABEL.sub(" ", text)))
+
+
+# Gemini SRV-09..11 (08/12, on fae82e32): only the exact label the interface inserts, for THIS field and THIS stale value,
+# resolves an occurrence; a bracket naming another field, swapped values or «previo desconocido, vigente» resolves nothing.
+_HC_EXACT_LABEL = re.compile(rf"\[\s*([^:\]\[]+?)\s*:\s*(?:dato no vigente|dado nao vigente|not current)\s+({_HC_NUMBER})([^;\]\[]*);"
+                             rf"\s*(?:valor vigente confirmado|confirmed current value)\s*:\s*({_HC_NUMBER})([^;\]\[]*)\]")
+_HC_MARK = "\x00"
+
+
+def _hc_mask_labels(line, stale, labels):
+    """Hides each exact generated label from the scan as \\x00 plus its index in `labels` (its field and stale value)."""
+    def mask(match):
+        fields = {k[2] for k in _hc_keywords(match.group(1))}
+        value, current = _hc_number(match.group(2)), _hc_number(match.group(4))
+        unit, current_unit = match.group(3).strip(), match.group(5).strip()
+        field = next(iter(fields)) if len(fields) == 1 else None
+        if (field is None or value not in stale.get(field, ()) or current in stale.get(field, ()) or unit != current_unit
+                or (unit and not _HC_UNIT.fullmatch(" " + unit))):
+            return match.group()
+        labels.append((field, value))
+        return _HC_MARK + chr(0xE000 + len(labels) - 1)
+    return _HC_EXACT_LABEL.sub(mask, line)
+
+
+def _hc_occurrence_labelled(line, keyword_end, start, end, field, value, labels):
     """A label right after the value (and unit), or between the field word and the value, resolves that occurrence."""
     after = line[end:]
     after = after[_HC_UNIT.match(after).end():] if _HC_UNIT.match(after) else after
-    if re.match(rf"\s*[\-–:(]?\s*{_HC_LABEL_WORD}", after) or re.match(r"\s*[)\]]?\s*\x00", after):
-        return True
-    bracket = re.match(r"\s*[(\[]([^()\[\]\d]*)[)\]]", after)  # «(dato no vigente)»: only label and filler words
-    if bracket and _HC_LABEL.search(bracket.group(1)) and not re.search(
-            r"[^\W\d_]", _HC_LABEL_FILLER.sub(" ", _HC_LABEL.sub(" ", bracket.group(1)))):
-        return True
+    exact = re.match(r"\s*[)\]]?\s*\x00(.)", after)
+    if exact:
+        return labels[ord(exact.group(1)) - 0xE000] == (field, value)
+    bracket = re.match(r"\s*[(\[]([^()\[\]]*)[)\]]", after)  # «(dato no vigente)»: only label and filler words
+    if bracket:
+        if _hc_only_label(bracket.group(1)):
+            return True
+    else:
+        # «28 mL/min no vigente», not «28 mL/min previo desconocido» nor «28 mL/min previo, vigente» (same proposition).
+        clause = re.split(r";|[.!?](?=\s|$)", after, maxsplit=1)[0]
+        phrase = re.split(r"[,;]", clause)[0]
+        if (re.match(rf"\s*[\-–:]?\s*{_HC_LABEL_WORD}", phrase) and _hc_only_label(phrase)
+                and not _HC_CURRENT.search(_HC_LABEL.sub(" ", clause[len(phrase):]))):
+            return True
     between = line[keyword_end:start]
-    if re.search(r"[\d,;()\[\]]", between) or not _HC_LABEL.search(between):
+    if re.search(r"[\d,;()\[\]]", between):
         return False
-    return not _HC_CURRENT.search(_HC_LABEL.sub(" ", between))
+    return _hc_only_label(between)  # «ClCr previo 28», not «ClCr previo desconocido 28» nor «ClCr previo vigente 28»
 
 
 def hc_addendum_conflicts(reviewed_text, addendum):
@@ -522,8 +558,9 @@ def hc_addendum_conflicts(reviewed_text, addendum):
         if not raw.strip():
             continue
         # The exact bracket label the interface inserts ("[ClCr: dato no vigente 28 mL/min; ...]") is hidden from the scan
-        # and marks the occurrence right before it as labelled.
-        line = re.sub(r"\[[^\]]*(?:no vigente|nao vigente|not current)[^\]]*\]", "\x00", raw)
+        # and marks the occurrence of that field and value right before it as labelled.
+        labels = []
+        line = _hc_mask_labels(raw, stale, labels)
         # A field named alone on the previous line gives its context to a bare value on this one.
         context = {k[2] for k in _hc_keywords(previous)} if not re.search(r"\d", previous) else set()
         keywords = _hc_keywords(line)
@@ -533,7 +570,7 @@ def hc_addendum_conflicts(reviewed_text, addendum):
             keyword_end = bound[1] if bound and bound[1] <= match.start() else 0
             for field in sorted({bound[2]} if bound else context):
                 if value in stale.get(field, ()) and not _hc_occurrence_labelled(line, keyword_end, match.start(),
-                                                                                 match.end()):
+                                                                                 match.end(), field, value, labels):
                     conflicts.append({"field": field, "value": value})
         previous = raw
     return conflicts
