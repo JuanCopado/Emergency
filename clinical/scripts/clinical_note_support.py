@@ -480,10 +480,30 @@ def _hc_number(value):
     return "/".join(format(float(part.replace(",", ".")), "g") for part in value.split("/"))
 
 
+# Work 08/12: the app names the field (and the value as written) of each reconciliation mark, one parenthesis per field:
+# «Peso 80 kg. ClCr vigente: 45 mL/min. (peso 80 kg: sustituido por una corrección posterior; ...)» marks the weight 80 only.
+_HC_FIELD_MARK = re.compile(rf"\(\s*([^():;\d]+?)(?:\s+({_HC_NUMBER})[^():;]*)?\s*:\s*(?:sustituido por|substituido por|replaced by)")
+
+
 def _hc_stale_values(reviewed_text):
     """Values the reviewed history labels as reconciled away, per critical field (folded text)."""
     stale = {}
     for line in _hc_text(reviewed_text).split("\n"):
+        named = [m for m in _HC_FIELD_MARK.finditer(line) if len({k[2] for k in _hc_keywords(m.group(1))}) == 1]
+        if named:
+            text = line[:named[0].start()]
+            for m in named:
+                field = _hc_keywords(m.group(1))[0][2]
+                if m.group(2):
+                    stale.setdefault(field, set()).add(_hc_number(m.group(2)))
+                    continue
+                # No single value written (the fragment states several for the field): every value of that field in the fragment.
+                keywords = _hc_keywords(text)
+                for value in re.finditer(_HC_NUMBER, text):
+                    bound = _hc_bound_keyword(text, keywords, value.start(), value.end())
+                    if bound and bound[2] == field:
+                        stale.setdefault(field, set()).add(_hc_number(value.group()))
+            continue
         mark = _HC_STALE_MARK.search(line)
         if not mark:
             continue

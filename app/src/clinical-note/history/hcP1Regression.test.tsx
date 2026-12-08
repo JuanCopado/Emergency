@@ -40,7 +40,7 @@ describe('HC-PLAN-01 · corrected weight 78 -> 80 kg', () => {
     expect(history.vitals.map(item => item.text)).toEqual(['Peso 78 kg.', 'Correção: peso real medido 80 kg (não 78 kg).']);
     expect(history.unclassified).toEqual([]);
     const text = renderHistory(history, { language: 'es' });
-    expect(text).toContain('Peso 78 kg. (sustituido por una corrección posterior; no se usa en cálculos)');
+    expect(text).toContain('Peso 78 kg. (peso 78 kg: sustituido por una corrección posterior; no se usa en cálculos)');
     expect(text).toContain('peso: corrección escrita a 80 kg (sustituye a 78 kg); pendiente de confirmación médica, cálculo dependiente bloqueado');
     expect(text).toContain('¿Confirma la corrección de peso (80 kg)?');
   });
@@ -50,7 +50,8 @@ describe('HC-PLAN-01 · corrected weight 78 -> 80 kg', () => {
     const confirmed = buildClinicalHistory(stateOf(AG_BATCH_1, AG_BATCH_2), [receipt]);
     expect(confirmed.reconciliation.weight).toMatchObject({ status: 'reconciled', value: '80', calcAllowed: true });
     expect(confirmed.conflicts.some(conflict => conflict.code === 'fact_reconciliation')).toBe(false);
-    expect(renderHistory(confirmed, { language: 'es' })).toContain('(valor vigente confirmado por el médico)');
+    // The correction states two weights (80, not 78): the mark names the field, not a single value.
+    expect(renderHistory(confirmed, { language: 'es' })).toContain('(não 78 kg). (peso: valor vigente confirmado por el médico)');
     const changed = buildClinicalHistory(stateOf(AG_BATCH_1, AG_BATCH_2, 'Peso 83 kg.'), [receipt]);
     expect(changed.reconciliation.weight).toMatchObject({ status: 'conflicted', calcAllowed: false, value: null });
   });
@@ -202,5 +203,19 @@ describe('UX-PR220-02/03/06 (Antigravity UX retest 06/12/2026) · reconciliation
     expect(panel.textContent).not.toContain('hasta su confirmación');
     expect(screen.queryByTestId('hc-recon-jump')).toBeNull();
     expect(exam.getByText(/^Correção: peso real/).parentElement?.textContent).toMatch(/valor vigente confirmado por el médico/);
+  });
+});
+
+describe('Work 08/12 · the history panel marks only the reconciled field of a fragment that states two values', () => {
+  it('«Peso 80 kg. ClCr vigente: 45 mL/min.» superseded by a confirmed 82 kg: the mark names the weight 80 kg, never the clearance', () => {
+    render(<ClinicalNoteDraftProvider><Harness /></ClinicalNoteDraftProvider>);
+    addBatch('Varón de 62 años con dolor torácico. Peso 78 kg.');
+    addBatch('Evolución: Peso 80 kg. ClCr vigente: 45 mL/min.');
+    addBatch('Pesaje definitivo en báscula: Peso 82 kg.');
+    fireEvent.click(screen.getAllByTestId('hc-recon-confirm-weight').find(button => button.textContent?.includes('82'))!);
+    const item = screen.getByText('Peso 80 kg. ClCr vigente: 45 mL/min.').parentElement!;
+    const marks = [...item.querySelectorAll('[data-testid="hc-mark"]')].map(mark => mark.textContent);
+    expect(marks).toEqual(['(peso 80 kg: sustituido por una corrección posterior; no se usa en cálculos)']);
+    expect(item.textContent).not.toMatch(/aclaramiento|creatinina/);
   });
 });
