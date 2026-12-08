@@ -19,7 +19,7 @@
 import { ALLERGY_UNKNOWN, LAB_CORRECTION, NOT_EXCLUDED, hashText, integrate, type Flag, type IntegratedNote, type IntegrationState, type Item } from '../integration/engine';
 import { fold } from '../textStructuring';
 import { ANALYTES, type Section } from '../integration/terms';
-import { reconcile, type ReconField, type ReconReceipt, type Reconciliation } from '../factReconciliation';
+import { reconcile, type ReconField, type ReconObservation, type ReconReceipt, type Reconciliation } from '../factReconciliation';
 import { NOT_DONE, studyStatus, type StudyStatus } from './studyStatus';
 const PENDING_STATUSES: ReadonlySet<StudyStatus> = new Set<StudyStatus>(['pending', 'not_performed_pending']);
 
@@ -431,25 +431,32 @@ export function buildClinicalHistory(state: IntegrationState, receipts: ReconRec
   const roles = new Map<string, NonNullable<Entry['reconciliation']>>();
   for (const field of Object.values(reconciliation)) {
     if (field.status === 'absent' || field.status === 'single') continue;
-    const mark = (key: string, role: HcReconRole) => {
+    // Work C7 (PR224 issuecomment-7504964034): a fragment that writes several values of one field («Peso 78 vs 80 kg») gets one mark per
+    // value, each with its written figure, so the confirmed value and the discarded one are both named; the first role of a value is kept.
+    const mark = (observation: ReconObservation, role: HcReconRole, entryRole: HcReconRole = role) => {
+      const key = observation.sourceId;
       const current = roles.get(key);
-      const own = field.observations.filter(observation => observation.sourceId === key);
-      const written = [...new Set(own.map(observation => observation.value))].length === 1 ? own[0]?.written ?? null : null;
-      const marks = current?.marks.some(entry => entry.field === field.field) ? current.marks : [...(current?.marks ?? []), { field: field.field, role, written }];
-      roles.set(key, { role: current?.role ?? role, fields: [...new Set([...(current?.fields ?? []), field.field])], marks });
+      const written = field.observations.find(other => other.sourceId === key && other.value === observation.value)?.written ?? observation.written ?? null;
+      const known = current?.marks ?? [];
+      const marks = known.some(entry => entry.field === field.field && entry.written === written) ? known : [...known, { field: field.field, role, written }];
+      roles.set(key, { role: current?.role ?? entryRole, fields: [...new Set([...(current?.fields ?? []), field.field])], marks });
     };
     // Antigravity UX-02: once the clinician confirms a value, only the fragment that states it is the confirmed one; every other fragment, earlier
     // corrections included, is superseded. «Peso 78 kg» → «Corrección: peso 80 kg» → «Nuevo pesaje: 82 kg» confirmed as 82 never shows 80 as current.
     if (field.status === 'reconciled') {
-      const chosen = new Set(field.observations.filter(observation => observation.value === field.value && observation.role !== 'correction_old').map(observation => observation.sourceId));
-      for (const observation of field.observations) mark(observation.sourceId, chosen.has(observation.sourceId) ? 'correction_confirmed' : 'superseded');
+      const confirms = (observation: ReconObservation) => observation.value === field.value && observation.role !== 'correction_old';
+      const chosen = new Set(field.observations.filter(confirms).map(observation => observation.sourceId));
+      const confirmedValue = (observation: ReconObservation) => field.observations.some(other => other.sourceId === observation.sourceId && other.value === observation.value && confirms(other));
+      for (const observation of field.observations) {
+        mark(observation, confirmedValue(observation) ? 'correction_confirmed' : 'superseded', chosen.has(observation.sourceId) ? 'correction_confirmed' : 'superseded');
+      }
       continue;
     }
     for (const observation of field.observations) {
       const correction =observation.role === 'correction_new' || observation.role === 'correction_mention' || observation.role === 'correction_old';
-      if (correction) mark(observation.sourceId, field.status === 'conflicted' ? 'conflicted' : 'correction_pending');
-      else if (field.superseded.includes(observation)) mark(observation.sourceId, 'superseded');
-      else if (field.status === 'conflicted') mark(observation.sourceId, 'conflicted');
+      if (correction) mark(observation, field.status === 'conflicted' ? 'conflicted' : 'correction_pending');
+      else if (field.superseded.includes(observation)) mark(observation, 'superseded');
+      else if (field.status === 'conflicted') mark(observation, 'conflicted');
     }
   }
   const entries = visible.map(item => ({ ...entryOf(item, state, batches), ...(roles.has(item.key) ? { reconciliation: roles.get(item.key)! } : {}) }));
@@ -474,6 +481,17 @@ export function buildClinicalHistory(state: IntegrationState, receipts: ReconRec
     if (field?.status !== 'reconciled' || !field.value) continue;
     const [number, unit] = field.value.split(' ');
     const matches = (value: LabValue) => toNumber(value.value) === toNumber(number ?? '') && (!unit || fold(value.unit ?? '').replace(/\s/g, '').replace('µ', 'u') === unit);
+    // Work C7: «ClCr 28 vs 45 mL/min» confirmed as 45 reads only 28 as a laboratory value. Every value of the reconciled field written in a
+    // laboratory fragment is shown in its row with its source, so the confirmed one and each discarded one carry their own mark.
+    for (const observation of field.observations) {
+      if (observation.role === 'correction_mention' || row.values.some(value => toNumber(value.value) === toNumber(observation.value))) continue;
+      const item = visible.find(entry => entry.key === observation.sourceId && (entry.section === 'labs' || entry.section === 'blood_gas'));
+      const [provenance] = item ? provenanceOf(item, state, batches) : [];
+      if (!provenance) continue;
+      const number = observation.written.match(/\d+(?:[.,]\d+)?/)?.[0] ?? observation.value;
+      row.values.push({ value: number, unit: observation.written.slice(observation.written.indexOf(number) + number.length).trim() || null, date: null, time: null,
+        relative: null, reference: null, outOfRange: null, sample: null, replaced: false, provenance, position: observation.offset });
+    }
     if (!row.values.some(matches)) continue;
     for (const value of row.values) if (matches(value)) value.confirmed = true; else { value.notCurrent = true; value.replaced = true; }
     row.trend = null; row.unordered = false;
