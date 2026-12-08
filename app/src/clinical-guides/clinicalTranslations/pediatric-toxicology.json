@@ -1,0 +1,104 @@
+{
+ "guideId": "pediatric-toxicology",
+ "sourcePath": "clinical/modules/special-populations.md",
+ "sourceLanguage": "en",
+ "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "d4ad030a",
+     "text": "Alcance: intoxicación accidental o deliberada en niños/adolescentes. Estabilizar ABCDE, comprobar la glucemia a pie de cama, ECG cuando sea posible una ingesta cardiotóxica, identificar sustancia/formulación/dosis máxima posible por kg y hora de la ingesta, y contactar precozmente con un centro de toxicología/toxicólogo clínico en exposiciones significativas o inciertas."
+    },
+    {
+     "source": "04722f9a",
+     "text": "Descontaminación: el carbón activado tiene un **papel muy limitado** en niños. RCH recomienda comentarlo con toxicología y usarlo solo cuando la ingesta es potencialmente grave, el niño se presenta pronto (habitualmente en **1--2 h**) y la vía aérea está intacta o protegida. No usar emesis ni lavado gástrico rutinarios."
+    },
+    {
+     "source": "3fa18cc1",
+     "text": "Paracetamol: la ingesta única de liberación inmediata requiere una concentración en el momento adecuado, habitualmente a las **4 h** de la ingesta de comprimidos. RCH recomienda valorar la ingesta aguda **>200 mg/kg o >10 g, lo que sea menor**. No usar el nomograma en la ingesta supraterapéutica repetida."
+    },
+    {
+     "source": "0050c6f0",
+     "text": "Acetilcisteína cuando esté indicada: pauta IV en dos fases con un total de **300 mg/kg**: **200 mg/kg en 4 h** en un volumen total de cristaloide de **7 mL/kg, máx. 500 mL**, después **100 mg/kg en 16 h** en un volumen total de **14 mL/kg, máx. 1000 mL**. En niños más pequeños reducir el volumen del fluido vehículo manteniendo la dosis completa del antídoto."
+    },
+    {
+     "source": "041d0c3b",
+     "text": "Intoxicación por antidepresivos tricíclicos: obtener ECG seriados. Si el QRS se ensancha o aparece una arritmia ventricular, administrar bicarbonato sódico **2 mmol/kg IV** y repetir según necesidad con un objetivo de alcalinización en torno a pH 7,5 bajo orientación de toxicología/cuidados críticos."
+    },
+    {
+     "source": "d316c400",
+     "text": "Toxicidad por opioides: priorizar la ventilación. Usar las entradas de naloxona pediátrica verificadas con la fuente del registro de bolos pediátricos; titular hasta restablecer una ventilación adecuada y no hasta el despertar completo."
+    },
+    {
+     "source": "fc660822",
+     "text": "Tratar las convulsiones con benzodiacepinas y usar vías de antídoto específicas del agente en lugar de una tabla genérica de antídotos. La irrigación intestinal total, el carbón en dosis múltiples, la emulsión lipídica, la insulina a dosis altas, los fragmentos Fab antidigoxina, el fomepizol y la quelación requieren evidencia específica del agente/apoyo de toxicología."
+    },
+    {
+     "source": "db15f81c",
+     "text": "Toda autointoxicación deliberada en un adolescente requiere valoración psicosocial/de autolesión antes del alta. Ingresar/trasladar si hay alteración del estado mental, depresión respiratoria, convulsiones, alteración del ECG, inestabilidad hemodinámica, trastorno metabólico significativo o posible toxicidad diferida."
+    },
+    {
+     "source": "fa525cf7",
+     "text": "**Excepciones del paracetamol:** no esperar a la concentración si una ingesta potencialmente tóxica no va a valorarse/tratarse en 8 h. Las exposiciones de liberación modificada, escalonadas/de hora desconocida o repetidas necesitan su propia vía de toxicología. Una concentración >2 veces la línea de tratamiento del nomograma requiere comentar la segunda fase intensificada de acetilcisteína de RCH, no aplicar de forma rutinaria la pauta estándar. Incluir el volumen del fármaco en el volumen final de la perfusión; adaptar el fluido vehículo con Farmacia en niños pequeños. Comprobar los criterios bioquímicos de suspensión antes de finalizar el tratamiento."
+    },
+    {
+     "source": "d69db563",
+     "text": "La disponibilidad de antídotos declarada por el propietario no establece la dosis pediátrica, la vía ni la idoneidad para cada tóxico. Consultar el centro de toxicología o el servicio de toxicología clínica de la jurisdicción seleccionada; el CIAV corresponde al perfil de Portugal. No se habilita ninguna dosis no verificada de antídotos poco frecuentes."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "d4ad030a",
+     "text": "Âmbito: intoxicação acidental ou deliberada em crianças/adolescentes. Estabilizar ABCDE, verificar a glicemia capilar, ECG quando for possível uma ingestão cardiotóxica, identificar substância/formulação/dose máxima possível por kg e hora da ingestão, e contactar precocemente um centro de informação antivenenos/toxicologista clínico em exposições significativas ou incertas."
+    },
+    {
+     "source": "04722f9a",
+     "text": "Descontaminação: o carvão ativado tem um **papel muito limitado** em crianças. O RCH recomenda discussão com toxicologia e uso apenas quando a ingestão é potencialmente grave, a criança se apresenta cedo (habitualmente em **1--2 h**) e a via aérea está intacta ou protegida. Não usar emese nem lavagem gástrica de rotina."
+    },
+    {
+     "source": "3fa18cc1",
+     "text": "Paracetamol: a ingestão única de libertação imediata exige uma concentração no momento adequado, tipicamente às **4 h** após a ingestão de comprimidos. O RCH recomenda avaliação na ingestão aguda **>200 mg/kg ou >10 g, o que for menor**. Não usar o nomograma na ingestão supraterapêutica repetida."
+    },
+    {
+     "source": "0050c6f0",
+     "text": "Acetilcisteína quando indicada: regime IV em duas fases com um total de **300 mg/kg**: **200 mg/kg em 4 h** num volume total de cristaloide de **7 mL/kg, máx. 500 mL**, depois **100 mg/kg em 16 h** num volume total de **14 mL/kg, máx. 1000 mL**. Em crianças mais pequenas reduzir o volume do fluido veículo mantendo a dose completa do antídoto."
+    },
+    {
+     "source": "041d0c3b",
+     "text": "Intoxicação por antidepressivos tricíclicos: obter ECG seriados. Se o QRS alargar ou surgir arritmia ventricular, administrar bicarbonato de sódio **2 mmol/kg IV** e repetir conforme necessário visando uma alcalinização em torno de pH 7,5 sob orientação de toxicologia/cuidados intensivos."
+    },
+    {
+     "source": "d316c400",
+     "text": "Toxicidade por opioides: priorizar a ventilação. Usar as entradas de naloxona pediátrica verificadas na fonte do registo de bólus pediátricos; titular até restaurar uma ventilação adequada e não até ao despertar completo."
+    },
+    {
+     "source": "fc660822",
+     "text": "Tratar as convulsões com benzodiazepinas e usar vias de antídoto específicas do agente em vez de uma tabela genérica de antídotos. A irrigação intestinal total, o carvão em doses múltiplas, a emulsão lipídica, a insulina em dose elevada, os fragmentos Fab antidigoxina, o fomepizol e a quelação exigem evidência específica do agente/apoio de toxicologia."
+    },
+    {
+     "source": "db15f81c",
+     "text": "Qualquer autointoxicação deliberada num adolescente exige avaliação psicossocial/de autolesão antes da alta. Internar/transferir se houver alteração do estado mental, depressão respiratória, convulsões, alteração do ECG, instabilidade hemodinâmica, perturbação metabólica significativa ou possível toxicidade tardia."
+    },
+    {
+     "source": "fa525cf7",
+     "text": "**Exceções do paracetamol:** não esperar pelo doseamento se uma ingestão potencialmente tóxica não for avaliada/tratada em 8 h. As exposições de libertação modificada, escalonadas/de hora desconhecida ou repetidas precisam da sua própria via de toxicologia. Uma concentração >2 vezes a linha de tratamento do nomograma exige discussão da segunda fase intensificada de acetilcisteína do RCH, não a aplicação de rotina do regime padrão. Incluir o volume do fármaco no volume final da perfusão; adaptar o fluido veículo com a Farmácia em crianças pequenas. Verificar os critérios bioquímicos de suspensão antes de terminar o tratamento."
+    },
+    {
+     "source": "d69db563",
+     "text": "A disponibilidade de antídotos declarada pelo proprietário não estabelece a dose pediátrica, a via nem a adequação para cada tóxico. Consultar o centro de informação antivenenos ou o serviço de toxicologia clínica da jurisdição selecionada; o CIAV aplica-se ao perfil de Portugal. Não é ativada nenhuma dose não verificada de antídotos raros."
+    }
+   ]
+  }
+ }
+}

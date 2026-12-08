@@ -1,4 +1,4 @@
-import { useNoteDraftField } from './draft';
+import { useFinalSourceChanged, useNoteDraftField } from './draft';
 import { planFinalReplace, type FinalNoteValues, type NoteField } from './textStructuring';
 import { useTextWorkspaceCopy } from './textWorkspaceCopy';
 
@@ -15,12 +15,13 @@ type Props = {
 export default function FinalTextExportNotice({ current, finalCurrent, structuredPlanActive, structuredPlanTransferState, onReviewStructuredPlan, onReview }: Props) {
   const [finalText] = useNoteDraftField('workspaceFinal');
   const copy = useTextWorkspaceCopy();
+  const sourceChanged = useFinalSourceChanged();
   if (!finalText.trim()) return null;
   const plan = finalCurrent
     ? planFinalReplace(finalText, finalCurrent, copy.labels, { planLocked: structuredPlanActive })
     : planFinalReplace(finalText, current, copy.labels, { planLocked: structuredPlanActive });
   const planTransferPending = structuredPlanTransferState === 'pending' || plan.blockedFields.length > 0;
-  const hasPending = Boolean(plan.changed.length || plan.ignoredFields.length || plan.emptyFields.length || planTransferPending);
+  const hasPending = Boolean(sourceChanged || plan.changed.length || plan.ignoredFields.length || plan.emptyFields.length || planTransferPending);
   const hasPlanTransfer = structuredPlanTransferState === 'review_required' || structuredPlanTransferState === 'reviewed';
   if (!hasPending && !hasPlanTransfer) return null;
 
@@ -31,17 +32,18 @@ export default function FinalTextExportNotice({ current, finalCurrent, structure
     <aside className={`mt-4 rounded-xl border ${hasPending || structuredPlanTransferState === 'review_required' ? 'border-warn' : 'border-border'} p-4`} aria-labelledby="final-text-export-title" data-testid="final-text-export-notice">
       <h3 id="final-text-export-title" className="font-semibold">{hasPending ? copy.finalReviewTitle : copy.planTransferTitle}</h3>
       <div className="mt-2 space-y-2 text-sm leading-relaxed">
+        {sourceChanged && <p>{copy.finalSourceChanged}</p>}
         {plan.changed.length > 0 && <p>{describe(copy.finalPendingWarning, plan.changed)}</p>}
         {plan.ignoredFields.length > 0 && <p>{describe(copy.finalIgnoredWarning, plan.ignoredFields)}</p>}
         {plan.emptyFields.length > 0 && <p>{describe(copy.finalEmptyWarning, plan.emptyFields)}</p>}
         {planTransferPending && <p>{copy.planTransferPending}</p>}
         {hasPlanTransfer && <p>{structuredPlanTransferState === 'reviewed' ? copy.planTransferReviewed : copy.planTransferApplied}</p>}
-        <p className="text-muted">{copy.finalReviewHint}</p>
+        {!sourceChanged && <p className="text-muted">{copy.finalReviewHint}</p>}
       </div>
       <button type="button" className="btn-ghost mt-3 min-h-11" onClick={onReview} data-testid="final-text-export-review">
         {copy.finalGoReview}
       </button>
-      {(planTransferPending || structuredPlanTransferState === 'review_required') && onReviewStructuredPlan && <button type="button" className="btn-ghost ms-2 mt-3 min-h-11" onClick={onReviewStructuredPlan} data-testid="final-text-export-plan">{copy.finalGoPlan}</button>}
+      {!sourceChanged && (planTransferPending || structuredPlanTransferState === 'review_required') && onReviewStructuredPlan && <button type="button" className="btn-ghost ms-2 mt-3 min-h-11" onClick={onReviewStructuredPlan} data-testid="final-text-export-plan">{copy.finalGoPlan}</button>}
     </aside>
   );
 }

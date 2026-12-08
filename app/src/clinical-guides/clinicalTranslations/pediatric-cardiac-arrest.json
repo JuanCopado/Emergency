@@ -1,0 +1,684 @@
+{
+ "guideId": "pediatric-cardiac-arrest",
+ "sourcePath": "clinical/modules/special-populations.md",
+ "sourceLanguage": "en",
+ "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "d34a3124",
+     "text": "Alcance: lactantes, niños y adolescentes después de la transición neonatal. Reconocer la parada clínicamente o por pérdida monitorizada de signos vitales, avisar al equipo de reanimación, iniciar RCP y ventilación de alta calidad y colocar los parches autoadhesivos del desfibrilador lo antes posible. En un niño que presenta bradicardia **<60/min con mala perfusión pese a soporte respiratorio adecuado**, iniciar compresiones torácicas aunque todavía se detecte pulso."
+    },
+    {
+     "source": "85f29b14",
+     "text": "Distinguir ritmos desfibrilables (FV/TV sin pulso) de no desfibrilables (AESP/asistolia o bradicardia grave con mala perfusión). Usar ciclos de RCP de 2 minutos y mantener las comprobaciones de ritmo/pulso por debajo de 5 s."
+    },
+    {
+     "source": "3fd45388",
+     "text": "**Parada no desfibrilable:** obtener acceso IV/IO y administrar adrenalina **10 microgramos/kg IV/IO (máx. 1 mg) lo antes posible**; después repetir **cada 4 min** (un ciclo de 2 minutos sí y otro no), salvo que se guíe por hemodinámica invasiva."
+    },
+    {
+     "source": "21d3b05e",
+     "text": "**FV/TVsp desfibrilable:** administrar una descarga única de **4 J/kg** (sin superar el techo adulto dependiente del dispositivo, habitualmente 120–200 J para las descargas iniciales estándar), reanudar de inmediato la RCP durante 2 min y repetir la estrategia de descarga de 4 J/kg mientras el ritmo siga siendo desfibrilable. En la FV/TVsp refractaria que requiere >5 descargas, ERC 2025 permite el escalado progresivo hasta **8 J/kg (máx. 360 J)**."
+    },
+    {
+     "source": "80697715",
+     "text": "**Tras la 3.ª descarga:** administrar adrenalina **10 microgramos/kg (máx. 1 mg)** más amiodarona **5 mg/kg (máx. 300 mg)** IV/IO. **Tras la 5.ª descarga:** administrar otra dosis de adrenalina más amiodarona **5 mg/kg (máx. 150 mg)**. La lidocaína **1 mg/kg IV** es una alternativa si no se dispone de amiodarona o si la política local usa lidocaína."
+    },
+    {
+     "source": "56b0d6c9",
+     "text": "**Excepción pediátrica monitorizada detallada de ERC 2025** seleccionada: en una parada por FV/TVsp presenciada en un niño ya conectado a un desfibrilador, administrar hasta **tres descargas consecutivas**, comprobando rápidamente tras cada una. Si fracasa el tercer intento consecutivo, iniciar RCP y administrar **amiodarona tras la tercera descarga consecutiva**; administrar la primera **adrenalina a los 4 minutos**, y después continuar con descargas únicas cada 2 min/adrenalina cada 4 min, con la segunda amiodarona **tras la quinta descarga**. No trasladar las dosis pediátricas a un esquema de quinta/séptima descarga ni importar el contador adulto de descargas consecutivas. Esta excepción no es para la parada no presenciada habitual."
+    },
+    {
+     "source": "49f4e90c",
+     "text": "Usar oxígeno al 100% durante la RCP, ventilación eficaz con bolsa-mascarilla y una vía aérea avanzada solo cuando el equipo pueda colocarla sin interrumpir las compresiones. Usar capnografía de onda cuando haya una vía aérea avanzada. Ecografía a pie de cama solo durante pausas planificadas y nunca para prolongar la pausa."
+    },
+    {
+     "source": "02b38e2b",
+     "text": "Buscar y tratar las causas reversibles: hipoxia, hipovolemia/hemorragia, hiper-/hipopotasemia y otras causas metabólicas, hipotermia, neumotórax a tensión, taponamiento, tóxicos y trombosis pulmonar/coronaria. La hemorragia masiva requiere hemoderivados precoces en lugar de cristaloide repetido."
+    },
+    {
+     "source": "26e0b978",
+     "text": "Tras la RCE, pasar de inmediato a los cuidados posreanimación pediátricos: oxigenación/ventilación controladas, soporte hemodinámico, manejo de glucosa/temperatura/convulsiones y evaluación en UCIP dirigida a la causa. La reanimación del recién nacido inmediatamente después del parto sigue el soporte vital neonatal."
+    },
+    {
+     "source": "65967cd2",
+     "text": "Conciliación de fuentes: este módulo selecciona la secuencia detallada de ERC 2025 (**adrenalina cada 4 min**, escalado en FV/TVsp refractaria cuando se necesitan **más de 5 descargas**). RCUK February 2026 V6 usa adrenalina cada 3–5 min y su diagrama simplificado indica escalado desde la 5.ª descarga; 4 min está dentro de ese intervalo, pero los umbrales de descarga no deben mezclarse en silencio. Seguir un algoritmo de equipo elegido explícitamente y el techo real del dispositivo, no un promedio de diagramas."
+    },
+    {
+     "source": "0cb0ae89",
+     "text": "Al iniciar el SVB pediátrico, usar 5 insuflaciones de rescate iniciales y 15:2 compresiones/ventilaciones para reanimadores entrenados sin vía aérea avanzada; una vez asegurada, se usan compresiones continuas con ventilación adecuada a la edad. Confirmar el peso estimado frente al medido y las dosis acumuladas/máximas. La revisión de referencia no certifica el carro de reanimación local, la vía de transición neonatal ni la competencia del equipo."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "d34a3124",
+     "text": "Âmbito: lactentes, crianças e adolescentes após a transição neonatal. Reconhecer a paragem clinicamente ou pela perda monitorizada de sinais vitais, chamar a equipa de reanimação, iniciar SBV e ventilação de alta qualidade e aplicar as pás autoadesivas do desfibrilhador o mais cedo possível. Numa criança que fica bradicárdica **<60/min com má perfusão apesar de suporte respiratório adequado**, iniciar compressões torácicas mesmo que ainda se detete pulso."
+    },
+    {
+     "source": "85f29b14",
+     "text": "Distinguir ritmos desfibrilháveis (FV/TV sem pulso) de não desfibrilháveis (AEsP/assistolia ou bradicardia grave com má perfusão). Usar ciclos de RCP de 2 minutos e manter as verificações de ritmo/pulso abaixo de 5 s."
+    },
+    {
+     "source": "3fd45388",
+     "text": "**Paragem não desfibrilhável:** obter acesso IV/IO e administrar adrenalina **10 microgramas/kg IV/IO (máx. 1 mg) o mais cedo possível**; depois repetir **a cada 4 min** (um ciclo de 2 minutos sim, outro não), salvo se orientado por hemodinâmica invasiva."
+    },
+    {
+     "source": "21d3b05e",
+     "text": "**FV/TVsp desfibrilhável:** administrar um choque único de **4 J/kg** (sem exceder o teto adulto dependente do dispositivo, habitualmente 120–200 J para os choques iniciais padrão), retomar de imediato a RCP durante 2 min e repetir a estratégia de choque de 4 J/kg enquanto o ritmo se mantiver desfibrilhável. Na FV/TVsp refratária que exige >5 choques, o ERC 2025 permite escalada progressiva até **8 J/kg (máx. 360 J)**."
+    },
+    {
+     "source": "80697715",
+     "text": "**Após o 3.º choque:** administrar adrenalina **10 microgramas/kg (máx. 1 mg)** mais amiodarona **5 mg/kg (máx. 300 mg)** IV/IO. **Após o 5.º choque:** administrar outra dose de adrenalina mais amiodarona **5 mg/kg (máx. 150 mg)**. A lidocaína **1 mg/kg IV** é uma alternativa se a amiodarona não estiver disponível ou se a política local usar lidocaína."
+    },
+    {
+     "source": "56b0d6c9",
+     "text": "**Exceção pediátrica monitorizada detalhada do ERC 2025** selecionada: numa paragem por FV/TVsp presenciada numa criança já ligada a um desfibrilhador, administrar até **três choques consecutivos**, verificando rapidamente após cada um. Se a terceira tentativa consecutiva falhar, iniciar RCP e administrar **amiodarona após o terceiro choque consecutivo**; administrar a primeira **adrenalina aos 4 minutos**, e depois continuar com choques únicos a cada 2 min/adrenalina a cada 4 min, com a segunda amiodarona **após o quinto choque**. Não transpor as doses pediátricas para um esquema de quinto/sétimo choque nem importar o contador adulto de choques consecutivos. Esta exceção não se destina à paragem não presenciada habitual."
+    },
+    {
+     "source": "49f4e90c",
+     "text": "Usar oxigénio a 100% durante a RCP, ventilação eficaz com insuflador e máscara e uma via aérea avançada apenas quando a equipa a conseguir colocar sem interromper as compressões. Usar capnografia de onda quando existir via aérea avançada. Ecografia à cabeceira apenas durante pausas planeadas e nunca para prolongar a pausa."
+    },
+    {
+     "source": "02b38e2b",
+     "text": "Procurar e tratar as causas reversíveis: hipoxia, hipovolemia/hemorragia, hiper-/hipocaliemia e outras causas metabólicas, hipotermia, pneumotórax hipertensivo, tamponamento, tóxicos e trombose pulmonar/coronária. A hemorragia maciça exige hemoderivados precoces em vez de cristaloide repetido."
+    },
+    {
+     "source": "26e0b978",
+     "text": "Após RCE, passar de imediato aos cuidados pós-reanimação pediátricos: oxigenação/ventilação controladas, suporte hemodinâmico, gestão de glicose/temperatura/convulsões e avaliação em UCIP dirigida à causa. A reanimação do recém-nascido imediatamente após o parto segue o suporte de vida neonatal."
+    },
+    {
+     "source": "65967cd2",
+     "text": "Conciliação de fontes: este módulo seleciona a sequência detalhada do ERC 2025 (**adrenalina a cada 4 min**, escalada na FV/TVsp refratária quando são necessários **mais de 5 choques**). O RCUK February 2026 V6 usa adrenalina a cada 3–5 min e o seu diagrama simplificado indica escalada a partir do 5.º choque; 4 min está dentro desse intervalo, mas os limiares de choque não devem ser misturados em silêncio. Seguir um algoritmo de equipa escolhido explicitamente e o teto real do dispositivo, não uma média de diagramas."
+    },
+    {
+     "source": "0cb0ae89",
+     "text": "Ao iniciar o SBV pediátrico, usar 5 insuflações de resgate iniciais e 15:2 compressões/ventilações para reanimadores treinados sem via aérea avançada; uma vez assegurada, usam-se compressões contínuas com ventilação adequada à idade. Confirmar o peso estimado versus o medido e as doses cumulativas/máximas. A revisão de referência não certifica o carro de reanimação local, a via de transição neonatal nem a competência da equipa."
+    }
+   ]
+  },
+  "zh": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "d34a3124",
+     "text": "范围：新生儿过渡期以后的婴儿、儿童和青少年。根据临床表现或监护中生命体征消失识别心脏骤停，呼叫复苏团队，开始高质量 CPR 和通气，并尽早贴上自粘式除颤电极片。儿童若出现**心动过缓 <60/min 且尽管呼吸支持充分仍灌注不良**，即使仍可触及脉搏，也应开始胸外按压。"
+    },
+    {
+     "source": "85f29b14",
+     "text": "区分可电击心律（VF/无脉性 VT）与不可电击心律（PEA/心搏停止或伴灌注不良的严重心动过缓）。采用 2-min CPR 周期，心律/脉搏检查时间控制在 5 s 以内。"
+    },
+    {
+     "source": "3fd45388",
+     "text": "**不可电击心脏骤停：**建立 IV/IO 通路，并**尽快经 IV/IO 给予肾上腺素 10 micrograms/kg（最大 1 mg）**，之后**每 4 min** 重复一次（每隔一个 2-min 周期），除非有有创血流动力学监测指导。"
+    },
+    {
+     "source": "21d3b05e",
+     "text": "**可电击 VF/pVT：**给予单次电击 **4 J/kg**（不得超过成人设备相关上限，标准首次电击通常为 120--200 J），立即恢复 CPR 2 min，只要心律仍可电击，就重复 4 J/kg 电击策略。对于需要 >5 次电击的难治性 VF/pVT，ERC 2025 允许逐步升级至 **8 J/kg（最大 360 J）**。"
+    },
+    {
+     "source": "80697715",
+     "text": "**第 3 次电击后：**经 IV/IO 给予肾上腺素 **10 micrograms/kg（最大 1 mg）**加胺碘酮 **5 mg/kg（最大 300 mg）**。**第 5 次电击后：**再给予一剂肾上腺素加胺碘酮 **5 mg/kg（最大 150 mg）**。若无胺碘酮或本地政策使用利多卡因，可选用利多卡因 **1 mg/kg IV** 作为替代。"
+    },
+    {
+     "source": "56b0d6c9",
+     "text": "所选 **ERC 2025 儿科详细版监护下例外**：对于已连接除颤器的儿童发生目击 VF/pVT 心脏骤停，可给予最多**三次连续电击**，每次电击后快速检查。若第三次连续电击失败，开始 CPR 并**在第三次连续电击后给予胺碘酮**；**4 分钟后给予首剂肾上腺素**，之后继续每 2 min 单次电击/每 4 min 肾上腺素，第二剂胺碘酮**在第五次电击后**给予。不要把儿科剂量移至第五/第七次电击方案，也不要引入成人连续电击计数。此例外不适用于常规的非目击心脏骤停。"
+    },
+    {
+     "source": "49f4e90c",
+     "text": "CPR 期间使用 100% 氧气，进行有效的球囊面罩通气；仅当团队能在不中断按压的情况下置入时才使用高级气道。已置入高级气道时使用波形二氧化碳描记。POCUS 仅在计划内的暂停期间进行，绝不能因此延长暂停。"
+    },
+    {
+     "source": "02b38e2b",
+     "text": "寻找并处理可逆病因：缺氧、低血容量/出血、高/低钾血症及其他代谢性原因、低体温、张力性气胸、心脏压塞、毒物以及肺/冠状动脉血栓形成。大出血需要尽早输注血制品，而非反复给予晶体液。"
+    },
+    {
+     "source": "26e0b978",
+     "text": "ROSC 后立即转入儿科复苏后治疗：控制性氧合/通气、血流动力学支持、血糖/体温/惊厥管理以及 PICU/针对病因的评估。出生后即刻的新生儿复苏遵循新生儿生命支持。"
+    },
+    {
+     "source": "65967cd2",
+     "text": "来源核对：本模块选用 ERC 2025 详细版流程（**每 4 min 给予肾上腺素**，当需要**超过 5 次电击**时对难治性 VF/pVT 升级能量）。RCUK 2026 年二月 V6 采用每 3–5 min 给予肾上腺素，其简化流程图称自第 5 次电击起升级；4 min 位于该区间内，但电击阈值不得被默默混用。遵循一个明确选定的团队流程和实际设备上限，而非各流程图的平均值。"
+    },
+    {
+     "source": "0cb0ae89",
+     "text": "开始儿科 BLS 时，受过培训的施救者在无高级气道时给予 5 次初始人工呼吸，并采用 15:2 的按压/通气比；气道建立后，进行持续按压并配合与年龄相应的通气。确认估算体重与实测体重，以及累计剂量/最大剂量。参考审查不认证本地复苏车、新生儿过渡路径或团队能力。"
+    }
+   ]
+  },
+  "fr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "d34a3124",
+     "text": "Champ d'application : nourrissons, enfants et adolescents au-delà de la transition néonatale. Reconnaître l'arrêt cliniquement ou à partir d'une perte des signes vitaux sous monitorage, appeler l'équipe de réanimation, débuter une RCP de haute qualité et la ventilation, et poser des électrodes de défibrillation autocollantes dès que possible. Chez un enfant qui devient bradycarde **<60/min avec une mauvaise perfusion malgré un soutien respiratoire adéquat**, débuter les compressions thoraciques même si un pouls est encore perceptible."
+    },
+    {
+     "source": "85f29b14",
+     "text": "Distinguer les rythmes choquables (FV/TV sans pouls) des rythmes non choquables (AESP/asystolie ou bradycardie sévère avec mauvaise perfusion). Utiliser des cycles de RCP de 2 minutes et maintenir les vérifications du rythme/du pouls en dessous de 5 s."
+    },
+    {
+     "source": "3fd45388",
+     "text": "**Arrêt non choquable :** obtenir un accès IV/IO et administrer de l'adrénaline **10 microgrammes/kg IV/IO (max 1 mg) dès que possible**, puis répéter **toutes les 4 min** (un cycle de 2 minutes sur deux), sauf si l'on est guidé par une hémodynamique invasive."
+    },
+    {
+     "source": "21d3b05e",
+     "text": "**FV/TVsp choquable :** délivrer un choc unique de **4 J/kg** (ne pas dépasser le plafond adulte dépendant de l'appareil, habituellement 120--200 J pour les chocs initiaux standard), reprendre immédiatement la RCP pendant 2 min et répéter la stratégie de choc à 4 J/kg tant que le rythme reste choquable. Pour une FV/TVsp réfractaire nécessitant >5 chocs, l'ERC 2025 autorise une escalade progressive jusqu'à **8 J/kg (max 360 J)**."
+    },
+    {
+     "source": "80697715",
+     "text": "**Après le 3e choc :** administrer de l'adrénaline **10 microgrammes/kg (max 1 mg)** plus de l'amiodarone **5 mg/kg (max 300 mg)** IV/IO. **Après le 5e choc :** administrer une autre dose d'adrénaline plus de l'amiodarone **5 mg/kg (max 150 mg)**. La lidocaïne **1 mg/kg IV** est une alternative si l'amiodarone n'est pas disponible ou si le protocole local utilise la lidocaïne."
+    },
+    {
+     "source": "56b0d6c9",
+     "text": "**Exception pédiatrique détaillée sous monitorage de l'ERC 2025** retenue : en cas d'arrêt en FV/TVsp devant témoin chez un enfant déjà relié à un défibrillateur, délivrer jusqu'à **trois chocs successifs (stacked shocks)**, avec une vérification rapide après chacun. Si la troisième tentative successive échoue, débuter la RCP et administrer l'**amiodarone après le troisième choc successif** ; administrer la première **adrénaline après 4 minutes**, puis poursuivre des chocs uniques toutes les 2 min/l'adrénaline toutes les 4 min, avec la deuxième dose d'amiodarone **après le cinquième choc**. Ne pas déplacer les doses pédiatriques vers un schéma au cinquième/septième choc ni importer le décompte adulte des chocs successifs. Cette exception ne s'applique pas à l'arrêt habituel sans témoin."
+    },
+    {
+     "source": "49f4e90c",
+     "text": "Utiliser de l'oxygène à 100% pendant la RCP, une ventilation efficace au ballon-masque et un dispositif avancé des voies aériennes uniquement lorsque l'équipe peut le mettre en place sans interrompre les compressions. Utiliser la capnographie à forme d'onde lorsqu'un dispositif avancé des voies aériennes est en place. Échographie au lit du patient (POCUS) uniquement pendant les pauses planifiées et jamais pour prolonger la pause."
+    },
+    {
+     "source": "02b38e2b",
+     "text": "Rechercher et traiter les causes réversibles : hypoxie, hypovolémie/hémorragie, hyper-/hypokaliémie et autres causes métaboliques, hypothermie, pneumothorax sous tension, tamponnade, toxiques et thrombose pulmonaire/coronaire. Une hémorragie massive nécessite des produits sanguins précoces plutôt que des cristalloïdes répétés."
+    },
+    {
+     "source": "26e0b978",
+     "text": "Après le RACS, passer immédiatement aux soins pédiatriques post-réanimation : oxygénation/ventilation contrôlées, soutien hémodynamique, prise en charge de la glycémie/de la température/des convulsions et évaluation en USIP/orientée vers la cause. La réanimation du nouveau-né immédiatement après la naissance relève de la réanimation néonatale."
+    },
+    {
+     "source": "65967cd2",
+     "text": "Conciliation des sources : ce module retient la séquence détaillée de l'ERC 2025 (**adrénaline toutes les 4 min**, escalade dans la FV/TVsp réfractaire lorsque **plus de 5 chocs** sont nécessaires). Le RCUK, février 2026, V6, utilise l'adrénaline toutes les 3–5 min et son schéma simplifié indique une escalade à partir du 5e choc ; 4 min se situe dans cet intervalle, mais les seuils de choc ne doivent pas être mélangés de façon tacite. Suivre un algorithme d'équipe explicitement choisi et le plafond réel de l'appareil, et non une moyenne des schémas."
+    },
+    {
+     "source": "0cb0ae89",
+     "text": "Lors du début de la RCP de base pédiatrique, utiliser 5 insufflations initiales et un rapport compressions/ventilations de 15:2 pour les intervenants formés sans dispositif avancé des voies aériennes ; une fois celui-ci sécurisé, des compressions continues avec une ventilation adaptée à l'âge sont utilisées. Confirmer le poids estimé par rapport au poids mesuré ainsi que les doses cumulées/maximales. La revue de référence ne certifie pas le chariot de réanimation local, le parcours de transition néonatale ni la compétence de l'équipe."
+    }
+   ]
+  },
+  "de": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "d34a3124",
+     "text": "Geltungsbereich: Säuglinge/Kinder/Jugendliche jenseits der Neugeborenen-Transition. Den Kreislaufstillstand klinisch oder anhand des überwachten Verlusts der Vitalzeichen erkennen, das Reanimationsteam rufen, hochwertige HLW und Beatmung beginnen und selbstklebende Defibrillator-Pads so früh wie möglich anbringen. Bei einem Kind, das bradykard wird mit **<60/min und schlechter Perfusion trotz adäquater respiratorischer Unterstützung**, mit Thoraxkompressionen beginnen, auch wenn noch ein Puls tastbar ist."
+    },
+    {
+     "source": "85f29b14",
+     "text": "Defibrillierbare (VF/pulslose VT) von nicht defibrillierbaren Rhythmen (PEA/Asystolie oder schwere Bradykardie mit schlechter Perfusion) unterscheiden. 2-min-HLW-Zyklen verwenden und Rhythmus-/Pulskontrollen unter 5 s halten."
+    },
+    {
+     "source": "3fd45388",
+     "text": "**Nicht defibrillierbarer Kreislaufstillstand:** IV/IO-Zugang legen und Adrenalin **10 Mikrogramm/kg IV/IO (max 1 mg) so früh wie möglich** geben, dann **alle 4 min** wiederholen (jeder zweite 2-min-Zyklus), sofern nicht durch invasive Hämodynamik gesteuert."
+    },
+    {
+     "source": "21d3b05e",
+     "text": "**Defibrillierbares VF/pVT:** einen Einzelschock **4 J/kg** abgeben (die geräteabhängige Erwachsenen-Obergrenze nicht überschreiten, üblicherweise 120--200 J für Standard-Initialschocks), die HLW sofort für 2 min fortsetzen und die 4 J/kg-Schockstrategie wiederholen, solange der Rhythmus defibrillierbar bleibt. Bei refraktärem VF/pVT, das >5 Schocks erfordert, erlaubt ERC 2025 eine stufenweise Steigerung bis **8 J/kg (max 360 J)**."
+    },
+    {
+     "source": "80697715",
+     "text": "**Nach dem 3. Schock:** Adrenalin **10 Mikrogramm/kg (max 1 mg)** plus Amiodaron **5 mg/kg (max 300 mg)** IV/IO geben. **Nach dem 5. Schock:** eine weitere Adrenalindosis plus Amiodaron **5 mg/kg (max 150 mg)** geben. Lidocain **1 mg/kg IV** ist eine Alternative, wenn Amiodaron nicht verfügbar ist oder die lokale Richtlinie Lidocain verwendet."
+    },
+    {
+     "source": "56b0d6c9",
+     "text": "Ausgewählte **detaillierte pädiatrische Monitoring-Ausnahme der ERC 2025**: bei einem beobachteten VF/pVT-Kreislaufstillstand bei einem Kind, das bereits an einen Defibrillator angeschlossen ist, bis zu **drei Schocks in Serie** abgeben, mit rascher Kontrolle nach jedem. Wenn der dritte Serienschock erfolglos ist, HLW beginnen und **Amiodaron nach dem dritten Serienschock** geben; das erste **Adrenalin nach 4 Minuten** geben, dann mit Einzelschocks alle 2 min/Adrenalin alle 4 min fortfahren, mit der zweiten Amiodarongabe **nach dem fünften Schock**. Die pädiatrischen Dosen nicht auf ein Fünfter-/Siebter-Schock-Schema verschieben und nicht den Serienschock-Zähler für Erwachsene übernehmen. Diese Ausnahme gilt nicht für den routinemäßigen unbeobachteten Kreislaufstillstand."
+    },
+    {
+     "source": "49f4e90c",
+     "text": "Während der HLW 100% Sauerstoff, eine effektive Beutel-Masken-Beatmung und einen erweiterten Atemweg nur dann verwenden, wenn das Team ihn ohne Unterbrechung der Kompressionen platzieren kann. Kapnographie mit Kurvendarstellung verwenden, wenn ein erweiterter Atemweg liegt. POCUS nur während geplanter Pausen und niemals zur Verlängerung der Pause."
+    },
+    {
+     "source": "02b38e2b",
+     "text": "Reversible Ursachen suchen und behandeln: Hypoxie, Hypovolämie/Blutung, Hyper-/Hypokaliämie und andere metabolische Ursachen, Hypothermie, Spannungspneumothorax, Tamponade, Toxine und pulmonale/koronare Thrombose. Eine massive Blutung erfordert frühzeitig Blutprodukte statt wiederholter Kristalloidgaben."
+    },
+    {
+     "source": "26e0b978",
+     "text": "Nach ROSC sofort zur pädiatrischen Postreanimationsbehandlung übergehen: kontrollierte Oxygenierung/Beatmung, hämodynamische Unterstützung, Glukose-/Temperatur-/Krampfanfallsmanagement und PICU-/ursachenorientierte Abklärung. Die Neugeborenenreanimation unmittelbar nach der Geburt folgt dem Neonatal Life Support."
+    },
+    {
+     "source": "65967cd2",
+     "text": "Quellenabgleich: Dieses Modul wählt die detaillierte ERC-2025-Sequenz (**Adrenalin alle 4 min**, Steigerung bei refraktärem VF/pVT, wenn **mehr als 5 Schocks** erforderlich sind). RCUK February 2026 V6 verwendet Adrenalin alle 3–5 min, und sein vereinfachtes Diagramm nennt eine Steigerung ab dem 5. Schock; 4 min liegen innerhalb dieses Intervalls, aber Schockschwellen dürfen nicht stillschweigend vermischt werden. Einem explizit gewählten Teamalgorithmus und der tatsächlichen Geräteobergrenze folgen, nicht einem Mittelwert der Diagramme."
+    },
+    {
+     "source": "0cb0ae89",
+     "text": "Beim Beginn des pädiatrischen BLS 5 initiale Beatmungen und 15:2 Kompressionen/Beatmungen für geschulte Helfer ohne erweiterten Atemweg verwenden; sobald dieser gesichert ist, werden kontinuierliche Kompressionen mit altersgerechter Beatmung durchgeführt. Geschätztes gegenüber gemessenem Gewicht sowie kumulative Dosen/Maxima bestätigen. Die Referenzprüfung zertifiziert weder den lokalen Reanimationswagen noch den Pfad der Neugeborenen-Transition oder die Teamkompetenz."
+    }
+   ]
+  },
+  "it": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "d34a3124",
+     "text": "Ambito: lattanti/bambini/adolescenti oltre la transizione neonatale. Riconoscere l'arresto clinicamente o dalla perdita monitorata dei segni vitali, chiamare il team di rianimazione, iniziare RCP e ventilazione di alta qualità e applicare le piastre autoadesive del defibrillatore il prima possibile. In un bambino che diventa bradicardico **<60/min con scarsa perfusione nonostante un supporto respiratorio adeguato**, iniziare le compressioni toraciche anche se il polso è ancora rilevabile."
+    },
+    {
+     "source": "85f29b14",
+     "text": "Distinguere i ritmi defibrillabili (FV/TV senza polso) da quelli non defibrillabili (PEA/asistolia o bradicardia grave con scarsa perfusione). Usare cicli di RCP di 2 minuti e mantenere i controlli di ritmo/polso sotto 5 s."
+    },
+    {
+     "source": "3fd45388",
+     "text": "**Arresto non defibrillabile:** ottenere un accesso IV/IO e somministrare adrenalina **10 microgrammi/kg IV/IO (max 1 mg) il prima possibile**, poi ripetere **ogni 4 min** (un ciclo di 2 minuti sì e uno no) salvo guida da emodinamica invasiva."
+    },
+    {
+     "source": "21d3b05e",
+     "text": "**FV/TVsp defibrillabile:** erogare un singolo shock **4 J/kg** (non superare il limite adulto dipendente dal dispositivo, di solito 120--200 J per gli shock iniziali standard), riprendere immediatamente la RCP per 2 min e ripetere la strategia di shock a 4 J/kg finché il ritmo resta defibrillabile. Per FV/TVsp refrattaria che richiede >5 shock, ERC 2025 consente un'escalation graduale fino a **8 J/kg (max 360 J)**."
+    },
+    {
+     "source": "80697715",
+     "text": "**Dopo il 3° shock:** somministrare adrenalina **10 microgrammi/kg (max 1 mg)** più amiodarone **5 mg/kg (max 300 mg)** IV/IO. **Dopo il 5° shock:** somministrare un'altra dose di adrenalina più amiodarone **5 mg/kg (max 150 mg)**. La lidocaina **1 mg/kg IV** è un'alternativa se l'amiodarone non è disponibile o se la politica locale usa la lidocaina."
+    },
+    {
+     "source": "56b0d6c9",
+     "text": "**Eccezione pediatrica monitorata dettagliata ERC 2025** selezionata: in un arresto da FV/TVsp testimoniato in un bambino già collegato a un defibrillatore, erogare fino a **tre shock in sequenza**, verificando rapidamente dopo ciascuno. Se il terzo tentativo in sequenza fallisce, iniziare la RCP e somministrare **amiodarone dopo il terzo shock in sequenza**; somministrare la prima **adrenalina dopo 4 minuti**, poi continuare con shock singoli ogni 2 min/adrenalina ogni 4 min, con il secondo amiodarone **dopo il quinto shock**. Non spostare le dosi pediatriche a uno schema al quinto/settimo shock né importare il conteggio adulto degli shock in sequenza. Questa eccezione non è per l'arresto non testimoniato di routine."
+    },
+    {
+     "source": "49f4e90c",
+     "text": "Usare ossigeno al 100% durante la RCP, ventilazione efficace pallone-maschera e una via aerea avanzata solo quando il team può posizionarla senza interrompere le compressioni. Usare la capnografia a forma d'onda quando è presente una via aerea avanzata. POCUS solo durante pause pianificate e mai per prolungare la pausa."
+    },
+    {
+     "source": "02b38e2b",
+     "text": "Ricercare e trattare le cause reversibili: ipossia, ipovolemia/emorragia, iper-/ipokaliemia e altre cause metaboliche, ipotermia, pneumotorace iperteso, tamponamento, tossici e trombosi polmonare/coronarica. L'emorragia maggiore richiede emoderivati precoci anziché cristalloidi ripetuti."
+    },
+    {
+     "source": "26e0b978",
+     "text": "Dopo il ROSC, passare immediatamente all'assistenza post-rianimazione pediatrica: ossigenazione/ventilazione controllate, supporto emodinamico, gestione di glucosio/temperatura/convulsioni e valutazione in TIP/orientata alla causa. La rianimazione del neonato immediatamente dopo la nascita segue il supporto vitale neonatale."
+    },
+    {
+     "source": "65967cd2",
+     "text": "Riconciliazione delle fonti: questo modulo seleziona la sequenza dettagliata ERC 2025 (**adrenalina ogni 4 min**, escalation per FV/TVsp refrattaria quando servono **più di 5 shock**). RCUK February 2026 V6 usa adrenalina ogni 3–5 min e il suo diagramma semplificato indica l'escalation dal 5° shock; 4 min rientra in tale intervallo, ma le soglie di shock non devono essere mescolate tacitamente. Seguire un unico algoritmo di team scelto esplicitamente e il limite reale del dispositivo, non una media dei diagrammi."
+    },
+    {
+     "source": "0cb0ae89",
+     "text": "All'avvio del BLS pediatrico, usare 5 ventilazioni di soccorso iniziali e 15:2 compressioni/ventilazioni per soccorritori addestrati senza via aerea avanzata; una volta assicurata, si usano compressioni continue con ventilazione adeguata all'età. Confermare il peso stimato rispetto a quello misurato e le dosi cumulative/massime. La revisione di riferimento non certifica il carrello di rianimazione locale, il percorso di transizione neonatale né la competenza del team."
+    }
+   ]
+  },
+  "ru": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "d34a3124",
+     "text": "Область применения: младенцы/дети/подростки после завершения периода неонатальной адаптации. Распознавайте остановку кровообращения клинически или по потере витальных показателей на мониторе, вызывайте реанимационную бригаду, начинайте высококачественную СЛР и вентиляцию и как можно скорее накладывайте самоклеящиеся электроды дефибриллятора. У ребёнка, у которого развивается брадикардия **<60/min с плохой перфузией, несмотря на адекватную респираторную поддержку**, начинайте компрессии грудной клетки, даже если пульс ещё определяется."
+    },
+    {
+     "source": "85f29b14",
+     "text": "Различайте ритмы, подлежащие дефибрилляции (ФЖ/ЖТ без пульса), и не подлежащие дефибрилляции (ЭМД/асистолия или тяжёлая брадикардия с плохой перфузией). Используйте 2-минутные циклы СЛР, а проверку ритма/пульса проводите менее чем за 5 s."
+    },
+    {
+     "source": "3fd45388",
+     "text": "**Остановка с ритмом, не подлежащим дефибрилляции:** обеспечьте в/в или в/к доступ и введите адреналин **10 micrograms/kg в/в или в/к (максимум 1 mg) как можно скорее**, затем повторяйте **каждые 4 min** (через один 2-минутный цикл), если не руководствуетесь инвазивной гемодинамикой."
+    },
+    {
+     "source": "21d3b05e",
+     "text": "**ФЖ/ЖТ без пульса (ритм, подлежащий дефибрилляции):** нанесите один разряд **4 J/kg** (не превышайте взрослый потолок, зависящий от устройства, обычно 120--200 J для стандартных начальных разрядов), немедленно возобновите СЛР на 2 min и повторяйте стратегию разрядов 4 J/kg, пока ритм остаётся подлежащим дефибрилляции. При рефрактерной ФЖ/ЖТ без пульса, требующей >5 разрядов, ERC 2025 допускает ступенчатое повышение до **8 J/kg (максимум 360 J)**."
+    },
+    {
+     "source": "80697715",
+     "text": "**После 3-го разряда:** введите адреналин **10 micrograms/kg (максимум 1 mg)** и амиодарон **5 mg/kg (максимум 300 mg)** в/в или в/к. **После 5-го разряда:** введите ещё одну дозу адреналина и амиодарон **5 mg/kg (максимум 150 mg)**. Лидокаин **1 mg/kg в/в** является альтернативой, если амиодарон недоступен или местный протокол предусматривает лидокаин."
+    },
+    {
+     "source": "56b0d6c9",
+     "text": "Выбранное **детализированное педиатрическое исключение ERC 2025 для мониторируемых пациентов**: при остановке кровообращения с ФЖ/ЖТ без пульса при свидетелях у ребёнка, уже подключённого к дефибриллятору, нанесите до **трёх последовательных разрядов**, быстро проверяя ритм после каждого. Если третья последовательная попытка неэффективна, начните СЛР и введите **амиодарон после третьего последовательного разряда**; первую дозу **адреналина введите через 4 минуты**, затем продолжайте одиночные разряды каждые 2 min/адреналин каждые 4 min, вторую дозу амиодарона — **после пятого разряда**. Не переносите педиатрические дозы на схему пятого/седьмого разряда и не заимствуйте взрослый счётчик последовательных разрядов. Это исключение не предназначено для рутинных остановок без свидетелей."
+    },
+    {
+     "source": "49f4e90c",
+     "text": "Во время СЛР используйте 100% кислород, эффективную вентиляцию мешком через маску, а продвинутое обеспечение проходимости дыхательных путей — только если бригада может установить его, не прерывая компрессии. При установленном продвинутом воздуховоде используйте капнографию с регистрацией кривой. POCUS — только во время запланированных пауз и никогда не для продления паузы."
+    },
+    {
+     "source": "02b38e2b",
+     "text": "Ищите и устраняйте обратимые причины: гипоксию, гиповолемию/кровотечение, гипер-/гипокалиемию и другие метаболические причины, гипотермию, напряжённый пневмоторакс, тампонаду, токсины и лёгочный/коронарный тромбоз. Массивное кровотечение требует раннего введения компонентов крови, а не повторного введения кристаллоидов."
+    },
+    {
+     "source": "26e0b978",
+     "text": "После ВСК немедленно переходите к педиатрической постреанимационной помощи: контролируемая оксигенация/вентиляция, гемодинамическая поддержка, контроль глюкозы/температуры/судорог и оценка в ОРИТ для детей с поиском причины. Реанимация новорождённых сразу после рождения проводится по алгоритму неонатальной реанимации."
+    },
+    {
+     "source": "65967cd2",
+     "text": "Согласование источников: в этом модуле выбрана детализированная последовательность ERC 2025 (**адреналин каждые 4 min**, эскалация при рефрактерной ФЖ/ЖТ без пульса, когда требуется **более 5 разрядов**). RCUK, версия V6 от февраля 2026 года, использует адреналин каждые 3–5 min, а его упрощённая схема указывает эскалацию с 5-го разряда; 4 min находится в этом интервале, но пороги разрядов нельзя молча смешивать. Следуйте одному явно выбранному алгоритму бригады и фактическому потолку устройства, а не усреднению схем."
+    },
+    {
+     "source": "0cb0ae89",
+     "text": "При начале педиатрической БРМ подготовленные спасатели без продвинутого воздуховода используют 5 начальных спасательных вдохов и соотношение компрессий/вентиляций 15:2; после обеспечения проходимости дыхательных путей применяются непрерывные компрессии с вентиляцией, соответствующей возрасту. Сверяйте расчётную и измеренную массу тела, а также кумулятивные дозы/максимумы. Справочная проверка не сертифицирует местную реанимационную тележку, алгоритм неонатальной адаптации или компетентность бригады."
+    }
+   ]
+  },
+  "tr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "d34a3124",
+     "text": "Kapsam: yenidoğan geçiş dönemi sonrasındaki bebekler/çocuklar/ergenler. Arresti klinik olarak veya monitörde yaşamsal bulguların kaybından tanıyın, resüsitasyon ekibini çağırın, yüksek kaliteli KPR ve ventilasyona başlayın ve kendinden yapışkanlı defibrilatör pedlerini mümkün olan en kısa sürede takın. **Yeterli solunum desteğine rağmen kötü perfüzyonla birlikte <60/dk** bradikardi gelişen bir çocukta, nabız hâlâ alınabiliyor olsa bile göğüs kompresyonlarına başlayın."
+    },
+    {
+     "source": "85f29b14",
+     "text": "Şoklanabilir (VF/nabızsız VT) ritimleri şoklanamayan ritimlerden (NEA/asistoli veya kötü perfüzyonla birlikte ağır bradikardi) ayırt edin. 2 dakikalık KPR döngüleri kullanın ve ritim/nabız kontrollerini 5 saniyenin altında tutun."
+    },
+    {
+     "source": "3fd45388",
+     "text": "**Şoklanamayan arrest:** IV/IO erişim sağlayın ve adrenalini **10 mikrogram/kg IV/IO (maks. 1 mg) mümkün olan en kısa sürede** verin, ardından invaziv hemodinamik rehberlik yoksa **her 4 min'de bir** (2 dakikalık döngülerden birinde bir) tekrarlayın."
+    },
+    {
+     "source": "21d3b05e",
+     "text": "**Şoklanabilir VF/pVT:** tek bir **4 J/kg** şok verin (cihaza bağlı erişkin üst sınırını aşmayın; standart başlangıç şokları için genellikle 120--200 J), KPR'ye hemen 2 min boyunca devam edin ve ritim şoklanabilir kaldığı sürece 4 J/kg şok stratejisini tekrarlayın. >5 şok gerektiren dirençli VF/pVT için ERC 2025, **8 J/kg (maks. 360 J)** değerine kadar kademeli artışa izin verir."
+    },
+    {
+     "source": "80697715",
+     "text": "**3. şoktan sonra:** adrenalin **10 mikrogram/kg (maks. 1 mg)** ile birlikte amiodaron **5 mg/kg (maks. 300 mg)** IV/IO verin. **5. şoktan sonra:** bir doz daha adrenalin ile birlikte amiodaron **5 mg/kg (maks. 150 mg)** verin. Amiodaron yoksa veya yerel politika lidokain kullanıyorsa lidokain **1 mg/kg IV** bir alternatiftir."
+    },
+    {
+     "source": "56b0d6c9",
+     "text": "Seçilmiş **ERC 2025 ayrıntılı pediatrik monitörize istisnası**: zaten defibrilatöre bağlı bir çocukta tanıklı VF/pVT arrestinde, her birinin ardından hızla kontrol ederek en fazla **üç ardışık şok** verin. Üçüncü ardışık deneme başarısız olursa KPR'ye başlayın ve **üçüncü ardışık şoktan sonra amiodaron** verin; ilk **adrenalini 4 dakika sonra** verin, ardından her 2 min'de bir tek şok/her 4 min'de bir adrenaline devam edin, ikinci amiodaronu **beşinci şoktan sonra** verin. Pediatrik dozları beşinci/yedinci şok şemasına kaydırmayın veya erişkin ardışık şok sayacını aktarmayın. Bu istisna rutin tanıksız arrest için değildir."
+    },
+    {
+     "source": "49f4e90c",
+     "text": "KPR sırasında 100% oksijen, etkili balon-maske ventilasyonu ve yalnızca ekip kompresyonları kesintiye uğratmadan yerleştirebildiğinde ileri havayolu kullanın. İleri havayolu yerindeyken dalga formlu kapnografi kullanın. POCUS yalnızca planlı duraklamalar sırasında ve duraklamayı asla uzatmamak koşuluyla."
+    },
+    {
+     "source": "02b38e2b",
+     "text": "Geri döndürülebilir nedenleri araştırın ve tedavi edin: hipoksi, hipovolemi/kanama, hiper-/hipokalemi ve diğer metabolik nedenler, hipotermi, tansiyon pnömotoraks, tamponad, toksinler ve pulmoner/koroner tromboz. Majör kanama, tekrarlanan kristaloid yerine erken kan ürünleri gerektirir."
+    },
+    {
+     "source": "26e0b978",
+     "text": "ROSC sonrasında hemen pediatrik resüsitasyon sonrası bakıma geçin: kontrollü oksijenasyon/ventilasyon, hemodinamik destek, glukoz/sıcaklık/nöbet yönetimi ve PYBÜ/nedene yönelik değerlendirme. Doğumdan hemen sonra yenidoğan resüsitasyonu yenidoğan yaşam desteğini izler."
+    },
+    {
+     "source": "65967cd2",
+     "text": "Kaynak uzlaştırması: bu modül ayrıntılı ERC 2025 dizisini seçer (**her 4 min'de bir adrenalin**, **5'ten fazla şok** gerektiğinde dirençli VF/pVT için artış). RCUK Şubat 2026 V6, 3–5 min aralıklarla adrenalin kullanır ve basitleştirilmiş şeması artışın 5. şoktan itibaren olduğunu belirtir; 4 min bu aralığın içindedir, ancak şok eşikleri sessizce karıştırılmamalıdır. Şemaların ortalamasını değil, açıkça seçilmiş tek bir ekip algoritmasını ve gerçek cihaz üst sınırını izleyin."
+    },
+    {
+     "source": "0cb0ae89",
+     "text": "Pediatrik TYD'ye başlarken, ileri havayolu olmayan eğitimli uygulayıcılar için 5 başlangıç kurtarma solunumu ve 15:2 kompresyon/ventilasyon kullanın; havayolu güvence altına alındıktan sonra yaşa uygun ventilasyonla sürekli kompresyonlar uygulanır. Tahmini ve ölçülen ağırlığı ve kümülatif dozları/maksimumları doğrulayın. Referans incelemesi yerel resüsitasyon arabasını, yenidoğan geçiş yolağını veya ekip yetkinliğini onaylamaz."
+    }
+   ]
+  },
+  "id": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "d34a3124",
+     "text": "Cakupan: bayi/anak/remaja di luar masa transisi bayi baru lahir. Kenali henti jantung secara klinis atau dari hilangnya tanda vital pada pemantauan, panggil tim resusitasi, mulai RJP dan ventilasi berkualitas tinggi, dan pasang bantalan defibrilator perekat sesegera mungkin. Pada anak yang menjadi bradikardia **<60/min dengan perfusi buruk meskipun dukungan pernapasan adekuat**, mulai kompresi dada meskipun nadi masih teraba."
+    },
+    {
+     "source": "85f29b14",
+     "text": "Bedakan ritme yang dapat diberi kejut (VF/VT tanpa nadi) dari ritme yang tidak dapat diberi kejut (PEA/asistol atau bradikardia berat dengan perfusi buruk). Gunakan siklus RJP 2-min dan pertahankan pemeriksaan ritme/nadi di bawah 5 s."
+    },
+    {
+     "source": "3fd45388",
+     "text": "**Henti jantung ritme tidak dapat diberi kejut:** dapatkan akses IV/IO dan berikan adrenalin **10 mikrogram/kg IV/IO (maks 1 mg) sesegera mungkin**, lalu ulangi **setiap 4 min** (setiap dua siklus 2-min) kecuali dipandu oleh hemodinamik invasif."
+    },
+    {
+     "source": "21d3b05e",
+     "text": "**VF/pVT yang dapat diberi kejut:** berikan satu kejutan **4 J/kg** (jangan melebihi batas atas dewasa yang bergantung pada perangkat, biasanya 120--200 J untuk kejutan awal standar), segera lanjutkan RJP selama 2 min, dan ulangi strategi kejutan 4 J/kg selama ritme tetap dapat diberi kejut. Untuk VF/pVT refrakter yang memerlukan >5 kejutan, ERC 2025 mengizinkan peningkatan bertahap hingga **8 J/kg (maks 360 J)**."
+    },
+    {
+     "source": "80697715",
+     "text": "**Setelah kejutan ke-3:** berikan adrenalin **10 mikrogram/kg (maks 1 mg)** ditambah amiodaron **5 mg/kg (maks 300 mg)** IV/IO. **Setelah kejutan ke-5:** berikan satu dosis adrenalin lagi ditambah amiodaron **5 mg/kg (maks 150 mg)**. Lidokain **1 mg/kg IV** merupakan alternatif jika amiodaron tidak tersedia atau kebijakan lokal menggunakan lidokain."
+    },
+    {
+     "source": "56b0d6c9",
+     "text": "**Pengecualian pediatrik terpantau terperinci ERC 2025** yang dipilih: pada henti jantung VF/pVT yang disaksikan pada anak yang sudah terpasang defibrilator, berikan hingga **tiga kejutan bertumpuk**, dengan pemeriksaan cepat setelah masing-masing. Jika upaya bertumpuk ketiga gagal, mulai RJP dan berikan **amiodaron setelah kejutan bertumpuk ketiga**; berikan **adrenalin pertama setelah 4 menit**, lalu lanjutkan kejutan tunggal setiap 2 min/adrenalin setiap 4 min, dengan amiodaron kedua **setelah kejutan kelima**. Jangan memindahkan dosis pediatrik ke skema kejutan kelima/ketujuh atau mengadopsi penghitung kejutan bertumpuk dewasa. Pengecualian ini bukan untuk henti jantung rutin yang tidak disaksikan."
+    },
+    {
+     "source": "49f4e90c",
+     "text": "Gunakan oksigen 100% selama RJP, ventilasi kantong-masker yang efektif, dan jalan napas lanjutan hanya bila tim dapat memasangnya tanpa mengganggu kompresi. Gunakan kapnografi gelombang bila jalan napas lanjutan terpasang. POCUS hanya selama jeda yang direncanakan dan tidak pernah untuk memperpanjang jeda."
+    },
+    {
+     "source": "02b38e2b",
+     "text": "Cari dan obati penyebab reversibel: hipoksia, hipovolemia/perdarahan, hiper-/hipokalemia dan penyebab metabolik lainnya, hipotermia, pneumotoraks tension, tamponade, toksin, dan trombosis paru/koroner. Perdarahan masif memerlukan produk darah sejak dini, bukan kristaloid berulang."
+    },
+    {
+     "source": "26e0b978",
+     "text": "Setelah ROSC, segera beralih ke perawatan pascaresusitasi pediatrik: oksigenasi/ventilasi terkontrol, dukungan hemodinamik, penanganan glukosa/suhu/kejang, dan evaluasi PICU/berdasarkan penyebab. Resusitasi bayi baru lahir segera setelah kelahiran mengikuti bantuan hidup neonatal."
+    },
+    {
+     "source": "65967cd2",
+     "text": "Rekonsiliasi sumber: modul ini memilih urutan terperinci ERC 2025 (**adrenalin setiap 4 min**, peningkatan VF/pVT refrakter bila diperlukan **lebih dari 5 kejutan**). RCUK Februari 2026 V6 menggunakan adrenalin 3–5 min dan diagram sederhananya menyebutkan peningkatan sejak kejutan ke-5; 4 min berada dalam interval tersebut, tetapi ambang kejutan tidak boleh dicampur secara diam-diam. Ikuti satu algoritma tim yang dipilih secara eksplisit dan batas atas perangkat yang sebenarnya, bukan rata-rata dari diagram."
+    },
+    {
+     "source": "0cb0ae89",
+     "text": "Saat memulai BLS pediatrik, gunakan 5 napas penyelamatan awal dan kompresi/ventilasi 15:2 untuk penolong terlatih tanpa jalan napas lanjutan; setelah jalan napas terpasang aman, digunakan kompresi kontinu dengan ventilasi sesuai usia. Konfirmasi berat badan perkiraan versus terukur serta dosis kumulatif/batas maksimum. Tinjauan referensi ini tidak menyertifikasi troli resusitasi lokal, jalur transisi neonatal, atau kompetensi tim."
+    }
+   ]
+  },
+  "ja": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "d34a3124",
+     "text": "対象：新生児移行期を過ぎた乳児、小児および思春期の患者。心停止を臨床的に、またはモニター上のバイタルサイン消失から認識し、蘇生チームを呼び、質の高い CPR と換気を開始し、できるだけ早く自着式除細動パッドを装着する。**適切な呼吸補助にもかかわらず灌流不良を伴う <60/min の徐脈**となった小児では、脈がまだ触知できても胸骨圧迫を開始する。"
+    },
+    {
+     "source": "85f29b14",
+     "text": "ショック適応リズム（VF/無脈性 VT）とショック非適応リズム（PEA/心静止、または灌流不良を伴う高度徐脈）を区別する。2 分間の CPR サイクルを用い、リズム/脈拍の確認は 5 秒未満とする。"
+    },
+    {
+     "source": "3fd45388",
+     "text": "**ショック非適応の心停止：**IV/IO アクセスを確保し、アドレナリン **10 micrograms/kg IV/IO（最大 1 mg）をできるだけ早く**投与し、その後、侵襲的血行動態モニタリングによる指示がない限り **4 min ごと**（2 分間サイクルの一回おき）に反復する。"
+    },
+    {
+     "source": "21d3b05e",
+     "text": "**ショック適応の VF/pVT：**単回ショック **4 J/kg** を行い（成人の機器依存上限を超えないこと。標準的な初回ショックでは通常 120--200 J）、直ちに CPR を 2 min 間再開し、リズムがショック適応である間は 4 J/kg のショック戦略を反復する。>5 回のショックを要する難治性 VF/pVT では、ERC 2025 は **8 J/kg（最大 360 J）**までの段階的増量を認めている。"
+    },
+    {
+     "source": "80697715",
+     "text": "**3 回目のショック後：**アドレナリン **10 micrograms/kg（最大 1 mg）**に加えてアミオダロン **5 mg/kg（最大 300 mg）**を IV/IO 投与する。**5 回目のショック後：**アドレナリンをもう一回投与し、アミオダロン **5 mg/kg（最大 150 mg）**を追加する。アミオダロンが使用できない場合、または施設方針でリドカインを用いる場合は、リドカイン **1 mg/kg IV** が代替となる。"
+    },
+    {
+     "source": "56b0d6c9",
+     "text": "選択された **ERC 2025 詳細版の小児モニター下例外**：既に除細動器が装着されている小児の目撃された VF/pVT 心停止では、各ショック後に迅速に確認しながら、最大 **三回の連続ショック**を行う。三回目の連続ショックが不成功であれば、CPR を開始し **三回目の連続ショック後にアミオダロン**を投与する。最初の**アドレナリンは 4 分後**に投与し、その後は単回ショックを 2 min ごと、アドレナリンを 4 min ごとに継続し、二回目のアミオダロンは **五回目のショック後**に投与する。小児用量を五回目/七回目ショックの方式に移したり、成人の連続ショックのカウント方式を持ち込んだりしてはならない。この例外は目撃のない通常の心停止には適用しない。"
+    },
+    {
+     "source": "49f4e90c",
+     "text": "CPR 中は 100% 酸素、効果的なバッグマスク換気を用い、高度な気道確保はチームが胸骨圧迫を中断せずに留置できる場合にのみ行う。高度な気道確保がなされている場合は波形カプノグラフィを用いる。POCUS は計画された中断中にのみ行い、中断を延長するために用いてはならない。"
+    },
+    {
+     "source": "02b38e2b",
+     "text": "可逆的原因を検索し治療する：低酸素、循環血液量減少/出血、高/低カリウム血症およびその他の代謝性原因、低体温、緊張性気胸、心タンポナーデ、毒物、肺/冠動脈血栓症。大量出血では、晶質液の反復投与ではなく早期の血液製剤投与が必要である。"
+    },
+    {
+     "source": "26e0b978",
+     "text": "ROSC 後は直ちに小児蘇生後ケアに移行する：酸素化/換気の管理、血行動態サポート、血糖/体温/痙攣の管理、および PICU/原因に応じた評価。出生直後の新生児蘇生は新生児蘇生法に従う。"
+    },
+    {
+     "source": "65967cd2",
+     "text": "出典の調整：本モジュールは ERC 2025 の詳細版手順（**4 min ごとのアドレナリン**、**5 回を超えるショック**を要する場合の難治性 VF/pVT 増量）を採用する。RCUK 二月 2026 V6 は 3–5 min ごとのアドレナリンを用い、その簡略版アルゴリズム図では 5 回目のショックから増量するとしている。4 min はその間隔内にあるが、ショックの閾値を黙って混在させてはならない。明示的に選択した一つのチームアルゴリズムと実際の機器上限に従い、アルゴリズム図の平均をとってはならない。"
+    },
+    {
+     "source": "0cb0ae89",
+     "text": "小児 BLS を開始する際、高度な気道確保のない訓練を受けた救助者は、最初に 5 回の人工呼吸を行い、圧迫/換気 15:2 とする。気道確保後は、年齢に応じた換気を伴う連続胸骨圧迫を行う。推定体重と実測体重、および累積用量/最大量を確認する。参照レビューは、施設の蘇生カート、新生児移行期の経路、またはチームの能力を認証するものではない。"
+    }
+   ]
+  },
+  "ko": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "d34a3124",
+     "text": "적용 범위: 신생아 전환기 이후의 영아/소아/청소년. 임상적으로 또는 모니터링 중 활력징후 소실로 심정지를 인지하고, 소생술팀을 호출하며, 고품질 CPR과 환기를 시작하고, 가능한 한 빨리 자가 접착식 제세동 패드를 부착한다. **적절한 호흡 지원에도 불구하고 관류 불량을 동반한 <60/min**의 서맥이 발생한 소아에서는 맥박이 아직 촉지되더라도 흉부압박을 시작한다."
+    },
+    {
+     "source": "85f29b14",
+     "text": "충격 필요 리듬(VF/무맥성 VT)과 충격 불필요 리듬(PEA/무수축 또는 관류 불량을 동반한 중증 서맥)을 구분한다. 2-min CPR 주기를 사용하고 리듬/맥박 확인은 5 s 미만으로 유지한다."
+    },
+    {
+     "source": "3fd45388",
+     "text": "**충격 불필요 심정지:** IV/IO 경로를 확보하고 아드레날린 **10 micrograms/kg IV/IO(최대 1 mg)를 가능한 한 빨리** 투여한 후, 침습적 혈역학 감시에 따라 조정하는 경우가 아니면 **4 min마다**(2-min 주기 한 번 걸러) 반복한다."
+    },
+    {
+     "source": "21d3b05e",
+     "text": "**충격 필요 VF/pVT:** 단일 충격 **4 J/kg**을 시행하고(성인 기기별 상한, 표준 초기 충격의 경우 보통 120--200 J를 초과하지 않는다), 즉시 CPR을 2 min 동안 재개하며, 리듬이 충격 필요 리듬으로 남아 있는 동안 4 J/kg 충격 전략을 반복한다. >5회의 충격이 필요한 불응성 VF/pVT에서는 ERC 2025가 **8 J/kg(최대 360 J)**까지 단계적 증량을 허용한다."
+    },
+    {
+     "source": "80697715",
+     "text": "**3번째 충격 후:** 아드레날린 **10 micrograms/kg(최대 1 mg)**과 아미오다론 **5 mg/kg(최대 300 mg)**을 IV/IO로 투여한다. **5번째 충격 후:** 아드레날린을 한 번 더 투여하고 아미오다론 **5 mg/kg(최대 150 mg)**을 투여한다. 아미오다론을 사용할 수 없거나 지역 정책이 리도카인을 사용하는 경우 리도카인 **1 mg/kg IV**가 대안이다."
+    },
+    {
+     "source": "56b0d6c9",
+     "text": "선택된 **ERC 2025 상세 소아 모니터링 예외**: 이미 제세동기가 부착된 소아에서 목격된 VF/pVT 심정지가 발생하면 **연속 충격을 최대 세 번**까지 시행하고, 매 충격 후 신속히 확인한다. 세 번째 연속 충격 시도가 실패하면 CPR을 시작하고 **세 번째 연속 충격 후 아미오다론**을 투여한다. 첫 **아드레날린은 4분 후**에 투여하고, 이후 단일 충격 2 min마다/아드레날린 4 min마다를 계속하며, 두 번째 아미오다론은 **다섯 번째 충격 후**에 투여한다. 소아 용량을 다섯 번째/일곱 번째 충격 체계로 옮기거나 성인 연속 충격 계수 방식을 도입하지 않는다. 이 예외는 일상적인 비목격 심정지에는 적용되지 않는다."
+    },
+    {
+     "source": "49f4e90c",
+     "text": "CPR 중에는 100% 산소, 효과적인 백-마스크 환기를 사용하고, 전문 기도기는 팀이 압박을 중단하지 않고 삽입할 수 있을 때만 사용한다. 전문 기도기가 삽입되어 있으면 파형 호기말 이산화탄소 측정을 사용한다. POCUS는 계획된 중단 시간에만 시행하며 절대로 중단을 연장해서는 안 된다."
+    },
+    {
+     "source": "02b38e2b",
+     "text": "가역적 원인을 찾아 치료한다: 저산소증, 저혈량/출혈, 고칼륨혈증/저칼륨혈증 및 기타 대사성 원인, 저체온증, 긴장성 기흉, 심낭압전, 독소 및 폐/관상동맥 혈전증. 대량 출혈에는 정질액 반복 투여보다 조기 혈액제제 투여가 필요하다."
+    },
+    {
+     "source": "26e0b978",
+     "text": "ROSC 후에는 즉시 소아 소생 후 치료로 전환한다: 산소화/환기 조절, 혈역학적 지원, 혈당/체온/경련 관리 및 PICU/원인 지향 평가. 출생 직후 신생아 소생술은 신생아 생명 지원을 따른다."
+    },
+    {
+     "source": "65967cd2",
+     "text": "출처 조정: 이 모듈은 상세 ERC 2025 순서를 선택한다(**아드레날린 4 min마다**, **5회 초과 충격**이 필요할 때 불응성 VF/pVT 증량). RCUK February 2026 V6는 3–5 min 간격의 아드레날린을 사용하며 간소화된 도식은 5번째 충격부터의 증량을 명시한다. 4 min은 그 간격 안에 있지만 충격 기준을 암묵적으로 혼합해서는 안 된다. 도식의 평균이 아니라 명시적으로 선택한 하나의 팀 알고리즘과 실제 기기 상한을 따른다."
+    },
+    {
+     "source": "0cb0ae89",
+     "text": "소아 BLS를 시작할 때 전문 기도기가 없는 훈련된 구조자는 초기 구조 호흡 5회와 압박/환기 15:2를 사용한다. 기도가 확보되면 연령에 적합한 환기와 함께 지속적인 압박을 시행한다. 추정 체중과 측정 체중, 누적 용량/최대량을 확인한다. 참고문헌 검토는 지역 소생술 카트, 신생아 전환기 경로 또는 팀 역량을 인증하지 않는다."
+    }
+   ]
+  },
+  "hi": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "d34a3124",
+     "text": "दायरा: नवजात संक्रमण-काल के बाद के शिशु/बच्चे/किशोर। अरेस्ट को नैदानिक रूप से या मॉनिटर पर महत्वपूर्ण संकेतों के लोप से पहचानें, पुनर्जीवन टीम को बुलाएँ, उच्च-गुणवत्ता CPR और वेंटिलेशन शुरू करें, और जितनी जल्दी हो सके स्व-चिपकने वाले डिफ़िब्रिलेटर पैड लगाएँ। जिस बच्चे में **पर्याप्त श्वसन सहायता के बावजूद खराब परफ्यूज़न के साथ <60/min** ब्रैडीकार्डिया हो जाए, उसमें नाड़ी अभी भी महसूस होने पर भी छाती का संपीड़न शुरू करें।"
+    },
+    {
+     "source": "85f29b14",
+     "text": "शॉक-योग्य (VF/नाड़ी-रहित VT) और शॉक-अयोग्य लय (PEA/एसिस्टोल या खराब परफ्यूज़न के साथ गंभीर ब्रैडीकार्डिया) में अंतर करें। 2-min के CPR चक्रों का उपयोग करें और लय/नाड़ी जाँच 5 s से कम रखें।"
+    },
+    {
+     "source": "3fd45388",
+     "text": "**शॉक-अयोग्य अरेस्ट:** IV/IO पहुँच प्राप्त करें और एड्रेनालाईन **10 micrograms/kg IV/IO (अधिकतम 1 mg) जितनी जल्दी हो सके** दें, फिर **हर 4 min** (हर दूसरे 2-min चक्र में) दोहराएँ, जब तक कि इनवेसिव हीमोडायनामिक्स द्वारा निर्देशित न हो।"
+    },
+    {
+     "source": "21d3b05e",
+     "text": "**शॉक-योग्य VF/pVT:** एकल शॉक **4 J/kg** दें (वयस्क डिवाइस-निर्भर अधिकतम सीमा से अधिक न करें, जो मानक प्रारंभिक शॉक के लिए आमतौर पर 120--200 J होती है), तुरंत 2 min के लिए CPR फिर से शुरू करें, और जब तक लय शॉक-योग्य बनी रहे, 4 J/kg शॉक रणनीति दोहराएँ। >5 शॉक की आवश्यकता वाले रिफ्रैक्टरी VF/pVT के लिए, ERC 2025 **8 J/kg (अधिकतम 360 J)** तक चरणबद्ध वृद्धि की अनुमति देता है।"
+    },
+    {
+     "source": "80697715",
+     "text": "**3रे शॉक के बाद:** एड्रेनालाईन **10 micrograms/kg (अधिकतम 1 mg)** के साथ एमियोडेरोन **5 mg/kg (अधिकतम 300 mg)** IV/IO दें। **5वें शॉक के बाद:** एड्रेनालाईन की एक और खुराक के साथ एमियोडेरोन **5 mg/kg (अधिकतम 150 mg)** दें। यदि एमियोडेरोन उपलब्ध नहीं है या स्थानीय नीति लिडोकेन का उपयोग करती है, तो लिडोकेन **1 mg/kg IV** एक विकल्प है।"
+    },
+    {
+     "source": "56b0d6c9",
+     "text": "चयनित **ERC 2025 विस्तृत बाल चिकित्सा मॉनिटर्ड अपवाद**: पहले से डिफ़िब्रिलेटर से जुड़े बच्चे में देखे गए (witnessed) VF/pVT अरेस्ट में, अधिकतम **तीन लगातार (stacked) शॉक** दें, प्रत्येक के बाद तेज़ी से जाँच करें। यदि तीसरा लगातार प्रयास विफल हो जाए, तो CPR शुरू करें और **तीसरे लगातार शॉक के बाद एमियोडेरोन** दें; पहला **एड्रेनालाईन 4 मिनट के बाद** दें, फिर हर 2 min पर एकल शॉक/हर 4 min पर एड्रेनालाईन जारी रखें, और दूसरा एमियोडेरोन **पाँचवें शॉक के बाद** दें। बाल चिकित्सा खुराकों को पाँचवें/सातवें-शॉक योजना में न ले जाएँ और न ही वयस्क stacked-शॉक गणना को आयात करें। यह अपवाद नियमित बिना देखे गए (unwitnessed) अरेस्ट के लिए नहीं है।"
+    },
+    {
+     "source": "49f4e90c",
+     "text": "CPR के दौरान 100% ऑक्सीजन और प्रभावी बैग-मास्क वेंटिलेशन का उपयोग करें, और उन्नत वायुमार्ग केवल तभी जब टीम संपीड़न बाधित किए बिना उसे लगा सके। उन्नत वायुमार्ग लगे होने पर वेवफ़ॉर्म कैप्नोग्राफी का उपयोग करें। POCUS केवल नियोजित विरामों के दौरान करें और विराम को लंबा करने के लिए कभी नहीं।"
+    },
+    {
+     "source": "02b38e2b",
+     "text": "प्रतिवर्ती कारणों को खोजें और उनका उपचार करें: हाइपोक्सिया, हाइपोवोलेमिया/रक्तस्राव, हाइपर-/हाइपोकेलेमिया और अन्य मेटाबोलिक कारण, हाइपोथर्मिया, टेंशन न्यूमोथोरैक्स, टैम्पोनेड, विषाक्त पदार्थ और पल्मोनरी/कोरोनरी थ्रोम्बोसिस। बड़े रक्तस्राव में बार-बार क्रिस्टलॉइड के बजाय शीघ्र रक्त उत्पादों की आवश्यकता होती है।"
+    },
+    {
+     "source": "26e0b978",
+     "text": "ROSC के बाद, तुरंत बाल चिकित्सा पोस्ट-रिससिटेशन देखभाल में जाएँ: नियंत्रित ऑक्सीजनेशन/वेंटिलेशन, हीमोडायनामिक सहायता, ग्लूकोज़/तापमान/दौरा प्रबंधन और PICU/कारण-निर्देशित मूल्यांकन। जन्म के तुरंत बाद नवजात पुनर्जीवन नवजात जीवन सहायता (neonatal life support) का पालन करता है।"
+    },
+    {
+     "source": "65967cd2",
+     "text": "स्रोत सामंजस्य: यह मॉड्यूल विस्तृत ERC 2025 क्रम का चयन करता है (**हर 4 min एड्रेनालाईन**, **5 से अधिक शॉक** की आवश्यकता होने पर रिफ्रैक्टरी VF/pVT में वृद्धि)। RCUK फ़रवरी 2026 V6 3–5 min एड्रेनालाईन का उपयोग करता है और इसका सरलीकृत आरेख 5वें शॉक से वृद्धि बताता है; 4 min उस अंतराल के भीतर आता है, लेकिन शॉक सीमाओं को चुपचाप मिलाया नहीं जाना चाहिए। एक स्पष्ट रूप से चुने गए टीम एल्गोरिदम और वास्तविक डिवाइस अधिकतम सीमा का पालन करें, आरेखों के औसत का नहीं।"
+    },
+    {
+     "source": "0cb0ae89",
+     "text": "बाल चिकित्सा BLS शुरू करते समय, उन्नत वायुमार्ग के बिना प्रशिक्षित प्रदाताओं के लिए 5 प्रारंभिक रेस्क्यू श्वास और 15:2 संपीड़न/वेंटिलेशन का उपयोग करें; वायुमार्ग सुरक्षित हो जाने पर, आयु-उपयुक्त वेंटिलेशन के साथ निरंतर संपीड़न का उपयोग किया जाता है। अनुमानित बनाम मापे गए वजन और संचयी खुराकों/अधिकतम सीमाओं की पुष्टि करें। संदर्भ समीक्षा स्थानीय पुनर्जीवन कार्ट, नवजात संक्रमण मार्ग या टीम दक्षता को प्रमाणित नहीं करती।"
+    }
+   ]
+  },
+  "ar": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "d34a3124",
+     "text": "النطاق: الرضّع والأطفال والمراهقون بعد مرحلة الانتقال الوليدي. تعرّف على توقف القلب سريرياً أو من فقدان العلامات الحيوية على جهاز المراقبة، واستدعِ فريق الإنعاش، وابدأ الإنعاش القلبي الرئوي (CPR) عالي الجودة والتهوية، وألصق وسادات مزيل الرجفان ذاتية اللصق في أقرب وقت ممكن. لدى الطفل الذي يصاب ببطء القلب **<60/min مع تروية ضعيفة رغم الدعم التنفسي الكافي**، ابدأ ضغطات الصدر حتى لو كان النبض لا يزال محسوساً."
+    },
+    {
+     "source": "85f29b14",
+     "text": "ميّز النظم القابلة للصدمة (VF/VT بلا نبض) عن النظم غير القابلة للصدمة (PEA/انعدام الانقباض أو بطء القلب الشديد مع تروية ضعيفة). استخدم دورات CPR مدتها 2-min وأبقِ فحوص النظم/النبض أقل من 5 s."
+    },
+    {
+     "source": "3fd45388",
+     "text": "**توقف القلب غير القابل للصدمة:** احصل على مدخل وريدي/داخل العظم (IV/IO) وأعطِ الأدرينالين **10 micrograms/kg IV/IO (الحد الأقصى 1 mg) في أقرب وقت ممكن**، ثم كرّر **كل 4 min** (كل دورة ثانية من دورات 2-min) ما لم يكن التوجيه بالمراقبة الديناميكية الدموية الغازية."
+    },
+    {
+     "source": "21d3b05e",
+     "text": "**VF/pVT القابل للصدمة:** أعطِ صدمة واحدة **4 J/kg** (لا تتجاوز السقف المعتمد على الجهاز للبالغين، عادةً 120--200 J للصدمات الأولية القياسية)، واستأنف CPR فوراً لمدة 2 min، وكرّر استراتيجية صدمة 4 J/kg طالما بقي النظم قابلاً للصدمة. في VF/pVT المعند الذي يتطلب >5 صدمات، يسمح ERC 2025 بالتصعيد التدريجي حتى **8 J/kg (الحد الأقصى 360 J)**."
+    },
+    {
+     "source": "80697715",
+     "text": "**بعد الصدمة رقم 3:** أعطِ الأدرينالين **10 micrograms/kg (الحد الأقصى 1 mg)** مع الأميودارون **5 mg/kg (الحد الأقصى 300 mg)** IV/IO. **بعد الصدمة رقم 5:** أعطِ جرعة أخرى من الأدرينالين مع الأميودارون **5 mg/kg (الحد الأقصى 150 mg)**. الليدوكائين **1 mg/kg IV** بديل إذا لم يتوفر الأميودارون أو كانت السياسة المحلية تعتمد الليدوكائين."
+    },
+    {
+     "source": "56b0d6c9",
+     "text": "**استثناء ERC 2025 التفصيلي المختار للأطفال تحت المراقبة**: في توقف القلب بـ VF/pVT المشهود لدى طفل موصول مسبقاً بمزيل الرجفان، أعطِ حتى **ثلاث صدمات متتالية**، مع فحص سريع بعد كل منها. إذا فشلت المحاولة المتتالية الثالثة، فابدأ CPR وأعطِ **الأميودارون بعد الصدمة المتتالية الثالثة**؛ وأعطِ أول **أدرينالين بعد 4 minutes**، ثم تابع الصدمات المفردة كل 2 min/الأدرينالين كل 4 min، مع الجرعة الثانية من الأميودارون **بعد الصدمة الخامسة**. لا تنقل جرعات الأطفال إلى مخطط الصدمة الخامسة/السابعة ولا تستورد عدّاد الصدمات المتتالية الخاص بالبالغين. هذا الاستثناء ليس لتوقف القلب غير المشهود الروتيني."
+    },
+    {
+     "source": "49f4e90c",
+     "text": "استخدم الأكسجين 100% أثناء CPR، والتهوية الفعالة بالكيس والقناع، ومجرى الهواء المتقدم فقط عندما يستطيع الفريق وضعه دون مقاطعة الضغطات. استخدم تخطيط ثاني أكسيد الكربون الموجي عند وجود مجرى هواء متقدم. التصوير بالموجات فوق الصوتية في نقطة الرعاية (POCUS) فقط أثناء التوقفات المخطط لها، وأبداً لا يُستخدم لإطالة التوقف."
+    },
+    {
+     "source": "02b38e2b",
+     "text": "ابحث عن الأسباب القابلة للعكس وعالجها: نقص الأكسجة، نقص حجم الدم/النزف، فرط/نقص بوتاسيوم الدم والأسباب الاستقلابية الأخرى، انخفاض حرارة الجسم، استرواح الصدر الضاغط، الاندحاس القلبي، السموم والخثار الرئوي/التاجي. النزف الشديد يتطلب منتجات الدم مبكراً بدلاً من تكرار المحاليل البلورية."
+    },
+    {
+     "source": "26e0b978",
+     "text": "بعد عودة الدورة الدموية التلقائية (ROSC)، انتقل فوراً إلى رعاية ما بعد الإنعاش للأطفال: أكسجة/تهوية مضبوطة، ودعم ديناميكي دموي، وإدارة الغلوكوز/الحرارة/النوبات، وتقييم في وحدة العناية المركزة للأطفال (PICU) موجّه نحو السبب. إنعاش حديثي الولادة مباشرة بعد الولادة يتبع دعم الحياة الوليدي."
+    },
+    {
+     "source": "65967cd2",
+     "text": "مواءمة المصادر: تختار هذه الوحدة تسلسل ERC 2025 التفصيلي (**الأدرينالين كل 4 min**، وتصعيد VF/pVT المعند عند الحاجة إلى **أكثر من 5 صدمات**). يستخدم RCUK فبراير 2026 V6 الأدرينالين كل 3–5 min ويذكر مخططه المبسط التصعيد بدءاً من الصدمة رقم 5؛ تقع 4 min ضمن ذلك المجال، لكن يجب عدم خلط عتبات الصدمات بصمت. اتبع خوارزمية فريق واحدة مختارة صراحةً والسقف الفعلي للجهاز، لا متوسط المخططات."
+    },
+    {
+     "source": "0cb0ae89",
+     "text": "عند بدء دعم الحياة الأساسي للأطفال (BLS)، استخدم 5 أنفاس إنقاذ أولية ونسبة 15:2 للضغطات/التهويات لمقدمي الرعاية المدرَّبين دون مجرى هواء متقدم؛ وبعد تأمينه، تُستخدم ضغطات مستمرة مع تهوية مناسبة للعمر. تحقّق من الوزن المقدَّر مقابل المقيس ومن الجرعات التراكمية/الحدود القصوى. لا تُصادق المراجعة المرجعية على عربة الإنعاش المحلية أو مسار الانتقال الوليدي أو كفاءة الفريق."
+    }
+   ]
+  }
+ }
+}

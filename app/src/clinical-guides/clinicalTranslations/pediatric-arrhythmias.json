@@ -1,0 +1,88 @@
+{
+ "guideId": "pediatric-arrhythmias",
+ "sourcePath": "clinical/modules/special-populations.md",
+ "sourceLanguage": "en",
+ "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e4994385",
+     "text": "Confirmar edad/peso, pulso y perfusión; usar ABCDE pediátrico, monitor/desfibrilador, acceso vascular y ECG de 12 derivaciones cuando no retrase el tratamiento. Corregir hipoxia, fallo ventilatorio, shock, fiebre, dolor, electrolitos y tóxicos. Solicitar precozmente apoyo de cardiología pediátrica/reanimación."
+    },
+    {
+     "source": "dbf29031",
+     "text": "**Bradicardia con mala perfusión:** optimizar primero la oxigenación/ventilación. Si el niño sigue bradicárdico con mala perfusión y FC **<60/min pese a soporte respiratorio adecuado**, iniciar compresiones torácicas. Una vez indicada la RCP, usar la dosis de adrenalina de `pediatric-cardiac-arrest` **10 microgramos/kg IV/IO (máx. 1 mg)**, no la dosis pequeña previa a la parada. En la bradicardia previa a la parada que no cumple el criterio de RCP, considerar adrenalina **1--2 microgramos/kg IV** en bolos pequeños, o una perfusión continua prescrita por un experto con unidad explícita de dosis/tiempo. La atropina se reserva para causas vagales/de conducción seleccionadas: **20 microgramos/kg IV** (hasta los 11 años: máx. 0,5 mg; 12--17 años: 300--600 microgramos, con dosis urgentes mayores solo según experto/protocolo local). La estimulación con marcapasos es poco frecuente y guiada por la etiología (p. ej., bloqueo cardiaco completo/enfermedad del nodo sinusal)."
+    },
+    {
+     "source": "46062fe3",
+     "text": "**TSV estable:** usar maniobras vagales y después adenosina con registro de ECG/desfibrilador preparado. ERC/RCUK 2025: primera dosis **0,1--0,2 mg/kg IV** (máx. 6 mg); si la TSV persiste, **0,3 mg/kg IV** tras al menos 1 min (máximo 12--18 mg según edad/tabla local). La TSV recurrente o refractaria requiere valoración por cardiología pediátrica en lugar de repetir antiarrítmicos empíricos del adulto."
+    },
+    {
+     "source": "9513db0b",
+     "text": "**Taquiarritmia inestable/descompensada:** realizar cardioversión sincronizada sin demora. Empezar con **1 J/kg** (el texto ERC permite 1--2 J/kg) y después duplicar la energía en cada intento sucesivo hasta **4 J/kg**. Usar sedación/analgesia adecuada si está consciente, pero los intentos de acceso IV o la sedación no deben retrasar la cardioversión. En la TSV/TV persistente, considerar **amiodarona 5 mg/kg en perfusión IV lenta (>20 min)** antes de la tercera cardioversión solo con orientación experta."
+    },
+    {
+     "source": "614b9645",
+     "text": "**Taquicardia de QRS ancho:** si hay duda entre TV y TSV, tratar como TV. Evitar el bloqueo reflejo del nodo AV en ritmos irregulares/preexcitados. Torsades de pointes: magnesio **25--50 mg/kg IV** (máx. 2 g) en 10--15 min, repetir una vez si es necesario según ERC/RCUK 2025."
+    },
+    {
+     "source": "877437f3",
+     "text": "Si se pierde el pulso, pasar de inmediato a `pediatric-cardiac-arrest`. No usar energía del adulto ni dosis fijas de fármacos del adulto sin conversión pediátrica por peso y comprobación de dosis máximas. Se excluye la reanimación del recién nacido al nacer."
+    },
+    {
+     "source": "042e9548",
+     "text": "Recomprobado frente a la carpeta de recursos RCUK **febrero 2026, versión 6**, página 10 de arritmias: distinguir los bolos pequeños de adrenalina para la bradicardia con pulso de la dosis de parada cardiaca de **10 microgramos/kg**. No tratar una perfusión como 1–2 microgramos/kg sin unidad de tiempo; el ritmo de perfusión debe proceder de una prescripción experta verificada y de la concentración real."
+    },
+    {
+     "source": "f4c731f4",
+     "text": "Las franjas de edad de la atropina y la amiodarona lenta de aquí son la tabla específica de arritmias, no una tabla genérica de fármacos de urgencia. La bradicardia grave con mala perfusión pese a soporte respiratorio sigue la atención de RCP/parada sin esperar a todos los ensayos farmacológicos. La adenosina debe administrarse como inyección rápida proximal/lavado con monitorización ECG y acceso adecuado; no administrarla en la taquicardia sinusal compensadora ni en un ritmo de QRS ancho irregular incierto."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e4994385",
+     "text": "Confirmar idade/peso, pulso e perfusão; usar ABCDE pediátrico, monitor/desfibrilhador, acesso vascular e ECG de 12 derivações quando isso não atrasar o tratamento. Corrigir hipoxia, falência ventilatória, choque, febre, dor, eletrólitos e tóxicos. Pedir precocemente apoio de cardiologia pediátrica/reanimação."
+    },
+    {
+     "source": "dbf29031",
+     "text": "**Bradicardia com má perfusão:** otimizar primeiro a oxigenação/ventilação. Se a criança se mantiver bradicárdica com má perfusão e FC **<60/min apesar de suporte respiratório adequado**, iniciar compressões torácicas. Uma vez indicada a RCP, usar a dose de adrenalina de `pediatric-cardiac-arrest` **10 microgramas/kg IV/IO (máx. 1 mg)**, não a dose pequena pré-paragem. Na bradicardia pré-paragem que não cumpre o critério de RCP, considerar adrenalina **1--2 microgramas/kg IV** em pequenos bólus, ou uma perfusão contínua prescrita por especialista com unidade explícita de dose/tempo. A atropina reserva-se para causas vagais/de condução selecionadas: **20 microgramas/kg IV** (até aos 11 anos: máx. 0,5 mg; 12--17 anos: 300--600 microgramas, com doses de emergência maiores apenas segundo especialista/protocolo local). O pacing é pouco frequente e orientado pela etiologia (p. ex., bloqueio cardíaco completo/doença do nó sinusal)."
+    },
+    {
+     "source": "46062fe3",
+     "text": "**TSV estável:** usar manobras vagais e depois adenosina com registo de ECG/desfibrilhador preparado. ERC/RCUK 2025: primeira dose **0,1--0,2 mg/kg IV** (máx. 6 mg); se a TSV persistir, **0,3 mg/kg IV** após pelo menos 1 min (máximo 12--18 mg conforme a idade/tabela local). A TSV recorrente ou refratária exige apoio de cardiologia pediátrica em vez de repetir antiarrítmicos empíricos do adulto."
+    },
+    {
+     "source": "9513db0b",
+     "text": "**Taquiarritmia instável/descompensada:** realizar cardioversão sincronizada sem demora. Começar com **1 J/kg** (o texto ERC permite 1--2 J/kg) e depois duplicar a energia em cada tentativa seguinte até **4 J/kg**. Usar sedação/analgesia adequada se consciente, mas as tentativas de acesso IV ou a sedação não devem atrasar a cardioversão. Na TSV/TV persistente, considerar **amiodarona 5 mg/kg em perfusão IV lenta (>20 min)** antes da terceira cardioversão apenas com orientação especializada."
+    },
+    {
+     "source": "614b9645",
+     "text": "**Taquicardia de complexos largos:** se houver dúvida entre TV e TSV, tratar como TV. Evitar o bloqueio reflexo do nó AV em ritmos irregulares/pré-excitados. Torsades de pointes: magnésio **25--50 mg/kg IV** (máx. 2 g) em 10--15 min, repetir uma vez se necessário segundo ERC/RCUK 2025."
+    },
+    {
+     "source": "877437f3",
+     "text": "Se o pulso se perder, passar imediatamente para `pediatric-cardiac-arrest`. Não usar energia do adulto nem doses fixas de fármacos do adulto sem conversão pediátrica por peso e verificação das doses máximas. Exclui-se a reanimação do recém-nascido ao nascer."
+    },
+    {
+     "source": "042e9548",
+     "text": "Reverificado face à pasta de recursos RCUK **fevereiro 2026, versão 6**, página 10 de arritmias: distinguir os pequenos bólus de adrenalina para a bradicardia com pulso da dose de paragem cardíaca de **10 microgramas/kg**. Não tratar uma perfusão como 1–2 microgramas/kg sem unidade de tempo; o débito da perfusão deve provir de uma prescrição especializada verificada e da concentração real."
+    },
+    {
+     "source": "f4c731f4",
+     "text": "Os escalões etários da atropina e a amiodarona lenta aqui são a tabela específica de arritmias, não uma tabela genérica de fármacos de emergência. A bradicardia grave com má perfusão apesar de suporte respiratório segue os cuidados de RCP/paragem sem esperar por todas as tentativas farmacológicas. A adenosina deve ser uma injeção rápida proximal/flush com monitorização ECG e acesso adequado; não a administrar na taquicardia sinusal compensatória nem num ritmo irregular de complexos largos incerto."
+    }
+   ]
+  }
+ }
+}

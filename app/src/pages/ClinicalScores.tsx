@@ -12,6 +12,9 @@ import News2Result from '../components/News2Result';
 import { localRevisionHeaders } from '../lib/individualTransport';
 
 import ScoreDocumentInput from '../components/ScoreDocumentInput';
+import { NihssAssessmentField, NihssAssessmentIntro } from './NihssAssessment';
+import { nihssHelpFor } from './nihss-assessment';
+import { news2SpO2ScaleLabel, visibleScoreOptions, withPresentedOptionLabels } from './score-choice-presentation';
 import type { Field } from '../lib/score-document';
 
 type Score = {id:string;name:string;use:string;measures:string;version?:string;formula?:string;execution_note?:string;source_url:string;fields:Field[]};
@@ -110,13 +113,22 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
         <fieldset className="card p-4"><legend>{t('scores.entry')}</legend>
           {(['manual','document'] as const).map(m=><label key={m} className="me-4 inline-flex min-h-[44px] items-center gap-2"><input type="radio" name="entry" checked={mode===m} onChange={()=>{clear();setMode(m);}}/> {t(m==='manual'?'scores.manual':'scores.document')}</label>)}
         </fieldset>
-        {mode==='document'&&<ScoreDocumentInput key={id+resetId} fields={score.fields} onPick={edit} onValues={v=>{serial.current++;setValues(v);setResult(undefined);setError('');setBusy(false);}}/>}
+        {mode==='document'&&<ScoreDocumentInput key={id+resetId} fields={withPresentedOptionLabels(score.id,score.fields)} onPick={edit} onValues={v=>{serial.current++;setValues(v);setResult(undefined);setError('');setBusy(false);}}/>}
         {extended&&id==='cssrs'?<a className="btn-primary" href={score.source_url} target="_blank" rel="noreferrer">{tr("Abrir C-SSRS oficial","Abrir C-SSRS oficial","Open official C-SSRS","打开官方 C-SSRS")}</a>:<form noValidate onSubmit={e=>void calculate(e)} className="card p-4 space-y-4">
           <p>{t('scores.instructions')}</p>
-          <div className="grid gap-4 md:grid-cols-2">{score.fields.filter(f=>!extended||applicable(score.id,f.key,values)).map(f=><label key={f.key} className="min-w-0"><span className="label" lang={textLang(f.label)}>{local(f.label)}{f.unit?` (${f.unit})`:''}</span>
-            {f.type==='choice'?<select data-field={f.key} className="input" value={values[f.key]||''} onChange={e=>edit(f.key,e.target.value)}><option value="">{t('scores.unrecorded')}</option>{f.options?.map((o,i)=><option key={i} value={JSON.stringify(o.value)} lang={textLang(o.label)}>{local(o.label)}</option>)}</select>:<input data-field={f.key} className="input" inputMode="decimal" value={values[f.key]||''} onChange={e=>edit(f.key,e.target.value)}/>}
+          {score.id === 'nihss' && <NihssAssessmentIntro />}
+          <div className="grid gap-4 md:grid-cols-2">{score.fields.filter(f=>!extended||applicable(score.id,f.key,values)).map(f=>{
+            const help = f.type === 'choice' ? nihssHelpFor(score.id, f.key) : undefined;
+            if (help) return <NihssAssessmentField key={f.key} field={f} help={help} label={local(f.label) + (f.unit ? ' (' + f.unit + ')' : '')}
+              labelLanguage={textLang(f.label)} unrecorded={t('scores.unrecorded')} value={values[f.key] || ''}
+              onChange={value=>edit(f.key,value)} requirement={t(f.optional?'scores.optional':'scores.required')}/>;
+            return <label key={f.key} className="min-w-0"><span className="label" lang={textLang(f.label)}>{local(f.label)}{f.unit?` (${f.unit})`:''}</span>
+            {f.type==='choice'?<select data-field={f.key} className="input" value={values[f.key]||''} onChange={e=>edit(f.key,e.target.value)}><option value="">{t('scores.unrecorded')}</option>{visibleScoreOptions(f.options).map(o=>{
+              const explanation = news2SpO2ScaleLabel(score.id, f.key, o.value);
+              return <option key={JSON.stringify(o.value)} value={JSON.stringify(o.value)} lang={explanation ? 'es' : textLang(o.label)}>{explanation ?? local(o.label)}</option>;
+            })}</select>:<input data-field={f.key} className="input" inputMode="decimal" value={values[f.key]||''} onChange={e=>edit(f.key,e.target.value)}/>}
             <span className="text-xs text-muted">{t(f.optional?'scores.optional':'scores.required')}{f.type==='number'?` · ${t(f.integer?'scores.integer':'scores.finite')}${f.minimum!=null?` ≥ ${f.minimum}`:''}${f.maximum!=null?` ≤ ${f.maximum}`:''}`:''}</span>
-          </label>)}</div>
+          </label>})}</div>
           <div className="flex gap-2"><button className="btn-primary" disabled={busy} type="submit">{t(busy?'scores.calculating':id==='grace-2'?'scores.validateGrace':'scores.calculate')}</button><button className="btn-ghost" type="button" onClick={clear}>{t('scores.reset')}</button></div>
         </form>}
         {result&&<section ref={resultRef} tabIndex={-1} aria-label={t('scores.result')} aria-live="polite" className="card p-4 space-y-3">

@@ -1,0 +1,7 @@
+PASS HC-PLAN-01 two batches: 78 kg superseded, 80 kg pending confirmation, no way to confirm 78 kg
+PASS HC-PT-01/HC-CLASIF-01/HC-LIBRE-02: positive allergy and specific denial kept, no «sin alergias», presenting illness not antecedentes, TEP suspected, O2 as treatment given
+PASS HC-LIBRE-01 Texto libre → Historia → Exportar → Texto libre keeps both batches and the reconciliation (1366 and 390 px)
+PASS confirmation of 80 kg bound to the fingerprint; JSON v0.2.0-draft keeps 78 kg as superseded, runtime_allowed=false
+PASS new weight 82 kg: confirmation and review invalidated, export disabled until a new review
+PASS Nueva nota (explicit, confirmed) starts an empty episode: no batches, no reconciliation carried over
+PASS no page errors; synthetic data only; no external transmission (loopback API)

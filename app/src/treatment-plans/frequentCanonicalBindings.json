@@ -1,0 +1,90 @@
+{
+  "base": "6ffa3649b58cb8b461b978a4ea8de3ff67faf04d",
+  "scope": "Proyecciones de planes del mismo módulo canónico; sin editar módulos ni estados de evidencia",
+  "bindings": [
+    {
+      "key": "asma-adulto",
+      "moduleId": "acute-severe-asthma",
+      "canonicalPath": "clinical/modules/infection-respiratory.md",
+      "file_sha256": "d3608c49aa5206c1f690a6ab0fb951887cc1b154367e368e4acd64ef35d4c2d3",
+      "section_sha256_utf8_lf": "da3322044c213d76da40c8d55d023eeb58ed21635b2c761d5b0f5e3bf8deb3ee"
+    },
+    {
+      "key": "epoc-agudizado",
+      "moduleId": "copd-exacerbation",
+      "canonicalPath": "clinical/modules/infection-respiratory.md",
+      "file_sha256": "d3608c49aa5206c1f690a6ab0fb951887cc1b154367e368e4acd64ef35d4c2d3",
+      "section_sha256_utf8_lf": "90479475addf0fd475b455f8d390047a93921d9c87c79f69ba65329397a8aab5"
+    },
+    {
+      "key": "nac-no-grave",
+      "moduleId": "emergency-infectious-diseases",
+      "canonicalPath": "clinical/modules/infection-respiratory.md",
+      "file_sha256": "d3608c49aa5206c1f690a6ab0fb951887cc1b154367e368e4acd64ef35d4c2d3",
+      "section_sha256_utf8_lf": "faf6ea2dd0590aa94ba5d1372d026934658b8931131e8325450524b46105b646"
+    },
+    {
+      "key": "cistitis-no-complicada",
+      "moduleId": "urologic-emergencies",
+      "canonicalPath": "clinical/modules/renal-metabolic.md",
+      "file_sha256": "4be10d716ce5bc5144f5e244b149cf950697502efc2cfdbbc9ee76cd7f9c41dd",
+      "section_sha256_utf8_lf": "6d05093a5f90134f87778dc378409c342db489676e33a11aae0dc249e3adfcf7"
+    },
+    {
+      "key": "pielonefritis-estable",
+      "moduleId": "urologic-emergencies",
+      "canonicalPath": "clinical/modules/renal-metabolic.md",
+      "file_sha256": "4be10d716ce5bc5144f5e244b149cf950697502efc2cfdbbc9ee76cd7f9c41dd",
+      "section_sha256_utf8_lf": "6d05093a5f90134f87778dc378409c342db489676e33a11aae0dc249e3adfcf7"
+    },
+    {
+      "key": "colico-renal",
+      "moduleId": "urologic-emergencies",
+      "canonicalPath": "clinical/modules/renal-metabolic.md",
+      "file_sha256": "4be10d716ce5bc5144f5e244b149cf950697502efc2cfdbbc9ee76cd7f9c41dd",
+      "section_sha256_utf8_lf": "6d05093a5f90134f87778dc378409c342db489676e33a11aae0dc249e3adfcf7"
+    },
+    {
+      "key": "lumbalgia-aguda",
+      "moduleId": "acute-musculoskeletal-pain",
+      "canonicalPath": "clinical/modules/trauma-surgical.md",
+      "file_sha256": "700c0f4edf295f81a609f0a667e38f9324d66dacbd04f65c304b695c1b5f5f58",
+      "section_sha256_utf8_lf": "725f8b97d14cbf4fec57727416e5817d3e901da90a65a8211078224b559fbf63"
+    },
+    {
+      "key": "migrana-aguda",
+      "moduleId": "headache-sah",
+      "canonicalPath": "clinical/modules/neurologic.md",
+      "file_sha256": "c01227ff111e193af2f6f615c8415e7b6354fe32e6812c927d62c4b7917f59ca",
+      "section_sha256_utf8_lf": "f5c48a0aecc6af22abf6259f0389be75ac0f9de26ef869a51b1785f917d7d45b"
+    },
+    {
+      "key": "urticaria-aguda",
+      "moduleId": "dermatology-severe",
+      "canonicalPath": "clinical/modules/infection-respiratory.md",
+      "file_sha256": "d3608c49aa5206c1f690a6ab0fb951887cc1b154367e368e4acd64ef35d4c2d3",
+      "section_sha256_utf8_lf": "400713dc873fa2c66aed028e8a5571e28aa4577dbe8ee5bd949b718175744d1a"
+    },
+    {
+      "key": "anafilaxia-adulto",
+      "moduleId": "anaphylaxis",
+      "canonicalPath": "clinical/modules/infection-respiratory.md",
+      "file_sha256": "d3608c49aa5206c1f690a6ab0fb951887cc1b154367e368e4acd64ef35d4c2d3",
+      "section_sha256_utf8_lf": "b221531d3844cc8bb26bab370c0783cb564576145024ce14e2e56b3b15341fd9"
+    },
+    {
+      "key": "hipoglucemia-adulto",
+      "moduleId": "endocrine-metabolic",
+      "canonicalPath": "clinical/modules/renal-metabolic.md",
+      "file_sha256": "4be10d716ce5bc5144f5e244b149cf950697502efc2cfdbbc9ee76cd7f9c41dd",
+      "section_sha256_utf8_lf": "9c45a16d83f6818173da595ca0dcc71569502ec99a230e17ddd51a0c7dd410e3"
+    },
+    {
+      "key": "gastroenteritis-adulto",
+      "moduleId": "emergency-infectious-diseases",
+      "canonicalPath": "clinical/modules/infection-respiratory.md",
+      "file_sha256": "d3608c49aa5206c1f690a6ab0fb951887cc1b154367e368e4acd64ef35d4c2d3",
+      "section_sha256_utf8_lf": "faf6ea2dd0590aa94ba5d1372d026934658b8931131e8325450524b46105b646"
+    }
+  ]
+}

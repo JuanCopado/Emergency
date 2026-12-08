@@ -117,6 +117,7 @@ it('captures the actual App export payload after replacing final tests/course wh
   render(<MemoryRouter initialEntries={['/clinical-note']}><SettingsProvider><App /></SettingsProvider></MemoryRouter>);
   const user = userEvent.setup();
   await screen.findByTestId('note-tab-history');
+  tab('history');
   fireEvent.change(screen.getByLabelText('Edad'), { target: { value: '40' } });
   fireEvent.change(screen.getByLabelText('Motivo de consulta'), { target: { value: 'F09 caso sintético, sin paciente real.' } });
 

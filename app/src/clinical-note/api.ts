@@ -105,6 +105,12 @@ export async function acceptClinicalUpload(
   });
 }
 
+// HC-EXPORT-SERVER (Work retest C1): the server attests the reviewed history text, its version/hash and the exact text
+// appended after it; export refuses any other text.
+export async function attestHistoryReview(body:{reviewed_text:string;version:string;hash:string;report:string}){
+  return postJson<{attestation:string}>('/api/clinical-note/history-review/attest',body);
+}
+
 export async function preflightClinicalNote(note:ClinicalNotePayload){
   return postJson<{blocked:boolean;findings:{severity:string;code:string;message:string}[]}>('/api/clinical-note/preflight',{note});
 }

@@ -1,0 +1,788 @@
+{
+ "guideId": "pediatric-electrolyte-emergencies",
+ "sourcePath": "clinical/modules/special-populations.md",
+ "sourceLanguage": "en",
+ "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "4abaac89",
+     "text": "Alcance: urgencias agudas de electrolitos/glucosa en niños tras la transición neonatal. Confirmar edad, peso, ECG, función renal, glucosa y estado ácido-base; tratar la fisiología con riesgo vital antes de esperar una muestra repetida cuando el escenario clínico es convincente."
+    },
+    {
+     "source": "46cfa8bc",
+     "text": "**Hiperpotasemia:** suspender las fuentes de potasio, monitorizar el ECG de forma continua en los casos moderados/graves y repetir la muestra cuando sea factible sin retrasar el tratamiento. Un ECG normal **no** excluye el riesgo de arritmia."
+    },
+    {
+     "source": "7cd0ecb0",
+     "text": "**Estabilización de membrana en hiperpotasemia con riesgo vital/cambios en el ECG:** gluconato cálcico al 10 % **0,68 mL/kg (0,15 mmol/kg), máx. 30 mL** IV/IO; o cloruro cálcico al 10 % **0,2 mL/kg (0,14 mmol/kg), máx. 10 mL**. Administrar en **2–5 min si inestable** o **15–20 min si estable**, con monitorización cardiaca continua. El calcio no reduce el potasio sérico."
+    },
+    {
+     "source": "f9436778",
+     "text": "**Redistribuir el potasio al interior celular:** hiperpotasemia grave: glucosa al 10 % **5 mL/kg IV** (el bolo del RCH especifica **si no hay hiponatremia**) más insulina de acción corta **0,1 unidades/kg IV, máx. 10 unidades**, administradas juntas; vigilar la glucosa cada 30–60 min y continuar el tratamiento insulina/glucosa elegido con apoyo sénior. Con hiponatremia, elegir un fluido con glucosa adecuado en lugar de copiar el bolo solo de glucosa. Cargar la pequeña dosis de insulina desde una dilución verificada, no directamente de un vial concentrado. Salbutamol nebulizado: **2,5 mg si ≤25 kg**, **5 mg si >25 kg**; los casos graves pueden requerir dosis totales mayores con monitorización sénior. El bicarbonato sódico se reserva para la acidosis metabólica concurrente, no para la hiperpotasemia rutinaria."
+    },
+    {
+     "source": "28e52feb",
+     "text": "**Hipopotasemia:** se prefiere la reposición oral/enteral cuando sea segura. KCl oral agudo **1–2 mmol/kg/dosis, máx. 20 mmol/dosis**; volver a medir antes de repetir, con un techo habitual de **5 mmol/kg/día, máx. 50 mmol/día** en la guía pediátrica citada."
+    },
+    {
+     "source": "3d318e0d",
+     "text": "**El potasio IV es de alto riesgo:** usar bomba de perfusión y monitorización ECG cuando esté indicada. Planta general: **0,2 mmol/kg/h durante 3 h, máx. 10 mmol/h**. Cuidados críticos: **0,4 mmol/kg/h durante 1–2 h, máx. 20 mmol/h**, que suele requerir acceso central/protocolo concentrado. Nunca administrar potasio IV en bolo y nunca lavar una vía que contenga potasio."
+    },
+    {
+     "source": "5f8a063c",
+     "text": "**Hipomagnesemia:** leve/asintomática -> magnesio oral/enteral cuando sea posible. Guía pediátrica del RCH: **0,1–0,2 mmol/kg VO tres veces al día**, aumentando si es necesario/tolerado; casos sintomáticos graves -> magnesio IV **0,1–0,2 mmol/kg, hasta 0,4 mmol/kg, máx. 8 mmol**, en general en **2–4 h**, más rápido solo en urgencias graves monitorizadas."
+    },
+    {
+     "source": "ad3c3a63",
+     "text": "**Hipocalcemia sintomática aguda (>28 días):** gluconato cálcico al 10 % **0,3–0,6 mL/kg IV (0,07–0,13 mmol de calcio/kg) en 5–10 min** con monitorización ECG. Como referencia urgente sencilla, **0,5 mL/kg = unos 0,11 mmol/kg** está dentro del intervalo pediátrico autorizado. Evitar la extravasación; usar una vena gruesa/acceso central cuando sea posible. No pasar calcio por la misma vía que ceftriaxona cuando haya riesgo de precipitación."
+    },
+    {
+     "source": "46d54b8e",
+     "text": "**Hipernatremia:** derivar a `pediatric-iv-fluid-therapy`. El déficit de agua hipernatrémico moderado suele corregirse con cloruro sódico al 0,9 % + glucosa al 5 % en **48 h**, buscando un descenso del sodio **≤0,5 mmol/L/h y ≤10–12 mmol/L/24 h**. La hipernatremia grave (≥170 mmol/L) requiere apoyo experto/UCI y puede necesitar una corrección más lenta."
+    },
+    {
+     "source": "042d823d",
+     "text": "**Hiponatremia sintomática aguda:** la guía pediátrica de fluidos IV de NICE respalda **cloruro sódico al 2,7 % 2 mL/kg, máx. 100 mL, en 10–15 min**; repetir una vez si persisten los síntomas y valorar un tercer bolo tras comprobar el sodio si sigue sintomático. Medir el sodio al menos cada hora durante la corrección aguda. No tratar la encefalopatía hiponatrémica solo con restricción hídrica."
+    },
+    {
+     "source": "134ec901",
+     "text": "**Hipoglucemia grave:** si la corrección enteral no es segura o posible, glucosa al 10 % **2 mL/kg IV/IO**; volver a comprobar pronto y continuar con hidratos de carbono de absorción lenta o fluido de mantenimiento con glucosa mientras se trata la causa. La vía pediátrica del estado epiléptico conserva su regla HSE separada de glucosa al 10 % 3 mL/kg y no debe fusionarse en silencio."
+    },
+    {
+     "source": "4bdf1453",
+     "text": "Reevaluar siempre tras la intervención sobre electrolitos: ECG, estado neurológico, electrolitos/glucosa repetidos, diuresis y función renal. Comprobar las alteraciones asociadas (en especial el magnesio con las alteraciones de potasio/calcio) y suspender/ralentizar la reposición si los valores se corrigen demasiado rápido o aparecen signos de sobrecarga/toxicidad."
+    },
+    {
+     "source": "7e57fc0e",
+     "text": "**Seguridad de concentración/vía:** el rescate de NICE es específicamente salino al 2,7 %; el mismo volumen al 3 % no es intercambiable. El gluconato cálcico y el cloruro cálcico al 10 % no contienen los mismos mmol/mL y no son intercambiables mL por mL. No pasar calcio simultáneamente con bicarbonato. Sumar el potasio de todas las perfusiones/nutrición/reposición y volver a medirlo antes de más reposición; el GREEN de esta referencia no certifica ninguna mezcla local en bomba ni compatibilidad."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "4abaac89",
+     "text": "Âmbito: emergências agudas de eletrólitos/glicose em crianças após a transição neonatal. Confirmar idade, peso, ECG, função renal, glicemia e estado ácido-base; tratar a fisiologia com risco de vida antes de esperar por uma amostra repetida quando o cenário clínico é convincente."
+    },
+    {
+     "source": "46cfa8bc",
+     "text": "**Hipercaliemia:** suspender as fontes de potássio, monitorizar o ECG de forma contínua nos casos moderados/graves e repetir a amostra quando exequível sem atrasar o tratamento. Um ECG normal **não** exclui o risco de arritmia."
+    },
+    {
+     "source": "7cd0ecb0",
+     "text": "**Estabilização de membrana na hipercaliemia com risco de vida/alterações no ECG:** gluconato de cálcio a 10 % **0,68 mL/kg (0,15 mmol/kg), máx. 30 mL** IV/IO; ou cloreto de cálcio a 10 % **0,2 mL/kg (0,14 mmol/kg), máx. 10 mL**. Administrar em **2–5 min se instável** ou **15–20 min se estável**, com monitorização cardíaca contínua. O cálcio não baixa o potássio sérico."
+    },
+    {
+     "source": "f9436778",
+     "text": "**Redistribuir o potássio para o interior das células:** hipercaliemia grave: glicose a 10 % **5 mL/kg IV** (o bólus do RCH especifica **se não houver hiponatremia**) mais insulina de ação curta **0,1 unidades/kg IV, máx. 10 unidades**, administradas em conjunto; vigiar a glicemia a cada 30–60 min e continuar o tratamento insulina/glicose escolhido com apoio sénior. Com hiponatremia, escolher um fluido com glicose adequado em vez de copiar o bólus só de glicose. Aspirar a pequena dose de insulina a partir de uma diluição verificada, não diretamente de um frasco concentrado. Salbutamol nebulizado: **2,5 mg se ≤25 kg**, **5 mg se >25 kg**; os casos graves podem exigir doses totais maiores com monitorização sénior. O bicarbonato de sódio reserva-se para a acidose metabólica concomitante, não para a hipercaliemia de rotina."
+    },
+    {
+     "source": "28e52feb",
+     "text": "**Hipocaliemia:** prefere-se a reposição oral/entérica quando segura. KCl oral agudo **1–2 mmol/kg/dose, máx. 20 mmol/dose**; voltar a medir antes de repetir, com um teto habitual de **5 mmol/kg/dia, máx. 50 mmol/dia** na orientação pediátrica citada."
+    },
+    {
+     "source": "3d318e0d",
+     "text": "**O potássio IV é de alto risco:** usar bomba de perfusão e monitorização ECG quando indicado. Enfermaria geral: **0,2 mmol/kg/h durante 3 h, máx. 10 mmol/h**. Cuidados intensivos: **0,4 mmol/kg/h durante 1–2 h, máx. 20 mmol/h**, geralmente com acesso central/protocolo concentrado. Nunca administrar potássio IV em bólus e nunca fazer flush de uma linha com potássio."
+    },
+    {
+     "source": "5f8a063c",
+     "text": "**Hipomagnesemia:** ligeira/assintomática -> magnésio oral/entérico quando possível. Orientação pediátrica do RCH: **0,1–0,2 mmol/kg PO três vezes por dia**, aumentando se necessário/tolerado; casos sintomáticos graves -> magnésio IV **0,1–0,2 mmol/kg, até 0,4 mmol/kg, máx. 8 mmol**, em geral em **2–4 h**, mais rápido apenas em emergências graves monitorizadas."
+    },
+    {
+     "source": "ad3c3a63",
+     "text": "**Hipocalcemia sintomática aguda (>28 dias):** gluconato de cálcio a 10 % **0,3–0,6 mL/kg IV (0,07–0,13 mmol de cálcio/kg) em 5–10 min** com monitorização ECG. Como referência urgente simples, **0,5 mL/kg = cerca de 0,11 mmol/kg** está dentro do intervalo pediátrico autorizado. Evitar o extravasamento; usar veia de grande calibre/acesso central quando possível. Não administrar cálcio na mesma linha que a ceftriaxona quando houver risco de precipitação."
+    },
+    {
+     "source": "46d54b8e",
+     "text": "**Hipernatremia:** encaminhar para `pediatric-iv-fluid-therapy`. O défice de água hipernatrémico moderado corrige-se habitualmente com cloreto de sódio a 0,9 % + glicose a 5 % em **48 h**, visando descida do sódio **≤0,5 mmol/L/h e ≤10–12 mmol/L/24 h**. A hipernatremia grave (≥170 mmol/L) exige apoio especializado/UCI e pode necessitar de correção mais lenta."
+    },
+    {
+     "source": "042d823d",
+     "text": "**Hiponatremia sintomática aguda:** a orientação pediátrica NICE de fluidos IV suporta **cloreto de sódio a 2,7 % 2 mL/kg, máx. 100 mL, em 10–15 min**; repetir uma vez se os sintomas persistirem e ponderar um terceiro bólus após verificar o sódio se continuar sintomático. Medir o sódio pelo menos de hora a hora durante a correção aguda. Não tratar a encefalopatia hiponatrémica apenas com restrição hídrica."
+    },
+    {
+     "source": "134ec901",
+     "text": "**Hipoglicemia grave:** se a correção entérica não for segura ou possível, glicose a 10 % **2 mL/kg IV/IO**; reavaliar rapidamente e continuar com hidratos de carbono de absorção lenta ou fluido de manutenção com glicose enquanto se trata a causa. A via pediátrica do estado de mal epilético mantém a sua regra HSE separada de glicose a 10 % 3 mL/kg e não deve ser fundida silenciosamente."
+    },
+    {
+     "source": "4bdf1453",
+     "text": "Reavaliar sempre após a intervenção em eletrólitos: ECG, estado neurológico, eletrólitos/glicemia repetidos, débito urinário e função renal. Verificar as alterações associadas (sobretudo o magnésio com as alterações de potássio/cálcio) e suspender/abrandar a reposição se os valores corrigirem demasiado depressa ou surgirem sinais de sobrecarga/toxicidade."
+    },
+    {
+     "source": "7e57fc0e",
+     "text": "**Segurança de concentração/linha:** o resgate NICE é especificamente soro salino a 2,7 %; o mesmo volume a 3 % não é intercambiável. O gluconato de cálcio e o cloreto de cálcio a 10 % não contêm os mesmos mmol/mL e não são intercambiáveis mL a mL. Não administrar cálcio em simultâneo com bicarbonato. Somar o potássio de todas as perfusões/nutrição/reposição e voltar a medi-lo antes de mais reposição; o GREEN desta referência não certifica nenhuma mistura local em bomba nem compatibilidade."
+    }
+   ]
+  },
+  "zh": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "4abaac89",
+     "text": "范围：新生儿过渡期以后儿童的急性电解质或血糖急症。确认年龄、体重、心电图、肾功能、血糖和酸碱状态；临床情景明确时，先处理危及生命的生理紊乱，不要等待实验室复查结果。"
+    },
+    {
+     "source": "46cfa8bc",
+     "text": "**高钾血症：**停止一切钾来源；中重度病例持续心电监护，并在不延误治疗的前提下尽可能复查样本。心电图正常**不能**排除心律失常风险。"
+    },
+    {
+     "source": "7cd0ecb0",
+     "text": "**危及生命的高钾血症或心电图改变时稳定细胞膜：**10% 葡萄糖酸钙 **0.68 mL/kg（0.15 mmol/kg），最大 30 mL** 静脉/骨内注射；或 10% 氯化钙 **0.2 mL/kg（0.14 mmol/kg），最大 10 mL**。**不稳定时用时 2--5 min**，**稳定时用时 15--20 min**，并持续心脏监护。钙剂不降低血钾。"
+    },
+    {
+     "source": "f9436778",
+     "text": "**促使钾向细胞内转移：**严重高钾血症：10% 葡萄糖 **5 mL/kg 静脉注射**（RCH 推注注明**无低钠血症时**）加短效胰岛素 **0.1 单位/kg 静脉注射，最大 10 单位**，两者同时给予；每 30--60 min 监测血糖，并在上级医师指导下继续所选的胰岛素/葡萄糖治疗。存在低钠血症时，应选择合适的含葡萄糖液体，而不是照搬单纯葡萄糖推注。小剂量胰岛素须从经核实的稀释液中抽取，不可直接从浓缩药瓶抽取。雾化沙丁胺醇：**≤25 kg 用 2.5 mg**，**>25 kg 用 5 mg**；重症在上级医师监护下可能需要更高的总剂量。碳酸氢钠仅用于合并代谢性酸中毒，不是高钾血症的常规治疗。"
+    },
+    {
+     "source": "28e52feb",
+     "text": "**低钾血症：**安全时首选口服/肠内补充。急性口服 KCl **1--2 mmol/kg/次，最大 20 mmol/次**；重复前复查，所引儿科指南的通常上限为 **5 mmol/kg/天，最大 50 mmol/天**。"
+    },
+    {
+     "source": "3d318e0d",
+     "text": "**静脉补钾属高风险：**使用输液泵，有指征时心电监护。普通病房：**0.2 mmol/kg/h，持续 3 h，最大 10 mmol/h**。重症监护：**0.4 mmol/kg/h，持续 1--2 h，最大 20 mmol/h**，通常需中心静脉通路和浓缩液方案。绝不可静脉推注钾，也绝不可冲洗含钾的输液管路。"
+    },
+    {
+     "source": "5f8a063c",
+     "text": "**低镁血症：**轻度或无症状 -> 尽可能口服/肠内补镁。RCH 儿科指南：**0.1--0.2 mmol/kg 口服，每日三次**，需要且可耐受时加量；重度有症状病例 -> 静脉镁 **0.1--0.2 mmol/kg，最高 0.4 mmol/kg，最大 8 mmol**，一般用时 **2--4 h**，仅在严重且有监护的急症时加快。"
+    },
+    {
+     "source": "ad3c3a63",
+     "text": "**急性有症状低钙血症（>28 天）：**10% 葡萄糖酸钙 **0.3--0.6 mL/kg 静脉注射（0.07--0.13 mmol 钙/kg），用时 5--10 min**，同时心电监护。作为简易急救参考，**0.5 mL/kg = 约 0.11 mmol/kg** 在批准的儿科剂量范围内。避免外渗；尽可能使用粗大静脉或中心静脉。存在沉淀风险时，不要与头孢曲松经同一管路输注钙剂。"
+    },
+    {
+     "source": "46d54b8e",
+     "text": "**高钠血症：**转至 `pediatric-iv-fluid-therapy`。中度高钠性失水通常用 0.9% 氯化钠 + 5% 葡萄糖在 **48 h** 内纠正，目标血钠下降 **≤0.5 mmol/L/h 且 ≤10--12 mmol/L/24 h**。重度高钠血症（≥170 mmol/L）需专家/ICU 参与，可能需要更慢的纠正。"
+    },
+    {
+     "source": "042d823d",
+     "text": "**急性有症状低钠血症：**NICE 儿科静脉补液指南支持 **2.7% 氯化钠 2 mL/kg，最大 100 mL，用时 10--15 min**；症状持续可重复一次，若仍有症状，查血钠后考虑第三次推注。急性纠正期间至少每小时测血钠。不要只靠限液治疗低钠性脑病。"
+    },
+    {
+     "source": "134ec901",
+     "text": "**严重低血糖：**若肠内纠正不安全或不可行，10% 葡萄糖 **2 mL/kg 静脉/骨内注射**；及时复查，随后给予缓释碳水化合物或含葡萄糖的维持液，同时治疗病因。儿科癫痫持续状态路径保留其单独的 HSE 10% 葡萄糖 3 mL/kg 规则，不得在不说明的情况下合并。"
+    },
+    {
+     "source": "4bdf1453",
+     "text": "电解质干预后务必复评：心电图、神经系统状态、复查电解质/血糖、尿量和肾功能。检查伴随异常（尤其是钾或钙紊乱时的镁），若数值纠正过快或出现超负荷/中毒征象，停止或减慢补充。"
+    },
+    {
+     "source": "7e57fc0e",
+     "text": "**浓度与管路安全：**NICE 抢救专指 2.7% 盐水；同等容量的 3% 盐水不可互换。10% 的葡萄糖酸钙与氯化钙所含 mmol/mL 不同，不能按 mL 等量互换。不要与碳酸氢盐同时输注钙剂。汇总所有输液、营养和补充中的钾，并在进一步补充前复查；本参考的 GREEN 不认证任何本地泵用混合液或配伍。"
+    }
+   ]
+  },
+  "fr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "4abaac89",
+     "text": "Champ : urgences électrolytiques/glycémiques aiguës chez l'enfant au-delà de la transition néonatale. Confirmer l'âge, le poids, l'ECG, la fonction rénale, la glycémie et l'état acido-basique ; traiter la physiologie menaçant le pronostic vital avant d'attendre un nouvel échantillon de laboratoire lorsque le tableau clinique est convaincant."
+    },
+    {
+     "source": "46cfa8bc",
+     "text": "**Hyperkaliémie :** arrêter les apports de potassium, assurer une surveillance ECG continue dans les cas modérés/graves et répéter le prélèvement si possible sans retarder le traitement. Un ECG normal n'exclut **pas** le risque d'arythmie."
+    },
+    {
+     "source": "7cd0ecb0",
+     "text": "**Stabilisation membranaire en cas d'hyperkaliémie menaçant le pronostic vital/de modification ECG :** gluconate de calcium 10% **0.68 mL/kg (0.15 mmol/kg), max 30 mL** IV/IO ; ou chlorure de calcium 10% **0.2 mL/kg (0.14 mmol/kg), max 10 mL**. Administrer en **2--5 min si instable** ou en **15--20 min si stable**, sous surveillance cardiaque continue. Le calcium ne fait pas baisser la kaliémie."
+    },
+    {
+     "source": "f9436778",
+     "text": "**Transfert intracellulaire du potassium :** hyperkaliémie grave : glucose 10% **5 mL/kg IV** (le bolus RCH précise **en l'absence d'hyponatrémie**) plus insuline d'action rapide **0.1 unité/kg IV, max 10 unités**, administrés ensemble ; surveiller la glycémie toutes les 30--60 min et poursuivre le traitement insuline/glucose choisi avec l'avis d'un senior. En cas d'hyponatrémie, choisir un soluté glucosé approprié plutôt que de reproduire le bolus de glucose seul. Prélever la petite dose d'insuline à partir d'une dilution vérifiée, pas directement dans un flacon concentré. Salbutamol nébulisé : **2.5 mg si <=25 kg**, **5 mg si >25 kg** ; les cas graves peuvent nécessiter des doses totales plus élevées sous surveillance senior. Le bicarbonate de sodium est réservé à l'acidose métabolique associée, pas à l'hyperkaliémie de routine."
+    },
+    {
+     "source": "28e52feb",
+     "text": "**Hypokaliémie :** la supplémentation orale/entérale est préférée lorsqu'elle est sûre. KCl oral aigu **1--2 mmol/kg/dose, max 20 mmol/dose** ; recontrôler avant de répéter, avec un plafond habituel de **5 mmol/kg/jour, max 50 mmol/jour** dans la recommandation pédiatrique citée."
+    },
+    {
+     "source": "3d318e0d",
+     "text": "**Le potassium IV est à haut risque :** utiliser une pompe à perfusion et une surveillance ECG si indiquée. Service général : **0.2 mmol/kg/h pendant 3 h, max 10 mmol/h**. Soins critiques : **0.4 mmol/kg/h pendant 1--2 h, max 20 mmol/h**, nécessitant généralement un accès central/un protocole concentré. Ne jamais administrer le potassium en bolus IV et ne jamais rincer une ligne contenant du potassium."
+    },
+    {
+     "source": "5f8a063c",
+     "text": "**Hypomagnésémie :** légère/asymptomatique -> magnésium oral/entéral si possible. Recommandation pédiatrique RCH : **0.1--0.2 mmol/kg PO trois fois par jour**, à augmenter si nécessaire/toléré ; cas symptomatiques graves -> magnésium IV **0.1--0.2 mmol/kg, jusqu'à 0.4 mmol/kg, max 8 mmol**, généralement en **2--4 h**, plus rapidement seulement pour les urgences graves surveillées."
+    },
+    {
+     "source": "ad3c3a63",
+     "text": "**Hypocalcémie aiguë symptomatique (>28 jours) :** gluconate de calcium 10% **0.3--0.6 mL/kg IV (0.07--0.13 mmol calcium/kg) en 5--10 min** sous surveillance ECG. Comme référence d'urgence simple, **0.5 mL/kg = environ 0.11 mmol/kg** se situe dans la fourchette pédiatrique autorisée. Éviter l'extravasation ; utiliser si possible une grosse veine/un accès central. Ne pas passer le calcium dans la même ligne que la ceftriaxone lorsqu'un risque de précipitation existe."
+    },
+    {
+     "source": "46d54b8e",
+     "text": "**Hypernatrémie :** orienter vers `pediatric-iv-fluid-therapy`. Un déficit hydrique hypernatrémique modéré est généralement corrigé par chlorure de sodium 0.9% + glucose 5% sur **48 h**, en visant une baisse de la natrémie **<=0.5 mmol/L/h et <=10--12 mmol/L/24 h**. Une hypernatrémie grave (>=170 mmol/L) nécessite un avis expert/de réanimation et peut exiger une correction plus lente."
+    },
+    {
+     "source": "042d823d",
+     "text": "**Hyponatrémie aiguë symptomatique :** la recommandation pédiatrique NICE sur les solutés IV soutient **chlorure de sodium 2.7% 2 mL/kg, max 100 mL, en 10--15 min** ; répéter une fois si les symptômes persistent et envisager un troisième bolus après contrôle de la natrémie si toujours symptomatique. Mesurer la natrémie au moins toutes les heures pendant la correction aiguë. Ne pas traiter l'encéphalopathie hyponatrémique par la seule restriction hydrique."
+    },
+    {
+     "source": "134ec901",
+     "text": "**Hypoglycémie grave :** si la correction entérale est dangereuse/impossible, glucose 10% **2 mL/kg IV/IO** ; recontrôler rapidement puis poursuivre avec des glucides à libération lente ou un soluté d'entretien glucosé tout en traitant la cause. Le parcours pédiatrique de l'état de mal épileptique conserve sa règle HSE distincte de glucose 10% 3 mL/kg et ne doit pas être fusionné en silence."
+    },
+    {
+     "source": "4bdf1453",
+     "text": "Toujours réévaluer après une intervention électrolytique : ECG, état neurologique, nouveaux électrolytes/glycémie, diurèse et fonction rénale. Rechercher les anomalies associées (surtout le magnésium en cas de troubles du potassium/calcium) et arrêter/ralentir la supplémentation si les valeurs se corrigent trop vite ou si des signes de surcharge/toxicité apparaissent."
+    },
+    {
+     "source": "7e57fc0e",
+     "text": "**Sécurité concentration/ligne :** le traitement de secours NICE est spécifiquement du sérum salé 2.7% ; le même volume à 3% n'est pas interchangeable. Le gluconate de calcium et le chlorure de calcium 10% ne contiennent pas les mêmes mmol/mL et ne sont pas interchangeables mL pour mL. Ne pas passer le calcium simultanément avec le bicarbonate. Additionner le potassium de toutes les perfusions/nutrition/supplémentations et le recontrôler avant toute nouvelle supplémentation ; aucun mélange de pompe local ni compatibilité n'est certifié par le statut GREEN de cette référence."
+    }
+   ]
+  },
+  "de": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "4abaac89",
+     "text": "Geltungsbereich: akute Elektrolyt-/Glucosenotfälle bei Kindern jenseits der neonatalen Übergangsphase. Alter, Gewicht, EKG, Nierenfunktion, Glucose und Säure-Basen-Status bestätigen; lebensbedrohliche Physiologie behandeln, statt auf eine Laborwiederholung zu warten, wenn das klinische Bild überzeugend ist."
+    },
+    {
+     "source": "46cfa8bc",
+     "text": "**Hyperkaliämie:** Kaliumzufuhr stoppen, bei mittelschweren/schweren Fällen kontinuierliches EKG-Monitoring und die Probe wenn möglich wiederholen, ohne die Behandlung zu verzögern. Ein normales EKG schließt ein Arrhythmierisiko **nicht** aus."
+    },
+    {
+     "source": "7cd0ecb0",
+     "text": "**Membranstabilisierung bei lebensbedrohlicher Hyperkaliämie/EKG-Veränderung:** Calciumgluconat 10% **0.68 mL/kg (0.15 mmol/kg), max. 30 mL** IV/IO; oder Calciumchlorid 10% **0.2 mL/kg (0.14 mmol/kg), max. 10 mL**. Über **2--5 min, wenn instabil**, oder **15--20 min, wenn stabil**, unter kontinuierlichem Herzmonitoring geben. Calcium senkt das Serumkalium nicht."
+    },
+    {
+     "source": "f9436778",
+     "text": "**Kalium nach intrazellulär verschieben:** schwere Hyperkaliämie: Glucose 10% **5 mL/kg IV** (der RCH-Bolus gilt **nur ohne Hyponatriämie**) plus kurzwirksames Insulin **0.1 Einheit/kg IV, max. 10 Einheiten**, gemeinsam gegeben; Glucose alle 30--60 min überwachen und die gewählte Insulin-/Glucosetherapie mit fachärztlicher Unterstützung fortführen. Bei Hyponatriämie eine geeignete glucosehaltige Lösung wählen, statt den reinen Glucosebolus zu übernehmen. Die kleine Insulindosis aus einer geprüften Verdünnung aufziehen, nicht direkt aus einer konzentrierten Durchstechflasche. Vernebeltes Salbutamol: **2.5 mg bei <=25 kg**, **5 mg bei >25 kg**; schwere Fälle können unter fachärztlicher Überwachung höhere Gesamtdosen erfordern. Natriumbicarbonat ist einer begleitenden metabolischen Azidose vorbehalten, nicht der routinemäßigen Hyperkaliämie."
+    },
+    {
+     "source": "28e52feb",
+     "text": "**Hypokaliämie:** orale/enterale Substitution wird bevorzugt, wenn sie sicher ist. Akutes orales KCl **1--2 mmol/kg/Dosis, max. 20 mmol/Dosis**; vor Wiederholung erneut kontrollieren, mit einer üblichen Obergrenze von **5 mmol/kg/Tag, max. 50 mmol/Tag** in der zitierten pädiatrischen Leitlinie."
+    },
+    {
+     "source": "3d318e0d",
+     "text": "**IV-Kalium ist hochriskant:** Infusionspumpe und bei Indikation EKG-Monitoring verwenden. Allgemeinstation: **0.2 mmol/kg/h für 3 h, max. 10 mmol/h**. Intensivbereich: **0.4 mmol/kg/h für 1--2 h, max. 20 mmol/h**, meist mit zentralem Zugang/konzentriertem Protokoll. Kalium nie als IV-Bolus geben und eine kaliumhaltige Leitung nie spülen."
+    },
+    {
+     "source": "5f8a063c",
+     "text": "**Hypomagnesiämie:** leicht/asymptomatisch -> wenn möglich orales/enterales Magnesium. Pädiatrische RCH-Empfehlung: **0.1--0.2 mmol/kg PO dreimal täglich**, bei Bedarf/Verträglichkeit steigern; schwere symptomatische Fälle -> IV-Magnesium **0.1--0.2 mmol/kg, bis 0.4 mmol/kg, max. 8 mmol**, in der Regel über **2--4 h**, schneller nur bei schweren überwachten Notfällen."
+    },
+    {
+     "source": "ad3c3a63",
+     "text": "**Akute symptomatische Hypokalzämie (>28 Tage):** Calciumgluconat 10% **0.3--0.6 mL/kg IV (0.07--0.13 mmol Calcium/kg) über 5--10 min** unter EKG-Monitoring. Als einfache Notfallreferenz liegt **0.5 mL/kg = etwa 0.11 mmol/kg** im zugelassenen pädiatrischen Bereich. Extravasation vermeiden; nach Möglichkeit große Vene/zentralen Zugang verwenden. Calcium nicht über dieselbe Leitung wie Ceftriaxon geben, wenn Ausfällungsgefahr besteht."
+    },
+    {
+     "source": "46d54b8e",
+     "text": "**Hypernatriämie:** an `pediatric-iv-fluid-therapy` verweisen. Ein mäßiges hypernatriämisches Wasserdefizit wird typischerweise mit Natriumchlorid 0.9% + Glucose 5% über **48 h** korrigiert, mit einem Natriumabfall von **<=0.5 mmol/L/h und <=10--12 mmol/L/24 h**. Schwere Hypernatriämie (>=170 mmol/L) erfordert Experten-/Intensivunterstützung und ggf. eine langsamere Korrektur."
+    },
+    {
+     "source": "042d823d",
+     "text": "**Akute symptomatische Hyponatriämie:** die pädiatrische NICE-Leitlinie zur IV-Flüssigkeit stützt **Natriumchlorid 2.7% 2 mL/kg, max. 100 mL, über 10--15 min**; bei anhaltenden Symptomen einmal wiederholen und bei weiter bestehenden Symptomen nach Natriumkontrolle einen dritten Bolus erwägen. Natrium während der akuten Korrektur mindestens stündlich messen. Hyponatriämische Enzephalopathie nicht allein mit Flüssigkeitsrestriktion behandeln."
+    },
+    {
+     "source": "134ec901",
+     "text": "**Schwere Hypoglykämie:** wenn eine enterale Korrektur unsicher/unmöglich ist, Glucose 10% **2 mL/kg IV/IO**; zeitnah erneut kontrollieren und mit langsam resorbierbaren Kohlenhydraten oder glucosehaltiger Erhaltungsinfusion fortfahren, während die Ursache behandelt wird. Der pädiatrische Status-epilepticus-Pfad behält seine eigene HSE-Regel Glucose 10% 3 mL/kg und darf nicht stillschweigend zusammengeführt werden."
+    },
+    {
+     "source": "4bdf1453",
+     "text": "Nach jeder Elektrolytintervention stets neu beurteilen: EKG, neurologischer Zustand, erneute Elektrolyte/Glucose, Urinausscheidung und Nierenfunktion. Begleitende Störungen prüfen (besonders Magnesium bei Kalium-/Calciumstörungen) und die Substitution stoppen/verlangsamen, wenn sich die Werte zu schnell korrigieren oder Zeichen von Überladung/Toxizität auftreten."
+    },
+    {
+     "source": "7e57fc0e",
+     "text": "**Sicherheit von Konzentration/Leitung:** die NICE-Notfalltherapie ist ausdrücklich 2.7% Kochsalzlösung; dasselbe Volumen 3% ist nicht austauschbar. Calciumgluconat und Calciumchlorid 10% enthalten nicht dieselben mmol/mL und sind nicht mL für mL austauschbar. Calcium nicht gleichzeitig mit Bicarbonat laufen lassen. Kalium aus allen Infusionen/Ernährung/Substitutionen addieren und vor weiterer Substitution erneut kontrollieren; keine lokale Pumpenmischung und keine Kompatibilität wird durch den Status GREEN dieser Referenz zertifiziert."
+    }
+   ]
+  },
+  "it": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "4abaac89",
+     "text": "Ambito: emergenze elettrolitiche/glicemiche acute nei bambini oltre la transizione neonatale. Confermare età, peso, ECG, funzione renale, glicemia e stato acido-base; trattare la fisiologia pericolosa per la vita prima di attendere un nuovo campione di laboratorio quando il quadro clinico è convincente."
+    },
+    {
+     "source": "46cfa8bc",
+     "text": "**Iperkaliemia:** sospendere le fonti di potassio, attivare il monitoraggio ECG continuo nei casi moderati/gravi e ripetere il campione quando possibile senza ritardare il trattamento. Un ECG normale **non** esclude il rischio di aritmia."
+    },
+    {
+     "source": "7cd0ecb0",
+     "text": "**Stabilizzazione di membrana nell'iperkaliemia pericolosa per la vita/alterazione ECG:** calcio gluconato 10% **0.68 mL/kg (0.15 mmol/kg), max 30 mL** EV/IO; oppure calcio cloruro 10% **0.2 mL/kg (0.14 mmol/kg), max 10 mL**. Somministrare in **2--5 min se instabile** o in **15--20 min se stabile**, con monitoraggio cardiaco continuo. Il calcio non abbassa il potassio sierico."
+    },
+    {
+     "source": "f9436778",
+     "text": "**Spostare il potassio nelle cellule:** iperkaliemia grave: glucosio 10% **5 mL/kg EV** (il bolo RCH specifica **in assenza di iponatriemia**) più insulina a breve durata d'azione **0.1 unità/kg EV, max 10 unità**, somministrati insieme; monitorare la glicemia ogni 30--60 min e proseguire il trattamento insulina/glucosio scelto con il supporto di un senior. In presenza di iponatriemia scegliere una soluzione glucosata appropriata invece di copiare il bolo di solo glucosio. Prelevare la piccola dose di insulina da una diluizione verificata, non direttamente da un flaconcino concentrato. Salbutamolo nebulizzato: **2.5 mg se <=25 kg**, **5 mg se >25 kg**; i casi gravi possono richiedere dosi totali più alte sotto monitoraggio senior. Il bicarbonato di sodio è riservato all'acidosi metabolica concomitante, non all'iperkaliemia di routine."
+    },
+    {
+     "source": "28e52feb",
+     "text": "**Ipokaliemia:** la supplementazione orale/enterale è preferita quando sicura. KCl orale acuto **1--2 mmol/kg/dose, max 20 mmol/dose**; ricontrollare prima di ripetere, con un limite abituale di **5 mmol/kg/giorno, max 50 mmol/giorno** nella linea guida pediatrica citata."
+    },
+    {
+     "source": "3d318e0d",
+     "text": "**Il potassio EV è ad alto rischio:** usare una pompa infusionale e il monitoraggio ECG quando indicato. Reparto generale: **0.2 mmol/kg/h per 3 h, max 10 mmol/h**. Terapia intensiva: **0.4 mmol/kg/h per 1--2 h, max 20 mmol/h**, di solito con accesso centrale/protocollo concentrato. Non somministrare mai il potassio in bolo EV e non lavare mai una linea contenente potassio."
+    },
+    {
+     "source": "5f8a063c",
+     "text": "**Ipomagnesiemia:** lieve/asintomatica -> magnesio orale/enterale quando possibile. Indicazione pediatrica RCH: **0.1--0.2 mmol/kg PO tre volte al giorno**, aumentando se necessario/tollerato; casi sintomatici gravi -> magnesio EV **0.1--0.2 mmol/kg, fino a 0.4 mmol/kg, max 8 mmol**, in genere in **2--4 h**, più rapidamente solo per emergenze gravi monitorate."
+    },
+    {
+     "source": "ad3c3a63",
+     "text": "**Ipocalcemia acuta sintomatica (>28 giorni):** calcio gluconato 10% **0.3--0.6 mL/kg EV (0.07--0.13 mmol calcio/kg) in 5--10 min** con monitoraggio ECG. Come semplice riferimento d'emergenza, **0.5 mL/kg = circa 0.11 mmol/kg** rientra nell'intervallo pediatrico autorizzato. Evitare lo stravaso; usare quando possibile una vena di grosso calibro/accesso centrale. Non infondere il calcio nella stessa linea del ceftriaxone quando c'è rischio di precipitazione."
+    },
+    {
+     "source": "46d54b8e",
+     "text": "**Ipernatriemia:** indirizzare a `pediatric-iv-fluid-therapy`. Un deficit idrico ipernatriemico moderato si corregge in genere con sodio cloruro 0.9% + glucosio 5% in **48 h**, puntando a una riduzione della natriemia **<=0.5 mmol/L/h e <=10--12 mmol/L/24 h**. L'ipernatriemia grave (>=170 mmol/L) richiede il supporto di esperti/terapia intensiva e può richiedere una correzione più lenta."
+    },
+    {
+     "source": "042d823d",
+     "text": "**Iponatriemia acuta sintomatica:** la linea guida pediatrica NICE sui fluidi EV supporta **sodio cloruro 2.7% 2 mL/kg, max 100 mL, in 10--15 min**; ripetere una volta se i sintomi persistono e considerare un terzo bolo dopo aver controllato la natriemia se ancora sintomatico. Misurare la natriemia almeno ogni ora durante la correzione acuta. Non trattare l'encefalopatia iponatriemica con la sola restrizione idrica."
+    },
+    {
+     "source": "134ec901",
+     "text": "**Ipoglicemia grave:** se la correzione enterale non è sicura/possibile, glucosio 10% **2 mL/kg EV/IO**; ricontrollare rapidamente e proseguire con carboidrati a lento rilascio o fluido di mantenimento glucosato mentre si tratta la causa. Il percorso pediatrico dello stato epilettico mantiene la sua regola HSE separata di glucosio 10% 3 mL/kg e non deve essere unificato in silenzio."
+    },
+    {
+     "source": "4bdf1453",
+     "text": "Rivalutare sempre dopo un intervento sugli elettroliti: ECG, stato neurologico, nuovi elettroliti/glicemia, diuresi e funzione renale. Verificare le anomalie associate (soprattutto il magnesio nelle alterazioni di potassio/calcio) e sospendere/rallentare la supplementazione se i valori si correggono troppo rapidamente o compaiono segni di sovraccarico/tossicità."
+    },
+    {
+     "source": "7e57fc0e",
+     "text": "**Sicurezza di concentrazione/linea:** il trattamento di soccorso NICE è specificamente la soluzione salina 2.7%; lo stesso volume al 3% non è intercambiabile. Calcio gluconato e calcio cloruro 10% non contengono gli stessi mmol/mL e non sono intercambiabili mL per mL. Non infondere il calcio contemporaneamente al bicarbonato. Sommare il potassio di tutte le infusioni/nutrizione/supplementazioni e ricontrollarlo prima di ulteriori supplementazioni; nessuna miscela locale per pompa né compatibilità è certificata dallo stato GREEN di questo riferimento."
+    }
+   ]
+  },
+  "ru": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "4abaac89",
+     "text": "Область применения: острые неотложные состояния, связанные с электролитами/глюкозой, у детей после неонатального переходного периода. Подтвердить возраст, массу тела, ЭКГ, функцию почек, глюкозу и кислотно-основное состояние; при убедительной клинической картине лечить угрожающие жизни нарушения, не дожидаясь повторного лабораторного образца."
+    },
+    {
+     "source": "46cfa8bc",
+     "text": "**Гиперкалиемия:** прекратить поступление калия, обеспечить непрерывный ЭКГ-мониторинг при умеренных/тяжёлых случаях и повторить образец, когда это возможно без задержки лечения. Нормальная ЭКГ **не** исключает риск аритмии."
+    },
+    {
+     "source": "7cd0ecb0",
+     "text": "**Стабилизация мембран при угрожающей жизни гиперкалиемии/изменениях ЭКГ:** кальция глюконат 10% **0.68 mL/kg (0.15 mmol/kg), макс. 30 mL** в/в/в/к; или кальция хлорид 10% **0.2 mL/kg (0.14 mmol/kg), макс. 10 mL**. Вводить за **2--5 min при нестабильности** или за **15--20 min при стабильности**, при непрерывном кардиомониторинге. Кальций не снижает калий сыворотки."
+    },
+    {
+     "source": "f9436778",
+     "text": "**Перемещение калия внутрь клеток:** тяжёлая гиперкалиемия: глюкоза 10% **5 mL/kg в/в** (болюс RCH указан **при отсутствии гипонатриемии**) плюс инсулин короткого действия **0.1 единицы/kg в/в, макс. 10 единиц**, вводимые вместе; контролировать глюкозу каждые 30--60 min и продолжать выбранную терапию инсулином/глюкозой с участием старшего врача. При гипонатриемии выбрать подходящий глюкозосодержащий раствор, а не копировать болюс одной глюкозы. Набирать малую дозу инсулина из проверенного разведения, а не напрямую из концентрированного флакона. Небулизированный сальбутамол: **2.5 mg при <=25 kg**, **5 mg при >25 kg**; тяжёлые случаи могут потребовать более высоких суммарных доз под наблюдением старшего врача. Натрия бикарбонат применяется только при сопутствующем метаболическом ацидозе, а не при рутинной гиперкалиемии."
+    },
+    {
+     "source": "28e52feb",
+     "text": "**Гипокалиемия:** предпочтительно пероральное/энтеральное восполнение, если оно безопасно. Острый пероральный KCl **1--2 mmol/kg/доза, макс. 20 mmol/доза**; перед повтором перепроверить, обычный предел **5 mmol/kg/сут, макс. 50 mmol/сут** в цитируемом педиатрическом руководстве."
+    },
+    {
+     "source": "3d318e0d",
+     "text": "**В/в калий — высокий риск:** использовать инфузионный насос и ЭКГ-мониторинг при показаниях. Общее отделение: **0.2 mmol/kg/h в течение 3 h, макс. 10 mmol/h**. Интенсивная терапия: **0.4 mmol/kg/h в течение 1--2 h, макс. 20 mmol/h**, обычно с центральным доступом/протоколом концентрированного раствора. Никогда не вводить калий в/в струйно и никогда не промывать линию, содержащую калий."
+    },
+    {
+     "source": "5f8a063c",
+     "text": "**Гипомагниемия:** лёгкая/бессимптомная -> по возможности магний перорально/энтерально. Педиатрическая рекомендация RCH: **0.1--0.2 mmol/kg PO три раза в день**, с увеличением при необходимости/переносимости; тяжёлые симптомные случаи -> в/в магний **0.1--0.2 mmol/kg, до 0.4 mmol/kg, макс. 8 mmol**, как правило за **2--4 h**, быстрее только при тяжёлых неотложных состояниях под мониторингом."
+    },
+    {
+     "source": "ad3c3a63",
+     "text": "**Острая симптомная гипокальциемия (>28 дней):** кальция глюконат 10% **0.3--0.6 mL/kg в/в (0.07--0.13 mmol кальция/kg) за 5--10 min** при ЭКГ-мониторинге. Как простая экстренная справка, **0.5 mL/kg = около 0.11 mmol/kg** находится в разрешённом педиатрическом диапазоне. Избегать экстравазации; по возможности использовать крупную вену/центральный доступ. Не вводить кальций через ту же линию, что и цефтриаксон, при риске преципитации."
+    },
+    {
+     "source": "46d54b8e",
+     "text": "**Гипернатриемия:** направить к `pediatric-iv-fluid-therapy`. Умеренный гипернатриемический дефицит воды обычно корригируют натрия хлоридом 0.9% + глюкозой 5% за **48 h**, с целевым снижением натрия **<=0.5 mmol/L/h и <=10--12 mmol/L/24 h**. Тяжёлая гипернатриемия (>=170 mmol/L) требует участия экспертов/ОРИТ и может потребовать более медленной коррекции."
+    },
+    {
+     "source": "042d823d",
+     "text": "**Острая симптомная гипонатриемия:** педиатрическое руководство NICE по в/в инфузионной терапии поддерживает **натрия хлорид 2.7% 2 mL/kg, макс. 100 mL, за 10--15 min**; повторить один раз при сохранении симптомов и рассмотреть третий болюс после проверки натрия, если симптомы сохраняются. Измерять натрий не реже одного раза в час во время острой коррекции. Не лечить гипонатриемическую энцефалопатию только ограничением жидкости."
+    },
+    {
+     "source": "134ec901",
+     "text": "**Тяжёлая гипогликемия:** если энтеральная коррекция небезопасна/невозможна, глюкоза 10% **2 mL/kg в/в/в/к**; быстро перепроверить и продолжить медленно усваиваемыми углеводами или глюкозосодержащим поддерживающим раствором, одновременно устраняя причину. Педиатрический алгоритм эпилептического статуса сохраняет своё отдельное правило HSE глюкоза 10% 3 mL/kg, и его нельзя молча объединять."
+    },
+    {
+     "source": "4bdf1453",
+     "text": "После любого вмешательства по электролитам всегда проводить повторную оценку: ЭКГ, неврологический статус, повторные электролиты/глюкоза, диурез и функция почек. Проверять сопутствующие нарушения (особенно магний при нарушениях калия/кальция) и прекращать/замедлять восполнение, если показатели корригируются слишком быстро или появляются признаки перегрузки/токсичности."
+    },
+    {
+     "source": "7e57fc0e",
+     "text": "**Безопасность концентрации/линии:** экстренная терапия NICE — это именно 2.7% раствор натрия хлорида; тот же объём 3% не взаимозаменяем. Кальция глюконат и кальция хлорид 10% содержат разное количество mmol/mL и не взаимозаменяемы mL на mL. Не вводить кальций одновременно с бикарбонатом. Суммировать калий из всех инфузий/питания/восполнения и перепроверять его перед дальнейшим восполнением; статус GREEN этого справочника не сертифицирует ни одну местную смесь для насоса и ни одну совместимость."
+    }
+   ]
+  },
+  "tr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "4abaac89",
+     "text": "Kapsam: yenidoğan geçiş döneminden sonraki çocuklarda akut elektrolit/glukoz acilleri. Yaşı, kiloyu, EKG'yi, böbrek fonksiyonunu, glukozu ve asit-baz durumunu doğrulayın; klinik tablo ikna ediciyse tekrar laboratuvar örneğini beklemeden yaşamı tehdit eden fizyolojiyi tedavi edin."
+    },
+    {
+     "source": "46cfa8bc",
+     "text": "**Hiperkalemi:** potasyum kaynaklarını durdurun, orta/ağır olgularda sürekli EKG monitörizasyonu sağlayın ve tedaviyi geciktirmeden mümkünse örneği tekrarlayın. Normal EKG aritmi riskini **dışlamaz**."
+    },
+    {
+     "source": "7cd0ecb0",
+     "text": "**Yaşamı tehdit eden hiperkalemi/EKG değişikliğinde membran stabilizasyonu:** 10% kalsiyum glukonat **0.68 mL/kg (0.15 mmol/kg), maks 30 mL** IV/IO; veya 10% kalsiyum klorür **0.2 mL/kg (0.14 mmol/kg), maks 10 mL**. **Stabil değilse 2--5 min** veya **stabilse 15--20 min** içinde, sürekli kardiyak monitörizasyonla verin. Kalsiyum serum potasyumunu düşürmez."
+    },
+    {
+     "source": "f9436778",
+     "text": "**Potasyumu hücre içine kaydırın:** ağır hiperkalemi: glukoz 10% **5 mL/kg IV** (RCH bolusu **hiponatremi yoksa** diye belirtir) artı kısa etkili insülin **0.1 ünite/kg IV, maks 10 ünite**, birlikte verilir; glukozu her 30--60 min izleyin ve seçilen insülin/glukoz tedavisini kıdemli hekim desteğiyle sürdürün. Hiponatremide sadece glukoz bolusunu kopyalamak yerine uygun glukoz içeren bir sıvı seçin. Küçük insülin dozunu doğrudan konsantre flakondan değil, doğrulanmış bir sulandırmadan çekin. Nebülize salbutamol: **<=25 kg ise 2.5 mg**, **>25 kg ise 5 mg**; ağır olgular kıdemli izlem altında daha yüksek toplam doz gerektirebilir. Sodyum bikarbonat rutin hiperkalemi için değil, eşlik eden metabolik asidoz için ayrılmıştır."
+    },
+    {
+     "source": "28e52feb",
+     "text": "**Hipokalemi:** güvenliyse oral/enteral replasman tercih edilir. Akut oral KCl **1--2 mmol/kg/doz, maks 20 mmol/doz**; tekrarlamadan önce yeniden kontrol edin; alıntılanan pediatrik kılavuzda olağan üst sınır **5 mmol/kg/gün, maks 50 mmol/gün**."
+    },
+    {
+     "source": "3d318e0d",
+     "text": "**IV potasyum yüksek risklidir:** infüzyon pompası ve endike olduğunda EKG monitörizasyonu kullanın. Genel servis: **3 h boyunca 0.2 mmol/kg/h, maks 10 mmol/h**. Yoğun bakım: **1--2 h boyunca 0.4 mmol/kg/h, maks 20 mmol/h**; genellikle santral erişim/konsantre protokol gerekir. Potasyumu asla IV puşe vermeyin ve potasyum içeren bir hattı asla flaşlamayın."
+    },
+    {
+     "source": "5f8a063c",
+     "text": "**Hipomagnezemi:** hafif/asemptomatik -> mümkünse oral/enteral magnezyum. RCH pediatrik önerisi: **günde üç kez 0.1--0.2 mmol/kg PO**, gerekirse/tolere edilirse artırın; ağır semptomatik olgular -> IV magnezyum **0.1--0.2 mmol/kg, 0.4 mmol/kg'a kadar, maks 8 mmol**, genellikle **2--4 h** içinde; yalnızca izlemli ağır acillerde daha hızlı."
+    },
+    {
+     "source": "ad3c3a63",
+     "text": "**Akut semptomatik hipokalsemi (>28 gün):** 10% kalsiyum glukonat **0.3--0.6 mL/kg IV (0.07--0.13 mmol kalsiyum/kg) 5--10 min içinde**, EKG monitörizasyonuyla. Basit bir acil referans olarak **0.5 mL/kg = yaklaşık 0.11 mmol/kg** ruhsatlı pediatrik aralıktadır. Ekstravazasyondan kaçının; mümkünse büyük ven/santral erişim kullanın. Çökelme riski varsa kalsiyumu seftriakson ile aynı hattan vermeyin."
+    },
+    {
+     "source": "46d54b8e",
+     "text": "**Hipernatremi:** `pediatric-iv-fluid-therapy` yönlendirin. Orta hipernatremik su açığı genellikle **48 h** içinde sodyum klorür 0.9% + glukoz 5% ile düzeltilir; sodyum düşüşü hedefi **<=0.5 mmol/L/h ve <=10--12 mmol/L/24 h**. Ağır hipernatremi (>=170 mmol/L) uzman/yoğun bakım desteği gerektirir ve daha yavaş düzeltme gerekebilir."
+    },
+    {
+     "source": "042d823d",
+     "text": "**Akut semptomatik hiponatremi:** NICE pediatrik IV sıvı kılavuzu **sodyum klorür 2.7% 2 mL/kg, maks 100 mL, 10--15 min içinde** önerir; semptomlar sürerse bir kez tekrarlayın ve hâlâ semptomatikse sodyumu kontrol ettikten sonra üçüncü bir bolusu düşünün. Akut düzeltme sırasında sodyumu en az saatte bir ölçün. Hiponatremik ensefalopatiyi yalnızca sıvı kısıtlamasıyla tedavi etmeyin."
+    },
+    {
+     "source": "134ec901",
+     "text": "**Ağır hipoglisemi:** enteral düzeltme güvensiz/imkânsızsa glukoz 10% **2 mL/kg IV/IO**; nedeni tedavi ederken hızla yeniden kontrol edin ve yavaş salınımlı karbonhidrat veya glukoz içeren idame sıvısıyla devam edin. Pediatrik status epileptikus yolu kendi ayrı HSE glukoz 10% 3 mL/kg kuralını korur ve sessizce birleştirilmemelidir."
+    },
+    {
+     "source": "4bdf1453",
+     "text": "Elektrolit müdahalesinden sonra her zaman yeniden değerlendirin: EKG, nörolojik durum, tekrar elektrolitler/glukoz, idrar çıkışı ve böbrek fonksiyonu. Eşlik eden anormallikleri kontrol edin (özellikle potasyum/kalsiyum bozukluklarında magnezyum) ve değerler çok hızlı düzeliyorsa veya aşırı yüklenme/toksisite bulguları ortaya çıkarsa replasmanı durdurun/yavaşlatın."
+    },
+    {
+     "source": "7e57fc0e",
+     "text": "**Konsantrasyon/hat güvenliği:** NICE kurtarma tedavisi özellikle 2.7% salindir; aynı hacimde 3% birbirinin yerine kullanılamaz. 10% kalsiyum glukonat ve kalsiyum klorür aynı mmol/mL içermez ve mL karşılığı mL birbirinin yerine kullanılamaz. Kalsiyumu bikarbonatla eş zamanlı vermeyin. Tüm infüzyonlardan/beslenmeden/replasmandan gelen potasyumu toplayın ve ek replasmandan önce yeniden kontrol edin; bu referansın GREEN durumu hiçbir yerel pompa karışımını veya uyumluluğu onaylamaz."
+    }
+   ]
+  },
+  "id": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "4abaac89",
+     "text": "Cakupan: kegawatan elektrolit/glukosa akut pada anak setelah masa transisi neonatal. Pastikan usia, berat badan, EKG, fungsi ginjal, glukosa dan status asam-basa; obati fisiologi yang mengancam jiwa sebelum menunggu sampel laboratorium ulang bila skenario klinis meyakinkan."
+    },
+    {
+     "source": "46cfa8bc",
+     "text": "**Hiperkalemia:** hentikan sumber kalium, lakukan pemantauan EKG kontinu pada kasus sedang/berat dan ulangi sampel bila memungkinkan tanpa menunda terapi. EKG normal **tidak** menyingkirkan risiko aritmia."
+    },
+    {
+     "source": "7cd0ecb0",
+     "text": "**Stabilisasi membran pada hiperkalemia/perubahan EKG yang mengancam jiwa:** kalsium glukonat 10% **0.68 mL/kg (0.15 mmol/kg), maks 30 mL** IV/IO; atau kalsium klorida 10% **0.2 mL/kg (0.14 mmol/kg), maks 10 mL**. Berikan selama **2--5 min bila tidak stabil** atau **15--20 min bila stabil**, dengan pemantauan jantung kontinu. Kalsium tidak menurunkan kalium serum."
+    },
+    {
+     "source": "f9436778",
+     "text": "**Geser kalium ke intrasel:** hiperkalemia berat: glukosa 10% **5 mL/kg IV** (bolus RCH menyebutkan **bila tidak ada hiponatremia**) ditambah insulin kerja pendek **0.1 unit/kg IV, maks 10 unit**, diberikan bersamaan; pantau glukosa setiap 30--60 min dan lanjutkan terapi insulin/glukosa yang dipilih dengan masukan dokter senior. Pada hiponatremia pilih cairan berisi glukosa yang sesuai alih-alih menyalin bolus glukosa saja. Ambil dosis insulin kecil dari pengenceran yang terverifikasi, bukan langsung dari vial pekat. Salbutamol nebulisasi: **2.5 mg bila <=25 kg**, **5 mg bila >25 kg**; kasus berat mungkin memerlukan dosis total lebih tinggi di bawah pemantauan senior. Natrium bikarbonat hanya untuk asidosis metabolik penyerta, bukan hiperkalemia rutin."
+    },
+    {
+     "source": "28e52feb",
+     "text": "**Hipokalemia:** penggantian oral/enteral lebih disukai bila aman. KCl oral akut **1--2 mmol/kg/dosis, maks 20 mmol/dosis**; periksa ulang sebelum mengulang, dengan batas lazim **5 mmol/kg/hari, maks 50 mmol/hari** dalam pedoman pediatrik yang dikutip."
+    },
+    {
+     "source": "3d318e0d",
+     "text": "**Kalium IV berisiko tinggi:** gunakan pompa infus dan pemantauan EKG bila diindikasikan. Bangsal umum: **0.2 mmol/kg/h selama 3 h, maks 10 mmol/h**. Perawatan intensif: **0.4 mmol/kg/h selama 1--2 h, maks 20 mmol/h**, biasanya memerlukan akses sentral/protokol pekat. Jangan pernah memberikan kalium IV secara bolus dan jangan pernah membilas jalur yang berisi kalium."
+    },
+    {
+     "source": "5f8a063c",
+     "text": "**Hipomagnesemia:** ringan/asimtomatik -> magnesium oral/enteral bila memungkinkan. Panduan pediatrik RCH: **0.1--0.2 mmol/kg PO tiga kali sehari**, dinaikkan bila perlu/dapat ditoleransi; kasus simtomatik berat -> magnesium IV **0.1--0.2 mmol/kg, hingga 0.4 mmol/kg, maks 8 mmol**, umumnya selama **2--4 h**, lebih cepat hanya untuk kegawatan berat yang dipantau."
+    },
+    {
+     "source": "ad3c3a63",
+     "text": "**Hipokalsemia simtomatik akut (>28 hari):** kalsium glukonat 10% **0.3--0.6 mL/kg IV (0.07--0.13 mmol kalsium/kg) selama 5--10 min** dengan pemantauan EKG. Sebagai rujukan darurat sederhana, **0.5 mL/kg = sekitar 0.11 mmol/kg** berada dalam rentang pediatrik berizin. Hindari ekstravasasi; gunakan vena besar/akses sentral bila memungkinkan. Jangan alirkan kalsium melalui jalur yang sama dengan seftriakson bila ada risiko presipitasi."
+    },
+    {
+     "source": "46d54b8e",
+     "text": "**Hipernatremia:** rujuk ke `pediatric-iv-fluid-therapy`. Defisit air hipernatremik sedang biasanya dikoreksi dengan natrium klorida 0.9% + glukosa 5% selama **48 h**, dengan target penurunan natrium **<=0.5 mmol/L/h dan <=10--12 mmol/L/24 h**. Hipernatremia berat (>=170 mmol/L) memerlukan masukan ahli/ICU dan mungkin memerlukan koreksi lebih lambat."
+    },
+    {
+     "source": "042d823d",
+     "text": "**Hiponatremia simtomatik akut:** panduan cairan IV pediatrik NICE mendukung **natrium klorida 2.7% 2 mL/kg, maks 100 mL, selama 10--15 min**; ulangi sekali bila gejala menetap dan pertimbangkan bolus ketiga setelah memeriksa natrium bila masih simtomatik. Ukur natrium setidaknya setiap jam selama koreksi akut. Jangan mengobati ensefalopati hiponatremik hanya dengan restriksi cairan."
+    },
+    {
+     "source": "134ec901",
+     "text": "**Hipoglikemia berat:** bila koreksi enteral tidak aman/tidak mungkin, glukosa 10% **2 mL/kg IV/IO**; periksa ulang segera dan lanjutkan dengan karbohidrat lepas lambat atau cairan rumatan berisi glukosa sambil mengobati penyebabnya. Jalur status epileptikus pediatrik mempertahankan aturan HSE tersendiri glukosa 10% 3 mL/kg dan tidak boleh digabungkan secara diam-diam."
+    },
+    {
+     "source": "4bdf1453",
+     "text": "Selalu nilai ulang setelah intervensi elektrolit: EKG, status neurologis, elektrolit/glukosa ulang, produksi urin dan fungsi ginjal. Periksa kelainan terkait (terutama magnesium pada gangguan kalium/kalsium) dan hentikan/perlambat penggantian bila nilai terkoreksi terlalu cepat atau muncul tanda kelebihan/toksisitas."
+    },
+    {
+     "source": "7e57fc0e",
+     "text": "**Keamanan konsentrasi/jalur:** terapi penyelamatan NICE secara khusus adalah salin 2.7%; volume yang sama dari 3% tidak dapat dipertukarkan. Kalsium glukonat dan kalsium klorida 10% tidak mengandung mmol/mL yang sama dan tidak dapat dipertukarkan mL demi mL. Jangan alirkan kalsium bersamaan dengan bikarbonat. Jumlahkan kalium dari semua infus/nutrisi/penggantian dan periksa ulang sebelum penggantian berikutnya; tidak ada campuran pompa lokal atau kompatibilitas yang disertifikasi oleh status GREEN referensi ini."
+    }
+   ]
+  },
+  "ja": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "4abaac89",
+     "text": "適用範囲：新生児移行期以降の小児における急性の電解質/血糖の緊急事態。年齢、体重、心電図、腎機能、血糖、酸塩基状態を確認する。臨床像が説得力のある場合は、再検の検査結果を待たずに生命を脅かす病態を治療する。"
+    },
+    {
+     "source": "46cfa8bc",
+     "text": "**高カリウム血症：** カリウムの供給源を中止し、中等度/重度の症例では持続心電図モニタリングを行い、治療を遅らせずに可能であれば検体を再検する。正常な心電図は不整脈のリスクを **除外しない**。"
+    },
+    {
+     "source": "7cd0ecb0",
+     "text": "**生命を脅かす高カリウム血症/心電図変化に対する膜安定化：** 10% グルコン酸カルシウム **0.68 mL/kg（0.15 mmol/kg）、最大 30 mL** を静注/骨髄内投与、または 10% 塩化カルシウム **0.2 mL/kg（0.14 mmol/kg）、最大 10 mL**。**不安定なら 2--5 min**、**安定なら 15--20 min** かけて、持続心電図モニタリング下で投与する。カルシウムは血清カリウムを低下させない。"
+    },
+    {
+     "source": "f9436778",
+     "text": "**カリウムを細胞内へ移行させる：** 重度の高カリウム血症：10% ブドウ糖 **5 mL/kg 静注**（RCH のボーラスは **低ナトリウム血症がない場合** と明記）に速効型インスリン **0.1 単位/kg 静注、最大 10 単位** を併用して同時に投与する。血糖を 30--60 min ごとに測定し、選択したインスリン/ブドウ糖療法は上級医の助言のもとで継続する。低ナトリウム血症では、ブドウ糖単独のボーラスをそのまま用いず、適切なブドウ糖含有輸液を選択する。少量のインスリンは濃縮バイアルから直接ではなく、確認済みの希釈液から採取する。ネブライザーによるサルブタモール：**<=25 kg は 2.5 mg**、**>25 kg は 5 mg**。重症例では上級医の監視下でより多い総量が必要になることがある。炭酸水素ナトリウムは合併する代謝性アシドーシスに限り、通常の高カリウム血症には用いない。"
+    },
+    {
+     "source": "28e52feb",
+     "text": "**低カリウム血症：** 安全であれば経口/経腸補充が望ましい。急性期の経口 KCl **1--2 mmol/kg/回、最大 20 mmol/回**。反復前に再評価し、引用した小児ガイドラインでの通常上限は **5 mmol/kg/日、最大 50 mmol/日**。"
+    },
+    {
+     "source": "3d318e0d",
+     "text": "**カリウム静注は高リスク：** 輸液ポンプを用い、適応があれば心電図モニタリングを行う。一般病棟：**0.2 mmol/kg/h を 3 h、最大 10 mmol/h**。集中治療：**0.4 mmol/kg/h を 1--2 h、最大 20 mmol/h**。通常は中心静脈路/濃縮液プロトコルを要する。カリウムを決して静脈内ボーラス投与せず、カリウムを含むラインを決してフラッシュしないこと。"
+    },
+    {
+     "source": "5f8a063c",
+     "text": "**低マグネシウム血症：** 軽度/無症候性 -> 可能であれば経口/経腸マグネシウム。RCH の小児向け指針：**0.1--0.2 mmol/kg 経口 一日三回**、必要/忍容性に応じて増量。重度の症候性症例 -> マグネシウム静注 **0.1--0.2 mmol/kg、0.4 mmol/kg まで、最大 8 mmol**、一般に **2--4 h** かけて投与し、より速い投与はモニター下の重度の緊急事態に限る。"
+    },
+    {
+     "source": "ad3c3a63",
+     "text": "**急性症候性低カルシウム血症（>28 日）：** 10% グルコン酸カルシウム **0.3--0.6 mL/kg 静注（0.07--0.13 mmol カルシウム/kg）を 5--10 min かけて**、心電図モニタリング下で投与する。簡易な緊急時の目安として、**0.5 mL/kg = 約 0.11 mmol/kg** は承認された小児用範囲内である。血管外漏出を避け、可能であれば太い静脈/中心静脈路を用いる。沈殿のリスクがある場合、カルシウムをセフトリアキソンと同じラインで投与しないこと。"
+    },
+    {
+     "source": "46d54b8e",
+     "text": "**高ナトリウム血症：** `pediatric-iv-fluid-therapy` を参照。中等度の高ナトリウム性水分欠乏は通常、0.9% 塩化ナトリウム + 5% ブドウ糖で **48 h** かけて補正し、ナトリウム低下の目標は **<=0.5 mmol/L/h かつ <=10--12 mmol/L/24 h** とする。重度の高ナトリウム血症（>=170 mmol/L）は専門医/集中治療の関与を要し、より緩徐な補正が必要となることがある。"
+    },
+    {
+     "source": "042d823d",
+     "text": "**急性症候性低ナトリウム血症：** NICE の小児輸液ガイドラインは **2.7% 塩化ナトリウム 2 mL/kg、最大 100 mL、10--15 min かけて** を支持する。症状が持続すれば 一回反復し、なお症候性であればナトリウムを確認した後に 三回目のボーラスを検討する。急性期の補正中は少なくとも一時間ごとにナトリウムを測定する。低ナトリウム血症性脳症を水分制限のみで治療しないこと。"
+    },
+    {
+     "source": "134ec901",
+     "text": "**重度低血糖：** 経腸での補正が安全でない/不可能な場合、10% ブドウ糖 **2 mL/kg 静注/骨髄内投与**。速やかに再測定し、原因を治療しながら、吸収の遅い炭水化物またはブドウ糖含有維持輸液で継続する。小児てんかん重積状態の経路は独自の HSE 10% ブドウ糖 3 mL/kg の規則を保持しており、黙って統合してはならない。"
+    },
+    {
+     "source": "4bdf1453",
+     "text": "電解質への介入後は必ず再評価する：心電図、神経学的状態、電解質/血糖の再検、尿量、腎機能。併存する異常（特にカリウム/カルシウム異常におけるマグネシウム）を確認し、値の補正が速すぎる場合や過剰/毒性の徴候が現れた場合は補充を中止/減速する。"
+    },
+    {
+     "source": "7e57fc0e",
+     "text": "**濃度/ラインの安全性：** NICE の救済療法は 2.7% 生理食塩液に限定される。同じ容量の 3% は代替できない。グルコン酸カルシウムと塩化カルシウムの 10% 製剤は mmol/mL が異なり、mL 単位で互換できない。カルシウムを重炭酸塩と同時に投与しないこと。すべての輸液/栄養/補充に含まれるカリウムを合計し、追加補充の前に再評価する。この参照資料の GREEN 状態は、施設のポンプ用混合液や配合適合性を一切認証しない。"
+    }
+   ]
+  },
+  "ko": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "4abaac89",
+     "text": "적용 범위: 신생아 이행기 이후 소아의 급성 전해질/혈당 응급. 연령, 체중, 심전도, 신기능, 혈당 및 산염기 상태를 확인한다. 임상 양상이 설득력 있으면 재검 결과를 기다리지 말고 생명을 위협하는 상태를 치료한다."
+    },
+    {
+     "source": "46cfa8bc",
+     "text": "**고칼륨혈증:** 칼륨 공급원을 중단하고, 중등도/중증에서는 지속 심전도 모니터링을 시행하며, 치료를 지연하지 않는 범위에서 가능하면 검체를 재검한다. 정상 심전도가 부정맥 위험을 **배제하지 않는다**."
+    },
+    {
+     "source": "7cd0ecb0",
+     "text": "**생명을 위협하는 고칼륨혈증/심전도 변화에서의 막 안정화:** 10% 글루콘산칼슘 **0.68 mL/kg (0.15 mmol/kg), 최대 30 mL** 정맥/골내 투여, 또는 10% 염화칼슘 **0.2 mL/kg (0.14 mmol/kg), 최대 10 mL**. **불안정하면 2--5 min**, **안정적이면 15--20 min**에 걸쳐 지속 심장 모니터링 하에 투여한다. 칼슘은 혈청 칼륨을 낮추지 않는다."
+    },
+    {
+     "source": "f9436778",
+     "text": "**칼륨을 세포 내로 이동:** 중증 고칼륨혈증: 10% 포도당 **5 mL/kg 정맥 투여**(RCH 일시 주입은 **저나트륨혈증이 없는 경우**로 명시)와 속효성 인슐린 **0.1 단위/kg 정맥 투여, 최대 10 단위**를 함께 투여한다. 혈당을 30--60 min마다 확인하고, 선택한 인슐린/포도당 요법은 상급 의사의 자문 하에 지속한다. 저나트륨혈증에서는 포도당 단독 일시 주입을 그대로 따르지 말고 적절한 포도당 함유 수액을 선택한다. 소량의 인슐린은 농축 바이알에서 직접이 아니라 검증된 희석액에서 취한다. 분무 살부타몰: **<=25 kg이면 2.5 mg**, **>25 kg이면 5 mg**. 중증에서는 상급 의사의 감시 하에 더 높은 총량이 필요할 수 있다. 탄산수소나트륨은 동반된 대사성 산증에만 사용하며 일상적인 고칼륨혈증에는 사용하지 않는다."
+    },
+    {
+     "source": "28e52feb",
+     "text": "**저칼륨혈증:** 안전하다면 경구/장관 보충이 바람직하다. 급성 경구 KCl **1--2 mmol/kg/회, 최대 20 mmol/회**. 반복 전에 재확인하며, 인용된 소아 지침의 통상 상한은 **5 mmol/kg/일, 최대 50 mmol/일**이다."
+    },
+    {
+     "source": "3d318e0d",
+     "text": "**정맥 칼륨은 고위험이다:** 주입 펌프를 사용하고 적응증이 있으면 심전도 모니터링을 시행한다. 일반 병동: **0.2 mmol/kg/h로 3 h, 최대 10 mmol/h**. 집중 치료: **0.4 mmol/kg/h로 1--2 h, 최대 20 mmol/h**, 일반적으로 중심 정맥로/농축 프로토콜이 필요하다. 칼륨을 절대 정맥 내 일시 주사하지 말고, 칼륨이 포함된 라인을 절대 플러시하지 않는다."
+    },
+    {
+     "source": "5f8a063c",
+     "text": "**저마그네슘혈증:** 경증/무증상 -> 가능하면 경구/장관 마그네슘. RCH 소아 지침: **0.1--0.2 mmol/kg 경구 하루 세 번**, 필요/내약성에 따라 증량. 중증 증상성 -> 정맥 마그네슘 **0.1--0.2 mmol/kg, 0.4 mmol/kg까지, 최대 8 mmol**, 일반적으로 **2--4 h**에 걸쳐 투여하며, 모니터링 중인 중증 응급에서만 더 빠르게 투여한다."
+    },
+    {
+     "source": "ad3c3a63",
+     "text": "**급성 증상성 저칼슘혈증(>28 일):** 10% 글루콘산칼슘 **0.3--0.6 mL/kg 정맥 투여(0.07--0.13 mmol 칼슘/kg)를 5--10 min에 걸쳐**, 심전도 모니터링 하에 투여한다. 간단한 응급 참고치로 **0.5 mL/kg = 약 0.11 mmol/kg**은 허가된 소아 범위 내에 있다. 혈관 외 유출을 피하고, 가능하면 큰 정맥/중심 정맥로를 사용한다. 침전 위험이 있으면 칼슘을 세프트리악손과 같은 라인으로 투여하지 않는다."
+    },
+    {
+     "source": "46d54b8e",
+     "text": "**고나트륨혈증:** `pediatric-iv-fluid-therapy` 참조. 중등도 고나트륨성 수분 결핍은 일반적으로 0.9% 염화나트륨 + 5% 포도당으로 **48 h**에 걸쳐 교정하며, 나트륨 감소 목표는 **<=0.5 mmol/L/h 및 <=10--12 mmol/L/24 h**이다. 중증 고나트륨혈증(>=170 mmol/L)은 전문의/중환자실의 관여가 필요하며 더 느린 교정이 필요할 수 있다."
+    },
+    {
+     "source": "042d823d",
+     "text": "**급성 증상성 저나트륨혈증:** NICE 소아 정맥 수액 지침은 **2.7% 염화나트륨 2 mL/kg, 최대 100 mL, 10--15 min에 걸쳐**를 지지한다. 증상이 지속되면 한 번 반복하고, 여전히 증상이 있으면 나트륨을 확인한 후 세 번째 일시 주입을 고려한다. 급성 교정 중에는 최소 매시간 나트륨을 측정한다. 저나트륨혈증성 뇌병증을 수분 제한만으로 치료하지 않는다."
+    },
+    {
+     "source": "134ec901",
+     "text": "**중증 저혈당:** 장관 교정이 안전하지 않거나 불가능하면 10% 포도당 **2 mL/kg 정맥/골내 투여**. 신속히 재확인하고, 원인을 치료하면서 흡수가 느린 탄수화물 또는 포도당 함유 유지 수액으로 이어간다. 소아 뇌전증 지속 상태 경로는 별도의 HSE 10% 포도당 3 mL/kg 규칙을 유지하며, 임의로 통합해서는 안 된다."
+    },
+    {
+     "source": "4bdf1453",
+     "text": "전해질 중재 후에는 항상 재평가한다: 심전도, 신경학적 상태, 전해질/혈당 재검, 소변량 및 신기능. 동반 이상(특히 칼륨/칼슘 이상에서의 마그네슘)을 확인하고, 수치가 너무 빨리 교정되거나 과부하/독성 징후가 나타나면 보충을 중단/감속한다."
+    },
+    {
+     "source": "7e57fc0e",
+     "text": "**농도/라인 안전성:** NICE 구조 치료는 특히 2.7% 식염수이며, 같은 용량의 3%는 대체할 수 없다. 글루콘산칼슘과 염화칼슘의 10% 제제는 mmol/mL가 다르며 mL 단위로 대체할 수 없다. 칼슘을 중탄산염과 동시에 투여하지 않는다. 모든 수액/영양/보충의 칼륨을 합산하고 추가 보충 전에 재확인한다. 이 참고 자료의 GREEN 상태는 어떠한 기관의 펌프 혼합액이나 배합 적합성도 인증하지 않는다."
+    }
+   ]
+  },
+  "hi": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "4abaac89",
+     "text": "दायरा: नवजात संक्रमण के बाद बच्चों में तीव्र इलेक्ट्रोलाइट/ग्लूकोज आपात स्थितियाँ। आयु, वजन, ईसीजी, गुर्दे का कार्य, ग्लूकोज और अम्ल-क्षार स्थिति की पुष्टि करें; नैदानिक परिदृश्य विश्वसनीय होने पर दोबारा प्रयोगशाला नमूने की प्रतीक्षा किए बिना जीवन-घातक शारीरिक स्थिति का उपचार करें।"
+    },
+    {
+     "source": "46cfa8bc",
+     "text": "**हाइपरकेलेमिया:** पोटैशियम स्रोत बंद करें, मध्यम/गंभीर मामलों में निरंतर ईसीजी निगरानी करें और उपचार में देरी किए बिना संभव हो तो नमूना दोहराएँ। सामान्य ईसीजी अतालता के जोखिम को **बाहर नहीं** करता।"
+    },
+    {
+     "source": "7cd0ecb0",
+     "text": "**जीवन-घातक हाइपरकेलेमिया/ईसीजी परिवर्तन में झिल्ली स्थिरीकरण:** 10% कैल्शियम ग्लूकोनेट **0.68 mL/kg (0.15 mmol/kg), अधिकतम 30 mL** IV/IO; या 10% कैल्शियम क्लोराइड **0.2 mL/kg (0.14 mmol/kg), अधिकतम 10 mL**। **अस्थिर होने पर 2--5 min** या **स्थिर होने पर 15--20 min** में, निरंतर कार्डियक निगरानी के साथ दें। कैल्शियम सीरम पोटैशियम कम नहीं करता।"
+    },
+    {
+     "source": "f9436778",
+     "text": "**पोटैशियम को कोशिकाओं के भीतर स्थानांतरित करें:** गंभीर हाइपरकेलेमिया: ग्लूकोज 10% **5 mL/kg IV** (RCH बोलस को **हाइपोनेट्रेमिया न होने पर** बताता है) के साथ शॉर्ट-एक्टिंग इंसुलिन **0.1 यूनिट/kg IV, अधिकतम 10 यूनिट**, एक साथ दें; हर 30--60 min ग्लूकोज की निगरानी करें और चुनी गई इंसुलिन/ग्लूकोज चिकित्सा वरिष्ठ चिकित्सक की सलाह से जारी रखें। हाइपोनेट्रेमिया में केवल ग्लूकोज बोलस की नकल करने के बजाय उपयुक्त ग्लूकोज-युक्त तरल चुनें। इंसुलिन की छोटी खुराक सीधे सांद्र शीशी से नहीं, बल्कि सत्यापित तनुकरण से लें। नेबुलाइज़्ड सालबुटामोल: **<=25 kg पर 2.5 mg**, **>25 kg पर 5 mg**; गंभीर मामलों में वरिष्ठ निगरानी में अधिक कुल खुराक की आवश्यकता हो सकती है। सोडियम बाइकार्बोनेट सहवर्ती मेटाबोलिक एसिडोसिस के लिए आरक्षित है, नियमित हाइपरकेलेमिया के लिए नहीं।"
+    },
+    {
+     "source": "28e52feb",
+     "text": "**हाइपोकेलेमिया:** सुरक्षित होने पर मौखिक/एंटरल प्रतिस्थापन बेहतर है। तीव्र मौखिक KCl **1--2 mmol/kg/खुराक, अधिकतम 20 mmol/खुराक**; दोहराने से पहले पुनः जाँचें, उद्धृत बाल चिकित्सा दिशानिर्देश में सामान्य सीमा **5 mmol/kg/दिन, अधिकतम 50 mmol/दिन** है।"
+    },
+    {
+     "source": "3d318e0d",
+     "text": "**IV पोटैशियम उच्च जोखिम वाला है:** इन्फ्यूजन पंप और संकेत होने पर ईसीजी निगरानी का उपयोग करें। सामान्य वार्ड: **3 h तक 0.2 mmol/kg/h, अधिकतम 10 mmol/h**। गहन देखभाल: **1--2 h तक 0.4 mmol/kg/h, अधिकतम 20 mmol/h**, सामान्यतः केंद्रीय पहुँच/सांद्र प्रोटोकॉल के साथ। पोटैशियम को कभी भी IV पुश न दें और पोटैशियम युक्त लाइन को कभी फ्लश न करें।"
+    },
+    {
+     "source": "5f8a063c",
+     "text": "**हाइपोमैग्नीसेमिया:** हल्का/लक्षणहीन -> संभव हो तो मौखिक/एंटरल मैग्नीशियम। RCH बाल चिकित्सा मार्गदर्शन: **0.1--0.2 mmol/kg PO दिन में तीन बार**, आवश्यकता/सहनशीलता के अनुसार बढ़ाएँ; गंभीर लक्षणात्मक मामले -> IV मैग्नीशियम **0.1--0.2 mmol/kg, 0.4 mmol/kg तक, अधिकतम 8 mmol**, सामान्यतः **2--4 h** में, केवल निगरानी वाली गंभीर आपात स्थितियों में तेज़।"
+    },
+    {
+     "source": "ad3c3a63",
+     "text": "**तीव्र लक्षणात्मक हाइपोकैल्सीमिया (>28 दिन):** 10% कैल्शियम ग्लूकोनेट **0.3--0.6 mL/kg IV (0.07--0.13 mmol कैल्शियम/kg) 5--10 min में**, ईसीजी निगरानी के साथ। एक सरल आपात संदर्भ के रूप में **0.5 mL/kg = लगभग 0.11 mmol/kg** अनुमोदित बाल चिकित्सा सीमा के भीतर है। एक्स्ट्रावेसेशन से बचें; संभव हो तो बड़ी नस/केंद्रीय पहुँच का उपयोग करें। अवक्षेपण का जोखिम होने पर कैल्शियम को सेफ्ट्रिएक्सोन वाली लाइन से न चलाएँ।"
+    },
+    {
+     "source": "46d54b8e",
+     "text": "**हाइपरनेट्रेमिया:** `pediatric-iv-fluid-therapy` पर भेजें। मध्यम हाइपरनेट्रेमिक जल की कमी को सामान्यतः सोडियम क्लोराइड 0.9% + ग्लूकोज 5% से **48 h** में ठीक किया जाता है, सोडियम कमी का लक्ष्य **<=0.5 mmol/L/h और <=10--12 mmol/L/24 h** है। गंभीर हाइपरनेट्रेमिया (>=170 mmol/L) में विशेषज्ञ/आईसीयू की भागीदारी आवश्यक है और धीमे सुधार की आवश्यकता हो सकती है।"
+    },
+    {
+     "source": "042d823d",
+     "text": "**तीव्र लक्षणात्मक हाइपोनेट्रेमिया:** NICE बाल चिकित्सा IV तरल मार्गदर्शन **सोडियम क्लोराइड 2.7% 2 mL/kg, अधिकतम 100 mL, 10--15 min में** का समर्थन करता है; लक्षण बने रहने पर एक बार दोहराएँ और अभी भी लक्षणात्मक होने पर सोडियम जाँचने के बाद तीसरे बोलस पर विचार करें। तीव्र सुधार के दौरान कम से कम हर घंटे सोडियम मापें। हाइपोनेट्रेमिक एन्सेफैलोपैथी का उपचार केवल तरल प्रतिबंध से न करें।"
+    },
+    {
+     "source": "134ec901",
+     "text": "**गंभीर हाइपोग्लाइसीमिया:** यदि एंटरल सुधार असुरक्षित/असंभव है, तो ग्लूकोज 10% **2 mL/kg IV/IO**; तुरंत पुनः जाँचें और कारण का उपचार करते हुए धीमी गति से अवशोषित कार्बोहाइड्रेट या ग्लूकोज-युक्त रखरखाव तरल के साथ जारी रखें। बाल चिकित्सा स्टेटस एपिलेप्टिकस मार्ग अपना अलग HSE ग्लूकोज 10% 3 mL/kg नियम बनाए रखता है और इसे चुपचाप विलय नहीं किया जाना चाहिए।"
+    },
+    {
+     "source": "4bdf1453",
+     "text": "किसी भी इलेक्ट्रोलाइट हस्तक्षेप के बाद हमेशा पुनर्मूल्यांकन करें: ईसीजी, तंत्रिका संबंधी स्थिति, दोबारा इलेक्ट्रोलाइट/ग्लूकोज, मूत्र उत्पादन और गुर्दे का कार्य। संबंधित असामान्यताओं की जाँच करें (विशेषकर पोटैशियम/कैल्शियम विकारों में मैग्नीशियम) और यदि मान बहुत तेज़ी से सुधरें या अधिभार/विषाक्तता के संकेत दिखें तो प्रतिस्थापन रोकें/धीमा करें।"
+    },
+    {
+     "source": "7e57fc0e",
+     "text": "**सांद्रता/लाइन सुरक्षा:** NICE बचाव चिकित्सा विशेष रूप से 2.7% सलाइन है; समान मात्रा में 3% विनिमेय नहीं है। कैल्शियम ग्लूकोनेट और कैल्शियम क्लोराइड के 10% घोल में समान mmol/mL नहीं होते और वे mL-दर-mL विनिमेय नहीं हैं। कैल्शियम को बाइकार्बोनेट के साथ एक साथ न चलाएँ। सभी इन्फ्यूजन/पोषण/प्रतिस्थापन से पोटैशियम का योग करें और आगे के प्रतिस्थापन से पहले पुनः जाँचें; इस संदर्भ की GREEN स्थिति किसी भी स्थानीय पंप मिश्रण या संगतता को प्रमाणित नहीं करती।"
+    }
+   ]
+  },
+  "ar": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "4abaac89",
+     "text": "النطاق: طوارئ الكهارل/الغلوكوز الحادة لدى الأطفال بعد مرحلة الانتقال الوليدي. أكّد العمر والوزن وتخطيط القلب ووظيفة الكلى والغلوكوز والحالة الحمضية-القاعدية؛ عالج الحالة الفيزيولوجية المهددة للحياة قبل انتظار عينة مخبرية مكررة إذا كان السيناريو السريري مقنعًا."
+    },
+    {
+     "source": "46cfa8bc",
+     "text": "**فرط بوتاسيوم الدم:** أوقف مصادر البوتاسيوم، وأجرِ مراقبة مستمرة لتخطيط القلب في الحالات المتوسطة/الشديدة، وأعد العينة عند الإمكان دون تأخير العلاج. تخطيط القلب الطبيعي **لا** ينفي خطر اضطراب النظم."
+    },
+    {
+     "source": "7cd0ecb0",
+     "text": "**تثبيت الغشاء في فرط بوتاسيوم الدم المهدد للحياة/تغيرات تخطيط القلب:** غلوكونات الكالسيوم 10% **0.68 mL/kg (0.15 mmol/kg)، بحد أقصى 30 mL** وريديًا/داخل العظم؛ أو كلوريد الكالسيوم 10% **0.2 mL/kg (0.14 mmol/kg)، بحد أقصى 10 mL**. أعطِه خلال **2--5 min إذا كان غير مستقر** أو **15--20 min إذا كان مستقرًا**، مع مراقبة قلبية مستمرة. لا يخفض الكالسيوم بوتاسيوم المصل."
+    },
+    {
+     "source": "f9436778",
+     "text": "**إزاحة البوتاسيوم إلى داخل الخلايا:** فرط بوتاسيوم الدم الشديد: غلوكوز 10% **5 mL/kg وريديًا** (تنص جرعة RCH الدفعية على **عدم وجود نقص صوديوم الدم**) مع إنسولين قصير المفعول **0.1 وحدة/kg وريديًا، بحد أقصى 10 وحدات**، يُعطيان معًا؛ راقب الغلوكوز كل 30--60 min واستمر في علاج الإنسولين/الغلوكوز المختار بمشورة طبيب أقدم. في نقص صوديوم الدم اختر سائلًا مناسبًا يحتوي على الغلوكوز بدل نسخ دفعة الغلوكوز وحدها. اسحب جرعة الإنسولين الصغيرة من تمديد متحقق منه، لا مباشرة من القارورة المركّزة. السالبوتامول بالرذاذ: **2.5 mg إذا كان <=25 kg**، **5 mg إذا كان >25 kg**؛ قد تحتاج الحالات الشديدة إلى جرعات إجمالية أعلى تحت مراقبة أقدم. بيكربونات الصوديوم مخصصة للحماض الاستقلابي المرافق، لا لفرط بوتاسيوم الدم الروتيني."
+    },
+    {
+     "source": "28e52feb",
+     "text": "**نقص بوتاسيوم الدم:** يُفضّل التعويض الفموي/المعوي إذا كان آمنًا. KCl فموي حاد **1--2 mmol/kg/جرعة، بحد أقصى 20 mmol/جرعة**؛ أعد الفحص قبل التكرار، مع حد معتاد **5 mmol/kg/يوم، بحد أقصى 50 mmol/يوم** في الدليل الإرشادي للأطفال المستشهد به."
+    },
+    {
+     "source": "3d318e0d",
+     "text": "**البوتاسيوم الوريدي عالي الخطورة:** استخدم مضخة تسريب ومراقبة تخطيط القلب عند الاستطباب. الجناح العام: **0.2 mmol/kg/h لمدة 3 h، بحد أقصى 10 mmol/h**. العناية المركزة: **0.4 mmol/kg/h لمدة 1--2 h، بحد أقصى 20 mmol/h**، عادةً مع مدخل مركزي/بروتوكول مركّز. لا تعطِ البوتاسيوم أبدًا دفعةً وريدية ولا تغسل أبدًا خطًا يحتوي على البوتاسيوم."
+    },
+    {
+     "source": "5f8a063c",
+     "text": "**نقص مغنيسيوم الدم:** خفيف/لا عرضي -> مغنيسيوم فموي/معوي عند الإمكان. إرشاد RCH للأطفال: **0.1--0.2 mmol/kg PO ثلاث مرات يوميًا**، مع الزيادة عند الحاجة/التحمل؛ الحالات العرضية الشديدة -> مغنيسيوم وريدي **0.1--0.2 mmol/kg، حتى 0.4 mmol/kg، بحد أقصى 8 mmol**، عمومًا خلال **2--4 h**، وأسرع فقط في الطوارئ الشديدة المراقبة."
+    },
+    {
+     "source": "ad3c3a63",
+     "text": "**نقص كالسيوم الدم العرضي الحاد (>28 يومًا):** غلوكونات الكالسيوم 10% **0.3--0.6 mL/kg وريديًا (0.07--0.13 mmol كالسيوم/kg) خلال 5--10 min** مع مراقبة تخطيط القلب. كمرجع إسعافي بسيط، **0.5 mL/kg = نحو 0.11 mmol/kg** يقع ضمن النطاق المرخّص للأطفال. تجنّب التسرب خارج الوعاء؛ استخدم وريدًا كبيرًا/مدخلًا مركزيًا عند الإمكان. لا تُعطِ الكالسيوم عبر خط السيفترياكسون نفسه عند وجود خطر الترسّب."
+    },
+    {
+     "source": "46d54b8e",
+     "text": "**فرط صوديوم الدم:** أحِل إلى `pediatric-iv-fluid-therapy`. يُصحَّح عجز الماء المتوسط المصاحب لفرط صوديوم الدم عادةً بكلوريد الصوديوم 0.9% + غلوكوز 5% خلال **48 h**، مع هدف خفض الصوديوم **<=0.5 mmol/L/h و<=10--12 mmol/L/24 h**. يتطلب فرط صوديوم الدم الشديد (>=170 mmol/L) مشاركة خبير/وحدة عناية مركزة وقد يحتاج إلى تصحيح أبطأ."
+    },
+    {
+     "source": "042d823d",
+     "text": "**نقص صوديوم الدم العرضي الحاد:** يدعم إرشاد NICE للسوائل الوريدية لدى الأطفال **كلوريد الصوديوم 2.7% بمقدار 2 mL/kg، بحد أقصى 100 mL، خلال 10--15 min**؛ كرّره مرة واحدة إذا استمرت الأعراض، وفكّر في دفعة ثالثة بعد فحص الصوديوم إذا بقيت الأعراض. قِس الصوديوم كل ساعة على الأقل أثناء التصحيح الحاد. لا تعالج اعتلال الدماغ الناجم عن نقص صوديوم الدم بتقييد السوائل وحده."
+    },
+    {
+     "source": "134ec901",
+     "text": "**نقص سكر الدم الشديد:** إذا كان التصحيح المعوي غير آمن/غير ممكن، غلوكوز 10% **2 mL/kg وريديًا/داخل العظم**؛ أعد الفحص بسرعة وتابع بكربوهيدرات بطيئة الامتصاص أو سائل صيانة يحتوي على الغلوكوز مع علاج السبب. يحتفظ مسار الحالة الصرعية لدى الأطفال بقاعدة HSE المنفصلة غلوكوز 10% بمقدار 3 mL/kg، ولا يجوز دمجها دون إعلان."
+    },
+    {
+     "source": "4bdf1453",
+     "text": "أعد التقييم دائمًا بعد أي تدخل في الكهارل: تخطيط القلب، والحالة العصبية، وتكرار الكهارل/الغلوكوز، والنتاج البولي، ووظيفة الكلى. افحص الاضطرابات المرافقة (خاصة المغنيسيوم في اضطرابات البوتاسيوم/الكالسيوم) وأوقف/أبطئ التعويض إذا صُحّحت القيم بسرعة كبيرة أو ظهرت علامات فرط حمل/سمّية."
+    },
+    {
+     "source": "7e57fc0e",
+     "text": "**سلامة التركيز/الخط:** علاج الإنقاذ في NICE هو تحديدًا محلول ملحي 2.7%؛ والحجم نفسه من 3% غير قابل للتبادل. محلولا غلوكونات الكالسيوم وكلوريد الكالسيوم بتركيز 10% لا يحتويان على المقدار نفسه من mmol/mL ولا يتبادلان mL مقابل mL. لا تعطِ الكالسيوم بالتزامن مع البيكربونات. اجمع البوتاسيوم من جميع التسريبات/التغذية/التعويض وأعد الفحص قبل أي تعويض إضافي؛ ولا تُصدِّق حالة GREEN لهذا المرجع أي خليط مضخة محلي أو أي توافق."
+    }
+   ]
+  }
+ }
+}

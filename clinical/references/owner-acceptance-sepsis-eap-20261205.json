@@ -1,0 +1,38 @@
+{
+  "decision_id": "MED-PLAN-SEPSIS-EAP-20261205",
+  "version": 1,
+  "response": "SI",
+  "status": "ACCEPTED_CANDIDATE_LOCAL_EVALUATION",
+  "owner": "Dr. Juan Copado Ceballos",
+  "decision_date": "2026-12-05",
+  "recorded_utc": "2026-12-05T13:32:15.820809+00:00",
+  "human_source": "Mensaje explícito del propietario en la conversación activa",
+  "literal": "Sí, acepto las propuestas iniciales de sepsis y EAP y los límites descritos como contenido candidato. Continúa con la evaluación local, sin despliegue.",
+  "accepted_source": "cfecf1d2ce671bff081c8442e4f39486eb3b743d",
+  "evidence_revision": "ADULT-SEPSIS-EAP-20261205-v1",
+  "accepted_paths": {
+    "app/src/treatment-plans/acuteEvidence.json": "152059bd3bbcea05b25e66c19305f83eba92850a70b2ca7a6d4c679df60275f7",
+    "app/src/treatment-plans/verifiedAcutePlan.ts": "885c4336821f8b69468ca5ae75f966d8ee08ee01f6eda8999b46222c05e578df",
+    "clinical/references/adult-treatment-plans-20261205.md": "341bc0c7bf72cf32d66ba537dfdc957bca7265a178883d925982c7efc07440f8"
+  },
+  "canonical_modules": [
+    "sepsis-shock",
+    "acute-heart-failure"
+  ],
+  "scope": [
+    "Propuestas iniciales dosificadas de sepsis y EAP",
+    "Variantes de fuentes atribuidas y límites descritos",
+    "Continuación de evaluación local con casos sintéticos"
+  ],
+  "excluded": [
+    "Despliegue",
+    "Liberación asistencial",
+    "Fusión de ramas protegidas",
+    "Aceptación de pautas fuera del alcance presentado",
+    "Aprobación automática de cada caso o producto"
+  ],
+  "clinical_status": "CLINICALLY_PENDING",
+  "release": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "reopens_prior_decisions": false
+}

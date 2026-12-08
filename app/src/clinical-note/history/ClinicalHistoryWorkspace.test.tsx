@@ -26,6 +26,13 @@ describe('ClinicalHistoryWorkspace (HC-LIBRE)', () => {
     expect(chief.getByTestId('hc-source').textContent).toContain('aportación 2');
     // Export is gated by the review of the current version.
     expect((screen.getByTestId('hc-use-report') as HTMLButtonElement).disabled).toBe(true);
+    // Serial BP (92/54 at triage, 108/62 at 2 h) is an open critical item: review stays blocked until the clinician confirms one.
+    expect((screen.getByTestId('hc-reviewed') as HTMLInputElement).disabled).toBe(true);
+    fireEvent.click(screen.getByTestId('hc-reviewed'));
+    fireEvent.click(screen.getByTestId('hc-use-report'));
+    expect(onUseAsReport).not.toHaveBeenCalled();
+    fireEvent.click(screen.getAllByTestId('hc-recon-confirm-bp').find(button => button.textContent?.includes('108/62'))!);
+    expect(screen.queryByTestId('hc-review-recon-blocked')).toBeNull();
     fireEvent.click(screen.getByTestId('hc-reviewed'));
     fireEvent.click(screen.getByTestId('hc-use-report'));
     expect(onUseAsReport).toHaveBeenCalledTimes(1);
@@ -37,6 +44,50 @@ describe('ClinicalHistoryWorkspace (HC-LIBRE)', () => {
     expect(screen.getByTestId('hc-review-invalid').textContent).toContain('Plan, interconsultas y destino documentado');
     expect(screen.getByTestId('hc-review-invalid').textContent).not.toContain('Pruebas complementarias');
     expect((screen.getByTestId('hc-use-report') as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it('HC-WITHDRAW-01: withdrawing the only batch keeps it listed as withdrawn and recoverable, and restoring it invalidates the review', () => {
+    const onUseAsReport = vi.fn((text: string) => (text ? 'added' as const : 'exists' as const));
+    render(<ClinicalHistoryWorkspace onUseAsReport={onUseAsReport} />);
+    const only = 'Motivo de consulta: fiebre de 2 días.';
+    addBatch(only);
+    fireEvent.click(screen.getByTestId('hc-reviewed'));
+    expect((screen.getByTestId('hc-use-report') as HTMLButtonElement).disabled).toBe(false);
+    fireEvent.click(screen.getByTestId('hc-withdraw'));
+    expect(screen.queryAllByTestId('hc-batch')).toHaveLength(0);
+    // The withdrawn batch stays registered as withdrawn, with an accessible action to recover it.
+    expect(screen.getByTestId('hc-withdrawn').textContent).toContain('Retiradas (recuperables)');
+    const restoreButton = screen.getByTestId('hc-restore');
+    expect(restoreButton.getAttribute('aria-label')).toContain(only);
+    expect((screen.getByTestId('hc-use-report') as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(restoreButton);
+    expect(screen.queryByTestId('hc-withdrawn')).toBeNull();
+    expect(screen.getAllByTestId('hc-batch')).toHaveLength(1);
+    expect(screen.getByTestId('hc-original').textContent).toBe(only);
+    const chief = within(screen.getByTestId('hc-section-chief'));
+    fireEvent.click(chief.getByText('Fuente'));
+    expect(chief.getByTestId('hc-source').textContent).toContain('aportación 1');
+    // The earlier review never carries over to the restored history: it must be reviewed again.
+    expect((screen.getByTestId('hc-use-report') as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(screen.getByTestId('hc-use-report'));
+    expect(onUseAsReport).not.toHaveBeenCalled();
+  });
+
+  it('HC-WITHDRAW-01: a restored batch returns to its original position, so its batch number and temporality are kept', () => {
+    render(<ClinicalHistoryWorkspace />);
+    for (const batch of HC02_BATCHES) addBatch(batch);
+    const chiefSource = () => {
+      const chief = within(screen.getByTestId('hc-section-chief'));
+      if (!chief.queryByTestId('hc-source')) fireEvent.click(chief.getByText('Fuente'));
+      return chief.getByTestId('hc-source').textContent;
+    };
+    expect(chiefSource()).toContain('aportación 2');
+    fireEvent.click(screen.getAllByTestId('hc-withdraw')[0]!);
+    expect(screen.getAllByTestId('hc-batch')).toHaveLength(2);
+    fireEvent.click(screen.getByTestId('hc-restore'));
+    // Restored as batch 1 (not appended as the newest batch), so later batches keep their numbers.
+    expect(screen.getAllByTestId('hc-original').map(node => node.textContent)).toEqual([...HC02_BATCHES]);
+    expect(chiefSource()).toContain('aportación 2');
   });
 
   it('P1: the panel marks stopped medication and unconfirmed findings, and asks about the contradictory drug', () => {

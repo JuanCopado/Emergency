@@ -29,7 +29,7 @@ class NextTenSafetyTests(unittest.TestCase):
         self.assertEqual(hydralazine_ml_h(10,4,400),6)
     def test_pediatric_antihypertensive_daily_caps_and_product_limits_remain_visible(self):
         s=body('pediatric-hypertensive-emergency')
-        for a in ['capped60mg/day','initial-rate ceiling','6h room-temperature','no faster than10mg/min','prepared immediately before use']:
+        for a in ['capped 60 mg/day','initial-rate ceiling','6 h room-temperature','no faster than 10 mg/min','prepared immediately before use']:
             self.assertIn(a,s)
     def test_battery_mitigation_never_delays_removal_and_ct_is_selected(self):
         s=body('pediatric-foreign-body-emergencies')

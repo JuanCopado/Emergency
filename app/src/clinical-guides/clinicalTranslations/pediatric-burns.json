@@ -1,0 +1,120 @@
+{
+ "guideId": "pediatric-burns",
+ "sourcePath": "clinical/modules/special-populations.md",
+ "sourceLanguage": "en",
+ "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e778f6ed",
+     "text": "Alcance: quemaduras agudas térmicas/químicas/eléctricas en niños. Manejar primero como un traumatismo; no dejar que el aspecto de la quemadura distraiga de la vía aérea, la respiración, la circulación, las lesiones asociadas o la lesión no accidental."
+    },
+    {
+     "source": "baba7c6e",
+     "text": "Primeros auxilios: enfriar la quemadura con **20 min de agua corriente fría en las 3 h siguientes a la lesión** cuando sea factible. Retirar la ropa caliente/mojada y las joyas. No usar hielo. Prevenir la hipotermia, especialmente en lactantes/niños pequeños."
+    },
+    {
+     "source": "05edb065",
+     "text": "Estimar la extensión de la quemadura con una tabla pediátrica de Lund-Browder. **No** incluir el eritema epidérmico simple en la SCQ. Considerar lesión por inhalación ante quemaduras faciales, hollín, ronquera/estridor, exposición en espacio cerrado o dificultad respiratoria; administrar oxígeno a alta concentración y planificar un manejo experto precoz de la vía aérea cuando sea plausible el edema de vía aérea."
+    },
+    {
+     "source": "2a4ae6ff",
+     "text": "Las quemaduras **≥10% SCQ** requieren reanimación formal con fluidos IV en niños. RCH usa solución de Hartmann para la reanimación y un fluido de mantenimiento separado (cloruro sódico al 0,9% con glucosa al 5%). Calcular desde la **hora de la quemadura**, no desde la hora de llegada."
+    },
+    {
+     "source": "df9c7c2d",
+     "text": "Referencia de Parkland modificada: **3 mL x peso (kg) x %SCQ** de Hartmann en las primeras 24 h. Administrar **la mitad en las primeras 8 h desde la lesión** y la otra mitad en las 16 h siguientes. En niños, el fluido de mantenimiento es adicional según la fórmula **100/50/20 mL/kg/día**."
+    },
+    {
+     "source": "85bff146",
+     "text": "Si la presentación se retrasa dentro de las primeras 8 h, el volumen restante de la primera mitad debe administrarse en el tiempo que queda hasta la hora 8; no reiniciar un nuevo reloj de 8 horas a la llegada al hospital. La fórmula calculada es solo una estimación inicial."
+    },
+    {
+     "source": "36559ce1",
+     "text": "Titular la reanimación cada 1--2 h según la fisiología y la diuresis en lugar de seguir ciegamente la fórmula. Objetivo de diuresis en torno a **1 mL/kg/h** en niños. La lesión eléctrica, la lesión por inhalación y la reanimación tardía pueden aumentar las necesidades."
+    },
+    {
+     "source": "40d55c9d",
+     "text": "Un shock precoz inmediatamente tras una quemadura debe llevar a buscar otra causa (hemorragia, traumatismo, sepsis, etc.); la quemadura por sí sola no explica de forma fiable un shock profundo precoz."
+    },
+    {
+     "source": "3eb6284f",
+     "text": "Proporcionar analgesia precoz basada en el peso; puede requerirse sedación para procedimientos para el desbridamiento/las curas. Mantener actualizado el estado de vacunación antitetánica. Las quemaduras profundas circunferenciales con perfusión/ventilación comprometidas requieren valoración urgente por quemados/cirugía para una posible escarotomía."
+    },
+    {
+     "source": "5f120850",
+     "text": "Consultar/trasladar a un servicio de quemados pediátrico en quemaduras complejas, incluidas >5% SCQ, >5% de espesor total, áreas especiales (cara/ojos/orejas/cuello/manos/pies/genitales/periné/grandes articulaciones), lesión por inhalación, circunferenciales, químicas/eléctricas, traumatismo asociado, edad <12 meses o sospecha de lesión no accidental."
+    },
+    {
+     "source": "d3cca426",
+     "text": "Usar pediatric_burn_calculator.py para la aritmética de Parkland modificada y del mantenimiento. Ajustar siempre el ritmo calculado a la diuresis, la perfusión, el edema y la orientación especializada de quemados."
+    },
+    {
+     "source": "6abb736a",
+     "text": "**Límite de cálculo/traslado (corroboración ACI noviembre 2026):** conciliar todo el fluido ya administrado antes de fijar el ritmo restante de las primeras 8 horas; la presentación tardía no obliga a una recuperación sin monitorizar. La calculadora actual no tiene entrada de fluido previo y supone que no hubo volumen de reanimación previo. Su resultado de mantenimiento usa la **fórmula diaria 100/50/20 dividida entre 24** indicada; la **regla horaria 4:2:1** de ACI es una aproximación distinta, no un cálculo exactamente igual. Seleccionar un único método de mantenimiento documentado y titular con el equipo de quemados. Los umbrales de consulta al servicio de quemados son distintos del umbral de reanimación con fluidos de ≥10%."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e778f6ed",
+     "text": "Âmbito: queimaduras agudas térmicas/químicas/elétricas em crianças. Abordar primeiro como trauma; não deixar que o aspeto da queimadura distraia da via aérea, da respiração, da circulação, de lesões associadas ou de lesão não acidental."
+    },
+    {
+     "source": "baba7c6e",
+     "text": "Primeiros socorros: arrefecer a queimadura com **20 min de água corrente fria nas 3 h após a lesão** quando exequível. Retirar a roupa quente/molhada e as joias. Não usar gelo. Prevenir a hipotermia, sobretudo em lactentes/crianças pequenas."
+    },
+    {
+     "source": "05edb065",
+     "text": "Estimar a extensão da queimadura com uma tabela pediátrica de Lund-Browder. **Não** incluir o eritema epidérmico simples na SCQ. Considerar lesão inalatória perante queimaduras faciais, fuligem, rouquidão/estridor, exposição em espaço fechado ou dificuldade respiratória; administrar oxigénio em alta concentração e planear abordagem especializada precoce da via aérea quando o edema da via aérea for plausível."
+    },
+    {
+     "source": "2a4ae6ff",
+     "text": "As queimaduras **≥10% SCQ** exigem reanimação formal com fluidos IV em crianças. O RCH usa solução de Hartmann para a reanimação e um fluido de manutenção separado (cloreto de sódio a 0,9% com glicose a 5%). Calcular a partir da **hora da queimadura**, não da hora de chegada."
+    },
+    {
+     "source": "df9c7c2d",
+     "text": "Referência de Parkland modificada: **3 mL x peso (kg) x %SCQ** de Hartmann nas primeiras 24 h. Administrar **metade nas primeiras 8 h após a lesão** e a outra metade nas 16 h seguintes. Nas crianças, o fluido de manutenção é adicional segundo a fórmula **100/50/20 mL/kg/dia**."
+    },
+    {
+     "source": "85bff146",
+     "text": "Se a apresentação for tardia dentro das primeiras 8 h, o volume restante da primeira metade deve ser administrado no tempo que falta até à hora 8; não reiniciar um novo relógio de 8 horas à chegada ao hospital. A fórmula calculada é apenas uma estimativa inicial."
+    },
+    {
+     "source": "36559ce1",
+     "text": "Titular a reanimação a cada 1--2 h conforme a fisiologia e a diurese em vez de seguir cegamente a fórmula. Alvo de diurese de cerca de **1 mL/kg/h** em crianças. A lesão elétrica, a lesão inalatória e a reanimação tardia podem aumentar as necessidades."
+    },
+    {
+     "source": "40d55c9d",
+     "text": "Um choque precoce imediatamente após uma queimadura deve levar a procurar outra causa (hemorragia, trauma, sépsis, etc.); a queimadura por si só não explica de forma fiável um choque profundo precoce."
+    },
+    {
+     "source": "3eb6284f",
+     "text": "Proporcionar analgesia precoce baseada no peso; pode ser necessária sedação para procedimentos no desbridamento/pensos. Manter atualizado o estado vacinal antitetânico. As queimaduras profundas circunferenciais com compromisso da perfusão/ventilação exigem avaliação urgente por queimados/cirurgia para possível escarotomia."
+    },
+    {
+     "source": "5f120850",
+     "text": "Consultar/transferir para um serviço de queimados pediátrico nas queimaduras complexas, incluindo >5% SCQ, >5% de espessura total, áreas especiais (face/olhos/orelhas/pescoço/mãos/pés/genitais/períneo/grandes articulações), lesão inalatória, circunferenciais, químicas/elétricas, trauma associado, idade <12 meses ou suspeita de lesão não acidental."
+    },
+    {
+     "source": "d3cca426",
+     "text": "Usar pediatric_burn_calculator.py para a aritmética de Parkland modificada e da manutenção. Ajustar sempre o débito calculado à diurese, à perfusão, ao edema e à orientação especializada de queimados."
+    },
+    {
+     "source": "6abb736a",
+     "text": "**Limite de cálculo/transferência (corroboração ACI novembro 2026):** conciliar todo o fluido já administrado antes de definir o débito restante das primeiras 8 horas; a apresentação tardia não obriga a uma recuperação sem monitorização. A calculadora atual não tem entrada de fluido prévio e assume que não houve volume de reanimação anterior. O seu resultado de manutenção usa a **fórmula diária 100/50/20 dividida por 24** indicada; a **regra horária 4:2:1** da ACI é uma aproximação distinta, não um cálculo exatamente igual. Selecionar um único método de manutenção documentado e titular com a equipa de queimados. Os limiares de consulta ao serviço de queimados são distintos do limiar de reanimação com fluidos de ≥10%."
+    }
+   ]
+  }
+ }
+}

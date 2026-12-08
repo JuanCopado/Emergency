@@ -40,9 +40,9 @@ await withClinicalApp(async ({ page, base, browser }) => {
 
   // 2. NOTE: demographics and history typed by the physician are kept through every later step.
   // Data written in FAST is not typed again: age, weight and the named allergen arrive in the empty fields.
-  assert.equal(await page.getByLabel('Edad', { exact: true }).first().inputValue(), '70', 'age handed over from FAST');
   assert.equal(await page.getByLabel('Peso (kg)', { exact: true }).inputValue(), '80', 'weight handed over from FAST');
   await page.getByTestId('note-tab-history').click();
+  assert.equal(await page.getByLabel('Edad', { exact: true }).first().inputValue(), '70', 'age handed over from FAST');
   assert.match(await page.getByLabel('Alergias', { exact: false }).first().inputValue(), /penicilina \[\?\]/, 'named allergen handed over, marked unconfirmed');
   await page.getByLabel('Motivo de consulta', { exact: true }).fill(MARK.chief);
   report.journeys.push({ id: 'fast-data-not-retyped', age: '70', weight: '80', allergen: 'penicilina [?]' });
@@ -171,7 +171,8 @@ await withClinicalApp(async ({ page, base, browser }) => {
   assert.equal(await page.getByTestId('calc-weight').inputValue(), '72', 'calculator starts from the episode weight');
   await page.locator('header a, nav a').filter({ hasText: 'Nota clínica' }).first().click();
   await page.waitForURL(/clinical-note/);
-  assert.equal(await page.getByLabel('Edad', { exact: true }).first().inputValue(), '62', 'the episode survives the round trip to the calculator');
+  await page.getByTestId('note-tab-history').click();
+  assert.equal(await page.getByLabel('Edad', { exact: true }).inputValue(), '62', 'the episode survives the round trip to the calculator');
   report.journeys.push({ id: 'refused-engine-keeps-case-data', weight: '72', allergen_visible_in_treatment: 'PASS', calculator_weight_from_episode: 'PASS', round_trip: 'PASS' });
 
   assert.deepEqual(report.errors, []);

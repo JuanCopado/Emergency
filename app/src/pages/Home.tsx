@@ -93,6 +93,7 @@ export default function Home() {
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold uppercase tracking-wide text-muted">{cover.more}</span>
           <Link to="/clinical-note#treatment" className="btn-ghost">{therapyCopy.navigationTreatment}</Link>
+          {import.meta.env.DEV && <Link to="/treatment-plans" className="btn-ghost" data-testid="home-treatment-plans">{cover.adultPlans}</Link>}
           <Link to="/corticosteroids" className="btn-ghost">{t('home.corticosteroids')}</Link>
           <Link to="/insulin-uci" className="btn-ghost">{t('home.insulinSimulation')}</Link>
           <Link to="/blood-gas" className="btn-ghost">{t('home.bloodGasReview')}</Link>

@@ -48,7 +48,7 @@ class TbiPediatricReferenceSafetyTests(unittest.TestCase):
 
     def test_sedation_has_product_dependent_caps_rescue_and_recovery(self):
         text = module('pediatric-procedural-sedation')
-        for anchor in ['100 micrograms', '75 micrograms', '300 micrograms/mL', 'capnography', 're-sedation', '3--5min', 'responsible adult']:
+        for anchor in ['100 micrograms', '75 micrograms', '300 micrograms/mL', 'capnography', 're-sedation', '3--5 min', 'responsible adult']:
             self.assertIn(anchor, text)
         self.assertIn('after two doses', text)
 
@@ -97,7 +97,7 @@ class TbiPediatricReferenceSafetyTests(unittest.TestCase):
         text = module('pediatric-sepsis')
         self.assertIn('do not give bolus fluid for sepsis without hypotension', text)
         self.assertIn('not the initial target', text)
-        self.assertIn('DGS014/2018', text)
+        self.assertIn('DGS 014/2018', text)
         text = module('pediatric-adrenal-crisis')
         self.assertIn('do not wait for both K >7 and ECG changes', text)
         self.assertIn('not a blend with different BSPED age bands', text)

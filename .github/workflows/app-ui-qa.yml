@@ -109,6 +109,11 @@ jobs:
         run: npm run build:security
       - name: Ensure build did not change committed catalogs
         run: git diff --exit-code -- src/data/generatedClinicalGuides.json src/data/generatedProcedures.json src/data/generatedPediatricOutpatient.json
+      - name: Verify corrected weight at the plan calculation boundary in Chromium
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+          UI_QA_SCREENSHOTS: ${{ runner.temp }}/hc-p1-journey/plan
+        run: node scripts/check-plan-p1-simulation.mjs
       - name: Verify the installed service worker serves local routes with the connection cut
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
@@ -208,6 +213,18 @@ jobs:
           CHROMIUM_PATH: /usr/bin/google-chrome
           UI_QA_SCREENSHOTS: ${{ runner.temp }}/therapeutic-review
         run: npm run therapy:browser-check
+      - name: Verify HC P1 journey (correction, tabs, new episode, 390 px) in Chromium
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+          UI_QA_SCREENSHOTS: ${{ runner.temp }}/hc-p1-journey
+        run: npm run hc:browser-check
+      - name: Publish HC P1 journey evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: hc-p1-journey-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hc-p1-journey
+          if-no-files-found: error
       - name: Publish route navigation evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

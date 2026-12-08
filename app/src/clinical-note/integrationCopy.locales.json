@@ -1,5 +1,13 @@
 {
   "es": {
+    "quickEntry": {
+      "title": "Nota rápida",
+      "intro": "Escriba la historia y añada resultados del mismo episodio. El borrador local se actualiza al dejar de escribir.",
+      "draft": "Borrador de urgencias",
+      "edit": "Editar fragmento",
+      "advanced": "Edición por apartados y documento final",
+      "updating": "Actualizando el borrador…"
+    },
     "unassignedHint": "Hay {{count}} fragmentos sin clasificar que pueden contener datos de estos apartados: asígnelos si procede.",
     "tab": "Integración de información",
     "title": "Integración inteligente de información clínica",
@@ -30,6 +38,7 @@
     "errorUnreadable": "«{{name}}» no se ha podido leer.",
     "errorTooLong": "«{{name}}» es demasiado extenso.",
     "extract": "Extraer y estructurar",
+    "pasteChanged": "El informe aún no refleja el texto pegado actual. Pulse «Extraer y estructurar» para revisar y usar el informe actualizado.",
     "extractHint": "Añadir documentos nuevos conserva todo lo anterior y sus correcciones.",
     "extractDone": "{{items}} elementos de {{docs}} documentos · {{flags}} avisos",
     "nothingToExtract": "No hay texto ni documentos que estructurar.",
@@ -94,7 +103,9 @@
     "usedAsReport": "El informe se ha añadido al informe profesional de la pestaña Alta; allí y en Exportar puede obtener PDF y DOCX.",
     "usedAsReportExists": "La pestaña Alta ya tiene un informe profesional; no se sobrescribe. Copie el texto y péguelo donde corresponda.",
     "applyToNote": "Aplicar a los apartados de la nota",
-    "applyDone": "Aplicado: {{applied}} elementos nuevos, {{same}} ya presentes, {{none}} se quedan en el informe.",
+    "applyDone": "Cambios aplicados: {{applied}}. Ya presentes: {{same}}. Permanecen en el informe: {{none}}.",
+    "applyCollectionChanges": "Al aplicar, {{updated}} entradas importadas de la nota se actualizarán y {{removed}} se retirarán.",
+    "applyRemoved": "Filas importadas retiradas de la nota: {{count}}.",
     "applyNothing": "No hay nada que aplicar.",
     "exportHint": "PDF y DOCX se generan desde la pestaña Exportar con el informe profesional o los apartados de la nota; JSON y texto se obtienen aquí.",
     "sections": {
@@ -274,6 +285,14 @@
     }
   },
   "en": {
+    "quickEntry": {
+      "title": "Quick note",
+      "intro": "Write the history and add results from the same encounter. The local draft updates when you pause typing.",
+      "draft": "Emergency note draft",
+      "edit": "Edit fragment",
+      "advanced": "Section editor and final document",
+      "updating": "Updating the draft…"
+    },
     "unassignedHint": "There are {{count}} unclassified fragments that may contain data for these sections: assign them if appropriate.",
     "tab": "Information integration",
     "title": "Intelligent integration of clinical information",
@@ -304,6 +323,7 @@
     "errorUnreadable": "“{{name}}” could not be read.",
     "errorTooLong": "“{{name}}” is too long.",
     "extract": "Extract and structure",
+    "pasteChanged": "The report does not yet reflect the current pasted text. Extract it again to review and use the updated report.",
     "extractHint": "Adding new documents keeps everything before and your corrections.",
     "extractDone": "{{items}} items from {{docs}} documents · {{flags}} notices",
     "nothingToExtract": "There is no text or documents to structure.",
@@ -368,7 +388,9 @@
     "usedAsReport": "The report was added to the professional report in the Discharge tab; PDF and DOCX are available there and in Export.",
     "usedAsReportExists": "The Discharge tab already has a professional report; it is not overwritten. Copy the text and paste it where needed.",
     "applyToNote": "Apply to the note sections",
-    "applyDone": "Applied: {{applied}} new items, {{same}} already present, {{none}} stay in the report.",
+    "applyDone": "Changes applied: {{applied}}. Already present: {{same}}. Kept in the report: {{none}}.",
+    "applyCollectionChanges": "Applying will update {{updated}} imported note entries and remove {{removed}}.",
+    "applyRemoved": "Imported entries removed from the note: {{count}}.",
     "applyNothing": "Nothing to apply.",
     "exportHint": "PDF and DOCX are produced from the Export tab with the professional report or the note sections; JSON and text are available here.",
     "sections": {
@@ -548,6 +570,14 @@
     }
   },
   "pt": {
+    "quickEntry": {
+      "title": "Nota rápida",
+      "intro": "Escreva a história e adicione resultados do mesmo episódio. O rascunho local atualiza quando parar de escrever.",
+      "draft": "Rascunho de urgência",
+      "edit": "Editar fragmento",
+      "advanced": "Edição por secções e documento final",
+      "updating": "A atualizar o rascunho…"
+    },
     "unassignedHint": "Há {{count}} fragmentos sem classificação que podem conter dados destes campos: atribua-os se for caso disso.",
     "tab": "Integração de informação",
     "title": "Integração inteligente de informação clínica",
@@ -578,6 +608,7 @@
     "errorUnreadable": "Não foi possível ler «{{name}}».",
     "errorTooLong": "«{{name}}» é demasiado extenso.",
     "extract": "Extrair e estruturar",
+    "pasteChanged": "O relatório ainda não reflete o texto colado atual. Extraia-o novamente para rever e utilizar o relatório atualizado.",
     "extractHint": "Adicionar novos documentos mantém tudo o que existia e as suas correções.",
     "extractDone": "{{items}} elementos de {{docs}} documentos · {{flags}} avisos",
     "nothingToExtract": "Não há texto nem documentos para estruturar.",
@@ -642,7 +673,9 @@
     "usedAsReport": "O relatório foi adicionado ao relatório profissional do separador Alta; aí e em Exportar pode obter PDF e DOCX.",
     "usedAsReportExists": "O separador Alta já tem um relatório profissional; não é substituído. Copie o texto e cole onde convier.",
     "applyToNote": "Aplicar aos campos da nota",
-    "applyDone": "Aplicado: {{applied}} elementos novos, {{same}} já presentes, {{none}} ficam no relatório.",
+    "applyDone": "Alterações aplicadas: {{applied}}. Já presentes: {{same}}. Permanecem no relatório: {{none}}.",
+    "applyCollectionChanges": "Ao aplicar, serão atualizadas {{updated}} entradas importadas da nota e removidas {{removed}}.",
+    "applyRemoved": "Entradas importadas removidas da nota: {{count}}.",
     "applyNothing": "Nada para aplicar.",
     "exportHint": "PDF e DOCX geram-se no separador Exportar com o relatório profissional ou os campos da nota; JSON e texto obtêm-se aqui.",
     "sections": {
@@ -822,6 +855,14 @@
     }
   },
   "zh": {
+    "quickEntry": {
+      "title": "快速记录",
+      "intro": "填写病史，并添加同次就诊的检查结果。暂停输入后，本地草稿会更新。",
+      "draft": "急诊记录草稿",
+      "edit": "编辑片段",
+      "advanced": "分节编辑和最终文档",
+      "updating": "正在更新草稿…"
+    },
     "unassignedHint": "有 {{count}} 个未分类片段，可能包含这些部分的数据：请酌情归类。",
     "tab": "信息整合",
     "title": "临床信息智能整合",
@@ -852,6 +893,7 @@
     "errorUnreadable": "无法读取“{{name}}”。",
     "errorTooLong": "“{{name}}”过长。",
     "extract": "提取并结构化",
+    "pasteChanged": "报告尚未反映当前粘贴的文本。请重新提取，然后核对并使用更新后的报告。",
     "extractHint": "添加新文档会保留之前的全部内容及您的修改。",
     "extractDone": "来自 {{docs}} 份文档的 {{items}} 项 · {{flags}} 条提示",
     "nothingToExtract": "没有可结构化的文本或文档。",
@@ -916,7 +958,9 @@
     "usedAsReport": "报告已添加到“出院”标签页的专业报告中；可在该处和“导出”中获取 PDF 和 DOCX。",
     "usedAsReportExists": "“出院”标签页已有专业报告，不会被覆盖。请复制文本并粘贴到需要的位置。",
     "applyToNote": "应用到病历各部分",
-    "applyDone": "已应用：新增 {{applied}} 项，{{same}} 项已存在，{{none}} 项保留在报告中。",
+    "applyDone": "已应用 {{applied}} 项更改，{{same}} 项已存在，{{none}} 项保留在报告中。",
+    "applyCollectionChanges": "应用后，病历中将更新 {{updated}} 条导入记录并移除 {{removed}} 条。",
+    "applyRemoved": "已从病历移除的导入条目：{{count}}。",
     "applyNothing": "没有可应用的内容。",
     "exportHint": "PDF 和 DOCX 在“导出”标签页中根据专业报告或病历各部分生成；JSON 和文本可在此获取。",
     "sections": {
@@ -1096,6 +1140,14 @@
     }
   },
   "fr": {
+    "quickEntry": {
+      "title": "Note rapide",
+      "intro": "Saisissez l’anamnèse et ajoutez les résultats de la même consultation. Le brouillon local se met à jour quand vous cessez de saisir.",
+      "draft": "Brouillon de la note d’urgences",
+      "edit": "Modifier le fragment",
+      "advanced": "Édition par section et document final",
+      "updating": "Mise à jour du brouillon…"
+    },
     "unassignedHint": "{{count}} fragments non classés peuvent contenir des données pour ces sections : attribuez-les si nécessaire.",
     "tab": "Intégration des informations",
     "title": "Intégration intelligente des informations cliniques",
@@ -1126,6 +1178,7 @@
     "errorUnreadable": "« {{name}} » n'a pas pu être lu.",
     "errorTooLong": "« {{name}} » est trop long.",
     "extract": "Extraire et structurer",
+    "pasteChanged": "Le rapport ne tient pas encore compte du texte collé actuel. Relancez l’extraction pour vérifier et utiliser le rapport mis à jour.",
     "extractHint": "L'ajout de nouveaux documents conserve tout ce qui précède et vos corrections.",
     "extractDone": "{{items}} éléments issus de {{docs}} documents · {{flags}} avis",
     "nothingToExtract": "Il n'y a ni texte ni document à structurer.",
@@ -1190,7 +1243,9 @@
     "usedAsReport": "Le compte rendu a été ajouté au compte rendu professionnel de l'onglet Sortie ; le PDF et le DOCX y sont disponibles, ainsi que dans Export.",
     "usedAsReportExists": "L'onglet Sortie contient déjà un compte rendu professionnel ; il n'est pas écrasé. Copiez le texte et collez-le où nécessaire.",
     "applyToNote": "Appliquer aux sections de la note",
-    "applyDone": "Appliqué : {{applied}} nouveaux éléments, {{same}} déjà présents, {{none}} restent dans le compte rendu.",
+    "applyDone": "Modifications appliquées : {{applied}}. Déjà présents : {{same}}. Conservés dans le compte rendu : {{none}}.",
+    "applyCollectionChanges": "L’application mettra à jour {{updated}} entrées importées de la note et en retirera {{removed}}.",
+    "applyRemoved": "Entrées importées retirées de la note : {{count}}.",
     "applyNothing": "Rien à appliquer.",
     "exportHint": "Le PDF et le DOCX sont produits depuis l'onglet Export avec le compte rendu professionnel ou les sections de la note ; le JSON et le texte sont disponibles ici.",
     "sections": {
@@ -1370,6 +1425,14 @@
     }
   },
   "de": {
+    "quickEntry": {
+      "title": "Schnellnotiz",
+      "intro": "Erfassen Sie die Anamnese und fügen Sie Befunde desselben Falls hinzu. Der lokale Entwurf wird in Schreibpausen aktualisiert.",
+      "draft": "Entwurf der Notaufnahmenotiz",
+      "edit": "Abschnitt bearbeiten",
+      "advanced": "Abschnittseditor und Enddokument",
+      "updating": "Entwurf wird aktualisiert…"
+    },
     "unassignedHint": "Es gibt {{count}} nicht klassifizierte Fragmente, die Daten für diese Abschnitte enthalten könnten: Ordnen Sie sie gegebenenfalls zu.",
     "tab": "Informationsintegration",
     "title": "Intelligente Integration klinischer Informationen",
@@ -1400,6 +1463,7 @@
     "errorUnreadable": "„{{name}}“ konnte nicht gelesen werden.",
     "errorTooLong": "„{{name}}“ ist zu lang.",
     "extract": "Extrahieren und strukturieren",
+    "pasteChanged": "Der Bericht berücksichtigt den aktuell eingefügten Text noch nicht. Extrahieren Sie ihn erneut, um den aktualisierten Bericht zu prüfen und zu verwenden.",
     "extractHint": "Das Hinzufügen neuer Dokumente behält alles Bisherige und Ihre Korrekturen bei.",
     "extractDone": "{{items}} Einträge aus {{docs}} Dokumenten · {{flags}} Hinweise",
     "nothingToExtract": "Es gibt keinen Text und keine Dokumente zum Strukturieren.",
@@ -1464,7 +1528,9 @@
     "usedAsReport": "Der Bericht wurde dem ärztlichen Bericht im Tab Entlassung hinzugefügt; PDF und DOCX sind dort und im Export verfügbar.",
     "usedAsReportExists": "Der Tab Entlassung enthält bereits einen ärztlichen Bericht; er wird nicht überschrieben. Kopieren Sie den Text und fügen Sie ihn bei Bedarf ein.",
     "applyToNote": "Auf die Abschnitte der Notiz anwenden",
-    "applyDone": "Angewendet: {{applied}} neue Einträge, {{same}} bereits vorhanden, {{none}} verbleiben im Bericht.",
+    "applyDone": "Angewandte Änderungen: {{applied}}. Bereits vorhanden: {{same}}. Im Bericht verbleibend: {{none}}.",
+    "applyCollectionChanges": "Beim Anwenden werden {{updated}} importierte Einträge der Notiz aktualisiert und {{removed}} entfernt.",
+    "applyRemoved": "Aus der Notiz entfernte importierte Einträge: {{count}}.",
     "applyNothing": "Nichts anzuwenden.",
     "exportHint": "PDF und DOCX werden im Tab Export aus dem ärztlichen Bericht oder den Abschnitten der Notiz erzeugt; JSON und Text sind hier verfügbar.",
     "sections": {
@@ -1644,6 +1710,14 @@
     }
   },
   "it": {
+    "quickEntry": {
+      "title": "Nota rapida",
+      "intro": "Scriva l’anamnesi e aggiunga i risultati dello stesso episodio. La bozza locale si aggiorna quando si interrompe la digitazione.",
+      "draft": "Bozza della nota di pronto soccorso",
+      "edit": "Modifica frammento",
+      "advanced": "Modifica delle sezioni e documento finale",
+      "updating": "Aggiornamento della bozza…"
+    },
     "unassignedHint": "Ci sono {{count}} frammenti non classificati che potrebbero contenere dati per queste sezioni: assegnali se opportuno.",
     "tab": "Integrazione delle informazioni",
     "title": "Integrazione intelligente delle informazioni cliniche",
@@ -1674,6 +1748,7 @@
     "errorUnreadable": "Non è stato possibile leggere “{{name}}”.",
     "errorTooLong": "“{{name}}” è troppo lungo.",
     "extract": "Estrai e struttura",
+    "pasteChanged": "Il referto non riflette ancora il testo incollato attuale. Ripeti l’estrazione per verificare e usare il referto aggiornato.",
     "extractHint": "Aggiungendo nuovi documenti si mantiene tutto ciò che c'era prima e le tue correzioni.",
     "extractDone": "{{items}} elementi da {{docs}} documenti · {{flags}} avvisi",
     "nothingToExtract": "Non ci sono testo o documenti da strutturare.",
@@ -1738,7 +1813,9 @@
     "usedAsReport": "Il referto è stato aggiunto al referto professionale nella scheda Dimissione; PDF e DOCX sono disponibili lì e in Esporta.",
     "usedAsReportExists": "La scheda Dimissione contiene già un referto professionale; non viene sovrascritto. Copia il testo e incollalo dove serve.",
     "applyToNote": "Applica alle sezioni della nota",
-    "applyDone": "Applicato: {{applied}} nuovi elementi, {{same}} già presenti, {{none}} restano nel referto.",
+    "applyDone": "Modifiche applicate: {{applied}}. Già presenti: {{same}}. Rimangono nel referto: {{none}}.",
+    "applyCollectionChanges": "Applicando le modifiche, {{updated}} voci importate della nota saranno aggiornate e {{removed}} saranno rimosse.",
+    "applyRemoved": "Voci importate rimosse dalla nota: {{count}}.",
     "applyNothing": "Niente da applicare.",
     "exportHint": "PDF e DOCX vengono prodotti dalla scheda Esporta con il referto professionale o con le sezioni della nota; JSON e testo sono disponibili qui.",
     "sections": {
@@ -1918,6 +1995,14 @@
     }
   },
   "ru": {
+    "quickEntry": {
+      "title": "Быстрая запись",
+      "intro": "Введите анамнез и добавьте результаты того же обращения. Локальный черновик обновится после паузы ввода.",
+      "draft": "Черновик записи неотложной помощи",
+      "edit": "Редактировать фрагмент",
+      "advanced": "Разделы и итоговый документ",
+      "updating": "Обновление черновика…"
+    },
     "unassignedHint": "Есть {{count}} неклассифицированных фрагментов, которые могут содержать данные для этих разделов: при необходимости распределите их.",
     "tab": "Интеграция информации",
     "title": "Интеллектуальная интеграция клинической информации",
@@ -1948,6 +2033,7 @@
     "errorUnreadable": "Не удалось прочитать «{{name}}».",
     "errorTooLong": "«{{name}}» слишком длинный.",
     "extract": "Извлечь и структурировать",
+    "pasteChanged": "В отчёте ещё не учтён текущий вставленный текст. Повторите извлечение, чтобы проверить и использовать обновлённый отчёт.",
     "extractHint": "Добавление новых документов сохраняет всё предыдущее и ваши исправления.",
     "extractDone": "{{items}} элементов из документов: {{docs}} · уведомлений: {{flags}}",
     "nothingToExtract": "Нет текста или документов для структурирования.",
@@ -2012,7 +2098,9 @@
     "usedAsReport": "Заключение добавлено в профессиональное заключение на вкладке «Выписка»; PDF и DOCX доступны там и в разделе «Экспорт».",
     "usedAsReportExists": "На вкладке «Выписка» уже есть профессиональное заключение; оно не перезаписывается. Скопируйте текст и вставьте его, где нужно.",
     "applyToNote": "Применить к разделам записи",
-    "applyDone": "Применено: новых элементов — {{applied}}, уже имеющихся — {{same}}, остаются в заключении — {{none}}.",
+    "applyDone": "Изменений применено: {{applied}}. Уже имелось: {{same}}. Осталось в заключении: {{none}}.",
+    "applyCollectionChanges": "При применении будет обновлено импортированных записей: {{updated}}, удалено: {{removed}}.",
+    "applyRemoved": "Импортированных записей удалено из заметки: {{count}}.",
     "applyNothing": "Нечего применять.",
     "exportHint": "PDF и DOCX формируются на вкладке «Экспорт» из профессионального заключения или разделов записи; JSON и текст доступны здесь.",
     "sections": {
@@ -2192,6 +2280,14 @@
     }
   },
   "ja": {
+    "quickEntry": {
+      "title": "クイックノート",
+      "intro": "病歴を入力し、同じ受診の検査結果を追加します。入力を止めるとローカルの下書きが更新されます。",
+      "draft": "救急記録の下書き",
+      "edit": "断片を編集",
+      "advanced": "項目ごとの編集と最終文書",
+      "updating": "下書きを更新しています…"
+    },
     "unassignedHint": "これらのセクションのデータを含む可能性がある未分類の断片が{{count}}件あります。適切であれば割り当ててください。",
     "tab": "情報の統合",
     "title": "臨床情報のインテリジェント統合",
@@ -2222,6 +2318,7 @@
     "errorUnreadable": "「{{name}}」を読み取れませんでした。",
     "errorTooLong": "「{{name}}」は長すぎます。",
     "extract": "抽出して構造化",
+    "pasteChanged": "現在貼り付けられているテキストは、まだ報告書に反映されていません。再度抽出し、更新された報告書を確認してから使用してください。",
     "extractHint": "新しい文書を追加しても、それ以前の内容とあなたの修正は保持されます。",
     "extractDone": "{{docs}}件の文書から{{items}}項目 · 通知{{flags}}件",
     "nothingToExtract": "構造化するテキストまたは文書がありません。",
@@ -2286,7 +2383,9 @@
     "usedAsReport": "報告書は退院タブの専門的な報告書に追加されました。PDFとDOCXはそこおよびエクスポートで利用できます。",
     "usedAsReportExists": "退院タブには既に専門的な報告書があり、上書きされません。テキストをコピーして必要な場所に貼り付けてください。",
     "applyToNote": "ノートのセクションに適用",
-    "applyDone": "適用済み:新規{{applied}}項目、既存{{same}}項目、{{none}}項目は報告書に残ります。",
+    "applyDone": "適用した変更：{{applied}} 件。既存の項目：{{same}} 件。レポートに残る項目：{{none}} 件。",
+    "applyCollectionChanges": "適用すると、診療記録に取り込んだ項目を {{updated}} 件更新し、{{removed}} 件削除します。",
+    "applyRemoved": "診療記録から削除した取り込み項目：{{count}} 件。",
     "applyNothing": "適用するものがありません。",
     "exportHint": "PDFとDOCXは、専門的な報告書またはノートのセクションを用いてエクスポートタブから作成されます。JSONとテキストはここで利用できます。",
     "sections": {
@@ -2466,6 +2565,14 @@
     }
   },
   "ko": {
+    "quickEntry": {
+      "title": "빠른 기록",
+      "intro": "병력을 입력하고 같은 진료의 검사 결과를 추가하세요. 입력을 멈추면 로컬 초안이 업데이트됩니다.",
+      "draft": "응급 진료 기록 초안",
+      "edit": "항목 편집",
+      "advanced": "항목별 편집과 최종 문서",
+      "updating": "초안 업데이트 중…"
+    },
     "unassignedHint": "이 섹션에 해당하는 데이터가 포함되어 있을 수 있는 미분류 조각이 {{count}}개 있습니다. 적절하다면 직접 지정하십시오.",
     "tab": "정보 통합",
     "title": "임상 정보의 지능형 통합",
@@ -2496,6 +2603,7 @@
     "errorUnreadable": "“{{name}}”을(를) 읽을 수 없었습니다.",
     "errorTooLong": "“{{name}}”이(가) 너무 깁니다.",
     "extract": "추출 및 구조화",
+    "pasteChanged": "현재 붙여 넣은 텍스트가 아직 보고서에 반영되지 않았습니다. 다시 추출한 후 업데이트된 보고서를 검토하고 사용하세요.",
     "extractHint": "새 문서를 추가해도 이전의 모든 내용과 사용자의 수정 사항은 유지됩니다.",
     "extractDone": "문서 {{docs}}건에서 항목 {{items}}개 · 알림 {{flags}}건",
     "nothingToExtract": "구조화할 텍스트나 문서가 없습니다.",
@@ -2560,7 +2668,9 @@
     "usedAsReport": "보고서가 퇴원 탭의 전문 보고서에 추가되었습니다. PDF와 DOCX는 해당 탭과 내보내기에서 사용할 수 있습니다.",
     "usedAsReportExists": "퇴원 탭에 이미 전문 보고서가 있으며 덮어쓰지 않습니다. 텍스트를 복사하여 필요한 곳에 붙여넣으십시오.",
     "applyToNote": "기록 섹션에 적용",
-    "applyDone": "적용됨: 새 항목 {{applied}}개, 이미 있음 {{same}}개, 보고서에 남음 {{none}}개.",
+    "applyDone": "적용한 변경 사항: {{applied}}개. 기존 항목: {{same}}개. 보고서에 남은 항목: {{none}}개.",
+    "applyCollectionChanges": "적용하면 가져온 기록 항목 {{updated}}개가 업데이트되고 {{removed}}개가 삭제됩니다.",
+    "applyRemoved": "기록에서 삭제된 가져오기 항목: {{count}}개.",
     "applyNothing": "적용할 내용이 없습니다.",
     "exportHint": "PDF와 DOCX는 전문 보고서 또는 기록 섹션을 사용하여 내보내기 탭에서 생성됩니다. JSON과 텍스트는 여기에서 사용할 수 있습니다.",
     "sections": {
@@ -2740,6 +2850,14 @@
     }
   },
   "hi": {
+    "quickEntry": {
+      "title": "त्वरित नोट",
+      "intro": "इतिहास लिखें और उसी मुलाक़ात के परिणाम जोड़ें। लिखना रोकने पर स्थानीय मसौदा अपडेट हो जाता है।",
+      "draft": "आपातकालीन नोट का मसौदा",
+      "edit": "अंश संपादित करें",
+      "advanced": "खंड संपादन और अंतिम दस्तावेज़",
+      "updating": "मसौदा अपडेट हो रहा है…"
+    },
     "unassignedHint": "{{count}} अवर्गीकृत अंश हैं जिनमें इन अनुभागों के लिए डेटा हो सकता है: उचित लगे तो उन्हें असाइन करें।",
     "tab": "सूचना एकीकरण",
     "title": "नैदानिक सूचना का बुद्धिमान एकीकरण",
@@ -2770,6 +2888,7 @@
     "errorUnreadable": "“{{name}}” पढ़ी नहीं जा सकी।",
     "errorTooLong": "“{{name}}” बहुत लंबी है।",
     "extract": "निकालें और संरचित करें",
+    "pasteChanged": "रिपोर्ट में अभी चिपकाए गए मौजूदा पाठ का विवरण नहीं है। अद्यतन रिपोर्ट की समीक्षा और उपयोग करने के लिए पाठ फिर से निकालें।",
     "extractHint": "नए दस्तावेज़ जोड़ने पर पहले का सब कुछ और आपके सुधार बने रहते हैं।",
     "extractDone": "{{docs}} दस्तावेज़ों से {{items}} आइटम · {{flags}} सूचनाएँ",
     "nothingToExtract": "संरचित करने के लिए कोई पाठ या दस्तावेज़ नहीं है।",
@@ -2834,7 +2953,9 @@
     "usedAsReport": "रिपोर्ट को डिस्चार्ज टैब की पेशेवर रिपोर्ट में जोड़ दिया गया है; PDF और DOCX वहाँ और निर्यात में उपलब्ध हैं।",
     "usedAsReportExists": "डिस्चार्ज टैब में पहले से एक पेशेवर रिपोर्ट है; उसे अधिलेखित नहीं किया गया। पाठ कॉपी करें और जहाँ आवश्यक हो वहाँ पेस्ट करें।",
     "applyToNote": "नोट के अनुभागों में लागू करें",
-    "applyDone": "लागू किया गया: {{applied}} नए आइटम, {{same}} पहले से मौजूद, {{none}} रिपोर्ट में ही रहते हैं।",
+    "applyDone": "लागू किए गए बदलाव: {{applied}}। पहले से मौजूद: {{same}}। रिपोर्ट में शेष: {{none}}।",
+    "applyCollectionChanges": "लागू करने पर नोट की {{updated}} आयातित प्रविष्टियाँ अपडेट होंगी और {{removed}} हटेंगी।",
+    "applyRemoved": "नोट से हटाई गई आयातित प्रविष्टियाँ: {{count}}।",
     "applyNothing": "लागू करने के लिए कुछ नहीं।",
     "exportHint": "PDF और DOCX निर्यात टैब से पेशेवर रिपोर्ट या नोट के अनुभागों से बनाए जाते हैं; JSON और पाठ यहाँ उपलब्ध हैं।",
     "sections": {
@@ -3014,6 +3135,14 @@
     }
   },
   "tr": {
+    "quickEntry": {
+      "title": "Hızlı not",
+      "intro": "Öyküyü yazın ve aynı başvurunun sonuçlarını ekleyin. Yazmayı duraklattığınızda yerel taslak güncellenir.",
+      "draft": "Acil servis not taslağı",
+      "edit": "Parçayı düzenle",
+      "advanced": "Bölüm düzenleme ve son belge",
+      "updating": "Taslak güncelleniyor…"
+    },
     "unassignedHint": "Bu bölümlere ait veriler içerebilecek {{count}} sınıflandırılmamış parça var: uygunsa atayın.",
     "tab": "Bilgi entegrasyonu",
     "title": "Klinik bilgilerin akıllı entegrasyonu",
@@ -3044,6 +3173,7 @@
     "errorUnreadable": "“{{name}}” okunamadı.",
     "errorTooLong": "“{{name}}” çok uzun.",
     "extract": "Çıkar ve yapılandır",
+    "pasteChanged": "Rapor henüz güncel yapıştırılan metni yansıtmıyor. Güncellenmiş raporu inceleyip kullanmak için metni yeniden çıkarın.",
     "extractHint": "Yeni belgeler eklemek, önceki her şeyi ve düzeltmelerinizi korur.",
     "extractDone": "{{docs}} belgeden {{items}} öğe · {{flags}} uyarı",
     "nothingToExtract": "Yapılandırılacak metin veya belge yok.",
@@ -3108,7 +3238,9 @@
     "usedAsReport": "Rapor, Taburculuk sekmesindeki profesyonel rapora eklendi; PDF ve DOCX orada ve Dışa aktarma bölümünde mevcut.",
     "usedAsReportExists": "Taburculuk sekmesinde zaten bir profesyonel rapor var; üzerine yazılmaz. Metni kopyalayıp gereken yere yapıştırın.",
     "applyToNote": "Not bölümlerine uygula",
-    "applyDone": "Uygulandı: {{applied}} yeni öğe, {{same}} zaten mevcut, {{none}} raporda kalıyor.",
+    "applyDone": "Uygulanan değişiklik: {{applied}}. Zaten mevcut: {{same}}. Raporda kalan: {{none}}.",
+    "applyCollectionChanges": "Uygulandığında nottaki içe aktarılmış kayıtlardan {{updated}} tanesi güncellenecek, {{removed}} tanesi kaldırılacak.",
+    "applyRemoved": "Nottan kaldırılan içe aktarılmış kayıt sayısı: {{count}}.",
     "applyNothing": "Uygulanacak bir şey yok.",
     "exportHint": "PDF ve DOCX, Dışa aktarma sekmesinden profesyonel rapor veya not bölümleriyle üretilir; JSON ve metin burada mevcuttur.",
     "sections": {
@@ -3288,6 +3420,14 @@
     }
   },
   "id": {
+    "quickEntry": {
+      "title": "Catatan cepat",
+      "intro": "Tulis riwayat dan tambahkan hasil dari kunjungan yang sama. Draf lokal diperbarui saat Anda berhenti mengetik.",
+      "draft": "Draf catatan gawat darurat",
+      "edit": "Sunting fragmen",
+      "advanced": "Penyunting bagian dan dokumen akhir",
+      "updating": "Memperbarui draf…"
+    },
     "unassignedHint": "Ada {{count}} fragmen yang belum diklasifikasikan dan mungkin berisi data untuk bagian-bagian ini: tetapkan jika sesuai.",
     "tab": "Integrasi informasi",
     "title": "Integrasi cerdas informasi klinis",
@@ -3318,6 +3458,7 @@
     "errorUnreadable": "“{{name}}” tidak dapat dibaca.",
     "errorTooLong": "“{{name}}” terlalu panjang.",
     "extract": "Ekstrak dan susun",
+    "pasteChanged": "Laporan belum mencerminkan teks yang ditempel saat ini. Ekstrak kembali teks untuk meninjau dan menggunakan laporan terbaru.",
     "extractHint": "Menambahkan dokumen baru mempertahankan semua yang sebelumnya dan koreksi Anda.",
     "extractDone": "{{items}} butir dari {{docs}} dokumen · {{flags}} pemberitahuan",
     "nothingToExtract": "Tidak ada teks atau dokumen untuk disusun.",
@@ -3382,7 +3523,9 @@
     "usedAsReport": "Laporan telah ditambahkan ke laporan profesional di tab Pemulangan; PDF dan DOCX tersedia di sana dan di Ekspor.",
     "usedAsReportExists": "Tab Pemulangan sudah memiliki laporan profesional; laporan itu tidak ditimpa. Salin teks dan tempel di tempat yang diperlukan.",
     "applyToNote": "Terapkan ke bagian-bagian catatan",
-    "applyDone": "Diterapkan: {{applied}} butir baru, {{same}} sudah ada, {{none}} tetap di laporan.",
+    "applyDone": "Perubahan diterapkan: {{applied}}. Sudah ada: {{same}}. Tetap di laporan: {{none}}.",
+    "applyCollectionChanges": "Jika diterapkan, {{updated}} entri impor di catatan akan diperbarui dan {{removed}} akan dihapus.",
+    "applyRemoved": "Entri impor yang dihapus dari catatan: {{count}}.",
     "applyNothing": "Tidak ada yang diterapkan.",
     "exportHint": "PDF dan DOCX dibuat dari tab Ekspor dengan laporan profesional atau bagian-bagian catatan; JSON dan teks tersedia di sini.",
     "sections": {
@@ -3562,6 +3705,14 @@
     }
   },
   "ar": {
+    "quickEntry": {
+      "title": "ملاحظة سريعة",
+      "intro": "اكتب القصة المرضية وأضف نتائج الزيارة نفسها. تُحدَّث المسودة محليًا عند التوقف عن الكتابة.",
+      "draft": "مسودة ملاحظة الطوارئ",
+      "edit": "تحرير المقتطف",
+      "advanced": "تحرير الأقسام والمستند النهائي",
+      "updating": "جارٍ تحديث المسودة…"
+    },
     "unassignedHint": "هناك {{count}} من المقاطع غير المصنفة التي قد تحتوي على بيانات لهذه الأقسام: أسندها إلى القسم المناسب إن لزم.",
     "tab": "تكامل المعلومات",
     "title": "التكامل الذكي للمعلومات السريرية",
@@ -3592,6 +3743,7 @@
     "errorUnreadable": "تعذرت قراءة «{{name}}».",
     "errorTooLong": "«{{name}}» طويل جدًا.",
     "extract": "استخراج وهيكلة",
+    "pasteChanged": "لا يعكس التقرير بعدُ النص الملصق حاليًا. أعد استخراجه لمراجعة التقرير المحدّث واستخدامه.",
     "extractHint": "إضافة مستندات جديدة تُبقي كل ما سبق وتصحيحاتك.",
     "extractDone": "{{items}} عنصرًا من {{docs}} مستندات · {{flags}} تنبيهات",
     "nothingToExtract": "لا يوجد نص أو مستندات للهيكلة.",
@@ -3656,7 +3808,9 @@
     "usedAsReport": "أُضيف التقرير إلى التقرير المهني في تبويب الخروج؛ ويتوفر PDF وDOCX هناك وفي التصدير.",
     "usedAsReportExists": "يحتوي تبويب الخروج بالفعل على تقرير مهني؛ لن يُستبدل. انسخ النص والصقه حيثما لزم.",
     "applyToNote": "تطبيق على أقسام الملاحظة",
-    "applyDone": "تم التطبيق: {{applied}} عنصرًا جديدًا، و{{same}} موجودة مسبقًا، و{{none}} تبقى في التقرير.",
+    "applyDone": "التغييرات المُطبّقة: {{applied}}. الموجودة مسبقًا: {{same}}. المتبقية في التقرير: {{none}}.",
+    "applyCollectionChanges": "عند التطبيق، سيُحدَّث {{updated}} من المدخلات المستوردة في الملاحظة وسيُزال {{removed}} منها.",
+    "applyRemoved": "عدد المدخلات المستوردة التي أُزيلت من الملاحظة: {{count}}.",
     "applyNothing": "لا شيء للتطبيق.",
     "exportHint": "يُنتَج PDF وDOCX من تبويب التصدير باستخدام التقرير المهني أو أقسام الملاحظة؛ ويتوفر JSON والنص هنا.",
     "sections": {

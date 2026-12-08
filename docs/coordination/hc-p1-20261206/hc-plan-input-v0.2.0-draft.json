@@ -1,0 +1,339 @@
+{
+  "contract": {
+    "id": "emergency.hc-libre.plan-input",
+    "version": "0.2.0-draft",
+    "status": "PROPOSED_PENDING_WORK_AND_CONSUMER_AGREEMENT",
+    "supersedes": "0.1.0-draft",
+    "direction": "history->plan (read-only, optional)",
+    "runtime_allowed": false
+  },
+  "history_schema": "emergency.hc-libre.structured-history/0.1.0",
+  "history_version": "hc-1942034c",
+  "episode": "ep-ffd4a6e8",
+  "review_hash": "rv-60034afc",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release": "NO_GO_CLINICAL_RELEASE",
+  "demographics": {
+    "age": [
+      {
+        "value": "64",
+        "fact_id": "age-7cdc60a3",
+        "source": [
+          {
+            "batch": 1,
+            "doc": "26503a1b-7e26-46c3-b012-728ba982a599",
+            "start": 0,
+            "end": 15,
+            "quote": "Mulher 64 anos."
+          }
+        ]
+      }
+    ],
+    "sex": [
+      {
+        "value": "F",
+        "fact_id": "sex-c0b1e5a3",
+        "source": [
+          {
+            "batch": 1,
+            "doc": "26503a1b-7e26-46c3-b012-728ba982a599",
+            "start": 0,
+            "end": 15,
+            "quote": "Mulher 64 anos."
+          }
+        ]
+      }
+    ]
+  },
+  "facts": [
+    {
+      "fact_id": "f-a4b1b477",
+      "section": "chief",
+      "text": "Acude por disnea súbita y dolor torácico pleurítico desde hace 3 horas.",
+      "source": [
+        {
+          "batch": 1,
+          "doc": "26503a1b-7e26-46c3-b012-728ba982a599",
+          "start": 16,
+          "end": 87,
+          "quote": "Acude por disnea súbita y dolor torácico pleurítico desde hace 3 horas."
+        }
+      ],
+      "value": null,
+      "unit": null,
+      "date": null,
+      "time": null,
+      "negated": false,
+      "certainty": "documented",
+      "temporality": "current",
+      "inferred": true,
+      "edited": false,
+      "state": "documented",
+      "conflicts_with": []
+    },
+    {
+      "fact_id": "f-459441c7",
+      "section": "pmh",
+      "text": "HTA, DM2 en tratamiento con metformina 850 mg/12h.",
+      "source": [
+        {
+          "batch": 1,
+          "doc": "26503a1b-7e26-46c3-b012-728ba982a599",
+          "start": 88,
+          "end": 138,
+          "quote": "HTA, DM2 en tratamiento con metformina 850 mg/12h."
+        }
+      ],
+      "value": null,
+      "unit": null,
+      "date": null,
+      "time": null,
+      "negated": false,
+      "certainty": "documented",
+      "temporality": "current",
+      "inferred": true,
+      "edited": false,
+      "state": "documented",
+      "conflicts_with": []
+    },
+    {
+      "fact_id": "f-3a943f07",
+      "section": "meds",
+      "text": "Tomaba apixabán el año pasado.",
+      "source": [
+        {
+          "batch": 1,
+          "doc": "26503a1b-7e26-46c3-b012-728ba982a599",
+          "start": 139,
+          "end": 169,
+          "quote": "Tomaba apixabán el año pasado."
+        }
+      ],
+      "value": null,
+      "unit": null,
+      "date": null,
+      "time": null,
+      "negated": false,
+      "certainty": "documented",
+      "temporality": "past",
+      "inferred": true,
+      "edited": false,
+      "state": "documented",
+      "conflicts_with": []
+    },
+    {
+      "fact_id": "f-fdf0b01b",
+      "section": "allergies",
+      "text": "Alergia a penicilina.",
+      "source": [
+        {
+          "batch": 1,
+          "doc": "26503a1b-7e26-46c3-b012-728ba982a599",
+          "start": 170,
+          "end": 191,
+          "quote": "Alergia a penicilina."
+        }
+      ],
+      "value": null,
+      "unit": null,
+      "date": null,
+      "time": null,
+      "negated": false,
+      "certainty": "documented",
+      "temporality": "current",
+      "inferred": true,
+      "edited": false,
+      "state": "documented",
+      "conflicts_with": []
+    },
+    {
+      "fact_id": "f-a102050b",
+      "section": "allergies",
+      "text": "Nega alergia à dipirona.",
+      "source": [
+        {
+          "batch": 2,
+          "doc": "d23324e4-7f60-416c-9241-28c2f6ab8f8c",
+          "start": 0,
+          "end": 24,
+          "quote": "Nega alergia à dipirona."
+        }
+      ],
+      "value": null,
+      "unit": null,
+      "date": null,
+      "time": null,
+      "negated": true,
+      "certainty": "documented",
+      "temporality": "current",
+      "inferred": true,
+      "edited": false,
+      "state": "documented",
+      "conflicts_with": []
+    },
+    {
+      "fact_id": "f-771c63f5",
+      "section": "treatments_given",
+      "text": "Iniciado O2 em cânula nasal 3 L/min, paracetamol 1 g EV.",
+      "source": [
+        {
+          "batch": 1,
+          "doc": "26503a1b-7e26-46c3-b012-728ba982a599",
+          "start": 307,
+          "end": 363,
+          "quote": "Iniciado O2 em cânula nasal 3 L/min, paracetamol 1 g EV."
+        }
+      ],
+      "value": null,
+      "unit": null,
+      "date": null,
+      "time": null,
+      "negated": false,
+      "certainty": "documented",
+      "temporality": "current",
+      "inferred": true,
+      "edited": false,
+      "state": "documented",
+      "conflicts_with": []
+    },
+    {
+      "fact_id": "f-5f1d2e92",
+      "section": "diagnoses",
+      "text": "Não se descarta tromboembolismo pulmonar.",
+      "source": [
+        {
+          "batch": 1,
+          "doc": "26503a1b-7e26-46c3-b012-728ba982a599",
+          "start": 265,
+          "end": 306,
+          "quote": "Não se descarta tromboembolismo pulmonar."
+        }
+      ],
+      "value": null,
+      "unit": null,
+      "date": null,
+      "time": null,
+      "negated": false,
+      "certainty": "suspected",
+      "temporality": "uncertain",
+      "inferred": true,
+      "edited": false,
+      "state": "documented",
+      "conflicts_with": []
+    },
+    {
+      "fact_id": "f-2ac653cf",
+      "section": "vitals",
+      "text": "Peso 78 kg.",
+      "source": [
+        {
+          "batch": 1,
+          "doc": "26503a1b-7e26-46c3-b012-728ba982a599",
+          "start": 192,
+          "end": 203,
+          "quote": "Peso 78 kg."
+        }
+      ],
+      "value": null,
+      "unit": null,
+      "date": null,
+      "time": null,
+      "negated": false,
+      "certainty": "documented",
+      "temporality": "current",
+      "inferred": true,
+      "edited": false,
+      "state": "superseded",
+      "conflicts_with": []
+    },
+    {
+      "fact_id": "f-acc63463",
+      "section": "unassigned",
+      "text": "Correção: peso real medido 80 kg (não 78 kg).",
+      "source": [
+        {
+          "batch": 2,
+          "doc": "d23324e4-7f60-416c-9241-28c2f6ab8f8c",
+          "start": 25,
+          "end": 70,
+          "quote": "Correção: peso real medido 80 kg (não 78 kg)."
+        }
+      ],
+      "value": null,
+      "unit": null,
+      "date": null,
+      "time": null,
+      "negated": false,
+      "certainty": "documented",
+      "temporality": "current",
+      "inferred": false,
+      "edited": false,
+      "state": "reconciled",
+      "conflicts_with": []
+    }
+  ],
+  "labs": [],
+  "studies": [
+    {
+      "fact_id": "study-7f250deb",
+      "modality": "ultrasound",
+      "label": "POCUS",
+      "text": "ventrículo derecho dilatado, sin derrame pericárdico.",
+      "pending": false,
+      "origin": "report_text",
+      "source": [
+        {
+          "batch": 1,
+          "doc": "26503a1b-7e26-46c3-b012-728ba982a599",
+          "start": 211,
+          "end": 264,
+          "quote": "ventrículo derecho dilatado, sin derrame pericárdico."
+        }
+      ]
+    }
+  ],
+  "critical": [
+    {
+      "field": "weight",
+      "state": "reconciled",
+      "value": "80",
+      "candidate": "80",
+      "options": [
+        "80"
+      ],
+      "fingerprint": "weight-0e940d35",
+      "fact_ids": [
+        "f-2ac653cf",
+        "f-acc63463"
+      ],
+      "superseded_fact_ids": [
+        "f-2ac653cf",
+        "f-acc63463"
+      ],
+      "calc_allowed_by_history": true
+    },
+    {
+      "field": "age",
+      "state": "single",
+      "value": "64",
+      "candidate": "64",
+      "options": [
+        "64"
+      ],
+      "fingerprint": "age-f6579f0d",
+      "fact_ids": [],
+      "superseded_fact_ids": [],
+      "calc_allowed_by_history": true
+    }
+  ],
+  "open_conflicts": [],
+  "receipt": {
+    "reviewed": true,
+    "episode": "ep-ffd4a6e8",
+    "history_version": "hc-1942034c",
+    "review_hash": "rv-60034afc",
+    "reviewer_role": "clinician",
+    "rejection": null
+  },
+  "content_hash": "875e0e54"
+}

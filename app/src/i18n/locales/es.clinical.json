@@ -410,6 +410,7 @@
   "Peso introducido: de {{minimum}} a {{maximum}} kg, ambos incluidos; se conservan los límites propios de cada pauta.": "Peso introducido: de {{minimum}} a {{maximum}} kg, ambos incluidos; se conservan los límites propios de cada pauta.",
   "El peso debe estar entre 1 y 180 kg, ambos incluidos.": "El peso debe estar entre 1 y 180 kg, ambos incluidos.",
   "El peso no cumple los límites específicos de esta pauta.": "El peso no cumple los límites específicos de esta pauta.",
+  "El plan revisado se incorpora al informe como propuesta del episodio, sin acreditar administración. Una perfusión intravenosa no se convierte en tratamiento domiciliario: indique el tratamiento al alta de forma explícita.": "El informe incorpora el plan revisado como propuesta para este episodio. La propuesta no acredita su administración. Una perfusión intravenosa no se convierte en tratamiento domiciliario. Indique de forma explícita el tratamiento al alta.",
   "El tratamiento del episodio no se traslada automáticamente al alta. Una perfusión intravenosa no se convierte en tratamiento domiciliario: indique el tratamiento al alta de forma explícita.": "El tratamiento del episodio no se traslada automáticamente al alta. Una perfusión intravenosa no se convierte en tratamiento domiciliario: indique el tratamiento al alta de forma explícita.",
   "Documentos de alta (se exportan por separado)": "Documentos de alta (se exportan por separado)",
   "Informe profesional": "Informe profesional",
@@ -518,5 +519,10 @@
   "Se compara con una pauta estructurada desactualizada.": "Se compara con una pauta estructurada desactualizada.",
   "Alerta.": "Alerta.",
   "Advertencia.": "Advertencia.",
-  "Información.": "Información."
+  "Información.": "Información.",
+  "Alta": "Alta",
+  "Instrucciones para el paciente": "Instrucciones para el paciente",
+  "Tratamiento al alta": "Tratamiento al alta",
+  "Seguimiento": "Seguimiento",
+  "Signos de alarma": "Signos de alarma"
 }

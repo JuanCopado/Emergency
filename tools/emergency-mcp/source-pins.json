@@ -1,6 +1,6 @@
 {
   "schema": "emergency-mcp-source-pins-v1",
-  "source_commit": "a4e84b008e08ef67f41ff1645832b88821d3bb92",
+  "source_commit": "08b5000104cd4324d4c07d44064294e71e1cae7b",
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
@@ -48,8 +48,8 @@
       "bytes_lf": 73050
     },
     "clinical/modules/special-populations.md": {
-      "sha256_lf": "4a9240a93d96993dc750bcb1060f9e01e8abab557812b8667b1d57ad847db025",
-      "bytes_lf": 146304
+      "sha256_lf": "92517093ec04965a264d8fc4560d1481be81c2a52082e61c1445ef744ed6b1d7",
+      "bytes_lf": 146408
     },
     "clinical/modules/trauma-surgical.md": {
       "sha256_lf": "0eb5059e3cc2d80a0fbe6caad2b93c9e9331a24cd8882af6552ca993bb5a3928",
