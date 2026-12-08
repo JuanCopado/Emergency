@@ -430,7 +430,7 @@ def _hc_review_addendum(report, reviewed_text):
 # it is not current, is the conflict the interface blocks (addendumReview.ts); the server refuses it from the text alone.
 _HC_FIELD_WORDS = {
     "weight": re.compile(r"\bpeso\b|\bweight\b|\bkg\b"),
-    "crcl": re.compile(r"clcr|crcl|aclaramiento|clearance|depuracao|filtrado glomerular|\btfg\b|\bfge\b|\begfr\b"),
+    "crcl": re.compile(r"clcr|crcl|aclaramiento|clearance|depuracion|depuracao|filtrado glomerular|\btfg\b|\bfge\b|\begfr\b"),
     "creatinine": re.compile(r"creatinin"),
     "glucose": re.compile(r"gluc|glic|glyc"),
     "bp": re.compile(r"\bta\b|\bpa\b|tension arterial|presion arterial|pressao arterial|blood pressure|\bbp\b"),
@@ -447,6 +447,32 @@ _HC_LABEL_FILLER = re.compile(r"\b(?:dato|dado|valor|value|data|el|la|lo|los|las
 _HC_CURRENT = re.compile(r"\b(?:vigente|actual|atual|current|presente|confirmad\w*)\b")
 _HC_NUMBER = r"\d+(?:[.,]\d+)?(?:/\d+(?:[.,]\d+)?)?"
 _HC_UNIT = re.compile(r"\s*(?:ml/min(?:/1[.,]73\s*m2)?|mg/dl|mmol/l|[µu]mol/l|kg|mmhg|anos|years)(?![^\W\d_])")
+# Work retest C4: «mL/min/1,73 m²» is one unit (the superscript is not folded by NFD) and «aclaramiento de creatinina» is one
+# analyte (terms.ts HC-CLS-03), so neither «1,73» nor the word «creatinina» may stand for the value or the field.
+_HC_INDEXED_UNIT = re.compile(r"/1[.,]73\s*m2")
+_HC_CLEARANCE_OF = re.compile(r"\b(aclaramiento|clearance|depuracion|depuracao|filtrado glomerular)\s+(?:de|da|do|of)\s+"
+                              r"(?:la\s+|a\s+)?creatinin\w*")
+# A value belongs to the nearest field word of its own clause: «ClCr 45 mL/min; edad 28 años» binds 28 to the age.
+_HC_CLAUSE_END = re.compile(r";|(?<!\d)[.,]|[.,](?!\d)")
+
+
+def _hc_text(text):
+    return _HC_CLEARANCE_OF.sub(r"\1", _HC_INDEXED_UNIT.sub("", _fold(normalize_report_text(text)).replace("\u00b2", "2")))
+
+
+def _hc_keywords(line):
+    return sorted((m.start(), m.end(), field) for field, words in _HC_FIELD_WORDS.items() for m in words.finditer(line))
+
+
+def _hc_bound_keyword(line, keywords, start, end):
+    """The field word a value belongs to: nearest before it in its clause, else after it in its clause, else before it."""
+    ends = list(_HC_CLAUSE_END.finditer(line))
+    low = max((m.end() for m in ends if m.end() <= start), default=0)
+    high = min((m.start() for m in ends if m.start() >= end), default=len(line))
+    before = [k for k in keywords if k[1] <= start]
+    in_clause = [k for k in before if k[0] >= low]
+    after = [k for k in keywords if k[0] >= end and k[1] <= high]
+    return (in_clause or [None])[-1] or (after or [None])[0] or (before or [None])[-1]
 
 
 def _hc_number(value):
@@ -457,17 +483,15 @@ def _hc_number(value):
 def _hc_stale_values(reviewed_text):
     """Values the reviewed history labels as reconciled away, per critical field (folded text)."""
     stale = {}
-    for line in _fold(normalize_report_text(reviewed_text)).split("\n"):
+    for line in _hc_text(reviewed_text).split("\n"):
         mark = _HC_STALE_MARK.search(line)
         if not mark:
             continue
-        before = re.sub(r"/1[.,]73\s*m2\s*$", "", re.sub(r"\[[^\]]*\]", " ", line[:mark.start()]).rstrip())
+        before = re.sub(r"\[[^\]]*\]", " ", line[:mark.start()]).rstrip()
         value = re.search(rf"({_HC_NUMBER})\s*[^\d\s]*\s*$", before)
-        if not value:
-            continue
-        for field, words in _HC_FIELD_WORDS.items():
-            if words.search(before[:value.start()]):
-                stale.setdefault(field, set()).add(_hc_number(value.group(1)))
+        keywords = _hc_keywords(before[:value.start()]) if value else []
+        if keywords:
+            stale.setdefault(keywords[-1][2], set()).add(_hc_number(value.group(1)))
     return stale
 
 
@@ -492,26 +516,25 @@ def hc_addendum_conflicts(reviewed_text, addendum):
     stale = _hc_stale_values(reviewed_text)
     if not stale or not addendum:
         return []
-    last = _fold(normalize_report_text(reviewed_text)).rstrip().split("\n")[-1]
+    last = _hc_text(reviewed_text).rstrip().split("\n")[-1]
     conflicts, previous = [], last
-    for raw in _fold(normalize_report_text(addendum)).split("\n"):
+    for raw in _hc_text(addendum).split("\n"):
         if not raw.strip():
             continue
         # The exact bracket label the interface inserts ("[ClCr: dato no vigente 28 mL/min; ...]") is hidden from the scan
         # and marks the occurrence right before it as labelled.
         line = re.sub(r"\[[^\]]*(?:no vigente|nao vigente|not current)[^\]]*\]", "\x00", raw)
         # A field named alone on the previous line gives its context to a bare value on this one.
-        context = previous if not re.search(r"\d", previous) else ""
-        for field, values in stale.items():
-            keywords = [m.end() for m in _HC_FIELD_WORDS[field].finditer(line)]
-            if not keywords and not _HC_FIELD_WORDS[field].search(context):
-                continue
-            for match in re.finditer(rf"(?<![\d.,/]){_HC_NUMBER}(?![\d/]|[.,]\d)", line):
-                if _hc_number(match.group()) not in values:
-                    continue
-                keyword_end = max((k for k in keywords if k <= match.start()), default=0)
-                if not _hc_occurrence_labelled(line, keyword_end, match.start(), match.end()):
-                    conflicts.append({"field": field, "value": _hc_number(match.group())})
+        context = {k[2] for k in _hc_keywords(previous)} if not re.search(r"\d", previous) else set()
+        keywords = _hc_keywords(line)
+        for match in re.finditer(rf"(?<![\d.,/]){_HC_NUMBER}(?![\d/]|[.,]\d)", line):
+            value = _hc_number(match.group())
+            bound = _hc_bound_keyword(line, keywords, match.start(), match.end())
+            keyword_end = bound[1] if bound and bound[1] <= match.start() else 0
+            for field in sorted({bound[2]} if bound else context):
+                if value in stale.get(field, ()) and not _hc_occurrence_labelled(line, keyword_end, match.start(),
+                                                                                 match.end()):
+                    conflicts.append({"field": field, "value": value})
         previous = raw
     return conflicts
 
