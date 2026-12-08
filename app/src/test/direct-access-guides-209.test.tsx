@@ -251,7 +251,7 @@ describe('#209 guide access · privacy of the free-text query (C22)', () => {
     await renderFlow('es', '/direct-access?disp=guia');
     type(SYNTHETIC);
     const state = () => screen.getByTestId('history-state').textContent ?? '';
-    expect(state()).toMatch(/^\{"directAccessToken":"da-[a-z0-9-]+"\}$/);
+    expect(state()).toMatch(/^\{"directAccessToken":"da-[0-9a-f]{24}"\}$/);
     fireEvent.click(screen.getByTestId('direct-guide-pediatric-foreign-body-emergencies'));
     expect(state()).not.toMatch(/cuerpo|extra/i);
     fireEvent.click(await screen.findByTestId('guide-back-direct-access'));

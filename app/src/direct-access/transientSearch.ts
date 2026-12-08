@@ -11,9 +11,12 @@ export type TransientSearch = { query: string; choice: Choice | null };
 const MAX_ENTRIES = 20;
 const MAX_QUERY = 200;
 const store = new Map<string, TransientSearch>();
-let counter = 0;
 
-export const newToken = (): string => `da-${Date.now().toString(36)}-${(counter += 1).toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+/** Opaque random token (Web Crypto, available in insecure contexts too); it carries no search content. */
+export function newToken(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(12));
+  return `da-${Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('')}`;
+}
 
 export function readToken(state: unknown): string | null {
   const value = (state as { directAccessToken?: unknown } | null)?.directAccessToken;
