@@ -5,7 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import i18n, { LANGUAGES, LANG_STORAGE_KEY } from '../i18n';
 import copyTable from './guideLanguageCopy.json';
 import { getCanonicalGuide, type CanonicalGuide } from './canonical';
-import { blockHash, canonicalBlocks, guideLanguageState, protectedTokens, translationCatalog } from './guideLanguage';
+import { blockHash, canonicalBlocks, guideLanguageState, protectedTokens, translationCatalog, translationCatalogReady } from './guideLanguage';
 import { GuideReader } from './GuideReader';
 
 // Issue #209 · first P1 batch: the six existing canonical modules named by the owner.
@@ -30,6 +30,12 @@ const PHASE2_LANGS = ['fr', 'de', 'it', 'ru', 'tr', 'id', 'ja', 'ko', 'hi', 'ar'
 const draftedFor = (id: string) => [...DRAFTED, ...([...PHASE1_ZH, ...BATCH2].includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])];
 
 describe('issue #209 · treatment coverage in the active language', () => {
+  it('drafts load as lazy chunks; a guide whose file is not loaded fails safe (pending, no text, never complete)', async () => {
+    await expect(translationCatalogReady).resolves.toBeUndefined();
+    const unloaded = { id: 'not-yet-loaded-guide', sectionBody: guide('pediatric-sepsis').sectionBody };
+    for (const l of LANGUAGES.filter((l) => l.code !== 'en')) expect(guideLanguageState(unloaded, l.code)).toEqual({ coverage: 'pending', reason: 'no_translation', sourceLanguage: 'en' });
+  });
+
   it('the catalog holds exactly the drafted batches; nothing is marked reviewed', () => {
     expect(Object.keys(translationCatalog).sort()).toEqual([...DRAFTED_GUIDES].sort());
     for (const file of Object.values(translationCatalog)) for (const locale of Object.values(file.locales)) expect(locale.reviewedBy).toBeNull();

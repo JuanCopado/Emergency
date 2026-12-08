@@ -4,7 +4,7 @@ import { LANG_STORAGE_KEY, languageEntry } from '../i18n';
 import { writeStorage } from '../lib/storage';
 import type { CanonicalGuide } from './canonical';
 import copyTable from './guideLanguageCopy.json';
-import { guideLanguageState } from './guideLanguage';
+import { guideLanguageState, useTranslationCatalog } from './guideLanguage';
 import { InlineSource } from './InlineSource';
 
 type Copy = (typeof copyTable)['es'];
@@ -14,6 +14,7 @@ const fill = (text: string, values: Record<string, string>) => text.replace(/\{\
 export function ActiveLanguageTreatment({ guide, lang, source, sourceLanguage }: { guide: CanonicalGuide; lang: string; source?: ReactNode; sourceLanguage?: string }) {
   const { i18n } = useTranslation();
   const [showSource, setShowSource] = useState(false);
+  useTranslationCatalog();
   const state = guideLanguageState(guide, lang, sourceLanguage);
   const copy: Copy = (copyTable as Record<string, Copy>)[lang] ?? copyTable.en;
   const entry = languageEntry(lang);

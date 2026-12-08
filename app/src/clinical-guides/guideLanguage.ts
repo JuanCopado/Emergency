@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react';
 import type { CanonicalGuide } from './canonical';
 
 /**
@@ -20,8 +21,21 @@ export type GuideLanguageState = {
   sourceLanguage: string;
 };
 
-const files = import.meta.glob<TranslationFile>('./clinicalTranslations/*.json', { eager: true, import: 'default' });
-export const translationCatalog: Record<string, TranslationFile> = Object.fromEntries(Object.values(files).map((file) => [file.guideId, file]));
+// Each guide's drafts load as their own chunk (all precached by the PWA for offline use), so the growing catalog never pushes
+// a bundle past the precache size limit. Until every file has loaded, a guide reads as having no translation: the treatment
+// stays pending and no text in another language is shown (fail-safe; never a false "complete").
+const loaders = import.meta.glob<TranslationFile>('./clinicalTranslations/*.json', { import: 'default' });
+export const translationCatalog: Record<string, TranslationFile> = {};
+let catalogLoaded = false;
+const catalogListeners = new Set<() => void>();
+export const translationCatalogReady: Promise<void> = Promise.all(
+  Object.values(loaders).map((load) => load().then((file) => { translationCatalog[file.guideId] = file; })),
+).then(() => { catalogLoaded = true; catalogListeners.forEach((listener) => listener()); });
+const subscribeCatalog = (listener: () => void) => { catalogListeners.add(listener); return () => { catalogListeners.delete(listener); }; };
+/** Re-renders the caller once the translation catalog has loaded. */
+export function useTranslationCatalog(): boolean {
+  return useSyncExternalStore(subscribeCatalog, () => catalogLoaded, () => catalogLoaded);
+}
 
 /** FNV-1a 32-bit over UTF-8; identical to the generator, used only to detect a changed canonical block. */
 export function blockHash(text: string): string {
