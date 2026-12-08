@@ -446,10 +446,20 @@ _HC_LABEL_FILLER = re.compile(r"\b(?:dato|dado|valor|value|data|el|la|lo|los|las
                               r"|das|of|y|e|and|ya|ja|already)\b")
 _HC_CURRENT = re.compile(r"\b(?:vigente|actual|atual|current|presente|confirmad\w*)\b")
 _HC_NUMBER = r"\d+(?:[.,]\d+)?(?:/\d+(?:[.,]\d+)?)?"
-_HC_UNIT = re.compile(r"\s*(?:ml/min(?:/1[.,]73\s*m2)?|mg/dl|mmol/l|[µu]mol/l|kg|mmhg|anos|years)(?![^\W\d_])")
+# Work C8 (PR224 issuecomment-7509514584): «mL / min», «mL/ min» and «mL /min» are the recognised unit mL/min written with spaces;
+# the spaces around «/» of a recognised unit are ignored only to compare units, the text is never rewritten.
+_HC_UNIT = re.compile(r"\s*(?:ml\s*/\s*min(?:\s*/\s*1[.,]73\s*m2)?|mg\s*/\s*dl|mmol\s*/\s*l|[µu]mol\s*/\s*l|kg|mmhg|anos|years)(?![^\W\d_])")
+# Units a value of each field may carry (FIELD_UNIT, addendumReview.ts); a label naming another unit resolves nothing.
+_HC_FIELD_UNIT = {"weight": re.compile(r"kg"), "crcl": re.compile(r"ml/min(?:/1[.,]73m2)?"), "creatinine": re.compile(r"mg/dl|[µu]mol/l"),
+                  "glucose": re.compile(r"mg/dl|mmol/l"), "bp": re.compile(r"mmhg"), "age": re.compile(r"anos|years")}
+
+
+def _hc_unit_key(unit):
+    """A recognised unit for comparison only: spaces removed («ml / min» = «ml/min»); different units stay different."""
+    return re.sub(r"\s+", "", unit or "")
 # Work retest C4: «mL/min/1,73 m²» is one unit (the superscript is not folded by NFD) and «aclaramiento de creatinina» is one
 # analyte (terms.ts HC-CLS-03), so neither «1,73» nor the word «creatinina» may stand for the value or the field.
-_HC_INDEXED_UNIT = re.compile(r"/1[.,]73\s*m2")
+_HC_INDEXED_UNIT = re.compile(r"\s*/\s*1[.,]73\s*m2")
 _HC_CLEARANCE_OF = re.compile(r"\b(aclaramiento|clearance|depuracion|depuracao|filtrado glomerular)\s+(?:de|da|do|of)\s+"
                               r"(?:la\s+|a\s+)?creatinin\w*")
 # A value belongs to the nearest field word of its own clause: «ClCr 45 mL/min; edad 28 años» binds 28 to the age.
@@ -535,10 +545,10 @@ def _hc_mask_labels(line, stale, labels):
         value, current = _hc_number(match.group(2)), _hc_number(match.group(4))
         unit, current_unit = match.group(3).strip(), match.group(5).strip()
         field = next(iter(fields)) if len(fields) == 1 else None
-        if (field is None or value not in stale.get(field, ()) or current in stale.get(field, ()) or unit != current_unit
-                or (unit and not _HC_UNIT.fullmatch(" " + unit))):
+        if (field is None or value not in stale.get(field, ()) or current in stale.get(field, ()) or _hc_unit_key(unit) != _hc_unit_key(current_unit)
+                or (unit and not (_HC_UNIT.fullmatch(" " + unit) and _HC_FIELD_UNIT[field].fullmatch(_hc_unit_key(unit))))):
             return match.group()
-        labels.append((field, value))
+        labels.append((field, value, _hc_unit_key(unit)))
         return _HC_MARK + chr(0xE000 + len(labels) - 1)
     return _HC_EXACT_LABEL.sub(mask, line)
 
@@ -546,10 +556,14 @@ def _hc_mask_labels(line, stale, labels):
 def _hc_occurrence_labelled(line, keyword_end, start, end, field, value, labels):
     """A label right after the value (and unit), or between the field word and the value, resolves that occurrence."""
     after = line[end:]
-    after = after[_HC_UNIT.match(after).end():] if _HC_UNIT.match(after) else after
+    written = _HC_UNIT.match(after)
+    unit = _hc_unit_key(written.group()) if written else ""
+    after = after[written.end():] if written else after
     exact = re.match(r"\s*[)\]]?\s*\x00(.)", after)
     if exact:
-        return labels[ord(exact.group(1)) - 0xE000] == (field, value)
+        # The exact label names this field, this value and the unit written with it (none written: the field's unit).
+        label_field, label_value, label_unit = labels[ord(exact.group(1)) - 0xE000]
+        return (label_field, label_value) == (field, value) and (not unit or not label_unit or unit == label_unit)
     bracket = re.match(r"\s*[(\[]([^()\[\]]*)[)\]]", after)  # «(dato no vigente)»: only label and filler words
     if bracket:
         if _hc_only_label(bracket.group(1)):
