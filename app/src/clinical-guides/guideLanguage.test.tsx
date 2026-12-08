@@ -24,9 +24,10 @@ const PHASE1_ZH = P1;
 // DEC-209-A phase 2 (08/12/2026): K 1,2 in the active language — both potassium guides drafted in the remaining manifest languages;
 // then the rest of the P1 batch (paediatric haemorrhage/transfusion, shock, dehydration shock, major trauma), in risk order.
 const PHASE2_K = ['potassium-emergencies', 'pediatric-electrolyte-emergencies'];
-const PHASE2 = P1;
+// Batch 2 (08/12/2026): paediatric cardiac arrest, status epilepticus and sepsis — remaining manifest languages plus Simplified Chinese.
+const PHASE2 = [...P1, ...BATCH2];
 const PHASE2_LANGS = ['fr', 'de', 'it', 'ru', 'tr', 'id', 'ja', 'ko', 'hi', 'ar'];
-const draftedFor = (id: string) => [...DRAFTED, ...(PHASE1_ZH.includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])];
+const draftedFor = (id: string) => [...DRAFTED, ...([...PHASE1_ZH, ...BATCH2].includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])];
 
 describe('issue #209 · treatment coverage in the active language', () => {
   it('the catalog holds exactly the drafted batches; nothing is marked reviewed', () => {
@@ -133,12 +134,12 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
   });
 
   it.each(LANGUAGES.filter((l) => !['en', 'es', 'pt', 'fr', 'zh'].includes(l.code)).map((l) => l.code))('%s · no English treatment is shown until the user chooses it (guide without a draft in that language)', (code) => {
-    view('pediatric-sepsis', code);
+    view('anaphylaxis', code);
     const box = screen.getByTestId('guide-locale-treatment');
     expect(box.dataset.coverage).toBe('pending');
-    expect(document.body.textContent).not.toContain('Community-acquired sepsis');
+    expect(document.body.textContent).not.toContain('Adrenaline (epinephrine) IM is first-line');
     fireEvent.click(screen.getByTestId('guide-locale-show-source'));
-    expect(screen.getByTestId('guide-locale-source').textContent).toContain('Community-acquired sepsis');
+    expect(screen.getByTestId('guide-locale-source').textContent).toContain('Adrenaline (epinephrine) IM is first-line');
   });
 
   it('Chinese shows the P1 draft labelled unreviewed and no English treatment until chosen (DEC-209-A phase 1)', () => {
@@ -172,7 +173,7 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
     expect(screen.getByTestId('guide-locale-notice').textContent).toContain((copyTable as Record<string, { pendingDraft: string }>)[code]!.pendingDraft);
   });
 
-  it.each(PHASE2.filter((id) => !PHASE2_K.includes(id)).flatMap((id) => PHASE2_LANGS.map((code) => [id, code] as const)))('%s · %s draft shown in full, labelled unreviewed, no English blocks (DEC-209-A phase 2, P1)', (id, code) => {
+  it.each(PHASE2.filter((id) => !PHASE2_K.includes(id)).flatMap((id) => [...PHASE2_LANGS, ...(BATCH2.includes(id) ? ['zh'] : [])].map((code) => [id, code] as const)))('%s · %s draft shown in full, labelled unreviewed, no English blocks (DEC-209-A phase 2)', (id, code) => {
     view(id, code);
     const box = screen.getByTestId('guide-locale-treatment');
     expect(box.dataset.coverage).toBe('pending');
@@ -189,10 +190,10 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
     expect(screen.getByTestId('guide-locale-notice').textContent).toContain((copyTable as Record<string, { pendingDraft: string }>)[code]!.pendingDraft);
   });
 
-  it('Chinese without a draft (non-P1 guide) stays pending with no translated or English treatment shown', () => {
-    view('pediatric-sepsis', 'zh');
+  it('Chinese without a draft (guide outside the drafted phases) stays pending with no translated or English treatment shown', () => {
+    view('anaphylaxis', 'zh');
     expect(screen.getByTestId('guide-locale-treatment').dataset.coverage).toBe('pending');
-    expect(document.body.textContent).not.toContain('Community-acquired sepsis');
+    expect(document.body.textContent).not.toContain('Adrenaline (epinephrine) IM is first-line');
   });
 
   it('the language switch is explicit and persisted', async () => {

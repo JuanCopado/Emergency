@@ -107,6 +107,578 @@
      "text": "Os recém-nascidos e o aumento da frequência de crises na epilepsia estabelecida seguem a via separada/individualizada adequada; um plano de resgate individualizado não é motivo para ignorar um estado de mal convulsivo em curso nem atrasar o tratamento sénior da via aérea. Os fármacos alternativos exigem seleção pelo consultor e revisão atual de contraindicações de produto/reprodutivas/metabólicas. A verificação de fonte/dose aqui não confirma as apresentações locais nem a capacidade de EEG/UCIP, nem ativa um contrato de medicação bloqueado."
     }
    ]
+  },
+  "zh": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c2cca156",
+     "text": "惊厥性癫痫持续状态：全面性惊厥 >=5 min 或反复发作且发作间期未恢复。记录发作时间；ABC、侧卧位/吸引、给氧/持续 SpO2 及心肺监护、床旁血糖、体温，建立 IV/IO 通路但不得延误首剂苯二氮䓬类药物。查找病因（发热性感染/脑膜炎、创伤、毒物、代谢/电解质紊乱、漏服抗癫痫发作药物）。若运动性发作停止后意识未恢复，应考虑非惊厥性癫痫持续状态/EEG。"
+    },
+    {
+     "source": "6f217c4b",
+     "text": "**HSE 2025 血糖关口：**若床旁血糖 **<2.6 mmol/L**，给予 **10% 葡萄糖 3 mL/kg**，并在 **10 min** 时复查血糖，同时继续惊厥处理。"
+    },
+    {
+     "source": "b7fd22ce",
+     "text": "如有个体化癫痫发作预案，应遵循该预案。计入院前/家中已用的苯二氮䓬类药物：**总剂量不超过 2 剂**，以减少呼吸抑制。年龄 >=1 month 的一线选择：\n  - 颊黏膜咪达唑仑 **0.3 mg/kg**；HSE 剂量分档：1--3 月龄 0.3 mg/kg（最大 2.5 mg），3--11 月龄 2.5 mg，1--4 岁 5 mg，5--9 岁 7.5 mg，10--17 岁 10 mg；\n  - 静脉劳拉西泮 **0.1 mg/kg（最大 4 mg）**，用等体积 0.9% 氯化钠稀释后缓慢给予；\n  - 无法经颊黏膜/静脉给药时，直肠地西泮 **0.5 mg/kg（最大 20 mg）**，采用本地制剂/剂量分档。\n  若首剂苯二氮䓬类药物后 5 min 仍在发作，给予第二剂即最后一剂苯二氮䓬类药物。监测通气，并做好气道支持准备。"
+    },
+    {
+     "source": "6c023066",
+     "text": "若 2 剂苯二氮䓬类药物后/发作开始约 **15 min** 时发作仍持续，应紧急请上级儿科医师、麻醉/PICU 参与，并按照 HSE 2025 及本地药物政策，静脉给予左乙拉西坦 **40 mg/kg（最大 3 g）**，稀释至 **50 mg/mL**，输注 **5 min** 以上。即使患儿已在服用左乙拉西坦维持治疗，仍可给予负荷剂量。"
+    },
+    {
+     "source": "00a05651",
+     "text": "左乙拉西坦后发作仍持续：HSE 2025 的下一步为静脉苯妥英 **20 mg/kg（最大 2 g）**，因存在心律失常/外渗风险，须经粗大静脉给药并持续 ECG 监护；随后给予苯巴比妥 **20 mg/kg（最大 1 g）**，并做好麻醉/气道准备。所选机构和司法管辖区经核实、经临床批准的方案可选择不同的等效二线/三线路径；投入实际使用前须记录其来源及实质性差异。"
+    },
+    {
+     "source": "aa01478d",
+     "text": "**HSE 2025 中的神经科顾问医师替代方案：**经专科讨论后可使用拉考沙胺 **10 mg/kg**；丙戊酸钠 **20 mg/kg IV（最大 3 g）**是另一选择。肝功能障碍、代谢性疾病、胰腺炎、血小板减少、妊娠以及病因不明的 <2 岁儿童应避免使用丙戊酸。"
+    },
+    {
+     "source": "64155c13",
+     "text": "难治性癫痫持续状态需要 PICU/重症监护管理，有指征时控制气道，并在 EEG 指导下治疗。不要叠加重复使用苯二氮䓬类药物，也不要让药物准备/通路尝试延误时间紧迫的治疗。"
+    },
+    {
+     "source": "5011213c",
+     "text": "此 HSE 路径适用于 **1 month--18 years**，并明确排除 <1 month 的新生儿及已确诊癫痫且发作较基线增多的儿童；这些人群应采用新生儿/个体化专科路径。"
+    },
+    {
+     "source": "59476f5e",
+     "text": "对于葡萄牙/亚速尔群岛部署配置，投入运行前须确认本地颊黏膜咪达唑仑/劳拉西泮/地西泮剂型、左乙拉西坦/苯妥英/苯巴比妥浓度及输注标准、儿科转运/PICU 路径以及 EEG 可及性。这些核查适用于该配置及其相关功能；其他部署按照 `references/international-context.md`，使用其各自经核实的运行环境。"
+    },
+    {
+     "source": "df648205",
+     "text": "来源选择：保留 HSE 2025 路径作为一个完整参考。ERC/RCUK 2025/2026 在部分内容上采用不同的低血糖和抗癫痫发作药负荷参考；不要将其推注剂量/最大剂量与 HSE 流程合并或相加。HSE 的 50 mg/mL 左乙拉西坦/5 min 紧急输注是来源特定的指示，并非通用的产品说明书相容性，也不意味着可在未经药房核实实际产品、稀释液、容器和给药途径的情况下配制。"
+    },
+    {
+     "source": "7a6e813c",
+     "text": "新生儿及已确诊癫痫患儿发作频率增加时，遵循相应的单独/个体化路径；个体化抢救预案不能成为忽视持续惊厥性癫痫持续状态或延误上级医师气道处理的理由。替代药物需由顾问医师选择，并审查当前产品/生殖/代谢方面的禁忌证。此处的来源/剂量核实并不确认本地剂型、EEG/PICU 能力，也不启用被阻断的药物合约。"
+    }
+   ]
+  },
+  "fr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c2cca156",
+     "text": "État de mal convulsif : convulsion généralisée >=5 min ou crises récurrentes sans récupération. Chronométrer la crise ; ABC, position latérale/aspiration, oxygène/SpO2 continue et monitorage cardiorespiratoire, glycémie au lit du patient, température, accès IV/IO sans retarder la première benzodiazépine. Rechercher la cause (infection fébrile/méningite, traumatisme, toxiques, troubles métaboliques/électrolytiques, oubli du traitement antiépileptique). Si la conscience ne se rétablit pas après l'arrêt de la crise motrice, envisager un état de mal non convulsif/un EEG."
+    },
+    {
+     "source": "6f217c4b",
+     "text": "**Seuil glycémique HSE 2025 :** si la glycémie au lit du patient est **<2.6 mmol/L**, administrer du **glucose à 10% 3 mL/kg** et recontrôler la glycémie après **10 min**, tout en poursuivant la prise en charge de la crise."
+    },
+    {
+     "source": "b7fd22ce",
+     "text": "S'il existe un plan individualisé de prise en charge des crises, le suivre. Compter les benzodiazépines préhospitalières/administrées à domicile : ne pas administrer plus de **2 doses au total** afin de réduire la dépression respiratoire. Options de première ligne pour un âge >=1 mois :\n  - midazolam buccal **0.3 mg/kg** ; tranches de dose HSE : 1--3 mois 0.3 mg/kg (max 2.5 mg), 3--11 mois 2.5 mg, 1--4 ans 5 mg, 5--9 ans 7.5 mg, 10--17 ans 10 mg ;\n  - lorazépam IV **0.1 mg/kg (max 4 mg)**, dilué dans un volume égal de chlorure de sodium à 0.9% et administré lentement ;\n  - diazépam rectal **0.5 mg/kg (max 20 mg)** lorsque les voies buccale/IV ne sont pas disponibles, en utilisant la formulation/les tranches de dose locales.\n  Si la crise persiste 5 min après la première benzodiazépine, administrer la deuxième et dernière dose de benzodiazépine. Surveiller la ventilation et être prêt à soutenir les voies aériennes."
+    },
+    {
+     "source": "6c023066",
+     "text": "Si la crise persiste après 2 doses de benzodiazépine / vers **15 min après le début**, solliciter en urgence la pédiatrie senior, l'anesthésie/l'USIP et administrer du lévétiracétam IV **40 mg/kg (max 3 g)**, dilué à **50 mg/mL** et perfusé en **5 min**, conformément au HSE 2025 et à la politique locale relative aux médicaments. Une dose de charge peut être administrée même si l'enfant prend déjà du lévétiracétam en traitement d'entretien."
+    },
+    {
+     "source": "00a05651",
+     "text": "Crise persistante après le lévétiracétam : l'étape suivante selon le HSE 2025 est la phénytoïne IV **20 mg/kg (max 2 g)** par une grosse veine avec monitorage ECG continu en raison du risque d'arythmie/d'extravasation ; puis le phénobarbital **20 mg/kg (max 1 g)** avec l'anesthésie/la prise en charge des voies aériennes prêtes. Un protocole vérifié et cliniquement approuvé pour l'organisation et la juridiction sélectionnées peut retenir un parcours de deuxième/troisième ligne équivalent différent ; documenter sa source et ses différences substantielles avant tout usage opérationnel."
+    },
+    {
+     "source": "aa01478d",
+     "text": "**Alternatives relevant du neurologue consultant dans le HSE 2025 :** le lacosamide **10 mg/kg** peut être utilisé après discussion avec un spécialiste ; le valproate de sodium **20 mg/kg IV (max 3 g)** est une autre option. Éviter le valproate en cas de dysfonction hépatique, de maladie métabolique, de pancréatite, de thrombocytopénie, de grossesse, et chez les enfants <2 ans d'étiologie inconnue."
+    },
+    {
+     "source": "64155c13",
+     "text": "L'état de mal réfractaire nécessite une prise en charge en USIP/en soins critiques, un contrôle des voies aériennes lorsqu'il est indiqué et un traitement guidé par l'EEG. Ne pas cumuler des benzodiazépines répétées et ne pas laisser la préparation des médicaments/les tentatives d'accès retarder un traitement urgent."
+    },
+    {
+     "source": "5011213c",
+     "text": "Ce parcours HSE couvre **1 mois--18 ans** et exclut explicitement les nouveau-nés <1 mois et les enfants ayant une épilepsie établie dont les crises augmentent par rapport à leur état de base ; utiliser des parcours néonatals/spécialisés individualisés pour ces groupes."
+    },
+    {
+     "source": "59476f5e",
+     "text": "Pour le profil de déploiement Portugal/Açores, la mise en service opérationnelle exige la confirmation des présentations locales de midazolam buccal/lorazépam/diazépam, des concentrations et normes de perfusion du lévétiracétam/de la phénytoïne/du phénobarbital, du parcours de transfert pédiatrique/USIP et de l'accès à l'EEG. Ces vérifications s'appliquent à ce profil et à ses fonctions dépendantes ; les autres déploiements utilisent leur propre contexte opérationnel vérifié, conformément à `references/international-context.md`."
+    },
+    {
+     "source": "df648205",
+     "text": "Sélection des sources : conserver le parcours HSE 2025 comme une référence complète unique. L'ERC/le RCUK 2025/2026 utilisent par endroits des références différentes pour l'hypoglycémie et les doses de charge des antiépileptiques ; ne pas combiner leurs bolus/maxima avec la séquence HSE ni les additionner. La perfusion d'urgence de lévétiracétam à 50 mg/mL/5 min du HSE est une instruction propre à la source, et non une compatibilité universelle selon la notice du produit ni une autorisation de la préparer sans vérification par la pharmacie du produit réel, du diluant, du contenant et de la voie."
+    },
+    {
+     "source": "7a6e813c",
+     "text": "Les nouveau-nés et l'augmentation de la fréquence des crises dans une épilepsie établie relèvent du parcours distinct/individualisé approprié ; un plan de secours individualisé ne justifie pas d'ignorer un état de mal convulsif en cours ni de retarder la prise en charge des voies aériennes par un senior. Les agents alternatifs nécessitent une sélection par le consultant et une revue actualisée des contre-indications liées au produit/à la reproduction/métaboliques. La vérification des sources/doses ici ne confirme ni les présentations locales, ni la capacité EEG/USIP, et n'active pas un contrat de médicament bloqué."
+    }
+   ]
+  },
+  "de": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c2cca156",
+     "text": "Konvulsiver Status: generalisierter Krampfanfall >=5 min oder wiederholte Anfälle ohne Erholung dazwischen. Anfall zeitlich erfassen; ABC, Seitenlage/Absaugen, Sauerstoff/kontinuierliche SpO2- und kardiorespiratorische Überwachung, Blutzucker am Krankenbett, Temperatur, IV/IO-Zugang ohne Verzögerung des ersten Benzodiazepins. Ursache abklären (fieberhafte Infektion/Meningitis, Trauma, Toxine, Stoffwechsel/Elektrolyte, versäumte anfallssupprimierende Medikation). Wenn das Bewusstsein nach Ende des motorischen Anfalls nicht zurückkehrt, an einen nonkonvulsiven Status denken/EEG."
+    },
+    {
+     "source": "6f217c4b",
+     "text": "**HSE-2025-Glukoseschwelle:** wenn der Blutzucker am Krankenbett **<2.6 mmol/L** beträgt, **10% Glukose 3 mL/kg** geben und den Blutzucker nach **10 min** erneut kontrollieren, während das Anfallsmanagement fortgesetzt wird."
+    },
+    {
+     "source": "b7fd22ce",
+     "text": "Wenn ein individueller Anfallsplan existiert, diesem folgen. Präklinische/häusliche Benzodiazepine mitzählen: nicht mehr als **2 Dosen insgesamt** geben, um eine Atemdepression zu verringern. Erstlinienoptionen ab einem Alter >=1 Monat:\n  - bukkales Midazolam **0.3 mg/kg**; HSE-Dosisbänder: 1--3 Monate 0.3 mg/kg (max 2.5 mg), 3--11 Monate 2.5 mg, 1--4 J 5 mg, 5--9 J 7.5 mg, 10--17 J 10 mg;\n  - IV Lorazepam **0.1 mg/kg (max 4 mg)**, mit dem gleichen Volumen 0.9% Natriumchlorid verdünnt und langsam gegeben;\n  - rektales Diazepam **0.5 mg/kg (max 20 mg)**, wenn bukkaler/IV-Weg nicht verfügbar sind, unter Verwendung der lokalen Darreichungsform/Dosisbänder.\n  Wenn der Anfall 5 min nach dem ersten Benzodiazepin anhält, die zweite und letzte Benzodiazepindosis geben. Die Atmung überwachen und bereit sein, den Atemweg zu sichern."
+    },
+    {
+     "source": "6c023066",
+     "text": "Wenn der Anfall nach 2 Benzodiazepindosen / etwa **15 min nach Beginn** anhält, dringend erfahrene Pädiatrie, Anästhesie/PICU hinzuziehen und IV Levetiracetam **40 mg/kg (max 3 g)** geben, verdünnt auf **50 mg/mL** und infundiert über **5 min**, gemäß HSE 2025 und lokaler Arzneimittelrichtlinie. Eine Aufsättigungsdosis kann auch gegeben werden, wenn das Kind bereits eine Levetiracetam-Erhaltungstherapie erhält."
+    },
+    {
+     "source": "00a05651",
+     "text": "Anhaltender Anfall nach Levetiracetam: Der nächste Schritt nach HSE 2025 ist IV Phenytoin **20 mg/kg (max 2 g)** über eine große Vene unter kontinuierlichem EKG-Monitoring wegen des Arrhythmie-/Extravasationsrisikos; danach Phenobarbital **20 mg/kg (max 1 g)** mit Anästhesie-/Atemwegsbereitschaft. Ein verifiziertes, klinisch freigegebenes Protokoll für die ausgewählte Organisation und Rechtsordnung kann einen anderen gleichwertigen Zweit-/Drittlinienpfad wählen; dessen Quelle und wesentliche Unterschiede vor dem operativen Einsatz dokumentieren."
+    },
+    {
+     "source": "aa01478d",
+     "text": "**Alternativen nach Rücksprache mit der Fachneurologie in HSE 2025:** Lacosamid **10 mg/kg** kann nach fachärztlicher Rücksprache verwendet werden; Natriumvalproat **20 mg/kg IV (max 3 g)** ist eine weitere Option. Valproat vermeiden bei Leberfunktionsstörung, Stoffwechselerkrankung, Pankreatitis, Thrombozytopenie, Schwangerschaft sowie bei Kindern <2 Jahren mit unbekannter Ätiologie."
+    },
+    {
+     "source": "64155c13",
+     "text": "Ein refraktärer Status erfordert PICU-/intensivmedizinisches Management, Atemwegssicherung, wenn indiziert, und EEG-gesteuerte Therapie. Keine wiederholten Benzodiazepine aufeinanderstapeln und nicht zulassen, dass Medikamentenvorbereitung/Zugangsversuche die zeitkritische Behandlung verzögern."
+    },
+    {
+     "source": "5011213c",
+     "text": "Dieser HSE-Pfad umfasst **1 Monat--18 Jahre** und schließt Neugeborene <1 Monat sowie Kinder mit bekannter Epilepsie, die gegenüber ihrem Ausgangszustand vermehrte Anfälle haben, ausdrücklich aus; für diese Gruppen neonatale/individualisierte Fachpfade verwenden."
+    },
+    {
+     "source": "59476f5e",
+     "text": "Für das Einsatzprofil Portugal/Azoren erfordert die operative Freigabe die Bestätigung der lokalen Darreichungsformen von bukkalem Midazolam/Lorazepam/Diazepam, der Konzentrationen und Infusionsstandards von Levetiracetam/Phenytoin/Phenobarbital, des pädiatrischen Verlegungs-/PICU-Pfads und des EEG-Zugangs. Diese Prüfungen gelten für dieses Profil und seine abhängigen Funktionen; andere Einsätze verwenden ihren eigenen verifizierten operativen Kontext gemäß `references/international-context.md`."
+    },
+    {
+     "source": "df648205",
+     "text": "Quellenauswahl: den HSE-2025-Pfad als eine vollständige Referenz beibehalten. ERC/RCUK 2025/2026 verwendet stellenweise andere Referenzen für Hypoglykämie und antikonvulsive Aufsättigung; dessen Boli/Maxima nicht mit der HSE-Sequenz kombinieren oder addieren. Die HSE-Notfallinfusion von Levetiracetam 50 mg/mL/5 min ist eine quellenspezifische Anweisung, keine universelle Kompatibilität laut Produktinformation und keine Erlaubnis, sie ohne pharmazeutische Prüfung des tatsächlichen Produkts, Verdünnungsmittels, Behältnisses und Applikationswegs zuzubereiten."
+    },
+    {
+     "source": "7a6e813c",
+     "text": "Neugeborene und eine erhöhte Anfallsfrequenz bei bekannter Epilepsie folgen dem entsprechenden separaten/individualisierten Pfad; ein individueller Notfallplan ist kein Grund, einen anhaltenden konvulsiven Status zu ignorieren oder die erfahrene Atemwegsbehandlung zu verzögern. Alternative Wirkstoffe erfordern die Auswahl durch Fachärzte und eine aktuelle Prüfung der produktbezogenen/reproduktiven/metabolischen Kontraindikationen. Die Quellen-/Dosisprüfung hier bestätigt weder lokale Darreichungsformen noch EEG-/PICU-Kapazität und gibt keinen gesperrten Medikationsvertrag frei."
+    }
+   ]
+  },
+  "it": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c2cca156",
+     "text": "Stato convulsivo: convulsione generalizzata >=5 min o crisi ricorrenti senza recupero. Cronometrare la crisi; ABC, posizione laterale/aspirazione, ossigeno/SpO2 continua e monitoraggio cardiorespiratorio, glicemia capillare, temperatura, accesso IV/IO senza ritardare la prima benzodiazepina. Ricercare la causa (infezione febbrile/meningite, trauma, tossici, alterazioni metaboliche/elettrolitiche, omissione di farmaci anticrisi). Se la coscienza non si recupera dopo la cessazione della crisi motoria, considerare stato non convulsivo/EEG."
+    },
+    {
+     "source": "6f217c4b",
+     "text": "**Controllo glicemico HSE 2025:** se la glicemia capillare è **<2.6 mmol/L**, somministrare **glucosio al 10% 3 mL/kg** e ricontrollare la glicemia dopo **10 min**, continuando la gestione della crisi."
+    },
+    {
+     "source": "b7fd22ce",
+     "text": "Se esiste un piano individualizzato per le crisi, seguirlo. Contare le benzodiazepine preospedaliere/domiciliari: non somministrare più di **2 dosi totali** per ridurre la depressione respiratoria. Opzioni di prima linea per età >=1 mese:\n  - midazolam buccale **0.3 mg/kg**; fasce di dose HSE: 1--3 mesi 0.3 mg/kg (max 2.5 mg), 3--11 mesi 2.5 mg, 1--4 anni 5 mg, 5--9 anni 7.5 mg, 10--17 anni 10 mg;\n  - lorazepam IV **0.1 mg/kg (max 4 mg)**, diluito con un volume uguale di cloruro di sodio 0.9% e somministrato lentamente;\n  - diazepam rettale **0.5 mg/kg (max 20 mg)** quando le vie buccale/IV non sono disponibili, usando la formulazione/fasce di dose locali.\n  Se la crisi persiste 5 min dopo la prima benzodiazepina, somministrare la seconda e ultima dose di benzodiazepina. Monitorare la ventilazione ed essere pronti a supportare la via aerea."
+    },
+    {
+     "source": "6c023066",
+     "text": "Se la crisi persiste dopo 2 dosi di benzodiazepina / intorno a **15 min dall'esordio**, coinvolgere urgentemente pediatria senior, anestesia/TIP e somministrare levetiracetam IV **40 mg/kg (max 3 g)**, diluito a **50 mg/mL** e infuso in **5 min**, secondo HSE 2025 e la politica locale sui farmaci. Una dose di carico può essere somministrata anche se il bambino assume già levetiracetam di mantenimento."
+    },
+    {
+     "source": "00a05651",
+     "text": "Crisi persistente dopo levetiracetam: il passo successivo HSE 2025 è fenitoina IV **20 mg/kg (max 2 g)** tramite una vena di grosso calibro con monitoraggio ECG continuo per il rischio di aritmia/stravaso; poi fenobarbital **20 mg/kg (max 1 g)** con anestesia/via aerea pronte. Un protocollo verificato e clinicamente approvato per l'organizzazione e la giurisdizione selezionate può scegliere un diverso percorso equivalente di seconda/terza linea; documentarne la fonte e le differenze sostanziali prima dell'uso operativo."
+    },
+    {
+     "source": "aa01478d",
+     "text": "**Alternative del neurologo consulente in HSE 2025:** la lacosamide **10 mg/kg** può essere usata dopo discussione con lo specialista; il valproato di sodio **20 mg/kg IV (max 3 g)** è un'altra opzione. Evitare il valproato in caso di disfunzione epatica, malattia metabolica, pancreatite, trombocitopenia, gravidanza e nei bambini <2 anni con eziologia sconosciuta."
+    },
+    {
+     "source": "64155c13",
+     "text": "Lo stato refrattario richiede gestione in TIP/terapia intensiva, controllo della via aerea quando indicato e terapia guidata dall'EEG. Non accumulare benzodiazepine ripetute né permettere che la preparazione dei farmaci o i tentativi di accesso ritardino il trattamento tempo-dipendente."
+    },
+    {
+     "source": "5011213c",
+     "text": "Questo percorso HSE copre da **1 mese--18 anni** ed esclude esplicitamente i neonati <1 mese e i bambini con epilessia accertata che presentano un aumento delle crisi rispetto al basale; per questi gruppi usare percorsi neonatali/specialistici individualizzati."
+    },
+    {
+     "source": "59476f5e",
+     "text": "Per il profilo di implementazione Portogallo/Azzorre, il rilascio operativo richiede la conferma delle presentazioni locali di midazolam buccale/lorazepam/diazepam, delle concentrazioni e degli standard di infusione di levetiracetam/fenitoina/fenobarbital, del percorso di trasferimento pediatrico/TIP e dell'accesso all'EEG. Questi controlli si applicano a quel profilo e alle sue funzioni dipendenti; altre implementazioni usano il proprio contesto operativo verificato, secondo `references/international-context.md`."
+    },
+    {
+     "source": "df648205",
+     "text": "Selezione delle fonti: mantenere il percorso HSE 2025 come un unico riferimento completo. ERC/RCUK 2025/2026 usa in alcuni punti riferimenti diversi per ipoglicemia e carico di anticrisi; non combinare i suoi boli/massimi con la sequenza HSE né sommarli. L'infusione d'emergenza HSE di levetiracetam 50 mg/mL/5 min è un'indicazione specifica della fonte, non una compatibilità universale da scheda tecnica né un permesso di prepararla senza verifica farmaceutica del prodotto, diluente, contenitore e via effettivi."
+    },
+    {
+     "source": "7a6e813c",
+     "text": "I neonati e l'aumento della frequenza delle crisi nell'epilessia accertata seguono il percorso separato/individualizzato appropriato; un piano di soccorso individualizzato non è un motivo per ignorare uno stato convulsivo in corso o ritardare il trattamento senior della via aerea. Gli agenti alternativi richiedono la scelta del consulente e una revisione aggiornata delle controindicazioni di prodotto/riproduttive/metaboliche. La verifica di fonte/dose qui non conferma le presentazioni locali, la capacità di EEG/TIP né abilita un contratto farmacologico bloccato."
+    }
+   ]
+  },
+  "ru": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c2cca156",
+     "text": "Судорожный эпилептический статус: генерализованный судорожный приступ >=5 min или повторные приступы без восстановления между ними. Засеките время приступа; ABC, боковое положение/аспирация, кислород/непрерывная SpO2 и кардиореспираторный мониторинг, глюкоза у постели больного, температура, в/в или в/к доступ без задержки первого бензодиазепина. Ищите причину (лихорадочная инфекция/менингит, травма, токсины, метаболические/электролитные нарушения, пропуск противоэпилептического препарата). Если сознание не восстанавливается после прекращения моторного приступа, рассмотрите бессудорожный статус/ЭЭГ."
+    },
+    {
+     "source": "6f217c4b",
+     "text": "**Порог глюкозы HSE 2025:** если глюкоза у постели больного **<2.6 mmol/L**, введите **10% глюкозу 3 mL/kg** и повторно измерьте глюкозу через **10 min**, продолжая лечение приступа."
+    },
+    {
+     "source": "b7fd22ce",
+     "text": "Если существует индивидуальный план лечения приступов, следуйте ему. Учитывайте бензодиазепины, введённые на догоспитальном этапе/дома: вводите не более **2 доз в сумме**, чтобы уменьшить угнетение дыхания. Варианты первой линии для возраста >=1 месяца:\n  - буккальный мидазолам **0.3 mg/kg**; дозовые диапазоны HSE: 1--3 месяца 0.3 mg/kg (максимум 2.5 mg), 3--11 месяцев 2.5 mg, 1--4 года 5 mg, 5--9 лет 7.5 mg, 10--17 лет 10 mg;\n  - лоразепам в/в **0.1 mg/kg (максимум 4 mg)**, разведённый равным объёмом 0.9% хлорида натрия и вводимый медленно;\n  - диазепам ректально **0.5 mg/kg (максимум 20 mg)**, если буккальный/в/в пути недоступны, с использованием местной лекарственной формы/дозовых диапазонов.\n  Если приступ продолжается через 5 min после первого бензодиазепина, введите вторую и последнюю дозу бензодиазепина. Контролируйте вентиляцию и будьте готовы поддержать проходимость дыхательных путей."
+    },
+    {
+     "source": "6c023066",
+     "text": "Если приступ сохраняется после 2 доз бензодиазепина / примерно через **15 min от начала**, срочно привлеките старшего педиатра, анестезиологов/ОРИТ для детей и введите леветирацетам в/в **40 mg/kg (максимум 3 g)**, разведённый до **50 mg/mL** и инфузируемый в течение **5 min**, в соответствии с HSE 2025 и местной лекарственной политикой. Нагрузочную дозу можно вводить, даже если ребёнок уже получает поддерживающую терапию леветирацетамом."
+    },
+    {
+     "source": "00a05651",
+     "text": "Продолжающийся приступ после леветирацетама: следующий шаг по HSE 2025 — фенитоин в/в **20 mg/kg (максимум 2 g)** через крупную вену при непрерывном мониторинге ЭКГ из-за риска аритмии/экстравазации; затем фенобарбитал **20 mg/kg (максимум 1 g)** при готовности анестезиологов/к обеспечению проходимости дыхательных путей. Проверенный клинически утверждённый протокол выбранной организации и юрисдикции может предусматривать иной эквивалентный путь второй/третьей линии; до операционного использования задокументируйте его источник и существенные различия."
+    },
+    {
+     "source": "aa01478d",
+     "text": "**Альтернативы по решению консультанта-невролога в HSE 2025:** лакосамид **10 mg/kg** может применяться после обсуждения со специалистом; вальпроат натрия **20 mg/kg в/в (максимум 3 g)** — ещё один вариант. Избегайте вальпроата при печёночной дисфункции, метаболических заболеваниях, панкреатите, тромбоцитопении, беременности, а также у детей <2 лет с неизвестной этиологией."
+    },
+    {
+     "source": "64155c13",
+     "text": "Рефрактерный статус требует лечения в ОРИТ для детей/отделении интенсивной терапии, обеспечения проходимости дыхательных путей при наличии показаний и терапии под контролем ЭЭГ. Не накапливайте повторные дозы бензодиазепинов и не допускайте, чтобы приготовление препаратов/попытки обеспечения доступа задерживали неотложное лечение."
+    },
+    {
+     "source": "5011213c",
+     "text": "Этот путь HSE охватывает возраст **1 месяц--18 лет** и прямо исключает новорождённых <1 месяца и детей с установленной эпилепсией, у которых участились приступы по сравнению с исходным уровнем; для этих групп используйте неонатальные/индивидуальные специализированные пути."
+    },
+    {
+     "source": "59476f5e",
+     "text": "Для профиля развёртывания Португалия/Азорские острова операционный выпуск требует подтверждения местных лекарственных форм буккального мидазолама/лоразепама/диазепама, концентраций леветирацетама/фенитоина/фенобарбитала и стандартов инфузии, пути педиатрического перевода/ОРИТ для детей и доступа к ЭЭГ. Эти проверки относятся к данному профилю и зависящим от него функциям; другие развёртывания используют собственный проверенный операционный контекст в соответствии с `references/international-context.md`."
+    },
+    {
+     "source": "df648205",
+     "text": "Выбор источника: сохраняйте путь HSE 2025 как единый полный ориентир. ERC/RCUK 2025/2026 местами использует иные ориентиры по гипогликемии и нагрузочным дозам противоэпилептических препаратов; не объединяйте их болюсы/максимумы с последовательностью HSE и не суммируйте их. Экстренная инфузия леветирацетама HSE 50 mg/mL/5 min — указание конкретного источника, а не универсальная совместимость по инструкции к препарату и не разрешение готовить её без проверки фармацевтом фактического препарата, растворителя, ёмкости и пути введения."
+    },
+    {
+     "source": "7a6e813c",
+     "text": "Новорождённые и учащение приступов при установленной эпилепсии ведутся по соответствующему отдельному/индивидуальному пути; индивидуальный план экстренной помощи не является основанием игнорировать продолжающийся судорожный статус или откладывать обеспечение проходимости дыхательных путей старшим специалистом. Альтернативные препараты требуют выбора консультантом и актуальной проверки противопоказаний, связанных с препаратом/репродуктивной функцией/метаболизмом. Проверка источника/дозы здесь не подтверждает местные лекарственные формы, возможности ЭЭГ/ОРИТ для детей и не активирует заблокированный контракт на препарат."
+    }
+   ]
+  },
+  "tr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c2cca156",
+     "text": "Konvülzif status: >=5 min süren jeneralize konvülsiyon veya arada iyileşme olmadan tekrarlayan nöbetler. Nöbetin süresini ölçün; ABC, lateral pozisyon/aspirasyon, oksijen/sürekli SpO2 ve kardiyorespiratuvar monitörizasyon, yatak başı glukoz, sıcaklık, ilk benzodiazepini geciktirmeden IV/IO erişim. Nedeni araştırın (febril enfeksiyon/menenjit, travma, toksinler, metabolik/elektrolitler, atlanmış antinöbet ilacı). Motor nöbet durduktan sonra bilinç düzelmezse nonkonvülzif statusu/EEG'yi düşünün."
+    },
+    {
+     "source": "6f217c4b",
+     "text": "**HSE 2025 glukoz eşiği:** yatak başı glukoz **<2.6 mmol/L** ise, nöbet yönetimine devam ederken **10% glukoz 3 mL/kg** verin ve glukozu **10 min** sonra yeniden kontrol edin."
+    },
+    {
+     "source": "b7fd22ce",
+     "text": "Bireyselleştirilmiş bir nöbet planı varsa onu izleyin. Hastane öncesi/evde verilen benzodiazepinleri sayın: solunum depresyonunu azaltmak için **toplam 2 dozdan** fazla vermeyin. Yaş >=1 ay için birinci basamak seçenekler:\n  - bukkal midazolam **0.3 mg/kg**; HSE doz bantları: 1--3 ay 0.3 mg/kg (maks. 2.5 mg), 3--11 ay 2.5 mg, 1--4 yaş 5 mg, 5--9 yaş 7.5 mg, 10--17 yaş 10 mg;\n  - IV lorazepam **0.1 mg/kg (maks. 4 mg)**, eşit hacimde 0.9% sodyum klorür ile seyreltilerek ve yavaş verilerek;\n  - bukkal/IV yollar kullanılamadığında rektal diazepam **0.5 mg/kg (maks. 20 mg)**, yerel formülasyon/doz bantları kullanılarak.\n  İlk benzodiazepinden 5 min sonra nöbet hâlâ sürüyorsa ikinci ve son benzodiazepin dozunu verin. Ventilasyonu izleyin ve havayolunu desteklemeye hazır olun."
+    },
+    {
+     "source": "6c023066",
+     "text": "Nöbet 2 benzodiazepin dozundan sonra / **başlangıçtan yaklaşık 15 min** sonra sürüyorsa, acilen kıdemli pediatri, anestezi/PYBÜ ekibini dahil edin ve HSE 2025 ile yerel ilaç politikasına uygun olarak IV levetirasetam **40 mg/kg (maks. 3 g)** verin; **50 mg/mL**'ye seyreltilip **5 min** içinde infüze edilir. Çocuk zaten idame levetirasetam kullanıyor olsa bile yükleme dozu verilebilir."
+    },
+    {
+     "source": "00a05651",
+     "text": "Levetirasetam sonrası süren nöbet: HSE 2025'e göre bir sonraki adım, aritmi/ekstravazasyon riski nedeniyle büyük bir ven ve sürekli EKG monitörizasyonu kullanılarak IV fenitoin **20 mg/kg (maks. 2 g)**; ardından anestezi/havayolu hazırlığıyla fenobarbital **20 mg/kg (maks. 1 g)**. Seçilen kurum ve yargı bölgesi için doğrulanmış, klinik olarak onaylanmış bir protokol farklı bir eşdeğer ikinci/üçüncü basamak yolak seçebilir; operasyonel kullanımdan önce kaynağını ve önemli farklılıklarını belgeleyin."
+    },
+    {
+     "source": "aa01478d",
+     "text": "**HSE 2025'te konsültan nöroloji alternatifleri:** lakozamid **10 mg/kg** uzman görüşmesinden sonra kullanılabilir; sodyum valproat **20 mg/kg IV (maks. 3 g)** başka bir seçenektir. Valproattan hepatik disfonksiyon, metabolik hastalık, pankreatit, trombositopeni, gebelik durumlarında ve etiyolojisi bilinmeyen <2 yaş çocuklarda kaçının."
+    },
+    {
+     "source": "64155c13",
+     "text": "Dirençli status, PYBÜ/yoğun bakım yönetimi, endike olduğunda havayolu kontrolü ve EEG rehberliğinde tedavi gerektirir. Tekrarlanan benzodiazepinleri üst üste vermeyin veya ilaç hazırlama/erişim girişimlerinin zamana duyarlı tedaviyi geciktirmesine izin vermeyin."
+    },
+    {
+     "source": "5011213c",
+     "text": "Bu HSE yolağı **1 ay--18 yaş** aralığını kapsar ve <1 ay yenidoğanları ve bilinen epilepsisi olup nöbetleri bazal düzeyine göre artmış çocukları açıkça dışlar; bu gruplar için yenidoğan/bireyselleştirilmiş uzman yolaklarını kullanın."
+    },
+    {
+     "source": "59476f5e",
+     "text": "Portekiz/Azorlar uygulama profili için operasyonel kullanıma açma; yerel bukkal midazolam/lorazepam/diazepam formlarının, levetirasetam/fenitoin/fenobarbital konsantrasyonlarının ve infüzyon standartlarının, pediatrik transfer/PYBÜ yolağının ve EEG erişiminin teyit edilmesini gerektirir. Bu kontroller o profil ve ona bağlı işlevler için geçerlidir; diğer uygulamalar `references/international-context.md` belgesini izleyerek kendi doğrulanmış operasyonel bağlamlarını kullanır."
+    },
+    {
+     "source": "df648205",
+     "text": "Kaynak seçimi: HSE 2025 yolağını tek bir eksiksiz referans olarak koruyun. ERC/RCUK 2025/2026 bazı yerlerde farklı hipoglisemi ve antinöbet yükleme referansları kullanır; onun bolus/maksimumlarını HSE dizisiyle birleştirmeyin veya bunları toplamayın. HSE'nin 50 mg/mL levetirasetam/5 min acil infüzyonu kaynağa özgü bir talimattır; evrensel ürün etiketi uyumluluğu veya gerçek ürün, seyreltici, kap ve uygulama yolu için eczane doğrulaması olmadan hazırlama izni değildir."
+    },
+    {
+     "source": "7a6e813c",
+     "text": "Yenidoğanlar ve bilinen epilepside artmış nöbet sıklığı uygun ayrı/bireyselleştirilmiş yolağı izler; bireyselleştirilmiş bir kurtarma planı, süren konvülzif statusu göz ardı etmek veya kıdemli havayolu tedavisini geciktirmek için bir neden değildir. Alternatif ajanlar konsültan seçimi ve güncel ürün/üreme/metabolik kontrendikasyon incelemesi gerektirir. Buradaki kaynak/doz doğrulaması yerel formları, EEG/PYBÜ kapasitesini teyit etmez veya engellenmiş bir ilaç sözleşmesini etkinleştirmez."
+    }
+   ]
+  },
+  "id": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c2cca156",
+     "text": "Status konvulsif: kejang umum >=5 min atau kejang berulang tanpa pemulihan. Catat waktu kejang; ABC, posisi lateral/pengisapan, oksigen/SpO2 kontinu dan pemantauan kardiorespirasi, glukosa di samping tempat tidur, suhu, akses IV/IO tanpa menunda benzodiazepin pertama. Telusuri penyebab (infeksi demam/meningitis, trauma, toksin, metabolik/elektrolit, obat antikejang yang terlewat). Jika kesadaran tidak pulih setelah kejang motorik berhenti, pertimbangkan status nonkonvulsif/EEG."
+    },
+    {
+     "source": "6f217c4b",
+     "text": "**Gerbang glukosa HSE 2025:** jika glukosa di samping tempat tidur **<2.6 mmol/L**, berikan **glukosa 10% 3 mL/kg** dan periksa ulang glukosa dalam **10 min**, sambil melanjutkan penanganan kejang."
+    },
+    {
+     "source": "b7fd22ce",
+     "text": "Jika ada rencana kejang individual, ikuti rencana tersebut. Hitung benzodiazepin prarumah sakit/di rumah: berikan tidak lebih dari **2 dosis total** untuk mengurangi depresi pernapasan. Pilihan lini pertama untuk usia >=1 bulan:\n  - midazolam bukal **0.3 mg/kg**; rentang dosis HSE: 1--3 bulan 0.3 mg/kg (maks 2.5 mg), 3--11 bulan 2.5 mg, 1--4 thn 5 mg, 5--9 thn 7.5 mg, 10--17 thn 10 mg;\n  - lorazepam IV **0.1 mg/kg (maks 4 mg)**, diencerkan dengan natrium klorida 0.9% dalam volume yang sama dan diberikan perlahan;\n  - diazepam rektal **0.5 mg/kg (maks 20 mg)** bila rute bukal/IV tidak tersedia, menggunakan formulasi/rentang dosis lokal.\n  Jika masih kejang 5 min setelah benzodiazepin pertama, berikan dosis benzodiazepin kedua dan terakhir. Pantau ventilasi dan bersiaplah menyokong jalan napas."
+    },
+    {
+     "source": "6c023066",
+     "text": "Jika kejang menetap setelah 2 dosis benzodiazepin / sekitar **15 min sejak awitan**, segera libatkan pediatri senior, anestesi/PICU dan berikan levetirasetam IV **40 mg/kg (maks 3 g)**, diencerkan hingga **50 mg/mL** dan diinfuskan selama **5 min**, mengikuti HSE 2025 dan kebijakan obat lokal. Dosis muatan dapat diberikan meskipun anak sudah mengonsumsi levetirasetam rumatan."
+    },
+    {
+     "source": "00a05651",
+     "text": "Kejang berlanjut setelah levetirasetam: langkah berikutnya menurut HSE 2025 adalah fenitoin IV **20 mg/kg (maks 2 g)** melalui vena besar dengan pemantauan EKG kontinu karena risiko aritmia/ekstravasasi; kemudian fenobarbital **20 mg/kg (maks 1 g)** dengan kesiapan anestesi/jalan napas. Protokol terverifikasi yang disetujui secara klinis untuk organisasi dan yurisdiksi yang dipilih dapat memilih jalur lini kedua/ketiga setara yang berbeda; dokumentasikan sumbernya dan perbedaan materialnya sebelum penggunaan operasional."
+    },
+    {
+     "source": "aa01478d",
+     "text": "**Alternatif konsultan neurologi dalam HSE 2025:** lakosamid **10 mg/kg** dapat digunakan setelah diskusi dengan spesialis; natrium valproat **20 mg/kg IV (maks 3 g)** merupakan pilihan lain. Hindari valproat pada disfungsi hati, penyakit metabolik, pankreatitis, trombositopenia, kehamilan, dan pada anak <2 tahun dengan etiologi yang tidak diketahui."
+    },
+    {
+     "source": "64155c13",
+     "text": "Status refrakter memerlukan penanganan PICU/perawatan kritis, pengendalian jalan napas bila ada indikasi, dan terapi yang dipandu EEG. Jangan menumpuk benzodiazepin berulang atau membiarkan persiapan obat/upaya akses menunda terapi yang kritis waktu."
+    },
+    {
+     "source": "5011213c",
+     "text": "Jalur HSE ini mencakup **1 bulan--18 tahun** dan secara eksplisit mengecualikan neonatus <1 bulan dan anak dengan epilepsi yang sudah terdiagnosis yang mengalami peningkatan kejang dari kondisi dasarnya; gunakan jalur neonatal/spesialis individual untuk kelompok tersebut."
+    },
+    {
+     "source": "59476f5e",
+     "text": "Untuk profil penerapan Portugal/Azores, rilis operasional memerlukan konfirmasi sediaan lokal midazolam bukal/lorazepam/diazepam, konsentrasi levetirasetam/fenitoin/fenobarbital dan standar infus, jalur rujukan pediatrik/PICU, serta akses EEG. Pemeriksaan ini berlaku untuk profil tersebut dan fungsi-fungsi yang bergantung padanya; penerapan lain menggunakan konteks operasional terverifikasinya sendiri, mengikuti `references/international-context.md`."
+    },
+    {
+     "source": "df648205",
+     "text": "Pemilihan sumber: pertahankan jalur HSE 2025 sebagai satu referensi lengkap. ERC/RCUK 2025/2026 di beberapa bagian menggunakan referensi hipoglikemia dan dosis muatan antikejang yang berbeda; jangan menggabungkan bolus/batas maksimumnya dengan urutan HSE atau menjumlahkannya. Infus darurat levetirasetam HSE 50 mg/mL/5 min adalah instruksi spesifik sumber, bukan kompatibilitas label produk yang universal atau izin untuk menyiapkannya tanpa verifikasi farmasi atas produk, pelarut, wadah, dan rute yang sebenarnya."
+    },
+    {
+     "source": "7a6e813c",
+     "text": "Neonatus dan peningkatan frekuensi kejang pada epilepsi yang sudah terdiagnosis mengikuti jalur terpisah/individual yang sesuai; rencana penyelamatan individual bukan alasan untuk mengabaikan status konvulsif yang sedang berlangsung atau menunda penanganan jalan napas oleh tenaga senior. Agen alternatif memerlukan pemilihan oleh konsultan dan tinjauan terkini atas kontraindikasi produk/reproduksi/metabolik. Verifikasi sumber/dosis di sini tidak mengonfirmasi sediaan lokal, kapabilitas EEG/PICU, atau mengaktifkan kontrak obat yang diblokir."
+    }
+   ]
+  },
+  "ja": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c2cca156",
+     "text": "痙攣性てんかん重積状態：>=5 min 持続する全般性痙攣、または意識回復を伴わない反復発作。発作時間を計測する。ABC、側臥位/吸引、酸素/持続 SpO2 および心肺モニタリング、ベッドサイド血糖、体温、最初のベンゾジアゼピンを遅らせない範囲での IV/IO アクセス。原因を検索する（発熱性感染症/髄膜炎、外傷、毒物、代謝/電解質、抗てんかん薬の服用忘れ）。運動発作の停止後に意識が回復しない場合は、非痙攣性てんかん重積状態/EEG を考慮する。"
+    },
+    {
+     "source": "6f217c4b",
+     "text": "**HSE 2025 血糖ゲート：**ベッドサイド血糖が **<2.6 mmol/L** の場合、**10% ブドウ糖 3 mL/kg** を投与し、発作の管理を継続しながら **10 min** 後に血糖を再検する。"
+    },
+    {
+     "source": "b7fd22ce",
+     "text": "個別の発作対応計画がある場合はそれに従う。病院前/自宅でのベンゾジアゼピン投与を数に含める：呼吸抑制を減らすため、**合計 2 回**を超えて投与しない。年齢 >=1 か月での第一選択：\n  - ミダゾラム口腔内投与 **0.3 mg/kg**。HSE の用量帯：1--3 か月 0.3 mg/kg（最大 2.5 mg）、3--11 か月 2.5 mg、1--4 歳 5 mg、5--9 歳 7.5 mg、10--17 歳 10 mg。\n  - ロラゼパム IV **0.1 mg/kg（最大 4 mg）**、等量の 0.9% 塩化ナトリウムで希釈し緩徐に投与する。\n  - ジアゼパム直腸内投与 **0.5 mg/kg（最大 20 mg）**、口腔内/IV 経路が使用できない場合に、施設の製剤/用量帯を用いて投与する。\n  最初のベンゾジアゼピン投与から 5 min 後も発作が続いている場合は、二回目かつ最後のベンゾジアゼピンを投与する。換気をモニターし、気道補助の準備をしておく。"
+    },
+    {
+     "source": "6c023066",
+     "text": "ベンゾジアゼピン 2 回投与後/**発症から約 15 min** で発作が持続する場合は、直ちに小児科上級医、麻酔科/PICU に連絡し、HSE 2025 および施設の薬剤方針に従い、レベチラセタム IV **40 mg/kg（最大 3 g）**を **50 mg/mL** に希釈して **5 min** かけて投与する。小児が既にレベチラセタムの維持投与を受けていても負荷投与を行ってよい。"
+    },
+    {
+     "source": "00a05651",
+     "text": "レベチラセタム投与後も発作が持続する場合：HSE 2025 の次の段階は、不整脈/血管外漏出のリスクがあるため、太い静脈を用い持続 ECG モニタリング下でフェニトイン IV **20 mg/kg（最大 2 g）**、次いで麻酔/気道確保の準備のもとフェノバルビタール **20 mg/kg（最大 1 g）**である。選択された組織および管轄区域で検証され臨床的に承認されたプロトコールが、同等の別の第二/第三選択の経路を選択することがある。運用使用前にその出典と重要な相違点を記録する。"
+    },
+    {
+     "source": "aa01478d",
+     "text": "**HSE 2025 における神経内科専門医の代替薬：**ラコサミド **10 mg/kg** は専門医との協議後に使用してよい。バルプロ酸ナトリウム **20 mg/kg IV（最大 3 g）**も別の選択肢である。肝機能障害、代謝性疾患、膵炎、血小板減少症、妊娠、および病因不明の <2 歳の小児ではバルプロ酸を避ける。"
+    },
+    {
+     "source": "64155c13",
+     "text": "難治性てんかん重積状態では、PICU/集中治療管理、適応時の気道確保、EEG ガイド下の治療を要する。ベンゾジアゼピンを反復して重ねて投与したり、薬剤準備/アクセスの試みによって時間的に重要な治療を遅らせたりしてはならない。"
+    },
+    {
+     "source": "5011213c",
+     "text": "この HSE 経路は **1 か月--18 歳**を対象とし、<1 か月の新生児、および基礎状態から発作が増加している確立したてんかんの小児を明示的に除外する。これらの群には新生児/個別化された専門経路を用いる。"
+    },
+    {
+     "source": "59476f5e",
+     "text": "ポルトガル/アゾレス諸島の展開プロファイルでは、運用開始のために、施設で使用可能なミダゾラム口腔内製剤/ロラゼパム/ジアゼパムの剤形、レベチラセタム/フェニトイン/フェノバルビタールの濃度および注入基準、小児搬送/PICU 経路、EEG へのアクセスの確認が必要である。これらの確認はそのプロファイルおよびそれに依存する機能に適用される。その他の展開では、`references/international-context.md` に従い、それぞれの検証済みの運用状況を用いる。"
+    },
+    {
+     "source": "df648205",
+     "text": "出典の選択：HSE 2025 経路を一つの完全な参照として保持する。ERC/RCUK 2025/2026 は箇所により異なる低血糖および抗てんかん薬負荷の参照を用いている。そのボーラス/最大量を HSE の手順と組み合わせたり、合算したりしてはならない。HSE の 50 mg/mL レベチラセタム/5 min 緊急注入は出典固有の指示であり、普遍的な製品添付文書上の適合性や、実際の製品、希釈液、容器および経路について薬剤部の確認なしに調製する許可ではない。"
+    },
+    {
+     "source": "7a6e813c",
+     "text": "新生児、および確立したてんかんにおける発作頻度の増加は、適切な別個/個別化された経路に従う。個別化されたレスキュー計画は、持続する痙攣性てんかん重積状態を無視したり、上級医による気道治療を遅らせたりする理由にはならない。代替薬は専門医による選択と、最新の製品/生殖/代謝に関する禁忌の確認を要する。ここでの出典/用量の確認は、施設の剤形、EEG/PICU の対応能力を確認するものではなく、ブロックされた薬剤契約を有効にするものでもない。"
+    }
+   ]
+  },
+  "ko": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c2cca156",
+     "text": "경련성 뇌전증지속상태: 전신 경련 >=5 min 또는 회복 없이 반복되는 발작. 발작 시간을 측정한다. ABC, 측와위/흡인, 산소/지속 SpO2 및 심폐 모니터링, 현장 혈당, 체온, 첫 벤조디아제핀을 지연시키지 않는 범위에서 IV/IO 경로 확보. 원인을 찾는다(열성 감염/수막염, 외상, 독소, 대사/전해질, 항경련제 복용 누락). 운동성 발작이 멈춘 후에도 의식이 회복되지 않으면 비경련성 뇌전증지속상태/EEG를 고려한다."
+    },
+    {
+     "source": "6f217c4b",
+     "text": "**HSE 2025 혈당 관문:** 현장 혈당이 **<2.6 mmol/L**이면 **10% 포도당 3 mL/kg**을 투여하고 **10 min** 후 혈당을 재확인하며, 발작 관리를 계속한다."
+    },
+    {
+     "source": "b7fd22ce",
+     "text": "개별화된 발작 계획이 있으면 그것을 따른다. 병원 전/가정에서 투여된 벤조디아제핀을 포함하여 계산한다: 호흡 억제를 줄이기 위해 **총 2회**를 초과하여 투여하지 않는다. 연령 >=1개월에 대한 일차 선택지:\n  - 협측 미다졸람 **0.3 mg/kg**; HSE 용량 구간: 1--3개월 0.3 mg/kg(최대 2.5 mg), 3--11개월 2.5 mg, 1--4 y 5 mg, 5--9 y 7.5 mg, 10--17 y 10 mg;\n  - IV 로라제팜 **0.1 mg/kg(최대 4 mg)**, 동량의 0.9% 염화나트륨으로 희석하여 천천히 투여;\n  - 협측/IV 경로를 사용할 수 없을 때 직장 디아제팜 **0.5 mg/kg(최대 20 mg)**, 지역 제형/용량 구간 사용.\n  첫 벤조디아제핀 투여 5 min 후에도 발작이 지속되면 두 번째이자 마지막 벤조디아제핀 용량을 투여한다. 환기를 모니터링하고 기도 지원을 준비한다."
+    },
+    {
+     "source": "6c023066",
+     "text": "벤조디아제핀 2회 투여 후 / **발작 시작 후 약 15 min**에도 발작이 지속되면, 긴급히 소아과 상급의, 마취과/PICU를 참여시키고 HSE 2025 및 지역 약물 정책에 따라 IV 레베티라세탐 **40 mg/kg(최대 3 g)**을 **50 mg/mL**로 희석하여 **5 min**에 걸쳐 주입한다. 소아가 이미 유지 용량의 레베티라세탐을 복용 중이더라도 부하 용량을 투여할 수 있다."
+    },
+    {
+     "source": "00a05651",
+     "text": "레베티라세탐 후에도 발작 지속: HSE 2025의 다음 단계는 부정맥/혈관외유출 위험 때문에 큰 정맥을 사용하고 지속 ECG 모니터링하에 IV 페니토인 **20 mg/kg(최대 2 g)**을 투여하는 것이며, 이후 마취/기도 준비하에 페노바르비탈 **20 mg/kg(최대 1 g)**을 투여한다. 선택된 기관 및 관할권에 대해 검증되고 임상적으로 승인된 프로토콜은 다른 동등한 이차/삼차 경로를 선택할 수 있다. 운영상 사용 전에 그 출처와 실질적 차이를 문서화한다."
+    },
+    {
+     "source": "aa01478d",
+     "text": "**HSE 2025의 신경과 전문의 대안:** 라코사미드 **10 mg/kg**은 전문의와 상의 후 사용할 수 있다. 발프로산나트륨 **20 mg/kg IV(최대 3 g)**도 또 다른 선택지이다. 간기능 장애, 대사 질환, 췌장염, 혈소판감소증, 임신, 그리고 원인 불명인 <2 y 소아에서는 발프로산을 피한다."
+    },
+    {
+     "source": "64155c13",
+     "text": "불응성 뇌전증지속상태는 PICU/중환자 관리, 적응증이 있을 때 기도 확보 및 EEG 유도 치료가 필요하다. 벤조디아제핀을 반복하여 중첩 투여하지 않으며, 약물 준비/혈관 확보 시도로 시간이 중요한 치료가 지연되지 않도록 한다."
+    },
+    {
+     "source": "5011213c",
+     "text": "이 HSE 경로는 **1 month--18 years**를 대상으로 하며, <1개월 신생아와 기저 상태보다 발작이 증가한 확립된 뇌전증 소아는 명시적으로 제외한다. 이러한 군에는 신생아/개별화된 전문 경로를 사용한다."
+    },
+    {
+     "source": "59476f5e",
+     "text": "포르투갈/아조레스 배포 프로필의 경우, 운영 배포에는 지역의 협측 미다졸람/로라제팜/디아제팜 제형, 레베티라세탐/페니토인/페노바르비탈 농도 및 주입 표준, 소아 이송/PICU 경로 및 EEG 접근성에 대한 확인이 필요하다. 이러한 확인은 해당 프로필과 그 종속 기능에 적용된다. 다른 배포는 `references/international-context.md`에 따라 자체적으로 검증된 운영 맥락을 사용한다."
+    },
+    {
+     "source": "df648205",
+     "text": "출처 선택: HSE 2025 경로를 하나의 완전한 참고 기준으로 유지한다. ERC/RCUK 2025/2026은 일부에서 서로 다른 저혈당 및 항경련제 부하 기준을 사용한다. 그 볼루스/최대량을 HSE 순서와 결합하거나 합산하지 않는다. HSE의 50 mg/mL 레베티라세탐/5 min 응급 주입은 출처별 지침이며, 보편적인 제품 라벨 호환성이나 실제 제품, 희석액, 용기 및 경로에 대한 약제부 확인 없이 조제해도 된다는 허가가 아니다."
+    },
+    {
+     "source": "7a6e813c",
+     "text": "신생아 및 확립된 뇌전증에서의 발작 빈도 증가는 적절한 별도/개별화된 경로를 따른다. 개별화된 구조 계획은 지속되는 경련성 뇌전증지속상태를 무시하거나 상급의 기도 처치를 지연시킬 이유가 되지 않는다. 대체 약물은 전문의의 선택과 최신 제품/생식/대사 금기 검토가 필요하다. 여기서의 출처/용량 확인은 지역 제형, EEG/PICU 역량을 확인하거나 차단된 약물 계약을 활성화하지 않는다."
+    }
+   ]
+  },
+  "hi": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c2cca156",
+     "text": "कन्वल्सिव स्टेटस: सामान्यीकृत ऐंठन >=5 min या बिना होश में आए बार-बार दौरे। दौरे का समय नोट करें; ABC, पार्श्व स्थिति/सक्शन, ऑक्सीजन/निरंतर SpO2 और कार्डियोरेस्पिरेटरी मॉनिटरिंग, बेडसाइड ग्लूकोज़, तापमान, पहली बेंज़ोडायज़ेपाइन में देरी किए बिना IV/IO पहुँच। कारण खोजें (ज्वरजन्य संक्रमण/मेनिनजाइटिस, आघात, विषाक्त पदार्थ, मेटाबोलिक/इलेक्ट्रोलाइट, छूटी हुई एंटीसीज़र दवा)। यदि मोटर दौरा रुकने के बाद चेतना वापस नहीं आती, तो नॉनकन्वल्सिव स्टेटस/EEG पर विचार करें।"
+    },
+    {
+     "source": "6f217c4b",
+     "text": "**HSE 2025 ग्लूकोज़ गेट:** यदि बेडसाइड ग्लूकोज़ **<2.6 mmol/L** है, तो **10% ग्लूकोज़ 3 mL/kg** दें और **10 min** में ग्लूकोज़ दोबारा जाँचें, साथ ही दौरे का प्रबंधन जारी रखें।"
+    },
+    {
+     "source": "b7fd22ce",
+     "text": "यदि व्यक्तिगत दौरा योजना मौजूद है, तो उसका पालन करें। अस्पताल-पूर्व/घर पर दी गई बेंज़ोडायज़ेपाइन की गिनती करें: श्वसन अवसाद कम करने के लिए **कुल 2 खुराक** से अधिक न दें। आयु >=1 माह के लिए प्रथम-पंक्ति विकल्प:\n  - बक्कल मिडाज़ोलम **0.3 mg/kg**; HSE खुराक बैंड: 1--3 माह 0.3 mg/kg (अधिकतम 2.5 mg), 3--11 माह 2.5 mg, 1--4 वर्ष 5 mg, 5--9 वर्ष 7.5 mg, 10--17 वर्ष 10 mg;\n  - IV लोराज़ेपाम **0.1 mg/kg (अधिकतम 4 mg)**, 0.9% सोडियम क्लोराइड की समान मात्रा से पतला करके धीरे-धीरे दिया जाए;\n  - रेक्टल डायज़ेपाम **0.5 mg/kg (अधिकतम 20 mg)** जब बक्कल/IV मार्ग उपलब्ध न हों, स्थानीय फ़ॉर्मूलेशन/खुराक बैंड का उपयोग करते हुए।\n  यदि पहली बेंज़ोडायज़ेपाइन के 5 min बाद भी दौरा जारी है, तो दूसरी और अंतिम बेंज़ोडायज़ेपाइन खुराक दें। वेंटिलेशन की निगरानी करें और वायुमार्ग को सहायता देने के लिए तैयार रहें।"
+    },
+    {
+     "source": "6c023066",
+     "text": "यदि 2 बेंज़ोडायज़ेपाइन खुराकों के बाद / **शुरुआत से लगभग 15 min** पर दौरा बना रहता है, तो तुरंत वरिष्ठ बाल रोग, एनेस्थीसिया/PICU को शामिल करें और HSE 2025 और स्थानीय दवा नीति का पालन करते हुए IV लेवेटिरासेटम **40 mg/kg (अधिकतम 3 g)** दें, जिसे **50 mg/mL** तक पतला करके **5 min** में इन्फ्यूज़ किया जाए। यदि बच्चा पहले से रखरखाव लेवेटिरासेटम ले रहा है, तब भी लोडिंग खुराक दी जा सकती है।"
+    },
+    {
+     "source": "00a05651",
+     "text": "लेवेटिरासेटम के बाद भी जारी दौरा: HSE 2025 का अगला चरण IV फ़ेनिटोइन **20 mg/kg (अधिकतम 2 g)** है, अतालता/एक्स्ट्रावेसेशन जोखिम के कारण बड़ी नस और निरंतर ECG मॉनिटरिंग के साथ; फिर एनेस्थीसिया/वायुमार्ग की तैयारी के साथ फ़ेनोबार्बिटल **20 mg/kg (अधिकतम 1 g)**। चयनित संगठन और क्षेत्राधिकार के लिए एक सत्यापित, नैदानिक रूप से अनुमोदित प्रोटोकॉल एक अलग समकक्ष द्वितीय/तृतीय-पंक्ति मार्ग चुन सकता है; परिचालन उपयोग से पहले उसके स्रोत और महत्वपूर्ण अंतरों का दस्तावेज़ीकरण करें।"
+    },
+    {
+     "source": "aa01478d",
+     "text": "**HSE 2025 में कंसल्टेंट-न्यूरोलॉजी विकल्प:** विशेषज्ञ चर्चा के बाद लैकोसामाइड **10 mg/kg** का उपयोग किया जा सकता है; सोडियम वैल्प्रोएट **20 mg/kg IV (अधिकतम 3 g)** एक अन्य विकल्प है। यकृत दुष्क्रिया, मेटाबोलिक रोग, अग्नाशयशोथ, थ्रोम्बोसाइटोपेनिया, गर्भावस्था में, और अज्ञात कारण वाले <2 y बच्चों में वैल्प्रोएट से बचें।"
+    },
+    {
+     "source": "64155c13",
+     "text": "रिफ्रैक्टरी स्टेटस के लिए PICU/क्रिटिकल-केयर प्रबंधन, संकेत होने पर वायुमार्ग नियंत्रण और EEG-निर्देशित चिकित्सा आवश्यक है। बार-बार बेंज़ोडायज़ेपाइन एक के ऊपर एक न दें और दवा तैयारी/पहुँच के प्रयासों को समय-महत्वपूर्ण उपचार में देरी न करने दें।"
+    },
+    {
+     "source": "5011213c",
+     "text": "यह HSE मार्ग **1 माह--18 वर्ष** को कवर करता है और स्पष्ट रूप से <1 माह के नवजातों तथा स्थापित मिर्गी वाले उन बच्चों को बाहर रखता है जिनमें आधार-रेखा से दौरे बढ़ गए हैं; उन समूहों के लिए नवजात/व्यक्तिगत विशेषज्ञ मार्गों का उपयोग करें।"
+    },
+    {
+     "source": "59476f5e",
+     "text": "पुर्तगाल/अज़ोरेस परिनियोजन प्रोफ़ाइल के लिए, परिचालन रिलीज़ हेतु स्थानीय बक्कल मिडाज़ोलम/लोराज़ेपाम/डायज़ेपाम प्रस्तुतियों, लेवेटिरासेटम/फ़ेनिटोइन/फ़ेनोबार्बिटल सांद्रता और इन्फ्यूज़न मानकों, बाल चिकित्सा स्थानांतरण/PICU मार्ग और EEG पहुँच की पुष्टि आवश्यक है। ये जाँचें उस प्रोफ़ाइल और उसके आश्रित कार्यों पर लागू होती हैं; अन्य परिनियोजन `references/international-context.md` का पालन करते हुए अपने स्वयं के सत्यापित परिचालन संदर्भ का उपयोग करते हैं।"
+    },
+    {
+     "source": "df648205",
+     "text": "स्रोत चयन: HSE 2025 मार्ग को एक पूर्ण संदर्भ के रूप में बनाए रखें। ERC/RCUK 2025/2026 कुछ स्थानों पर अलग हाइपोग्लाइसीमिया और एंटीसीज़र-लोडिंग संदर्भों का उपयोग करता है; इसके बोलस/अधिकतम मानों को HSE क्रम के साथ न मिलाएँ और न ही उन्हें एक साथ जोड़ें। HSE 50 mg/mL लेवेटिरासेटम/5 min आपातकालीन इन्फ्यूज़न एक स्रोत-विशिष्ट निर्देश है, न कि सार्वभौमिक उत्पाद-लेबल संगतता, और न ही वास्तविक उत्पाद, डाइल्यूएंट, कंटेनर और मार्ग के फ़ार्मेसी सत्यापन के बिना इसे तैयार करने की अनुमति।"
+    },
+    {
+     "source": "7a6e813c",
+     "text": "नवजात शिशु और स्थापित मिर्गी में बढ़ी हुई दौरा आवृत्ति उपयुक्त अलग/व्यक्तिगत मार्ग का पालन करते हैं; व्यक्तिगत रेस्क्यू योजना जारी कन्वल्सिव स्टेटस की अनदेखी करने या वरिष्ठ वायुमार्ग उपचार में देरी करने का कारण नहीं है। वैकल्पिक एजेंटों के लिए कंसल्टेंट चयन और वर्तमान उत्पाद/प्रजनन/मेटाबोलिक प्रतिनिषेध समीक्षा आवश्यक है। यहाँ स्रोत/खुराक सत्यापन स्थानीय प्रस्तुतियों, EEG/PICU क्षमता की पुष्टि नहीं करता और न ही किसी अवरुद्ध दवा अनुबंध को सक्षम करता है।"
+    }
+   ]
+  },
+  "ar": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c2cca156",
+     "text": "الحالة الصرعية الاختلاجية: اختلاج معمم >=5 min أو نوبات متكررة دون استعادة الوعي بينها. وقّت النوبة؛ ABC، الوضعية الجانبية/الشفط، الأكسجين/المراقبة المستمرة لـ SpO2 والمراقبة القلبية التنفسية، غلوكوز الدم بجانب السرير، الحرارة، مدخل IV/IO دون تأخير أول بنزوديازيبين. ابحث عن السبب (عدوى حموية/التهاب السحايا، رضح، سموم، اضطرابات استقلابية/كهارل، إغفال دواء مضاد للنوبات). إذا لم يُستعد الوعي بعد توقف النوبة الحركية، ففكّر في الحالة الصرعية غير الاختلاجية/تخطيط الدماغ (EEG)."
+    },
+    {
+     "source": "6f217c4b",
+     "text": "**بوابة الغلوكوز في HSE 2025:** إذا كان غلوكوز الدم بجانب السرير **<2.6 mmol/L**، فأعطِ **غلوكوز 10% 3 mL/kg** وأعد قياس الغلوكوز بعد **10 min**، مع الاستمرار في تدبير النوبة."
+    },
+    {
+     "source": "b7fd22ce",
+     "text": "إذا وُجدت خطة فردية للنوبات، فاتبعها. احسب البنزوديازيبينات المعطاة قبل المستشفى/في المنزل: لا تعطِ أكثر من **2 من الجرعات إجمالاً** لتقليل تثبيط التنفس. خيارات الخط الأول للعمر >=1 month:\n  - ميدازولام شدقي **0.3 mg/kg**؛ نطاقات جرعات HSE: من 1--3 months 0.3 mg/kg (الحد الأقصى 2.5 mg)، من 3--11 months 2.5 mg، من 1--4 y 5 mg، من 5--9 y 7.5 mg، من 10--17 y 10 mg؛\n  - لورازيبام وريدي **0.1 mg/kg (الحد الأقصى 4 mg)**، مخففاً بحجم مساوٍ من كلوريد الصوديوم 0.9% ويُعطى ببطء؛\n  - ديازيبام شرجي **0.5 mg/kg (الحد الأقصى 20 mg)** عند عدم توفر الطريق الشدقي/الوريدي، باستخدام المستحضر/نطاقات الجرعات المحلية.\n  إذا استمرت النوبة بعد 5 min من أول بنزوديازيبين، فأعطِ الجرعة الثانية والأخيرة من البنزوديازيبين. راقب التهوية وكن مستعداً لدعم مجرى الهواء."
+    },
+    {
+     "source": "6c023066",
+     "text": "إذا استمرت النوبة بعد 2 من جرعات البنزوديازيبين / نحو **15 min من البداية**، فأشرك على وجه السرعة كبار أطباء الأطفال والتخدير/وحدة PICU وأعطِ ليفيتيراسيتام وريدياً **40 mg/kg (الحد الأقصى 3 g)**، مخففاً إلى **50 mg/mL** ومسرَّباً خلال **5 min**، وفقاً لـ HSE 2025 وسياسة الأدوية المحلية. يمكن إعطاء جرعة تحميل حتى لو كان الطفل يتناول ليفيتيراسيتام صيانةً بالفعل."
+    },
+    {
+     "source": "00a05651",
+     "text": "استمرار النوبة بعد ليفيتيراسيتام: الخطوة التالية في HSE 2025 هي فينيتوين وريدي **20 mg/kg (الحد الأقصى 2 g)** عبر وريد كبير مع مراقبة مستمرة لتخطيط القلب (ECG) بسبب خطر اضطراب النظم/التسرب خارج الوعاء؛ ثم فينوباربيتال **20 mg/kg (الحد الأقصى 1 g)** مع جاهزية التخدير/مجرى الهواء. قد يختار بروتوكول موثَّق ومعتمد سريرياً للمؤسسة والولاية القضائية المختارتين مساراً مكافئاً مختلفاً للخط الثاني/الثالث؛ وثّق مصدره والاختلافات الجوهرية قبل الاستخدام التشغيلي."
+    },
+    {
+     "source": "aa01478d",
+     "text": "**بدائل استشاري الأعصاب في HSE 2025:** يمكن استخدام لاكوساميد **10 mg/kg** بعد مناقشة مع الاختصاصي؛ فالبروات الصوديوم **20 mg/kg IV (الحد الأقصى 3 g)** خيار آخر. تجنّب الفالبروات في الخلل الكبدي، والأمراض الاستقلابية، والتهاب البنكرياس، ونقص الصفيحات، والحمل، ولدى الأطفال <2 y مجهولي السبب."
+    },
+    {
+     "source": "64155c13",
+     "text": "تتطلب الحالة المعندة تدبيراً في PICU/العناية الحرجة، والسيطرة على مجرى الهواء عند الاستطباب، وعلاجاً موجَّهاً بتخطيط الدماغ (EEG). لا تكدّس جرعات متكررة من البنزوديازيبينات ولا تسمح لتحضير الأدوية/محاولات الحصول على المدخل بتأخير العلاج الحرج زمنياً."
+    },
+    {
+     "source": "5011213c",
+     "text": "يغطي مسار HSE هذا **1 month--18 years** ويستثني صراحةً حديثي الولادة <1 month والأطفال المصابين بصرع ثابت الذين تزداد نوباتهم عن خط الأساس؛ استخدم المسارات الوليدية/الاختصاصية الفردية لهذه المجموعات."
+    },
+    {
+     "source": "59476f5e",
+     "text": "بالنسبة لملف النشر الخاص بالبرتغال/جزر الأزور، يتطلب الإطلاق التشغيلي تأكيد المستحضرات المحلية من الميدازولام الشدقي/اللورازيبام/الديازيبام، وتراكيز ليفيتيراسيتام/فينيتوين/فينوباربيتال ومعايير التسريب، ومسار نقل الأطفال/PICU، وإتاحة تخطيط الدماغ (EEG). تنطبق هذه الفحوص على ذلك الملف ووظائفه التابعة؛ وتستخدم عمليات النشر الأخرى سياقها التشغيلي الموثَّق الخاص، وفقاً لـ `references/international-context.md`."
+    },
+    {
+     "source": "df648205",
+     "text": "اختيار المصدر: احتفظ بمسار HSE 2025 كمرجع واحد كامل. يستخدم ERC/RCUK 2025/2026 في مواضع مراجع مختلفة لنقص سكر الدم ولجرعات التحميل المضادة للنوبات؛ لا تدمج جرعاته الدفعية/حدوده القصوى مع تسلسل HSE ولا تجمعها معاً. تسريب الطوارئ في HSE بتركيز 50 mg/mL من الليفيتيراسيتام/خلال 5 min تعليمة خاصة بالمصدر، وليست توافقاً عاماً مع النشرة الدوائية للمنتج ولا إذناً بتحضيره دون تحقق الصيدلية من المنتج الفعلي والمذيب والحاوية والطريق."
+    },
+    {
+     "source": "7a6e813c",
+     "text": "حديثو الولادة وزيادة تواتر النوبات في الصرع الثابت يتبعون المسار المنفصل/الفردي المناسب؛ وخطة الإنقاذ الفردية ليست سبباً لتجاهل حالة صرعية اختلاجية مستمرة أو لتأخير علاج مجرى الهواء من قِبل كبار الأطباء. تتطلب العوامل البديلة اختيار الاستشاري ومراجعة حديثة لموانع الاستعمال المتعلقة بالمنتج/الإنجاب/الاستقلاب. لا يؤكد التحقق من المصدر/الجرعة هنا المستحضرات المحلية أو قدرات EEG/PICU، ولا يُفعّل عقد دواء محظوراً."
+    }
+   ]
   }
  }
 }
