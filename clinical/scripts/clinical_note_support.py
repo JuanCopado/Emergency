@@ -504,14 +504,14 @@ def _hc_stale_values(reviewed_text):
                     if bound and bound[2] == field:
                         stale.setdefault(field, set()).add(_hc_number(value.group()))
             continue
-        mark = _HC_STALE_MARK.search(line)
-        if not mark:
-            continue
-        before = re.sub(r"\[[^\]]*\]", " ", line[:mark.start()]).rstrip()
-        value = re.search(rf"({_HC_NUMBER})\s*[^\d\s]*\s*$", before)
-        keywords = _hc_keywords(before[:value.start()]) if value else []
-        if keywords:
-            stale.setdefault(keywords[-1][2], set()).add(_hc_number(value.group(1)))
+        # Work C7: a laboratory row lists several values, each with its own mark («28 (no vigente…) · 30 mL/min (no vigente…) · 45 mL/min
+        # (valor vigente…)»): every marked value is read, not only the first.
+        for mark in _HC_STALE_MARK.finditer(line):
+            before = re.sub(r"\[[^\]]*\]", " ", line[:mark.start()]).rstrip()
+            value = re.search(rf"({_HC_NUMBER})\s*[^\d\s]*\s*$", before)
+            keywords = _hc_keywords(before[:value.start()]) if value else []
+            if keywords:
+                stale.setdefault(keywords[-1][2], set()).add(_hc_number(value.group(1)))
     return stale
 
 

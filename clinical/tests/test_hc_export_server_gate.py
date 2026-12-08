@@ -219,6 +219,44 @@ class HcExportServerGateTests(unittest.TestCase):
             with self.subTest(addendum=addendum), self.assertRaises(ValueError):
                 attested(HISTORY + '\n' + line + addendum, HISTORY + '\n' + line)
 
+    def test_work_c7_marks_name_each_value_of_a_multi_value_fragment(self):
+        """Work C7 (PR224 issuecomment-7504964034 / -7506366795, on 639786a5): with several values of one field in a fragment the app wrote
+        «(peso: valor vigente confirmado por el médico)», no figure and no mark for the discarded value, so no stale value reached the
+        server. The app now marks each value with its figure (lines below as rendered by the app, es/pt/en); the server reads every one,
+        laboratory rows with several marked values included."""
+        rows = {'es': ('sustituido por una corrección posterior; no se usa en cálculos', 'valor vigente confirmado por el médico',
+                       'no vigente tras la conciliación del médico; no se usa en cálculos', 'peso'),
+                'pt': ('substituído por uma correção posterior; não é usado em cálculos', 'valor vigente confirmado pelo médico',
+                       'não vigente após a conciliação do médico; não é usado em cálculos', 'peso'),
+                'en': ('replaced by a later correction; not used for calculations', 'current value confirmed by the clinician',
+                       "not current after the clinician's reconciliation; not used for calculations", 'weight')}
+        for language, (old, ok, lab, weight) in rows.items():
+            cases = (
+                ([f'- Peso 78 vs 80 kg. ({weight} 78 kg: {old}) ({weight} 80 kg: {ok})'], ('Peso 78 kg',), ('Peso 80 kg',)),
+                ([f'- Peso 80 kg. ({weight} 80 kg: {old})', f'- Corrección: peso 82 kg (no 80 kg). ({weight} 82 kg: {ok}) ({weight} 80 kg: {old})'],
+                 ('Peso 80 kg',), ('Peso 82 kg',)),
+                ([f'- Corrección: peso 82 kg (no 80 kg). ({weight} 82 kg: {ok}) ({weight} 80 kg: {old})'], ('Peso 80 kg',), ('Peso 82 kg',)),
+                ([f'  ClCr (aclaramiento de creatinina): 28 ({lab}) · 45 mL/min ({ok})'], ('ClCr 28 mL/min',), ('ClCr 45 mL/min',)),
+                ([f'  ClCr (aclaramiento de creatinina): 28 ({lab}) · 30 mL/min ({lab}) · 45 mL/min ({ok})'], ('ClCr 28 mL/min', 'ClCr 30 mL/min'),
+                 ('ClCr 45 mL/min',)),
+                ([f'  ClCr (aclaramiento de creatinina): 45 ({ok}) · 28 mL/min ({lab})'], ('ClCr 28 mL/min',), ('ClCr 45 mL/min',)),
+            )
+            for lines, stale, current in cases:
+                reviewed = '\n'.join([HISTORY, *lines])
+                with self.subTest(language=language, line=lines[-1][:40]):
+                    for value in stale:
+                        with self.assertRaises(ValueError):
+                            attested(f'{reviewed}\nAdenda: {value}.', reviewed)
+                    for value in current:
+                        self.assertTrue(attested(f'{reviewed}\nAdenda: {value}.', reviewed))
+                    exported = note(reviewed, reviewed_text=reviewed)
+                    self.assertFalse(validate_for_export(exported)['blocked'], codes(exported))
+                    for fmt, document in (('docx', 'full'), ('pdf', 'full'), ('json', 'full'), ('docx', 'professional'), ('pdf', 'professional'),
+                                          ('docx', 'professional-report'), ('pdf', 'professional-report')):
+                        text = exported_text(export_note_bytes(exported, fmt, document), fmt)
+                        for line in lines:
+                            self.assertIn(line.strip().removeprefix('- '), text, (fmt, document))
+
     def test_attestation_endpoint(self):
         status, body = dispatch('/api/clinical-note/history-review/attest',
                                 {'reviewed_text': HISTORY, 'version': '3', 'hash': 'h-3', 'report': HISTORY + '\nNota.'})
